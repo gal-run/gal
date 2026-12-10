@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this research, please cite it as below."
+title: "Agent configuration: open research"
+authors:
+  - name: "GAL"
+    website: "https://gal.run"
+date-released: 2026-12-10
+url: "https://github.com/gal-run/gal/tree/main/research/agent-configuration"
+repository-code: "https://github.com/gal-run/gal"
+keywords:
+  - agent configuration
+  - AI coding agents
+  - harness engineering
+  - AGENTS.md
+  - Agent Skills
+  - Model Context Protocol
+abstract: >-
+  Bottom-up research on agent configuration: what it physically is (input to an agent harness that splits into
+  probabilistic guidance and deterministic controls), what vendors, papers and standards call it, and whether the whole
+  stack needs a common standard. Question 001 answers what it should be called.

@@ -1,0 +1,1645 @@
+{
+  "started": "2026-12-10T08:29:38Z",
+  "terms": {
+    "agent configuration": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:29:41Z",
+          "count": 5,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:29:47Z",
+          "count": 43,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:29:52Z",
+          "count": 173,
+          "sample_titles": [
+            "Agentic Configuration Management (ACM): A Reference Configuration Model for Governed Agentic Systems",
+            "Instruction Adherence in Coding Agent Configuration Files: A Factorial Study of Four File-Structure Variables",
+            "Learning to Configure Agentic AI Systems",
+            "The System Prompt Is the Attack Surface: How LLM Agent Configuration Shapes Security and Creates Exploitable Vulnerabilities",
+            "LEGIT: Credentialing Protocol for Trustworthy AI Agent Marketplaces",
+            "$λ_A$: A Typed Lambda Calculus for LLM Agent Composition",
+            "Evaluating Agentic Configuration Repair for Computer Networks",
+            "CONTRA: Red-Teaming Configurations of Personalizable Agents"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:29:56Z",
+          "count": 227,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:29:44Z",
+          "count": 3
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:29:48Z",
+          "count": 11
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:29:53Z",
+          "count": 26
+        },
+        "all": {
+          "query": {
+            "query": "\"agent configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:29:57Z",
+          "count": 50
+        }
+      },
+      "github_repos": {
+        "query": "\"agent configuration\" in:name,description,readme",
+        "at": "2026-12-10T08:30:00Z",
+        "count": 58258
+      }
+    },
+    "agentic configuration": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agentic configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:30:04Z",
+          "count": 5,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agentic configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:30:19Z",
+          "count": 43,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agentic configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:30:25Z",
+          "count": 173,
+          "sample_titles": [
+            "Agentic Configuration Management (ACM): A Reference Configuration Model for Governed Agentic Systems",
+            "Evaluating Agentic Configuration Repair for Computer Networks",
+            "Understanding the Limits of Agentic ICD Coding",
+            "A Preliminary Agentic Framework for Matrix Deflation",
+            "PACE: Publisher-Adaptive Content Extraction via Agentic Automation",
+            "mini-psych-agent: Evaluating Human-Like Behavior in LLM Agents through Interactive Psychological Environments",
+            "Who Delegates to AI? Evidence from Agent Configurations in Github",
+            "Learning to Configure Agentic AI Systems"
+          ]
+        },
+        "all": {
+          "query": "all:\"agentic configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:30:31Z",
+          "count": 227,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agentic configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:30:12Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"agentic configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:30:21Z",
+          "count": 0
+        },
+        "2026": {
+          "query": {
+            "query": "\"agentic configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:30:28Z",
+          "count": 1
+        },
+        "all": {
+          "query": {
+            "query": "\"agentic configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:30:33Z",
+          "count": 1
+        }
+      },
+      "github_repos": {
+        "query": "\"agentic configuration\" in:name,description,readme",
+        "at": "2026-12-10T08:30:36Z",
+        "count": 58222
+      }
+    },
+    "harness configuration": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"harness configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:30:46Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"harness configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:30:51Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"harness configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:30:56Z",
+          "count": 54,
+          "sample_titles": [
+            "HarnessRisk: A Lifecycle-Oriented Benchmark for Agent Harness Safety",
+            "Scanning the Harness: Configuration Exposures in AI Coding-Agent Supply Chains",
+            "Skill Roulette: Measuring Skill Invocation Rate Across LLM Coding Agents",
+            "Toward Evidence-Based Agentic Software Engineering",
+            "Stop Comparing LLM Agents Without Disclosing the Harness",
+            "Sage-Med-Harness: Scaling Medical Agents with a Co-Evolving Component Ecosystem",
+            "Task-Aware Harness Provisioning for LLM Agents in Mission-Critical Infrastructure Operations",
+            "Divergent strategies and convergent outcomes in autonomous materials discovery"
+          ]
+        },
+        "all": {
+          "query": "all:\"harness configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:31:01Z",
+          "count": 54,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"harness configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:30:47Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"harness configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:30:52Z",
+          "count": 1
+        },
+        "2026": {
+          "query": {
+            "query": "\"harness configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:30:57Z",
+          "count": 13
+        },
+        "all": {
+          "query": {
+            "query": "\"harness configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:31:01Z",
+          "count": 14
+        }
+      },
+      "github_repos": {
+        "query": "\"harness configuration\" in:name,description,readme",
+        "at": "2026-12-10T08:31:05Z",
+        "count": 2474
+      }
+    },
+    "agent customization": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent customization\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:31:13Z",
+          "count": 2,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent customization\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:31:17Z",
+          "count": 3,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent customization\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:31:22Z",
+          "count": 5,
+          "sample_titles": [
+            "VibeJam: A User Study Platform for Web Development with Agents",
+            "AMATA: Adaptive Multi-Agent Trajectory Alignment for Knowledge-Intensive Question Answering",
+            "Self-evolving Agentic Customer Support System at LinkedIn",
+            "AppTek Call-Center Dialogues: A Multi-Accent Long-Form Benchmark for English ASR",
+            "Dialogue to Detection: A Multimodal Hybrid NLP Pipeline for Insurance Fraud Detection"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent customization\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:31:36Z",
+          "count": 14,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent customization\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:31:14Z",
+          "count": 1
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent customization\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:31:18Z",
+          "count": 0
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent customization\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:31:22Z",
+          "count": 5
+        },
+        "all": {
+          "query": {
+            "query": "\"agent customization\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:31:37Z",
+          "count": 7
+        }
+      },
+      "github_repos": {
+        "query": "\"agent customization\" in:name,description,readme",
+        "at": "2026-12-10T08:31:40Z",
+        "count": 21172
+      }
+    },
+    "agent extensions": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent extensions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:31:44Z",
+          "count": 14,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent extensions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:31:48Z",
+          "count": 19,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent extensions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:31:53Z",
+          "count": 19,
+          "sample_titles": [
+            "Who Belongs in the Eval Set? A Capability-Taxonomy-Driven Pipeline for Curating Regression Eval Sets in Agent-Extensibility Platforms",
+            "ClosureBench: A Benchmark for Reasoning under Closure Assumptions",
+            "Compositional Threat Analysis of Latent Compromise in LLM Agent Systems: The Order 66 Scenario",
+            "Strat-Reasoner: Reinforcing Strategic Reasoning of LLMs in Multi-Agent Games",
+            "Training-Free Inference-Time Self-Reflection and Cost-Bounded Early Stopping for Large Language Models",
+            "Comparative Study of Multi-Agent Actor-Critic Algorithms in Parameterized Action Reinforcement Learning",
+            "MA-SafeDiffuser: Safe Multi-Agent Planning with Diffusion Probabilistic Models",
+            "Inquisitive Action Logic"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent extensions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:31:57Z",
+          "count": 65,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent extensions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:31:45Z",
+          "count": 4
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent extensions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:31:49Z",
+          "count": 2
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent extensions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:31:53Z",
+          "count": 4
+        },
+        "all": {
+          "query": {
+            "query": "\"agent extensions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:31:58Z",
+          "count": 16
+        }
+      },
+      "github_repos": {
+        "query": "\"agent extensions\" in:name,description,readme",
+        "at": "2026-12-10T08:32:02Z",
+        "count": 14981
+      }
+    },
+    "agent setup": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent setup\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:32:05Z",
+          "count": 8,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent setup\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:32:10Z",
+          "count": 21,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent setup\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:32:14Z",
+          "count": 32,
+          "sample_titles": [
+            "Can LLM Coding Agents Reason About Time Series?",
+            "FigmaEval: A Benchmark for Evaluating AI Agents in Professional UI Design",
+            "HumanStudy-Bench: Towards AI Agent Design for Participant Simulation",
+            "CivBench: Progress-Based Evaluation for LLMs' Strategic Decision-Making in Civilization V",
+            "Spider 2.0-AIFunc: Extending Real-World Text-to-SQL to AI-Native SQL Workflows",
+            "AutoREC: A reinforcement learning platform for equivalent circuit model generation",
+            "Evaluating SageMath-Augmented LLM Agents for Computational and Experimental Mathematics",
+            "CTFExplorer: Evaluating LLM Offensive Agents Through Multi-Target Web CTF Benchmarking"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent setup\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:32:18Z",
+          "count": 70,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent setup\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:32:06Z",
+          "count": 5
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent setup\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:32:10Z",
+          "count": 24
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent setup\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:32:15Z",
+          "count": 148
+        },
+        "all": {
+          "query": {
+            "query": "\"agent setup\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:32:19Z",
+          "count": 192
+        }
+      },
+      "github_repos": {
+        "query": "\"agent setup\" in:name,description,readme",
+        "at": "2026-12-10T08:32:23Z",
+        "count": 49823
+      }
+    },
+    "AI configuration": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"AI configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:32:26Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"AI configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:32:30Z",
+          "count": 1,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"AI configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:32:35Z",
+          "count": 8,
+          "sample_titles": [
+            "General-Purpose Decision Models for AI Configuration Tuning",
+            "Context Rot in AI-Assisted Software Development: Repurposing Documentation Consistency for AI Configuration Artifacts",
+            "A Few Pages of Markdown: Committed AI Configuration and Lower Quality Cost after Coding-Agent Adoption",
+            "How GenAI Mentor Configurations Shape Early Collaborative Dynamics: A Classroom Comparison of Individual and Shared Agents",
+            "Convex AI Compositionality and the Governance of AI System Populations",
+            "Wireless AI Networks: Co-Adapting Communication Resources and Distributed Intelligence",
+            "Design Methodology and Performance Trade-offs Management for Distributed and Compound AI Systems",
+            "How Deterministic SAST and AI Security Agents Divide the Work: Coverage, Harness Policy and Cost in Snyk VulnBench 2.0"
+          ]
+        },
+        "all": {
+          "query": "all:\"AI configuration\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:32:39Z",
+          "count": 11,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"AI configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:32:27Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"AI configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:32:32Z",
+          "count": 6
+        },
+        "2026": {
+          "query": {
+            "query": "\"AI configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:32:36Z",
+          "count": 7
+        },
+        "all": {
+          "query": {
+            "query": "\"AI configuration\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:32:40Z",
+          "count": 15
+        }
+      },
+      "github_repos": {
+        "query": "\"AI configuration\" in:name,description,readme",
+        "at": "2026-12-10T08:32:43Z",
+        "count": 29707
+      }
+    },
+    "harness engineering": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"harness engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:32:47Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"harness engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:32:51Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"harness engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:32:56Z",
+          "count": 63,
+          "sample_titles": [
+            "Towards Agentic Proof Harness Engineering",
+            "Doc2Harness: Benchmarking LLMs on Long-Horizon Harness Engineering of Coding Agents",
+            "Agentic Harness Engineering Beta: Requirement-Centered Evolution of Agent Harnesses",
+            "Harness Engineering for Predictable Agentic Systems: An Empirical Study of Deterministic Execution Constraints",
+            "Harness Engineering as Categorical Architecture",
+            "Agentic Harness Engineering: Observability-Driven Automatic Evolution of Coding-Agent Harnesses",
+            "LoopsBench: From Harness Engineering to Loop Engineering in Coding Agent Evaluation",
+            "Harness Engineering for Software Engineering via Modular Executable Dev-Primitives"
+          ]
+        },
+        "all": {
+          "query": "all:\"harness engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:33:00Z",
+          "count": 63,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"harness engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:32:48Z",
+          "count": 1
+        },
+        "2025": {
+          "query": {
+            "query": "\"harness engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:32:52Z",
+          "count": 2
+        },
+        "2026": {
+          "query": {
+            "query": "\"harness engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:32:57Z",
+          "count": 334
+        },
+        "all": {
+          "query": {
+            "query": "\"harness engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:33:01Z",
+          "count": 337
+        }
+      },
+      "github_repos": {
+        "query": "\"harness engineering\" in:name,description,readme",
+        "at": "2026-12-10T08:33:04Z",
+        "count": 12821
+      }
+    },
+    "context engineering": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"context engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:33:08Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"context engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:33:12Z",
+          "count": 36,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"context engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:33:16Z",
+          "count": 102,
+          "sample_titles": [
+            "Reproducibility in the Age of Agentic AI: Context Engineering at the Timescale of a Codebase",
+            "Contexting as Recommendation: Evolutionary Collaborative Filtering for Context Engineering",
+            "AgenticRepair: Multi-Faceted Program Context Engineering for Agentic Vulnerability Repair",
+            "The Root Theorem of Context Engineering",
+            "Constraint-Driven Context Engineering: Designing Domain Interfaces for AI Systems",
+            "Meta Context Engineering via Agentic Skill Evolution",
+            "Revisiting LLMs as Context Engineers",
+            "Code2UML: Agentic LLMs with context engineering for scalable software visualization"
+          ]
+        },
+        "all": {
+          "query": "all:\"context engineering\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:33:21Z",
+          "count": 141,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"context engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:33:08Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"context engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:33:13Z",
+          "count": 478
+        },
+        "2026": {
+          "query": {
+            "query": "\"context engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:33:17Z",
+          "count": 357
+        },
+        "all": {
+          "query": {
+            "query": "\"context engineering\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:33:22Z",
+          "count": 842
+        }
+      },
+      "github_repos": {
+        "query": "\"context engineering\" in:name,description,readme",
+        "at": "2026-12-10T08:33:25Z",
+        "count": 28807
+      }
+    },
+    "agent harness": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent harness\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:33:28Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent harness\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:33:33Z",
+          "count": 4,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent harness\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:33:37Z",
+          "count": 634,
+          "sample_titles": [
+            "Code as Agent Harness",
+            "Livelock in the Agent Harness: Delegation-Induced Liveness Failure in LLM Systems",
+            "Don't Blame the Large Language Model: How Agent Harness Evolution Shapes Coding Agent Quality",
+            "EMHO: EMbodied Agent Harness Optimization via Experience Traces",
+            "Recursive Agent Harnesses",
+            "What makes a harness a harness: necessary and sufficient conditions for an agent harness",
+            "CAX-Agent: A Lightweight Agent Harness for Reliable APDL Automation",
+            "Natural-Language Agent Harnesses"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent harness\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:33:42Z",
+          "count": 640,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent harness\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:33:29Z",
+          "count": 1
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent harness\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:33:33Z",
+          "count": 24
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent harness\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:33:38Z",
+          "count": 1185
+        },
+        "all": {
+          "query": {
+            "query": "\"agent harness\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:33:43Z",
+          "count": 1210
+        }
+      },
+      "github_repos": {
+        "query": "\"agent harness\" in:name,description,readme",
+        "at": "2026-12-10T08:33:46Z",
+        "count": 66740
+      }
+    },
+    "context files": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"context files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:33:49Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"context files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:33:54Z",
+          "count": 2,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"context files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:33:58Z",
+          "count": 22,
+          "sample_titles": [
+            "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+            "Do Context Files Help Coding Agents? A Two-Agent Ablation Study on Real Repositories",
+            "Does the Agent's Map Match the Territory? Architectural Claims in AI Agent Context Files and Their Fit with the Code",
+            "Operationalizing Ethics for AI Agents: How Developers Encode Values into Repository Context Files",
+            "Do They Do as They Are Told? Investigating Coding Agents' Adherence to Explicit Instructions in Context Files",
+            "Harness Engineering for Agentic AI Coding Tools: An Exploratory Study",
+            "Ethics by Configuration: AI Ethics Principles in Coding Agent Instructions",
+            "Customizing Agents from Past Trajectories: An Interaction Design Space and Self-Grounded Probe"
+          ]
+        },
+        "all": {
+          "query": "all:\"context files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:34:03Z",
+          "count": 24,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"context files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:33:50Z",
+          "count": 8
+        },
+        "2025": {
+          "query": {
+            "query": "\"context files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:33:54Z",
+          "count": 55
+        },
+        "2026": {
+          "query": {
+            "query": "\"context files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:33:59Z",
+          "count": 76
+        },
+        "all": {
+          "query": {
+            "query": "\"context files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:34:04Z",
+          "count": 145
+        }
+      },
+      "github_repos": {
+        "query": "\"context files\" in:name,description,readme",
+        "at": "2026-12-10T08:34:07Z",
+        "count": 45645
+      }
+    },
+    "custom instructions": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"custom instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:34:11Z",
+          "count": 6,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"custom instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:34:15Z",
+          "count": 12,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"custom instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:34:20Z",
+          "count": 5,
+          "sample_titles": [
+            "The Single-File Test: A Longitudinal Public-Interface Evaluation of First-Output LLM Web Generation with Social Reach Tracking",
+            "Geo-Expert: Towards Expert-Level Geological Reasoning via Parameter-Efficient Fine-Tuning",
+            "SkillLearnBench: Benchmarking Continual Learning Methods for Agent Skill Generation on Real-World Tasks",
+            "Curriculum as Code: An AI-Assisted Architecture for Instructional Design in STEM Education",
+            "When Should Service Agents Reconsider? Difficulty-Routed Control in Customer-Service Operations"
+          ]
+        },
+        "all": {
+          "query": "all:\"custom instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:34:25Z",
+          "count": 28,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"custom instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:34:12Z",
+          "count": 152
+        },
+        "2025": {
+          "query": {
+            "query": "\"custom instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:34:17Z",
+          "count": 159
+        },
+        "2026": {
+          "query": {
+            "query": "\"custom instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:34:21Z",
+          "count": 132
+        },
+        "all": {
+          "query": {
+            "query": "\"custom instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:34:25Z",
+          "count": 779
+        }
+      },
+      "github_repos": {
+        "query": "\"custom instructions\" in:name,description,readme",
+        "at": "2026-12-10T08:34:29Z",
+        "count": 45160
+      }
+    },
+    "agent instructions": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:34:32Z",
+          "count": 3,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:34:37Z",
+          "count": 3,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:34:42Z",
+          "count": 36,
+          "sample_titles": [
+            "The Role of Agentic Instruction Categories for Code Generation: A Study of Five Python Libraries",
+            "Toward an Evidence-Based Template for Agent Instruction Files: An Empirical Study of Adoption, Consistency, and Maintenance",
+            "Autoformalization of Agent Instructions into Policy-as-Code",
+            "Ethics by Configuration: AI Ethics Principles in Coding Agent Instructions",
+            "SSE-Bio: A Structured Self-Evolving Agent with Agentic Retrieval Policy for Multi-Hop Biomedical Reasoning",
+            "Science sandboxes measure the scientific capability of AI agents",
+            "HANDBOOK.md: A Benchmark for Long-Context Agentic Instruction Following",
+            "What Open-Source Projects Tell Their Coding Agents: A Census of AGENTS.md and CLAUDE.md"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent instructions\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:34:47Z",
+          "count": 43,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:34:33Z",
+          "count": 2
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:34:38Z",
+          "count": 35
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:34:42Z",
+          "count": 143
+        },
+        "all": {
+          "query": {
+            "query": "\"agent instructions\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:34:48Z",
+          "count": 183
+        }
+      },
+      "github_repos": {
+        "query": "\"agent instructions\" in:name,description,readme",
+        "at": "2026-12-10T08:34:51Z",
+        "count": 78878
+      }
+    },
+    "rules files": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"rules files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:34:55Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"rules files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:34:59Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"rules files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:35:03Z",
+          "count": 13,
+          "sample_titles": [
+            "Package Hallucination Attacks on Coding Agents through Prompt Injection in Rule Files",
+            "Markdown Is Not a Firewall: four coding agents, one rules file, four boundaries",
+            "ZORO: Active Controls to Support Rule Following in Vibe Coding",
+            "A Deterministic Control Plane for LLM Coding Agents",
+            "Guardrails Beat Guidance: A Large-Scale Study of Rules, Skills, and Persistent Configuration for Coding Agents",
+            "Methodological Harness in Agentic Software Engineering: An Empirical Study on Mining Software Repositories",
+            "Aletheia: Permission-Minimality Testing for Coding-Agent Rules",
+            "I Told You Not To: Coding Agents Break Owner Rules They Can Still See"
+          ]
+        },
+        "all": {
+          "query": "all:\"rules files\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:35:08Z",
+          "count": 13,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"rules files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:34:55Z",
+          "count": 3
+        },
+        "2025": {
+          "query": {
+            "query": "\"rules files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:35:00Z",
+          "count": 38
+        },
+        "2026": {
+          "query": {
+            "query": "\"rules files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:35:04Z",
+          "count": 28
+        },
+        "all": {
+          "query": {
+            "query": "\"rules files\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:35:09Z",
+          "count": 79
+        }
+      },
+      "github_repos": {
+        "query": "\"rules files\" in:name,description,readme",
+        "at": "2026-12-10T08:35:12Z",
+        "count": 71619
+      }
+    },
+    "agent rules": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent rules\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:35:15Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent rules\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:35:21Z",
+          "count": 3,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent rules\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:35:25Z",
+          "count": 11,
+          "sample_titles": [
+            "Aletheia: Permission-Minimality Testing for Coding-Agent Rules",
+            "AuDQ: Auditable Data Quality through Agentic Rule Discovery",
+            "RuleTrek: Benchmarking Agentic Rule Reasoning in Complex Scenarios",
+            "ARCHER: Agentic Rule and Compliance Harness for Executable Regulations",
+            "ReguSim: Evaluating LLM Agent Rule Grounding in Financial Compliance",
+            "Who Changed the AI Agent's Rules? Measuring How AI Coding Agents Escalate Authority in CI/CD Pipelines",
+            "EvolveNav: Proactive Preflection and Self-Evolving Memory for Zero-Shot Object Goal Navigation",
+            "Agentic AI Empowered Intent-Based Networking for 6G"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent rules\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:35:30Z",
+          "count": 19,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent rules\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:35:16Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent rules\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:35:22Z",
+          "count": 14
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent rules\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:35:26Z",
+          "count": 39
+        },
+        "all": {
+          "query": {
+            "query": "\"agent rules\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:35:30Z",
+          "count": 57
+        }
+      },
+      "github_repos": {
+        "query": "\"agent rules\" in:name,description,readme",
+        "at": "2026-12-10T08:35:34Z",
+        "count": 44619
+      }
+    },
+    "agent manifest": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:35:37Z",
+          "count": 1,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:35:41Z",
+          "count": 1,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:35:51Z",
+          "count": 2,
+          "sample_titles": [
+            "Generalized Langevin Models of Linear Agent-Based Systems: Strategic Influence Through Environmental Coupling",
+            "From AI Technical Debt to Agentic Technical Debt: A Systematic Mapping of Root Causes and Manifestations in Agentic AI Systems"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:35:56Z",
+          "count": 6,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:35:38Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:35:48Z",
+          "count": 1
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:35:52Z",
+          "count": 1
+        },
+        "all": {
+          "query": {
+            "query": "\"agent manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:35:56Z",
+          "count": 3
+        }
+      },
+      "github_repos": {
+        "query": "\"agent manifest\" in:name,description,readme",
+        "at": "2026-12-10T08:35:59Z",
+        "count": 6654
+      }
+    },
+    "agentic coding manifest": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agentic coding manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:36:03Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agentic coding manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:36:08Z",
+          "count": 1,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agentic coding manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:36:12Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "all": {
+          "query": "all:\"agentic coding manifest\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:36:17Z",
+          "count": 1,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agentic coding manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:36:04Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"agentic coding manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:36:09Z",
+          "count": 0
+        },
+        "2026": {
+          "query": {
+            "query": "\"agentic coding manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:36:13Z",
+          "count": 0
+        },
+        "all": {
+          "query": {
+            "query": "\"agentic coding manifest\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:36:18Z",
+          "count": 0
+        }
+      },
+      "github_repos": {
+        "query": "\"agentic coding manifest\" in:name,description,readme",
+        "at": "2026-12-10T08:36:21Z",
+        "count": 23
+      }
+    },
+    "agent skills": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent skills\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:36:24Z",
+          "count": 6,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent skills\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:36:29Z",
+          "count": 12,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent skills\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:36:33Z",
+          "count": 428,
+          "sample_titles": [
+            "Agent Skills for Large Language Models: Architecture, Acquisition, Security, and the Path Forward",
+            "GitSkills: A Dataset of Agent Skills on GitHub",
+            "ClawTrace: Cost-Aware Tracing for LLM Agent Skill Distillation",
+            "SkillTester: Benchmarking Utility and Security of Agent Skills",
+            "SkillWiki: A Living Knowledge Infrastructure for Agent Skills",
+            "SkillGrad: Optimizing Agent Skills Like Gradient Descent",
+            "Behavioral Integrity Verification for AI Agent Skills",
+            "MedSkillAudit: A Domain-Specific Audit Framework for Medical Research Agent Skills"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent skills\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:36:38Z",
+          "count": 459,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent skills\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:36:26Z",
+          "count": 2
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent skills\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:36:30Z",
+          "count": 55
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent skills\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:36:34Z",
+          "count": 776
+        },
+        "all": {
+          "query": {
+            "query": "\"agent skills\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:36:39Z",
+          "count": 840
+        }
+      },
+      "github_repos": {
+        "query": "\"agent skills\" in:name,description,readme",
+        "at": "2026-12-10T08:36:42Z",
+        "count": 479139
+      }
+    },
+    "agent plugins": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent plugins\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:36:45Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent plugins\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:36:49Z",
+          "count": 0,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent plugins\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:36:54Z",
+          "count": 2,
+          "sample_titles": [
+            "On the Maintenance and Co-evolution of Agent Plugins: An Empirical Study of Claude Code Plugin Marketplaces",
+            "Packaged, But Not Portable: Why Conforming to the Agent Plugin Standard Is Rare, and Why Conforming Would Not Be Enough"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent plugins\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:36:58Z",
+          "count": 2,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent plugins\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:36:46Z",
+          "count": 0
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent plugins\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:36:50Z",
+          "count": 4
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent plugins\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:36:55Z",
+          "count": 29
+        },
+        "all": {
+          "query": {
+            "query": "\"agent plugins\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:36:59Z",
+          "count": 37
+        }
+      },
+      "github_repos": {
+        "query": "\"agent plugins\" in:name,description,readme",
+        "at": "2026-12-10T08:37:02Z",
+        "count": 42852
+      }
+    },
+    "agent settings": {
+      "arxiv": {
+        "2024": {
+          "query": "all:\"agent settings\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202401010000 TO 202412312359]",
+          "at": "2026-12-10T08:37:06Z",
+          "count": 57,
+          "sample_titles": []
+        },
+        "2025": {
+          "query": "all:\"agent settings\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202501010000 TO 202512312359]",
+          "at": "2026-12-10T08:37:10Z",
+          "count": 134,
+          "sample_titles": []
+        },
+        "2026": {
+          "query": "all:\"agent settings\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC) AND submittedDate:[202601010000 TO 202612312359]",
+          "at": "2026-12-10T08:37:15Z",
+          "count": 265,
+          "sample_titles": [
+            "LLM NL2SQL Robustness: Surface Noise vs. Linguistic Variation in Traditional and Agentic Settings",
+            "FinVault: Benchmarking Financial Agent Safety in Execution-Grounded Environments",
+            "EMPA: Evaluating Persona-Aligned Empathy as a Process",
+            "Empirical Cumulative Distribution Function Clustering for LLM-based Agent System Analysis",
+            "What and When to Distill: Selective Hindsight Distillation for Multi-Turn Agents",
+            "EnactToM: An Evolving Benchmark for Functional Theory of Mind in Embodied Agents",
+            "Do Agents Think Deeper? A Mechanistic Investigation of Layer-Wise Dynamics in Sequential Planning",
+            "Can Coding Agents Solve Repository-Level Issues with Rendered Code? An Exploratory Study of Visual Representations"
+          ]
+        },
+        "all": {
+          "query": "all:\"agent settings\" AND (cat:cs.SE OR cat:cs.AI OR cat:cs.CL OR cat:cs.LG OR cat:cs.MA OR cat:cs.HC)",
+          "at": "2026-12-10T08:37:20Z",
+          "count": 661,
+          "sample_titles": []
+        }
+      },
+      "hn": {
+        "2024": {
+          "query": {
+            "query": "\"agent settings\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1704067200,created_at_i<1735689600"
+          },
+          "at": "2026-12-10T08:37:07Z",
+          "count": 1
+        },
+        "2025": {
+          "query": {
+            "query": "\"agent settings\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1735689600,created_at_i<1767225600"
+          },
+          "at": "2026-12-10T08:37:11Z",
+          "count": 1
+        },
+        "2026": {
+          "query": {
+            "query": "\"agent settings\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0,
+            "numericFilters": "created_at_i>=1767225600,created_at_i<1798761600"
+          },
+          "at": "2026-12-10T08:37:16Z",
+          "count": 4
+        },
+        "all": {
+          "query": {
+            "query": "\"agent settings\"",
+            "advancedSyntax": "true",
+            "hitsPerPage": 0
+          },
+          "at": "2026-12-10T08:37:20Z",
+          "count": 19
+        }
+      },
+      "github_repos": {
+        "query": "\"agent settings\" in:name,description,readme",
+        "at": "2026-12-10T08:37:24Z",
+        "count": 26672
+      }
+    }
+  },
+  "notes": [
+    "arXiv: computer-science categories only; counts by submission year (2026 is a partial year).",
+    "HN: stories and comments; Algolia exact-phrase search.",
+    "GitHub: repository search over name, description and README; all time.",
+    "All counts are phrase usage in any sense; read sample_titles before drawing a conclusion."
+  ],
+  "finished": "2026-12-10T08:37:24Z"
+}
