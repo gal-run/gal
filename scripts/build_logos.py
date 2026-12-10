@@ -54,7 +54,7 @@ OUTER = (599.5, 377.0, 181.0, 229.5)  # the harness: top-face centre x and y, ha
 INNER = (599.5, 430.0, 114.0, 128.5)  # the model, the same way
 LAYER = (599.5, 281.5, 119.0)  # the configuration layer: centre x and y, half-width
 GAP = 10.5  # how far short of the model or the layer a cyan edge stops, where it passes behind them
-STROKE = {"cyan": 7.0, "purple": 4.5, "green": 4.5}  # heavier than the published mark's, so it holds at small sizes
+STROKE = {"cyan": 7.0, "purple": 4.5, "green": 4.5}  # cyan and green heavier than the published mark's, for small sizes
 
 ALLOWED_TAGS = {"g", "path", "circle", "ellipse", "rect", "line", "polyline", "polygon"}
 ALLOWED_ATTRS = {

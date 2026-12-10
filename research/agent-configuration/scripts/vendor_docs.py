@@ -18,15 +18,14 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
-import json
 import re
 import sys
 import time
-import urllib.request
-from datetime import datetime, timezone
 from html.parser import HTMLParser
+from pathlib import Path
 
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) term-usage-research/0.1 (public research script)"}
+sys.path.insert(0, str(Path(__file__).parent))
+from standard_adoption import get, now, write_json  # noqa: E402  one fetcher: HTTPS only, bounded
 
 # Keys match sources.md (V1 to V13). The first page of each vendor is the one that carries its umbrella grouping.
 PAGES = {
@@ -97,14 +96,15 @@ class Text(HTMLParser):
 
 
 def fetch(url: str) -> dict:
-    rec = {"url": url, "at": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
-    try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-            body = r.read()
-            rec.update(status=r.status, final_url=r.geturl())
-    except Exception as exc:
-        rec.update(status=getattr(exc, "code", None), error=repr(exc)[:300])
+    rec = {"url": url, "at": now()}
+    r = get(url)
+    rec.update(status=r.status, final_url=r.final_url)
+    if r.error:
+        rec["error"] = r.error
         return rec
+    if r.truncated:
+        rec["truncated"] = True
+    body = r.body
     rec["sha256"] = hashlib.sha256(body).hexdigest()
     p = Text()
     p.feed(body.decode("utf-8", "replace"))
@@ -134,9 +134,7 @@ def main() -> int:
             print(f"{vendor:34} {rec.get('status')} {rec.get('text_chars', 0):7} "
                   f"cust {c.get('customiz', '-'):>4} conf {c.get('configur', '-'):>4} {url}", file=sys.stderr)
             time.sleep(1)
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    write_json(out, args.out)
     return 0
 
 

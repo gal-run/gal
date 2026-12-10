@@ -24,16 +24,18 @@ the cyan cube around it the harness, and the green plane above them the layer. G
 the layer we build; the first research question here, [001](research/agent-configuration/001-what-is-it-called/), asks
 what the field should call the layer itself, and answers *agent configuration*.
 
-*Governing* is meant in its technical sense. Norbert Wiener named cybernetics "from the Greek κυβερνήτης or
-steersman", recalling that "governor is derived from a Latin corruption" of the same word and that "the first
-significant paper on feedback mechanisms is an article on governors, which was published by Clerk Maxwell in 1868"
-(*Cybernetics*, 1948). Maxwell's [governor](https://doi.org/10.1098/rspl.1867.0055) is the part of a machine "by means
-of which the velocity of the machine is kept nearly uniform, notwithstanding variations in the driving-power or the
-resistance". The layer governs an agent in both senses at once: its guidance steers (text the model reads, and may or
-may not follow) and its controls regulate (values the harness enforces, whatever the model says). The same mechanisms
-can enforce compliance rules, but compliance is one use of them, not our subject. We work from the foundations and
-axioms of this kind of software, so that our research and our products still hold in thirty years and more, as we
-uncover what this software really is.
+*Governing* is meant in its technical sense. Norbert Wiener named cybernetics "from the Greek κυβερνήτης or steersman",
+recalling that "governor is derived from a Latin corruption" of the same word and that "the first significant paper on
+feedback mechanisms is an article on governors, which was published by Clerk Maxwell in 1868" (Norbert Wiener,
+*Cybernetics: or Control and Communication in the Animal and the Machine*, Introduction; Technology Press, Wiley and
+Hermann, 1948; [open-access reissue](https://doi.org/10.7551/mitpress/11810.003.0005), MIT Press, 2019). In ["On
+Governors"](https://doi.org/10.1098/rspl.1867.0055) (*Proceedings of the Royal Society of London*, 1868), Maxwell
+defines a governor as the part of a machine "by means of which the velocity of the machine is kept nearly uniform,
+notwithstanding variations in the driving-power or the resistance". The layer governs an agent in both senses at once:
+its guidance steers (text the model reads, and may or may not follow) and its controls regulate (values the harness
+enforces, whatever the model says). The same mechanisms can enforce compliance rules, but compliance is one use of them,
+not our subject. We work from the foundations and axioms of this kind of software, so that our research and our products
+still hold in thirty years and more, as we uncover what this software really is.
 
 The name began as "Governance Agentic Layer"; *governing* says what the layer does. [GAL Runtime](https://gal.run) is
 the company behind it: a runtime, because a control holds only where a program enforces it while the agent runs.

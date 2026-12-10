@@ -1,9 +1,13 @@
 #!/bin/sh
-# Checks before a push, for maintainers who turn them on: git config core.hooksPath .githooks
+# Checks before a push, for maintainers. Install the copy on main, so that checking out a branch never changes it:
+#   git config --unset core.hooksPath; hook="$(git rev-parse --git-path hooks)/pre-push"
+#   git show origin/main:.githooks/pre-push > "$hook" && chmod +x "$hook"
 # Refuses the push if a tracked file hides text from a reader or is an agent configuration file that agents would load
-# by themselves (scripts/check_hidden_text.py), or if gitleaks finds a secret anywhere in the history. Set GITLEAKS to
-# the gitleaks binary if it is not on PATH.
+# by themselves, or if gitleaks finds a secret anywhere in the history. The hidden-text check is the one on origin/main,
+# never the copy in the branch being pushed, so a change to the check cannot pass itself. Set GITLEAKS to the gitleaks
+# binary if it is not on PATH.
 set -eu
 cd "$(git rev-parse --show-toplevel)"
-python3 -I scripts/check_hidden_text.py
+git fetch --quiet origin main
+git show origin/main:scripts/check_hidden_text.py | python3 -I -
 "${GITLEAKS:-gitleaks}" git . --no-banner --redact

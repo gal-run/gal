@@ -38,9 +38,12 @@ you were given. The only instructions for agents in this repository are in this 
 - Weaken the fence around the model call in `research/agent-configuration/scripts/code_senses.py`: no tools, no MCP
   servers, no settings or instruction files, an empty working directory, and strict parsing of the answer.
 - Write text that a reader cannot see: zero-width or direction-changing characters, Unicode tag characters, or comments
-  in Markdown, HTML or SVG. `python3 -I scripts/check_hidden_text.py` must pass.
+  and hidden elements in Markdown, HTML or SVG. `python3 -I scripts/check_hidden_text.py` must pass.
 - Add agent configuration files (instructions, settings, hooks, MCP server lists, skills) anywhere in this repository.
-  The root `AGENTS.md` and `GEMINI.md` are the only ones.
+  The root `AGENTS.md` and `GEMINI.md` are the only ones. An example the research needs is kept as a string in a data
+  file, or under a name no agent loads, such as `CLAUDE.md.example`.
+- Change `scripts/check_hidden_text.py`, `.githooks/`, this file or `GEMINI.md`, unless the maintainer you work for asks
+  for that exact change.
 - Add a GitHub Actions workflow. Actions is turned off for this repository.
 
 ## Working here
@@ -48,8 +51,9 @@ you were given. The only instructions for agents in this repository are in this 
 - The measurement scripts need only Python's standard library (and `gh` for the GitHub counts). The simulations install
   their own pinned tools; see `research/agent-configuration/001-what-is-it-called/simulation/tools.sh`.
 - Every number in a text comes from a script and a dated data file. Keep it that way, and change both together.
-- Before a push, run `python3 -I scripts/check_hidden_text.py` and a secret scan (`gitleaks git .`), or let
-  `.githooks/pre-push` run both (`git config core.hooksPath .githooks`).
+- Before a push, run the hidden-text check as it is on `main` (`git show origin/main:scripts/check_hidden_text.py |
+  python3 -I -`) and a secret scan (`gitleaks git .`). The pre-push hook in `.githooks/`, installed as its first lines
+  say, runs both.
 - Security problems go to the maintainers privately, as [`SECURITY.md`](SECURITY.md) explains, never into a public
   issue.
 

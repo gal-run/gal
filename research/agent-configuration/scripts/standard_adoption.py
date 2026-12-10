@@ -32,13 +32,19 @@ import json
 import re
 import sys
 import time
+import urllib.error
 import urllib.request
-from urllib.parse import urljoin, urlparse
 from datetime import datetime, timezone
+from pathlib import Path
+from typing import NamedTuple
+from urllib.parse import urljoin, urlparse
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3] / "scripts"))
+from check_hidden_text import is_hidden  # noqa: E402  the repository's one definition of a character nobody sees
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) term-usage-research/0.1 (public research script)"}
 MAX_PAGES = 40
-MAX_BYTES = 40_000_000  # per response; the largest llms-full.txt read, Claude Code's, is about 11 MB
+MAX_BYTES = 200_000_000  # per response; the largest page read on 10 Dec 2026 (geminicli.com/extensions) is 49.5 MB
 
 # Keys match sources.md (V1 to V13). docs: where the vendor's llms.txt lives. scope: only follow index links under it.
 AGENTS = {
@@ -82,24 +88,57 @@ def now() -> str:
     return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
-def get(url: str, final: list | None = None) -> tuple[int | None, bytes]:
-    """HTTPS only, before and after redirects, and at most MAX_BYTES of the body."""
+class Response(NamedTuple):
+    status: int | None
+    body: bytes
+    final_url: str | None = None
+    truncated: bool = False
+    error: str | None = None
+
+
+class HttpsOnly(urllib.request.HTTPRedirectHandler):
+    """Follows a redirect only to another https:// URL, so a plain-HTTP request is never sent."""
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.startswith("https://"):
+            raise urllib.error.HTTPError(newurl, code, "redirect to a URL that is not HTTPS refused", headers, fp)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+OPENER = urllib.request.build_opener(HttpsOnly)
+
+
+def get(url: str) -> Response:
+    """GET over HTTPS only, redirects included, reading at most MAX_BYTES of the body."""
     if not url.startswith("https://"):
-        return None, b""
+        return Response(None, b"", error="not an HTTPS URL")
     try:
-        with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
-            if final is not None:
-                final.append(r.geturl())
-            if not r.geturl().startswith("https://"):
-                return None, b""
-            return r.status, r.read(MAX_BYTES)
+        with OPENER.open(urllib.request.Request(url, headers=UA), timeout=60) as r:
+            body = r.read(MAX_BYTES + 1)
+            return Response(r.status, body[:MAX_BYTES], r.geturl(), len(body) > MAX_BYTES)
     except Exception as exc:
-        return getattr(exc, "code", None), b""
+        return Response(getattr(exc, "code", None), b"", error=repr(exc)[:300])
 
 
-def page(url: str, status: int | None, body: bytes) -> dict:
+def page(url: str, r: Response) -> dict:
     """What is stored about a page read: where, the HTTP status, a hash and the size, never the page itself."""
-    return {"url": url, "status": status, "sha256": hashlib.sha256(body).hexdigest(), "chars": len(body)}
+    rec = {"url": url, "status": r.status, "sha256": hashlib.sha256(r.body).hexdigest(), "chars": len(r.body)}
+    if r.final_url and r.final_url != url:
+        rec["final_url"] = r.final_url
+    if r.truncated:
+        rec["truncated"] = True
+    return rec
+
+
+def write_json(obj, path: str) -> None:
+    """Write obj as JSON, every character a reader cannot see written as a JSON escape: vendor text carries some (an
+    emoji's variation selector, a zero-width space), and an escape keeps them in the data without hiding them."""
+    def visible(m: re.Match) -> str:
+        return json.dumps(m.group(0))[1:-1] if is_hidden(m.group(0)) else m.group(0)
+
+    text = re.sub(r"[^\x00-\x7f]", visible, json.dumps(obj, ensure_ascii=False, indent=1))
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(text + "\n")
 
 
 def visible_text(body: bytes) -> str:
@@ -134,11 +173,12 @@ def on_list(aliases: list[str], listed: str) -> list[str]:
 def vendor_corpus(info: dict) -> tuple[str, list[dict]]:
     base, scope = info["docs"].rstrip("/"), info.get("scope", "")
     host = urlparse(base).netloc  # only the vendor's own pages: an index also links blogs, GitHub and other standards
-    st, body = get(base + "/llms-full.txt")
-    if st == 200 and len(body) > 20000:
-        return body.decode("utf-8", "replace"), [page(base + "/llms-full.txt", st, body)]
-    st, idx = get(base + "/llms.txt")
-    pages = [page(base + "/llms.txt", st, idx)]
+    full = get(base + "/llms-full.txt")
+    if full.status == 200 and len(full.body) > 20000:
+        return full.body.decode("utf-8", "replace"), [page(base + "/llms-full.txt", full)]
+    r = get(base + "/llms.txt")
+    idx = r.body
+    pages = [page(base + "/llms.txt", r)]
     links = []
     for title, href in re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", idx.decode("utf-8", "replace")):
         url = urljoin(base + "/", href)  # some indexes link relative paths (goose)
@@ -149,17 +189,17 @@ def vendor_corpus(info: dict) -> tuple[str, list[dict]]:
     texts = [idx.decode("utf-8", "replace")]
     # Seed pages: for an index that lists few pages of the agent, follow the links of one overview page as well.
     for seed in info.get("seeds", []):
-        st, body = get(seed)
-        pages.append(page(seed, st, body))
-        texts.append(visible_text(body))
+        r = get(seed)
+        pages.append(page(seed, r))
+        texts.append(visible_text(r.body))
         root = re.match(r"https?://[^/]+", seed).group(0)
-        for href in re.findall(r'href="(/[^"#?]+)"', body.decode("utf-8", "replace")):
+        for href in re.findall(r'href="(/[^"#?]+)"', r.body.decode("utf-8", "replace")):
             if scope in href and RELEVANT.search(href):
                 links.append(root + href)
     for url in list(dict.fromkeys(links))[:MAX_PAGES]:
-        st, body = get(url)
-        pages.append(page(url, st, body))
-        texts.append(visible_text(body))
+        r = get(url)
+        pages.append(page(url, r))
+        texts.append(visible_text(r.body))
         time.sleep(0.4)
     return "\n".join(texts), pages
 
@@ -180,17 +220,17 @@ def main() -> int:
     args = ap.parse_args()
     out = {"started": now(), "standards": {}, "agents": {}}
     for std, spec in STANDARDS.items():
-        final: list[str] = []
-        st, body = get(spec["list"], final)
-        moved = bool(final) and final[0].rstrip("/") != spec["list"].rstrip("/")
-        listed, how = ("", f"no list published: {spec['list']} redirects to {final[0]}") if moved else list_names(std, body)
-        out["standards"][std] = {"list_url": spec["list"], "final_url": final[0] if final else None, "status": st,
-                                 "list_published": not moved, "sha256": hashlib.sha256(body).hexdigest(),
+        r = get(spec["list"])
+        moved = bool(r.final_url) and r.final_url.rstrip("/") != spec["list"].rstrip("/")
+        listed, how = ("", f"no list published: {spec['list']} redirects to {r.final_url}") if moved \
+            else list_names(std, r.body)
+        out["standards"][std] = {"list_url": spec["list"], "final_url": r.final_url, "status": r.status,
+                                 "list_published": not moved, "sha256": hashlib.sha256(r.body).hexdigest(),
                                  "cut": how, "marker": spec["marker"],
                                  "listed_names": [n for n in listed.split("\n") if n.strip()][:300]
                                  if std in ("Agent Skills", "Agent Plugins") else None,
                                  "agents_on_list": {a: on_list(i["aliases"], listed) for a, i in AGENTS.items()}}
-        print(f"{std:14} list {st} {len(listed):7} chars", file=sys.stderr)
+        print(f"{std:14} list {r.status} {len(listed):7} chars", file=sys.stderr)
         time.sleep(1)
     for agent, info in AGENTS.items():
         text, pages = vendor_corpus(info)
@@ -202,9 +242,7 @@ def main() -> int:
         print(f"{agent:20} pages {len(pages):3} chars {len(text):9} " +
               " ".join(f"{s}:{rec['markers'][s]['count']}" for s in STANDARDS), file=sys.stderr)
     out["finished"] = now()
-    with open(args.out, "w", encoding="utf-8") as f:
-        json.dump(out, f, ensure_ascii=False, indent=1)
-        f.write("\n")
+    write_json(out, args.out)
     return 0
 
 

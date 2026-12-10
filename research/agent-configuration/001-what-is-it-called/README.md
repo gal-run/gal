@@ -197,8 +197,9 @@ matching six umbrella phrases was downloaded ([`scripts/arxiv_entries.py`](../sc
 entries, 372 unique) and each literal use (329) was coded for its sense from a window of text around it, using a written
 [codebook](../scripts/codebook-sense.md): **C** the configuration layer, **S** a setup or experimental condition, **M**
 a multi-agent structure, **O** other. Two coders labelled all uses independently: coder A, the AI assistant that ran
-this study, and coder B, a separate headless Claude Sonnet 5.5 run that saw only the codebook and the windows, with no
-tools, settings or instruction files ([`code_senses.py`](../scripts/code_senses.py)). They agreed on 90.6% of the senses
+this study, and coder B, a separate headless Claude Sonnet 5.5 run that was given only the codebook and the windows as
+its task, with no tools, settings or instruction files (Claude Code still adds its own system prompt, the date, the
+platform and the signed-in account) ([`code_senses.py`](../scripts/code_senses.py)). They agreed on 90.6% of the senses
 (Cohen's kappa 0.85) and on the coding-agent flag with kappa 0.86. The study's assistant then settled every row where
 coder A differed from either run of coder B (below), against the full abstract. The adjudicator is also coder A, so the
 adjudication is not independent; both coders' labels are published so that it can be checked.

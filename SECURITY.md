@@ -13,7 +13,8 @@ secrets, and data altered to mislead.
 ## How this repository protects itself
 
 **Enforced by GitHub.** These hold whatever a model or a contributor does. The settings are code in
-[`infra/terraform/main.tf`](infra/terraform/main.tf) and are read back after every change.
+[`infra/terraform/main.tf`](infra/terraform/main.tf); after every change, `terraform plan` shows no difference between
+that code and the live settings.
 
 | Risk | Control |
 |---|---|
@@ -29,14 +30,17 @@ secrets, and data altered to mislead.
 |---|---|---|
 | arXiv text steers the model that codes it | the model call has no tools, MCP servers, settings, hooks or instruction files, runs in an empty directory, stops if the call fails, and keeps only well-formed labels for the rows it was sent | [`code_senses.py`](research/agent-configuration/scripts/code_senses.py) |
 | A download is swapped | Blender is checked against the SHA-256 recorded in the script, the Python packages (wheels only) against the hashes in `requirements.txt`; the five Debian libraries Blender needs on a headless server come through apt, which checks them against the distribution's signed index | [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh), [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt) |
-| A measurement script is led off to another site | it reads only HTTPS pages on each vendor's own host, and a bounded number of bytes from each | [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py) |
+| A measurement script is led off to another site | it requests only HTTPS URLs and refuses a redirect to plain HTTP before following it; it follows an index's links only on the vendor's own host, stores where each redirect ended, and reads at most 200 MB of a response, marking any it cut short | [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py), and [`vendor_docs.py`](research/agent-configuration/scripts/vendor_docs.py), which uses its fetching |
 
-**Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off); a maintainer runs them, or
-has them run on every push with `git config core.hooksPath .githooks` ([`.githooks/pre-push`](.githooks/pre-push)).
+**Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off). A maintainer runs them, or
+installs [`.githooks/pre-push`](.githooks/pre-push) from `main` to run them on every push; its first lines say how. The
+hidden-text check always runs as it is on `main`, never as the copy in a branch, because a pull request that changed the
+check would otherwise pass itself. A change to the check, the hook, `AGENTS.md` or `GEMINI.md` is read line by line by a
+maintainer before it is merged.
 
 | Risk | Check |
 |---|---|
-| A file hides text from a reader (invisible or direction-changing characters, comments in Markdown, HTML or SVG) | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py) |
+| A file hides text from a reader: invisible or direction-changing characters (in its text or its name), comments, hidden or scripted elements in Markdown, HTML or SVG, NUL bytes, symbolic links | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I -` |
 | A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script: the only such files allowed are the root `AGENTS.md` and `GEMINI.md` |
 | A secret is committed | a gitleaks scan of the history |
 
@@ -60,5 +64,6 @@ whatever it does.
   headless Debian or Ubuntu server, five libraries through apt, check each as above, and install them under
   `~/.local/opt`. None of it needs root.
 - Review a pull request before you open its checkout with an AI agent: agent configuration files in it (instructions,
-  settings, hooks, MCP servers) would be loaded as soon as the agent starts. `scripts/check_hidden_text.py` lists them.
+  settings, hooks, MCP servers) would be loaded as soon as the agent starts. Run in the checkout, `git show
+  origin/main:scripts/check_hidden_text.py | python3 -I -` lists them.
 - If you point an AI agent at this repository, keep its permission prompts on: the data holds text written by strangers.

@@ -2,12 +2,11 @@
 
 <p align="center"><img src="poster.jpg" alt="A frame of the video at 15.5 seconds: four galaxies of lights, labelled 52 the configuration layer, 25 something else, 177 an experimental setup and 75 a multi-agent structure, under the caption: Two AI coders labelled what each use means" width="432"></p>
 
-A 26-second video of the measurement in [section 2.5](../../README.md#25-what-the-phrases-actually-mean) of question
-001. Every light is one coded use of "agent configuration" or one of five phrases like it in a 2025 or 2026 arXiv
-     abstract (329 uses in 323 abstracts). The lights appear in the order the abstracts were submitted, rising up a time
-     axis, then fly into four galaxies, one per meaning the two coders found: the configuration layer (green), an
-     experimental setup, a multi-agent structure, and something else. The camera ends on the green one: 52 of the 329
-     uses.
+A 26-second video of the measurement in [section 2.5](../../README.md#25-what-the-phrases-actually-mean) of
+question 001. Every light is one coded use of "agent configuration" or one of five phrases like it in a 2025 or 2026
+arXiv abstract (329 uses in 323 abstracts). The lights appear in the order the abstracts were submitted, rising up a
+time axis, then fly into four galaxies, one per meaning the two coders found: the configuration layer (green), an
+experimental setup, a multi-agent structure, and something else. The camera ends on the green one: 52 of the 329 uses.
 
 ## What is data and what is not
 
@@ -40,7 +39,7 @@ and runs the three steps:
 
 To look at a few frames before a full render, with the same pinned tools (from `research/agent-configuration`):
 
-```sh
+```bash
 SIM=001-what-is-it-called/simulation/four-meanings WORK=/tmp/sim
 source $SIM/../tools.sh && setup
 run_blender -P $SIM/scene.py -- $SIM/particles-20261210.json $WORK --frames 120,466
@@ -49,7 +48,7 @@ run_blender -P $SIM/scene.py -- $SIM/particles-20261210.json $WORK --frames 120,
 
 The poster is frame 466 (15.5 s), scaled down:
 
-```sh
+```bash
 "$VENV/bin/python" -c "from PIL import Image; Image.open('$WORK/preview/0466.png').convert('RGB').resize((540, 675),
 Image.LANCZOS).save('$SIM/poster.jpg', quality=85, optimize=True, progressive=True)"
 ```
