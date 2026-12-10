@@ -35,9 +35,9 @@ and those of every annotated tag REV leads through), or the files and folders gi
     well-formed XML, DOCTYPEs and processing instructions. So is text the image does not draw visibly: text outside
     a text element, text where SVG does not draw it (inside defs, a shape, a gradient or another text element), and
     text with display none, visibility hidden, an opacity near 0, no visible fill or stroke, a gradient fill, or a
-    drawn size, after every transform and the viewBox (fitted to 1000 px when the image has no absolute width and
-    height), under 4 px or over 1000 px, counting what it inherits from the elements around it; an outline counts as
-    visible from 0.5 px;
+    drawn size, after every transform and the viewBox (shrunk to fit 1000 px, never enlarged, when the image has no
+    absolute width and height), under 4 px or over 1000 px, counting what it inherits from the elements around it; an
+    outline counts as visible from 0.5 px;
   - agent configuration files: files that AI coding agents load by themselves when they open a checkout (instruction
     files such as CLAUDE.md or .cursorrules, settings, hooks, MCP server lists, skills), matched without regard to
     case, as macOS and Windows checkouts match them. The only ones allowed are the root AGENTS.md and GEMINI.md,
@@ -235,15 +235,15 @@ def font_size(value: str, parent: float) -> float:
 
 def scale(props: dict, root: bool) -> float:
     """The least factor by which an element scales what it holds: the smaller factor of each scale() in its
-    transform and, for the root, of its viewBox fitted to its width and height (to a DISPLAY box when it has no
-    absolute width and height, as a page that shows it sets the size)."""
+    transform and, for the root, of its viewBox fitted to its width and height. Without an absolute width and height
+    the page that shows the image sets its size: the viewBox is then shrunk to fit a DISPLAY box, never enlarged."""
     f = 1.0
     for args in re.findall(r"scale\s*\(([^)]*)\)", props.get("transform", "")):
         f *= min(abs(float(n)) for n in re.findall(NUMBER, args))
     if root and "viewBox" in props:
         box = [float(n) for n in re.findall(NUMBER, props["viewBox"])]
         size = [re.fullmatch(rf"({NUMBER})(?:px)?", props.get(k, "")) for k in ("width", "height")]
-        w, h = (float(m.group(1)) for m in size) if all(size) else (DISPLAY, DISPLAY)
+        w, h = (float(m.group(1)) for m in size) if all(size) else (min(DISPLAY, box[2]), min(DISPLAY, box[3]))
         f *= min(w / box[2], h / box[3]) if box[2] > 0 and box[3] > 0 else 0.0  # an empty viewBox draws nothing
     return f if math.isfinite(f) else math.inf
 
