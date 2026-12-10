@@ -40,7 +40,7 @@ def main() -> int:
                                  "sense": sense, "coding_agent": coding == "y"})
     uses.sort(key=lambda u: (u["published"], u["phrase"], u["arxiv"]))
     senses = Counter(u["sense"] for u in uses)
-    a, b = (load(str(DATA / f"senses-coder-{c}-20261210.tsv")) for c in "ab")
+    a, b = (load(str(DATA / f"senses-coder-{c}-20261210.tsv")) for c in ("a", "b-isolated"))
     common = sorted(set(a) & set(b))
     out = {"source": "001-what-is-it-called/data/senses-adjudicated-20261210.tsv and arxiv-entries-20261210.json",
            "uses": len(uses), "abstracts": len({u["arxiv"] for u in uses}), "senses": dict(senses), "phrases": dict(Counter(u["phrase"] for u in uses)),

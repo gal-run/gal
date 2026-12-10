@@ -19,13 +19,13 @@ physically?** The name follows from that.
 Evidence in this section: vendor primary documentation and specifications, read 10 Dec 2026 (V1 to V3, S1 to S4),
 P5's definition of a harness, and one benchmark's published results (B1, B2).
 
-**1.1 An agent is a model inside a harness.** The model is a fixed set of weights. It sees one thing: the input of a single
-call, its *context* (P4 v5 uses the word in exactly this sense). Everything else, such as the loop that calls the model
-again, the tools, what is put into the context and what is allowed to happen, is done by the program around it. Claude
-Code's documentation says it plainly: "Claude Code is the harness, and Claude is the model inside it" (quoted in P5).
-P5 gives the necessary and sufficient parts of a harness: **T1** a loop of reasoning, action and observation, **T2** a
-tool interface, **T3** context management ("what enters and leaves the model's window") and **T4** control mechanisms
-("limits, verification, and deterministic actions").
+**1.1 An agent is a model inside a harness.** The model is a fixed set of weights. It sees one thing: the input of a
+single call, its *context* (P4 v5 uses the word in exactly this sense). Everything else, such as the loop that calls the
+model again, the tools, what is put into the context and what is allowed to happen, is done by the program around it.
+Claude Code's documentation says it plainly: "Claude Code is the harness, and Claude is the model inside it" (quoted in
+P5). P5 gives the necessary and sufficient parts of a harness: **T1** a loop of reasoning, action and observation,
+**T2** a tool interface, **T3** context management ("what enters and leaves the model's window") and **T4** control
+mechanisms ("limits, verification, and deterministic actions").
 
 Benchmarks already measure the agent, not the model. Artificial Analysis's Coding Agent Index (B1, B2): "Each public
 row is an agent variant, not a model. We report settings that change behavior, including reasoning settings, as
@@ -53,8 +53,9 @@ The vendors draw the same line between guidance and control in their own words:
 - Claude Code: CLAUDE.md files are context; "They aren't enforced configuration." An instruction such as "never edit
   `.env`" in CLAUDE.md or a skill "is a request, not a guarantee." Hooks give "deterministic control: certain actions
   always happen rather than relying on the LLM to choose to run them" (V1).
-- GitHub Copilot: "Instructions guide the model, but do not guarantee that it will follow every rule." Hooks are different:
-  "Unlike skills and custom instructions, which guide the model through prompts, hooks execute code at defined events" (V3).
+- GitHub Copilot: "Instructions guide the model, but do not guarantee that it will follow every rule." Hooks are
+  different: "Unlike skills and custom instructions, which guide the model through prompts, hooks execute code at
+  defined events" (V3).
 - P5 makes it the definition of control: a control mechanism counts only if "its effectiveness does not depend on the
   model choosing to cooperate."
 
@@ -62,10 +63,10 @@ The vendors draw the same line between guidance and control in their own words:
 depends on it.
 
 - **Text concatenates.** Claude Code: "All discovered files are concatenated into context rather than overriding each
-  other", and when they conflict, "Claude may follow either one" (V1). Codex concatenates AGENTS.md files from the project
-  root down to the working directory; closer files win only because "they appear later in the combined prompt" (V2).
-  AGENTS.md itself says the closest file "takes precedence" (S1). Three readers, three different semantics for the same
-  file, and in all three a conflict is settled by the model, not by the program.
+  other", and when they conflict, "Claude may follow either one" (V1). Codex concatenates AGENTS.md files from the
+  project root down to the working directory; closer files win only because "they appear later in the combined prompt"
+  (V2). AGENTS.md itself says the closest file "takes precedence" (S1). Three readers, three different semantics for the
+  same file, and in all three a conflict is settled by the model, not by the program.
 - **Settings override by key.** Claude Code "uses the value from the highest level that sets it", in a fixed order
   (managed, command line, project local, shared project, user), and merges lists such as `permissions.allow` (V1).
   This is ordinary, deterministic configuration precedence.
@@ -73,12 +74,12 @@ depends on it.
 **1.4 The context half has a budget.** Context is finite and costs money, so the text half is loaded in stages. Agent
 Skills load about 100 tokens of name and description per skill at start, the body (under 5,000 tokens recommended) when
 the skill is used, and resources only when needed (S2). Codex stops adding AGENTS.md text at 32 KiB by default (V2).
-Claude Code cuts a skill's listing at 1,536 characters (V1). Size and load timing are properties of this configuration in a
-way they never are for a settings file.
+Claude Code cuts a skill's listing at 1,536 characters (V1). Size and load timing are properties of this configuration
+in a way they never are for a settings file.
 
 **What it is, then.** One layer: the files and settings, written by people, that a harness reads. It has two halves that
-behave differently, **guidance** (text for the model, probabilistic, concatenated, budgeted) and **controls** (values for
-the harness, deterministic, overridden by precedence), plus tools, loop shape and packaging.
+behave differently, **guidance** (text for the model, probabilistic, concatenated, budgeted) and **controls** (values
+for the harness, deterministic, overridden by precedence), plus tools, loop shape and packaging.
 
 ## 2. What it is called today
 
@@ -97,10 +98,9 @@ pages); on the same pages "configur*" is the more frequent word for 7 of the 13 
 | **context engineering** | goose | |
 | **features** | Kiro (the sidebar group) | |
 
-So "customize" leads with 6 clear uses (8 with weak ones), "configuration" has 2 clear uses (4 with weak ones), and Codex
-appears in both. The always-on instruction file has as many names: CLAUDE.md, AGENTS.md,
-GEMINI.md, "custom instructions", "steering", "rules", "goosehints", "instructions". The one name almost everyone reads is
-AGENTS.md.
+So "customize" leads with 6 clear uses (8 with weak ones), "configuration" has 2 clear uses (4 with weak ones), and
+Codex appears in both. The always-on instruction file has as many names: CLAUDE.md, AGENTS.md, GEMINI.md, "custom
+instructions", "steering", "rules", "goosehints", "instructions". The one name almost everyone reads is AGENTS.md.
 
 ### 2.2 Research papers
 
@@ -120,8 +120,8 @@ engineering**. Later 2026 papers (P6 to P9, section 2.4) use "configuration" for
 ### 2.3 Standards
 
 There is no standard for the whole set and no name for it. Each standard covers one part: AGENTS.md (instruction files),
-Agent Skills (skills), MCP (tools), all three now under the Agentic AI Foundation (S1 to S3, S5, S6), and Agent Plugins 1.0
-(a package of skills and MCP servers, maintained by an independent committee; hooks, commands, agents and rules are
+Agent Skills (skills), MCP (tools), all three now under the Agentic AI Foundation (S1 to S3, S5, S6), and Agent Plugins
+1.0 (a package of skills and MCP servers, maintained by an independent committee; hooks, commands, agents and rules are
 "too client-specific" for version 1) (S4). Settings, permissions, hooks and subagents have no shared format at all.
 
 ### 2.4 How often each word is used
@@ -155,34 +155,37 @@ sample titles are in [`data/term-usage-20261210.json`](data/term-usage-20261210.
 | agent plugins | 0 | 0 | 2 | 0 | 4 | 29 | 42,852 |
 | agent settings | 57 | 134 | 265 | 1 | 1 | 4 | 26,672 |
 
-Measured 2026-12-10T08:29:38Z to 2026-12-10T08:37:24Z. arXiv: computer-science categories, by submission year; HN: stories and comments, by year; GitHub: repositories whose name, description or README contains the phrase.
+Measured 2026-12-10T08:29:38Z to 2026-12-10T08:37:24Z. arXiv: computer-science categories, by submission year; HN:
+stories and comments, by year; GitHub: repositories whose name, description or README contains the phrase.
 
 What the numbers say, read together with the sample titles stored in the data file:
 
-- **"Agent configuration" is the umbrella phrase research uses for this layer, but most of its uses mean something else**
-  (section 2.5): of 173 papers in 2026, 31 use it for the configuration layer, against 1 for "agent customization". The
-  layer uses rose from 8 in 2025 to 31 in 2026, and from 1 to 16 in papers about coding agents. Examples: "Instruction Adherence in Coding Agent **Configuration Files**"
-  (P6), "Who Delegates to AI? Evidence from **Agent Configurations** in Github" (P8), "Agentic **Configuration Management**"
-  (P7). P9, "Scanning the Harness: **Configuration** Exposures in AI Coding-Agent Supply Chains", uses the two words exactly
-  as this paper proposes: the harness is the program, the instructions, skills, hooks, tool-server declarations and
-  subagent definitions are its configuration.
-- **"Agent customization" is almost unused outside vendor menus**: 5 papers and 5 Hacker News mentions in 2026, against 173
-  and 26 for "agent configuration". The vendors' favourite word has not reached the people who write and talk about the
-  subject.
-- **"Harness" is the fastest-rising word**: "agent harness" went from 4 papers in 2025 to 634 in 2026 and from 24 to 1,185
-  Hacker News mentions; "harness engineering" from 2 to 334 on Hacker News. "Context engineering" peaked on Hacker News in
-  2025 (478) and fell in 2026 (357). The practice is being renamed from context to harness, which matches section 1: the
-  practice now covers controls, not only context.
-- **"Harness configuration" appeared in 2026** (0 papers before, 54 in 2026), but 45 of its 50 literal uses mean a pairing
-  of model and harness in a benchmark ("18 model-harness configurations"), not the files people write (section 2.5).
+- **"Agent configuration" is the umbrella phrase research uses for this layer, but most of its uses mean something
+  else** (section 2.5): of 173 papers in 2026, 31 use it for the configuration layer, against 1 for "agent
+  customization". The layer uses rose from 8 in 2025 to 31 in 2026, and from 1 to 16 in papers about coding agents.
+  Examples: "Instruction Adherence in Coding Agent **Configuration Files**" (P6), "Who Delegates to AI? Evidence from
+  **Agent Configurations** in Github" (P8), "Agentic **Configuration Management**" (P7). P9, "Scanning the Harness:
+  **Configuration** Exposures in AI Coding-Agent Supply Chains", uses the two words exactly as this paper proposes: the
+  harness is the program, the instructions, skills, hooks, tool-server declarations and subagent definitions are its
+  configuration.
+- **"Agent customization" is almost unused outside vendor menus**: 5 papers and 5 Hacker News mentions in 2026, against
+  173 and 26 for "agent configuration". The vendors' favourite word has not reached the people who write and talk about
+  the subject.
+- **"Harness" is the fastest-rising word**: "agent harness" went from 4 papers in 2025 to 634 in 2026 and from 24 to
+  1,185 Hacker News mentions; "harness engineering" from 2 to 334 on Hacker News. "Context engineering" peaked on Hacker
+  News in 2025 (478) and fell in 2026 (357). The practice is being renamed from context to harness, which matches
+  section 1: the practice now covers controls, not only context.
+- **"Harness configuration" appeared in 2026** (0 papers before, 54 in 2026), but 45 of its 50 literal uses mean a
+  pairing of model and harness in a benchmark ("18 model-harness configurations"), not the files people write (section
+  2.5).
 
 Limits of this measurement:
 
-- **The search engines merge word forms.** "agent configuration" and "agentic configuration" return the same arXiv counts
-  (5, 43, 173) and almost the same GitHub count, so arXiv and GitHub match stems, not exact phrases. Read each row as a
-  word family.
-- **Some phrases have older, unrelated senses.** "agent settings" (265 papers in 2026) is mostly reinforcement learning and
-  economics; "agent configuration" before 2025 is mostly multi-agent systems. The 2026 sample titles of "agent
+- **The search engines merge word forms.** "agent configuration" and "agentic configuration" return the same arXiv
+  counts (5, 43, 173) and almost the same GitHub count, so arXiv and GitHub match stems, not exact phrases. Read each
+  row as a word family.
+- **Some phrases have older, unrelated senses.** "agent settings" (265 papers in 2026) is mostly reinforcement learning
+  and economics; "agent configuration" before 2025 is mostly multi-agent systems. The 2026 sample titles of "agent
   configuration" are on this subject; the counts are still upper bounds.
 - **GitHub repository counts are weak evidence.** GitHub's search is fuzzy and counts every repository that mentions the
   words anywhere in a README (479,139 for "agent skills"). They are kept for completeness and not used in the argument.
@@ -191,13 +194,23 @@ Limits of this measurement:
 
 Counts overstate use. arXiv matches word stems and a phrase can mean other things, so every 2025 and 2026 arXiv entry
 matching six umbrella phrases was downloaded ([`scripts/arxiv_entries.py`](../scripts/arxiv_entries.py), M2: 378
-entries, 372 unique) and each literal use (329) was coded for its sense from a window of text around it, using a
-written [codebook](../scripts/codebook-sense.md): **C** the configuration layer, **S** a setup or experimental condition,
-**M** a multi-agent structure, **O** other. Two coders labelled all uses independently (the assistant that ran this
-study, and a separate headless Claude Sonnet run that saw only the codebook and the windows): 90.9% agreement, Cohen's
-kappa 0.86 for the sense and 0.83 for the coding-agent flag. Every disagreement was then resolved against the full
-abstract. The labels are in [`data/`](data/) (coder A, coder B, adjudicated). [`simulation/`](simulation/) renders this measurement as a
-26-second video: one light per coded use, in date order, gathering into the four senses.
+entries, 372 unique) and each literal use (329) was coded for its sense from a window of text around it, using a written
+[codebook](../scripts/codebook-sense.md): **C** the configuration layer, **S** a setup or experimental condition, **M**
+a multi-agent structure, **O** other. Two coders labelled all uses independently: coder A, the AI assistant that ran
+this study, and coder B, a separate headless Claude Sonnet 5.5 run that saw only the codebook and the windows, with no
+tools, settings or instruction files ([`code_senses.py`](../scripts/code_senses.py)). They agreed on 90.6% of the senses
+(Cohen's kappa 0.85) and on the coding-agent flag with kappa 0.86. The study's assistant then settled every row where
+coder A differed from either run of coder B (below), against the full abstract. The adjudicator is also coder A, so the
+adjudication is not independent; both coders' labels are published so that it can be checked.
+
+All labels are in [`data/`](data/): coder A, coder B (`senses-coder-b-isolated-20261210.tsv`), the adjudicated labels,
+and a first run of coder B (`senses-coder-b-20261210.tsv`) that lacked the isolation: the operator's own instructions
+were in its context. The isolated run agrees with the first on 93.3% of the senses (kappa 0.90). Its 15 new
+disagreements with coder A (11 senses, 4 coding-agent flags) were all settled in coder A's favour, so no adjudicated
+label changed. On 12 rows (4 senses, 8 coding-agent flags) the adjudicated label differs from the one coder A and the
+isolated coder B agree on: in each, the first run of coder B disagreed with them, and the full abstract supported its
+label. [`simulation/four-meanings/`](simulation/four-meanings/) renders this measurement as a 26-second video: one
+light per coded use, in date order, gathering into the four senses.
 
 | Phrase | Year | arXiv hits | literal uses | C layer | S setup | M multi-agent | O other | C share |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -308,10 +321,14 @@ Set before choosing, from section 1:
 | customization(s) | yes | partly: also means themes and key bindings (Zed's "Customization" section) | yes | the most common vendor word (6 clear uses of 13, 8 with weak ones), but almost unused elsewhere: 5 papers and 5 HN mentions in 2026 | weak: it suggests a personal tweak, and nobody speaks of reviewing or releasing customizations | the strongest alternative |
 | **configuration** | yes: P4's eight configuration mechanisms include hooks, settings and MCP | partly: Claude Code's "Configuration" section means settings only, and about four in five uses of "agent configuration" in papers mean an experimental setup or a multi-agent structure (section 2.5) | yes | the umbrella phrase of 2026 research (173 papers, P4, P6 to P9); 2 clear vendor uses (Codex, Gemini CLI) | **strong**: configuration management, configuration as code, version-controlled configuration | **recommended** |
 
+"Governance connotation" means compliance and organizational policy, the everyday sense of the word. The
+*governing* in GAL's name is the technical sense, steering and regulating, which the repository's
+[README](../../../README.md#what-is-gal) explains.
+
 ### 3.3 Answer
 
-**Agent configuration**: everything a person or an organization writes, outside the model's weights and the harness's code,
-that changes what an agent reads, what it can do, or what it is allowed to do.
+**Agent configuration**: everything a person or an organization writes, outside the model's weights and the harness's
+code, that changes what an agent reads, what it can do, or what it is allowed to do.
 
 The words around it, each with one meaning:
 
@@ -324,29 +341,32 @@ The words around it, each with one meaning:
 | **harness engineering** | the practice of shaping an agent through its harness and its configuration (P4 v5, W1 to W4) |
 | **plugin** | a package of agent configuration that installs as one unit (S4, V1) |
 
-An analogy that holds: Terraform is the program, and its `.tf` files are "a Terraform configuration" (W6). The harness is the program; agent configuration is what people write
-for it. The person most often credited with "harness engineering" (W1) built Terraform.
+An analogy that holds: Terraform is the program, and its `.tf` files are "a Terraform configuration" (W6). The harness
+is the program; agent configuration is what people write for it. The person most often credited with "harness
+engineering" (W1) built Terraform.
 
 ### 3.4 Strongest evidence against
 
-- **Most vendors say "customize"** (6 clear uses of 13 loaded, 8 with weak ones; "configuration" has 2 and 4). If the market settles on one word, it is more likely to be that
-  one. The case for "configuration" rests on coverage, the research literature and the lifecycle organizations need, not on
-  vendor counts.
+- **Most vendors say "customize"** (6 clear uses of 13 loaded, 8 with weak ones; "configuration" has 2 and 4). If the
+  market settles on one word, it is more likely to be that one. The case for "configuration" rests on coverage, the
+  research literature and the lifecycle organizations need, not on vendor counts.
 - **"Configuration" already means "settings" inside Claude Code**, the most-used agent in P4's sample (1,297 of 2,853
   repositories). Readers from that tool may hear "settings only". The definition above has to travel with the word.
 - **Most uses of "agent configuration" in papers mean something else** (81% in 2026, section 2.5): an experimental
   setup or a multi-agent structure. The term has to travel with its definition, and papers describing experimental
   conditions would help readers by saying "setup" or "model-harness pair" instead, or, as one benchmark does,
   "agent variant" (B2).
-- **"Harness engineering" is rising fastest** (section 2.4) and the leading paper adopted it. It names the practice well;
-  it does not name the files, which is why both terms are kept.
+- **"Harness engineering" is rising fastest** (section 2.4) and the leading paper adopted it. It names the practice
+  well; it does not name the files, which is why both terms are kept.
 
 ### 3.5 What would change this answer
 
-- A common standard (AAIF, Agent Plugins, or a vendor majority) names the whole layer with another word. Names follow use.
-- A rerun of the measurement in section 2.4 six months from now shows "agent configuration" falling while another umbrella
-  term rises.
-- Practitioners asked directly overwhelmingly use another word (a poll is planned with the post that announces this question).
+- A common standard (AAIF, Agent Plugins, or a vendor majority) names the whole layer with another word. Names follow
+  use.
+- A rerun of the measurement in section 2.4 six months from now shows "agent configuration" falling while another
+  umbrella term rises.
+- Practitioners asked directly overwhelmingly use another word (a poll is planned with the post that announces this
+  question).
 
 ## 4. What this means for the next questions
 
@@ -354,16 +374,18 @@ Section 2.6 shows that the controls half is exactly the part no open standard co
 skills and MCP servers: a package format cannot make portable what the layer beneath it does not define. Every existing
 standard began as a format one vendor or a small coalition already shipped and became neutral only after competitors
 adopted it; the controls half has no such starting point, and the Agentic AI Foundation's policy projects enforce
-controls outside the harness instead. Where a standard exists, adoption follows fast: MCP, AGENTS.md and Agent Skills are
-supported by all 13 agents measured, Agent Plugins by six within eight months. Section 1.3 already shapes question 006: **a standard for the guidance half can fix file names, locations, formats and
-load order, but it cannot guarantee an effect**, because the model settles conflicts. Only the controls half can be given
-guaranteed semantics. Question 002 builds the taxonomy of mechanisms on the four harness parts used here.
+controls outside the harness instead. Where a standard exists, adoption follows fast: MCP, AGENTS.md and Agent Skills
+are supported by all 13 agents measured, Agent Plugins by six within eight months. Section 1.3 already shapes question
+006: **a standard for the guidance half can fix file names, locations, formats and load order, but it cannot guarantee
+an effect**, because the model settles conflicts. Only the controls half can be given guaranteed semantics. Question 002
+builds the taxonomy of mechanisms on the four harness parts used here.
 
 ## Limitations
 
 - Vendor documentation changes monthly; every page was read once, on 10 December 2026.
 - Two important vendors (Cursor, JetBrains) could not be loaded and are missing from the vendor count.
-- Some long pages and papers came back only partly verbatim; claims drawn from the rest are marked in [sources.md](sources.md).
+- Some long pages and papers came back only partly verbatim; claims drawn from the rest are marked in
+  [sources.md](sources.md).
 - Phrase counts measure use of a phrase in any sense; see the notes in section 2.4.
 - Adoption (section 2.6) is read from what vendors document and what standards list; both can lag the software, and one
   coder (the assistant that ran this study) judged whether each mention describes support. Every judgement is quoted

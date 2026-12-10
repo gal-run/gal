@@ -17,7 +17,7 @@
   "harness configuration": 50
  },
  "configuration_layer_coding_agent": 20,
- "kappa_sense": 0.86,
+ "kappa_sense": 0.85,
  "first": "2025-01-27",
  "last": "2026-12-08",
  "particles": [
