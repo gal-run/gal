@@ -8,15 +8,24 @@ each page's own h1 to h3 headings outside the navigation: an overview page shows
 the first page and the EXTRA pages it also stores every navigation element (nav or aside) holding at least five links,
 as an indented outline: one line per link or label, indented by nesting, labels that are not links marked "# ", and the
 link the page marks as current (aria-current, such as the open tab) marked "* ". Many sites render their sidebar with
-JavaScript, which is why a browser renders the page. It also stores the outline of the vendor's llms.txt (its "#"
-headings and the titles of the pages listed under them), which several sites publish as an index of their documentation.
-Only navigation labels and headings are stored, never page text.
+JavaScript, which is why a browser renders the page. Groups that the page shows collapsed are kept, since they are part
+of the navigation; a cookie dialog's headings can be stored with the page's (Kiro's are), and the coder ignores them.
 
-Needs a Chrome or Chromium binary that supports --headless and --dump-dom; set CHROME to its path (default: the headless
-shell that Playwright installs; the run of 10 December 2026 used Chrome for Testing's headless shell, whose version the
-output records). The browser runs with a fresh profile in a temporary folder and keeps its sandbox; on a host where the
-sandbox cannot start (no unprivileged user namespaces), CHROME_NO_SANDBOX=1 turns it off, and the output records that it
-was off.
+It also stores the outline of the vendor's llms.txt, which several sites publish as an index of their documentation: its
+"#" headings, and the titles of the pages listed under them, indented one step below their heading. Fenced code is
+skipped, and only the index is read: some sites append their whole documentation, and the index ends at the first "---"
+line or second level-1 heading, where the first page begins (the output records the line). A response that is an HTML
+page is recorded as an error, not as an llms.txt. Only navigation labels and headings are stored, never page text.
+
+For every page it records where the HTTP redirects ended (final_url, from a plain request made just before
+rendering; a redirect made by the page's script is not seen) and, when the browser fails, exits with an error or times
+out, the error, so that a failed page is never stored as an empty one.
+
+Needs a Chrome or Chromium binary that supports --headless and --dump-dom; set CHROME to its path (the run of 10
+December 2026 used Chrome for Testing's headless shell, whose version the output records). The browser runs
+third-party pages and their JavaScript, with a fresh profile in a temporary folder, and keeps its sandbox; on a host
+where the sandbox cannot start (no unprivileged user namespaces), CHROME_NO_SANDBOX=1 turns it off, and the output
+records that it was off.
 
 Usage (from research/agent-configuration):
   python3 scripts/vendor_nav.py --out 001-what-is-it-called/data/vendor-nav-YYYYMMDD.json
@@ -25,7 +34,6 @@ from __future__ import annotations
 
 import argparse
 import hashlib
-import json
 import os
 import re
 import subprocess
@@ -38,12 +46,11 @@ sys.path.insert(0, str(Path(__file__).parent))
 from standard_adoption import get, now, write_json  # noqa: E402
 from vendor_docs import PAGES  # noqa: E402
 
-CHROME = os.environ.get("CHROME") or str(Path.home() / ".cache/ms-playwright/chromium_headless_shell-1255"
-                                         / "chrome-headless-shell-linux64/chrome-headless-shell")
+CHROME = os.environ.get("CHROME", "")
 NEST = {"ul", "ol", "details", "section"}
 VOID = {"area", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 SKIP = {"script", "style", "noscript", "svg", "template"}
-MAX_LINES = 600
+MAX_LINES = 3000  # a safety limit; no outline of 10 December 2026 reached it
 EXTRA = {  # a group label seen in the navigation whose pages are not in PAGES: the group's first page
     "V21 Kimi Code CLI": ["https://moonshotai.github.io/kimi-cli/en/customization/mcp.html"],  # its "Customization" tab
 }
@@ -140,7 +147,7 @@ def outlines(dom: bytes) -> tuple[list[dict], list[str]]:
     heads = [h.strip()[:120] for h in p.heads if len(h.strip()) > 3][:200]
     out = []
     for n in p.navs:
-        if n["links"] < 5:
+        if n["links"] < 5 or not n["items"]:  # an icon-only bar of links holds no text
             continue
         base = min(d for d, *_ in n["items"])
         lines = [("  " * (d - base)) + ("* " if href in p.current else "" if is_link else "# ") + t[:100]
@@ -153,11 +160,17 @@ def outlines(dom: bytes) -> tuple[list[dict], list[str]]:
 NO_SANDBOX = os.environ.get("CHROME_NO_SANDBOX") == "1"
 
 
-def render(url: str, profile: str) -> bytes:
+def render(url: str, profile: str) -> tuple[bytes, str | None]:
+    """The rendered DOM, and an error when the browser timed out, failed or returned nothing."""
     flags = ["--headless", "--disable-gpu", "--no-first-run", f"--user-data-dir={profile}",
              "--virtual-time-budget=10000", "--dump-dom"] + (["--no-sandbox"] if NO_SANDBOX else [])
-    run = subprocess.run([CHROME, *flags, url], capture_output=True, timeout=90)
-    return run.stdout
+    try:
+        run = subprocess.run([CHROME, *flags, url], capture_output=True, timeout=90)
+    except subprocess.TimeoutExpired:
+        return b"", "browser timed out after 90 s"
+    if run.returncode != 0:
+        return run.stdout, f"browser exited {run.returncode}: " + run.stderr.decode("utf-8", "replace")[-200:].strip()
+    return run.stdout, None if run.stdout.strip() else "browser returned an empty DOM"
 
 
 def llms_outline(url: str) -> dict:
@@ -166,14 +179,29 @@ def llms_outline(url: str) -> dict:
     if r.error or not r.body:
         rec["error"] = r.error or "empty"
         return rec
-    text = r.body.decode("utf-8", "replace")
     rec["sha256"] = hashlib.sha256(r.body).hexdigest()
-    lines = []
-    for ln in text.split("\n"):
-        if m := re.match(r"(#{1,4})\s+(.*)", ln):
-            lines.append("  " * (len(m.group(1)) - 1) + "# " + m.group(2).strip()[:100])
-        elif m := re.match(r"\s*[-*]\s+\[([^\]]+)\]\(", ln):
-            lines.append("    " + m.group(1).strip()[:100])
+    if r.final_url and r.final_url != url:
+        rec["final_url"] = r.final_url
+    text = r.body.decode("utf-8", "replace")
+    if re.match(r"\s*<(!doctype html|html)", text[:1000], re.I):
+        rec["error"] = "an HTML page, not an llms.txt"
+        return rec
+    lines, level, fence, titles = [], 0, "", 0
+    for n, ln in enumerate(text.split("\n"), 1):
+        if m := re.match(r"\s*(`{3,}|~{3,})", ln):  # a fence opens, or closes the one open
+            fence = "" if fence and m.group(1).startswith(fence) else fence or m.group(1)
+            continue
+        if fence:
+            continue
+        titles += ln.startswith("# ")
+        if ln.strip() == "---" or titles > 1:  # the first appended page begins: the index has ended
+            rec["index_ends_at_line"] = n
+            break
+        if m := re.match(r"(#{1,6})\s+(.*)", ln):
+            level = len(m.group(1))
+            lines.append("  " * (level - 1) + "# " + m.group(2).strip()[:100])
+        elif m := re.match(r"(\s*)[-*]\s+\[([^\]]+)\]\(", ln):  # a page, one step below its heading
+            lines.append("  " * (level + len(m.group(1)) // 2) + m.group(2).strip()[:100])
     rec["lines"] = lines[:MAX_LINES]
     rec["truncated"] = len(lines) > MAX_LINES
     return rec
@@ -183,8 +211,8 @@ def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--out", required=True)
     args = ap.parse_args()
-    if not Path(CHROME).is_file():
-        sys.exit(f"no browser at {CHROME}; set CHROME")
+    if not Path(CHROME).is_file():  # also when CHROME is unset: Path("") is not a file
+        sys.exit(f"no browser at {CHROME!r}; set CHROME to a Chrome or Chromium binary")
     version = subprocess.run([CHROME, "--version"], capture_output=True, text=True).stdout.strip()
     out = {"started": now(), "browser": version, "sandbox": not NO_SANDBOX, "vendors": {}}
     with tempfile.TemporaryDirectory() as profile:
@@ -196,10 +224,15 @@ def main() -> int:
                 rec["pages"] = []
                 extra = EXTRA.get(vendor, [])
                 for url in urls + extra:
-                    at, dom = now(), render(url, profile)
+                    at, final_url = now(), get(url).final_url
+                    dom, error = render(url, profile)
                     navs, heads = outlines(dom)
                     page = {"url": url, "at": at, "dom_sha256": hashlib.sha256(dom).hexdigest(), "dom_bytes": len(dom),
                             "headings": heads}
+                    if final_url and final_url != url:
+                        page["final_url"] = final_url
+                    if error:
+                        page["error"] = error
                     if url == urls[0] or url in extra:  # the pages whose navigation is stored
                         page["navs"] = navs
                     rec["pages"].append(page)

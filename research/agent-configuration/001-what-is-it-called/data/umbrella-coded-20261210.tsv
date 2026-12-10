@@ -1,18 +1,21 @@
 # The umbrella word each of the 27 vendors uses for its mechanisms as a set, 10 Dec 2026 (coder: Claude Opus 5.5, one
-# pass, recoded at 14:50 UTC from the navigation and headings in vendor-nav-20261210.json, whose candidates
-# scripts/umbrella_candidates.py lists in umbrella-candidates-20261210.tsv). Families: customize (customize,
-# customization), configuration (configure, configuration, config), extend, context engineering.
-# Rule: a family is "clear" when it labels a navigation group (a sidebar group, the tab a page marks as open, an llms.txt
-# section) or titles a page read for M3, and that group's items or that page's h2-h3 headings name at least three kinds
-# of mechanism: instruction files (and memory), skills, MCP servers, hooks, subagents (custom agents), plugins
-# (packages), commands (prompt files, workflows). Settings, permissions, models, themes and keys are not kinds. It is
-# "weak" when they name one or two kinds. "not counted": a group or page that names no kind, a label for one mechanism
-# or feature ("Configure custom instructions"; "Extensions" for a kind of package), a group about an editor rather than
-# the agent, a URL path, or a heading inside a page. "Features" is not a family: it names everything a product does.
-# A vendor can have more than one clear family. The kinds the script's patterns find only point; the where column
-# gives the items as read and corrects the patterns where they misread (for example "Rules" that are command rules).
+# pass, recoded at 14:50 UTC and checked at 15:35 UTC against the capture of 15:27 to 15:30 UTC in
+# vendor-nav-20261210.json, whose candidates scripts/umbrella_candidates.py lists in umbrella-candidates-20261210.tsv).
+# Families: customize (customize, customization), configuration (configure, configuration, config), extend, context
+# engineering. Rule: a family is "clear" when it labels a navigation group (a sidebar group, the tab a page marks as
+# open, an llms.txt section) or titles a page read for M3, and that group's items or that page's h2-h3 headings name at
+# least three kinds of mechanism: instruction files (and memory), skills, MCP servers, hooks, subagents (custom agents),
+# plugins (packages), commands (prompt files, workflows). Settings, permissions, models, themes and keys are not kinds.
+# It is "weak" when they name one or two kinds. "not counted": a group or page that names no kind, a label for one
+# mechanism or feature ("Configure custom instructions"; "Extensions" for a kind of package), a group about an editor
+# rather than the agent, a URL path, or a heading inside a page. "Features" is not a family: it names everything a
+# product does. A vendor can have more than one clear family. The kinds the script's patterns find only point; the where
+# column gives the items as read and corrects the patterns where they misread (for example "Rules" that are command
+# rules); where the misreading changes how many kinds a label names, it ends with "kinds as read:", which the threshold
+# sensitivity in scripts/paper_tables.py uses instead of the patterns' kinds.
 vendor	family	strength	label	where
 V1 Claude Code	extend	clear	Extend Claude Code	page features-overview; headings: CLAUDE.md, Skills, Subagents, MCP, Hooks, Plugins
+V1 Claude Code	customize	weak	Customize behavior	llms.txt section of the Agent SDK documentation, which Claude Code's documentation includes: Modifying system prompts, Extend agents with skills, Plugins in the SDK (the patterns read "agents" in "Extend agents with skills" as subagents); kinds as read: skills, plugins
 V1 Claude Code	configuration	not counted	Configuration	llms.txt section of 33 pages on settings, permissions, sandbox, environments and the model; names no kind
 V2 OpenAI Codex	customize	clear	Customization	page customization/overview; its headings after the h1: AGENTS Guidance, Skills, MCP, Subagents (the capture also stores the site menu's headings, before the h1)
 V2 OpenAI Codex	configuration	clear	Configuration	the open tab; its sidebar holds Customization (Overview, Memories), Config file, Agent configuration (AGENTS.md, Subagents, Speed, Rules) and Extend ChatGPT and Codex (Record & Replay, MCP): instruction files, subagents, MCP. "Rules" are command rules, a control
@@ -24,7 +27,6 @@ V4 VS Code	customize	clear	Customize and Extend	sidebar group: Agent Plugins, Cu
 V4 VS Code	extend	clear	Customize and Extend	the same group: its label holds both words
 V4 VS Code	configuration	not counted	Configure the editor	a group about the editor (layout, keys, settings, themes, extensions)
 V5 Gemini CLI	configuration	weak	Configuration	sidebar group: Custom commands, Project context (GEMINI.md), System prompt override, with settings, themes, trusted folders and model configuration: commands, instruction files. Skills, MCP servers, hooks, subagents and extensions sit under "Features", not counted
-V5 Gemini CLI	customize	not counted	Customization and best practices	a heading inside the Plan Mode page (llms.txt)
 V6 Kiro	configuration	weak	Configuration scopes	page configuration/; headings name one kind (account-uploaded workflows). Steering, hooks, MCP, custom agents, workflows and agent skills sit under the sidebar group "Features", not counted
 V7 Devin Desktop	customize	clear	Devin Local Customizations	page; headings: Rules, AGENTS.md, Skills, Plugins, MCP servers, Hooks
 V8 Cline	configuration	clear	Configurations	sidebar group: Rules, Skills, Plugins, MCP, Hooks, with Tools, Scheduling and Connectors; the URL path /customization/ is not counted
