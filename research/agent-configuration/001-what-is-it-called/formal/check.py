@@ -1,7 +1,7 @@
 """Checks the formal model: it builds, rests only on Lean's standard axioms, and each mutant of a premise breaks the
 declaration that depends on that premise.
 
-Run from anywhere with Lean 4.36.0 on PATH (sh install-lean.sh prints its bin directory):
+Run from anywhere once `lake build` has fetched Mathlib (README.md, Checking it yourself):
     python3 -I check.py
 A mutant changes one premise taken from the sources. It counts as caught only if Lean rejects the declaration named
 for it; a mutant that still checks, or fails elsewhere, means the theorems did not depend on that premise as claimed.
@@ -18,29 +18,26 @@ HERE = Path(__file__).resolve().parent
 MODEL = HERE / "AgentConfiguration.lean"
 STANDARD_AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
 MUTANTS = {  # name: (text in the model, replacement, the declaration it must break)
-    "plugins carry hooks": ("i.kind = .skill ∨ i.kind = .allowedTools ∨ i.kind = .mcpServer",
-                            "i.kind = .skill ∨ i.kind = .allowedTools ∨ i.kind = .mcpServer ∨ i.kind = .hook",
-                            "portable_plugin_controls"),
-    "Agent Plugins defines hooks": ("  | .agentPlugins, .mcpServer => some .stable\n",
-                                    "  | .agentPlugins, .mcpServer => some .stable\n"
-                                    "  | .agentPlugins, .hook => some .stable\n",
+    "plugins carry hooks": ("i.kind = .skill ∨ i.kind = .allowedTools ∨ i.kind = .mcpServer}",
+                            "i.kind = .skill ∨ i.kind = .allowedTools ∨ i.kind = .mcpServer ∨ i.kind = .hook}",
+                            "portable_controls"),
+    "Agent Plugins defines hooks": ("  | .agentPlugins => {.skill, .mcpServer}",
+                                    "  | .agentPlugins => {.skill, .mcpServer, .hook}",
                                     "standards_define_no_stable_control"),
-    "allowed-tools is stable": ("  | .agentSkills, .allowedTools => some .experimental",
-                                "  | .agentSkills, .allowedTools => some .stable",
+    "allowed-tools is stable": ("  | .agentSkills => {.skill}\n", "  | .agentSkills => {.skill, .allowedTools}\n",
                                 "standards_define_no_stable_control"),
+    "Agent Skills defines no allowed-tools": ("  | .agentSkills => {.allowedTools}\n", "  | .agentSkills => ∅\n",
+                                              "only_control_is_allowed_tools"),
     "skills are controls": ("  | .instructionFile | .skill | .command | .memory => .context",
                             "  | .instructionFile | .command | .memory => .context\n  | .skill => .control",
-                            "portable_plugin_controls"),
+                            "portable_controls"),
     "the lowest scope wins": ("order.findSome? fun s", "order.reverse.findSome? fun s", "managed_setting_wins"),
-    "settings may tie": ("def NoTies (C : Config) : Prop :=\n"
-                         "  ∀ a ∈ C, ∀ b ∈ C, a.kind = .setting → b.kind = .setting → "
-                         "a.scope = b.scope → a.key = b.key → a = b",
-                         "def NoTies (_ : Config) : Prop := True",
-                         "settings_independent_of_order"),
+    "settings may tie": ("def NoTies (C : Config) : Prop := ∀ s k, (settingsAt C s k).Subsingleton",
+                         "def NoTies (_ : Config) : Prop := True", "settings_determined_by_items"),
     "guidance is sorted, not read in order": (
         "(C.filter fun i => decide (i.kind.part = .context)).map (·.value)",
         "((C.filter fun i => decide (i.kind.part = .context)).map (·.value)).mergeSort (fun a b => decide (a ≤ b))",
-        "guidance_depends_on_order"),
+        "guidance_not_determined_by_items"),
     "the plugin scope above managed": ("def claudeOrder : List Scope := [.managed, .commandLine, .localProject, "
                                        ".sharedProject, .user, .plugin]",
                                        "def claudeOrder : List Scope := [.plugin, .managed, .commandLine, "
@@ -50,7 +47,8 @@ DECLARATION = re.compile(r"^(?:theorem|def|abbrev|inductive|structure|example)\b
 
 
 def lean(path: Path) -> subprocess.CompletedProcess:
-    return subprocess.run(["lean", str(path)], capture_output=True, text=True, timeout=600)
+    """Checks one file against this package's Mathlib (run `lake build` first, which also fetches it)."""
+    return subprocess.run(["lake", "env", "lean", str(path)], cwd=HERE, capture_output=True, text=True, timeout=900)
 
 
 def broken(src: str, output: str) -> set:
@@ -62,8 +60,8 @@ def broken(src: str, output: str) -> set:
 
 
 def main() -> int:
-    if not shutil.which("lean"):
-        print("lean is not on PATH: run PATH=\"$(sh install-lean.sh):$PATH\" first", file=sys.stderr)
+    if not shutil.which("lake") or not (HERE / ".lake" / "packages" / "mathlib").is_dir():
+        print("needs lake on PATH and Mathlib fetched: see README.md, Checking it yourself", file=sys.stderr)
         return 2
     src = MODEL.read_text(encoding="utf-8")
     theorems = re.findall(r"^theorem ([\w?']+)", src, re.M)

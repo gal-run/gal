@@ -1,10 +1,16 @@
 /-
 Question 001, formal model: what an agent's configuration is, what a plugin can carry into it, and what it cannot.
 
-Checked by Lean 4 alone (no Mathlib). Lean checks the deductions. The premises are the definitions below, each taken
-from a source cited in ../README.md (V1 Claude Code, V2 Codex, S2 Agent Skills, S4 and S7 Agent Plugins, P5 de Macedo);
-the counts in the README (for example, 26 of the 27 agents name a settings file) are measurements, not theorems.
+Stated with Mathlib's sets and checked by Lean 4. Lean checks the deductions. The premises are the definitions below,
+each taken from a source cited in ../README.md (V1 Claude Code, V2 Codex, S2 Agent Skills, S4 and S7 Agent Plugins,
+P5 de Macedo); the counts in the README (for example, 26 of the 27 agents name a settings file) are measurements, not
+theorems.
 -/
+module
+
+public import Mathlib.Data.Set.Lattice.Indexed
+
+@[expose] public section
 
 namespace AgentConfiguration
 
@@ -43,50 +49,48 @@ structure Item where
   value : String
   deriving DecidableEq, Repr
 
-/-- An agent's configuration: the items its harness reads, in the order it reads them. As a set, its members. -/
-abbrev Config := List Item
+/-- The controls: the set of items the harness enforces or executes itself (T4). -/
+def Controls : Set Item := {i | i.kind.part = .control}
 
-/-- The controls half: items the harness enforces or executes itself (T4). -/
-def Item.isControl (i : Item) : Prop := i.kind.part = .control
-
-/-- A control other than a skill's `allowed-tools`: a setting, a permission rule, a sandbox rule or a hook. -/
-def Item.isOtherControl (i : Item) : Prop := i.isControl ∧ i.kind ≠ .allowedTools
+/-- The controls other than a skill's `allowed-tools`: settings, permission rules, sandbox rules and hooks. -/
+def OtherControls : Set Item := Controls \ {i | i.kind = .allowedTools}
 
 /-! ## 1. What Agent Plugins 1.0 makes portable -/
 
-/-- The components Agent Plugins 1.0 defines: "exactly two component types: skills and MCP servers" (S4, S7), a
-skill with the fields of Agent Skills, `allowed-tools` among them (S2, S4 §7.1). A package may also carry
-client-specific files (S4 §8), which this definition leaves out; section 4 covers everything a plugin installs. -/
-def PortablePlugin (P : Config) : Prop :=
-  ∀ i ∈ P, i.kind = .skill ∨ i.kind = .allowedTools ∨ i.kind = .mcpServer
+/-- The portable components: the "exactly two component types: skills and MCP servers" of Agent Plugins 1.0 (S4, S7),
+a skill with the fields of Agent Skills, `allowed-tools` among them (S2, S4 §7.1). A package may also carry
+client-specific files (S4 §8); those are not in this set, and section 4 covers everything a plugin installs. -/
+def Portable : Set Item := {i | i.kind = .skill ∨ i.kind = .allowedTools ∨ i.kind = .mcpServer}
 
-/-- The only control the portable components can carry is a skill's `allowed-tools`. -/
-theorem portable_plugin_controls {P : Config} (hP : PortablePlugin P) :
-    ∀ i ∈ P, i.isControl → i.kind = .allowedTools := by
-  intro i hi hc
-  rcases hP i hi with h | h | h <;> simp [Item.isControl, h, Kind.part] at hc ⊢
+/-- The only controls among the portable components are `allowed-tools` fields. -/
+theorem portable_controls : Portable ∩ Controls ⊆ {i | i.kind = .allowedTools} := by
+  rintro i ⟨h | h | h, hc⟩ <;> simp_all [Controls, Kind.part]
 
-/-- A configuration that holds any other control is never contained in the portable components of a plugin. -/
-theorem config_not_within_plugin {P C : Config} (hP : PortablePlugin P) (hC : ∃ i ∈ C, i.isOtherControl) :
+/-- Equivalently, the portable components and the other controls are disjoint. -/
+theorem portable_disjoint_other_controls : Portable ∩ OtherControls = ∅ := by
+  ext i
+  simp only [Set.mem_inter_iff, OtherControls, Set.mem_sdiff, Set.mem_ofPred_eq, Set.mem_empty_iff_false, iff_false]
+  rintro ⟨hp, hc, hk⟩
+  exact hk (portable_controls ⟨hp, hc⟩)
+
+/-- A configuration that holds another control is never a subset of a plugin's portable components. -/
+theorem config_not_within_plugin {P C : Set Item} (hP : P ⊆ Portable) (hC : (C ∩ OtherControls).Nonempty) :
     ¬ C ⊆ P := by
-  intro hsub
-  obtain ⟨i, hi, hc, hk⟩ := hC
-  exact hk (portable_plugin_controls hP i (hsub hi) hc)
+  rintro hsub
+  obtain ⟨i, hi, ho⟩ := hC
+  have : i ∈ Portable ∩ OtherControls := ⟨hP (hsub hi), ho⟩
+  rwa [portable_disjoint_other_controls] at this
 
-/-- Installing such a plugin into such a configuration makes the plugin a proper subset of the result. -/
-theorem installed_plugin_proper_subset {P C : Config} (hP : PortablePlugin P) (hC : ∃ i ∈ C, i.isOtherControl) :
-    P ⊆ C ++ P ∧ ¬ (C ++ P) ⊆ P := by
-  refine ⟨List.subset_append_right C P, config_not_within_plugin hP ?_⟩
-  obtain ⟨i, hi, hc⟩ := hC
-  exact ⟨i, List.mem_append_left P hi, hc⟩
+/-- Installed into such a configuration, such a plugin is a proper subset of the result. -/
+theorem installed_plugin_proper_subset {P C : Set Item} (hP : P ⊆ Portable) (hC : (C ∩ OtherControls).Nonempty) :
+    P ⊂ C ∪ P := by
+  refine Set.ssubset_iff_subset_ne.mpr ⟨Set.subset_union_right, fun h => ?_⟩
+  exact config_not_within_plugin hP hC (h ▸ Set.subset_union_left)
 
-/-- No family of such plugins, however large, covers a configuration that holds any other control. -/
-theorem plugins_never_cover {ι : Type} (F : ι → Config) (hF : ∀ j, PortablePlugin (F j)) {C : Config}
-    (hC : ∃ i ∈ C, i.isOtherControl) : ¬ ∀ i ∈ C, ∃ j, i ∈ F j := by
-  intro hcov
-  obtain ⟨i, hi, hc, hk⟩ := hC
-  obtain ⟨j, hj⟩ := hcov i hi
-  exact hk (portable_plugin_controls (hF j) i hj hc)
+/-- No family of such plugins, however large, covers such a configuration. -/
+theorem plugins_never_cover {ι : Type} (F : ι → Set Item) (hF : ∀ j, F j ⊆ Portable) {C : Set Item}
+    (hC : (C ∩ OtherControls).Nonempty) : ¬ C ⊆ ⋃ j, F j :=
+  config_not_within_plugin (Set.iUnion_subset hF) hC
 
 /-! ## 2. What the open standards cover -/
 
@@ -95,43 +99,64 @@ inductive Standard where
   | agentsMd | agentSkills | mcp | agentPlugins
   deriving DecidableEq, Repr
 
-inductive Status where
-  | stable | experimental
-  deriving DecidableEq, Repr
+/-- The kinds each standard defines as stable (the paper's Table 5 and the paragraph beside it). -/
+def stableKinds : Standard → Set Kind
+  | .agentsMd => {.instructionFile}
+  | .agentSkills => {.skill}
+  | .mcp => {.mcpServer}
+  | .agentPlugins => {.skill, .mcpServer}
 
-/-- The kinds each standard defines (the paper's Table 5 and the paragraph after it). Agent Skills' `allowed-tools`
-is "Experimental" (S2); Agent Plugins leaves a skill's fields to Agent Skills (S4 §7.1). -/
-def covers : Standard → Kind → Option Status
-  | .agentsMd, .instructionFile => some .stable
-  | .agentSkills, .skill => some .stable
-  | .agentSkills, .allowedTools => some .experimental
-  | .mcp, .mcpServer => some .stable
-  | .agentPlugins, .skill => some .stable
-  | .agentPlugins, .mcpServer => some .stable
-  | _, _ => none
+/-- The kinds each standard defines as experimental: Agent Skills' `allowed-tools` (S2). Agent Plugins leaves a
+skill's fields to Agent Skills (S4 §7.1). -/
+def experimentalKinds : Standard → Set Kind
+  | .agentSkills => {.allowedTools}
+  | _ => ∅
+
+/-- The control kinds (T4). -/
+def ControlKinds : Set Kind := {k | k.part = .control}
 
 /-- No stable part of any open standard defines a control. -/
-theorem standards_define_no_stable_control (s : Standard) (k : Kind) (h : covers s k = some .stable) :
-    k.part ≠ .control := by
-  cases s <;> cases k <;> simp [covers, Kind.part] at h ⊢
+theorem standards_define_no_stable_control : (⋃ s, stableKinds s) ∩ ControlKinds = ∅ := by
+  ext k
+  simp only [Set.mem_inter_iff, Set.mem_iUnion, Set.mem_empty_iff_false, iff_false, not_and]
+  rintro ⟨s, hs⟩
+  cases s <;> simp [stableKinds] at hs <;> rcases hs with rfl | rfl <;> simp [ControlKinds, Kind.part]
 
-/-- Any control an open standard defines is Agent Skills' experimental `allowed-tools`. -/
-theorem only_control_is_allowed_tools (s : Standard) (k : Kind) (st : Status) (h : covers s k = some st)
-    (hc : k.part = .control) : s = .agentSkills ∧ k = .allowedTools ∧ st = .experimental := by
-  cases s <;> cases k <;> simp [covers, Kind.part] at h hc ⊢ <;> exact h.symm
+/-- The only control the open standards define is Agent Skills' experimental `allowed-tools`. -/
+theorem only_control_is_allowed_tools :
+    (⋃ s, stableKinds s ∪ experimentalKinds s) ∩ ControlKinds = {.allowedTools} := by
+  ext k
+  simp only [Set.mem_inter_iff, Set.mem_iUnion, Set.mem_union, Set.mem_singleton_iff]
+  constructor
+  · rintro ⟨⟨s, hs⟩, hc⟩
+    cases s <;> simp [stableKinds, experimentalKinds] at hs <;> rcases hs with rfl | rfl <;>
+      simp_all [ControlKinds, Kind.part]
+  · rintro rfl
+    exact ⟨⟨.agentSkills, Or.inr rfl⟩, rfl⟩
 
 /-! ## 3. The two halves compose by different rules -/
+
+/-- An agent's configuration as read: the items its harness reads, in the order it reads them. -/
+abbrev Config := List Item
+
+/-- The set of items a configuration holds, forgetting the reading order. -/
+def Config.items (C : Config) : Set Item := {i | i ∈ C}
 
 /-- The text the model receives: the guidance items' texts in reading order, concatenated (V1, V2). -/
 def prompt (C : Config) : List String :=
   (C.filter fun i => decide (i.kind.part = .context)).map (·.value)
 
-/-- Since guidance is read in order, the set of files does not determine the model's input. -/
-theorem guidance_depends_on_order : ∃ C₁ C₂ : Config, C₁.Perm C₂ ∧ prompt C₁ ≠ prompt C₂ := by
+/-- Since guidance is read in order, the set of items does not determine the model's input. -/
+theorem guidance_not_determined_by_items : ∃ C₁ C₂ : Config, C₁.items = C₂.items ∧ prompt C₁ ≠ prompt C₂ := by
   let a : Item := ⟨.instructionFile, .user, "~/.claude/CLAUDE.md", "Indent with tabs."⟩
   let b : Item := ⟨.instructionFile, .sharedProject, "CLAUDE.md", "Indent with spaces."⟩
-  refine ⟨[a, b], [b, a], List.Perm.swap b a [], ?_⟩
-  simp [prompt, a, b, Kind.part]
+  refine ⟨[a, b], [b, a], ?_, ?_⟩
+  · ext i; simp [Config.items, or_comm]
+  · simp [prompt, a, b, Kind.part]
+
+/-- The settings a configuration holds at scope `s` for key `k`. -/
+def settingsAt (C : Config) (s : Scope) (k : String) : Set Item :=
+  {i | i ∈ C ∧ i.kind = .setting ∧ i.scope = s ∧ i.key = k}
 
 /-- The first setting, in reading order, at scope `s` for key `k`. -/
 def lookup (C : Config) (s : Scope) (k : String) : Option Item :=
@@ -145,71 +170,80 @@ def resolve (order : List Scope) (C : Config) (k : String) : Option String :=
   order.findSome? fun s => (lookup C s k).map (·.value)
 
 /-- At most one setting per scope and key, as with one settings file per scope. -/
-def NoTies (C : Config) : Prop :=
-  ∀ a ∈ C, ∀ b ∈ C, a.kind = .setting → b.kind = .setting → a.scope = b.scope → a.key = b.key → a = b
+def NoTies (C : Config) : Prop := ∀ s k, (settingsAt C s k).Subsingleton
 
-/-- Lemma: with at most one match, `find?` does not depend on the order of the list. -/
-theorem find?_perm_of_unique {α : Type} {p : α → Bool} {l₁ l₂ : List α} (h : l₁.Perm l₂)
+/-- Lemma: two lists with the same members and at most one member satisfying `p` give the same `find?`. -/
+theorem find?_eq_of_same_members {α : Type} {p : α → Bool} {l₁ l₂ : List α} (h : ∀ x, x ∈ l₁ ↔ x ∈ l₂)
     (hu : ∀ a ∈ l₁, ∀ b ∈ l₁, p a = true → p b = true → a = b) : l₁.find? p = l₂.find? p := by
-  induction h with
-  | nil => rfl
-  | cons x _ ih =>
-    simp only [List.find?_cons]
-    cases p x
-    · exact ih fun a ha b hb => hu a (List.mem_cons_of_mem _ ha) b (List.mem_cons_of_mem _ hb)
-    · rfl
-  | swap x y l =>
-    simp only [List.find?_cons]
-    cases hx : p x <;> cases hy : p y <;> simp
-    exact hu y (by simp) x (by simp) hy hx
-  | trans h₁ _ ih₁ ih₂ =>
-    rw [ih₁ hu, ih₂ fun a ha b hb => hu a (h₁.mem_iff.mpr ha) b (h₁.mem_iff.mpr hb)]
+  cases h₁ : l₁.find? p with
+  | none =>
+    symm
+    rw [List.find?_eq_none] at h₁ ⊢
+    exact fun x hx => h₁ x ((h x).mpr hx)
+  | some a =>
+    have ha := List.mem_of_find?_eq_some h₁
+    have hpa := List.find?_some h₁
+    cases h₂ : l₂.find? p with
+    | none =>
+      rw [List.find?_eq_none] at h₂
+      exact absurd hpa (h₂ a ((h a).mp ha))
+    | some b =>
+      have hb := (h b).mpr (List.mem_of_find?_eq_some h₂)
+      rw [hu a ha b hb hpa (List.find?_some h₂)]
 
-/-- Settings do not depend on order: with one setting per scope and key, any reading order resolves each alike. -/
-theorem settings_independent_of_order (order : List Scope) (k : String) {C₁ C₂ : Config} (h : C₁.Perm C₂)
-    (hn : NoTies C₁) : resolve order C₁ k = resolve order C₂ k := by
+/-- The set of items determines every setting: with one setting per scope and key, any two configurations that hold
+the same items, in whatever order, resolve each setting alike. -/
+theorem settings_determined_by_items (order : List Scope) (k : String) {C₁ C₂ : Config}
+    (h : C₁.items = C₂.items) (hn : NoTies C₁) : resolve order C₁ k = resolve order C₂ k := by
+  have hm : ∀ x, x ∈ C₁ ↔ x ∈ C₂ := fun x => Set.ext_iff.mp h x
   unfold resolve lookup
   congr 1
   funext s
-  rw [find?_perm_of_unique h]
+  rw [find?_eq_of_same_members hm]
   intro a ha b hb hpa hpb
   simp only [decide_eq_true_eq] at hpa hpb
-  exact hn a ha b hb hpa.1 hpb.1 (hpa.2.1.trans hpb.2.1.symm) (hpa.2.2.trans hpb.2.2.symm)
+  exact hn s k ⟨ha, hpa.1, hpa.2.1, hpa.2.2⟩ ⟨hb, hpb.1, hpb.2.1, hpb.2.2⟩
 
 /-! ## 4. What any plugin installs cannot change a managed setting -/
 
-/-- The only managed setting for its key wins, in any order that puts the managed scope first, whatever else is read. -/
-theorem managed_setting_wins (rest : List Scope) (k : String) (C : Config) (i : Item) (hi : i ∈ C)
-    (hk : i.kind = .setting) (hs : i.scope = .managed) (hkey : i.key = k)
-    (hu : ∀ j ∈ C, j.kind = .setting → j.scope = .managed → j.key = k → j = i) :
-    resolve (.managed :: rest) C k = some i.value := by
+/-- When the managed settings for a key are exactly {i}, `i` is the key's value, in any order of scopes that puts
+managed first, whatever else is read. -/
+theorem managed_setting_wins (rest : List Scope) (k : String) (C : Config) (i : Item)
+    (h : settingsAt C .managed k = {i}) : resolve (.managed :: rest) C k = some i.value := by
+  have hi : i ∈ settingsAt C .managed k := h ▸ rfl
   have hl : lookup C .managed k = some i := by
     unfold lookup
-    cases hf : C.find? (fun i => decide (i.kind = .setting ∧ i.scope = .managed ∧ i.key = k)) with
+    cases hf : C.find? (fun j => decide (j.kind = .setting ∧ j.scope = .managed ∧ j.key = k)) with
     | none =>
       rw [List.find?_eq_none] at hf
-      exact absurd (by simp [hk, hs, hkey]) (hf i hi)
+      exact absurd (by simpa using hi.2) (hf i hi.1)
     | some j =>
       have hj := List.find?_some hf
-      have hm := List.mem_of_find?_eq_some hf
       simp only [decide_eq_true_eq] at hj
-      rw [hu j hm hj.1 hj.2.1 hj.2.2]
+      have : j ∈ settingsAt C .managed k := ⟨List.mem_of_find?_eq_some hf, hj⟩
+      rw [h] at this
+      rw [Set.mem_singleton_iff.mp this]
   simp [resolve, hl]
 
-/-- Whatever a plugin installs at plugin scope, client-specific settings included (S4 §8), it never changes the only
-managed setting for a key, in any reading order. -/
-theorem plugins_cannot_override_managed (rest : List Scope) (k : String) (C X Y : Config) (i : Item) (hi : i ∈ C)
-    (hk : i.kind = .setting) (hs : i.scope = .managed) (hkey : i.key = k)
-    (hu : ∀ j ∈ C, j.kind = .setting → j.scope = .managed → j.key = k → j = i)
-    (hX : ∀ j ∈ X, j.scope = .plugin) (hY : Y.Perm (C ++ X)) :
+/-- Whatever set X of items a plugin installs at plugin scope, client-specific settings included (S4 §8), a
+configuration Y that holds C ∪ X, read in any order, keeps the managed value. -/
+theorem plugins_cannot_override_managed (rest : List Scope) (k : String) (C Y : Config) (X : Set Item) (i : Item)
+    (h : settingsAt C .managed k = {i}) (hX : X ⊆ {j | j.scope = .plugin}) (hY : Y.items = C.items ∪ X) :
     resolve (.managed :: rest) Y k = some i.value := by
-  apply managed_setting_wins rest k Y i (hY.mem_iff.mpr (List.mem_append_left X hi)) hk hs hkey
-  intro j hj hjk hjs hjkey
-  rcases List.mem_append.mp (hY.mem_iff.mp hj) with hc | hx
-  · exact hu j hc hjk hjs hjkey
-  · rw [hX j hx] at hjs; cases hjs
+  apply managed_setting_wins rest k Y i
+  rw [← h]
+  ext j
+  have hm : j ∈ Y ↔ j ∈ C ∨ j ∈ X := Set.ext_iff.mp hY j
+  simp only [settingsAt, Set.mem_ofPred_eq, hm]
+  constructor
+  · rintro ⟨hc | hx, hk, hs, hkey⟩
+    · exact ⟨hc, hk, hs, hkey⟩
+    · have : j.scope = .plugin := hX hx
+      rw [this] at hs; cases hs
+  · rintro ⟨hc, hk, hs, hkey⟩
+    exact ⟨Or.inl hc, hk, hs, hkey⟩
 
-/-! ## 5. A worked example: the hypotheses can be met, and each is needed -/
+/-! ## 5. A worked example: the hypotheses can be met, and two of them are needed -/
 
 /-- Claude Code's precedence order (V1), with the plugin scope placed last for the example only. -/
 def claudeOrder : List Scope := [.managed, .commandLine, .localProject, .sharedProject, .user, .plugin]
@@ -231,19 +265,29 @@ def wholePlugin : Config :=
   portablePart ++ [⟨.hook, .plugin, "com.example.client/hooks/hooks.json", "{}"⟩,
                    ⟨.setting, .plugin, "spinnerTipsEnabled", "false"⟩]
 
-example : PortablePlugin portablePart := by
-  intro i hi; simp [portablePart] at hi; rcases hi with h | h | h <;> simp [h]
+example : portablePart.items ⊆ Portable := by
+  intro i hi
+  simp only [Config.items, portablePart, Set.mem_ofPred_eq, List.mem_cons, List.not_mem_nil, or_false] at hi
+  rcases hi with rfl | rfl | rfl <;> simp [Portable]
 
-example : ∃ i ∈ exampleConfig, i.isOtherControl := ⟨_, List.mem_cons_self .., by simp [Item.isOtherControl,
-  Item.isControl, Kind.part]⟩
+example : (exampleConfig.items ∩ OtherControls).Nonempty :=
+  ⟨⟨.setting, .managed, "spinnerTipsEnabled", "true"⟩, by simp [Config.items, exampleConfig],
+   by simp [OtherControls, Controls, Kind.part]⟩
 
-example : NoTies exampleConfig := by unfold NoTies; decide
+example : settingsAt exampleConfig .managed "spinnerTipsEnabled" =
+    {⟨.setting, .managed, "spinnerTipsEnabled", "true"⟩} := by
+  ext j
+  simp only [settingsAt, exampleConfig, Set.mem_ofPred_eq, Set.mem_singleton_iff, List.mem_cons, List.not_mem_nil,
+    or_false]
+  constructor
+  · rintro ⟨rfl | rfl | rfl | rfl, hk, hs, -⟩ <;> simp_all
+  · rintro rfl; simp
 
 -- The managed value wins over the user's and the plugin's, in either reading order.
 example : resolve claudeOrder (exampleConfig ++ wholePlugin) "spinnerTipsEnabled" = some "true" := by decide
 example : resolve claudeOrder (wholePlugin ++ exampleConfig.reverse) "spinnerTipsEnabled" = some "true" := by decide
 
--- Each hypothesis is needed: without the managed scope first, the user's value wins ...
+-- Two hypotheses are needed: without the managed scope first, the user's value wins ...
 example : resolve [.user, .managed] exampleConfig "spinnerTipsEnabled" = some "false" := by decide
 
 -- ... and with two settings at one scope and key, the reading order decides.

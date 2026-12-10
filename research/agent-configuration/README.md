@@ -76,7 +76,8 @@ python3 scripts/agent_files.py --out /tmp/agent-files.json            # M5: each
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
 001-what-is-it-called/simulation/four-meanings/render.sh              # the video of M2 (Blender; about 30 minutes)
 001-what-is-it-called/simulation/one-layer/render.sh                  # the video of M4 and M5 (about 1 hour)
-(cd 001-what-is-it-called/formal && export PATH="$(sh install-lean.sh):$PATH" && lake build && python3 -I check.py)
+(cd 001-what-is-it-called/formal && bin="$(sh install-lean.sh)" && export PATH="$bin:$PATH" &&
+  lake exe cache get Mathlib.Data.Set.Lattice.Indexed && lake build && python3 -I check.py)   # the formal model
 ```
 
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
@@ -118,7 +119,7 @@ See [`CITATION.cff`](../../CITATION.cff) at the root of the repository, or cite 
 | `NNN-*/references-*.bib` | BibTeX citations for every source, under the keys used in the text |
 | `NNN-*/data/` | raw measurements, as produced by the scripts |
 | `NNN-*/simulation/` | short videos rendered from the question's data files, one folder each, with their pinned tools |
-| `NNN-*/formal/` | the question's formal model, with its theorems checked in Lean 4 |
+| `NNN-*/formal/` | the question's formal model in set theory, with its theorems checked in Lean 4 and Mathlib |
 | `scripts/` | the code that produced the measurements, the citations and the README hero |
 | `docs/hero.svg` | the README hero, drawn to scale from the question 001 sense labels by `scripts/readme_hero.py` |
 | `logo/` | the project mark, light and dark |

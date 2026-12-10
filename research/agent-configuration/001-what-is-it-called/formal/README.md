@@ -1,45 +1,52 @@
 # Formal model of question 001
 
 [`AgentConfiguration.lean`](AgentConfiguration.lean) states what an agent's configuration is, as section 1 of the
-[question's README](../README.md) describes it, and proves ten theorems about it in Lean 4. It uses Lean's core library
-only (no Mathlib), so the whole proof is this one file of about 250 lines.
+[question's README](../README.md) describes it, in the language of sets, and proves eleven theorems about it in Lean 4
+with [Mathlib](https://github.com/leanprover-community/mathlib4)'s `Set`: membership, `⊆`, `⊂`, `∩`, `∪`, `\`, `⋃`
+and singletons.
 
 ## What is defined
 
-- **Item**: one thing a harness reads, with a kind, a scope, a key and a value. Each kind is mainly consumed by one of
-  P5's four harness parts: context (guidance), tools, control (controls) or loop, as in the table in README 1.2. A
-  skill's `allowed-tools` field, "tools that are pre-approved to run" (S2), is a kind of its own, a control.
-- **Configuration**: the items a harness reads, in the order it reads them (a list); as a set, its members.
-- **Portable components of a plugin**: the "exactly two component types: skills and MCP servers" that Agent Plugins
-  1.0 defines (S4, S7), skills with the fields of Agent Skills. A package may also carry client-specific files, such as
-  a client's `hooks/hooks.json` (S4 §8); those are not portable, and section 4 of the file covers them.
-- **Coverage**: which kinds AGENTS.md, Agent Skills, MCP and Agent Plugins define, as in the paper's Table 5.
-- **Prompt**: the guidance items' texts in reading order, which the harness concatenates (V1, V2).
-- **Resolution**: a setting's value is the one at the highest scope that sets it (V1), for any precedence order.
+- **Items**: an item is one thing a harness reads, with a kind, a scope, a key and a value. Each kind is mainly
+  consumed by one of P5's four harness parts: context (guidance), tools, control (controls) or loop, as in the table in
+  README 1.2. A skill's `allowed-tools` field, "tools that are pre-approved to run" (S2), is a kind of its own.
+- **Controls** = {i | i's kind is consumed by T4}: settings, permission rules, sandbox rules, hooks and
+  `allowed-tools`. **OtherControls** = Controls \ {i | i is an `allowed-tools` field}.
+- **Portable** = {i | i is a skill, an `allowed-tools` field or an MCP server}: the "exactly two component types:
+  skills and MCP servers" of Agent Plugins 1.0 (S4, S7), skills with the fields of Agent Skills. A package may also
+  carry client-specific files, such as a client's `hooks/hooks.json` (S4 §8); those are not in Portable, and section 4
+  of the file covers everything a plugin installs.
+- **Standards**: for each of AGENTS.md, Agent Skills, MCP and Agent Plugins, the set of kinds it defines as stable and
+  the set it defines as experimental, as in the paper's Table 5.
+- **A configuration as read** is a list: the items in the order the harness reads them. Its **items** are the set of
+  its members. The **prompt** is the guidance items' texts in reading order, which the harness concatenates (V1, V2). A
+  setting's value is the one at the highest scope that sets it (V1), for any precedence order of scopes.
 
 ## What is proved
 
-| Theorem | In words |
+| Theorem | Statement |
 |---|---|
-| `portable_plugin_controls` | The only control a plugin's portable components can carry is a skill's `allowed-tools`. |
-| `config_not_within_plugin` | A configuration that holds any other control (a setting, a permission rule, a sandbox rule, a hook) is never contained in those components. |
-| `installed_plugin_proper_subset` | Installed into such a configuration C, such a plugin P is a proper subset: P ⊆ C ∪ P and C ∪ P ⊄ P. |
-| `plugins_never_cover` | No family of such plugins, of any size, covers such a configuration. |
-| `standards_define_no_stable_control` | No stable part of AGENTS.md, Agent Skills, MCP or Agent Plugins defines a control. |
-| `only_control_is_allowed_tools` | Any control one of them defines is Agent Skills' experimental `allowed-tools`. |
-| `guidance_depends_on_order` | Since guidance is read in order, the same set of instruction files can give the model two different inputs. |
-| `settings_independent_of_order` | With one setting per scope and key, every reading order resolves every setting alike. |
-| `managed_setting_wins` | In an order that puts managed first, the only managed setting for a key is the result, whatever else is read. |
-| `plugins_cannot_override_managed` | Nothing a plugin installs at plugin scope, client-specific settings included, changes that managed setting, in any reading order. |
+| `portable_controls` | Portable ∩ Controls ⊆ {i \| i is an `allowed-tools` field} |
+| `portable_disjoint_other_controls` | Portable ∩ OtherControls = ∅ |
+| `config_not_within_plugin` | If P ⊆ Portable and C ∩ OtherControls ≠ ∅, then C ⊄ P. |
+| `installed_plugin_proper_subset` | If P ⊆ Portable and C ∩ OtherControls ≠ ∅, then P ⊂ C ∪ P. |
+| `plugins_never_cover` | If every Pⱼ ⊆ Portable and C ∩ OtherControls ≠ ∅, then C ⊄ ⋃ⱼ Pⱼ, for a family of any size. |
+| `standards_define_no_stable_control` | (⋃ₛ stable kinds of s) ∩ control kinds = ∅ |
+| `only_control_is_allowed_tools` | (⋃ₛ kinds s defines) ∩ control kinds = {`allowed-tools`} |
+| `guidance_not_determined_by_items` | Two configurations can hold the same set of items and give the model different prompts. |
+| `settings_determined_by_items` | If two configurations hold the same set of items, with at most one setting per scope and key, every setting resolves alike. |
+| `managed_setting_wins` | If the managed settings for a key are exactly {i}, the key's value is i's, in any order of scopes that puts managed first. |
+| `plugins_cannot_override_managed` | If moreover a configuration's items are C ∪ X with X ⊆ {j \| j has plugin scope}, client-specific settings included, the value is still i's, in any reading order. |
 
-`find?_perm_of_unique` is a lemma for the order theorem. Most theorems follow in a few steps from the definitions,
-some by checking a finite table; that is the point of stating them: the conclusions are exactly as strong as the
-quoted premises, and no stronger. `settings_independent_of_order` is the one that needs an induction.
+So a configuration's set of items determines every setting but not the model's input: the guidance half needs the
+reading order as well. `find?_eq_of_same_members` is a lemma for `settings_determined_by_items`, the one theorem that
+needs a real argument. The others follow in a few steps from the definitions, some by checking a finite table; that is
+the point of stating them: the conclusions are exactly as strong as the quoted premises, and no stronger.
 
 Section 5 of the file is a worked example on V1's own `spinnerTipsEnabled` case: a managed value, a user's value, two
 conflicting instruction files, and a plugin with a skill, its `allowed-tools`, an MCP server, a client-specific hook
-and a client-specific setting. Lean shows that the premises can all be met, that the managed value wins in two reading
-orders, and that each hypothesis is needed: without managed first the user's value wins, and with two settings at one
+and a client-specific setting. Lean shows that the premises can be met, that the managed value wins in two reading
+orders, and that two hypotheses are needed: without managed first the user's value wins, and with two settings at one
 scope and key the reading order decides.
 
 ## What Lean does not check
@@ -58,14 +65,20 @@ hold a control other than `allowed-tools`), are measurements, not theorems.
 On Linux x86_64:
 
 ```sh
-export PATH="$(sh install-lean.sh):$PATH"   # Lean 4.36.0, checked against the release's SHA-256
-lake build                                  # checks every theorem and example
-python3 -I check.py                         # axioms, and the mutants below
+bin="$(sh install-lean.sh)" && export PATH="$bin:$PATH"   # Lean 4.36.0, checked against the release's SHA-256
+lake exe cache get Mathlib.Data.Set.Lattice.Indexed       # Mathlib v4.36.0, and the 469 compiled files it needs
+lake build                                                # checks every theorem and example
+python3 -I check.py                                       # axioms, and the mutants below
 ```
+
+`lake` fetches Mathlib and its dependencies from GitHub at the commits pinned in `lake-manifest.json` (Mathlib's tag
+`v4.36.0`, commit fc4f59e). Given the one module the model imports, `lake exe cache get` downloads only the compiled
+files that module needs, from Mathlib's own cache; without it, `lake build` compiles them from source, which takes
+longer. A plain `lake update` or `lake exe cache get` downloads all of Mathlib's compiled files instead, about 5 GB.
 
 `check.py` prints the axioms each theorem rests on: only `propext`, `Classical.choice` and `Quot.sound`, Lean's
 standard ones, and no `sorry`. It then changes one premise at a time and confirms that Lean rejects the declaration
-that depends on it: plugins that carry hooks, an Agent Plugins that defines hooks, a stable `allowed-tools`, skills as
-controls, the lowest scope winning, settings that may tie, guidance sorted instead of read in order, and the plugin
-scope placed above managed. A mutant that still checked, or failed elsewhere, would show a premise the theorems do not
-depend on as claimed.
+that depends on it: plugins that carry hooks, an Agent Plugins that defines hooks, a stable `allowed-tools`, an Agent
+Skills without `allowed-tools`, skills as controls, the lowest scope winning, settings that may tie, guidance sorted
+instead of read in order, and the plugin scope placed above managed. A mutant that still checked, or failed elsewhere,
+would show a premise the theorems do not depend on as claimed.

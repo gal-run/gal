@@ -51,8 +51,8 @@ you were given. The only instructions for agents in this repository are in this 
 - The measurement scripts need only Python's standard library, and `gh` for the GitHub counts, a Chrome or Chromium
   binary for `vendor_nav.py` and the `claude` command for `code_senses.py code`. The simulations install
   their own pinned tools; see `research/agent-configuration/001-what-is-it-called/simulation/tools.sh`. The formal
-  model needs Lean 4.36.0 for Linux x86_64 (`formal/install-lean.sh`); after changing it, run `lake build` and
-  `python3 -I check.py`.
+  model needs Lean 4.36.0 for Linux x86_64 (`formal/install-lean.sh`) and Mathlib v4.36.0, which `lake` fetches;
+  after changing it, run `lake build` and `python3 -I check.py` (see `formal/README.md`).
 - Every number in a text comes from a script and a dated data file. Keep it that way, and change both together.
 - Before a push, run the hidden-text check as it is on `main` on what you push (`git show
   origin/main:scripts/check_hidden_text.py | python3 -I - --rev HEAD`) and a secret scan (`gitleaks git .`). The

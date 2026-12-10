@@ -88,28 +88,29 @@ the skill is used, and resources only when needed (S2). Codex stops adding AGENT
 Claude Code cuts a skill's listing at 1,536 characters (V1). Size and load timing are properties of this configuration
 in a way they never are for a settings file.
 
-**1.5 The same facts as a formal model, checked in Lean.** Write an agent's configuration as the items C its harness
-reads, in reading order, each with a kind mainly consumed by one of P5's four parts; the controls are the kinds of T4:
-settings, permission rules, sandbox rules, hooks, and a skill's `allowed-tools` field. The portable components of a
-plugin P are the two types Agent Plugins 1.0 defines, skills and MCP servers (S4); a package may also carry
-client-specific files, such as a client's hooks (S4 §8). From these definitions, [formal/](formal/) proves in Lean 4:
+**1.5 The same facts in set theory, checked in Lean.** Let an item be one thing a harness reads, with a kind mainly
+consumed by one of P5's four parts. Controls is the set of items consumed by T4: settings, permission rules, sandbox
+rules, hooks, and a skill's `allowed-tools` field; OtherControls = Controls \ {`allowed-tools` fields}. Portable is the
+set of skills, `allowed-tools` fields and MCP servers, the two component types Agent Plugins 1.0 defines (S4); a package
+may also carry client-specific files, such as a client's hooks (S4 §8). A configuration C is a set of items, read in
+some order. With Mathlib's sets, [formal/](formal/) proves in Lean 4:
 
-- The only control a plugin's portable components can carry is a skill's experimental `allowed-tools`. If C holds any
-  other control, C ⊄ P, and after installing P, P ⊊ C ∪ P; no family of such plugins, of any size, covers C.
-- No stable part of AGENTS.md, Agent Skills, MCP or Agent Plugins defines a control; any control one of them defines is
-  that experimental field.
-- The two halves of 1.3 compose differently. Since harnesses read guidance in order (V1, V2), the same set of
-  instruction files can give the model two different inputs; settings, with one per scope and key, resolve alike in
-  every order.
-- Nothing a plugin installs at plugin scope, client-specific settings included, changes the only managed setting for a
-  key.
+- Portable ∩ OtherControls = ∅. So for a plugin P ⊆ Portable and a configuration with C ∩ OtherControls ≠ ∅: C ⊄ P, P ⊂
+  C ∪ P, and C ⊄ ⋃ⱼ Pⱼ for any family of such plugins.
+- (⋃ stable kinds of AGENTS.md, Agent Skills, MCP and Agent Plugins) ∩ control kinds = ∅, and with the experimental
+  kinds included the intersection is {`allowed-tools`}.
+- The two halves of 1.3 compose differently. Two configurations can hold the same set of items and give the model
+  different prompts, since harnesses read guidance in order (V1, V2); with at most one setting per scope and key, the
+  same set of items always resolves every setting alike.
+- If the managed settings for a key are exactly {i}, adding any set X of items at plugin scope, client-specific settings
+  included, leaves i's value in force.
 
-So a set of items does not describe a configuration: its guidance needs the reading order and its settings the order of
-scopes. Lean checks the deductions, not the premises. The kinds, what each standard defines and the precedence rule come
-from the sources quoted in 1.2, 1.3 and 2.6, and the counts in section 2 are measurements. The model leaves out lists
-that merge, hooks that run from every scope, the few security-sensitive keys for which V1 honours a stricter lower value
-over a managed one, flags such as `--model` for one session, and environment variables.
-[formal/README.md](formal/README.md) lists the ten theorems and how to check them.
+So a configuration's set of items determines its settings but not the model's input. Lean checks the deductions, not the
+premises. The kinds, what each standard defines and the precedence rule come from the sources quoted in 1.2, 1.3 and
+2.6, and the counts in section 2 are measurements. The model leaves out lists that merge, hooks that run from every
+scope, the few security-sensitive keys for which V1 honours a stricter lower value over a managed one, flags such as
+`--model` for one session, and environment variables. [formal/README.md](formal/README.md) lists the eleven theorems and
+how to check them.
 
 **What it is, then.** One layer: the files and settings, written by people, that a harness reads. It has two halves that
 behave differently, **guidance** (text for the model, probabilistic, concatenated, budgeted) and **controls** (values
