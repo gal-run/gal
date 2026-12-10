@@ -147,13 +147,13 @@ AGENT_FILES = {n.lower() for n in (
     "AGENTS.md", "AGENTS.override.md", "AGENT.md", "CLAUDE.md", "CLAUDE.local.md", "GEMINI.md", "QWEN.md", "KIMI.md",
     "MUSE.md", ".cursorrules", ".windsurfrules", ".clinerules", ".goosehints", ".rules", ".hermes.md", ".roomodes",
     ".kilocodemodes", ".mcp.json", "mcp.json", "opencode.json", "opencode.jsonc", "copilot-instructions.md",
-    "CONVENTIONS.md", "SKILL.md", ".aider.conf.yml")}
+    "CONVENTIONS.md", "SKILL.md", ".aider.conf.yml", "RULES.md", "MEMORY.md", "REVIEW.md", "KNOWLEDGE.md", "SOUL.md")}
 AGENT_DIRS = {d.lower() for d in (
     ".agent", ".agents", ".aider", ".amp", ".antigravity", ".claude", ".claude-plugin", ".clinerules", ".codex",
-    ".continue", ".cursor", ".devin", ".factory", ".gemini", ".github/agents", ".github/chatmodes",
-    ".github/instructions", ".github/prompts", ".github/skills", ".goose", ".grok", ".hermes", ".junie", ".kilocode",
-    ".kimi", ".kiro", ".muse", ".omp", ".opencode", ".openhands", ".pi", ".qwen", ".roo", ".vibe", ".vscode",
-    ".windsurf", ".zed")}
+    ".continue", ".cursor", ".devin", ".dsh", ".factory", ".gemini", ".github/agents", ".github/chatmodes",
+    ".github/instructions", ".github/prompts", ".github/skills", ".goose", ".grok", ".hermes", ".junie", ".kilo",
+    ".kilocode", ".kimi", ".kiro", ".muse", ".omp", ".opencode", ".openhands", ".pi", ".qwen", ".roo", ".vibe",
+    ".vscode", ".windsurf", ".zcode", ".zed")}
 ALLOWED_AGENT_FILES = {"AGENTS.md", "GEMINI.md"}
 
 
