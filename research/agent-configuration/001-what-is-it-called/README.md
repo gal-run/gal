@@ -1,6 +1,7 @@
 # 001. What is it, and what is it called?
 
-*Question asked 10 December 2026. Answered the same day. Sources: [sources.md](sources.md). Raw data: [data/](data/).*
+*Question asked 10 December 2026. Answered the same day. Sources: [sources.md](sources.md). Raw data: [data/](data/).
+Video: [simulation/](simulation/).*
 
 ## The question
 
@@ -15,8 +16,8 @@ physically?** The name follows from that.
 
 ## 1. Fundamentals: what physically happens
 
-Evidence in this section: vendor primary documentation and specifications, read 10 Dec 2026 (V1 to V3, S1 to S4), and
-P5's definition of a harness.
+Evidence in this section: vendor primary documentation and specifications, read 10 Dec 2026 (V1 to V3, S1 to S4),
+P5's definition of a harness, and one benchmark's published results (B1, B2).
 
 **1.1 An agent is a model inside a harness.** The model is a fixed set of weights. It sees one thing: the input of a single
 call, its *context* (P4 v5 uses the word in exactly this sense). Everything else, such as the loop that calls the model
@@ -25,6 +26,15 @@ Code's documentation says it plainly: "Claude Code is the harness, and Claude is
 P5 gives the necessary and sufficient parts of a harness: **T1** a loop of reasoning, action and observation, **T2** a
 tool interface, **T3** context management ("what enters and leaves the model's window") and **T4** control mechanisms
 ("limits, verification, and deterministic actions").
+
+Benchmarks already measure the agent, not the model. Artificial Analysis's Coding Agent Index (B1, B2): "Each public
+row is an agent variant, not a model. We report settings that change behavior, including reasoning settings, as
+separate rows." It runs two models in 13 harnesses each, "with its default settings" and maximum reasoning effort, and
+the harness alone moves the score: GLM-5.3-Flash scores 38.9 index points in Claude Code and 27.8 in Codex, GPT-6 Luna
+25.9 in Codex and 17.2 in Qwen Code. One setting moves an agent as much or more: reasoning effort takes Claude Code
+with Claude Fable 5.2 from 48.0 (low) to 58.5 (xhigh), and Codex with GPT-6.2 Astra from 35.6 to 53.5. Its methodology
+describes settings but no instruction files, skills or tool servers, so the part of the layer people write for each
+project is not among the variables a benchmark reports.
 
 **1.2 What people write is input to the harness, not to the model.** A user or an organization changes neither the
 weights nor the harness's code. What they can change is the files and settings the harness reads. Every mechanism the
@@ -186,7 +196,8 @@ written [codebook](../scripts/codebook-sense.md): **C** the configuration layer,
 **M** a multi-agent structure, **O** other. Two coders labelled all uses independently (the assistant that ran this
 study, and a separate headless Claude Sonnet run that saw only the codebook and the windows): 90.9% agreement, Cohen's
 kappa 0.86 for the sense and 0.83 for the coding-agent flag. Every disagreement was then resolved against the full
-abstract. The labels are in [`data/`](data/) (coder A, coder B, adjudicated).
+abstract. The labels are in [`data/`](data/) (coder A, coder B, adjudicated). [`simulation/`](simulation/) renders this measurement as a
+26-second video: one light per coded use, in date order, gathering into the four senses.
 
 | Phrase | Year | arXiv hits | literal uses | C layer | S setup | M multi-agent | O other | C share |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -217,8 +228,58 @@ real and is counted against the word in section 3.
 | a package of skills and MCP servers | Agent Plugins 1.0 (S4, S7): "exactly two component types"; commands, hooks, agents, rules and LSP servers "remain too client-specific"; installation, distribution, policy and permissions stay with each client |
 | commands, rules, subagents, custom agents | none |
 | settings, permissions, sandbox, hooks (the controls half) | none |
+| policy outside the harness (network proxy, sandbox) | agentgateway (S11), OpenSandbox (S12), both Agentic AI Foundation projects |
 
-Agent Plugins standardizes the package, not what is in it beyond skills and MCP. No open standard covers the controls.
+Agent Plugins standardizes the package, not what is in it beyond skills and MCP. No open standard defines the settings,
+permissions, sandbox rules or hooks a harness reads. The Agentic AI Foundation now hosts ten projects (S6); two of them
+enforce policy on agents (agentgateway: "fine-grained RBAC with CEL policy engine" for agent traffic; OpenSandbox:
+per-sandbox egress policies), but both act outside the harness, on the network or the machine.
+
+**How the existing standards arose.** Each began as one vendor's format or a small coalition's file, spread to
+competitors, and only then moved to a neutral steward:
+
+| Standard | Started by | First public repository | Neutral steward |
+|---|---|---|---|
+| MCP | Anthropic, announced 25 Nov 2024 (S8) | 24 Sep 2024 | Agentic AI Foundation, 9 Dec 2025 (S5) |
+| AGENTS.md | "collaborative efforts" of OpenAI Codex, Amp, Google Jules, Cursor, Factory (S1) | 19 Aug 2025 | Agentic AI Foundation, 9 Dec 2025 (S5) |
+| Agent Skills | Anthropic, Claude feature 16 Oct 2025, "an open standard" 18 Dec 2025 (S9) | 16 Dec 2025 | Agentic AI Foundation, 22 Oct 2026 (S10) |
+| Agent Plugins | Vercel, "refined collaboratively" with AWS, Anysphere, GitHub, Microsoft, OpenAI (S7) | 3 Apr 2026 | none; steering committee of AWS, Cursor, Microsoft, OpenAI, Vercel (S4) |
+| controls (settings, permissions, hooks) | none found | none | none |
+
+Repository dates are from the GitHub API. The controls half has no starting point of this kind: every agent keeps its
+settings, permission rules and hooks in its own format.
+
+**Who adopts them** (M4, 10 Dec 2026). Two sources for each agent: the standard's own client list (**L**) and the
+agent's own documentation, read through its `llms-full.txt` or `llms.txt` (**D**: it describes reading or loading the
+format; **D\***: only when a setting names the file). MCP publishes no client list.
+
+| Agent | AGENTS.md | Agent Skills | MCP | Agent Plugins |
+|---|---|---|---|---|
+| Claude Code | D | L D | D | – |
+| OpenAI Codex | L D | L D | D | L D |
+| GitHub Copilot | L D | L D | D | L |
+| VS Code | L D | L D | D | L D |
+| Gemini CLI | L D\* | L D | D | – |
+| Kiro | D | L D | D | L D |
+| Devin Desktop | L D | D | D | L D |
+| Cline | D | D | D | – |
+| Amp | L D | L D | D | – |
+| Zed | L D | D | D | – |
+| goose | L D | L D | D | – |
+| OpenCode | L D | L D | D | – |
+| Factory | L D | L D | D | D |
+| **agents supporting it** | **13** | **13** | **13** | **6** |
+
+The three standards the Agentic AI Foundation hosts are close to universal; Agent Plugins, eight months after its first
+repository, has six agents. The two sources disagree in both directions, so neither is enough alone. Lists lag the
+software: Claude Code, Kiro and Cline document reading AGENTS.md but are not on its list (Claude Code since version
+2.1.277 of 18 September 2026: "in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead", V1); Devin, Cline
+and Zed document Agent Skills but are not on its list; Factory documents Agent Plugins but is not on its list. The
+other way round, GitHub Copilot is on the Agent Plugins list, but none of the Copilot documentation pages read
+mentions it. Every cell's evidence is quoted in
+[`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv); the snippets it was coded
+from are in [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json), produced by
+[`scripts/standard_adoption.py`](../scripts/standard_adoption.py).
 
 ## 3. What it should be called
 
@@ -275,7 +336,8 @@ for it. The person most often credited with "harness engineering" (W1) built Ter
   repositories). Readers from that tool may hear "settings only". The definition above has to travel with the word.
 - **Most uses of "agent configuration" in papers mean something else** (81% in 2026, section 2.5): an experimental
   setup or a multi-agent structure. The term has to travel with its definition, and papers describing experimental
-  conditions would help readers by saying "setup" or "model-harness pair" instead.
+  conditions would help readers by saying "setup" or "model-harness pair" instead, or, as one benchmark does,
+  "agent variant" (B2).
 - **"Harness engineering" is rising fastest** (section 2.4) and the leading paper adopted it. It names the practice well;
   it does not name the files, which is why both terms are kept.
 
@@ -289,7 +351,11 @@ for it. The person most often credited with "harness engineering" (W1) built Ter
 ## 4. What this means for the next questions
 
 Section 2.6 shows that the controls half is exactly the part no open standard covers, and Agent Plugins packages only
-skills and MCP servers: a package format cannot make portable what the layer beneath it does not define. Section 1.3 already shapes question 006: **a standard for the guidance half can fix file names, locations, formats and
+skills and MCP servers: a package format cannot make portable what the layer beneath it does not define. Every existing
+standard began as a format one vendor or a small coalition already shipped and became neutral only after competitors
+adopted it; the controls half has no such starting point, and the Agentic AI Foundation's policy projects enforce
+controls outside the harness instead. Where a standard exists, adoption follows fast: MCP, AGENTS.md and Agent Skills are
+supported by all 13 agents measured, Agent Plugins by six within eight months. Section 1.3 already shapes question 006: **a standard for the guidance half can fix file names, locations, formats and
 load order, but it cannot guarantee an effect**, because the model settles conflicts. Only the controls half can be given
 guaranteed semantics. Question 002 builds the taxonomy of mechanisms on the four harness parts used here.
 
@@ -299,3 +365,9 @@ guaranteed semantics. Question 002 builds the taxonomy of mechanisms on the four
 - Two important vendors (Cursor, JetBrains) could not be loaded and are missing from the vendor count.
 - Some long pages and papers came back only partly verbatim; claims drawn from the rest are marked in [sources.md](sources.md).
 - Phrase counts measure use of a phrase in any sense; see the notes in section 2.4.
+- Adoption (section 2.6) is read from what vendors document and what standards list; both can lag the software, and one
+  coder (the assistant that ran this study) judged whether each mention describes support. Every judgement is quoted
+  in the data file so it can be checked.
+- The benchmark figures in section 1.1 (Artificial Analysis, B1 and B2 in [sources.md](sources.md)) are cited as
+  published, not rerun; they run each harness with its default settings, so they say nothing about the files users
+  write.

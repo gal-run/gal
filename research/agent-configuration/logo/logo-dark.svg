@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">a page with a folded corner whose upper lines are written text and whose lowest line is a switch</title>
+  <defs>
+    <linearGradient id="g" x1="20" y1="0" x2="236" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffaeb"/>
+      <stop offset="0.3" stop-color="#cdffcd"/>
+      <stop offset="0.65" stop-color="#28ff5a"/>
+      <stop offset="1" stop-color="#0aaf46"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="124" fill="#080808"/>
+  <circle cx="128" cy="128" r="121" fill="none" stroke="#f2fff4" stroke-width="3" stroke-opacity="0.9"/>
+  <path d="M20 128A108 30 0 0 1 236 128" transform="rotate(-20 128 128)" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-opacity="0.45"/>
+  <g transform="translate(128 126) scale(1.7)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+    <path fill="#28ff5a" d="M-30 -42H14L30 -26V36Q30 42 24 42H-24Q-30 42 -30 36V-36Q-30 -42 -24 -42Z"/>
+    <path fill="#fffaeb" d="M14 -42V-30Q14 -26 18 -26H30Z"/>
+    <path stroke="#052d1e" fill="none" stroke-width="5" d="M-19 -22H8"/>
+    <path stroke="#052d1e" fill="none" stroke-width="5" d="M-19 -8H18"/>
+    <path stroke="#052d1e" fill="none" stroke-width="5" d="M-19 6H12"/>
+    <rect fill="#052d1e" x="-19" y="17" width="34" height="16" rx="8"/>
+    <circle fill="#fffaeb" cx="7" cy="25" r="6"/>
+  </g>
+  <path d="M20 128A108 30 0 0 0 236 128" transform="rotate(-20 128 128)" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+</svg>

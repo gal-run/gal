@@ -1,0 +1,2313 @@
+{
+ "started": "2026-12-10T09:58:28Z",
+ "standards": {
+  "AGENTS.md": {
+   "list_url": "https://agents.md/",
+   "final_url": "https://agents.md/",
+   "status": 200,
+   "list_published": true,
+   "sha256": "eac385f2125aece0da8c1055fa34a1ff58cad36b0eb06b264996bce5e6305cb3",
+   "cut": "text between 'works across many agents' and 'View all supported agents'",
+   "marker": "\\bAGENTS\\.md\\b",
+   "listed_names": null,
+   "agents_on_list": {
+    "V1 Claude Code": [],
+    "V2 OpenAI Codex": [
+     "Codex"
+    ],
+    "V3 GitHub Copilot": [
+     "GitHub Copilot"
+    ],
+    "V4 VS Code": [
+     "VS Code"
+    ],
+    "V5 Gemini CLI": [
+     "Gemini CLI"
+    ],
+    "V6 Kiro": [],
+    "V7 Devin Desktop": [
+     "Devin",
+     "Windsurf"
+    ],
+    "V8 Cline": [],
+    "V9 Amp": [
+     "Amp"
+    ],
+    "V10 Zed": [
+     "Zed"
+    ],
+    "V11 goose": [
+     "goose"
+    ],
+    "V12 OpenCode": [
+     "opencode"
+    ],
+    "V13 Factory": [
+     "Factory"
+    ]
+   }
+  },
+  "Agent Skills": {
+   "list_url": "https://agentskills.io/clients",
+   "final_url": "https://agentskills.io/clients",
+   "status": 200,
+   "list_published": true,
+   "sha256": "12117810fb1d178bd3e672a4e453ae290610229520f30329de596f2c3cb70224",
+   "cut": "names from the showcase array",
+   "marker": "\\bSKILL\\.md\\b|agentskills\\.io|\\bAgent Skills\\b",
+   "listed_names": [
+    "Junie",
+    "ZeroClaw",
+    "Gemini CLI",
+    "Autohand Code CLI",
+    "OpenCode",
+    "OpenHands",
+    "Mux",
+    "Cursor",
+    "Amp",
+    "Letta",
+    "Firebender",
+    "Goose",
+    "GitHub Copilot",
+    "VS Code",
+    "Claude Code",
+    "Claude",
+    "ChatGPT \\u0026 Codex",
+    "Piebald",
+    "Factory",
+    "pi",
+    "Databricks Genie Code",
+    "Agentman",
+    "TRAE",
+    "Spring AI",
+    "Roo Code",
+    "Mistral AI Vibe",
+    "Command Code",
+    "Ona",
+    "VT Code",
+    "Qodo",
+    "Laravel Boost",
+    "Emdash",
+    "Snowflake Cortex Code",
+    "Kiro",
+    "Workshop",
+    "Google AI Edge Gallery",
+    "nanobot",
+    "fast-agent",
+    "bub",
+    "Tabnine",
+    "Vita",
+    "Superconductor",
+    "Deep Code",
+    "Pulumi Neo",
+    "Hermes Agent",
+    "OpenClaw"
+   ],
+   "agents_on_list": {
+    "V1 Claude Code": [
+     "Claude Code"
+    ],
+    "V2 OpenAI Codex": [
+     "Codex"
+    ],
+    "V3 GitHub Copilot": [
+     "GitHub Copilot"
+    ],
+    "V4 VS Code": [
+     "VS Code"
+    ],
+    "V5 Gemini CLI": [
+     "Gemini CLI"
+    ],
+    "V6 Kiro": [
+     "Kiro"
+    ],
+    "V7 Devin Desktop": [],
+    "V8 Cline": [],
+    "V9 Amp": [
+     "Amp"
+    ],
+    "V10 Zed": [],
+    "V11 goose": [
+     "Goose"
+    ],
+    "V12 OpenCode": [
+     "OpenCode"
+    ],
+    "V13 Factory": [
+     "Factory"
+    ]
+   }
+  },
+  "MCP": {
+   "list_url": "https://modelcontextprotocol.io/clients",
+   "final_url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "status": 200,
+   "list_published": false,
+   "sha256": "17117fc5a039b9a2b5f88d6968c06ba84934c2030a3a170fcde1582d29fce8c6",
+   "cut": "no list published: https://modelcontextprotocol.io/clients redirects to https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "marker": "\\bModel Context Protocol\\b|\\bMCP servers?\\b",
+   "listed_names": null,
+   "agents_on_list": {
+    "V1 Claude Code": [],
+    "V2 OpenAI Codex": [],
+    "V3 GitHub Copilot": [],
+    "V4 VS Code": [],
+    "V5 Gemini CLI": [],
+    "V6 Kiro": [],
+    "V7 Devin Desktop": [],
+    "V8 Cline": [],
+    "V9 Amp": [],
+    "V10 Zed": [],
+    "V11 goose": [],
+    "V12 OpenCode": [],
+    "V13 Factory": []
+   }
+  },
+  "Agent Plugins": {
+   "list_url": "https://agent-plugins.org/compatible-clients",
+   "final_url": "https://agent-plugins.org/compatible-clients",
+   "status": 200,
+   "list_published": true,
+   "sha256": "b9bbc90cb29aed6a4af046478f0e93ea1483d667db1e62d331719d07fd287743",
+   "cut": "client cards (name, description, 'Setup instructions')",
+   "marker": "agent-plugins\\.org|\\bAgent Plugins\\b",
+   "listed_names": [
+    "VS Code",
+    "Cursor",
+    "GitHub Copilot",
+    "ChatGPT & Codex",
+    "Kiro",
+    "Hermes Agent",
+    "OpenClaw",
+    "Grok Bot",
+    "NanoClaw",
+    "OpenHands",
+    "Perplexity Computer",
+    "Google Antigravity",
+    "Devin",
+    "Command Code"
+   ],
+   "agents_on_list": {
+    "V1 Claude Code": [],
+    "V2 OpenAI Codex": [
+     "Codex",
+     "ChatGPT & Codex"
+    ],
+    "V3 GitHub Copilot": [
+     "GitHub Copilot"
+    ],
+    "V4 VS Code": [
+     "VS Code"
+    ],
+    "V5 Gemini CLI": [],
+    "V6 Kiro": [
+     "Kiro"
+    ],
+    "V7 Devin Desktop": [
+     "Devin"
+    ],
+    "V8 Cline": [],
+    "V9 Amp": [],
+    "V10 Zed": [],
+    "V11 goose": [],
+    "V12 OpenCode": [],
+    "V13 Factory": []
+   }
+  }
+ },
+ "agents": {
+  "V1 Claude Code": {
+   "aliases": [
+    "Claude Code"
+   ],
+   "docs": "https://code.claude.com/docs",
+   "pages": [
+    {
+     "url": "https://code.claude.com/docs/llms-full.txt",
+     "status": 200,
+     "sha256": "8bb351b14065d7442c39a66176797de0c29b0c5f26e7501430392eda7e056124",
+     "chars": 11430755
+    }
+   ],
+   "chars": 11424911,
+   "markers": {
+    "AGENTS.md": {
+     "count": 101,
+     "snippets": [
+      "eview threads * **What `code` adds**: read-only copies of files at the pull request's head and on the default branch, without some files, such as `CLAUDE.md`, `AGENTS.md`, `.claude/`, `.mcp.json`, and files whose names end in `.pdf` * **What it can change**: the session's GitHub access is read-only. Where [`tools`](#tools) list",
+      "plan mode letting the auto mode classifier approve non-read-only connector tools that carry a server-pushed ask policy * Fixed a project `CLAUDE.md`, rule or `AGENTS.md` symlinked outside the working directories loading under `permissions.blockReadsOutsideWorkingDirectories` or a `Read` deny rule * Fixed URL allow and deny pat",
+      "an answer, then deny the command with a rewrite hint so unattended sessions keep going (`CLAUDE_CODE_DISABLE_DANGEROUS_RM_TIMEOUT=1` turns this off) * Changed AGENTS.md support to also work on Amazon Bedrock, Google Vertex AI, Microsoft Foundry, LLM gateways, and sessions with telemetry disabled * Changed Claude apps gateway t",
+      "`Auto mode server` row to `/status` showing whether this session's auto mode classifier runs on the server **2.1.277** September 18, 2026 **Added** * Added AGENTS.md support: in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead; change it under \"Project instructions\" in `/config` * Added `CLAUDE_GATEWAY_PROXY",
+      "to mode classifier runs on the server **2.1.277** September 18, 2026 **Added** * Added AGENTS.md support: in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead; change it under \"Project instructions\" in `/config` * Added `CLAUDE_GATEWAY_PROXY_IS_EGRESS_BOUNDARY=1` for Claude apps gateways whose only egress is",
+      "| `CLAUDE.local.md` | Project root | Your private preferences for this project, loaded alongside CLAUDE.md. Create it manually and add it to `.gitignore`. | | `AGENTS.md` | Project root, `.claude/`, or any directory | Project instructions you write for AI coding agents. Claude Code can [load it](/docs/en/memory#agents-md) in pl"
+     ]
+    },
+    "Agent Skills": {
+     "count": 181,
+     "snippets": [
+      "ox` Config tab on Linux and WSL when a sandbox read rule such as `~/**/.env` covers a large folder * Fixed skills not being found when asked for by the name in SKILL.md when their folder has a different name (for example a non-English name): the skill listing now shows both names * Fixed a plan written in plan mode being lost",
+      "ssion is sent to the background (`/background` or `←`) or when the session exits on a heavily loaded machine, most visible on Windows * Fixed a `CLAUDE.md` or `SKILL.md` paths frontmatter value with many brace groups OOM-killing or stalling the CLI at startup — brace expansion is now budget-bounded * Fixed the transcript previ",
+      "skill frontmatter: `display-name`, `default-enabled`, `fallback`, and `metadata.*` keys now accept kebab-case, snake_case, and camelCase * Improved malformed `SKILL.md` YAML frontmatter handling: loads the skill body with empty metadata instead of failing silently **20 bug fixes** * Fixed streaming requests failing with \"Co",
+      "e now uses Opus 4.7 by default (previously Opus 4.6). Set `CLAUDE_CODE_OPUS_4_6_FAST_MODE_OVERRIDE=1` to pin fast mode to Opus 4.6 * Plugins with a root-level `SKILL.md` and no `skills/` subdirectory are now surfaced as a skill * The `/plugin` details pane and `claude plugin details` now show LSP servers a plugin provides * `/",
+      "ng Claude Code Desktop on macOS and Windows (max 3 showings, dismissible) * Added `${CLAUDE_SKILL_DIR}` variable for skills to reference their own directory in SKILL.md content * Added `InstructionsLoaded` hook event that fires when CLAUDE.md or `.claude/rules/*.md` files are loaded into context * Added `agent_id` (for subagen",
+      "reate` and `WorktreeRemove` plugin hooks being silently ignored * Fixed skill descriptions with colons (e.g., \"Triggers include: X, Y, Z\") failing to load from SKILL.md frontmatter * Fixed project skills without a `description:` frontmatter field not appearing in Claude's available skills list * Fixed `/context` showing identi"
+     ]
+    },
+    "MCP": {
+     "count": 1342,
+     "snippets": [
+      "(/docs/en/sub-agents#scope-mcp-servers-to-a-subagent), which cover a session started with `--agent` as well. An in-process teammate ignores the field and loads MCP servers from your project and user settings. When Claude messages an in-process teammate that is no longer running, Claude Code brings it back in the same session, re",
+      "# Context and communication Each teammate has its own context window. When spawned, a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills. If you start the lead with [`--setting-sources`](/docs/en/cli-reference#cli-flags), teammates load from the same restricted list of sources. Befor",
+      "e likely to be the actual root cause. ## Best practices ### Give teammates enough context Teammates load project context automatically, including CLAUDE.md, MCP servers, and skills, but they don't inherit the lead's conversation history. See [Context and communication](#context-and-communication) for details. Include task-spec",
+      "swer to a question, a permission decision, or another prompt only you can answer, such as a [sandbox](/docs/en/sandboxing) prompt to allow a network host or an MCP server's [request for input](/docs/en/mcp#respond-to-mcp-elicitation-requests). A command that needs an attached terminal, such as `/install-github-app` or the `/mcp`",
+      "on. > [!NOTE] > > If you send [`/mcp`](/docs/en/mcp) or `/install-github-app` to a background session and its row shows text like `open this session to manage MCP servers`, press `Enter` on the row to attach. Then type the command again at the session's prompt. To manage a server without attaching, send `/mcp reconnect <server>`",
+      "--settings`, `--setting-sources`, and `--plugin-dir` to itself and passes every configuration flag through to the sessions you dispatch from it, so a plugin or MCP server you load this way is available in those sessions. | Flag | Effect | | :- | :- | | [`--settings <file-or-json>`](/docs/en/settings) | Override settings for age"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V2 OpenAI Codex": {
+   "aliases": [
+    "Codex",
+    "ChatGPT & Codex"
+   ],
+   "docs": "https://developers.openai.com/codex",
+   "pages": [
+    {
+     "url": "https://developers.openai.com/codex/llms-full.txt",
+     "status": 200,
+     "sha256": "9de77c8c2f41206c9904a30158f4da35510c95368df693062b3da6ff20384ad7",
+     "chars": 2931939
+    }
+   ],
+   "chars": 2929708,
+   "markers": {
+    "AGENTS.md": {
+     "count": 99,
+     "snippets": [
+      "d configuration](https://learn.chatgpt.com/docs/enterprise/managed-configuration). See that page for setup and policy details. --- # Custom instructions with AGENTS.md Codex reads `AGENTS.md` files before doing any work. By layering global guidance with project-specific overrides, you can start each task with consistent expe",
+      "/learn.chatgpt.com/docs/enterprise/managed-configuration). See that page for setup and policy details. --- # Custom instructions with AGENTS.md Codex reads `AGENTS.md` files before doing any work. By layering global guidance with project-specific overrides, you can start each task with consistent expectations, no matter whic",
+      "e:** In your Codex home directory (defaults to `~/.codex`, unless you set `CODEX_HOME`), Codex reads `AGENTS.override.md` if it exists. Otherwise, Codex reads `AGENTS.md`. Codex uses only the first non-empty file at this level. 2. **Project scope:** Starting at the project root (typically the Git root), Codex walks down to your",
+      "irm it loads the file: ```bash codex --ask-for-approval never \"Summarize the current instructions.\" ``` Expected: Codex quotes the items from `~/.codex/AGENTS.md` before proposing work. Use `~/.codex/AGENTS.override.md` when you need a temporary global override without deleting the base file. Remove the override to res",
+      "rvices/payments --ask-for-approval never \"List the instruction sources you loaded.\" ``` Expected: Codex reports the global file first, the repository root `AGENTS.md` second, and the payments override last. Codex stops searching once it reaches your current directory, so place overrides as close to specialized work as poss",
+      "s = 65536 ``` 2. Restart Codex or run a new command so the updated configuration loads. Now Codex checks each directory in this order: `AGENTS.override.md`, `AGENTS.md`, `TEAM_GUIDE.md`, `.agents.md`. Filenames not on this list are ignored for instruction discovery. The larger byte limit allows more combined guidance before t"
+     ]
+    },
+    "Agent Skills": {
+     "count": 20,
+     "snippets": [
+      "o enable or disable a skill by path: ```json { \"method\": \"skills/config/write\", \"id\": 26, \"params\": { \"path\": \"/Users/me/.codex/skills/skill-creator/SKILL.md\", \"enabled\": false } } ``` ## Apps (connectors) Use `app/installed` to read the latest committed installed app runtime snapshot. Each result includes t",
+      "ckages instructions, resources, and optional scripts so either product can follow a workflow reliably. Skills build on the [open agent skills standard](https://agentskills.io). Skills are the authoring format for reusable workflows. Plugins distribute reusable skills and connectors through the universal plugin directory shared by C",
+      "pp Skills use **progressive disclosure** to manage context efficiently. ChatGPT and Codex start with each skill's name and description, then load the full `SKILL.md` instructions when they decide to use that skill. In Codex, the initial list also includes each skill's file path. By default, this list uses at most 2% of th",
+      "ence) to set a different budget, up to 10,000 tokens. This budget applies only to the initial skills list. When Codex selects a skill, it still reads the full SKILL.md instructions for that skill. A skill is a directory with a `SKILL.md` file plus optional scripts and references. The `SKILL.md` file must include `name` and `",
+      "lies only to the initial skills list. When Codex selects a skill, it still reads the full SKILL.md instructions for that skill. A skill is a directory with a `SKILL.md` file plus optional scripts and references. The `SKILL.md` file must include `name` and `description`. <a id=\"how-codex-uses-skills\"></a> ## How ChatGPT and",
+      "skill, it still reads the full SKILL.md instructions for that skill. A skill is a directory with a `SKILL.md` file plus optional scripts and references. The `SKILL.md` file must include `name` and `description`. <a id=\"how-codex-uses-skills\"></a> ## How ChatGPT and Codex use skills ChatGPT and Codex can activate skills in"
+     ]
+    },
+    "MCP": {
+     "count": 221,
+     "snippets": [
+      "ork proxy filters scripts, programs, and child processes that run inside the local command sandbox. It does not filter web search, app or connector tool calls, MCP server connections, browser or Computer Use activity, Codex cloud tasks, or the client's model and authentication requests. These surfaces use separate service connec",
+      "custom agent. Custom agents can change model settings and instructions or disable supported capabilities. They inherit the parent's permissions, provider, and MCP servers; a custom agent file can't override those settings. Every standalone custom agent file must define: - `name` - `description` - `developer_instructions` If a",
+      "cp_servers`, don't override the parent configuration when placed in a custom agent file. The service tier also follows the root session's preference. Configure MCP servers in the parent session so the agent can use them. Codex identifies the custom agent by its `name` field. Matching the filename to the agent name is the simples",
+      "d gathers evidence. - `reviewer` looks for correctness, security, and test risks. - `docs_researcher` checks framework or API documentation through a dedicated MCP server. Project config (`.codex/config.toml`): ```toml [agents] max_concurrent_threads_per_session = 8 [mcp_servers.openaiDeveloperDocs] url = \"https://developers.",
+      "y hide a real bug. \"\"\" ``` `.codex/agents/docs-researcher.toml`: ```toml name = \"docs_researcher\" description = \"Documentation specialist that uses the docs MCP server to verify APIs and framework behavior.\" model = \"gpt-6-luna\" model_reasoning_effort = \"high\" developer_instructions = \"\"\" Use the docs MCP server to confirm AP",
+      "uses the docs MCP server to verify APIs and framework behavior.\" model = \"gpt-6-luna\" model_reasoning_effort = \"high\" developer_instructions = \"\"\" Use the docs MCP server to confirm APIs, options, and version-specific behavior. Return concise answers with links or exact references when available. Do not make code changes. \"\"\" `"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 4,
+     "snippets": [
+      "when no marketplace manifest is present. | In a marketplace, entries can reference native plugins with `.codex-plugin/plugin.json`, Claude-compatible plugins, Agent Plugins 1.0 packages, or supported skill packages. For a Codex marketplace, use local paths for plugins in the same repository: ```json { \"name\": \"team-plugins\",",
+      "out expanding filesystem or network permissions. Amazon Bedrock sessions also gain cached web search and remote conversation compaction. [Watch: Introducing Agent Plugins](https://www.youtube.com/watch?v=UaeWJK_vv-Y) ### Follow and resume deeper security scans Hosted Codex Security plugin versions `0.1.16` through `0.1.18`",
+      "closing them. It also adds temporary conversation forks, standalone web search for compatible custom model providers, executor-provided skills, and support for Agent Plugins manifests, workspace plugin publishing, and other plugin marketplaces. For custom clients, the [app server](https://learn.chatgpt.com/docs/app-server) can fil",
+      "Codex CLI 0.147.0 [Codex CLI 0.147.0](https://github.com/openai/codex/releases/tag/rust-v0.147.0) adds persistent, manually ordered chat sections and portable Agent Plugins. Search across local, personal, workspace, and remote plugin catalogs, or [import Cursor and Claude Code setup](https://learn.chatgpt.com/docs/import) without"
+     ]
+    }
+   }
+  },
+  "V3 GitHub Copilot": {
+   "aliases": [
+    "GitHub Copilot",
+    "Coding agent from GitHub Copilot"
+   ],
+   "docs": "https://docs.github.com",
+   "pages": [
+    {
+     "url": "https://docs.github.com/llms.txt",
+     "status": 200,
+     "sha256": "c10af0cdb5576f81fd29373cf56ac65608d24c3e4c935c7993d2bba27d56af4e",
+     "chars": 28642
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet",
+     "status": 200,
+     "sha256": "83186298cfa9e47643d0827f207a0dd8faf26c741ae034e4f50a5c625d48f338",
+     "chars": 641433
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/extend-copilot-chat-with-mcp",
+     "status": 200,
+     "sha256": "ddc3188b62ef8606082f599b47d88c42fcc554f6eaf8fdd03c1803d6bee8569d",
+     "chars": 864199
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/use-the-github-mcp-server",
+     "status": 200,
+     "sha256": "79e42b43a10c2127336d41357277cdb171143d4caca31b463b0c0c6919c30fae",
+     "chars": 739139
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server",
+     "status": 200,
+     "sha256": "364a0f297700a31364d7a0d6d52b10d07a0b162875b7ef6d001a84e8d3243963",
+     "chars": 838748
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-custom-agents-in-your-ide",
+     "status": 200,
+     "sha256": "4484bf76f776acfaeafd982658072a16d6decfd1a68a33d95a66f3ae6ccb9990",
+     "chars": 672256
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-extension",
+     "status": 200,
+     "sha256": "332a1902c4b5d3d8450be369394877b0d5cabc1c305119791270ff881890f6ed",
+     "chars": 744793
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review",
+     "status": 200,
+     "sha256": "ec0f387e6c6e422c084eca5e48ec50923de73bdfd1cea85fb9c0d939e923e96a",
+     "chars": 782438
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents",
+     "status": 200,
+     "sha256": "e53bd4b3526e8fb1de9b459767a93e598d3fbc52d0ebab769dd5e754f2407395",
+     "chars": 614568
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents",
+     "status": 200,
+     "sha256": "db1057d49a0eb506a166ee3bb3c6e92e370697a6093aa85b7db52d1c06df28ee",
+     "chars": 645601
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/agent-apps",
+     "status": 200,
+     "sha256": "dad8877d679e5217371e7d2553e16c03bc693eeeb7af906aca5bf262234a9f5a",
+     "chars": 611730
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/ai-tools",
+     "status": 200,
+     "sha256": "88c306f8bf450d28ce9e94277fe470e4c51e989c24a07b867ef05423b5c9182e",
+     "chars": 639595
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/agent-management",
+     "status": 200,
+     "sha256": "0eb9c8cdfbceff9f633dbcab3f09c7aa0c8633e42bdd8c34642de59443af6ad5",
+     "chars": 613710
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/about-copilot-integrations",
+     "status": 200,
+     "sha256": "00ee6c36d76b8515439b8675b4285d8ff4f5a22d6288d9d39859f84c14f021b3",
+     "chars": 600138
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents",
+     "status": 200,
+     "sha256": "d51166d3705c2307f312080f1cab385d89143c6e321d5f0b6da60be283ca9489",
+     "chars": 607048
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion",
+     "status": 200,
+     "sha256": "4d8318ec7c11c32fb487abd7af59629130a434b104553ffcb735e9782dff766b",
+     "chars": 632389
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/researching-with-agents",
+     "status": 200,
+     "sha256": "4def706fbbe5f76bb77074b311004e2b97a05b1edd26ff667e5ab652ade0aa52",
+     "chars": 601809
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review",
+     "status": 200,
+     "sha256": "4f3873db871714ad5f2f80cebb7c4b9b15862cff65bd95e25909e19f29d077b8",
+     "chars": 761987
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations",
+     "status": 200,
+     "sha256": "1a1c16a8d9ab682522e23e7035ef7cd4aa8b84874637848dd26c30312a794f61",
+     "chars": 674109
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automation-rationale-and-approvals",
+     "status": 200,
+     "sha256": "e6d7b1a0e947467e59733b7372fd371f99eebdc7d837d06e030237c185382a36",
+     "chars": 611165
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows",
+     "status": 200,
+     "sha256": "e8387c4697dde167340c78f066f967acc6da30997a0578c6ac6811b9c955634a",
+     "chars": 681096
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows",
+     "status": 200,
+     "sha256": "21779c65ee05d1d9fdfba79455abf43dcdea222481b0127a8086d1baf4593856",
+     "chars": 635403
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions",
+     "status": 200,
+     "sha256": "78fa928afa719cd607ea26a1aba6263b5902c85155ea063ed4bb881d8dcbff9d",
+     "chars": 600112
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-remote-control",
+     "status": 200,
+     "sha256": "6f5f98138d71280ed304fa46752b4b91581119bcdf2731edfc882efb2e30d3e8",
+     "chars": 623425
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/autopilot",
+     "status": 200,
+     "sha256": "2bacf773d446c5a2e1b8a99034ee177c9e6564e6c1f3ac2b906e545f5f980ea7",
+     "chars": 606255
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/tool-search",
+     "status": 200,
+     "sha256": "09e2744b7ad5bfe678948be4fbc12ae29fad5484a563d739b690658f938ee196",
+     "chars": 624637
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/browser-use",
+     "status": 200,
+     "sha256": "a5df33636442fde545bf60aac4291abc3eaaf03b3e936b3d338ecdb2263052a1",
+     "chars": 608974
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use",
+     "status": 200,
+     "sha256": "9ce86a4ab390ba2c541ef4323bccbd97c7f3803c308cd7858882d87c168b3884",
+     "chars": 617858
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation",
+     "status": 200,
+     "sha256": "ac24f9d413b88a35e1eed0fc02931ae776ca72fc759776ce4e5fd0c6290e7b10",
+     "chars": 618573
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering",
+     "status": 200,
+     "sha256": "a87089f8621d2e271eb3d38deef90fb75f37a3f904de76e4d01f2504471b4c5a",
+     "chars": 655926
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management",
+     "status": 200,
+     "sha256": "d3e0a11450166d5e17431c6eeec4bb9154504d5eac75f41a22344bbe29a7f294",
+     "chars": 658867
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions",
+     "status": 200,
+     "sha256": "cdac9a0cc0c6bfa8da334f18d279d1e4e035b9cdaa2450665bed5da74dd39e45",
+     "chars": 669496
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory",
+     "status": 200,
+     "sha256": "002cf43d9bf2c940b06d3977bd19377dbaffb91d0ade346a32d00b738c1f99f7",
+     "chars": 749990
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-dreaming",
+     "status": 200,
+     "sha256": "233704b8c49ec803321db50b5684b0c71f41811ef7435c08a0390979d5b6980b",
+     "chars": 638940
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files",
+     "status": 200,
+     "sha256": "6dc43f6604eda6c7cf457be7b7524ea8d5a4c571eaa60b20f5dc45d4df9d3e35",
+     "chars": 595178
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing",
+     "status": 200,
+     "sha256": "c6a4bf137cd2818e9b1bb5610d75c3dcd9e4918d75b51929bf5cbdefaa698bf4",
+     "chars": 607941
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces",
+     "status": 200,
+     "sha256": "8ef398d920bb803b1ab53254b042e887fbd020e82631c0919e3dd7ae4f4f058c",
+     "chars": 603779
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations",
+     "status": 200,
+     "sha256": "f0b54a1a9eeb105ed8b8d33bc1fa0dfe9368e2d6aa8c522a633ff9cb10a5c463",
+     "chars": 720485
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/customizations/agent-skills",
+     "status": 200,
+     "sha256": "db141633d629e8e46ff642b36337c1c1c4933f9253c7535405985f2ec9928e01",
+     "chars": 601235
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands",
+     "status": 200,
+     "sha256": "8421c1c578c0f79a2754e39fb94c27fb46a24aba4fa1a7fcf78aeec8ec31bfbb",
+     "chars": 668416
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/customizations/custom-agents",
+     "status": 200,
+     "sha256": "b010687555d0800dbfa334d49d4921b472959d75089322e900e519f5577c7a08",
+     "chars": 605740
+    },
+    {
+     "url": "https://docs.github.com/en/copilot/concepts/customizations/mcp",
+     "status": 200,
+     "sha256": "bbe9a4c440201c53a787527d43c4f8618a5804167400be9759d35aaebc52ff34",
+     "chars": 682867
+    }
+   ],
+   "chars": 1198506,
+   "markers": {
+    "AGENTS.md": {
+     "count": 12,
+     "snippets": [
+      "escribe organization-wide expectations, such as coding standards, review criteria, or general practices that Copilot should consider in every review. Use an AGENTS.md file in the root of your repository to provide additional repository context that helps Copilot better understand how your project works. For example, you can",
+      "nstructions in the settings for your organization. For more information, see Custom instructions for GitHub Copilot . Choosing between custom instructions, AGENTS.md, and skills Copilot code review can draw on several sources of customization, and each serves a different purpose. Use .github/copilot-instructions.md f",
+      "specific to Copilot, use path-specific *.instructions.md files under .github/instructions/ for rules that apply only to certain files or directories, use AGENTS.md for standing rules you want to share across AI tools and agents, and use skills for task-specific workflows that Copilot runs on demand. The following table s",
+      "e each and how to provide rules. Use copilot-instructions.md Path-specific *.instructions.md AGENTS.md Skills Best for Repository-wide, always-on rules for Copilot Always-on rules for specific paths, file types, or directories Always-on rules shared ac",
+      "ons , which are similar to repository-wide custom instructions, but are currently not supported by all Copilot features. These are specified in files called AGENTS.md , CLAUDE.md , or GEMINI.md . For details of support for each of these types of repository custom instructions across different Copilot features, see S",
+      "t for different types of custom instructions . For a curated collection of examples, see Custom instructions . Note that agent instruction files, such as AGENTS.md , provide instructions to supported AI agents. They are different from custom agent definition files stored in .github/agents , which define specialized agent"
+     ]
+    },
+    "Agent Skills": {
+     "count": 7,
+     "snippets": [
+      "-configured file) Agent skills Folder of instructions, scripts, and resources that Copilot loads when relevant to a task .github/ skills/ <skill-name>/ SKILL.md , .claude/ skills/ <skill-name>/ SKILL.md , or .agents/ skills/ <skill-name>/ SKILL.md (project); ~/ .copilot/ skills/ <skill-name>/ SKILL.md or ~/ .agen",
+      "of instructions, scripts, and resources that Copilot loads when relevant to a task .github/ skills/ <skill-name>/ SKILL.md , .claude/ skills/ <skill-name>/ SKILL.md , or .agents/ skills/ <skill-name>/ SKILL.md (project); ~/ .copilot/ skills/ <skill-name>/ SKILL.md or ~/ .agents/ skills/ <skill-name>/ SKILL.md (person",
+      "Copilot loads when relevant to a task .github/ skills/ <skill-name>/ SKILL.md , .claude/ skills/ <skill-name>/ SKILL.md , or .agents/ skills/ <skill-name>/ SKILL.md (project); ~/ .copilot/ skills/ <skill-name>/ SKILL.md or ~/ .agents/ skills/ <skill-name>/ SKILL.md (personal) Hooks Custom shell commands that exe",
+      "agent, Copilot code review, and agent mode in Visual Studio Code, Visual Studio, and JetBrains IDEs. What is a skill? A skill is a folder containing a SKILL.md file with instructions for a specific kind of task. Its name and description help Copilot decide when to load those instructions. Skills can also include su",
+      "Agent skills are folders of instructions, scripts, and resources that Copilot can load when relevant to improve its performance in specialized tasks. The Agent Skills specification is an open standard , used by a range of different AI systems. You can create your own skills to teach Copilot to perform tasks in a specific,",
+      "<skill-name>/ SKILL.md , .claude/ skills/ <skill-name>/ SKILL.md , or .agents/ skills/ <skill-name>/ SKILL.md (project); ~/ .copilot/ skills/ <skill-name>/ SKILL.md or ~/ .agents/ skills/ <skill-name>/ SKILL.md (personal) Hooks Custom shell commands that execute deterministically at specific points in an agent's w"
+     ]
+    },
+    "MCP": {
+     "count": 570,
+     "snippets": [
+      "omation * [Extend Copilot Chat with MCP](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/extend-copilot-chat-with-mcp): Connect MCP servers to Copilot Chat to share context from other applications. * [Use the GitHub MCP Server](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-",
+      "Hub MCP Server](https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/use-the-github-mcp-server): Learn how to use the GitHub Model Context Protocol (MCP) server to interact with repositories, issues, pull requests, and other GitHub features, directly from Copilot Chat in your IDE. * [Set up the GitHub MCP",
+      "Hub MCP Server](https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server): Learn how to configure the GitHub Model Context Protocol (MCP) server. * [Copilot on GitHub.com](https://docs.github.com/en/copilot/concepts/copilot-surfaces/copilot-on-github): Explore your repositories, plan change",
+      "Customize Copilot CLI Overview Add custom instructions Change settings Use hooks Add agent skills Add MCP servers Create custom agents Add LLM models Plugins: Find and install Plugins: Create a plugin Administer for enterprise",
+      "support Expert services Blog GitHub Inc. © 2026 Terms Privacy Status Pricing Extending GitHub Copilot Chat with Model Context Protocol (MCP) servers - GitHub Docs Skip to main content Skip to content Gi",
+      "Responsible use Chat Inline suggestions Agents In this article Extending GitHub Copilot Chat with Model Context Protocol (MCP) servers Connect MCP servers to Copilot Chat to share context from other applications. Copy markdown Copy markdown Use with any LL"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V4 VS Code": {
+   "aliases": [
+    "VS Code",
+    "Visual Studio Code"
+   ],
+   "docs": "https://code.visualstudio.com",
+   "pages": [
+    {
+     "url": "https://code.visualstudio.com/llms.txt",
+     "status": 200,
+     "sha256": "fc1e98a682621d8eb6ae313229bfb04f3834cc95e06c1a6e3fa7536ee9f40049",
+     "chars": 84431
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/quickstart.md",
+     "status": 200,
+     "sha256": "f57f77dd4d4dd7940412f7563766527800de9efa8b59cf3b2610cc0ece432664",
+     "chars": 15902
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/overview.md",
+     "status": 200,
+     "sha256": "f80942f82add99f70705b64ef4cbc91e2403258f70a44d329e3279172a312984",
+     "chars": 11560
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/agents-tutorial.md",
+     "status": 200,
+     "sha256": "8f6d9b828f76219f25ad20167b71acb15fccb61a80604efdba62c774e585549e",
+     "chars": 15481
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/best-practices.md",
+     "status": 200,
+     "sha256": "935add810818850bbd2256466cf0fe77319bc5a9a06fd42639cd39394e3dd5dd",
+     "chars": 15841
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/overview.md",
+     "status": 200,
+     "sha256": "a9c78277d5f00ec0c84f0bcb1cf1b46119ce48879efb210f88f320daed1bb2bc",
+     "chars": 8483
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/prompt-examples.md",
+     "status": 200,
+     "sha256": "7152936d2adfd9162f86a81dd3044163be77ae48529b80625f13173b70538f86",
+     "chars": 14907
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/explore-a-codebase.md",
+     "status": 200,
+     "sha256": "ed8e054d82010248166f25d808ede1aa180b3213c8924efa04a965a0e587cc0f",
+     "chars": 7068
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/fix-a-bug-with-agents.md",
+     "status": 200,
+     "sha256": "952c615be434d32b3c9292e71142c2320d09506a14b4364af2cc7cb71feff44b",
+     "chars": 15688
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/add-a-feature.md",
+     "status": 200,
+     "sha256": "ebcef7f37f5495971ad039cff1c43752c931c5e917f1bae2c2495c4fd4300d0f",
+     "chars": 7969
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/refactor-safely.md",
+     "status": 200,
+     "sha256": "17ba992608704f3e7762aeacf6172694b1694811e5794ef1ccecadbe8ac5216f",
+     "chars": 10588
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/review-pull-request.md",
+     "status": 200,
+     "sha256": "ed72472d329a57e038407e2220676847423414d60bbab262fbfb2b05b8b38614",
+     "chars": 9566
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/notebooks-with-ai.md",
+     "status": 200,
+     "sha256": "fbfa6f47f1e65d4d1fe5e52f11eca37c7f42c71a11ed7d73c8af2b3ac0c08e0a",
+     "chars": 5187
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/test-code-with-ai.md",
+     "status": 200,
+     "sha256": "f19dae50558027db0f7822c7542a664c5eec2760c4f09e7803b5a77049528499",
+     "chars": 9999
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/test-driven-development-guide.md",
+     "status": 200,
+     "sha256": "199288f9e6a0b1009d2e97d925e0ba347e44916649c4da85915c49dc37dbffa0",
+     "chars": 9774
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/browser-agent-testing-guide.md",
+     "status": 200,
+     "sha256": "0c3081643d8258fbadb7d811df5af5aef9b47a28d7e490449bffa1681cbf1958",
+     "chars": 8532
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/customize-copilot-guide.md",
+     "status": 200,
+     "sha256": "4d1cf245a0c8c69938ea4cdbb5d498afcf35531542611ff5035fe70a1690df4c",
+     "chars": 24370
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/context-engineering-guide.md",
+     "status": 200,
+     "sha256": "d6090c4c8f0e80ef4b02317309fe726f1ccdd2defa4bb84ec13fe30b0cf37949",
+     "chars": 19058
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/delegate-two-tasks.md",
+     "status": 200,
+     "sha256": "1fb70346e864de6a06923f980073fed07efbb68c09691a1942ccad07c503332e",
+     "chars": 19118
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/cloud-continuity-tutorial.md",
+     "status": 200,
+     "sha256": "cf231abc6f876e951d4a4208156feba75f1706d86c859af5e3a21d5163788dc5",
+     "chars": 7931
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/choose-a-model.md",
+     "status": 200,
+     "sha256": "d164cdaba45155b0165c288f6ddd2c02850389d9d75d2707f93e5f43901ee381",
+     "chars": 11122
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/get-agent-back-on-track.md",
+     "status": 200,
+     "sha256": "b6156992b3b2423f1995858463ee22c9a27ba4dc48a0f19b76f309fa7259bdb2",
+     "chars": 12829
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/guides/optimize-usage.md",
+     "status": 200,
+     "sha256": "c020263803029368ad20252156abb00c940f8742f3b874f873555151ff10f757",
+     "chars": 12926
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/chat-view.md",
+     "status": 200,
+     "sha256": "443ecc603bdf7cfc80f905222e3573233c3bb5fbeb5a7db346522d27f6accb53",
+     "chars": 14821
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/agents-window.md",
+     "status": 200,
+     "sha256": "de1bc9971f5e0b266159f3182f05e400747fd55420d0cdd7f26155e4ec95eab8",
+     "chars": 31829
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/agents-window-configuration.md",
+     "status": 200,
+     "sha256": "675b1c5192abcdb56f895dd738e70c786f74786598c3d55185c00994bce7131c",
+     "chars": 17164
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/review-code-edits.md",
+     "status": 200,
+     "sha256": "d252eba1d7d1a42a7d7c470d6c543d639c561a5a481b28688f4b0c24189f9f97",
+     "chars": 19064
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/worktrees.md",
+     "status": 200,
+     "sha256": "19280df64a43057f90bce258b542003fafe9f7c7e7a44b098fb70362339b78ed",
+     "chars": 9081
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/dev-containers.md",
+     "status": 200,
+     "sha256": "de0830d92195e2fd11cabdba15b0dbce1b743bfe9678af6020daec5051ddecc5",
+     "chars": 12478
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/canvases.md",
+     "status": 200,
+     "sha256": "ee22c5a47ca23f7e46708a32f63de0051bdf55b731ef21b74f75364c218899aa",
+     "chars": 7916
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/planning.md",
+     "status": 200,
+     "sha256": "68ce4dab267f1e7248d6a9d53134270fe6d0056790653a26eeb4f1ef63f35a9d",
+     "chars": 11064
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/tools.md",
+     "status": 200,
+     "sha256": "b704269eb3a570057e25f6d1a498ac87bc86e6a1ecf121aeb4516136035d2562",
+     "chars": 19555
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/browser-tools.md",
+     "status": 200,
+     "sha256": "02cf6e3c8e8b8eabfd401e159922c5fdfa63c75f0774eed54b4bffa6913abbdd",
+     "chars": 14033
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/subagents.md",
+     "status": 200,
+     "sha256": "7a21e8727db372323b1e0d19d1da94783751e365204011b318a561c20409be41",
+     "chars": 16077
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/automations.md",
+     "status": 200,
+     "sha256": "0631206c64e57965fe383c35ba66bc3b0c10347f13561d2118de3ece6d4dc679",
+     "chars": 32530
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions.md",
+     "status": 200,
+     "sha256": "88cf3efcda5a553580b5dc429a5ccd949c885b8349d6dfce78ec472733ae1a76",
+     "chars": 36388
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/sessions/organize-sessions.md",
+     "status": 200,
+     "sha256": "e60cec821de1a4fbc7fe8ca2e12c52292ef6dbccffb9670853c560d8b6ce01d6",
+     "chars": 15278
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/sessions/session-history.md",
+     "status": 200,
+     "sha256": "533949d049e791042f847e99df835dbe399843217c13a5067f50e7bcee37b012",
+     "chars": 12823
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/memory.md",
+     "status": 200,
+     "sha256": "23c28b230f75b1de6a8f378573da07a56e0c64c4158dd7d4bc266bbd9813e70f",
+     "chars": 12375
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/artifacts.md",
+     "status": 200,
+     "sha256": "f4478c6eb47352e2ab0888ed73ab714d801bf0783a9ade16b8712b04507982b9",
+     "chars": 6100
+    },
+    {
+     "url": "https://code.visualstudio.com/docs/agents/run/approvals.md",
+     "status": 200,
+     "sha256": "683686e49275ceaa59d7b2ecbcc380832c1e44f42b50d1b763b8a8165c0c6b43",
+     "chars": 24381
+    }
+   ],
+   "chars": 671327,
+   "markers": {
+    "AGENTS.md": {
+     "count": 7,
+     "snippets": [
+      "ocs/agent-customization/custom-instructions.md#verify-your-instructions). If you prefer to create the file directly, use `.github/copilot-instructions.md` or `AGENTS.md` at the repository root. Keep phase and review rules in project-wide instructions because they apply to implementation changes as well as tests. For test-file-",
+      "h-specific rules](https://code.claude.com/docs/en/memory#path-specific-rules). {% /tab %} {% tab label=\"Codex\" %} Put your API test conventions in `tests/api/AGENTS.md`. Codex discovers instructions from the repository root down to the session's working directory. This is directory-based guidance, not an `applyTo` or `paths`",
+      "chat is supported only for local sessions on this computer (not remote hosts, Dev Containers, Cloud sessions, or editor windows). Custom instructions such as `AGENTS.md` and `.github/copilot-instructions.md` load only from the default folder. ### Create and manage workspaces `feature(agents-window-workspaces)` Workspaces ar",
+      "ss. * Multi-folder sessions and named workspaces (`setting(sessions.workspaces.enabled)`) apply to local sessions on this computer. In multi-folder sessions, `AGENTS.md` and `.github/copilot-instructions.md` load only from the default folder, only the default folder's base branch can be selected, and Cloud sessions use only th",
+      ". 1. Open or create the project instructions file for your harness, relative to the repository root: * **Copilot**: `.github/copilot-instructions.md` or `AGENTS.md` * **Claude**: `CLAUDE.md` * **Codex**: `AGENTS.md` To open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customiz",
+      "harness, relative to the repository root: * **Copilot**: `.github/copilot-instructions.md` or `AGENTS.md` * **Claude**: `CLAUDE.md` * **Codex**: `AGENTS.md` To open the [Agent Customizations editor](/docs/agent-customization/overview.md#agent-customizations-editor), run **Chat: Open Customizations** from the"
+     ]
+    },
+    "Agent Skills": {
+     "count": 17,
+     "snippets": [
+      ".visualstudio.com/docs/agent-customization/custom-instructions.md): Create and test custom instructions in VS Code to guide agents with project conventions. - [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills.md): Find, adapt, and create Agent Skills in VS Code for reusable workflows with supported",
+      "ode to guide agents with project conventions. - [Agent Skills](https://code.visualstudio.com/docs/agent-customization/agent-skills.md): Find, adapt, and create Agent Skills in VS Code for reusable workflows with supported agents. - [Custom Agents](https://code.visualstudio.com/docs/agent-customization/custom-agents.md): Reuse, cre",
+      "Copilot project instructions instructions/ api-tests.instructions.md agents/ researcher.agent.md skills/ validate-change/ SKILL.md ``` The team wants new handlers to follow this structure, API tests to reuse their existing setup, a researcher to explain request flows, and a repeatable pro",
+      "lable code does not answer. Do not edit files or run terminal commands. ``` <!-- {% /file %} --> <!-- {% file id=\"skill\" path=\".github/skills/validate-change/SKILL.md\" %} --> ```markdown --- name: validate-change description: Check an API change using the project's tests and lint commands. Use when preparing a change for re",
+      "xample](#example-customize-an-api-project) packages the process of selecting and running relevant checks, then summarizing their results. Adapt that complete `SKILL.md` file to your repository's process. Use the directory for your harness below. A skill can also include scripts, templates, and other resources; see the [testin",
+      "t consistency. ## Related resources Learn more about customizing AI in VS Code: * [Custom instructions](/docs/agent-customization/custom-instructions.md) * [Agent Skills](/docs/agent-customization/agent-skills.md) * [Custom agents](/docs/agent-customization/custom-agents.md) > AI agents: For documentation discovery and navigat"
+     ]
+    },
+    "MCP": {
+     "count": 23,
+     "snippets": [
+      "server setup, use their tools, and manage connections. - [Add and Use MCP Servers](https://code.visualstudio.com/docs/agent-customization/mcp-servers.md): Add MCP servers to Copilot in VS Code and use their tools. - [Manage MCP Servers](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers.md): Manage MCP servers in C",
+      "Add MCP servers to Copilot in VS Code and use their tools. - [Manage MCP Servers](https://code.visualstudio.com/docs/agents/run/manage-mcp-servers.md): Manage MCP servers in Copilot sessions and distinguish runtime controls from editor-managed connections. - [Migrate Existing Customizations](https://code.visualstudio.com/docs/ag",
+      "e model tool and how to implement tool calling in a chat extension - [MCP Integration](https://code.visualstudio.com/api/extension-guides/ai/mcp.md): Integrate MCP servers with Copilot across compatible clients, with configuration and editor guidance. - [Chat Participants (Deprecated)](https://code.visualstudio.com/api/extension-",
+      "ols-with-agents.md): Practice choosing agent tools, tool sets, approvals, and sandboxing settings for focused AI workflows in VS Code. - [Extending agents with MCP servers](https://code.visualstudio.com/learn/agents/2-extending-agents-with-mcp-servers.md): Install, use, and configure MCP servers to give agents in VS Code focused",
+      "VS Code. - [Extending agents with MCP servers](https://code.visualstudio.com/learn/agents/2-extending-agents-with-mcp-servers.md): Install, use, and configure MCP servers to give agents in VS Code focused external capabilities. - [Agent plugins](https://code.visualstudio.com/learn/agents/3-agent-plugins.md): Practice installing,",
+      "* To pull information from web pages or GitHub repositories, use `#fetch` to provide the AI with up-to-date information beyond your codebase or use tools from MCP servers like GitHub MCP. * Reference VS Code environment context such as source control changes, terminal output, or test failures to help the AI understand the curre"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 3,
+     "snippets": [
+      "dio.com/docs/agent-customization/overview.md): Find, create, and manage agent customizations for a session's harness, workspace, and environment in VS Code. - [Agent Plugins](https://code.visualstudio.com/docs/agent-customization/agent-plugins.md): Find, install, and manage agent plugins from marketplaces in VS Code. - [Custom Inst",
+      "t replaced when you edit other supported fields. ## Next steps * [Manage agent sessions](/docs/agents/run/sessions/manage-sessions.md) * [Discover and manage Agent Plugins](/docs/agent-customization/agent-plugins.md) * [Review AI-generated code edits](/docs/agents/run/review-code-edits.md) > AI agents: For documentation discover",
+      "hat you can review and adapt: * **Built-in Templates** contains templates included with VS Code. * **Templates from Plugins** contains templates from enabled [Agent Plugins](/docs/agent-customization/agent-plugins.md#what-plugins-provide). Each template shows a **Plugin** badge and its source plugin. The template sections start e"
+     ]
+    }
+   }
+  },
+  "V5 Gemini CLI": {
+   "aliases": [
+    "Gemini CLI"
+   ],
+   "docs": "https://geminicli.com",
+   "pages": [
+    {
+     "url": "https://geminicli.com/llms.txt",
+     "status": 200,
+     "sha256": "957117665162158f539ab294ef5fe0f7c9bd73bdbcf1ea43c6793d58af1d8879",
+     "chars": 988267
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/skills/",
+     "status": 200,
+     "sha256": "70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54",
+     "chars": 115112
+    },
+    {
+     "url": "https://geminicli.com/extensions",
+     "status": 200,
+     "sha256": "71dae6f042792a260c313d96f6cfde899a7bfe50b8ce997c6024b95aa77142bf",
+     "chars": 49548871
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/tutorials/skills-getting-started",
+     "status": 200,
+     "sha256": "3e17cb9efc4e6261ded23454810149acf7b193bf657e88712c94edf32341ad1b",
+     "chars": 123359
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/tutorials/memory-management",
+     "status": 200,
+     "sha256": "16e83d15d2628e4433146827c77f7a4f83385a10cffa3d55fc108e1d17886dac",
+     "chars": 117357
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/tutorials/mcp-setup",
+     "status": 200,
+     "sha256": "f155c7af2221eb329bffca50d26b7799adfdd710c1103cd9c7253c8f7ebec3f7",
+     "chars": 115624
+    },
+    {
+     "url": "https://geminicli.com/docs/extensions",
+     "status": 200,
+     "sha256": "4a74c771be1d604e52cc0ccaf7c26c19e14e275d0a1a3719ef6241eeda9e374b",
+     "chars": 103376
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/skills",
+     "status": 200,
+     "sha256": "70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54",
+     "chars": 115112
+    },
+    {
+     "url": "https://geminicli.com/docs/tools/mcp-server",
+     "status": 200,
+     "sha256": "3a2db124ca344e804a51aca4fd7961a7bbefd7c8e8aa90245a73300e95f0bb0f",
+     "chars": 339455
+    },
+    {
+     "url": "https://geminicli.com/docs/core/subagents",
+     "status": 200,
+     "sha256": "06f5c87c84f01201c3779c13560d32fb5898b322261ea570117ce4eaaa865500",
+     "chars": 196214
+    },
+    {
+     "url": "https://geminicli.com/docs/core/remote-agents",
+     "status": 200,
+     "sha256": "163925cd66e65c128b603b00318b4d0c61c1475902160be951c9d9faf8cacc02",
+     "chars": 177542
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/settings",
+     "status": 200,
+     "sha256": "abad2e0519c10d7fe3cf88f62cb712c13abb551c0c83f2dde64fe2b6d69a0362",
+     "chars": 139182
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/custom-commands",
+     "status": 200,
+     "sha256": "97077c434b0daf4211e8a2b76b373c5b5a5e082d7e7d34147cfab11a8a39e0eb",
+     "chars": 139204
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/enterprise",
+     "status": 200,
+     "sha256": "2f3d36148f647baba355e1f3f16d7acfc77f751a451363305b94ee7ec04dfae4",
+     "chars": 200197
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/generation-settings",
+     "status": 200,
+     "sha256": "c69eba0ecc227ef4c149d70b75e335836a6ca63ca3553ed60b5d13326aa4435a",
+     "chars": 136499
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/gemini-md",
+     "status": 200,
+     "sha256": "1922c0f14b43c02903909bab0742dbb3120c3e931004e18d4f8f84eca091272b",
+     "chars": 110407
+    },
+    {
+     "url": "https://geminicli.com/docs/reference/configuration",
+     "status": 200,
+     "sha256": "a278f891851bd46680b9e7b7efd863d61a80f330d2ae330e982bc4638fdb82bd",
+     "chars": 526274
+    },
+    {
+     "url": "https://geminicli.com/docs/reference/memport",
+     "status": 200,
+     "sha256": "e65f402cc6b0f2b7c94cd2fd7093b950faea3ef238bc6a534a64bb649c6bff78",
+     "chars": 147693
+    },
+    {
+     "url": "https://geminicli.com/#extensions-management",
+     "status": 200,
+     "sha256": "146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b",
+     "chars": 36842
+    },
+    {
+     "url": "https://geminicli.com/#mcp-server-management",
+     "status": 200,
+     "sha256": "146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b",
+     "chars": 36842
+    },
+    {
+     "url": "http://geminicli.com/docs/cli/auto-memory.md",
+     "status": 200,
+     "sha256": "569f3fb99fc0c23d42bf53e552b6b5cad2d74d02bff413c62021f5760b68b430",
+     "chars": 7000
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/skills#skill-discovery-tiers",
+     "status": 200,
+     "sha256": "70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54",
+     "chars": 115112
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/settings#experimental",
+     "status": 200,
+     "sha256": "abad2e0519c10d7fe3cf88f62cb712c13abb551c0c83f2dde64fe2b6d69a0362",
+     "chars": 139182
+    },
+    {
+     "url": "http://geminicli.com/docs/cli/gemini-md.md",
+     "status": 200,
+     "sha256": "e5fbfd6d580643a300b5ee0e622d9e2d8f97d4d23460e6b08e1c656251c2f2c2",
+     "chars": 3816
+    },
+    {
+     "url": "https://geminicli.com/docs/tools/memory",
+     "status": 200,
+     "sha256": "0a94255a9a434c025c3cce4967a8a4437746bc25076d37a5abaa043d0fa1cc5a",
+     "chars": 99091
+    },
+    {
+     "url": "http://geminicli.com/docs/cli/generation-settings.md",
+     "status": 200,
+     "sha256": "54bc4a3daee4f59b9450c1bfe4a83f88166352c910ee7cae7b132f60e9cbcb56",
+     "chars": 6515
+    },
+    {
+     "url": "http://geminicli.com/docs/cli/creating-skills.md",
+     "status": 200,
+     "sha256": "b7061545075525a3fda156cb8350a6e8079367c3a3cf454fe470c62bf5246c3c",
+     "chars": 6705
+    },
+    {
+     "url": "https://geminicli.com/docs/extensions/writing-extensions",
+     "status": 200,
+     "sha256": "a956b2ab0b524a768dd9d0cf176ce94f3f33b8c5e46f836ce581ad3e91d586e8",
+     "chars": 153006
+    },
+    {
+     "url": "https://geminicli.com/docs/cli/skills-best-practices",
+     "status": 200,
+     "sha256": "5f530dc5ccaedc5aee5e2be6a722b2e878a6ec773951507e3e717ee954f8cc22",
+     "chars": 105433
+    },
+    {
+     "url": "http://geminicli.com/docs/cli/custom-commands.md",
+     "status": 200,
+     "sha256": "8f3295e8ca502b0c70bb3bf672f0dc0130ecb868fad4a88d5cac0f36ac6f3872",
+     "chars": 12129
+    },
+    {
+     "url": "https://geminicli.com/#1-context-aware-injection-with-args",
+     "status": 200,
+     "sha256": "146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b",
+     "chars": 36842
+    },
+    {
+     "url": "http://geminicli.com/docs/cli/model-steering.md",
+     "status": 200,
+     "sha256": "12595259cb81cc9a30c6ec2395f1fdc64dbdec7f86b4314a9bdfb0fe29f07204",
+     "chars": 2892
+    },
+    {
+     "url": "https://geminicli.com/docs/reference/configuration#command-line-arguments",
+     "status": 200,
+     "sha256": "a278f891851bd46680b9e7b7efd863d61a80f330d2ae330e982bc4638fdb82bd",
+     "chars": 526274
+    },
+    {
+     "url": "https://geminicli.com/#custom-planning-with-skills",
+     "status": 200,
+     "sha256": "146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b",
+     "chars": 36842
+    },
+    {
+     "url": "https://geminicli.com/docs/core/subagents#codebase-investigator",
+     "status": 200,
+     "sha256": "06f5c87c84f01201c3779c13560d32fb5898b322261ea570117ce4eaaa865500",
+     "chars": 196214
+    },
+    {
+     "url": "https://geminicli.com/docs/core/subagents#cli-help-agent",
+     "status": 200,
+     "sha256": "06f5c87c84f01201c3779c13560d32fb5898b322261ea570117ce4eaaa865500",
+     "chars": 196214
+    },
+    {
+     "url": "https://geminicli.com/docs/tools/mcp-resources",
+     "status": 200,
+     "sha256": "52786b6fe0eb24f100bb4b323ae3e4ec880d2a362eca212e830f57dd7d5fab2c",
+     "chars": 98203
+    },
+    {
+     "url": "https://geminicli.com/#custom-plan-directory-and-policies",
+     "status": 200,
+     "sha256": "146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b",
+     "chars": 36842
+    },
+    {
+     "url": "https://geminicli.com/docs/core/subagents#creating-custom-subagents",
+     "status": 200,
+     "sha256": "06f5c87c84f01201c3779c13560d32fb5898b322261ea570117ce4eaaa865500",
+     "chars": 196214
+    },
+    {
+     "url": "https://geminicli.com/#custom-policies",
+     "status": 200,
+     "sha256": "146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b",
+     "chars": 36842
+    },
+    {
+     "url": "https://geminicli.com/docs/reference/configuration#model",
+     "status": 200,
+     "sha256": "a278f891851bd46680b9e7b7efd863d61a80f330d2ae330e982bc4638fdb82bd",
+     "chars": 526274
+    }
+   ],
+   "chars": 10097053,
+   "markers": {
+    "AGENTS.md": {
+     "count": 47,
+     "snippets": [
+      "To specify a different name or a list of names, use the `context.fileName` property. **Example `settings.json`:** ```json { \"context\": { \"fileName\": [\"AGENTS.md\", \"CONTEXT.md\", \"GEMINI.md\"] } } ``` ## Next steps - Learn about [Ignoring files](/docs/cli/gemini-ignore) to exclude content from the context system. -",
+      "taint, explain finding, find rule module, look up CVE, synthesize / verify / apply fix, synthesize / apply SCA upgrade, append / read scratchpad, append / read AGENTS.md memory, query triage/findings memory, query cache telemetry. database MCP phishing Hooks school Skills terminal Com",
+      "taint, explain finding, find rule module, look up CVE, synthesize / verify / apply fix, synthesize / apply SCA upgrade, append / read scratchpad, append / read AGENTS.md memory, query triage/findings memory, query cache telemetry. Install this extension gemini extensions install https://github.com/Clear-Capabilities",
+      "gent, and more. draft Context 48 awesome-agents-md @khasky/awesome-agents-md One self-contained AGENTS.md with shared rules for AI coding agents: Claude Code, OpenAI Codex, Gemini, Cursor Agent, and more. Install this extension gemini extensions install",
+      "-files @tonydzi/claude-bible Keep rules for you, your team and your AI agents as one markdown file per rule, with a short index line in CLAUDE.md or AGENTS.md. Covers rule intake, precedence, a declined-decisions journal and objection lists. Instructions only. Install this extension gemini extensions inst",
+      "every change in versioned .aim files (a typed node-and-edge graph) so drift surfaces as a graph-diff, not a hallucination. Self-bootstraps from the spec URL in AGENTS.md. Install this extension gemini extensions install https://github.com/juicejs/agentic-intent-model content_copy check The extensio"
+     ]
+    },
+    "Agent Skills": {
+     "count": 587,
+     "snippets": [
+      "e character crashes, and sticky header regressions. ## Announcements: v0.24.0 - 2026-01-14 - **Agent Skills:** We've introduced significant advancements in Agent Skills. This includes initial documentation and tutorials to help you get started, alongside enhanced support for remote agents, allowing for more distributed a",
+      "gents refresh` to update agent configurations, `/skills reload` to refresh skill definitions, and `/skills install/uninstall` for easier management of your Agent Skills. ([#16204](https://github.com/google-gemini/gemini-cli/pull/16204) by [@NTaylorMullen](https://github.com/NTaylorMullen)), ([#15865](https://github.com/g",
+      "b.com/google-gemini/gemini-cli/pull/16377) by [@NTaylorMullen](https://github.com/NTaylorMullen)) ## Announcements: v0.23.0 - 2026-01-07 - 🎉 **Experimental Agent Skills Support in Preview:** Gemini CLI now supports [Agent Skills](https://agentskills.io/home) in our preview builds. This is an early preview where we’re looki",
+      "n](https://github.com/NTaylorMullen)) ## Announcements: v0.23.0 - 2026-01-07 - 🎉 **Experimental Agent Skills Support in Preview:** Gemini CLI now supports [Agent Skills](https://agentskills.io/home) in our preview builds. This is an early preview where we’re looking for feedback! - Install Preview: `npm install -g @google/",
+      "NTaylorMullen)) ## Announcements: v0.23.0 - 2026-01-07 - 🎉 **Experimental Agent Skills Support in Preview:** Gemini CLI now supports [Agent Skills](https://agentskills.io/home) in our preview builds. This is an early preview where we’re looking for feedback! - Install Preview: `npm install -g @google/gemini-cli@preview` -",
+      "es Technical documentation for each capability of Gemini CLI. - **[Extensions](/docs/extensions):** Extend Gemini CLI with new tools and capabilities. - **[Agent Skills](/docs/cli/skills):** Use specialized agents for specific tasks. - **[Checkpointing](/docs/cli/checkpointing):** Automatic session snapshots. - **[Headless m"
+     ]
+    },
+    "MCP": {
+     "count": 2403,
+     "snippets": [
+      "gogodinezr, [#30355](https://github.com/google-gemini/gemini-cli/pull/30355) by @luisfelipe-alt). - **System MCP & IDE Security Isolation:** Skipped system MCP servers with insecure command permissions and isolated IDE companion discovery using per-user directories with atomic port writes ([#30283](https://github.com/go",
+      "216) by @jvargassanchez-dot). ## Announcements: v0.59.0 - 2026-09-08 - **MCP OAuth SSRF Mitigation:** Prevented Server-Side Request Forgery (SSRF) during Model Context Protocol (MCP) OAuth metadata discovery and authentication ([#29081](https://github.com/google-gemini/gemini-cli/pull/29081) by @josebalius). - **Fail-Closed Work",
+      "ttps://github.com/google-gemini/gemini-cli/pull/19284) by @gsquared94). - **Policy Engine Updates:** The policy engine now supports project-level policies, MCP server wildcards, and tool annotation matching ([#18682](https://github.com/google-gemini/gemini-cli/pull/18682) by @Abhijit-2592, [#20024](https://github.com/g",
+      "more easily ([#18686](https://github.com/google-gemini/gemini-cli/pull/18686) by @sripasg). - **Admin Control:** Administrators can now allowlist specific MCP server configurations ([#18311](https://github.com/google-gemini/gemini-cli/pull/18311) by @skeshive). ## Announcements: v0.28.0 - 2026-02-10 - **IDE Support:",
+      "/docs/hooks):** Customize Gemini CLI behavior with scripts. - **[IDE integration](/docs/ide-integration):** Integrate Gemini CLI with your favorite IDE. - **[MCP servers](/docs/tools/mcp-server):** Connect to and use remote agents. - **[Model routing](/docs/cli/model-routing):** Automatic fallback resilience. - **[Model selecti",
+      "ions](/docs/extensions) for more details. ### MCP #### Enabled/Disabled **Enabled/Disabled** | Default: disabled If disabled, users will not be able to use MCP servers. See [MCP Server Integration](/docs/tools/mcp-server) for more details. #### MCP Servers (preview) **Default**: empty Allows administrators to define an exp"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 4,
+     "snippets": [
+      "ini CLI. draft Context 7 richfrem-agent-plugins-skills @richfrem/agent-plugins-skills Universal Agent Plugins & Skills repository extension for Gemini CLI. Install this extension gemini extensions install https://github.com/richfrem/agent-plugins-skills",
+      "Skills 1 toolfactory @GoatInAHat/toolfactory Build an agent tool once; ship it as Agent Skills, MCP servers, Agent Plugins / Claude / Codex / Cursor bundles, OpenClaw and Hermes plugins, CLIs, and packages, with the tests and releases to match. Install this extension ge",
+      "Share Link View in Github richfrem-agent-plugins-skills @richfrem/agent-plugins-skills Universal Agent Plugins & Skills repository extension for Gemini CLI. draft Context 7 richfrem-agent-plugins-skills @richfrem/a",
+      "View in Github toolfactory @GoatInAHat/toolfactory Build an agent tool once; ship it as Agent Skills, MCP servers, Agent Plugins / Claude / Codex / Cursor bundles, OpenClaw and Hermes plugins, CLIs, and packages, with the tests and releases to match. database MCP draf"
+     ]
+    }
+   }
+  },
+  "V6 Kiro": {
+   "aliases": [
+    "Kiro"
+   ],
+   "docs": "https://kiro.dev",
+   "pages": [
+    {
+     "url": "https://kiro.dev/llms.txt",
+     "status": 200,
+     "sha256": "7ffcfa8ad8d16222065caa8a53c337c8519f0d0e2489a60188fe8faca83a7a09",
+     "chars": 59832
+    },
+    {
+     "url": "https://kiro.dev/docs/steering.md",
+     "status": 200,
+     "sha256": "e483b353c2fd9e4c5e9029c99f39cef03e88a363e61a0c55e595df07ef128666",
+     "chars": 16600
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp.md",
+     "status": 200,
+     "sha256": "cce173641389559ce789cd4c146a560036b8ce237d25aca907547f87c3f6c946",
+     "chars": 8258
+    },
+    {
+     "url": "https://kiro.dev/docs/acp.md",
+     "status": 200,
+     "sha256": "83367c4d8f4e3fca89ef68e96591b029b963d0a28edf9bbca2a02c81f18bcd2c",
+     "chars": 6414
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/configuration.md",
+     "status": 200,
+     "sha256": "54a5117b3d43734670ab8c3d046d9120979d208dec409946db7b41131b4baf9d",
+     "chars": 43788
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/usage.md",
+     "status": 200,
+     "sha256": "729c22ba6d58c942209142af0a81b2a5afe7b44d267125710107a387ddc27085",
+     "chars": 12909
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/tool-search.md",
+     "status": 200,
+     "sha256": "f6ede6872d9a0dcdd21675e381856fe8a44377efa0fab5bf5a86debea11c00ac",
+     "chars": 3148
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/examples.md",
+     "status": 200,
+     "sha256": "d783f08732edfaf2d840bbd0e1278bddddd776c6963dc009f04c564749c2ccd5",
+     "chars": 7293
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/security.md",
+     "status": 200,
+     "sha256": "f7d7b2bcb8919fda5862364050cf7079455acd980a3c40e4a6ffe9fdca7f91af",
+     "chars": 8842
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/registry.md",
+     "status": 200,
+     "sha256": "fc499421b86d9ac3c89c54ba5ab05d76a35998cc56377132e568a2dfe991f4a2",
+     "chars": 4911
+    },
+    {
+     "url": "https://kiro.dev/docs/mcp/share.md",
+     "status": 200,
+     "sha256": "d8c5a2ffc77215ab76dd58fe5dc4d06c52356d586a043665ea133f8443aadbe6",
+     "chars": 5457
+    },
+    {
+     "url": "https://kiro.dev/docs/custom-agents.md",
+     "status": 200,
+     "sha256": "f6e425e29a92874c08593b9065fe20c65f12be08e0462ea07f2e7bd1400050fc",
+     "chars": 7235
+    },
+    {
+     "url": "https://kiro.dev/docs/custom-agents/built-in.md",
+     "status": 200,
+     "sha256": "55eb9b9cff1cbaf6e73df074c2b47ca401b4b7a9c5367affe3f4bcc793608950",
+     "chars": 10567
+    },
+    {
+     "url": "https://kiro.dev/docs/custom-agents/creating.md",
+     "status": 200,
+     "sha256": "3073b3a9cf045b7eafce886ea8af35e542759c32e55729e9542972d0f13cb88b",
+     "chars": 6960
+    },
+    {
+     "url": "https://kiro.dev/docs/custom-agents/configuration-reference.md",
+     "status": 200,
+     "sha256": "d6e0d752bb075c6bd23a295a4bed721cfe1e19f60b61c9001aba5578e1e23651",
+     "chars": 33493
+    },
+    {
+     "url": "https://kiro.dev/docs/custom-agents/subagents.md",
+     "status": 200,
+     "sha256": "e91594d443d6c749e5fccaa0dc4997190f1f88fbb4ee2879da8934c8fe15dafa",
+     "chars": 13603
+    },
+    {
+     "url": "https://kiro.dev/docs/custom-agents/examples.md",
+     "status": 200,
+     "sha256": "71dbe75784861d7280ed57ceb5599045c5563c242645c5efad216ba7b6188216",
+     "chars": 13930
+    },
+    {
+     "url": "https://kiro.dev/docs/skills.md",
+     "status": 200,
+     "sha256": "2ce1525d49cd80e1b46ff0e6f665fa860043357846e6a95e0a835db8052c8e71",
+     "chars": 14657
+    },
+    {
+     "url": "https://kiro.dev/docs/memory.md",
+     "status": 200,
+     "sha256": "906b32c6c80d8a9e14709b76a52dd771dd2b0f8a08fdb267baca45ccd6115162",
+     "chars": 23287
+    },
+    {
+     "url": "https://kiro.dev/docs/configuration.md",
+     "status": 200,
+     "sha256": "3f45e93402431c4ac3fab305cb4bf6e664469883e0dc964460d99f03f2f07dee",
+     "chars": 9508
+    },
+    {
+     "url": "https://kiro.dev/docs/ide/whats-new-v1/agent-config.md",
+     "status": 200,
+     "sha256": "61115c2009bf4149ef4d261fe370960a7425d2cd72f203430f67bb69597c516c",
+     "chars": 4551
+    },
+    {
+     "url": "https://kiro.dev/docs/ide/editor/extension-registry.md",
+     "status": 200,
+     "sha256": "734f7e472e6a408849cdb6323f2564bc7029fdd1f349ab03a4fd3913cf0217ba",
+     "chars": 7859
+    },
+    {
+     "url": "https://kiro.dev/docs/ide/chat/artifacts.md",
+     "status": 200,
+     "sha256": "c4c2b03d4563840fe8af2cda7cc21c0343a13c7f5c1f35641c3487464897169f",
+     "chars": 2134
+    },
+    {
+     "url": "https://kiro.dev/docs/ide/chat/notifications.md",
+     "status": 200,
+     "sha256": "2d025e08b115f8468bf2f9b9a52ecff2d51269bbaf435e7ae11f64f210dbbfdd",
+     "chars": 3028
+    },
+    {
+     "url": "https://kiro.dev/docs/ide/experimental/focus-mode.md",
+     "status": 200,
+     "sha256": "0879642722a7ef86d3305a11dafe1209ac1478bad58d2456045d642e4bdd7892",
+     "chars": 9072
+    },
+    {
+     "url": "https://kiro.dev/docs/extensions.md",
+     "status": 200,
+     "sha256": "cd0be55e26fcd154f6d831259db383f9bb7d88a0670fb01e56ee67e7eb0fb402",
+     "chars": 1003
+    },
+    {
+     "url": "https://kiro.dev/docs/extensions/vscode.md",
+     "status": 200,
+     "sha256": "a5b77d3236ce4c7945a3d3fbea9cbc45d917222a9093949e17b451e1e47424fe",
+     "chars": 1663
+    },
+    {
+     "url": "https://kiro.dev/docs/extensions/vscode/setup.md",
+     "status": 200,
+     "sha256": "8519a679ddf896d2a16398dc677df31f57ea60f8f817346e9188a4d9a6136aab",
+     "chars": 1962
+    },
+    {
+     "url": "https://kiro.dev/docs/extensions/vscode/using-kiro.md",
+     "status": 200,
+     "sha256": "3aac5d398209fa01fb238e1ffe1865674946292cdd67897882a986eb3f1251a8",
+     "chars": 3247
+    },
+    {
+     "url": "https://kiro.dev/docs/extensions/vscode/settings.md",
+     "status": 200,
+     "sha256": "61c78d7420f8845964c76f60147d546718022df8659c8641c64199d927398e52",
+     "chars": 4286
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/agent-harness.md",
+     "status": 200,
+     "sha256": "a4fe73e219aa43904a6d2477e27695bee71f4c0fc5bef8c80913497107783e84",
+     "chars": 14034
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/chat/queue-steering.md",
+     "status": 200,
+     "sha256": "775c8e15faed5dec14891df542f6040f04d0a8831b1839d1e21edbb151b1c0d9",
+     "chars": 4127
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/chat/settings.md",
+     "status": 200,
+     "sha256": "ae99d303ceb979abd64e2917be9aa13e6ca561b89549cae250eeb12cd96303af",
+     "chars": 18137
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/chat/context.md",
+     "status": 200,
+     "sha256": "d637bfe298d48efff9d7250fd7115fca092cff79d81e838866f441385b6e5191",
+     "chars": 10548
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/chat/diff-tools.md",
+     "status": 200,
+     "sha256": "016f6ae4e73bd91cea18356b7031055b258ae960050ed99137ba50ea159227b7",
+     "chars": 3251
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/acp.md",
+     "status": 200,
+     "sha256": "14afd82c4ebe09da9ee07f32abb14f9c01e1f1d8bd07b6471a5e632e5dba97a3",
+     "chars": 14001
+    },
+    {
+     "url": "https://kiro.dev/docs/cli/v3/upgrade-agent.md",
+     "status": 200,
+     "sha256": "d84efe4c57a60a82fffd81dea2ad9741088fdf4da097aa05568d1b9a22f9958d",
+     "chars": 20246
+    },
+    {
+     "url": "https://kiro.dev/docs/crew/capabilities.md",
+     "status": 200,
+     "sha256": "3fa950f8941ebde49f1d97e36fa713dc6bd3a0fd69ef85dee8d6ee7d24cf54cf",
+     "chars": 2026
+    },
+    {
+     "url": "https://kiro.dev/docs/crew/capabilities/agents.md",
+     "status": 200,
+     "sha256": "d500fada2a77c55ad7151c90690fb4ff74ec59acbfa95ff9dd12f30d9ebe2881",
+     "chars": 7948
+    },
+    {
+     "url": "https://kiro.dev/docs/crew/capabilities/agent-templates.md",
+     "status": 200,
+     "sha256": "eb4149bf1a1e5960b38a8a88c89abf7ddb1812eeb88f1ee2193dbb3175b00713",
+     "chars": 3335
+    },
+    {
+     "url": "https://kiro.dev/docs/crew/capabilities/mcp-tools.md",
+     "status": 200,
+     "sha256": "64f02151a18bbec7daac036cdf7ebd1bf83cf4f433a18984f34b934c60262c99",
+     "chars": 11751
+    }
+   ],
+   "chars": 457433,
+   "markers": {
+    "AGENTS.md": {
+     "count": 10,
+     "snippets": [
+      "configuration.md) | Opt-in | Opt-in | ✓ | — | | Generate foundation files via UI | ✓ | — | — | — | | Inclusion modes | ✓ | V3: full; V1/V2: partial | ✓ | ✓ | | AGENTS.md support | ✓ | ✓ | ✓ | ✓ | On Web, \"Global steering\" refers to your local `~/.kiro/steering/` directory, which the cloud sandbox cannot read. To reuse personal",
+      "ion](https://kiro.dev/docs/custom-agents/creating.md) for a complete configuration example. ## Agents.md Kiro supports providing steering directives via the [AGENTS.md](https://agents.md/) standard. AGENTS.md files are in markdown format, similar to Kiro steering files; however, AGENTS.md files do not support [inclusion modes",
+      "creating.md) for a complete configuration example. ## Agents.md Kiro supports providing steering directives via the [AGENTS.md](https://agents.md/) standard. AGENTS.md files are in markdown format, similar to Kiro steering files; however, AGENTS.md files do not support [inclusion modes](#inclusion-modes) and are always includ",
+      "roviding steering directives via the [AGENTS.md](https://agents.md/) standard. AGENTS.md files are in markdown format, similar to Kiro steering files; however, AGENTS.md files do not support [inclusion modes](#inclusion-modes) and are always included. You can add AGENTS.md files to the global steering file location (`~/.kiro/s",
+      "kdown format, similar to Kiro steering files; however, AGENTS.md files do not support [inclusion modes](#inclusion-modes) and are always included. You can add AGENTS.md files to the global steering file location (`~/.kiro/steering/`), or to the root folder of your workspace, and they will get picked up by Kiro automatically.",
+      "files to the global steering file location (`~/.kiro/steering/`), or to the root folder of your workspace, and they will get picked up by Kiro automatically. AGENTS.md files are also discovered in subdirectories throughout your workspace. This lets you place an AGENTS.md next to the code it describes — for example, one in `se"
+     ]
+    },
+    "Agent Skills": {
+     "count": 30,
+     "snippets": [
+      "nage workflows](https://kiro.dev/docs/workflows/manage.md): Follow, steer, pause, stop, and recover declarative workflow runs across Kiro IDE, CLI, and Web. - [Agent Skills](https://kiro.dev/docs/skills.md): Extend Kiro with portable instruction packages using the open Agent Skills standard - [Powers](https://kiro.dev/docs/powers.",
+      "can be files, skills, or knowledge bases. ```json { \"resources\": [ \"file://README.md\", \"file://.kiro/steering/**/*.md\", \"skill://.kiro/skills/**/SKILL.md\" ] } ``` Resources support different types via URI schemes: - `file://` - Files loaded directly into context at startup - `skill://` - Skills with metadata",
+      "aded on demand Both support: - Specific paths: `file://README.md` or `skill://my-skill.md` - Glob patterns: `file://.kiro/**/*.md` or `skill://.kiro/skills/**/SKILL.md` - Absolute or relative paths ### File resources File resources are loaded directly into the agent's context when the agent starts. Use these for content the",
+      "designing or analyzing DynamoDB schema. --- # DynamoDB Data Modeling ... full content here ... ``` ```json { \"resources\": [ \"skill://.kiro/skills/**/SKILL.md\" ] } ``` Write specific descriptions so the agent can reliably determine when to load the full content. ### Knowledge base resources Knowledge base resour",
+      "ation Index > Fetch the complete documentation index at: https://kiro.dev/llms.txt > Use this file to discover all available pages before exploring further. # Agent Skills > Extend Kiro with portable instruction packages using the open Agent Skills standard ## What are skills? Skills are portable instruction packages that foll",
+      ".txt > Use this file to discover all available pages before exploring further. # Agent Skills > Extend Kiro with portable instruction packages using the open Agent Skills standard ## What are skills? Skills are portable instruction packages that follow the open [Agent Skills](https://agentskills.io) standard. They bundle instr"
+     ]
+    },
+    "MCP": {
+     "count": 247,
+     "snippets": [
+      "CP) extends Kiro's capabilities by connecting to specialized servers that provide additional tools and context. This guide helps you set up, configure, and use MCP servers with Kiro. - [Models](https://kiro.dev/docs/models.md): Choose the right AI model for your development tasks in Kiro. - [Billing](https://kiro.dev/docs/billing",
+      "https://kiro.dev/docs/sandbox.md): Limit what local agent shell commands and child processes can reach, control their network access, and optionally wrap stdio MCP servers. - [Agent Client Protocol (ACP)](https://kiro.dev/docs/acp.md): Learn how ACP connects Kiro clients and compatible editors to Kiro's unified agent harness, and",
+      "aintain your hooks - [Best practices](https://kiro.dev/docs/hooks/best-practices.md): Follow proven patterns for effective hook design and troubleshooting - [Model Context Protocol (MCP)](https://kiro.dev/docs/mcp.md): Model Context Protocol (MCP) extends Kiro's capabilities by connecting to specialized servers that provide additional too",
+      "/hooks/best-practices.md): Follow proven patterns for effective hook design and troubleshooting - [Model Context Protocol (MCP)](https://kiro.dev/docs/mcp.md): Model Context Protocol (MCP) extends Kiro's capabilities by connecting to specialized servers that provide additional tools and context. This guide helps you set up, configure, and u",
+      "CP) extends Kiro's capabilities by connecting to specialized servers that provide additional tools and context. This guide helps you set up, configure, and use MCP servers with Kiro. - [Configuration](https://kiro.dev/docs/mcp/configuration.md): Configure Model Context Protocol (MCP) servers across IDE, CLI, and Web including c",
+      "and context. This guide helps you set up, configure, and use MCP servers with Kiro. - [Configuration](https://kiro.dev/docs/mcp/configuration.md): Configure Model Context Protocol (MCP) servers across IDE, CLI, and Web including configuration file structure, server setup, and management. - [Tools](https://kiro.dev/docs/mcp/usage.md): L"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 3,
+     "snippets": [
+      "ntrusted ``` In an untrusted workspace, Kiro runs no Hooks, including your global ones, does not load the workspace's agents or MCP servers, and does not load Agent Plugins that contain hooks. ### Default agent and model on V3 The `--agent` and `--model` flags of `kiro-cli acp` are V2 only. In Kiro CLI 3.5.0 or later, a V3 sessi",
+      "alogs, GitHub and GitLab repositories, or local directories - [Create powers](https://kiro.dev/docs/powers/create.md): How to build your own powers using the Agent Plugins specification and share them with the community - [Cloud sessions](https://kiro.dev/docs/cloud-sessions.md): Run agent sessions in a managed cloud sandbox and",
+      "age and customize the system prompts that shape agent behavior. ## Kiro Powers In Kiro Crew 0.13.0 or later, **Customize → Kiro Powers** lists the Powers and Agent Plugins that Kiro installed under `~/.kiro/powers`. Kiro Crew only lists them: none of their skills or MCP servers reach your sessions yet. Each row says why it is not"
+     ]
+    }
+   }
+  },
+  "V7 Devin Desktop": {
+   "aliases": [
+    "Devin",
+    "Windsurf"
+   ],
+   "docs": "https://docs.devin.ai",
+   "pages": [
+    {
+     "url": "https://docs.devin.ai/llms-full.txt",
+     "status": 200,
+     "sha256": "d34a6222c6cb857370c1003047fdb414f84e1d61951cba43a082d64c1acc115c",
+     "chars": 4146731
+    }
+   ],
+   "chars": 4140084,
+   "markers": {
+    "AGENTS.md": {
+     "count": 68,
+     "snippets": [
+      "Connections > Slack](https://app.devin.ai/settings/connections/slack). # AGENTS.md files for Devin Source: https://docs.devin.ai/onboard-devin/agents-md Add AGENTS.md files to give Devin repository context and instructions, including the 16 KiB automatic injection limit and how to structure longer guidance. Devin supports [",
+      "files to give Devin repository context and instructions, including the 16 KiB automatic injection limit and how to structure longer guidance. Devin supports [AGENTS.md](https://agents.md/) - a simple, open standard for providing context and instructions to AI agents. Think of AGENTS.md as a README for agents. If you already",
+      "ucture longer guidance. Devin supports [AGENTS.md](https://agents.md/) - a simple, open standard for providing context and instructions to AI agents. Think of AGENTS.md as a README for agents. If you already have rules for another coding agent, use the [migration prompt](/onboard-devin/migrate-from-other-agents) to bring them",
+      "you already have rules for another coding agent, use the [migration prompt](/onboard-devin/migrate-from-other-agents) to bring them into Devin. ## Creating an AGENTS.md File Just put an `AGENTS.md` file in your project root (or anywhere else). Devin will look for the file before it starts coding. Devin automatically includes",
+      "other coding agent, use the [migration prompt](/onboard-devin/migrate-from-other-agents) to bring them into Devin. ## Creating an AGENTS.md File Just put an `AGENTS.md` file in your project root (or anywhere else). Devin will look for the file before it starts coding. Devin automatically includes up to 16 KiB (16,384 bytes)",
+      "(or anywhere else). Devin will look for the file before it starts coding. Devin automatically includes up to 16 KiB (16,384 bytes) from the beginning of each `AGENTS.md` file in its context. For longer files, Devin receives a truncation notice and can read the full file on demand, but instructions after the limit are not inclu"
+     ]
+    },
+    "Agent Skills": {
+     "count": 113,
+     "snippets": [
+      "tools. Devin invokes a relevant skill automatically, so you don't need to repeat the same instructions in every prompt. Commit skills to your repositories as `SKILL.md` files or [write them on the Customize page](/product-guides/skills#creating-a-skill-in-the-web-app). # Prompt Templates Cheat Sheet Source: https://docs.dev",
+      "ands through your normal review process, not by editing production directly. ## Step 4: Install the Databricks skills plugin (optional) Databricks publishes [Agent Skills](https://github.com/databricks/databricks-agent-skills) that teach coding agents Databricks workflows: Asset Bundles, jobs, SQL, Unity Catalog, and Spark. Inst",
+      "xing, MCPs * [CLI plugins reference](/cli/extensibility/plugins/overview) — file format, authoring, per-user installs * [Skills](/product-guides/skills) — the `SKILL.md` procedures plugins bundle # Plugin MCP servers in Devin Source: https://docs.devin.ai/product-guides/plugin-mcp-setups Declare MCP servers in a Devin plugi",
+      "plus a subdirectory when the plugin lives in a subfolder. Any private repo Devin can reach through your Git integration works. A repo with only `skills/<name>/SKILL.md` and no manifest (the [skills.sh](https://skills.sh) layout) installs as a skills-only plugin named after the repo. | | **Not in a repo** | **Upload .zip** — a",
+      "rence. Include a [supported manifest](/cli/extensibility/plugins/overview#compatible-formats) at the expected location, or at least one skill at `skills/<name>/SKILL.md`. | | **Plugin manifest malformed**, **Skill malformed**, **MCP config malformed**, or another malformed asset | Open the issue's **Learn more** link for the r",
+      "t, investigating a codebase, scaffolding a new service — if you can write it as step-by-step instructions, you can turn it into a skill. They follow the open [Agent Skills standard](https://agentskills.io/specification), so the same skill files work across multiple AI coding tools. Place skill files at `.agents/skills/<skill-nam"
+     ]
+    },
+    "MCP": {
+     "count": 564,
+     "snippets": [
+      "ount can access. Depending on your tenant's settings, an admin may need to grant consent for those permissions. You can install only the plugins you need. See [MCP servers and marketplace](/work-with-devin/mcp) to install and configure them. ### FAQ > [accordion] Do I need to be a Teams admin to connect my tenant? > > Yes. Conn",
+      "rations/mongodb Connect Devin to MongoDB Atlas with a scoped database user, an Atlas service account, mongosh and the Atlas CLI in a blueprint, or the MongoDB MCP server. Devin can work with your MongoDB data the way an engineer with a read-only connection string would: read what collections actually contain, work out why a qu",
+      "unt: a database user, a service account, MongoDB tooling installed through an [environment blueprint](/onboard-devin/environment/blueprints), and optionally an MCP server. Start narrow (read-only production) and widen roles later; the roles are the boundary, and you change them in Atlas without touching Devin. ## Two planes, tw",
+      "ts in a repo: migrations, backfills, seed data, tests against real-shaped data | Four Devin Secrets and a short blueprint. Start here. | | [**Option B: MongoDB MCP server**](#option-b-mongodb-mcp-server) | Schema discovery and query/index analysis as tools, with `--readOnly` and `--indexCheck` guardrails | A custom STDIO MCP ser",
+      "server**](#option-b-mongodb-mcp-server) | Schema discovery and query/index analysis as tools, with `--readOnly` and `--indexCheck` guardrails | A custom STDIO MCP server using the same credentials. Adds to Option A. | | [**Option C: MongoDB Atlas plugin**](#option-c-mongodb-atlas-plugin) | Atlas questions and project-wide reads",
+      "n. #### 3. Build the snapshot Save the blueprint, wait for **Success**, then start a new session. Open sessions keep the old snapshot. ### Option B: MongoDB MCP server The official [`mongodb-mcp-server`](https://github.com/mongodb-js/mongodb-mcp-server) runs as a local process inside the session and uses the Step 2 identitie"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 5,
+     "snippets": [
+      "session's environment. * Ask and Plan modes can now use the read-only `webfetch` and `notebook_read` tools for research. * Plugins are now compatible with the [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec) format. * Plan mode writes plans to a file so they always have a heading and summary paragraph. * Th",
+      "nfigs expands to the plugin root like `${CLAUDE_PLUGIN_ROOT}`. An unrecognized `$schema` version is warned about and the plugin still loads best-effort. Agent Plugins MCP servers also get the spec's runtime conventions (these apply only to plugins whose manifest is the root `plugin.json`; Devin and Claude layouts behave",
+      "d adds [MCP server](/cli/extensibility/mcp/overview) declarations. Plugins can also use the conventional root `.mcp.json` (and `mcp.json` for plugins using the Agent Plugins root-manifest layout). Four shapes are accepted: ```jsonc theme={null} // One declaration file { \"mcpServers\": \"config/mcp.json\" } // Several, read in the or",
+      "Claude plugins' root `.mcp.json` and manifest `mcpServers` field are honored, and `${CLAUDE_PLUGIN_ROOT}` in server configs expands to the plugin root. * **Agent Plugins** — plugins packaged per the open [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec) spec (a `plugin.json` manifest at the plugin ro",
+      "pServers` field are honored, and `${CLAUDE_PLUGIN_ROOT}` in server configs expands to the plugin root. * **Agent Plugins** — plugins packaged per the open [Agent Plugins 1.0.0](https://github.com/agentplugins/agent-plugins-spec) spec (a `plugin.json` manifest at the plugin root, MCP servers in a root `mcp.json`, skills unde"
+     ]
+    }
+   }
+  },
+  "V8 Cline": {
+   "aliases": [
+    "Cline"
+   ],
+   "docs": "https://docs.cline.bot",
+   "pages": [
+    {
+     "url": "https://docs.cline.bot/llms-full.txt",
+     "status": 200,
+     "sha256": "c16a145dd3615c2d0dc847e2a548fbff4583c35e994a4d761bf20e3e12b42d28",
+     "chars": 691459
+    }
+   ],
+   "chars": 690553,
+   "markers": {
+    "AGENTS.md": {
+     "count": 6,
+     "snippets": [
+      "ported workspace rule directories | | Cursor Rules | `.cursorrules` | Automatically detected | | Windsurf Rules | `.windsurfrules` | Automatically detected | | AGENTS.md | `AGENTS.md`, `~/.agents/AGENTS.md` | [Standard format](https://agents.md/) for cross-tool compatibility | All detected rule types appear in the Rules panel,",
+      "ace rule directories | | Cursor Rules | `.cursorrules` | Automatically detected | | Windsurf Rules | `.windsurfrules` | Automatically detected | | AGENTS.md | `AGENTS.md`, `~/.agents/AGENTS.md` | [Standard format](https://agents.md/) for cross-tool compatibility | All detected rule types appear in the Rules panel, where you ca",
+      "| Cursor Rules | `.cursorrules` | Automatically detected | | Windsurf Rules | `.windsurfrules` | Automatically detected | | AGENTS.md | `AGENTS.md`, `~/.agents/AGENTS.md` | [Standard format](https://agents.md/) for cross-tool compatibility | All detected rule types appear in the Rules panel, where you can toggle them individua",
+      "line Rules directory. Use these for personal preferences that apply across all projects. Cline also reads cross-tool global AGENTS instructions from `~/.agents/AGENTS.md`. ```text theme={\"system\"} your-project/ ├── .clinerules/ # Workspace rules │ ├── coding.md # Coding standards │ ├── testing.md",
+      "ts/Cline/` for compatibility. * In a project, Cline also reads the older `.clinerules/` layout (rules, plus its `workflows/`, `skills/` and `hooks/` folders), `AGENTS.md` at the project root, and skills in `.agents/skills/`. Globally, it also reads `~/.agents/AGENTS.md` and skills in `~/.agents/skills/`. ## What Goes Where? *",
+      "s, plus its `workflows/`, `skills/` and `hooks/` folders), `AGENTS.md` at the project root, and skills in `.agents/skills/`. Globally, it also reads `~/.agents/AGENTS.md` and skills in `~/.agents/skills/`. ## What Goes Where? * Use **global (`~/.cline/`)** for defaults shared across all Cline applications (IDE, CLI, SDK) on y"
+     ]
+    },
+    "Agent Skills": {
+     "count": 20,
+     "snippets": [
+      "using slash commands. * Type `/` to open command suggestions. * Select a skill command (for example, `/aws-deploy`). * Cline loads that skill and applies its `SKILL.md` instructions for the task. Any enabled skill can be triggered this way, which gives you a fast path to skill-specific guidance without rewriting the same ins",
+      "ills with their descriptions. If your request matches a skill's description, Cline activates it using the `skills` tool, which loads the full instructions from SKILL.md. ## Triggering Skills with Slash Commands You can also invoke enabled skills explicitly from the chat input using slash commands. 1. Type `/` in chat to ope",
+      "`/` in chat to open command suggestions. 2. Select the skill command you want to run (for example, `/aws-deploy`). 3. Cline triggers that skill and loads its `SKILL.md` instructions. This is useful when you want to force a specific skill immediately instead of waiting for auto-matching based on description. ## Skill Structu",
+      "d.md └── scripts/ # Optional: utility scripts └── helper.sh ``` The `SKILL.md` file has two parts: metadata and instructions. ```markdown title=\"SKILL.md\" theme={\"system\"} --- name: my-skill description: Brief description of what this skill does and when to use it. --- # My Skill Detailed instructions for Clin",
+      "rectories in `.cline/skills/` (workspace) or `~/.cline/skills/` (global) and Cline will detect them automatically. Put the important information first in your SKILL.md. Cline reads the file sequentially, so front-load the common cases. Use clear section headers like \"## Error Handling\" or \"## Configuration\" so Cline can scan",
+      "u might disable a CI/CD skill when working on local development, or enable a client-specific skill only when working on that client's project. ## Writing Your SKILL.md ### Naming Conventions The skill name appears in the `name` field and must match the directory name exactly. Use lowercase with hyphens (kebab-case) and be d"
+     ]
+    },
+    "MCP": {
+     "count": 59,
+     "snippets": [
+      "ttps://docs.cline.bot/enterprise-solutions/configuration/infrastructure-configuration/control-other-cline-features/mcp-server-controls Enterprise controls for MCP server allowlisting and remote MCP server management For Enterprise administrators, the legacy remote configuration field names are still supported for compatibility",
+      "lutions/configuration/infrastructure-configuration/control-other-cline-features/mcp-server-controls Enterprise controls for MCP server allowlisting and remote MCP server management For Enterprise administrators, the legacy remote configuration field names are still supported for compatibility and govern MCP access: the MCP mar",
+      "red MCP servers are allowed unless restricted by `allowedMCPServers` > [!WARNING] > > Setting `mcpMarketplaceEnabled` to `false` blocks all locally configured MCP servers. If you want to allow specific local servers while restricting others, leave this setting enabled or omitted and use the allowlist approach described below ins",
+      "etting enabled or omitted and use the allowlist approach described below instead. ## Restricting Local Servers to Approved IDs Rather than blocking all local MCP servers, you can restrict local server usage to a curated list of approved servers using the `allowedMCPServers` setting. This is the recommended approach for most ent",
+      "elcontextprotocol/server-filesystem\", \"/Users/me/project\"] } } } ``` ## Pushing Pre-Configured Remote MCP Servers Use `remoteMCPServers` to push hosted MCP servers directly to all users. This is ideal for internal MCP servers or third-party servers that need specific configuration. ### Configuration ```json theme={\"syst",
+      "} } } ``` ## Pushing Pre-Configured Remote MCP Servers Use `remoteMCPServers` to push hosted MCP servers directly to all users. This is ideal for internal MCP servers or third-party servers that need specific configuration. ### Configuration ```json theme={\"system\"} { \"remoteMCPServers\": [ { \"name\": \"Internal C"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V9 Amp": {
+   "aliases": [
+    "Amp"
+   ],
+   "docs": "https://ampcode.com",
+   "pages": [
+    {
+     "url": "https://ampcode.com/llms.txt",
+     "status": 200,
+     "sha256": "567394f2c7f26dd6eafbfacb235dce3185c1cb58cbfbc034a2b122122420eff4",
+     "chars": 10961
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/models-and-subagents",
+     "status": 200,
+     "sha256": "2d9367d43d3cd34cf201b39a7d9608f932b45073adc1973b6ddef04e223e353b",
+     "chars": 6820
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/orbs/customizing",
+     "status": 200,
+     "sha256": "9341d43569e58f2a23e9ab3cef7ba919227e6f23203d919ea4c21e0951e568d3",
+     "chars": 37203
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/orbs/agent-to-agent",
+     "status": 200,
+     "sha256": "c2a986f1803f1c667333f36bc624d9e6df3bfefae459a4a0d0f3b71642f922c4",
+     "chars": 3189
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/plugins",
+     "status": 200,
+     "sha256": "10edcfe5d8c53fcc512d49272bea36ec8040b32bb7a4f5ecac0f960e6b4c30c4",
+     "chars": 66709
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/decision-models",
+     "status": 200,
+     "sha256": "05074a0668f40c96b600403116e2ed4a2001b3988560cfcb58c6f2ed21dc299d",
+     "chars": 9215
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/global-plugins-and-skills",
+     "status": 200,
+     "sha256": "1c8b65f197140a459d872f86b269d16faed61dcb63fccfd088ef7ff3d01be459",
+     "chars": 8342
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/skills",
+     "status": 200,
+     "sha256": "7905f429e6839207b9555c031b1c29c684be400c4ad873b4867fe196100f9a40",
+     "chars": 8803
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/mcp",
+     "status": 200,
+     "sha256": "6535afaba785f2697e69e7fd6e390f1220c21dfa44972c798f20e71253540c99",
+     "chars": 26274
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/agents-md",
+     "status": 200,
+     "sha256": "535148a32cded91bbbf9d04214be617c579b187ae862df263226d989563871d1",
+     "chars": 6182
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/customize/model-routing",
+     "status": 200,
+     "sha256": "ba347f349743ab7b8d4a5e33c48be96997606a585228063f5973be71f4af3b1a",
+     "chars": 22813
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/cli/settings",
+     "status": 200,
+     "sha256": "7baee3e91ee79be6a7d762fc747a28536f31b8463425a37105fee7d28a720e72",
+     "chars": 13033
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/plugin-api",
+     "status": 200,
+     "sha256": "7f3d81ae0b330ef74a60bcf4cc8c522accd4f6af4fa50446c64266e94bf0adea",
+     "chars": 114250
+    },
+    {
+     "url": "https://ampcode.com/docs/markdown/enterprise/mcp-registry-allowlist",
+     "status": 200,
+     "sha256": "898f6fde21808df9764b46dbedc41dd7853157ba9293a31819fa60383281b130",
+     "chars": 3056
+    }
+   ],
+   "chars": 336274,
+   "markers": {
+    "AGENTS.md": {
+     "count": 30,
+     "snippets": [
+      "s, and guidance that you're testing locally before committing to your repository</td> </tr> <tr> <td class=\"whitespace-nowrap\"><code>/etc/ampcode/AGENTS.md</code><br/><code>/Library/Application Support/ampcode/AGENTS.md</code><br/><code>%ProgramData%\\ampcode\\AGENTS.md</code></td> <td>System-wide or organizat",
+      "your repository</td> </tr> <tr> <td class=\"whitespace-nowrap\"><code>/etc/ampcode/AGENTS.md</code><br/><code>/Library/Application Support/ampcode/AGENTS.md</code><br/><code>%ProgramData%\\ampcode\\AGENTS.md</code></td> <td>System-wide or organization-managed guidance for all Amp sessions</td> </tr> </tbo",
+      "d class=\"whitespace-nowrap\"><code>/etc/ampcode/AGENTS.md</code><br/><code>/Library/Application Support/ampcode/AGENTS.md</code><br/><code>%ProgramData%\\ampcode\\AGENTS.md</code></td> <td>System-wide or organization-managed guidance for all Amp sessions</td> </tr> </tbody> </table> Amp includes `AGENTS.md` files auto",
+      "ta%\\ampcode\\AGENTS.md</code></td> <td>System-wide or organization-managed guidance for all Amp sessions</td> </tr> </tbody> </table> Amp includes `AGENTS.md` files automatically: - `AGENTS.md` files in the current working directory (or editor workspace roots) _and_ parent directories (up to `$HOME`) are always inc",
+      "<td>System-wide or organization-managed guidance for all Amp sessions</td> </tr> </tbody> </table> Amp includes `AGENTS.md` files automatically: - `AGENTS.md` files in the current working directory (or editor workspace roots) _and_ parent directories (up to `$HOME`) are always included. - Subtree `AGENTS.md` files a",
+      "lly: - `AGENTS.md` files in the current working directory (or editor workspace roots) _and_ parent directories (up to `$HOME`) are always included. - Subtree `AGENTS.md` files are included when the agent reads a file in the subtree. - System-wide guidance files, as well as both `$HOME/.config/amp/AGENTS.md` and `$HOME/.config/"
+     ]
+    },
+    "Agent Skills": {
+     "count": 15,
+     "snippets": [
+      "rectory automatically, so the plugin must register each skill when it loads. ```text deploy-status/ ├── index.ts └── skills/ └── deploy-guide/ ├── SKILL.md └── reference/ └── checklist.md ``` ```ts import type { PluginAPI } from '@ampcode/plugin' export default async function (amp: PluginAPI)",
+      "`. Amp searches local skill directories recursively, up to five directories below each skills root. For example, it discovers `~/.agents/skills/something/deep/SKILL.md`; the directory containing `SKILL.md` is the skill directory. Personal and workspace skills repositories have a different layout: each skill must be in an imme",
+      "ies recursively, up to five directories below each skills root. For example, it discovers `~/.agents/skills/something/deep/SKILL.md`; the directory containing `SKILL.md` is the skill directory. Personal and workspace skills repositories have a different layout: each skill must be in an immediate child directory of the reposito",
+      "ists every discovered skill for the model. The model sees each skill's `name` and `description` and uses them to decide when to load it. Amp loads the rest of `SKILL.md` only when the skill is invoked. Skills can include scripts, templates, and reference files in the same directory. The agent can access these files by paths r",
+      "hs relative to the skill directory. ## MCP Servers in Skills A skill can define MCP servers in a sibling `mcp.json` file or in the `mcpServers` field of its `SKILL.md` frontmatter. If both are present, Amp uses `mcpServers` and ignores `mcp.json`. Amp connects to skill MCP servers when it discovers the skill. Amp hides tool",
+      "ide the plugin directory and register it when the plugin loads. ```text .amp/plugins/deploy-status/ ├── index.ts └── skills/ └── deploy-guide/ ├── SKILL.md └── reference/ └── checklist.md ``` ```ts import type { PluginAPI } from '@ampcode/plugin' export default async function (amp: PluginAPI)"
+     ]
+    },
+    "MCP": {
+     "count": 56,
+     "snippets": [
+      "on Amp's servers. Examples include `Task` itself, `code_exec`, `tool_search`, `skill`, `read_thread`, `create_thread`, `painter`, `view_media`, and tools from MCP servers connected in Amp settings. A plugin cannot use these events to observe, reject, or modify a `Task` call itself. ```ts import type { PluginAPI } from '@ampcode",
+      "the default prompt. Declarative agents support the same option in `defineAgent({...})`; their system prompt contains only `instructions.md`, without automatic MCP server guidance. `model` is required. When you omit `instructions`, the agent runs the model with Amp's own system prompt for it, the same prompt a normal thread on",
+      "reference files in the same directory. The agent can access these files by paths relative to the skill directory. ## MCP Servers in Skills A skill can define MCP servers in a sibling `mcp.json` file or in the `mcpServers` field of its `SKILL.md` frontmatter. If both are present, Amp uses `mcpServers` and ignores `mcp.json`. Am",
+      "son` file or in the `mcpServers` field of its `SKILL.md` frontmatter. If both are present, Amp uses `mcpServers` and ignores `mcp.json`. Amp connects to skill MCP servers when it discovers the skill. Amp hides tools from a server defined only by a skill until the skill is loaded. If a server with the same name is also supplied b",
+      "them, so a server that accepts only known IP addresses must allow [Amp's server IP addresses](/docs/egress-ips). For most use cases, we recommend [bundling MCP servers in skills](/docs/customize/skills) via `mcp.json` instead of adding them to your user settings. This keeps the tool list clean and loads MCP tools only when ne",
+      "omize/skills) via `mcp.json` instead of adding them to your user settings. This keeps the tool list clean and loads MCP tools only when needed. If loading the MCP server via skills isn't suitable (if it must be always available in the context window), add it via the CLI or in your [configuration file](/docs/cli/settings): ```s"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V10 Zed": {
+   "aliases": [
+    "Zed"
+   ],
+   "docs": "https://zed.dev/docs",
+   "pages": [
+    {
+     "url": "https://zed.dev/docs/llms.txt",
+     "status": 200,
+     "sha256": "52b8d7536efdf855648e6e8afa33c5332e5a6a62efd1e36e1e9cd40db7e3e589",
+     "chars": 29394
+    },
+    {
+     "url": "https://zed.dev/docs/ai/agents.md",
+     "status": 200,
+     "sha256": "f8804bb470f2eebd270bec567e3c297f1ef3d9d7c97d5047cd2ef932151b2cc8",
+     "chars": 2684
+    },
+    {
+     "url": "https://zed.dev/docs/ai/zed-agent.md",
+     "status": 200,
+     "sha256": "929471a06d2ff86579f840cb30d7ce0abbfce482e495603c2e83e5d230dc2cca",
+     "chars": 2303
+    },
+    {
+     "url": "https://zed.dev/docs/ai/external-agents.md",
+     "status": 200,
+     "sha256": "a0683ce27a1e73d787c4bf0d80fd43f14eda1d21dca6b03c9d8282a7d1bd29fd",
+     "chars": 12071
+    },
+    {
+     "url": "https://zed.dev/docs/ai/agent-panel.md",
+     "status": 200,
+     "sha256": "5ff5366a4f254015f4ea10f9fd84f688f00f176de4bd7e75cf007f534fe5705f",
+     "chars": 17042
+    },
+    {
+     "url": "https://zed.dev/docs/ai/agent-settings.md",
+     "status": 200,
+     "sha256": "a5b96c7ea901d66e189894f04811691e4f9cfc4a26daf92c506ebbe4cb62de90",
+     "chars": 12619
+    },
+    {
+     "url": "https://zed.dev/docs/ai/agent-profiles.md",
+     "status": 200,
+     "sha256": "d1e7b22e9c4220ab4b1cb8befe06cb6143fdd607c8dc6e36f39b2ebbfce8b98a",
+     "chars": 3292
+    },
+    {
+     "url": "https://zed.dev/docs/ai/sandboxing.md",
+     "status": 200,
+     "sha256": "0fa0834e9c8b8d8b118c5a7f1516d891aca1953eb3c0a0307963a8307b3a52f1",
+     "chars": 17356
+    },
+    {
+     "url": "https://zed.dev/docs/ai/mcp.md",
+     "status": 200,
+     "sha256": "4b63e4863aff99eac69af64220581c36f8becd856cb3d11fb811f038881615bf",
+     "chars": 8705
+    },
+    {
+     "url": "https://zed.dev/docs/ai/skills.md",
+     "status": 200,
+     "sha256": "7da0574013036d7ee20ca599db82608c4b9b5c6382a18235b46002f0d322fbf2",
+     "chars": 12597
+    },
+    {
+     "url": "https://zed.dev/docs/ai/instructions.md",
+     "status": 200,
+     "sha256": "7c63efe035bf063809fb9815d4ed4ce6bdde6adb718e56ecd245e025f8244ab9",
+     "chars": 3169
+    },
+    {
+     "url": "https://zed.dev/docs/ai/parallel-agents.md",
+     "status": 200,
+     "sha256": "86ce3f4330b0771d39cc6028964ec2b00b4c1845284c8d35bef63a18beef6884",
+     "chars": 9384
+    },
+    {
+     "url": "https://zed.dev/docs/visual-customization.md",
+     "status": 200,
+     "sha256": "1297f889967f640953d742ca3040f7baa120a2f250fdcbfc53d0e19c3474ba96",
+     "chars": 24878
+    },
+    {
+     "url": "https://zed.dev/docs/configuring-languages.md",
+     "status": 200,
+     "sha256": "d04af8198fa8cdf00824448a7b3682bea1617e9773d5f36ebb2cf9a7f829b569",
+     "chars": 21203
+    },
+    {
+     "url": "https://zed.dev/docs/extensions.md",
+     "status": 200,
+     "sha256": "8900b112aed02ecd9de91b63b83f0ba75c796918b73a200ab3621f1c0d75fb6f",
+     "chars": 1296
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/installing-extensions.md",
+     "status": 200,
+     "sha256": "99b9f07fd814dfe23746ff5cc698e438fc9e30d9f305da9f0125fea3c0a2109c",
+     "chars": 1085
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/developing-extensions.md",
+     "status": 200,
+     "sha256": "b73ea3ccd7a4fdc3fa2f728f287afba35cd6394c29e3c303441a722cb228b620",
+     "chars": 5601
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/publishing/overview.md",
+     "status": 200,
+     "sha256": "735b552b30739f473deeb5005fff8dd5b005cdca5351a090b14b05bea0959081",
+     "chars": 655
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/publishing/license-requirements.md",
+     "status": 200,
+     "sha256": "202c9f31d8bd2d957a1239892e6d16a4c50281a45a510ddbf1eee15edfa5edff",
+     "chars": 2125
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/publishing/prerequisites.md",
+     "status": 200,
+     "sha256": "d7757473cfb48f8ba48c75e7c964b660da3f2e8fe3359979450b3201023e9fa4",
+     "chars": 4687
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/publishing/publishing-guide.md",
+     "status": 200,
+     "sha256": "69560b164b5f849baa1664ee812300bcaa4a75a2200b527376c6b4f8bb9d77c2",
+     "chars": 3479
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/publishing/updating-and-maintenance.md",
+     "status": 200,
+     "sha256": "3d356adc765b55fdf32f1b682620265b37785263c068b366c3ffcea50452a1c5",
+     "chars": 1110
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/publishing/faq.md",
+     "status": 200,
+     "sha256": "7b33e4b4a502a147087e34ae0d54e30c1863aaa04fe62d5d32f3b7ce29a502c1",
+     "chars": 7711
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/capabilities.md",
+     "status": 200,
+     "sha256": "76fb1cf9e1c26cd2377f74a35acf21f796a5ea8275ad9a490ad2113219160fc4",
+     "chars": 2938
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/languages.md",
+     "status": 200,
+     "sha256": "35f20391ad5be8ce074c54cab3a1bf86fbd6b33dcc0eccc29a87660c47403167",
+     "chars": 28770
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/debugger-extensions.md",
+     "status": 200,
+     "sha256": "6bb9340d5c0584a5356a0061ce287c8547a3cd72fab8ade59924157ccc9d4e4c",
+     "chars": 5988
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/themes.md",
+     "status": 200,
+     "sha256": "4f4285b46d3b7b1116ed38e5b695fdaa56aed10ba97ab176b864e9ab464d909a",
+     "chars": 2164
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/icon-themes.md",
+     "status": 200,
+     "sha256": "6676128fdc63fe69e3c2fcd8f08c4b87c4c42ec6036bce390a63aa10cbbf1ba2",
+     "chars": 2284
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/snippets.md",
+     "status": 200,
+     "sha256": "20cdb720fa64a0088bc5733922ed759d82d659f7aa92f55d0b9da4f7919e25b0",
+     "chars": 950
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/mcp-extensions.md",
+     "status": 200,
+     "sha256": "61dc13aaf0b331a79a3580b04e137b5b9e335a804a18297fffdc51ec9503c104",
+     "chars": 2154
+    },
+    {
+     "url": "https://zed.dev/docs/extensions/agent-servers.md",
+     "status": 200,
+     "sha256": "e88b65717cbfd57a97ae718ca9cc2db923e4aebe6a9e6d6e3c51b8bf7b37d04e",
+     "chars": 340
+    },
+    {
+     "url": "https://zed.dev/docs/reference/all-settings.md",
+     "status": 200,
+     "sha256": "aa21792a50520d82b0987b5f416e964add7fdbc97d5c5c72a70ef8f8cf33b206",
+     "chars": 188959
+    }
+   ],
+   "chars": 438835,
+   "markers": {
+    "AGENTS.md": {
+     "count": 10,
+     "snippets": [
+      "iles for specialized tasks. - [Instructions](https://zed.dev/docs/ai/instructions.md): Configure always-on personal and project instructions for Zed Agent with AGENTS.md and compatible project instruction files. - [Parallel Agents](https://zed.dev/docs/ai/parallel-agents.md): Run multiple agent threads and Terminal Threads conc",
+      "instructions} Reusable Rules have been replaced by [Skills](./skills.md). Always-on Rules have moved to [Instructions](./instructions.md), including personal `AGENTS.md` and project instruction files. Older builds or transitional UI may still refer to `Rules`. Use [Skills](./skills.md) for reusable task instructions and [Inst",
+      "y to every relevant agent interaction. Use [Skills](./skills.md) instead when you want reusable task instructions that can be invoked by name. Zed supports [`AGENTS.md`](https://agents.md/) as the primary instruction file for personal and project-level agent guidance. ## Personal Instructions {#personal-instructions} Person",
+      "ly to every project you open with the Zed Agent. Create or edit: ```text ~/.config/zed/AGENTS.md ``` On Windows, the equivalent file is under `%APPDATA%\\Zed\\AGENTS.md`. ## Project Instructions {#project-instructions} Project instruction files apply to the current project. Zed uses the first matching file in this list: - `",
+      "uses the first matching file in this list: - `.rules` - `.cursorrules` - `.windsurfrules` - `.clinerules` - `.github/copilot-instructions.md` - `AGENT.md` - [`AGENTS.md`](https://agents.md/) - `CLAUDE.md` - `GEMINI.md` Project instructions override personal `AGENTS.md` when they conflict. ## Instruction File Support {#suppor",
+      "ules` - `.github/copilot-instructions.md` - `AGENT.md` - [`AGENTS.md`](https://agents.md/) - `CLAUDE.md` - `GEMINI.md` Project instructions override personal `AGENTS.md` when they conflict. ## Instruction File Support {#support} | File | [Zed Agent](./zed-agent.md) | [E"
+     ]
+    },
+    "Agent Skills": {
+     "count": 19,
+     "snippets": [
+      "ks: test-driven development workflows, document processing, database integrations, or your team's internal coding standards. A skill is a folder containing a `SKILL.md` file with metadata and instructions. The agent sees a catalog of all installed skills and can load one on demand, or you can invoke any skill directly from th",
+      "rigger phrases: \"Use when handling PDFs, extracting text, or filling forms\" is better than \"Helps with PDFs.\" We plan to include other fields promoted by [the Agent Skills specification](https://agentskills.io/specification) in the near future. #### Name Validation {#name-validation} The `name` field must: - Contain only lower",
+      "- Be 1 to 64 characters Skills with invalid names fail to load and surface an error in the UI. ### Bundled Resources {#bundled-resources} Keep the body of `SKILL.md` under 500 lines. Move detailed material to reference files and link to them from the body: ```markdown See [reference guide](references/REFERENCE.md) for com",
+      "to the agent even though they're outside your project. ### Writing Effective Instructions {#writing-instructions} Skills use [progressive disclosure](https://agentskills.io/specification#progressive-disclosure): the agent sees only the name and description until it activates a skill, then loads the full body. Structure your skill",
+      "ates a skill, then loads the full body. Structure your skill to take advantage of this: - Put the most important instructions near the top of the body - Keep `SKILL.md` under 500 lines; move detailed references to `references/` - Scripts that the agent needs to run go in `scripts/` See the [Agent Skills specification](https:",
+      "e top of the body - Keep `SKILL.md` under 500 lines; move detailed references to `references/` - Scripts that the agent needs to run go in `scripts/` See the [Agent Skills specification](https://agentskills.io/specification) for the full format reference. ## Where Skills Live {#where-skills-live} Zed loads skills from two locat"
+     ]
+    },
+    "MCP": {
+     "count": 45,
+     "snippets": [
+      "Threads. - [Zed Agent](https://zed.dev/docs/ai/zed-agent.md): Use Zed's native AI agent with Zed-configured models, tools, profiles, skills, instructions, and MCP servers. - [External Agents](https://zed.dev/docs/ai/external-agents.md): Install and use ACP-integrated External Agents such as Claude, Codex, OpenCode, Copilot, Curs",
+      "lti-model support. - [Agent Settings](https://zed.dev/docs/ai/agent-settings.md): Map the AI settings pages to Zed AI setup for LLM providers, External Agents, MCP servers, and related settings. - [Agent Profiles](https://zed.dev/docs/ai/agent-profiles.md): Configure Zed Agent profiles for model selection, built-in tool availabil",
+      "issions.md) - [Agent Sandboxing](https://zed.dev/docs/ai/sandboxing.md): Zed Agent tool calls can run in an OS-level sandbox to restrict certain operations. - [Model Context Protocol](https://zed.dev/docs/ai/mcp.md): Install and configure MCP servers in Zed to extend your AI agent with external tools, data sources, and integrations. - [Skil",
+      "ent tool calls can run in an OS-level sandbox to restrict certain operations. - [Model Context Protocol](https://zed.dev/docs/ai/mcp.md): Install and configure MCP servers in Zed to extend your AI agent with external tools, data sources, and integrations. - [Skills](https://zed.dev/docs/ai/skills.md): Extend Zed's AI agent with r",
+      "hout an associated working directory are skipped, and re-importing is safe because threads already in your history are skipped. ## MCP {#mcp} Zed-configured [MCP servers](./mcp.md) may be forwarded to External Agents over ACP. External Agents may also read their own native MCP configuration. If an MCP tool does not appear in a",
+      "ernal Agents over ACP. External Agents may also read their own native MCP configuration. If an MCP tool does not appear in an External Agent, check both Zed's MCP server configuration and the agent's native MCP configuration. ## Debugging {#debugging-agents} Use <code class=\"hljs\">dev: open acp logs</code> from the Command Pa"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V11 goose": {
+   "aliases": [
+    "goose",
+    "Goose"
+   ],
+   "docs": "https://goose-docs.ai",
+   "pages": [
+    {
+     "url": "https://goose-docs.ai/llms.txt",
+     "status": 200,
+     "sha256": "fef67e9d2e2e15b93efa10df35e957675867759cd32d969946c5ef0a9bc1dcb9",
+     "chars": 5677
+    },
+    {
+     "url": "https://goose-docs.ai/docs/guides/config-files.md",
+     "status": 200,
+     "sha256": "191bcb25e659eb02c2f16b6fcca7d3ab700c228fbc0a3638f485e36b54cd4765",
+     "chars": 13305
+    },
+    {
+     "url": "https://goose-docs.ai/docs/getting-started/using-extensions.md",
+     "status": 200,
+     "sha256": "7bc0c8f18436134db29a2b67ec809c3049c3b9305a631bf6869851d98421beb6",
+     "chars": 25046
+    },
+    {
+     "url": "https://goose-docs.ai/docs/guides/context-engineering/using-goosehints.md",
+     "status": 200,
+     "sha256": "9b76d4f528e0dd0c09f835656d1e9d6b34fd014ee1bc673d8474e31cbf416bb8",
+     "chars": 12106
+    },
+    {
+     "url": "https://goose-docs.ai/docs/guides/context-engineering/using-skills.md",
+     "status": 200,
+     "sha256": "3b8080f76ae8cd01a002a490b1a2bc04ece29bbf304a51f9b141b03b7b9b4b5d",
+     "chars": 8941
+    },
+    {
+     "url": "https://goose-docs.ai/docs/oi-kit/acp/reference.md",
+     "status": 200,
+     "sha256": "2ff94671c2927aa5a67faa61bee0e92973309da29844c0591b081c8395cb957d",
+     "chars": 198745
+    }
+   ],
+   "chars": 260802,
+   "markers": {
+    "AGENTS.md": {
+     "count": 6,
+     "snippets": [
+      "management.md): Start, resume, and manage conversations. - [Project instructions](/docs/guides/context-engineering/using-goosehints.md): Supply context through AGENTS.md, .goosehints, or custom filenames. - [Skills](/docs/guides/context-engineering/using-skills.md): Create and install reusable agent instructions. ## For develo",
+      "This is especially useful in monorepos or large projects where different parts of the codebase have different conventions. By default, goose looks for both `AGENTS.md` and `.goosehints` at each level. If you're using [custom context files](#custom-context-files), goose applies the same nested loading behavior to those filena",
+      "relevant files like /docs/style.md or /scripts/validation.js to reduce repetition and keep instructions lightweight. ## Custom Context Files goose looks for `AGENTS.md` then `.goosehints` files by default, but you can configure a different filename or multiple context files using the `CONTEXT_FILE_NAMES` environment variable.",
+      "are loaded and combined into the context ### Configuration Set the `CONTEXT_FILE_NAMES` environment variable to a JSON array of filenames. The default is `[\"AGENTS.md\", \".goosehints\"]`. ```bash # Single custom file export CONTEXT_FILE_NAMES='[\"AGENTS.md\"]' # Project toolchain files export CONTEXT_FILE_NAMES='[\".cursorrules",
+      "S` environment variable to a JSON array of filenames. The default is `[\"AGENTS.md\", \".goosehints\"]`. ```bash # Single custom file export CONTEXT_FILE_NAMES='[\"AGENTS.md\"]' # Project toolchain files export CONTEXT_FILE_NAMES='[\".cursorrules\", \"AGENTS.md\"]' # Multiple files export CONTEXT_FILE_NAMES='[\"CLAUDE.md\", \".goosehints",
+      ".goosehints\"]`. ```bash # Single custom file export CONTEXT_FILE_NAMES='[\"AGENTS.md\"]' # Project toolchain files export CONTEXT_FILE_NAMES='[\".cursorrules\", \"AGENTS.md\"]' # Multiple files export CONTEXT_FILE_NAMES='[\"CLAUDE.md\", \".goosehints\", \"project_rules.txt\"]' ``` Skills are reusable sets of instructions and resources t"
+     ]
+    },
+    "Agent Skills": {
+     "count": 11,
+     "snippets": [
+      "```bash /skills code-review edge-case-finder ``` :::info Claude Compatibility goose skills are compatible with Claude Desktop and other [agents that support Agent Skills](https://agentskills.io/home#adoption). ::: ## Built-in Skills goose ships with a built-in skill that is always available without any installation: | Skill",
+      "-review edge-case-finder ``` :::info Claude Compatibility goose skills are compatible with Claude Desktop and other [agents that support Agent Skills](https://agentskills.io/home#adoption). ::: ## Built-in Skills goose ships with a built-in skill that is always available without any installation: | Skill | Description | |-------",
+      "coped to the current project 3. `~/.agents/plugins/<plugin-name>/` — Skills provided by installed [plugins](/docs/guides/context-engineering/plugins) Place a `SKILL.md` file inside a named subdirectory. For example, a global skill called `code-review` goes in `~/.agents/skills/code-review/SKILL.md`. > **Backward compatibilit",
+      "gineering/plugins) Place a `SKILL.md` file inside a named subdirectory. For example, a global skill called `code-review` goes in `~/.agents/skills/code-review/SKILL.md`. > **Backward compatibility:** goose also discovers skills from `.goose/skills/`, > `.claude/skills/`, `~/.claude/skills/`, and platform-specific config dire",
+      "can include supporting files like scripts, templates, or configuration files. Place them in the skill directory: ``` ~/.agents/skills/ └── api-setup/ ├── SKILL.md ├── setup.sh └── templates/ └── config.template.json ``` When goose loads the skill, it sees the supporting files and can access them using th",
+      "ly. ## Additional Resources <ContentCardCarousel items={[ { type: 'blog', title: 'Did Skills Kill MCP?', description: 'An overview of Agent Skills vs MCP', thumbnailUrl: skillsvsmcp, linkUrl: '/blog/2025/12/22/agent-skills-vs-mcp', date: '2025-12-22', duration: '4 min read' }"
+     ]
+    },
+    "MCP": {
+     "count": 21,
+     "snippets": [
+      "e in your workflow. These extensions can be used to add new features, access data and resources, or integrate with other systems. Extensions are based on the [Model Context Protocol (MCP)](https://github.com/modelcontextprotocol), so you can connect goose to a wide ecosystem of capabilities. goose automatically checks external extensions",
+      "t for this tool (in secs): │ 300 │ └ Enabled Auto Visualiser extension ``` </TabItem> </Tabs> :::info goose's built-in extensions are MCP servers in their own right. If you'd like to use the MCP servers included with goose with any other agent, you are free to do so. ::: ## Discovering Extensions goose",
+      "ed Auto Visualiser extension ``` </TabItem> </Tabs> :::info goose's built-in extensions are MCP servers in their own right. If you'd like to use the MCP servers included with goose with any other agent, you are free to do so. ::: ## Discovering Extensions goose provides a [central directory][extensions-directory] of",
+      "gapped/Offline Environments](/docs/troubleshooting/known-issues#airgappedoffline-environment-issues) for workarounds. ::: ### MCP Servers You can install any MCP server as a goose extension. Many MCP servers work better when they understand your active workspace. goose supports [MCP Roots](/docs/guides/mcp-roots), which lets",
+      "leshooting/known-issues#airgappedoffline-environment-issues) for workarounds. ::: ### MCP Servers You can install any MCP server as a goose extension. Many MCP servers work better when they understand your active workspace. goose supports [MCP Roots](/docs/guides/mcp-roots), which lets roots-aware extensions see your current",
+      "del output streamed through `session/update` notifications<br />- Progress updates and results from tool calls<br /><br />This structure is compatible with the Model Context Protocol (MCP), enabling<br />agents to seamlessly forward content from MCP tool outputs without transformation.<br /><br />See protocol docs: [Content](https://agentcl"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V12 OpenCode": {
+   "aliases": [
+    "OpenCode",
+    "opencode"
+   ],
+   "docs": "https://opencode.ai/docs",
+   "pages": [
+    {
+     "url": "https://opencode.ai/docs/llms.txt",
+     "status": 200,
+     "sha256": "8f6d2128f5e44b1ea0e9e1be8fe1f4ca734ae1f409aab1bfa3f777824e7992fc",
+     "chars": 4278
+    },
+    {
+     "url": "https://opencode.ai/docs/config/",
+     "status": 200,
+     "sha256": "811b7b2851c3d44f74b7e3dd409980496183ed74b5b223cb8cb4a2728eb737fd",
+     "chars": 153262
+    },
+    {
+     "url": "https://opencode.ai/docs/agents/",
+     "status": 200,
+     "sha256": "b5dbdf9fc74176cbb6f296801bdf7e89c56fe9c6c58d4d82f46213c16740c7e0",
+     "chars": 102665
+    },
+    {
+     "url": "https://opencode.ai/docs/skills/",
+     "status": 200,
+     "sha256": "ce197f933a218156cb2741c86e6ac071a559ede2129f597225518a404186feb5",
+     "chars": 76175
+    },
+    {
+     "url": "https://opencode.ai/docs/plugins/",
+     "status": 200,
+     "sha256": "0b90e3c4f908bebaaa7b8cea4d667523ca81306024241eb9610051ad3c5e4495",
+     "chars": 68736
+    },
+    {
+     "url": "https://opencode.ai/docs/mcp-servers/",
+     "status": 200,
+     "sha256": "438404373408c93a4983b08f506af3b60ca634b3a23c50fd365dce81a6390bc3",
+     "chars": 146413
+    },
+    {
+     "url": "https://opencode.ai/docs/instructions/",
+     "status": 200,
+     "sha256": "2421ba5e1e9b236336f767f50f83c899275b3f38abc107100da62817fe494fc7",
+     "chars": 60891
+    },
+    {
+     "url": "https://opencode.ai/docs/cli/config/",
+     "status": 200,
+     "sha256": "a5931b6ff15c20c044d6ffd1dd968edd3446e2294c981f10f3d3f72de78ad92c",
+     "chars": 104926
+    },
+    {
+     "url": "https://opencode.ai/docs/cli/plugins/",
+     "status": 200,
+     "sha256": "41bbe89aaab407cc90c4278c2834f9010750962c22414154b56fe740c523d3cd",
+     "chars": 46197
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/",
+     "status": 200,
+     "sha256": "c63aa49aca677a00c7aa35ad9066874ceca6f7a9e78acfd7fc07c52bdc0bbec7",
+     "chars": 57350
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/server/",
+     "status": 200,
+     "sha256": "a064310eecf030ea563930ae190f0a7b7e91a08606fc6123247c489ae01ed920",
+     "chars": 612702
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/cli/",
+     "status": 200,
+     "sha256": "a7b2214d58bdb2c4cecdd604f1eaab8a00d48f6cdf540f4d6499bd870a1f134f",
+     "chars": 256636
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/gui/",
+     "status": 200,
+     "sha256": "5ff036b53f9accd48169803c8dbff44e52af58f6d60927c46f0580623cc90e53",
+     "chars": 1038143
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/rpc/",
+     "status": 200,
+     "sha256": "f4d982623db584ec3210e38ad244849b9e40c1dbc1c63c65af3f6721f06fdfc2",
+     "chars": 97383
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/migrate-v1/",
+     "status": 200,
+     "sha256": "ed2859aacadd97c66b1510d871914bc4399e6ad2098a766abd45c7a0be1711d3",
+     "chars": 124712
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/effect/",
+     "status": 200,
+     "sha256": "72d399d0596c606eb9637b27271888158412610b3d78f85154cbfdbc4130be9b",
+     "chars": 556909
+    },
+    {
+     "url": "https://opencode.ai/docs/build/plugins/effect/rpc/",
+     "status": 200,
+     "sha256": "cf42a1074e9658fec0ff556f8499c2fd9853679830255ad4156ab8273ec266e7",
+     "chars": 79087
+    }
+   ],
+   "chars": 594462,
+   "markers": {
+    "AGENTS.md": {
+     "count": 31,
+     "snippets": [
+      ", agents, and file-based commands. Instructions Declare additional instruction files, globs, or HTTP(S) URLs. OpenCode loads them alongside discovered AGENTS.md files. JSONC Copy Copied Failed { \"instructions\" : [ \"CONTRIBUTING.md\" , \"docs/guidelines/*.md\" ] , } See the inst",
+      "ns [ ] Warming Scope Scope CLAUDE.md fallback Discovery Ordering Updates Configuration Instructions Add an AGENTS.md file to give OpenCode persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements. AG",
+      "md file to give OpenCode persistent project guidance. Use it for build commands, architecture notes, code conventions, and verification requirements. AGENTS.md Copy Copied Failed # Project instructions - Run `bun typecheck` after changing TypeScript. - Keep database queries in `src/datab",
+      "ot edit generated files directly. Commit project instruction files so everyone working in the repository receives the same guidance. Scope Place AGENTS.md in the directory where its guidance should apply. OpenCode loads the global file followed by every AGENTS.md from the current workspace directory toward the",
+      "receives the same guidance. Scope Place AGENTS.md in the directory where its guidance should apply. OpenCode loads the global file followed by every AGENTS.md from the current workspace directory toward the home directory. For workspaces outside the home directory, it stops at the project root. Copy Copied",
+      "r workspaces outside the home directory, it stops at the project root. Copy Copied Failed ~/.config/opencode/AGENTS.md ~/code/my-project/AGENTS.md ~/code/my-project/packages/AGENTS.md ~/code/my-project/packages/web/AGENTS.md ← current workspace In this example, all four files are loaded. Th"
+     ]
+    },
+    "Agent Skills": {
+     "count": 25,
+     "snippets": [
+      "Files /etc/opencode/ ├── opencode.json ├── agents/review.md ├── commands/release.md └── skills/deploy/SKILL.md On macOS, OpenCode also reads managed preferences that MDM tools deploy for the ai.opencode.managed domain. A user-specific profile replaces the machine",
+      "Precedence Loading Permissions Troubleshooting Skills Create a skill to give an agent reusable instructions for a specific task. Put a SKILL.md file in .opencode/skills/<skill-id> and describe when to use it in description . .opencode/skills/git-release/SKILL.md Copy Copied Failed",
+      "for a specific task. Put a SKILL.md file in .opencode/skills/<skill-id> and describe when to use it in description . .opencode/skills/git-release/SKILL.md Copy Copied Failed --- name : Git Release description : Prepare release notes, version bumps, and GitHub releases --- ##",
+      "ngelog.ts └── references/ └── release-policy.md Paths written inside the skill are relative to the directory containing SKILL.md . The directory form is recommended because it gives supporting files a private base directory. Discovery OpenCode automatically searches these locatio",
+      "n files change so OpenCode refreshes its cache Each downloaded skill directory becomes a source root named after the entry, so both git-release.md and SKILL.md have the ID git-release . Frontmatter Use frontmatter to name the skill and control where it appears: SKILL.md Copy Copied Failed",
+      "so both git-release.md and SKILL.md have the ID git-release . Frontmatter Use frontmatter to name the skill and control where it appears: SKILL.md Copy Copied Failed --- name : Git Release description : Prepare a repository release metadata : opencode/autoinvoke :"
+     ]
+    },
+    "MCP": {
+     "count": 22,
+     "snippets": [
+      "nd projects cannot override the values they set, and managed preferences override the system directory. Settings alone cannot stop users from adding providers, MCP servers, agents, or plugins; use policies in managed configuration to enforce restrictions. Put user settings for every project in the global configuration:",
+      "ch [ ] Network [ ] Snapshots [ ] Compaction [ ] Formatters [ ] References [ ] Attachments [ ] Tools [ ] MCP servers [ ] Permissions [ ] Policies [ ] Instructions [ ] Warming Create Create Discovery Sources Catalogs Fr",
+      "ch [ ] Network [ ] Snapshots [ ] Compaction [ ] Formatters [ ] References [ ] Attachments [ ] Tools [ ] MCP servers [ ] Permissions [ ] Policies [ ] Instructions [ ] Warming Configure Configure Discover Control Manage",
+      "ch [ ] Network [ ] Snapshots [ ] Compaction [ ] Formatters [ ] References [ ] Attachments [ ] Tools [ ] MCP servers [ ] Permissions [ ] Policies [ ] Instructions [ ] Warming Scope Scope CLAUDE.md fallback Discovery Order",
+      "s and their current connection state. TypeScript Copy Copied Failed const servers = await ctx . mcp .list () Plugins manage MCP servers only through transforms. Use editor.set to add or replace a server, editor.update to change its configuration, and editor.remove to remove it. Inspect co",
+      ". Read the session or event data when that distinction matters. The context exposes many more domains than the table lists, including commands, integrations, MCP servers, references, skills, storage, VCS, worktrees, and web search. See the complete plugin context . Migrate the catalog domain Earlier plugin builds publi"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 0,
+     "snippets": []
+    }
+   }
+  },
+  "V13 Factory": {
+   "aliases": [
+    "Factory"
+   ],
+   "docs": "https://docs.factory.com",
+   "pages": [
+    {
+     "url": "https://docs.factory.com/llms-full.txt",
+     "status": 200,
+     "sha256": "83b9cd758d4993d8dde65113247d46b54bb20c4a7b30a42b943c88c6f365908b",
+     "chars": 6180606
+    }
+   ],
+   "chars": 6178973,
+   "markers": {
+    "AGENTS.md": {
+     "count": 50,
+     "snippets": [
+      "large, multi-day work to an orchestrator and a team of agents. </Card> </CardGroup> <RelatedLinks> <RelatedLink href='/harness/agents-md' title='Configure AGENTS.md'> So Droid follows your repository conventions. </RelatedLink> <RelatedLink href='/pricing/individuals' title='Compare Individual plans'> Before ad",
+      "='Factory App quickstart'> Install the app and start a reviewable Droid session. </RelatedLink> <RelatedLink href='/harness/agents-md' title='Configure AGENTS.md'> Give every worktree session your repository instructions. </RelatedLink> </RelatedLinks> # Code Review in the Factory App Review and merge GitHub pu",
+      "guration surface. Use the current `.factory/` files instead: - Use `settings.json` and `settings.local.json` for Droid preferences and local overrides. - Use [AGENTS.md](/harness/agents-md) for repository instructions, conventions, and validation commands. - Use [MCP servers](/harness/mcp), [hooks](/harness/hooks), and [skills",
+      "PI consumers parse. Prefer stable error codes for anything machines read. To keep messages consistent after the refactor, reference the style guide from your `AGENTS.md` so Droid follows it in everyday work too. See [AGENTS.md](/harness/agents-md). <RelatedLinks> <RelatedLink href=\"/droid-exec/overview\" title=\"Droid Exec\">",
+      "machines read. To keep messages consistent after the refactor, reference the style guide from your `AGENTS.md` so Droid follows it in everyday work too. See [AGENTS.md](/harness/agents-md). <RelatedLinks> <RelatedLink href=\"/droid-exec/overview\" title=\"Droid Exec\"> Flags, autonomy levels, and output formats for headles",
+      "s.\" How to set up the environment, run tests, deploy changes, debug issues. Agents need written instructions that are discoverable, accurate, and maintained. | AGENTS.md, README, documentation freshness | | **Development Environment** | Reproducible environments ensure consistency. When developers and agents work in identical e"
+     ]
+    },
+    "Agent Skills": {
+     "count": 48,
+     "snippets": [
+      "lls published items into their usual user folders. Opening a new chat does not trigger a pull. For the example above, look for `~/.factory/skills/release-check/SKILL.md` on the receiving computer. Pull does not upload local edits. ## If an item is missing - **No publish or pull controls:** Check that the desktop app is conne",
+      "ies are safe: a name has no effect until Droid discovers a matching skill. See [Skills](/harness/skills#manage-skills) for the manager, source precedence, and `SKILL.md` controls. ### IDE auto-connect The `ideAutoConnect` setting controls whether droid automatically connects to your IDE when running from external terminals (",
+      "kflow event, use `review_ignore_paths`. ### Custom review guidelines Add repository-specific review guidelines by creating `.factory/skills/review-guidelines/SKILL.md`: ```markdown --- name: review-guidelines description: Repository-specific rules for code review. --- Flag queries that can make a separate database call for",
+      "iew](/automations/code-review-ci#custom-review-guidelines); each review type reads only its own guidelines. Create `.factory/skills/security-review-guidelines/SKILL.md` in your repository: ```markdown --- name: security-review-guidelines description: Repository-specific security review rules for this codebase. --- Additiona",
+      "r setup, invoke QA at any time with `/qa` or let it run automatically on PRs via the generated workflow. ## What gets generated ```text .factory/skills/qa/ SKILL.md # Orchestrator: reads diff, routes to relevant sub-skills config.yaml # All env/auth/integration config (single source of trut",
+      "# All env/auth/integration config (single source of truth) REPORT-TEMPLATE.md # Standardized report template .factory/skills/qa-<app-name>/ SKILL.md # One sub-skill per testable app (e.g., qa-web, qa-cli) ``` The `config.yaml` is **auto-generated** by `/install-qa` based on codebase analys"
+     ]
+    },
+    "MCP": {
+     "count": 258,
+     "snippets": [
+      "tarts. Connect team context through: <CardGroup cols={3}> <Card title=\"MCP\" icon=\"plug\" href=\"/harness/mcp\"> Connect tools and internal services through Model Context Protocol servers. </Card> <Card title=\"Linear\" icon=\"list-check\" href=\"/delegations/linear\"> Let Droid read issues and turn product requests into reviewable imp",
+      "son` for Droid preferences and local overrides. - Use [AGENTS.md](/harness/agents-md) for repository instructions, conventions, and validation commands. - Use [MCP servers](/harness/mcp), [hooks](/harness/hooks), and [skills](/harness/skills) for integrations, automation, and reusable workflows. ## Available settings | Setting",
+      "| `false` | Wait for MCP servers and connectors to finish loading before starting an agent turn. Named `blockOnMcpLoad` before CLI 1.10.0; the old name is still read. | ### Model Set `model`",
+      "| `droid mcp remove linear` | | `droid mcp auth` | Sign in to every MCP server that needs authentication, one at a time | `droid mcp auth` | | `droid plugin install <plugin>` | Install a plugin. Alias:",
+      "MCP tool call are not changed by either flag, and they name the session. A Droid started from a command Droid runs, such as the agent's shell, a hook, an MCP server, or a status line script, is its own run and is not covered. </Note> <Tip> Use `--output-format json` for scripting and automation, so you can parse droid",
+      "\"type\": \"boolean\", \"description\": \"Wait up to 5 more seconds before responding so the session can be read back from the API, and make each turn wait for MCP servers and connectors to load before it starts. The session is created either way: if its record is not stored within that time, or cannot be stored, reading it retur"
+     ]
+    },
+    "Agent Plugins": {
+     "count": 2,
+     "snippets": [
+      "e filesystem, so `Reviewer.md` and `reviewer.md` clash only on a case-insensitive volume. Nested folders and files keep their names. If `mcp.json` declares an [Agent Plugins](https://agent-plugins.org) `$schema` and the plugin also ships `.mcp.json`, Droid loads the plugin's MCP servers from `.mcp.json`. ## Manage plugins Use the",
+      "wer.md` and `reviewer.md` clash only on a case-insensitive volume. Nested folders and files keep their names. If `mcp.json` declares an [Agent Plugins](https://agent-plugins.org) `$schema` and the plugin also ships `.mcp.json`, Droid loads the plugin's MCP servers from `.mcp.json`. ## Manage plugins Use the interactive UI for browsin"
+     ]
+    }
+   }
+  }
+ },
+ "finished": "2026-12-10T10:01:40Z"
+}

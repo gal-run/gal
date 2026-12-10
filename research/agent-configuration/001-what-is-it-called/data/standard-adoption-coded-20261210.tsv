@@ -1,0 +1,56 @@
+# M4 coding, 10 Dec 2026, from the snippets in standard-adoption-20261210.json (coder: Claude Opus 5.5, one pass).
+# code: S = the agent's documentation describes reading or loading the format; P = only when a setting names it;
+#       M = mentioned, but not as something the agent reads (third-party listings, comparisons); N = not found in the docs read.
+# agent	standard	code	evidence (shortened quote from the stored snippets)
+V1 Claude Code	AGENTS.md	S	2.1.277, 18 Sep 2026: "in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead"
+V1 Claude Code	Agent Skills	S	"a procedure ... saved at .claude/skills/<name>/SKILL.md"
+V1 Claude Code	MCP	S	"a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills"
+V1 Claude Code	Agent Plugins	N	no mention in llms-full.txt
+V2 OpenAI Codex	AGENTS.md	S	"Codex reads AGENTS.md files before doing any work"
+V2 OpenAI Codex	Agent Skills	S	"Skills build on the open agent skills standard"; "it still reads the full SKILL.md"
+V2 OpenAI Codex	MCP	S	"[mcp_servers.openaiDeveloperDocs]" in .codex/config.toml
+V2 OpenAI Codex	Agent Plugins	S	"entries can reference ... Agent Plugins 1.0 packages"; CLI 0.147.0 "adds ... portable Agent Plugins"
+V3 GitHub Copilot	AGENTS.md	S	"use AGENTS.md for standing rules you want to share across AI tools and agents"
+V3 GitHub Copilot	Agent Skills	S	"Folder of instructions, scripts, and resources that Copilot loads when relevant ... SKILL.md"
+V3 GitHub Copilot	MCP	S	"Extend Copilot Chat with MCP: Connect MCP servers to Copilot Chat"
+V3 GitHub Copilot	Agent Plugins	N	no mention in the 42 Copilot pages read (Copilot CLI documents its own plugins)
+V4 VS Code	AGENTS.md	S	"use .github/copilot-instructions.md or AGENTS.md at the repository root"
+V4 VS Code	Agent Skills	S	"Find, adapt, and create Agent Skills in VS Code"
+V4 VS Code	MCP	S	"Add MCP servers to Copilot in VS Code and use their tools"
+V4 VS Code	Agent Plugins	S	"Agent Plugins: Find, install, and manage agent plugins from marketplaces in VS Code"
+V5 Gemini CLI	AGENTS.md	P	"use the context.fileName property ... { "context": { "fileName": ["AGENTS.md", ...] } }"
+V5 Gemini CLI	Agent Skills	S	v0.23.0, 7 Jan 2026: "Gemini CLI now supports Agent Skills"
+V5 Gemini CLI	MCP	S	"MCP servers: Connect to and use remote agents"; settings "MCP Servers"
+V5 Gemini CLI	Agent Plugins	M	only third-party entries in the extensions gallery ("Universal Agent Plugins & Skills repository extension")
+V6 Kiro	AGENTS.md	S	"Kiro supports providing steering directives via the AGENTS.md standard"
+V6 Kiro	Agent Skills	S	"Skills are portable instruction packages that follow the open Agent Skills standard"
+V6 Kiro	MCP	S	"Model Context Protocol (MCP) extends Kiro's capabilities by connecting to specialized servers"
+V6 Kiro	Agent Plugins	S	"Create powers ... using the Agent Plugins specification"; "does not load Agent Plugins that contain hooks" in untrusted workspaces
+V7 Devin Desktop	AGENTS.md	S	"Devin supports AGENTS.md ... Devin will look for the file before it starts coding"
+V7 Devin Desktop	Agent Skills	S	"They follow the open Agent Skills standard"
+V7 Devin Desktop	MCP	S	"See MCP servers and marketplace to install and configure them"
+V7 Devin Desktop	Agent Plugins	S	"Plugins are now compatible with the Agent Plugins 1.0.0 format"
+V8 Cline	AGENTS.md	S	"Cline also reads ... AGENTS.md at the project root"
+V8 Cline	Agent Skills	S	"Cline loads that skill and applies its SKILL.md instructions"
+V8 Cline	MCP	S	"Enterprise controls for MCP server allowlisting and remote MCP server management"
+V8 Cline	Agent Plugins	N	no mention in llms-full.txt
+V9 Amp	AGENTS.md	S	"Amp includes AGENTS.md files automatically"
+V9 Amp	Agent Skills	S	"Amp loads the rest of SKILL.md only when the skill is invoked"
+V9 Amp	MCP	S	"A skill can define MCP servers in a sibling mcp.json"
+V9 Amp	Agent Plugins	N	no mention in the 14 pages read (Amp documents its own TypeScript plugins)
+V10 Zed	AGENTS.md	S	"Zed supports AGENTS.md as the primary instruction file"
+V10 Zed	Agent Skills	S	"A skill is a folder containing a SKILL.md file"; "See the Agent Skills specification for the full format reference"
+V10 Zed	MCP	S	"Install and configure MCP servers in Zed to extend your AI agent"
+V10 Zed	Agent Plugins	N	no mention in the 32 pages read
+V11 goose	AGENTS.md	S	"By default, goose looks for both AGENTS.md and .goosehints"
+V11 goose	Agent Skills	S	"goose skills are compatible with ... agents that support Agent Skills"; "Place a SKILL.md file"
+V11 goose	MCP	S	"Extensions are based on the Model Context Protocol (MCP)"
+V11 goose	Agent Plugins	N	no mention in the 6 pages read (goose documents its own plugins folder)
+V12 OpenCode	AGENTS.md	S	"OpenCode loads the global file followed by every AGENTS.md from the current workspace directory"
+V12 OpenCode	Agent Skills	S	"Put a SKILL.md file in .opencode/skills/<skill-id>"
+V12 OpenCode	MCP	S	"MCP servers: Connect local and remote MCP servers to give agents new tools"
+V12 OpenCode	Agent Plugins	N	no mention in the 17 pages read (OpenCode documents its own plugins)
+V13 Factory	AGENTS.md	S	"Use AGENTS.md for repository instructions, conventions, and validation commands"
+V13 Factory	Agent Skills	S	".factory/skills/review-guidelines/SKILL.md"
+V13 Factory	MCP	S	"Connect tools and internal services through Model Context Protocol servers"
+V13 Factory	Agent Plugins	S	"If mcp.json declares an Agent Plugins $schema ... Droid loads the plugin's MCP servers"

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" aria-labelledby="t" font-family="Inter, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <title id="t">What arXiv papers mean by agent configuration: 2025: 8 of 39 uses mean the configuration layer; 2026: 31 of 160 uses mean the configuration layer</title>
+  <rect width="900" height="300" rx="16" fill="#080808"/>
+  <text x="40" y="52" fill="#f2fff4" font-size="22" font-weight="600">What papers mean when they write “agent configuration”</text>
+  <text x="40" y="80" fill="#94a3b8" font-size="14">Every arXiv abstract that uses the phrase literally, coded by two models and adjudicated (question 001, M2)</text>
+  <text x="40" y="141" fill="#f2fff4" font-size="16" font-weight="600">2025</text>
+  <text x="86" y="141" fill="#94a3b8" font-size="13">39 uses</text>
+  <rect x="150.0" y="112" width="143.6" height="46" fill="#28ff5a"/>
+  <text x="221.8" y="141" fill="#052d1e" font-size="15" font-weight="600" text-anchor="middle">21%</text>
+  <rect x="293.6" y="112" width="179.5" height="46" fill="#64748b"/>
+  <text x="383.3" y="141" fill="#f2fff4" font-size="15" font-weight="600" text-anchor="middle">26%</text>
+  <rect x="473.1" y="112" width="323.1" height="46" fill="#94a3b8"/>
+  <text x="634.6" y="141" fill="#080808" font-size="15" font-weight="600" text-anchor="middle">46%</text>
+  <rect x="796.2" y="112" width="53.8" height="46" fill="#1a1a1a" stroke="#64748b" stroke-width="1"/>
+  <text x="823.1" y="141" fill="#94a3b8" font-size="15" font-weight="600" text-anchor="middle">8%</text>
+  <text x="40" y="205" fill="#f2fff4" font-size="16" font-weight="600">2026</text>
+  <text x="86" y="205" fill="#94a3b8" font-size="13">160 uses</text>
+  <rect x="150.0" y="176" width="135.6" height="46" fill="#28ff5a"/>
+  <text x="217.8" y="205" fill="#052d1e" font-size="15" font-weight="600" text-anchor="middle">19%</text>
+  <rect x="285.6" y="176" width="424.4" height="46" fill="#64748b"/>
+  <text x="497.8" y="205" fill="#f2fff4" font-size="15" font-weight="600" text-anchor="middle">61%</text>
+  <rect x="710.0" y="176" width="122.5" height="46" fill="#94a3b8"/>
+  <text x="771.2" y="205" fill="#080808" font-size="15" font-weight="600" text-anchor="middle">18%</text>
+  <rect x="832.5" y="176" width="17.5" height="46" fill="#1a1a1a" stroke="#64748b" stroke-width="1"/>
+  <rect x="40" y="254" width="14" height="14" rx="3" fill="#28ff5a"/>
+  <text x="62" y="266" fill="#cdffcd" font-size="14">the configuration layer</text>
+  <rect x="280" y="254" width="14" height="14" rx="3" fill="#64748b"/>
+  <text x="302" y="266" fill="#cdffcd" font-size="14">an experimental setup</text>
+  <rect x="504" y="254" width="14" height="14" rx="3" fill="#94a3b8"/>
+  <text x="526" y="266" fill="#cdffcd" font-size="14">a multi-agent structure</text>
+  <rect x="744" y="254" width="14" height="14" rx="3" fill="#1a1a1a" stroke="#64748b" stroke-width="1"/>
+  <text x="766" y="266" fill="#cdffcd" font-size="14">something else</text>
+</svg>

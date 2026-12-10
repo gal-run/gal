@@ -1,0 +1,2657 @@
+{
+ "source": "001-what-is-it-called/data/senses-adjudicated-20261210.tsv and arxiv-entries-20261210.json",
+ "uses": 329,
+ "abstracts": 323,
+ "senses": {
+  "O": 25,
+  "C": 52,
+  "M": 75,
+  "S": 177
+ },
+ "phrases": {
+  "agent setup": 53,
+  "agent customization": 3,
+  "agent extensions": 15,
+  "agent configuration": 199,
+  "AI configuration": 9,
+  "harness configuration": 50
+ },
+ "configuration_layer_coding_agent": 20,
+ "kappa_sense": 0.86,
+ "first": "2025-01-27",
+ "last": "2026-12-08",
+ "particles": [
+  {
+   "phrase": "agent setup",
+   "arxiv": "2501.16086v2",
+   "published": "2025-01-27",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent customization",
+   "arxiv": "2502.05957v3",
+   "published": "2025-02-09",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2502.11260v2",
+   "published": "2025-02-16",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2502.14777v1",
+   "published": "2025-02-20",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2503.02068v1",
+   "published": "2025-03-03",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2503.13275v2",
+   "published": "2025-03-17",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2503.13275v2",
+   "published": "2025-03-17",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2503.16788v1",
+   "published": "2025-03-21",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2503.20523v1",
+   "published": "2025-03-26",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2503.22038v1",
+   "published": "2025-03-27",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2504.04365v5",
+   "published": "2025-04-06",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2504.07277v3",
+   "published": "2025-04-09",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2504.08113v2",
+   "published": "2025-04-10",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2504.16489v1",
+   "published": "2025-04-23",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2507.17753v1",
+   "published": "2025-05-02",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2505.07757v2",
+   "published": "2025-05-12",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2505.09396v2",
+   "published": "2025-05-14",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2505.12442v3",
+   "published": "2025-05-18",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2505.17593v1",
+   "published": "2025-05-23",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2505.17937v2",
+   "published": "2025-05-23",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2505.19764v2",
+   "published": "2025-05-26",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2505.19477v3",
+   "published": "2025-05-26",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2505.20127v2",
+   "published": "2025-05-26",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2505.20824v1",
+   "published": "2025-05-27",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2505.22960v2",
+   "published": "2025-05-29",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2506.04133v5",
+   "published": "2025-06-04",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2506.09046v3",
+   "published": "2025-06-10",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2506.17514v1",
+   "published": "2025-06-20",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2506.17560v1",
+   "published": "2025-06-21",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2506.18096v2",
+   "published": "2025-06-22",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2506.23273v2",
+   "published": "2025-06-29",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2506.23576v1",
+   "published": "2025-06-30",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2506.23576v1",
+   "published": "2025-06-30",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2507.07155v1",
+   "published": "2025-07-09",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2507.08619v2",
+   "published": "2025-07-11",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2508.01581v1",
+   "published": "2025-08-03",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2508.05687v1",
+   "published": "2025-08-06",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2508.04691v2",
+   "published": "2025-08-06",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2508.07667v3",
+   "published": "2025-08-11",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2508.09932v2",
+   "published": "2025-08-13",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2508.15858v1",
+   "published": "2025-08-20",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2508.21803v1",
+   "published": "2025-08-29",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2509.03990v2",
+   "published": "2025-09-04",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2509.10769v2",
+   "published": "2025-09-13",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2509.20900v3",
+   "published": "2025-09-25",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2509.21465v3",
+   "published": "2025-09-25",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2509.22504v3",
+   "published": "2025-09-26",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2510.00031v3",
+   "published": "2025-09-26",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2511.13725v5",
+   "published": "2025-09-26",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2510.00031v3",
+   "published": "2025-09-26",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2509.25651v1",
+   "published": "2025-09-30",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2510.02087v1",
+   "published": "2025-10-02",
+   "year": "2025",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2510.02669v1",
+   "published": "2025-10-03",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2510.16499v2",
+   "published": "2025-10-18",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2510.27417v1",
+   "published": "2025-10-31",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2511.02352v3",
+   "published": "2025-11-04",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2511.07097v1",
+   "published": "2025-11-10",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2511.09268v2",
+   "published": "2025-11-12",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2511.22767v1",
+   "published": "2025-11-27",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2512.02445v1",
+   "published": "2025-12-02",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2512.06256v1",
+   "published": "2025-12-06",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2512.09108v2",
+   "published": "2025-12-09",
+   "year": "2025",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2512.12856v1",
+   "published": "2025-12-14",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2512.12989v3",
+   "published": "2025-12-15",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2512.16433v1",
+   "published": "2025-12-18",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2512.18436v3",
+   "published": "2025-12-20",
+   "year": "2025",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2601.11578v2",
+   "published": "2025-12-30",
+   "year": "2025",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2601.08219v1",
+   "published": "2026-01-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2601.04268v4",
+   "published": "2026-01-07",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2601.06606v2",
+   "published": "2026-01-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2601.11816v1",
+   "published": "2026-01-16",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2601.22297v2",
+   "published": "2026-01-29",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2601.22436v3",
+   "published": "2026-01-30",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.00409v1",
+   "published": "2026-01-30",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2602.00685v2",
+   "published": "2026-01-31",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2602.00950v2",
+   "published": "2026-02-01",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.04152v1",
+   "published": "2026-02-04",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2602.05073v3",
+   "published": "2026-02-04",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2602.08023v3",
+   "published": "2026-02-08",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.09222v2",
+   "published": "2026-02-09",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2602.08765v1",
+   "published": "2026-02-09",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.11510v3",
+   "published": "2026-02-12",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.11574v5",
+   "published": "2026-02-12",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2602.12670v4",
+   "published": "2026-02-13",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.14345v2",
+   "published": "2026-02-15",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2602.15654v2",
+   "published": "2026-02-17",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.16131v1",
+   "published": "2026-02-18",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.19810v3",
+   "published": "2026-02-23",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2602.22518v1",
+   "published": "2026-02-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.01221v2",
+   "published": "2026-03-01",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.01608v3",
+   "published": "2026-03-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.03761v2",
+   "published": "2026-03-04",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2603.08399v1",
+   "published": "2026-03-09",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2603.08835v1",
+   "published": "2026-03-09",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2603.12600v1",
+   "published": "2026-03-13",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.16348v2",
+   "published": "2026-03-16",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.20278v2",
+   "published": "2026-03-17",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.19583v1",
+   "published": "2026-03-20",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.25056v1",
+   "published": "2026-03-26",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.26567v2",
+   "published": "2026-03-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2603.26233v3",
+   "published": "2026-03-27",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.28200v2",
+   "published": "2026-03-30",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2603.28986v1",
+   "published": "2026-03-30",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2604.04089v7",
+   "published": "2026-04-05",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2604.07733v2",
+   "published": "2026-04-09",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.09889v1",
+   "published": "2026-04-10",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.09937v1",
+   "published": "2026-04-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.11088v2",
+   "published": "2026-04-13",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.11767v2",
+   "published": "2026-04-13",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2604.11131v1",
+   "published": "2026-04-13",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.18612v1",
+   "published": "2026-04-14",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2604.13630v2",
+   "published": "2026-04-15",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2604.14609v1",
+   "published": "2026-04-16",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.17708v3",
+   "published": "2026-04-20",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2604.19404v1",
+   "published": "2026-04-21",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2604.19299v1",
+   "published": "2026-04-21",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.22277v1",
+   "published": "2026-04-24",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2604.27266v4",
+   "published": "2026-04-29",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2604.27996v3",
+   "published": "2026-04-30",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.02092v1",
+   "published": "2026-05-03",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.03195v3",
+   "published": "2026-05-04",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2605.04906v2",
+   "published": "2026-05-06",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.07001v2",
+   "published": "2026-05-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2605.23950v1",
+   "published": "2026-05-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.10039v1",
+   "published": "2026-05-11",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.11234v1",
+   "published": "2026-05-11",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.11732v2",
+   "published": "2026-05-12",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.14271v2",
+   "published": "2026-05-14",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2605.14271v2",
+   "published": "2026-05-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent customization",
+   "arxiv": "2605.17352v1",
+   "published": "2026-05-17",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.18327v1",
+   "published": "2026-05-18",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.18332v1",
+   "published": "2026-05-18",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2605.18144v1",
+   "published": "2026-05-18",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.19418v2",
+   "published": "2026-05-19",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.20456v1",
+   "published": "2026-05-19",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.20468v1",
+   "published": "2026-05-20",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2605.24183v2",
+   "published": "2026-05-22",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2605.25958v1",
+   "published": "2026-05-25",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2605.27922v2",
+   "published": "2026-05-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.20629v1",
+   "published": "2026-05-28",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.00308v1",
+   "published": "2026-05-29",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.00370v1",
+   "published": "2026-05-29",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2606.01533v1",
+   "published": "2026-06-01",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.04444v1",
+   "published": "2026-06-03",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.06212v1",
+   "published": "2026-06-04",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2606.09090v1",
+   "published": "2026-06-08",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2606.14350v1",
+   "published": "2026-06-12",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.15828v5",
+   "published": "2026-06-14",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2606.20683v1",
+   "published": "2026-06-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2606.16545v1",
+   "published": "2026-06-15",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.18237v2",
+   "published": "2026-06-16",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.18950v4",
+   "published": "2026-06-17",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2606.19245v2",
+   "published": "2026-06-17",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.24530v2",
+   "published": "2026-06-23",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.26924v1",
+   "published": "2026-06-25",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2606.29592v1",
+   "published": "2026-06-28",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2606.31866v1",
+   "published": "2026-06-30",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.01709v1",
+   "published": "2026-07-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.03220v1",
+   "published": "2026-07-03",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2607.03525v3",
+   "published": "2026-07-03",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2607.04729v2",
+   "published": "2026-07-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2607.05462v2",
+   "published": "2026-07-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2607.06229v1",
+   "published": "2026-07-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2607.06820v1",
+   "published": "2026-07-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.07666v4",
+   "published": "2026-07-08",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.07989v1",
+   "published": "2026-07-08",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.12385v1",
+   "published": "2026-07-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2607.12227v4",
+   "published": "2026-07-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.14468v1",
+   "published": "2026-07-16",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.14896v2",
+   "published": "2026-07-16",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2607.16175v1",
+   "published": "2026-07-17",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.21382v1",
+   "published": "2026-07-17",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.27466v1",
+   "published": "2026-07-20",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.19117v1",
+   "published": "2026-07-21",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2607.19117v1",
+   "published": "2026-07-21",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2607.23002v1",
+   "published": "2026-07-25",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.25890v1",
+   "published": "2026-07-28",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.27080v1",
+   "published": "2026-07-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.27283v1",
+   "published": "2026-07-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.27294v1",
+   "published": "2026-07-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.27409v2",
+   "published": "2026-07-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2607.29218v2",
+   "published": "2026-07-31",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.02642v1",
+   "published": "2026-07-31",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2608.01425v1",
+   "published": "2026-08-02",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.03735v1",
+   "published": "2026-08-04",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.05266v1",
+   "published": "2026-08-05",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.06362v1",
+   "published": "2026-08-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.18949v1",
+   "published": "2026-08-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2608.08131v1",
+   "published": "2026-08-08",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.09799v1",
+   "published": "2026-08-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.11166v2",
+   "published": "2026-08-11",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.13522v1",
+   "published": "2026-08-13",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.14396v1",
+   "published": "2026-08-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.15763v5",
+   "published": "2026-08-16",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.17433v1",
+   "published": "2026-08-18",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.17597v1",
+   "published": "2026-08-18",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.20425v2",
+   "published": "2026-08-19",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2608.18884v1",
+   "published": "2026-08-19",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.22752v1",
+   "published": "2026-08-24",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.24022v1",
+   "published": "2026-08-25",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.26199v1",
+   "published": "2026-08-25",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2608.25241v2",
+   "published": "2026-08-26",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2608.25593v2",
+   "published": "2026-08-26",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.29270v3",
+   "published": "2026-08-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent customization",
+   "arxiv": "2608.29889v1",
+   "published": "2026-08-30",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.30322v1",
+   "published": "2026-08-31",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2608.30428v1",
+   "published": "2026-08-31",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.01271v2",
+   "published": "2026-09-01",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.01693v1",
+   "published": "2026-09-01",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.04298v3",
+   "published": "2026-09-03",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.04898v2",
+   "published": "2026-09-04",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2609.04913v1",
+   "published": "2026-09-04",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.06128v1",
+   "published": "2026-09-05",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.09113v2",
+   "published": "2026-09-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2609.09448v2",
+   "published": "2026-09-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.09647v1",
+   "published": "2026-09-09",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.09849v1",
+   "published": "2026-09-09",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.11900v3",
+   "published": "2026-09-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.13422v2",
+   "published": "2026-09-11",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.13806v1",
+   "published": "2026-09-12",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.16305v1",
+   "published": "2026-09-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.21325v1",
+   "published": "2026-09-18",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.21843v1",
+   "published": "2026-09-18",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2609.24784v1",
+   "published": "2026-09-21",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.23957v1",
+   "published": "2026-09-21",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.30233v1",
+   "published": "2026-09-24",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.31054v2",
+   "published": "2026-09-25",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.32208v1",
+   "published": "2026-09-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.33356v1",
+   "published": "2026-09-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.33382v1",
+   "published": "2026-09-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.35886v1",
+   "published": "2026-09-27",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.35889v1",
+   "published": "2026-09-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.33658v1",
+   "published": "2026-09-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.33807v1",
+   "published": "2026-09-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.35026v1",
+   "published": "2026-09-28",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.35912v1",
+   "published": "2026-09-28",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2609.38345v3",
+   "published": "2026-09-29",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2609.37267v1",
+   "published": "2026-09-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.03010v1",
+   "published": "2026-10-02",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.03153v1",
+   "published": "2026-10-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.07274v2",
+   "published": "2026-10-05",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.08662v3",
+   "published": "2026-10-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2610.08966v2",
+   "published": "2026-10-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.07557v1",
+   "published": "2026-10-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.07753v1",
+   "published": "2026-10-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.08875v2",
+   "published": "2026-10-06",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.09240v1",
+   "published": "2026-10-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.11514v1",
+   "published": "2026-10-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.12289v2",
+   "published": "2026-10-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.12549v1",
+   "published": "2026-10-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2610.11696v1",
+   "published": "2026-10-08",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.12341v1",
+   "published": "2026-10-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.14224v1",
+   "published": "2026-10-09",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.14539v3",
+   "published": "2026-10-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.14807v2",
+   "published": "2026-10-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.15409v1",
+   "published": "2026-10-11",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.23266v1",
+   "published": "2026-10-11",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.16859v3",
+   "published": "2026-10-12",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.20776v1",
+   "published": "2026-10-14",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.22703v1",
+   "published": "2026-10-15",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.21098v1",
+   "published": "2026-10-15",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.23449v1",
+   "published": "2026-10-16",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.25568v1",
+   "published": "2026-10-18",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.26036v1",
+   "published": "2026-10-19",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2610.27488v1",
+   "published": "2026-10-20",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.30533v1",
+   "published": "2026-10-21",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.31158v1",
+   "published": "2026-10-22",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.32636v1",
+   "published": "2026-10-23",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.33588v1",
+   "published": "2026-10-24",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.34745v1",
+   "published": "2026-10-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.35773v1",
+   "published": "2026-10-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.35832v1",
+   "published": "2026-10-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.35348v1",
+   "published": "2026-10-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.35773v1",
+   "published": "2026-10-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.36553v2",
+   "published": "2026-10-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2610.38617v1",
+   "published": "2026-10-28",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2610.39744v1",
+   "published": "2026-10-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2610.40917v1",
+   "published": "2026-10-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.03551v1",
+   "published": "2026-11-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.03586v1",
+   "published": "2026-11-02",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.02440v1",
+   "published": "2026-11-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.04813v2",
+   "published": "2026-11-03",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.05179v1",
+   "published": "2026-11-03",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2611.05524v1",
+   "published": "2026-11-03",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.06506v1",
+   "published": "2026-11-04",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.07307v1",
+   "published": "2026-11-05",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.09372v1",
+   "published": "2026-11-06",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.09802v1",
+   "published": "2026-11-06",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.09808v1",
+   "published": "2026-11-06",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.12966v1",
+   "published": "2026-11-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2611.11774v1",
+   "published": "2026-11-09",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.13994v1",
+   "published": "2026-11-10",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.15049v1",
+   "published": "2026-11-11",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2611.16116v1",
+   "published": "2026-11-11",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.16588v1",
+   "published": "2026-11-12",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.17440v1",
+   "published": "2026-11-12",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.16991v1",
+   "published": "2026-11-12",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "AI configuration",
+   "arxiv": "2611.33190v1",
+   "published": "2026-11-15",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.21452v1",
+   "published": "2026-11-16",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.21382v1",
+   "published": "2026-11-16",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.25582v1",
+   "published": "2026-11-19",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.26897v1",
+   "published": "2026-11-19",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent extensions",
+   "arxiv": "2611.26335v1",
+   "published": "2026-11-19",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.29238v1",
+   "published": "2026-11-22",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.29367v1",
+   "published": "2026-11-22",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.30365v2",
+   "published": "2026-11-23",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.31082v3",
+   "published": "2026-11-23",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.31316v1",
+   "published": "2026-11-23",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.30139v1",
+   "published": "2026-11-23",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.31927v1",
+   "published": "2026-11-24",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2611.32321v1",
+   "published": "2026-11-24",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.33700v2",
+   "published": "2026-11-25",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.35868v3",
+   "published": "2026-11-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2611.36377v3",
+   "published": "2026-11-26",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.37129v1",
+   "published": "2026-11-27",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.40007v1",
+   "published": "2026-11-29",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2611.40659v1",
+   "published": "2026-11-30",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": true
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2612.02356v1",
+   "published": "2026-12-01",
+   "year": "2026",
+   "sense": "C",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.03381v1",
+   "published": "2026-12-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.03627v1",
+   "published": "2026-12-02",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.04820v1",
+   "published": "2026-12-03",
+   "year": "2026",
+   "sense": "M",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2612.06106v1",
+   "published": "2026-12-03",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent setup",
+   "arxiv": "2612.06564v1",
+   "published": "2026-12-03",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "harness configuration",
+   "arxiv": "2612.08539v1",
+   "published": "2026-12-05",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.10561v1",
+   "published": "2026-12-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.10624v1",
+   "published": "2026-12-07",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.12374v1",
+   "published": "2026-12-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.13066v1",
+   "published": "2026-12-08",
+   "year": "2026",
+   "sense": "O",
+   "coding_agent": false
+  },
+  {
+   "phrase": "agent configuration",
+   "arxiv": "2612.13924v1",
+   "published": "2026-12-08",
+   "year": "2026",
+   "sense": "S",
+   "coding_agent": true
+  }
+ ]
+}

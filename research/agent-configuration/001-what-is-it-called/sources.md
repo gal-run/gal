@@ -31,11 +31,16 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 |---|---|---|---|
 | S1 | AGENTS.md, "a README for agents" | Agentic AI Foundation (Linux Foundation) | [agents.md](https://agents.md/) |
 | S2 | Agent Skills (SKILL.md), progressive disclosure | Agentic AI Foundation, contributed by Anthropic on 22 Oct 2026 | [agentskills.io/specification](https://agentskills.io/specification), [AAIF announcement](https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects) |
-| S3 | Model Context Protocol, version 2026-07-28 | Agentic AI Foundation | [tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) |
+| S3 | Model Context Protocol, version 2026-07-28; its overview: hosts "must obtain explicit user consent before invoking any tool", but "MCP itself cannot enforce these security principles at the protocol level" | Agentic AI Foundation | [overview](https://modelcontextprotocol.io/specification/2026-07-28), [tools](https://modelcontextprotocol.io/specification/2026-07-28/server/tools) |
 | S4 | Agent Plugins 1.0.0 (plugin.json + skills/ + mcp.json), 6 Aug 2026 | Independent technical steering committee, no foundation named | [agent-plugins.org](https://agent-plugins.org/), [spec repository](https://github.com/agentplugins/agent-plugins-spec) |
 | S5 | AAIF formation (MCP, goose, AGENTS.md), Dec 2025 | Linux Foundation | [press release](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) |
-| S6 | AAIF project list | Agentic AI Foundation | [aaif.io/projects](https://aaif.io/projects) |
+| S6 | AAIF project list: ten projects on 10 Dec 2026 (Agent Router, Agent Skills, Agent2Agent, AGENTS.md, agentgateway, Goose, MCP, Open Responses, OpenEnv, OpenSandbox) | Agentic AI Foundation | [aaif.io/projects](https://aaif.io/projects) |
 | S7 | J. Hefner, *Introducing Agent Plugins*, Vercel blog, 6 Aug 2026: "a common format for packaging Agent Skills and MCP servers into distributable plugins"; "Other components, such as commands, hooks, and agents, remain with clients"; refined with AWS, Anysphere, GitHub, Microsoft and OpenAI | Vercel (announcement of S4) | [vercel.com/blog/introducing-agent-plugins](https://vercel.com/blog/introducing-agent-plugins) |
+| S8 | *Introducing the Model Context Protocol*, 25 Nov 2024 (specification repository created 24 Sep 2024) | Anthropic | [anthropic.com/news/model-context-protocol](https://www.anthropic.com/news/model-context-protocol) |
+| S9 | *Introducing Agent Skills*, 16 Oct 2025; update of 18 Dec 2025: published as "an open standard for cross-platform portability" (repository created 16 Dec 2025) | Anthropic | [anthropic.com/news/skills](https://www.anthropic.com/news/skills) |
+| S10 | *Agentic AI Foundation Announces Four New Projects: Agent Skills, Open Responses, OpenEnv, and OpenSandbox*, Oct 2026 | Agentic AI Foundation | [aaif.io/news](https://aaif.io/news/agentic-ai-foundation-announces-four-new-projects) |
+| S11 | agentgateway: proxy for agent-to-LLM, agent-to-tool and agent-to-agent traffic, "fine-grained RBAC with CEL policy engine" | Agentic AI Foundation project | [github.com/agentgateway/agentgateway](https://github.com/agentgateway/agentgateway) |
+| S12 | OpenSandbox: sandbox platform with per-sandbox egress policies and OpenAPI contracts for its runtime | Agentic AI Foundation project | [github.com/opensandbox-group/OpenSandbox](https://github.com/opensandbox-group/OpenSandbox) |
 
 ## Vendor primary documentation (how configuration is loaded, and the umbrella word)
 
@@ -67,6 +72,16 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 | W5 | C. Lindley, [AI Harness Engineering Compatibility Matrix, November 2026](https://codylindley.github.io/ai-harness-engineering-compatibility-matrix/) | per-tool file locations for subagents and hooks |
 | W6 | HashiCorp, [Terraform Language Documentation](https://developer.hashicorp.com/terraform/language) | "A Terraform configuration is a complete document in the Terraform language that tells Terraform how to manage a given collection of infrastructure." Used for the analogy in section 3.3 (search-result extract) |
 
+## Benchmarks
+
+Read on 10 December 2026. Their terms of use forbid scraping and republishing their data, so the figures are cited
+with attribution and no data of theirs is stored in this repository.
+
+| # | Source | Note |
+|---|---|---|
+| B1 | Artificial Analysis, [Coding Agents: Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents) | the same model in 13 harnesses: GLM-5.3-Flash 38.9 (Claude Code) to 27.8 (Codex), GPT-6 Luna 25.9 (Codex) to 17.2 (Qwen Code); reasoning effort moves Claude Code with Claude Fable 5.2 from 48.0 (low) to 58.5 (xhigh) and Codex with GPT-6.2 Astra from 35.6 (low) to 53.5 (max) |
+| B2 | Artificial Analysis, [Coding Agent Index Methodology](https://artificialanalysis.ai/methodology/coding-agents-benchmarking) | "Each public row is an agent variant, not a model. We report settings that change behavior, including reasoning settings, as separate rows." "We run each harness with its default settings". Describes no instruction files, skills or tool servers |
+
 ## Measurements made for this question
 
 | # | What | File |
@@ -74,3 +89,4 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 | M1 | Phrase counts in arXiv (computer science), Hacker News and GitHub repositories, 20 candidate terms | [`data/term-usage-20261210.json`](data/term-usage-20261210.json), made by [`scripts/term_usage.py`](../scripts/term_usage.py) |
 | M2 | Every 2025 and 2026 arXiv entry behind six umbrella phrases (378 entries, 372 unique; CC0 metadata), and the sense of each of the 329 literal uses, coded by two coders against a written codebook, then adjudicated | [`data/arxiv-entries-20261210.json`](data/arxiv-entries-20261210.json) by [`scripts/arxiv_entries.py`](../scripts/arxiv_entries.py); codebook [`scripts/codebook-sense.md`](../scripts/codebook-sense.md); labels [`data/senses-coder-a-20261210.tsv`](data/senses-coder-a-20261210.tsv), [`data/senses-coder-b-20261210.tsv`](data/senses-coder-b-20261210.tsv), [`data/senses-adjudicated-20261210.tsv`](data/senses-adjudicated-20261210.tsv); sheet and coder B by [`scripts/code_senses.py`](../scripts/code_senses.py) |
 | M3 | Snapshot of the 13 vendors' documentation pages (22 pages, plus Cursor and JetBrains): SHA-256 of each page, word-family counts, and the headings that contain them; the pages themselves are not stored | [`data/vendor-docs-20261210.json`](data/vendor-docs-20261210.json) by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) |
+| M4 | Adoption of AGENTS.md, Agent Skills, MCP and Agent Plugins by the 13 agents, from two sources: each standard's own client list (MCP no longer publishes one) and each agent's documentation (its `llms.txt` or `llms-full.txt`), with snippets kept as evidence; support coded from the snippets | [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json) by [`scripts/standard_adoption.py`](../scripts/standard_adoption.py); coding [`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv) |
