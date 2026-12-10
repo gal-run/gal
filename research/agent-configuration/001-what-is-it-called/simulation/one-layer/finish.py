@@ -14,8 +14,10 @@ Usage (from research/agent-configuration):
 from __future__ import annotations
 
 import argparse
+import functools
 import json
 import os
+import re
 from pathlib import Path
 
 import numpy as np
@@ -32,11 +34,13 @@ TOP_SCRIM = 0.85 * np.clip(1 - Y / 260, 0, 1) ** 1.5
 BOTTOM_SCRIM = 0.85 * np.clip((Y - (H - 250)) / 250, 0, 1) ** 1.5
 
 
+@functools.cache
 def font(style: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONT_DIR / f"Inter-{style}.otf"), size)
 
 
-F = {"cap": font("Medium", 44), "cap_s": font("Regular", 34), "name": font("SemiBold", 27), "file": font("Medium", 24),
+FILE_SIZES = (24, 22, 20, 18)  # a file name's type size: the first at which its card's lines all fit
+F = {"cap": font("Medium", 44), "cap_s": font("Regular", 34), "name": font("SemiBold", 27),
      "legend": font("SemiBold", 38), "half": font("SemiBold", 36), "title_s": font("Medium", 46),
      "title_l": font("SemiBold", 104), "end_l": font("SemiBold", 112), "end_m": font("SemiBold", 62),
      "def": font("Regular", 38), "small": font("Regular", 26)}
@@ -89,10 +93,16 @@ def runs(d: ImageDraw.ImageDraw, y: float, parts: list[tuple[str, str, float]], 
 
 
 def wrap_path(d: ImageDraw.ImageDraw, name: str, f, width: float) -> list[str]:
-    """Break a file path after its slashes so that each line fits in width."""
-    parts = [p + "/" for p in name.split("/")[:-1]] + [name.split("/")[-1]]
+    """Break a file path after its slashes, and a part still wider than width after a hyphen, underscore or dot, so
+    that each line fits in width where any break can make it fit."""
+    parts = []
+    for p in [p + "/" for p in name.split("/")[:-1]] + [name.split("/")[-1]]:
+        if d.textlength(p, font=f) > width:
+            parts += [q for q in re.split(r"(?<=[-_.])", p) if q]
+        elif p:
+            parts.append(p)
     lines = [""]
-    for p in [p for p in parts if p]:
+    for p in parts:
         if lines[-1] and d.textlength(lines[-1] + p, font=f) > width:
             lines.append("")
         lines[-1] += p
@@ -105,15 +115,20 @@ def card_labels(d: ImageDraw.ImageDraw, agents: list, row: list, a: float) -> No
         cx = name_at[0] * W
         if cx < -200 or cx > W + 200:
             continue
-        width = 0.95 * abs(edge_at[0] - name_at[0]) * W * 2  # inside the card
+        width = 0.86 * abs(edge_at[0] - name_at[0]) * W * 2  # inside the card, clear of its edge
         text(d, name_at[1] * H - 36, agent["name"], F["name"], WHITE, a, cx, keep_inside=False)
         for half_at, files, colour in ((g_at, agent["instruction"], SKY), (c_at, agent["settings"], AMBER)):
-            lines = [ln for f in files for ln in wrap_path(d, f, F["file"], width)] or ["none named"]
-            y = half_at[1] * H - 15.5 * len(lines) - 3
+            for size in FILE_SIZES:  # the largest size at which every line fits; the smallest if none does
+                f = font("Medium", size)
+                lines = [ln for name in files for ln in wrap_path(d, name, f, width)] or ["none named"]
+                if all(d.textlength(ln, font=f) <= width for ln in lines):
+                    break
+            step = round(size * 1.3)
+            y = half_at[1] * H - step / 2 * len(lines) - 3
             for ln in lines:
                 c = GREY if ln == "none named" else GREEN if ln == "AGENTS.md" else colour
-                text(d, y, ln, F["file"], c, a, cx, keep_inside=False)
-                y += 31
+                text(d, y, ln, f, c, a, cx, keep_inside=False)
+                y += step
 
 
 def overlay(t: float, lab: dict, data: dict, ov: dict):
