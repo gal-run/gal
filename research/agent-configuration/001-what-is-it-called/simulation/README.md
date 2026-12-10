@@ -1,5 +1,7 @@
 # Simulation 001: one phrase, four meanings
 
+<p align="center"><img src="poster.jpg" alt="A frame of the video at 15.5 seconds: four galaxies of lights, labelled 52 the configuration layer, 25 something else, 177 an experimental setup and 75 a multi-agent structure, under the caption: Two AI coders labelled what each use means" width="432"></p>
+
 A 26-second video of the measurement in [section 2.5](../README.md#25-what-the-phrases-actually-mean) of question 001.
 Every light is one coded use of "agent configuration" or one of five phrases like it in a 2025 or 2026 arXiv abstract
 (329 uses in 323 abstracts). The lights appear in the order the abstracts were submitted, rising up a time axis, then
@@ -43,4 +45,4 @@ python 001-what-is-it-called/simulation/finish.py 001-what-is-it-called/simulati
 ## License
 
 Code ([`prepare.py`](prepare.py), [`scene.py`](scene.py), [`finish.py`](finish.py), [`render.sh`](render.sh)):
-[Apache-2.0](../../LICENSE). The particle file and the rendered video: [CC BY 4.0](../../LICENSE-TEXT).
+[Apache-2.0](../../LICENSE). The particle file, the poster frame and the rendered video: [CC BY 4.0](../../LICENSE-TEXT).
