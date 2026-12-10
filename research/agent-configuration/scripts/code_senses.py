@@ -35,7 +35,8 @@ SENSES, CODING = frozenset("CSMO"), frozenset("yn")
 # Code tells every session: the date, the platform, the (empty) working directory and the signed-in account. Run with
 # Claude Code 2.1.322; an older version may lack some of these flags, and then the call fails rather than runs unfenced.
 CLAUDE = ["claude", "-p", "--tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--safe-mode",
-          "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--permission-mode", "dontAsk"]
+          "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence",
+          "--permission-mode", "dontAsk"]
 
 
 def row_key(term: str, arxiv_id: str) -> str:

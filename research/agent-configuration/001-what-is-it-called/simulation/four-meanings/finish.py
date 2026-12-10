@@ -2,8 +2,8 @@
 """Finish simulation 001: add the glow (bloom) and the captions to Blender's frames, and encode the video.
 
 Every number in a caption is read from the particle file (prepare.py) or from the scene's overlay.json (scene.py), not
-typed; the words follow the answer to question 001 (../../README.md, section 3.3). Needs numpy, Pillow, imageio-ffmpeg and
-the Inter typeface (SIL OFL), which render.sh sets up.
+typed; the words follow the answer to question 001 (../../README.md, section 3.3). Needs numpy, Pillow,
+imageio-ffmpeg and the Inter typeface (SIL OFL), which render.sh sets up.
 
 Usage (from research/agent-configuration):
   python finish.py PARTICLES WORK_DIR OUT.mp4                         # WORK_DIR/frames -> the video

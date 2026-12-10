@@ -91,7 +91,8 @@ def arxiv(term: str, year: int | None, sample: int = 0) -> dict:
         time.sleep(3.1)
         return {"query": q, "at": now(), "count": None, "error": repr(exc)[:300]}
     m = re.search(r"<opensearch:totalResults[^>]*>(\d+)<", body)
-    titles = [re.sub(r"\s+", " ", t).strip() for t in re.findall(r"<entry>.*?<title>(.*?)</title>", body, re.S)][:sample]
+    titles = [re.sub(r"\s+", " ", t).strip()
+              for t in re.findall(r"<entry>.*?<title>(.*?)</title>", body, re.S)][:sample]
     time.sleep(3.1)  # arXiv API terms: one request every three seconds
     return {"query": q, "at": now(), "count": int(m.group(1)) if m else None, "sample_titles": titles}
 

@@ -22,7 +22,8 @@ DATA = ROOT / "001-what-is-it-called" / "data"
 OUT = ROOT / "docs" / "hero.svg"
 PHRASE = "agent configuration"
 
-# Gravity research ramp plus the neutral surfaces: code, legend label, fill, label ink, edge (the near-black O needs one).
+# Gravity research ramp plus the neutral surfaces: code, legend label, fill, label ink, edge (the near-black O needs
+# one).
 EDGE = ' stroke="#64748b" stroke-width="1"'
 SENSES = [("C", "the configuration layer", "#28ff5a", "#052d1e", ""),
           ("S", "an experimental setup", "#64748b", "#f2fff4", ""),
@@ -39,7 +40,8 @@ def main() -> int:
     parts = [f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" role="img" '
              f'aria-labelledby="t" font-family="{FONT}">',
              f'  <title id="t">What arXiv papers mean by agent configuration: '
-             + "; ".join(f"{y}: {s['C']} of {n} uses mean the configuration layer" for y, (n, s) in sorted(years.items()))
+             + "; ".join(f"{y}: {s['C']} of {n} uses mean the configuration layer"
+                         for y, (n, s) in sorted(years.items()))
              + '</title>',
              '  <rect width="900" height="300" rx="16" fill="#080808"/>',
              '  <text x="40" y="52" fill="#f2fff4" font-size="22" font-weight="600">What papers mean when they write '

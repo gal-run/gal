@@ -10,8 +10,8 @@ import json
 import sys
 
 GROUPS = [
-    ("Umbrella candidates", ["agent configuration", "agentic configuration", "harness configuration", "agent customization",
-                             "agent extensions", "agent setup", "AI configuration"]),
+    ("Umbrella candidates", ["agent configuration", "agentic configuration", "harness configuration",
+                             "agent customization", "agent extensions", "agent setup", "AI configuration"]),
     ("Practice words", ["harness engineering", "context engineering", "agent harness"]),
     ("One mechanism", ["context files", "custom instructions", "agent instructions", "rules files", "agent rules",
                        "agent manifest", "agentic coding manifest", "agent skills", "agent plugins", "agent settings"]),
@@ -36,12 +36,14 @@ def main() -> int:
             row = data["terms"].get(term)
             if row is None:
                 continue
-            print(f"| {term} | {cell(row, 'arxiv', '2024')} | {cell(row, 'arxiv', '2025')} | {cell(row, 'arxiv', '2026')} "
+            print(f"| {term} | {cell(row, 'arxiv', '2024')} | {cell(row, 'arxiv', '2025')} "
+                  f"| {cell(row, 'arxiv', '2026')} "
                   f"| {cell(row, 'hn', '2024')} | {cell(row, 'hn', '2025')} | {cell(row, 'hn', '2026')} "
                   f"| {cell(row, 'github_repos')} |")
     print()
     print(f"Measured {data['started']} to {data['finished']}. arXiv: computer-science categories, by submission year; "
-          "HN: stories and comments, by year; GitHub: repositories whose name, description or README contains the phrase.")
+          "HN: stories and comments, by year; GitHub: repositories whose name, description or README contains "
+          "the phrase.")
     return 0
 
 

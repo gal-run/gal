@@ -80,7 +80,8 @@ def fetch(term: str, year: int) -> dict:
     entries, start, total = [], 0, None
     while total is None or start < total:
         url = "https://export.arxiv.org/api/query?" + urllib.parse.urlencode(
-            {"search_query": q, "start": start, "max_results": 200, "sortBy": "submittedDate", "sortOrder": "ascending"})
+            {"search_query": q, "start": start, "max_results": 200, "sortBy": "submittedDate",
+             "sortOrder": "ascending"})
         root = ET.fromstring(get(url))
         total = int(root.findtext("{http://a9.com/-/spec/opensearch/1.1/}totalResults") or 0)
         page = root.findall("a:entry", NS)
@@ -117,7 +118,8 @@ def main() -> int:
             lit = sum(e["literal_phrase"] for e in r["entries"])
             llm = sum(e["llm_context"] for e in r["entries"])
             both = sum(e["literal_phrase"] and e["llm_context"] for e in r["entries"])
-            print(f"{term:24} {y}: total {r['total_results']:4} fetched {r['fetched']:4} literal {lit:4} llm {llm:4} both {both:4}",
+            print(f"{term:24} {y}: total {r['total_results']:4} fetched {r['fetched']:4} literal {lit:4} "
+                  f"llm {llm:4} both {both:4}",
                   file=sys.stderr)
     out["finished"] = now()
     with open(args.out, "w", encoding="utf-8") as f:

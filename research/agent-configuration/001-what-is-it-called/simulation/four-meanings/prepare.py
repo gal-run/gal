@@ -43,7 +43,8 @@ def main() -> int:
     a, b = (load(str(DATA / f"senses-coder-{c}-20261210.tsv")) for c in ("a", "b-isolated"))
     common = sorted(set(a) & set(b))
     out = {"source": "001-what-is-it-called/data/senses-adjudicated-20261210.tsv and arxiv-entries-20261210.json",
-           "uses": len(uses), "abstracts": len({u["arxiv"] for u in uses}), "senses": dict(senses), "phrases": dict(Counter(u["phrase"] for u in uses)),
+           "uses": len(uses), "abstracts": len({u["arxiv"] for u in uses}), "senses": dict(senses),
+           "phrases": dict(Counter(u["phrase"] for u in uses)),
            "configuration_layer_coding_agent": sum(u["sense"] == "C" and u["coding_agent"] for u in uses),
            "kappa_sense": round(kappa([(a[k][0], b[k][0]) for k in common]), 2),
            "first": uses[0]["published"], "last": uses[-1]["published"], "particles": uses}
