@@ -3,9 +3,9 @@
  "uses": 329,
  "abstracts": 323,
  "senses": {
-  "O": 25,
+  "O": 24,
   "C": 52,
-  "M": 75,
+  "M": 76,
   "S": 177
  },
  "phrases": {
@@ -570,7 +570,7 @@
    "arxiv": "2601.04268v4",
    "published": "2026-01-07",
    "year": "2026",
-   "sense": "O",
+   "sense": "M",
    "coding_agent": false
   },
   {

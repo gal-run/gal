@@ -1,6 +1,6 @@
 # One phrase, four meanings
 
-<p align="center"><img src="poster.jpg" alt="A frame of the video at 15.5 seconds: four galaxies of lights, labelled 52 the configuration layer, 25 something else, 177 an experimental setup and 75 a multi-agent structure, under the caption: Two AI coders labelled what each use means" width="432"></p>
+<p align="center"><img src="poster.jpg" alt="A frame of the video at 15.5 seconds: four galaxies of lights, labelled 52 the configuration layer, 24 something else, 177 an experimental setup and 76 a multi-agent structure, under the caption: Two AI coders labelled what each use means" width="432"></p>
 
 A 26-second video of the measurement in [section 2.5](../../README.md#25-what-the-phrases-actually-mean) of
 question 001. Every light is one coded use of "agent configuration" or one of five phrases like it in a 2025 or 2026
