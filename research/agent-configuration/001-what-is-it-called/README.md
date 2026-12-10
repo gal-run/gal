@@ -325,14 +325,16 @@ real and is counted against the word in section 3.
 | policy outside the harness (network proxy, sandbox) | agentgateway (S11), OpenSandbox (S12), both Agentic AI Foundation projects |
 
 Agent Plugins standardizes the package, not what is in it beyond skills and MCP. No open standard defines the settings,
-permissions, sandbox rules or hooks a harness reads. The Agentic AI Foundation now hosts ten projects (S6); two of them
-enforce policy on agents (agentgateway: "fine-grained RBAC with CEL policy engine" for agent traffic; OpenSandbox:
-per-sandbox egress policies), but both act outside the harness, on the network or the machine.
+permissions, sandbox rules or hooks a harness reads; the only control the standards define is Agent Skills' experimental
+`allowed-tools` field, "a space-separated string of tools that are pre-approved to run", whose "support … may vary
+between agent implementations" (S2). The Agentic AI Foundation now hosts ten projects (S6); two of them enforce policy
+on agents (agentgateway: "fine-grained RBAC with CEL policy engine" for agent traffic; OpenSandbox: per-sandbox egress
+policies), but both act outside the harness, on the network or the machine.
 
-**How the existing standards arose.** Each began as one vendor's format or a small coalition's file, spread to
-competitors, and only then moved to a neutral steward:
+**How the existing standards arose.** Each began as one vendor's format or a small coalition's file, and later moved to
+a neutral steward:
 
-| Standard | Started by | First public repository | Neutral steward |
+| Standard | Started by | Specification repository created | Neutral steward |
 |---|---|---|---|
 | MCP | Anthropic, announced 25 Nov 2024 (S8) | 24 Sep 2024 | Agentic AI Foundation, 9 Dec 2025 (S5) |
 | AGENTS.md | "collaborative efforts" of OpenAI Codex, Amp, Google Jules, Cursor, Factory (S1) | 19 Aug 2025 | Agentic AI Foundation, 9 Dec 2025 (S5) |
