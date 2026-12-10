@@ -2,7 +2,7 @@
 """Find what a person reviewing this repository does not see but an AI agent reads or loads.
 
 Checks every file tracked by git, every file of one commit (--rev, which also checks the commit's message and names,
-and the tag's when REV names an annotated tag), or the files and folders given, for
+and those of every annotated tag REV leads through), or the files and folders given, for
   - characters that do not show, or that move text: format characters (category Cf: zero-width characters,
     bidirectional controls, the Unicode tag block U+E0000 to U+E007F, which can spell out ASCII invisibly), control
     characters other than tab and line breaks (Cc), a carriage return without a line feed (a terminal writes what
@@ -35,8 +35,9 @@ and the tag's when REV names an annotated tag), or the files and folders given, 
     well-formed XML, DOCTYPEs and processing instructions. So is text the image does not draw visibly: text outside
     a text element, text where SVG does not draw it (inside defs, a shape, a gradient or another text element), and
     text with display none, visibility hidden, an opacity near 0, no visible fill or stroke, a gradient fill, or a
-    drawn size, after every transform and the viewBox, under 4 px or over 1000 px, counting what it inherits from the
-    elements around it;
+    drawn size, after every transform and the viewBox (fitted to 1000 px when the image has no absolute width and
+    height), under 4 px or over 1000 px, counting what it inherits from the elements around it; an outline counts as
+    visible from 0.5 px;
   - agent configuration files: files that AI coding agents load by themselves when they open a checkout (instruction
     files such as CLAUDE.md or .cursorrules, settings, hooks, MCP server lists, skills), matched without regard to
     case, as macOS and Windows checkouts match them. The only ones allowed are the root AGENTS.md and GEMINI.md,
@@ -133,6 +134,8 @@ SVG_ATTRIBUTES = {
 }
 FAINT = 0.1  # an opacity or alpha at or below this leaves text unreadable
 MIN_SIZE, MAX_SIZE = 4, 1000  # px: text drawn smaller or larger than this cannot be read
+MIN_STROKE = 0.5  # px: an outline drawn thinner than this does not show the letters
+DISPLAY = 1000  # px: the box an image without an absolute width and height is assumed to be fitted into
 OF_PARENT = {"%": 0.01, "em": 1, "ex": 0.5, "ch": 0.5}  # font-size units relative to the parent's size
 PX = {"pt": 4 / 3, "pc": 16, "in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6, "rem": 16}
 ROOT = {"fill": "black", "fill-opacity": 1.0, "stroke": "none", "stroke-opacity": 1.0, "stroke-width": 1.0,
@@ -232,16 +235,16 @@ def font_size(value: str, parent: float) -> float:
 
 def scale(props: dict, root: bool) -> float:
     """The least factor by which an element scales what it holds: the smaller factor of each scale() in its
-    transform and, for the root, of its viewBox fitted to its width and height."""
+    transform and, for the root, of its viewBox fitted to its width and height (to a DISPLAY box when it has no
+    absolute width and height, as a page that shows it sets the size)."""
     f = 1.0
     for args in re.findall(r"scale\s*\(([^)]*)\)", props.get("transform", "")):
         f *= min(abs(float(n)) for n in re.findall(NUMBER, args))
     if root and "viewBox" in props:
         box = [float(n) for n in re.findall(NUMBER, props["viewBox"])]
         size = [re.fullmatch(rf"({NUMBER})(?:px)?", props.get(k, "")) for k in ("width", "height")]
-        if all(size):
-            w, h = (float(m.group(1)) for m in size)
-            f *= min(w / box[2], h / box[3]) if box[2] > 0 and box[3] > 0 else 0.0  # an empty viewBox draws nothing
+        w, h = (float(m.group(1)) for m in size) if all(size) else (DISPLAY, DISPLAY)
+        f *= min(w / box[2], h / box[3]) if box[2] > 0 and box[3] > 0 else 0.0  # an empty viewBox draws nothing
     return f if math.isfinite(f) else math.inf
 
 
@@ -278,7 +281,7 @@ def not_drawn(s: dict) -> str:
     return (s["gone"]
             or (f"visibility: {s['visibility']}" if s["visibility"] in ("hidden", "collapse") else "")
             or ("an opacity near 0" if s["opacity"] <= FAINT else "")
-            or ("" if shows("fill") or (s["stroke-width"] > 0 and shows("stroke")) else
+            or ("" if shows("fill") or (s["stroke-width"] * s["scale"] >= MIN_STROKE and shows("stroke")) else
                 f"a fill of {paint('fill')}, which this check cannot see through" if paint("fill").startswith("url(")
                 else "no visible fill or stroke")
             or ("" if MIN_SIZE < size < MAX_SIZE else
@@ -442,12 +445,13 @@ def disk_file(name: str, mode: str | None):
 
 
 def objects(rev: str) -> list:
-    """The commit that `rev` names, and the tag when it names an annotated tag, as (label, mode, reader): their
-    messages and names are checked like the text of a file."""
-    found = []
-    sha = git("rev-parse", "--verify", rev).decode().strip()
-    if git("cat-file", "-t", sha).strip() == b"tag":
-        found.append((f"tag object {sha}", None, lambda: git("cat-file", "tag", sha)))
+    """The commit that `rev` names, and every annotated tag on the way to it, as (label, mode, reader): their messages
+    and names are checked like the text of a file."""
+    found, sha = [], git("rev-parse", "--verify", rev).decode().strip()
+    while git("cat-file", "-t", sha).strip() == b"tag":  # a tag can point to another tag
+        body = git("cat-file", "tag", sha)
+        found.append((f"tag object {sha}", None, lambda body=body: body))
+        sha = body.split(b"\n", 1)[0].split()[1].decode()  # its first line: object <sha>
     commit = git("rev-parse", "--verify", rev + "^{commit}").decode().strip()
     return found + [(f"commit object {commit}", None, lambda: git("cat-file", "commit", commit))]
 
