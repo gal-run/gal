@@ -46,9 +46,9 @@ are a crutch; for frontier models they become a cage." In P5's terms its shell i
 management; the abstract does not say what the meter does. The presets it removes are the harness's own (prompts, tool
 suites, timeouts, compaction), not the files users write.
 
-**1.2 What people write is input to the harness, not to the model.** A user or an organization changes neither the
-weights nor the harness's code. What they can change is the files and settings the harness reads. Every mechanism the
-vendors document lands in one of P5's four parts:
+**1.2 What people write is input to the harness, not to the model.** A user or an organization typically changes neither
+the weights nor the harness's code, even where both are open. What they can change is the files and settings the harness
+reads. Every mechanism the vendors document lands in one of P5's four parts:
 
 | Harness part (P5) | What people write | How the harness uses it | Effect on the agent |
 |---|---|---|---|
@@ -74,9 +74,10 @@ depends on it.
 
 - **Text concatenates.** Claude Code: "All discovered files are concatenated into context rather than overriding each
   other", and when they conflict, "Claude may follow either one" (V1). Codex concatenates AGENTS.md files from the
-  project root down to the working directory; closer files win only because "they appear later in the combined prompt"
-  (V2). AGENTS.md itself says the closest file "takes precedence" (S1). Three readers, three different semantics for the
-  same file, and in all three a conflict is settled by the model, not by the program.
+  project root down to the working directory; closer files win because "they appear later in the combined prompt" (V2).
+  AGENTS.md itself says the closest file "takes precedence" (S1). Three readers, three different semantics for the same
+  kind of file: in the first two the outcome of a conflict depends on what the model does with the combined text, and
+  the AGENTS.md site gives a precedence rule without saying how a harness applies it.
 - **Settings override by key.** Claude Code "uses the value from the highest level that sets it", in a fixed order
   (managed, command line, project local, shared project, user), and merges lists such as `permissions.allow` (V1).
   This is ordinary, deterministic configuration precedence.
