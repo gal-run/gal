@@ -92,28 +92,27 @@ def camera(t: float):
     return p_ride.lerp(p_wide, w), tg_ride.lerp(tg_wide, w)
 
 
-def panel_mesh(name: str, w: float, h: float):
-    """A filled rectangle in the x-z plane, centred on the origin, facing the camera (-y)."""
+def quads(name: str, rects, y: float = 0.0):
+    """A mesh of filled rectangles (centre x, centre z, width, height) in the x-z plane at depth y, facing -y."""
     bm = bmesh.new()
-    vs = [bm.verts.new((sx * w / 2, 0.0, sz * h / 2)) for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-    bm.faces.new(vs)
+    for cx, cz, w, h in rects:
+        corners = ((-1, -1), (1, -1), (1, 1), (-1, 1))
+        bm.faces.new([bm.verts.new((cx + sx * w / 2, y, cz + sz * h / 2)) for sx, sz in corners])
     me = bpy.data.meshes.new(name)
     bm.to_mesh(me)
     bm.free()
     return me
+
+
+def panel_mesh(name: str, w: float, h: float):
+    """A filled rectangle centred on the origin."""
+    return quads(name, [(0, 0, w, h)])
 
 
 def ring_mesh(name: str, w: float, h: float, r: float = RING):
-    """A rectangular outline of thickness r, centred on the origin, in the x-z plane."""
-    bm = bmesh.new()
-    for cx, cz, bw, bh in ((0, h / 2, w + r, r), (0, -h / 2, w + r, r), (-w / 2, 0, r, h + r), (w / 2, 0, r, h + r)):
-        vs = [bm.verts.new((cx + sx * bw / 2, -0.002, cz + sz * bh / 2))
-              for sx, sz in ((-1, -1), (1, -1), (1, 1), (-1, 1))]
-        bm.faces.new(vs)
-    me = bpy.data.meshes.new(name)
-    bm.to_mesh(me)
-    bm.free()
-    return me
+    """A rectangular outline of thickness r centred on the origin, just in front of the panel it frames."""
+    sides = [(0, h / 2, w + r, r), (0, -h / 2, w + r, r), (-w / 2, 0, r, h + r), (w / 2, 0, r, h + r)]
+    return quads(name, sides, -0.002)
 
 
 def emitter(name: str, mesh, location, colour, strength: float):
@@ -229,9 +228,9 @@ for f in range(1, NF + 1):
     cam.keyframe_insert("location", frame=f)
     cam.keyframe_insert("rotation_euler", frame=f)
 
+half_view = RIDE_D * 18 / 35  # half the width the camera sees on the ride (35 mm lens, 36 mm sensor)
 for i, card in enumerate(cards):
     # a card lights up as it enters the frame during the ride (the first ones fade in from black)
-    half_view = RIDE_D * 18 / 35  # half the width the camera sees on the ride (35 mm lens, 36 mm sensor)
     t_on = next(((f - 1) / FPS for f in range(1, NF + 1)
                  if camera((f - 1) / FPS)[0].x + half_view - 0.2 >= card["x"]), 0.0)
     for half in ("g", "c"):
