@@ -14,7 +14,7 @@
 vendor	family	strength	label	where
 V1 Claude Code	extend	clear	Extend Claude Code	page features-overview; headings: CLAUDE.md, Skills, Subagents, MCP, Hooks, Plugins
 V1 Claude Code	configuration	not counted	Configuration	llms.txt section of 33 pages on settings, permissions, sandbox, environments and the model; names no kind
-V2 OpenAI Codex	customize	clear	Customization	page customization/overview; headings: AGENTS Guidance, Skills, MCP, Subagents (read at 14:33 UTC; the 14:47 capture also holds the site menu's headings)
+V2 OpenAI Codex	customize	clear	Customization	page customization/overview; its headings after the h1: AGENTS Guidance, Skills, MCP, Subagents (the capture also stores the site menu's headings, before the h1)
 V2 OpenAI Codex	configuration	clear	Configuration	the open tab; its sidebar holds Customization (Overview, Memories), Config file, Agent configuration (AGENTS.md, Subagents, Speed, Rules) and Extend ChatGPT and Codex (Record & Replay, MCP): instruction files, subagents, MCP. "Rules" are command rules, a control
 V2 OpenAI Codex	extend	weak	Extend ChatGPT and Codex	sidebar group: Record & Replay, MCP
 V3 GitHub Copilot	customize	clear	Customize Copilot	sidebar group: custom instructions, custom agents, agent skills, hooks, MCP servers; also "Customizations", "Customize Copilot CLI" (adds plugins), "Customize cloud agent" and the page "Comparing Copilot customization features"
