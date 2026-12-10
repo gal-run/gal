@@ -6,13 +6,15 @@ Source 1, the standard's own list. Each standard publishes the clients it counts
   Agent Skills   https://agentskills.io/clients               (client showcase)
   MCP            https://modelcontextprotocol.io/clients      (former client list; recorded as "no list" if it redirects)
   Agent Plugins  https://agent-plugins.org/compatible-clients (compatible clients)
-The script records which of the 13 agents of the study each list names (by the aliases below).
+The script records which of the 27 agents of the study each list names (by the aliases below).
 
-Source 2, the agent's own documentation. Every vendor publishes an `llms.txt` index of its docs, most also an
-`llms-full.txt` with the full text. The script reads llms-full.txt where it exists. Otherwise it reads llms.txt (for some
-vendors already the full text) and follows its links on the vendor's own host whose title or URL concerns agents,
-skills, MCP, plugins, rules, instructions, context or configuration (at most MAX_PAGES per vendor), and for
-GitHub, whose index lists few Copilot pages, also the links of its customization cheat sheet. In that text it counts
+Source 2, the agent's own documentation. Most vendors publish an `llms.txt` index of their docs, many also an
+`llms-full.txt` with the full text. The script reads llms-full.txt where it exists. Otherwise it reads llms.txt (for
+some vendors already the full text) and follows its links on the vendor's own host whose title or URL concerns agents,
+skills, MCP, plugins, rules, instructions, context or configuration (at most MAX_PAGES per vendor), and for GitHub,
+whose index lists few Copilot pages, also the links of its customization cheat sheet. A vendor whose llms-full.txt
+covers far more than the agent (skip_full) is read by the llms.txt route; an agent documented in its own repository is
+read from the Markdown files of its documentation there, without translations. In that text it counts
 a marker for each standard and keeps up to six snippets per marker, those with a support cue such as "reads", "loads"
 or "supports" first, so a reader can see whether a mention means support. It stores hashes and snippets, not the
 vendors' pages.
@@ -57,13 +59,38 @@ AGENTS = {
                    "scope": "/docs/agent"},
     "V5 Gemini CLI": {"aliases": ["Gemini CLI"], "docs": "https://geminicli.com"},
     "V6 Kiro": {"aliases": ["Kiro"], "docs": "https://kiro.dev", "scope": "/docs"},
-    "V7 Devin Desktop": {"aliases": ["Devin", "Windsurf"], "docs": "https://docs.devin.ai"},
+    "V7 Devin Desktop": {"aliases": ["Devin", "Windsurf", "Devin CLI"], "docs": "https://docs.devin.ai"},
     "V8 Cline": {"aliases": ["Cline"], "docs": "https://docs.cline.bot"},
     "V9 Amp": {"aliases": ["Amp"], "docs": "https://ampcode.com"},
     "V10 Zed": {"aliases": ["Zed"], "docs": "https://zed.dev/docs"},
     "V11 goose": {"aliases": ["goose", "Goose"], "docs": "https://goose-docs.ai"},
     "V12 OpenCode": {"aliases": ["OpenCode", "opencode"], "docs": "https://opencode.ai/docs", "scope": "/docs"},
     "V13 Factory": {"aliases": ["Factory"], "docs": "https://docs.factory.com"},
+    # Added 10 Dec 2026 by the sampling rule in question 001, section 2.1: every harness the Artificial Analysis Coding
+    # Agent Index benchmarks, the ten coding harnesses most used through OpenRouter, and Antigravity CLI. skip_full: the
+    # vendor's llms-full.txt covers far more than the agent. github: the agent is documented in its own repository.
+    "V14 Antigravity CLI": {"aliases": ["Antigravity", "Google Antigravity", "Antigravity CLI"],
+                            "docs": "https://antigravity.google", "scope": "/docs"},
+    "V15 Grok Build": {"aliases": ["Grok Build", "Cursor"], "docs": "https://docs.grok.com", "scope": "/build",
+                       "skip_full": True},
+    "V16 Muse Code": {"aliases": ["Muse Code"], "docs": "https://dev.meta.ai", "scope": "/docs/muse-code"},
+    "V17 DeepSeek Harness": {"aliases": ["DeepSeek Harness"], "docs": "https://github.com/deepseek-ai/deepseek-harness",
+                             "github": ("deepseek-ai/deepseek-harness", ["README.md", "docs/"])},
+    "V18 Mistral Vibe": {"aliases": ["Mistral Vibe", "Vibe"], "docs": "https://docs.mistral.ai/llms/vibe/code"},
+    "V19 Pi": {"aliases": ["Pi"], "docs": "https://github.com/earendil-works/pi",
+               "github": ("earendil-works/pi", ["packages/coding-agent/README.md", "packages/coding-agent/docs/"])},
+    "V20 ZCode": {"aliases": ["ZCode"], "docs": "https://zcode.z.ai", "scope": "/en/docs", "skip_full": True,
+                  "seeds": ["https://zcode.z.ai/en/docs"]},
+    "V21 Kimi Code CLI": {"aliases": ["Kimi Code", "Kimi CLI", "Kimi Code CLI"],
+                          "docs": "https://moonshotai.github.io/kimi-cli", "scope": "/kimi-cli/en/"},
+    "V22 Qwen Code": {"aliases": ["Qwen Code"], "docs": "https://qwenlm.github.io/qwen-code-docs", "scope": "/en/"},
+    "V23 mini-swe-agent": {"aliases": ["mini-swe-agent", "mini-SWE-agent"],
+                           "docs": "https://github.com/SWE-agent/mini-swe-agent",
+                           "github": ("SWE-agent/mini-swe-agent", ["README.md", "docs/"])},
+    "V24 Hermes Agent": {"aliases": ["Hermes Agent", "Hermes"], "docs": "https://hermesagent.com/docs"},
+    "V25 Kilo Code": {"aliases": ["Kilo Code", "Kilo"], "docs": "https://kilo.ai/docs"},
+    "V26 Oh My Pi": {"aliases": ["Oh My Pi", "omp"], "docs": "https://omp.sh"},
+    "V27 OpenHands": {"aliases": ["OpenHands"], "docs": "https://docs.openhands.dev"},
 }
 
 STANDARDS = {
@@ -170,14 +197,44 @@ def on_list(aliases: list[str], listed: str) -> list[str]:
     return [a for a in aliases if re.search(r"(?<![\w-])" + re.escape(a) + r"(?![\w-])", listed)]
 
 
+def is_text(body: bytes) -> bool:
+    """False for an HTML page served where a plain-text index belongs (some sites answer every path with their app)."""
+    return not body.lstrip()[:15].lower().startswith((b"<!doctype", b"<html"))
+
+
+def github_corpus(repo: str, paths: list[str]) -> tuple[str, list[dict]]:
+    """For an agent documented in its own repository: the Markdown files under `paths` on the default branch, without
+    translations, read from raw.githubusercontent.com. Files named in `paths` come first, then those whose path
+    concerns agents, skills, MCP, plugins, rules, instructions, context or configuration, at most MAX_PAGES in all."""
+    meta = get(f"https://api.github.com/repos/{repo}")
+    branch = json.loads(meta.body or b"{}").get("default_branch", "main")
+    tree_url = f"https://api.github.com/repos/{repo}/git/trees/{branch}?recursive=1"
+    tree = get(tree_url)
+    pages = [page(tree_url, tree)]
+    files = [e["path"] for e in json.loads(tree.body or b"{}").get("tree", []) if e.get("type") == "blob"
+             and e["path"].endswith((".md", ".mdx")) and any(e["path"].startswith(p) for p in paths)
+             and not re.search(r"\.[a-z]{2}(?:-[a-z]{2,4})?\.mdx?$", e["path"], re.I)]  # translations: x.zh.md
+    texts = []
+    for path in sorted(files, key=lambda f: (f not in paths, not RELEVANT.search(f), f))[:MAX_PAGES]:
+        url = f"https://raw.githubusercontent.com/{repo}/{branch}/{path}"
+        r = get(url)
+        pages.append(page(url, r))
+        texts.append(r.body.decode("utf-8", "replace"))
+        time.sleep(0.2)
+    return "\n".join(texts), pages
+
+
 def vendor_corpus(info: dict) -> tuple[str, list[dict]]:
+    if "github" in info:
+        return github_corpus(*info["github"])
     base, scope = info["docs"].rstrip("/"), info.get("scope", "")
     host = urlparse(base).netloc  # only the vendor's own pages: an index also links blogs, GitHub and other standards
-    full = get(base + "/llms-full.txt")
-    if full.status == 200 and len(full.body) > 20000:
-        return full.body.decode("utf-8", "replace"), [page(base + "/llms-full.txt", full)]
+    if not info.get("skip_full"):
+        full = get(base + "/llms-full.txt")
+        if full.status == 200 and len(full.body) > 20000 and is_text(full.body):
+            return full.body.decode("utf-8", "replace"), [page(base + "/llms-full.txt", full)]
     r = get(base + "/llms.txt")
-    idx = r.body
+    idx = r.body if is_text(r.body) else b""
     pages = [page(base + "/llms.txt", r)]
     links = []
     for title, href in re.findall(r"\[([^\]]+)\]\(([^)\s]+)\)", idx.decode("utf-8", "replace")):

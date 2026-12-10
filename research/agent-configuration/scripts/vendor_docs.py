@@ -4,7 +4,8 @@
 Measurement M3 of question 001. For each page in PAGES it stores the requested and final URL, HTTP status, fetch time,
 SHA-256 of the body, the page title, and how often each umbrella word family occurs in (a) the whole visible text and
 (b) the page's title, headings and navigation. It also keeps the heading and navigation lines that contain a family
-word, which is what a reader sees as the documentation's own grouping.
+word, which is what a reader sees as the documentation's own grouping. A Markdown page (an agent documented in its
+own repository) has no navigation: its title and headings are its # lines.
 
 The full pages are NOT stored (they belong to the vendors); the hash lets anyone tell whether a page changed since.
 Pages that render their text with JavaScript come back nearly empty; the script records the text length so that is
@@ -25,9 +26,9 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
-from standard_adoption import get, now, write_json  # noqa: E402  one fetcher: HTTPS only, bounded
+from standard_adoption import get, is_text, now, write_json  # noqa: E402  one fetcher: HTTPS only, bounded
 
-# Keys match sources.md (V1 to V13). The first page of each vendor is the one that carries its umbrella grouping.
+# Keys match sources.md (V1 to V27). The first page of each vendor is the one that carries its umbrella grouping.
 PAGES = {
     "V1 Claude Code": ["https://code.claude.com/docs/en/features-overview", "https://code.claude.com/docs/en/settings",
                        "https://code.claude.com/docs/en/memory"],
@@ -46,7 +47,25 @@ PAGES = {
     "V11 goose": ["https://goose-docs.ai/docs/guides/context-engineering/"],
     "V12 OpenCode": ["https://opencode.ai/docs", "https://opencode.ai/docs/config", "https://opencode.ai/docs/instructions"],
     "V13 Factory": ["https://docs.factory.com/"],
-    "Cursor (not counted in the paper)": ["https://cursor.com/docs"],
+    "V14 Antigravity CLI": ["https://antigravity.google/docs/customization-discovery/",
+                            "https://antigravity.google/docs/agent-settings/",
+                            "https://antigravity.google/docs/cli/using/"],
+    "V15 Grok Build": ["https://docs.grok.com/build/agents-window/customize-cursor"],  # cursor.com/docs redirects here
+    "V16 Muse Code": ["https://dev.meta.ai/docs/muse-code/configuration",
+                      "https://dev.meta.ai/docs/muse-code/extending"],
+    "V17 DeepSeek Harness": [f"https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/{f}"
+                             for f in ("README.md", "docs/config-catalog.md")],
+    "V18 Mistral Vibe": ["https://docs.mistral.ai/vibe/code/cli/configuration"],
+    "V19 Pi": ["https://docs.pi.dev/latest/"],
+    "V20 ZCode": ["https://zcode.z.ai/en/docs"],
+    "V21 Kimi Code CLI": ["https://moonshotai.github.io/kimi-cli/en/configuration/config-files.html"],
+    "V22 Qwen Code": ["https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/"],
+    "V23 mini-swe-agent": ["https://mini-swe-agent.com/latest/advanced/yaml_configuration/"],
+    "V24 Hermes Agent": ["https://hermesagent.com/docs/user-guide/configuration"],
+    "V25 Kilo Code": ["https://kilo.ai/docs/customize"],
+    "V26 Oh My Pi": ["https://omp.sh/docs/extend", "https://omp.sh/docs/settings"],
+    "V27 OpenHands": ["https://docs.openhands.dev/openhands/usage/customization/repository",
+                      "https://docs.openhands.dev/overview/skills"],
     "JetBrains (not counted in the paper)": ["https://www.jetbrains.com/help/ai-assistant/"],
 }
 
@@ -106,12 +125,18 @@ def fetch(url: str) -> dict:
         rec["truncated"] = True
     body = r.body
     rec["sha256"] = hashlib.sha256(body).hexdigest()
-    p = Text()
-    p.feed(body.decode("utf-8", "replace"))
-    text = re.sub(r"\s+", " ", html.unescape(" ".join(p.all)))
-    struct_lines = [re.sub(r"\s+", " ", ln).strip() for ln in "".join(p.struct).split("\n")]
-    struct_lines = [ln for ln in struct_lines if ln]
-    rec["title"] = re.sub(r"\s+", " ", p.title).strip()
+    if is_text(body):  # a Markdown page (an agent documented in its own repository): its # lines are the headings
+        md = body.decode("utf-8", "replace")
+        text = re.sub(r"\s+", " ", md)
+        struct_lines = [ln.lstrip("#").strip() for ln in md.split("\n") if re.match(r"#{1,3}\s", ln)]
+        rec["title"] = struct_lines[0] if struct_lines else ""
+    else:
+        p = Text()
+        p.feed(body.decode("utf-8", "replace"))
+        text = re.sub(r"\s+", " ", html.unescape(" ".join(p.all)))
+        struct_lines = [re.sub(r"\s+", " ", ln).strip() for ln in "".join(p.struct).split("\n")]
+        struct_lines = [ln for ln in struct_lines if ln]
+        rec["title"] = re.sub(r"\s+", " ", p.title).strip()
     rec["text_chars"] = len(text)
     rec["counts_text"] = {k: len(re.findall(v, text, re.I)) for k, v in FAMILIES.items()}
     rec["counts_structure"] = {k: sum(bool(re.search(v, ln, re.I)) for ln in struct_lines) for k, v in FAMILIES.items()}

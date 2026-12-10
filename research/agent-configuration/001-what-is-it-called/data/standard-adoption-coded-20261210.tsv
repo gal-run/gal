@@ -2,8 +2,9 @@
 # code: S = the agent's documentation describes reading or loading the format; P = only when a setting names it;
 #       M = mentioned, but not as something the agent reads (third-party listings, comparisons); N = not found in the docs read.
 # agent	standard	code	evidence (shortened quote from the stored snippets)
+# V14 to V27 were coded the same day from a second run of standard_adoption.py, which stored the same snippets for V1 to V13 as the first.
 V1 Claude Code	AGENTS.md	S	2.1.277, 18 Sep 2026: "in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead"
-V1 Claude Code	Agent Skills	S	"a procedure ... saved at .claude/skills/<name>/SKILL.md"
+V1 Claude Code	Agent Skills	S	"Improved malformed SKILL.md YAML frontmatter handling: loads the skill body with empty metadata"; "Plugins with a root-level SKILL.md and no skills/ subdirectory are now surfaced as a skill"
 V1 Claude Code	MCP	S	"a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills"
 V1 Claude Code	Agent Plugins	N	no mention in llms-full.txt
 V2 OpenAI Codex	AGENTS.md	S	"Codex reads AGENTS.md files before doing any work"
@@ -23,7 +24,7 @@ V5 Gemini CLI	Agent Skills	S	v0.23.0, 7 Jan 2026: "Gemini CLI now supports Agent
 V5 Gemini CLI	MCP	S	"MCP servers: Connect to and use remote agents"; settings "MCP Servers"
 V5 Gemini CLI	Agent Plugins	M	only third-party entries in the extensions gallery ("Universal Agent Plugins & Skills repository extension")
 V6 Kiro	AGENTS.md	S	"Kiro supports providing steering directives via the AGENTS.md standard"
-V6 Kiro	Agent Skills	S	"Skills are portable instruction packages that follow the open Agent Skills standard"
+V6 Kiro	Agent Skills	S	"Extend Kiro with portable instruction packages using the open Agent Skills standard"
 V6 Kiro	MCP	S	"Model Context Protocol (MCP) extends Kiro's capabilities by connecting to specialized servers"
 V6 Kiro	Agent Plugins	S	"Create powers ... using the Agent Plugins specification"; "does not load Agent Plugins that contain hooks" in untrusted workspaces
 V7 Devin Desktop	AGENTS.md	S	"Devin supports AGENTS.md ... Devin will look for the file before it starts coding"
@@ -48,9 +49,65 @@ V11 goose	MCP	S	"Extensions are based on the Model Context Protocol (MCP)"
 V11 goose	Agent Plugins	N	no mention in the 6 pages read (goose documents its own plugins folder)
 V12 OpenCode	AGENTS.md	S	"OpenCode loads the global file followed by every AGENTS.md from the current workspace directory"
 V12 OpenCode	Agent Skills	S	"Put a SKILL.md file in .opencode/skills/<skill-id>"
-V12 OpenCode	MCP	S	"MCP servers: Connect local and remote MCP servers to give agents new tools"
+V12 OpenCode	MCP	S	"Settings alone cannot stop users from adding providers, MCP servers, agents, or plugins"; "Plugins manage MCP servers only through transforms. Use editor.set to add or replace a server"
 V12 OpenCode	Agent Plugins	N	no mention in the 17 pages read (OpenCode documents its own plugins)
 V13 Factory	AGENTS.md	S	"Use AGENTS.md for repository instructions, conventions, and validation commands"
 V13 Factory	Agent Skills	S	".factory/skills/review-guidelines/SKILL.md"
 V13 Factory	MCP	S	"Connect tools and internal services through Model Context Protocol servers"
 V13 Factory	Agent Plugins	S	"If mcp.json declares an Agent Plugins $schema ... Droid loads the plugin's MCP servers"
+V14 Antigravity CLI	AGENTS.md	S	"Rules : AGENTS.md and GEMINI.md files in attached repositories and in your persistent ~/.gemini directory load automatically into every remote conversation"
+V14 Antigravity CLI	Agent Skills	S	"File name : skills use SKILL.md , rules and custom agents end in .md"; "How the agent uses skills"
+V14 Antigravity CLI	MCP	S	"To install or manage plugins, MCP servers, skills, rules, and custom agents across workspaces, open Customizations"
+V14 Antigravity CLI	Agent Plugins	N	no mention in the pages read (the Agent Plugins list names Google Antigravity)
+V15 Grok Build	AGENTS.md	S	"Rules you want on both surfaces need a copy in .grok/rules/ as *.md, or their content in an AGENTS.md, which both surfaces read"
+V15 Grok Build	Agent Skills	S	"Specialized capabilities Agent loads when relevant. Skills package domain knowledge, workflows, and scripts in SKILL.md files"
+V15 Grok Build	MCP	S	"You can install official and community plugins, connect MCP servers (including your own)"
+V15 Grok Build	Agent Plugins	S	"Grok Build supports the Agent Plugins open standard alongside its own plugin format"
+V16 Muse Code	AGENTS.md	S	"Muse Code loads instruction files. From your workspace root, Muse Code walks up to the nearest .git boundary. At each directory level, it checks AGENTS.md, CLAUDE.md"
+V16 Muse Code	Agent Skills	N	no mention in the pages read
+V16 Muse Code	MCP	S	"parallel subagents, reusable skills, lifecycle hooks, MCP servers, and headless runs for CI"
+V16 Muse Code	Agent Plugins	N	no mention in the pages read
+V17 DeepSeek Harness	AGENTS.md	S	"Instructions from: $DSH_HOME/AGENTS.md (or ~/.dsh/AGENTS.md) when that file exists"
+V17 DeepSeek Harness	Agent Skills	S	"The local provider accepts directory bundles (<name>/SKILL.md) and flat Markdown files (<name>.md)"
+V17 DeepSeek Harness	MCP	S	"Configuration for one stdio or Streamable HTTP MCP server"
+V17 DeepSeek Harness	Agent Plugins	N	no mention in the repository documents read
+V18 Mistral Vibe	AGENTS.md	S	"The CLI loads AGENTS.md files into context to follow user and project-specific agent instructions"
+V18 Mistral Vibe	Agent Skills	S	"Vibe follows the Agent Skills specification, so skills you write here are portable to other agents that adopt the same spec"
+V18 Mistral Vibe	MCP	S	"starting agent, connectors, MCP servers, and tools"
+V18 Mistral Vibe	Agent Plugins	S	"Vibe reads plugins in the Agent Plugins 1.0 format"
+V19 Pi	AGENTS.md	S	"Disables AGENTS.md and CLAUDE.md discovery"
+V19 Pi	Agent Skills	S	"When a task matches, the model reads SKILL.md and follows its instructions"; "Pi also supports the Agent Skills locations ~/.agents/skills/ and .agents/skills/"
+V19 Pi	MCP	S	"MCP servers available in every project"
+V19 Pi	Agent Plugins	N	no mention in the repository documents read
+V20 ZCode	AGENTS.md	S	"ZCode reads two locations when a task starts"
+V20 ZCode	Agent Skills	S	"The frontmatter of skills/<name>/SKILL.md supports the following fields"
+V20 ZCode	MCP	S	"loaded automatically as the plugin is enabled or disabled"
+V20 ZCode	Agent Plugins	N	no mention in the pages read
+V21 Kimi Code CLI	AGENTS.md	S	"Support hierarchical AGENTS.md loading"; "discovers and merges AGENTS.md files from the git project root down to the working directory"
+V21 Kimi Code CLI	Agent Skills	S	"automatically discovers user-level and project-level skills directories in priority order"
+V21 Kimi Code CLI	MCP	S	"Default loads ~/.kimi/mcp.json (if exists)"
+V21 Kimi Code CLI	Agent Plugins	N	no mention in llms-full.txt
+V22 Qwen Code	AGENTS.md	S	"If your repository already has an AGENTS.md file for other AI tools, Qwen reads that too"
+V22 Qwen Code	Agent Skills	S	"Each Skill consists of a SKILL.md file with instructions"
+V22 Qwen Code	MCP	S	"Qwen Code loads MCP servers from mcpServers in your settings.json"
+V22 Qwen Code	Agent Plugins	M	every mention is one navigation entry, "Agent Plugins Experimental"; no page read describes loading the format
+V23 mini-swe-agent	AGENTS.md	N	no mention in the repository documents read
+V23 mini-swe-agent	Agent Skills	N	no mention in the repository documents read
+V23 mini-swe-agent	MCP	N	no mention in the repository documents read
+V23 mini-swe-agent	Agent Plugins	N	no mention in the repository documents read
+V24 Hermes Agent	AGENTS.md	S	"skips auto-load together with AGENTS.md, SOUL.md, .cursorrules and memory injection"
+V24 Hermes Agent	Agent Skills	S	"Hermes currently loads portable Agent Skills and stdio MCP entries"
+V24 Hermes Agent	MCP	S	"The mcpServers option declaratively configures MCP (Model Context Protocol) servers"
+V24 Hermes Agent	Agent Plugins	S	"Hermes can also install and load directory packages that target the Agent Plugins v1.0.0 format"; "an explicit supported subset, not a claim of full Agent Plugins conformance"
+V25 Kilo Code	AGENTS.md	S	"AGENTS.md: Works identically in Kilo Code (no conversion needed)"
+V25 Kilo Code	Agent Skills	S	"Kilo Code implements Agent Skills, a lightweight, open format for extending AI agent capabilities"
+V25 Kilo Code	MCP	S	"You can install curated MCP servers from the Kilo Marketplace"
+V25 Kilo Code	Agent Plugins	N	no mention in the pages read
+V26 Oh My Pi	AGENTS.md	S	"Standing project conventions and hard rules loaded on every session"
+V26 Oh My Pi	Agent Skills	S	"A skill is a folder with a SKILL.md file: a playbook for one kind of work"
+V26 Oh My Pi	MCP	S	"Extend omp with project context files, skills, Jinja prompt templates, MCP servers, plugins"
+V26 Oh My Pi	Agent Plugins	N	no mention in llms-full.txt
+V27 OpenHands	AGENTS.md	S	"Add AGENTS.md at the repository root for concise instructions that should always apply"
+V27 OpenHands	Agent Skills	S	"SKILL.md # Documentation (auto-loaded)"
+V27 OpenHands	MCP	S	"Extend conversations with plugins, skills, and MCP servers."
+V27 OpenHands	Agent Plugins	S	"OpenHands loads plugins published in the portable Agent Plugins format, so a single package works across every compatible client"

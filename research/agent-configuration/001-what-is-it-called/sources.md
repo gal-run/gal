@@ -22,8 +22,10 @@ against the original before it is relied on.
 | P7 | Quessada-Vial. *Agentic Configuration Management (ACM): A Reference Configuration Model for Governed Agentic Systems.* [arXiv:2608.11166](https://arxiv.org/abs/2608.11166), 11 Aug 2026 | preprint | "configurations" of agents, prompts, tools, models, skills, policies and workflows; a configuration-governance model (abstract) |
 | P8 | Lee, Cheon, Kim. *Who Delegates to AI? Evidence from Agent Configurations in Github.* [arXiv:2608.20425](https://arxiv.org/abs/2608.20425), 19 Aug 2026 | preprint | "agent configurations" in GitHub repositories (title) |
 | P9 | Kapner, Soceanu, Petrunin, Gartner. *Scanning the Harness: Configuration Exposures in AI Coding-Agent Supply Chains.* [arXiv:2609.07360](https://arxiv.org/abs/2609.07360), 7 Sep 2026 | preprint | repository instructions, skills, hooks, tool-server declarations and subagent definitions as "configuration", reviewed as part of the agent supply chain (abstract) |
+| P10 | Zeng, Zhao, Tian, Yang, Dai, Liu, Qiu, Luo, Li, Fu, Castro, Fu, Zhuang, Zhu, Luo. *Freehand: The Bitter Lesson Comes to Agent Harnesses.* [arXiv:2612.02442](https://arxiv.org/abs/2612.02442), 1 Dec 2026 (v2 9 Dec 2026); code at [github.com/microsoft/FreeHand](https://github.com/microsoft/FreeHand) | preprint | "agent harnesses"; what a harness fixes in advance are "presets": "For weaker models these presets are a crutch; for frontier models they become a cage." (abstract) |
 
-P6 to P9 were found through the sample titles of measurement M1 and only their arXiv abstracts were read.
+P6 to P9 were found through the sample titles of measurement M1 and only their arXiv abstracts were read. P10 was found
+through [a post on X](https://x.com/HowToPrompt__/status/2129838615664705902); only its arXiv abstract (v2) was read.
 
 ## Standards and specifications
 
@@ -59,7 +61,40 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 | V11 | goose | [context engineering](https://goose-docs.ai/docs/guides/context-engineering/) |
 | V12 | OpenCode | [config](https://opencode.ai/docs/config), [instructions](https://opencode.ai/docs/instructions) |
 | V13 | Factory | [docs](https://docs.factory.com/) |
-| — | Cursor, JetBrains | NOT CODED: on the first reading cursor.com/docs answered 308 to another host and jetbrains.com/help returned no content; the M3 snapshot later fetched both, but they return too little text to code (about 4,000 to 5,000 characters, rendered by JavaScript). Not counted. |
+| V14 | Antigravity CLI | [customization discovery](https://antigravity.google/docs/customization-discovery/), [agent settings](https://antigravity.google/docs/agent-settings/), [using the CLI](https://antigravity.google/docs/cli/using/), [docs](https://antigravity.google/docs) |
+| V15 | Grok Build (formerly Cursor: cursor.com/docs answers 308 to docs.grok.com/build) | [customize](https://docs.grok.com/build/agents-window/customize-cursor), [docs](https://docs.grok.com/build) |
+| V16 | Muse Code | [configuration](https://dev.meta.ai/docs/muse-code/configuration), [extending](https://dev.meta.ai/docs/muse-code/extending) |
+| V17 | DeepSeek Harness | [repository](https://github.com/deepseek-ai/deepseek-harness): README.md and docs/, including [the configuration catalog](https://github.com/deepseek-ai/deepseek-harness/blob/master/docs/config-catalog.md) |
+| V18 | Mistral Vibe | [configuration](https://docs.mistral.ai/vibe/code/cli/configuration), [docs](https://docs.mistral.ai/llms/vibe/code) |
+| V19 | Pi | [docs](https://docs.pi.dev/latest/), [repository](https://github.com/earendil-works/pi) (packages/coding-agent) |
+| V20 | ZCode | [docs](https://zcode.z.ai/en/docs) |
+| V21 | Kimi Code CLI | [configuration files](https://moonshotai.github.io/kimi-cli/en/configuration/config-files.html), [docs](https://moonshotai.github.io/kimi-cli/en/) |
+| V22 | Qwen Code | [settings](https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/), [docs](https://qwenlm.github.io/qwen-code-docs/en/) |
+| V23 | mini-swe-agent | [YAML configuration](https://mini-swe-agent.com/latest/advanced/yaml_configuration/), [repository](https://github.com/SWE-agent/mini-swe-agent) |
+| V24 | Hermes Agent | [configuration](https://hermesagent.com/docs/user-guide/configuration), [docs](https://hermesagent.com/docs) |
+| V25 | Kilo Code | [customize](https://kilo.ai/docs/customize), [docs](https://kilo.ai/docs) |
+| V26 | Oh My Pi | [extend](https://omp.sh/docs/extend), [settings](https://omp.sh/docs/settings), [docs](https://omp.sh) |
+| V27 | OpenHands | [repository customization](https://docs.openhands.dev/openhands/usage/customization/repository), [skills](https://docs.openhands.dev/overview/skills), [docs](https://docs.openhands.dev) |
+| — | JetBrains | NOT CODED: jetbrains.com/help returned no content on the first reading; the M3 snapshot later fetched it, but it returns too little text to code (about 4,000 characters, rendered by JavaScript). Not counted. |
+
+V1 to V13 were read in the morning; V14 to V27 were read, and all 27 measured for M3 to M5, between 12:20 and 12:28
+UTC.
+
+## How the agents were chosen
+
+The sample (section 2.1 of the README) is the 13 agents of the first reading, every harness in one benchmark's index,
+the ten most-used coding harnesses in one usage ranking, and Antigravity CLI, added at the author's request. Two
+practitioner tier lists serve as a cross-check, not as a source.
+
+| # | Source | What it contributes |
+|---|---|---|
+| B1 | Artificial Analysis Coding Agent Index v2.1 (below) | its 14 harnesses: Codex, mini-swe-agent, Grok Build, Muse Code, OpenCode, Claude Code, DeepSeek Harness, Mistral Vibe, Pi, GitHub Copilot, ZCode, Kimi Code CLI, Devin CLI (read through Devin's documentation, V7) and Qwen Code |
+| B3 | HarnessRouter, [rankings](https://harnessrouter.ai/rankings), 30 days, snapshot "Dec 9, 2026, 4:54 PM UTC", "Source: OpenRouter public app attribution" | the ten most-used coding harnesses: Hermes Agent, Claude Code, Kilo Code, Pi, Codex, DeepSeek Harness, Oh My Pi, OpenHands, Cline, Cursor. OpenClaw, a personal agent, is left out. It counts only traffic routed through OpenRouter |
+| W7 | rlaope, [a tier list of 62 coding-agent harnesses](https://x.com/rlaope/status/2092807949613969634), X, 27 Aug 2026 | cross-check |
+| W8 | sayodotfun, [a tier list of coding-agent harnesses](https://x.com/sayodotfun/status/2102098349746971103), X, 21 Sep 2026 | cross-check |
+
+The two tier lists' top tiers name two harnesses outside the sample, Prime Agent and fx; neither is in B1 or among
+B3's ten, and neither was added.
 
 ## Practitioner writing on the practice words
 
@@ -79,7 +114,7 @@ with attribution and no data of theirs is stored in this repository.
 
 | # | Source | Note |
 |---|---|---|
-| B1 | Artificial Analysis, [Coding Agents: Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents) | the same model in 13 harnesses: GLM-5.3-Flash 38.9 (Claude Code) to 27.8 (Codex), GPT-6 Luna 25.9 (Codex) to 17.2 (Qwen Code); reasoning effort moves Claude Code with Claude Fable 5.2 from 48.0 (low) to 58.5 (xhigh) and Codex with GPT-6.2 Astra from 35.6 (low) to 53.5 (max) |
+| B1 | Artificial Analysis, [Coding Agents: Coding Agent Index v2.1](https://artificialanalysis.ai/agents/coding-agents) | the same model in 13 of the index's 14 harnesses: GLM-5.3-Flash 38.9 (Claude Code) to 27.8 (Codex), GPT-6 Luna 25.9 (Codex) to 17.2 (Qwen Code); reasoning effort moves Claude Code with Claude Fable 5.2 from 48.0 (low) to 58.5 (xhigh) and Codex with GPT-6.2 Astra from 35.6 (low) to 53.5 (max) |
 | B2 | Artificial Analysis, [Coding Agent Index Methodology](https://artificialanalysis.ai/methodology/coding-agents-benchmarking) | "Each public row is an agent variant, not a model. We report settings that change behavior, including reasoning settings, as separate rows." "We run each harness with its default settings". Describes no instruction files, skills or tool servers |
 
 ## Measurements made for this question
@@ -88,5 +123,6 @@ with attribution and no data of theirs is stored in this repository.
 |---|---|---|
 | M1 | Phrase counts in arXiv (computer science), Hacker News and GitHub repositories, 20 candidate terms | [`data/term-usage-20261210.json`](data/term-usage-20261210.json), made by [`scripts/term_usage.py`](../scripts/term_usage.py) |
 | M2 | Every 2025 and 2026 arXiv entry behind six umbrella phrases (378 entries, 372 unique; CC0 metadata), and the sense of each of the 329 literal uses, coded by two coders against a written codebook, then adjudicated | [`data/arxiv-entries-20261210.json`](data/arxiv-entries-20261210.json) by [`scripts/arxiv_entries.py`](../scripts/arxiv_entries.py); codebook [`scripts/codebook-sense.md`](../scripts/codebook-sense.md); labels [`data/senses-coder-a-20261210.tsv`](data/senses-coder-a-20261210.tsv), [`data/senses-coder-b-20261210.tsv`](data/senses-coder-b-20261210.tsv), [`data/senses-adjudicated-20261210.tsv`](data/senses-adjudicated-20261210.tsv); sheet and coder B by [`scripts/code_senses.py`](../scripts/code_senses.py) |
-| M3 | Snapshot of the 13 vendors' documentation pages (22 pages, plus Cursor and JetBrains): SHA-256 of each page, word-family counts, and the headings that contain them; the pages themselves are not stored | [`data/vendor-docs-20261210.json`](data/vendor-docs-20261210.json) by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) |
-| M4 | Adoption of AGENTS.md, Agent Skills, MCP and Agent Plugins by the 13 agents, from two sources: each standard's own client list (MCP no longer publishes one) and each agent's documentation (its `llms.txt` or `llms-full.txt`), with snippets kept as evidence; support coded from the snippets | [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json) by [`scripts/standard_adoption.py`](../scripts/standard_adoption.py); coding [`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv) |
+| M3 | Snapshot of the 27 vendors' documentation pages (42 pages, plus JetBrains): SHA-256 of each page, word-family counts, and the headings that contain them; the pages themselves are not stored | [`data/vendor-docs-20261210.json`](data/vendor-docs-20261210.json) by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) |
+| M4 | Adoption of AGENTS.md, Agent Skills, MCP and Agent Plugins by the 27 agents, from two sources: each standard's own client list (MCP no longer publishes one) and each agent's documentation (its `llms.txt` or `llms-full.txt`), with snippets kept as evidence; support coded from the snippets | [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json) by [`scripts/standard_adoption.py`](../scripts/standard_adoption.py); coding [`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv) |
+| M5 | The instruction and settings file names each of the 27 agents' documentation mentions (the same documentation as M4), with counts and up to four snippets per name; each agent's own instruction file and settings file coded from the snippets, with a quote | [`data/agent-files-20261210.json`](data/agent-files-20261210.json) by [`scripts/agent_files.py`](../scripts/agent_files.py); coding [`data/agent-files-coded-20261210.tsv`](data/agent-files-coded-20261210.tsv) |
