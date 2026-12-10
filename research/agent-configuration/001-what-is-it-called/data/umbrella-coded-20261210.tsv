@@ -1,46 +1,57 @@
-# The umbrella word each of the 27 vendors uses for the whole set of mechanisms, 10 Dec 2026 (coder: Claude Opus 5.5,
-# one pass, from the pages read for M3). Rule: a family is "clear" when it names the section, navigation group or
-# overview page that gathers the mechanisms as a set (instruction files, skills, tools, hooks, subagents, settings);
-# "weak" when it names a narrower group or one page inside another umbrella, or appears only in a URL path. Not
-# counted: a section that holds only settings, a word that names one mechanism (Gemini CLI's and Zed's "extensions",
-# a kind of package), task headings ("Configure MCP servers") and groups about the editor rather than the agent.
-# line: the title, heading or navigation line as stored in vendor-docs-20261210.json (Cline: the page URL). Where a
-# line sits (a group, a heading inside another group) was read on the page; the stored lines keep no hierarchy.
-vendor	family	strength	line	where
-V1 Claude Code	extend	clear	Extend Claude Code	the overview page that gathers CLAUDE.md, skills, subagents, hooks, MCP and plugins; its "Configuration" section holds settings (permissions, environments, model, interface) and is not counted
-V2 OpenAI Codex	configuration	clear	Agent configuration	a navigation group, in the "Configuration" tab, holding AGENTS.md, subagents and rules
-V2 OpenAI Codex	customize	weak	Customization	a navigation group beside "Agent configuration"
-V2 OpenAI Codex	extend	weak	Extend and automate	a navigation group
-V3 GitHub Copilot	customize	clear	Customize Copilot	also "Customizations" and "Copilot customization cheat sheet"
-V4 VS Code	customize	clear	Agent Customization	also "Agent Customizations editor"
-V4 VS Code	extend	weak	Customize and Extend	a navigation group
-V5 Gemini CLI	configuration	clear	Configuration	"Extensions" names one mechanism, a package like a plugin, and is not counted
-V6 Kiro	features	clear	Configuration scopes - Features - Docs - Kiro	the sidebar group "Features", seen in the page title
-V6 Kiro	configuration	weak	Configuration scopes	one page inside "Features"
-V7 Devin Desktop	customize	clear	Customize	also "Devin Local Customizations"
-V8 Cline	customize	weak	https://docs.cline.bot/customization/cline-rules	only the URL path /customization/; no heading names the set
-V9 Amp	customize	clear	Customize	
-V10 Zed	configuration	weak	Configure AI	a heading; Zed's "Customization" group gathers the editor's appearance and keys, and "Extensions" names one mechanism; neither is counted
-V11 goose	context engineering	clear	Context Engineering	
-V12 OpenCode	customize	clear	Customize	a navigation group
-V13 Factory	customize	clear	Customize the Harness	
-V14 Antigravity CLI	customize	clear	Customization discovery	
-V14 Antigravity CLI	extend	weak	Extending Antigravity	under a navigation group "Extend"
-V15 Grok Build	customize	clear	Customize Grok Build	
-V16 Muse Code	configuration	clear	Configuration and context	
-V16 Muse Code	extend	weak	Extending and automating	a page beside "Configuration and context"
-V17 DeepSeek Harness	none		DeepSeek Harness	documented in its repository; its headings hold no family word for the set, and the product's name is the word "harness"
-V18 Mistral Vibe	configuration	clear	Configuration	
-V19 Pi	customize	weak	Customize Pi	one page of the documentation index
-V19 Pi	configuration	weak	Configure Pi	one page of the documentation index
-V20 ZCode	none			no title, heading or navigation line of the pages read holds a family word
-V21 Kimi Code CLI	configuration	clear	Configuration	
-V21 Kimi Code CLI	customize	weak	Customization	a heading inside "Configuration"
-V22 Qwen Code	configuration	clear	Qwen Code Configuration	
-V23 mini-swe-agent	configuration	clear	Agent configuration	
-V24 Hermes Agent	configuration	clear	Hermes Agent Configuration | Hermes Agent	
-V25 Kilo Code	customize	clear	Customize	also "Customization"
-V26 Oh My Pi	customize	clear	Customize	a navigation group
-V26 Oh My Pi	extend	weak	Ways to extend omp	a page
-V27 OpenHands	extend	clear	Extend OpenHands	
-V27 OpenHands	customize	weak	Repository Customization	a page
+# The umbrella word each of the 27 vendors uses for its mechanisms as a set, 10 Dec 2026 (coder: Claude Opus 5.5, one
+# pass, recoded at 14:50 UTC from the navigation and headings in vendor-nav-20261210.json, whose candidates
+# scripts/umbrella_candidates.py lists in umbrella-candidates-20261210.tsv). Families: customize (customize,
+# customization), configuration (configure, configuration, config), extend, context engineering.
+# Rule: a family is "clear" when it labels a navigation group (a sidebar group, the tab a page marks as open, an llms.txt
+# section) or titles a page read for M3, and that group's items or that page's h2-h3 headings name at least three kinds
+# of mechanism: instruction files (and memory), skills, MCP servers, hooks, subagents (custom agents), plugins
+# (packages), commands (prompt files, workflows). Settings, permissions, models, themes and keys are not kinds. It is
+# "weak" when they name one or two kinds. "not counted": a group or page that names no kind, a label for one mechanism
+# or feature ("Configure custom instructions"; "Extensions" for a kind of package), a group about an editor rather than
+# the agent, a URL path, or a heading inside a page. "Features" is not a family: it names everything a product does.
+# A vendor can have more than one clear family. The kinds the script's patterns find only point; the where column
+# gives the items as read and corrects the patterns where they misread (for example "Rules" that are command rules).
+vendor	family	strength	label	where
+V1 Claude Code	extend	clear	Extend Claude Code	page features-overview; headings: CLAUDE.md, Skills, Subagents, MCP, Hooks, Plugins
+V1 Claude Code	configuration	not counted	Configuration	llms.txt section of 33 pages on settings, permissions, sandbox, environments and the model; names no kind
+V2 OpenAI Codex	customize	clear	Customization	page customization/overview; headings: AGENTS Guidance, Skills, MCP, Subagents (read at 14:33 UTC; the 14:47 capture also holds the site menu's headings)
+V2 OpenAI Codex	configuration	clear	Configuration	the open tab; its sidebar holds Customization (Overview, Memories), Config file, Agent configuration (AGENTS.md, Subagents, Speed, Rules) and Extend ChatGPT and Codex (Record & Replay, MCP): instruction files, subagents, MCP. "Rules" are command rules, a control
+V2 OpenAI Codex	extend	weak	Extend ChatGPT and Codex	sidebar group: Record & Replay, MCP
+V3 GitHub Copilot	customize	clear	Customize Copilot	sidebar group: custom instructions, custom agents, agent skills, hooks, MCP servers; also "Customizations", "Customize Copilot CLI" (adds plugins), "Customize cloud agent" and the page "Comparing Copilot customization features"
+V3 GitHub Copilot	extend	weak	Extend Copilot with tools and context	sidebar group: MCP, plugins
+V3 GitHub Copilot	configuration	not counted	Configure custom instructions	a group for one mechanism; "Configure content exclusion" names no kind
+V4 VS Code	customize	clear	Customize and Extend	sidebar group: Agent Plugins, Custom Instructions, Agent Skills, Custom Agents, Agent Hooks, MCP Servers, Prompt Files; also "Customization File References" and the llms.txt section "Agent Customizations"
+V4 VS Code	extend	clear	Customize and Extend	the same group: its label holds both words
+V4 VS Code	configuration	not counted	Configure the editor	a group about the editor (layout, keys, settings, themes, extensions)
+V5 Gemini CLI	configuration	weak	Configuration	sidebar group: Custom commands, Project context (GEMINI.md), System prompt override, with settings, themes, trusted folders and model configuration: commands, instruction files. Skills, MCP servers, hooks, subagents and extensions sit under "Features", not counted
+V5 Gemini CLI	customize	not counted	Customization and best practices	a heading inside the Plan Mode page (llms.txt)
+V6 Kiro	configuration	weak	Configuration scopes	page configuration/; headings name one kind (account-uploaded workflows). Steering, hooks, MCP, custom agents, workflows and agent skills sit under the sidebar group "Features", not counted
+V7 Devin Desktop	customize	clear	Devin Local Customizations	page; headings: Rules, AGENTS.md, Skills, Plugins, MCP servers, Hooks
+V8 Cline	configuration	clear	Configurations	sidebar group: Rules, Skills, Plugins, MCP, Hooks, with Tools, Scheduling and Connectors; the URL path /customization/ is not counted
+V9 Amp	customize	clear	Customize	sidebar group and llms.txt section: Plugins, Skills, MCP, AGENTS.md, Model Routing
+V10 Zed	none			its "Customization" group holds the editor's appearance and keys, and "Extensions" names one mechanism (not counted); "Configure AI" is one page inside the "AI" group
+V11 goose	context engineering	clear	Context Engineering	sidebar group and page: goosehints, Subagents, Custom Agents, Agent Skills, Custom Slash Commands, Hooks, Plugins, Prompt Templates, Persistent Instructions
+V12 OpenCode	configuration	clear	Configure	sidebar group and llms.txt section: Agents, Skills, Commands, Plugins, MCP servers, Instructions, with models, themes, tools, permissions and policies; also the page "Config". "Customize" is a heading inside the Intro page, not counted
+V13 Factory	customize	clear	Customize the Harness	sidebar group: AGENTS.md, MCP, Subagents, Skills, Custom Slash Commands, Plugins, Hooks
+V14 Antigravity CLI	extend	clear	Extend	sidebar group: Custom subagents, Customization discovery, Lifecycle hooks, MCP, Plugins, Rules, Skills
+V14 Antigravity CLI	customize	not counted	Customization discovery	page; its headings name no kind (where customizations are found and which wins)
+V15 Grok Build	customize	clear	Customize	sidebar group and the page "Customize Grok Build": Plugins, Rules, Skills, Subagents, Hooks, MCP
+V16 Muse Code	extend	clear	Extending and automating	page; headings: Subagents and multi-agent, Skills, Hooks, MCP servers
+V16 Muse Code	configuration	weak	Configuration and context	page; headings: Project instructions with AGENTS.md, Local memory (instruction files), with the settings file, model, reasoning effort and launch flags
+V17 DeepSeek Harness	none			documented in its repository; its headings hold no family word for the set ("Plugin Config Catalog" names one mechanism)
+V18 Mistral Vibe	configuration	clear	Configuration	page; headings: MCP servers, Skills, Hooks, with providers, models and permissions
+V19 Pi	customize	clear	Customize Pi	sidebar group: Configure Pi, Create Prompt Templates, Add Skills, Create Themes, Use Pi Packages, Connect MCP Servers: prompt templates, skills, packages, MCP
+V20 ZCode	none			no navigation rendered; no title, heading or llms.txt line of the pages read holds a family word
+V21 Kimi Code CLI	customize	clear	Customization	sidebar group of the "Customization" tab: Model Context Protocol, Plugins, Hooks, Agent Skills, Agents and Subagents, Print Mode, Wire Mode
+V21 Kimi Code CLI	configuration	weak	Config Files	page; headings name the config items mcp and hooks, with providers and models; the sidebar group "Configuration" (Config Files, Providers and Models, Config Overrides, Environment Variables, Data Locations) names no kind
+V22 Qwen Code	configuration	weak	Qwen Code Configuration	page; headings name one kind, context files (QWEN.md), with settings, sandbox and command-line arguments; the sidebar group "Configuration" holds settings, authentication, themes. Skills, MCP, hooks and subagents sit under "Features", not counted
+V23 mini-swe-agent	configuration	weak	Agent configuration	sidebar group: Prompt templates, Using tool calls, Custom Action Parsing from Text: one kind, the prompt templates (its instructions); also the group "Configuration" and the page "Yaml config files"
+V24 Hermes Agent	configuration	clear	Hermes Agent Configuration	page; headings: Skill Settings, Memory Configuration, Context Files (SOUL.md, AGENTS.md), Quick Commands: skills, instruction files, commands
+V25 Kilo Code	customize	clear	Customization	sidebar group and llms.txt section "Customize": Custom Modes, Custom Rules, Custom Instructions, Custom Subagents, agents.md, Workflows, Skills
+V25 Kilo Code	extend	weak	Extending Kilo	llms.txt section: Plugins, MCP
+V25 Kilo Code	configuration	not counted	Configuration	llms.txt section of settings pages; names no kind
+V26 Oh My Pi	customize	clear	Customize	sidebar group and llms.txt section: Context files, Skills, Prompt templates, MCP servers, Plugins & marketplaces, with settings and themes
+V26 Oh My Pi	extend	clear	Ways to extend omp	page; headings: Context files, Skills, Prompt templates, MCP servers, Plugins, Extensions, Subagents
+V27 OpenHands	extend	clear	Extend OpenHands	sidebar group: Skills, Plugins, Agent Plugins Packages, Model Context Protocol (MCP), Hooks, Repository Customization
+V27 OpenHands	customize	weak	Repository Customization	page; headings: Skills, Hooks
+V27 OpenHands	configuration	not counted	LLM Configuration	a group about the model

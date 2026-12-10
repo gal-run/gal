@@ -2,19 +2,23 @@
 # For each agent, the instruction file and the settings file its documentation names as its own; AGENTS.md is
 # listed for an agent that names no other instruction file (and for Pi, which documents AGENTS.md beside its own
 # SYSTEM.md). Evidence: the mention count and a verbatim stretch of a stored snippet (Markdown marks aside).
-# Muse Code and mini-swe-agent were re-read at 13:47 UTC (see "rereads" in the JSON); mini-swe-agent's settings file is
-# named after the agent alone (mini.yaml), which the first pattern could not find. Recoded after an independent check
-# the same afternoon: Devin Desktop, Cline (settings), Zed and Grok Build (instruction), mini-swe-agent (settings).
+# Muse Code and mini-swe-agent were re-read at 13:47 to 13:48 UTC (see "rereads" in the JSON); mini-swe-agent's
+# settings file is named after the agent alone (mini.yaml), which the first pattern could not find. Recoded after an
+# independent check the same afternoon: Devin Desktop, Cline (settings), Zed and Grok Build (instruction),
+# mini-swe-agent (settings). Recoded after a second check: Hermes Agent (instruction), whose own project file,
+# .hermes.md, has no capitals, so the pattern does not count it; it is quoted from the stored snippets, which name it
+# first in Hermes's priority order (SOUL.md, coded before, is its persona file, loaded beside the project file).
+# Pi's own file, SYSTEM.md, replaces Pi's system prompt; Pi reads AGENTS.md and CLAUDE.md as its context files.
 agent	kind	file	evidence
 V1 Claude Code	instruction	CLAUDE.md	675 mentions; "When spawned, a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills."
 V1 Claude Code	settings	.claude/settings.json	257 mentions; "Use `~/.claude/settings.json`, or `.claude/settings.local.json` in the session's own project, both of which a respawned session reads."
 V2 OpenAI Codex	instruction	AGENTS.md	87 mentions; "Otherwise, Codex reads `AGENTS.md`."
 V2 OpenAI Codex	settings	~/.codex/config.toml	37 mentions; "To preserve the stricter command-approval rule, omit an explicit `approval_policy` and add a project entry to your user-level `~/.codex/config.toml`: ```toml [projects."/path/to/project"] trust_level = "untrusted" ```"
 V3 GitHub Copilot	instruction	.github/copilot-instructions.md	8 mentions; "For repository context that you want to reuse, add custom instructions such as a .github/copilot-instructions.md file, path-specific instruction files, or an AGENTS.md file."
-V3 GitHub Copilot	settings	~/.copilot/settings.json	3 mentions; "If you previously disabled syncing of your own Copilot CLI and GitHub Copilot app sessions by setting remoteExport to false in ~/.copilot/settings.json , remove that setting to restore the default behavior, or set it to "
+V3 GitHub Copilot	settings	~/.copilot/settings.json	3 mentions; "If you previously disabled syncing of your own Copilot CLI and GitHub Copilot app sessions by setting remoteExport to false in ~/.copilot/settings.json , remove that setting to restore the default behavior"
 V4 VS Code	instruction	.github/copilot-instructions.md	8 mentions; "Alternatively, create `.github/copilot-instructions.md` directly at the root of your repository."
 V4 VS Code	settings	settings.json	1 mentions; "To extend patterns for a language while keeping all built-in defaults, add new glob entries set to `true` in User or Workspace `settings.json`"
-V5 Gemini CLI	instruction	GEMINI.md	226 mentions; "# [Provide context with GEMINI.md files](http://geminicli.com/docs/cli/gemini-md.md) Context files, which use the default name `GEMINI.md`, are a powerful feature for prov"
+V5 Gemini CLI	instruction	GEMINI.md	226 mentions; "Context files, which use the default name GEMINI.md, are a powerful feature"
 V5 Gemini CLI	settings	.gemini/settings.json	31 mentions; "**Workspace settings are ignored**: The CLI will **not** load the `.gemini/settings.json` file from the project."
 V6 Kiro	instruction	.kiro/steering/	19 mentions; "On Web, "Global steering" refers to your local `~/.kiro/steering/` directory, which the cloud sandbox cannot read."
 V6 Kiro	settings	managed-settings.json	2 mentions; "To turn off V2 on managed devices, set `cli_v2.enabled` to `false` in `managed-settings.json`, as the note at the top of this page describes."
@@ -27,9 +31,9 @@ V9 Amp	settings	.amp/settings.json	5 mentions; "Workspace config (`amp.mcpServer
 V10 Zed	instruction	AGENTS.md	8 mentions; "Configure always-on personal and project instructions for Zed Agent with AGENTS.md and compatible project instruction files"; "Project `AGENTS.md` | Loaded as project instructions"
 V10 Zed	settings	.zed/settings.json	5 mentions; "Configure `git.auto_fetch` in user or server settings; Git settings are not read from project `.zed/settings.json` files."
 V11 goose	instruction	.goosehints	29 mentions; "Global hints are stored in `~/.config/goose/.goosehints`."
-V11 goose	settings	~/.config/goose/config.yaml	3 mentions; "The primary config file is located at: * macOS/Linux: `~/.config/goose/config.yaml` * Windows: `%APPDATA%\Block\goose\config\config.yaml` The configuration files allow you to set default behaviors, configure language mod"
+V11 goose	settings	~/.config/goose/config.yaml	3 mentions; "The primary config file is located at: macOS/Linux: ~/.config/goose/config.yaml"
 V12 OpenCode	instruction	AGENTS.md	23 mentions; "OpenCode loads them alongside discovered AGENTS.md files."
-V12 OpenCode	settings	opencode.json	22 mentions; "Besides opencode.json(c) , it loads agents/ , commands/ , skills/ , and plugins/ for every user on the machine: Files /etc/opencode/ ├──"
+V12 OpenCode	settings	opencode.json	22 mentions; "Put user settings for every project in the global configuration: Copy Copied Failed ~/.config/opencode/opencode.json(c) Put project settings in either of these files"
 V13 Factory	instruction	AGENTS.md	47 mentions; "so they use the same models, [skills](/harness/skills), [MCP servers](/harness/mcp), [hooks](/harness/hooks), and [AGENTS.md](/harness/agents-md) files as any other session on the machine they run on"
 V13 Factory	settings	.factory/settings.json	7 mentions; "To set it without the desktop app, add `"cloudItemPull": true` to `~/.factory/settings.json` on the receiving computer."
 V14 Antigravity CLI	instruction	GEMINI.md	17 mentions; "Rules : AGENTS.md and GEMINI.md files in attached repositories and in your persistent ~/.gemini directory load automatically into every remote conversation."
@@ -37,7 +41,7 @@ V14 Antigravity CLI	instruction	.agents/rules/	14 mentions; "The Antigravity App
 V14 Antigravity CLI	settings	~/.gemini/antigravity-cli/settings.json	7 mentions; "behavior, safety restrictions, editor preferences, visual style, and performance: Configuration file : Stored in a plain JSON file at ~/.gemini/antigravity-cli/settings.json ."
 V15 Grok Build	instruction	.grok/rules/	4 mentions; "The Terminal UI treats the same directory differently: it reads every `*.md` file in `.grok/rules/`, and reads the `*.md` files in `.cursor/rules/` and `.claude/rules/` for compatibility"
 V15 Grok Build	settings	config.toml	9 mentions; "The Grok Build Terminal UI (`grok`) reads `~/.grok/` and optional `[compat.cursor]` paths in `config.toml`"
-V16 Muse Code	instruction	AGENTS.md	7 mentions; "ite AGENTS.md in the current directory muse init --dry-run # show what it would write, change nothing ``` Without `--force`, it stops if `AGENTS.md` already exists."
+V16 Muse Code	instruction	AGENTS.md	7 mentions; "Without --force, it stops if AGENTS.md already exists."
 V16 Muse Code	settings	~/.config/muse/settings.json	1 mentions; "## The settings file User settings live at `~/.config/muse/settings.json`, or at `$XDG_CONFIG_HOME/muse/settings.json` when `XDG_CONFIG_HOME` is set."
 V17 DeepSeek Harness	instruction	AGENTS.md	11 mentions; "It now bounds the user-global chain (`$DSH_HOME/AGENTS.md` and the shared agents root) and the project chain separately"
 V17 DeepSeek Harness	settings	none	no file of this kind named in the documents read (0 matches)
@@ -46,15 +50,15 @@ V18 Mistral Vibe	settings	~/.vibe/config.toml	13 mentions; "### Open your config
 V19 Pi	instruction	AGENTS.md	7 mentions; "Disables `AGENTS.md` and `CLAUDE.md` discovery."
 V19 Pi	instruction	SYSTEM.md	3 mentions; "`<agent-dir>/SYSTEM.md` | Replaces Pi’s default system prompt."
 V19 Pi	settings	.pi/settings.json	7 mentions; "Add `--local` or `-l` to write the package declaration to `.pi/settings.json`."
-V20 ZCode	instruction	AGENTS.md	14 mentions; "caveats for high-risk files 1 Global user instructions ~/.zcode/AGENTS.md 2 Workspace instructions <workspace root>/AGENTS.md Instructions the task starts with 1 Global 2 Workspace Global first, then workspace Not read A"
+V20 ZCode	instruction	AGENTS.md	14 mentions; "Global user instructions ~/.zcode/AGENTS.md"; "Workspace instructions <workspace root>/AGENTS.md"
 V20 ZCode	settings	.zcode/config.json	2 mentions; "Scope File path Key User ~/.zcode/cli/config.json mcp.servers Workspace <project>/.zcode/config.json mcp.servers"
-V21 Kimi Code CLI	instruction	AGENTS.md	14 mentions; "`providers.*.custom_headers` ## 1.29.0 (2026-04-01) * Core: Support hierarchical `AGENTS.md` loading — the CLI now discovers and merges `AGENTS.md` files from the git project root down to the working directory, including"
+V21 Kimi Code CLI	instruction	AGENTS.md	14 mentions; "Support hierarchical AGENTS.md loading — the CLI now discovers and merges AGENTS.md files from the git project root down to the working directory"
 V21 Kimi Code CLI	settings	~/.kimi/config.toml	30 mentions; "Load configuration file (default `~/.kimi/config.toml`)"
-V22 Qwen Code	instruction	QWEN.md	36 mentions; "What to put in QWEN.md Add things you’d otherwise have to repeat every session: Build and test commands ( npm run test , make build ) Coding convention"
+V22 Qwen Code	instruction	QWEN.md	36 mentions; "What to put in QWEN.md Add things you’d otherwise have to repeat every session"
 V22 Qwen Code	settings	~/.qwen/settings.json	18 mentions; "Edit ~/.qwen/settings.json (create it if it doesn’t exist)."
 V23 mini-swe-agent	instruction	none	no file of this kind named in the documents read (0 matches)
 V23 mini-swe-agent	settings	mini.yaml	5 mentions; "This example uses the same structure as the default mini.yaml config"
-V24 Hermes Agent	instruction	SOUL.md	199 mentions; "`SOUL.md` and `memories/` must be here, or Hermes does not load them."
+V24 Hermes Agent	instruction	.hermes.md	not counted (the pattern finds only names with capitals); "Project context files use a priority system — only ONE type is loaded (first match wins): .hermes.md → AGENTS.md → CLAUDE.md → .cursorrules. SOUL.md is always loaded independently."
 V24 Hermes Agent	settings	~/.hermes/config.yaml	222 mentions; "The `updates.non_interactive_local_changes` setting decides what happens to your stashed changes: ```yaml # ~/.hermes/config.yaml updates: non_interactive_local_changes: stash # default: keep + auto-restore"
 V25 Kilo Code	instruction	.kilo/rules/	30 mentions; "Create a `.kilo/rules/` directory (or any directory you prefer) 3."
 V25 Kilo Code	settings	~/.config/kilo/config.json	5 mentions; "Enable by default: Add to ~/.config/kilo/config.json : { "remote_control": true } Using Remote Mode Once enabled, start a CLI session and open Cloud Agents ."

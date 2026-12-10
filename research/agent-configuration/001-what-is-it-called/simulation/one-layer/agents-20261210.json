@@ -1,0 +1,431 @@
+{
+ "source": "001-what-is-it-called/data: agent-files-coded-20261210.tsv, standard-adoption-coded-20261210.tsv and standard-adoption-20261210.json",
+ "agents_total": 27,
+ "own_instruction_file": 15,
+ "agents_md_only": 11,
+ "no_instruction_file": 1,
+ "settings_named": 26,
+ "settings_formats": {
+  "JSON": 17,
+  "TOML": 5,
+  "YAML": 4
+ },
+ "supporting": {
+  "AGENTS.md": 26,
+  "Agent Skills": 26,
+  "MCP": 26,
+  "Agent Plugins": 11
+ },
+ "agents": [
+  {
+   "id": "V1",
+   "name": "Claude Code",
+   "instruction": [
+    "CLAUDE.md"
+   ],
+   "settings": [
+    ".claude/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V2",
+   "name": "OpenAI Codex",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    "~/.codex/config.toml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V3",
+   "name": "GitHub Copilot",
+   "instruction": [
+    ".github/copilot-instructions.md"
+   ],
+   "settings": [
+    "~/.copilot/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V4",
+   "name": "VS Code",
+   "instruction": [
+    ".github/copilot-instructions.md"
+   ],
+   "settings": [
+    "settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V5",
+   "name": "Gemini CLI",
+   "instruction": [
+    "GEMINI.md"
+   ],
+   "settings": [
+    ".gemini/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V6",
+   "name": "Kiro",
+   "instruction": [
+    ".kiro/steering/"
+   ],
+   "settings": [
+    "managed-settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V7",
+   "name": "Devin Desktop",
+   "instruction": [
+    ".devin/rules/"
+   ],
+   "settings": [
+    ".devin/config.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V8",
+   "name": "Cline",
+   "instruction": [
+    ".clinerules/"
+   ],
+   "settings": [
+    "~/.cline/data/settings/global-settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V9",
+   "name": "Amp",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    ".amp/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V10",
+   "name": "Zed",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    ".zed/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V11",
+   "name": "goose",
+   "instruction": [
+    ".goosehints"
+   ],
+   "settings": [
+    "~/.config/goose/config.yaml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V12",
+   "name": "OpenCode",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    "opencode.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V13",
+   "name": "Factory",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    ".factory/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V14",
+   "name": "Antigravity CLI",
+   "instruction": [
+    "GEMINI.md",
+    ".agents/rules/"
+   ],
+   "settings": [
+    "~/.gemini/antigravity-cli/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V15",
+   "name": "Grok Build",
+   "instruction": [
+    ".grok/rules/"
+   ],
+   "settings": [
+    "config.toml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V16",
+   "name": "Muse Code",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    "~/.config/muse/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V17",
+   "name": "DeepSeek Harness",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V18",
+   "name": "Mistral Vibe",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    "~/.vibe/config.toml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V19",
+   "name": "Pi",
+   "instruction": [
+    "AGENTS.md",
+    "SYSTEM.md"
+   ],
+   "settings": [
+    ".pi/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V20",
+   "name": "ZCode",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    ".zcode/config.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V21",
+   "name": "Kimi Code CLI",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    "~/.kimi/config.toml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V22",
+   "name": "Qwen Code",
+   "instruction": [
+    "QWEN.md"
+   ],
+   "settings": [
+    "~/.qwen/settings.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V23",
+   "name": "mini-swe-agent",
+   "instruction": [],
+   "settings": [
+    "mini.yaml"
+   ],
+   "standards": []
+  },
+  {
+   "id": "V24",
+   "name": "Hermes Agent",
+   "instruction": [
+    ".hermes.md"
+   ],
+   "settings": [
+    "~/.hermes/config.yaml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  },
+  {
+   "id": "V25",
+   "name": "Kilo Code",
+   "instruction": [
+    ".kilo/rules/"
+   ],
+   "settings": [
+    "~/.config/kilo/config.json"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V26",
+   "name": "Oh My Pi",
+   "instruction": [
+    "RULES.md"
+   ],
+   "settings": [
+    ".omp/config.yml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP"
+   ]
+  },
+  {
+   "id": "V27",
+   "name": "OpenHands",
+   "instruction": [
+    "AGENTS.md"
+   ],
+   "settings": [
+    "config.toml"
+   ],
+   "standards": [
+    "AGENTS.md",
+    "Agent Skills",
+    "MCP",
+    "Agent Plugins"
+   ]
+  }
+ ]
+}

@@ -29,7 +29,7 @@ that code and the live settings.
 | Risk | Control | Where |
 |---|---|---|
 | arXiv text steers the model that codes it | the model call has no tools, MCP servers, settings, hooks or instruction files, runs in an empty directory, stops if the call fails, and keeps only well-formed labels for the rows it was sent | [`code_senses.py`](research/agent-configuration/scripts/code_senses.py) |
-| A download is swapped | Blender is checked against the SHA-256 recorded in the script, the Python packages (wheels only) against the hashes in `requirements.txt`; the five Debian libraries Blender needs on a headless server come through apt, which checks them against the distribution's signed index | [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh), [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt) |
+| A download is swapped | Blender and the Kdenlive AppImage (for its MLT engine) are checked against the SHA-256s recorded in the script, and the AppImage is unpacked, never run; the Python packages (wheels only) against the hashes in `requirements.txt`; the five Debian libraries Blender needs on a headless server come through apt, which checks them against the distribution's signed index | [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh), [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt) |
 | A measurement script is led off to another site | it requests only HTTPS URLs and refuses a redirect to plain HTTP before following it; it follows an index's links only on the vendor's own host, stores where each redirect ended, and reads at most 200 MB of a response, marking any it cut short | [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py), and [`vendor_docs.py`](research/agent-configuration/scripts/vendor_docs.py), which uses its fetching |
 
 **Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off). A maintainer runs them, or
@@ -62,8 +62,9 @@ whatever it does.
   sources (arXiv, Hacker News, GitHub and the vendors' documentation) and write only the output their docstrings
   name.
 - `code_senses.py code` sends arXiv text to a model through your own Claude Code login, and uses your quota.
-- The simulations need curl, sha256sum, tar, xz, uv and the Inter typeface already installed, and check for them first.
-  They then download Blender, three Python packages (imageio-ffmpeg includes a prebuilt ffmpeg binary) and, on a
+- The simulations need curl, sha256sum, tar, xz, uv and the Inter typeface already installed (and unsquashfs for the
+  videos edited with MLT), and check for them first. They then download Blender, the Kdenlive AppImage (only the MLT
+  engine inside it is used), three Python packages (imageio-ffmpeg includes a prebuilt ffmpeg binary) and, on a
   headless Debian or Ubuntu server, five libraries through apt, check each as above, and install them under
   `~/.local/opt`. None of it needs root.
 - Check a pull request before you check it out, and before an AI agent opens its checkout: agent configuration files in

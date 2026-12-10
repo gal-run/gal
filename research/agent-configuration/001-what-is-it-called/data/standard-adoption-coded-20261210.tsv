@@ -82,9 +82,9 @@ V19 Pi	AGENTS.md	S	"Disables AGENTS.md and CLAUDE.md discovery"
 V19 Pi	Agent Skills	S	"When a task matches, the model reads SKILL.md and follows its instructions"; "Pi also supports the Agent Skills locations ~/.agents/skills/ and .agents/skills/"
 V19 Pi	MCP	S	"MCP servers available in every project"
 V19 Pi	Agent Plugins	N	no mention in the repository documents read
-V20 ZCode	AGENTS.md	S	"ZCode reads two locations when a task starts"
+V20 ZCode	AGENTS.md	S	"Use AGENTS.md to shape the Agent's behavior over time. ZCode reads two locations when a task starts"
 V20 ZCode	Agent Skills	S	"The frontmatter of skills/<name>/SKILL.md supports the following fields"
-V20 ZCode	MCP	S	"loaded automatically as the plugin is enabled or disabled"
+V20 ZCode	MCP	S	"MCP (Model Context Protocol) connects external capabilities such as file systems, browsers, memory, databases, and web search to ZCode Agent."
 V20 ZCode	Agent Plugins	N	no mention in the pages read
 V21 Kimi Code CLI	AGENTS.md	S	"Support hierarchical AGENTS.md loading"; "discovers and merges AGENTS.md files from the git project root down to the working directory"
 V21 Kimi Code CLI	Agent Skills	S	"automatically discovers user-level and project-level skills directories in priority order"
@@ -106,7 +106,7 @@ V25 Kilo Code	AGENTS.md	S	"AGENTS.md: Works identically in Kilo Code (no convers
 V25 Kilo Code	Agent Skills	S	"Kilo Code implements Agent Skills, a lightweight, open format for extending AI agent capabilities"
 V25 Kilo Code	MCP	S	"You can install curated MCP servers from the Kilo Marketplace"
 V25 Kilo Code	Agent Plugins	N	no mention in the pages read
-V26 Oh My Pi	AGENTS.md	S	"Standing project conventions and hard rules loaded on every session"
+V26 Oh My Pi	AGENTS.md	S	".omp/AGENTS.md (also reads AGENTS.md, CLAUDE.md)"
 V26 Oh My Pi	Agent Skills	S	"A skill is a folder with a SKILL.md file: a playbook for one kind of work"
 V26 Oh My Pi	MCP	S	"Extend omp with project context files, skills, Jinja prompt templates, MCP servers, plugins"
 V26 Oh My Pi	Agent Plugins	N	no mention in llms-full.txt
