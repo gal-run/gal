@@ -82,12 +82,21 @@ read line by line by a maintainer before it is merged.
 - **A secret is committed.** The hook runs gitleaks, version 8.30.1 or newer (it refuses an older one with a message),
   with gitleaks's default rules only: a `.gitleaks.toml`, a `.gitleaksignore` or a `gitleaks:allow` comment in a
   branch cannot switch a rule off. It scans twice. `gitleaks git` reads every ref of the local repository (`--all`, so
-  a leftover local branch, or a `refs/pr/` ref of a pull request you checked, counts) with merges shown (`-m`), so that
+  a leftover local branch, or a `refs/pr/` ref of a pull request you checked, counts) and every commit or tag being
+  pushed, by the SHA it is pushed under (`git push origin <sha>:refs/heads/x` can push a commit that no ref reaches;
+  a pushed name that is not a commit, or not a full object name, refuses the push), with merges shown (`-m`), so that
   a secret that only a merge's conflict resolution adds is seen; gitleaks's default configuration skips some paths
-  there (`node_modules/`, `vendor/`, lock files, images, PDFs). `gitleaks stdin` then reads git's log of the same refs
-  with every patch and commit message, and the annotated tags' messages: it has no file names, so it skips no path,
-  and it reads the messages that `gitleaks git` does not. A finding of the second pass names no file; look it up with
-  `git log --all -p -S`. The hidden-text check also reads commit and tag messages, for characters.
+  there (`node_modules/`, `vendor/`, lock files, images, PDFs). `gitleaks stdin` then reads git's log of the same
+  revisions with every patch and commit message, and the messages of the annotated tags (those in `refs/tags`, those
+  being pushed, and the tags they point to): it has no file names, so it skips no path, and it reads the messages that
+  `gitleaks git` does not. A finding of the second pass names no file; look it up with `git log --all -p -S`. The
+  hidden-text check also reads commit and tag messages, for characters.
+
+  Both scans ask git for every file as text, as it is (`--text --no-textconv --no-ext-diff`, which gitleaks passes to
+  `git log` unchanged), and git reads no attributes while they run (`GIT_ATTR_SOURCE` set to the empty tree, git 2.42
+  and newer). Without that, a `.gitattributes` in the branch you have checked out (`* -diff`, `* binary`,
+  `secret.txt -diff`) makes `git log -p` print "Binary files differ" in place of the content, and the second pass reads
+  nothing. Binary content is then scanned as bytes: it costs time and finds little (32 MB of images take 2.5 s).
 
 **Guidance.** Agents usually follow it, and nothing forces them to.
 
@@ -115,8 +124,9 @@ A maintainer who reads every changed line sees these; the checks do not.
   diff. Open such a file; do not trust the diff.
 - A Git LFS pointer in place of a file; the inside of images, PDFs, fonts and archives; unassigned characters that are
   not ignored (fonts draw them as a box, or not at all); meaning hidden in plain words.
-- Secrets of a kind that gitleaks's default rules do not know, and anything in a binary file, of which git shows no
-  text. GitHub's secret scanning with push protection is the other layer.
+- Secrets of a kind that gitleaks's default rules do not know, and a secret inside a compressed or encoded file (an
+  image, a PDF, an archive): gitleaks reads its bytes, not what it holds. GitHub's secret scanning with push
+  protection is the other layer.
 
 ## Using this repository safely
 

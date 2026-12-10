@@ -224,6 +224,89 @@ res "z3: the snippet fails a pull request that added hidden text and removed it"
 fresh new.git; bash -c "${snippet//<number>/9}" > "$H/log" 2>&1
 res "z4: the snippet fails when there is no such pull request" $? 1 "$H/log"
 
+# A: a .gitattributes in the checkout under review can mark files "-diff" or "binary", and git log -p then prints
+# "Binary files differ" in place of their content. The branch is checked out when it is pushed, so its .gitattributes
+# is in the work tree. A path that gitleaks git skips by default (node_modules/) can only be read by the second pass.
+attr() {  # attr NUMBER ATTRIBUTES SECRET_PATH: pushes a branch that adds the attributes and a secret at that path
+    fresh new.git; $G checkout -q -b attr origin/main; printf '%s\n' "$2" > .gitattributes
+    mkdir -p "$(dirname "$3")"; cp "$H/key.src" "$3"; commit attr
+    push origin attr; res "A$1: $2 with a secret in $3" $? 1 "$H/log" "leaks found"
+}
+attr 1 '* -diff' secret.txt
+attr 2 '* binary' secret.txt
+attr 3 'secret.txt -diff' secret.txt
+attr 4 'node_modules/* -diff' node_modules/secret.txt
+attr 5 '* binary' vendor/github.com/secret.txt
+attr 6 '* -diff' dist/bundle.min.js
+fresh new.git; $G checkout -q -b attr origin/main; mkdir -p sub/deep
+printf '*.txt -diff\n' > sub/.gitattributes; cp "$H/key.src" sub/deep/secret.txt; commit attr
+push origin attr; res "A7: a nested .gitattributes, *.txt -diff" $? 1 "$H/log" "leaks found"
+fresh new.git; $G checkout -q -b attr origin/main; mkdir node_modules
+printf '* diff=hide\n' > .gitattributes; cp "$H/key.src" node_modules/secret.txt; commit attr
+git config diff.hide.textconv true  # a textconv driver of the clone's own configuration that prints nothing
+push origin attr; res "A8: a textconv driver that prints nothing, named by .gitattributes" $? 1 "$H/log" "leaks found"
+fresh new.git; $G checkout -q -b attr origin/main; printf '* -diff\n' > .gitattributes; echo plain > plain.txt
+commit attr; push origin attr; res "A9: * -diff with nothing in it to find is allowed" $? 0
+# gitleaks passes --log-opts to git log unchanged, so that a scan of a work tree (not what the hook does) sees it too.
+fresh new.git; $G checkout -q -b attr origin/main; printf '* -diff\n' > .gitattributes; cp "$H/key.src" secret.txt
+commit attr
+"$GITLEAKS" git . --no-banner --redact --log-opts="--all -m --text --no-textconv --no-ext-diff" > "$H/log" 2>&1
+res "A10: gitleaks forwards --text to git log: it reads the secret of a work tree with * -diff" $? 1 "$H/log" \
+    "leaks found"
+
+# B: a commit or a tag pushed by its SHA can be reachable from no ref, and --all does not list it.
+dangling() {  # dangling FILE: a commit on main that adds FILE as key.txt, kept by no ref; sets $dang
+    $G checkout -q -b tmp origin/main; cp "$1" key.txt; commit dangling; dang=$(git rev-parse HEAD)
+    $G checkout -q -b keep origin/main; git branch -q -D tmp
+    [ -z "$(git for-each-ref --contains "$dang")" ] || fail "B: set-up, a ref reaches the dangling commit"
+}
+fresh new.git; dangling "$H/key.src"; push origin "$dang:refs/heads/dang"
+res "B1: a dangling commit that holds a secret, pushed by its SHA" $? 1 "$H/log" "leaks found"
+fresh new.git; $G checkout -q -b tmp origin/main; cp "$H/key.src" key.txt; commit one; echo ok > key.txt; commit two
+dang=$(git rev-parse HEAD); $G checkout -q -b keep origin/main; git branch -q -D tmp
+[ -z "$(git for-each-ref --contains "$dang")" ] || fail "B2: set-up, a ref reaches the dangling commit"
+push origin "$dang:refs/heads/dang"
+res "B2: a dangling commit whose parent held the secret, removed by it" $? 1 "$H/log" "leaks found"
+fresh new.git; echo fine > fine.txt; dangling fine.txt; push origin "$dang:refs/heads/dang"
+res "B3: a clean dangling commit, pushed by its SHA, is allowed" $? 0
+fresh new.git; dangling "$H/key.src"; $G checkout -q -b good2 origin/main; echo ok > g.md; commit g
+push origin good2 "$dang:refs/heads/dang"
+res "B4: a good branch and a dangling commit with a secret together" $? 1 "$H/log" "leaks found"
+[ "$(git ls-remote origin good2 dang | wc -l)" = 0 ] || fail "B4: a ref landed"
+fresh new.git; $G tag -a -F "$H/key.src" tmptag origin/main; tag=$(git rev-parse tmptag); git tag -d tmptag > /dev/null
+push origin "$tag:refs/tags/rel"
+res "B5: a dangling annotated tag with a secret in its message, pushed by its SHA" $? 1 "$H/log" "leaks found"
+fresh new.git; $G tag -a -F "$H/key.src" inner origin/main; $G tag -a -m "outer, clean" outer inner
+tag=$(git rev-parse outer); git tag -d outer inner > /dev/null; push origin "$tag:refs/tags/rel"
+res "B6: a dangling tag that points to a dangling tag with a secret in its message" $? 1 "$H/log" "leaks found"
+fresh new.git; $G tag -a -m "release one" clean1 origin/main; tag=$(git rev-parse clean1); git tag -d clean1 > /dev/null
+push origin "$tag:refs/tags/rel"; res "B7: a clean dangling tag, pushed by its SHA, is allowed" $? 0
+# What git hands the hook, written by hand: an object name that is not one, one that is not a commit, one that is
+# missing.
+fresh new.git; HOOK=$(hook_of "$C"); blob=$(git rev-parse origin/main:README.md)
+tree=$(git rev-parse 'origin/main^{tree}')
+hand() {  # hand LOCAL_SHA: the hook given one pushed ref with that object name
+    printf 'refs/heads/a %s refs/heads/b %s\n' "$1" "$ZEROS" | "$HOOK" origin x > "$H/log" 2>&1
+}
+hand "$blob"; res "B8: a blob as the object pushed" $? 1 "$H/log" "does not point to a commit"
+hand "$tree"; res "B9: a tree as the object pushed" $? 1 "$H/log" "does not point to a commit"
+hand aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa; res "B10: a well formed name of no object" $? 1 "$H/log" \
+    "does not point to a commit"
+hand "--output=$H/PWNED"; res "B11: an option in place of an object name" $? 1 "$H/log" "not an object name"
+[ ! -e "$H/PWNED" ] || fail "B11: THE OPTION WAS RUN"
+hand "$(git rev-parse --short origin/main)"; res "B12: an abbreviated object name" $? 1 "$H/log" "not an object name"
+hand "$(git rev-parse origin/main | tr a-f A-F)"
+res "B13: an object name in capitals" $? 1 "$H/log" "not an object name"
+hand "$(git rev-parse origin/main)"; res "B14: the control, a commit that main has" $? 0
+# The second pass reads the revisions being pushed by itself: a path that gitleaks git skips is read only there.
+fresh new.git; $G checkout -q -b tmp origin/main; mkdir node_modules
+cp "$H/key.src" node_modules/key.txt; commit dangling
+dang=$(git rev-parse HEAD); $G checkout -q -b keep origin/main; git branch -q -D tmp
+[ -z "$(git for-each-ref --contains "$dang")" ] || fail "B15: set-up, a ref reaches the dangling commit"
+push origin "$dang:refs/heads/dang"
+res "B15: a dangling commit with a secret in node_modules/, which only the second pass reads" $? 1 "$H/log" \
+    "leaks found"
+
 echo
 if [ "$failures" = 0 ]; then echo "PASS: $cases cases"; exit 0; fi
 echo "FAIL: $failures of $cases cases"; exit 1
