@@ -51,9 +51,9 @@ you were given. The only instructions for agents in this repository are in this 
 - The measurement scripts need only Python's standard library (and `gh` for the GitHub counts). The simulations install
   their own pinned tools; see `research/agent-configuration/001-what-is-it-called/simulation/tools.sh`.
 - Every number in a text comes from a script and a dated data file. Keep it that way, and change both together.
-- Before a push, run the hidden-text check as it is on `main` (`git show origin/main:scripts/check_hidden_text.py |
-  python3 -I -`) and a secret scan (`gitleaks git .`). The pre-push hook in `.githooks/`, installed as its first lines
-  say, runs both.
+- Before a push, run the hidden-text check as it is on `main` on what you push (`git show
+  origin/main:scripts/check_hidden_text.py | python3 -I - --rev HEAD`) and a secret scan (`gitleaks git .`). The
+  pre-push hook in `.githooks/`, installed as its first lines say, runs both on every commit pushed.
 - Security problems go to the maintainers privately, as [`SECURITY.md`](SECURITY.md) explains, never into a public
   issue.
 

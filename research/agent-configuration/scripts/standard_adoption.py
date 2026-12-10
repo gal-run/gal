@@ -136,7 +136,7 @@ def write_json(obj, path: str) -> None:
     def visible(m: re.Match) -> str:
         return json.dumps(m.group(0))[1:-1] if is_hidden(m.group(0)) else m.group(0)
 
-    text = re.sub(r"[^\x00-\x7f]", visible, json.dumps(obj, ensure_ascii=False, indent=1))
+    text = re.sub(r"[^\x00-\x7e]", visible, json.dumps(obj, ensure_ascii=False, indent=1))  # DEL is hidden too
     with open(path, "w", encoding="utf-8") as f:
         f.write(text + "\n")
 

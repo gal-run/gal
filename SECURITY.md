@@ -34,13 +34,14 @@ that code and the live settings.
 
 **Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off). A maintainer runs them, or
 installs [`.githooks/pre-push`](.githooks/pre-push) from `main` to run them on every push; its first lines say how. The
-hidden-text check always runs as it is on `main`, never as the copy in a branch, because a pull request that changed the
-check would otherwise pass itself. A change to the check, the hook, `AGENTS.md` or `GEMINI.md` is read line by line by a
-maintainer before it is merged.
+hook checks every commit being pushed, read from git rather than from the working tree, with the hidden-text check as it
+is on `main`, never the copy in a branch, because a pull request that changed the check would otherwise pass itself; if
+main's copy cannot be read, the push is refused. A change to the check, the hook, `AGENTS.md` or `GEMINI.md` is read
+line by line by a maintainer before it is merged.
 
 | Risk | Check |
 |---|---|
-| A file hides text from a reader: invisible or direction-changing characters (in its text or its name), comments, hidden or scripted elements in Markdown, HTML or SVG, NUL bytes, symbolic links | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I -` |
+| A file hides text from a reader: invisible or direction-changing characters (in its text or its name), comments, hidden or scripted elements in Markdown, HTML or SVG, NUL bytes, symbolic links | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I - --rev <commit>` |
 | A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script: the only such files allowed are the root `AGENTS.md` and `GEMINI.md` |
 | A secret is committed | a gitleaks scan of the history |
 
@@ -63,7 +64,8 @@ whatever it does.
   They then download Blender, three Python packages (imageio-ffmpeg includes a prebuilt ffmpeg binary) and, on a
   headless Debian or Ubuntu server, five libraries through apt, check each as above, and install them under
   `~/.local/opt`. None of it needs root.
-- Review a pull request before you open its checkout with an AI agent: agent configuration files in it (instructions,
-  settings, hooks, MCP servers) would be loaded as soon as the agent starts. Run in the checkout, `git show
-  origin/main:scripts/check_hidden_text.py | python3 -I -` lists them.
+- Check a pull request before you check it out, and before an AI agent opens its checkout: agent configuration files in
+  it (instructions, settings, hooks, MCP servers) would be loaded as soon as the agent starts. `git fetch origin
+  pull/<number>/head` and then `git show origin/main:scripts/check_hidden_text.py | python3 -I - --rev FETCH_HEAD` list
+  them, and any hidden text, without writing the pull request's files to disk.
 - If you point an AI agent at this repository, keep its permission prompts on: the data holds text written by strangers.

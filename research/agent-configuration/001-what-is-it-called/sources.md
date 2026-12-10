@@ -5,8 +5,8 @@
 [`scripts/arxiv_bibtex.py`](../scripts/arxiv_bibtex.py); [`references-web.bib`](references-web.bib) holds the standards,
 documentation and practitioner writing.
 
-Read between 08:00 and 08:45 UTC on 10 December 2026. "Read" means the page was opened and the quoted sentence was found in
-it. Where only part of a long page came back verbatim, the claim is marked **(summary only)** and should be checked
+Read between 08:00 and 08:45 UTC on 10 December 2026. "Read" means the page was opened and the quoted sentence was found
+in it. Where only part of a long page came back verbatim, the claim is marked **(summary only)** and should be checked
 against the original before it is relied on.
 
 ## Peer-reviewed and preprint papers
