@@ -211,18 +211,16 @@ def main() -> int:
     work = Path(args.work)
     ov = json.load(open(work / "overlay.json", encoding="utf-8"))
     fps = ov["fps"]
+    out = work / "preview" if args.frames else work
+    out.mkdir(parents=True, exist_ok=True)
     title, end = cards(data)
+    title.save(out / "title.png")
+    end.save(out / "end.png")
     if args.frames:
-        out = work / "preview"
-        out.mkdir(parents=True, exist_ok=True)
-        title.save(out / "title.png")
-        end.save(out / "end.png")
         for f in (int(x) for x in args.frames.split(",")):
             compose(work / "review" / f"{f:04d}.png", (f - 1) / fps, ov["labels"][f - 1], data, ov).save(
                 out / f"{f:04d}.png")
         return 0
-    title.save(work / "title.png")
-    end.save(work / "end.png")
     import imageio_ffmpeg
     writer = imageio_ffmpeg.write_frames(str(work / "main.mp4"), (W, H), fps=fps, codec="libx264",
                                          pix_fmt_out="yuv420p", quality=None, macro_block_size=1,
