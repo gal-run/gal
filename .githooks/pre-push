@@ -4,17 +4,30 @@
 #   git show origin/main:.githooks/pre-push > "$hook" && chmod +x "$hook"
 # Refuses the push if any commit being pushed that main does not have yet holds a file that hides text from a reader, or
 # an agent configuration file that agents would load by themselves, or hides characters in its message or names (or in
-# the message of an annotated tag being pushed), if a ref being pushed does not point to a commit, or if gitleaks finds
-# a secret anywhere in the history. The hidden-text check is the one on origin/main, never the copy in the commits being
-# pushed, so a change to the check cannot pass itself; if main's copy, or the list of commits, cannot be read, the push
-# is refused. Set GITLEAKS to the gitleaks binary if it is not on PATH.
+# the message of an annotated tag being pushed), if a ref being pushed does not point to a commit or has a name outside
+# plain letters, digits and ._/-, or if gitleaks finds a secret anywhere in the history. The hidden-text check is the
+# one on origin/main, never the copy in the commits being pushed, so a change to the check cannot pass itself; if main's
+# copy, or the list of commits, cannot be read, the push is refused. gitleaks runs with its own default rules only:
+# a .gitleaks.toml, a .gitleaksignore or a "gitleaks:allow" comment in the commits being pushed, or a GITLEAKS_CONFIG
+# in the environment, cannot switch a rule off. Set GITLEAKS to the gitleaks binary if it is not on PATH.
 set -eu
 cd "$(git rev-parse --show-toplevel)"
 refs=$(cat)
 git fetch --quiet origin main
 check=$(git show origin/main:scripts/check_hidden_text.py)
+case "$check" in
+    *"def findings("*"def main("*) ;;
+    *) echo "pre-push: main's copy of scripts/check_hidden_text.py is not the check; refused" >&2; exit 1 ;;
+esac
 printf '%s\n' "$refs" | while read -r local_ref local_sha remote_ref remote_sha; do
     case "$local_sha" in *[!0]*) ;; *) continue ;; esac  # empty line, or a deletion: nothing is pushed
+    case "$remote_ref" in
+        refs/heads/*[!A-Za-z0-9._/-]* | refs/tags/*[!A-Za-z0-9._/-]*)
+            printf 'pre-push: refused, a ref name has characters other than letters, digits and ._/-: %s\n' \
+                "$(printf '%s' "$remote_ref" | LC_ALL=C sed -n l)" >&2; exit 1 ;;
+        refs/heads/?* | refs/tags/?*) ;;
+        *) echo "pre-push: refused, $remote_ref is not a branch or a tag" >&2; exit 1 ;;
+    esac
     git rev-parse --verify --quiet "$local_sha^{commit}" > /dev/null 2>&1 \
         || { echo "pre-push: $local_ref does not point to a commit; refused" >&2; exit 1; }
     commits=$(git rev-list "$local_sha" --not origin/main)  # an assignment, so that a failure stops the push
@@ -24,4 +37,9 @@ printf '%s\n' "$refs" | while read -r local_ref local_sha remote_ref remote_sha;
         printf '%s\n' "$check" | python3 -I - --rev "$commit"
     done
 done
-"${GITLEAKS:-gitleaks}" git . --no-banner --redact
+rules=$(mktemp)
+trap 'rm -f "$rules"' EXIT
+printf '[extend]\nuseDefault = true\n' > "$rules"
+# The git directory is scanned, not the checkout: gitleaks reads a .gitleaksignore from the folder it scans.
+"${GITLEAKS:-gitleaks}" git "$(git rev-parse --absolute-git-dir)" --no-banner --redact --config "$rules" \
+    --ignore-gitleaks-allow --gitleaks-ignore-path /dev/null/none

@@ -37,14 +37,15 @@ installs [`.githooks/pre-push`](.githooks/pre-push) from `main` to run them on e
 hook checks every commit being pushed that `main` does not have yet, with its message and names, and the message of an
 annotated tag, read from git rather than from the working tree, with the hidden-text check as it is on `main`, never
 the copy in a branch, because a pull request that changed the check would otherwise pass itself. If main's copy cannot
-be read, or a ref being pushed does not point to a commit, the push is refused. A change to the check, the hook,
-`AGENTS.md` or `GEMINI.md` is read line by line by a maintainer before it is merged.
+be read, or a ref being pushed does not point to a commit, is not a branch or a tag, or has a name with characters other
+than letters, digits and `._/-`, the push is refused. A change to the check, the hook, `AGENTS.md` or `GEMINI.md` is
+read line by line by a maintainer before it is merged.
 
 | Risk | Check |
 |---|---|
-| A file hides text from a reader: invisible or direction-changing characters (in its text, its name, or a commit or tag message), comments, declarations, link reference definitions, code fence info strings, hidden or scripted elements and inline styles in Markdown and HTML, other markup formats GitHub renders, anything in an SVG beyond the elements, attributes and plain values this repository's drawings use, text an SVG does not draw visibly, NUL bytes, symbolic links. What it cannot see (text hidden by its colour, its position or a font, words in alt text or an SVG title, meaning hidden in plain words) is left to the maintainer who reads every changed line; its docstring lists it | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I - --rev <commit>` |
-| A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script: the only such files allowed are the root `AGENTS.md` and `GEMINI.md` |
-| A secret is committed | a gitleaks scan of the history |
+| A file hides text from a reader: invisible or direction-changing characters (in its text, its name, or a commit or tag message), tabs and line breaks in file names, runs of 200 spaces or more, comments, declarations, character references to invisible characters or to none, link reference definitions (footnotes too), code fence info strings other than a short list of language names, hidden or scripted elements, inline styles and `javascript:` links in Markdown and HTML, other markup formats GitHub renders, anything in an SVG beyond the elements, attributes and plain values this repository's drawings use, text an SVG does not draw visibly as far as its size, transforms, paint, dashes, opacity and the image's own size tell, NUL bytes, symbolic links, submodules. It is strict on purpose, so harmless things are flagged too (an emoji joined with a zero-width joiner, a footnote, a fence labelled `js`, an SVG saved by Inkscape, a file named `RULES.md` or `MEMORY.md` in any folder) and are written another way. What it cannot see is left to the maintainer who reads every changed line: text hidden by its colour, its position, another shape or a font; words in attributes (alt, aria-label, class, id, data-), in an SVG title and in the titles of Markdown links; the inside of images, PDFs, fonts and archives, which it does not open; a Git LFS pointer in place of a file; unassigned characters outside plane 14, which fonts draw as a box; and meaning hidden in plain words. Its docstring lists all of it | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I - --rev <commit>` |
+| A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script, by the file and folder names the agents of question 001 document, in any case: the only such files allowed are the root `AGENTS.md` and `GEMINI.md`. An agent's new name is caught once it is on the list |
+| A secret is committed | a gitleaks scan of the whole history with gitleaks's default rules: a `.gitleaks.toml`, a `.gitleaksignore` or a `gitleaks:allow` comment in a branch cannot switch a rule off |
 
 **Guidance.** Agents usually follow it, and nothing forces them to.
 
@@ -66,7 +67,13 @@ whatever it does.
   headless Debian or Ubuntu server, five libraries through apt, check each as above, and install them under
   `~/.local/opt`. None of it needs root.
 - Check a pull request before you check it out, and before an AI agent opens its checkout: agent configuration files in
-  it (instructions, settings, hooks, MCP servers) would be loaded as soon as the agent starts. `git fetch origin
-  pull/<number>/head` and then `git show origin/main:scripts/check_hidden_text.py | python3 -I - --rev FETCH_HEAD` list
-  them, and any hidden text, without writing the pull request's files to disk.
+  it (instructions, settings, hooks, MCP servers) would be loaded as soon as the agent starts. Check every commit of
+  it, not only the last: a file removed by a later commit stays in the history. These two commands list such files,
+  and any hidden text, without writing the pull request's files to disk:
+
+  ```sh
+  git fetch origin main "pull/<number>/head:refs/pr/<number>"
+  for c in $(git rev-list refs/pr/<number> --not origin/main); do
+    git show origin/main:scripts/check_hidden_text.py | python3 -I - --rev "$c"; done
+  ```
 - If you point an AI agent at this repository, keep its permission prompts on: the data holds text written by strangers.
