@@ -147,7 +147,7 @@ which section gathers the mechanisms (the file `data/umbrella-coded-20261210.tsv
 gave "customize" 10 vendors and "configuration" 8, and among the 14 added agents it put "configuration" ahead, 6 to 4;
 under the rule the order among them is reversed (5 to 2). Requiring at least one, two, three, four or five kinds under
 the label, with the kinds the script finds (corrected where the coder recorded a misreading), gives "customize" 13, 13,
-11, 11 and 8 vendors, "extend" 9, 8, 6, 6 and 4, and "configuration" 11, 7, 5, 2 and 2: "customize" leads at every
+11, 11 and 7 vendors, "extend" 9, 8, 6, 6 and 4, and "configuration" 11, 7, 5, 2 and 2: "customize" leads at every
 threshold. Two of the five clear uses of "configuration", Mistral Vibe's and Hermes Agent's, rest on the headings of a
 settings page rather than on a navigation group; their llms.txt indexes list the mechanisms elsewhere (Mistral Vibe's as
 pages beside "Configuration", Hermes Agent's under "Core Features"), so without them the count is 3. VS Code and GitHub
