@@ -61,7 +61,7 @@ python3 scripts/term_usage.py --no-github --out /tmp/term-usage.json  # without 
 python3 scripts/usage_table.py /tmp/term-usage.json                   # the table used in the text
 ```
 
-For question 001 there are four more measurements and two videos, each rerun from the data:
+For question 001 there are four more measurements, two videos and a formal model, each rerun from the data:
 
 ```sh
 python3 scripts/arxiv_entries.py --out /tmp/arxiv-entries.json        # M2: every arXiv entry behind six umbrella phrases
@@ -76,6 +76,7 @@ python3 scripts/agent_files.py --out /tmp/agent-files.json            # M5: each
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
 001-what-is-it-called/simulation/four-meanings/render.sh              # the video of M2 (Blender; about 30 minutes)
 001-what-is-it-called/simulation/one-layer/render.sh                  # the video of M4 and M5 (about 1 hour)
+(cd 001-what-is-it-called/formal && PATH="$(sh install-lean.sh):$PATH" lake build && python3 -I check.py)  # proofs
 ```
 
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
@@ -117,6 +118,7 @@ See [`CITATION.cff`](../../CITATION.cff) at the root of the repository, or cite 
 | `NNN-*/references-*.bib` | BibTeX citations for every source, under the keys used in the text |
 | `NNN-*/data/` | raw measurements, as produced by the scripts |
 | `NNN-*/simulation/` | short videos rendered from the question's data files, one folder each, with their pinned tools |
+| `NNN-*/formal/` | the question's formal model, with its theorems checked in Lean 4 |
 | `scripts/` | the code that produced the measurements, the citations and the README hero |
 | `docs/hero.svg` | the README hero, drawn to scale from the question 001 sense labels by `scripts/readme_hero.py` |
 | `logo/` | the project mark, light and dark |
@@ -146,4 +148,5 @@ together, and keeps every number in the text traceable to one of them.
 - Text, figures and data: [Creative Commons Attribution 4.0](LICENSE-TEXT) (CC BY 4.0). Quotations in the data (snippets
   of vendors' documentation, arXiv titles and abstracts) remain their authors'; the licence covers our selection, coding
   and text.
-- Code (`scripts/` and the `.py` and `.sh` files in `NNN-*/simulation/`): [Apache License 2.0](LICENSE).
+- Code (`scripts/`, the `.py` and `.sh` files in `NNN-*/simulation/`, and `NNN-*/formal/` except its README):
+  [Apache License 2.0](LICENSE).

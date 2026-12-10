@@ -34,7 +34,9 @@ that code and the live settings.
   in `requirements.txt`; the five Debian libraries Blender needs on a headless server come through apt, which checks
   them against the distribution's signed index. See
   [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh) and
-  [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt).
+  [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt). The Lean 4
+  release for the formal model is checked against the release's SHA-256 recorded in
+  [`install-lean.sh`](research/agent-configuration/001-what-is-it-called/formal/install-lean.sh).
 - **A measurement script is led off to another site.** It requests only HTTPS URLs and refuses a redirect to plain HTTP
   before following it; it follows an index's links only on the vendor's own host, stores where each redirect ended, and
   reads at most 200 MB of a response, marking any it cut short. See

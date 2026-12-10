@@ -1,7 +1,7 @@
 # 001. What is it, and what is it called?
 
 *Question asked 10 December 2026. Answered the same day. Sources: [sources.md](sources.md). Raw data: [data/](data/).
-Videos: [simulation/](simulation/).*
+Videos: [simulation/](simulation/). Formal model, checked in Lean: [formal/](formal/).*
 
 ## The question
 
@@ -87,6 +87,24 @@ Skills load about 100 tokens of name and description per skill at start, the bod
 the skill is used, and resources only when needed (S2). Codex stops adding AGENTS.md text at 32 KiB by default (V2).
 Claude Code cuts a skill's listing at 1,536 characters (V1). Size and load timing are properties of this configuration
 in a way they never are for a settings file.
+
+**1.5 The same facts as a formal model, checked in Lean.** Write an agent's configuration as the set C of items its
+harness reads, each with a kind that belongs to one of P5's four parts, and let the controls be the kinds of T4:
+settings, permissions, sandbox rules and hooks. An Agent Plugins 1.0 package P holds only skills and MCP servers, so
+none of its items is a control. From these definitions, [formal/](formal/) proves in Lean 4:
+
+- A plugin is never the whole configuration. If C holds a control, then C ⊄ P, and after installing P, P ⊊ C ∪ P. No
+  family of plugins, of any size, covers C either.
+- No stable part of AGENTS.md, Agent Skills, MCP or Agent Plugins defines a control; the only control any of them
+  defines is Agent Skills' experimental `allowed-tools`.
+- The two halves of 1.3 compose differently. The same set of instruction files, read in another order, gives the model
+  another input; settings, with one per scope and key, resolve alike in every order.
+- A managed setting wins over everything else the harness reads, so no plugin can change it.
+
+A configuration is therefore more than a set: its guidance is a sequence, and its settings are a map resolved by an
+order of scopes. Lean checks the deductions, not the premises. The kinds, what each standard defines and the precedence
+rule come from the sources quoted above, and the counts in section 2 are measurements.
+[formal/README.md](formal/README.md) lists the ten theorems and how to check them.
 
 **What it is, then.** One layer: the files and settings, written by people, that a harness reads. It has two halves that
 behave differently, **guidance** (text for the model, probabilistic, concatenated, budgeted) and **controls** (values

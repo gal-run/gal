@@ -1,0 +1,5 @@
+name = "agent-configuration"
+defaultTargets = ["AgentConfiguration"]
+
+[[lean_lib]]
+name = "AgentConfiguration"
