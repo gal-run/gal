@@ -43,6 +43,16 @@ python3 scripts/term_usage.py --no-github --out /tmp/term-usage.json  # without 
 python3 scripts/usage_table.py /tmp/term-usage.json                   # the table used in the text
 ```
 
+For question 001 there are two more measurements and the sense coding of M2:
+
+```sh
+python3 scripts/arxiv_entries.py --out /tmp/arxiv-entries.json        # M2: every arXiv entry behind six umbrella phrases
+python3 scripts/code_senses.py sheet /tmp/arxiv-entries.json > /tmp/kwic.jsonl
+python3 scripts/code_senses.py code /tmp/kwic.jsonl --model claude-sonnet-5-5 > /tmp/coder-b.tsv   # needs `claude` signed in
+python3 scripts/code_senses.py agree 001-what-is-it-called/data/senses-coder-a-20261210.tsv /tmp/coder-b.tsv
+python3 scripts/vendor_docs.py --out /tmp/vendor-docs.json            # M3: vendor documentation snapshot
+```
+
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
 
 ## Method

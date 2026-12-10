@@ -76,6 +76,8 @@ the harness, deterministic, overridden by precedence), plus tools, loop shape an
 
 The umbrella word each vendor's own documentation uses for the whole set (13 vendors loaded; Cursor and JetBrains could
 not be loaded and are not counted; V1 to V13):
+The pages were snapshotted by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) (M3: hashes and word counts, not the
+pages); on the same pages "configur*" is the more frequent word for 7 of the 13 vendors and "customiz*" for 5.
 
 | Umbrella word family | Used as the umbrella | Used, but weakly |
 |---|---|---|
@@ -147,8 +149,9 @@ Measured 2026-12-10T08:29:38Z to 2026-12-10T08:37:24Z. arXiv: computer-science c
 
 What the numbers say, read together with the sample titles stored in the data file:
 
-- **"Agent configuration" is the umbrella phrase research uses, and its use quadrupled in 2026** (43 papers in 2025, 173 in
-  2026). The 2026 titles are about exactly this subject: "Instruction Adherence in Coding Agent **Configuration Files**"
+- **"Agent configuration" is the umbrella phrase research uses for this layer, but most of its uses mean something else**
+  (section 2.5): of 173 papers in 2026, 31 use it for the configuration layer, against 1 for "agent customization". The
+  layer uses rose from 8 in 2025 to 31 in 2026, and from 1 to 16 in papers about coding agents. Examples: "Instruction Adherence in Coding Agent **Configuration Files**"
   (P6), "Who Delegates to AI? Evidence from **Agent Configurations** in Github" (P8), "Agentic **Configuration Management**"
   (P7). P9, "Scanning the Harness: **Configuration** Exposures in AI Coding-Agent Supply Chains", uses the two words exactly
   as this paper proposes: the harness is the program, the instructions, skills, hooks, tool-server declarations and
@@ -160,7 +163,8 @@ What the numbers say, read together with the sample titles stored in the data fi
   Hacker News mentions; "harness engineering" from 2 to 334 on Hacker News. "Context engineering" peaked on Hacker News in
   2025 (478) and fell in 2026 (357). The practice is being renamed from context to harness, which matches section 1: the
   practice now covers controls, not only context.
-- **"Harness configuration" appeared in 2026** (0 papers before, 54 in 2026): researchers are already pairing the two words.
+- **"Harness configuration" appeared in 2026** (0 papers before, 54 in 2026), but 45 of its 50 literal uses mean a pairing
+  of model and harness in a benchmark ("18 model-harness configurations"), not the files people write (section 2.5).
 
 Limits of this measurement:
 
@@ -172,6 +176,49 @@ Limits of this measurement:
   configuration" are on this subject; the counts are still upper bounds.
 - **GitHub repository counts are weak evidence.** GitHub's search is fuzzy and counts every repository that mentions the
   words anywhere in a README (479,139 for "agent skills"). They are kept for completeness and not used in the argument.
+
+### 2.5 What the phrases actually mean
+
+Counts overstate use. arXiv matches word stems and a phrase can mean other things, so every 2025 and 2026 arXiv entry
+matching six umbrella phrases was downloaded ([`scripts/arxiv_entries.py`](../scripts/arxiv_entries.py), M2: 378
+entries, 372 unique) and each literal use (329) was coded for its sense from a window of text around it, using a
+written [codebook](../scripts/codebook-sense.md): **C** the configuration layer, **S** a setup or experimental condition,
+**M** a multi-agent structure, **O** other. Two coders labelled all uses independently (the assistant that ran this
+study, and a separate headless Claude Sonnet run that saw only the codebook and the windows): 90.9% agreement, Cohen's
+kappa 0.86 for the sense and 0.83 for the coding-agent flag. Every disagreement was then resolved against the full
+abstract. The labels are in [`data/`](data/) (coder A, coder B, adjudicated).
+
+| Phrase | Year | arXiv hits | literal uses | C layer | S setup | M multi-agent | O other | C share |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| agent configuration | 2025 | 43 | 39 | 8 | 10 | 18 | 3 | 21% |
+| agent configuration | 2026 | 173 | 160 | 31 | 97 | 28 | 4 | 19% |
+| agent customization | 2025 | 3 | 1 | 1 | 0 | 0 | 0 | 100% |
+| agent customization | 2026 | 5 | 2 | 1 | 0 | 0 | 1 | 50% |
+| harness configuration | 2026 | 54 | 50 | 5 | 45 | 0 | 0 | 10% |
+| agent extensions | 2025 | 19 | 5 | 0 | 0 | 3 | 2 | 0% |
+| agent extensions | 2026 | 19 | 10 | 1 | 1 | 1 | 7 | 10% |
+| agent setup | 2025 | 21 | 21 | 1 | 5 | 13 | 2 | 5% |
+| agent setup | 2026 | 32 | 32 | 1 | 17 | 11 | 3 | 3% |
+| AI configuration | 2025 | 1 | 1 | 1 | 0 | 0 | 0 | 100% |
+| AI configuration | 2026 | 8 | 8 | 2 | 2 | 1 | 3 | 25% |
+
+So "agent configuration" refers to the layer more often than any other umbrella phrase (31 uses in 2026, against 1 for
+"agent customization"), and increasingly for coding agents, but about four in five of its uses name an experimental
+setup ("we evaluate 11 agent configurations from four model families") or a multi-agent structure. That collision is
+real and is counted against the word in section 3.
+
+### 2.6 What the open standards cover
+
+| Part of the layer | Open standard |
+|---|---|
+| instruction files (guidance) | AGENTS.md (S1) |
+| skills (guidance, with scripts) | Agent Skills (S2) |
+| tool servers | MCP (S3) |
+| a package of skills and MCP servers | Agent Plugins 1.0 (S4, S7): "exactly two component types"; commands, hooks, agents, rules and LSP servers "remain too client-specific"; installation, distribution, policy and permissions stay with each client |
+| commands, rules, subagents, custom agents | none |
+| settings, permissions, sandbox, hooks (the controls half) | none |
+
+Agent Plugins standardizes the package, not what is in it beyond skills and MCP. No open standard covers the controls.
 
 ## 3. What it should be called
 
@@ -198,7 +245,7 @@ Set before choosing, from section 1:
 | extensions | yes | no: VS Code and Gemini CLI extensions are packages | no | Claude Code only | weak | no |
 | harness | yes | no: the harness is the program that **reads** the files (P5) | yes | rising fast | medium | the name of the **runtime and the practice**, not of what people write |
 | customization(s) | yes | partly: also means themes and key bindings (Zed's "Customization" section) | yes | the most common vendor word (6 clear uses of 13, 8 with weak ones), but almost unused elsewhere: 5 papers and 5 HN mentions in 2026 | weak: it suggests a personal tweak, and nobody speaks of reviewing or releasing customizations | the strongest alternative |
-| **configuration** | yes: P4's eight configuration mechanisms include hooks, settings and MCP | partly: Claude Code's "Configuration" section means settings only, and "agent configuration" also has an older multi-agent meaning (section 2.4) | yes | the umbrella phrase of 2026 research (173 papers, P4, P6 to P9); 2 clear vendor uses (Codex, Gemini CLI) | **strong**: configuration management, configuration as code, version-controlled configuration | **recommended** |
+| **configuration** | yes: P4's eight configuration mechanisms include hooks, settings and MCP | partly: Claude Code's "Configuration" section means settings only, and about four in five uses of "agent configuration" in papers mean an experimental setup or a multi-agent structure (section 2.5) | yes | the umbrella phrase of 2026 research (173 papers, P4, P6 to P9); 2 clear vendor uses (Codex, Gemini CLI) | **strong**: configuration management, configuration as code, version-controlled configuration | **recommended** |
 
 ### 3.3 Answer
 
@@ -226,6 +273,9 @@ for it. The person most often credited with "harness engineering" (W1) built Ter
   vendor counts.
 - **"Configuration" already means "settings" inside Claude Code**, the most-used agent in P4's sample (1,297 of 2,853
   repositories). Readers from that tool may hear "settings only". The definition above has to travel with the word.
+- **Most uses of "agent configuration" in papers mean something else** (81% in 2026, section 2.5): an experimental
+  setup or a multi-agent structure. The term has to travel with its definition, and papers describing experimental
+  conditions would help readers by saying "setup" or "model-harness pair" instead.
 - **"Harness engineering" is rising fastest** (section 2.4) and the leading paper adopted it. It names the practice well;
   it does not name the files, which is why both terms are kept.
 
@@ -238,7 +288,8 @@ for it. The person most often credited with "harness engineering" (W1) built Ter
 
 ## 4. What this means for the next questions
 
-Section 1.3 already shapes question 006: **a standard for the guidance half can fix file names, locations, formats and
+Section 2.6 shows that the controls half is exactly the part no open standard covers, and Agent Plugins packages only
+skills and MCP servers: a package format cannot make portable what the layer beneath it does not define. Section 1.3 already shapes question 006: **a standard for the guidance half can fix file names, locations, formats and
 load order, but it cannot guarantee an effect**, because the model settles conflicts. Only the controls half can be given
 guaranteed semantics. Question 002 builds the taxonomy of mechanisms on the four harness parts used here.
 

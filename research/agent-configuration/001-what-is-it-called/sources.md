@@ -35,6 +35,7 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 | S4 | Agent Plugins 1.0.0 (plugin.json + skills/ + mcp.json), 6 Aug 2026 | Independent technical steering committee, no foundation named | [agent-plugins.org](https://agent-plugins.org/), [spec repository](https://github.com/agentplugins/agent-plugins-spec) |
 | S5 | AAIF formation (MCP, goose, AGENTS.md), Dec 2025 | Linux Foundation | [press release](https://www.linuxfoundation.org/press/linux-foundation-announces-the-formation-of-the-agentic-ai-foundation) |
 | S6 | AAIF project list | Agentic AI Foundation | [aaif.io/projects](https://aaif.io/projects) |
+| S7 | J. Hefner, *Introducing Agent Plugins*, Vercel blog, 6 Aug 2026: "a common format for packaging Agent Skills and MCP servers into distributable plugins"; "Other components, such as commands, hooks, and agents, remain with clients"; refined with AWS, Anysphere, GitHub, Microsoft and OpenAI | Vercel (announcement of S4) | [vercel.com/blog/introducing-agent-plugins](https://vercel.com/blog/introducing-agent-plugins) |
 
 ## Vendor primary documentation (how configuration is loaded, and the umbrella word)
 
@@ -53,7 +54,7 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 | V11 | goose | [context engineering](https://goose-docs.ai/docs/guides/context-engineering/) |
 | V12 | OpenCode | [config](https://opencode.ai/docs/config), [instructions](https://opencode.ai/docs/instructions) |
 | V13 | Factory | [docs](https://docs.factory.com/) |
-| — | Cursor, JetBrains | NOT LOADED: cursor.com/docs answered 308 to another host; jetbrains.com/help returned no content. Not counted. |
+| — | Cursor, JetBrains | NOT CODED: on the first reading cursor.com/docs answered 308 to another host and jetbrains.com/help returned no content; the M3 snapshot later fetched both, but they return too little text to code (about 4,000 to 5,000 characters, rendered by JavaScript). Not counted. |
 
 ## Practitioner writing on the practice words
 
@@ -71,3 +72,5 @@ P6 to P9 were found through the sample titles of measurement M1 and only their a
 | # | What | File |
 |---|---|---|
 | M1 | Phrase counts in arXiv (computer science), Hacker News and GitHub repositories, 20 candidate terms | [`data/term-usage-20261210.json`](data/term-usage-20261210.json), made by [`scripts/term_usage.py`](../scripts/term_usage.py) |
+| M2 | Every 2025 and 2026 arXiv entry behind six umbrella phrases (378 entries, 372 unique; CC0 metadata), and the sense of each of the 329 literal uses, coded by two coders against a written codebook, then adjudicated | [`data/arxiv-entries-20261210.json`](data/arxiv-entries-20261210.json) by [`scripts/arxiv_entries.py`](../scripts/arxiv_entries.py); codebook [`scripts/codebook-sense.md`](../scripts/codebook-sense.md); labels [`data/senses-coder-a-20261210.tsv`](data/senses-coder-a-20261210.tsv), [`data/senses-coder-b-20261210.tsv`](data/senses-coder-b-20261210.tsv), [`data/senses-adjudicated-20261210.tsv`](data/senses-adjudicated-20261210.tsv); sheet and coder B by [`scripts/code_senses.py`](../scripts/code_senses.py) |
+| M3 | Snapshot of the 13 vendors' documentation pages (22 pages, plus Cursor and JetBrains): SHA-256 of each page, word-family counts, and the headings that contain them; the pages themselves are not stored | [`data/vendor-docs-20261210.json`](data/vendor-docs-20261210.json) by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) |

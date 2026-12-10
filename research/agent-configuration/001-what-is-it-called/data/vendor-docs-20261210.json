@@ -1,0 +1,912 @@
+{
+ "families": {
+  "customiz": "\\bcustomi[sz](?:e|es|ed|ing|ation|ations)\\b",
+  "configur": "\\bconfigur(?:e|es|ed|ing|ation|ations)\\b",
+  "extend/extension": "\\b(?:extend|extends|extending|extension|extensions)\\b",
+  "context engineering": "\\bcontext engineering\\b",
+  "harness": "\\bharness(?:es)?\\b",
+  "settings": "\\bsettings?\\b"
+ },
+ "vendors": {
+  "V1 Claude Code": [
+   {
+    "url": "https://code.claude.com/docs/en/features-overview",
+    "at": "2026-12-10T09:22:44Z",
+    "status": 200,
+    "final_url": "https://code.claude.com/docs/en/features-overview",
+    "sha256": "ba2bda8cab2c9bb050a2043cdd433eea20ffb5d879f8197054f2fecf3c0792da",
+    "title": "Extend Claude Code - Claude Code Docs",
+    "text_chars": 24264,
+    "counts_text": {
+     "customiz": 1,
+     "configur": 3,
+     "extend/extension": 11,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 3
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 0,
+     "extend/extension": 4,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Chrome extension",
+     "Extend Claude Code",
+     "Extend Claude Code - Claude Code Docs"
+    ]
+   },
+   {
+    "url": "https://code.claude.com/docs/en/settings",
+    "at": "2026-12-10T09:22:45Z",
+    "status": 200,
+    "final_url": "https://code.claude.com/docs/en/settings",
+    "sha256": "0b0a1805076282e0348daf1ad3635312728976863390bbd29a268a172b50c41a",
+    "title": "Settings files and precedence - Claude Code Docs",
+    "text_chars": 37011,
+    "counts_text": {
+     "customiz": 2,
+     "configur": 17,
+     "extend/extension": 2,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 255
+    },
+    "counts_structure": {
+     "customiz": 2,
+     "configur": 2,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 36
+    },
+    "structure_lines_with_family_words": [
+     "All settings",
+     "Broken settings in a -p run",
+     "Change a setting",
+     "Change a setting for one session",
+     "Compare the scope of each settings file",
+     "Customize keyboard shortcuts",
+     "Customize status line",
+     "Edit a settings file",
+     "Example settings files",
+     "Exceptions to managed settings precedence",
+     "Find or create your settings files",
+     "Fix a broken settings file",
+     "Keep personal settings out of a repository",
+     "Model configuration",
+     "Organization settings override everything",
+     "Settings",
+     "Settings files and precedence",
+     "Settings files and precedence - Claude Code Docs",
+     "Settings files and who they affect",
+     "Settings in cloud sessions",
+     "Settings precedence",
+     "Share settings with your team",
+     "Team settings override personal settings",
+     "Terminal configuration",
+     "Troubleshoot a setting that doesn’t apply"
+    ]
+   },
+   {
+    "url": "https://code.claude.com/docs/en/memory",
+    "at": "2026-12-10T09:22:46Z",
+    "status": 200,
+    "final_url": "https://code.claude.com/docs/en/memory",
+    "sha256": "51fe4a6011c534a5da8bd42a91a4f205a97ad5eddd393967821d82ea4928b169",
+    "title": "How Claude remembers your project - Claude Code Docs",
+    "text_chars": 49807,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 14,
+     "extend/extension": 5,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 50
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 0,
+     "extend/extension": 2,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Chrome extension",
+     "Extend Claude Code"
+    ]
+   }
+  ],
+  "V2 OpenAI Codex": [
+   {
+    "url": "https://learn.chatgpt.com/codex/customization/overview",
+    "at": "2026-12-10T09:22:48Z",
+    "status": 200,
+    "final_url": "https://learn.chatgpt.com/docs/customization/overview",
+    "sha256": "adc9a1fa9a2bdf773c262aed996200f2980c930e440b2cc022e92a38167fc001",
+    "title": "Customization | ChatGPT Learn",
+    "text_chars": 20838,
+    "counts_text": {
+     "customiz": 9,
+     "configur": 13,
+     "extend/extension": 7,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 2
+    },
+    "counts_structure": {
+     "customiz": 4,
+     "configur": 5,
+     "extend/extension": 4,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Agent configuration",
+     "Configuration",
+     "Customization",
+     "Customization | ChatGPT Learn",
+     "Extend ChatGPT and Codex",
+     "Extend and automate",
+     "Feature Configuration"
+    ]
+   },
+   {
+    "url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+    "at": "2026-12-10T09:22:49Z",
+    "status": 200,
+    "final_url": "https://learn.chatgpt.com/docs/agent-configuration/agents-md",
+    "sha256": "6dec24c7e4d5d2bd3816462e37ce0d9d93db9f1e193954c8c801c78f867bddc9",
+    "title": "Custom instructions with AGENTS.md | ChatGPT Learn",
+    "text_chars": 20766,
+    "counts_text": {
+     "customiz": 6,
+     "configur": 15,
+     "extend/extension": 7,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 2
+    },
+    "counts_structure": {
+     "customiz": 3,
+     "configur": 5,
+     "extend/extension": 4,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Agent configuration",
+     "Configuration",
+     "Customization",
+     "Customize fallback filenames",
+     "Extend ChatGPT and Codex",
+     "Extend and automate",
+     "Feature Configuration"
+    ]
+   },
+   {
+    "url": "https://learn.chatgpt.com/codex/config-file/config-basic",
+    "at": "2026-12-10T09:22:51Z",
+    "status": 200,
+    "final_url": "https://learn.chatgpt.com/docs/config-file/config-basic",
+    "sha256": "23caea01611db587c4eb1b98053aaceeff34e4eb15e52a928ba0aac46ffcaf68",
+    "title": "Config basics | ChatGPT Learn",
+    "text_chars": 22689,
+    "counts_text": {
+     "customiz": 5,
+     "configur": 31,
+     "extend/extension": 9,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 8
+    },
+    "counts_structure": {
+     "customiz": 2,
+     "configur": 8,
+     "extend/extension": 4,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Agent configuration",
+     "Codex configuration file",
+     "Common configuration options",
+     "Configuration",
+     "Configuration precedence",
+     "Customization",
+     "Extend ChatGPT and Codex",
+     "Extend and automate",
+     "Feature Configuration"
+    ]
+   }
+  ],
+  "V3 GitHub Copilot": [
+   {
+    "url": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet",
+    "at": "2026-12-10T09:22:52Z",
+    "status": 200,
+    "final_url": "https://docs.github.com/en/copilot/reference/customization-cheat-sheet",
+    "sha256": "8e4f7b8cbf8de915fa8332e37e8222f87a87094285f9e478868105048972c9ac",
+    "title": "Copilot customization cheat sheet - GitHub Docs",
+    "text_chars": 18495,
+    "counts_text": {
+     "customiz": 31,
+     "configur": 26,
+     "extend/extension": 7,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 12
+    },
+    "counts_structure": {
+     "customiz": 20,
+     "configur": 22,
+     "extend/extension": 6,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 9
+    },
+    "structure_lines_with_family_words": [
+     "Agent Customizations editor in JetBrains IDEs",
+     "All customizations",
+     "CLI configuration directory",
+     "Canvas extensions",
+     "Change settings",
+     "Comparing customizations",
+     "Configure Copilot CLI",
+     "Configure MCP registry",
+     "Configure MCP servers",
+     "Configure access to AI models",
+     "Configure agent runners",
+     "Configure code review",
+     "Configure content exclusion",
+     "Configure custom instructions",
+     "Configure enterprise allowlist",
+     "Configure in IDE",
+     "Configure local sandbox",
+     "Configure network settings",
+     "Configure organization team plugins",
+     "Configure runners",
+     "Configure secrets and variables",
+     "Configure toolsets",
+     "Configuring agent settings",
+     "Copilot customization cheat sheet",
+     "Copilot customization cheat sheet - GitHub Docs",
+     "Create CLI extensions",
+     "Custom agents configuration",
+     "Customization Locations",
+     "Customization cheat sheet",
+     "Customization library",
+     "Customizations",
+     "Customize Actions environment",
+     "Customize Copilot",
+     "Customize Copilot CLI",
+     "Customize Copilot overview",
+     "Customize cloud agent",
+     "Customize code review",
+     "Customize the GitHub Copilot app",
+     "Customize the firewall",
+     "Deploy managed settings"
+    ]
+   },
+   {
+    "url": "https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations",
+    "at": "2026-12-10T09:22:54Z",
+    "status": 200,
+    "final_url": "https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations",
+    "sha256": "5593f0cc09ab89a8ca12a35c64f36c33fb789159871c39e6f5006719794c8e63",
+    "title": "Comparing Copilot customization features - GitHub Docs",
+    "text_chars": 28418,
+    "counts_text": {
+     "customiz": 32,
+     "configur": 32,
+     "extend/extension": 27,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 9
+    },
+    "counts_structure": {
+     "customiz": 19,
+     "configur": 22,
+     "extend/extension": 13,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 9
+    },
+    "structure_lines_with_family_words": [
+     "All customizations",
+     "CLI configuration directory",
+     "Canvas extensions",
+     "Change settings",
+     "Comparing Copilot customization features",
+     "Comparing Copilot customization features - GitHub Docs",
+     "Comparing customizations",
+     "Configure Copilot CLI",
+     "Configure MCP registry",
+     "Configure MCP servers",
+     "Configure access to AI models",
+     "Configure agent runners",
+     "Configure code review",
+     "Configure content exclusion",
+     "Configure custom instructions",
+     "Configure enterprise allowlist",
+     "Configure in IDE",
+     "Configure local sandbox",
+     "Configure network settings",
+     "Configure organization team plugins",
+     "Configure runners",
+     "Configure secrets and variables",
+     "Configure toolsets",
+     "Configuring agent settings",
+     "Create CLI extensions",
+     "Custom agents configuration",
+     "Customization Locations",
+     "Customization cheat sheet",
+     "Customization library",
+     "Customizations",
+     "Customize Actions environment",
+     "Customize Copilot",
+     "Customize Copilot CLI",
+     "Customize Copilot overview",
+     "Customize cloud agent",
+     "Customize code review",
+     "Customize the GitHub Copilot app",
+     "Customize the firewall",
+     "Deploy managed settings",
+     "Enterprise configuration"
+    ]
+   }
+  ],
+  "V4 VS Code": [
+   {
+    "url": "https://code.visualstudio.com/docs/copilot/customization/overview",
+    "at": "2026-12-10T09:22:55Z",
+    "status": 200,
+    "final_url": "https://code.visualstudio.com/docs/agent-customization/overview",
+    "sha256": "cbb8c337954334a19fbcf5254fa347de000dd60eba98044b33752ff89cc66930",
+    "title": "Customize agents for your workflow",
+    "text_chars": 31690,
+    "counts_text": {
+     "customiz": 148,
+     "configur": 34,
+     "extend/extension": 21,
+     "context engineering": 2,
+     "harness": 33,
+     "settings": 17
+    },
+    "counts_structure": {
+     "customiz": 33,
+     "configur": 14,
+     "extend/extension": 14,
+     "context engineering": 2,
+     "harness": 5,
+     "settings": 10
+    },
+    "structure_lines_with_family_words": [
+     "AI Settings",
+     "Agent Customization",
+     "Agent Customizations editor",
+     "Agent Harnesses",
+     "Choose a customization scope",
+     "Choose an Agent Harness",
+     "Choose and Configure Models",
+     "Choose how to customize",
+     "Configure Agent Sandboxing",
+     "Configure the Agents Window",
+     "Configure the editor",
+     "Context Engineering Workflow",
+     "Create a customization",
+     "Customization File References",
+     "Customizations",
+     "Customize agents for your workflow",
+     "Customize and Coordinate Agents",
+     "Customize and Extend",
+     "Debug Configuration",
+     "Default Settings",
+     "Discover and install existing customizations (Preview)",
+     "Evaluate and improve customization files (Preview)",
+     "Extension Docs",
+     "Extension Marketplace",
+     "Extension Runtime Security",
+     "Extensions",
+     "MCP Configuration",
+     "Manage AI Settings",
+     "Manage canvas extensions",
+     "Manage customizations for remote sessions",
+     "Manage existing customizations",
+     "Migrate Existing Customizations",
+     "Network Configuration",
+     "Open customization pages with deep links",
+     "Reuse customizations across harnesses",
+     "Settings",
+     "Settings Sync",
+     "Troubleshoot customization issues",
+     "Use customizations in a monorepo",
+     "Verify a customization"
+    ]
+   }
+  ],
+  "V5 Gemini CLI": [
+   {
+    "url": "https://geminicli.com/docs",
+    "at": "2026-12-10T09:23:00Z",
+    "status": 200,
+    "final_url": "https://geminicli.com/docs/",
+    "sha256": "ba5834b5200a1afb8aa7bb7cb8aac9c346f20d79de6c44d46c232ee704d59ba4",
+    "title": "Gemini CLI documentation | Gemini CLI",
+    "text_chars": 8358,
+    "counts_text": {
+     "customiz": 2,
+     "configur": 16,
+     "extend/extension": 12,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 8
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 11,
+     "extend/extension": 7,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 4
+    },
+    "structure_lines_with_family_words": [
+     "About Extensions",
+     "Browse extensions",
+     "Configuration",
+     "Configuration reference",
+     "Developer guide: Build extensions",
+     "Enterprise configuration",
+     "Extensions",
+     "Model configuration",
+     "Settings"
+    ]
+   }
+  ],
+  "V6 Kiro": [
+   {
+    "url": "https://kiro.dev/docs",
+    "at": "2026-12-10T09:23:02Z",
+    "status": 200,
+    "final_url": "https://kiro.dev/docs/",
+    "sha256": "8919b6ce6380c0fc243baf4962926d319fb438bd2b2a44d68554c7fb48158d13",
+    "title": "Docs - Kiro",
+    "text_chars": 5702,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 6,
+     "extend/extension": 3,
+     "context engineering": 0,
+     "harness": 3,
+     "settings": 3
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 0,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": []
+   },
+   {
+    "url": "https://kiro.dev/docs/configuration/",
+    "at": "2026-12-10T09:23:05Z",
+    "status": 200,
+    "final_url": "https://kiro.dev/docs/configuration/",
+    "sha256": "553a20465b646aca19be450b27d9ec16a5be184a2000f744fc543dc503ea4c55",
+    "title": "Configuration scopes - Features - Docs - Kiro",
+    "text_chars": 9883,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 42,
+     "extend/extension": 2,
+     "context engineering": 0,
+     "harness": 1,
+     "settings": 17
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 5,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Apply cloud configuration to local sessions",
+     "Configuration scopes",
+     "Configuration scopes - Features - Docs - Kiro",
+     "Inspect configuration in V3"
+    ]
+   },
+   {
+    "url": "https://kiro.dev/docs/steering/",
+    "at": "2026-12-10T09:23:06Z",
+    "status": 200,
+    "final_url": "https://kiro.dev/docs/steering/",
+    "sha256": "517d0b01f268f56ff637acaabfcf33df524650136bfa7b813343e0554511b6d8",
+    "title": "Steering - Features - Docs - Kiro",
+    "text_chars": 16098,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 12,
+     "extend/extension": 2,
+     "context engineering": 0,
+     "harness": 1,
+     "settings": 3
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 0,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": []
+   }
+  ],
+  "V7 Devin Desktop": [
+   {
+    "url": "https://docs.devin.ai/desktop/devin-local/customizations",
+    "at": "2026-12-10T09:23:07Z",
+    "status": 200,
+    "final_url": "https://docs.devin.ai/desktop/devin-local/customizations",
+    "sha256": "f84be084448e01e9aea4df220a3c8e1f7496e5497e3fa63e79a93d34ff870043",
+    "title": "Devin Local Customizations",
+    "text_chars": 11125,
+    "counts_text": {
+     "customiz": 13,
+     "configur": 9,
+     "extend/extension": 3,
+     "context engineering": 0,
+     "harness": 1,
+     "settings": 3
+    },
+    "counts_structure": {
+     "customiz": 5,
+     "configur": 2,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configuration",
+     "Customizations",
+     "Customize",
+     "Devin Local Customizations"
+    ]
+   }
+  ],
+  "V8 Cline": [
+   {
+    "url": "https://docs.cline.bot/customization/cline-rules",
+    "at": "2026-12-10T09:23:10Z",
+    "status": 200,
+    "final_url": "https://docs.cline.bot/customization/cline-rules",
+    "sha256": "c06b398bca6ba418d10bc6a99f2516d8a3c93c2b93be16b58216d57b3f89caa1",
+    "title": "Rules - Cline",
+    "text_chars": 14803,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 5,
+     "extend/extension": 1,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 2,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configurations"
+    ]
+   }
+  ],
+  "V9 Amp": [
+   {
+    "url": "https://ampcode.com/manual",
+    "at": "2026-12-10T09:23:11Z",
+    "status": 200,
+    "final_url": "https://ampcode.com/docs",
+    "sha256": "191dc21d956c964bda1fd4086d0bcc25e8edbab5cea5319f850fe02111f93dc2",
+    "title": "Introduction | Amp Docs",
+    "text_chars": 3411,
+    "counts_text": {
+     "customiz": 2,
+     "configur": 1,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 2,
+     "configur": 1,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configuration",
+     "Customize",
+     "Customizing Orbs"
+    ]
+   }
+  ],
+  "V10 Zed": [
+   {
+    "url": "https://zed.dev/docs/ai",
+    "at": "2026-12-10T09:23:13Z",
+    "status": 200,
+    "final_url": "https://zed.dev/docs/ai/overview",
+    "sha256": "4a7254e9c4bc0f75deab44dfbe9208e3ba20c0ae48f3143bd486fde78a0d3522",
+    "title": "Overview | AI in Zed",
+    "text_chars": 4971,
+    "counts_text": {
+     "customiz": 1,
+     "configur": 5,
+     "extend/extension": 13,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 2
+    },
+    "counts_structure": {
+     "customiz": 1,
+     "configur": 2,
+     "extend/extension": 13,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 2
+    },
+    "structure_lines_with_family_words": [
+     "Agent Server Extensions",
+     "Agent Settings",
+     "All Settings",
+     "Configure AI",
+     "Configuring Languages",
+     "Customization",
+     "Debugger Extensions",
+     "Developing Extensions",
+     "Extension Capabilities",
+     "Extensions",
+     "Icon Theme Extensions",
+     "Installing Extensions",
+     "Language Extensions",
+     "MCP Server Extensions",
+     "Publishing Your Extension",
+     "Snippets Extensions",
+     "Theme Extensions",
+     "Updating an Extension"
+    ]
+   }
+  ],
+  "V11 goose": [
+   {
+    "url": "https://goose-docs.ai/docs/guides/context-engineering/",
+    "at": "2026-12-10T09:23:14Z",
+    "status": 200,
+    "final_url": "https://goose-docs.ai/docs/guides/context-engineering/",
+    "sha256": "6d516fe06daa3c1681b03a7b1304f34223f2c1ae92ca9617a192bf54d4d81d65",
+    "title": "Context Engineering | goose | Your open source AI agent",
+    "text_chars": 3592,
+    "counts_text": {
+     "customiz": 2,
+     "configur": 2,
+     "extend/extension": 6,
+     "context engineering": 5,
+     "harness": 0,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 1,
+     "configur": 1,
+     "extend/extension": 3,
+     "context engineering": 4,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configuration Files",
+     "Context Engineering",
+     "Context Engineering | goose | Your open source AI agent",
+     "Customizing the Sidebar",
+     "Extension Link Allowlist",
+     "Memory Extension"
+    ]
+   }
+  ],
+  "V12 OpenCode": [
+   {
+    "url": "https://opencode.ai/docs",
+    "at": "2026-12-10T09:23:17Z",
+    "status": 200,
+    "final_url": "https://opencode.ai/docs",
+    "sha256": "b320212b434711e12aab7e668db1859c583878bdb666169b8e1b5db9e8f22f41",
+    "title": "Intro | OpenCode",
+    "text_chars": 3578,
+    "counts_text": {
+     "customiz": 3,
+     "configur": 2,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 1
+    },
+    "counts_structure": {
+     "customiz": 2,
+     "configur": 1,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configure",
+     "Customize"
+    ]
+   },
+   {
+    "url": "https://opencode.ai/docs/config",
+    "at": "2026-12-10T09:23:18Z",
+    "status": 200,
+    "final_url": "https://opencode.ai/docs/config",
+    "sha256": "811b7b2851c3d44f74b7e3dd409980496183ed74b5b223cb8cb4a2728eb737fd",
+    "title": "Config | OpenCode",
+    "text_chars": 17189,
+    "counts_text": {
+     "customiz": 1,
+     "configur": 19,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 20
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 1,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configure"
+    ]
+   },
+   {
+    "url": "https://opencode.ai/docs/instructions",
+    "at": "2026-12-10T09:23:20Z",
+    "status": 200,
+    "final_url": "https://opencode.ai/docs/instructions",
+    "sha256": "2421ba5e1e9b236336f767f50f83c899275b3f38abc107100da62817fe494fc7",
+    "title": "Instructions | OpenCode",
+    "text_chars": 6630,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 7,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 3,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Configuration",
+     "Configure"
+    ]
+   }
+  ],
+  "V13 Factory": [
+   {
+    "url": "https://docs.factory.com/",
+    "at": "2026-12-10T09:23:21Z",
+    "status": 200,
+    "final_url": "https://docs.factory.com/",
+    "sha256": "08807c31b964096344123de0c1159c7558297810e2182ddefa487277120b0cf2",
+    "title": "Welcome to Factory",
+    "text_chars": 3191,
+    "counts_text": {
+     "customiz": 2,
+     "configur": 0,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 2,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 1,
+     "configur": 0,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 1,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Customize the Harness"
+    ]
+   }
+  ],
+  "Cursor (not counted in the paper)": [
+   {
+    "url": "https://cursor.com/docs",
+    "at": "2026-12-10T09:23:22Z",
+    "status": 200,
+    "final_url": "https://docs.grok.com/build",
+    "sha256": "5ea20e390f05c7754c86af612003b1d830de52f526a20a24317759d2f8bc3f7f",
+    "title": "Agents Window overview | SpaceXSI Docs",
+    "text_chars": 4910,
+    "counts_text": {
+     "customiz": 5,
+     "configur": 0,
+     "extend/extension": 1,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 0,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": []
+   }
+  ],
+  "JetBrains (not counted in the paper)": [
+   {
+    "url": "https://www.jetbrains.com/help/ai-assistant/",
+    "at": "2026-12-10T09:23:24Z",
+    "status": 200,
+    "final_url": "https://www.jetbrains.com/help/ai-assistant/about-ai-assistant.html",
+    "sha256": "b4e4d8f0e7cf7694321442323f92fe8162005b8e43e0bb410c51c03c331b1cc8",
+    "title": "About AI Assistant | AI Assistant Documentation",
+    "text_chars": 3946,
+    "counts_text": {
+     "customiz": 0,
+     "configur": 1,
+     "extend/extension": 1,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "counts_structure": {
+     "customiz": 0,
+     "configur": 1,
+     "extend/extension": 0,
+     "context engineering": 0,
+     "harness": 0,
+     "settings": 0
+    },
+    "structure_lines_with_family_words": [
+     "Flexible AI configuration"
+    ]
+   }
+  ]
+ }
+}
