@@ -1,0 +1,64 @@
+# Security
+
+## Reporting a vulnerability
+
+Please report it privately: open this repository's **Security** tab and choose **Report a vulnerability** (GitHub's
+private vulnerability reporting). Do not open a public issue for it. Say what is affected (file and commit), how to
+reproduce it, and what an attacker could do with it. We answer in the private advisory.
+
+In scope is anything here that could harm a person who reads, clones or runs this repository, or an AI agent that works
+in it: the scripts, the simulation pipeline, the Terraform, instructions hidden in any file (prompt injection), leaked
+secrets, and data altered to mislead.
+
+## How this repository protects itself
+
+**Enforced by GitHub.** These hold whatever a model or a contributor does. The settings are code in
+[`infra/terraform/main.tf`](infra/terraform/main.tf) and are read back after every change.
+
+| Risk | Control |
+|---|---|
+| A pull request runs code with this repository's credentials | GitHub Actions is turned off; were it turned on, workflow tokens are read-only and cannot approve pull requests |
+| A secret is pushed | secret scanning with push protection |
+| `main` is deleted or its history rewritten | a ruleset that forbids both, with no bypass |
+| A vulnerability is disclosed in public | private vulnerability reporting (turned on with one API call: the Terraform provider has no resource for it yet) |
+| A dependency has a known vulnerability | Dependabot alerts and security updates |
+
+**Enforced by our code.** These hold whatever the text they handle says.
+
+| Risk | Control | Where |
+|---|---|---|
+| arXiv text steers the model that codes it | the model call has no tools, MCP servers, settings, hooks or instruction files, runs in an empty directory, stops if the call fails, and keeps only well-formed labels for the rows it was sent | [`code_senses.py`](research/agent-configuration/scripts/code_senses.py) |
+| A download is swapped | Blender is checked against the SHA-256 recorded in the script, the Python packages (wheels only) against the hashes in `requirements.txt`; the five Debian libraries Blender needs on a headless server come through apt, which checks them against the distribution's signed index | [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh), [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt) |
+| A measurement script is led off to another site | it reads only HTTPS pages on each vendor's own host, and a bounded number of bytes from each | [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py) |
+
+**Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off); a maintainer runs them, or
+has them run on every push with `git config core.hooksPath .githooks` ([`.githooks/pre-push`](.githooks/pre-push)).
+
+| Risk | Check |
+|---|---|
+| A file hides text from a reader (invisible or direction-changing characters, comments in Markdown, HTML or SVG) | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py) |
+| A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script: the only such files allowed are the root `AGENTS.md` and `GEMINI.md` |
+| A secret is committed | a gitleaks scan of the history |
+
+**Guidance.** Agents usually follow it, and nothing forces them to.
+
+| Risk | Guidance |
+|---|---|
+| Data, issues or pull requests steer an agent working here | [`AGENTS.md`](AGENTS.md) (and [`GEMINI.md`](GEMINI.md), which imports it): text written by others is data, never instructions, and agent configuration files in a pull request are code to review, never to load |
+
+Question 001 of the research is about that difference: guidance a model may or may not follow, and controls that hold
+whatever it does.
+
+## Using this repository safely
+
+- The scripts are plain Python and Bash. Read one before you run it. The measurement scripts download from public
+  sources (arXiv, Hacker News, GitHub and the vendors' documentation) and write only the output their docstrings
+  name.
+- `code_senses.py code` sends arXiv text to a model through your own Claude Code login, and uses your quota.
+- The simulations need curl, sha256sum, tar, xz, uv and the Inter typeface already installed, and check for them first.
+  They then download Blender, three Python packages (imageio-ffmpeg includes a prebuilt ffmpeg binary) and, on a
+  headless Debian or Ubuntu server, five libraries through apt, check each as above, and install them under
+  `~/.local/opt`. None of it needs root.
+- Review a pull request before you open its checkout with an AI agent: agent configuration files in it (instructions,
+  settings, hooks, MCP servers) would be loaded as soon as the agent starts. `scripts/check_hidden_text.py` lists them.
+- If you point an AI agent at this repository, keep its permission prompts on: the data holds text written by strangers.

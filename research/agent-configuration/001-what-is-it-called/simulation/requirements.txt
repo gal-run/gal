@@ -1,0 +1,6 @@
+# Python packages for the simulations' prepare and finish steps, pinned by version and by the SHA-256 of the one wheel
+# that tools.sh installs (CPython 3.12 on Linux x86-64, the only platform the pinned Blender build runs on).
+# Install: uv pip install --require-hashes --only-binary :all: -r requirements.txt
+numpy==2.5.5 --hash=sha256:704d819265e5d1064d932968e9ee85fff2103ccc78c05b878c06943ba27b8507
+pillow==13.0.0 --hash=sha256:42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca
+imageio-ffmpeg==0.8.2 --hash=sha256:4749aa8d7c46c0c194373e97d0dba0b8cee66cd1c4fcea84a91ac37d46f79dc1

@@ -9,7 +9,8 @@
 
 **Measures what shapes an AI coding agent besides its model, and what that layer should be called.**
 
-[Status](#status) · [Reproduce](#reproduce) · [Questions](#the-questions-in-order) · [Layout](#layout) · [Contributing](#contributing)
+[Status](#status) · [Reproduce](#reproduce) · [Questions](#the-questions-in-order) · [Layout](#layout) ·
+[Contributing](#contributing)
 
 <img src="docs/hero.svg" alt="Two bars drawn to scale: of 39 arXiv uses of agent configuration in 2025, 21% mean the configuration layer; of 160 uses in 2026, 19%" width="900">
 
@@ -17,14 +18,15 @@
 
 ## What is Agent Configuration Research?
 
-Every AI coding agent can be shaped by files and settings that people write: instruction files, skills, subagents, commands,
-hooks, MCP servers, permissions, plugins. Every vendor defines them its own way, so moving from one agent to another means
-rewriting them. This research (`research/agent-configuration`) asks, from the bottom up, what these things are, what they should be called, how they
-compose, and whether a common standard for the whole stack is possible or needed. When it has found enough, the foundation
-it points to (specifications and reference code) is built in this repository too.
+Every AI coding agent can be shaped by files and settings that people write: instruction files, skills, subagents,
+commands, hooks, MCP servers, permissions, plugins. Every vendor defines them its own way, so moving from one agent to
+another means rewriting them. This research (`research/agent-configuration`) asks, from the bottom up, what these things
+are, what they should be called, how they compose, and whether a common standard for the whole stack is possible or
+needed. When it has found enough, the foundation it points to (specifications and reference code) is built in this
+repository too.
 
-The research text, the raw data, the code that produced it, and citations and links for every paper and primary source are
-all public.
+The research text, the raw data, the code that produced it, and citations and links for every paper and primary source
+are all public.
 
 ## Contents
 
@@ -69,7 +71,7 @@ python3 scripts/code_senses.py agree 001-what-is-it-called/data/senses-coder-a-2
 python3 scripts/vendor_docs.py --out /tmp/vendor-docs.json            # M3: vendor documentation snapshot
 python3 scripts/standard_adoption.py --out /tmp/adoption.json         # M4: which agents adopt which standard
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
-001-what-is-it-called/simulation/render.sh                            # the video of M2 (Blender; about 30 minutes)
+001-what-is-it-called/simulation/four-meanings/render.sh              # the video of M2 (Blender; about 30 minutes)
 ```
 
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
@@ -110,7 +112,7 @@ See [`CITATION.cff`](../../CITATION.cff) at the root of the repository, or cite 
 | `NNN-*/sources.md` | every paper, specification and documentation page used, with links |
 | `NNN-*/references-*.bib` | BibTeX citations for every source, under the keys used in the text |
 | `NNN-*/data/` | raw measurements, as produced by the scripts |
-| `NNN-*/simulation/` | a short video of one measurement, rendered from its data file (question 001: one light per coded use) |
+| `NNN-*/simulation/` | short videos rendered from the question's data files, one folder each, with their pinned tools |
 | `scripts/` | the code that produced the measurements, the citations and the README hero |
 | `docs/hero.svg` | the README hero, drawn to scale from the question 001 sense labels by `scripts/readme_hero.py` |
 | `logo/` | the project mark, light and dark |

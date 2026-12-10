@@ -10,8 +10,8 @@ The full pages are NOT stored (they belong to the vendors); the hash lets anyone
 Pages that render their text with JavaScript come back nearly empty; the script records the text length so that is
 visible instead of being read as "the word is not used".
 
-Usage:
-  python3 scripts/vendor_docs.py --out data/vendor-docs-YYYYMMDD.json
+Usage (from research/agent-configuration):
+  python3 scripts/vendor_docs.py --out 001-what-is-it-called/data/vendor-docs-YYYYMMDD.json
 """
 from __future__ import annotations
 

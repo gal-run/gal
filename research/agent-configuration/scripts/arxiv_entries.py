@@ -15,8 +15,8 @@ labels that anyone can recompute from the stored text:
 
 arXiv metadata (titles and abstracts) is released under CC0, so storing it is allowed.
 
-Usage:
-  python3 scripts/arxiv_entries.py --out data/arxiv-entries-YYYYMMDD.json
+Usage (from research/agent-configuration):
+  python3 scripts/arxiv_entries.py --out 001-what-is-it-called/data/arxiv-entries-YYYYMMDD.json
 """
 from __future__ import annotations
 

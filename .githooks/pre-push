@@ -1,0 +1,9 @@
+#!/bin/sh
+# Checks before a push, for maintainers who turn them on: git config core.hooksPath .githooks
+# Refuses the push if a tracked file hides text from a reader or is an agent configuration file that agents would load
+# by themselves (scripts/check_hidden_text.py), or if gitleaks finds a secret anywhere in the history. Set GITLEAKS to
+# the gitleaks binary if it is not on PATH.
+set -eu
+cd "$(git rev-parse --show-toplevel)"
+python3 -I scripts/check_hidden_text.py
+"${GITLEAKS:-gitleaks}" git . --no-banner --redact

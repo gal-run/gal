@@ -1,5 +1,6 @@
-# The public monorepo of GAL (everything public around gal-run, one tree). This repository's own settings, as code: the repository, its default-branch protection and its security alerts.
-# Changes to them are made here and applied with Terraform, not in the GitHub settings page.
+# The public monorepo of GAL (everything public around gal-run, one tree). This repository's own settings, as code:
+# the repository, its default-branch protection and its security settings. Changes to them are made here and applied
+# with Terraform, not in the GitHub settings page.
 #
 # The provider token comes from GITHUB_TOKEN in the environment of the run, never from a file. The state backend is
 # configured by the environment as well (backend.tf). Cost: none (a public repository on the organization's plan).
@@ -8,7 +9,14 @@
 #   - the repository, public, issues and discussions on (questions and corrections from readers are part of the method),
 #     wiki and projects off, archived (never deleted) if Terraform ever destroys it;
 #   - the default branch cannot be deleted or force-pushed, with no bypass;
-#   - vulnerability alerts on.
+#   - secret scanning with push protection, vulnerability alerts and Dependabot security updates on;
+#   - GitHub Actions off, so no pull request can run code with this repository's credentials; should Actions ever be
+#     turned on, its token is read-only and cannot approve pull requests.
+#
+# Not here, because the provider has no resource for it yet (pull request integrations/terraform-provider-github#2969,
+# open): private vulnerability reporting, turned on on 10 Dec 2026 with
+#   gh api -X PUT repos/gal-run/gal/private-vulnerability-reporting
+# and read back with the same path and no -X. Move it here when the provider supports it.
 
 terraform {
   required_version = ">= 1.6"
@@ -43,7 +51,7 @@ provider "github" {
 
 resource "github_repository" "research" {
   name         = var.name
-  description  = "GAL, in public: research, data, code and specifications, one tree. Starts with open research on agent configuration."
+  description  = "GAL, the Governing Agentic Layer: open research, data, specifications and code from GAL Runtime, in one tree. Starts with research on agent configuration."
   homepage_url = "https://gal.run"
   visibility   = "public"
 
@@ -62,6 +70,15 @@ resource "github_repository" "research" {
 
   topics = ["agent-configuration", "ai-agents", "agents-md", "agent-skills", "mcp", "harness-engineering", "research", "monorepo"]
 
+  security_and_analysis {
+    secret_scanning {
+      status = "enabled"
+    }
+    secret_scanning_push_protection {
+      status = "enabled"
+    }
+  }
+
   archive_on_destroy = true
 
   lifecycle {
@@ -72,6 +89,27 @@ resource "github_repository" "research" {
 resource "github_repository_vulnerability_alerts" "research" {
   repository = github_repository.research.name
   enabled    = true
+}
+
+resource "github_repository_dependabot_security_updates" "research" {
+  repository = github_repository.research.name
+  enabled    = true
+
+  depends_on = [github_repository_vulnerability_alerts.research]
+}
+
+# Set before Actions is turned off, so the setting is in place if Actions is ever turned on again.
+resource "github_workflow_repository_permissions" "research" {
+  repository                       = github_repository.research.name
+  default_workflow_permissions     = "read"
+  can_approve_pull_request_reviews = false
+}
+
+resource "github_actions_repository_permissions" "research" {
+  repository = github_repository.research.name
+  enabled    = false
+
+  depends_on = [github_workflow_repository_permissions.research]
 }
 
 resource "github_repository_ruleset" "default_branch" {

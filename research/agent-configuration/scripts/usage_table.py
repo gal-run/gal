@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Render a term-usage JSON file (from term_usage.py) as the Markdown table used in the research text.
 
-Usage:
-  python3 scripts/usage_table.py research/001-what-is-it-called/data/term-usage-20261210.json
+Usage (from research/agent-configuration):
+  python3 scripts/usage_table.py 001-what-is-it-called/data/term-usage-20261210.json
 """
 from __future__ import annotations
 

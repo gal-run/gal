@@ -1,7 +1,7 @@
 """Blender scene for simulation 001, "one phrase, four meanings": one light per coded use of an umbrella phrase.
 
 Run inside Blender 5.3 (render.sh pins it), from research/agent-configuration:
-  blender -b -P 001-what-is-it-called/simulation/scene.py -- PARTICLES WORK_DIR [--samples N] [--frames 120,450]
+  blender -b -P 001-what-is-it-called/simulation/four-meanings/scene.py -- PARTICLES WORK_DIR [--samples N] [--frames 120,450]
 
 What is data and what is not:
   data          one light per record of PARTICLES (prepare.py: one coded use of a phrase in an arXiv abstract). The

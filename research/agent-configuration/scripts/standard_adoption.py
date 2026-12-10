@@ -38,6 +38,7 @@ from datetime import datetime, timezone
 
 UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) term-usage-research/0.1 (public research script)"}
 MAX_PAGES = 40
+MAX_BYTES = 40_000_000  # per response; the largest llms-full.txt read, Claude Code's, is about 11 MB
 
 # Keys match sources.md (V1 to V13). docs: where the vendor's llms.txt lives. scope: only follow index links under it.
 AGENTS = {
@@ -82,11 +83,16 @@ def now() -> str:
 
 
 def get(url: str, final: list | None = None) -> tuple[int | None, bytes]:
+    """HTTPS only, before and after redirects, and at most MAX_BYTES of the body."""
+    if not url.startswith("https://"):
+        return None, b""
     try:
         with urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60) as r:
             if final is not None:
                 final.append(r.geturl())
-            return r.status, r.read()
+            if not r.geturl().startswith("https://"):
+                return None, b""
+            return r.status, r.read(MAX_BYTES)
     except Exception as exc:
         return getattr(exc, "code", None), b""
 

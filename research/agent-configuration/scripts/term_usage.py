@@ -14,8 +14,8 @@ the first titles returned for arXiv 2026, so a reader can judge in which sense a
 A count is phrase usage in ANY sense. "agent configuration" also matches papers on multi-agent
 reinforcement learning; the sample titles are kept so that is visible, not hidden.
 
-Usage:
-  python3 scripts/term_usage.py --out research/001-what-is-it-called/data/term-usage.json
+Usage (from research/agent-configuration):
+  python3 scripts/term_usage.py --out 001-what-is-it-called/data/term-usage-YYYYMMDD.json
 """
 from __future__ import annotations
 

@@ -8,7 +8,7 @@ including the agreement of the two coders (Cohen's kappa for the sense). Positio
 from these records; nothing else in the scene is data.
 
 Usage (from research/agent-configuration):
-  python3 001-what-is-it-called/simulation/prepare.py
+  python3 001-what-is-it-called/simulation/four-meanings/prepare.py
 """
 from __future__ import annotations
 
@@ -18,11 +18,11 @@ from collections import Counter
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent
+ROOT = HERE.parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from code_senses import kappa, load, row_key  # noqa: E402
 
-DATA = HERE.parent / "data"
+DATA = HERE.parents[1] / "data"
 OUT = HERE / "particles-20261210.json"
 
 

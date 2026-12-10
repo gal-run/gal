@@ -4,14 +4,15 @@
   sheet   writes one row per literal use of a candidate phrase (term, year, arXiv id, title, a window of about 170
           characters on each side of the first use) from the stored arXiv entries.
   code    sends the codebook and the sheet to a model through the Claude Code command line (`claude -p`, subscription
-          authentication, model pinned) in batches, and writes its labels. This is the independent coder B of the
-          paper; coder A's labels were written by hand against the same codebook and sheet.
+          authentication, model pinned, isolated as CLAUDE below describes) in batches, and writes its labels. This is
+          the independent coder B of the paper; coder A's labels were written by the AI assistant that conducted the
+          study, reading the same codebook and sheet.
   agree   compares two label files: percentage agreement and Cohen's kappa for the sense, and the confusion table.
 
-Usage:
-  python3 scripts/code_senses.py sheet data/arxiv-entries-20261210.json > /tmp/kwic.jsonl
-  python3 scripts/code_senses.py code /tmp/kwic.jsonl --model claude-sonnet-5-5 > data/senses-coder-b.tsv
-  python3 scripts/code_senses.py agree data/senses-coder-a.tsv data/senses-coder-b.tsv
+Usage (from research/agent-configuration):
+  python3 scripts/code_senses.py sheet 001-what-is-it-called/data/arxiv-entries-20261210.json > /tmp/kwic.jsonl
+  python3 scripts/code_senses.py code /tmp/kwic.jsonl --model claude-sonnet-5-5 > /tmp/senses-coder-b.tsv
+  python3 scripts/code_senses.py agree 001-what-is-it-called/data/senses-coder-a-20261210.tsv /tmp/senses-coder-b.tsv
 """
 from __future__ import annotations
 
@@ -20,10 +21,21 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
 CODEBOOK = Path(__file__).with_name("codebook-sense.md")
+SENSES, CODING = frozenset("CSMO"), frozenset("yn")
+
+# The model reads third-party text (arXiv titles and abstracts), so the call is fenced by controls that hold whatever
+# that text says: no tools, no MCP servers, no settings, hooks, plugins, skills, slash commands or instruction files
+# (CLAUDE.md, AGENTS.md), no saved session, an empty working directory, and only well-formed labels for the rows sent
+# are kept. Admin-managed policy settings, where a machine has them, still apply. Even so the model is told what Claude
+# Code tells every session: the date, the platform, the (empty) working directory and the signed-in account. Run with
+# Claude Code 2.1.322; an older version may lack some of these flags, and then the call fails rather than runs unfenced.
+CLAUDE = ["claude", "-p", "--tools", "", "--strict-mcp-config", "--mcp-config", '{"mcpServers":{}}', "--safe-mode",
+          "--setting-sources", "", "--disable-slash-commands", "--no-session-persistence", "--permission-mode", "dontAsk"]
 
 
 def row_key(term: str, arxiv_id: str) -> str:
@@ -58,6 +70,21 @@ def sheet(entries_file: str) -> int:
     return 0
 
 
+def parse_labels(stdout: str, rows: set[str]) -> dict[str, str]:
+    """The model's labels: `row<TAB>sense<TAB>coding` lines for the rows sent, with the codebook's values. Every other
+    line is ignored, and a row given two different labels counts as unanswered."""
+    got: dict[str, str] = {}
+    for ln in stdout.splitlines():
+        parts = [p.strip() for p in ln.split("\t")]
+        if len(parts) != 3 or parts[0] not in rows:
+            continue
+        row, sense, coding = parts[0], parts[1].upper(), parts[2].lower()
+        if sense in SENSES and coding in CODING:
+            label = f"{row}\t{sense}\t{coding}"
+            got[row] = label if got.get(row, label) == label else ""
+    return {k: v for k, v in got.items() if v}
+
+
 def code(sheet_file: str, model: str, batch: int) -> int:
     rows = [json.loads(line) for line in open(sheet_file, encoding="utf-8") if line.strip()]
     book = CODEBOOK.read_text(encoding="utf-8")
@@ -66,9 +93,14 @@ def code(sheet_file: str, model: str, batch: int) -> int:
         lines = "\n".join(f"{r['row']}\t{r['title']}\t{r['kwic']}" for r in chunk)
         prompt = (f"{book}\n\n## Rows to code ({len(chunk)})\n\nEach row: row id, title, window.\n\n{lines}\n\n"
                   "Answer with exactly one output line per row as the codebook says, and nothing else.")
-        out = subprocess.run(["claude", "-p", "--model", model, "--tools", ""], input=prompt, capture_output=True,
-                             text=True, timeout=900)
-        got = {ln.split("\t")[0]: ln for ln in out.stdout.splitlines() if ln.count("\t") == 2}
+        with tempfile.TemporaryDirectory() as empty:
+            out = subprocess.run([*CLAUDE, "--model", model], input=prompt, capture_output=True, text=True,
+                                 timeout=900, cwd=empty)
+        if out.returncode != 0:
+            print(f"batch {i // batch + 1}: claude exited with {out.returncode}: {out.stderr.strip()[:2000]}",
+                  file=sys.stderr)
+            return 1
+        got = parse_labels(out.stdout, {r["row"] for r in chunk})
         for r in chunk:
             print(got.get(r["row"], f"{r['row']}\t?\t?"), flush=True)
         print(f"batch {i // batch + 1}: {sum(r['row'] in got for r in chunk)}/{len(chunk)} coded", file=sys.stderr)
