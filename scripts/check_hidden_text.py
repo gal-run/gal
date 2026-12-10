@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Find what a person reviewing this repository does not see but an AI agent reads or loads.
 
-Checks every file tracked by git, every file of one commit (--rev), or the files and folders given, for
+Checks every file tracked by git, every file of one commit (--rev, which also checks the commit's message and names,
+and the tag's when REV names an annotated tag), or the files and folders given, for
   - characters that do not show, or that move text: format characters (category Cf: zero-width characters,
     bidirectional controls, the Unicode tag block U+E0000 to U+E007F, which can spell out ASCII invisibly), control
     characters other than tab and line breaks (Cc), a carriage return without a line feed (a terminal writes what
@@ -12,24 +13,30 @@ Checks every file tracked by git, every file of one commit (--rev), or the files
   - text that is not valid UTF-8, and NUL bytes in any file but an image, video, font or archive (UTF-16 text has
     them);
   - symbolic links, which can point outside the checkout, and submodules, whose files this check does not see;
-  - in Markdown, HTML and SVG files: comments (`<!-- ... -->`, also one left open at the end of a file, and Markdown's
-    link-reference comments such as `[//]: # (text)`) and character references to the characters above, such as
-    `&#x200B;`;
-  - in Markdown and HTML files, what a rendered page runs, loads or does not show: declarations other than
-    `<!DOCTYPE html>`, processing instructions and CDATA sections (a page shows none of them), the elements script,
-    style, link, template, iframe, object, embed and noscript, inline svg and math (drawings belong in .svg files,
-    which this check reads strictly), and the attributes hidden, style (CSS has too many ways to hide text to list
-    them, and this repository uses none), event handlers such as onload, and `javascript:` links;
-  - SVG files, read with an XML parser as a browser reads them and held to what this repository's drawings use: the
-    elements svg, g, defs, title, path, rect, circle, ellipse, line, polyline, polygon, text, tspan, linearGradient,
-    radialGradient and stop, their geometry and paint attributes with plain values, and aria- and data- attributes.
-    Everything else is flagged: other elements (desc, metadata, script, foreignObject, switch, use, set, animate and
-    the rest), other attributes (style, href, clip-path, mask, filter, event handlers, systemLanguage and the rest),
-    values this check cannot read (calc(), var(), escapes, !important), a file that is not well-formed XML,
-    DOCTYPEs and processing instructions. So is text the image does not draw visibly: text outside a text element,
-    text where SVG does not draw it (inside defs, a shape, a gradient or another text element), and text with display
-    none, visibility hidden, an opacity, fill or font size near 0, a gradient fill, or a transform or textLength that
-    shrinks it to nothing, counting what it inherits from the elements around it;
+  - in Markdown, HTML and SVG files: comments (`<!-- ... -->`, also one left open at the end of a file) and character
+    references to the characters above, such as `&#x200B;`;
+  - in Markdown and HTML files, what a rendered page runs or does not show: declarations other than
+    `<!DOCTYPE html>`, CDATA sections, processing instructions and other bogus comments (`<!x ...>`, `<?x ...>`,
+    `</ x>`), link reference definitions (`[label]: url "title"`, and the `[//]: # (text)` comment idiom: a page
+    shows none of it, so links are written inline), code fence info strings other than a language name from a short
+    list, the elements script, style, link, template, iframe, object, embed, noscript, head, title, meta, base,
+    frame, frameset and applet, inline svg and math (drawings belong in .svg files, which this check reads
+    strictly), hidden inputs, and the attributes hidden, style (CSS has too many ways to hide text to list them, and
+    this repository uses none), event handlers such as onload, and `javascript:` links. Files in the other markup
+    formats GitHub renders (MDX, reStructuredText, AsciiDoc, Org, notebooks and the rest) are flagged, since this
+    check does not read them;
+  - SVG files, read with an XML parser as a browser reads them and held to what this repository's drawings use: one
+    svg element at the root, holding g, defs, title, path, rect, circle, ellipse, line, polyline, polygon, text,
+    tspan, linearGradient, radialGradient and stop, their geometry and paint attributes with plain values, and aria-
+    and data- attributes. Everything else is flagged: other elements (desc, metadata, script, foreignObject, switch,
+    use, a nested svg, set, animate and the rest), other attributes (style, href, clip-path, mask, filter,
+    textLength, dx, letter-spacing, event handlers, systemLanguage and the rest), values this check cannot read
+    (calc(), var(), escapes, !important, a skew or matrix transform, a list of positions), a file that is not
+    well-formed XML, DOCTYPEs and processing instructions. So is text the image does not draw visibly: text outside
+    a text element, text where SVG does not draw it (inside defs, a shape, a gradient or another text element), and
+    text with display none, visibility hidden, an opacity near 0, no visible fill or stroke, a gradient fill, or a
+    drawn size, after every transform and the viewBox, under 4 px or over 1000 px, counting what it inherits from the
+    elements around it;
   - agent configuration files: files that AI coding agents load by themselves when they open a checkout (instruction
     files such as CLAUDE.md or .cursorrules, settings, hooks, MCP server lists, skills), matched without regard to
     case, as macOS and Windows checkouts match them. The only ones allowed are the root AGENTS.md and GEMINI.md,
@@ -37,9 +44,10 @@ Checks every file tracked by git, every file of one commit (--rev), or the files
     instructions by the next agent that opens the checkout.
 
 Collected data is checked like everything else: a finding in it is evidence to review, not to hide. What this does
-not find: text drawn so that it cannot be seen by other means (white on white, under another shape, a position off
-the page), words in attributes such as alt, title and aria-label, the content of a collapsed details element, and
-meaning hidden in plain words. A reviewer still reads every changed line.
+not find: text drawn so that it cannot be seen by other means (white on white, under another shape, on top of other
+text, a position off the page, a font that draws nothing), words in attributes such as alt and aria-label and in an
+SVG's title element, the content of a collapsed details element, and meaning hidden in plain words. A reviewer still
+reads every changed line.
 
 Run the copy on main, never the one in a branch under review (SECURITY.md says why), from the repository root:
   git show origin/main:scripts/check_hidden_text.py | python3 -I - [PATH ...]
@@ -48,7 +56,9 @@ Exit 0: clean, 1: findings, 2: a path or commit does not exist.
 """
 from __future__ import annotations
 
+import bisect
 import html
+import math
 import re
 import subprocess
 import sys
@@ -57,48 +67,59 @@ from html.parser import HTMLParser
 from pathlib import Path
 from xml.parsers import expat
 
-COMMENT = re.compile(r"<!--(?:.*?-->|.*\Z)", re.S)
-LINK_COMMENT = re.compile(r"^ {0,3}\[[^\]\n]*\]:[ \t]*(?:#|<>)(?:[ \t].*)?$", re.M)
-CHAR_REF = re.compile(r"&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);?")
-MARKUP_SUFFIXES = {".md", ".markdown", ".html", ".htm", ".svg"}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".mp4", ".webm", ".mov", ".woff", ".woff2",
                    ".ttf", ".otf", ".pdf", ".zip", ".gz", ".xz", ".blend"}
 INVISIBLE = {0x034F, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x180B, 0x180C, 0x180D, 0x180F, 0x2800, 0x3164, 0xFFA0}
 BOM = chr(0xFEFF)
 
-# Markdown and HTML.
-HIDING_TAGS = {"script", "style", "link", "template", "iframe", "object", "embed", "noscript", "svg", "math"}
+# Markdown, HTML and SVG.
+COMMENT = re.compile(r"<!--(?:.*?-->|.*\Z)", re.S)
+CHAR_REF = re.compile(r"&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);?")
+
+# Markdown and HTML. A link reference definition, or a code fence, may sit in a block quote or a list item.
+MARKDOWN_SUFFIXES = {".md", ".markdown", ".mdown", ".mkdn", ".mkd", ".mdwn", ".mkdown", ".ronn", ".scd", ".workbook",
+                     ".livemd"}
+HTML_SUFFIXES = {".html", ".htm", ".xhtml"}
+PAGE_SUFFIXES = MARKDOWN_SUFFIXES | HTML_SUFFIXES
+UNREAD_MARKUP = {".mdx", ".rst", ".rest", ".adoc", ".asciidoc", ".asc", ".org", ".textile", ".rdoc", ".creole",
+                 ".mediawiki", ".wiki", ".pod", ".pod6", ".rmd", ".qmd", ".ipynb"}
+DECLARATION = re.compile(r"<!(?!--)|<\?|</(?![A-Za-z])")
+DOCTYPE_HTML = re.compile(r"<!doctype\s+html\s*>", re.I)
+LINK_DEFINITION = re.compile(r"^[ \t>*+\-\d.)]*\[(?:[^\]\\]|\\.){0,999}\]:", re.M)
+FENCE = re.compile(r"^[ \t>*+\-\d.)]*(?:`{3,}|~{3,})(.*)$", re.M)
+FENCE_LANGUAGES = {"sh", "bash", "shell", "console", "text", "python", "json", "yaml", "toml", "diff", "tex", "bibtex",
+                   "csv", "tsv", "html", "xml", "markdown", "hcl"}
+HIDING_TAGS = {"script", "style", "link", "template", "iframe", "object", "embed", "noscript", "head", "title", "meta",
+               "base", "frame", "frameset", "applet", "svg", "math"}
 SCRIPT_URL = re.compile(r"(?:java|vb)script:|data:text/html")
 
-# SVG: what this repository's drawings use, and the plain values they take. Values are matched in lower case.
+# SVG: what this repository's drawings use, and the plain values they take, matched in lower case. Every pattern
+# matches in linear time: separators are required between numbers, so no run of digits splits more than one way.
 SVG_NS = "http://www.w3.org/2000/svg"
 XML_NS = "http://www.w3.org/XML/1998/namespace"
 SVG_ELEMENTS = {"svg", "g", "defs", "title", "path", "rect", "circle", "ellipse", "line", "polyline", "polygon", "text",
                 "tspan", "linearGradient", "radialGradient", "stop"}
-NUMBER = r"[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?"
-NUMBERS = rf"{NUMBER}(?:(?:\s+|\s*,\s*){NUMBER})*"
+DRAWN_IN = {"g": {"svg", "g"}, "text": {"svg", "g"}, "tspan": {"text", "tspan"}}  # the parents SVG draws them in
+NUMBER = r"[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?"
+SEP = r"(?:\s*,\s*|\s+)"
 LENGTH = rf"{NUMBER}(?:px|pt|pc|in|cm|mm|q|em|ex|ch|rem|%)?"
-LENGTHS = rf"{LENGTH}(?:(?:\s+|\s*,\s*){LENGTH})*"
 COLOR = (r"#(?:[0-9a-f]{3,4}|[0-9a-f]{6}|[0-9a-f]{8})|none|transparent|currentcolor|black|white"
-         rf"|(?:rgb|hsl)a?\(\s*{NUMBER}(?:%|deg)?(?:\s*[,/]?\s*{NUMBER}%?){{2,3}}\s*\)")
+         rf"|(?:rgb|hsl)a?\(\s*{NUMBER}(?:%|deg)?(?:(?:\s*[,/]\s*|\s+){NUMBER}%?){{2,3}}\s*\)")
 FONT_SIZES = {"xx-small": 9, "x-small": 10, "small": 13, "medium": 16, "large": 18, "x-large": 24, "xx-large": 32}
 KEYWORDS = r"[a-z]+(?:[ -][a-z]+)*"
-DRAWN_IN = {"svg": {"", "svg", "g"}, "g": {"svg", "g"}, "text": {"svg", "g"}, "tspan": {"text", "tspan"}}  # parents
 SVG_ATTRIBUTES = {
-    **dict.fromkeys(("x", "y", "dx", "dy", "rotate"), LENGTHS),
-    **dict.fromkeys(("width", "height", "rx", "ry", "cx", "cy", "r", "x1", "y1", "x2", "y2", "fx", "fy", "fr",
-                     "stroke-width", "stroke-miterlimit", "stroke-dashoffset", "textLength"), LENGTH),
-    **dict.fromkeys(("letter-spacing", "word-spacing"), rf"normal|{LENGTH}"),
-    "stroke-dasharray": rf"none|{LENGTHS}",
+    **dict.fromkeys(("x", "y", "width", "height", "rx", "ry", "cx", "cy", "r", "x1", "y1", "x2", "y2", "fx", "fy",
+                     "fr", "stroke-width", "stroke-miterlimit", "stroke-dashoffset"), LENGTH),
+    "stroke-dasharray": rf"none|{LENGTH}(?:{SEP}{LENGTH})*",
     "font-size": rf"{LENGTH}|{'|'.join(FONT_SIZES)}|smaller|larger",
     **dict.fromkeys(("fill", "stroke"), rf"{COLOR}|url\(\s*#[\w.-]+\s*\)(?:\s+(?:{COLOR}))?"),
     **dict.fromkeys(("color", "stop-color"), COLOR),
     **dict.fromkeys(("opacity", "fill-opacity", "stroke-opacity", "stop-opacity", "offset"), rf"{NUMBER}%?"),
     **dict.fromkeys(("transform", "gradientTransform"),
-                    rf"(?:(?:matrix|translate|scale|rotate|skewx|skewy)\s*\(\s*{NUMBERS}\s*\)\s*,?\s*)*"),
+                    rf"(?:(?:translate|scale|rotate)\s*\(\s*{NUMBER}(?:{SEP}{NUMBER})*\s*\)\s*(?:,\s*)?)*"),
     "d": r"[mzlhvcsqta0-9e.,+\-\s]*",
     "points": r"[0-9e.,+\-\s]*",
-    "viewBox": rf"{NUMBER}(?:(?:\s+|\s*,\s*){NUMBER}){{3}}",
+    "viewBox": rf"{NUMBER}(?:{SEP}{NUMBER}){{3}}",
     "font-family": r"[\w\s,'\"-]+",
     "font-weight": rf"normal|bold|bolder|lighter|{NUMBER}",
     "id": r"[a-z_][\w.-]*",
@@ -106,15 +127,17 @@ SVG_ATTRIBUTES = {
     "version": NUMBER,
     **dict.fromkeys(("text-anchor", "dominant-baseline", "alignment-baseline", "stroke-linecap", "stroke-linejoin",
                      "fill-rule", "clip-rule", "visibility", "display", "gradientUnits", "spreadMethod",
-                     "lengthAdjust", "preserveAspectRatio", "font-style", "font-variant", "vector-effect",
-                     "shape-rendering", "text-rendering", "paint-order", "role"), KEYWORDS),
+                     "preserveAspectRatio", "font-style", "font-variant", "vector-effect", "shape-rendering",
+                     "text-rendering", "paint-order", "role"), KEYWORDS),
     **dict.fromkeys((f"{XML_NS} space", f"{XML_NS} lang"), r"[a-z-]*"),
 }
 FAINT = 0.1  # an opacity or alpha at or below this leaves text unreadable
+MIN_SIZE, MAX_SIZE = 4, 1000  # px: text drawn smaller or larger than this cannot be read
 OF_PARENT = {"%": 0.01, "em": 1, "ex": 0.5, "ch": 0.5}  # font-size units relative to the parent's size
 PX = {"pt": 4 / 3, "pc": 16, "in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6, "rem": 16}
-ROOT = {"fill": "black", "fill-opacity": 1.0, "color": "black", "visibility": "visible", "font-size": 16.0,
-        "opacity": 1.0, "area": 1.0, "gone": "", "reported": False}
+ROOT = {"fill": "black", "fill-opacity": 1.0, "stroke": "none", "stroke-opacity": 1.0, "stroke-width": 1.0,
+        "color": "black", "visibility": "visible", "font-size": 16.0, "opacity": 1.0, "scale": 1.0, "gone": "",
+        "reported": False}
 
 # Files and folders that coding agents load on their own (question 001 measures which files each agent documents).
 AGENT_FILES = {n.lower() for n in (
@@ -151,7 +174,7 @@ def hidden_chars(text: str):
 
 
 class Page(HTMLParser):
-    """Collects what a rendered Markdown or HTML page runs, loads or does not show."""
+    """Collects the elements and attributes with which a rendered Markdown or HTML page runs code or hides text."""
 
     def __init__(self) -> None:
         super().__init__(convert_charrefs=True)
@@ -166,26 +189,21 @@ class Page(HTMLParser):
                                       if tag in ("svg", "math") else
                                       "a rendered page runs it, loads it or does not show what it holds"))
         for name, value in attrs:
-            if (name in ("hidden", "style") or name.startswith("on")
-                    or SCRIPT_URL.match(re.sub(r"[\s\x00-\x1f]", "", value or "").lower())):
+            value = re.sub(r"[\s\x00-\x1f]", "", value or "").lower()
+            if (name in ("hidden", "style") or name.startswith("on") or SCRIPT_URL.match(value)
+                    or (tag == "input" and name == "type" and value == "hidden")):
                 self.flag(f"{name} attribute on <{tag}>: a page can hide text or run code with it")
 
     handle_startendtag = handle_starttag
 
-    def handle_decl(self, decl):
-        if decl.lower() != "doctype html":
-            self.flag(f"declaration: {decl[:60]!r}")
 
-    def unknown_decl(self, data):  # CDATA sections and the like: a page shows none of them
-        self.flag(f"declaration: {data[:60]!r}")
-
-    def handle_pi(self, data):  # a page shows none of it
-        self.flag(f"processing instruction: {data[:60]!r}")
+def number(value: str) -> float:
+    return float(re.match(NUMBER, value).group(0))
 
 
 def fraction(value: str) -> float:
     """An opacity or alpha, clamped to 0..1 as CSS does."""
-    n = float(re.match(NUMBER, value).group(0))
+    n = number(value)
     return max(0.0, min(1.0, n / 100 if value.endswith("%") else n))
 
 
@@ -206,55 +224,65 @@ def font_size(value: str, parent: float) -> float:
         return FONT_SIZES[value]
     if value in ("smaller", "larger"):
         return parent / 1.2 if value == "smaller" else parent * 1.2
-    m = re.fullmatch(rf"({NUMBER})(%|[a-z]*)", value)
-    n, unit = float(m.group(1)), m.group(2)
+    n, unit = number(value), value[re.match(NUMBER, value).end():]
     if n < 0:
         return parent
     return n * parent * OF_PARENT[unit] if unit in OF_PARENT else n * PX.get(unit, 1)
 
 
-def area(transform: str) -> float:
-    """How much a transform scales area: the product of its scale factors and matrix determinants."""
-    a = 1.0
-    for name, args in re.findall(r"(scale|matrix)\s*\(([^)]*)\)", transform):
-        n = [float(x) for x in re.findall(NUMBER, args)]
-        if name == "scale":
-            a *= n[0] * n[-1] if len(n) > 1 else n[0] ** 2
-        elif len(n) >= 4:
-            a *= n[0] * n[3] - n[1] * n[2]
-    return abs(a)
+def scale(props: dict, root: bool) -> float:
+    """The least factor by which an element scales what it holds: the smaller factor of each scale() in its
+    transform and, for the root, of its viewBox fitted to its width and height."""
+    f = 1.0
+    for args in re.findall(r"scale\s*\(([^)]*)\)", props.get("transform", "")):
+        f *= min(abs(float(n)) for n in re.findall(NUMBER, args))
+    if root and "viewBox" in props:
+        box = [float(n) for n in re.findall(NUMBER, props["viewBox"])]
+        size = [re.fullmatch(rf"({NUMBER})(?:px)?", props.get(k, "")) for k in ("width", "height")]
+        if all(size):
+            w, h = (float(m.group(1)) for m in size)
+            f *= min(w / box[2], h / box[3]) if box[2] > 0 and box[3] > 0 else 0.0  # an empty viewBox draws nothing
+    return f if math.isfinite(f) else math.inf
 
 
 def presentation(parent: dict, tag: str, parent_tag: str, props: dict) -> dict:
     """What an element draws with: its own presentation attributes and what it inherits from the elements around it."""
     s = dict(parent)
-    for k in ("fill", "color", "visibility"):  # inherit, and currentColor as a colour, keep the parent's value
+    for k in ("fill", "stroke", "color", "visibility"):  # inherit, and currentColor as a colour, keep the parent's
         if k in props and props[k] != "inherit" and not (k == "color" and props[k] == "currentcolor"):
             s[k] = props[k]
-    if "fill-opacity" in props:
-        s["fill-opacity"] = fraction(props["fill-opacity"])
+    for k in ("fill-opacity", "stroke-opacity"):
+        if k in props:
+            s[k] = fraction(props[k])
+    if "stroke-width" in props:
+        s["stroke-width"] = number(props["stroke-width"])
     if "font-size" in props:
         s["font-size"] = font_size(props["font-size"], parent["font-size"])
     s["opacity"] = parent["opacity"] * fraction(props.get("opacity", "1"))
-    s["area"] = parent["area"] * area(props.get("transform", ""))
+    s["scale"] = parent["scale"] * scale(props, tag == "svg")
     s["gone"] = (parent["gone"] or ("display: none" if props.get("display") == "none" else "")
-                 or ((f"inside <{parent_tag}>, where SVG does not draw it" if parent_tag else "outside an svg element")
+                 or (f"inside <{parent_tag}>, where SVG does not draw it"
                      if tag in DRAWN_IN and parent_tag not in DRAWN_IN[tag] else ""))
     return s
 
 
-def not_drawn(s: dict, props: dict) -> str:
+def not_drawn(s: dict) -> str:
     """Why a text element draws nothing a reader can see, or "" when it does."""
-    paint = s["color"] if s["fill"] == "currentcolor" else s["fill"]
-    length = props.get("textLength")
+    def paint(k: str) -> str:
+        return s["color"] if s[k] == "currentcolor" else s[k]
+
+    def shows(k: str) -> bool:
+        return not paint(k).startswith("url(") and s["opacity"] * s[f"{k}-opacity"] * alpha(paint(k)) > FAINT
+
+    size = s["font-size"] * s["scale"]
     return (s["gone"]
             or (f"visibility: {s['visibility']}" if s["visibility"] in ("hidden", "collapse") else "")
             or ("an opacity near 0" if s["opacity"] <= FAINT else "")
-            or (f"a fill of {paint}, which this check cannot see through" if paint.startswith("url(") else "")
-            or ("no visible fill" if s["opacity"] * s["fill-opacity"] * alpha(paint) <= FAINT else "")
-            or ("a font size near 0" if s["font-size"] <= 1 else "")
-            or ("a transform that shrinks it to nothing" if s["area"] <= FAINT ** 2 else "")
-            or ("a textLength near 0" if length and float(re.match(NUMBER, length).group(0)) <= 1 else ""))
+            or ("" if shows("fill") or (s["stroke-width"] > 0 and shows("stroke")) else
+                f"a fill of {paint('fill')}, which this check cannot see through" if paint("fill").startswith("url(")
+                else "no visible fill or stroke")
+            or ("" if MIN_SIZE < size < MAX_SIZE else
+                f"drawn {size:.3g} px high, too {'small' if size <= MIN_SIZE else 'large'} to read"))
 
 
 class Svg:
@@ -279,8 +307,10 @@ class Svg:
         if parent["reported"]:  # already flagged: one finding per subtree
             self.open.append((tag, parent))
             return
-        if ns != SVG_NS or tag not in SVG_ELEMENTS:
-            self.flag(f"<{tag}>: an element this check does not accept; it can run, load or hide content")
+        known = ns == SVG_NS and tag in SVG_ELEMENTS
+        if not known or (tag == "svg") != (parent_tag == ""):  # one svg element, at the root
+            self.flag(f"<{tag}>: an element this check does not accept{'' if not known else ' here'}; "
+                      "it can run, load or hide content")
             self.open.append((tag, dict(parent, reported=True)))
             return
         props = {}
@@ -294,7 +324,7 @@ class Svg:
             else:
                 props[key] = v
         s = presentation(parent, tag, parent_tag, props)
-        if tag in ("text", "tspan") and (why := not_drawn(s, props)):
+        if tag in ("text", "tspan") and (why := not_drawn(s)):
             self.flag(f"<{tag}> not drawn visibly: {why}")
             s["reported"] = True
         self.open.append((tag, s))
@@ -315,6 +345,19 @@ def svg_findings(data: bytes):
     except expat.ExpatError as e:
         svg.found.append((e.lineno, f"not well-formed XML ({e}): no image shows, but an agent reads the text"))
     yield from svg.found
+
+
+def page_findings(text: str, markdown: bool):
+    """(index, finding) for what a rendered Markdown or HTML page does not show, found in its source text."""
+    for m in DECLARATION.finditer(text):
+        if not DOCTYPE_HTML.match(text, m.start()):
+            yield m.start(), f"declaration, processing instruction or bogus comment: {text[m.start():m.start() + 60]!r}"
+    if markdown:
+        for m in LINK_DEFINITION.finditer(text):
+            yield m.start(), f"link reference definition, which a page does not show: {m.group(0)[:60]!r}"
+        for m in FENCE.finditer(text):
+            if (info := m.group(1).strip()) and info.lower() not in FENCE_LANGUAGES:
+                yield m.start(), f"code fence info string, which a page does not show: {info[:60]!r}"
 
 
 def agent_file(name: str) -> bool:
@@ -340,6 +383,9 @@ def findings(name: str, mode: str | None, read):
     suffix = Path(name).suffix.lower()
     if suffix in BINARY_SUFFIXES:  # images, video, fonts, archives
         return
+    if suffix in UNREAD_MARKUP:
+        yield 1, "a markup format that GitHub renders and this check does not read: write it in Markdown"
+        return
     data = read()
     if data is None:  # deleted but not yet staged
         return
@@ -351,27 +397,28 @@ def findings(name: str, mode: str | None, read):
     except UnicodeDecodeError as e:
         yield data.count(b"\n", 0, e.start) + 1, f"not valid UTF-8 at byte {e.start}"
         text = data.decode("utf-8", "replace")
+    newlines = [m.start() for m in re.finditer("\n", text)]
 
     def at(i: int) -> int:  # the line that character i is on
-        return text.count("\n", 0, i) + 1
+        return bisect.bisect_left(newlines, i) + 1
 
     for i, what in hidden_chars(text):
         yield at(i), what
-    if suffix in MARKUP_SUFFIXES:
+    if suffix in PAGE_SUFFIXES | {".svg"}:
         for m in COMMENT.finditer(text):
             yield at(m.start()), f"comment: {m.group(0)[:60]!r}"
-        for m in LINK_COMMENT.finditer(text):
-            yield at(m.start()), f"link-reference comment: {m.group(0)[:60]!r}"
         for m in CHAR_REF.finditer(text):
             if len(ch := html.unescape(m.group(0))) == 1 and is_hidden(ch):
                 yield at(m.start()), f"character reference {m.group(0)} for {describe(ch)}"
-        if suffix == ".svg":
-            yield from svg_findings(data)
-        else:
-            page = Page()
-            page.feed(text)
-            page.close()
-            yield from page.found
+    if suffix == ".svg":
+        yield from svg_findings(data)
+    elif suffix in PAGE_SUFFIXES:
+        for i, what in page_findings(text, suffix in MARKDOWN_SUFFIXES):
+            yield at(i), what
+        page = Page()
+        page.feed(text)
+        page.close()
+        yield from page.found
 
 
 def git(*args: str) -> bytes:
@@ -394,12 +441,23 @@ def disk_file(name: str, mode: str | None):
     return name, mode, lambda: path.read_bytes() if path.is_file() else None
 
 
+def objects(rev: str) -> list:
+    """The commit that `rev` names, and the tag when it names an annotated tag, as (label, mode, reader): their
+    messages and names are checked like the text of a file."""
+    found = []
+    sha = git("rev-parse", "--verify", rev).decode().strip()
+    if git("cat-file", "-t", sha).strip() == b"tag":
+        found.append((f"tag object {sha}", None, lambda: git("cat-file", "tag", sha)))
+    commit = git("rev-parse", "--verify", rev + "^{commit}").decode().strip()
+    return found + [(f"commit object {commit}", None, lambda: git("cat-file", "commit", commit))]
+
+
 def files(argv: list[str]) -> list:
     """(path, git file mode, reader) for every file git tracks, for every file of the commit given with --rev, or for
     the files given and every file in the folders given."""
     if argv[:1] == ["--rev"]:
-        return [(name, f[0], lambda obj=f[2]: git("cat-file", "blob", obj))
-                for f, name in entries(git("ls-tree", "-r", "-z", "--full-tree", argv[1]))]
+        return objects(argv[1]) + [(name, f[0], lambda obj=f[2]: git("cat-file", "blob", obj))
+                                   for f, name in entries(git("ls-tree", "-r", "-z", "--full-tree", argv[1]))]
     if not argv:  # dict.fromkeys: a file in a merge conflict is listed once per stage
         listed = dict.fromkeys((name, f[0]) for f, name in entries(git("ls-files", "-s", "-z")))
         return [disk_file(name, mode) for name, mode in listed]
