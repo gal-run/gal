@@ -1,26 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
-  <title id="t">an open book from which one small tree grows, its branches ending in round project buds</title>
-  <defs>
-    <linearGradient id="g" x1="20" y1="0" x2="236" y2="0" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="0.3" stop-color="#e2eaff"/>
-      <stop offset="0.65" stop-color="#f4a07a"/>
-      <stop offset="1" stop-color="#94a3b8"/>
-    </linearGradient>
-  </defs>
-  <circle cx="128" cy="128" r="124" fill="#080808"/>
-  <circle cx="128" cy="128" r="121" fill="none" stroke="#f8fafc" stroke-width="3" stroke-opacity="0.9"/>
-  <path d="M20 128A108 30 0 0 1 236 128" transform="rotate(-20 128 128)" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-opacity="0.45"/>
-  <g transform="translate(128 126) scale(1.7)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
-    <path fill="#e2eaff" d="M-42 22Q-22 14 0 24Q22 14 42 22V34Q22 26 0 36Q-22 26 -42 34Z"/>
-    <path stroke="#64748b" fill="none" stroke-width="2.6" d="M0 24V36"/>
-    <path stroke="#ffffff" fill="none" stroke-width="4.5" d="M0 22V-10"/>
-    <path stroke="#ffffff" fill="none" stroke-width="4" d="M0 4Q-14 0 -20 -14"/>
-    <path stroke="#ffffff" fill="none" stroke-width="4" d="M0 -4Q14 -8 20 -22"/>
-    <path stroke="#ffffff" fill="none" stroke-width="4" d="M0 -10Q-4 -24 -2 -34"/>
-    <circle fill="#f4a07a" cx="-20" cy="-16" r="6"/>
-    <circle fill="#f4a07a" cx="20" cy="-24" r="6"/>
-    <circle fill="#f4a07a" cx="-2" cy="-36" r="6"/>
+  <title id="t">The GAL mark: a cyan cube holding a purple cube, with a green layer floating above them</title>
+  <g transform="translate(128 128) scale(0.4) translate(-599.5 -459)" stroke-linejoin="miter">
+    <path d="M418.5 377 599.5 467.5 599.5 697 418.5 606.5Z" fill="#0e1317"/>
+    <path d="M599.5 467.5 780.5 377 780.5 606.5 599.5 697Z" fill="#0e1519"/>
+    <path d="M485.5 430 599.5 373 713.5 430 599.5 487Z" fill="#241832"/>
+    <path d="M485.5 430 599.5 487 599.5 615.5 485.5 558.5Z" fill="#301e44"/>
+    <path d="M599.5 487 713.5 430 713.5 558.5 599.5 615.5Z" fill="#41265d"/>
+    <path d="M535.609 318.446 418.5 377 418.5 606.5 599.5 697 780.5 606.5 780.5 377 663.391 318.446" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M418.5 377 495.609 415.554" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M780.5 377 703.391 415.554" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M599.5 697 599.5 626" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M485.5 430 599.5 373 713.5 430 713.5 558.5 599.5 615.5 485.5 558.5Z M485.5 430 599.5 487 713.5 430 M599.5 487 599.5 615.5" fill="none" stroke="#a855f7" stroke-width="4.5"/>
+    <path d="M480.5 281.5 599.5 222 718.5 281.5 599.5 341Z" fill="none" stroke="#00ff2a" stroke-width="4.5"/>
   </g>
-  <path d="M20 128A108 30 0 0 0 236 128" transform="rotate(-20 128 128)" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
 </svg>
