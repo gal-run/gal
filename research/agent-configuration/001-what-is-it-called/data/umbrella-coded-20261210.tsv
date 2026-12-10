@@ -1,0 +1,46 @@
+# The umbrella word each of the 27 vendors uses for the whole set of mechanisms, 10 Dec 2026 (coder: Claude Opus 5.5,
+# one pass, from the pages read for M3). Rule: a family is "clear" when it names the section, navigation group or
+# overview page that gathers the mechanisms as a set (instruction files, skills, tools, hooks, subagents, settings);
+# "weak" when it names a narrower group or one page inside another umbrella, or appears only in a URL path. Not
+# counted: a section that holds only settings, a word that names one mechanism (Gemini CLI's and Zed's "extensions",
+# a kind of package), task headings ("Configure MCP servers") and groups about the editor rather than the agent.
+# line: the title, heading or navigation line as stored in vendor-docs-20261210.json (Cline: the page URL). Where a
+# line sits (a group, a heading inside another group) was read on the page; the stored lines keep no hierarchy.
+vendor	family	strength	line	where
+V1 Claude Code	extend	clear	Extend Claude Code	the overview page that gathers CLAUDE.md, skills, subagents, hooks, MCP and plugins; its "Configuration" section holds settings (permissions, environments, model, interface) and is not counted
+V2 OpenAI Codex	configuration	clear	Agent configuration	a navigation group, in the "Configuration" tab, holding AGENTS.md, subagents and rules
+V2 OpenAI Codex	customize	weak	Customization	a navigation group beside "Agent configuration"
+V2 OpenAI Codex	extend	weak	Extend and automate	a navigation group
+V3 GitHub Copilot	customize	clear	Customize Copilot	also "Customizations" and "Copilot customization cheat sheet"
+V4 VS Code	customize	clear	Agent Customization	also "Agent Customizations editor"
+V4 VS Code	extend	weak	Customize and Extend	a navigation group
+V5 Gemini CLI	configuration	clear	Configuration	"Extensions" names one mechanism, a package like a plugin, and is not counted
+V6 Kiro	features	clear	Configuration scopes - Features - Docs - Kiro	the sidebar group "Features", seen in the page title
+V6 Kiro	configuration	weak	Configuration scopes	one page inside "Features"
+V7 Devin Desktop	customize	clear	Customize	also "Devin Local Customizations"
+V8 Cline	customize	weak	https://docs.cline.bot/customization/cline-rules	only the URL path /customization/; no heading names the set
+V9 Amp	customize	clear	Customize	
+V10 Zed	configuration	weak	Configure AI	a heading; Zed's "Customization" group gathers the editor's appearance and keys, and "Extensions" names one mechanism; neither is counted
+V11 goose	context engineering	clear	Context Engineering	
+V12 OpenCode	customize	clear	Customize	a navigation group
+V13 Factory	customize	clear	Customize the Harness	
+V14 Antigravity CLI	customize	clear	Customization discovery	
+V14 Antigravity CLI	extend	weak	Extending Antigravity	under a navigation group "Extend"
+V15 Grok Build	customize	clear	Customize Grok Build	
+V16 Muse Code	configuration	clear	Configuration and context	
+V16 Muse Code	extend	weak	Extending and automating	a page beside "Configuration and context"
+V17 DeepSeek Harness	none		DeepSeek Harness	documented in its repository; its headings hold no family word for the set, and the product's name is the word "harness"
+V18 Mistral Vibe	configuration	clear	Configuration	
+V19 Pi	customize	weak	Customize Pi	one page of the documentation index
+V19 Pi	configuration	weak	Configure Pi	one page of the documentation index
+V20 ZCode	none			no title, heading or navigation line of the pages read holds a family word
+V21 Kimi Code CLI	configuration	clear	Configuration	
+V21 Kimi Code CLI	customize	weak	Customization	a heading inside "Configuration"
+V22 Qwen Code	configuration	clear	Qwen Code Configuration	
+V23 mini-swe-agent	configuration	clear	Agent configuration	
+V24 Hermes Agent	configuration	clear	Hermes Agent Configuration | Hermes Agent	
+V25 Kilo Code	customize	clear	Customize	also "Customization"
+V26 Oh My Pi	customize	clear	Customize	a navigation group
+V26 Oh My Pi	extend	weak	Ways to extend omp	a page
+V27 OpenHands	extend	clear	Extend OpenHands	
+V27 OpenHands	customize	weak	Repository Customization	a page

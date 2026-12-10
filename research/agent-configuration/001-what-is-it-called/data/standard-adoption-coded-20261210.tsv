@@ -1,8 +1,11 @@
 # M4 coding, 10 Dec 2026, from the snippets in standard-adoption-20261210.json (coder: Claude Opus 5.5, one pass).
 # code: S = the agent's documentation describes reading or loading the format; P = only when a setting names it;
-#       M = mentioned, but not as something the agent reads (third-party listings, comparisons); N = not found in the docs read.
+#       M = mentioned, but not as something the agent reads (third-party listings, comparisons); N = not found in the
+#       docs read.
 # agent	standard	code	evidence (shortened quote from the stored snippets)
-# V14 to V27 were coded the same day from a second run of standard_adoption.py, which stored the same snippets for V1 to V13 as the first.
+# V14 to V27 were coded the same day from a second run of standard_adoption.py, which stored the same snippets for V1
+# to V13 as the first. Muse Code was re-read at 13:47 UTC with its Extending page, which the first read missed (see
+# "rereads" in the JSON), and its Agent Skills and MCP cells were recoded from that read.
 V1 Claude Code	AGENTS.md	S	2.1.277, 18 Sep 2026: "in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead"
 V1 Claude Code	Agent Skills	S	"Improved malformed SKILL.md YAML frontmatter handling: loads the skill body with empty metadata"; "Plugins with a root-level SKILL.md and no skills/ subdirectory are now surfaced as a skill"
 V1 Claude Code	MCP	S	"a teammate loads the same project context as a regular session: CLAUDE.md, MCP servers, and skills"
@@ -27,7 +30,7 @@ V6 Kiro	AGENTS.md	S	"Kiro supports providing steering directives via the AGENTS.
 V6 Kiro	Agent Skills	S	"Extend Kiro with portable instruction packages using the open Agent Skills standard"
 V6 Kiro	MCP	S	"Model Context Protocol (MCP) extends Kiro's capabilities by connecting to specialized servers"
 V6 Kiro	Agent Plugins	S	"Create powers ... using the Agent Plugins specification"; "does not load Agent Plugins that contain hooks" in untrusted workspaces
-V7 Devin Desktop	AGENTS.md	S	"Devin supports AGENTS.md ... Devin will look for the file before it starts coding"
+V7 Devin Desktop	AGENTS.md	S	"Devin supports AGENTS.md - a simple, open standard for providing context and instructions to AI agents"; "Devin will look for the file before it starts coding"
 V7 Devin Desktop	Agent Skills	S	"They follow the open Agent Skills standard"
 V7 Devin Desktop	MCP	S	"See MCP servers and marketplace to install and configure them"
 V7 Devin Desktop	Agent Plugins	S	"Plugins are now compatible with the Agent Plugins 1.0.0 format"
@@ -64,8 +67,8 @@ V15 Grok Build	Agent Skills	S	"Specialized capabilities Agent loads when relevan
 V15 Grok Build	MCP	S	"You can install official and community plugins, connect MCP servers (including your own)"
 V15 Grok Build	Agent Plugins	S	"Grok Build supports the Agent Plugins open standard alongside its own plugin format"
 V16 Muse Code	AGENTS.md	S	"Muse Code loads instruction files. From your workspace root, Muse Code walks up to the nearest .git boundary. At each directory level, it checks AGENTS.md, CLAUDE.md"
-V16 Muse Code	Agent Skills	N	no mention in the pages read
-V16 Muse Code	MCP	S	"parallel subagents, reusable skills, lifecycle hooks, MCP servers, and headless runs for CI"
+V16 Muse Code	Agent Skills	S	"Project: skills committed to a repo under <repo>/.agents/skills/<skill-id>/SKILL.md, shared with anyone who clones"
+V16 Muse Code	MCP	S	"Connect external tools through the Model Context Protocol (MCP). Declare servers in the mcp_servers block of your settings file"
 V16 Muse Code	Agent Plugins	N	no mention in the pages read
 V17 DeepSeek Harness	AGENTS.md	S	"Instructions from: $DSH_HOME/AGENTS.md (or ~/.dsh/AGENTS.md) when that file exists"
 V17 DeepSeek Harness	Agent Skills	S	"The local provider accepts directory bundles (<name>/SKILL.md) and flat Markdown files (<name>.md)"

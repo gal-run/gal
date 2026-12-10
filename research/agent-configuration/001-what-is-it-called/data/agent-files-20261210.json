@@ -4176,6 +4176,12 @@
      "chars": 34035
     },
     {
+     "url": "https://dev.meta.ai/docs/muse-code/extending.md",
+     "status": 200,
+     "sha256": "a8b88d3a4fa06dc1c594e62c10fef5f387008886ed0811c4cce34918bbb79e73",
+     "chars": 14442
+    },
+    {
      "url": "https://dev.meta.ai/docs/muse-code/agents.md",
      "status": 200,
      "sha256": "f09b9ce40648b7edcf2e5c4564a616cd3e690fbd7301617443ffb079aa16f642",
@@ -4200,7 +4206,8 @@
      "chars": 9725
     }
    ],
-   "chars": 83981,
+   "chars": 98424,
+   "read_at": "2026-12-10T13:48:00Z",
    "instruction": [
     {
      "name": "AGENTS.md",
@@ -4232,6 +4239,13 @@
      ]
     },
     {
+     "name": "SKILL.md",
+     "count": 1,
+     "snippets": [
+      "lout gate can disable these foreign personal skill roots. - **Project**: skills committed to a repo under `<repo>/.agents/skills/<skill-id>/SKILL.md`, shared with anyone who clones it. Muse Code also scans repo-local `.codex/skills` and `.claude/skills`. - **Plugin**: skills contributed"
+     ]
+    },
+    {
      "name": "PLAN.md",
      "count": 1,
      "snippets": [
@@ -4256,12 +4270,12 @@
    "settings": [
     {
      "name": "settings.json",
-     "count": 4,
+     "count": 5,
      "snippets": [
+      "One agent tree can execute eight agents at once by default, including the root agent. Set `agents.execution_capacity` from 1 through 64 in `settings.json` to change the limit. An unconfigured `ultra` root uses 64. - A spawn attempted when the tree is full is rejected. An accepted child can st",
       "ve in a JSON file. Project instructions and memory travel with the repository. ## The settings file User settings live at `~/.config/muse/settings.json`, or at `$XDG_CONFIG_HOME/muse/settings.json` when `XDG_CONFIG_HOME` is set. The file holds: - model defaults - terminal-UI preferences, i",
       "emory travel with the repository. ## The settings file User settings live at `~/.config/muse/settings.json`, or at `$XDG_CONFIG_HOME/muse/settings.json` when `XDG_CONFIG_HOME` is set. The file holds: - model defaults - terminal-UI preferences, including [voice](https://dev.meta.ai/docs/mus",
-      "OS and Linux only for now. To set it for a single run, pass `-c session_retention_days=N`. > **IMPORTANT: schema\\_version must be 1** > > `settings.json` must set `\"schema_version\": 1`. A file that omits that key fails every command at startup with `malformed settings file`. An unrecognized",
-      "Besides its model requests, Muse Code can send data to Meta through web search, telemetry and feedback reports. Each one has a setting in `settings.json`: | Feature | Setting | De"
+      "OS and Linux only for now. To set it for a single run, pass `-c session_retention_days=N`. > **IMPORTANT: schema\\_version must be 1** > > `settings.json` must set `\"schema_version\": 1`. A file that omits that key fails every command at startup with `malformed settings file`. An unrecognized"
      ]
     },
     {
@@ -5840,8 +5854,29 @@
     }
    ],
    "chars": 107580,
+   "read_at": "2026-12-10T13:48:21Z",
+   "settings_pattern": "(?:~/|\\./)?(?:[\\w.-]+/)*[\\w.-]*(?:settings|config|opencode|goose)[\\w.-]*\\.(?:jsonc?|toml|ya?ml)\\b|(?:~/|\\./)?(?:[\\w.-]+/)*mini\\.(?:jsonc?|toml|ya?ml)\\b",
    "instruction": [],
-   "settings": []
+   "settings": [
+    {
+     "name": "mini.yaml",
+     "count": 5,
+     "snippets": [
+      "cify them by names MSWEA_CONFIG_DIR=\"/path/to/your/own/config/dir\" # Config path for mini run script # (default: package_dir / \"config\" / \"mini.yaml\") MSWEA_MINI_CONFIG_PATH=\"/path/to/your/own/config\" # Custom style path for trajectory inspector # (default: package_dir / \"config\" / \"ins",
+      "for a complete configuration. ??? example \"Using XML format instead of markdown\" This example uses the same structure as the default mini.yaml config, but with `<action>` tags instead of markdown code blocks: ```yaml --8<-- \"src/minisweagent/config/benchmarks/swebench_xml.",
+      "y-value overrides:** ```bash mini -c mini.yaml -c model.model_kwargs.temperature=0.5 mini -c swebench.yaml -c agent.step_limit=100 mini -c mini.yaml -c /path/to/model.yaml ``` !!! warning If you use `-c`, you will not load the full default config, so make sure to always specify your",
+      "outputs commands in markdown code blocks (or similar), regex extracts them **How to use it:** Tool calling is the default. The CLI uses `mini.yaml` and `swebench.yaml` which are configured for tool calling. ```bash # Default (tool calling) mini python -m minisweagent.run.benchmarks.sw"
+     ]
+    },
+    {
+     "name": "src/minisweagent/config/mini.yaml",
+     "count": 2,
+     "snippets": [
+      "You can set `model_kwargs` in an agent config file like the following one: ??? note \"Default configuration file\" ```yaml --8<-- \"src/minisweagent/config/mini.yaml\" ``` In the last section, you can add ```yaml model: model_name: \"my-local-model\" model_kwargs: custom_llm_provider: \"openai\"",
+      "veloping your own agent. ## Overall structure Configuration files look like this: ??? note \"Configuration file\" ```yaml --8<-- \"src/minisweagent/config/mini.yaml\" ``` We use the following top-level keys: - `agent`: Agent configuration (prompt templates, cost limits etc.) - `environment`: Enviro"
+     ]
+    }
+   ]
   },
   "V24 Hermes Agent": {
    "docs": "https://hermesagent.com/docs",
@@ -6763,5 +6798,15 @@
    ]
   }
  },
- "finished": "2026-12-10T12:27:04Z"
+ "finished": "2026-12-10T12:27:04Z",
+ "rereads": [
+  {
+   "at": "2026-12-10T13:47:56Z",
+   "agents": [
+    "V16 Muse Code",
+    "V23 mini-swe-agent"
+   ],
+   "why": "Muse Code: the same Extending page as M4; mini-swe-agent: its settings file is named after the agent alone (mini.yaml), which the first pattern could not find"
+  }
+ ]
 }

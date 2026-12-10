@@ -92,12 +92,13 @@ for the harness, deterministic, overridden by precedence), plus tools, loop shap
 
 ### 2.1 Vendors
 
-**Which agents.** 27, chosen by use (sources.md, "How the agents were chosen"): the 13 agents of the first reading (V1
-to V13), every harness in the Artificial Analysis Coding Agent Index v2.1 (B1, 14 harnesses), the ten most-used coding
-harnesses on OpenRouter over 30 days (B3), and Antigravity CLI (V14), added at the author's request. The sources
-overlap; together they add 14 agents (V14 to V27). Two practitioner tier lists on X (W7, W8) serve as a cross-check:
-their top tiers name only two harnesses outside the sample. Cursor's documentation now redirects to Grok Build's and is
-read as V15; JetBrains's renders its text with JavaScript and is not counted.
+**Which agents.** 27 (sources.md, "How the agents were chosen"): the 13 agents of the first reading (V1 to V13), and
+then, to cover the agents people use, every harness in the Artificial Analysis Coding Agent Index v2.1 (B1, 14
+harnesses), the ten most-used coding harnesses on OpenRouter over 30 days (B3), and Antigravity CLI (V14), added at the
+author's request. A harness counts as a coding harness when its documentation describes loading a code repository's
+instruction files. The sources overlap; together they add 14 agents (V14 to V27). Two practitioner tier lists on X (W7,
+W8) serve as a cross-check: their top tiers name only two harnesses outside the sample. Cursor's documentation now
+redirects to Grok Build's and is read as V15; JetBrains's renders its text with JavaScript and is not counted.
 
 **What they call the layer.** The umbrella word each vendor's own documentation uses for the whole set, read from the
 titles, headings and navigation of the pages [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) snapshotted (M3: 42
@@ -106,28 +107,34 @@ vendors and "customiz*" for 10; goose uses both equally and ZCode's page neither
 
 | Umbrella word family | Used as the umbrella | Used, but weakly |
 |---|---|---|
-| **customize / customization(s)** | GitHub Copilot ("customization"), VS Code ("agent customizations"), Devin Desktop/Windsurf ("Customize"), Amp ("Customize"), OpenCode ("Customize"), Factory ("Customize the Harness"), Antigravity CLI ("Customization discovery"), Grok Build ("Customize Grok Build"), Kilo Code ("Customize"), Oh My Pi (a "Customize" navigation group) | Codex (a "Customization" group inside its "Configuration" tab), Cline (only the URL path `/customization/`), Kimi Code CLI (a "Customization" heading inside "Configuration"), OpenHands ("Repository Customization"), Pi ("Customize Pi") |
+| **customize / customization(s)** | GitHub Copilot ("Customize Copilot"), VS Code ("agent customizations"), Devin Desktop/Windsurf ("Customize"), Amp ("Customize"), OpenCode ("Customize"), Factory ("Customize the Harness"), Antigravity CLI ("Customization discovery"), Grok Build ("Customize Grok Build"), Kilo Code ("Customize"), Oh My Pi (a "Customize" navigation group) | Codex (a "Customization" group inside its "Configuration" tab), Cline (only the URL path `/customization/`), Kimi Code CLI (a "Customization" heading inside "Configuration"), OpenHands ("Repository Customization"), Pi ("Customize Pi") |
 | **configuration** | Codex (the "Configuration" tab, with an "Agent configuration" group holding AGENTS.md, subagents and rules), Gemini CLI ("Configuration"), Muse Code ("Configuration and context"), Mistral Vibe ("Configuration"), Kimi Code CLI ("Configuration"), Qwen Code ("Qwen Code Configuration"), mini-swe-agent ("Agent configuration"), Hermes Agent ("Hermes Agent Configuration") | Kiro (a "Configuration scopes" page), Zed (a "Configure AI" heading; no umbrella otherwise), Pi ("Configure Pi") |
-| **extend / extensions** | Claude Code ("Extend Claude Code", "the extension layer"; its own "Configuration" section holds only settings, permissions and environments), OpenHands ("Extend OpenHands") | Muse Code ("Extending and automating"), Oh My Pi ("Ways to extend omp") |
+| **extend / extensions** | Claude Code ("Extend Claude Code"; its own "Configuration" section holds the settings: permissions, environments, model, interface), OpenHands ("Extend OpenHands") | Codex (an "Extend and automate" navigation group), VS Code (a "Customize and Extend" group), Antigravity CLI ("Extending Antigravity"), Muse Code ("Extending and automating"), Oh My Pi ("Ways to extend omp") |
 | **context engineering** | goose | |
 | **features** | Kiro (the sidebar group) | |
 | no umbrella word | DeepSeek Harness (documented in its repository; the product's name is the word "harness"), ZCode (no family word in its titles, headings or navigation) | |
 
-So "customize" is still the most common umbrella, with 10 clear uses (15 with weak ones) against 8 (11) for
-"configuration", but the gap closed as the sample grew: among the 14 agents added, "configuration" has 6 clear uses and
-"customize" 4. Codex, Kimi Code CLI and Pi appear in both rows.
+A family is used as the umbrella when it names the section, navigation group or overview page that gathers the
+mechanisms as a set, and weakly when it names a narrower group or one page inside another umbrella, or appears only in a
+URL; a section holding only settings, a word naming one mechanism (Gemini CLI's and Zed's "extensions") and task
+headings are not counted. Each cell, with the line it rests on, is in
+[`data/umbrella-coded-20261210.tsv`](data/umbrella-coded-20261210.tsv). So "customize" is still the most common
+umbrella, with 10 clear uses (15 with weak ones) against 8 (11) for "configuration" and 2 (7) for "extend", but the gap
+closed as the sample grew: among the 14 agents added, "configuration" has 6 clear uses and "customize" 4. Codex, Kimi
+Code CLI, Pi and others appear in more than one row.
 
 **What they call the files.** The instruction file has as many names as the layer. Measurement M5
-([`scripts/agent_files.py`](../scripts/agent_files.py)) collected every instruction and settings file name the 27
-agents' documentation mentions, and each agent's own files were coded from the snippets, with a quote
-([`data/agent-files-coded-20261210.tsv`](data/agent-files-coded-20261210.tsv)). Ten agents name no instruction file of
-their own and read AGENTS.md (Codex, Amp, OpenCode, Factory, Muse Code, DeepSeek Harness, Mistral Vibe, ZCode, Kimi Code
-CLI, OpenHands). Sixteen name their own: CLAUDE.md, GEMINI.md, QWEN.md, SOUL.md (Hermes Agent), RULES.md (Oh My Pi),
-SYSTEM.md (Pi), .github/copilot-instructions.md, .goosehints, .rules (Zed), and the folders .kiro/steering/,
-.clinerules/, .windsurf/rules/, .cursor/rules, .kilo/rules/ and .agents/rules/. mini-swe-agent names none. Settings have
-no common name at all: 25 agents name a settings file, each its own, in three formats (17 JSON, 5 TOML, 3 YAML);
-DeepSeek Harness and mini-swe-agent name none in the documents read. The one name almost everyone reads is AGENTS.md
-(26 of 27, section 2.6).
+([`scripts/agent_files.py`](../scripts/agent_files.py)) counted the instruction and settings file names in the 27
+agents' documentation and kept the eight most frequent of each kind, with snippets; each agent's own files were coded
+from the snippets, with a quote ([`data/agent-files-coded-20261210.tsv`](data/agent-files-coded-20261210.tsv)). Eleven
+agents name no instruction file of their own and read AGENTS.md (Codex, Amp, OpenCode, Factory, Muse Code, DeepSeek
+Harness, Mistral Vibe, ZCode, Kimi Code CLI, OpenHands, Zed). Fifteen name their own: CLAUDE.md, GEMINI.md (Gemini CLI
+and Antigravity CLI), QWEN.md, SOUL.md (Hermes Agent), RULES.md (Oh My Pi), SYSTEM.md (Pi),
+.github/copilot-instructions.md (GitHub Copilot and VS Code), .goosehints, and the folders .kiro/steering/,
+.clinerules/, .devin/rules/, .grok/rules/, .kilo/rules/ and .agents/rules/. mini-swe-agent names none. Settings have no
+common name at all: 26 agents name a settings file, under 25 different names (only Grok Build and OpenHands both say
+just config.toml), in three formats (17 JSON, 5 TOML, 4 YAML); DeepSeek Harness names none in the documents read. The
+one name almost everyone reads is AGENTS.md (26 of 27, section 2.6).
 
 ### 2.2 Research papers
 
@@ -311,10 +318,10 @@ format; **D\***: only when a setting names the file). MCP publishes no client li
 | Factory | L D | L D | D | D |
 | Antigravity CLI | D | D | D | L (as "Google Antigravity") |
 | Grok Build | L (as Cursor) D | L (as Cursor) D | D | L (as Cursor) D |
-| Muse Code | D | – | D | – |
+| Muse Code | D | D | D | – |
 | DeepSeek Harness | D | D | D | – |
 | Mistral Vibe | D | L D | D | D |
-| Pi | D | D | D | – |
+| Pi | D | L D | D | – |
 | ZCode | D | D | D | – |
 | Kimi Code CLI | D | D | D | – |
 | Qwen Code | D | D | D | – (M) |
@@ -323,22 +330,22 @@ format; **D\***: only when a setting names the file). MCP publishes no client li
 | Kilo Code | L D | D | D | – |
 | Oh My Pi | D | D | D | – |
 | OpenHands | D | L D | D | L D |
-| **agents supporting it (of 27)** | **26** | **25** | **26** | **11** |
+| **agents supporting it (of 27)** | **26** | **26** | **26** | **11** |
 
 (M): mentioned, but not as something the agent reads. Gemini CLI's documentation lists only third-party extensions
 that carry the format; Qwen Code's has an "Agent Plugins Experimental" navigation entry, but no page read describes
 loading it.
 
-The three standards the Agentic AI Foundation hosts are close to universal: AGENTS.md and MCP are documented by 26 of
-the 27 agents and Agent Skills by 25. mini-swe-agent documents none of the four, and Muse Code does not document Agent
-Skills. Agent Plugins, eight months after its first repository, has 11. The two sources disagree in both directions, so
-neither is enough alone. Lists lag the software: 14 agents document reading AGENTS.md but are not on its list (Claude
-Code since version 2.1.277 of 18 September 2026: "in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead",
-V1), 11 document Agent Skills but are not on its list, and Factory and Mistral Vibe document Agent Plugins but are not
-on its list. The other way round, GitHub Copilot and Antigravity are on the Agent Plugins list, but none of their
-documentation pages read mentions it. Every cell's evidence is quoted in
-[`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv); the snippets it was coded
-from are in [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json), produced by
+Among these 27 agents, the three standards the Agentic AI Foundation hosts are close to universal: AGENTS.md, Agent
+Skills and MCP are each documented by 26; mini-swe-agent documents none of the four. Agent Plugins, eight months after
+its first repository, has 11. The two sources disagree in both directions, so neither is enough alone. Lists lag the
+software: 14 agents document reading AGENTS.md but are not on its list (Claude Code since version 2.1.277 of 18
+September 2026: "in a project with no CLAUDE.md, Claude Code reads AGENTS.md instead", V1), 11 document Agent Skills but
+are not on its list, and Factory and Mistral Vibe document Agent Plugins but are not on its list. The other way round,
+GitHub Copilot and Antigravity are on the Agent Plugins list, but none of their documentation pages read mentions it.
+Every cell's evidence is quoted in
+[`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv); the snippets it was coded from
+are in [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json), produced by
 [`scripts/standard_adoption.py`](../scripts/standard_adoption.py).
 
 ## 3. What it should be called
@@ -363,7 +370,7 @@ Set before choosing, from section 1:
 | policy | partly | no: Gemini CLI's "Policy engine" | yes | low | governance connotation | no |
 | instructions, custom instructions | no | no: Copilot's product word | no | high for one part | weak | the name of one part |
 | manifest | yes | no: plugin.json is a manifest | yes | dropped by its own authors (P1 to P3) | medium | no |
-| extensions | yes | no: VS Code and Gemini CLI extensions are packages | no | Claude Code only | weak | no |
+| extensions | yes | no: VS Code and Gemini CLI extensions are packages | no | the umbrella for Claude Code and OpenHands (7 vendors, counting weak uses) | weak | no |
 | harness | yes | no: the harness is the program that **reads** the files (P5) | yes | rising fast | medium | the name of the **runtime and the practice**, not of what people write |
 | customization(s) | yes | partly: also means themes and key bindings (Zed's "Customization" section) | yes | the most common umbrella in vendor navigation (10 clear uses of 27, 15 with weak ones), but almost unused elsewhere: 5 papers and 5 HN mentions in 2026 | weak: it suggests a personal tweak, and nobody speaks of reviewing or releasing customizations | the strongest alternative |
 | **configuration** | yes: P4's eight configuration mechanisms include hooks, settings and MCP | partly: Claude Code's "Configuration" section means settings only, and about four in five uses of "agent configuration" in papers mean an experimental setup or a multi-agent structure (section 2.5) | yes | the umbrella phrase of 2026 research (173 papers, P4, P6 to P9); 8 clear vendor uses of 27, and the more frequent word on the pages of 15 vendors | **strong**: configuration management, configuration as code, version-controlled configuration | **recommended** |
@@ -427,8 +434,8 @@ skills and MCP servers: a package format cannot make portable what the layer ben
 standard began as a format one vendor or a small coalition already shipped and became neutral only after competitors
 adopted it; the controls half has no such starting point, and the Agentic AI Foundation's policy projects enforce
 controls outside the harness instead. Where a standard exists, adoption follows fast: of the 27 agents measured, 26
-document AGENTS.md and MCP and 25 Agent Skills, and 11 support Agent Plugins within eight months. Where none exists, the
-files diverge: the 25 agents that name a settings file each name a different one, in three formats (section 2.1).
+document each of AGENTS.md, Agent Skills and MCP, and 11 support Agent Plugins within eight months. Where none exists,
+the files diverge: the 26 agents that name a settings file use 25 different names, in three formats (section 2.1).
 Section 1.3 already shapes question 006: **a standard for the guidance half can fix file names, locations, formats and
 load order, but it cannot guarantee an effect**, because the model settles conflicts. Only the controls half can be
 given guaranteed semantics. P10 adds evidence from the other side: with frontier models, the presets a harness fixes in
@@ -437,7 +444,9 @@ the four harness parts used here.
 
 ## Limitations
 
-- Vendor documentation changes monthly; every page was read once, on 10 December 2026.
+- Vendor documentation changes monthly; every page was read once, on 10 December 2026 (Muse Code and mini-swe-agent
+  again that afternoon, after an independent check found a page and a file name the first read had missed; see
+  [sources.md](sources.md)).
 - The sample (section 2.1) follows use as two sources see it: one benchmark's index (B1) and one ranking that counts
   only traffic routed through OpenRouter (B3), which probably under-counts harnesses used through a vendor's own
   subscription. JetBrains's documentation could not be read as text and is not counted.

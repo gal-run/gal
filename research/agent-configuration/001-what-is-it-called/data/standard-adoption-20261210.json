@@ -37,9 +37,11 @@
      "Zed"
     ],
     "V11 goose": [
-     "goose"
+     "goose",
+     "Goose"
     ],
     "V12 OpenCode": [
+     "OpenCode",
      "opencode"
     ],
     "V13 Factory": [
@@ -148,10 +150,12 @@
     ],
     "V10 Zed": [],
     "V11 goose": [
+     "goose",
      "Goose"
     ],
     "V12 OpenCode": [
-     "OpenCode"
+     "OpenCode",
+     "opencode"
     ],
     "V13 Factory": [
      "Factory"
@@ -165,7 +169,9 @@
     "V18 Mistral Vibe": [
      "Vibe"
     ],
-    "V19 Pi": [],
+    "V19 Pi": [
+     "Pi"
+    ],
     "V20 ZCode": [],
     "V21 Kimi Code CLI": [],
     "V22 Qwen Code": [],
@@ -3033,6 +3039,12 @@
      "chars": 34035
     },
     {
+     "url": "https://dev.meta.ai/docs/muse-code/extending.md",
+     "status": 200,
+     "sha256": "a8b88d3a4fa06dc1c594e62c10fef5f387008886ed0811c4cce34918bbb79e73",
+     "chars": 14442
+    },
+    {
      "url": "https://dev.meta.ai/docs/muse-code/agents.md",
      "status": 200,
      "sha256": "f09b9ce40648b7edcf2e5c4564a616cd3e690fbd7301617443ffb079aa16f642",
@@ -3057,7 +3069,7 @@
      "chars": 9725
     }
    ],
-   "chars": 83981,
+   "chars": 98424,
    "markers": {
     "AGENTS.md": {
      "count": 8,
@@ -3071,21 +3083,28 @@
      ]
     },
     "Agent Skills": {
-     "count": 0,
-     "snippets": []
+     "count": 1,
+     "snippets": [
+      "r preference and rollout gate can disable these foreign personal skill roots. - **Project**: skills committed to a repo under `<repo>/.agents/skills/<skill-id>/SKILL.md`, shared with anyone who clones it. Muse Code also scans repo-local `.codex/skills` and `.claude/skills`. - **Plugin**: skills contributed by enabled plugin bu"
+     ]
     },
     "MCP": {
-     "count": 2,
+     "count": 8,
      "snippets": [
       "](https://dev.meta.ai/docs/muse-code/extending.md): Scale Muse Code beyond a single interactive session — parallel subagents, reusable skills, lifecycle hooks, MCP servers, and headless runs for CI. - [Working with the agent](https://dev.meta.ai/docs/muse-code/interactive.md): Drive an interactive Muse Code session with slash com",
-      "w selection](https://dev.meta.ai/docs/muse-code/workflows#configure) and [session messaging](https://dev.meta.ai/docs/muse-code/session-messaging#configure) - [MCP servers](https://dev.meta.ai/docs/muse-code/extending#mcp) - a first-class `hooks` block, plus a `managed_hooks_path` pointer (see [hooks](https://dev.meta.ai/docs/mus"
+      "er](https://dev.meta.ai/docs/muse-code/extending#observer-agents) surfaces one. The bundled `migrate` skill imports your Claude Code or Codex memory notes and MCP servers into Muse Code. Invoke it with `/migrate`. It complements `muse skills import`, which brings in skills from those agents. ## Hooks Wire your own shell comman",
+      "ic warning. There is no active `muse hooks` command family or per-hook trust command. Fix the reported configuration and start a new session to reload it. ## MCP servers Connect external tools through the Model Context Protocol (MCP). Declare servers in the `mcp_servers` block of your [settings file](https://dev.meta.ai/docs/m",
+      "mand family or per-hook trust command. Fix the reported configuration and start a new session to reload it. ## MCP servers Connect external tools through the Model Context Protocol (MCP). Declare servers in the `mcp_servers` block of your [settings file](https://dev.meta.ai/docs/muse-code/configuration#settings-file). Each server takes a",
+      "very tool from the `docs` server, and `mcp__docs__search*` selects its tools whose names start with `search`. If a selected MCP tool is still missing after the MCP servers start, the run stops before contacting the model and lists every missing name. > **WARNING: MCP tools aren't sandboxed** > > Only connect servers you trust. *",
+      "s every missing name. > **WARNING: MCP tools aren't sandboxed** > > Only connect servers you trust. **MCP tools are not sandboxed.** Unlike shell commands, an MCP server runs as an ordinary child process (stdio) or a direct network connection, outside the filesystem and network [sandbox](https://dev.meta.ai/docs/muse-code/permi"
      ]
     },
     "Agent Plugins": {
      "count": 0,
      "snippets": []
     }
-   }
+   },
+   "read_at": "2026-12-10T13:47:56Z"
   },
   "V17 DeepSeek Harness": {
    "aliases": [
@@ -4759,5 +4778,15 @@
    }
   }
  },
- "finished": "2026-12-10T12:27:01Z"
+ "finished": "2026-12-10T12:27:01Z",
+ "rereads": [
+  {
+   "at": "2026-12-10T13:47:43Z",
+   "agents": [
+    "V16 Muse Code"
+   ],
+   "why": "the first read missed Muse Code's Extending page (index title 'Extending'), which documents its skills; the lists are read again because a client-list match was case-sensitive (Agent Skills lists Pi as 'pi')",
+   "lists": "read again for every agent"
+  }
+ ]
 }

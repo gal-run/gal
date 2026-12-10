@@ -5,7 +5,8 @@
 [`scripts/arxiv_bibtex.py`](../scripts/arxiv_bibtex.py); [`references-web.bib`](references-web.bib) holds the standards,
 documentation and practitioner writing.
 
-Read between 08:00 and 08:45 UTC on 10 December 2026. "Read" means the page was opened and the quoted sentence was found
+Read on 10 December 2026: the papers, standards, V1 to V13 and the practitioner writing between 08:00 and 08:45 UTC;
+the later reads are dated where they are listed. "Read" means the page was opened and the quoted sentence was found
 in it. Where only part of a long page came back verbatim, the claim is marked **(summary only)** and should be checked
 against the original before it is relied on.
 
@@ -78,20 +79,31 @@ through [a post on X](https://x.com/HowToPrompt__/status/2129838615664705902); o
 | — | JetBrains | NOT CODED: jetbrains.com/help returned no content on the first reading; the M3 snapshot later fetched it, but it returns too little text to code (about 4,000 characters, rendered by JavaScript). Not counted. |
 
 V1 to V13 were read in the morning; V14 to V27 were read, and all 27 measured for M3 to M5, between 12:20 and 12:28
-UTC.
+UTC. An independent check of the results that afternoon found that the first reads had missed Muse Code's "Extending"
+page (which documents its skills) and mini-swe-agent's settings file (named after the agent, mini.yaml); both agents
+were read again at 13:47 UTC by the same scripts, and the files record each re-read under "rereads".
 
 ## How the agents were chosen
 
 The sample (section 2.1 of the README) is the 13 agents of the first reading, every harness in one benchmark's index,
 the ten most-used coding harnesses in one usage ranking, and Antigravity CLI, added at the author's request. Two
-practitioner tier lists serve as a cross-check, not as a source.
+practitioner tier lists serve as a cross-check, not as a source. B1, B3, W7, W8 and P10 were read on 10 December 2026
+before 12:20 UTC.
+
+A harness counts as a coding harness when its documentation describes loading a code repository's instruction files.
+Hermes Agent, a general agent ("The self-improving AI agent built by Nous Research"), passes: "`AGENTS.md` is the
+primary project context file", and "Hermes is compatible with Cursor IDE's `.cursorrules` file" (its
+[context files](https://hermesagent.com/docs/user-guide/features/context-files) page). OpenClaw does not: its pages
+describe "Your own AI assistant, running on your computer" that "meets you in the channels you already use", and
+neither its [home page](https://openclaw.ai) nor its [README](https://github.com/openclaw/openclaw) describes loading a
+repository's files (both checked at 13:50 UTC).
 
 | # | Source | What it contributes |
 |---|---|---|
-| B1 | Artificial Analysis Coding Agent Index v2.1 (below) | its 14 harnesses: Codex, mini-swe-agent, Grok Build, Muse Code, OpenCode, Claude Code, DeepSeek Harness, Mistral Vibe, Pi, GitHub Copilot, ZCode, Kimi Code CLI, Devin CLI (read through Devin's documentation, V7) and Qwen Code |
-| B3 | HarnessRouter, [rankings](https://harnessrouter.ai/rankings), 30 days, snapshot "Dec 9, 2026, 4:54 PM UTC", "Source: OpenRouter public app attribution" | the ten most-used coding harnesses: Hermes Agent, Claude Code, Kilo Code, Pi, Codex, DeepSeek Harness, Oh My Pi, OpenHands, Cline, Cursor. OpenClaw, a personal agent, is left out. It counts only traffic routed through OpenRouter |
-| W7 | rlaope, [a tier list of 62 coding-agent harnesses](https://x.com/rlaope/status/2092807949613969634), X, 27 Aug 2026 | cross-check |
-| W8 | sayodotfun, [a tier list of coding-agent harnesses](https://x.com/sayodotfun/status/2102098349746971103), X, 21 Sep 2026 | cross-check |
+| B1 | Artificial Analysis Coding Agent Index v2.1 (listed under "Benchmarks" below) | its 14 harnesses: Codex, mini-swe-agent, Grok Build, Muse Code, OpenCode, Claude Code, DeepSeek Harness, Mistral Vibe, Pi, GitHub Copilot, ZCode, Kimi Code CLI, Devin CLI (read through Devin's documentation, V7) and Qwen Code |
+| B3 | HarnessRouter, [rankings](https://harnessrouter.ai/rankings), 30 days, snapshot "Dec 9, 2026, 4:54 PM UTC", "Source: OpenRouter public app attribution" | ranks 1 to 11 without OpenClaw (rank 8, not a coding harness by the rule above), which are the ten most-used coding harnesses: 1 Hermes Agent, 2 Claude Code, 3 Kilo Code, 4 Pi, 5 Codex, 6 DeepSeek Harness, 7 Oh My Pi, 9 OpenHands, 10 Cline, 11 Cursor (the page shows ten rows at a time). It counts only traffic routed through OpenRouter |
+| W7 | rlaope, [a tier list of 62 coding-agent harnesses](https://x.com/rlaope/status/2092807949613969634) (an image), X, 27 Aug 2026 | cross-check; top tiers as read: S+ Hermes Agent, Oh My Pi, Claude Code, Codex; S Prime Agent, OpenCode, Cursor Agent, DeepSeek Harness, ZCode, Grok Build |
+| W8 | sayodotfun, [a tier list of coding-agent harnesses](https://x.com/sayodotfun/status/2102098349746971103) (an image), X, 21 Sep 2026 | cross-check; top tiers as read: S Oh My Pi; A Factory Droid, Pi, Zed, fx |
 
 The two tier lists' top tiers name two harnesses outside the sample, Prime Agent and fx; neither is in B1 or among
 B3's ten, and neither was added.
@@ -123,6 +135,6 @@ with attribution and no data of theirs is stored in this repository.
 |---|---|---|
 | M1 | Phrase counts in arXiv (computer science), Hacker News and GitHub repositories, 20 candidate terms | [`data/term-usage-20261210.json`](data/term-usage-20261210.json), made by [`scripts/term_usage.py`](../scripts/term_usage.py) |
 | M2 | Every 2025 and 2026 arXiv entry behind six umbrella phrases (378 entries, 372 unique; CC0 metadata), and the sense of each of the 329 literal uses, coded by two coders against a written codebook, then adjudicated | [`data/arxiv-entries-20261210.json`](data/arxiv-entries-20261210.json) by [`scripts/arxiv_entries.py`](../scripts/arxiv_entries.py); codebook [`scripts/codebook-sense.md`](../scripts/codebook-sense.md); labels [`data/senses-coder-a-20261210.tsv`](data/senses-coder-a-20261210.tsv), [`data/senses-coder-b-20261210.tsv`](data/senses-coder-b-20261210.tsv), [`data/senses-adjudicated-20261210.tsv`](data/senses-adjudicated-20261210.tsv); sheet and coder B by [`scripts/code_senses.py`](../scripts/code_senses.py) |
-| M3 | Snapshot of the 27 vendors' documentation pages (42 pages, plus JetBrains): SHA-256 of each page, word-family counts, and the headings that contain them; the pages themselves are not stored | [`data/vendor-docs-20261210.json`](data/vendor-docs-20261210.json) by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py) |
+| M3 | Snapshot of the 27 vendors' documentation pages (42 pages, plus JetBrains): SHA-256 of each page, word-family counts, and the headings that contain them; the pages themselves are not stored. The umbrella word of each vendor is coded from those headings, with the rule and the line each cell rests on | [`data/vendor-docs-20261210.json`](data/vendor-docs-20261210.json) by [`scripts/vendor_docs.py`](../scripts/vendor_docs.py); coding [`data/umbrella-coded-20261210.tsv`](data/umbrella-coded-20261210.tsv) |
 | M4 | Adoption of AGENTS.md, Agent Skills, MCP and Agent Plugins by the 27 agents, from two sources: each standard's own client list (MCP no longer publishes one) and each agent's documentation (its `llms.txt` or `llms-full.txt`), with snippets kept as evidence; support coded from the snippets | [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json) by [`scripts/standard_adoption.py`](../scripts/standard_adoption.py); coding [`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv) |
-| M5 | The instruction and settings file names each of the 27 agents' documentation mentions (the same documentation as M4), with counts and up to four snippets per name; each agent's own instruction file and settings file coded from the snippets, with a quote | [`data/agent-files-20261210.json`](data/agent-files-20261210.json) by [`scripts/agent_files.py`](../scripts/agent_files.py); coding [`data/agent-files-coded-20261210.tsv`](data/agent-files-coded-20261210.tsv) |
+| M5 | The eight most frequent instruction and settings file names of each kind in each of the 27 agents' documentation (the same documentation as M4), with counts and up to four snippets per name; each agent's own instruction file and settings file coded from the snippets, with a quote | [`data/agent-files-20261210.json`](data/agent-files-20261210.json) by [`scripts/agent_files.py`](../scripts/agent_files.py); coding [`data/agent-files-coded-20261210.tsv`](data/agent-files-coded-20261210.tsv) |

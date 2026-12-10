@@ -4,7 +4,7 @@
 Source 1, the standard's own list. Each standard publishes the clients it counts as compatible:
   AGENTS.md      https://agents.md/                           (the "works across many agents" list)
   Agent Skills   https://agentskills.io/clients               (client showcase)
-  MCP            https://modelcontextprotocol.io/clients      (former client list; recorded as "no list" if it redirects)
+  MCP            https://modelcontextprotocol.io/clients      (former client list; "no list" if it redirects)
   Agent Plugins  https://agent-plugins.org/compatible-clients (compatible clients)
 The script records which of the 27 agents of the study each list names (by the aliases below).
 
@@ -24,6 +24,8 @@ in the documentation read on that date, not "unsupported".
 
 Usage (from research/agent-configuration):
   python3 scripts/standard_adoption.py --out 001-what-is-it-called/data/standard-adoption-YYYYMMDD.json
+  # re-read some agents into an earlier file (the lists are read again for all); each re-read agent gets its own time
+  python3 scripts/standard_adoption.py --update FILE --only "V16 Muse Code" --why "a page the first read missed"
 """
 from __future__ import annotations
 
@@ -48,11 +50,13 @@ UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) term-usage-research/0.1 (pu
 MAX_PAGES = 40
 MAX_BYTES = 200_000_000  # per response; the largest page read on 10 Dec 2026 (geminicli.com/extensions) is 49.5 MB
 
-# Keys match sources.md (V1 to V13). docs: where the vendor's llms.txt lives. scope: only follow index links under it.
+# Keys match sources.md (V1 to V27). docs: where the vendor's llms.txt lives. scope: only follow index links under it.
+# seeds: overview pages read as well, with their links (for an index that lists few of the agent's pages).
 AGENTS = {
     "V1 Claude Code": {"aliases": ["Claude Code"], "docs": "https://code.claude.com/docs"},
     "V2 OpenAI Codex": {"aliases": ["Codex", "ChatGPT & Codex"], "docs": "https://developers.openai.com/codex"},
-    "V3 GitHub Copilot": {"aliases": ["GitHub Copilot", "Coding agent from GitHub Copilot"], "docs": "https://docs.github.com",
+    "V3 GitHub Copilot": {"aliases": ["GitHub Copilot", "Coding agent from GitHub Copilot"],
+                          "docs": "https://docs.github.com",
                           "scope": "/copilot",
                           "seeds": ["https://docs.github.com/en/copilot/reference/customization-cheat-sheet"]},
     "V4 VS Code": {"aliases": ["VS Code", "Visual Studio Code"], "docs": "https://code.visualstudio.com",
@@ -73,7 +77,8 @@ AGENTS = {
                             "docs": "https://antigravity.google", "scope": "/docs"},
     "V15 Grok Build": {"aliases": ["Grok Build", "Cursor"], "docs": "https://docs.grok.com", "scope": "/build",
                        "skip_full": True},
-    "V16 Muse Code": {"aliases": ["Muse Code"], "docs": "https://dev.meta.ai", "scope": "/docs/muse-code"},
+    "V16 Muse Code": {"aliases": ["Muse Code"], "docs": "https://dev.meta.ai", "scope": "/docs/muse-code",
+                      "seeds": ["https://dev.meta.ai/docs/muse-code/extending.md"]},  # its index title: "Extending"
     "V17 DeepSeek Harness": {"aliases": ["DeepSeek Harness"], "docs": "https://github.com/deepseek-ai/deepseek-harness",
                              "github": ("deepseek-ai/deepseek-harness", ["README.md", "docs/"])},
     "V18 Mistral Vibe": {"aliases": ["Mistral Vibe", "Vibe"], "docs": "https://docs.mistral.ai/llms/vibe/code"},
@@ -95,8 +100,10 @@ AGENTS = {
 
 STANDARDS = {
     "AGENTS.md": {"list": "https://agents.md/", "marker": r"\bAGENTS\.md\b"},
-    "Agent Skills": {"list": "https://agentskills.io/clients", "marker": r"\bSKILL\.md\b|agentskills\.io|\bAgent Skills\b"},
-    "MCP": {"list": "https://modelcontextprotocol.io/clients", "marker": r"\bModel Context Protocol\b|\bMCP servers?\b"},
+    "Agent Skills": {"list": "https://agentskills.io/clients",
+                     "marker": r"\bSKILL\.md\b|agentskills\.io|\bAgent Skills\b"},
+    "MCP": {"list": "https://modelcontextprotocol.io/clients",
+            "marker": r"\bModel Context Protocol\b|\bMCP servers?\b"},
     "Agent Plugins": {"list": "https://agent-plugins.org/compatible-clients",
                       "marker": r"agent-plugins\.org|\bAgent Plugins\b"},
 }
@@ -194,7 +201,8 @@ def list_names(standard: str, body: bytes) -> tuple[str, str]:
 
 
 def on_list(aliases: list[str], listed: str) -> list[str]:
-    return [a for a in aliases if re.search(r"(?<![\w-])" + re.escape(a) + r"(?![\w-])", listed)]
+    # case-insensitive: the Agent Skills showcase lists Pi as "pi"
+    return [a for a in aliases if re.search(r"(?<![\w-])" + re.escape(a) + r"(?![\w-])", listed, re.I)]
 
 
 def is_text(body: bytes) -> bool:
@@ -271,11 +279,35 @@ def snippets(pattern: str, text: str) -> tuple[int, list[str]]:
     return len(hits), ranked[:KEEP]
 
 
-def main() -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--out", required=True)
+def start_run(doc: str, fresh: dict, reread: dict | None = None) -> tuple[argparse.Namespace, dict]:
+    """The command line of this script and agent_files.py: --out FILE for a full run, or --update FILE --only AGENT...
+    to re-read some agents into an earlier output, which records when and why in "rereads" (with `reread`). Returns
+    the arguments and the output to fill: the earlier one, or a new one holding `fresh`."""
+    ap = argparse.ArgumentParser(description=doc, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--out", help="the file to write")
+    ap.add_argument("--update", metavar="FILE", help="with --only: an earlier output, updated in place")
+    ap.add_argument("--only", nargs="+", metavar="AGENT", help="with --update: re-read only these agents")
+    ap.add_argument("--why", default="", help="with --update: the reason, recorded in the file")
     args = ap.parse_args()
-    out = {"started": now(), "standards": {}, "agents": {}}
+    if bool(args.only) != bool(args.update) or bool(args.out) == bool(args.update):
+        ap.error("give --out, or --update with --only")
+    if args.only and not set(args.only) <= set(AGENTS):
+        ap.error(f"unknown agents: {sorted(set(args.only) - set(AGENTS))}")
+    if args.update:
+        out = json.load(open(args.update, encoding="utf-8"))
+        out.setdefault("rereads", []).append({"at": now(), "agents": args.only, "why": args.why, **(reread or {})})
+        return args, out
+    return args, {"started": now(), **fresh, "agents": {}}
+
+
+def end_run(args: argparse.Namespace, out: dict) -> None:
+    if not args.update:  # a re-read leaves the first run's times, and stamps each agent it read
+        out["finished"] = now()
+    write_json(out, args.out or args.update)
+
+
+def main() -> int:
+    args, out = start_run(__doc__, {"standards": {}}, {"lists": "read again for every agent"})
     for std, spec in STANDARDS.items():
         r = get(spec["list"])
         moved = bool(r.final_url) and r.final_url.rstrip("/") != spec["list"].rstrip("/")
@@ -290,16 +322,19 @@ def main() -> int:
         print(f"{std:14} list {r.status} {len(listed):7} chars", file=sys.stderr)
         time.sleep(1)
     for agent, info in AGENTS.items():
+        if args.only and agent not in args.only:
+            continue
         text, pages = vendor_corpus(info)
         rec = {"aliases": info["aliases"], "docs": info["docs"], "pages": pages, "chars": len(text), "markers": {}}
+        if args.update:
+            rec["read_at"] = now()
         for std, spec in STANDARDS.items():
             n, snips = snippets(spec["marker"], text)
             rec["markers"][std] = {"count": n, "snippets": snips}
         out["agents"][agent] = rec
         print(f"{agent:20} pages {len(pages):3} chars {len(text):9} " +
               " ".join(f"{s}:{rec['markers'][s]['count']}" for s in STANDARDS), file=sys.stderr)
-    out["finished"] = now()
-    write_json(out, args.out)
+    end_run(args, out)
     return 0
 
 

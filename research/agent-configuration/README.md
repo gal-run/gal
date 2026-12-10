@@ -61,7 +61,7 @@ python3 scripts/term_usage.py --no-github --out /tmp/term-usage.json  # without 
 python3 scripts/usage_table.py /tmp/term-usage.json                   # the table used in the text
 ```
 
-For question 001 there are three more measurements and a video, each rerun from the data:
+For question 001 there are four more measurements and a video, each rerun from the data:
 
 ```sh
 python3 scripts/arxiv_entries.py --out /tmp/arxiv-entries.json        # M2: every arXiv entry behind six umbrella phrases
@@ -70,6 +70,7 @@ python3 scripts/code_senses.py code /tmp/kwic.jsonl --model claude-sonnet-5-5 > 
 python3 scripts/code_senses.py agree 001-what-is-it-called/data/senses-coder-a-20261210.tsv /tmp/coder-b.tsv
 python3 scripts/vendor_docs.py --out /tmp/vendor-docs.json            # M3: vendor documentation snapshot
 python3 scripts/standard_adoption.py --out /tmp/adoption.json         # M4: which agents adopt which standard
+python3 scripts/agent_files.py --out /tmp/agent-files.json            # M5: each agent's instruction and settings files
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
 001-what-is-it-called/simulation/four-meanings/render.sh              # the video of M2 (Blender; about 30 minutes)
 ```
