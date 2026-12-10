@@ -61,7 +61,7 @@ python3 scripts/term_usage.py --no-github --out /tmp/term-usage.json  # without 
 python3 scripts/usage_table.py /tmp/term-usage.json                   # the table used in the text
 ```
 
-For question 001 there are four more measurements, two videos and a formal model, each rerun from the data:
+For question 001 there are four more measurements and two videos, each rerun from the data, and a formal model:
 
 ```sh
 python3 scripts/arxiv_entries.py --out /tmp/arxiv-entries.json        # M2: every arXiv entry behind six umbrella phrases
@@ -76,7 +76,7 @@ python3 scripts/agent_files.py --out /tmp/agent-files.json            # M5: each
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
 001-what-is-it-called/simulation/four-meanings/render.sh              # the video of M2 (Blender; about 30 minutes)
 001-what-is-it-called/simulation/one-layer/render.sh                  # the video of M4 and M5 (about 1 hour)
-(cd 001-what-is-it-called/formal && PATH="$(sh install-lean.sh):$PATH" lake build && python3 -I check.py)  # proofs
+(cd 001-what-is-it-called/formal && export PATH="$(sh install-lean.sh):$PATH" && lake build && python3 -I check.py)
 ```
 
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
