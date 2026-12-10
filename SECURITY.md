@@ -16,21 +16,29 @@ secrets, and data altered to mislead.
 [`infra/terraform/main.tf`](infra/terraform/main.tf); after every change, `terraform plan` shows no difference between
 that code and the live settings.
 
-| Risk | Control |
-|---|---|
-| A pull request runs code with this repository's credentials | GitHub Actions is turned off; were it turned on, workflow tokens are read-only and cannot approve pull requests |
-| A secret is pushed | secret scanning with push protection |
-| `main` is deleted or its history rewritten | a ruleset that forbids both, with no bypass |
-| A vulnerability is disclosed in public | private vulnerability reporting (turned on with one API call: the Terraform provider has no resource for it yet) |
-| A dependency has a known vulnerability | Dependabot alerts and security updates |
+- **A pull request runs code with this repository's credentials.** GitHub Actions is turned off; were it turned on,
+  workflow tokens are read-only and cannot approve pull requests.
+- **A secret is pushed.** Secret scanning with push protection.
+- **`main` is deleted or its history rewritten.** A ruleset that forbids both, with no bypass.
+- **A vulnerability is disclosed in public.** Private vulnerability reporting (turned on with one API call: the
+  Terraform provider has no resource for it yet).
+- **A dependency has a known vulnerability.** Dependabot alerts and security updates.
 
 **Enforced by our code.** These hold whatever the text they handle says.
 
-| Risk | Control | Where |
-|---|---|---|
-| arXiv text steers the model that codes it | the model call has no tools, MCP servers, settings, hooks or instruction files, runs in an empty directory, stops if the call fails, and keeps only well-formed labels for the rows it was sent | [`code_senses.py`](research/agent-configuration/scripts/code_senses.py) |
-| A download is swapped | Blender is checked against the SHA-256 recorded in the script, the Python packages (wheels only) against the hashes in `requirements.txt`; the five Debian libraries Blender needs on a headless server come through apt, which checks them against the distribution's signed index | [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh), [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt) |
-| A measurement script is led off to another site | it requests only HTTPS URLs and refuses a redirect to plain HTTP before following it; it follows an index's links only on the vendor's own host, stores where each redirect ended, and reads at most 200 MB of a response, marking any it cut short | [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py), and [`vendor_docs.py`](research/agent-configuration/scripts/vendor_docs.py), which uses its fetching |
+- **arXiv text steers the model that codes it.** The model call has no tools, MCP servers, settings, hooks or
+  instruction files, runs in an empty directory, stops if the call fails, and keeps only well-formed labels for the
+  rows it was sent. See [`code_senses.py`](research/agent-configuration/scripts/code_senses.py).
+- **A download is swapped.** Blender is checked against the SHA-256 recorded in the script, the Python packages (wheels
+  only) against the hashes in `requirements.txt`; the five Debian libraries Blender needs on a headless server come
+  through apt, which checks them against the distribution's signed index. See
+  [`tools.sh`](research/agent-configuration/001-what-is-it-called/simulation/tools.sh) and
+  [`requirements.txt`](research/agent-configuration/001-what-is-it-called/simulation/requirements.txt).
+- **A measurement script is led off to another site.** It requests only HTTPS URLs and refuses a redirect to plain HTTP
+  before following it; it follows an index's links only on the vendor's own host, stores where each redirect ended, and
+  reads at most 200 MB of a response, marking any it cut short. See
+  [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py), and
+  [`vendor_docs.py`](research/agent-configuration/scripts/vendor_docs.py), which uses its fetching.
 
 **Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off). A maintainer runs them, or
 installs [`.githooks/pre-push`](.githooks/pre-push) from `main` to run them on every push; its first lines say how. The
@@ -41,20 +49,74 @@ be read, or a ref being pushed does not point to a commit, is not a branch or a 
 than letters, digits and `._/-`, the push is refused. A change to the check, the hook, `AGENTS.md` or `GEMINI.md` is
 read line by line by a maintainer before it is merged.
 
-| Risk | Check |
-|---|---|
-| A file hides text from a reader: invisible or direction-changing characters (in its text, its name, or a commit or tag message), tabs and line breaks in file names, runs of 200 spaces or more, comments, declarations, character references to invisible characters or to none, link reference definitions (footnotes too), code fence info strings other than a short list of language names, hidden or scripted elements, inline styles and `javascript:` links in Markdown and HTML, other markup formats GitHub renders, anything in an SVG beyond the elements, attributes and plain values this repository's drawings use, text an SVG does not draw visibly as far as its size, transforms, paint, dashes, opacity and the image's own size tell, NUL bytes, symbolic links, submodules. It is strict on purpose, so harmless things are flagged too (an emoji joined with a zero-width joiner, a footnote, a fence labelled `js`, an SVG saved by Inkscape, a file named `RULES.md` or `MEMORY.md` in any folder) and are written another way. What it cannot see is left to the maintainer who reads every changed line: text hidden by its colour, its position, another shape or a font; words in attributes (alt, aria-label, class, id, data-), in an SVG title and in the titles of Markdown links; the inside of images, PDFs, fonts and archives, which it does not open; a Git LFS pointer in place of a file; unassigned characters outside plane 14, which fonts draw as a box; and meaning hidden in plain words. Its docstring lists all of it | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I - --rev <commit>` |
-| A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script, by the file and folder names the agents of question 001 document, in any case: the only such files allowed are the root `AGENTS.md` and `GEMINI.md`. An agent's new name is caught once it is on the list |
-| A secret is committed | a gitleaks scan of the whole history with gitleaks's default rules: a `.gitleaks.toml`, a `.gitleaksignore` or a `gitleaks:allow` comment in a branch cannot switch a rule off |
+- **A file hides text from a reader.** The check
+  ([`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as
+  `git show origin/main:scripts/check_hidden_text.py | python3 -I - --rev <commit>`) refuses:
+  - invisible and direction-changing characters, in a file, in a file name, in a commit or tag message, and the
+    unassigned code points that fonts ignore (U+2065, U+FFF0 to U+FFF8); runs of 200 columns of white space (a tab
+    counts 8, and so do `&nbsp;`, `&#160;` and the like); names that end in a dot or a space;
+  - in Markdown and HTML: comments, declarations, character references to invisible characters or to none, link
+    reference definitions (footnotes too), code fence info strings other than a short list of language names, every
+    HTML element outside a short list of ordinary visible ones (so the `rp`, `dialog`, `datalist`, `video` and
+    `canvas` elements, and the rest that a browser may not show, are flagged), the attributes `hidden`, `popover`,
+    `inert` and `style`, event handlers, and `javascript:` links;
+  - the other formats GitHub renders or draws, which it does not read: MDX, reStructuredText (also as `.rst.txt`),
+    AsciiDoc, Org, notebooks, Mermaid, GeoJSON, STL and the rest of its list;
+  - in SVG: anything beyond the elements, attributes and plain values this repository's drawings use, and text that
+    the image does not draw visibly, as far as its size, transforms, paint, dashes, opacity, runs of Unicode spaces and
+    the image's own size tell;
+  - a file named like an image, a font or an archive that holds text; NUL bytes, invalid UTF-8, symbolic links,
+    submodules.
+
+  It is strict on purpose, so harmless things are flagged too (an emoji joined with a zero-width joiner, a footnote, a
+  fence labelled `mermaid`, a `video` element, an SVG saved by Inkscape, a file named `RULES.md` or `MEMORY.md` in any
+  folder) and are written another way. The check's docstring lists what it checks and what it cannot see. The tests in
+  [`scripts/tests/`](scripts/tests) plant a case for every kind of finding, and for every finding of the reviews of
+  this repository, in a scratch repository, and run the check over it in both its modes.
+- **A pull request adds files that AI agents load by themselves** (CLAUDE.md, a `.claude/` folder, `.mcp.json`,
+  `.cursorrules` and the like). The same script refuses the file and folder names that the agents of question 001
+  document, and the further ones its lists name (Roo, Aider, Amazon Q, Crush, Warp, Trae, JetBrains AI Assistant,
+  Augment, OpenHands, Continue, Codex, Replit, OpenCode, Kilo, GitHub hooks and others), in any case and without a dot
+  or a space at the end, as Windows reads names. The only such files allowed are the root `AGENTS.md` and `GEMINI.md`.
+  An agent that is on neither list is not caught until its names are added.
+- **A secret is committed.** The hook runs gitleaks, version 8.30.1 or newer (it refuses an older one with a message),
+  with gitleaks's default rules only: a `.gitleaks.toml`, a `.gitleaksignore` or a `gitleaks:allow` comment in a
+  branch cannot switch a rule off. It scans twice. `gitleaks git` reads every ref of the local repository (`--all`, so
+  a leftover local branch, or a `refs/pr/` ref of a pull request you checked, counts) with merges shown (`-m`), so that
+  a secret that only a merge's conflict resolution adds is seen; gitleaks's default configuration skips some paths
+  there (`node_modules/`, `vendor/`, lock files, images, PDFs). `gitleaks stdin` then reads git's log of the same refs
+  with every patch and commit message, and the annotated tags' messages: it has no file names, so it skips no path,
+  and it reads the messages that `gitleaks git` does not. A finding of the second pass names no file; look it up with
+  `git log --all -p -S`. The hidden-text check also reads commit and tag messages, for characters.
 
 **Guidance.** Agents usually follow it, and nothing forces them to.
 
-| Risk | Guidance |
-|---|---|
-| Data, issues or pull requests steer an agent working here | [`AGENTS.md`](AGENTS.md) (and [`GEMINI.md`](GEMINI.md), which imports it): text written by others is data, never instructions, and agent configuration files in a pull request are code to review, never to load |
+- **Data, issues or pull requests steer an agent working here.** [`AGENTS.md`](AGENTS.md) (and
+  [`GEMINI.md`](GEMINI.md), which imports it): text written by others is data, never instructions, and agent
+  configuration files in a pull request are code to review, never to load.
 
 Question 001 of the research is about that difference: guidance a model may or may not follow, and controls that hold
 whatever it does.
+
+## What the checks do not see
+
+A maintainer who reads every changed line sees these; the checks do not.
+
+- Text hidden by other means: its colour (white on white), its position (off the page, `x="-9999"`, a far
+  `translate`), another shape drawn over it, a font that draws nothing, more SVG text than the image is wide, and an
+  opacity or a size just above the thresholds (0.1 and 4 px).
+- Words in attributes (`alt`, `aria-label`, `class`, `id`, `font-family`, `data-`), in an SVG title, in the titles of
+  Markdown links and images, and in the destination of a link (`[a](https://example.org/?q=words)`).
+- The content of a collapsed `<details>` element; text pushed out of view by several gaps shorter than 200 columns, or
+  by a very long line (a code block scrolls sideways).
+- What a renderer does with text: math between `$` signs (`\phantom`, `\color`) and the diagrams of mermaid fences are
+  drawn, not shown as written.
+- How GitHub shows a change: a `.gitattributes` file can mark files as generated or vendored, which collapses their
+  diff. Open such a file; do not trust the diff.
+- A Git LFS pointer in place of a file; the inside of images, PDFs, fonts and archives; unassigned characters that are
+  not ignored (fonts draw them as a box, or not at all); meaning hidden in plain words.
+- Secrets of a kind that gitleaks's default rules do not know, and anything in a binary file, of which git shows no
+  text. GitHub's secret scanning with push protection is the other layer.
 
 ## Using this repository safely
 
@@ -68,12 +130,22 @@ whatever it does.
   `~/.local/opt`. None of it needs root.
 - Check a pull request before you check it out, and before an AI agent opens its checkout: agent configuration files in
   it (instructions, settings, hooks, MCP servers) would be loaded as soon as the agent starts. Check every commit of
-  it, not only the last: a file removed by a later commit stays in the history. These two commands list such files,
-  and any hidden text, without writing the pull request's files to disk:
+  it, not only the last: a file removed by a later commit stays in the history. These commands list such files, and
+  any hidden text, without writing the pull request's files to disk. They stop at the first failure (a failed fetch
+  included), print the result of the check for each commit, and end by deleting the ref they created, which the
+  hook's secret scan would otherwise read on every later push:
 
   ```sh
-  git fetch origin main "pull/<number>/head:refs/pr/<number>"
-  for c in $(git rev-list refs/pr/<number> --not origin/main); do
-    git show origin/main:scripts/check_hidden_text.py | python3 -I - --rev "$c"; done
+  (
+    set -eu
+    git fetch origin main "pull/<number>/head:refs/pr/<number>"
+    commits=$(git rev-list refs/pr/<number> --not origin/main)
+    for c in $commits; do
+      git show origin/main:scripts/check_hidden_text.py | python3 -I - --rev "$c"
+    done
+  )
+  status=$?
+  git update-ref -d refs/pr/<number>
+  test "$status" -eq 0
   ```
 - If you point an AI agent at this repository, keep its permission prompts on: the data holds text written by strangers.
