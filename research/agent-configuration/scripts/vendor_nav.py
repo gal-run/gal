@@ -28,6 +28,9 @@ visible to the vendors' later pages), and their scripts can reach the local netw
 where the sandbox cannot start (no unprivileged user namespaces), CHROME_NO_SANDBOX=1 turns it off, and the output
 records that it was off.
 
+Later captures for this project are made in the maintainer's own browser, through its extension, not with a separate
+browser binary; this script documents and reproduces the capture of 10 December 2026, which is kept as recorded.
+
 It exits 1, after writing the output, when a page failed to render (each failure is printed and recorded in the page's
 "error"), so a run with failures is not mistaken for a complete one.
 
