@@ -35,9 +35,9 @@ and those of every annotated tag REV leads through), or the files and folders gi
     well-formed XML, DOCTYPEs and processing instructions. So is text the image does not draw visibly: text outside
     a text element, text where SVG does not draw it (inside defs, a shape, a gradient or another text element), and
     text with display none, visibility hidden, an opacity near 0, no visible fill or stroke, a gradient fill, or a
-    drawn size, after every transform and the viewBox (shrunk to fit 1000 px, never enlarged, when the image has no
-    absolute width and height), under 4 px or over 1000 px, counting what it inherits from the elements around it; an
-    outline counts as visible from 0.5 px;
+    drawn size, after every transform and the viewBox, under 4 px or over 1000 px (an image without an absolute width
+    and height is judged at its own size, shrunk to fit 1000 px, and fitted to 1000 px), counting what it inherits
+    from the elements around it; an outline counts as visible from 0.5 px;
   - agent configuration files: files that AI coding agents load by themselves when they open a checkout (instruction
     files such as CLAUDE.md or .cursorrules, settings, hooks, MCP server lists, skills), matched without regard to
     case, as macOS and Windows checkouts match them. The only ones allowed are the root AGENTS.md and GEMINI.md,
@@ -139,7 +139,7 @@ DISPLAY = 1000  # px: the box an image without an absolute width and height is a
 OF_PARENT = {"%": 0.01, "em": 1, "ex": 0.5, "ch": 0.5}  # font-size units relative to the parent's size
 PX = {"pt": 4 / 3, "pc": 16, "in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6, "rem": 16}
 ROOT = {"fill": "black", "fill-opacity": 1.0, "stroke": "none", "stroke-opacity": 1.0, "stroke-width": 1.0,
-        "color": "black", "visibility": "visible", "font-size": 16.0, "opacity": 1.0, "scale": 1.0, "gone": "",
+        "color": "black", "visibility": "visible", "font-size": 16.0, "opacity": 1.0, "scale": (1.0, 1.0), "gone": "",
         "reported": False}
 
 # Files and folders that coding agents load on their own (question 001 measures which files each agent documents).
@@ -233,19 +233,27 @@ def font_size(value: str, parent: float) -> float:
     return n * parent * OF_PARENT[unit] if unit in OF_PARENT else n * PX.get(unit, 1)
 
 
-def scale(props: dict, root: bool) -> float:
-    """The least factor by which an element scales what it holds: the smaller factor of each scale() in its
-    transform and, for the root, of its viewBox fitted to its width and height. Without an absolute width and height
-    the page that shows the image sets its size: the viewBox is then shrunk to fit a DISPLAY box, never enlarged."""
-    f = 1.0
+def scale(props: dict, root: bool) -> tuple[float, float]:
+    """The least and the most an element can scale what it holds: from each scale() in its transform, the smaller and
+    the larger factor and, for the root, its viewBox fitted to its width and height. Without an absolute width and
+    height the page that shows the image sets its size: anywhere from its own size (shrunk to fit a DISPLAY box) to
+    fitted to a DISPLAY box."""
+    lo = hi = 1.0
     for args in re.findall(r"scale\s*\(([^)]*)\)", props.get("transform", "")):
-        f *= min(abs(float(n)) for n in re.findall(NUMBER, args))
+        n = [abs(float(x)) for x in re.findall(NUMBER, args)]
+        lo, hi = lo * min(n), hi * max(n)
     if root and "viewBox" in props:
         box = [float(n) for n in re.findall(NUMBER, props["viewBox"])]
+        if box[2] <= 0 or box[3] <= 0:  # an empty viewBox draws nothing
+            return 0.0, 0.0
         size = [re.fullmatch(rf"({NUMBER})(?:px)?", props.get(k, "")) for k in ("width", "height")]
-        w, h = (float(m.group(1)) for m in size) if all(size) else (min(DISPLAY, box[2]), min(DISPLAY, box[3]))
-        f *= min(w / box[2], h / box[3]) if box[2] > 0 and box[3] > 0 else 0.0  # an empty viewBox draws nothing
-    return f if math.isfinite(f) else math.inf
+        if all(size):
+            fx, fy = (float(m.group(1)) / b for m, b in zip(size, box[2:]))
+            lo, hi = lo * min(fx, fy), hi * max(fx, fy)
+        else:
+            fit = min(DISPLAY / box[2], DISPLAY / box[3])
+            lo, hi = lo * min(1.0, fit), hi * fit
+    return tuple(f if math.isfinite(f) else math.inf for f in (lo, hi))
 
 
 def presentation(parent: dict, tag: str, parent_tag: str, props: dict) -> dict:
@@ -262,7 +270,8 @@ def presentation(parent: dict, tag: str, parent_tag: str, props: dict) -> dict:
     if "font-size" in props:
         s["font-size"] = font_size(props["font-size"], parent["font-size"])
     s["opacity"] = parent["opacity"] * fraction(props.get("opacity", "1"))
-    s["scale"] = parent["scale"] * scale(props, tag == "svg")
+    lo, hi = scale(props, tag == "svg")
+    s["scale"] = (parent["scale"][0] * lo, parent["scale"][1] * hi)
     s["gone"] = (parent["gone"] or ("display: none" if props.get("display") == "none" else "")
                  or (f"inside <{parent_tag}>, where SVG does not draw it"
                      if tag in DRAWN_IN and parent_tag not in DRAWN_IN[tag] else ""))
@@ -277,15 +286,16 @@ def not_drawn(s: dict) -> str:
     def shows(k: str) -> bool:
         return not paint(k).startswith("url(") and s["opacity"] * s[f"{k}-opacity"] * alpha(paint(k)) > FAINT
 
-    size = s["font-size"] * s["scale"]
+    small, large = (s["font-size"] * f for f in s["scale"])  # at the least and the most it can be scaled
     return (s["gone"]
             or (f"visibility: {s['visibility']}" if s["visibility"] in ("hidden", "collapse") else "")
             or ("an opacity near 0" if s["opacity"] <= FAINT else "")
-            or ("" if shows("fill") or (s["stroke-width"] * s["scale"] >= MIN_STROKE and shows("stroke")) else
+            or ("" if shows("fill") or (s["stroke-width"] * s["scale"][0] >= MIN_STROKE and shows("stroke")) else
                 f"a fill of {paint('fill')}, which this check cannot see through" if paint("fill").startswith("url(")
                 else "no visible fill or stroke")
-            or ("" if MIN_SIZE < size < MAX_SIZE else
-                f"drawn {size:.3g} px high, too {'small' if size <= MIN_SIZE else 'large'} to read"))
+            or ("" if MIN_SIZE < small and large < MAX_SIZE else  # written so that NaN is flagged too
+                f"drawn {small:.3g} px high, too small to read" if not MIN_SIZE < small else
+                f"drawn up to {large:.3g} px high, too large to read"))
 
 
 class Svg:
