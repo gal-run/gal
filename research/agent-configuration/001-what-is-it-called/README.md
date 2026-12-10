@@ -99,18 +99,19 @@ some order. With Mathlib's sets, [formal/](formal/) proves in Lean 4:
   C ∪ P, and C ⊄ ⋃ⱼ Pⱼ for any family of such plugins.
 - (⋃ stable kinds of AGENTS.md, Agent Skills, MCP and Agent Plugins) ∩ control kinds = ∅, and with the experimental
   kinds included the intersection is {`allowed-tools`}.
-- The two halves of 1.3 compose differently. Two configurations can hold the same set of items and give the model
-  different prompts, since harnesses read guidance in order (V1, V2); with at most one setting per scope and key, the
-  same set of items always resolves every setting alike.
+- The two halves of 1.3 compose differently. For guidance the reading order is an input of its own: the same set of
+  instruction files, read in another order, gives the model a different prompt, and harnesses fix that order in
+  different ways (V1, V2, S1). Settings need no reading order: with at most one setting per scope and key, the same set
+  of items always resolves every setting alike.
 - If the managed settings for a key are exactly {i}, adding any set X of items at plugin scope, client-specific settings
   included, leaves i's value in force.
 
-So a configuration's set of items determines its settings but not the model's input. Lean checks the deductions, not the
-premises. The kinds, what each standard defines and the precedence rule come from the sources quoted in 1.2, 1.3 and
-2.6, and the counts in section 2 are measurements. The model leaves out lists that merge, hooks that run from every
-scope, the few security-sensitive keys for which V1 honours a stricter lower value over a managed one, flags such as
-`--model` for one session, and environment variables. [formal/README.md](formal/README.md) lists the eleven theorems and
-how to check them.
+So a configuration's set of items determines its settings (given one per scope and key) but not the model's input. Lean
+checks the deductions, not the premises. The kinds, what each standard defines and the precedence rule come from the
+sources quoted in 1.2, 1.3 and 2.6, and the counts in section 2 are measurements. The model leaves out lists that merge,
+hooks that run from every scope, the few security-sensitive keys for which V1 honours a stricter lower value over a
+managed one, flags such as `--model` for one session, and environment variables. [formal/README.md](formal/README.md)
+lists the eleven theorems and how to check them.
 
 **What it is, then.** One layer: the files and settings, written by people, that a harness reads. It has two halves that
 behave differently, **guidance** (text for the model, probabilistic, concatenated, budgeted) and **controls** (values

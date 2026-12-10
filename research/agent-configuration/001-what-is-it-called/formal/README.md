@@ -33,15 +33,17 @@ and singletons.
 | `plugins_never_cover` | If every Pⱼ ⊆ Portable and C ∩ OtherControls ≠ ∅, then C ⊄ ⋃ⱼ Pⱼ, for a family of any size. |
 | `standards_define_no_stable_control` | (⋃ₛ stable kinds of s) ∩ control kinds = ∅ |
 | `only_control_is_allowed_tools` | (⋃ₛ kinds s defines) ∩ control kinds = {`allowed-tools`} |
-| `guidance_not_determined_by_items` | Two configurations can hold the same set of items and give the model different prompts. |
+| `guidance_not_determined_by_items` | The same set of items, read in two orders, can give the model two different prompts: the reading order is an input of its own. |
 | `settings_determined_by_items` | If two configurations hold the same set of items, with at most one setting per scope and key, every setting resolves alike. |
 | `managed_setting_wins` | If the managed settings for a key are exactly {i}, the key's value is i's, in any order of scopes that puts managed first. |
 | `plugins_cannot_override_managed` | If moreover a configuration's items are C ∪ X with X ⊆ {j \| j has plugin scope}, client-specific settings included, the value is still i's, in any reading order. |
 
-So a configuration's set of items determines every setting but not the model's input: the guidance half needs the
-reading order as well. `find?_eq_of_same_members` is a lemma for `settings_determined_by_items`, the one theorem that
-needs a real argument. The others follow in a few steps from the definitions, some by checking a finite table; that is
-the point of stating them: the conclusions are exactly as strong as the quoted premises, and no stronger.
+So a configuration's set of items determines every setting (given one per scope and key) but not the model's input: the
+guidance half needs the reading order as well, and harnesses fix that order in different ways (V1, V2, S1). That the
+prompt depends on order is a premise taken from V1 and V2; the theorem makes its consequence explicit.
+`find?_eq_of_same_members` is a lemma for `settings_determined_by_items`, the one theorem that needs a real argument.
+The others follow in a few steps from the definitions, some by checking a finite table; that is the point of stating
+them: the conclusions are exactly as strong as the quoted premises, and no stronger.
 
 Section 5 of the file is a worked example on V1's own `spinnerTipsEnabled` case: a managed value, a user's value, two
 conflicting instruction files, and a plugin with a skill, its `allowed-tools`, an MCP server, a client-specific hook
@@ -55,10 +57,10 @@ Lean checks that each theorem follows from the definitions. The definitions them
 sources: which harness part mainly consumes each kind (V1–V3, P5), what each standard defines (S1–S4, S7) and how
 settings are resolved (V1). That an item a plugin installs has the plugin scope, not the managed one, is a premise too.
 Outside the model are lists that merge across scopes, such as `permissions.allow`; hooks, which run from every scope;
-the few security-sensitive keys for which V1 honours a stricter lower value over a managed one; flags such as
-`--model`, which can change a managed key for one session; and environment variables, which V1 decides per pair. The
-measured counts in the README, for example that 26 of the 27 agents name a settings file (so that their configurations
-hold a control other than `allowed-tools`), are measurements, not theorems.
+the few security-sensitive keys for which V1 honours a stricter lower value over a managed one; flags such as `--model`,
+which can change a managed key for one session; and environment variables, which V1 decides per pair. The measured
+counts in the README, for example that 26 of the 27 agents name a settings file (so that their configurations can hold a
+control other than `allowed-tools`), are measurements, not theorems.
 
 ## Checking it yourself
 
@@ -76,9 +78,11 @@ python3 -I check.py                                       # axioms, and the muta
 files that module needs, from Mathlib's own cache; without it, `lake build` compiles them from source, which takes
 longer. A plain `lake update` or `lake exe cache get` downloads all of Mathlib's compiled files instead, about 5 GB.
 
-`check.py` prints the axioms each theorem rests on: only `propext`, `Classical.choice` and `Quot.sound`, Lean's
-standard ones, and no `sorry`. It then changes one premise at a time and confirms that Lean rejects the declaration
-that depends on it: plugins that carry hooks, an Agent Plugins that defines hooks, a stable `allowed-tools`, an Agent
-Skills without `allowed-tools`, skills as controls, the lowest scope winning, settings that may tie, guidance sorted
-instead of read in order, and the plugin scope placed above managed. A mutant that still checked, or failed elsewhere,
-would show a premise the theorems do not depend on as claimed.
+`check.py` prints the axioms each theorem rests on: only `propext`, `Classical.choice` and `Quot.sound`, Lean's standard
+ones, and no `sorry`. It then changes one premise at a time and confirms that Lean rejects the declaration that depends
+on it: plugins that carry hooks, an Agent Plugins that defines hooks, a stable `allowed-tools`, an Agent Skills without
+`allowed-tools`, skills as controls, the lowest scope winning, settings that may tie, guidance sorted instead of read in
+order, and the plugin scope placed above managed. A mutant that still checked, or failed elsewhere, would show a premise
+the theorems do not depend on as claimed. A rejection shows that the proof no longer goes through; for each of these
+nine mutants the changed statement is also false, and Lean keeps a theorem it rejected as an unproved assumption, so
+theorems that use it are not listed again.

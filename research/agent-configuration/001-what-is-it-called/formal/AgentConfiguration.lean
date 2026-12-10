@@ -88,7 +88,7 @@ theorem installed_plugin_proper_subset {P C : Set Item} (hP : P ⊆ Portable) (h
   exact config_not_within_plugin hP hC (h ▸ Set.subset_union_left)
 
 /-- No family of such plugins, however large, covers such a configuration. -/
-theorem plugins_never_cover {ι : Type} (F : ι → Set Item) (hF : ∀ j, F j ⊆ Portable) {C : Set Item}
+theorem plugins_never_cover {ι : Sort _} (F : ι → Set Item) (hF : ∀ j, F j ⊆ Portable) {C : Set Item}
     (hC : (C ∩ OtherControls).Nonempty) : ¬ C ⊆ ⋃ j, F j :=
   config_not_within_plugin (Set.iUnion_subset hF) hC
 

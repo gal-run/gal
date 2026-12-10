@@ -38,7 +38,8 @@ that code and the live settings.
   release for the formal model is checked against the release's SHA-256 recorded in
   [`install-lean.sh`](research/agent-configuration/001-what-is-it-called/formal/install-lean.sh); Mathlib and its
   dependencies come from GitHub at the commits pinned in its `lake-manifest.json`, and Mathlib's compiled files from
-  Mathlib's own cache, which `lake build` can replace by compiling from source.
+  Mathlib's own cache, which is trusted as served (no digest in this repository checks it); without
+  `lake exe cache get`, `lake build` compiles them from source instead.
 - **A measurement script is led off to another site.** It requests only HTTPS URLs and refuses a redirect to plain HTTP
   before following it; it follows an index's links only on the vendor's own host, stores where each redirect ended, and
   reads at most 200 MB of a response, marking any it cut short. See
