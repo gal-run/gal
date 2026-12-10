@@ -41,7 +41,7 @@ would otherwise pass itself; if main's copy cannot be read, the push is refused.
 
 | Risk | Check |
 |---|---|
-| A file hides text from a reader: invisible or direction-changing characters (in its text or its name), comments, hidden or scripted elements, inline styles and text an SVG does not draw visibly in Markdown, HTML or SVG, NUL bytes, symbolic links | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I - --rev <commit>` |
+| A file hides text from a reader: invisible or direction-changing characters (in its text or its name), comments, hidden or scripted elements and inline styles in Markdown and HTML, anything in an SVG beyond the elements, attributes and plain values this repository's drawings use, text an SVG does not draw visibly, NUL bytes, symbolic links | [`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as `git show origin/main:scripts/check_hidden_text.py \| python3 -I - --rev <commit>` |
 | A pull request adds files that AI agents load by themselves (CLAUDE.md, a `.claude/` folder, `.mcp.json`, `.cursorrules` and the like) | the same script: the only such files allowed are the root `AGENTS.md` and `GEMINI.md` |
 | A secret is committed | a gitleaks scan of the history |
 
