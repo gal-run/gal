@@ -41,11 +41,12 @@ that code and the live settings.
   [`standard_adoption.py`](research/agent-configuration/scripts/standard_adoption.py), and
   [`vendor_docs.py`](research/agent-configuration/scripts/vendor_docs.py), which uses its fetching.
 - **A documentation page runs code in the browser.** The navigation capture renders vendors' pages, with their
-  JavaScript, in a headless Chrome with a fresh profile in a temporary folder, and stores only navigation labels and
-  headings. It keeps Chrome's sandbox unless `CHROME_NO_SANDBOX=1`; the run of 10 December 2026 needed that on a host
-  that cannot start the sandbox, so a page exploiting the browser would have run as the account running the script.
-  The output records whether the sandbox was on. See
-  [`vendor_nav.py`](research/agent-configuration/scripts/vendor_nav.py).
+  JavaScript, in a headless Chrome with one fresh profile in a temporary folder for the whole run, and stores only
+  navigation labels and headings. The pages' scripts can reach the network the host is on, the local one included, and a
+  redirect a script makes is not recorded (the address stored is where a plain request's redirects ended). It keeps
+  Chrome's sandbox unless `CHROME_NO_SANDBOX=1`; the run of 10 December 2026 needed that on a host that cannot start the
+  sandbox, so a page exploiting the browser would have run as the account running the script. The output records whether
+  the sandbox was on. See [`vendor_nav.py`](research/agent-configuration/scripts/vendor_nav.py).
 
 **Checked by maintainers before a push.** Nothing on GitHub runs these (Actions is off). A maintainer runs them, or
 installs [`.githooks/pre-push`](.githooks/pre-push) from `main` to run them on every push; its first lines say how. The
@@ -54,7 +55,8 @@ annotated tag, read from git rather than from the working tree, with the hidden-
 the copy in a branch, because a pull request that changed the check would otherwise pass itself. If main's copy cannot
 be read, or a ref being pushed does not point to a commit, is not a branch or a tag, or has a name with characters other
 than letters, digits and `._/-`, the push is refused. A change to the check, the hook, `AGENTS.md` or `GEMINI.md` is
-read line by line by a maintainer before it is merged.
+read line by line by a maintainer before it is merged. Until `main` on GitHub holds the check and the hook, the hook
+refuses every push, and a maintainer runs the same commands by hand.
 
 - **A file hides text from a reader.** The check
   ([`scripts/check_hidden_text.py`](scripts/check_hidden_text.py), run as

@@ -22,10 +22,14 @@ rendering; a redirect made by the page's script is not seen) and, when the brows
 out, the error, so that a failed page is never stored as an empty one.
 
 Needs a Chrome or Chromium binary that supports --headless and --dump-dom; set CHROME to its path (the run of 10
-December 2026 used Chrome for Testing's headless shell, whose version the output records). The browser runs
-third-party pages and their JavaScript, with a fresh profile in a temporary folder, and keeps its sandbox; on a host
+December 2026 used Chrome for Testing's headless shell, whose version the output records). The browser runs third-party
+pages and their JavaScript, with one fresh profile in a temporary folder for the whole run (so a page's storage is
+visible to the vendors' later pages), and their scripts can reach the local network; it keeps its sandbox; on a host
 where the sandbox cannot start (no unprivileged user namespaces), CHROME_NO_SANDBOX=1 turns it off, and the output
 records that it was off.
+
+It exits 1, after writing the output, when a page failed to render (each failure is printed and recorded in the page's
+"error"), so a run with failures is not mistaken for a complete one.
 
 Usage (from research/agent-configuration):
   python3 scripts/vendor_nav.py --out 001-what-is-it-called/data/vendor-nav-YYYYMMDD.json
@@ -243,7 +247,10 @@ def main() -> int:
                   f"{len(rec.get('llms_txt', {}).get('lines', [])):4} lines", file=sys.stderr)
     out["finished"] = now()
     write_json(out, args.out)
-    return 0
+    failed = [(v, p["url"], p["error"]) for v, r in out["vendors"].items() for p in r.get("pages", []) if "error" in p]
+    for vendor, url, error in failed:
+        print(f"FAILED {vendor}: {url}: {error}", file=sys.stderr)
+    return 1 if failed else 0  # the output is written either way; a failed page is recorded in it
 
 
 if __name__ == "__main__":

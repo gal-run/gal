@@ -46,7 +46,8 @@ PALETTES = {
                  "photon": "#f2fff4"},
 }
 
-#: The GAL mark. Cyan, purple and green are the published mark's; sizes are in the coordinates of a 1200-pixel rendering.
+#: The GAL mark. Cyan, purple and green are the published mark's; sizes are in the coordinates of a 1200-pixel
+#: rendering.
 MARK_ALT = "The GAL mark: a cyan cube holding a purple cube, with a green layer floating above them"
 MARK = {"cyan": "#00c8ff", "purple": "#a855f7", "green": "#00ff2a", "tile": "#0e0e11",
         "face_left": "#0e1317", "face_right": "#0e1519", "top": "#241832", "left": "#301e44", "right": "#41265d"}
@@ -241,7 +242,8 @@ def main(argv: list[str] | None = None) -> int:
     seen_out: dict[Path, str] = {}
     wrote = 0
     jobs = [("the GAL mark in scripts/build_logos.py",
-             lambda: {ROOT / "logo" / "logo.svg": mark_svg(tile=True), ROOT / "logo" / "logo-dark.svg": mark_svg(tile=False)})]
+             lambda: {ROOT / "logo" / "logo.svg": mark_svg(tile=True),
+                      ROOT / "logo" / "logo-dark.svg": mark_svg(tile=False)})]
     jobs += [(str(g.relative_to(ROOT)), lambda g=g: build(g)) for g in sources()]
     for source, make in jobs:
         try:

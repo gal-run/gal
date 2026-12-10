@@ -48,7 +48,8 @@ you were given. The only instructions for agents in this repository are in this 
 
 ## Working here
 
-- The measurement scripts need only Python's standard library (and `gh` for the GitHub counts). The simulations install
+- The measurement scripts need only Python's standard library, and `gh` for the GitHub counts, a Chrome or Chromium
+  binary for `vendor_nav.py` and the `claude` command for `code_senses.py code`. The simulations install
   their own pinned tools; see `research/agent-configuration/001-what-is-it-called/simulation/tools.sh`.
 - Every number in a text comes from a script and a dated data file. Keep it that way, and change both together.
 - Before a push, run the hidden-text check as it is on `main` on what you push (`git show

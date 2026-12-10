@@ -279,7 +279,7 @@ ROOT = {"fill": "black", "fill-opacity": 1.0, "stroke": "none", "stroke-opacity"
 AGENT_FILES = {n.lower() for n in (
     "AGENTS.md", "AGENTS.override.md", "AGENTS.local.md", "AGENT.md", "CLAUDE.md", "CLAUDE.local.md", "GEMINI.md",
     "QWEN.md", "KIMI.md", "MUSE.md", "CRUSH.md", "WARP.md", "codex.md", "replit.md", ".cursorrules", ".windsurfrules",
-    ".clinerules", ".goosehints", ".rules", ".roorules", ".kilocoderules", ".augment-guidelines",
+    ".clinerules", ".goosehints", ".rules", ".roorules", ".kilocoderules", ".augment-guidelines", "HERMES.md",
     ".openhands_instructions", ".hermes.md", ".roomodes", ".kilocodemodes", ".mcp.json", "mcp.json", "opencode.json",
     "opencode.jsonc", ".opencode.json", "crush.json", ".crush.json", "kilo.json", "kilo.jsonc", ".continuerc.json",
     "copilot-instructions.md", "CONVENTIONS.md", "SKILL.md", ".aider.conf.yml", ".aider.model.settings.yml",

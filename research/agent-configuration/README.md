@@ -143,5 +143,7 @@ together, and keeps every number in the text traceable to one of them.
 
 ## License
 
-- Text, figures and data: [Creative Commons Attribution 4.0](LICENSE-TEXT) (CC BY 4.0).
+- Text, figures and data: [Creative Commons Attribution 4.0](LICENSE-TEXT) (CC BY 4.0). Quotations in the data (snippets
+  of vendors' documentation, arXiv titles and abstracts) remain their authors'; the licence covers our selection, coding
+  and text.
 - Code (`scripts/` and the `.py` and `.sh` files in `NNN-*/simulation/`): [Apache License 2.0](LICENSE).

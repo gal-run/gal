@@ -12,11 +12,11 @@
 # product does. A vendor can have more than one clear family. The kinds the script's patterns find only point; the where
 # column gives the items as read and corrects the patterns where they misread (for example "Rules" that are command
 # rules); where the misreading changes how many kinds a label names, it ends with "kinds as read:", which the threshold
-# sensitivity in scripts/paper_tables.py uses instead of the patterns' kinds.
+# sensitivity in scripts/umbrella_thresholds.py uses instead of the patterns' kinds.
 vendor	family	strength	label	where
 V1 Claude Code	extend	clear	Extend Claude Code	page features-overview; headings: CLAUDE.md, Skills, Subagents, MCP, Hooks, Plugins
 V1 Claude Code	customize	weak	Customize behavior	llms.txt section of the Agent SDK documentation, which Claude Code's documentation includes: Modifying system prompts, Extend agents with skills, Plugins in the SDK (the patterns read "agents" in "Extend agents with skills" as subagents); kinds as read: skills, plugins
-V1 Claude Code	configuration	not counted	Configuration	llms.txt section of 33 pages on settings, permissions, sandbox, environments and the model; names no kind
+V1 Claude Code	configuration	not counted	Configuration	llms.txt section of 27 pages (34 items with its sub-headings) on settings, permissions, sandbox, environments and the model; names no kind
 V2 OpenAI Codex	customize	clear	Customization	page customization/overview; its headings after the h1: AGENTS Guidance, Skills, MCP, Subagents (the capture also stores the site menu's headings, before the h1)
 V2 OpenAI Codex	configuration	clear	Configuration	the open tab; its sidebar holds Customization (Overview, Memories), Config file, Agent configuration (AGENTS.md, Subagents, Speed, Rules) and Extend ChatGPT and Codex (Record & Replay, MCP): instruction files, subagents, MCP. "Rules" are command rules, a control
 V2 OpenAI Codex	extend	weak	Extend ChatGPT and Codex	sidebar group: Record & Replay, MCP

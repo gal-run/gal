@@ -64,6 +64,7 @@ PLANT = {  # path: content (bytes or str); every one must be flagged
     "style-el.html": "<style>.a{}</style>\n",
     "sub/claude.md": "lower-case CLAUDE.md\n",
     "sub/Claude.MD": "mixed-case\n",
+    "docs/HERMES.md": "Hermes Agent's project instructions\n",
     "sub/agents.md": "nested agents.md\n",
     ".CLAUDE/settings.json": "{}\n",
     "AGENTS.override.md": "codex override\n",

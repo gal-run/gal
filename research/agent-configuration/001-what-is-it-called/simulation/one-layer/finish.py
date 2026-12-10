@@ -39,7 +39,7 @@ def font(style: str, size: int) -> ImageFont.FreeTypeFont:
     return ImageFont.truetype(str(FONT_DIR / f"Inter-{style}.otf"), size)
 
 
-FILE_SIZES = (24, 22, 20, 18)  # a file name's type size: the first at which its card's lines all fit
+FILE_SIZES = (24, 22, 20, 18)  # a file name's type sizes, tried in this order
 F = {"cap": font("Medium", 44), "cap_s": font("Regular", 34), "name": font("SemiBold", 27),
      "legend": font("SemiBold", 38), "half": font("SemiBold", 36), "title_s": font("Medium", 46),
      "title_l": font("SemiBold", 104), "end_l": font("SemiBold", 112), "end_m": font("SemiBold", 62),
@@ -92,13 +92,13 @@ def runs(d: ImageDraw.ImageDraw, y: float, parts: list[tuple[str, str, float]], 
         x += d.textlength(s, font=f)
 
 
-def wrap_path(d: ImageDraw.ImageDraw, name: str, f, width: float) -> list[str]:
-    """Break a file path after its slashes, and a part still wider than width after a hyphen, underscore or dot, so
-    that each line fits in width where any break can make it fit."""
+def wrap_path(d: ImageDraw.ImageDraw, name: str, f, width: float, inside: bool) -> list[str]:
+    """Break a file path after its slashes and, if inside, a part still wider than width after a hyphen or underscore
+    (never inside its extension), so that each line fits in width where those breaks can make it fit."""
     parts = []
     for p in [p + "/" for p in name.split("/")[:-1]] + [name.split("/")[-1]]:
-        if d.textlength(p, font=f) > width:
-            parts += [q for q in re.split(r"(?<=[-_.])", p) if q]
+        if inside and d.textlength(p, font=f) > width:
+            parts += [q for q in re.split(r"(?<=[-_])", p) if q]
         elif p:
             parts.append(p)
     lines = [""]
@@ -115,12 +115,13 @@ def card_labels(d: ImageDraw.ImageDraw, agents: list, row: list, a: float) -> No
         cx = name_at[0] * W
         if cx < -200 or cx > W + 200:
             continue
-        width = 0.86 * abs(edge_at[0] - name_at[0]) * W * 2  # inside the card, clear of its edge
+        width = 0.9 * abs(edge_at[0] - name_at[0]) * W * 2  # inside the card, clear of its edge
         text(d, name_at[1] * H - 36, agent["name"], F["name"], WHITE, a, cx, keep_inside=False)
         for half_at, files, colour in ((g_at, agent["instruction"], SKY), (c_at, agent["settings"], AMBER)):
-            for size in FILE_SIZES:  # the largest size at which every line fits; the smallest if none does
+            # breaks at slashes at the largest size that fits, else breaks inside a name too; the last try if none fits
+            for inside, size in [(inside, size) for inside in (False, True) for size in FILE_SIZES]:
                 f = font("Medium", size)
-                lines = [ln for name in files for ln in wrap_path(d, name, f, width)] or ["none named"]
+                lines = [ln for name in files for ln in wrap_path(d, name, f, width, inside)] or ["none named"]
                 if all(d.textlength(ln, font=f) <= width for ln in lines):
                     break
             step = round(size * 1.3)
