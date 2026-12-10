@@ -72,9 +72,10 @@ SEG = 22                                    # segments per strand
 WALL, FLOOR = 0.9, 1.35                     # the ring's wall drops this far; a polar grid lies this far below
 DOME = (0.2, 0.65)                         # guidance strands rise this high between the ring and the hubs
 TARGET = (Vector((0.5, 0.05, -0.2)), Vector((0.54, 0.0, -0.2)))  # the camera looks from here to there, tilting
-TILT = (math.radians(40.0), math.radians(24.0))  # from TILT[0] to TILT[1] above the plane, turning by YAW and
-YAW = (math.radians(-11.0), math.radians(6.0))   # moving in by DIST over the shot
-DIST = (9.5, 8.8)
+TILT = (math.radians(46.0), math.radians(24.0))  # from TILT[0] to TILT[1] above the plane, turning by YAW and
+YAW = (math.radians(-20.0), math.radians(10.0))  # moving in by DIST, already moving in frame 1 and settling by
+DIST = (10.4, 8.6)                               # CAMERA_SETTLE, so the answer holds on a still shot
+CAMERA_SETTLE = 16.0
 
 # ---- look. Standard view transform: a pixel is colour x strength ----
 WHITE = (0.86, 0.9, 0.95)
@@ -88,8 +89,10 @@ def smooth(a: float, b: float, t: float) -> float:
 
 
 def camera(t: float) -> tuple[Vector, Vector]:
-    """A slow dolly in while the camera turns about the target: the depth shows as parallax."""
-    w = smooth(0.0, DURATION, t) * 0.5 + 0.5 * t / DURATION
+    """A dolly in while the camera turns about the target and lowers, so the depth shows as parallax: under way in the
+    first frame (the ease starts 4 s before it), easing out to rest at CAMERA_SETTLE."""
+    w0 = smooth(-4.0, CAMERA_SETTLE, 0.0)
+    w = (smooth(-4.0, CAMERA_SETTLE, t) - w0) / (1 - w0)
     yaw = YAW[0] + (YAW[1] - YAW[0]) * w
     dist = DIST[0] + (DIST[1] - DIST[0]) * w
     tilt = TILT[0] + (TILT[1] - TILT[0]) * w
