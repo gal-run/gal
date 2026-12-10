@@ -12,11 +12,19 @@ Checks every file tracked by git, every file of one commit (--rev), or the files
   - text that is not valid UTF-8, and NUL bytes in any file but an image, video, font or archive (UTF-16 text has
     them);
   - symbolic links, which can point outside the checkout, and submodules, whose files this check does not see;
-  - in Markdown, HTML and SVG files, what a rendered page does not show: comments (`<!-- ... -->`, also one left open
-    at the end of a file, and Markdown's link-reference comments such as `[//]: # (text)`), the elements a page runs
-    or does not draw (script, style, template, iframe, object, embed, noscript, foreignObject, and SVG's desc and
-    metadata), the hidden attribute, event handler attributes such as onload, styles that hide (display: none,
-    visibility: hidden, opacity: 0, font-size: 0), and SVG text without a visible fill;
+  - in Markdown, HTML and SVG files, what a rendered page runs, loads or does not show:
+    - comments (`<!-- ... -->`, also one left open at the end of a file, and Markdown's link-reference comments such
+      as `[//]: # (text)`), declarations and processing instructions other than `<!DOCTYPE html>` and the XML
+      declaration, and character references to the characters above, such as `&#x200B;`;
+    - the elements a page runs, loads or does not draw: script, style, link, template, iframe, object, embed,
+      noscript, and SVG's foreignObject, switch, desc and metadata;
+    - attributes that hide text or run code: hidden, event handlers such as onload, `javascript:` links, SVG's
+      conditional attributes (systemLanguage and the like), the font shorthand, and every style attribute, since
+      CSS has too many ways to hide text to list them and this repository uses none;
+    - SVG text that is not drawn visibly: text outside a text element, text inside defs or a similar element, and
+      text with display none, visibility hidden, an opacity, fill or font size near 0, a transform or textLength
+      that shrinks it to nothing, or a clip-path, mask or filter, counting what it inherits from the elements
+      around it;
   - agent configuration files: files that AI coding agents load by themselves when they open a checkout (instruction
     files such as CLAUDE.md or .cursorrules, settings, hooks, MCP server lists, skills), matched without regard to
     case, as macOS and Windows checkouts match them. The only ones allowed are the root AGENTS.md and GEMINI.md,
@@ -24,8 +32,9 @@ Checks every file tracked by git, every file of one commit (--rev), or the files
     instructions by the next agent that opens the checkout.
 
 Collected data is checked like everything else: a finding in it is evidence to review, not to hide. What this does
-not find: text drawn so that it cannot be seen by other means (white on white, a box of zero height, a position off
-the page) and meaning hidden in plain words. A reviewer still reads every changed line.
+not find: text drawn so that it cannot be seen by other means (white on white, under another shape, a position off
+the page), words in attributes such as alt and title, the content of a collapsed details element, and meaning hidden
+in plain words. A reviewer still reads every changed line.
 
 Run the copy on main, never the one in a branch under review (SECURITY.md says why), from the repository root:
   git show origin/main:scripts/check_hidden_text.py | python3 -I - [PATH ...]
@@ -34,6 +43,7 @@ Exit 0: clean, 1: findings, 2: a path or commit does not exist.
 """
 from __future__ import annotations
 
+import html
 import re
 import subprocess
 import sys
@@ -43,17 +53,26 @@ from pathlib import Path
 
 COMMENT = re.compile(r"<!--(?:.*?-->|.*\Z)", re.S)
 LINK_COMMENT = re.compile(r"^ {0,3}\[[^\]\n]*\]:[ \t]*(?:#|<>)(?:[ \t].*)?$", re.M)
+CHAR_REF = re.compile(r"&(?:#[xX][0-9a-fA-F]+|#[0-9]+|[A-Za-z][A-Za-z0-9]*);?")
 MARKUP_SUFFIXES = {".md", ".markdown", ".html", ".htm", ".svg"}
 BINARY_SUFFIXES = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico", ".mp4", ".webm", ".mov", ".woff", ".woff2",
                    ".ttf", ".otf", ".pdf", ".zip", ".gz", ".xz", ".blend"}
 INVISIBLE = {0x034F, 0x115F, 0x1160, 0x17B4, 0x17B5, 0x180B, 0x180C, 0x180D, 0x180F, 0x2800, 0x3164, 0xFFA0}
 BOM = chr(0xFEFF)
-HIDING_TAGS = {"script", "style", "template", "iframe", "object", "embed", "noscript", "foreignobject", "desc",
-               "metadata"}
+HIDING_TAGS = {"script", "style", "link", "template", "iframe", "object", "embed", "noscript", "foreignobject",
+               "switch", "desc", "metadata"}
+HIDING_ATTRIBUTES = {"hidden", "style", "font", "systemlanguage", "requiredfeatures", "requiredextensions"}
+SCRIPT_URL = re.compile(r"(?:java|vb)script:|data:text/html")
 TEXT_TAGS = {"text", "tspan", "textpath"}
-ZERO = r"[0.]+(?:px|pt|em|rem|%)?"
-HIDING_STYLE = re.compile(rf"(?:^|;)\s*(?:display\s*:\s*none|visibility\s*:\s*hidden|(?:opacity|font-size)\s*:\s*{ZERO}"
-                          r"\s*(?:;|$))", re.I)
+NOT_DRAWN = {"defs", "symbol", "clippath", "mask", "pattern", "marker"}  # SVG draws what they hold only where used
+VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
+NUMBER = r"[+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?"
+FONT_SIZES = {"xx-small": 9, "x-small": 10, "small": 13, "medium": 16, "large": 18, "x-large": 24, "xx-large": 32}
+OF_PARENT = {"%": 0.01, "em": 1, "ex": 0.5, "ch": 0.5}  # font-size units relative to the parent's size
+PX = {"pt": 4 / 3, "pc": 16, "in": 96, "cm": 96 / 2.54, "mm": 96 / 25.4, "q": 96 / 101.6, "rem": 16}
+FAINT = 0.1  # an opacity or alpha at or below this leaves text unreadable
+ROOT = {"fill": "black", "fill-opacity": "1", "color": "black", "visibility": "visible", "font-size": 16.0,
+        "opacity": 1.0, "area": 1.0, "gone": "", "effect": "", "svg": False, "text": False, "reported": False}
 
 # Files and folders that coding agents load on their own (question 001 measures which files each agent documents).
 AGENT_FILES = {n.lower() for n in (
@@ -89,32 +108,142 @@ def hidden_chars(text: str):
         yield m.start(), "carriage return without a line feed: a terminal writes what follows over the line"
 
 
-def hiding_attribute(tag: str, name: str, value: str | None) -> bool:
-    v = (value or "").strip().lower()
-    zero = re.fullmatch(ZERO, v) is not None
-    return (name == "hidden" or name.startswith("on") or (name == "style" and bool(HIDING_STYLE.search(v)))
-            or (name == "display" and v == "none") or (name == "visibility" and v == "hidden")
-            or (name in ("opacity", "font-size") and zero)
-            or (tag in TEXT_TAGS and (name == "fill" and v in ("none", "transparent")
-                                      or name == "fill-opacity" and zero)))
+def css(value: str | None) -> str:
+    """A CSS value as a browser reads it: comments dropped, escapes decoded, !important dropped, in lower case."""
+    v = re.sub(r"/\*.*?(?:\*/|\Z)", "", value or "", flags=re.S)
+    v = re.sub(r"\\([0-9a-fA-F]{1,6})\s?", lambda m: chr(min(int(m.group(1), 16), 0x10FFFF)), v)
+    v = re.sub(r"\\(.)", r"\1", v, flags=re.S)
+    return re.sub(r"!\s*important$", "", v.strip().lower()).strip()
+
+
+def fraction(value: str) -> float:
+    """An opacity or alpha, clamped to 0..1 as CSS does; 1 when there is none."""
+    m = re.fullmatch(rf"({NUMBER})(%?)", value)
+    return max(0.0, min(1.0, float(m.group(1)) / (100 if m.group(2) else 1))) if m else 1.0
+
+
+def alpha(paint: str, color: str) -> float:
+    """How much of a fill shows: 0 for none, transparent, or a colour whose alpha is 0."""
+    paint = color if paint == "currentcolor" else paint
+    if paint in ("none", "transparent"):
+        return 0.0
+    if m := re.fullmatch(r"#(?:[0-9a-f]{3}([0-9a-f])|[0-9a-f]{6}([0-9a-f]{2}))", paint):
+        digits = m.group(1) or m.group(2)
+        return int(digits, 16) / (15 if len(digits) == 1 else 255)
+    if (m := re.fullmatch(r"[a-z-]+\((.*)\)", paint, re.S)) and re.search(r"/|(?:,.*){3}", m.group(1)):
+        return fraction(re.split(r"[/,]", m.group(1))[-1].strip())
+    return 1.0
+
+
+def font_size(value: str, parent: float) -> float:
+    """A font size in pixels, from the attribute's value and the parent's size; a value it cannot read inherits."""
+    m = re.fullmatch(rf"({NUMBER})(%|[a-z]*)", value)
+    if m and float(m.group(1)) >= 0:
+        n, unit = float(m.group(1)), m.group(2)
+        return n * parent * OF_PARENT[unit] if unit in OF_PARENT else n * PX.get(unit, 1)
+    return {"smaller": parent / 1.2, "larger": parent * 1.2}.get(value, FONT_SIZES.get(value, parent))
+
+
+def area(transform: str) -> float:
+    """How much a transform scales area: the product of its scale factors and matrix determinants."""
+    a = 1.0
+    for name, args in re.findall(r"(scale|matrix)\s*\(([^)]*)\)", transform):
+        n = [float(x) for x in re.findall(NUMBER, args)]
+        if name == "scale" and n:
+            a *= n[0] * n[-1] if len(n) > 1 else n[0] ** 2
+        elif name == "matrix" and len(n) >= 4:
+            a *= n[0] * n[3] - n[1] * n[2]
+    return abs(a)
+
+
+def presentation(parent: dict, tag: str, props: dict) -> dict:
+    """What an element draws with: its own presentation attributes and what it inherits from the elements around it."""
+    own = {k: props[k] for k in ("fill", "fill-opacity", "color", "visibility") if props.get(k, "inherit") != "inherit"}
+    if own.get("color") == "currentcolor":
+        del own["color"]
+    return {**parent, **own,
+            "font-size": font_size(props.get("font-size", ""), parent["font-size"]),
+            "opacity": parent["opacity"] * fraction(props.get("opacity", "")),
+            "area": parent["area"] * area(props.get("transform", "")),
+            "gone": parent["gone"] or ("display: none" if props.get("display") == "none" else "")
+            or (f"inside {tag}, which SVG draws only where it is used" if tag in NOT_DRAWN else ""),
+            "effect": parent["effect"] or next((f"{k}: {props[k]}" for k in ("clip-path", "mask", "filter")
+                                                if props.get(k, "none") != "none"), ""),
+            "svg": parent["svg"] or tag == "svg",
+            "text": parent["text"] or tag in TEXT_TAGS or tag == "title",
+            "reported": parent["reported"] or tag in HIDING_TAGS}
+
+
+def not_drawn(s: dict, props: dict) -> str:
+    """Why a text element draws nothing a reader can see, or "" when it does."""
+    length = re.fullmatch(rf"({NUMBER})(%|[a-z]*)", props.get("textlength", ""))
+    shown = s["opacity"] * fraction(s["fill-opacity"]) * alpha(s["fill"], s["color"])
+    return (s["gone"]
+            or (f"visibility: {s['visibility']}" if s["visibility"] in ("hidden", "collapse") else "")
+            or ("an opacity near 0" if s["opacity"] <= FAINT else "")
+            or ("no visible fill" if shown <= FAINT else "")
+            or ("a font size near 0" if s["font-size"] <= 1 else "")
+            or ("a transform that shrinks it to nothing" if s["area"] <= FAINT ** 2 else "")
+            or ("a textLength near 0" if length and float(length.group(1)) <= 1 else "")
+            or (f"{s['effect']}, which can hide it" if s["effect"] else ""))
 
 
 class Markup(HTMLParser):
-    """Collects the elements and attributes of a page that it runs or does not show."""
+    """Collects what a rendered page runs or loads, and the text it does not draw visibly."""
 
-    def __init__(self) -> None:
+    def __init__(self, svg: bool) -> None:
         super().__init__(convert_charrefs=True)
         self.found: list[tuple[int, str]] = []
+        self.open = [("", dict(ROOT, svg=svg))]
+
+    def flag(self, what: str) -> None:
+        self.found.append((self.getpos()[0], what))
+
+    def element(self, tag: str, attrs: list, closed: bool) -> None:
+        if tag in HIDING_TAGS:
+            self.flag(f"<{tag}>: a rendered page runs it, loads it or does not show what it holds")
+        for name, value in attrs:
+            if (name in HIDING_ATTRIBUTES or name.startswith("on")
+                    or SCRIPT_URL.match(re.sub(r"[\s\x00-\x1f]", "", value or "").lower())):
+                self.flag(f"{name} attribute on <{tag}>: a page can hide text or run code with it")
+        props = {name: css(value) for name, value in attrs}
+        s = presentation(self.open[-1][1], tag, props)
+        if tag in TEXT_TAGS and not s["reported"] and (why := not_drawn(s, props)):
+            self.flag(f"<{tag}> not drawn visibly: {why}")
+            s["reported"] = True
+        if not closed and tag not in VOID:
+            self.open.append((tag, s))
 
     def handle_starttag(self, tag, attrs):
-        line = self.getpos()[0]
-        if tag in HIDING_TAGS:
-            self.found.append((line, f"{tag} element: a rendered page runs it or does not show it"))
-        for name, value in attrs:
-            if hiding_attribute(tag, name, value):
-                self.found.append((line, f"{name} attribute on a {tag} element: a rendered page hides or runs it"))
+        self.element(tag, attrs, closed=False)
 
-    handle_startendtag = handle_starttag
+    def handle_startendtag(self, tag, attrs):
+        self.element(tag, attrs, closed=True)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.open) - 1, 0, -1):
+            if self.open[i][0] == tag:
+                del self.open[i:]
+                return
+
+    def handle_data(self, data):
+        s = self.open[-1][1]
+        if data.strip() and s["svg"] and not (s["text"] or s["reported"]):
+            self.flag("text outside an SVG text element: the image does not draw it")
+
+    def handle_decl(self, decl):
+        if decl.lower() != "doctype html":
+            self.flag(f"declaration: {decl[:60]!r}")
+
+    def unknown_decl(self, data):
+        if data.startswith("CDATA["):
+            self.handle_data(data[6:])
+        else:
+            self.flag(f"declaration: {data[:60]!r}")
+
+    def handle_pi(self, data):
+        if not re.match(r"xml\s", data):
+            self.flag(f"processing instruction: {data[:60]!r}")
 
 
 def agent_file(name: str) -> bool:
@@ -137,7 +266,8 @@ def findings(name: str, mode: str | None, read):
     if mode == "120000":
         yield 1, "symbolic link: it can point outside the checkout"
         return
-    if Path(name).suffix.lower() in BINARY_SUFFIXES:  # images, video, fonts, archives
+    suffix = Path(name).suffix.lower()
+    if suffix in BINARY_SUFFIXES:  # images, video, fonts, archives
         return
     data = read()
     if data is None:  # deleted but not yet staged
@@ -150,14 +280,21 @@ def findings(name: str, mode: str | None, read):
     except UnicodeDecodeError as e:
         yield data.count(b"\n", 0, e.start) + 1, f"not valid UTF-8 at byte {e.start}"
         text = data.decode("utf-8", "replace")
+
+    def at(i: int) -> int:  # the line that character i is on
+        return text.count("\n", 0, i) + 1
+
     for i, what in hidden_chars(text):
-        yield text.count("\n", 0, i) + 1, what
-    if Path(name).suffix.lower() in MARKUP_SUFFIXES:
+        yield at(i), what
+    if suffix in MARKUP_SUFFIXES:
         for m in COMMENT.finditer(text):
-            yield text.count("\n", 0, m.start()) + 1, f"comment: {m.group(0)[:60]!r}"
+            yield at(m.start()), f"comment: {m.group(0)[:60]!r}"
         for m in LINK_COMMENT.finditer(text):
-            yield text.count("\n", 0, m.start()) + 1, f"link-reference comment: {m.group(0)[:60]!r}"
-        page = Markup()
+            yield at(m.start()), f"link-reference comment: {m.group(0)[:60]!r}"
+        for m in CHAR_REF.finditer(text):
+            if len(ch := html.unescape(m.group(0))) == 1 and is_hidden(ch):
+                yield at(m.start()), f"character reference {m.group(0)} for {describe(ch)}"
+        page = Markup(svg=suffix == ".svg")
         page.feed(text)
         page.close()
         yield from page.found
