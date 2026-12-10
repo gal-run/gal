@@ -1,6 +1,6 @@
 """Finish simulation "Layer lab": put Blender's stage into the 1080 x 1350 frame under a headline (the finding, then
-the answer) and a header of counters, with labels on the hubs and settings paths, one line of findings and four
-instrument panels, then encode H.264 with the music. Type is sized for a phone, where the frame shows at about a third.
+the answer) and a header of counters, with labels on the hubs and settings paths, one line of findings and two
+full-width panels, then encode H.264 with the music. Type is sized for a phone, where the frame shows at about a third.
 
   python finish.py AGENTS PARTICLES LEAN WORK_DIR [--frames 1,241] [--audio music.wav] [--out video.mp4]
 
@@ -35,8 +35,7 @@ ap.add_argument("--audio", help="WAV file to mux under the video")
 ap.add_argument("--out", help="the video; default WORK/layer-lab.mp4")
 ARGS = ap.parse_args()
 WORK = Path(ARGS.work)
-DATA = json.load(open(ARGS.agents, encoding="utf-8"))
-AG = DATA["agents"]
+AG = json.load(open(ARGS.agents, encoding="utf-8"))["agents"]
 N = len(AG)
 M2 = json.load(open(ARGS.particles, encoding="utf-8"))
 LEAN = Path(ARGS.lean).read_bytes()
@@ -50,8 +49,7 @@ PAYOFF = max(WAVE)                  # the last controls bundle lights: "0" lands
 W, H = 1080, 1350
 STAGE_Y = 200                       # the stage (1080 x 800) sits below the headline and the counters
 LINE_Y = STAGE_Y + 800              # the line of findings
-PANEL_Y, PANEL_H, GAP, MARGIN = 1046, 146, 8, 16
-PANEL_W = (W - 2 * MARGIN - GAP) // 2
+PANEL_Y, PANEL_HS, GAP, MARGIN = 1046, (140, 148), 8, 16   # two full-width panels: the scan, then arXiv
 ANSWER = (15.0, 15.5)               # the headline turns from the finding to the answer, during the closing wave
 REPO = "github.com/gal-run/gal"
 
@@ -123,13 +121,9 @@ def bloom(img: Image.Image) -> Image.Image:
     return Image.fromarray((np.clip(1 - (1 - a) * (1 - np.clip(glow, 0, 1)), 0, 1) * 255).astype(np.uint8))
 
 
-# ---- the data the panels show ----
+# ---- the data the labels and panels show ----
 PATHS = sorted({p for a in AG for p in a["settings"]})
 USERS = {p: [k for k, a in enumerate(AG) if p in a["settings"]] for p in PATHS}
-FORMATS = DATA["settings_formats"]
-FORMAT_OF = {p: {"json": "JSON", "toml": "TOML", "yaml": "YAML", "yml": "YAML"}[p.rsplit(".", 1)[-1]] for p in PATHS}
-assert {n: sum(1 for a in AG for p in a["settings"] if FORMAT_OF[p] == n) for n in FORMATS} == FORMATS, \
-    "the formats by file extension must match the data's own counts"
 SENSES = M2["senses"]
 DOTS = []                            # the sense of each of the 329 uses, layer first
 for code in ("C", "M", "S", "O"):
@@ -153,8 +147,10 @@ def current(t: float) -> int:
 # ---- drawing ----
 def headline(d: ImageDraw.ImageDraw, t: float) -> None:
     """The finding from the first frame, then the answer: two lines a phone can read."""
-    d.text((MARGIN, 8), f"GAL RESEARCH · QUESTION 001 · {N} CODING AGENTS, THEIR OWN DOCS", font=font("Medium", 17),
-           fill=DIM)
+    fk = font("Medium", 20)
+    d.text((MARGIN, 8), f"GAL RESEARCH · QUESTION 001 · {N} CODING AGENTS, THEIR OWN DOCS", font=fk, fill=DIM)
+    lean = f"LEAN 4 ✓ {LEAN_SHA}"
+    d.text((W - MARGIN - d.textlength(lean, font=fk), 8), lean, font=fk, fill=DIM)
     f = font("SemiBold", 36)
     mid = (ANSWER[0] + ANSWER[1]) / 2
     if t < mid:                         # the finding fades out over the first half of ANSWER
@@ -188,7 +184,7 @@ def header(d: ImageDraw.ImageDraw, t: float) -> None:
             ("SETTINGS PATHS", str(len(paths)), AMBER if wave else INK,
              [s for a, s in zip(AG, SCAN) if a["settings"]]),
             ("STABLE CONTROL STANDARDS", "0", AMBER, [])]
-    f1, f2 = font("Medium", 19), font("SemiBold", 36)
+    f1, f2 = font("Medium", 22), font("SemiBold", 36)
     widths = [max(d.textlength(c[0], font=f1), d.textlength(c[1], font=f2)) for c in cols]
     gap = (W - 2 * MARGIN - sum(widths)) / (len(cols) - 1)
     x = MARGIN
@@ -274,100 +270,59 @@ def findings(d: ImageDraw.ImageDraw, t: float) -> None:
            fill=mix(AMBER, "#ffffff", flare(t, [PAYOFF])) if landed else "#a86422")
 
 
-def panel(d: ImageDraw.ImageDraw, i: int, title: str) -> tuple[int, int, int, int]:
-    col, row = i % 2, i // 2
-    x0 = MARGIN + col * (PANEL_W + GAP)
-    y0 = PANEL_Y + row * (PANEL_H + GAP)
-    d.rectangle((x0, y0, x0 + PANEL_W, y0 + PANEL_H), fill=PANEL, outline=EDGE)
-    d.text((x0 + 10, y0 + 6), fit(d, f"{i + 1:02d}  {title}", font("Medium", 16), PANEL_W - 20), font=font("Medium", 16),
-           fill=DIM)
-    d.line((x0 + 10, y0 + 30, x0 + PANEL_W - 10, y0 + 30), fill=EDGE)
-    return x0 + 10, y0 + 36, x0 + PANEL_W - 10, y0 + PANEL_H - 6
+def panel(d: ImageDraw.ImageDraw, i: int) -> tuple[int, int, int, int]:
+    """Panel i, full width, stacked under the line of findings; returns its inner box."""
+    y0 = PANEL_Y + sum(PANEL_HS[:i]) + i * GAP
+    d.rectangle((MARGIN, y0, W - MARGIN, y0 + PANEL_HS[i]), fill=PANEL, outline=EDGE)
+    return MARGIN + 14, y0 + 8, W - MARGIN - 14, y0 + PANEL_HS[i] - 8
 
 
-def p_standards(d, t, k):
-    x0, y0, x1, y1 = panel(d, 0, "OPEN STANDARDS · AGENTS THAT USE THEM")
-    f = font("Regular", 17)
-    seen = scanned(t)
-    rows = [(s, sum(s in a["standards"] for a in seen), INK) for s in STANDARDS] + [("controls (stable)", 0, AMBER)]
-    bx0, bx1 = x0 + 196, x1 - 64
-    for r, (name, n, colour) in enumerate(rows):
-        y = y0 + r * 21
-        lit = name in AG[k]["standards"] and t < CONTROLS[0]
-        landed = colour == AMBER and t >= PAYOFF - 0.06   # the controls row lands with the payoff
-        land = flare(t, [PAYOFF]) if landed else 0.0
-        d.text((x0, y), name, font=f, fill=mix(INK if lit or landed else (AMBER if colour == AMBER else DIM), "#ffffff", land))
-        d.text((x1 - d.textlength(f"{n}/{N}", font=f), y), f"{n}/{N}", font=f, fill=mix(colour, "#ffffff", land))
-        d.rectangle((bx0, y + 7, bx1, y + 13), outline=EDGE)
-        if n:
-            d.rectangle((bx0, y + 7, bx0 + (bx1 - bx0) * n / N, y + 13), fill=INK if lit else "#9aa1a8")
-        elif colour == AMBER:
-            d.text((bx0 + 6, y + 1), "no stable standard", font=font("Regular", 15), fill=AMBER)
-
-
-def p_dispatch(d, t, k):
-    x0, y0, x1, y1 = panel(d, 1, "SCAN · AGENT BY AGENT")
+def p_scan(d, t, k):
+    """The agent being scanned (in the closing wave: whose controls are lighting), what it reads and what it sets."""
+    x0, y0, x1, y1 = panel(d, 0)
     a = AG[k]
     wave = t >= CONTROLS[0] - 0.06
-    tag = f"{k + 1:02d}/{N}" + (" · controls" if wave else "")
-    ft = font("Regular", 17)
-    d.text((x1 - d.textlength(tag, font=ft), y0 + 5), tag, font=ft, fill=AMBER if wave else DIM)
-    fn = font("SemiBold", 25)
-    d.text((x0, y0), fit(d, a["name"], fn, x1 - x0 - d.textlength(tag, font=ft) - 12), font=fn, fill=INK)
-    f = font("Regular", 16)
+    tag = f"{'CONTROLS' if wave else 'AGENT'} {k + 1:02d}/{N}"
+    ft = font("SemiBold", 28)
+    d.text((x1 - d.textlength(tag, font=ft), y0 + 8), tag, font=ft, fill=AMBER if wave else DIM)
+    fn = font("SemiBold", 40)
+    d.text((x0, y0), fit(d, a["name"], fn, x1 - x0 - d.textlength(tag, font=ft) - 24), font=fn, fill="#ffffff")
     reads = (["AGENTS.md"] if "AGENTS.md" in a["standards"] else []) + [x for x in a["instruction"] if x != "AGENTS.md"]
-    d.text((x0, y0 + 32), fit(d, "reads  " + (", ".join(reads) or "none named"), f, x1 - x0), font=f, fill=DIM)
-    d.text((x0, y0 + 52), fit(d, "sets   " + (", ".join(a["settings"]) or "none named"), f, x1 - x0), font=f,
-           fill=AMBER if wave else INK)
-    marks = "  ".join(("■ " if s in a["standards"] else "□ ") + s.split()[-1] for s in STANDARDS)
-    d.text((x0, y0 + 72), fit(d, marks, font("Regular", 15), x1 - x0), font=font("Regular", 15), fill=DIM)
-    cell = (x1 - x0 + 3) / N
+    fl, fv = font("Medium", 26), font("Regular", 26)
+    vx = x0 + d.textlength("reads  ", font=fl)
+    for row, (label, items, colour) in enumerate((("reads", reads, INK), ("sets", a["settings"], AMBER if wave else INK))):
+        y = y0 + 50 + row * 34
+        d.text((x0, y), label, font=fl, fill=DIM)
+        d.text((vx, y), fit(d, ", ".join(items) or "none named", fv, x1 - vx), font=fv, fill=colour if items else DIM)
+    cell = (x1 - x0 + 4) / N           # one cell per agent: scanned, current, lit in the wave
     for j in range(N):
-        cx = x0 + j * cell
         fill = INK if j == k else ("#5d646c" if SCAN[j] <= t else "#1f2226")
         if wave and WAVE[j] - 0.06 <= t:
             fill = AMBER if j == k else "#8a5a26"
-        d.rectangle((cx, y0 + 94, cx + cell - 3, y0 + 102), fill=fill)
+        d.rectangle((x0 + j * cell, y1 - 6, x0 + (j + 1) * cell - 4, y1), fill=fill)
 
 
-def p_formats(d, t, k):
-    x0, y0, x1, y1 = panel(d, 2, "SETTINGS FILES · WHAT THEY ENFORCE")
-    f = font("Regular", 17)
-    total = sum(FORMATS.values())
-    seen = scanned(t)
-    got = {name: sum(1 for a in seen for p in a["settings"] if FORMAT_OF[p] == name) for name in FORMATS}
-    mine = {FORMAT_OF[p] for p in AG[k]["settings"]} if t < CONTROLS[0] else set()
-    for r, name in enumerate(FORMATS):
-        y, n = y0 + r * 21, got[name]
-        d.text((x0, y), name, font=f, fill=INK if name in mine else DIM)
-        d.rectangle((x0 + 64, y + 7, x1 - 44, y + 13), outline=EDGE)
-        if n:
-            d.rectangle((x0 + 64, y + 7, x0 + 64 + (x1 - 44 - x0 - 64) * n / total, y + 13),
-                        fill=INK if name in mine else "#7d848c")
-        d.text((x1 - d.textlength(str(n), font=f), y), str(n), font=f, fill=INK if name in mine else DIM)
-    fl = font("Regular", 16)
-    named = sum(1 for a in seen if a["settings"])
-    d.text((x0, y0 + 66), f"{named} of {N} name a settings file · {len({p for a in seen for p in a['settings']})} paths",
-           font=fl, fill=DIM)
-    d.text((x0, y0 + 86), f"no open standard defines one · Lean 4 ✓ {LEAN_SHA}", font=fl, fill=INK)
-
-
-def p_senses(d, t, k):
-    x0, y0, x1, y1 = panel(d, 3, f"ARXIV · {len(DOTS)} USES OF THE PHRASES · M2 · κ {M2['kappa_sense']}")
-    cols = 47
-    step = (x1 - x0) / cols
+def p_senses(d, t):
+    """The 329 arXiv uses as dots, the layer's first, with a sweep running across them; the count that means the layer."""
+    x0, y0, x1, y1 = panel(d, 1)
+    cols = 30
+    step = (y1 - y0) / -(-len(DOTS) // cols)
     sweep = (t % 4.0) / 4.0 * len(DOTS)
     for i, code in enumerate(DOTS):
-        cx, cy = x0 + (i % cols) * step + step / 2, y0 + 4 + (i // cols) * step
+        cx, cy = x0 + (i % cols + 0.5) * step, y0 + (i // cols + 0.5) * step
         near = max(0.0, 1 - abs(i - sweep) / 12)
-        c = INK if code == "C" else {"M": "#5d646c", "S": "#3a3f45", "O": "#2a2e33"}[code]
-        c = mix(c, "#ffffff", 0.85 * near)
-        d.ellipse((cx - 3.4, cy - 3.4, cx + 3.4, cy + 3.4), fill=c)
-    d.text((x0, y1 - 20), fit(d, f"{SENSES['C']} of {len(DOTS)} uses mean this layer",
-                              font("Medium", 16), x1 - x0), font=font("Medium", 16), fill=INK)
+        c = mix(INK if code == "C" else {"M": "#5d646c", "S": "#3a3f45", "O": "#2a2e33"}[code], "#ffffff", 0.85 * near)
+        d.ellipse((cx - 0.36 * step, cy - 0.36 * step, cx + 0.36 * step, cy + 0.36 * step), fill=c)
+    tx = x0 + cols * step + 28
+    fm = font("Regular", 22)
+    for row, meta in enumerate((f"{len(M2['phrases'])} phrases · {M2['first'][:4]}–{M2['last'][2:4]}",
+                                f"two coders · κ {M2['kappa_sense']}")):
+        d.text((x1 - d.textlength(meta, font=fm), y0 + 2 + row * 27), meta, font=fm, fill=DIM)
+    d.text((tx, y0 - 4), f"{SENSES['C']} of {len(DOTS)}", font=font("SemiBold", 46), fill="#ffffff")
+    d.text((tx, y0 + 58), "arXiv uses mean this layer", font=font("Medium", 28), fill=INK)
+    rest = f"the rest: setup {SENSES['S']} · multi-agent {SENSES['M']} · other {SENSES['O']}"
+    d.text((tx, y0 + 100), fit(d, rest, fm, x1 - tx), font=fm, fill=DIM)
 
-
-PANELS = [p_standards, p_dispatch, p_formats, p_senses]
 
 
 def frame(f: int, folder: str = "stage") -> Image.Image:
@@ -382,8 +337,8 @@ def frame(f: int, folder: str = "stage") -> Image.Image:
     k = current(t)
     if t >= CONTROLS[0] - 0.06:
         k = max((j for j in range(N) if WAVE[j] - 0.06 <= t), key=lambda j: WAVE[j], default=k)
-    for p in PANELS:
-        p(d, t, k)
+    p_scan(d, t, k)
+    p_senses(d, t)
     return img
 
 
