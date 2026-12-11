@@ -1,0 +1,47 @@
+# The math in between
+
+*Shay Panuilov, founder of GAL Runtime · December 2026 · [CC BY 4.0](LICENSE-TEXT)*
+
+I want to solve dark energy from a software perspective. This page says what that means, why a software company is how
+I chose to go about it, and what you can hold us to.
+
+## The problem
+
+About 68% of the energy in the universe is dark energy: whatever makes the expansion of space speed up
+([Planck 2018](https://arxiv.org/abs/1807.06209)). We measure its effect more precisely every year, and we still do not
+know what it is. The simplest answer, a cosmological constant, disagrees with the vacuum energy that quantum field theory
+suggests by as much as 120 orders of magnitude ([Weinberg 1989](https://doi.org/10.1103/RevModPhys.61.1)), and the
+newest survey data hint that it may change over time ([DESI 2025](https://arxiv.org/abs/2503.14738)).
+
+## Why software
+
+Between a theory and an observation lies a great deal of mathematics: derivations, numerical solutions, fits to public
+data, and checks of every step. Most of it is still done by hand, slowly, one idea at a time. I think the way to an
+answer runs through software that can carry out that mathematics and check it: agents that derive, compute and test
+against data, with every step reproducible and every result verified by something other than the agent that produced
+it. That software does not exist yet. Building it is the work.
+
+## Why a company
+
+GAL Runtime exists to advance software to that point. Where we can sell products and services that are valuable to
+people and companies on the way, we do; they keep the work self-sustaining from the first day. But revenue is a means,
+not the aim.
+
+Our first product comes from the same need. To trust what an agent computes, you have to know what shaped it: the
+guidance it read and the controls its harness enforced. GAL, the Governing Agentic Layer, manages that layer as signed
+releases ([what *governing* means here](README.md#what-is-gal)). Our first research question asks what the layer is and
+what to call it ([001](research/agent-configuration/001-what-is-it-called/)). The software has to be trustworthy before
+it can be trusted with physics.
+
+## What you can hold us to
+
+- **Open.** Our research lives in this repository: one paper and one simulation per question, code under Apache-2.0,
+  text under CC BY 4.0. The dark-energy research will follow the same rules when it is published.
+- **Registered.** A test is written down before it runs, and an exclusion is kept and reported alongside anything
+  positive.
+- **Public data.** We work from published surveys and measurements that anyone can download.
+- **Honest.** Nothing is called solved until it is.
+- **Clear about who does what.** I am not a trained theoretical physicist. Agents implement and check the calculations;
+  I direct them and build the understanding underneath.
+
+This is a long project, and the strategy is meant to hold for decades.
