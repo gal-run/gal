@@ -60,4 +60,5 @@ it can be trusted with science.
 - **Clear about who does what.** I am not a trained theoretical physicist. Agents implement and check the calculations;
   I direct them and build the understanding underneath.
 
-This is a long project, and the strategy is meant to hold for decades.
+Once I had a very pleasant experience within, and I am sticking to that. There will be obstacles along the way, but I
+chose this from a source of joy, so it will hold for a very long time.
