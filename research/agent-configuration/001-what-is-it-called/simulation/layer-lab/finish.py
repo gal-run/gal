@@ -2,7 +2,13 @@
 the answer) and a header of counters, with labels on the hubs and settings paths, one line of findings and two
 full-width panels, then encode H.264 with the music. Type is sized for a phone, where the frame shows at about a third.
 
-  python finish.py AGENTS PARTICLES LEAN WORK_DIR [--frames 1,241] [--audio music.wav] [--out video.mp4]
+With --layout landscape it makes the 16:9 cut (1920 x 1080, for feeds that play landscape video): the same headline
+across the top, the stage rendered 10% larger (scene.py --percent 110) on the left with the same labels, and on the
+right a column of the counters, the findings and the scan panel. It leaves out the arXiv panel: a phone shows that
+frame at about a fifth of its width, too small to read it.
+
+  python finish.py AGENTS PARTICLES LEAN WORK_DIR [--layout landscape] [--frames 1,241] [--audio music.wav]
+                    [--out video.mp4]
 
 Every number and name drawn comes from a file: AGENTS (prepare.py of one-layer), PARTICLES (the sense coding, M2, of
 four-meanings), LEAN (the formal model, whose file hash is shown beside its check mark; `lake build` checks it) and the
@@ -33,6 +39,8 @@ ap.add_argument("--from", dest="source", choices=("review", "stage"), default="r
                 help="where the stills' stage frames are: review/ (scene.py --frames) or stage/ (a full render)")
 ap.add_argument("--audio", help="WAV file to mux under the video")
 ap.add_argument("--out", help="the video; default WORK/layer-lab.mp4")
+ap.add_argument("--layout", choices=("portrait", "landscape"), default="portrait",
+                help="portrait: 4:5, 1080 x 1350; landscape: 16:9, 1920 x 1080, from a stage rendered at --percent 110")
 ARGS = ap.parse_args()
 WORK = Path(ARGS.work)
 AG = json.load(open(ARGS.agents, encoding="utf-8"))["agents"]
@@ -53,13 +61,51 @@ PANEL_Y, PANEL_HS, GAP, MARGIN = 1046, (140, 148), 8, 16   # two full-width pane
 ANSWER = (15.0, 15.5)               # the headline turns from the finding to the answer, during the closing wave
 REPO = "github.com/gal-run/gal"
 
+# the landscape cut: the headline scaled from the portrait's across the top, the stage (scene.py --percent 110) on the
+# left with its hub labels in line with the headline, and a column on the right
+LW, LH, LM = 1920, 1080, 40
+L_HEAD, L_STAGE = 1.5, 1.1          # the headline's and the stage's scale against the portrait
+L_STAGE_XY = (round(LM - MARGIN * L_STAGE), 184)
+L_COL = (1244, LW - LM)             # the column's left and right edges
+
 INK, DIM, FAINT, EDGE, PANEL, AMBER = "#dfe4ea", "#858c94", "#4a5057", "#262a2f", "#0b0c0e", "#ffa13d"
 MONO = Path(os.environ.get("MONO_DIR", "/usr/share/fonts/truetype/jetbrains-mono"))
 
 
 @functools.cache
+def sized(path: str, size: int) -> ImageFont.FreeTypeFont:
+    return ImageFont.truetype(path, size)
+
+
 def font(style: str, size: int) -> ImageFont.FreeTypeFont:
-    return ImageFont.truetype(str(MONO / f"JetBrainsMono-{style}.ttf"), size)
+    return sized(str(MONO / f"JetBrainsMono-{style}.ttf"), size)
+
+
+class Scaled:
+    """Draws in the portrait frame's coordinates onto another frame: every point is scaled by s and moved by (dx, dy),
+    and every type size and stroke scaled by s. The landscape cut draws the headline and the stage labels with it,
+    unchanged."""
+
+    def __init__(self, d: ImageDraw.ImageDraw, s: float, dx: float, dy: float):
+        self.d, self.s, self.dx, self.dy = d, s, dx, dy
+
+    def _xy(self, xy) -> list[float]:
+        it = iter(xy)
+        return [v for x, y in zip(it, it) for v in (x * self.s + self.dx, y * self.s + self.dy)]
+
+    def _font(self, f: ImageFont.FreeTypeFont) -> ImageFont.FreeTypeFont:
+        return sized(f.path, round(f.size * self.s))
+
+    def textlength(self, text: str, font: ImageFont.FreeTypeFont) -> float:
+        return self.d.textlength(text, font=self._font(font)) / self.s
+
+    def text(self, xy, text: str, font: ImageFont.FreeTypeFont, fill: str, stroke_width: int = 0,
+             stroke_fill: str | None = None) -> None:
+        self.d.text(tuple(self._xy(xy)), text, font=self._font(font), fill=fill,
+                    stroke_width=round(stroke_width * self.s), stroke_fill=stroke_fill)
+
+    def line(self, xy, fill: str, width: int = 1) -> None:
+        self.d.line(self._xy(xy), fill=fill, width=max(1, round(width * self.s)))
 
 
 def mix(c1: str, c2: str, x: float) -> str:
@@ -144,13 +190,22 @@ def current(t: float) -> int:
     return k
 
 
+def focus(t: float) -> int:
+    """The agent the scan panel shows: the one being scanned, then in the closing wave the one whose controls light."""
+    k = current(t)
+    if t >= CONTROLS[0] - 0.06:
+        k = max((j for j in range(N) if WAVE[j] - 0.06 <= t), key=lambda j: WAVE[j], default=k)
+    return k
+
+
 # ---- drawing ----
-def headline(d: ImageDraw.ImageDraw, t: float) -> None:
-    """The finding from the first frame, then the answer: two lines a phone can read."""
+def headline(d: ImageDraw.ImageDraw, t: float, width: float = W) -> None:
+    """The finding from the first frame, then the answer: two lines a phone can read. What is set right is set against
+    `width` (the landscape cut's headline runs wider than the portrait's frame)."""
     fk = font("Medium", 20)
     d.text((MARGIN, 8), f"GAL RESEARCH · QUESTION 001 · {N} CODING AGENTS, THEIR OWN DOCS", font=fk, fill=DIM)
     lean = f"LEAN 4 ✓ {LEAN_SHA}"
-    d.text((W - MARGIN - d.textlength(lean, font=fk), 8), lean, font=fk, fill=DIM)
+    d.text((width - MARGIN - d.textlength(lean, font=fk), 8), lean, font=fk, fill=DIM)
     f = font("SemiBold", 36)
     mid = (ANSWER[0] + ANSWER[1]) / 2
     if t < mid:                         # the finding fades out over the first half of ANSWER
@@ -162,7 +217,7 @@ def headline(d: ImageDraw.ImageDraw, t: float) -> None:
         lines = [[("Name the layer: ", INK), ("agent configuration", "#ffffff")],
                  [("= guidance + ", INK), ("controls", AMBER)]]
         fr = font("Medium", 20)
-        d.text((W - MARGIN - d.textlength(REPO, font=fr), 92), REPO, font=fr, fill=mix("#000000", DIM, k))
+        d.text((width - MARGIN - d.textlength(REPO, font=fr), 92), REPO, font=fr, fill=mix("#000000", DIM, k))
     for row, parts in enumerate(lines):
         x = MARGIN
         for text, colour in parts:
@@ -170,12 +225,13 @@ def headline(d: ImageDraw.ImageDraw, t: float) -> None:
             x += d.textlength(text, font=f)
 
 
-def header(d: ImageDraw.ImageDraw, t: float) -> None:
-    headline(d, t)
-    # the counters run with the scan: each counts the agents scanned so far
+def counters(t: float) -> list[tuple[str, str, str, str]]:
+    """The counters, run with the scan (each counts the agents scanned so far): label, value and their colours. A value
+    flashes as an agent it counts is scanned; the last, the 0, flashes white as the last controls bundle lights."""
     seen = scanned(t)
     paths = {p for a in seen for p in a["settings"]}
     wave = t >= CONTROLS[0]
+    landed = t >= PAYOFF - 0.06
     cols = [("AGENTS", f"{len(seen):02d}/{N}", INK, SCAN),
             ("READ AGENTS.md", str(sum("AGENTS.md" in a["standards"] for a in seen)), INK,
              [s for a, s in zip(AG, SCAN) if "AGENTS.md" in a["standards"]]),
@@ -184,34 +240,44 @@ def header(d: ImageDraw.ImageDraw, t: float) -> None:
             ("SETTINGS PATHS", str(len(paths)), AMBER if wave else INK,
              [s for a, s in zip(AG, SCAN) if a["settings"]]),
             ("STABLE CONTROL STANDARDS", "0", AMBER, [])]
-    f1, f2 = font("Medium", 22), font("SemiBold", 36)
-    widths = [max(d.textlength(c[0], font=f1), d.textlength(c[1], font=f2)) for c in cols]
-    gap = (W - 2 * MARGIN - sum(widths)) / (len(cols) - 1)
-    x = MARGIN
-    landed = t >= PAYOFF - 0.06
-    for (label, value, colour, moments), w in zip(cols, widths):
+    out = []
+    for label, value, colour, moments in cols:
         final = label.startswith("STABLE")
-        d.text((x, 124), label, font=f1, fill=INK if final and landed else DIM)
         tick = flare(t, [s for s in moments if s <= t + 0.06]) if not wave else 0.0
         c = mix(colour, "#ffffff", 0.7 * tick)
         if final and landed:           # the payoff: the 0 flashes white and holds
             c = mix("#ffd9a8", "#ffffff", flare(t, [PAYOFF]))
-        d.text((x, 144), value, font=f2, fill=c)
-        x += w + gap
-    # progress: one segment per agent, lit as it is scanned, then a last amber segment for the closing wave
-    y0, y1 = 188, 194
-    span = W - 2 * MARGIN
-    seg = (span - 3 * N) / (N + 3)
+        out.append((label, value, INK if final and landed else DIM, c))
+    return out
+
+
+def progress(d: ImageDraw.ImageDraw, t: float, x0: float, y0: float, x1: float, y1: float) -> None:
+    """One segment per agent, lit as it is scanned, then a last amber segment for the closing wave."""
+    seg = (x1 - x0 - 3 * N) / (N + 3)
     for k, s in enumerate(SCAN):
-        xs = MARGIN + k * (seg + 3)
+        xs = x0 + k * (seg + 3)
         lit = t >= s - 0.06
         hot = flare(t, [s]) if lit else 0.0
         d.rectangle((xs, y0, xs + seg, y1), fill=mix("#7d848c" if lit else EDGE, "#ffffff", hot))
-    xs = MARGIN + N * (seg + 3)
-    d.rectangle((xs, y0, W - MARGIN, y1), fill=EDGE)
+    xs = x0 + N * (seg + 3)
+    d.rectangle((xs, y0, x1, y1), fill=EDGE)
     frac = min(max((t - CONTROLS[0]) / (CONTROLS[1] - CONTROLS[0]), 0.0), 1.0)
     if frac:
-        d.rectangle((xs, y0, xs + (W - MARGIN - xs) * frac, y1), fill=AMBER)
+        d.rectangle((xs, y0, xs + (x1 - xs) * frac, y1), fill=AMBER)
+
+
+def header(d: ImageDraw.ImageDraw, t: float) -> None:
+    headline(d, t)
+    cols = counters(t)
+    f1, f2 = font("Medium", 22), font("SemiBold", 36)
+    widths = [max(d.textlength(c[0], font=f1), d.textlength(c[1], font=f2)) for c in cols]
+    gap = (W - 2 * MARGIN - sum(widths)) / (len(cols) - 1)
+    x = MARGIN
+    for (label, value, label_fill, value_fill), w in zip(cols, widths):
+        d.text((x, 124), label, font=f1, fill=label_fill)
+        d.text((x, 144), value, font=f2, fill=value_fill)
+        x += w + gap
+    progress(d, t, MARGIN, 188, W - MARGIN, 194)
 
 
 def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
@@ -257,29 +323,40 @@ def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
                stroke_width=2, stroke_fill="#000000")
 
 
+FINDINGS = (f"SHARED → {len(STANDARDS)} STANDARDS", f"CONTROLS → {len(PATHS)} PATHS, ", "NO STABLE STANDARD")
+
+
+def no_standard(t: float) -> str:
+    """The colour of "NO STABLE STANDARD": dim amber until the payoff, then a white flash that settles to amber."""
+    return mix(AMBER, "#ffffff", flare(t, [PAYOFF])) if t >= PAYOFF - 0.06 else "#a86422"
+
+
 def findings(d: ImageDraw.ImageDraw, t: float) -> None:
     f = font("SemiBold", 28)
-    left = f"SHARED → {len(STANDARDS)} STANDARDS"
-    head, tail = f"CONTROLS → {len(PATHS)} PATHS, ", "NO STABLE STANDARD"
+    left, head, tail = FINDINGS
     y = LINE_Y + 6
     d.text((MARGIN, y), left, font=f, fill=INK)
     x = W - MARGIN - d.textlength(head + tail, font=f)
     d.text((x, y), head, font=f, fill=INK)
-    landed = t >= PAYOFF - 0.06
-    d.text((x + d.textlength(head, font=f), y), tail, font=f,
-           fill=mix(AMBER, "#ffffff", flare(t, [PAYOFF])) if landed else "#a86422")
+    d.text((x + d.textlength(head, font=f), y), tail, font=f, fill=no_standard(t))
 
 
-def panel(d: ImageDraw.ImageDraw, i: int) -> tuple[int, int, int, int]:
-    """Panel i, full width, stacked under the line of findings; returns its inner box."""
+def panel(d: ImageDraw.ImageDraw, box: tuple[float, float, float, float]) -> tuple[float, float, float, float]:
+    """A panel's frame; returns its inner box."""
+    x0, y0, x1, y1 = box
+    d.rectangle(box, fill=PANEL, outline=EDGE)
+    return x0 + 14, y0 + 8, x1 - 14, y1 - 8
+
+
+def portrait_panel(i: int) -> tuple[float, float, float, float]:
+    """Panel i of the portrait frame: full width, stacked under the line of findings."""
     y0 = PANEL_Y + sum(PANEL_HS[:i]) + i * GAP
-    d.rectangle((MARGIN, y0, W - MARGIN, y0 + PANEL_HS[i]), fill=PANEL, outline=EDGE)
-    return MARGIN + 14, y0 + 8, W - MARGIN - 14, y0 + PANEL_HS[i] - 8
+    return MARGIN, y0, W - MARGIN, y0 + PANEL_HS[i]
 
 
-def p_scan(d, t, k):
+def p_scan(d, t, k, box):
     """The agent being scanned (in the closing wave: whose controls are lighting), what it reads and what it sets."""
-    x0, y0, x1, y1 = panel(d, 0)
+    x0, y0, x1, y1 = panel(d, box)
     a = AG[k]
     wave = t >= CONTROLS[0] - 0.06
     tag = f"{'CONTROLS' if wave else 'AGENT'} {k + 1:02d}/{N}"
@@ -302,9 +379,9 @@ def p_scan(d, t, k):
         d.rectangle((x0 + j * cell, y1 - 6, x0 + (j + 1) * cell - 4, y1), fill=fill)
 
 
-def p_senses(d, t):
+def p_senses(d, t, box):
     """The 329 arXiv uses as dots, the layer's first, with a sweep running across them; the count that means the layer."""
-    x0, y0, x1, y1 = panel(d, 1)
+    x0, y0, x1, y1 = panel(d, box)
     cols = 30
     step = (y1 - y0) / -(-len(DOTS) // cols)
     sweep = (t % 4.0) / 4.0 * len(DOTS)
@@ -324,8 +401,25 @@ def p_senses(d, t):
     d.text((tx, y0 + 100), fit(d, rest, fm, x1 - tx), font=fm, fill=DIM)
 
 
+def column(d: ImageDraw.ImageDraw, t: float) -> None:
+    """The landscape cut's right-hand column: the counters one to a line, the scan's progress, the findings and the scan
+    panel."""
+    x0, x1 = L_COL
+    fl, fv = font("Medium", 32), font("SemiBold", 56)
+    y = 262                              # baseline of the first counter
+    for label, value, label_fill, value_fill in counters(t):
+        d.text((x0, y), label, font=fl, fill=label_fill, anchor="ls")
+        d.text((x1, y), value, font=fv, fill=value_fill, anchor="rs")
+        y += 76
+    progress(d, t, x0, y - 44, x1, y - 34)
+    ff = font("SemiBold", 42)
+    left, head, tail = FINDINGS
+    for row, (text, fill) in enumerate(((left, INK), (head.rstrip(), INK), (tail, no_standard(t)))):
+        d.text((x0, y + 44 + row * 56), text, font=ff, fill=fill, anchor="ls")
+    p_scan(d, t, focus(t), (x0, LH - 40 - 148, x1, LH - 40))
 
-def frame(f: int, folder: str = "stage") -> Image.Image:
+
+def frame_portrait(f: int, folder: str = "stage") -> Image.Image:
     t = (f - 1) / FPS
     img = Image.new("RGB", (W, H), "#000000")
     stage = Image.open(WORK / folder / f"{f:04d}.png").convert("RGB")
@@ -334,12 +428,30 @@ def frame(f: int, folder: str = "stage") -> Image.Image:
     header(d, t)
     stage_labels(d, f, t)
     findings(d, t)
-    k = current(t)
-    if t >= CONTROLS[0] - 0.06:
-        k = max((j for j in range(N) if WAVE[j] - 0.06 <= t), key=lambda j: WAVE[j], default=k)
-    p_scan(d, t, k)
-    p_senses(d, t)
+    p_scan(d, t, focus(t), portrait_panel(0))
+    p_senses(d, t, portrait_panel(1))
     return img
+
+
+def frame_landscape(f: int, folder: str = "stage") -> Image.Image:
+    t = (f - 1) / FPS
+    img = Image.new("RGB", (LW, LH), "#000000")
+    path = WORK / folder / f"{f:04d}.png"
+    stage = Image.open(path).convert("RGB")
+    want = tuple(round(v * L_STAGE) for v in OV["stage"])
+    if stage.size != want:
+        raise SystemExit(f"{path} is {stage.size[0]} x {stage.size[1]}; the landscape cut needs the stage rendered "
+                         f"at {want[0]} x {want[1]} (scene.py --percent {round(L_STAGE * 100)})")
+    img.paste(bloom(stage), L_STAGE_XY)
+    d = ImageDraw.Draw(img)
+    dx = LM - MARGIN * L_HEAD
+    headline(Scaled(d, L_HEAD, dx, 0), t, width=(LW - LM - dx) / L_HEAD + MARGIN)
+    stage_labels(Scaled(d, L_STAGE, L_STAGE_XY[0], L_STAGE_XY[1] - STAGE_Y * L_STAGE), f, t)
+    column(d, t)
+    return img
+
+
+frame, SIZE = (frame_landscape, (LW, LH)) if ARGS.layout == "landscape" else (frame_portrait, (W, H))
 
 
 def frame_bytes(f: int) -> bytes:
@@ -354,7 +466,7 @@ if ARGS.frames:
 else:
     out = Path(ARGS.out) if ARGS.out else WORK / "layer-lab.mp4"
     silent = WORK / "silent.mp4"
-    writer = imageio_ffmpeg.write_frames(str(silent), (W, H), fps=FPS, codec="libx264", quality=None,
+    writer = imageio_ffmpeg.write_frames(str(silent), SIZE, fps=FPS, codec="libx264", quality=None,
                                          macro_block_size=1, pix_fmt_out="yuv420p",
                                          output_params=["-crf", "16", "-preset", "slow", "-movflags", "+faststart"])
     writer.send(None)

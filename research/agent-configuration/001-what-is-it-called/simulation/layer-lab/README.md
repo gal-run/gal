@@ -11,6 +11,11 @@ counters count them, then every controls bundle lights amber and stays lit: the 
 covers. A two-line headline states the finding from the first frame and turns to the answer during the closing wave;
 the type is sized for a phone, where the frame shows at about a third of its size.
 
+A 16:9 cut (1920 × 1080) is made from the same code for feeds that play landscape video: the same headline across the
+top, the stage rendered 10% larger on the left with the same labels, and a column on the right with the counters, the
+findings and the scan panel. It leaves out the arXiv panel, which a phone shows at a fifth of the frame's width, too
+small to read.
+
 ## What is data and what is not
 
 | In the video | Source |
@@ -31,6 +36,8 @@ the type is sized for a phone, where the frame shows at about a third of its siz
 ```sh
 cd research/agent-configuration
 001-what-is-it-called/simulation/layer-lab/render.sh   # writes ~/.cache/gal-sim-001-layer-lab/layer-lab.mp4
+# the 16:9 cut: writes ~/.cache/gal-sim-001-layer-lab-landscape/layer-lab.mp4
+001-what-is-it-called/simulation/layer-lab/render.sh "" "" landscape
 ```
 
 It needs curl, sha256sum, tar, xz, [uv](https://docs.astral.sh/uv/), the Inter typeface (for
@@ -45,7 +52,9 @@ It needs curl, sha256sum, tar, xz, [uv](https://docs.astral.sh/uv/), the Inter t
    resumes where it stopped, and a changed scene or agents file starts it afresh.
 3. [`music.py`](music.py) synthesizes the music from the agents file and the stage's timing (48 kHz stereo).
 4. [`finish.py`](finish.py) puts the stage in the 1080 × 1350 frame, draws the headline, counters, labels, line of
-   findings and two panels (JetBrains Mono, sized for a phone), and encodes H.264 with the music.
+   findings and two panels (JetBrains Mono, sized for a phone), and encodes H.264 with the music. For the 16:9 cut
+   (`--layout landscape`) the stage is rendered at 2376 × 1760 and averaged down to 1188 × 880, and the frame is
+   1920 × 1080.
 
 To look at a few frames before a full render (from `research/agent-configuration`):
 
