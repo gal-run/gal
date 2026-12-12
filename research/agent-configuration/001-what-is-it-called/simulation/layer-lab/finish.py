@@ -246,9 +246,11 @@ def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
         users = [k for k, a in enumerate(AG) if s in a["standards"]]
         b = keyed(f, [SCAN[k] for k in users])
         sub = f"{sum(t >= SCAN[k] - 0.06 for k in users)} of {N}"
-        right = max(x - 62, MARGIN + max(d.textlength(s, font=f1), d.textlength(sub, font=f2)))
-        d.text((right - d.textlength(s, font=f1), STAGE_Y + y - 34), s, font=f1,
-               fill=mix("#000000", mix(INK, "#ffffff", b), back), stroke_width=6, stroke_fill="#000000")
+        lines = [s] if d.textlength(s, font=f1) <= x - 62 - MARGIN else s.split(" ")  # 2 lines clear of the hub
+        right = max(x - 62, MARGIN + max(d.textlength(w, font=f1) for w in lines + [sub]))
+        for i, w in enumerate(lines):
+            d.text((right - d.textlength(w, font=f1), STAGE_Y + y - 34 - 31 * (len(lines) - 1 - i)), w, font=f1,
+                   fill=mix("#000000", mix(INK, "#ffffff", b), back), stroke_width=6, stroke_fill="#000000")
         d.text((right - d.textlength(sub, font=f2), STAGE_Y + y + 2), sub, font=f2,
                fill=mix("#000000", mix(DIM, INK, b), back), stroke_width=5, stroke_fill="#000000")
     # the settings paths: one aligned column of labels right of the end points, each joined to its point by a fine
@@ -269,8 +271,7 @@ def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
     wave = t >= CONTROLS[0] - 0.06
     for (y, x, p), ly in zip(ends, ys):
         b = keyed(f, [SCAN[k] for k in USERS[p]] + [WAVE[k] for k in USERS[p]])
-        found = any(t >= SCAN[k] - 0.06 for k in USERS[p])
-        if not found:
+        if not any(t >= SCAN[k] + OV["grow"] for k in USERS[p]):   # shown when the first strand reaches it
             continue
         lit = any(t >= WAVE[k] - 0.06 for k in USERS[p])
         base = "#e0a050" if lit else "#949ba3"

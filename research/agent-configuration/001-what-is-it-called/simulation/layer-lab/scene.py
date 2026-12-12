@@ -275,6 +275,8 @@ def flat_material(name: str, colour, strength: float, flares: list[float] = (), 
                 return 0.0
             return rise[1] if rise and x >= rise[0] else strength
         pairs = [(0.0, rest(0.0))]
+        if appear is not None and appear > 0.12:    # dark until then: the keys would otherwise fade in from 0 s
+            pairs.append((appear - 0.12, 0.0))
         for t in sorted(flares):
             pairs += [(max(t - 0.06, 0.0), rest(t - 0.06)), (t + 0.06, peak), (t + 0.9, rest(t + 0.9))]
         keys(em.inputs["Strength"], pairs)
@@ -479,7 +481,7 @@ for f in range(1, NF + 1):
     frames.append({"hubs": {s: screen(c) for s, c in hub_pos.items()},
                    "ends": {p: screen(c) for p, c in ends.items()},
                    "agents": [screen(on_ring(angle(k), R + BW + 0.02)) for k in range(N)]})
-overlay = {"fps": FPS, "frames": NF, "duration": DURATION, "beat": BEAT, "scan": scan, "wave": wave,
+overlay = {"fps": FPS, "frames": NF, "duration": DURATION, "beat": BEAT, "scan": scan, "wave": wave, "grow": GROW,
            "controls": T_CONTROLS, "stage": [W, H], "standards": STANDARDS, "screen": frames}
 (OUT / "overlay.json").write_text(json.dumps(overlay) + "\n")
 print(f"scene ready: {N} agents, {stubs} with a file of their own, {len(ends)} settings paths, "
