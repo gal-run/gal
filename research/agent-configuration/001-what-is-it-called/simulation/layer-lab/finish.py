@@ -231,6 +231,19 @@ def credit(d: ImageDraw.ImageDraw, t: float, x0: float, x1: float, y: float, siz
         d.text((x0, y - round(size * 1.6)), REPO, font=f, fill=mix("#000000", INK, k))
 
 
+def hub_lines() -> dict[str, list[str]]:
+    """A standard's name on one line, or over two where, anywhere in the video, one line would cover its hub (a hub
+    near the stage's left edge); decided once, so a label never changes shape as the camera moves."""
+    f1, out = font("SemiBold", 28), {}
+    for s in STANDARDS:
+        xs = [sc["hubs"][s][0] for sc in OV["screen"] if 60 <= sc["hubs"][s][0] <= OV["stage"][0]]
+        out[s] = s.split(" ") if xs and f1.getlength(s) > min(xs) - 62 - MARGIN else [s]
+    return out
+
+
+HUB_LINES = hub_lines()
+
+
 def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
     """Labels on what is in the stage; in the close shot after the cut they wait, and come back as it pulls out."""
     sc = OV["screen"][f - 1]
@@ -239,19 +252,24 @@ def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
     if back == 0:
         return
     f1, f2 = font("SemiBold", 28), font("Medium", 21)
+    blocks = []                         # (top, s, x, y): each label a block of name lines and the count
     for s in STANDARDS:
         x, y = sc["hubs"][s]
-        if not (60 <= x <= stage_w and 0 <= y <= stage_h):
-            continue
+        if 60 <= x <= stage_w and 0 <= y <= stage_h:
+            blocks.append([y - 34 - 31 * (len(HUB_LINES[s]) - 1), s, x, y])
+    blocks.sort()
+    for i in range(1, len(blocks)):     # nudged down so no label touches the one above
+        blocks[i][0] = max(blocks[i][0], blocks[i - 1][0] + 31 * len(HUB_LINES[blocks[i - 1][1]]) + 30)
+    for top, s, x, y in blocks:
         users = [k for k, a in enumerate(AG) if s in a["standards"]]
         b = keyed(f, [SCAN[k] for k in users])
         sub = f"{sum(t >= SCAN[k] - 0.06 for k in users)} of {N}"
-        lines = [s] if d.textlength(s, font=f1) <= x - 62 - MARGIN else s.split(" ")  # 2 lines clear of the hub
+        lines = HUB_LINES[s]
         right = max(x - 62, MARGIN + max(d.textlength(w, font=f1) for w in lines + [sub]))
         for i, w in enumerate(lines):
-            d.text((right - d.textlength(w, font=f1), STAGE_Y + y - 34 - 31 * (len(lines) - 1 - i)), w, font=f1,
+            d.text((right - d.textlength(w, font=f1), STAGE_Y + top + 31 * i), w, font=f1,
                    fill=mix("#000000", mix(INK, "#ffffff", b), back), stroke_width=6, stroke_fill="#000000")
-        d.text((right - d.textlength(sub, font=f2), STAGE_Y + y + 2), sub, font=f2,
+        d.text((right - d.textlength(sub, font=f2), STAGE_Y + top + 31 * len(lines) + 5), sub, font=f2,
                fill=mix("#000000", mix(DIM, INK, b), back), stroke_width=5, stroke_fill="#000000")
     # the settings paths: one aligned column of labels right of the end points, each joined to its point by a fine
     # leader, nudged apart so no two overlap; shown once an agent that names it is scanned, lit in the wave
