@@ -5,14 +5,16 @@ Run inside Blender 5.3 (render.sh pins it), from research/agent-configuration:
   blender -b -P 001-what-is-it-called/simulation/layer-lab/scene.py -- AGENTS WORK_DIR [--samples N] [--frames 1,241]
 
 What is data and what is not:
-  data          one sector of the ring per agent of AGENTS, in the order of sources.md, with the agent's name and
-                its own instruction file. A bundle of strands runs from an agent to a standard's hub (AGENTS.md,
-                Agent Skills, MCP, Agent Plugins) only if the agent supports that standard (on the standard's own list
-                or described in its documentation, M4), to a short stub only if it names an instruction file of its
-                own besides AGENTS.md, and out to a settings path only if its documentation names one; agents that
-                give the same name share its end point. Each agent is scanned once, in order.
+  data          one sector of the ring per agent of AGENTS, in the order of sources.md, with the agent's name. A
+                bundle of strands runs from an agent to a standard's hub (AGENTS.md, Agent Skills, MCP, Agent Plugins)
+                only if the agent supports that standard (on the standard's own list or described in its
+                documentation, M4), to a short stub only if it names an instruction file of its own besides AGENTS.md,
+                and out to a settings path only if its documentation names one; agents that give the same name share
+                its end point. Each agent is scanned once, in order, and its bundles grow out
+                of the ring as it is; nothing an agent sets up shows before its scan.
   illustrative  the number of strands in a bundle, every position, height, depth, curve and colour, the ring's wall and
-                the grid beneath it, the packets that travel along the strands, the camera and the timing.
+                the grid beneath it, the packets that travel along the strands, the camera (two shots, cut on the drop)
+                and the timing.
 
 Writes WORK_DIR/stage/NNNN.png (1080 x 800; frames already there are kept, so an interrupted render resumes), or with
 --frames the review stills WORK_DIR/review/NNNN.png, and WORK_DIR/overlay.json for finish.py: the timing and where the
@@ -57,13 +59,15 @@ W, H = 1080, 800              # the stage; finish.py puts it in the 1080 x 1350 
 
 # ---- timing (seconds), on a 120 BPM beat; written to overlay.json for finish.py and music.py ----
 BEAT = 0.5
-SCAN0 = -0.06                 # agent k is scanned at SCAN0 + k * BEAT: the first is already lit in frame 1
-T_CONTROLS = (13.5, 17.0)     # then every controls bundle flares, top to bottom, and stays lit: the half no standard
-CONTROL_DIM, CONTROL_LIT = 0.06, 0.26   # covers; until its wave a controls bundle glows only when its agent is scanned
+SCAN0 = -0.06                 # agent k is scanned at SCAN0 + k * BEAT: the first is already growing in frame 1
+DROP = SCAN0 + N * BEAT       # the beat after the last scan: the music drops and the camera cuts in
+T_CONTROLS = (DROP, 17.0)     # then every controls bundle flares, top to bottom, one each sixteenth note, and stays
+CONTROL_DIM, CONTROL_LIT = 0.06, 0.26   # lit: the half no standard covers; before, it glows as its agent is scanned
+GROW = 0.4                    # an agent's strands grow out from the ring over this long once it is scanned
 STANDARDS = ["AGENTS.md", "Agent Skills", "MCP", "Agent Plugins"]
 
 # ---- layout (Blender units, the ring in the x-y plane) ----
-CX, CY, R, BW = -3.4, 0.0, 4.2, 0.32       # ring centre, radius and half width: only its right-hand arc is in view
+CX, CY, R, BW = -3.4, 0.0, 4.2, 0.4        # ring centre, radius and half width: only its right-hand arc is in view
 ARC = math.radians(25.0)                    # the agents sit between +ARC (top) and -ARC (bottom)
 BAND_ARC = math.radians(36.0)               # the band runs on past the top and bottom of the frame
 HUBS = {"AGENTS.md": (-1.05, 1.15), "Agent Skills": (-1.45, 0.4), "MCP": (-1.45, -0.4), "Agent Plugins": (-1.05, -1.15)}
@@ -73,9 +77,11 @@ WALL, FLOOR = 0.9, 1.35                     # the ring's wall drops this far; a 
 DOME = (0.2, 0.65)                         # guidance strands rise this high between the ring and the hubs
 TARGET = (Vector((0.5, 0.05, -0.2)), Vector((0.54, 0.0, -0.2)))  # the camera looks from here to there, tilting
 TILT = (math.radians(46.0), math.radians(24.0))  # from TILT[0] to TILT[1] above the plane, turning by YAW and
-YAW = (math.radians(-20.0), math.radians(10.0))  # moving in by DIST, already moving in frame 1 and settling by
-DIST = (10.4, 8.6)                               # CAMERA_SETTLE, so the answer holds on a still shot
-CAMERA_SETTLE = 16.0
+YAW = (math.radians(-20.0), math.radians(10.0))  # moving in by DIST, already moving in frame 1 and still moving at
+DIST = (10.4, 8.6)                               # the drop
+CLOSE = (math.radians(26.0), 5.4, math.radians(31.0), Vector((1.15, 0.12, -0.3)))  # at the drop it cuts in close on
+PULL = 2.6                    # the controls (yaw, distance, tilt, target), then pulls back to rest over PULL seconds,
+                              # so the answer holds on a still shot
 
 # ---- look. Standard view transform: a pixel is colour x strength ----
 WHITE = (0.86, 0.9, 0.95)
@@ -89,15 +95,21 @@ def smooth(a: float, b: float, t: float) -> float:
 
 
 def camera(t: float) -> tuple[Vector, Vector]:
-    """A dolly in while the camera turns about the target and lowers, so the depth shows as parallax: under way in the
-    first frame (the ease starts 4 s before it), easing out to rest at CAMERA_SETTLE."""
-    w0 = smooth(-4.0, CAMERA_SETTLE, 0.0)
-    w = (smooth(-4.0, CAMERA_SETTLE, t) - w0) / (1 - w0)
-    yaw = YAW[0] + (YAW[1] - YAW[0]) * w
-    dist = DIST[0] + (DIST[1] - DIST[0]) * w
-    tilt = TILT[0] + (TILT[1] - TILT[0]) * w
+    """Two shots, cut on the drop. The first: a dolly in while the camera turns about the target and lowers, so the
+    depth shows as parallax, under way in the first frame (the ease starts 4 s before it) and still moving at the cut.
+    The second: close on the controls as the wave starts, then pulling back and easing to rest where the first was
+    heading."""
+    rest = (YAW[1], DIST[1], TILT[1], TARGET[1])
+    if t < DROP:
+        w0 = smooth(-4.0, DROP + 3.0, 0.0)
+        w = (smooth(-4.0, DROP + 3.0, t) - w0) / (1 - w0)
+        start = (YAW[0], DIST[0], TILT[0], TARGET[0])
+    else:
+        w = smooth(DROP, DROP + PULL, t)
+        start = CLOSE
+    yaw, dist, tilt = (a + (b - a) * w for a, b in zip(start[:3], rest[:3]))
     off = Vector((math.sin(tilt) * math.sin(yaw), -math.sin(tilt) * math.cos(yaw), math.cos(tilt))) * dist
-    target = TARGET[0].lerp(TARGET[1], w)
+    target = start[3].lerp(rest[3], w)
     return target + off, target
 
 
@@ -176,10 +188,12 @@ def keys(sock, pairs) -> None:
 
 
 def strand_material(name: str, colour, base: float, flares: list[float], flow: float = 0.7, sparkle: float = 1.6,
-                    rise: tuple[float, float] | None = None):
-    """Emission mixed with transparency, so crossing strands add up. A packet travels along each strand (u rising with
-    time); `flares` are the moments the bundle lights up (its agent's scan, and for controls the closing wave). With
-    rise = (moment, level) the bundle's resting glow steps up from `base` to `level` at that moment."""
+                    rise: tuple[float, float] | None = None, appear: float = 0.0):
+    """Emission mixed with transparency, so crossing strands add up. Nothing shows before `appear` (the agent's scan);
+    then the strands grow from the ring (u = 0) to their far end over GROW seconds, a bright front at their tips. A
+    packet travels along each strand (u rising with time); `flares` are the moments the bundle lights up (its agent's
+    scan, and for controls the closing wave). With rise = (moment, level) the bundle's resting glow steps up from
+    `base` to `level` at that moment."""
     mat = bpy.data.materials.new(name)
     if mat.node_tree is None:
         mat.use_nodes = True
@@ -221,12 +235,21 @@ def strand_material(name: str, colour, base: float, flares: list[float], flow: f
     packet = op("POWER", op("MAXIMUM", op("SUBTRACT", 1.0, op("MULTIPLY", op("FRACT", phase), 6.0)), 0.0), 2.0)
     strength = op("ADD", op("MULTIPLY", base, op("ADD", 1.0, op("MULTIPLY", packet, sparkle))),
                   op("MULTIPLY", flare.outputs[0], op("ADD", 1.1, op("MULTIPLY", packet, 3.0))))
+    # growth: shown where u < reach, reach running 0 to past 1 from `appear`; the front glows while the flare lasts
+    reach = n("ShaderNodeValue")
+    reach.label = "reach"
+    keys(reach.outputs[0], [(0.0, 0.0), (max(appear - 0.06, 0.0), 0.0), (appear + GROW, 1.05)] if appear > 0.06 else
+         [(0.0, min(1.05, (0.06 - appear) / (GROW + 0.06) * 1.05)), (appear + GROW, 1.05)])
+    shown = op("LESS_THAN", sep.outputs[0], reach.outputs[0])
+    front = op("MAXIMUM", op("SUBTRACT", 1.0, op("MULTIPLY", op("ABSOLUTE", op("SUBTRACT", sep.outputs[0],
+                                                                                reach.outputs[0])), 14.0)), 0.0)
+    strength = op("MULTIPLY", op("ADD", strength, op("MULTIPLY", op("MULTIPLY", front, flare.outputs[0]), 5.0)), shown)
     em = n("ShaderNodeEmission")
     em.inputs["Color"].default_value = (*colour, 1.0)
     nt.links.new(strength, em.inputs["Strength"])
     tr = n("ShaderNodeBsdfTransparent")
     mix = n("ShaderNodeMixShader")
-    mix.inputs[0].default_value = 0.6
+    nt.links.new(op("MULTIPLY", shown, 0.6), mix.inputs[0])
     nt.links.new(tr.outputs[0], mix.inputs[1])
     nt.links.new(em.outputs[0], mix.inputs[2])
     out = n("ShaderNodeOutputMaterial")
@@ -235,9 +258,9 @@ def strand_material(name: str, colour, base: float, flares: list[float], flow: f
 
 
 def flat_material(name: str, colour, strength: float, flares: list[float] = (), peak: float = 0.0,
-                  rise: tuple[float, float] | None = None):
+                  rise: tuple[float, float] | None = None, appear: float | None = None):
     """Emission only. Each flare rises to `peak` and falls back to rest: `strength`, or from rise = (moment, level)
-    on, `level`."""
+    on, `level`; before `appear`, if given, it is dark."""
     mat = bpy.data.materials.new(name)
     if mat.node_tree is None:
         mat.use_nodes = True
@@ -248,8 +271,10 @@ def flat_material(name: str, colour, strength: float, flares: list[float] = (), 
     em.inputs["Strength"].default_value = strength
     if flares:
         def rest(x: float) -> float:
+            if appear is not None and x < appear - 0.06:
+                return 0.0
             return rise[1] if rise and x >= rise[0] else strength
-        pairs = [(0.0, strength)]
+        pairs = [(0.0, rest(0.0))]
         for t in sorted(flares):
             pairs += [(max(t - 0.06, 0.0), rest(t - 0.06)), (t + 0.06, peak), (t + 0.9, rest(t + 0.9))]
         keys(em.inputs["Strength"], pairs)
@@ -299,11 +324,10 @@ if world.node_tree is None:
     world.use_nodes = True
 world.node_tree.nodes["Background"].inputs[0].default_value = (0, 0, 0, 1)
 font_name = bpy.data.fonts.load(str(MONO / "JetBrainsMono-Medium.ttf"))
-font_text = bpy.data.fonts.load(str(MONO / "JetBrainsMono-Regular.ttf"))
 rng = random.Random(1)
 stubs = 0
 scan = [SCAN0 + k * BEAT for k in range(N)]
-wave = [T_CONTROLS[0] + (T_CONTROLS[1] - T_CONTROLS[0] - 0.9) * k / (N - 1) for k in range(N)]
+wave = [DROP + k * BEAT / 4 for k in range(N)]
 
 # the band: edges, faint echoes, fine ticks, and a separator between agents
 band = Strands()
@@ -351,7 +375,7 @@ for s, c in hub_pos.items():
     hb.circle(c, 0.075, 0.006)
     hb.circle(c, 0.12, 0.002)
     users = [k for k, a in enumerate(AGENTS) if s in a["standards"]]
-    hb.object(f"hub-{s}", flat_material(f"hub-{s}", WHITE, 1.4, [scan[k] for k in users], 3.2))
+    hb.object(f"hub-{s}", flat_material(f"hub-{s}", WHITE, 1.4, [scan[k] + GROW for k in users], 3.2))
 
 # the settings paths: one end point per distinct path, outside the ring, along the first agent that names it
 ends: dict[str, Vector] = {}
@@ -365,8 +389,10 @@ for p, c in ends.items():
     users = [k for k, a in enumerate(AGENTS) if p in a["settings"]]
     eb = Strands()
     eb.circle(c, 0.022, 0.006, n=24)
-    eb.object(f"end-{p}", flat_material(f"end-{p}", AMBER, 0.55, [scan[k] for k in users] + [wave[k] for k in users],
-                                        4.0, rise=(min(wave[k] for k in users), 1.6)))
+    eb.object(f"end-{p}", flat_material(f"end-{p}", AMBER, 0.55,
+                                        [scan[k] + GROW for k in users] + [wave[k] for k in users], 4.0,
+                                        rise=(min(wave[k] for k in users), 1.6),
+                                        appear=min(scan[k] for k in users) + GROW))
 
 # per agent: its sector, its name and file, and its bundles
 for k, a in enumerate(AGENTS):
@@ -377,13 +403,9 @@ for k, a in enumerate(AGENTS):
     sector = Strands()
     sector.add([on_ring(ak, R - BW + 0.07), on_ring(ak, R + BW - 0.07)], 2 * half, 0.0, -0.002)
     sector.object(f"sector-{k}", flat_material(f"sector-{k}", WHITE, 0.0, [scan[k]], 0.22))
-    name_mat = flat_material(f"name-{k}", WHITE, 0.95, [scan[k]], 2.2)
-    file_mat = flat_material(f"file-{k}", DIM, 0.7, [scan[k]], 1.6)
-    start = on_ring(ak, R - BW + 0.1)
-    label(a["name"], 0.05, start + tangent * 0.024, ak, name_mat, font_name)
+    name_mat = flat_material(f"name-{k}", WHITE, 0.3, [scan[k]], 2.4, rise=(scan[k], 1.0))   # dim until scanned
+    label(a["name"], 0.07, on_ring(ak, R - BW + 0.07), ak, name_mat, font_name)
     own_files = [f for f in a["instruction"] if f != "AGENTS.md"]
-    own = ", ".join(own_files) if own_files else ("AGENTS.md" if a["instruction"] else "no file named")
-    label(own if len(own) <= 22 else own[:21] + "…", 0.034, start - tangent * 0.034, ak, file_mat, font_text)
 
     inner, outer = on_ring(ak, R - BW), on_ring(ak, R + BW)
     for s in STANDARDS:
@@ -399,7 +421,8 @@ for k, a in enumerate(AGENTS):
             p2 = p3 + (p0 - p3).normalized() * rng.uniform(0.25, 0.5) + lift * 0.8
             p2 += Vector((rng.gauss(0, 0.08), rng.gauss(0, 0.08), 0))
             bundle.add(bezier(p0, p1, p2, p3), 0.0024, rng.random(), rng.uniform(-0.01, 0.01))
-        bundle.object(f"guide-{k}-{s}", strand_material(f"guide-{k}-{s}", WHITE, 0.055, [scan[k]], sparkle=5.0))
+        bundle.object(f"guide-{k}-{s}", strand_material(f"guide-{k}-{s}", WHITE, 0.055, [scan[k]], sparkle=5.0,
+                                                        appear=scan[k]))
     if own_files:
         stubs += 1
         stub = Strands()
@@ -408,7 +431,7 @@ for k, a in enumerate(AGENTS):
             p3 = inner - radial * rng.uniform(0.32, 0.42) + tangent * rng.gauss(0, 0.02)
             stub.add(bezier(p0, p0 - radial * 0.12, p3 + radial * 0.12, p3, 8), 0.004, rng.random())
         stub.circle(inner - radial * 0.44, 0.014, 0.005)
-        stub.object(f"stub-{k}", strand_material(f"stub-{k}", WHITE, 0.4, [scan[k]], 0.5))
+        stub.object(f"stub-{k}", strand_material(f"stub-{k}", WHITE, 0.4, [scan[k]], 0.5, appear=scan[k]))
     for p in a["settings"]:
         end = ends[p]
         bundle = Strands()
@@ -420,7 +443,7 @@ for k, a in enumerate(AGENTS):
             p2 += Vector((rng.gauss(0, 0.05), rng.gauss(0, 0.05), rng.uniform(0.0, 0.15)))
             bundle.add(bezier(p0, p1, p2, p3), 0.0034, rng.random(), rng.uniform(-0.01, 0.01))
         bundle.object(f"control-{k}", strand_material(f"control-{k}", AMBER, CONTROL_DIM, [scan[k], wave[k]],
-                                                      rise=(wave[k], CONTROL_LIT)))
+                                                      rise=(wave[k], CONTROL_LIT), appear=scan[k]))
 
 # ---- camera: tilted above the plane, dollying in and turning (camera() above) ----
 cam_data = bpy.data.cameras.new("Camera")

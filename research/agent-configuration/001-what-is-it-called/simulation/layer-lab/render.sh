@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Render "Layer lab" from the data: build the agents file, build and render the Blender stage, make the music from the
-# same data and timing, then draw the counters, labels and panels and encode H.264 with the music. The tools are pinned
+# same data and timing, then draw the headline and labels and encode H.264 with the music. The tools are pinned
 # and installed by ../tools.sh; the typeface is JetBrains Mono (SIL OFL; Debian/Ubuntu: fonts-jetbrains-mono).
 #
 # Usage:
@@ -23,10 +23,9 @@ case "$LAYOUT" in
 esac
 WORK="${1:-${XDG_CACHE_HOME:-$HOME/.cache}/gal-sim-001-layer-lab$SUFFIX}"
 OUT="${2:-$WORK/layer-lab.mp4}"
-Q="$HERE/../.."
 AGENTS="$HERE/../one-layer/agents-20261210.json"
 export MONO_DIR="${MONO_DIR:-/usr/share/fonts/truetype/jetbrains-mono}"
-for weight in Regular Medium SemiBold; do   # every weight finish.py draws with, checked before the long render
+for weight in Regular Medium SemiBold; do   # every weight scene.py and finish.py draw with, checked before the long render
   if [ ! -f "$MONO_DIR/JetBrainsMono-$weight.ttf" ]; then
     echo "JetBrains Mono $weight is not in $MONO_DIR (Debian/Ubuntu: fonts-jetbrains-mono); set MONO_DIR" >&2
     exit 1
@@ -46,6 +45,5 @@ run_blender --python-exit-code 1 -P "$HERE/scene.py" -- "$AGENTS" "$WORK" --supe
   > "$WORK/blender.log" 2>&1 ||
   { echo "Blender failed; see $WORK/blender.log" >&2; exit 1; }
 "$VENV/bin/python" "$HERE/music.py" "$AGENTS" "$WORK/overlay.json" "$WORK/music.wav"
-"$VENV/bin/python" "$HERE/finish.py" "$AGENTS" "$Q/simulation/four-meanings/particles-20261210.json" \
-  "$Q/formal/AgentConfiguration.lean" "$WORK" --layout "$LAYOUT" --audio "$WORK/music.wav" --out "$OUT"
+"$VENV/bin/python" "$HERE/finish.py" "$AGENTS" "$WORK" --layout "$LAYOUT" --audio "$WORK/music.wav" --out "$OUT"
 echo "$OUT"

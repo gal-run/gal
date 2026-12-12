@@ -1,18 +1,27 @@
-"""The music of simulation "Layer lab", made from the same data and timing as the picture (no samples, no loops).
+"""The music of simulation "Layer lab", made from the same data and timing as the picture: no samples, no loops, no
+voices. What the agents share gathers into a chord; what they enforce stays scattered.
 
   python music.py AGENTS OVERLAY OUT.wav
 
 What is data and what is not:
-  data          one plucked note when each agent is scanned, on the left with the guidance: its pitch is the tone of
-                the chord sounding then numbered by how many open standards the agent supports (0 to 4: the chord's
-                four notes, then its root an octave up), an octave up again if the agent names an instruction file of
-                its own. A bell on the right for the settings path the agent names: the 25 paths take the 25
-                notes of A minor pentatonic over five octaves, one each, in an order set by a hash of the name, so the
-                paths scatter across the range; the two agents that give the same bare name ring the same note. The
-                closing wave rings every agent's bell again, in the order of the picture.
-  illustrative  the beat (120 BPM, the scan's own clock), the chords (A minor, F, C, G, a bar each), the kick, hats
-                and pad building through the scan, the 1.5 s break and riser before the closing wave, the low hit and
-                cymbal that open it, the timbres and the mix.
+  data          A clock that ticks once for each agent as the scan reaches it, tick and tock in turn (27 ticks).
+                An organ chord of four voices, one for each open standard: AGENTS.md on A, MCP on C, Agent Skills on E,
+                Agent Plugins on G. A voice's loudness is the share of all 27 agents that the scan has so far found
+                documenting its standard, so the chord gathers as the scan goes on, and the Agent Plugins voice, at 11
+                of 27, stays faint.
+                One piano note for each agent as it is scanned, on the left with the guidance: its pitch is the tone of
+                the chord numbered by how many of the four standards the agent documents (0 to 4: the four voices, then
+                A an octave up), an octave higher again if it names an instruction file of its own.
+                One glass note for each settings path an agent names, on the right with the controls. The 25 paths take
+                25 pitches that belong to no key, each a quarter tone between two notes of the organ's tuning (the 25
+                from A4 up), one each in an order set by a hash of the name, and each sounds a little off the clock, by
+                the hash too;
+                the two agents that give the same bare name ring the same note. In the closing wave every agent's path
+                rings again in the picture's order and timing, over the beat and still 25 different pitches.
+  illustrative  Everything else: the tempo (120 BPM, the scan's own clock), the chords under the organ (A minor, F, C,
+                G), the organ pedal and the low swell that open the video, the break and riser before the wave, the drop
+                under it (kick, rolling bass, clap, hats), the lead's closing phrase (the four voices' notes rising to
+                the A above), the timbres, the hall and the mix.
 
 Writes 48 kHz 16-bit stereo. Needs numpy.
 """
@@ -34,157 +43,243 @@ ARGS = ap.parse_args()
 AG = json.load(open(ARGS.agents, encoding="utf-8"))["agents"]
 OV = json.load(open(ARGS.overlay, encoding="utf-8"))
 SR = 48_000
-DUR = OV["duration"]
-BEAT = OV["beat"]
+DUR, BEAT, SCAN, WAVE = OV["duration"], OV["beat"], OV["scan"], OV["wave"]
+C0 = OV["controls"][0]
 n = int(SR * DUR)
-L = np.zeros(n)
-R = np.zeros(n)
+t = np.arange(n) / SR
 rng = np.random.default_rng(1)
+DRY = np.zeros((2, n))
+SEND = np.zeros(n)                     # what goes to the hall
 A = 110.0
-PENTA = [0, 3, 5, 7, 10]            # A minor pentatonic, semitones above A
+STANDARDS = {"AGENTS.md": 12, "MCP": 15, "Agent Skills": 19, "Agent Plugins": 22}   # A3, C4, E4, G4
+assert sorted(STANDARDS) == sorted(OV["standards"])
 
 
 def hz(semitones: float) -> float:
     return A * 2 ** (semitones / 12)
 
 
-def place(sig: np.ndarray, t: float, pan: float, gain: float) -> None:
-    """Add a mono signal at time t; pan -1 (left) to 1 (right), equal power."""
-    i = int(round(t * SR))
+def unit(seed: str) -> float:
+    return int(hashlib.sha256(seed.encode()).hexdigest()[:8], 16) / 2**32
+
+
+def place(sig: np.ndarray, at: float, pan: float = 0.0, gain: float = 1.0, send: float = 0.0) -> None:
+    """Add a mono signal at time `at`; pan -1 (left) to 1 (right), equal power; `send` of it also goes to the hall."""
+    i = int(round(at * SR))
     if i >= n:
         return
     if i < 0:                          # a sound that starts before the video: keep the part inside it
         sig, i = sig[-i:], 0
     s = sig[: n - i] * gain
-    L[i:i + len(s)] += s * np.cos((pan + 1) * np.pi / 4)
-    R[i:i + len(s)] += s * np.sin((pan + 1) * np.pi / 4)
+    DRY[0, i:i + len(s)] += s * np.cos((pan + 1) * np.pi / 4)
+    DRY[1, i:i + len(s)] += s * np.sin((pan + 1) * np.pi / 4)
+    SEND[i:i + len(s)] += s * send
 
 
-def pluck(f: float, length: float = 1.2) -> np.ndarray:
-    """A Karplus-Strong string, excited with smoothed noise so it starts warm rather than with a hiss. Its loop of p
-    samples plus the averaging filter's half sample sounds at SR / (p + 0.5); the result is resampled to f exactly."""
-    p = max(int(SR / f), 2)
-    sounding = SR / (p + 0.5)
-    m = int(SR * length * f / sounding) + 2
-    buf = rng.uniform(-1, 1, p)
-    for _ in range(4):
-        buf = np.convolve(np.concatenate((buf[-1:], buf, buf[:1])), [0.25, 0.5, 0.25], mode="valid")
-    buf -= buf.mean()
-    buf /= np.max(np.abs(buf))
-    out = np.empty(m)
-    for i in range(m):
-        out[i] = buf[i % p]
-        buf[i % p] = 0.4985 * (buf[i % p] + buf[(i + 1) % p])
-    n_out = int(SR * length)
-    tuned = np.interp(np.arange(n_out) * f / sounding, np.arange(m), out)
-    return tuned * np.exp(-np.linspace(0, 3.0, n_out))
+def band(x: np.ndarray, lo: float | None = None, hi: float | None = None, order: int = 2) -> np.ndarray:
+    """High-pass at `lo` and low-pass at `hi` (Butterworth magnitudes, zero phase), applied in the frequency domain."""
+    m = len(x)
+    size = 1 << (2 * m - 1).bit_length()
+    f = np.fft.rfftfreq(size, 1 / SR)
+    g = np.ones_like(f)
+    if lo:
+        g /= np.sqrt(1 + (lo / np.maximum(f, 1e-6)) ** (2 * order))
+    if hi:
+        g /= np.sqrt(1 + (f / hi) ** (2 * order))
+    return np.fft.irfft(np.fft.rfft(x, size) * g, size)[:m]
 
 
-def bell(f: float, length: float = 0.9) -> np.ndarray:
-    """A small FM bell."""
-    t = np.arange(int(SR * length)) / SR
-    env = np.exp(-t * 7.0)
-    return np.sin(2 * np.pi * f * t + 1.3 * env * np.sin(2 * np.pi * f * 3.5 * t)) * env
+def secs(length: float) -> np.ndarray:
+    return np.arange(int(SR * length)) / SR
+
+
+# ---- instruments ----
+def piano(f: float, length: float = 2.2) -> np.ndarray:
+    """A soft piano: stretched partials, the higher ones dying faster, and a little hammer."""
+    tt = secs(length)
+    out = np.zeros_like(tt)
+    for k in range(1, 15):
+        fk = f * k * np.sqrt(1 + 0.0004 * k * k)
+        if fk > 15_000:
+            break
+        out += np.sin(2 * np.pi * fk * tt + unit(f"piano {k}") * 6.28) * k ** -1.1 * np.exp(-tt * (0.8 + 0.5 * k))
+    out *= np.clip(tt / 0.003, 0, 1)
+    hammer = band(rng.uniform(-1, 1, len(tt)) * np.exp(-tt * 260), lo=700, hi=4500)
+    return 0.45 * out + 0.25 * hammer
+
+
+def glass(f: float, length: float = 1.8) -> np.ndarray:
+    """Struck glass: inharmonic partials, two strikes a few hertz apart so it shimmers."""
+    tt = secs(length)
+    out = np.zeros_like(tt)
+    for ratio, amp, decay in ((1, 1.0, 2.6), (2.32, 0.45, 5), (4.25, 0.22, 9), (6.63, 0.1, 15)):
+        for detune in (0.0, 2.7):
+            out += amp * np.sin(2 * np.pi * (f * ratio + detune) * tt) * np.exp(-tt * decay)
+    return out * np.clip(tt / 0.002, 0, 1) * 0.4
+
+
+def tick(high: bool) -> np.ndarray:
+    """A clock: a click and a small wooden body, tick higher than tock."""
+    tt = secs(0.09)
+    f1, f2 = (2500, 4100) if high else (1850, 3050)
+    body = (np.sin(2 * np.pi * f1 * tt) + 0.5 * np.sin(2 * np.pi * f2 * tt)) * np.exp(-tt * 85)
+    click = rng.uniform(-1, 1, len(tt)) * np.exp(-tt * 1100)
+    return 0.7 * body + 0.5 * click
+
+
+def saw(f: float, tt: np.ndarray, harmonics: int, phase: float = 0.0) -> np.ndarray:
+    """A band-limited sawtooth."""
+    out = np.zeros_like(tt)
+    for k in range(1, harmonics + 1):
+        if f * k > 16_000:
+            break
+        out += np.sin(2 * np.pi * f * k * tt + phase * k) / k
+    return out * 0.6
+
+
+def organ(f: float, tt: np.ndarray, pedal: bool = False) -> np.ndarray:
+    """Pipe organ: 8', 4', 2 2/3', 2' and mixtures, two ranks a few cents apart (a pedal adds the 16')."""
+    stops = ((0.5, 0.25), (1, 1.0), (2, 0.7), (3, 0.45), (4, 0.35)) if pedal else \
+        ((1, 1.0), (2, 0.55), (3, 0.3), (4, 0.28), (6, 0.12), (8, 0.08))
+    out = np.zeros_like(tt)
+    for k, w in stops:
+        for cents in (-1.5, 1.5):
+            out += w * np.sin(2 * np.pi * f * k * 2 ** (cents / 1200) * tt + unit(f"organ {f} {k} {cents}") * 6.28)
+    return out / 4
+
+
+# ---- the clock of the music: beats on the scan's own clock; bars counted back from the drop under the wave ----
+beats = [SCAN[0] + BEAT * k for k in range(int(DUR / BEAT) + 2)]
+DROP = min(b for b in beats if b >= C0 - 0.1)
+BAR = 4 * BEAT
+PLAN = {-7: "Am", -6: "Am", -5: "F", -4: "F", -3: "C", -2: "C", -1: "G", 0: "Am", 1: "F"}
+ROOT = {"Am": 0, "F": -4, "C": 3, "G": -2}       # semitones from A2
+
+
+def chord_at(x: float) -> str:
+    j = int(np.floor((x - DROP) / BAR))
+    return PLAN.get(j, "Am")
+
+
+BREAK = DROP - 1.5
+TONES = sorted(STANDARDS.values()) + [24]  # the four voices' notes, then the A above
+DRIVE = 1.3                            # the glue's drive into tanh: sets how loud the mix sits against its peaks
+
+# ---- data: a tick per agent, a piano note per agent, a glass note per settings path ----
+paths = sorted({p for a in AG for p in a["settings"]}, key=unit)
+# a quarter tone above each of the 25 semitones from A4: every one falls exactly between two notes of any key
+glass_hz = {p: hz(24 + i + 0.5) for i, p in enumerate(paths)}
+for k, a in enumerate(AG):
+    ts = SCAN[k]
+    place(tick(k % 2 == 0), ts, 0.0, 1.0, 0.12)
+    own = any(f != "AGENTS.md" for f in a["instruction"])
+    place(piano(hz(TONES[min(len(a["standards"]), 4)] + 12 * own)), ts, -0.5, 0.25, 0.3)
+    for p in a["settings"]:
+        place(glass(glass_hz[p]), ts + 0.04 * (unit("late " + p) - 0.5) + 0.03, 0.55, 0.29, 0.5)
+        place(glass(glass_hz[p]), WAVE[k], 0.35 + 0.5 * unit("pan " + p), 0.28, 0.45)
+
+# ---- data: the organ's four voices, each as loud as the share of agents found documenting its standard ----
+swell = np.clip((t - BREAK) / (DROP - BREAK), 0, 1)                      # the break: the organ swells into the drop
+after = t >= DROP
+duck = np.ones(n)                                                        # the kick's pump, under the drop
+for b in beats:
+    if b >= DROP - 0.01:
+        i = int(round(b * SR))
+        m = min(int(0.3 * SR), n - i)
+        if m > 0:
+            duck[i:i + m] = 1 - 0.55 * np.exp(-np.arange(m) / SR * 11)
+for name, semis in STANDARDS.items():
+    share = np.zeros(n)
+    for k, a in enumerate(AG):
+        if name in a["standards"]:
+            share += np.clip((t - SCAN[k]) / 0.35, 0, 1) / len(AG)
+    voice = organ(hz(semis), t) * share * (1 + 0.5 * swell) * np.where(after, 0.55 * duck, 1.0)
+    place(voice, 0.0, {"AGENTS.md": -0.25, "MCP": 0.25, "Agent Skills": -0.1, "Agent Plugins": 0.1}[name], 0.37, 0.45)
+
+# ---- illustrative: the pedal under the chords, opening the video at once and swelling into the drop ----
+pedal = np.zeros(n)
+for j in range(-8, 3):
+    b0 = DROP + j * BAR
+    env = np.clip((t - b0) / 0.04, 0, 1) * np.clip((b0 + BAR + 0.04 - t) / 0.04, 0, 1)
+    if env.any():
+        pedal += organ(hz(ROOT[PLAN.get(j, "Am")] - 12), t, pedal=True) * env
+level = 0.3 + 0.45 * np.clip(t / BREAK, 0, 1) ** 1.5 + 0.35 * swell
+place(pedal * level * np.where(after, 0.45 * duck, 1.0), 0.0, 0.0, 0.5, 0.3)
+tt = secs(1.6)                                                           # the low swell on the first frame
+place((np.sin(2 * np.pi * 55 * tt) + 0.4 * np.sin(2 * np.pi * 110 * tt)) * np.exp(-tt * 2.2) * np.clip(tt / 0.01, 0, 1),
+      0.0, 0.0, 0.55, 0.2)
+
+# ---- illustrative: the break's riser, then the drop under the wave ----
+m = int((DROP - BREAK) * SR)
+p = np.linspace(0, 1, m)
+noise = rng.uniform(-1, 1, m)
+riser = (band(noise, 300, 1200) * (1 - p) + band(noise, 1200, 5000) * p * (1 - p) * 4 + band(noise, 5000) * p) * p ** 2
+sweep = np.sin(2 * np.pi * np.cumsum(220 * 2 ** (2.5 * p)) / SR) * p ** 3
+place(riser * 0.5 + 0.12 * sweep, BREAK, 0.0, 0.5, 0.35)
+tt = secs(1.6)
+hit = np.tanh(2 * (np.sin(2 * np.pi * 50 * tt) + 0.5 * np.sin(2 * np.pi * 100 * tt)) * np.exp(-tt * 2.4))
+place(hit, DROP, 0.0, 0.4)
+for pan in (-0.3, 0.3):               # a cymbal, a little different on each side
+    place(band(rng.uniform(-1, 1, int(SR * 2.2)), lo=4500) * np.exp(-secs(2.2) * 2.2), DROP, pan, 0.32, 0.3)
 
 
 def kick() -> np.ndarray:
-    t = np.arange(int(SR * 0.35)) / SR
-    f = 42 + 70 * np.exp(-t * 30)
-    return np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-t * 9)
+    tt = secs(0.4)
+    f = 55 + 110 * np.exp(-tt * 30)
+    body = np.sin(2 * np.pi * np.cumsum(f) / SR) * np.exp(-tt * 9)
+    click = band(rng.uniform(-1, 1, len(tt)) * np.exp(-tt * 700), lo=2500)
+    return np.tanh(2.2 * body) + 0.35 * click
 
 
-def hat() -> np.ndarray:
-    t = np.arange(int(SR * 0.05)) / SR
-    x = rng.uniform(-1, 1, len(t))
-    x = np.diff(x, prepend=0.0)          # a crude high-pass
-    return x * np.exp(-t * 90)
+def clap() -> np.ndarray:
+    tt = secs(0.35)
+    hits = sum(np.where(tt >= d, np.exp(-(tt - d) * (140 if d < 0.02 else 22)), 0) for d in (0.0, 0.009, 0.019))
+    return band(rng.uniform(-1, 1, len(tt)), 900, 3800) * hits
 
 
-def unit(seed: str) -> float:
-    return int(hashlib.sha256(seed.encode()).hexdigest()[:8], 16) / 2**32
+def hat(open_: bool) -> np.ndarray:
+    tt = secs(0.3 if open_ else 0.05)
+    return band(rng.uniform(-1, 1, len(tt)), lo=7000) * np.exp(-tt * (14 if open_ else 110))
 
 
-# ---- the bed, on the scan's own clock: a pad through the chords, kick on the beat, hats on the off-beat, building
-# through the scan; a 1.5 s break with a riser before the closing wave (the data plucks go on), then a low hit, a
-# cymbal and double-time hats under it ----
-c0, c1 = OV["controls"]
-BREAK = 1.5
-t = np.arange(n) / SR
-beats = OV["scan"][0] + BEAT * np.arange(-1, int(DUR / BEAT) + 2)
-breaking = (t >= c0 - BREAK) & (t < c0)
+sixteenth = BEAT / 4
+for b in (b for b in beats if DROP - 0.01 <= b < DUR):
+    place(kick(), b, 0.0, 0.55)
+    if round((b - DROP) / BEAT) % 2 == 1:
+        place(clap(), b, 0.0, 1.4, 0.25)
+    for s in range(4):
+        place(hat(False), b + s * sixteenth, 0.25, (0.66, 0.33, 0.48, 0.33)[s])
+        if s:                          # the rolling bass: the three sixteenths after each kick, the last an octave up
+            f = hz(ROOT[chord_at(b)] - 12 + 12 * (s == 3))
+            tt = secs(sixteenth * 0.92)
+            note = band(saw(f, tt, 30), hi=900 + 500 * (s == 3)) * np.clip(tt / 0.004, 0, 1) * np.exp(-tt * 9)
+            place(note, b + s * sixteenth, 0.0, 0.46)
+    place(hat(True), b + BEAT / 2, -0.25, 0.32, 0.1)
 
+# ---- illustrative: the lead's closing phrase, the four voices' notes rising to the A above ----
+for i, semis in enumerate(TONES):
+    at = DROP + 3 * BEAT + i * BEAT
+    length = BEAT * 0.95 if i < 4 else DUR - at
+    tt = secs(length)
+    voices = sum(saw(hz(semis + 12) * 2 ** (c / 1200), tt, 20, unit(f"lead {c}") * 6.28) for c in (-14, -6, 0, 6, 14))
+    env = np.clip(tt / 0.012, 0, 1) * (np.exp(-tt * 0.9) if i == 4 else np.clip((length - tt) / 0.03, 0, 1))
+    place(band(voices / 5, lo=200, hi=7000) * env, at, 0.0, 0.8, 0.35)
 
-def build(x):
-    """The bed's level: rising from 0.45 to 1 through the scan, silent in the break (with 0.1 s fades), 1 after."""
-    x = np.asarray(x, dtype=float)
-    rise = 0.45 + 0.55 * np.clip(x / (c0 - BREAK), 0, 1)
-    out = rise * np.clip((c0 - BREAK - x) / 0.1, 0, 1)
-    return np.where(x >= c0, np.clip((x - c0) / 0.02, 0, 1), out)
-CHORDS = [(0, 7, 15, 19), (-4, 3, 12, 15), (3, 10, 15, 19), (-2, 5, 10, 17)]  # Am, F, C, G (no third), from A1
-open_ = 0.35 + 0.65 * np.clip(t / DUR, 0, 1) ** 1.5
-open_ = np.where(breaking, 0.15, np.where(t >= c0, 1.0, open_))
-pad = np.zeros(n)
-bar = 4 * BEAT
-for j, b0 in enumerate(OV["scan"][0] + bar * np.arange(-1, int(DUR / bar) + 2), start=-1):
-    env = np.clip((t - b0) / 0.15, 0, 1) * np.clip((b0 + bar + 0.15 - t) / 0.15, 0, 1)
-    if not env.any():
-        continue
-    for v, semis in enumerate(CHORDS[j % 4]):
-        for h in range(1, 9):
-            w = (1 / h) * np.exp(-(h - 1) / (1.2 + 5 * open_))
-            pad += env * w * np.sin(2 * np.pi * hz(semis - 12 + 0.08 * (v - 1.5)) * h * t + unit(f"{v}/{h}") * 6.28)
-pad *= 0.05 * (0.85 + 0.15 * np.sin(2 * np.pi * t / 4)) * build(t)
-duck = np.ones(n)
-for b in beats:
-    if c0 - BREAK <= b < c0:
-        continue                       # the break: no kick, no hats
-    i = int(round(b * SR))
-    if 0 <= i < n:
-        m = min(int(0.25 * SR), n - i)
-        duck[i:i + m] = 1 - 0.45 * np.exp(-np.arange(m) / SR * 14)
-    place(kick(), b, 0.0, 0.42 * float(build(b)))
-    place(hat(), b + BEAT / 2, 0.35, 0.12 * float(build(b)))
-    if b >= c0:                        # double time under the wave
-        place(hat(), b + BEAT / 4, -0.35, 0.07)
-        place(hat(), b + 3 * BEAT / 4, -0.35, 0.07)
-L += pad * duck
-R += pad * duck
-i0, i1 = int((c0 - BREAK) * SR), int(c0 * SR)
-rise = np.convolve(rng.uniform(-1, 1, i1 - i0), np.ones(24) / 24, mode="same") * np.linspace(0, 1, i1 - i0) ** 2
-L[i0:i1] += 0.12 * rise
-R[i0:i1] += 0.12 * rise
-ht = np.arange(int(1.4 * SR)) / SR
-place(np.sin(2 * np.pi * 55.0 * ht) * np.exp(-ht * 2.6) * np.clip(ht / 0.004, 0, 1), c0, 0.0, 0.9)   # the low hit
-ct = np.arange(int(1.8 * SR)) / SR
-for pan in (-0.4, 0.4):                # a cymbal: high-passed noise, a little different on each side
-    place(np.diff(rng.uniform(-1, 1, len(ct) + 1)) * np.exp(-ct * 2.4), c0, pan, 0.16)
-
-# ---- the data: a pluck per agent (left), a bell per settings path (right) ----
-paths = sorted({p for a in AG for p in a["settings"]}, key=unit)
-note = {p: PENTA[i % 5] + 12 * (i // 5) for i, p in enumerate(paths)}  # A2 up to G7, one note per path
-for k, a in enumerate(AG):
-    ts = OV["scan"][k]
-    stds = len(a["standards"])
-    own = any(f != "AGENTS.md" for f in a["instruction"])
-    chord = CHORDS[int(np.floor((ts - OV["scan"][0]) / bar)) % 4]
-    tones = list(chord) + [chord[0] + 12]
-    place(pluck(hz(tones[min(stds, 4)] + 12 * own)), ts, -0.55, 0.32)
-    for p in a["settings"]:
-        place(bell(hz(note[p])), ts + 0.02, 0.6, 0.16)
-        place(bell(hz(note[p])), OV["wave"][k], 0.6, 0.2)
-
-# ---- a short room, a soft limiter, and short fades at both ends so a loop does not click ----
-ir_t = np.arange(int(SR * 0.9)) / SR
-for ch in (L, R):
-    ir = rng.normal(0, 1, len(ir_t)) * np.exp(-ir_t * 6.0)
-    ir[0] = 0
-    wet = np.fft.irfft(np.fft.rfft(ch, 2 * n) * np.fft.rfft(ir, 2 * n))[:n]
-    ch += 0.004 * wet
-mixd = np.stack([L, R], axis=1)
-mixd = np.tanh(1.8 * mixd)
-mixd /= np.max(np.abs(mixd)) / 0.89
+# ---- a hall (its tail dies faster in the highs), a gentle glue, short fades at both ends so a loop does not click ----
+size = 1 << (n + int(4 * SR)).bit_length()
+wet = np.zeros((2, n))
+for ch in range(2):
+    ir_t = secs(3.6)
+    noise = rng.normal(0, 1, len(ir_t))
+    ir = (band(noise, hi=500) * np.exp(-6.9 * ir_t / 3.4) + band(noise, 500, 3000) * np.exp(-6.9 * ir_t / 2.6)
+          + band(noise, lo=3000) * np.exp(-6.9 * ir_t / 1.3)) * np.clip(ir_t / 0.02, 0, 1)
+    ir = np.concatenate((np.zeros(int(0.03 * SR)), ir / np.sqrt(np.sum(ir ** 2))))
+    wet[ch] = np.fft.irfft(np.fft.rfft(SEND, size) * np.fft.rfft(ir, size), size)[:n]
+mixd = np.stack([band(ch, lo=28) for ch in DRY + 0.55 * wet], axis=1)
+mixd = np.tanh(DRIVE * mixd / np.max(np.abs(mixd)))
+mixd /= np.max(np.abs(mixd)) / 0.81
 mixd[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))[:, None]
-mixd[:int(0.005 * SR)] *= np.linspace(0, 1, int(0.005 * SR))[:, None]   # and in at the start: no click on a loop
+mixd[:int(0.005 * SR)] *= np.linspace(0, 1, int(0.005 * SR))[:, None]
 with wave.open(str(Path(ARGS.out)), "wb") as w:
     w.setnchannels(2)
     w.setsampwidth(2)
