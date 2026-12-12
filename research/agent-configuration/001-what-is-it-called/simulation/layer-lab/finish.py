@@ -1,7 +1,7 @@
-"""Finish simulation "Layer lab": put Blender's stage into the frame under one headline, the finding and then the
-answer, with labels on the hubs and the settings paths and nothing else to read: the picture and the music carry the
-rest. On the drop the frame flashes and a ring runs out from the controls; each kick after it pulses the glow. Then
-encode H.264 with the music. Type is sized for a phone.
+"""Finish simulation "Layer lab": put Blender's stage into the frame under one line of large type, the paper's
+question, then its finding, then the proposed name, with labels on the hubs and the settings paths and nothing else to
+read: the picture and the music carry the rest. On the drop the frame flashes and a ring runs out from the controls;
+each kick after it pulses the glow. Then encode H.264 with the music. Type is sized for a phone.
 
 Two layouts: portrait, 4:5 (1080 x 1350), the headline above the stage; and with --layout landscape the 16:9 cut
 (1920 x 1080, for feeds that play landscape video), the stage rendered 10% larger (scene.py --percent 110) on the left
@@ -9,7 +9,7 @@ and the headline in large type on the right.
 
   python finish.py AGENTS WORK_DIR [--layout landscape] [--frames 1,241] [--audio music.wav] [--out video.mp4]
 
-Every number and name drawn comes from a file: AGENTS (prepare.py of one-layer) and the scene's overlay.json (timing
+Every number and name drawn comes from a file: AGENTS (prepare.py) and the scene's overlay.json (timing
 and screen positions). Needs numpy, Pillow, imageio-ffmpeg and JetBrains Mono (SIL OFL).
 """
 from __future__ import annotations
@@ -45,9 +45,10 @@ FPS, NF = OV["fps"], OV["frames"]
 SCAN, WAVE, CONTROLS = OV["scan"], OV["wave"], OV["controls"]
 STANDARDS = OV["standards"]
 DROP = CONTROLS[0]                  # the music drops, the camera cuts in and the closing wave starts
-KICKS = [SCAN[0] + OV["beat"] * k for k in range(int(OV["duration"] / OV["beat"]) + 2)]
-KICKS = [b for b in KICKS if b >= DROP - 0.01]
-ANSWER = (DROP + 1.5, DROP + 2.0)   # on the beat, the headline turns from the finding to the answer
+BEATS = [SCAN[0] + OV["beat"] * k for k in range(int(OV["duration"] / OV["beat"]) + 2)]
+KICKS = [b for b in BEATS if b >= DROP - 0.01]
+QUESTION = min((b, b + OV["beat"]) for b in BEATS if b >= 2.75)   # on the beat near 3 s, the question turns to the finding
+ANSWER = (DROP + 1.5, DROP + 2.0)   # on the beat, the finding turns to the proposal
 REPO = "github.com/gal-run/gal"
 
 W, H, MARGIN = 1080, 1350, 16
@@ -59,7 +60,10 @@ L_STAGE = 1.1                       # the stage's scale against the portrait
 L_STAGE_XY = (round(LM - MARGIN * L_STAGE), 100)
 L_COL = (1262, LW - LM)             # the headline's left and right edges
 
-INK, DIM, AMBER = "#dfe4ea", "#858c94", "#ffa13d"
+INK, DIM = "#dfe4ea", "#858c94"
+# The GAL mark's colours as light tints, by what each part of the mark stands for: the model's purple for guidance
+# (text the model reads), the harness's cyan for controls (values the harness enforces), the layer's green for its name.
+GUIDE, CTRL, LAYER = "#b9a4f5", "#8fdcff", "#86efac"
 MONO = Path(os.environ.get("MONO_DIR", "/usr/share/fonts/truetype/jetbrains-mono"))
 
 
@@ -149,7 +153,7 @@ def pulse(t: float) -> float:
 def bloom(img: Image.Image, boost: float = 1.0) -> Image.Image:
     a = np.asarray(img, dtype=np.float32) / 255.0
     glow = np.zeros_like(a)
-    for radius, gain in ((3, 0.35), (10, 0.3), (28, 0.22)):
+    for radius, gain in ((2, 0.22), (8, 0.16), (24, 0.1)):   # a soft glow: the strands stay fine
         glow += boost * gain * np.asarray(img.filter(ImageFilter.GaussianBlur(radius)), dtype=np.float32) / 255.0
     return Image.fromarray((np.clip(1 - (1 - a) * (1 - np.clip(glow, 0, 1)), 0, 1) * 255).astype(np.uint8))
 
@@ -167,10 +171,10 @@ def stage_image(f: int, folder: str, scale: float) -> Image.Image:
         r = (30 + 1300 * (1 - (1 - x) ** 2)) * scale
         ring = Image.new("RGB", stage.size)
         ImageDraw.Draw(ring).ellipse((cx - r, cy - r * 0.55, cx + r, cy + r * 0.55),
-                                     outline=mix("#000000", AMBER, 1 - x), width=max(2, round(5 * scale * (1 - x))))
+                                     outline=mix("#000000", CTRL, 1 - x), width=max(2, round(5 * scale * (1 - x))))
         lit = np.asarray(stage, np.int16) + np.asarray(ring, np.int16)
         stage = Image.fromarray(np.clip(lit, 0, 255).astype(np.uint8))
-    return bloom(stage, 1 + 0.9 * pulse(t))
+    return bloom(stage, 1 + 0.6 * pulse(t))
 
 
 def flash(img: Image.Image, t: float) -> Image.Image:
@@ -182,36 +186,51 @@ def flash(img: Image.Image, t: float) -> Image.Image:
     return Image.fromarray((a + (255 - a) * k).astype(np.uint8))
 
 
-# ---- the data the labels show ----
+# ---- the data the labels and the headline show ----
 PATHS = sorted({p for a in AG for p in a["settings"]})
+CORE = {"AGENTS.md", "MCP", "Agent Skills"}       # the three configuration standards the Agentic AI Foundation hosts
+N_CORE = sum(CORE <= set(a["standards"]) for a in AG)
+N_NAMES = len({p.rsplit("/", 1)[-1] for p in PATHS})   # different settings file names
 USERS = {p: [k for k, a in enumerate(AG) if p in a["settings"]] for p in PATHS}
 
 
 # ---- drawing ----
 def headline_lines(t: float, landscape: bool) -> tuple[list[list[tuple[str, str]]], float]:
-    """The finding, then from ANSWER the answer, set line by line for the layout; and how far it has faded in."""
-    mid = (ANSWER[0] + ANSWER[1]) / 2
-    if t < mid:                         # the finding fades out over the first half of ANSWER
-        k = 1 - min(max((t - ANSWER[0]) / (mid - ANSWER[0]), 0.0), 1.0)
+    """The question, from QUESTION the finding, from ANSWER the proposal, set line by line for the layout; and how far
+    the card showing has faded in (each fades out over the first half of its turn and the next fades in over the second)."""
+    def ramp(a: float, b: float) -> float:
+        return min(max((t - a) / (b - a), 0.0), 1.0)
+    q_mid, a_mid = sum(QUESTION) / 2, sum(ANSWER) / 2
+    if t < q_mid:
+        k = 1 - ramp(QUESTION[0], q_mid)
         if landscape:
-            return [[(f"{N} coding agents", INK)], [(f"share {len(STANDARDS)} open", INK)], [("standards.", INK)], [],
-                    [("What they enforce", INK)], [("has ", INK), ("no stable", AMBER)], [("standard.", AMBER)]], k
-        return [[(f"{N} coding agents share", INK)], [(f"{len(STANDARDS)} open standards.", INK)],
-                [("What they enforce has", INK)], [("no stable standard.", AMBER)]], k
-    k = min(max((t - mid) / (ANSWER[1] - mid), 0.0), 1.0)   # the answer fades in over the second half and holds
+            return [[("What shapes", INK)], [("a coding agent,", INK)], [("and what is", INK)], [("it called?", INK)]], k
+        return [[("What shapes a coding agent,", INK)], [("and what is it called?", INK)]], k
+    if t < a_mid:
+        k = ramp(q_mid, QUESTION[1]) * (1 - ramp(ANSWER[0], a_mid))
+        if landscape:
+            return [[(f"{N_CORE} of {N} support", INK)], [("the same ", INK), (f"{len(CORE)} open", GUIDE)],
+                    [("standards.", GUIDE)], [], [("No standard", INK)], [("covers ", INK), ("what", CTRL)],
+                    [("they enforce:", CTRL)], [(f"{N_NAMES} different", INK)], [("settings file", INK)],
+                    [("names.", INK)]], k
+        return [[(f"{N_CORE} of {N} support the same", INK)], [(f"{len(CORE)} open standards.", GUIDE)],
+                [("No standard covers", INK)], [("what they enforce:", CTRL)],
+                [(f"{N_NAMES} different settings file names.", INK)]], k
+    k = ramp(a_mid, ANSWER[1])                           # the proposal fades in and holds
     if landscape:
-        return [[("Name the layer:", INK)], [("agent", "#ffffff")], [("configuration", "#ffffff")], [],
-                [("= guidance +", INK)], [("controls", AMBER)]], k
-    return [[("Name the layer:", INK)], [("agent configuration", "#ffffff")],
-            [("= guidance + ", INK), ("controls", AMBER)]], k
+        return [[("We propose:", INK)], [("agent", LAYER)], [("configuration", LAYER)], [],
+                [("= ", INK), ("guidance", GUIDE), (" +", INK)], [("controls", CTRL)]], k
+    return [[("We propose:", INK)], [("agent configuration", LAYER)],
+            [("= ", INK), ("guidance", GUIDE), (" + ", INK), ("controls", CTRL)]], k
 
 
-def headline(d: ImageDraw.ImageDraw, t: float, box: tuple[float, float, float], size: int, landscape: bool) -> None:
-    """The headline in large type from (x0, y0), no wider than x1 - x0 (a size smaller if a line would not fit)."""
-    x0, y0, x1 = box
+def headline(d: ImageDraw.ImageDraw, t: float, box: tuple[float, float, float, float], size: int,
+             landscape: bool) -> None:
+    """The headline in large type from (x0, y0), inside x1 and y1 (a size smaller if a card would not fit)."""
+    x0, y0, x1, y1 = box
     lines, k = headline_lines(t, landscape)
-    longest = max(sum(d.textlength(text, font=font("SemiBold", size)) for text, _ in parts) for parts in lines if parts)
-    f = font("SemiBold", int(size * min(1.0, (x1 - x0) / longest)))
+    longest = max(sum(d.textlength(text, font=font("Medium", size)) for text, _ in parts) for parts in lines if parts)
+    f = font("Medium", int(size * min(1.0, (x1 - x0) / longest, (y1 - y0) / (len(lines) * size * 1.18))))
     for row, parts in enumerate(lines):
         x = x0
         for text, colour in parts:
@@ -292,9 +311,9 @@ def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
         if not any(t >= SCAN[k] + OV["grow"] for k in USERS[p]):   # shown when the first strand reaches it
             continue
         lit = any(t >= WAVE[k] - 0.06 for k in USERS[p])
-        base = "#e0a050" if lit else "#949ba3"
+        base = "#8fcfea" if lit else "#949ba3"
         d.line((x + 5, STAGE_Y + y, col - 8, STAGE_Y + ly, col - 3, STAGE_Y + ly),
-               fill=mix("#000000", mix("#6a4a24" if lit else "#33373d", "#c08040" if wave else "#8a9199", b), back),
+               fill=mix("#000000", mix("#2e4752" if lit else "#33373d", "#7cc4e2" if wave else "#8a9199", b), back),
                width=1)
         count = f" · {len(USERS[p])}" if len(USERS[p]) > 1 else ""
         fl = f3
@@ -303,7 +322,7 @@ def stage_labels(d: ImageDraw.ImageDraw, f: int, t: float) -> None:
             fl = font("Regular", 16)
             name = fit_path(d, p, fl, W - MARGIN - col - d.textlength(count, font=fl))
         d.text((col, STAGE_Y + ly - 11), name + count, font=fl,
-               fill=mix("#000000", mix(base, "#ffe2b8" if wave else "#ffffff", b), back), stroke_width=2,
+               fill=mix("#000000", mix(base, "#d9f3ff" if wave else "#ffffff", b), back), stroke_width=2,
                stroke_fill="#000000")
 
 
@@ -312,7 +331,7 @@ def frame_portrait(f: int, folder: str = "stage") -> Image.Image:
     img = Image.new("RGB", (W, H), "#000000")
     img.paste(stage_image(f, folder, 1.0), (0, STAGE_Y))
     d = ImageDraw.Draw(img)
-    headline(d, t, (MARGIN + 24, 64, W - MARGIN - 24), 62, landscape=False)
+    headline(d, t, (MARGIN + 24, 64, W - MARGIN - 24, STAGE_Y - 16), 62, landscape=False)
     stage_labels(d, f, t)
     credit(d, t, MARGIN + 24, W - MARGIN - 24, H - 64, 24)
     return flash(img, t)
@@ -328,7 +347,7 @@ def frame_landscape(f: int, folder: str = "stage") -> Image.Image:
                          f"at {want[0]} x {want[1]} (scene.py --percent {round(L_STAGE * 100)})")
     img.paste(stage_image(f, folder, L_STAGE), L_STAGE_XY)
     d = ImageDraw.Draw(img)
-    headline(d, t, (L_COL[0], 250, L_COL[1]), 66, landscape=True)
+    headline(d, t, (L_COL[0], 250, L_COL[1], LH - 150), 66, landscape=True)
     stage_labels(Scaled(d, L_STAGE, L_STAGE_XY[0], L_STAGE_XY[1] - STAGE_Y * L_STAGE), f, t)
     credit(d, t, L_COL[0], L_COL[1], LH - 40 - 26, 22)
     return flash(img, t)

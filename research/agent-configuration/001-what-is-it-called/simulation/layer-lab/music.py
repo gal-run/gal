@@ -5,21 +5,20 @@ voices. What the agents share gathers into a chord; what they enforce stays scat
 
 What is data and what is not:
   data          A clock that ticks once for each agent as the scan reaches it, tick and tock in turn (27 ticks).
-                An organ chord of four voices, one for each open standard: AGENTS.md on A, MCP on C, Agent Skills on E,
-                Agent Plugins on G. A voice's loudness is the share of all 27 agents that the scan has so far found
-                documenting its standard, so the chord gathers as the scan goes on, and the Agent Plugins voice, at 11
-                of 27, stays faint.
+                An organ chord of four voices, one for each open standard, on the tones of the chord sounding: AGENTS.md
+                its root, Agent Skills its third, MCP its fifth, Agent Plugins its ninth. A voice's loudness is the share
+                of all 27 agents that the scan has so far found documenting its standard, so the chord gathers as the
+                scan goes on, and the Agent Plugins voice, at 11 of 27, stays faint.
                 One piano note for each agent as it is scanned, on the left with the guidance: its pitch is the tone of
-                the chord numbered by how many of the four standards the agent documents (0 to 4: the four voices, then
-                A an octave up), an octave higher again if it names an instruction file of its own.
-                One glass note for each settings path an agent names, on the right with the controls. The 25 paths take
-                25 pitches that belong to no key, each a quarter tone between two notes of the organ's tuning (the 25
-                from A4 up), one each in an order set by a hash of the name, and each sounds a little off the clock, by
-                the hash too;
+                the chord numbered by how many of the four standards the agent documents (0 to 4: root, third, fifth,
+                octave, ninth), an octave higher again if it names an instruction file of its own.
+                One pluck for each settings path an agent names, on the right with the controls. The 25 paths take the
+                25 notes of the C major pentatonic scale over five octaves, one each in an order set by a hash of the
+                name, so no two paths share a note, and each sounds a little off the clock, by the hash too;
                 the two agents that give the same bare name ring the same note. In the closing wave every agent's path
-                rings again in the picture's order and timing, over the beat and still 25 different pitches.
-  illustrative  Everything else: the tempo (120 BPM, the scan's own clock), the chords under the organ (A minor, F, C,
-                G), the organ pedal and the low swell that open the video, the break and riser before the wave, the drop
+                rings again in the picture's order and timing, over the beat: 25 different notes, scattered.
+  illustrative  Everything else: the tempo (120 BPM, the scan's own clock), the chords under the organ (C, G, A minor,
+                F), the organ pedal and the low swell that open the video, the break and riser before the wave, the drop
                 under it (kick, rolling bass, clap, hats), the lead's closing phrase (the four voices' notes rising to
                 the A above), the timbres, the hall and the mix.
 
@@ -51,8 +50,8 @@ rng = np.random.default_rng(1)
 DRY = np.zeros((2, n))
 SEND = np.zeros(n)                     # what goes to the hall
 A = 110.0
-STANDARDS = {"AGENTS.md": 12, "MCP": 15, "Agent Skills": 19, "Agent Plugins": 22}   # A3, C4, E4, G4
-assert sorted(STANDARDS) == sorted(OV["standards"])
+VOICE = {"AGENTS.md": 0, "MCP": 2, "Agent Skills": 1, "Agent Plugins": 4}   # which chord tone each standard's voice holds
+assert sorted(VOICE) == sorted(OV["standards"])
 
 
 def hz(semitones: float) -> float:
@@ -108,23 +107,24 @@ def piano(f: float, length: float = 2.2) -> np.ndarray:
     return 0.45 * out + 0.25 * hammer
 
 
-def glass(f: float, length: float = 1.8) -> np.ndarray:
-    """Struck glass: inharmonic partials, two strikes a few hertz apart so it shimmers."""
+def pluck(f: float, length: float = 1.6) -> np.ndarray:
+    """A warm synth pluck: harmonic partials, the higher ones dying faster; the high notes a little softer."""
     tt = secs(length)
     out = np.zeros_like(tt)
-    for ratio, amp, decay in ((1, 1.0, 2.6), (2.32, 0.45, 5), (4.25, 0.22, 9), (6.63, 0.1, 15)):
-        for detune in (0.0, 2.7):
-            out += amp * np.sin(2 * np.pi * (f * ratio + detune) * tt) * np.exp(-tt * decay)
-    return out * np.clip(tt / 0.002, 0, 1) * 0.4
+    for k in range(1, 11):
+        if f * k > 12_000:
+            break
+        out += np.sin(2 * np.pi * f * k * tt) / k * np.exp(-tt * (3.0 + 1.4 * k))
+    return out * np.clip(tt / 0.002, 0, 1) * 0.55 * min(1.0, (440 / f) ** 0.35)
 
 
 def tick(high: bool) -> np.ndarray:
-    """A clock: a click and a small wooden body, tick higher than tock."""
-    tt = secs(0.09)
-    f1, f2 = (2500, 4100) if high else (1850, 3050)
-    body = (np.sin(2 * np.pi * f1 * tt) + 0.5 * np.sin(2 * np.pi * f2 * tt)) * np.exp(-tt * 85)
-    click = rng.uniform(-1, 1, len(tt)) * np.exp(-tt * 1100)
-    return 0.7 * body + 0.5 * click
+    """A clock: a crisp metal tick with a short ring, tick a little higher than tock."""
+    tt = secs(0.06)
+    f1, f2 = (3400, 5900) if high else (3000, 5200)
+    body = (np.sin(2 * np.pi * f1 * tt) + 0.6 * np.sin(2 * np.pi * f2 * tt)) * np.exp(-tt * 150)
+    click = band(rng.uniform(-1, 1, len(tt)), lo=2000) * np.exp(-tt * 1600)
+    return 0.55 * body + 0.6 * click
 
 
 def saw(f: float, tt: np.ndarray, harmonics: int, phase: float = 0.0) -> np.ndarray:
@@ -152,31 +152,52 @@ def organ(f: float, tt: np.ndarray, pedal: bool = False) -> np.ndarray:
 beats = [SCAN[0] + BEAT * k for k in range(int(DUR / BEAT) + 2)]
 DROP = min(b for b in beats if b >= C0 - 0.1)
 BAR = 4 * BEAT
-PLAN = {-7: "Am", -6: "Am", -5: "F", -4: "F", -3: "C", -2: "C", -1: "G", 0: "Am", 1: "F"}
+PLAN = {-7: "C", -6: "C", -5: "G", -4: "G", -3: "Am", -2: "Am", -1: "F", 0: "C", 1: "G"}
+HOME = "C"                                        # the chord outside the plan
 ROOT = {"Am": 0, "F": -4, "C": 3, "G": -2}       # semitones from A2
 
 
 def chord_at(x: float) -> str:
     j = int(np.floor((x - DROP) / BAR))
-    return PLAN.get(j, "Am")
+    return PLAN.get(j, HOME)
 
 
 BREAK = DROP - 1.5
-TONES = sorted(STANDARDS.values()) + [24]  # the four voices' notes, then the A above
+TONES = [12, 15, 19, 22, 24]                       # the lead's notes: A3, C4, E4, G4, then A4
+
+
+def chord_tones(name: str) -> list[int]:
+    """Root, third, fifth, octave and ninth of a chord, from the root's A3 octave (semitones from A2)."""
+    r = ROOT[name] + 12
+    third = 3 if name.endswith("m") else 4
+    return [r, r + third, r + 7, r + 12, r + 14]
+
+
+def held(voice: int, pedal: bool = False) -> np.ndarray:
+    """An organ note that follows the chords, bar by bar, with short crossfades."""
+    out = np.zeros(n)
+    edges = sorted({0.0, DUR} | {DROP + j * BAR for j in range(-12, 4) if 0 < DROP + j * BAR < DUR})
+    for a, b in zip(edges, edges[1:]):
+        i0, i1 = max(int((a - 0.04) * SR), 0), min(int((b + 0.04) * SR), n)
+        name = chord_at((a + b) / 2)
+        semis = ROOT[name] - 12 if pedal else chord_tones(name)[voice]
+        seg = organ(hz(semis), t[i0:i1], pedal=pedal)
+        out[i0:i1] += seg * np.clip((t[i0:i1] - a + 0.04) / 0.08, 0, 1) * np.clip((b + 0.04 - t[i0:i1]) / 0.08, 0, 1)
+    return out
 DRIVE = 1.3                            # the glue's drive into tanh: sets how loud the mix sits against its peaks
 
-# ---- data: a tick per agent, a piano note per agent, a glass note per settings path ----
+# ---- data: a tick per agent, a piano note per agent, a pluck per settings path ----
 paths = sorted({p for a in AG for p in a["settings"]}, key=unit)
-# a quarter tone above each of the 25 semitones from A4: every one falls exactly between two notes of any key
-glass_hz = {p: hz(24 + i + 0.5) for i, p in enumerate(paths)}
+assert len(paths) <= 25, "one note of the C major pentatonic scale over five octaves per path"
+path_hz = {p: hz(12 + 12 * (i // 5) + (0, 3, 5, 7, 10)[i % 5]) for i, p in enumerate(paths)}   # from A3 up
 for k, a in enumerate(AG):
     ts = SCAN[k]
     place(tick(k % 2 == 0), ts, 0.0, 1.0, 0.12)
     own = any(f != "AGENTS.md" for f in a["instruction"])
-    place(piano(hz(TONES[min(len(a["standards"]), 4)] + 12 * own)), ts, -0.5, 0.25, 0.3)
+    place(piano(hz(chord_tones(chord_at(ts))[min(len(a["standards"]), 4)] + 12 * own)), ts, -0.5, 0.25, 0.3)
     for p in a["settings"]:
-        place(glass(glass_hz[p]), ts + 0.04 * (unit("late " + p) - 0.5) + 0.03, 0.55, 0.29, 0.5)
-        place(glass(glass_hz[p]), WAVE[k], 0.35 + 0.5 * unit("pan " + p), 0.28, 0.45)
+        place(pluck(path_hz[p]), ts + 0.04 * (unit("late " + p) - 0.5) + 0.03, 0.55, 0.29, 0.5)
+        place(pluck(path_hz[p]), WAVE[k], 0.35 + 0.5 * unit("pan " + p), 0.28, 0.45)
 
 # ---- data: the organ's four voices, each as loud as the share of agents found documenting its standard ----
 swell = np.clip((t - BREAK) / (DROP - BREAK), 0, 1)                      # the break: the organ swells into the drop
@@ -188,12 +209,12 @@ for b in beats:
         m = min(int(0.3 * SR), n - i)
         if m > 0:
             duck[i:i + m] = 1 - 0.55 * np.exp(-np.arange(m) / SR * 11)
-for name, semis in STANDARDS.items():
+for name in VOICE:
     share = np.zeros(n)
     for k, a in enumerate(AG):
         if name in a["standards"]:
             share += np.clip((t - SCAN[k]) / 0.35, 0, 1) / len(AG)
-    voice = organ(hz(semis), t) * share * (1 + 0.5 * swell) * np.where(after, 0.55 * duck, 1.0)
+    voice = held(VOICE[name]) * share * (1 + 0.5 * swell) * np.where(after, 0.55 * duck, 1.0)
     place(voice, 0.0, {"AGENTS.md": -0.25, "MCP": 0.25, "Agent Skills": -0.1, "Agent Plugins": 0.1}[name], 0.37, 0.45)
 
 # ---- illustrative: the pedal under the chords, opening the video at once and swelling into the drop ----
@@ -202,7 +223,7 @@ for j in range(-8, 3):
     b0 = DROP + j * BAR
     env = np.clip((t - b0) / 0.04, 0, 1) * np.clip((b0 + BAR + 0.04 - t) / 0.04, 0, 1)
     if env.any():
-        pedal += organ(hz(ROOT[PLAN.get(j, "Am")] - 12), t, pedal=True) * env
+        pedal += organ(hz(ROOT[PLAN.get(j, HOME)] - 12), t, pedal=True) * env
 level = 0.3 + 0.45 * np.clip(t / BREAK, 0, 1) ** 1.5 + 0.35 * swell
 place(pedal * level * np.where(after, 0.45 * duck, 1.0), 0.0, 0.0, 0.5, 0.3)
 tt = secs(1.6)                                                           # the low swell on the first frame
@@ -256,7 +277,7 @@ for b in (b for b in beats if DROP - 0.01 <= b < DUR):
             place(note, b + s * sixteenth, 0.0, 0.46)
     place(hat(True), b + BEAT / 2, -0.25, 0.32, 0.1)
 
-# ---- illustrative: the lead's closing phrase, the four voices' notes rising to the A above ----
+# ---- illustrative: the lead's closing phrase, A, C, E and G rising to the A above ----
 for i, semis in enumerate(TONES):
     at = DROP + 3 * BEAT + i * BEAT
     length = BEAT * 0.95 if i < 4 else DUR - at
@@ -275,7 +296,7 @@ for ch in range(2):
           + band(noise, lo=3000) * np.exp(-6.9 * ir_t / 1.3)) * np.clip(ir_t / 0.02, 0, 1)
     ir = np.concatenate((np.zeros(int(0.03 * SR)), ir / np.sqrt(np.sum(ir ** 2))))
     wet[ch] = np.fft.irfft(np.fft.rfft(SEND, size) * np.fft.rfft(ir, size), size)[:n]
-mixd = np.stack([band(ch, lo=28) for ch in DRY + 0.55 * wet], axis=1)
+mixd = np.stack([band(ch, lo=28) for ch in DRY + 0.45 * wet], axis=1)
 mixd = np.tanh(DRIVE * mixd / np.max(np.abs(mixd)))
 mixd /= np.max(np.abs(mixd)) / 0.81
 mixd[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR))[:, None]

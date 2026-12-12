@@ -84,9 +84,13 @@ PULL = 2.6                    # the controls (yaw, distance, tilt, target), then
                               # so the answer holds on a still shot
 
 # ---- look. Standard view transform: a pixel is colour x strength ----
-WHITE = (0.86, 0.9, 0.95)
+WHITE = (0.86, 0.9, 0.95)                    # the agents: their names and sectors
 DIM = (0.55, 0.58, 0.62)
-AMBER = (1.0, 0.56, 0.12)
+# The GAL mark's colours, by what each part stands for, as light tints (linear values of #b9a4f5 and #8fdcff): the
+# model's purple for guidance, text the model reads; the harness's cyan for controls, values the harness enforces.
+GUIDE = (0.485, 0.371, 0.913)
+CONTROL = (0.275, 0.716, 1.0)
+GUIDE_GAIN = 1.2        # the lavender carries about half of white's luminance: guidance stays fine, not a mass
 
 
 def smooth(a: float, b: float, t: float) -> float:
@@ -374,10 +378,10 @@ grid.object("grid", flat_material("grid", DIM, 0.07))
 hub_pos = {s: Vector((x, y, 0.0)) for s, (x, y) in HUBS.items()}
 for s, c in hub_pos.items():
     hb = Strands()
-    hb.circle(c, 0.075, 0.006)
+    hb.circle(c, 0.075, 0.004)
     hb.circle(c, 0.12, 0.002)
     users = [k for k, a in enumerate(AGENTS) if s in a["standards"]]
-    hb.object(f"hub-{s}", flat_material(f"hub-{s}", WHITE, 1.4, [scan[k] + GROW for k in users], 3.2))
+    hb.object(f"hub-{s}", flat_material(f"hub-{s}", GUIDE, 1.4 * GUIDE_GAIN, [scan[k] + GROW for k in users], 3.2))
 
 # the settings paths: one end point per distinct path, outside the ring, along the first agent that names it
 ends: dict[str, Vector] = {}
@@ -391,7 +395,7 @@ for p, c in ends.items():
     users = [k for k, a in enumerate(AGENTS) if p in a["settings"]]
     eb = Strands()
     eb.circle(c, 0.022, 0.006, n=24)
-    eb.object(f"end-{p}", flat_material(f"end-{p}", AMBER, 0.55,
+    eb.object(f"end-{p}", flat_material(f"end-{p}", CONTROL, 0.55,
                                         [scan[k] + GROW for k in users] + [wave[k] for k in users], 4.0,
                                         rise=(min(wave[k] for k in users), 1.6),
                                         appear=min(scan[k] for k in users) + GROW))
@@ -422,8 +426,8 @@ for k, a in enumerate(AGENTS):
             p1 = p0 - radial * rng.uniform(0.35, 0.75) + tangent * rng.gauss(0, 0.06) + lift
             p2 = p3 + (p0 - p3).normalized() * rng.uniform(0.25, 0.5) + lift * 0.8
             p2 += Vector((rng.gauss(0, 0.08), rng.gauss(0, 0.08), 0))
-            bundle.add(bezier(p0, p1, p2, p3), 0.0024, rng.random(), rng.uniform(-0.01, 0.01))
-        bundle.object(f"guide-{k}-{s}", strand_material(f"guide-{k}-{s}", WHITE, 0.055, [scan[k]], sparkle=5.0,
+            bundle.add(bezier(p0, p1, p2, p3), 0.0015, rng.random(), rng.uniform(-0.01, 0.01))
+        bundle.object(f"guide-{k}-{s}", strand_material(f"guide-{k}-{s}", GUIDE, 0.055 * GUIDE_GAIN, [scan[k]], sparkle=5.0,
                                                         appear=scan[k]))
     if own_files:
         stubs += 1
@@ -431,9 +435,9 @@ for k, a in enumerate(AGENTS):
         for j in range(K_STUB):
             p0 = inner + tangent * rng.uniform(-half, half)
             p3 = inner - radial * rng.uniform(0.32, 0.42) + tangent * rng.gauss(0, 0.02)
-            stub.add(bezier(p0, p0 - radial * 0.12, p3 + radial * 0.12, p3, 8), 0.004, rng.random())
+            stub.add(bezier(p0, p0 - radial * 0.12, p3 + radial * 0.12, p3, 8), 0.0026, rng.random())
         stub.circle(inner - radial * 0.44, 0.014, 0.005)
-        stub.object(f"stub-{k}", strand_material(f"stub-{k}", WHITE, 0.4, [scan[k]], 0.5, appear=scan[k]))
+        stub.object(f"stub-{k}", strand_material(f"stub-{k}", GUIDE, 0.4 * GUIDE_GAIN, [scan[k]], 0.5, appear=scan[k]))
     for p in a["settings"]:
         end = ends[p]
         bundle = Strands()
@@ -443,8 +447,8 @@ for k, a in enumerate(AGENTS):
             p1 = p0 + radial * rng.uniform(0.2, 0.45) + tangent * rng.gauss(0, 0.05)
             p2 = p3 - (p3 - p0).normalized() * rng.uniform(0.15, 0.35)
             p2 += Vector((rng.gauss(0, 0.05), rng.gauss(0, 0.05), rng.uniform(0.0, 0.15)))
-            bundle.add(bezier(p0, p1, p2, p3), 0.0034, rng.random(), rng.uniform(-0.01, 0.01))
-        bundle.object(f"control-{k}", strand_material(f"control-{k}", AMBER, CONTROL_DIM, [scan[k], wave[k]],
+            bundle.add(bezier(p0, p1, p2, p3), 0.0022, rng.random(), rng.uniform(-0.01, 0.01))
+        bundle.object(f"control-{k}", strand_material(f"control-{k}", CONTROL, CONTROL_DIM, [scan[k], wave[k]],
                                                       rise=(wave[k], CONTROL_LIT), appear=scan[k]))
 
 # ---- camera: tilted above the plane, dollying in and turning (camera() above) ----

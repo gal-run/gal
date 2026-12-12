@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
-"""Turn question 001's measurements of the 27 agents into the data file of simulation "27 agents, one layer".
+"""Turn question 001's measurements of the 27 agents into the data file of simulation "Layer lab".
 
 One record per agent, in the order of sources.md (V1 to V27): its name, the instruction files and the settings files
 its documentation names as its own (M5, data/agent-files-coded-20261210.tsv), and which of the four open standards it
 supports (M4: on the standard's own list or described in its documentation, as in section 2.6 of the README). It also
-carries every count a caption quotes. Nothing else in the video is data.
+carries every count the text quotes. Nothing else in the video is data.
 
 Usage (from research/agent-configuration):
-  python3 001-what-is-it-called/simulation/one-layer/prepare.py
+  python3 001-what-is-it-called/simulation/layer-lab/prepare.py
 """
 from __future__ import annotations
 

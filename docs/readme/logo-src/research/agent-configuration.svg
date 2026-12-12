@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="-50 -50 100 100" data-out="research/agent-configuration/logo" data-alt="a page with a folded corner whose upper lines are written text and whose lowest line is a switch">
-  <path class="f2" d="M-30 -42H14L30 -26V36Q30 42 24 42H-24Q-30 42 -30 36V-36Q-30 -42 -24 -42Z"/>
-  <path class="f0" d="M14 -42V-30Q14 -26 18 -26H30Z"/>
-  <path class="s4" stroke-width="5" d="M-19 -22H8"/>
-  <path class="s4" stroke-width="5" d="M-19 -8H18"/>
-  <path class="s4" stroke-width="5" d="M-19 6H12"/>
-  <rect class="f4" x="-19" y="17" width="34" height="16" rx="8"/>
-  <circle class="f0" cx="7" cy="25" r="6"/>
-</svg>

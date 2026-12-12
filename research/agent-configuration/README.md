@@ -74,8 +74,7 @@ python3 scripts/umbrella_candidates.py /tmp/vendor-nav.json > /tmp/umbrella-cand
 python3 scripts/standard_adoption.py --out /tmp/adoption.json         # M4: which agents adopt which standard
 python3 scripts/agent_files.py --out /tmp/agent-files.json            # M5: each agent's instruction and settings files
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
-001-what-is-it-called/simulation/four-meanings/render.sh              # the video of M2 (Blender; about 30 minutes)
-001-what-is-it-called/simulation/one-layer/render.sh                  # the video of M4 and M5 (about 1 hour)
+001-what-is-it-called/simulation/layer-lab/render.sh                  # the video of M4 and M5 (Blender, with music)
 (cd 001-what-is-it-called/formal && bin="$(sh install-lean.sh)" && export PATH="$bin:$PATH" &&
   lake exe cache get Mathlib.Data.Set.Lattice.Indexed && lake build && python3 -I check.py)   # the formal model
 ```

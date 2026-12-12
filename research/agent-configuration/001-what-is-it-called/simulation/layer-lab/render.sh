@@ -23,7 +23,7 @@ case "$LAYOUT" in
 esac
 WORK="${1:-${XDG_CACHE_HOME:-$HOME/.cache}/gal-sim-001-layer-lab$SUFFIX}"
 OUT="${2:-$WORK/layer-lab.mp4}"
-AGENTS="$HERE/../one-layer/agents-20261210.json"
+AGENTS="$HERE/agents-20261210.json"
 export MONO_DIR="${MONO_DIR:-/usr/share/fonts/truetype/jetbrains-mono}"
 for weight in Regular Medium SemiBold; do   # every weight scene.py and finish.py draw with, checked before the long render
   if [ ! -f "$MONO_DIR/JetBrainsMono-$weight.ttf" ]; then
@@ -34,7 +34,7 @@ done
 
 setup
 mkdir -p "$WORK" "$(dirname "$OUT")"
-python3 "$HERE/../one-layer/prepare.py"
+python3 "$HERE/prepare.py"
 # frames already rendered are kept (an interrupted render resumes), but only for the same scene, agents file and size
 stamp="$( { cat "$HERE/scene.py" "$AGENTS"; echo "$PERCENT"; } | sha256sum | cut -c1-16)"
 if [ -d "$WORK/stage" ] && [ "$(cat "$WORK/stage.inputs" 2>/dev/null)" != "$stamp" ]; then

@@ -55,9 +55,8 @@ internally: one tree, one history, every project a folder.
 
 ## Conventions
 
-- The GAL mark at the top of this page and each project's logo are built by
-  [`scripts/build_logos.py`](scripts/build_logos.py); every project folder has a README in one layout. Both are
-  described in [`docs/readme/`](docs/readme/).
+- Every project folder has a README in one layout: its logo and name, one sentence on what it does, then only the
+  sections a reader needs, with its license last.
 - Research cites every source it uses, with BibTeX under the keys used in the text, and keeps its raw data and the code
   that produced it next to the text. Counts are dated, so a rerun is compared with the dated file, not with the text.
 - This repository's own GitHub settings are code, in [`infra/terraform/`](infra/terraform/).

@@ -315,8 +315,7 @@ favour, and one in coder B's ("federated RL on multi-agent setups" is M, which t
 its O also lists reinforcement-learning agents, and the tie was settled by its rule that agent count, roles or topology
 mean M; coder A and the first run had O). On 12 rows (4 senses, 8 coding-agent flags) the adjudicated label differs from
 the one coder A and the isolated coder B agree on: in each, the first run of coder B disagreed with them, and the full
-abstract supported its label. [`simulation/four-meanings/`](simulation/four-meanings/) renders this measurement as a
-26-second video: one light per coded use, in date order, gathering into the four senses.
+abstract supported its label.
 
 | Phrase | Year | arXiv hits | literal uses | C layer | S setup | M multi-agent | O other | C share |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -421,9 +420,9 @@ and Factory and Mistral Vibe document Agent Plugins but are not on its list. The
 Antigravity are on the Agent Plugins list, but none of their documentation pages read mentions it. Every cell's evidence
 is quoted in [`data/standard-adoption-coded-20261210.tsv`](data/standard-adoption-coded-20261210.tsv); the snippets it
 was coded from are in [`data/standard-adoption-20261210.json`](data/standard-adoption-20261210.json), produced by
-[`scripts/standard_adoption.py`](../scripts/standard_adoption.py). [`simulation/one-layer/`](simulation/one-layer/)
-renders this section and the file names of section 2.1 as a 49-second video: each agent's own files, the two halves they
-fall into, the agents each standard reaches, and the one layer they make.
+[`scripts/standard_adoption.py`](../scripts/standard_adoption.py). [`simulation/layer-lab/`](simulation/layer-lab/)
+renders this section and the file names of section 2.1 as an 18-second video: the 27 agents on a ring, the guidance they
+share converging on the open standards, and the controls each keeps in a settings file of its own.
 
 ## 3. What it should be called
 
