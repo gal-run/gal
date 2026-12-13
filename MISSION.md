@@ -22,10 +22,9 @@ truth of the universe. Software is the tool to practise both and involve yoursel
 expression.
 
 Between a theory and an observation lies a great deal of mathematics: derivations, numerical solutions, fits to public
-data, and checks of every step. Most of it is still done by hand, slowly, one idea at a time. I think the way to an
-answer runs through software that can carry out that mathematics and check it: agents that derive, compute and test
-against data, with every step reproducible and every result verified by something other than the agent that produced
-it. That software does not exist yet. Building it is the work.
+data, and checks of every step. Most of it is still done by hand, slowly, one idea at a time. Software is moving fast,
+and so am I; I don't know yet what shape the tools for that mathematics will take. So I started at the foundation: the
+agents themselves, and what in them is deterministic, so that what we build stands on the truth from the beginning.
 
 ## Keeping us in the loop
 
@@ -49,9 +48,8 @@ it can be trusted with science.
 
 ## What you can hold us to
 
-- **Open.** Our research lives in this repository: one paper and one simulation per question, code under Apache-2.0,
-  text under CC BY 4.0. Research on other questions, dark energy first, will follow the same rules when it is
-  published.
+- **Open.** Our research lives in this repository: code under Apache-2.0, text under CC BY 4.0. Whatever we research
+  next follows the same rules when it is published.
 - **Registered.** A test is written down before it runs, and an exclusion is kept and reported alongside anything
   positive.
 - **Public data.** We work from published surveys and measurements that anyone can download.
