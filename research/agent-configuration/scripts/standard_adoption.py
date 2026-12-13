@@ -232,7 +232,9 @@ def github_corpus(repo: str, paths: list[str]) -> tuple[str, list[dict]]:
     return "\n".join(texts), pages
 
 
-def vendor_corpus(info: dict) -> tuple[str, list[dict]]:
+def vendor_corpus(info: dict, relevant: re.Pattern = RELEVANT, max_pages: int = MAX_PAGES) -> tuple[str, list[dict]]:
+    """The text of an agent's documentation and what was read. `relevant` picks the index links to follow (question 002
+    widens it to hooks, permissions, sandboxes, commands and modes); `max_pages` caps them."""
     if "github" in info:
         return github_corpus(*info["github"])
     base, scope = info["docs"].rstrip("/"), info.get("scope", "")
@@ -249,7 +251,7 @@ def vendor_corpus(info: dict) -> tuple[str, list[dict]]:
         url = urljoin(base + "/", href)  # some indexes link relative paths (goose)
         if urlparse(url).netloc != host or (scope and scope not in url):
             continue
-        if RELEVANT.search(title) or RELEVANT.search(url):
+        if relevant.search(title) or relevant.search(url):
             links.append(url)
     texts = [idx.decode("utf-8", "replace")]
     # Seed pages: for an index that lists few pages of the agent, follow the links of one overview page as well.
@@ -259,9 +261,9 @@ def vendor_corpus(info: dict) -> tuple[str, list[dict]]:
         texts.append(visible_text(r.body))
         root = re.match(r"https?://[^/]+", seed).group(0)
         for href in re.findall(r'href="(/[^"#?]+)"', r.body.decode("utf-8", "replace")):
-            if scope in href and RELEVANT.search(href):
+            if scope in href and relevant.search(href):
                 links.append(root + href)
-    for url in list(dict.fromkeys(links))[:MAX_PAGES]:
+    for url in list(dict.fromkeys(links))[:max_pages]:
         r = get(url)
         pages.append(page(url, r))
         texts.append(visible_text(r.body))

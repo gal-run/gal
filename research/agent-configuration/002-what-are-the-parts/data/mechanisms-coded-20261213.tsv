@@ -1,0 +1,517 @@
+# M6 of question 002, coder A: which configuration mechanisms each agent documents. One row per (agent, kind).
+# Codebook: scripts/codebook-mechanisms.md. Evidence is verbatim from the agent's documentation read on 13 Dec 2026
+# (Markdown marks aside), at most 25 words. Coded by the AI assistant that conducted the study.
+row	code	name	where	evidence	note
+V2|instruction-file	yes	AGENTS.md	AGENTS.md (~/.codex/AGENTS.md, project folders)	Codex reads AGENTS.md files before doing any work.	layered: global guidance plus project-specific overrides
+V2|scoped-rule	no		§ Codex "rules" (.rules files, prefix_rule) decide whether commands run: coded under permission. Nested AGENTS.md is instruction-file.	-	
+V2|skill	yes	skills	~/.agents/skills/<name>/SKILL.md; skills.config	Skills are the authoring format for reusable workflows.	builds on the open agent skills standard
+V2|command	yes	presets	[tui.presets.N] in config.toml; /presets	Reuse prompts and commands with /presets	saved prompts in numbered slots, run from /presets; coder B built-in; stands: presets are prompts the user saves in config.toml
+V2|memory	built-in		§ "Enable Codex memories" is a switch (features.memories); no memory file the user writes or edits found in the docs read	-	coder B no; stands: memories are written by Codex; no file the user edits found
+V2|system-prompt	yes	model instructions file	model_instructions_file in config.toml	description: "Replacement for built-in instructions instead of AGENTS.md.",	also developer_instructions; coder B no; stands: model_instructions_file replaces the built-in instructions
+V2|mcp-server	yes	MCP servers	[mcp_servers.<id>] in config.toml	Configure MCP servers in the parent session so the agent can use them.	
+V2|tool-selection	yes	enabled tools	mcp_servers.<id>.enabled_tools	description: "Allow list of tool names exposed by the MCP server."	also features.shell_tool etc. switches
+V2|lsp-server	no		§ no marker hit	-	
+V2|settings-file	yes	config.toml	~/.codex/config.toml; .codex/config.toml	add a project entry to your user-level ~/.codex/config.toml	
+V2|permission	yes	approval policy; rules	approval_policy; .rules files with prefix_rule	plus an approval policy that controls when it must stop and ask you before acting.	
+V2|sandbox	yes	sandbox mode	sandbox_mode; --sandbox	Locally, Codex uses an OS-enforced sandbox that limits what it can touch (typically to the current workspace)	
+V2|hook	yes	hooks	hooks.json; [hooks] in config.toml	Codex can also load lifecycle hooks from either hooks.json files or inline [hooks] tables in config.toml files	
+V2|ignore-file	no		§ the one hit is the security scanner's path exclusions, not the agent's	-	
+V2|managed-policy	yes	managed configuration; requirements	requirements.toml	Administrators can enforce the exporters and individual logging settings in	also prefix_rule entries, approval_policy limits
+V2|subagent	yes	custom agents	agent .toml files (name, description, developer_instructions)	Every standalone custom agent file must define: - name - description - developer_instructions	
+V2|mode	yes	profiles	<name>.config.toml; codex --profile	then select them with codex --profile profile-name	a profile sets approval_policy, sandbox and model
+V2|model-choice	yes	model	model, model_reasoning_effort in config.toml	description: "Model to use (for example, gpt-6.2-sol).",	
+V2|plugin	yes	plugins	plugin marketplaces	The install flow for a plugin from a known marketplace.	plugins distribute reusable skills
+V1|instruction-file	yes	CLAUDE.md	CLAUDE.md (~/.claude, project, nested folders)	CLAUDE.md files can now import other files.	memory page: how CLAUDE.md files load
+V1|scoped-rule	yes	path-scoped rules	.claude/rules/*.md with paths frontmatter	load automatically alongside matching files	the subject of the sentence is "path-scoped rules"
+V1|skill	yes	skills	~/.claude/skills/<name>/SKILL.md; .claude/skills/	the description helps Claude decide when to load the skill automatically.	
+V1|command	yes	custom commands	.claude/commands/*.md	a prompt saved as .claude/commands/deploy.md runs as /deploy.	custom commands have been merged into skills
+V1|memory	yes	auto memory	memory/MEMORY.md and topic files	The current project's memory/MEMORY.md loads at session start while auto memory is on.	
+V1|system-prompt	yes	system prompt flags; output styles	--system-prompt, --append-system-prompt; output styles	--append-system-prompt, --mcp-config, and --settings explicitly pass in what the run	
+V1|mcp-server	yes	MCP servers	.mcp.json; claude mcp add	Skip the MCP servers configured in places such as .mcp.json, and load the ones you pass with --mcp-config.	
+V1|tool-selection	yes	tools lists; allowed-tools	tools: in agent definitions; allowed-tools in skills	Changed agent tools: lists to take only the named MCP server's tools	
+V1|lsp-server	yes	LSP servers (code intelligence plugins)	a plugin's .lsp.json	custom themes, a plugin's .lsp.json and claude gateway's managed settings	LSP servers come through plugins
+V1|settings-file	yes	settings	.claude/settings.json, settings.local.json, ~/.claude/settings.json	adds them to an allowlist in .claude/settings.json.	
+V1|permission	yes	permission rules; permission modes	permissions.allow, permissions.ask, permissions.deny	To approve those actions ahead of time, put the rules under permissions.allow in	
+V1|sandbox	yes	sandbox	sandbox settings	For an OS-level limit on filesystem or network access, turn on the	then the link to the sandbox page
+V1|hook	yes	hooks	hooks in settings.json (PreToolUse, PostToolUse, Stop, ...)	Hooks are user-defined shell commands.	
+V1|ignore-file	no	-	-	-	no ignore file; hiding paths is done with permission deny rules (coded under permission); .gitignore only for the file picker
+V1|managed-policy	yes	managed settings	managed-settings.json; admin console; MDM	They come from the admin console, MDM, or a managed-settings.json file, and no personal settings file can override them	
+V1|subagent	yes	subagents	.claude/agents/*.md	Claude Code re-applies a definition that came from a project's .claude/agents/ directory	
+V1|mode	yes	agent as the main session	agent in settings.json; --agent <name>	agent field in settings.json is now honored for dispatched sessions, with --agent <name> to override it	the same .claude/agents/ definition, picked by the user for the main session (also subagent)
+V1|model-choice	yes	model	/model; --model; model setting	Attach to a running session and run /model to switch.	
+V1|plugin	yes	plugins	plugin marketplaces; /plugin install	Changed /plugin install <name>@<marketplace> to install at user scope right away	
+V3|instruction-file	yes	custom instructions	.github/copilot-instructions.md; AGENTS.md; personal and organization settings	Always-on context that automatically applies to every interaction within its defined scope	
+V3|scoped-rule	yes	path-specific instructions	.github/instructions/**/*.instructions.md	Use .github/instructions/**/*.instructions.md files for path-specific instructions that only apply when reviewing matching	
+V3|skill	yes	agent skills	.github/skills/<name>/SKILL.md (also .claude/skills, .agents/skills)	Folder of instructions, scripts, and resources that Copilot loads when relevant to a task	
+V3|command	yes	prompt files	.github/prompts/*.prompt.md	Repository prompt files use the .prompt.md extension and are typically stored in .github/prompts/	
+V3|memory	yes	Copilot Memory	stored by Copilot per repository; reviewed in Data and controls	To review or delete memories, see Data and controls	Copilot writes the memories; the user can review and delete them
+V3|system-prompt	no	-	-	-	"customized system prompts" are custom agents' own prompts (coded under subagent); no replacement of the base prompt found
+V3|mcp-server	yes	MCP servers	.vscode/mcp.json; repository settings; agent profile	To do this, create a .vscode/mcp.json file in the root of your repository.	
+V3|tool-selection	yes	tools	tools property of an agent profile; MCP toolsets	the agent profile (for example, tools: ["read", "edit", "search", "some-mcp-server/tool-1"] ).	
+V3|lsp-server	yes	LSP server configurations	in agent plugins	LSP server configurations — Language Server Protocol integrations on supported surfaces	through plugins
+V3|settings-file	yes	settings.json	VS Code settings.json	To do this, add the configuration to your settings.json file in Visual Studio Code.	
+V3|permission	yes	tool approvals	--allow-all-tools, --allow-all, --assisted-approval	A program runs only if it's approved by --allow-all-tools , --allow-all , or --assisted-approval	
+V3|sandbox	yes	sandboxing	/sandbox policy; filesystem settings	Sandboxing is available in both GitHub Copilot CLI and the GitHub Copilot app	
+V3|hook	yes	hooks	.github/hooks/*.json	This is an example configuration file that lives in .github/hooks/project-hooks.json within a repository.	
+V3|ignore-file	yes	content exclusion	organization and repository settings	can define content exclusions to control the behavior of GitHub Copilot for the Copilot seats they manage	
+V3|managed-policy	yes	enterprise and organization policies	enterprise settings; enterprise managed settings	Enterprise owners can enforce a setting across all organizations	
+V3|subagent	yes	custom agents	.github/agents/*.agent.md	Create the custom agent profile in the .github/agents folder of your workspace	
+V3|mode	yes	custom agents, picked by the user	agent dropdown in the IDE, on GitHub, in Copilot CLI	Custom agents Manual: select from the agent dropdown in your IDE, on GitHub, or in Copilot CLI	the same agent profile file as subagent; the user picks it for the conversation
+V3|model-choice	yes	model	model picker; default models	Change the chat model	a page title in the docs' contents
+V3|plugin	yes	plugins	Copilot plugins	Plugins are supported in the GitHub Copilot app, Copilot CLI, Copilot cloud agent	
+V4|instruction-file	yes	custom instructions	.github/copilot-instructions.md; AGENTS.md	Create and test custom instructions in VS Code to guide agents with project conventions.	
+V4|scoped-rule	yes	instructions files with applyTo	.github/instructions/*.instructions.md, applyTo frontmatter	Narrow guidance to the files th	the heading continues "that need it"; the example sets applyTo: 'tests/api/**/*.test.ts'
+V4|skill	yes	Agent Skills	SKILL.md folders	Find, adapt, and create Agent Skills in VS Code for reusable workflows with supported agents.	
+V4|command	yes	prompt files	.prompt.md files	Learn how to create and use reusable prompt files in VS Code to standardize workflows	
+V4|memory	yes	memory tool; user memory	/memories/ (file-based)	The Local harness has a separate file-based memory tool that saves and recalls notes as the agent works.	
+V4|system-prompt	no	-	-	-	no marker hit; custom agents carry their own instructions (subagent)
+V4|mcp-server	yes	MCP servers	mcp.json	Add MCP servers to Copilot in VS Code and use their tools.	
+V4|tool-selection	yes	tools	tools in prompt files and custom agents	For a reusable Local prompt file or coordinator, include the agent tool set in tools.	
+V4|lsp-server	no	-	-	-	the hits are the editor's own language-server extension guides, not a server the agent is configured with
+V4|settings-file	yes	settings.json	User and Workspace settings.json	add new glob entries set to true in User or Workspace settings.json	
+V4|permission	yes	tool approvals; auto-approve settings	chat.tools.edits.autoApprove and related settings	setting(chat.tools.edits.autoApprove) uses glob patterns to request confirmation before an edit is saved	
+V4|sandbox	yes	agent sandboxing	sandbox settings	Configure file system and network isolation for Copilot agent	
+V4|hook	yes	agent hooks	hook files	Hooks run custom actions at specific points in the agent's workflow	
+V4|ignore-file	yes	search.exclude	setting(search.exclude)	Use the setting(search.exclude) setting to exclude files from agent text search and grep while keeping them visible in the Explorer	a setting, not a file; .gitignore also excludes files from the workspace index; coder B no; stands: search.exclude and files.exclude hide files from the agent's search tools
+V4|managed-policy	yes	enterprise policies	device management policies	Enterprise policies in Visual Studio Code enable organizations to centrally manage	
+V4|subagent	yes	custom agents	.github/agents/*.agent.md	Reuse, create, and manage custom agents in VS Code for specialized development roles and workflows.	
+V4|mode	yes	custom agents in the agent picker	agent picker	Select the Plan custom agent in the agent picker	custom chat modes became custom agents; the same .agent.md file as subagent
+V4|model-choice	yes	language models	model picker; model settings	Configure Auto model selection, Copilot Fusion, and model routers to choose language models	
+V4|plugin	yes	agent plugins	agent plugins	agents, MCP servers, hooks, and automation templates with agent plugins in VS Code.	
+V5|instruction-file	yes	context files (GEMINI.md)	~/.gemini/GEMINI.md; project and folder GEMINI.md	Project or workspace shared instructions in project GEMINI.md files are not auto-extractable.	GEMINI.md in folders is found just in time by the file tools (instruction-file, under a folder)
+V5|scoped-rule	no	-	-	-	"Overrides are conditional rules that inject configuration": settings values, not text (settings-file)
+V5|skill	yes	Agent Skills	SKILL.md folders	Agent Skills let you extend Gemini CLI with specialized expertise, procedural workflows, and tas	sentence continues "task-specific"
+V5|command	yes	custom commands	~/.gemini/commands/, .gemini/commands/ (TOML)	User commands (global): Located in ~/.gemini/commands/. These commands are available in any project you are working on.	
+V5|memory	yes	memory (/memory, Auto Memory)	GEMINI.md memory files; private project memory	Auto Memory complements direct memory-file editing.	
+V5|system-prompt	yes	system prompt override	.gemini/system.md with GEMINI_SYSTEM_MD	System Prompt Override (GEMINI_SYSTEM_MD)	a page title; the page replaces the core system instructions
+V5|mcp-server	yes	MCP servers	mcpServers in settings.json; gemini mcp add	gemini mcp add <name> <command>	a row of the command reference: "Add stdio-based MCP server"
+V5|tool-selection	yes	coreTools, excludeTools	settings.json; MCP includeTools/excludeTools	Allowlisting with coreTools The most secure approach is to explicitly add the tools and co	
+V5|lsp-server	no	-	-	-	the only hits are a third-party extension in the gallery that gives agents LSP through its own server
+V5|settings-file	yes	settings.json	~/.gemini/settings.json; .gemini/settings.json	Customize the CLI's footer look and feel in settings.json	
+V5|permission	yes	policy engine	~/.gemini/policies/*.toml ([[rule]] with decision)	introduced strict seatbelt profiles, and deprecated --allowed-tools in favor of the policy engin	"policy engine"; also approval modes
+V5|sandbox	yes	sandboxing	sandbox settings; --sandbox	The sandbox isolates tool execution in a containerized environment.	
+V5|hook	yes	hooks	hooks in settings.json (BeforeTool, AfterTool, ...)	Hooks such as BeforeTool or AfterTool can be configured to intercept the enter_plan_mode and exit_	the key continues "exit_plan_mode"
+V5|ignore-file	yes	.geminiignore	.geminiignore	Adding paths to your .geminiignore file will exclude them from tools that support this feature	the scope is "tools that support this feature"
+V5|managed-policy	yes	system settings; admin controls	/etc/gemini-cli/settings.json	Configured by system administrators (for example, /etc/gemini-cli/settings.json, /Library/...). Assumed to be the safest.	
+V5|subagent	yes	subagents	.gemini/agents/*.md; ~/.gemini/agents/*.md	Project-level: .gemini/agents/*.md (Shared with your team)	
+V5|mode	built-in	-	-	-	approval modes and Plan Mode are fixed; policy rules can name the modes they apply to (permission)
+V5|model-choice	yes	model	--model, -m; model in settings.json	The default model is auto	
+V5|plugin	yes	extensions	gemini-extension.json	Extensions are now loaded in parallel to improve startup times	
+V6|instruction-file	yes	steering (inclusion: always); AGENTS.md	.kiro/steering/*.md, ~/.kiro/steering/	These files are loaded into every Kiro interaction	the always-included steering trigger (the default)
+V6|scoped-rule	yes	steering (inclusion: fileMatch)	.kiro/steering/*.md with fileMatchPattern	Files are automatically included only when working with files that match the specified pattern.	the same steering file kind, with the fileMatch trigger
+V6|skill	yes	skills	.kiro/skills/**/SKILL.md	Write specific descriptions so the agent can reliably determine when to load the full content.	steering with inclusion: auto also loads by its description
+V6|command	yes	manual steering as slash commands	.kiro/steering/*.md with inclusion: manual	Manual steering files also appear as slash commands - type / in chat to see and select them.	also declarative workflow recipes (.kiro/workflows/)
+V6|memory	yes	memories	stored locally on each device; listed and filtered in the UI	Kiro stores memories locally on each device.	coder B built-in; stands: memories in ~/.kiro/memories/ are listed in the UI
+V6|system-prompt	no	-	-	-	"body for system prompt" is a custom agent file's own prompt (subagent, mode); coder B yes; stands: a custom agent's prompt is an agent definition's own prompt (codebook)
+V6|mcp-server	yes	MCP servers	~/.kiro/settings/mcp.json; .kiro/settings/mcp.json	Edit ~/.kiro/settings/mcp.json (global) or .kiro/settings/mcp.json (workspace):	
+V6|tool-selection	yes	tools; allowedTools	tools and allowedTools in an agent configuration	The patterns below document the legacy field.	the example that follows is "allowedTools": [ "read", "write", ...]; the current field is tools
+V6|lsp-server	yes	LSP integration	language servers installed for code intelligence	With a language server installed, code intelligence gains additional precision	
+V6|settings-file	yes	CLI settings	kiro-cli settings; ~/.kiro/settings/	kiro-cli settings chat.defaultModel claude-opus-4.8	
+V6|permission	yes	capability-based permissions	permission rules in the agent configuration	steering, hooks, MCP, custom agents and subagents, skills, powers, and capability-based permissions.	
+V6|sandbox	yes	command sandbox	sandbox settings (fsMode)	fsMode sets what sandboxed commands can do with a path that no permission rule covers	
+V6|hook	yes	hooks	in the agent configuration file	Hooks are managed through the agent configuration file.	
+V6|ignore-file	yes	.kiroignore	.kiroignore at any depth	to .kiroignore at any depth (it defines the agent's own read boundary)	
+V6|managed-policy	yes	managed settings	managed-settings.json; /etc/kiro/policy.json	on managed devices, set cli_v2.enabled to false in managed-settings.json	
+V6|subagent	yes	custom agents and subagents	custom agent files (Markdown with frontmatter)	Create and deploy specialized AI agents for your workflows	the same file runs as a subagent (tools: "subagent/reviewer")
+V6|mode	yes	agent profiles	custom agents picked as the main agent	New optional fields and Markdown format for agent profiles in Kiro IDE 1.0	the same custom agent file as subagent
+V6|model-choice	yes	model	/model; chat.defaultModel	Open /model in the terminal UI to switch models	
+V6|plugin	yes	powers	Agent Plugins specification	How to build your own powers using the Agent Plugins specification and share them with the community	
+V7|instruction-file	yes	AGENTS.md; global rules	AGENTS.md; ~/.devin/global_rules.md	Add AGENTS.md files to give Devin repository context and instructions	also rules with trigger always_on
+V7|scoped-rule	yes	rules (trigger: glob)	.devin/rules/*.md, .windsurf/rules/*.md	so the trigger values always_on, manual, model_decision, agent, and glob all apply.	one rule file kind with five triggers
+V7|skill	yes	skills	SKILL.md in a repository or on the Customize page	Commit skills to your repositories as SKILL.md files	
+V7|command	yes	custom slash commands	organization's prompt templates	Use custom slash commands to quickly insert your organization's predefined text prompt templates	
+V7|memory	yes	memories	workspace memories, defined manually or by Cascade	Memories can be manually or automatically defined, and are persisted as context	
+V7|system-prompt	no	-	-	-	"their own system prompts" belong to subagent profiles (subagent)
+V7|mcp-server	yes	MCP servers	MCPs tab on the Customize page; devin mcp	add MCP servers directly on its MCPs tab, to connect Devin with	
+V7|tool-selection	yes	allowed-tools	allowed-tools in skills and agent profiles	Each skill's allowed-tools and permissions take effect when it is invoked	
+V7|lsp-server	no	-	-	-	language servers give the user's diff view code navigation; none is configured for the agent
+V7|settings-file	yes	.devin/config.json	.devin/config.json	skills, rules, and plugins declared in a repo's .devin/config.json	
+V7|permission	yes	permission rules	permissions with allow rules (Write(...))	agent profiles and skills can grant the write tool using allowed-tools, and permission rules recognize it.	
+V7|sandbox	yes	sandbox mode	sandbox mode; organization can require it	(sandbox) mode, Write(...) allow rules auto-approve matching file edits.	
+V7|hook	yes	hooks	hooks.json per scope; Hooks tab	New hook on the Hooks tab edits the scope's hooks.json; changes apply to new sessions.	
+V7|ignore-file	yes	.devinignore	.devinignore (legacy .codeiumignore)	you can add your files to .devinignore (or the legacy .codeiumignore) at the root of your workspace.	
+V7|managed-policy	yes	organization and enterprise settings	organization requires sandbox mode; enterprise settings	Plan mode is now available when your organization requires sandbox mode.	
+V7|subagent	yes	subagents (agent profiles)	agents/<name>.md, agents/<name>/AGENT.md	Subagents (agents/<name>.md or agents/<name>/AGENT.md) load in	
+V7|mode	built-in	-	-	-	/mode plan and the autonomous (sandbox) mode are fixed; no user-picked main agent found
+V7|model-choice	yes	model	--model	Add --model <name> (for example acp --model opus) to pick the model Devin uses	
+V7|plugin	yes	plugins	Customize → Plugins; MCP Marketplace	Open Customize → Plugins, choose Add plugin → From repository.	
+V8|instruction-file	yes	Cline Rules; AGENTS.md	.clinerules/, .cline/rules/; AGENTS.md, ~/.agents/AGENTS.md	The rule is saved to your .clinerules directory and automatically loaded for future conversation	
+V8|scoped-rule	yes	conditional rules	rule files with path conditions in frontmatter	Conditional rules let you scope rules to specific parts of your codebase.	
+V8|skill	yes	skills	SKILL.md	Cline loads that skill and applies its SKILL.md instructions for the task.	skills can also be started with a slash command
+V8|command	yes	skills via slash commands	skills	you can trigger enabled skills directly from chat using slash	the same file kind as skill, started by the user; settled after coder B (yes; first no)
+V8|memory	no	-	-	-	Memory Bank is a practice the model carries out through a rule file; the harness reads only the rule (instruction-file); settled after coder B (no; first yes)
+V8|system-prompt	yes	system prompt override	-s, --system	Override the default system prompt	
+V8|mcp-server	yes	MCP servers	cline mcp add; MCP settings	cline mcp cline mcp add files --yes -- npx -y @modelcontextprotocol/server-filesyst	a command example; the package name continues "server-filesystem"
+V8|tool-selection	yes	tool policies	SDK tool policies	Disable specific tools entirely when needed	
+V8|lsp-server	yes	LSP through plugins	cline plugin install (typescript-lsp-plugin)	is a good reference for how plugins work. It adds a	a plugin that adds TypeScript navigation from a language server; coder B no; stands: a plugin adds a language server the agent queries
+V8|settings-file	yes	configuration directory	~/.cline (--config)	Configuration directory (default: ~/.cline)	
+V8|permission	yes	auto-approval	--auto-approve; auto-approve settings	Set tool auto-approval for all tools	
+V8|sandbox	yes	sandbox mode	CLINE_SANDBOX	CLINE_SANDBOX | Enable sandbox mode	coder B no; stands: CLINE_SANDBOX enables sandbox mode
+V8|hook	yes	hooks	.cline/hooks/<Event>.sh	The original .clineignore only filtered automatic context loading; the hook script below actively blocks the tool call	the script is .cline/hooks/PreToolUse.sh
+V8|ignore-file	yes	.clineignore	.clineignore	.clineignore filters what Cline loads automatically, but it is not a se	"not a security boundary"; to be deprecated in favour of a hook
+V8|managed-policy	yes	enterprise policy	organization settings	Enterprise policy takes precedence over individual preferences	
+V8|subagent	yes	agent definitions	agents/ (project agent definitions)	agents/ # Project agent definitions	coder B built-in; stands: agents/ holds project agent definitions
+V8|mode	built-in	-	-	-	Plan and Act modes are fixed
+V8|model-choice	yes	model	cline connect (provider, model)	advanced options (provider, model, system prompt, agent mode).	
+V8|plugin	yes	plugins	plugins/ (project plugins); cline plugin install	plugins/ # Project plugins	
+V9|instruction-file	yes	AGENTS.md	AGENTS.md (or CLAUDE.md if present)	add Do not use the painter tool. to AGENTS.md (or CLAUDE.md if present).	
+V9|scoped-rule	yes	files with globs frontmatter	rule files with globs; .claude/rules/	globs: - '**/*.ts' - '**/*.tsx' --- Follow these	a file mentioned from AGENTS.md applies only to matching files
+V9|skill	yes	skills	SKILL.md in a skill directory	Amp loads the rest of SKILL.md only when the skill is invoked.	
+V9|command	yes	plugin commands	amp.registerCommand in a plugin	a command like this one works like a slash command	the example inserts a prompt that starts a skill; settled after coder B (yes; first no)
+V9|memory	no	-	-	-	the one hit is a link to another vendor's page
+V9|system-prompt	no	-	-	-	omitDefaultSystemPrompt belongs to a custom agent definition (mode, subagent); coder B yes; stands: omitDefaultSystemPrompt belongs to a custom agent definition (codebook)
+V9|mcp-server	yes	MCP servers	amp.mcpServers; a skill's mcp.json or mcpServers frontmatter	A skill can define MCP servers in a sibling mcp.json file or in the mcpServers field of its SKILL.md frontmatter.	
+V9|tool-selection	yes	amp.tools.disable	settings	Disable specific tools	
+V9|lsp-server	no	-	-	-	no marker hit
+V9|settings-file	yes	settings.json	~/.config/amp/settings.json	the settings file on your computer, such as ~/.config/amp/settings.json.	
+V9|permission	yes	MCP permissions; dangerouslyAllowAll	amp.mcpPermissions rules with action allow or reject	"action": "allow" }, // Block potentially risky MCP servers	rules that allow or block MCP servers
+V9|sandbox	yes	orbs (cloud sandboxes)	orb as the executor	Cloud sandboxes where each Amp thread gets its own machine with your repo	the user picks the orb as executor; the machine is Amp's; coder B built-in; stands: the user picks an orb (a cloud sandbox) as the executor
+V9|hook	yes	plugin event handlers	amp.on(...) in a plugin	Handle events — amp.on(...) for tool calls, tool results, and agent lifecycle events	hooks are written as plugin code, not a settings entry
+V9|ignore-file	no	-	-	-	no marker hit
+V9|managed-policy	yes	managed settings	Workspace Settings, Managed Settings page; managed-settings.json	This document uses the same amp. keys as managed-settings.json.	
+V9|subagent	yes	custom subagents	defined by plugins	Plugins can define custom agents and custom subagents.	
+V9|mode	yes	custom agents	model selector, Your Agents	A custom agent appears in the model selector under	the next words are a link "Your Agents"
+V9|model-choice	yes	model selector	Settings → Model Selector	under Top Models, you can:	on the Settings → Model Selector page
+V9|plugin	yes	plugins	plugin files (@ampcode/plugin)	Add tools and other behavior with plugins.	
+V10|instruction-file	yes	instructions (AGENTS.md and compatible files)	AGENTS.md, .rules, .cursorrules, ... (first found)	Configure always-on personal and project instructions for Zed Agent with AGENTS.md and compatible project instruc	
+V10|scoped-rule	no	-	-	-	.rules and the other listed files are always-on project instructions (instruction-file)
+V10|skill	yes	skills	.agents/skills/<name>/SKILL.md	set disable-model-invocation: true in that skill's SKILL.md.	
+V10|command	yes	skills as slash commands	skills	Skills can also be invoked by you directly with slash commands.	the same file kind as skill, started by the user; settled after coder B (yes; first no)
+V10|memory	no	-	-	-	no marker hit
+V10|system-prompt	no	-	-	-	the hits describe Zed's own system prompt; no way to replace or extend it found
+V10|mcp-server	yes	MCP servers (context servers)	context_servers in settings.json	"enable_all_context_servers": false, "context_servers": {},	context_servers is Zed's key for MCP servers
+V10|tool-selection	yes	agent profiles' tool availability	profiles in settings.json	Configure Zed Agent profiles for model selection, built-in tool availability, and MCP tool availability.	
+V10|lsp-server	no	-	-	-	language servers serve the editor's own language features
+V10|settings-file	yes	settings.json	~/.config/zed/settings.json	This command always writes to ~/.config/zed/settings.json, which is Zed's settings file	
+V10|permission	yes	tool permissions	agent.tool_permissions (always_allow, always_confirm, ...)	you can configure per-tool permission rules.	
+V10|sandbox	yes	Zed Agent sandboxing	sandboxing settings	Once a tool action is actually running, sandboxing restricts what it can do	
+V10|hook	no	-	-	-	no marker hit
+V10|ignore-file	no	-	-	-	no marker hit
+V10|managed-policy	yes	admin controls	Zed business admin controls	Configure AI, collaboration, and data sharing settings	
+V10|subagent	built-in	-	-	-	subagents are Zed's own; the user sets only agent.subagent_model. External "custom agents" are other ACP agents.; coder B no; stands: subagents are Zed's own; the user sets only the subagent model
+V10|mode	yes	agent profiles	profiles in settings.json	Configure Zed Agent profiles for model selection, built-in tool availability, and MCP tool availability.	the same sentence as tool-selection: a profile bundles tools and model
+V10|model-choice	yes	model; subagent model	default_model; agent.subagent_model	Set agent.subagent_model in settings.json to choose separate model, reasoning, and speed settings.	
+V10|plugin	yes	extensions	Zed extensions	One of the ways you can use MCP servers in Zed is by exposing them as an extension.	extensions also add language servers and agent servers; settled after coder B (yes; first no)
+V11|instruction-file	yes	.goosehints	.goosehints (global and project)	.goosehints is a text file used to provide additional context about yo	"about your project"
+V11|scoped-rule	no	-	-	-	no marker hit
+V11|skill	yes	skills	agents/skills/<name>/SKILL.md	Place a SKILL.md file inside a named subdirectory.	
+V11|command	yes	recipes; custom slash commands	recipe files; slash commands that run recipes	custom slash commands for running recipes	a recipe is a saved, parameterized task the user runs
+V11|memory	built-in	-	-	-	the Memory extension "teaches goose to remember your preferences"; no file the user edits found in the pages read
+V11|system-prompt	yes	system prompt (set or append)	session system-prompt method	mode: "set" replaces goose's base system prompt.	mode: "append" adds an instruction
+V11|mcp-server	yes	extensions (MCP servers)	extensions in config.yaml	SSE transport configuration for MCP.	goose's "extensions" are MCP servers
+V11|tool-selection	no	-	-	-	no marker hit; per-tool levels are permission
+V11|lsp-server	no	-	-	-	no marker hit
+V11|settings-file	yes	config.yaml	~/.config/goose/config.yaml	Provider, model, extensions, and general settings	the description of config.yaml in the list of configuration files
+V11|permission	yes	tool permission levels; approval modes	permission.yaml	Tool permission levels configured via goose configure	
+V11|sandbox	no	-	-	-	no marker hit
+V11|hook	yes	plugin-provided hooks	plugins (~/.agents/plugins/<name>/)	For more about plugin-provided skills, hooks, and update behavior, see the	hooks only as part of plugins; settled after coder B (yes; first no)
+V11|ignore-file	no	-	-	-	no marker hit
+V11|managed-policy	no	-	-	-	the one hit is a model provider's organization policy, not goose's
+V11|subagent	yes	sub-recipes; subagents	--sub-recipe; Summon extension	Specify sub-recipes to include alongside the main recipe.	subagents run through the Summon extension (enabled by default); coder B built-in; stands: sub-recipes are recipes the user writes, run as subagents
+V11|mode	built-in	-	-	-	goose's approval modes (manual, smart, ...) are fixed
+V11|model-choice	yes	model	GOOSE_MODEL in config.yaml	goose Desktop or edit the GOOSE_MODEL variable in your	
+V11|plugin	yes	plugins	~/.agents/plugins/<plugin-name>/	Installed plugins are stored under ~/.agents/plugins/<plugin-name>/.	
+V12|instruction-file	yes	AGENTS.md; instructions	AGENTS.md; instructions in opencode.json	OpenCode loads them alongside discovered AGENTS.md files.	CLAUDE.md as a fallback
+V12|scoped-rule	no	-	-	-	the one hit is unrelated code
+V12|skill	yes	skills	.opencode/skills/<skill-id>/SKILL.md	Put a SKILL.md file in .opencode/skills/<skill-id> and describe when to	
+V12|command	yes	commands	.opencode/commands/*.md	Create .opencode/commands/review.md to turn a prompt into /review	
+V12|memory	no	-	-	-	no marker hit
+V12|system-prompt	no	-	-	-	instructions are added to the system prompt (instruction-file); an agent's "system" field is subagent or mode
+V12|mcp-server	yes	MCP servers	mcp in opencode.json	"mcp" : { "servers" : { "my-server" : {	
+V12|tool-selection	no	-	-	-	the hits are model capability flags; no tool list found in the pages read
+V12|lsp-server	no	-	-	-	the one hit says lsp is not a current permission action; no LSP configuration found in the pages read
+V12|settings-file	yes	opencode.json(c)	opencode.jsonc in the project; global config	Create opencode.jsonc in your project to configure OpenCode.	
+V12|permission	yes	permissions	permissions (action, resource) in config and agents	permissions : - action : edit resource : "*"	
+V12|sandbox	no	-	-	-	the one hit says providers' rules "do not sandbox plugin code"
+V12|hook	yes	plugin hooks	hooks in a plugin	Both hooks run for every request a session issues.	hooks are written as plugin code
+V12|ignore-file	no	-	-	-	no marker hit
+V12|managed-policy	yes	system directory; managed preferences	/etc/opencode; ai.opencode.managed (MDM)	OpenCode also reads managed preferences that MDM tools deploy for the ai.opencode.managed domain.	
+V12|subagent	yes	agents (mode: subagent)	agents/*.md; agent in opencode.json	"mode" : "subagent" , "system" : "Focus on correctness, security	an agent file with mode: subagent
+V12|mode	yes	primary agents	agent in opencode.json (mode: primary)	Choose the primary agent used when a session does not select one explicitly.	the same agent file kind; mode primary or subagent
+V12|model-choice	yes	model	model in opencode.json	Set the default model in provider/model format.	
+V12|plugin	yes	plugins	plugins/ (project, global, system)	it loads agents/ , commands/ , skills/ , and plugins/ for every user on the machine	
+V13|instruction-file	yes	AGENTS.md	AGENTS.md	title='Configure AGENTS.md'> So Droid follows your repository conventions.	
+V13|scoped-rule	no	-	-	-	the hits are GitHub workflow path filters
+V13|skill	yes	skills	.factory/skills/<name>/SKILL.md	repository-specific review guidelines by creating .factory/skills/review-guidelines/SKILL.md	
+V13|command	yes	custom slash commands	commands folder	Learn how to create custom slash commands	
+V13|memory	yes	automation memory files	automation memory (listed and edited through the API)	Edit an automation memory file	memory of scheduled automations; the user lists and edits the files
+V13|system-prompt	yes	output styles	.factory/output-styles/<name>.md	Customize how Droid structures and writes interactive	
+V13|mcp-server	yes	MCP servers	droid mcp add; /mcp	(droid mcp add or /mcp)	
+V13|tool-selection	yes	enabled and disabled tools	enabled_tools, disabled_tools	autonomy=Autonomy.MEDIUM, disabled_tools={"Execute"}, )	SDK options
+V13|lsp-server	no	-	-	-	no marker hit
+V13|settings-file	yes	settings.json	~/.factory/settings.json	add "cloudItemPull": true to ~/.factory/settings.json on the receiving computer.	
+V13|permission	yes	permission rules; autonomy levels	permission rules in settings	Run droid rules check after editing settings.	also Auto Low / Medium / High autonomy
+V13|sandbox	yes	sandbox	sandbox settings	A permission rule or the sandbox denied a file the command writes	
+V13|hook	yes	hooks	.factory/hooks.json	Hooks run shell commands at defined lifecycle events.	
+V13|ignore-file	no	-	-	-	the one hit excludes files from the GitHub review action
+V13|managed-policy	yes	organization-managed settings	Enterprise Controls; hierarchical settings	Configure organization-managed settings.	
+V13|subagent	yes	custom droids	custom droids (subagents), /droids	folders for skills, standalone instructions, hooks, pinned plugin references, custom droids, and commands.	delegated to with /droids
+V13|mode	yes	agent profiles	custom Agent Profile (model, Environment, credentials)	create a custom Agent Profile	the profile sets the model, environment and credentials a session runs with
+V13|model-choice	yes	model	/model; model in settings	| /model | Switch between AI models	
+V13|plugin	yes	plugins	droid plugin install; /plugins	bundles of commands, droids, skills, and hooks as	the next word is a link, "Plugins"
+V14|instruction-file	yes	rules; AGENTS.md; GEMINI.md	<dir>/AGENTS.md, <dir>/.agents/rules/*.md	Rules rules/*.md , AGENTS.md , GEMINI.md Always on, file-scoped, or @ -mentioned	one rule file kind with several triggers
+V14|scoped-rule	yes	rules (glob trigger)	.agents/rules/*.md with globs	globs : "*.ts, *.tsx" # Required for glob	the model_decision trigger needs a description
+V14|skill	yes	skills	skills/<name>/SKILL.md; ~/.gemini/skills/	skills/<name>/SKILL.md Type / or let the agent load automatically	
+V14|command	yes	rules started by @-mention	rules/*.md	Always on, file-scoped, or @ -mentioned	the same rule file kind, started by the user; settled after coder B (yes; first no)
+V14|memory	no	-	-	-	no marker hit
+V14|system-prompt	no	-	-	-	the hits describe what Antigravity puts in its own system prompt
+V14|mcp-server	yes	MCP servers	mcp_config.json	MCP servers mcp_config.json Connect with MCP configuration External tools, APIs, and	
+V14|tool-selection	yes	tool allowlists	in agent definitions	prompts, model tiers, and tool allowlists that can run as background subagents or as your primary session agent.	
+V14|lsp-server	no	-	-	-	no marker hit
+V14|settings-file	yes	settings.json	~/.gemini/config/, .agents/	The following example configures sandbox allow and deny rules in settings.json	
+V14|permission	yes	permission rules (allow, ask, deny)	permissions in settings.json	"ask" : [ "command(git push)" ], "deny" : [ "write_file(.env)" ] } } These are the ru	
+V14|sandbox	yes	sandbox	sandbox rules in settings.json	rm -rf and sudo commands are blocked on POSIX shells	
+V14|hook	yes	hooks	~/.gemini/config/hooks.json; .agents/hooks.json	Hooks hooks.json Edit hooks JSON Shell commands triggered on agent lifecy	
+V14|ignore-file	no	-	-	-	no marker hit
+V14|managed-policy	yes	organization policies	organization policies	organization policies requiring outside-workspace file review still apply	
+V14|subagent	yes	agents (subagents)	agent definitions	prompts, model tiers, and tool allowlists that can run as background subagents or as your primary session agent.	the same definition as mode
+V14|mode	yes	agents as the primary session agent	agent definitions; --mode=plan	prompts, model tiers, and tool allowlists that can run as background subagents or as your primary session agent.	the same definition as subagent
+V14|model-choice	yes	model	/model; customModelsConfig	customModelsConfig : Adds models to /model when you use a Gemini API key	
+V14|plugin	yes	plugins	/plugin	Installable bundles of skills, rules, subagents, hooks, and MCP servers.	
+V15|instruction-file	yes	AGENTS.md; rules	AGENTS.md; .cursor/rules/	AGENTS.md is a simple markdown file for defining agent i	"agent instructions"; rules in .cursor/rules/ are seen at the start of every conversation
+V15|scoped-rule	yes	rules (Apply to Specific Files)	.cursor/rules/	| Apply to Specific Files | When file matches a specified pattern |	one rule file kind with four triggers; settled after coder B (yes; first no)
+V15|skill	yes	skills	SKILL.md	Skills are defined in a SKILL.md file and can include domain knowledge, custom workflows	
+V15|command	yes	commands	~/.cursor/commands/	| ~/.cursor/commands/ | Yes | Yes | No | Yes |	a row of the table of configuration a worker loads
+V15|memory	no	-	-	-	the hits are an Agent SDK reference for agents you build and a note on workers' memory files; coder B yes; stands: the memory page belongs to agents built with the Agent SDK; nothing says the user reads or edits it
+V15|system-prompt	no	-	-	-	the "always-on system prompt" belongs to the Agent SDK for agents you build; coder B yes; stands: the Agent SDK's instructions are an agent definition's own prompt (codebook)
+V15|mcp-server	yes	MCP servers	~/.cursor/mcp.json	| ~/.cursor/mcp.json | Yes | Yes | No | Command and loopback URL servers, read when the w	
+V15|tool-selection	no	-	-	-	no marker hit
+V15|lsp-server	no	-	-	-	no marker hit
+V15|settings-file	yes	settings.json; config.toml	user settings.json; config.toml	Open your user settings.json file	
+V15|permission	yes	permissions.allow	permissions in settings; sandbox.json	add Read(...) entries to permissions.allow for the allowlist; sandbox.json overrides both.	
+V15|sandbox	yes	sandbox	sandbox.json; [sandbox] in config.toml	Set disableTmpWrite to true in sandbox.json to turn off temp writes in both modes.	
+V15|hook	yes	hooks	~/.cursor/hooks.json	| ~/.cursor/hooks.json | Yes | Yes | No | Yes |	
+V15|ignore-file	yes	.cursorignore	.cursorignore	.cursorignore can hide files from the agent.	
+V15|managed-policy	yes	team read policy	Team Settings > Security & automation	Admins on Enterprise plans can set a read policy for the team in	settled after coder B (yes; first no)
+V15|subagent	yes	subagents	~/.cursor/agents/	and you can define your own. See the	the sentence before names the built-in subagents
+V15|mode	built-in	-	-	-	"Agent mode" and run modes are fixed
+V15|model-choice	yes	model picker	model picker dropdown	Use the model picker dropdown at the top of the chat input to switch models	
+V15|plugin	yes	plugins	~/.cursor/plugins/; marketplaces	Plugins package rules, skills, agents, commands, MCP servers, and hooks into distributable bund	
+V16|instruction-file	yes	AGENTS.md	AGENTS.md	muse init seeds your project's agent rules. It writes a single AGENTS.md into the current directory.	
+V16|scoped-rule	no	-	-	-	no marker hit
+V16|skill	yes	skills	<repo>/.agents/skills/<skill-id>/SKILL.md	skills committed to a repo under <repo>/.agents/skills/<skill-id>/SKILL.md, shared with anyone who clones it.	
+V16|command	yes	workflows	.agents/workflows/<name>.js; muse workflows save	Save it at project scope to write .agents/workflows/review-change.js	saved workflows are scripts the user runs by name; coder B built-in; stands: saved workflows are scripts the user writes and saves
+V16|memory	yes	project and personal memory	<repo>/.agents/memory/ (MEMORY.md)	committed to the repo under <repo>/.agents/memory/, shared with everyone who clones it.	
+V16|system-prompt	no	-	-	-	the hits describe prompting the Muse models through the API
+V16|mcp-server	yes	MCP servers	mcp_servers in the settings file	Declare servers in the mcp_servers block of your	
+V16|tool-selection	yes	tools, disallowedTools	agent definitions	A child can narrow that toolset through its	the next words are a link, "agent definition"
+V16|lsp-server	no	-	-	-	no marker hit
+V16|settings-file	yes	settings.json	~/.config/muse/settings.json	Set agents.execution_capacity from 1 through 64 in settings.json to change the limit.	
+V16|permission	yes	approval modes; permission profiles	--approval-mode; permissions in settings	Set the mode at launch with --approval-mode	
+V16|sandbox	yes	sandbox	permission profiles' sandbox	a shell write to the same path fails read-only at the sandbox.	
+V16|hook	yes	hooks	<project-root>/.muse/hooks.json; user settings	committed to the repo at <project-root>/.muse/hooks.json.	
+V16|ignore-file	no	-	-	-	no marker hit
+V16|managed-policy	yes	enterprise-managed configuration	managed hooks file; managed agent definitions	the managed hooks file controls what executes.	a managed agent definition can't be replaced by others
+V16|subagent	yes	custom agents	agent definitions	own instructions, model, reasoning effort and tools, define	the next words are a link, "custom agents"
+V16|mode	built-in	-	-	-	the four permission profiles (Ask me, Auto-review, Unrestricted, Read-only) are fixed; settled after coder B (built-in; first yes)
+V16|model-choice	yes	model; effort	default model in settings; /models; /effort	is_default marks the default model.	
+V16|plugin	yes	plugin bundles	enabled plugins	Plugin: skills contributed by enabled plugin bundles.	
+V17|instruction-file	yes	AGENTS.md	AGENTS.md (root; subfolders on touch)	| AGENTS.md (root) | a section provider reading the file |	a row of the parity table; a subfolder's AGENTS.md loads when a file there is touched
+V17|scoped-rule	no	-	-	-	the subfolder AGENTS.md loaded on touch is coded as instruction-file under a folder
+V17|skill	yes	skills	skill discovery	Invocation controls shared by skill discovery consumers.	the policy includes whether the model may start a skill
+V17|command	built-in	-	-	-	slash commands of the IM session package are built in; operators set who may use them; settled after coder B (built-in; first no)
+V17|memory	no	-	-	-	memory comes from third-party MCP servers
+V17|system-prompt	yes	system prompt sections	ctx.systemPrompt.section() in a plugin	| System prompt configurability | ctx.systemPrompt.section() with ordering and scope-local shadowing |	written as plugin code
+V17|mcp-server	yes	MCP servers	MCP server manager	The Web and Desktop profiles also mount the	the next words are a link, "MCP server manager"
+V17|tool-selection	yes	tool exclude lists	exclude patterns in configuration	(exclude: [mcp_*] must stay legal in a deployment that loads no MCP tools	coder B no; stands: exclude patterns restrict the tool set
+V17|lsp-server	yes	local language servers	LSP plugin configuration	One configured local language server and its host bounds.	
+V17|settings-file	yes	profile patch files	per-launch profile patch files	Ordered per-launch profile patch files, resolved and checked at plugin load.	
+V17|permission	yes	approval policy	approval in a preset	The display label a client shows for this preset	the preset's approval: ApprovalPolicy field
+V17|sandbox	yes	sandbox policy	ctx.sandboxPolicy (workspace-write default)	The sandbox policy — the default mode and fallback workspace-write root — is NOT here	
+V17|hook	yes	hooks	a Codex hooks.json path; mod hooks	Path to a Codex hooks.json. Process-level: read once at load	
+V17|ignore-file	no	-	-	-	no marker hit
+V17|managed-policy	no	-	-	-	no marker hit
+V17|subagent	yes	custom subagent compositions	plugin compositions	Custom subagent compositions must update model-selection settings and register discovery through main entries.	from an upgrade guide; settled after coder B (yes; first built-in)
+V17|mode	built-in	-	-	-	profiles (sdk, web, desktop) are the harness's own compositions; patch files are settings; coder B no; stands: the profiles are the harness's own compositions
+V17|model-choice	yes	default model	plugin configuration	Default model selection supplied by plugin configuration.	
+V17|plugin	yes	plugins	dsh-plugin repositories	topic to your plugin repository for discoverability.	
+V18|instruction-file	yes	AGENTS.md	AGENTS.md (user, project, sub-directories)	The CLI loads AGENTS.md files into context to follow user and project-specific age	
+V18|scoped-rule	no	-	-	-	AGENTS.md in sub-directories loads when files there are read (instruction-file under a folder)
+V18|skill	yes	skills	SKILL.md; skill_paths in config.toml	Write SKILL.md files to add reusable workflows and custom slash commands to Vibe Code	
+V18|command	yes	custom slash commands (as skills)	skills	Custom slash commands Skills are the recommended way to add your own slash	the same file kind as skill, started by the user
+V18|memory	no	-	-	-	no marker hit
+V18|system-prompt	yes	system prompt	system_prompt_id (a Markdown file in ~/.vibe/prompts)	System prompt to use. Set it to the name of a Markdown file in ~/.vibe/p	
+V18|mcp-server	yes	MCP servers	mcp_servers in config.toml	Add Model Context Protocol servers under mcp_servers.	
+V18|tool-selection	yes	disabled tools	disabled_tools in an agent	disabled_tools = ["edit", "write_file"] [tools.bash] permission = "ask"	
+V18|lsp-server	no	-	-	-	no marker hit
+V18|settings-file	yes	config.toml	~/.vibe/config.toml	It writes ~/.vibe/config.toml only when you save a setting	
+V18|permission	yes	approval policy; tool permissions	approval policy; [tools.<name>] permission	use the ask approval policy to review those too.	
+V18|sandbox	built-in	-	-	-	Vibe has no sandbox of its own ("run Vibe in a sandbox"); Vibe Code Web runs in a remote sandbox
+V18|hook	yes	hooks	hooks.toml	Hooks are declared in hooks.toml.	
+V18|ignore-file	no	-	-	-	sensitive_patterns ask for approval before a matching file is read (permission); nothing hides paths; settled after coder B (no; first yes)
+V18|managed-policy	yes	admin config	admin-managed settings	Admin-managed settings are read-only in /config: users can't edit or reset them.	
+V18|subagent	yes	custom agents; custom subagents	~/.vibe/agents/, ./.vibe/agents/	Create custom agents in ~/.vibe/agents/ (user-level) or	
+V18|mode	yes	custom agents as the starting agent	default_agent	Set default_agent to choose the agent every session star	the same agent files as subagent
+V18|model-choice	yes	model	active_model; /model	active model at any time inside the CLI with /config or /model.	
+V18|plugin	yes	plugins	~/.vibe/plugins/<name>/	What a plugin can ship #### Skills Place each skill in skills/<skill-name>/SKILL.md.	plugins also ship knowledge folders (KNOWLEDGE.md)
+V19|instruction-file	yes	context files (AGENTS.md, CLAUDE.md)	AGENTS.md, CLAUDE.md	Disables AGENTS.md and CLAUDE.md discovery.	the --no-context-files flag
+V19|scoped-rule	no	-	-	-	no marker hit
+V19|skill	yes	skills	user or project skills directory, SKILL.md	Directories containing SKILL.md are discovered recursive	
+V19|command	yes	prompt templates	prompt templates under .pi	extensions, skills, prompt templates, themes, and system-prompt files under .pi	also commands registered by extensions (pi.registerCommand)
+V19|memory	no	-	-	-	no marker hit
+V19|system-prompt	yes	system prompt files; --append-system-prompt	system-prompt files under .pi; --append-system-prompt	pi --append-system-prompt ./instructions.md	
+V19|mcp-server	yes	MCP servers	~/.pi/agent/mcp.json; pi mcp add	| pi mcp add <server> [options] -- <command> [args...] | Add or replace	MCP comes from a built-in extension
+V19|tool-selection	yes	tools, noTools, excludeTools	SDK options; --tools allowlist; defaultTools in settings	tools, noTools, excludeTools, and customTools control the active tool set.	
+V19|lsp-server	no	-	-	-	the one hit lists language servers among child processes
+V19|settings-file	yes	settings.json	~/.pi/agent/settings.json; .pi/settings.json	add it to the default tools in ~/.pi/agent/settings.json or a project's .pi/settings.json	
+V19|permission	no	-	-	-	no permission rules; "permission gates" are an example use of extensions (hook)
+V19|sandbox	yes	isolated environment	a container or the gondolin extension	or keep Pi on the host and route selected tools into an isolated environment	the example extension routes tools into a micro-VM; settled after coder B (built-in; first no)
+V19|hook	yes	extension event handlers	pi.on(...) in an extension	pi.on("session_before_compact", async (event, ctx) => {	hooks are written as extension code
+V19|ignore-file	no	-	-	-	no marker hit
+V19|managed-policy	no	-	-	-	no marker hit
+V19|subagent	no	-	-	-	an example extension spawns sub-agents; no definition of a further agent is described; settled after coder B (no; first yes)
+V19|mode	no	-	-	-	the hits are a Nix profile and model registry code
+V19|model-choice	yes	model	default model in settings	Save the selected default model or scoped model configuration to settings	
+V19|plugin	yes	Pi packages; extensions	pi install; --extension	pi install npm:@scope/package	packages bundle extensions, skills, prompt templates and themes
+V20|instruction-file	yes	AGENTS.md	~/.zcode/AGENTS.md; project AGENTS.md	Global user instructions ~/.zcode/AGENTS.md Personal preferences and collaboration habits shared acro	
+V20|scoped-rule	no	-	-	-	the one hit is unrelated
+V20|skill	yes	skills	SKILL.md	reusable set of working instructions, usually written as a SKILL.md file that describes when to use it	
+V20|command	yes	commands; workflows	.zcode/commands/<name>.md, .agents/commands; .zcode/workflows/	ZCode also reads the .agents/commands directory. You can write command files directly	
+V20|memory	yes	memory	MEMORY.md index and memory files	it writes a short Markdown file and updates the MEMORY.md index.	
+V20|system-prompt	no	-	-	-	"whose body is the system prompt" describes a subagent file (subagent)
+V20|mcp-server	yes	MCP servers	.zcode MCP settings; .agents/mcp.json	any server in .zcode makes .agents/mcp.json ignored entirely; Settings always writes to .zcode	
+V20|tool-selection	yes	tools / disallowedTools; allowed-tools	subagent and command frontmatter	tools / disallowedTools Allowed / blocked tool lists	
+V20|lsp-server	no	-	-	-	no marker hit
+V20|settings-file	yes	config.json	~/.zcode/cli/config.json; <project>/.zcode/config.json	~/.zcode/cli/config.json Apply to all projects of the current user	settled after coder B (no; first yes)
+V20|permission	yes	permission modes	Ask before changes, Autonomous mode, Full access	Ask before changes Default: confirms before file edits and commands	coder B built-in; stands: approval modes are coded permission even when fixed (codebook)
+V20|sandbox	built-in	-	-	-	a sandbox is mentioned ("hooks ... can run outside of the sandbox"); nothing the user configures found; coder B no; stands: a sandbox is mentioned; nothing the user configures
+V20|hook	yes	hooks	hooks (PreToolUse and other events)	For example, blocking writes to .env at PreToolUse	
+V20|ignore-file	no	-	-	-	no marker hit
+V20|managed-policy	no	-	-	-	no marker hit
+V20|subagent	yes	subagents	<name>.md with frontmatter	a Markdown file with frontmatter whose body is the system prompt.	
+V20|mode	built-in	-	-	-	Plan mode and the permission modes are fixed
+V20|model-choice	yes	model	subagent model; model picker	Model: follows ZCode Agent's current model unless set	
+V20|plugin	yes	plugins	.zcode-plugin/plugin.json	.zcode-plugin/plugin.json (recommended) → .claude-plugin/plugin.json (Claude Code compatible).	
+V21|instruction-file	yes	AGENTS.md	AGENTS.md from project root to working directory; .kimi/AGENTS.md	${KIMI_AGENTS_MD}	the system prompt variable for AGENTS.md contents merged from the project root to the working directory (the docs' Chinese table)
+V21|scoped-rule	no	-	-	-	the hits are the Glob tool
+V21|skill	yes	Agent Skills	<name>/SKILL.md; flat .md skills	In addition to the canonical <name>/SKILL.md subdirectory layout, a single .md file placed directly i	
+V21|command	yes	skills as slash commands	/skill:<name>	The /skill:<name> slash command lets you save commonly used prompt templates as skills	the same file kind as skill, started by the user
+V21|memory	no	-	-	-	no marker hit
+V21|system-prompt	no	-	-	-	system_prompt_path belongs to an agent file (mode, subagent)
+V21|mcp-server	yes	MCP servers	kimi mcp add	Add an MCP server configuration.	
+V21|tool-selection	yes	allowed_tools	agent YAML	in your agent YAML allowed_tools	
+V21|lsp-server	no	-	-	-	no marker hit
+V21|settings-file	yes	config.toml	~/.kimi/config.toml	Load configuration file (default ~/.kimi/config.toml)	
+V21|permission	yes	approval; YOLO mode	--yolo; default_yolo	Add --yolo option to automatically approve all actions	
+V21|sandbox	no	-	-	-	no marker hit
+V21|hook	yes	hooks	[[hooks]] in config.toml	configure [[hooks]] in config.toml to run custom shell commands at 13 life	"13 lifecycle events"
+V21|ignore-file	no	-	-	-	no marker hit
+V21|managed-policy	no	-	-	-	no marker hit
+V21|subagent	yes	subagents	subagents in an agent file	| subagents | Subagent definitions | No |	
+V21|mode	yes	custom agent file	--agent-file PATH	| --agent-file PATH | Use custom agent file |	the agent file sets the main agent's system prompt and tools
+V21|model-choice	yes	model	/model; config.toml	Use the /model command to select model and set thinking mode	
+V21|plugin	yes	plugins	kimi plugin	Manage plugins (Beta)	
+V22|instruction-file	yes	QWEN.md	QWEN.md at the repository root, folders and ~/.qwen	Put this template in QWEN.md at your repository root	@ references also add QWEN.md from the file's folders
+V22|scoped-rule	yes	path-gated skills	paths: globs in SKILL.md	add a paths: list of glob patterns. The Skill stays out of the model’s	a skill offered only when matching files are in play; coder B no; stands: a skill with paths: globs stays out of the context unless matching files are in play
+V22|skill	yes	Skills	SKILL.md	Custom skill definitions for specialized tasks	
+V22|command	yes	workflows	.qwen/workflows/<name>.js (project and user)	repo/.qwen/workflows/review.js ~/.qwen/workflows/review.js The nearest definition wins.	
+V22|memory	yes	auto-memory	~/.qwen/projects/<project>/memory/ (MEMORY.md index)	Auto-memory files live at ~/.qwen/projects/<project>/memory/ .	"you can open, edit, or delete any file at any time"
+V22|system-prompt	yes	system prompt flags; output styles	--system-prompt, --append-system-prompt; /output-style	--append-system-prompt is applied after the built-in prompt and loaded memory	
+V22|mcp-server	yes	MCP servers	mcpServers in settings.json; qwen mcp add	Server-specific configuration ( mcpServers )	
+V22|tool-selection	yes	tool lists	tools, disallowedTools; MCP tool filtering	disallowedTools and permissions.deny remain additional blocklists	
+V22|lsp-server	yes	LSP servers	.lsp.json in the project root	LSP server configuration is done through .lsp.json files in your project root directory	
+V22|settings-file	yes	settings.json	~/.qwen/settings.json; .qwen/settings.json	Configure via settings.json vs qwen mcp add	
+V22|permission	yes	approval modes; permissions	permissions.allow/deny; /approval-mode	In the default approval mode Qwen also asks before each team write	
+V22|sandbox	yes	sandboxing	tools.sandbox; QWEN_SANDBOX; Seatbelt profiles	tools.sandbox in your settings.json (e.g., {"tools": {"sandbox": true}} ).	
+V22|hook	yes	hooks	hooks in settings and in skills	$QWEN_SKILL_ROOT is set to the Skill’s own directory, so hook commands can reference files shipped alongside SKILL.md .	
+V22|ignore-file	yes	.qwenignore	.qwenignore; custom ignore files	Respect .qwenignore and configured custom ignore files when searching.	
+V22|managed-policy	yes	system settings	/etc/qwen-code/settings.json; system-defaults.json	System settings file Linux： /etc/qwen-code/settings.json	system settings override user settings
+V22|subagent	yes	subagents	/agents; agent files	This shows all available subagents and lets you create new ones.	
+V22|mode	built-in	-	-	-	approval modes are fixed; Seatbelt profiles are sandbox profiles
+V22|model-choice	yes	model; fast model	model and fastModel in settings.json; /model	fastModel setting configured in settings.json or with /model --fast .	
+V22|plugin	yes	extensions	qwen-extension.json	To see which extensions provide subagents, check the extension’s qwen-extension.js	"qwen-extension.json"
+V23|instruction-file	no	-	-	-	no marker hit; the prompts live in the agent config's templates (system-prompt)
+V23|scoped-rule	no	-	-	-	no marker hit
+V23|skill	no	-	-	-	no marker hit
+V23|command	no	-	-	-	no marker hit
+V23|memory	no	-	-	-	no marker hit
+V23|system-prompt	yes	prompt templates	system_template, instance_template in the agent config YAML	agent: system_template: | Your response must contain exactly ONE bash code block.	found by search; the M6 marker missed "system_template"; coder B no; stands: system_template replaces the default system prompt
+V23|mcp-server	no	-	-	-	no marker hit
+V23|tool-selection	no	-	-	-	no marker hit; the agent has one tool, bash
+V23|lsp-server	no	-	-	-	no marker hit
+V23|settings-file	yes	global settings; config files	.env global settings; mini.yaml	to configure the mini agent's global settings (API keys, default model, etc.).	
+V23|permission	built-in	-	-	-	an interactive agent class asks before running commands; no rules the user writes; coder B no; stands: the interactive agent class confirms before running; nothing the user writes
+V23|sandbox	yes	environments	docker/podman, singularity/apptainer, bubblewrap, contree	Supports local environments, docker/podman, singularity/apptainer, bublewrap, contree, and	the user picks the environment class
+V23|hook	no	-	-	-	no marker hit
+V23|ignore-file	no	-	-	-	no marker hit
+V23|managed-policy	no	-	-	-	no marker hit
+V23|subagent	no	-	-	-	"agent class" is the Python class of the main agent, not a further agent
+V23|mode	yes	named agent config files	custom directory of agent config files	Set a custom directory for agent config files in addition to the builtin ones	a named config sets the templates, model and environment; coder B no; stands: a named config file, picked by the user, sets the main run's templates, model and environment
+V23|model-choice	yes	model	MSWEA_MODEL_NAME; model in the config	Default model name	
+V23|plugin	no	-	-	-	no marker hit
+V24|instruction-file	yes	context files (.hermes.md, AGENTS.md, CLAUDE.md, .cursorrules)	.hermes.md / HERMES.md; AGENTS.md (working directory)	Project-specific instructions (highest priority)	the row for .hermes.md / HERMES.md
+V24|scoped-rule	no	-	-	-	.cursor/rules/*.mdc are read from the working directory only, as always-on context; coder B yes; stands: .cursor/rules are read from the working directory as always-on context, with no condition
+V24|skill	yes	skills	~/.hermes/skills/ (SKILL.md); Skills Hub	You can add more from the Skills Hub, or write your own.	
+V24|command	yes	skills as slash commands	~/.hermes/skills/	every installed skill becomes a slash command automatically	the same file kind as skill, started by the user; settled after coder B (yes; first no)
+V24|memory	yes	persistent memory	~/.hermes/memories/ (MEMORY.md, USER.md)	memories/ # Persistent memory (MEMORY.md, USER.md)	
+V24|system-prompt	yes	SOUL.md (agent identity)	~/.hermes/SOUL.md	Give the agent an identity | hermesHomeFiles."SOUL.md" | "You are a terse ops assistant."	SOUL.md fills slot 1 of the system prompt
+V24|mcp-server	yes	MCP servers	mcp_servers in ~/.hermes/config.yaml	Add to ~/.hermes/config.yaml mcp_servers:	
+V24|tool-selection	yes	toolsets	platform_toolsets, agent.disabled_toolsets	writes an explicit platform_toolsets.cli list plus agent.disabled_toolsets, so nothing you didn't choose ever loads	
+V24|lsp-server	yes	LSP integration	hermes lsp	Manage Language Server Protocol integration (semantic diagnostics for write_file/p	"write_file/patch"
+V24|settings-file	yes	config.yaml	~/.hermes/config.yaml	Non-secret settings → ~/.hermes/config.yaml	
+V24|permission	yes	command approvals; write safety	approval prompt; HERMES_YOLO_MODE; HERMES_WRITE_SAFE_ROOT	goes through the same approval prompt the agent's terminal tool uses.	coder B no; stands: approvals.mode and the command approval prompt
+V24|sandbox	yes	terminal backends (sandboxes)	Docker, Daytona workspace, Vercel Sandbox, plugins	gets its own fresh sandbox, created on its first terminal/file call	
+V24|hook	yes	lifecycle hooks	Python plugins; gateway hooks	A lifecycle hook (pre/post LLM, session start/end, tool filter)	
+V24|ignore-file	no	-	-	-	no marker hit
+V24|managed-policy	yes	managed scope	a system-level managed directory	An administrator can pin specific config and secret values that a standard user cannot override	settled after coder B (yes; first no)
+V24|subagent	built-in	-	-	-	delegate_task subagents are Hermes's own; the user sets delegation.provider and delegation.model; coder B yes; stands: delegate_task subagents are Hermes's own; no user definition found
+V24|mode	yes	profiles	hermes profile (a separate agent home)	bring over a single agent with hermes profile import	a profile has its own SOUL.md, config, memories and skills; coder B no; stands: a profile is a separate agent home the user picks
+V24|model-choice	yes	model	hermes model; config.yaml	the same provider/model you picked in hermes model.	
+V24|plugin	yes	plugins	Python plugins	For most custom tool creation, start with plugins.	
+V25|instruction-file	yes	AGENTS.md; instructions	AGENTS.md; "instructions" in kilo.jsonc	AGENTS.md: Works identically in Kilo Code	"instructions" lists further files loaded every session
+V25|scoped-rule	no	-	-	-	Cursor .mdc rules migrate to .kilo/rules/*.md with the frontmatter (globs) removed
+V25|skill	yes	skills	SKILL.md	Load specialized domain knowledge from SKILL.md files	
+V25|command	yes	workflows as slash commands	.kilo/commands/, ~/.config/kilo/commands/	are Markdown files stored as slash commands in .kilo/commands/	
+V25|memory	yes	project memory	Kilo's global data directory, per-project folder; /memory	Kilo stores project memory outside your repository, under Kilo's global data directory in a per-project folder	/memory inspect reveals the files
+V25|system-prompt	no	-	-	-	"the markdown body is your system prompt" describes an agent file (subagent, mode)
+V25|mcp-server	yes	MCP servers	"mcp" in kilo.json	Each server has a unique name that you can reference in prompts.	the next words are a JSON block "mcp": {...}
+V25|tool-selection	no	-	-	-	an agent's permission entries are permission rules (coded there); no tool list found; settled after coder B (no; first yes)
+V25|lsp-server	yes	language servers	lsp in kilo.json	Language server configuration (true, false, or server-specific entries)	
+V25|settings-file	yes	kilo.json	./kilo.json, ./.kilo/kilo.json, ~/.config/kilo	./kilo.json or ./.kilo/kilo.json	
+V25|permission	yes	permissions	permission in kilo.json and agents	an allow rule to your config so future matching calls are auto-approved	
+V25|sandbox	yes	Cloud Agent sandbox	Cloud Agent settings, Default sandbox	You can set a default sandbox for your owner account (personal or organization) and override it per repository	settled after coder B (yes; first no)
+V25|hook	yes	plugin hooks	a plugin module's hooks	ugin is a module that exports a function returning a set of	the next words are a link, "hooks"; hooks are written as plugin code
+V25|ignore-file	yes	.kilocodeignore	.kilocodeignore (converted to permission deny rules)	The IgnoreMigrator automatically converts .kilocodeignore patterns into permission deny rules on read and edit	
+V25|managed-policy	yes	organization/MDM-managed config	organization or MDM-managed config	or organization/MDM-managed config.	the page read does not say whether users can override it; enterprise MCP controls are a proposal
+V25|subagent	yes	agents (mode: subagent)	.kilo/agents/*.md	Use mode: subagent for helper agents that shouldn't be directly selectable by users	
+V25|mode	yes	agents (mode: primary)	.kilo/agents/*.md	Customizable agents (.kilo/agents/*.md) replacing the modes system	the same agent files as subagent
+V25|model-choice	yes	model	"model" in kilo.json	Then set your default model:	
+V25|plugin	yes	plugins	plugin modules	ugin is a module that exports a function returning a set of	also the Kilo Marketplace of MCP servers and skills
+V26|instruction-file	yes	context files (AGENTS.md, RULES.md, CLAUDE.md)	AGENTS.md, RULES.md; contextFiles.extra	discovered project instructions (such as AGENTS.md and RULES.md)	subagents receive RULES.md and CLAUDE.md, not AGENTS.md
+V26|scoped-rule	yes	stream rules	stream rules (TTSR)	A stream rule watches what the model writes, both its replies and the arguments of its tool calls, for a pattern you define.	the condition is the model's own output; the correction is handed to the model, which tries again
+V26|skill	yes	skills	~/.omp/agent/skills/, ~/.agents/skills/	Copy or symlink personal skills into ~/.omp/agent/skills/ (or ~/.agents/skills/).	
+V26|command	yes	prompt templates	prompt templates	Reusable /commands and one-word mode triggers such as ultrathink	the one-word keywords are built in
+V26|memory	yes	cross-session memory	memory.backend (off by default); /memory	backend (memory.backend, off by default) when you want omp to retain facts across sessions.	/memory mm history shows how a fact changed
+V26|system-prompt	yes	SYSTEM.md, APPEND_SYSTEM.md	.omp/ or ~/.omp/agent/	Adds your text after omp's built-in instructions. Use this in most cases.	
+V26|mcp-server	yes	MCP servers	~/.omp/agent/mcp.json, .omp/mcp.json	Add personal MCP servers to ~/.omp/agent/mcp.json.	
+V26|tool-selection	yes	agent tools	tools in a subagent's frontmatter	tools: [] gives the agent no built-in tools.	
+V26|lsp-server	yes	language servers	lsp.* settings	omp queries language servers over LSP	
+V26|settings-file	yes	config.yml	~/.omp/agent/config.yml; /settings	Configure update behavior in /settings under Startup & Updates or in ~/.omp/agent/config.yml	
+V26|permission	yes	approval modes; restricted folders; tool interceptor	/settings → Approvals; tools.restrictedFolders; toolInterceptor	toolInterceptor rules can block or require confirmation for matching tool calls before they run.	
+V26|sandbox	no	-	-	-	the docs say "There is no sandbox."
+V26|hook	yes	lifecycle hooks (extensions)	extensions	and lifecycle hooks with	the next words are a link, "Authoring extensions"; hooks are written as extension code
+V26|ignore-file	no	-	-	-	no marker hit; tools.restrictedFolders asks for approval rather than hiding paths (permission)
+V26|managed-policy	no	-	-	-	the one hit is unrelated
+V26|subagent	yes	custom subagents	agent files with frontmatter; /agents	covers every frontmatter field.	the sentence begins with a link, "Authoring subagents"
+V26|mode	built-in	-	-	-	approval modes (write, always-ask, yolo) and keyword modes are fixed
+V26|model-choice	yes	model	/model; enabledModels	/model to change your default model	
+V26|plugin	yes	plugins and marketplaces; extensions	.omp/extensions, ~/.omp/agent/extensions	Configure settings, project instructions, skills, templates, stream rules, MCP, plugins, or themes	
+V27|instruction-file	yes	repository AGENTS.md	AGENTS.md	every OpenHands task in one repository | Repository AGENTS.md	
+V27|scoped-rule	yes	keyword-triggered skills	trigger keywords in a skill	The dad-joke skill is keyword-triggered: when the user asks for a joke	the condition is a keyword in the user's message; coder B no; stands: keyword-triggered skills load on a keyword in the user's message
+V27|skill	yes	skills	skills/<name>/SKILL.md	SKILL.md # Documentation (auto-loaded)	
+V27|command	yes	plugin slash commands	commands in a plugin	slash command that tells a dad joke	/dad-joke:about
+V27|memory	yes	persistent memory	MEMORY.md	add opt-in persistent memory across sessions	changelog entries only; coder B no; stands: opt-in persistent memory in MEMORY.md, from the release notes
+V27|system-prompt	yes	system_prompt	per conversation (API)	system_prompt is a per-conversation override.	agent profiles hold long-lived overrides (mode)
+V27|mcp-server	yes	MCP servers	.mcp.json in a plugin	.mcp.json # MCP server registration	
+V27|tool-selection	yes	custom tool sets	agent definition (SDK)	agents with custom tool sets and system prompts	
+V27|lsp-server	no	-	-	-	no marker hit
+V27|settings-file	yes	config.toml	config.toml	or add them to your config.toml) so the SDK picks them up during startup	
+V27|permission	yes	confirmation policy; security analyzer	Settings	such as the confirmation policy, security analyzer, and maximum iterations	coder B no; stands: confirmation policy and security analyzer in Settings
+V27|sandbox	yes	sandbox images	custom sandbox images (Enterprise)	OpenHands Enterprise has robust support for	the next words are a link, "custom sandbox images"
+V27|hook	yes	hooks	hooks/hooks.json in a plugin	hooks.json # PreToolUse hook definition	
+V27|ignore-file	no	-	-	-	no marker hit
+V27|managed-policy	yes	verified models registry	organization settings	Org-level curation of which LLMs and models are allowed.	Enterprise; organizations also set budgets; coder B no; stands: org-level curation of allowed models binds members
+V27|subagent	yes	registered agents	register_agent_if_absent (SDK)	register_agent_if_absent( name="coverage_auditor", factory_func=create_coverage_auditor,	coder B no; stands: the SDK registers further agents, each with its own factory
+V27|mode	yes	agent profiles	/api/v1/settings/profiles/{name}	For long-lived overrides, put the text in an agent profile instead	
+V27|model-choice	yes	model	LLM_MODEL; llm_model	export LLM_MODEL=litellm_proxy/claude-sonnet-4-5-20250929	
+V27|plugin	yes	plugins	plugin.json bundles fetched from GitHub	A plugin is a small bundle of files (described below) that OpenHands fetches from	
