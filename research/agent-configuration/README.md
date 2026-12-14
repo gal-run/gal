@@ -32,6 +32,7 @@ are all public.
 
 - [What is Agent Configuration Research?](#what-is-agent-configuration-research)
 - [Status](#status)
+- [Papers](#papers)
 - [Reproduce](#reproduce)
 - [The questions, in order](#the-questions-in-order)
 - [After configuration: enforcement](#after-configuration-enforcement)
@@ -146,7 +147,9 @@ Active research. What exists today:
   with the caps lifted, and with the defaults 10 agents, not 13, have a gate at the end of the turn. From one
   measurement of 80 live runs and its pilots.
 
-  The two papers, one on configuration and one on enforcement, are next.
+## Papers
+
+1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007.
 
 ## Reproduce
 
@@ -328,8 +331,7 @@ primary sources or a measurement that anyone can rerun.
 Questions 001 to 007 are about the layer itself. The research that follows them is about enforcement: how a rule that
 someone writes for an agent comes to hold on what the agent does. The configuration questions are its stepping stone.
 Question 002 found that a control holds only where the harness consults it. Question 003 found that it holds against
-everything else added only when it composes by a join, or sits at a rank that nothing added can outrank. The results
-will be published as two papers, one on configuration and one on enforcement.
+everything else added only when it composes by a join, or sits at a rank that nothing added can outrank. The [papers](#papers) bring the results together.
 
 ### Which enforcement
 
