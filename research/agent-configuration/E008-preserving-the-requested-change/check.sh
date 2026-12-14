@@ -6,6 +6,10 @@ scratch=$(mktemp -d)
 trap 'rm -rf -- "$scratch"' EXIT
 python3 -I -B study/sites.py > "$scratch/sites"
 diff -u data/sites-20261214.md "$scratch/sites"
+python3 -I -B study/probes.py > "$scratch/probes"
+diff -u data/probes-20261214.json "$scratch/probes"
+python3 -I -B study/identify.py > "$scratch/identification"
+diff -u data/identification-20261214.json "$scratch/identification"
 python3 -I -B study/analyze.py > "$scratch/results"
 diff -u data/results-20261214.json "$scratch/results"
 python3 -I -B formal/check.py > "$scratch/proofs"

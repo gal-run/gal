@@ -10,6 +10,8 @@ python3 -I -B study/tests.py
 python3 -I -B study/search.py --verify
 python3 -I -B study/evaluate.py > "$scratch/results"
 diff -u data/results-20261214.json "$scratch/results"
+python3 -I -B study/controls.py score > "$scratch/controls"
+diff -u data/sensitivity-20261214.json "$scratch/controls"
 python3 -I -B study/history.py score > "$scratch/history"
 diff -u data/history-20261214.json "$scratch/history"
 python3 -I -B formal/check.py > "$scratch/proofs"
