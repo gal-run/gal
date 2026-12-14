@@ -1,0 +1,12 @@
+[
+  {
+    "cases": 701,
+    "differences": [],
+    "expected": "caf3f7ced4da8c08751fdd6bb99d5c25bd3523d69b74c3ba79b4f05b0ad0ccb5",
+    "found": "caf3f7ced4da8c08751fdd6bb99d5c25bd3523d69b74c3ba79b4f05b0ad0ccb5",
+    "origin": "live",
+    "phase": "transfer",
+    "proposals": 57,
+    "records": 171
+  }
+]
