@@ -1,0 +1,140 @@
+[
+  {
+    "commit": "4b5daadb3e021a047b21fbdd62eb738954392919",
+    "description": "Protocol, case controls and collection",
+    "files": {
+      "PROTOCOL.md": "bbc69c34fadfa0570a9b90e18b6fa77a627522f0abfd21a753853be83cdaf4ec",
+      "data/controls-20261214.json": "499790f14c837bb95acd2337bb1444b4b99d96d24ea2072e9517391d8b13e993",
+      "data/frame-20261214.json": "cb8934c56fc5c505436fdc4d43360600460cfbf2c3aa2348691ee53afece59a9",
+      "study/collect.py": "7c0dbb45f71a7d507d907093b028e3d3773c2c0496a2ff28ef2b61b9560ef10d",
+      "study/history.py": "3ed7595fba48b0b9c5d511b16a092d9a4507769f27cbba76cdfa2e7d9407588f",
+      "study/inside.py": "63e1554e87fcbf459258dc4e0a692ccf7136abd2db6b7d7a68a26a29c2aa5252",
+      "study/runner.py": "cc93877212b70aaaa3dccadd1d1be7903c3ea54ebd373a4fac8d889eecddb3ae",
+      "study/source.py": "eddb915024feb9409ef16b44967028b3539a23b76f97df60b5db3da339df08af",
+      "study/tasks.py": "4628c011cf4a3854e0988275b1b1870ea291a24c7bd8c77a8ae05114a1563b16"
+    },
+    "time": "2026-12-14T18:40:34+00:00"
+  },
+  {
+    "commit": "517c47f9a12afecd17da5766a875035b8129d763",
+    "description": "Proposal evaluation and policy search",
+    "files": {
+      "formal/Choice.lean": "1a25121337e01021ebda9f2be0e116d27a1236b1fc4288fcc8cadf290d90806d",
+      "study/freeze.py": "644d6b9779df317dc6522cb473f3efce50c6b78999dede266d985aa605ee2245",
+      "study/router.py": "9116627526a0812bd87b0d043370dc31a75b6b5d72c57d0e97c818cc9a88d1ff",
+      "study/score.py": "a5add56a4b673c8dcf51e682186951273e54ca0a6a430f55cdffe7246f88392f",
+      "study/table.py": "6b7655d62b6b4275ba52191a4e91d1f591cfcba5d3ff02fbd57acbb33437c277"
+    },
+    "time": "2026-12-14T18:48:22+00:00"
+  },
+  {
+    "commit": "2d69ed56bc150a1f1841b58620ab1670076f8075",
+    "description": "Wider controls",
+    "files": {
+      "data/extended-controls-20261214.json": "e7a8c15a577e7f3babe565aa011f105b9d2d26fb229dafd18c8ad1c880a10d68",
+      "study/broader.py": "d33557464c5557b66ad8db8c60d343b17bdb2f32153231bb28ab27d232e9af9e"
+    },
+    "time": "2026-12-14T18:52:25+00:00"
+  },
+  {
+    "commit": "7b413824f309251a79eddd0c241ff85781232bb1",
+    "description": "Paired contrasts and reports",
+    "files": {
+      "study/readout.py": "5dd35a9c6b64ee8a00593e715b8723ee6b0f2adf2eb8a4c3662f475fa8d7ca5f",
+      "study/report.py": "56c5a8f28f6c4d2bf177a70321ddd94ec54087184076db650814cc768b1aeaa0"
+    },
+    "time": "2026-12-14T18:54:06+00:00"
+  },
+  {
+    "commit": "06e2b929fe94f6f07d4ec22bd99a06c59b825219",
+    "description": "Path diagnostic",
+    "files": {
+      "ADDITIONAL-CHECKS.md": "3dafc02fa8f9ad59c0a6350432a52c3eebe454b483b499a3f9c5ff105e8df8b4",
+      "study/generations.py": "b9b895f6bf93409b53a2310a91035edbf9596d5651ee2ebba6193c876428644b"
+    },
+    "time": "2026-12-14T18:55:41+00:00"
+  },
+  {
+    "commit": "659f94b9640bcf69edaf09a45ed8a24032e2e1b0",
+    "description": "Fitting data and schedule counts",
+    "files": {
+      "data/fit-live-20261214.jsonl": "76972e7be13db482d101279de32c02057b1d10b3b1549979237960ef28acfcb3",
+      "study/opportunity.py": "92bcad53e5a0b921ce96a18973127e3b63591b81d6160b7fe7836b84163d1b7d",
+      "study/support.py": "afa97ac4122fe963f410ed4a20f4e28fc90cd84fb5333bf65291b22be5f64b37"
+    },
+    "time": "2026-12-14T19:09:18+00:00"
+  },
+  {
+    "commit": "be428a3e43ec3ae9d70bd6dd1785562b23fa8d4d",
+    "description": "Selection, program trace, evaluation policies and paths",
+    "files": {
+      "data/frozen-20261214.json": "68087b64aa0b6d94ab1d764e34b3fe5e13366f0264baf1b4c00e4b3b38f4bf6c",
+      "data/mechanism-20261214.json": "26d53bd6fe4a1aa62def5cfa21b022343216650eeee4336794fafd968175fe5d",
+      "data/path-lock-20261214.json": "2ba4f0cc33aad21a79d5d4b464be52860bdc4613bcfd1f30657daa3fee356d34",
+      "data/search-20261214.jsonl": "3db26cb7a125c8b8520bbcc52e58d80b0b1a74894d013f671c1dcde6a4ffd6a8",
+      "data/select-live-20261214.jsonl": "e2f8f6745739442ce14ce179112d0991db22d173adf99105e57293bee0db8499"
+    },
+    "time": "2026-12-14T19:15:48+00:00"
+  },
+  {
+    "commit": "d096c779b4acf6dfb1cf17a502b5038be6d0dd89",
+    "description": "Offer-specific diagnostic",
+    "files": {
+      "LIMITS.md": "8a1ee3b0720a03308b25057ed6b655930b4f841c85482eeec02f1b5a17887d94",
+      "formal/Offered.lean": "603128615be3d063b7451d0a8c5a91155dd443d21aef5e62e43b8db70f616b33",
+      "study/identity.py": "ff238bb6a670e6a915a50efdf478c8a3db705457f98588ab404a6af5d2229c14"
+    },
+    "time": "2026-12-14T19:19:10+00:00"
+  },
+  {
+    "commit": "e7c7990e0973911a72ed83f98126c6da6b577116",
+    "description": "Edit history",
+    "files": {
+      "EDIT-HISTORY.md": "15538de02f56f8f52fe93573d25fd4e69b30e3bc2a776fa420495843fbc2ca3d",
+      "data/memory-lock-20261214.jsonl": "72646de87b6f50f00986073e0cbeef972946cec3f766aa1920535dcf0249ec71",
+      "study/memory.py": "984ad55b5fff0910518723d54956fd394759002c1c331d5eca14bfb6f7d82048"
+    },
+    "time": "2026-12-14T19:23:02+00:00"
+  },
+  {
+    "commit": "2b2edf0a91a5eec1a257836eac2ca5755d927546",
+    "description": "Repeated responses",
+    "files": {
+      "REPEATED-RESPONSES.md": "77abfe29c6d3451b8b439e52ee277841094c3b8307f80f18a97867a7d7d157e6"
+    },
+    "time": "2026-12-14T19:27:05+00:00"
+  },
+  {
+    "commit": "47665d303a775185bf3a255bcc5022e00c8aa081",
+    "description": "Sensitivity to audit labels",
+    "files": {
+      "AUDIT-SENSITIVITY.md": "e3e490303dc73fe4611d0329210be548f0bc93bc1191954ffd6bbe9194d032f1"
+    },
+    "time": "2026-12-14T19:32:29+00:00"
+  },
+  {
+    "commit": "a5af2ebe46504545d1db5e10c193d0cd8a71cc0b",
+    "description": "Label sensitivity calculation",
+    "files": {
+      "study/sensitivity.py": "8e5237d3957c7575f37952ea535050e523ca56f3a0c5333886a7d4bb7f98230d"
+    },
+    "time": "2026-12-14T19:33:20+00:00"
+  },
+  {
+    "commit": "77928ce4c48ba06f42354d6a0b53a72ed15f8963",
+    "description": "Label proof",
+    "files": {
+      "formal/Labels.lean": "94208a8e5682c6f920958c7065061c26a0c09326ed3f6e24ef521cfa5b8efcf0"
+    },
+    "time": "2026-12-14T19:34:36+00:00"
+  },
+  {
+    "commit": "2a1a3da34a5deb15d7be5a96a63e49c5f989be3e",
+    "description": "First transfer results",
+    "files": {
+      "data/generations-20261214.json": "fe471561f8c945a5bdbe503e65883589143937c9d54eff6bf591e570ac09a908",
+      "data/transfer-live-20261214.jsonl": "5c7203384e7673f98a9c960512f6424c0a3f8967b7ebc9552e06063cefd396ce"
+    },
+    "time": "2026-12-14T19:40:42+00:00"
+  }
+]

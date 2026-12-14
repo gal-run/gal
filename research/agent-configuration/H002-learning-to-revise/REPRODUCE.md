@@ -132,3 +132,12 @@ We also ran the wider checks on the second installation. Each `replica-*.json` r
 of the two sets of receipts, with only elapsed time omitted. `study/wider_retest.py` regenerates
 the first hash and counts from the public records and checks the reported second hash. Recreating
 the second execution requires the corresponding unpublished candidate source.
+
+## Local chronology
+
+The [chronology record](data/order-20261214.json) identifies 40 content hashes at 14 milestones.
+The offline check compares them with the supplied files and checks the recorded ordering relative
+to client request times. In an unshallowed checkout of the published history, running
+`python3 -I -B study/order.py --git` also checks the historical blobs and ancestry. These local
+timestamps cannot establish an independently witnessed time commitment or prove when a person
+saw an outcome. The complete primary scoring table was exported only after collection.
