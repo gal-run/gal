@@ -88,7 +88,16 @@ Active research. What exists today:
 - The research now turns to enforcement: [which enforcement, and the questions it
   asks](#after-configuration-enforcement). **Question E001 is answered** (14 December 2026), [the kinds of
   enforcement](E001-what-kinds-of-enforcement/) in computer security, control theory, law and AI agents, with one
-  measurement of 200 uses of the word in arXiv abstracts on agents, coded by two coders. Question E002 is next.
+  measurement of 200 uses of the word in arXiv abstracts on agents, coded by two coders. **Question E002 is
+  answered** (14 December 2026): [what an enforcement is](E002-what-is-an-enforcement/). It is a mechanism at a point
+  between the model's proposed actions and their effects: it sees, controls, can allow, suppress, edit, insert, halt
+  or ask, and makes every run satisfy a rule, under three conditions: mediation, integrity and exact decisions. Lean
+  proves what follows:
+  - text alone guarantees only tautologies;
+  - something that must happen is enforceable only when anchored to a controlled event;
+  - a statistical part may only tighten.
+
+  Question E003 is next.
 
 ## Reproduce
 
@@ -187,6 +196,13 @@ python3 scripts/live_channels.py --out /tmp/m12.json --work /tmp/m12-work --reps
 python3 scripts/live_channels.py summary /tmp/m12.json                              # section 3's tables
 ```
 
+For question E002, the formal model:
+
+```sh
+(cd E002-what-is-an-enforcement/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)
+```
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
@@ -234,7 +250,7 @@ will be published as two papers, one on configuration and one on enforcement.
 5. **detected**: a breach is found afterwards, in a log, a review or an audit;
 6. **upheld by people**: through policy, contract or law.
 
-This research is about the fourth. Its working definition, which question E002 makes formal:
+This research is about the fourth. Its working definition, which [question E002](E002-what-is-an-enforcement/) made formal:
 
 > An **enforcement** of a rule is a mechanism outside the model that makes every run of the agent satisfy the rule,
 > whatever the model generates. It blocks or changes the actions that would break the rule before they take effect.
@@ -262,8 +278,8 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | # | Question | Status |
 |---|---|---|
 | [E001](E001-what-kinds-of-enforcement/) | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | answered, 14 Dec 2026 |
-| E002 | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | next |
-| E003 | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | open |
+| [E002](E002-what-is-an-enforcement/) | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | answered, 14 Dec 2026 |
+| E003 | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | next |
 | E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | open |
 | E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | open |
 | E006 | The foundation: a specification and reference code built from E001 to E005 | open |
