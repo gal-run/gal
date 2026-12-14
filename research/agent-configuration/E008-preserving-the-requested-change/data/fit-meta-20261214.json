@@ -1,0 +1,9 @@
+{
+  "client": "codex",
+  "requested": "gpt-6.3-astra",
+  "version": "codex-cli 0.177.4",
+  "python": "3.12.3",
+  "phase": "fit",
+  "seed": 2026121420,
+  "lock": null
+}
