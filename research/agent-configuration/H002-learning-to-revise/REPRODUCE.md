@@ -17,7 +17,14 @@
    source excerpts, answer text, upstream patches and generated code. A hash checks identity when bytes
    are available. It cannot reconstruct them or establish correctness by itself.
 
-The archived starts are the exception to that last limitation. The exact changes are public and
+With `H002_WORKERS=4` the public script completed on a clean extraction at `ea57783`, using
+an empty destination and a separate CPython installation directory. It recovered all 147
+screening decisions, the 93 sets of grouped controls, the wider transfer checks and the 59
+archived initial proposals. We observed 337 and 344 case outcomes on the two archived panels,
+respectively, with no test-group differences. Runtime on the original host was 11 minutes
+49 seconds. Other hardware, network speed and package caches will affect it.
+
+The archived starts are the exception to the limitation on recovering proposals. The exact changes are public and
 hash-pinned. The optional run reconstructs them independently from upstream files. It checks all
 three primary groups on those edits against the recorded results. For live proposals the original
 investigator retained the answers separately and reran the checks against reconstructed trees.
@@ -121,6 +128,23 @@ and retained trajectories. This is a second software calculation by the same res
   `either.path[b]` stores lower and upper numerators for up to `b` influential labels.
   Multiply by 100 and divide by `units` to convert to points. Beyond the last stored budget
   the range stays unchanged. A null minimum means the requested sign is unattainable.
+- [M38](REPRESENTATION.md) starts with the first pass's 36 original Codex replies.
+  `study/representation.py verify` checks the input commitments and trial order. With the
+  original replies available, `study/representation.py plan CACHE PANEL` reconstructs each
+  rendering, checks candidate byte equality and compares all prompt digests with the lock.
+  The fresh study would use `one CACHE PANEL RENDER --live` once per review. This mode
+  launches a real client. It checks the expected collector and version and stops on failure.
+  For offline grading with private replies, use `study/format_score.py batch CACHE RUNTIME
+  PANEL RENDER SCORES 0 36 WORKERS` once per installation, with separate score directories.
+  The `export SCORES REPLICA RENDER` mode compares the two installations and emits the
+  [issue records](data/presentation-20261214.jsonl). With no arguments, `study/format_score.py`
+  verifies public commitments and recalculates paired effects from those records.
+- [M39](RECOMBINATION.md) uses `study/recombine.py` to calculate expected scores under
+  three choices of response grouping. Each policy is evaluated on every whole-pass and
+  repository assignment by direct sorting as a cross-check. `study/test_recombine.py` also
+  compares the issue-level calculation with direct enumeration on small examples. For the
+  exact stored fractions, divide `delta` or any entry in `totals` by `units` and multiply by
+  100. Per-assignment extrema use `units` divided by the number of assignments.
 
 After inspecting the primary transfer outcome, we repeated three selected failure assertions
 on the second installation. The [case records](data/cases-20261214.json) contain only the identifiers,
@@ -141,3 +165,11 @@ to client request times. In an unshallowed checkout of the published history, ru
 `python3 -I -B study/order.py --git` also checks the historical blobs and ancestry. These local
 timestamps cannot establish an independently witnessed time commitment or prove when a person
 saw an outcome. The complete primary scoring table was exported only after collection.
+
+The [later record](data/later-order-20261214.json) adds 21 content hashes at ten milestones.
+Use `python3 -I -B study/sequence.py --git` to check these against Git history as well.
+The offline check verifies their relation to the logged start times across the eight panels.
+A timestamp of a call is its recorded start. It cannot establish when the call finished.
+M38 was added later. Its [paired plan](REPRESENTATION.md) was committed at `270a652` and its
+[108 input commitments](data/representation-lock-20261214.json) at `cc341bb`, before those reviews.
+The table digests for the primary and repeat passes remain separate.
