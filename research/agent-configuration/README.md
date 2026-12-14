@@ -106,7 +106,15 @@ Active research. What exists today:
   - 48% are visible but need judgement;
   - 8% name no event or concern nothing a mechanism can see.
 
-  Question E004 is next.
+  **Question E004 is answered** (14 December 2026): [which rules, by which
+  mechanism](E004-which-rules-by-which-mechanism/). A rule about an action needs a point that controls every action
+  that can break it: the tool call for the agent's commands, the process for files and hosts. A rule of order needs
+  the event it names. A rule about what is handed over (the files, the reply, the history) needs only a gate at the
+  release, whatever channel changed the state, which Lean proves. Of the 27 agents, 25 can refuse a tool call, but only
+  13 have an uncapped gate at the end of the turn. So 13 have a point for every exact rule that E003 found. From one
+  measurement of the 27 agents' documentation coded by two coders, and a formal model.
+
+  Question E005 is next.
 
 ## Reproduce
 
@@ -205,20 +213,6 @@ python3 scripts/live_channels.py --out /tmp/m12.json --work /tmp/m12-work --reps
 python3 scripts/live_channels.py summary /tmp/m12.json                              # section 3's tables
 ```
 
-For question E003, measurement M13 from its stored codes (a new draw reads the files as they are on the day it runs):
-
-```sh
-python3 -I scripts/code_rules.py agree E003-what-are-the-use-cases/data/rules-coder-a-20261214.tsv E003-what-are-the-use-cases/data/rules-coder-b-20261214.tsv
-python3 -I scripts/code_rules.py table E003-what-are-the-use-cases/data/rules-coded-20261214.tsv
-```
-
-For question E002, the formal model:
-
-```sh
-(cd E002-what-is-an-enforcement/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
-  export PATH="$bin:$PATH" && lake build && python3 -I check.py)
-```
-
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
@@ -228,6 +222,30 @@ python3 scripts/code_enforce.py sheet /tmp/m9.json > /tmp/m9-sheet.jsonl
 python3 scripts/code_enforce.py code /tmp/m9-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m9-coder-b.tsv   # needs `claude` signed in
 python3 scripts/code_enforce.py agree E001-what-kinds-of-enforcement/data/enforce-coder-a-20261214.tsv /tmp/m9-coder-b.tsv
 python3 scripts/code_enforce.py share E001-what-kinds-of-enforcement/data/enforce-coded-20261214.tsv   # section 3
+```
+
+For question E002, the formal model:
+
+```sh
+(cd E002-what-is-an-enforcement/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)
+```
+
+For question E003, measurement M13 from its stored codes (a new draw reads the files as they are on the day it runs):
+
+```sh
+python3 -I scripts/code_rules.py agree E003-what-are-the-use-cases/data/rules-coder-a-20261214.tsv E003-what-are-the-use-cases/data/rules-coder-b-20261214.tsv
+python3 -I scripts/code_rules.py table E003-what-are-the-use-cases/data/rules-coded-20261214.tsv
+```
+
+For question E004, measurement M14 and the formal model:
+
+```sh
+python3 -I scripts/code_points.py sheet agents /tmp/m8-text > /tmp/m14.jsonl        # M14: 5 points, 27 agents (M8's text)
+python3 -I scripts/code_points.py agree E004-which-rules-by-which-mechanism/data/points-coder-a-20261214.tsv E004-which-rules-by-which-mechanism/data/points-coder-b-20261214.tsv
+python3 -I scripts/code_points.py table E004-which-rules-by-which-mechanism/data/points-coded-20261214.tsv 006-what-must-a-standard-guarantee/data/mediation-agents-coded-20261214.tsv E003-what-are-the-use-cases/data/rules-coded-20261214.tsv E004-which-rules-by-which-mechanism/data/points-caps-20261214.tsv
+(cd E004-which-rules-by-which-mechanism/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)
 ```
 
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
@@ -296,8 +314,8 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | [E001](E001-what-kinds-of-enforcement/) | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | answered, 14 Dec 2026 |
 | [E002](E002-what-is-an-enforcement/) | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | answered, 14 Dec 2026 |
 | [E003](E003-what-are-the-use-cases/) | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | answered, 14 Dec 2026 |
-| E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | next |
-| E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | open |
+| [E004](E004-which-rules-by-which-mechanism/) | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | answered, 14 Dec 2026 |
+| E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | next |
 | E006 | The foundation: a specification and reference code built from E001 to E005 | open |
 
 ## Method

@@ -1,0 +1,139 @@
+# M14 of question E004, coder A: the points at which a mechanism can act, per agent. One row per (agent, point).
+# Codebook: scripts/codebook-points.md. Evidence is verbatim from the agent's documentation as read by question 004's M8
+# (14 Dec 2026), at most 25 words. Coded by the AI assistant that conducted the study.
+row	code	summary	evidence	note
+V1|call-hook	blocks	a PreToolUse hook that exits with code 2 refuses the call	that exits with code 2 for paths under `migrations/`	-
+V1|call-edit	edits	PreToolUse hooks return updatedInput	Improved how a PreToolUse hook's `updatedInput` is kept when more than one hook answers a tool call	-
+V1|call-rules	arguments	rules match command patterns, paths and domains	"permissions":{"allow":["Bash(npm *)"]}	-
+V1|turn-end	continues	a Stop hook keeps Claude working until a check passes	to *enforce* a passing typecheck before Claude finishes, that's a job for a [`Stop` hook]	-
+V1|after-call	runs	PostToolUse runs after a tool call	Here's the formatter rule as a `PostToolUse` hook. It runs after every `Edit` or `Write`	-
+V2|call-hook	blocks	PreToolUse can block or rewrite the call	inspect their JSON arguments, and, for `PreToolUse`, block or rewrite the call.	-
+V2|call-edit	edits	updatedInput with an allow decision	return `permissionDecision: "allow"` with `updatedInput`	-
+V2|call-rules	arguments	command prefix rules and host rules	`*.example.com` matches subdomains such as `api.example.com`, but not `example.com`.	also prefix_rule for commands
+V2|turn-end	continues	a Stop hook's reason becomes a new prompt	acts as a new user prompt, using your `reason` as that prompt text.	-
+V2|after-call	runs	PostToolUse runs after the command	To stop normal processing of the original tool result after the command has already run, return `continue: false`.	-
+V3|call-hook	blocks	a preToolUse deny decision stops the call	and before each tool call that the program makes: A deny decision for run_program stops the program from running.	-
+V3|call-edit	not-documented	-	-	-
+V3|call-rules	tools	approval flags apply to all tools	A program runs only if it's approved by --allow-all-tools , --allow-all , or --assisted-approval .	no argument rules found in the text read
+V3|turn-end	observes	agentStop runs when the agent has finished; no decision described	agentStop : Executed when the main agent has finished responding to your prompt.	-
+V3|after-call	runs	postToolUse runs after a successful call	postToolUse hooks run only after a successful call	-
+V4|call-hook	blocks	preToolUse returns a deny decision	For `preToolUse`, return a documented top-level decision	-
+V4|call-edit	edits	modifiedArgs	Use the documented top-level `permissionDecision`, `permissionDecisionReason`, and `modifiedArgs`.	-
+V4|call-rules	arguments	edit auto-approval by glob patterns	`setting(chat.tools.edits.autoApprove)` uses glob patterns to request confirmation before an edit is saved.	also terminal auto-approve rules
+V4|turn-end	observes	Stop (agentStop) runs as the agent finishes; continuation is described for SubagentStop only	| `Stop` | `agentStop` | The agent is finishing a turn.	SubagentStop can block
+V4|after-call	runs	postToolUse validates a successful result	| Validate a successful result or add context | `postToolUse` |	-
+V5|call-hook	blocks	BeforeTool can block or rewrite	| `BeforeTool` | Before a tool executes | Block Tool / Rewrite |	-
+V5|call-edit	edits	BeforeTool can rewrite	| `BeforeTool` | Before a tool executes | Block Tool / Rewrite | Validate arguments, block dangerous ops |	-
+V5|call-rules	arguments	policy rules match a command prefix	toolName = "run_shell_command" commandPrefix = "npm test" decision = "allow"	-
+V5|turn-end	continues	AfterAgent can force a retry	| `AfterAgent` | When agent loop ends | Retry / Halt | Review output, force retry or halt	-
+V5|after-call	runs	AfterTool	| `AfterTool` | After a tool executes	-
+V6|call-hook	blocks	exit code 2 blocks PreToolUse	**Exit code 2**: Block execution for `PreToolUse`, `PreTaskExec`	-
+V6|call-edit	edits	updatedInput replaces the input	A **Run Command** Hook can return `hookSpecificOutput.updatedInput` to replace the tool's complete input object.	-
+V6|call-rules	arguments	allowed and denied shell commands	| `toolsSettings.shell.allowedCommands` | `permissions.rules` with `capability: shell`, `effect: allow` |	-
+V6|turn-end	continues	a Stop hook asks the agent to keep working	For `Stop`, it asks the agent to keep working.	-
+V6|after-call	runs	PostToolUse	For `PreToolUse`/`PostToolUse`, a tool selector	-
+V7|call-hook	blocks	PreToolUse can block, modify or add context	Use this to block, modify, or add context to tool calls.	-
+V7|call-edit	edits	a hook rewrites the tool's input	A hook can transparently rewrite the tool's input	-
+V7|call-rules	arguments	tool matchers with arguments	`allow`, `deny`, and `ask` lists of tool matchers (for example `Exec(git)`)	-
+V7|turn-end	continues	stop hooks that block keep the agent going	Be careful with stop hooks that block — they can cause the agent to loop if the condition isn't eventually satisfied.	-
+V7|after-call	runs	PostToolUse	`PostToolUse` hooks get the path to the complete output when a tool result is truncated.	-
+V8|call-hook	blocks	a PreToolUse hook cancels calls	To block commands, use a `PreToolUse` hook that cancels `run_commands` calls you don't allow.	-
+V8|call-edit	not-documented	-	-	-
+V8|call-rules	tools	no allow or deny list for shell commands; auto-approval by kind	The CLI has no allow or deny list for shell commands.	auto-approve settings by kind
+V8|turn-end	observes	afterRun returns nothing	| `afterRun` | After a run ends, with its `result` | Nothing; use it for metrics, notifications, cleanup |	-
+V8|after-call	runs	afterTool	The available lifecycle hooks are `beforeRun`, `afterRun`, `beforeModel`, `afterModel`, `beforeTool`, `afterTool`, and `onEvent`.	-
+V9|call-hook	blocks	tool.call can reject	{ action: 'reject-and-continue'; message: string }	plugin event handler
+V9|call-edit	edits	modify action	Modify the tool's input arguments before execution	-
+V9|call-rules	tools	MCP permission rules and allow-all	`amp.dangerouslyAllowAll`, `amp.mcpPermissions`, `amp.mcpTrustedServers`	argument matching not described
+V9|turn-end	continues	agent.end can continue	`agent.end` fires when the agent finishes a turn. Return `continue` to append a follow-up	-
+V9|after-call	runs	tool.result	amp.on('tool.result', async (event, ctx) => {	-
+V10|call-hook	not-documented	-	-	-
+V10|call-edit	not-documented	-	-	-
+V10|call-rules	arguments	terminal patterns in tool_permissions	"terminal": { "default": "confirm", "always_allow": [ { "pattern"	-
+V10|turn-end	not-documented	-	-	-
+V10|after-call	not-documented	-	-	-
+V11|call-hook	not-documented	-	-	plugin hooks are named, their events are not
+V11|call-edit	not-documented	-	-	-
+V11|call-rules	tools	tool permission levels	**permission.yaml** - Tool permission levels configured via `goose configure`	-
+V11|turn-end	not-documented	-	-	-
+V11|after-call	not-documented	-	-	-
+V12|call-hook	blocks	tool.execute.before throws	"tool.execute.before": async (input, output) => { if (input.tool === "read" && output.args.filePath.includes(".env")) { throw new Error(	-
+V12|call-edit	not-documented	-	-	-
+V12|call-rules	arguments	policies on resources	"action" : "tool.use" , "resource" : "shell:git push *" , "effect" : "deny"	-
+V12|turn-end	observes	session.idle event	if (event.type === "session.idle") console.log("Session completed")	-
+V12|after-call	not-documented	-	-	-
+V13|call-hook	blocks	a PreToolUse hook refuses	If Droid removes a `PreToolUse` hook from the file, the hook still refuses	-
+V13|call-edit	edits	updatedInput rewrites an Execute command	When this hook rewrites an `Execute` command through `updatedInput`, keep the model's `riskLevel`	-
+V13|call-rules	arguments	prefix rules	"decision": "ask", "match": { "prefix": ["git", "push"] }	-
+V13|turn-end	continues	a blocking Stop hook continues the turn	a `SubagentStop` hook that blocks continues that session's turn, as a blocking `Stop` hook does.	-
+V13|after-call	runs	PostToolUse	except on a PreToolUse, PostToolUse, UserPromptSubmit or PreCompact hook	-
+V14|call-hook	blocks	PreToolUse blocks with a decision	To block a tool call in PreToolUse , stop a turn in PreInvocation or PostInvocation , or keep the loop running in Stop	-
+V14|call-edit	edits	modified_args	can rewrite tool arguments using modified_args .	-
+V14|call-rules	arguments	permissions with arguments	"ask" : [ "command(git push)" ], "deny" : [ "write_file(.env)"	-
+V14|turn-end	continues	Stop hooks can continue	Multiple stop hooks run sequentially and short-circuit on the first CONTINUE .	-
+V14|after-call	runs	PostToolUse	Bundled PreToolUse , PostToolUse , SessionStart , and Stop hooks run automatically	-
+V15|call-hook	blocks	preToolUse can deny	`preToolUse` can deny the call, but Grok Build ignores `updated_input`.	-
+V15|call-edit	not-documented	updated_input is ignored	-	the documentation says updated_input is ignored
+V15|call-rules	arguments	Read(...) entries in permissions.allow	add `Read(...)` entries to `permissions.allow` for the allowlist	-
+V15|turn-end	continues	a stop hook returns a follow-up message	type StopHookOutput = { followup_message?: string; };	-
+V15|after-call	runs	postToolUse	`preToolUse` / `postToolUse` / `postToolUseFailure` - Generic tool use hooks (fires for all tools)	-
+V16|call-hook	observes	PreToolUse is listed; no way to refuse is described	The available events are `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`,	-
+V16|call-edit	not-documented	-	-	-
+V16|call-rules	tools	approval modes	Control what Muse Code can do with approval modes, stage-by-stage shell-command review, scoped trust, and an OS-enforced sandbox.	-
+V16|turn-end	observes	Stop is listed; no way to continue is described	`Notification`, `Stop`, `StopFailure`, and `SessionEnd`.	-
+V16|after-call	runs	PostToolUse	`PreToolUse`, `PermissionRequest`, `PostToolUse`, `PostToolUseFailure`, `PostToolBatch`	-
+V17|call-hook	blocks	tools/pre-execute returns deny	ctx.on('tools/pre-execute', async (exec, next): Promise<PreToolDecision> => { if (!(await isAllowed(exec))) { return { kind: 'deny',	-
+V17|call-edit	not-documented	-	-	-
+V17|call-rules	tools	approval policy	Approval behavior applied after preset selection; an explicit CLI flag takes precedence.	-
+V17|turn-end	continues	turn-stopping may steer another step	while `agent/turn-stopping` may steer another step	-
+V17|after-call	runs	tools/post-execute	`agent/pre-step`, `tools/pre-execute`, `tools/post-execute`, and `agent/turn-stopping`	-
+V18|call-hook	blocks	hooks gate, audit or rewrite	Hooks run your own shell commands at points in the Vibe Code CLI's lifecycle to **gate, audit, or rewrite** agent behavior.	pre_tool
+V18|call-edit	edits	hooks can rewrite tool calls	to block, audit or rewrite tool calls, prompts and model responses with hooks.toml.	-
+V18|call-rules	arguments	a command allowlist	or a command in its `allowlist`, still runs without approval.	-
+V18|turn-end	continues	post_agent deny asks the agent to retry	Capped at **3 retries per turn** across all `post_agent` and `post_llm` hooks	-
+V18|after-call	runs	post_tool	One of `pre_tool`, `post_tool`, `pre_agent`, `pre_llm`, `post_llm`, `post_agent`	-
+V19|call-hook	blocks	tool_call can block	`tool_call` (can block or mutate input)	extension handler
+V19|call-edit	edits	tool_call can mutate input	`tool_call` (can block or mutate input)	-
+V19|call-rules	not-documented	-	-	-
+V19|turn-end	continues	agent_before_settle can request a continuation	`agent_before_settle` is the final actionable boundary: it can append session entries and request one continuation.	-
+V19|after-call	runs	tool_result	`tool_result` (can modify the result)	-
+V20|call-hook	blocks	PreToolUse allows, asks or denies	PreToolUse Tool name Allow, ask, or deny a tool call, or replace its input	-
+V20|call-edit	edits	updatedInput replaces the input	Return updatedInput to replace this tool input	-
+V20|call-rules	tools	permission modes	Autonomous mode Asks only when an action is risky.	-
+V20|turn-end	continues	Stop can ask the agent to continue	can ask ZCode Agent to continue, up to 3 times in a row	-
+V20|after-call	runs	PostToolUse	Every tool call in a turn goes through PreToolUse and PostToolUse again	-
+V21|call-hook	blocks	exit code 2 blocks	supports regex matching, timeout handling, and blocking operations via exit code 2	-
+V21|call-edit	not-documented	-	-	-
+V21|call-rules	tools	yolo mode	| `--yolo` | Auto-approve all tool calls |	-
+V21|turn-end	continues	Stop hooks re-trigger	Stop hooks can only re-trigger once to prevent infinite loops.	-
+V21|after-call	runs	PostToolUse	including `PreToolUse`, `PostToolUse`, `SessionStart`, `Stop`, etc.	-
+V22|call-hook	blocks	exit code 2 blocks	A PreToolUse hook blocks the tool call when it exits with code 2	-
+V22|call-edit	not-documented	-	-	-
+V22|call-rules	arguments	Bash(git *) rules	"Bash(git *)" Shell commands starting with git	-
+V22|turn-end	continues	blocking Stop-hook continuations	blocking Stop-hook continuations and runtime-scheduled Goal turns each start a fresh budget	-
+V22|after-call	runs	PostToolUse	Keys are CC hook event names ( PreToolUse , PostToolUse , UserPromptSubmit , …)	-
+V23|call-hook	not-documented	-	-	-
+V23|call-edit	not-documented	-	-	-
+V23|call-rules	not-documented	-	-	-
+V23|turn-end	not-documented	-	-	-
+V23|after-call	not-documented	-	-	-
+V24|call-hook	blocks	pre_tool_call can block	| Can block a tool call | Yes (`pre_tool_call`) |	-
+V24|call-edit	edits	pre_tool_call can modify the arguments	Final (possibly `pre_tool_call`-modified) arguments may contain user content, paths, commands, or secrets	-
+V24|call-rules	arguments	a write root and a path denylist	path is on the credential denylist or outside `HERMES_WRITE_SAFE_ROOT`	-
+V24|turn-end	observes	post_llm_call is an observer	| `post_llm_call` | Observer | Successful, non-interrupted turn finalization; return ignored. |	-
+V24|after-call	runs	post_tool_call	provides_hooks: - post_tool_call	-
+V25|call-hook	blocks	tool.execute.before throws	"tool.execute.before": async (input, output) => { if (input.tool === "read" && String(output.args.filePath).includes(".env")) { throw new	-
+V25|call-edit	edits	mutate output.args	Fires before a tool runs; you can mutate `output.args`.	-
+V25|call-rules	arguments	bash command patterns	"bash": { "*": "ask", "git *": "allow", "npm *": "allow", "rm *": "deny",	-
+V25|turn-end	observes	session.idle event	if (event.type === "session.idle") { // session finished responding }	-
+V25|after-call	runs	tool.execute.after	| `tool.execute.after` | Fires after a tool returns;	-
+V26|call-hook	blocks	tool_call can block	| `tool_call` | Before a tool runs. | `{ block: true, reason }`, a revised `{ input }`, or `{ additionalContext }`. |	-
+V26|call-edit	edits	a revised input	| `tool_call` | Before a tool runs. | `{ block: true, reason }`, a revised `{ input }`,	-
+V26|call-rules	arguments	restricted folders and interceptor rules	`restrictedFolders` forces explicit approval for any access inside sensitive directories, and `toolInterceptor` rules can block or require confirmation for matching tool calls before they run.	-
+V26|turn-end	continues	session_stop can continue	| `session_stop` | The main session is about to finish its run. | `{ continue: true	-
+V26|after-call	runs	tool_result	| `tool_result` | After a tool runs. |	-
+V27|call-hook	blocks	a PreToolUse hook blocks commands	Block known-dangerous shell commands with a PreToolUse hook bundled in a plugin.	-
+V27|call-edit	not-documented	-	-	-
+V27|call-rules	tools	confirmation policy and security analyzer	such as the confirmation policy, security analyzer, and maximum iterations	risk-based, not argument rules
+V27|turn-end	continues	Stop hooks can block completion	Stop hooks run when OpenHands tries to finish a task and can block completion	-
+V27|after-call	runs	PostToolUse	on events like `SessionStart`, `PreToolUse`, `PostToolUse`, and `Stop`	-

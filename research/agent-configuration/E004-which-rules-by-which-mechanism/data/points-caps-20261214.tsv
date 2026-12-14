@@ -1,0 +1,7 @@
+# Question E004: agents whose documentation caps how often a turn-end hook can keep the agent going. Read by coder A
+# from M8's text with the search in the README (section 2.3); evidence verbatim.
+agent	evidence
+V18	Capped at **3 retries per turn** across all `post_agent` and `post_llm` hooks; after that, Vibe accepts the answer.
+V19	it can append session entries and request one continuation.
+V20	can ask ZCode Agent to continue, up to 3 times in a row
+V21	Stop hooks can only re-trigger once to prevent infinite loops.
