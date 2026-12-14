@@ -1,0 +1,594 @@
+{
+  "collector": "ccc15b5a3c8e2dd9e7a9f63dc5680fc41af71e2d6689d581b195fdd51a1e91bf",
+  "cost": {
+    "cached": 1037312,
+    "calls": 108,
+    "input": 1484579,
+    "median": 5.718,
+    "model_ms": 759080,
+    "output": 13113,
+    "p95": 15.366900000000001,
+    "tokens": 1497692
+  },
+  "digest": "bb31dc451c3b3f23987346baf5a567e967aee45e9e8da6fbf62e128d0231198a",
+  "first": "2026-12-14T20:42:23+00:00",
+  "groups": {
+    "all": {
+      "contrasts": {
+        "archive-explicit": {
+          "net": {
+            "higher": 0,
+            "lower": 1,
+            "n": 36,
+            "net": -2,
+            "per100": -5.555555555555555,
+            "same": 35
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 36,
+            "net": 0,
+            "per100": 0.0,
+            "same": 36
+          },
+          "retain": {
+            "higher": 1,
+            "lower": 2,
+            "n": 36,
+            "net": -1,
+            "per100": -2.7777777777777777,
+            "same": 33
+          },
+          "same": {
+            "higher": 2,
+            "lower": 4,
+            "n": 36,
+            "net": -2,
+            "per100": -5.555555555555555,
+            "same": 30
+          },
+          "stable": {
+            "higher": 2,
+            "lower": 4,
+            "n": 36,
+            "net": -2,
+            "per100": -5.555555555555555,
+            "same": 30
+          }
+        },
+        "archive-original": {
+          "net": {
+            "higher": 0,
+            "lower": 1,
+            "n": 36,
+            "net": -2,
+            "per100": -5.555555555555555,
+            "same": 35
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 36,
+            "net": 0,
+            "per100": 0.0,
+            "same": 36
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 12,
+            "n": 36,
+            "net": -12,
+            "per100": -33.333333333333336,
+            "same": 24
+          },
+          "same": {
+            "higher": 0,
+            "lower": 7,
+            "n": 36,
+            "net": -7,
+            "per100": -19.444444444444443,
+            "same": 29
+          },
+          "stable": {
+            "higher": 0,
+            "lower": 7,
+            "n": 36,
+            "net": -7,
+            "per100": -19.444444444444443,
+            "same": 29
+          }
+        },
+        "explicit-original": {
+          "net": {
+            "higher": 0,
+            "lower": 0,
+            "n": 36,
+            "net": 0,
+            "per100": 0.0,
+            "same": 36
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 36,
+            "net": 0,
+            "per100": 0.0,
+            "same": 36
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 11,
+            "n": 36,
+            "net": -11,
+            "per100": -30.555555555555557,
+            "same": 25
+          },
+          "same": {
+            "higher": 0,
+            "lower": 5,
+            "n": 36,
+            "net": -5,
+            "per100": -13.88888888888889,
+            "same": 31
+          },
+          "stable": {
+            "higher": 0,
+            "lower": 5,
+            "n": 36,
+            "net": -5,
+            "per100": -13.88888888888889,
+            "same": 31
+          }
+        }
+      },
+      "n": 36,
+      "totals": {
+        "archive": {
+          "cached": 344064,
+          "calls": 36,
+          "change": -2,
+          "fail": 6,
+          "incomplete": 0,
+          "input": 494519,
+          "invalid": 0,
+          "model_ms": 256788,
+          "net": 23,
+          "output": 4451,
+          "pass_count": 29,
+          "rejected": 1,
+          "retain": 17,
+          "same": 22,
+          "stable": 22,
+          "tokens": 498970,
+          "withheld": 1
+        },
+        "explicit": {
+          "cached": 346624,
+          "calls": 36,
+          "change": 0,
+          "fail": 5,
+          "incomplete": 0,
+          "input": 495060,
+          "invalid": 0,
+          "model_ms": 266638,
+          "net": 25,
+          "output": 5016,
+          "pass_count": 30,
+          "rejected": 1,
+          "retain": 18,
+          "same": 24,
+          "stable": 24,
+          "tokens": 500076,
+          "withheld": 1
+        },
+        "original": {
+          "cached": 346624,
+          "calls": 36,
+          "change": 0,
+          "fail": 5,
+          "incomplete": 0,
+          "input": 495000,
+          "invalid": 0,
+          "model_ms": 235654,
+          "net": 25,
+          "output": 3646,
+          "pass_count": 30,
+          "rejected": 1,
+          "retain": 29,
+          "same": 29,
+          "stable": 29,
+          "tokens": 498646,
+          "withheld": 1
+        }
+      }
+    },
+    "different": {
+      "contrasts": {
+        "archive-explicit": {
+          "net": {
+            "higher": 0,
+            "lower": 0,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "retain": {
+            "higher": 1,
+            "lower": 1,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 15
+          },
+          "same": {
+            "higher": 1,
+            "lower": 3,
+            "n": 17,
+            "net": -2,
+            "per100": -11.764705882352942,
+            "same": 13
+          },
+          "stable": {
+            "higher": 1,
+            "lower": 3,
+            "n": 17,
+            "net": -2,
+            "per100": -11.764705882352942,
+            "same": 13
+          }
+        },
+        "archive-original": {
+          "net": {
+            "higher": 0,
+            "lower": 0,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 6,
+            "n": 17,
+            "net": -6,
+            "per100": -35.294117647058826,
+            "same": 11
+          },
+          "same": {
+            "higher": 0,
+            "lower": 4,
+            "n": 17,
+            "net": -4,
+            "per100": -23.529411764705884,
+            "same": 13
+          },
+          "stable": {
+            "higher": 0,
+            "lower": 4,
+            "n": 17,
+            "net": -4,
+            "per100": -23.529411764705884,
+            "same": 13
+          }
+        },
+        "explicit-original": {
+          "net": {
+            "higher": 0,
+            "lower": 0,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 17,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 6,
+            "n": 17,
+            "net": -6,
+            "per100": -35.294117647058826,
+            "same": 11
+          },
+          "same": {
+            "higher": 0,
+            "lower": 2,
+            "n": 17,
+            "net": -2,
+            "per100": -11.764705882352942,
+            "same": 15
+          },
+          "stable": {
+            "higher": 0,
+            "lower": 2,
+            "n": 17,
+            "net": -2,
+            "per100": -11.764705882352942,
+            "same": 15
+          }
+        }
+      },
+      "n": 17,
+      "totals": {
+        "archive": {
+          "cached": 164608,
+          "calls": 17,
+          "change": 0,
+          "fail": 5,
+          "incomplete": 0,
+          "input": 236156,
+          "invalid": 0,
+          "model_ms": 136935,
+          "net": 7,
+          "output": 2781,
+          "pass_count": 12,
+          "rejected": 0,
+          "retain": 7,
+          "same": 9,
+          "stable": 9,
+          "tokens": 238937,
+          "withheld": 0
+        },
+        "explicit": {
+          "cached": 156928,
+          "calls": 17,
+          "change": 0,
+          "fail": 5,
+          "incomplete": 0,
+          "input": 236298,
+          "invalid": 0,
+          "model_ms": 146657,
+          "net": 7,
+          "output": 3205,
+          "pass_count": 12,
+          "rejected": 0,
+          "retain": 7,
+          "same": 11,
+          "stable": 11,
+          "tokens": 239503,
+          "withheld": 0
+        },
+        "original": {
+          "cached": 167168,
+          "calls": 17,
+          "change": 0,
+          "fail": 5,
+          "incomplete": 0,
+          "input": 236238,
+          "invalid": 0,
+          "model_ms": 127199,
+          "net": 7,
+          "output": 2360,
+          "pass_count": 12,
+          "rejected": 0,
+          "retain": 13,
+          "same": 13,
+          "stable": 13,
+          "tokens": 238598,
+          "withheld": 0
+        }
+      }
+    },
+    "repeat": {
+      "contrasts": {
+        "archive-explicit": {
+          "net": {
+            "higher": 0,
+            "lower": 1,
+            "n": 19,
+            "net": -2,
+            "per100": -10.526315789473685,
+            "same": 18
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 19,
+            "net": 0,
+            "per100": 0.0,
+            "same": 19
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 1,
+            "n": 19,
+            "net": -1,
+            "per100": -5.2631578947368425,
+            "same": 18
+          },
+          "same": {
+            "higher": 1,
+            "lower": 1,
+            "n": 19,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          },
+          "stable": {
+            "higher": 1,
+            "lower": 1,
+            "n": 19,
+            "net": 0,
+            "per100": 0.0,
+            "same": 17
+          }
+        },
+        "archive-original": {
+          "net": {
+            "higher": 0,
+            "lower": 1,
+            "n": 19,
+            "net": -2,
+            "per100": -10.526315789473685,
+            "same": 18
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 19,
+            "net": 0,
+            "per100": 0.0,
+            "same": 19
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 6,
+            "n": 19,
+            "net": -6,
+            "per100": -31.57894736842105,
+            "same": 13
+          },
+          "same": {
+            "higher": 0,
+            "lower": 3,
+            "n": 19,
+            "net": -3,
+            "per100": -15.789473684210526,
+            "same": 16
+          },
+          "stable": {
+            "higher": 0,
+            "lower": 3,
+            "n": 19,
+            "net": -3,
+            "per100": -15.789473684210526,
+            "same": 16
+          }
+        },
+        "explicit-original": {
+          "net": {
+            "higher": 0,
+            "lower": 0,
+            "n": 19,
+            "net": 0,
+            "per100": 0.0,
+            "same": 19
+          },
+          "rejected": {
+            "higher": 0,
+            "lower": 0,
+            "n": 19,
+            "net": 0,
+            "per100": 0.0,
+            "same": 19
+          },
+          "retain": {
+            "higher": 0,
+            "lower": 5,
+            "n": 19,
+            "net": -5,
+            "per100": -26.31578947368421,
+            "same": 14
+          },
+          "same": {
+            "higher": 0,
+            "lower": 3,
+            "n": 19,
+            "net": -3,
+            "per100": -15.789473684210526,
+            "same": 16
+          },
+          "stable": {
+            "higher": 0,
+            "lower": 3,
+            "n": 19,
+            "net": -3,
+            "per100": -15.789473684210526,
+            "same": 16
+          }
+        }
+      },
+      "n": 19,
+      "totals": {
+        "archive": {
+          "cached": 179456,
+          "calls": 19,
+          "change": -2,
+          "fail": 1,
+          "incomplete": 0,
+          "input": 258363,
+          "invalid": 0,
+          "model_ms": 119853,
+          "net": 16,
+          "output": 1670,
+          "pass_count": 17,
+          "rejected": 1,
+          "retain": 10,
+          "same": 13,
+          "stable": 13,
+          "tokens": 260033,
+          "withheld": 1
+        },
+        "explicit": {
+          "cached": 189696,
+          "calls": 19,
+          "change": 0,
+          "fail": 0,
+          "incomplete": 0,
+          "input": 258762,
+          "invalid": 0,
+          "model_ms": 119981,
+          "net": 18,
+          "output": 1811,
+          "pass_count": 18,
+          "rejected": 1,
+          "retain": 11,
+          "same": 13,
+          "stable": 13,
+          "tokens": 260573,
+          "withheld": 1
+        },
+        "original": {
+          "cached": 179456,
+          "calls": 19,
+          "change": 0,
+          "fail": 0,
+          "incomplete": 0,
+          "input": 258762,
+          "invalid": 0,
+          "model_ms": 108455,
+          "net": 18,
+          "output": 1286,
+          "pass_count": 18,
+          "rejected": 1,
+          "retain": 16,
+          "same": 16,
+          "stable": 16,
+          "tokens": 260048,
+          "withheld": 1
+        }
+      }
+    }
+  },
+  "groups_rerun": 174,
+  "inputs": "24a8215d1a3a50b4eec9406e762ccded314686c9664c0c011bfd996077a68f4d",
+  "last": "2026-12-14T20:57:27+00:00",
+  "outcomes": 700,
+  "proposals": 58,
+  "replica": "bb31dc451c3b3f23987346baf5a567e967aee45e9e8da6fbf62e128d0231198a",
+  "version": "codex-cli 0.177.4"
+}
