@@ -51,3 +51,69 @@ theorem union_rejection (legacy feature audit : X → Prop) (x : X)
 #print axioms reversion
 #print axioms union_rejection
 end Delivery
+
+namespace Identification
+variable {I : Type}
+
+def reply (q h : I × Bool) : Prop := q.1 = h.1 ∧ (q.2 = false ∨ h.2 = true)
+
+def separates (panel : I × Bool → Prop) : Prop :=
+  ∀ x y, (∀ q, panel q → (reply q x ↔ reply q y)) → x = y
+
+theorem panel_iff (panel : I × Bool → Prop) :
+    separates panel ↔
+    (∀ i, panel (i, true)) ∧ (∀ i j, ¬ panel (i, false) → ¬ panel (j, false) → i = j) := by
+  classical
+  constructor
+  · intro h
+    constructor
+    · intro i
+      apply Classical.byContradiction
+      intro absent
+      have eq : (i, false) = (i, true) := by
+        apply h
+        rintro ⟨j,b⟩ hj
+        cases b
+        · simp [reply]
+        · have ne : j ≠ i := by rintro rfl; exact absent hj
+          simp [reply, ne]
+      simp at eq
+    · intro i j hi hj
+      have eq : (i, false) = (j, false) := by
+        apply h
+        rintro ⟨k,b⟩ hk
+        cases b
+        · have ni : k ≠ i := by rintro rfl; exact hi hk
+          have nj : k ≠ j := by rintro rfl; exact hj hk
+          simp [reply, ni, nj]
+        · simp [reply]
+      exact congrArg Prod.fst eq
+  · rintro ⟨allMixed, oneMissing⟩ ⟨i,a⟩ ⟨j,b⟩ h
+    have mi := h (i, true) (allMixed i)
+    have mj := h (j, true) (allMixed j)
+    cases a <;> cases b
+    · have e : i = j := by
+        by_cases pi : panel (i, false)
+        · exact ((h (i, false) pi).mp ⟨rfl, Or.inl rfl⟩).1
+        by_cases pj : panel (j, false)
+        · exact ((h (j, false) pj).mpr ⟨rfl, Or.inl rfl⟩).1.symm
+        exact oneMissing i j pi pj
+      rw [e]
+    · simp [reply] at mj
+    · simp [reply] at mi
+    · have e : i = j := (mi.mp ⟨rfl, Or.inr rfl⟩).1
+      rw [e]
+
+/-- At each split the larger child retains at least n - 2 hypotheses. -/
+inductive Splits : Nat → Nat → Prop
+  | terminal (k n : Nat) : n ≤ 1 → Splits k n
+  | node (k n left right : Nat) : n ≤ left + 2 → Splits k left → Splits k right → Splits (k+1) n
+
+theorem depth_bound (k n : Nat) (t : Splits k n) : n ≤ 2 * k + 1 := by
+  induction t with
+  | terminal _ _ h => omega
+  | node _ _ _ _ h _ _ ih _ => omega
+
+#print axioms panel_iff
+#print axioms depth_bound
+end Identification

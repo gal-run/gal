@@ -1,0 +1,17 @@
+{
+  "collector_exit": 143,
+  "date": "2026-12-14",
+  "duplicate_record": false,
+  "first_missing": {
+    "repeat": 0,
+    "task": "cpython-route",
+    "treatment": "examples"
+  },
+  "phase": "test",
+  "prefix_sha256": "e5b24af6fc97258e740bd346e390eae59967b6799c2ce6075844458d20c91180",
+  "recorded": 132,
+  "recorded_client_failure": false,
+  "unobserved_attempt_usage": "unknown",
+  "workspace_entries_compared": 31,
+  "workspace_matches": true
+}

@@ -6,6 +6,8 @@ from tempfile import TemporaryDirectory
 
 FILE = Path(__file__).with_name("Delivery.lean")
 MUTATIONS = [
+    ("drop mixed-case coverage", "(∀ i, panel (i, true))", "(∀ i, panel (i, false))"),
+    ("let a query exclude three", "n ≤ left + 2", "n ≤ left + 3"),
     ("release on either check", "legacy x ∧ feature x\n", "legacy x ∨ feature x\n"),
     (
         "invert fixed-candidate direction",

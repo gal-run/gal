@@ -4,6 +4,10 @@
 'Delivery.repaired_gain' does not depend on any axioms
 'Delivery.reversion' does not depend on any axioms
 'Delivery.union_rejection' does not depend on any axioms
+'Identification.panel_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Identification.depth_bound' depends on axioms: [propext, Quot.sound]
+Mutation refused: drop mixed-case coverage
+Mutation refused: let a query exclude three
 Mutation refused: release on either check
 Mutation refused: invert fixed-candidate direction
 Mutation refused: lose failure restriction

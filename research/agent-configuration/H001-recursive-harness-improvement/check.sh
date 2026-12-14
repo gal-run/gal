@@ -7,6 +7,9 @@ trap 'rm -rf -- "$scratch"' EXIT
 python3 -I -B study/reading.py > "$scratch/reading"
 diff -u data/reading-20261214.md "$scratch/reading"
 python3 -I -B study/tests.py
+python3 -I -B study/audit.py
+python3 -I -B study/interruption.py > "$scratch/interruption"
+diff -u data/interruption-20261214.json "$scratch/interruption"
 python3 -I -B study/search.py --verify
 python3 -I -B study/evaluate.py > "$scratch/results"
 diff -u data/results-20261214.json "$scratch/results"

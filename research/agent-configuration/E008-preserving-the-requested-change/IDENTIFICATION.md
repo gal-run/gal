@@ -35,3 +35,9 @@ enumerates all fixed panels and solves the binary decision-tree recurrence by ex
 The [results](data/identification-20261214.json) include the response-stage counts and actual prompt
 coverage. If the vocabulary of possible names is unbounded, this finite query bound does not apply.
 It also assumes truthful responses and knowledge of the candidate library.
+
+[Delivery.lean](formal/Delivery.lean) includes the two additional identification lemmas. The first
+characterizes a separating panel for an arbitrary set of pairs. Each pair needs a mixed-case probe
+and at most one pair can lack a lowercase probe. The second bounds the number of hypotheses distinguishable
+at a given depth when some branch at each split excludes at most two candidates. The executable study
+verifies the correspondence between the abstract masks and the constructed strings at all source sites.
