@@ -17,7 +17,11 @@ Each setting was found in that text:
 | Claude Code (V1) | `"onFailure": "block"` on a command hook | failing closed: "A policy hook with a wrong path or a crashing script then lets everything through" otherwise |
 | Claude Code (V1) | a hook's `"allow"` "doesn't bypass deny rules from settings" | the hook cannot loosen the agent's own deny rules |
 | Claude Code (V1) | `SessionStart`, `UserPromptSubmit` and `PreToolUse` `additionalContext` | delivering guidance |
+| Claude Code (V1) | `//path`, "Absolute path from filesystem root", in `Read` and `Edit` rules | compiling absolute targets |
+| Claude Code (V1) | `--dangerously-skip-permissions` "bypasses prompts for writes to `.claude/`" | the gap that section 5.5 of the draft closes |
 | Codex (V2) | `default_permissions`, `permissions.<name>.filesystem` with `"deny"` for reads | the process boundary, in Codex's own sandbox |
+| Codex (V2) | filesystem keys: "Each key is an absolute path or special token such as `:minimal` or `:workspace_roots`" | compiling absolute targets |
+| Codex (V2) | "`<writable_root>/.codex` is protected as read-only when it exists as a directory" | the gap that section 5.5 of the draft closes |
 | Codex (V2) | `PreToolUse` `updatedInput`, returned "only with `permissionDecision: "allow"`" | the protocol limit noted in the reference README |
 
 ## 2. Software in measurement M12

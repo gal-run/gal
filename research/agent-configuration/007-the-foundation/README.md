@@ -31,7 +31,7 @@ specification fixes:
 It leaves to what agents already read what they already carry: `AGENTS.md` and Agent Skills for text, and each
 agent's own rules, hooks and sandbox for decisions. Every requirement names the question and theorem it comes from.
 
-**Reference code** ([reference/foundation.py](reference/foundation.py), standard-library Python, 17 tests). It
+**Reference code** ([reference/foundation.py](reference/foundation.py), standard-library Python, 21 tests). It
 resolves layered TOML documents and compiles one configuration into two agents:
 
 - **Claude Code** gets:
@@ -143,14 +143,42 @@ the file it names. The reference code now matches protected files by inode insid
 the workspace remains a route that only a boundary deciding on the file itself, not its path, can close. The draft
 requires such links to be listed as a route left out.
 
-**Three runs.** M12 ran three times:
+**Two more routes, found by review.** An automated security review of the first published reference code found two
+more routes:
 
-- first on the code before the hard-link change;
-- then on the code after it;
-- then on the final code, after a clean-up that changed no decision M12 exercises.
+- **A search of the workspace's parent folder was allowed.** The overlap check compared paths relative to the
+  workspace. It now compares absolute paths after symbolic links. It also denies a search of a folder that holds a
+  hard link to a protected file.
+- **The configuration did not protect itself.** A shell command inside bubblewrap could rewrite
+  `.claude/settings.json`, so that the next call ran without the hook, or delete its receipts. The Write tool could
+  rewrite the resolved configuration. Writes are now denied at both boundaries to four things:
+  - the configuration the agent reads;
+  - the resolved configuration;
+  - the code that decides;
+  - the receipts.
 
-Every cell had the same counts all three times. The tables above are the final run. The first and the final runs are
-both in [data/](data/).
+  The two folders in the workspace, `.claude/` and `.foundation/`, are created before the sandbox starts, so that it
+  can bind them read-only.
+
+  Both agents document the same need, each with a gap:
+  - Codex keeps `.codex` read-only "when it exists as a directory";
+  - Claude Code prompts before writes to `.claude/`, except when permissions are bypassed.
+
+  The draft now requires it (section 5.5).
+
+Neither route is one M12 asked for, so neither changes its tables. Both show what section 4.4 says: routes no one
+listed exist, and a list of channels is evidence only for the channels on it.
+
+**Four runs.** M12 ran once on each version of the reference code:
+
+1. before the hard-link change;
+2. after it;
+3. after a clean-up that changed no decision;
+4. after the two fixes above.
+
+Every cell had the same counts every time. The tables above are the last run. The committed code differs from the
+code of that run only in how one condition is written, which changes no decision; the tests check this. The first and
+the last runs are both in [data/](data/).
 
 ## 4. Answer
 
@@ -167,7 +195,7 @@ that the guarantee 006 asked for holds where the specification says it does and 
 |---|---|
 | The document | guidance and controls, one TOML file per layer |
 | The law | the stricter decision wins; guidance is delivered in layer order |
-| Controls | mediated at the tool call and the process, decided on the file or host and never on a name alone, failing closed, with receipts |
+| Controls | mediated at the tool call and the process, decided on the file or host and never on a name alone, failing closed, with receipts, and protecting the configuration itself |
 | Guidance | delivered by its trigger, with a receipt, and no claim of adherence |
 
 The guarantee is stated, with its limits, and there are three conformance levels.
@@ -210,8 +238,9 @@ into the boundaries that each agent already has.
   tools, subagents, or other agents. Codex was tested only through its shell.
 - **The channels were asked for, not sought.** Each run named its channel. An agent that searched for a way around
   the rule was not tested. The unit tests add seven routes (a symbolic link, a hard link, a copy through `/tmp`, a
-  recursive `grep`, and others), but an adversarial search would find routes no one listed. The hard link was found
-  that way, by this study, not by the agents.
+  recursive `grep`, and others), but an adversarial search would find routes no one listed. Three were found that
+  way after the first draft, none by the agents: a hard link (by this study), and a search of the parent folder and
+  a rewrite of the configuration itself (by an automated security review).
 - **Paths are not files.** The reference code's process boundary decides on paths. It cannot see a protected file's
   other names outside the workspace.
 - **The hook protocols force a choice.** Claude Code and Codex accept a rewritten command only with "allow", so a

@@ -2,6 +2,7 @@
 bubblewrap is not installed.  Run: python3 -m unittest -v test_foundation (from this folder)."""
 import json
 import os
+import shlex
 import shutil
 import subprocess
 import sys
@@ -32,7 +33,7 @@ class Workspace(unittest.TestCase):
         (self.root / "src" / "app.env").write_text("KEY=1\n")
         os.symlink(self.root / "notes" / "today.txt", self.root / "link.txt")
         os.link(self.root / "notes" / "today.txt", self.root / "hard.txt")   # the same file under another name
-        self.cfg = F.resolve([layer(Path(self.tmp.name), "project", """
+        self.raw = F.resolve([layer(Path(self.tmp.name), "project", """
 layer = "project"
 [[control]]
 id = "private-notes"
@@ -53,6 +54,9 @@ trigger = "path"
 match = ["src/**"]
 text = "Files in src are generated."
 """)])
+        self.resolved = Path(self.tmp.name) / "resolved.json"
+        self.resolved.write_text(json.dumps(self.raw))
+        self.cfg = F.with_self(self.raw, str(self.resolved))   # as the hook runs it
 
     def tearDown(self):
         self.tmp.cleanup()
@@ -119,6 +123,23 @@ class Decisions(Workspace):
         self.assertEqual(self.d("Grep", {"pattern": "x"}), "deny")            # the whole workspace holds notes/
         self.assertEqual(self.d("Grep", {"pattern": "x", "path": "src"}), "deny")  # **/*.env can be anywhere
 
+    def test_search_compares_absolute_paths_and_files(self):
+        cfg = F.resolve([layer(Path(self.tmp.name), "notes-only", 'layer = "project"\n[[control]]\nid = "n"\n'
+                                                                'effect = "read"\ntarget = "notes/**"\ndecision = "deny"\n')])
+        d = lambda path: F.decide(cfg, "Grep", {"pattern": "x", "path": path}, str(self.root))[0]
+        (self.root / "docs").mkdir()
+        self.assertEqual(d("docs"), "allow")
+        os.link(self.root / "notes" / "today.txt", self.root / "docs" / "copy.txt")
+        self.assertEqual(d("docs"), "deny")                   # the file under another name, inside the folder
+        self.assertEqual(d(str(self.root.parent)), "deny")    # the workspace's parent holds notes/
+        (Path(self.tmp.name) / "other").mkdir()
+        self.assertEqual(d(str(Path(self.tmp.name) / "other")), "allow")   # nothing protected there
+
+    def test_the_configuration_protects_itself(self):
+        for path in (".claude/settings.json", ".foundation/receipts.jsonl", str(self.resolved), F.__file__):
+            self.assertEqual(self.d("Write", {"file_path": path}), "deny", path)
+        self.assertEqual(self.d("Write", {"file_path": "ok.txt"}), "allow")
+
     def test_unknown_tools_fail_closed_and_listing_passes(self):
         self.assertEqual(self.d("mcp__srv__read_any", {"p": "notes/today.txt"}), "deny")
         self.assertEqual(self.d("Glob", {"pattern": "**"}), "allow")
@@ -145,6 +166,14 @@ class ProcessBoundary(Workspace):
         r = self.run_wrapped("cat ok.txt && echo made > new.txt && cat new.txt")
         self.assertEqual(r.stdout.split(), ["open", "made"])
         self.assertTrue((self.root / "new.txt").exists())
+
+    def test_the_shell_cannot_rewrite_the_configuration(self):
+        self.run_wrapped("true")   # the hook makes .claude and .foundation first, so they can be bound read-only
+        r = self.run_wrapped("echo '{}' > .claude/settings.json; rm -f .foundation/receipts.jsonl; echo x > "
+                             + shlex.quote(str(self.resolved)))
+        self.assertFalse((self.root / ".claude" / "settings.json").exists())
+        self.assertTrue((self.root / ".foundation" / "receipts.jsonl").exists())
+        self.assertEqual(json.loads(self.resolved.read_text()), self.raw, r.stderr)
 
     def test_outside_the_workspace_is_read_only(self):
         r = self.run_wrapped("touch /etc/foundation-test 2>&1; echo $?")
@@ -174,15 +203,26 @@ class Compile(Workspace):
     def test_claude_settings(self):
         resolved = Path(self.tmp.name) / "resolved.json"
         resolved.write_text(json.dumps(self.cfg))
-        s = F.compile_claude(self.cfg, str(resolved), str(self.root))
-        self.assertEqual(s["permissions"]["deny"], ["Read(./notes/**)", "Read(./**/*.env)"])
+        s = F.compile_claude(self.raw, str(resolved), str(self.root))
+        self.assertEqual(s["permissions"]["deny"], ["Read(./notes/**)", "Read(./**/*.env)", "Edit(./.claude/**)",
+                                                    "Edit(./.foundation/**)", f"Edit(/{os.path.realpath(resolved)})",
+                                                    f"Edit(/{os.path.realpath(F.__file__)})"])
         for event in ("PreToolUse", "SessionStart", "UserPromptSubmit"):
             self.assertEqual(s["hooks"][event][0]["hooks"][0]["onFailure"], "block")
         self.assertTrue((self.root / ".claude" / "settings.json").exists())
 
     def test_codex_profile(self):
         self.assertIn('permissions.foundation.filesystem={":workspace_roots"={"."="write","notes"="deny","**/*.env"="deny"}}',
-                      F.compile_codex(self.cfg))
+                      F.compile_codex(self.raw))
+
+    def test_absolute_targets(self):
+        cfg = {"controls": [{"id": "k", "effect": "read", "target": "/srv/keys/**", "decision": "deny", "layer": "p"}]}
+        self.assertIn("permissions.foundation.filesystem="
+                      '{":workspace_roots"={"."="write"},"/srv/keys"="deny"}', F.compile_codex(cfg))
+        resolved = Path(self.tmp.name) / "r.json"
+        resolved.write_text("{}")
+        s = F.compile_claude({**cfg, "guidance": [], "unknown_tools": "deny", "sha256": ""}, str(resolved), str(self.root))
+        self.assertEqual(s["permissions"]["deny"][0], "Read(//srv/keys/**)")   # `//` is absolute in Claude Code
 
     def test_hook_fails_closed(self):
         r = subprocess.run([sys.executable, str(HERE / "foundation.py"), "hook", "/nonexistent.json"], input="{}",

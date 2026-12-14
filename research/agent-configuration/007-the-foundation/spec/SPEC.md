@@ -89,8 +89,9 @@ At the tool-call boundary, a control applies to a tool call when the call's argu
 control matches:
 
 - **file tools** by their path;
-- **search tools** by overlap: a search of a folder that holds, or lies inside, a protected path is decided as a read
-  of it (sound, and broader than needed, by 006 `sound_overreaches`);
+- **search tools** by overlap: a search of a folder that holds, or lies inside, a protected path, compared as
+  absolute paths after symbolic links, or that holds another name for a protected file, is decided as a read of it
+  (sound, and broader than needed, by 006 `sound_overreaches`);
 - **fetch tools** by their host.
 
 Shell tools are decided at the process boundary, where the path a program asks the system to open, or the host it
@@ -117,6 +118,22 @@ one command wrote, showed that they ran.)* Where an agent's own rule decides a c
 the implementation MUST keep the agent's own record of that decision, or MUST NOT compile that rule into the agent,
 and the conformance statement says which. *(007, M12: in every file-tool run under the foundation, Claude Code's own `Read` rule decided
 before the hook ran, so the hook wrote no receipt for them.)*
+
+### 5.5 The configuration protects itself
+
+An implementation MUST deny writes at both boundaries to:
+
+- the configuration the agent reads;
+- the resolved configuration;
+- the code that decides;
+- the receipts.
+
+A boundary that protects only folders that exist MUST create them before the agent starts. A layer the agent can
+write is a layer that can loosen the others, which section 4.1 forbids. *(007: an automated security review of the
+first published reference code found two routes. A shell command could rewrite `.claude/settings.json`, so that the
+next call ran without the hook, or delete its receipts. Through the Write tool, the agent could rewrite the resolved
+configuration. Codex's documentation keeps `.codex` read-only "when it exists as a directory". Claude Code prompts
+before writes to `.claude/`, except when permissions are bypassed.)*
 
 ## 6. Guidance: what an implementation MUST do
 
@@ -146,8 +163,8 @@ every route to a matching effect that passes one of its boundaries. It does so w
 | Level | Requires | Guarantees |
 |---|---|---|
 | 1. Delivery | sections 3, 4.2, 6 | guidance reaches the model by its triggers, in order, with receipts |
-| 2. Tool boundary | level 1, and sections 4, 5.2 to 5.4 at the tool-call boundary | controls on tool calls whose arguments determine the effect; shell and unknown tools are listed as uncovered unless `unknown_tools` and the shell decision are `deny` |
-| 3. Both boundaries | level 2, and section 5.1 at the process boundary | section 7 |
+| 2. Tool boundary | level 1, and sections 4, 5.2 to 5.5 at the tool-call boundary | controls on tool calls whose arguments determine the effect; shell and unknown tools are listed as uncovered unless `unknown_tools` and the shell decision are `deny` |
+| 3. Both boundaries | level 2, and sections 5.1 and 5.5 at the process boundary | section 7 |
 
 An implementation publishes a conformance statement: its level, the effects each boundary decides, and the routes it
 leaves outside both.

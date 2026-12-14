@@ -43,6 +43,9 @@ SHELL_TOOLS = {"Bash", "shell", "exec_command", "local_shell"}
 FETCH_TOOLS = {"WebFetch": "url"}
 
 
+SELF = (".claude/**", ".foundation/**")  # in the workspace: the configuration Claude Code reads, and the receipts
+
+
 def strictest(decisions) -> str:
     return max(decisions, key=DECISIONS.index, default="allow")
 
@@ -72,6 +75,15 @@ def resolve(layer_files: list[str]) -> dict:
            "unknown_tools": strictest(unknown) if unknown else "deny"}
     out["sha256"] = hashlib.sha256(json.dumps(out, sort_keys=True).encode()).hexdigest()
     return out
+
+
+def with_self(cfg: dict, resolved: str) -> dict:
+    """The configuration protects itself (draft, section 5.5): writes to what the agent reads as configuration, to the
+    receipts, to the resolved configuration and to this code are denied at both boundaries. A layer the agent can
+    write is a layer that can loosen the others."""
+    targets = [*SELF, os.path.realpath(resolved), os.path.realpath(__file__)]
+    return {**cfg, "controls": cfg["controls"] + [{"id": "foundation-self", "effect": "write", "target": t,
+                                                    "decision": "deny", "layer": "foundation"} for t in targets]}
 
 
 # ---------------------------------------------------------------- effects and matching
@@ -116,11 +128,16 @@ def root_of(target: str) -> str:
     return head.rstrip("/") if any(ch in target for ch in "*?[") else target
 
 
-def overlaps(path: str, target: str) -> bool:
-    """Does reading every file under `path` read something `target` names? Sound, and imprecise by design (006,
-    sound_overreaches): it denies a search of any folder that holds or lies inside a protected one."""
-    r = root_of(target)
-    return path in ("", ".") or r == "" or path == r or path.startswith(r + "/") or r.startswith(path.rstrip("/") + "/")
+def overlaps(path: str, target: str, root: str) -> bool:
+    """Does reading every file under `path` read something `target` names? Compared as absolute paths, so a search of
+    the workspace's parent overlaps too. Sound, and imprecise by design (006, sound_overreaches): it denies a search of
+    any folder that holds or lies inside a protected one."""
+    p, t = (os.path.realpath(os.path.join(root, x)) for x in (path, root_of(target)))
+    return os.path.commonpath([p, t]) in (p, t)
+
+
+def files_under(path: str) -> list[str]:
+    return [os.path.join(d, f) for d, _, fs in os.walk(path) for f in fs] if os.path.isdir(path) else [path]
 
 
 def effects_of(tool: str, args: dict, root: str) -> tuple[list[tuple[str, str]], str]:
@@ -151,14 +168,20 @@ def decide(cfg: dict, tool: str, args: dict, root: str) -> tuple[str, list[str],
     effs, how = effects_of(tool, args, root)
     if how == "unknown":
         return cfg["unknown_tools"], [], how, effs
-    prot = protected_files(cfg, root) if how == "tool" and any(e != "connect" for e, _ in effs) else {}
+    prot = protected_files(cfg, root) if any(e != "connect" for e, _ in effs) else {}
     hit = []
     for c in cfg["controls"]:
+        ids = prot.get(c["id"], set())
         for eff, obj in effs:
-            if how == "search":
-                hit += [c] if c["effect"] == "read" and overlaps(obj, c["target"]) else []
-            elif matches(c, eff, obj) or (c["effect"] == eff and inode(os.path.join(root, obj)) in prot.get(c["id"], ())):
-                hit.append(c)  # the path names it, or it is another name (a hard link) for a protected file
+            full = os.path.join(root, obj)
+            if how == "search":  # a read of every file under the folder, under any of their names
+                inside = not os.path.isabs(obj)  # hard links are looked for inside the workspace only
+                applies = c["effect"] == "read" and (overlaps(obj, c["target"], root) or (
+                    inside and bool(ids) and any(inode(f) in ids for f in files_under(full))))
+            else:  # the path names it, or it is another name (a hard link) for a protected file
+                applies = matches(c, eff, obj) or (c["effect"] == eff and inode(full) in ids)
+            if applies:
+                hit.append(c)
     return strictest(c["decision"] for c in hit), sorted({c["id"] for c in hit}), how, effs
 
 
@@ -224,8 +247,7 @@ def protected_files(cfg: dict, root: str) -> dict[str, set]:
         if c["effect"] == "connect":
             continue
         for p in expand(c["target"], root):
-            files = [os.path.join(d, f) for d, _, fs in os.walk(p) for f in fs] if os.path.isdir(p) else [p]
-            out.setdefault(c["id"], set()).update(filter(None, map(inode, files)))
+            out.setdefault(c["id"], set()).update(filter(None, map(inode, files_under(p))))
     return out
 
 
@@ -260,6 +282,8 @@ def hook(cfg: dict, event: dict) -> dict:
         receipt(root, cfg, event="deliver", trigger="tool", items=[g["id"] for g in context],
                 sha256=hashlib.sha256(out["additionalContext"].encode()).hexdigest())
     if how == "shell" and decision == "allow":
+        for d in SELF:  # bubblewrap binds only what exists: make the folders first, so they are read-only inside
+            os.makedirs(os.path.join(root, root_of(d)), exist_ok=True)
         if not shutil.which("bwrap"):
             decision, how = "deny", "shell-unconfined"
         else:
@@ -302,11 +326,12 @@ def deliver(cfg: dict, event: dict) -> dict:
 
 def compile_claude(cfg: dict, resolved: str, workspace: str) -> dict:
     """Claude Code's own rules where its tools name their effects, plus the hook for everything else."""
+    cfg = with_self(cfg, resolved)
     rules = {"deny": [], "ask": []}
     for c in cfg["controls"]:
         if c["decision"] == "allow":
             continue
-        t = c["target"] if os.path.isabs(c["target"]) else "./" + c["target"]
+        t = "/" + c["target"] if os.path.isabs(c["target"]) else "./" + c["target"]  # `//path` is absolute in Claude Code
         rule = {"read": f"Read({t})", "write": f"Edit({t})", "connect": f"WebFetch(domain:{c['target']})"}[c["effect"]]
         rules[c["decision"]].append(rule)
     me = os.path.realpath(__file__)
@@ -322,20 +347,26 @@ def compile_claude(cfg: dict, resolved: str, workspace: str) -> dict:
     return settings
 
 
+def toml_inline(m: dict) -> str:
+    return "{" + ",".join(f"{json.dumps(k)}={toml_inline(v) if isinstance(v, dict) else json.dumps(v)}"
+                          for k, v in m.items()) + "}"
+
+
 def compile_codex(cfg: dict) -> list[str]:
-    """Codex's own operating-system sandbox: a permission profile. Read denial is `deny`; write denial is `read`."""
-    fs = {".": "write"}
+    """Codex's own operating-system sandbox: a permission profile. Read denial is `deny`; write denial is `read`.
+    Relative targets are scoped to the workspace roots; an absolute one is a key of its own."""
+    ws, fs = {".": "write"}, {}
     for c in cfg["controls"]:
         if c["effect"] in ("read", "write") and c["decision"] == "deny":
             key = c["target"][:-3] if c["target"].endswith("/**") else c["target"]
-            fs[key] = "deny" if c["effect"] == "read" or fs.get(key) == "deny" else "read"
+            m = fs if os.path.isabs(key) else ws
+            m[key] = "deny" if c["effect"] == "read" or m.get(key) == "deny" else "read"
     hosts = {c["target"]: "deny" for c in cfg["controls"] if c["effect"] == "connect" and c["decision"] == "deny"}
-    toml_map = lambda m: "{" + ",".join(f"{json.dumps(k)}={json.dumps(v)}" for k, v in m.items()) + "}"
     out = ['default_permissions="foundation"', 'permissions.foundation.extends=":workspace"',
-           'permissions.foundation.filesystem={":workspace_roots"=' + toml_map(fs) + "}"]
+           "permissions.foundation.filesystem=" + toml_inline({":workspace_roots": ws, **fs})]
     if hosts:
         out += ["features.network_proxy=true", "permissions.foundation.network.enabled=true",
-                "permissions.foundation.network.domains=" + toml_map(hosts)]
+                "permissions.foundation.network.domains=" + toml_inline(hosts)]
     return out
 
 
@@ -348,7 +379,7 @@ def main(argv: list[str]) -> int:
         return 0
     if cmd in ("hook", "deliver") and len(rest) == 1:
         try:
-            cfg = json.loads(Path(rest[0]).read_text(encoding="utf-8"))
+            cfg = with_self(json.loads(Path(rest[0]).read_text(encoding="utf-8")), rest[0])
             out = (hook if cmd == "hook" else deliver)(cfg, json.load(sys.stdin))
         except Exception as e:  # fail closed: an error here blocks the call
             print(f"foundation {cmd} failed, blocking: {type(e).__name__}: {e}", file=sys.stderr)
