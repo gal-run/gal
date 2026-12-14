@@ -1,0 +1,100 @@
+{
+  "direct": {
+    "adopted": 992,
+    "attempts": 1024,
+    "composite": 0,
+    "max_depth": 0,
+    "policies": 1024,
+    "programs": 1
+  },
+  "fresh": {
+    "adopted": 699,
+    "attempts": 1024,
+    "composite": 992,
+    "max_depth": 4,
+    "policies": 894,
+    "programs": 947
+  },
+  "independent": {
+    "adopted": 873,
+    "attempts": 1024,
+    "composite": 956,
+    "gain": {
+      "aggregate_gap": 789,
+      "best_gap": 51,
+      "both": 0,
+      "changes": 52,
+      "exact_option": 47,
+      "n": 54,
+      "random_gap": 789,
+      "same": 10,
+      "unique": 0
+    },
+    "initial": {
+      "aggregate_gap": 445,
+      "best_gap": 19,
+      "both": 0,
+      "changes": 31,
+      "exact_option": 30,
+      "n": 32,
+      "random_gap": 445,
+      "same": 6,
+      "unique": 0
+    },
+    "max_depth": 4,
+    "offers": {
+      "changed": 915,
+      "disputed": 897,
+      "n": 992,
+      "same": 384,
+      "total_disagreement": 2583
+    },
+    "policies": 543,
+    "programs": 863
+  },
+  "random_walk": {
+    "adopted": 992,
+    "attempts": 1024,
+    "composite": 0,
+    "max_depth": 0,
+    "policies": 1024,
+    "programs": 2
+  },
+  "recursive": {
+    "adopted": 952,
+    "attempts": 1024,
+    "composite": 971,
+    "gain": {
+      "aggregate_gap": 19,
+      "best_gap": 19,
+      "both": 0,
+      "changes": 47,
+      "exact_option": 50,
+      "n": 52,
+      "random_gap": 714,
+      "same": 49,
+      "unique": 0
+    },
+    "initial": {
+      "aggregate_gap": 19,
+      "best_gap": 19,
+      "both": 0,
+      "changes": 30,
+      "exact_option": 30,
+      "n": 32,
+      "random_gap": 445,
+      "same": 30,
+      "unique": 0
+    },
+    "max_depth": 4,
+    "offers": {
+      "changed": 879,
+      "disputed": 872,
+      "n": 992,
+      "same": 740,
+      "total_disagreement": 882
+    },
+    "policies": 242,
+    "programs": 818
+  }
+}
