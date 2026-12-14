@@ -17,7 +17,7 @@ diff -u data/proofs-20261214.txt "$scratch/proofs"
 if [ "$#" -ge 1 ]; then
   python3 -I -B study/tasks.py "$1" --download
   python3 -I -B study/tests.py "$1"
-  python3 -I -B study/replay.py "$1" "$scratch/git" --compare
+  python3 -I -B study/replay.py "$1" "$scratch/git" --compare --workers 4
 else
   python3 -I -B study/tests.py
 fi

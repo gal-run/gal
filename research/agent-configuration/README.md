@@ -28,6 +28,17 @@ repository too.
 The research text, the raw data, the code that produced it, and citations and links for every paper and primary source
 are all public.
 
+## Three research questions
+
+| Category | Question | Entry point |
+|---|---|---|
+| Configuration | What instructions, capabilities and restrictions reach the agent? | [Foundation](007-the-foundation/) |
+| Enforcement | Who can check the actual result and stop a failed change? | [Keeping the requested feature](E008-preserving-the-requested-change/) |
+| Recursive harness improvement | Can experience improve both the next policy and the procedure that revises it? | [H001](H001-recursive-harness-improvement/) |
+
+A repository instruction can inform all three layers. An agent receives a requirement. A Git receiver checks
+the proposed revision. A harness can learn how to respond to the next failed check while the receiver's rule stays fixed.
+
 ## Contents
 
 - [What is Agent Configuration Research?](#what-is-agent-configuration-research)
@@ -36,6 +47,7 @@ are all public.
 - [Reproduce](#reproduce)
 - [The questions, in order](#the-questions-in-order)
 - [After configuration: enforcement](#after-configuration-enforcement)
+- [Recursive harness improvement](#recursive-harness-improvement)
 - [Method](#method)
 - [How to cite](#how-to-cite)
 - [Layout](#layout)
@@ -46,8 +58,8 @@ are all public.
 
 ## Status
 
-The original thirteen questions and the [follow-up study](E007-from-configuration-to-enforcement/) are complete.
-The [two papers](#papers) connect the results.
+The project covers configuration (001–007), enforcement (E001–E008) and recursive harness improvement (H001).
+The [two summaries](#papers) cover the earlier configuration and enforcement studies.
 
 - **Question 001 is answered** (10 December 2026): [the answer](001-what-is-it-called/), its four measurements with
   their dated data files, the scripts that produced them, and every source with a citation.
@@ -152,12 +164,25 @@ The [two papers](#papers) connect the results.
   connects the 19 configuration mechanisms to observable requirements. It tests how an agent interprets repository
   instructions, how a diagnostic changes a repair and which checks a receiver must retain.
 
+- **E008** (14 December 2026) [tests a stronger release condition](E008-preserving-the-requested-change/).
+  It measures the effects of feedback and additional admission checks on the same starting proposals.
+- **H001** (14 December 2026) [studies recursive harness improvement](H001-recursive-harness-improvement/).
+  It compares search strategies on withheld repositories and tests update rules and edit history separately.
+
 ## Papers
 
 1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007 and the configuration evidence from E007.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 
 ## Reproduce
+
+The newest studies can be checked offline with Python 3.12 and Lean 4.36 on PATH.
+Start in `research/agent-configuration`. To repeat the Git transactions, see the E008 README.
+
+    bash E008-preserving-the-requested-change/check.sh
+    bash H001-recursive-harness-improvement/check.sh
+
+The earlier studies have their own dependencies.
 
 ```sh
 cd research/agent-configuration
@@ -390,6 +415,20 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | [E005](E005-one-set-of-principles/) | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | answered, 14 Dec 2026 |
 | [E006](E006-the-foundation/) | The foundation: a specification and reference code built from E001 to E005 | answered, 14 Dec 2026 |
 | [E007](E007-from-configuration-to-enforcement/) | How can a repository instruction become an enforceable rule? | answered, 14 Dec 2026 |
+| [E008](E008-preserving-the-requested-change/) | Do binding checks preserve the requested feature? | answered, 14 Dec 2026 |
+
+## Recursive harness improvement
+
+A harness runs the agent loop. It can revise a particular answer, keep a rule that changes later answers, or
+change how it proposes subsequent rules. [H001](H001-recursive-harness-improvement/) measures these levels
+separately. Its [reading map](H001-recursive-harness-improvement/data/reading-20261214.md) includes primary
+work from Microsoft Research, Google Cloud AI Research, Google Research, Google DeepMind and other groups.
+
+| Question | Scope | Evidence |
+|---|---|---|
+| [H001](H001-recursive-harness-improvement/) | Can the update procedure improve under a fixed external gate? | Search, operator tests and edit history |
+| H002 | Does edit history transfer across task families, model revisions and larger changes? | Open |
+| H003 | What can safely change when a harness selects its own training tasks? | Open |
 
 ## Method
 
@@ -416,6 +455,7 @@ See [`CITATION.cff`](../../CITATION.cff) at the root of the repository, or cite 
 | `NNN-*/formal/` | the question's formal model in set theory, with its theorems checked in Lean 4 and Mathlib |
 | `007-*/spec/`, `007-*/reference/` | the draft specification, and the reference code that implements it, with its tests |
 | `ENNN-*/` | the enforcement questions, laid out the same way; `sources.txt` lists the identifiers that `scripts/source_check.py` resolves and turns into `references.bib` |
+| `HNNN-*/` | harness studies, protocols, primary reading maps, formal models and logged comparisons |
 | `scripts/` | the code that produced the measurements, the citations and the README hero |
 | `docs/hero.svg` | the README hero, drawn to scale from the question 001 sense labels by `scripts/readme_hero.py` |
 | `logo/` | the project mark, light and dark |

@@ -8,6 +8,10 @@ python3 -I -B study/reading.py > "$scratch/reading"
 diff -u data/reading-20261214.md "$scratch/reading"
 python3 -I -B study/tests.py
 python3 -I -B study/audit.py
+python3 -I -B study/routes.py > "$scratch/routes"
+diff -u data/routes-20261214.json "$scratch/routes"
+python3 -I -B study/vocabulary.py > "$scratch/vocabulary"
+diff -u data/vocabulary-20261214.json "$scratch/vocabulary"
 python3 -I -B study/interruption.py > "$scratch/interruption"
 diff -u data/interruption-20261214.json "$scratch/interruption"
 python3 -I -B study/search.py --verify

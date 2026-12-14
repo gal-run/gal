@@ -1,0 +1,57 @@
+{
+  "design": {
+    "adaptive": 8,
+    "fixed": 15,
+    "hypotheses": 16
+  },
+  "distinct_pairs": {
+    "examples": {
+      "14": 47,
+      "15": 46,
+      "16": 1
+    },
+    "initial": {
+      "1": 96
+    },
+    "notice": {
+      "1": 94
+    },
+    "witness": {
+      "2": 93,
+      "3": 1
+    }
+  },
+  "pass_all": {
+    "examples": {
+      "1": 93
+    },
+    "initial": {
+      "16": 2
+    },
+    "notice": {
+      "16": 3
+    },
+    "witness": {
+      "1": 1,
+      "2": 35,
+      "15": 1
+    }
+  },
+  "remaining": {
+    "examples": {
+      "1": 94
+    },
+    "initial": {
+      "16": 96
+    },
+    "notice": {
+      "16": 94
+    },
+    "witness": {
+      "1": 1,
+      "2": 92,
+      "15": 1
+    }
+  },
+  "tasks": 48
+}

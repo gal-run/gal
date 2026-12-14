@@ -1,0 +1,195 @@
+{
+  "fixed": {
+    "cases": 1216,
+    "counts": {
+      "examples": 798,
+      "initial": 30,
+      "witness": 388
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 15
+  },
+  "independent": {
+    "cases": 1216,
+    "counts": {
+      "examples": 1048,
+      "initial": 10,
+      "witness": 158
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 4
+  },
+  "loss": {
+    "cases": 1216,
+    "counts": {
+      "examples": 968,
+      "witness": 248
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 2
+  },
+  "random": {
+    "cases": 1216,
+    "counts": {
+      "examples": 798,
+      "initial": 58,
+      "notice": 92,
+      "witness": 268
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 16
+  },
+  "recursive": {
+    "cases": 1216,
+    "counts": {
+      "examples": 1002,
+      "initial": 18,
+      "notice": 10,
+      "witness": 186
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 7
+  },
+  "retained_empty": {
+    "cases": 1216,
+    "counts": {
+      "examples": 932,
+      "initial": 20,
+      "notice": 40,
+      "witness": 224
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 12
+  },
+  "retained_shifted": {
+    "cases": 1216,
+    "counts": {
+      "examples": 1082,
+      "notice": 8,
+      "witness": 126
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 7
+  },
+  "retained_true": {
+    "cases": 1216,
+    "counts": {
+      "examples": 1014,
+      "initial": 20,
+      "witness": 182
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 8
+  },
+  "two": {
+    "cases": 1216,
+    "counts": {
+      "examples": 942,
+      "initial": 8,
+      "witness": 266
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 10
+  },
+  "witness_empty": {
+    "cases": 1216,
+    "counts": {
+      "examples": 340,
+      "notice": 120,
+      "witness": 756
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 14
+  },
+  "witness_shifted": {
+    "cases": 1216,
+    "counts": {
+      "examples": 756,
+      "notice": 48,
+      "witness": 412
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 17
+  },
+  "witness_true": {
+    "cases": 1216,
+    "counts": {
+      "examples": 1004,
+      "witness": 212
+    },
+    "occupied": [
+      0,
+      2,
+      4,
+      6
+    ],
+    "seeds": 32,
+    "unique_routes": 7
+  }
+}

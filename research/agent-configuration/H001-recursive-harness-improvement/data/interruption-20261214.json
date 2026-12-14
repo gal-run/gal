@@ -1,0 +1,64 @@
+{
+  "delivery": {
+    "A": {
+      "rejected_valid": 0,
+      "useful": 23,
+      "violation": 72
+    },
+    "B": {
+      "rejected_valid": 0,
+      "useful": 94,
+      "violation": 1
+    },
+    "C": {
+      "rejected_valid": 21,
+      "useful": 2,
+      "violation": 1
+    },
+    "D": {
+      "rejected_valid": 0,
+      "useful": 94,
+      "violation": 1
+    },
+    "E": {
+      "rejected_valid": 21,
+      "useful": 2,
+      "violation": 0
+    },
+    "F": {
+      "rejected_valid": 0,
+      "useful": 94,
+      "violation": 1
+    }
+  },
+  "macro_utility": {
+    "constant": 95.25,
+    "fixed": 71.51785714285714,
+    "independent": 83.61160714285714,
+    "loss": 77.60491071428571,
+    "random": 70.1953125,
+    "recursive": 80.1953125,
+    "retained_empty": 78.3125,
+    "retained_shifted": 87.56026785714286,
+    "retained_true": 83.24553571428571,
+    "two": 79.41183035714286
+  },
+  "memory_by_repo": 4.933035714285708,
+  "micro_utility": {
+    "constant": 95.25641025641026,
+    "fixed": 71.56650641025641,
+    "independent": 83.75400641025641,
+    "loss": 77.86858974358974,
+    "random": 70.16025641025641,
+    "recursive": 80.34054487179488,
+    "retained_empty": 78.34134615384616,
+    "retained_shifted": 87.56410256410257,
+    "retained_true": 83.22916666666667,
+    "two": 79.50320512820512
+  },
+  "one_step_by_attempt": 2.3848435274216526,
+  "primary_by_attempt": 8.774038461538467,
+  "primary_by_repo": 8.677455357142861,
+  "remaining_test": 39,
+  "remaining_total": 95
+}

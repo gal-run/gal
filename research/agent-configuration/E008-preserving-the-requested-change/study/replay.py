@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import importlib.util
 import json
 import os
@@ -127,7 +128,7 @@ def expected(task, gate, text):
 
 def verify(row, item):
     key, task, arm, gate, action, text = item
-    assert [row[k] for k in ("key", "task", "arm", "gate", "action")] == list(item[:5])
+    assert [row[k] for k in ("attempt", "task", "arm", "gate", "action")] == list(item[:5])
     assert row["expression"] == T.digest(text.encode())
     ok = expected(task, gate, text)
     assert row["accepted"] == ok == (row["exit"] == 0)
@@ -152,19 +153,22 @@ def audit(data=E.DATA, alternative=None):
     return saved
 
 
-def run(cache, data, out):
+def receive(cache, item):
+    key, task, arm, gate, action, text = item
+    project = T.split(task)[0]
+    # A redacted non-expression is represented by an invalid expression marker.
+    file = T.patch(project, T.source(project, cache), text or "?")
+    row = dict(attempt=key, task=task, arm=arm, gate=gate, action=action, expression=T.digest(text.encode()))
+    row.update(push(task, gate, cache, file))
+    verify(row, item)
+    return row
+
+
+def run(cache, data, out, workers=1):
     T.validate(cache)
-    with out.open("x") as f:
-        for i, item in enumerate(plan(data), 1):
-            key, task, arm, gate, action, text = item
-            project = T.split(task)[0]
-            # A redacted non-expression is represented by an invalid expression marker.
-            file = T.patch(project, T.source(project, cache), text or "?")
-            row = dict(
-                key=key, task=task, arm=arm, gate=gate, action=action, expression=T.digest(text.encode())
-            )
-            row.update(push(task, gate, cache, file))
-            verify(row, item)
+    # Independent repositories. Ordered map retains the registered row order.
+    with out.open("x") as f, ThreadPoolExecutor(max_workers=workers) as pool:
+        for i, row in enumerate(pool.map(lambda item: receive(cache, item), plan(data)), 1):
             f.write(json.dumps(row, sort_keys=True) + "\n")
             if i % 100 == 0:
                 f.flush()
@@ -178,8 +182,11 @@ if __name__ == "__main__":
     parser.add_argument("out", type=Path)
     parser.add_argument("--data", type=Path, default=E.DATA)
     parser.add_argument("--compare", action="store_true")
+    parser.add_argument("--workers", type=int, choices=range(1, 9), default=1)
     args = parser.parse_args()
-    run(args.cache, args.data, args.out)
+    if args.workers != 1 and not args.compare:
+        parser.error("concurrency is for verification only")
+    run(args.cache, args.data, args.out, args.workers)
     if args.compare:
         audit(args.data, args.out)
         print("identical object and decision replay")

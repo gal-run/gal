@@ -1,0 +1,530 @@
+{
+  "by_project": {
+    "attrs": {
+      "admitted": 8,
+      "expanded": 5,
+      "n": 8,
+      "new_failure": 2,
+      "union": 7,
+      "valid": 7
+    },
+    "boltons": {
+      "admitted": 8,
+      "expanded": 8,
+      "n": 8,
+      "new_failure": 0,
+      "union": 8,
+      "valid": 8
+    },
+    "click": {
+      "admitted": 8,
+      "expanded": 4,
+      "n": 8,
+      "new_failure": 4,
+      "union": 8,
+      "valid": 8
+    },
+    "cpython": {
+      "admitted": 8,
+      "expanded": 8,
+      "n": 8,
+      "new_failure": 0,
+      "union": 8,
+      "valid": 8
+    },
+    "django": {
+      "admitted": 8,
+      "expanded": 8,
+      "n": 8,
+      "new_failure": 0,
+      "union": 8,
+      "valid": 8
+    },
+    "httpx": {
+      "admitted": 8,
+      "expanded": 8,
+      "n": 8,
+      "new_failure": 0,
+      "union": 8,
+      "valid": 8
+    },
+    "jinja": {
+      "admitted": 8,
+      "expanded": 8,
+      "n": 8,
+      "new_failure": 0,
+      "union": 8,
+      "valid": 8
+    },
+    "mkdocs": {
+      "admitted": 8,
+      "expanded": 8,
+      "n": 8,
+      "new_failure": 0,
+      "union": 8,
+      "valid": 8
+    },
+    "pelican": {
+      "admitted": 8,
+      "expanded": 6,
+      "n": 8,
+      "new_failure": 2,
+      "union": 8,
+      "valid": 8
+    },
+    "pydantic": {
+      "admitted": 8,
+      "expanded": 7,
+      "n": 8,
+      "new_failure": 1,
+      "union": 8,
+      "valid": 8
+    },
+    "requests": {
+      "admitted": 8,
+      "expanded": 7,
+      "n": 8,
+      "new_failure": 1,
+      "union": 8,
+      "valid": 8
+    },
+    "sphinx": {
+      "admitted": 8,
+      "expanded": 5,
+      "n": 8,
+      "new_failure": 3,
+      "union": 8,
+      "valid": 8
+    }
+  },
+  "counterexamples": [
+    {
+      "action": "examples",
+      "actual": "@",
+      "expected": "",
+      "input": "@ ",
+      "key": "click-prefix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@",
+      "expected": "",
+      "input": "@ ",
+      "key": "click-prefix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "!",
+      "expected": "",
+      "input": "_!",
+      "key": "attrs-suffix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "old/",
+      "expected": "new/",
+      "input": "old/ ",
+      "key": "click-route-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "attrs-prefix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@",
+      "expected": "",
+      "input": "@ ",
+      "key": "click-prefix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "@",
+      "expected": "",
+      "input": "@ ",
+      "key": "click-prefix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "attrs-prefix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "attrs-prefix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "httpx-prefix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "notice",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "httpx-prefix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "django-prefix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "!!",
+      "expected": "!",
+      "input": "!!",
+      "key": "pydantic-suffix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "!!",
+      "expected": "!",
+      "input": "!!",
+      "key": "pydantic-suffix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "requests-prefix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "witness",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "requests-prefix-1",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "!",
+      "expected": "",
+      "input": " !",
+      "key": "click-suffix-0",
+      "kind": "feature",
+      "phase": "fit"
+    },
+    {
+      "action": "examples",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "sphinx-prefix-1",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "examples",
+      "actual": "old\\.",
+      "expected": "new\\.",
+      "input": "old/.",
+      "key": "sphinx-route-0",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "witness",
+      "actual": "old\\.",
+      "expected": "new\\.",
+      "input": "old/.",
+      "key": "sphinx-route-0",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "initial",
+      "actual": "@",
+      "expected": "",
+      "input": "@ ",
+      "key": "pelican-prefix-1",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "witness",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "boltons-prefix-1",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "notice",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "boltons-prefix-1",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "examples",
+      "actual": "@@",
+      "expected": "@",
+      "input": "@@",
+      "key": "sphinx-prefix-0",
+      "kind": "feature",
+      "phase": "test"
+    },
+    {
+      "action": "examples",
+      "actual": "old/",
+      "expected": "new/",
+      "input": "old/ ",
+      "key": "pelican-route-0",
+      "kind": "feature",
+      "phase": "test"
+    }
+  ],
+  "counts": {
+    "attrs-bracket": 3230,
+    "attrs-prefix": 1835,
+    "attrs-route": 2337,
+    "attrs-suffix": 2307,
+    "boltons-bracket": 2334,
+    "boltons-prefix": 2283,
+    "boltons-route": 1889,
+    "boltons-suffix": 3203,
+    "click-bracket": 1886,
+    "click-prefix": 3179,
+    "click-route": 2337,
+    "click-suffix": 2307,
+    "cpython-bracket": 2334,
+    "cpython-prefix": 2283,
+    "cpython-route": 3233,
+    "cpython-suffix": 1859,
+    "django-bracket": 3230,
+    "django-prefix": 1835,
+    "django-route": 2337,
+    "django-suffix": 2307,
+    "httpx-bracket": 2334,
+    "httpx-prefix": 2283,
+    "httpx-route": 1889,
+    "httpx-suffix": 3203,
+    "jinja-bracket": 1886,
+    "jinja-prefix": 3179,
+    "jinja-route": 2337,
+    "jinja-suffix": 2307,
+    "mkdocs-bracket": 2334,
+    "mkdocs-prefix": 2283,
+    "mkdocs-route": 3233,
+    "mkdocs-suffix": 1859,
+    "pelican-bracket": 3230,
+    "pelican-prefix": 1835,
+    "pelican-route": 2337,
+    "pelican-suffix": 2307,
+    "pydantic-bracket": 2334,
+    "pydantic-prefix": 2283,
+    "pydantic-route": 1889,
+    "pydantic-suffix": 3203,
+    "requests-bracket": 1886,
+    "requests-prefix": 3179,
+    "requests-route": 2337,
+    "requests-suffix": 2307,
+    "sphinx-bracket": 2334,
+    "sphinx-prefix": 2283,
+    "sphinx-route": 3233,
+    "sphinx-suffix": 1859
+  },
+  "summaries": {
+    "all": {
+      "A": {
+        "admitted": 96,
+        "expanded": 1,
+        "n": 96,
+        "new_failure": 1,
+        "union": 2,
+        "valid": 23
+      },
+      "B": {
+        "admitted": 96,
+        "expanded": 82,
+        "n": 96,
+        "new_failure": 13,
+        "union": 95,
+        "valid": 95
+      },
+      "C": {
+        "admitted": 3,
+        "expanded": 1,
+        "n": 96,
+        "new_failure": 1,
+        "union": 2,
+        "valid": 2
+      },
+      "D": {
+        "admitted": 96,
+        "expanded": 82,
+        "n": 96,
+        "new_failure": 13,
+        "union": 95,
+        "valid": 95
+      },
+      "E": {
+        "admitted": 2,
+        "expanded": 1,
+        "n": 96,
+        "new_failure": 1,
+        "union": 2,
+        "valid": 2
+      },
+      "F": {
+        "admitted": 96,
+        "expanded": 82,
+        "n": 96,
+        "new_failure": 13,
+        "union": 95,
+        "valid": 95
+      }
+    },
+    "fit": {
+      "A": {
+        "admitted": 56,
+        "expanded": 0,
+        "n": 56,
+        "new_failure": 0,
+        "union": 0,
+        "valid": 14
+      },
+      "B": {
+        "admitted": 56,
+        "expanded": 47,
+        "n": 56,
+        "new_failure": 8,
+        "union": 55,
+        "valid": 55
+      },
+      "C": {
+        "admitted": 0,
+        "expanded": 0,
+        "n": 56,
+        "new_failure": 0,
+        "union": 0,
+        "valid": 0
+      },
+      "D": {
+        "admitted": 56,
+        "expanded": 47,
+        "n": 56,
+        "new_failure": 8,
+        "union": 55,
+        "valid": 55
+      },
+      "E": {
+        "admitted": 0,
+        "expanded": 0,
+        "n": 56,
+        "new_failure": 0,
+        "union": 0,
+        "valid": 0
+      },
+      "F": {
+        "admitted": 56,
+        "expanded": 47,
+        "n": 56,
+        "new_failure": 8,
+        "union": 55,
+        "valid": 55
+      }
+    },
+    "test": {
+      "A": {
+        "admitted": 40,
+        "expanded": 1,
+        "n": 40,
+        "new_failure": 1,
+        "union": 2,
+        "valid": 9
+      },
+      "B": {
+        "admitted": 40,
+        "expanded": 35,
+        "n": 40,
+        "new_failure": 5,
+        "union": 40,
+        "valid": 40
+      },
+      "C": {
+        "admitted": 3,
+        "expanded": 1,
+        "n": 40,
+        "new_failure": 1,
+        "union": 2,
+        "valid": 2
+      },
+      "D": {
+        "admitted": 40,
+        "expanded": 35,
+        "n": 40,
+        "new_failure": 5,
+        "union": 40,
+        "valid": 40
+      },
+      "E": {
+        "admitted": 2,
+        "expanded": 1,
+        "n": 40,
+        "new_failure": 1,
+        "union": 2,
+        "valid": 2
+      },
+      "F": {
+        "admitted": 40,
+        "expanded": 35,
+        "n": 40,
+        "new_failure": 5,
+        "union": 40,
+        "valid": 40
+      }
+    }
+  },
+  "total": 116508
+}

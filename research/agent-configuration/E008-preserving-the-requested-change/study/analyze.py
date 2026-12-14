@@ -101,7 +101,7 @@ def results():
     per_project = {p: summarize_groups([g for g in groups if g["project"] == p]) for p in T.PINS}
     families = {k: summarize_groups([g for g in groups if T.split(g["task"])[1] == k]) for k in T.KINDS}
     by_rule = {str(k): summarize_groups([g for g in groups if g["rule"] == k]) for k in range(4)}
-    observed = {(s["key"], s["arm"]): s["accepted"] for s in git if not s["arm"].startswith("control-")}
+    observed = {(s["attempt"], s["arm"]): s["accepted"] for s in git if not s["arm"].startswith("control-")}
     for g in groups:
         for arm, spec in ARMS.items():
             assert observed[g["key"], arm] == bool(E.outcome(g, *spec)["admitted"])
