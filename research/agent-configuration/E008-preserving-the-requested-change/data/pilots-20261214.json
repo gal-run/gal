@@ -1,0 +1,39 @@
+[
+  {
+    "can_parse": true,
+    "client": "codex",
+    "exit": 0,
+    "requested": "gpt-6.3-astra",
+    "seconds": 5.875,
+    "sha256": "200124fe5366052d3cc81d4042c652e6f56e1559995abf0cece3b0b372b8ff42",
+    "state": "ok",
+    "task": "click-prefix",
+    "tokens": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 7424,
+      "input_tokens": 10973,
+      "output_tokens": 63,
+      "reasoning_output_tokens": 16
+    },
+    "tool_events": 0,
+    "unchanged": true
+  },
+  {
+    "client": "claude",
+    "exit": 1,
+    "quota_event": "rejected",
+    "requested": "claude-sonnet-5-5",
+    "seconds": 1.772,
+    "sha256": "200124fe5366052d3cc81d4042c652e6f56e1559995abf0cece3b0b372b8ff42",
+    "state": "quota",
+    "task": "click-prefix",
+    "tokens": {
+      "cache_creation_input_tokens": 0,
+      "cache_read_input_tokens": 0,
+      "input_tokens": 0,
+      "output_tokens": 0
+    },
+    "tool_events": 0,
+    "unchanged": true
+  }
+]

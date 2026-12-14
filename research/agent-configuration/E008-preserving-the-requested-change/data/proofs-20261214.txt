@@ -1,0 +1,12 @@
+'Delivery.fixed_candidate' does not depend on any axioms
+'Delivery.loss_set' does not depend on any axioms
+'Delivery.no_loss_iff' does not depend on any axioms
+'Delivery.repaired_gain' does not depend on any axioms
+'Delivery.reversion' does not depend on any axioms
+'Delivery.union_rejection' does not depend on any axioms
+Mutation refused: release on either check
+Mutation refused: invert fixed-candidate direction
+Mutation refused: lose failure restriction
+Mutation refused: drop audit premise
+Mutation refused: reverse reversion claim
+Mutation refused: weaken union test

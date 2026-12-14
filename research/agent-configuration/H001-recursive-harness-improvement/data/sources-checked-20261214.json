@@ -1,0 +1,627 @@
+{
+ "started": "2026-12-14T17:12:55Z",
+ "sources": {
+  "arXiv:2303.11366": {
+   "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "published": "2023-03-20T18:08:50Z",
+   "authors": [
+    "Noah Shinn",
+    "Federico Cassano",
+    "Edward Berman",
+    "Ashwin Gopinath",
+    "Karthik Narasimhan",
+    "Shunyu Yao"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:12:55Z"
+  },
+  "arXiv:2303.17651": {
+   "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+   "published": "2023-03-30T18:30:01Z",
+   "authors": [
+    "Aman Madaan",
+    "Niket Tandon",
+    "Prakhar Gupta",
+    "Skyler Hallinan",
+    "Luyu Gao",
+    "Sarah Wiegreffe",
+    "Uri Alon",
+    "Nouha Dziri",
+    "Shrimai Prabhumoye",
+    "Yiming Yang",
+    "Shashank Gupta",
+    "Bodhisattwa Prasad Majumder",
+    "Katherine Hermann",
+    "Sean Welleck",
+    "Amir Yazdanbakhsh",
+    "Peter Clark"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:12:59Z"
+  },
+  "arXiv:2310.02304": {
+   "title": "Self-Taught Optimizer (STOP): Recursively Self-Improving Code Generation",
+   "published": "2023-10-03T17:59:32Z",
+   "authors": [
+    "Eric Zelikman",
+    "Eliana Lorch",
+    "Lester Mackey",
+    "Adam Tauman Kalai"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:02Z"
+  },
+  "arXiv:2408.08435": {
+   "title": "Automated Design of Agentic Systems",
+   "published": "2024-08-15T21:59:23Z",
+   "authors": [
+    "Shengran Hu",
+    "Cong Lu",
+    "Jeff Clune"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:05Z"
+  },
+  "arXiv:2410.10762": {
+   "title": "AFlow: Automating Agentic Workflow Generation",
+   "published": "2024-10-14T17:40:40Z",
+   "authors": [
+    "Jiayi Zhang",
+    "Jinyu Xiang",
+    "Zhaoyang Yu",
+    "Fengwei Teng",
+    "Xionghui Chen",
+    "Jiaqi Chen",
+    "Mingchen Zhuge",
+    "Xin Cheng",
+    "Sirui Hong",
+    "Jinlin Wang",
+    "Bingnan Zheng",
+    "Bang Liu",
+    "Yuyu Luo",
+    "Chenglin Wu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:08Z"
+  },
+  "arXiv:2505.22954": {
+   "title": "Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents",
+   "published": "2025-05-29T00:26:15Z",
+   "authors": [
+    "Jenny Zhang",
+    "Shengran Hu",
+    "Cong Lu",
+    "Robert Lange",
+    "Jeff Clune"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:12Z"
+  },
+  "arXiv:2506.13131": {
+   "title": "AlphaEvolve: A coding agent for scientific and algorithmic discovery",
+   "published": "2025-06-16T06:37:18Z",
+   "authors": [
+    "Alexander Novikov",
+    "Ngân Vũ",
+    "Marvin Eisenberger",
+    "Emilien Dupont",
+    "Po-Sen Huang",
+    "Adam Zsolt Wagner",
+    "Sergey Shirobokov",
+    "Borislav Kozlovskii",
+    "Francisco J. R. Ruiz",
+    "Abbas Mehrabian",
+    "M. Pawan Kumar",
+    "Abigail See",
+    "Swarat Chaudhuri",
+    "George Holland",
+    "Alex Davies",
+    "Sebastian Nowozin",
+    "Pushmeet Kohli",
+    "Matej Balog"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:15Z"
+  },
+  "arXiv:2509.25140": {
+   "title": "ReasoningBank: Scaling Agent Self-Evolving with Reasoning Memory",
+   "published": "2025-09-29T17:51:03Z",
+   "authors": [
+    "Siru Ouyang",
+    "Jun Yan",
+    "I-Hung Hsu",
+    "Yanfei Chen",
+    "Ke Jiang",
+    "Zifeng Wang",
+    "Rujun Han",
+    "Long T. Le",
+    "Samira Daruki",
+    "Xiangru Tang",
+    "Vishy Tirumalashetty",
+    "George Lee",
+    "Mahsan Rofouei",
+    "Hangfei Lin",
+    "Jiawei Han",
+    "Chen-Yu Lee",
+    "Tomas Pfister"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:18Z"
+  },
+  "arXiv:2512.08296": {
+   "title": "Towards a Science of Scaling Agent Systems",
+   "published": "2025-12-09T06:52:21Z",
+   "authors": [
+    "Yubin Kim",
+    "Ken Gu",
+    "Chanwoo Park",
+    "Chunjong Park",
+    "Samuel Schmidgall",
+    "A. Ali Heydari",
+    "Yao Yan",
+    "Zhihan Zhang",
+    "Yuchen Zhuang",
+    "Yun Liu",
+    "Mark Malhotra",
+    "Paul Pu Liang",
+    "Hae Won Park",
+    "Yuzhe Yang",
+    "Xuhai Xu",
+    "Yilun Du",
+    "Shwetak Patel",
+    "Tim Althoff",
+    "Daniel McDuff",
+    "Xin Liu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:22Z"
+  },
+  "arXiv:2603.03329": {
+   "title": "AutoHarness: improving LLM agents by automatically synthesizing a code harness",
+   "published": "2026-02-10T14:12:54Z",
+   "authors": [
+    "Xinghua Lou",
+    "Miguel Lázaro-Gredilla",
+    "Antoine Dedieu",
+    "Carter Wendelken",
+    "Wolfgang Lehrach",
+    "Kevin P. Murphy"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:25Z"
+  },
+  "arXiv:2603.28052": {
+   "title": "Meta-Harness: End-to-End Optimization of Model Harnesses",
+   "published": "2026-03-30T05:33:50Z",
+   "authors": [
+    "Yoonho Lee",
+    "Roshen Nair",
+    "Qizheng Zhang",
+    "Kangwook Lee",
+    "Omar Khattab",
+    "Chelsea Finn"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:29Z"
+  },
+  "arXiv:2606.05922": {
+   "title": "Evolving Agents in the Dark: Retrospective Harness Optimization via Self-Preference",
+   "published": "2026-06-04T09:26:00Z",
+   "authors": [
+    "Wenbo Pan",
+    "Shujie Liu",
+    "Chin-Yew Lin",
+    "Jingying Zeng",
+    "Xianfeng Tang",
+    "Xiangyang Zhou",
+    "Yan Lu",
+    "Xiaohua Jia"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:32Z"
+  },
+  "arXiv:2606.06324": {
+   "title": "From Failed Trajectories to Reliable LLM Agents: Diagnosing and Repairing Harness Flaws",
+   "published": "2026-06-04T15:58:30Z",
+   "authors": [
+    "Mengzhuo Chen",
+    "Junjie Wang",
+    "Zhe Liu",
+    "Yawen Wang",
+    "Haiming Zheng",
+    "Qing Wang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:35Z"
+  },
+  "arXiv:2606.09498": {
+   "title": "Self-Harness: Harnesses That Improve Themselves",
+   "published": "2026-06-08T13:50:23Z",
+   "authors": [
+    "Hangfan Zhang",
+    "Shao Zhang",
+    "Kangcong Li",
+    "Chen Zhang",
+    "Yang Chen",
+    "Yiqun Zhang",
+    "Lei Bai",
+    "Shuyue Hu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:38Z"
+  },
+  "arXiv:2607.15524": {
+   "title": "Recursive Harness Self-Improvement",
+   "published": "2026-07-17T00:21:19Z",
+   "authors": [
+    "Hyunin Lee",
+    "Jinglue Xu",
+    "Jeffrey Seely",
+    "Donghyun Lee",
+    "Matei Zaharia",
+    "Yujin Tang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:42Z"
+  },
+  "arXiv:2608.17528": {
+   "title": "Agent Lightning v1.0: Towards Harnessed Agentic RL",
+   "published": "2026-08-18T08:50:13Z",
+   "authors": [
+    "Zhiyuan He",
+    "Siwei Zhang",
+    "Zhiwen Zhou",
+    "Yuqing Yang",
+    "Yu Kang",
+    "Yuge Zhang",
+    "Luna K. Qiu",
+    "Tin Yan Tsui",
+    "Jiahang Xu",
+    "Chong Luo"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:45Z"
+  },
+  "arXiv:2608.19880": {
+   "title": "EnvHarness: Awakening Static Worlds for Agent Learning",
+   "published": "2026-08-20T10:42:06Z",
+   "authors": [
+    "Chengsong Huang",
+    "Zifeng Wang",
+    "Rujun Han",
+    "Jun Yan",
+    "Yanfei Chen",
+    "Zoey CuiZhu",
+    "Ke Jiang",
+    "Peng Xia",
+    "Han Yu",
+    "Yufan Zhuang",
+    "Yifei Ming",
+    "Jiaqi Pan",
+    "Bhavana Dalvi Mishra",
+    "Jiaxin Huang",
+    "Burak Gokturk",
+    "Tomas Pfister",
+    "Chen-Yu Lee"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:48Z"
+  },
+  "arXiv:2608.23041": {
+   "title": "AutoSaddler: Automatic Harness Optimization with Durable Updates from Agent Execution Traces",
+   "published": "2026-08-24T09:45:08Z",
+   "authors": [
+    "Sungho Park",
+    "Wonjoong Kim",
+    "Rongyuan Tan",
+    "Jue Zhang",
+    "Wook-Shin Han",
+    "Pengfei Gao",
+    "Chanyoung Park",
+    "Yongqiang Yao",
+    "Rao Fu",
+    "Elsie Nallipogu",
+    "Qingwei Lin",
+    "Saravan Rajmohan",
+    "Dongmei Zhang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:52Z"
+  },
+  "arXiv:2609.00006": {
+   "title": "Harness Engineering: Anatomy, Architecture, and Evolution of Coding Agents -- A Source-Code Study of Eleven Systems",
+   "published": "2026-07-15T10:33:30Z",
+   "authors": [
+    "Paul Barbaste",
+    "Tristan Darrigol",
+    "Germain Vu",
+    "Tom Wiltberger"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:55Z"
+  },
+  "arXiv:2609.14857": {
+   "title": "ModularRSI: Modular and Generalizable Recursive Harness Self-Improvement",
+   "published": "2026-09-14T00:10:45Z",
+   "authors": [
+    "Siwei Wu",
+    "Jincheng Ren",
+    "Yizhi Li",
+    "Haau-Sing Li",
+    "Chengran Yang",
+    "Xudong Ma",
+    "Yuxuan Zhang",
+    "Weicheng Gu",
+    "Jian Yang",
+    "Riza Batista-Navarro",
+    "Chuanyi Zhang",
+    "Xianglong Liu",
+    "Ming Zhou",
+    "Bryan Dai",
+    "Chenghua Lin"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:13:59Z"
+  },
+  "arXiv:2609.20804": {
+   "title": "An Empirical Study of Harness Design for Coding Agents",
+   "published": "2026-09-17T17:58:07Z",
+   "authors": [
+    "Run-Ze Fan",
+    "Zihao Zhang",
+    "Simin Ma",
+    "Yebowen Hu",
+    "Shouju Wang",
+    "Kaiqiang Song",
+    "Fei Liu",
+    "Hamed Zamani",
+    "Xiaoyang Wang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:02Z"
+  },
+  "arXiv:2609.24972": {
+   "title": "RRSI: Regularized Recursive Self-Improvement of Agent Harnesses",
+   "published": "2026-09-21T17:54:49Z",
+   "authors": [
+    "Peng Xia",
+    "Rujun Han",
+    "Zifeng Wang",
+    "Yanfei Chen",
+    "Yufan Zhuang",
+    "Yoonho Lee",
+    "Chengsong Huang",
+    "Han Yu",
+    "Zhongying CuiZhu",
+    "Yifei Ming",
+    "Huaxiu Yao",
+    "Burak Gokturk",
+    "Tomas Pfister",
+    "Chen-Yu Lee"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:05Z"
+  },
+  "arXiv:2609.37834": {
+   "title": "Mixture of Self-Improving Branches For Agent Harness Optimization",
+   "published": "2026-09-29T15:37:38Z",
+   "authors": [
+    "Haoyu Dong",
+    "Yuhang Zhou",
+    "Zihao Lin",
+    "Yifan Wu",
+    "Bo Peng",
+    "Mingyi Wang",
+    "Xiangjun Fan",
+    "Lizhu Zhang",
+    "Zhuokai Zhao"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:09Z"
+  },
+  "arXiv:2609.40169": {
+   "title": "Learning from Research: Toward Lifelong Agent Harness Evolution",
+   "published": "2026-09-30T17:00:38Z",
+   "authors": [
+    "Jingbo Yang",
+    "Kwei-Herng Lai",
+    "Xiaowen Wang",
+    "Yaar Harari",
+    "Evgeniy Gabrilovich",
+    "Shiyu Chang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:12Z"
+  },
+  "arXiv:2610.00906": {
+   "title": "ActiveSaddler: Automated Curriculum Learning for Agent Harness Optimization",
+   "published": "2026-10-01T01:36:03Z",
+   "authors": [
+    "Sungho Park",
+    "Wonjoong Kim",
+    "Jue Zhang",
+    "Wook-Shin Han",
+    "Pengfei Gao",
+    "Chanyoung Park",
+    "Yongqiang Yao",
+    "Rao Fu",
+    "Elsie Nallipogu",
+    "Qingwei Lin",
+    "Victor Rühle"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:15Z"
+  },
+  "arXiv:2610.14224": {
+   "title": "Harness^2: Recursive Agent Harnessing for an Open World",
+   "published": "2026-10-09T18:34:25Z",
+   "authors": [
+    "Ruiyao Xu",
+    "Yanfei Chen",
+    "Zhongying CuiZhu",
+    "Bhavana Dalvi Mishra",
+    "Yifei Ming",
+    "Han Yu",
+    "Rujun Han",
+    "Chen-Yu Lee",
+    "Tomas Pfister"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:18Z"
+  },
+  "arXiv:2610.32813": {
+   "title": "HarnessMinusMinus: A Technical Report on Efficient Agent Harnesses",
+   "published": "2026-10-23T15:47:47Z",
+   "authors": [
+    "Yuhua Jiang",
+    "Chang Xu",
+    "Feifei Gao",
+    "Li Zhao"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:22Z"
+  },
+  "arXiv:2611.00463": {
+   "title": "Exo: An Architecture for Self-Improving Systems at Runtime",
+   "published": "2026-10-30T23:31:22Z",
+   "authors": [
+    "Alexander Krentsel",
+    "Sylvia Ratnasamy",
+    "Ion Stoica",
+    "Martin Casado",
+    "Ankur Goyal"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:25Z"
+  },
+  "arXiv:2611.06254": {
+   "title": "HarnessFlow: MCTS-Guided Harness Optimization for LLM Agents",
+   "published": "2026-11-04T10:05:15Z",
+   "authors": [
+    "Zhi Hong",
+    "Qianlong Wang",
+    "Hongchen Wei",
+    "Aidan Wu",
+    "Daohong Ying",
+    "Mingze Kong",
+    "Bei Liu",
+    "Chong Luo"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:28Z"
+  },
+  "arXiv:2611.18856": {
+   "title": "Self-Improvement Memory Enables Continual Recursive Self-Improvement",
+   "published": "2026-11-13T19:08:56Z",
+   "authors": [
+    "Xin Yu",
+    "Fei Xia",
+    "Jiaqi Pan",
+    "Youbao Tang",
+    "Chengzhi Liu",
+    "Adams Yu",
+    "Sicong Jiang",
+    "Yanfei Chen",
+    "Lingzhou Xue",
+    "Ting Yu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:32Z"
+  },
+  "arXiv:2611.27116": {
+   "title": "CoEvoBench: Can LLMs Drive Recursive Co-Evolution of Agentic Systems?",
+   "published": "2026-11-20T04:40:59Z",
+   "authors": [
+    "Chuan Xiao",
+    "Baojie Wang",
+    "Haizhao Fan",
+    "Hongzhe Du",
+    "Xander Xu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:35Z"
+  },
+  "arXiv:2611.39595": {
+   "title": "Grounded Recursive Self-Improvement of Robot Agents",
+   "published": "2026-11-29T12:03:53Z",
+   "authors": [
+    "Zhanjiang Yang",
+    "Xinan Xu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:38Z"
+  },
+  "arXiv:2612.14010": {
+   "title": "Improving the Improver: Does Recursive Harness Improvement Emerge in Web Search Agents?",
+   "published": "2026-12-08T21:45:27Z",
+   "authors": [
+    "Yi Lu",
+    "Jinglan Yang",
+    "Yuyi Ao"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:42Z"
+  },
+  "arXiv:2612.15249": {
+   "title": "HarnessWorld: Learning to Look Ahead for Efficient Recursive Self-Improvement of Agent Harnesses",
+   "published": "2026-12-09T16:27:07Z",
+   "authors": [
+    "Jiakang Yu",
+    "Yun Chen",
+    "Jian Yang",
+    "Pinyan Lu",
+    "Guanhua Chen"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:45Z"
+  },
+  "arXiv:2612.18769": {
+   "title": "RSI-Compass: An Extensible Framework for Evaluating Autonomous Research, Self-Improvement, and Recursive Self-Improvement",
+   "published": "2026-12-11T16:19:19Z",
+   "authors": [
+    "Lucian Gu",
+    "Hugo Liu",
+    "Phoenix Yang",
+    "Qianjun Pan",
+    "Harold Liu",
+    "Daniel Zhao",
+    "Tong Li",
+    "Bob Ye",
+    "Cyrus Lin",
+    "Gilfoyle Xu",
+    "Yan Qiao",
+    "Orleans Ou",
+    "Kai Chen"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T17:14:49Z"
+  },
+  "doi:10.1038/s41586-023-06924-6": {
+   "title": "Mathematical discoveries from program search with large language models",
+   "venue": "Nature",
+   "year": 2023,
+   "volume": "625",
+   "issue": "7995",
+   "pages": "468-475",
+   "authors": [
+    "Bernardino Romera-Paredes",
+    "Mohammadamin Barekatain",
+    "Alexander Novikov",
+    "Matej Balog",
+    "M. Pawan Kumar",
+    "Emilien Dupont",
+    "Francisco J. R. Ruiz",
+    "Jordan S. Ellenberg",
+    "Pengming Wang",
+    "Omar Fawzi",
+    "Pushmeet Kohli",
+    "Alhussein Fawzi"
+   ],
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T17:14:53Z"
+  }
+ },
+ "finished": "2026-12-14T17:14:54Z"
+}

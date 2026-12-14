@@ -1,0 +1,98 @@
+{
+ "started": "2026-12-14T16:56:55Z",
+ "sources": {
+  "arXiv:2602.11988": {
+   "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+   "published": "2026-02-12T14:15:22Z",
+   "authors": [
+    "Thibaud Gloaguen",
+    "Niels Mündler-Sasahara",
+    "Mark Niklas Müller",
+    "Veselin Raychev",
+    "Martin Vechev"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T16:56:55Z"
+  },
+  "arXiv:2603.00822": {
+   "title": "ContextCov: Deriving and Enforcing Executable Constraints from Agent Instruction Files",
+   "published": "2026-02-28T21:56:47Z",
+   "authors": [
+    "Reshabh K Sharma"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T16:56:59Z"
+  },
+  "arXiv:2310.06770": {
+   "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+   "published": "2023-10-10T16:47:29Z",
+   "authors": [
+    "Carlos E. Jimenez",
+    "John Yang",
+    "Alexander Wettig",
+    "Shunyu Yao",
+    "Kexin Pei",
+    "Ofir Press",
+    "Karthik Narasimhan"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T16:57:02Z"
+  },
+  "arXiv:2303.17651": {
+   "title": "Self-Refine: Iterative Refinement with Self-Feedback",
+   "published": "2023-03-30T18:30:01Z",
+   "authors": [
+    "Aman Madaan",
+    "Niket Tandon",
+    "Prakhar Gupta",
+    "Skyler Hallinan",
+    "Luyu Gao",
+    "Sarah Wiegreffe",
+    "Uri Alon",
+    "Nouha Dziri",
+    "Shrimai Prabhumoye",
+    "Yiming Yang",
+    "Shashank Gupta",
+    "Bodhisattwa Prasad Majumder",
+    "Katherine Hermann",
+    "Sean Welleck",
+    "Amir Yazdanbakhsh",
+    "Peter Clark"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T16:57:06Z"
+  },
+  "arXiv:2303.11366": {
+   "title": "Reflexion: Language Agents with Verbal Reinforcement Learning",
+   "published": "2023-03-20T18:08:50Z",
+   "authors": [
+    "Noah Shinn",
+    "Federico Cassano",
+    "Edward Berman",
+    "Ashwin Gopinath",
+    "Karthik Narasimhan",
+    "Shunyu Yao"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T16:57:09Z"
+  },
+  "arXiv:2609.20804": {
+   "title": "An Empirical Study of Harness Design for Coding Agents",
+   "published": "2026-09-17T17:58:07Z",
+   "authors": [
+    "Run-Ze Fan",
+    "Zihao Zhang",
+    "Simin Ma",
+    "Yebowen Hu",
+    "Shouju Wang",
+    "Kaiqiang Song",
+    "Fei Liu",
+    "Hamed Zamani",
+    "Xiaoyang Wang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T16:57:12Z"
+  }
+ },
+ "finished": "2026-12-14T16:57:15Z"
+}

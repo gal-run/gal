@@ -72,6 +72,28 @@ class Check(unittest.TestCase):
             path = S.trajectory(self.train, self.flip, name, 1)
             self.assertLessEqual(S.choose(path)["train"], best)
 
+    def test_history(self):
+        spec = importlib.util.spec_from_file_location("history", HERE / "history.py")
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        for seed in range(S.SEEDS):
+            rows = S.trajectory(self.train, self.flip, "fixed", seed)
+            state, history = module.reconstruct(rows)
+            self.assertEqual(S.score(state, self.rows), rows[-1]["incumbent"])
+            for i, edits in enumerate(history):
+                for action, gain in edits.items():
+                    self.assertEqual(gain, self.rows[i][action] - self.rows[i][S.WITNESS])
+            altered_dev = [r | {"dev": -100000} for r in rows]
+            self.assertEqual(module.reconstruct(altered_dev), (state, history))
+            for start in (state, S.START[0]):
+                blind = module.adapt(seed, start, self.rows, [{} for _ in history])
+                guided = module.adapt(seed, start, self.rows, history)
+                self.assertEqual(sorted(x["cell"] for x in guided["visits"]), list(range(S.WIDTH)))
+                self.assertEqual(
+                    [x["first"] for x in guided["visits"]], [x["action"] for x in blind["visits"]]
+                )
+                self.assertGreaterEqual(guided["dev"], S.score(start, self.rows))
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

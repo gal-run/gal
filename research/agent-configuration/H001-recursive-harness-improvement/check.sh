@@ -1,0 +1,17 @@
+#!/bin/bash
+# Standard-library replay, plus the Lean toolchain. M20 must be in the adjacent directory.
+set -euo pipefail
+cd "$(dirname "$0")"
+scratch=$(mktemp -d)
+trap 'rm -rf -- "$scratch"' EXIT
+python3 -I -B study/reading.py > "$scratch/reading"
+diff -u data/reading-20261214.md "$scratch/reading"
+python3 -I -B study/tests.py
+python3 -I -B study/search.py --verify
+python3 -I -B study/evaluate.py > "$scratch/results"
+diff -u data/results-20261214.json "$scratch/results"
+python3 -I -B study/history.py score > "$scratch/history"
+diff -u data/history-20261214.json "$scratch/history"
+python3 -I -B formal/check.py > "$scratch/proofs"
+diff -u data/proofs-20261214.txt "$scratch/proofs"
+echo 'M21, M22 and M23 checks passed.'

@@ -1,0 +1,37 @@
+id|name|focus|intervention|design implication|microsoft|google
+10.1038/s41586-023-06924-6|FunSearch|search|Pairs program generation with an evaluator and a repository of high-scoring candidates.|Keep the evaluator stable and retain multiple candidates.||Google DeepMind
+2303.11366|Reflexion|feedback|Carries verbal feedback in episodic memory.|State can persist without revising a search algorithm.||
+2303.17651|Self-Refine|feedback|Uses one model to critique and revise its output.|Use a one-off correction as a control.||Google Research, Brain Team
+2310.02304|STOP|updater|Applies a program optimizer to its own implementation.|Evaluate the resulting optimizer on a fresh starting program.||
+2408.08435|Meta Agent Search|policy|Constructs agent programs using an archive of past designs.|Track rejected proposals as part of the search budget.||
+2410.10762|AFlow|policy|Searches executable workflows using tree search.|Control evaluation opportunities across search algorithms.||
+2505.22954|Darwin Godel Machine|policy|Grows an archive of self-editing coding agents evaluated on programming tasks.|Keep ancestry and independent assessment visible.||
+2506.13131|AlphaEvolve|search|Searches for better programs with language models and automated evaluation.|Improving the target program need not change its optimizer.||Google DeepMind
+2509.25140|ReasoningBank|feedback|Stores reasoning strategies distilled from successes and failures for later task execution.|Distinguish memory used to solve a task from memory used to revise the solver.||Google Cloud AI Research and Google Cloud AI
+2512.08296|Towards a Science of Scaling Agent Systems|interface|Compares coordination architectures under controlled tools, prompts and compute.|Match budgets and avoid equating more components with better outcomes.||Google Research and Google DeepMind
+2603.03329|AutoHarness|policy|Refines code for constraining game actions using feedback from the environment.|Test whether a valid action also achieves the task.||Google DeepMind
+2603.28052|Meta-Harness|policy|Exposes previous code, scores and traces to an agent that proposes harness revisions.|Separate the candidate archive from the rule that explores it.||
+2606.05922|Retrospective Harness Optimization|policy|Reruns selected trajectories and compares proposed revisions by self-preference.|Judge transfer with evidence outside the preference loop.|https://www.microsoft.com/en-us/research/publication/retrospective-harness-optimization-improving-llm-agents-via-self-preference-over-trajectory-rollouts/|
+2606.06324|HarnessFix|policy|Connects failure evidence in traces to specific harness components.|Localize errors before changing routing logic.||
+2606.09498|Self-Harness|policy|The agent diagnoses repeated failures, proposes edits and validates regressions.|Make each accepted change inspectable.||
+2607.15524|Recursive Harness Self-Improvement|policy|Revises a specification of the agent loop using comparisons with past revisions.|Distinguish a revised policy from a revised update procedure.||
+2608.17528|Agent Lightning v1.0|interface|Uses the deployment harness during reinforcement learning of the model.|Report whether weights or only orchestration change.|https://www.microsoft.com/en-us/research/publication/agent-lightning-v1-0-towards-harnessed-agentic-rl/|
+2608.19880|EnvHarness|interface|Changes how an agent encounters a task while preserving the original verifier.|Name the mutable surface and the invariant evaluator separately.||Google Cloud AI Research and Google Cloud
+2608.23041|AutoSaddler|policy|Diagnoses mini-batch failures and selects harness edits using validation evidence.|Keep fitting and selection tasks separate.|https://www.microsoft.com/en-us/research/publication/autosaddler-automatic-harness-optimization-with-durable-updates-from-agent-execution-traces-2/|
+2609.00006|Harness Engineering|interface|Compares recurring subsystems in coding agent implementations.|Identify the actual component that can change.||
+2609.14857|ModularRSI|policy|Contrasts successful and failed trajectories and localizes shared issues to modules.|Use disjoint test tasks and disclose shared templates.||
+2609.20804|Empirical study of coding harnesses|interface|Varies design choices such as context management in coding agents.|Hold the client configuration fixed during the contrast.||
+2609.24972|RRSI|policy|Constrains proposals and selection to reduce overfitting during evolution.|Compare in-sample improvement with independent transfer.||Google Cloud AI Research
+2609.37834|Mixture of Self-Improving Branches|updater|Changes branch-specific task subsets and proposal policies based on search history.|Compare adaptive and fixed proposal operators directly.||
+2609.40169|ScholarEvolve|policy|Draws on the research literature to propose harness changes by module.|Disclose external knowledge available to each optimizer.|https://www.microsoft.com/en-us/research/publication/learning-from-research-toward-lifelong-agent-harness-evolution/|
+2610.00906|ActiveSaddler|updater|Adapts which training problems receive attention using failure patterns.|Record how search changes its allocation of work.|https://www.microsoft.com/en-us/research/publication/activesaddler-automated-curriculum-learning-for-agent-harness-optimization/|
+2610.14224|Harness squared|updater|Combines local task adaptation with a cross-task procedure that learns from edits.|Evaluate the mechanism for the next update separately.||Google Cloud AI Research
+2610.32813|HarnessMinusMinus|policy|Reuses earlier decisions after checking the conditions for their applicability.|Count saved calls and audit the conditions on reuse.|https://www.microsoft.com/en-us/research/publication/harnessmm-recursive-self-improvement-for-harness-token-efficiency/|
+2611.00463|Exo|policy|Separates persistent execution history and policy activation from the code that can change at runtime.|Keep an external record and an independent acceptance rule.||
+2611.06254|HarnessFlow|policy|Uses a search tree to prioritize complete harness revisions under a budget.|Charge repeated candidate evaluations.|https://www.microsoft.com/en-us/research/publication/harnessflow-mcts-guided-harness-optimization-for-llm-agents/|
+2611.18856|Self-Improvement Memory|updater|Retains the reasons and observed effects of optimization edits across changes of model or benchmark.|Compare a transferred policy with and without edit history.||Google Cloud AI, Google DeepMind and Google Cloud AI Research
+2611.27116|CoEvoBench|evaluation|Evaluates jointly revising the model and harness.|Specify exactly which component was allowed to learn.||
+2611.39595|Grounded robot agent study|evaluation|Tests harness revisions in simulation and separately assesses the improver.|Do not equate task transfer with improvement of the procedure.||
+2612.14010|Improving the Improver|evaluation|Evaluates generations of creators from common conditions in web search.|Measure every generation against the same starting policies.||
+2612.15249|HarnessWorld|updater|Predicts multi-step effects of proposed harness changes.|A one-step audit cannot identify longer-horizon value.||
+2612.18769|RSI-Compass|evaluation|Separates task success, system improvement and recursive improvement in research benchmarks.|Report the matched control and the held-out split.||
