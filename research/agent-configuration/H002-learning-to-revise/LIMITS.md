@@ -55,3 +55,37 @@ against direct enumeration for small examples. [The paired diagnostic](study/sup
 separates changes to expression syntax, numerical policy weights, actual decisions, issue
 utilities and total utility. This distinction matters when different actions produce equally
 good work, equally bad work or gains and losses that cancel.
+
+## When is a behavioral copy forced?
+
+This diagnostic was added after inspecting the first-step profiles and before scoring transfer.
+The parent ranks each of eight possible coefficient edits by a scalar on each of eight fixed
+menus. At the initial outer step it scores a proposed successor by the mean of those same scores
+at the edits that successor recommends. The evidence used here is entirely from fitting.
+
+If a parent-profile copy is offered, a winning successor must maximize the parent's score at every
+menu. The sum of the nonnegative gaps can be zero only if each gap is zero. Thus all winning
+successors copy the parent **if and only if** no offered profile differs while achieving every
+pointwise maximum. This permits ties in the underlying menus. It is stronger than testing whether
+each menu has a unique maximum. A behavioral copy takes the same sequence of steps from the
+same start. Equal fitting scores permit retention even when the program text changes. The
+[base proof](formal/Choice.lean) and [offer-specific proof](formal/Offered.lean) separate the two
+statements. Later programs can rank rewrites by other quantities, so no such guarantee follows
+for the entire trace.
+
+[The enumerator](study/identity.py) reconstructs all 256 first-step offers from fitting data without
+scoring extra policies. A copy was available on 30 of the 32 seeds and forced on 29. Self-selection
+repeated the parent profile on 30 seeds, including 28 syntax changes. The recorded independent
+draw did so on six seeds, including five syntax changes. All seeds had at least one tied maximum.
+These are counts of proposed profiles, before training acceptance.
+
+Let $c_s$ count copies among the eight offers of seed $s$. Under independently drawing one offer
+per seed uniformly, the count distribution is the coefficient sequence of the following polynomial.
+
+$$
+8^{-32} \prod_{s=1}^{32} ((8-c_s)+c_s z).
+$$
+
+The expected count is $66/8=8.25$. [The integer calculation](data/identity-20261214.json) keeps
+duplicates and treats the observed menus as fixed. It describes the mechanism under a specified
+random choice law. It does not estimate performance or predict a new repository.

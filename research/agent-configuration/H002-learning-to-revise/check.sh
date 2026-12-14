@@ -9,10 +9,14 @@ python3 -I -B study/test_readout.py
 python3 -I -B study/frame.py > /dev/null
 python3 -I -B study/freeze.py "$workers"
 python3 -I -B study/generations.py "$workers"
+python3 -I -B study/render_locks.py
+python3 -I -B study/identity.py
 python3 -I -B study/report.py
 python3 -I -B study/generations.py score
 python3 -I -B study/support.py
 python3 -I -B study/opportunity.py
 python3 -I -B study/retest.py verify
+python3 -I -B study/recount.py
 python3 -I -B formal/check.py
+python3 -I -B formal/check_offered.py
 echo 'H002 receipt, optimization, inference and formal checks passed.'

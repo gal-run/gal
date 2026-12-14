@@ -72,7 +72,10 @@ Reasoning output, when reported separately, is already part of the output count.
 Fit and select on the live tables with `study/freeze.py`. The full trace retains training moves,
 proposed and selected programs, scores and adoption decisions. `study/generations.py` reconstructs
 all incumbent paths and common-start policies. Both locks precede the first transfer call. A rerun
-of the analysis defaults to comparing with the existing files. Creation modes are for a fresh study
+of the analysis defaults to comparing with the existing files. For a fresh collection use the
+initial layout in `study/render_locks.py --initial` immediately after creating the selected policies.
+Then generate `path-lock` and run `study/render_locks.py --before-collection`. The renderer only
+reflows the arrays for review. The path file commits to the final byte layout of the first file. Creation modes are for a fresh study
 with fresh destinations.
 
 The transfer tables have origin `live`, `s37` or `s4`. The latter two take archived proposals made
@@ -92,3 +95,9 @@ any discrepancy. See [history.py](study/history.py) for the two immutable source
   checks the Lean statements and negative controls. Neither proves the Python implementation.
 - An archive hash mismatch can reflect a change in archive encoding at the host. Investigate it
   before interpreting any rerun. The published hashes are never updated in place.
+
+The offer-level calculation in `study/identity.py` enumerates the first eight successors of each
+seed. The companion `formal/check_offered.py` checks the offer-specific criterion. A second
+implementation in `study/recount.py` imports no other study module. It reconstructs observations
+from receipts and checks all endpoint scores, selection decisions, primary and fresh-start effects
+and retained trajectories. This is a second software calculation by the same researcher.

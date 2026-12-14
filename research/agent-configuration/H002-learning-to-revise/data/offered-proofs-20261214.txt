@@ -1,0 +1,6 @@
+'H002.forced_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.neutral_adoption' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rejected change — Replace matching parent with different profile
+Rejected change — Choose a minimizing child
+Rejected change — Permit merely dominated children to count as winners
+Rejected change — Insist on strict adoption
