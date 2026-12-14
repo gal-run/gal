@@ -23,6 +23,7 @@ python3 -I -B study/recount.py
 python3 -I -B study/draws.py
 python3 -I -B study/sensitivity.py
 python3 -I -B study/case_replay.py
+python3 -I -B study/wider_retest.py
 python3 -I -B formal/check.py
 python3 -I -B formal/check_offered.py
 python3 -I -B formal/check_labels.py

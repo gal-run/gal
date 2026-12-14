@@ -127,3 +127,8 @@ on the second installation. The [case records](data/cases-20261214.json) contain
 measurements, proposal binding and test-group commitment. The default `study/case_replay.py`
 links them to the published failure positions. Verifying the observed values against the assertion
 text requires replay with the private edits. These illustrations carry no extra statistical weight.
+
+We also ran the wider checks on the second installation. Each `replica-*.json` records hashes
+of the two sets of receipts, with only elapsed time omitted. `study/wider_retest.py` regenerates
+the first hash and counts from the public records and checks the reported second hash. Recreating
+the second execution requires the corresponding unpublished candidate source.
