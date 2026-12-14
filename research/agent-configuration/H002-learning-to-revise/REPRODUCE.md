@@ -1,0 +1,94 @@
+# Reproducing H002
+
+## Three levels of evidence
+
+1. **Replay the analysis offline.** From this directory run `bash check.sh`. Use CPython 3.12
+   and Lean 4.36.0 for Linux x86-64. The Python replay uses only the standard library. It imports
+   the client configuration from the adjacent [M20 study](../E008-preserving-the-requested-change/study/measure.py).
+   There is no inference or network call. Set `H002_WORKERS=2` to limit parallelism.
+2. **Rebuild public inputs and execute the archived first proposals.** On a disposable Linux x86-64
+   machine with unprivileged user namespaces enabled, install Python 3.12, Git, curl, uv and bubblewrap.
+   Read the runner before executing. Run `bash public-rerun.sh --run-upstream /absolute/path/to/empty-directory`.
+   This explicitly downloads public code, data and binary wheels, then runs maintainer tests and
+   archived proposals. It never launches an agent client. Allow several gigabytes of temporary space.
+3. **Repeat live measurements only as a new study.** New model calls need a suitable subscription,
+   explicit execution authority and separately named outputs. Results may differ. The repository
+   publishes outcome receipts, identifiers, hashes, timing and usage. It omits client session logs,
+   source excerpts, answer text, upstream patches and generated code. A hash checks identity when bytes
+   are available. It cannot reconstruct them or establish correctness by itself.
+
+The archived starts are the exception to that last limitation. The exact changes are public and
+hash-pinned. The optional run reconstructs them independently from upstream files. It checks all
+three primary groups on those edits against the recorded results. For live proposals the original
+investigator retained the answers separately and reran the checks against reconstructed trees.
+The offline replay checks the published equality commitments and any reported discrepancies. It
+does not execute the omitted proposals. Compare the counts in `data/retest-20261214.json`.
+
+## What runs where
+
+The host reads a pinned Parquet file, creates source trees from GitHub commit archives and applies
+maintainer test and reference diffs to separate layers. It parses a restricted representation of
+agent edits and computes their hashes. It never evaluates the benchmark's shell field. The project
+interpreter is CPython 3.10.22 with the wheel hashes in [dependencies.txt](study/dependencies.txt).
+The recorded host used CPython 3.12.3, uv 0.13.13, DuckDB 2.0.1 and bubblewrap 0.9.0.
+
+Each test group runs in a fresh network namespace with a read-only repository, a read-only candidate
+overlay, an isolated Python interpreter and a private writable temporary directory. There is no
+mounted home directory. Resource limits prevent process creation and bound CPU, address space and
+file size. The host expects a complete receipt for the requested identifiers. The namespace is a
+precaution for ordinary upstream and generated code. This runner is unsuitable for adversarial code.
+The project under test and its result reporter share an interpreter, and the host kernel is shared.
+
+The runtime uses the relevant snapshot's Django or pytest runner. A generated pytest version file
+replaces missing distribution metadata. We enable pytest's own test fixtures for pytest projects.
+For Django we return absent Git version metadata without launching a process. For Seaborn we
+suppress a thread that only schedules a delayed font-cache warning while importing Matplotlib.
+The [official evaluation](https://www.swebench.com/SWE-bench/guides/evaluation/) uses different
+environments and a different protocol. These measurements have no leaderboard interpretation.
+
+## Reconstructing the sequence
+
+The [frame](data/frame-20261214.json) is the full calibration record. It includes every attempted
+issue, reason codes, the source archive hash, reference revision, case indices, test group counts
+and digests, and the source intervals. Calibration requires complete final groups separately on
+base and reference. Preliminary pools sometimes contain unrelated failing tests. They are filtered
+symmetrically on both controls. The reporting unit is an issue-specific test ID. A test that appears
+in two snapshots contributes two observations. The supplementary audit freezes different test
+functions in [a separate file](data/extended-controls-20261214.json).
+
+The model collection entry point is `study/collect.py`. Each opt-in invocation takes a client, phase,
+source of initial work, cache, Python root, private output root and an explicit `--live` flag.
+Use `--one` to limit a process to one scheduled entry. Only run one collector per client. A marker is
+written before each attempt. A rejected call or changed working tree stops the client. Any partial
+entry requires inspection. A new trial must never replace the published evidence.
+
+Each issue has one start and three review entries. `study/score.py` verifies the prompt, response
+and schedule commitments and evaluates each distinct valid proposal. Identical proposed bytes
+reuse a result within the issue. `study/table.py` validates all groups against the frame and extracts
+a public table. Each table has a JSON metadata file and one JSONL row per issue. Times are seconds
+for individual receipts and milliseconds in aggregate cost tables. Input tokens include cached input.
+Reasoning output, when reported separately, is already part of the output count.
+
+Fit and select on the live tables with `study/freeze.py`. The full trace retains training moves,
+proposed and selected programs, scores and adoption decisions. `study/generations.py` reconstructs
+all incumbent paths and common-start policies. Both locks precede the first transfer call. A rerun
+of the analysis defaults to comparing with the existing files. Creation modes are for a fresh study
+with fresh destinations.
+
+The transfer tables have origin `live`, `s37` or `s4`. The latter two take archived proposals made
+with different SWE-agent configurations. A private replay of the original agent trajectories is
+unnecessary. The initial proposal validator interprets only ordinary, exact-context diffs and
+requires byte-equivalent output in the permitted source ranges. It rejects the entire proposal on
+any discrepancy. See [history.py](study/history.py) for the two immutable sources.
+
+## Reading the outputs
+
+- `study/report.py` computes all primary effects, coverage, calls, tokens, timing, alternative
+  admission rules and sensitivity checks. Each archived cohort is separate. `overlap` reranks on
+  their common task intersection with the live panel. The same tasks across panels are dependent.
+- `study/generations.py score` distinguishes the retained path from the selected updater.
+- `study/support.py` and `study/opportunity.py` compute the [exploratory identification diagnostics](LIMITS.md).
+- `study/retest.py` compares normalized receipts, removing elapsed time only. `formal/check.py`
+  checks the Lean statements and negative controls. Neither proves the Python implementation.
+- An archive hash mismatch can reflect a change in archive encoding at the host. Investigate it
+  before interpreting any rerun. The published hashes are never updated in place.

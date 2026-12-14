@@ -1,0 +1,18 @@
+#!/bin/bash
+# Replay public receipts and the search without local projects, network access or an agent client.
+set -euo pipefail
+cd "$(dirname "$0")"
+workers=${H002_WORKERS:-4}
+python3 -I -B study/test_protocol.py
+python3 -I -B study/test_search.py
+python3 -I -B study/test_readout.py
+python3 -I -B study/frame.py > /dev/null
+python3 -I -B study/freeze.py "$workers"
+python3 -I -B study/generations.py "$workers"
+python3 -I -B study/report.py
+python3 -I -B study/generations.py score
+python3 -I -B study/support.py
+python3 -I -B study/opportunity.py
+python3 -I -B study/retest.py verify
+python3 -I -B formal/check.py
+echo 'H002 receipt, optimization, inference and formal checks passed.'
