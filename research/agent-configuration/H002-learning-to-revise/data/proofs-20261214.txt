@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'H002.dominated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.tied_exactly' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.self_ceiling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.selects_ties' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.same_trajectory' depends on axioms: [propext]
+'H002.frozen_path' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.strict_misalignment' does not depend on any axioms
+'H002.mandatory' does not depend on any axioms
+'H002.retained' depends on axioms: [propext]
+'H002.no_delivery' depends on axioms: [propext]
+Rejected change — Require strict improvement despite ties
+Rejected change — Equate different maximum scores
+Rejected change — Invert the self-ranking ceiling
+Rejected change — Reverse the choice inequality
+Rejected change — Ignore action ties
+Rejected change — Align the true payoff with the heuristic
+Rejected change — Admit a failed proposal
+Rejected change — Discard an eligible fallback
+Rejected change — Refuse after either failure
