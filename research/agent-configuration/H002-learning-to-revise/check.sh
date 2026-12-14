@@ -6,6 +6,7 @@ workers=${H002_WORKERS:-4}
 python3 -I -B study/test_protocol.py
 python3 -I -B study/test_search.py
 python3 -I -B study/test_readout.py
+python3 -I -B study/test_draws.py
 python3 -I -B study/frame.py > /dev/null
 python3 -I -B study/freeze.py "$workers"
 python3 -I -B study/generations.py "$workers"
@@ -19,6 +20,7 @@ python3 -I -B study/retest.py verify
 python3 -I -B study/memory.py plan
 python3 -I -B study/memory.py score "$workers"
 python3 -I -B study/recount.py
+python3 -I -B study/draws.py
 python3 -I -B formal/check.py
 python3 -I -B formal/check_offered.py
-echo 'H002 M27–M35 receipt, optimization, inference and formal checks passed.'
+echo 'H002 M27–M36 receipt, optimization, inference and formal checks passed.'
