@@ -1,0 +1,17 @@
+{
+  "client": "codex",
+  "collector": "7c0dbb45f71a7d507d907093b028e3d3773c2c0496a2ff28ef2b61b9560ef10d",
+  "command": "a437a33eb7cf5edf601226152fd5e987b7e19ca0a662b61a530fa55df8f59a43",
+  "count": 40,
+  "created": "2026-12-14T18:40:36+00:00",
+  "frame": "cb8934c56fc5c505436fdc4d43360600460cfbf2c3aa2348691ee53afece59a9",
+  "lock": null,
+  "origin": "live",
+  "phase": "fit",
+  "python": "3.12.3",
+  "requested": "gpt-6.3-astra",
+  "schedule": "fea599431f549a9c01deefb46b65a0ce1db5c83f8701998d88213953f86c7be5",
+  "table": "76972e7be13db482d101279de32c02057b1d10b3b1549979237960ef28acfcb3",
+  "task_spec": "4628c011cf4a3854e0988275b1b1870ea291a24c7bd8c77a8ae05114a1563b16",
+  "version": "codex-cli 0.177.4"
+}
