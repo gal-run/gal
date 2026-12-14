@@ -51,3 +51,19 @@ average of the very scores the parent maximizes on each menu. Quantify how often
 profile is available among its children, how often all maximizers are unique, how often the chosen
 rule changes tree but keeps the same choices, and how often it disagrees. The Lean result in
 [Choice.lean](formal/Choice.lean) requires these explicit conditions. It need not apply to other rules.
+
+## M33 · Every retained generation
+
+Lu et al. compare the ability of successive creators to improve web-search harnesses from common
+conditions in [Improving the Improver](https://arxiv.org/abs/2612.14010v2). To ask whether gains
+persist in our setting, trace all 32 retained updater states, including repeats on rejection. This
+addition was specified during fitting collection after the main readout code was committed, before
+any audit of agent outputs. It complements the primary test of selection-set winners, who can include
+a candidate that was rejected on the fitting objective.
+
+For each seed, evaluate each retained updater on the same eight fresh starts and edit menus as M30.
+Hold the fitting signals fixed. Cache identical profiles and lock the resulting policies before
+transfer. Count increases, decreases and ties in transfer utility averaged over the eight starts,
+and report first-to-last changes. Compare recursive and independent selection. Never use the maximum
+observed transfer point to pick a rule. The 32 states include the initial program, and successive
+states need not be distinct. A change in rule syntax alone does not establish improvement.
