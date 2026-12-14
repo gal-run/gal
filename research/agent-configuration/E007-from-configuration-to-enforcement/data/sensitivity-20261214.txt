@@ -1,0 +1,12 @@
+AGENTS.md 146 directive correctness, code, predicted exact, reference exact, both, identical exact 141 105 22 35 21 15
+CLAUDE.md 143 directive correctness, code, predicted exact, reference exact, both, identical exact 138 116 15 21 12 10
+copilot 146 directive correctness, code, predicted exact, reference exact, both, identical exact 125 88 30 46 28 18
+consensus 354 directive correctness, code, predicted exact, reference exact, both, identical exact 334 283 54 68 50 38
+disagreement 81 directive correctness, code, predicted exact, reference exact, both, identical exact 70 26 13 34 11 5
+pooled 435 directive correctness, code, predicted exact, reference exact, both, identical exact 404 309 67 102 61 43
+other prefixes Counter({'CLAUDE.md': 150, 'AGENTS.md': 150, 'copilot-instructions.md': 150})
+matched tasks 466
+matched resolved and excluded at 1/2/3/5/10 291 [40, 9, 6, 3, 2]
+matched resolved and excluded at 1/2/3/5/10 309 [210, 138, 76, 24, 4]
+solved by both 262
+one entry decision pairs Counter({(True, False): 151, (True, True): 79, (False, False): 27, (False, True): 5})

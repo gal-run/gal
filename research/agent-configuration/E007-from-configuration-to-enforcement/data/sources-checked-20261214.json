@@ -1,0 +1,60 @@
+{
+ "started": "2026-12-14T15:39:37Z",
+ "sources": {
+  "arXiv:2602.11988": {
+   "title": "Evaluating AGENTS.md: Are Repository-Level Context Files Helpful for Coding Agents?",
+   "published": "2026-02-12T14:15:22Z",
+   "authors": [
+    "Thibaud Gloaguen",
+    "Niels Mündler-Sasahara",
+    "Mark Niklas Müller",
+    "Veselin Raychev",
+    "Martin Vechev"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T15:39:37Z"
+  },
+  "arXiv:2603.00822": {
+   "title": "ContextCov: Deriving and Enforcing Executable Constraints from Agent Instruction Files",
+   "published": "2026-02-28T21:56:47Z",
+   "authors": [
+    "Reshabh K Sharma"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T15:39:41Z"
+  },
+  "arXiv:2310.06770": {
+   "title": "SWE-bench: Can Language Models Resolve Real-World GitHub Issues?",
+   "published": "2023-10-10T16:47:29Z",
+   "authors": [
+    "Carlos E. Jimenez",
+    "John Yang",
+    "Alexander Wettig",
+    "Shunyu Yao",
+    "Kexin Pei",
+    "Ofir Press",
+    "Karthik Narasimhan"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T15:39:44Z"
+  },
+  "doi:10.1080/00207179.2017.1397754": {
+   "title": "Relative coobservability for decentralised supervisory control of discrete-event systems",
+   "venue": "International Journal of Control",
+   "year": 2017,
+   "volume": "92",
+   "issue": "7",
+   "pages": "1481-1489",
+   "authors": [
+    "Kai Cai",
+    "Renyuan Zhang",
+    "W.M. Wonham"
+   ],
+   "publisher": "Informa UK Limited",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T15:39:48Z"
+  }
+ },
+ "finished": "2026-12-14T15:39:49Z"
+}

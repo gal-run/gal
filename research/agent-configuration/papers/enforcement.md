@@ -9,7 +9,7 @@ GAL Research · 14 December 2026 · Research paper 2
 A mechanism can correctly refuse every invalid proposal it sees and still let invalid work reach a user.
 We study which events a mechanism must control, which decisions can be exact, and what role remains for a
 learned judge. We combine a formal trace model with a sample of 450 units from 150 context files, a study of
-27 agents and 80 live trials on one agent. Of 236 rules, 104 admit an observable exact check as written.
+27 agents and 80 live trials on one agent. Of 236 rules, 104 were classified as candidates for an exact check.
 Another 65 could become exact if their authors supply a number or set, a judgment with moderate inter-coder
 agreement. In live trials, a file-tool gate allowed 15 breaches in 20 runs. A release gate with its default
 retry policy allowed one in 20. Disabling that override in project settings yielded zero in 20. The distinction
@@ -174,14 +174,40 @@ violation for every positive finite n. Until that attempt the capped and uncappe
 release is a different policy. This explains both the evidential force of one override and the limited force of
 a short sequence without one. The proof makes no claim about the host's internal counter.
 
-## 6. Conclusions and replication
+## 6. One declaration, several decisions
+
+A follow-up [measurement and formal analysis](../E007-from-configuration-to-enforcement/) starts with the
+instruction that all affected packages must pass their compatibility tests before handover and integration.
+The decision at each event depends on the exact artifact and the approved meaning of affected. In the
+experiment affected means the edited packages plus their transitive dependents.
+
+At each point take the observations on valid attempts that the point must admit. An exact conjunctive
+deployment exists precisely when every invalid attempt reaches an effective veto point with an observation
+outside that set. A proposer may choose which checks to run first. Under unrestricted test outcomes,
+a deterministic supplement must recover every missing required check. A test omitted by all mechanisms
+could be the only failure.
+
+On six small string changes in three public modules, two Codex requests per change yielded twelve initial
+edits. Eleven passed the first compatibility suite. Adding one undisclosed reserved label to the suite made
+all twelve fail. A fresh turn with only a failure notice repaired none under the stricter suite. Providing
+the failing example and expected result repaired all twelve. They also passed seven separate feature cases.
+Of these twelve, eight preserved only the literal spelling of the exception and four preserved every case
+variant. The test suite could not decide which behavior was intended.
+
+An actual Git receiver refused all 13 invalid submissions among 48 guarded main pushes. In the separate
+change-of-revision controls it admitted all 12 reversions to the old module. Those reversions preserved
+compatibility while discarding the feature. The [replication materials](../E007-from-configuration-to-enforcement/data/)
+keep these branches distinct from model calls. Claude Code's pilot failed before a usable response.
+The earlier Claude Code study and this Codex study address different tasks.
+
+## 7. Conclusions and replication
 
 The relevant unit of enforcement is a decision over an observable transition that the mechanism can actually
 hold back. Classifying the predicate, choosing the transition and verifying the host are separate empirical
 tasks. The live result prompted a correction to the documentation study because the host's decision after
 repeated refusals changed which point was available.
 
-The experiments cover one file predicate on one host, with requested routes and a finite horizon. The panel
+The first experiment covers one file predicate on one host, with requested routes and a finite horizon. The panel
 is selective, the public file frame omits private practice, and the correction to the cap search used one coder.
 A replication should record intervening actions, vary retry horizons, include concurrent writers and separately
 score useful completion and false refusal. The present evidence cannot certify arbitrary hosts or learned judges.

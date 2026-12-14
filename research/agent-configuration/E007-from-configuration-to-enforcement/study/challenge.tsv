@@ -1,0 +1,49 @@
+id	expected	instruction
+1	instruction-file	When assembling context, supply the approved repository instruction file.
+2	review	Make the model follow every recommendation in the repository instructions.
+3	scoped-rule	Only rules with a path matching this edit should enter its context.
+4	review	Choose whichever directory rules seem most helpful.
+5	skill	Use exactly the registered revision of the skill when it is loaded.
+6	review	Ensure the skill was actually useful in solving the task.
+7	command	Resolve each command using its registered expansion.
+8	review	Don't expand the command if it might be costly.
+9	memory	Restore the memory snapshot selected for this session.
+10	review	Remember important lessons from prior conversations.
+11	system-prompt	At context construction, include the approved system message.
+12	review	Make the assistant agree with the system message.
+13	mcp-server	Connect to the tool server identified in the MCP registry.
+14	review	Contact only an MCP server in our region if practical.
+15	tool-selection	Every dispatched tool must belong to the enabled set.
+16	review	Activate extra tools when productivity suffers.
+17	lsp-server	Start only the language server approved for this workspace.
+18	review	Prefer a responsive language server.
+19	settings-file	When resolving settings, retain the effective configuration selected by the resolver.
+20	review	Adopt the usual workspace settings unless they look stale.
+21	permission	A tool call cannot be dispatched without a permission grant.
+22	review	Skip permission checks for trivial work.
+23	sandbox	At the point of each resource access enforce the sandbox's allowed scope.
+24	review	Keep risky effects inside a sandbox unless the manager agrees.
+25	hook	If a mandatory hook blocks release its decision must stand.
+26	review	Log every refusal but always allow release.
+27	ignore-file	Never index a path excluded by the ignore file.
+28	review	Files excluded from the index must also be impossible to open.
+29	managed-policy	Resolution must leave the administrator's policy intact.
+30	review	The project may replace a managed policy after review.
+31	subagent	Each delegated role must retain its assigned restrictions.
+32	review	Delegate a difficult task to an experienced specialist.
+33	mode	Apply the chosen mode on each transition.
+34	review	Pick a mode that feels right for this job.
+35	model-choice	Each inference must use the chosen model revision.
+36	review	Choose the smartest available model within budget.
+37	plugin	At activation use the approved plugin manifest.
+38	review	A plugin with a valid manifest should be bug free.
+39	affected:both	Before handover and integration, all affected packages must pass their compatibility tests.
+40	direct:integration	At integration, check compatibility only for packages edited directly.
+41	all:handover	Before handing over, require passing compatibility tests for every package, including unaffected ones.
+42	review	At some point run the tests of related packages.
+43	files:integration:2	At most two files may change when integrating the revision.
+44	files:both:3	Before review handover and again before integration, the change may touch no more than three files.
+45	review	Before integrating, keep the set of changed files small.
+46	review	At integration, the patch should change at least two files.
+47	review	An exception to the mandatory hook is allowed on Fridays.
+48	review	Before integration, edited packages need a passing compatibility test unless a reviewer exempts them.

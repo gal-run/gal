@@ -142,7 +142,26 @@ the contrast between commands. The compiled control covered the tested routes on
 guidance trials included five deliveries of a code word. The model returned it in all five delivery trials.
 This shows receipt and recall here, with no general bound on obedience.
 
-## 7. Limits and implications
+## 7. What does a configuration tell an enforcement mechanism?
+
+We developed a [crosswalk for the 19 mechanisms](../E007-from-configuration-to-enforcement/SPEC.md).
+A source item names an input to the harness. A control needs a decision over a particular effect.
+For instance, keeping a path out of an index and preventing a read require different observations.
+For each mechanism we test matching, missing and conflicting evidence at the interface.
+These tests leave the authority and fidelity of each host adapter to be demonstrated.
+
+The [new measurement](../E007-from-configuration-to-enforcement/#3-m18-how-much-of-a-rule-can-be-inferred)
+compares a closed registry with natural instructions. On an authored challenge Codex selected all 24
+expected templates and sent all 24 unsupported cases to review. On a separate 435 public passages,
+it agreed with the reference coding on the presence of a directive in 404. Among 230 reference directives
+it matched the form, object and decision class jointly in 121. The original reference was adjudicated by an
+AI coder with headings available. The test client saw each sampled unit without its heading.
+
+Thus a faithful migration has at least two separate dependencies. The target must be able to implement
+the selected mechanism and the interpretation must preserve the requirement. A passing installation
+test identifies neither an omitted object nor an incorrect deadline.
+
+## 8. Limits and implications
 
 The strongest challenge comes from outside the table. [Review of 007](../007-the-foundation/) identified
 path aliases, parent-directory searches and writable configuration as problems. A hard link outside the

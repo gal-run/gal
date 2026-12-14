@@ -46,7 +46,8 @@ are all public.
 
 ## Status
 
-All thirteen questions are answered. The [two papers](#papers) synthesize the results.
+The original thirteen questions and the [follow-up study](E007-from-configuration-to-enforcement/) are complete.
+The [two papers](#papers) connect the results.
 
 - **Question 001 is answered** (10 December 2026): [the answer](001-what-is-it-called/), its four measurements with
   their dated data files, the scripts that produced them, and every source with a citation.
@@ -147,10 +148,14 @@ All thirteen questions are answered. The [two papers](#papers) synthesize the re
   with the caps lifted, and with the defaults 10 agents, not 13, have a gate at the end of the turn. From one
   measurement of 80 live runs and its pilots.
 
+- **Question E007 is answered** (14 December 2026). [From configuration to enforcement](E007-from-configuration-to-enforcement/)
+  connects the 19 configuration mechanisms to observable requirements. It tests how an agent interprets repository
+  instructions, how a diagnostic changes a repair and which checks a receiver must retain.
+
 ## Papers
 
-1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007.
-2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E006.
+1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007 and the configuration evidence from E007.
+2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 
 ## Reproduce
 
@@ -310,6 +315,12 @@ python3 -I scripts/code_points.py table E004-which-rules-by-which-mechanism/data
   E003-what-are-the-use-cases/data/rules-coded-20261214.tsv E006-the-foundation/data/caps-default-20261214.tsv
 ```
 
+For E007, run the proof, classification and outcome checks from the study directory.
+
+    (cd E007-from-configuration-to-enforcement && bash check.sh)
+
+The [full replication](E007-from-configuration-to-enforcement/#5-reproduction) also reruns the local Git decisions.
+
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
 
 ## The questions, in order
@@ -378,6 +389,7 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | [E004](E004-which-rules-by-which-mechanism/) | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | answered, 14 Dec 2026 |
 | [E005](E005-one-set-of-principles/) | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | answered, 14 Dec 2026 |
 | [E006](E006-the-foundation/) | The foundation: a specification and reference code built from E001 to E005 | answered, 14 Dec 2026 |
+| [E007](E007-from-configuration-to-enforcement/) | How can a repository instruction become an enforceable rule? | answered, 14 Dec 2026 |
 
 ## Method
 

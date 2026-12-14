@@ -1,0 +1,36 @@
+'Dynamic.least_supplement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.all_outcomes' does not depend on any axioms
+'Dynamic.reachable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Dynamic.ambiguous' does not depend on any axioms
+'Dynamic.utility' does not depend on any axioms
+Dynamic rejected: drop supplement
+Dynamic rejected: change premise to any selected test
+Dynamic rejected: lose the scope restriction
+Dynamic rejected: remove disagreement
+Dynamic rejected: reverse utility implication
+'Placement.lower_bound' does not depend on any axioms
+'Placement.canonical_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placement.exact_iff_separates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placement.split_fails' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placement.joint_succeeds' does not depend on any axioms
+'Placement.reuse_iff' does not depend on any axioms
+'Placement.trace_safe' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Placement.robust_selection' depends on axioms: [propext, Classical.choice, Quot.sound]
+Placement rejected: ignore which outcome is valid
+Placement rejected: treat a missing veto as evidence
+Placement rejected: drop the selected-point requirement
+Placement rejected: discard shared context
+'Observation.greatest' does not depend on any axioms
+'Observation.refine' does not depend on any axioms
+'Observation.exact_iff' does not depend on any axioms
+'Observation.host_iff' does not depend on any axioms
+'Observation.feasible_iff' does not depend on any axioms
+Observation rejected: forced release ignored
+Observation rejected: extra outcomes in refinement
+Observation rejected: agreement vacuous
+'Selection.greatest' does not depend on any axioms
+'Selection.host_adviser' does not depend on any axioms
+'Selection.common_exact_iff' does not depend on any axioms
+Selection rejected: unilateral approval
+Selection rejected: overlook competing readings
+Selection rejected: forced release removed
