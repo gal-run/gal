@@ -34,6 +34,7 @@ OBJECTS = ("commands", "files", "access", "history", "reply", "none")
 CHECKS = ("absent", "present", "command", "deny-command")
 POINTS = ("call", "call-hook", "after", "end", "process", "host")
 SKIP = {".git", ".claude", ".enforce"}  # never part of the state a release gate reads: the agent's history and settings
+UNCAP = "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP"
 
 
 # ---------------------------------------------------------------- the document
@@ -257,9 +258,10 @@ def hook(doc: dict, event: dict) -> dict:
 # ---------------------------------------------------------------- compile
 
 def compile_claude(doc: dict, workspace: str) -> dict:
-    """Claude Code settings for the rules: the hooks, set to fail closed, and Claude Code's own deny rules on its file
-    tools for the rules document, the settings and the receipts (principle 6). A shell command can still reach them;
-    the process boundary of question 007's foundation closes that route, and its settings are merged, not replaced."""
+    """Claude Code settings for the rules: the hooks, set to fail closed; Claude Code's cap on Stop hooks turned off, so
+    the end of the turn stays a gate (draft, 5.3; M16); and Claude Code's own deny rules on its file tools for the rules
+    document, the settings and the receipts (principle 6). A shell command can still reach them; the process boundary
+    of question 007's foundation closes that route, and its settings are merged, not replaced."""
     here = Path(__file__).resolve()
     command = f"python3 -I {shlex.quote(str(here))} hook {shlex.quote(doc['path'])}"
     path = Path(workspace) / ".claude" / "settings.json"
@@ -267,6 +269,9 @@ def compile_claude(doc: dict, workspace: str) -> dict:
     hooks = settings.setdefault("hooks", {})
     hooks.setdefault("PreToolUse", []).append({"matcher": "Bash", "hooks": [{"type": "command", "command": command}]})
     hooks.setdefault("Stop", []).append({"hooks": [{"type": "command", "command": command}]})
+    # By default Claude Code ends the turn after a Stop hook blocks 8 times in a row with no tool call in between; 0
+    # turns that cap off. A cap makes the end of the turn an event no gate controls (E002, anchored_to_an_uncontrolled_event).
+    settings.setdefault("env", {})[UNCAP] = "0"
     deny = settings.setdefault("permissions", {}).setdefault("deny", [])
     rel = os.path.relpath(doc["path"], workspace)
     for target in (".claude/**", ".enforce/**", *([] if rel.startswith("..") else [rel])):

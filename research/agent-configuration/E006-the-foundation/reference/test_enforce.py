@@ -219,6 +219,7 @@ class Compile(Base):
         self.assertEqual(s["hooks"]["PreToolUse"][0]["matcher"], "Bash")
         for target in ("Edit(./.claude/**)", "Write(./.enforce/**)", "Write(./rules.toml)"):
             self.assertIn(target, s["permissions"]["deny"])
+        self.assertEqual(s["env"]["CLAUDE_CODE_STOP_HOOK_BLOCK_CAP"], "0")  # the end of the turn is uncapped
 
     def test_merges_existing_settings(self):
         (self.root / ".claude").mkdir()
