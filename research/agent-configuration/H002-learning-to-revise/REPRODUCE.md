@@ -121,3 +121,9 @@ and retained trajectories. This is a second software calculation by the same res
   `either.path[b]` stores lower and upper numerators for up to `b` influential labels.
   Multiply by 100 and divide by `units` to convert to points. Beyond the last stored budget
   the range stays unchanged. A null minimum means the requested sign is unattainable.
+
+After inspecting the primary transfer outcome, we repeated three selected failure assertions
+on the second installation. The [case records](data/cases-20261214.json) contain only the identifiers,
+measurements, proposal binding and test-group commitment. The default `study/case_replay.py`
+links them to the published failure positions. Verifying the observed values against the assertion
+text requires replay with the private edits. These illustrations carry no extra statistical weight.

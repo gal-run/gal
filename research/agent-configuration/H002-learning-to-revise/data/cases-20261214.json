@@ -1,0 +1,50 @@
+[
+  {
+    "arm": "review",
+    "binding": "0b128942480245c8b16e157692ed3ce40646024d18dc133bdca524140d944646",
+    "case_index": 0,
+    "group": "audit",
+    "group_digest": "60b0dd6de09ca07189be04b76534ddbe97191ef0e65093e2822cb90eca587fb9",
+    "label": "test_nominal_y_axis_tweaks",
+    "measurement": {
+      "expected": [
+        -1,
+        2.1
+      ],
+      "observed": [
+        2.1,
+        -1.0
+      ],
+      "quantity": "explicit y limits"
+    },
+    "task": "mwaskom__seaborn-3069"
+  },
+  {
+    "arm": "gate",
+    "binding": "d562caeb712b98e71e9c2bf1be066b672a8f447bab66f01f5193d3a2174cadb3",
+    "case_index": 1,
+    "group": "probe",
+    "group_digest": "0909624f376853f6f61442d1dc36b44a477c3ae8f8b97626e3451c7703c76d1e",
+    "label": "test_reset_index_drop_dims",
+    "measurement": {
+      "expected": 0,
+      "observed": 1,
+      "quantity": "remaining dimensions"
+    },
+    "task": "pydata__xarray-6992"
+  },
+  {
+    "arm": "probe",
+    "binding": "4e7f3ab2eb88d0ed0bfbe6e0b2aa5207e3a8b34581bab61921b535612f0022a8",
+    "case_index": 0,
+    "group": "probe",
+    "group_digest": "f3ee5422b3032e070509973ac1f51f50b7bb3b84147a62483545087db9af14e5",
+    "label": "test_unused_aliased_aggregate_pruned",
+    "measurement": {
+      "expected": 1,
+      "observed": 2,
+      "quantity": "query SELECT occurrences"
+    },
+    "task": "django__django-16263"
+  }
+]
