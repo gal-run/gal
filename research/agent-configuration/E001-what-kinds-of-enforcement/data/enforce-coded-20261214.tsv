@@ -1,0 +1,201 @@
+row	code	note
+2025|2512.05374v1	E	A=E, B=U; settled from the whole abstract: agent workflows, then the DBMS, enforce data-flow policies on what agents do: software outside the model
+2025|2510.09330v3	U	A=F, B=U; settled from the whole abstract: a black-box inference-time framework; it neither trains the model nor blocks an output, it picks a mixed strategy
+2025|2511.11693v1	E	
+2025|2503.16814v5	O	
+2025|2509.24107v1	O	A=O, B=F; settled from the whole abstract: the word is attached to a training dataset's property (questions that need search)
+2025|2502.17720v4	P	A=P, B=O; settled from the whole abstract: peer punishment in economic games: social sanction, studied as agent behaviour
+2025|2512.00742v1	P	
+2025|2512.07474v1	F	
+2025|2512.10121v1	O	
+2025|2512.11421v1	E	
+2025|2510.11151v1	F	A=O, B=F; settled from the whole abstract: the generating model is expected to enforce the safety constraints itself, as in rows 141 and 149
+2025|2506.04042v2	O	
+2025|2506.07564v3	E	
+2025|2510.22626v1	E	
+2025|2511.17621v2	U	
+2025|2506.22485v1	E	A=U, B=E; settled from the whole abstract: the abstract names Guidance, a constrained-decoding library, for the output schema
+2025|2512.04408v1	E	A=E, B=U; settled from the whole abstract: frameworks enforce executable rules as guardrails around the agent
+2025|2512.13857v2	E	A=E, B=O; settled from the whole abstract: a deterministic mechanism keeps the LLM's edits acyclic, independently of the LLM
+2025|2502.12929v2	O	
+2025|2512.22496v1	O	
+2025|2509.24958v3	O	
+2025|2508.08147v1	E	
+2025|2508.01917v1	O	A=U, B=O; settled from the whole abstract: format rules on the system's own world-state graph, not on what an agent may do
+2025|2509.23994v2	E	
+2025|2510.07307v1	E	A=E, B=O; settled from the whole abstract: a verification mechanism gates the tasks the agents generate (codebook: a verifier that gates)
+2025|2505.03574v1	E	
+2025|2507.00631v9	P	A=P, B=U; settled from the whole abstract: collateral, staking and slashing: economic sanction after a post hoc check
+2025|2510.03902v1	E	
+2025|2505.23643v2	E	
+2025|2505.13466v1	E	A=E, B=O; settled from the whole abstract: an LLM judge outside the generator checks and sends back its scenes
+2025|2512.17259v1	E	
+2025|2509.17917v1	F	
+2025|2512.19570v2	P	
+2025|2507.06565v6	X	A=U, B=O; settled from the whole abstract: peer review among agents finds false claims after they are made
+2025|2508.12551v2	E	
+2025|2512.20278v1	U	A=U, B=F; settled from the whole abstract: the abstract does not say how the methodology is enforced
+2025|2511.19477v1	E	
+2025|2508.04227v3	O	
+2025|2512.03318v1	P	social norm enforcement among agents
+2025|2601.06093v2	F	
+2025|2505.04997v3	O	
+2025|2504.05711v2	O	A=O, B=U; settled from the whole abstract: archival standards are rules for the metadata, not for an agent
+2025|2512.05951v2	E	
+2025|2512.24189v1	E	
+2025|2502.14345v1	F	A=F, B=U; settled from the whole abstract: the word is attached to prompt-based methods, which give weaker enforcement
+2025|2507.03620v1	U	
+2025|2504.11703v3	E	
+2025|2502.21297v2	O	A=U, B=O; settled from the whole abstract: a design property of the simulation that builds a dataset
+2025|2508.17343v4	O	A=O, B=U; settled from the whole abstract: requirements enforcement is a property of the code, a software task
+2025|2507.15330v1	E	
+2025|2510.13913v1	O	
+2025|2507.17134v1	E	decisions executed by smart contracts
+2025|2503.18666v3	E	
+2025|2510.24442v1	P	
+2025|2510.17880v1	P	A=P, B=O; settled from the whole abstract: third-party punishment: social sanction, studied as agent behaviour
+2025|2508.18675v1	U	A=O, B=U; settled from the whole abstract: critical properties of generated code; formal methods are named only in general
+2025|2506.12104v3	E	
+2025|2507.16459v2	U	
+2025|2512.11147v2	E	
+2025|2505.19409v1	O	
+2025|2509.00482v2	F	
+2025|2511.15097v2	U	
+2025|2511.21033v2	E	
+2025|2505.14978v2	E	
+2025|2512.02485v1	E	A=E, B=O; settled from the whole abstract: the protocol forbids position changes and limits interactions: constraints on agents' actions
+2025|2504.21034v2	E	
+2025|2504.17669v2	E	
+2025|2510.23564v4	O	
+2025|2509.11361v3	O	
+2025|2505.15259v2	O	
+2025|2510.07432v2	E	
+2025|2510.02185v1	O	
+2025|2510.14401v2	P	A=P, B=U; settled from the whole abstract: enforcement among people in commons governance (Ostrom)
+2025|2509.00081v2	E	
+2025|2509.20640v2	O	A=O, B=U; settled from the whole abstract: agents enforce security policy on networks, not a rule on an agent
+2025|2509.04470v3	U	
+2025|2511.18933v1	E	A=U, B=E; settled from the whole abstract: the MetaGPT framework, outside the model, structures the roles and keeps the domain
+2025|2512.20985v1	E	
+2025|2505.01085v1	O	law-enforcement as a policy domain
+2025|2512.00611v1	O	
+2025|2511.11628v2	O	
+2025|2510.23673v1	E	
+2025|2503.09035v1	E	validator is an LLM agent outside the driver agent
+2025|2510.16701v2	O	
+2025|2504.09662v4	U	A=U, B=O; settled from the whole abstract: the abstract names checkpoints and nudging (a prompt): no single mechanism
+2025|2510.14400v2	U	A=U, B=O; settled from the whole abstract: grounding of generated text; the means are a requirement, a verifier and DPO training together
+2025|2508.09815v1	U	
+2025|2509.14956v2	E	
+2025|2512.12594v2	E	
+2025|2509.09936v1	O	
+2025|2510.11184v2	F	
+2025|2512.12806v1	E	
+2025|2510.17814v1	E	
+2025|2509.22256v4	E	
+2025|2512.07785v1	E	A=E, B=O; settled from the whole abstract: the workflow manager makes every analysis step the agent runs deterministic
+2025|2512.20275v1	U	
+2025|2512.11979v1	E	
+2025|2508.21475v3	O	
+2025|2512.03560v1	O	
+2025|2512.11933v1	E	A=P, B=U; settled from the whole abstract: the abstract: layered governance blocks quarantine harmful behaviour in real time
+2026|2605.20548v1	O	
+2026|2609.26072v1	F	
+2026|2602.16708v4	U	
+2026|2609.26682v1	E	title contrasts alignment with access control
+2026|2603.04750v1	E	
+2026|2609.09671v1	E	
+2026|2605.01643v5	P	
+2026|2611.05454v1	E	
+2026|2610.05782v1	O	A=O, B=U; settled from the whole abstract: agents enforce zero trust on other parties' access, not a rule on an agent
+2026|2608.01652v1	E	
+2026|2609.12320v1	E	
+2026|2608.20564v1	E	
+2026|2608.00937v1	E	
+2026|2606.09084v1	E	A=U, B=E; settled from the whole abstract: the defender's enforcement in tools and modules, outside the model
+2026|2609.15422v1	E	
+2026|2607.01766v1	E	
+2026|2609.26900v1	E	
+2026|2603.17831v1	L	rules retrieved into the model's context
+2026|2606.23543v1	O	
+2026|2609.14003v1	F	
+2026|2612.02770v1	E	
+2026|2608.11274v1	E	
+2026|2606.19242v1	E	
+2026|2608.17220v1	E	
+2026|2609.07910v1	X	enforcement = checking conformance
+2026|2608.12323v2	P	
+2026|2609.32691v1	O	
+2026|2609.31937v3	E	
+2026|2609.19203v1	E	A=U, B=E; settled from the whole abstract: a system layer outside the model does verification and policy enforcement
+2026|2608.26742v2	E	
+2026|2606.03163v9	E	
+2026|2611.06294v1	O	
+2026|2609.00050v2	E	
+2026|2601.14982v1	E	
+2026|2611.06727v1	O	algorithm property
+2026|2609.21263v2	E	A=E, B=O; settled from the whole abstract: a geometric verifier gates the planner's candidate placements
+2026|2608.12172v1	F	A=F, B=U; settled from the whole abstract: the agent itself is relied on to enforce the policies (the paper argues against it)
+2026|2601.17435v1	E	A=E, B=O; settled from the whole abstract: the architecture constrains agent behaviour to a verifiable operational space
+2026|2606.15954v1	E	
+2026|2608.01719v1	E	
+2026|2612.09477v1	E	
+2026|2601.06640v2	F	A=F, B=O; settled from the whole abstract: the neural model is expected to enforce the constraints itself
+2026|2606.10475v1	O	A=E, B=O; settled from the whole abstract: a separation inside a debate architecture, for argument quality, not a rule on what an agent may do
+2026|2608.11207v1	E	A=E, B=O; settled from the whole abstract: a PID controller outside the model enforces the site agent's behavioural consistency
+2026|2606.09674v1	E	A=E, B=O; settled from the whole abstract: a deterministically constrained workflow enforces the agents' incremental progress
+2026|2602.02619v2	O	A=F, B=O; settled from the whole abstract: the word is attached to a data-synthesis mechanism, as in row 4
+2026|2610.28683v1	E	A=E, B=X; settled from the whole abstract: the enforcement switched off is branch protection, a mechanism outside the model
+2026|2602.06875v1	E	A=E, B=O; settled from the whole abstract: a rollback mechanism rejects any repair that is not a strict improvement
+2026|2608.22149v3	E	
+2026|2602.11666v1	F	A=F, B=O; settled from the whole abstract: the model is expected to enforce the laws itself
+2026|2611.03517v1	E	
+2026|2602.17999v1	E	A=O, B=E; settled from the whole abstract: a Prolog engine makes the advising agent's recommendations satisfy the degree rules
+2026|2612.16477v1	E	
+2026|2605.01562v2	E	
+2026|2609.39450v1	E	
+2026|2607.18847v1	U	
+2026|2608.21942v1	X	A=X, B=U; settled from the whole abstract: persistent identities make agents accountable after the fact
+2026|2602.01297v3	E	A=E, B=O; settled from the whole abstract: an LLM expert group validates and corrects candidate diagnoses before they are given
+2026|2610.06914v2	E	
+2026|2610.36989v2	E	
+2026|2612.18321v1	E	A=E, B=P; settled from the whole abstract: a deterministic monitor the agent cannot override decides every effect
+2026|2610.11862v1	E	
+2026|2606.16307v1	E	
+2026|2605.21470v2	E	
+2026|2603.25097v1	E	
+2026|2603.00991v2	E	
+2026|2601.05755v2	E	
+2026|2601.06117v3	O	
+2026|2604.03851v1	P	human reviewers
+2026|2604.17475v1	F	A=F, B=O; settled from the whole abstract: a reward in reinforcement learning makes the agent follow the rollout structure
+2026|2610.06966v2	E	
+2026|2603.15309v2	E	
+2026|2609.12818v1	E	A=E, B=F; settled from the whole abstract: the word is attached to the harness (it also enforces a prompt, so the case is mixed)
+2026|2604.14550v2	O	
+2026|2609.24446v2	E	
+2026|2603.20449v1	E	
+2026|2608.27797v1	E	
+2026|2610.25552v1	E	
+2026|2601.13114v1	O	A=O, B=U; settled from the whole abstract: the agent enforces network policy, not a rule on an agent
+2026|2610.10833v1	E	
+2026|2602.16812v1	E	
+2026|2605.09045v2	E	
+2026|2605.15207v2	O	
+2026|2604.16911v1	L	A=F, B=L; settled from the whole abstract: shared files put in the agent's context are what is meant to keep skills coherent
+2026|2604.00249v1	X	A=F, B=X; settled from the whole abstract: the mechanism named is continuous safety auditing by a supervisory agent
+2026|2604.12177v1	E	
+2026|2606.04056v1	E	
+2026|2602.10139v3	E	
+2026|2610.04089v1	F	A=U, B=F; settled from the whole abstract: the budget is trained in by PPO-Lagrangian and holds only in expectation
+2026|2606.14027v3	E	
+2026|2610.00797v1	E	
+2026|2606.20677v1	E	gate on workflow specifications before execution
+2026|2604.07551v1	E	A=E, B=U; settled from the whole abstract: the architectural component responsible for enforcement, outside the model
+2026|2612.09006v1	O	A=E, B=O; settled from the whole abstract: a validity screen inside a search method run by a small RL policy, not a rule on an LLM agent
+2026|2609.35790v3	E	A=E, B=O; settled from the whole abstract: a compiler and checker reject and return outputs until they pass
+2026|2604.05485v4	E	
+2026|2609.38983v1	E	
+2026|2611.31338v2	E	
+2026|2607.28200v2	O	
+2026|2606.17076v1	E	

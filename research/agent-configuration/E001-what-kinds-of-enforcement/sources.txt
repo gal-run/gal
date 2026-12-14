@@ -1,0 +1,37 @@
+# Computer security: the reference monitor and what a monitor can enforce
+doi:10.1109/PROC.1975.9939          # Saltzer and Schroeder 1975, protection of information (complete mediation)
+doi:10.1145/353323.353382           # Schneider 2000, enforceable security policies (execution monitoring, safety)
+doi:10.1007/s10207-004-0046-8       # Ligatti, Bauer, Walker 2005, edit automata
+doi:10.1145/1111596.1111601         # Hamlen, Morrisett, Schneider 2006, computability classes for enforcement mechanisms
+doi:10.1145/2487222.2487225         # Basin et al. 2013, enforceable security policies revisited
+doi:10.1007/s10703-011-0114-4       # Falcone et al. 2011, runtime enforcement monitors
+doi:10.1016/0020-0190(85)90056-0    # Alpern and Schneider 1985, defining liveness
+# Control theory
+doi:10.1098/rspl.1867.0055          # Maxwell 1868, On Governors
+doi:10.1137/0325013                 # Ramadge and Wonham 1987, supervisory control of discrete event processes
+# Law and economics
+doi:10.2307/1342331                 # Lessig 1999, The Law of the Horse (four modalities of regulation)
+doi:10.1086/259394                  # Becker 1968, crime and punishment
+doi:10.1257/jel.38.1.45             # Polinsky and Shavell 2000, the economic theory of public enforcement of law
+# AI: training, guardrails, shields, agent runtime enforcement
+arXiv:2203.02155                    # Ouyang et al. 2022, instruction following with human feedback
+arXiv:2212.08073                    # Bai et al. 2022, Constitutional AI
+arXiv:1708.08611                    # Alshiekh et al. 2018, safe reinforcement learning via shielding
+arXiv:2312.06674                    # Inan et al. 2023, Llama Guard
+arXiv:2310.10501                    # Rebedea et al. 2023, NeMo Guardrails
+arXiv:2503.18813                    # Debenedetti et al. 2025, CaMeL, defeating prompt injections by design
+arXiv:2503.18666                    # Wang et al. 2025, AgentSpec
+arXiv:2504.11703                    # Shi et al. 2025, Progent
+# AI agents, 2026: the closest work, from measurement M9's sample
+arXiv:2612.18321                    # TAME: a deterministic monitor checked against a model of the LLM that may do anything
+arXiv:2605.09045                    # containment verification, the AI as an unconstrained oracle
+arXiv:2608.26742                    # instruction advisory; permissions, sandboxing and isolation enforced
+arXiv:2609.14003                    # enforcement judged by the model coincides with the attack surface
+arXiv:2608.12172                    # agent-centric defences are fundamentally limited
+arXiv:2612.09477                    # tools enforced permissions: 0 of 48,400 unauthorized actions took effect
+arXiv:2611.31338                    # per-attack blocking hides catalog vulnerability, 1-(1-p)^M
+arXiv:2612.16477                    # failure semantics of a pre-tool gate across six harnesses
+arXiv:2609.38983                    # approval laundering
+arXiv:2610.28683                    # agents switched branch protection off around merges
+arXiv:2605.01643                    # alignment through law-and-economics deterrence
+arXiv:2608.12323                    # the enforcement information paradox in AI agents

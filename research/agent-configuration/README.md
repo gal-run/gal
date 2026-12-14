@@ -59,7 +59,10 @@ Active research. What exists today:
   a measurement that anyone can rerun.
 - Nothing here is a product or a specification yet. Question 007 is where one would be built.
 - After question 007 the research turns to enforcement: [which enforcement, and the questions it
-  asks](#after-configuration-enforcement).
+  asks](#after-configuration-enforcement). Its first question was answered early, so that the rest says which
+  enforcement it means: **question E001 is answered** (14 December 2026), [the kinds of
+  enforcement](E001-what-kinds-of-enforcement/) in computer security, control theory, law and AI agents, with one
+  measurement of 200 uses of the word in arXiv abstracts on agents, coded by two coders.
 
 ## Reproduce
 
@@ -107,6 +110,17 @@ python3 scripts/code_composition.py code /tmp/m7-sheet.jsonl --model claude-sonn
 python3 scripts/code_composition.py agree 003-how-do-the-parts-compose/data/composition-coded-20261214.tsv /tmp/m7-coder-b.tsv
 (cd 003-how-do-the-parts-compose/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
   export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # the formal model (see its README for the cache)
+```
+
+For question E001, the sources and one measurement (M9) with its coding:
+
+```sh
+python3 scripts/source_check.py E001-what-kinds-of-enforcement/sources.txt --out /tmp/sources.json --bib /tmp/e001.bib
+python3 scripts/enforce_usage.py --out /tmp/m9.json                   # M9: arXiv uses of "enforce" on agents, 2025 and 2026
+python3 scripts/code_enforce.py sheet /tmp/m9.json > /tmp/m9-sheet.jsonl
+python3 scripts/code_enforce.py code /tmp/m9-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m9-coder-b.tsv   # needs `claude` signed in
+python3 scripts/code_enforce.py agree E001-what-kinds-of-enforcement/data/enforce-coder-a-20261214.tsv /tmp/m9-coder-b.tsv
+python3 scripts/code_enforce.py share E001-what-kinds-of-enforcement/data/enforce-coded-20261214.tsv   # section 3
 ```
 
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
@@ -172,7 +186,7 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 
 | # | Question | Status |
 |---|---|---|
-| E001 | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | after 007 |
+| [E001](E001-what-kinds-of-enforcement/) | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | answered, 14 Dec 2026 |
 | E002 | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | open |
 | E003 | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | open |
 | E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | open |
@@ -202,6 +216,7 @@ See [`CITATION.cff`](../../CITATION.cff) at the root of the repository, or cite 
 | `NNN-*/data/` | raw measurements, as produced by the scripts |
 | `NNN-*/simulation/` | short videos rendered from the question's data files, one folder each, with their pinned tools |
 | `NNN-*/formal/` | the question's formal model in set theory, with its theorems checked in Lean 4 and Mathlib |
+| `ENNN-*/` | the enforcement questions, laid out the same way; `sources.txt` lists the identifiers that `scripts/source_check.py` resolves and turns into `references.bib` |
 | `scripts/` | the code that produced the measurements, the citations and the README hero |
 | `docs/hero.svg` | the README hero, drawn to scale from the question 001 sense labels by `scripts/readme_hero.py` |
 | `logo/` | the project mark, light and dark |

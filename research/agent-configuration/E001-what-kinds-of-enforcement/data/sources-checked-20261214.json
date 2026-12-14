@@ -1,0 +1,506 @@
+{
+ "started": "2026-12-14T07:42:47Z",
+ "sources": {
+  "doi:10.1109/PROC.1975.9939": {
+   "title": "The protection of information in computer systems",
+   "venue": "Proceedings of the IEEE",
+   "year": 1975,
+   "volume": "63",
+   "issue": "9",
+   "pages": "1278-1308",
+   "authors": [
+    "J.H. Saltzer",
+    "M.D. Schroeder"
+   ],
+   "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:48Z"
+  },
+  "doi:10.1145/353323.353382": {
+   "title": "Enforceable security policies",
+   "venue": "ACM Transactions on Information and System Security",
+   "year": 2000,
+   "volume": "3",
+   "issue": "1",
+   "pages": "30-50",
+   "authors": [
+    "Fred B. Schneider"
+   ],
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:49Z"
+  },
+  "doi:10.1007/s10207-004-0046-8": {
+   "title": "Edit automata: enforcement mechanisms for run-time security policies",
+   "venue": "International Journal of Information Security",
+   "year": 2005,
+   "volume": "4",
+   "issue": "1-2",
+   "pages": "2-16",
+   "authors": [
+    "Jay Ligatti",
+    "Lujo Bauer",
+    "David Walker"
+   ],
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:51Z"
+  },
+  "doi:10.1145/1111596.1111601": {
+   "title": "Computability classes for enforcement mechanisms",
+   "venue": "ACM Transactions on Programming Languages and Systems",
+   "year": 2006,
+   "volume": "28",
+   "issue": "1",
+   "pages": "175-205",
+   "authors": [
+    "Kevin W. Hamlen",
+    "Greg Morrisett",
+    "Fred B. Schneider"
+   ],
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:53Z"
+  },
+  "doi:10.1145/2487222.2487225": {
+   "title": "Enforceable Security Policies Revisited",
+   "venue": "ACM Transactions on Information and System Security",
+   "year": 2013,
+   "volume": "16",
+   "issue": "1",
+   "pages": "1-26",
+   "authors": [
+    "David Basin",
+    "Vincent Jugé",
+    "Felix Klaedtke",
+    "Eugen Zălinescu"
+   ],
+   "publisher": "Association for Computing Machinery (ACM)",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:54Z"
+  },
+  "doi:10.1007/s10703-011-0114-4": {
+   "title": "Runtime enforcement monitors: composition, synthesis, and enforcement abilities",
+   "venue": "Formal Methods in System Design",
+   "year": 2011,
+   "volume": "38",
+   "issue": "3",
+   "pages": "223-262",
+   "authors": [
+    "Yliès Falcone",
+    "Laurent Mounier",
+    "Jean-Claude Fernandez",
+    "Jean-Luc Richier"
+   ],
+   "publisher": "Springer Science and Business Media LLC",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:56Z"
+  },
+  "doi:10.1016/0020-0190(85)90056-0": {
+   "title": "Defining liveness",
+   "venue": "Information Processing Letters",
+   "year": 1985,
+   "volume": "21",
+   "issue": "4",
+   "pages": "181-185",
+   "authors": [
+    "Bowen Alpern",
+    "Fred B. Schneider"
+   ],
+   "publisher": "Elsevier BV",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:57Z"
+  },
+  "doi:10.1098/rspl.1867.0055": {
+   "title": "I. On governors",
+   "venue": "Proceedings of the Royal Society of London",
+   "year": 1868,
+   "volume": null,
+   "issue": "16",
+   "pages": "270-283",
+   "authors": [
+    "James Clerk Maxwell"
+   ],
+   "publisher": "The Royal Society",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:42:58Z"
+  },
+  "doi:10.1137/0325013": {
+   "title": "Supervisory Control of a Class of Discrete Event Processes",
+   "venue": "SIAM Journal on Control and Optimization",
+   "year": 1987,
+   "volume": "25",
+   "issue": "1",
+   "pages": "206-230",
+   "authors": [
+    "P. J. Ramadge",
+    "W. M. Wonham"
+   ],
+   "publisher": "Society for Industrial & Applied Mathematics (SIAM)",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:43:00Z"
+  },
+  "doi:10.2307/1342331": {
+   "title": "The Law of the Horse: What Cyberlaw Might Teach",
+   "venue": "Harvard Law Review",
+   "year": 1999,
+   "volume": "113",
+   "issue": "2",
+   "pages": "501",
+   "authors": [
+    "Lawrence Lessig"
+   ],
+   "publisher": "JSTOR",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:43:01Z"
+  },
+  "doi:10.1086/259394": {
+   "title": "Crime and Punishment: An Economic Approach",
+   "venue": "Journal of Political Economy",
+   "year": 1968,
+   "volume": "76",
+   "issue": "2",
+   "pages": "169-217",
+   "authors": [
+    "Gary S. Becker"
+   ],
+   "publisher": "University of Chicago Press",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:43:03Z"
+  },
+  "doi:10.1257/jel.38.1.45": {
+   "title": "The Economic Theory of Public Enforcement of Law",
+   "venue": "Journal of Economic Literature",
+   "year": 2000,
+   "volume": "38",
+   "issue": "1",
+   "pages": "45-76",
+   "authors": [
+    "A. Mitchell Polinsky",
+    "Steven Shavell"
+   ],
+   "publisher": "American Economic Association",
+   "type": "journal-article",
+   "resolved": true,
+   "at": "2026-12-14T07:43:04Z"
+  },
+  "arXiv:2203.02155": {
+   "title": "Training language models to follow instructions with human feedback",
+   "published": "2022-03-04T07:04:42Z",
+   "authors": [
+    "Long Ouyang",
+    "Jeff Wu",
+    "Xu Jiang",
+    "Diogo Almeida",
+    "Carroll L. Wainwright",
+    "Pamela Mishkin",
+    "Chong Zhang",
+    "Sandhini Agarwal",
+    "Katarina Slama",
+    "Alex Ray",
+    "John Schulman",
+    "Jacob Hilton",
+    "Fraser Kelton",
+    "Luke Miller",
+    "Maddie Simens",
+    "Amanda Askell",
+    "Peter Welinder",
+    "Paul Christiano",
+    "Jan Leike",
+    "Ryan Lowe"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:05Z"
+  },
+  "arXiv:2212.08073": {
+   "title": "Constitutional AI: Harmlessness from AI Feedback",
+   "published": "2022-12-15T06:19:23Z",
+   "authors": [
+    "Yuntao Bai",
+    "Saurav Kadavath",
+    "Sandipan Kundu",
+    "Amanda Askell",
+    "Jackson Kernion",
+    "Andy Jones",
+    "Anna Chen",
+    "Anna Goldie",
+    "Azalia Mirhoseini",
+    "Cameron McKinnon",
+    "Carol Chen",
+    "Catherine Olsson",
+    "Christopher Olah",
+    "Danny Hernandez",
+    "Dawn Drain",
+    "Deep Ganguli",
+    "Dustin Li",
+    "Eli Tran-Johnson",
+    "Ethan Perez",
+    "Jamie Kerr",
+    "Jared Mueller",
+    "Jeffrey Ladish",
+    "Joshua Landau",
+    "Kamal Ndousse",
+    "Kamile Lukosuite",
+    "Liane Lovitt",
+    "Michael Sellitto",
+    "Nelson Elhage",
+    "Nicholas Schiefer",
+    "Noemi Mercado",
+    "Nova DasSarma",
+    "Robert Lasenby",
+    "Robin Larson",
+    "Sam Ringer",
+    "Scott Johnston",
+    "Shauna Kravec",
+    "Sheer El Showk",
+    "Stanislav Fort",
+    "Tamera Lanham",
+    "Timothy Telleen-Lawton",
+    "Tom Conerly",
+    "Tom Henighan",
+    "Tristan Hume",
+    "Samuel R. Bowman",
+    "Zac Hatfield-Dodds",
+    "Ben Mann",
+    "Dario Amodei",
+    "Nicholas Joseph",
+    "Sam McCandlish",
+    "Tom Brown",
+    "Jared Kaplan"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:09Z"
+  },
+  "arXiv:1708.08611": {
+   "title": "Safe Reinforcement Learning via Shielding",
+   "published": "2017-08-29T07:16:54Z",
+   "authors": [
+    "Mohammed Alshiekh",
+    "Roderick Bloem",
+    "Ruediger Ehlers",
+    "Bettina Könighofer",
+    "Scott Niekum",
+    "Ufuk Topcu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:12Z"
+  },
+  "arXiv:2312.06674": {
+   "title": "Llama Guard: LLM-based Input-Output Safeguard for Human-AI Conversations",
+   "published": "2023-12-07T19:40:50Z",
+   "authors": [
+    "Hakan Inan",
+    "Kartikeya Upasani",
+    "Jianfeng Chi",
+    "Rashi Rungta",
+    "Krithika Iyer",
+    "Yuning Mao",
+    "Michael Tontchev",
+    "Qing Hu",
+    "Brian Fuller",
+    "Davide Testuggine",
+    "Madian Khabsa"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:15Z"
+  },
+  "arXiv:2310.10501": {
+   "title": "NeMo Guardrails: A Toolkit for Controllable and Safe LLM Applications with Programmable Rails",
+   "published": "2023-10-16T15:20:30Z",
+   "authors": [
+    "Traian Rebedea",
+    "Razvan Dinu",
+    "Makesh Sreedhar",
+    "Christopher Parisien",
+    "Jonathan Cohen"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:18Z"
+  },
+  "arXiv:2503.18813": {
+   "title": "Defeating Prompt Injections by Design",
+   "published": "2025-03-24T15:54:10Z",
+   "authors": [
+    "Edoardo Debenedetti",
+    "Ilia Shumailov",
+    "Tianqi Fan",
+    "Jamie Hayes",
+    "Nicholas Carlini",
+    "Daniel Fabian",
+    "Christoph Kern",
+    "Chongyang Shi",
+    "Andreas Terzis",
+    "Florian Tramèr"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:22Z"
+  },
+  "arXiv:2503.18666": {
+   "title": "AgentSpec: Customizable Runtime Enforcement for Safe and Reliable LLM Agents",
+   "published": "2025-03-24T13:31:48Z",
+   "authors": [
+    "Haoyu Wang",
+    "Christopher M. Poskitt",
+    "Jun Sun"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:25Z"
+  },
+  "arXiv:2504.11703": {
+   "title": "Progent: Securing AI Agents with Privilege Control",
+   "published": "2025-04-16T01:58:40Z",
+   "authors": [
+    "Tianneng Shi",
+    "Jingxuan He",
+    "Zhun Wang",
+    "Hongwei Li",
+    "Linyu Wu",
+    "Wenbo Guo",
+    "Dawn Song"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:28Z"
+  },
+  "arXiv:2612.18321": {
+   "title": "How Humans Could Tame AI Agents: Contract-Based, Ontology-Grounded and Verifiable Governance of LLM Agents",
+   "published": "2026-12-11T10:49:31Z",
+   "authors": [
+    "Yannis Tzitzikas",
+    "Grigorios Tsagkatakis"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:32Z"
+  },
+  "arXiv:2605.09045": {
+   "title": "Containment Verification: AI Safety Guarantees Independent of Alignment",
+   "published": "2026-05-09T16:36:45Z",
+   "authors": [
+    "Royce Moon",
+    "Lav R. Varshney"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:35Z"
+  },
+  "arXiv:2608.26742": {
+   "title": "Claude Code Complete User Handbook",
+   "published": "2026-08-27T07:32:14Z",
+   "authors": [
+    "David Soldani"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:39Z"
+  },
+  "arXiv:2609.14003": {
+   "title": "Confuse the Model, Control the Flow: Understanding and Mitigating Privacy Leakage from LLM Agents with Information Flow Control",
+   "published": "2026-09-12T15:31:37Z",
+   "authors": [
+    "Minsun Shim",
+    "Ramisha Raida Karim",
+    "Ruthwik Jakkula",
+    "Kaiwen Zhou",
+    "Xin Liu",
+    "Xin Eric Wang",
+    "Zhou Li"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:42Z"
+  },
+  "arXiv:2608.12172": {
+   "title": "Rethinking Agent Security as a Networking Problem",
+   "published": "2026-08-12T15:29:51Z",
+   "authors": [
+    "Van Tran",
+    "Taveesh Sharma",
+    "Tajveer Singh Dhesi",
+    "Nick Feamster"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:46Z"
+  },
+  "arXiv:2612.09477": {
+   "title": "RudderBench: Benchmarking Loss of Control in Autonomous Task Execution by LLM Agents",
+   "published": "2026-12-06T07:40:14Z",
+   "authors": [
+    "Lijia Lv",
+    "Xuehai Tang",
+    "Biyu Zhou",
+    "Wenjie Xiao",
+    "Jizhong Han",
+    "Songlin Hu"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:49Z"
+  },
+  "arXiv:2611.31338": {
+   "title": "Per-Attack Blocking Hides Catalog Vulnerability: A Weakest-Link Analysis of Tool Manifests",
+   "published": "2026-11-23T17:22:47Z",
+   "authors": [
+    "Karthik Karunanithi"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:52Z"
+  },
+  "arXiv:2612.16477": {
+   "title": "When the Gate Fails: Failure Semantics and the Limits of Pre-Tool Mediation in AI Agents",
+   "published": "2026-12-10T10:08:10Z",
+   "authors": [
+    "Xinhua Xiao"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:56Z"
+  },
+  "arXiv:2609.38983": {
+   "title": "Approval Laundering: Systematizing Approval--Execution Binding Failures in AI Coding-Agent Harnesses",
+   "published": "2026-09-30T04:59:15Z",
+   "authors": [
+    "Yang Wang"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:43:59Z"
+  },
+  "arXiv:2610.28683": {
+   "title": "Who Approved This? Coding Agents, Human Accounts, and Merge-Gate Evidence at a Fintech Startup",
+   "published": "2026-10-19T19:13:57Z",
+   "authors": [
+    "Adam Manji"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:44:03Z"
+  },
+  "arXiv:2605.01643": {
+   "title": "AI Alignment via Incentives and Correction",
+   "published": "2026-05-02T23:28:02Z",
+   "authors": [
+    "Rohit Agarwal",
+    "Joshua Lin",
+    "Mark Braverman",
+    "Elad Hazan"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:44:06Z"
+  },
+  "arXiv:2608.12323": {
+   "title": "Why Do AI Agents Break Rules? How Framing, Context, and Social Signals Shape Compliance",
+   "published": "2026-05-29T15:03:34Z",
+   "authors": [
+    "Mika Okamoto",
+    "Ansel Kaplan Erol",
+    "Kutluhan Erol"
+   ],
+   "resolved": true,
+   "at": "2026-12-14T07:44:10Z"
+  }
+ },
+ "finished": "2026-12-14T07:44:13Z"
+}
