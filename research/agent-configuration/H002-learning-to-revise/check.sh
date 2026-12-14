@@ -16,7 +16,9 @@ python3 -I -B study/generations.py score
 python3 -I -B study/support.py
 python3 -I -B study/opportunity.py
 python3 -I -B study/retest.py verify
+python3 -I -B study/memory.py plan
+python3 -I -B study/memory.py score "$workers"
 python3 -I -B study/recount.py
 python3 -I -B formal/check.py
 python3 -I -B formal/check_offered.py
-echo 'H002 receipt, optimization, inference and formal checks passed.'
+echo 'H002 M27–M35 receipt, optimization, inference and formal checks passed.'
