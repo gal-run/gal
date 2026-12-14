@@ -1,0 +1,126 @@
+{
+  "fit": {
+    "average": 32.166667,
+    "budget": 20,
+    "constant_case": 37,
+    "distribution": {
+      "29": 20540219077844997300,
+      "30": 20540219077844997300,
+      "31": 117079248743716484610,
+      "32": 121187292559285484070,
+      "33": 102701095389224986500,
+      "34": 98593051573655987040
+    },
+    "feature_extrema": [
+      29,
+      34
+    ],
+    "features": 30,
+    "hit": 0.205128,
+    "improve": 0.67094,
+    "maximum": 34,
+    "minimum": 29,
+    "n": 40,
+    "schedules": 480641126421572936820,
+    "scores": 6,
+    "start": 31,
+    "tie": 0.24359
+  },
+  "select": {
+    "average": 8.0,
+    "budget": 8,
+    "constant_case": 16,
+    "distribution": {
+      "8": 84440070
+    },
+    "feature_extrema": [
+      8,
+      8
+    ],
+    "features": 12,
+    "hit": 1.0,
+    "improve": 0.0,
+    "maximum": 8,
+    "minimum": 8,
+    "n": 16,
+    "schedules": 84440070,
+    "scores": 1,
+    "start": 8,
+    "tie": 1.0
+  },
+  "transfer-live": {
+    "average": 24.666667,
+    "budget": 18,
+    "constant_case": 34,
+    "distribution": {
+      "23": 792471200801169780,
+      "24": 379493251087884120,
+      "25": 1551457702976938020,
+      "26": 792471200801169780
+    },
+    "feature_extrema": [
+      23,
+      26
+    ],
+    "features": 22,
+    "hit": 0.225397,
+    "improve": 0.225397,
+    "maximum": 26,
+    "minimum": 23,
+    "n": 36,
+    "schedules": 3515893355667161700,
+    "scores": 4,
+    "start": 25,
+    "tie": 0.44127
+  },
+  "transfer-s37": {
+    "average": 15.183908,
+    "budget": 14,
+    "constant_case": 24,
+    "distribution": {
+      "11": 17339946230088,
+      "13": 86225962127760,
+      "15": 142604475826680,
+      "17": 96648880626720,
+      "19": 26057296247400,
+      "21": 2084583699792
+    },
+    "feature_extrema": [
+      11,
+      21
+    ],
+    "features": 21,
+    "hit": 0.005619,
+    "improve": 0.953257,
+    "maximum": 21,
+    "minimum": 11,
+    "n": 29,
+    "schedules": 370961144758440,
+    "scores": 6,
+    "start": 11,
+    "tie": 0.046743
+  },
+  "transfer-s4": {
+    "average": 19.0,
+    "budget": 15,
+    "constant_case": 29,
+    "distribution": {
+      "18": 1112883434275320,
+      "20": 1112883434275320
+    },
+    "feature_extrema": [
+      18,
+      20
+    ],
+    "features": 21,
+    "hit": 0.5,
+    "improve": 0.5,
+    "maximum": 20,
+    "minimum": 18,
+    "n": 30,
+    "schedules": 2225766868550640,
+    "scores": 2,
+    "start": 18,
+    "tie": 0.5
+  }
+}

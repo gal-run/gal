@@ -1,0 +1,52 @@
+[
+  {
+    "cases": 924,
+    "differences": [],
+    "expected": "f10c79bea66472597e4622fba0a2e24b8a0ef95490c9a4ffd19b38a3c3e428cf",
+    "found": "f10c79bea66472597e4622fba0a2e24b8a0ef95490c9a4ffd19b38a3c3e428cf",
+    "origin": "live",
+    "phase": "fit",
+    "proposals": 69,
+    "records": 207
+  },
+  {
+    "cases": 294,
+    "differences": [],
+    "expected": "26f939d33095a123746a89dc50122a743e78c7088fb5f8c5800e059ccfa18216",
+    "found": "26f939d33095a123746a89dc50122a743e78c7088fb5f8c5800e059ccfa18216",
+    "origin": "live",
+    "phase": "select",
+    "proposals": 26,
+    "records": 78
+  },
+  {
+    "cases": 732,
+    "differences": [],
+    "expected": "79b9898f5ef6e9f99776e31bb002cdd091ee64c76884ec1f933d8a72af3c40a7",
+    "found": "79b9898f5ef6e9f99776e31bb002cdd091ee64c76884ec1f933d8a72af3c40a7",
+    "origin": "live",
+    "phase": "transfer",
+    "proposals": 59,
+    "records": 177
+  },
+  {
+    "cases": 1098,
+    "differences": [],
+    "expected": "53147552c26c41671a237566734d7944ba724e4a766625ddefdbc96756872ed6",
+    "found": "53147552c26c41671a237566734d7944ba724e4a766625ddefdbc96756872ed6",
+    "origin": "s37",
+    "phase": "transfer",
+    "proposals": 95,
+    "records": 285
+  },
+  {
+    "cases": 1078,
+    "differences": [],
+    "expected": "e74348a3794f70077ad60e08b3bc0698468f8478557fcd37264b8768041695a8",
+    "found": "e74348a3794f70077ad60e08b3bc0698468f8478557fcd37264b8768041695a8",
+    "origin": "s4",
+    "phase": "transfer",
+    "proposals": 95,
+    "records": 285
+  }
+]
