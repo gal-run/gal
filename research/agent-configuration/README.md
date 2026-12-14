@@ -46,7 +46,7 @@ are all public.
 
 ## Status
 
-Active research. What exists today:
+All thirteen questions are answered. The [two papers](#papers) synthesize the results.
 
 - **Question 001 is answered** (10 December 2026): [the answer](001-what-is-it-called/), its four measurements with
   their dated data files, the scripts that produced them, and every source with a citation.
@@ -86,7 +86,7 @@ Active research. What exists today:
   measurement that anyone can rerun.
 - The draft and its reference code are research, not a product: no agent other than the two compiled for implements
   them.
-- The research now turns to enforcement: [which enforcement, and the questions it
+- The enforcement studies begin with [which enforcement, and the questions it
   asks](#after-configuration-enforcement). **Question E001 is answered** (14 December 2026), [the kinds of
   enforcement](E001-what-kinds-of-enforcement/) in computer security, control theory, law and AI agents, with one
   measurement of 200 uses of the word in arXiv abstracts on agents, coded by two coders. **Question E002 is
@@ -112,7 +112,7 @@ Active research. What exists today:
   that can break it: the tool call for the agent's commands, the process for files and hosts. A rule of order needs
   the event it names. A rule about what is handed over (the files, the reply, the history) needs only a gate at the
   release, whatever channel changed the state, which Lean proves. Of the 27 agents, 25 can refuse a tool call, but only
-  13 have an uncapped gate at the end of the turn. So 13 have a point for every exact rule that E003 found. From one
+  13 were originally coded with an uncapped gate at the end of the turn. E006 revises the default count to 10. From one
   measurement of the 27 agents' documentation coded by two coders, and a formal model.
 
   **Question E005 is answered** (14 December 2026): [one set of principles](E005-one-set-of-principles/). Six steps,
@@ -127,7 +127,7 @@ Active research. What exists today:
   Lean proves that gates compose, that a rewrite judged before it is made can break another rule, and that a model in
   the loop neither weakens nor strengthens the guarantee. Of E003's 236 rules, 44% are enforced exactly as written,
   27.5% become exact once a number or a set is stated, 20% can be checked by a model that may only refuse, and 8% can
-  only be read. 12 of the 27 agents have a point for every rule that can be guaranteed. From one measurement of the
+  only be read. The original count of 12 agents covering the expanded set falls to 9 with the default caps in E006. From one measurement of the
   judged rules coded by two coders (kappa 0.47), and a formal model.
 
   **Question E006 is answered** (14 December 2026): [the foundation](E006-the-foundation/). A draft specification
@@ -150,6 +150,7 @@ Active research. What exists today:
 ## Papers
 
 1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007.
+2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E006.
 
 ## Reproduce
 
