@@ -46,9 +46,9 @@ MUTANTS = {  # name: (text in the model, replacement, the declaration it must br
 DECLARATION = re.compile(r"^(?:theorem|def|abbrev|inductive|structure|example)\b ?([^\s:({]*)", re.M)
 
 
-def lean(path: Path) -> subprocess.CompletedProcess:
-    """Checks one file against this package's Mathlib (run `lake build` first, which also fetches it)."""
-    return subprocess.run(["lake", "env", "lean", str(path)], cwd=HERE, capture_output=True, text=True, timeout=900)
+def lean(path: Path, here: Path) -> subprocess.CompletedProcess:
+    """Checks one file against the Mathlib of the package in `here` (run `lake build` first, which also fetches it)."""
+    return subprocess.run(["lake", "env", "lean", str(path)], cwd=here, capture_output=True, text=True, timeout=900)
 
 
 def broken(src: str, output: str) -> set:
@@ -59,18 +59,19 @@ def broken(src: str, output: str) -> set:
     return {starts[k - 1][1] for k in (bisect.bisect_right(lines, n) for n in errors) if k}
 
 
-def main() -> int:
-    if not shutil.which("lake") or not (HERE / ".lake" / "packages" / "mathlib").is_dir():
+def check(here: Path, model: Path, namespace: str, mutants: dict) -> int:
+    """Builds the model, prints the axioms each theorem rests on, and runs the mutants; question 003 reuses it."""
+    if not shutil.which("lake") or not (here / ".lake" / "packages" / "mathlib").is_dir():
         print("needs lake on PATH and Mathlib fetched: see README.md, Checking it yourself", file=sys.stderr)
         return 2
-    src = MODEL.read_text(encoding="utf-8")
+    src = model.read_text(encoding="utf-8")
     theorems = re.findall(r"^theorem ([\w?']+)", src, re.M)
     failures = []
     with tempfile.TemporaryDirectory() as tmp:
         probe = Path(tmp) / "Probe.lean"
-        probe.write_text(src + "\n" + "".join(f"#print axioms AgentConfiguration.{t}\n" for t in theorems),
+        probe.write_text(src + "\n" + "".join(f"#print axioms {namespace}.{t}\n" for t in theorems),
                          encoding="utf-8")
-        run = lean(probe)
+        run = lean(probe, here)
         if run.returncode != 0:
             print(run.stdout + run.stderr)
             return 1
@@ -78,14 +79,14 @@ def main() -> int:
             print(line)
             if set(re.findall(r"[\w.]+", line.partition("depends on axioms:")[2])) - STANDARD_AXIOMS:
                 failures.append(f"non-standard axioms: {line}")
-        for name, (old, new, target) in MUTANTS.items():
+        for name, (old, new, target) in mutants.items():
             if src.count(old) != 1:
                 failures.append(f"mutant {name!r}: its text is not in the model exactly once")
                 continue
             mutated = src.replace(old, new)
             path = Path(tmp) / "Mutant.lean"
             path.write_text(mutated, encoding="utf-8")
-            run = lean(path)
+            run = lean(path, here)
             hit = broken(mutated, run.stdout + run.stderr)
             caught = run.returncode != 0 and target in hit
             print(f"mutant {name!r}: breaks {', '.join(sorted(hit)) or 'nothing'}"
@@ -95,6 +96,10 @@ def main() -> int:
     for f in failures:
         print("FAIL:", f, file=sys.stderr)
     return 1 if failures else 0
+
+
+def main() -> int:
+    return check(HERE, MODEL, "AgentConfiguration", MUTANTS)
 
 
 if __name__ == "__main__":

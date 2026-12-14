@@ -1,0 +1,217 @@
+row	code	detail	evidence	note
+V1|instruction-load	concatenated	highest directory down to the working directory	All discovered files are concatenated into context rather than overriding each other.	settings page also: global file loaded alongside the project CLAUDE.md
+V1|instruction-conflict	model-settles	-	If the two conflict, Claude may follow either one.	global vs project CLAUDE.md; the same sentence for all CLAUDE.md files
+V1|settings-precedence	ordered	managed > --settings > .claude/settings.local.json > .claude/settings.json > ~/.claude/settings.json	For most single-value keys, such as `model`, Claude Code uses the highest-ranked value.	001 V1 order
+V1|list-merge	merged	-	Most lists, such as `permissions.allow`,	continues: [merge across files](...); MCP servers are not merged: the whole entry from the highest-precedence source is used
+V1|permission-conflict	deny-wins	deny, then ask, then allow	Rules are evaluated in order: deny, then ask, then allow. The first match in that order determines the outcome	order is by decision, not by scope or position: a deny beats any allow
+V1|managed-precedence	with-exceptions	a few security-sensitive keys	values take precedence over user and project settings, apart from a few security-sensitive	001: a stricter lower value honoured for some keys; settled: A, an exception for security-sensitive keys is stated (B absolute)
+V1|hook-combination	all-run-any-blocks	run in parallel; most restrictive permission result applies	When an event fires, the matching hooks run in parallel. For permission decisions, the most restrictive result applies.	Agent SDK page (rule 3 of the M6 codebook: SDK configuration counts)
+V1|name-collision	scope-precedence	subagents: managed > project > user > plugin (the table)	When multiple subagents share the same name, Claude Code uses the one from the higher-priority location.	MCP servers: highest-precedence source wins (local > project > user > plugin)
+V2|instruction-load	concatenated	global, then project root down to the working directory; one file per directory	Codex concatenates files from the root down, joining them with blank lines.	stops at project_doc_max_bytes (32 KiB)
+V2|instruction-conflict	position	closer files later in the prompt	Files closer to your current directory override earlier guidance because they appear later in the combined prompt.	
+V2|settings-precedence	ordered	CLI and --config > project .codex/config.toml (closest wins) > user config.toml > defaults; managed layers above	Codex resolves values in this order (highest precedence first): 1. CLI flags and `--config` overrides	settled: A, A; verbatim evidence in the full text (B not-documented)
+V2|list-merge	not-documented	-	-	app-server mergeStrategy is an API option, not a rule across scopes
+V2|permission-conflict	deny-wins	forbidden > prompt > allow	Codex applies the most restrictive decision when more than one rule matches (`forbidden` > `prompt` > `allow`).	execpolicy rules
+V2|managed-precedence	with-exceptions	requirements absolute; managed config.toml defaults overridable	Configuration defaults: system or cloud-managed config.toml settings that users can override.	settled: B; requirements.toml is absolute, managed defaults are not (A absolute, B with-exceptions)
+V2|hook-combination	all-run	concurrently	Matching hooks from multiple files all run.	"one hook can't prevent another matching hook from starting"; how decisions combine not stated; settled: A, hooks run concurrently; how decisions combine is not stated (B all-run-any-blocks)
+V2|name-collision	error-or-both	skills	If two skills share the same `name`, Codex doesn't merge them; both can appear in skill selectors.	custom agent over a built-in of the same name; settled: A, A; verbatim evidence in the full text (B not-documented)
+V3|instruction-load	concatenated	most clients combine; GitHub.com provides all relevant instructions	combine applicable instruction files without defining a general precedence order.	
+V3|instruction-conflict	stated-precedence	GitHub.com only: personal > repository (path-specific, then repository-wide) > organization	The order of precedence, from highest to lowest, is: Personal instructions Repository custom instructions:	CLI, VS Code and Visual Studio define no order
+V3|settings-precedence	partial	repository defaults over organization team defaults (plugins)	For the same plugin, repository defaults take precedence over organization team defaults.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V3|list-merge	not-documented	-	-	
+V3|permission-conflict	deny-wins	deny rules over automatic or saved approvals	Permission rules that deny a tool take precedence over automatic or saved approvals.	
+V3|managed-precedence	absolute	enterprise policy over local settings	Enabling computer use locally does not override an enterprise policy.	"Members cannot turn off required plugins."
+V3|hook-combination	not-documented	-	-	a preToolUse deny for run_program stops the program; several hooks not described
+V3|name-collision	not-documented	-	-	
+V4|instruction-load	concatenated	all folders from the workspace folder up to the repository root	it collects customizations from all folders between the workspace folder and the repository root (inclusive).	with nested project instructions enabled; applies to every customization type
+V4|instruction-conflict	model-settles	no precedence; remove the conflicting rule	Keep shared requirements consistent across personal, repository, and organization guidance. Don't rely on a universal precedence order:	settled: B (A not-documented, B model-settles)
+V4|settings-precedence	not-documented	-	-	the settings page was linked, not read (index text only); settled: A, the order is only in a linked page outside the measured text (B ordered)
+V4|list-merge	not-documented	-	-	
+V4|permission-conflict	deny-wins	MCP: deny rules beat registry membership	Deny rules and explicit MCP disablement still apply.	stated for MCP servers only
+V4|managed-precedence	absolute	organization restrictions over local configuration	Local configuration can't override organizational restrictions.	"An organization policy can override user settings."
+V4|hook-combination	all-run	hooks from all sources run together	Applicable hooks from multiple sources run together.	settled: B (A not-documented, B all-run)
+V4|name-collision	not-documented	-	-	
+V5|instruction-load	concatenated	global, project root, subdirectories	It loads various context files from several locations, concatenates the contents of all found files, and sends them to the model with every prompt.	
+V5|instruction-conflict	not-documented	-	-	global and subdirectory files described as levels, no conflict rule
+V5|settings-precedence	ordered	system defaults < user < project < system settings < environment < command line	5. **System settings file:** System-wide settings that override all other settings files.	numbered list, later overrides earlier
+V5|list-merge	merged	objects merged; arrays concatenated across scopes	**`includeDirectories`**: The arrays are concatenated in the order of System Defaults, User, Workspace, and then System Overrides.	extension tool lists: exclusions unioned, inclusions intersected
+V5|permission-conflict	ordered-match	highest-priority matching rule; tiers admin > user > workspace/extension > default	The core principle is simple: **the rule with the highest priority wins**.	extension allow decisions ignored; settled: A, A; verbatim evidence in the full text (B not-documented)
+V5|managed-precedence	absolute	system settings file	System-wide settings that override all other settings files.	environment and command line still listed after it
+V5|hook-combination	all-run	group runs sequential or parallel	If `true`, hooks in this group run one after another. If `false`, they run in parallel.	how several decisions combine not stated
+V5|name-collision	scope-precedence	workspace > user > extension > built-in skills	If multiple skills share the same name, the version from the higher-precedence location is used.	
+V6|instruction-load	concatenated	global and workspace steering, AGENTS.md always included	These foundation files are included in every interaction by default, forming the baseline of Kiro's project understanding.	global steering "apply to all workspaces"
+V6|instruction-conflict	stated-precedence	workspace steering over global	In case of conflicting instructions between global and workspace steering, Kiro will prioritize the workspace steering instructions.	
+V6|settings-precedence	partial	workspace over global (MCP); effort has its own order	If both files exist, configurations are merged with workspace settings taking precedence.	
+V6|list-merge	merged	MCP configurations	If both files exist, configurations are merged with workspace settings taking precedence.	
+V6|permission-conflict	deny-wins	deny > ask > allow > evaluate, no precedence between scopes	There is no precedence between scopes - the most restrictive effect wins regardless of which scope it came from.	
+V6|managed-precedence	absolute	organization controls; locked values	Organization controls take priority over developer-managed defaults.	"a matching organization deny wins regardless of developer-rule order"
+V6|hook-combination	all-run-any-blocks	deny from any hook wins	When several Hooks run, `deny` or exit code 2 from any Hook wins over `allow`, and `ask` wins over `allow`.	
+V6|name-collision	scope-precedence	workspace agents over global	When both locations have agents with the same name, workspace agents take precedence.	
+V7|instruction-load	concatenated	system, workspace and global rules	System-level rules are merged with workspace and global rules, providing additional context to Cascade without overriding user-defined rules.	
+V7|instruction-conflict	not-documented	-	-	merged "without overriding"; no conflict rule; settled: A, .devin/ over .windsurf/ concerns which file loads (B stated-precedence)
+V7|settings-precedence	ordered	organization > session grants > project local > project > user	For settings that support multiple levels, higher-priority sources win:	
+V7|list-merge	merged	permissions merged across levels; MCP servers by name	Permissions are merged across levels, while MCP servers are merged by name (higher-priority source wins for same-named servers).	enterprise allowlists replace local allowed_domains, denylists add
+V7|permission-conflict	deny-wins	deny rules from any scope over the read-only default	User-, project-, and organization-configured deny rules still take precedence, so you can still restrict reads to sensitive paths.	stated against the default allow; deny versus an explicit allow not stated; settled: A, deny is stated to take precedence; no specificity rule (B most-specific)
+V7|managed-precedence	absolute	organization settings	Organization-level (enterprise) settings can **never** be overridden by project or user config.	
+V7|hook-combination	all-run	collected from all sources	Hooks are **collected** from all sources and all run.	
+V7|name-collision	scope-precedence	workflows: system > workspace > global; MCP: higher level	When workflows with the same name exist at multiple levels, system-level workflows take the highest precedence:	settled: A, A; verbatim evidence in the full text (B not-documented)
+V8|instruction-load	concatenated	workspace and global rules	When both workspace and global rules exist, Cline combines them.	
+V8|instruction-conflict	stated-precedence	workspace over global	Workspace rules take precedence when they conflict with global rules.	
+V8|settings-precedence	ordered	telemetry: environment > remote configuration > defaults	When multiple configuration methods are present, Cline uses this priority order: 1. **Environment variables** (highest priority)	stated for telemetry configuration only; settled: A, three levels ordered, telemetry only (B partial)
+V8|list-merge	not-documented	-	-	
+V8|permission-conflict	no-rules	approval modes and hooks only	The CLI has no allow or deny list for shell commands.	"To block commands, use a `PreToolUse` hook"; settled: A, the documentation says there is no allow or deny list (B not-documented)
+V8|managed-precedence	with-exceptions	remote configuration not overridable, but environment variables override dashboard telemetry	Environment variable configuration will override dashboard settings.	yoloModeAllowed "Cannot be overridden by individual users"; settled: A, environment variables override dashboard settings (B absolute)
+V8|hook-combination	not-documented	-	-	global and workspace hook folders, combination not stated
+V8|name-collision	scope-precedence	global skill over project skill	When a global skill and project skill have the same name, the global skill takes precedence.	
+V9|instruction-load	concatenated	cwd and parent AGENTS.md always, subtree files on read, user and system files	`AGENTS.md` files in the current working directory (or editor workspace roots) _and_ parent directories (up to `$HOME`) are always included.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V9|instruction-conflict	not-documented	-	-	advice to keep the top level general
+V9|settings-precedence	ordered	local managed-settings.json > workspace document > local settings	When the workspace document and your local settings set the same scalar setting, the workspace value wins.	"The local `managed-settings.json` file merges in the same way and takes precedence over the workspace document."
+V9|list-merge	merged	workspace entries first	Lists are combined with workspace entries first.	objects merged key by key
+V9|permission-conflict	ordered-match	first matching rule (MCP permissions)	Amp applies the first matching rule.	stated for amp.mcpPermissions
+V9|managed-precedence	absolute	workspace-managed and managed-settings.json values win scalars	When the workspace document and your local settings set the same scalar setting, the workspace value wins.	lists combined, so local entries remain
+V9|hook-combination	not-documented	-	-	plugin tool.call events; several plugins not described
+V9|name-collision	scope-precedence	plugins: project, system, personal, workspace	When plugins have the same name, the precedence order is project, system, personal, then workspace.	MCP: a CLI flag or direct configuration over a skill's server
+V10|instruction-load	one-wins	first matching project file of nine names, plus personal AGENTS.md	Zed uses the first matching file in this list:	personal ~/.config/zed/AGENTS.md also applies
+V10|instruction-conflict	stated-precedence	project over personal	Project instructions override personal `AGENTS.md` when they conflict.	
+V10|settings-precedence	partial	project over user	project settings are merged on top of user settings.	
+V10|list-merge	replaced	a list in the user's settings replaces the default list	When you override language_servers in your settings, your list replaces the default entirely.	settled: B; stated for language_servers (A not-documented, B replaced)
+V10|permission-conflict	deny-wins	built-in > always_deny > always_confirm > always_allow	`always_deny` | Patterns that block immediately—highest priority, cannot be overridden	
+V10|managed-precedence	absolute	Zed Business enforced data settings	with org-wide admin controls and enforced data settings for the whole organization.	"It is enforced client-side"; settled: A, A; verbatim evidence in the full text (B not-documented)
+V10|hook-combination	no-hooks	-	-	
+V10|name-collision	scope-precedence	project-local skill over global	If a global and a project-local skill share the same name, the project-local skill takes precedence.	
+V11|instruction-load	concatenated	global hints plus AGENTS.md and .goosehints at each level	By default, goose looks for both `AGENTS.md` and `.goosehints` at each level.	"discover and load additional hint files from those directories automatically"
+V11|instruction-conflict	stated-precedence	local hints over global hints	If the instructions in your local hints file conflict with your global preferences, goose will prioritize the local hints.	settled: B; found in the full text (A not-documented, B stated-precedence)
+V11|settings-precedence	ordered	environment > config file > defaults	Settings are applied in the following order of precedence: 1. Environment variables (highest priority) 2. Config file settings 3. Default values (lowest priority)	settled: A, A; verbatim evidence in the full text (B not-documented)
+V11|list-merge	not-documented	-	-	
+V11|permission-conflict	not-documented	-	-	per-tool permission levels, conflicts not described
+V11|managed-precedence	no-managed	-	-	
+V11|hook-combination	not-documented	-	-	plugin-provided hooks mentioned only
+V11|name-collision	not-documented	-	-	
+V12|instruction-load	concatenated	system prompt, then instruction files in a stated order; nested AGENTS.md on read	OpenCode then assembles initial instructions in this order:	nested files "loaded nearest-first and deduplicated"; settled: A, A; verbatim evidence in the full text (B not-documented)
+V12|instruction-conflict	not-documented	-	-	assembly order given, no conflict rule
+V12|settings-precedence	ordered	global < repository < package < system < managed	The package config overrides matching settings from the repository config, which overrides the global config.	"The system config overrides all of them."
+V12|list-merge	merged	skills arrays combined; MCP server objects replaced by name	skills arrays are combined rather than replaced.	
+V12|permission-conflict	ordered-match	last matching rule wins	The last matching rule wins, so put broad rules before exceptions.	
+V12|managed-precedence	absolute	managed settings highest	Managed settings have the highest precedence, so users and projects cannot override the values they set,	
+V12|hook-combination	all-run	retry hooks run in registration order	Multiple hooks run in registration order, and later hooks see the current decision.	a later hook can change an earlier decision
+V12|name-collision	scope-precedence	project over global, nearer over ancestor	Project sources take precedence over global sources, and nearer project sources take precedence over ancestor sources.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V13|instruction-load	concatenated	root and nested AGENTS.md	AGENTS.md files are no longer added to context twice when discovery runs more than once	changelog line; nested files advised per project area
+V13|instruction-conflict	stated-precedence	request > nested project > root project > personal	Project files should override personal defaults.	settled: B; given as a mental model (A not-documented, B stated-precedence)
+V13|settings-precedence	ordered	org > project > user; local files over their level	Settings resolve across the hierarchy (org > project > user),	
+V13|list-merge	merged	user and project arrays combined	User and project arrays are combined, so a skill disabled at either level remains disabled.	
+V13|permission-conflict	deny-wins	block > deny > allow; other sources' restrictions remain	When using legacy lists alone, a block takes precedence over a deny, which takes precedence over an allow.	"A user rule does not remove an org legacy restriction."; a native rule can replace a legacy deny from the same source
+V13|managed-precedence	with-exceptions	org hard controls cap; org defaults user-overridable	your choice overrides an org default, and a runtime override (such as a `--settings` flag or an in-app selector change) overrides your saved default.	"org hard controls always cap what you can choose"
+V13|hook-combination	all-run-any-blocks	parallel, strongest result wins	The strongest result wins: `continue: false`, then a block or deny, then `ask`, then `allow`,	"When several hooks match one event, they run in parallel."; settled: A, the strongest result wins, so any block blocks (B all-run)
+V13|name-collision	scope-precedence	project droid over personal	When a project droid and a personal droid share the same name, the project definition wins.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V14|instruction-load	concatenated	workspace rules up to the repository root, plus global	Rules are cumulative rather than replacement-based: Antigravity combines all the rules it finds into the prompt.	
+V14|instruction-conflict	not-documented	-	-	
+V14|settings-precedence	partial	permission preset: all projects, overridden per project	You can set a preset for all projects, override it for a single project, or switch presets from the message box.	stated for the permission preset
+V14|list-merge	merged	global and workspace MCP servers both run	Use names that differ from your global servers: when two files use the same name, the server that is already running keeps it.	settled: B; inferred from the instruction to keep names distinct (A not-documented, B merged)
+V14|permission-conflict	deny-wins	deny > ask > allow	A deny rule takes precedence over an ask rule, and an ask rule takes precedence over an allow rule.	
+V14|managed-precedence	not-documented	-	-	organization-required hooks stay fail-closed; precedence over user settings not stated
+V14|hook-combination	not-documented	-	-	global and workspace hooks.json; combination not stated; settled: A, no combination stated in the full text (B all-run)
+V14|name-collision	scope-precedence	personal repository folder > workspace > personal	When two skills or two custom agents have the same name, Antigravity keeps one of them, in this order of priority:	MCP: "the server that is already running keeps it"
+V15|instruction-load	concatenated	nested AGENTS.md combined with parents; user and team rules	Instructions from nested `AGENTS.md` files are combined with parent directories, with more specific instructions taking precedence.	
+V15|instruction-conflict	stated-precedence	more specific nested file; team rules over others	Instructions from nested `AGENTS.md` files are combined with parent directories, with more specific instructions taking precedence.	"Team Rules work alongside other rule types and take precedence"
+V15|settings-precedence	partial	team over individual and project	Team settings take precedence over individual and project configuration.	order between individual and project not stated
+V15|list-merge	not-documented	-	-	
+V15|permission-conflict	not-documented	-	-	auto-review checks allowlist, then sandbox, then a classifier; no rule conflict stated
+V15|managed-precedence	absolute	team settings	Team settings take precedence over individual and project configuration.	
+V15|hook-combination	not-documented	-	-	
+V15|name-collision	error-or-both	plugins with the same name both load in the editor	if a marketplace plugin with the same name is also installed, Grok Build loads both. Neither copy replaces the other,	on workers a local plugin wins; settled: A, A; verbatim evidence in the full text (B not-documented)
+V16|instruction-load	concatenated	user rules always; one file per directory level up to .git	From your workspace root, Muse Code walks up to the nearest `.git` boundary.	"the first existing file in that order wins for that level"; settled: A, levels combine; one file per level (B one-wins)
+V16|instruction-conflict	stated-precedence	project over user; deeper over shallower	**Project rules win over user rules.**	
+V16|settings-precedence	not-documented	-	-	only per-key restrictions on auth settings; settled: A, no scope order stated in the full text (B partial)
+V16|list-merge	not-documented	-	-	
+V16|permission-conflict	deny-wins	deny over allow whatever the specificity	A deny rule always overrides an allow rule, whatever the specificity.	"Prefix rules apply by specificity."
+V16|managed-precedence	with-exceptions	managed definitions cannot be replaced; managed config cannot set the token command	Only your own settings file can set up the token command, so each developer creates this file for themselves:	"A managed definition can't be replaced"
+V16|hook-combination	not-documented	-	-	project, user and managed sources; combination not stated
+V16|name-collision	scope-precedence	managed > --agents > project > user > plugins > built-in	When two sources define the same name, the first of these wins: definitions your organization manages, `--agents`, project files, user files,	
+V17|instruction-load	concatenated	root AGENTS.md as a prompt section; subtree files injected on touch	AGENTS.md (subdir, on-touch) + file-change notices | agent.inject() from a watcher / tool-result listener	root file is "a section provider reading the file"
+V17|instruction-conflict	not-documented	-	-	
+V17|settings-precedence	partial	CLI flag over configured preset	Permission preset applied before the task; an explicit CLI flag takes precedence.	no scope order for configuration files; settled: A, A; verbatim evidence in the full text (B not-documented)
+V17|list-merge	not-documented	-	-	
+V17|permission-conflict	not-documented	-	-	
+V17|managed-precedence	no-managed	-	-	
+V17|hook-combination	chain	waterfall hooks; a reject is authoritative	Driver->>Hooks: <code>agent/pre-step</code> waterfall Hooks-->>Driver: authoritative reject or enter(messages)	sequence diagram; settled: A, A; verbatim evidence in the full text (B not-documented)
+V17|name-collision	scope-precedence	nearest layer wins a duplicate skill name	the nearest layer's entry wins a duplicate skill name outright, and the rank order below decides duplicates only within one layer.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V18|instruction-load	concatenated	every AGENTS.md from the working directory up to the trusted root	every AGENTS.md from the current working directory up to the root of the [trusted folder]	
+V18|instruction-conflict	stated-precedence	closest file wins	When instructions conflict, the file closest to the working directory wins.	settled: A, precedence is stated by file location, not prompt position (B position)
+V18|settings-precedence	ordered	admin > agent settings > CLI flags > environment > project > user	admin config > agent settings > CLI flags > VIBE_* env vars > project config.toml	
+V18|list-merge	replaced	project key replaces user key; a set list replaces defaults	Project settings override the same user settings, and anything the project file doesn't set comes from the user file.	"Setting this list replaces the defaults"; allowlist_extra adds instead; settled: A, A; verbatim evidence in the full text (B not-documented)
+V18|permission-conflict	deny-wins	fixed order: scratchpad, denylist, allowlist, sensitive patterns	For file-based tools, Vibe evaluates permissions in this order: 1. Scratchpad: always allowed 2. denylist: always denied 3. allowlist: always allowed	settled: B; the denylist is checked before the allowlist, the scratchpad is always allowed (A not-documented, B deny-wins)
+V18|managed-precedence	absolute	admin-managed configuration highest	Admin-managed settings take precedence over command-line flags, environment variables, and the project and user config.toml files.	
+V18|hook-combination	chain	first deny skips remaining hooks	The first deny skips the remaining pre_tool hooks for that call.	context hooks join their texts in order; settled: A, the first deny skips the remaining hooks (B all-run)
+V18|name-collision	scope-precedence	project plugin > user > built-in; same scope loads neither	When two plugins share a name, the project plugin wins over the user plugin, which wins over the built-in one.	"If two plugins with the same name sit at the same scope, Vibe loads neither."
+V19|instruction-load	concatenated	agent directory, working directory and parents	Pi loads them from the agent directory, the working directory, and its parent directories.	AGENTS.override.md replaces AGENTS.md only in its own directory
+V19|instruction-conflict	not-documented	-	-	
+V19|settings-precedence	partial	project over global after a recursive merge	The files merge recursively before lookup, so a global model-specific value beats a project-wide fallback; a project must override that model entry to change it.	
+V19|list-merge	not-documented	-	-	
+V19|permission-conflict	no-rules	-	-	
+V19|managed-precedence	no-managed	-	-	
+V19|hook-combination	all-run	extension handlers in order, later ones see earlier results	Later handlers receive the value returned by earlier	blocking across handlers not stated; settled: A, A; verbatim evidence in the full text (B not-documented)
+V19|name-collision	scope-precedence	file-configured MCP server over an extension's; extension tool over built-in	A file-configured server with the same name takes precedence, and /mcp lists the overridden registration.	
+V20|instruction-load	concatenated	global first, then workspace AGENTS.md	When both exist, global instructions are concatenated first, then workspace instructions.	subdirectories not scanned
+V20|instruction-conflict	not-documented	-	-	order given, no conflict rule
+V20|settings-precedence	partial	workspace over user (MCP servers)	when the workspace and user configurations contain a server with the same name, the workspace configuration is used.	.zcode over .agents within a scope
+V20|list-merge	merged	MCP servers across user and workspace, workspace wins names	when the workspace and user configurations contain a server with the same name, the workspace configuration is used.	within a scope .zcode replaces .agents/mcp.json: "the two are not merged"
+V20|permission-conflict	not-documented	-	-	only hook decisions are combined; settled: A, deny > ask > allow is stated for hooks only (B deny-wins)
+V20|managed-precedence	no-managed	-	-	
+V20|hook-combination	all-run-any-blocks	user, then workspace, then plugin hooks; deny > ask > allow	When results from several hooks are combined, deny takes precedence over ask, and ask over allow.	"Hooks run in this order: user hooks → reviewed workspace hooks → hooks from enabled plugins."
+V20|name-collision	scope-precedence	workspace MCP server over user; plugin servers namespaced	Workspace wins for duplicate names	duplicate skill names: "only one loads"
+V21|instruction-load	concatenated	AGENTS.md from the git root down to the working directory	the CLI now discovers and merges AGENTS.md files from the git project root down to the working directory,	
+V21|instruction-conflict	not-documented	-	-	"deeper files take priority under a 32 KiB budget cap" concerns truncation, not conflict
+V21|settings-precedence	ordered	environment > CLI flags > config file > defaults	Configuration priority from highest to lowest: 1. Environment variables	settled: A, four levels ordered (B partial)
+V21|list-merge	not-documented	-	-	
+V21|permission-conflict	not-documented	-	-	
+V21|managed-precedence	no-managed	-	-	
+V21|hook-combination	all-run	parallel; failures fail open	Multiple hooks for the same event run in parallel for better performance.	how several blocking results combine is not stated; settled: A, A; verbatim evidence in the full text (B not-documented)
+V21|name-collision	scope-precedence	project > user > extra > built-in	when a skill name is defined in more than one scope, the more specific scope wins: Project > User > Extra > Built-in	
+V22|instruction-load	concatenated	user, project and local QWEN.md plus AGENTS.md	You can have any combination of these. Qwen loads all of them when you start a session.	
+V22|instruction-conflict	position	the local file loads after the shared QWEN.md	It loads after the shared project QWEN.md , so your local instructions can supplement or override the team’s.	settled: neither coder (B model-settles); precedence follows load position (A not-documented, B model-settles)
+V22|settings-precedence	ordered	defaults < system defaults < user < project < system settings < environment < command line	Configuration is applied in the following order of precedence (lower numbers are overridden by higher numbers):	
+V22|list-merge	merged	permission lists merged across scopes; some tool lists replaced	Merged across all scopes (user + project + system).	"Later scopes replace earlier lists" for a tools list
+V22|permission-conflict	deny-wins	deny > ask > allow	Decision priority (highest first): deny > ask > allow > (default/interactive mode) The first matching rule wins.	
+V22|managed-precedence	absolute	system settings file	System settings override all of this, as they do for every setting.	
+V22|hook-combination	not-documented	-	-	settled: A, no combination stated in the full text (B all-run)
+V22|name-collision	scope-precedence	project agents > user > extension; MCP objects replaced by precedence	Project-level : .qwen/agents/ (highest precedence) User-level : ~/.qwen/agents/ (fallback)	
+V23|instruction-load	no-files	-	-	
+V23|instruction-conflict	no-files	-	-	
+V23|settings-precedence	partial	environment over .env file	Environment variables take precedence over variables set in the .env file.	several -c configs combine; order not stated; settled: A, A; verbatim evidence in the full text (B not-documented)
+V23|list-merge	not-documented	-	-	
+V23|permission-conflict	no-rules	-	-	
+V23|managed-precedence	no-managed	-	-	
+V23|hook-combination	no-hooks	-	-	
+V23|name-collision	no-definitions	-	-	
+V24|instruction-load	one-wins	one project file type, first match; AGENTS.md hierarchical; SOUL.md always	only ONE type is loaded (first match wins): .hermes.md → AGENTS.md → CLAUDE.md → .cursorrules.	"AGENTS.md is hierarchical: if subdirectories also have AGENTS.md, all are combined."
+V24|instruction-conflict	not-documented	-	-	
+V24|settings-precedence	ordered	CLI > config.yaml > .env > defaults	Settings are resolved in this order (highest priority first): 1. CLI arguments	settled: A, four levels ordered (B partial)
+V24|list-merge	replaced	a managed list replaces the agent's	a managed list replaces the agent's, and provider credentials are refused from either.	Nix settings deep-merge, MCP additive; settled: A, mixed: the managed list replaces; the Nix deployment deep-merges (B merged)
+V24|permission-conflict	not-documented	-	-	plugin and approval precedence concern hooks
+V24|managed-precedence	absolute	managed directory pins values	An administrator can pin specific config and secret values that a standard user cannot override, via a system-level managed directory.	
+V24|hook-combination	all-run-any-blocks	block > approve > no directive, regardless of registration order	any plugin's valid block wins over an earlier plugin's approve,	settled: A, a block wins regardless of registration order (B all-run)
+V24|name-collision	scope-precedence	user model-provider plugins over bundled; bundled memory providers win	User plugins at ~/.hermes/plugins/model-providers/<name>/ override bundled model providers of the same name	stated per plugin kind, in opposite directions; settled: A, A; verbatim evidence in the full text (B not-documented)
+V25|instruction-load	concatenated	agent instructions, global and project rules, MCP instructions	Your active custom agent's instructions, global and project rules (such as AGENTS.md), and instructions supplied by connected MCP servers all count toward this limit.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V25|instruction-conflict	not-documented	-	-	
+V25|settings-precedence	ordered	built-in < global < project < .kilo directory < environment	Agent configurations merge from lowest to highest priority: 1. Built-in (native) agent defaults 2. Global config	settled: A, A; verbatim evidence in the full text (B not-documented)
+V25|list-merge	not-documented	-	-	files deep-merged; lists not stated
+V25|permission-conflict	ordered-match	last matching rule wins, config order	When more than one rule matches the requested permission and target pattern, the last matching rule wins.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V25|managed-precedence	absolute	organization model restrictions	Individual users cannot override organization-level restrictions.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V25|hook-combination	all-run	plugin hooks run sequentially in load order	Hooks from multiple plugins run sequentially in load order.	settled: B; how results combine not stated (A not-documented, B all-run)
+V25|name-collision	scope-precedence	same agent name: properties merged by level; custom tool over built-in	When the same agent name appears at multiple levels, properties are merged (not replaced wholesale),	"the custom tool wins"
+V26|instruction-load	concatenated	user level and project level walking up to the repository root	Read at both user level (~/.agent, ~/.agents) and project level (walking up from cwd to repo root).	settled: A, user and project levels are both read (B one-wins)
+V26|instruction-conflict	not-documented	-	-	
+V26|settings-precedence	ordered	defaults < global < project < --config overlays < environment	From lowest to highest priority: 1. Built-in defaults 2. Global config (or the active profile's) 3. Project config	
+V26|list-merge	replaced	a project list replaces the global list; some lists prepend	The project list replaced it.	"bash.patterns and toolInterceptor.rules prepend higher layers ahead of lower ones"; settled: A, mixed: lists replace as the general rule; bash.patterns prepend, approval maps deep-merge (B merged)
+V26|permission-conflict	ordered-match	first matching bash pattern; higher layers prepended	Use ordered bash.patterns rules (first matching rule wins; * wildcards only)	
+V26|managed-precedence	no-managed	-	-	
+V26|hook-combination	not-documented	-	-	
+V26|name-collision	scope-precedence	commands: project wins; prompts: user wins; MCP: first source wins	When two sources define the same server, the first one wins.	opposite directions for prompts and commands
+V27|instruction-load	concatenated	AGENTS.md in the memory block plus repository and organization skills in the dynamic context	The per-conversation dynamic context — repo context, loaded skills, custom secrets, current datetime — is still appended automatically,	
+V27|instruction-conflict	not-documented	-	-	
+V27|settings-precedence	ordered	sandbox: explicit choice first, then later sources	a new conversation picks its sandbox in this order: 1. An explicit choice made when the conversation starts.	stated for the sandbox image; settled: A, four levels ordered, sandbox spec only (B not-documented)
+V27|list-merge	merged	disabled skills: union of member, profile and request	A skill disabled at any level stays off.	"effective_disabled_skills = member ∪ profile ∪ request"
+V27|permission-conflict	not-documented	-	-	
+V27|managed-precedence	with-exceptions	organization minimum; members may only choose stronger	Members then can't choose a weaker confirmation setting for the conversations they start.	settled: A, A; verbatim evidence in the full text (B not-documented)
+V27|hook-combination	not-documented	-	-	several hooks per event allowed; combination not stated
+V27|name-collision	scope-precedence	plugin skills over project skills	plugin skills override project skills with the same name.	

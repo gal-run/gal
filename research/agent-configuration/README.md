@@ -51,7 +51,10 @@ Active research. What exists today:
 - **Question 002 is answered** (13 December 2026): [the parts](002-what-are-the-parts/), by what each item does to
   the agent (nine effects) and how it reaches the agent (five triggers), from one measurement of 27 agents' documentation
   coded by two coders.
-- **Questions 003 to 007 are open**; 003 is next. A question is closed only when its answer cites primary sources or
+- **Question 003 is answered** (14 December 2026): [how the parts compose](003-how-do-the-parts-compose/), by a join
+  (an added item can only make the outcome stricter) or by rank and order (an added item can loosen it), from one
+  measurement of 27 agents' documentation coded by two coders, with a formal model checked in Lean.
+- **Questions 004 to 007 are open**; 004 is next. A question is closed only when its answer cites primary sources or
   a measurement that anyone can rerun.
 - Nothing here is a product or a specification yet. Question 007 is where one would be built.
 
@@ -92,6 +95,17 @@ python3 scripts/code_mechanisms.py agree 002-what-are-the-parts/data/mechanisms-
 python3 scripts/code_mechanisms.py tally 002-what-are-the-parts/data/mechanisms-coded-20261213.tsv   # the table in 002
 ```
 
+For question 003, one measurement (M7), its coding, and a formal model:
+
+```sh
+python3 scripts/composition.py --out /tmp/m7.json --keep-text /tmp/m7-text   # M7: 8 dimensions of composition, 27 agents
+python3 scripts/code_composition.py sheet /tmp/m7.json 002-what-are-the-parts/data/mechanisms-coded-20261213.tsv > /tmp/m7-sheet.jsonl
+python3 scripts/code_composition.py code /tmp/m7-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m7-coder-b.tsv   # needs `claude` signed in
+python3 scripts/code_composition.py agree 003-how-do-the-parts-compose/data/composition-coded-20261214.tsv /tmp/m7-coder-b.tsv
+(cd 003-how-do-the-parts-compose/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # the formal model (see its README for the cache)
+```
+
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
 
 ## The questions, in order
@@ -103,8 +117,8 @@ primary sources or a measurement that anyone can rerun.
 |---|---|---|
 | [001](001-what-is-it-called/) | What is it, physically, and what is it called (or what should it be called)? | answered, 10 Dec 2026 |
 | [002](002-what-are-the-parts/) | What are the parts? A taxonomy of the mechanisms across agents, by what each one does to the agent | answered, 13 Dec 2026 |
-| 003 | How do the parts compose? Load order, precedence and conflicts, measured per agent | next |
-| 004 | What is already portable today, and what is not? A measured compatibility matrix | open |
+| [003](003-how-do-the-parts-compose/) | How do the parts compose? Load order, precedence and conflicts, measured per agent | answered, 14 Dec 2026 |
+| 004 | What is already portable today, and what is not? A measured compatibility matrix | next |
 | 005 | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | open |
 | 006 | Is a standard for the whole stack needed? What would it have to guarantee? | open |
 | 007 | The foundation: a specification and reference code built from 001 to 006 | open |
