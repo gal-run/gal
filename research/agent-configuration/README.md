@@ -114,7 +114,22 @@ Active research. What exists today:
   13 have an uncapped gate at the end of the turn. So 13 have a point for every exact rule that E003 found. From one
   measurement of the 27 agents' documentation coded by two coders, and a formal model.
 
-  Question E005 is next.
+  **Question E005 is answered** (14 December 2026): [one set of principles](E005-one-set-of-principles/). Six steps,
+  the same for every rule:
+  1. find what the rule settles on;
+  2. make it exact if its author can, by stating a number or a set;
+  3. place it at the point that controls what breaks it;
+  4. stack only gates, and judge every rewrite after it is made;
+  5. let a model judge only where it can refuse;
+  6. keep the mechanism out of the agent's reach.
+
+  Lean proves that gates compose, that a rewrite judged before it is made can break another rule, and that a model in
+  the loop neither weakens nor strengthens the guarantee. Of E003's 236 rules, 44% are enforced exactly as written,
+  27.5% become exact once a number or a set is stated, 20% can be checked by a model that may only refuse, and 8% can
+  only be read. 12 of the 27 agents have a point for every rule that can be guaranteed. From one measurement of the
+  judged rules coded by two coders (kappa 0.47), and a formal model.
+
+  Question E006 is next.
 
 ## Reproduce
 
@@ -248,6 +263,19 @@ python3 -I scripts/code_points.py table E004-which-rules-by-which-mechanism/data
   export PATH="$bin:$PATH" && lake build && python3 -I check.py)
 ```
 
+For question E005, measurement M15 and the formal model:
+
+```sh
+python3 -I scripts/code_rewrite.py sheet E003-what-are-the-use-cases/data/rules-coded-20261214.tsv /tmp/m13-sheet.jsonl > /tmp/m15.jsonl
+python3 -I scripts/code_rewrite.py agree E005-one-set-of-principles/data/rewrite-coder-a-20261214.tsv E005-one-set-of-principles/data/rewrite-coder-b-20261214.tsv
+python3 -I scripts/code_rewrite.py table E005-one-set-of-principles/data/rewrite-coded-20261214.tsv
+python3 -I scripts/code_rewrite.py principles E003-what-are-the-use-cases/data/rules-coded-20261214.tsv \
+  E005-one-set-of-principles/data/rewrite-coded-20261214.tsv E004-which-rules-by-which-mechanism/data/points-coded-20261214.tsv \
+  006-what-must-a-standard-guarantee/data/mediation-agents-coded-20261214.tsv E004-which-rules-by-which-mechanism/data/points-caps-20261214.tsv
+(cd E005-one-set-of-principles/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)
+```
+
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
 
 ## The questions, in order
@@ -315,8 +343,8 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | [E002](E002-what-is-an-enforcement/) | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | answered, 14 Dec 2026 |
 | [E003](E003-what-are-the-use-cases/) | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | answered, 14 Dec 2026 |
 | [E004](E004-which-rules-by-which-mechanism/) | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | answered, 14 Dec 2026 |
-| E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | next |
-| E006 | The foundation: a specification and reference code built from E001 to E005 | open |
+| [E005](E005-one-set-of-principles/) | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | answered, 14 Dec 2026 |
+| E006 | The foundation: a specification and reference code built from E001 to E005 | next |
 
 ## Method
 

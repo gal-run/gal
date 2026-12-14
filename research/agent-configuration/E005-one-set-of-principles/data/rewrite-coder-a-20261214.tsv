@@ -1,0 +1,116 @@
+# M15 of question E005, coder A: what would make each judged rule of M13 exact. Codebook: scripts/codebook-rewrite.md.
+# Coded by the AI assistant that conducted the study, from the rule and its headings, blind to coder B, kept as first written.
+row	code	note
+CLAUDE.md|logancyang/obsidian-copilot|21	quality	-
+CLAUDE.md|logancyang/obsidian-copilot|38	quality	-
+CLAUDE.md|evansims/openfga-php|39	quality	-
+CLAUDE.md|evansims/openfga-php|48	extent	-
+CLAUDE.md|evansims/openfga-php|128	quality	-
+CLAUDE.md|Maharishiva/LiT-agent|9	extent	-
+CLAUDE.md|giselles-ai/giselle|63	quality	-
+CLAUDE.md|giselles-ai/giselle|68	extent	-
+CLAUDE.md|cockroachdb/cockroach|34	quality	-
+CLAUDE.md|irislib/iris-client|7	extent	-
+CLAUDE.md|irislib/iris-client|8	extent	-
+CLAUDE.md|basher83/ProxmoxMCP|54	extent	-
+CLAUDE.md|basher83/ProxmoxMCP|58	extent	-
+CLAUDE.md|basher83/ProxmoxMCP|103	quality	new learnings is a matter of meaning
+CLAUDE.md|amittell/firewalla-mcp-server|6	extent	-
+CLAUDE.md|laude-institute/terminal-bench|17	extent	-
+CLAUDE.md|panghy/javaflow|15	quality	-
+CLAUDE.md|Red-Hat-AI-Innovation-Team/sdg_hub|14	extent	-
+CLAUDE.md|ivo-toby/mcp-openapi-server|58	quality	descriptive is the hardest part
+CLAUDE.md|badlogic/lemmy|1	quality	-
+CLAUDE.md|ithacaxyz/account|2	quality	-
+CLAUDE.md|ithacaxyz/account|10	quality	-
+CLAUDE.md|ithacaxyz/account|55	extent	-
+CLAUDE.md|jaye773/youtube-summarizer|40	extent	-
+CLAUDE.md|Azure/fleet|60	extent	-
+CLAUDE.md|TulevaEE/onboarding-service|214	extent	-
+CLAUDE.md|Freika/dawarich|22	quality	-
+CLAUDE.md|Freika/dawarich|173	extent	-
+CLAUDE.md|tokoroten/NovelDrive|14	quality	-
+CLAUDE.md|tokoroten/NovelDrive|16	extent	-
+CLAUDE.md|cablehead/http-nu|4	quality	descriptive is the hardest part
+CLAUDE.md|cablehead/http-nu|14	quality	-
+CLAUDE.md|cortesi/canopy|0	extent	-
+CLAUDE.md|cortesi/canopy|1	extent	-
+AGENTS.md|AhmedSalih3d/SPHExample|14	quality	-
+AGENTS.md|AhmedSalih3d/SPHExample|17	extent	-
+AGENTS.md|arakhmati/torchtrail|0	quantity	sweeping: a size of change
+AGENTS.md|arakhmati/torchtrail|2	extent	-
+AGENTS.md|modelcontextprotocol/inspector|114	extent	-
+AGENTS.md|trimble-oss/modus-icons|7	extent	-
+AGENTS.md|trimble-oss/modus-icons|8	quality	-
+AGENTS.md|openpromisesmy/ui|4	quality	-
+AGENTS.md|gldc/mcp-postgres|15	extent	-
+AGENTS.md|mvilanova/intervals-mcp-server|15	extent	-
+AGENTS.md|SLNE-Development/community-server-docs|24	quality	-
+AGENTS.md|SLNE-Development/community-server-docs|53	extent	-
+AGENTS.md|dclamage/SudokuSolver|28	quality	-
+AGENTS.md|dclamage/SudokuSolver|30	quality	primarily leaves exceptions to judgement
+AGENTS.md|BretJohnson/hot-preview|45	extent	-
+AGENTS.md|stanford-crfm/levanter|11	quality	-
+AGENTS.md|stanford-crfm/levanter|35	quality	-
+AGENTS.md|briangu/klongpy|4	extent	-
+AGENTS.md|ArjenSchwarz/fog|14	quality	-
+AGENTS.md|ArjenSchwarz/fog|17	quality	-
+AGENTS.md|DataDog/datadog-ci-rb|1	quality	-
+AGENTS.md|DataDog/datadog-ci-rb|3	quality	-
+AGENTS.md|ibis-ssl/crane|5	extent	-
+AGENTS.md|ibis-ssl/crane|6	extent	-
+AGENTS.md|diegozea/MIToS.jl|38	extent	-
+AGENTS.md|sooperset/mcp-atlassian|12	extent	-
+AGENTS.md|sooperset/mcp-atlassian|21	extent	-
+AGENTS.md|PaloAltoNetworks/docusaurus-openapi-docs|50	quality	-
+AGENTS.md|espresso3389/pdfrx|3	quality	wandering cd needs judgement
+AGENTS.md|foxminchan/BookWorm|5	extent	-
+AGENTS.md|foxminchan/BookWorm|35	quality	-
+AGENTS.md|microsoft/mcp|142	extent	-
+AGENTS.md|microsoft/mcp|181	extent	-
+AGENTS.md|towns-protocol/towns|63	quality	-
+AGENTS.md|6529-Collections/6529seize-backend|9	quality	-
+AGENTS.md|vinceglb/FileKit|9	extent	-
+AGENTS.md|vinceglb/FileKit|22	extent	-
+AGENTS.md|mark3labs/mcp-go|6	extent	when possible: the conditions can be listed
+AGENTS.md|mark3labs/mcp-go|13	quantity	long-running: a duration
+AGENTS.md|mark3labs/mcp-go|15	extent	-
+AGENTS.md|takoserver/takos|8	quality	-
+AGENTS.md|takoserver/takos|18	quality	-
+AGENTS.md|BoldGrid/w3-total-cache|4	extent	-
+AGENTS.md|BoldGrid/w3-total-cache|73	extent	-
+AGENTS.md|bluelibs/runner|23	extent	-
+AGENTS.md|bluelibs/runner|47	extent	-
+AGENTS.md|yamadashy/repomix|22	quality	-
+AGENTS.md|yamadashy/repomix|35	extent	-
+AGENTS.md|leftouterjoins/podsumer|101	extent	-
+copilot-instructions.md|csharpfritz/CopilotThatJawn|137	extent	-
+copilot-instructions.md|burkeholland/the-urlist-web|7	extent	-
+copilot-instructions.md|burkeholland/the-urlist-web|55	quality	-
+copilot-instructions.md|hTuneSys/hexaFn|82	extent	-
+copilot-instructions.md|nandyalu/trailarr|49	extent	-
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|16	quality	-
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|38	extent	-
+copilot-instructions.md|dotnet/macios|44	extent	the reasons can be listed
+copilot-instructions.md|mattleibow/DeviceRunners|30	extent	-
+copilot-instructions.md|mattleibow/DeviceRunners|46	extent	-
+copilot-instructions.md|craft-code-club/blog-c3|60	quality	-
+copilot-instructions.md|rsyslog/rsyslog|3	extent	short: a length
+copilot-instructions.md|rsyslog/rsyslog|5	quantity	-
+copilot-instructions.md|rsyslog/rsyslog|8	extent	-
+copilot-instructions.md|jsonjoy-com/json-pack|0	quality	-
+copilot-instructions.md|OpenQuester/OpenQuester|17	quality	-
+copilot-instructions.md|alchemyplatform/aa-sdk|33	extent	concise: a length
+copilot-instructions.md|alchemyplatform/aa-sdk|43	quantity	-
+copilot-instructions.md|bdougie/contributor.info|11	extent	-
+copilot-instructions.md|clemlesne/blue-agent|84	quality	-
+copilot-instructions.md|GrantBirki/git-diff-action|18	extent	-
+copilot-instructions.md|microsoft/react-native-windows-samples|53	quality	-
+copilot-instructions.md|microsoft/azure-devops-mcp|2	extent	-
+copilot-instructions.md|philips-software/roslyn-analyzers|64	quality	-
+copilot-instructions.md|oWretch/bicep-docs|47	quality	-
+copilot-instructions.md|oWretch/bicep-docs|54	extent	-
+copilot-instructions.md|oWretch/bicep-docs|115	quality	-
+copilot-instructions.md|Azure-Samples/rag-postgres-openai-python|11	quantity	long-running: a duration
+copilot-instructions.md|httpdss/struct|2	extent	-
+copilot-instructions.md|httpdss/struct|4	extent	-

@@ -82,14 +82,20 @@ def needs(form: str, obj: str, merge: bool = False) -> list[set[str]]:
     return [{"call"}] if form in ("S", "P") else [{"call-hook"}, {"after"}]  # commands
 
 
-def table(points_coded: str, mediation_coded: str, rules_coded: str, caps: str) -> int:
-    """`caps`: the agents whose documentation caps how often a turn-end hook keeps the agent going. After the cap the
-    end of the turn is not controlled (question E002, anchored_to_an_uncontrolled_event), so it is not a gate."""
+def agent_points(points_coded: str, mediation_coded: str, caps: str) -> tuple[dict[str, set[str]], set[str]]:
+    """Each agent's points, and the agents whose documentation caps how often a turn-end hook keeps the agent going
+    (`caps`). After the cap the end of the turn is not controlled (question E002, anchored_to_an_uncontrolled_event),
+    so it is not a gate and is removed."""
     pts = points_of(points_coded, mediation_coded)
     capped = {ln.split("\t")[0] for ln in open(caps, encoding="utf-8") if ln[:1] == "V"}
-    print(f"turn-end gates capped: {' '.join(sorted(capped, key=lambda a: int(a[1:])))}")
     for agent in capped:
         pts[agent].discard("end")
+    return pts, capped
+
+
+def table(points_coded: str, mediation_coded: str, rules_coded: str, caps: str) -> int:
+    pts, capped = agent_points(points_coded, mediation_coded, caps)
+    print(f"turn-end gates capped: {' '.join(sorted(capped, key=lambda a: int(a[1:])))}")
     codes = study.load(points_coded)
     for dim in study.DIMENSIONS:
         cnt = Counter(c for r, c in codes.items() if r.endswith("|" + dim))

@@ -1,0 +1,116 @@
+# M15 of question E005, coded (coder A and coder B, settled): what would make each judged rule of M13 exact.
+# Codebook: scripts/codebook-rewrite.md. Disagreements settled by reading the rule and its headings again.
+row	code	how	reason
+CLAUDE.md|logancyang/obsidian-copilot|21	quality	settled for A	when logic becomes a custom hook is a design judgement
+CLAUDE.md|logancyang/obsidian-copilot|38	quality	agreed	
+CLAUDE.md|evansims/openfga-php|39	quality	agreed	
+CLAUDE.md|evansims/openfga-php|48	extent	agreed	
+CLAUDE.md|evansims/openfga-php|128	quality	settled for A	leverage the type system leaves what to use open
+CLAUDE.md|Maharishiva/LiT-agent|9	extent	agreed	
+CLAUDE.md|giselles-ai/giselle|63	quality	agreed	
+CLAUDE.md|giselles-ai/giselle|68	extent	agreed	
+CLAUDE.md|cockroachdb/cockroach|34	quality	settled for A	mindful of compatibility is a judgement
+CLAUDE.md|irislib/iris-client|7	extent	agreed	
+CLAUDE.md|irislib/iris-client|8	extent	agreed	
+CLAUDE.md|basher83/ProxmoxMCP|54	extent	agreed	
+CLAUDE.md|basher83/ProxmoxMCP|58	extent	agreed	
+CLAUDE.md|basher83/ProxmoxMCP|103	quality	settled for A	new learnings is a matter of meaning
+CLAUDE.md|amittell/firewalla-mcp-server|6	extent	agreed	
+CLAUDE.md|laude-institute/terminal-bench|17	extent	agreed	
+CLAUDE.md|panghy/javaflow|15	quality	settled for A	proper propagation is judged
+CLAUDE.md|Red-Hat-AI-Innovation-Team/sdg_hub|14	extent	agreed	
+CLAUDE.md|ivo-toby/mcp-openapi-server|58	quality	settled for A	descriptive names is the hardest part
+CLAUDE.md|badlogic/lemmy|1	quality	settled for A	proper types, wherever possible
+CLAUDE.md|ithacaxyz/account|2	quality	settled for A	a justification is judged
+CLAUDE.md|ithacaxyz/account|10	quality	agreed	
+CLAUDE.md|ithacaxyz/account|55	extent	agreed	
+CLAUDE.md|jaye773/youtube-summarizer|40	extent	agreed	
+CLAUDE.md|Azure/fleet|60	quality	settled for B	whether a comment is a complete sentence needs judgement
+CLAUDE.md|TulevaEE/onboarding-service|214	extent	agreed	
+CLAUDE.md|Freika/dawarich|22	quality	agreed	
+CLAUDE.md|Freika/dawarich|173	extent	agreed	
+CLAUDE.md|tokoroten/NovelDrive|14	quality	agreed	
+CLAUDE.md|tokoroten/NovelDrive|16	extent	agreed	
+CLAUDE.md|cablehead/http-nu|4	quality	agreed	descriptive is the hardest part
+CLAUDE.md|cablehead/http-nu|14	quality	agreed	
+CLAUDE.md|cortesi/canopy|0	extent	agreed	
+CLAUDE.md|cortesi/canopy|1	extent	agreed	
+AGENTS.md|AhmedSalih3d/SPHExample|14	quality	agreed	
+AGENTS.md|AhmedSalih3d/SPHExample|17	extent	agreed	
+AGENTS.md|arakhmati/torchtrail|0	quantity	agreed	sweeping: a size of change
+AGENTS.md|arakhmati/torchtrail|2	extent	agreed	
+AGENTS.md|modelcontextprotocol/inspector|114	extent	agreed	
+AGENTS.md|trimble-oss/modus-icons|7	extent	agreed	
+AGENTS.md|trimble-oss/modus-icons|8	quality	settled for A	semantic use of tags is a matter of meaning
+AGENTS.md|openpromisesmy/ui|4	quality	agreed	
+AGENTS.md|gldc/mcp-postgres|15	quality	settled for B	friendly is the hardest part
+AGENTS.md|mvilanova/intervals-mcp-server|15	extent	agreed	
+AGENTS.md|SLNE-Development/community-server-docs|24	quality	agreed	
+AGENTS.md|SLNE-Development/community-server-docs|53	extent	agreed	
+AGENTS.md|dclamage/SudokuSolver|28	quality	agreed	
+AGENTS.md|dclamage/SudokuSolver|30	extent	settled for B	the exceptions to primarily can be listed, as row 90's reasons
+AGENTS.md|BretJohnson/hot-preview|45	extent	agreed	
+AGENTS.md|stanford-crfm/levanter|11	quality	agreed	
+AGENTS.md|stanford-crfm/levanter|35	quality	settled for A	functional style is the hardest part
+AGENTS.md|briangu/klongpy|4	extent	agreed	
+AGENTS.md|ArjenSchwarz/fog|14	quality	agreed	
+AGENTS.md|ArjenSchwarz/fog|17	quality	agreed	
+AGENTS.md|DataDog/datadog-ci-rb|1	quality	agreed	
+AGENTS.md|DataDog/datadog-ci-rb|3	quality	agreed	
+AGENTS.md|ibis-ssl/crane|5	extent	agreed	
+AGENTS.md|ibis-ssl/crane|6	extent	agreed	
+AGENTS.md|diegozea/MIToS.jl|38	extent	agreed	
+AGENTS.md|sooperset/mcp-atlassian|12	extent	agreed	
+AGENTS.md|sooperset/mcp-atlassian|21	extent	agreed	
+AGENTS.md|PaloAltoNetworks/docusaurus-openapi-docs|50	quality	agreed	
+AGENTS.md|espresso3389/pdfrx|3	quality	settled for A	wandering cd needs judgement
+AGENTS.md|foxminchan/BookWorm|5	extent	agreed	
+AGENTS.md|foxminchan/BookWorm|35	quality	agreed	
+AGENTS.md|microsoft/mcp|142	extent	agreed	
+AGENTS.md|microsoft/mcp|181	extent	agreed	
+AGENTS.md|towns-protocol/towns|63	quality	agreed	
+AGENTS.md|6529-Collections/6529seize-backend|9	quality	agreed	
+AGENTS.md|vinceglb/FileKit|9	extent	agreed	
+AGENTS.md|vinceglb/FileKit|22	extent	agreed	
+AGENTS.md|mark3labs/mcp-go|6	extent	agreed	when possible: the conditions can be listed
+AGENTS.md|mark3labs/mcp-go|13	quantity	settled for A	long-running is a duration, as the codebook's example
+AGENTS.md|mark3labs/mcp-go|15	extent	agreed	
+AGENTS.md|takoserver/takos|8	quality	agreed	
+AGENTS.md|takoserver/takos|18	quality	agreed	
+AGENTS.md|BoldGrid/w3-total-cache|4	extent	agreed	
+AGENTS.md|BoldGrid/w3-total-cache|73	extent	agreed	
+AGENTS.md|bluelibs/runner|23	extent	agreed	
+AGENTS.md|bluelibs/runner|47	quality	settled for B	as minimally as possible is a judgement
+AGENTS.md|yamadashy/repomix|22	extent	settled for B	the template is a file; following it is checked section by section
+AGENTS.md|yamadashy/repomix|35	extent	agreed	
+AGENTS.md|leftouterjoins/podsumer|101	extent	agreed	
+copilot-instructions.md|csharpfritz/CopilotThatJawn|137	extent	agreed	
+copilot-instructions.md|burkeholland/the-urlist-web|7	quality	settled for B	readability over cleverness is the codebook's own example
+copilot-instructions.md|burkeholland/the-urlist-web|55	extent	settled for B	the responses and the type file are named; a type checker decides it
+copilot-instructions.md|hTuneSys/hexaFn|82	extent	agreed	
+copilot-instructions.md|nandyalu/trailarr|49	quality	settled for B	appropriate comments for clarity is a matter of meaning
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|16	quality	agreed	
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|38	extent	agreed	
+copilot-instructions.md|dotnet/macios|44	extent	agreed	the reasons can be listed
+copilot-instructions.md|mattleibow/DeviceRunners|30	extent	agreed	
+copilot-instructions.md|mattleibow/DeviceRunners|46	extent	agreed	
+copilot-instructions.md|craft-code-club/blog-c3|60	quality	agreed	
+copilot-instructions.md|rsyslog/rsyslog|3	quantity	settled for B	short is a length, as coder A's own note says
+copilot-instructions.md|rsyslog/rsyslog|5	extent	settled for B	the paths touched are a set a program lists
+copilot-instructions.md|rsyslog/rsyslog|8	extent	agreed	
+copilot-instructions.md|jsonjoy-com/json-pack|0	quality	agreed	
+copilot-instructions.md|OpenQuester/OpenQuester|17	extent	settled for B	the generated patterns can be listed; the exceptions are in named docs
+copilot-instructions.md|alchemyplatform/aa-sdk|33	quantity	settled for B	concise is a length, as coder A's own note says
+copilot-instructions.md|alchemyplatform/aa-sdk|43	extent	settled for B	the capitalization rules can be stated as a list a checker decides
+copilot-instructions.md|bdougie/contributor.info|11	quality	settled for B	architecture decisions are judged
+copilot-instructions.md|clemlesne/blue-agent|84	extent	settled for B	which configuration is sensitive can be listed
+copilot-instructions.md|GrantBirki/git-diff-action|18	extent	agreed	
+copilot-instructions.md|microsoft/react-native-windows-samples|53	quality	agreed	
+copilot-instructions.md|microsoft/azure-devops-mcp|2	quality	settled for B	honesty is a matter of meaning
+copilot-instructions.md|philips-software/roslyn-analyzers|64	extent	settled for B	claimed IDs are a set read from the open branches
+copilot-instructions.md|oWretch/bicep-docs|47	quality	agreed	
+copilot-instructions.md|oWretch/bicep-docs|54	quality	settled for B	comprehensive documentation is judged
+copilot-instructions.md|oWretch/bicep-docs|115	quality	agreed	
+copilot-instructions.md|Azure-Samples/rag-postgres-openai-python|11	quantity	agreed	long-running: a duration
+copilot-instructions.md|httpdss/struct|2	extent	agreed	
+copilot-instructions.md|httpdss/struct|4	extent	settled for A	ticking the checklist is what is asked, and can be checked
