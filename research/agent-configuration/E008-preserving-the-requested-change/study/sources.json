@@ -1,0 +1,122 @@
+{
+  "attrs": {
+    "repo": "python-attrs/attrs",
+    "revision": "598494a618410490cfbe0c896b7a544f6d23e0d9",
+    "path": "src/attr/_make.py",
+    "digest": "a2b2927fa0be0757997e96ade256c0b71be64b213fcb1946f3363dd75e6e7d69",
+    "function": "_default_init_alias_for",
+    "line": 2303,
+    "name": "name",
+    "before": "name.lstrip(\"_\")"
+  },
+  "boltons": {
+    "repo": "mahmoud/boltons",
+    "revision": "c23dbdadb6fecdf505eb4231559561913b84c13f",
+    "path": "boltons/strutils.py",
+    "digest": "a9453a1eafa8037929ff12fa3496faebe55114c5625186668d238593b8e51389",
+    "function": "_match_case",
+    "line": 264,
+    "name": "disciple",
+    "before": "disciple.lower()"
+  },
+  "click": {
+    "repo": "pallets/click",
+    "revision": "934813e4d421071a1b3db3973c02fe2721359a6e",
+    "path": "src/click/utils.py",
+    "digest": "71ef88acef6294823be8b1a4537e78a4e7476dea4cf147ed7cd1fb49f314ff6f",
+    "function": "_posixify",
+    "line": 30,
+    "name": "name",
+    "before": "\"-\".join(name.split()).lower()"
+  },
+  "cpython": {
+    "repo": "python/cpython",
+    "revision": "067145177975eadd61a0c907d0d177f7b6a5a3de",
+    "path": "Lib/ntpath.py",
+    "digest": "e3416242daf336e1755a6bef9bb901f35b88777406ab6460b40b2c3989760b82",
+    "function": "normcase",
+    "line": 77,
+    "name": "s",
+    "before": "s.replace('/', '\\\\').lower()"
+  },
+  "django": {
+    "repo": "django/django",
+    "revision": "373cb3037fe4e67adbac9ac43340391e859aa957",
+    "path": "django/utils/text.py",
+    "digest": "91e8cc44d53f0d116fb56713c1d1b00e3ac5b8b9f6f7e04cedb19d244c58d6c9",
+    "function": "capfirst",
+    "line": 31,
+    "name": "x",
+    "before": "x[0].upper() + x[1:]"
+  },
+  "httpx": {
+    "repo": "encode/httpx",
+    "revision": "26d48e0634e6ee9cdc0533996db289ce4b430177",
+    "path": "httpx/_utils.py",
+    "digest": "fd355ea802afc4990a1ddcfb74579be2cd0b66a41781e1645d281f88704aff5a",
+    "function": "primitive_value_to_str",
+    "line": 27,
+    "name": "value",
+    "before": "str(value)"
+  },
+  "jinja": {
+    "repo": "pallets/jinja",
+    "revision": "877f6e51be8e1765b06d911cfaa9033775f051d1",
+    "path": "src/jinja2/filters.py",
+    "digest": "72f448da9a9734ccf0f1b6b8d55381a60bbfc2ed6bfa5d7f431c03eb25682798",
+    "function": "do_upper",
+    "line": 215,
+    "name": "s",
+    "before": "soft_str(s).upper()"
+  },
+  "mkdocs": {
+    "repo": "mkdocs/mkdocs",
+    "revision": "bb7e8b62185b11d9f59bb7f50b13c15134f62f8a",
+    "path": "mkdocs/utils/__init__.py",
+    "digest": "defbc7a36700da5045cdeea84beada12aed38ca9d9bea8c7883ede6cb80370aa",
+    "function": "path_to_url",
+    "line": 253,
+    "name": "path",
+    "before": "path.replace('\\\\', '/')"
+  },
+  "pelican": {
+    "repo": "getpelican/pelican",
+    "revision": "07c7eacab914985942ea776f6606fd5f8a8f9e93",
+    "path": "pelican/utils.py",
+    "digest": "577a7c0485ed13548cc1c647e90b944633ef520155806ca30f32cdb4528373d6",
+    "function": "slugify",
+    "line": 294,
+    "name": "value",
+    "before": "value.strip()"
+  },
+  "pydantic": {
+    "repo": "pydantic/pydantic",
+    "revision": "5bd3a6507b749fcd4833173fba88b3690ff77170",
+    "path": "pydantic/alias_generators.py",
+    "digest": "28cd67deee097cb48197552e620de1a181f35c90fecaf82b9eaf2ed5c73087f0",
+    "function": "to_snake",
+    "line": 62,
+    "name": "snake",
+    "before": "snake.lower()"
+  },
+  "requests": {
+    "repo": "psf/requests",
+    "revision": "0e322af87745eff34caffe4df68456ebc20d9068",
+    "path": "src/requests/utils.py",
+    "digest": "1e2402e8dabf0dade4b5a32217342487e7429378901c7284b184b990373ef02c",
+    "function": "unquote_header_value",
+    "line": 463,
+    "name": "value",
+    "before": "value.replace(\"\\\\\\\\\", \"\\\\\").replace('\\\\\"', '\"')"
+  },
+  "sphinx": {
+    "repo": "sphinx-doc/sphinx",
+    "revision": "a1510de4777eaa2e569435f95b05f6f3293d7035",
+    "path": "sphinx/util/osutil.py",
+    "digest": "ff5839f3d02bb43e16ec6569494313b5cc1ea1c76b379342e3798ca2079ba1b7",
+    "function": "os_path",
+    "line": 32,
+    "name": "canonical_path",
+    "before": "canonical_path.replace(SEP, path.sep)"
+  }
+}
