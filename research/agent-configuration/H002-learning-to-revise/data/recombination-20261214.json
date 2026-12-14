@@ -1,0 +1,288 @@
+{
+  "distinct_policies": 608,
+  "schemes": {
+    "batch": {
+      "assignments": 3,
+      "endpoint": {
+        "contrasts": {
+          "constant": {
+            "assignment": {
+              "highest": -14,
+              "lowest": -50,
+              "negative": 3,
+              "positive": 0,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": -36,
+              "pydata__xarray-6992": -42,
+              "pytest-dev__pytest-5840": -34
+            },
+            "delta": -112,
+            "per100": -3.240740741
+          },
+          "independent": {
+            "assignment": {
+              "highest": 0,
+              "lowest": -2,
+              "negative": 2,
+              "positive": 0,
+              "zero": 1
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": -2,
+              "pytest-dev__pytest-5840": -2
+            },
+            "delta": -4,
+            "per100": -0.115740741
+          }
+        },
+        "policies": 32,
+        "totals": {
+          "constant": 2432,
+          "independent": 2324,
+          "recursive": 2320
+        },
+        "units": 3456
+      },
+      "fresh": {
+        "contrasts": {
+          "independent": {
+            "assignment": {
+              "highest": 5,
+              "lowest": 1,
+              "negative": 0,
+              "positive": 3,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": 2,
+              "pydata__xarray-6992": 3,
+              "pytest-dev__pytest-5840": 4
+            },
+            "delta": 9,
+            "per100": 0.032552083
+          },
+          "original": {
+            "assignment": {
+              "highest": 5,
+              "lowest": 1,
+              "negative": 0,
+              "positive": 3,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": 4,
+              "pydata__xarray-6992": 3,
+              "pytest-dev__pytest-5840": 2
+            },
+            "delta": 9,
+            "per100": 0.032552083
+          },
+          "untouched": {
+            "assignment": {
+              "highest": -8,
+              "lowest": -59,
+              "negative": 3,
+              "positive": 0,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": -52,
+              "pydata__xarray-6992": -23,
+              "pytest-dev__pytest-5840": -18
+            },
+            "delta": -93,
+            "per100": -0.336371528
+          }
+        },
+        "policies": 256,
+        "totals": {
+          "fresh": 18594,
+          "independent": 18598,
+          "original": 18598,
+          "recursive": 18607,
+          "untouched": 18700
+        },
+        "units": 27648
+      }
+    },
+    "issue": {
+      "assignments": 150094635296999121,
+      "endpoint": {
+        "contrasts": {
+          "constant": {
+            "contributions": {
+              "mwaskom__seaborn-3069": -1801135623563989452,
+              "pydata__xarray-6992": -2101324894157987694,
+              "pytest-dev__pytest-5840": -1701072533365990038
+            },
+            "delta": -5603533051087967184,
+            "per100": -3.240740741
+          },
+          "independent": {
+            "contributions": {
+              "mwaskom__seaborn-3069": -100063090197999414,
+              "pytest-dev__pytest-5840": -100063090197999414
+            },
+            "delta": -200126180395998828,
+            "per100": -0.115740741
+          }
+        },
+        "policies": 32,
+        "totals": {
+          "constant": 121676717680767287424,
+          "independent": 116273310810075319068,
+          "recursive": 116073184629679320240
+        },
+        "units": 172909019862142987392
+      },
+      "fresh": {
+        "contrasts": {
+          "independent": {
+            "contributions": {
+              "mwaskom__seaborn-3069": 100063090197999414,
+              "pydata__xarray-6992": 150094635296999121,
+              "pytest-dev__pytest-5840": 200126180395998828
+            },
+            "delta": 450283905890997363,
+            "per100": 0.032552083
+          },
+          "original": {
+            "contributions": {
+              "mwaskom__seaborn-3069": 200126180395998828,
+              "pydata__xarray-6992": 150094635296999121,
+              "pytest-dev__pytest-5840": 100063090197999414
+            },
+            "delta": 450283905890997363,
+            "per100": 0.032552083
+          },
+          "untouched": {
+            "contributions": {
+              "mwaskom__seaborn-3069": -2601640345147984764,
+              "pydata__xarray-6992": -1150725537276993261,
+              "pytest-dev__pytest-5840": -900567811781994726
+            },
+            "delta": -4652933694206972751,
+            "per100": -0.336371528
+          }
+        },
+        "policies": 256,
+        "totals": {
+          "fresh": 930286549570800551958,
+          "independent": 930486675751196550786,
+          "original": 930486675751196550786,
+          "recursive": 930936959657087548149,
+          "untouched": 935589893351294520900
+        },
+        "units": 1383272158897143899136
+      }
+    },
+    "repository": {
+      "assignments": 243,
+      "endpoint": {
+        "contrasts": {
+          "constant": {
+            "assignment": {
+              "highest": -14,
+              "lowest": -84,
+              "negative": 243,
+              "positive": 0,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": -2916,
+              "pydata__xarray-6992": -3402,
+              "pytest-dev__pytest-5840": -2754
+            },
+            "delta": -9072,
+            "per100": -3.240740741
+          },
+          "independent": {
+            "assignment": {
+              "highest": 0,
+              "lowest": -4,
+              "negative": 135,
+              "positive": 0,
+              "zero": 108
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": -162,
+              "pytest-dev__pytest-5840": -162
+            },
+            "delta": -324,
+            "per100": -0.115740741
+          }
+        },
+        "policies": 32,
+        "totals": {
+          "constant": 196992,
+          "independent": 188244,
+          "recursive": 187920
+        },
+        "units": 279936
+      },
+      "fresh": {
+        "contrasts": {
+          "independent": {
+            "assignment": {
+              "highest": 7,
+              "lowest": 1,
+              "negative": 0,
+              "positive": 243,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": 162,
+              "pydata__xarray-6992": 243,
+              "pytest-dev__pytest-5840": 324
+            },
+            "delta": 729,
+            "per100": 0.032552083
+          },
+          "original": {
+            "assignment": {
+              "highest": 7,
+              "lowest": 1,
+              "negative": 0,
+              "positive": 243,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": 324,
+              "pydata__xarray-6992": 243,
+              "pytest-dev__pytest-5840": 162
+            },
+            "delta": 729,
+            "per100": 0.032552083
+          },
+          "untouched": {
+            "assignment": {
+              "highest": -7,
+              "lowest": -78,
+              "negative": 243,
+              "positive": 0,
+              "zero": 0
+            },
+            "contributions": {
+              "mwaskom__seaborn-3069": -4212,
+              "pydata__xarray-6992": -1863,
+              "pytest-dev__pytest-5840": -1458
+            },
+            "delta": -7533,
+            "per100": -0.336371528
+          }
+        },
+        "policies": 256,
+        "totals": {
+          "fresh": 1506114,
+          "independent": 1506438,
+          "original": 1506438,
+          "recursive": 1507167,
+          "untouched": 1514700
+        },
+        "units": 2239488
+      }
+    }
+  }
+}
