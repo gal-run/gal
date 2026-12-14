@@ -43,20 +43,20 @@ the vendors' pages: [`data/portability-20261214.json`](data/portability-20261214
 
 **Coding.** Each (agent, item) pair, 270 in all, was coded against a codebook written before coding,
 [`scripts/codebook-portability.md`](../scripts/codebook-portability.md): `reads`, `reads-with-limits` (a stated limit:
-only as a fallback, only in one mode, some components only), `imports` (a documented import step converts or copies
-it), the shape codes `same-shape` and `other-shape` for MCP, `own-format` where only the agent's own files are
-documented, `not-documented`, and `no-…` where question 002 found no such mechanism. Coder A, the assistant that ran the
-study, coded every pair from the windows and searches of the whole kept text, with a verbatim quote of at most 25 words
-for every documented code; `code_portability.py check` found each quote in the text of the day. Coder B, a separate
-model (`claude -p`, Sonnet 5.5) with no tools, coded every pair from the six windows alone. They agreed on 206 of 270
-codes, Cohen's kappa 0.695, and on whether a pair is documented at all, kappa 0.731. The 64 disagreements were settled
-by reading the vendor's text; 19 went to coder B, mostly where it saw an import that coder A had missed (Mistral Vibe's
-`/vibe:import`, Muse Code's `/migrate`) or where coder A had counted a command as the agent's own folder without a
-quote that named the folder. Two rules decided rows that fit two codes: a documented import beats a code about the
-agent's own format (`own-format`, `same-shape`, `other-shape`), and reading another agent's files in place beats
-importing them. After agreement was counted, a pass that applied the two rules to every documented importer changed
-four rows on which both coders had agreed: Codex, Mistral Vibe and Kilo Code import MCP servers, and Oh My Pi's
-first-launch offer copies other tools' rules. The settled file gives every reason:
+only as a fallback, only in one mode, some components only), `imports` (a documented import step converts or copies it),
+the shape codes `same-shape` and `other-shape` for MCP, `own-format` where only the agent's own files are documented,
+`not-documented`, and `no-…` where question 002 found no such mechanism. Coder A, the assistant that ran the study,
+coded every pair from the windows and searches of the whole kept text, with a verbatim quote of at most 25 words for
+every documented code; `code_portability.py check` found each quote in the text of the day. Coder B, a separate model
+(`claude -p`, Sonnet 5.5) with no tools, coded every pair from the six windows alone. They agreed on 206 of 270 codes,
+Cohen's kappa 0.695, and on whether a pair is documented at all, kappa 0.731. The 64 disagreements were settled by
+reading the vendor's text; 19 went to coder B, mostly where it saw an import that coder A had missed (Mistral Vibe's
+`/vibe:import`, Muse Code's `/migrate`) or where coder A had counted a command as the agent's own folder without a quote
+that named the folder. Two rules decided rows that fit two codes: a documented import beats a code about the agent's own
+format (`own-format`, `same-shape`, `other-shape`), and reading another agent's files in place beats importing them.
+After agreement was counted, a pass that applied the two rules to every documented importer changed four rows on which
+both coders had agreed: Codex, Mistral Vibe and Kilo Code import MCP servers, and Oh My Pi's first-launch offer copies
+other tools' rules. The settled file gives every reason:
 [`data/portability-coded-20261214.tsv`](data/portability-coded-20261214.tsv); coder A's file before settling is
 [`data/portability-coder-a-20261214.tsv`](data/portability-coder-a-20261214.tsv).
 
@@ -128,7 +128,7 @@ rewriting it by hand.
 Of the 25 agents with plugins besides Claude Code, nine install Claude Code or Agent Plugins packages as written
 ("Existing Claude plugins install as-is", V7), two install only some components (Mistral Vibe loads only a plugin's
 skills and `mcp.json` without its own extension; Hermes Agent loads Agent Skills and stdio MCP entries), two convert
-them, and 12 document only a format of their own. Command and subagent files move least of the definitions: three
+them, and 12 do not mention another agent's plugins. Command and subagent files move least of the definitions: three
 agents read `.claude/commands` or `.claude/agents` in place, one only under the Claude harness, five import them, seven
 document only their own folders and ten say nothing.
 
@@ -136,10 +136,11 @@ document only their own folders and ten say nothing.
 
 Hooks are the part a harness runs on an event and whose output it obeys. Of the 24 agents with hooks besides Claude
 Code, three run hooks written for Claude Code as written ("Grok Build supports loading hooks from third-party tools like
-Claude Code", V15; Devin; OpenHands), four with a stated limit, two convert them, and 15 document hooks only in a format
-of their own. Two state that Claude Code's hooks do not carry over: Mistral Vibe ("Hooks in plugins written for Claude
-Code or Kimi Code don't run", V18), and Oh My Pi, which tells users to recreate "Claude Code permission rules and shell
-hooks in settings.json" with its own approvals (V26).
+Claude Code", V15; Devin; OpenHands), four with a stated limit, two convert them, and 15 do not mention another agent's
+hooks. Two state that Claude Code's hooks do not carry over as written: Mistral Vibe, which converts them with
+`/vibe:import` but does not run those inside Claude Code plugins ("Hooks in plugins written for Claude Code or Kimi Code
+don't run", V18), and Oh My Pi, which tells users to recreate "Claude Code permission rules and shell hooks in
+settings.json" with its own approvals (V26).
 
 The limits show why. A hook is a program that reads the harness's description of an action, and each harness describes
 actions in its own words. Factory follows Claude Code's exit codes and JSON, but its hook input names its own tools, so
@@ -151,10 +152,11 @@ and, in Qwen's case, its output fields, without saying that Claude Code's hooks 
 ### 2.5 Fifteen agents document an importer
 
 15 of 27 agents describe a step that converts another agent's configuration: a command (`/import` in Claude Code,
-`/vibe:import` in Mistral Vibe, `/migrate` in Muse Code, `hermes import-agent`), a first-run offer (Oh My Pi), an import
-window (ZCode), a plugin (Antigravity CLI) or a written procedure (Kilo Code, Pi, VS Code). Claude Code is the source
-they name most: ten of the 15 name it, six name Codex, five Cursor. An import is a copy taken once. What it brings over
-stops following the source; Hermes Agent documents a `--sync` that takes later changes.
+`/vibe:import` in Mistral Vibe, `/migrate` in Muse Code, `hermes import-agent`, Factory's import flow in `/droids`), a
+setting (Kilo Code's Claude Code Migration), a first-run offer (Oh My Pi), an import window (ZCode), a plugin
+(Antigravity CLI), a scan (Devin's cloud setup) or a written procedure (Pi, VS Code). Claude Code is the source they
+name most: 12 of the 15 name it, nine name Codex, five Cursor. An import is a copy taken once. What it brings over stops
+following the source; Hermes Agent documents a `--sync` that takes later changes.
 
 ### 2.6 The law stays behind
 
