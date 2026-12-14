@@ -173,6 +173,11 @@ The [two summaries](#papers) cover the earlier configuration and enforcement stu
 
 1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007 and the configuration evidence from E007.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
+3. [Can a harness improve the procedure that revises it?](H001-recursive-harness-improvement/) reports the new harness experiments.
+
+The latest joint study extends the first two reports with the [identification of exception rules](E008-preserving-the-requested-change/IDENTIFICATION.md)
+and the [paired comparison of repair and binding checks](E008-preserving-the-requested-change/).
+The harness study reuses those responses and adds [exact search expectations](H001-recursive-harness-improvement/EXPECTATION.md).
 
 ## Reproduce
 

@@ -21,6 +21,9 @@ python3 -I -B study/controls.py score > "$scratch/controls"
 diff -u data/sensitivity-20261214.json "$scratch/controls"
 python3 -I -B study/history.py score > "$scratch/history"
 diff -u data/history-20261214.json "$scratch/history"
+python3 -I -B study/check_law.py
+python3 -I -B study/expectation.py > "$scratch/expectation"
+diff -u data/expectation-20261214.json "$scratch/expectation"
 python3 -I -B formal/check.py > "$scratch/proofs"
 diff -u data/proofs-20261214.txt "$scratch/proofs"
-echo 'M21, M22 and M23 checks passed.'
+echo 'M21, M22, M23 and M26 checks passed.'

@@ -42,6 +42,21 @@ with equal repository weights. See the [omission check](data/interruption-202612
 The [expanded vocabulary](data/vocabulary-20261214.json) reduced scores to 70.25 for the constant,
 59.15 for recursive search and 61.77 for the independent menu. We did not refit for that analysis.
 
+## Could the 32 seeds explain the difference?
+
+In the [post hoc M26 analysis](EXPECTATION.md) we average over all paths under the specified uniform
+draws, conditional on the same responses. The expected selected scores are **81.10 for recursive search,
+67.14 for fixed one-cell and 81.93 for the independent menu**. The menu advantage shrinks from 3.56 to
+0.83 points at 24 evaluations. At budgets of 14 and 15 evaluations recursive search leads by less than
+0.01 points. The order depends on the budget. These results describe search randomness alone.
+
+The highest-loss operator occupies 61.01% of final recursive states. One reason is that an operator
+survives a rejected proposal by construction. At the final transition this operator's conditional
+rejection probability is 95.53%, against 54.06% for one-cell edits. Frequent retention can therefore
+coexist with poor progress. The [calculation](study/expectation.py) and [full distributions of operators](data/expectation-20261214.json)
+give an exact probability balance and the [independent check](study/check_law.py) compares the first
+two transitions with a direct enumeration.
+
 ## One more edit and a record of past edits
 
 On four common starting tables, the expected one-step gain was +2.87 for uniform one-cell editing,
