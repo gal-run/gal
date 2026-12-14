@@ -1,0 +1,9 @@
+name = "foundation"
+defaultTargets = ["Foundation"]
+
+[[require]]
+name = "guarantee"
+path = "../../006-what-must-a-standard-guarantee/formal"
+
+[[lean_lib]]
+name = "Foundation"

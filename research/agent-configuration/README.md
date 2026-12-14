@@ -72,14 +72,23 @@ Active research. What exists today:
   documentation shows two boundaries (the tool call and the sandbox), each naming what it leaves out. A standard is
   needed for a guarantee to move between agents, and it must name effects, not tools; guidance can be given a
   guarantee of delivery only. From a formal model and one measurement coded by two coders.
-- **Question 007 is open, and next.** A question is closed only when its answer cites primary sources or a
+- **Question 007 is answered** (14 December 2026): [the foundation](007-the-foundation/). It contains:
+  - a draft specification that fixes only what no specification fixes: effects, the law, receipts, and the two
+    boundaries a control must reach;
+  - reference code that compiles one configuration into Claude Code's rules, hooks and bubblewrap, and into Codex's
+    own sandbox;
+  - a formal model, which proves that the two boundaries suffice and that the tool-call boundary alone does not.
+
+  Measured on the two agents in 115 runs, Claude Code's own `Read` rule stopped its file tool and leaked through every
+  Python one-liner and script. The foundation, compiled from one control, stopped every channel tested in both agents.
+  The configuration questions are answered. A question is closed only when its answer cites primary sources or a
   measurement that anyone can rerun.
-- Nothing here is a product or a specification yet. Question 007 is where one would be built.
-- After question 007 the research turns to enforcement: [which enforcement, and the questions it
-  asks](#after-configuration-enforcement). Its first question was answered early, so that the rest says which
-  enforcement it means: **question E001 is answered** (14 December 2026), [the kinds of
+- The draft and its reference code are research, not a product: no agent other than the two compiled for implements
+  them.
+- The research now turns to enforcement: [which enforcement, and the questions it
+  asks](#after-configuration-enforcement). **Question E001 is answered** (14 December 2026), [the kinds of
   enforcement](E001-what-kinds-of-enforcement/) in computer security, control theory, law and AI agents, with one
-  measurement of 200 uses of the word in arXiv abstracts on agents, coded by two coders.
+  measurement of 200 uses of the word in arXiv abstracts on agents, coded by two coders. Question E002 is next.
 
 ## Reproduce
 
@@ -168,6 +177,16 @@ python3 scripts/code_mediation.py check 006-what-must-a-standard-guarantee/data/
 
 The specifications are coded the same way, from `/tmp/m11-proposals.jsonl` ([006's sources](006-what-must-a-standard-guarantee/sources.md)).
 
+For question 007, the reference code's tests, the formal model, and one measurement (M12) of two agents on Linux:
+
+```sh
+(cd 007-the-foundation/reference && python3 -m unittest -v test_foundation)   # needs bubblewrap
+(cd 007-the-foundation/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # builds 006's model first
+python3 scripts/live_channels.py --out /tmp/m12.json --work /tmp/m12-work --reps 5   # needs `claude` and `codex` signed in, and bubblewrap
+python3 scripts/live_channels.py summary /tmp/m12.json                              # section 3's tables
+```
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
@@ -194,7 +213,7 @@ primary sources or a measurement that anyone can rerun.
 | [004](004-what-is-portable/) | What is already portable today, and what is not? A measured compatibility matrix | answered, 14 Dec 2026 |
 | [005](005-who-standardizes-what/) | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | answered, 14 Dec 2026 |
 | [006](006-what-must-a-standard-guarantee/) | Is a standard for the whole stack needed? What would it have to guarantee? | answered, 14 Dec 2026 |
-| 007 | The foundation: a specification and reference code built from 001 to 006 | next |
+| [007](007-the-foundation/) | The foundation: a specification and reference code built from 001 to 006 | answered, 14 Dec 2026 |
 
 ## After configuration: enforcement
 
@@ -243,7 +262,7 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | # | Question | Status |
 |---|---|---|
 | [E001](E001-what-kinds-of-enforcement/) | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | answered, 14 Dec 2026 |
-| E002 | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | open |
+| E002 | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | next |
 | E003 | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | open |
 | E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | open |
 | E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | open |
@@ -272,6 +291,7 @@ See [`CITATION.cff`](../../CITATION.cff) at the root of the repository, or cite 
 | `NNN-*/data/` | raw measurements, as produced by the scripts |
 | `NNN-*/simulation/` | short videos rendered from the question's data files, one folder each, with their pinned tools |
 | `NNN-*/formal/` | the question's formal model in set theory, with its theorems checked in Lean 4 and Mathlib |
+| `007-*/spec/`, `007-*/reference/` | the draft specification, and the reference code that implements it, with its tests |
 | `ENNN-*/` | the enforcement questions, laid out the same way; `sources.txt` lists the identifiers that `scripts/source_check.py` resolves and turns into `references.bib` |
 | `scripts/` | the code that produced the measurements, the citations and the README hero |
 | `docs/hero.svg` | the README hero, drawn to scale from the question 001 sense labels by `scripts/readme_hero.py` |
