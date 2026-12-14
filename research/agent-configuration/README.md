@@ -55,7 +55,11 @@ Active research. What exists today:
 - **Question 003 is answered** (14 December 2026): [how the parts compose](003-how-do-the-parts-compose/), by a join
   (an added item can only make the outcome stricter) or by rank and order (an added item can loosen it), from one
   measurement of 27 agents' documentation coded by two coders, with a formal model checked in Lean.
-- **Questions 004 to 007 are open**; 004 is next. A question is closed only when its answer cites primary sources or
+- **Question 004 is answered** (14 December 2026): [what is portable](004-what-is-portable/). Text for the model moves
+  (every agent with the part reads `AGENTS.md` and Agent Skills); what the harness runs does not (hooks written for
+  Claude Code run in 7 of the 24 other agents with hooks, and keep their documented guarantee in 2). From one
+  measurement of 27 agents' documentation coded by two coders, with a formal model checked in Lean.
+- **Questions 005 to 007 are open**; 005 is next. A question is closed only when its answer cites primary sources or
   a measurement that anyone can rerun.
 - Nothing here is a product or a specification yet. Question 007 is where one would be built.
 - After question 007 the research turns to enforcement: [which enforcement, and the questions it
@@ -112,6 +116,17 @@ python3 scripts/code_composition.py agree 003-how-do-the-parts-compose/data/comp
   export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # the formal model (see its README for the cache)
 ```
 
+For question 004, one measurement (M8), its coding, and a formal model:
+
+```sh
+python3 scripts/portability.py --out /tmp/m8.json --keep-text /tmp/m8-text   # M8: 10 items of portability, 27 agents
+python3 scripts/code_portability.py sheet /tmp/m8.json 002-what-are-the-parts/data/mechanisms-coded-20261213.tsv > /tmp/m8-sheet.jsonl
+python3 scripts/code_portability.py code /tmp/m8-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m8-coder-b.tsv   # needs `claude` signed in
+python3 scripts/code_portability.py agree 004-what-is-portable/data/portability-coder-a-20261214.tsv /tmp/m8-coder-b.tsv
+(cd 004-what-is-portable/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # the formal model (see its README for the cache)
+```
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
@@ -135,8 +150,8 @@ primary sources or a measurement that anyone can rerun.
 | [001](001-what-is-it-called/) | What is it, physically, and what is it called (or what should it be called)? | answered, 10 Dec 2026 |
 | [002](002-what-are-the-parts/) | What are the parts? A taxonomy of the mechanisms across agents, by what each one does to the agent | answered, 13 Dec 2026 |
 | [003](003-how-do-the-parts-compose/) | How do the parts compose? Load order, precedence and conflicts, measured per agent | answered, 14 Dec 2026 |
-| 004 | What is already portable today, and what is not? A measured compatibility matrix | next |
-| 005 | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | open |
+| [004](004-what-is-portable/) | What is already portable today, and what is not? A measured compatibility matrix | answered, 14 Dec 2026 |
+| 005 | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | next |
 | 006 | Is a standard for the whole stack needed? What would it have to guarantee? | open |
 | 007 | The foundation: a specification and reference code built from 001 to 006 | open |
 

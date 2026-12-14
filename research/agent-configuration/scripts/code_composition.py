@@ -59,7 +59,7 @@ def sheet(m7_file: str, coded_002: str) -> int:
     m6 = {p[0]: p[1] for p in coded_rows(coded_002)}
     d = json.load(open(m7_file, encoding="utf-8"))
     for agent, rec in d["agents"].items():
-        for dim, k in rec["dimensions"].items():
+        for dim, k in rec.get("dimensions", rec.get("items", {})).items():  # M7 stores dimensions, M8 items
             kinds = DIMENSIONS[dim][0]
             print(json.dumps({"row": row_id(agent, dim), "agent": agent, "dimension": dim, "codes": codes_of(dim),
                               "002": {kd: m6.get(row_id(agent, kd), "?") for kd in kinds},

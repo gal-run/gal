@@ -1,0 +1,271 @@
+row	code	detail	evidence	note
+V1|agents-md	reads-with-limits	in place of CLAUDE.md; a CLAUDE.local.md stops it	Claude Code can [load it](/docs/en/memory#agents-md) in place of a CLAUDE.md.	read only where CLAUDE.md is absent (V1 memory page)
+V2|agents-md	reads	global and project, layered	Codex reads AGENTS.md files before doing any work.	-
+V3|agents-md	reads-with-limits	repository-wide; not all Copilot features	repository-wide custom instructions, but are currently not supported by all Copilot features. These are specified in files called AGENTS.md , CLAUDE.md , or GEMINI.md	settled: A; stated limit: not supported by all Copilot features (A reads-with-limits, B reads)
+V4|agents-md	reads	workspace instructions file; multi-folder sessions: default folder only	In multi-folder sessions, AGENTS.md and .github/copilot-instructions.md load only from the default folder	the limit applies to multi-folder sessions only
+V5|agents-md	reads-with-limits	only when listed in context.fileName (default GEMINI.md)	To specify a different name or a list of names, use the context.fileName property.	the example settings list AGENTS.md; settled: A; AGENTS.md is read only when listed in context.fileName; the documented example lists it (A reads-with-limits, B not-documented)
+V6|agents-md	reads	as steering; no inclusion modes	Kiro supports providing steering directives via the [AGENTS.md](https://agents.md/) standard.	-
+V7|agents-md	reads	project root or anywhere	Just put an AGENTS.md file in your project root (or anywhere else). Devin will look for the file before it starts coding.	-
+V8|agents-md	reads	project root; ~/.agents/AGENTS.md globally	In a project, Cline also reads the older .clinerules/ layout (rules, plus its workflows/, skills/ and hooks/ folders), AGENTS.md at the project root	-
+V9|agents-md	reads	the agent's instruction file	Amp looks in AGENTS.md files for guidance on codebase structure, build/test commands, and conventions.	-
+V10|agents-md	reads-with-limits	personal file always; project: the first matching file of a list, after .rules, .cursorrules, .windsurfrules, .clinerules, copilot-instructions, AGENT.md	Zed uses the first matching file in this list: - .rules - .cursorrules - .windsurfrules - .clinerules - .github/copilot-instructions.md - AGENT.md	-
+V11|agents-md	reads	with .goosehints or custom filenames	Supply context through AGENTS.md, .goosehints, or custom filenames.	-
+V12|agents-md	reads	discovered AGENTS.md; CLAUDE.md as fallback	OpenCode loads them alongside discovered AGENTS.md files.	-
+V13|agents-md	reads	repository instructions	Use [AGENTS.md](/harness/agents-md) for repository instructions, conventions, and validation commands.	-
+V14|agents-md	reads	rules, with GEMINI.md	Rules rules/*.md , AGENTS.md , GEMINI.md Always on, file-scoped, or @ -mentioned	-
+V15|agents-md	reads	read by both surfaces	or their content in an [AGENTS.md](#agentsmd), which both surfaces read.	-
+V16|agents-md	reads	first of AGENTS.md, CLAUDE.md, .agents/AGENTS.md, .claude/CLAUDE.md per level	At each directory level, it checks AGENTS.md, CLAUDE.md, .agents/AGENTS.md, then .claude/CLAUDE.md; the first existing file in that order wins for that level.	project rules load after the workspace is trusted, as all project rules do
+V17|agents-md	reads	root by a section provider; subdirectories on touch	AGENTS.md (root) | a section provider reading the file	settled: A; its feature table implements root AGENTS.md as a section provider reading the file (A reads, B not-documented)
+V18|agents-md	reads	user and project levels	The CLI loads AGENTS.md files into context to follow user and project-specific agent instructions	-
+V19|agents-md	reads	agent directory and discovered files	<agent-dir>/AGENTS.override.md, AGENTS.md, AGENTS.MD, CLAUDE.md, or CLAUDE.MD | User instructions applied across working directories.	-
+V20|agents-md	reads-with-limits	~/.zcode/AGENTS.md and the workspace root only; not subdirectories	Global first, then workspace Not read AGENTS.md in subdirectories	-
+V21|agents-md	reads	merged from the project root down to the working directory	the CLI now discovers and merges AGENTS.md files from the git project root down to the working directory	-
+V22|agents-md	reads	an existing AGENTS.md, besides QWEN.md	If your repository already has an AGENTS.md file for other AI tools, Qwen reads that too.	-
+V23|agents-md	no-files	-	-	002: no instruction files
+V24|agents-md	reads	recursive directory walk, injected into the system prompt	This applies to files injected into the system prompt such as SOUL.md, .hermes.md, AGENTS.md, CLAUDE.md, and .cursorrules.	-
+V25|agents-md	reads	primary filename	Place your AGENTS.md file at the root of your project	-
+V26|agents-md	reads	context file, loaded every session	(AGENTS.md, RULES.md) | Standing project conventions and hard rules loaded on every session	-
+V27|agents-md	reads	repository root	OpenHands loads this file when a conversation uses the repository.	-
+V1|claude-md	own-format	Claude Code's own file	Your private preferences for this project, loaded alongside CLAUDE.md.	-
+V2|claude-md	imports	migration from Claude Code: CLAUDE.md to AGENTS.md	Import /Users/me/project/CLAUDE.md to /Users/me/project/AGENTS.md.	app-server migration API, source claude-code
+V3|claude-md	reads-with-limits	Copilot code review reads it; not all features	Copilot code review also reads custom instructions from CLAUDE.md , GEMINI.md , and REVIEW.md files in your repository, if they exist.	settled: A; stated limit: not all Copilot features; code review reads it (A reads-with-limits, B reads)
+V4|claude-md	reads-with-limits	the instructions file of the Claude harness	* Copilot: .github/copilot-instructions.md or AGENTS.md * Claude: CLAUDE.md	read when the session runs the Claude harness; settled: A; CLAUDE.md is the instruction file of the Claude harness only (A reads-with-limits, B reads)
+V5|claude-md	not-documented	-	-	only a third-party extension names CLAUDE.md; context.fileName could list it but the documentation does not say so
+V6|claude-md	not-documented	-	-	-
+V7|claude-md	reads	rules loaded with AGENTS.md; also in the import table	A repo's AGENTS.md, CLAUDE.md, and other rules now load after a command enters the repo with cd.	-
+V8|claude-md	not-documented	-	-	-
+V9|claude-md	reads-with-limits	fallback when a directory has no AGENTS.md	If no AGENTS.md exists in a directory, but a file named AGENT.md (without an S) or CLAUDE.md does exist, that file will be included.	-
+V10|claude-md	reads-with-limits	first matching file of a list, after AGENTS.md	Zed uses the first matching file in this list: - .rules - .cursorrules - .windsurfrules - .clinerules - .github/copilot-instructions.md - AGENT.md	CLAUDE.md is eighth in the list
+V11|claude-md	reads-with-limits	only when named in CONTEXT_FILE_NAMES	Tool compatibility: Use conventions from other AI tools (e.g. CLAUDE.md)	-
+V12|claude-md	reads-with-limits	fallback where a directory has no AGENTS.md; can be disabled	V2 keeps the V1 CLAUDE.md fallback: a directory without AGENTS.md uses its CLAUDE.md	-
+V13|claude-md	reads	a compatible filename	CLAUDE.md | Compatibility with existing Claude-oriented instructions.	-
+V14|claude-md	imports	Claude Code migration plugin	Import your Claude Code MCP servers, skills, slash commands, subagents, CLAUDE.md instructions, and plugins into Google Antigravity in one reversible plugin.	-
+V15|claude-md	reads	.claude/rules/*.md, for compatibility	and reads the *.md files in .cursor/rules/ and .claude/rules/ for compatibility, loading each one in full every session.	-
+V16|claude-md	reads-with-limits	only where no AGENTS.md exists at that level	At each directory level, it checks AGENTS.md, CLAUDE.md, .agents/AGENTS.md, then .claude/CLAUDE.md; the first existing file in that order wins for that level.	-
+V17|claude-md	not-documented	-	-	-
+V18|claude-md	imports	/vibe:import from Claude Code	Run /vibe:import to bring your instructions, skills, subagents, hooks, MCP servers, and permissions over from Claude Code, Codex, or OpenCode.	settled: B; /vibe:import brings instructions over from Claude Code (A not-documented, B imports)
+V19|claude-md	reads	context file, with AGENTS.md	Context files such as AGENTS.override.md, AGENTS.md, and CLAUDE.md load regardless of project trust unless you disable context loading.	-
+V20|claude-md	imports	copied into AGENTS.md once on migration, not read afterwards	CLAUDE.md is copied into AGENTS.md once when migrating a Claude Code project and is not read afterwards.	-
+V21|claude-md	not-documented	-	-	-
+V22|claude-md	not-documented	-	-	-
+V23|claude-md	no-files	-	-	002: no instruction files
+V24|claude-md	reads-with-limits	working directory only	CLAUDE.md | Claude Code context files (also detected) | Working directory only	-
+V25|claude-md	reads	supported for compatibility; ~/.claude/CLAUDE.md until migration	CLAUDE.md — Also supported for compatibility	-
+V26|claude-md	reads	root and ancestors, .claude/CLAUDE.md, @path imports	CLAUDE.md (root and ancestors up to repo root), <cwd>/.claude/CLAUDE.md, .claude/skills/*/SKILL.md (walked up to repo root)	-
+V27|claude-md	reads	model-specific repository context	OpenHands also recognizes CLAUDE.md and GEMINI.md as model-specific repository context.	-
+V1|other-instruction-files	imports	/init folds .cursor/rules, .cursorrules, copilot-instructions (and with a flag .devin/rules, .windsurf/rules, .clinerules) into CLAUDE.md	reads other tools' instruction files and incorporates the relevant parts into the generated CLAUDE.md	-
+V2|other-instruction-files	not-documented	-	-	the migration API imports CLAUDE.md only
+V3|other-instruction-files	reads-with-limits	GEMINI.md; code review, not all features	Copilot code review also reads custom instructions from CLAUDE.md , GEMINI.md , and REVIEW.md files in your repository, if they exist.	settled: A; stated limit: code review and not all features (A reads-with-limits, B reads)
+V4|other-instruction-files	not-documented	-	-	copilot-instructions.md is its own file
+V5|other-instruction-files	not-documented	-	-	context.fileName could name any file; only a third-party extension syncs .cursorrules
+V6|other-instruction-files	not-documented	-	-	-
+V7|other-instruction-files	reads	.cursor/rules, .windsurf/rules	Devin CLI can read configuration from other AI coding tools you may already use	the table lists .cursor/rules/*.md and *.mdc and .windsurf/rules/*.md as rules
+V8|other-instruction-files	reads	.cursorrules, .windsurfrules, toggled individually	Cursor Rules | .cursorrules | Automatically detected | | Windsurf Rules | .windsurfrules | Automatically detected	-
+V9|other-instruction-files	not-documented	-	-	-
+V10|other-instruction-files	reads-with-limits	first matching of .cursorrules, .windsurfrules, .clinerules, copilot-instructions, GEMINI.md	Zed uses the first matching file in this list: - .rules - .cursorrules - .windsurfrules - .clinerules - .github/copilot-instructions.md - AGENT.md	-
+V11|other-instruction-files	reads-with-limits	.cursorrules when named in CONTEXT_FILE_NAMES	Project conventions: Use context files from your project's established toolchain (.cursorrules)	-
+V12|other-instruction-files	not-documented	-	-	the instructions setting can list any file
+V13|other-instruction-files	not-documented	-	-	-
+V14|other-instruction-files	imports	.cursor/rules/*.mdc via the Migrate from Cursor plugin	Import your Cursor MCP servers and .cursor/rules/*.mdc files into Google Antigravity as one reversible plugin	GEMINI.md counted as Google's own
+V15|other-instruction-files	reads-with-limits	.cursor/rules: .mdc in the Agents Window, *.md in the terminal	So a .md file you put in .cursor/rules is ignored in the Agents Window and	settled: B; stated limit: each surface reads a different subset of .cursor/rules (A reads, B reads-with-limits)
+V16|other-instruction-files	not-documented	-	-	-
+V17|other-instruction-files	not-documented	-	-	-
+V18|other-instruction-files	not-documented	-	-	-
+V19|other-instruction-files	not-documented	-	-	-
+V20|other-instruction-files	not-documented	-	-	-
+V21|other-instruction-files	not-documented	-	-	-
+V22|other-instruction-files	not-documented	-	-	-
+V23|other-instruction-files	no-files	-	-	002: no instruction files
+V24|other-instruction-files	reads-with-limits	.cursorrules, .cursor/rules/*.mdc; working directory only	.cursorrules | Cursor IDE rules (also detected) | Working directory only	-
+V25|other-instruction-files	imports	.cursor/rules/*.mdc and .cursorrules, by documented manual steps	Legacy rules: .cursorrules → .kilo/rules/legacy-rules.md	a migration guide with commands, not an automatic step
+V26|other-instruction-files	imports	rules from Cursor, Windsurf, Copilot home folders, by the first-launch migration offer	your next interactive launch detects what you were inheriting from each tool's home folder — context files, skills, commands, prompts, rules, and MCP servers	corrected after agreement (A and B not-documented): it does not read them, but its first-launch offer copies or links them
+V27|other-instruction-files	reads	.cursorrules; GEMINI.md	Other supported formats: * .cursorrules - Cursor IDE guidelines	-
+V1|skill-format	reads	SKILL.md with name and description front matter	a procedure or a piece of team knowledge saved at .claude/skills/<name>/SKILL.md.	where the format began; adds its own fields; settled: A; added fields are not stated as differences (A reads, B reads-with-limits)
+V2|skill-format	reads	directory with SKILL.md; name and description required	A skill is a directory with a SKILL.md file plus optional scripts and references. The SKILL.md file must include name and description.	-
+V3|skill-format	reads	folder with SKILL.md; name and description	A skill is a folder containing a SKILL.md file with instructions for a specific kind of task. Its name and description help Copilot	-
+V4|skill-format	reads	Agent Skills, SKILL.md YAML front matter	Reference for Agent Skills file locations, SKILL.md YAML frontmatter fields, forked context execution, and extension contributions in VS Code.	-
+V5|skill-format	reads	Agent Skills standard	This alias is compatible with other AI agent tools following the [Agent Skills](https://agentskills.io) standard.	-
+V6|skill-format	reads	Agent Skills standard	Kiro supports the Agent Skills standard, so you can import skills from the community or other compatible AI tools	-
+V7|skill-format	reads	SKILL.md with a name and description	Save each reusable workflow as .agents/skills/<name>/SKILL.md, with a name and description.	-
+V8|skill-format	reads	name and description from YAML front matter	name and description from YAML frontmatter	-
+V9|skill-format	reads	SKILL.md; name must match the directory	put each skill in a top-level directory with SKILL.md directly inside it. The directory name and the name in SKILL.md must match.	settled: A; the name must match the directory, as in the format (A reads, B reads-with-limits)
+V10|skill-format	reads	SKILL.md in a direct child of the skills root	Each skill is a direct child of the skills root. Nesting skills inside subfolders is not supported.	the format does not nest skills either
+V11|skill-format	reads	compatible with Agent Skills agents	goose skills are compatible with Claude Desktop and other [agents that support Agent Skills](https://agentskills.io/home#adoption).	-
+V12|skill-format	reads	.opencode/skills/<id>/SKILL.md with name and description	Put a SKILL.md file in .opencode/skills/<skill-id> and describe when to use it in description .	-
+V13|skill-format	reads	SKILL.md with name and description	Add repository-specific review guidelines by creating .factory/skills/review-guidelines/SKILL.md: markdown --- name: review-guidelines description: Repository-specific rules for code review.	-
+V14|skill-format	reads	open standard; also skills/<package>/<version>/SKILL.md	Skills are an open standard for extending agent capabilities. A skill is a folder containing a SKILL.md file with instructions	-
+V15|skill-format	reads	SKILL.md	Skills are defined in a SKILL.md file and can include domain knowledge, custom workflows, and scripts and code the agent can execute.	the example front matter has a description only
+V16|skill-format	reads	SKILL.md folders, .agents/skills	committed to a repo under <repo>/.agents/skills/<skill-id>/SKILL.md, shared with anyone who clones it.	skills exist (bundled /plan, /taste); the file format is not stated; settled: B; the kept text names .agents/skills/<id>/SKILL.md (A not-documented, B reads)
+V17|skill-format	reads-with-limits	<name>/SKILL.md and flat <name>.md; no nested discovery	The local provider accepts directory bundles (<name>/SKILL.md) and flat Markdown files (<name>.md).	a second, flat form the format does not have; settled: A; a second, flat skill form is a stated loading difference (A reads-with-limits, B not-documented)
+V18|skill-format	reads	SKILL.md with name and description	name: changelog description: Draft a changelog entry from the commits since the last release tag.	-
+V19|skill-format	reads-with-limits	implements the spec; allowed-tools parsed but ignored; name may differ from the directory	Experimental pre-approved tool list (parsed but ignored by Pi)	states the differences from the specification; settled: A; stated: allowed-tools is parsed but ignored (A reads-with-limits, B reads)
+V20|skill-format	reads	SKILL.md with name and description	Skills skills/<name>/SKILL.md ; spell out name / description in the frontmatter	-
+V21|skill-format	reads	Agent Skills; name and description optional	Kimi Code CLI supports loading Agent Skills to extend AI capabilities.	the field table makes name optional (defaults to the directory name) and description optional; settled: B; loading Agent Skills is stated without a difference; optional fields are a relaxation (A reads-with-limits, B reads)
+V22|skill-format	reads	SKILL.md with YAML front matter name and description	Create a SKILL.md file with YAML frontmatter and Markdown content: --- name : your-skill-name description	-
+V23|skill-format	no-skills	-	-	002: no skills
+V24|skill-format	reads	SKILL.md with name and description	Each is a SKILL.md file with a name, a description, and a step-by-step procedure.	-
+V25|skill-format	reads	SKILL.md, name matching the id, non-empty description	Its SKILL.md must have a name that matches the skill ID and a non-empty description.	-
+V26|skill-format	reads	SKILL.md; name and description	Skill | .omp/skills/<name>/SKILL.md | ~/.omp/agent/skills/<name>/SKILL.md	-
+V27|skill-format	reads	folders of SKILL.md; AgentSkills locations	You have skills authored locally (a folder of SKILL.md files) and you want an agent to use them	-
+V1|foreign-skill-paths	imports	only .claude/skills read; /import carries over another agent's skills	carries over MCP servers, commands, subagents, and skills.	no shared or foreign folder is read; settled: A; rule: imports beats own-format; only .claude/skills is read (A imports, B own-format)
+V2|foreign-skill-paths	reads	.agents/skills (repository, user); migration copies ~/.claude/skills	For repositories, Codex scans .agents/skills in every directory from your current working directory up to the repository root.	the shared folder is its own location
+V3|foreign-skill-paths	reads	.claude/skills, .agents/skills (project); ~/.agents/skills	.claude/ skills/ <skill-name>/ SKILL.md , or .agents/ skills/ <skill-name>/ SKILL.md (project)	-
+V4|foreign-skill-paths	reads	.agents/skills, ~/.agents/skills	Skills | .github/skills or .agents/skills | ~/.copilot/skills or ~/.agents/skills	-
+V5|foreign-skill-paths	reads	.agents/skills alias	You can use .agents/skills as an alternative to .gemini/skills.	-
+V6|foreign-skill-paths	reads	.agents/skills, ~/.agents/skills (CLI 3.7.1 or later)	Kiro also loads skills from .agents/skills/ in the workspace and ~/.agents/skills/ in your home directory.	-
+V7|foreign-skill-paths	reads	.agents, .github, .claude, .windsurf, .cursor skill folders	Devin searches for SKILL.md files in all of the following directories: * .agents/skills/<skill-name>/SKILL.md (recommended)	-
+V8|foreign-skill-paths	reads	.agents/skills, ~/.agents/skills	and skills in .agents/skills/. Globally, it also reads ~/.agents/AGENTS.md and skills in ~/.agents/skills/.	-
+V9|foreign-skill-paths	reads	Claude-compatible locations and global .agents skills; each can be switched off	Set amp.skills.disableClaudeCodeSkills in [Configuration](/docs/cli/settings) to skip the Claude-compatible locations	-
+V10|foreign-skill-paths	reads	~/.agents/skills and <worktree>/.agents/skills only	Skills are loaded from ~/.agents/skills/ and <worktree>/.agents/skills/ only.	the shared folder is its only location
+V11|foreign-skill-paths	reads	.claude/skills, ~/.claude/skills; .agents/skills recommended	goose also discovers skills from .goose/skills/, > .claude/skills/, ~/.claude/skills/, and platform-specific config directories	-
+V12|foreign-skill-paths	reads	~/.claude/skills, ~/.agents/skills, .claude/skills, .agents/skills	Global compatibility ~/.claude/skills , ~/.agents/skills Project .opencode/skills Project compatibility .claude/skills , .agents/skills	-
+V13|foreign-skill-paths	reads	.agents/skills, .agent/skills	Compatibility | <repo>/.agents/skills//SKILL.md, <repo>/.agent/skills//SKILL.md | Repository skills from compatible folder conventions.	-
+V14|foreign-skill-paths	reads	.agents/skills by default	Antigravity defaults to .agents/skills , but still maintains backward compatibility for .agent/skills .	-
+V15|foreign-skill-paths	reads	.agents/skills, .cursor/skills, ~/.agents/skills	~/.agents/skills/ is the only directory both surfaces read, so put a skill there when you want it in both.	-
+V16|foreign-skill-paths	reads	~/.agents/skills, ~/.claude/skills, $CODEX_HOME/skills	Muse Code also discovers ~/.claude/skills and $CODEX_HOME/skills by default	-
+V17|foreign-skill-paths	reads	project and user .agents sources	type SkillSource = 'project-dsh' | 'project-agents' | 'runtime' | 'user-dsh' | 'user-agents'	inferred from the source type; the repository keeps its skills in .agents/skills
+V18|foreign-skill-paths	reads	~/.agents/skills	User-level skills in ~/.vibe/skills/ or ~/.agents/skills/.	-
+V19|foreign-skill-paths	reads	~/.agents/skills, .agents/skills	Pi also supports the Agent Skills locations ~/.agents/skills/ and .agents/skills/.	settled: A; the .agents/skills locations are read with no stated limit (A reads, B reads-with-limits)
+V20|foreign-skill-paths	reads	.agents/skills	ZCode also supports the .agents/skills folder.	-
+V21|foreign-skill-paths	reads-with-limits	.claude/skills or .codex/skills (one brand folder) and .agents/skills	Brand group (mutually exclusive): 1. .kimi/skills/ 2. .claude/skills/ 3. .codex/skills/ * Generic group: .agents/skills/	brand folders are exclusive unless merge_all_available_skills is set; settled: A; stated limit: the brand folders are mutually exclusive (A reads-with-limits, B reads)
+V22|foreign-skill-paths	reads	.agents/skills, ~/.agents/skills	Qwen Code also reads project Skills from .agents/skills/ .	-
+V23|foreign-skill-paths	no-skills	-	-	002: no skills
+V24|foreign-skill-paths	reads-with-limits	external_dirs such as ~/.agents/skills, when configured	you can tell Hermes to scan those directories too. Add external_dirs under the skills section in ~/.hermes/config.yaml	settled: A; rule: reading (here when configured) beats imports (A reads-with-limits, B imports)
+V25|foreign-skill-paths	reads	.claude/skills, .agents/skills; can be switched off	To disable external skill directories (.claude/skills/, .agents/skills/), set the environment variable	-
+V26|foreign-skill-paths	reads-with-limits	project .claude/skills, .codex/skills, .agents/skills; not home folders	It does not read other agents' home-directory folders (~/.claude, ~/.codex, ~/.config/opencode, or ~/.pi).	-
+V27|foreign-skill-paths	reads	~/.agents/skills	~/.agents/skills/ ← newer AgentSkills location	-
+V1|mcp-config	imports	own .mcp.json is the mcpServers shape; /import carries another agent's servers over	carries over MCP servers, commands, subagents, and skills.	rule: imports wins over a shape code when both are documented
+V2|mcp-config	imports	TOML [mcp_servers] tables; the migration imports MCP server config	Supported item types include config, skills, AGENTS.md, plugins, MCP server config, subagents, hooks, commands, and sessions	corrected after agreement (A and B other-shape): the migration item types include MCP server config; rule: imports beats a shape code
+V3|mcp-config	imports	Claude Desktop's configuration, in VS Code	If you already have an MCP configuration in Claude Desktop, you can use that configuration in Visual Studio Code to access the same MCP servers.	own shape is a servers object; settled: A; rule: imports beats a shape code (A imports, B other-shape)
+V4|mcp-config	imports	.mcp.json beside its own .vscode/mcp.json	Workspace .vscode/mcp.json and .mcp.json configurations inherit Workspace Trust.	own shape is a servers object; settled: A; rule: imports beats a shape code; .mcp.json is read (A imports, B same-shape)
+V5|mcp-config	same-shape	mcpServers in settings.json	Allowlist Format: json { "mcpServers": { "external-provider": { "url": "https://api.mcp-provider.com"	-
+V6|mcp-config	same-shape	mcpServers	The mcpServers field specifies which MCP servers the agent has access to	-
+V7|mcp-config	imports	opencode.json, .zed/settings.json MCP servers	opencode.json (OpenCode) | MCP servers | | .zed/settings.json (Zed) | MCP server	own .mcp.json is the mcpServers shape; settled: A; rule: imports beats a shape code (A imports, B same-shape)
+V8|mcp-config	same-shape	mcpServers	the server name in the user's mcpServers configuration	-
+V9|mcp-config	same-shape	mcpServers (settings, skill front matter or mcp.json)	A skill can define MCP servers in a sibling mcp.json file or in the mcpServers field of its SKILL.md frontmatter.	-
+V10|mcp-config	other-shape	context_servers in settings.json	"enable_all_context_servers": false, "context_servers": {}	settled: A; the shape (context_servers) is documented (A other-shape, B not-documented)
+V11|mcp-config	other-shape	extensions in config.yaml	Extensions are configured under the extensions key.	settled: A; the shape (extensions) is documented (A other-shape, B not-documented)
+V12|mcp-config	other-shape	"mcp": {"servers": ...} with a command array	"mcp" : { "servers" : { "playwright" : { "type" : "local" , "command" : [ "bunx"	settled: A; the shape (mcp.servers) is documented (A other-shape, B not-documented)
+V13|mcp-config	same-shape	mcpServers in mcp.json	json HTTP { "mcpServers": { "linear": { "type": "http", "url": "https://mcp.linear.app/mcp"	-
+V14|mcp-config	imports	Claude Code and Cursor MCP servers via migration plugins	Import your Claude Code MCP servers, skills, slash commands, subagents, CLAUDE.md instructions, and plugins into Google Antigravity in one reversible plugin.	own shape is mcpServers with serverUrl; settled: A; rule: imports beats a shape code (A imports, B same-shape)
+V15|mcp-config	same-shape	mcpServers in mcp.json (Agents Window); TOML in the terminal	Configure custom MCP servers with a JSON file: CLI Server - Node.js json { "mcpServers": { "server-name": { "command": "npx"	-
+V16|mcp-config	imports	/migrate brings other agents' MCP servers; own shape mcp_servers with transport	memory notes and MCP servers into Muse Code. Invoke it with /migrate. It complements muse skills import, which brings in skills from those agents.	settled: B; /migrate brings MCP servers in from other agents (A other-shape, B imports)
+V17|mcp-config	not-documented	-	-	MCP tools exist; the configuration is not described
+V18|mcp-config	imports	TOML mcp_servers; /vibe:import brings MCP servers over	Run /vibe:import to bring your instructions, skills, subagents, hooks, MCP servers, and permissions over from Claude Code, Codex, or OpenCode.	corrected after agreement (A and B other-shape): /vibe:import brings MCP servers; rule: imports beats a shape code
+V19|mcp-config	imports	copy from Claude Desktop, Claude Code or Cursor (same shape); conversions for others	Claude Desktop, Claude Code, or Cursor | Copy the existing mcpServers entry.	documented manual migration; own mcp.json is the mcpServers shape; settled: A; rule: imports beats a shape code; documented copy from Claude Desktop, Claude Code, Cursor (A imports, B same-shape)
+V20|mcp-config	imports	import window: Claude Code, Codex CLI, OpenCode	Select servers and where to import them Source Global configuration Project configuration Claude Code ~/.claude/settings.json .claude/settings.json , .mcp.json Codex CLI ~/.codex/config.toml	-
+V21|mcp-config	same-shape	mcpServers	Example structure: json { "mcpServers": { "context7": { "url": "https://mcp.context7.com/mcp"	-
+V22|mcp-config	same-shape	mcpServers in settings.json	Qwen Code loads MCP servers from mcpServers in your settings.json .	-
+V23|mcp-config	no-mcp	-	-	002: no MCP
+V24|mcp-config	imports	hermes import-agent claude-code migrates mcpServers to YAML mcp_servers	hermes import-agent claude-code (from the agent-importers plugin) migrates it, along with skills and instructions.	own shape is YAML mcp_servers
+V25|mcp-config	imports	mcpServers; Claude Code Migration imports top-level MCP servers from ~/.claude.json	Top-level MCP server definitions from ~/.claude.json, disabled until you enable them.	corrected after agreement (A and B same-shape): the Claude Code migration imports MCP servers; rule: imports beats a shape code
+V26|mcp-config	imports	.mcp.json, .claude/mcp.json, .codex/config.toml mcp_servers	Only [mcp_servers.*] is read from .codex/config.toml; other Codex settings are ignored.	settled: A; rule: imports beats a shape code (A imports, B other-shape)
+V27|mcp-config	same-shape	mcpServers in a plugin's .mcp.json	{ "mcpServers": { "token-validator": { "url": "${MCP_SERVER_URL}/mcp", "transport": "sse",	-
+V1|plugin-format	own-format	.claude-plugin/plugin.json, marketplace.json	Fixed claude plugin details not listing agents that plugin.json names by file	-
+V2|plugin-format	imports	plugins detected from .claude/settings.json (enabledPlugins, extraKnownMarketplaces)	When detecting plugins from .claude/settings.json, Codex reads configured marketplace sources from extraKnownMarketplaces.	own plugin format besides; settled: A; plugins are detected from Claude Code's settings by the migration (A imports, B reads)
+V3|plugin-format	reads	Agent Plugins 1.0 and its legacy CLI format	Agent Plugins is a format for sharing plugin manifests, skills, and MCP server configurations across compatible surfaces.	settled: A; no stated limit on installing Agent Plugins (A reads, B reads-with-limits)
+V4|plugin-format	reads	Agent Plugins from marketplaces	[Agent Plugins](https://agent-plugins.org/) is an open standard for packaging skills and MCP servers across compatible clients, including GitHub Copilot in VS Code	-
+V5|plugin-format	not-documented	-	-	extensions are its own format; gallery entries that call themselves Claude Code plugins are third-party claims
+V6|plugin-format	reads	Agent Plugins	does not load Agent Plugins that contain hooks.	the sentence is about an untrusted workspace; Agent Plugins load otherwise
+V7|plugin-format	reads	Claude plugins install as-is; .claude-plugin/plugin.json fallback	Existing Claude plugins install as-is (Devin falls back to .claude-plugin/plugin.json)	subagents load in local agents only
+V8|plugin-format	not-documented	-	-	plugins exist; format its own or not stated
+V9|plugin-format	not-documented	-	-	plugins are its own TypeScript format; settled: A; own-format is reserved for Claude Code (A not-documented, B own-format)
+V10|plugin-format	not-documented	-	-	extensions are its own format
+V11|plugin-format	not-documented	-	-	plugins under ~/.agents/plugins; format not stated
+V12|plugin-format	not-documented	-	-	plugins are its own TypeScript format
+V13|plugin-format	reads	Claude Code plugin layouts, paths renamed on copy	Claude Code plugin layouts are also supported.	settled: A; Claude Code layouts are installed with paths renamed; no component is dropped (A reads, B reads-with-limits)
+V14|plugin-format	imports	Claude Code plugins via the migration plugin	Import your Claude Code MCP servers, skills, slash commands, subagents, CLAUDE.md instructions, and plugins into Google Antigravity in one reversible plugin.	own plugin.json format; settled: A; it does not read .claude-plugin; the Claude Code migration plugin imports plugins (A imports, B reads-with-limits)
+V15|plugin-format	reads	Agent Plugins alongside its own format	Grok Build supports the [Agent Plugins](https://agent-plugins.org) open standard alongside its own plugin format.	settled: A; no stated limit (A reads, B reads-with-limits)
+V16|plugin-format	not-documented	-	-	plugin bundles exist; format not stated
+V17|plugin-format	not-documented	-	-	a Claude Code hooks plugin exists (hook-format); plugin packages not described
+V18|plugin-format	reads-with-limits	Agent Plugins 1.0; without its extension only skills and mcp.json load	Without the ai.mistral.vibe extension in plugin.json, Vibe loads only skills/ and mcp.json and ignores the other components.	-
+V19|plugin-format	not-documented	-	-	extensions are its own format
+V20|plugin-format	reads	.claude-plugin/plugin.json as a fallback manifest	.zcode-plugin/plugin.json (recommended) → .claude-plugin/plugin.json (Claude Code compatible).	-
+V21|plugin-format	not-documented	-	-	plugins are its own plugin.json of skills and tools
+V22|plugin-format	not-documented	-	-	only a navigation entry in the kept text; settled: B; only a page title (Agent Plugins, Experimental) is in the kept text (A reads-with-limits, B not-documented)
+V23|plugin-format	no-plugins	-	-	002: no plugins
+V24|plugin-format	reads-with-limits	Agent Plugins v1: a supported subset (Agent Skills, stdio MCP)	Hermes currently loads portable Agent Skills and stdio MCP entries.	-
+V25|plugin-format	not-documented	-	-	plugins are its own npm/TypeScript format
+V26|plugin-format	reads	Claude-format .claude-plugin packages via its marketplace or --plugin-dir	Claude-format .claude-plugin/ packages load when installed via omp's marketplace or passed with --plugin-dir.	-
+V27|plugin-format	reads	Claude Code plugin format	Plugin manifest (.claude-plugin/plugin.json) - Standard Claude Code plugin format	-
+V1|hook-format	own-format	Claude Code's hook events and JSON	hooks in your settings and plugins can still approve	own format
+V2|hook-format	imports	external-agent migration item type hooks	Supported item types include config, skills, AGENTS.md, plugins, MCP server config, subagents, hooks, commands, and sessions	settled: A; the migration item types include hooks (A imports, B not-documented)
+V3|hook-format	not-documented	-	-	hooks are its own; warns events differ across its surfaces
+V4|hook-format	reads-with-limits	hooks follow the session's harness: Claude hooks under the Claude harness only	Do not assume a Local hook in ~/.claude/settings.json is discovered by Copilot.	settled: A; hooks follow the session's harness (A reads-with-limits, B reads)
+V5|hook-format	not-documented	-	-	own events; CLAUDE_PROJECT_DIR is set as an alias for compatibility
+V6|hook-format	not-documented	-	-	-
+V7|hook-format	reads	.claude/ directory hooks	.claude/ directory | Commands, [custom subagents](/cli/subagents#custom-subagents), [hooks](/cli/extensibility/hooks/overview)	the import table of Devin CLI
+V8|hook-format	not-documented	-	-	-
+V9|hook-format	not-documented	-	-	-
+V10|hook-format	no-hooks	-	-	002: no hooks
+V11|hook-format	not-documented	-	-	-
+V12|hook-format	not-documented	-	-	plugin hooks in its own TypeScript API
+V13|hook-format	reads-with-limits	Claude Code's exit-code and JSON rules; Droid tool names (Execute, ApplyPatch)	Hook outcomes follow Claude Code's exit-code and JSON rules.	a script that checks tool_name == Bash takes the wrong branch; settled: A; stated difference: hook input reports Droid tool names (A reads-with-limits, B reads)
+V14|hook-format	not-documented	-	-	own events; the Claude Code migration plugin does not list hooks
+V15|hook-format	reads	hooks from third-party tools such as Claude Code	Grok Build supports loading hooks from third-party tools like Claude Code.	a compatibility page gives details
+V16|hook-format	not-documented	-	-	-
+V17|hook-format	reads-with-limits	an experimental plugin runs Claude Code hooks.json or settings hooks	Plugin config: where the CC hook config lives + substitution roots.	packages/experimental/hooks-claude-code; settled: A; an experimental package, configured per deployment (A reads-with-limits, B reads)
+V18|hook-format	imports	/vibe:import of hooks; Claude Code plugin hooks do not run	Run /vibe:import to bring your instructions, skills, subagents, hooks, MCP servers, and permissions over from Claude Code, Codex, or OpenCode.	states hooks in plugins written for Claude Code do not run; settled: B; /vibe:import brings hooks over; hooks inside Claude Code plugins do not run (A not-documented, B imports)
+V19|hook-format	not-documented	-	-	hooks are its own extension API
+V20|hook-format	reads-with-limits	plugin hooks/hooks.json in Claude Code's shape, ${CLAUDE_PLUGIN_ROOT}	hooks/hooks.json { "hooks": { "SessionStart": [ { "matcher": "startup|resume", "hooks": [ { "type": "command", "command":	settled: B; Claude Code hooks run inside plugins only; Claude Code's hook settings are not read (A reads, B reads-with-limits)
+V21|hook-format	not-documented	-	-	own TOML [[hooks]] with PreToolUse and other events of the same names; compatibility not stated
+V22|hook-format	not-documented	-	-	events and JSON output (hookSpecificOutput.permissionDecision) match Claude Code's; compatibility not stated; settled: A; same event names and JSON output, but no statement that Claude Code hooks run (A not-documented, B reads)
+V23|hook-format	no-hooks	-	-	002: no hooks
+V24|hook-format	not-documented	-	-	own Python hooks; one plugin forks Claude plugin patterns as data; settled: A; its hooks are Python callbacks; a plugin forks Claude patterns as data only (A not-documented, B reads-with-limits)
+V25|hook-format	not-documented	-	-	plugin hooks in its own TypeScript API
+V26|hook-format	not-documented	-	-	states Claude Code shell hooks in settings.json are to be recreated with its own approvals
+V27|hook-format	reads	hooks/hooks.json in a Claude Code plugin; its own tool names	This follows the Claude Code plugin format, compatible with:	the matcher example uses its terminal tool
+V1|command-agent-files	imports	own .claude/commands and .claude/agents; /import carries another agent's commands and subagents over	carries over MCP servers, commands, subagents, and skills.	settled: A; rule: imports beats own-format; /import carries commands and subagents over (A imports, B own-format)
+V2|command-agent-files	imports	migration item types commands and subagents	Supported item types include config, skills, AGENTS.md, plugins, MCP server config, subagents, hooks, commands, and sessions	settled: A; the migration item types include subagents and commands (A imports, B not-documented)
+V3|command-agent-files	own-format	.github/agents	Create the custom agent profile in the .github/agents folder of your workspace to only use it within that workspace. User profile :	-
+V4|command-agent-files	reads-with-limits	.claude/agents under the Claude harness	Create .claude/agents/researcher.md using the Claude agent format.	harness-specific: Copilot uses .github/agents; settled: A; .claude/agents is used under the Claude harness only (A reads-with-limits, B own-format)
+V5|command-agent-files	own-format	.gemini/commands (TOML), agents	1. User commands (global): Located in ~/.gemini/commands/. These commands are available in any project you are working on. 2. Project commands (local):	settled: A; its own folders are named; other agents' are not (A own-format, B not-documented)
+V6|command-agent-files	own-format	.kiro/agents	writes there, sandboxed commands cannot write the .kiro/agents, .kiro/hooks, .kiro/workflows, or .kiro/powers folders in a workspace or your Kiro home. If you	settled: A; its own folders are named; other agents' are not (A own-format, B not-documented)
+V7|command-agent-files	reads	.claude/ commands and subagents	.claude/ directory | Commands, [custom subagents](/cli/subagents#custom-subagents), [hooks](/cli/extensibility/hooks/overview)	-
+V8|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V9|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V10|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V11|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V12|command-agent-files	own-format	.opencode/agents, commands	is: .md" aria-label="Copy code"> Copy Copied Failed .opencode/agents/<name>.md Files under a V1 mode/ or modes/ directory represent primary agents. When moving one	-
+V13|command-agent-files	imports	agents from .claude/agents and ~/.claude/agents via /droids	import agents created in Claude Code. Open /droids, start the import flow, and the CLI scans both <repo>/.claude/agents/ (project scope) and ~/.claude/agents/ (personal scope).	-
+V14|command-agent-files	imports	Claude Code slash commands and subagents via the migration plugin	Import your Claude Code MCP servers, skills, slash commands, subagents, CLAUDE.md instructions, and plugins into Google Antigravity in one reversible plugin.	settled: A; the Claude Code migration plugin imports slash commands and subagents (A imports, B not-documented)
+V15|command-agent-files	reads	.claude/agents (project), .cursor/agents, .cursor/commands	| | .claude/agents/ | Current project only (Claude compatibility) | | | .grok/agents/ | Same as .cursor/agents/ (Grok compatibility) | | User subagents |	-
+V16|command-agent-files	not-documented	-	-	folders not named in the kept text; settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V17|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V18|command-agent-files	imports	/vibe:import of subagents	Run /vibe:import to bring your instructions, skills, subagents, hooks, MCP servers, and permissions over from Claude Code, Codex, or OpenCode.	settled: B; /vibe:import brings subagents over from Claude Code, Codex, OpenCode (A own-format, B imports)
+V19|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V20|command-agent-files	own-format	commands/*.md and agents/*.md in its own and Claude-compatible plugin layouts	five component types: Component Format and location Commands commands/.md , YAML frontmatter + body; use $ARGUMENTS in the body to receive arguments	Claude-format plugins are counted under plugin-format; settled: A; the import control in its settings does not name another agent; own commands/ and agents/ folders (A own-format, B imports)
+V21|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V22|command-agent-files	own-format	.qwen/commands, .qwen/agents	and behavior Tip Create project-specific subagents in .qwen/agents/ for team sharing Use descriptive description fields to enable automatic delegation Limit tool access	settled: A; its own folders are named; other agents' are not (A own-format, B not-documented)
+V23|command-agent-files	no-definitions	-	-	002: no commands or subagents
+V24|command-agent-files	not-documented	-	-	subagents are built in (002); settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V25|command-agent-files	own-format	.kilo/agents, commands	— including project agents from the project's .kilo/agents directory. If you switch the target away from that computer, an agent that only	settled: A; its own folders are named; other agents' are not (A own-format, B not-documented)
+V26|command-agent-files	reads	.claude/commands/*.md	Nested commands under .claude/commands/dir/name.md also register as dir:name.	-
+V27|command-agent-files	not-documented	-	-	settled: B; the kept text does not name its own command or agent folders (A own-format, B not-documented)
+V1|import-tool	imports	/import from a supported coding agent (instructions, MCP, commands, subagents, skills); /init folds other rule files in	You can also run [/import](/docs/en/commands) to bring a supported coding agent's configuration into Claude Code, which appends a one-time copy of	-
+V2|import-tool	imports	externalAgentConfig migration from Claude Code (config, skills, AGENTS.md, plugins, MCP, subagents, hooks, commands, sessions)	Supported item types include config, skills, AGENTS.md, plugins, MCP server config, subagents, hooks, commands, and sessions	-
+V3|import-tool	imports	MCP configuration from Claude Desktop	If you already have an MCP configuration in Claude Desktop, you can use that configuration in Visual Studio Code to access the same MCP servers.	settled: A; a documented setup step uses Claude Desktop's MCP configuration (A imports, B not-documented)
+V4|import-tool	imports	migration guide for customizations across harnesses	Migrate agent customizations and resolve harness compatibility gaps in VS Code.	manual
+V5|import-tool	not-documented	-	-	memory import processor is @-imports inside GEMINI.md
+V6|import-tool	imports	memories from Claude Code, Codex, Kiro Crew	Bring memories into Kiro from another AI assistant, such as Claude Code, Codex, or Kiro Crew, or save your Kiro memories to a file.	memories only
+V7|import-tool	imports	migration prompt; Devin CLI reads rules, commands, subagents, hooks, skills, MCP from other tools	another coding agent, use the [migration prompt](/onboard-devin/migrate-from-other-agents) to bring them into Devin. ## Creating an AGENTS.md File Just put an	-
+V8|import-tool	not-documented	-	-	-
+V9|import-tool	not-documented	-	-	asking the agent to import skills from ~/.agents/skills is not another agent's configuration
+V10|import-tool	not-documented	-	-	thread import is sessions, not configuration
+V11|import-tool	not-documented	-	-	-
+V12|import-tool	not-documented	-	-	migration is from its own V1
+V13|import-tool	imports	subagents from .claude/agents via /droids	import agents created in Claude Code. Open /droids, start the import flow, and the CLI scans both <repo>/.claude/agents/ (project scope) and ~/.claude/agents/ (personal scope).	-
+V14|import-tool	imports	migration plugins from Claude Code, Cursor, Codex	Import your Claude Code MCP servers, skills, slash commands, subagents, CLAUDE.md instructions, and plugins into Google Antigravity in one reversible plugin.	-
+V15|import-tool	not-documented	-	-	VS Code migration covers editor settings and extensions
+V16|import-tool	imports	/migrate memory notes and MCP servers; muse skills import	memory notes and MCP servers into Muse Code. Invoke it with /migrate. It complements muse skills import, which brings in skills from those agents.	-
+V17|import-tool	not-documented	-	-	-
+V18|import-tool	imports	/vibe:import from Claude Code, Codex, OpenCode	Run /vibe:import to bring your instructions, skills, subagents, hooks, MCP servers, and permissions over from Claude Code, Codex, or OpenCode.	-
+V19|import-tool	imports	MCP entries from other clients, by documented conversions	which it reopens when it ends. ## Migrate configuration from another client Move the converted entry under mcpServers in mcp.json, then run	manual
+V20|import-tool	imports	import window for MCP servers from Claude Code, Codex CLI, OpenCode	Select servers and where to import them Source Global configuration Project configuration Claude Code ~/.claude/settings.json .claude/settings.json , .mcp.json Codex CLI ~/.codex/config.toml	-
+V21|import-tool	not-documented	-	-	-
+V22|import-tool	not-documented	-	-	-
+V23|import-tool	not-documented	-	-	a settings file only (002)
+V24|import-tool	imports	hermes import-agent from Claude Code, Codex, Cursor, with --sync	hermes import-agent claude-code (from the agent-importers plugin) migrates it, along with skills and instructions.	-
+V25|import-tool	imports	Claude Code Migration; a Cursor rules migration guide	Kilo: ~/.config/kilo/AGENTS.md - Claude-compatible: ~/.claude/CLAUDE.md, until [Claude Code Migration](/docs/getting-started/settings#claude-code-migration) has been attempted. Migration ends this global fallback; project-level CLAUDE.md files keep working.	-
+V26|import-tool	imports	first-launch detection of what was inherited from Claude Code, Codex, OpenCode, Cursor, Windsurf, Copilot	Code, Codex, OpenCode, Cursor, Windsurf, or GitHub Copilot), your next interactive launch detects what you were inheriting from each tool's home folder — context	-
+V27|import-tool	not-documented	-	-	-
