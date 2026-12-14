@@ -101,3 +101,23 @@ seed. The companion `formal/check_offered.py` checks the offer-specific criterio
 implementation in `study/recount.py` imports no other study module. It reconstructs observations
 from receipts and checks all endpoint scores, selection decisions, primary and fresh-start effects
 and retained trajectories. This is a second software calculation by the same researcher.
+
+## Secondary checks
+
+- [M35](EDIT-HISTORY.md) uses every attempted edit in two source histories, including rejected
+  attempts. `study/memory.py plan` checks the pre-audit probability tables. Its `score` command
+  weights the effects of all signed edits and magnitudes by their exact probabilities.
+- [M36](REPEATED-RESPONSES.md) uses two additional draws of the entire live transfer cohort.
+  The original commands for collection and scoring apply in two fresh directories. Each review
+  must reference its own initial proposal. For each pass use `study/draws.py 2 table ROOT`
+  or the corresponding command with 3 to validate and export the separate tables. After the
+  broader audit use `study/draws.py 2 extended EXTRA` to export the additional receipts. The
+  `repeat` and `compare` modes retest original answers on a clean installation. The default
+  invocation replays all three panels and checks identical task order, initial prompts,
+  collector, requested model, client version and policy lock.
+- [M37](AUDIT-SENSITIVITY.md) uses `study/sensitivity.py` to compute the effect of changing
+  an audit label across every occurrence of a delivered edit. `formal/check_labels.py`
+  verifies the binary extrema and the sufficient conditions for the budget optimum.
+  `either.path[b]` stores lower and upper numerators for up to `b` influential labels.
+  Multiply by 100 and divide by `units` to convert to points. Beyond the last stored budget
+  the range stays unchanged. A null minimum means the requested sign is unattainable.
