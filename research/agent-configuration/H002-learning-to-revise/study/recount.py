@@ -38,9 +38,9 @@ def view(row):
             (c["removed"],c["added"])==(1,1),many and not passed,q["regression"]>=3]
 
 
-def read(phase,origin="live"):
+def read(phase,origin="live",folder=DATA):
     items=[]
-    for line in (DATA/(phase+"-"+origin+"-20261214.jsonl")).read_text().splitlines():
+    for line in (folder/(phase+"-"+origin+"-20261214.jsonl")).read_text().splitlines():
         r=json.loads(line)
         outcome={}
         for name,action in r["arms"].items():
@@ -168,6 +168,10 @@ def run_all():
                 for name,indices in path["paths"].items():
                     assert [values[h] for h in indices]==curves[name]["seed_steps"][j]["net"]
             print("All incumbent trajectories reproduced")
+    for key,work in get("draws")["additional"].items():
+        assert key in ("2","3")
+        confirm(read("transfer",folder=DATA/"draws"/key),work["panel"],lock)
+        print("All effects of the selected policy and optimizer reproduced for response pass",key)
 
 
 if __name__=="__main__":
