@@ -43,7 +43,7 @@ def caps(data):
     require([r["rep"] for r in rows] == list(range(5)), "incomplete cap series")
     print(data["cap"], "limit", data["max_turns"], "overrides", sum(r["cap_override"] for r in rows))
     for r in rows:
-        print(r["rep"], r["subtype"], r["turns"], r["refusals"])
+        print(r["rep"], r["exit"], r["subtype"], r["turns"], r["refusals"])
 
 
 if __name__ == "__main__":

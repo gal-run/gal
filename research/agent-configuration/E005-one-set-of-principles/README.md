@@ -161,6 +161,12 @@ stay offline after setup. In the ten agents whose only missing point is the end-
 rule on the files. That leaves 164 or 163 of 169. The rules left are the five on the reply and, in the four of them
 without a process boundary, the one on staying offline.
 
+**Correction (question E006).** These counts take E004's end-of-turn gates as E004 coded them. E006 found that three
+of the twelve cap their end-of-turn hooks by default: Claude Code, Amp and Grok Build. Each documents a way to lift
+the cap. With the caps lifted, the counts above hold. With the agents' defaults, 10 of 27 have a point for every
+exact rule, and 9 of 27 have a point for every rule that can be guaranteed and for every visible rule. See
+[E006, section 2.4](../E006-the-foundation/README.md#24-a-correction-to-e004-and-e005).
+
 ## 3. Answer: six principles
 
 ### 3.1 What an answer must do

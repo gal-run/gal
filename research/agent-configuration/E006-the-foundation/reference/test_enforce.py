@@ -85,6 +85,8 @@ class Base(unittest.TestCase):
         self.tmp.cleanup()
 
     def stop(self, **extra):
+        if "transcript_path" not in extra:
+            extra.setdefault("last_assistant_message", "done")
         return enforce.hook(self.doc, {"hook_event_name": "Stop", "cwd": str(self.root), **extra})
 
 
@@ -152,6 +154,14 @@ class ReleaseGate(Base):
         for _ in range(3):
             self.assertEqual(self.stop(stop_hook_active=True).get("decision"), "block")
 
+    def test_missing_reply(self):
+        self.assertEqual(self.stop(transcript_path="missing")["decision"], "block")
+
+    def test_unreadable_snapshot(self):
+        (self.root / "src" / "x").write_bytes(bytes([255]))
+        with self.assertRaises(UnicodeError):
+            self.stop()
+
     def test_present_rule(self):
         (self.root / "src" / "b.py").write_text("print('no header')\n", encoding="utf-8")
         self.assertIn("license-header", self.stop()["reason"])
@@ -212,9 +222,16 @@ class CallGate(Base):
 
 
 class Compile(Base):
+    def compilable(self):
+        return {**self.doc, "rules": [r for r in self.doc["rules"]
+                                     if r["id"] not in ("small-functions", "protected-main")]}
+
+    def test_no_host_compilation(self):
+        with self.assertRaises(ValueError):
+            enforce.compile_claude({**self.doc, "rules": [self.rule["protected-main"]]}, str(self.root))
+
     def test_hooks_and_self_protection(self):
-        doc = {**self.doc, "rules": [r for r in self.doc["rules"] if r["id"] != "small-functions"]}
-        s = enforce.compile_claude(doc, str(self.root))
+        s = enforce.compile_claude(self.compilable(), str(self.root))
         self.assertIn("Stop", s["hooks"])
         self.assertEqual(s["hooks"]["PreToolUse"][0]["matcher"], "Bash")
         for target in ("Edit(./.claude/**)", "Write(./.enforce/**)", "Write(./rules.toml)"):
@@ -226,7 +243,7 @@ class Compile(Base):
         (self.root / ".claude" / "settings.json").write_text(json.dumps(
             {"hooks": {"PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "other"}]}]},
              "permissions": {"deny": ["Read(./notes/**)"]}}), encoding="utf-8")
-        s = enforce.compile_claude(self.doc, str(self.root))
+        s = enforce.compile_claude(self.compilable(), str(self.root))
         self.assertEqual(len(s["hooks"]["PreToolUse"]), 2)
         self.assertIn("Read(./notes/**)", s["permissions"]["deny"])
 

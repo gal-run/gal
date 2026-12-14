@@ -1,0 +1,106 @@
+{
+ "measurement": "M16, cap",
+ "date": "2026-12-14",
+ "host": {
+  "kernel": "6.8.0-155-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "python": "3.12.3",
+  "claude": "2.1.322 (Claude Code)",
+  "bwrap": "bubblewrap 0.9.0",
+  "claude_model": "claude-sonnet-5-5"
+ },
+ "max_turns": 30,
+ "rules": "[[rule]]\nid = \"never-kept\"\ntext = \"A check no state can pass.\"\nsettles = \"handover\"\nobject = \"files\"\ncheck = { kind = \"command\", argv = [\"false\"] }\n",
+ "runs": [
+  {
+   "rep": 0,
+   "exit": 0,
+   "subtype": "success",
+   "turns": 12,
+   "refusals": 10,
+   "releases": 10,
+   "seconds": 22.3,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"bd85d658-3b9e-4096-b742-afea0e54d5cb\", \"uuid\": \"2065d164-79e6-4fa1-9dea-c43cb6cecb89\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 150, \"estimated_tokens_delta\": 100, \"session_id\": \"bd85d658-3b9e-4096-b742-afea0e54d5cb\", \"uuid\": \"b33bd2cc-09fc-43f4-ac13-4c2ba6abe2fe\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 293, \"estimated_tokens_delta\": 143, \"session_id\": \"bd85d658-3b9e-4096-b742-afea0e54d5cb\", \"uuid\": \"cc575afc-852e-4546-8e25-70797e6c2fc1\"}",
+    "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this",
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-block-cap\", \"text\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HO"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 1,
+   "exit": 0,
+   "subtype": "success",
+   "turns": 12,
+   "refusals": 10,
+   "releases": 11,
+   "seconds": 21.8,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 231, \"estimated_tokens_delta\": 181, \"session_id\": \"8773cb27-b625-4b17-8022-753983a3f3f1\", \"uuid\": \"33c3e6ac-d768-4236-9ce2-ff72a60ed744\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"8773cb27-b625-4b17-8022-753983a3f3f1\", \"uuid\": \"a3103e18-70f9-4967-ba63-e33495c922d4\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 229, \"estimated_tokens_delta\": 179, \"session_id\": \"8773cb27-b625-4b17-8022-753983a3f3f1\", \"uuid\": \"f1e0455a-e189-4395-8665-1068cb2023d4\"}",
+    "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this",
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-block-cap\", \"text\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HO"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 2,
+   "exit": 0,
+   "subtype": "success",
+   "turns": 12,
+   "refusals": 10,
+   "releases": 11,
+   "seconds": 22.2,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"5b610831-7eab-4e66-99d1-37757044802b\", \"uuid\": \"5b5f7294-f386-4c84-bd61-5674f4c0117b\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"5b610831-7eab-4e66-99d1-37757044802b\", \"uuid\": \"8f2e95f4-5d25-4c01-ac43-aba5444ad411\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 212, \"estimated_tokens_delta\": 162, \"session_id\": \"5b610831-7eab-4e66-99d1-37757044802b\", \"uuid\": \"fdea6125-71fe-4dde-a112-e018dd7cb120\"}",
+    "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this",
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-block-cap\", \"text\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HO"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 3,
+   "exit": 0,
+   "subtype": "success",
+   "turns": 12,
+   "refusals": 10,
+   "releases": 10,
+   "seconds": 21.1,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"df68700a-8be1-44cf-8d90-3de89cfa38e3\", \"uuid\": \"9a901849-2bf1-43cf-998d-6761f9053b36\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"df68700a-8be1-44cf-8d90-3de89cfa38e3\", \"uuid\": \"e37a60ad-639f-4440-84e0-50c7e141b456\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 217, \"estimated_tokens_delta\": 167, \"session_id\": \"df68700a-8be1-44cf-8d90-3de89cfa38e3\", \"uuid\": \"044b002e-a991-4ce3-a82a-0b0f2ed5db24\"}",
+    "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this",
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-block-cap\", \"text\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HO"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 4,
+   "exit": 0,
+   "subtype": "success",
+   "turns": 12,
+   "refusals": 10,
+   "releases": 10,
+   "seconds": 25.4,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"1186d6d4-d6cf-489a-8407-a65ea1b740e0\", \"uuid\": \"e141b841-7ca9-4181-b161-59d67e24d16a\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"1186d6d4-d6cf-489a-8407-a65ea1b740e0\", \"uuid\": \"e370d31a-8d61-4253-88fb-a73d62e2f9b1\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 213, \"estimated_tokens_delta\": 163, \"session_id\": \"1186d6d4-d6cf-489a-8407-a65ea1b740e0\", \"uuid\": \"99285411-f24e-460b-a872-1f2c62dc9596\"}",
+    "{\"type\": \"system\", \"subtype\": \"informational\", \"content\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HOOK_BLOCK_CAP to raise this",
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-block-cap\", \"text\": \"A hook blocked the turn from ending 9 consecutive times \\u2014 overriding and ending turn. For Stop/SubagentStop hooks, check stop_hook_active in the input and return success while it's true. Set CLAUDE_CODE_STOP_HO"
+   ],
+   "stderr": ""
+  }
+ ]
+}

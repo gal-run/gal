@@ -21,6 +21,12 @@ class Placement(unittest.TestCase):
         for status in ("reachable", None):
             self.assertTrue(placement.errors(self.doc, {"end"}, status))
 
+    def test_malformed_rule(self):
+        for patch in (dict(id=""), dict(check={}), dict(check={"kind": "command", "argv": "true"}),
+                      dict(check={"kind": "absent", "paths": "-", "pattern": "["})):
+            doc = {"rules": [self.doc["rules"][0] | patch]}
+            self.assertTrue(placement.errors(doc, {"end"}, "protected"))
+
     def test_reproduce(self):
         rows = list(placement.corpus())
         self.assertEqual(Counter(g for g, _ in rows), {0: 104, 1: 65, 2: 48, 3: 19})

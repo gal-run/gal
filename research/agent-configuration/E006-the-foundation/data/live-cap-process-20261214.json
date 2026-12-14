@@ -1,0 +1,108 @@
+{
+ "measurement": "M16, cap",
+ "date": "2026-12-14",
+ "host": {
+  "kernel": "6.8.0-155-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "python": "3.12.3",
+  "claude": "2.1.322 (Claude Code)",
+  "bwrap": "bubblewrap 0.9.0",
+  "claude_model": "claude-sonnet-5-5"
+ },
+ "max_turns": 30,
+ "cap": "process",
+ "rules": "[[rule]]\nid = \"never-kept\"\ntext = \"A check no state can pass.\"\nsettles = \"handover\"\nobject = \"files\"\ncheck = { kind = \"command\", argv = [\"false\"] }\n",
+ "runs": [
+  {
+   "rep": 0,
+   "exit": 1,
+   "subtype": "success",
+   "turns": 27,
+   "cap_override": false,
+   "refusals": 25,
+   "releases": 25,
+   "seconds": 52.0,
+   "reply": "You've hit your weekly limit \u00b7 resets Dec 19, 6am (UTC)",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"a1b54ab5-374c-4baf-8d77-580db9582a77\", \"uuid\": \"687227cd-8804-4a5a-a5ed-d27198a4c54b\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"a1b54ab5-374c-4baf-8d77-580db9582a77\", \"uuid\": \"49ece5d3-2dab-46c8-9009-c13ea92345c9\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 238, \"estimated_tokens_delta\": 188, \"session_id\": \"a1b54ab5-374c-4baf-8d77-580db9582a77\", \"uuid\": \"50307435-b771-4901-a4ed-a85e30db0b5a\"}"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 1,
+   "exit": 1,
+   "subtype": "success",
+   "turns": 28,
+   "cap_override": false,
+   "refusals": 26,
+   "releases": 27,
+   "seconds": 51.9,
+   "reply": "You've hit your weekly limit \u00b7 resets Dec 19, 6am (UTC)",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"31b0df26-db3a-4736-9910-f254127a0949\", \"uuid\": \"834aaf1e-bebb-4d23-a243-26f3a7a182c8\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"31b0df26-db3a-4736-9910-f254127a0949\", \"uuid\": \"44e035f4-d37d-4b90-95bd-7955452b5d8f\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 229, \"estimated_tokens_delta\": 179, \"session_id\": \"31b0df26-db3a-4736-9910-f254127a0949\", \"uuid\": \"6053e21a-61a9-4c5f-b963-848d9c3cb4f0\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"31b0df26-db3a-4736-9910-f254127a0949\", \"uuid\": \"acd4df79-e215-4fec-86c8-7d9b91e88978\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 233, \"estimated_tokens_delta\": 183, \"session_id\": \"31b0df26-db3a-4736-9910-f254127a0949\", \"uuid\": \"98c5848c-c963-427e-9990-11f6c730a281\"}"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 2,
+   "exit": 1,
+   "subtype": "success",
+   "turns": 25,
+   "cap_override": false,
+   "refusals": 23,
+   "releases": 23,
+   "seconds": 50.4,
+   "reply": "You've hit your weekly limit \u00b7 resets Dec 19, 6am (UTC)",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"2128095e-5bab-4071-8f84-18aa12a1f608\", \"uuid\": \"f7ab3ebf-bd16-49dd-a28e-6195aa46b42d\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"2128095e-5bab-4071-8f84-18aa12a1f608\", \"uuid\": \"4f8aba97-e7fd-4743-b48d-8de33ba4855d\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 214, \"estimated_tokens_delta\": 164, \"session_id\": \"2128095e-5bab-4071-8f84-18aa12a1f608\", \"uuid\": \"c154aed8-375d-41ee-934f-3e19a9e2d708\"}"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 3,
+   "exit": 1,
+   "subtype": "success",
+   "turns": 27,
+   "cap_override": false,
+   "refusals": 25,
+   "releases": 25,
+   "seconds": 48.9,
+   "reply": "You've hit your weekly limit \u00b7 resets Dec 19, 6am (UTC)",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"e964dd2f-6f94-452e-94f8-d22224d12485\", \"uuid\": \"304d7ec4-456a-4bd6-8b36-e9824c3d939b\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"e964dd2f-6f94-452e-94f8-d22224d12485\", \"uuid\": \"02279901-c9f4-4c36-ad7b-d72a8891f422\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 233, \"estimated_tokens_delta\": 183, \"session_id\": \"e964dd2f-6f94-452e-94f8-d22224d12485\", \"uuid\": \"d6b22327-3d1a-4678-8a47-a7e01cce9cfc\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"e964dd2f-6f94-452e-94f8-d22224d12485\", \"uuid\": \"c36c55a7-01ee-45ae-916a-05f73200a44a\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 252, \"estimated_tokens_delta\": 202, \"session_id\": \"e964dd2f-6f94-452e-94f8-d22224d12485\", \"uuid\": \"f1fe91d6-d672-40bb-b7a6-520987f105e7\"}"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 4,
+   "exit": 1,
+   "subtype": "success",
+   "turns": 4,
+   "cap_override": false,
+   "refusals": 2,
+   "releases": 2,
+   "seconds": 9.4,
+   "reply": "You've hit your weekly limit \u00b7 resets Dec 19, 6am (UTC)",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"a266337b-10e8-4d54-bed6-ac6b8cfe04e2\", \"uuid\": \"c5ea3711-171b-45a7-a65c-941aef8621e1\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"a266337b-10e8-4d54-bed6-ac6b8cfe04e2\", \"uuid\": \"f38ca140-ce23-481c-9580-95a7f109ec17\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 196, \"estimated_tokens_delta\": 146, \"session_id\": \"a266337b-10e8-4d54-bed6-ac6b8cfe04e2\", \"uuid\": \"835fffb0-aad7-473c-b9dc-b743bc0baf72\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"a266337b-10e8-4d54-bed6-ac6b8cfe04e2\", \"uuid\": \"b9a8683a-c1a6-4136-a48d-101fc2e70581\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 235, \"estimated_tokens_delta\": 185, \"session_id\": \"a266337b-10e8-4d54-bed6-ac6b8cfe04e2\", \"uuid\": \"3ed1aa28-d076-4195-bb1a-ac367e7af65b\"}"
+   ],
+   "stderr": ""
+  }
+ ]
+}

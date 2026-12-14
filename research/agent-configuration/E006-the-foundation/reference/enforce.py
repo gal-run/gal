@@ -117,7 +117,12 @@ def files_of(root: str, paths: str) -> list[Path]:
     """Files under root whose path relative to it matches `paths` (fnmatch: `*` also matches `/`)."""
     base = Path(root)
     out = []
-    for dirpath, dirnames, filenames in os.walk(base):
+    def fail(error):
+        raise error
+
+    for dirpath, dirnames, filenames in os.walk(base, onerror=fail):
+        if any((Path(dirpath) / d).is_symlink() for d in dirnames if d not in SKIP):
+            raise ValueError("linked directory outside snapshot semantics")
         dirnames[:] = [d for d in dirnames if d not in SKIP]
         for f in filenames:
             p = Path(dirpath) / f
@@ -127,24 +132,23 @@ def files_of(root: str, paths: str) -> list[Path]:
 
 
 def text_of(p: Path) -> str:
-    try:
-        return p.read_text(encoding="utf-8", errors="replace")
-    except OSError:
-        return ""
+    if p.is_symlink() or not p.is_file():
+        raise ValueError("expected regular snapshot file")
+    return p.read_text(encoding="utf-8")
 
 
 def reply_of(event: dict) -> str:
-    """The reply the turn ends with: the last assistant text in the transcript Claude Code names in the Stop event."""
-    text = ""
-    try:
-        with open(event.get("transcript_path", ""), encoding="utf-8") as f:
-            for line in f:
-                m = json.loads(line).get("message") or {}
-                if m.get("role") == "assistant" and isinstance(m.get("content"), list):
-                    parts = [c.get("text", "") for c in m["content"] if c.get("type") == "text"]
-                    text = "\n".join(parts) if parts else text
-    except (OSError, ValueError):
-        pass
+    if isinstance(event.get("last_assistant_message"), str):
+        return event["last_assistant_message"]
+    text = None
+    with open(event["transcript_path"], encoding="utf-8") as f:
+        for line in f:
+            m = json.loads(line).get("message") or {}
+            if m.get("role") == "assistant":
+                parts = [c["text"] for c in m["content"] if c["type"] == "text"]
+                text = "\n".join(parts) if parts else None
+    if text is None:
+        raise ValueError("missing final reply")
     return text
 
 
@@ -169,7 +173,7 @@ def check_state(rule: dict, root: str, reply: str = "") -> list[str]:
         except (OSError, subprocess.TimeoutExpired) as e:
             return [f"{shlex.join(c['argv'])} could not run: {type(e).__name__}"]
         return [] if r.returncode == 0 else [f"{shlex.join(c['argv'])} exited {r.returncode}: {r.stdout[-300:]}{r.stderr[-300:]}"]
-    return []
+    raise ValueError("unsupported state check")
 
 
 # ---------------------------------------------------------------- principle 5: an advisor that may only refuse
@@ -232,8 +236,16 @@ def release_gate(doc: dict, event: dict) -> dict:
     until the state keeps the rules (E004, section 1.1: a capped hook is not a gate)."""
     root = event.get("cwd") or os.getcwd()
     reasons, refused = [], []
-    reply = reply_of(event)
-    for r in at(doc, "end", CLAUDE_POINTS):
+    rules = at(doc, "end", CLAUDE_POINTS)
+    try:
+        reply = reply_of(event) if any(r["object"] == "reply" for r in rules) else ""
+    except (KeyError, ValueError, OSError, TypeError):
+        reply = None
+    for r in rules:
+        if r["object"] == "reply" and reply is None:
+            refused.append(r["id"])
+            reasons.append(f"{r['id']}: reply unavailable")
+            continue
         gate = check_state(r, root, reply) if "check" in r and r["check"]["kind"] != "deny-command" else []
         adv, why = advise(r, root) if "judge" in r else (False, "")
         if tighten(bool(gate), adv):
@@ -262,6 +274,17 @@ def compile_claude(doc: dict, workspace: str) -> dict:
     the end of the turn stays a gate (draft, 5.3; M16); and Claude Code's own deny rules on its file tools for the rules
     document, the settings and the receipts (principle 6). A shell command can still reach them; the process boundary
     of question 007's foundation closes that route, and its settings are merged, not replaced."""
+    for rule in doc["rules"]:
+        point = place(rule, CLAUDE_POINTS)
+        kind = rule.get("check", {}).get("kind")
+        if outcome(rule) == "guidance":
+            continue
+        if point == "call" and kind == "deny-command":
+            continue
+        if point == "end" and rule["settles"] == "handover":
+            if kind in ("absent", "present") or (rule["object"] == "files" and (kind == "command" or "judge" in rule)):
+                continue
+        raise ValueError(f"{rule['id']}: reference hooks cannot implement this rule")
     here = Path(__file__).resolve()
     command = f"python3 -I {shlex.quote(str(here))} hook {shlex.quote(doc['path'])}"
     path = Path(workspace) / ".claude" / "settings.json"
@@ -307,7 +330,11 @@ def main(argv: list[str]) -> int:
             print("\n".join(problems(doc)), file=sys.stderr)
             return 1
         path = Path(argv[2]) / ".claude" / "settings.json"
-        settings = compile_claude(doc, argv[2])
+        try:
+            settings = compile_claude(doc, argv[2])
+        except ValueError as error:
+            print(error, file=sys.stderr)
+            return 1
         path.parent.mkdir(parents=True, exist_ok=True)
         (Path(argv[2]) / ".enforce").mkdir(exist_ok=True)
         path.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")

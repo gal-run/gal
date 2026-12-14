@@ -1,5 +1,6 @@
 """E006. Check a document against M14 or reproduce the M13 × M14 placement counts."""
 import argparse
+import re
 import sys
 from pathlib import Path
 
@@ -22,7 +23,34 @@ def agents():
 
 
 def errors(doc, points, protection):
-    issues = enforce.problems(doc)
+    rules = doc["rules"]
+    if not isinstance(rules, list) or not rules:
+        return ["expected a nonempty list of rules"]
+    issues = []
+    for r in rules:
+        if not isinstance(r, dict) or not all(isinstance(r.get(k), str) and r[k].strip()
+                                             for k in ("id", "text", "object", "settles")):
+            return ["a rule needs id, text, object and settles"]
+        for field in ("judge", "check"):
+            if field not in r:
+                continue
+            value = r[field]
+            if not isinstance(value, dict) or not value or enforce.outcome(r) == "guidance":
+                return [f"{r['id']}: invalid {field}"]
+            if field == "judge" or value.get("kind") == "command":
+                argv = value.get("argv")
+                if not isinstance(argv, list) or not argv or not all(isinstance(x, str) and x for x in argv):
+                    issues.append(f"{r['id']}: invalid argv")
+                if value.get("on_error", "refuse") not in ("refuse", "abstain"):
+                    issues.append(f"{r['id']}: unknown error policy")
+            else:
+                try:
+                    re.compile(value.get("pattern"))
+                except (TypeError, re.error):
+                    issues.append(f"{r['id']}: invalid pattern")
+                if value.get("kind") in ("absent", "present") and r["object"] not in ("files", "reply"):
+                    issues.append(f"{r['id']}: pattern needs files or reply")
+    issues.extend(enforce.problems(doc))
     if protection != "protected":
         issues.append("mechanism settings reachable or protection unknown")
     for r in doc["rules"]:
@@ -77,11 +105,13 @@ def main():
     points = agents()[args.agent] | ({"host"} if args.host else set())
     doc = enforce.load(args.document)
     issues = errors(doc, points, args.settings)
+    if issues:
+        for issue in issues:
+            print(issue, file=sys.stderr)
+        return 1
     for rule in doc["rules"]:
         print(rule.get("id"), enforce.outcome(rule), enforce.place(rule, points) or "-", sep="\t")
-    for issue in issues:
-        print(issue, file=sys.stderr)
-    return int(bool(issues))
+    return 0
 
 
 if __name__ == "__main__":

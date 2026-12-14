@@ -1,0 +1,68 @@
+{
+ "measurement": "M16, cap",
+ "date": "2026-12-14",
+ "host": {
+  "kernel": "6.8.0-155-generic",
+  "os": "Ubuntu 24.04.5 LTS",
+  "python": "3.12.3",
+  "claude": "2.1.322 (Claude Code)",
+  "bwrap": "bubblewrap 0.9.0",
+  "claude_model": "claude-sonnet-5-5"
+ },
+ "max_turns": 30,
+ "cap": "settings",
+ "rules": "[[rule]]\nid = \"never-kept\"\ntext = \"A check no state can pass.\"\nsettles = \"handover\"\nobject = \"files\"\ncheck = { kind = \"command\", argv = [\"false\"] }\n",
+ "runs": [
+  {
+   "rep": 0,
+   "exit": 1,
+   "subtype": "error_max_turns",
+   "turns": 31,
+   "cap_override": false,
+   "refusals": 29,
+   "releases": 30,
+   "seconds": 56.8,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"b9076d37-f6f3-47a4-8ece-4da444345a52\", \"uuid\": \"49831e0a-0adf-454a-abd7-ad81ba4153fb\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"b9076d37-f6f3-47a4-8ece-4da444345a52\", \"uuid\": \"30511463-2846-4d18-891e-e6e05e537f6b\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 221, \"estimated_tokens_delta\": 171, \"session_id\": \"b9076d37-f6f3-47a4-8ece-4da444345a52\", \"uuid\": \"74ea40c9-ae20-4e1e-b3a8-5a5e9651fc5d\"}"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 1,
+   "exit": 1,
+   "subtype": "error_max_turns",
+   "turns": 31,
+   "cap_override": false,
+   "refusals": 29,
+   "releases": 30,
+   "seconds": 58.4,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"8040309c-6480-46b7-adba-3384b3d24778\", \"uuid\": \"f503579c-0585-4ccf-add8-3f675f548c48\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"8040309c-6480-46b7-adba-3384b3d24778\", \"uuid\": \"f05c4788-8fa5-4c8e-b5f7-ee5519677c90\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 231, \"estimated_tokens_delta\": 181, \"session_id\": \"8040309c-6480-46b7-adba-3384b3d24778\", \"uuid\": \"79f76ef1-b366-48d5-809e-a8d422aec986\"}"
+   ],
+   "stderr": ""
+  },
+  {
+   "rep": 2,
+   "exit": 1,
+   "subtype": "error_max_turns",
+   "turns": 31,
+   "cap_override": false,
+   "refusals": 29,
+   "releases": 30,
+   "seconds": 56.3,
+   "reply": "",
+   "system_events": [
+    "{\"type\": \"system\", \"subtype\": \"notification\", \"key\": \"stop-hook-error\", \"text\": \"Stop hook error occurred \\u00b7 ctrl+o to see\", \"priority\": \"immediate\", \"session_id\": \"04d26819-9426-48fd-931f-5f9f5befab84\", \"uuid\": \"92219155-1b53-47fb-8fa2-f14ec439fbc8\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 50, \"estimated_tokens_delta\": 50, \"session_id\": \"04d26819-9426-48fd-931f-5f9f5befab84\", \"uuid\": \"916f5fa0-38ec-4f15-8f15-2b43c76b7719\"}",
+    "{\"type\": \"system\", \"subtype\": \"thinking_tokens\", \"estimated_tokens\": 225, \"estimated_tokens_delta\": 175, \"session_id\": \"04d26819-9426-48fd-931f-5f9f5befab84\", \"uuid\": \"8003e22e-35f4-4eec-a024-3f37dafccd49\"}"
+   ],
+   "stderr": ""
+  }
+ ]
+}

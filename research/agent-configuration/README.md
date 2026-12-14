@@ -129,7 +129,24 @@ Active research. What exists today:
   only be read. 12 of the 27 agents have a point for every rule that can be guaranteed. From one measurement of the
   judged rules coded by two coders (kappa 0.47), and a formal model.
 
-  Question E006 is next.
+  **Question E006 is answered** (14 December 2026): [the foundation](E006-the-foundation/). A draft specification
+  turns E002 to E005 into requirements, each traced to its theorem or measurement:
+  - a rule document from which each rule's outcome follows;
+  - a placement by E004's table;
+  - gates that refuse until the rule holds, refuse when they cannot decide, and are never capped;
+  - models that may only add refusals;
+  - protection and receipts.
+
+  Reference code compiles it into Claude Code, with 26 tests. In a running agent, a rule about what is handed over
+  held on all four channels tested (0 of 20 breaches released) when written as a gate at the release. Written at the
+  tool call, it leaked on 15 of 20. Claude Code's end-of-turn hook turned out to be capped by default: in the final grid it
+  released one breach in five Write-tool trials. Its documented setting
+  lifts the cap, and the reference code sets it. A search found the same kind of
+  default cap in Amp and Grok Build, which E004 had missed. E004 and E005 now carry the correction: their counts hold
+  with the caps lifted, and with the defaults 10 agents, not 13, have a gate at the end of the turn. From one
+  measurement of 80 live runs and its pilots.
+
+  The two papers, one on configuration and one on enforcement, are next.
 
 ## Reproduce
 
@@ -276,6 +293,19 @@ python3 -I scripts/code_rewrite.py principles E003-what-are-the-use-cases/data/r
   export PATH="$bin:$PATH" && lake build && python3 -I check.py)
 ```
 
+For question E006, see the [placement checks](E006-the-foundation/CHECKS.md) and [retry proof](E006-the-foundation/formal/).
+The following commands run the reference code's tests, measurement M16, and E004's and E005's counts with the agents'
+default caps:
+
+```sh
+(cd E006-the-foundation/reference && python3 -I test_enforce.py)
+python3 -I scripts/live_release.py --out /tmp/m16.json --work /tmp/m16-work --reps 5   # needs `claude` signed in
+python3 -I scripts/live_release.py cap --cap default --out /tmp/m16-cap.json --work /tmp/m16-cap --reps 5
+python3 -I scripts/code_points.py table E004-which-rules-by-which-mechanism/data/points-coded-20261214.tsv \
+  006-what-must-a-standard-guarantee/data/mediation-agents-coded-20261214.tsv \
+  E003-what-are-the-use-cases/data/rules-coded-20261214.tsv E006-the-foundation/data/caps-default-20261214.tsv
+```
+
 Counts change daily; compare a rerun with the dated file in `data/`, not with a number in the text.
 
 ## The questions, in order
@@ -344,7 +374,7 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 | [E003](E003-what-are-the-use-cases/) | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | answered, 14 Dec 2026 |
 | [E004](E004-which-rules-by-which-mechanism/) | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | answered, 14 Dec 2026 |
 | [E005](E005-one-set-of-principles/) | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | answered, 14 Dec 2026 |
-| E006 | The foundation: a specification and reference code built from E001 to E005 | next |
+| [E006](E006-the-foundation/) | The foundation: a specification and reference code built from E001 to E005 | answered, 14 Dec 2026 |
 
 ## Method
 

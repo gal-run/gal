@@ -103,6 +103,16 @@ control, and E002 proved that a rule anchored to such an event cannot be enforce
 A's search of the 17 agents with a hook that keeps the agent working. They were not coded by coder B, and are listed
 with their quotes in [`data/points-caps-20261214.tsv`](data/points-caps-20261214.tsv).
 
+**Correction (question E006).** The search missed three caps, each set by default and each documented with a way to
+lift it:
+- Claude Code: 8 refusals in a row with no tool call in between, lifted by setting `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` to 0;
+- Amp: 5 in a row, lifted by the plugin on each result;
+- Grok Build: 5 per hook script, lifted by setting `loop_limit` to null.
+
+E006 found them after its measurement M16 saw Claude Code end a turn at its cap. With each cap lifted by its setting,
+the counts below hold. With the agents' defaults, 10 agents, not 13, have an uncapped gate at the end of the turn. See
+[E006, section 2.4](../E006-the-foundation/README.md#24-a-correction-to-e004-and-e005).
+
 ### 1.5 The formal model
 
 [`formal/Points.lean`](formal/Points.lean) builds on E002's model and proves what a gate at a release can enforce
@@ -257,7 +267,7 @@ Of E003's 104 exact rules:
 - 22 are about commands or reading, at the tool call.
 
 All 27 agents can be given the repository's host. 25 have a point that can refuse a call. Only 13 have an uncapped
-gate at the end of the turn, so the largest group of rules (the files, before the person receives them) is enforceable
+gate at the end of the turn (10 with the agents' default settings; see the correction in section 1.4), so the largest group of rules (the files, before the person receives them) is enforceable
 in only 13 agents.
 
 ### 5.3 What is measured, and what is argued
@@ -285,7 +295,7 @@ in only 13 agents.
   the disagreements came from coder B's six windows. They were settled for coder A only where a verbatim quote from
   the whole text supported the code. But the settling is the study's own.
 - **The caps were found by one coder.** An agent may have a cap its documentation does not state, which would move it
-  from 13 to the capped group.
+  from 13 to the capped group. E006 found three that the search missed (section 1.4).
 - **A gate at the end of the turn guarantees the handover, not the moments before.** A file breaking the rule can
   exist mid-turn, and another process can read it. For rules where that matters, the rule is about every state, and
   `between_releases_needs_every_action` applies.

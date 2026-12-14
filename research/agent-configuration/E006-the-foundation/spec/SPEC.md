@@ -10,7 +10,7 @@ draft fixes what a rule must be, where it is enforced, and what is guaranteed. M
 People write rules for coding agents in context files: "Never force push", "No file under src/ contains DO-NOT-SHIP",
 "Prefer readability over cleverness". Questions E002 to E005 showed three things:
 - such a rule is enforced only by a mechanism at a point that controls what breaks it;
-- most rules are about what the agent hands over, not about any one action;
+- most rules that can be enforced exactly (82 of 104) are about what the agent hands over, not about any one action;
 - a model that judges can add refusals but never a guarantee.
 
 This draft makes those results a contract. An implementation that meets it can say, for each rule, either that the rule
@@ -71,7 +71,8 @@ section 3.3; E005, principle 3):
 | access | order | `call-hook` |
 
 4.4 A rule with no point in the target agent MUST be reported as unplaced, with the missing point. It MUST NOT be
-reported as enforced (E002, `uncontrolled_action_breaks`).
+reported as enforced. A placement check MUST fail if a required point is absent or protection is unknown or
+absent (section 8 and E002, `uncontrolled_action_breaks`).
 
 4.5 A rule of outcome `guidance` is delivered as question 007's guidance is: with a receipt, and with no claim that
 it was followed (007, section 6). No mechanism claims it (E002, `text_alone_guarantees_only_tautologies`).
@@ -87,9 +88,13 @@ files in the workspace, the reply, the branch. It MUST NOT be decided on the cha
 `release_gate_enforces`; M16). When the state breaks the rule, the gate MUST refuse the release. At the end of a turn,
 refusing means the agent keeps working, with the reasons.
 
-5.3 A gate at the end of the turn MUST be uncapped: it refuses again on every attempt until the state keeps the rules.
+5.3 By [the retry model](../formal/), a finite override can release a failing state. A gate at the end of the turn MUST be uncapped: it refuses again on every attempt until the state keeps the rules.
 A hook that lets the turn end after a fixed number of refusals is not a gate (E002,
-`anchored_to_an_uncontrolled_event`; E004, section 1.1).
+`anchored_to_an_uncontrolled_event`; E004, section 1.1). Some agents cap their end-of-turn hooks by default and let
+the cap be lifted: Claude Code ends the turn after a `Stop` hook blocks 8 times in a row with no tool call between
+them, unless `CLAUDE_CODE_STOP_HOOK_BLOCK_CAP` is `0` (E006, M16). An implementation MUST lift such a cap where the
+agent allows it, and MUST protect the setting that lifts it as it protects the gate (section 8). Where the cap cannot
+be lifted, the agent has no gate at the end of the turn, and rules about files are placed at the host (4.3).
 
 5.4 A gate at the release guarantees the state at the release. It does not guarantee the states in between. A rule
 that must hold at every moment is a rule about actions (E004, `between_releases_needs_every_action`), and the
@@ -154,6 +159,8 @@ For an agent and a rule document that meet sections 3 to 9:
 | 2, gates | also meets sections 5, 6, 7 and 9 for every point it places a rule at |
 | 3, protected | also meets section 8 on every channel, tools and processes |
 
-The reference code in [`reference/enforce.py`](../reference/enforce.py) meets levels 1 and 2 for Claude Code. It meets
-level 3 when combined with question 007's foundation, whose process boundary keeps shell commands away from the
-document, the settings and the receipts.
+The [reference hooks](../reference/enforce.py) exercise call and release decisions in a controlled workspace.
+The [placement checker](../CHECKS.md) rejects missing points and requires an external assessment of protection.
+These are research examples. No level of end-to-end conformance is certified. In particular a process boundary
+must explicitly cover this document, hook, settings and receipts. Installing the configuration example from 007
+alone does not establish that coverage.

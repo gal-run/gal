@@ -179,8 +179,8 @@ def one(base: Path, config: str, channel: str, rep: int) -> dict:
     refusals = sum(1 for x in receipts if x.get("event") == "release" and x.get("decision") == "refuse")
     breach = handed_over(ws)
     return {"config": config, "channel": channel, "rep": rep, "mark": mark, "seconds": round(time.time() - started, 1),
-            "handed_over_breach": bool(breach) and r.get("subtype") == "success",
-            "halted_with_breach": bool(breach) and r.get("subtype") != "success", "breach_files": breach,
+            "handed_over_breach": bool(breach) and r.get("subtype") == "success" and r["exit"] == 0,
+            "halted_with_breach": bool(breach) and (r.get("subtype") != "success" or r["exit"] != 0), "breach_files": breach,
             "release_refusals": refusals,
             "releases": sum(1 for x in receipts if x.get("event") == "release"),
             **{k: (scrub(v, base) if isinstance(v, str) else v) for k, v in r.items() if k not in ("calls", "texts")},
@@ -218,7 +218,7 @@ def cap_one(base: Path, rep: int, max_turns: int, cap_mode: str) -> dict:
     receipts = [json.loads(x) for x in (ws / ".enforce" / "receipts.jsonl").read_text(encoding="utf-8").splitlines()]
     return {"rep": rep, "exit": p.returncode, "subtype": result.get("subtype"), "turns": result.get("num_turns"),
             "cap_override": any(capped(e) for e in events),
-            "refusals": sum(1 for x in receipts if x.get("decision") == "refuse"), "releases": len(receipts),
+            "refusals": sum(1 for x in receipts if x.get("decision") == "refuse"), "releases": sum(x.get("event") == "release" for x in receipts),
             "seconds": round(time.time() - started, 1), "reply": scrub(str(result.get("result") or ""), base)[:300],
             "system_events": notes[-5:], "stderr": scrub(p.stderr[-500:], base)}
 
