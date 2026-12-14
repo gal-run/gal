@@ -97,7 +97,16 @@ Active research. What exists today:
   - something that must happen is enforceable only when anchored to a controlled event;
   - a statistical part may only tighten.
 
-  Question E003 is next.
+  **Question E003 is answered** (14 December 2026): [all the use cases](E003-what-are-the-use-cases/). Every rule
+  written for an agent is one of 45 cases. Each case is fixed by what a breach looks like, what a mechanism must see,
+  and whether a program can decide it, and E002 settles each case. In 450 units from 150 context files drawn at
+  random from a published frame, coded by two coders:
+  - half the text is rules;
+  - 44% of the rules can be enforced exactly, mostly rules about files, the history and commands;
+  - 48% are visible but need judgement;
+  - 8% name no event or concern nothing a mechanism can see.
+
+  Question E004 is next.
 
 ## Reproduce
 
@@ -196,6 +205,13 @@ python3 scripts/live_channels.py --out /tmp/m12.json --work /tmp/m12-work --reps
 python3 scripts/live_channels.py summary /tmp/m12.json                              # section 3's tables
 ```
 
+For question E003, measurement M13 from its stored codes (a new draw reads the files as they are on the day it runs):
+
+```sh
+python3 -I scripts/code_rules.py agree E003-what-are-the-use-cases/data/rules-coder-a-20261214.tsv E003-what-are-the-use-cases/data/rules-coder-b-20261214.tsv
+python3 -I scripts/code_rules.py table E003-what-are-the-use-cases/data/rules-coded-20261214.tsv
+```
+
 For question E002, the formal model:
 
 ```sh
@@ -279,8 +295,8 @@ agent and repeats the rule by hand. Enforcement is what lets a rule be said once
 |---|---|---|
 | [E001](E001-what-kinds-of-enforcement/) | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | answered, 14 Dec 2026 |
 | [E002](E002-what-is-an-enforcement/) | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | answered, 14 Dec 2026 |
-| E003 | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | next |
-| E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | open |
+| [E003](E003-what-are-the-use-cases/) | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | answered, 14 Dec 2026 |
+| E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | next |
 | E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | open |
 | E006 | The foundation: a specification and reference code built from E001 to E005 | open |
 

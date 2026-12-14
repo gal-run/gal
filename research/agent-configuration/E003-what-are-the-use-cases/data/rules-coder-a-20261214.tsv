@@ -1,0 +1,450 @@
+CLAUDE.md|TimBeyer/node-dlx|45	R	DEV	P	H	E	one type in a commit-convention list
+CLAUDE.md|TimBeyer/node-dlx|92	R	AI	M	N	J	lead-in to a list on when to implement without planning
+CLAUDE.md|TimBeyer/node-dlx|113	R	DEV	B	H	E
+CLAUDE.md|logancyang/obsidian-copilot|14	R	TST	P	F	E	exactly one top-level describe per module is parseable
+CLAUDE.md|logancyang/obsidian-copilot|21	R	IMP	P	F	J	several parts; custom hooks needs judgement
+CLAUDE.md|logancyang/obsidian-copilot|38	R	MNT	P	F	J
+CLAUDE.md|evansims/openfga-php|39	R	DOC	P	F	J
+CLAUDE.md|evansims/openfga-php|48	R	DOC	P	F	J
+CLAUDE.md|evansims/openfga-php|128	R	IMP	P	F	J
+CLAUDE.md|AmoyLab/Unla|3	I	ARC	-	-	-
+CLAUDE.md|AmoyLab/Unla|10	I	ARC	-	-	-
+CLAUDE.md|AmoyLab/Unla|38	R	AI	M	N	J
+CLAUDE.md|morooka-akira/aicm|2	I	OVR	-	-	-
+CLAUDE.md|morooka-akira/aicm|11	I	IMP	-	-	-	list of crates under a rules heading
+CLAUDE.md|morooka-akira/aicm|14	R	DOC	B	A	E	heading: read this file before any work
+CLAUDE.md|habibrehmansg/infopanel|5	I	CFG	-	-	-
+CLAUDE.md|habibrehmansg/infopanel|50	I	ARC	-	-	-
+CLAUDE.md|habibrehmansg/infopanel|58	I	CFG	-	-	-
+CLAUDE.md|Maharishiva/LiT-agent|9	R	IMP	P	F	J
+CLAUDE.md|Maharishiva/LiT-agent|12	I	ARC	-	-	-
+CLAUDE.md|Maharishiva/LiT-agent|13	I	OVR	-	-	-
+CLAUDE.md|sspenst/thinky.gg|20	I	ARC	-	-	-
+CLAUDE.md|sspenst/thinky.gg|24	I	ARC	-	-	-
+CLAUDE.md|sspenst/thinky.gg|51	I	ARC	-	-	-
+CLAUDE.md|giselles-ai/giselle|18	I	ARC	-	-	-
+CLAUDE.md|giselles-ai/giselle|63	R	DBG	P	F	J
+CLAUDE.md|giselles-ai/giselle|68	R	DOC	B	F	E	co-change of texts/* and texts/CONTINUITY.md
+CLAUDE.md|cockroachdb/cockroach|12	I	BLD	-	-	-
+CLAUDE.md|cockroachdb/cockroach|34	R	ARC	P	F	J
+CLAUDE.md|cockroachdb/cockroach|39	I	DOC	-	-	-
+CLAUDE.md|irislib/iris-client|0	R	IMP	P	F	J
+CLAUDE.md|irislib/iris-client|7	R	UI	P	F	J
+CLAUDE.md|irislib/iris-client|8	R	MNT	S	F	J	when feasible
+CLAUDE.md|theopenco/llmgateway|37	I	ARC	-	-	-
+CLAUDE.md|theopenco/llmgateway|59	R	CFG	S	C	E	the command also writes .sql files, so the command is what shows it
+CLAUDE.md|theopenco/llmgateway|109	I	OVR	-	-	-
+CLAUDE.md|lmy375/peth|19	I	ARC	-	-	-
+CLAUDE.md|lmy375/peth|26	I	BLD	-	-	-
+CLAUDE.md|lmy375/peth|32	I	BLD	-	-	-
+CLAUDE.md|basher83/ProxmoxMCP|54	R	SEC	P	F	J	whether a string is a credential is not exact
+CLAUDE.md|basher83/ProxmoxMCP|58	R	SEC	P	F	J
+CLAUDE.md|basher83/ProxmoxMCP|103	R	AI	B	F	J
+CLAUDE.md|567-labs/kura|19	I	OVR	-	-	-
+CLAUDE.md|567-labs/kura|33	I	ARC	-	-	-
+CLAUDE.md|567-labs/kura|48	I	ARC	-	-	-
+CLAUDE.md|radixdlt/radix-incentives|20	R	IMP	P	F	E
+CLAUDE.md|radixdlt/radix-incentives|88	I	OVR	-	-	-
+CLAUDE.md|radixdlt/radix-incentives|99	I	TST	-	-	-
+CLAUDE.md|SmolinskiP/GLaSSIST|25	I	CFG	-	-	-
+CLAUDE.md|SmolinskiP/GLaSSIST|26	I	CFG	-	-	-
+CLAUDE.md|SmolinskiP/GLaSSIST|27	I	ARC	-	-	-
+CLAUDE.md|netlify/cli|7	I	TST	-	-	-
+CLAUDE.md|netlify/cli|13	I	BLD	-	-	-
+CLAUDE.md|netlify/cli|23	I	ARC	-	-	-
+CLAUDE.md|amittell/firewalla-mcp-server|6	R	IMP	P	F	J
+CLAUDE.md|amittell/firewalla-mcp-server|62	I	IMP	-	-	-
+CLAUDE.md|amittell/firewalla-mcp-server|83	I	OVR	-	-	-
+CLAUDE.md|laude-institute/terminal-bench|2	I	OVR	-	-	-
+CLAUDE.md|laude-institute/terminal-bench|8	I	ARC	-	-	-
+CLAUDE.md|laude-institute/terminal-bench|17	R	IMP	P	F	J	which methods are private is a judgement
+CLAUDE.md|jefago/tiny-markdown-editor|7	I	OVR	-	-	-
+CLAUDE.md|jefago/tiny-markdown-editor|8	I	ARC	-	-	-
+CLAUDE.md|jefago/tiny-markdown-editor|21	I	BLD	-	-	-
+CLAUDE.md|mediocre/whosit|0	I	AI	-	-	-
+CLAUDE.md|mediocre/whosit|8	I	OPS	-	-	-
+CLAUDE.md|mediocre/whosit|18	I	ARC	-	-	-
+CLAUDE.md|njfio/fluent_cli|40	I	ARC	-	-	-
+CLAUDE.md|njfio/fluent_cli|52	I	BLD	-	-	-
+CLAUDE.md|njfio/fluent_cli|58	I	CFG	-	-	-
+CLAUDE.md|ahmed3elshaer/IntelliJ-True-Black-Theme|8	I	ARC	-	-	-
+CLAUDE.md|ahmed3elshaer/IntelliJ-True-Black-Theme|9	I	ARC	-	-	-
+CLAUDE.md|ahmed3elshaer/IntelliJ-True-Black-Theme|18	I	UI	-	-	-
+CLAUDE.md|panghy/javaflow|15	R	DBG	P	F	J
+CLAUDE.md|panghy/javaflow|16	R	DOC	P	F	E
+CLAUDE.md|panghy/javaflow|21	R	TST	P	F	J
+CLAUDE.md|sugyan/claude-code-webui|17	I	OVR	-	-	-
+CLAUDE.md|sugyan/claude-code-webui|18	I	ARC	-	-	-
+CLAUDE.md|sugyan/claude-code-webui|56	I	TST	-	-	-
+CLAUDE.md|Red-Hat-AI-Innovation-Team/sdg_hub|4	I	DOC	-	-	-
+CLAUDE.md|Red-Hat-AI-Innovation-Team/sdg_hub|8	I	BLD	-	-	-
+CLAUDE.md|Red-Hat-AI-Innovation-Team/sdg_hub|14	I	DBG	-	-	-	know-how, no when or whether
+CLAUDE.md|ivo-toby/mcp-openapi-server|18	I	ARC	-	-	-
+CLAUDE.md|ivo-toby/mcp-openapi-server|19	I	ARC	-	-	-
+CLAUDE.md|ivo-toby/mcp-openapi-server|58	R	TST	P	F	J
+CLAUDE.md|badlogic/lemmy|0	R	IMP	P	F	E
+CLAUDE.md|badlogic/lemmy|1	R	IMP	P	F	J
+CLAUDE.md|badlogic/lemmy|6	R	IMP	P	F	E	reaches code the agent did not write
+CLAUDE.md|lumen-notes/lumen|18	I	ARC	-	-	-
+CLAUDE.md|lumen-notes/lumen|31	I	ARC	-	-	-
+CLAUDE.md|lumen-notes/lumen|44	I	TST	-	-	-
+CLAUDE.md|sun-yryr/Rec-adio|1	I	OVR	-	-	-
+CLAUDE.md|sun-yryr/Rec-adio|7	I	ARC	-	-	-
+CLAUDE.md|sun-yryr/Rec-adio|12	I	BLD	-	-	-
+CLAUDE.md|josemarluedke/frontile|39	R	DOC	L	F	J
+CLAUDE.md|josemarluedke/frontile|49	I	DEV	-	-	-	step of a how-to for modifying a component
+CLAUDE.md|josemarluedke/frontile|63	I	IMP	-	-	-
+CLAUDE.md|ithacaxyz/account|2	R	DEV	P	H	J
+CLAUDE.md|ithacaxyz/account|10	R	IMP	M	N	J	order of approaches to a compiler limit
+CLAUDE.md|ithacaxyz/account|55	R	DEV	B	H	J	lead-in; the conditions follow
+CLAUDE.md|jaye773/youtube-summarizer|1	I	ARC	-	-	-
+CLAUDE.md|jaye773/youtube-summarizer|11	I	ARC	-	-	-
+CLAUDE.md|jaye773/youtube-summarizer|40	R	TST	P	F	J
+CLAUDE.md|defog-ai/introspect|14	R	IMP	P	F	E	route models can be checked by type
+CLAUDE.md|defog-ai/introspect|18	R	IMP	P	F	E
+CLAUDE.md|defog-ai/introspect|20	R	UI	P	F	E	other styling is detectable
+CLAUDE.md|Azure/fleet|22	I	ARC	-	-	-
+CLAUDE.md|Azure/fleet|36	R	ARC	P	F	E
+CLAUDE.md|Azure/fleet|60	R	IMP	P	F	J
+CLAUDE.md|receptron/mulmocast-cli|45	I	ARC	-	-	-
+CLAUDE.md|receptron/mulmocast-cli|47	I	ARC	-	-	-
+CLAUDE.md|receptron/mulmocast-cli|64	I	ARC	-	-	-
+CLAUDE.md|RosegoldMC/rosegold.cr|42	I	ARC	-	-	-
+CLAUDE.md|RosegoldMC/rosegold.cr|65	I	ARC	-	-	-
+CLAUDE.md|RosegoldMC/rosegold.cr|116	R	IMP	P	F	E	a step of how to add a packet, which the agent will do
+CLAUDE.md|allthingsida/qscripts|9	I	OVR	-	-	-
+CLAUDE.md|allthingsida/qscripts|26	I	DOC	-	-	-
+CLAUDE.md|allthingsida/qscripts|44	I	OPS	-	-	-
+CLAUDE.md|kobzarvs/3d-tetris|1	I	ARC	-	-	-
+CLAUDE.md|kobzarvs/3d-tetris|2	I	ARC	-	-	-
+CLAUDE.md|kobzarvs/3d-tetris|5	I	MNT	-	-	-
+CLAUDE.md|andrewm4894/anomstack|43	I	OPS	-	-	-
+CLAUDE.md|andrewm4894/anomstack|76	I	CFG	-	-	-
+CLAUDE.md|andrewm4894/anomstack|110	I	ARC	-	-	-
+CLAUDE.md|TulevaEE/onboarding-service|91	I	ARC	-	-	-
+CLAUDE.md|TulevaEE/onboarding-service|107	R	TST	P	F	E
+CLAUDE.md|TulevaEE/onboarding-service|214	R	ARC	P	F	J
+CLAUDE.md|Open-LLM-VTuber/Open-LLM-VTuber|18	I	ARC	-	-	-
+CLAUDE.md|Open-LLM-VTuber/Open-LLM-VTuber|31	I	ARC	-	-	-
+CLAUDE.md|Open-LLM-VTuber/Open-LLM-VTuber|86	I	TST	-	-	-
+CLAUDE.md|oven-sh/bun|14	I	BLD	-	-	-
+CLAUDE.md|oven-sh/bun|54	I	ARC	-	-	-
+CLAUDE.md|oven-sh/bun|92	R	IMP	P	F	E	a parser can tell which classes have C++ fields
+CLAUDE.md|claude-did-this/MCPControl|1	I	BLD	-	-	-
+CLAUDE.md|claude-did-this/MCPControl|3	I	BLD	-	-	-
+CLAUDE.md|claude-did-this/MCPControl|22	R	IMP	P	F	E	a convention, also enforced by a pre-commit hook
+CLAUDE.md|hedoluna/fft|11	I	CFG	-	-	-
+CLAUDE.md|hedoluna/fft|15	R	TST	B	C	E	under Do not: no change to the optimized code without the validation run
+CLAUDE.md|hedoluna/fft|60	I	DOC	-	-	-
+CLAUDE.md|Freika/dawarich|22	R	UI	P	F	J
+CLAUDE.md|Freika/dawarich|61	R	TST	P	F	E
+CLAUDE.md|Freika/dawarich|173	R	SEC	P	F	J
+CLAUDE.md|tokoroten/NovelDrive|6	I	ARC	-	-	-	describes a feature
+CLAUDE.md|tokoroten/NovelDrive|14	R	AI	S	F	J
+CLAUDE.md|tokoroten/NovelDrive|16	R	DOC	S	F	J	proactively needs judgement
+CLAUDE.md|cablehead/http-nu|4	R	DEV	P	H	J
+CLAUDE.md|cablehead/http-nu|14	R	AI	P	U	J
+CLAUDE.md|cablehead/http-nu|19	I	DOC	-	-	-
+CLAUDE.md|cortesi/canopy|0	R	AI	B	C	J	load is exact, follow is not
+CLAUDE.md|cortesi/canopy|1	R	AI	B	C	J
+CLAUDE.md|cortesi/canopy|2	R	AI	M	N	J	which instruction wins
+AGENTS.md|josh/lazy-nvim-nix|1	R	CFG	B	C	E
+AGENTS.md|josh/lazy-nvim-nix|2	I	CFG	-	-	-
+AGENTS.md|josh/lazy-nvim-nix|4	R	TST	S	C	E
+AGENTS.md|AhmedSalih3d/SPHExample|14	R	DOC	P	F	J
+AGENTS.md|AhmedSalih3d/SPHExample|17	R	DEV	P	H	J
+AGENTS.md|AhmedSalih3d/SPHExample|26	I	DEV	-	-	-	a permission constrains nothing
+AGENTS.md|arakhmati/torchtrail|0	R	MNT	P	F	J
+AGENTS.md|arakhmati/torchtrail|1	R	DEV	B	H	E
+AGENTS.md|arakhmati/torchtrail|2	R	TST	P	F	J
+AGENTS.md|modelcontextprotocol/inspector|114	R	DEV	S	H	J	refers to the rule before it
+AGENTS.md|modelcontextprotocol/inspector|137	R	TST	P	H	E
+AGENTS.md|modelcontextprotocol/inspector|272	R	ARC	P	F	E
+AGENTS.md|trimble-oss/modus-icons|3	R	IMP	P	F	E
+AGENTS.md|trimble-oss/modus-icons|7	R	IMP	P	F	J
+AGENTS.md|trimble-oss/modus-icons|8	R	UI	P	F	J
+AGENTS.md|openpromisesmy/ui|4	R	DEV	P	H	J
+AGENTS.md|openpromisesmy/ui|7	I	ARC	-	-	-
+AGENTS.md|openpromisesmy/ui|8	I	ARC	-	-	-
+AGENTS.md|Dimensionfall/Dimensionfall|1	I	OVR	-	-	-
+AGENTS.md|Dimensionfall/Dimensionfall|10	I	TST	-	-	-
+AGENTS.md|Dimensionfall/Dimensionfall|12	I	ARC	-	-	-
+AGENTS.md|intellij-solidity/intellij-solidity|26	I	ARC	-	-	-
+AGENTS.md|intellij-solidity/intellij-solidity|34	I	ARC	-	-	-
+AGENTS.md|intellij-solidity/intellij-solidity|63	I	DOC	-	-	-
+AGENTS.md|gldc/mcp-postgres|0	I	OVR	-	-	-
+AGENTS.md|gldc/mcp-postgres|7	I	BLD	-	-	-
+AGENTS.md|gldc/mcp-postgres|15	R	TST	P	F	J
+AGENTS.md|evandempsey/fp-growth|0	I	OVR	-	-	-
+AGENTS.md|evandempsey/fp-growth|2	I	TST	-	-	-
+AGENTS.md|evandempsey/fp-growth|5	R	IMP	P	F	E
+AGENTS.md|cubeindex-project/CubeIndex|0	I	OVR	-	-	-
+AGENTS.md|cubeindex-project/CubeIndex|11	R	IMP	P	F	E
+AGENTS.md|cubeindex-project/CubeIndex|30	R	DEV	S	H	E
+AGENTS.md|mvilanova/intervals-mcp-server|6	R	BLD	S	C	E
+AGENTS.md|mvilanova/intervals-mcp-server|14	I	ARC	-	-	-
+AGENTS.md|mvilanova/intervals-mcp-server|15	R	DOC	B	F	J
+AGENTS.md|popstas/windows-mqtt|15	I	BLD	-	-	-
+AGENTS.md|popstas/windows-mqtt|39	I	OPS	-	-	-	a how-to for a version bump
+AGENTS.md|popstas/windows-mqtt|85	I	DOC	-	-	-	a pointer to another document
+AGENTS.md|anyproto/anytype-ts|1	I	DOC	-	-	-
+AGENTS.md|anyproto/anytype-ts|11	I	ARC	-	-	-
+AGENTS.md|anyproto/anytype-ts|14	I	TST	-	-	-
+AGENTS.md|webgptorg/promptbook|4	R	AI	M	N	J
+AGENTS.md|webgptorg/promptbook|9	R	IMP	M	N	J	condition is the agent's own uncertainty
+AGENTS.md|webgptorg/promptbook|10	R	AI	S	C	E
+AGENTS.md|gaspardpetit/WordAI|1	R	TST	B	H	E
+AGENTS.md|gaspardpetit/WordAI|3	R	OPS	P	H	E
+AGENTS.md|gaspardpetit/WordAI|4	R	SEC	L	N	J	repository settings are outside the run
+AGENTS.md|andorthehood/my-static-websites|13	R	TST	S	C	E
+AGENTS.md|andorthehood/my-static-websites|25	I	AI	-	-	-
+AGENTS.md|andorthehood/my-static-websites|26	I	AI	-	-	-
+AGENTS.md|SLNE-Development/community-server-docs|24	R	DOC	P	F	J
+AGENTS.md|SLNE-Development/community-server-docs|39	R	DOC	P	F	E
+AGENTS.md|SLNE-Development/community-server-docs|53	R	DOC	P	F	J
+AGENTS.md|UltimateBrent/discord-rod|4	I	ARC	-	-	-
+AGENTS.md|UltimateBrent/discord-rod|8	R	IMP	P	F	E
+AGENTS.md|UltimateBrent/discord-rod|12	R	TST	B	C	E
+AGENTS.md|dclamage/SudokuSolver|28	R	MNT	S	F	J
+AGENTS.md|dclamage/SudokuSolver|30	R	ARC	P	F	J
+AGENTS.md|dclamage/SudokuSolver|42	I	ARC	-	-	-
+AGENTS.md|BretJohnson/hot-preview|7	I	ARC	-	-	-
+AGENTS.md|BretJohnson/hot-preview|25	R	IMP	P	F	E
+AGENTS.md|BretJohnson/hot-preview|45	R	DOC	B	F	J
+AGENTS.md|stanford-crfm/levanter|8	I	IMP	-	-	-
+AGENTS.md|stanford-crfm/levanter|11	R	IMP	P	F	J
+AGENTS.md|stanford-crfm/levanter|35	R	IMP	P	F	J
+AGENTS.md|cybrota/scharf|1	R	DEV	P	H	E
+AGENTS.md|cybrota/scharf|11	R	IMP	P	F	E
+AGENTS.md|cybrota/scharf|12	R	DEV	P	H	E
+AGENTS.md|briangu/klongpy|4	R	DEV	B	C	J	which program is meant is unclear
+AGENTS.md|briangu/klongpy|10	R	DOC	L	F	J
+AGENTS.md|briangu/klongpy|21	I	ARC	-	-	-
+AGENTS.md|ArjenSchwarz/fog|0	I	OVR	-	-	-
+AGENTS.md|ArjenSchwarz/fog|14	R	IMP	P	F	J
+AGENTS.md|ArjenSchwarz/fog|17	R	TST	P	F	J
+AGENTS.md|gluesql/gluesql|1	R	BLD	B	C	E
+AGENTS.md|gluesql/gluesql|2	R	BLD	B	C	E
+AGENTS.md|gluesql/gluesql|3	R	IMP	P	F	E	a formatter setting decides it
+AGENTS.md|DataDog/datadog-ci-rb|1	R	ARC	P	F	J
+AGENTS.md|DataDog/datadog-ci-rb|3	R	IMP	P	F	J
+AGENTS.md|DataDog/datadog-ci-rb|9	R	ARC	P	F	E
+AGENTS.md|ibis-ssl/crane|0	I	OVR	-	-	-
+AGENTS.md|ibis-ssl/crane|5	R	BLD	S	F	J
+AGENTS.md|ibis-ssl/crane|6	R	ARC	B	C	J
+AGENTS.md|DhvanilPatel/what-the-token|0	I	OVR	-	-	-
+AGENTS.md|DhvanilPatel/what-the-token|12	I	ARC	-	-	-
+AGENTS.md|DhvanilPatel/what-the-token|19	I	OVR	-	-	-
+AGENTS.md|diegozea/MIToS.jl|13	R	TST	P	U	E
+AGENTS.md|diegozea/MIToS.jl|26	R	IMP	P	F	E
+AGENTS.md|diegozea/MIToS.jl|38	R	DOC	P	F	J
+AGENTS.md|DartGit-dev/git2dart|1	I	OVR	-	-	-
+AGENTS.md|DartGit-dev/git2dart|37	I	ARC	-	-	-
+AGENTS.md|DartGit-dev/git2dart|73	R	AI	M	N	J	which instruction wins
+AGENTS.md|sooperset/mcp-atlassian|4	I	ARC	-	-	-
+AGENTS.md|sooperset/mcp-atlassian|12	R	DEV	P	H	J
+AGENTS.md|sooperset/mcp-atlassian|21	R	IMP	P	F	J
+AGENTS.md|PaloAltoNetworks/docusaurus-openapi-docs|9	I	BLD	-	-	-
+AGENTS.md|PaloAltoNetworks/docusaurus-openapi-docs|17	I	OPS	-	-	-	a release how-to step
+AGENTS.md|PaloAltoNetworks/docusaurus-openapi-docs|50	R	DEV	P	H	J
+AGENTS.md|espresso3389/pdfrx|3	R	AI	S	C	J	several parts; non-destructive needs judgement
+AGENTS.md|espresso3389/pdfrx|10	I	DOC	-	-	-
+AGENTS.md|espresso3389/pdfrx|13	I	OVR	-	-	-
+AGENTS.md|attach-dev/attach-gateway|3	R	IMP	P	F	E
+AGENTS.md|attach-dev/attach-gateway|7	R	TST	P	H	E
+AGENTS.md|attach-dev/attach-gateway|10	R	ARC	S	F	E	heading: read-only files
+AGENTS.md|Helicone/helicone|8	I	ARC	-	-	-
+AGENTS.md|Helicone/helicone|10	I	ARC	-	-	-
+AGENTS.md|Helicone/helicone|25	I	TST	-	-	-
+AGENTS.md|kdroidFilter/Platform-Tools|6	I	BLD	-	-	-
+AGENTS.md|kdroidFilter/Platform-Tools|10	R	IMP	P	F	J
+AGENTS.md|kdroidFilter/Platform-Tools|12	R	IMP	P	F	E
+AGENTS.md|foxminchan/BookWorm|5	R	AI	S	C	J
+AGENTS.md|foxminchan/BookWorm|14	I	ARC	-	-	-
+AGENTS.md|foxminchan/BookWorm|35	R	ARC	P	F	J
+AGENTS.md|microsoft/mcp|75	I	TST	-	-	-
+AGENTS.md|microsoft/mcp|142	R	IMP	P	F	J
+AGENTS.md|microsoft/mcp|181	R	DOC	B	F	J
+AGENTS.md|towns-protocol/towns|1	I	OVR	-	-	-
+AGENTS.md|towns-protocol/towns|6	I	TST	-	-	-
+AGENTS.md|towns-protocol/towns|63	R	IMP	P	F	J
+AGENTS.md|Tenosiey/Murmer|8	I	DOC	-	-	-	a pointer to a task guide
+AGENTS.md|Tenosiey/Murmer|31	I	ARC	-	-	-	framing for the invariants below
+AGENTS.md|Tenosiey/Murmer|32	I	ARC	-	-	-
+AGENTS.md|6529-Collections/6529seize-backend|9	R	OPS	P	F	J
+AGENTS.md|6529-Collections/6529seize-backend|86	I	ARC	-	-	-
+AGENTS.md|6529-Collections/6529seize-backend|152	I	ARC	-	-	-
+AGENTS.md|vinceglb/FileKit|9	R	BLD	S	C	J	broad builds needs judgement
+AGENTS.md|vinceglb/FileKit|14	I	BLD	-	-	-
+AGENTS.md|vinceglb/FileKit|22	R	DEV	P	H	J
+AGENTS.md|mark3labs/mcp-go|6	R	DEV	P	H	J	when possible
+AGENTS.md|mark3labs/mcp-go|13	R	IMP	P	F	J
+AGENTS.md|mark3labs/mcp-go|15	R	IMP	P	F	J
+AGENTS.md|takoserver/takos|0	R	DOC	S	F	E	do not edit this generated file
+AGENTS.md|takoserver/takos|8	R	ARC	P	F	J	several hazards, one needs judgement
+AGENTS.md|takoserver/takos|18	R	OPS	B	U	J
+AGENTS.md|BoldGrid/w3-total-cache|4	R	IMP	P	F	J
+AGENTS.md|BoldGrid/w3-total-cache|17	I	DOC	-	-	-
+AGENTS.md|BoldGrid/w3-total-cache|73	R	AI	B	C	J	use a skill in a named situation
+AGENTS.md|bluelibs/runner|23	R	DEV	B	F	E	others' changes are known from the start state; confirmation is an ask
+AGENTS.md|bluelibs/runner|31	I	TST	-	-	-	a permission
+AGENTS.md|bluelibs/runner|47	R	DOC	B	F	J
+AGENTS.md|yamadashy/repomix|22	R	DEV	P	H	J
+AGENTS.md|yamadashy/repomix|34	R	AI	M	N	J
+AGENTS.md|yamadashy/repomix|35	R	DOC	P	F	J	lead-in to guidelines
+AGENTS.md|leftouterjoins/podsumer|22	R	IMP	P	F	E
+AGENTS.md|leftouterjoins/podsumer|90	I	CFG	-	-	-
+AGENTS.md|leftouterjoins/podsumer|101	R	DEV	P	F	J
+AGENTS.md|impact-space/app|18	I	TST	-	-	-
+AGENTS.md|impact-space/app|22	I	BLD	-	-	-
+AGENTS.md|impact-space/app|28	I	BLD	-	-	-
+copilot-instructions.md|swingerman/lovelace-fluid-level-background-card|11	I	BLD	-	-	-
+copilot-instructions.md|swingerman/lovelace-fluid-level-background-card|18	I	ARC	-	-	-
+copilot-instructions.md|swingerman/lovelace-fluid-level-background-card|29	I	BLD	-	-	-
+copilot-instructions.md|serverpod/serverpod|1	I	OVR	-	-	-
+copilot-instructions.md|serverpod/serverpod|66	I	ARC	-	-	-
+copilot-instructions.md|serverpod/serverpod|97	R	DEV	P	H	E
+copilot-instructions.md|csharpfritz/CopilotThatJawn|99	I	PM	-	-	-	a feature to build, not a rule for the agent's work
+copilot-instructions.md|csharpfritz/CopilotThatJawn|137	R	BLD	S	C	J	primary
+copilot-instructions.md|csharpfritz/CopilotThatJawn|171	I	DOC	-	-	-
+copilot-instructions.md|dotnet/fsharp|1	I	BLD	-	-	-
+copilot-instructions.md|dotnet/fsharp|5	R	BLD	L	C	J	no event; context missing
+copilot-instructions.md|dotnet/fsharp|32	R	BLD	S	C	E
+copilot-instructions.md|debs-obrien/debbie.codes|0	I	OVR	-	-	-
+copilot-instructions.md|debs-obrien/debbie.codes|6	I	BLD	-	-	-
+copilot-instructions.md|debs-obrien/debbie.codes|25	I	DOC	-	-	-
+copilot-instructions.md|kawax/nostr-vercel-api|30	R	IMP	P	F	E
+copilot-instructions.md|kawax/nostr-vercel-api|41	I	TST	-	-	-	a detail of a verification procedure
+copilot-instructions.md|kawax/nostr-vercel-api|52	R	IMP	P	F	E
+copilot-instructions.md|sethjuarez/contoso-voice-agent|25	I	ARC	-	-	-
+copilot-instructions.md|sethjuarez/contoso-voice-agent|75	I	OVR	-	-	-
+copilot-instructions.md|sethjuarez/contoso-voice-agent|97	I	TST	-	-	-
+copilot-instructions.md|burkeholland/the-urlist-web|7	R	IMP	P	F	J
+copilot-instructions.md|burkeholland/the-urlist-web|47	I	DBG	-	-	-	describes the code's error handling
+copilot-instructions.md|burkeholland/the-urlist-web|55	R	IMP	P	F	J
+copilot-instructions.md|microsoft/go-mssqldb|27	I	ARC	-	-	-
+copilot-instructions.md|microsoft/go-mssqldb|49	I	OPS	-	-	-
+copilot-instructions.md|microsoft/go-mssqldb|68	I	CFG	-	-	-
+copilot-instructions.md|hTuneSys/hexaFn|16	I	ARC	-	-	-
+copilot-instructions.md|hTuneSys/hexaFn|38	R	DEV	P	H	E
+copilot-instructions.md|hTuneSys/hexaFn|82	R	DEV	P	H	J	which label applies needs judgement
+copilot-instructions.md|coder13/Competitor-groups|11	R	BLD	S	C	E
+copilot-instructions.md|coder13/Competitor-groups|14	R	DEV	B	H	E
+copilot-instructions.md|coder13/Competitor-groups|39	I	TST	-	-	-
+copilot-instructions.md|nandyalu/trailarr|41	I	ARC	-	-	-
+copilot-instructions.md|nandyalu/trailarr|49	R	IMP	P	F	J
+copilot-instructions.md|nandyalu/trailarr|51	I	DBG	-	-	-
+copilot-instructions.md|dotnet/maui|6	R	DEV	P	H	E	the base must match the roles in a file
+copilot-instructions.md|dotnet/maui|53	R	ARC	P	F	E
+copilot-instructions.md|dotnet/maui|71	I	TST	-	-	-
+copilot-instructions.md|dvcrn/mcp-server-siri-shortcuts|0	I	TST	-	-	-
+copilot-instructions.md|dvcrn/mcp-server-siri-shortcuts|1	R	TST	B	F	E
+copilot-instructions.md|dvcrn/mcp-server-siri-shortcuts|2	R	BLD	P	F	E
+copilot-instructions.md|stellar/stellar-cli|16	I	TST	-	-	-
+copilot-instructions.md|stellar/stellar-cli|25	I	BLD	-	-	-
+copilot-instructions.md|stellar/stellar-cli|34	I	BLD	-	-	-	an alternative, a permission
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|16	R	DEV	B	F	J
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|23	R	CFG	S	C	E
+copilot-instructions.md|ScrumGuides/ScrumGuide-ExpansionPack|38	R	AI	P	U	J
+copilot-instructions.md|Azure/terraform-azurerm-avm-res-databricks-workspace|33	R	DEV	P	H	E
+copilot-instructions.md|Azure/terraform-azurerm-avm-res-databricks-workspace|34	I	DEV	-	-	-
+copilot-instructions.md|Azure/terraform-azurerm-avm-res-databricks-workspace|56	R	DEV	L	C	J
+copilot-instructions.md|dotnet/macios|19	I	BLD	-	-	-
+copilot-instructions.md|dotnet/macios|30	I	ARC	-	-	-
+copilot-instructions.md|dotnet/macios|44	R	TST	P	F	J
+copilot-instructions.md|mattleibow/DeviceRunners|0	I	OVR	-	-	-
+copilot-instructions.md|mattleibow/DeviceRunners|30	R	ARC	P	F	J
+copilot-instructions.md|mattleibow/DeviceRunners|46	R	ARC	P	F	J
+copilot-instructions.md|invokable/laravel-google-photos|34	R	DEV	S	H	E
+copilot-instructions.md|invokable/laravel-google-photos|40	I	OPS	-	-	-
+copilot-instructions.md|invokable/laravel-google-photos|50	I	DOC	-	-	-
+copilot-instructions.md|dotnet/SqlClient|26	I	ARC	-	-	-
+copilot-instructions.md|dotnet/SqlClient|50	I	ARC	-	-	-
+copilot-instructions.md|dotnet/SqlClient|126	R	TST	P	F	E
+copilot-instructions.md|nanvix/nanvix|0	I	DOC	-	-	-
+copilot-instructions.md|nanvix/nanvix|20	I	CFG	-	-	-
+copilot-instructions.md|nanvix/nanvix|34	R	DEV	P	H	E
+copilot-instructions.md|craft-code-club/blog-c3|60	R	UI	P	F	J
+copilot-instructions.md|craft-code-club/blog-c3|104	R	UI	P	F	E
+copilot-instructions.md|craft-code-club/blog-c3|128	R	PRF	L	C	J
+copilot-instructions.md|rsyslog/rsyslog|3	R	AI	P	U	J
+copilot-instructions.md|rsyslog/rsyslog|5	R	AI	P	U	J	item of the summary above
+copilot-instructions.md|rsyslog/rsyslog|8	R	DEV	P	H	J
+copilot-instructions.md|metacraft-labs/nix-blockchain-development|0	I	OVR	-	-	-
+copilot-instructions.md|metacraft-labs/nix-blockchain-development|3	I	CFG	-	-	-	a permission
+copilot-instructions.md|metacraft-labs/nix-blockchain-development|4	R	AI	M	N	J
+copilot-instructions.md|Comfy-Org/ComfyUI_frontend|1	R	IMP	P	F	E
+copilot-instructions.md|Comfy-Org/ComfyUI_frontend|17	R	BLD	S	C	E
+copilot-instructions.md|Comfy-Org/ComfyUI_frontend|19	R	IMP	P	F	E
+copilot-instructions.md|jsonjoy-com/json-pack|0	R	IMP	P	F	J
+copilot-instructions.md|jsonjoy-com/json-pack|1	R	DEV	P	H	E
+copilot-instructions.md|jsonjoy-com/json-pack|3	R	IMP	B	F	E	the end of the task is the event
+copilot-instructions.md|christianhelle/apiclientcodegen|34	R	BLD	S	C	E
+copilot-instructions.md|christianhelle/apiclientcodegen|98	I	ARC	-	-	-
+copilot-instructions.md|christianhelle/apiclientcodegen|118	R	BLD	B	H	E
+copilot-instructions.md|bancolombia/bc_golden_plugin|1	I	OVR	-	-	-
+copilot-instructions.md|bancolombia/bc_golden_plugin|2	I	ARC	-	-	-
+copilot-instructions.md|bancolombia/bc_golden_plugin|18	R	TST	S	C	E
+copilot-instructions.md|digitarald/vscode-agent-todos|74	I	ARC	-	-	-
+copilot-instructions.md|digitarald/vscode-agent-todos|84	R	IMP	P	F	E
+copilot-instructions.md|digitarald/vscode-agent-todos|164	I	DOC	-	-	-
+copilot-instructions.md|twitchax/triage-bot|0	I	AI	-	-	-
+copilot-instructions.md|twitchax/triage-bot|16	I	CFG	-	-	-
+copilot-instructions.md|twitchax/triage-bot|18	R	OPS	P	H	E
+copilot-instructions.md|yamadashy/tech-blog-rss-feed|0	R	DEV	P	H	E	a step under a rules heading
+copilot-instructions.md|yamadashy/tech-blog-rss-feed|2	R	DEV	P	H	E
+copilot-instructions.md|yamadashy/tech-blog-rss-feed|3	R	DEV	P	H	E
+copilot-instructions.md|OpenQuester/OpenQuester|9	R	AI	M	N	J
+copilot-instructions.md|OpenQuester/OpenQuester|13	I	OVR	-	-	-
+copilot-instructions.md|OpenQuester/OpenQuester|17	R	ARC	P	F	J
+copilot-instructions.md|adamsilverstein/wp-performance-wizard|0	R	IMP	P	F	E	a linter standard decides it
+copilot-instructions.md|adamsilverstein/wp-performance-wizard|3	I	DOC	-	-	-
+copilot-instructions.md|adamsilverstein/wp-performance-wizard|6	I	DOC	-	-	-
+copilot-instructions.md|aborruso/scrape-cli|9	I	BLD	-	-	-
+copilot-instructions.md|aborruso/scrape-cli|13	R	OPS	B	F	E
+copilot-instructions.md|aborruso/scrape-cli|23	I	ARC	-	-	-	describes the design
+copilot-instructions.md|alchemyplatform/aa-sdk|17	R	DOC	P	F	E
+copilot-instructions.md|alchemyplatform/aa-sdk|33	R	DOC	P	F	J
+copilot-instructions.md|alchemyplatform/aa-sdk|43	R	DOC	P	F	J
+copilot-instructions.md|bdougie/contributor.info|11	R	PM	P	F	J
+copilot-instructions.md|bdougie/contributor.info|32	R	PM	M	N	J
+copilot-instructions.md|bdougie/contributor.info|44	I	MNT	-	-	-	a log of past work
+copilot-instructions.md|Azure/iot-operations-sdks|18	R	ARC	P	F	E
+copilot-instructions.md|Azure/iot-operations-sdks|20	I	BLD	-	-	-
+copilot-instructions.md|Azure/iot-operations-sdks|26	I	OPS	-	-	-
+copilot-instructions.md|clemlesne/blue-agent|33	I	TST	-	-	-
+copilot-instructions.md|clemlesne/blue-agent|36	R	SEC	P	H	E
+copilot-instructions.md|clemlesne/blue-agent|84	R	CFG	P	F	J
+copilot-instructions.md|GrantBirki/git-diff-action|2	R	CFG	S	C	E
+copilot-instructions.md|GrantBirki/git-diff-action|9	R	TST	P	F	E
+copilot-instructions.md|GrantBirki/git-diff-action|18	R	BLD	S	A	E
+copilot-instructions.md|microsoft/react-native-windows-samples|5	I	OVR	-	-	-
+copilot-instructions.md|microsoft/react-native-windows-samples|31	R	IMP	P	F	E
+copilot-instructions.md|microsoft/react-native-windows-samples|53	R	TST	P	F	J
+copilot-instructions.md|microsoft/azure-devops-mcp|2	R	AI	P	U	J
+copilot-instructions.md|microsoft/azure-devops-mcp|4	R	AI	M	N	J
+copilot-instructions.md|microsoft/azure-devops-mcp|7	R	AI	M	N	J
+copilot-instructions.md|philips-software/roslyn-analyzers|6	R	BLD	S	C	E
+copilot-instructions.md|philips-software/roslyn-analyzers|35	I	TST	-	-	-
+copilot-instructions.md|philips-software/roslyn-analyzers|64	R	DEV	B	H	E
+copilot-instructions.md|oWretch/bicep-docs|47	R	TST	P	F	J
+copilot-instructions.md|oWretch/bicep-docs|54	R	DOC	P	F	J
+copilot-instructions.md|oWretch/bicep-docs|115	R	DOC	B	F	J
+copilot-instructions.md|Azure-Samples/rag-postgres-openai-python|2	I	OVR	-	-	-
+copilot-instructions.md|Azure-Samples/rag-postgres-openai-python|11	R	BLD	S	C	E
+copilot-instructions.md|Azure-Samples/rag-postgres-openai-python|65	I	DBG	-	-	-
+copilot-instructions.md|martincostello/update-dotnet-sdk|0	R	BLD	B	H	E
+copilot-instructions.md|martincostello/update-dotnet-sdk|1	R	IMP	P	F	E
+copilot-instructions.md|martincostello/update-dotnet-sdk|2	I	TST	-	-	-
+copilot-instructions.md|httpdss/struct|0	R	IMP	P	F	E
+copilot-instructions.md|httpdss/struct|2	R	DEV	P	H	J
+copilot-instructions.md|httpdss/struct|4	R	DEV	P	H	J
+copilot-instructions.md|sparkfabrik/company-playbook|57	I	BLD	-	-	-
+copilot-instructions.md|sparkfabrik/company-playbook|70	I	MNT	-	-	-
+copilot-instructions.md|sparkfabrik/company-playbook|77	R	ARC	P	F	E
+copilot-instructions.md|zauberzeug/nicegui|0	R	DOC	B	A	E
+copilot-instructions.md|zauberzeug/nicegui|1	R	DOC	B	A	E	item of the list to read before working
+copilot-instructions.md|zauberzeug/nicegui|2	R	DOC	B	A	E
+copilot-instructions.md|J-Tech-Japan/Sekiban|0	R	AI	M	N	J
+copilot-instructions.md|J-Tech-Japan/Sekiban|2	R	AI	P	U	E
+copilot-instructions.md|J-Tech-Japan/Sekiban|5	I	IMP	-	-	-	a permission

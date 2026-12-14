@@ -1,0 +1,3349 @@
+{
+ "started": "2026-12-14T11:34:26Z",
+ "frame": {
+  "repository": "https://github.com/woraamy/Agent-Context-File-Analysis",
+  "commit": "77b16a9a53c99efcda1c98c98c4afcd807f7227c",
+  "folder": "datasets/original"
+ },
+ "frame_files": {
+  "CLAUDE.md": 922,
+  "AGENTS.md": 694,
+  "copilot-instructions.md": 687
+ },
+ "seed": "E003-20261214",
+ "per_kind": 50,
+ "per_file": 3,
+ "kinds": {
+  "CLAUDE.md": {
+   "tried": 73,
+   "found": 50,
+   "attrition": {
+    "fewer than 3 units": 8,
+    "deleted since the frame was made": 11,
+    "no commit (HTTP 404)": 4
+   }
+  },
+  "AGENTS.md": {
+   "tried": 55,
+   "found": 50,
+   "attrition": {
+    "no commit (HTTP 404)": 2,
+    "deleted since the frame was made": 1,
+    "file no longer present": 1,
+    "fewer than 3 units": 1
+   }
+  },
+  "copilot-instructions.md": {
+   "tried": 72,
+   "found": 50,
+   "attrition": {
+    "fewer than 3 units": 5,
+    "deleted since the frame was made": 16,
+    "file no longer present": 1
+   }
+  }
+ },
+ "files": [
+  {
+   "kind": "CLAUDE.md",
+   "repository": "TimBeyer/node-dlx",
+   "path": "CLAUDE.md",
+   "commit": "c4d5269042516d70b39945dcf28733f6a6fec09c",
+   "sha256": "f163d63dd6a2d7a6abad1988e10f7ccfe784e752f3839c6d5200a4368263db74",
+   "units_total": 118,
+   "units": [
+    {
+     "index": 45,
+     "line": 76
+    },
+    {
+     "index": 92,
+     "line": 158
+    },
+    {
+     "index": 113,
+     "line": 190
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "logancyang/obsidian-copilot",
+   "path": "CLAUDE.md",
+   "commit": "19951f8c572c9fd426c680df4a4ed49aae75bada",
+   "sha256": "acb3010ea36720f8ea4b095f09c850170b2413bb868b4f9a2ba3cd63a97bc1c8",
+   "units_total": 49,
+   "units": [
+    {
+     "index": 14,
+     "line": 25
+    },
+    {
+     "index": 21,
+     "line": 32
+    },
+    {
+     "index": 38,
+     "line": 80
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "evansims/openfga-php",
+   "path": "CLAUDE.md",
+   "commit": "c2b378be3f21f24a3bd503a6212fd3cae00abc2a",
+   "sha256": "11aac74ed0f9e79ce251970d4d68aa7ff9294cd5199f597f4b9450999385d75f",
+   "units_total": 157,
+   "units": [
+    {
+     "index": 39,
+     "line": 100
+    },
+    {
+     "index": 48,
+     "line": 112
+    },
+    {
+     "index": 128,
+     "line": 361
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "AmoyLab/Unla",
+   "path": "CLAUDE.md",
+   "commit": "5c700700e20b7cb2dfd4ec00bc240299f7ffbd2d",
+   "sha256": "d56eef6bb26e51a36950b84113c4c33d4febcb0629c4920529ef1bbfac9cdf40",
+   "units_total": 53,
+   "units": [
+    {
+     "index": 3,
+     "line": 10
+    },
+    {
+     "index": 10,
+     "line": 63
+    },
+    {
+     "index": 38,
+     "line": 107
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "morooka-akira/aicm",
+   "path": "CLAUDE.md",
+   "commit": "8ecb320bbb21dd6340feac661eb5707bd690c004",
+   "sha256": "0d2134dc4aee93d080c33aea27f14957c38905ac29be383109a7659f73bf5764",
+   "units_total": 15,
+   "units": [
+    {
+     "index": 2,
+     "line": 16
+    },
+    {
+     "index": 11,
+     "line": 163
+    },
+    {
+     "index": 14,
+     "line": 180
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "habibrehmansg/infopanel",
+   "path": "CLAUDE.md",
+   "commit": "3d25ada3a68eb68ab9328a5d7be38fe9a5e3e9c4",
+   "sha256": "f50ba31c54e7afaaa778a0d9e88d0ff0215483a2a81e52598c9e44e435c18b97",
+   "units_total": 78,
+   "units": [
+    {
+     "index": 5,
+     "line": 46
+    },
+    {
+     "index": 50,
+     "line": 178
+    },
+    {
+     "index": 58,
+     "line": 189
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "Maharishiva/LiT-agent",
+   "path": "CLAUDE.md",
+   "commit": "69e07f97ab1a0c09167cda7dd48ea139ff62fd55",
+   "sha256": "0c7e8794a2b035e9463505d40563a93f666ff0af497454bdc957ce4b4a3a34ce",
+   "units_total": 14,
+   "units": [
+    {
+     "index": 9,
+     "line": 15
+    },
+    {
+     "index": 12,
+     "line": 20
+    },
+    {
+     "index": 13,
+     "line": 21
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "sspenst/thinky.gg",
+   "path": "CLAUDE.md",
+   "commit": "7044990271210e48dcc375c019b0ba2eac6eac76",
+   "sha256": "d8424e918fea60a7d919b8baec1875977e99b9184669bc122b5fbc4ddd20691b",
+   "units_total": 57,
+   "units": [
+    {
+     "index": 20,
+     "line": 40
+    },
+    {
+     "index": 24,
+     "line": 46
+    },
+    {
+     "index": 51,
+     "line": 96
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "giselles-ai/giselle",
+   "path": "CLAUDE.md",
+   "commit": "1d78e184f6daaa434b99b44d6632b4c3da55af54",
+   "sha256": "bac9aad49b3907986d45aa188d193ca0444ee66268d8a2b898104498949826fb",
+   "units_total": 80,
+   "units": [
+    {
+     "index": 18,
+     "line": 53
+    },
+    {
+     "index": 63,
+     "line": 296
+    },
+    {
+     "index": 68,
+     "line": 313
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "cockroachdb/cockroach",
+   "path": "CLAUDE.md",
+   "commit": "e30af0ccda0a21d4f18f6935efd70158a1fa9de2",
+   "sha256": "e46e30e642be881732524c4b208fecd38333bb437ce44efa23edf3b662d7ebce",
+   "units_total": 57,
+   "units": [
+    {
+     "index": 12,
+     "line": 60
+    },
+    {
+     "index": 34,
+     "line": 117
+    },
+    {
+     "index": 39,
+     "line": 130
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "irislib/iris-client",
+   "path": "CLAUDE.md",
+   "commit": "b1542e819f683cb121a2c2077d7d7637861f55e5",
+   "sha256": "b08cf78726d7aa2ca533f8030e5ef20948c584782ba03a90a1a2365fd6e07156",
+   "units_total": 9,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 7,
+     "line": 10
+    },
+    {
+     "index": 8,
+     "line": 11
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "theopenco/llmgateway",
+   "path": "CLAUDE.md",
+   "commit": "0b81c3b944b14629f753fc50fbc4b950aaa1c3b7",
+   "sha256": "b67a4bf8621cb36402a3f99601a009c39082688ba61e2076cb7014b68f426fa2",
+   "units_total": 126,
+   "units": [
+    {
+     "index": 37,
+     "line": 80
+    },
+    {
+     "index": 59,
+     "line": 123
+    },
+    {
+     "index": 109,
+     "line": 199
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "lmy375/peth",
+   "path": "CLAUDE.md",
+   "commit": "73b20300560b178935e7bb8a3edc4e5f6070254b",
+   "sha256": "08ed392fbadbbe0db1ca553c7016959beea597d32c2a8e9a59f49f95d0b816e5",
+   "units_total": 38,
+   "units": [
+    {
+     "index": 19,
+     "line": 61
+    },
+    {
+     "index": 26,
+     "line": 76
+    },
+    {
+     "index": 32,
+     "line": 94
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "basher83/ProxmoxMCP",
+   "path": "CLAUDE.md",
+   "commit": "cbf73be9454b4599aeb8c43ae5ee883bbc889567",
+   "sha256": "109e23fdd43818d1c772b0658f909078d6b0bcc088c3bd2b0e4b5a374f3babff",
+   "units_total": 139,
+   "units": [
+    {
+     "index": 54,
+     "line": 644
+    },
+    {
+     "index": 58,
+     "line": 648
+    },
+    {
+     "index": 103,
+     "line": 850
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "567-labs/kura",
+   "path": "CLAUDE.md",
+   "commit": "70ea46a581a7540c4222bf77227e8a431631aabc",
+   "sha256": "81aa0faeffd85c80a410941fe94fa1195ac9d2edb01eaaf61e3f4c6f9d34bb5c",
+   "units_total": 56,
+   "units": [
+    {
+     "index": 19,
+     "line": 150
+    },
+    {
+     "index": 33,
+     "line": 174
+    },
+    {
+     "index": 48,
+     "line": 201
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "radixdlt/radix-incentives",
+   "path": "CLAUDE.md",
+   "commit": "f07698c95c80178e1ace011de44f91ad833b936a",
+   "sha256": "aff5bb56725aff2fee2a48083cd0ce3b0a759f533e854ca8f9b26ac6f20c684d",
+   "units_total": 121,
+   "units": [
+    {
+     "index": 20,
+     "line": 97
+    },
+    {
+     "index": 88,
+     "line": 336
+    },
+    {
+     "index": 99,
+     "line": 355
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "SmolinskiP/GLaSSIST",
+   "path": "CLAUDE.md",
+   "commit": "d2a9b7c212ed15930a5045a36e8af3ea2b94cab3",
+   "sha256": "82ca7d57f4c7c42d18c1e3723cc926642270352e02b245d92a9dd6e823f28d85",
+   "units_total": 35,
+   "units": [
+    {
+     "index": 25,
+     "line": 86
+    },
+    {
+     "index": 26,
+     "line": 87
+    },
+    {
+     "index": 27,
+     "line": 88
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "netlify/cli",
+   "path": "CLAUDE.md",
+   "commit": "ab30265076409e7f3324dc24db3b5cf179dca45a",
+   "sha256": "e6227dfe9ce3fb758e73c96906d4dbaea0cb2cea5d7c0c215cb326c4c37f4ce6",
+   "units_total": 84,
+   "units": [
+    {
+     "index": 7,
+     "line": 18
+    },
+    {
+     "index": 13,
+     "line": 27
+    },
+    {
+     "index": 23,
+     "line": 51
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "amittell/firewalla-mcp-server",
+   "path": "CLAUDE.md",
+   "commit": "29df9fd4e696133d5acfcd31e9c9147862e25504",
+   "sha256": "ccba34b6fc26f20b1ecad5fea7335fe3f8675f2a11213bb825101a70adb1c478",
+   "units_total": 170,
+   "units": [
+    {
+     "index": 6,
+     "line": 14
+    },
+    {
+     "index": 62,
+     "line": 211
+    },
+    {
+     "index": 83,
+     "line": 306
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "laude-institute/terminal-bench",
+   "path": "CLAUDE.md",
+   "commit": "b98905e025b60467902f8fe976ce5a33b8d65e46",
+   "sha256": "ef5031f6f33b6d72735b5493eed4f98354acbe96c2fc02636f5134a4767a4916",
+   "units_total": 41,
+   "units": [
+    {
+     "index": 2,
+     "line": 7
+    },
+    {
+     "index": 8,
+     "line": 18
+    },
+    {
+     "index": 17,
+     "line": 77
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "jefago/tiny-markdown-editor",
+   "path": "CLAUDE.md",
+   "commit": "3e6f3a7f982c94e43c13395b9cd35a1a1ba63f7b",
+   "sha256": "4409cf37b7980998bc7fe2a48be591946eb9634e6ea96cc611f3926e5719668a",
+   "units_total": 49,
+   "units": [
+    {
+     "index": 7,
+     "line": 16
+    },
+    {
+     "index": 8,
+     "line": 20
+    },
+    {
+     "index": 21,
+     "line": 38
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "mediocre/whosit",
+   "path": "CLAUDE.md",
+   "commit": "6bc2e471fa94abf06c8198972b8098abae250606",
+   "sha256": "58f4350806d2df7ee0a58cc6bb05fc1262a4e540ec7602b8128a4b1969e4cdc5",
+   "units_total": 31,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 8,
+     "line": 21
+    },
+    {
+     "index": 18,
+     "line": 43
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "njfio/fluent_cli",
+   "path": "CLAUDE.md",
+   "commit": "576d149ac5cab36debff03a5dbe5d70dedcee594",
+   "sha256": "e7cc0792c8bcde855cc35e0360576b2dae056fd1345fee289747e801e1d364ad",
+   "units_total": 59,
+   "units": [
+    {
+     "index": 40,
+     "line": 166
+    },
+    {
+     "index": 52,
+     "line": 187
+    },
+    {
+     "index": 58,
+     "line": 197
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "ahmed3elshaer/IntelliJ-True-Black-Theme",
+   "path": "CLAUDE.md",
+   "commit": "24abedf9368a1f7146fa308dcc2509564e9e9593",
+   "sha256": "2af4192a3b54cae18b55601bd91cfb9f80b29513295ca43897d03bf37b188146",
+   "units_total": 25,
+   "units": [
+    {
+     "index": 8,
+     "line": 48
+    },
+    {
+     "index": 9,
+     "line": 49
+    },
+    {
+     "index": 18,
+     "line": 61
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "panghy/javaflow",
+   "path": "CLAUDE.md",
+   "commit": "115e245ffac5c0f2f7af1b795d4b408e05e19089",
+   "sha256": "878ea5cf39f8df95282583b79f20bc01372c398594d240bec655f35e0384aedb",
+   "units_total": 28,
+   "units": [
+    {
+     "index": 15,
+     "line": 27
+    },
+    {
+     "index": 16,
+     "line": 31
+    },
+    {
+     "index": 21,
+     "line": 39
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "sugyan/claude-code-webui",
+   "path": "CLAUDE.md",
+   "commit": "04aece1f3fce8d7d418defda6f1625b87165870f",
+   "sha256": "c1b49e309dd4362da3cad7b288fb293470ac114ad9bb1453e21f2d96414e3f85",
+   "units_total": 85,
+   "units": [
+    {
+     "index": 17,
+     "line": 49
+    },
+    {
+     "index": 18,
+     "line": 53
+    },
+    {
+     "index": 56,
+     "line": 210
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "Red-Hat-AI-Innovation-Team/sdg_hub",
+   "path": "CLAUDE.md",
+   "commit": "18a159ceb07d5b4a4d005788ed4ea3644c148dba",
+   "sha256": "d883015c2fa7d429b3f5258ef94983e66570ab37a5325a2c345d44e28290786e",
+   "units_total": 18,
+   "units": [
+    {
+     "index": 4,
+     "line": 26
+    },
+    {
+     "index": 8,
+     "line": 74
+    },
+    {
+     "index": 14,
+     "line": 84
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "ivo-toby/mcp-openapi-server",
+   "path": "CLAUDE.md",
+   "commit": "30f1dbc94fddfe8082a2ffc0eab4725273ab17ba",
+   "sha256": "c45c9b2ff748c34a0ce2614c9217c757bb29e8abb4c4d4fcdf61066b34451faa",
+   "units_total": 92,
+   "units": [
+    {
+     "index": 18,
+     "line": 74
+    },
+    {
+     "index": 19,
+     "line": 75
+    },
+    {
+     "index": 58,
+     "line": 156
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "badlogic/lemmy",
+   "path": "CLAUDE.md",
+   "commit": "263f6e1e19bfc399d155aa95541a94ff75f3602d",
+   "sha256": "03cce9825b1125c5d123a7f8795f8a79e36d32fd56f8b852b74a5328ce00409e",
+   "units_total": 7,
+   "units": [
+    {
+     "index": 0,
+     "line": 1
+    },
+    {
+     "index": 1,
+     "line": 1
+    },
+    {
+     "index": 6,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "lumen-notes/lumen",
+   "path": "CLAUDE.md",
+   "commit": "5fca4d921dfe9de296f41d2b905b1fcd52951ae4",
+   "sha256": "0b0f6f9388bf4c68821f1f5b36f598a6b5459f34761063f65aebf1f59bacfecf",
+   "units_total": 57,
+   "units": [
+    {
+     "index": 18,
+     "line": 48
+    },
+    {
+     "index": 31,
+     "line": 67
+    },
+    {
+     "index": 44,
+     "line": 88
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "sun-yryr/Rec-adio",
+   "path": "CLAUDE.md",
+   "commit": "03d07fc484a8dadf100a60cc5cee6bc202831e82",
+   "sha256": "2a799ea9ea17882bcf49bc20c38dba1b2a1520f9c6380ed4b0fbccecb898a4bc",
+   "units_total": 15,
+   "units": [
+    {
+     "index": 1,
+     "line": 11
+    },
+    {
+     "index": 7,
+     "line": 66
+    },
+    {
+     "index": 12,
+     "line": 83
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "josemarluedke/frontile",
+   "path": "CLAUDE.md",
+   "commit": "f3761832e361c1df60ad1e45a9e6f44d57ac0064",
+   "sha256": "89f1893b023992ffd323f6aca538f46bce588e885f49f3d87ce6080aa24fd923",
+   "units_total": 64,
+   "units": [
+    {
+     "index": 39,
+     "line": 186
+    },
+    {
+     "index": 49,
+     "line": 205
+    },
+    {
+     "index": 63,
+     "line": 240
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "ithacaxyz/account",
+   "path": "CLAUDE.md",
+   "commit": "05186c72c834cefe9adfe685c3af7224829f9d28",
+   "sha256": "88491478ff6d9ff7e3300bafa9b44888fde9f1971dcdc85ad329df8978d37de4",
+   "units_total": 123,
+   "units": [
+    {
+     "index": 2,
+     "line": 19
+    },
+    {
+     "index": 10,
+     "line": 34
+    },
+    {
+     "index": 55,
+     "line": 201
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "jaye773/youtube-summarizer",
+   "path": "CLAUDE.md",
+   "commit": "eba1281f8d77a5d275128c8dda0e32c046656788",
+   "sha256": "f65e1beaf5cb9a309b9c59d393bbed82112c689994c6930d1732039db7e1f4fb",
+   "units_total": 52,
+   "units": [
+    {
+     "index": 1,
+     "line": 5
+    },
+    {
+     "index": 11,
+     "line": 34
+    },
+    {
+     "index": 40,
+     "line": 107
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "defog-ai/introspect",
+   "path": "CLAUDE.md",
+   "commit": "ad0485f7f3dbafe4aff08287a0964d7f8d754906",
+   "sha256": "2f8dc1751178fbfa2fbe38b585e768eb59d0f5ca77bf66503aa65c925a6ad037",
+   "units_total": 22,
+   "units": [
+    {
+     "index": 14,
+     "line": 28
+    },
+    {
+     "index": 18,
+     "line": 34
+    },
+    {
+     "index": 20,
+     "line": 36
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "Azure/fleet",
+   "path": "CLAUDE.md",
+   "commit": "2ca743d50149d47a37e3ff5c999d9cc103819648",
+   "sha256": "724740324ceba03e69af624a42ece606e986d16ab05b5fcc23ba16b72359fc1c",
+   "units_total": 78,
+   "units": [
+    {
+     "index": 22,
+     "line": 124
+    },
+    {
+     "index": 36,
+     "line": 159
+    },
+    {
+     "index": 60,
+     "line": 193
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "receptron/mulmocast-cli",
+   "path": "CLAUDE.md",
+   "commit": "228410c5c44f338aafe168e19e1fdf45b8f8185d",
+   "sha256": "87db5e2e790c99924964dc82a7baeefb748cb850380d4a58ca944da848111c52",
+   "units_total": 71,
+   "units": [
+    {
+     "index": 45,
+     "line": 160
+    },
+    {
+     "index": 47,
+     "line": 165
+    },
+    {
+     "index": 64,
+     "line": 190
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "RosegoldMC/rosegold.cr",
+   "path": "CLAUDE.md",
+   "commit": "2aff4c5f3974d591cd91589b24fa964fe926aad0",
+   "sha256": "4fbe3a9c068bdb820f4339cc9b82c31528b0fbe1c4725a4f1a88dad3325a1f50",
+   "units_total": 166,
+   "units": [
+    {
+     "index": 42,
+     "line": 175
+    },
+    {
+     "index": 65,
+     "line": 221
+    },
+    {
+     "index": 116,
+     "line": 310
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "allthingsida/qscripts",
+   "path": "CLAUDE.md",
+   "commit": "0910444465f6125868bab72bd30b2a4667d9ec7d",
+   "sha256": "0b5cd9663967fa00bc1e024ade8e08f01e35902ebee826a76361bb05191f83ec",
+   "units_total": 50,
+   "units": [
+    {
+     "index": 9,
+     "line": 41
+    },
+    {
+     "index": 26,
+     "line": 68
+    },
+    {
+     "index": 44,
+     "line": 101
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "kobzarvs/3d-tetris",
+   "path": "CLAUDE.md",
+   "commit": "b232a564827f9b0e97755e025ab44545c91e1097",
+   "sha256": "44de2f6a42b39e29587d171ffdbbb298c67d1ac4703aa5ca9fd332d2f9d432ef",
+   "units_total": 12,
+   "units": [
+    {
+     "index": 1,
+     "line": 26
+    },
+    {
+     "index": 2,
+     "line": 28
+    },
+    {
+     "index": 5,
+     "line": 81
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "andrewm4894/anomstack",
+   "path": "CLAUDE.md",
+   "commit": "6f73d4f731de1c08ce6bbf4b62e6a9521099bc0a",
+   "sha256": "64a9f385e82cb454a1c9d13bcc22389c7a074c62302c52c44a794cebe5d757f0",
+   "units_total": 138,
+   "units": [
+    {
+     "index": 43,
+     "line": 64
+    },
+    {
+     "index": 76,
+     "line": 107
+    },
+    {
+     "index": 110,
+     "line": 168
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "TulevaEE/onboarding-service",
+   "path": "CLAUDE.md",
+   "commit": "8ead15becf2e06f2c374b5757cd4e72d74016cb2",
+   "sha256": "24125df0b78221f42c9175c0d6ebd594bf27502dabeb9bb326a193c642a34b55",
+   "units_total": 230,
+   "units": [
+    {
+     "index": 91,
+     "line": 138
+    },
+    {
+     "index": 107,
+     "line": 162
+    },
+    {
+     "index": 214,
+     "line": 323
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "Open-LLM-VTuber/Open-LLM-VTuber",
+   "path": "CLAUDE.md",
+   "commit": "448556b6b89a8e47b997b4a23f701c0eb18a2770",
+   "sha256": "a7a98f26bc1923854fac180ad1d1777d26f5f3eb955eabb958ffcc7e53409cd5",
+   "units_total": 94,
+   "units": [
+    {
+     "index": 18,
+     "line": 36
+    },
+    {
+     "index": 31,
+     "line": 55
+    },
+    {
+     "index": 86,
+     "line": 146
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "oven-sh/bun",
+   "path": "CLAUDE.md",
+   "commit": "8999b5991e18d14d7cae8173eddc4a3c9852d217",
+   "sha256": "0a9fd981ab46ed694f771d0c4b1b024caafbce0bd650011eb0a854e9ec815b80",
+   "units_total": 135,
+   "units": [
+    {
+     "index": 14,
+     "line": 31
+    },
+    {
+     "index": 54,
+     "line": 121
+    },
+    {
+     "index": 92,
+     "line": 166
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "claude-did-this/MCPControl",
+   "path": "CLAUDE.md",
+   "commit": "6427c69d16eb13de15fc3ddc718f1b6baecf9513",
+   "sha256": "02bc2344ba6a3d0c2ce3c02b46e3c368ac1ecc98f482738f598b25c992612915",
+   "units_total": 26,
+   "units": [
+    {
+     "index": 1,
+     "line": 5
+    },
+    {
+     "index": 3,
+     "line": 7
+    },
+    {
+     "index": 22,
+     "line": 32
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "hedoluna/fft",
+   "path": "CLAUDE.md",
+   "commit": "ffb4657173b46a909cdc7cc5163acc2f3ea51869",
+   "sha256": "df250353c5a446c869cc6cadf0d2b45ecec055cc02f25addcd0726c7d8afcdc4",
+   "units_total": 63,
+   "units": [
+    {
+     "index": 11,
+     "line": 22
+    },
+    {
+     "index": 15,
+     "line": 49
+    },
+    {
+     "index": 60,
+     "line": 121
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "Freika/dawarich",
+   "path": "CLAUDE.md",
+   "commit": "00c438b25b2d27ba75286a768fe1dc057cb96af6",
+   "sha256": "55be4ff7f18771bce38868a59acbd955554859b5381f958413dce6628b4e642b",
+   "units_total": 253,
+   "units": [
+    {
+     "index": 22,
+     "line": 40
+    },
+    {
+     "index": 61,
+     "line": 141
+    },
+    {
+     "index": 173,
+     "line": 397
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "tokoroten/NovelDrive",
+   "path": "CLAUDE.md",
+   "commit": "b63049b90f78eae3d2100c1b0152028aea09d65a",
+   "sha256": "d46aaa449c224c31a85ef167f729da6ebde5ea6208207ea5b7c5630507537fa1",
+   "units_total": 18,
+   "units": [
+    {
+     "index": 6,
+     "line": 151
+    },
+    {
+     "index": 14,
+     "line": 243
+    },
+    {
+     "index": 16,
+     "line": 243
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "cablehead/http-nu",
+   "path": "CLAUDE.md",
+   "commit": "e6db2a01fb9a545be84f1e6f53c002ad2ba60168",
+   "sha256": "950b0c3c9d2ca0deba62bf929a3124a13aa9f8eaeb7cb210cc3226a3f85255ae",
+   "units_total": 21,
+   "units": [
+    {
+     "index": 4,
+     "line": 9
+    },
+    {
+     "index": 14,
+     "line": 25
+    },
+    {
+     "index": 19,
+     "line": 34
+    }
+   ]
+  },
+  {
+   "kind": "CLAUDE.md",
+   "repository": "cortesi/canopy",
+   "path": "CLAUDE.md",
+   "commit": "43ce351fbc85704c8ff8cb841bdeb78322eaacaa",
+   "sha256": "19ae84ba2308527eed2ccb132cb1eced0417c9e636672fb8627170d856d20645",
+   "units_total": 3,
+   "units": [
+    {
+     "index": 0,
+     "line": 6
+    },
+    {
+     "index": 1,
+     "line": 8
+    },
+    {
+     "index": 2,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "josh/lazy-nvim-nix",
+   "path": "AGENTS.md",
+   "commit": "946599dd6f655a2017da553fed1f1f1f4cbcc40e",
+   "sha256": "54c5b645eb4c0902e854772c737b3d294b4781105c01ec89eff672d25ff655b7",
+   "units_total": 7,
+   "units": [
+    {
+     "index": 1,
+     "line": 12
+    },
+    {
+     "index": 2,
+     "line": 12
+    },
+    {
+     "index": 4,
+     "line": 27
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "AhmedSalih3d/SPHExample",
+   "path": "AGENTS.md",
+   "commit": "b70506ac4f93e13b394641ef98e4e96151855054",
+   "sha256": "75aafdda83df020915a885d596d3aebb2904fc1325d8aff592f008e273e46127",
+   "units_total": 27,
+   "units": [
+    {
+     "index": 14,
+     "line": 24
+    },
+    {
+     "index": 17,
+     "line": 31
+    },
+    {
+     "index": 26,
+     "line": 53
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "arakhmati/torchtrail",
+   "path": "AGENTS.md",
+   "commit": "ac53236b59a76f21efe3554e497138cb98d83d2e",
+   "sha256": "86d65ff6ca6c30de63c403cfe6b944b2dad1df3682a36a7a74c7f4c7e9bb641e",
+   "units_total": 3,
+   "units": [
+    {
+     "index": 0,
+     "line": 1
+    },
+    {
+     "index": 1,
+     "line": 2
+    },
+    {
+     "index": 2,
+     "line": 3
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "modelcontextprotocol/inspector",
+   "path": "AGENTS.md",
+   "commit": "e14e0f61a2d9924f19b7d68695138dcfbf8eb8b8",
+   "sha256": "8925a74cc9e073380351f4be5ea0422e60837542098f32ce7bed110995e96776",
+   "units_total": 334,
+   "units": [
+    {
+     "index": 114,
+     "line": 203
+    },
+    {
+     "index": 137,
+     "line": 249
+    },
+    {
+     "index": 272,
+     "line": 629
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "trimble-oss/modus-icons",
+   "path": "AGENTS.md",
+   "commit": "88a7d4410b8b7040afa8e5d71589549d9b77e03d",
+   "sha256": "39f657692ae6c72f156bd0daaccbbaa57ce036deb42bf22a148d5c8e6da45a50",
+   "units_total": 10,
+   "units": [
+    {
+     "index": 3,
+     "line": 10
+    },
+    {
+     "index": 7,
+     "line": 17
+    },
+    {
+     "index": 8,
+     "line": 21
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "openpromisesmy/ui",
+   "path": "AGENTS.md",
+   "commit": "deaa6be7de41e7463578be9c737418bc432a11ed",
+   "sha256": "dfc5d976a8b2843dd9085073983c81273a98508086d4f952afed394ca1f09c91",
+   "units_total": 10,
+   "units": [
+    {
+     "index": 4,
+     "line": 8
+    },
+    {
+     "index": 7,
+     "line": 15
+    },
+    {
+     "index": 8,
+     "line": 16
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "Dimensionfall/Dimensionfall",
+   "path": "AGENTS.md",
+   "commit": "7f152c9d0a1b1bd54ac56490279fc6826fae25dd",
+   "sha256": "89a70bb8cd1dadffb4753b30e8f028e81e7e9260d473150e782b4720072289c2",
+   "units_total": 42,
+   "units": [
+    {
+     "index": 1,
+     "line": 6
+    },
+    {
+     "index": 10,
+     "line": 27
+    },
+    {
+     "index": 12,
+     "line": 31
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "intellij-solidity/intellij-solidity",
+   "path": "AGENTS.md",
+   "commit": "0bd8facf8814316686f31e32dabafa3ebf69f782",
+   "sha256": "a13e60f6f9447ab525ee02372e137ef26cf8e54e869901fa54f97f4bf0230838",
+   "units_total": 67,
+   "units": [
+    {
+     "index": 26,
+     "line": 70
+    },
+    {
+     "index": 34,
+     "line": 78
+    },
+    {
+     "index": 63,
+     "line": 107
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "gldc/mcp-postgres",
+   "path": "AGENTS.md",
+   "commit": "f1cc0e08b0025c23b2b40ac40bcee6de9d885d7f",
+   "sha256": "9df4ffe634750eef46e93df5f457c015a70eed2773d4a1cc71ed63b60f6e7c43",
+   "units_total": 27,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 7,
+     "line": 14
+    },
+    {
+     "index": 15,
+     "line": 26
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "evandempsey/fp-growth",
+   "path": "AGENTS.md",
+   "commit": "a587943ba14dfb12cf6811de9a122beaa046f71e",
+   "sha256": "61d1375e859379541732a7bdd59972f75f263ea958d7b25b771db27cc175f20e",
+   "units_total": 11,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 2,
+     "line": 8
+    },
+    {
+     "index": 5,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "cubeindex-project/CubeIndex",
+   "path": "AGENTS.md",
+   "commit": "a2a88ac8d60fde26d0305b3a77ba245541a9ec1e",
+   "sha256": "25e2baf2981b2e02d97e926dbfc3f4efa825c62dd1323aaf4f1e4dacb1f90f24",
+   "units_total": 37,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 11,
+     "line": 23
+    },
+    {
+     "index": 30,
+     "line": 52
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "mvilanova/intervals-mcp-server",
+   "path": "AGENTS.md",
+   "commit": "47759246d92599f60056049200c55c96456fac07",
+   "sha256": "fce751039bd936ca7f8b34e1cc0c6013b4bd91cd3ec1d69b375efa4643b1bdb1",
+   "units_total": 16,
+   "units": [
+    {
+     "index": 6,
+     "line": 10
+    },
+    {
+     "index": 14,
+     "line": 23
+    },
+    {
+     "index": 15,
+     "line": 23
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "popstas/windows-mqtt",
+   "path": "AGENTS.md",
+   "commit": "6548442cb05ea7cebc285d87312f89b2b01f75ac",
+   "sha256": "09d2f760fa039ad76e8436f16fdda7f5e7fb35fc7f950f6236d1871fa27955e2",
+   "units_total": 94,
+   "units": [
+    {
+     "index": 15,
+     "line": 46
+    },
+    {
+     "index": 39,
+     "line": 138
+    },
+    {
+     "index": 85,
+     "line": 270
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "anyproto/anytype-ts",
+   "path": "AGENTS.md",
+   "commit": "25ca3b1a00a45bbaa2b6791260fe9384173cb71a",
+   "sha256": "db3be74702956f918f5104d1a35bad6d426a40928dc32f3e325f142808689c0d",
+   "units_total": 18,
+   "units": [
+    {
+     "index": 1,
+     "line": 6
+    },
+    {
+     "index": 11,
+     "line": 166
+    },
+    {
+     "index": 14,
+     "line": 224
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "webgptorg/promptbook",
+   "path": "AGENTS.md",
+   "commit": "247dae7bd13665971a58b730e7e324bb1220321c",
+   "sha256": "4d33eb9a80cc53b53764f9a938bd6d94d2a569bd845311c3b6c417d8272e4672",
+   "units_total": 14,
+   "units": [
+    {
+     "index": 4,
+     "line": 13
+    },
+    {
+     "index": 9,
+     "line": 18
+    },
+    {
+     "index": 10,
+     "line": 19
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "gaspardpetit/WordAI",
+   "path": "AGENTS.md",
+   "commit": "909b62f6d2b74bb93f37ad075b52a3c6135c005e",
+   "sha256": "67923ec23a5de5b8788a254fa40bf01d2532556b38b65e0a1c87a4faf8f249d2",
+   "units_total": 6,
+   "units": [
+    {
+     "index": 1,
+     "line": 4
+    },
+    {
+     "index": 3,
+     "line": 6
+    },
+    {
+     "index": 4,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "andorthehood/my-static-websites",
+   "path": "AGENTS.md",
+   "commit": "05ef44dc7e8628afe061d37fe5a8f3e1d520f9df",
+   "sha256": "4ec0855c6d1d36e944f5238cd2cb146c93098ffe46bff93aa311b228e82604ba",
+   "units_total": 32,
+   "units": [
+    {
+     "index": 13,
+     "line": 13
+    },
+    {
+     "index": 25,
+     "line": 22
+    },
+    {
+     "index": 26,
+     "line": 22
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "SLNE-Development/community-server-docs",
+   "path": "AGENTS.md",
+   "commit": "54b759fae7f3f531f8b82e1afaa91e2adf9f4260",
+   "sha256": "0c11f2ae2c0a7735ed062e55d1746823cbf461a5d9f4b55fe5cba209ddf8b6be",
+   "units_total": 66,
+   "units": [
+    {
+     "index": 24,
+     "line": 68
+    },
+    {
+     "index": 39,
+     "line": 164
+    },
+    {
+     "index": 53,
+     "line": 196
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "UltimateBrent/discord-rod",
+   "path": "AGENTS.md",
+   "commit": "59c76ce61fefdd1826b9664c7de770d495f73d14",
+   "sha256": "68ab49b2aad068b2579bc34d37c200938454653004b97207e9eec2b6d416c8d5",
+   "units_total": 16,
+   "units": [
+    {
+     "index": 4,
+     "line": 9
+    },
+    {
+     "index": 8,
+     "line": 15
+    },
+    {
+     "index": 12,
+     "line": 21
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "dclamage/SudokuSolver",
+   "path": "AGENTS.md",
+   "commit": "8fefd9f8790d7ffb8f216b835dffcc0250dd5640",
+   "sha256": "56689a165377c1b28a62f6b4d9607ffe10baea691b5f0cf4ae3b9d231082eda7",
+   "units_total": 68,
+   "units": [
+    {
+     "index": 28,
+     "line": 47
+    },
+    {
+     "index": 30,
+     "line": 50
+    },
+    {
+     "index": 42,
+     "line": 63
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "BretJohnson/hot-preview",
+   "path": "AGENTS.md",
+   "commit": "4d9946159af9260c8579891ab74d0842d32c6f6e",
+   "sha256": "6f115318d2dc532ee130743c5e18eee357de4f0ddeb71cfcbe2b3c39badeac47",
+   "units_total": 49,
+   "units": [
+    {
+     "index": 7,
+     "line": 17
+    },
+    {
+     "index": 25,
+     "line": 46
+    },
+    {
+     "index": 45,
+     "line": 93
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "stanford-crfm/levanter",
+   "path": "AGENTS.md",
+   "commit": "ecf99276ec957efc3fe26d02d78e777c0f71a598",
+   "sha256": "510aa631e03939fd703a05b61694c98d40ce8841a52cb65bd966ce5a08072184",
+   "units_total": 38,
+   "units": [
+    {
+     "index": 8,
+     "line": 28
+    },
+    {
+     "index": 11,
+     "line": 35
+    },
+    {
+     "index": 35,
+     "line": 95
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "cybrota/scharf",
+   "path": "AGENTS.md",
+   "commit": "68b381c481985e056eec0bb5cfd84bd934f1dcfc",
+   "sha256": "f5ce740354dff9ba992bb7be858548d06040b5de64f6e5a94dd2f86d087b841b",
+   "units_total": 16,
+   "units": [
+    {
+     "index": 1,
+     "line": 5
+    },
+    {
+     "index": 11,
+     "line": 20
+    },
+    {
+     "index": 12,
+     "line": 29
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "briangu/klongpy",
+   "path": "AGENTS.md",
+   "commit": "d178aea7e876f91d6530a99057775a978bfe5bb0",
+   "sha256": "1b156d0b1a844199ce3dfc0dc99a672e7b760ce0f6b2ba7fc2c9a2f1e9d24400",
+   "units_total": 42,
+   "units": [
+    {
+     "index": 4,
+     "line": 22
+    },
+    {
+     "index": 10,
+     "line": 26
+    },
+    {
+     "index": 21,
+     "line": 41
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "ArjenSchwarz/fog",
+   "path": "AGENTS.md",
+   "commit": "dc7501401b044258d10de4f57074a088b3fe9809",
+   "sha256": "2e2c34277066490db16107effe6bae9e4f3e27d2874bb427ec1cb1d0755531da",
+   "units_total": 29,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 14,
+     "line": 29
+    },
+    {
+     "index": 17,
+     "line": 35
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "gluesql/gluesql",
+   "path": "AGENTS.md",
+   "commit": "0daf9b821f13a5c47f7925725ebf82b1db4ac135",
+   "sha256": "d8b04dc2690a72815d9d0bbebce95d42cc29bc5e972ed29b2917f87cb7a6f261",
+   "units_total": 8,
+   "units": [
+    {
+     "index": 1,
+     "line": 3
+    },
+    {
+     "index": 2,
+     "line": 4
+    },
+    {
+     "index": 3,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "DataDog/datadog-ci-rb",
+   "path": "AGENTS.md",
+   "commit": "f77c899b8fbc1f2756305570635e8d042ea94b23",
+   "sha256": "5f59b76c1ef303495d1a97ccbbd76e4cad4707b45d2dedb0d76d6cc31bfb0814",
+   "units_total": 29,
+   "units": [
+    {
+     "index": 1,
+     "line": 6
+    },
+    {
+     "index": 3,
+     "line": 8
+    },
+    {
+     "index": 9,
+     "line": 17
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "ibis-ssl/crane",
+   "path": "AGENTS.md",
+   "commit": "87a8696315255f3a80431077d80d3e517e695ea0",
+   "sha256": "b68c8e9a1fa082b564d91a17d930bf4d06ec7a86e7ca6184c762bfce255cfc8a",
+   "units_total": 8,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 5,
+     "line": 16
+    },
+    {
+     "index": 6,
+     "line": 18
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "DhvanilPatel/what-the-token",
+   "path": "AGENTS.md",
+   "commit": "18495944a5be3ca92902abd4b735d7153a1a908a",
+   "sha256": "8aaca037d12cf30b0024c77fbe4bd02405606882afe3b06a350652bd8ec9232e",
+   "units_total": 21,
+   "units": [
+    {
+     "index": 0,
+     "line": 4
+    },
+    {
+     "index": 12,
+     "line": 18
+    },
+    {
+     "index": 19,
+     "line": 27
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "diegozea/MIToS.jl",
+   "path": "AGENTS.md",
+   "commit": "ae8df519ec7e5f4dea17859459eb49b7d3443a44",
+   "sha256": "7f2a3c17d2bc420ae3b22915e7b35476f965cf2134486591cf7cf63b2a7f812f",
+   "units_total": 44,
+   "units": [
+    {
+     "index": 13,
+     "line": 43
+    },
+    {
+     "index": 26,
+     "line": 71
+    },
+    {
+     "index": 38,
+     "line": 92
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "DartGit-dev/git2dart",
+   "path": "AGENTS.md",
+   "commit": "23f531012d4b0bda3054d3ee6150dc14527b0cde",
+   "sha256": "45426d2f5e3bdbe68b5ecc32830213b99303aac0764c785e19aef054e7b6a0b8",
+   "units_total": 89,
+   "units": [
+    {
+     "index": 1,
+     "line": 7
+    },
+    {
+     "index": 37,
+     "line": 94
+    },
+    {
+     "index": 73,
+     "line": 174
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "sooperset/mcp-atlassian",
+   "path": "AGENTS.md",
+   "commit": "784166d79204ac14e356247fe4e6cb869ded395e",
+   "sha256": "2b637bb5524310f921645875debc18f1f1fb8507d36b43265c7596c36563e418",
+   "units_total": 26,
+   "units": [
+    {
+     "index": 4,
+     "line": 28
+    },
+    {
+     "index": 12,
+     "line": 56
+    },
+    {
+     "index": 21,
+     "line": 76
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "PaloAltoNetworks/docusaurus-openapi-docs",
+   "path": "AGENTS.md",
+   "commit": "745a20c5aaccf079d1c62991896a1bff1fbaada0",
+   "sha256": "c57299a400039597a40d0dafb9509fa53b43613af84669072d2ab00b1e5da902",
+   "units_total": 53,
+   "units": [
+    {
+     "index": 9,
+     "line": 48
+    },
+    {
+     "index": 17,
+     "line": 86
+    },
+    {
+     "index": 50,
+     "line": 206
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "espresso3389/pdfrx",
+   "path": "AGENTS.md",
+   "commit": "bab77092c8db67dc34f0f3d14ae6f64e65205f4d",
+   "sha256": "72a8267c6328f3b7d3f62dec557a5217d9be726b67fb9245b628e8f025436f1a",
+   "units_total": 20,
+   "units": [
+    {
+     "index": 3,
+     "line": 9
+    },
+    {
+     "index": 10,
+     "line": 20
+    },
+    {
+     "index": 13,
+     "line": 26
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "attach-dev/attach-gateway",
+   "path": "AGENTS.md",
+   "commit": "84115121bdc919355631ffdb95d66478edba52bc",
+   "sha256": "b763cc8eeee49777498e931ec6bd5c728208ec06d7925005774371cb92f6f4ef",
+   "units_total": 15,
+   "units": [
+    {
+     "index": 3,
+     "line": 6
+    },
+    {
+     "index": 7,
+     "line": 12
+    },
+    {
+     "index": 10,
+     "line": 21
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "Helicone/helicone",
+   "path": "AGENTS.md",
+   "commit": "0bd98d18ee939822baf0b91013c74f32797c70e8",
+   "sha256": "4eb349e588618551b6c130bf5450d257e3f531ea845893970eb9718dce9ab934",
+   "units_total": 38,
+   "units": [
+    {
+     "index": 8,
+     "line": 12
+    },
+    {
+     "index": 10,
+     "line": 14
+    },
+    {
+     "index": 25,
+     "line": 35
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "kdroidFilter/Platform-Tools",
+   "path": "AGENTS.md",
+   "commit": "4bae4aacc37cf0209435734f5dc2b3c39c316048",
+   "sha256": "fc5e12c7b7c4f0de5014d8a80bdb9787a69f1a7a9d1a2d1977612eea30994cdf",
+   "units_total": 19,
+   "units": [
+    {
+     "index": 6,
+     "line": 13
+    },
+    {
+     "index": 10,
+     "line": 19
+    },
+    {
+     "index": 12,
+     "line": 21
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "foxminchan/BookWorm",
+   "path": "AGENTS.md",
+   "commit": "4cd31e716ac2d854c6424677f5b4be9c4bc0f72d",
+   "sha256": "833875dce4f991a0ec562b7033adef575f4176b09dcb90a542feb19bf42855fd",
+   "units_total": 39,
+   "units": [
+    {
+     "index": 5,
+     "line": 10
+    },
+    {
+     "index": 14,
+     "line": 25
+    },
+    {
+     "index": 35,
+     "line": 56
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "microsoft/mcp",
+   "path": "AGENTS.md",
+   "commit": "344e796882f932bae353e5fec22c2a05f3f6117b",
+   "sha256": "f87b9b4e1dff7b96949b26f7e497bb05c5ea6f10ce2d61f2f0f7a53e2fe58c90",
+   "units_total": 201,
+   "units": [
+    {
+     "index": 75,
+     "line": 127
+    },
+    {
+     "index": 142,
+     "line": 516
+    },
+    {
+     "index": 181,
+     "line": 731
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "towns-protocol/towns",
+   "path": "AGENTS.md",
+   "commit": "d83fed02a33bc68781566875b9e4dd93bb685691",
+   "sha256": "6ad6aeac87cf842540bf4e5ad99c9c795db9ab3abf378a24b9c7972301833b0c",
+   "units_total": 124,
+   "units": [
+    {
+     "index": 1,
+     "line": 7
+    },
+    {
+     "index": 6,
+     "line": 16
+    },
+    {
+     "index": 63,
+     "line": 131
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "Tenosiey/Murmer",
+   "path": "AGENTS.md",
+   "commit": "f6c8ee532006d550085d36b6c706cde0c56f74cb",
+   "sha256": "76001e568415255305ff1def582bade62617585925f9e7ece686d6224b20e56b",
+   "units_total": 60,
+   "units": [
+    {
+     "index": 8,
+     "line": 20
+    },
+    {
+     "index": 31,
+     "line": 80
+    },
+    {
+     "index": 32,
+     "line": 80
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "6529-Collections/6529seize-backend",
+   "path": "AGENTS.md",
+   "commit": "20ad6d99207d52a2a972da8843fb48c4cb6bc317",
+   "sha256": "fa6880e6c3b462b44ac1dd42ca7382d0190f3510dbad47ed8faf5c8c9fe6cad5",
+   "units_total": 212,
+   "units": [
+    {
+     "index": 9,
+     "line": 33
+    },
+    {
+     "index": 86,
+     "line": 248
+    },
+    {
+     "index": 152,
+     "line": 370
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "vinceglb/FileKit",
+   "path": "AGENTS.md",
+   "commit": "c62e93861b33093d4f87ea298a2f89bc86b377a4",
+   "sha256": "8987d82ea6382f2ea65226b3a30add312810b2b9cef4e68e51103e0207d4c6b2",
+   "units_total": 33,
+   "units": [
+    {
+     "index": 9,
+     "line": 9
+    },
+    {
+     "index": 14,
+     "line": 13
+    },
+    {
+     "index": 22,
+     "line": 19
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "mark3labs/mcp-go",
+   "path": "AGENTS.md",
+   "commit": "1d91f11d05f8b3aa77ae5866f446e49e9ad88030",
+   "sha256": "827ba09174f0b1f311f67503bbf552bc8f92a8e210cb5163f08883fb50ebfdc0",
+   "units_total": 16,
+   "units": [
+    {
+     "index": 6,
+     "line": 10
+    },
+    {
+     "index": 13,
+     "line": 19
+    },
+    {
+     "index": 15,
+     "line": 21
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "takoserver/takos",
+   "path": "AGENTS.md",
+   "commit": "dea769def0f10084e57d33729b3ab20d6043c28c",
+   "sha256": "39101e4d2fb5d79df77ba0b93f18761c66fb5bf34855ed12f0a975e2a93b2e23",
+   "units_total": 26,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 8,
+     "line": 17
+    },
+    {
+     "index": 18,
+     "line": 35
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "BoldGrid/w3-total-cache",
+   "path": "AGENTS.md",
+   "commit": "099308dad956054e48f9ff43e8d39818ff387c1d",
+   "sha256": "001eedcdd9cbadfe133664732f1f6b5ee0c98e33fcecc9e33a1a544d42bf9c9c",
+   "units_total": 78,
+   "units": [
+    {
+     "index": 4,
+     "line": 10
+    },
+    {
+     "index": 17,
+     "line": 25
+    },
+    {
+     "index": 73,
+     "line": 91
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "bluelibs/runner",
+   "path": "AGENTS.md",
+   "commit": "9ab6d6d60d98f439f5a202ec5e1bfbd6416eacc6",
+   "sha256": "8c8e0fb454a95e069c4460f702eab56c782b7d23ff9b6dc385d950a4c8229257",
+   "units_total": 67,
+   "units": [
+    {
+     "index": 23,
+     "line": 29
+    },
+    {
+     "index": 31,
+     "line": 37
+    },
+    {
+     "index": 47,
+     "line": 56
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "yamadashy/repomix",
+   "path": "AGENTS.md",
+   "commit": "d020d0d3d5a47c08cde38d2f18476e74ff46e4d2",
+   "sha256": "a1cccb0e442f59b89e56869f1306a23ead3321bb1a296ee6e46589483b6bd2a0",
+   "units_total": 39,
+   "units": [
+    {
+     "index": 22,
+     "line": 86
+    },
+    {
+     "index": 34,
+     "line": 125
+    },
+    {
+     "index": 35,
+     "line": 128
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "leftouterjoins/podsumer",
+   "path": "AGENTS.md",
+   "commit": "b5d928fd0cb568103d48a5dd870229024a862f17",
+   "sha256": "5b6a5f2b96c878ca14de39112334a170b351467147379778e2eebca67c2f4b8d",
+   "units_total": 103,
+   "units": [
+    {
+     "index": 22,
+     "line": 36
+    },
+    {
+     "index": 90,
+     "line": 161
+    },
+    {
+     "index": 101,
+     "line": 183
+    }
+   ]
+  },
+  {
+   "kind": "AGENTS.md",
+   "repository": "impact-space/app",
+   "path": "AGENTS.md",
+   "commit": "8106a0234c70b06b0dee72e61e1ee46f7b952b67",
+   "sha256": "0a5c7f904db442542913955f219640468a24bc9b462b2499b88fac7e5ef7bee6",
+   "units_total": 52,
+   "units": [
+    {
+     "index": 18,
+     "line": 67
+    },
+    {
+     "index": 22,
+     "line": 81
+    },
+    {
+     "index": 28,
+     "line": 95
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "swingerman/lovelace-fluid-level-background-card",
+   "path": ".github/copilot-instructions.md",
+   "commit": "c560947e068c139b954b7770ce4aabfa131acfb8",
+   "sha256": "17e2224e8c6b493cb7d30c82ee57fb8768196596f5b2fd0549826ce3052bdc62",
+   "units_total": 39,
+   "units": [
+    {
+     "index": 11,
+     "line": 40
+    },
+    {
+     "index": 18,
+     "line": 81
+    },
+    {
+     "index": 29,
+     "line": 115
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "serverpod/serverpod",
+   "path": ".github/copilot-instructions.md",
+   "commit": "2d3c6649a3d092f136d55ebbbcab3c30c4b687ee",
+   "sha256": "98c3d0e4a6a66329cd44b324c212e41d01b3e6a3e8e2b2b0082d839080600996",
+   "units_total": 125,
+   "units": [
+    {
+     "index": 1,
+     "line": 5
+    },
+    {
+     "index": 66,
+     "line": 289
+    },
+    {
+     "index": 97,
+     "line": 516
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "csharpfritz/CopilotThatJawn",
+   "path": ".github/copilot-instructions.md",
+   "commit": "6e99c22bfa1ce6930bd083a674730b3727db0c5e",
+   "sha256": "bd1bd7e9cabe06d049c8d177ab58fbfb1cf01ebb3e456a553f90cb305bfbb8d2",
+   "units_total": 181,
+   "units": [
+    {
+     "index": 99,
+     "line": 223
+    },
+    {
+     "index": 137,
+     "line": 284
+    },
+    {
+     "index": 171,
+     "line": 338
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "dotnet/fsharp",
+   "path": ".github/copilot-instructions.md",
+   "commit": "1c7c904aaf0dc54b580d474e2a743ffcc88d069b",
+   "sha256": "8ae5b86852ff54d6ff36ed36c7eddd19381e39418a64a010c9026628891973a8",
+   "units_total": 33,
+   "units": [
+    {
+     "index": 1,
+     "line": 9
+    },
+    {
+     "index": 5,
+     "line": 15
+    },
+    {
+     "index": 32,
+     "line": 79
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "debs-obrien/debbie.codes",
+   "path": ".github/copilot-instructions.md",
+   "commit": "129f6023c25511e813636069c2fe539161442c75",
+   "sha256": "117422b8cf4093ee4093c82f7f931b1e4d3f07a401d1ef330b14660ddeea20c5",
+   "units_total": 28,
+   "units": [
+    {
+     "index": 0,
+     "line": 4
+    },
+    {
+     "index": 6,
+     "line": 12
+    },
+    {
+     "index": 25,
+     "line": 41
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "kawax/nostr-vercel-api",
+   "path": ".github/copilot-instructions.md",
+   "commit": "5bdc84564e36097df05cc44214824511650c0ce3",
+   "sha256": "3a95499368abb606c18294ad4e918309edef14d6d2841bed04db2eacecf57af7",
+   "units_total": 65,
+   "units": [
+    {
+     "index": 30,
+     "line": 257
+    },
+    {
+     "index": 41,
+     "line": 313
+    },
+    {
+     "index": 52,
+     "line": 331
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "sethjuarez/contoso-voice-agent",
+   "path": ".github/copilot-instructions.md",
+   "commit": "3f2e375dbe6102a5f3c479e84e00e5f53dcd6e8f",
+   "sha256": "811379af3016fba509100e6e9db18c7974d5f93106ee608551ec5c0f5719b2d9",
+   "units_total": 130,
+   "units": [
+    {
+     "index": 25,
+     "line": 64
+    },
+    {
+     "index": 75,
+     "line": 152
+    },
+    {
+     "index": 97,
+     "line": 227
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "burkeholland/the-urlist-web",
+   "path": ".github/copilot-instructions.md",
+   "commit": "6c744d6ea13c1e568433e53d75612b61431599e4",
+   "sha256": "eadb74adee0e51ec82d100ca4f43e3cc4ecbe6c69b66f9d7976563c7077707a0",
+   "units_total": 82,
+   "units": [
+    {
+     "index": 7,
+     "line": 17
+    },
+    {
+     "index": 47,
+     "line": 153
+    },
+    {
+     "index": 55,
+     "line": 166
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "microsoft/go-mssqldb",
+   "path": ".github/copilot-instructions.md",
+   "commit": "264a5156a979faf9f7402a0c26991699dc4c230c",
+   "sha256": "855b79f6ec4b719601fe830d82087ec18e1859e5ec707e646c0df6767c159c37",
+   "units_total": 91,
+   "units": [
+    {
+     "index": 27,
+     "line": 96
+    },
+    {
+     "index": 49,
+     "line": 132
+    },
+    {
+     "index": 68,
+     "line": 253
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "hTuneSys/hexaFn",
+   "path": ".github/copilot-instructions.md",
+   "commit": "467cfd77526980adcd92c9bac1cc6da1ed439cb2",
+   "sha256": "76d4906ab822dfcf294bcb16f408cef9e7406086f7b76b36b2dd40dbb399bf7c",
+   "units_total": 104,
+   "units": [
+    {
+     "index": 16,
+     "line": 61
+    },
+    {
+     "index": 38,
+     "line": 103
+    },
+    {
+     "index": 82,
+     "line": 169
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "coder13/Competitor-groups",
+   "path": ".github/copilot-instructions.md",
+   "commit": "8eab2fc533ced2a591eb2f14a9cdf6a66bfbeb0b",
+   "sha256": "29dca8074d3077ac046ce93810b699ebc683410f037c29e7a6e9c9332fd0f46f",
+   "units_total": 73,
+   "units": [
+    {
+     "index": 11,
+     "line": 35
+    },
+    {
+     "index": 14,
+     "line": 45
+    },
+    {
+     "index": 39,
+     "line": 99
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "nandyalu/trailarr",
+   "path": ".github/copilot-instructions.md",
+   "commit": "f854e55312c4860d917d2b5cf6539fe5a61bdfc2",
+   "sha256": "791b67300fddde635a23a651d9f4bda98c6712ab43a137c3cdbe93a3b8c3a55c",
+   "units_total": 59,
+   "units": [
+    {
+     "index": 41,
+     "line": 176
+    },
+    {
+     "index": 49,
+     "line": 187
+    },
+    {
+     "index": 51,
+     "line": 192
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "dotnet/maui",
+   "path": ".github/copilot-instructions.md",
+   "commit": "6d42df7aa0115dcc9b440192dfb91303b90f6ce5",
+   "sha256": "75ccbfd127b65d55da0b8456f875adddf69e4cda940880ba2f56bbc1d21983f5",
+   "units_total": 281,
+   "units": [
+    {
+     "index": 6,
+     "line": 22
+    },
+    {
+     "index": 53,
+     "line": 104
+    },
+    {
+     "index": 71,
+     "line": 140
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "dvcrn/mcp-server-siri-shortcuts",
+   "path": ".github/copilot-instructions.md",
+   "commit": "aeae31a9a4570458f60178c1a89e38ea2af96a3e",
+   "sha256": "5eeb4399b9cbd313a123ffad136af5845a9ca04f76fa4ec5d081601af12137be",
+   "units_total": 3,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 1,
+     "line": 4
+    },
+    {
+     "index": 2,
+     "line": 5
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "stellar/stellar-cli",
+   "path": ".github/copilot-instructions.md",
+   "commit": "ceb34a68be53dc2cd0e21f3862f53f7a1e046511",
+   "sha256": "534b661381069e660af137752e1dfdb4b36a74f448e295ec1aca8f7927f5a8f3",
+   "units_total": 43,
+   "units": [
+    {
+     "index": 16,
+     "line": 33
+    },
+    {
+     "index": 25,
+     "line": 87
+    },
+    {
+     "index": 34,
+     "line": 102
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "ScrumGuides/ScrumGuide-ExpansionPack",
+   "path": ".github/copilot-instructions.md",
+   "commit": "e3913429e37d5f74e6accfab72b888847f8b07a9",
+   "sha256": "c4cb27c865dc60f0fe782989c1aaa87a8630a352db732a6cb1a237067cdf9e18",
+   "units_total": 48,
+   "units": [
+    {
+     "index": 16,
+     "line": 7
+    },
+    {
+     "index": 23,
+     "line": 7
+    },
+    {
+     "index": 38,
+     "line": 25
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "Azure/terraform-azurerm-avm-res-databricks-workspace",
+   "path": ".github/copilot-instructions.md",
+   "commit": "d07fdb4fb664860ad445f0c091ed72c364a61143",
+   "sha256": "eed31f2a3a44ac6f8cedd05afe56a163d60dc090620b9dd447e967cbf8baf6cb",
+   "units_total": 60,
+   "units": [
+    {
+     "index": 33,
+     "line": 97
+    },
+    {
+     "index": 34,
+     "line": 97
+    },
+    {
+     "index": 56,
+     "line": 120
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "dotnet/macios",
+   "path": ".github/copilot-instructions.md",
+   "commit": "4847a44cb9c22fa12b5b5c1efb8b7bc0df6cb874",
+   "sha256": "cc002b37f2ee82131620178e0d9da80ebe1dab590e3118837d5db72fb348c939",
+   "units_total": 117,
+   "units": [
+    {
+     "index": 19,
+     "line": 39
+    },
+    {
+     "index": 30,
+     "line": 58
+    },
+    {
+     "index": 44,
+     "line": 111
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "mattleibow/DeviceRunners",
+   "path": ".github/copilot-instructions.md",
+   "commit": "decdab74454ea6560c92a172010cce74371f9646",
+   "sha256": "48580c2769ee3d3f0777f5e5863cb340d2e4b49640cfda7b2a576761d9d524e7",
+   "units_total": 76,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 30,
+     "line": 145
+    },
+    {
+     "index": 46,
+     "line": 248
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "invokable/laravel-google-photos",
+   "path": ".github/copilot-instructions.md",
+   "commit": "cb99231b497c38345034a5cb4ffdb3b6b7e7fb18",
+   "sha256": "39fae46995008702b8204958743bbaac3e5c131c23b2d60ef0312d6bb4b38b98",
+   "units_total": 62,
+   "units": [
+    {
+     "index": 34,
+     "line": 312
+    },
+    {
+     "index": 40,
+     "line": 321
+    },
+    {
+     "index": 50,
+     "line": 337
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "dotnet/SqlClient",
+   "path": ".github/copilot-instructions.md",
+   "commit": "1331bb5b2756395599a7e4872690994a5bced7a5",
+   "sha256": "09c9007f700220f78a7dbcf9f69517150da037a6895570b45226d1d07880356f",
+   "units_total": 140,
+   "units": [
+    {
+     "index": 26,
+     "line": 31
+    },
+    {
+     "index": 50,
+     "line": 59
+    },
+    {
+     "index": 126,
+     "line": 173
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "nanvix/nanvix",
+   "path": ".github/copilot-instructions.md",
+   "commit": "232bfa4f8e818c40a0525317eb545e46c2ba4bf8",
+   "sha256": "fa35fb75435ed22f16ec0f5031eebfa3be314da275108239397da446624eaaca",
+   "units_total": 45,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 20,
+     "line": 34
+    },
+    {
+     "index": 34,
+     "line": 63
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "craft-code-club/blog-c3",
+   "path": ".github/copilot-instructions.md",
+   "commit": "6c2f5cd0552fdf0a3bcc4c71366272f4e4759fde",
+   "sha256": "a3851f0f702406817b4fe78be60a0586821cd0fdc7cf675122d7be031f00ff14",
+   "units_total": 166,
+   "units": [
+    {
+     "index": 60,
+     "line": 96
+    },
+    {
+     "index": 104,
+     "line": 156
+    },
+    {
+     "index": 128,
+     "line": 217
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "rsyslog/rsyslog",
+   "path": ".github/copilot-instructions.md",
+   "commit": "a29cbd6d09d6eb8d36758c1eae1600e150f0e27d",
+   "sha256": "548dbff2d4eec7244f5d9c5320a927e7a8e940d4e919a633065897d0f17ac303",
+   "units_total": 12,
+   "units": [
+    {
+     "index": 3,
+     "line": 9
+    },
+    {
+     "index": 5,
+     "line": 11
+    },
+    {
+     "index": 8,
+     "line": 16
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "metacraft-labs/nix-blockchain-development",
+   "path": ".github/copilot-instructions.md",
+   "commit": "821ac4a13a2dc16666e5227123c1436c079dd085",
+   "sha256": "e4c5e5393638b2706435265cad5851e225863e35dd54fefa0fac3db448f74dbf",
+   "units_total": 5,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 3,
+     "line": 8
+    },
+    {
+     "index": 4,
+     "line": 8
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "Comfy-Org/ComfyUI_frontend",
+   "path": ".github/copilot-instructions.md",
+   "commit": "791f2f7f3dc66ef3ace0cf9e13f6293f6cf66f71",
+   "sha256": "33a69cf08ce057c35821edc9fff8803ae65a26113ac6981b40314e8851b6d897",
+   "units_total": 23,
+   "units": [
+    {
+     "index": 1,
+     "line": 3
+    },
+    {
+     "index": 17,
+     "line": 35
+    },
+    {
+     "index": 19,
+     "line": 37
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "jsonjoy-com/json-pack",
+   "path": ".github/copilot-instructions.md",
+   "commit": "a431b5d2c8405c4b471d97563fbb7ada02115f86",
+   "sha256": "0c336787d884578656e410555421d52069c03bd9e53a940da63d9676c66c2bef",
+   "units_total": 4,
+   "units": [
+    {
+     "index": 0,
+     "line": 1
+    },
+    {
+     "index": 1,
+     "line": 2
+    },
+    {
+     "index": 3,
+     "line": 4
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "christianhelle/apiclientcodegen",
+   "path": ".github/copilot-instructions.md",
+   "commit": "98e768a4d0fcb500e89300613a97f95833a3217c",
+   "sha256": "4f43e4a3870fab14ea9d1df48762b40165c54fa84fda111d4ddf37c8aff1d843",
+   "units_total": 129,
+   "units": [
+    {
+     "index": 34,
+     "line": 79
+    },
+    {
+     "index": 98,
+     "line": 265
+    },
+    {
+     "index": 118,
+     "line": 324
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "bancolombia/bc_golden_plugin",
+   "path": ".github/copilot-instructions.md",
+   "commit": "eb80a135db17c5b9f7d1690ecf8a7b5b097fcd46",
+   "sha256": "54069930391f9a16c21822620e78affbe62e09bf2598c8749dd3034bb9d459e5",
+   "units_total": 33,
+   "units": [
+    {
+     "index": 1,
+     "line": 4
+    },
+    {
+     "index": 2,
+     "line": 9
+    },
+    {
+     "index": 18,
+     "line": 96
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "digitarald/vscode-agent-todos",
+   "path": ".github/copilot-instructions.md",
+   "commit": "3724e6e5ac1638860e509e1c525c27d2f5fa6609",
+   "sha256": "802ece31c52025f4b437cac1b53846206a13ad450a2792a98361261528e2ade3",
+   "units_total": 165,
+   "units": [
+    {
+     "index": 74,
+     "line": 485
+    },
+    {
+     "index": 84,
+     "line": 535
+    },
+    {
+     "index": 164,
+     "line": 724
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "twitchax/triage-bot",
+   "path": ".github/copilot-instructions.md",
+   "commit": "082a1ceef2955650009a63c82c0e20854254ed7b",
+   "sha256": "98a922cf25c5e946fcf236e5f7161a4457490ed5aa4fc30e0ff6f209251b1094",
+   "units_total": 20,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 16,
+     "line": 50
+    },
+    {
+     "index": 18,
+     "line": 57
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "yamadashy/tech-blog-rss-feed",
+   "path": ".github/copilot-instructions.md",
+   "commit": "da8f3b40f55418a9e003ec39919f10cd461341f7",
+   "sha256": "4e0be01aa3c9b850f81c6aa831f58447b22a488feb654ab6cc023c9334267228",
+   "units_total": 5,
+   "units": [
+    {
+     "index": 0,
+     "line": 18
+    },
+    {
+     "index": 2,
+     "line": 22
+    },
+    {
+     "index": 3,
+     "line": 24
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "OpenQuester/OpenQuester",
+   "path": ".github/copilot-instructions.md",
+   "commit": "0b2e1e024a91f3e55962ba788d852441ec1e91ab",
+   "sha256": "fd983d607bb93b5f1027b3a7a8ba4f1e5426a19b370d4290c23c8a1de745ca11",
+   "units_total": 20,
+   "units": [
+    {
+     "index": 9,
+     "line": 17
+    },
+    {
+     "index": 13,
+     "line": 23
+    },
+    {
+     "index": 17,
+     "line": 29
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "adamsilverstein/wp-performance-wizard",
+   "path": ".github/copilot-instructions.md",
+   "commit": "81d2d9c90d8e96465c39bc4b6389e0b6bb3ccb61",
+   "sha256": "b014d15778464169b3606fd8a2aa376ebcffbd0786ab5d2a1efc014725fdf322",
+   "units_total": 8,
+   "units": [
+    {
+     "index": 0,
+     "line": 4
+    },
+    {
+     "index": 3,
+     "line": 9
+    },
+    {
+     "index": 6,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "aborruso/scrape-cli",
+   "path": ".github/copilot-instructions.md",
+   "commit": "01d11ca481b40078830fbc6df2705be8b7566492",
+   "sha256": "321040640f8f057c09760e5dca45115ebfe83ee60de9c69a06ee93b666133cec",
+   "units_total": 27,
+   "units": [
+    {
+     "index": 9,
+     "line": 17
+    },
+    {
+     "index": 13,
+     "line": 21
+    },
+    {
+     "index": 23,
+     "line": 39
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "alchemyplatform/aa-sdk",
+   "path": ".github/copilot-instructions.md",
+   "commit": "c0ac8e8c590ee17fe81e959804f16962a34fd477",
+   "sha256": "161dd7f0cd41edaa91cab6ccffdf581ae40346a3b2ce30456bb6e3d4a6cf5f8d",
+   "units_total": 71,
+   "units": [
+    {
+     "index": 17,
+     "line": 34
+    },
+    {
+     "index": 33,
+     "line": 57
+    },
+    {
+     "index": 43,
+     "line": 74
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "bdougie/contributor.info",
+   "path": ".github/copilot-instructions.md",
+   "commit": "a8a7e26617b7c33c83cb6af8d0a03907b04c6a4e",
+   "sha256": "0134e55c8d85b524932d40b436a8e0772353c8b7f325cc961d9dfc9c124e4468",
+   "units_total": 88,
+   "units": [
+    {
+     "index": 11,
+     "line": 34
+    },
+    {
+     "index": 32,
+     "line": 67
+    },
+    {
+     "index": 44,
+     "line": 111
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "Azure/iot-operations-sdks",
+   "path": ".github/copilot-instructions.md",
+   "commit": "a80090839dae7a7cdc555a08abe6ab38b5629e7e",
+   "sha256": "77b5bd574678bb153c53ee2c8714511b6185916f34c58553d8bb79eae7ba0392",
+   "units_total": 29,
+   "units": [
+    {
+     "index": 18,
+     "line": 155
+    },
+    {
+     "index": 20,
+     "line": 161
+    },
+    {
+     "index": 26,
+     "line": 173
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "clemlesne/blue-agent",
+   "path": ".github/copilot-instructions.md",
+   "commit": "1468e5f2852363764998c10cf1cdc5fbd4f63b0e",
+   "sha256": "14ab9ed03164a11ff39e7457c0ab8e8fc0fbfcff000f5f531ca50091bc4aff6c",
+   "units_total": 125,
+   "units": [
+    {
+     "index": 33,
+     "line": 77
+    },
+    {
+     "index": 36,
+     "line": 85
+    },
+    {
+     "index": 84,
+     "line": 198
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "GrantBirki/git-diff-action",
+   "path": ".github/copilot-instructions.md",
+   "commit": "3717661a464adfb2a9f2698f7261bc02a742b773",
+   "sha256": "11137b1c56fda2124baadcb6e5c70dc39943a9cec50d047abd38b788321cf15b",
+   "units_total": 21,
+   "units": [
+    {
+     "index": 2,
+     "line": 5
+    },
+    {
+     "index": 9,
+     "line": 9
+    },
+    {
+     "index": 18,
+     "line": 13
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "microsoft/react-native-windows-samples",
+   "path": ".github/copilot-instructions.md",
+   "commit": "2e3e6bf22ad25c0034ebc56fdbb899acf4d243e7",
+   "sha256": "3a128e7dfc2b67bbdc27e7926564afee0059b48a036c4e9969ab94e62e57e004",
+   "units_total": 80,
+   "units": [
+    {
+     "index": 5,
+     "line": 24
+    },
+    {
+     "index": 31,
+     "line": 106
+    },
+    {
+     "index": 53,
+     "line": 145
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "microsoft/azure-devops-mcp",
+   "path": ".github/copilot-instructions.md",
+   "commit": "89ff184111e614f2d4f36bd1f83588c76d5fe776",
+   "sha256": "8b5b78401b3ec3c8055371ff70420d664221e5cff5b3e1280a24e5f20bd0cf7c",
+   "units_total": 12,
+   "units": [
+    {
+     "index": 2,
+     "line": 5
+    },
+    {
+     "index": 4,
+     "line": 7
+    },
+    {
+     "index": 7,
+     "line": 10
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "philips-software/roslyn-analyzers",
+   "path": ".github/copilot-instructions.md",
+   "commit": "aa810db95b8523574e9a6728e11ddb9f83feec05",
+   "sha256": "36fad8e18d840634f618d88838bdf0b43aaded7aae211f1ba270cf6c66877173",
+   "units_total": 65,
+   "units": [
+    {
+     "index": 6,
+     "line": 13
+    },
+    {
+     "index": 35,
+     "line": 119
+    },
+    {
+     "index": 64,
+     "line": 189
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "oWretch/bicep-docs",
+   "path": ".github/copilot-instructions.md",
+   "commit": "a7a83a496503f0d2c3349341b1a9d4a7b58da2f4",
+   "sha256": "c8a99c2759e5f43e4ffc54cdd53dc6fe4268f1de0724a7773d6c28760d678325",
+   "units_total": 122,
+   "units": [
+    {
+     "index": 47,
+     "line": 259
+    },
+    {
+     "index": 54,
+     "line": 274
+    },
+    {
+     "index": 115,
+     "line": 419
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "Azure-Samples/rag-postgres-openai-python",
+   "path": ".github/copilot-instructions.md",
+   "commit": "76c6b76b550e0aad56cf75fc33e8c2816e2d6e6e",
+   "sha256": "876425ab3ea2a3df6f74b577b60e8b66e051732b48336799c3b31ebda37eb2ed",
+   "units_total": 94,
+   "units": [
+    {
+     "index": 2,
+     "line": 7
+    },
+    {
+     "index": 11,
+     "line": 24
+    },
+    {
+     "index": 65,
+     "line": 230
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "martincostello/update-dotnet-sdk",
+   "path": ".github/copilot-instructions.md",
+   "commit": "be77730ad7423b9c5739cb8300a42234c0aa5057",
+   "sha256": "0bc918e1a93c8efa9c9c739466e35f763b4b6b5317ab6f64535a2452fc7541cd",
+   "units_total": 4,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 1,
+     "line": 5
+    },
+    {
+     "index": 2,
+     "line": 7
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "httpdss/struct",
+   "path": ".github/copilot-instructions.md",
+   "commit": "605055037accb560a1b8859cdd9b3634274bb50b",
+   "sha256": "c8b8e19780c8c4e23cde37f0a4a3c270eebe30ee33b465418809a3fc8c25fc4d",
+   "units_total": 5,
+   "units": [
+    {
+     "index": 0,
+     "line": 5
+    },
+    {
+     "index": 2,
+     "line": 10
+    },
+    {
+     "index": 4,
+     "line": 12
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "sparkfabrik/company-playbook",
+   "path": ".github/copilot-instructions.md",
+   "commit": "98ebd82e667141a7a8a2d2cf7bfddbf4293b99ff",
+   "sha256": "2a3f4e74ff89d448dcb74e29ff67f04991825a2da84a0f8bb6770646e6b65e3b",
+   "units_total": 93,
+   "units": [
+    {
+     "index": 57,
+     "line": 84
+    },
+    {
+     "index": 70,
+     "line": 105
+    },
+    {
+     "index": 77,
+     "line": 118
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "zauberzeug/nicegui",
+   "path": ".github/copilot-instructions.md",
+   "commit": "e33cbc222400fb98af4df2cc8031384562cc8d82",
+   "sha256": "146bd453c102f6db72915d56780c58f9e9e325b60e8c487df25bcadaceb74ac5",
+   "units_total": 4,
+   "units": [
+    {
+     "index": 0,
+     "line": 3
+    },
+    {
+     "index": 1,
+     "line": 5
+    },
+    {
+     "index": 2,
+     "line": 6
+    }
+   ]
+  },
+  {
+   "kind": "copilot-instructions.md",
+   "repository": "J-Tech-Japan/Sekiban",
+   "path": ".github/copilot-instructions.md",
+   "commit": "1b886b1e5359098f48eaa41397b8edb00a3d12ed",
+   "sha256": "cc2f4ee4d94dc8d246ace7b440887f701928ec90200c9c6b39f8699caf6f4984",
+   "units_total": 7,
+   "units": [
+    {
+     "index": 0,
+     "line": 2
+    },
+    {
+     "index": 2,
+     "line": 2
+    },
+    {
+     "index": 5,
+     "line": 2
+    }
+   ]
+  }
+ ],
+ "finished": "2026-12-14T11:36:54Z"
+}
