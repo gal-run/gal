@@ -34,6 +34,7 @@ are all public.
 - [Status](#status)
 - [Reproduce](#reproduce)
 - [The questions, in order](#the-questions-in-order)
+- [After configuration: enforcement](#after-configuration-enforcement)
 - [Method](#method)
 - [How to cite](#how-to-cite)
 - [Layout](#layout)
@@ -57,6 +58,8 @@ Active research. What exists today:
 - **Questions 004 to 007 are open**; 004 is next. A question is closed only when its answer cites primary sources or
   a measurement that anyone can rerun.
 - Nothing here is a product or a specification yet. Question 007 is where one would be built.
+- After question 007 the research turns to enforcement: [which enforcement, and the questions it
+  asks](#after-configuration-enforcement).
 
 ## Reproduce
 
@@ -122,6 +125,59 @@ primary sources or a measurement that anyone can rerun.
 | 005 | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | open |
 | 006 | Is a standard for the whole stack needed? What would it have to guarantee? | open |
 | 007 | The foundation: a specification and reference code built from 001 to 006 | open |
+
+## After configuration: enforcement
+
+Questions 001 to 007 are about the layer itself. The research that follows them is about enforcement: how a rule that
+someone writes for an agent comes to hold on what the agent does. The configuration questions are its stepping stone.
+Question 002 found that a control holds only where the harness consults it. Question 003 found that it holds against
+everything else added only when it composes by a join, or sits at a rank that nothing added can outrank. The results
+will be published as two papers, one on configuration and one on enforcement.
+
+### Which enforcement
+
+*Enforcement* means many things, and they are different problems. A rule written for an agent can be:
+
+1. **delivered**: the file that states it arrives on every machine, unmodified;
+2. **loaded**: the harness reads it, at a rank that nothing else can override;
+3. **followed**: the model does what the text asks, which no one can guarantee, only measure;
+4. **enforced**: what the agent does satisfies the rule on every run, whatever the model generates;
+5. **detected**: a breach is found afterwards, in a log, a review or an audit;
+6. **upheld by people**: through policy, contract or law.
+
+This research is about the fourth. Its working definition, which question E002 makes formal:
+
+> An **enforcement** of a rule is a mechanism outside the model that makes every run of the agent satisfy the rule,
+> whatever the model generates. It blocks or changes the actions that would break the rule before they take effect.
+
+The rule starts as text: a statement of what a person intends, which the model follows only with some probability. The
+enforcement is the infrastructure that makes the rule hold: a hook, a permission, a sandbox, a check on a server.
+Deciding which mechanism a rule needs may take a model reading the rule, and that is statistical. The guarantee the
+mechanism gives must not be. The research looks for one deterministic account that covers every case, even where the
+means are statistical.
+
+### Enforcement and governing
+
+GAL's *governing* is meant in Maxwell's sense ([What is GAL?](../../README.md#what-is-gal)): guidance steers, controls
+regulate. Enforcement is the regulating half, made exact. A governor is the part of a machine "by means of which the
+velocity of the machine is kept nearly uniform, notwithstanding variations in the driving-power or the resistance"
+(Maxwell, ["On Governors"](https://doi.org/10.1098/rspl.1867.0055), 1868). An enforcement keeps what an agent does
+within a rule, notwithstanding variations in what the model generates. The rule is the set point. The model's output is
+the disturbance. The enforcement is the governor.
+
+Before governors, a person watched the engine and moved the throttle by hand. Without enforcement, a person watches the
+agent and repeats the rule by hand. Enforcement is what lets a rule be said once.
+
+### The enforcement questions
+
+| # | Question | Status |
+|---|---|---|
+| E001 | What kinds of enforcement exist? Every sense in use (in computer security, control theory, law and AI agents), each defined, and where the one pursued here sits among them | after 007 |
+| E002 | What is an enforcement, precisely? A formal definition: what it observes, when it acts, what it can do to an action, and what it guarantees | open |
+| E003 | What are all the use cases? Every kind of rule people write for agents, enumerated and measured | open |
+| E004 | Which rules can be enforced, and by which mechanism? A mechanism that sees only what the agent has done so far cannot enforce every rule | open |
+| E005 | One set of principles for every case: deterministic, with the statistical parts placed where they cannot break the guarantee | open |
+| E006 | The foundation: a specification and reference code built from E001 to E005 | open |
 
 ## Method
 
