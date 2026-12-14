@@ -225,7 +225,8 @@ engineering**. Later 2026 papers (P6 to P9, section 2.4) use "configuration" for
 There is no standard for the whole set and no name for it. Each standard covers one part: AGENTS.md (instruction files),
 Agent Skills (skills), MCP (tools), all three now under the Agentic AI Foundation (S1 to S3, S5, S6), and Agent Plugins
 1.0 (a package of skills and MCP servers, maintained by an independent committee; hooks, commands, agents and rules are
-"too client-specific" for version 1) (S4). Settings, permissions, hooks and subagents have no shared format at all.
+"too client-specific" for version 1) (S4). Settings, permissions, hooks and subagents have no shared format that the
+agents adopt ([005](../005-who-standardizes-what/) found proposals for each, none adopted).
 
 ### 2.4 How often each word is used
 
@@ -346,15 +347,20 @@ real and is counted against the word in section 3.
 | tool servers | MCP (S3) |
 | a package of skills and MCP servers | Agent Plugins 1.0 (S4, S7): "exactly two component types"; commands, hooks, agents, rules and LSP servers "remain too client-specific"; installation, distribution, policy and permissions stay with each client |
 | commands, rules, subagents, custom agents | none |
-| settings, permissions, sandbox, hooks (the controls half) | none |
+| settings, permissions, sandbox, hooks (the controls half) | none adopted; proposals exist, none supported by the 27 agents ([005](../005-who-standardizes-what/)) |
 | policy outside the harness (network proxy, sandbox) | agentgateway (S11), OpenSandbox (S12), both Agentic AI Foundation projects |
 
-Agent Plugins standardizes the package, not what is in it beyond skills and MCP. No open standard defines the settings,
-permissions, sandbox rules or hooks a harness reads; the only control the standards define is Agent Skills' experimental
-`allowed-tools` field, "a space-separated string of tools that are pre-approved to run", whose "support … may vary
-between agent implementations" (S2). The Agentic AI Foundation now hosts ten projects (S6); two of them enforce policy
+Agent Plugins standardizes the package, not what is in it beyond skills and MCP. No open standard that the agents or the
+Agentic AI Foundation name defines the settings, permissions, sandbox rules or hooks a harness reads; the only control
+the standards define is Agent Skills' experimental `allowed-tools` field, "a space-separated string of tools that are
+pre-approved to run", whose "support … may vary between agent implementations" (S2). The Agentic AI Foundation now hosts ten projects (S6); two of them enforce policy
 on agents (agentgateway: "fine-grained RBAC with CEL policy engine" for agent traffic; OpenSandbox: per-sandbox egress
 policies), but both act outside the harness, on the network or the machine.
+
+*Correction, 14 December 2026.* The paragraph above held for the standards that the agents and the Agentic AI Foundation
+name, which were this section's sources. A search by kind (question [005](../005-who-standardizes-what/)) finds open
+proposals for hooks, permission rules, sandboxes and memory, the earliest from August 2025, and Agent Plugins' 1.1.0
+working draft defines hooks; none of them is supported by any of the 27 agents.
 
 **How the existing standards arose.** Each began as one vendor's format or a small coalition's file, and later moved to
 a neutral steward:
@@ -365,7 +371,7 @@ a neutral steward:
 | AGENTS.md | "collaborative efforts" of OpenAI Codex, Amp, Google Jules, Cursor, Factory (S1) | 19 Aug 2025 | Agentic AI Foundation, 9 Dec 2025 (S5) |
 | Agent Skills | Anthropic, Claude feature 16 Oct 2025, "an open standard" 18 Dec 2025 (S9) | 16 Dec 2025 | Agentic AI Foundation, 22 Oct 2026 (S10) |
 | Agent Plugins | Vercel, "refined collaboratively" with AWS, Anysphere, GitHub, Microsoft, OpenAI (S7) | 3 Apr 2026 | none; steering committee of AWS, Cursor, Microsoft, OpenAI, Vercel (S4) |
-| controls (settings, permissions, hooks) | none found | none | none |
+| controls (settings, permissions, hooks) | none among the standards the agents name; proposals by others ([005](../005-who-standardizes-what/)) | none adopted | none |
 
 Repository dates are from the GitHub API. The controls half has no starting point of this kind: every agent keeps its
 settings, permission rules and hooks in its own format.
@@ -505,7 +511,7 @@ engineering" (W1) built Terraform.
 
 ## 4. What this means for the next questions
 
-Section 2.6 shows that the controls half is exactly the part no open standard covers, and Agent Plugins packages only
+Section 2.6 shows that the controls half is exactly the part no adopted open standard covers, and Agent Plugins packages only
 skills and MCP servers: a package format cannot make portable what the layer beneath it does not define. Each of the
 three standards the Agentic AI Foundation hosts began as a format one vendor or a small coalition already shipped, and
 moved to the foundation 4 to 15 months after its specification repository was created; the controls half has no such

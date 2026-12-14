@@ -204,7 +204,8 @@ The order of the table is also the order of standardization. `AGENTS.md`, Agent 
 standard (001), and they head the table. `CLAUDE.md` has none, but it is Claude Code's, the source that importers name
 most (section 2.5), and it moves to a majority. Agent Plugins is the newest standard, and VS Code says what it leaves
 out: "Other components, such as custom agents, slash commands, rules, hooks, and automation templates, can be
-client-specific" (V4). No standard defines a hook.
+client-specific" (V4). No standard that the agents adopt defines a hook: Agent Plugins' 1.1.0 working draft does, and
+none of the 27 agents documents support for it ([005](../005-who-standardizes-what/); corrected 14 December 2026).
 
 ### 3.3 What is proved
 
@@ -253,7 +254,8 @@ rejected by Lean at the theorem named for it. Details: [formal/README.md](formal
 ## 4. What this means for the next questions
 
 - **Question 005 (who standardizes what)** has its gap located: the parts that move are the ones with a standard, and
-  no standard covers what the harness runs. 005 asks who could write one, and why none has.
+  no adopted standard covers what the harness runs (proposals exist: [005](../005-who-standardizes-what/)). 005 asks
+  who could write one, and why none has been adopted.
 - **Question 006 (what a standard must guarantee)** gets two requirements in addition to 003's law per control: a
   shared vocabulary for actions (Factory's `Execute` against Claude Code's `Bash`), and a decision protocol. Without
   them a control's text can move and its effect cannot.

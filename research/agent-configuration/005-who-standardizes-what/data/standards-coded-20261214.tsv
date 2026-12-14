@@ -1,0 +1,391 @@
+C2|instruction-file	not-documented	-	-	-
+C2|scoped-rule	not-documented	-	-	-
+C2|skill	defines	a skill is a folder with SKILL.md: name and description in front matter, Markdown body, optional scripts/, references/, assets/; progressive disclosure	A skill is a directory containing, at minimum, a SKILL.md file:	-
+C2|command	not-documented	-	-	-
+C2|memory	not-documented	-	-	-
+C2|system-prompt	not-documented	-	-	-
+C2|mcp-server	not-documented	-	-	-
+C2|tool-selection	not-documented	-	-	settled for A: allowed-tools pre-approves, it does not select the tools offered
+C2|lsp-server	not-documented	-	-	-
+C2|settings-file	not-documented	-	-	-
+C2|permission	defines	allowed-tools: tools pre-approved to run, experimental; support may vary between implementations	A space-separated string of tools that are pre-approved to run - Experimental. Support for this field may vary between agent implementations	pre-approval is an allow rule; the field is experimental; settled for A: allowed-tools pre-approves tools to run: a permission, experimental
+C2|sandbox	not-documented	-	-	-
+C2|hook	not-documented	-	-	-
+C2|ignore-file	not-documented	-	-	-
+C2|managed-policy	not-documented	-	-	-
+C2|subagent	not-documented	-	-	-
+C2|mode	not-documented	-	-	-
+C2|model-choice	not-documented	-	-	-
+C2|plugin	not-documented	-	-	-
+C2|event-set	not-documented	-	-	-
+C2|action-vocabulary	not-documented	-	-	-
+C2|decision-protocol	not-documented	-	-	-
+C2|combination-law	not-documented	-	-	-
+C1|instruction-file	defines	AGENTS.md, plain Markdown with no required fields, at the repository root; nested files in subprojects	Think of AGENTS.md as a README for agents: a dedicated, predictable place to provide context and instructions to help AI coding agents	-
+C1|scoped-rule	not-documented	-	-	-
+C1|skill	not-documented	-	-	-
+C1|command	not-documented	-	-	-
+C1|memory	not-documented	-	-	-
+C1|system-prompt	not-documented	-	-	-
+C1|mcp-server	not-documented	-	-	-
+C1|tool-selection	not-documented	-	-	-
+C1|lsp-server	not-documented	-	-	-
+C1|settings-file	not-documented	-	-	-
+C1|permission	not-documented	-	-	-
+C1|sandbox	not-documented	-	-	-
+C1|hook	not-documented	-	-	-
+C1|ignore-file	not-documented	-	-	-
+C1|managed-policy	not-documented	-	-	-
+C1|subagent	not-documented	-	-	-
+C1|mode	not-documented	-	-	-
+C1|model-choice	not-documented	-	-	-
+C1|plugin	not-documented	-	-	-
+C1|event-set	not-documented	-	-	-
+C1|action-vocabulary	not-documented	-	-	-
+C1|decision-protocol	not-documented	-	-	-
+C1|combination-law	defines	for instruction text: the nearest AGENTS.md in the directory tree takes precedence; the user's chat prompt overrides everything	The closest AGENTS.md to the edited file wins; explicit user chat prompts override everything.	a precedence among texts, which the model applies (003, section 2.1)
+C4|instruction-file	not-documented	-	-	-
+C4|scoped-rule	not-documented	-	-	-
+C4|skill	defines	discovery of skills in skills/, by reference to the Agent Skills specification for the format	This specification defines how Agent Skills are discovered within a plugin, not the skill format itself	-
+C4|command	not-documented	-	-	-
+C4|memory	not-documented	-	-	-
+C4|system-prompt	not-documented	-	-	-
+C4|mcp-server	defines	mcp.json with an mcpServers object; each server a closed variant by transport type	Each server configuration MUST contain a type field and match exactly one of the closed variants below.	the configuration shape, not the protocol
+C4|tool-selection	not-documented	-	-	-
+C4|lsp-server	not-documented	-	-	-
+C4|settings-file	not-documented	-	-	-
+C4|permission	leaves-open	client permission systems, hook names and tool names are outside the portable contract	Outside the portable contract, this specification does not define client-specific hook names, tool names or inputs, permission systems, diagnostics,	-
+C4|sandbox	leaves-open	the containment rules do not sandbox a plugin subprocess	These containment rules govern access to files supplied by the plugin package. They do not sandbox a plugin subprocess or restrict paths supplied at runtime.	settled for B
+C4|hook	defines	hooks.json; handlers are commands that read one JSON object on standard input and write a result	Hooks run plugin-provided commands at defined points in a client's agent loop.	portable hooks are new in the 1.1.0 working draft
+C4|ignore-file	not-documented	-	-	-
+C4|managed-policy	not-documented	-	-	-
+C4|subagent	not-documented	-	-	-
+C4|mode	not-documented	-	-	-
+C4|model-choice	not-documented	-	-	settled for A: a design note on why hooks return no model selection; model choice is not addressed
+C4|plugin	defines	a plugin package: plugin.json manifest, fixed component locations, extensions keyed by namespace; 1.1.0 is a working draft (1.0.0 released)	This document defines the canonical Agent Plugins Specification v1.1.0 for packaging reusable components that extend AI agents into distributable plugins.	status: Working Draft
+C4|event-set	defines	five events: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop	Each hook event and its semantics are defined below. Clients map portable events and results into their agent	-
+C4|action-vocabulary	defines	tool_profile: six portable profiles (mcp, shell, file.read, file.modify, web.fetch, web.search); tool_name and tool_input stay client-native	Only tool_profile assigns portable meaning to a tool family or input shape; behavior based on tool_name or tool_input is client-specific.	partial: a profile is a partial view of the call; settled for A: tool_name and tool_input stay client-specific, but tool_profile defines six portable profiles; defining part counts
+C4|decision-protocol	defines	PreToolUse returns decision allow or deny with a reason, or no opinion (no output)	For an allow decision, return: json { "decision": "allow" } To deny the tool call, return: json { "decision": "deny",	-
+C4|combination-law	defines	any deny denies; otherwise an allow satisfies discretionary permission but overrides no other denial or restriction	The client MUST combine all successful PreToolUse results as follows: 1. If any handler returns deny, the tool call is	deny wins: monotone in the sense of 004
+C3|instruction-file	not-documented	-	-	-
+C3|scoped-rule	not-documented	-	-	-
+C3|skill	not-documented	-	-	-
+C3|command	defines	server prompts: templates a user invokes, typically as slash commands; the interface is left to implementors	Typically, prompts would be triggered through user-initiated commands in the user interface, which allows users to naturally discover	server-provided, not user-written
+C3|memory	not-documented	-	-	-
+C3|system-prompt	not-documented	-	-	settled for A: sampling's systemPrompt belongs to one server-requested completion, not to the agent
+C3|mcp-server	defines	the protocol between hosts and servers (tools, prompts, resources, transports); not the configuration that lists servers	Built on JSON-RPC, MCP provides a protocol focused on context exchange between clients and servers.	version 2026-07-28
+C3|tool-selection	not-documented	-	-	-
+C3|lsp-server	not-documented	-	-	-
+C3|settings-file	not-documented	-	-	-
+C3|permission	leaves-open	hosts must obtain consent before invoking a tool, but the protocol cannot enforce it; consent flows are left to implementors	While MCP itself cannot enforce these security principles at the protocol level, implementors SHOULD: 1. Build robust consent and authorization flows	settled for A: the text leaves consent and authorization flows to implementors
+C3|sandbox	not-documented	-	-	-
+C3|hook	not-documented	-	-	-
+C3|ignore-file	not-documented	-	-	-
+C3|managed-policy	not-documented	-	-	-
+C3|subagent	not-documented	-	-	-
+C3|mode	not-documented	-	-	-
+C3|model-choice	not-documented	-	-	settled for A: sampling's model preferences are a server's hint for one completion, not the agent's model setting
+C3|plugin	not-documented	-	-	-
+C3|event-set	not-documented	-	-	-
+C3|action-vocabulary	defines	for MCP tool calls only: server-defined tool names, input schemas and annotations (readOnlyHint, destructiveHint), annotations untrusted	clients MUST consider tool annotations to be untrusted unless they come from trusted servers.	partial: MCP tools only; settled for A: MCP tool names are the server's and the same in every host; annotations (readOnlyHint, destructiveHint) classify tools
+C3|decision-protocol	not-documented	-	-	-
+C3|combination-law	not-documented	-	-	-
+C5|instruction-file	not-documented	-	-	-
+C5|scoped-rule	not-documented	-	-	-
+C5|skill	not-documented	-	-	-
+C5|command	defines	advertising and invoking the agent's slash commands; not how they are written	Agents can advertise a set of slash commands that users can invoke.	invocation crosses the protocol, definition does not
+C5|memory	not-documented	-	-	-
+C5|system-prompt	defines	the client may pass system-level instructions at session setup, to append to or override the agent's own	Agents that advertise sessionCapabilities.systemPrompt allow Clients to include system-level instructions on session/new, session/load, and session/resume.	settled for B
+C5|mcp-server	defines	the client gives the agent the MCP servers to connect to at session setup (name, command, args, env or URL)	List of MCP servers to connect to for this session.	a configuration that crosses the editor boundary
+C5|tool-selection	not-documented	-	-	-
+C5|lsp-server	not-documented	-	-	-
+C5|settings-file	not-documented	-	-	-
+C5|permission	defines	session/request_permission: the agent asks the client to approve a tool call, with options allow_once, allow_always, reject_once, reject_always; advisory	Permission requests are advisory: the Agent performs its own operations and is responsible for honoring the user's decision.	the ask, not the rules that decide it
+C5|sandbox	leaves-open	the agent runs with its process's permissions; ACP does not sandbox it	The Agent runs with whatever permissions its process is given. ACP itself does not sandbox it.	-
+C5|hook	not-documented	-	-	-
+C5|ignore-file	not-documented	-	-	-
+C5|managed-policy	not-documented	-	-	-
+C5|subagent	defines	exposing the agent's subagents to the client as child sessions	How Agents expose the child sessions they delegate work to	partial: exposure, not definition; settled for B
+C5|mode	defines	session modes the agent offers and the client selects; being replaced by session config options	Agents can provide a set of modes they can operate in. Modes often affect the system prompts used, the availability	-
+C5|model-choice	defines	session config options, including a model selector	Options can cover models, model parameters, modes, reasoning levels, and more.	settled for A: a session config option of category model is a model selector
+C5|plugin	not-documented	-	-	-
+C5|event-set	not-documented	-	-	-
+C5|action-vocabulary	defines	ToolKind: read, edit, delete, move, search, execute, think, fetch, switch_mode, other; for display	The category of tool being invoked. Helps clients choose appropriate icons and UI treatment.	defined for the user interface, not for rules
+C5|decision-protocol	defines	the permission request and its outcome: the option the user selected, or cancelled	The user's decision on the permission request.	-
+C5|combination-law	defines	for instruction text: the system prompt's mode appends to or overrides the agent's own instructions	mode is required and selects how the Agent combines content with its own instructions	changed after agreement (both coded not-documented from the windows): found while settling C5|system-prompt
+C7|instruction-file	not-documented	-	-	-
+C7|scoped-rule	not-documented	-	-	-
+C7|skill	not-documented	-	-	-
+C7|command	not-documented	-	-	-
+C7|memory	not-documented	-	-	-
+C7|system-prompt	not-documented	-	-	-
+C7|mcp-server	not-documented	-	-	-
+C7|tool-selection	not-documented	-	-	-
+C7|lsp-server	not-documented	-	-	-
+C7|settings-file	not-documented	-	-	-
+C7|permission	not-documented	-	-	-
+C7|sandbox	defines	the container the development tools run in: image, mounts, capabilities (capAdd, privileged, securityOpt), users, environment; not a policy of what an agent may do	A development container is a container in which a user can develop an application.	an environment, not a rule set; partial; settled for A: the container's isolation settings (capabilities, privileged, security options) are defined; partial
+C7|hook	not-documented	-	-	-
+C7|ignore-file	not-documented	-	-	-
+C7|managed-policy	not-documented	-	-	-
+C7|subagent	not-documented	-	-	-
+C7|mode	not-documented	-	-	-
+C7|model-choice	not-documented	-	-	-
+C7|plugin	not-documented	-	-	-
+C7|event-set	not-documented	-	-	-
+C7|action-vocabulary	not-documented	-	-	-
+C7|decision-protocol	not-documented	-	-	-
+C7|combination-law	defines	merging of container metadata from image, Features and devcontainer.json: per property, collected lists or the last source wins; tool customizations left to the tools	Collected list of all mountpoints. Conflicts: Last source wins.	for container properties
+C8|instruction-file	not-documented	-	-	-
+C8|scoped-rule	not-documented	-	-	-
+C8|skill	not-documented	-	-	-
+C8|command	not-documented	-	-	-
+C8|memory	not-documented	-	-	-
+C8|system-prompt	not-documented	-	-	-
+C8|mcp-server	not-documented	-	-	-
+C8|tool-selection	not-documented	-	-	-
+C8|lsp-server	not-documented	-	-	-
+C8|settings-file	not-documented	-	-	-
+C8|permission	leaves-open	the harness applies its own permissions after the backends; permission requests are observed as events	Harness applies its own permissions and sandbox	-
+C8|sandbox	leaves-open	the harness applies its own sandbox	Harness applies its own permissions and sandbox	-
+C8|hook	defines	interceptors: external backends called with hooks/intercept over JSON-RPC (stdio or HTTP), registered in an ordered hooks array	Matching interceptors run serially in deterministic registration order and decision-making stops on denial, flow stop, interruption, or a fail-closed operational failure.	protocolVersion "draft"
+C8|ignore-file	not-documented	-	-	-
+C8|managed-policy	not-documented	-	-	-
+C8|subagent	not-documented	-	-	-
+C8|mode	not-documented	-	-	-
+C8|model-choice	not-documented	-	-	-
+C8|plugin	not-documented	-	-	-
+C8|event-set	defines	session.start/end, turn.*, model.request.before, model.response.after, model.switch.*, tool.before/after, tool.permission.request/resolved, tool.progress, tool.batch.after, context.compact.*	An empty envelope is not a valid execution event. Additional optional fields and conditional constraints are defined in the corresponding schema.	the required-payload table lists 19 events
+C8|action-vocabulary	defines	tool: verbatim name, parsed input, origin native or mcp (with an MCP descriptor); an optional coarse behavioural kind (e.g. shell)	tool requires verbatim name, parsed object input, and origin: native|mcp; behavioral kind is optional.	partial: kind optional; its stability is an open question
+C8|decision-protocol	defines	an ordered effects array; deny, flow stop; unknown effects reject the whole response	A harness that accepts a valid deny effect does not execute the represented operation.	-
+C8|combination-law	defines	interceptors run serially in registration order; a deny or flow stop ends decision-making; fail-open or fail-closed per interceptor	Matching interceptors run serially in deterministic registration order and decision-making stops on denial, flow stop, interruption, or a fail-closed operational failure.	-
+C6|instruction-file	not-documented	-	-	-
+C6|scoped-rule	not-documented	-	-	-
+C6|skill	not-documented	-	-	-
+C6|command	not-documented	-	-	-
+C6|memory	not-documented	-	-	-
+C6|system-prompt	not-documented	-	-	-
+C6|mcp-server	not-documented	-	-	-
+C6|tool-selection	not-documented	-	-	-
+C6|lsp-server	defines	the protocol between an editor or agent and a language server (version 3.18); not which servers an agent starts	This document describes the current 3.18.x version of the language server protocol.	-
+C6|settings-file	not-documented	-	-	-
+C6|permission	not-documented	-	-	-
+C6|sandbox	not-documented	-	-	-
+C6|hook	not-documented	-	-	-
+C6|ignore-file	not-documented	-	-	-
+C6|managed-policy	not-documented	-	-	-
+C6|subagent	not-documented	-	-	-
+C6|mode	not-documented	-	-	-
+C6|model-choice	not-documented	-	-	-
+C6|plugin	not-documented	-	-	-
+C6|event-set	not-documented	-	-	-
+C6|action-vocabulary	not-documented	-	-	-
+C6|decision-protocol	not-documented	-	-	-
+C6|combination-law	not-documented	-	-	-
+C9|instruction-file	not-documented	-	-	-
+C9|scoped-rule	not-documented	-	-	-
+C9|skill	not-documented	-	-	-
+C9|command	not-documented	-	-	-
+C9|memory	not-documented	-	-	-
+C9|system-prompt	not-documented	-	-	-
+C9|mcp-server	not-documented	-	-	-
+C9|tool-selection	not-documented	-	-	-
+C9|lsp-server	not-documented	-	-	-
+C9|settings-file	not-documented	-	-	-
+C9|permission	leaves-open	how an interceptor computes a verdict: policy languages and manifests are out of scope (left to interceptor specifications such as ACS)	This specification does NOT define how an interceptor computes a verdict. Policy languages, manifests, dispatchers, annotators, and information-flow lattices are out of scope	settled for A: the text puts policy languages and manifests out of scope
+C9|sandbox	leaves-open	sandboxing and process isolation are host concerns	This specification does not define sandboxing, process isolation, authentication of interceptors, or authorization	settled for B
+C9|hook	defines	interceptors: a callable intercept(context) -> Verdict the host must call at each interception point; remote computation allowed	An interceptor is a callable intercept(context: AgentContext) -> Verdict.	Released 0.1, 2026-10-22
+C9|ignore-file	not-documented	-	-	-
+C9|managed-policy	not-documented	-	-	-
+C9|subagent	not-documented	-	-	-
+C9|mode	not-documented	-	-	settled for A: enforce or evaluate_only is the hooks' enforcement mode, not the agent's operating mode
+C9|model-choice	not-documented	-	-	-
+C9|plugin	not-documented	-	-	-
+C9|event-set	defines	eight closed interception points: agent_startup, input, pre_model_call, post_model_call, pre_tool_call, post_tool_call, output, agent_shutdown	A host MUST emit the following eight interception points. The set is closed;	-
+C9|action-vocabulary	not-documented	-	-	settled for B: the tool_call shape carries the framework's own names; nothing is normalized
+C9|decision-protocol	defines	Verdict: allow, deny or transform, with reason; a liftable deny may go to an approval resolver (approve, reject, unresolved)	An interceptor MUST return a JSON object conforming to spec/schema/verdict.schema.json.	-
+C9|combination-law	defines	a closed set of four composition profiles: sequential/first_deny, sequential/run_all, parallel/strictest, parallel/unanimous; fail-closed defaults	The profile set is closed: a host MUST NOT invent profiles or deviate from the semantics below.	composition is host configuration
+C10|instruction-file	not-documented	-	-	-
+C10|scoped-rule	not-documented	-	-	-
+C10|skill	defines	skill components in the AgBOM (with a definition reference) and skill lifecycle hooks	Additional hooks (turnStart/turnEnd, preCompact/postCompact, knowledgeRetrieval, memoryContextRetrieval, memoryStore, skillRegister/skillLoad/skillUnload) are normatively defined and SHOULD be implemented when	partial: an inventory and events; settled for B
+C10|command	not-documented	-	-	-
+C10|memory	defines	memory stores as AgBOM inventory records; memoryStore and memoryContextRetrieval hooks	(AgBOM) is a queryable, dynamic inventory of the components an Observed Agent uses: Models, MCP servers, A2A peers, Tools, Knowledge sources, Memory stores, and Agent	partial: an inventory and events; settled for B
+C10|system-prompt	not-documented	-	-	-
+C10|mcp-server	defines	an inventory record (AgBOM) of the MCP servers the agent uses, not their configuration	(AgBOM) is a queryable, dynamic inventory of the components an Observed Agent uses: Models, MCP servers, A2A peers, Tools, Knowledge sources, Memory stores, and Agent	partial: an inventory, not configuration; settled for B
+C10|tool-selection	not-documented	-	-	-
+C10|lsp-server	not-documented	-	-	-
+C10|settings-file	not-documented	-	-	-
+C10|permission	leaves-open	the Guardian's policy is the deployment's; conformance does not assert its policies	A permissive Guardian is a conformant but permissive deployment, not a violation.	settled for A: the Guardian's policy is the deployment's; ACS defines the channel and the dispositions, not permission rules
+C10|sandbox	not-documented	-	-	-
+C10|hook	defines	the Observed Agent sends each hook to a Guardian over JSON-RPC (handshake, envelope, signatures) and honours its decision	The Instrument pillar covers real-time interception, evaluation, and enforcement of agent behavior.	v0.1.0
+C10|ignore-file	not-documented	-	-	-
+C10|managed-policy	not-documented	-	-	-
+C10|subagent	not-documented	-	-	settled for A: only a subagentStart event; no subagent is defined
+C10|mode	not-documented	-	-	-
+C10|model-choice	not-documented	-	-	-
+C10|plugin	not-documented	-	-	-
+C10|event-set	defines	minimum hooks sessionStart, userMessage or agentTrigger, toolCallRequest, toolCallResult, agentResponse, sessionEnd, subagentStart; more (memory, skill, compact) SHOULD	Hook taxonomy — At minimum: sessionStart, userMessage or agentTrigger, toolCallRequest, toolCallResult, agentResponse, sessionEnd, subagentStart.	-
+C10|action-vocabulary	not-documented	-	-	settled for B: the payload's capability and operation fields are optional and their values are not defined; the tool name is the agent's own
+C10|decision-protocol	defines	dispositions ALLOW, DENY, MODIFY, ASK, DEFER; four MUST-support	Decision: ALLOW / DENY / MODIFY / ASK / DEFER. The full disposition vocabulary	-
+C10|combination-law	not-documented	-	-	-
+C11|instruction-file	not-documented	-	-	-
+C11|scoped-rule	not-documented	-	-	-
+C11|skill	not-documented	-	-	-
+C11|command	not-documented	-	-	-
+C11|memory	not-documented	-	-	-
+C11|system-prompt	not-documented	-	-	-
+C11|mcp-server	not-documented	-	-	-
+C11|tool-selection	not-documented	-	-	-
+C11|lsp-server	not-documented	-	-	-
+C11|settings-file	not-documented	-	-	-
+C11|permission	not-documented	-	-	settled for A: subscribers decide; the text states managed identity metadata is not a permission grant and defines no rules
+C11|sandbox	not-documented	-	-	-
+C11|hook	defines	a runtime (publisher) emits lifecycle events to subscribers that record, gate and audit; any transport	This specification defines the lifecycle events that an AI agent runtime ("publisher") must expose so that external observers ("subscribers") can record, gate,	Version 0.2 (draft), pre-1.0
+C11|ignore-file	not-documented	-	-	-
+C11|managed-policy	not-documented	-	-	-
+C11|subagent	not-documented	-	-	-
+C11|mode	not-documented	-	-	-
+C11|model-choice	not-documented	-	-	-
+C11|plugin	not-documented	-	-	-
+C11|event-set	defines	ten core events: PreToolUse, PostToolUse, UserPromptSubmit, PreLLMCall, PostLLMCall, ModelResponse, SessionStart, SessionEnd, AgentHandoff, ErrorOccurred	The specification defines ten core canonical event types. Implementations MAY emit additional	-
+C11|action-vocabulary	defines	recommended normalized action and resource fields (read, write, edit, delete, execute, query, search, open, send, publish, approve, handoff; resource kinds) beside the native tool_name	The normalized fields are publisher-agnostic policy hints. They describe what is being attempted, not which runtime	SHOULD; extensible
+C11|decision-protocol	defines	a synchronous subscriber answers a Pre event with decision allow, deny or ask; fail-open or fail-closed on timeout	A synchronous subscriber replying to a Pre event MUST return a JSON object of the following shape.	-
+C11|combination-law	not-documented	-	-	-
+C12|instruction-file	not-documented	-	-	-
+C12|scoped-rule	not-documented	-	-	-
+C12|skill	not-documented	-	-	-
+C12|command	not-documented	-	-	-
+C12|memory	not-documented	-	-	-
+C12|system-prompt	defines	Agent.system_prompt, in a serialized agent definition (JSON or YAML)	class Agent(ComponentWithIO): system_prompt: str llm_configuration: LlmConfig tools: List[Tool] toolboxes: List[ToolBox] human_in_the_loop: bool	version 26.3.1
+C12|mcp-server	defines	MCPTool and MCPToolBox with a client transport to an MCP server	MCPToolBox connects to an MCP server via a ClientTransport and exposes tools discovered from that server to components.	-
+C12|tool-selection	defines	the agent's tools and toolboxes; an MCP toolbox's tool_filter	class Agent(ComponentWithIO): system_prompt: str llm_configuration: LlmConfig tools: List[Tool] toolboxes: List[ToolBox] human_in_the_loop: bool	settled for A: the agent's tools and toolboxes and an MCP toolbox's tool_filter select the tools
+C12|lsp-server	not-documented	-	-	-
+C12|settings-file	not-documented	-	-	-
+C12|permission	defines	a per-tool and per-toolbox requires_confirmation flag; human_in_the_loop per agent	Tools also include a boolean requires_confirmation attribute. When set to true, this signals that execution environments should require user/operator approval before running the tool,	partial: an ask flag, no allow or deny rules
+C12|sandbox	not-documented	-	-	-
+C12|hook	not-documented	-	-	-
+C12|ignore-file	not-documented	-	-	-
+C12|managed-policy	not-documented	-	-	-
+C12|subagent	defines	multi-agent components: Swarm, ManagerWorkers, RemoteAgent, SpecializedAgent; flows	Flow, Agent, RemoteAgent, Swarm, ManagerWorkers and SpecializedAgent are all specialisations of this family.	-
+C12|mode	not-documented	-	-	-
+C12|model-choice	defines	LlmConfig: model_id, provider, API type, URL, generation parameters	The model_id field is required and identifies the model to use, as expected by the selected	-
+C12|plugin	not-documented	-	-	-
+C12|event-set	not-documented	-	-	-
+C12|action-vocabulary	not-documented	-	-	-
+C12|decision-protocol	not-documented	-	-	-
+C12|combination-law	defines	for the confirmation flag: a tool asks if it or its toolbox says so	If the tool box does not require confirmation, confirmation is still required for individual tools which explicitly specify	the confirmation flag only
+C13|instruction-file	not-documented	-	-	-
+C13|scoped-rule	not-documented	-	-	-
+C13|skill	defines	a per-principal skills library, by reference to the Agent Skills format	Skills follow the [Agent Skills](https://agentskills.io) standard: a folder	-
+C13|command	not-documented	-	-	-
+C13|memory	not-documented	-	-	-
+C13|system-prompt	defines	prompt definitions: system instructions, model reference, tools	A prompt defines how each request to an LLM is crafted. It specifies system instructions, a model reference, available tools,	-
+C13|mcp-server	not-documented	-	-	-
+C13|tool-selection	defines	the tools a prompt makes available	A prompt defines how each request to an LLM is crafted. It specifies system instructions, a model reference, available tools,	-
+C13|lsp-server	not-documented	-	-	-
+C13|settings-file	not-documented	-	-	-
+C13|permission	not-documented	-	-	-
+C13|sandbox	defines	code execution in an isolated JS/TS sandbox via runCode, with a memory cap	isolated JS/TS sandbox via runCode	partial: for the code-execution tool; settled for B
+C13|hook	defines	thread hooks around context assembly, messages and tool execution; they observe, filter or transform, and their failures do not end the turn	A hook is an interception point in the agent execution lifecycle. Hooks enable logging, validation, transformation, and side effects at specific moments	version 0.2.0; no licence
+C13|ignore-file	not-documented	-	-	-
+C13|managed-policy	not-documented	-	-	-
+C13|subagent	defines	subagents as child agents in isolated threads, declared on the agent	A subagent is any agent composed as a child of another agent.	-
+C13|mode	not-documented	-	-	-
+C13|model-choice	defines	model definitions: provider, model identifier, fallbacks	A model definition specifies which Large Language Model (LLM) to use for inference and how to connect to	-
+C13|plugin	not-documented	-	-	-
+C13|event-set	defines	named hooks: after_system_message, filter_messages, prefilter_llm_history, before/after_create_message, before/after_update_message, tool_call_started, tool_call_done, after_tool_call_success/failure, before_store_tool_result	A hook is an interception point in the agent execution lifecycle. Hooks enable logging, validation, transformation, and side effects at specific moments	-
+C13|action-vocabulary	not-documented	-	-	-
+C13|decision-protocol	not-documented	-	-	-
+C13|combination-law	not-documented	-	-	-
+C14|instruction-file	not-documented	-	-	-
+C14|scoped-rule	not-documented	-	-	settled for A: when-conditions (cwd, branch) scope permission rules; scoped-rule is instruction text
+C14|skill	not-documented	-	-	-
+C14|command	not-documented	-	-	-
+C14|memory	not-documented	-	-	-
+C14|system-prompt	not-documented	-	-	-
+C14|mcp-server	not-documented	-	-	-
+C14|tool-selection	not-documented	-	-	-
+C14|lsp-server	not-documented	-	-	-
+C14|settings-file	defines	a team file .agents/permissions.json and a personal .agents/permissions.local.json, merged at load	Both files are merged at load time. Deny rules from any source short-circuit	permission-centred
+C14|permission	defines	.agents/permissions.json: rules of tool, pattern and tier (allow, deny, ask), with conditions and profiles; codecs convert to each agent's native format	A vendor-neutral permission policy format for AI coding agents. One file works across Claude Code, OpenAI Codex, OpenCode, Crush, Oh My Pi,	one maintainer's format, v releases on npm
+C14|sandbox	defines	sandbox mode (readonly, workspace-write, full-access), writable roots, network access and domains	sandbox?: { mode?: "readonly" | "workspace-write" | "full-access"; writableRoots?: string[]; networkAccess?: boolean; };	-
+C14|hook	not-documented	-	-	-
+C14|ignore-file	not-documented	-	-	-
+C14|managed-policy	not-documented	-	-	-
+C14|subagent	not-documented	-	-	settled for A: delegation limits (depth, non-delegable tools, per-agent tiers) are permission rules about subagents; no subagent is defined
+C14|mode	defines	defaultMode and named profiles; Claude Code's modes accepted	Also accepts Claude Code modes: plan | dontAsk |	-
+C14|model-choice	not-documented	-	-	-
+C14|plugin	not-documented	-	-	-
+C14|event-set	not-documented	-	-	-
+C14|action-vocabulary	defines	Claude Code's tool names and Tool(pattern) syntax as the canonical form; codecs map them to each agent	Rules use Tool(pattern) strings inside permissions arrays, compatible with Claude Code's permission format.	one vendor's names adopted as canonical
+C14|decision-protocol	defines	a rule's tier: allow, deny or ask; the host blocks, asks or allows	deny rules → ask rules → allow rules → defaultMode Deny short-circuits: if any deny rule matches, the tool is blocked regardless	the decision a rule yields; no host protocol
+C14|combination-law	defines	deny, then ask, then allow, then the default mode; deny from any source short-circuits; files merged	deny rules → ask rules → allow rules → defaultMode Deny short-circuits: if any deny rule matches, the tool is blocked regardless	-
+C15|instruction-file	not-documented	-	-	-
+C15|scoped-rule	not-documented	-	-	-
+C15|skill	not-documented	-	-	-
+C15|command	not-documented	-	-	-
+C15|memory	defines	a .mem bundle: data model, export, import and merge, deletion and redaction propagation, conformance levels	This document specifies the on-disk format (.mem bundle), the data model, the export/import/merge protocol, the deletion-and-redaction propagation guarantee,	v1.2; a vendor proposal
+C15|system-prompt	not-documented	-	-	-
+C15|mcp-server	not-documented	-	-	-
+C15|tool-selection	not-documented	-	-	-
+C15|lsp-server	not-documented	-	-	-
+C15|settings-file	not-documented	-	-	-
+C15|permission	not-documented	-	-	-
+C15|sandbox	not-documented	-	-	-
+C15|hook	not-documented	-	-	-
+C15|ignore-file	not-documented	-	-	-
+C15|managed-policy	not-documented	-	-	-
+C15|subagent	not-documented	-	-	-
+C15|mode	not-documented	-	-	-
+C15|model-choice	not-documented	-	-	-
+C15|plugin	not-documented	-	-	-
+C15|event-set	not-documented	-	-	-
+C15|action-vocabulary	not-documented	-	-	-
+C15|decision-protocol	not-documented	-	-	-
+C15|combination-law	defines	for memory: tombstones first so deletion and redaction win, then items merged by key	Apply tombstones FIRST (audit/tombstones.jsonl), so that even if the bundle also ships the (stale) rows, the subsequent merge cannot resurrect deleted content	for memory records
+C16|instruction-file	not-documented	-	-	-
+C16|scoped-rule	not-documented	-	-	-
+C16|skill	not-documented	-	-	-
+C16|command	not-documented	-	-	-
+C16|memory	not-documented	-	-	-
+C16|system-prompt	not-documented	-	-	-
+C16|mcp-server	not-documented	-	-	settled for A: the policy constrains an MCP server's process; it does not configure servers
+C16|tool-selection	not-documented	-	-	-
+C16|lsp-server	not-documented	-	-	-
+C16|settings-file	not-documented	-	-	settled for A: a policy file for the runtime around an MCP server, not an agent's settings file
+C16|permission	defines	a YAML policy for an MCP server: storage (read, write by URI), network (hosts, CIDR), environment variables, IPC; allow and deny lists	This repository defines a specification for a policy format to be used by another application to enforce permission controls on Model Context Protocol (MCP)	for MCP server processes, not agent tool calls
+C16|sandbox	defines	the runtime contract for the server process, including Docker privilege and Linux capabilities	In sandboxing terms, a policy is the authoritative contract the runtime enforces to define which resources and capabilities the MCP server may	-
+C16|hook	not-documented	-	-	-
+C16|ignore-file	not-documented	-	-	-
+C16|managed-policy	not-documented	-	-	-
+C16|subagent	not-documented	-	-	-
+C16|mode	not-documented	-	-	-
+C16|model-choice	not-documented	-	-	-
+C16|plugin	not-documented	-	-	-
+C16|event-set	not-documented	-	-	-
+C16|action-vocabulary	defines	resource shapes: storage access read or write on fs:// URIs, network hosts, environment variable names, IPC URIs	Storage Permissions: Controlling access (read, write) to specific file system URIs.	for a server process's resources; settled for A: storage access (read, write) by URI, network hosts and environment variables are normalized resources
+C16|decision-protocol	not-documented	-	-	-
+C16|combination-law	not-documented	-	-	-
+C17|instruction-file	not-documented	-	-	-
+C17|scoped-rule	not-documented	-	-	-
+C17|skill	not-documented	-	-	-
+C17|command	not-documented	-	-	-
+C17|memory	not-documented	-	-	-
+C17|system-prompt	not-documented	-	-	-
+C17|mcp-server	not-documented	-	-	settled for A: ServerConfig configures AIP's own validation endpoints; no MCP server is configured
+C17|tool-selection	not-documented	-	-	settled for A: allowed_tools is enforced on calls (permission); the text does not filter the tools offered to the model
+C17|lsp-server	not-documented	-	-	-
+C17|settings-file	not-documented	-	-	settled for A: a per-agent authorization policy, not a settings file
+C17|permission	defines	AgentPolicy YAML: allowed_tools, tool_rules (allow, block, ask, argument patterns, rate limits), protected_paths, allowed and denied methods, DLP; default deny	The Agent Identity Protocol (AIP) defines a standard for identity, authentication, and policy-based authorization of AI agent tool calls.	v1alpha3; for MCP tool calls through a proxy
+C17|sandbox	leaves-open	subprocess sandboxing is out of scope, implementation-defined	Subprocess sandboxing (implementation-defined)	settled for B
+C17|hook	not-documented	-	-	-
+C17|ignore-file	not-documented	-	-	-
+C17|managed-policy	not-documented	-	-	-
+C17|subagent	not-documented	-	-	-
+C17|mode	not-documented	-	-	settled for A: enforce or monitor is the policy's mode, not the agent's operating mode
+C17|model-choice	not-documented	-	-	-
+C17|plugin	not-documented	-	-	-
+C17|event-set	not-documented	-	-	-
+C17|action-vocabulary	defines	MCP tool names as the server reports them, and JSON-RPC method names	Tool names must exactly match what the MCP server reports.	MCP's own names
+C17|decision-protocol	defines	a tool rule's action allow, block or ask; enforce or monitor mode	action: string # allow | block | ask (default: allow)	-
+C17|combination-law	defines	default deny; denied methods take precedence over allowed methods	Denied methods take precedence over allowed methods.	-

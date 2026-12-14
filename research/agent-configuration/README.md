@@ -59,7 +59,13 @@ Active research. What exists today:
   (every agent with the part reads `AGENTS.md` and Agent Skills); what the harness runs does not (hooks written for
   Claude Code run in 7 of the 24 other agents with hooks, and keep their documented guarantee in 2). From one
   measurement of 27 agents' documentation coded by two coders, with a formal model checked in Lean.
-- **Questions 005 to 007 are open**; 005 is next. A question is closed only when its answer cites primary sources or
+- **Question 005 is answered** (14 December 2026): [who standardizes what](005-who-standardizes-what/). Standards are
+  adopted where programs built by different makers meet: `AGENTS.md`, Agent Skills and MCP (26 of 27 agents each), and
+  protocols such as ACP (19). The controls have proposals, not standards: ten specifications and Agent Plugins' 1.1.0
+  draft define hooks or permission rules, and none is supported by any of the 27 agents. They agree that a deny wins
+  and name events, decisions and actions differently. From one census of 17 specifications coded by two coders. It
+  also corrects one sentence each in 001 and 004.
+- **Questions 006 and 007 are open**; 006 is next. A question is closed only when its answer cites primary sources or
   a measurement that anyone can rerun.
 - Nothing here is a product or a specification yet. Question 007 is where one would be built.
 - After question 007 the research turns to enforcement: [which enforcement, and the questions it
@@ -127,6 +133,20 @@ python3 scripts/code_portability.py agree 004-what-is-portable/data/portability-
   export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # the formal model (see its README for the cache)
 ```
 
+For question 005, one measurement (M10, a census of 17 specifications) and its coding; M10 reads M8's kept text to
+find which agents name each candidate:
+
+```sh
+python3 scripts/standards.py --out /tmp/m10.json --agents-text /tmp/m8-text --keep-text /tmp/m10-text   # M10
+python3 scripts/code_standards.py sheet /tmp/m10.json > /tmp/m10-sheet.jsonl
+python3 scripts/code_standards.py code /tmp/m10-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m10-coder-b.tsv   # needs `claude` signed in
+python3 scripts/code_standards.py agree 005-who-standardizes-what/data/standards-coder-a-20261214.tsv /tmp/m10-coder-b.tsv
+python3 scripts/code_standards.py check 005-who-standardizes-what/data/standards-coded-20261214.tsv /tmp/m10-sheet.jsonl /tmp/m10-text
+python3 scripts/code_standards.py adopt-sheet /tmp/m10.json /tmp/m8-text > /tmp/m10-adopt.jsonl
+python3 scripts/code_standards.py adopt-code /tmp/m10-adopt.jsonl --model claude-sonnet-5-5 > /tmp/m10-adopt-coder-b.tsv
+python3 scripts/code_standards.py adopt-agree 005-who-standardizes-what/data/adoption-coder-a-20261214.tsv /tmp/m10-adopt-coder-b.tsv
+```
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
@@ -151,8 +171,8 @@ primary sources or a measurement that anyone can rerun.
 | [002](002-what-are-the-parts/) | What are the parts? A taxonomy of the mechanisms across agents, by what each one does to the agent | answered, 13 Dec 2026 |
 | [003](003-how-do-the-parts-compose/) | How do the parts compose? Load order, precedence and conflicts, measured per agent | answered, 14 Dec 2026 |
 | [004](004-what-is-portable/) | What is already portable today, and what is not? A measured compatibility matrix | answered, 14 Dec 2026 |
-| 005 | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | next |
-| 006 | Is a standard for the whole stack needed? What would it have to guarantee? | open |
+| [005](005-who-standardizes-what/) | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | answered, 14 Dec 2026 |
+| 006 | Is a standard for the whole stack needed? What would it have to guarantee? | next |
 | 007 | The foundation: a specification and reference code built from 001 to 006 | open |
 
 ## After configuration: enforcement

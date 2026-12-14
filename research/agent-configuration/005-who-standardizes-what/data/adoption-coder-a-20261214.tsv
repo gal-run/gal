@@ -1,0 +1,45 @@
+C5|V3	supports	Copilot CLI reference lists an ACP server
+C5|V5	supports	implemented ACP session/close
+C5|V6	supports	runs in any ACP-compatible editor
+C5|V7	supports	Devin runs inside JetBrains over ACP
+C5|V8	supports	--acp mode for editor integration
+C5|V10	supports	Zed runs ACP-integrated external agents (client)
+C5|V11	supports	launch goose over ACP
+C5|V12	supports	an ACP page in the CLI documentation
+C5|V13	supports	droid exec output format acp; ACP mode
+C5|V14	supports	ACP server (agy acp)
+C5|V15	supports	Grok Build supports ACP
+C5|V17	supports	@deepseek-ai/dsh-acp package
+C5|V18	supports	Vibe implements ACP and is in the ACP registry
+C5|V21	supports	kimi acp starts an ACP server
+C5|V22	supports	ACP Bridge in the daemon
+C5|V24	supports	hermes acp
+C5|V25	supports	kilo acp starts an ACP server
+C5|V26	supports	Editors (ACP)
+C5|V27	supports	ACP agents that delegate to external CLIs (client); the page expands ACP as Agent Communication Protocol
+C6|V1	supports	the LSP tool; a plugin's .lsp.json
+C6|V3	supports	Add LSP servers to Copilot CLI
+C6|V4	supports	MCP and LSP server sandboxing in the agent's sandbox profile
+C6|V5	mentions	a third-party extension that gives LSP
+C6|V6	supports	LSP-powered code intelligence
+C6|V7	mentions	ACP compared with LSP
+C6|V8	mentions	an example plugin that adds TypeScript navigation
+C6|V10	supports	LSP for diagnostics, completion and formatting
+C6|V12	mentions	V2 keeps lsp configuration but does not run language servers
+C6|V17	supports	@deepseek-ai/dsh-lsp-stdio package
+C6|V22	supports	LSP (Language Server Protocol) feature
+C6|V24	supports	hermes lsp
+C6|V25	supports	LSP diagnostics events for plugins
+C6|V26	supports	queries language servers over LSP
+C7|V1	supports	the VS Code extension in Dev Container windows
+C7|V2	supports	run Codex in Dev Containers
+C7|V4	supports	agents in Dev Containers
+C7|V5	supports	IDE integration inside a dev container
+C7|V6	supports	Develop in Dev Containers
+C7|V7	supports	Devin Desktop supports Development Containers
+C7|V10	supports	open projects in dev containers
+C7|V14	mentions	a limitation that names Dev Container sessions
+C7|V24	mentions	Keycloak runs as a dev container (an example)
+C7|V25	mentions	voice input unavailable in dev containers (a limitation)
+C14|V6	mentions	the windows name Kiro's own permissions.yaml; the agent-perms format is not named
+C14|V25	mentions	the windows name Kilo's own Agent Permissions page; the agent-perms format is not named
