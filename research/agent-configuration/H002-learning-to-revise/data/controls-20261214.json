@@ -1,0 +1,214 @@
+{
+  "all": {
+    "examples": {
+      "exception": 2,
+      "extension": 6,
+      "regression": 1
+    },
+    "gate_target": 8,
+    "multifile": 35,
+    "probe_target": 36,
+    "projects": {
+      "django/django": 18,
+      "mwaskom/seaborn": 2,
+      "pallets/flask": 1,
+      "psf/requests": 1,
+      "pydata/xarray": 20,
+      "pylint-dev/pylint": 6,
+      "pytest-dev/pytest": 7,
+      "sphinx-doc/sphinx": 15,
+      "sympy/sympy": 22
+    },
+    "tasks": 92,
+    "tests": {
+      "audit": [
+        115,
+        626
+      ],
+      "gate": [
+        12,
+        260
+      ],
+      "probe": [
+        41,
+        92
+      ]
+    }
+  },
+  "excluded": {
+    "auth_related": 1
+  },
+  "phases": {
+    "fit": {
+      "examples": {
+        "exception": 1,
+        "extension": 4
+      },
+      "gate_target": 4,
+      "multifile": 19,
+      "probe_target": 21,
+      "projects": {
+        "django/django": 18,
+        "sympy/sympy": 22
+      },
+      "tasks": 40,
+      "tests": {
+        "audit": [
+          51,
+          295
+        ],
+        "gate": [
+          5,
+          117
+        ],
+        "probe": [
+          23,
+          40
+        ]
+      }
+    },
+    "select": {
+      "examples": {
+        "exception": 1,
+        "extension": 1
+      },
+      "gate_target": 0,
+      "multifile": 6,
+      "probe_target": 2,
+      "projects": {
+        "psf/requests": 1,
+        "sphinx-doc/sphinx": 15
+      },
+      "tasks": 16,
+      "tests": {
+        "audit": [
+          16,
+          108
+        ],
+        "gate": [
+          0,
+          43
+        ],
+        "probe": [
+          2,
+          16
+        ]
+      }
+    },
+    "transfer": {
+      "examples": {
+        "extension": 1,
+        "regression": 1
+      },
+      "gate_target": 4,
+      "multifile": 10,
+      "probe_target": 13,
+      "projects": {
+        "mwaskom/seaborn": 2,
+        "pallets/flask": 1,
+        "pydata/xarray": 20,
+        "pylint-dev/pylint": 6,
+        "pytest-dev/pytest": 7
+      },
+      "tasks": 36,
+      "tests": {
+        "audit": [
+          48,
+          223
+        ],
+        "gate": [
+          7,
+          100
+        ],
+        "probe": [
+          16,
+          36
+        ]
+      }
+    }
+  },
+  "reasons": {
+    "qualified": 93,
+    "short_regression_list": 5,
+    "target_not_reproduced": 40,
+    "unmapped_target": 9
+  },
+  "screen": 147,
+  "starts": {
+    "s37": {
+      "included": {
+        "examples": {
+          "extension": 1,
+          "regression": 1
+        },
+        "gate_target": 3,
+        "multifile": 8,
+        "probe_target": 10,
+        "projects": {
+          "mwaskom/seaborn": 2,
+          "pallets/flask": 1,
+          "pydata/xarray": 15,
+          "pylint-dev/pylint": 5,
+          "pytest-dev/pytest": 6
+        },
+        "tasks": 29,
+        "tests": {
+          "audit": [
+            36,
+            177
+          ],
+          "gate": [
+            4,
+            80
+          ],
+          "probe": [
+            11,
+            29
+          ]
+        }
+      },
+      "reasons": {
+        "file_scope": 4,
+        "qualified": 29,
+        "scope": 3
+      }
+    },
+    "s4": {
+      "included": {
+        "examples": {
+          "regression": 1
+        },
+        "gate_target": 2,
+        "multifile": 7,
+        "probe_target": 10,
+        "projects": {
+          "mwaskom/seaborn": 1,
+          "pallets/flask": 1,
+          "pydata/xarray": 18,
+          "pylint-dev/pylint": 3,
+          "pytest-dev/pytest": 7
+        },
+        "tasks": 30,
+        "tests": {
+          "audit": [
+            36,
+            181
+          ],
+          "gate": [
+            3,
+            83
+          ],
+          "probe": [
+            11,
+            30
+          ]
+        }
+      },
+      "reasons": {
+        "file_scope": 3,
+        "qualified": 30,
+        "scope": 3
+      }
+    }
+  }
+}
