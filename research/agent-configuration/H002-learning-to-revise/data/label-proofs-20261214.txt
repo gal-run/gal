@@ -1,0 +1,11 @@
+'H002.Labels.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'H002.Labels.flip' depends on axioms: [propext, Quot.sound]
+'H002.Labels.shift' depends on axioms: [propext, Quot.sound]
+'H002.Labels.best' depends on axioms: [propext, Classical.choice, Quot.sound]
+Rejected change — Minimize the binary label extremum
+Rejected change — Charge only half the change
+Rejected change — Add the threshold cost instead of subtracting it
+Rejected change — Reverse the candidate budget
+Rejected change — Allow strict slack with positive price
+Rejected change — Select only below the cutoff
+Rejected change — Allow an unselected gain above the cutoff

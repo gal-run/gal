@@ -24,4 +24,5 @@ python3 -I -B study/draws.py
 python3 -I -B study/sensitivity.py
 python3 -I -B formal/check.py
 python3 -I -B formal/check_offered.py
+python3 -I -B formal/check_labels.py
 echo 'H002 M27–M37 receipt, optimization, inference and formal checks passed.'
