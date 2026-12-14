@@ -1,0 +1,93 @@
+[
+  {
+    "commit": "dff177f51c71240e6aa52b406d8cc9004360854f",
+    "description": "Repeat panel implementation",
+    "files": {
+      "study/draws.py": "7188a189cfbcccf0c3c138a70e69b2c579676de8afcef2962818dbaced7d3f64",
+      "study/test_draws.py": "ed234d24bd941b8b74eef56a427092643b6cf71b7824235b755ab4b867183e05"
+    },
+    "time": "2026-12-14T19:28:28+00:00"
+  },
+  {
+    "commit": "33e74f469a30ebf2090f077fccaa335b7043529f",
+    "description": "First chronology and second implementation",
+    "files": {
+      "data/order-20261214.json": "9687f02bc908ac86bcd9068beb9607238d74603b707adeed85351c3445143b97",
+      "study/order.py": "e2d01f4eec7d01eb2c450934e24edf3e3ea094f43ce5b14de85cc2c2711ddff5",
+      "study/recount.py": "6c7471d5fc8ef9e1dd421c45ee241b6ae5e381bab4300a3dce333629f2ddfef2"
+    },
+    "time": "2026-12-14T19:55:24+00:00"
+  },
+  {
+    "commit": "0f66eb23d5f0ba1f2d14c462b4f95b5e004f1990",
+    "description": "Sonnet 3.7 starts with original review evidence",
+    "files": {
+      "data/replica-s37-20261214.json": "5d77e006b39b0b78013592d3f538c9511ab3853787dba033dc7624cb46efde8f",
+      "data/transfer-s37-20261214.jsonl": "b456a3850a77e41b93f6609f1988ad39b5f0f4f35b657a7ca299352fc1eff5b1"
+    },
+    "time": "2026-12-14T19:57:32+00:00"
+  },
+  {
+    "commit": "270a652be8bc9941f647117fa9d1b669584cf7fd",
+    "description": "Paired rendering intervention",
+    "files": {
+      "REPRESENTATION.md": "386fab50b7a0b441cfa019df0381cd90a457874a1d12643af9b3750d58e8814f"
+    },
+    "time": "2026-12-14T19:58:09+00:00"
+  },
+  {
+    "commit": "cc341bb08e89d75ebe85f76e07ef86e9211682c9",
+    "description": "Prompt commitments and collection procedure",
+    "files": {
+      "data/representation-lock-20261214.json": "24a8215d1a3a50b4eec9406e762ccded314686c9664c0c011bfd996077a68f4d",
+      "study/representation.py": "ccc15b5a3c8e2dd9e7a9f63dc5680fc41af71e2d6689d581b195fdd51a1e91bf"
+    },
+    "time": "2026-12-14T19:59:23+00:00"
+  },
+  {
+    "commit": "402aeabd4ede838fffce3eb9bcaef0d67a8ad881",
+    "description": "Equivalence and delivery outcomes",
+    "files": {
+      "study/format_score.py": "46116a634086d4a211a9b11936cc13bf96a8f3b8eb5d6be7dc3b5a104f0e1aeb",
+      "study/test_format.py": "245773bf712e34b82189da12a009cda2e477cb0991c8727f943efef7b0cdedd6"
+    },
+    "time": "2026-12-14T20:03:37+00:00"
+  },
+  {
+    "commit": "ea57783aaeb3a25ad889251d11f9d854e89c1172",
+    "description": "Sonnet 4 starts with original review evidence",
+    "files": {
+      "data/transfer-s4-20261214.jsonl": "c8706b81b3a8b99bdd0f35e295e2a437adf3fea91f5522146084e20be59e76de"
+    },
+    "time": "2026-12-14T20:07:02+00:00"
+  },
+  {
+    "commit": "c4faddf026ad9df4754b4ef5c2891777c047d8f6",
+    "description": "Blocked response mixtures",
+    "files": {
+      "RECOMBINATION.md": "9a952f9ad0e63d27f1cb7214f0161aff46fa87bf02d237963fe306428a9b6744"
+    },
+    "time": "2026-12-14T20:09:17+00:00"
+  },
+  {
+    "commit": "fab887224caf075cfa95642fef47c1a6aeff585f",
+    "description": "Mixture computation and enumeration checks",
+    "files": {
+      "study/recombine.py": "d5a9c97c1f388ac68318afe28e0ad51c8b5ed35b1d5cfa7c5e84c22c367467c8",
+      "study/test_recombine.py": "75f5060a52b0d0e9057d594d73b8b70473091b92ad9b9f6fc83ddf9860c4f2d2"
+    },
+    "time": "2026-12-14T20:11:02+00:00"
+  },
+  {
+    "commit": "93e4ca361b6e5cf52aede611fb1dfa0bc7f28881",
+    "description": "Analysis of the original five panels",
+    "files": {
+      "data/memory-20261214.json": "2b97e79f8ec908e478767052cee00019c56ec3114869ef600f3f539ec3d39417",
+      "data/opportunity-20261214.json": "10ff9e6c8f2aa665fa647255f6af375427fda6dd6a398784c392831f2dcaf477",
+      "data/results-20261214.json": "0aa4b6ae9e0ddb1e20bca3653d1dae950831a16a57e2e07959649abe442bd59e",
+      "data/retest-20261214.json": "6c71ec52265415ef4cfb4b5d8fe614c9ef019dc7150aa6987e454862af703587",
+      "data/support-20261214.json": "52270c9c9b77baf4be9878ac606184f86c089172abad7c1076ec3469451ab3f3"
+    },
+    "time": "2026-12-14T20:12:58+00:00"
+  }
+]
