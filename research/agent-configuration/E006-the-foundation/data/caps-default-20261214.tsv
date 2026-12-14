@@ -1,0 +1,16 @@
+# Question E006: every agent whose documentation caps, by default, how often a turn-end hook can keep the agent going.
+# The first four were found by question E004 (data/points-caps-20261214.tsv there). The last three were missed by
+# E004's search and found by E006, after M16 saw Claude Code end a turn at its cap; Claude Code's was then measured.
+# Read from M8's text (question 004) with the patterns in the README, section 2.3. Evidence is a short phrase of the
+# documentation; `lifted by` is how the documentation says the cap is turned off or raised, if it says so.
+# Not capped, as documented: OpenAI Codex, Gemini CLI, Kiro, Devin Desktop, DeepSeek Harness, Qwen Code, Oh My Pi,
+# OpenHands (no cap found) and Factory ("Droid sets no limit"). Unresolved: Antigravity CLI names a stop reason
+# MAX_FORCED_INVOCATIONS and states no number.
+agent	name	default cap	lifted by	found by	evidence
+V18	Mistral Vibe	3 retries per turn	not documented	E004	Capped at 3 retries per turn
+V19	Pi	1 continuation	not documented	E004	request one continuation
+V20	ZCode	3 times in a row	not documented	E004	up to 3 times in a row
+V21	Kimi Code CLI	1 re-trigger	not documented	E004	Stop hooks can only re-trigger once
+V1	Claude Code	8 blocks in a row with no tool call between them	CLAUDE_CODE_STOP_HOOK_BLOCK_CAP=0	E006	Set to `0` to disable the cap.
+V9	Amp	5 continue messages in a row	maxContinuations on each continue result	E006	stops chaining plugin `continue` messages after five in a row
+V15	Grok Build	5 follow-ups per hook script	loop_limit = null	E006	Set `loop_limit` to `null` to remove the cap.
