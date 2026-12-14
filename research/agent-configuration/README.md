@@ -25,8 +25,8 @@ are, what they should be called, how they compose, and whether a common standard
 needed. When it has found enough, the foundation it points to (specifications and reference code) is built in this
 repository too.
 
-The research text, the raw data, the code that produced it, and citations and links for every paper and primary source
-are all public.
+Each study links its methods, public evidence, code and sources. Where the record omits raw text or code,
+the reproduction guide explains which claims can be checked from the published data.
 
 ## Three research questions
 
@@ -34,7 +34,7 @@ are all public.
 |---|---|---|
 | Configuration | What instructions, capabilities and restrictions reach the agent? | [Foundation](007-the-foundation/) |
 | Enforcement | Who can check the actual result and stop a failed change? | [Keeping the requested feature](E008-preserving-the-requested-change/) |
-| Recursive harness improvement | Can experience improve both the next policy and the procedure that revises it? | [H001](H001-recursive-harness-improvement/) |
+| Recursive harness improvement | Can experience improve both the next policy and the procedure that revises it? | [H001](H001-recursive-harness-improvement/) and [H002](H002-learning-to-revise/) |
 
 A repository instruction can inform all three layers. An agent receives a requirement. A Git receiver checks
 the proposed revision. A harness can learn how to respond to the next failed check while the receiver's rule stays fixed.
@@ -58,7 +58,7 @@ the proposed revision. A harness can learn how to respond to the next failed che
 
 ## Status
 
-The project covers configuration (001–007), enforcement (E001–E008) and recursive harness improvement (H001).
+The project covers configuration (001–007), enforcement (E001–E008) and recursive harness improvement (H001–H002).
 The [two summaries](#papers) cover the earlier configuration and enforcement studies.
 
 - **Question 001 is answered** (10 December 2026): [the answer](001-what-is-it-called/), its four measurements with
@@ -168,16 +168,21 @@ The [two summaries](#papers) cover the earlier configuration and enforcement stu
   It measures the effects of feedback and additional admission checks on the same starting proposals.
 - **H001** (14 December 2026) [studies recursive harness improvement](H001-recursive-harness-improvement/).
   It compares search strategies on withheld repositories and tests update rules and edit history separately.
+- **H002** (14 December 2026) [tests an optimizer on 92 software issues](H002-learning-to-revise/).
+  In the first pass on 36 held-out issues, the self-selecting procedure scored 67.88 net points per 100,
+  versus 68.06 for independent selection and 72.22 for a fixed review policy. Only one paired decision
+  changed the score. The study also measures fresh replies, edit history and sensitivity to test labels.
 
 ## Papers
 
 1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007 and the configuration evidence from E007.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
-3. [Can a harness improve the procedure that revises it?](H001-recursive-harness-improvement/) reports the new harness experiments.
+3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
+   the [first harness experiment](H001-recursive-harness-improvement/).
 
 The latest joint study extends the first two reports with the [identification of exception rules](E008-preserving-the-requested-change/IDENTIFICATION.md)
 and the [paired comparison of repair and binding checks](E008-preserving-the-requested-change/).
-The harness study reuses those responses and adds [exact search expectations](H001-recursive-harness-improvement/EXPECTATION.md).
+H001 reuses those responses and adds [exact search expectations](H001-recursive-harness-improvement/EXPECTATION.md).
 
 ## Reproduce
 
@@ -186,6 +191,7 @@ Start in `research/agent-configuration`. To repeat the Git transactions, see the
 
     bash E008-preserving-the-requested-change/check.sh
     bash H001-recursive-harness-improvement/check.sh
+    bash H002-learning-to-revise/check.sh
 
 The earlier studies have their own dependencies.
 
@@ -432,8 +438,12 @@ work from Microsoft Research, Google Cloud AI Research, Google Research, Google 
 | Question | Scope | Evidence |
 |---|---|---|
 | [H001](H001-recursive-harness-improvement/) | Can the update procedure improve under a fixed external gate? | Search, operator tests and edit history |
-| H002 | Does edit history transfer across task families, model revisions and larger changes? | Open |
+| [H002](H002-learning-to-revise/) | Do learned update rules and edit histories transfer to real multi-file repairs? | Paired searches, new replies, archived starting patches and audit sensitivity |
 | H003 | What can safely change when a harness selects its own training tasks? | Open |
+
+H002 keeps the programs that can enforce a requirement outside the learner's control. Changes to
+the origin of an initial proposal test one part of transfer. A live comparison with a different
+review model remains open.
 
 ## Method
 

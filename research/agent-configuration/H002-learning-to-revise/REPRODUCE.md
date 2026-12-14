@@ -22,7 +22,9 @@ an empty destination and a separate CPython installation directory. It recovered
 screening decisions, the 93 sets of grouped controls, the wider transfer checks and the 59
 archived initial proposals. We observed 337 and 344 case outcomes on the two archived panels,
 respectively, with no test-group differences. Runtime on the original host was 11 minutes
-49 seconds. Other hardware, network speed and package caches will affect it.
+49 seconds. The working directory, including downloaded source and a separate interpreter,
+occupied about 4.9 GiB after completion. Allow additional space for temporary files and
+package caches. Other hardware, network speed and caches will affect the runtime.
 
 The archived starts are the exception to the limitation on recovering proposals. The exact changes are public and
 hash-pinned. The optional run reconstructs them independently from upstream files. It checks all
@@ -97,6 +99,8 @@ any discrepancy. See [history.py](study/history.py) for the two immutable source
   admission rules and sensitivity checks. Each archived cohort is separate. `overlap` reranks on
   their common task intersection with the live panel. The same tasks across panels are dependent.
 - `study/generations.py score` distinguishes the retained path from the selected updater.
+- `study/summary.py` regenerates the text of [the tables](RESULTS.md) and checks every byte.
+  The published results contain no upstream source text or private client logs.
 - `study/support.py` and `study/opportunity.py` compute the [exploratory identification diagnostics](LIMITS.md).
 - `study/retest.py` compares normalized receipts, removing elapsed time only. `formal/check.py`
   checks the Lean statements and negative controls. Neither proves the Python implementation.
@@ -139,12 +143,22 @@ and retained trajectories. This is a second software calculation by the same res
   The `export SCORES REPLICA RENDER` mode compares the two installations and emits the
   [issue records](data/presentation-20261214.jsonl). With no arguments, `study/format_score.py`
   verifies public commitments and recalculates paired effects from those records.
+  A [separate implementation](study/check_presentation.py) reconstructs the choices and
+  deliveries, compares the first pass with the new original-format review of the exact same
+  prompt, and splits the newline comparison by which version was shown first. These last
+  diagnostics are exploratory. All comparisons use one fresh session per response.
+  The same program verifies the [balanced label count](PRESENTATION-CHECK.md) by convolution
+  and by direct counting at the two extreme gaps. We added this calculation after inspecting
+  the retention results.
 - [M39](RECOMBINATION.md) uses `study/recombine.py` to calculate expected scores under
   three choices of response grouping. Each policy is evaluated on every whole-pass and
   repository assignment by direct sorting as a cross-check. `study/test_recombine.py` also
   compares the issue-level calculation with direct enumeration on small examples. For the
   exact stored fractions, divide `delta` or any entry in `totals` by `units` and multiply by
   100. Per-assignment extrema use `units` divided by the number of assignments.
+  The [post hoc check](REDUCTION.md) uses `study/reduction.py` to rerank all 16 distinct
+  inputs and compute the score distributions. It verifies every method total against the
+  first calculation and tests the five affine identities at every input.
 
 After inspecting the primary transfer outcome, we repeated three selected failure assertions
 on the second installation. The [case records](data/cases-20261214.json) contain only the identifiers,
@@ -156,6 +170,16 @@ We also ran the wider checks on the second installation. Each `replica-*.json` r
 of the two sets of receipts, with only elapsed time omitted. `study/wider_retest.py` regenerates
 the first hash and counts from the public records and checks the reported second hash. Recreating
 the second execution requires the corresponding unpublished candidate source.
+
+## Reconstructing route costs
+
+`python3 -I -B study/verify_cost.py` uses the feature extraction and receipt interpretation
+of the second implementation. It rebuilds the priority order, charges actual calls, checks
+cached input as a component of total input, and charges tests only for the selected actions.
+It computes the smallest realized review-token total and stops before a request would exceed
+it. It checks both budget rules on all five transfer panels, including all seeds and the
+fixed policies. The 2,880 route totals include repeated policies. They refer to alternative
+ways of using the logged replies. They count no new model calls.
 
 ## Local chronology
 
