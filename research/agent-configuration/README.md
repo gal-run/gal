@@ -65,8 +65,15 @@ Active research. What exists today:
   draft define hooks or permission rules, and none is supported by any of the 27 agents. They agree that a deny wins
   and name events, decisions and actions differently. From one census of 17 specifications coded by two coders. It
   also corrects one sentence each in 001 and 004.
-- **Questions 006 and 007 are open**; 006 is next. A question is closed only when its answer cites primary sources or
-  a measurement that anyone can rerun.
+- **Question 006 is answered** (14 December 2026): [what a standard must guarantee](006-what-must-a-standard-guarantee/).
+  A control keeps its guarantee where the harness mediates every action with the effect, a rule covers it, the decision
+  is carried out and the stricter decision wins; Lean proves the four sufficient and independent. A rule written in
+  tool names or command text cannot be both sound and precise for an effect the shell can reach, and the 27 agents'
+  documentation shows two boundaries (the tool call and the sandbox), each naming what it leaves out. A standard is
+  needed for a guarantee to move between agents, and it must name effects, not tools; guidance can be given a
+  guarantee of delivery only. From a formal model and one measurement coded by two coders.
+- **Question 007 is open, and next.** A question is closed only when its answer cites primary sources or a
+  measurement that anyone can rerun.
 - Nothing here is a product or a specification yet. Question 007 is where one would be built.
 - After question 007 the research turns to enforcement: [which enforcement, and the questions it
   asks](#after-configuration-enforcement). Its first question was answered early, so that the rest says which
@@ -147,6 +154,20 @@ python3 scripts/code_standards.py adopt-code /tmp/m10-adopt.jsonl --model claude
 python3 scripts/code_standards.py adopt-agree 005-who-standardizes-what/data/adoption-coder-a-20261214.tsv /tmp/m10-adopt-coder-b.tsv
 ```
 
+For question 006, one measurement (M11) that codes M8's and M10's kept text, and a formal model:
+
+```sh
+python3 scripts/code_mediation.py sheet agents /tmp/m8-text > /tmp/m11-agents.jsonl          # M11: 4 dimensions, 27 agents
+python3 scripts/code_mediation.py sheet proposals /tmp/m10-text > /tmp/m11-proposals.jsonl   # M11: 2 dimensions, 17 specifications
+python3 scripts/code_mediation.py code /tmp/m11-agents.jsonl --model claude-sonnet-5-5 > /tmp/m11-agents-coder-b.tsv   # needs `claude` signed in
+python3 scripts/code_mediation.py agree 006-what-must-a-standard-guarantee/data/mediation-agents-coder-a-20261214.tsv /tmp/m11-agents-coder-b.tsv
+python3 scripts/code_mediation.py check 006-what-must-a-standard-guarantee/data/mediation-agents-coded-20261214.tsv /tmp/m11-agents.jsonl /tmp/m8-text
+(cd 006-what-must-a-standard-guarantee/formal && bin="$(sh ../../001-what-is-it-called/formal/install-lean.sh)" &&
+  export PATH="$bin:$PATH" && lake build && python3 -I check.py)   # the formal model (see its README for the cache)
+```
+
+The specifications are coded the same way, from `/tmp/m11-proposals.jsonl` ([006's sources](006-what-must-a-standard-guarantee/sources.md)).
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
@@ -172,8 +193,8 @@ primary sources or a measurement that anyone can rerun.
 | [003](003-how-do-the-parts-compose/) | How do the parts compose? Load order, precedence and conflicts, measured per agent | answered, 14 Dec 2026 |
 | [004](004-what-is-portable/) | What is already portable today, and what is not? A measured compatibility matrix | answered, 14 Dec 2026 |
 | [005](005-who-standardizes-what/) | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | answered, 14 Dec 2026 |
-| 006 | Is a standard for the whole stack needed? What would it have to guarantee? | next |
-| 007 | The foundation: a specification and reference code built from 001 to 006 | open |
+| [006](006-what-must-a-standard-guarantee/) | Is a standard for the whole stack needed? What would it have to guarantee? | answered, 14 Dec 2026 |
+| 007 | The foundation: a specification and reference code built from 001 to 006 | next |
 
 ## After configuration: enforcement
 

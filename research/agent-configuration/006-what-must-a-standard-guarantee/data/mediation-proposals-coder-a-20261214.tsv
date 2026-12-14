@@ -1,0 +1,34 @@
+C1|vocabulary-level	not-documented	-	-	-
+C1|channel	not-documented	-	-	-
+C2|vocabulary-level	tools	allowed-tools lists tools	A space-separated string of tools that are pre-approved to run	experimental
+C2|channel	not-documented	-	-	-
+C3|vocabulary-level	tools	tools by name, with annotations such as destructiveHint	If true, the tool may perform destructive updates to its environment.	hosts decide consent
+C3|channel	not-documented	-	-	-
+C4|vocabulary-level	both	portable tool profiles defined by operation, with inputs such as the one file read	The file.read profile applies to a non-MCP tool whose defined operation is to make the contents of exactly one filesystem file available to the agent.	a shell profile is separate
+C4|channel	not-documented	-	-	-
+C5|vocabulary-level	both	tool kind for display, and the file locations a tool call affects	File locations affected by this tool call.	in the tool call a permission request carries
+C5|channel	not-documented	-	-	-
+C6|vocabulary-level	not-documented	-	-	-
+C6|channel	not-documented	-	-	-
+C7|vocabulary-level	not-documented	-	-	-
+C7|channel	not-documented	-	-	-
+C8|vocabulary-level	tools	tool origin and an optional coarse tool.kind	Is the coarse tool.kind taxonomy useful and stable enough to require, or should it be optional until a separate tool-projection profile exists?	listed as an open question
+C8|channel	not-documented	-	-	-
+C9|vocabulary-level	tools	pre_tool_call carries the tool call and its args	Immediately before each tool invocation. | tool_call.args	-
+C9|channel	addresses	disclaims complete mediation; sandboxing is a host concern	agent-hooks is not a security boundary, does not sandbox, does not claim complete mediation, and conformance is not a certification.	-
+C10|vocabulary-level	tools	toolCallRequest payload: tool name and arguments	Payload: tool (name required; version, provider), argument	the harness's own tool names
+C10|channel	addresses	primitives that bypass toolCallRequest are invisible to policy	primitives that bypass toolCallRequest are invisible to policy.	-
+C11|vocabulary-level	both	normalized action, resource_kind, resource, resource_scope	Normalized action and resource fields for publisher-agnostic policy matching	-
+C11|channel	not-documented	-	-	-
+C12|vocabulary-level	tools	a confirmation flag per tool	Tools also include a boolean requires_confirmation attribute.	-
+C12|channel	not-documented	-	-	-
+C13|vocabulary-level	tools	tools by name	Execute JS/TS source in an isolated sandbox	see channel
+C13|channel	addresses	code execution runs in an isolated JS/TS sandbox	Execute JS/TS source in an isolated sandbox	a language sandbox, not an operating-system one
+C14|vocabulary-level	both	rules by tool name and an input pattern	tool: string; // e.g. "Bash", "Read", "mcp__github__" pattern?: string;	-
+C14|channel	addresses	carries the agents' sandbox settings	expresses features from all supported agents (sandboxing, named profiles, per-agent overrides, conditional rules)	-
+C15|vocabulary-level	not-documented	-	-	-
+C15|channel	not-documented	-	-	-
+C16|vocabulary-level	effects	file system URIs, hosts, environment variables	Restricting network access to specific hosts, host patterns, or CIDR blocks.	-
+C16|channel	addresses	a sandbox policy for the MCP server process	In sandboxing terms, a policy is the authoritative contract the runtime enforces to define which resources and capabilities the MCP server may access.	-
+C17|vocabulary-level	both	allowed_tools by MCP name, tool_rules with argument patterns	allow_args: object # Argument validation patterns	-
+C17|channel	not-documented	-	-	-

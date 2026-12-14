@@ -1,0 +1,108 @@
+V1|rules-reach-shell	some	Read and Edit deny rules apply to Bash file commands it recognizes; not to a script that opens the file	targets and file commands it recognizes, such as cat, head, tail, sed, and tee	-
+V1|sandbox-files	available	OS-level sandbox for Bash; turned on by the user (enable the sandbox)	Sandboxing provides OS-level enforcement that restricts shell commands' filesystem and network access.	opt-in: To add operating system limits on sandboxed shell commands, enable the sandbox
+V1|sandbox-network	available	the same sandbox limits network	Sandboxing provides OS-level enforcement that restricts shell commands' filesystem and network access.	opt-in
+V1|outside-named	names	a WebFetch deny rule does not stop curl; scripts that open files	A WebFetch deny rule for a domain does nothing about curl to that same domain, unless the sandbox is on.	-
+V2|rules-reach-shell	some	destination (host) rules apply to all subprocesses through the network proxy, when the proxy is on	Network access is controlled through destination rules that apply to scripts, programs, and subprocesses spawned by commands.	all processes, through the proxy; the proxy is off by default
+V2|sandbox-files	default	sandbox modes read-only and workspace-write; workspace-write the default policy	In the default workspace-write sandbox policy, writable roots still include protected paths	-
+V2|sandbox-network	default	network off in the default sandbox mode	the default workspace-write sandbox mode keeps network access turned off unless you enable it in your configuration	-
+V2|outside-named	names	the proxy does not filter web search, connectors, MCP connections	It does not filter web search, app or connector tool calls, MCP server connections, browser or Computer Use activity	-
+V3|rules-reach-shell	not-documented	-	-	-
+V3|sandbox-files	available	local sandboxing for Copilot CLI and the app; off by default	Local sandboxing is turned off by default. Until you enable it, the shell commands that Copilot runs execute directly on your machine	-
+V3|sandbox-network	available	local sandbox covers network resources	Local sandboxes provide isolated execution environments that let Copilot safely interact with code, tools, filesystem, and network resources securely on your local machine	off by default
+V3|outside-named	names	remote MCP servers outside the sandbox; bubblewrap cannot limit local network for spawned processes	Remote MCP servers are never sandboxed.	-
+V4|rules-reach-shell	not-documented	-	-	-
+V4|sandbox-files	available	sandbox for terminal commands; turned on per session or host	Sandboxing limits which files a terminal command can read or change and which network destinations it can reach.	turned on by the user
+V4|sandbox-network	available	network destinations, configured separately	Sandboxing limits which files a terminal command can read or change and which network destinations it can reach.	Turning on sandboxing does not block outbound network access by default
+V4|outside-named	names	tools that start no process are outside the sandbox	It doesn't cover every agent tool. Tools that don't start operating system processes have their own permission checks.	-
+V5|rules-reach-shell	not-documented	-	-	-
+V5|sandbox-files	available	container or Seatbelt sandbox, flag --sandbox default false	Container-based sandboxing mounts the project directory (and system temp directory) with read-write access	--sandbox defaults to false
+V5|sandbox-network	available	Seatbelt proxied profiles restrict outbound traffic	sandboxing methods, including macOS Seatbelt using -proxied profiles, support restricting outbound network traffic through a custom proxy server	-
+V5|outside-named	not-documented	-	-	-
+V6|rules-reach-shell	some	host allow/deny and fs_read/fs_write rules shape what sandboxed shell commands reach	and your fs_read and fs_write rules shape which paths those commands can see and write	through the sandbox, when it is active
+V6|sandbox-files	available	local command sandbox; set enabled to true	Limit what local agent shell commands and child processes can reach, control their network access, and optionally wrap stdio MCP servers.	Set enabled to true, then choose a network mode
+V6|sandbox-network	available	network modes of the local command sandbox	Limit what local agent shell commands and child processes can reach, control their network access, and optionally wrap stdio MCP servers.	-
+V6|outside-named	names	the harness and remote MCP servers stay outside	The agent harness stays outside the sandbox.	-
+V7|rules-reach-shell	not-documented	-	-	-
+V7|sandbox-files	available	Seatbelt or bwrap+seccomp sandbox for exec-tool processes, --sandbox optional by default	Sandbox exec-tool processes (macOS seatbelt / Linux bwrap+seccomp).	research preview; --sandbox Optional (default) or Required by organization
+V7|sandbox-network	available	with domain filtering, a proxy carries all child traffic	a managed network proxy starts on loopback and the sandbox restricts all child traffic to route through it.	-
+V7|outside-named	names	local commands and the browser reach what a profile does not allow	The profile's network policy does not apply to them: a local command or Browser tab can reach destinations that the profile does not allow	-
+V8|rules-reach-shell	some	the example .clineignore guard hook blocks shell commands on ignored files	It blocks file reads, edits, and shell commands — it does not filter search or file-listing results	an example hook from the SDK, replacing .clineignore
+V8|sandbox-files	not-documented	-	-	-
+V8|sandbox-network	not-documented	-	-	-
+V8|outside-named	names	search and file-listing results are not filtered	it does not filter search or file-listing results, so it is an access-control boundary rather than a context-reduction tool	-
+V9|rules-reach-shell	not-documented	-	-	-
+V9|sandbox-files	available	orbs: cloud machines, one per thread; no local sandbox described	Cloud sandboxes where each Amp thread gets its own machine with your repository.	the whole thread runs on another machine
+V9|sandbox-network	not-documented	-	-	-
+V9|outside-named	names	routing through a runner does not cover the clone or setup scripts	Routing through a runner applies only after the orb has started, so it does not cover the clone or the setup scripts	-
+V10|rules-reach-shell	not-documented	-	-	-
+V10|sandbox-files	available	bwrap / Seatbelt / Windows sandbox for terminal tool calls, where the platform supports it	Terminal commands can write inside open project directories, except for protected Git metadata.	default restrictions listed; whether it is on by default is not stated
+V10|sandbox-network	available	terminal sandbox network grants	terminal sandbox network grants such as allow_hosts and allow_all_hosts	-
+V10|outside-named	names	language servers, git client, the regular terminal; the fetch tool	It has no effect on other parts of Zed, including: - Language servers - The built-in git client - The regular terminal	-
+V11|rules-reach-shell	not-documented	-	-	-
+V11|sandbox-files	not-documented	-	-	-
+V11|sandbox-network	not-documented	-	-	-
+V11|outside-named	not-documented	-	-	-
+V12|rules-reach-shell	some	external_directory and permission rules apply to extracted subcommands and cd targets	Permission rules, saved approval patterns, and best-effort directory inference apply to every extracted subcommand and cd target	best-effort
+V12|sandbox-files	not-documented	-	-	-
+V12|sandbox-network	not-documented	-	-	-
+V12|outside-named	names	commands that cannot be analyzed	Some commands can’t be safely analyzed, such as malformed syntax or dynamic evaluation like eval	-
+V13|rules-reach-shell	not-documented	-	-	-
+V13|sandbox-files	available	OS sandbox per command or whole process; sandbox.enabled turns it on	Optional isolation for filesystem and network access when running commands.	sandbox.enabled turns the sandbox on
+V13|sandbox-network	available	the same sandbox isolates network	Optional isolation for filesystem and network access when running commands.	-
+V13|outside-named	names	the main Droid process is not isolated in per-command mode	The main Droid process itself is not isolated.	-
+V14|rules-reach-shell	not-documented	-	-	-
+V14|sandbox-files	available	terminal sandbox (preview); disabled by default, on in auto mode	Sandboxing is currently disabled by default, but this may change in future releases	when auto mode is active, the terminal sandbox is enabled automatically
+V14|sandbox-network	available	sandbox restricts network access	sandbox boundaries that protect sensitive local files and restrict network access	disabled by default
+V14|outside-named	names	commands run outside the sandbox with approval	running outside the sandbox requires approval	-
+V15|rules-reach-shell	not-documented	-	-	-
+V15|sandbox-files	available	Seatbelt / Landlock+seccomp; Allowlist mode with sandboxing enabled	A generated sandbox profile limits file access, network access, and other process behavior for the full subprocess tree.	With sandboxing enabled, supported shell commands can run in the sandbox
+V15|sandbox-network	available	the same profile limits network	A generated sandbox profile limits file access, network access, and other process behavior for the full subprocess tree.	-
+V15|outside-named	names	allowlisted shell, Fetch and MCP calls run outside the sandbox	On your local machine, allowlisted shell, Fetch, and MCP calls run outside the sandbox	-
+V16|rules-reach-shell	not-documented	-	-	-
+V16|sandbox-files	default	every shell command in an OS-enforced sandbox, on by default	Approval and sandboxing are on by default. The agent asks before any risky action, and every shell command runs inside an OS-enforced sandbox.	-
+V16|sandbox-network	default	proxy-only network mode is the default	proxy-only (default): Muse Code approves outbound connections per destination	-
+V16|outside-named	names	MCP tools and hooks run outside the sandbox	MCP tools are not sandboxed.	-
+V17|rules-reach-shell	not-documented	-	-	-
+V17|sandbox-files	available	bash-sandbox package with a bwrap runner (generated configuration catalog)	bwrap-compatible profile arguments are appended. A non-empty override asserts full enforcement and skips built-in selection and probing.	default mode not stated in the text read
+V17|sandbox-network	not-documented	-	-	-
+V17|outside-named	not-documented	-	-	-
+V18|rules-reach-shell	some	shell tools check the files a command reads against sensitive_file_patterns	Shell tools also check the files a command reads against their sensitive_file_patterns, the .env globs by default.	-
+V18|sandbox-files	available	cloud sessions in an isolated cloud sandbox; local sessions use the local tree	Work in an isolated cloud sandbox against repositories connected to a project, rather than in your local checkout.	cloud sessions only
+V18|sandbox-network	not-documented	-	-	-
+V18|outside-named	names	commands whose files it cannot tell	When Vibe can't tell which files a command reads, for example with variables, recursive reads, or sh -c, the approval covers only that exact command.	-
+V19|rules-reach-shell	not-documented	-	-	-
+V19|sandbox-files	available	containers, Docker Sandboxes, OpenShell, documented as options	runs the complete Pi process inside a managed sandbox	without one, child processes run with the user account's permissions
+V19|sandbox-network	not-documented	-	-	-
+V19|outside-named	names	Pi and other extensions outside a narrower boundary	Pi itself and other extensions remain outside the boundary, so this is a narrower form of isolation	-
+V20|rules-reach-shell	not-documented	-	-	-
+V20|sandbox-files	not-documented	-	-	-
+V20|sandbox-network	not-documented	-	-	-
+V20|outside-named	names	hooks can run outside the sandbox	Hooks run commands on your computer and can run outside of the sandbox.	the sandbox itself is not described in the text read
+V21|rules-reach-shell	not-documented	-	-	-
+V21|sandbox-files	not-documented	-	-	-
+V21|sandbox-network	not-documented	-	-	-
+V21|outside-named	not-documented	-	-	-
+V22|rules-reach-shell	some	Read, Edit and WebFetch rules enforced on equivalent shell commands it recognizes	Permission rules for Read , Edit , and WebFetch are also enforced when the agent runs equivalent shell commands	cat, grep, curl, wget, cp, mv, rm and more
+V22|sandbox-files	available	Docker/Podman or Seatbelt sandbox; disabled by default	Sandbox is disabled by default, but you can enable it in a few ways	filesystem: workspace-write option
+V22|sandbox-network	available	network option of the execution sandbox; proxying for all sandbox methods	Network proxying (all sandbox methods)	network: closed option
+V22|outside-named	names	unknown commands are not affected by file or network rules	Unknown/safe commands (e.g. git ) are unaffected by file/network rules.	-
+V23|rules-reach-shell	not-documented	-	-	-
+V23|sandbox-files	not-documented	-	-	-
+V23|sandbox-network	not-documented	-	-	-
+V23|outside-named	not-documented	-	-	-
+V24|rules-reach-shell	not-documented	-	-	-
+V24|sandbox-files	available	Docker, Modal and other backends; the local backend is the default	Container isolation — Docker/Modal (and the Singularity plugin) sandboxing with hardened settings	Local Backend The default
+V24|sandbox-network	not-documented	-	-	-
+V24|outside-named	names	deny rules are not a complete shell interpreter or an OS sandbox	Deny rules are a shell-command policy, not a complete shell interpreter or an OS capability sandbox	-
+V25|rules-reach-shell	not-documented	-	-	-
+V25|sandbox-files	available	OS boundary around agent tools; disabled by default	The sandbox is disabled by default. When enabled, it limits agent filesystem writes and can block outbound network access from model-originated tools.	-
+V25|sandbox-network	available	the same sandbox can block outbound network	The sandbox is disabled by default. When enabled, it limits agent filesystem writes and can block outbound network access from model-originated tools.	-
+V25|outside-named	names	plugin hooks and MCP clients outside the boundary	Some integration code runs outside this boundary: plugin hooks can run before a tool's internal permission check	-
+V26|rules-reach-shell	some	restricted folders cover commands running in the folder	names folders where every read, write, edit, search, or command running in that directory requires an explicit interactive approval	by working directory
+V26|sandbox-files	not-documented	-	-	-
+V26|sandbox-network	not-documented	-	-	-
+V26|outside-named	names	isolation is not a sandbox; bash.patterns governs only the bash tool	It is not a security sandbox: an isolated subagent can still run commands and reach the network.	-
+V27|rules-reach-shell	not-documented	-	-	-
+V27|sandbox-files	available	a sandbox runtime (container) for the agent server; local workspaces have host access	Agent Server — runs inside the sandbox	LocalWorkspace: host system access; RemoteWorkspace: sandboxed
+V27|sandbox-network	not-documented	-	-	-
+V27|outside-named	names	the security analyzer does not parse shell fully	No full shell parsing - Complex quoting might bypass detection	-
