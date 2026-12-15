@@ -1,7 +1,10 @@
 """Reconstruct the fixed tasks, run isolated tests and retain no code in the public rows."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+import importlib.metadata
 import json
+import re
+import subprocess
 from pathlib import Path
 import sys
 
@@ -15,6 +18,19 @@ LOCK = D.sha(D.LOCK.read_bytes())
 C = D.source()
 
 
+def check_environment(cache, runtime):
+    """Match the qualified interpreter and full installed set before selecting even cached results."""
+    lock = (D.H2/"study"/"dependencies.txt").read_text()
+    required = sorted(re.findall(r"^([a-zA-Z0-9_.-]+)==(\S+) ", lock, flags=re.MULTILINE))
+    installed = sorted((re.sub(r"[-_.]+", "-", d.name).lower(), d.version)
+                       for d in importlib.metadata.distributions(path=[str(cache/"libs")]))
+    if not required or installed != required:
+        raise ValueError("dependency set differs from the H002 runtime lock")
+    version = subprocess.check_output([runtime/"bin/python3.10", "-ISB", "--version"], text=True)
+    if version.strip() != "Python 3.10.22":
+        raise ValueError("interpreter differs from the H002 runtime")
+
+
 def cases(group):
     return group[0]+group[1]
 
@@ -25,11 +41,8 @@ def run_controls(r, group, cache, runtime):
         run = C.T.R.execute(r, cache, runtime, cases(group), "gold" if key == "gold" else None)
         result = [run["outcomes"][x] for x in cases(group)]
         checks[key] = dict(outcomes=result, seconds=run["seconds"], exit=run["exit"], complete=run["complete"])
-    f = len(group[0])
-    assert all(v["complete"] for v in checks.values())
-    assert all(x in ("failed", "error") for x in checks["base"]["outcomes"][:f])
-    assert all(x == "passed" for x in checks["base"]["outcomes"][f:])
-    assert all(x == "passed" for x in checks["gold"]["outcomes"])
+    # Record every control, including failures. The frozen comparisons are applied in analyze.py.
+    # A failed calibration never becomes a passing result and never drops a task from the main frame.
     return checks
 
 
@@ -91,6 +104,7 @@ def evaluate(args, entry, spec, index):
 
 def main(args):
     assert __debug__
+    check_environment(args.cache, args.runtime)
     args.dest.mkdir(parents=True, exist_ok=True)
     if args.stage != "controls":
         assert D.load(args.private/"source.json")["campaign"] == LOCK
