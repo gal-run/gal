@@ -1,5 +1,4 @@
 """Check seven results, require no axioms and test the sensitivity of the proofs."""
-from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import re
 import subprocess
@@ -50,8 +49,7 @@ def run():
             assert not re.search(r"unknown (identifier|constant)|unexpected token|parser error|unexpected end",
                                  result.stdout, re.I), (title, result.stdout)
         return "Proof rejected after change — " + title
-    with ThreadPoolExecutor(3) as pool:
-        return version+"\n"+built.stdout+"\n".join(pool.map(challenge, MUTATIONS))+"\n"
+    return version+"\n"+built.stdout+"\n".join(map(challenge, MUTATIONS))+"\n"
 
 
 if __name__ == "__main__":

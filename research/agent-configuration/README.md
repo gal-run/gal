@@ -32,7 +32,7 @@ the reproduction guide explains which claims can be checked from the published d
 
 | Category | Question | Entry point |
 |---|---|---|
-| Configuration | What instructions, capabilities and restrictions reach the agent? | [Foundation](007-the-foundation/) |
+| Configuration | What instructions, capabilities and restrictions reach the agent? | [Foundation](007-the-foundation/) and [measured behavior](008-behavioral-conformance/) |
 | Enforcement | Who can check the actual result and stop a failed change? | [Keeping the requested feature](E008-preserving-the-requested-change/) |
 | Recursive harness improvement | Can experience improve both the next policy and the procedure that revises it? | [H001](H001-recursive-harness-improvement/) and [H002](H002-learning-to-revise/) |
 
@@ -58,8 +58,9 @@ the proposed revision. A harness can learn how to respond to the next failed che
 
 ## Status
 
-The project covers configuration (001–007), enforcement (E001–E008) and recursive harness improvement (H001–H002).
-The [two summaries](#papers) cover the earlier configuration and enforcement studies.
+The project covers configuration (001–012), enforcement (E001–E008) and recursive harness improvement (H001–H002).
+The [research reports](#papers) describe the evidence for each question. Each answer is limited to
+its stated documents, interfaces, versions, workloads or mathematical assumptions.
 
 - **Question 001 is answered** (10 December 2026): [the answer](001-what-is-it-called/), its four measurements with
   their dated data files, the scripts that produced them, and every source with a citation.
@@ -95,10 +96,19 @@ The [two summaries](#papers) cover the earlier configuration and enforcement stu
 
   Measured on the two agents in 115 runs, Claude Code's own `Read` rule stopped its file tool and leaked through every
   Python one-liner and script. The foundation, compiled from one control, stopped every channel tested in both agents.
-  The configuration questions are answered. A question is closed only when its answer cites primary sources or a
-  measurement that anyone can rerun.
-- The draft and its reference code are research, not a product: no agent other than the two compiled for implements
-  them.
+  The prototype targets two clients. Its evidence covers the routes in the experiment.
+- **008–012 extend the configuration research** (15 December 2026).
+  [008](008-behavioral-conformance/) records which instructions six client profiles selected.
+  [009](009-configuration-equivalence/) finds that copying the files preserved every observed
+  reading in 1,352 of 3,840 directional cases. Renaming raised the count to 2,413.
+  [010](010-configuration-effectiveness/) records 754 of 824 planned replies before a client stop.
+  The primary analysis covers 86 localized issues across eight projects.
+  A short rule changed successful delivery under an assigned convention from 30 to 68.
+  Ignoring the convention, 67 and 68 edits passed all selected software tests.
+  [011](011-configuration-evolution/) follows 100 public paths through 792 available versions.
+  [012](012-minimal-configuration/) gives the smallest subsets that preserve the measured readings.
+  Of 8,064 layout and profile-group pairs, 1,340 required retaining more files when up to two future
+  deletions had to be tolerated. These are finite results under the stated edit rules.
 - The enforcement studies begin with [which enforcement, and the questions it
   asks](#after-configuration-enforcement). **Question E001 is answered** (14 December 2026), [the kinds of
   enforcement](E001-what-kinds-of-enforcement/) in computer security, control theory, law and AI agents, with one
@@ -175,18 +185,29 @@ The [two summaries](#papers) cover the earlier configuration and enforcement stu
 
 ## Papers
 
-1. [What survives a change of coding agent?](papers/configuration.md) covers 001–007 and the configuration evidence from E007.
+1. [What survives a change of coding agent?](papers/configuration.md) covers 001–012 and the configuration evidence from E007.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).
 
-The latest joint study extends the first two reports with the [identification of exception rules](E008-preserving-the-requested-change/IDENTIFICATION.md)
+The joint study E008 extends the earlier reports with the [identification of exception rules](E008-preserving-the-requested-change/IDENTIFICATION.md)
 and the [paired comparison of repair and binding checks](E008-preserving-the-requested-change/).
 H001 reuses those responses and adds [exact search expectations](H001-recursive-harness-improvement/EXPECTATION.md).
 
 ## Reproduce
 
-The newest studies can be checked offline with Python 3.12 and Lean 4.36 on PATH.
+Check the published configuration measurements for 008–012 and the new proofs offline.
+Start in `research/agent-configuration` with Python 3.12 and Lean 4.36.0 on PATH.
+
+    bash replay-configuration.sh
+
+For the Python checks alone use `bash replay-configuration.sh --finite`. See
+[the 010 replication guide](010-configuration-effectiveness/REPRODUCE.md) for the separate
+public inputs, controls and limits of replaying generated edits. These commands make no new
+requests to model providers. Rechecking archived measurements and collecting new evidence are
+separate procedures.
+
+The most recent enforcement and harness studies can also be checked offline.
 Start in `research/agent-configuration`. To repeat the Git transactions, see the E008 README.
 
     bash E008-preserving-the-requested-change/check.sh
@@ -373,6 +394,11 @@ primary sources or a measurement that anyone can rerun.
 | [005](005-who-standardizes-what/) | Who standardizes what today (AAIF, Agent Plugins, vendors), and where are the gaps? | answered, 14 Dec 2026 |
 | [006](006-what-must-a-standard-guarantee/) | Is a standard for the whole stack needed? What would it have to guarantee? | answered, 14 Dec 2026 |
 | [007](007-the-foundation/) | The foundation: a specification and reference code built from 001 to 006 | answered, 14 Dec 2026 |
+| [008](008-behavioral-conformance/) | Which instructions and decisions reach an observed interface? | measured, 15 Dec 2026 |
+| [009](009-configuration-equivalence/) | When can a translation preserve what each directory sees? | measured, 15 Dec 2026 |
+| [010](010-configuration-effectiveness/) | Does a configuration help deliver working changes? | measured, 15 Dec 2026 |
+| [011](011-configuration-evolution/) | What survives edits to a real instruction file? | measured, 15 Dec 2026 |
+| [012](012-minimal-configuration/) | Which files suffice now and after a move or deletion? | measured and proved within the model, 15 Dec 2026 |
 
 ## After configuration: enforcement
 
@@ -450,6 +476,12 @@ review model remains open.
 Claims are labelled by the evidence behind them: a primary source that was read, a measurement that was run, or a
 secondary source used only as a lead. Negative and contrary results are kept. The method follows the
 [ACM SIGSOFT Empirical Standards](https://www2.sigsoft.org/EmpiricalStandards/docs/standards) where they apply.
+
+For studies 008–012 the protocols, code and dated results travel together. A second
+calculation can catch an implementation mistake while sharing the first measurement's
+limitations. The independent rechecks are computational. Fresh retrieval, fresh client
+execution, repeated scoring and reanalysis of the same rows answer different questions.
+Each study identifies the kind of check performed.
 
 ## How to cite
 

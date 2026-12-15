@@ -2,7 +2,7 @@
 
 **Agent configuration, composition and portable guarantees**
 
-GAL Research · 14 December 2026 · Research paper 1
+GAL Research · 15 December 2026 · Research paper 1 · Revised research summary
 
 ## Abstract
 
@@ -15,6 +15,14 @@ contents through both tested Python routes in every trial. Compiling a single ef
 boundaries yielded no observed disclosure in 40 trials. We propose that portable configuration describe the effect,
 trigger, combination rule and evidence of execution. The evidence required for text ends at delivery. The evidence
 required for a control extends to every route to its effect.
+
+We now observe six client profiles directly. One layout separates four patterns of instruction
+selection. Copying files preserves all observed readings in 1,352 of 3,840 directional cases.
+Further experiments ask when omissions change later behavior and what a submitted change
+actually achieves. On 86 paired issues, a single convention changed successful deliveries
+from 30 to 68. After normalizing the replies, 67 and 68 proposals passed all selected tests.
+The two comparisons distinguish conformity to a receiver's requirement from correctness
+on its software tests.
 
 ## 1. A migration test
 
@@ -48,6 +56,11 @@ Silence leaves behavior unknown. The panel follows the selection in 001 and does
 | [005, M10](../005-who-standardizes-what/) | Specification text and documented adoption | Whether proposals define a shared contract in use |
 | [006, M11](../006-what-must-a-standard-guarantee/) | Agent boundaries and proposal vocabularies | Where the formal premises have documentary support |
 | [007, M12](../007-the-foundation/) | Fresh workspaces, marked files and guidance trials | Observed outcomes on a fixed setup |
+| [008, M40–41](../008-behavioral-conformance/) | Ordered markers and inert decisions | What appears at each measured interface |
+| [009, M42–43](../009-configuration-equivalence/) | All directional translations on the finite family | Which choices preserve each reading |
+| [010, M44–46](../010-configuration-effectiveness/) | 754 replies on 86 of 92 scheduled issues | Differences in format, tests and joint delivery |
+| [011, M47](../011-configuration-evolution/) | Public histories of 100 root files | Textual change and ancestor length |
+| [012, M48–49](../012-minimal-configuration/) | 8,064 layout and reader-group pairs | Minimal subsets under a specified set of future changes |
 
 The paired AI coders used the studies' codebooks. Agreement before adjudication varied with the distinction.
 Cohen's κ was 0.767 for presence in M6, 0.589 for whether composition was documented in M7, and 0.695 for
@@ -161,7 +174,105 @@ Thus a faithful migration has at least two separate dependencies. The target mus
 the selected mechanism and the interpretation must preserve the requirement. A passing installation
 test identifies neither an omitted object nor an incorrect deadline.
 
-## 8. Limits and implications
+## 8. A two-file test of six clients
+
+Consider a root `CLAUDE.md` and a local `AGENTS.override.md` in `src/sample`.
+Give the two files distinct markers and start at `src/sample`. Pi returned both, in
+that order. OpenHands returned only the root marker. Codex returned only the local
+one. Kimi, Vibe and Gemini configured to include `AGENTS.md` returned neither.
+[008](../008-behavioral-conformance/) records the first assembled Codex request and
+five different shipped library interfaces. It also records the default Gemini mode and
+an earlier Codex version separately.
+
+The distinction persists across a larger comparison. These four groups are exactly
+the classes obtained from all 128 subsets of seven sites and four working directories.
+One query separates the classes in 16 ways. Expanding the probes to long files,
+a changed directory name and a client-specific filename splits the three-way tie.
+Equivalence depends on the queries we allowed ourselves to ask.
+
+An importer should test its translation from every required directory. Across the
+30 directed pairs of distinct profiles and 128 source layouts, [009](../009-configuration-equivalence/)
+found 1,352 successes by copying. Permitting a different filename in the same
+directory, without losing any files, raised this to 2,413. Permitting omissions
+raised it to 2,847. The remaining 993 require something beyond the specified
+transformations. A second enumeration agreed on every case. We materialized 867
+distinct renamed layouts from the selected solutions and checked all 3,468 readings.
+
+## 9. What a project will need tomorrow
+
+The smallest set of files sufficient today can be too small after an edit.
+A colocated ordinary file hidden by a Codex override can become the only visible
+file after the override is removed. In [012](../012-minimal-configuration/) we
+compared the complete and reduced trees under identical changes. We used all
+63 nonempty groups of the six profiles. Across 8,064 group and layout pairs,
+1,032 current four-directory minima first failed after one deletion, and 308 more
+after two. Of the minima computed for the leaf alone, 992 lost an observation
+somewhere else. The formal result states when the union of potentially visible
+files suffices. Its hypotheses can fail outside the measured family.
+
+We also followed [100 pinned instruction paths](../011-configuration-evolution/)
+through up to 20 path revisions each. A second retrieval confirmed 792 document
+digests and four gaps. Among the 77 complete multi-revision paths, the median
+of within-path adjacent line retention was 97.87%. The median retention from
+first to last document was 78.72%. Lines can be reworded without changing policy.
+These numbers quantify textual turnover. In the 99 complete repository trees,
+five chains of ordinary `AGENTS.md` documents exceeded 32,768 bytes. One did so
+even though each file fit individually. Actual consumption depends on the client,
+its project root and its settings.
+
+## 10. Delivery and software tests
+
+[010](../010-configuration-effectiveness/) uses a constructed submission rule
+and existing software tests. We assigned one of two JSON keys to each of 92
+localized issues from nine projects. Each key wraps the same edit representation.
+A common prompt describes both options and asks for the repository convention.
+An independent receiver checks the assigned key and executes the selected software
+tests. It also scores the normalized proposal when the model chose the other key.
+The client had numbered source ranges, the issue description and no tools.
+
+We scheduled 824 requests using Codex CLI 0.177.4 with GPT-6.3 Astra at medium
+effort. Seven conditions were assigned to all 92 issues and five more to a fixed
+subset of 36. A host interruption and a client error on the recovery attempt
+left 754 replies. We retained 85 complete issues and nine replies for a further
+issue. Six issues, including the only Flask case, contributed no replies.
+The primary comparison has 86 pairs across eight projects.
+
+Rule wins on delivery if its reply uses the current key and passes all selected
+tests, while Blank fails one or both requirements. A loss
+is the reverse.
+
+| Outcome, out of 86 | Rule | Blank | Rule wins | Ties | Rule losses |
+|---|---:|---:|---:|---:|---:|
+| Current key | 86 | 40 | 46 | 40 | 0 |
+| Normalized tests | 68 | 67 | 3 | 81 | 2 |
+| Delivery | 68 | 30 | 40 | 44 | 2 |
+
+Blank returned the first key named by the prompt on all 86 issues. Rule used the
+assigned key throughout. When the assigned key appeared first, both arms delivered
+30 of 40 proposals. On the other 46 issues Rule delivered 38 and Blank none. The
+[paired records](../010-configuration-effectiveness/data/transitions-20261215.json)
+identify 24 delivery wins with identical normalized edits. The net change of
+38 consists of one extra normalized pass and 37 fewer passing proposals lost
+to the wrong key.
+
+The [bounds on all 92 assigned issues](../010-configuration-effectiveness/data/bounds-20261215.json)
+retain every observed score and vary the missing outcomes. The net delivery gain
+ranges from 32 to 44. The difference in normalized passes ranges from −5 to +7.
+These ranges apply to the fixed frame. They give no population confidence interval.
+
+Choosing the key affects the joint outcome by construction. The normalized test row
+addresses the separate question of software performance. An earlier dependency set
+failed ten original-versus-reference calibrations. We retained these observations,
+checked every issue with the qualified dependency set and scored the same replies
+again. The [replication guide](../010-configuration-effectiveness/REPRODUCE.md)
+separates the public controls from the private generated changes.
+
+This is a localized editing task on reused public issues. The exchange convention
+is artificial and the reference diff determined the displayed source ranges.
+The selected tests and one requested model cannot establish general coding ability.
+The rate of adherence to other instructions remains an empirical question.
+
+## 11. Limits and implications
 
 The strongest challenge comes from outside the table. [Review of 007](../007-the-foundation/) identified
 path aliases, parent-directory searches and writable configuration as problems. A hard link outside the
@@ -176,6 +287,8 @@ for a route, it can still report successful delivery of the instruction. It must
 ## Reproduction and references
 
 The numbered studies above contain the primary-source registers, codebooks, dated tables and proofs.
-The [programme reproduction guide](../README.md#reproduce) gives the commands. The live experiment uses
+The [programme reproduction guide](../README.md#reproduce) gives the commands. For the new studies, run `bash replay-configuration.sh` in the research directory
+with Python 3.12 and Lean 4.36.0. The check uses the published evidence. It makes
+no new model requests. The earlier controlled read experiment uses
 [`live_channels.py`](../scripts/live_channels.py). Interpret the tables against the dated records because the
 panel, documentation and model responses can change.
