@@ -1,0 +1,1696 @@
+{
+  "by_profile": {
+    "codex": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 192,
+          "kept": 256,
+          "minimum_counts": {
+            "0": 4,
+            "1": 28,
+            "2": 60,
+            "3": 36
+          },
+          "reducible": 110,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 192,
+          "kept": 256,
+          "minimum_counts": {
+            "0": 4,
+            "1": 28,
+            "2": 60,
+            "3": 36
+          },
+          "reducible": 110,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 192,
+          "kept": 256,
+          "minimum_counts": {
+            "0": 4,
+            "1": 28,
+            "2": 60,
+            "3": 36
+          },
+          "reducible": 110,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 56,
+          "choices": 56,
+          "considered": 128,
+          "every": 56,
+          "smallest": 3
+        },
+        "leaf": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "one": {
+          "any": 56,
+          "choices": 56,
+          "considered": 128,
+          "every": 56,
+          "smallest": 3
+        },
+        "two": {
+          "any": 56,
+          "choices": 56,
+          "considered": 128,
+          "every": 56,
+          "smallest": 3
+        }
+      }
+    },
+    "gemini": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "leaf": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "one": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "two": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        }
+      }
+    },
+    "kimi": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "leaf": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "one": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "two": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        }
+      }
+    },
+    "openhands": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 8,
+            "1": 48,
+            "2": 72
+          },
+          "reducible": 119,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 128,
+          "kept": 320,
+          "minimum_counts": {
+            "0": 4,
+            "1": 20,
+            "2": 40,
+            "3": 40,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 96,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "leaf": {
+          "any": 92,
+          "choices": 92,
+          "considered": 128,
+          "every": 92,
+          "smallest": 8
+        },
+        "one": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "two": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        }
+      }
+    },
+    "pi": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 160,
+          "kept": 288,
+          "minimum_counts": {
+            "0": 1,
+            "1": 15,
+            "2": 63,
+            "3": 49
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 160,
+          "kept": 288,
+          "minimum_counts": {
+            "0": 1,
+            "1": 15,
+            "2": 63,
+            "3": 49
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 32,
+          "kept": 416,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 23,
+            "3": 41,
+            "4": 40,
+            "5": 16
+          },
+          "reducible": 30,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 160,
+          "kept": 288,
+          "minimum_counts": {
+            "0": 1,
+            "1": 15,
+            "2": 63,
+            "3": 49
+          },
+          "reducible": 96,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 96,
+          "choices": 96,
+          "considered": 128,
+          "every": 96,
+          "smallest": 3
+        },
+        "leaf": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "one": {
+          "any": 96,
+          "choices": 96,
+          "considered": 128,
+          "every": 96,
+          "smallest": 3
+        },
+        "two": {
+          "any": 96,
+          "choices": 96,
+          "considered": 128,
+          "every": 96,
+          "smallest": 3
+        }
+      }
+    },
+    "vibe": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 256,
+          "kept": 192,
+          "minimum_counts": {
+            "0": 16,
+            "1": 48,
+            "2": 48,
+            "3": 16
+          },
+          "reducible": 120,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "leaf": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "one": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "two": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        }
+      }
+    }
+  },
+  "by_size": {
+    "1": {
+      "files": 2688,
+      "problems": 768,
+      "sizes": {
+        "addition": {
+          "dropped": 1248,
+          "kept": 1440,
+          "minimum_counts": {
+            "0": 57,
+            "1": 207,
+            "2": 307,
+            "3": 173,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 662,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 1024,
+          "kept": 1664,
+          "minimum_counts": {
+            "0": 57,
+            "1": 191,
+            "2": 245,
+            "3": 163,
+            "4": 75,
+            "5": 29,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 552,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 1376,
+          "kept": 1312,
+          "minimum_counts": {
+            "0": 61,
+            "1": 235,
+            "2": 339,
+            "3": 133
+          },
+          "reducible": 685,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 1056,
+          "kept": 1632,
+          "minimum_counts": {
+            "0": 57,
+            "1": 191,
+            "2": 247,
+            "3": 169,
+            "4": 80,
+            "5": 24
+          },
+          "reducible": 582,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 1248,
+          "kept": 1440,
+          "minimum_counts": {
+            "0": 57,
+            "1": 207,
+            "2": 307,
+            "3": 173,
+            "4": 20,
+            "5": 4
+          },
+          "reducible": 662,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 1024,
+          "kept": 1664,
+          "minimum_counts": {
+            "0": 57,
+            "1": 191,
+            "2": 245,
+            "3": 163,
+            "4": 75,
+            "5": 29,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 552,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 768,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 152,
+          "choices": 152,
+          "considered": 768,
+          "every": 152,
+          "smallest": 3
+        },
+        "leaf": {
+          "any": 92,
+          "choices": 92,
+          "considered": 768,
+          "every": 92,
+          "smallest": 8
+        },
+        "one": {
+          "any": 152,
+          "choices": 152,
+          "considered": 768,
+          "every": 152,
+          "smallest": 3
+        },
+        "two": {
+          "any": 152,
+          "choices": 152,
+          "considered": 768,
+          "every": 152,
+          "smallest": 3
+        }
+      }
+    },
+    "2": {
+      "files": 6720,
+      "problems": 1920,
+      "sizes": {
+        "addition": {
+          "dropped": 1984,
+          "kept": 4736,
+          "minimum_counts": {
+            "0": 78,
+            "1": 326,
+            "2": 606,
+            "3": 554,
+            "4": 262,
+            "5": 78,
+            "6": 14,
+            "7": 2
+          },
+          "reducible": 1266,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 1536,
+          "kept": 5184,
+          "minimum_counts": {
+            "0": 78,
+            "1": 306,
+            "2": 510,
+            "3": 498,
+            "4": 330,
+            "5": 150,
+            "6": 42,
+            "7": 6
+          },
+          "reducible": 936,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 2168,
+          "kept": 4552,
+          "minimum_counts": {
+            "0": 78,
+            "1": 339,
+            "2": 638,
+            "3": 572,
+            "4": 244,
+            "5": 49
+          },
+          "reducible": 1370,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 1664,
+          "kept": 5056,
+          "minimum_counts": {
+            "0": 78,
+            "1": 306,
+            "2": 518,
+            "3": 522,
+            "4": 350,
+            "5": 130,
+            "6": 14,
+            "7": 2
+          },
+          "reducible": 1056,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 1984,
+          "kept": 4736,
+          "minimum_counts": {
+            "0": 78,
+            "1": 326,
+            "2": 606,
+            "3": 554,
+            "4": 262,
+            "5": 78,
+            "6": 14,
+            "7": 2
+          },
+          "reducible": 1266,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 1536,
+          "kept": 5184,
+          "minimum_counts": {
+            "0": 78,
+            "1": 306,
+            "2": 510,
+            "3": 498,
+            "4": 330,
+            "5": 150,
+            "6": 42,
+            "7": 6
+          },
+          "reducible": 936,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 1920,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 330,
+          "choices": 330,
+          "considered": 1920,
+          "every": 330,
+          "smallest": 3
+        },
+        "leaf": {
+          "any": 176,
+          "choices": 176,
+          "considered": 1920,
+          "every": 176,
+          "smallest": 68
+        },
+        "one": {
+          "any": 264,
+          "choices": 264,
+          "considered": 1920,
+          "every": 264,
+          "smallest": 3
+        },
+        "two": {
+          "any": 330,
+          "choices": 330,
+          "considered": 1920,
+          "every": 330,
+          "smallest": 3
+        }
+      }
+    },
+    "3": {
+      "files": 8960,
+      "problems": 2560,
+      "sizes": {
+        "addition": {
+          "dropped": 1600,
+          "kept": 7360,
+          "minimum_counts": {
+            "0": 53,
+            "1": 283,
+            "2": 669,
+            "3": 795,
+            "4": 509,
+            "5": 195,
+            "6": 49,
+            "7": 7
+          },
+          "reducible": 1164,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 1024,
+          "kept": 7936,
+          "minimum_counts": {
+            "0": 53,
+            "1": 259,
+            "2": 561,
+            "3": 711,
+            "4": 575,
+            "5": 297,
+            "6": 91,
+            "7": 13
+          },
+          "reducible": 696,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 1904,
+          "kept": 7056,
+          "minimum_counts": {
+            "0": 53,
+            "1": 298,
+            "2": 714,
+            "3": 834,
+            "4": 495,
+            "5": 148,
+            "6": 18
+          },
+          "reducible": 1392,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 1216,
+          "kept": 7744,
+          "minimum_counts": {
+            "0": 53,
+            "1": 259,
+            "2": 573,
+            "3": 747,
+            "4": 605,
+            "5": 267,
+            "6": 49,
+            "7": 7
+          },
+          "reducible": 876,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 1600,
+          "kept": 7360,
+          "minimum_counts": {
+            "0": 53,
+            "1": 283,
+            "2": 669,
+            "3": 795,
+            "4": 509,
+            "5": 195,
+            "6": 49,
+            "7": 7
+          },
+          "reducible": 1164,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 1024,
+          "kept": 7936,
+          "minimum_counts": {
+            "0": 53,
+            "1": 259,
+            "2": 561,
+            "3": 711,
+            "4": 575,
+            "5": 297,
+            "6": 91,
+            "7": 13
+          },
+          "reducible": 696,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 2560,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 468,
+          "choices": 468,
+          "considered": 2560,
+          "every": 468,
+          "smallest": 5
+        },
+        "leaf": {
+          "any": 300,
+          "choices": 300,
+          "considered": 2560,
+          "every": 300,
+          "smallest": 68
+        },
+        "one": {
+          "any": 336,
+          "choices": 336,
+          "considered": 2560,
+          "every": 336,
+          "smallest": 5
+        },
+        "two": {
+          "any": 468,
+          "choices": 468,
+          "considered": 2560,
+          "every": 468,
+          "smallest": 5
+        }
+      }
+    },
+    "4": {
+      "files": 6720,
+      "problems": 1920,
+      "sizes": {
+        "addition": {
+          "dropped": 640,
+          "kept": 6080,
+          "minimum_counts": {
+            "0": 21,
+            "1": 147,
+            "2": 425,
+            "3": 591,
+            "4": 451,
+            "5": 213,
+            "6": 63,
+            "7": 9
+          },
+          "reducible": 504,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 256,
+          "kept": 6464,
+          "minimum_counts": {
+            "0": 21,
+            "1": 131,
+            "2": 353,
+            "3": 535,
+            "4": 495,
+            "5": 281,
+            "6": 91,
+            "7": 13
+          },
+          "reducible": 192,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 912,
+          "kept": 5808,
+          "minimum_counts": {
+            "0": 21,
+            "1": 154,
+            "2": 457,
+            "3": 636,
+            "4": 455,
+            "5": 170,
+            "6": 27
+          },
+          "reducible": 752,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 384,
+          "kept": 6336,
+          "minimum_counts": {
+            "0": 21,
+            "1": 131,
+            "2": 361,
+            "3": 559,
+            "4": 515,
+            "5": 261,
+            "6": 63,
+            "7": 9
+          },
+          "reducible": 312,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 640,
+          "kept": 6080,
+          "minimum_counts": {
+            "0": 21,
+            "1": 147,
+            "2": 425,
+            "3": 591,
+            "4": 451,
+            "5": 213,
+            "6": 63,
+            "7": 9
+          },
+          "reducible": 504,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 256,
+          "kept": 6464,
+          "minimum_counts": {
+            "0": 21,
+            "1": 131,
+            "2": 353,
+            "3": 535,
+            "4": 495,
+            "5": 281,
+            "6": 91,
+            "7": 13
+          },
+          "reducible": 192,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 1920,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 312,
+          "choices": 312,
+          "considered": 1920,
+          "every": 312,
+          "smallest": 5
+        },
+        "leaf": {
+          "any": 272,
+          "choices": 272,
+          "considered": 1920,
+          "every": 272,
+          "smallest": 68
+        },
+        "one": {
+          "any": 224,
+          "choices": 224,
+          "considered": 1920,
+          "every": 224,
+          "smallest": 5
+        },
+        "two": {
+          "any": 312,
+          "choices": 312,
+          "considered": 1920,
+          "every": 312,
+          "smallest": 5
+        }
+      }
+    },
+    "5": {
+      "files": 2688,
+      "problems": 768,
+      "sizes": {
+        "addition": {
+          "dropped": 96,
+          "kept": 2592,
+          "minimum_counts": {
+            "0": 6,
+            "1": 46,
+            "2": 144,
+            "3": 224,
+            "4": 199,
+            "5": 109,
+            "6": 35,
+            "7": 5
+          },
+          "reducible": 78,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 0,
+          "kept": 2688,
+          "minimum_counts": {
+            "0": 6,
+            "1": 42,
+            "2": 126,
+            "3": 210,
+            "4": 210,
+            "5": 126,
+            "6": 42,
+            "7": 6
+          },
+          "reducible": 0,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 224,
+          "kept": 2464,
+          "minimum_counts": {
+            "0": 6,
+            "1": 47,
+            "2": 156,
+            "3": 249,
+            "4": 207,
+            "5": 88,
+            "6": 15
+          },
+          "reducible": 206,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 32,
+          "kept": 2656,
+          "minimum_counts": {
+            "0": 6,
+            "1": 42,
+            "2": 128,
+            "3": 216,
+            "4": 215,
+            "5": 121,
+            "6": 35,
+            "7": 5
+          },
+          "reducible": 30,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 96,
+          "kept": 2592,
+          "minimum_counts": {
+            "0": 6,
+            "1": 46,
+            "2": 144,
+            "3": 224,
+            "4": 199,
+            "5": 109,
+            "6": 35,
+            "7": 5
+          },
+          "reducible": 78,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 0,
+          "kept": 2688,
+          "minimum_counts": {
+            "0": 6,
+            "1": 42,
+            "2": 126,
+            "3": 210,
+            "4": 210,
+            "5": 126,
+            "6": 42,
+            "7": 6
+          },
+          "reducible": 0,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 768,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 78,
+          "choices": 78,
+          "considered": 768,
+          "every": 78,
+          "smallest": 5
+        },
+        "leaf": {
+          "any": 128,
+          "choices": 128,
+          "considered": 768,
+          "every": 128,
+          "smallest": 68
+        },
+        "one": {
+          "any": 56,
+          "choices": 56,
+          "considered": 768,
+          "every": 56,
+          "smallest": 5
+        },
+        "two": {
+          "any": 78,
+          "choices": 78,
+          "considered": 768,
+          "every": 78,
+          "smallest": 5
+        }
+      }
+    },
+    "6": {
+      "files": 448,
+      "problems": 128,
+      "sizes": {
+        "addition": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        },
+        "any": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        },
+        "leaf": {
+          "dropped": 24,
+          "kept": 424,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 23,
+            "3": 40,
+            "4": 37,
+            "5": 17,
+            "6": 3
+          },
+          "reducible": 24,
+          "ties": 0
+        },
+        "one": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        },
+        "today": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        },
+        "two": {
+          "dropped": 0,
+          "kept": 448,
+          "minimum_counts": {
+            "0": 1,
+            "1": 7,
+            "2": 21,
+            "3": 35,
+            "4": 35,
+            "5": 21,
+            "6": 7,
+            "7": 1
+          },
+          "reducible": 0,
+          "ties": 0
+        }
+      },
+      "unsafe": {
+        "addition": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "any": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "leaf": {
+          "any": 24,
+          "choices": 24,
+          "considered": 128,
+          "every": 24,
+          "smallest": 69
+        },
+        "one": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        },
+        "two": {
+          "any": 0,
+          "choices": 0,
+          "considered": 128,
+          "every": 0,
+          "smallest": null
+        }
+      }
+    }
+  },
+  "input_digest": "559a10e263e466205c8568aa5641f2c3f0e1176f5d8aeaace76230737c2da2d3",
+  "profiles": [
+    "codex",
+    "pi",
+    "kimi",
+    "vibe",
+    "openhands",
+    "gemini"
+  ],
+  "rows_digest": "e9716ec9f610c1e55c60d5df61262918262d2a8f640a3e7efb63ff32c25b580d",
+  "scenarios": {
+    "addition": 16384,
+    "any": 78125,
+    "leaf": 2187,
+    "one": 12393,
+    "today": 2187,
+    "two": 32805
+  },
+  "total": {
+    "files": 28224,
+    "problems": 8064,
+    "sizes": {
+      "addition": {
+        "dropped": 5568,
+        "kept": 22656,
+        "minimum_counts": {
+          "0": 216,
+          "1": 1016,
+          "2": 2172,
+          "3": 2372,
+          "4": 1476,
+          "5": 620,
+          "6": 168,
+          "7": 24
+        },
+        "reducible": 3674,
+        "ties": 0
+      },
+      "any": {
+        "dropped": 3840,
+        "kept": 24384,
+        "minimum_counts": {
+          "0": 216,
+          "1": 936,
+          "2": 1816,
+          "3": 2152,
+          "4": 1720,
+          "5": 904,
+          "6": 280,
+          "7": 40
+        },
+        "reducible": 2376,
+        "ties": 0
+      },
+      "leaf": {
+        "dropped": 6608,
+        "kept": 21616,
+        "minimum_counts": {
+          "0": 220,
+          "1": 1080,
+          "2": 2327,
+          "3": 2464,
+          "4": 1438,
+          "5": 472,
+          "6": 63
+        },
+        "reducible": 4429,
+        "ties": 0
+      },
+      "one": {
+        "dropped": 4352,
+        "kept": 23872,
+        "minimum_counts": {
+          "0": 216,
+          "1": 936,
+          "2": 1848,
+          "3": 2248,
+          "4": 1800,
+          "5": 824,
+          "6": 168,
+          "7": 24
+        },
+        "reducible": 2856,
+        "ties": 0
+      },
+      "today": {
+        "dropped": 5568,
+        "kept": 22656,
+        "minimum_counts": {
+          "0": 216,
+          "1": 1016,
+          "2": 2172,
+          "3": 2372,
+          "4": 1476,
+          "5": 620,
+          "6": 168,
+          "7": 24
+        },
+        "reducible": 3674,
+        "ties": 0
+      },
+      "two": {
+        "dropped": 3840,
+        "kept": 24384,
+        "minimum_counts": {
+          "0": 216,
+          "1": 936,
+          "2": 1816,
+          "3": 2152,
+          "4": 1720,
+          "5": 904,
+          "6": 280,
+          "7": 40
+        },
+        "reducible": 2376,
+        "ties": 0
+      }
+    },
+    "unsafe": {
+      "addition": {
+        "any": 0,
+        "choices": 0,
+        "considered": 8064,
+        "every": 0,
+        "smallest": null
+      },
+      "any": {
+        "any": 1340,
+        "choices": 1340,
+        "considered": 8064,
+        "every": 1340,
+        "smallest": 3
+      },
+      "leaf": {
+        "any": 992,
+        "choices": 992,
+        "considered": 8064,
+        "every": 992,
+        "smallest": 8
+      },
+      "one": {
+        "any": 1032,
+        "choices": 1032,
+        "considered": 8064,
+        "every": 1032,
+        "smallest": 3
+      },
+      "two": {
+        "any": 1340,
+        "choices": 1340,
+        "considered": 8064,
+        "every": 1340,
+        "smallest": 3
+      }
+    }
+  },
+  "tree_pairs": 2187
+}

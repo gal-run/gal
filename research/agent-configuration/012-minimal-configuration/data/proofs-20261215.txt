@@ -1,0 +1,17 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+'Configuration.need_original' does not depend on any axioms
+'Configuration.support_criterion' does not depend on any axioms
+'Configuration.least_solution' does not depend on any axioms
+'Configuration.additions' does not depend on any axioms
+'Configuration.information_limit' does not depend on any axioms
+'Configuration.decodable' does not depend on any axioms
+'Configuration.distinct_slots' does not depend on any axioms
+Proof rejected after change — Require introduced markers too
+Proof rejected after change — Force all original identities to be visible
+Proof rejected after change — Invert containment of the certificate
+Proof rejected after change — Preserve the wrong starting layout
+Proof rejected after change — Weaken the contraction law
+Proof rejected after change — Weaken current equality
+Proof rejected after change — Permit an arbitrary decoder
+Proof rejected after change — Allow a representative in an unrelated class
+Proof rejected after change — Remove label recoverability
