@@ -1,5 +1,6 @@
 """M47. Public history fetch is opt-in. All analysis can run on the compact path records."""
 from collections import Counter
+import base64
 from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
@@ -72,6 +73,28 @@ def blob(f, commit, store):
     raise RuntimeError("unable to retrieve a pinned blob")
 
 
+def resolve(f, commit, store):
+    """Keep path bytes apart from the text E003 read through the contents API."""
+    raw = blob(f, commit, store)
+    if raw is None:
+        return None, None
+    # Git links store a single path. Compare short single-line blobs with the public
+    # contents representation, including short ordinary files. Never follow a local link.
+    if len(raw) > 4096 or b"\n" in raw:
+        return raw, None
+    target = store / (commit + ".contents")
+    if not target.exists():
+        meta = api(f'repos/{f["repository"]}/contents/{f["path"]}?ref={commit}')
+        if meta is None or meta.get("type") != "file" or meta.get("encoding") != "base64":
+            return None, None
+        with target.open("xb") as out:
+            out.write(base64.b64decode(meta["content"]))
+    body = target.read_bytes()
+    if body == raw:
+        return raw, None
+    return body, len(raw)
+
+
 def compact_tree(entries):
     # Replace directory names with within-tree ordinal indices. Preserve parent links.
     sizes = {}
@@ -124,7 +147,7 @@ def gather(i, f, cache):
         return read(digest)
     base = f'repos/{f["repository"]}'
     anchor = f["commit"]
-    latest = blob(f, anchor, store)
+    latest, alias = resolve(f, anchor, store)
     if latest is not None:
         assert sha(latest) == f["sha256"]
     selection = store / "window.json"
@@ -136,6 +159,9 @@ def gather(i, f, cache):
             tree = api(f"{base}/git/trees/{anchor}?recursive=1")
             status = "missing" if tree is None else "truncated" if tree["truncated"] else "complete"
             dirs = compact_tree(tree["tree"]) if status == "complete" else None
+            if status == "complete":
+                match = next(x for x in tree["tree"] if x["path"] == f["path"])
+                assert (match["mode"] == "120000") == (alias is not None)
         else:
             history, status, dirs = [], "missing", None
         with selection.open("x") as out:
@@ -145,11 +171,13 @@ def gather(i, f, cache):
     assert len(chosen) == len(set(chosen)) <= 20
     assert not chosen or chosen[-1] == anchor
     with ThreadPoolExecutor(max_workers=3) as pool:
-        bodies = list(pool.map(lambda c: blob(f, c, store), chosen))
+        bodies = list(pool.map(lambda c: resolve(f, c, store), chosen))
     states = []
     first, prior = None, None
-    for j, (commit, body) in enumerate(zip(chosen, bodies, strict=True)):
+    for j, (commit, (body, alias)) in enumerate(zip(chosen, bodies, strict=True)):
         row = {"rev": commit}
+        if alias is not None:
+            row["reference_bytes"] = alias
         current = lines(body) if body is not None else None
         if j == 0:
             first = current
@@ -190,8 +218,9 @@ def validate(row, i, f):
     assert (row["tree"] == "complete") == (row["dirs"] is not None)
     if row["dirs"] is not None:
         dirs = row["dirs"]
-        assert dirs and dirs[0][0] is None
-        if seq:
+        if dirs:
+            assert dirs[0][0] is None
+        if seq and "reference_bytes" not in seq[-1]:
             assert dirs[0][1+NAMES.index(f["kind"])] == seq[-1]["bytes"]
         for d in dirs:
             assert all(v is None or (type(v) is int and v >= 0) for v in d[1:])
