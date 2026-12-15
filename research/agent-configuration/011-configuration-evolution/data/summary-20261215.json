@@ -1,0 +1,2626 @@
+{
+  "all": {
+    "above": 45,
+    "absent": 0,
+    "adjacent": {
+      "defined": 688,
+      "entries": 3,
+      "exits": 2,
+      "growth": 525,
+      "identical": 1,
+      "initial_lines": 137587,
+      "median_delta": 136.5,
+      "median_retained": 0.990719,
+      "n": 688,
+      "over_both": 41,
+      "retained_lines": 129256,
+      "same_lines": 11,
+      "shrink": 146,
+      "sum_delta": 192220,
+      "unchanged_size": 17
+    },
+    "capped": 17,
+    "complete": 97,
+    "currently_over": 2,
+    "endpoint": {
+      "defined": 77,
+      "entries": 1,
+      "exits": 0,
+      "growth": 62,
+      "identical": 0,
+      "initial_lines": 8405,
+      "median_delta": 892,
+      "median_retained": 0.787234,
+      "n": 77,
+      "over_both": 1,
+      "retained_lines": 5267,
+      "same_lines": 0,
+      "shrink": 15,
+      "sum_delta": 192561,
+      "unchanged_size": 0
+    },
+    "ever_over": 4,
+    "intervals": 4,
+    "missing": 4,
+    "no_references": {
+      "defined": 71,
+      "entries": 1,
+      "exits": 0,
+      "growth": 57,
+      "identical": 0,
+      "initial_lines": 8067,
+      "median_delta": 827,
+      "median_retained": 0.8,
+      "n": 71,
+      "over_both": 1,
+      "retained_lines": 5050,
+      "same_lines": 0,
+      "shrink": 14,
+      "sum_delta": 150941,
+      "unchanged_size": 0
+    },
+    "paths": 100,
+    "paths_returning": 1,
+    "projects": 100,
+    "reference_paths": 10,
+    "references": 11,
+    "returns": 2,
+    "reversals": 51,
+    "reversals_complete": 48,
+    "shorter_windows": {
+      "defined": 61,
+      "entries": 0,
+      "exits": 0,
+      "growth": 49,
+      "identical": 0,
+      "initial_lines": 4338,
+      "median_delta": 659,
+      "median_retained": 0.787234,
+      "n": 61,
+      "over_both": 0,
+      "retained_lines": 2793,
+      "same_lines": 0,
+      "shrink": 12,
+      "sum_delta": 127961,
+      "unchanged_size": 0
+    },
+    "singleton": 20,
+    "snapshots": 796,
+    "trees": {
+      "all_chains_over": 5,
+      "collisions": 35,
+      "deepest_over": 4,
+      "has_nested": 9,
+      "has_over": 4,
+      "max_depth": 5,
+      "multiple": 23,
+      "n": 99,
+      "nested": 71,
+      "ordinary": [
+        135,
+        83,
+        0
+      ],
+      "projects": [
+        64,
+        59,
+        0
+      ],
+      "truncated": 1
+    }
+  },
+  "by_family": {
+    "AGENTS.md": {
+      "above": 32,
+      "absent": 0,
+      "adjacent": {
+        "defined": 298,
+        "entries": 1,
+        "exits": 0,
+        "growth": 231,
+        "identical": 1,
+        "initial_lines": 54895,
+        "median_delta": 132.5,
+        "median_retained": 0.99,
+        "n": 298,
+        "over_both": 30,
+        "retained_lines": 51812,
+        "same_lines": 4,
+        "shrink": 60,
+        "sum_delta": 50489,
+        "unchanged_size": 7
+      },
+      "capped": 7,
+      "complete": 48,
+      "currently_over": 2,
+      "endpoint": {
+        "defined": 37,
+        "entries": 1,
+        "exits": 0,
+        "growth": 28,
+        "identical": 0,
+        "initial_lines": 3785,
+        "median_delta": 578,
+        "median_retained": 0.777778,
+        "n": 37,
+        "over_both": 1,
+        "retained_lines": 2440,
+        "same_lines": 0,
+        "shrink": 9,
+        "sum_delta": 58717,
+        "unchanged_size": 0
+      },
+      "ever_over": 2,
+      "intervals": 2,
+      "missing": 3,
+      "no_references": {
+        "defined": 36,
+        "entries": 1,
+        "exits": 0,
+        "growth": 27,
+        "identical": 0,
+        "initial_lines": 3629,
+        "median_delta": 754.0,
+        "median_retained": 0.768889,
+        "n": 36,
+        "over_both": 1,
+        "retained_lines": 2315,
+        "same_lines": 0,
+        "shrink": 9,
+        "sum_delta": 58560,
+        "unchanged_size": 0
+      },
+      "paths": 50,
+      "paths_returning": 1,
+      "projects": 50,
+      "reference_paths": 3,
+      "references": 3,
+      "returns": 2,
+      "reversals": 21,
+      "reversals_complete": 19,
+      "shorter_windows": {
+        "defined": 31,
+        "entries": 0,
+        "exits": 0,
+        "growth": 23,
+        "identical": 0,
+        "initial_lines": 1754,
+        "median_delta": 245,
+        "median_retained": 0.76,
+        "n": 31,
+        "over_both": 0,
+        "retained_lines": 942,
+        "same_lines": 0,
+        "shrink": 8,
+        "sum_delta": 32403,
+        "unchanged_size": 0
+      },
+      "singleton": 11,
+      "snapshots": 354,
+      "trees": {
+        "all_chains_over": 5,
+        "collisions": 27,
+        "deepest_over": 4,
+        "has_nested": 6,
+        "has_over": 4,
+        "max_depth": 5,
+        "multiple": 15,
+        "n": 50,
+        "nested": 66,
+        "ordinary": [
+          115,
+          29,
+          0
+        ],
+        "projects": [
+          49,
+          17,
+          0
+        ],
+        "truncated": 0
+      }
+    },
+    "CLAUDE.md": {
+      "above": 13,
+      "absent": 0,
+      "adjacent": {
+        "defined": 390,
+        "entries": 2,
+        "exits": 2,
+        "growth": 294,
+        "identical": 0,
+        "initial_lines": 82692,
+        "median_delta": 141.5,
+        "median_retained": 0.991894,
+        "n": 390,
+        "over_both": 11,
+        "retained_lines": 77444,
+        "same_lines": 7,
+        "shrink": 86,
+        "sum_delta": 141731,
+        "unchanged_size": 10
+      },
+      "capped": 10,
+      "complete": 49,
+      "currently_over": 0,
+      "endpoint": {
+        "defined": 40,
+        "entries": 0,
+        "exits": 0,
+        "growth": 34,
+        "identical": 0,
+        "initial_lines": 4620,
+        "median_delta": 1116.0,
+        "median_retained": 0.80666,
+        "n": 40,
+        "over_both": 0,
+        "retained_lines": 2827,
+        "same_lines": 0,
+        "shrink": 6,
+        "sum_delta": 133844,
+        "unchanged_size": 0
+      },
+      "ever_over": 2,
+      "intervals": 2,
+      "missing": 1,
+      "no_references": {
+        "defined": 35,
+        "entries": 0,
+        "exits": 0,
+        "growth": 30,
+        "identical": 0,
+        "initial_lines": 4438,
+        "median_delta": 827,
+        "median_retained": 0.828571,
+        "n": 35,
+        "over_both": 0,
+        "retained_lines": 2735,
+        "same_lines": 0,
+        "shrink": 5,
+        "sum_delta": 92381,
+        "unchanged_size": 0
+      },
+      "paths": 50,
+      "paths_returning": 0,
+      "projects": 50,
+      "reference_paths": 7,
+      "references": 8,
+      "returns": 0,
+      "reversals": 30,
+      "reversals_complete": 29,
+      "shorter_windows": {
+        "defined": 30,
+        "entries": 0,
+        "exits": 0,
+        "growth": 26,
+        "identical": 0,
+        "initial_lines": 2584,
+        "median_delta": 859.5,
+        "median_retained": 0.827329,
+        "n": 30,
+        "over_both": 0,
+        "retained_lines": 1851,
+        "same_lines": 0,
+        "shrink": 4,
+        "sum_delta": 95558,
+        "unchanged_size": 0
+      },
+      "singleton": 9,
+      "snapshots": 442,
+      "trees": {
+        "all_chains_over": 0,
+        "collisions": 8,
+        "deepest_over": 0,
+        "has_nested": 3,
+        "has_over": 0,
+        "max_depth": 2,
+        "multiple": 8,
+        "n": 49,
+        "nested": 5,
+        "ordinary": [
+          20,
+          54,
+          0
+        ],
+        "projects": [
+          15,
+          42,
+          0
+        ],
+        "truncated": 1
+      }
+    }
+  },
+  "frame_sha256": "6a2bbfa3d9d0c38f442a000d12dc487a90948bacb33f1207065df5a2592cd5ae",
+  "history_sha256": "290754349b744fb88a5f5d649f6de3cb0273aa72fc82e19c2c94cd46866f6195",
+  "paths": [
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 15,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 17,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 18002,
+        "collisions": 0,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "depth": 2,
+        "nested": 2,
+        "over": 0,
+        "position": 1
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 13,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 9461,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 7,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 12,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 20117,
+        "collisions": 0,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "depth": 2,
+        "nested": 2,
+        "over": 0,
+        "position": 1
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          8,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          0,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 9380,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 3166,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 8,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 13,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 5,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2538,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 8,
+      "reference": false,
+      "restores": 0,
+      "runs": 1,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 15,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 15627,
+        "collisions": 1,
+        "counts": [
+          2,
+          1,
+          0
+        ],
+        "depth": 2,
+        "nested": 1,
+        "over": 0,
+        "position": 1
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 10,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          3,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 6,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 4629,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 6319,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 18,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 4337,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 11,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 12,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1048,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          2,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 5,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 18558,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": null
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 6,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 5,
+      "reference": false,
+      "restores": 0,
+      "runs": 1,
+      "tree": {
+        "bytes": 1763,
+        "collisions": 0,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 1
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2949,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": false,
+      "final_over": false,
+      "n": 13,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 8,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          3,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 409,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1056,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2014,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 110,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": true,
+      "n": 20,
+      "over": 20,
+      "reference": false,
+      "restores": 0,
+      "runs": 1,
+      "tree": {
+        "bytes": 120180,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 1,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 580,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 727,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 7,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 3182,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 5985,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2399,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 701,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2047,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1253,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 22275,
+        "collisions": 0,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 6269,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 17,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1656,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 629,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 3755,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 6274,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 785,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 12011,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 6477,
+        "collisions": 1,
+        "counts": [
+          2,
+          1,
+          0
+        ],
+        "depth": 2,
+        "nested": 1,
+        "over": 0,
+        "position": 1
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 6,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 6484,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1760,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 9,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 5573,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 5,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 3069,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 7,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 733,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 14,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2928,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 14,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2613,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1820,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 10,
+      "over": 0,
+      "reference": false,
+      "restores": 2,
+      "runs": 0,
+      "tree": {
+        "bytes": 5509,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 5,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 8019,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 7,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 4089,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 5,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 8236,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": false,
+      "final_over": false,
+      "n": 13,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2208,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 7,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1114,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2927,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 2854,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 16,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 111889,
+        "collisions": 0,
+        "counts": [
+          3,
+          0,
+          0
+        ],
+        "depth": 2,
+        "nested": 2,
+        "over": 1,
+        "position": 2
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": true,
+      "n": 20,
+      "over": 12,
+      "reference": false,
+      "restores": 0,
+      "runs": 1,
+      "tree": {
+        "bytes": 33962,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 1,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 4,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 32968,
+        "collisions": 11,
+        "counts": [
+          12,
+          11,
+          0
+        ],
+        "depth": 3,
+        "nested": 11,
+        "over": 2,
+        "position": 5
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 18088,
+        "collisions": 3,
+        "counts": [
+          3,
+          3,
+          0
+        ],
+        "depth": 2,
+        "nested": 2,
+        "over": 0,
+        "position": 2
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 27408,
+        "collisions": 1,
+        "counts": [
+          2,
+          1,
+          0
+        ],
+        "depth": 2,
+        "nested": 1,
+        "over": 0,
+        "position": 1
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 6,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 3881,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 3,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 1739,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": false,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 4620,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 13,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 17384,
+        "collisions": 1,
+        "counts": [
+          1,
+          1,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": true,
+      "complete": true,
+      "final_over": false,
+      "n": 20,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 23204,
+        "collisions": 0,
+        "counts": [
+          50,
+          0,
+          0
+        ],
+        "depth": 5,
+        "nested": 49,
+        "over": 0,
+        "position": 32
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": true,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 0,
+        "collisions": 0,
+        "counts": [
+          0,
+          1,
+          0
+        ],
+        "depth": 0,
+        "nested": 0,
+        "over": 0,
+        "position": null
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 2,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 6988,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    },
+    {
+      "both": false,
+      "complete": true,
+      "final_over": false,
+      "n": 1,
+      "over": 0,
+      "reference": false,
+      "restores": 0,
+      "runs": 0,
+      "tree": {
+        "bytes": 4124,
+        "collisions": 0,
+        "counts": [
+          1,
+          0,
+          0
+        ],
+        "depth": 1,
+        "nested": 0,
+        "over": 0,
+        "position": 0
+      }
+    }
+  ]
+}

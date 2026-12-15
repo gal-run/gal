@@ -1,0 +1,17 @@
+{
+  "chains": 135,
+  "cumulative_only": [
+    [
+      89,
+      5,
+      [
+        8637,
+        9249,
+        15082
+      ]
+    ]
+  ],
+  "groups": 64,
+  "individual": 4,
+  "projects": 1
+}
