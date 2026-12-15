@@ -1,0 +1,47 @@
+{
+  "available_endpoints": {
+    "defined": 80,
+    "growth": 64,
+    "median_delta": 911.0,
+    "median_retained": 0.777778,
+    "n": 80,
+    "pooled": 0.605003,
+    "shrink": 16
+  },
+  "below_cap": {
+    "adjacent": 0.966102,
+    "endpoint": 0.787234,
+    "greater": 1,
+    "less": 47,
+    "median_difference": -0.116612,
+    "n": 61,
+    "same": 13
+  },
+  "complete": {
+    "adjacent": 0.978723,
+    "endpoint": 0.787234,
+    "greater": 1,
+    "less": 63,
+    "median_difference": -0.123864,
+    "n": 77,
+    "same": 13
+  },
+  "primary": {
+    "defined": 77,
+    "growth": 62,
+    "median_delta": 892,
+    "median_retained": 0.787234,
+    "n": 77,
+    "pooled": 0.626651,
+    "shrink": 15
+  },
+  "three_or_more": {
+    "adjacent": 0.986506,
+    "endpoint": 0.698529,
+    "greater": 1,
+    "less": 63,
+    "median_difference": -0.211969,
+    "n": 66,
+    "same": 2
+  }
+}
