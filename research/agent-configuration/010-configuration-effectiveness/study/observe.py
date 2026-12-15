@@ -95,8 +95,8 @@ def main():
     p.add_argument("dest", type=Path)
     args = p.parse_args()
     command = collect.command(args.lab, "codex", 4, args.new, None)
-    command = command[:-5] + ["--ro-bind", str(HERE), "/experiment",
-                              "python3", "-IB", "/experiment/observe.py", "inside"]
+    command = command[:-5] + ["--ro-bind", str(HERE), "/experiment/study",
+                              "python3", "-IB", "/experiment/study/observe.py", "inside"]
     with args.dest.open("x") as f:
         subprocess.run(command, stdout=f, check=True)
 
