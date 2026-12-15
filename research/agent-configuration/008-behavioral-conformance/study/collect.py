@@ -28,6 +28,13 @@ DIGESTS = {
 }
 BINARY = {"codex": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
           "old": "880819aab735adcf16f36cd628940b9f1e652a36c01d10a5d32f83cc84902971"}
+HELPERS = {
+    "codex": ("474a5207b4124f527318bf391460727269e56a9654238f412009926824e62052",
+              "91440e8db05c79252bc38ecc991b327db5c84f632afc64fd1024b13e8a74e059"),
+    "old": ("ffc1ad7023864bfc209c408887d6834a8f644201eff4432fb9558b7f1c40e9dc",
+            "4cb5c1c1fcfe4cd28450a9f559dc23c17b7e29dd1ce21fdd4dfb380a32a7605c"),
+}
+NODE = "bc17c508ffeed0ec622934f9b7fa72f8e78da65350e63c3eceb56fa688aa5e12"
 ROLES = L.ALL + ("rules-rise", "rules-fall", "rules-codex", "rules-old")
 
 
@@ -52,6 +59,7 @@ def command(lab, mode, workers, new, old):
     if family in BINARY:
         src = Path(old if family == "old" else new).resolve()
         assert digest(src/"codex") == BINARY[family]
+        assert tuple(digest(src/name) for name in ("codex-code-mode-host", "codex-exec-server")) == HELPERS[family]
         folder = "/old" if family == "old" else "/new"
         for file in ["codex", "codex-code-mode-host", "codex-exec-server"]:
             args += ["--ro-bind", str(src/file), folder + "/" + file]
@@ -60,6 +68,7 @@ def command(lab, mode, workers, new, old):
         args += ["--ro-bind", str(lab/pkg), "/lab/" + pkg]
     else:
         node = str(Path(shutil.which("node")).resolve())
+        assert digest(node) == NODE
         args += ["--ro-bind", node, "/tools/node", "--ro-bind", str(lab/"node"), "/lab/node"]
     return args + ["python3", "-IB", "/study/inside.py", mode, str(workers)]
 
