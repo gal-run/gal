@@ -1,0 +1,411 @@
+{
+  "anchors": [
+    "native",
+    "mixed",
+    "large-root",
+    "large-leaf",
+    "lexical"
+  ],
+  "any_active": {
+    "n": 3684,
+    "possible": 2691,
+    "retain": 2257,
+    "same": 1196
+  },
+  "extended_layout": [
+    {
+      "achieved": 1,
+      "count": 660,
+      "distance": 1,
+      "example": [
+        "large-root",
+        2,
+        "native"
+      ],
+      "possible": true,
+      "size": 3
+    },
+    {
+      "achieved": 2,
+      "count": 17985,
+      "distance": 2,
+      "example": [
+        "large-root",
+        "large-leaf",
+        2,
+        3,
+        "native",
+        "mixed"
+      ],
+      "possible": true,
+      "size": 6
+    },
+    {
+      "available": 2,
+      "distance": 3,
+      "limiting": [
+        "kimi",
+        "vibe"
+      ],
+      "possible": false
+    }
+  ],
+  "extended_query": [
+    {
+      "achieved": 1,
+      "count": 13312,
+      "distance": 1,
+      "example": [
+        [
+          "lexical",
+          1
+        ],
+        [
+          "large-root",
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "possible": true,
+      "size": 3
+    },
+    {
+      "achieved": 2,
+      "count": 21354267,
+      "distance": 2,
+      "example": [
+        [
+          "lexical",
+          1
+        ],
+        [
+          "lexical",
+          2
+        ],
+        [
+          "large-root",
+          0
+        ],
+        [
+          "large-root",
+          1
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "possible": true,
+      "size": 6
+    },
+    {
+      "achieved": 3,
+      "count": 6955800520,
+      "distance": 3,
+      "example": [
+        [
+          6,
+          0
+        ],
+        [
+          "lexical",
+          1
+        ],
+        [
+          "lexical",
+          2
+        ],
+        [
+          "large-root",
+          0
+        ],
+        [
+          "large-root",
+          1
+        ],
+        [
+          "large-root",
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          "native",
+          0
+        ]
+      ],
+      "possible": true,
+      "size": 9
+    }
+  ],
+  "pairs": {
+    "codex>gemini": {
+      "by_stress": [
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "distance": 303,
+      "main": 96
+    },
+    "codex>kimi": {
+      "by_stress": [
+        0,
+        0,
+        1,
+        1,
+        0
+      ],
+      "distance": 290,
+      "main": 96
+    },
+    "codex>openhands": {
+      "by_stress": [
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "distance": 436,
+      "main": 125
+    },
+    "codex>pi": {
+      "by_stress": [
+        0,
+        0,
+        4,
+        1,
+        0
+      ],
+      "distance": 83,
+      "main": 30
+    },
+    "codex>vibe": {
+      "by_stress": [
+        0,
+        0,
+        4,
+        1,
+        0
+      ],
+      "distance": 293,
+      "main": 96
+    },
+    "kimi>gemini": {
+      "by_stress": [
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "distance": 15,
+      "main": 0
+    },
+    "kimi>openhands": {
+      "by_stress": [
+        4,
+        4,
+        4,
+        1,
+        2
+      ],
+      "distance": 339,
+      "main": 116
+    },
+    "kimi>vibe": {
+      "by_stress": [
+        0,
+        0,
+        4,
+        1,
+        0
+      ],
+      "distance": 5,
+      "main": 0
+    },
+    "openhands>gemini": {
+      "by_stress": [
+        0,
+        0,
+        1,
+        1,
+        2
+      ],
+      "distance": 328,
+      "main": 116
+    },
+    "pi>gemini": {
+      "by_stress": [
+        4,
+        4,
+        0,
+        0,
+        2
+      ],
+      "distance": 360,
+      "main": 110
+    },
+    "pi>kimi": {
+      "by_stress": [
+        0,
+        0,
+        4,
+        1,
+        0
+      ],
+      "distance": 355,
+      "main": 110
+    },
+    "pi>openhands": {
+      "by_stress": [
+        4,
+        4,
+        1,
+        1,
+        2
+      ],
+      "distance": 391,
+      "main": 123
+    },
+    "pi>vibe": {
+      "by_stress": [
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "distance": 350,
+      "main": 110
+    },
+    "vibe>gemini": {
+      "by_stress": [
+        4,
+        4,
+        0,
+        0,
+        2
+      ],
+      "distance": 10,
+      "main": 0
+    },
+    "vibe>openhands": {
+      "by_stress": [
+        4,
+        4,
+        1,
+        1,
+        2
+      ],
+      "distance": 336,
+      "main": 116
+    }
+  },
+  "primary_layouts": [
+    36,
+    44,
+    52,
+    60,
+    66,
+    67,
+    70,
+    71,
+    74,
+    75,
+    78,
+    79,
+    100,
+    108,
+    116,
+    124
+  ],
+  "primary_queries": [
+    [
+      36,
+      2
+    ],
+    [
+      44,
+      2
+    ],
+    [
+      52,
+      2
+    ],
+    [
+      60,
+      2
+    ],
+    [
+      66,
+      2
+    ],
+    [
+      67,
+      2
+    ],
+    [
+      70,
+      2
+    ],
+    [
+      71,
+      2
+    ],
+    [
+      74,
+      2
+    ],
+    [
+      75,
+      2
+    ],
+    [
+      78,
+      2
+    ],
+    [
+      79,
+      2
+    ],
+    [
+      100,
+      2
+    ],
+    [
+      108,
+      2
+    ],
+    [
+      116,
+      2
+    ],
+    [
+      124,
+      2
+    ]
+  ],
+  "source_active": {
+    "n": 3555,
+    "possible": 2562,
+    "retain": 2221,
+    "same": 1196
+  }
+}
