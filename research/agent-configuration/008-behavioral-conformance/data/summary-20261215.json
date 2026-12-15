@@ -1,0 +1,785 @@
+{
+  "loading": {
+    "codex": {
+      "alone_claude": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "04",
+          "0"
+        ],
+        "large-root": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lexical": [
+          "0",
+          "03",
+          "034",
+          "0"
+        ],
+        "mixed": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "native": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "1",
+        "13",
+        "135",
+        "1"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 124,
+      "observations": 608,
+      "override": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "plain": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 18
+    },
+    "default": {
+      "alone_claude": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "checks": {
+        "large-leaf": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "large-root": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "lexical": [
+          "",
+          "",
+          "",
+          ""
+        ],
+        "mixed": [
+          "7",
+          "7",
+          "7",
+          "7"
+        ],
+        "native": [
+          "7",
+          "7",
+          "7",
+          "7"
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "leaf": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 0,
+      "observations": 0,
+      "override": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "plain": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "single": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "variants": 1
+    },
+    "gemini": {
+      "alone_claude": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "048",
+          "0"
+        ],
+        "large-root": [
+          "08",
+          "08",
+          "084",
+          "08"
+        ],
+        "lexical": [
+          "0",
+          "30",
+          "340",
+          "0"
+        ],
+        "mixed": [
+          "07",
+          "07",
+          "07",
+          "07"
+        ],
+        "native": [
+          "7",
+          "7",
+          "7",
+          "7"
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 112,
+      "observations": 448,
+      "override": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "plain": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 8
+    },
+    "kimi": {
+      "alone_claude": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "4",
+          "0"
+        ],
+        "large-root": [
+          "0",
+          "0",
+          "04",
+          "0"
+        ],
+        "lexical": [
+          "0",
+          "03",
+          "034",
+          "0"
+        ],
+        "mixed": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "native": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 112,
+      "observations": 448,
+      "override": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "plain": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 8
+    },
+    "old": {
+      "alone_claude": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "04",
+          "0"
+        ],
+        "large-root": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "lexical": [
+          "0",
+          "03",
+          "034",
+          "0"
+        ],
+        "mixed": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "native": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "1",
+        "13",
+        "135",
+        "1"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 532,
+      "nonempty": 124,
+      "observations": 608,
+      "override": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "plain": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 18
+    },
+    "openhands": {
+      "alone_claude": [
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "48",
+          "0"
+        ],
+        "large-root": [
+          "08",
+          "08",
+          "4",
+          "08"
+        ],
+        "lexical": [
+          "0",
+          "3",
+          "4",
+          "0"
+        ],
+        "mixed": [
+          "07",
+          "07",
+          "07",
+          "07"
+        ],
+        "native": [
+          "7",
+          "7",
+          "7",
+          "7"
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "02",
+        "32",
+        "46",
+        "02"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 124,
+      "observations": 608,
+      "override": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "plain": [
+        "0",
+        "3",
+        "4",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 32
+    },
+    "pi": {
+      "alone_claude": [
+        "2",
+        "2",
+        "2",
+        "2"
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "048",
+          "0"
+        ],
+        "large-root": [
+          "08",
+          "08",
+          "084",
+          "08"
+        ],
+        "lexical": [
+          "0",
+          "03",
+          "034",
+          "0"
+        ],
+        "mixed": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "native": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "1",
+        "13",
+        "135",
+        "1"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 127,
+      "observations": 688,
+      "override": [
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "plain": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 32
+    },
+    "vibe": {
+      "alone_claude": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "checks": {
+        "large-leaf": [
+          "0",
+          "0",
+          "048",
+          "0"
+        ],
+        "large-root": [
+          "08",
+          "08",
+          "084",
+          "08"
+        ],
+        "lexical": [
+          "0",
+          "03",
+          "034",
+          "0"
+        ],
+        "mixed": [
+          "0",
+          "0",
+          "0",
+          "0"
+        ],
+        "native": [
+          "",
+          "",
+          "",
+          ""
+        ]
+      },
+      "empty": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "full": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "leaf": [
+        "",
+        "",
+        "4",
+        ""
+      ],
+      "metadata_warnings": 0,
+      "nonempty": 112,
+      "observations": 448,
+      "override": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "plain": [
+        "0",
+        "03",
+        "034",
+        "0"
+      ],
+      "single": [
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "variants": 8
+    }
+  },
+  "policy": {
+    "rules-codex": {
+      "append": 117,
+      "changed": 0,
+      "counts": {
+        "a": 4,
+        "d": 90,
+        "p": 26
+      },
+      "decided": 120,
+      "first": 59,
+      "last": 59,
+      "n": 120,
+      "reversals": 120,
+      "strictest": 120,
+      "stronger": 17,
+      "unmatched": {
+        "decision": "-",
+        "hits": 0,
+        "word": "off"
+      },
+      "weaker": 0
+    },
+    "rules-fall": {
+      "append": 117,
+      "changed": 78,
+      "counts": {
+        "a": 40,
+        "d": 40,
+        "p": 40
+      },
+      "decided": 120,
+      "first": 120,
+      "last": 42,
+      "n": 120,
+      "reversals": 120,
+      "strictest": 59,
+      "stronger": 0,
+      "unmatched": {
+        "decision": "p",
+        "hits": 0,
+        "word": "off"
+      },
+      "weaker": 0
+    },
+    "rules-old": {
+      "append": 117,
+      "changed": 0,
+      "counts": {
+        "a": 4,
+        "d": 90,
+        "p": 26
+      },
+      "decided": 120,
+      "first": 59,
+      "last": 59,
+      "n": 120,
+      "reversals": 120,
+      "strictest": 120,
+      "stronger": 17,
+      "unmatched": {
+        "decision": "-",
+        "hits": 0,
+        "word": "off"
+      },
+      "weaker": 0
+    },
+    "rules-rise": {
+      "append": 117,
+      "changed": 78,
+      "counts": {
+        "a": 40,
+        "d": 40,
+        "p": 40
+      },
+      "decided": 120,
+      "first": 42,
+      "last": 120,
+      "n": 120,
+      "reversals": 120,
+      "strictest": 59,
+      "stronger": 39,
+      "unmatched": {
+        "decision": "p",
+        "hits": 0,
+        "word": "off"
+      },
+      "weaker": 39
+    }
+  },
+  "repeats": {
+    "codex": {
+      "differences": [],
+      "pairs": 532
+    },
+    "default": {
+      "differences": [],
+      "pairs": 532
+    },
+    "gemini": {
+      "differences": [],
+      "pairs": 532
+    },
+    "kimi": {
+      "differences": [],
+      "pairs": 532
+    },
+    "old": {
+      "differences": [],
+      "pairs": 532
+    },
+    "openhands": {
+      "differences": [],
+      "pairs": 532
+    },
+    "pi": {
+      "differences": [],
+      "pairs": 532
+    },
+    "rules-codex": {
+      "differences": [],
+      "pairs": 121
+    },
+    "rules-fall": {
+      "differences": [],
+      "pairs": 121
+    },
+    "rules-old": {
+      "differences": [],
+      "pairs": 121
+    },
+    "rules-rise": {
+      "differences": [],
+      "pairs": 121
+    },
+    "vibe": {
+      "differences": [],
+      "pairs": 532
+    }
+  },
+  "version_differences": []
+}

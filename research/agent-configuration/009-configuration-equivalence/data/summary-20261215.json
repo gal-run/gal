@@ -1,0 +1,813 @@
+{
+  "agreement": {
+    "codex>gemini": {
+      "all": {
+        "both_empty": 4,
+        "exact": 32,
+        "n": 128,
+        "same_content": 32,
+        "same_queries": 224,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "codex>kimi": {
+      "all": {
+        "both_empty": 4,
+        "exact": 32,
+        "n": 128,
+        "same_content": 32,
+        "same_queries": 224,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "codex>openhands": {
+      "all": {
+        "both_empty": 1,
+        "exact": 3,
+        "n": 128,
+        "same_content": 3,
+        "same_queries": 91,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 3,
+        "n": 8,
+        "same_content": 3,
+        "same_queries": 25,
+        "smallest": 8
+      }
+    },
+    "codex>pi": {
+      "all": {
+        "both_empty": 1,
+        "exact": 98,
+        "n": 128,
+        "same_content": 98,
+        "same_queries": 434,
+        "smallest": 4
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "codex>vibe": {
+      "all": {
+        "both_empty": 4,
+        "exact": 32,
+        "n": 128,
+        "same_content": 32,
+        "same_queries": 224,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "kimi>gemini": {
+      "all": {
+        "both_empty": 16,
+        "exact": 128,
+        "n": 128,
+        "same_content": 128,
+        "same_queries": 512,
+        "smallest": null
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "kimi>openhands": {
+      "all": {
+        "both_empty": 4,
+        "exact": 12,
+        "n": 128,
+        "same_content": 12,
+        "same_queries": 188,
+        "smallest": 4
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 3,
+        "n": 8,
+        "same_content": 3,
+        "same_queries": 25,
+        "smallest": 8
+      }
+    },
+    "kimi>vibe": {
+      "all": {
+        "both_empty": 16,
+        "exact": 128,
+        "n": 128,
+        "same_content": 128,
+        "same_queries": 512,
+        "smallest": null
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "openhands>gemini": {
+      "all": {
+        "both_empty": 4,
+        "exact": 12,
+        "n": 128,
+        "same_content": 12,
+        "same_queries": 188,
+        "smallest": 4
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 3,
+        "n": 8,
+        "same_content": 3,
+        "same_queries": 25,
+        "smallest": 8
+      }
+    },
+    "pi>gemini": {
+      "all": {
+        "both_empty": 1,
+        "exact": 18,
+        "n": 128,
+        "same_content": 18,
+        "same_queries": 162,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "pi>kimi": {
+      "all": {
+        "both_empty": 1,
+        "exact": 18,
+        "n": 128,
+        "same_content": 18,
+        "same_queries": 162,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "pi>openhands": {
+      "all": {
+        "both_empty": 1,
+        "exact": 5,
+        "n": 128,
+        "same_content": 7,
+        "same_queries": 133,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 3,
+        "n": 8,
+        "same_content": 3,
+        "same_queries": 25,
+        "smallest": 8
+      }
+    },
+    "pi>vibe": {
+      "all": {
+        "both_empty": 1,
+        "exact": 18,
+        "n": 128,
+        "same_content": 18,
+        "same_queries": 162,
+        "smallest": 2
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "vibe>gemini": {
+      "all": {
+        "both_empty": 16,
+        "exact": 128,
+        "n": 128,
+        "same_content": 128,
+        "same_queries": 512,
+        "smallest": null
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 8,
+        "n": 8,
+        "same_content": 8,
+        "same_queries": 32,
+        "smallest": null
+      }
+    },
+    "vibe>openhands": {
+      "all": {
+        "both_empty": 4,
+        "exact": 12,
+        "n": 128,
+        "same_content": 12,
+        "same_queries": 188,
+        "smallest": 4
+      },
+      "standard": {
+        "both_empty": 1,
+        "exact": 3,
+        "n": 8,
+        "same_content": 3,
+        "same_queries": 25,
+        "smallest": 8
+      }
+    }
+  },
+  "layouts": {
+    "example": [
+      [
+        36,
+        null
+      ]
+    ],
+    "one_probe_max": 4,
+    "optima": 16,
+    "probes": 1
+  },
+  "migration": {
+    "codex>gemini": {
+      "first_failure": null,
+      "lengths": {
+        "0": 4,
+        "1": 28,
+        "2": 60,
+        "3": 36
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 96,
+      "retain": 128,
+      "same": 32,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "codex>kimi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 4,
+        "1": 28,
+        "2": 60,
+        "3": 36
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 96,
+      "retain": 128,
+      "same": 32,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "codex>openhands": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 4,
+        "1": 24
+      },
+      "must_drop": 4,
+      "n": 128,
+      "possible": 28,
+      "rescued": 25,
+      "retain": 24,
+      "same": 3,
+      "smallest_drop": 7,
+      "source_empty": 4
+    },
+    "codex>pi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 4,
+        "1": 28,
+        "2": 60,
+        "3": 36
+      },
+      "must_drop": 30,
+      "n": 128,
+      "possible": 128,
+      "rescued": 30,
+      "retain": 98,
+      "same": 98,
+      "smallest_drop": 4,
+      "source_empty": 4
+    },
+    "codex>vibe": {
+      "first_failure": null,
+      "lengths": {
+        "0": 4,
+        "1": 28,
+        "2": 60,
+        "3": 36
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 96,
+      "retain": 128,
+      "same": 32,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "gemini>codex": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 30,
+      "n": 128,
+      "possible": 128,
+      "rescued": 96,
+      "retain": 98,
+      "same": 32,
+      "smallest_drop": 6,
+      "source_empty": 16
+    },
+    "gemini>kimi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 0,
+      "retain": 128,
+      "same": 128,
+      "smallest_drop": null,
+      "source_empty": 16
+    },
+    "gemini>openhands": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 16,
+        "1": 32
+      },
+      "must_drop": 21,
+      "n": 128,
+      "possible": 48,
+      "rescued": 36,
+      "retain": 27,
+      "same": 12,
+      "smallest_drop": 6,
+      "source_empty": 16
+    },
+    "gemini>pi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 78,
+      "n": 128,
+      "possible": 128,
+      "rescued": 110,
+      "retain": 50,
+      "same": 18,
+      "smallest_drop": 2,
+      "source_empty": 16
+    },
+    "gemini>vibe": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 0,
+      "retain": 128,
+      "same": 128,
+      "smallest_drop": null,
+      "source_empty": 16
+    },
+    "kimi>codex": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 30,
+      "n": 128,
+      "possible": 128,
+      "rescued": 96,
+      "retain": 98,
+      "same": 32,
+      "smallest_drop": 6,
+      "source_empty": 16
+    },
+    "kimi>gemini": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 0,
+      "retain": 128,
+      "same": 128,
+      "smallest_drop": null,
+      "source_empty": 16
+    },
+    "kimi>openhands": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 16,
+        "1": 32
+      },
+      "must_drop": 21,
+      "n": 128,
+      "possible": 48,
+      "rescued": 36,
+      "retain": 27,
+      "same": 12,
+      "smallest_drop": 6,
+      "source_empty": 16
+    },
+    "kimi>pi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 78,
+      "n": 128,
+      "possible": 128,
+      "rescued": 110,
+      "retain": 50,
+      "same": 18,
+      "smallest_drop": 2,
+      "source_empty": 16
+    },
+    "kimi>vibe": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 0,
+      "retain": 128,
+      "same": 128,
+      "smallest_drop": null,
+      "source_empty": 16
+    },
+    "openhands>codex": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 4,
+        "1": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 20,
+      "rescued": 17,
+      "retain": 20,
+      "same": 3,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "openhands>gemini": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 4,
+        "1": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 20,
+      "rescued": 8,
+      "retain": 20,
+      "same": 12,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "openhands>kimi": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 4,
+        "1": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 20,
+      "rescued": 8,
+      "retain": 20,
+      "same": 12,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "openhands>pi": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 4,
+        "1": 16
+      },
+      "must_drop": 11,
+      "n": 128,
+      "possible": 20,
+      "rescued": 15,
+      "retain": 9,
+      "same": 5,
+      "smallest_drop": 2,
+      "source_empty": 4
+    },
+    "openhands>vibe": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 4,
+        "1": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 20,
+      "rescued": 8,
+      "retain": 20,
+      "same": 12,
+      "smallest_drop": null,
+      "source_empty": 4
+    },
+    "pi>codex": {
+      "first_failure": null,
+      "lengths": {
+        "0": 1,
+        "1": 15,
+        "2": 63,
+        "3": 49
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 30,
+      "retain": 128,
+      "same": 98,
+      "smallest_drop": null,
+      "source_empty": 1
+    },
+    "pi>gemini": {
+      "first_failure": null,
+      "lengths": {
+        "0": 1,
+        "1": 15,
+        "2": 63,
+        "3": 49
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 110,
+      "retain": 128,
+      "same": 18,
+      "smallest_drop": null,
+      "source_empty": 1
+    },
+    "pi>kimi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 1,
+        "1": 15,
+        "2": 63,
+        "3": 49
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 110,
+      "retain": 128,
+      "same": 18,
+      "smallest_drop": null,
+      "source_empty": 1
+    },
+    "pi>openhands": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 1,
+        "1": 14
+      },
+      "must_drop": 2,
+      "n": 128,
+      "possible": 15,
+      "rescued": 10,
+      "retain": 13,
+      "same": 5,
+      "smallest_drop": 7,
+      "source_empty": 1
+    },
+    "pi>vibe": {
+      "first_failure": null,
+      "lengths": {
+        "0": 1,
+        "1": 15,
+        "2": 63,
+        "3": 49
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 110,
+      "retain": 128,
+      "same": 18,
+      "smallest_drop": null,
+      "source_empty": 1
+    },
+    "vibe>codex": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 30,
+      "n": 128,
+      "possible": 128,
+      "rescued": 96,
+      "retain": 98,
+      "same": 32,
+      "smallest_drop": 6,
+      "source_empty": 16
+    },
+    "vibe>gemini": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 0,
+      "retain": 128,
+      "same": 128,
+      "smallest_drop": null,
+      "source_empty": 16
+    },
+    "vibe>kimi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 0,
+      "n": 128,
+      "possible": 128,
+      "rescued": 0,
+      "retain": 128,
+      "same": 128,
+      "smallest_drop": null,
+      "source_empty": 16
+    },
+    "vibe>openhands": {
+      "first_failure": 8,
+      "lengths": {
+        "0": 16,
+        "1": 32
+      },
+      "must_drop": 21,
+      "n": 128,
+      "possible": 48,
+      "rescued": 36,
+      "retain": 27,
+      "same": 12,
+      "smallest_drop": 6,
+      "source_empty": 16
+    },
+    "vibe>pi": {
+      "first_failure": null,
+      "lengths": {
+        "0": 16,
+        "1": 48,
+        "2": 48,
+        "3": 16
+      },
+      "must_drop": 78,
+      "n": 128,
+      "possible": 128,
+      "rescued": 110,
+      "retain": 50,
+      "same": 18,
+      "smallest_drop": 2,
+      "source_empty": 16
+    }
+  },
+  "partition": [
+    [
+      "codex"
+    ],
+    [
+      "pi"
+    ],
+    [
+      "kimi",
+      "vibe",
+      "gemini"
+    ],
+    [
+      "openhands"
+    ]
+  ],
+  "queries": {
+    "example": [
+      [
+        36,
+        2
+      ]
+    ],
+    "one_probe_max": 4,
+    "optima": 16,
+    "probes": 1
+  },
+  "totals": {
+    "must_drop": 434,
+    "n": 3840,
+    "possible": 2847,
+    "rescued": 1495,
+    "retain": 2413,
+    "same": 1352,
+    "source_empty": 285
+  }
+}
