@@ -1,0 +1,46 @@
+{
+  "completed": 754,
+  "interruption": {
+    "checked_completed": 754,
+    "checked_response_pairs": "98f84e5b4405508bf2cf210ff32c9ae55470dd7b84c0d68b335a759acb914ac4",
+    "executable": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+    "incomplete_snapshots_match": true,
+    "interrupted_attempt_status": "No saved exit, model event stream, charge, usage or answer",
+    "layout": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+    "max_project_source": 452184,
+    "observed": {
+      "arm": "replica",
+      "campaign": "0fb728764c79eb1a157804e6f0923b44a4ab6849df61dd9ba9c5d0b063940826",
+      "index": 754,
+      "started": "2026-12-15T06:47:17+00:00",
+      "task": "pylint-dev__pylint-4970"
+    },
+    "prompt": "7ffb225e9dcb1b5645f99c9f38d45196402fa2ec4ec819e2b941e1a875831cdf",
+    "seconds_until_audit": 128,
+    "signal": "collector exited 143",
+    "stop_marker": false
+  },
+  "never_started": 69,
+  "planned": 824,
+  "recorded_usage_scope": "754 completed client events only",
+  "recovery": {
+    "arm": "replica",
+    "campaign": "0fb728764c79eb1a157804e6f0923b44a4ab6849df61dd9ba9c5d0b063940826",
+    "client": "codex",
+    "effort": "medium",
+    "exit": 1,
+    "index": 754,
+    "layout": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+    "prompt": "7ffb225e9dcb1b5645f99c9f38d45196402fa2ec4ec819e2b941e1a875831cdf",
+    "requested": "gpt-6.3-astra",
+    "seconds": 0.307,
+    "started": "2026-12-15T06:50:27+00:00",
+    "status": "client_error",
+    "task": "pylint-dev__pylint-4970",
+    "tool_events": 0,
+    "unchanged": true,
+    "usage": {},
+    "version": "0.177.4"
+  },
+  "remaining_slots": 70
+}

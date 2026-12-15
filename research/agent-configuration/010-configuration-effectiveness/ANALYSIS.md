@@ -50,3 +50,46 @@ Record client wall time, input and output tokens, any cached input, reported rea
 execution time in the test runner. Cached input is already included in input. Reasoning is already
 included in output. Tests on different issues may overlap. The sum of their times need not equal
 elapsed time. A subscription usage count is insufficient to infer a bill or a marginal token price.
+
+## Interruption and missing outcomes
+
+This section was added after collection stopped. The manifest, principal endpoint, stopping
+conditions and complete-pair rule remain as specified in the [protocol](PROTOCOL.md).
+The collector exited with status 143 after position 753 (zero-based) completed. At position
+754, Replica for `pylint-dev__pylint-4970`, the initial snapshot survived. No response,
+usage or client exit for that attempt was recorded. We cannot identify the source of the
+termination or tell whether the service received this request.
+
+The protocol allowed continuation after a host interruption subject to an integrity check.
+We verified the executable and campaign hashes, regenerated the manifest, checked all
+754 prior responses and their project, prompt, invocation, tool-use and status records,
+and compared the interrupted workspace with its starting snapshot. We found no stop
+marker from the original process. A separate recovery attempt at that missing position,
+with the home directory read-only, returned a client error after 0.307 seconds. There was
+no recorded usage or tool activity, and the project was unchanged. The cause is unknown.
+The series ended there. We keep both records. Neither can be scored as a returned edit.
+Token and timing totals for the measured replies exclude these attempts.
+
+The [stop record](data/stop-20261215.json) identifies the last issue and treatment, and
+commits to the observed response identifiers. We retained 85 complete issues and nine
+of twelve responses on the next one. The remaining six issues contributed no replies.
+One of those was the only Flask issue. All 92 base and reference controls are retained.
+Each paired analysis uses only the intersection of observed arms. We show per-arm counts
+separately to avoid imputing the missing arm from an available one.
+
+### Additional sensitivity after the stop
+
+For an endpoint on a planned pair use the singleton containing its observed score, or
+the set {0,1} if it was missing. Subtract the largest possible right score from the
+smallest left score to obtain the lower endpoint. Reverse these choices for the upper
+endpoint. All frame weights are positive. A weighted sum of these extremes gives sharp
+marginal bounds for this comparison and endpoint, since the corresponding choices can
+occur together. We check attainability by a separate finite enumeration of the possible
+pairs of weighted sums using rational arithmetic.
+
+Issue weights use the original 92 or 36 issues. Equal-project weights use the original
+nine or five repositories, including Flask, and each original project denominator.
+A separate table reports only observed pairs, using eight or four projects. Missingness
+can be related to the selected tasks. The bounds require no missing-at-random assumption.
+They do not imply simultaneous attainability across endpoints or across contrasts, or
+a population effect beyond the fixed frame.

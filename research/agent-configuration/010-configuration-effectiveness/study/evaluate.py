@@ -72,11 +72,19 @@ def check_reply(root, index, spec, arm, cwd, msg):
 def evaluate(args, entry, spec, index):
     name = spec["task"]
     target = args.dest / f"{name}.json"
+    order = spec["order"]
+    if args.stage != "controls" and getattr(args, "recorded_prefix", False):
+        import stopping
+        assert D.load(stopping.PATH)["completed"] == stopping.END and LOCK == stopping.CAMPAIGN
+        order = order[:max(0, stopping.END-index)]
     if target.exists():
-        assert D.load(target)["campaign"] == LOCK
+        existing = D.load(target)
+        assert existing["campaign"] == LOCK and existing["stage"] == args.stage
+        if args.stage != "controls":
+            assert set(existing["results"]) == set(order)
         return name, "exists"
-    if args.stage != "controls" and not (
-        args.private / f"{index + len(spec['order']) - 1:04d}" / "started.json").exists():
+    if args.stage != "controls" and (not order or not (
+        args.private / f"{index + len(order) - 1:04d}" / "started.json").exists()):
         return name, "uncollected"
     check, r, t, group, prompt, cwd = D.build(*entry, args.cache, C)
     assert check == spec
@@ -84,7 +92,7 @@ def evaluate(args, entry, spec, index):
     if args.stage == "controls":
         row["checks"] = run_controls(r, group, args.cache, args.runtime)
     else:
-        entries = list(enumerate(spec["order"], start=index))
+        entries = list(enumerate(order, start=index))
         # Reverse trial order on the independent execution. Do not reuse equal patches.
         row["results"] = {}
         for pos, arm in (reversed(entries) if args.stage == "second" else entries):
@@ -128,4 +136,6 @@ if __name__ == "__main__":
     for name in ("cache", "runtime", "private", "dest"):
         p.add_argument(name, type=lambda x: Path(x).resolve())
     p.add_argument("--workers", default=3, type=int)
+    p.add_argument("--recorded-prefix", action="store_true",
+                   help="Score the observed part of the interrupted issue, leaving the frozen schedule intact.")
     main(p.parse_args())
