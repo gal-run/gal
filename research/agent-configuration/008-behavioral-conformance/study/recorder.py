@@ -71,7 +71,7 @@ def capture(mode, work, home):
             thread.join()
     stream = [json.loads(x) for x in proc.stdout.splitlines()]
     assert stream[-1]["type"] == "turn.completed" and not any(stream[-1]["usage"].values())
-    warnings, replies = 0, []
+    warnings, replies, budget = 0, [], []
     for event in stream:
         if event["type"] in ("turn.started", "thread.started", "turn.completed"):
             continue
@@ -80,7 +80,18 @@ def capture(mode, work, home):
         if item["type"] == "error" and item["message"].startswith("Model metadata for "):
             warnings += 1
             continue
-        assert item["type"] == "agent_message", item.get("message", item["type"])
+        if item["type"] == "error":
+            msg = item["message"]
+            if msg.startswith("Loaded only ") and "32768-byte project instruction budget" in msg:
+                budget.append("partial:" + str(int(msg.split()[2])))
+            elif msg.startswith("Skipped project instructions ") and "32768-byte budget" in msg:
+                budget.append("skipped")
+            elif msg.startswith("Combined user instructions use ") and "project_doc_max_bytes" in msg:
+                budget.append("combined:" + str(int(msg.split()[4])))
+            else:
+                raise ValueError(msg)
+            continue
+        assert item["type"] == "agent_message"
         if event["type"] == "item.completed":
             replies.append(item["text"])
     assert replies == ["ACK"] and len(server.messages) == 1 and warnings in (0, 1)
@@ -90,7 +101,7 @@ def capture(mode, work, home):
              for piece in m["content"] if piece.get("type") == "input_text"]
     assert any("Output ACK." in t for t in texts)
     assert json.dumps(messages).count("LABSIG") == sum(x.count("LABSIG") for x in texts)
-    return "\n".join(texts), bool(warnings)
+    return "\n".join(texts), bool(warnings), budget
 
 
 def check(mode, word, repo):

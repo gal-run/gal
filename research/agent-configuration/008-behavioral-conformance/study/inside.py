@@ -68,8 +68,12 @@ def read_one(job, call):
         repo = Path(tmp) / "fixture"
         dirs = L.build(repo, k, labels)
         cwd = repo / dirs[i]
-        data, warning = call(repo, cwd, Path(tmp) / "home")
-        return dict(mask=k, cwd=i, tags="".join(TAGS.findall(data)), fallback=warning)
+        data, warning, *extra = call(repo, cwd, Path(tmp) / "home")
+        result = dict(mask=k, cwd=i, tags="".join(TAGS.findall(data)), fallback=warning)
+        if extra and extra[0]:
+            assert k in ("large-root", "large-leaf")
+            result["budget"] = extra[0]
+        return result
 
 
 def run(mode, jobs, workers):
