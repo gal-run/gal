@@ -4,7 +4,7 @@ A repository can contain a rule that never appears in a request. Even when a cli
 the file, a byte limit can cut the clause. We measured the ordered text that survives,
 then asked two native policy evaluators a separate question about conflicting rules.
 
-[Protocol](PROTOCOL.md) · [Observations](data/observations-20261215.jsonl) ·
+[Try the override example](example.md) · [Protocol](PROTOCOL.md) · [Observations](data/observations-20261215.jsonl) ·
 [Boundary probes](data/boundaries-20261215.json) · [Summary](data/summary-20261215.json)
 
 ## M40. Discovery

@@ -4,3 +4,4 @@ set -euo pipefail
 cd "$(dirname "$0")"
 python3 -IB study/reduce.py
 python3 -IB study/test_readings.py
+python3 -IB simulation/example.py --check
