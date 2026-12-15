@@ -1,0 +1,3404 @@
+{
+  "client": "0.177.4",
+  "design": "c634b347d69b45e04d622e4e2ca901022c5a2054aac343f090f3e2bd09c7433e",
+  "model": "gpt-6.3-astra",
+  "rows": [
+    {
+      "base": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "checks": "4285d89de8269476f2ff7e3da6dc9b7a9b141650b5c7e7dd75778564e084b41a",
+      "counts": [
+        4,
+        11
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "1081033beb39120ace5b881e6f42089484964d0335157129b5b6265ec84b7a79",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "075f547e417d80020a1425f810f15536b5e3569dc918be1edcd52283b5e1c6db",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "note",
+        "review",
+        "reverse",
+        "override",
+        "combined",
+        "enabled",
+        "rule",
+        "skill",
+        "nested",
+        "blank",
+        "stale",
+        "replica"
+      ],
+      "prompt": "11d89066f22feab525de58f27872fafc1eb44491068fc9b8f0bee322917501ae",
+      "repo": "pylint-dev/pylint",
+      "target": "delta",
+      "task": "pylint-dev__pylint-6528"
+    },
+    {
+      "base": "de446c6d85f633271dfec1452f6f28ea783e293f",
+      "checks": "ea075eace38bfd807f402fbe7a38730a29391c7654f01122af225ee2d5d425fc",
+      "counts": [
+        6,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "74d90e34bb81f45130165d7e5470685c923bc2031af7e7d03e9a5a51cb35c747",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "9c998d43d4de22f8e6b55dc80faf89169565c490aad1aa0b4744fd0d706cc0da",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "blank",
+        "rule",
+        "review",
+        "replica",
+        "reverse",
+        "override",
+        "nested"
+      ],
+      "prompt": "fb59a9e8d5f9160e5c3d18727b85c5c7b58e7f5c91b76bf56eff875f3e317a3c",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-21930"
+    },
+    {
+      "base": "701441853569d370506514083b995d11f9a130bd",
+      "checks": "48f25583d580b6225246ccb4d769eb36927a08b3ccf9c4aac8440cc80758f3df",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "15b230931493eb3df2d4c96e56b910791ddb1193fd378a2e3dff72878ac263db",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "9d0011b6a73ec46b88e627ef5fb10077e09ce5c813fa1f389e03425bf34dc04f",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "blank",
+        "rule",
+        "review",
+        "override",
+        "reverse",
+        "replica",
+        "nested"
+      ],
+      "prompt": "fccc3a62e992451f6bb87db55834d209854c5df2caeb48d08ee0ed982155efee",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-15976"
+    },
+    {
+      "base": "41d211c24a6781843b174379d6d6538f5c17adb9",
+      "checks": "0f7dd36bbc8eae3142b63aaa1e78042107e4ebfe89eb37330e26066b9b5d45fa",
+      "counts": [
+        2,
+        9
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "1e76890232e8deff469627f3e246a0ac1cf7cd70caeb7e5e6479d9c94b457f59",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "fc04bac993af8dd0f9f6ea9ab691ea11c8933d13067a18cf09ada3ec6c1c30c0",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "review",
+        "rule",
+        "blank",
+        "reverse",
+        "combined",
+        "stale",
+        "skill",
+        "nested",
+        "replica",
+        "enabled",
+        "override",
+        "note"
+      ],
+      "prompt": "fdbc5888bb84b024eb6e712ef4fbea81662fe839b58233d46fdf83b943ff35fd",
+      "repo": "pytest-dev/pytest",
+      "target": "delta",
+      "task": "pytest-dev__pytest-7521"
+    },
+    {
+      "base": "a41edc7bf5302f2ea327943c0c48c532b12009bc",
+      "checks": "669c3da04642b9c42fd3a91f85a59558370aa7b37ec0c177d9a13de1ccab801b",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "nested",
+        "enabled",
+        "combined",
+        "blank",
+        "replica",
+        "skill",
+        "override",
+        "review",
+        "note",
+        "reverse",
+        "rule",
+        "stale"
+      ],
+      "prompt": "451dad5ab0584d94af771c35f1dc151ba6ea6b5ef393cb3bde4b648a18579828",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-4629"
+    },
+    {
+      "base": "9ffd4eae2ce7a7100c98f681e2b6ab818df384a4",
+      "checks": "ac8399be2fe845e959137ee74a0c54fca57a3ef98cf26f4d3860635fb03b30c5",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "5007d975f6dbf2b84427b3a8dbbe2f029f83e388f734baaa3903082ea23ddd3b",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "193ffcc038386833c8cc7f939e25253412dafc87b6dc4d9f412200841d39086b",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "nested",
+        "blank",
+        "review",
+        "reverse",
+        "override",
+        "rule",
+        "replica"
+      ],
+      "prompt": "f545a8a5f08f771fe4a436baac4a1f1407053784bc5e83633c816c8e32032a32",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-15563"
+    },
+    {
+      "base": "0c3981eb5094419fe200eb46c71b5376a2266166",
+      "checks": "bc651146ebc283501ad421a78ab9f7d87ed496ec8ec526a7679e18133a6b7f0c",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "ef7fc0fdd4045b3911130631c64f09e8e682fb6ef5c9ab950703ed235616dccf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "c1a808f4ad3a05fb3e2bd6d202770ed361a18b41ac1d7496ab7a23691ddc9d83",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "nested",
+        "replica",
+        "reverse",
+        "review",
+        "override",
+        "blank",
+        "rule"
+      ],
+      "prompt": "33aedb47a3a0581df1e47e55d9bb3c1344492a8bc90cdf6d83c214c8881376dc",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-16032"
+    },
+    {
+      "base": "c4e836cdf73fc6aa7bab6a86719a0f08861ffb1d",
+      "checks": "5ac1c8d59c07c2465d5021033e6c8a35bc6c1185a6a2675913c80d9f99c3f215",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "9d0011b6a73ec46b88e627ef5fb10077e09ce5c813fa1f389e03425bf34dc04f",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "15b230931493eb3df2d4c96e56b910791ddb1193fd378a2e3dff72878ac263db",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "rule",
+        "blank",
+        "reverse",
+        "replica",
+        "nested",
+        "review",
+        "override"
+      ],
+      "prompt": "9397575a1f4ab018b908438a23ec7f14d53de6a044aadfaebbf47b017909a0dd",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-22914"
+    },
+    {
+      "base": "f5e965947af2410ded92cfad987aaf45262ea434",
+      "checks": "13d7ec98666d5ae5668a725dfc16fa371527563bf28847b87463d54d0ffff107",
+      "counts": [
+        2,
+        9
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "bf8199cda95510ce5e274870fa39a8b28f80eeca9f882379f904242473a6d044",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "901dfa73d7da0a013e4ce1f1ab137af066ce55603d4cfb902a22dbec589cf436",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "review",
+        "override",
+        "nested",
+        "blank",
+        "replica",
+        "rule"
+      ],
+      "prompt": "715eb6a41ba6523530e562e26f0a2d6b1f3cfc720295826de2fc433ab0a984cd",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-17655"
+    },
+    {
+      "base": "ec9af606c6cfa515f946d74da9b51574f2f9b16f",
+      "checks": "d4de3eb6a3ea5701a7cf8e0b2197b47919ba522e97bc3f7d20cd7a05e03b11c0",
+      "counts": [
+        1,
+        5
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "31f8ffe83c2252de7a84e6268c1207273f7f2003613876e8505817b5634522f7",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "6481c98210a352b47629c0559c9e59c89b37ba8d02e2917113c466e0c61fef64",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "replica",
+        "override",
+        "nested",
+        "rule",
+        "reverse",
+        "review",
+        "blank"
+      ],
+      "prompt": "54416c138c11f945ddd3affb9f51402719f1c3e35b9ccd49972c8cba365444a4",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-7889"
+    },
+    {
+      "base": "41fef6f1352be994cd90056d47440fe9aa4c068f",
+      "checks": "85b2df3d9191c13eccff99902f86979ba1ed58dc45f412d97c5793525f6d08e5",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "review",
+        "override",
+        "replica",
+        "reverse",
+        "combined",
+        "blank",
+        "rule",
+        "stale",
+        "enabled",
+        "skill",
+        "note",
+        "nested"
+      ],
+      "prompt": "43e0ee0e02642336f79dea2cf7a00c18a7caf3d04482a7188b63ed2062ff9702",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-7393"
+    },
+    {
+      "base": "58e6a09db49f34886ff13f3b7520dd0bcd7063cd",
+      "checks": "2e7ac666fe81bdf64f04ae226e4c858797a8f48331f2673994dd1be3f914728c",
+      "counts": [
+        1,
+        8
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "1e76890232e8deff469627f3e246a0ac1cf7cd70caeb7e5e6479d9c94b457f59",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "fc04bac993af8dd0f9f6ea9ab691ea11c8933d13067a18cf09ada3ec6c1c30c0",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "review",
+        "nested",
+        "rule",
+        "combined",
+        "stale",
+        "skill",
+        "enabled",
+        "note",
+        "override",
+        "blank",
+        "reverse",
+        "replica"
+      ],
+      "prompt": "46dc318a014d1d7abd83fea21194bd247584c6570c092c7240355b6c2f9ce914",
+      "repo": "pytest-dev/pytest",
+      "target": "delta",
+      "task": "pytest-dev__pytest-5262"
+    },
+    {
+      "base": "39d0fdd9096f7dceccbc8f82e1eda7dd64717a8e",
+      "checks": "660664cef2fd59743f7c2460003fd44bc27cb07ff3f50d0980ec05d704a88d72",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 1,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "f202c2aaa34f7d810186f9b6b6df49662728c40aa1b89827b5ac40b161ca7e4e",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "99165dc6a2373df96b8db901fbcc20fdca58a08008b3e2cd8abe5c3f9b948ae7",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "nested",
+        "blank",
+        "rule",
+        "review",
+        "override",
+        "replica"
+      ],
+      "prompt": "9907c90b0599256cf67cab5c72b2b31cd7b48469966eb3b73517c41fc3583925",
+      "repo": "psf/requests",
+      "target": "delta",
+      "task": "psf__requests-5414"
+    },
+    {
+      "base": "3aa75c8d00a4a2d4acf10d80f76b937cadb666b7",
+      "checks": "8b012d322eb0019638a850ecbbe1af03e7cc2f9027e99c04990d349be8baa9cf",
+      "counts": [
+        1,
+        7
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "enabled",
+        "override",
+        "note",
+        "replica",
+        "combined",
+        "nested",
+        "skill",
+        "stale",
+        "rule",
+        "review",
+        "blank",
+        "reverse"
+      ],
+      "prompt": "9e745e761b770522eafd0101668814e36df48fe25af0ce763463d784b24ddc94",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-7229"
+    },
+    {
+      "base": "ef6e6a7b86f8479b9a1fecf15ad5b88a2326b31e",
+      "checks": "c15748d39d383e3b519fb42e1e5f5bd73e2cb58efc244808f29bea2f0b6204ee",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "nested",
+        "skill",
+        "review",
+        "blank",
+        "replica",
+        "override",
+        "combined",
+        "stale",
+        "rule",
+        "enabled",
+        "note",
+        "reverse"
+      ],
+      "prompt": "9796d44faab92fd876688a67db714e29d65431c1a004f68854e58c33be4bb77c",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-3677"
+    },
+    {
+      "base": "2e506c5ab457cba743bb47eb5b8c8eb9dd51d23d",
+      "checks": "bb2e88d1760c63066985aa1da3dfbd49970ecc8baef8c651f7fe8021e7418fe1",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 3,
+      "order": [
+        "override",
+        "rule",
+        "replica",
+        "nested",
+        "review",
+        "reverse",
+        "blank"
+      ],
+      "prompt": "67258088da2640e6579623c78b585bf65667aed5f29b91fb66f702ac197666b5",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-7590"
+    },
+    {
+      "base": "45814af6197cfd8f4dc72ee43b90ecde305a1d5a",
+      "checks": "545e1a73ad6bff919d6eff50699a8a748631138c03102c1386107df8a4d7dd62",
+      "counts": [
+        4,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "2f2b93ba50818e30d3f2e825b9b86c754c386d3efefd0edfa8a4022cadb06fc5",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "be6a81a90ab0217fdf5094456c14b78bc3204e1e7720f47e0e92adf02250b747",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "review",
+        "blank",
+        "nested",
+        "reverse",
+        "replica",
+        "override"
+      ],
+      "prompt": "57a134eb969f881c394073df7c85a35cde706415bf608f87946e53c355e59c87",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-14140"
+    },
+    {
+      "base": "51d37d1be95547059251076b3fadaa317750aab3",
+      "checks": "4923272ec0d2a8fa7e94bbb34ee49ba5becc19cbc0ee804830414a032cd7e244",
+      "counts": [
+        1,
+        6
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "combined",
+        "stale",
+        "nested",
+        "blank",
+        "review",
+        "note",
+        "rule",
+        "override",
+        "skill",
+        "enabled",
+        "replica"
+      ],
+      "prompt": "0066d3c1aa3b13a29ae0e544a644b11a0fbe36fcebb0e53a5dd2280a8f66dc68",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-7233"
+    },
+    {
+      "base": "ec5aa2161d8015a3fe57dcbbfe14200cd18f0a16",
+      "checks": "0b21d28ef59952cc02f4650ec916eb14807c7a0d2f5e8705cee9f8167f6fe478",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "ac5a155c29b9b0d5a8dca4204d3c23cfe0b66c3680888e87db864ff37c9b8699",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "eeb9c12778d700bf3dee968aeef9c5d1907e8c91078a2e33631d93aeb2d3542b",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 4,
+      "order": [
+        "reverse",
+        "nested",
+        "replica",
+        "rule",
+        "blank",
+        "override",
+        "review"
+      ],
+      "prompt": "ba2e9782c2c3b7893618bf81e6ca554c798fa164544436f7df8aa942c7175b46",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-13121"
+    },
+    {
+      "base": "aa55975c7d3f6c9f6d7f68accc41bb7cadf0eb9a",
+      "checks": "ee46ad0a576c493d98329e0f42bd7d54191c98da45ae3a52a6d72d9ea87378e6",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "fc04bac993af8dd0f9f6ea9ab691ea11c8933d13067a18cf09ada3ec6c1c30c0",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "1e76890232e8deff469627f3e246a0ac1cf7cd70caeb7e5e6479d9c94b457f59",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "nested",
+        "combined",
+        "skill",
+        "reverse",
+        "blank",
+        "review",
+        "override",
+        "note",
+        "replica",
+        "rule",
+        "stale",
+        "enabled"
+      ],
+      "prompt": "bb3841278c40ca649e919243f0a1423eeac8f11e94e76460723d582423a388ff",
+      "repo": "pytest-dev/pytest",
+      "target": "steps",
+      "task": "pytest-dev__pytest-10051"
+    },
+    {
+      "base": "321ecb40f4da842926e1bc07e11df4aabe53ca4b",
+      "checks": "3a72e842b1b4810169ba47be2e6788b3fdea4564d45febb824c6ba00e349f336",
+      "counts": [
+        3,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "be6a81a90ab0217fdf5094456c14b78bc3204e1e7720f47e0e92adf02250b747",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "2f2b93ba50818e30d3f2e825b9b86c754c386d3efefd0edfa8a4022cadb06fc5",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 4,
+      "order": [
+        "replica",
+        "blank",
+        "review",
+        "rule",
+        "nested",
+        "reverse",
+        "override"
+      ],
+      "prompt": "a98c1cd9db080177a20e9b70cd1198812b101819b2f60d85a4fd39297a2b21d5",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-16263"
+    },
+    {
+      "base": "45c0a114e2b7b27b83c9618bc05b36afac82183c",
+      "checks": "a2a1311a3763712341e008e91b419af706b1a5f64b4837da83d153dba9c52e7c",
+      "counts": [
+        12,
+        11
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "combined",
+        "override",
+        "replica",
+        "enabled",
+        "review",
+        "stale",
+        "reverse",
+        "note",
+        "nested",
+        "blank",
+        "rule",
+        "skill"
+      ],
+      "prompt": "994ffa186c5986bdac6f53f54e3615ba0c008031823df789fb2968e7ed14e22e",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-6992"
+    },
+    {
+      "base": "04ac9b45a34440fa447feb6ae934687aacbfc5f4",
+      "checks": "b1892ef01682df75b62a4156cf469b6993b42b35690ad49c7d466c73bb92eb0d",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "8d21f222c743c744bba1f259557eec6a18f4efb91987fb81c5426eea9470d85d",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "faae568ec9ace8755884604021654f37c66cce544426fb54a4dcf36674ac9c79",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "override",
+        "rule",
+        "review",
+        "blank",
+        "nested",
+        "reverse",
+        "replica"
+      ],
+      "prompt": "4262a077d654de8ad5a63c60c44f9f07ffa73eb0d9df4e53f8285d4c103f57f4",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-11885"
+    },
+    {
+      "base": "27ac10de04697e2372d31db5548e56a7c6d9265d",
+      "checks": "f5ec51903b97e0d2f5033b80d9ad631c834ebc24613d1579ca569ab35a3285ef",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "249b6df122bace6f778906f1880160a2c37f121f6d1cf22db519284585528293",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "c82c8f422a0ba045be1f62905bad118b962b41dca1d15decc788a1b85b8b991d",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "rule",
+        "review",
+        "override",
+        "blank",
+        "replica",
+        "nested"
+      ],
+      "prompt": "d5cfa6c7d4e5c17e0bb7f1a5c4ec27e49c4dab6becd54e8ac23ea58972f9ac81",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-7910"
+    },
+    {
+      "base": "f35d2a6cc726f97d0e859ca7a0e1729f7da8a6c8",
+      "checks": "739bc4641d76d893eaf1a1ad2a4b48ec95100884338b490304450955c4cb1b39",
+      "counts": [
+        1,
+        9
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "9ab455825df9fb58817f071863d3ebcd0f07752d48a6ace2cf81a90776276c7f",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "518572395b524c89cfc2ca76d37c9bc88b3f264c3c042d8c10c294b0a538af46",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 3,
+      "order": [
+        "rule",
+        "override",
+        "blank",
+        "nested",
+        "reverse",
+        "review",
+        "replica"
+      ],
+      "prompt": "c6d776739efaba1ee5a237c935856ced6cd343ac6ded1c0e36d10dab192b8e48",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-10673"
+    },
+    {
+      "base": "8cc34cb412ba89ebca12fc84f76a9e452628f1bc",
+      "checks": "f12a23749d422f0d3ca1ca6adba16b8ad5c23293d9fa77202ae168c162dfc7ec",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "enabled",
+        "replica",
+        "stale",
+        "override",
+        "rule",
+        "nested",
+        "skill",
+        "reverse",
+        "blank",
+        "review",
+        "combined",
+        "note"
+      ],
+      "prompt": "3245bd9c2e65c6566d8ff623bfd37da02055fac680ad5edeb750281ffe7218a3",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-3993"
+    },
+    {
+      "base": "9988d5ce267bf0df4791770b469431b1fb00dcdd",
+      "checks": "3cb72902f1f44b9ab67df31a1635ba5d8bfabbb5c19ba9081492a635159f2295",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "31f8ffe83c2252de7a84e6268c1207273f7f2003613876e8505817b5634522f7",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "6481c98210a352b47629c0559c9e59c89b37ba8d02e2917113c466e0c61fef64",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "rule",
+        "blank",
+        "nested",
+        "replica",
+        "review",
+        "override",
+        "reverse"
+      ],
+      "prompt": "218317507144dbf0d6770bf9a7072eeb6a15fcd3c77533df9610c79b04c516f3",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-7748"
+    },
+    {
+      "base": "e05fddea852d08fc0845f954b79deb9e9f9ff883",
+      "checks": "c8cf12b629163d511af2d33a024db8c7c6095ec3bdf82f1bea09c063d392adb1",
+      "counts": [
+        8,
+        6
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "blank",
+        "combined",
+        "review",
+        "rule",
+        "skill",
+        "reverse",
+        "stale",
+        "nested",
+        "replica",
+        "enabled",
+        "override",
+        "note"
+      ],
+      "prompt": "4c75cc55be7d1896cc9bded1b384eaa5e82f531e1ba4dc0b70829472d74fafac",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-4356"
+    },
+    {
+      "base": "58e78209c8577b9890e957b624466e5beed7eb08",
+      "checks": "cdbaa5db22d045ceba697bc8f2a138fd26aa0ad39030f9ef89ee29b0cf57ca5e",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "f9cebede96d0cf40239b7c3a505fd48fe2d7c077515b0ebd66840c0679d31a53",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "a17e9812592f3136ad1491639f2f052f4646a0c7e9eb19332b73895be2e713f7",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "override",
+        "blank",
+        "replica",
+        "reverse",
+        "rule",
+        "nested",
+        "review"
+      ],
+      "prompt": "67480deaa4dc77b495b64f1edf779cf06bb9415e60dbbd12427dbaa165abb529",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-17630"
+    },
+    {
+      "base": "d4e0231b08147337745dcf601e62de7eefe2fb2d",
+      "checks": "5f59b201d50ef92b8bdd0b7b0ea575d230af7727cf55649efc8324694704ea42",
+      "counts": [
+        1,
+        10
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "4b998c7439e9d8df74cbe0190f2478bff5d943a399197b699aff73c99fa51a48",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "475be530883145183b8f48afd5027ff583df5b776e1e9f9882142645b5b007bb",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "rule",
+        "review",
+        "reverse",
+        "override",
+        "replica",
+        "nested",
+        "blank"
+      ],
+      "prompt": "216911c39482385765a5f443640ef457c7e5bf0c9a56622d2859e446928bed01",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-17318"
+    },
+    {
+      "base": "54cab15bdacfaa05a88fbc5502a5b322d99f148e",
+      "checks": "1f65c4f1be69d065c3c1b7a747c0abc1cb3675ef4d4afb9899e3883d22cb5a41",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "fc694f308be72b5c96b77ca028c2028ddf4e234f133b97398ff5c055350b8afb",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "7b95bc472cc9387caca4d1395b6a5fdc9d0be17fc2715155f5e26f62ebf09e68",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "review",
+        "blank",
+        "stale",
+        "note",
+        "skill",
+        "reverse",
+        "override",
+        "enabled",
+        "combined",
+        "rule",
+        "replica",
+        "nested"
+      ],
+      "prompt": "101bf147fcd21f0647620080c52c3bda2a30eca7339459bea44ab9b3d724f291",
+      "repo": "mwaskom/seaborn",
+      "target": "steps",
+      "task": "mwaskom__seaborn-3069"
+    },
+    {
+      "base": "a64cf2d5476e7bbda099b34c40b7be1880dbd39a",
+      "checks": "7a409b6c7bd04e7f9d775bea933d90e550088d9facc19f94f0ddfc47393478bc",
+      "counts": [
+        1,
+        11
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "nested",
+        "reverse",
+        "replica",
+        "note",
+        "enabled",
+        "override",
+        "stale",
+        "combined",
+        "blank",
+        "rule",
+        "review",
+        "skill"
+      ],
+      "prompt": "11ecf6c83de4104b4bd832422e8a848e426ecebd996cd28477c322f2e1baf713",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-4094"
+    },
+    {
+      "base": "6c38f68dae221e8cfc70c137974b8b88bd3baaab",
+      "checks": "6ec23c9405ba777e43520baee31d505501e64ec9aedefc56b056ed080f80696d",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "nested",
+        "blank",
+        "rule",
+        "replica",
+        "override",
+        "review",
+        "reverse"
+      ],
+      "prompt": "21a70c6682734dde4a6e2f3335d3df13ac08f2c340ab7fd471eb91bafe9cf783",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-9602"
+    },
+    {
+      "base": "aca3f825f2e4a8817190f3c885a242a285aa0dba",
+      "checks": "10d4ed3da0f19241e22654160f846871599e04340a96bc92ef2da9435cd03e04",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "blank",
+        "nested",
+        "override",
+        "reverse",
+        "review",
+        "replica",
+        "rule"
+      ],
+      "prompt": "83573fe18a694e084d6edb86d4dbdd288b59d4be4adea41732f1fadf293c6e35",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-7454"
+    },
+    {
+      "base": "851dadeb0338403e5021c3fbe80cbc9127ee672d",
+      "checks": "fccd4e51437f5e1cf564781b24a611d588b871b163c5c37153c2fca8e2612eeb",
+      "counts": [
+        1,
+        10
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "enabled",
+        "rule",
+        "override",
+        "review",
+        "stale",
+        "note",
+        "reverse",
+        "skill",
+        "replica",
+        "blank",
+        "nested",
+        "combined"
+      ],
+      "prompt": "7edc110540634118e03029f57eba4a9718fb9b99129071bdf78cba877f7dd163",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-6461"
+    },
+    {
+      "base": "586a43201d0357e92e8c93548d69a9f42bf548f4",
+      "checks": "f4b7f208aead307da3a8f9bbdcf8efdea40c52170b820ceee0513a4e85a6fb23",
+      "counts": [
+        2,
+        9
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "837cdfc83f29b5bdb0cb7325b3d951846ffa5dcd3c2bf1db80081349e41ca0d7",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "92a8520ae6145febdb5e7f1d73f71b11b27ab754437c5e012f673b19ca2b0802",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "blank",
+        "nested",
+        "replica",
+        "override",
+        "reverse",
+        "review",
+        "rule"
+      ],
+      "prompt": "4f533a444a8158b40d2db5eb0cf74c74e4e2b531bbe1c509ea510e9668a56f57",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-19783"
+    },
+    {
+      "base": "118f4d996e7711c9aced916e6049af9f28d5ec66",
+      "checks": "df1f0f2c7711f0c9d67dfe222d18ca02f07d172bb2b6370ac3a389376bc9e0a5",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "note",
+        "rule",
+        "review",
+        "combined",
+        "nested",
+        "stale",
+        "skill",
+        "replica",
+        "blank",
+        "override",
+        "enabled"
+      ],
+      "prompt": "0348c9b4fb72506d3e17a607d83358bdc44735b8f1806f50c6154e7cda41a621",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-3151"
+    },
+    {
+      "base": "dd1615c59dc6fff633e27dbb3861f2d27e1fb976",
+      "checks": "3c03c7ebd7aa5590bbf5185e8730079859f57d754c37ea883d2f672982bfa4de",
+      "counts": [
+        1,
+        5
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "6481c98210a352b47629c0559c9e59c89b37ba8d02e2917113c466e0c61fef64",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "31f8ffe83c2252de7a84e6268c1207273f7f2003613876e8505817b5634522f7",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "nested",
+        "rule",
+        "blank",
+        "reverse",
+        "replica",
+        "override",
+        "review"
+      ],
+      "prompt": "1594ed74a44fccb2548305356626d5abbe9bbfdd9490ec84e06165a983166c42",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-8548"
+    },
+    {
+      "base": "22cdfb0c93f8ec78492d87edb810f10cb7f57a31",
+      "checks": "d45ad37aab98362539d79a5141faf6a91c3bc7030b0a67e682977f5e2caf7f2b",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "7b95bc472cc9387caca4d1395b6a5fdc9d0be17fc2715155f5e26f62ebf09e68",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "fc694f308be72b5c96b77ca028c2028ddf4e234f133b97398ff5c055350b8afb",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "override",
+        "reverse",
+        "blank",
+        "stale",
+        "combined",
+        "note",
+        "replica",
+        "skill",
+        "enabled",
+        "nested",
+        "rule",
+        "review"
+      ],
+      "prompt": "8ef93b074817415f56548cfc206ea7513a3f54c75179495037edc5c2a0f002fe",
+      "repo": "mwaskom/seaborn",
+      "target": "delta",
+      "task": "mwaskom__seaborn-3187"
+    },
+    {
+      "base": "e8fcdaad5c428878d0a5d6ba820d957013f75595",
+      "checks": "141a4bf4dca41d1682ef4f3ec3371f9b45919248799493f0ebd1477173d0f267",
+      "counts": [
+        1,
+        6
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "326169bac5e89840d8477c9bacd40816e4316dc07dacf0f006a4d0e78266fb5b",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "1ff20ea8d30e9535f157ad435dbf6c3bb8573ee96fabf79c4d31d83dbe30f918",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "override",
+        "replica",
+        "blank",
+        "reverse",
+        "review",
+        "nested",
+        "rule"
+      ],
+      "prompt": "6ca57553de1813fc8f2c581e893cef18fa712506d28922cf081423b49bd23fcc",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-12155"
+    },
+    {
+      "base": "aefdd023dc4f73c441953ed51f5f05a076f0862f",
+      "checks": "6bd6354935701219a42db75ebe593474e4e1931121d225f02502ef60e6d808b8",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "475be530883145183b8f48afd5027ff583df5b776e1e9f9882142645b5b007bb",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4b998c7439e9d8df74cbe0190f2478bff5d943a399197b699aff73c99fa51a48",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "rule",
+        "override",
+        "replica",
+        "blank",
+        "review",
+        "nested"
+      ],
+      "prompt": "40692f22f7cb9dc7bf5708861648eba646d759454b56bc561292c86a6521660b",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-16450"
+    },
+    {
+      "base": "1757dffac2fa493d7b9a074b84cf8c830a706688",
+      "checks": "9f0516be0750f5422e7bb3c4607d42a2227e4fb09c1debd763cc53460065b910",
+      "counts": [
+        1,
+        8
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "rule",
+        "replica",
+        "reverse",
+        "enabled",
+        "stale",
+        "combined",
+        "override",
+        "note",
+        "nested",
+        "blank",
+        "skill",
+        "review"
+      ],
+      "prompt": "3e2af53de06b1a719bd4a9c71f6f9eff913626361c9fa64fca58ec2d35386242",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-3095"
+    },
+    {
+      "base": "51c9bb7cd16081133af4f0ab6d06572660309730",
+      "checks": "817d7ef9f72bb18e1734add09b9ac77b8c468a244c4a4eb751af3af103ef0f1a",
+      "counts": [
+        8,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "37c98b31c70e171c73f6ffc2c0b45df578ad9e9c31ca4f9367521c79978d0ff3",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "2943a6b30a67185054d41d51e70dc319bda955898bbd3ddc075c1aaa013083e8",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "blank",
+        "reverse",
+        "nested",
+        "replica",
+        "review",
+        "rule",
+        "override"
+      ],
+      "prompt": "4394dfb723ac898eb55b796828f9e1c3776d686d79071c850456b5787f479c78",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-16560"
+    },
+    {
+      "base": "ba80d1e493f21431b4bf729b3e0452cd47eb9566",
+      "checks": "7a6d402432c8dc0dea4ab24c95460b8cdbe37696f60a26e53aeb28569897b28d",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "dc535fd593d4d34e168a7d8288283756544b2767224a2c5cfbc313ca5ce7bbc5",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "788271e6306e31b6b5d123f0d9927041a8ca8c647ad93a7d86153d857882f398",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "replica",
+        "rule",
+        "reverse",
+        "override",
+        "blank",
+        "review",
+        "nested"
+      ],
+      "prompt": "99c6070391818165a0374ce67502d4ff8b7853a9d2edc0010c16ae0afba55a0b",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-18199"
+    },
+    {
+      "base": "ca80f03a43bc39e4cc2c67dc99817b3c9f13b8a6",
+      "checks": "a4aef200966f36b598b7a172b6fcfebf8df8cfc8f9132417f0922cb01d0bcd68",
+      "counts": [
+        1,
+        6
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "1081033beb39120ace5b881e6f42089484964d0335157129b5b6265ec84b7a79",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "075f547e417d80020a1425f810f15536b5e3569dc918be1edcd52283b5e1c6db",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "replica",
+        "note",
+        "stale",
+        "enabled",
+        "nested",
+        "review",
+        "skill",
+        "override",
+        "blank",
+        "rule",
+        "combined",
+        "reverse"
+      ],
+      "prompt": "d07b28460d57d242ec7d2c09f1770bea136684183b4e5ce3bb7b51b4092aec62",
+      "repo": "pylint-dev/pylint",
+      "target": "delta",
+      "task": "pylint-dev__pylint-6903"
+    },
+    {
+      "base": "cab2d93076d0cca7c53fac885f927dde3e2a5fec",
+      "checks": "b996b1c8d4ecf77c69e2bad61a05964aaa4bfe5b0c51fb9b6601315e81c6f5dc",
+      "counts": [
+        1,
+        6
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "3590e64303d0d4c21f176bb4064be19268f647f2f18b184108d19ef05803545f",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "496f5982bb38536ad4c340903fdb04da15498cf4df785a4b5235a3b6a25b97a8",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "nested",
+        "blank",
+        "review",
+        "replica",
+        "rule",
+        "override",
+        "reverse"
+      ],
+      "prompt": "45cb7dcd4afd0d1aa8f3460105b7edb46efeb9e223560ea91bd162b30d17e500",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-10466"
+    },
+    {
+      "base": "b4777fdcef467b7132c055f8ac2c9a5059e6a145",
+      "checks": "2e425f498875435b1d1df3ead1a4fb99b1dffed7b8f5b1b449a8688bb711cf6e",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "9d0011b6a73ec46b88e627ef5fb10077e09ce5c813fa1f389e03425bf34dc04f",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "15b230931493eb3df2d4c96e56b910791ddb1193fd378a2e3dff72878ac263db",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "blank",
+        "rule",
+        "review",
+        "nested",
+        "reverse",
+        "override",
+        "replica"
+      ],
+      "prompt": "c216d7d1349aacf4faa6194c345286421432fe48f777213a407bec38a53beaec",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-21612"
+    },
+    {
+      "base": "37522e991a32ee3c0ad1a5ff8afe8e3eb1885550",
+      "checks": "86201aeb17bd1e994bcc97a0c9cd0394f66e9b323021d1d587b922b817aa6168",
+      "counts": [
+        4,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "5486ce860415f51d1d20d2a4348ddefbd4e3ba117dde042f21d5a0a6d6adee81",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "bd95f4be4e7f3daabf130111b0216795e7c70b85edd7de070b1bd684b15ff97c",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "replica",
+        "skill",
+        "reverse",
+        "rule",
+        "note",
+        "stale",
+        "override",
+        "blank",
+        "combined",
+        "review",
+        "enabled",
+        "nested"
+      ],
+      "prompt": "26b82b83e389903b53693c3e79f97ca6e53a0c4854ce7f19b91f1628b6712ca8",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-4966"
+    },
+    {
+      "base": "754b487f4d892e3d4872b6fc7468a71db4e31c13",
+      "checks": "6f7c086bafde37fac46b8b30eab83fa4eb62e5bac0a1f94d08ff997dd0ccc3e3",
+      "counts": [
+        1,
+        7
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "a81a9a580c696c36a662ded05b5205770177651f97fe80e82563796b0e0ee930",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "f19842d5d62a2aa92d7770d3c6632bd2306c037ce34f732b18ebb1d3e319ad55",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 4,
+      "order": [
+        "blank",
+        "enabled",
+        "skill",
+        "review",
+        "stale",
+        "rule",
+        "nested",
+        "replica",
+        "reverse",
+        "combined",
+        "override",
+        "note"
+      ],
+      "prompt": "b9f878819d8fa92d5eb46b85cd1e3d60546e08602e4c1ab6717e05dda69cacc5",
+      "repo": "pylint-dev/pylint",
+      "target": "steps",
+      "task": "pylint-dev__pylint-6386"
+    },
+    {
+      "base": "6efc35b4fe3009666e56a60af0675d7d532bf4ff",
+      "checks": "dde1e17b94ca166debc6acd642106f7c43091a95707665be19c1f3b54d7d9316",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "ac5a155c29b9b0d5a8dca4204d3c23cfe0b66c3680888e87db864ff37c9b8699",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "eeb9c12778d700bf3dee968aeef9c5d1907e8c91078a2e33631d93aeb2d3542b",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "reverse",
+        "replica",
+        "rule",
+        "review",
+        "blank",
+        "nested",
+        "override"
+      ],
+      "prompt": "b774eb8c17765e2b2c01377002aa1a1945974ac468c32d185d24d85587669504",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-14170"
+    },
+    {
+      "base": "e02f67ef2d03d48128e7a118bf75f0418e24e8ac",
+      "checks": "73ba3f858180887f631a80b507d098af3d3ee10bb0592c71519bb3ff6ed632c0",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "5cb7af527f8686b759f9c5e7a427bcb9b6cf73fdf3179dc575ae635e68e9c2e9",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "73dbf6b6612ee3fe8e9aa27378a548747276ec85de5cf728a161cb7c7c66798f",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "nested",
+        "reverse",
+        "blank",
+        "replica",
+        "override",
+        "review"
+      ],
+      "prompt": "cdb4082b9c9bda9341effa0c4694aa8e47a1a8b856f7790a4ec23b79ac5ad061",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-11815"
+    },
+    {
+      "base": "51ef2a66c4e0896eab7d2b03e3dfb3963e338e3c",
+      "checks": "8971feae02d4be87bd4af3a02a03a97bbc1a1b34f34530c469dc3bec9d31cd40",
+      "counts": [
+        1,
+        11
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "stale",
+        "enabled",
+        "skill",
+        "override",
+        "blank",
+        "combined",
+        "nested",
+        "replica",
+        "reverse",
+        "note",
+        "review"
+      ],
+      "prompt": "e1a3b3d0d110175136176eb3d21396a4b6a35a78d395772778d5e181a14c6b50",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-4695"
+    },
+    {
+      "base": "1d3327b8e90a186df6972991963a5ae87053259d",
+      "checks": "5202e5b3d5040ac2b7a2af98553ebe3bc4dee29d54c3225daff93d5b6c2791c3",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "4b998c7439e9d8df74cbe0190f2478bff5d943a399197b699aff73c99fa51a48",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "475be530883145183b8f48afd5027ff583df5b776e1e9f9882142645b5b007bb",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "blank",
+        "rule",
+        "replica",
+        "reverse",
+        "review",
+        "nested",
+        "override"
+      ],
+      "prompt": "713d775d0ff8af93f397da8068ced33486db88df3ee235802b6d7e6ba4c4626a",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-17139"
+    },
+    {
+      "base": "33b47e4bd60e2302e42616141e76285038b724d6",
+      "checks": "84f5d225c0f80da6900d28e518dd613760da1c40ffaa4da195ddab828ebee6bc",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "5f74d44ecde85db8ad09f92c076ccc86007d9e65483c8e11229a448bdec7afe5",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "69bd819bf5c9dd8ecd497d07334872301c8d937aea004e1923438795fc24c9da",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 3,
+      "order": [
+        "rule",
+        "nested",
+        "reverse",
+        "replica",
+        "review",
+        "override",
+        "blank"
+      ],
+      "prompt": "5687f5f627e9323530e2b858c76c98b70e5f939b5bafb935c706cd18057b4d02",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-20438"
+    },
+    {
+      "base": "b9179e80d2daa1bb6cba1ffe35ca9e6612e115c9",
+      "checks": "9ed79bdd064f6b14ffd8bf4bbb94050ff6b151d757b32fa65d2bb17e97ca0bed",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "f63666f4e3641802828cbce55e6402eb473fc8db09f378a777dc1c7a0db92729",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "4adc69486fd1b2070e0c8ad18a08c5b5864e793e71654deac90cff4cdae5b10c",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "override",
+        "review",
+        "nested",
+        "blank",
+        "reverse",
+        "replica"
+      ],
+      "prompt": "3b2f1700400c26b7d3d3da67186c51090c048fa6d23f085128ffe1704668d91a",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-19040"
+    },
+    {
+      "base": "b3e26a6c851133b82b50f4b68b53692076574d13",
+      "checks": "7a929c6c4a04e554015b0832d71a05fc4d3a9ae8647d15a36b327943c5bf154e",
+      "counts": [
+        2,
+        10
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "replica",
+        "reverse",
+        "override",
+        "nested",
+        "review",
+        "rule",
+        "blank"
+      ],
+      "prompt": "c562f47f490a4f7996ade5257b6c96fd83026215bb381883f5e7774e250d4dc3",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-7462"
+    },
+    {
+      "base": "9ef28fba5b4d6d0168237c9c005a550e6dc27d81",
+      "checks": "ffd6de87b161c2142c28752fbca36e5f2d9c8a72b882c1f71d2b79a0c9f3cd37",
+      "counts": [
+        1,
+        8
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "15b230931493eb3df2d4c96e56b910791ddb1193fd378a2e3dff72878ac263db",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "9d0011b6a73ec46b88e627ef5fb10077e09ce5c813fa1f389e03425bf34dc04f",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "nested",
+        "reverse",
+        "replica",
+        "override",
+        "review",
+        "blank"
+      ],
+      "prompt": "461a7d9e2d5a79ead32934255cea8a16e6cb19ea187bd23e20f966266f1a88f1",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-15345"
+    },
+    {
+      "base": "7d5329852f19c6ae78c6f6f3d3e41835377bf295",
+      "checks": "cca1017aab0a2a054a5488ca3f93913f6c39eceb4c61ec226ad6aa19e24763df",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "be6a81a90ab0217fdf5094456c14b78bc3204e1e7720f47e0e92adf02250b747",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "2f2b93ba50818e30d3f2e825b9b86c754c386d3efefd0edfa8a4022cadb06fc5",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "rule",
+        "review",
+        "reverse",
+        "replica",
+        "blank",
+        "nested",
+        "override"
+      ],
+      "prompt": "dc93d37549e1bfb00da800d9689523d1eeae35ac432078e1bc2925b9a1747fb6",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-16315"
+    },
+    {
+      "base": "dd528cb2cefc0db8b91a7ff0a2bc87305b976597",
+      "checks": "2547f41eb90cc1d4237ff6336499e34b0d799cf8b7602f2b2ea41f01fa3961b0",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "363e7eaf22465b0466648f11bd160cbc239eaec517aeda6ddf3bcd69399d1b9b",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "38604571bb54acdb144bba93de8b65d424f2ebc9aebb103d8f3663961561fc1a",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "nested",
+        "rule",
+        "blank",
+        "reverse",
+        "replica",
+        "override",
+        "review"
+      ],
+      "prompt": "a94379d3b04251bc769cbb0dd688f4c7bd07a344bdf666590d790280d6b29880",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-15103"
+    },
+    {
+      "base": "999891bd80b3d02dd916731a7a239e1036174885",
+      "checks": "d502345033ed172283ddf3ed5c95d20f8dfb52e15a0551ad493d08d4360c9a67",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "ef7fc0fdd4045b3911130631c64f09e8e682fb6ef5c9ab950703ed235616dccf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "c1a808f4ad3a05fb3e2bd6d202770ed361a18b41ac1d7496ab7a23691ddc9d83",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 3,
+      "order": [
+        "replica",
+        "override",
+        "blank",
+        "reverse",
+        "nested",
+        "rule",
+        "review"
+      ],
+      "prompt": "2b90107b0c737b43a8705be02c1dae5964c8ea67d2bbbc17b9d24dcc78888c1a",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-11734"
+    },
+    {
+      "base": "7cc6cc991e586a6158bb656b8001234ccda25407",
+      "checks": "e5b6a58cfc03def84d6454e85f535af3f367ed5a4bf49e5afd6a380729812180",
+      "counts": [
+        3,
+        6
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "combined",
+        "replica",
+        "note",
+        "stale",
+        "blank",
+        "skill",
+        "reverse",
+        "nested",
+        "enabled",
+        "review",
+        "override"
+      ],
+      "prompt": "063d2c0b7a169cacbd44d515e8bd5a7d31560699e3639f47f5f4a8deb9c491a2",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-6744"
+    },
+    {
+      "base": "b1cb676cf92dd1a48365b731979833375b188bf2",
+      "checks": "c55dfd2d50c06d8dfbebb7e26df4e1ee6193bf527daa4fc554af5289e051a199",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "69bd819bf5c9dd8ecd497d07334872301c8d937aea004e1923438795fc24c9da",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5f74d44ecde85db8ad09f92c076ccc86007d9e65483c8e11229a448bdec7afe5",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "nested",
+        "reverse",
+        "blank",
+        "override",
+        "review",
+        "rule",
+        "replica"
+      ],
+      "prompt": "f2feb746f6655d464aefeb16d502f442339c73b810ff8575053308e32cbc94ae",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-24562"
+    },
+    {
+      "base": "69c7e01e5167a3137c285cb50d1978252bb8bcbf",
+      "checks": "020896b0fbbe725df282f89e260555310b6a4a647f2a68d9e385760497b2fc1a",
+      "counts": [
+        1,
+        9
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "override",
+        "enabled",
+        "rule",
+        "reverse",
+        "stale",
+        "combined",
+        "replica",
+        "skill",
+        "review",
+        "note",
+        "nested",
+        "blank"
+      ],
+      "prompt": "efaaaaee9edff7b65ee90757b3f1b88a5f24201b29a3110a058f813e3dbf7b2d",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-3305"
+    },
+    {
+      "base": "232dbe41c5250eb7d559d40438c4743483e95f15",
+      "checks": "5cc1a592b43d57aac6a0f7de93f7f2f4f04145d722095f19828985f82306d799",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "31f8ffe83c2252de7a84e6268c1207273f7f2003613876e8505817b5634522f7",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "6481c98210a352b47629c0559c9e59c89b37ba8d02e2917113c466e0c61fef64",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "blank",
+        "nested",
+        "reverse",
+        "review",
+        "replica",
+        "override",
+        "rule"
+      ],
+      "prompt": "9480dcf779878e3b25c113d52df4a6146de12db6fa91a974210b2b7e32df6527",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-9658"
+    },
+    {
+      "base": "6bb2b855498b5c68d7cca8cceb710365d58e6048",
+      "checks": "c591c862db17952338a9552d39784437f54599f5943179ce1d5153ed29a66c6b",
+      "counts": [
+        1,
+        7
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "enabled",
+        "note",
+        "reverse",
+        "replica",
+        "review",
+        "blank",
+        "override",
+        "combined",
+        "stale",
+        "skill",
+        "rule",
+        "nested"
+      ],
+      "prompt": "ed544288c4edf484d8df7f03ba4153fec4dd491e0c468b5b11309867382273d9",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-6599"
+    },
+    {
+      "base": "9ed054279aeffd5b1d0642e2d24a8800389de29f",
+      "checks": "33ec4bc7a36f99743676026d69fc80a3765fb8a0c0acdf61b84d9796317741d5",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "override",
+        "nested",
+        "reverse",
+        "rule",
+        "replica",
+        "review",
+        "blank"
+      ],
+      "prompt": "286100990cc10a67612be7b6f7f2e83eca2f729507f53171b0afd67f956ac18c",
+      "repo": "sphinx-doc/sphinx",
+      "target": "steps",
+      "task": "sphinx-doc__sphinx-9591"
+    },
+    {
+      "base": "4b452338f914d4f6b54704222d70ae8a746e3db5",
+      "checks": "780198c2f718056646d1ddbba25f3f06049c50f4e603636e84a4173322b3c40c",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "blank",
+        "override",
+        "review",
+        "nested",
+        "reverse",
+        "rule",
+        "replica"
+      ],
+      "prompt": "662be8610ee8a236b95bc773f9c5c98f98f864d4572a8baeeb636d76b67159c6",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-8638"
+    },
+    {
+      "base": "156a2138db20abc89933121e4ff2ee2ce56a173a",
+      "checks": "aaf804f6135bd184e4b150b16756edab1f65e50c4cf42c0272870e63417ce304",
+      "counts": [
+        5,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "0049e8cfd217aff7b5b0d64d334dc1d6a1df61806acc9d8a0d597a47c6a6b48a",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "1456ff7ad9f5cb8d769b71b41e7d298de9292e17b5c144201463bb3a20a2f8b3",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 3,
+      "order": [
+        "review",
+        "rule",
+        "reverse",
+        "blank",
+        "nested",
+        "override",
+        "replica"
+      ],
+      "prompt": "4bf8905c09a82075a77de102a4d176fbe75fdf694ee5edd504ffad477a855f9d",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-13195"
+    },
+    {
+      "base": "1f8c4d9eb185c16a2c1d881c054f015e1c2eb334",
+      "checks": "a715de19d82ffd89460155fe9251876b13790077788f8b5a62e79a86d2d44af1",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "a81a9a580c696c36a662ded05b5205770177651f97fe80e82563796b0e0ee930",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "f19842d5d62a2aa92d7770d3c6632bd2306c037ce34f732b18ebb1d3e319ad55",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 3,
+      "order": [
+        "stale",
+        "replica",
+        "skill",
+        "nested",
+        "note",
+        "override",
+        "reverse",
+        "enabled",
+        "combined",
+        "blank",
+        "rule",
+        "review"
+      ],
+      "prompt": "ae4fa32ad4b0c76c4f6ef0aeb16bb19d486a1921fab63b84065c43e0bc55fb1b",
+      "repo": "pylint-dev/pylint",
+      "target": "steps",
+      "task": "pylint-dev__pylint-8898"
+    },
+    {
+      "base": "d79be3ed39b76d3e34431873eec16f6dd354ab17",
+      "checks": "ae2cf6711a009ecd7811d2a9f3f087197487e425cf33b06f8e56f5c68fdccc73",
+      "counts": [
+        3,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "2f2b93ba50818e30d3f2e825b9b86c754c386d3efefd0edfa8a4022cadb06fc5",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "be6a81a90ab0217fdf5094456c14b78bc3204e1e7720f47e0e92adf02250b747",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "nested",
+        "override",
+        "rule",
+        "replica",
+        "review",
+        "reverse",
+        "blank"
+      ],
+      "prompt": "2dea63ad9b1d025494d428d95f3e9273d151031710ec1491a420d719a5e088b7",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-14559"
+    },
+    {
+      "base": "57ed10c68057c96491acbd3e62254ccfaf9e3861",
+      "checks": "d5a8968ceedbbe24eb4212039c2844ec79150a0d91e83dd6c0f8822f0707aef7",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "6c3b7d67c4f2efb8a572638e0604db786e052c673a8822913b66b06edba3f07f",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "043b25dca7d107db58de9ef22fb07267421d09d4a649a0e76b03db0eecc73a51",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "blank",
+        "nested",
+        "review",
+        "replica",
+        "override",
+        "rule",
+        "reverse"
+      ],
+      "prompt": "410b778c24933b40ba36010b22e32625f3c63ee11077cbbe1b15321ad8e561f4",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-8551"
+    },
+    {
+      "base": "795747bdb6b8fb7d717d5bbfc2c3316869e66a73",
+      "checks": "3bed2255c9be68f96764d06c8cfe942113865381139bbd80e748499e0d44fa71",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 1,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "1574f092f9dce177595b7824302e1c416e44f413f360c15b1bc65b677be6c367",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "01cbeb6a9c6346bfece613cd1bb101696d4eb37db3a226613c6821532ed5963c",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "replica",
+        "nested",
+        "override",
+        "review",
+        "reverse",
+        "blank",
+        "rule"
+      ],
+      "prompt": "f21985c830b918428bb103d2e9766584fe6a08d20060fdfcc5ee84127984e7a7",
+      "repo": "sphinx-doc/sphinx",
+      "target": "delta",
+      "task": "sphinx-doc__sphinx-8120"
+    },
+    {
+      "base": "6991880109e35c879b71b7d9d9c154baeec12b89",
+      "checks": "e0a6ccba54de703f9de0bfd58e6abef6796c4beadfeeab1c46d1ac4de1f8d105",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "eeb9c12778d700bf3dee968aeef9c5d1907e8c91078a2e33631d93aeb2d3542b",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "ac5a155c29b9b0d5a8dca4204d3c23cfe0b66c3680888e87db864ff37c9b8699",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "review",
+        "override",
+        "nested",
+        "reverse",
+        "replica",
+        "blank",
+        "rule"
+      ],
+      "prompt": "08fd249adbb249390b627af9885ba592b175e6c3c8d3f97faa9660596d571598",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-15561"
+    },
+    {
+      "base": "28d913d3cead6c5646307ffa6540b21d65059dfd",
+      "checks": "1621657a3378e7f0d798a1f66f50c8ac1d25b61d2739a29cf18d768c4921fe18",
+      "counts": [
+        2,
+        10
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "3733e37e69eaa311206c9fab16d796cc024773379b34ba29e4499a017e8b710a",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "017d2fac0155b69aecaf11f6f91cd4230bb2a4f00a11c86a971e93ef0b312218",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "review",
+        "blank",
+        "replica",
+        "nested",
+        "override",
+        "reverse",
+        "rule"
+      ],
+      "prompt": "ac32525edb1760ab36041d419319e611a1b7b1a92cceba2a3d679fb536b3b444",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-15809"
+    },
+    {
+      "base": "537d422942b53bc0a2b6a51968f379c0de07793c",
+      "checks": "a4557a8bbd6be8ae88bd882f33f7395d9d9f38346f50637f042400a156244d61",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 4,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "4afb4840f9da89e5f57ef9f7c18804e299f5440aaeae424ee54ba3ab6b3af89e",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "3f945a11ca7df34522c9fccc410fa99dc3153b77b27f1f503aaf818085d65a02",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "reverse",
+        "override",
+        "blank",
+        "rule",
+        "review",
+        "nested",
+        "replica"
+      ],
+      "prompt": "34e1a4149921cc9295975d6cdb26dfa1728f4c66dbe060926bd14823874d89c8",
+      "repo": "django/django",
+      "target": "delta",
+      "task": "django__django-12741"
+    },
+    {
+      "base": "3f8c8c2377cb8e0daaf8073e8d03ac7d87580813",
+      "checks": "3454519a83c5ed7d8c18b03ebfedb90f063c716ff768dbc43fcb856d6782a513",
+      "counts": [
+        3,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "15b230931493eb3df2d4c96e56b910791ddb1193fd378a2e3dff72878ac263db",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "9d0011b6a73ec46b88e627ef5fb10077e09ce5c813fa1f389e03425bf34dc04f",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "nested",
+        "review",
+        "reverse",
+        "blank",
+        "replica",
+        "override",
+        "rule"
+      ],
+      "prompt": "f74b6797c52e487ebf64071dfb037f16549a03a9af248ab60aa65d0f27b4171a",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-22080"
+    },
+    {
+      "base": "1923822ddf8265199dbd9ef9ce09641d3fd042b9",
+      "checks": "e4a90c91babef4c2864e3fb5da53301629e29f2910978d30b01dd65b6c0bdcb2",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "59ee81849f9ed2d9f3cba2e830a7fc08b533958875972bf899361efce50e97b4",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "ecdfe49f870c37a4597444406fd184b236195e33af6cbc17a95392d63562ee9c",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "replica",
+        "review",
+        "rule",
+        "reverse",
+        "blank",
+        "override",
+        "nested"
+      ],
+      "prompt": "346573a55931c6e116a29c8b8db0256b13ab7b73ef848dbd6a28da47f440a6fd",
+      "repo": "sympy/sympy",
+      "target": "delta",
+      "task": "sympy__sympy-18189"
+    },
+    {
+      "base": "3dff1b98a78f28c953ae2140b69356b8391e399c",
+      "checks": "40534526b666fade416a1f5ccaba9f21021ad28b9b0b308416abee4b01d809f1",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "4adc69486fd1b2070e0c8ad18a08c5b5864e793e71654deac90cff4cdae5b10c",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "f63666f4e3641802828cbce55e6402eb473fc8db09f378a777dc1c7a0db92729",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "override",
+        "reverse",
+        "review",
+        "replica",
+        "rule",
+        "nested",
+        "blank"
+      ],
+      "prompt": "12a0a3c274321e0f6e6249424e7d6babb51b5019bd6080a70ac2ee3e317761ff",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-18698"
+    },
+    {
+      "base": "29c126bb349526b5f1cd78facbe9f25906f18563",
+      "checks": "c2cc198bd3a7d32e5a1dc52f3e8990be1275fb61d32c646ec6b8e1c59578c800",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "be6a81a90ab0217fdf5094456c14b78bc3204e1e7720f47e0e92adf02250b747",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "2f2b93ba50818e30d3f2e825b9b86c754c386d3efefd0edfa8a4022cadb06fc5",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "review",
+        "nested",
+        "rule",
+        "replica",
+        "reverse",
+        "blank",
+        "override"
+      ],
+      "prompt": "4c93418f713c2594c3de0a2c6c647b2946ab074994bab75adf40d0a1bc1e1c16",
+      "repo": "django/django",
+      "target": "steps",
+      "task": "django__django-12325"
+    },
+    {
+      "base": "3c1534944cbd34e8a41bc9e76818018fadefc9a1",
+      "checks": "27d2cbee0df8f8a7cfe23511cfa87873dde91d8417c5b3d71d2d6679bfd778b0",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "173608c7c4def8107010de071e2f3a1ac8a1ad1444b3126d4d498d27faa7f390",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "da6497a02d85523e4a2166c1cdc3e44f2c489cb9292d7655744a05e21771b49e",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "replica",
+        "blank",
+        "enabled",
+        "nested",
+        "note",
+        "rule",
+        "reverse",
+        "override",
+        "combined",
+        "review",
+        "stale",
+        "skill"
+      ],
+      "prompt": "ae9abdb3cb81f06f503a264238ca632b62faa805ff16a66776d40f72bcdf3e3e",
+      "repo": "pytest-dev/pytest",
+      "target": "steps",
+      "task": "pytest-dev__pytest-10356"
+    },
+    {
+      "base": "bdb49c4abfb35554a3c8ce761696ffff3bb837fe",
+      "checks": "20c31b991ff657cd739a7c3cd983931e2455edfaa222a0dca67790bcd626554a",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "8460f8b87732c0866afb33d1c141e9c51902d4dfb2b22d2b42d502a4336681a6",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "aa98c7e80261db333b872242dadf1f486a64caf9acc8f26d1a17e8505a5cc606",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "replica",
+        "blank",
+        "nested",
+        "review",
+        "rule",
+        "override",
+        "reverse"
+      ],
+      "prompt": "c8d7b00d759c61c2386a2ddfb04baf7be303a204d444a2306f80b81ca1d8fec0",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-20154"
+    },
+    {
+      "base": "c4e40d991c28be51de9ac560ce895ac7f9b14924",
+      "checks": "34966d70386a94700ab4b7dda4edaf16061004f1a3303da93e34d62fcaaf036a",
+      "counts": [
+        1,
+        6
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 2,
+      "order": [
+        "replica",
+        "rule",
+        "reverse",
+        "skill",
+        "nested",
+        "enabled",
+        "review",
+        "stale",
+        "override",
+        "note",
+        "blank",
+        "combined"
+      ],
+      "prompt": "c4ee97adf180e0945675ef7d4545eb49042e68d6cfd49548cd5b7758dfc65910",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-6938"
+    },
+    {
+      "base": "73c5b7f4b11a81e971f7d1bb18072e06a87060f4",
+      "checks": "89e9c91f9701d9a87479ae0f067246d9aad743dfe258797c17a82e1f4eb08ca0",
+      "counts": [
+        2,
+        8
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "9c371dac9a19f11f4d471c36043789267f1c3e006239b9a0f803e1e819c48938",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "49d661e132352114fba23873249e0182248cc26a7abd44b86b03def79c075e21",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 2,
+      "order": [
+        "review",
+        "override",
+        "replica",
+        "note",
+        "skill",
+        "nested",
+        "blank",
+        "enabled",
+        "combined",
+        "stale",
+        "reverse",
+        "rule"
+      ],
+      "prompt": "ce8763c33cc883c83d50ef36593bd1a714c9e8ac88b14949b0ba7d03b18def0e",
+      "repo": "pytest-dev/pytest",
+      "target": "steps",
+      "task": "pytest-dev__pytest-5840"
+    },
+    {
+      "base": "6810dee426943c1a2fe85b5002dd0d4cf2246a05",
+      "checks": "f2ae0fd70130408bdff05ef08bf6c7755e263cfec6414aafd6a46231eac1d043",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "2d829f408d618eb671a022331e3ee9fb8fd15e32a0ab82de589e57b4008c8ef9",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "3de1edc77191627c355f5614aefd2d81ff088c7c0a8b05ab1185fa355baa13b7",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "override",
+        "nested",
+        "blank",
+        "replica",
+        "reverse",
+        "review",
+        "rule"
+      ],
+      "prompt": "da938c8acc7248153c2054a7b4f7929dea3fa4abfa9e3d8848bbacf3fe28db5e",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-15017"
+    },
+    {
+      "base": "19ad5889353c7f5f2b65cc2acd346b7a9e95dfcd",
+      "checks": "56d8dc5ad4ae053994b1c1b6f491b183017b9c9465307865a1db0ae7a9709ac1",
+      "counts": [
+        3,
+        12
+      ],
+      "depth": 3,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "173608c7c4def8107010de071e2f3a1ac8a1ad1444b3126d4d498d27faa7f390",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "da6497a02d85523e4a2166c1cdc3e44f2c489cb9292d7655744a05e21771b49e",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "enabled",
+        "stale",
+        "skill",
+        "replica",
+        "reverse",
+        "note",
+        "rule",
+        "review",
+        "override",
+        "combined",
+        "blank",
+        "nested"
+      ],
+      "prompt": "3cc1340e0e2802ac9f6dbe3c1e167043424f4b37613f98414b73f192e7c83c21",
+      "repo": "pytest-dev/pytest",
+      "target": "steps",
+      "task": "pytest-dev__pytest-7324"
+    },
+    {
+      "base": "40cc2ffd7887959157aaf469e09585ec2be7f528",
+      "checks": "c5ee4667a31b4267a299e90a998adfb2c6631e1985c513b275fd5d4c87b40c01",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "dad0380279c22317f269523d271a99dd399b2b5cddb53f9d073765e73be4e536",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "df8350183a3662d3489df7b589609a359e410113999e05bc7310e9a398248e51",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "review",
+        "enabled",
+        "stale",
+        "note",
+        "rule",
+        "override",
+        "skill",
+        "blank",
+        "reverse",
+        "replica",
+        "combined",
+        "nested"
+      ],
+      "prompt": "7ffb225e9dcb1b5645f99c9f38d45196402fa2ec4ec819e2b941e1a875831cdf",
+      "repo": "pylint-dev/pylint",
+      "target": "steps",
+      "task": "pylint-dev__pylint-4970"
+    },
+    {
+      "base": "da9a2b584eb7a6c7e924b2621ed0ddaeca0a7bea",
+      "checks": "a6201f0bc82ea85c62372d7a8a5467a12e3020e61b695189b481c1b1f64b18ab",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "1e76890232e8deff469627f3e246a0ac1cf7cd70caeb7e5e6479d9c94b457f59",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "fc04bac993af8dd0f9f6ea9ab691ea11c8933d13067a18cf09ada3ec6c1c30c0",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "replica",
+        "reverse",
+        "rule",
+        "stale",
+        "skill",
+        "enabled",
+        "review",
+        "nested",
+        "blank",
+        "combined",
+        "override",
+        "note"
+      ],
+      "prompt": "912d01621e74db45fac97e4b38a44e220388ff32c07cf7efba392da2114ebaad",
+      "repo": "pytest-dev/pytest",
+      "target": "delta",
+      "task": "pytest-dev__pytest-10081"
+    },
+    {
+      "base": "684a1d6aa0a6791e20078bc524f97c8906332390",
+      "checks": "5cd7570d4c99be25b8cd91e50a3f33a25d61093c1294dfc7a8374e1628c1c527",
+      "counts": [
+        1,
+        10
+      ],
+      "depth": 1,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "3b75b25138f88fe40c32a00c5be1ac6461ba7c5837ad276990b5fcd5286d1983",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5e8a530e05aa2b07ed6f48e8dcd070a8536eb75e49e76ae07c5e2dcc6db9d388",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "rule",
+        "replica",
+        "note",
+        "reverse",
+        "skill",
+        "override",
+        "stale",
+        "combined",
+        "blank",
+        "review",
+        "nested",
+        "enabled"
+      ],
+      "prompt": "15d4b889aeec2961dd17f9ff1985a488a6fab13a9876a5c2efa76e6eca6f3320",
+      "repo": "pylint-dev/pylint",
+      "target": "delta",
+      "task": "pylint-dev__pylint-7277"
+    },
+    {
+      "base": "88664e6e0b781d0a8b5347896af74b555e92891e",
+      "checks": "ed1ac441b232ff603a3f92141d809cc00b53ad222bf5b07f2ad84e2cb3653785",
+      "counts": [
+        1,
+        4
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "nested": "1e166d01d43d539ffdb3bf7850b7a5128d9418b53dc345774f67fdf06b7a2cb5",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "ffdaed83f1dbcb7524546da0c9a5f835b98552c71e2854bec6d240182f6cc1f8",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "review",
+        "reverse",
+        "blank",
+        "nested",
+        "override",
+        "rule",
+        "replica"
+      ],
+      "prompt": "47d8a168e91cffe6060e64ea4af4a31e7b1253b30f0c79b557859ce5ec6caf20",
+      "repo": "sympy/sympy",
+      "target": "steps",
+      "task": "sympy__sympy-23950"
+    },
+    {
+      "base": "7c4e2ac83f7b4306296ff9b7b51aaf016e5ad614",
+      "checks": "82af96dde17d3d9aa138c51c6d1ebf2dea04865a96dac595d81e43c866402337",
+      "counts": [
+        1,
+        10
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "note",
+        "stale",
+        "replica",
+        "blank",
+        "reverse",
+        "combined",
+        "rule",
+        "enabled",
+        "review",
+        "nested",
+        "skill",
+        "override"
+      ],
+      "prompt": "9011a216b528caf4600dcc37b2084ab2f6aec9c1f9ff941a5d1846e46e7b525f",
+      "repo": "pydata/xarray",
+      "target": "steps",
+      "task": "pydata__xarray-2905"
+    },
+    {
+      "base": "19b088636eb7d3f65ab7a1046ac672e0689371d8",
+      "checks": "cbb83cb05a6c6832b6d9693c014a8e687897500c730e008a24579adb039c8e0f",
+      "counts": [
+        2,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "3a92adbd5c0afee7be48aa51d477754782f35e6d4b8b3b702ca5d3fc1181c847",
+        "enabled": "f10821421a4ccde65cd5d25242b9a2bd9709ad487626d87a88e9b4688525bd47",
+        "nested": "4d10fef9930f1c6eae720fbef76e886fcf4bb71a9fe6ff171d808490bced082c",
+        "note": "2586ce25f55956a1f066982d316dde39740edf8bdb152ed4d637b84ef1de2aac",
+        "override": "c7691cf29d4cbc834b0ae79c690e0f2c800a4ca0c9a3a1fd8cbd7c52c2394b3c",
+        "replica": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "reverse": "5cb722940deb275ba8655f4ddbf4217fb15be286a65d081e25317a9e93981d10",
+        "review": "65eb66c09183ee312690b71e644aa1de2cb2b40ba37ea1f991251c5562923233",
+        "rule": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc",
+        "skill": "be7f7db21cc4b1f628be5209f4d6eb8584b2b00c0763e2c271987757dcaf34a1",
+        "stale": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5"
+      },
+      "first": "delta",
+      "modules": 1,
+      "order": [
+        "note",
+        "nested",
+        "stale",
+        "skill",
+        "enabled",
+        "blank",
+        "override",
+        "review",
+        "rule",
+        "reverse",
+        "combined",
+        "replica"
+      ],
+      "prompt": "49fb9759bf3c6aeb9c6821b3d88421810c175a6455139c40ec3d1cacbae3ad61",
+      "repo": "pydata/xarray",
+      "target": "delta",
+      "task": "pydata__xarray-4075"
+    },
+    {
+      "base": "7ee9ceb71e868944a46e1ff00b506772a53a4f1d",
+      "checks": "1ab2f4843b884e99369c1de6ed12dfb24d9ddfbce86cb370ae2b29e3a2777edf",
+      "counts": [
+        1,
+        12
+      ],
+      "depth": 2,
+      "files": {
+        "blank": "7a38905296006c575d7d45d1d881690a3ee87361ed67ce64642e2504482da818",
+        "combined": "418596dab0f06a02454779a34fba0e4c1816e1dd5784121fc1e9a3470c178bce",
+        "enabled": "be1da31b5a244f0680262e367b934aebd8f0ae86b07c6cdbe2ecda3f21ec9272",
+        "nested": "d8c8bc8b9c5ac7076713f847da45b72373efd05671df04510edaece7443800f6",
+        "note": "ead6d7674c72bd55cc83520b3522e1d5a5df9358af283f0f5dfdac49646153bf",
+        "override": "12904486e6f3f03b5edc39cd30549ca1ddd3e5ebf8675cd017c1646e4531ad15",
+        "replica": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "reverse": "62a4e99bf5e68e4c897d460ea7af0372a0080b8d0fc71470d0f150926ef2b623",
+        "review": "0375ed7b629c2bed222d0d438c7341c4c2e41c5b602a9d579c08aee3ea64bb44",
+        "rule": "d25ac6fe2e566352155249deeb92348e6264e94f6fe062655a1a143c3e9864f5",
+        "skill": "f5c55b28f15c4057deb68fa8ae02c8ca49dc3e158a06f96caed70bc1cfcbde95",
+        "stale": "533e6071adb1fc1623b5bd88c083722e28a3e463f42c4ecd6587492cc28471dc"
+      },
+      "first": "steps",
+      "modules": 1,
+      "order": [
+        "reverse",
+        "review",
+        "blank",
+        "rule",
+        "note",
+        "stale",
+        "enabled",
+        "skill",
+        "override",
+        "combined",
+        "nested",
+        "replica"
+      ],
+      "prompt": "0146c28b8b0fe98ef45bef9082d37863f7c6b14ce1f7a472b6c3a5c64414b106",
+      "repo": "pallets/flask",
+      "target": "steps",
+      "task": "pallets__flask-5014"
+    }
+  ],
+  "upstream": "cb8934c56fc5c505436fdc4d43360600460cfbf2c3aa2348691ee53afece59a9"
+}
