@@ -93,3 +93,13 @@ A separate table reports only observed pairs, using eight or four projects. Miss
 can be related to the selected tasks. The bounds require no missing-at-random assumption.
 They do not imply simultaneous attainability across endpoints or across contrasts, or
 a population effect beyond the fixed frame.
+
+### Receiver arithmetic after inspecting the final counts
+
+We noticed that Blank consistently returned the key listed first. As a post hoc check we
+stratified the absolute counts by the target's position for four comparisons. In each arm
+the number delivered equals the number passing minus passing proposals with the wrong key.
+Subtract this identity between arms. It separates a difference in normalized passes from
+a difference in passing proposals lost at the receiver. The identity is exact for fixed
+responses. It is neither a causal mediation analysis nor a prediction of responses to a
+different prompt or a relaxed contract.

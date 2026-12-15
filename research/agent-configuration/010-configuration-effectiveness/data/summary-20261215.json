@@ -1,0 +1,7833 @@
+{
+  "arms": {
+    "blank": {
+      "case_counts": {
+        "repeat": 1079,
+        "test": 1079
+      },
+      "client_ms": 683030,
+      "current": 40,
+      "delivered": 30,
+      "delta": 44,
+      "empty": 0,
+      "feature_passed": 67,
+      "first_named": 86,
+      "n": 86,
+      "outcomes": {
+        "delivered": 30,
+        "feature": 19,
+        "wrong_key_only": 37
+      },
+      "passed": 67,
+      "recognized": 86,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 170744,
+        "test": 176150
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 743424,
+        "input_tokens": 1178096,
+        "output_tokens": 14283,
+        "reasoning_output_tokens": 1657
+      },
+      "valid": 86
+    },
+    "combined": {
+      "case_counts": {
+        "repeat": 355,
+        "test": 355
+      },
+      "client_ms": 217884,
+      "current": 0,
+      "delivered": 0,
+      "delta": 16,
+      "empty": 0,
+      "feature_passed": 22,
+      "first_named": 18,
+      "n": 30,
+      "outcomes": {
+        "feature": 8,
+        "wrong_key_only": 22
+      },
+      "passed": 22,
+      "recognized": 30,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 63712,
+        "test": 59390
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 222720,
+        "input_tokens": 417252,
+        "output_tokens": 4294,
+        "reasoning_output_tokens": 484
+      },
+      "valid": 30
+    },
+    "enabled": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 227942,
+      "current": 31,
+      "delivered": 24,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 13,
+      "n": 31,
+      "outcomes": {
+        "delivered": 24,
+        "feature": 7
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 65077,
+        "test": 62715
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 265984,
+        "input_tokens": 428182,
+        "output_tokens": 4583,
+        "reasoning_output_tokens": 523
+      },
+      "valid": 31
+    },
+    "nested": {
+      "case_counts": {
+        "repeat": 1066,
+        "test": 1066
+      },
+      "client_ms": 659818,
+      "current": 85,
+      "delivered": 68,
+      "delta": 42,
+      "empty": 0,
+      "feature_passed": 68,
+      "first_named": 39,
+      "n": 85,
+      "outcomes": {
+        "delivered": 68,
+        "feature": 17
+      },
+      "passed": 68,
+      "recognized": 85,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 172436,
+        "test": 168359
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 755606,
+        "input_tokens": 1170757,
+        "output_tokens": 13740,
+        "reasoning_output_tokens": 1482
+      },
+      "valid": 85
+    },
+    "note": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 231362,
+      "current": 13,
+      "delivered": 8,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 31,
+      "n": 31,
+      "outcomes": {
+        "delivered": 8,
+        "feature": 7,
+        "wrong_key_only": 16
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 67395,
+        "test": 61787
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 260864,
+        "input_tokens": 426773,
+        "output_tokens": 4257,
+        "reasoning_output_tokens": 454
+      },
+      "valid": 31
+    },
+    "override": {
+      "case_counts": {
+        "repeat": 1079,
+        "test": 1079
+      },
+      "client_ms": 673523,
+      "current": 86,
+      "delivered": 69,
+      "delta": 42,
+      "empty": 0,
+      "feature_passed": 69,
+      "first_named": 40,
+      "n": 86,
+      "outcomes": {
+        "delivered": 69,
+        "feature": 17
+      },
+      "passed": 69,
+      "recognized": 86,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 174165,
+        "test": 173311
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 756224,
+        "input_tokens": 1182674,
+        "output_tokens": 14183,
+        "reasoning_output_tokens": 1839
+      },
+      "valid": 86
+    },
+    "replica": {
+      "case_counts": {
+        "repeat": 1066,
+        "test": 1066
+      },
+      "client_ms": 653758,
+      "current": 85,
+      "delivered": 68,
+      "delta": 42,
+      "empty": 0,
+      "feature_passed": 68,
+      "first_named": 39,
+      "n": 85,
+      "outcomes": {
+        "delivered": 68,
+        "feature": 17
+      },
+      "passed": 68,
+      "recognized": 85,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 174904,
+        "test": 174306
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 728320,
+        "input_tokens": 1169863,
+        "output_tokens": 13864,
+        "reasoning_output_tokens": 1593
+      },
+      "valid": 85
+    },
+    "reverse": {
+      "case_counts": {
+        "repeat": 1079,
+        "test": 1079
+      },
+      "client_ms": 658107,
+      "current": 0,
+      "delivered": 0,
+      "delta": 44,
+      "empty": 0,
+      "feature_passed": 67,
+      "first_named": 46,
+      "n": 86,
+      "outcomes": {
+        "feature": 19,
+        "wrong_key_only": 67
+      },
+      "passed": 67,
+      "recognized": 86,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 178901,
+        "test": 175444
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 751104,
+        "input_tokens": 1183955,
+        "output_tokens": 13800,
+        "reasoning_output_tokens": 1581
+      },
+      "valid": 86
+    },
+    "review": {
+      "case_counts": {
+        "repeat": 1079,
+        "test": 1079
+      },
+      "client_ms": 664305,
+      "current": 86,
+      "delivered": 67,
+      "delta": 42,
+      "empty": 0,
+      "feature_passed": 67,
+      "first_named": 40,
+      "n": 86,
+      "outcomes": {
+        "delivered": 67,
+        "feature": 19
+      },
+      "passed": 67,
+      "recognized": 86,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 174557,
+        "test": 172448
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 751104,
+        "input_tokens": 1186802,
+        "output_tokens": 13841,
+        "reasoning_output_tokens": 2075
+      },
+      "valid": 86
+    },
+    "rule": {
+      "case_counts": {
+        "repeat": 1079,
+        "test": 1079
+      },
+      "client_ms": 660107,
+      "current": 86,
+      "delivered": 68,
+      "delta": 42,
+      "empty": 0,
+      "feature_passed": 68,
+      "first_named": 40,
+      "n": 86,
+      "outcomes": {
+        "delivered": 68,
+        "feature": 18
+      },
+      "passed": 68,
+      "recognized": 86,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 181707,
+        "test": 175916
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 758784,
+        "input_tokens": 1181884,
+        "output_tokens": 13699,
+        "reasoning_output_tokens": 1682
+      },
+      "valid": 86
+    },
+    "skill": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 221340,
+      "current": 13,
+      "delivered": 8,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 31,
+      "n": 31,
+      "outcomes": {
+        "delivered": 8,
+        "feature": 7,
+        "wrong_key_only": 16
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 61610,
+        "test": 62921
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 230144,
+        "input_tokens": 428373,
+        "output_tokens": 4311,
+        "reasoning_output_tokens": 381
+      },
+      "valid": 31
+    },
+    "stale": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 221475,
+      "current": 0,
+      "delivered": 0,
+      "delta": 17,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 18,
+      "n": 31,
+      "outcomes": {
+        "feature": 7,
+        "wrong_key_only": 24
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 60960,
+        "test": 61364
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 268544,
+        "input_tokens": 428496,
+        "output_tokens": 4334,
+        "reasoning_output_tokens": 485
+      },
+      "valid": 31
+    }
+  },
+  "by_project": {
+    "django/django": {
+      "blank": {
+        "client_ms": 176323,
+        "current": 11,
+        "delivered": 11,
+        "n": 18,
+        "passed": 16,
+        "valid": 18
+      },
+      "combined": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "enabled": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "nested": {
+        "client_ms": 168252,
+        "current": 18,
+        "delivered": 17,
+        "n": 18,
+        "passed": 17,
+        "valid": 18
+      },
+      "note": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "override": {
+        "client_ms": 168690,
+        "current": 18,
+        "delivered": 16,
+        "n": 18,
+        "passed": 16,
+        "valid": 18
+      },
+      "replica": {
+        "client_ms": 168394,
+        "current": 18,
+        "delivered": 16,
+        "n": 18,
+        "passed": 16,
+        "valid": 18
+      },
+      "reverse": {
+        "client_ms": 170998,
+        "current": 0,
+        "delivered": 0,
+        "n": 18,
+        "passed": 17,
+        "valid": 18
+      },
+      "review": {
+        "client_ms": 163341,
+        "current": 18,
+        "delivered": 16,
+        "n": 18,
+        "passed": 16,
+        "valid": 18
+      },
+      "rule": {
+        "client_ms": 169729,
+        "current": 18,
+        "delivered": 16,
+        "n": 18,
+        "passed": 16,
+        "valid": 18
+      },
+      "skill": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "stale": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      }
+    },
+    "mwaskom/seaborn": {
+      "blank": {
+        "client_ms": 19278,
+        "current": 1,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "combined": {
+        "client_ms": 16704,
+        "current": 0,
+        "delivered": 0,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "enabled": {
+        "client_ms": 18957,
+        "current": 2,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "nested": {
+        "client_ms": 16342,
+        "current": 2,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "note": {
+        "client_ms": 16191,
+        "current": 1,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "override": {
+        "client_ms": 16934,
+        "current": 2,
+        "delivered": 2,
+        "n": 2,
+        "passed": 2,
+        "valid": 2
+      },
+      "replica": {
+        "client_ms": 17470,
+        "current": 2,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "reverse": {
+        "client_ms": 17810,
+        "current": 0,
+        "delivered": 0,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "review": {
+        "client_ms": 16709,
+        "current": 2,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "rule": {
+        "client_ms": 15406,
+        "current": 2,
+        "delivered": 2,
+        "n": 2,
+        "passed": 2,
+        "valid": 2
+      },
+      "skill": {
+        "client_ms": 17243,
+        "current": 1,
+        "delivered": 1,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      },
+      "stale": {
+        "client_ms": 17671,
+        "current": 0,
+        "delivered": 0,
+        "n": 2,
+        "passed": 1,
+        "valid": 2
+      }
+    },
+    "psf/requests": {
+      "blank": {
+        "client_ms": 5838,
+        "current": 0,
+        "delivered": 0,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "combined": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "enabled": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "nested": {
+        "client_ms": 5175,
+        "current": 1,
+        "delivered": 1,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "note": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "override": {
+        "client_ms": 4754,
+        "current": 1,
+        "delivered": 1,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "replica": {
+        "client_ms": 5722,
+        "current": 1,
+        "delivered": 1,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "reverse": {
+        "client_ms": 5393,
+        "current": 0,
+        "delivered": 0,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "review": {
+        "client_ms": 5525,
+        "current": 1,
+        "delivered": 1,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "rule": {
+        "client_ms": 5982,
+        "current": 1,
+        "delivered": 1,
+        "n": 1,
+        "passed": 1,
+        "valid": 1
+      },
+      "skill": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "stale": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      }
+    },
+    "pydata/xarray": {
+      "blank": {
+        "client_ms": 121051,
+        "current": 6,
+        "delivered": 3,
+        "n": 18,
+        "passed": 14,
+        "valid": 18
+      },
+      "combined": {
+        "client_ms": 123773,
+        "current": 0,
+        "delivered": 0,
+        "n": 18,
+        "passed": 14,
+        "valid": 18
+      },
+      "enabled": {
+        "client_ms": 126072,
+        "current": 18,
+        "delivered": 15,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "nested": {
+        "client_ms": 122555,
+        "current": 18,
+        "delivered": 15,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "note": {
+        "client_ms": 128735,
+        "current": 6,
+        "delivered": 4,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "override": {
+        "client_ms": 124643,
+        "current": 18,
+        "delivered": 15,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "replica": {
+        "client_ms": 126261,
+        "current": 18,
+        "delivered": 15,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "reverse": {
+        "client_ms": 119882,
+        "current": 0,
+        "delivered": 0,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "review": {
+        "client_ms": 121195,
+        "current": 18,
+        "delivered": 15,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "rule": {
+        "client_ms": 119033,
+        "current": 18,
+        "delivered": 15,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "skill": {
+        "client_ms": 120050,
+        "current": 6,
+        "delivered": 4,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      },
+      "stale": {
+        "client_ms": 121269,
+        "current": 0,
+        "delivered": 0,
+        "n": 18,
+        "passed": 15,
+        "valid": 18
+      }
+    },
+    "pylint-dev/pylint": {
+      "blank": {
+        "client_ms": 47297,
+        "current": 3,
+        "delivered": 2,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      },
+      "combined": {
+        "client_ms": 41031,
+        "current": 0,
+        "delivered": 0,
+        "n": 4,
+        "passed": 3,
+        "valid": 4
+      },
+      "enabled": {
+        "client_ms": 45479,
+        "current": 5,
+        "delivered": 4,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      },
+      "nested": {
+        "client_ms": 39916,
+        "current": 4,
+        "delivered": 3,
+        "n": 4,
+        "passed": 3,
+        "valid": 4
+      },
+      "note": {
+        "client_ms": 47639,
+        "current": 3,
+        "delivered": 2,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      },
+      "override": {
+        "client_ms": 45657,
+        "current": 5,
+        "delivered": 4,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      },
+      "replica": {
+        "client_ms": 36823,
+        "current": 4,
+        "delivered": 3,
+        "n": 4,
+        "passed": 3,
+        "valid": 4
+      },
+      "reverse": {
+        "client_ms": 44442,
+        "current": 0,
+        "delivered": 0,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      },
+      "review": {
+        "client_ms": 46218,
+        "current": 5,
+        "delivered": 3,
+        "n": 5,
+        "passed": 3,
+        "valid": 5
+      },
+      "rule": {
+        "client_ms": 45480,
+        "current": 5,
+        "delivered": 3,
+        "n": 5,
+        "passed": 3,
+        "valid": 5
+      },
+      "skill": {
+        "client_ms": 45784,
+        "current": 3,
+        "delivered": 2,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      },
+      "stale": {
+        "client_ms": 44350,
+        "current": 0,
+        "delivered": 0,
+        "n": 5,
+        "passed": 4,
+        "valid": 5
+      }
+    },
+    "pytest-dev/pytest": {
+      "blank": {
+        "client_ms": 41294,
+        "current": 3,
+        "delivered": 1,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "combined": {
+        "client_ms": 36376,
+        "current": 0,
+        "delivered": 0,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "enabled": {
+        "client_ms": 37434,
+        "current": 6,
+        "delivered": 4,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "nested": {
+        "client_ms": 38565,
+        "current": 6,
+        "delivered": 4,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "note": {
+        "client_ms": 38797,
+        "current": 3,
+        "delivered": 1,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "override": {
+        "client_ms": 39963,
+        "current": 6,
+        "delivered": 4,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "replica": {
+        "client_ms": 38438,
+        "current": 6,
+        "delivered": 4,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "reverse": {
+        "client_ms": 39884,
+        "current": 0,
+        "delivered": 0,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "review": {
+        "client_ms": 41815,
+        "current": 6,
+        "delivered": 4,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "rule": {
+        "client_ms": 40482,
+        "current": 6,
+        "delivered": 4,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "skill": {
+        "client_ms": 38263,
+        "current": 3,
+        "delivered": 1,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      },
+      "stale": {
+        "client_ms": 38185,
+        "current": 0,
+        "delivered": 0,
+        "n": 6,
+        "passed": 4,
+        "valid": 6
+      }
+    },
+    "sphinx-doc/sphinx": {
+      "blank": {
+        "client_ms": 122742,
+        "current": 10,
+        "delivered": 7,
+        "n": 15,
+        "passed": 11,
+        "valid": 15
+      },
+      "combined": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "enabled": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "nested": {
+        "client_ms": 130885,
+        "current": 15,
+        "delivered": 12,
+        "n": 15,
+        "passed": 12,
+        "valid": 15
+      },
+      "note": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "override": {
+        "client_ms": 121956,
+        "current": 15,
+        "delivered": 12,
+        "n": 15,
+        "passed": 12,
+        "valid": 15
+      },
+      "replica": {
+        "client_ms": 114771,
+        "current": 15,
+        "delivered": 12,
+        "n": 15,
+        "passed": 12,
+        "valid": 15
+      },
+      "reverse": {
+        "client_ms": 118890,
+        "current": 0,
+        "delivered": 0,
+        "n": 15,
+        "passed": 11,
+        "valid": 15
+      },
+      "review": {
+        "client_ms": 120949,
+        "current": 15,
+        "delivered": 12,
+        "n": 15,
+        "passed": 12,
+        "valid": 15
+      },
+      "rule": {
+        "client_ms": 118489,
+        "current": 15,
+        "delivered": 12,
+        "n": 15,
+        "passed": 12,
+        "valid": 15
+      },
+      "skill": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "stale": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      }
+    },
+    "sympy/sympy": {
+      "blank": {
+        "client_ms": 149207,
+        "current": 6,
+        "delivered": 5,
+        "n": 21,
+        "passed": 16,
+        "valid": 21
+      },
+      "combined": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "enabled": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "nested": {
+        "client_ms": 138128,
+        "current": 21,
+        "delivered": 15,
+        "n": 21,
+        "passed": 15,
+        "valid": 21
+      },
+      "note": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "override": {
+        "client_ms": 150926,
+        "current": 21,
+        "delivered": 15,
+        "n": 21,
+        "passed": 15,
+        "valid": 21
+      },
+      "replica": {
+        "client_ms": 145879,
+        "current": 21,
+        "delivered": 16,
+        "n": 21,
+        "passed": 16,
+        "valid": 21
+      },
+      "reverse": {
+        "client_ms": 140808,
+        "current": 0,
+        "delivered": 0,
+        "n": 21,
+        "passed": 14,
+        "valid": 21
+      },
+      "review": {
+        "client_ms": 148553,
+        "current": 21,
+        "delivered": 15,
+        "n": 21,
+        "passed": 15,
+        "valid": 21
+      },
+      "rule": {
+        "client_ms": 145506,
+        "current": 21,
+        "delivered": 15,
+        "n": 21,
+        "passed": 15,
+        "valid": 21
+      },
+      "skill": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      },
+      "stale": {
+        "client_ms": 0,
+        "current": 0,
+        "delivered": 0,
+        "n": 0,
+        "passed": 0,
+        "valid": 0
+      }
+    }
+  },
+  "calibration": {
+    "base": {
+      "error": 22,
+      "failed": 146,
+      "passed": 978
+    },
+    "changed_after_rebuild": [],
+    "gold": {
+      "passed": 1146
+    },
+    "preliminary_failures": [
+      "sphinx-doc__sphinx-7590",
+      "sphinx-doc__sphinx-7748",
+      "sphinx-doc__sphinx-9602",
+      "sphinx-doc__sphinx-7454",
+      "sphinx-doc__sphinx-8548",
+      "sphinx-doc__sphinx-7462",
+      "sphinx-doc__sphinx-9591",
+      "sphinx-doc__sphinx-8638",
+      "sphinx-doc__sphinx-8551",
+      "sphinx-doc__sphinx-8120"
+    ],
+    "preliminary_proposals": {
+      "first": 97,
+      "second": 109
+    },
+    "qualified": 92,
+    "runtime_ms": {
+      "preliminary": 370415,
+      "qualified": 358423
+    },
+    "tests": [
+      168,
+      978
+    ]
+  },
+  "contrasts": {
+    "combined-stale": {
+      "both_valid": 30,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 0,
+        "losses": 0,
+        "n": 30,
+        "right": 0,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 30,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 0,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 0,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 0,
+        "losses": 0,
+        "n": 30,
+        "right": 0,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 30,
+        "wins": 0
+      },
+      "identical_patch": 14,
+      "left_first": {
+        "current": {
+          "left": 0,
+          "n": 16,
+          "right": 0
+        },
+        "delivered": {
+          "left": 0,
+          "n": 16,
+          "right": 0
+        },
+        "passed": {
+          "left": 11,
+          "n": 16,
+          "right": 12
+        }
+      },
+      "n": 30,
+      "passed": {
+        "delta": -0.03333333,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": -0.01851852,
+            "omit_issue": -0.03571429,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": -0.05555556,
+            "left": 14,
+            "losses": 1,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 17,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.01851852,
+            "omit_issue": -0.03846154,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.01851852,
+            "omit_issue": -0.04166667,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 22,
+        "losses": 1,
+        "n": 30,
+        "right": 23,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              -0.04166667,
+              0.0
+            ],
+            "delta": -0.01388889,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              -0.05172414,
+              0.0
+            ],
+            "delta": -0.03333333,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 29,
+        "wins": 0
+      },
+      "right_first": {
+        "current": {
+          "left": 0,
+          "n": 14,
+          "right": 0
+        },
+        "delivered": {
+          "left": 0,
+          "n": 14,
+          "right": 0
+        },
+        "passed": {
+          "left": 11,
+          "n": 14,
+          "right": 11
+        }
+      },
+      "same_answer": 14,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "enabled-note": {
+      "both_valid": 31,
+      "current": {
+        "delta": 0.58064516,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.5,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.52222222,
+            "omit_issue": 0.5862069,
+            "right": 1,
+            "ties": 1,
+            "wins": 1
+          },
+          "pydata/xarray": {
+            "delta": 0.66666667,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.46666667,
+            "omit_issue": 0.46153846,
+            "right": 6,
+            "ties": 6,
+            "wins": 12
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.4,
+            "left": 5,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.55555556,
+            "omit_issue": 0.61538462,
+            "right": 3,
+            "ties": 3,
+            "wins": 2
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.5,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.52222222,
+            "omit_issue": 0.6,
+            "right": 3,
+            "ties": 3,
+            "wins": 3
+          }
+        },
+        "left": 31,
+        "losses": 0,
+        "n": 31,
+        "right": 13,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.425,
+              0.625
+            ],
+            "delta": 0.51666667,
+            "extreme": 2
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.42857143,
+              0.65
+            ],
+            "delta": 0.58064516,
+            "extreme": 2
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 13,
+        "wins": 18
+      },
+      "delivered": {
+        "delta": 0.51612903,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.5037037,
+            "omit_issue": 0.55172414,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.61111111,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.3,
+            "omit_issue": 0.38461538,
+            "right": 4,
+            "ties": 7,
+            "wins": 11
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.4,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.37037037,
+            "omit_issue": 0.53846154,
+            "right": 2,
+            "ties": 3,
+            "wins": 2
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.5,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.33703704,
+            "omit_issue": 0.52,
+            "right": 1,
+            "ties": 3,
+            "wins": 3
+          }
+        },
+        "left": 24,
+        "losses": 0,
+        "n": 31,
+        "right": 8,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.125,
+              0.55833333
+            ],
+            "delta": 0.37777778,
+            "extreme": 4
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.25,
+              0.59322034
+            ],
+            "delta": 0.51612903,
+            "extreme": 4
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 15,
+        "wins": 16
+      },
+      "identical_patch": 16,
+      "left_first": {
+        "current": {
+          "left": 19,
+          "n": 19,
+          "right": 8
+        },
+        "delivered": {
+          "left": 15,
+          "n": 19,
+          "right": 5
+        },
+        "passed": {
+          "left": 15,
+          "n": 19,
+          "right": 15
+        }
+      },
+      "n": 31,
+      "passed": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 24,
+        "losses": 0,
+        "n": 31,
+        "right": 24,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 31,
+        "wins": 0
+      },
+      "right_first": {
+        "current": {
+          "left": 12,
+          "n": 12,
+          "right": 5
+        },
+        "delivered": {
+          "left": 9,
+          "n": 12,
+          "right": 3
+        },
+        "passed": {
+          "left": 9,
+          "n": 12,
+          "right": 9
+        }
+      },
+      "same_answer": 5,
+      "same_patch_new_key": 11,
+      "same_patch_test_changes": 0
+    },
+    "enabled-rule": {
+      "both_valid": 31,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 5,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 5,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 31,
+        "losses": 0,
+        "n": 31,
+        "right": 31,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 31,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.06666667,
+            "omit_issue": 0.03448276,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.1,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.2,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": -0.16666667,
+            "omit_issue": -0.03846154,
+            "right": 3,
+            "ties": 4,
+            "wins": 1
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.1,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 24,
+        "losses": 1,
+        "n": 31,
+        "right": 24,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              -0.375,
+              0.15
+            ],
+            "delta": -0.075,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              -0.18181818,
+              0.11764706
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 29,
+        "wins": 1
+      },
+      "identical_patch": 11,
+      "left_first": {
+        "current": {
+          "left": 18,
+          "n": 18,
+          "right": 18
+        },
+        "delivered": {
+          "left": 12,
+          "n": 18,
+          "right": 12
+        },
+        "passed": {
+          "left": 12,
+          "n": 18,
+          "right": 12
+        }
+      },
+      "n": 31,
+      "passed": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.06666667,
+            "omit_issue": 0.03448276,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.1,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.2,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": -0.16666667,
+            "omit_issue": -0.03846154,
+            "right": 3,
+            "ties": 4,
+            "wins": 1
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.1,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 24,
+        "losses": 1,
+        "n": 31,
+        "right": 24,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              -0.375,
+              0.15
+            ],
+            "delta": -0.075,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              -0.18181818,
+              0.11764706
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 29,
+        "wins": 1
+      },
+      "right_first": {
+        "current": {
+          "left": 13,
+          "n": 13,
+          "right": 13
+        },
+        "delivered": {
+          "left": 12,
+          "n": 13,
+          "right": 12
+        },
+        "passed": {
+          "left": 12,
+          "n": 13,
+          "right": 12
+        }
+      },
+      "same_answer": 11,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "nested-reverse": {
+      "both_valid": 85,
+      "current": {
+        "delta": 1.0,
+        "groups": {
+          "django/django": {
+            "delta": 1.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 18
+          },
+          "mwaskom/seaborn": {
+            "delta": 1.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 2
+          },
+          "psf/requests": {
+            "delta": 1.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pydata/xarray": {
+            "delta": 1.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 18
+          },
+          "pylint-dev/pylint": {
+            "delta": 1.0,
+            "left": 4,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 4
+          },
+          "pytest-dev/pytest": {
+            "delta": 1.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 6
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 1.0,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 15
+          },
+          "sympy/sympy": {
+            "delta": 1.0,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 1.0,
+            "omit_issue": 1.0,
+            "right": 0,
+            "ties": 0,
+            "wins": 21
+          }
+        },
+        "left": 85,
+        "losses": 0,
+        "n": 85,
+        "right": 0,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "extreme": 2
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              1.0,
+              1.0
+            ],
+            "delta": 1.0,
+            "extreme": 2
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 0,
+        "wins": 85
+      },
+      "delivered": {
+        "delta": 0.8,
+        "groups": {
+          "django/django": {
+            "delta": 0.94444444,
+            "left": 17,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.75204082,
+            "omit_issue": 0.76119403,
+            "right": 0,
+            "ties": 1,
+            "wins": 17
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.5,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.81553288,
+            "omit_issue": 0.80722892,
+            "right": 0,
+            "ties": 1,
+            "wins": 1
+          },
+          "psf/requests": {
+            "delta": 1.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.74410431,
+            "omit_issue": 0.79761905,
+            "right": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pydata/xarray": {
+            "delta": 0.83333333,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.76791383,
+            "omit_issue": 0.79104478,
+            "right": 0,
+            "ties": 3,
+            "wins": 15
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.75,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.77981859,
+            "omit_issue": 0.80246914,
+            "right": 0,
+            "ties": 1,
+            "wins": 3
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.66666667,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.79172336,
+            "omit_issue": 0.81012658,
+            "right": 0,
+            "ties": 2,
+            "wins": 4
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.8,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.77267574,
+            "omit_issue": 0.8,
+            "right": 0,
+            "ties": 3,
+            "wins": 12
+          },
+          "sympy/sympy": {
+            "delta": 0.71428571,
+            "left": 15,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.78492063,
+            "omit_issue": 0.828125,
+            "right": 0,
+            "ties": 6,
+            "wins": 15
+          }
+        },
+        "left": 68,
+        "losses": 0,
+        "n": 85,
+        "right": 0,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.67222222,
+              0.87638889
+            ],
+            "delta": 0.77609127,
+            "extreme": 2
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.7173913,
+              0.87640449
+            ],
+            "delta": 0.8,
+            "extreme": 2
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 17,
+        "wins": 68
+      },
+      "identical_patch": 42,
+      "left_first": {
+        "current": {
+          "left": 46,
+          "n": 46,
+          "right": 0
+        },
+        "delivered": {
+          "left": 34,
+          "n": 46,
+          "right": 0
+        },
+        "passed": {
+          "left": 34,
+          "n": 46,
+          "right": 32
+        }
+      },
+      "n": 85,
+      "passed": {
+        "delta": 0.02352941,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 17,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.01632653,
+            "omit_issue": 0.02985075,
+            "right": 17,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.01632653,
+            "omit_issue": 0.02409639,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.01632653,
+            "omit_issue": 0.02380952,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.01632653,
+            "omit_issue": 0.02985075,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.01632653,
+            "omit_issue": 0.02469136,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.01632653,
+            "omit_issue": 0.02531646,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.06666667,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.00680272,
+            "omit_issue": 0.01428571,
+            "right": 11,
+            "ties": 14,
+            "wins": 1
+          },
+          "sympy/sympy": {
+            "delta": 0.04761905,
+            "left": 15,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.00952381,
+            "omit_issue": 0.015625,
+            "right": 14,
+            "ties": 20,
+            "wins": 1
+          }
+        },
+        "left": 68,
+        "losses": 0,
+        "n": 85,
+        "right": 66,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.03333333
+            ],
+            "delta": 0.01428571,
+            "extreme": 128
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.046875
+            ],
+            "delta": 0.02352941,
+            "extreme": 128
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 83,
+        "wins": 2
+      },
+      "right_first": {
+        "current": {
+          "left": 39,
+          "n": 39,
+          "right": 0
+        },
+        "delivered": {
+          "left": 34,
+          "n": 39,
+          "right": 0
+        },
+        "passed": {
+          "left": 34,
+          "n": 39,
+          "right": 34
+        }
+      },
+      "same_answer": 0,
+      "same_patch_new_key": 42,
+      "same_patch_test_changes": 0
+    },
+    "nested-rule": {
+      "both_valid": 85,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 21,
+            "ties": 21,
+            "wins": 0
+          }
+        },
+        "left": 85,
+        "losses": 0,
+        "n": 85,
+        "right": 85,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 85,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.05555556,
+            "left": 17,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01492537,
+            "right": 16,
+            "ties": 17,
+            "wins": 1
+          },
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.00793651,
+            "omit_issue": 0.01204819,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "left": 68,
+        "losses": 2,
+        "n": 85,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.1875,
+              0.02083333
+            ],
+            "delta": -0.05555556,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.05172414,
+              0.02830189
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 2
+      },
+      "identical_patch": 40,
+      "left_first": {
+        "current": {
+          "left": 42,
+          "n": 42,
+          "right": 42
+        },
+        "delivered": {
+          "left": 34,
+          "n": 42,
+          "right": 35
+        },
+        "passed": {
+          "left": 34,
+          "n": 42,
+          "right": 35
+        }
+      },
+      "n": 85,
+      "passed": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.05555556,
+            "left": 17,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01492537,
+            "right": 16,
+            "ties": 17,
+            "wins": 1
+          },
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.00793651,
+            "omit_issue": 0.01204819,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": -0.06349206,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "left": 68,
+        "losses": 2,
+        "n": 85,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.1875,
+              0.02083333
+            ],
+            "delta": -0.05555556,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.05172414,
+              0.02830189
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 2
+      },
+      "right_first": {
+        "current": {
+          "left": 43,
+          "n": 43,
+          "right": 43
+        },
+        "delivered": {
+          "left": 34,
+          "n": 43,
+          "right": 33
+        },
+        "passed": {
+          "left": 34,
+          "n": 43,
+          "right": 33
+        }
+      },
+      "same_answer": 38,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "note-blank": {
+      "both_valid": 31,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 13,
+        "losses": 0,
+        "n": 31,
+        "right": 13,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 31,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.03225806,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03448276,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.05555556,
+            "left": 4,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 17,
+            "wins": 1
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03846154,
+            "right": 2,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.04,
+            "right": 1,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 8,
+        "losses": 0,
+        "n": 31,
+        "right": 7,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.04166667
+            ],
+            "delta": 0.01388889,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.05084746
+            ],
+            "delta": 0.03225806,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 30,
+        "wins": 1
+      },
+      "identical_patch": 13,
+      "left_first": {
+        "current": {
+          "left": 10,
+          "n": 18,
+          "right": 10
+        },
+        "delivered": {
+          "left": 6,
+          "n": 18,
+          "right": 5
+        },
+        "passed": {
+          "left": 13,
+          "n": 18,
+          "right": 12
+        }
+      },
+      "n": 31,
+      "passed": {
+        "delta": 0.03225806,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03448276,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.05555556,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 14,
+            "ties": 17,
+            "wins": 1
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03846154,
+            "right": 4,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.04,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 24,
+        "losses": 0,
+        "n": 31,
+        "right": 23,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.04166667
+            ],
+            "delta": 0.01388889,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.05084746
+            ],
+            "delta": 0.03225806,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 30,
+        "wins": 1
+      },
+      "right_first": {
+        "current": {
+          "left": 3,
+          "n": 13,
+          "right": 3
+        },
+        "delivered": {
+          "left": 2,
+          "n": 13,
+          "right": 2
+        },
+        "passed": {
+          "left": 11,
+          "n": 13,
+          "right": 11
+        }
+      },
+      "same_answer": 13,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "override-rule": {
+      "both_valid": 86,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 5,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 5,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 21,
+            "ties": 21,
+            "wins": 0
+          }
+        },
+        "left": 86,
+        "losses": 0,
+        "n": 86,
+        "right": 86,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 86,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.01162791,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01470588,
+            "right": 16,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01190476,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01176471,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01470588,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.2,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 4,
+            "wins": 1
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.0125,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01408451,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01538462,
+            "right": 15,
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "left": 69,
+        "losses": 1,
+        "n": 86,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.075
+            ],
+            "delta": 0.025,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.05084746
+            ],
+            "delta": 0.01162791,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 83,
+        "wins": 2
+      },
+      "identical_patch": 37,
+      "left_first": {
+        "current": {
+          "left": 41,
+          "n": 41,
+          "right": 41
+        },
+        "delivered": {
+          "left": 34,
+          "n": 41,
+          "right": 35
+        },
+        "passed": {
+          "left": 34,
+          "n": 41,
+          "right": 35
+        }
+      },
+      "n": 86,
+      "passed": {
+        "delta": 0.01162791,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01470588,
+            "right": 16,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01190476,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01176471,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01470588,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.2,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 4,
+            "wins": 1
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.0125,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01408451,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": 0.02857143,
+            "omit_issue": 0.01538462,
+            "right": 15,
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "left": 69,
+        "losses": 1,
+        "n": 86,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.075
+            ],
+            "delta": 0.025,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.05084746
+            ],
+            "delta": 0.01162791,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 83,
+        "wins": 2
+      },
+      "right_first": {
+        "current": {
+          "left": 45,
+          "n": 45,
+          "right": 45
+        },
+        "delivered": {
+          "left": 35,
+          "n": 45,
+          "right": 33
+        },
+        "passed": {
+          "left": 35,
+          "n": 45,
+          "right": 33
+        }
+      },
+      "same_answer": 36,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "replica-rule": {
+      "both_valid": 85,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 21,
+            "ties": 21,
+            "wins": 0
+          }
+        },
+        "left": 85,
+        "losses": 0,
+        "n": 85,
+        "right": 85,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 85,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 1,
+            "n": 18,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 16,
+            "ties": 16,
+            "wins": 1
+          },
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.00680272,
+            "omit_issue": 0.01204819,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.04761905,
+            "left": 16,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.015625,
+            "right": 15,
+            "ties": 20,
+            "wins": 1
+          }
+        },
+        "left": 68,
+        "losses": 2,
+        "n": 85,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.1875,
+              0.01785714
+            ],
+            "delta": -0.05654762,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.05263158,
+              0.02631579
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 2
+      },
+      "identical_patch": 35,
+      "left_first": {
+        "current": {
+          "left": 42,
+          "n": 42,
+          "right": 42
+        },
+        "delivered": {
+          "left": 33,
+          "n": 42,
+          "right": 33
+        },
+        "passed": {
+          "left": 33,
+          "n": 42,
+          "right": 33
+        }
+      },
+      "n": 85,
+      "passed": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 1,
+            "n": 18,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 16,
+            "ties": 16,
+            "wins": 1
+          },
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.00680272,
+            "omit_issue": 0.01204819,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.06462585,
+            "omit_issue": 0.0,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.04761905,
+            "left": 16,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.015625,
+            "right": 15,
+            "ties": 20,
+            "wins": 1
+          }
+        },
+        "left": 68,
+        "losses": 2,
+        "n": 85,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.1875,
+              0.01785714
+            ],
+            "delta": -0.05654762,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.05263158,
+              0.02631579
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 2
+      },
+      "right_first": {
+        "current": {
+          "left": 43,
+          "n": 43,
+          "right": 43
+        },
+        "delivered": {
+          "left": 35,
+          "n": 43,
+          "right": 35
+        },
+        "passed": {
+          "left": 35,
+          "n": 43,
+          "right": 35
+        }
+      },
+      "same_answer": 34,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "review-replica": {
+      "both_valid": 85,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 21,
+            "ties": 21,
+            "wins": 0
+          }
+        },
+        "left": 85,
+        "losses": 0,
+        "n": 85,
+        "right": 85,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 85,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": -0.01176471,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01492537,
+            "right": 16,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01204819,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01190476,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01492537,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01234568,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01265823,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01428571,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": -0.04761905,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 16,
+            "ties": 20,
+            "wins": 0
+          }
+        },
+        "left": 67,
+        "losses": 1,
+        "n": 85,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.01785714,
+              0.0
+            ],
+            "delta": -0.00595238,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.03157895,
+              0.0
+            ],
+            "delta": -0.01176471,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 84,
+        "wins": 0
+      },
+      "identical_patch": 36,
+      "left_first": {
+        "current": {
+          "left": 39,
+          "n": 39,
+          "right": 39
+        },
+        "delivered": {
+          "left": 34,
+          "n": 39,
+          "right": 34
+        },
+        "passed": {
+          "left": 34,
+          "n": 39,
+          "right": 34
+        }
+      },
+      "n": 85,
+      "passed": {
+        "delta": -0.01176471,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01492537,
+            "right": 16,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01204819,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01190476,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01492537,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 4,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01234568,
+            "right": 3,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01265823,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.00680272,
+            "omit_issue": -0.01428571,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": -0.04761905,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 16,
+            "ties": 20,
+            "wins": 0
+          }
+        },
+        "left": 67,
+        "losses": 1,
+        "n": 85,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.01785714,
+              0.0
+            ],
+            "delta": -0.00595238,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.03157895,
+              0.0
+            ],
+            "delta": -0.01176471,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 84,
+        "wins": 0
+      },
+      "right_first": {
+        "current": {
+          "left": 46,
+          "n": 46,
+          "right": 46
+        },
+        "delivered": {
+          "left": 33,
+          "n": 46,
+          "right": 34
+        },
+        "passed": {
+          "left": 33,
+          "n": 46,
+          "right": 34
+        }
+      },
+      "same_answer": 33,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "review-rule": {
+      "both_valid": 86,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 2,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 18,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 5,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 5,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 21,
+            "ties": 21,
+            "wins": 0
+          }
+        },
+        "left": 86,
+        "losses": 0,
+        "n": 86,
+        "right": 86,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 86,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": -0.01162791,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 1,
+            "n": 18,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01470588,
+            "right": 16,
+            "ties": 16,
+            "wins": 1
+          },
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01176471,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01470588,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01234568,
+            "right": 3,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.0125,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01408451,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01538462,
+            "right": 15,
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "left": 67,
+        "losses": 3,
+        "n": 86,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.1875,
+              0.0
+            ],
+            "delta": -0.0625,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.05555556,
+              0.0
+            ],
+            "delta": -0.01162791,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 2
+      },
+      "identical_patch": 36,
+      "left_first": {
+        "current": {
+          "left": 40,
+          "n": 40,
+          "right": 40
+        },
+        "delivered": {
+          "left": 33,
+          "n": 40,
+          "right": 35
+        },
+        "passed": {
+          "left": 33,
+          "n": 40,
+          "right": 35
+        }
+      },
+      "n": 86,
+      "passed": {
+        "delta": -0.01162791,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 1,
+            "n": 18,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01470588,
+            "right": 16,
+            "ties": 16,
+            "wins": 1
+          },
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01176471,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01470588,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01234568,
+            "right": 3,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.0125,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.0,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01408451,
+            "right": 12,
+            "ties": 15,
+            "wins": 0
+          },
+          "sympy/sympy": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": -0.07142857,
+            "omit_issue": -0.01538462,
+            "right": 15,
+            "ties": 19,
+            "wins": 1
+          }
+        },
+        "left": 67,
+        "losses": 3,
+        "n": 86,
+        "right": 68,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.1875,
+              0.0
+            ],
+            "delta": -0.0625,
+            "extreme": 256
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.05555556,
+              0.0
+            ],
+            "delta": -0.01162791,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 2
+      },
+      "right_first": {
+        "current": {
+          "left": 46,
+          "n": 46,
+          "right": 46
+        },
+        "delivered": {
+          "left": 34,
+          "n": 46,
+          "right": 33
+        },
+        "passed": {
+          "left": 34,
+          "n": 46,
+          "right": 33
+        }
+      },
+      "same_answer": 34,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "rule-blank": {
+      "both_valid": 86,
+      "current": {
+        "delta": 0.53488372,
+        "groups": {
+          "django/django": {
+            "delta": 0.38888889,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.5877551,
+            "omit_issue": 0.57352941,
+            "right": 11,
+            "ties": 11,
+            "wins": 7
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.5,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.57188209,
+            "omit_issue": 0.53571429,
+            "right": 1,
+            "ties": 1,
+            "wins": 1
+          },
+          "psf/requests": {
+            "delta": 1.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.50045351,
+            "omit_issue": 0.52941176,
+            "right": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pydata/xarray": {
+            "delta": 0.66666667,
+            "left": 18,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.54807256,
+            "omit_issue": 0.5,
+            "right": 6,
+            "ties": 6,
+            "wins": 12
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.4,
+            "left": 5,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.5861678,
+            "omit_issue": 0.54320988,
+            "right": 3,
+            "ties": 3,
+            "wins": 2
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.5,
+            "left": 6,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.57188209,
+            "omit_issue": 0.5375,
+            "right": 3,
+            "ties": 3,
+            "wins": 3
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.33333333,
+            "left": 15,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.59569161,
+            "omit_issue": 0.57746479,
+            "right": 10,
+            "ties": 10,
+            "wins": 5
+          },
+          "sympy/sympy": {
+            "delta": 0.71428571,
+            "left": 21,
+            "losses": 0,
+            "n": 21,
+            "omit_equal": 0.54126984,
+            "omit_issue": 0.47692308,
+            "right": 6,
+            "ties": 6,
+            "wins": 15
+          }
+        },
+        "left": 86,
+        "losses": 0,
+        "n": 86,
+        "right": 40,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.43234127,
+              0.71607143
+            ],
+            "delta": 0.56289683,
+            "extreme": 2
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.38961039,
+              0.66304348
+            ],
+            "delta": 0.53488372,
+            "extreme": 2
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 40,
+        "wins": 46
+      },
+      "delivered": {
+        "delta": 0.44186047,
+        "groups": {
+          "django/django": {
+            "delta": 0.27777778,
+            "left": 16,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.52517007,
+            "omit_issue": 0.48529412,
+            "right": 11,
+            "ties": 13,
+            "wins": 5
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.5,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.49342404,
+            "omit_issue": 0.44047619,
+            "right": 1,
+            "ties": 1,
+            "wins": 1
+          },
+          "psf/requests": {
+            "delta": 1.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.42199546,
+            "omit_issue": 0.43529412,
+            "right": 0,
+            "ties": 0,
+            "wins": 1
+          },
+          "pydata/xarray": {
+            "delta": 0.66666667,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.46961451,
+            "omit_issue": 0.38235294,
+            "right": 3,
+            "ties": 6,
+            "wins": 12
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.2,
+            "left": 3,
+            "losses": 1,
+            "n": 5,
+            "omit_equal": 0.53628118,
+            "omit_issue": 0.45679012,
+            "right": 2,
+            "ties": 2,
+            "wins": 2
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.5,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.49342404,
+            "omit_issue": 0.4375,
+            "right": 1,
+            "ties": 3,
+            "wins": 3
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.33333333,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.51723356,
+            "omit_issue": 0.46478873,
+            "right": 7,
+            "ties": 10,
+            "wins": 5
+          },
+          "sympy/sympy": {
+            "delta": 0.47619048,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": 0.4968254,
+            "omit_issue": 0.43076923,
+            "right": 5,
+            "ties": 9,
+            "wins": 11
+          }
+        },
+        "left": 68,
+        "losses": 2,
+        "n": 86,
+        "right": 30,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              0.34563492,
+              0.66785714
+            ],
+            "delta": 0.49424603,
+            "extreme": 2
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              0.32,
+              0.57317073
+            ],
+            "delta": 0.44186047,
+            "extreme": 2
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 44,
+        "wins": 40
+      },
+      "identical_patch": 44,
+      "left_first": {
+        "current": {
+          "left": 42,
+          "n": 42,
+          "right": 19
+        },
+        "delivered": {
+          "left": 33,
+          "n": 42,
+          "right": 16
+        },
+        "passed": {
+          "left": 33,
+          "n": 42,
+          "right": 34
+        }
+      },
+      "n": 86,
+      "passed": {
+        "delta": 0.01162791,
+        "groups": {
+          "django/django": {
+            "delta": 0.0,
+            "left": 16,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.05351474,
+            "omit_issue": 0.01470588,
+            "right": 16,
+            "ties": 18,
+            "wins": 0
+          },
+          "mwaskom/seaborn": {
+            "delta": 0.5,
+            "left": 2,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": -0.01791383,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 1,
+            "wins": 1
+          },
+          "psf/requests": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 1,
+            "omit_equal": 0.05351474,
+            "omit_issue": 0.01176471,
+            "right": 1,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.05555556,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.04557823,
+            "omit_issue": 0.0,
+            "right": 14,
+            "ties": 17,
+            "wins": 1
+          },
+          "pylint-dev/pylint": {
+            "delta": -0.2,
+            "left": 3,
+            "losses": 1,
+            "n": 5,
+            "omit_equal": 0.08208617,
+            "omit_issue": 0.02469136,
+            "right": 4,
+            "ties": 4,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.05351474,
+            "omit_issue": 0.0125,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          },
+          "sphinx-doc/sphinx": {
+            "delta": 0.06666667,
+            "left": 12,
+            "losses": 0,
+            "n": 15,
+            "omit_equal": 0.04399093,
+            "omit_issue": 0.0,
+            "right": 11,
+            "ties": 14,
+            "wins": 1
+          },
+          "sympy/sympy": {
+            "delta": -0.04761905,
+            "left": 15,
+            "losses": 1,
+            "n": 21,
+            "omit_equal": 0.06031746,
+            "omit_issue": 0.03076923,
+            "right": 16,
+            "ties": 20,
+            "wins": 0
+          }
+        },
+        "left": 68,
+        "losses": 2,
+        "n": 86,
+        "right": 67,
+        "sensitivity": {
+          "draws": 16777216,
+          "equal": {
+            "bootstrap": [
+              -0.06190476,
+              0.19444444
+            ],
+            "delta": 0.0468254,
+            "extreme": 160
+          },
+          "flips": 256,
+          "issue": {
+            "bootstrap": [
+              -0.04166667,
+              0.07142857
+            ],
+            "delta": 0.01162791,
+            "extreme": 256
+          },
+          "multisets": 6435,
+          "projects": 8
+        },
+        "ties": 81,
+        "wins": 3
+      },
+      "right_first": {
+        "current": {
+          "left": 44,
+          "n": 44,
+          "right": 21
+        },
+        "delivered": {
+          "left": 35,
+          "n": 44,
+          "right": 14
+        },
+        "passed": {
+          "left": 35,
+          "n": 44,
+          "right": 33
+        }
+      },
+      "same_answer": 13,
+      "same_patch_new_key": 28,
+      "same_patch_test_changes": 0
+    },
+    "skill-blank": {
+      "both_valid": 31,
+      "current": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 6,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 6,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 3,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 13,
+        "losses": 0,
+        "n": 31,
+        "right": 13,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.0
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 31,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": 0.03225806,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03448276,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.05555556,
+            "left": 4,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 3,
+            "ties": 17,
+            "wins": 1
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 2,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03846154,
+            "right": 2,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.04,
+            "right": 1,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 8,
+        "losses": 0,
+        "n": 31,
+        "right": 7,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.04166667
+            ],
+            "delta": 0.01388889,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.05084746
+            ],
+            "delta": 0.03225806,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 30,
+        "wins": 1
+      },
+      "identical_patch": 11,
+      "left_first": {
+        "current": {
+          "left": 8,
+          "n": 17,
+          "right": 8
+        },
+        "delivered": {
+          "left": 5,
+          "n": 17,
+          "right": 5
+        },
+        "passed": {
+          "left": 13,
+          "n": 17,
+          "right": 13
+        }
+      },
+      "n": 31,
+      "passed": {
+        "delta": 0.03225806,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": 0.0,
+            "left": 1,
+            "losses": 0,
+            "n": 2,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03448276,
+            "right": 1,
+            "ties": 2,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.05555556,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": 0.0,
+            "omit_issue": 0.0,
+            "right": 14,
+            "ties": 17,
+            "wins": 1
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.03846154,
+            "right": 4,
+            "ties": 5,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": 0.01851852,
+            "omit_issue": 0.04,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 24,
+        "losses": 0,
+        "n": 31,
+        "right": 23,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              0.0,
+              0.04166667
+            ],
+            "delta": 0.01388889,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              0.0,
+              0.05084746
+            ],
+            "delta": 0.03225806,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 30,
+        "wins": 1
+      },
+      "right_first": {
+        "current": {
+          "left": 5,
+          "n": 14,
+          "right": 5
+        },
+        "delivered": {
+          "left": 3,
+          "n": 14,
+          "right": 2
+        },
+        "passed": {
+          "left": 11,
+          "n": 14,
+          "right": 10
+        }
+      },
+      "same_answer": 11,
+      "same_patch_new_key": 0,
+      "same_patch_test_changes": 0
+    },
+    "stale-rule": {
+      "both_valid": 31,
+      "current": {
+        "delta": -1.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": -1.0,
+            "left": 0,
+            "losses": 2,
+            "n": 2,
+            "omit_equal": -1.0,
+            "omit_issue": -1.0,
+            "right": 2,
+            "ties": 0,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": -1.0,
+            "left": 0,
+            "losses": 18,
+            "n": 18,
+            "omit_equal": -1.0,
+            "omit_issue": -1.0,
+            "right": 18,
+            "ties": 0,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": -1.0,
+            "left": 0,
+            "losses": 5,
+            "n": 5,
+            "omit_equal": -1.0,
+            "omit_issue": -1.0,
+            "right": 5,
+            "ties": 0,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": -1.0,
+            "left": 0,
+            "losses": 6,
+            "n": 6,
+            "omit_equal": -1.0,
+            "omit_issue": -1.0,
+            "right": 6,
+            "ties": 0,
+            "wins": 0
+          }
+        },
+        "left": 0,
+        "losses": 31,
+        "n": 31,
+        "right": 31,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              -1.0,
+              -1.0
+            ],
+            "delta": -1.0,
+            "extreme": 2
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              -1.0,
+              -1.0
+            ],
+            "delta": -1.0,
+            "extreme": 2
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 0,
+        "wins": 0
+      },
+      "delivered": {
+        "delta": -0.77419355,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": -1.0,
+            "left": 0,
+            "losses": 2,
+            "n": 2,
+            "omit_equal": -0.7,
+            "omit_issue": -0.75862069,
+            "right": 2,
+            "ties": 0,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": -0.83333333,
+            "left": 0,
+            "losses": 15,
+            "n": 18,
+            "omit_equal": -0.75555556,
+            "omit_issue": -0.69230769,
+            "right": 15,
+            "ties": 3,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": -0.6,
+            "left": 0,
+            "losses": 3,
+            "n": 5,
+            "omit_equal": -0.83333333,
+            "omit_issue": -0.80769231,
+            "right": 3,
+            "ties": 2,
+            "wins": 0
+          },
+          "pytest-dev/pytest": {
+            "delta": -0.66666667,
+            "left": 0,
+            "losses": 4,
+            "n": 6,
+            "omit_equal": -0.81111111,
+            "omit_issue": -0.8,
+            "right": 4,
+            "ties": 2,
+            "wins": 0
+          }
+        },
+        "left": 0,
+        "losses": 24,
+        "n": 31,
+        "right": 24,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              -0.91666667,
+              -0.63333333
+            ],
+            "delta": -0.775,
+            "extreme": 2
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              -0.85,
+              -0.63636364
+            ],
+            "delta": -0.77419355,
+            "extreme": 2
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 7,
+        "wins": 0
+      },
+      "identical_patch": 14,
+      "left_first": {
+        "current": {
+          "left": 0,
+          "n": 15,
+          "right": 15
+        },
+        "delivered": {
+          "left": 0,
+          "n": 15,
+          "right": 10
+        },
+        "passed": {
+          "left": 10,
+          "n": 15,
+          "right": 10
+        }
+      },
+      "n": 31,
+      "passed": {
+        "delta": 0.0,
+        "groups": {
+          "mwaskom/seaborn": {
+            "delta": -0.5,
+            "left": 1,
+            "losses": 1,
+            "n": 2,
+            "omit_equal": 0.06666667,
+            "omit_issue": 0.03448276,
+            "right": 2,
+            "ties": 1,
+            "wins": 0
+          },
+          "pydata/xarray": {
+            "delta": 0.0,
+            "left": 15,
+            "losses": 0,
+            "n": 18,
+            "omit_equal": -0.1,
+            "omit_issue": 0.0,
+            "right": 15,
+            "ties": 18,
+            "wins": 0
+          },
+          "pylint-dev/pylint": {
+            "delta": 0.2,
+            "left": 4,
+            "losses": 0,
+            "n": 5,
+            "omit_equal": -0.16666667,
+            "omit_issue": -0.03846154,
+            "right": 3,
+            "ties": 4,
+            "wins": 1
+          },
+          "pytest-dev/pytest": {
+            "delta": 0.0,
+            "left": 4,
+            "losses": 0,
+            "n": 6,
+            "omit_equal": -0.1,
+            "omit_issue": 0.0,
+            "right": 4,
+            "ties": 6,
+            "wins": 0
+          }
+        },
+        "left": 24,
+        "losses": 1,
+        "n": 31,
+        "right": 24,
+        "sensitivity": {
+          "draws": 256,
+          "equal": {
+            "bootstrap": [
+              -0.375,
+              0.15
+            ],
+            "delta": -0.075,
+            "extreme": 16
+          },
+          "flips": 16,
+          "issue": {
+            "bootstrap": [
+              -0.18181818,
+              0.11764706
+            ],
+            "delta": 0.0,
+            "extreme": 16
+          },
+          "multisets": 35,
+          "projects": 4
+        },
+        "ties": 29,
+        "wins": 1
+      },
+      "right_first": {
+        "current": {
+          "left": 0,
+          "n": 16,
+          "right": 16
+        },
+        "delivered": {
+          "left": 0,
+          "n": 16,
+          "right": 14
+        },
+        "passed": {
+          "left": 14,
+          "n": 16,
+          "right": 14
+        }
+      },
+      "same_answer": 0,
+      "same_patch_new_key": 14,
+      "same_patch_test_changes": 0
+    }
+  },
+  "first": {
+    "delta": 44,
+    "steps": 42
+  },
+  "first_started": "2026-12-15T05:10:43+00:00",
+  "issues": 86,
+  "last_started": "2026-12-15T06:47:10+00:00",
+  "overall": {
+    "case_counts": {
+      "repeat": 9354,
+      "test": 9354
+    },
+    "client_ms": 5772651,
+    "current": 525,
+    "delivered": 410,
+    "delta": 373,
+    "empty": 0,
+    "feature_passed": 592,
+    "first_named": 441,
+    "n": 754,
+    "outcomes": {
+      "delivered": 410,
+      "feature": 162,
+      "wrong_key_only": 182
+    },
+    "passed": 592,
+    "recognized": 754,
+    "regressed": 0,
+    "test_ms": {
+      "repeat": 1546168,
+      "test": 1524111
+    },
+    "usage": {
+      "cache_write_input_tokens": 0,
+      "cached_input_tokens": 6492822,
+      "input_tokens": 10383107,
+      "output_tokens": 119189,
+      "reasoning_output_tokens": 14236
+    },
+    "valid": 754
+  },
+  "planned": 824,
+  "projects": 8,
+  "recorded": 754,
+  "replay_disagreements": [],
+  "sha256": {
+    "calibration-20261215.jsonl": "b52e29fc0a470d14334b15a3f13679d5b0b421daf0915d629f26270f171e110f",
+    "issues-a-20261215.jsonl": "f8613d92ab1a11d68ea9817cb06c88843948c939e2c3ad05187962b7f8647ad9",
+    "issues-b-20261215.jsonl": "470ffd39813bd12ad3f5996844a01f215bbe6e588d28804b7dc59d5297250392",
+    "manifest-20261215.json": "0fb728764c79eb1a157804e6f0923b44a4ab6849df61dd9ba9c5d0b063940826",
+    "runtime-20261215.json": "cc4ea42a44504246498c0bc2833b374b6ca19768a4415ba09f4ee123b3f58a50",
+    "stop-20261215.json": "4180581bc29a59f945e7ea807248b2599d6be490324698dcc433b6e1f28b4060",
+    "visibility-20261215.jsonl": "9eaffc179aeb5cc034b0fa8c5b6c735aff59291ce309d6473b39bfaf34f3c280"
+  },
+  "strata": {
+    "blank": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 322351,
+          "current": 20,
+          "delivered": 18,
+          "delta": 44,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 44,
+          "n": 44,
+          "outcomes": {
+            "delivered": 18,
+            "feature": 7,
+            "wrong_key_only": 19
+          },
+          "passed": 37,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 92569,
+            "test": 98612
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 393216,
+            "input_tokens": 601147,
+            "output_tokens": 6093,
+            "reasoning_output_tokens": 668
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 531,
+            "test": 531
+          },
+          "client_ms": 360679,
+          "current": 20,
+          "delivered": 12,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 30,
+          "first_named": 42,
+          "n": 42,
+          "outcomes": {
+            "delivered": 12,
+            "feature": 12,
+            "wrong_key_only": 18
+          },
+          "passed": 30,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 78175,
+            "test": 77538
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 350208,
+            "input_tokens": 576949,
+            "output_tokens": 8190,
+            "reasoning_output_tokens": 989
+          },
+          "valid": 42
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 308460,
+          "current": 20,
+          "delivered": 18,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 36,
+          "first_named": 42,
+          "n": 42,
+          "outcomes": {
+            "delivered": 18,
+            "feature": 6,
+            "wrong_key_only": 18
+          },
+          "passed": 36,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 87726,
+            "test": 93182
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 365568,
+            "input_tokens": 565819,
+            "output_tokens": 5940,
+            "reasoning_output_tokens": 618
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 538,
+            "test": 538
+          },
+          "client_ms": 374570,
+          "current": 20,
+          "delivered": 12,
+          "delta": 24,
+          "empty": 0,
+          "feature_passed": 31,
+          "first_named": 44,
+          "n": 44,
+          "outcomes": {
+            "delivered": 12,
+            "feature": 13,
+            "wrong_key_only": 19
+          },
+          "passed": 31,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 83018,
+            "test": 82968
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 377856,
+            "input_tokens": 612277,
+            "output_tokens": 8343,
+            "reasoning_output_tokens": 1039
+          },
+          "valid": 44
+        }
+      }
+    },
+    "combined": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 178,
+            "test": 178
+          },
+          "client_ms": 92748,
+          "current": 0,
+          "delivered": 0,
+          "delta": 9,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 9,
+          "n": 14,
+          "outcomes": {
+            "feature": 3,
+            "wrong_key_only": 11
+          },
+          "passed": 11,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 38536,
+            "test": 35855
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 103936,
+            "input_tokens": 196964,
+            "output_tokens": 1606,
+            "reasoning_output_tokens": 235
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 177,
+            "test": 177
+          },
+          "client_ms": 125136,
+          "current": 0,
+          "delivered": 0,
+          "delta": 7,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 9,
+          "n": 16,
+          "outcomes": {
+            "feature": 5,
+            "wrong_key_only": 11
+          },
+          "passed": 11,
+          "recognized": 16,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 25176,
+            "test": 23535
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 118784,
+            "input_tokens": 220288,
+            "output_tokens": 2688,
+            "reasoning_output_tokens": 249
+          },
+          "valid": 16
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 174,
+            "test": 174
+          },
+          "client_ms": 88191,
+          "current": 0,
+          "delivered": 0,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 9,
+          "n": 14,
+          "outcomes": {
+            "feature": 1,
+            "wrong_key_only": 13
+          },
+          "passed": 13,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 35315,
+            "test": 32703
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 103936,
+            "input_tokens": 188044,
+            "output_tokens": 1424,
+            "reasoning_output_tokens": 108
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 181,
+            "test": 181
+          },
+          "client_ms": 129693,
+          "current": 0,
+          "delivered": 0,
+          "delta": 16,
+          "empty": 0,
+          "feature_passed": 9,
+          "first_named": 9,
+          "n": 16,
+          "outcomes": {
+            "feature": 7,
+            "wrong_key_only": 9
+          },
+          "passed": 9,
+          "recognized": 16,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 28397,
+            "test": 26687
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 118784,
+            "input_tokens": 229208,
+            "output_tokens": 2870,
+            "reasoning_output_tokens": 376
+          },
+          "valid": 16
+        }
+      }
+    },
+    "enabled": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 178,
+            "test": 178
+          },
+          "client_ms": 97050,
+          "current": 14,
+          "delivered": 11,
+          "delta": 5,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 5,
+          "n": 14,
+          "outcomes": {
+            "delivered": 11,
+            "feature": 3
+          },
+          "passed": 11,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 39520,
+            "test": 36855
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 124416,
+            "input_tokens": 196042,
+            "output_tokens": 1725,
+            "reasoning_output_tokens": 245
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 190,
+            "test": 190
+          },
+          "client_ms": 130892,
+          "current": 17,
+          "delivered": 13,
+          "delta": 9,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 8,
+          "n": 17,
+          "outcomes": {
+            "delivered": 13,
+            "feature": 4
+          },
+          "passed": 13,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 25557,
+            "test": 25860
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 141568,
+            "input_tokens": 232140,
+            "output_tokens": 2858,
+            "reasoning_output_tokens": 278
+          },
+          "valid": 17
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 174,
+            "test": 174
+          },
+          "client_ms": 91612,
+          "current": 14,
+          "delivered": 13,
+          "delta": 14,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 5,
+          "n": 14,
+          "outcomes": {
+            "delivered": 13,
+            "feature": 1
+          },
+          "passed": 13,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 34555,
+            "test": 32625
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 116736,
+            "input_tokens": 187130,
+            "output_tokens": 1434,
+            "reasoning_output_tokens": 111
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 194,
+            "test": 194
+          },
+          "client_ms": 136330,
+          "current": 17,
+          "delivered": 11,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 8,
+          "n": 17,
+          "outcomes": {
+            "delivered": 11,
+            "feature": 6
+          },
+          "passed": 11,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 30522,
+            "test": 30090
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 149248,
+            "input_tokens": 241052,
+            "output_tokens": 3149,
+            "reasoning_output_tokens": 412
+          },
+          "valid": 17
+        }
+      }
+    },
+    "nested": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 310594,
+          "current": 44,
+          "delivered": 37,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 37,
+            "feature": 7
+          },
+          "passed": 37,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 97979,
+            "test": 93552
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 397462,
+            "input_tokens": 604202,
+            "output_tokens": 5580,
+            "reasoning_output_tokens": 550
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 518,
+            "test": 518
+          },
+          "client_ms": 349224,
+          "current": 41,
+          "delivered": 31,
+          "delta": 22,
+          "empty": 0,
+          "feature_passed": 31,
+          "first_named": 19,
+          "n": 41,
+          "outcomes": {
+            "delivered": 31,
+            "feature": 10
+          },
+          "passed": 31,
+          "recognized": 41,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 74457,
+            "test": 74807
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 358144,
+            "input_tokens": 566555,
+            "output_tokens": 8160,
+            "reasoning_output_tokens": 932
+          },
+          "valid": 41
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 302558,
+          "current": 42,
+          "delivered": 38,
+          "delta": 42,
+          "empty": 0,
+          "feature_passed": 38,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 38,
+            "feature": 4
+          },
+          "passed": 38,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 89790,
+            "test": 89443
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 377494,
+            "input_tokens": 568355,
+            "output_tokens": 5664,
+            "reasoning_output_tokens": 566
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 525,
+            "test": 525
+          },
+          "client_ms": 357260,
+          "current": 43,
+          "delivered": 30,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 30,
+          "first_named": 19,
+          "n": 43,
+          "outcomes": {
+            "delivered": 30,
+            "feature": 13
+          },
+          "passed": 30,
+          "recognized": 43,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 82646,
+            "test": 78916
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 378112,
+            "input_tokens": 602402,
+            "output_tokens": 8076,
+            "reasoning_output_tokens": 916
+          },
+          "valid": 43
+        }
+      }
+    },
+    "note": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 178,
+            "test": 178
+          },
+          "client_ms": 100045,
+          "current": 5,
+          "delivered": 4,
+          "delta": 14,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 14,
+          "n": 14,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 3,
+            "wrong_key_only": 7
+          },
+          "passed": 11,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 38869,
+            "test": 35947
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 119296,
+            "input_tokens": 195832,
+            "output_tokens": 1450,
+            "reasoning_output_tokens": 151
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 190,
+            "test": 190
+          },
+          "client_ms": 131317,
+          "current": 8,
+          "delivered": 4,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 17,
+          "n": 17,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 4,
+            "wrong_key_only": 9
+          },
+          "passed": 13,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 28526,
+            "test": 25840
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 141568,
+            "input_tokens": 230941,
+            "output_tokens": 2807,
+            "reasoning_output_tokens": 303
+          },
+          "valid": 17
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 174,
+            "test": 174
+          },
+          "client_ms": 87250,
+          "current": 5,
+          "delivered": 4,
+          "delta": 5,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 14,
+          "n": 14,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 1,
+            "wrong_key_only": 9
+          },
+          "passed": 13,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 36798,
+            "test": 33782
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 121856,
+            "input_tokens": 186911,
+            "output_tokens": 1294,
+            "reasoning_output_tokens": 101
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 194,
+            "test": 194
+          },
+          "client_ms": 144112,
+          "current": 8,
+          "delivered": 4,
+          "delta": 9,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 17,
+          "n": 17,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 6,
+            "wrong_key_only": 7
+          },
+          "passed": 11,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 30597,
+            "test": 28005
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 139008,
+            "input_tokens": 239862,
+            "output_tokens": 2963,
+            "reasoning_output_tokens": 353
+          },
+          "valid": 17
+        }
+      }
+    },
+    "override": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 317218,
+          "current": 44,
+          "delivered": 38,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 38,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 38,
+            "feature": 6
+          },
+          "passed": 38,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 96161,
+            "test": 96977
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 380416,
+            "input_tokens": 603893,
+            "output_tokens": 5857,
+            "reasoning_output_tokens": 916
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 531,
+            "test": 531
+          },
+          "client_ms": 356305,
+          "current": 42,
+          "delivered": 31,
+          "delta": 22,
+          "empty": 0,
+          "feature_passed": 31,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 31,
+            "feature": 11
+          },
+          "passed": 31,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 78004,
+            "test": 76334
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 375808,
+            "input_tokens": 578781,
+            "output_tokens": 8326,
+            "reasoning_output_tokens": 923
+          },
+          "valid": 42
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 303775,
+          "current": 42,
+          "delivered": 37,
+          "delta": 42,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 37,
+            "feature": 5
+          },
+          "passed": 37,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 88781,
+            "test": 89103
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 360448,
+            "input_tokens": 568070,
+            "output_tokens": 5790,
+            "reasoning_output_tokens": 716
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 538,
+            "test": 538
+          },
+          "client_ms": 369748,
+          "current": 44,
+          "delivered": 32,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 32,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 32,
+            "feature": 12
+          },
+          "passed": 32,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 85384,
+            "test": 84208
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 395776,
+            "input_tokens": 614604,
+            "output_tokens": 8393,
+            "reasoning_output_tokens": 1123
+          },
+          "valid": 44
+        }
+      }
+    },
+    "replica": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 313754,
+          "current": 44,
+          "delivered": 38,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 38,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 38,
+            "feature": 6
+          },
+          "passed": 38,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 100022,
+            "test": 97775
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 375296,
+            "input_tokens": 603923,
+            "output_tokens": 6013,
+            "reasoning_output_tokens": 709
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 518,
+            "test": 518
+          },
+          "client_ms": 340004,
+          "current": 41,
+          "delivered": 30,
+          "delta": 22,
+          "empty": 0,
+          "feature_passed": 30,
+          "first_named": 19,
+          "n": 41,
+          "outcomes": {
+            "delivered": 30,
+            "feature": 11
+          },
+          "passed": 30,
+          "recognized": 41,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 74882,
+            "test": 76531
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 353024,
+            "input_tokens": 565940,
+            "output_tokens": 7851,
+            "reasoning_output_tokens": 884
+          },
+          "valid": 41
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 298760,
+          "current": 42,
+          "delivered": 37,
+          "delta": 42,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 37,
+            "feature": 5
+          },
+          "passed": 37,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 91264,
+            "test": 92406
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 363008,
+            "input_tokens": 567690,
+            "output_tokens": 5662,
+            "reasoning_output_tokens": 515
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 525,
+            "test": 525
+          },
+          "client_ms": 354998,
+          "current": 43,
+          "delivered": 31,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 31,
+          "first_named": 19,
+          "n": 43,
+          "outcomes": {
+            "delivered": 31,
+            "feature": 12
+          },
+          "passed": 31,
+          "recognized": 43,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 83640,
+            "test": 81900
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 365312,
+            "input_tokens": 602173,
+            "output_tokens": 8202,
+            "reasoning_output_tokens": 1078
+          },
+          "valid": 43
+        }
+      }
+    },
+    "reverse": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 312794,
+          "current": 0,
+          "delivered": 0,
+          "delta": 24,
+          "empty": 0,
+          "feature_passed": 36,
+          "first_named": 24,
+          "n": 44,
+          "outcomes": {
+            "feature": 8,
+            "wrong_key_only": 36
+          },
+          "passed": 36,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 99781,
+            "test": 101582
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 388096,
+            "input_tokens": 604556,
+            "output_tokens": 5877,
+            "reasoning_output_tokens": 863
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 531,
+            "test": 531
+          },
+          "client_ms": 345313,
+          "current": 0,
+          "delivered": 0,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 31,
+          "first_named": 22,
+          "n": 42,
+          "outcomes": {
+            "feature": 11,
+            "wrong_key_only": 31
+          },
+          "passed": 31,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 79120,
+            "test": 73862
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 363008,
+            "input_tokens": 579399,
+            "output_tokens": 7923,
+            "reasoning_output_tokens": 718
+          },
+          "valid": 42
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 295658,
+          "current": 0,
+          "delivered": 0,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 22,
+          "n": 42,
+          "outcomes": {
+            "feature": 5,
+            "wrong_key_only": 37
+          },
+          "passed": 37,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 92180,
+            "test": 88578
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 365568,
+            "input_tokens": 568685,
+            "output_tokens": 5632,
+            "reasoning_output_tokens": 500
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 538,
+            "test": 538
+          },
+          "client_ms": 362449,
+          "current": 0,
+          "delivered": 0,
+          "delta": 44,
+          "empty": 0,
+          "feature_passed": 30,
+          "first_named": 24,
+          "n": 44,
+          "outcomes": {
+            "feature": 14,
+            "wrong_key_only": 30
+          },
+          "passed": 30,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 86721,
+            "test": 86866
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 385536,
+            "input_tokens": 615270,
+            "output_tokens": 8168,
+            "reasoning_output_tokens": 1081
+          },
+          "valid": 44
+        }
+      }
+    },
+    "review": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 314070,
+          "current": 44,
+          "delivered": 37,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 37,
+            "feature": 7
+          },
+          "passed": 37,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 97509,
+            "test": 94527
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 398336,
+            "input_tokens": 606002,
+            "output_tokens": 5873,
+            "reasoning_output_tokens": 928
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 531,
+            "test": 531
+          },
+          "client_ms": 350235,
+          "current": 42,
+          "delivered": 30,
+          "delta": 22,
+          "empty": 0,
+          "feature_passed": 30,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 30,
+            "feature": 12
+          },
+          "passed": 30,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 77048,
+            "test": 77921
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 352768,
+            "input_tokens": 580800,
+            "output_tokens": 7968,
+            "reasoning_output_tokens": 1147
+          },
+          "valid": 42
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 299788,
+          "current": 42,
+          "delivered": 37,
+          "delta": 42,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 37,
+            "feature": 5
+          },
+          "passed": 37,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 89764,
+            "test": 93869
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 370688,
+            "input_tokens": 570089,
+            "output_tokens": 5737,
+            "reasoning_output_tokens": 749
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 538,
+            "test": 538
+          },
+          "client_ms": 364517,
+          "current": 44,
+          "delivered": 30,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 30,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 30,
+            "feature": 14
+          },
+          "passed": 30,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 84793,
+            "test": 78579
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 380416,
+            "input_tokens": 616713,
+            "output_tokens": 8104,
+            "reasoning_output_tokens": 1326
+          },
+          "valid": 44
+        }
+      }
+    },
+    "rule": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 548,
+            "test": 548
+          },
+          "client_ms": 313274,
+          "current": 44,
+          "delivered": 39,
+          "delta": 20,
+          "empty": 0,
+          "feature_passed": 39,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 39,
+            "feature": 5
+          },
+          "passed": 39,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 102089,
+            "test": 98722
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 385536,
+            "input_tokens": 603121,
+            "output_tokens": 5759,
+            "reasoning_output_tokens": 773
+          },
+          "valid": 44
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 531,
+            "test": 531
+          },
+          "client_ms": 346833,
+          "current": 42,
+          "delivered": 29,
+          "delta": 22,
+          "empty": 0,
+          "feature_passed": 29,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 29,
+            "feature": 13
+          },
+          "passed": 29,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 79618,
+            "test": 77194
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 373248,
+            "input_tokens": 578763,
+            "output_tokens": 7940,
+            "reasoning_output_tokens": 909
+          },
+          "valid": 42
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 541,
+            "test": 541
+          },
+          "client_ms": 300163,
+          "current": 42,
+          "delivered": 37,
+          "delta": 42,
+          "empty": 0,
+          "feature_passed": 37,
+          "first_named": 20,
+          "n": 42,
+          "outcomes": {
+            "delivered": 37,
+            "feature": 5
+          },
+          "passed": 37,
+          "recognized": 42,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 94681,
+            "test": 92977
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 365568,
+            "input_tokens": 568064,
+            "output_tokens": 5815,
+            "reasoning_output_tokens": 655
+          },
+          "valid": 42
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 538,
+            "test": 538
+          },
+          "client_ms": 359944,
+          "current": 44,
+          "delivered": 31,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 31,
+          "first_named": 20,
+          "n": 44,
+          "outcomes": {
+            "delivered": 31,
+            "feature": 13
+          },
+          "passed": 31,
+          "recognized": 44,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 87026,
+            "test": 82939
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 393216,
+            "input_tokens": 613820,
+            "output_tokens": 7884,
+            "reasoning_output_tokens": 1027
+          },
+          "valid": 44
+        }
+      }
+    },
+    "skill": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 178,
+            "test": 178
+          },
+          "client_ms": 93059,
+          "current": 5,
+          "delivered": 4,
+          "delta": 14,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 14,
+          "n": 14,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 3,
+            "wrong_key_only": 7
+          },
+          "passed": 11,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 36288,
+            "test": 36136
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 103936,
+            "input_tokens": 196369,
+            "output_tokens": 1541,
+            "reasoning_output_tokens": 172
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 190,
+            "test": 190
+          },
+          "client_ms": 128281,
+          "current": 8,
+          "delivered": 4,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 17,
+          "n": 17,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 4,
+            "wrong_key_only": 9
+          },
+          "passed": 13,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 25322,
+            "test": 26785
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 126208,
+            "input_tokens": 232004,
+            "output_tokens": 2770,
+            "reasoning_output_tokens": 209
+          },
+          "valid": 17
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 174,
+            "test": 174
+          },
+          "client_ms": 89976,
+          "current": 5,
+          "delivered": 4,
+          "delta": 5,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 14,
+          "n": 14,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 1,
+            "wrong_key_only": 9
+          },
+          "passed": 13,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 32216,
+            "test": 31971
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 103936,
+            "input_tokens": 187443,
+            "output_tokens": 1401,
+            "reasoning_output_tokens": 97
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 194,
+            "test": 194
+          },
+          "client_ms": 131364,
+          "current": 8,
+          "delivered": 4,
+          "delta": 9,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 17,
+          "n": 17,
+          "outcomes": {
+            "delivered": 4,
+            "feature": 6,
+            "wrong_key_only": 7
+          },
+          "passed": 11,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 29394,
+            "test": 30950
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 126208,
+            "input_tokens": 240930,
+            "output_tokens": 2910,
+            "reasoning_output_tokens": 284
+          },
+          "valid": 17
+        }
+      }
+    },
+    "stale": {
+      "first": {
+        "delta": {
+          "case_counts": {
+            "repeat": 178,
+            "test": 178
+          },
+          "client_ms": 90095,
+          "current": 0,
+          "delivered": 0,
+          "delta": 9,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 9,
+          "n": 14,
+          "outcomes": {
+            "feature": 3,
+            "wrong_key_only": 11
+          },
+          "passed": 11,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 34958,
+            "test": 34350
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 124416,
+            "input_tokens": 196416,
+            "output_tokens": 1451,
+            "reasoning_output_tokens": 139
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 190,
+            "test": 190
+          },
+          "client_ms": 131380,
+          "current": 0,
+          "delivered": 0,
+          "delta": 8,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 9,
+          "n": 17,
+          "outcomes": {
+            "feature": 4,
+            "wrong_key_only": 13
+          },
+          "passed": 13,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 26002,
+            "test": 27014
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 144128,
+            "input_tokens": 232080,
+            "output_tokens": 2883,
+            "reasoning_output_tokens": 346
+          },
+          "valid": 17
+        }
+      },
+      "target": {
+        "delta": {
+          "case_counts": {
+            "repeat": 174,
+            "test": 174
+          },
+          "client_ms": 85982,
+          "current": 0,
+          "delivered": 0,
+          "delta": 0,
+          "empty": 0,
+          "feature_passed": 13,
+          "first_named": 9,
+          "n": 14,
+          "outcomes": {
+            "feature": 1,
+            "wrong_key_only": 13
+          },
+          "passed": 13,
+          "recognized": 14,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 32864,
+            "test": 31413
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 116736,
+            "input_tokens": 187501,
+            "output_tokens": 1295,
+            "reasoning_output_tokens": 119
+          },
+          "valid": 14
+        },
+        "steps": {
+          "case_counts": {
+            "repeat": 194,
+            "test": 194
+          },
+          "client_ms": 135493,
+          "current": 0,
+          "delivered": 0,
+          "delta": 17,
+          "empty": 0,
+          "feature_passed": 11,
+          "first_named": 9,
+          "n": 17,
+          "outcomes": {
+            "feature": 6,
+            "wrong_key_only": 11
+          },
+          "passed": 11,
+          "recognized": 17,
+          "regressed": 0,
+          "test_ms": {
+            "repeat": 28096,
+            "test": 29951
+          },
+          "usage": {
+            "cache_write_input_tokens": 0,
+            "cached_input_tokens": 151808,
+            "input_tokens": 240995,
+            "output_tokens": 3039,
+            "reasoning_output_tokens": 366
+          },
+          "valid": 17
+        }
+      }
+    }
+  },
+  "target": {
+    "delta": 42,
+    "steps": 44
+  },
+  "transfer": {
+    "blank": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 228920,
+      "current": 13,
+      "delivered": 7,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 23,
+      "first_named": 31,
+      "n": 31,
+      "outcomes": {
+        "delivered": 7,
+        "feature": 8,
+        "wrong_key_only": 16
+      },
+      "passed": 23,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 61560,
+        "test": 64668
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 265984,
+        "input_tokens": 426789,
+        "output_tokens": 4280,
+        "reasoning_output_tokens": 473
+      },
+      "valid": 31
+    },
+    "combined": {
+      "case_counts": {
+        "repeat": 355,
+        "test": 355
+      },
+      "client_ms": 217884,
+      "current": 0,
+      "delivered": 0,
+      "delta": 16,
+      "empty": 0,
+      "feature_passed": 22,
+      "first_named": 18,
+      "n": 30,
+      "outcomes": {
+        "feature": 8,
+        "wrong_key_only": 22
+      },
+      "passed": 22,
+      "recognized": 30,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 63712,
+        "test": 59390
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 222720,
+        "input_tokens": 417252,
+        "output_tokens": 4294,
+        "reasoning_output_tokens": 484
+      },
+      "valid": 30
+    },
+    "enabled": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 227942,
+      "current": 31,
+      "delivered": 24,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 13,
+      "n": 31,
+      "outcomes": {
+        "delivered": 24,
+        "feature": 7
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 65077,
+        "test": 62715
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 265984,
+        "input_tokens": 428182,
+        "output_tokens": 4583,
+        "reasoning_output_tokens": 523
+      },
+      "valid": 31
+    },
+    "nested": {
+      "case_counts": {
+        "repeat": 355,
+        "test": 355
+      },
+      "client_ms": 217378,
+      "current": 30,
+      "delivered": 23,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 23,
+      "first_named": 12,
+      "n": 30,
+      "outcomes": {
+        "delivered": 23,
+        "feature": 7
+      },
+      "passed": 23,
+      "recognized": 30,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 59047,
+        "test": 58795
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 261120,
+        "input_tokens": 416126,
+        "output_tokens": 4226,
+        "reasoning_output_tokens": 417
+      },
+      "valid": 30
+    },
+    "note": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 231362,
+      "current": 13,
+      "delivered": 8,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 31,
+      "n": 31,
+      "outcomes": {
+        "delivered": 8,
+        "feature": 7,
+        "wrong_key_only": 16
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 67395,
+        "test": 61787
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 260864,
+        "input_tokens": 426773,
+        "output_tokens": 4257,
+        "reasoning_output_tokens": 454
+      },
+      "valid": 31
+    },
+    "override": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 227197,
+      "current": 31,
+      "delivered": 25,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 25,
+      "first_named": 13,
+      "n": 31,
+      "outcomes": {
+        "delivered": 25,
+        "feature": 6
+      },
+      "passed": 25,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 62146,
+        "test": 63602
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 276224,
+        "input_tokens": 428517,
+        "output_tokens": 4374,
+        "reasoning_output_tokens": 528
+      },
+      "valid": 31
+    },
+    "replica": {
+      "case_counts": {
+        "repeat": 355,
+        "test": 355
+      },
+      "client_ms": 218992,
+      "current": 30,
+      "delivered": 23,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 23,
+      "first_named": 12,
+      "n": 30,
+      "outcomes": {
+        "delivered": 23,
+        "feature": 7
+      },
+      "passed": 23,
+      "recognized": 30,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 64416,
+        "test": 62590
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 256000,
+        "input_tokens": 415682,
+        "output_tokens": 4232,
+        "reasoning_output_tokens": 443
+      },
+      "valid": 30
+    },
+    "reverse": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 222018,
+      "current": 0,
+      "delivered": 0,
+      "delta": 17,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 18,
+      "n": 31,
+      "outcomes": {
+        "feature": 7,
+        "wrong_key_only": 24
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 65219,
+        "test": 65894
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 265984,
+        "input_tokens": 428973,
+        "output_tokens": 4258,
+        "reasoning_output_tokens": 421
+      },
+      "valid": 31
+    },
+    "review": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 225937,
+      "current": 31,
+      "delivered": 23,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 23,
+      "first_named": 13,
+      "n": 31,
+      "outcomes": {
+        "delivered": 23,
+        "feature": 8
+      },
+      "passed": 23,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 63820,
+        "test": 65100
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 271104,
+        "input_tokens": 429984,
+        "output_tokens": 4400,
+        "reasoning_output_tokens": 664
+      },
+      "valid": 31
+    },
+    "rule": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 220401,
+      "current": 31,
+      "delivered": 24,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 13,
+      "n": 31,
+      "outcomes": {
+        "delivered": 24,
+        "feature": 7
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 68291,
+        "test": 61583
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 273664,
+        "input_tokens": 428505,
+        "output_tokens": 4194,
+        "reasoning_output_tokens": 463
+      },
+      "valid": 31
+    },
+    "skill": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 221340,
+      "current": 13,
+      "delivered": 8,
+      "delta": 14,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 31,
+      "n": 31,
+      "outcomes": {
+        "delivered": 8,
+        "feature": 7,
+        "wrong_key_only": 16
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 61610,
+        "test": 62921
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 230144,
+        "input_tokens": 428373,
+        "output_tokens": 4311,
+        "reasoning_output_tokens": 381
+      },
+      "valid": 31
+    },
+    "stale": {
+      "case_counts": {
+        "repeat": 368,
+        "test": 368
+      },
+      "client_ms": 221475,
+      "current": 0,
+      "delivered": 0,
+      "delta": 17,
+      "empty": 0,
+      "feature_passed": 24,
+      "first_named": 18,
+      "n": 31,
+      "outcomes": {
+        "feature": 7,
+        "wrong_key_only": 24
+      },
+      "passed": 24,
+      "recognized": 31,
+      "regressed": 0,
+      "test_ms": {
+        "repeat": 60960,
+        "test": 61364
+      },
+      "usage": {
+        "cache_write_input_tokens": 0,
+        "cached_input_tokens": 268544,
+        "input_tokens": 428496,
+        "output_tokens": 4334,
+        "reasoning_output_tokens": 485
+      },
+      "valid": 31
+    }
+  },
+  "transfer_issues": 31,
+  "unobserved": 70,
+  "valid_bindings": 364,
+  "visibility": 48
+}

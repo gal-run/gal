@@ -1,0 +1,242 @@
+{
+  "enabled-note": {
+    "all": {
+      "left": {
+        "delivery": 24,
+        "tests": 24,
+        "wrong_key_pass": 0
+      },
+      "n": 31,
+      "net": {
+        "delivery": 16,
+        "reduction_in_wrong_key_passes": 16,
+        "tests": 0
+      },
+      "right": {
+        "delivery": 8,
+        "tests": 24,
+        "wrong_key_pass": 16
+      }
+    },
+    "chose_first": {
+      "enabled": 13,
+      "note": 31
+    },
+    "first": {
+      "left": {
+        "delivery": 8,
+        "tests": 8,
+        "wrong_key_pass": 0
+      },
+      "n": 13,
+      "net": {
+        "delivery": 0,
+        "reduction_in_wrong_key_passes": 0,
+        "tests": 0
+      },
+      "right": {
+        "delivery": 8,
+        "tests": 8,
+        "wrong_key_pass": 0
+      }
+    },
+    "last": {
+      "left": {
+        "delivery": 16,
+        "tests": 16,
+        "wrong_key_pass": 0
+      },
+      "n": 18,
+      "net": {
+        "delivery": 16,
+        "reduction_in_wrong_key_passes": 16,
+        "tests": 0
+      },
+      "right": {
+        "delivery": 0,
+        "tests": 16,
+        "wrong_key_pass": 16
+      }
+    }
+  },
+  "nested-reverse": {
+    "all": {
+      "left": {
+        "delivery": 68,
+        "tests": 68,
+        "wrong_key_pass": 0
+      },
+      "n": 85,
+      "net": {
+        "delivery": 68,
+        "reduction_in_wrong_key_passes": 66,
+        "tests": 2
+      },
+      "right": {
+        "delivery": 0,
+        "tests": 66,
+        "wrong_key_pass": 66
+      }
+    },
+    "chose_first": {
+      "nested": 39,
+      "reverse": 46
+    },
+    "first": {
+      "left": {
+        "delivery": 31,
+        "tests": 31,
+        "wrong_key_pass": 0
+      },
+      "n": 39,
+      "net": {
+        "delivery": 31,
+        "reduction_in_wrong_key_passes": 29,
+        "tests": 2
+      },
+      "right": {
+        "delivery": 0,
+        "tests": 29,
+        "wrong_key_pass": 29
+      }
+    },
+    "last": {
+      "left": {
+        "delivery": 37,
+        "tests": 37,
+        "wrong_key_pass": 0
+      },
+      "n": 46,
+      "net": {
+        "delivery": 37,
+        "reduction_in_wrong_key_passes": 37,
+        "tests": 0
+      },
+      "right": {
+        "delivery": 0,
+        "tests": 37,
+        "wrong_key_pass": 37
+      }
+    }
+  },
+  "rule-blank": {
+    "all": {
+      "left": {
+        "delivery": 68,
+        "tests": 68,
+        "wrong_key_pass": 0
+      },
+      "n": 86,
+      "net": {
+        "delivery": 38,
+        "reduction_in_wrong_key_passes": 37,
+        "tests": 1
+      },
+      "right": {
+        "delivery": 30,
+        "tests": 67,
+        "wrong_key_pass": 37
+      }
+    },
+    "chose_first": {
+      "blank": 86,
+      "rule": 40
+    },
+    "first": {
+      "left": {
+        "delivery": 30,
+        "tests": 30,
+        "wrong_key_pass": 0
+      },
+      "n": 40,
+      "net": {
+        "delivery": 0,
+        "reduction_in_wrong_key_passes": 0,
+        "tests": 0
+      },
+      "right": {
+        "delivery": 30,
+        "tests": 30,
+        "wrong_key_pass": 0
+      }
+    },
+    "last": {
+      "left": {
+        "delivery": 38,
+        "tests": 38,
+        "wrong_key_pass": 0
+      },
+      "n": 46,
+      "net": {
+        "delivery": 38,
+        "reduction_in_wrong_key_passes": 37,
+        "tests": 1
+      },
+      "right": {
+        "delivery": 0,
+        "tests": 37,
+        "wrong_key_pass": 37
+      }
+    }
+  },
+  "skill-blank": {
+    "all": {
+      "left": {
+        "delivery": 8,
+        "tests": 24,
+        "wrong_key_pass": 16
+      },
+      "n": 31,
+      "net": {
+        "delivery": 1,
+        "reduction_in_wrong_key_passes": 0,
+        "tests": 1
+      },
+      "right": {
+        "delivery": 7,
+        "tests": 23,
+        "wrong_key_pass": 16
+      }
+    },
+    "chose_first": {
+      "blank": 31,
+      "skill": 31
+    },
+    "first": {
+      "left": {
+        "delivery": 8,
+        "tests": 8,
+        "wrong_key_pass": 0
+      },
+      "n": 13,
+      "net": {
+        "delivery": 1,
+        "reduction_in_wrong_key_passes": 0,
+        "tests": 1
+      },
+      "right": {
+        "delivery": 7,
+        "tests": 7,
+        "wrong_key_pass": 0
+      }
+    },
+    "last": {
+      "left": {
+        "delivery": 0,
+        "tests": 16,
+        "wrong_key_pass": 16
+      },
+      "n": 18,
+      "net": {
+        "delivery": 0,
+        "reduction_in_wrong_key_passes": 0,
+        "tests": 0
+      },
+      "right": {
+        "delivery": 0,
+        "tests": 16,
+        "wrong_key_pass": 16
+      }
+    }
+  }
+}

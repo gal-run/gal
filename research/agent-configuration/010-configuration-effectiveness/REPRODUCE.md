@@ -31,6 +31,9 @@ bash check.sh
   on the planned frame. It holds all observed scores fixed and varies missing scores
   independently, including the one partially observed issue. A separate exact enumeration
   of possible sums checks both endpoints under both weighting rules.
+* [receiver.py](study/receiver.py) tabulates a [post hoc arithmetic decomposition](data/receiver-20261215.json)
+  by target position, verifying both sides of the identity for all 16 possible paired states.
+  Each record retains the left and right arms in the order named by its key.
 * [analyze.py](study/analyze.py) produces the [report](data/summary-20261215.json).
   [recount.py](study/recount.py) reads the compact rows without importing the original
   analysis. It reconstructs the three endpoints and paired comparisons, including project

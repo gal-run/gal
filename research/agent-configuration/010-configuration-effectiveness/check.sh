@@ -7,5 +7,6 @@ python3 -IB study/recount.py
 python3 -IB study/robustness.py
 python3 -IB study/transitions.py
 python3 -IB study/bounds.py
+python3 -IB study/receiver.py
 python3 -IB study/reconstructed.py
 python3 -IB study/test_effects.py

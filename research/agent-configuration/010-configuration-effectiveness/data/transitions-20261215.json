@@ -1,0 +1,972 @@
+{
+  "contrasts": {
+    "combined-stale": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "matching_edits": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          12,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          7,
+          0,
+          1,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          22,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      }
+    },
+    "enabled-note": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          11,
+          3
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 11,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          8
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 16,
+        "test_change_only": 0
+      }
+    },
+    "enabled-rule": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 1
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          9
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          23
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 1
+      }
+    },
+    "nested-reverse": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          5,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          37,
+          0
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 37,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          17,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          2,
+          0,
+          66,
+          0
+        ]
+      ],
+      "wins": {
+        "both_change": 2,
+        "key_change_only": 66,
+        "test_change_only": 0
+      }
+    },
+    "nested-rule": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          35
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          66
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      }
+    },
+    "note-blank": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          8,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          7
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 1
+      }
+    },
+    "override-rule": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 1
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          33
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          67
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      }
+    },
+    "replica-rule": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          15,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          66
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      }
+    },
+    "review-replica": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 1
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          31
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          17,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          67
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      }
+    },
+    "review-rule": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 3
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          4,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          32
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          16,
+          0,
+          3
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          65
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      }
+    },
+    "rule-blank": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 2
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          4,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          24,
+          14
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 24,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          8,
+          8,
+          0,
+          2
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          2,
+          37,
+          28
+        ]
+      ],
+      "wins": {
+        "both_change": 1,
+        "key_change_only": 37,
+        "test_change_only": 2
+      }
+    },
+    "skill-blank": {
+      "losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "matching_edits": [
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          2,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          6,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          3
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          2,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          5,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          16,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          7
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 1
+      }
+    },
+    "stale-rule": {
+      "losses": {
+        "both_change": 1,
+        "key_change_only": 23,
+        "test_change_only": 0
+      },
+      "matching_edits": [
+        [
+          0,
+          3,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          0,
+          0,
+          11
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "same_edit_losses": {
+        "both_change": 0,
+        "key_change_only": 11,
+        "test_change_only": 0
+      },
+      "same_edit_wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      },
+      "table": [
+        [
+          0,
+          6,
+          0,
+          1
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          0,
+          1,
+          0,
+          23
+        ],
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "wins": {
+        "both_change": 0,
+        "key_change_only": 0,
+        "test_change_only": 0
+      }
+    }
+  },
+  "states": [
+    "neither",
+    "key_only",
+    "test_only",
+    "both"
+  ]
+}

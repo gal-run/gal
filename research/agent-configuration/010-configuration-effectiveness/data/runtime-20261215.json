@@ -1,0 +1,41 @@
+{
+  "interpreter": "3.10.22",
+  "legacy": 85,
+  "lock_sha256": "e3f14862068771a10d904b75bf4c8e5f231aadf68e131c22904c67bf0770bb82",
+  "qualified": 87,
+  "source": {
+    "binary": "3a06dba71debee8e224a2456767df20081b94478eae5341af05a8ba5f132885f",
+    "campaign": "0fb728764c79eb1a157804e6f0923b44a4ab6849df61dd9ba9c5d0b063940826",
+    "start": "2026-12-15T05:10:43+00:00"
+  },
+  "versions": {
+    "importlib-metadata": [
+      null,
+      "6.8.0"
+    ],
+    "sphinxcontrib-applehelp": [
+      "1.0.8",
+      "1.0.4"
+    ],
+    "sphinxcontrib-devhelp": [
+      "1.0.6",
+      "1.0.2"
+    ],
+    "sphinxcontrib-htmlhelp": [
+      "2.0.5",
+      "2.0.1"
+    ],
+    "sphinxcontrib-qthelp": [
+      "1.0.7",
+      "1.0.3"
+    ],
+    "sphinxcontrib-serializinghtml": [
+      "1.1.10",
+      "1.1.5"
+    ],
+    "zipp": [
+      null,
+      "4.1.2"
+    ]
+  }
+}

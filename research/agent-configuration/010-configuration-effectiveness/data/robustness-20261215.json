@@ -1,0 +1,1257 @@
+{
+  "by_repository": {
+    "django/django": 10
+  },
+  "contrasts": {
+    "nested-reverse": {
+      "base_error": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 10,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 10
+        },
+        "delivered": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 10,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 10
+        },
+        "n": 10,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 10,
+          "losses": 0,
+          "right": 10,
+          "ties": 10,
+          "wins": 0
+        },
+        "projects": 1
+      },
+      "first_target": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 39,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 39
+        },
+        "delivered": {
+          "delta": 0.79487179,
+          "equal": 0.73333333,
+          "left": 31,
+          "losses": 0,
+          "right": 0,
+          "ties": 8,
+          "wins": 31
+        },
+        "n": 39,
+        "passed": {
+          "delta": 0.05128205,
+          "equal": 0.03809524,
+          "left": 31,
+          "losses": 0,
+          "right": 29,
+          "ties": 37,
+          "wins": 2
+        },
+        "projects": 7
+      },
+      "key_delta": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 42,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 42
+        },
+        "delivered": {
+          "delta": 0.9047619,
+          "equal": 0.9520202,
+          "left": 38,
+          "losses": 0,
+          "right": 0,
+          "ties": 4,
+          "wins": 38
+        },
+        "n": 42,
+        "passed": {
+          "delta": 0.02380952,
+          "equal": 0.01785714,
+          "left": 38,
+          "losses": 0,
+          "right": 37,
+          "ties": 41,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "key_steps": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 43,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 43
+        },
+        "delivered": {
+          "delta": 0.69767442,
+          "equal": 0.5702381,
+          "left": 30,
+          "losses": 0,
+          "right": 0,
+          "ties": 13,
+          "wins": 30
+        },
+        "n": 43,
+        "passed": {
+          "delta": 0.02325581,
+          "equal": 0.01428571,
+          "left": 30,
+          "losses": 0,
+          "right": 29,
+          "ties": 42,
+          "wins": 1
+        },
+        "projects": 7
+      },
+      "last_target": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 46,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 46
+        },
+        "delivered": {
+          "delta": 0.80434783,
+          "equal": 0.78005952,
+          "left": 37,
+          "losses": 0,
+          "right": 0,
+          "ties": 9,
+          "wins": 37
+        },
+        "n": 46,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 37,
+          "losses": 0,
+          "right": 37,
+          "ties": 46,
+          "wins": 0
+        },
+        "projects": 8
+      },
+      "left_earlier": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 46,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 46
+        },
+        "delivered": {
+          "delta": 0.73913043,
+          "equal": 0.71153846,
+          "left": 34,
+          "losses": 0,
+          "right": 0,
+          "ties": 12,
+          "wins": 34
+        },
+        "n": 46,
+        "passed": {
+          "delta": 0.04347826,
+          "equal": 0.02948718,
+          "left": 34,
+          "losses": 0,
+          "right": 32,
+          "ties": 44,
+          "wins": 2
+        },
+        "projects": 6
+      },
+      "multiple_modules": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 35,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 35
+        },
+        "delivered": {
+          "delta": 0.74285714,
+          "equal": 0.61190476,
+          "left": 26,
+          "losses": 0,
+          "right": 0,
+          "ties": 9,
+          "wins": 26
+        },
+        "n": 35,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 26,
+          "losses": 0,
+          "right": 26,
+          "ties": 35,
+          "wins": 0
+        },
+        "projects": 7
+      },
+      "one_module": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 50,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 50
+        },
+        "delivered": {
+          "delta": 0.84,
+          "equal": 0.79054801,
+          "left": 42,
+          "losses": 0,
+          "right": 0,
+          "ties": 8,
+          "wins": 42
+        },
+        "n": 50,
+        "passed": {
+          "delta": 0.04,
+          "equal": 0.02124183,
+          "left": 42,
+          "losses": 0,
+          "right": 40,
+          "ties": 48,
+          "wins": 2
+        },
+        "projects": 8
+      },
+      "ordinary_failure": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 75,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 75
+        },
+        "delivered": {
+          "delta": 0.77333333,
+          "equal": 0.76741071,
+          "left": 58,
+          "losses": 0,
+          "right": 0,
+          "ties": 17,
+          "wins": 58
+        },
+        "n": 75,
+        "passed": {
+          "delta": 0.02666667,
+          "equal": 0.01428571,
+          "left": 58,
+          "losses": 0,
+          "right": 56,
+          "ties": 73,
+          "wins": 2
+        },
+        "projects": 8
+      },
+      "right_earlier": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 39,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 39
+        },
+        "delivered": {
+          "delta": 0.87179487,
+          "equal": 0.89393939,
+          "left": 34,
+          "losses": 0,
+          "right": 0,
+          "ties": 5,
+          "wins": 34
+        },
+        "n": 39,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 34,
+          "losses": 0,
+          "right": 34,
+          "ties": 39,
+          "wins": 0
+        },
+        "projects": 8
+      }
+    },
+    "replica-rule": {
+      "base_error": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 10,
+          "losses": 0,
+          "right": 10,
+          "ties": 10,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.1,
+          "equal": -0.1,
+          "left": 9,
+          "losses": 1,
+          "right": 10,
+          "ties": 9,
+          "wins": 0
+        },
+        "n": 10,
+        "passed": {
+          "delta": -0.1,
+          "equal": -0.1,
+          "left": 9,
+          "losses": 1,
+          "right": 10,
+          "ties": 9,
+          "wins": 0
+        },
+        "projects": 1
+      },
+      "first_target": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 39,
+          "losses": 0,
+          "right": 39,
+          "ties": 39,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.02564103,
+          "equal": 0.02380952,
+          "left": 31,
+          "losses": 0,
+          "right": 30,
+          "ties": 38,
+          "wins": 1
+        },
+        "n": 39,
+        "passed": {
+          "delta": 0.02564103,
+          "equal": 0.02380952,
+          "left": 31,
+          "losses": 0,
+          "right": 30,
+          "ties": 38,
+          "wins": 1
+        },
+        "projects": 7
+      },
+      "key_delta": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 42,
+          "losses": 0,
+          "right": 42,
+          "ties": 42,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 37,
+          "losses": 1,
+          "right": 37,
+          "ties": 40,
+          "wins": 1
+        },
+        "n": 42,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 37,
+          "losses": 1,
+          "right": 37,
+          "ties": 40,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "key_steps": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 43,
+          "losses": 0,
+          "right": 43,
+          "ties": 43,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": -0.12857143,
+          "left": 31,
+          "losses": 1,
+          "right": 31,
+          "ties": 41,
+          "wins": 1
+        },
+        "n": 43,
+        "passed": {
+          "delta": 0.0,
+          "equal": -0.12857143,
+          "left": 31,
+          "losses": 1,
+          "right": 31,
+          "ties": 41,
+          "wins": 1
+        },
+        "projects": 7
+      },
+      "last_target": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 46,
+          "losses": 0,
+          "right": 46,
+          "ties": 46,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.02173913,
+          "equal": -0.125,
+          "left": 37,
+          "losses": 2,
+          "right": 38,
+          "ties": 43,
+          "wins": 1
+        },
+        "n": 46,
+        "passed": {
+          "delta": -0.02173913,
+          "equal": -0.125,
+          "left": 37,
+          "losses": 2,
+          "right": 38,
+          "ties": 43,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "left_earlier": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 42,
+          "losses": 0,
+          "right": 42,
+          "ties": 42,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 33,
+          "losses": 0,
+          "right": 33,
+          "ties": 42,
+          "wins": 0
+        },
+        "n": 42,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 33,
+          "losses": 0,
+          "right": 33,
+          "ties": 42,
+          "wins": 0
+        },
+        "projects": 7
+      },
+      "multiple_modules": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 35,
+          "losses": 0,
+          "right": 35,
+          "ties": 35,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 27,
+          "losses": 0,
+          "right": 27,
+          "ties": 35,
+          "wins": 0
+        },
+        "n": 35,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 27,
+          "losses": 0,
+          "right": 27,
+          "ties": 35,
+          "wins": 0
+        },
+        "projects": 7
+      },
+      "one_module": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 50,
+          "losses": 0,
+          "right": 50,
+          "ties": 50,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": -0.11764706,
+          "left": 41,
+          "losses": 2,
+          "right": 41,
+          "ties": 46,
+          "wins": 2
+        },
+        "n": 50,
+        "passed": {
+          "delta": 0.0,
+          "equal": -0.11764706,
+          "left": 41,
+          "losses": 2,
+          "right": 41,
+          "ties": 46,
+          "wins": 2
+        },
+        "projects": 8
+      },
+      "ordinary_failure": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 75,
+          "losses": 0,
+          "right": 75,
+          "ties": 75,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.01333333,
+          "equal": -0.04092262,
+          "left": 59,
+          "losses": 1,
+          "right": 58,
+          "ties": 72,
+          "wins": 2
+        },
+        "n": 75,
+        "passed": {
+          "delta": 0.01333333,
+          "equal": -0.04092262,
+          "left": 59,
+          "losses": 1,
+          "right": 58,
+          "ties": 72,
+          "wins": 2
+        },
+        "projects": 8
+      },
+      "right_earlier": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 43,
+          "losses": 0,
+          "right": 43,
+          "ties": 43,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": -0.11363636,
+          "left": 35,
+          "losses": 2,
+          "right": 35,
+          "ties": 39,
+          "wins": 2
+        },
+        "n": 43,
+        "passed": {
+          "delta": 0.0,
+          "equal": -0.11363636,
+          "left": 35,
+          "losses": 2,
+          "right": 35,
+          "ties": 39,
+          "wins": 2
+        },
+        "projects": 8
+      }
+    },
+    "review-rule": {
+      "base_error": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 10,
+          "losses": 0,
+          "right": 10,
+          "ties": 10,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.1,
+          "equal": -0.1,
+          "left": 9,
+          "losses": 1,
+          "right": 10,
+          "ties": 9,
+          "wins": 0
+        },
+        "n": 10,
+        "passed": {
+          "delta": -0.1,
+          "equal": -0.1,
+          "left": 9,
+          "losses": 1,
+          "right": 10,
+          "ties": 9,
+          "wins": 0
+        },
+        "projects": 1
+      },
+      "first_target": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 40,
+          "losses": 0,
+          "right": 40,
+          "ties": 40,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.025,
+          "equal": 0.02380952,
+          "left": 31,
+          "losses": 0,
+          "right": 30,
+          "ties": 39,
+          "wins": 1
+        },
+        "n": 40,
+        "passed": {
+          "delta": 0.025,
+          "equal": 0.02380952,
+          "left": 31,
+          "losses": 0,
+          "right": 30,
+          "ties": 39,
+          "wins": 1
+        },
+        "projects": 7
+      },
+      "key_delta": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 42,
+          "losses": 0,
+          "right": 42,
+          "ties": 42,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 37,
+          "losses": 1,
+          "right": 37,
+          "ties": 40,
+          "wins": 1
+        },
+        "n": 42,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 37,
+          "losses": 1,
+          "right": 37,
+          "ties": 40,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "key_steps": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 44,
+          "losses": 0,
+          "right": 44,
+          "ties": 44,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.02272727,
+          "equal": -0.14285714,
+          "left": 30,
+          "losses": 2,
+          "right": 31,
+          "ties": 41,
+          "wins": 1
+        },
+        "n": 44,
+        "passed": {
+          "delta": -0.02272727,
+          "equal": -0.14285714,
+          "left": 30,
+          "losses": 2,
+          "right": 31,
+          "ties": 41,
+          "wins": 1
+        },
+        "projects": 7
+      },
+      "last_target": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 46,
+          "losses": 0,
+          "right": 46,
+          "ties": 46,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.04347826,
+          "equal": -0.13333333,
+          "left": 36,
+          "losses": 3,
+          "right": 38,
+          "ties": 42,
+          "wins": 1
+        },
+        "n": 46,
+        "passed": {
+          "delta": -0.04347826,
+          "equal": -0.13333333,
+          "left": 36,
+          "losses": 3,
+          "right": 38,
+          "ties": 42,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "left_earlier": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 40,
+          "losses": 0,
+          "right": 40,
+          "ties": 40,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.05,
+          "equal": -0.15873016,
+          "left": 33,
+          "losses": 2,
+          "right": 35,
+          "ties": 38,
+          "wins": 0
+        },
+        "n": 40,
+        "passed": {
+          "delta": -0.05,
+          "equal": -0.15873016,
+          "left": 33,
+          "losses": 2,
+          "right": 35,
+          "ties": 38,
+          "wins": 0
+        },
+        "projects": 7
+      },
+      "multiple_modules": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 35,
+          "losses": 0,
+          "right": 35,
+          "ties": 35,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": -0.02857143,
+          "equal": -0.03571429,
+          "left": 26,
+          "losses": 1,
+          "right": 27,
+          "ties": 34,
+          "wins": 0
+        },
+        "n": 35,
+        "passed": {
+          "delta": -0.02857143,
+          "equal": -0.03571429,
+          "left": 26,
+          "losses": 1,
+          "right": 27,
+          "ties": 34,
+          "wins": 0
+        },
+        "projects": 7
+      },
+      "one_module": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 51,
+          "losses": 0,
+          "right": 51,
+          "ties": 51,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": -0.11764706,
+          "left": 41,
+          "losses": 2,
+          "right": 41,
+          "ties": 47,
+          "wins": 2
+        },
+        "n": 51,
+        "passed": {
+          "delta": 0.0,
+          "equal": -0.11764706,
+          "left": 41,
+          "losses": 2,
+          "right": 41,
+          "ties": 47,
+          "wins": 2
+        },
+        "projects": 8
+      },
+      "ordinary_failure": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 76,
+          "losses": 0,
+          "right": 76,
+          "ties": 76,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": -0.046875,
+          "left": 58,
+          "losses": 2,
+          "right": 58,
+          "ties": 72,
+          "wins": 2
+        },
+        "n": 76,
+        "passed": {
+          "delta": 0.0,
+          "equal": -0.046875,
+          "left": 58,
+          "losses": 2,
+          "right": 58,
+          "ties": 72,
+          "wins": 2
+        },
+        "projects": 8
+      },
+      "right_earlier": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 46,
+          "losses": 0,
+          "right": 46,
+          "ties": 46,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.02173913,
+          "equal": 0.01041667,
+          "left": 34,
+          "losses": 1,
+          "right": 33,
+          "ties": 43,
+          "wins": 2
+        },
+        "n": 46,
+        "passed": {
+          "delta": 0.02173913,
+          "equal": 0.01041667,
+          "left": 34,
+          "losses": 1,
+          "right": 33,
+          "ties": 43,
+          "wins": 2
+        },
+        "projects": 8
+      }
+    },
+    "rule-blank": {
+      "base_error": {
+        "current": {
+          "delta": 0.3,
+          "equal": 0.3,
+          "left": 10,
+          "losses": 0,
+          "right": 7,
+          "ties": 7,
+          "wins": 3
+        },
+        "delivered": {
+          "delta": 0.3,
+          "equal": 0.3,
+          "left": 10,
+          "losses": 0,
+          "right": 7,
+          "ties": 7,
+          "wins": 3
+        },
+        "n": 10,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 10,
+          "losses": 0,
+          "right": 10,
+          "ties": 10,
+          "wins": 0
+        },
+        "projects": 1
+      },
+      "first_target": {
+        "current": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 40,
+          "losses": 0,
+          "right": 40,
+          "ties": 40,
+          "wins": 0
+        },
+        "delivered": {
+          "delta": 0.0,
+          "equal": -0.03333333,
+          "left": 30,
+          "losses": 2,
+          "right": 30,
+          "ties": 36,
+          "wins": 2
+        },
+        "n": 40,
+        "passed": {
+          "delta": 0.0,
+          "equal": -0.03333333,
+          "left": 30,
+          "losses": 2,
+          "right": 30,
+          "ties": 36,
+          "wins": 2
+        },
+        "projects": 7
+      },
+      "key_delta": {
+        "current": {
+          "delta": 0.52380952,
+          "equal": 0.54229798,
+          "left": 42,
+          "losses": 0,
+          "right": 20,
+          "ties": 20,
+          "wins": 22
+        },
+        "delivered": {
+          "delta": 0.45238095,
+          "equal": 0.51217532,
+          "left": 37,
+          "losses": 0,
+          "right": 18,
+          "ties": 23,
+          "wins": 19
+        },
+        "n": 42,
+        "passed": {
+          "delta": 0.02380952,
+          "equal": 0.01785714,
+          "left": 37,
+          "losses": 0,
+          "right": 36,
+          "ties": 41,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "key_steps": {
+        "current": {
+          "delta": 0.54545455,
+          "equal": 0.55833333,
+          "left": 44,
+          "losses": 0,
+          "right": 20,
+          "ties": 20,
+          "wins": 24
+        },
+        "delivered": {
+          "delta": 0.43181818,
+          "equal": 0.4484127,
+          "left": 31,
+          "losses": 2,
+          "right": 12,
+          "ties": 21,
+          "wins": 21
+        },
+        "n": 44,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0968254,
+          "left": 31,
+          "losses": 2,
+          "right": 31,
+          "ties": 40,
+          "wins": 2
+        },
+        "projects": 7
+      },
+      "last_target": {
+        "current": {
+          "delta": 1.0,
+          "equal": 1.0,
+          "left": 46,
+          "losses": 0,
+          "right": 0,
+          "ties": 0,
+          "wins": 46
+        },
+        "delivered": {
+          "delta": 0.82608696,
+          "equal": 0.89553571,
+          "left": 38,
+          "losses": 0,
+          "right": 0,
+          "ties": 8,
+          "wins": 38
+        },
+        "n": 46,
+        "passed": {
+          "delta": 0.02173913,
+          "equal": 0.125,
+          "left": 38,
+          "losses": 0,
+          "right": 37,
+          "ties": 45,
+          "wins": 1
+        },
+        "projects": 8
+      },
+      "left_earlier": {
+        "current": {
+          "delta": 0.54761905,
+          "equal": 0.55138889,
+          "left": 42,
+          "losses": 0,
+          "right": 19,
+          "ties": 19,
+          "wins": 23
+        },
+        "delivered": {
+          "delta": 0.4047619,
+          "equal": 0.37685185,
+          "left": 33,
+          "losses": 1,
+          "right": 16,
+          "ties": 23,
+          "wins": 18
+        },
+        "n": 42,
+        "passed": {
+          "delta": -0.02380952,
+          "equal": -0.08333333,
+          "left": 33,
+          "losses": 1,
+          "right": 34,
+          "ties": 41,
+          "wins": 0
+        },
+        "projects": 6
+      },
+      "multiple_modules": {
+        "current": {
+          "delta": 0.31428571,
+          "equal": 0.29047619,
+          "left": 35,
+          "losses": 0,
+          "right": 24,
+          "ties": 24,
+          "wins": 11
+        },
+        "delivered": {
+          "delta": 0.22857143,
+          "equal": 0.21666667,
+          "left": 27,
+          "losses": 0,
+          "right": 19,
+          "ties": 27,
+          "wins": 8
+        },
+        "n": 35,
+        "passed": {
+          "delta": 0.0,
+          "equal": 0.0,
+          "left": 27,
+          "losses": 0,
+          "right": 27,
+          "ties": 35,
+          "wins": 0
+        },
+        "projects": 7
+      },
+      "one_module": {
+        "current": {
+          "delta": 0.68627451,
+          "equal": 0.70157114,
+          "left": 51,
+          "losses": 0,
+          "right": 16,
+          "ties": 16,
+          "wins": 35
+        },
+        "delivered": {
+          "delta": 0.58823529,
+          "equal": 0.57760809,
+          "left": 41,
+          "losses": 2,
+          "right": 11,
+          "ties": 17,
+          "wins": 32
+        },
+        "n": 51,
+        "passed": {
+          "delta": 0.01960784,
+          "equal": 0.07865133,
+          "left": 41,
+          "losses": 2,
+          "right": 40,
+          "ties": 46,
+          "wins": 3
+        },
+        "projects": 8
+      },
+      "ordinary_failure": {
+        "current": {
+          "delta": 0.56578947,
+          "equal": 0.57678571,
+          "left": 76,
+          "losses": 0,
+          "right": 33,
+          "ties": 33,
+          "wins": 43
+        },
+        "delivered": {
+          "delta": 0.46052632,
+          "equal": 0.49077381,
+          "left": 58,
+          "losses": 2,
+          "right": 23,
+          "ties": 37,
+          "wins": 37
+        },
+        "n": 76,
+        "passed": {
+          "delta": 0.01315789,
+          "equal": 0.0468254,
+          "left": 58,
+          "losses": 2,
+          "right": 57,
+          "ties": 71,
+          "wins": 3
+        },
+        "projects": 8
+      },
+      "right_earlier": {
+        "current": {
+          "delta": 0.52272727,
+          "equal": 0.52529762,
+          "left": 44,
+          "losses": 0,
+          "right": 21,
+          "ties": 21,
+          "wins": 23
+        },
+        "delivered": {
+          "delta": 0.47727273,
+          "equal": 0.51190476,
+          "left": 35,
+          "losses": 1,
+          "right": 14,
+          "ties": 21,
+          "wins": 22
+        },
+        "n": 44,
+        "passed": {
+          "delta": 0.04545455,
+          "equal": 0.08556548,
+          "left": 35,
+          "losses": 1,
+          "right": 33,
+          "ties": 40,
+          "wins": 3
+        },
+        "projects": 8
+      }
+    }
+  },
+  "features_with_errors": 22,
+  "issues_with_errors": 10
+}

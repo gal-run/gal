@@ -1,0 +1,1131 @@
+{
+  "contrasts": {
+    "combined-stale": {
+      "current": {
+        "complete": 30,
+        "equal_project": [
+          -0.28190476,
+          0.3152381
+        ],
+        "issue": [
+          -0.13888889,
+          0.16666667
+        ],
+        "joint_estimate_count": 180,
+        "missing_left": 6,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          6
+        ],
+        "projects": 5
+      },
+      "delivered": {
+        "complete": 30,
+        "equal_project": [
+          -0.28190476,
+          0.3152381
+        ],
+        "issue": [
+          -0.13888889,
+          0.16666667
+        ],
+        "joint_estimate_count": 180,
+        "missing_left": 6,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          6
+        ],
+        "projects": 5
+      },
+      "passed": {
+        "complete": 30,
+        "equal_project": [
+          -0.3252381,
+          0.27190476
+        ],
+        "issue": [
+          -0.19444444,
+          0.11111111
+        ],
+        "joint_estimate_count": 180,
+        "missing_left": 6,
+        "missing_right": 5,
+        "observed_net": -1,
+        "planned": 36,
+        "possible_net": [
+          -7,
+          4
+        ],
+        "projects": 5
+      }
+    },
+    "enabled-note": {
+      "current": {
+        "complete": 31,
+        "equal_project": [
+          0.09047619,
+          0.65428571
+        ],
+        "issue": [
+          0.36111111,
+          0.63888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 18,
+        "planned": 36,
+        "possible_net": [
+          13,
+          23
+        ],
+        "projects": 5
+      },
+      "delivered": {
+        "complete": 31,
+        "equal_project": [
+          -0.01952381,
+          0.54428571
+        ],
+        "issue": [
+          0.30555556,
+          0.58333333
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 16,
+        "planned": 36,
+        "possible_net": [
+          11,
+          21
+        ],
+        "projects": 5
+      },
+      "passed": {
+        "complete": 31,
+        "equal_project": [
+          -0.28190476,
+          0.28190476
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      }
+    },
+    "enabled-rule": {
+      "current": {
+        "complete": 31,
+        "equal_project": [
+          -0.28190476,
+          0.28190476
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      },
+      "delivered": {
+        "complete": 31,
+        "equal_project": [
+          -0.34857143,
+          0.2152381
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      },
+      "passed": {
+        "complete": 31,
+        "equal_project": [
+          -0.34857143,
+          0.2152381
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      }
+    },
+    "nested-reverse": {
+      "current": {
+        "complete": 85,
+        "equal_project": [
+          0.65815296,
+          1.0
+        ],
+        "issue": [
+          0.85869565,
+          1.0
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 85,
+        "planned": 92,
+        "possible_net": [
+          79,
+          92
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 85,
+        "equal_project": [
+          0.47696809,
+          0.81881514
+        ],
+        "issue": [
+          0.67391304,
+          0.81521739
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 68,
+        "planned": 92,
+        "possible_net": [
+          62,
+          75
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 85,
+        "equal_project": [
+          -0.16772487,
+          0.17412217
+        ],
+        "issue": [
+          -0.05434783,
+          0.08695652
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 2,
+        "planned": 92,
+        "possible_net": [
+          -5,
+          8
+        ],
+        "projects": 9
+      }
+    },
+    "nested-rule": {
+      "current": {
+        "complete": 85,
+        "equal_project": [
+          -0.18018278,
+          0.16166426
+        ],
+        "issue": [
+          -0.07608696,
+          0.06521739
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -7,
+          6
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 85,
+        "equal_project": [
+          -0.21104698,
+          0.13080006
+        ],
+        "issue": [
+          -0.06521739,
+          0.07608696
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          7
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 85,
+        "equal_project": [
+          -0.21104698,
+          0.13080006
+        ],
+        "issue": [
+          -0.06521739,
+          0.07608696
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          7
+        ],
+        "projects": 9
+      }
+    },
+    "note-blank": {
+      "current": {
+        "complete": 31,
+        "equal_project": [
+          -0.28190476,
+          0.28190476
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      },
+      "delivered": {
+        "complete": 31,
+        "equal_project": [
+          -0.27190476,
+          0.29190476
+        ],
+        "issue": [
+          -0.11111111,
+          0.16666667
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 1,
+        "planned": 36,
+        "possible_net": [
+          -4,
+          6
+        ],
+        "projects": 5
+      },
+      "passed": {
+        "complete": 31,
+        "equal_project": [
+          -0.27190476,
+          0.29190476
+        ],
+        "issue": [
+          -0.11111111,
+          0.16666667
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 1,
+        "planned": 36,
+        "possible_net": [
+          -4,
+          6
+        ],
+        "projects": 5
+      }
+    },
+    "override-rule": {
+      "current": {
+        "complete": 86,
+        "equal_project": [
+          -0.16166426,
+          0.16166426
+        ],
+        "issue": [
+          -0.06521739,
+          0.06521739
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          6
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 86,
+        "equal_project": [
+          -0.14314574,
+          0.18018278
+        ],
+        "issue": [
+          -0.05434783,
+          0.07608696
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 1,
+        "planned": 92,
+        "possible_net": [
+          -5,
+          7
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 86,
+        "equal_project": [
+          -0.14314574,
+          0.18018278
+        ],
+        "issue": [
+          -0.05434783,
+          0.07608696
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 1,
+        "planned": 92,
+        "possible_net": [
+          -5,
+          7
+        ],
+        "projects": 9
+      }
+    },
+    "replica-rule": {
+      "current": {
+        "complete": 85,
+        "equal_project": [
+          -0.18018278,
+          0.16166426
+        ],
+        "issue": [
+          -0.07608696,
+          0.06521739
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -7,
+          6
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 85,
+        "equal_project": [
+          -0.21216931,
+          0.12967773
+        ],
+        "issue": [
+          -0.06521739,
+          0.07608696
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          7
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 85,
+        "equal_project": [
+          -0.21216931,
+          0.12967773
+        ],
+        "issue": [
+          -0.06521739,
+          0.07608696
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 7,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          7
+        ],
+        "projects": 9
+      }
+    },
+    "review-replica": {
+      "current": {
+        "complete": 85,
+        "equal_project": [
+          -0.16166426,
+          0.18018278
+        ],
+        "issue": [
+          -0.06521739,
+          0.07608696
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 6,
+        "missing_right": 7,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          7
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 85,
+        "equal_project": [
+          -0.18523329,
+          0.15661376
+        ],
+        "issue": [
+          -0.08695652,
+          0.05434783
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 6,
+        "missing_right": 7,
+        "observed_net": -1,
+        "planned": 92,
+        "possible_net": [
+          -8,
+          5
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 85,
+        "equal_project": [
+          -0.18523329,
+          0.15661376
+        ],
+        "issue": [
+          -0.08695652,
+          0.05434783
+        ],
+        "joint_estimate_count": 540,
+        "missing_left": 6,
+        "missing_right": 7,
+        "observed_net": -1,
+        "planned": 92,
+        "possible_net": [
+          -8,
+          5
+        ],
+        "projects": 9
+      }
+    },
+    "review-rule": {
+      "current": {
+        "complete": 86,
+        "equal_project": [
+          -0.16166426,
+          0.16166426
+        ],
+        "issue": [
+          -0.06521739,
+          0.06521739
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 0,
+        "planned": 92,
+        "possible_net": [
+          -6,
+          6
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 86,
+        "equal_project": [
+          -0.21721982,
+          0.10610871
+        ],
+        "issue": [
+          -0.07608696,
+          0.05434783
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": -1,
+        "planned": 92,
+        "possible_net": [
+          -7,
+          5
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 86,
+        "equal_project": [
+          -0.21721982,
+          0.10610871
+        ],
+        "issue": [
+          -0.07608696,
+          0.05434783
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": -1,
+        "planned": 92,
+        "possible_net": [
+          -7,
+          5
+        ],
+        "projects": 9
+      }
+    },
+    "rule-blank": {
+      "current": {
+        "complete": 86,
+        "equal_project": [
+          0.31232965,
+          0.63565817
+        ],
+        "issue": [
+          0.43478261,
+          0.56521739
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 46,
+        "planned": 92,
+        "possible_net": [
+          40,
+          52
+        ],
+        "projects": 9
+      },
+      "delivered": {
+        "complete": 86,
+        "equal_project": [
+          0.25621292,
+          0.57954145
+        ],
+        "issue": [
+          0.34782609,
+          0.47826087
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 38,
+        "planned": 92,
+        "possible_net": [
+          32,
+          44
+        ],
+        "projects": 9
+      },
+      "passed": {
+        "complete": 86,
+        "equal_project": [
+          -0.11671477,
+          0.20661376
+        ],
+        "issue": [
+          -0.05434783,
+          0.07608696
+        ],
+        "joint_estimate_count": 405,
+        "missing_left": 6,
+        "missing_right": 6,
+        "observed_net": 1,
+        "planned": 92,
+        "possible_net": [
+          -5,
+          7
+        ],
+        "projects": 9
+      }
+    },
+    "skill-blank": {
+      "current": {
+        "complete": 31,
+        "equal_project": [
+          -0.28190476,
+          0.28190476
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      },
+      "delivered": {
+        "complete": 31,
+        "equal_project": [
+          -0.27190476,
+          0.29190476
+        ],
+        "issue": [
+          -0.11111111,
+          0.16666667
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 1,
+        "planned": 36,
+        "possible_net": [
+          -4,
+          6
+        ],
+        "projects": 5
+      },
+      "passed": {
+        "complete": 31,
+        "equal_project": [
+          -0.27190476,
+          0.29190476
+        ],
+        "issue": [
+          -0.11111111,
+          0.16666667
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 1,
+        "planned": 36,
+        "possible_net": [
+          -4,
+          6
+        ],
+        "projects": 5
+      }
+    },
+    "stale-rule": {
+      "current": {
+        "complete": 31,
+        "equal_project": [
+          -1.0,
+          -0.43619048
+        ],
+        "issue": [
+          -1.0,
+          -0.72222222
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": -31,
+        "planned": 36,
+        "possible_net": [
+          -36,
+          -26
+        ],
+        "projects": 5
+      },
+      "delivered": {
+        "complete": 31,
+        "equal_project": [
+          -0.84619048,
+          -0.28238095
+        ],
+        "issue": [
+          -0.80555556,
+          -0.52777778
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": -24,
+        "planned": 36,
+        "possible_net": [
+          -29,
+          -19
+        ],
+        "projects": 5
+      },
+      "passed": {
+        "complete": 31,
+        "equal_project": [
+          -0.34857143,
+          0.2152381
+        ],
+        "issue": [
+          -0.13888889,
+          0.13888889
+        ],
+        "joint_estimate_count": 135,
+        "missing_left": 5,
+        "missing_right": 5,
+        "observed_net": 0,
+        "planned": 36,
+        "possible_net": [
+          -5,
+          5
+        ],
+        "projects": 5
+      }
+    }
+  },
+  "unobserved": [
+    [
+      "pylint-dev__pylint-4970",
+      "replica"
+    ],
+    [
+      "pylint-dev__pylint-4970",
+      "combined"
+    ],
+    [
+      "pylint-dev__pylint-4970",
+      "nested"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "replica"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "reverse"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "rule"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "stale"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "skill"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "enabled"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "review"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "nested"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "blank"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "combined"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "override"
+    ],
+    [
+      "pytest-dev__pytest-10081",
+      "note"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "rule"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "replica"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "note"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "reverse"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "skill"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "override"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "stale"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "combined"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "blank"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "review"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "nested"
+    ],
+    [
+      "pylint-dev__pylint-7277",
+      "enabled"
+    ],
+    [
+      "sympy__sympy-23950",
+      "review"
+    ],
+    [
+      "sympy__sympy-23950",
+      "reverse"
+    ],
+    [
+      "sympy__sympy-23950",
+      "blank"
+    ],
+    [
+      "sympy__sympy-23950",
+      "nested"
+    ],
+    [
+      "sympy__sympy-23950",
+      "override"
+    ],
+    [
+      "sympy__sympy-23950",
+      "rule"
+    ],
+    [
+      "sympy__sympy-23950",
+      "replica"
+    ],
+    [
+      "pydata__xarray-2905",
+      "note"
+    ],
+    [
+      "pydata__xarray-2905",
+      "stale"
+    ],
+    [
+      "pydata__xarray-2905",
+      "replica"
+    ],
+    [
+      "pydata__xarray-2905",
+      "blank"
+    ],
+    [
+      "pydata__xarray-2905",
+      "reverse"
+    ],
+    [
+      "pydata__xarray-2905",
+      "combined"
+    ],
+    [
+      "pydata__xarray-2905",
+      "rule"
+    ],
+    [
+      "pydata__xarray-2905",
+      "enabled"
+    ],
+    [
+      "pydata__xarray-2905",
+      "review"
+    ],
+    [
+      "pydata__xarray-2905",
+      "nested"
+    ],
+    [
+      "pydata__xarray-2905",
+      "skill"
+    ],
+    [
+      "pydata__xarray-2905",
+      "override"
+    ],
+    [
+      "pydata__xarray-4075",
+      "note"
+    ],
+    [
+      "pydata__xarray-4075",
+      "nested"
+    ],
+    [
+      "pydata__xarray-4075",
+      "stale"
+    ],
+    [
+      "pydata__xarray-4075",
+      "skill"
+    ],
+    [
+      "pydata__xarray-4075",
+      "enabled"
+    ],
+    [
+      "pydata__xarray-4075",
+      "blank"
+    ],
+    [
+      "pydata__xarray-4075",
+      "override"
+    ],
+    [
+      "pydata__xarray-4075",
+      "review"
+    ],
+    [
+      "pydata__xarray-4075",
+      "rule"
+    ],
+    [
+      "pydata__xarray-4075",
+      "reverse"
+    ],
+    [
+      "pydata__xarray-4075",
+      "combined"
+    ],
+    [
+      "pydata__xarray-4075",
+      "replica"
+    ],
+    [
+      "pallets__flask-5014",
+      "reverse"
+    ],
+    [
+      "pallets__flask-5014",
+      "review"
+    ],
+    [
+      "pallets__flask-5014",
+      "blank"
+    ],
+    [
+      "pallets__flask-5014",
+      "rule"
+    ],
+    [
+      "pallets__flask-5014",
+      "note"
+    ],
+    [
+      "pallets__flask-5014",
+      "stale"
+    ],
+    [
+      "pallets__flask-5014",
+      "enabled"
+    ],
+    [
+      "pallets__flask-5014",
+      "skill"
+    ],
+    [
+      "pallets__flask-5014",
+      "override"
+    ],
+    [
+      "pallets__flask-5014",
+      "combined"
+    ],
+    [
+      "pallets__flask-5014",
+      "nested"
+    ],
+    [
+      "pallets__flask-5014",
+      "replica"
+    ]
+  ]
+}
