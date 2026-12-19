@@ -1,0 +1,70 @@
+{
+ "regimes": [
+  {
+   "regime": "United States, Defend Trade Secrets Act, 18 U.S.C. § 1839(3)",
+   "source": "dtsa-1839.raw",
+   "sha256": "81ccfa39b05d92382219b4dd90c9c0834399b5b2986d7deb707214bbb71fa99b",
+   "text": "if— (A) the owner thereof has taken reasonable measures to keep such information secret; and (B) the information derives independent economic value, actual or potential, from not being generally known to, and not being readily ascertainable through proper means by, another person who can obtain economic value from the disclosure or use of the information;",
+   "not_generally_known": "B",
+   "value_from_secrecy": "B",
+   "reasonable_measures": "A"
+  },
+  {
+   "regime": "Missouri, Uniform Trade Secrets Act, RSMo § 417.453(4)",
+   "source": "mo-417-453.raw",
+   "sha256": "e7103e0d0d6334dfc6e686e660670df07867d6700d559c2746fef99972fe563d",
+   "text": "that: (a) Derives independent economic value, actual or potential, from not being generally known to, and not being readily ascertainable by proper means by other persons who can obtain economic value from its disclosure or use; and (b) Is the subject of efforts that are reasonable under the circumstances to maintain its secrecy.",
+   "not_generally_known": "a",
+   "value_from_secrecy": "a",
+   "reasonable_measures": "b"
+  },
+  {
+   "regime": "European Union, Directive (EU) 2016/943, Art. 2(1)",
+   "source": "eu-2016-943.raw",
+   "sha256": "8401289a985f618033bd66910e291b305e9f4428b3cc6060e7ab0de0d28dd97d",
+   "text": "‘trade secret’ means information which meets all of the following requirements: (a) it is secret in the sense that it is not, as a body or in the precise configuration and assembly of its components, generally known among or readily accessible to persons within the circles that normally deal with the kind of information in question; (b) it has commercial value because it is secret; (c) it has been subject to reasonable steps under the circumstances, by the person lawfully in control of the information, to keep it secret;",
+   "not_generally_known": "a",
+   "value_from_secrecy": "b",
+   "reasonable_measures": "c"
+  },
+  {
+   "regime": "Israel, Commercial Torts Law 5759-1999, § 5 (Hebrew text)",
+   "source": "israel-ctl-he.raw",
+   "sha256": "a3a74017cff1f4165a99f5c5f7eb2a182a516ff758fe048693b4f57fe4ef3813",
+   "text": "מידע עסקי, מכל סוג, שאינו נחלת הרבים ושאינו ניתן לגילוי כדין בנקל על ידי אחרים, אשר סודיותו מקנה לבעליו יתרון עסקי על פני מתחריו, ובלבד שבעליו נוקט אמצעים סבירים לשמור על סודיותו;",
+   "not_generally_known": "שאינו נחלת הרבים ושאינו ניתן לגילוי כדין בנקל על ידי אחרים",
+   "value_from_secrecy": "אשר סודיותו מקנה לבעליו יתרון עסקי על פני מתחריו",
+   "reasonable_measures": "ובלבד שבעליו נוקט אמצעים סבירים לשמור על סודיותו",
+   "translation_note": "WIPO's English translation (israel-ctl-128055.raw) renders the first element with 'or'; the Hebrew joins its two parts with 'and' (ושאינו)",
+   "translation_sha256": "3adefd5f96297fbbc66c92f3d21acd12a741673b7ab02a108c011e4c91bc2729"
+  },
+  {
+   "regime": "Baseline: TRIPS Agreement, Art. 39(2)",
+   "source": "trips-39.raw",
+   "sha256": "3293a92a9de3413c26b9301eb0e25ac44829873e81f9cd5bac95c61e1431bff3",
+   "text": "so long as such information: (a) is secret in the sense that it is not, as a body or in the precise configuration and assembly of its components, generally known among or readily accessible to persons within the circles that normally deal with the kind of information in question;   (b) has commercial value because it is secret; and   (c) has been subject to reasonable steps under the circumstances, by the person lawfully in control of the information, to keep it secret.",
+   "not_generally_known": "a",
+   "value_from_secrecy": "b",
+   "reasonable_measures": "c"
+  }
+ ],
+ "cases": [
+  {
+   "case": "Ruckelshaus v. Monsanto Co., 467 U.S. 986 (1984)",
+   "source": "ruckelshaus-lii.raw",
+   "sha256": "e4da6d2a43f852ab362777688feebe205b1fe7300fdc71626248f2eab5047c51",
+   "text": "Once the data that constitute a trade secret are disclosed to others, or others are allowed to use those data, the holder of the trade secret has lost his property interest in the data."
+  },
+  {
+   "case": "Ruckelshaus v. Monsanto Co., 467 U.S. 986 (1984)",
+   "source": "ruckelshaus-lii.raw",
+   "sha256": "e4da6d2a43f852ab362777688feebe205b1fe7300fdc71626248f2eab5047c51",
+   "text": "Because of the intangible nature of a trade secret, the extent of the property right therein is defined by the extent to which the owner of the secret protects his interest from disclosure to others."
+  }
+ ],
+ "h1_supported": true,
+ "h2_supported": true,
+ "h1": "each of the four regimes (and the TRIPS baseline) requires all three elements",
+ "h2": "each regime's first element is that the information is not generally known; publication makes it generally known, so it ends protection in all four",
+ "not_legal_advice": true
+}

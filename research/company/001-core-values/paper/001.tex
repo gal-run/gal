@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{Core Values That Hold for Years, and the Line Between Open and Secret}
+\author{GAL Research (company study 001)}
+\date{19 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A company that publishes most of its work and keeps a little of it secret needs a rule for which is which, and the
+rule must outlive the products, vendors and laws of the year it is written. We study one small company run largely by
+software agents. From its charter, its public mission, its agent rules and its founder's dated decisions we code 31
+value statements and 26 decisions about publishing specific items, against hypotheses registered before coding. No
+statement in the Mission, Method or Work themes was reversed. Only 5 of 14 stated commitments are enforced by a
+mechanism, all of them internal; none of the six public commitments is. A rule that looks only at properties of the
+item itself (open unless it is a credential, unpublished personal data, customer data, attack detail, material the
+company may not redistribute, or a registered trade secret) reproduces 23 of 26 decisions as registered and all 26
+after two refinements the data forced: personal data counts only when its subject has not chosen to publish it, and
+the rule decides whether an item is published while a dated plan decides when. We prove in Lean 4 that the rule is
+total, justified, open by default, and final once an item is published, and propose the values as one public file.
+\end{abstract}
+
+\section{Question}
+Openness at this company has changed direction several times in one year: closed on 22 July 2026 (``everything's back
+to being proprietary''), held for a launch on 19 October, and reopened on 15 and 17 November and on 13 and 19
+December. Each change was a decision about the company. This study asks whether a decision about \emph{items} would
+have been stable across them, and whether the rest of the company's values are durable and enforced. Durable values
+are expected to stay fixed while strategy and practice change~\cite{collins1996}; a values statement that nobody
+enforces may do more harm than good~\cite{lencioni2002}.
+
+\section{Corpus and coding}
+The corpus, fixed in the preregistration, is the company charter (17 November 2026), the public mission statement
+(13 December 2026), the agent rules in force on 19 December 2026, and the founder's recorded decisions about
+publishing specific items, resolved before the registration commit (19 December, 14:42 UTC). A statement is one
+sentence or list item that prescribes how the company acts; each gets one of six themes (Mission, Method, Work,
+Money, Openness, Safety). Decisions were found by keyword in the company's two decision logs and read one by one;
+every candidate not coded is listed with its reason, so the selection can be audited. The charter is not public
+because it holds personal details; only its value statements are quoted.
+
+\section{Results}
+\begin{table}[h]
+\centering
+\begin{tabularx}{\linewidth}{lXl}
+\toprule
+Hypothesis & Registered test & Result \\
+\midrule
+H1 durability & 0 reversals in Mission, Method, Work & Supported: 0 of 22 \\
+H2 enforcement & $\ge 7$ of 14 commitments enforced & Not supported: 5 of 14 \\
+H3 a lasting line & property-only rule reproduces 100\% & 23/26 registered; 26/26 refined \\
+\bottomrule
+\end{tabularx}
+\caption{Results against the preregistration.}
+\end{table}
+
+\paragraph{H1.} Two statements changed without reversing. The mission broadened from ``solve dark energy'' to ``the
+most complex things in the universe'', which the charter had anticipated (``we choose the next big question''). A
+rule routing every agent turn through a questionnaire was narrowed to turns that need an answer.
+
+\paragraph{H2.} The enforced commitments are: the founder decides (commands that claim the founder's authority are
+refused), infrastructure is code (hand changes to cloud resources are refused), real work (prompts with unstated
+limits are refused), measure (a change is not reported done until it is read back), and own infrastructure (writes
+to a third-party code host are refused). All five come from the charter's internal ``How we work''. The six public
+commitments in the mission statement (open, registered, public data, understood before it moves on, honest, clear
+about who does what) have no mechanism. The public commitments are the ones a reader is invited to hold the company
+to, and they are the ones nothing checks.
+
+\paragraph{H3.} The three misses under the registered wording are informative. The founder chose to publish the
+founder's own CV, photograph and biography; ``personal data'' alone would have kept them closed, so the reason now
+reads \emph{personal data its subject has not chosen to publish}. In October the founder approved launch copy and
+held it until launch day; the copy had no reason to stay closed, only a date. A rule that took dates as input would
+lose the property that makes it durable, so the rule decides whether, and a release plan with a date decides when.
+
+\section{The rule, proved}
+The rule takes one item described by seven booleans and returns \emph{open} or \emph{secret} with one reason, checked
+in a fixed order (credential, personal, customer, attack, third party, trade secret). In Lean 4 (v4.36, no
+\texttt{sorry}, no added axioms) we prove that every secret verdict names a property the item has, that an item is open
+exactly when it is published or has no reason, that a trade secret requires a designation, and that a published item
+is open whatever else is true of it. The rule has no other argument, so it cannot depend on a date. Each of four
+mutations of these guarantees is rejected by the checker. A Python reference implementation is tested against all
+128 property combinations and against the decision set; five deliberate defects each make a named test fail.
+
+\section{Proposal}
+The study's output is a draft values file, to sit next to the mission statement, with the rule above as its openness
+section and, for each value, the mechanism that enforces it or a note that none does. Two additions follow directly
+from H2 and from studies 002 and 003: publish by moving rather than copying, and name trade secrets on a register
+rather than assume them. The founder decides the text.
+
+\section{Limits}
+Twenty-six decisions over ten weeks is a small set, coded by the same agent that wrote the rule. The two refinements
+were made after seeing the data and are reported as such; a later decision set, not seen here, is the real test. The
+study does not measure whether values improve outcomes.
+
+\begin{thebibliography}{9}
+\bibitem{collins1996} J.~C. Collins and J.~I. Porras. Building your company's vision. \emph{Harvard Business Review},
+September--October 1996.
+\bibitem{lencioni2002} P.~M. Lencioni. Make your values mean something. \emph{Harvard Business Review}, July 2002.
+\end{thebibliography}
+
+\end{document}

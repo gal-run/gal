@@ -1,0 +1,5 @@
+Secret checks: 6 theorems, no placeholders, no declared axioms
+Secret rejected: publishing that leaves the information unknown
+Secret rejected: a release that makes published information secret again
+Secret rejected: a review that publishes an unreleased designated item
+Secret rejected: a grant to a reader off the need-to-know list

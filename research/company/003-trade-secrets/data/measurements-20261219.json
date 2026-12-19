@@ -1,0 +1,29 @@
+{
+ "closed_commit": "97db1bd108987b3654b5b20f7db0c40b878181f3",
+ "h3a_forge_repositories": 3,
+ "h3a_forge_private_repositories": 3,
+ "h3a_forge_public_repositories": [],
+ "h3a_secret_store_dirs": 37,
+ "h3b_register_paths": [],
+ "h3b_searched_files": 1346,
+ "h3b_files_using_the_phrase": [
+  "company/compliance/soc2/system-description.md",
+  "company/legal/DECISIONS-AND-CHECKS.md",
+  "company/legal/IP-ASSIGNMENT-FINAL.md",
+  "products/project-master/core/docs/legal/terms-of-service-versions.md"
+ ],
+ "rules": {
+  "register_path": "trade[-_ ]?secret",
+  "phrase": "trade[- ]secret",
+  "searched": "^(?!archive/)(company|docs|policy|platform/orchestration|products/[^/]+/(core|cloud)/docs)/.*\\.(md|txt|json|ya?ml)$",
+  "secret_store": "^(?!archive/).*(vault|secret[-_]?store|gal-secrets)[^/]*/"
+ },
+ "h3b_phrase_files_read": {
+  "company/compliance/soc2/system-description.md": "summarizes a customer agreement's confidentiality terms; designates nothing",
+  "company/legal/DECISIONS-AND-CHECKS.md": "an open decision on indemnity against trade-secret claims; designates nothing",
+  "company/legal/IP-ASSIGNMENT-FINAL.md": "defines assigned rights to include trade secrets; designates nothing",
+  "products/project-master/core/docs/legal/terms-of-service-versions.md": "lists the Israeli Commercial Torts Law among applicable laws; designates nothing"
+ },
+ "h3a_supported": true,
+ "h3b_supported": true
+}

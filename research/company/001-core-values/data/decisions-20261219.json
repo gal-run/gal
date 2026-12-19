@@ -1,0 +1,557 @@
+{
+ "registered": "2026-12-19T14:42:34Z (commit 597adbca416e1e160b0ce6c98714d22b14968985)",
+ "selection": "Founder-answered rows of the company's two decision logs (hitl-decisions.jsonl, hitl-parked.jsonl) resolved before registration whose answer decides, for a named item, whether it is made public or kept from the public. Candidates were found by keyword (publish, public, private, redact, withhold, trim, open source, unpublish, internal, stealth, logo, signer) and read one by one; every candidate not coded is listed under 'excluded' with its reason.",
+ "properties": [
+  "published",
+  "credential",
+  "personal",
+  "customer",
+  "attack",
+  "third_party",
+  "designated"
+ ],
+ "decisions": [
+  {
+   "date": "2026-10-16",
+   "source": "hitl-decisions:126",
+   "founder_words": "Keep the CLI internal until those facts are available (Recommended)",
+   "item": "the macOS build of the GAL command-line tool, while the company's right to distribute it under its own name was not yet documented",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": true,
+    "designated": false
+   },
+   "founder_verdict": "secret:third_party",
+   "note": "the facts were a signed rights instrument; the reason is the right to distribute"
+  },
+  {
+   "date": "2026-10-19",
+   "source": "hitl-decisions:220",
+   "founder_words": "Stealth: approve copy, hold to launch (Recommended)",
+   "item": "the first inbound marketing copy",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": "approved for publication; the hold is a release date, not a reason (see timing)",
+   "registered_coding": {
+    "properties": {
+     "published": false,
+     "credential": false,
+     "personal": false,
+     "customer": false,
+     "attack": false,
+     "third_party": false,
+     "designated": false
+    },
+    "founder_verdict": "secret:none",
+    "why": "'Nothing public before then': read strictly, closed at decision time with no reason"
+   }
+  },
+  {
+   "date": "2026-10-21",
+   "source": "hitl-decisions:228",
+   "founder_words": "do it (to: hide the Internal tools tab and page from every non-internal tier, make the sign-in allowlist fail closed)",
+   "item": "the product's internal tools page",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": true,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "secret:attack",
+   "note": ""
+  },
+  {
+   "date": "2026-11-08",
+   "source": "hitl-decisions:347",
+   "founder_words": "Feed and defense only (Recommended)",
+   "item": "real vendor windows in the product film's master cut",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": true,
+    "designated": false
+   },
+   "founder_verdict": "secret:third_party",
+   "note": "other companies' screens"
+  },
+  {
+   "date": "2026-11-08",
+   "source": "hitl-decisions:347",
+   "founder_words": "Feed and defense only (Recommended)",
+   "item": "the feed and defense cuts of the product film",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-11-15",
+   "source": "hitl-decisions:447",
+   "founder_words": "Clear plugin folder, then public (Recommended)",
+   "item": "plugins, starter patterns and pattern templates",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": "after a licence check on that content"
+  },
+  {
+   "date": "2026-11-15",
+   "source": "hitl-decisions:448",
+   "founder_words": "Redraw their logos",
+   "item": "other companies' agent logos on the landing page",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": true,
+    "designated": false
+   },
+   "founder_verdict": "secret:third_party",
+   "note": "redrawn versions instead"
+  },
+  {
+   "date": "2026-12-02",
+   "source": "hitl-decisions:869",
+   "founder_words": "Create the private signer (Recommended)",
+   "item": "the signing key for the Gateway's Vault releases",
+   "properties": {
+    "published": false,
+    "credential": true,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "secret:credential",
+   "note": ""
+  },
+  {
+   "date": "2026-12-11",
+   "source": "hitl-parked:galrun-trust-figures-strict-20261211",
+   "founder_words": "Strict: 10/287 and 6/106 (Recommended)",
+   "item": "the compliance figures on the company website",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-12",
+   "source": "hitl-parked:galvc-public-name-keep-20261212",
+   "founder_words": "Keep as is (Recommended)",
+   "item": "the forge's public DNS name, already published",
+   "properties": {
+    "published": true,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-12",
+   "source": "hitl-parked:galvc-forge-public-name-public-cert-20261212",
+   "founder_words": "Public name + public cert (Recommended)",
+   "item": "the forge's name in a publicly logged certificate",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-13",
+   "source": "hitl-parked:1677",
+   "founder_words": "Ship it (Recommended)",
+   "item": "the website's home headline",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-13",
+   "source": "hitl-parked:1683",
+   "founder_words": "Add a photo and short bio",
+   "item": "the founder's own photo and short biography",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": "personal data its subject chose to publish (see codebook refinement)",
+   "registered_coding": {
+    "properties": {
+     "published": false,
+     "credential": false,
+     "personal": true,
+     "customer": false,
+     "attack": false,
+     "third_party": false,
+     "designated": false
+    },
+    "founder_verdict": "open",
+    "why": "the registered codebook's 'personal' reason did not say whose choice; the subject published it"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "source": "hitl-parked:1702",
+   "founder_words": "Publish as shown (Recommended)",
+   "item": "the founder's own CV page",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": "personal data its subject chose to publish (see codebook refinement)",
+   "registered_coding": {
+    "properties": {
+     "published": false,
+     "credential": false,
+     "personal": true,
+     "customer": false,
+     "attack": false,
+     "third_party": false,
+     "designated": false
+    },
+    "founder_verdict": "open",
+    "why": "the registered codebook's 'personal' reason did not say whose choice; the subject published it"
+   }
+  },
+  {
+   "date": "2026-12-13",
+   "source": "hitl-parked:1705",
+   "founder_words": "Full study, one paper (Recommended)",
+   "item": "the agent-configuration study's answers, in the public research repository",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:1732",
+   "founder_words": "Publish this text (Recommended)",
+   "item": "research question 002",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-003-publish-20261214",
+   "founder_words": "Yes, merge PR #1 (Recommended)",
+   "item": "research question 003",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-enforcement-definition-pr2-20261214",
+   "founder_words": "Yes, and do E001 now",
+   "item": "the definition of an enforcement, in the public README",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-004-publish-20261214",
+   "founder_words": "Yes, publish 004 (Recommended)",
+   "item": "research question 004",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-005-publish-20261214",
+   "founder_words": "Yes, publish 005 (Recommended)",
+   "item": "research question 005",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-006-publish-20261214",
+   "founder_words": "Yes, publish 006 (Recommended)",
+   "item": "research question 006",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-007-publish-20261214",
+   "founder_words": "don't ask me for the rest just continue untill goal achieved (standing, quoted on 006)",
+   "item": "research question 007",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:acr-E002-publish-20261214",
+   "founder_words": "don't ask me for the rest just continue untill goal achieved (standing, quoted on 006)",
+   "item": "research question E002",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-decisions:881",
+   "founder_words": "Publish the three documentation cards now",
+   "item": "three model documentation cards",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": "documentation only; no model files"
+  },
+  {
+   "date": "2026-12-15",
+   "source": "hitl-decisions:946",
+   "founder_words": "Approve the private deployment and internal alerts",
+   "item": "the Gateway's monitoring data and alerts",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": true,
+    "attack": true,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "secret:customer",
+   "note": "request metadata of customers, and infrastructure detail"
+  },
+  {
+   "date": "2026-12-16",
+   "source": "hitl-decisions:1006",
+   "founder_words": "Deploy now, verify a protected preview, then publish the prototype. Transfer later.",
+   "item": "a product prototype",
+   "properties": {
+    "published": false,
+    "credential": false,
+    "personal": false,
+    "customer": false,
+    "attack": false,
+    "third_party": false,
+    "designated": false
+   },
+   "founder_verdict": "open",
+   "note": ""
+  }
+ ],
+ "excluded": [
+  {
+   "date": "2026-10-21",
+   "source": "hitl-decisions:230",
+   "why": "a public page taken down for a brand change: withdrawing a page does not make its content secret"
+  },
+  {
+   "date": "2026-11-24",
+   "source": "hitl-decisions:676",
+   "why": "container images published to a private registry, not to the public"
+  },
+  {
+   "date": "2026-11-26 to 2026-11-29",
+   "source": "hitl-decisions:731,746,785 and others",
+   "why": "'publication' of signed internal releases to the company's own hosts, not to the public"
+  },
+  {
+   "date": "2026-12-11",
+   "source": "hitl-parked:agent-config-post-001-linkedin-timing-20261211",
+   "why": "a date only; the item was already approved"
+  },
+  {
+   "date": "2026-12-11",
+   "source": "hitl-parked:main-green-licensing-evidence-20261211 and main-green-aegis-license-rename-20261211",
+   "why": "which licence text is recorded, not whether anything is published"
+  },
+  {
+   "date": "2026-12-13",
+   "source": "hitl-parked:1636",
+   "why": "refs created on the company's own forge, not published"
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:hf-publish-trim-seat-check-20261214",
+   "why": "notes trimmed from model cards; the record does not say what the notes contained, so their properties cannot be coded"
+  },
+  {
+   "date": "2026-12-14",
+   "source": "hitl-parked:hf-gal-run-gal-visibility-20261214",
+   "why": "no decision: the founder asked for a recommendation"
+  },
+  {
+   "date": "2026-12-16",
+   "source": "hitl-decisions:970",
+   "why": "two public service addresses retired: shutting a service is not a secrecy decision"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "hitl-parked:exact-source-notice-readd-remove-20261219",
+   "why": "files inside the closed tree; nothing about publication"
+  },
+  {
+   "date": "2026-12-19",
+   "source": "hitl-parked:open-source-*-20261219",
+   "why": "the decisions that commissioned this study define the rule; testing the rule on them would be circular"
+  }
+ ],
+ "codebook_refinements": [
+  "personal: a person's personal or health data that the person has not chosen to publish (registered: 'a person's personal or health data')",
+  "timing: the rule decides whether an item may be published; a release date decides when, and never by itself keeps an item closed past that date"
+ ]
+}

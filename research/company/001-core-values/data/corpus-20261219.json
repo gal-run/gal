@@ -1,0 +1,270 @@
+{
+ "coded": "2026-12-19",
+ "unit": "one sentence or list item that prescribes how the company acts or what it holds itself to",
+ "statements": [
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Mission",
+   "statement": "Our North Star is to solve dark energy.",
+   "refined_by": "MISSION.md 2026-12-13: 'Dark energy is where I started ... and not the only one.' (broadens; the charter already says to choose the next big question if someone else solves it first)"
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Mission",
+   "statement": "If someone else solves dark energy first ... we choose the next big question.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Mission",
+   "statement": "I want to understand the most complex things in the universe.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Mission",
+   "statement": "GAL Runtime exists to advance software to that point.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "Agents do the work; the founder decides.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "We work, not our users.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "Infrastructure is code.",
+   "refined_by": "standing rule 2026-11-03 (in force): 'never do cloudflare changes manually or any changes that can be done in terraform' (same rule, earlier and narrower)"
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "Real work, no self-imposed limits.",
+   "refined_by": "standing rule 2026-11-01 (in force), same rule"
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "Own infrastructure first.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "Durable for years: open, upstream-maintained foundations over clever local forks.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Work",
+   "statement": "Hire people. (listed under What we will not do)",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Work",
+   "statement": "Clear about who does what.",
+   "refined_by": null
+  },
+  {
+   "source": "rules",
+   "date": "2026-08-07",
+   "theme": "Work",
+   "statement": "Set a goal first, and monitor the ETA throughout.",
+   "refined_by": null
+  },
+  {
+   "source": "rules",
+   "date": "2026-08-12",
+   "theme": "Work",
+   "statement": "When you put a choice or a question to the human, it goes through AskUserQuestion.",
+   "refined_by": "narrows the 2026-08-10 'every turn' version; not the opposite"
+  },
+  {
+   "source": "rules",
+   "date": "2026-09-20",
+   "theme": "Work",
+   "statement": "Resolved rows written by the human orchestration seat are the record of the founder's decisions.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Method",
+   "statement": "Measure, don't claim.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Method",
+   "statement": "Honest labels: every result is marked as a reproduction or as new.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Method",
+   "statement": "Public data, open methods.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Method",
+   "statement": "Registered.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Method",
+   "statement": "Public data.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Method",
+   "statement": "Honest: nothing is called solved until it is.",
+   "refined_by": null
+  },
+  {
+   "source": "rules",
+   "date": "2026-12-16",
+   "theme": "Method",
+   "statement": "Check test expectations with Lean.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Money",
+   "statement": "Self-sustaining from day one.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Money",
+   "statement": "No selling for its own sake.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Money",
+   "statement": "We say why we charge.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Money",
+   "statement": "Revenue is a means, not the aim.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Openness",
+   "statement": "Open where it spreads the idea, paid where it saves people work.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Openness",
+   "statement": "Open: code under Apache-2.0, text under CC BY 4.0.",
+   "refined_by": null
+  },
+  {
+   "source": "charter",
+   "date": "2026-11-17",
+   "theme": "Safety",
+   "statement": "What we will not do: claim a discovery we have not shown.",
+   "refined_by": null
+  },
+  {
+   "source": "mission",
+   "date": "2026-12-13",
+   "theme": "Safety",
+   "statement": "Understood before it moves on.",
+   "refined_by": null
+  },
+  {
+   "source": "rules",
+   "date": "2026-12-16",
+   "theme": "Safety",
+   "statement": "Production is a moving target.",
+   "refined_by": null
+  }
+ ],
+ "by_theme": {
+  "Mission": 4,
+  "Work": 11,
+  "Method": 7,
+  "Money": 4,
+  "Openness": 2,
+  "Safety": 3
+ },
+ "reversals": {
+  "Mission": 0,
+  "Method": 0,
+  "Work": 0
+ },
+ "h1_supported": true,
+ "openness_history_disclosed_prior": [
+  {
+   "date": "2026-07-22",
+   "direction": "closing",
+   "record": "founder: 'we stopped doing open source at this point everything's back to being proprietary.'"
+  },
+  {
+   "date": "2026-10-19",
+   "direction": "closing (dated)",
+   "record": "decision log: 'Stealth: approve copy, hold to launch' ('Nothing public before then')"
+  },
+  {
+   "date": "2026-11-15",
+   "direction": "opening",
+   "record": "decision log: 'Clear plugin folder, then public'"
+  },
+  {
+   "date": "2026-11-17",
+   "direction": "opening",
+   "record": "charter: 'Open where it spreads the idea, paid where it saves people work.'"
+  },
+  {
+   "date": "2026-12-13",
+   "direction": "opening",
+   "record": "decision log: research answers land in the public research repository ('Full study, one paper')"
+  },
+  {
+   "date": "2026-12-19",
+   "direction": "opening",
+   "record": "founder: open-source the research and, from time to time, un-maintain closed code"
+  }
+ ],
+ "prior_correction": "the preregistration's prior named openings on 10 and 19 December; the records show openings on 15 November, 17 November, 13 December and 19 December, and no recorded opening on 10 December"
+}

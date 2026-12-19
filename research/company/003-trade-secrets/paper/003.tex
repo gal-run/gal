@@ -1,0 +1,106 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{fontspec}
+\usepackage{hyperref}
+\usepackage{microtype}
+\newfontfamily\he{DejaVu Sans}[Script=Hebrew,Scale=0.85]
+\newcommand{\heb}[1]{{\he\beginR #1\endR}}
+\TeXXeTstate=1
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{Trade Secrets: What Keeping One Requires, and What Publishing Does to It}
+\author{GAL Research (company study 003)}
+\date{19 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+An open-by-default company still keeps some information back, and some of it may be a trade secret. We read the
+statutory definition of a trade secret in the four regimes that apply to one such company (United States federal law,
+Missouri, the European Union and Israel, with the TRIPS Agreement as a baseline) and check the company's own practice.
+All four require the same three elements: the information is not generally known, it has value because it is secret,
+and its holder takes reasonable measures to keep it secret. Because the first element is not being generally known,
+publication ends protection in all four, as the US Supreme Court held in \emph{Ruckelshaus v.\ Monsanto}. The company
+has secrecy measures (all three of its forge repositories are private; 37 folders integrate a secrets store) but no
+register naming what it treats as a trade secret: 4 of 1,346 policy and documentation files use the phrase and none
+designates an item. We propose a register (owner, reason, review date, need-to-know list), re-checked at every merge
+batch, and prove in Lean 4 that it never publishes an unreleased entry, that nothing restores secrecy after
+publication, and that access stays within the need-to-know list. This is research, not legal advice.
+\end{abstract}
+
+\section{The definition in four regimes (H1)}
+\begin{table}[h]
+\centering\small
+\begin{tabularx}{\linewidth}{lX}
+\toprule
+Regime & Definition (exact words, elements marked) \\
+\midrule
+US, 18 U.S.C. \S~1839(3) & ``(A) the owner thereof has taken reasonable measures to keep such information secret; and (B)
+the information derives independent economic value, actual or potential, from not being generally known to, and not
+being readily ascertainable through proper means by, another person who can obtain economic value from the disclosure
+or use of the information'' \\
+Missouri, RSMo \S~417.453(4) & ``(a) Derives independent economic value, actual or potential, from not being generally
+known to, and not being readily ascertainable by proper means by other persons who can obtain economic value from its
+disclosure or use; and (b) Is the subject of efforts that are reasonable under the circumstances to maintain its
+secrecy.'' \\
+EU, Directive 2016/943, Art.~2(1) & ``(a) it is secret in the sense that it is not, as a body or in the precise
+configuration and assembly of its components, generally known among or readily accessible to persons within the
+circles that normally deal with the kind of information in question; (b) it has commercial value because it is
+secret; (c) it has been subject to reasonable steps under the circumstances, by the person lawfully in control of the
+information, to keep it secret'' \\
+Israel, Commercial Torts Law 5759-1999, \S~5 & \hfill\begin{tabular}[t]{@{}r@{}}\heb{מידע עסקי, מכל סוג, שאינו נחלת הרבים}\\ \heb{ושאינו ניתן לגילוי כדין בנקל על ידי אחרים,}\\ \heb{אשר סודיותו מקנה לבעליו יתרון עסקי על פני מתחריו,}\\ \heb{ובלבד שבעליו נוקט אמצעים סבירים לשמור על סודיותו}\end{tabular} \\
+TRIPS, Art.~39(2) & ``(a) is secret in the sense that it is not \ldots{} generally known among or readily accessible
+to persons within the circles that normally deal with the kind of information in question; (b) has commercial value
+because it is secret; and (c) has been subject to reasonable steps under the circumstances \ldots{} to keep it secret.''
+\\
+\bottomrule
+\end{tabularx}
+\caption{Statutory definitions, quoted from the saved pages listed with SHA-256 digests in the study's sources.}
+\end{table}
+
+The Israeli definition reads: business information of any kind that is not public knowledge and cannot readily and
+lawfully be discovered by others, whose secrecy gives its owner a business advantage over competitors, provided its
+owner takes reasonable measures to keep it secret. WIPO's English translation joins the first element's two parts
+with ``or''; the Hebrew joins them with ``and'' (\heb{ושאינו}). We follow the Hebrew. All four regimes and the
+baseline contain the three elements: H1 is supported, 4 of 4.
+
+\section{Publication ends protection (H2)}
+In every regime the first element is that the information is not generally known or readily accessible. Publishing
+information under an open licence makes it generally known, so it fails that element in all four (H2 supported, 4 of
+4). The US Supreme Court said so directly: ``Once the data that constitute a trade secret are disclosed to others, or
+others are allowed to use those data, the holder of the trade secret has lost his property interest in the data,''
+and ``the extent of the property right therein is defined by the extent to which the owner of the secret protects his
+interest from disclosure to others''~\cite{ruckelshaus}. The loss is permanent for what was published.
+
+\section{The company's practice (H3)}
+Measured on 19 December 2026 by a rule fixed before the run: all 3 repositories on the company's forge are private,
+and 37 folders of the closed tree integrate the secrets store (H3a supported). No path names a trade-secret register,
+and of 1,346 policy and documentation files, 4 use the phrase ``trade secret'': a summary of a customer agreement's
+confidentiality terms, an open indemnity decision, a definition of assigned rights in an assignment agreement, and a
+list of applicable laws. None designates an item (H3b supported: 0). The measures exist without a statement of what
+they protect, so the company could not show today which items are its trade secrets.
+
+\section{A register, proved (H4)}
+A register entry names an item, an owner, a reason, a review date and a need-to-know list; an entry with any field
+empty designates nothing. At each merge batch the review keeps an item with a complete, unreleased entry closed and
+publishes any other item it touched that has no other reason to stay closed (company study 001). In Lean 4 (v4.36,
+no \texttt{sorry}, no added axioms) we prove that publishing ends a trade secret; that granting readers, releasing or
+designating never makes published information secret again; that the review never publishes an unreleased designated
+item and keeps it a trade secret; and that granting a reader keeps the measures exactly when the reader is on the
+need-to-know list. Each of four mutations is rejected, and a reference implementation passes 13 tests with five
+negative controls.
+
+\section{Limits}
+This is a reading of statutes and one leading case. It does not survey how courts in each regime apply ``reasonable
+measures'', and counsel should review it before anyone relies on it in a dispute. The H3 search covers the closed
+tree's policy and documentation folders by a fixed rule; a register kept elsewhere would have been missed, which is
+itself a reason to keep it in one named place.
+
+\begin{thebibliography}{9}
+\bibitem{ruckelshaus} \emph{Ruckelshaus v.\ Monsanto Co.}, 467 U.S. 986 (1984).
+\end{thebibliography}
+
+\end{document}

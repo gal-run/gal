@@ -1,0 +1,18 @@
+PASS publishing ends a trade secret
+PASS a secret needs all three conditions
+PASS nothing is a trade secret without a register entry
+PASS an entry without owner designates nothing
+PASS an entry without reason designates nothing
+PASS an entry without review_by designates nothing
+PASS an entry without need_to_know designates nothing
+PASS the review keeps an unreleased designated item closed
+PASS the review publishes a released item
+PASS the review publishes an undesignated item
+PASS the review keeps a designated secret a secret
+PASS a reader on the list keeps the measures
+PASS a reader off the list breaks the measures
+CAUGHT publishing that leaves the information unknown: publishing ends a trade secret
+CAUGHT secrecy without measures: a secret needs all three conditions
+CAUGHT a review that publishes a designated item: the review keeps a designated secret a secret
+CAUGHT an entry valid without a review date: an entry without review_by designates nothing
+CAUGHT measures that ignore extra readers: a reader off the list breaks the measures

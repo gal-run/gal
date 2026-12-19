@@ -1,0 +1,114 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{Why Open Source? One Source of Code, Not Two}
+\author{GAL Research (company study 002)}
+\date{19 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+A company that keeps a closed repository and publishes research in an open one pays for every item it publishes by
+copying: the copy and the original must then be kept in step. We measure that cost in one company's two trees,
+test whether closing an open project takes it back, and prove that publishing by moving keeps a single source. The
+two trees share five identical files, and the closed tree carries 62 files and 52,838 lines whose only job is to keep
+licences, exact sources and imports apart: 19 scripts, 15 tests and 28 index documents. In all three recent
+relicensings of widely used open projects (Elasticsearch 2021, Terraform 2023, Redis 2024), the community shipped an
+open fork's first general release 27 to 180 days after the announcement. In Lean 4 we prove that a move leaves one
+maintained copy, a copy leaves two, a procedure that skips items with a secrecy reason never publishes them and still
+keeps one source, and the public history only grows, so review must come first. The recommendation is to open
+source by moving, and to retire closed copies over time.
+\end{abstract}
+
+\section{Why open source at all}
+The economics of openness are well studied. In most US manufacturing industries, firms rely on secrecy and lead time
+more than on patents to profit from an invention~\cite{cohen2000}. Firms that build on open code reveal selectively,
+publishing some of their work and keeping some~\cite{henkel2006}, and companies take part in open source for reasons
+an economist can model~\cite{lerner2002}. For research the return is measured: studies whose data sit in a public
+repository receive 9\% more citations (95\% CI 5\% to 13\%)~\cite{piwowar2013}, and papers that link their data
+receive up to 25.36\% more~\cite{colavizza2020}. For this company the mission statement already commits its research
+to openness, so the live question is not whether to open source but how to do it without maintaining two copies.
+
+\section{What two trees cost (H1)}
+We compared the closed monorepo at commit \texttt{97db1bd1} (579,939 files) with the open repository at
+\texttt{02f30632} (625 files) by Git blob identity, and counted files whose paths match a boundary rule committed
+before the first run: scripts and tests named for licences, relicensing, exact-source checks, import isolation and
+provenance tools, and the licensing documents and indexes they read.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lrr}
+\toprule
+Measure & Files & Lines \\
+\midrule
+Identical files in both trees (excluding the empty file) & 5 & \\
+\quad of which licence texts & 2 & \\
+Boundary machinery in the closed tree & 62 & 52,838 \\
+\quad scripts & 19 & 4,857 \\
+\quad tests & 15 & 2,403 \\
+\quad documents and indexes & 28 & 45,578 \\
+\bottomrule
+\end{tabular}
+\caption{H1a (at least one shared file) and H1b (at least 1,000 lines of boundary machinery) are both supported.}
+\end{table}
+
+Disclosed before measuring and not tested: the closed tree's exact-source checks failed from 26 November to 19
+December 2026. Boundary machinery is not only large; it breaks.
+
+\section{Closing does not close (H2)}
+\begin{table}[h]
+\centering
+\begin{tabular}{llllr}
+\toprule
+Project & Change announced & Open fork & First general release & Days \\
+\midrule
+Elasticsearch & 14 Jan 2021 & OpenSearch & 1.0.0, 13 Jul 2021 & 180 \\
+Terraform & 10 Aug 2023 & OpenTofu & 1.6.0, 10 Jan 2024 & 153 \\
+Redis & 20 Mar 2024 & Valkey & 7.2.5, 16 Apr 2024 & 27 \\
+\bottomrule
+\end{tabular}
+\caption{A general release is the first plain-version tag in the fork's public release list that is not marked as a
+prerelease. H2 (3 of 3 within 12 months) is supported.}
+\end{table}
+
+Openness that a company grants can be withdrawn for future versions, but what was published stays published and can
+be carried on by others. That makes publication a one-way door for the publisher as well.
+
+\section{Move, don't copy (H3)}
+Each item has a list of places where it is maintained. In Lean 4 (v4.36, no \texttt{sorry}, no added axioms) we prove:
+if every item has at most one place, it still does after a move (\texttt{move\_keeps\_single\_source}); copying a
+closed-only item leaves two (\texttt{copy\_makes\_two\_sources}); a procedure that leaves items with a secrecy reason
+in place never publishes them and keeps a single source (\texttt{never\_publishes\_a\_blocked\_item},
+\texttt{the\_procedure\_keeps\_single\_source}); and every past publication survives any sequence of later ones
+(\texttt{publication\_is\_irreversible}). Each of four mutations is rejected. A reference implementation is tested
+exhaustively on small worlds, with four negative controls.
+
+\section{Recommendation}
+Publish by moving the item from the closed tree to the open one, after review, and only if it has no reason to stay
+closed (company study 003, and the line in study 001). Where a temporary copy is unavoidable, record the closed copy
+and retire it. At every merge batch, check the closed folders the batch touched for anything that could move.
+
+\section{Limits}
+H1 is one company on one day. H2 is three cases named in advance; it shows forks happened, not how they fared. The
+proofs cover a model of places and publications, not the repositories themselves.
+
+\begin{thebibliography}{9}
+\bibitem{cohen2000} W.~M. Cohen, R.~R. Nelson and J.~P. Walsh. Protecting their intellectual assets: appropriability
+conditions and why U.S. manufacturing firms patent (or not). NBER Working Paper 7552, 2000.
+\bibitem{henkel2006} J.~Henkel. Selective revealing in open innovation processes: the case of embedded Linux.
+\emph{Research Policy}, 2006. doi:10.1016/j.respol.2006.04.010.
+\bibitem{lerner2002} J.~Lerner and J.~Tirole. Some simple economics of open source. \emph{The Journal of Industrial
+Economics}, 2002. doi:10.1111/1467-6451.00174.
+\bibitem{piwowar2013} H.~A. Piwowar and T.~J. Vision. Data reuse and the open data citation advantage. \emph{PeerJ},
+2013. doi:10.7717/peerj.175.
+\bibitem{colavizza2020} G.~Colavizza, I.~Hrynaszkiewicz, I.~Staden, K.~Whitaker and B.~McGillivray. The citation
+advantage of linking publications to research data. \emph{PLOS ONE}, 2020. doi:10.1371/journal.pone.0230416.
+\end{thebibliography}
+
+\end{document}

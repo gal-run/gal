@@ -1,0 +1,14 @@
+PASS total: every item gets one verdict
+PASS a secret verdict names a property the item has
+PASS open exactly when published or without a reason
+PASS a trade secret needs a designation
+PASS published items stay open
+PASS deterministic
+PASS takes no date or other argument
+PASS refined codebook reproduces every recorded decision
+PASS registered codebook misses exactly the three disclosed items
+CAUGHT closed by default: a secret verdict names a property the item has
+CAUGHT a published item can become secret again: open exactly when published or without a reason
+CAUGHT a trade secret without a designation: open exactly when published or without a reason
+CAUGHT a reason checked against the wrong property: open exactly when published or without a reason
+CAUGHT a date argument: takes no date or other argument

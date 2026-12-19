@@ -1,0 +1,5 @@
+Line checks: 6 theorems, no placeholders, no declared axioms
+Line rejected: a trade-secret verdict names a reason the item lacks
+Line rejected: closed by default instead of open
+Line rejected: a trade secret without a designation
+Line rejected: a published credential becomes secret again

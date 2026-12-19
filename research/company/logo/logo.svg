@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="Company Research logo: a circle divided by a vertical line, a wide open part on the left and a narrow filled part on the right">
+  <path d="M 86 19.65 A 48 48 0 0 1 86 100.35 Z" fill="#111111"/>
+  <circle cx="60" cy="60" r="48" fill="none" stroke="#111111" stroke-width="6"/>
+  <line x1="86" y1="8" x2="86" y2="112" stroke="#111111" stroke-width="6" stroke-linecap="round"/>
+</svg>

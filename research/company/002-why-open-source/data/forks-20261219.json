@@ -1,0 +1,42 @@
+{
+ "rule": "first release whose tag is a plain version (no alpha, beta or rc) and is not marked prerelease, from the fork's GitHub release list",
+ "forks": [
+  {
+   "vendor": "Elasticsearch (Elastic)",
+   "licence_change_announced": "2021-01-14",
+   "announcement_sha256": "46ffcf0e46b847a47a8a4b2380956b9ed65bf53f78fd2335ebbb2758523d1e19",
+   "fork": "OpenSearch",
+   "first_ga_release": "1.0.0",
+   "first_ga_published": "2021-07-13T16:40:51Z",
+   "release_list_sha256": "f4c554a88545459a2d5641e31f527e9234259b1c7d8279490aee4fe01c0ea17c",
+   "fork_announcement_sha256": "59c9aeef0b5a5ae27022a8db3f92fb30394c8dc1733a7aa723d924bf814ac65e",
+   "days": 180,
+   "within_12_months": true
+  },
+  {
+   "vendor": "Terraform (HashiCorp)",
+   "licence_change_announced": "2023-08-10",
+   "announcement_sha256": "3d3f78fd4853e0ef75abbff386f63b82b251682ff207c6bdc84b8deee3ec8f3a",
+   "fork": "OpenTofu",
+   "first_ga_release": "v1.6.0",
+   "first_ga_published": "2024-01-10T14:13:28Z",
+   "release_list_sha256": "82d9ddc49f2d68dd54c0809d2ca3d7432abdb5624651622b90a12772d0a3bff0",
+   "fork_announcement_sha256": "870cf39c2554e1618711d66a5ca8a40aece7de1774521107473233f0699af340",
+   "days": 153,
+   "within_12_months": true
+  },
+  {
+   "vendor": "Redis (Redis Ltd)",
+   "licence_change_announced": "2024-03-20",
+   "announcement_sha256": "9e96956638f5fa65ed02aece0f84e7f3e6e70321235551d673b3c898ae8cda64",
+   "fork": "Valkey",
+   "first_ga_release": "7.2.5",
+   "first_ga_published": "2024-04-16T14:08:19Z",
+   "release_list_sha256": "f02f090f166bc137b2a1d39a1cf7de3d4e6fbeaac2fc1940083382088d29e2b2",
+   "fork_announcement_sha256": "2a52c799c14f9e796abb05188fc4114c0bfd69079dafbf4e872bf59cad8c00cd",
+   "days": 27,
+   "within_12_months": true
+  }
+ ],
+ "h2_supported": true
+}

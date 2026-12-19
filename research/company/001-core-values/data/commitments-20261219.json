@@ -1,0 +1,94 @@
+{
+ "measured": "2026-12-19",
+ "rule": "enforced = a hook, CI check or configuration that refuses the contrary action, named by file",
+ "commitments": [
+  {
+   "source": "charter",
+   "commitment": "Self-sustaining from day one",
+   "enforcement": null,
+   "note": "spending caps exist (provider workspace budgets, a per-session spend guard in the company's agent CLI), but nothing ties a spend to revenue or refuses an unfunded one"
+  },
+  {
+   "source": "charter",
+   "commitment": "Agents do the work; the founder decides",
+   "enforcement": "agent hook deny-self-authorised-founder-claim.py",
+   "note": "refuses a state-changing git command whose text claims the founder's authority; companion hooks route choices to the founder"
+  },
+  {
+   "source": "charter",
+   "commitment": "We work, not our users",
+   "enforcement": null,
+   "note": "no check refuses a manual customer step"
+  },
+  {
+   "source": "charter",
+   "commitment": "Infrastructure is code",
+   "enforcement": "agent hook require-iac-for-infra-changes.py",
+   "note": "refuses mutating cloud CLI calls, provider API writes and console clicks unless written as code or logged as an exception"
+  },
+  {
+   "source": "charter",
+   "commitment": "Real work, no self-imposed limits",
+   "enforcement": "gal-limiter-lint (run by the dispatch tools)",
+   "note": "refuses a prompt or handoff with an unguarded limit such as 'draft-only'"
+  },
+  {
+   "source": "charter",
+   "commitment": "Measure, don't claim",
+   "enforcement": "agent hook require-readback-after-mutation.py",
+   "note": "blocks the end of a turn that reports a change without reading the resource back"
+  },
+  {
+   "source": "charter",
+   "commitment": "Own infrastructure first",
+   "enforcement": "agent hook deny-github-direct-use.py",
+   "note": "refuses writes to the third-party code host; work goes through the company's own forge"
+  },
+  {
+   "source": "charter",
+   "commitment": "Durable for years",
+   "enforcement": null,
+   "note": "no check prefers upstream foundations over local forks"
+  },
+  {
+   "source": "mission",
+   "commitment": "Open",
+   "enforcement": null,
+   "note": "no check that research carries Apache-2.0 and CC BY 4.0, or that research reaches the public repository"
+  },
+  {
+   "source": "mission",
+   "commitment": "Registered",
+   "enforcement": null,
+   "note": "no check that a preregistration commit precedes the measurement it registers"
+  },
+  {
+   "source": "mission",
+   "commitment": "Public data",
+   "enforcement": null,
+   "note": "no check on data provenance"
+  },
+  {
+   "source": "mission",
+   "commitment": "Understood before it moves on",
+   "enforcement": null,
+   "note": "not mechanically checkable as stated"
+  },
+  {
+   "source": "mission",
+   "commitment": "Honest",
+   "enforcement": null,
+   "note": "not mechanically checkable as stated"
+  },
+  {
+   "source": "mission",
+   "commitment": "Clear about who does what",
+   "enforcement": null,
+   "note": "a statement of roles; no check"
+  }
+ ],
+ "enforced": 5,
+ "of": 14,
+ "h2_threshold": 7,
+ "h2_supported": false
+}

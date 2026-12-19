@@ -1,0 +1,5 @@
+Publish checks: 6 theorems, no placeholders, no declared axioms
+Publish rejected: a move that leaves the closed copy behind
+Publish rejected: a copy of an item that was not closed-only
+Publish rejected: the procedure publishes a blocked item
+Publish rejected: a publication that replaces the history

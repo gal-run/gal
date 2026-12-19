@@ -1,0 +1,16 @@
+PASS a move keeps a single source
+PASS a move publishes the item
+PASS a copy of a closed-only item makes two sources
+PASS the procedure never publishes a blocked item ['a']
+PASS the procedure keeps a single source ['a']
+PASS the procedure never publishes a blocked item ['a', 'b']
+PASS the procedure keeps a single source ['a', 'b']
+PASS the procedure never publishes a blocked item []
+PASS the procedure keeps a single source []
+PASS publication only grows after 1 steps
+PASS publication only grows after 2 steps
+PASS publication only grows after 0 steps
+CAUGHT a move that keeps the closed copy: a move keeps a single source
+CAUGHT a copy that drops the closed copy: a copy of a closed-only item makes two sources
+CAUGHT the procedure publishes a blocked item: the procedure never publishes a blocked item ['a', 'b']
+CAUGHT a publication that rewrites history: publication only grows after 1 steps

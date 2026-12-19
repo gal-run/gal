@@ -1,0 +1,57 @@
+{
+ "closed_commit": "97db1bd108987b3654b5b20f7db0c40b878181f3",
+ "open_commit": "02f306327801c3088c2f8eadf0a1c8fcb8a7d9e7",
+ "closed_files": 579939,
+ "open_files": 625,
+ "h1a_common_blobs": 5,
+ "h1a_common_licence_texts": 2,
+ "h1a_common_other": 3,
+ "h1a_common_other_open_paths": [
+  "infra/terraform/.terraform.lock.hcl",
+  "logo/logo.svg",
+  "research/agent-configuration/001-what-is-it-called/formal/lean-toolchain",
+  "research/agent-configuration/003-how-do-the-parts-compose/formal/lean-toolchain",
+  "research/agent-configuration/004-what-is-portable/formal/lean-toolchain",
+  "research/agent-configuration/006-what-must-a-standard-guarantee/formal/lean-toolchain",
+  "research/agent-configuration/007-the-foundation/formal/lean-toolchain",
+  "research/agent-configuration/E002-what-is-an-enforcement/formal/lean-toolchain",
+  "research/agent-configuration/E004-which-rules-by-which-mechanism/formal/lean-toolchain",
+  "research/agent-configuration/E005-one-set-of-principles/formal/lean-toolchain",
+  "research/agent-configuration/E006-the-foundation/formal/lean-toolchain"
+ ],
+ "h1b_boundary_files": 62,
+ "h1b_boundary_files_by_group": {
+  "docs": 28,
+  "scripts": 34
+ },
+ "h1b_boundary_text_lines": 52838,
+ "h1b_boundary_binary_files": 0,
+ "rule": "^(?!archive/)((.*/)?scripts/(tests/)?[^/]*(licen[cs]e?|licensing|relicen|exact_source|zenux_core_policy|demo_studio_policy|active_[a-z_]*import|escalate_cloud_import|archive_import_merges|provenance_refs|provenance_bundle)[^/]*|docs/licensing/.*|docs/[^/]*exact-source[^/]*|docs/provenance-refs\\.json|docs/archive-import-merges-[^/]*)$",
+ "h1b_split": {
+  "scripts": {
+   "files": 19,
+   "lines": 4857
+  },
+  "tests": {
+   "files": 15,
+   "lines": 2403
+  },
+  "docs": {
+   "files": 28,
+   "lines": 45578
+  }
+ },
+ "h1a_supported": true,
+ "h1b_supported": true,
+ "h1b_boundary_groups": {
+  "exact-source indexes and commit maps (docs/)": 12,
+  "provenance manifest and recorded merges (docs/)": 2,
+  "licensing documents (docs/licensing/)": 14,
+  "product scripts": 5,
+  "product tests": 1,
+  "scripts at the repository root (scripts/)": 14,
+  "tests at the repository root (scripts/tests/)": 14
+ },
+ "h1b_boundary_paths_sha256": "189e7fee4c892df4e578e3b7c78228353e60b67b6ae8afbbe04983b689318603",
+ "h1b_boundary_paths_note": "the path list names internal codebases, some possibly of customers or partners, so it is kept closed (study 001's line); its digest lets a holder of the closed tree verify it"
+}
