@@ -258,10 +258,13 @@ We read the field shapes of the seven requirement records behind the motivating 
 token on a CISO Assistant~4.3.2 deployment (types and emptiness only, no text). The prespecified threshold was that
 at least 80\% compile with no free text. \textbf{None did.} Scope, activity, route and conditions appear only in
 the description and observation prose. The records' \texttt{result} field states compliance with a requirement,
-not a permission verdict over a scope of actions. An owner exists only on the one applied control linked to the
-runtime requirement. The due date and estimated date were empty on all seven records, so no review time can be
+not a permission verdict over a scope of actions. Among these records, an owner exists only on the one applied control linked
+to the runtime requirement. The due date and estimated date were empty on all seven records, so no review time can be
 derived. The platform's structured questionnaire field (\texttt{answers}), which could carry a decision tuple,
-was empty on all seven. H1 is falsified for the register as configured. The finding concerns how the register
+was empty on all seven. The register does hold two of the attributes elsewhere. Supplier Solution records, three of
+which are visible to the read-only tokens, identify individual provider routes and carry a structured accountable
+owner. Nothing structured connects a Solution or a requirement to an activity scope, a verdict or a review time.
+H1 is falsified for the register as configured. The finding concerns how the register
 was used, not what the platform can express. A structured decision object is a precondition for the chain.
 
 \subsection{H2: text observation versus compiled rules}
