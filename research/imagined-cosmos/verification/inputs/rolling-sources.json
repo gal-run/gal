@@ -1,0 +1,47 @@
+{
+  "rolling": {
+    "url": "https://arxiv.org/e-print/1805.00470",
+    "bytes": 972023,
+    "sha256": "ec8cfe5c287b4a607d4083c919e7e17ac953064eb4d1975b9a06c51dbe2eb880"
+  },
+  "lee": {
+    "url": "https://arxiv.org/e-print/2002.11761",
+    "bytes": 530474,
+    "sha256": "114bac164ab553858a310a569b5a165cc3a97b03285dc880288c5ecbf3284952"
+  },
+  "planck": {
+    "url": "https://arxiv.org/e-print/1807.06209",
+    "bytes": 13889670,
+    "sha256": "868a49562c9550e510d7446739aa36f9ece5c72a9d5e2f7248eb4772dd11e18b"
+  },
+  "cui": {
+    "url": "https://arxiv.org/e-print/2310.19592",
+    "bytes": 233532,
+    "sha256": "8726aa5b5a08aa263fedc320ff7ff650ded2149a0140f8d5804f695d74d1337a"
+  },
+  "cui-journal": {
+    "url": "https://inspirehep.net/files/c604fffe477db915e66640565bd4ce8c",
+    "bytes": 652618,
+    "sha256": "c1f10bca2fb238b56f0792e186b3037916523108b3c5d212fad490b3dbd1a3bc"
+  },
+  "nufit": {
+    "url": "https://arxiv.org/e-print/2410.05380",
+    "bytes": 1371068,
+    "sha256": "a4d6aa0951cc71bd913bbd3b2b3fc7fcce937709565ccdc8c50bee4fe74d8ca0"
+  },
+  "cassini": {
+    "url": "https://www.nature.com/articles/nature01997",
+    "bytes": 267766,
+    "sha256": "d020e62fd8ce0ab48b5caf8d978f27ab62361c6e60f0856693ecbcac2f33282f"
+  },
+  "nist": {
+    "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt",
+    "bytes": 40801,
+    "sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67"
+  },
+  "juno": {
+    "url": "https://arxiv.org/e-print/2511.14593",
+    "bytes": 2961022,
+    "sha256": "3800bf2a1e4a3a63f18dba0f121bb89b57751b44d9cb49a15e09573628422ce9"
+  }
+}

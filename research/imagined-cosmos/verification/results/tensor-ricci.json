@@ -1,0 +1,101 @@
+{
+  "rational": [
+    {
+      "x": 0.0,
+      "y": 0.6,
+      "difference": 0.4995004995004995
+    },
+    {
+      "x": 0.6,
+      "y": 4.0,
+      "difference": 0.8265068265068265
+    },
+    {
+      "x": 4.0,
+      "y": 10.0,
+      "difference": 0.3460658334800211
+    },
+    {
+      "x": 10.0,
+      "y": 28.0,
+      "difference": 0.3151373700960638
+    },
+    {
+      "x": 28.0,
+      "y": 100000.0,
+      "difference": 0.4667632667777015
+    }
+  ],
+  "radial_controls": [
+    {
+      "scalar_mass_squared_over_K": 0.5,
+      "action": "R plus positive R squared",
+      "static_vacuum": 1.0,
+      "normalized_trace_overlap": 0.030308682978102276,
+      "radial_cell_solves": [
+        0.030308950942148586,
+        0.030308749966740562,
+        0.03030869972148252
+      ]
+    },
+    {
+      "scalar_mass_squared_over_K": 4.0,
+      "action": "R plus positive R squared",
+      "static_vacuum": 1.0,
+      "normalized_trace_overlap": 0.09581267085749269,
+      "radial_cell_solves": [
+        0.09581403019161466,
+        0.09581301068723405,
+        0.09581275581523632
+      ]
+    },
+    {
+      "scalar_mass_squared_over_K": 20.0,
+      "action": "R plus positive R squared",
+      "static_vacuum": 1.0,
+      "normalized_trace_overlap": 0.2754673148973114,
+      "radial_cell_solves": [
+        0.27547156068182443,
+        0.2754683763357921,
+        0.2754675802564782
+      ]
+    },
+    {
+      "scalar_mass_squared_over_K": 90.0,
+      "action": "R plus positive R squared",
+      "static_vacuum": 1.0,
+      "normalized_trace_overlap": 0.5694218786487762,
+      "radial_cell_solves": [
+        0.569429119042035,
+        0.5694236887484813,
+        0.5694223311738082
+      ]
+    }
+  ],
+  "mixed": {
+    "static_response": 0.37200000000000083,
+    "overlap": -0.2555720622630264,
+    "finite_volume_overlap": -0.255571978606453,
+    "cell_count": 2048,
+    "scalar_harmonics": 96
+  },
+  "normalized_thresholds": [
+    {
+      "target_response": 0.0,
+      "one_sided_95_sigma_max": 0.6079568319117692
+    },
+    {
+      "target_response": 0.1,
+      "one_sided_95_sigma_max": 0.5471611487205923
+    },
+    {
+      "target_response": 0.9,
+      "one_sided_95_sigma_max": 0.060795683191176904
+    },
+    {
+      "target_response": 0.99,
+      "one_sided_95_sigma_max": 0.006079568319117697
+    }
+  ],
+  "observable": "Weighted negative Ricci variation times the known conserved source trace, divided by integrated squared trace. Regular static-patch horizon and center, no flux boundary term; includes matter and its support stresses."
+}

@@ -1,0 +1,941 @@
+{
+  "redshifts": [
+    0.38,
+    0.51,
+    0.61
+  ],
+  "baryon_action_central": 0.5,
+  "curved_causal_action_families": [
+    {
+      "central": {
+        "baryon_action_coefficient": 0.35,
+        "formation_redshift_assumed": 20,
+        "stellar_age_input_Gyr": 13.39,
+        "formation_delay_Gyr": 0.17803633255469897,
+        "density_fourth_root_meV": 2.314781213268444,
+        "F_AP": [
+          0.4203861079838195,
+          0.5874888654901961,
+          0.7255039599859272
+        ],
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.0019764788854308283,
+        "effective_vacuum_L": 0.35462944473944313,
+        "effective_matter_action_source": 0.007580999999999999,
+        "Omega_k": -0.00399212236069898,
+        "H0_km_per_s_per_Mpc": 70.36297079103556,
+        "proper_age_Gyr": 13.5680363325547,
+        "local_tide_per_s2": 2.976321361197193e-36,
+        "K_times_squared_conformal_depth": 0.04353424977090766
+      },
+      "formation_sensitivity": [
+        {
+          "baryon_action_coefficient": 0.35,
+          "formation_redshift_assumed": 11,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.4135805272014821,
+          "density_fourth_root_meV": 2.2516466886837,
+          "F_AP": [
+            0.4230873817357393,
+            0.5923255255337978,
+            0.7323434257255697
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.001963541133564212,
+          "effective_vacuum_L": 0.31749433267091515,
+          "effective_matter_action_source": 0.007580999999999999,
+          "Omega_k": -0.004287464293382438,
+          "H0_km_per_s_per_Mpc": 67.67367224684581,
+          "proper_age_Gyr": 13.803580527201483,
+          "local_tide_per_s2": 2.586304261469245e-36,
+          "K_times_squared_conformal_depth": 0.04390133370258996
+        },
+        {
+          "baryon_action_coefficient": 0.35,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.17803633255469897,
+          "density_fourth_root_meV": 2.314781213268444,
+          "F_AP": [
+            0.4203861079838195,
+            0.5874888654901961,
+            0.7255039599859272
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.0019764788854308283,
+          "effective_vacuum_L": 0.35462944473944313,
+          "effective_matter_action_source": 0.007580999999999999,
+          "Omega_k": -0.00399212236069898,
+          "H0_km_per_s_per_Mpc": 70.36297079103556,
+          "proper_age_Gyr": 13.5680363325547,
+          "local_tide_per_s2": 2.976321361197193e-36,
+          "K_times_squared_conformal_depth": 0.04353424977090766
+        },
+        {
+          "baryon_action_coefficient": 0.35,
+          "formation_redshift_assumed": 30,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.09889257969708787,
+          "density_fourth_root_meV": 2.3359616140727866,
+          "F_AP": [
+            0.4195090646330142,
+            0.5859107387471224,
+            0.7232646875212391
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.001980895507348656,
+          "effective_vacuum_L": 0.36778821052572114,
+          "effective_matter_action_source": 0.007580999999999999,
+          "Omega_k": -0.0038974893390164578,
+          "H0_km_per_s_per_Mpc": 71.2915924228357,
+          "proper_age_Gyr": 13.488892579697088,
+          "local_tide_per_s2": 3.114523277984001e-36,
+          "K_times_squared_conformal_depth": 0.04341020307115097
+        }
+      ],
+      "one_sigma_shifts": {
+        "stellar_clock": [
+          {
+            "baryon_action_coefficient": 0.35,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.139201275920312,
+            "formation_delay_Gyr": 0.1780356196531585,
+            "density_fourth_root_meV": 2.3818949107784113,
+            "F_AP": [
+              0.4176584997862751,
+              0.5825681027409425,
+              0.7185089344673431
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0019905984220540194,
+            "effective_vacuum_L": 0.39758078065431357,
+            "effective_matter_action_source": 0.007580999999999999,
+            "Omega_k": -0.003699777128108921,
+            "H0_km_per_s_per_Mpc": 73.35066340751524,
+            "proper_age_Gyr": 13.31723689557347,
+            "local_tide_per_s2": 3.427424226648236e-36,
+            "K_times_squared_conformal_depth": 0.04313991830731563
+          },
+          {
+            "baryon_action_coefficient": 0.35,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.640798724079689,
+            "formation_delay_Gyr": 0.17803697299157228,
+            "density_fourth_root_meV": 2.2475493278815404,
+            "F_AP": [
+              0.42326710485351743,
+              0.5926460592447901,
+              0.7327954575814705
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0019627136795335545,
+            "effective_vacuum_L": 0.3151896331446765,
+            "effective_matter_action_source": 0.007580999999999999,
+            "Omega_k": -0.004307325905182515,
+            "H0_km_per_s_per_Mpc": 67.50323840121621,
+            "proper_age_Gyr": 13.818835697071261,
+            "local_tide_per_s2": 2.5620988080614512e-36,
+            "K_times_squared_conformal_depth": 0.0439250009805741
+          }
+        ],
+        "conditional_matter": [
+          {
+            "baryon_action_coefficient": 0.35,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17871706258465458,
+            "density_fourth_root_meV": 2.3241923226912347,
+            "F_AP": [
+              0.41980694264100893,
+              0.5864473172917083,
+              0.7240266379181494
+            ],
+            "physical_matter_M": 0.1413,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.001979523558714252,
+            "effective_vacuum_L": 0.36043191997835977,
+            "effective_matter_action_source": 0.007580999999999999,
+            "Omega_k": -0.0039606773605913815,
+            "H0_km_per_s_per_Mpc": 70.69612411014097,
+            "proper_age_Gyr": 13.568717062584655,
+            "local_tide_per_s2": 3.043039187824559e-36,
+            "K_times_squared_conformal_depth": 0.043788783813368315
+          },
+          {
+            "baryon_action_coefficient": 0.35,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17736332659837473,
+            "density_fourth_root_meV": 2.3053385590131987,
+            "F_AP": [
+              0.4209696038107955,
+              0.5885365111719449,
+              0.7269882639494578
+            ],
+            "physical_matter_M": 0.1435,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.001973463012310302,
+            "effective_vacuum_L": 0.34887821646200967,
+            "effective_matter_action_source": 0.007580999999999999,
+            "Omega_k": -0.004023808503555326,
+            "H0_km_per_s_per_Mpc": 70.03188941116035,
+            "proper_age_Gyr": 13.567363326598375,
+            "local_tide_per_s2": 2.9101417634904948e-36,
+            "K_times_squared_conformal_depth": 0.04328312594071877
+          }
+        ],
+        "primordial_baryon": [
+          {
+            "baryon_action_coefficient": 0.35,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17803603200477802,
+            "density_fourth_root_meV": 2.314712641400006,
+            "F_AP": [
+              0.42039021322494036,
+              0.5874960985231813,
+              0.7255140795224152
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0019594887886896744,
+            "effective_vacuum_L": 0.3545874251775892,
+            "effective_matter_action_source": 0.007515896236667915,
+            "Omega_k": -0.0039580055993372375,
+            "H0_km_per_s_per_Mpc": 70.36119217216971,
+            "proper_age_Gyr": 13.568036032004779,
+            "local_tide_per_s2": 2.975880044428958e-36,
+            "K_times_squared_conformal_depth": 0.043159690012184546
+          },
+          {
+            "baryon_action_coefficient": 0.35,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17803663311150153,
+            "density_fourth_root_meV": 2.314849781799481,
+            "F_AP": [
+              0.4203820028726299,
+              0.5874816326182534,
+              0.7254938406134585
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.00199346927008109,
+            "effective_vacuum_L": 0.3546714659903897,
+            "effective_matter_action_source": 0.007646103763332083,
+            "Omega_k": -0.0040262362427959915,
+            "H0_km_per_s_per_Mpc": 70.36474946450876,
+            "proper_age_Gyr": 13.568036633111502,
+            "local_tide_per_s2": 2.9767626957053764e-36,
+            "K_times_squared_conformal_depth": 0.04390882166022784
+          }
+        ]
+      }
+    },
+    {
+      "central": {
+        "baryon_action_coefficient": 0.5,
+        "formation_redshift_assumed": 20,
+        "stellar_age_input_Gyr": 13.39,
+        "formation_delay_Gyr": 0.17805134023395297,
+        "density_fourth_root_meV": 2.318199064846377,
+        "F_AP": [
+          0.42018140123009207,
+          0.5871281060609727,
+          0.7249991536037241
+        ],
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.002824734839809611,
+        "effective_vacuum_L": 0.35672857693938287,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.005691064049360452,
+        "H0_km_per_s_per_Mpc": 70.45180211318751,
+        "proper_age_Gyr": 13.568051340233954,
+        "local_tide_per_s2": 2.9983678128426124e-36,
+        "K_times_squared_conformal_depth": 0.06224206111411762
+      },
+      "formation_sensitivity": [
+        {
+          "baryon_action_coefficient": 0.5,
+          "formation_redshift_assumed": 11,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.4136409411546147,
+          "density_fourth_root_meV": 2.2552407504189964,
+          "F_AP": [
+            0.4228697760204177,
+            0.5919445586141451,
+            0.7318127189285903
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.002806247517450691,
+          "effective_vacuum_L": 0.3195263197595969,
+          "effective_matter_action_source": 0.01083,
+          "Omega_k": -0.006111673653884685,
+          "H0_km_per_s_per_Mpc": 67.76148406300929,
+          "proper_age_Gyr": 13.803640941154615,
+          "local_tide_per_s2": 2.607645511484859e-36,
+          "K_times_squared_conformal_depth": 0.0627672924198346
+        },
+        {
+          "baryon_action_coefficient": 0.5,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.17805134023395297,
+          "density_fourth_root_meV": 2.318199064846377,
+          "F_AP": [
+            0.42018140123009207,
+            0.5871281060609727,
+            0.7249991536037241
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.002824734839809611,
+          "effective_vacuum_L": 0.35672857693938287,
+          "effective_matter_action_source": 0.01083,
+          "Omega_k": -0.005691064049360452,
+          "H0_km_per_s_per_Mpc": 70.45180211318751,
+          "proper_age_Gyr": 13.568051340233954,
+          "local_tide_per_s2": 2.9983678128426124e-36,
+          "K_times_squared_conformal_depth": 0.06224206111411762
+        },
+        {
+          "baryon_action_coefficient": 0.5,
+          "formation_redshift_assumed": 30,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.0988982290261955,
+          "density_fourth_root_meV": 2.3393231202246896,
+          "F_AP": [
+            0.4193086253104413,
+            0.5855567309133749,
+            0.7227685937068634
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.00283104548852212,
+          "effective_vacuum_L": 0.36990980967053094,
+          "effective_matter_action_source": 0.01083,
+          "Omega_k": -0.005556292890880898,
+          "H0_km_per_s_per_Mpc": 71.38070917145674,
+          "proper_age_Gyr": 13.488898229026196,
+          "local_tide_per_s2": 3.136805692097012e-36,
+          "K_times_squared_conformal_depth": 0.06206458648015514
+        }
+      ],
+      "one_sigma_shifts": {
+        "stellar_clock": [
+          {
+            "baryon_action_coefficient": 0.5,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.139201275920312,
+            "formation_delay_Gyr": 0.17805073300097263,
+            "density_fourth_root_meV": 2.385133104121834,
+            "F_AP": [
+              0.41746739805856586,
+              0.5822290260508762,
+              0.7180322586031809
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.002844906997405235,
+            "effective_vacuum_L": 0.39974724272071455,
+            "effective_matter_action_source": 0.01083,
+            "Omega_k": -0.005274752813600091,
+            "H0_km_per_s_per_Mpc": 73.44005281338714,
+            "proper_age_Gyr": 13.317252008921285,
+            "local_tide_per_s2": 3.4501778203427716e-36,
+            "K_times_squared_conformal_depth": 0.06167795647647473
+          },
+          {
+            "baryon_action_coefficient": 0.5,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.640798724079689,
+            "formation_delay_Gyr": 0.17805187759604557,
+            "density_fourth_root_meV": 2.2511685137470523,
+            "F_AP": [
+              0.42304807451708926,
+              0.5922627449572847,
+              0.7322616180874455
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0028050688859762875,
+            "effective_vacuum_L": 0.31722471758711734,
+            "effective_matter_action_source": 0.01083,
+            "Omega_k": -0.006139867773810002,
+            "H0_km_per_s_per_Mpc": 67.59152673975792,
+            "proper_age_Gyr": 13.818850601675734,
+            "local_tide_per_s2": 2.5834725885007707e-36,
+            "K_times_squared_conformal_depth": 0.06280104865990795
+          }
+        ],
+        "conditional_matter": [
+          {
+            "baryon_action_coefficient": 0.5,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17873226741566128,
+            "density_fourth_root_meV": 2.327591201863339,
+            "F_AP": [
+              0.41960352486970237,
+              0.5860883170624511,
+              0.7235238043385808
+            ],
+            "physical_matter_M": 0.1413,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.002829094132466969,
+            "effective_vacuum_L": 0.36254491973433345,
+            "effective_matter_action_source": 0.01083,
+            "Omega_k": -0.00564624503832006,
+            "H0_km_per_s_per_Mpc": 70.78542403644033,
+            "proper_age_Gyr": 13.568732267415662,
+            "local_tide_per_s2": 3.0652312855629455e-36,
+            "K_times_squared_conformal_depth": 0.06260630752559336
+          },
+          {
+            "baryon_action_coefficient": 0.5,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17737814116248174,
+            "density_fourth_root_meV": 2.3087759744071947,
+            "F_AP": [
+              0.42076360866736473,
+              0.5881740004402518,
+              0.7264814998668806
+            ],
+            "physical_matter_M": 0.1435,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0028204168441765204,
+            "effective_vacuum_L": 0.3509636788938351,
+            "effective_matter_action_source": 0.01083,
+            "Omega_k": -0.0057362264218872435,
+            "H0_km_per_s_per_Mpc": 70.12025827459982,
+            "proper_age_Gyr": 13.567378141162482,
+            "local_tide_per_s2": 2.9320446463403215e-36,
+            "K_times_squared_conformal_depth": 0.061882698885235225
+          }
+        ],
+        "primordial_baryon": [
+          {
+            "baryon_action_coefficient": 0.5,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17805091038765042,
+            "density_fourth_root_meV": 2.3181013406820026,
+            "F_AP": [
+              0.4201872566321654,
+              0.5871384275202356,
+              0.7250135984217178
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.002800442807221687,
+            "effective_vacuum_L": 0.3566684288730305,
+            "effective_matter_action_source": 0.010736994623811308,
+            "Omega_k": -0.005642529899360797,
+            "H0_km_per_s_per_Mpc": 70.44925734639143,
+            "proper_age_Gyr": 13.568050910387651,
+            "local_tide_per_s2": 2.9977360987293037e-36,
+            "K_times_squared_conformal_depth": 0.06170611319074988
+          },
+          {
+            "baryon_action_coefficient": 0.5,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.1780517700943367,
+            "density_fourth_root_meV": 2.318296782274014,
+            "F_AP": [
+              0.42017554609346214,
+              0.5871177849311413,
+              0.7249847091216143
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.002849027461624856,
+            "effective_vacuum_L": 0.3567887284657104,
+            "effective_matter_action_source": 0.01092300537618869,
+            "Omega_k": -0.005739592341499057,
+            "H0_km_per_s_per_Mpc": 70.45434699179928,
+            "proper_age_Gyr": 13.568051770094337,
+            "local_tide_per_s2": 2.998999563294831e-36,
+            "K_times_squared_conformal_depth": 0.06277803387892751
+          }
+        ]
+      }
+    },
+    {
+      "central": {
+        "baryon_action_coefficient": 0.65,
+        "formation_redshift_assumed": 20,
+        "stellar_age_input_Gyr": 13.39,
+        "formation_delay_Gyr": 0.1780663651042751,
+        "density_fourth_root_meV": 2.3216086951715846,
+        "F_AP": [
+          0.41997701840939516,
+          0.5867677486531216,
+          0.7244947571169558
+        ],
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.0036737098567280594,
+        "effective_vacuum_L": 0.3588319315157742,
+        "effective_matter_action_source": 0.014079,
+        "Omega_k": -0.007382857107762091,
+        "H0_km_per_s_per_Mpc": 70.54076988940837,
+        "proper_age_Gyr": 13.568066365104276,
+        "local_tide_per_s2": 3.0204586106317724e-36,
+        "K_times_squared_conformal_depth": 0.08098018768034121
+      },
+      "formation_sensitivity": [
+        {
+          "baryon_action_coefficient": 0.65,
+          "formation_redshift_assumed": 11,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.4137014372806789,
+          "density_fourth_root_meV": 2.25882490357321,
+          "F_AP": [
+            0.42265251167350687,
+            0.5915640050474635,
+            0.731282424033806
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.0036496700768657306,
+          "effective_vacuum_L": 0.32156240261677665,
+          "effective_matter_action_source": 0.014079,
+          "Omega_k": -0.007927955127821662,
+          "H0_km_per_s_per_Mpc": 67.84943128279785,
+          "proper_age_Gyr": 13.80370143728068,
+          "local_tide_per_s2": 2.629029777925139e-36,
+          "K_times_squared_conformal_depth": 0.08166406532998788
+        },
+        {
+          "baryon_action_coefficient": 0.65,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.1780663651042751,
+          "density_fourth_root_meV": 2.3216086951715846,
+          "F_AP": [
+            0.41997701840939516,
+            0.5867677486531216,
+            0.7244947571169558
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.0036737098567280594,
+          "effective_vacuum_L": 0.3588319315157742,
+          "effective_matter_action_source": 0.014079,
+          "Omega_k": -0.007382857107762091,
+          "H0_km_per_s_per_Mpc": 70.54076988940837,
+          "proper_age_Gyr": 13.568066365104276,
+          "local_tide_per_s2": 3.0204586106317724e-36,
+          "K_times_squared_conformal_depth": 0.08098018768034121
+        },
+        {
+          "baryon_action_coefficient": 0.65,
+          "formation_redshift_assumed": 30,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.0989038842837644,
+          "density_fourth_root_meV": 2.3426769065044892,
+          "F_AP": [
+            0.41910850358056073,
+            0.5852031202713738,
+            0.7222729076921905
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0.003681915242767856,
+          "effective_vacuum_L": 0.3720356705623626,
+          "effective_matter_action_source": 0.014079,
+          "Omega_k": -0.007208197495892765,
+          "H0_km_per_s_per_Mpc": 71.46996259405728,
+          "proper_age_Gyr": 13.488903884283765,
+          "local_tide_per_s2": 3.1591328658490985e-36,
+          "K_times_squared_conformal_depth": 0.08074912495801873
+        }
+      ],
+      "one_sigma_shifts": {
+        "stellar_clock": [
+          {
+            "baryon_action_coefficient": 0.65,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.139201275920312,
+            "formation_delay_Gyr": 0.178065863615684,
+            "density_fourth_root_meV": 2.3883645897233095,
+            "F_AP": [
+              0.41727659756671115,
+              0.581890331466849,
+              0.7175559798230312
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0036999354568731835,
+            "effective_vacuum_L": 0.40191803153940203,
+            "effective_matter_action_source": 0.014079,
+            "Omega_k": -0.006843369526169568,
+            "H0_km_per_s_per_Mpc": 73.52957881577514,
+            "proper_age_Gyr": 13.317267139535996,
+            "local_tide_per_s2": 3.472976856403952e-36,
+            "K_times_squared_conformal_depth": 0.08024584229192125
+          },
+          {
+            "baryon_action_coefficient": 0.65,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.640798724079689,
+            "formation_delay_Gyr": 0.178066799317806,
+            "density_fourth_root_meV": 2.254777606223559,
+            "F_AP": [
+              0.42282939153459725,
+              0.5918798521438944,
+              0.7317281998985188
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0036481423433257446,
+            "effective_vacuum_L": 0.31926392439471196,
+            "effective_matter_action_source": 0.014079,
+            "Omega_k": -0.007964374974403296,
+            "H0_km_per_s_per_Mpc": 67.67995139266769,
+            "proper_age_Gyr": 13.818865523397495,
+            "local_tide_per_s2": 2.604889664700133e-36,
+            "K_times_squared_conformal_depth": 0.08170787768020504
+          }
+        ],
+        "conditional_matter": [
+          {
+            "baryon_action_coefficient": 0.65,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17874748979115118,
+            "density_fourth_root_meV": 2.3309820919338997,
+            "F_AP": [
+              0.41940043133006416,
+              0.5857297210831028,
+              0.7230213845904607
+            ],
+            "physical_matter_M": 0.1413,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0036793896680087576,
+            "effective_vacuum_L": 0.36466219702392866,
+            "effective_matter_action_source": 0.014079,
+            "Omega_k": -0.007324725116246878,
+            "H0_km_per_s_per_Mpc": 70.87486207083016,
+            "proper_age_Gyr": 13.568747489791152,
+            "local_tide_per_s2": 3.087468308741546e-36,
+            "K_times_squared_conformal_depth": 0.08145452514600106
+          },
+          {
+            "baryon_action_coefficient": 0.65,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.1773929725740082,
+            "density_fourth_root_meV": 2.3122049294905116,
+            "F_AP": [
+              0.4205579371404154,
+              0.5878118894860052,
+              0.7259751417463646
+            ],
+            "physical_matter_M": 0.1435,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0036680839326649088,
+            "effective_vacuum_L": 0.3530533096763678,
+            "effective_matter_action_source": 0.014079,
+            "Omega_k": -0.0074414340076620735,
+            "H0_km_per_s_per_Mpc": 70.20876197054773,
+            "proper_age_Gyr": 13.567392972574009,
+            "local_tide_per_s2": 2.9539913079203826e-36,
+            "K_times_squared_conformal_depth": 0.08051221591375163
+          }
+        ],
+        "primordial_baryon": [
+          {
+            "baryon_action_coefficient": 0.65,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17806580566619523,
+            "density_fourth_root_meV": 2.3214819567757288,
+            "F_AP": [
+              0.41998461842307583,
+              0.5867811516368127,
+              0.7245135201669556
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0036421035339999066,
+            "effective_vacuum_L": 0.35875358229247617,
+            "effective_matter_action_source": 0.0139580930109547,
+            "Omega_k": -0.007320027200077737,
+            "H0_km_per_s_per_Mpc": 70.5374566282678,
+            "proper_age_Gyr": 13.568065805666196,
+            "local_tide_per_s2": 3.019635736130135e-36,
+            "K_times_squared_conformal_depth": 0.08028233021783114
+          },
+          {
+            "baryon_action_coefficient": 0.65,
+            "formation_redshift_assumed": 20,
+            "stellar_age_input_Gyr": 13.39,
+            "formation_delay_Gyr": 0.17806692456622386,
+            "density_fourth_root_meV": 2.3217354223063174,
+            "F_AP": [
+              0.4199694188447823,
+              0.5867543462274796,
+              0.7244759946365501
+            ],
+            "physical_matter_M": 0.1424,
+            "physical_radiation_R": 4.18e-05,
+            "physical_curvature_K": 0.0037053171780648793,
+            "effective_vacuum_L": 0.35891028660825885,
+            "effective_matter_action_source": 0.014199906989045299,
+            "Omega_k": -0.007445677146276809,
+            "H0_km_per_s_per_Mpc": 70.54408334014937,
+            "proper_age_Gyr": 13.568066924566224,
+            "local_tide_per_s2": 3.021281546775425e-36,
+            "K_times_squared_conformal_depth": 0.08167808726949387
+          }
+        ]
+      }
+    }
+  ],
+  "flat_constant_vacuum_control": {
+    "central": {
+      "baryon_action_coefficient": 0,
+      "formation_redshift_assumed": 20,
+      "stellar_age_input_Gyr": 13.39,
+      "formation_delay_Gyr": 0.17800138121334186,
+      "density_fourth_root_meV": 2.3067737433048676,
+      "F_AP": [
+        0.4208650149116679,
+        0.5883321956071308,
+        0.7266834276995977
+      ],
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0,
+      "effective_vacuum_L": 0.3497478020543462,
+      "effective_matter_action_source": 0.0,
+      "Omega_k": 0.0,
+      "H0_km_per_s_per_Mpc": 70.15622581455948,
+      "proper_age_Gyr": 13.568001381213342,
+      "local_tide_per_s2": 2.925051174683787e-36,
+      "K_times_squared_conformal_depth": 0.0
+    },
+    "formation_sensitivity": [
+      {
+        "baryon_action_coefficient": 0,
+        "formation_redshift_assumed": 11,
+        "stellar_age_input_Gyr": 13.39,
+        "formation_delay_Gyr": 0.4134398794653489,
+        "density_fourth_root_meV": 2.2432213608494918,
+        "F_AP": [
+          0.42359645371572424,
+          0.5932160499548904,
+          0.7335833349179008
+        ],
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0,
+        "effective_vacuum_L": 0.3127688717443755,
+        "effective_matter_action_source": 0.0,
+        "Omega_k": 0.0,
+        "H0_km_per_s_per_Mpc": 67.46930203762119,
+        "proper_age_Gyr": 13.80343987946535,
+        "local_tide_per_s2": 2.5366743973652754e-36,
+        "K_times_squared_conformal_depth": 0.0
+      },
+      {
+        "baryon_action_coefficient": 0,
+        "formation_redshift_assumed": 20,
+        "stellar_age_input_Gyr": 13.39,
+        "formation_delay_Gyr": 0.17800138121334186,
+        "density_fourth_root_meV": 2.3067737433048676,
+        "F_AP": [
+          0.4208650149116679,
+          0.5883321956071308,
+          0.7266834276995977
+        ],
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0,
+        "effective_vacuum_L": 0.3497478020543462,
+        "effective_matter_action_source": 0.0,
+        "Omega_k": 0.0,
+        "H0_km_per_s_per_Mpc": 70.15622581455948,
+        "proper_age_Gyr": 13.568001381213342,
+        "local_tide_per_s2": 2.925051174683787e-36,
+        "K_times_squared_conformal_depth": 0.0
+      },
+      {
+        "baryon_action_coefficient": 0,
+        "formation_redshift_assumed": 30,
+        "stellar_age_input_Gyr": 13.39,
+        "formation_delay_Gyr": 0.0988794208904249,
+        "density_fourth_root_meV": 2.328087605508141,
+        "F_AP": [
+          0.41997798966552763,
+          0.5867382965486394,
+          0.7244238179773373
+        ],
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0,
+        "effective_vacuum_L": 0.3628542974296318,
+        "effective_matter_action_source": 0.0,
+        "Omega_k": 0.0,
+        "H0_km_per_s_per_Mpc": 71.08418230729195,
+        "proper_age_Gyr": 13.488879420890425,
+        "local_tide_per_s2": 3.062704113617526e-36,
+        "K_times_squared_conformal_depth": 0.0
+      }
+    ],
+    "one_sigma_shifts": {
+      "stellar_clock": [
+        {
+          "baryon_action_coefficient": 0,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.139201275920312,
+          "formation_delay_Gyr": 0.1780004220468765,
+          "density_fourth_root_meV": 2.374312643430028,
+          "F_AP": [
+            0.4181055736734414,
+            0.5833607629360795,
+            0.7196227151881404
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0,
+          "effective_vacuum_L": 0.3925424392472273,
+          "effective_matter_action_source": 0.0,
+          "Omega_k": 0.0,
+          "H0_km_per_s_per_Mpc": 73.14261680082463,
+          "proper_age_Gyr": 13.317201697967189,
+          "local_tide_per_s2": 3.3745082882391964e-36,
+          "K_times_squared_conformal_depth": 0.0
+        },
+        {
+          "baryon_action_coefficient": 0,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.640798724079689,
+          "formation_delay_Gyr": 0.1780022618709527,
+          "density_fourth_root_meV": 2.239064641696091,
+          "F_AP": [
+            0.4237795242265799,
+            0.5935420923816868,
+            0.7340427128589562
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0,
+          "effective_vacuum_L": 0.31045704784392575,
+          "effective_matter_action_source": 0.0,
+          "Omega_k": 0.0,
+          "H0_km_per_s_per_Mpc": 67.29775983225042,
+          "proper_age_Gyr": 13.818800985950642,
+          "local_tide_per_s2": 2.5123941191458026e-36,
+          "K_times_squared_conformal_depth": 0.0
+        }
+      ],
+      "conditional_matter": [
+        {
+          "baryon_action_coefficient": 0,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.17868165258931157,
+          "density_fourth_root_meV": 2.316230040544123,
+          "F_AP": [
+            0.42028284312354797,
+            0.5872865512769087,
+            0.7252015176964687
+          ],
+          "physical_matter_M": 0.1413,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0,
+          "effective_vacuum_L": 0.35551813243174457,
+          "effective_matter_action_source": 0.0,
+          "Omega_k": 0.0,
+          "H0_km_per_s_per_Mpc": 70.48829210810435,
+          "proper_age_Gyr": 13.568681652589312,
+          "local_tide_per_s2": 2.9914313950683776e-36,
+          "K_times_squared_conformal_depth": 0.0
+        },
+        {
+          "baryon_action_coefficient": 0,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.17732882452999732,
+          "density_fourth_root_meV": 2.2972844936192827,
+          "F_AP": [
+            0.4214515157313175,
+            0.5893839189337446,
+            0.7281722843706393
+          ],
+          "physical_matter_M": 0.1435,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0,
+          "effective_vacuum_L": 0.34402826148683724,
+          "effective_matter_action_source": 0.0,
+          "Omega_k": 0.0,
+          "H0_km_per_s_per_Mpc": 69.82621724587673,
+          "proper_age_Gyr": 13.567328824529998,
+          "local_tide_per_s2": 2.8592043819164945e-36,
+          "K_times_squared_conformal_depth": 0.0
+        }
+      ],
+      "primordial_baryon": [
+        {
+          "baryon_action_coefficient": 0,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.17800138121334186,
+          "density_fourth_root_meV": 2.3067737433048676,
+          "F_AP": [
+            0.4208650149116679,
+            0.5883321956071308,
+            0.7266834276995977
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0,
+          "effective_vacuum_L": 0.3497478020543462,
+          "effective_matter_action_source": 0.0,
+          "Omega_k": 0.0,
+          "H0_km_per_s_per_Mpc": 70.15622581455948,
+          "proper_age_Gyr": 13.568001381213342,
+          "local_tide_per_s2": 2.925051174683787e-36,
+          "K_times_squared_conformal_depth": 0.0
+        },
+        {
+          "baryon_action_coefficient": 0,
+          "formation_redshift_assumed": 20,
+          "stellar_age_input_Gyr": 13.39,
+          "formation_delay_Gyr": 0.17800138121334186,
+          "density_fourth_root_meV": 2.3067737433048676,
+          "F_AP": [
+            0.4208650149116679,
+            0.5883321956071308,
+            0.7266834276995977
+          ],
+          "physical_matter_M": 0.1424,
+          "physical_radiation_R": 4.18e-05,
+          "physical_curvature_K": 0,
+          "effective_vacuum_L": 0.3497478020543462,
+          "effective_matter_action_source": 0.0,
+          "Omega_k": 0.0,
+          "H0_km_per_s_per_Mpc": 70.15622581455948,
+          "proper_age_Gyr": 13.568001381213342,
+          "local_tide_per_s2": 2.925051174683787e-36,
+          "K_times_squared_conformal_depth": 0.0
+        }
+      ]
+    }
+  },
+  "calibration": "Stellar age, conditional physical early-time densities and explicit formation-redshift assumptions.",
+  "BOSS_vectors_read_in_calibration": 0,
+  "late_acceleration_benchmarks_read_in_calibration": 0
+}

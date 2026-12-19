@@ -1,0 +1,47 @@
+{
+  "scope": "Synthetic inputs. Relative DOP853 density residuals over 81 scale factors in [0.5, 1.1].",
+  "evolution": [
+    {
+      "offset": 1.25,
+      "amplitude": 4.5,
+      "dust": 1.5,
+      "reduced_planck": 1.0,
+      "dust_rtol_1e_9": 6.821936673807866e-10,
+      "dust_rtol_1e_12": 2.7225154578467114e-12,
+      "radiation_0p02_residual": 0.009595282969667678,
+      "speed_times_1p2_residual": 0.05502346907080772
+    },
+    {
+      "offset": 0.7,
+      "amplitude": 2.4,
+      "dust": 2.2,
+      "reduced_planck": 1.7,
+      "dust_rtol_1e_9": 2.610085589970321e-10,
+      "dust_rtol_1e_12": 5.879407491568424e-13,
+      "radiation_0p02_residual": 0.0012361766675347715,
+      "speed_times_1p2_residual": 0.007171150573220195
+    },
+    {
+      "offset": 1.0,
+      "amplitude": 3.3,
+      "dust": 0.85,
+      "reduced_planck": 0.8,
+      "dust_rtol_1e_9": 4.3237841927175267e-10,
+      "dust_rtol_1e_12": 1.779305239072974e-12,
+      "radiation_0p02_residual": 0.00764227434422809,
+      "speed_times_1p2_residual": 0.031523235820265186
+    }
+  ],
+  "field_derivative_checks": 24,
+  "max_absolute_derivative_error": 3.111507638930571e-61,
+  "sample_radiation_0p02_C5_D1": [
+    {
+      "a": 0.5,
+      "inverse_range_times_planck_squared": 1.2933333333333332
+    },
+    {
+      "a": 1.0,
+      "inverse_range_times_planck_squared": 2.986666666666667
+    }
+  ]
+}

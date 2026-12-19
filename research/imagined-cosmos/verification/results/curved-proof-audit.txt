@@ -1,0 +1,29 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+301a41c2a8e3823b850805dd5e3e0abfd126212ad6799208b6a8af2e20598613  CurvedOptics.lean
+'CurvedOptics.optical_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedOptics.coupled_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedOptics.wronskian_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedOptics.signed_wronskian_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedOptics.signed_ratio_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedOptics.sine_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CurvedOptics.sinh_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+580baeb468c2be7f644c671a4dcc16abae38b8cc8ce9707893250b2ad0ae3573  VacuumShift.lean
+'VacuumShift.no_simple_zero' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumShift.same_radius_of_shared_history' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumShift.fixed_gravity_detects_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumShift.retuned_gravity_classification' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumShift.de_sitter_realization' depends on axioms: [propext, Classical.choice, Quot.sound]
+'VacuumShift.two_observer_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+41ab861b25eb0b0471d69ab53be9efbce74ad34ddd76104ff2b56e1a05c17eac  TidalDerivatives.lean
+'TidalDerivatives.radius_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.radial_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.matched_jerk_snap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.snap_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.equal_snap_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.clock_snap_conversion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.fourth_from_clock_derivatives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TidalDerivatives.proper_clock_prediction' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying CurvedOptics
+replaying VacuumShift
+replaying TidalDerivatives
+Fresh build, separate kernel replay of all three modules, and missing-theorem negative control passed.

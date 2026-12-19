@@ -1,0 +1,28 @@
+{
+ "challenge_module": "ChallengeGftRankOneRay",
+ "solution_module": "SolutionGftRankOneRay",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftRankOneRay.determinant_rank_one_shift",
+  "ImaginedCosmos.Census.GftRankOneRay.rank_one_diagonal",
+  "ImaginedCosmos.Census.GftRankOneRay.one_offdiagonal_adjugate",
+  "ImaginedCosmos.Census.GftRankOneRay.total_factorial_index",
+  "ImaginedCosmos.Census.GftRankOneRay.finite_axis_phase_index",
+  "ImaginedCosmos.Census.GftRankOneRay.common_dyadic_exponent",
+  "ImaginedCosmos.Census.GftRankOneRay.determinant_support_improvement",
+  "ImaginedCosmos.Census.GftRankOneRay.denominator_product_increase"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftRankOneRay.detSym",
+  "ImaginedCosmos.Census.GftRankOneRay.adjSum"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

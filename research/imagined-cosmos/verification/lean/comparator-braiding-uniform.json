@@ -1,0 +1,28 @@
+{
+ "challenge_module": "ChallengeBraidingUniform",
+ "solution_module": "SolutionBraidingUniform",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingUniform.kinetic_formula",
+  "ImaginedCosmos.Census.BraidingUniform.inverse_gap_at_velocity",
+  "ImaginedCosmos.Census.BraidingUniform.kinetic_potential_contrast",
+  "ImaginedCosmos.Census.BraidingUniform.vacuum_density_cap",
+  "ImaginedCosmos.Census.BraidingUniform.no_unbounded_continuous_screening"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.BraidingUniform.tunedCurrent",
+  "ImaginedCosmos.Census.BraidingUniform.tunedKappa",
+  "ImaginedCosmos.Census.BraidingUniform.kinetic",
+  "ImaginedCosmos.Census.BraidingUniform.inverseGap",
+  "ImaginedCosmos.Census.BraidingUniform.PassesVelocityTests"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

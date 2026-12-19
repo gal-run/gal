@@ -1,0 +1,9 @@
+D(1) LCDM = 0.78781260
+unit f*D/D(1) at (0, 0.315): [0.566, 0.587, 0.585, 0.57, 0.552, 0.464]
+profiled (0, 0.30): sigma8 = 0.839 chi2 = 5.59
+profiled (0.1, 0.30): chi2 = 5.57 (flat-in-nu check, |dChi2| < 0.25)
+profiled (0.15, 0.30): chi2 = 5.56; profiled (-0.1, 0.30): chi2 = 5.61 (widened flatness range)
+D1 ratio (0.05, 0.30)/(0, 0.30/0.95) = 1.00706
+anchored (0, 0.30): sigma8 = 0.8315 chi2 = 5.64 (Om-dependent anchor)
+anchored (0.05, 0.30): sigma8 = 0.816 chi2 = 6.42 dChi2 = 0.8
+exchange D1 (0.05, 0.315) = 0.79632027 f1 = 0.50438385

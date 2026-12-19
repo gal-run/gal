@@ -1,0 +1,50 @@
+{
+  "samples": [
+    {
+      "case": "uniform-41072",
+      "empty_fraction": 0.0,
+      "coherence": 0.9999992996726259,
+      "delta_log_velocity_at_k_0p10": 0.0017036993029391342,
+      "internal_mode_error": 0.0015988133548936636
+    },
+    {
+      "case": "blocks-41072",
+      "empty_fraction": 0.08331524884259259,
+      "coherence": 0.9999788133951313,
+      "delta_log_velocity_at_k_0p10": 0.01270730188788708,
+      "internal_mode_error": 0.007489684930767791
+    },
+    {
+      "case": "uniform-41073",
+      "empty_fraction": 0.0,
+      "coherence": 0.9999993901242381,
+      "delta_log_velocity_at_k_0p10": -0.0030829555515068416,
+      "internal_mode_error": 0.0020645104296915413
+    },
+    {
+      "case": "blocks-41073",
+      "empty_fraction": 0.08296373155381945,
+      "coherence": 0.999982953249071,
+      "delta_log_velocity_at_k_0p10": 0.01663452435612987,
+      "internal_mode_error": 0.008210202391182172
+    },
+    {
+      "case": "uniform-41074",
+      "empty_fraction": 1.1302806712962962e-06,
+      "coherence": 0.9999993248768722,
+      "delta_log_velocity_at_k_0p10": 0.000232704931977289,
+      "internal_mode_error": 0.0014218752705210196
+    },
+    {
+      "case": "blocks-41074",
+      "empty_fraction": 0.07700263129340278,
+      "coherence": 0.9999800310148478,
+      "delta_log_velocity_at_k_0p10": 0.01744975739167062,
+      "internal_mode_error": 0.009300403655149137
+    }
+  ],
+  "particles_each": 4194304,
+  "fiducial_redshift": 2.2559480881413783,
+  "reference_log_velocity": 0.004395754001776011,
+  "interpretation": "The particle counts are identical and halo positions and velocities are fixed. Uniform bytes are used to sample particle rows across the file. Blocks reproduce the selection method used in the FLAMINGO pilot. Random draws share one snapshot."
+}

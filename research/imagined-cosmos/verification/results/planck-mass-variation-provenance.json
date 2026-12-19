@@ -1,0 +1,125 @@
+{
+ "files": {
+  "verification/PLANCK-MASS-VARIATION.md": {
+   "bytes": 17316,
+   "sha256": "8e5b6c4f75cb2737b3f1317d30057925ad365893b5c1d8a5d31976f038298320"
+  },
+  "verification/PLANCK-MASS-VARIATION-PROTOCOL.md": {
+   "bytes": 16262,
+   "sha256": "31ab0cc05ed79aed988f577314831c4b8d63a281cfbd5dab45706c71e6f965b0"
+  },
+  "verification/lean/PlanckMassVariation.lean": {
+   "bytes": 16005,
+   "sha256": "39f709634edd07b2bddbc3db82fef31c235c6bd29069d6de9b868829c568589c"
+  },
+  "verification/scripts/planck_mass_variation_replay.sh": {
+   "bytes": 3077,
+   "sha256": "b68981aa690662e5b8cae4ceddd61918a096b4b2fbe38fb3840a2cc7dc106ac0"
+  },
+  "verification/python/planck_mass_variation.py": {
+   "bytes": 15889,
+   "sha256": "b3ea87c2639a5be9a398193ec4bc93ca8a4a9f61206d2335578104bbb0be7951"
+  },
+  "verification/python/planck_mass_variation_checks.py": {
+   "bytes": 12999,
+   "sha256": "968f5d492a243afcc639b0466f3cb685651504fd252dc0be9fa45d48c450c080"
+  },
+  "verification/python/planck_mass_variation_identities.py": {
+   "bytes": 12391,
+   "sha256": "2601770aba5b6a76fa66d6b86dac247281aa1b8f3a4fb5529a16738bc4b3c1b1"
+  },
+  "verification/results/planck-mass-variation.json": {
+   "bytes": 9614,
+   "sha256": "83581dec15c59295f731faf0567f7d5b6009810e22dff15ce11c4f7c85e92aaf"
+  },
+  "verification/results/planck-mass-variation-checks.json": {
+   "bytes": 5987,
+   "sha256": "d09c517b13c74bb66197de09c9385931ae5e42ae6af1ec60c77697e3ac45063d"
+  },
+  "verification/results/planck-mass-variation-identities.txt": {
+   "bytes": 5421,
+   "sha256": "ef52a54200cdc375935c658987076f953ab977ee1ee3597d3829fff202c5b252"
+  },
+  "verification/results/planck-mass-variation-proof-audit.txt": {
+   "bytes": 3280,
+   "sha256": "c87daab9c3fdccdfbe0db15205d573d1a8b5c5ce8ea3b0db2b6995396f1b7a6c"
+  },
+  "verification/results/planck-mass-variation-run.log": {
+   "bytes": 4438,
+   "sha256": "e0f23339abb4427e4caf4742532244d59a0bfc39720376bae56e90f4f07d82ad"
+  },
+  "verification/results/planck-mass-variation-stopped-run.log": {
+   "bytes": 4597,
+   "sha256": "fc6b9d29ad20f87f8982057aae379aed3e682a03380d7f7584d5b2c5685ebf56"
+  },
+  "verification/results/planck-mass-variation-paper-audit.json": {
+   "bytes": 337,
+   "sha256": "1a073bb00a70baac23ee15d1e1861d2340c717aca93f6fe7829d84ea1d4bf28f"
+  },
+  "whitepaper/mono-whitepaper.md": {
+   "bytes": 944037,
+   "sha256": "4426e17364342a50da9df48572d97b4ff55a965f52bbd5afe344fef654fa2677"
+  },
+  "whitepaper/mono-whitepaper.pdf": {
+   "bytes": 7679492,
+   "sha256": "9cc5b206d38798fd272b7708587800e01581b6fd885bcd7a2e3c8b21fd5bd438"
+  },
+  "whitepaper/pdf/journal.typ": {
+   "bytes": 20265,
+   "sha256": "3f0cd9bb07f41f5d8eea03c5bc23ac7c2b58b934aa99b888cb93beebdad1e1e3"
+  }
+ },
+ "registration": "private record monorepo#5388 comment 7322681314",
+ "registration_posted": "2026-12-01T19:21:34Z",
+ "amendments": [
+  {
+   "url": "private record monorepo#5388 comment 7323591423",
+   "posted": "2026-12-01T19:52:14Z",
+   "before": "the first run of any numerical or symbolic script"
+  },
+  {
+   "url": "private record monorepo#5388 comment 7323666976",
+   "posted": "2026-12-01T19:54:40Z",
+   "before": "the second run"
+  }
+ ],
+ "runs": {
+  "worker": "a research worker, 8 cores",
+  "registered_run": "2026-12-01 19:54:42 to 19:54:56 UTC, one process: main script, checks, identities",
+  "first_run": {
+   "times": "2026-12-01 19:52:59 to 19:53:08 UTC",
+   "outcome": "the main script, checks 1 and 2 and the identities completed; check 3 stopped with a division by zero. The numbers of the main run and of checks 1 and 2 were seen before the second run and are listed in amendment 2",
+   "script_sha256": {
+    "verification/python/planck_mass_variation.py": "b3ea87c2639a5be9a398193ec4bc93ca8a4a9f61206d2335578104bbb0be7951",
+    "verification/python/planck_mass_variation_checks.py": "606f784eac196a10cbed08ebca9f3ac50c1104b4d4c9338d61d4ae8e887f8222",
+    "verification/python/planck_mass_variation_identities.py": "2601770aba5b6a76fa66d6b86dac247281aa1b8f3a4fb5529a16738bc4b3c1b1"
+   },
+   "log": "verification/results/planck-mass-variation-stopped-run.log",
+   "correction": "private record monorepo#5388 comment 7323666976"
+  },
+  "lean_replay": "2026-12-01 19:53:19 to 19:53:33 UTC",
+  "lean_earlier_builds": [
+   "a probe command failed before compiling: lean must be run from the directory of the file",
+   "the first build stopped on an unknown constant, Real.hasDerivAt_sinh; the import of Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp was added and the module built without warnings"
+  ],
+  "scripts_as_run": {
+   "verification/python/planck_mass_variation.py": "b3ea87c2639a5be9a398193ec4bc93ca8a4a9f61206d2335578104bbb0be7951",
+   "verification/python/planck_mass_variation_checks.py": "968f5d492a243afcc639b0466f3cb685651504fd252dc0be9fa45d48c450c080",
+   "verification/python/planck_mass_variation_identities.py": "2601770aba5b6a76fa66d6b86dac247281aa1b8f3a4fb5529a16738bc4b3c1b1"
+  }
+ },
+ "inputs": "none: no file is read",
+ "lean": "4.36.0",
+ "data": "no observation enters the verdict; Planck values of Omega_m and Omega_Lambda only for the papers' side numbers and the description of sharpness; no Euclid or DESI data",
+ "prior_work": [
+  "arXiv:1901.08588",
+  "arXiv:1805.05918",
+  "arXiv:2003.04303",
+  "arXiv:2012.01838",
+  "arXiv:2210.06810",
+  "arXiv:1410.4555",
+  "arXiv:1903.02829",
+  "arXiv:1903.04825",
+  "arXiv:1905.10380"
+ ]
+}

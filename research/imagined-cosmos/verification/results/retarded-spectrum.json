@@ -1,0 +1,125 @@
+{
+  "normalization": "H=1; one local subtraction I(L)-I(0) for the kernel G\u00b2",
+  "cases": [
+    {
+      "Delta": "0.1",
+      "degree": 1,
+      "L": 4,
+      "spectral": -0.39702568650946635,
+      "sphere": -0.39702568650946635,
+      "absolute_difference": 4.8398841769758404e-18,
+      "cutoff_change": 3.938516179857743e-14,
+      "complementary_mass_squared": 0.56
+    },
+    {
+      "Delta": "0.1",
+      "degree": 2,
+      "L": 10,
+      "spectral": -0.4337557135259735,
+      "sphere": -0.4337557135259735,
+      "absolute_difference": 1.1206872518629459e-18,
+      "cutoff_change": 9.846290449644357e-14,
+      "complementary_mass_squared": 0.56
+    },
+    {
+      "Delta": "0.1",
+      "degree": 3,
+      "L": 18,
+      "spectral": -0.4479774311571937,
+      "sphere": -0.4479774311571937,
+      "absolute_difference": 1.485324697635441e-17,
+      "cutoff_change": 1.7722628919969452e-13,
+      "complementary_mass_squared": 0.56
+    },
+    {
+      "Delta": "0.4",
+      "degree": 1,
+      "L": 4,
+      "spectral": -0.02514391015160376,
+      "sphere": -0.025143910151603784,
+      "absolute_difference": 2.5611437763763864e-17,
+      "cutoff_change": 2.2110785424800383e-14,
+      "complementary_mass_squared": 1.76
+    },
+    {
+      "Delta": "0.4",
+      "degree": 2,
+      "L": 10,
+      "spectral": -0.03414585056621249,
+      "sphere": -0.034145850566212534,
+      "absolute_difference": 4.545417675787049e-17,
+      "cutoff_change": 5.527522883852498e-14,
+      "complementary_mass_squared": 1.76
+    },
+    {
+      "Delta": "0.4",
+      "degree": 3,
+      "L": 18,
+      "spectral": -0.03935160817837384,
+      "sphere": -0.0393516081783739,
+      "absolute_difference": 6.338211183231034e-17,
+      "cutoff_change": 9.94933302411738e-14,
+      "complementary_mass_squared": 1.76
+    },
+    {
+      "Delta": "0.9",
+      "degree": 1,
+      "L": 4,
+      "spectral": -0.007096311845103547,
+      "sphere": -0.00709631184510354,
+      "absolute_difference": 6.748744351649334e-18,
+      "cutoff_change": 2.5335636366641268e-15,
+      "complementary_mass_squared": null
+    },
+    {
+      "Delta": "0.9",
+      "degree": 2,
+      "L": 10,
+      "spectral": -0.011606009426104342,
+      "sphere": -0.011606009426104328,
+      "absolute_difference": 1.3399822055482182e-17,
+      "cutoff_change": 6.333475410791323e-15,
+      "complementary_mass_squared": null
+    },
+    {
+      "Delta": "0.9",
+      "degree": 3,
+      "L": 18,
+      "spectral": -0.014914304410098757,
+      "sphere": -0.01491430441009874,
+      "absolute_difference": 1.797711823429956e-17,
+      "cutoff_change": 1.1400602684119576e-14,
+      "complementary_mass_squared": null
+    },
+    {
+      "Delta": "1",
+      "degree": 1,
+      "L": 4,
+      "spectral": -0.006332573977646125,
+      "sphere": -0.006332573977646111,
+      "absolute_difference": 1.4125680925279422e-17,
+      "cutoff_change": 0.0,
+      "complementary_mass_squared": null
+    },
+    {
+      "Delta": "1",
+      "degree": 2,
+      "L": 10,
+      "spectral": -0.01055428996274354,
+      "sphere": -0.010554289962743518,
+      "absolute_difference": 2.2964560383473433e-17,
+      "cutoff_change": 0.0,
+      "complementary_mass_squared": null
+    },
+    {
+      "Delta": "1",
+      "degree": 3,
+      "L": 18,
+      "spectral": -0.013720576951566603,
+      "sphere": -0.013720576951566574,
+      "absolute_difference": 3.002740084611314e-17,
+      "cutoff_change": 0.0,
+      "complementary_mass_squared": null
+    }
+  ]
+}

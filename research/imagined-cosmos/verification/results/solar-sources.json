@@ -1,0 +1,278 @@
+{
+  "articles": [
+    {
+      "date": [
+        1991,
+        1
+      ],
+      "doi": "10.1016/0003-4916(91)90237-3",
+      "journal": "Annals of Physics",
+      "title": "How close to ideal is the photon gas? corrections to Planck's laws at kT \u2aa1 me"
+    },
+    {
+      "date": [
+        2013,
+        10,
+        29
+      ],
+      "doi": "10.1103/PhysRevD.88.072010",
+      "journal": "Physical Review D",
+      "pages": 7,
+      "pages_with_terms": {
+        "446.2": [
+          3
+        ],
+        "borexino": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "pdf": "https://arxiv.org/pdf/1311.5347",
+      "sha256": "6a6972a9c03e647fb177953f58dc3d707b995ad22a066370feccea0c3756d7f6",
+      "title": "New limits on heavy sterile neutrino mixing in<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mmultiscripts><mml:mi mathvariant=\"normal\">B</mml:mi><mml:mprescripts/><mml:none/><mml:mn>8</mml:mn></mml:mmultiscripts></mml:math>decay obtained with the Borexino detector"
+    },
+    {
+      "date": [
+        2006,
+        2,
+        27
+      ],
+      "doi": "10.1103/PhysRevC.73.025503",
+      "journal": "Physical Review C",
+      "pages": 15,
+      "pages_with_terms": {
+        "spectrum": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "tableiv": [
+          13,
+          14
+        ]
+      },
+      "pdf": "https://arxiv.org/pdf/nucl-ex/0406019",
+      "sha256": "b9661d1cc3949d49a80160145b47458fa2391711aa51a34614481798d6e23855",
+      "title": "The\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mmultiscripts>\n                        <mml:mi mathvariant=\"normal\">B</mml:mi>\n                        <mml:mprescripts/>\n                        <mml:none/>\n                        <mml:mrow>\n                          <mml:mn>8</mml:mn>\n                        </mml:mrow>\n                      </mml:mmultiscripts>\n                    </mml:math>\n                    neutrino spectrum"
+    },
+    {
+      "date": [
+        2013,
+        8,
+        1
+      ],
+      "doi": "10.1103/PhysRevC.88.025501",
+      "journal": "Physical Review C",
+      "pages": 27,
+      "pages_with_terms": {
+        "5.25": [
+          1,
+          13,
+          18
+        ],
+        "sudbury": [
+          1,
+          20
+        ]
+      },
+      "pdf": "https://arxiv.org/pdf/1109.0763",
+      "sha256": "bf5f55a2974c79d3d7d73ec926c8630ad7803537483e2836b855c6e99e8bd5a8",
+      "title": "Combined analysis of all three phases of solar neutrino data from the Sudbury Neutrino Observatory"
+    },
+    {
+      "date": [
+        2021,
+        7,
+        30
+      ],
+      "doi": "10.1103/PhysRevD.104.015038",
+      "journal": "Physical Review D",
+      "title": "Three-body decays of heavy Dirac and Majorana fermions"
+    },
+    {
+      "date": [
+        2009,
+        5,
+        7
+      ],
+      "doi": "10.1088/1126-6708/2009/05/030",
+      "journal": "Journal of High Energy Physics",
+      "title": "The search for heavy Majorana neutrinos"
+    },
+    {
+      "date": [
+        2017,
+        5,
+        16
+      ],
+      "doi": "10.1103/PhysRevD.95.103508",
+      "journal": "Physical Review D",
+      "pages": 44,
+      "pages_with_terms": {
+        "airy": [
+          36,
+          38
+        ],
+        "lapse": [
+          15,
+          16,
+          18,
+          28,
+          34,
+          36
+        ]
+      },
+      "pdf": "https://arxiv.org/pdf/1703.02076",
+      "sha256": "3934d9b6064ab9d40647ce722a606e8959cf65028adad3af42d666989bfcf398",
+      "title": "Lorentzian quantum cosmology"
+    },
+    {
+      "date": [
+        1989,
+        5
+      ],
+      "doi": "10.1016/0370-2693(89)91251-3",
+      "journal": "Physics Letters B",
+      "title": "The cosmological constant and general covariance"
+    },
+    {
+      "date": [
+        1980,
+        6,
+        15
+      ],
+      "doi": "10.1103/PhysRevD.21.3305",
+      "journal": "Physical Review D",
+      "title": "Gravitational effects on and of vacuum decay"
+    },
+    {
+      "date": [
+        2005,
+        2,
+        10
+      ],
+      "doi": "10.1103/PhysRevD.71.044014",
+      "journal": "Physical Review D",
+      "title": "Oscillating bounce solutions and vacuum tunneling in de\u00a0Sitter spacetime"
+    },
+    {
+      "date": [
+        2007,
+        6,
+        26
+      ],
+      "doi": "10.1088/1126-6708/2007/06/078",
+      "journal": "Journal of High Energy Physics",
+      "pages": 44,
+      "pages_with_terms": {
+        "casimir": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          29,
+          30,
+          31,
+          32,
+          33,
+          35,
+          39,
+          40,
+          41,
+          44
+        ],
+        "wilson": [
+          8,
+          9,
+          10,
+          31,
+          33,
+          34,
+          35,
+          36
+        ]
+      },
+      "pdf": "https://arxiv.org/pdf/hep-th/0703067",
+      "sha256": "cd347b3a121ef176ac7f0b88efde6f3796a0bd7bf20c3335f2b60e389b8f09aa",
+      "title": "Quantum horizons of the standard model landscape"
+    },
+    {
+      "date": [
+        2020,
+        3,
+        2
+      ],
+      "doi": "10.1088/1475-7516/2020/03/003",
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "pages": 36,
+      "pages_with_terms": {
+        "equationofstate": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          12,
+          13,
+          16,
+          18,
+          24,
+          25,
+          34,
+          35
+        ],
+        "log-dependent": [
+          11
+        ]
+      },
+      "pdf": "https://arxiv.org/pdf/1911.04504",
+      "sha256": "893f2cf90100f889925dfcde72f8dee561b8ba080c46ac47c93b1e3fe211c010",
+      "title": "Towards a precision calculation of the effective number of neutrinos <i>N</i><sub><i>eff</i></sub> in the Standard Model: the QED equation of state"
+    },
+    {
+      "date": [
+        2020,
+        9
+      ],
+      "doi": "10.1051/0004-6361/201833910",
+      "journal": "Astronomy &amp; Astrophysics",
+      "title": "<i>Planck</i>\n                    2018 results"
+    }
+  ],
+  "author_artifacts": {
+    "Fig3.eps": "9934a2e476b8e4d4374c2159a35e096d8cd25b596c6f39182481dd68e7ec2d99",
+    "Fig5.eps": "25ff86e17c53278eab7cc8106de0c09269fe74aab23ab10815da9ffce77715a2",
+    "PRC.tex": "d25dc84df8418abe6b0d2898348efce8dd7ff094caebde6d59495427d7fe478a"
+  },
+  "public_data": "Published boron-8 source spectrum, SNO flux, Borexino exposure, response controls and exclusion figure. Cosmological reference only for post-calculation scale comparison."
+}

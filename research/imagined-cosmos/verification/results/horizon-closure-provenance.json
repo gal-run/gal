@@ -1,0 +1,59 @@
+{
+  "files": {
+    "verification/HORIZON-CLOSURE.md": {
+      "bytes": 5982,
+      "sha256": "4d2e557b09255d8f92a1a2093bdadac75fb49ae2d30a509a4da9f016e08e4fe3"
+    },
+    "verification/HORIZON-CLOSURE-PROTOCOL.md": {
+      "bytes": 3393,
+      "sha256": "55a93cecd43d441c0a4f71d350df4d1cf925ac3d1110a933907079a554e2423c"
+    },
+    "verification/lean/HorizonClosure.lean": {
+      "bytes": 4808,
+      "sha256": "c99953489e1908dca41a3a6361aeb371cbdf0f9553f116e979607b59cfe8d1e6"
+    },
+    "verification/python/horizon_closure_checks.py": {
+      "bytes": 8221,
+      "sha256": "bd54b4787d690705fdcc89fb935b117e34b66bc09bc348f42c26515c9e6b30f1"
+    },
+    "verification/scripts/horizon_closure_replay.sh": {
+      "bytes": 1535,
+      "sha256": "c057704f80c9b5809a751ec4490ecfd8a148e0ebfe61643b5acaf2c3d86fc574"
+    },
+    "verification/results/horizon-closure.json": {
+      "bytes": 42486,
+      "sha256": "925d6cbd0abcf44ed6f45ac93960654a842d0a18eab1478a397966a47769a8cb"
+    },
+    "verification/results/horizon-closure-superseded-run.json": {
+      "bytes": 38642,
+      "sha256": "07d717abaa721d075ae60d1e06a0901774cc0e23bad5049e6fec5321d190560d"
+    },
+    "verification/results/horizon-closure-proof-audit.txt": {
+      "bytes": 946,
+      "sha256": "9308ae0b444a8013b725e633f46c8c20420cda7c28e665d0b782d409b1cab1e4"
+    },
+    "verification/results/horizon-closure-paper-audit.json": {
+      "bytes": 337,
+      "sha256": "928c92ecf80838ac8042f6f4773b6f1d261857cf3958ef820a5437990aec2a69"
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "bytes": 929974,
+      "sha256": "ea2a7deece20243790abce95d0d4c49761179a4a0cd0329765edfd8bc30dc1d0"
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "bytes": 7618065,
+      "sha256": "c5c535bef4749d78447a7ff36effae701749cf0692922167f38099c47305c993"
+    },
+    "whitepaper/pdf/journal.typ": {
+      "bytes": 19756,
+      "sha256": "0add730acbcbea78a29af4a84ac0e619d724eb9ef144454b2241a9c7bf431aad"
+    }
+  },
+  "registration": "private record monorepo#5381 comment 7311142841",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "prior_work": [
+    "arXiv:1210.0966",
+    "arXiv:1211.0756"
+  ]
+}

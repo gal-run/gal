@@ -1,0 +1,23 @@
+{
+  "originals": {
+    "bh3": "6311676f25249e57138ae53e1c62a4adf7972b365d521c5c46347210d7cc8743",
+    "driver": "eaf197eafc55f77999541ea2960296926f321667dacac4dc23a975ae0854aec5",
+    "farrah": "09d7c294886f33864adb571ba57700da6811a7c5cbbeca179a3792c403d6126a",
+    "gaia": "f913315bdb12b5f84fd0ce4f258065c70a829ae4df826e295ed902d8e0b27b3c",
+    "hst": "dd07e023505d556eba035d0593980be6420ed96c153ba96f945802540ff18c25",
+    "jwst": "b73357e81f37be96f321049ed204282855b09e0a91a048d5b2e362f2954e73f2",
+    "local": "5ec68a4089e97a018d8f91f01fc39602c75d5a968f4f9809c9ad6920d5440899",
+    "shell": "8617b902006d5085025a36aaa4c9bc55fa5cb60e778757683994a9bdd91ec688",
+    "soltan": "a9e6c4c76fa8aae6b4afdef5629edb1fe8f4312db1bfbcc67a0337f0a10113ff",
+    "stream": "8cd19d4bf6c03b1ec8e87cce7b70e603ee79cf52675c46478302b18727ce0ad6"
+  },
+  "archive_sha256": "9a93da5f863c25bec142072269e764eb8ae9980bdff42cafd3d4d630c3f7539a",
+  "inputs_sha256": "1a27be40ed7a8828feb3e1abafdfffdac57bd64c30e43ea608b5680dc5b33682",
+  "tables": [
+    "gaia",
+    "driver",
+    "hst",
+    "jwst"
+  ],
+  "reconstructed_files_identical": true
+}

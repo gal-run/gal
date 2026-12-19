@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftSmallFace",
+ "solution_module": "SolutionGftSmallFace",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSmallFace.projective_trace_bound",
+  "ImaginedCosmos.Census.GftSmallFace.angular_geometry_cancellation",
+  "ImaginedCosmos.Census.GftSmallFace.normalized_character_dimension_power",
+  "ImaginedCosmos.Census.GftSmallFace.trivalent_density_dimension_powers",
+  "ImaginedCosmos.Census.GftSmallFace.shell_pair_dimensions",
+  "ImaginedCosmos.Census.GftSmallFace.small_dimension_shell_powers",
+  "ImaginedCosmos.Census.GftSmallFace.subcritical_small_dimension_summability",
+  "ImaginedCosmos.Census.GftSmallFace.explicit_one_twentieth_shell_powers"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,15 @@
+{
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "mpmath": "1.3.0",
+    "camb": "2.0.5",
+    "classy": "3.4.3.0"
+  },
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "operating_system": "Linux",
+  "math_threads": 1
+}

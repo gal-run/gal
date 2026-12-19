@@ -1,0 +1,46 @@
+{
+ "challenge_module": "ChallengeOmniaDust",
+ "solution_module": "SolutionOmniaDust",
+ "theorem_names": [
+  "ImaginedCosmos.Census.OmniaDust.dust_scale_derivative",
+  "ImaginedCosmos.Census.OmniaDust.dust_scale_cube",
+  "ImaginedCosmos.Census.OmniaDust.dust_rate_derivative",
+  "ImaginedCosmos.Census.OmniaDust.dust_background",
+  "ImaginedCosmos.Census.OmniaDust.dust_density_continuity",
+  "ImaginedCosmos.Census.OmniaDust.dust_finite_volume",
+  "ImaginedCosmos.Census.OmniaDust.dust_boundary_cube",
+  "ImaginedCosmos.Census.OmniaDust.dust_finite_gauss_bonnet_mean",
+  "ImaginedCosmos.Census.OmniaDust.boundary_factor_late_limit",
+  "ImaginedCosmos.Census.OmniaDust.volume_primitive_late_limit",
+  "ImaginedCosmos.Census.OmniaDust.boundary_factor_early_limit",
+  "ImaginedCosmos.Census.OmniaDust.regulated_ratio_limit_from_boundary",
+  "ImaginedCosmos.Census.OmniaDust.fixed_early_regulator_late_limit",
+  "ImaginedCosmos.Census.OmniaDust.joint_regulator_limit",
+  "ImaginedCosmos.Census.OmniaDust.exponential_cutoff_realizes_finite_correction",
+  "ImaginedCosmos.Census.OmniaDust.slower_removal_recovers_de_sitter_mean",
+  "ImaginedCosmos.Census.OmniaDust.joint_cutoff_realizes_any_smaller_mean",
+  "ImaginedCosmos.Census.OmniaDust.volume_primitive_positive",
+  "ImaginedCosmos.Census.OmniaDust.fixed_late_regulator_early_normalized_limit",
+  "ImaginedCosmos.Census.OmniaDust.fixed_late_regulator_early_diverges",
+  "ImaginedCosmos.Census.OmniaDust.joint_cutoff_diverges_when_normalized_early_term_grows"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.OmniaDust.clockRate",
+  "ImaginedCosmos.Census.OmniaDust.dustScale",
+  "ImaginedCosmos.Census.OmniaDust.dustRate",
+  "ImaginedCosmos.Census.OmniaDust.dustDensity",
+  "ImaginedCosmos.Census.OmniaDust.volumePrimitive",
+  "ImaginedCosmos.Census.OmniaDust.boundaryFactor",
+  "ImaginedCosmos.Census.OmniaDust.regulatedDustRatio"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

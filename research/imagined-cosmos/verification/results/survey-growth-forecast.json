@@ -1,0 +1,155 @@
+{
+  "anchor": 0.1,
+  "forecast_only": true,
+  "input_sha256": "778ef1e38ee23b364362e46144b733547cfd588c1d21a636a1191b8856bc04c2",
+  "max_quadrature_bit_change": 1.2245761479064837e-08,
+  "max_start_epoch_log_ratio_shift": 7.496473129683934e-06,
+  "observable": "log[(fD)(z)/(fD)(0.1)]",
+  "prior_model_probabilities": [
+    0.5,
+    0.5
+  ],
+  "pure_lcdm_integral_max_log_ratio_error": 4.537173248220228e-09,
+  "targets": [
+    0.35,
+    0.5,
+    0.8,
+    1.1,
+    1.5,
+    2.0
+  ],
+  "variants": {
+    "0.25": [
+      {
+        "bits_1pct": 0.14828974297291503,
+        "bits_2pct": 0.05012227101346672,
+        "constant_mean_ratio": 1.0670816174058582,
+        "octic_mean_ratio": 1.0551868707798897,
+        "z": 0.35
+      },
+      {
+        "bits_1pct": 0.1281758319613924,
+        "bits_2pct": 0.049438543430552435,
+        "constant_mean_ratio": 1.0704660672757158,
+        "octic_mean_ratio": 1.0581648668710293,
+        "z": 0.5
+      },
+      {
+        "bits_1pct": 0.04968443719162697,
+        "bits_2pct": 0.022727589231257842,
+        "constant_mean_ratio": 1.029548639213714,
+        "octic_mean_ratio": 1.020994354967332,
+        "z": 0.8
+      },
+      {
+        "bits_1pct": 0.011260897088926776,
+        "bits_2pct": 0.00574618766692051,
+        "constant_mean_ratio": 0.9597477518635189,
+        "octic_mean_ratio": 0.9555157982472915,
+        "z": 1.1
+      },
+      {
+        "bits_1pct": 6.622580006001445e-05,
+        "bits_2pct": 3.5429771440217224e-05,
+        "constant_mean_ratio": 0.8592659736552993,
+        "octic_mean_ratio": 0.8589593030260827,
+        "z": 1.5
+      },
+      {
+        "bits_1pct": 0.0033317392999531897,
+        "bits_2pct": 0.0019750813708495733,
+        "constant_mean_ratio": 0.7465956355458928,
+        "octic_mean_ratio": 0.748720232104489,
+        "z": 2.0
+      }
+    ],
+    "0.5": [
+      {
+        "bits_1pct": 0.35046829360821896,
+        "bits_2pct": 0.1458089394256794,
+        "constant_mean_ratio": 1.0670816174058582,
+        "octic_mean_ratio": 1.0456444871510395,
+        "z": 0.35
+      },
+      {
+        "bits_1pct": 0.31610144746135727,
+        "bits_2pct": 0.14428981306455912,
+        "constant_mean_ratio": 1.0704660672757158,
+        "octic_mean_ratio": 1.0482912014558605,
+        "z": 0.5
+      },
+      {
+        "bits_1pct": 0.14733974413125367,
+        "bits_2pct": 0.07176310023278436,
+        "constant_mean_ratio": 1.029548639213714,
+        "octic_mean_ratio": 1.0139814662059903,
+        "z": 0.8
+      },
+      {
+        "bits_1pct": 0.03813793219273943,
+        "bits_2pct": 0.01972908948766038,
+        "constant_mean_ratio": 0.9597477518635189,
+        "octic_mean_ratio": 0.9518680679406848,
+        "z": 1.1
+      },
+      {
+        "bits_1pct": 0.00046464794844685604,
+        "bits_2pct": 0.00025436400501171373,
+        "constant_mean_ratio": 0.8592659736552993,
+        "octic_mean_ratio": 0.8584331610975731,
+        "z": 1.5
+      },
+      {
+        "bits_1pct": 0.009385664406296422,
+        "bits_2pct": 0.005578541874578762,
+        "constant_mean_ratio": 0.7465956355458928,
+        "octic_mean_ratio": 0.750177059272223,
+        "z": 2.0
+      }
+    ],
+    "1.0": [
+      {
+        "bits_1pct": 0.4539819326741932,
+        "bits_2pct": 0.22542480607914056,
+        "constant_mean_ratio": 1.0670816174058582,
+        "octic_mean_ratio": 1.0384720179354847,
+        "z": 0.35
+      },
+      {
+        "bits_1pct": 0.420453298590565,
+        "bits_2pct": 0.22357692244657063,
+        "constant_mean_ratio": 1.0704660672757158,
+        "octic_mean_ratio": 1.0408702775639658,
+        "z": 0.5
+      },
+      {
+        "bits_1pct": 0.22954977241320798,
+        "bits_2pct": 0.12098066504369354,
+        "constant_mean_ratio": 1.029548639213714,
+        "octic_mean_ratio": 1.0086119559275961,
+        "z": 0.8
+      },
+      {
+        "bits_1pct": 0.06867281257964561,
+        "bits_2pct": 0.03631284695951404,
+        "constant_mean_ratio": 0.9597477518635189,
+        "octic_mean_ratio": 0.9489549329723473,
+        "z": 1.1
+      },
+      {
+        "bits_1pct": 0.0013259906989392274,
+        "bits_2pct": 0.0007330325166678266,
+        "constant_mean_ratio": 0.8592659736552993,
+        "octic_mean_ratio": 0.8578452790596783,
+        "z": 1.5
+      },
+      {
+        "bits_1pct": 0.014744613492102857,
+        "bits_2pct": 0.008785909406497589,
+        "constant_mean_ratio": 0.7465956355458928,
+        "octic_mean_ratio": 0.7511020403589082,
+        "z": 2.0
+      }
+    ]
+  }
+}

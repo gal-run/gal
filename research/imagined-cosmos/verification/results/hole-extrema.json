@@ -1,0 +1,15 @@
+{
+  "physical_ratio": "sqrt(Lambda) * abs(d_phi/d_tau) / abs(Vprime)",
+  "lower_bound": 0.5773502691896258,
+  "upper_bound": 1.0,
+  "endpoint_massless": 0.5773502691896257,
+  "endpoint_degenerate": 1.0,
+  "max_enhancement_at_fixed_Lambda": 1.7320508075688772,
+  "lower_certificate": "x*(8*x**6 + 71*x**5 + 148*x**4 + 194*x**3 + 148*x**2 + 71*x + 8)",
+  "upper_certificate": "x*(x - 1)**2",
+  "checked_points": 3296,
+  "min_sample": 0.5773502691896257,
+  "max_sample": 1.0000000000000002,
+  "inverse_interval": "Vprime^2 /(3 * drift^2) <= Lambda <= Vprime^2 / drift^2",
+  "independent_product_geometry": "In the dS2 times S2 product throat the unit-normalized geodesic observes dphi/dtau = -R Vprime, R=1/sqrt(Lambda)."
+}

@@ -1,0 +1,147 @@
+{
+  "checked_date": "2026-11-27",
+  "abacus": {
+    "source": "https://abacussummit.readthedocs.io/en/latest/data-access.html",
+    "official_portal": "https://abacusnbody.org/",
+    "worker_https_probe": "Timed out at 12 seconds",
+    "via_other_route": "The authors document Globus, NERSC and Flatiron BinderHub for hosted access. Those transfer routes were not exercised."
+  },
+  "fallback": {
+    "data_release_doi": "10.1016/j.ascom.2026.101159",
+    "server": "https://dataweb.cosma.dur.ac.uk:8443/hdfstream",
+    "client": "hdfstream 0.0.28"
+  },
+  "large_volume_followup": [
+    {
+      "simulation": "L2p8_m9_DMO",
+      "source_root": "FLAMINGO/L2p8_m9/L2p8_m9_DMO",
+      "snapshot": 38,
+      "redshift": 1.9999999999999996,
+      "box_hmpc": 1906.8000009207485,
+      "particle_shape": [
+        128024064000,
+        3
+      ],
+      "velocity_shape": [
+        128024064000,
+        3
+      ],
+      "halo_velocity_shape": [
+        190556225,
+        3
+      ]
+    },
+    {
+      "simulation": "L2p8_m9_DMO",
+      "source_root": "FLAMINGO/L2p8_m9/L2p8_m9_DMO",
+      "snapshot": 48,
+      "redshift": 1.5,
+      "box_hmpc": 1906.8000009207485,
+      "particle_shape": [
+        128024064000,
+        3
+      ],
+      "velocity_shape": [
+        128024064000,
+        3
+      ],
+      "halo_velocity_shape": [
+        222731749,
+        3
+      ]
+    },
+    {
+      "simulation": "L2p8_m9_DMO",
+      "source_root": "FLAMINGO/L2p8_m9/L2p8_m9_DMO",
+      "snapshot": 58,
+      "redshift": 1.0000000000000004,
+      "box_hmpc": 1906.8000009207485,
+      "particle_shape": [
+        128024064000,
+        3
+      ],
+      "velocity_shape": [
+        128024064000,
+        3
+      ],
+      "halo_velocity_shape": [
+        242732176,
+        3
+      ]
+    },
+    {
+      "simulation": "L2p8_m9",
+      "source_root": "FLAMINGO/L2p8_m9/L2p8_m9",
+      "snapshot": 38,
+      "redshift": 1.9999999999999996,
+      "box_hmpc": 1906.8000009207485,
+      "particle_shape": [
+        128024064000,
+        3
+      ],
+      "velocity_shape": [
+        128024064000,
+        3
+      ],
+      "halo_velocity_shape": [
+        526773152,
+        3
+      ]
+    },
+    {
+      "simulation": "L2p8_m9",
+      "source_root": "FLAMINGO/L2p8_m9/L2p8_m9",
+      "snapshot": 48,
+      "redshift": 1.5,
+      "box_hmpc": 1906.8000009207485,
+      "particle_shape": [
+        128024064000,
+        3
+      ],
+      "velocity_shape": [
+        128024064000,
+        3
+      ],
+      "halo_velocity_shape": [
+        543157995,
+        3
+      ]
+    },
+    {
+      "simulation": "L2p8_m9",
+      "source_root": "FLAMINGO/L2p8_m9/L2p8_m9",
+      "snapshot": 58,
+      "redshift": 1.0000000000000004,
+      "box_hmpc": 1906.8000009207485,
+      "particle_shape": [
+        128024064000,
+        3
+      ],
+      "velocity_shape": [
+        128024064000,
+        3
+      ],
+      "halo_velocity_shape": [
+        517893426,
+        3
+      ]
+    }
+  ],
+  "large_volume_cell_grid": {
+    "source": "FLAMINGO/L2p8_m9/L2p8_m9_DMO/snapshots/flamingo_0038/flamingo_0038.hdf5",
+    "header_cells_per_axis": 64,
+    "cells": 262144,
+    "empty_particle_cells": 0,
+    "box_size_hmpc": 1906.8000009207485,
+    "coarse_cell_width_hmpc": 29.793750014386692,
+    "regular_grid_nyquist_hmpc_inverse": 0.105444687294241,
+    "particle_count_per_cell_quantiles": [
+      222551.0,
+      362544.15,
+      480502.0,
+      640945.9499999998,
+      1089911.0
+    ],
+    "interpretation": "The native cell centres form a single regular grid. One representative position per native cell has a Nyquist limit given here. This metadata motivates sampling several separated positions within each file cell."
+  }
+}

@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeMenu",
+ "solution_module": "SolutionMenu",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Menu.menu_exponent_form",
+  "ImaginedCosmos.Census.Menu.menu_required_band",
+  "ImaginedCosmos.Census.Menu.menu_bracket",
+  "ImaginedCosmos.Census.Menu.menu_no_hit"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

@@ -1,0 +1,32 @@
+{
+ "challenge_module": "ChallengeEverpresentVolumeClock",
+ "solution_module": "SolutionEverpresentVolumeClock",
+ "theorem_names": [
+  "ImaginedCosmos.Census.EverpresentVolumeClock.reciprocal_variance_budget",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.normalized_summation_by_parts",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.weighted_volume_mean",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.volume_clock_kronecker",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.martingale_volume_clock_decay",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.centered_increment_energy",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.predictable_innovation_moments",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.predictable_innovation_martingale",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.predictable_volume_recursion_decay",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.independent_standard_gaussian_moments",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.predictable_volume_gaussian_decay",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.gaussian_volume_recursion_excludes_positive_hubble_limit"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.EverpresentVolumeClock.partialAction",
+  "ImaginedCosmos.Census.EverpresentVolumeClock.predictableVolumeCoeff"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

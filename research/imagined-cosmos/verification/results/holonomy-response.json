@@ -1,0 +1,88 @@
+{
+  "cases": [
+    {
+      "inputs": {
+        "-1.0": {
+          "Ufalse_eV4": -1.765875785671249e-06,
+          "action_B": 1.2958431927333005e+78,
+          "boundary_mismatch": -1.9835726769446005e-06,
+          "fractional_L_shift": -3.591481578801847e-08,
+          "fractional_action_shift": -9.220882701832522e-08,
+          "rho4_eV4": -2.514514329236688e-11,
+          "stationary_circumference_um": 1.0287782775399699
+        },
+        "0.0": {
+          "Ufalse_eV4": -1.7658748605823588e-06,
+          "action_B": 1.2958433122214924e+78,
+          "boundary_mismatch": 6.884541136828459e-07,
+          "fractional_L_shift": 0.0,
+          "fractional_action_shift": 0.0,
+          "rho4_eV4": 0.0,
+          "stationary_circumference_um": 1.0287783144883536
+        },
+        "1.0": {
+          "Ufalse_eV4": -1.7658739354935262e-06,
+          "action_B": 1.2958433848902391e+78,
+          "boundary_mismatch": 1.0056155340734674e-06,
+          "fractional_L_shift": 3.5914825335936484e-08,
+          "fractional_action_shift": 5.6078343746435166e-08,
+          "rho4_eV4": 2.514514329236688e-11,
+          "stationary_circumference_um": 1.028778351436747
+        },
+        "10000.0": {
+          "Ufalse_eV4": -1.756627296256607e-06,
+          "action_B": 1.2967755231459114e+78,
+          "boundary_mismatch": -2.2094146078649457e-07,
+          "fractional_L_shift": 0.00035964477561045705,
+          "fractional_action_shift": 0.0007193855272678018,
+          "rho4_eV4": 2.514514329236688e-07,
+          "stationary_circumference_um": 1.0291483092344207
+        }
+      },
+      "mesh": 850
+    },
+    {
+      "inputs": {
+        "-1.0": {
+          "Ufalse_eV4": -1.765875785671249e-06,
+          "action_B": 1.2958432019171874e+78,
+          "boundary_mismatch": 1.65087713985268e-07,
+          "fractional_L_shift": -3.591481578801847e-08,
+          "fractional_action_shift": -5.928448487679816e-08,
+          "rho4_eV4": -2.514514329236688e-11,
+          "stationary_circumference_um": 1.0287782775399699
+        },
+        "0.0": {
+          "Ufalse_eV4": -1.7658748605823588e-06,
+          "action_B": 1.2958432787405886e+78,
+          "boundary_mismatch": 1.7696351972337765e-06,
+          "fractional_L_shift": 0.0,
+          "fractional_action_shift": 0.0,
+          "rho4_eV4": 0.0,
+          "stationary_circumference_um": 1.0287783144883536
+        },
+        "1.0": {
+          "Ufalse_eV4": -1.7658739354935262e-06,
+          "action_B": 1.2958433656691228e+78,
+          "boundary_mismatch": -3.9669668071284914e-08,
+          "fractional_L_shift": 3.5914825335936484e-08,
+          "fractional_action_shift": 6.70825983650758e-08,
+          "rho4_eV4": 2.514514329236688e-11,
+          "stationary_circumference_um": 1.028778351436747
+        },
+        "10000.0": {
+          "Ufalse_eV4": -1.756627296256607e-06,
+          "action_B": 1.2967755227294535e+78,
+          "boundary_mismatch": -1.0495892564799103e-06,
+          "fractional_L_shift": 0.00035964477561045705,
+          "fractional_action_shift": 0.000719411061629982,
+          "rho4_eV4": 2.514514329236688e-07,
+          "stationary_circumference_um": 1.0291483092344207
+        }
+      },
+      "mesh": 1100
+    }
+  ],
+  "reference_eV4": 2.514514329236688e-11,
+  "scope": "The four-dimensional term is varied as an external coefficient. The Euclidean saddle is recomputed with its own stationary false vacuum and matched normalizable boundary. The comparison uses the inherited reference and measures sensitivity only."
+}

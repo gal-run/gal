@@ -1,0 +1,28 @@
+{
+  "rerun": [
+    "transfer",
+    "sphere",
+    "lattice",
+    "running",
+    "supernova",
+    "critical",
+    "moves"
+  ],
+  "published_fugacity_ensembles": 128,
+  "published_vacuum_slopes": 25,
+  "selected": 15,
+  "causal_panels": 2,
+  "pantheon_bins": 40,
+  "source_members": 14,
+  "python": "3.12.3",
+  "packages": {
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "pypdf": "6.1.3",
+  "rtol": 2e-07,
+  "atol": 2e-12,
+  "network_used": false
+}

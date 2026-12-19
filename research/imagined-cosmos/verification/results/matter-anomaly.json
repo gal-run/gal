@@ -1,0 +1,42 @@
+{
+  "normalization": "T trace divided by hbar*c equals [(1/120)C^2-(1/360)Euler+b*Box R]/(16*pi^2). Box R vanishes on the evaluated background. Metric signature (-+++).",
+  "heat_kernel": "-Ric/180 + Riem/180",
+  "einstein_trace": "-Lambda**2/135 + W/180",
+  "lp2_m2": 2.6122803039748724e-70,
+  "background_Ricci_per_m2": 4.356555334802732e-52,
+  "Schwarzschild_contribution": [
+    {
+      "name": "Sgr A*",
+      "r_over_rg": 3.0,
+      "matter_trace_Weyl_J_m3": 4.67295168187071e-71,
+      "induced_Ricci_scalar_Weyl_per_m2": -9.704073160694921e-114,
+      "amplitude_over_background_Ricci": 2.2274646859579777e-62
+    },
+    {
+      "name": "M87*",
+      "r_over_rg": 3.0,
+      "matter_trace_Weyl_J_m3": 8.62946756420484e-84,
+      "induced_Ricci_scalar_Weyl_per_m2": -1.7920361750319608e-126,
+      "amplitude_over_background_Ricci": 4.113424568984857e-75
+    }
+  ],
+  "crossover_at_3rg": {
+    "rg_m": 2.430717396594796e-06,
+    "mass_solar": 1.6461304217112187e-09,
+    "mass_kg": 3.2731819789869326e+21,
+    "planck_squared_over_rg_squared": 4.4213086863043175e-59,
+    "independent_ratio": 0.9999999999999998
+  },
+  "de_sitter": {
+    "benchmark_X_H2tP2": 9.483786411901529e-123,
+    "positive_root_single_field": 1130.9733552923256,
+    "N_required": 1.1925335579816815e+125,
+    "positive_root_ratio_to_benchmark": 1.1925335579816815e+125,
+    "one_field_fraction_at_cosmic_X": 8.385508259343768e-126,
+    "low_branch_response_to_independent_source_at_zero": 1.0,
+    "low_branch_relative_displacement_at_cosmic_source_first_order": 8.385508259343768e-126,
+    "low_branch_with_cosmic_source": "9.483786411901529e-123",
+    "controlled_positive_root_for_one_field": false
+  },
+  "limits": "The trace fixes scalar curvature at first order, not the whole quantum stress or the tidal matrix. Massive fields, nonconformal couplings, unknown cosmological counterterms, different quantum states and a full quantum-gravity completion are distinct questions. The inferred mass is a sensitivity benchmark and does not identify an observed black hole."
+}

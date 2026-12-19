@@ -1,0 +1,77 @@
+{
+  "scope": "Leading ghost-condensate gravitational sector, exact momentary de Sitter, unsourced potential, pure a^-1 entry state. Wavelength is 2pi/k_J, a turnover, not a measured fifth force. No nonlinear amplitude prediction.",
+  "benchmarks": {
+    "kinetic_GeV": 175.51221949008016,
+    "zero_wavenumber_eV": 8.945420350230794e-06,
+    "inverse_wavenumber_cm": 2.205899473409418,
+    "full_Jeans_wavelength_cm": 13.860075160441243,
+    "derivative_mass_eV_at_one_Hubble_rate": 0.9032773442960508,
+    "derivative_mass_eV_at_ten_percent": 0.2830096294180283,
+    "g_at_ten_percent": 0.3133142120802173,
+    "equal_mass_flat_Jeans_growth_days": 33.41857079210933,
+    "equal_mass_Gamma_over_H": 194306013095.9686,
+    "equal_mass_lower_bound_log_transfer": 128521347223.40497
+  },
+  "transfer": [
+    {
+      "g": 0,
+      "relative_transfer": 1.0,
+      "N_chart_max_error": 8.637535131583718e-13,
+      "series_relative_error": 0.0
+    },
+    {
+      "g": 0.05,
+      "relative_transfer": 1.0025011807854078,
+      "N_chart_max_error": 2.779554364451542e-12,
+      "series_relative_error": 0.0
+    },
+    {
+      "g": 0.2,
+      "relative_transfer": 1.0403031651926702,
+      "N_chart_max_error": 9.32032229172819e-13,
+      "series_relative_error": 2.220446049250313e-16
+    },
+    {
+      "g": 0.3133142120802173,
+      "relative_transfer": 1.1,
+      "N_chart_max_error": 9.747758156208874e-13,
+      "series_relative_error": 4.440892098500626e-16
+    },
+    {
+      "g": 0.5,
+      "relative_transfer": 1.2620378306705238,
+      "N_chart_max_error": 6.6489036498751375e-12,
+      "series_relative_error": 3.219646771412954e-15
+    },
+    {
+      "g": 1,
+      "relative_transfer": 2.2042370078076132,
+      "N_chart_max_error": 4.147682197697122e-12,
+      "series_relative_error": 3.6504133049675147e-13
+    },
+    {
+      "g": 2,
+      "relative_transfer": 9.14111985876032,
+      "N_chart_max_error": 4.828359934094806e-12,
+      "series_relative_error": 7.349676423018536e-14
+    },
+    {
+      "g": 5,
+      "relative_transfer": 883.4980251476243,
+      "N_chart_max_error": 5.906164446400908e-12,
+      "series_relative_error": 7.860379014346108e-14
+    },
+    {
+      "g": 10,
+      "relative_transfer": 2043827.2187668122,
+      "N_chart_max_error": 4.67892391498026e-12,
+      "series_relative_error": 2.8821389719269064e-13
+    },
+    {
+      "g": 20,
+      "relative_transfer": 12146916641757.377,
+      "N_chart_max_error": 3.053224340021643e-12,
+      "series_relative_error": 7.294165271787278e-13
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "long_article": {
+    "doi": "10.1103/PhysRevD.83.043518",
+    "url": "https://arxiv.org/pdf/1010.4262v2",
+    "sha256": "b87c9121b058c26eb7fdcc679a21c48fff8a57d9388aea6a862598458d1cad64"
+  },
+  "long_accepted_source": {
+    "url": "https://arxiv.org/src/1010.4262v2",
+    "archive_sha256": "44ccbde8a3cf4d39499f0f3fbef44edd0f536f3d9dc49eac26eff94c69822b7f",
+    "member": "CCProblemLongFinal.tex",
+    "member_sha256": "0554b321040c8c49d4927ce9b07a9961275ff375985d7ae4132c38c4183ff41e",
+    "read": [
+      "Section III, null surface and initial conformal area gauge",
+      "Eqs. (8)-(9), (22)-(26) in the accepted manuscript"
+    ]
+  },
+  "short_article": {
+    "doi": "10.1103/PhysRevLett.106.101302",
+    "equation": "published stationarity Eq. (3)",
+    "url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevLett.106.101302/fulltext"
+  },
+  "null_reparametrization": {
+    "doi": "10.1103/PhysRevD.94.084046",
+    "url": "https://arxiv.org/pdf/1609.00207",
+    "sha256": "9a7da269958af9c933004f340d9394588fca1d5aa8c43ac901e3862433ef3236"
+  },
+  "scalar_action": {
+    "doi": "10.1016/S0370-2693(99)00602-4",
+    "use": "P(X) stress tensor and energy density"
+  },
+  "dust_action": {
+    "doi": "10.1088/0264-9381/10/8/017",
+    "use": "relativistic matter variational data"
+  }
+}

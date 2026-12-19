@@ -1,0 +1,507 @@
+{
+  "geometry": "unit Einstein three-sphere",
+  "subsystem": "radial oscillator sites inside a spherical cap",
+  "casimir_scalar_energy_R": 0.004166666666666667,
+  "grids": [
+    {
+      "radial_sites": 48,
+      "ell_max": 14,
+      "max_lowest_mode_relative_error": 0.00022830373273652338,
+      "rows": [
+        {
+          "theta": 1.0578832404945222,
+          "beta": 2.0,
+          "entropy_change": 0.1904651634066377,
+          "bulk": 0.12143201325519443,
+          "edge": 0.10269403015313552,
+          "excess_over_bulk": 0.06903315015144326,
+          "corrected_relative_entropy": 0.03366088000169226,
+          "ratio_to_horizon": 0.23179508326481668,
+          "relative_to_first_law": 0.8498127237254338,
+          "last_three_angular_contribution": 1.0055761778815508e-11
+        },
+        {
+          "theta": 1.0578832404945222,
+          "beta": 4.0,
+          "entropy_change": 0.015854836420131926,
+          "bulk": 0.006503903338935039,
+          "edge": 0.009792318247958497,
+          "excess_over_bulk": 0.009350933081196888,
+          "corrected_relative_entropy": 0.00044138516676161046,
+          "ratio_to_horizon": 0.30493709491974236,
+          "relative_to_first_law": 0.9729148769603991,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.0578832404945222,
+          "beta": 6.0,
+          "entropy_change": 0.0020229161118524575,
+          "bulk": 0.0007661519561308974,
+          "edge": 0.0012639332551061676,
+          "excess_over_bulk": 0.00125676415572156,
+          "corrected_relative_entropy": 7.1690993846077605e-06,
+          "ratio_to_horizon": 0.14910973201820055,
+          "relative_to_first_law": 0.9964685721836084,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.0578832404945222,
+          "beta": 8.0,
+          "entropy_change": 0.0002718661758671359,
+          "bulk": 0.00010171404084683417,
+          "edge": 0.0001699589360973624,
+          "excess_over_bulk": 0.00017015213502030174,
+          "corrected_relative_entropy": -1.9319892293932165e-07,
+          "ratio_to_horizon": 0.02982061649111583,
+          "relative_to_first_law": 1.0007111451610404,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 2.0,
+          "entropy_change": 0.4526873620318153,
+          "bulk": 0.5356064087631838,
+          "edge": 0.13526677131645928,
+          "excess_over_bulk": -0.08291904673136846,
+          "corrected_relative_entropy": 0.21818581804782772,
+          "ratio_to_horizon": 0.4182549697498572,
+          "relative_to_first_law": 0.6747733781488691,
+          "last_three_angular_contribution": 1.1790916298881626e-09
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 4.0,
+          "entropy_change": 0.037039700516672325,
+          "bulk": 0.028687100023525824,
+          "edge": 0.012898269462493681,
+          "excess_over_bulk": 0.008352600493146501,
+          "corrected_relative_entropy": 0.004545668969347182,
+          "ratio_to_horizon": 0.5408415306916154,
+          "relative_to_first_law": 0.8906906677629646,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 6.0,
+          "entropy_change": 0.004877082220455242,
+          "bulk": 0.003379305726635515,
+          "edge": 0.0016648306656459899,
+          "excess_over_bulk": 0.001497776493819727,
+          "corrected_relative_entropy": 0.0001670541718262631,
+          "ratio_to_horizon": 0.27292433908158276,
+          "relative_to_first_law": 0.9668815117525593,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 8.0,
+          "entropy_change": 0.0006671200430122814,
+          "bulk": 0.0004486353365835696,
+          "edge": 0.0002238669230138174,
+          "excess_over_bulk": 0.00021848470642871182,
+          "corrected_relative_entropy": 5.382216585105601e-06,
+          "ratio_to_horizon": 0.05555453307503064,
+          "relative_to_first_law": 0.9919967308536215,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0837094130952707,
+          "beta": 2.0,
+          "entropy_change": 0.7522358483295921,
+          "bulk": 1.5429142986898614,
+          "edge": 0.1026940301531356,
+          "excess_over_bulk": -0.7906784503602693,
+          "corrected_relative_entropy": 0.8933724805134049,
+          "ratio_to_horizon": 0.9154669965870574,
+          "relative_to_first_law": 0.45711718587282435,
+          "last_three_angular_contribution": 4.463476026284052e-09
+        },
+        {
+          "theta": 2.0837094130952707,
+          "beta": 4.0,
+          "entropy_change": 0.06510020087670958,
+          "bulk": 0.08263854967018217,
+          "edge": 0.009792318247958504,
+          "excess_over_bulk": -0.01753834879347259,
+          "corrected_relative_entropy": 0.027330667041431098,
+          "ratio_to_horizon": 1.2520763764442726,
+          "relative_to_first_law": 0.7043123400546678,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0837094130952707,
+          "beta": 6.0,
+          "entropy_change": 0.009268533173631271,
+          "bulk": 0.009734721317675285,
+          "edge": 0.0012639332551061685,
+          "excess_over_bulk": -0.0004661881440440139,
+          "corrected_relative_entropy": 0.0017301213991501828,
+          "ratio_to_horizon": 0.6831862624577084,
+          "relative_to_first_law": 0.8426969964643001,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0837094130952707,
+          "beta": 8.0,
+          "entropy_change": 0.0013469578653395875,
+          "bulk": 0.0012923778811959367,
+          "edge": 0.0001699589360973625,
+          "excess_over_bulk": 5.457998414365082e-05,
+          "corrected_relative_entropy": 0.00011537895195371179,
+          "ratio_to_horizon": 0.1477459040421931,
+          "relative_to_first_law": 0.9210996053786901,
+          "last_three_angular_contribution": 0.0
+        }
+      ]
+    },
+    {
+      "radial_sites": 96,
+      "ell_max": 14,
+      "max_lowest_mode_relative_error": 5.827101396282952e-05,
+      "rows": [
+        {
+          "theta": 1.0525954767182297,
+          "beta": 2.0,
+          "entropy_change": 0.18811995785488914,
+          "bulk": 0.11913172284739719,
+          "edge": 0.10208043262052299,
+          "excess_over_bulk": 0.06898823500749195,
+          "corrected_relative_entropy": 0.03309219761303103,
+          "ratio_to_horizon": 0.23031712708478888,
+          "relative_to_first_law": 0.8504051572435856,
+          "last_three_angular_contribution": 4.7219728127601e-12
+        },
+        {
+          "theta": 1.0525954767182297,
+          "beta": 4.0,
+          "entropy_change": 0.0156743036800642,
+          "bulk": 0.006380699695490935,
+          "edge": 0.009733809079445543,
+          "excess_over_bulk": 0.009293603984573264,
+          "corrected_relative_entropy": 0.00044020509487227924,
+          "ratio_to_horizon": 0.3032769790712048,
+          "relative_to_first_law": 0.9726826860799538,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.0525954767182297,
+          "beta": 6.0,
+          "entropy_change": 0.0019994804165515134,
+          "bulk": 0.0007516387157722838,
+          "edge": 0.001256381245261354,
+          "excess_over_bulk": 0.0012478417007792298,
+          "corrected_relative_entropy": 8.539544482124434e-06,
+          "ratio_to_horizon": 0.14826818354636387,
+          "relative_to_first_law": 0.9957472810789547,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.0525954767182297,
+          "beta": 8.0,
+          "entropy_change": 0.00026864473418508616,
+          "bulk": 9.978726860427432e-05,
+          "edge": 0.00016894343029162778,
+          "excess_over_bulk": 0.00016885746558081185,
+          "corrected_relative_entropy": 8.596471081593476e-08,
+          "ratio_to_horizon": 0.029644386519420998,
+          "relative_to_first_law": 0.9996801083345925,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 2.0,
+          "entropy_change": 0.45222386463012415,
+          "bulk": 0.5356064087631838,
+          "edge": 0.13526677131645928,
+          "excess_over_bulk": -0.08338254413305962,
+          "corrected_relative_entropy": 0.21864931544951888,
+          "ratio_to_horizon": 0.4178267269757418,
+          "relative_to_first_law": 0.6740824913830036,
+          "last_three_angular_contribution": 1.2003530946991248e-09
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 4.0,
+          "entropy_change": 0.03701176218502594,
+          "bulk": 0.028687100023525824,
+          "edge": 0.012898269462493681,
+          "excess_over_bulk": 0.008324662161500119,
+          "corrected_relative_entropy": 0.004573607300993564,
+          "ratio_to_horizon": 0.5404335843572277,
+          "relative_to_first_law": 0.8900188369726725,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 6.0,
+          "entropy_change": 0.004872871496440001,
+          "bulk": 0.003379305726635515,
+          "edge": 0.0016648306656459899,
+          "excess_over_bulk": 0.0014935657698044859,
+          "corrected_relative_entropy": 0.00017126489584150424,
+          "ratio_to_horizon": 0.2726887045326931,
+          "relative_to_first_law": 0.9660467357497367,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948966,
+          "beta": 8.0,
+          "entropy_change": 0.0006663891148149803,
+          "bulk": 0.0004486353365835696,
+          "edge": 0.0002238669230138174,
+          "excess_over_bulk": 0.00021775377823141068,
+          "corrected_relative_entropy": 6.11314478240674e-06,
+          "ratio_to_horizon": 0.05549366490724319,
+          "relative_to_first_law": 0.9909098524277575,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0889971768715636,
+          "beta": 2.0,
+          "entropy_change": 0.7543704437544234,
+          "bulk": 1.5582461144547957,
+          "edge": 0.10208043262052299,
+          "excess_over_bulk": -0.8038756707003722,
+          "corrected_relative_entropy": 0.9059561033208952,
+          "ratio_to_horizon": 0.9235832037407646,
+          "relative_to_first_law": 0.4543506487222374,
+          "last_three_angular_contribution": 4.469109554650075e-09
+        },
+        {
+          "theta": 2.0889971768715636,
+          "beta": 4.0,
+          "entropy_change": 0.06536070208845973,
+          "bulk": 0.08345972231710135,
+          "edge": 0.009733809079445543,
+          "excess_over_bulk": -0.018099020228641613,
+          "corrected_relative_entropy": 0.027832829308087156,
+          "ratio_to_horizon": 1.264642862864315,
+          "relative_to_first_law": 0.701343763982331,
+          "last_three_angular_contribution": -4.371503159461554e-13
+        },
+        {
+          "theta": 2.0889971768715636,
+          "beta": 6.0,
+          "entropy_change": 0.009312882218786761,
+          "bulk": 0.009831454463445152,
+          "edge": 0.001256381245261354,
+          "excess_over_bulk": -0.0005185722446583909,
+          "corrected_relative_entropy": 0.0017749534899197447,
+          "ratio_to_horizon": 0.6905814724318254,
+          "relative_to_first_law": 0.8399188501209486,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0889971768715636,
+          "beta": 8.0,
+          "entropy_change": 0.0013542332605656071,
+          "bulk": 0.0013052201366536749,
+          "edge": 0.00016894343029162778,
+          "excess_over_bulk": 4.901312391193224e-05,
+          "corrected_relative_entropy": 0.00011993030637969557,
+          "ratio_to_horizon": 0.14943681786818103,
+          "relative_to_first_law": 0.9186451835679199,
+          "last_three_angular_contribution": 0.0
+        }
+      ]
+    },
+    {
+      "radial_sites": 192,
+      "ell_max": 14,
+      "max_lowest_mode_relative_error": 1.4719896062276305e-05,
+      "rows": [
+        {
+          "theta": 1.0499104982204233,
+          "beta": 2.0,
+          "entropy_change": 0.18698452940967922,
+          "bulk": 0.11797574746265782,
+          "edge": 0.10176738585673221,
+          "excess_over_bulk": 0.0690087819470214,
+          "corrected_relative_entropy": 0.03275860390971083,
+          "ratio_to_horizon": 0.22963121341800571,
+          "relative_to_first_law": 0.8509231964846101,
+          "last_three_angular_contribution": 1.1966011514985553e-11
+        },
+        {
+          "theta": 1.0499104982204233,
+          "beta": 4.0,
+          "entropy_change": 0.015585880636752147,
+          "bulk": 0.006318785609056965,
+          "edge": 0.009703958721708471,
+          "excess_over_bulk": 0.009267095027695182,
+          "corrected_relative_entropy": 0.00043686369401328695,
+          "ratio_to_horizon": 0.30249375833849856,
+          "relative_to_first_law": 0.9727347772020265,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.0499104982204233,
+          "beta": 6.0,
+          "entropy_change": 0.0019880621719378655,
+          "bulk": 0.0007443453111871519,
+          "edge": 0.0012525283414989005,
+          "excess_over_bulk": 0.0012437168607507135,
+          "corrected_relative_entropy": 8.811480748186981e-06,
+          "ratio_to_horizon": 0.14787496576497874,
+          "relative_to_first_law": 0.9955873619062806,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.0499104982204233,
+          "beta": 8.0,
+          "entropy_change": 0.00026708968258493115,
+          "bulk": 9.881899899933729e-05,
+          "edge": 0.0001684253369336861,
+          "excess_over_bulk": 0.00016827068358559388,
+          "corrected_relative_entropy": 1.5465334809224712e-07,
+          "ratio_to_horizon": 0.029563451096393367,
+          "relative_to_first_law": 0.9994213035514773,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948968,
+          "beta": 2.0,
+          "entropy_change": 0.45210329542993055,
+          "bulk": 0.5356064087631841,
+          "edge": 0.13526677131645928,
+          "excess_over_bulk": -0.08350311333325355,
+          "corrected_relative_entropy": 0.2187698846497128,
+          "ratio_to_horizon": 0.4177153285329989,
+          "relative_to_first_law": 0.6739027715733973,
+          "last_three_angular_contribution": 1.1967374868859793e-09
+        },
+        {
+          "theta": 1.5707963267948968,
+          "beta": 4.0,
+          "entropy_change": 0.037004468675687796,
+          "bulk": 0.02868710002352584,
+          "edge": 0.012898269462493681,
+          "excess_over_bulk": 0.008317368652161955,
+          "corrected_relative_entropy": 0.004580900810331724,
+          "ratio_to_horizon": 0.5403270869315052,
+          "relative_to_first_law": 0.8898434505464292,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948968,
+          "beta": 6.0,
+          "entropy_change": 0.0048717806449121714,
+          "bulk": 0.003379305726635517,
+          "edge": 0.0016648306656459899,
+          "excess_over_bulk": 0.0014924749182766545,
+          "corrected_relative_entropy": 0.0001723557473693356,
+          "ratio_to_horizon": 0.27262765985089127,
+          "relative_to_first_law": 0.9658304744429447,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 1.5707963267948968,
+          "beta": 8.0,
+          "entropy_change": 0.0006662026208331118,
+          "bulk": 0.00044863533658356984,
+          "edge": 0.0002238669230138174,
+          "excess_over_bulk": 0.00021756728424954193,
+          "corrected_relative_entropy": 6.299638764275498e-06,
+          "ratio_to_horizon": 0.05547813458973507,
+          "relative_to_first_law": 0.9906325388883497,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0916821553693703,
+          "beta": 2.0,
+          "entropy_change": 0.755625371622408,
+          "bulk": 1.5660839292299258,
+          "edge": 0.10176738585673221,
+          "excess_over_bulk": -0.8104585576075178,
+          "corrected_relative_entropy": 0.9122259434642501,
+          "ratio_to_horizon": 0.9279653858149778,
+          "relative_to_first_law": 0.45305319772053376,
+          "last_three_angular_contribution": 4.469564052200781e-09
+        },
+        {
+          "theta": 2.0916821553693703,
+          "beta": 4.0,
+          "entropy_change": 0.06550181730911903,
+          "bulk": 0.0838795159803983,
+          "edge": 0.009703958721708471,
+          "excess_over_bulk": -0.01837769867127928,
+          "corrected_relative_entropy": 0.02808165739298775,
+          "ratio_to_horizon": 1.2712718233652556,
+          "relative_to_first_law": 0.699929314631918,
+          "last_three_angular_contribution": -2.2440382885235977e-12
+        },
+        {
+          "theta": 2.0916821553693703,
+          "beta": 6.0,
+          "entropy_change": 0.009337530891812329,
+          "bulk": 0.00988090564983978,
+          "edge": 0.0012525283414989005,
+          "excess_over_bulk": -0.0005433747580274508,
+          "corrected_relative_entropy": 0.0017959030995263504,
+          "ratio_to_horizon": 0.694539175105503,
+          "relative_to_first_law": 0.8386927967666146,
+          "last_three_angular_contribution": 0.0
+        },
+        {
+          "theta": 2.0916821553693703,
+          "beta": 8.0,
+          "entropy_change": 0.0013582819195051,
+          "bulk": 0.0013117852572575154,
+          "edge": 0.0001684253369336861,
+          "excess_over_bulk": 4.64966622475845e-05,
+          "corrected_relative_entropy": 0.00012192867468610157,
+          "ratio_to_horizon": 0.15034463598059572,
+          "relative_to_first_law": 0.9176274814106946,
+          "last_three_angular_contribution": 0.0
+        }
+      ]
+    }
+  ],
+  "independent_angular_cutoff_error": 1.2832068740920022e-11,
+  "radial_hemisphere_convergence": {
+    "2.0": [
+      0.4526873620318153,
+      0.45222386463012415,
+      0.45210329542993055
+    ],
+    "4.0": [
+      0.037039700516672325,
+      0.03701176218502594,
+      0.037004468675687796
+    ],
+    "6.0": [
+      0.004877082220455242,
+      0.004872871496440001,
+      0.0048717806449121714
+    ],
+    "8.0": [
+      0.0006671200430122814,
+      0.0006663891148149803,
+      0.0006662026208331118
+    ]
+  },
+  "hemisphere_cold": {
+    "theta": 1.5707963267948968,
+    "beta": 8.0,
+    "entropy_change": 0.0006662026208331118,
+    "bulk": 0.00044863533658356984,
+    "edge": 0.0002238669230138174,
+    "excess_over_bulk": 0.00021756728424954193,
+    "corrected_relative_entropy": 6.299638764275498e-06,
+    "ratio_to_horizon": 0.05547813458973507,
+    "relative_to_first_law": 0.9906325388883497,
+    "last_three_angular_contribution": 0.0
+  },
+  "hemisphere_warm": {
+    "theta": 1.5707963267948968,
+    "beta": 2.0,
+    "entropy_change": 0.45210329542993055,
+    "bulk": 0.5356064087631841,
+    "edge": 0.13526677131645928,
+    "excess_over_bulk": -0.08350311333325355,
+    "corrected_relative_entropy": 0.2187698846497128,
+    "ratio_to_horizon": 0.4177153285329989,
+    "relative_to_first_law": 0.6739027715733973,
+    "last_three_angular_contribution": 1.1967374868859793e-09
+  }
+}

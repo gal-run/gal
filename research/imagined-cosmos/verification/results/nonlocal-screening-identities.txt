@@ -1,0 +1,1 @@
+gamma: (F + 4*V)/(F + 8*V) | established: True | checks as expected: 14 of 14

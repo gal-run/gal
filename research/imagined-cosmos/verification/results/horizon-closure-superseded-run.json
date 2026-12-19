@@ -1,0 +1,1134 @@
+{
+  "symbolic": {
+    "first_integral_residual": "0",
+    "scaling_residual": "0",
+    "de_sitter_condition": "-H**2*g + 2*H**2 - 2*b = 0",
+    "de_sitter_constant_times_u4": "-g/(2*H**2)"
+  },
+  "boundary_value_problem": {
+    "omega_r": 9e-05,
+    "units": "H0 = 1, a0 = 1, flat, no external vacuum",
+    "rows": [
+      {
+        "gamma": 0.3,
+        "omega_m": 0.1,
+        "starts_with_a_bang": 298,
+        "smallest_bang_constant_on_the_starts": 0.006009355975966015,
+        "largest_bang_constant_on_the_starts": 0.899881596311259,
+        "solutions": [
+          {
+            "u0": 0.28963509240468804,
+            "bang_constant": 9.00000000019762e-05,
+            "q0": -2.626176083446567,
+            "radiation_constant_today": -2.6761760834465673,
+            "horizon_fraction_today": 3.5761760834465672,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 9.568545218076162,
+              "log_slope": -0.24162036935130904,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.2,
+        "starts_with_a_bang": 291,
+        "smallest_bang_constant_on_the_starts": 0.0039381696731032555,
+        "largest_bang_constant_on_the_starts": 0.7998816175102068,
+        "solutions": [
+          {
+            "u0": 0.3282176180420957,
+            "bang_constant": null,
+            "q0": -1.8848222229910743,
+            "radiation_constant_today": -1.9848222229910741,
+            "horizon_fraction_today": 2.784822222991074,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 9.827661527306937,
+              "log_slope": -0.2416208028682665,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.3,
+        "starts_with_a_bang": 284,
+        "smallest_bang_constant_on_the_starts": 0.003086979615777949,
+        "largest_bang_constant_on_the_starts": 0.6998816402074576,
+        "solutions": [
+          {
+            "u0": 0.3709609710769949,
+            "bang_constant": null,
+            "q0": -1.3300417718094297,
+            "radiation_constant_today": -1.4800417718094299,
+            "horizon_fraction_today": 2.18004177180943,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 10.121908886725384,
+              "log_slope": -0.24162128738979238,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.4,
+        "starts_with_a_bang": 276,
+        "smallest_bang_constant_on_the_starts": 0.009777009346588117,
+        "largest_bang_constant_on_the_starts": 0.5998816646522767,
+        "solutions": [
+          {
+            "u0": 0.42187334778021574,
+            "bang_constant": null,
+            "q0": -0.8856099107467619,
+            "radiation_constant_today": -1.0856099107467618,
+            "horizon_fraction_today": 1.685609910746762,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 10.48129707070491,
+              "log_slope": -0.2416218646138473,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.5,
+        "starts_with_a_bang": 268,
+        "smallest_bang_constant_on_the_starts": 0.0068705509749698145,
+        "largest_bang_constant_on_the_starts": 0.49988169117053594,
+        "solutions": [
+          {
+            "u0": 0.48607819226648963,
+            "bang_constant": null,
+            "q0": -0.5197229827327321,
+            "radiation_constant_today": -0.7697229827327321,
+            "horizon_fraction_today": 1.269722982732732,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 10.94736481482875,
+              "log_slope": -0.24162258683748716,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.6,
+        "starts_with_a_bang": 259,
+        "smallest_bang_constant_on_the_starts": 0.0018563733296782985,
+        "largest_bang_constant_on_the_starts": 0.3998817202040181,
+        "solutions": [
+          {
+            "u0": 0.5723530859999857,
+            "bang_constant": null,
+            "q0": -0.21578430706460272,
+            "radiation_constant_today": -0.5157843070646027,
+            "horizon_fraction_today": 0.9157843070646027,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 11.59498811083874,
+              "log_slope": -0.2416235399278929,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.7,
+        "starts_with_a_bang": 247,
+        "smallest_bang_constant_on_the_starts": 0.004985685265876721,
+        "largest_bang_constant_on_the_starts": 0.2998817523822595,
+        "solutions": [
+          {
+            "u0": 0.6988438043283336,
+            "bang_constant": 9.000000000032016e-05,
+            "q0": 0.0357275803967082,
+            "radiation_constant_today": -0.3142724196032918,
+            "horizon_fraction_today": 0.6142724196032918,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 12.586735972870397,
+              "log_slope": -0.24162489030780127,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.8,
+        "starts_with_a_bang": 232,
+        "smallest_bang_constant_on_the_starts": 0.001430496968935313,
+        "largest_bang_constant_on_the_starts": 0.19988178867090098,
+        "solutions": [
+          {
+            "u0": 0.9124278795117731,
+            "bang_constant": null,
+            "q0": 0.23965030309503665,
+            "radiation_constant_today": -0.16034969690496337,
+            "horizon_fraction_today": 0.3603496969049633,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 14.371011317836528,
+              "log_slope": -0.24162702672918393,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.9,
+        "starts_with_a_bang": 207,
+        "smallest_bang_constant_on_the_starts": 0.0013846696273358775,
+        "largest_bang_constant_on_the_starts": 0.09988183074744061,
+        "solutions": [
+          {
+            "u0": 1.4017671521169173,
+            "bang_constant": 8.999999999964238e-05,
+            "q0": 0.39732444865601985,
+            "radiation_constant_today": -0.05267555134398022,
+            "horizon_fraction_today": 0.1526755513439802,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 18.95978802931445,
+              "log_slope": -0.24163124678843775,
+              "horizon_exponent": -0.24161984870956632,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.1,
+        "starts_with_a_bang": 276,
+        "smallest_bang_constant_on_the_starts": 0.0028847499966289675,
+        "largest_bang_constant_on_the_starts": 0.8998026605621191,
+        "solutions": [
+          {
+            "u0": 0.4261334768929856,
+            "bang_constant": 9.000000000052442e-05,
+            "q0": -1.8034595272016258,
+            "radiation_constant_today": -1.8534595272016259,
+            "horizon_fraction_today": 2.753459527201626,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 30.18884022776803,
+              "log_slope": -0.36602551603009675,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.2,
+        "starts_with_a_bang": 269,
+        "smallest_bang_constant_on_the_starts": 0.009565141224487421,
+        "largest_bang_constant_on_the_starts": 0.7998026958964335,
+        "solutions": [
+          {
+            "u0": 0.4771816909752756,
+            "bang_constant": 8.999999999988035e-05,
+            "q0": -1.295848942370617,
+            "radiation_constant_today": -1.3958489423706169,
+            "horizon_fraction_today": 2.195848942370617,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 31.14417101490661,
+              "log_slope": -0.366025618674477,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.3,
+        "starts_with_a_bang": 263,
+        "smallest_bang_constant_on_the_starts": 0.002701624763549426,
+        "largest_bang_constant_on_the_starts": 0.6998027337283265,
+        "solutions": [
+          {
+            "u0": 0.5340663386290363,
+            "bang_constant": 8.999999999937485e-05,
+            "q0": -0.9029906209347941,
+            "radiation_constant_today": -1.0529906209347941,
+            "horizon_fraction_today": 1.752990620934794,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 32.242526998313636,
+              "log_slope": -0.36602573606064814,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.4,
+        "starts_with_a_bang": 256,
+        "smallest_bang_constant_on_the_starts": 0.0037211313440677035,
+        "largest_bang_constant_on_the_starts": 0.5998027744733516,
+        "solutions": [
+          {
+            "u0": 0.6018794654376836,
+            "bang_constant": null,
+            "q0": -0.5802283740678651,
+            "radiation_constant_today": -0.7802283740678652,
+            "horizon_fraction_today": 1.3802283740678651,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 33.59316402392231,
+              "log_slope": -0.3660258777132049,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.5,
+        "starts_with_a_bang": 248,
+        "smallest_bang_constant_on_the_starts": 0.007113656125581048,
+        "largest_bang_constant_on_the_starts": 0.4998028186747879,
+        "solutions": [
+          {
+            "u0": 0.6873781037884406,
+            "bang_constant": null,
+            "q0": -0.3082264610833765,
+            "radiation_constant_today": -0.5582264610833765,
+            "horizon_fraction_today": 1.0582264610833765,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 35.35476372353555,
+              "log_slope": -0.3660260564618299,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.6,
+        "starts_with_a_bang": 239,
+        "smallest_bang_constant_on_the_starts": 0.006976227473326046,
+        "largest_bang_constant_on_the_starts": 0.39980286706918877,
+        "solutions": [
+          {
+            "u0": 0.8020026808811646,
+            "bang_constant": null,
+            "q0": -0.07735315276672206,
+            "radiation_constant_today": -0.377353152766722,
+            "horizon_fraction_today": 0.777353152766722,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 37.81317231611824,
+              "log_slope": -0.36602629334575526,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.7,
+        "starts_with_a_bang": 228,
+        "smallest_bang_constant_on_the_starts": 0.00594808493264131,
+        "largest_bang_constant_on_the_starts": 0.2998029207061895,
+        "solutions": [
+          {
+            "u0": 0.9694204789653882,
+            "bang_constant": null,
+            "q0": 0.11795835880321381,
+            "radiation_constant_today": -0.23204164119678616,
+            "horizon_fraction_today": 0.5320416411967862,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 41.59318668051496,
+              "log_slope": -0.3660266290546074,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.8,
+        "starts_with_a_bang": 214,
+        "smallest_bang_constant_on_the_starts": 0.0002373143941540658,
+        "largest_bang_constant_on_the_starts": 0.19980298119593623,
+        "solutions": [
+          {
+            "u0": 1.2509555305698552,
+            "bang_constant": null,
+            "q0": 0.2804886712520211,
+            "radiation_constant_today": -0.11951132874797893,
+            "horizon_fraction_today": 0.3195113287479789,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 48.43572019044875,
+              "log_slope": -0.3660271581406604,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.5,
+        "omega_m": 0.9,
+        "starts_with_a_bang": 190,
+        "smallest_bang_constant_on_the_starts": 0.0005006497042220494,
+        "largest_bang_constant_on_the_starts": 0.09980305133601619,
+        "solutions": [
+          {
+            "u0": 1.891687490501387,
+            "bang_constant": null,
+            "q0": 0.4102759322980126,
+            "radiation_constant_today": -0.03972406770198744,
+            "horizon_fraction_today": 0.13972406770198742,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 66.19895648776728,
+              "log_slope": -0.36602818862733066,
+              "horizon_exponent": -0.3660254037844386,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.1,
+        "starts_with_a_bang": 262,
+        "smallest_bang_constant_on_the_starts": 0.002456064157990322,
+        "largest_bang_constant_on_the_starts": 0.899723724847666,
+        "solutions": [
+          {
+            "u0": 0.5434590407425994,
+            "bang_constant": 9.000000001330936e-05,
+            "q0": -1.4200876334934331,
+            "radiation_constant_today": -1.4700876334934332,
+            "horizon_fraction_today": 2.370087633493433,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 82.23546706812454,
+              "log_slope": -0.4746794634666938,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.2,
+        "starts_with_a_bang": 256,
+        "smallest_bang_constant_on_the_starts": 0.0010357778614222134,
+        "largest_bang_constant_on_the_starts": 0.7997237743195361,
+        "solutions": [
+          {
+            "u0": 0.604193793234655,
+            "bang_constant": 9.00000000002542e-05,
+            "q0": -1.0175448074491031,
+            "radiation_constant_today": -1.1175448074491032,
+            "horizon_fraction_today": 1.9175448074491033,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 85.05987881518634,
+              "log_slope": -0.4746794919663024,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.3,
+        "starts_with_a_bang": 249,
+        "smallest_bang_constant_on_the_starts": 0.012873037714980974,
+        "largest_bang_constant_on_the_starts": 0.6997238272885853,
+        "solutions": [
+          {
+            "u0": 0.672271642277004,
+            "bang_constant": 9.00000000001095e-05,
+            "q0": -0.6988467739069223,
+            "radiation_constant_today": -0.8488467739069223,
+            "horizon_fraction_today": 1.5488467739069223,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 88.33940893624738,
+              "log_slope": -0.4746795252444851,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.4,
+        "starts_with_a_bang": 243,
+        "smallest_bang_constant_on_the_starts": 0.004088905436191195,
+        "largest_bang_constant_on_the_starts": 0.599723884336744,
+        "solutions": [
+          {
+            "u0": 0.753590377026458,
+            "bang_constant": null,
+            "q0": -0.43261472570799087,
+            "radiation_constant_today": -0.6326147257079909,
+            "horizon_fraction_today": 1.232614725707991,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 92.3949433738662,
+              "log_slope": -0.47467956590452515,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.5,
+        "starts_with_a_bang": 235,
+        "smallest_bang_constant_on_the_starts": 0.011150728419591858,
+        "largest_bang_constant_on_the_starts": 0.4997239462248267,
+        "solutions": [
+          {
+            "u0": 0.8561499810394579,
+            "bang_constant": null,
+            "q0": -0.2049889296559929,
+            "radiation_constant_today": -0.4549889296559929,
+            "horizon_fraction_today": 0.9549889296559929,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 97.70552218138809,
+              "log_slope": -0.4746796176341168,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.6,
+        "starts_with_a_bang": 227,
+        "smallest_bang_constant_on_the_starts": 0.003469445203279636,
+        "largest_bang_constant_on_the_starts": 0.39972401398436147,
+        "solutions": [
+          {
+            "u0": 0.993556034765647,
+            "bang_constant": null,
+            "q0": -0.00910950848904879,
+            "radiation_constant_today": -0.3091095084890487,
+            "horizon_fraction_today": 0.7091095084890487,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 105.14156228839528,
+              "log_slope": -0.47467968655857945,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.7,
+        "starts_with_a_bang": 216,
+        "smallest_bang_constant_on_the_starts": 0.005857066811344917,
+        "largest_bang_constant_on_the_starts": 0.2997240890853961,
+        "solutions": [
+          {
+            "u0": 1.1939672369425907,
+            "bang_constant": null,
+            "q0": 0.15896412743053995,
+            "radiation_constant_today": -0.19103587256946003,
+            "horizon_fraction_today": 0.4910358725694601,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 116.61333212387713,
+              "log_slope": -0.47467978451802767,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.8,
+        "starts_with_a_bang": 202,
+        "smallest_bang_constant_on_the_starts": 0.002269648225191516,
+        "largest_bang_constant_on_the_starts": 0.19972417378321464,
+        "solutions": [
+          {
+            "u0": 1.5303666339457296,
+            "bang_constant": 9.000000000127335e-05,
+            "q0": 0.3011129742804064,
+            "radiation_constant_today": -0.09888702571959362,
+            "horizon_fraction_today": 0.2988870257195936,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 137.46920670216463,
+              "log_slope": -0.4746799389060448,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 0.7,
+        "omega_m": 0.9,
+        "starts_with_a_bang": 178,
+        "smallest_bang_constant_on_the_starts": 0.0031116814682922546,
+        "largest_bang_constant_on_the_starts": 0.099724271996835,
+        "solutions": [
+          {
+            "u0": 2.293435643658373,
+            "bang_constant": null,
+            "q0": 0.4169162823305467,
+            "radiation_constant_today": -0.03308371766945342,
+            "horizon_fraction_today": 0.1330837176694534,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 191.95023954749905,
+              "log_slope": -0.4746802378009998,
+              "horizon_exponent": -0.47467943448089633,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.1,
+        "starts_with_a_bang": 247,
+        "smallest_bang_constant_on_the_starts": 0.011642912513409208,
+        "largest_bang_constant_on_the_starts": 0.8996053213410343,
+        "solutions": [
+          {
+            "u0": 0.6968418345666899,
+            "bang_constant": 9.0000000004464e-05,
+            "q0": -1.1093566624386757,
+            "radiation_constant_today": -1.1593566624386757,
+            "horizon_fraction_today": 2.0593566624386757,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 308.2584979875337,
+              "log_slope": -0.6180339937870283,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.2,
+        "starts_with_a_bang": 242,
+        "smallest_bang_constant_on_the_starts": 0.001686071284822135,
+        "largest_bang_constant_on_the_starts": 0.7996053920233422,
+        "solutions": [
+          {
+            "u0": 0.769317964042137,
+            "bang_constant": null,
+            "q0": -0.7896169311332347,
+            "radiation_constant_today": -0.8896169311332347,
+            "horizon_fraction_today": 1.6896169311332347,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 319.63956995483954,
+              "log_slope": -0.6180339991591792,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.3,
+        "starts_with_a_bang": 236,
+        "smallest_bang_constant_on_the_starts": 0.004027405456905289,
+        "largest_bang_constant_on_the_starts": 0.6996054677028388,
+        "solutions": [
+          {
+            "u0": 0.8512055503285945,
+            "bang_constant": null,
+            "q0": -0.5301653069587656,
+            "radiation_constant_today": -0.6801653069587656,
+            "horizon_fraction_today": 1.3801653069587656,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 333.00816014447275,
+              "log_slope": -0.6180340055945668,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.4,
+        "starts_with_a_bang": 229,
+        "smallest_bang_constant_on_the_starts": 0.013444086570011808,
+        "largest_bang_constant_on_the_starts": 0.599605549211189,
+        "solutions": [
+          {
+            "u0": 0.9493504668524118,
+            "bang_constant": null,
+            "q0": -0.30954996332460305,
+            "radiation_constant_today": -0.5095499633246031,
+            "horizon_fraction_today": 1.109549963324603,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 349.6512512179982,
+              "log_slope": -0.6180340135806088,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.5,
+        "starts_with_a_bang": 222,
+        "smallest_bang_constant_on_the_starts": 0.010974400010782398,
+        "largest_bang_constant_on_the_starts": 0.49960563763575416,
+        "solutions": [
+          {
+            "u0": 1.073166884081665,
+            "bang_constant": null,
+            "q0": -0.11829135010409708,
+            "radiation_constant_today": -0.3682913501040971,
+            "horizon_fraction_today": 0.8682913501040971,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 371.52798918291455,
+              "log_slope": -0.6180340238412015,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.6,
+        "starts_with_a_bang": 214,
+        "smallest_bang_constant_on_the_starts": 0.006164900425225634,
+        "largest_bang_constant_on_the_starts": 0.3996057344508838,
+        "solutions": [
+          {
+            "u0": 1.2390303103255762,
+            "bang_constant": null,
+            "q0": 0.04861742187350915,
+            "radiation_constant_today": -0.2513825781264908,
+            "horizon_fraction_today": 0.6513825781264908,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 402.27292424891186,
+              "log_slope": -0.6180340376084155,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.7,
+        "starts_with_a_bang": 204,
+        "smallest_bang_constant_on_the_starts": 0.0024642723638195517,
+        "largest_bang_constant_on_the_starts": 0.29960584175787563,
+        "solutions": [
+          {
+            "u0": 1.4807347417118957,
+            "bang_constant": null,
+            "q0": 0.19391533752520118,
+            "radiation_constant_today": -0.1560846624747988,
+            "horizon_fraction_today": 0.45608466247479884,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 449.87587955195596,
+              "log_slope": -0.6180340572581087,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.8,
+        "starts_with_a_bang": 190,
+        "smallest_bang_constant_on_the_starts": 0.0019553685246749357,
+        "largest_bang_constant_on_the_starts": 0.19960596278083875,
+        "solutions": [
+          {
+            "u0": 1.8857235126161662,
+            "bang_constant": null,
+            "q0": 0.3187814480932923,
+            "radiation_constant_today": -0.08121855190670774,
+            "horizon_fraction_today": 0.2812185519067077,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 536.7727579298714,
+              "log_slope": -0.6180340882524736,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.0,
+        "omega_m": 0.9,
+        "starts_with_a_bang": 166,
+        "smallest_bang_constant_on_the_starts": 0.004411444435026375,
+        "largest_bang_constant_on_the_starts": 0.09960610312356546,
+        "solutions": [
+          {
+            "u0": 2.802604713189836,
+            "bang_constant": null,
+            "q0": 0.4226859587393066,
+            "radiation_constant_today": -0.02731404126069345,
+            "horizon_fraction_today": 0.12731404126069343,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 765.3871915739855,
+              "log_slope": -0.6180341480102591,
+              "horizon_exponent": -0.6180339887498949,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.1,
+        "starts_with_a_bang": 232,
+        "smallest_bang_constant_on_the_starts": 0.0018916786087761848,
+        "largest_bang_constant_on_the_starts": 0.8994079823368042,
+        "solutions": [
+          {
+            "u0": 0.9145522230729859,
+            "bang_constant": 9.000000000088625e-05,
+            "q0": -0.8433879177826031,
+            "radiation_constant_today": -0.8933879177826031,
+            "horizon_fraction_today": 1.793387917782603,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 2035.3557313067129,
+              "log_slope": -0.8228756560099145,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.2,
+        "starts_with_a_bang": 226,
+        "smallest_bang_constant_on_the_starts": 0.01304815428210949,
+        "largest_bang_constant_on_the_starts": 0.7994080883807907,
+        "solutions": [
+          {
+            "u0": 1.002809879684258,
+            "bang_constant": 9.000000000385373e-05,
+            "q0": -0.5916057577093213,
+            "radiation_constant_today": -0.6916057577093213,
+            "horizon_fraction_today": 1.4916057577093214,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 2116.013717778511,
+              "log_slope": -0.8228756565664835,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.3,
+        "starts_with_a_bang": 221,
+        "smallest_bang_constant_on_the_starts": 0.004579020167535991,
+        "largest_bang_constant_on_the_starts": 0.6994082019236134,
+        "solutions": [
+          {
+            "u0": 1.1032891528343827,
+            "bang_constant": 8.999999999936775e-05,
+            "q0": -0.38228897318808486,
+            "radiation_constant_today": -0.5322889731880849,
+            "horizon_fraction_today": 1.2322889731880848,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 2211.8091885515028,
+              "log_slope": -0.82287565725128,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.4,
+        "starts_with_a_bang": 215,
+        "smallest_bang_constant_on_the_starts": 0.004185125101498366,
+        "largest_bang_constant_on_the_starts": 0.5994083242136016,
+        "solutions": [
+          {
+            "u0": 1.2241581149942198,
+            "bang_constant": 9.00000000005283e-05,
+            "q0": -0.20095885819082393,
+            "radiation_constant_today": -0.400958858190824,
+            "horizon_fraction_today": 1.000958858190824,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 2331.879074616977,
+              "log_slope": -0.8228756581149854,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.5,
+        "starts_with_a_bang": 208,
+        "smallest_bang_constant_on_the_starts": 0.006414530753675849,
+        "largest_bang_constant_on_the_starts": 0.4994084568830049,
+        "solutions": [
+          {
+            "u0": 1.376881604148575,
+            "bang_constant": 9.000000000066377e-05,
+            "q0": -0.041221470850635766,
+            "radiation_constant_today": -0.29122147085063577,
+            "horizon_fraction_today": 0.7912214708506358,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 2490.4683480349017,
+              "log_slope": -0.822875659236412,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.6,
+        "starts_with_a_bang": 200,
+        "smallest_bang_constant_on_the_starts": 0.005363100929817904,
+        "largest_bang_constant_on_the_starts": 0.39940860214520696,
+        "solutions": [
+          {
+            "u0": 1.5814581340325153,
+            "bang_constant": null,
+            "q0": 0.10024226127037505,
+            "radiation_constant_today": -0.19975773872962488,
+            "horizon_fraction_today": 0.5997577387296249,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 2714.1557694023686,
+              "log_slope": -0.8228756607514335,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.7,
+        "starts_with_a_bang": 190,
+        "smallest_bang_constant_on_the_starts": 0.004440338844602706,
+        "largest_bang_constant_on_the_starts": 0.2994087631552203,
+        "solutions": [
+          {
+            "u0": 1.8795725755980413,
+            "bang_constant": null,
+            "q0": 0.22540677543869075,
+            "radiation_constant_today": -0.12459322456130922,
+            "horizon_fraction_today": 0.42459322456130927,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 3061.9854136004637,
+              "log_slope": -0.822875662922247,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.8,
+        "starts_with_a_bang": 176,
+        "smallest_bang_constant_on_the_starts": 0.0054693474749945795,
+        "largest_bang_constant_on_the_starts": 0.19940894475489068,
+        "solutions": [
+          {
+            "u0": 2.3785390647560845,
+            "bang_constant": null,
+            "q0": 0.3348627900588,
+            "radiation_constant_today": -0.06513720994120004,
+            "horizon_fraction_today": 0.2651372099412,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 3699.903250441165,
+              "log_slope": -0.8228756663466215,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      },
+      {
+        "gamma": 1.5,
+        "omega_m": 0.9,
+        "starts_with_a_bang": 154,
+        "smallest_bang_constant_on_the_starts": 0.001637108712107566,
+        "largest_bang_constant_on_the_starts": 0.09940915536294516,
+        "solutions": [
+          {
+            "u0": 3.506341262678608,
+            "bang_constant": 9.000000000055161e-05,
+            "q0": 0.42799352097967025,
+            "radiation_constant_today": -0.022006479020329844,
+            "horizon_fraction_today": 0.12200647902032982,
+            "future": {
+              "finite": true,
+              "a_at_u0_over_1e4": 5390.477437424082,
+              "log_slope": -0.8228756729100231,
+              "horizon_exponent": -0.8228756555322954,
+              "follows_power_law": true
+            }
+          }
+        ]
+      }
+    ],
+    "summary": {
+      "0.3": {
+        "grid_points_with_a_solution": 9,
+        "most_solutions_at_one_point": 1,
+        "q0_min": -2.626176083446567,
+        "q0_max": 0.39732444865601985,
+        "q0_range": 3.0235005321025867,
+        "accelerating_solutions": 6,
+        "all_futures_follow_the_horizon_power_law": true
+      },
+      "0.5": {
+        "grid_points_with_a_solution": 9,
+        "most_solutions_at_one_point": 1,
+        "q0_min": -1.8034595272016258,
+        "q0_max": 0.4102759322980126,
+        "q0_range": 2.2137354594996386,
+        "accelerating_solutions": 6,
+        "all_futures_follow_the_horizon_power_law": true
+      },
+      "0.7": {
+        "grid_points_with_a_solution": 9,
+        "most_solutions_at_one_point": 1,
+        "q0_min": -1.4200876334934331,
+        "q0_max": 0.4169162823305467,
+        "q0_range": 1.83700391582398,
+        "accelerating_solutions": 6,
+        "all_futures_follow_the_horizon_power_law": true
+      },
+      "1.0": {
+        "grid_points_with_a_solution": 9,
+        "most_solutions_at_one_point": 1,
+        "q0_min": -1.1093566624386757,
+        "q0_max": 0.4226859587393066,
+        "q0_range": 1.5320426211779823,
+        "accelerating_solutions": 5,
+        "all_futures_follow_the_horizon_power_law": true
+      },
+      "1.5": {
+        "grid_points_with_a_solution": 9,
+        "most_solutions_at_one_point": 1,
+        "q0_min": -0.8433879177826031,
+        "q0_max": 0.42799352097967025,
+        "q0_range": 1.2713814387622735,
+        "accelerating_solutions": 5,
+        "all_futures_follow_the_horizon_power_law": true
+      }
+    },
+    "integrator_cross_check": [
+      {
+        "gamma": 0.3,
+        "omega_m": 0.1,
+        "u0": 0.28963509240468804,
+        "dop853": 9.00000000019762e-05,
+        "lsoda": 8.999998775884896e-05
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.2,
+        "u0": 0.3282176180420957,
+        "dop853": null,
+        "lsoda": 1.7999855083756926e-05
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.3,
+        "u0": 0.3709609710769949,
+        "dop853": null,
+        "lsoda": 2.6999807708317256e-05
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.4,
+        "u0": 0.42187334778021574,
+        "dop853": null,
+        "lsoda": 3.599977040078093e-05
+      },
+      {
+        "gamma": 0.3,
+        "omega_m": 0.5,
+        "u0": 0.48607819226648963,
+        "dop853": null,
+        "lsoda": 4.4999743627906655e-05
+      }
+    ]
+  },
+  "scope": "Homogeneous Li-Miao optical equation. No observational data are used."
+}

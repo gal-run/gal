@@ -1,0 +1,29 @@
+{
+ "challenge_module": "ChallengeGftSpinRadon",
+ "solution_module": "SolutionGftSpinRadon",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSpinRadon.integer_spin_shell_weight_sum",
+  "ImaginedCosmos.Census.GftSpinRadon.half_integer_spin_shell_weight_sum",
+  "ImaginedCosmos.Census.GftSpinRadon.radial_negative_moment_in_transformed_coordinate",
+  "ImaginedCosmos.Census.GftSpinRadon.gaussian_eight_leg_spin_exponent",
+  "ImaginedCosmos.Census.GftSpinRadon.enough_local_subtractions_give_negative_shell_exponent",
+  "ImaginedCosmos.Census.GftSpinRadon.mixed_spin_absolute_volume_window_width",
+  "ImaginedCosmos.Census.GftSpinRadon.iterated_exponential_forward_difference",
+  "ImaginedCosmos.Census.GftSpinRadon.signed_exponential_forward_difference_pos",
+  "ImaginedCosmos.Census.GftSpinRadon.dyadic_mixed_spin_harmonic_lower_bound",
+  "ImaginedCosmos.Census.GftSpinRadon.dyson_relative_norm_below_half"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftSpinRadon.forwardDiff"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

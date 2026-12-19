@@ -1,0 +1,42 @@
+{
+  "calibrated_density_dimension": 13,
+  "central": {
+    "best_effective_one_plus_w_today": 0.07528262849171569,
+    "best_present_physical_dark_density": 0.31826508110719814,
+    "constant_chi2": 10.621435338427766,
+    "constant_physical_dark_density": 0.33060892991969043,
+    "delta_chi2_from_constant": 0.3064775358422551,
+    "fraction_upper_at_delta_chi2_2_706": 0.2517597088328065,
+    "stabilized_chi2": 10.31495780258551,
+    "stabilizer_fraction_today": 0.07001194522905443
+  },
+  "conditional_constant_tail_fraction": 0.2809756097560976,
+  "finite_difference_jacobian_error": 2.7084858800208167e-09,
+  "gaussian_constant_reference_draws": 1024,
+  "joint_calibration_endpoints": [
+    {
+      "best_effective_one_plus_w_today": 0.29497179411886276,
+      "best_present_physical_dark_density": 0.3034743693195947,
+      "constant_chi2": 12.448337224849933,
+      "constant_physical_dark_density": 0.34961844752364435,
+      "delta_chi2_from_constant": 4.253425029961852,
+      "fraction_upper_at_delta_chi2_2_706": 0.37489707890410295,
+      "joint_endpoint_sigma": -3,
+      "stabilized_chi2": 8.194912194888081,
+      "stabilizer_fraction_today": 0.22778240843428585
+    },
+    {
+      "best_effective_one_plus_w_today": 2.2117944649036867e-30,
+      "best_present_physical_dark_density": 0.31207840647998125,
+      "constant_chi2": 17.068786426279303,
+      "constant_physical_dark_density": 0.31207840648121016,
+      "delta_chi2_from_constant": 0.0,
+      "fraction_upper_at_delta_chi2_2_706": 0.1244541756968106,
+      "joint_endpoint_sigma": 3,
+      "stabilized_chi2": 17.068786426279356,
+      "stabilizer_fraction_today": 2.2117944649036867e-30
+    }
+  ],
+  "profile_level_above_best_fit": 2.705543454095404,
+  "quadrature_refinement_error": 7.638334409421077e-14
+}

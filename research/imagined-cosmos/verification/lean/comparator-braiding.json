@@ -1,0 +1,30 @@
+{
+ "challenge_module": "ChallengeBraiding",
+ "solution_module": "SolutionBraiding",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Braiding.exponential_fixed_cap",
+  "ImaginedCosmos.Census.Braiding.logarithmic_current",
+  "ImaginedCosmos.Census.Braiding.logarithmic_vacuum_branch",
+  "ImaginedCosmos.Census.Braiding.logarithmic_quadratic_signs",
+  "ImaginedCosmos.Census.Braiding.logarithmic_cutoff"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.Braiding.logK",
+  "ImaginedCosmos.Census.Braiding.logG",
+  "ImaginedCosmos.Census.Braiding.scalarCurrent",
+  "ImaginedCosmos.Census.Braiding.slopeX",
+  "ImaginedCosmos.Census.Braiding.gradientCoeff",
+  "ImaginedCosmos.Census.Braiding.kineticCoeff",
+  "ImaginedCosmos.Census.Braiding.vacuumBranch"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

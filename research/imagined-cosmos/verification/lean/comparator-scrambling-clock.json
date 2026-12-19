@@ -1,0 +1,38 @@
+{
+ "challenge_module": "ChallengeScramblingClock",
+ "solution_module": "SolutionScramblingClock",
+ "theorem_names": [
+  "ImaginedCosmos.Census.ScramblingClock.arbitrary_vacuum_initial_scale",
+  "ImaginedCosmos.Census.ScramblingClock.reconstructed_positive_vacuum_history",
+  "ImaginedCosmos.Census.ScramblingClock.fixed_lapse_matching_transmits_additive_vacuum_shift",
+  "ImaginedCosmos.Census.ScramblingClock.residual_positivity_requires_positive_scrambling",
+  "ImaginedCosmos.Census.ScramblingClock.positive_scrambling_is_ghost_for_nonnegative_deformation",
+  "ImaginedCosmos.Census.ScramblingClock.positive_neutrino_residual_excludes_ghost_free_clock",
+  "ImaginedCosmos.Census.ScramblingClock.negative_scrambling_gives_positive_clock_kinetic",
+  "ImaginedCosmos.Census.ScramblingClock.minimal_negative_clock_has_negative_gradient_at_every_wavenumber",
+  "ImaginedCosmos.Census.ScramblingClock.extended_clock_exact_gradient_threshold",
+  "ImaginedCosmos.Census.ScramblingClock.exact_threshold_exceeds_leading_approximation"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.ScramblingClock.gravityFactor",
+  "ImaginedCosmos.Census.ScramblingClock.clockHubble",
+  "ImaginedCosmos.Census.ScramblingClock.clockPotential",
+  "ImaginedCosmos.Census.ScramblingClock.kineticFactor",
+  "ImaginedCosmos.Census.ScramblingClock.kineticDenominator",
+  "ImaginedCosmos.Census.ScramblingClock.kineticCoefficient",
+  "ImaginedCosmos.Census.ScramblingClock.waveTerm",
+  "ImaginedCosmos.Census.ScramblingClock.waveSpeed",
+  "ImaginedCosmos.Census.ScramblingClock.waveThreshold",
+  "ImaginedCosmos.Census.ScramblingClock.neutrinoResidual"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

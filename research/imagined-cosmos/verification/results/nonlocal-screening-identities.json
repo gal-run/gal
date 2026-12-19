@@ -1,0 +1,79 @@
+{
+ "sympy": "1.14.0",
+ "established": true,
+ "gamma": "(F + 4*V)/(F + 8*V)",
+ "required": 14,
+ "holding_as_expected": 14,
+ "checks": [
+  {
+   "name": "(grad X)^2 = lap(X^2/2) - X lap X",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "control: (grad X)^2 = lap(X^2/2) + X lap X",
+   "holds": false,
+   "expected": false
+  },
+  {
+   "name": "eq. 11: lap X = 1/l^2 inside, 0 outside, X and X' continuous",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "eq. 13: lap Y = (X')^2 inside and outside, Y and Y' continuous, Y -> 0",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "outside: Y = X^2/2 - lap^-1(X lap X), the exterior of lap^-1 being -(1/r) int X R s^2 ds",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "gamma = Phi/Psi = (F + 4V)/(F + 8V)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "1 - gamma = 4V/(F + 8V)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "d ln G_Psi/dN = (F'+8V')/(F+8V) - F'/F - (F'+6V')/(F+6V)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "with Phi = gamma Psi: dX = (4 gamma - 2) Psi, dU = 4 V (1 - 2 gamma) Psi, dV = 2 f_Y (2 gamma - 1) Psi, dY = 0",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "U' = -2 V X' gives box U = -2 V box X + 2 V' X'",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "G0'' = (a''/a) G0 for any a",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "matter era (a = eta^2): G0 = d_eta + d_eta^3/(3 eta eta')",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "matter era: tail 1/(4 pi eta eta') solves the homogeneous equation, equals its light-cone value, and integrates to G0 - d_eta",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "control: the matter-era tail in radiation domination (a = eta)",
+   "holds": false,
+   "expected": false
+  }
+ ]
+}

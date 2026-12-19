@@ -1,0 +1,57 @@
+{
+  "cluster_revision": "759723f51e236f1932648fbe32bd86b207694196",
+  "checked_author_files": 49,
+  "cluster_aggregate": "11a394b8dd1a1db8a77b8ac484725795e261e56f4c093e5d030fa6239211ac99",
+  "checked_source_manifest": {
+    "maser": {
+      "hash_matches": true,
+      "original_hash": "59c0f914e1edf0e40a2bb9266a9c72527fb925130810c637f4a1bb7c58b8320e"
+    },
+    "mantz": {
+      "hash_matches": true,
+      "original_hash": "9d16041502de4b42d92b53b01b6fc842cb06647cc156339a9d0bb656a209d501"
+    },
+    "mantz14": {
+      "hash_matches": true,
+      "original_hash": "01fa74966912dfe4e21cee8117979071dff2c95808d4a86865cbc63cad073891"
+    },
+    "li": {
+      "hash_matches": true,
+      "original_hash": "386509759980258b08ec81db108dae25b80a857805f95b1f6d5cfabf27d6e519"
+    },
+    "inflation": {
+      "hash_matches": true,
+      "original_hash": "8e6c372d5f3df403aa9ae593428710c0b424a36be4b6e56b59dd9f34c123626e"
+    },
+    "mossatable": {
+      "hash_matches": false,
+      "original_hash": "249ac027ee4f75dc6bade1aa85e0a7473c2887f45c416c74b593f79d0a4017f7"
+    }
+  },
+  "additional_primary_sources": [
+    {
+      "key": "combined_model",
+      "url": "https://arxiv.org/e-print/1502.01156",
+      "doi": "10.1088/1475-7516/2015/08/012",
+      "sha256": "0bc48cbfc0b5570dad26d324970ae45c4d94a47605fbade4c91db8e6f89d09a6",
+      "bytes": 1472343
+    },
+    {
+      "key": "future_boundary",
+      "url": "https://arxiv.org/e-print/1208.3729",
+      "doi": "10.1209/0295-5075/102/29001",
+      "sha256": "b17bfdc87aa6b5c1ffb0423268a212e579ec7fc915b52a076a858542272d8931",
+      "bytes": 8602
+    },
+    {
+      "key": "tensor_projection",
+      "url": "https://arxiv.org/e-print/astro-ph/9609170",
+      "doi": "10.1103/PhysRevD.55.1830",
+      "sha256": "7d76aed05bb812355cffb58ffc750bf8905507a45d0af53b1e723a35e27545ca",
+      "bytes": 36189
+    }
+  ],
+  "Pantheon_originals": 2,
+  "measured_inputs_identical": true,
+  "stable_table_rechecked": "The live Nature Table 1 HTML can change. The exact deuterium row is parsed from the live table and compared to the verified input."
+}

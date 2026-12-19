@@ -1,0 +1,494 @@
+{
+  "model": {
+    "omega_m": 0.31,
+    "designer_amplitude": 8.097636059953089e-06,
+    "point": {
+      "z": 0.1,
+      "k": 0.1,
+      "A": 1.1954954862390084,
+      "W": 1.0000064065575576,
+      "R": 0.8364786133183544,
+      "log_separation": 0.17855432574598817,
+      "log_ratio_error_for_three_sigma": 0.059518108581996056,
+      "bias_allocation": 0.01983936952733202,
+      "reference_benchmarks": [
+        {
+          "weyl_fractional_error": 0.05,
+          "temporal_fractional_error": 0.27,
+          "log_ratio_error_best_independent_worst": [
+            0.22000000000000003,
+            0.2745906043549196,
+            0.32
+          ],
+          "separation_sigma_best_independent_worst": [
+            0.8116105715726734,
+            0.6502565015487544,
+            0.5579822679562131
+          ]
+        },
+        {
+          "weyl_fractional_error": 0.1,
+          "temporal_fractional_error": 0.27,
+          "log_ratio_error_best_independent_worst": [
+            0.17,
+            0.2879236009777594,
+            0.37
+          ],
+          "separation_sigma_best_independent_worst": [
+            1.050319563211695,
+            0.6201448062598404,
+            0.482579258772941
+          ]
+        }
+      ]
+    },
+    "fixed_note": "Conditional metric potentials at the same matter normalization"
+  },
+  "radial_input": {
+    "source": "https://data.sdss.org/sas/dr12/boss/lss/",
+    "files": {
+      "galaxy_DR12v5_LOWZ_North.fits.gz": {
+        "sha256": "823063434d1335c6c6807e24cf35092c876425edcdd160135f4d4c7e659a6e46",
+        "released_sha1": "251af49d60934e8352ed6e9882459b5ba35b9f87",
+        "total": 317780,
+        "selected": 248237
+      },
+      "galaxy_DR12v5_LOWZ_South.fits.gz": {
+        "sha256": "92dfbdb6117a0670041e20c717366a4a13711e189b70a4324ff684395d995359",
+        "released_sha1": "67cc07c118ec9284612cb575d3b435c907c7c6e4",
+        "total": 145264,
+        "selected": 113525
+      },
+      "galaxy_DR12v5_CMASS_North.fits.gz": {
+        "sha256": "ee2d5a11c9a046f59e96cdb67d7dcb026d07f9f3119d4cf34deaf6e2908a7294",
+        "released_sha1": "9c33fab5416b2b70ae3aeeeba7f967db018068ff",
+        "total": 618806,
+        "selected": 568776
+      },
+      "galaxy_DR12v5_CMASS_South.fits.gz": {
+        "sha256": "6bc9e5c698f03c8217058e42add904892aa88bb83cc414383249a8278be835a3",
+        "released_sha1": "0ae0699b710782fc8951d694d508ffe05091e4c1",
+        "total": 230831,
+        "selected": 208426
+      }
+    },
+    "catalogue_weight": "FKP*(NOZ+CP-1)*SEEING*STAR",
+    "redshift_edge_taper": 0.015,
+    "k_edge_taper": 0.005,
+    "ell_edge_taper": 1,
+    "grid": [
+      1501,
+      101
+    ]
+  },
+  "samples": {
+    "LOWZ": {
+      "z_min": 0.15,
+      "z_max": 0.43,
+      "z_effective": 0.34032752394616744,
+      "k_effective": 0.07569873351390177,
+      "weyl": 1.0000038308788346,
+      "time_potential": 1.1013403376400208,
+      "raw_ratio": 0.9079880185099435,
+      "same_weyl_ratio": 0.9079880256320206,
+      "bands": [
+        {
+          "ell": [
+            48,
+            59
+          ],
+          "linear_fraction": 0.9359704641932932,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            59,
+            71
+          ],
+          "linear_fraction": 0.8363754748058692,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            71,
+            87
+          ],
+          "linear_fraction": 0.6747689095467182,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            87,
+            106
+          ],
+          "linear_fraction": 0.37484046423232614,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            106,
+            129
+          ],
+          "linear_fraction": 0.03657994608236715,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            129,
+            157
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            157,
+            191
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            191,
+            233
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        }
+      ],
+      "positive_even_weight": 12.108759956663441,
+      "negative_even_weight": 12.108282550039439,
+      "even_sigma_each_if_only_independent_lobe_noise": 0.0018789202468909253,
+      "log_separation": 0.09652408809773454,
+      "log_ratio_error_for_three_sigma": 0.03217469603257818,
+      "bias_allocation": 0.01072489867752606,
+      "reference_benchmarks": [
+        {
+          "weyl_fractional_error": 0.05,
+          "temporal_fractional_error": 0.27,
+          "log_ratio_error_best_independent_worst": [
+            0.22000000000000003,
+            0.2745906043549196,
+            0.32
+          ],
+          "separation_sigma_best_independent_worst": [
+            0.43874585498970237,
+            0.351519995829767,
+            0.3016377753054204
+          ]
+        },
+        {
+          "weyl_fractional_error": 0.1,
+          "temporal_fractional_error": 0.27,
+          "log_ratio_error_best_independent_worst": [
+            0.17,
+            0.2879236009777594,
+            0.37
+          ],
+          "separation_sigma_best_independent_worst": [
+            0.5677887535160855,
+            0.335242014791245,
+            0.2608759137776609
+          ]
+        }
+      ],
+      "velocity_test": {
+        "truth": 1.1013403376400208,
+        "recovered": 1.101607956964513,
+        "finite_difference_recovery": 1.1022655403713566,
+        "analytic_error": 0.0002676193244921521,
+        "finite_difference_error": 0.0009252027313357836,
+        "projected_selection_terms": [
+          3.7657989056761396,
+          1.3075052844009631,
+          0.6614948821388514
+        ],
+        "coarse_rank": 2,
+        "coarse_plus_clock_rank": 3,
+        "added_lobes_rank": 4,
+        "signed_relative_residual_before": 0.7053113630883959,
+        "signed_relative_residual_after": 8.778731881704487e-16,
+        "null_clock_shift": 0.05000000000000002,
+        "null_odd_max": 2.220446049250313e-16,
+        "null_raw_odd_max": 5.329070518200751e-15,
+        "null_raw_clock_shift": 0.04615881659142325,
+        "combined_linear_recovery_error": 0.0002676193244925962,
+        "combined_linear_lobes": [
+          8.310762348925834,
+          16.884761049935122
+        ],
+        "discrete_adjoint_error": 2.220446049250313e-16,
+        "null_even_max": 4.336808689942018e-19,
+        "null_independent_correction": 0.05000132161198645,
+        "max_fractional_velocity_deformation": 0.017997706258067063
+      }
+    },
+    "CMASS": {
+      "z_min": 0.43,
+      "z_max": 0.7,
+      "z_effective": 0.5574939020169717,
+      "k_effective": 0.0662465422781357,
+      "weyl": 1.000002499558248,
+      "time_potential": 1.0567184250276158,
+      "raw_ratio": 0.946328251570057,
+      "same_weyl_ratio": 0.9463282537954321,
+      "bands": [
+        {
+          "ell": [
+            48,
+            59
+          ],
+          "linear_fraction": 0.9740240123605152,
+          "passes_95_percent": true
+        },
+        {
+          "ell": [
+            59,
+            71
+          ],
+          "linear_fraction": 1.0,
+          "passes_95_percent": true
+        },
+        {
+          "ell": [
+            71,
+            87
+          ],
+          "linear_fraction": 1.0,
+          "passes_95_percent": true
+        },
+        {
+          "ell": [
+            87,
+            106
+          ],
+          "linear_fraction": 1.0,
+          "passes_95_percent": true
+        },
+        {
+          "ell": [
+            106,
+            129
+          ],
+          "linear_fraction": 0.9518737896403653,
+          "passes_95_percent": true
+        },
+        {
+          "ell": [
+            129,
+            157
+          ],
+          "linear_fraction": 0.5076634073548452,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            157,
+            191
+          ],
+          "linear_fraction": 0.04572141381611891,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            191,
+            233
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            233,
+            283
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            283,
+            345
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        },
+        {
+          "ell": [
+            345,
+            420
+          ],
+          "linear_fraction": 0.0,
+          "passes_95_percent": false
+        }
+      ],
+      "positive_even_weight": 8.809507801895833,
+      "negative_even_weight": 8.809774225512328,
+      "even_sigma_each_if_only_independent_lobe_noise": 0.0014759623843629021,
+      "log_separation": 0.05516577879073147,
+      "log_ratio_error_for_three_sigma": 0.018388592930243825,
+      "bias_allocation": 0.006129530976747941,
+      "reference_benchmarks": [
+        {
+          "weyl_fractional_error": 0.05,
+          "temporal_fractional_error": 0.32,
+          "log_ratio_error_best_independent_worst": [
+            0.27,
+            0.3238826948140329,
+            0.37
+          ],
+          "separation_sigma_best_independent_worst": [
+            0.20431769922493137,
+            0.17032641655154368,
+            0.1490966994344094
+          ]
+        },
+        {
+          "weyl_fractional_error": 0.1,
+          "temporal_fractional_error": 0.32,
+          "log_ratio_error_best_independent_worst": [
+            0.22,
+            0.3352610922848042,
+            0.42000000000000004
+          ],
+          "separation_sigma_best_independent_worst": [
+            0.2507535399578703,
+            0.1645457229014459,
+            0.13134709235888445
+          ]
+        }
+      ],
+      "velocity_test": {
+        "truth": 1.0567184250276158,
+        "recovered": 1.0565756455741528,
+        "finite_difference_recovery": 1.0566814969875842,
+        "analytic_error": 0.00014277945346297116,
+        "finite_difference_error": 3.69280400316363e-05,
+        "projected_selection_terms": [
+          1.9860433268076054,
+          1.2049982054371446,
+          0.37240093706978217
+        ],
+        "coarse_rank": 4,
+        "coarse_plus_clock_rank": 5,
+        "added_lobes_rank": 6,
+        "signed_relative_residual_before": 0.2451094677692526,
+        "signed_relative_residual_after": 5.598629755108263e-16,
+        "null_clock_shift": 0.050000000000000044,
+        "null_odd_max": 4.440892098500626e-16,
+        "null_raw_odd_max": 2.6645352591003757e-15,
+        "null_raw_clock_shift": 0.050120184884880306,
+        "combined_linear_recovery_error": 0.00014277945346297116,
+        "combined_linear_lobes": [
+          6.617721595156651,
+          12.70368940145276
+        ],
+        "discrete_adjoint_error": 1.2212453270876722e-15,
+        "null_even_max": 4.163336342344337e-17,
+        "null_independent_correction": 0.04999976991102288,
+        "max_fractional_velocity_deformation": 0.03266362802737474
+      }
+    }
+  },
+  "dipole_support": {
+    "camb_version": "2.0.5",
+    "rows": [
+      {
+        "separation_mpc_over_h": 32,
+        "below_inside_above": [
+          0.07054514425926399,
+          0.6073727955382172,
+          0.3220820602025186
+        ],
+        "signed_to_absolute": 0.6893305692509548
+      },
+      {
+        "separation_mpc_over_h": 50,
+        "below_inside_above": [
+          0.13901019510506626,
+          0.5506537916572127,
+          0.3103360132377209
+        ],
+        "signed_to_absolute": 0.5409232948455288
+      },
+      {
+        "separation_mpc_over_h": 80,
+        "below_inside_above": [
+          0.2621772702881253,
+          0.46716641686687366,
+          0.27065631284500125
+        ],
+        "signed_to_absolute": 0.40317558307022777
+      },
+      {
+        "separation_mpc_over_h": 110,
+        "below_inside_above": [
+          0.3470389691679638,
+          0.3939809586340925,
+          0.25898007219794367
+        ],
+        "signed_to_absolute": 0.3166012391444435
+      },
+      {
+        "separation_mpc_over_h": 140,
+        "below_inside_above": [
+          0.3526714707758873,
+          0.392672755890311,
+          0.2546557733338018
+        ],
+        "signed_to_absolute": 0.25592882294208086
+      },
+      {
+        "separation_mpc_over_h": 160,
+        "below_inside_above": [
+          0.3197686296358613,
+          0.4271822463288673,
+          0.2530491240352715
+        ],
+        "signed_to_absolute": 0.20813940498984154
+      }
+    ],
+    "fiducial": {
+      "omega_m": 0.31,
+      "h": 0.69,
+      "omega_b": 0.0223,
+      "mnu_ev": 0.06,
+      "ns": 0.965,
+      "z": 10,
+      "As": 2.1e-09
+    },
+    "integration_k_h_per_mpc": [
+      0.001,
+      0.3
+    ]
+  },
+  "two_sided_clocks": [
+    {
+      "parallel_in_c": 0.012,
+      "transverse_in_c": 0.0,
+      "redshift_factors": [
+        1.0121740892791842,
+        0.9881699606796779
+      ],
+      "geometric_mean": 1.000100010001,
+      "proper_clock_factor": 1.000100010001
+    },
+    {
+      "parallel_in_c": 0.012,
+      "transverse_in_c": 0.004,
+      "redshift_factors": [
+        1.0121821879352892,
+        0.9881778672727922
+      ],
+      "geometric_mean": 1.0001080120494,
+      "proper_clock_factor": 1.000100010001
+    }
+  ],
+  "observation": {
+    "verdict": "insufficient_observable",
+    "release": "No coordinate-matched direct time-potential likelihood",
+    "allowed_shared_covariance": "Unknown for the requested clock and Weyl amplitudes",
+    "scale": "The absolute acceleration scale remains an input."
+  }
+}

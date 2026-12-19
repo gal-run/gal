@@ -1,0 +1,219 @@
+{
+ "mpmath": "1.3.0",
+ "digits": 30,
+ "all_agree": true,
+ "failures": [],
+ "comparisons": 25,
+ "own_quadrature": [
+  {
+   "name": "matter-only ratio is 7/90",
+   "difference": "1.4791e-31"
+  },
+  {
+   "name": "12 panels against 18 panels at the Planck inputs",
+   "difference": "6.163e-32"
+  }
+ ],
+ "rows": [
+  {
+   "name": "P h_0.704",
+   "check": "-0.00553788939190146012",
+   "main": "-0.005537889391901405",
+   "difference": "5.5124e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "P h_0.680",
+   "check": "-0.00554161546845395651",
+   "main": "-0.005541615468453885",
+   "difference": "7.1509e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "P h_0.720",
+   "check": "-0.00553553842861781249",
+   "main": "-0.005535538428617768",
+   "difference": "4.4489e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "P without_radiation",
+   "check": "-0.00542839188582863119",
+   "main": "-0.005428391885828631",
+   "difference": "1.9162e-19",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 1 zeta=0.35",
+   "check": "-0.00445834553874269308",
+   "main": "-0.004458345538742666",
+   "difference": "2.7081e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 2 sigma (Planck+BAO) zeta=0.35",
+   "check": "-2.71491870460141741",
+   "main": "-2.714918704601403",
+   "difference": "1.4411e-14",
+   "tolerance": "0.001",
+   "agrees": true
+  },
+  {
+   "name": "item 2 sigma (Planck) zeta=0.35",
+   "check": "0.944869917116508757",
+   "main": "0.944869917116513",
+   "difference": "4.2432e-15",
+   "tolerance": "0.001",
+   "agrees": true
+  },
+  {
+   "name": "item 1 zeta=0.50",
+   "check": "-0.00636687270131493791",
+   "main": "-0.0063668727013149054",
+   "difference": "3.2511e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 2 sigma (Planck+BAO) zeta=0.50",
+   "check": "-3.7194066849025989",
+   "main": "-3.719406684902582",
+   "difference": "1.6901e-14",
+   "tolerance": "0.001",
+   "agrees": true
+  },
+  {
+   "name": "item 2 sigma (Planck) zeta=0.50",
+   "check": "0.651250353643855706",
+   "main": "0.6512503536438607",
+   "difference": "4.994e-15",
+   "tolerance": "0.001",
+   "agrees": true
+  },
+  {
+   "name": "item 1 zeta=0.65",
+   "check": "-0.00827410287506457352",
+   "main": "-0.008274102875064533",
+   "difference": "4.0521e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 2 sigma (Planck+BAO) zeta=0.65",
+   "check": "-4.72321203950767027",
+   "main": "-4.723212039507649",
+   "difference": "2.1274e-14",
+   "tolerance": "0.001",
+   "agrees": true
+  },
+  {
+   "name": "item 2 sigma (Planck) zeta=0.65",
+   "check": "0.357830326913142535",
+   "main": "0.35783032691314876",
+   "difference": "6.2248e-15",
+   "tolerance": "0.001",
+   "agrees": true
+  },
+  {
+   "name": "item 2 curvature at the largest zeta equals the two-sigma floor",
+   "check": "-0.0031000000000000276",
+   "main": "-0.0031",
+   "difference": "2.7604e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.50",
+   "check": "-0.0061184857275457118",
+   "main": "-0.006118485727545755",
+   "difference": "4.3197e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.55",
+   "check": "-0.0061720587618245001",
+   "main": "-0.006172058761824532",
+   "difference": "3.19e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.60",
+   "check": "-0.00623414497909937591",
+   "main": "-0.0062341449790993975",
+   "difference": "2.1591e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.65",
+   "check": "-0.00630740816408315061",
+   "main": "-0.0063074081640831425",
+   "difference": "8.1125e-18",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.70",
+   "check": "-0.00639588779806250981",
+   "main": "-0.006395887798062458",
+   "difference": "5.1806e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.75",
+   "check": "-0.00650609387643403842",
+   "main": "-0.006506093876433932",
+   "difference": "1.0642e-16",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.80",
+   "check": "-0.00664941804470277795",
+   "main": "-0.006649418044702638",
+   "difference": "1.3995e-16",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.85",
+   "check": "-0.00684829375017966993",
+   "main": "-0.006848293750179594",
+   "difference": "7.5929e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 4 OL=0.90",
+   "check": "-0.00715591908740061863",
+   "main": "-0.007155919087400659",
+   "difference": "4.0367e-17",
+   "tolerance": "1.0e-6",
+   "agrees": true
+  },
+  {
+   "name": "item 3 formula at a=0.5",
+   "check": "0.0172629561617296682",
+   "main": "0.017262956161729664",
+   "difference": "4.1514e-18",
+   "tolerance": "1.0e-8",
+   "agrees": true
+  },
+  {
+   "name": "item 3 finite difference at a=0.5",
+   "check": "0.0172629561617296738",
+   "main": "0.01726295616281447",
+   "difference": "1.0848e-12",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  }
+ ]
+}

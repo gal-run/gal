@@ -1,0 +1,27 @@
+{
+ "challenge_module": "ChallengeGftOuterShell",
+ "solution_module": "SolutionGftOuterShell",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftOuterShell.shifted_axial_volume",
+  "ImaginedCosmos.Census.GftOuterShell.stereographic_axial_volume",
+  "ImaginedCosmos.Census.GftOuterShell.transverse_rotation_determinant",
+  "ImaginedCosmos.Census.GftOuterShell.transverse_rotation_energy",
+  "ImaginedCosmos.Census.GftOuterShell.projected_sphere_gap",
+  "ImaginedCosmos.Census.GftOuterShell.transverse_spin_zero_shift",
+  "ImaginedCosmos.Census.GftOuterShell.transverse_projection_invertibility",
+  "ImaginedCosmos.Census.GftOuterShell.outer_shell_graph_powers"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftOuterShell.volume"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

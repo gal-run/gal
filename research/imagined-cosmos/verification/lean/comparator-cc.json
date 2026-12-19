@@ -1,0 +1,25 @@
+{
+  "challenge_module": "ChallengeCC",
+  "solution_module": "SolutionCC",
+  "theorem_names": [
+    "ImaginedCosmos.CC.vacuum_eos",
+    "ImaginedCosmos.CC.vacuum_stress_is_cc",
+    "ImaginedCosmos.CC.vacuum_stress_is_cc_accel",
+    "ImaginedCosmos.CC.radiative_shift",
+    "ImaginedCosmos.CC.radiative_instability",
+    "ImaginedCosmos.CC.rvm_vacuum_today",
+    "ImaginedCosmos.CC.rvm_family_realises_any_lambda",
+    "ImaginedCosmos.CC.rvm_running_independent_of_constant"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

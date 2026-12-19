@@ -1,0 +1,14 @@
+{
+  "one_thread": true,
+  "recomputed_sha256": {
+    "curved-survey-identity.json": "a2eced656918c6b53f46964852354afc20eb7f3d0f8ac7ea81f4641d94c642b8",
+    "curved-optics.json": "9d120ec3659136d49c44b803e60afc6a71a62a3f3a0629db49c6b8ba2f800881",
+    "curved-checks.json": "8be50d68c968735ed4b59c813046fe3fbce1ab1bb96c5a8a0f2f3eb8bee94dcc",
+    "curved-des.json": "671af0aa4237ecbc6689c7bdcd5c6165f65f4c9a4c756c41ff72a4d395b60ef0",
+    "curved-des-weighted.json": "f893f69ee2ea8fd7fcf4f62e889cab6106233eb4d5065af6698dc568e14a0808",
+    "vacuum-shift.json": "7554b96f6baccc265df7d15902a91132150423f9a9795e5faccd11b560e95ce3",
+    "tidal-derivatives.json": "190281cf11b86b35ff38e3d182a2569d09c914cfa20128fc4a82b49c3ea6f67c",
+    "curved-geometry-measurement.json": "eb4e4bddadf6aeb998bb303ff594b45949c499df6bdcfd886c11dd719aac8a25"
+  },
+  "coverage": "Source membership, Pantheon envelope, 48-decimal and ODE controls, DES primary and weighted tests, vacuum shift, tidal derivatives and prospective curvature measurement."
+}

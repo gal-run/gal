@@ -1,0 +1,477 @@
+{
+  "observed_density_eV4": 2.5159464367844993e-11,
+  "sigma_density_eV4": 6.718620140394306e-13,
+  "neutrinos_eV": {
+    "published": [
+      0.0,
+      0.008678,
+      0.058044
+    ],
+    "own_splittings_corrected": [
+      0.0,
+      0.008677557259966655,
+      0.05012284908103289
+    ],
+    "NuFIT6": [
+      0.0,
+      0.008654478609367522,
+      0.050129831437977126
+    ]
+  },
+  "published_m3_squared_residual_eV2": 0.0008568059360000001,
+  "benchmark": {
+    "published": [
+      {
+        "bulk_eV5": 1e-12,
+        "extrema": [
+          {
+            "R": 16.242545388760103,
+            "radius_um": 3.205092435573975,
+            "stationary_type": "minimum",
+            "published_frame_density_eV4": -4.8612253328323096e-11,
+            "brane_frame_density_eV4": -1.198588627927671e-10,
+            "radion_mass_published_frame_eV": 1.88502081490888e-32,
+            "mass_squared_over_H2": null,
+            "scaled_susceptibility": 0.9692433613032345,
+            "brane_mass_eV": 2.959908939596387e-32
+          },
+          {
+            "R": 36.52270098851851,
+            "radius_um": 7.206914302116452,
+            "stationary_type": "barrier",
+            "published_frame_density_eV4": 1.4522899864938524e-11,
+            "brane_frame_density_eV4": 1.810486707905302e-10,
+            "radion_mass_published_frame_eV": 2.713782127002819e-33,
+            "mass_squared_over_H2": -9.02258922054449,
+            "scaled_susceptibility": 0.5566682797780513,
+            "brane_mass_eV": 9.58177518209707e-33
+          }
+        ]
+      },
+      {
+        "bulk_eV5": 3e-12,
+        "extrema": [
+          {
+            "R": 16.759821258207623,
+            "radius_um": 3.307164920925839,
+            "stationary_type": "minimum",
+            "published_frame_density_eV4": 3.2966542426157646e-11,
+            "brane_frame_density_eV4": 8.654229095604279e-11,
+            "radion_mass_published_frame_eV": 1.5355840674381586e-32,
+            "mass_squared_over_H2": 127.26481987329137,
+            "scaled_susceptibility": 1.03143052419343,
+            "brane_mass_eV": 2.488004097071481e-32
+          },
+          {
+            "R": 26.38324471220942,
+            "radius_um": 5.206126012214551,
+            "stationary_type": "barrier",
+            "published_frame_density_eV4": 5.914971711481186e-11,
+            "brane_frame_density_eV4": 3.8479135440999446e-10,
+            "radion_mass_published_frame_eV": 5.1642871457498725e-33,
+            "mass_squared_over_H2": -8.022369562496978,
+            "scaled_susceptibility": 0.5013941992027862,
+            "brane_mass_eV": 1.3171847649071827e-32
+          }
+        ]
+      },
+      {
+        "bulk_eV5": 7e-12,
+        "extrema": []
+      }
+    ],
+    "own_splittings_corrected": [
+      {
+        "bulk_eV5": 1e-12,
+        "extrema": [
+          {
+            "R": 18.024436967334314,
+            "radius_um": 3.5567077201742134,
+            "stationary_type": "minimum",
+            "published_frame_density_eV4": -2.009618140902859e-11,
+            "brane_frame_density_eV4": -6.101732717289577e-11,
+            "radion_mass_published_frame_eV": 1.4433364992138404e-32,
+            "mass_squared_over_H2": null,
+            "scaled_susceptibility": 0.9783127856043712,
+            "brane_mass_eV": 2.514996661304916e-32
+          },
+          {
+            "R": 36.48780095047184,
+            "radius_um": 7.200027582992858,
+            "stationary_type": "barrier",
+            "published_frame_density_eV4": 1.4527149350908223e-11,
+            "brane_frame_density_eV4": 1.807557010596053e-10,
+            "radion_mass_published_frame_eV": 2.702114284826817e-33,
+            "mass_squared_over_H2": -8.942554544887779,
+            "scaled_susceptibility": 0.5527005197539786,
+            "brane_mass_eV": 9.531461864668433e-33
+          }
+        ]
+      },
+      {
+        "bulk_eV5": 3e-12,
+        "extrema": [
+          {
+            "R": 19.050887524310202,
+            "radius_um": 3.7592541091121636,
+            "stationary_type": "minimum",
+            "published_frame_density_eV4": 5.270724961928721e-11,
+            "brane_frame_density_eV4": 1.7877920537440278e-10,
+            "radion_mass_published_frame_eV": 9.861216529474195e-33,
+            "mass_squared_over_H2": 32.82654746244725,
+            "scaled_susceptibility": 1.1218525952074583,
+            "brane_mass_eV": 1.8161587990014893e-32
+          },
+          {
+            "R": 25.876055947654518,
+            "radius_um": 5.106043984812126,
+            "stationary_type": "barrier",
+            "published_frame_density_eV4": 5.951140370311067e-11,
+            "brane_frame_density_eV4": 3.72402492796753e-10,
+            "radion_mass_published_frame_eV": 4.7874029224354713e-33,
+            "mass_squared_over_H2": -6.852267985792079,
+            "scaled_susceptibility": 0.41625166903952826,
+            "brane_mass_eV": 1.1975845186995433e-32
+          }
+        ]
+      },
+      {
+        "bulk_eV5": 7e-12,
+        "extrema": []
+      }
+    ],
+    "NuFIT6": [
+      {
+        "bulk_eV5": 1e-12,
+        "extrema": [
+          {
+            "R": 18.041269095012964,
+            "radius_um": 3.560029153102749,
+            "stationary_type": "minimum",
+            "published_frame_density_eV4": -1.969930027994891e-11,
+            "brane_frame_density_eV4": -5.992405461637613e-11,
+            "radion_mass_published_frame_eV": 1.4369758388029285e-32,
+            "mass_squared_over_H2": null,
+            "scaled_susceptibility": 0.9785524698449367,
+            "brane_mass_eV": 2.5062515667124095e-32
+          },
+          {
+            "R": 36.44825799230637,
+            "radius_um": 7.192224690461982,
+            "stationary_type": "barrier",
+            "published_frame_density_eV4": 1.4540256899461181e-11,
+            "brane_frame_density_eV4": 1.805268711199892e-10,
+            "radion_mass_published_frame_eV": 2.7023370397784702e-33,
+            "mass_squared_over_H2": -8.93596626653728,
+            "scaled_susceptibility": 0.5523707363378381,
+            "brane_mass_eV": 9.52191722096445e-33
+          }
+        ]
+      },
+      {
+        "bulk_eV5": 3e-12,
+        "extrema": [
+          {
+            "R": 19.081487792336176,
+            "radius_um": 3.76529236760116,
+            "stationary_type": "minimum",
+            "published_frame_density_eV4": 5.3018174375479776e-11,
+            "brane_frame_density_eV4": 1.8041201584487533e-10,
+            "radion_mass_published_frame_eV": 9.763633826757525e-33,
+            "mass_squared_over_H2": 31.991364938935266,
+            "scaled_susceptibility": 1.1250337398118258,
+            "brane_mass_eV": 1.8010751258620045e-32
+          },
+          {
+            "R": 25.82938333331701,
+            "radius_um": 5.096834218757532,
+            "stationary_type": "barrier",
+            "published_frame_density_eV4": 5.95871850368678e-11,
+            "brane_frame_density_eV4": 3.7153280553738325e-10,
+            "radion_mass_published_frame_eV": 4.7776719628235144e-33,
+            "mass_squared_over_H2": -6.815761080358957,
+            "scaled_susceptibility": 0.4131249683139807,
+            "brane_mass_eV": 1.1929945959956325e-32
+          }
+        ]
+      },
+      {
+        "bulk_eV5": 7e-12,
+        "extrema": []
+      }
+    ]
+  },
+  "critical": {
+    "published": {
+      "Minkowski_R": 16.522739583567,
+      "Minkowski_bulk_eV5": 2.1841872544850115e-12,
+      "fold_R": 19.26698802035553,
+      "fold_bulk_eV5": 5.852290369262343e-12,
+      "largest_stable_density_eV4": 4.956619261269776e-10
+    },
+    "own_splittings_corrected": {
+      "Minkowski_R": 18.23582506916987,
+      "Minkowski_bulk_eV5": 1.541855616790404e-12,
+      "fold_R": 21.30444102397094,
+      "fold_bulk_eV5": 4.127193217722027e-12,
+      "largest_stable_density_eV4": 3.8678784164256424e-10
+    },
+    "NuFIT6": {
+      "Minkowski_R": 18.25033258570337,
+      "Minkowski_bulk_eV5": 1.5316154425549925e-12,
+      "fold_R": 21.320637875913533,
+      "fold_bulk_eV5": 4.099849521582971e-12,
+      "largest_stable_density_eV4": 3.845118727602976e-10
+    }
+  },
+  "conditional_radius": [
+    {
+      "R": 18.345700138645476,
+      "radius_um": 3.6201016116827733,
+      "required_bulk_eV5": 1.7493077911430537e-12,
+      "first_KK_gap_eV": 0.054508685547164586,
+      "rho_log_radius_derivative": 4.715136531442678e-09,
+      "logarithmic_sensitivity": 187.41005223739378,
+      "radius_precision_for_cosmology_one_sigma_nm": 0.5158299751520451,
+      "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.828622500201116e-15,
+      "curvature": 1.3860091134118323e-11,
+      "radion_mass_over_H": 19.256689862870715,
+      "susceptibility": 1.0107869016585964
+    }
+  ],
+  "neutrino_sensitivity": {
+    "solar_low": {
+      "forecast": [
+        {
+          "R": 18.427122254989506,
+          "radius_um": 3.636168392038718,
+          "required_bulk_eV5": 1.6975101114087955e-12,
+          "first_KK_gap_eV": 0.05426783336878499,
+          "rho_log_radius_derivative": 4.57788620563691e-09,
+          "logarithmic_sensitivity": 181.95483571135438,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.5336531555226287,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.802868138083705e-15,
+          "curvature": 1.3333675391571798e-11,
+          "radion_mass_over_H": 18.971285444658413,
+          "susceptibility": 1.0111138997298632
+        }
+      ],
+      "density_fractional_change_at_fixed_R": -0.8220628891851471
+    },
+    "solar_high": {
+      "forecast": [
+        {
+          "R": 18.26650976651112,
+          "radius_um": 3.6044752146727483,
+          "required_bulk_eV5": 1.8014875678506085e-12,
+          "first_KK_gap_eV": 0.05474499577545726,
+          "rho_log_radius_derivative": 4.85265022913699e-09,
+          "logarithmic_sensitivity": 192.87573686739177,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.4990489449959647,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.85389119086625e-15,
+          "curvature": 1.4392656841035356e-11,
+          "radion_mass_over_H": 19.538461396302004,
+          "susceptibility": 1.0104780211085156
+        }
+      ],
+      "density_fractional_change_at_fixed_R": 0.818272478045359
+    },
+    "atm_low": {
+      "forecast": [
+        {
+          "R": 18.392834623324525,
+          "radius_um": 3.6294025172171995,
+          "required_bulk_eV5": 1.7350119277567422e-12,
+          "first_KK_gap_eV": 0.054368998606221845,
+          "rho_log_radius_derivative": 4.6813384804425265e-09,
+          "logarithmic_sensitivity": 186.066698877163,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.5208889925743672,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.8136857531709826e-15,
+          "curvature": 1.3689238266343152e-11,
+          "radion_mass_over_H": 19.18680269753995,
+          "susceptibility": 1.0108656264940934
+        }
+      ],
+      "density_fractional_change_at_fixed_R": -0.4829920810638908
+    },
+    "atm_high": {
+      "forecast": [
+        {
+          "R": 18.29413708074202,
+          "radius_um": 3.6099268291664934,
+          "required_bulk_eV5": 1.7651275510908814e-12,
+          "first_KK_gap_eV": 0.054662321353909936,
+          "rho_log_radius_derivative": 4.752461250419585e-09,
+          "logarithmic_sensitivity": 188.8935782151809,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.5103403441247721,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.8450508016918515e-15,
+          "curvature": 1.4049857257835742e-11,
+          "radion_mass_over_H": 19.33357588317179,
+          "susceptibility": 1.0107012772675221
+        }
+      ],
+      "density_fractional_change_at_fixed_R": 0.5249464080494359
+    }
+  },
+  "lightest_mass_scan": [
+    {
+      "lightest_eV": 0,
+      "stable_matching_radii": [
+        {
+          "R": 18.345700138645476,
+          "radius_um": 3.6201016116827733,
+          "required_bulk_eV5": 1.7493077911430537e-12,
+          "first_KK_gap_eV": 0.054508685547164586,
+          "rho_log_radius_derivative": 4.715136531442678e-09,
+          "logarithmic_sensitivity": 187.41005223739378,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.5158299751520451,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.828622500201116e-15,
+          "curvature": 1.3860091134118323e-11,
+          "radion_mass_over_H": 19.256689862870715,
+          "susceptibility": 1.0107869016585964
+        }
+      ]
+    },
+    {
+      "lightest_eV": 0.0005,
+      "stable_matching_radii": [
+        {
+          "R": 18.321251974183507,
+          "radius_um": 3.61527732921317,
+          "required_bulk_eV5": 1.7666019169161372e-12,
+          "first_KK_gap_eV": 0.05458142278754208,
+          "rho_log_radius_derivative": 4.757796662644061e-09,
+          "logarithmic_sensitivity": 189.10564203921425,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.5105236057663713,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.836400304997013e-15,
+          "curvature": 1.402419620773999e-11,
+          "radion_mass_over_H": 19.344541454333527,
+          "susceptibility": 1.0106891485377059
+        }
+      ]
+    },
+    {
+      "lightest_eV": 0.001,
+      "stable_matching_radii": [
+        {
+          "R": 18.249131832949182,
+          "radius_um": 3.601046079517379,
+          "required_bulk_eV5": 1.818638258646136e-12,
+          "first_KK_gap_eV": 0.05479712729098047,
+          "rho_log_radius_derivative": 4.885865118580555e-09,
+          "logarithmic_sensitivity": 194.19591161189132,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.4951847856856575,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 5.8594656221939915e-15,
+          "curvature": 1.451981620341676e-11,
+          "radion_mass_over_H": 19.60591296583206,
+          "susceptibility": 1.010406048615845
+        }
+      ]
+    },
+    {
+      "lightest_eV": 0.003,
+      "stable_matching_radii": [
+        {
+          "R": 17.572730176882505,
+          "radius_um": 3.467573783188182,
+          "required_bulk_eV5": 2.393978514739779e-12,
+          "first_KK_gap_eV": 0.05690635376143955,
+          "rho_log_radius_derivative": 6.267323087970083e-09,
+          "logarithmic_sensitivity": 249.10399507471325,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.3717266643353652,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 6.085005547443154e-15,
+          "curvature": 2.0132730341876634e-11,
+          "radion_mass_over_H": 22.230789238113584,
+          "susceptibility": 1.0080937582550833
+        }
+      ]
+    },
+    {
+      "lightest_eV": 0.005,
+      "stable_matching_radii": [
+        {
+          "R": 16.55459073295442,
+          "radius_um": 3.266667401091718,
+          "required_bulk_eV5": 3.663011130374706e-12,
+          "first_KK_gap_eV": 0.060406204909031584,
+          "rho_log_radius_derivative": 9.127891228648038e-09,
+          "logarithmic_sensitivity": 362.80149271833955,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.2404443353144016,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 6.459245192766444e-15,
+          "curvature": 3.312324063279302e-11,
+          "radion_mass_over_H": 26.862668993171162,
+          "susceptibility": 1.0055432143169134
+        }
+      ]
+    },
+    {
+      "lightest_eV": 0.01,
+      "stable_matching_radii": [
+        {
+          "R": 13.981573756126918,
+          "radius_um": 2.7589417305364106,
+          "required_bulk_eV5": 1.1493527398395778e-11,
+          "first_KK_gap_eV": 0.0715227067741059,
+          "rho_log_radius_derivative": 2.4100541775196627e-08,
+          "logarithmic_sensitivity": 957.9115605496864,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.07691230201319828,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 7.647934522620781e-15,
+          "curvature": 1.2302885687282103e-10,
+          "radion_mass_over_H": 43.72439960822074,
+          "susceptibility": 1.0020922437624353
+        }
+      ]
+    },
+    {
+      "lightest_eV": 0.02,
+      "stable_matching_radii": [
+        {
+          "R": 10.427916494231988,
+          "radius_um": 2.057709273670152,
+          "required_bulk_eV5": 6.836963041457572e-11,
+          "first_KK_gap_eV": 0.0958964334393291,
+          "rho_log_radius_derivative": 1.0341139163354016e-07,
+          "logarithmic_sensitivity": 4110.238203866728,
+          "radius_precision_for_cosmology_one_sigma_nm": 0.013368901385785502,
+          "delta_bulk_for_cosmology_sigma_at_fixed_reference_eV5": 1.0254221029598599e-14,
+          "curvature": 9.505214425467013e-10,
+          "radion_mass_over_H": 90.64478146994149,
+          "susceptibility": 1.000486826688413
+        }
+      ]
+    }
+  ],
+  "finite_brane_response": [
+    {
+      "fraction": -0.01,
+      "R": 18.34372239409497,
+      "scaled_response": 1.010780447161634
+    },
+    {
+      "fraction": -0.001,
+      "R": 18.34550225727238,
+      "scaled_response": 1.0107862537975518
+    },
+    {
+      "fraction": -1e-05,
+      "R": 18.345698159714026,
+      "scaled_response": 1.01078689921324
+    },
+    {
+      "fraction": 1e-05,
+      "R": 18.345702117579293,
+      "scaled_response": 1.0107869037045512
+    },
+    {
+      "fraction": 0.001,
+      "R": 18.345898043800975,
+      "scaled_response": 1.0107875500778458
+    },
+    {
+      "fraction": 0.01,
+      "R": 18.347680261438942,
+      "scaled_response": 1.010793410698513
+    }
+  ],
+  "assumptions": "reference Einstein frame printed by authors shown separately from brane-clock normalization at minimum; fixed periodic field spectrum; normal ordering; tau=0 for the radius forecast"
+}

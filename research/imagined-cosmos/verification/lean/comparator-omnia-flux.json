@@ -1,0 +1,43 @@
+{
+ "challenge_module": "ChallengeOmniaFlux",
+ "solution_module": "SolutionOmniaFlux",
+ "theorem_names": [
+  "ImaginedCosmos.Census.OmniaFlux.weighted_gb_density",
+  "ImaginedCosmos.Census.OmniaFlux.integrated_gb_boundary",
+  "ImaginedCosmos.Census.OmniaFlux.regulated_flux_ratio",
+  "ImaginedCosmos.Census.OmniaFlux.pointwise_gb_history_quadratic",
+  "ImaginedCosmos.Census.OmniaFlux.historical_average_affine",
+  "ImaginedCosmos.Census.OmniaFlux.historical_average_smul",
+  "ImaginedCosmos.Census.OmniaFlux.averaged_gb_history_quadratic",
+  "ImaginedCosmos.Census.OmniaFlux.residual_branches",
+  "ImaginedCosmos.Census.OmniaFlux.vacuum_trace_cancellation",
+  "ImaginedCosmos.Census.OmniaFlux.trace_variance_invariant_under_shift",
+  "ImaginedCosmos.Census.OmniaFlux.scale_unbounded_of_positive_hubble_limit",
+  "ImaginedCosmos.Census.OmniaFlux.cubic_volume_unbounded",
+  "ImaginedCosmos.Census.OmniaFlux.weighted_mean_limit",
+  "ImaginedCosmos.Census.OmniaFlux.expanding_flrw_gauss_bonnet_limit",
+  "ImaginedCosmos.Census.OmniaFlux.late_flux_selects_hubble_rate",
+  "ImaginedCosmos.Census.OmniaFlux.positive_rate_unique_at_fixed_flux",
+  "ImaginedCosmos.Census.OmniaFlux.flat_de_sitter_geometry",
+  "ImaginedCosmos.Census.OmniaFlux.flat_de_sitter_realizes_every_positive_density"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.OmniaFlux.hubble",
+  "ImaginedCosmos.Census.OmniaFlux.gbDensity",
+  "ImaginedCosmos.Census.OmniaFlux.gbBoundary",
+  "ImaginedCosmos.Census.OmniaFlux.volume",
+  "ImaginedCosmos.Census.OmniaFlux.mean",
+  "ImaginedCosmos.Census.OmniaFlux.fluxRatio",
+  "ImaginedCosmos.Census.OmniaFlux.deSitter"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+# A prospective two-redshift growth test
+
+**Design status.** This is a proposed analysis of future independent observations. The design uses previously released DESI distance calibrations. Nine Boltzmann controls check the linear solver, and two existing growth estimates illustrate the attainable precision. Any use of a reserved Euclid or DESI release requires the project's existing founder registration decision before its measurements are opened. The matched effective-gravity response is a sensitivity test until a physical perturbation law supplies its own independent constraints.
+
+Use a joint estimate of the logarithm of the growth observable $f\sigma_8$ near effective redshifts 0.10, 0.35 and 2.00. Incorporate the survey window functions in the predictions. The experiment is specified by the three windows, survey overlap, calibration and their full covariance. Different effective redshifts require their own forward predictions. Keep sky masks and all tracer, nuisance, exclusion and scale choices fixed before inspecting any reserved central value.
+
+## Statistic and covariance
+
+Let $q_0,q_1,q_2$ denote the three log growth estimates in increasing redshift order. Report both $g=(q_1-q_0,q_2-q_0)$ and the contrast $K=q_2-q_1$. If $C$ is the joint log-growth covariance and $A$ has rows $(-1,1,0)$ and $(-1,0,1)$, the ratio covariance is $ACA^T$. The contrast has variance $C_{22}+C_{11}-2C_{12}$. Its common low-redshift normalization cancels exactly. Propagate an original likelihood in its native variables if the log-Gaussian approximation is inaccurate. Shared modes with the training BAO sample require a joint likelihood or a genuinely independent prediction sample.
+
+The primary comparison is constant density in general relativity against the positive octic background with the previously published BAO priors. Report predictive log densities for each model and absolute model checks. Report the matched-effective-gravity control separately. The matching calculation equalizes the posterior mean of the ratio at 0.35. It does not match the full posterior distribution. A further comparison marginalizing the effective-gravity amplitude needs an independent prior or an explicit sensitivity study.
+
+The matched benchmark produces a log difference of about 0.0515 between the ratios of the published mean forecasts at the two target redshifts. In a fixed-mean Gaussian calculation, an effective error of about 0.0172 on that log contrast gives a separation of three standard deviations. A real power calculation must also integrate uncertainty in both predicted models, their dependence between redshifts, nuisance parameters and the evaluation sample. These numbers set a scale for survey design and carry no detection significance.
+
+## Before unblinding
+
+Publish a dated registration with the exact data release and hashes or a named future release, parameter priors, nuisance treatment, joint calibration and survey windows. Use simulations to calibrate both power and false-positive rates under each candidate and under plausible common systematics. Check absolute fit so that observations can disfavor both candidates. A second independent analysis must reproduce a successful result. The next input is a survey-provided joint covariance or windowed likelihood that can actually deliver the contrast. [Growth-response calculation](python/growth_response.py) · [Public precision check](results/public-growth-precision.json)

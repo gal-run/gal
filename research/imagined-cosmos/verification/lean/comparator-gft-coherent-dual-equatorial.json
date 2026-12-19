@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualEquatorial",
+ "solution_module": "SolutionGftCoherentDualEquatorial",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.equatorial_radial_forces_zero_area",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.zero_area_forces_parallel_component",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.rotation_preserves_axial_coordinate",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.collinear_rotation_fixes_source",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.equatorial_normal_phase_gap",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.radial_chirp_selector_gap",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.angular_phase_selector_gap",
+  "ImaginedCosmos.Census.GftCoherentDualEquatorial.shear_chirp_invariant"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

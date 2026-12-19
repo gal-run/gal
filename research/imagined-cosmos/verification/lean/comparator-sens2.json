@@ -1,0 +1,11 @@
+{
+ "challenge_module": "ChallengeSens2",
+ "solution_module": "SolutionSens2",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Sens2.deriv_log_transmuteScale",
+  "ImaginedCosmos.Census.Sens2.deriv_log_relative"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

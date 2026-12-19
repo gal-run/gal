@@ -1,0 +1,142 @@
+{
+  "controls": [
+    {
+      "moderate_source_gaps": {
+        "first_odd_gap": 0.044205606066684444,
+        "intrasector_even_gap": 1.5255970883186711,
+        "lowest_even": -0.8848479223195898
+      },
+      "negative_asymptotic_power": 3.0,
+      "negative_power_in_classical_lower": 3.0000001209238834,
+      "negative_source_ground_bounds": [
+        {
+          "classical_asymptote": -9481.481481481484,
+          "classical_lower": -9454.821066769313,
+          "gaussian_upper": -9422.168343989357,
+          "relative_squeeze_width": 0.0034535526954307823
+        },
+        {
+          "classical_asymptote": -9481481.481481487,
+          "classical_lower": -9481214.815439813,
+          "gaussian_upper": -9480888.217521803,
+          "relative_squeeze_width": 3.444684298018866e-05
+        },
+        {
+          "classical_asymptote": -9481481481.481482,
+          "classical_lower": -9481478814.81488,
+          "gaussian_upper": -9481475548.828629,
+          "relative_squeeze_width": 3.4445958442381503e-07
+        },
+        {
+          "classical_asymptote": -9481481481481.482,
+          "classical_lower": -9481481454814.816,
+          "gaussian_upper": -9481481422154.953,
+          "relative_squeeze_width": 3.4445949597233347e-09
+        }
+      ],
+      "positive_grid_refinement_relative_difference": 8.310975380565466e-06,
+      "positive_power": 0.3325999481663046,
+      "positive_source_energy": [
+        1.5080526628254431,
+        3.131676343963879,
+        6.694179709812965,
+        14.39783907966087
+      ],
+      "regulator_power": 6
+    },
+    {
+      "moderate_source_gaps": {
+        "first_odd_gap": 0.9294052591068157,
+        "intrasector_even_gap": 2.5936996082759864,
+        "lowest_even": 0.3193704707772119
+      },
+      "negative_asymptotic_power": 2.0,
+      "negative_power_in_classical_lower": 2.000006649698903,
+      "negative_source_ground_bounds": [
+        {
+          "classical_asymptote": -200.00000000000003,
+          "classical_lower": -196.84085354069668,
+          "gaussian_upper": -180.7442114299988,
+          "relative_squeeze_width": 0.08177490506242852
+        },
+        {
+          "classical_asymptote": -20000.000000000004,
+          "classical_lower": -19990.000312519536,
+          "gaussian_upper": -19900.489054613794,
+          "relative_squeeze_width": 0.004477801726180187
+        },
+        {
+          "classical_asymptote": -1999999.9999999995,
+          "classical_lower": -1999968.3772546486,
+          "gaussian_upper": -1999465.3806710532,
+          "relative_squeeze_width": 0.00025150226839382953
+        },
+        {
+          "classical_asymptote": -200000000.00000003,
+          "classical_lower": -199999900.0000032,
+          "gaussian_upper": -199997071.56526324,
+          "relative_squeeze_width": 1.4142180770844431e-05
+        }
+      ],
+      "positive_grid_refinement_relative_difference": 8.3109711235263e-06,
+      "positive_power": 0.33260166484526116,
+      "positive_source_energy": [
+        1.5071609782041326,
+        3.1314591064177892,
+        6.6941518206810775,
+        14.397836007371692
+      ],
+      "regulator_power": 8
+    },
+    {
+      "moderate_source_gaps": {
+        "first_odd_gap": 1.4908948747514228,
+        "intrasector_even_gap": 3.9680884313806164,
+        "lowest_even": 0.5275171315521145
+      },
+      "negative_asymptotic_power": 1.5,
+      "negative_power_in_classical_lower": 1.5000427798839304,
+      "negative_source_ground_bounds": [
+        {
+          "classical_asymptote": -34.42651863295482,
+          "classical_lower": -33.291868988585506,
+          "gaussian_upper": -18.08388730553903,
+          "relative_squeeze_width": 0.4568076874344515
+        },
+        {
+          "classical_asymptote": -1088.6621079036347,
+          "classical_lower": -1086.6417486892537,
+          "gaussian_upper": -1028.8489641146748,
+          "relative_squeeze_width": 0.053184763648452385
+        },
+        {
+          "classical_asymptote": -34426.51863295482,
+          "classical_lower": -34422.92560746042,
+          "gaussian_upper": -34182.62831197551,
+          "relative_squeeze_width": 0.006980734241625122
+        },
+        {
+          "classical_asymptote": -1088662.107903635,
+          "classical_lower": -1088655.7184741548,
+          "gaussian_upper": -1087644.3261565065,
+          "relative_squeeze_width": 0.0009290286180334433
+        }
+      ],
+      "positive_grid_refinement_relative_difference": 8.310981598702583e-06,
+      "positive_power": 0.33260197817053966,
+      "positive_source_energy": [
+        1.5068624350642044,
+        3.1313708016324107,
+        6.694146880534224,
+        14.397835769495504
+      ],
+      "regulator_power": 12
+    }
+  ],
+  "source_magnitudes": [
+    10,
+    100,
+    1000,
+    10000
+  ]
+}

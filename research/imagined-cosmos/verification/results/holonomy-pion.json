@@ -1,0 +1,184 @@
+{
+  "cases": {
+    "electron_yukawa": {
+      "flavour_mixing_squared_heavy": [
+        [
+          9.979580997390732e-14,
+          4.475516382020354e-14,
+          3.04099484364384e-15
+        ],
+        [
+          2.2163994225776397e-14,
+          4.429601933020003e-14,
+          7.626173864918503e-14
+        ],
+        [
+          2.57475368923037e-14,
+          5.894338228669627e-14,
+          5.919428026588608e-14
+        ]
+      ],
+      "line_masses_MeV": [
+        1329593.7579215383,
+        1328302.9092783206,
+        1373092.5255880507
+      ],
+      "pion_channels": [
+        {
+          "energy_shifts_MeV": null,
+          "heavy_fractions_of_standard_rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ordinary_total_energy_MeV": 69.78604044291295,
+          "rate_over_massless": 0.9999999999999999
+        },
+        {
+          "energy_shifts_MeV": null,
+          "heavy_fractions_of_standard_rate": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "ordinary_total_energy_MeV": 109.77821066810425,
+          "rate_over_massless": 0.9999999999998576
+        }
+      ],
+      "rate_multiplier": 1.0000000000001423,
+      "shift_ppm": 1.4233059175694507e-07
+    },
+    "one_eV": {
+      "flavour_mixing_squared_heavy": [
+        [
+          0.025090934085930897,
+          0.011251652530522235,
+          0.000766349823290786
+        ],
+        [
+          0.005572531736004857,
+          0.011136221509342703,
+          0.019218437696402715
+        ],
+        [
+          0.006473515783967057,
+          0.0148186354345162,
+          0.014917330858486658
+        ]
+      ],
+      "line_masses_MeV": [
+        5.091889285129562e-06,
+        5.086945776380394e-06,
+        5.258474685879108e-06
+      ],
+      "pion_channels": [
+        {
+          "energy_shifts_MeV": [
+            9.288277380974507e-14,
+            9.270250912366732e-14,
+            9.905966331221893e-14
+          ],
+          "heavy_fractions_of_standard_rate": [
+            0.025090934088422313,
+            0.011251652531637304,
+            0.0007663498233719413
+          ],
+          "ordinary_total_energy_MeV": 69.78604044291295,
+          "rate_over_massless": 1.0000000000038296
+        },
+        {
+          "energy_shifts_MeV": [
+            9.288277380974507e-14,
+            9.270250912366732e-14,
+            9.905966331221893e-14
+          ],
+          "heavy_fractions_of_standard_rate": [
+            0.005572531736004858,
+            0.011136221509342703,
+            0.01921843769640272
+          ],
+          "ordinary_total_energy_MeV": 109.77821066810425,
+          "rate_over_massless": 1.0000000000000002
+        }
+      ],
+      "rate_multiplier": 1.0000000000038294,
+      "shift_ppm": 3.82938125653709e-06
+    },
+    "one_keV": {
+      "flavour_mixing_squared_heavy": [
+        [
+          2.6058673600361257e-08,
+          1.1686464653564544e-08,
+          7.940643225622149e-10
+        ],
+        [
+          5.787460328853577e-09,
+          1.1566572882530903e-08,
+          1.9913458901272035e-08
+        ],
+        [
+          6.723194691893658e-09,
+          1.539129107922201e-08,
+          1.5456805577008672e-08
+        ]
+      ],
+      "line_masses_MeV": [
+        5.091889285129562,
+        5.086945776380395,
+        5.258474685879109
+      ],
+      "pion_channels": [
+        {
+          "energy_shifts_MeV": [
+            0.09288277380974508,
+            0.09270250912366736,
+            0.09905966331221895
+          ],
+          "heavy_fractions_of_standard_rate": [
+            2.606684065720976e-06,
+            1.1667725953612987e-06,
+            8.46459871219297e-08
+          ],
+          "ordinary_total_energy_MeV": 69.78604044291295,
+          "rate_over_massless": 1.0000038195635932
+        },
+        {
+          "energy_shifts_MeV": [
+            0.09288277380974508,
+            0.09270250912366736,
+            0.09905966331221895
+          ],
+          "heavy_fractions_of_standard_rate": [
+            5.78736507948267e-09,
+            1.1566387488462037e-08,
+            1.9912819397415146e-08
+          ],
+          "ordinary_total_energy_MeV": 109.77821066810425,
+          "rate_over_massless": 0.9999999999990802
+        }
+      ],
+      "rate_multiplier": 1.0000038195645131,
+      "shift_ppm": 3.8195645131189337
+    }
+  },
+  "caveats": "Inclusive two-body exact production multiplied by the SM radiative ratio. Mass-dependent new radiative and detector-tail corrections would matter for a ppm target. All heavy e-lines sit inside the unresolved high-energy group. The current comparison uses the published inclusive measurement, not an event-level recast of the PIENU or Borexino detectors. Majorana charge conjugation gives the CP-conjugate rate for pi-minus; no factor of two is inserted into pi-plus production.",
+  "comparison": {
+    "FWHM_MeV": 1.5399999999999998,
+    "SM_R": 0.00012352,
+    "SM_pull": -0.26801008406916604,
+    "candidate_pull": -0.2695906487780759,
+    "central_prediction": 0.00012352047179260868,
+    "experimental_relative_error_ppm": 2415.225694652898,
+    "experimental_sigma": 2.9832867780352596e-07,
+    "full_heavy_electron_rate_ppm": 3.8581026482042042,
+    "line_displacements_over_FWHM": [
+      0.06031348948684746,
+      0.0601964344958879,
+      0.06432445669624608
+    ],
+    "measured": 0.00012344,
+    "separation_sigma": 0.0015805647088784792,
+    "theory_relative_error_ppm": 80.95854922279791,
+    "three_sigma_total_relative_precision_ppm": 1.2731881710396447
+  }
+}

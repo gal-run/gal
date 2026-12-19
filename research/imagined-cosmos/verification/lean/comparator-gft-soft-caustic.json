@@ -1,0 +1,24 @@
+{
+ "challenge_module": "ChallengeGftSoftCaustic",
+ "solution_module": "SolutionGftSoftCaustic",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSoftCaustic.phase_support_parabola",
+  "ImaginedCosmos.Census.GftSoftCaustic.stationary_log_curvature",
+  "ImaginedCosmos.Census.GftSoftCaustic.later_lobes_separated",
+  "ImaginedCosmos.Census.GftSoftCaustic.squared_radial_change",
+  "ImaginedCosmos.Census.GftSoftCaustic.scalar_density_fourier_orders",
+  "ImaginedCosmos.Census.GftSoftCaustic.size_of_growing_cutoff_errors",
+  "ImaginedCosmos.Census.GftSoftCaustic.growing_sharp_interval_exponents"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

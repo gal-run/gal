@@ -1,0 +1,20 @@
+{
+ "challenge_module": "ChallengeQuint",
+ "solution_module": "SolutionQuint",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Quint.quint_scale_input",
+  "ImaginedCosmos.Census.Quint.quint_correction_bound",
+  "ImaginedCosmos.Census.Quint.quint_correction_unbounded"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

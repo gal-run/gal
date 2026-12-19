@@ -1,0 +1,79 @@
+{
+  "compensated_background_source": -4.266176695925293e-25,
+  "compensated_sound_squared": 0.0028296303052857672,
+  "compensated_source_units": "thermal b contracted with charge divided by scalar mass",
+  "complex_frequencies_tested": 250,
+  "complex_identity_max_relative": 5.350774942898942e-16,
+  "direct": {
+    "initial_projection": "field displacement and zero velocities and distribution perturbations",
+    "slope": 0.02330577807114372,
+    "stream_count": 2304,
+    "time_end": 1159.254161307098,
+    "time_start": 944.5774647687466
+  },
+  "k_over_scalar_mass": 0.25,
+  "models": {
+    "compensated": {
+      "rates": [
+        0.023290837247939306
+      ],
+      "static_eigen": [
+        -6.2275
+      ],
+      "stream_coarse": [
+        0.023297624503927413
+      ],
+      "stream_fine": [
+        0.023290778188795373
+      ]
+    },
+    "stable": {
+      "rates": [],
+      "static_eigen": [
+        0.7708999999999999,
+        1.0561
+      ],
+      "stream_coarse": [],
+      "stream_fine": []
+    },
+    "two_fields": {
+      "rates": [
+        0.023290837247939306
+      ],
+      "static_eigen": [
+        -6.2275,
+        0.9025
+      ],
+      "stream_coarse": [
+        0.023297624503929436
+      ],
+      "stream_fine": [
+        0.02329077818879365
+      ]
+    },
+    "two_unstable": {
+      "rates": [
+        0.023290837247939306,
+        0.0018518339479465925
+      ],
+      "static_eigen": [
+        -6.2275,
+        -3.7775000000000016
+      ],
+      "stream_coarse": [
+        0.023297624503929314,
+        0.0018525741695017666
+      ],
+      "stream_fine": [
+        0.023290778188792872,
+        0.0018518307053694142
+      ]
+    }
+  },
+  "relative_source_cancellation": 5.791342454832338e-17,
+  "two_field_drifts": [
+    -4.073075365742927e-21,
+    3.3458590845566957e-21,
+    2.319708021619272e-07
+  ]
+}

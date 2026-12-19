@@ -1,0 +1,71 @@
+{
+  "Arb_bits": 128,
+  "allowed_Mee_eV": [
+    0.06906390441027799,
+    0.19631186760582348
+  ],
+  "attained_max": {
+    "diagonal_eV": [
+      0.10000000000000002,
+      0.12771887354619907,
+      0.1607337214233121
+    ],
+    "phases_rad": [
+      2.3171402257879574,
+      -1.679864480477377
+    ],
+    "signs": [
+      1,
+      -1
+    ],
+    "t": 0.7540462398315015,
+    "value": 0.025850212459934244
+  },
+  "attained_min": {
+    "diagonal_eV": [
+      0.10000000000000002,
+      0.08658726684762799,
+      0.004075905823324593
+    ],
+    "phases_rad": [
+      2.3865802859915455,
+      1.582349419970624
+    ],
+    "signs": [
+      1,
+      1
+    ],
+    "t": 0.28918336015773566,
+    "value": 0.00015381672498475458
+  },
+  "bounded_quantity": "sum_ab (m_la/m_tau)^2 (m_lb/m_tau)^2 |M_ab|^2, eV^2",
+  "central_input_convention": "decimal round-trips of stored mixing amplitudes and masses; enclosure is conditional on these fixed inputs",
+  "certified_outer_eV2": [
+    0.00015281672497475447,
+    0.02585121245994424
+  ],
+  "checked_subintervals": 3480,
+  "diagonal_witness_difference_eV": [
+    0.0,
+    0.04113160669857108,
+    0.1566578155999875
+  ],
+  "hypothetical_Mee_eV": 0.1,
+  "maximum_depth": 16,
+  "normalized_weights": [
+    8.268394119505881e-08,
+    0.0035349966956070237,
+    1.0
+  ],
+  "one_obs_sigma_for_3sigma_simple_witnesses_eV": [
+    0.0,
+    0.01371053556619036,
+    0.0522192718666625
+  ],
+  "reconstruction_error_eV2": 3.469446951953614e-18,
+  "tolerance_eV2": 1e-06,
+  "xenon_limits_eV": [
+    "0.028",
+    "0.122"
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "network": {
+    "states": 25,
+    "energies": 9,
+    "undirected_edges": 40,
+    "fastest_bounce_exponent": 47.19160942036035,
+    "largest_abs_Q": 0.3325102880658472,
+    "largest_action_disagreement": 3.410605131648481e-13,
+    "largest_junction_residual": 2.005340338229189e-15,
+    "largest_detailed_balance_error": 1.4566126083082054e-13,
+    "equal_energy_outflow_difference": 0.12235165454116385,
+    "target_difference": -2,
+    "finite_time": [
+      {
+        "time_in_fastest_rate_units": 0.1,
+        "at_target": 0.00018275579582343032,
+        "ever_hit_target": 0.00018323027066856145
+      },
+      {
+        "time_in_fastest_rate_units": 0.5,
+        "at_target": 0.004281241930420211,
+        "ever_hit_target": 0.004337614092825074
+      },
+      {
+        "time_in_fastest_rate_units": 2.0,
+        "at_target": 0.053848995675440194,
+        "ever_hit_target": 0.05684069697599859
+      },
+      {
+        "time_in_fastest_rate_units": 8.0,
+        "at_target": 0.3449094662310103,
+        "ever_hit_target": 0.4398659289570505
+      },
+      {
+        "time_in_fastest_rate_units": 30.0,
+        "at_target": 0.2992775335845218,
+        "ever_hit_target": 0.9648898839704104
+      }
+    ],
+    "time_scale": "Equal prefactors assumed on each oriented edge; time measured in units of the fastest rate. This is a finite de Sitter diagnostic network. The absolute membrane tension, boundary law and cosmic transition time are unmeasured."
+  },
+  "quantum": {
+    "translated_wells": [
+      {
+        "labels": [
+          1,
+          2
+        ],
+        "lowest": [
+          -0.04439230299211505,
+          1.0824869603883331,
+          2.2093027157158645
+        ],
+        "continuum_error": 0.0002063906566744933
+      },
+      {
+        "labels": [
+          4,
+          5
+        ],
+        "lowest": [
+          -0.04439230299211505,
+          1.0824869603883331,
+          2.2093027157158645
+        ],
+        "continuum_error": 0.0002063906566744933
+      },
+      {
+        "labels": [
+          7,
+          8
+        ],
+        "lowest": [
+          -0.04439230299211505,
+          1.0824869603883331,
+          2.2093027157158645
+        ],
+        "continuum_error": 0.0002063906566744933
+      }
+    ],
+    "coherent_mixing": {
+      "copies": 12,
+      "nearest_neighbor_hopping": 0.01,
+      "operator_bound": 0.02,
+      "width": 0.03883767269704208,
+      "analytic_agreement": 1.734723475976807e-17
+    }
+  }
+}

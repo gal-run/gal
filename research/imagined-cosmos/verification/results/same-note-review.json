@@ -1,0 +1,514 @@
+{
+  "reviewed_edition_sha256": "14fb92a8a6286262df94ad443003a52fdfddc3f109ad1ece31198c5457299529",
+  "continuous_muted_picture": {
+    "mode": "uninterrupted UHD muted at normal speed, native captions disabled",
+    "duration_seconds": 167.26665648102062,
+    "decoded_and_dropped": [
+      4008,
+      1
+    ],
+    "samples": [
+      [
+        1.029835,
+        true,
+        3840
+      ],
+      [
+        4.015674,
+        true,
+        3840
+      ],
+      [
+        7.047131,
+        true,
+        3840
+      ],
+      [
+        10.014111,
+        true,
+        3840
+      ],
+      [
+        13.103669,
+        true,
+        3840
+      ],
+      [
+        16.034625,
+        true,
+        3840
+      ],
+      [
+        19.012653,
+        true,
+        3840
+      ],
+      [
+        22.035414,
+        true,
+        3840
+      ],
+      [
+        25.029404,
+        true,
+        3840
+      ],
+      [
+        28.026323,
+        true,
+        3840
+      ],
+      [
+        31.029271,
+        true,
+        3840
+      ],
+      [
+        34.027325,
+        true,
+        3840
+      ],
+      [
+        37.024269,
+        true,
+        3840
+      ],
+      [
+        40.006565,
+        true,
+        3840
+      ],
+      [
+        43.023342,
+        true,
+        3840
+      ],
+      [
+        46.025824,
+        true,
+        3840
+      ],
+      [
+        49.023341,
+        true,
+        3840
+      ],
+      [
+        52.0231,
+        true,
+        3840
+      ],
+      [
+        55.022913,
+        true,
+        3840
+      ],
+      [
+        58.024974,
+        true,
+        3840
+      ],
+      [
+        61.024932,
+        true,
+        3840
+      ],
+      [
+        64.022594,
+        true,
+        3840
+      ],
+      [
+        67.024752,
+        true,
+        3840
+      ],
+      [
+        70.026091,
+        true,
+        3840
+      ],
+      [
+        73.02392,
+        true,
+        3840
+      ],
+      [
+        76.007337,
+        true,
+        3840
+      ],
+      [
+        79.02193,
+        true,
+        3840
+      ],
+      [
+        82.0221,
+        true,
+        3840
+      ],
+      [
+        85.024598,
+        true,
+        3840
+      ],
+      [
+        88.022113,
+        true,
+        3840
+      ],
+      [
+        91.022118,
+        true,
+        3840
+      ],
+      [
+        94.024421,
+        true,
+        3840
+      ],
+      [
+        97.021879,
+        true,
+        3840
+      ],
+      [
+        100.024306,
+        true,
+        3840
+      ],
+      [
+        103.021963,
+        true,
+        3840
+      ],
+      [
+        106.024259,
+        true,
+        3840
+      ],
+      [
+        109.024739,
+        true,
+        3840
+      ],
+      [
+        112.025086,
+        true,
+        3840
+      ],
+      [
+        115.026709,
+        true,
+        3840
+      ],
+      [
+        118.025811,
+        true,
+        3840
+      ],
+      [
+        121.021662,
+        true,
+        3840
+      ],
+      [
+        124.023738,
+        true,
+        3840
+      ],
+      [
+        127.024589,
+        true,
+        3840
+      ],
+      [
+        130.020529,
+        true,
+        3840
+      ],
+      [
+        133.023133,
+        true,
+        3840
+      ],
+      [
+        136.021936,
+        true,
+        3840
+      ],
+      [
+        139.021989,
+        true,
+        3840
+      ],
+      [
+        142.02141,
+        true,
+        3840
+      ],
+      [
+        145.021241,
+        true,
+        3840
+      ],
+      [
+        148.020264,
+        true,
+        3840
+      ],
+      [
+        151.0232,
+        true,
+        3840
+      ],
+      [
+        154.019883,
+        true,
+        3840
+      ],
+      [
+        157.022528,
+        true,
+        3840
+      ],
+      [
+        160.021023,
+        true,
+        3840
+      ],
+      [
+        163.022696,
+        true,
+        3840
+      ],
+      [
+        166.021683,
+        true,
+        3840
+      ]
+    ]
+  },
+  "separate_audio_only": {
+    "audio_only_elapsed": 167.44397515800665,
+    "samples": [
+      1.045926,
+      5.015677,
+      9.026181,
+      13.095842,
+      17.031065,
+      21.022256,
+      25.013706,
+      29.027446,
+      33.024802,
+      37.019176,
+      41.009288,
+      45.017488,
+      49.015172,
+      53.026011,
+      57.019743,
+      61.023796,
+      65.025926,
+      69.012647,
+      73.010428,
+      77.007708,
+      81.007103,
+      85.006633,
+      89.006028,
+      93.007219,
+      97.006427,
+      101.006054,
+      105.007664,
+      109.009303,
+      113.028711,
+      117.03204,
+      121.024553,
+      125.031935,
+      129.027042,
+      133.026329,
+      137.030425,
+      141.026539,
+      145.02896,
+      149.024605,
+      153.027215,
+      157.025806,
+      161.020528,
+      165.025022
+    ]
+  },
+  "independent_speech_recognition": {
+    "model": "Systran/faster-whisper-base.en",
+    "beam_size": 3,
+    "language": "en",
+    "scope": "Decoded delivered stereo mix downmixed to mono, without reference text",
+    "segments": [
+      {
+        "start": 0.9399999999999986,
+        "end": 5.32,
+        "text": "Watch the point between the marks. A star in another galaxy is fading."
+      },
+      {
+        "start": 6.96,
+        "end": 11.48,
+        "text": "The fade helps calibrate the explosion. Its peak brightness then gives a distance."
+      },
+      {
+        "start": 13.56,
+        "end": 16.72,
+        "text": "I want to solve dark energy from a software perspective."
+      },
+      {
+        "start": 18.04,
+        "end": 21.92,
+        "text": "Suppose the instrument is right. What if the answer still has two names?"
+      },
+      {
+        "start": 24.82,
+        "end": 28.14,
+        "text": "Before there were stars, sound cross the hot plasma."
+      },
+      {
+        "start": 29.54,
+        "end": 33.46,
+        "text": "Its reach left and excessive galaxy pairs at one separation."
+      },
+      {
+        "start": 34.06,
+        "end": 35.7,
+        "text": "Count the pairs and you have a ruler."
+      },
+      {
+        "start": 37.98,
+        "end": 43.22,
+        "text": "Across the sky, this distance measures 17.35 sound horizons."
+      },
+      {
+        "start": 43.84,
+        "end": 48.24,
+        "text": "Two universes land inside the same error bar. Their tips are barely apart."
+      },
+      {
+        "start": 50.739999999999995,
+        "end": 56.28,
+        "text": "Which universe would you pick? Universe A, Universe B, or too close to tell?"
+      },
+      {
+        "start": 59.84,
+        "end": 64.08,
+        "text": "These are measured temperature differences in the oldest light we can map."
+      },
+      {
+        "start": 65.96,
+        "end": 69.44,
+        "text": "The angle of its acoustic pattern helps calibrate the ruler."
+      },
+      {
+        "start": 70.0,
+        "end": 73.22,
+        "text": "It cannot choose between these two histories by itself."
+      },
+      {
+        "start": 74.74,
+        "end": 79.64,
+        "text": "Now listen to motion, gravity changes, how quickly galaxies gather."
+      },
+      {
+        "start": 80.74,
+        "end": 84.14,
+        "text": "The galaxies and quasars span broad slices of time."
+      },
+      {
+        "start": 84.54,
+        "end": 87.18,
+        "text": "We count their pairs where the survey actually solve them."
+      },
+      {
+        "start": 88.92,
+        "end": 93.78,
+        "text": "Give both universes the same pattern of matter. Follow the same patch."
+      },
+      {
+        "start": 94.86,
+        "end": 99.44,
+        "text": "Match their growth at one redshift. At redshift to, the predictions split."
+      },
+      {
+        "start": 99.44,
+        "end": 101.82,
+        "text": "Those two notes are four pasts."
+      },
+      {
+        "start": 104.1,
+        "end": 108.92,
+        "text": "Let the rival tune gravity a second way. The gap shrinks and switches sides."
+      },
+      {
+        "start": 110.22,
+        "end": 115.22,
+        "text": "There is a price. A fitted strength reaches 1.33 times normal."
+      },
+      {
+        "start": 116.04,
+        "end": 117.14,
+        "text": "Above our tighter allowance."
+      },
+      {
+        "start": 118.88,
+        "end": 123.76,
+        "text": "For some histories, another gravity law can reproduce every note of growth."
+      },
+      {
+        "start": 124.68,
+        "end": 127.84,
+        "text": "Here the opening sound again. Was that one instrument?"
+      },
+      {
+        "start": 128.36,
+        "end": 130.76,
+        "text": "Or two, keep your choice or change it?"
+      },
+      {
+        "start": 133.98,
+        "end": 135.98,
+        "text": "Universe A follows octic."
+      },
+      {
+        "start": 136.32,
+        "end": 139.56,
+        "text": "Universe B keeps dark density constant and changes gravity."
+      },
+      {
+        "start": 140.46,
+        "end": 149.04,
+        "text": "Compare growth at redshift to with 0.1. A ratio of 0.69 plus or minus 0.01 would challenge octic."
+      },
+      {
+        "start": 150.98,
+        "end": 155.48,
+        "text": "Measure how far the ruler reaches across the sky and along our line of sight."
+      },
+      {
+        "start": 155.9,
+        "end": 158.08,
+        "text": "Gravity cannot retune that shape here."
+      },
+      {
+        "start": 159.4,
+        "end": 163.74,
+        "text": "And what sets the size of cosmic acceleration? We still put that number in."
+      }
+    ]
+  },
+  "picture_revisions": [
+    "Added the light-curve to distance link while the final Hubble exposure is still present.",
+    "Cut from the small separation of means to explicit 95% intervals.",
+    "Placed the hypothetical measurement against the Octic predictive band.",
+    "Returned to the faded Hubble position in the last shot."
+  ],
+  "sound_revisions": [
+    "Cleared the return of the three-note motif before the second vote.",
+    "Spoke both universe names distinctly and added both redshifts to the audible falsifier."
+  ],
+  "sensory_scope": "Frame-by-frame decoding, visual inspection of the complete sequence sampled every two seconds and detailed final edits, plus continuous picture-only and audio-only playback. Speech recognition, decoded pitch and loudness were used for sound review. Subjective human listening remains a separate assessment."
+}

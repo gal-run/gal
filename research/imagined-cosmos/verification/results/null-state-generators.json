@@ -1,0 +1,787 @@
+{
+  "chart_solutions": [
+    {
+      "K": -0.04,
+      "scale": 0.6,
+      "max_relative_area_ODE_error": 1.0658141036401503e-14
+    },
+    {
+      "K": -0.04,
+      "scale": 1.0,
+      "max_relative_area_ODE_error": 6.661338147750939e-15
+    },
+    {
+      "K": -0.04,
+      "scale": 1.7,
+      "max_relative_area_ODE_error": 8.43769498715119e-15
+    },
+    {
+      "K": -0.04,
+      "q": 0.25,
+      "single_cone_T": 1.0,
+      "relative_initial_radius_defect": -0.002498176357787707,
+      "first_order_radius_defect": -0.0025,
+      "oddness_defect": -0.0012496120865621851
+    },
+    {
+      "K": -0.04,
+      "q": 0.6,
+      "single_cone_T": 1.0,
+      "relative_initial_radius_defect": -0.005991574448863113,
+      "first_order_radius_defect": -0.006,
+      "oddness_defect": -0.007187146897747798
+    },
+    {
+      "K": -0.04,
+      "q": 0.9,
+      "single_cone_T": 1.0,
+      "relative_initial_radius_defect": -0.008985014263375501,
+      "first_order_radius_defect": -0.009000000000000001,
+      "oddness_defect": -0.016135060437897586
+    },
+    {
+      "K": 0.04,
+      "scale": 0.6,
+      "max_relative_area_ODE_error": 5.329070518200751e-15
+    },
+    {
+      "K": 0.04,
+      "scale": 1.0,
+      "max_relative_area_ODE_error": 7.327471962526033e-15
+    },
+    {
+      "K": 0.04,
+      "scale": 1.7,
+      "max_relative_area_ODE_error": 9.325873406851315e-15
+    },
+    {
+      "K": 0.04,
+      "q": 0.25,
+      "single_cone_T": 1.0,
+      "relative_initial_radius_defect": 0.0025018221882200375,
+      "first_order_radius_defect": 0.0025,
+      "oddness_defect": 0.0012503933387900124
+    },
+    {
+      "K": 0.04,
+      "q": 0.6,
+      "single_cone_T": 1.0,
+      "relative_initial_radius_defect": 0.006008374287288065,
+      "first_order_radius_defect": 0.006,
+      "oddness_defect": 0.007213067375923421
+    },
+    {
+      "K": 0.04,
+      "q": 0.9,
+      "single_cone_T": 1.0,
+      "relative_initial_radius_defect": 0.009014713092716065,
+      "first_order_radius_defect": 0.009000000000000001,
+      "oddness_defect": 0.0162662867881731
+    }
+  ],
+  "boost_and_joint_checks": [
+    {
+      "history": "fixed_radiation",
+      "K": -0.04,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": -0.0006692120011628361,
+          "joints": 0.0,
+          "counterterm": 0.0006692120011628083,
+          "total": -2.7755575615628914e-17
+        },
+        "smooth_wave": {
+          "face": 0.010098759374573413,
+          "joints": 0.0,
+          "counterterm": -0.010098759374573482,
+          "total": -8.326672684688674e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "affine_photon": {
+          "face": 0.08377841340396626,
+          "joints": 0.0,
+          "counterterm": -0.08377841340396613,
+          "total": 1.3877787807814457e-16
+        }
+      },
+      "changed_length_total": 1.3877787807814457e-16
+    },
+    {
+      "history": "fixed_radiation",
+      "K": -0.04,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": -0.0006279594803554889,
+          "joints": 8.236478865098711e-05,
+          "counterterm": 0.0005455946917045512,
+          "total": 5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.009867148903872816,
+          "joints": -0.00225185705350053,
+          "counterterm": -0.007615291850372297,
+          "total": -2.7755575615628914e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0032224264847130007,
+          "counterterm": -0.0032224264847130063,
+          "total": 0.0
+        },
+        "affine_photon": {
+          "face": 0.07654006394257429,
+          "joints": -0.016332572898931978,
+          "counterterm": -0.0602074910436423,
+          "total": 0.0
+        }
+      },
+      "changed_length_total": -0.02726327130951156
+    },
+    {
+      "history": "fixed_radiation",
+      "K": 0,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.01006343082970454,
+          "joints": 0.0,
+          "counterterm": -0.010063430829704456,
+          "total": 1.1102230246251565e-16
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": -4.163336342344337e-17,
+          "total": -2.7755575615628914e-17
+        },
+        "affine_photon": {
+          "face": 0.08333333333333334,
+          "joints": 0.0,
+          "counterterm": -0.08333333333333313,
+          "total": 2.220446049250313e-16
+        }
+      },
+      "changed_length_total": 5.551115123125783e-17
+    },
+    {
+      "history": "fixed_radiation",
+      "K": 0,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.009831860900527026,
+          "joints": -0.0022337875591823,
+          "counterterm": -0.007598073341344741,
+          "total": 0.0
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0032431839999999966,
+          "counterterm": -0.0032431840000000794,
+          "total": -8.326672684688674e-17
+        },
+        "affine_photon": {
+          "face": 0.07617353333333335,
+          "joints": -0.016164455872596892,
+          "counterterm": -0.060009077460736596,
+          "total": -1.3877787807814457e-16
+        }
+      },
+      "changed_length_total": -0.02743888982979914
+    },
+    {
+      "history": "fixed_radiation",
+      "K": 0.04,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0006641326196653308,
+          "joints": 0.0,
+          "counterterm": -0.0006641326196652753,
+          "total": 5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.010028234827456739,
+          "joints": 0.0,
+          "counterterm": -0.010028234827456767,
+          "total": -2.7755575615628914e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": -2.7755575615628914e-17,
+          "total": -2.7755575615628914e-17
+        },
+        "affine_photon": {
+          "face": 0.08288952310414127,
+          "joints": 0.0,
+          "counterterm": -0.08288952310414124,
+          "total": 2.7755575615628914e-17
+        }
+      },
+      "changed_length_total": 8.326672684688674e-17
+    },
+    {
+      "history": "fixed_radiation",
+      "K": 0.04,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0006230670588648901,
+          "joints": -7.884781815828919e-05,
+          "counterterm": -0.0005442192407065644,
+          "total": 5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.009796705794834784,
+          "joints": -0.0022158679457262563,
+          "counterterm": -0.007580837849108499,
+          "total": 2.7755575615628914e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0032637458169437507,
+          "counterterm": -0.0032637458169437195,
+          "total": 2.7755575615628914e-17
+        },
+        "affine_photon": {
+          "face": 0.07580790708066712,
+          "joints": -0.01599878772606565,
+          "counterterm": -0.0598091193546014,
+          "total": 5.551115123125783e-17
+        }
+      },
+      "changed_length_total": -0.02761285264838112
+    },
+    {
+      "history": "fixed_dust",
+      "K": -0.04,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": -0.00019090008721205087,
+          "joints": 0.0,
+          "counterterm": 0.00019090008721204046,
+          "total": -1.3877787807814457e-17
+        },
+        "smooth_wave": {
+          "face": 0.0028787101940094054,
+          "joints": 0.0,
+          "counterterm": -0.0028787101940093776,
+          "total": 2.7755575615628914e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 3.469446951953614e-18,
+          "total": 0.0
+        },
+        "affine_photon": {
+          "face": 0.03347630707699016,
+          "joints": 0.0,
+          "counterterm": -0.033476307076990924,
+          "total": -7.632783294297951e-16
+        }
+      },
+      "changed_length_total": 1.3877787807814457e-17
+    },
+    {
+      "history": "fixed_dust",
+      "K": -0.04,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": -0.00016583629777832537,
+          "joints": -5.6993736598713083e-05,
+          "counterterm": 0.0002228300343770362,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.0027105283517161807,
+          "joints": -0.0003850307004115429,
+          "counterterm": -0.002325497651304645,
+          "total": 0.0
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0035489336300754777,
+          "counterterm": -0.003548933630075496,
+          "total": -1.3877787807814457e-17
+        },
+        "affine_photon": {
+          "face": 0.030496488043275028,
+          "joints": 0.006082430768158017,
+          "counterterm": -0.03657891881143306,
+          "total": -1.3877787807814457e-17
+        }
+      },
+      "changed_length_total": -0.030025678126467725
+    },
+    {
+      "history": "fixed_dust",
+      "K": 0,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.0028717398729059575,
+          "joints": 0.0,
+          "counterterm": -0.0028717398729059887,
+          "total": -2.7755575615628914e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": -1.734723475976807e-17,
+          "total": -1.3877787807814457e-17
+        },
+        "affine_photon": {
+          "face": 0.033333333333333326,
+          "joints": 0.0,
+          "counterterm": -0.033333333333333784,
+          "total": -4.440892098500626e-16
+        }
+      },
+      "changed_length_total": 3.469446951953614e-17
+    },
+    {
+      "history": "fixed_dust",
+      "K": 0,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.002703611378907435,
+          "joints": -0.0003846398962592704,
+          "counterterm": -0.0023189714826481883,
+          "total": -1.3877787807814457e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0035474958315999997,
+          "counterterm": -0.003547495831599995,
+          "total": 1.3877787807814457e-17
+        },
+        "affine_photon": {
+          "face": 0.030373120306666664,
+          "joints": 0.006037191946911769,
+          "counterterm": -0.03641031225357841,
+          "total": 2.7755575615628914e-17
+        }
+      },
+      "changed_length_total": -0.030013513662790703
+    },
+    {
+      "history": "fixed_dust",
+      "K": 0.04,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.00019005352510254037,
+          "joints": 0.0,
+          "counterterm": -0.00019005352510255077,
+          "total": -6.938893903907228e-18
+        },
+        "smooth_wave": {
+          "face": 0.002864788911059242,
+          "joints": 0.0,
+          "counterterm": -0.002864788911059228,
+          "total": 1.3877787807814457e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": -2.0816681711721685e-17,
+          "total": -2.0816681711721685e-17
+        },
+        "affine_photon": {
+          "face": 0.03319059239364783,
+          "joints": 0.0,
+          "counterterm": -0.03319059239364829,
+          "total": -4.649058915617843e-16
+        }
+      },
+      "changed_length_total": 6.938893903907228e-18
+    },
+    {
+      "history": "fixed_dust",
+      "K": 0.04,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0001650042439742122,
+          "joints": 5.6980493425968704e-05,
+          "counterterm": -0.0002219847374002326,
+          "total": -5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.002696713748740913,
+          "joints": -0.0003842509719470049,
+          "counterterm": -0.00231246277679395,
+          "total": -4.163336342344337e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0035460563154132633,
+          "counterterm": -0.0035460563154132707,
+          "total": 0.0
+        },
+        "affine_photon": {
+          "face": 0.03025003737221363,
+          "joints": 0.005991730393186118,
+          "counterterm": -0.036241767765399766,
+          "total": -1.3877787807814457e-17
+        }
+      },
+      "changed_length_total": -0.030001334666453744
+    },
+    {
+      "history": "deformed",
+      "K": -0.04,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": -0.0007019373681023955,
+          "joints": 0.0,
+          "counterterm": 0.0007019373681022983,
+          "total": -1.1102230246251565e-16
+        },
+        "smooth_wave": {
+          "face": 0.010542000574060822,
+          "joints": 0.0,
+          "counterterm": -0.010542000574060933,
+          "total": -1.1102230246251565e-16
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": -6.938893903907228e-17,
+          "total": -5.551115123125783e-17
+        },
+        "affine_photon": {
+          "face": 0.09125050425568744,
+          "joints": 0.0,
+          "counterterm": -0.09125050425568751,
+          "total": -5.551115123125783e-17
+        }
+      },
+      "changed_length_total": -1.1102230246251565e-16
+    },
+    {
+      "history": "deformed",
+      "K": -0.04,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": -0.0006527691907680377,
+          "joints": 6.620251493181159e-05,
+          "counterterm": 0.0005865666758362725,
+          "total": 5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.010259293176639012,
+          "joints": -0.0023517351198376964,
+          "counterterm": -0.007907558056801281,
+          "total": 5.551115123125783e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0042011500483697655,
+          "counterterm": -0.0042011500483697395,
+          "total": 5.551115123125783e-17
+        },
+        "affine_photon": {
+          "face": 0.08258627071066904,
+          "joints": -0.014401926625999449,
+          "counterterm": -0.06818434408466949,
+          "total": 1.1102230246251565e-16
+        }
+      },
+      "changed_length_total": -0.035543741377508487
+    },
+    {
+      "history": "deformed",
+      "K": 0,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.010505896617798702,
+          "joints": 0.0,
+          "counterterm": -0.010505896617798813,
+          "total": -1.1102230246251565e-16
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": -5.551115123125783e-17,
+          "total": -5.551115123125783e-17
+        },
+        "affine_photon": {
+          "face": 0.09077922077922078,
+          "joints": 0.0,
+          "counterterm": -0.09077922077922089,
+          "total": -1.1102230246251565e-16
+        }
+      },
+      "changed_length_total": 8.326672684688674e-17
+    },
+    {
+      "history": "deformed",
+      "K": 0,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 0.0,
+          "total": 0.0
+        },
+        "smooth_wave": {
+          "face": 0.010223245474014694,
+          "joints": -0.0023336165699800477,
+          "counterterm": -0.007889628904034593,
+          "total": 5.551115123125783e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.004221437913874106,
+          "counterterm": -0.004221437913874082,
+          "total": 0.0
+        },
+        "affine_photon": {
+          "face": 0.0821997244661552,
+          "joints": -0.014230106262769908,
+          "counterterm": -0.0679696182033853,
+          "total": -2.7755575615628914e-17
+        }
+      },
+      "changed_length_total": -0.03571538643571526
+    },
+    {
+      "history": "deformed",
+      "K": 0.04,
+      "cut": [
+        0.0,
+        1.0
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0006967642136385122,
+          "joints": 0.0,
+          "counterterm": -0.0006967642136384844,
+          "total": 5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.01046992683696768,
+          "joints": 0.0,
+          "counterterm": -0.01046992683696761,
+          "total": 8.326672684688674e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.0,
+          "counterterm": 2.7755575615628914e-17,
+          "total": 5.551115123125783e-17
+        },
+        "affine_photon": {
+          "face": 0.09030922182569245,
+          "joints": 0.0,
+          "counterterm": -0.0903092218256925,
+          "total": -2.7755575615628914e-17
+        }
+      },
+      "changed_length_total": 1.1102230246251565e-16
+    },
+    {
+      "history": "deformed",
+      "K": 0.04,
+      "cut": [
+        0.11,
+        0.81
+      ],
+      "boosts": {
+        "single_cone": {
+          "face": 0.0006477870142060638,
+          "joints": -6.270089450523123e-05,
+          "counterterm": -0.0005850861197008728,
+          "total": -5.551115123125783e-17
+        },
+        "smooth_wave": {
+          "face": 0.010187332297455373,
+          "joints": -0.002315647928240939,
+          "counterterm": -0.007871684369214496,
+          "total": -5.551115123125783e-17
+        },
+        "constant": {
+          "face": 0.0,
+          "joints": 0.00424153025085384,
+          "counterterm": -0.004241530250853831,
+          "total": 0.0
+        },
+        "affine_photon": {
+          "face": 0.08181411619124648,
+          "joints": -0.014060937956918172,
+          "counterterm": -0.06775317823432832,
+          "total": -2.7755575615628914e-17
+        }
+      },
+      "changed_length_total": -0.035885377228963594
+    }
+  ],
+  "universal_generator_test": [
+    {
+      "observer_T": 1.0,
+      "shared_q": 0.2,
+      "eta": 0.6,
+      "required_log_derivative_per_K": 0.5
+    },
+    {
+      "observer_T": 1.6,
+      "shared_q": 0.2,
+      "eta": 0.9,
+      "required_log_derivative_per_K": 0.8
+    }
+  ],
+  "alternative_action": [
+    {
+      "history": "fixed_radiation",
+      "flat_counterterm": -0.08333333333333333,
+      "counterterm_slopes": [
+        0.01666670374569114,
+        0.01666666703743422,
+        0.0166666666702453
+      ],
+      "completed_slope": 0.027777777781356414
+    },
+    {
+      "history": "fixed_dust",
+      "flat_counterterm": -0.021797468983482966,
+      "counterterm_slopes": [
+        0.001248232974573188,
+        0.0012482307956626637,
+        0.0012482307737687187
+      ],
+      "completed_slope": 0.00481965934519729
+    },
+    {
+      "history": "fixed_early_radiation",
+      "flat_counterterm": -0.08333333333333333,
+      "counterterm_slopes": [
+        0.022222278659635858,
+        0.02222222278662131,
+        0.02222222222767606
+      ],
+      "completed_slope": 0.03333333333878717
+    },
+    {
+      "history": "fixed_early_dust",
+      "flat_counterterm": -0.021797468983482966,
+      "counterterm_slopes": [
+        0.0025542194281204765,
+        0.002554216163395441,
+        0.00255421613095351
+      ],
+      "completed_slope": 0.006125644702382081
+    }
+  ],
+  "closed_radiation_fixed_profile_exact": {
+    "flat_counterterm": "-1/12",
+    "counterterm_slope": "1/60",
+    "completed_slope": "1/36"
+  },
+  "held_early_radiation_exact": {
+    "counterterm_curvature_slope": "1/45",
+    "completed_curvature_slope": "1/30",
+    "flat_completed_vacuum_slope": "-3/1400",
+    "flat_bare_vacuum_slope": "0",
+    "independent_vacuum_slopes": [
+      -0.0021428587543472627,
+      -0.002142857158927286,
+      -0.002142857142423127
+    ]
+  },
+  "convention": "Future-directed generators, action orientation of the direct face. The signed expansion-log counterterm is -integral(log(ell |Theta|) dA). Joints use [A log |U.n|]."
+}

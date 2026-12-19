@@ -1,0 +1,18 @@
+{
+  "input_files_recovered": 2,
+  "independent_archives": [
+    "arXiv source v3",
+    "OSTI accepted manuscript"
+  ],
+  "accepted_pdf_pages": 21,
+  "printed_pair_examples": [
+    30,
+    12
+  ],
+  "journal_doi": "10.1088/1475-7516/2023/11/032",
+  "measured_inputs": [
+    "ATLAS Higgs mass",
+    "MuLan Fermi constant"
+  ],
+  "source_digests_match": true
+}

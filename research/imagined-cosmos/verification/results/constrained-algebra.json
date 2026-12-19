@@ -1,0 +1,45 @@
+{
+  "fourier_modes": 64,
+  "deformed_symbol_absolute_error": 7.105427357601002e-14,
+  "adm_null_error": 8.526512829121202e-14,
+  "illustrative_zero_block_rank": 2,
+  "periodic_cases": [
+    {
+      "grid": 12,
+      "curved_nested_bracket": 0.20371215337926266,
+      "finite_differences": [
+        0.20371219202598712,
+        0.20371215376555063,
+        0.2037121533834951
+      ],
+      "absolute_error": 4.232447725627253e-12,
+      "flat_inhomogeneous": 0.11118599999999994,
+      "flat_uniform": -8.22387425648264e-18
+    },
+    {
+      "grid": 20,
+      "curved_nested_bracket": 0.2037121533792627,
+      "finite_differences": [
+        0.20371219202598712,
+        0.2037121537656894,
+        0.20371215338210732
+      ],
+      "absolute_error": 2.844613433694576e-12,
+      "flat_inhomogeneous": 0.11118600000000003,
+      "flat_uniform": -0.0
+    },
+    {
+      "grid": 32,
+      "curved_nested_bracket": 0.20371215337926266,
+      "finite_differences": [
+        0.203712192026001,
+        0.20371215376582819,
+        0.20371215338210732
+      ],
+      "absolute_error": 2.8446689448458073e-12,
+      "flat_inhomogeneous": 0.11118599999999998,
+      "flat_uniform": -1.3877787807814457e-17
+    }
+  ],
+  "conventions": "M_Pl=1 and rho=1 in the numerical bracket; spatial mean is the coordinate volume average; finite differences vary the full conformal metric at fixed independent smearings."
+}

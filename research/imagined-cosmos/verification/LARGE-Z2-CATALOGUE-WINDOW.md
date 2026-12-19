@@ -1,0 +1,3 @@
+# Catalogue-window sensitivity after the first reconstruction
+
+The first halo sample covers only about half the coarse spatial cells, even though it includes over 500,000 lower-mass haloes. With the same total archive rows, obtain another real halo sample from 1,024 index strata of the SOAP catalogue with 6,144 rows per stratum. Compare the original 256-stratum result against the finer sample at fixed particle geometry. Use both mass intervals and exactly the same halo velocity fields. Repeat the geometric coverage audit and the halo-first fit with a previously opened synthetic response. This is a separate sensitivity to the catalogue extraction design. Keep the original blinded field reduction as registered.

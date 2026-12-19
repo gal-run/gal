@@ -1,0 +1,18 @@
+ec3ab792c40301b68eb733db612ae32384398496200a425368dfe2e1f48a6e3b  nonlocal_screening.py
+778a2ed07167f31015c1ba91bf81246b22daff78695a7fb2edd15cc000844128  nonlocal_screening_checks.py
+6e2b6ad762418580a31c04f3834cfb1a22eb54e05e8805a2228193476c4eb4c9  nonlocal_screening_identities.py
+bfdb4d22e074e2115f13e7e8dfc8186d0d392d42d765c890abea736cf403f9de  nonlocal_growth.py
+81e67fe9ca3644af58c1cf8a7b54a1970b2446c2e0eba886dafa11eb9953d180  nonlocal_growth_checks.py
+250faa8fc972553bf5cb7452f3c461175aec85835f5246a1b359456779e8d10e  ../results/nonlocal-growth-identities.json
+START 2026-12-09 22:16:30 UTC
+identities-rc=0
+IDENTITIES-END 2026-12-09 22:16:31 UTC
+gamma: (F + 4*V)/(F + 8*V) | established: True | checks as expected: 14 of 14
+verdict: the authors' screening does not engage in the solar system; excluded by Cassini and lunar laser ranging; the switch alone would not screen U and V
+Y today 16.5854 | Y_s moon -1.398e-09 | gamma 0.59869 n 17449 | Gdot_psi 0.9256 H0 | Gdot_F 0.7148 H0 | forced gamma 0.67688 | worst eps 8.24e-05
+main-rc=0
+MAIN-END 2026-12-09 22:16:36 UTC
+all agree: True | comparisons 42 | largest relative difference 1.43e-10
+checks-rc=0
+END 2026-12-09 22:20:04 UTC
+ns-run-done

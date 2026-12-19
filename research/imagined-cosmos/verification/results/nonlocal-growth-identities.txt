@@ -1,0 +1,20 @@
+holds        background X: -(X'' + 3H X') = 6(H' + 2H^2)
+holds        background Y: -(Y'' + 3H Y') = -X'^2
+holds        background V: -(V'' + 3H V') = 6(H' + 2H^2) f_Y
+holds        background U: (a^3 U')' = -2 (a^3 V X')'
+holds        time-time background equation has V X'^2 / 2 (eq. 17 with the factor V)
+does not hold time-time background equation has X'^2 / 2 without V (eq. 17 as converted)
+holds        space-space background equation has V X'^2 / 2 (eq. 18 with the factor V)
+does not hold space-space background equation has X'^2 / 2 without V (eq. 18 as converted)
+holds        dX = -2 (Psi - 2 Phi)
+holds        dY = 0
+holds        dV = f_Y dX
+holds        dU = -2 V dX = 4 V (Psi - 2 Phi)
+holds        general-relativity limit has Psi = Phi
+holds        Psi / Psi_GR = (F + 8V) / [F (F + 6V)]  (Ding and Deng)
+does not hold Psi / Psi_GR = (F + 8V) / [F (F + 2V)]  (Jackson and Bufalo)
+holds        Phi / Phi_GR = (F + 4V) / [F (F + 6V)]
+holds        slip (Psi - Phi) / (Psi + Phi) = 2V / (F + 6V)
+holds        early-time V: v = (16/35) N + c solves v'' + 7 v' = 16/5 for every c
+holds        early-time V: homogeneous exponents are 3 and -4
+coefficient: 6 | established: True | required identities holding: 13 of 13 | Psi/Psi_GR = (F + 8*V)/(F*(F + 6*V))

@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeDegen",
+ "solution_module": "SolutionDegen",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Degen.degen_realises",
+  "ImaginedCosmos.Census.Degen.degen_condition",
+  "ImaginedCosmos.Census.Degen.degen_sensitivity",
+  "ImaginedCosmos.Census.Degen.degen_shift_free"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

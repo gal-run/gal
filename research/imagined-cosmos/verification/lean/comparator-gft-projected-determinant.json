@@ -1,0 +1,27 @@
+{
+ "challenge_module": "ChallengeGftProjectedDeterminant",
+ "solution_module": "SolutionGftProjectedDeterminant",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftProjectedDeterminant.projection_in_plane",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.transverse_shift_identity",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.bounded_tilt_denominator",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.binomial_difference_identity",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.weighted_difference_power",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.plane_variation_gain",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.relative_mode_volume",
+  "ImaginedCosmos.Census.GftProjectedDeterminant.fractional_projection_indices"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftProjectedDeterminant.volume"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

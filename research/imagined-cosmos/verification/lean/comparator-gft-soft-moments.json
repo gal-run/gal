@@ -1,0 +1,26 @@
+{
+ "challenge_module": "ChallengeGftSoftMoments",
+ "solution_module": "SolutionGftSoftMoments",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSoftMoments.character_taylor_first_three",
+  "ImaginedCosmos.Census.GftSoftMoments.character_taylor_terminates",
+  "ImaginedCosmos.Census.GftSoftMoments.finite_fourth_cumulant_polynomial",
+  "ImaginedCosmos.Census.GftSoftMoments.normalized_chiral_variance",
+  "ImaginedCosmos.Census.GftSoftMoments.two_chirality_fourth_polynomial",
+  "ImaginedCosmos.Census.GftSoftMoments.limiting_fourth_cumulant",
+  "ImaginedCosmos.Census.GftSoftMoments.fourth_cumulant_signs"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftSoftMoments.taylorCoefficient"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,5 @@
+# Short-wave support check using a measured velocity field
+
+The dense Sahyadri snapshot at redshift 2.255948 shows substantially more longitudinal velocity power above 0.114 h/Mpc than the constructed 12% stress field. Use the archived survey particle velocity mesh and real virial-selected central halo positions to test the fitting support at that measured spectrum. Rescale the existing physical aperture positions to the 200 h^-1 Mpc cube. The velocities and phases come from Sahyadri. When building the injected response, retain only the longitudinal modes within the stated maximum wavenumber.
+
+Compare a field cut at 0.182 with a field containing measured modes through 0.24 h/Mpc. Fit the wider field both at the original 0.182 cutoff and at the extended 0.24 cutoff. Keep the hidden halo response and angular-shape projection unchanged. The numerical test uses a controlled injected halo signal, while the high/low band ratios describe a real simulated field. The source has a smaller volume and a slightly earlier epoch than the two main FLAMINGO samples.

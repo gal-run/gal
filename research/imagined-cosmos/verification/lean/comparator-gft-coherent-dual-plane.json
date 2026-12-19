@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualPlane",
+ "solution_module": "SolutionGftCoherentDualPlane",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualPlane.dual_chirp_sign",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.transverse_gaussian_square",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.dual_gaussian_real_part",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.dual_gaussian_imaginary_part",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.transverse_projected_square",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.two_relative_shifts_control_both_sources",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.relative_gaussian_budget",
+  "ImaginedCosmos.Census.GftCoherentDualPlane.resonance_bernoulli_lower"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

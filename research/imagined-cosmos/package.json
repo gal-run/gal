@@ -1,0 +1,42 @@
+{
+  "name": "imagined-cosmos",
+  "version": "0.1.0",
+  "license": "UNLICENSED",
+  "private": true,
+  "description": "Dependency-free TypeScript reference implementation of a Running Vacuum Model background, confronted with public DESI summary statistics. A reproduction, not a discovery.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint",
+    "test": "node --test tests/physics-regression.test.cjs tests/exact-fit.test.cjs tests/research-terminology.test.cjs tests/paper-simulation.test.cjs",
+    "eval": "node eval/eval.mjs && node eval/eval-exact.mjs",
+    "verify:desi": "node scripts/verify-desi-data.cjs",
+    "verify:union3": "node scripts/verify-union3-data.cjs"
+  },
+  "dependencies": {
+    "@tailwindcss/postcss": "^4",
+    "katex": "0.18.2",
+    "next": "16.4.5",
+    "react": "19.2.4",
+    "react-dom": "19.2.4",
+    "react-katex": "^3.1.0",
+    "tailwindcss": "^4"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.2.9",
+    "eslint-plugin-react-hooks": "7.0.1",
+    "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "overrides": {
+    "minimatch@>=7 <12": "11.0.10",
+    "katex": "0.18.2"
+  }
+}

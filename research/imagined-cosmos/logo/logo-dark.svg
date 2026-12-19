@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">a tuning fork whose two prongs enclose a fitted sine curve</title>
+  <defs>
+    <linearGradient id="g" x1="20" y1="0" x2="236" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#fffaeb"/>
+      <stop offset="0.3" stop-color="#cdffcd"/>
+      <stop offset="0.65" stop-color="#28ff5a"/>
+      <stop offset="1" stop-color="#0aaf46"/>
+    </linearGradient>
+  </defs>
+  <circle cx="128" cy="128" r="124" fill="#080808"/>
+  <circle cx="128" cy="128" r="121" fill="none" stroke="#f2fff4" stroke-width="3" stroke-opacity="0.9"/>
+  <path d="M20 128A108 30 0 0 1 236 128" transform="rotate(-20 128 128)" fill="none" stroke="url(#g)" stroke-width="3.5" stroke-opacity="0.45"/>
+  <g transform="translate(128 126) scale(1.7)" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+    <path stroke="#28ff5a" fill="none" stroke-width="5" d="M-14 -40V-4Q-14 8 0 8Q14 8 14 -4V-40"/>
+    <path stroke="#28ff5a" fill="none" stroke-width="5" d="M0 8V40"/>
+    <path stroke="#fffaeb" fill="none" stroke-width="3.4" d="M-38 -14C-30 -30 -22 -30 -14 -14S2 2 14 -14S30 -30 38 -14"/>
+    <circle fill="#cdffcd" cx="-38" cy="-14" r="3"/>
+    <circle fill="#cdffcd" cx="38" cy="-14" r="3"/>
+  </g>
+  <path d="M20 128A108 30 0 0 0 236 128" transform="rotate(-20 128 128)" fill="none" stroke="url(#g)" stroke-width="5" stroke-linecap="round"/>
+</svg>

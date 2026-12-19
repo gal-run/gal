@@ -1,0 +1,11 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+6911018f2c94052fa58e027df599c8d165e89a3007efbe729a2f5303309a500f  ClockFifth.lean
+'ClockFifth.fifth_is_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFifth.moment_differences' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFifth.fifth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFifth.fifth_match_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFifth.exceptional_relations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFifth.exceptional_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockFifth.exceptional_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClockFifth
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

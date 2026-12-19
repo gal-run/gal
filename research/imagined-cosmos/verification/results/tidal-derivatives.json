@@ -1,0 +1,169 @@
+{
+  "positive_horizons": "x,y>0; x!=y",
+  "qstar": "3*x**2*y**2/(x**2 + x*y + y**2)**2 - 1",
+  "fourth_radial_from_proper_time": "a**4*s + 7*a**3*j*v + 4*a**3*w**2 + 11*a**2*v**2*w + a*v**4",
+  "inner_control": {
+    "q": "-37/49",
+    "profiles": [
+      [
+        "43/18",
+        "1/3",
+        "-41/18"
+      ],
+      [
+        "43/18",
+        "1/3",
+        "-41/18"
+      ]
+    ]
+  },
+  "exact_controls": [
+    {
+      "inv1": "1",
+      "inv2": "2",
+      "q": "-6/5",
+      "q_star": "-37/49",
+      "dimensionless_snap_gap": "5886/12005"
+    },
+    {
+      "inv1": "1",
+      "inv2": "2",
+      "q": "-2/3",
+      "q_star": "-37/49",
+      "dimensionless_snap_gap": "-234/2401"
+    },
+    {
+      "inv1": "1",
+      "inv2": "2",
+      "q": "-11/20",
+      "q_star": "-37/49",
+      "dimensionless_snap_gap": "-5427/24010"
+    },
+    {
+      "inv1": "1",
+      "inv2": "2",
+      "q": "0",
+      "q_star": "-37/49",
+      "dimensionless_snap_gap": "-1998/2401"
+    },
+    {
+      "inv1": "1",
+      "inv2": "2",
+      "q": "-37/49",
+      "q_star": "-37/49",
+      "dimensionless_snap_gap": "0"
+    },
+    {
+      "inv1": "1",
+      "inv2": "7",
+      "q": "-6/5",
+      "q_star": "-1034/1083",
+      "dimensionless_snap_gap": "2719744/5864445"
+    },
+    {
+      "inv1": "1",
+      "inv2": "7",
+      "q": "-2/3",
+      "q_star": "-1034/1083",
+      "dimensionless_snap_gap": "-212992/390963"
+    },
+    {
+      "inv1": "1",
+      "inv2": "7",
+      "q": "-11/20",
+      "q_star": "-1034/1083",
+      "dimensionless_snap_gap": "-4488704/5864445"
+    },
+    {
+      "inv1": "1",
+      "inv2": "7",
+      "q": "0",
+      "q_star": "-1034/1083",
+      "dimensionless_snap_gap": "-2117632/1172889"
+    },
+    {
+      "inv1": "1",
+      "inv2": "7",
+      "q": "-1034/1083",
+      "q_star": "-1034/1083",
+      "dimensionless_snap_gap": "0"
+    },
+    {
+      "inv1": "1/3",
+      "inv2": "2",
+      "q": "-6/5",
+      "q_star": "-1741/1849",
+      "dimensionless_snap_gap": "1638854/3418801"
+    },
+    {
+      "inv1": "1/3",
+      "inv2": "2",
+      "q": "-2/3",
+      "q_star": "-1741/1849",
+      "dimensionless_snap_gap": "-5230750/10256403"
+    },
+    {
+      "inv1": "1/3",
+      "inv2": "2",
+      "q": "-11/20",
+      "q_star": "-1741/1849",
+      "dimensionless_snap_gap": "-4966983/6837602"
+    },
+    {
+      "inv1": "1/3",
+      "inv2": "2",
+      "q": "0",
+      "q_star": "-1741/1849",
+      "dimensionless_snap_gap": "-5971630/3418801"
+    },
+    {
+      "inv1": "1/3",
+      "inv2": "2",
+      "q": "-1741/1849",
+      "q_star": "-1741/1849",
+      "dimensionless_snap_gap": "0"
+    },
+    {
+      "inv1": "5/4",
+      "inv2": "1/2",
+      "q": "-6/5",
+      "q_star": "-407/507",
+      "dimensionless_snap_gap": "-690802/1285245"
+    },
+    {
+      "inv1": "5/4",
+      "inv2": "1/2",
+      "q": "-2/3",
+      "q_star": "-407/507",
+      "dimensionless_snap_gap": "15778/85683"
+    },
+    {
+      "inv1": "5/4",
+      "inv2": "1/2",
+      "q": "-11/20",
+      "q_star": "-407/507",
+      "dimensionless_snap_gap": "879109/2570490"
+    },
+    {
+      "inv1": "5/4",
+      "inv2": "1/2",
+      "q": "0",
+      "q_star": "-407/507",
+      "dimensionless_snap_gap": "279202/257049"
+    },
+    {
+      "inv1": "5/4",
+      "inv2": "1/2",
+      "q": "-407/507",
+      "q_star": "-407/507",
+      "dimensionless_snap_gap": "0"
+    }
+  ],
+  "forecast": {
+    "q": "-11/20",
+    "delta_b_over_H2": "1/100",
+    "min_snap_separation": "7/1500",
+    "max_single_statistic_sigma_for_three_sigma": "7/4500",
+    "scope": "Prospective sensitivity with conditional exact lower-derivative matching; q and the one-percent shift are illustrative design inputs. A survey test needs the joint nuisance covariance."
+  }
+}

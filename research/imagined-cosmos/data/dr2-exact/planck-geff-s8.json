@@ -1,0 +1,92 @@
+[
+ {
+  "nu": -0.03,
+  "sigma8": 0.7973925861063267,
+  "Omega_m_gravitating": 0.30232512439887865,
+  "S8_gravitating": 0.8004766834776869,
+  "Omega_m_actual_cdm_baryon": 0.3099637136428571,
+  "S8_actual": 0.8105260804839219,
+  "H0": 67.087866,
+  "delta_m2logpost": 4.165599999998449
+ },
+ {
+  "nu": -0.01,
+  "sigma8": 0.7990928778382506,
+  "Omega_m_gravitating": 0.30169297677317464,
+  "S8_gravitating": 0.8013444485627,
+  "Omega_m_actual_cdm_baryon": 0.3033111455523143,
+  "S8_actual": 0.8034906311838212,
+  "H0": 67.860491,
+  "delta_m2logpost": 1.3249999999989086
+ },
+ {
+  "nu": 0.0,
+  "sigma8": 0.8005573988949823,
+  "Omega_m_gravitating": 0.3016902647566663,
+  "S8_gravitating": 0.8028094877570122,
+  "Omega_m_actual_cdm_baryon": 0.3003062364080335,
+  "S8_actual": 0.8009658943785181,
+  "H0": 68.220714,
+  "delta_m2logpost": 0.0
+ },
+ {
+  "nu": 0.01,
+  "sigma8": 0.8014849407040741,
+  "Omega_m_gravitating": 0.3020800250768081,
+  "S8_gravitating": 0.8042586558037603,
+  "Omega_m_actual_cdm_baryon": 0.2976890297923014,
+  "S8_actual": 0.7983919596662841,
+  "H0": 68.564223,
+  "delta_m2logpost": -0.5164000000004307
+ },
+ {
+  "nu": 0.02,
+  "sigma8": 0.8027619532364759,
+  "Omega_m_gravitating": 0.3018805014350573,
+  "S8_gravitating": 0.8052740144490759,
+  "Omega_m_actual_cdm_baryon": 0.2944881573681278,
+  "S8_actual": 0.7953532699704354,
+  "H0": 68.95436,
+  "delta_m2logpost": -0.9584000000013475
+ },
+ {
+  "nu": 0.03,
+  "sigma8": 0.8040100351860228,
+  "Omega_m_gravitating": 0.30176967550297495,
+  "S8_gravitating": 0.8063779430692263,
+  "Omega_m_actual_cdm_baryon": 0.2913761719586737,
+  "S8_actual": 0.792369697840671,
+  "H0": 69.32173,
+  "delta_m2logpost": 0.11559999999917636
+ },
+ {
+  "nu": 0.05,
+  "sigma8": 0.8096304484648204,
+  "Omega_m_gravitating": 0.30228158766943,
+  "S8_gravitating": 0.8127033550233517,
+  "Omega_m_actual_cdm_baryon": 0.2858571904873566,
+  "S8_actual": 0.7903159844787512,
+  "H0": 70.113304,
+  "delta_m2logpost": -1.8389999999999418
+ },
+ {
+  "nu": 0.07,
+  "sigma8": 0.8056027617811421,
+  "Omega_m_gravitating": 0.3004905348505881,
+  "S8_gravitating": 0.8062611198187355,
+  "Omega_m_actual_cdm_baryon": 0.27818055852938894,
+  "S8_actual": 0.7757534334448658,
+  "H0": 71.059947,
+  "delta_m2logpost": 2.173399999999674
+ },
+ {
+  "nu": 0.1,
+  "sigma8": 0.810435088632523,
+  "Omega_m_gravitating": 0.30172510347798387,
+  "S8_gravitating": 0.8127618891012545,
+  "Omega_m_actual_cdm_baryon": 0.270318938683728,
+  "S8_actual": 0.7693002002081553,
+  "H0": 72.259007,
+  "delta_m2logpost": 7.851999999998952
+ }
+]

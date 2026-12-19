@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftUniformShape",
+ "solution_module": "SolutionGftUniformShape",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftUniformShape.coherent_cosine_bias",
+  "ImaginedCosmos.Census.GftUniformShape.coherent_cosine_closure",
+  "ImaginedCosmos.Census.GftUniformShape.cosine_square_factor",
+  "ImaginedCosmos.Census.GftUniformShape.triangle_second_large",
+  "ImaginedCosmos.Census.GftUniformShape.two_largest_normalized",
+  "ImaginedCosmos.Census.GftUniformShape.uniform_shape_band_errors",
+  "ImaginedCosmos.Census.GftUniformShape.complete_spin_shell_powers",
+  "ImaginedCosmos.Census.GftUniformShape.lower_shape_transfer_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

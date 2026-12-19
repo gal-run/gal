@@ -1,0 +1,323 @@
+{
+  "convention": "h=H_J^2, chi=dh/dV; the benchmark holds instantaneous tensor F fixed. Finite-source shifts keep action potentials fixed.",
+  "tests": [
+    {
+      "name": "constant tensor Planck mass",
+      "planck_coupling": [
+        0.0
+      ],
+      "energy_hessian": [
+        [
+          1.0
+        ]
+      ],
+      "eigenvalues": [
+        1.0
+      ],
+      "susceptibility": 0.3333333333333333,
+      "relative_to_Einstein": 1.0,
+      "finite_sources": [
+        {
+          "shift": 0.001,
+          "jordan": 0.33333333333333826,
+          "einstein": 0.33333333333333826,
+          "quadratic_reconstruction": 0.3333333333333333
+        },
+        {
+          "shift": 0.0001,
+          "jordan": 0.33333333333315784,
+          "einstein": 0.3333333333332966,
+          "quadratic_reconstruction": 0.3333333333333333
+        },
+        {
+          "shift": 1e-05,
+          "jordan": 0.3333333333327415,
+          "einstein": 0.33333333333135373,
+          "quadratic_reconstruction": 0.3333333333333333
+        }
+      ]
+    },
+    {
+      "name": "stable single field",
+      "planck_coupling": [
+        0.5
+      ],
+      "energy_hessian": [
+        [
+          0.6
+        ]
+      ],
+      "eigenvalues": [
+        0.6
+      ],
+      "susceptibility": 0.5,
+      "relative_to_Einstein": 1.5,
+      "finite_sources": [
+        {
+          "shift": 0.001,
+          "jordan": 0.5000000000000004,
+          "einstein": 0.5000000000000143,
+          "quadratic_reconstruction": 0.5000000000000075
+        },
+        {
+          "shift": 0.0001,
+          "jordan": 0.49999999999980616,
+          "einstein": 0.49999999999980616,
+          "quadratic_reconstruction": 0.4999999999998675
+        },
+        {
+          "shift": 1e-05,
+          "jordan": 0.5000000000018878,
+          "einstein": 0.49999999999772443,
+          "quadratic_reconstruction": 0.4999999999991147
+        }
+      ]
+    },
+    {
+      "name": "unstable partial screening",
+      "planck_coupling": [
+        0.5
+      ],
+      "energy_hessian": [
+        [
+          -0.6
+        ]
+      ],
+      "eigenvalues": [
+        -0.6
+      ],
+      "susceptibility": 0.16666666666666663,
+      "relative_to_Einstein": 0.4999999999999999,
+      "finite_sources": [
+        {
+          "shift": 0.001,
+          "jordan": 0.16666666666667607,
+          "einstein": 0.1666666666666483,
+          "quadratic_reconstruction": 0.1666666666666597
+        },
+        {
+          "shift": 0.0001,
+          "jordan": 0.1666666666667871,
+          "einstein": 0.16666666666650953,
+          "quadratic_reconstruction": 0.16666666666659052
+        },
+        {
+          "shift": 1e-05,
+          "jordan": 0.16666666666637076,
+          "einstein": 0.16666666666498298,
+          "quadratic_reconstruction": 0.16666666666885388
+        }
+      ]
+    },
+    {
+      "name": "exact screening",
+      "planck_coupling": [
+        0.5
+      ],
+      "energy_hessian": [
+        [
+          -0.3
+        ]
+      ],
+      "eigenvalues": [
+        -0.3
+      ],
+      "susceptibility": -5.551115123125783e-17,
+      "relative_to_Einstein": -1.6653345369377348e-16,
+      "finite_sources": [
+        {
+          "shift": 0.001,
+          "jordan": 0.0,
+          "einstein": -1.3877787807814457e-14,
+          "quadratic_reconstruction": 7.382983113757291e-15
+        },
+        {
+          "shift": 0.0001,
+          "jordan": 0.0,
+          "einstein": -1.3877787807814457e-13,
+          "quadratic_reconstruction": -1.7424950371491832e-13
+        },
+        {
+          "shift": 1e-05,
+          "jordan": 0.0,
+          "einstein": 0.0,
+          "quadratic_reconstruction": 4.778955009498986e-13
+        }
+      ]
+    },
+    {
+      "name": "stable three-field mixing",
+      "planck_coupling": [
+        0.5,
+        -0.2,
+        0.3
+      ],
+      "energy_hessian": [
+        [
+          2.0,
+          0.3,
+          -0.1
+        ],
+        [
+          0.3,
+          0.8,
+          0.2
+        ],
+        [
+          -0.1,
+          0.2,
+          1.5
+        ]
+      ],
+      "eigenvalues": [
+        0.6718598172202561,
+        1.5524369579240889,
+        2.075703224855655
+      ],
+      "susceptibility": 0.46877906081601234,
+      "relative_to_Einstein": 1.406337182448037,
+      "finite_sources": [
+        {
+          "shift": 0.001,
+          "jordan": 0.46877906081603526,
+          "einstein": 0.46877906081603526,
+          "quadratic_reconstruction": 0.4687790608160179
+        },
+        {
+          "shift": 0.0001,
+          "jordan": 0.4687790608157161,
+          "einstein": 0.46877906081599363,
+          "quadratic_reconstruction": 0.4687790608159958
+        },
+        {
+          "shift": 1e-05,
+          "jordan": 0.46877906081377313,
+          "einstein": 0.4687790608151609,
+          "quadratic_reconstruction": 0.4687790608142741
+        }
+      ]
+    },
+    {
+      "name": "indefinite two-field mixing",
+      "planck_coupling": [
+        0.45,
+        0.2
+      ],
+      "energy_hessian": [
+        [
+          -0.6,
+          0.2
+        ],
+        [
+          0.2,
+          1.2
+        ]
+      ],
+      "eigenvalues": [
+        -0.6219544457292887,
+        1.2219544457292888
+      ],
+      "susceptibility": 0.23701754385964907,
+      "relative_to_Einstein": 0.7110526315789472,
+      "finite_sources": [
+        {
+          "shift": 0.001,
+          "jordan": 0.2370175438596578,
+          "einstein": 0.23701754385961615,
+          "quadratic_reconstruction": 0.2370175438596337
+        },
+        {
+          "shift": 0.0001,
+          "jordan": 0.23701754385985208,
+          "einstein": 0.2370175438597133,
+          "quadratic_reconstruction": 0.23701754385970705
+        },
+        {
+          "shift": 1e-05,
+          "jordan": 0.2370175438581867,
+          "einstein": 0.23701754385679893,
+          "quadratic_reconstruction": 0.23701754385990648
+        }
+      ]
+    }
+  ],
+  "condensates": [
+    {
+      "b": 1.0,
+      "w": -9.0,
+      "field": 3.1622776601683795,
+      "energy_hessian_over_H_E_squared": -3.380281690140845,
+      "jordan_growth": 0.8728214619184572,
+      "einstein_growth": 0.8728214619184573,
+      "growing_mode_efolds": 1.1457096824842103,
+      "nonlinear_trajectories": [
+        {
+          "displacement": 1e-07,
+          "measured_growth_exponent": 0.872821093914909
+        },
+        {
+          "displacement": -1e-07,
+          "measured_growth_exponent": 0.8728218212318449
+        }
+      ]
+    },
+    {
+      "b": 1.0,
+      "w": 0.0,
+      "field": 1.0,
+      "energy_hessian_over_H_E_squared": -3.0,
+      "jordan_growth": 0.7912878474779199,
+      "einstein_growth": 0.7912878474779199,
+      "growing_mode_efolds": 1.2637626158259734,
+      "nonlinear_trajectories": [
+        {
+          "displacement": 1e-07,
+          "measured_growth_exponent": 0.7912873577275588
+        },
+        {
+          "displacement": -1e-07,
+          "measured_growth_exponent": 0.7912883302018013
+        }
+      ]
+    },
+    {
+      "b": 1.0,
+      "w": 0.5,
+      "field": 0.7071067811865476,
+      "energy_hessian_over_H_E_squared": -2.6666666666666665,
+      "jordan_growth": 0.7173557826083451,
+      "einstein_growth": 0.7173557826083452,
+      "growing_mode_efolds": 1.3940084184781292,
+      "nonlinear_trajectories": [
+        {
+          "displacement": 1e-07,
+          "measured_growth_exponent": 0.717355467598485
+        },
+        {
+          "displacement": -1e-07,
+          "measured_growth_exponent": 0.7173560902030177
+        }
+      ]
+    },
+    {
+      "b": 1.0,
+      "w": 0.9,
+      "field": 0.3162277660168379,
+      "energy_hessian_over_H_E_squared": -1.4117647058823528,
+      "jordan_growth": 0.41357380466036703,
+      "einstein_growth": 0.4135738046603672,
+      "growing_mode_efolds": 2.4179481116344266,
+      "nonlinear_trajectories": [
+        {
+          "displacement": 1e-07,
+          "measured_growth_exponent": 0.41357392173535407
+        },
+        {
+          "displacement": -1e-07,
+          "measured_growth_exponent": 0.41357368106180326
+        }
+      ]
+    }
+  ],
+  "scope": "Classical constant-field, positive kinetic metric and positive tensor Planck mass. Quantum-state response, derivative couplings and rolling backgrounds require separate analysis."
+}

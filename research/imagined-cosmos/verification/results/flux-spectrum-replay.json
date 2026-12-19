@@ -1,0 +1,37 @@
+{
+  "cases": [
+    {
+      "result": "flux-spectrum.json",
+      "sha256": "41f5b921c145504f5d7108e4231d41dd25b0b16f6dbeedeeb37efddbb23ff90f",
+      "identical_bytes": true
+    },
+    {
+      "result": "flux-dynamics.json",
+      "sha256": "74fa386fffdff9495272383cf1e1c84442b92b7dd0e7365c27c7da583e5a126e",
+      "identical_bytes": true
+    },
+    {
+      "result": "flux-electroweak.json",
+      "sha256": "2e8f3619c508731215de93c2ee4f20d5f313af5bf7939cce75155579769af17f",
+      "identical_bytes": true
+    },
+    {
+      "result": "flux-rational.json",
+      "sha256": "b1ef2da85a4a6638a2221f4db7baf02503eede44e0ecd75625fc6be3389ddcd2",
+      "identical_bytes": true
+    }
+  ],
+  "exact_rational_crosscheck": [
+    {
+      "benchmark": "high",
+      "coverage_fraction": "1247043843401799788137848682393850289099220653806384287245800497406001/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "needed": 49
+    },
+    {
+      "benchmark": "low",
+      "coverage_fraction": "4098458275952652673013819138534479201760026400240001/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "needed": 21
+    }
+  ],
+  "independent_team_replication": false
+}

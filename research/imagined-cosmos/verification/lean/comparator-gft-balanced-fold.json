@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftBalancedFold",
+ "solution_module": "SolutionGftBalancedFold",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftBalancedFold.fold_transverse_factor",
+  "ImaginedCosmos.Census.GftBalancedFold.fold_longitudinal_factor",
+  "ImaginedCosmos.Census.GftBalancedFold.shell_fold_coefficient_powers",
+  "ImaginedCosmos.Census.GftBalancedFold.gaussian_fold_rescaling_power",
+  "ImaginedCosmos.Census.GftBalancedFold.semiclassical_flux_cutoff_margins",
+  "ImaginedCosmos.Census.GftBalancedFold.one_twenty_fourth_cutoff_error",
+  "ImaginedCosmos.Census.GftBalancedFold.positive_fold_energy_error_integral",
+  "ImaginedCosmos.Census.GftBalancedFold.compact_spectral_band_shell_exponent"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

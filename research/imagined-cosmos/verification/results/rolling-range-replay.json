@@ -1,0 +1,17 @@
+{
+  "inputs": {
+    "inputs/rolling-LYAUTO.txt.gz": "a970932ad01dd1d2bddd330cc296b572ea2478ebe356c7c39c4eb5793fc543ad",
+    "inputs/rolling-LYxQSO.txt.gz": "3f3bb654622a21ea3164f8eb21570c34d39e11b330f88d18287485320a715fe7",
+    "inputs/rolling-ap-inputs.json": "f11b0244545d861a70404d059475cf323298b80c86da185eead259ad734f8851",
+    "python/rolling_ap.py": "b75bbc30f8687d41477c1b470d93e067a15bdfcaf2e5d6d596f239710b9a21e6",
+    "python/rolling_range.py": "4e82e233725cfc45d7f45677d820e6747904c0e9a41d14d14a4710fdde0c9aca",
+    "results/holonomy-response.json": "0ed74f683aa7be324f7ffe2815809670be41320dd73a24f422935840b1ad70b1"
+  },
+  "numpy": "2.5.5",
+  "outputs": {
+    "results/rolling-ap.json": "305b048e39aab688523f6a669fd11c99536eb179399bbf244207556f7cfd22c4",
+    "results/rolling-range.json": "40769e2ff2ea632f6f0a46d724e28c16e7ee582efec06942b124d6aa2036c0eb"
+  },
+  "python": "3.12.3",
+  "scipy": "1.18.1"
+}

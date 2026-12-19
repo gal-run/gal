@@ -1,0 +1,239 @@
+{
+  "kernel_max_error": 2.2412627309620348e-14,
+  "pressure_cases": [
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": -2.8516047000219755e-06,
+      "h_eV": 0.05,
+      "log_derivative": 4.0801845423948786e-33,
+      "massless_sixth": 0.0,
+      "neutral": 3.7173852290804534e-34,
+      "value": 3.7173852290804534e-34
+    },
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": -4.8854380810192255e-05,
+      "h_eV": 0.19,
+      "log_derivative": 6.562022392021708e-29,
+      "massless_sixth": 0.0,
+      "neutral": 1.1431390186297768e-29,
+      "value": 1.1431390186297768e-29
+    },
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 4.995943497901757e-05,
+      "h_eV": 0.25,
+      "log_derivative": 2.7712355641427493e-28,
+      "massless_sixth": 0.0,
+      "neutral": 5.204114319802362e-29,
+      "value": 5.204114319802362e-29
+    },
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 0.10126592636025566,
+      "h_eV": 1,
+      "log_derivative": 1.5843135308110941e-25,
+      "massless_sixth": 0.0,
+      "neutral": 3.64652815147419e-26,
+      "value": 3.64652815147419e-26
+    },
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 1095.6894114461059,
+      "h_eV": 10,
+      "log_derivative": 2.021266951575007e-21,
+      "massless_sixth": 0.0,
+      "neutral": 5.00753704776861e-22,
+      "value": 5.00753704776861e-22
+    },
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 10966132.74738694,
+      "h_eV": 100,
+      "log_derivative": 2.0722034119630057e-17,
+      "massless_sixth": 0.0,
+      "neutral": 5.17571822752231e-18,
+      "value": 5.17571822752231e-18
+    },
+    {
+      "charged": 0.0,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 128452646.67169972,
+      "h_eV": 185,
+      "log_derivative": 2.4303801949831046e-16,
+      "massless_sixth": 0.0,
+      "neutral": 6.072908378885902e-17,
+      "value": 6.072908378885902e-17
+    },
+    {
+      "charged": 7.381992895853093e-41,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 1096622710286784.2,
+      "h_eV": 10000.0,
+      "log_derivative": 2.0779193764952547e-09,
+      "massless_sixth": 0.0,
+      "neutral": 5.194750209240769e-10,
+      "value": 5.194750209240769e-10
+    },
+    {
+      "charged": 394108839.44103104,
+      "charged_current_at_physical_phases": 0.0,
+      "free": -1.2812560704411244e+22,
+      "h_eV": 500000.0,
+      "log_derivative": 2075503668.3979037,
+      "massless_sixth": 0.0,
+      "neutral": 0.0032462709537724632,
+      "value": 394108839.44427735
+    },
+    {
+      "charged": 189825132210.37958,
+      "charged_current_at_physical_phases": 0.0,
+      "free": -7.984234361799316e+23,
+      "h_eV": 1940000.0,
+      "log_derivative": 791501841537.6229,
+      "massless_sixth": 0.0,
+      "neutral": 0.5943521636989613,
+      "value": 189825132210.9739
+    },
+    {
+      "charged": 9098259802410.771,
+      "charged_current_at_physical_phases": 0.0,
+      "free": 1.4765682017380684e+26,
+      "h_eV": 5000000.0,
+      "log_derivative": 36725808650941.73,
+      "massless_sixth": 0.0,
+      "neutral": 11.33813097007192,
+      "value": 9098259802422.11
+    }
+  ],
+  "scheme": "Subtract decompactified vacuum and use fixed, measured pole masses. The finite double-winding term is the one-insertion weak energy; a single vacuum line renormalizes poles. Periodic neutral Majorana fields, antiperiodic charged sector, no background chemical potential.",
+  "tests": [
+    {
+      "max_absolute_error": 5.35682609381638e-15,
+      "phase": 0.0,
+      "y": 0.019
+    },
+    {
+      "max_absolute_error": 1.2628786905111156e-14,
+      "phase": 0.37,
+      "y": 0.019
+    },
+    {
+      "max_absolute_error": 3.594347042223944e-15,
+      "phase": 3.141592653589793,
+      "y": 0.019
+    },
+    {
+      "max_absolute_error": 6.869504964868156e-15,
+      "phase": 5.4,
+      "y": 0.019
+    },
+    {
+      "max_absolute_error": 2.1371793224034263e-15,
+      "phase": 0.0,
+      "y": 0.075
+    },
+    {
+      "max_absolute_error": 7.452372052796363e-15,
+      "phase": 0.37,
+      "y": 0.075
+    },
+    {
+      "max_absolute_error": 2.2412627309620348e-14,
+      "phase": 3.141592653589793,
+      "y": 0.075
+    },
+    {
+      "max_absolute_error": 7.015221736850208e-15,
+      "phase": 5.4,
+      "y": 0.075
+    },
+    {
+      "max_absolute_error": 3.747002708109903e-15,
+      "phase": 0.0,
+      "y": 0.5
+    },
+    {
+      "max_absolute_error": 6.8833827526759706e-15,
+      "phase": 0.37,
+      "y": 0.5
+    },
+    {
+      "max_absolute_error": 1.609823385706477e-14,
+      "phase": 3.141592653589793,
+      "y": 0.5
+    },
+    {
+      "max_absolute_error": 7.799316747991725e-15,
+      "phase": 5.4,
+      "y": 0.5
+    },
+    {
+      "max_absolute_error": 1.2705114738054135e-14,
+      "phase": 0.0,
+      "y": 2
+    },
+    {
+      "max_absolute_error": 6.38378239159465e-16,
+      "phase": 0.37,
+      "y": 2
+    },
+    {
+      "max_absolute_error": 1.0685896612017132e-14,
+      "phase": 3.141592653589793,
+      "y": 2
+    },
+    {
+      "max_absolute_error": 5.918876500032866e-15,
+      "phase": 5.4,
+      "y": 2
+    },
+    {
+      "max_absolute_error": 1.361249708873441e-15,
+      "phase": 0.0,
+      "y": 12
+    },
+    {
+      "max_absolute_error": 6.628917114661834e-15,
+      "phase": 0.37,
+      "y": 12
+    },
+    {
+      "max_absolute_error": 1.5633009481114818e-15,
+      "phase": 3.141592653589793,
+      "y": 12
+    },
+    {
+      "max_absolute_error": 8.726031778660132e-15,
+      "phase": 5.4,
+      "y": 12
+    },
+    {
+      "max_absolute_error": 1.5181468096012843e-29,
+      "phase": 0.0,
+      "y": 70
+    },
+    {
+      "max_absolute_error": 1.4154097852358352e-29,
+      "phase": 0.37,
+      "y": 70
+    },
+    {
+      "max_absolute_error": 1.5181468096012843e-29,
+      "phase": 3.141592653589793,
+      "y": 70
+    },
+    {
+      "max_absolute_error": 9.635569646889744e-30,
+      "phase": 5.4,
+      "y": 70
+    }
+  ],
+  "weak_constant_eVminus2": 1.1663787e-23
+}

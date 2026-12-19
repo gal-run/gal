@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeDarkDim",
+ "solution_module": "SolutionDarkDim",
+ "theorem_names": [
+  "ImaginedCosmos.Census.DarkDim.dd_input_free",
+  "ImaginedCosmos.Census.DarkDim.dd_product",
+  "ImaginedCosmos.Census.DarkDim.dd_bij",
+  "ImaginedCosmos.Census.DarkDim.dd_sensitivity"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

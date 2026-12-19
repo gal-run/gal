@@ -1,0 +1,20 @@
+{
+  "inputs/core-local-catalog.json": "7bf609d3bc382eecc4bcb1c163b3ef86162a0a407fc7bf781acfe1f40053b9f0",
+  "inputs/core-local-group.json": "ea5960e52f986d1f19c82bd024724121343fc653042fbc3083c5c9fab5f42807",
+  "python/collapse_background.py": "c901b48443a116b6de0b6bfc1979a06704bae2f360edee68958aafb762f50682",
+  "python/collapse_environment.py": "84d4cba3f7825c0fd98f1d8a6ea07b62efc51bb6df921f01efb45ddc9221f1a9",
+  "python/collapse_harmonics.py": "2637b22a1e1d19862e3899416e651cf19fbd22d0791575678b8b9dd1634c87b9",
+  "python/collapse_radial.py": "8847b5be7f4aa02eba8bf7406fb393509598b9dcf1385f2ae58b04c01eb34630",
+  "python/collapse_return.py": "78f43b1bfa2752a02e32dabaec4e927f61eb7d845086f0a0040ff636a97cfdf9",
+  "python/core_catalog.py": "537d5887351a709ec46194b0104e891b59e666b78303b433cc55b48b6b2c6779",
+  "python/core_halo.py": "2e424216853102c5bf6ebd296d65a62ed236d3de651a20477def362ada8793a9",
+  "python/core_initial.py": "cd4aaae3ca0140b0bd7c5c5b7adc1a525e3c9597545a53cf1da1c706b11e7dce",
+  "python/core_lightcone.py": "677a700f7b46cfa4ddd7118509ab4734e5887897af865506589faa0eb0826b72",
+  "python/core_sphere.py": "0326bf3bd89d049221fe3f60154ae72deada69461e90b698f2b072b263ac10be",
+  "results/collapse-environment.json": "63d6f14ea0c17afb2a20a470471252369d9f2a2a7d10bcfa04892811be2e8677",
+  "results/collapse-return.json": "348c1e5bd33665851bc8d2f2b481a5d626615bef8bb598f2b9fddf64eef8d56e",
+  "results/core-catalog-check.json": "1a7e0440069b977a50d7e084dcb1a4260d71e52753f0dad7adbbee82c5f385cc",
+  "results/core-frame.json": "289819e989df1b22a5fc1f1cb8267e9ba8fbcbaed9f94e214a7df9b05a8ce267",
+  "results/core-halo.json": "4b08046872687df390f3fa2f5dfc3b0b94e63388c84545d85356c8dda675d923",
+  "results/core-turnaround.json": "5ca60db3614650fcdd38b76be22d9afb21e27fc5bc647976760da23a7ad4cddc"
+}

@@ -1,0 +1,81 @@
+{
+  "symbolic": {
+    "degree": 2,
+    "leading_coefficient_in_clock_variables": "64*H**2*a**10*(q + 1)"
+  },
+  "sample": {
+    "universes": 2000,
+    "seed": 20261201,
+    "digits": 50,
+    "worst_root_error": 8.59093396941384e-47,
+    "worst_rebuild_residual": 2.121814169877399e-44,
+    "two_admissible_vacua": 667,
+    "fraction": 0.3335,
+    "of_which_q_in_exceptional_band": 83,
+    "of_which_q_outside_band": 584,
+    "q_range_with_two": [
+      -0.9963731339071953,
+      35.49081173250331
+    ]
+  },
+  "integration": {
+    "universes": 40,
+    "digits": 60,
+    "tolerance": 1e-06,
+    "worst_root_error": 1.0422062214134743e-13
+  },
+  "forecast": {
+    "fiducial": {
+      "a": 1.0,
+      "H": 1.0,
+      "m": 0.3,
+      "k": 0.0,
+      "b": 0.69,
+      "g": 0.03,
+      "x": 1.0
+    },
+    "clock": {
+      "q": -0.56,
+      "j": 0.99,
+      "s": -0.2592
+    },
+    "both_roots": [
+      0.705,
+      0.69
+    ],
+    "sensitivities": {
+      "q": {
+        "db_dtheta": -4.6875,
+        "sigma_alone_for_sigma_b_0_1": 0.021333333333333333
+      },
+      "j": {
+        "db_dtheta": 0.5681818181818182,
+        "sigma_alone_for_sigma_b_0_1": 0.176
+      },
+      "s": {
+        "db_dtheta": -0.5681818181818182,
+        "sigma_alone_for_sigma_b_0_1": 0.176
+      },
+      "m": {
+        "db_dtheta": 3.534090909090909,
+        "sigma_alone_for_sigma_b_0_1": 0.028295819935691316
+      },
+      "k": {
+        "db_dtheta": -3.409090909090909,
+        "sigma_alone_for_sigma_b_0_1": 0.02933333333333333
+      },
+      "H": {
+        "db_dtheta": -0.7404545454545455,
+        "sigma_alone_for_sigma_b_0_1": 0.13505217925107427
+      }
+    },
+    "measured_pantheon_sigma_s": [
+      457.11304129888765,
+      512.7976511902554
+    ],
+    "required_sigma_s": 0.176,
+    "usable_with_measured_snap": false,
+    "snap_precision_shortfall_factor": 2597.2331891982253
+  },
+  "scope": "Homogeneous Li-Miao optical equation with dust and curvature known and horizon coupling, horizon length and vacuum unknown."
+}

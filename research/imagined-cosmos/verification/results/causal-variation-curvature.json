@@ -1,0 +1,174 @@
+{
+ "unit": "COSMOS-CAUSAL-VARIATION-CURVATURE-20261204",
+ "versions": {
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1"
+ },
+ "item_p": {
+  "published": {
+   "omega_lambda": 0.73,
+   "omega_b": 0.0423,
+   "t_cmb": 2.725,
+   "zeta": 0.5,
+   "h": 0.704,
+   "omega_k": [
+    -0.0055,
+    -0.0056
+   ]
+  },
+  "cases": {
+   "h_0.704": {
+    "omega_r": 8.43582649153942e-05,
+    "omega_k": -0.005537889391901405
+   },
+   "h_0.680": {
+    "omega_r": 9.041804892800172e-05,
+    "omega_k": -0.005541615468453885
+   },
+   "h_0.720": {
+    "omega_r": 8.065066709935958e-05,
+    "omega_k": -0.005535538428617768
+   },
+   "without_radiation": {
+    "omega_r": 0.0,
+    "omega_k": -0.005428391885828631
+   }
+  },
+  "holds": true
+ },
+ "item1_item2": {
+  "inputs": {
+   "omega_r": 9.221201640703901e-05,
+   "omega_lambda": 0.6847,
+   "omega_b": 0.049301692328524445
+  },
+  "measured": {
+   "planck_bao": [
+    0.0007,
+    0.0019
+   ],
+   "planck": [
+    -0.0106,
+    0.0065
+   ]
+  },
+  "by_zeta": {
+   "0.35": {
+    "omega_k": -0.004458345538742666,
+    "sigma_planck_bao": -2.714918704601403,
+    "sigma_planck": 0.944869917116513
+   },
+   "0.50": {
+    "omega_k": -0.0063668727013149054,
+    "sigma_planck_bao": -3.719406684902582,
+    "sigma_planck": 0.6512503536438607
+   },
+   "0.65": {
+    "omega_k": -0.008274102875064533,
+    "sigma_planck_bao": -4.723212039507649,
+    "sigma_planck": 0.35783032691314876
+   }
+  },
+  "two_sigma_floor": -0.0031,
+  "largest_zeta_within_two_sigma_of_planck_bao": 0.24330391463253984
+ },
+ "item3_response": {
+  "relative_step": 0.0001,
+  "rows": [
+   {
+    "a": 0.1,
+    "formula": 0.00014750287122739303,
+    "finite_difference": 0.00014750287117577698,
+    "relative_difference": 3.4993252739923264e-10
+   },
+   {
+    "a": 0.3,
+    "formula": 0.003938752101856575,
+    "finite_difference": 0.003938752101574862,
+    "relative_difference": 7.152345382621661e-11
+   },
+   {
+    "a": 0.5,
+    "formula": 0.017262956161729664,
+    "finite_difference": 0.01726295616281447,
+    "relative_difference": 6.284006648371587e-11
+   },
+   {
+    "a": 0.8,
+    "formula": 0.05957395570808269,
+    "finite_difference": 0.05957395571281522,
+    "relative_difference": 7.943967705870136e-11
+   },
+   {
+    "a": 1.0,
+    "formula": 0.09983274409395283,
+    "finite_difference": 0.0998327441058812,
+    "relative_difference": 1.1948342315548643e-10
+   }
+  ],
+  "agrees": true
+ },
+ "item4_table": {
+  "zeta": 0.5,
+  "omega_b": 0.049301692328524445,
+  "rows": [
+   {
+    "omega_lambda": 0.5,
+    "omega_k": -0.006118485727545755,
+    "minus_two_omega_k_over_zeta_omega_b": 0.49641182187215
+   },
+   {
+    "omega_lambda": 0.55,
+    "omega_k": -0.006172058761824532,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5007583691607737
+   },
+   {
+    "omega_lambda": 0.6,
+    "omega_k": -0.0062341449790993975,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5057956175262984
+   },
+   {
+    "omega_lambda": 0.65,
+    "omega_k": -0.0063074081640831425,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5117396881270033
+   },
+   {
+    "omega_lambda": 0.7,
+    "omega_k": -0.006395887798062458,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5189183166730359
+   },
+   {
+    "omega_lambda": 0.75,
+    "omega_k": -0.006506093876433932,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5278596793862758
+   },
+   {
+    "omega_lambda": 0.8,
+    "omega_k": -0.006649418044702638,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5394880159807812
+   },
+   {
+    "omega_lambda": 0.8500000000000001,
+    "omega_k": -0.006848293750179594,
+    "minus_two_omega_k_over_zeta_omega_b": 0.555623421974696
+   },
+   {
+    "omega_lambda": 0.9,
+    "omega_k": -0.007155919087400659,
+    "minus_two_omega_k_over_zeta_omega_b": 0.5805820246264012
+   }
+  ]
+ },
+ "matter_only_ratio": {
+  "value": 0.07777777777777778,
+  "exact": "7/90",
+  "difference": 0.0
+ },
+ "verdict": "disfavoured by the measured curvature over the authors' range of zeta_b",
+ "numerics": {
+  "quadratures": 40565,
+  "largest_quadrature_error_estimate": 7.144745385721305e-11,
+  "warnings": []
+ }
+}

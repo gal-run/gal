@@ -1,0 +1,131 @@
+{
+  "units": {
+    "rho100_J_m3": 1.6881692556555721e-09,
+    "rad_J_m3_K4": 7.565733250280007e-16,
+    "hubble100_Mpc": 2997.92458,
+    "Mpc_m": 3.085677581491367e+22
+  },
+  "omega_gamma": 2.4729027417213634e-05,
+  "masers": {
+    "NGC4258": {
+      "D_lower_Mpc": 7.576,
+      "omega_k_positive_upper": 156589.08048160505,
+      "photon_y_max": 56268.09617126412,
+      "baryon_y_max": 4674998.670894315,
+      "mixed_y_max": 55930.49479464572,
+      "photon_T_max_eV": 13.215332954503767,
+      "mixed_T_max_eV": 13.136042647891447,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 1.7464502509839326e-08,
+      "energy_fraction_for_actual_hot_bounce_upper": 3.0500884791618414e-16,
+      "entropy_growth_for_actual_hot_bounce_lower": 433277035888.98236,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999825354975
+    },
+    "NGC4258_three_quoted_errors": {
+      "D_lower_Mpc": 7.240589803375031,
+      "omega_k_positive_upper": 171432.64156466082,
+      "photon_y_max": 58950.57131733651,
+      "baryon_y_max": 5378278.951048182,
+      "mixed_y_max": 58628.382077274015,
+      "photon_T_max_eV": 13.836662234069028,
+      "mixed_T_max_eV": 13.761039155435945,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 1.9145322177971208e-08,
+      "energy_fraction_for_actual_hot_bounce_upper": 3.665433612983162e-16,
+      "entropy_growth_for_actual_hot_bounce_lower": 377490460748.1862,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999808546778
+    },
+    "tracking_low": {
+      "D_lower_Mpc": 6.7,
+      "omega_k_positive_upper": 200212.7820754773,
+      "photon_y_max": 63707.00083334915,
+      "baryon_y_max": 6281185.320014974,
+      "mixed_y_max": 63384.74549773137,
+      "photon_T_max_eV": 14.953073952946953,
+      "mixed_T_max_eV": 14.877435360607162,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 2.235944206423006e-08,
+      "energy_fraction_for_actual_hot_bounce_upper": 4.999446494236605e-16,
+      "entropy_growth_for_actual_hot_bounce_lower": 299094589174.7207,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999776405579
+    },
+    "tracking_high": {
+      "D_lower_Mpc": 8.1,
+      "omega_k_positive_upper": 136984.48083170515,
+      "photon_y_max": 52628.03661648111,
+      "baryon_y_max": 4089699.382943877,
+      "mixed_y_max": 52290.50571117889,
+      "photon_T_max_eV": 12.360415118928463,
+      "mixed_T_max_eV": 12.281141363469825,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 1.527798619122353e-08,
+      "energy_fraction_for_actual_hot_bounce_upper": 2.3341686205921685e-16,
+      "entropy_growth_for_actual_hot_bounce_lower": 529542510763.11176,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999847220138
+    },
+    "NGC5765b": {
+      "D_lower_Mpc": 112.2,
+      "omega_k_positive_upper": 713.9300989899128,
+      "photon_y_max": 3799.3502370186898,
+      "baryon_y_max": 21314.527511267737,
+      "mixed_y_max": 3475.7900244180487,
+      "photon_T_max_eV": 0.8923294337194344,
+      "mixed_T_max_eV": 0.8163368867647143,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 7.962518182820467e-11,
+      "energy_fraction_for_actual_hot_bounce_upper": 6.340169581174655e-21,
+      "entropy_growth_for_actual_hot_bounce_lower": 1407422029166152.0,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999999203748
+    },
+    "NGC5765b_lower_reported": {
+      "D_lower_Mpc": 107.10000000000001,
+      "omega_k_positive_upper": 783.5423308642127,
+      "photon_y_max": 3985.405280891123,
+      "baryon_y_max": 24581.7201839753,
+      "mixed_y_max": 3675.4042339037214,
+      "photon_T_max_eV": 0.9354397337511164,
+      "mixed_T_max_eV": 0.8626774231658246,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 8.750474954803596e-11,
+      "energy_fraction_for_actual_hot_bounce_upper": 7.657081193464499e-21,
+      "entropy_growth_for_actual_hot_bounce_lower": 1221666206895568.2,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999999124952
+    },
+    "NGC6264": {
+      "D_lower_Mpc": 132.1,
+      "omega_k_positive_upper": 515.033846618399,
+      "photon_y_max": 3227.0030022217793,
+      "baryon_y_max": 15376.439666171043,
+      "mixed_y_max": 2906.1003727829657,
+      "photon_T_max_eV": 0.7579058475648793,
+      "mixed_T_max_eV": 0.6825374704102344,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 5.7442127377303816e-11,
+      "energy_fraction_for_actual_hot_bounce_upper": 3.2995979976303965e-21,
+      "entropy_growth_for_actual_hot_bounce_lower": 2296964200212173.5,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.9999999999425578
+    },
+    "NGC6264_lower_reported": {
+      "D_lower_Mpc": 114.8,
+      "omega_k_positive_upper": 681.9580020523632,
+      "photon_y_max": 3718.0915120508653,
+      "baryon_y_max": 21394.76084870159,
+      "mixed_y_max": 3409.026977587,
+      "photon_T_max_eV": 0.8726968247800052,
+      "mixed_T_max_eV": 0.8001543289849109,
+      "energy_fraction_at_fixed_BBN_scale_factor_upper": 7.61599747981103e-11,
+      "energy_fraction_for_actual_hot_bounce_upper": 5.800341761248797e-21,
+      "entropy_growth_for_actual_hot_bounce_lower": 1504561042610213.5,
+      "other_null_enthalpy_over_photon_enthalpy_upper": -0.99999999992384
+    }
+  },
+  "acoustic": {
+    "galaxy_y_floor": 15.1772,
+    "radius_upper_at_galaxy_Mpc": 4158.361716776673,
+    "baryons_only_radius_upper_Mpc": 4204.69872597379,
+    "conservative_radius_upper_Mpc": 4260.473967158527,
+    "grid_min_dm_over_rd": 31.3628,
+    "grid_peak_dm_over_rd": 37.763371428571425,
+    "rd_upper_at_grid_peak_Mpc": 110.11627297743057,
+    "rd_upper_any_grid_ray_Mpc": 135.8448214814534,
+    "standard_rd_Mpc": 147.09,
+    "standard_rd_three_sigma_low_Mpc": 146.31,
+    "all_grid_DM_min_standard_three_sigma_Mpc": 4588.6912680000005,
+    "example_independent_DM_Mpc": 5500,
+    "example_max_sigma_Mpc_for_three_sigma": 413.1753442804911,
+    "census_likelihood_extrapolated": false
+  }
+}

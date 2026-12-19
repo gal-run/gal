@@ -1,0 +1,209 @@
+{
+  "backgrounds": [
+    {
+      "label": "octic",
+      "central_squared_rate": 0.858310546875,
+      "doubled_volume_rate": 0.875,
+      "richardson": 0.858310613572664,
+      "screens": [
+        {
+          "h": 0.08,
+          "frequency_contrast": 0.00047762595179512424,
+          "recovered": 0.8502753529732565,
+          "recovered_via_covariances": 0.8502753528702846,
+          "uncorrected_noise": 0.9670226593884453
+        },
+        {
+          "h": 0.04,
+          "frequency_contrast": 0.00011856432913548431,
+          "recovered": 0.856314832869585,
+          "recovered_via_covariances": 0.8563148246526933,
+          "uncorrected_noise": -0.9547467297456866
+        },
+        {
+          "h": 0.02,
+          "frequency_contrast": 2.9589334253676824e-05,
+          "recovered": 0.8578124199882144,
+          "recovered_via_covariances": 0.8578127207200686,
+          "uncorrected_noise": -0.029429784339864814
+        },
+        {
+          "h": 0.01,
+          "frequency_contrast": 7.39411284217395e-06,
+          "recovered": 0.8581860651765516,
+          "recovered_via_covariances": 0.8581916702168314,
+          "uncorrected_noise": -0.001800598354016905
+        }
+      ],
+      "checks": {
+        "radial_agreement": 9.769962616701378e-15,
+        "wronskian_error": 4.440892098500626e-16,
+        "source_gain_error": 2.6302904299058127e-11
+      }
+    },
+    {
+      "label": "matched-0.02",
+      "central_squared_rate": 0.854591015625,
+      "doubled_volume_rate": 0.8620833333333332,
+      "richardson": 0.854591079294357,
+      "screens": [
+        {
+          "h": 0.08,
+          "frequency_contrast": 0.0004797647827227136,
+          "recovered": 0.846484755398367,
+          "recovered_via_covariances": 0.8464847551682022,
+          "uncorrected_noise": 0.9615515713527226
+        },
+        {
+          "h": 0.04,
+          "frequency_contrast": 0.00011908409708744072,
+          "recovered": 0.852577264060681,
+          "recovered_via_covariances": 0.8525772566871697,
+          "uncorrected_noise": -0.9675917589068765
+        },
+        {
+          "h": 0.02,
+          "frequency_contrast": 2.971835178644522e-05,
+          "recovered": 0.8540883627861106,
+          "recovered_via_covariances": 0.8540885506268648,
+          "uncorrected_noise": -0.029552148578833315
+        },
+        {
+          "h": 0.01,
+          "frequency_contrast": 7.426309601599179e-06,
+          "recovered": 0.8544654001672953,
+          "recovered_via_covariances": 0.8544659384443319,
+          "uncorrected_noise": -0.0018074882637024198
+        }
+      ],
+      "checks": {
+        "radial_agreement": 1.9095836023552692e-14,
+        "wronskian_error": 6.661338147750939e-16,
+        "source_gain_error": 1.643546410079466e-11
+      }
+    },
+    {
+      "label": "matched-0.04",
+      "central_squared_rate": 0.8508714843749998,
+      "doubled_volume_rate": 0.8491666666666666,
+      "richardson": 0.8508715472306146,
+      "screens": [
+        {
+          "h": 0.08,
+          "frequency_contrast": 0.00048192378076555853,
+          "recovered": 0.842692539693012,
+          "recovered_via_covariances": 0.8426925410318554,
+          "uncorrected_noise": 0.9560962497418712
+        },
+        {
+          "h": 0.04,
+          "frequency_contrast": 0.00011960849929137929,
+          "recovered": 0.8488392905976735,
+          "recovered_via_covariances": 0.8488392675317655,
+          "uncorrected_noise": -0.9808370735492016
+        },
+        {
+          "h": 0.02,
+          "frequency_contrast": 2.9848502906049124e-05,
+          "recovered": 0.8503642042577192,
+          "recovered_via_covariances": 0.850364733870695,
+          "uncorrected_noise": -0.029675661417550226
+        },
+        {
+          "h": 0.01,
+          "frequency_contrast": 7.4587881885301854e-06,
+          "recovered": 0.8507447114873907,
+          "recovered_via_covariances": 0.8507396373174239,
+          "uncorrected_noise": -0.0018144369444038743
+        }
+      ],
+      "checks": {
+        "radial_agreement": 3.813616089587413e-14,
+        "wronskian_error": 6.661338147750939e-16,
+        "source_gain_error": 2.7148838732671265e-11
+      }
+    },
+    {
+      "label": "signed-matched-at-two",
+      "central_squared_rate": 0.8585336343750001,
+      "doubled_volume_rate": 0.8750000000000001,
+      "richardson": 0.8585337003119035,
+      "screens": [
+        {
+          "h": 0.08,
+          "frequency_contrast": 0.00047750542679908525,
+          "recovered": 0.8504899671489239,
+          "recovered_via_covariances": 0.8504899688395277,
+          "uncorrected_noise": 0.9673295176798025
+        },
+        {
+          "h": 0.04,
+          "frequency_contrast": 0.00011853374211112655,
+          "recovered": 0.8565358005213642,
+          "recovered_via_covariances": 0.8565358047372271,
+          "uncorrected_noise": -0.9540313102304278
+        },
+        {
+          "h": 0.02,
+          "frequency_contrast": 2.9581659355348844e-05,
+          "recovered": 0.8580349775881381,
+          "recovered_via_covariances": 0.8580343556733665,
+          "uncorrected_noise": -0.029422904468318422
+        },
+        {
+          "h": 0.01,
+          "frequency_contrast": 7.392192370281325e-06,
+          "recovered": 0.8584090196309621,
+          "recovered_via_covariances": 0.8583965843128423,
+          "uncorrected_noise": -0.0018002096683915388
+        }
+      ],
+      "checks": {
+        "radial_agreement": 1.1102230246251565e-14,
+        "wronskian_error": 4.440892098500626e-16,
+        "source_gain_error": 1.0085976498430682e-10
+      }
+    }
+  ],
+  "controls": [
+    {
+      "k": 1,
+      "adjusted_state_error": 1.3877787807814457e-16,
+      "compensated_gravity_error": 1.1102230246251565e-16,
+      "unadjusted_gravity_difference": 0.0010480450877423664,
+      "source": [
+        [
+          2.0991408694134006,
+          0.4318158720358924
+        ],
+        [
+          0.4318158720358922,
+          0.8010729398127664
+        ]
+      ]
+    },
+    {
+      "k": 3,
+      "adjusted_state_error": 4.440892098500626e-16,
+      "compensated_gravity_error": 1.7763568394002505e-15,
+      "unadjusted_gravity_difference": 0.006436434215171261,
+      "source": [
+        [
+          2.096652226875741,
+          0.4471957721488541
+        ],
+        [
+          0.44719577214885525,
+          0.808471732650527
+        ]
+      ]
+    }
+  ],
+  "precision": {
+    "h": 0.04,
+    "absolute_contrast_shift": 1.0441701558949745e-06,
+    "total_contrast_standard_error_for_three_sigma": 3.4805671863165816e-07,
+    "per_cross_ratio_standard_error_if_independent_and_prediction_exact": 2.461132659819836e-07
+  },
+  "observational_status": "Synthetic multi-epoch transfer; no matching measured strain covariances or physical bounce units supplied."
+}

@@ -1,0 +1,36 @@
+{
+  "foreground_floor_m": 3.085677581491367e+16,
+  "first_high_redshift": 0.821,
+  "last_high_redshift": 0.9511,
+  "mean_early_contrast": 0.25341383610206236,
+  "mean_guard_contrast": 0.538366674810554,
+  "covariance": [
+    [
+      0.0012168387037037036,
+      -0.00018939611111111113
+    ],
+    [
+      -0.0001893961111111111,
+      0.0052085898
+    ]
+  ],
+  "outer_weights": [
+    0.4,
+    0.6
+  ],
+  "interior_margin_mag": 0.052114772409672154,
+  "boundary_low_denominator": 0.2163200299892929,
+  "boundary_tol_m": 28997420489.823696,
+  "boundary_margin_mag": 0.17432550364978505,
+  "certificate_k": 1.3039956818421647,
+  "independent_margin_mag": 0.17432550364978505,
+  "outer_threshold_mag": 7.037262800957037e-09,
+  "early_threshold_mag": 6.549454037753806e-06,
+  "rectangle_d2": 117.23551333622714,
+  "ellipsoid_d2": 63.69073975156447,
+  "numerical_rectangle_d2": 117.23551333622714,
+  "first_high_min_guaranteed_gap_m": 2491554412895694.5,
+  "minimum_sufficient_foreground_m": 3338072665976.631,
+  "all_cases_excluded_at_foreground_floor": true,
+  "scope": "All monotone flat trajectories for the supplied negative-vacuum benchmark; Gaussian published 40-bin representative-redshift likelihood and independent absolute foreground floor. The support direction was derived after earlier projections within the same simultaneous ellipsoid."
+}

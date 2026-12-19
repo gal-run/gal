@@ -1,0 +1,68 @@
+{
+  "designs": {
+    "small_phase_boxes": {
+      "assumed_continuous_coverage": [
+        0.2,
+        1.4
+      ],
+      "low_z_squared_weight": 0.07554988302781214,
+      "high_z_squared_weight": 0.2266962390886326,
+      "covered_squared_weight": 0.6977538778835553,
+      "minimum_unrestricted_full_domain_rms": 0.0006656240871716005,
+      "zero_at_k0_smooth_witness_rms": 0.0008432986283243596,
+      "zero_at_k0_smooth_witness_maximum": 0.021312676866186823,
+      "witness_shift": 0.0003659395909392169,
+      "width_z": 0.15,
+      "witness_multiplier": 0.0020252779398170166,
+      "mode_attenuation_spline": "Cubic interpolation of archived psi versus z; project onto k\u00b2 and k\u2074 using the original k\u00b2 dk weights, taper over 0.15 in z beyond the calibrated interval."
+    },
+    "only_above_1_4": {
+      "assumed_continuous_coverage": [
+        0.05,
+        1.4
+      ],
+      "low_z_squared_weight": 0.0,
+      "high_z_squared_weight": 0.2266962390886326,
+      "covered_squared_weight": 0.7733037609113674,
+      "minimum_unrestricted_full_domain_rms": 0.0007685767465745086,
+      "zero_at_k0_smooth_witness_rms": 0.0008995532882090456,
+      "zero_at_k0_smooth_witness_maximum": 0.003680006024314152,
+      "witness_shift": 0.000365939590939217,
+      "width_z": 0.15,
+      "witness_multiplier": 0.0022261206703722575,
+      "mode_attenuation_spline": "Cubic interpolation of archived psi versus z; project onto k\u00b2 and k\u2074 using the original k\u00b2 dk weights, taper over 0.15 in z beyond the calibrated interval.",
+      "separable_quadratic": {
+        "alpha": 0.0044261760422163845,
+        "analytic_max_abs_log_response": 0.0044261760422163845,
+        "actual_fractional_velocity_at_peak": 0.004435986027628742,
+        "witness_shift": 0.00036593959093921707,
+        "refined_continuum_shift": 0.000365979447002034,
+        "continuum_normalized_alpha": 0.004425694020748174,
+        "full_domain_rms": 0.00209332948648878,
+        "turn_on_redshift": 1.4,
+        "saturation_redshift": 1.55,
+        "k_pivot_h_mpc": 0.1,
+        "formula": "delta ln b = alpha (k/0.10)^2 [1-cos(pi clip((z-1.4)/0.15,0,1))]/2"
+      }
+    },
+    "base_particle_epochs": {
+      "assumed_continuous_coverage": [
+        0.1,
+        2.25
+      ],
+      "low_z_squared_weight": 0.011032856215232832,
+      "high_z_squared_weight": 0.0,
+      "covered_squared_weight": 0.9889671437847671,
+      "minimum_unrestricted_full_domain_rms": 0.0034838979011167837,
+      "zero_at_k0_smooth_witness_rms": 0.006311192256609223,
+      "zero_at_k0_smooth_witness_maximum": 2.1323064559398937,
+      "witness_shift": 0.00036593959093921696,
+      "width_z": 0.15,
+      "witness_multiplier": 0.8105259816985096,
+      "mode_attenuation_spline": "Cubic interpolation of archived psi versus z; project onto k\u00b2 and k\u2074 using the original k\u00b2 dk weights, taper over 0.15 in z beyond the calibrated interval."
+    }
+  },
+  "quadrature_max_absolute_change": 1.454392162258955e-14,
+  "source": "https://abacussummit.readthedocs.io/en/latest/simulations.html",
+  "interpretation": "Survey-forecast weight support, not measured cosmic information or an observed bias. Perfect continuous calibration on each listed interval is a best case for the discrete particle outputs. The example field is an allowed smooth quadratic-plus-quartic relative tracer response."
+}

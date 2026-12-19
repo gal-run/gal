@@ -1,0 +1,74 @@
+{
+  "boundary_condition": "Product-framed periodic neutral spinor. A smooth spin disk induces bounding antiperiodic spin on its boundary. No central Standard Model gauge transformation can change the sign of a gauge-neutral fermion.",
+  "common_phase_flip_count": 0,
+  "flux": "On an open disk Stokes gives boundary angle equal to the integrated curvature modulo the appropriate period. Integral flux quantization compares closed surfaces with allowed charge/colour bundles. A nonzero boundary angle alone does not prohibit a smooth connection. Defects, extra gauge groups and non-disk decays are unclassified.",
+  "neutral_singlet_phase_for_every_center": "1",
+  "quotient_classes": [
+    {
+      "center_compensated_period_in_electron_turns": 6,
+      "compensating_color_triality": 0,
+      "electron_minima_per_fixed_color_period": 6,
+      "fixed_color_period_in_electron_turns": 6,
+      "quotient_order": 1
+    },
+    {
+      "center_compensated_period_in_electron_turns": 3,
+      "compensating_color_triality": 0,
+      "electron_minima_per_fixed_color_period": 3,
+      "fixed_color_period_in_electron_turns": 3,
+      "quotient_order": 2
+    },
+    {
+      "center_compensated_period_in_electron_turns": 2,
+      "compensating_color_triality": 2,
+      "electron_minima_per_fixed_color_period": 6,
+      "fixed_color_period_in_electron_turns": 6,
+      "quotient_order": 3
+    },
+    {
+      "center_compensated_period_in_electron_turns": 1,
+      "compensating_color_triality": 1,
+      "electron_minima_per_fixed_color_period": 3,
+      "fixed_color_period_in_electron_turns": 3,
+      "quotient_order": 6
+    }
+  ],
+  "representations": {
+    "H": [
+      0,
+      1,
+      3
+    ],
+    "L": [
+      0,
+      1,
+      -3
+    ],
+    "N": [
+      0,
+      0,
+      0
+    ],
+    "Q": [
+      1,
+      1,
+      1
+    ],
+    "d": [
+      1,
+      0,
+      -2
+    ],
+    "e": [
+      0,
+      0,
+      -6
+    ],
+    "u": [
+      1,
+      0,
+      4
+    ]
+  },
+  "weight_convention": "color triality, weak doublet parity, integer 6Y"
+}

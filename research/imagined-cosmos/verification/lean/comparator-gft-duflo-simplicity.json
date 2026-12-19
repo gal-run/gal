@@ -1,0 +1,31 @@
+{
+ "challenge_module": "ChallengeGftDufloSimplicity",
+ "solution_module": "SolutionGftDufloSimplicity",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftDufloSimplicity.four_face_closed_reduction",
+  "ImaginedCosmos.Census.GftDufloSimplicity.spin_one_full_closed_volume_value",
+  "ImaginedCosmos.Census.GftDufloSimplicity.chiral_zero_volume_square_negative",
+  "ImaginedCosmos.Census.GftDufloSimplicity.half_beta_simplicity_channels",
+  "ImaginedCosmos.Census.GftDufloSimplicity.simplicity_determinant_factor_2_positive",
+  "ImaginedCosmos.Census.GftDufloSimplicity.simplicity_determinant_factor_4_positive",
+  "ImaginedCosmos.Census.GftDufloSimplicity.simplicity_determinant_factor_6_positive",
+  "ImaginedCosmos.Census.GftDufloSimplicity.generic_chiral_volume_zero_labels",
+  "ImaginedCosmos.Census.GftDufloSimplicity.nonzero_phase_preserves_diagonal_kernel"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftDufloSimplicity.p2",
+  "ImaginedCosmos.Census.GftDufloSimplicity.p4",
+  "ImaginedCosmos.Census.GftDufloSimplicity.p6",
+  "ImaginedCosmos.Census.GftDufloSimplicity.volumeLabel"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

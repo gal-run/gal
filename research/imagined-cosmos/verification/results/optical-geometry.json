@@ -1,0 +1,52 @@
+{
+  "kernel_width_m": 100000000.0,
+  "kernel_scale_m": 0.054033281337271824,
+  "Hstar_radius_m": 1.6819324844959704e+26,
+  "scale_factor_min": 0.3828044252191555,
+  "uniform_eta": 4.403369272202138e-18,
+  "minorant_inflation": 3.00490819644737e-17,
+  "low_denominator_floor": 0.2619602002773001,
+  "low_radius_error_m": 21609549786.138626,
+  "total_distance_error_m": 21809549786.138626,
+  "contrast_mag": 0.289755159703768,
+  "sigma_mag": 0.029776364757104722,
+  "normal_z": 9.731045480782928,
+  "simultaneous_radius": 7.9806478278122555,
+  "lower_simultaneous_mag": 0.05212047898483477,
+  "minimum_high_distance_m": 3338072665976.6294,
+  "outer_gap": [
+    {
+      "z": 0.821,
+      "outer_weight": 0.40682356864548164,
+      "lower_mag": 0.1686177408638324,
+      "min_outer_to_high": 1.0807457793983608
+    },
+    {
+      "z": 0.9511,
+      "outer_weight": 0.39762014187985084,
+      "lower_mag": -0.03759855430846992,
+      "min_outer_to_high": 0.9828342651343975
+    }
+  ],
+  "low_z": [
+    0.2558,
+    0.2762,
+    0.2972,
+    0.3215,
+    0.3453,
+    0.3708,
+    0.4049,
+    0.4355,
+    0.4738
+  ],
+  "high_z": [
+    0.821,
+    0.9511
+  ],
+  "hypotheses": [
+    "Literal distances at the tabulated redshifts; same absolute magnitude and distance duality",
+    "Spatial flatness, positive horizon radius, negative benchmark vacuum, fixed positive coupling, nonnegative dust, monotone expansion",
+    "One foreground absolute distance exceeding both W and the derived high-distance floor, and a right interval of W at each high point up to z=1.6123"
+  ],
+  "sigma_policy": "Forty-dimensional Gaussian ellipsoid, directional support computed with all systematics. No Gaussian assumption for the separate foreground-distance citation."
+}

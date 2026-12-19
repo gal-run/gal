@@ -1,0 +1,55 @@
+{
+  "cases": [
+    {
+      "program": "observer_scales",
+      "result": "rolling-scales.json",
+      "replay_sha256": "2c767c32f75208ca474e6e9f3fe58226e53b457678efeb2b2a37be364e29605b",
+      "committed_sha256": "2c767c32f75208ca474e6e9f3fe58226e53b457678efeb2b2a37be364e29605b",
+      "identical_bytes": true
+    },
+    {
+      "program": "rolling_background",
+      "result": "rolling-background.json",
+      "replay_sha256": "0ad14d443a957b705ae80cdb8eafbaa45936f3b37a3f3b349d1ec88e9c0dc616",
+      "committed_sha256": "0ad14d443a957b705ae80cdb8eafbaa45936f3b37a3f3b349d1ec88e9c0dc616",
+      "identical_bytes": true
+    },
+    {
+      "program": "radion_radius",
+      "result": "rolling-radius.json",
+      "replay_sha256": "a63136cf8e97f07465be07e0670843c54edc2aca0b3a40c5a93097fbc774ae9c",
+      "committed_sha256": "a63136cf8e97f07465be07e0670843c54edc2aca0b3a40c5a93097fbc774ae9c",
+      "identical_bytes": true
+    },
+    {
+      "program": "radion_checks",
+      "result": "rolling-screen.json",
+      "replay_sha256": "5abe24732c42a69587fd32192fcdfb08aa7de07eb2289176a48aba7b2bfb292f",
+      "committed_sha256": "5abe24732c42a69587fd32192fcdfb08aa7de07eb2289176a48aba7b2bfb292f",
+      "identical_bytes": true
+    },
+    {
+      "program": "radion_sum_rule",
+      "result": "rolling-sumrule.json",
+      "replay_sha256": "06ecafec56d1d26952ad2650bd7e1e25898d499b6d983949b5a634d8468d066d",
+      "committed_sha256": "06ecafec56d1d26952ad2650bd7e1e25898d499b6d983949b5a634d8468d066d",
+      "identical_bytes": true
+    },
+    {
+      "program": "horizon_supernova",
+      "result": "rolling-supernova.json",
+      "replay_sha256": "eb55236967a240f7bdc60a67e4cddfdf0daaefe79a175b73a9f5948906c9edec",
+      "committed_sha256": "eb55236967a240f7bdc60a67e4cddfdf0daaefe79a175b73a9f5948906c9edec",
+      "identical_bytes": true
+    },
+    {
+      "program": "event_horizon",
+      "result": "rolling-event.json",
+      "replay_sha256": "47ca92a55d1f575f02ef315a298cc4c4846b1cd949d325d1d59f9908abbdfe5d",
+      "committed_sha256": "47ca92a55d1f575f02ef315a298cc4c4846b1cd949d325d1d59f9908abbdfe5d",
+      "identical_bytes": true
+    }
+  ],
+  "independent_physics_checks": "current and metric constraint against reduced flow; high-precision polylog plus raw Bessel; direct finite-density response and charge; independent horizon quadrature",
+  "empirical_external_replication": false
+}

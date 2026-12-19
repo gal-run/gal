@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftScalarPlaneSlices",
+ "solution_module": "SolutionGftScalarPlaneSlices",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.plane_cross_normal",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.plane_height_phase",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.convex_path_lower",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.convex_path_upper",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.ladder_center_square",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.product_deficit_bound",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.rotor_height_phase",
+  "ImaginedCosmos.Census.GftScalarPlaneSlices.shifted_slice_support"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,100 @@
+{
+  "cases": [
+    {
+      "transition_time": 0.35,
+      "original": {
+        "volume": 6.237621731723072,
+        "integrated_R": 8.554579609857177,
+        "weighted_stress_trace": -0.5428836006928378,
+        "average_curvature": 1.3714489236098757,
+        "freely_falling_tides": [
+          0.3348014309486,
+          -0.6162637196957645,
+          0.13076922654950798
+        ],
+        "independent_quadrature_error": 1.9539925233402755e-14
+      },
+      "shifted": {
+        "volume": 6.237621731723102,
+        "integrated_R": 8.554579609856702,
+        "weighted_stress_trace": -3.66288360069273,
+        "average_curvature": 1.371448923609793,
+        "freely_falling_tides": [
+          0.3348014309485998,
+          -0.6162637196957645,
+          0.13076922654950798
+        ],
+        "independent_quadrature_error": 4.725109192804666e-13
+      },
+      "largest_shift_change_in_geometry_or_integrals": 4.742872761198669e-13
+    },
+    {
+      "transition_time": 0.85,
+      "original": {
+        "volume": 8.320081098996402,
+        "integrated_R": 12.155933532097702,
+        "weighted_stress_trace": -0.6593461005606303,
+        "average_curvature": 1.461035461969715,
+        "freely_falling_tides": [
+          0.34871155050111674,
+          -0.6162637196957645,
+          0.13075998361620014
+        ],
+        "independent_quadrature_error": 5.968558980384842e-13
+      },
+      "shifted": {
+        "volume": 8.320081098996384,
+        "integrated_R": 12.155933532097945,
+        "weighted_stress_trace": -3.77934610056067,
+        "average_curvature": 1.4610354619697472,
+        "freely_falling_tides": [
+          0.34871155050111674,
+          -0.6162637196957645,
+          0.13075998361620014
+        ],
+        "independent_quadrature_error": 8.402167850363185e-13
+      },
+      "largest_shift_change_in_geometry_or_integrals": 2.433608869978343e-13
+    },
+    {
+      "transition_time": 1.35,
+      "original": {
+        "volume": 10.256176956064843,
+        "integrated_R": 16.14459938646509,
+        "weighted_stress_trace": -0.8063745206729945,
+        "average_curvature": 1.574134246671535,
+        "freely_falling_tides": [
+          0.34871794579827936,
+          -0.6162637196957645,
+          0.11077353229503126
+        ],
+        "independent_quadrature_error": 2.5224267119483557e-13
+      },
+      "shifted": {
+        "volume": 10.256176956064817,
+        "integrated_R": 16.14459938646545,
+        "weighted_stress_trace": -3.926374520673049,
+        "average_curvature": 1.5741342466715744,
+        "freely_falling_tides": [
+          0.34871794579827936,
+          -0.6162637196957645,
+          0.11077353229503126
+        ],
+        "independent_quadrature_error": 1.1013412404281553e-13
+      },
+      "largest_shift_change_in_geometry_or_integrals": 3.623767952376511e-13
+    }
+  ],
+  "fixed_affine_fluxes_per_pair": true,
+  "mean_curvature_depends_on_transition_time": true,
+  "human_scale_comparison": {
+    "reference_m": 1.0,
+    "Planck_length_m": 1.616255e-35,
+    "particle_horizon_m_approx": 4.4e+26,
+    "smaller_decades": 34.79149011858855,
+    "larger_decades": 26.643452676486188,
+    "logarithmic_midpoint_m": 8.432984050737912e-05,
+    "Lambda_lP_squared": 2.846e-122
+  },
+  "physical_scope": "Conserved phenomenological transition fluid on a finite slab. Boundary fluxes reconstructed once per reference trajectory. Comparing transition epochs changes those boundary fluxes. The continuous shift leaves each fixed-sector trajectory invariant in the affine theory."
+}

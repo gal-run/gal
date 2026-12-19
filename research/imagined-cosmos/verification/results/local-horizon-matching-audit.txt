@@ -1,0 +1,6 @@
+'HorizonMatching.fixed_metric_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMatching.finite_counterterm_independent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMatching.constant_curvature_requires_running' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMatching.positive_form_null_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMatching.stationary_clock_no_screening' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMatching.finite_threshold_slope' depends on axioms: [propext, Classical.choice, Quot.sound]

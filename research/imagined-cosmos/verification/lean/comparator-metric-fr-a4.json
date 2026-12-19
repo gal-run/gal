@@ -1,0 +1,35 @@
+{
+ "challenge_module": "ChallengeMetricFRA4",
+ "solution_module": "SolutionMetricFRA4",
+ "theorem_names": [
+  "ImaginedCosmos.Census.MetricFR.metric_weyl_action_density_identity",
+  "ImaginedCosmos.Census.MetricFR.affine_lagrangian_actual_principal_coefficients",
+  "ImaginedCosmos.Census.MetricFR.exact_curvature_coordinate_kinetic_normalization",
+  "ImaginedCosmos.Census.MetricFR.matter_conformal_factor_inverts_metric_factor",
+  "ImaginedCosmos.Census.MetricFR.scalaron_mass_normalized_matter_coupling",
+  "ImaginedCosmos.Census.MetricFR.scalaron_mass_normalized_matter_coupling_square",
+  "ImaginedCosmos.Census.MetricFR.yukawa_force_ratio_is_actual_radial_derivative",
+  "ImaginedCosmos.Census.MetricFR.metric_scalaron_unscreened_force_bounds",
+  "ImaginedCosmos.Census.MetricFR.fR_derived_principal_coefficients_satisfy_existing_A4",
+  "ImaginedCosmos.Census.MetricFR.hs_fixed_action_positive_branch_satisfies_A4",
+  "ImaginedCosmos.Census.MetricFR.scalaron_massless_force_matches_existing_A4"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.MetricFR.matterConformalFactor",
+  "ImaginedCosmos.Census.MetricFR.massNormalizedMatterCoupling",
+  "ImaginedCosmos.Census.MetricFR.affineKineticLagrangian",
+  "ImaginedCosmos.Census.MetricFR.curvatureKineticNormalization",
+  "ImaginedCosmos.Census.MetricFR.yukawaPotential",
+  "ImaginedCosmos.Census.MetricFR.yukawaForceRatio"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "unit": "COSMOS-CAUSAL-VARIATION-CURVATURE-20261204",
+ "registration": "private record monorepo#5404 comment 7424581864",
+ "amendments": [
+  "private record monorepo#5404 comment 7427637901"
+ ],
+ "files": {
+  "causal_variation_curvature.py": "55d9116970350c13fb53443c5dc4bf51a7bc16e7372ece42bd96bde2dc2e5937",
+  "causal_variation_curvature_checks.py": "163f6439ac19617188e351dccc45c9699daee4490b74f58b7bd3567f618cd4f0",
+  "causal_variation_curvature_identities.py": "62a2831615b81dfb34701880272f0279397310fd062893943ecef28a6424172e",
+  "CausalVariationCurvature.lean": "6fe69203233890399e96af045e78895ec5db4155ae61afe0d9b4f8e2d67c1fa1",
+  "causal_variation_curvature_replay.sh": "5cb4ccb412313227648541cdc6e151fa2a460204b1410b9be53da0394da88bfa"
+ },
+ "runs": {
+  "reported": {
+   "start": "2026-12-04 23:55:17 UTC",
+   "main_end": "2026-12-04 23:55:20 UTC",
+   "checks_end": "2026-12-04 23:56:48 UTC",
+   "end": "2026-12-04 23:56:48 UTC"
+  },
+  "lean": {
+   "start": "2026-12-04 23:55:27 UTC",
+   "end": "2026-12-04 23:55:38 UTC",
+   "theorems": 5,
+   "axiom_lines": [
+    "'CausalVariationCurvature.weight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalVariationCurvature.curvature_negative' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalVariationCurvature.curvature_linear' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalVariationCurvature.curvature_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalVariationCurvature.matter_only' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "pre_run_commits": [
+  "10d59144295d713cda548d01c0896f2aa256eb24"
+ ],
+ "pre_run_review": "three independent reviewers (derivation, numerics, registration) before the run; a delayed second set reported after it",
+ "data": "published Planck 2018 parameter values and curvature constraints; no Euclid or DESI data",
+ "paper": {
+  "whitepaper/mono-whitepaper.md": "aadfc020d883e3bd8fe06cfa6b55d319f6a577b21ec6f3d61cd2e572fdc51bbc",
+  "whitepaper/mono-whitepaper.pdf": "6e59272bd26ffbceb569ec6f4371fa9c50549f14bbeaf736fcddfdcec93d3ee8",
+  "whitepaper/pdf/journal.typ": "62a467688ba4186cbe19bfc839c7010ea32007115b4b306c8ecf7a7696dfa7f6",
+  "verification/results/causal-variation-curvature-paper-audit.json": "bb3483ed55616a9e74b23b16e233c0f6aa5d879bce6b86300172caf276f3a142"
+ },
+ "science_commit": "2956e00c1d10d9f1cea1e1e0734aada833a584a7"
+}

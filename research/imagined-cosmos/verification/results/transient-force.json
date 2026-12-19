@@ -1,0 +1,47 @@
+{
+  "rows": [
+    {
+      "width": 0.1,
+      "force_reduced_units": 14.252192813739224,
+      "curvature_H0_squared": -195.0,
+      "potential_slope_planck_units": 9.829098492233948,
+      "curvature_time_Myr": 1000.3022195223936
+    },
+    {
+      "width": 0.03,
+      "force_reduced_units": 40.85628606605244,
+      "curvature_H0_squared": -2214.8888888888887,
+      "potential_slope_planck_units": 28.17674901107065,
+      "curvature_time_Myr": 296.80592470311046
+    },
+    {
+      "width": 0.01,
+      "force_reduced_units": 116.86798107266165,
+      "curvature_H0_squared": -19986.0,
+      "potential_slope_planck_units": 80.59860763631838,
+      "curvature_time_Myr": 98.8065184128837
+    },
+    {
+      "width": 0.003,
+      "force_reduced_units": 382.9089135957938,
+      "curvature_H0_squared": -222184.88888888888,
+      "potential_slope_planck_units": 264.0751128246854,
+      "curvature_time_Myr": 29.63406838952875
+    },
+    {
+      "width": 0.001,
+      "force_reduced_units": 1143.0258636618858,
+      "curvature_H0_squared": -1999896.0,
+      "potential_slope_planck_units": 788.2936990771626,
+      "curvature_time_Myr": 9.877449824776193
+    },
+    {
+      "width": 0.0003,
+      "force_reduced_units": 3803.435188893208,
+      "curvature_H0_squared": -22221884.888888888,
+      "potential_slope_planck_units": 2623.058750960833,
+      "curvature_time_Myr": 2.96318039294716
+    }
+  ],
+  "method": "Five-point difference in phi after 60-digit quadrature and field inversion."
+}

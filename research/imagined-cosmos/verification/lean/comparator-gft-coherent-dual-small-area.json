@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualSmallArea",
+ "solution_module": "SolutionGftCoherentDualSmallArea",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.relative_radial_square",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.differentiated_radial_square",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.area_factorization",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.nonpolar_chirp_defect",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.protected_spatial_phase_gap",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.centered_area_perturbation",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.constrained_return_mass",
+  "ImaginedCosmos.Census.GftCoherentDualSmallArea.every_positive_translation_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

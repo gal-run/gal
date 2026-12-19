@@ -1,0 +1,15 @@
+{
+  "pages": 308,
+  "chapter_first_page": 308,
+  "bytes": 7639729,
+  "sha256": "cd6eec8ffc2662482c6205071394dd8def4fd62e99ff4779bbba4b80122fc98b",
+  "creation_timestamp": 1796133000,
+  "source_ref": "9d5af2b91582dcb888dd8c1576172c04d9677fb8",
+  "layout": [
+    {
+      "page": 308,
+      "body_spans": 63,
+      "words": 291
+    }
+  ]
+}

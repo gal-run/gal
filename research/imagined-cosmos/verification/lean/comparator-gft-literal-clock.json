@@ -1,0 +1,27 @@
+{
+ "challenge_module": "ChallengeGftLiteralClock",
+ "solution_module": "SolutionGftLiteralClock",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftLiteralClock.cartesian_pairing_metric_symmetric_norm",
+  "ImaginedCosmos.Census.GftLiteralClock.primitive_character_cubes_to_one",
+  "ImaginedCosmos.Census.GftLiteralClock.cyclic_block_character_eigenvector",
+  "ImaginedCosmos.Census.GftLiteralClock.different_characters_prevent_mixing",
+  "ImaginedCosmos.Census.GftLiteralClock.paired_fresnel_sum_real",
+  "ImaginedCosmos.Census.GftLiteralClock.compact_geometry_bounds_chiral_flux",
+  "ImaginedCosmos.Census.GftLiteralClock.compact_rate_has_positive_reciprocal_frequency_gap",
+  "ImaginedCosmos.Census.GftLiteralClock.opposite_signs_force_positive_clock_momentum",
+  "ImaginedCosmos.Census.GftLiteralClock.zero_kinetic_channel_precludes_reciprocity",
+  "ImaginedCosmos.Census.GftLiteralClock.bounded_propagator_controls_product"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

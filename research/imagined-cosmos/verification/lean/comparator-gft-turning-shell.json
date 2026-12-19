@@ -1,0 +1,26 @@
+{
+ "challenge_module": "ChallengeGftTurningShell",
+ "solution_module": "SolutionGftTurningShell",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftTurningShell.symmetric_row",
+  "ImaginedCosmos.Census.GftTurningShell.transfer_det",
+  "ImaginedCosmos.Census.GftTurningShell.transfer_eigenvector",
+  "ImaginedCosmos.Census.GftTurningShell.connection_diagonal_correction",
+  "ImaginedCosmos.Census.GftTurningShell.transfer_correction_cancel",
+  "ImaginedCosmos.Census.GftTurningShell.turning_difference",
+  "ImaginedCosmos.Census.GftTurningShell.scaled_turning_step",
+  "ImaginedCosmos.Census.GftTurningShell.turning_shell_exponents",
+  "ImaginedCosmos.Census.GftTurningShell.gram_edge_derivative"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

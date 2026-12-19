@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftMagneticBulk",
+ "solution_module": "SolutionGftMagneticBulk",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftMagneticBulk.relative_casimir_expansion",
+  "ImaginedCosmos.Census.GftMagneticBulk.relative_defect",
+  "ImaginedCosmos.Census.GftMagneticBulk.relative_commutator_numerator",
+  "ImaginedCosmos.Census.GftMagneticBulk.adjacent_triangle_products",
+  "ImaginedCosmos.Census.GftMagneticBulk.magnetic_height_factor",
+  "ImaginedCosmos.Census.GftMagneticBulk.reduced_norm_recurrence",
+  "ImaginedCosmos.Census.GftMagneticBulk.edge_second_moment",
+  "ImaginedCosmos.Census.GftMagneticBulk.latitude_variance"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

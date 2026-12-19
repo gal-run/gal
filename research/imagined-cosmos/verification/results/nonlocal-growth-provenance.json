@@ -1,0 +1,56 @@
+{
+ "unit": "COSMOS-NONLOCAL-GROWTH-20261205",
+ "registration": "private record monorepo#5405 comment 7432303455",
+ "amendments": [
+  "private record monorepo#5405 comment 7432525694",
+  "private record monorepo#5405 comment 7432569099"
+ ],
+ "files": {
+  "nonlocal_growth.py": "bfdb4d22e074e2115f13e7e8dfc8186d0d392d42d765c890abea736cf403f9de",
+  "nonlocal_growth_checks.py": "81e67fe9ca3644af58c1cf8a7b54a1970b2446c2e0eba886dafa11eb9953d180",
+  "nonlocal_growth_diagnostics.py": "c2565f3c35aff6fcf6741b58712c47658dc6afa2bdeb7228e20c0dd463fb3f92",
+  "nonlocal_growth_identities.py": "0511991ce771e995d2fb8169c850e6dbad58618c7369b9601c5c023fceaec388",
+  "NonlocalGrowth.lean": "8e7cf2cb76917233334c29d388bd35a2b248f1c7b5a4fb7b90965afe02cd344e",
+  "nonlocal_growth_replay.sh": "9a8652203c9752201397248e7830b8a8ef59e0105218773e0245ed817b148397"
+ },
+ "runs": {
+  "reported": {
+   "start": "2026-12-05 05:18:27 UTC",
+   "identities_end": "2026-12-05 05:18:31 UTC",
+   "main_end": "2026-12-05 05:18:40 UTC",
+   "end": "2026-12-05 05:19:45 UTC"
+  },
+  "diagnostics": {
+   "start": "2026-12-05 05:22:03 UTC",
+   "end": "2026-12-05 05:22:05 UTC"
+  },
+  "lean": {
+   "start": "2026-12-05 05:18:31 UTC",
+   "end": "2026-12-05 05:18:42 UTC",
+   "theorems": 7,
+   "axiom_lines": [
+    "'NonlocalGrowth.newtonian_potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalGrowth.spatial_potential' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalGrowth.slip' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalGrowth.opposite_sign' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalGrowth.no_solution_at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalGrowth.early_slope' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalGrowth.early_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "pre_run_commits": [
+  "afbcefe7eb45262382591fde9fc328be97ea4c11",
+  "5a474caa3e939f152d914b85ab1d3a31feed713e"
+ ],
+ "diagnostics_commit": "504cd1a3b3a574c915b36bc8faa960f099d81806",
+ "pre_run_review": "three independent reviewers (physics, numerics and data, symbolic and Lean) before the run",
+ "data": "Planck 2018 parameter values; public SDSS DR16 BAO-plus likelihood files (digests in data/sdss-dr16-bao-plus/SHA256SUMS); no Euclid or DESI data",
+ "paper": {
+  "whitepaper/mono-whitepaper.md": "2f84491ce42a989de7726facf6d09140f5db4f7cbb1a2027f7e7076b1930c6aa",
+  "whitepaper/mono-whitepaper.pdf": "d1773939bec839bfa1d744a46b71be91aa382d43e2c7837e1f3d01cd34d6d277",
+  "whitepaper/pdf/journal.typ": "ac473d0d451bf48de8c2a982241b5425e57fbcf76b400ed526c5811f776c9f39",
+  "verification/results/nonlocal-growth-paper-audit.json": "1c4bed17cc429046d3601d8d735e0ec47e108bad692383c1d8347646b6e6e33a"
+ },
+ "science_commit": "01be84c9dcf27728226e2c1b042be54354293e93"
+}

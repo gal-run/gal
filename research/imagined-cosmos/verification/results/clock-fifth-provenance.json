@@ -1,0 +1,51 @@
+{
+  "files": {
+    "verification/CLOCK-FIFTH.md": {
+      "bytes": 3880,
+      "sha256": "b68acb77959e58a8868a16a5d65888af119eaa69b06fd1c333c76f3222ac465c"
+    },
+    "verification/CLOCK-FIFTH-PROTOCOL.md": {
+      "bytes": 2760,
+      "sha256": "5f3f8b06febea96bf00f1a8f913e724339f308fb7e1ab963e911f9b0fc16fcfb"
+    },
+    "verification/lean/ClockFifth.lean": {
+      "bytes": 7001,
+      "sha256": "6911018f2c94052fa58e027df599c8d165e89a3007efbe729a2f5303309a500f"
+    },
+    "verification/python/clock_fifth_checks.py": {
+      "bytes": 4752,
+      "sha256": "7ca0a827c2dc43c971e6b72cab00c07ccba385e2fa1a0eca654d9b7ed61c0e54"
+    },
+    "verification/scripts/clock_fifth_replay.sh": {
+      "bytes": 1462,
+      "sha256": "9d74f593eb99d7747278759437f133f05ab62b90a3c1063b1519f081c4ccae86"
+    },
+    "verification/results/clock-fifth.json": {
+      "bytes": 803,
+      "sha256": "11060f92c2d14796f9892be16cc0ac9f82fb5f529bd3049f2699c42446936db5"
+    },
+    "verification/results/clock-fifth-proof-audit.txt": {
+      "bytes": 917,
+      "sha256": "89c98a78dc0c8d8ee799ccad2e3a56100e636d881e237e64b5c7067e5432ee83"
+    },
+    "verification/results/clock-fifth-paper-audit.json": {
+      "bytes": 338,
+      "sha256": "29dffb51a55406df1d54f108142855446d25c24a1c8d9f11f6b40bc3eb037d78"
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "bytes": 927590,
+      "sha256": "3af7e86ac46d0d2153d8e149d0cce0fe137343554c5f08b6c18915f711819a9b"
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "bytes": 7602662,
+      "sha256": "7028c598a6e7a9406bd91971d373c415f1f2cb4e8c69b572fdb4f3335afaf05c"
+    },
+    "whitepaper/pdf/journal.typ": {
+      "bytes": 19651,
+      "sha256": "677f22d6ca1a30a8b158dc0633d12e95bced34ea2addb2a899ee173da4f9e3a3"
+    }
+  },
+  "registration": "private record monorepo#5380 comment 7310289383",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

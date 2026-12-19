@@ -1,0 +1,267 @@
+{
+  "field_solves": [
+    {
+      "source": 0,
+      "s_over_K": 0.125,
+      "radius": 0.22,
+      "detector_minus_resolvent": 0.012909465758066003
+    },
+    {
+      "source": 0,
+      "s_over_K": 0.125,
+      "radius": 0.62,
+      "detector_minus_resolvent": 0.045456893940100405
+    },
+    {
+      "source": 0,
+      "s_over_K": 0.125,
+      "radius": 0.91,
+      "detector_minus_resolvent": 0.010735327526158344
+    },
+    {
+      "source": 0,
+      "s_over_K": 3.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": 0.01034660050488459
+    },
+    {
+      "source": 0,
+      "s_over_K": 3.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": 0.03562333392474578
+    },
+    {
+      "source": 0,
+      "s_over_K": 3.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": 0.0079475990193586
+    },
+    {
+      "source": 0,
+      "s_over_K": 19.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": 0.0050674486568464345
+    },
+    {
+      "source": 0,
+      "s_over_K": 19.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": 0.01630537221559829
+    },
+    {
+      "source": 0,
+      "s_over_K": 19.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": 0.002938992087075605
+    },
+    {
+      "source": 1,
+      "s_over_K": 0.125,
+      "radius": 0.22,
+      "detector_minus_resolvent": -0.0010949882923894701
+    },
+    {
+      "source": 1,
+      "s_over_K": 0.125,
+      "radius": 0.62,
+      "detector_minus_resolvent": -0.004293497468765651
+    },
+    {
+      "source": 1,
+      "s_over_K": 0.125,
+      "radius": 0.91,
+      "detector_minus_resolvent": -0.001267665945684138
+    },
+    {
+      "source": 1,
+      "s_over_K": 3.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": -0.000861304906786974
+    },
+    {
+      "source": 1,
+      "s_over_K": 3.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": -0.0033492852836964062
+    },
+    {
+      "source": 1,
+      "s_over_K": 3.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": -0.0009765289116953963
+    },
+    {
+      "source": 1,
+      "s_over_K": 19.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": -0.000398757990210582
+    },
+    {
+      "source": 1,
+      "s_over_K": 19.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": -0.0015093328218529901
+    },
+    {
+      "source": 1,
+      "s_over_K": 19.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": -0.0004216494989700801
+    },
+    {
+      "source": 2,
+      "s_over_K": 0.125,
+      "radius": 0.22,
+      "detector_minus_resolvent": 0.028251650706054596
+    },
+    {
+      "source": 2,
+      "s_over_K": 0.125,
+      "radius": 0.62,
+      "detector_minus_resolvent": 0.08130214161751603
+    },
+    {
+      "source": 2,
+      "s_over_K": 0.125,
+      "radius": 0.91,
+      "detector_minus_resolvent": 0.015492211911614658
+    },
+    {
+      "source": 2,
+      "s_over_K": 3.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": 0.023267005600767294
+    },
+    {
+      "source": 2,
+      "s_over_K": 3.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": 0.0637039267511083
+    },
+    {
+      "source": 2,
+      "s_over_K": 3.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": 0.010929235765440758
+    },
+    {
+      "source": 2,
+      "s_over_K": 19.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": 0.01239215725218741
+    },
+    {
+      "source": 2,
+      "s_over_K": 19.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": 0.029028923118493522
+    },
+    {
+      "source": 2,
+      "s_over_K": 19.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": 0.0032732844195279627
+    },
+    {
+      "source": 3,
+      "s_over_K": 0.125,
+      "radius": 0.22,
+      "detector_minus_resolvent": -0.017749738989916507
+    },
+    {
+      "source": 3,
+      "s_over_K": 0.125,
+      "radius": 0.62,
+      "detector_minus_resolvent": -0.07334934756259659
+    },
+    {
+      "source": 3,
+      "s_over_K": 0.125,
+      "radius": 0.91,
+      "detector_minus_resolvent": -0.023316403325839643
+    },
+    {
+      "source": 3,
+      "s_over_K": 3.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": -0.013824315944069587
+    },
+    {
+      "source": 3,
+      "s_over_K": 3.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": -0.057127857236253125
+    },
+    {
+      "source": 3,
+      "s_over_K": 3.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": -0.01815989105185588
+    },
+    {
+      "source": 3,
+      "s_over_K": 19.0,
+      "radius": 0.22,
+      "detector_minus_resolvent": -0.006197107147341539
+    },
+    {
+      "source": 3,
+      "s_over_K": 19.0,
+      "radius": 0.62,
+      "detector_minus_resolvent": -0.02560903945073416
+    },
+    {
+      "source": 3,
+      "s_over_K": 19.0,
+      "radius": 0.91,
+      "detector_minus_resolvent": -0.008140640816349182
+    }
+  ],
+  "exact_projection_identities": 12,
+  "ordered_and_killed": [
+    {
+      "time": 0.025,
+      "killing": 0.0,
+      "left": 0.018849019694084288,
+      "pairwise": 0.018849019694084496
+    },
+    {
+      "time": 0.025,
+      "killing": 0.3,
+      "left": 0.09432426608253633,
+      "pairwise": 0.09432426608253636
+    },
+    {
+      "time": 0.4,
+      "killing": 0.0,
+      "left": 0.2662682893346633,
+      "pairwise": 0.26626828933466345
+    },
+    {
+      "time": 0.4,
+      "killing": 0.3,
+      "left": 1.3805239678829964,
+      "pairwise": 1.380523967882997
+    },
+    {
+      "time": 3.0,
+      "killing": 0.0,
+      "left": 1.4972673825309133,
+      "pairwise": 1.497267382530913
+    },
+    {
+      "time": 3.0,
+      "killing": 0.3,
+      "left": 6.614258533681429,
+      "pairwise": 6.61425853368143
+    }
+  ],
+  "increasing_source_counterexample": {
+    "source": 3,
+    "s_over_K": 0.125,
+    "radius": 0.22,
+    "detector_minus_resolvent": -0.017749738989916507
+  },
+  "curvature_budget": "deltaR = -2 D (2 Psi - Phi) + 24 K Psi + 2 K r dot grad(Phi + Psi).",
+  "scope": "Unit-curvature de Sitter static patch with regular horizon. Exact rational polynomial fields include nonaxisymmetric sources. The observation uses the conditional mean over angle and each full chord."
+}

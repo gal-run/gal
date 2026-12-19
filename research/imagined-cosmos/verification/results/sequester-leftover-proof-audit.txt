@@ -1,0 +1,14 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+3dfff6749188c27df07d4a4fc7680e3d60028104b0df2a2c3db5d50fe86ae104  SequesterLeftover.lean
+replaying SequesterLeftover
+'SequesterLeftover.flat_no_leftover' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.half_period_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.fraction_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.causal_no_power_law' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.flat_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.flat_friedmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.turning_factor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.turning_factor_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.never_accelerates' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterLeftover.sin_sq_antiderivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

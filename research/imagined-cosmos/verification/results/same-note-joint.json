@@ -1,0 +1,89 @@
+{
+  "compression": [
+    "log F_AP(0.698)",
+    "log F_AP(1.48)",
+    "log projected QSO/LRG growth"
+  ],
+  "observed": [
+    -0.11364206753041219,
+    0.8256860172717163,
+    -0.02353872602452535
+  ],
+  "means": {
+    "A": [
+      -0.14256892099886725,
+      0.8385493088576826,
+      -0.174102702217227
+    ],
+    "GR": [
+      -0.15228581894674284,
+      0.8404606767143225,
+      -0.18900003797886764
+    ],
+    "one": [
+      -0.15228581894674284,
+      0.8404606767143225,
+      -0.19872431763025034
+    ],
+    "two": [
+      -0.15228581894674284,
+      0.8404606767143225,
+      -0.16816654746777596
+    ]
+  },
+  "jacobian_covariance": [
+    [
+      0.001049533883757623,
+      0.0,
+      -0.0006816810420011392
+    ],
+    [
+      0.0,
+      0.0018652711925433321,
+      0.0028138200992303903
+    ],
+    [
+      -0.0006816810420011391,
+      0.0028138200992303903,
+      0.01822953721604476
+    ]
+  ],
+  "monte_carlo_covariance": [
+    [
+      0.0010506349261484994,
+      1.8700815452237397e-06,
+      -0.0006894253484785529
+    ],
+    [
+      1.8700815452237397e-06,
+      0.0018678925213499473,
+      0.002831452383397832
+    ],
+    [
+      -0.0006894253484785529,
+      0.002831452383397832,
+      0.01861948373886305
+    ]
+  ],
+  "forecast_mean_separation": {
+    "GR": {
+      "growth_only_sigma": 0.11033690163064114,
+      "geometry_only_sigma": 0.3031840119388643,
+      "joint_sigma": 0.36712547211835433
+    },
+    "one": {
+      "growth_only_sigma": 0.18235963807766448,
+      "geometry_only_sigma": 0.3031840119388643,
+      "joint_sigma": 0.4199568845568324
+    },
+    "two": {
+      "growth_only_sigma": 0.043966044206438196,
+      "geometry_only_sigma": 0.3031840119388643,
+      "joint_sigma": 0.304474244166432
+    }
+  },
+  "draws": 200000,
+  "seed": 193103,
+  "assumptions": "Released full within-tracer Gaussian covariance; cross-tracer block approximated as zero following SDSS. DESI-conditioned forecast means; no combined goodness of fit or independent detection significance. Delta-method projection.",
+  "absolute_acceleration_scale": "Unidentified by these dimensionless ratios."
+}

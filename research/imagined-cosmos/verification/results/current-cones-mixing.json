@@ -1,0 +1,175 @@
+{
+  "model": "Two normalized tensor helicity amplitudes, mass potential M\u00b2(H\u2212epsilon h)\u00b2/2, locally equal cone speeds, one metric cone and one fixed rod cone, k_phys below heavy threshold along path.",
+  "maximum_positive_mixing_fraction": 4.3165860903467976e-14,
+  "upper_bound_eps_sqrt_ZH_over_Zh": 2.0776395477433e-07,
+  "lag_2sigma_geometry_grid_upper_limit_range": [
+    3.0588558404233835e-14,
+    6.495904709652533e-14
+  ],
+  "allow_gamma_lead_10s_limit": 2.8006198231826297e-13,
+  "finite_frequency_examples": [
+    {
+      "eps": 0.1,
+      "z": 0.01,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.9613666762280083,
+      "low_energy": 0.9613666777057589,
+      "corrected": 0.9613666762280029,
+      "corrected_error": 5.440092820663267e-15
+    },
+    {
+      "eps": 0.1,
+      "z": 0.01,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.961366664406408,
+      "low_energy": 0.9613666777057589,
+      "corrected": 0.9613666644059546,
+      "corrected_error": 4.533040609544514e-13
+    },
+    {
+      "eps": 0.1,
+      "z": 0.1,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.6861518384826669,
+      "low_energy": 0.6861519360050206,
+      "corrected": 0.6861518384796669,
+      "corrected_error": 3.000044657142098e-12
+    },
+    {
+      "eps": 0.1,
+      "z": 0.1,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.6861510585197869,
+      "low_energy": 0.6861519360050206,
+      "corrected": 0.686151058276837,
+      "corrected_error": 2.429498824341181e-10
+    },
+    {
+      "eps": 0.1,
+      "z": 0.5,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.20547547819650205,
+      "low_energy": 0.20547610316587217,
+      "corrected": 0.20547547814782996,
+      "corrected_error": 4.8672094132840016e-11
+    },
+    {
+      "eps": 0.1,
+      "z": 0.5,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.20547048194350076,
+      "low_energy": 0.20547610316587217,
+      "corrected": 0.20547047800349222,
+      "corrected_error": 3.940008541647444e-09
+    },
+    {
+      "eps": 0.4,
+      "z": 0.01,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.9663623503267355,
+      "low_energy": 0.966362365933462,
+      "corrected": 0.9663623503266976,
+      "corrected_error": 3.785860513971784e-14
+    },
+    {
+      "eps": 0.4,
+      "z": 0.01,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.9663622254756609,
+      "low_energy": 0.966362365933462,
+      "corrected": 0.9663622254725817,
+      "corrected_error": 3.0792035587978717e-12
+    },
+    {
+      "eps": 0.4,
+      "z": 0.1,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.7267347074267212,
+      "low_energy": 0.7267357373836814,
+      "corrected": 0.7267347074063404,
+      "corrected_error": 2.038080815225385e-11
+    },
+    {
+      "eps": 0.4,
+      "z": 0.1,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.7267264692382698,
+      "low_energy": 0.7267357373836814,
+      "corrected": 0.7267264675876123,
+      "corrected_error": 1.6506574995744927e-09
+    },
+    {
+      "eps": 0.4,
+      "z": 0.5,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.3082096616769443,
+      "low_energy": 0.30821626223925064,
+      "corrected": 0.30820966134628747,
+      "corrected_error": 3.3065683524569067e-10
+    },
+    {
+      "eps": 0.4,
+      "z": 0.5,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.30815688097748795,
+      "low_energy": 0.30821626223925064,
+      "corrected": 0.30815685420258204,
+      "corrected_error": 2.6774905903526047e-08
+    },
+    {
+      "eps": 1.0,
+      "z": 0.01,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.9804901532097389,
+      "low_energy": 0.9804901722414079,
+      "corrected": 0.980490153209739,
+      "corrected_error": 1.1102230246251565e-16
+    },
+    {
+      "eps": 1.0,
+      "z": 0.01,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.9804900009563872,
+      "low_energy": 0.9804901722414079,
+      "corrected": 0.9804900009563873,
+      "corrected_error": 1.1102230246251565e-16
+    },
+    {
+      "eps": 1.0,
+      "z": 0.1,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.8415054716766668,
+      "low_energy": 0.8415067276825351,
+      "corrected": 0.8415054716766666,
+      "corrected_error": 2.220446049250313e-16
+    },
+    {
+      "eps": 1.0,
+      "z": 0.1,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.8414954236297764,
+      "low_energy": 0.8415067276825351,
+      "corrected": 0.8414954236297186,
+      "corrected_error": 5.773159728050814e-14
+    },
+    {
+      "eps": 1.0,
+      "z": 0.5,
+      "k_over_M": 0.01,
+      "exact_phase_squared": 0.5987573826398447,
+      "low_energy": 0.5987654320987653,
+      "corrected": 0.5987573826398414,
+      "corrected_error": 3.3306690738754696e-15
+    },
+    {
+      "eps": 1.0,
+      "z": 0.5,
+      "k_over_M": 0.03,
+      "exact_phase_squared": 0.5986929869708115,
+      "low_energy": 0.5987654320987653,
+      "corrected": 0.5986929869684499,
+      "corrected_error": 2.361666417982633e-12
+    }
+  ],
+  "largest_corrected_phase_speed_squared_error": 2.6774905903526047e-08
+}

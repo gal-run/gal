@@ -1,0 +1,1002 @@
+{
+ "mpmath": "1.3.0",
+ "dps": 30,
+ "comparisons": [
+  {
+   "name": "I = int_0^inf sinh^(-2/3)",
+   "main": "4.206546315976361",
+   "check": "4.20654631597636",
+   "difference": "4.24e-16",
+   "tolerance": 1e-13,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "u_edge",
+   "main": "0.34657359027997264",
+   "check": "0.346573590279973",
+   "difference": "4.24e-17",
+   "tolerance": 1e-13,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "conformal lifetime coefficient 2I/3",
+   "main": "2.8043642106509075",
+   "check": "2.80436421065091",
+   "difference": "3.65e-16",
+   "tolerance": 1e-13,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "rho_obs (Planck 2018)",
+   "main": "1.1320438466955285e-123",
+   "check": "1.13204384669553e-123",
+   "difference": "1.05e-16",
+   "tolerance": 1e-12,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "t0 (paper cosmology)",
+   "main": "13.466983947061877",
+   "check": "13.4669839470619",
+   "difference": "3.48e-17",
+   "tolerance": 1e-12,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "Hopkins-Beacom floor time",
+   "main": "15.481611486077984",
+   "check": "15.481611486078",
+   "difference": "1.59e-16",
+   "tolerance": 1e-12,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -126",
+   "main": "0.13508672376680753",
+   "check": "0.135086723766821",
+   "difference": "1.01e-13",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -125",
+   "main": "0.6214184362018303",
+   "check": "0.621418436201884",
+   "difference": "8.67e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -124",
+   "main": "2.6942629516033416",
+   "check": "2.69426295160357",
+   "difference": "8.35e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -123",
+   "main": "7.468064007818103",
+   "check": "7.46806400781821",
+   "difference": "1.5e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -122",
+   "main": "10.242681140985791",
+   "check": "10.2426811409858",
+   "difference": "4.76e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -121",
+   "main": "6.697560854062848",
+   "check": "6.69756085406284",
+   "difference": "6.66e-16",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -120",
+   "main": "2.563697187614635",
+   "check": "2.56369718761463",
+   "difference": "2.73e-16",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -119",
+   "main": "0.7400486099009397",
+   "check": "0.740048609900938",
+   "difference": "2.87e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N rho*DeltaS at log10 rho = -118",
+   "main": "0.18813454080312325",
+   "check": "0.188134540803124",
+   "difference": "5.27e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "N median, log10",
+   "main": "-122.047482651166049574343032012",
+   "check": "-122.047485306054",
+   "difference": "2.65e-6",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "N 16th percentile, log10",
+   "main": "-123.258754361465733526876595141",
+   "check": "-123.258645601273",
+   "difference": "0.000109",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "N 84th percentile, log10",
+   "main": "-120.783158881548544593991458902",
+   "check": "-120.783259289975",
+   "difference": "0.0001",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "N q: log10 rho where this CDF reaches the main q",
+   "main": "-122.946136751584907200472939887",
+   "check": "-122.946074807662",
+   "difference": "6.19e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "N peak of entropy production (Gyr)",
+   "main": "2.367428541599204",
+   "check": "2.36742854190824",
+   "difference": "1.31e-10",
+   "tolerance": 0.0001,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -126",
+   "main": "0.12708691343731898",
+   "check": "0.127086912973581",
+   "difference": "3.65e-9",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -125",
+   "main": "0.5759161827525217",
+   "check": "0.575916177932573",
+   "difference": "8.37e-9",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -124",
+   "main": "2.7283806570903346",
+   "check": "2.72838061948983",
+   "difference": "1.38e-8",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -123",
+   "main": "8.321401276279591",
+   "check": "8.32140125923719",
+   "difference": "2.05e-9",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -122",
+   "main": "7.789325966232187",
+   "check": "7.78932596598647",
+   "difference": "3.15e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -121",
+   "main": "1.6821328835520997",
+   "check": "1.68213288355216",
+   "difference": "3.76e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -120",
+   "main": "0.0704524626346785",
+   "check": "0.0704524626346774",
+   "difference": "1.58e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -119",
+   "main": "0.0015496213349288446",
+   "check": "0.00154962133492884",
+   "difference": "1.92e-16",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H rho*DeltaS at log10 rho = -118",
+   "main": "3.774440140685322e-05",
+   "check": "3.77444014068532e-5",
+   "difference": "6.21e-16",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "H median, log10",
+   "main": "-122.614531922157738076252210144",
+   "check": "-122.614517063136",
+   "difference": "1.49e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "H 16th percentile, log10",
+   "main": "-123.561997513036416762879984307",
+   "check": "-123.561843061347",
+   "difference": "0.000154",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "H 84th percentile, log10",
+   "main": "-121.759631508280691063666712228",
+   "check": "-121.759773813563",
+   "difference": "0.000142",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "H q: log10 rho where this CDF reaches the main q",
+   "main": "-122.946136751584907200472939887",
+   "check": "-122.946085904628",
+   "difference": "5.08e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "H peak of entropy production (Gyr)",
+   "main": "3.121317483427235",
+   "check": "3.1213174828549",
+   "difference": "1.83e-10",
+   "tolerance": 0.0001,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -126",
+   "main": "0.11308135595340972",
+   "check": "0.113081355954877",
+   "difference": "1.3e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -125",
+   "main": "0.5349742853064597",
+   "check": "0.534974285315756",
+   "difference": "1.74e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -124",
+   "main": "2.394981089084972",
+   "check": "2.39498108908839",
+   "difference": "1.43e-12",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -123",
+   "main": "6.337682895256391",
+   "check": "6.33768289525654",
+   "difference": "2.29e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -122",
+   "main": "5.016435428384454",
+   "check": "5.01643542838452",
+   "difference": "1.35e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -121",
+   "main": "1.1296857615775904",
+   "check": "1.12968576157757",
+   "difference": "1.67e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -120",
+   "main": "0.11159701402851961",
+   "check": "0.111597014028519",
+   "difference": "5.2e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -119",
+   "main": "0.009450792104431456",
+   "check": "0.00945079210443143",
+   "difference": "2.66e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 rho*DeltaS at log10 rho = -118",
+   "main": "0.0007779106978925214",
+   "check": "0.00077791069789252",
+   "difference": "2.29e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14 median, log10",
+   "main": "-122.718931181227617336923963119",
+   "check": "-122.718925286442",
+   "difference": "5.89e-6",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14 16th percentile, log10",
+   "main": "-123.693207365476084181111810369",
+   "check": "-123.69307491081",
+   "difference": "0.000132",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14 84th percentile, log10",
+   "main": "-121.811773605104406261649306422",
+   "check": "-121.811918940027",
+   "difference": "0.000145",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14 q: log10 rho where this CDF reaches the main q",
+   "main": "-122.946136751584907200472939887",
+   "check": "-122.946101885818",
+   "difference": "3.49e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14 peak of entropy production (Gyr)",
+   "main": "4.06263761483979",
+   "check": "4.06263760927665",
+   "difference": "1.37e-9",
+   "tolerance": 0.0001,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -126",
+   "main": "0.07970962464047855",
+   "check": "0.0797096246415731",
+   "difference": "1.37e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -125",
+   "main": "0.3752922125216832",
+   "check": "0.37529221253994",
+   "difference": "4.86e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -124",
+   "main": "1.6685646042982154",
+   "check": "1.66856460430087",
+   "difference": "1.59e-12",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -123",
+   "main": "4.580912027393486",
+   "check": "4.58091202739353",
+   "difference": "1.01e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -122",
+   "main": "3.786037392461099",
+   "check": "3.78603739246119",
+   "difference": "2.41e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -121",
+   "main": "0.7717004724786694",
+   "check": "0.771700472478666",
+   "difference": "4.28e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -120",
+   "main": "0.05024177082009444",
+   "check": "0.050241770820094",
+   "difference": "8.59e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -119",
+   "main": "0.002493338088672632",
+   "check": "0.00249333808867263",
+   "difference": "6.2e-16",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 rho*DeltaS at log10 rho = -118",
+   "main": "0.00011990982806598838",
+   "check": "0.000119909828065988",
+   "difference": "9.0e-16",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MF17 median, log10",
+   "main": "-122.699147506093595452913539372",
+   "check": "-122.699141573165",
+   "difference": "5.93e-6",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MF17 16th percentile, log10",
+   "main": "-123.668090353836731724749125851",
+   "check": "-123.66795694271",
+   "difference": "0.000133",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MF17 84th percentile, log10",
+   "main": "-121.825694917340129531418954048",
+   "check": "-121.825763221393",
+   "difference": "6.83e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MF17 q: log10 rho where this CDF reaches the main q",
+   "main": "-122.946136751584907200472939887",
+   "check": "-122.946094394476",
+   "difference": "4.24e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MF17 peak of entropy production (Gyr)",
+   "main": "3.7017994574214392",
+   "check": "3.70179945714498",
+   "difference": "7.47e-11",
+   "tolerance": 0.0001,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -126",
+   "main": "0.10336944516507722",
+   "check": "0.10336944516678",
+   "difference": "1.65e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -125",
+   "main": "0.5276201267478023",
+   "check": "0.527620126758436",
+   "difference": "2.02e-11",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -124",
+   "main": "2.495901019563508",
+   "check": "2.49590101956734",
+   "difference": "1.53e-12",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -123",
+   "main": "6.847287017739322",
+   "check": "6.84728701773948",
+   "difference": "2.28e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -122",
+   "main": "5.53429504557588",
+   "check": "5.53429504557595",
+   "difference": "1.3e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -121",
+   "main": "1.2661681307478576",
+   "check": "1.26616813074784",
+   "difference": "1.77e-14",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -120",
+   "main": "0.1270013005114322",
+   "check": "0.127001300511431",
+   "difference": "5.72e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -119",
+   "main": "0.010914226525619207",
+   "check": "0.0109142265256192",
+   "difference": "3.48e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa rho*DeltaS at log10 rho = -118",
+   "main": "0.0009109910550375584",
+   "check": "0.000910991055037556",
+   "difference": "2.79e-15",
+   "tolerance": 1e-06,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa median, log10",
+   "main": "-122.695000081648458956407915649",
+   "check": "-122.69499574737",
+   "difference": "4.33e-6",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa 16th percentile, log10",
+   "main": "-123.654225972764066877396687084",
+   "check": "-123.654113658769",
+   "difference": "0.000112",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa 84th percentile, log10",
+   "main": "-121.792485194745893247735023143",
+   "check": "-121.792617848893",
+   "difference": "0.000133",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa q: log10 rho where this CDF reaches the main q",
+   "main": "-122.946136751584907200472939887",
+   "check": "-122.946099357043",
+   "difference": "3.74e-5",
+   "tolerance": 0.001,
+   "kind": "absolute",
+   "agree": true
+  },
+  {
+   "name": "MD14_kroupa peak of entropy production (Gyr)",
+   "main": "4.012625033055904",
+   "check": "4.01262505704779",
+   "difference": "5.98e-9",
+   "tolerance": 0.0001,
+   "kind": "relative",
+   "agree": true
+  },
+  {
+   "name": "label: P N",
+   "main": false,
+   "check": false,
+   "agree": true
+  },
+  {
+   "name": "label: P H",
+   "main": true,
+   "check": true,
+   "agree": true
+  },
+  {
+   "name": "label: item 1",
+   "main": "the observed value is typical under the Causal Entropic Principle (central 68%)",
+   "check": "the observed value is typical under the Causal Entropic Principle (central 68%)",
+   "agree": true
+  },
+  {
+   "name": "label: verdict",
+   "main": "the published distribution is not reproduced; the observed value is typical under the Causal Entropic Principle (central 68%)",
+   "check": "the published distribution is not reproduced; the observed value is typical under the Causal Entropic Principle (central 68%)",
+   "agree": true
+  }
+ ],
+ "self_checks": [
+  {
+   "name": "g(1.0e-5): table vs direct quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "g(0.2): table vs direct quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "g(0.3466): table vs direct quadrature",
+   "value": "4.93e-31",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "g(1.0): table vs direct quadrature",
+   "value": "1.91e-26",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "g(4.0): table vs direct quadrature",
+   "value": "1.79e-27",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "g(12.0): table vs direct quadrature",
+   "value": "1.09e-25",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel salpeter_mod at 1.0e-5 Gyr vs quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel salpeter_mod at 0.01 Gyr vs quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel salpeter_mod at 3.0 Gyr vs quadrature",
+   "value": "1.97e-31",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel salpeter_mod at 100.0 Gyr vs quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel salpeter_mod at 3.0e+3 Gyr vs quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel kroupa at 1.0e-5 Gyr vs quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel kroupa at 0.01 Gyr vs quadrature",
+   "value": "9.86e-32",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel kroupa at 3.0 Gyr vs quadrature",
+   "value": "0.0",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel kroupa at 100.0 Gyr vs quadrature",
+   "value": "1.97e-31",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "kernel kroupa at 3.0e+3 Gyr vs quadrature",
+   "value": "3.94e-31",
+   "tolerance": 1e-20,
+   "ok": true
+  },
+  {
+   "name": "N rate table vs direct at 0.002 Gyr",
+   "value": "1.45e-25",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "N rate table vs direct at 0.7 Gyr",
+   "value": "1.65e-22",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "N rate table vs direct at 3.1 Gyr",
+   "value": "1.69e-19",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "N rate table vs direct at 15.6 Gyr",
+   "value": "5.51e-17",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "N rate table vs direct at 400.0 Gyr",
+   "value": "6.72e-24",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "H rate table vs direct at 0.002 Gyr",
+   "value": "1.09e-24",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "H rate table vs direct at 0.7 Gyr",
+   "value": "8.6e-19",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "H rate table vs direct at 3.1 Gyr",
+   "value": "1.54e-14",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "H rate table vs direct at 15.6 Gyr",
+   "value": "1.07e-11",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "H rate table vs direct at 400.0 Gyr",
+   "value": "7.5e-24",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14 rate table vs direct at 0.002 Gyr",
+   "value": "1.08e-25",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14 rate table vs direct at 0.7 Gyr",
+   "value": "9.94e-20",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14 rate table vs direct at 3.1 Gyr",
+   "value": "6.36e-15",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14 rate table vs direct at 15.6 Gyr",
+   "value": "1.49e-18",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14 rate table vs direct at 400.0 Gyr",
+   "value": "4.52e-24",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MF17 rate table vs direct at 0.002 Gyr",
+   "value": "3.85e-25",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MF17 rate table vs direct at 0.7 Gyr",
+   "value": "6.4e-19",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MF17 rate table vs direct at 3.1 Gyr",
+   "value": "2.02e-14",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MF17 rate table vs direct at 15.6 Gyr",
+   "value": "1.45e-20",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MF17 rate table vs direct at 400.0 Gyr",
+   "value": "3.58e-24",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14_kroupa rate table vs direct at 0.002 Gyr",
+   "value": "1.05e-25",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14_kroupa rate table vs direct at 0.7 Gyr",
+   "value": "1.01e-19",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14_kroupa rate table vs direct at 3.1 Gyr",
+   "value": "6.45e-15",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14_kroupa rate table vs direct at 15.6 Gyr",
+   "value": "8.68e-19",
+   "tolerance": 1e-07,
+   "ok": true
+  },
+  {
+   "name": "MD14_kroupa rate table vs direct at 400.0 Gyr",
+   "value": "3.91e-24",
+   "tolerance": 1e-07,
+   "ok": true
+  }
+ ],
+ "check_values": {
+  "N": {
+   "median": "-122.047485306",
+   "lo": "-123.258645601",
+   "hi": "-120.78325929",
+   "q": "0.229071872034",
+   "seconds": 240.3
+  },
+  "H": {
+   "median": "-122.614517063",
+   "lo": "-123.561843061",
+   "hi": "-121.759773814",
+   "q": "0.357274251365",
+   "seconds": 311.2
+  },
+  "MD14": {
+   "median": "-122.718925286",
+   "lo": "-123.693074911",
+   "hi": "-121.81191894",
+   "q": "0.403045300617",
+   "seconds": 259.5
+  },
+  "MF17": {
+   "median": "-122.699141573",
+   "lo": "-123.667956943",
+   "hi": "-121.825763221",
+   "q": "0.393060310416",
+   "seconds": 257.7
+  },
+  "MD14_kroupa": {
+   "median": "-122.694995747",
+   "lo": "-123.654113659",
+   "hi": "-121.792617849",
+   "q": "0.392125874512",
+   "seconds": 268.5
+  }
+ },
+ "all_agree": true,
+ "count": "80 of 80 comparisons agree; 41 of 41 self-checks pass",
+ "seconds": 1338.7
+}

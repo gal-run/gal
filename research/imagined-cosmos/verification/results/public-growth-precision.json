@@ -1,0 +1,20 @@
+{
+  "approximate_log_ratio_sd_at_correlation_minus_one": 0.22068487896785477,
+  "approximate_log_ratio_sd_at_correlation_plus_one": 0.03936240235602227,
+  "approximate_log_ratio_sd_at_zero_correlation": 0.1585105903785203,
+  "cross_survey_correlation": "unknown",
+  "lower": {
+    "f_sigma8": 0.423,
+    "sd": 0.055,
+    "source": "https://academic.oup.com/mnras/article/423/4/3430/1747727",
+    "z": 0.067
+  },
+  "ratio": 1.175886524822695,
+  "scope": "Two named estimates at their own redshifts. First-order uncertainty propagation only. No joint fit, no substitution for the target redshifts.",
+  "upper": {
+    "f_sigma8": 0.4974,
+    "sd": 0.04509489993336275,
+    "source": "https://doi.org/10.1103/PhysRevD.103.083533",
+    "z": 0.38
+  }
+}

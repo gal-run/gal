@@ -1,0 +1,19 @@
+{
+ "challenge_module": "ChallengeHorn",
+ "solution_module": "SolutionHorn",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Horn.horndeski_luminal_iff",
+  "ImaginedCosmos.Census.Horn.horndeski_excluded"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,10 @@
+{
+ "fixtures": {
+  "bao.json": "778ef1e38ee23b364362e46144b733547cfd588c1d21a636a1191b8856bc04c2",
+  "cmb-prior.json": "cba632430a1ba4451167bfcb0d4aad86e1d608cf43a29049803690c0132629fc",
+  "sn-desdovekie.json": "e21371cf9be66d463dd7475588e6bd8eb2d5bb42cc0cc0a2964f62a1c21fa6d3",
+  "sn-desy5.json": "334a3e35751ab5b08f392605ccda352431c2810132ae522ef8cdc3a0e62d4615",
+  "sn-pantheonplus.json": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+  "sn-union3.json": "6ee1735b76ca1dd23a23aa0b6a31ec414a256c6ca4b2b949e26f5d07823ebabd"
+ }
+}

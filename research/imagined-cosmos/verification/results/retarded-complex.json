@@ -1,0 +1,139 @@
+{
+  "nominal_late_scale": {
+    "max_zeta": "[3.86351849477388e+122 +/- 4.96e+107]",
+    "max_beta3": "[1.62042699334234e+243 +/- 1.50e+228]",
+    "min_polynomial_im_axis_small_y": 12,
+    "min_polynomial_im_axis_large_y": "[1.76237825330282e-61 +/- 2.78e-76]",
+    "min_polynomial_outer_edges": 56,
+    "global_error_on_contour": "[1.42344e-117 +/- 6.22e-123]",
+    "number_of_right_half_L_plane_zeros_with_multiplicity": 2,
+    "spectrum_gap": "[1.8118199795002353e-122 +/- 4.80e-139]"
+  },
+  "one_percent_Planck": {
+    "max_zeta": "10.0000000000000",
+    "max_beta3": "[1200000.03166288 +/- 4.48e-10]",
+    "min_polynomial_im_axis_small_y": 12,
+    "min_polynomial_im_axis_large_y": "[8.76355398309356 +/- 4.86e-15]",
+    "min_polynomial_outer_edges": 56,
+    "global_error_on_contour": "[0.049751 +/- 5.08e-7]",
+    "number_of_right_half_L_plane_zeros_with_multiplicity": 2,
+    "spectrum_gap": "[6.3325756878296171e-7 +/- 1.24e-24]"
+  },
+  "zero_source": true,
+  "real_endpoint_covers": "all zeta <= 1/4 for the two states; overlap at 1/4",
+  "contour_covers": "1/4 <= zeta <= max_zeta, full retarded determinant with local beta3 in the stated scheme",
+  "direct_complex_checks": [
+    {
+      "zeta": 0.25,
+      "winding": 1.9999999999999998,
+      "maximum_phase_increment": 0.03332446460765208,
+      "roots": [
+        {
+          "L_real": 28.649110640673516,
+          "L_imag": 0.0,
+          "p_real": 4.058696847344125,
+          "p_imag": 0.0,
+          "residual": 1.6715101383351582e-119
+        },
+        {
+          "L_real": 3.350889359326483,
+          "L_imag": 0.0,
+          "p_real": 0.8666198172343784,
+          "p_imag": 0.0,
+          "residual": 8.881784197001252e-16
+        }
+      ]
+    },
+    {
+      "zeta": 0.3,
+      "winding": 2.0,
+      "maximum_phase_increment": 0.03332515844016575,
+      "roots": [
+        {
+          "L_real": 23.22159798279422,
+          "L_imag": 0.0,
+          "p_real": 3.546939466923912,
+          "p_imag": 0.0,
+          "residual": 9.962508746414907e-120
+        },
+        {
+          "L_real": 3.4450686838724494,
+          "L_imag": 0.0,
+          "p_real": 0.8864343032801991,
+          "p_imag": 0.0,
+          "residual": 5.180538823438037e-124
+        }
+      ]
+    },
+    {
+      "zeta": 0.6666666666666666,
+      "winding": 2.0,
+      "maximum_phase_increment": 0.033330247427881966,
+      "roots": []
+    },
+    {
+      "zeta": 1.0,
+      "winding": 1.9999999999999998,
+      "maximum_phase_increment": 0.034149545256371726,
+      "roots": [
+        {
+          "L_real": 4.0,
+          "L_imag": 2.82842712474619,
+          "p_real": 1.0602940619200485,
+          "p_imag": 0.5523637239202632,
+          "residual": 1.7763568394002505e-15
+        },
+        {
+          "L_real": 4.0,
+          "L_imag": -2.82842712474619,
+          "p_real": 1.0602940619200485,
+          "p_imag": -0.5523637239202632,
+          "residual": 1.7763568394002505e-15
+        }
+      ]
+    },
+    {
+      "zeta": 10.0,
+      "winding": 2.0,
+      "maximum_phase_increment": 0.24997862146082603,
+      "roots": [
+        {
+          "L_real": 0.4,
+          "L_imag": 1.4966629547095767,
+          "p_real": 0.1872219117096956,
+          "p_imag": 0.44352878074970536,
+          "residual": 3.972054645195637e-15
+        },
+        {
+          "L_real": 0.4,
+          "L_imag": -1.4966629547095767,
+          "p_real": 0.1872219117096956,
+          "p_imag": -0.44352878074970536,
+          "residual": 3.972054645195637e-15
+        }
+      ]
+    },
+    {
+      "zeta": 100.0,
+      "winding": 2.0000000000000004,
+      "maximum_phase_increment": 1.435268612809402,
+      "roots": [
+        {
+          "L_real": 0.04,
+          "L_imag": 0.4882622246293481,
+          "p_real": 0.021754562140954947,
+          "p_imag": 0.1604273897961615,
+          "residual": 3.552713678800501e-15
+        },
+        {
+          "L_real": 0.04,
+          "L_imag": -0.4882622246293481,
+          "p_real": 0.021754562140954947,
+          "p_imag": -0.1604273897961615,
+          "residual": 3.552713678800501e-15
+        }
+      ]
+    }
+  ],
+  "scope": "No stability verdict for coefficients above the certified interval. Other effective-action terms, quantum gravity, other states and order reduction define different systems."
+}

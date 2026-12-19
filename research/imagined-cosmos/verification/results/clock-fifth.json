@@ -1,0 +1,27 @@
+{
+  "fifth_radial_derivative": "6*a**2*b*j3 + 36*a*b*v*w - 24*a*g*x**5 + 12*b*v**3 + g*j3*x**2 + 18*g*v*x**4 - 6*g*w*x**3 - j3*k",
+  "explicit_pair": {
+    "second": "1",
+    "third": "-5/3",
+    "fourth": "43/9",
+    "fifth": "-1219/81",
+    "sixth": [
+      "13493/243",
+      "13463/243"
+    ],
+    "sixth_agrees": false,
+    "q": "0",
+    "j": "2/3",
+    "vacuum_difference": "1/54"
+  },
+  "sample": {
+    "universes": 2000,
+    "seed": 20261201,
+    "digits": 50,
+    "two_vacua_pairs": 667,
+    "pairs_with_equal_fifth_derivative": 0,
+    "smallest_relative_fifth_gap": 1.0165774693744249e-05,
+    "worst_gap_identity_residual": 3.589865584150986e-45
+  },
+  "scope": "Homogeneous Li-Miao optical equation; two universes sharing dust, curvature and the clock jet through snap. No data are used."
+}

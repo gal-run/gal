@@ -1,0 +1,85 @@
+{
+  "rows": [
+    {
+      "S_over_L": 1.9173862218720046,
+      "cubic_endpoint": -0.19661548823614247,
+      "density_over_reference": -183.2456925962026,
+      "h_eV": 0.02233944690899459,
+      "moment_density_eV4": -4.607739198040518e-09,
+      "order": "inverted",
+      "sector": "MMM",
+      "vacuum_density_eV4": -4.607739198040527e-09
+    },
+    {
+      "S_over_L": 2.5799244445659686,
+      "cubic_endpoint": -0.19012263426912487,
+      "density_over_reference": -145.85178380222598,
+      "h_eV": 0.0169161419357857,
+      "moment_density_eV4": -3.667464003154347e-09,
+      "order": "inverted",
+      "sector": "MDM",
+      "vacuum_density_eV4": -3.667464003154287e-09
+    },
+    {
+      "S_over_L": 2.5799231713158526,
+      "cubic_endpoint": -0.19012256652892703,
+      "density_over_reference": -142.89594046167835,
+      "h_eV": 0.016829780244041373,
+      "moment_density_eV4": -3.5931388988066012e-09,
+      "order": "inverted",
+      "sector": "DMM",
+      "vacuum_density_eV4": -3.5931388988064283e-09
+    },
+    {
+      "S_over_L": 3.010198016769179,
+      "cubic_endpoint": -0.18186627009338704,
+      "density_over_reference": -122.57849146019619,
+      "h_eV": 0.014602525182850627,
+      "moment_density_eV4": -3.0822537323288042e-09,
+      "order": "inverted",
+      "sector": "DDM",
+      "vacuum_density_eV4": -3.082253732328803e-09
+    },
+    {
+      "S_over_L": 2.5844013948423123,
+      "cubic_endpoint": -0.14173860873636404,
+      "density_over_reference": -8.852342810216717,
+      "h_eV": 0.010982732378070365,
+      "moment_density_eV4": -2.2259342843605802e-10,
+      "order": "normal",
+      "sector": "MMM",
+      "vacuum_density_eV4": -2.2259342843605306e-10
+    },
+    {
+      "S_over_L": 3.1721734597155637,
+      "cubic_endpoint": -0.11270963461667313,
+      "density_over_reference": -9.811456316633238,
+      "h_eV": 0.009681648235756103,
+      "moment_density_eV4": -2.4671047498856254e-10,
+      "order": "normal",
+      "sector": "MMD",
+      "vacuum_density_eV4": -2.4671047498854093e-10
+    },
+    {
+      "S_over_L": 1.9264196069752308,
+      "cubic_endpoint": -0.19039072717799602,
+      "density_over_reference": -0.17471097235037614,
+      "h_eV": 0.003914966639721432,
+      "moment_density_eV4": -4.393132434499078e-12,
+      "order": "normal",
+      "sector": "MDM",
+      "vacuum_density_eV4": -4.393132434498956e-12
+    },
+    {
+      "S_over_L": 1.9354962230289408,
+      "cubic_endpoint": -0.18421489675860658,
+      "density_over_reference": -0.17661394953085394,
+      "h_eV": 0.003915165612224858,
+      "moment_density_eV4": -4.4409830683842015e-12,
+      "order": "normal",
+      "sector": "MDD",
+      "vacuum_density_eV4": -4.440983068384175e-12
+    }
+  ],
+  "scope": "Central oscillation inputs with a massless lightest neutrino and two polarizations in that massless eigenstate. This is a check of the eight catalogued branches. A uniform sign statement over all masses requires a separate certificate."
+}

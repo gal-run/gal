@@ -1,0 +1,1247 @@
+{
+ "unit": "COSMOS-ZERO-ACTION-BOUNDARY-20261201",
+ "mpmath": "1.3.0",
+ "digits": 30,
+ "nodes_per_panel": 24,
+ "rule_defect": 9.860761315262648e-32,
+ "pure_entry_points": {
+  "A": "1.223883176172221640703878",
+  "B": "1.031969437615232279601685",
+  "C": "1.201385318327923998408977",
+  "H": "1.112104987074534808139488"
+ },
+ "fraction_at_entry": {
+  "A": "0.6470474965961259144315139",
+  "B": "0.5235842748793761586014413",
+  "C": "0.6342344133498707679693878",
+  "H": "0.5790229543059321456245475"
+ },
+ "ball": {
+  "T": "1.088659492482653376315212123",
+  "fraction": "0.6342344133498707679693877697",
+  "lambda_t_squared": "1.580239320763451230901015474",
+  "enclosure": {
+   "lower": "1.088659492482653376315212023",
+   "upper": "1.088659492482653376315212223",
+   "f_at_lower": "[-4.9374500915726048371792922970017138589711156668521e-25, -4.9374500915726048371372533430719693468434037793534e-25]",
+   "f_at_upper": "[4.9344818013868867520779544816512794493132309343065e-25, 4.9344818013868867521129869432593998760863241738888e-25]",
+   "encloses": true
+  },
+  "closed_form_minus_integral": 1.9721522630525295e-31
+ },
+ "internal": {
+  "quadrature_against_closed_form": 6.902532920683853e-28,
+  "h_infinity_gamma_minus_quadrature": 7.888609052210118e-31,
+  "holds": true
+ },
+ "rows": [
+  {
+   "what": "item 1, Omega_Lambda 0.68, chi_0",
+   "main": 3.179462443658192,
+   "check": "3.17946244365819228",
+   "difference": 3.096602883015481e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, chi_CMB",
+   "main": 3.1053313618713845,
+   "check": "3.10533136187138458",
+   "difference": 1.0492819900475636e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, a_entry (A)",
+   "main": 0.9486052584380809,
+   "check": "0.948605258438089468",
+   "difference": 8.611422232325021e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, chi_entry (A)",
+   "main": 3.1259942781469525,
+   "check": "3.12599427814701656",
+   "difference": 6.404365982461033e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, angle in degrees (A)",
+   "main": 57.6770263937079,
+   "check": "57.6770263937090733",
+   "difference": 1.1753069319567311e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, a_entry (B)",
+   "main": 0.8014879693702879,
+   "check": "0.801487969370299565",
+   "difference": 1.1686716731973094e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, chi_entry (B)",
+   "main": 2.946956584731722,
+   "check": "2.94695658473178752",
+   "difference": 6.567900968364786e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, angle in degrees (B)",
+   "main": 54.37364166240245,
+   "check": "54.3736416624036545",
+   "difference": 1.2059456078796426e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, a_entry (C)",
+   "main": 0.9346915543288664,
+   "check": "0.934691554328865886",
+   "difference": 5.276422046155552e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, chi_entry (C)",
+   "main": 3.1107763092869813,
+   "check": "3.11077630928703551",
+   "difference": 5.416443347170059e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.68, angle in degrees (C)",
+   "main": 57.396243028961784,
+   "check": "57.396243028962783",
+   "difference": 9.988028090631802e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, chi_0",
+   "main": 3.2200383267168244,
+   "check": "3.22003832671682423",
+   "difference": 2.1437299747063053e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, chi_CMB",
+   "main": 3.1451452013001178,
+   "check": "3.14514520130011745",
+   "difference": 3.195251318565936e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, a_entry (A)",
+   "main": 0.9339915640276677,
+   "check": "0.933991564027677485",
+   "difference": 9.787255306332715e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, chi_entry (A)",
+   "main": 3.15054122414245,
+   "check": "3.15054122414251684",
+   "difference": 6.686984965764138e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, angle in degrees (A)",
+   "main": 57.3940800096362,
+   "check": "57.3940800096374145",
+   "difference": 1.2162235312339373e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, a_entry (B)",
+   "main": 0.7891758620452489,
+   "check": "0.789175862045260446",
+   "difference": 1.152480636211833e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, chi_entry (B)",
+   "main": 2.9700825557310386,
+   "check": "2.97008255573110477",
+   "difference": 6.613782627315266e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, angle in degrees (B)",
+   "main": 54.10662604018175,
+   "check": "54.1066260401829603",
+   "difference": 1.2087148261486856e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, a_entry (C)",
+   "main": 0.9203737155726197,
+   "check": "0.920373715572619895",
+   "difference": 1.8474474564196786e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, chi_entry (C)",
+   "main": 3.135290466528532,
+   "check": "3.13529046652858808",
+   "difference": 5.592087946713863e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69, angle in degrees (C)",
+   "main": 57.116253712365946,
+   "check": "57.1162537123669684",
+   "difference": 1.0221933809614305e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, chi_0",
+   "main": 3.2624093800880445,
+   "check": "3.26240938008804479",
+   "difference": 3.0665417317611927e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, chi_CMB",
+   "main": 3.186727248887156,
+   "check": "3.18672724888715632",
+   "difference": 2.3501733931214495e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, a_entry (A)",
+   "main": 0.9193449489574026,
+   "check": "0.919344948957414385",
+   "difference": 1.1788696527303636e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, chi_entry (A)",
+   "main": 3.1764397570700815,
+   "check": "3.17643975707015161",
+   "difference": 7.008168658062941e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, angle in degrees (A)",
+   "main": 57.11081549926546,
+   "check": "57.1108154992667122",
+   "difference": 1.248939031600629e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, a_entry (B)",
+   "main": 0.7768365216858021,
+   "check": "0.776836521685813302",
+   "difference": 1.1218230743629506e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, chi_entry (B)",
+   "main": 2.994481517490946,
+   "check": "2.99448151749101279",
+   "difference": 6.67484842933949e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, angle in degrees (B)",
+   "main": 53.83929636340109,
+   "check": "53.8392963634022808",
+   "difference": 1.191113884612074e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, a_entry (C)",
+   "main": 0.9060250664221723,
+   "check": "0.906025066422173138",
+   "difference": 8.504514312412366e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, chi_entry (C)",
+   "main": 3.1611556748072847,
+   "check": "3.16115567480734257",
+   "difference": 5.791681222983959e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.70, angle in degrees (C)",
+   "main": 56.83601526096617,
+   "check": "56.8360152609672065",
+   "difference": 1.0354308759921988e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, chi_0",
+   "main": 3.261337874442658,
+   "check": "3.26133787444265749",
+   "difference": 5.052604045366998e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, chi_CMB",
+   "main": 3.152383903707323,
+   "check": "3.15238390370732258",
+   "difference": 5.526278504873504e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, a_entry (A)",
+   "main": 0.9373695306401516,
+   "check": "0.937369530640155888",
+   "difference": 4.282847573155705e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, chi_entry (A)",
+   "main": 3.195573465621202,
+   "check": "3.19557346562121163",
+   "difference": 9.595544129691086e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, angle in degrees (A)",
+   "main": 58.08076626985837,
+   "check": "58.0807662698585516",
+   "difference": 1.789761907865733e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, a_entry (B)",
+   "main": 0.7903832050357734,
+   "check": "0.79038320503578425",
+   "difference": 1.0832793375703414e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, chi_entry (B)",
+   "main": 3.0130663681178778,
+   "check": "3.01306636811789366",
+   "difference": 1.590522288789361e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, angle in degrees (B)",
+   "main": 54.76363017935068,
+   "check": "54.7636301793509743",
+   "difference": 2.9680791543962444e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, a_entry (C)",
+   "main": 0.9201384690008635,
+   "check": "0.920138469000862082",
+   "difference": 1.4078507259396464e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, chi_entry (C)",
+   "main": 3.176323588502861,
+   "check": "3.17632358850286388",
+   "difference": 2.7637975758536324e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 1, Omega_Lambda 0.69 without radiation, angle in degrees (C)",
+   "main": 57.730892412892764,
+   "check": "57.7308924128928166",
+   "difference": 5.230393392931691e-14,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle on the grid of 49 values (A), largest difference in degrees",
+   "main": null,
+   "check": null,
+   "difference": 1.750582905776034e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle falls along the whole grid (A)",
+   "main": true,
+   "check": true,
+   "difference": 0.0,
+   "tolerance": 0.0,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle on the grid of 49 values (B), largest difference in degrees",
+   "main": null,
+   "check": null,
+   "difference": 1.7180791062620478e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle falls along the whole grid (B)",
+   "main": true,
+   "check": true,
+   "difference": 0.0,
+   "tolerance": 0.0,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle on the grid of 49 values (C), largest difference in degrees",
+   "main": null,
+   "check": null,
+   "difference": 1.3934289344918146e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle falls along the whole grid (C)",
+   "main": true,
+   "check": true,
+   "difference": 0.0,
+   "tolerance": 0.0,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(57.00 deg) (A)",
+   "main": 57.0,
+   "check": "57.0000000000012572",
+   "difference": 1.2572346333473816e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(60.00 deg) (A)",
+   "main": 60.0,
+   "check": "59.9999999999985934",
+   "difference": 1.40657322551002e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(63.00 deg) (A)",
+   "main": 63.0,
+   "check": "63.0000000000012421",
+   "difference": 1.2421034060065446e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(47.50 deg) (A)",
+   "main": 47.50000000000001,
+   "check": "47.499999999999295",
+   "difference": 7.120984532901034e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(56.70 deg) (A)",
+   "main": 56.7,
+   "check": "56.7000000000011603",
+   "difference": 1.157478353897e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(65.90 deg) (A)",
+   "main": 65.9,
+   "check": "65.89999999999946",
+   "difference": 5.45700220948053e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(75.10 deg) (A)",
+   "main": 75.10000000000001,
+   "check": "75.1000000000015736",
+   "difference": 1.5651030965623786e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the main run's Omega_Lambda(84.30 deg) (A)",
+   "main": 84.30000000000001,
+   "check": "84.3000000000015377",
+   "difference": 1.5263163461752542e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at the Planck value (A)",
+   "main": 57.54406496955857,
+   "check": "57.5440649695597518",
+   "difference": 1.1827540789795172e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.950 (A)",
+   "main": 48.24344766542643,
+   "check": "48.2434476654261123",
+   "difference": 3.178464938253802e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.980 (A)",
+   "main": 45.69741499907309,
+   "check": "45.6974149990722404",
+   "difference": 8.489859650002044e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.990 (A)",
+   "main": 44.055984200725625,
+   "check": "44.0559842007257153",
+   "difference": 9.029333421243611e-14,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.995 (A)",
+   "main": 42.553328957741456,
+   "check": "42.5533289577416007",
+   "difference": 1.4431930992527553e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.9000 without radiation (A)",
+   "main": 51.94384755500744,
+   "check": "51.9438475550076495",
+   "difference": 2.122504297342646e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.9900 without radiation (A)",
+   "main": 47.38993029891116,
+   "check": "47.3899302989113106",
+   "difference": 1.5024566225512905e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.9990 without radiation (A)",
+   "main": 46.36107568308676,
+   "check": "46.3610756830869764",
+   "difference": 2.1636025939245677e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.9999 without radiation (A)",
+   "main": 47.03808735138983,
+   "check": "47.0380873513899534",
+   "difference": 1.2681398636653105e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.1 without radiation (A)",
+   "main": 87.31159308066255,
+   "check": "87.3115930806629662",
+   "difference": 4.191140457128752e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.2 without radiation (A)",
+   "main": 76.96761298245129,
+   "check": "76.9676129824515937",
+   "difference": 3.081106869169376e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.3 without radiation (A)",
+   "main": 71.10449183437817,
+   "check": "71.1044918343784096",
+   "difference": 2.43577092894927e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.4 without radiation (A)",
+   "main": 66.89907329343056,
+   "check": "66.8990732934307253",
+   "difference": 1.6414320694246238e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.5 without radiation (A)",
+   "main": 63.510357843174276,
+   "check": "63.5103578431744881",
+   "difference": 2.119312609318285e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.6 without radiation (A)",
+   "main": 60.55807738342765,
+   "check": "60.5580773834278396",
+   "difference": 1.883015209416101e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.7 without radiation (A)",
+   "main": 57.80936845404246,
+   "check": "57.8093684540426659",
+   "difference": 2.0262274224686295e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.8 without radiation (A)",
+   "main": 55.05406450592047,
+   "check": "55.0540645059207457",
+   "difference": 2.736724637110262e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, angle at Omega_Lambda 0.9 without radiation (A)",
+   "main": 51.94384755500744,
+   "check": "51.9438475550076495",
+   "difference": 2.122504297342646e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, limit of chi_entry/chi_0 without radiation, in degrees (A)",
+   "main": 41.53674265622104,
+   "check": "41.5367426562211654",
+   "difference": 1.2853863112072182e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, limit of chi_entry/chi_0 without radiation, in degrees (B)",
+   "main": 39.16447663777863,
+   "check": "39.1644766377788376",
+   "difference": 2.1069602310709128e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 2, limit of chi_entry/chi_0 without radiation, in degrees (C)",
+   "main": 41.28652866470105,
+   "check": "41.2865286647011004",
+   "difference": 4.8273652364042575e-14,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 3, angle at the main run's Omega_Lambda(60.0 deg) (B)",
+   "main": 60.0,
+   "check": "60.0000000000012578",
+   "difference": 1.2577569894484804e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 3, angle at the main run's Omega_Lambda(65.9 deg) (B)",
+   "main": 65.9,
+   "check": "65.900000000001213",
+   "difference": 1.2073603493574598e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 3, angle at the main run's Omega_Lambda(60.0 deg) (C)",
+   "main": 60.0,
+   "check": "60.0000000000007012",
+   "difference": 7.011867005314089e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 3, angle at the main run's Omega_Lambda(65.9 deg) (C)",
+   "main": 65.9,
+   "check": "65.8999999999977951",
+   "difference": 2.210617363573318e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (A), main run at Omega_Lambda 0.30",
+   "main": 0.6470474965961224,
+   "check": "0.647047496596125914",
+   "difference": 3.5409847671828197e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (B), main run at Omega_Lambda 0.30",
+   "main": 0.5235842748793674,
+   "check": "0.523584274879376159",
+   "difference": 8.7302111880239e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (C), main run at Omega_Lambda 0.30",
+   "main": 0.634234413349871,
+   "check": "0.634234413349870768",
+   "difference": 1.9443699716356898e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (A), main run at Omega_Lambda 0.69",
+   "main": 0.6470474965961227,
+   "check": "0.647047496596125914",
+   "difference": 3.2079178597952727e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (B), main run at Omega_Lambda 0.69",
+   "main": 0.5235842748793659,
+   "check": "0.523584274879376159",
+   "difference": 1.0284523422499119e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (C), main run at Omega_Lambda 0.69",
+   "main": 0.6342344133498719,
+   "check": "0.634234413349870768",
+   "difference": 1.0826154168636942e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (A), main run at Omega_Lambda 0.90",
+   "main": 0.647047496596121,
+   "check": "0.647047496596125914",
+   "difference": 4.873252396733007e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (B), main run at Omega_Lambda 0.90",
+   "main": 0.5235842748793671,
+   "check": "0.523584274879376159",
+   "difference": 9.063278095411447e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 3, fraction at entry without radiation (C), main run at Omega_Lambda 0.90",
+   "main": 0.63423441334987,
+   "check": "0.634234413349870768",
+   "difference": 8.047637249990719e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 4(b), T",
+   "main": 1.0886594924826534,
+   "check": "1.08865949248265338",
+   "difference": 8.18685854598106e-18,
+   "tolerance": 1e-12,
+   "agrees": true
+  },
+  {
+   "what": "item 4(b), fraction tanh^2 T",
+   "main": 0.6342344133498707,
+   "check": "0.634234413349870768",
+   "difference": 2.760760776146243e-17,
+   "tolerance": 1e-12,
+   "agrees": true
+  },
+  {
+   "what": "item 4(b), Lambda t^2",
+   "main": 1.580239320763451,
+   "check": "1.58023932076345123",
+   "difference": 1.4790481723539871e-16,
+   "tolerance": 1e-12,
+   "agrees": true
+  },
+  {
+   "what": "item 4(b), entry at Omega_m 0.315 (C)",
+   "main": 0.9273043869926467,
+   "check": "0.927304386992645215",
+   "difference": 1.5078997258589961e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.68, chi_0",
+   "main": 3.179462443658192,
+   "check": "3.17946244365819228",
+   "difference": 3.096602883015481e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.68, chi_CMB",
+   "main": 3.1053313618713845,
+   "check": "3.10533136187138458",
+   "difference": 1.0492819900475636e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.68, a_entry (H)",
+   "main": 0.8599934893445644,
+   "check": "0.859993489344594655",
+   "difference": 3.02221467824936e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.68, chi_entry (H)",
+   "main": 3.0231736194703505,
+   "check": "3.02317361947043926",
+   "difference": 8.879646919848924e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.68, angle in degrees (H)",
+   "main": 55.779905248679995,
+   "check": "55.7799052486816309",
+   "difference": 1.6357848511720005e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69, chi_0",
+   "main": 3.2200383267168244,
+   "check": "3.22003832671682423",
+   "difference": 2.1437299747063053e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69, chi_CMB",
+   "main": 3.1451452013001178,
+   "check": "3.14514520130011745",
+   "difference": 3.195251318565936e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69, a_entry (H)",
+   "main": 0.8467006489397693,
+   "check": "0.846700648939802433",
+   "difference": 3.3170160034138323e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69, chi_entry (H)",
+   "main": 3.0468196313689337,
+   "check": "3.04681963136902836",
+   "difference": 9.461414971612845e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69, angle in degrees (H)",
+   "main": 55.50456167902287,
+   "check": "55.504561679024598",
+   "difference": 1.7273726812287567e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.70, chi_0",
+   "main": 3.2624093800880445,
+   "check": "3.26240938008804479",
+   "difference": 3.0665417317611927e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.70, chi_CMB",
+   "main": 3.186727248887156,
+   "check": "3.18672724888715632",
+   "difference": 2.3501733931214495e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.70, a_entry (H)",
+   "main": 0.8333771370605737,
+   "check": "0.833377137060610404",
+   "difference": 3.670077599996686e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.70, chi_entry (H)",
+   "main": 3.0717663422308434,
+   "check": "3.07176634223094488",
+   "difference": 1.0144138692523843e-13,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.70, angle in degrees (H)",
+   "main": 55.22883928068424,
+   "check": "55.2288392806860561",
+   "difference": 1.815136527845762e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69 without radiation, chi_0",
+   "main": 3.261337874442658,
+   "check": "3.26133787444265749",
+   "difference": 5.052604045366998e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69 without radiation, chi_CMB",
+   "main": 3.152383903707323,
+   "check": "3.15238390370732258",
+   "difference": 5.526278504873504e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69 without radiation, a_entry (H)",
+   "main": 0.8517588525213247,
+   "check": "0.851758852521347198",
+   "difference": 2.2536837445270158e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69 without radiation, chi_entry (H)",
+   "main": 3.094531652961758,
+   "check": "3.09453165296178753",
+   "difference": 2.9614263620554625e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.69 without radiation, angle in degrees (H)",
+   "main": 56.24429279563168,
+   "check": "56.2442927956322261",
+   "difference": 5.466745792575402e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, chi_0",
+   "main": 3.1983179345634016,
+   "check": "3.19831793456340176",
+   "difference": 1.268442601669513e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, chi_CMB",
+   "main": 3.1238319476722936,
+   "check": "3.12383194767229379",
+   "difference": 2.4073746482156174e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, a_entry (A)",
+   "main": 0.941740015910232,
+   "check": "0.941740015910240726",
+   "difference": 8.68400900139116e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, chi_entry (A)",
+   "main": 3.1373687569743787,
+   "check": "3.13736875697444326",
+   "difference": 6.459160756142405e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, angle in degrees (A)",
+   "main": 57.54406496955857,
+   "check": "57.5440649695597518",
+   "difference": 1.1827540789795172e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, a_entry (H)",
+   "main": 0.8537488477642505,
+   "check": "0.853748847764281856",
+   "difference": 3.132705575325156e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, chi_entry (H)",
+   "main": 3.0341307669332473,
+   "check": "3.03413076693333835",
+   "difference": 9.10047880997988e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847, angle in degrees (H)",
+   "main": 55.65052485157045,
+   "check": "55.650524851572118",
+   "difference": 1.6657113533023459e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, chi_0",
+   "main": 3.2389279894650445,
+   "check": "3.23892798946504447",
+   "difference": 1.5093068162175617e-17,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, chi_CMB",
+   "main": 3.1308936243871823,
+   "check": "3.13089362438718233",
+   "difference": 2.763589632065624e-18,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, a_entry (A)",
+   "main": 0.9451074338900999,
+   "check": "0.945107433890104188",
+   "difference": 4.308986668731834e-15,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, chi_entry (A)",
+   "main": 3.1816532100201265,
+   "check": "3.18165321002013665",
+   "difference": 1.0181828479495693e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, angle in degrees (A)",
+   "main": 58.22468683971493,
+   "check": "58.2246868397151197",
+   "difference": 1.9258339784806365e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, a_entry (H)",
+   "main": 0.8587900471331187,
+   "check": "0.858790047133141446",
+   "difference": 2.2762802975705677e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, chi_entry (H)",
+   "main": 3.081051546170824,
+   "check": "3.08105154617085473",
+   "difference": 3.062586722470298e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 6, Omega_Lambda 0.6847 without radiation, angle in degrees (H)",
+   "main": 56.383662697067145,
+   "check": "56.3836626970677012",
+   "difference": 5.565614296403289e-13,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, angle on the grid of 49 values (H), largest difference in degrees",
+   "main": null,
+   "check": null,
+   "difference": 2.683723458901558e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, angle at the main run's Omega_Lambda(58 deg) (H)",
+   "main": 58.0,
+   "check": "57.9999999999974324",
+   "difference": 2.567629388994377e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, angle at the main run's Omega_Lambda(60 deg) (H)",
+   "main": 60.0,
+   "check": "59.9999999999973461",
+   "difference": 2.653876602103126e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, angle at the main run's Omega_Lambda(62 deg) (H)",
+   "main": 62.0,
+   "check": "61.9999999999935547",
+   "difference": 6.445268586678316e-12,
+   "tolerance": 1e-05,
+   "agrees": true
+  },
+  {
+   "what": "item 6, fraction at entry without radiation (H)",
+   "main": 0.5790229543059129,
+   "check": "0.579022954305932146",
+   "difference": 1.9260904105540034e-14,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 5, Omega_Lambda 0.6, chi_0",
+   "main": 2.9064603200468033,
+   "check": "2.90646032004680373",
+   "difference": 4.006707478266209e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 5, Omega_Lambda 0.7, chi_0",
+   "main": 3.2624093800880445,
+   "check": "3.26240938008804479",
+   "difference": 3.0665417317611927e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  },
+  {
+   "what": "item 5, Omega_Lambda 0.8, chi_0",
+   "main": 3.826932591531766,
+   "check": "3.82693259153176632",
+   "difference": 3.0710759705999904e-16,
+   "tolerance": 1e-07,
+   "agrees": true
+  }
+ ],
+ "g21": [
+  {
+   "omega_lambda": 0.6,
+   "formula": "printed",
+   "a_entry_main": 1.255251540731401,
+   "f_below_over_scale": 1.9368942220323117e-05,
+   "f_above_over_scale": -1.936909810652106e-05,
+   "bound_over_scale": 3.752746671048839e-08,
+   "crossing_minus_main": -1.0829737525801484e-10,
+   "chi_entry_difference": 1.4967971474599049e-16,
+   "panels": 68,
+   "a_where_cap_is_full_sphere": "0.105205117737",
+   "eta_kink_gap": 0.0,
+   "agrees": true
+  },
+  {
+   "omega_lambda": 0.6,
+   "formula": "capped",
+   "a_entry_main": 1.2667136434662865,
+   "f_below_over_scale": 1.957764930100026e-05,
+   "f_above_over_scale": -1.9577830692164567e-05,
+   "bound_over_scale": 0.0,
+   "crossing_minus_main": -1.1321125328631793e-10,
+   "chi_entry_difference": 9.151920495785797e-17,
+   "panels": 68,
+   "a_where_cap_is_full_sphere": "0.105732914886",
+   "eta_kink_gap": 9.860761315262648e-32,
+   "agrees": true
+  },
+  {
+   "omega_lambda": 0.7,
+   "formula": "printed",
+   "a_entry_main": 1.0824613175231612,
+   "f_below_over_scale": 2.246204916715622e-05,
+   "f_above_over_scale": -2.2462092715058012e-05,
+   "bound_over_scale": 4.163777150680504e-08,
+   "crossing_minus_main": -8.884677691451734e-11,
+   "chi_entry_difference": 3.4180119965277373e-16,
+   "panels": 71,
+   "a_where_cap_is_full_sphere": "0.0916667509458",
+   "eta_kink_gap": 0.0,
+   "agrees": true
+  },
+  {
+   "omega_lambda": 0.7,
+   "formula": "capped",
+   "a_entry_main": 1.0923785190301416,
+   "f_below_over_scale": 2.2705195585056353e-05,
+   "f_above_over_scale": -2.2705439479026583e-05,
+   "bound_over_scale": 0.0,
+   "crossing_minus_main": -1.3149534862286815e-10,
+   "chi_entry_difference": 3.7673755115623573e-16,
+   "panels": 71,
+   "a_where_cap_is_full_sphere": "0.0921263158535",
+   "eta_kink_gap": 1.9721522630525295e-31,
+   "agrees": true
+  },
+  {
+   "omega_lambda": 0.8,
+   "formula": "printed",
+   "a_entry_main": 0.9032315586678771,
+   "f_below_over_scale": 2.6922324224361152e-05,
+   "f_above_over_scale": -2.6922833984735398e-05,
+   "bound_over_scale": 4.6028634852303746e-08,
+   "crossing_minus_main": -1.9000018154916605e-10,
+   "chi_entry_difference": 4.087472680279561e-16,
+   "panels": 77,
+   "a_where_cap_is_full_sphere": "0.0778486940925",
+   "eta_kink_gap": 1.9721522630525295e-31,
+   "agrees": true
+  },
+  {
+   "omega_lambda": 0.8,
+   "formula": "capped",
+   "a_entry_main": 0.9115646655383013,
+   "f_below_over_scale": 2.7216944746399677e-05,
+   "f_above_over_scale": -2.721729511406209e-05,
+   "bound_over_scale": 0.0,
+   "crossing_minus_main": -1.5803689318951438e-10,
+   "chi_entry_difference": 7.442311454273516e-17,
+   "panels": 77,
+   "a_where_cap_is_full_sphere": "0.0782390705646",
+   "eta_kink_gap": 1.9721522630525295e-31,
+   "agrees": true
+  }
+ ],
+ "failures": [],
+ "all_agree": true
+}

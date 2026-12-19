@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftStretchedRacah",
+ "solution_module": "SolutionGftStretchedRacah",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftStretchedRacah.racah_single_term_index",
+  "ImaginedCosmos.Census.GftStretchedRacah.centered_adjacent_products",
+  "ImaginedCosmos.Census.GftStretchedRacah.adjacent_numerator_gap",
+  "ImaginedCosmos.Census.GftStretchedRacah.stewart_weighted_root",
+  "ImaginedCosmos.Census.GftStretchedRacah.center_denominator_height",
+  "ImaginedCosmos.Census.GftStretchedRacah.fixed_slack_adjacent_terms",
+  "ImaginedCosmos.Census.GftStretchedRacah.hard_edge_mass_gap",
+  "ImaginedCosmos.Census.GftStretchedRacah.saturated_shell_powers"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

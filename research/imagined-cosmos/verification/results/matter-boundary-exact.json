@@ -1,0 +1,47 @@
+{
+  "exact_monomial_degrees_checked": [
+    0,
+    32
+  ],
+  "era_limits": [
+    {
+      "era": "radiation",
+      "scale_factor_power": 1,
+      "F_power": 6,
+      "local_response_per_Ka": "6",
+      "required_cone_average_per_Ka": "18/5",
+      "bulk_action_coefficient_per_Ka_if_regular": "3"
+    },
+    {
+      "era": "pressureless_matter",
+      "scale_factor_power": 2,
+      "F_power": 10,
+      "local_response_per_Ka": "26/3",
+      "required_cone_average_per_Ka": "30/7",
+      "bulk_action_coefficient_per_Ka_if_regular": "13/3"
+    }
+  ],
+  "radiation_matched_power_law_shortfall_in_matter_relative_to_required": "4/13",
+  "matter_to_radiation_required_normalization": "13/9",
+  "injected_source_and_fourth_derivative": [
+    {
+      "time": "0.2",
+      "injected_source_response": 1.048,
+      "recovered_injection": 1.048,
+      "maximum_relative_error": 0.0
+    },
+    {
+      "time": "0.75",
+      "injected_source_response": 1.571875,
+      "recovered_injection": 1.571875,
+      "maximum_relative_error": 2.333630729197928e-61
+    },
+    {
+      "time": "1.4",
+      "injected_source_response": 4.024,
+      "recovered_injection": 4.024,
+      "maximum_relative_error": 0.0
+    }
+  ],
+  "interpretation": "Response fixed for the leading homogeneous causal equation. Effective action density to achieve the leading scaling varies as a^-2 if local in a. Its integration constant contributes a term proportional to a^-4 that cancels from this variation. Neither scaling by itself establishes the stress tensor of a physical fluid."
+}

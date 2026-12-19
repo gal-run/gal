@@ -1,0 +1,320 @@
+{
+  "compact_quantum_tetrahedron": {
+    "magnetic_basis_errors": {
+      "1": 1.1102230246251565e-16,
+      "2": 3.1086244689504383e-15,
+      "3": 1.3322676295501878e-14
+    },
+    "scaled_volume_limit": 0.31020161970069987,
+    "spectra": [
+      {
+        "energy": 2,
+        "max_volume": 0.6580370064762462,
+        "max_volume_per_energy": 0.3290185032381231,
+        "scaled_volume": 0.23265121477552486,
+        "twice_spin": 1
+      },
+      {
+        "energy": 3,
+        "max_volume": 1.3160740129524924,
+        "max_volume_per_energy": 0.4386913376508308,
+        "scaled_volume": 0.25327856188386416,
+        "twice_spin": 2
+      },
+      {
+        "energy": 5,
+        "max_volume": 3.02265191953429,
+        "max_volume_per_energy": 0.604530383906858,
+        "scaled_volume": 0.2703542065759558,
+        "twice_spin": 4
+      },
+      {
+        "energy": 9,
+        "max_volume": 7.723865251590469,
+        "max_volume_per_energy": 0.8582072501767188,
+        "scaled_volume": 0.28606908339223963,
+        "twice_spin": 8
+      },
+      {
+        "energy": 33,
+        "max_volume": 57.49017477283406,
+        "max_volume_per_energy": 1.7421265082676989,
+        "scaled_volume": 0.30326529893752563,
+        "twice_spin": 32
+      },
+      {
+        "energy": 129,
+        "max_volume": 451.8627028280804,
+        "max_volume_per_energy": 3.5028116498300803,
+        "scaled_volume": 0.3084053691780848,
+        "twice_spin": 128
+      },
+      {
+        "energy": 513,
+        "max_volume": 3599.029024956508,
+        "max_volume_per_energy": 7.01565112077292,
+        "scaled_volume": 0.30974856384477906,
+        "twice_spin": 512
+      },
+      {
+        "energy": 2049,
+        "max_volume": 28760.606739139555,
+        "max_volume_per_energy": 14.036411292893877,
+        "scaled_volume": 0.31008810440824663,
+        "twice_spin": 2048
+      },
+      {
+        "energy": 8193,
+        "max_volume": 230021.66253952685,
+        "max_volume_per_energy": 28.075389056453904,
+        "scaled_volume": 0.31017322514190165,
+        "twice_spin": 8192
+      }
+    ]
+  },
+  "continuous_power_tail": {
+    "cutoff_records": [
+      {
+        "cutoff": 64,
+        "energy": 3.5012189387365393,
+        "relative_std_volume": 3.1760615914987116,
+        "volume": 9.70596459019516
+      },
+      {
+        "cutoff": 4096,
+        "energy": 4.624809318915262,
+        "relative_std_volume": 34.45121463960298,
+        "volume": 35.511663978859126
+      },
+      {
+        "cutoff": 262144,
+        "energy": 5.028698161659307,
+        "relative_std_volume": 428.683528959255,
+        "volume": 108.64768381062886
+      },
+      {
+        "cutoff": 16777216,
+        "energy": 5.1715431878215385,
+        "relative_std_volume": 5617.614800345632,
+        "volume": 315.5105807981696
+      }
+    ],
+    "last_log_slope_volume": 0.2563384947530175,
+    "limiting_energy": 5.249668183005164,
+    "tail_exponent_in_drho": 2.25
+  },
+  "continuous_rare_shells": {
+    "last_log_slope_relative_dispersion": 0.5136479723800987,
+    "last_log_slope_volume": 0.48628330615921095,
+    "packets": [
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 0.11228661112322234,
+        "holder_volume_bound": 7.355899311074223,
+        "peak_label_lower_endpoint": 8,
+        "relative_std_volume": 1.3825841855469765,
+        "volume": 5.157573316436716
+      },
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 0.024492431383243165,
+        "holder_volume_bound": 17.675820113319784,
+        "peak_label_lower_endpoint": 32,
+        "relative_std_volume": 3.976385921952364,
+        "volume": 7.108611611705667
+      },
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 0.005923871845656782,
+        "holder_volume_bound": 42.99701600708191,
+        "peak_label_lower_endpoint": 128,
+        "relative_std_volume": 9.923615745198944,
+        "volume": 11.244645248924448
+      },
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 0.0014688529787549882,
+        "holder_volume_bound": 97.46201519006003,
+        "peak_label_lower_endpoint": 512,
+        "relative_std_volume": 22.58580925745619,
+        "volume": 19.668839441066062
+      },
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 0.00036646117563374247,
+        "holder_volume_bound": 209.01857320785953,
+        "peak_label_lower_endpoint": 2048,
+        "relative_std_volume": 48.47502267819473,
+        "volume": 36.606493878543056
+      },
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 9.156836897579973e-05,
+        "holder_volume_bound": 433.7054532057018,
+        "peak_label_lower_endpoint": 8192,
+        "relative_std_volume": 100.60022678186915,
+        "volume": 70.53051213585158
+      },
+      {
+        "energy": 2.6488029117705887,
+        "high_shell_probability": 2.2889160673795307e-05,
+        "holder_volume_bound": 883.9454936419814,
+        "peak_label_lower_endpoint": 32768,
+        "relative_std_volume": 205.04342780769628,
+        "volume": 138.40403780884697
+      }
+    ]
+  },
+  "joint_volume_energy_moments": {
+    "exact_bernoulli_equalities": 4,
+    "max_bound_ratio": 0.507991412484106,
+    "random_joint_occupation_states": 100
+  },
+  "normalization": "homogeneous stable oscillator omega(rho)=sqrt(1+rho\u00b2); volume weight omega^(3/2)",
+  "rod_sign_control": {
+    "near_critical_rod_packets": [
+      {
+        "energy": 1.0,
+        "number_state_relative_dispersion": 0,
+        "number_state_volume": 57.49017477283406,
+        "rod_momentum": 33,
+        "twice_spin": 32
+      },
+      {
+        "energy": 1.0,
+        "number_state_relative_dispersion": 0,
+        "number_state_volume": 451.8627028280804,
+        "rod_momentum": 129,
+        "twice_spin": 128
+      },
+      {
+        "energy": 1.0,
+        "number_state_relative_dispersion": 0,
+        "number_state_volume": 3599.029024956508,
+        "rod_momentum": 513,
+        "twice_spin": 512
+      },
+      {
+        "energy": 1.0,
+        "number_state_relative_dispersion": 0,
+        "number_state_volume": 28760.606739139555,
+        "rod_momentum": 2049,
+        "twice_spin": 2048
+      },
+      {
+        "energy": 1.0,
+        "number_state_relative_dispersion": 0,
+        "number_state_volume": 230021.66253952685,
+        "rod_momentum": 8193,
+        "twice_spin": 8192
+      }
+    ],
+    "one_axis_rod_cutoffs": [
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "unstable_rod_squeezing": [
+      {
+        "clock": 0.025,
+        "sum_beta_squared_lower_bound": [
+          0.87349031261457,
+          7.933175572716315,
+          92.59720317049592,
+          3013.3264599385893,
+          1854633.5047652686
+        ]
+      },
+      {
+        "clock": 0.075,
+        "sum_beta_squared_lower_bound": [
+          10.223846428618643,
+          195.15042863562212,
+          26118.999217386165,
+          388852028.2612164,
+          8.50387786628196e+16
+        ]
+      },
+      {
+        "clock": 0.15,
+        "sum_beta_squared_lower_bound": [
+          95.55959304841417,
+          13495.916545461621,
+          205159695.30714628,
+          4.529323224231418e+16,
+          2.1655976436121762e+33
+        ]
+      }
+    ]
+  },
+  "stabilizing_fourth_spatial_derivative": [
+    {
+      "fixed_length": 0.3,
+      "fixed_minimum_frequency": 3.7712361663282534,
+      "one_percent_down_minimum_frequency_squared": 0.15478012447709588,
+      "one_percent_up_minimum_frequency_squared": 0.8153122242917377,
+      "radius": 4,
+      "tuned_length": 0.12305420747371318,
+      "tuned_minimum_frequency": 0.7,
+      "tuned_minimum_rod_momentum": 5.746303159423456,
+      "volume": 8.37214402859269
+    },
+    {
+      "fixed_length": 0.3,
+      "fixed_minimum_frequency": 15.944347657468533,
+      "one_percent_down_minimum_frequency_squared": -4.718192021222308,
+      "one_percent_up_minimum_frequency_squared": 5.544260366630766,
+      "radius": 16,
+      "tuned_length": 0.031218918502738127,
+      "tuned_minimum_frequency": 0.7,
+      "tuned_minimum_rod_momentum": 22.649944812294798,
+      "volume": 64.18740859595066
+    },
+    {
+      "fixed_length": 0.3,
+      "fixed_minimum_frequency": 63.986109603743074,
+      "one_percent_down_minimum_frequency_squared": -82.68574635241293,
+      "one_percent_up_minimum_frequency_squared": 81.20743064405497,
+      "radius": 64,
+      "tuned_length": 0.007812013671513359,
+      "tuned_minimum_frequency": 0.7,
+      "tuned_minimum_rod_momentum": 90.51530257365324,
+      "volume": 512.093747139268
+    },
+    {
+      "fixed_length": 0.3,
+      "fixed_minimum_frequency": 255.99652775422993,
+      "one_percent_down_minimum_frequency_squared": -1330.1666156514693,
+      "one_percent_up_minimum_frequency_squared": 1291.8181550828376,
+      "radius": 256,
+      "tuned_length": 0.0019531174004521457,
+      "tuned_minimum_frequency": 0.7,
+      "tuned_minimum_rod_momentum": 362.04008065406236,
+      "volume": 4096.046874910594
+    },
+    {
+      "fixed_length": 0.3,
+      "fixed_minimum_frequency": 1023.9991319440766,
+      "one_percent_down_minimum_frequency_squared": -21289.860524436226,
+      "one_percent_up_minimum_frequency_squared": 20661.589746103506,
+      "radius": 1024,
+      "tuned_length": 0.0004882811312564151,
+      "tuned_minimum_frequency": 0.7,
+      "tuned_minimum_rod_momentum": 1448.1550400423291,
+      "volume": 32768.023437497206
+    },
+    {
+      "fixed_length": 0.3,
+      "fixed_minimum_frequency": 4095.9997829861054,
+      "one_percent_down_minimum_frequency_squared": -340644.96306499466,
+      "one_percent_up_minimum_frequency_squared": 330577.9352024328,
+      "radius": 4096,
+      "tuned_length": 0.00012207031064463084,
+      "tuned_minimum_frequency": 0.7,
+      "tuned_minimum_rod_momentum": 5792.6188395232775,
+      "volume": 262144.0117187499
+    }
+  ]
+}

@@ -1,0 +1,69 @@
+{
+  "late_time_comparison_only": true,
+  "project_reference_density_GeV4": 2.5176309760000005e-47,
+  "Pantheon_flat_LCDM_density_fourth_root_meV": 2.3247363984533527,
+  "Pantheon_flat_LCDM_rectangular_low_fourth_root_meV": 2.258138078418705,
+  "Pantheon_inferred_present_relative_tidal_acceleration_per_s2": 2.8389326126097173e-36,
+  "fixed_action_tidal_acceleration_at_same_present_matter_density_per_s2": -9.501037000116692e-37,
+  "fixed_action_vacuum_offset_ratio_to_reference_density": 4.694703617278658e+54,
+  "largest_admissible_transfer_of_offset_for_one_reference_density": 2.130059917562298e-55,
+  "minimum_integrated_damping_of_preexisting_offset": 125.88603000503589,
+  "relative_density_precision_example": 0.1,
+  "windows": [
+    {
+      "thermal_window_GeV": [
+        157.0,
+        162.0
+      ],
+      "peak_temperature_GeV": 162.0,
+      "maximum_fraction_of_project_reference_density_with_perfect_retention": 0.16970012955983102,
+      "worst_case_fraction_of_rectangular_low_Pantheon_density": 0.16431313066635486,
+      "maximum_fraction_of_project_reference_density_cap_two": 0.009956570153396346,
+      "reference_minimum_susceptibility_times_retention": 7922899957.483032,
+      "minimum_retention_fraction_at_max_inflation_susceptibility": 5.892747416244198,
+      "minimum_susceptibility_at_cap_two": 135038183687.76459,
+      "minimum_N_if_perfectly_retained_reference_required": 150.19046194873135,
+      "ns_at_minimum_N": 0.9869276446370968,
+      "ns_discrepancy_in_reported_Planck_marginal_errors": 5.244677294546865,
+      "hypothetical_present_tide_at_Pantheon_matter_density_with_perfect_retention_per_s2": -3.958505718426576e-37,
+      "best_case_integrated_damping_at_cap_two": 0.06361307375331986
+    },
+    {
+      "thermal_window_GeV": [
+        150.0,
+        170.0
+      ],
+      "peak_temperature_GeV": 170.0,
+      "maximum_fraction_of_project_reference_density_with_perfect_retention": 0.18019536624880828,
+      "worst_case_fraction_of_rectangular_low_Pantheon_density": 0.17447520421292945,
+      "maximum_fraction_of_project_reference_density_cap_two": 0.0327811260500773,
+      "reference_minimum_susceptibility_times_retention": 7461441308.196472,
+      "minimum_retention_fraction_at_max_inflation_susceptibility": 5.549532270542576,
+      "minimum_susceptibility_at_cap_two": 41014977558.13913,
+      "minimum_N_if_perfectly_retained_reference_required": 145.6684668211423,
+      "ns_at_minimum_N": 0.9865275202873899,
+      "ns_discrepancy_in_reported_Planck_marginal_errors": 5.149409592235691,
+      "hypothetical_present_tide_at_Pantheon_matter_density_with_perfect_retention_per_s2": -3.6157235543334777e-37,
+      "best_case_integrated_damping_at_cap_two": 0.25389386473056125
+    },
+    {
+      "thermal_window_GeV": [
+        100.0,
+        300.0
+      ],
+      "peak_temperature_GeV": 269.66667,
+      "maximum_fraction_of_project_reference_density_with_perfect_retention": 0.42146740773188934,
+      "worst_case_fraction_of_rectangular_low_Pantheon_density": 0.4080882520118729,
+      "maximum_fraction_of_project_reference_density_cap_two": 0.11319478750445429,
+      "reference_minimum_susceptibility_times_retention": 3190085697.2782726,
+      "minimum_retention_fraction_at_max_inflation_susceptibility": 2.372662705715399,
+      "minimum_susceptibility_at_cap_two": 11877906915.29451,
+      "minimum_N_if_perfectly_retained_reference_required": 94.3418692995173,
+      "ns_at_minimum_N": 0.9793425010186984,
+      "ns_discrepancy_in_reported_Planck_marginal_errors": 3.438690718737708,
+      "hypothetical_present_tide_at_Pantheon_matter_density_with_perfect_retention_per_s2": 4.26439911136983e-37,
+      "best_case_integrated_damping_at_cap_two": 2.307037374140352
+    }
+  ],
+  "frozen_prediction_sha256": "1e49d0be9b0a361011516741989382ee1f22af9471a1eb4bb9f073ddca3d65f6"
+}

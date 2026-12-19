@@ -1,0 +1,136 @@
+{
+  "observation": 0.1570154313744063,
+  "observation_sigma": 0.021907754486314955,
+  "models": {
+    "event": {
+      "compressed": {
+        "mean_matter": 0.2760144911961716,
+        "matter_interval": [
+          0.2118141745283081,
+          0.27058099436590327,
+          0.3744883045357481
+        ],
+        "contrast_mean": 0.010171174218616165,
+        "predicted_contrast_interval": [
+          -0.015622830983416087,
+          0.011454623768134501,
+          0.027913867679374038
+        ],
+        "tail": 2.1540745504602251e-10,
+        "equivalent_sigma": 6.242433518193598,
+        "rejects_at_frozen_tail": true,
+        "prior_physical_mass": 0.9999999854436162
+      },
+      "second_quadrature_tail": 2.1540747049455431e-10,
+      "mc_tail": 2.1546086136926653e-10,
+      "mc_se": 1.9410575011294513e-12,
+      "raw": {
+        "mean_matter": 0.28219103517333793,
+        "matter_interval": [
+          0.20877046964206064,
+          0.2807389646974749,
+          0.3637951910645933
+        ],
+        "contrast_mean": 0.008493441915484536,
+        "predicted_contrast_interval": [
+          -0.01294819006020206,
+          0.008696907429807284,
+          0.028790595140039538
+        ],
+        "tail": 4.0274260903772765e-10,
+        "equivalent_sigma": 6.143842879537474,
+        "rejects_at_frozen_tail": true,
+        "effective_samples": 42284.9431362994,
+        "samples": 262144,
+        "interpolation_max_deviance_error": 2.0622238139367255e-08
+      },
+      "second_scramble": {
+        "mean_matter": 0.2822143942310537,
+        "matter_interval": [
+          0.20853930325931283,
+          0.28073683377597775,
+          0.3643207470138777
+        ],
+        "contrast_mean": 0.008487779408161936,
+        "predicted_contrast_interval": [
+          -0.01308022376506547,
+          0.00869748332371658,
+          0.028857282228478852
+        ],
+        "tail": 4.036551035416814e-10,
+        "equivalent_sigma": 6.143483581042769,
+        "rejects_at_frozen_tail": true,
+        "effective_samples": 42200.714309937866,
+        "samples": 262144,
+        "interpolation_max_deviance_error": 2.0622238139367255e-08
+      },
+      "interpolator_max_mag_error": 3.301132289745823e-08
+    },
+    "LCDM": {
+      "compressed": {
+        "mean_matter": 0.2760144911961716,
+        "matter_interval": [
+          0.2118141745283081,
+          0.27058099436590327,
+          0.3744883045357481
+        ],
+        "contrast_mean": 0.1286441851921717,
+        "predicted_contrast_interval": [
+          0.0833599107010563,
+          0.1308774188895209,
+          0.1599169784188346
+        ],
+        "tail": 0.161386373621124,
+        "equivalent_sigma": 0.9887760037471026,
+        "rejects_at_frozen_tail": false,
+        "prior_physical_mass": 0.9999999854436162
+      },
+      "second_quadrature_tail": 0.1613863851061283,
+      "mc_tail": 0.16124319122892775,
+      "mc_se": 0.00032622473305643165,
+      "raw": {
+        "mean_matter": 0.27460207296679207,
+        "matter_interval": [
+          0.2026478827814146,
+          0.27304929476279277,
+          0.3543680949450249
+        ],
+        "contrast_mean": 0.12929699747995177,
+        "predicted_contrast_interval": [
+          0.09221408311738111,
+          0.12969431776842075,
+          0.16460515985830587
+        ],
+        "tail": 0.1667374306331761,
+        "equivalent_sigma": 0.9671383801570373,
+        "rejects_at_frozen_tail": false,
+        "effective_samples": 37694.86511099447,
+        "samples": 262144,
+        "interpolation_max_deviance_error": 2.0896997909858328e-08
+      },
+      "second_scramble": {
+        "mean_matter": 0.2746208764039044,
+        "matter_interval": [
+          0.20273768837921183,
+          0.2731747563886362,
+          0.35457464552838225
+        ],
+        "contrast_mean": 0.1292893672221021,
+        "predicted_contrast_interval": [
+          0.0921223857724034,
+          0.12963425728407493,
+          0.16455900978503857
+        ],
+        "tail": 0.16672315659521594,
+        "equivalent_sigma": 0.9671954963026139,
+        "rejects_at_frozen_tail": false,
+        "effective_samples": 37655.55914301204,
+        "samples": 262144,
+        "interpolation_max_deviance_error": 2.0896997909858328e-08
+      },
+      "interpolator_max_mag_error": 3.95602162139852e-10
+    }
+  },
+  "threshold": 0.00135,
+  "raw_integration": "Prior uniform in Omega_m in [0.025,0.85], h in [0.55,0.94], published fgas depletion, scatter, evolution and mass slopes. Independent BBN and weak-lensing calibration. Direct six-maser likelihood. Conditional symmetric log-distance approximation to the six released distance summaries. Two scrambled Sobol importance integrations with full mixture weights."
+}

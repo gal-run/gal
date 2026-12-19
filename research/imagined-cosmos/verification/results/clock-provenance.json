@@ -1,0 +1,63 @@
+{
+  "files": {
+    "verification/CLOCK-BOUND.md": {
+      "bytes": 6194,
+      "sha256": "d7e2ba00a688a1bd26eccb32959426bdbc13966885ebba4206fd88aa0b0b8f93"
+    },
+    "verification/CLOCK-BOUND-PROTOCOL.md": {
+      "bytes": 3204,
+      "sha256": "f573859a37b8604466c91324d25755c3735d2bc1677f8465c6aab61c42db0dd6"
+    },
+    "verification/lean/ClockBound.lean": {
+      "bytes": 6779,
+      "sha256": "223bfc757f8438b81a4e8ba781eb50db652cc223e4e4c57e3048790e448b7c04"
+    },
+    "verification/python/clock_bound_checks.py": {
+      "bytes": 5867,
+      "sha256": "4f138e6fe9d9e6c06814b394c6c48ac2b4c77259eb20d496753b2adfd12fd380"
+    },
+    "verification/python/clock_cosmography.py": {
+      "bytes": 5950,
+      "sha256": "96ce8365f7bc3e1936b0affbd262b27dfecc3cd6a1d7cc92ca157f377270a0d8"
+    },
+    "verification/scripts/clock_replay.sh": {
+      "bytes": 1429,
+      "sha256": "b194637cf0bb3dde40e586d875c62c2cc7d1b85cc3f56143d197faf97d5399d2"
+    },
+    "verification/results/clock-bound.json": {
+      "bytes": 3319,
+      "sha256": "b5a95a851e0850029c1eef8cbd57e93ca4e86a6c8c6ca7628b1b2109a47d2ec5"
+    },
+    "verification/results/clock-cosmography.json": {
+      "bytes": 2596,
+      "sha256": "cd168187e1f28c5710f5260f4e0397ec609f187f121970091324e7c18eeec1ff"
+    },
+    "verification/results/clock-proof-audit.txt": {
+      "bytes": 1076,
+      "sha256": "ea9e8a53205e97ca36bc51137eaf1992472565acbe9cfb188503e5e782ed0180"
+    },
+    "verification/results/clock-paper-audit.json": {
+      "bytes": 338,
+      "sha256": "d411bb76f114408a04f301eaab2a68b3eda3dfc6ab47b858b891116b3f60d1ab"
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "bytes": 922782,
+      "sha256": "3ba9cc5bdf2b932f7c4cf3eb3fea524b3c1f1429490138055a242c34ae6a6f88"
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "bytes": 7570384,
+      "sha256": "62d5878a5becb9ba04f02a29e123e8b0ebc6f0b666b47adaaaad903596e9ced5"
+    },
+    "whitepaper/pdf/journal.typ": {
+      "bytes": 19449,
+      "sha256": "68907b23c651c0bc8ae7768b4c4db3db5973b13c99ddf857d51578c6a5998494"
+    }
+  },
+  "inputs": {
+    "verification/inputs/optical-catalog/lcparam_full_long.txt.gz": "738f4eb8e528035dcfcd66f8f87688310e8f3f896c618d2f1f8bf937c573031f",
+    "verification/inputs/optical-catalog/sys_full_long.txt.gz": "dd4a66a077595559ce42981f33d766ea65a5451ec72e1a985868a431007b545a"
+  },
+  "registration": "private record monorepo#5378 comment 7309335811",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

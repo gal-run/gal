@@ -1,0 +1,215 @@
+{
+  "normalized_FS_volume": 19.739208802178716,
+  "explicit_geometry": [
+    {
+      "shape": "S4",
+      "X": 0.0013,
+      "normalized_volume": 26.318945069571622,
+      "integrated_scalar": 242944.1083345073,
+      "Euler_check": 2.0
+    },
+    {
+      "shape": "S2xS2",
+      "X": 0.0013,
+      "normalized_volume": 17.545963379714415,
+      "integrated_scalar": 161962.7388896715,
+      "Euler_check": 4.0
+    },
+    {
+      "shape": "S4",
+      "X": 0.74,
+      "normalized_volume": 26.318945069571622,
+      "integrated_scalar": 426.79370383089116,
+      "Euler_check": 2.0
+    },
+    {
+      "shape": "S2xS2",
+      "X": 0.74,
+      "normalized_volume": 17.545963379714415,
+      "integrated_scalar": 284.5291358872608,
+      "Euler_check": 4.0
+    },
+    {
+      "shape": "S4",
+      "X": 7.0,
+      "normalized_volume": 26.318945069571622,
+      "integrated_scalar": 45.11819154783707,
+      "Euler_check": 2.0
+    },
+    {
+      "shape": "S2xS2",
+      "X": 7.0,
+      "normalized_volume": 17.545963379714415,
+      "integrated_scalar": 30.078794365224713,
+      "Euler_check": 4.0
+    }
+  ],
+  "KE_euler_closure": [
+    {
+      "degree": 1,
+      "Euler": 11,
+      "normalized_volume": 2.193245422464302,
+      "X_over_M2_euler_flux_unit_ratio": 0.19039955476301776,
+      "required_volume_winding_for_unit_couplings": 9.628874057059669,
+      "nearest_integer_gap": 0.3711259429403322
+    },
+    {
+      "degree": 2,
+      "Euler": 10,
+      "normalized_volume": 4.386490844928604,
+      "X_over_M2_euler_flux_unit_ratio": 0.4188790204786391,
+      "required_volume_winding_for_unit_couplings": 3.9788735772973833,
+      "nearest_integer_gap": 0.021126422702616606
+    },
+    {
+      "degree": 3,
+      "Euler": 9,
+      "normalized_volume": 6.579736267392906,
+      "X_over_M2_euler_flux_unit_ratio": 0.6981317007977318,
+      "required_volume_winding_for_unit_couplings": 2.148591731740587,
+      "nearest_integer_gap": 0.14859173174058704
+    },
+    {
+      "degree": 4,
+      "Euler": 8,
+      "normalized_volume": 8.772981689857207,
+      "X_over_M2_euler_flux_unit_ratio": 1.0471975511965979,
+      "required_volume_winding_for_unit_couplings": 1.2732395447351628,
+      "nearest_integer_gap": 0.2732395447351627
+    },
+    {
+      "degree": 5,
+      "Euler": 7,
+      "normalized_volume": 10.96622711232151,
+      "X_over_M2_euler_flux_unit_ratio": 1.4959965017094254,
+      "required_volume_winding_for_unit_couplings": 0.7798592211502872,
+      "nearest_integer_gap": 0.22014077884971286
+    },
+    {
+      "degree": 6,
+      "Euler": 6,
+      "normalized_volume": 13.159472534785811,
+      "X_over_M2_euler_flux_unit_ratio": 2.0943951023931957,
+      "required_volume_winding_for_unit_couplings": 0.477464829275686,
+      "nearest_integer_gap": 0.477464829275686
+    },
+    {
+      "degree": 7,
+      "Euler": 5,
+      "normalized_volume": 15.352717957250114,
+      "X_over_M2_euler_flux_unit_ratio": 2.9321531433504737,
+      "required_volume_winding_for_unit_couplings": 0.28420525552124165,
+      "nearest_integer_gap": 0.28420525552124165
+    },
+    {
+      "degree": 8,
+      "Euler": 4,
+      "normalized_volume": 17.545963379714415,
+      "X_over_M2_euler_flux_unit_ratio": 4.188790204786391,
+      "required_volume_winding_for_unit_couplings": 0.15915494309189535,
+      "nearest_integer_gap": 0.15915494309189535
+    },
+    {
+      "degree": 9,
+      "Euler": 3,
+      "normalized_volume": 19.739208802178716,
+      "X_over_M2_euler_flux_unit_ratio": 6.283185307179586,
+      "required_volume_winding_for_unit_couplings": 0.07957747154594767,
+      "nearest_integer_gap": 0.07957747154594767
+    }
+  ],
+  "consistent_lattice": [
+    {
+      "shape": "S4",
+      "curvature_winding": 1,
+      "volume_winding": 1,
+      "X_over_M2": 25.132741228718345
+    },
+    {
+      "shape": "S4",
+      "curvature_winding": 2,
+      "volume_winding": 4,
+      "X_over_M2": 12.566370614359172
+    },
+    {
+      "shape": "S4",
+      "curvature_winding": 3,
+      "volume_winding": 9,
+      "X_over_M2": 8.377580409572783
+    },
+    {
+      "shape": "S4",
+      "curvature_winding": 10,
+      "volume_winding": 100,
+      "X_over_M2": 2.5132741228718345
+    },
+    {
+      "shape": "S4",
+      "curvature_winding": 1000,
+      "volume_winding": 1000000,
+      "X_over_M2": 0.025132741228718346
+    },
+    {
+      "shape": "S2xS2",
+      "curvature_winding": 1,
+      "volume_winding": 1,
+      "X_over_M2": 16.755160819145566
+    },
+    {
+      "shape": "S2xS2",
+      "curvature_winding": 2,
+      "volume_winding": 4,
+      "X_over_M2": 8.377580409572783
+    },
+    {
+      "shape": "S2xS2",
+      "curvature_winding": 3,
+      "volume_winding": 9,
+      "X_over_M2": 5.585053606381854
+    },
+    {
+      "shape": "S2xS2",
+      "curvature_winding": 10,
+      "volume_winding": 100,
+      "X_over_M2": 1.6755160819145565
+    },
+    {
+      "shape": "S2xS2",
+      "curvature_winding": 1000,
+      "volume_winding": 1000000,
+      "X_over_M2": 0.016755160819145565
+    }
+  ],
+  "target_X_over_M2": 2.3842593845644136e-121,
+  "comparison": {
+    "round": {
+      "log10_required_gravitational_winding_for_unit_couplings": 122.02288635897139,
+      "log10_required_volume_winding_for_unit_couplings_mu_M": 241.86738160787309,
+      "required_e_over_hatslope_if_m_is_Euler": 1.8973333333333333e-122
+    },
+    "product": {
+      "log10_required_gravitational_winding_for_unit_couplings": 121.84679509991571,
+      "log10_required_volume_winding_for_unit_couplings_mu_M": 241.6912903488174,
+      "required_e_over_hatslope_if_m_is_Euler": 5.692e-122
+    },
+    "KE_degree_one": {
+      "log10_required_gravitational_winding_for_unit_couplings": 120.94370511292377,
+      "log10_required_volume_winding_for_unit_couplings_mu_M": 240.78820036182546,
+      "required_e_over_hatslope_if_m_is_Euler": 1.25224e-120
+    }
+  },
+  "relative_tidal_eigenvalues": {
+    "round_dS4": [
+      1,
+      1,
+      1
+    ],
+    "Nariai": [
+      3,
+      0,
+      0
+    ]
+  },
+  "continuous_phase_space": "The first period controls V, the second controls the integral of R. Both are conditional on a compact gauge group and appropriate compact cycle. Euler identification is an extra prescription tested as a hypothesis. Euclidean fluxes use real oriented periods. Continuation of a quantum path integral can introduce phases.",
+  "minimal_unit_benchmark": "For mu=M and both slope/charge ratios equal to one, the round case requires 48*pi*n=m^2, the KE case 4*pi*d*n=m^2. Neither has a pair of positive integer solutions. A compatible normalization allows every integer in the exhibited family."
+}

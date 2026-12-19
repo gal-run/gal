@@ -1,0 +1,31 @@
+{
+ "challenge_module": "ChallengeGftEprlEdge",
+ "solution_module": "SolutionGftEprlEdge",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftEprlEdge.right_endpoint_telescoping_bound",
+  "ImaginedCosmos.Census.GftEprlEdge.left_endpoint_telescoping_bound",
+  "ImaginedCosmos.Census.GftEprlEdge.harmonic_product_identity",
+  "ImaginedCosmos.Census.GftEprlEdge.harmonic_inverse_norm_bound",
+  "ImaginedCosmos.Census.GftEprlEdge.inverse_bound_gives_volume_gap",
+  "ImaginedCosmos.Census.GftEprlEdge.five_edge_gram_amplification",
+  "ImaginedCosmos.Census.GftEprlEdge.gram_weighted_sum_lower_bound",
+  "ImaginedCosmos.Census.GftEprlEdge.positive_volume_gap_transfers_gram_gain",
+  "ImaginedCosmos.Census.GftEprlEdge.pair_spin_shell_power_counting"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftEprlEdge.rightEndpointRatio",
+  "ImaginedCosmos.Census.GftEprlEdge.leftEndpointRatio",
+  "ImaginedCosmos.Census.GftEprlEdge.fiveInverseGramWeight",
+  "ImaginedCosmos.Census.GftEprlEdge.pairSpinVolumeShellFactor"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

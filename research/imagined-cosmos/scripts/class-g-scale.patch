@@ -1,0 +1,47 @@
+diff --git a/include/background.h b/include/background.h
+index 0efe50f..3ec9ddc 100644
+--- a/include/background.h
++++ b/include/background.h
+@@ -596,7 +596,8 @@ extern "C" {
+ #define _Gyr_over_Mpc_ 3.06601394e2 /**< conversion factor from megaparsecs to gigayears
+                                        (c=1 units, Julian years of 365.25 days) */
+ #define _c_ 2.99792458e8            /**< c in m/s */
+-#define _G_ 6.67428e-11             /**< Newton constant in m^3/Kg/s^2 */
++extern double class_G_scale;        /**< ENTERPRISE PATCH: G_eff / G, set by the input parameter G_scale (default 1) */
++#define _G_ (6.67428e-11*class_G_scale) /**< Newton constant in m^3/Kg/s^2 (times G_scale) */
+ #define _eV_ 1.602176487e-19        /**< 1 eV expressed in J */
+ 
+ /* parameters entering in Stefan-Boltzmann constant sigma_B */
+diff --git a/source/background.c b/source/background.c
+index 472d8eb..cf6cfdd 100644
+--- a/source/background.c
++++ b/source/background.c
+@@ -114,6 +114,9 @@
+ 
+ #include "background.h"
+ 
++/* ENTERPRISE PATCH: global rescaling of Newton's constant (running-vacuum H^2 line: G_eff = G/(1-nu)) */
++double class_G_scale = 1.0;
++
+ /**
+  * Background quantities at given redshift z.
+  *
+diff --git a/source/input.c b/source/input.c
+index 35ed5b1..106f4cc 100644
+--- a/source/input.c
++++ b/source/input.c
+@@ -1665,6 +1665,14 @@ int input_read_parameters(struct file_content * pfc,
+   /** Read verbose for input structure */
+   class_read_int("input_verbose",input_verbose);
+ 
++  /** ENTERPRISE PATCH: G_scale rescales Newton's constant everywhere (background, thermodynamics, perturbations) */
++  {
++    double g_scale_value = 1.;
++    int g_scale_found = _FALSE_;
++    class_call(parser_read_double(pfc,"G_scale",&g_scale_value,&g_scale_found,errmsg),errmsg,errmsg);
++    class_G_scale = (g_scale_found == _TRUE_) ? g_scale_value : 1.;
++  }
++
+   /**
+    * Read the general parameters of the
+    *  background, thermodynamics, and perturbation structures

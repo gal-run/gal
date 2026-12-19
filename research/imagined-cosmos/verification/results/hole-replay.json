@@ -1,0 +1,24 @@
+{
+  "cases": [
+    "junction",
+    "scalar",
+    "clocks",
+    "population",
+    "horizons",
+    "extrema",
+    "bifurcation",
+    "response",
+    "transition"
+  ],
+  "observations_sha256": "1a27be40ed7a8828feb3e1abafdfffdac57bd64c30e43ea608b5680dc5b33682",
+  "raw_table_count": 4,
+  "source_archive_sha256": "9a93da5f863c25bec142072269e764eb8ae9980bdff42cafd3d4d630c3f7539a",
+  "absolute_tolerance_for_nonzero_signals": 0,
+  "network_used": false,
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  }
+}

@@ -1,0 +1,11 @@
+START 2026-12-09 21:34:41 UTC
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+5c74229217ac23eb9ef3e200d3d1052a8d93b72be62da56f785a59b768d7062c  NonlocalLensing.lean
+replaying NonlocalLensing
+'NonlocalLensing.lensing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalLensing.sigma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalLensing.sigma_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.
+lean-rc=0
+END 2026-12-09 21:34:52 UTC
+nl-lean-done

@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftSexticMatching",
+ "solution_module": "SolutionGftSexticMatching",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSexticMatching.opposite_vertex_two_contractions",
+  "ImaginedCosmos.Census.GftSexticMatching.one_mode_wick_factor",
+  "ImaginedCosmos.Census.GftSexticMatching.neutral_radial_force",
+  "ImaginedCosmos.Census.GftSexticMatching.neutral_charge_source_vanishes",
+  "ImaginedCosmos.Census.GftSexticMatching.projected_sixth_order_shift",
+  "ImaginedCosmos.Census.GftSexticMatching.nonzero_matching_shift",
+  "ImaginedCosmos.Census.GftSexticMatching.neutral_clock_energy_split",
+  "ImaginedCosmos.Census.GftSexticMatching.curvature_varies_at_fixed_matching"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

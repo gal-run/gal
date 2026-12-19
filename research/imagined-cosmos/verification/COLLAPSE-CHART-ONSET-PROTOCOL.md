@@ -1,0 +1,3 @@
+### Locate the first loss of propagation without assuming the sound-speed curve has a single extremum
+
+The initial bounded search in log radius may choose the early-time endpoint as its minimum. Use the zero of the speed and its derivative together, and independently find all local minima on a dense grid around the change of sign. Compare with a symbolic cold-width limit. Translate the resulting critical curvature to the conditional precision needed for a global geometry test, with the reference matter, charge and width fixed. Record which precision is lost when those parameters can vary. Planck 2018 equation 47b supplies a model-dependent comparison; keep the reserved holdouts sealed.

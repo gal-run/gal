@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftScalarFiniteResonance",
+ "solution_module": "SolutionGftScalarFiniteResonance",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.adjacent_projector_variation",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.axial_angle_jacobian",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.reflection_projector_difference",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.bessel_wronskian_derivative",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.neighboring_order_squares",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.central_reciprocal_match",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.radial_annular_normalization",
+  "ImaginedCosmos.Census.GftScalarFiniteResonance.tail_rate_balance"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

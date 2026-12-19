@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftScalarPlaneFixedClock",
+ "solution_module": "SolutionGftScalarPlaneFixedClock",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.ladder_second_order",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.centered_edge_expansion",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.conjugate_quadratic_amplitude",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.relative_det_half_turn",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.transverse_translation_linear",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.compensated_shift_even",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.determinant_scale_balance",
+  "ImaginedCosmos.Census.GftScalarPlaneFixedClock.small_disk_prefactor"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

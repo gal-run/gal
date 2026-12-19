@@ -1,0 +1,50 @@
+{
+  "table_sha256": "b3320d2d5b739cbf04d23c2dc2f5275e706b861cc3a5eafa7e626121d0657889",
+  "rows": 100,
+  "r_range": [
+    0.0,
+    0.078502765
+  ],
+  "uniform_prior_trapezoidal_95": 0.03667644380128537,
+  "at_r_zero": 0.46094162,
+  "source": "https://lambda.gsfc.nasa.gov/data/suborbital/BICEPK_2021/BK18_r_likelihood_20210607.txt",
+  "hypothesis": "Published downstream r template held common; arbitrary source-state functions of k.",
+  "shared_likelihood_checks": [
+    {
+      "k": 1.0,
+      "e2": 0.0,
+      "largest_r_error": 1.3877787807814457e-17,
+      "largest_likelihood_error": 3.3306690738754696e-16
+    },
+    {
+      "k": 1.0,
+      "e2": 0.02,
+      "largest_r_error": 2.7755575615628914e-17,
+      "largest_likelihood_error": 5.551115123125783e-16
+    },
+    {
+      "k": 1.0,
+      "e2": 0.04,
+      "largest_r_error": 1.3877787807814457e-17,
+      "largest_likelihood_error": 2.7755575615628914e-16
+    },
+    {
+      "k": 3.0,
+      "e2": 0.0,
+      "largest_r_error": 1.3877787807814457e-17,
+      "largest_likelihood_error": 2.7755575615628914e-16
+    },
+    {
+      "k": 3.0,
+      "e2": 0.02,
+      "largest_r_error": 2.7755575615628914e-17,
+      "largest_likelihood_error": 3.3306690738754696e-16
+    },
+    {
+      "k": 3.0,
+      "e2": 0.04,
+      "largest_r_error": 1.3877787807814457e-17,
+      "largest_likelihood_error": 2.220446049250313e-16
+    }
+  ]
+}

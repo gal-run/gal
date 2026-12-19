@@ -1,0 +1,248 @@
+{
+  "illustration_floor": 0.0001,
+  "examples_below_illustration_floor": [
+    [
+      1.0,
+      0.09,
+      0.8
+    ]
+  ],
+  "true_DE_Sitter_solutions": [
+    {
+      "coefficient": 0.35,
+      "vacua": [
+        {
+          "v": 0.04,
+          "H": 0.2135042050734495,
+          "actual_future_radius": 4.683748498798798,
+          "tidal_acceleration": 0.045584045584045586,
+          "balance_residual": 1.3363823550460978e-51
+        },
+        {
+          "v": 0.11,
+          "H": 0.3540566696958629,
+          "actual_future_radius": 2.824406615073815,
+          "tidal_acceleration": 0.12535612535612536,
+          "balance_residual": 0.0
+        }
+      ],
+      "measured_response": 1.1396011396011396,
+      "analytic_response": 1.1396011396011396
+    },
+    {
+      "coefficient": 0.83,
+      "vacua": [
+        {
+          "v": 0.04,
+          "H": 0.3585749859822396,
+          "actual_future_radius": 2.7888169534768683,
+          "tidal_acceleration": 0.1285760205721633,
+          "balance_residual": 1.0691058840368783e-50
+        },
+        {
+          "v": 0.11,
+          "H": 0.5946293438550179,
+          "actual_future_radius": 1.6817198988481459,
+          "tidal_acceleration": 0.35358405657344905,
+          "balance_residual": 2.1382117680737565e-50
+        }
+      ],
+      "measured_response": 3.214400514304082,
+      "analytic_response": 3.2144005143040824
+    },
+    {
+      "coefficient": 0.98,
+      "vacua": [
+        {
+          "v": 0.04,
+          "H": 1.005037815259212,
+          "actual_future_radius": 0.99498743710662,
+          "tidal_acceleration": 1.0101010101010102,
+          "balance_residual": 1.7105694144590052e-49
+        },
+        {
+          "v": 0.11,
+          "H": 1.6666666666666667,
+          "actual_future_radius": 0.6,
+          "tidal_acceleration": 2.7777777777777777,
+          "balance_residual": 3.4211388289180104e-49
+        }
+      ],
+      "measured_response": 25.25252525252525,
+      "analytic_response": 25.252525252525253
+    }
+  ],
+  "growing_local_branches": [
+    {
+      "coefficient": 1.0,
+      "v": 1.0,
+      "D0_candidate": 0.45,
+      "matter0": 0.0,
+      "actual_null_integral_to_cut": 0.44882286433926744,
+      "tail_upper": 5.74952226429356e-19,
+      "quad_error": 9.934189121312505e-15,
+      "D_over_a_at_cut": 0.001177135660735468,
+      "lower_bound_on_wrong_boundary": 0.001177135660732575,
+      "independent_integral_error": 2.8924345557568287e-15,
+      "independent_dust_free_lower_bound": 0.0011771356607137638,
+      "exceeds_illustration_floor": true
+    },
+    {
+      "coefficient": 1.0,
+      "v": 0.09,
+      "D0_candidate": 0.8,
+      "matter0": 0.3,
+      "actual_null_integral_to_cut": 0.7999999832038261,
+      "tail_upper": 1.9165074214311868e-18,
+      "quad_error": 1.9038838038409541e-13,
+      "D_over_a_at_cut": 1.679603340326436e-08,
+      "lower_bound_on_wrong_boundary": 1.679617389424433e-08,
+      "independent_integral_error": 1.4049289647742147e-13,
+      "independent_dust_free_lower_bound": 6.204842518941831e-09,
+      "exceeds_illustration_floor": false
+    },
+    {
+      "coefficient": 1.0,
+      "v": 1.0,
+      "D0_candidate": 1.0,
+      "matter0": 0.2,
+      "actual_null_integral_to_cut": 0.8005793608683267,
+      "tail_upper": 5.74952226429356e-19,
+      "quad_error": 1.580811816081237e-14,
+      "D_over_a_at_cut": 0.19942063913168595,
+      "lower_bound_on_wrong_boundary": 0.1994206391316733,
+      "independent_integral_error": 1.2656542480726785e-14,
+      "independent_dust_free_lower_bound": 0.1924741202222108,
+      "exceeds_illustration_floor": true
+    },
+    {
+      "coefficient": 1.0,
+      "v": 4.0,
+      "D0_candidate": 1.77,
+      "matter0": 1.3,
+      "actual_null_integral_to_cut": 0.47599061934063147,
+      "tail_upper": 2.87476113214678e-19,
+      "quad_error": 5.472573468577532e-15,
+      "D_over_a_at_cut": 1.2940093806594013,
+      "lower_bound_on_wrong_boundary": 1.2940093806593684,
+      "independent_integral_error": 3.2862601528904634e-14,
+      "independent_dust_free_lower_bound": 1.2774696573310715,
+      "exceeds_illustration_floor": true
+    },
+    {
+      "coefficient": 2.8944050182330705,
+      "v": 1.0,
+      "D0_candidate": 0.45,
+      "matter0": 0.0,
+      "actual_null_integral_to_cut": 0.3147086878010547,
+      "tail_upper": 5.74952226429356e-19,
+      "quad_error": 4.730506008485284e-15,
+      "D_over_a_at_cut": 0.13529131219911056,
+      "lower_bound_on_wrong_boundary": 0.1352913121989453,
+      "independent_integral_error": 1.6525669721545455e-13,
+      "independent_dust_free_lower_bound": 0.1352913121990915,
+      "exceeds_illustration_floor": true
+    },
+    {
+      "coefficient": 2.8944050182330705,
+      "v": 0.09,
+      "D0_candidate": 0.8,
+      "matter0": 0.3,
+      "actual_null_integral_to_cut": 0.6262121694588015,
+      "tail_upper": 1.9165074214311868e-18,
+      "quad_error": 1.2815812283691004e-14,
+      "D_over_a_at_cut": 0.17378783054147093,
+      "lower_bound_on_wrong_boundary": 0.1737878305411985,
+      "independent_integral_error": 2.724209746673978e-13,
+      "independent_dust_free_lower_bound": 0.17319258548440325,
+      "exceeds_illustration_floor": true
+    },
+    {
+      "coefficient": 2.8944050182330705,
+      "v": 1.0,
+      "D0_candidate": 1.0,
+      "matter0": 0.2,
+      "actual_null_integral_to_cut": 0.5487591822401514,
+      "tail_upper": 5.74952226429356e-19,
+      "quad_error": 6.41587150688244e-15,
+      "D_over_a_at_cut": 0.45124081775994485,
+      "lower_bound_on_wrong_boundary": 0.4512408177598486,
+      "independent_integral_error": 9.625633623500107e-14,
+      "independent_dust_free_lower_bound": 0.45013009291718803,
+      "exceeds_illustration_floor": true
+    },
+    {
+      "coefficient": 2.8944050182330705,
+      "v": 4.0,
+      "D0_candidate": 1.77,
+      "matter0": 1.3,
+      "actual_null_integral_to_cut": 0.4405657135973899,
+      "tail_upper": 2.87476113214678e-19,
+      "quad_error": 1.8564257562964346e-14,
+      "D_over_a_at_cut": 1.3294342864027444,
+      "lower_bound_on_wrong_boundary": 1.32943428640261,
+      "independent_integral_error": 1.3433698597964394e-13,
+      "independent_dust_free_lower_bound": 1.3190527463806039,
+      "exceeds_illustration_floor": true
+    }
+  ],
+  "positive_residual_lower_bounds": {
+    "0.35": [
+      1.0,
+      1.1225,
+      1.13750625,
+      1.1395972886375976,
+      1.1396011394949088,
+      1.1396011396011396
+    ],
+    "0.83": [
+      1.0,
+      1.6888999999999998,
+      2.16348321,
+      2.870813218454962,
+      3.1610893679661256,
+      3.213117061601868
+    ],
+    "1.0": [
+      1.0,
+      2.0,
+      3.0,
+      6.0,
+      11.0,
+      21.0
+    ],
+    "2.8944050182330705": [
+      1.0,
+      9.377580409572781,
+      79.56143392843043,
+      46859.36746114136,
+      1933707149.4970589,
+      3.2928864320615747e+18
+    ]
+  },
+  "zero_residual_true_power_law": [
+    {
+      "clock_unit": 0.17,
+      "H0": 8.987471901779202,
+      "null_radius": 0.322048853099622,
+      "tidal_acceleration": 27.907169410098888,
+      "HD_minus_C": 1.1865964205669538e-28
+    },
+    {
+      "clock_unit": 1.0,
+      "H0": 1.5278702233024644,
+      "null_radius": 1.8944050182330707,
+      "tidal_acceleration": 0.8065171959518579,
+      "HD_minus_C": 6.202317818089071e-28
+    },
+    {
+      "clock_unit": 8.0,
+      "H0": 0.19098377791280804,
+      "null_radius": 15.155240145864566,
+      "tidal_acceleration": 0.01260183118674778,
+      "HD_minus_C": 1.858952657514062e-27
+    }
+  ],
+  "max_quadrature_vs_ODE_residual": 2.724209746673978e-13,
+  "assumptions": "Flat expanding Einstein background, actual future event horizon, future-complete proper time, remaining total non-horizon density bounded below by v>0. Units c=1, v=rho/(3 Mbar_P^2). The falling observers compare their isotropic relative accelerations at fixed physical separation."
+}

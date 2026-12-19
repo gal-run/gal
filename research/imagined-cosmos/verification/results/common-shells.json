@@ -1,0 +1,220 @@
+{
+  "cases": {
+    "full_independent": {
+      "original": {
+        "low": {
+          "z": [
+            0.05,
+            0.15
+          ],
+          "log_shape": 0.0007957429735628604,
+          "N": [
+            204.87275210638452,
+            1500.5544816440602
+          ]
+        },
+        "high": {
+          "z": [
+            1.7,
+            2.3
+          ],
+          "log_shape": 0.03954250676891843,
+          "N": [
+            60347.209203280676,
+            442002.5322726776
+          ]
+        },
+        "log_signal": 0.03874676379535557,
+        "ratio": 1.0395072094558628,
+        "sigma_log": 0.07460785546485955,
+        "D": 0.5193389295796791
+      },
+      "best": {
+        "low": {
+          "z": [
+            0.05,
+            0.75
+          ],
+          "log_shape": 0.01989351428795618,
+          "N": [
+            16432.679790191723,
+            120358.27630113401
+          ]
+        },
+        "high": {
+          "z": [
+            1.45,
+            2.25
+          ],
+          "log_shape": 0.03901267158205162,
+          "N": [
+            78677.66918587082,
+            576260.7661992162
+          ]
+        },
+        "log_signal": 0.01911915729409544,
+        "ratio": 1.0193030987805416,
+        "sigma_log": 0.009143756692471262,
+        "D": 2.0909521039462557
+      },
+      "midpoint_check": {
+        "low": {
+          "z": [
+            0.05,
+            0.75
+          ],
+          "log_shape": 0.01989318884298735,
+          "N": [
+            16432.67979019173,
+            120358.27630113413
+          ]
+        },
+        "high": {
+          "z": [
+            1.45,
+            2.25
+          ],
+          "log_shape": 0.0390126102595469,
+          "N": [
+            78677.66918581056,
+            576260.7661987751
+          ]
+        },
+        "log_signal": 0.019119421416559552,
+        "ratio": 1.0193033680014234,
+        "sigma_log": 0.009143756692471864,
+        "D": 2.0909809894986315
+      },
+      "relative_check": 1.3814545211765505e-05
+    },
+    "quarter_correlated": {
+      "original": {
+        "low": {
+          "z": [
+            0.05,
+            0.15
+          ],
+          "log_shape": 0.0007957429735628604,
+          "N": [
+            204.87275210638452,
+            1500.5544816440602
+          ]
+        },
+        "high": {
+          "z": [
+            1.7,
+            2.3
+          ],
+          "log_shape": 0.03954250676891843,
+          "N": [
+            60347.209203280676,
+            442002.5322726776
+          ]
+        },
+        "log_signal": 0.03874676379535557,
+        "ratio": 1.0395072094558628,
+        "sigma_log": 0.08107682147591669,
+        "D": 0.47790186011257274
+      },
+      "best": {
+        "low": {
+          "z": [
+            0.05,
+            0.65
+          ],
+          "log_shape": 0.01746071352754039,
+          "N": [
+            11612.535250867892,
+            85053.9744050054
+          ]
+        },
+        "high": {
+          "z": [
+            1.65,
+            2.25
+          ],
+          "log_shape": 0.039397816278048906,
+          "N": [
+            60030.021434806695,
+            439679.34618466545
+          ]
+        },
+        "log_signal": 0.021937102750508516,
+        "ratio": 1.0221794901700738,
+        "sigma_log": 0.014053571383056917,
+        "D": 1.5609628437192868
+      },
+      "midpoint_check": {
+        "low": {
+          "z": [
+            0.05,
+            0.65
+          ],
+          "log_shape": 0.0174613683480718,
+          "N": [
+            11612.535250867886,
+            85053.9744050054
+          ]
+        },
+        "high": {
+          "z": [
+            1.65,
+            2.25
+          ],
+          "log_shape": 0.03939772169544401,
+          "N": [
+            60030.02143472347,
+            439679.346184056
+          ]
+        },
+        "log_signal": 0.021936353347372213,
+        "ratio": 1.022178724145845,
+        "sigma_log": 0.014053571383058011,
+        "D": 1.5609095189723179
+      },
+      "relative_check": 3.416144540757671e-05
+    }
+  },
+  "candidate_pairs": 8855,
+  "whole": {
+    "absolute_velocity_calibrated": {
+      "fullsky_independent_D": 3.897420358718639,
+      "quarter_sky_required_rho": {
+        "0.0": 0.7603017410403852,
+        "0.01": 0.7734072261293147,
+        "0.05": 0.8249598398886099
+      },
+      "quarter_sky_rho90_noise05_D": 3.60316639625572
+    },
+    "free_epoch_k2": {
+      "fullsky_independent_D": 0.3317183488672907,
+      "quarter_sky_required_rho": {
+        "0.0": 0.9984705378314146,
+        "0.01": null,
+        "0.05": null
+      },
+      "quarter_sky_rho90_noise05_D": 0.3066737220136586
+    }
+  },
+  "independent_coarser_shape": {
+    "absolute_velocity_calibrated": {
+      "fullsky_independent_D": 3.8973995329099806,
+      "quarter_sky_required_rho": {
+        "0.0": 0.7603047064768956,
+        "0.01": 0.7734101413163125,
+        "0.05": 0.8249625729031096
+      },
+      "quarter_sky_rho90_noise05_D": 3.603147142788804
+    },
+    "free_epoch_k2": {
+      "fullsky_independent_D": 0.33171520771083984,
+      "quarter_sky_required_rho": {
+        "0.0": 0.9984705668194809,
+        "0.01": null,
+        "0.05": null
+      },
+      "quarter_sky_rho90_noise05_D": 0.3066708180134925
+    }
+  },
+  "assumptions": "Ideal 3D field amplitudes and full common modes. No radial kernel mixing, non-Gaussian covariance, parameter posterior widening, or signal significance from selection. The quarter-sky two-shell design assumes an externally known c2 difference to one (Mpc/h)^2. The complete-shape conservative design profiles an arbitrary leading velocity response at every epoch."
+}

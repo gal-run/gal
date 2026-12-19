@@ -1,0 +1,3 @@
+### How much distance information survives an unknown curvature profile?
+
+The fixed matched-profile ray separation is known. Hold seven observed source redshifts fixed, from the one-quarter through 2.1 reference-radius points. Fit the general-relativistic dust plus Lambda rival by varying its initial curvature amplitude and radius and a common additive distance modulus. Use a second spatial resolution. Report the maximum residual and the Euclidean norm divided by three (equal independent per-bin uncertainty required for a nominal three-standard-deviation simple residual), with the profile and covariance assumptions. Do not infer a detection from simulated emitters.

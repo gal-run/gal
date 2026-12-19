@@ -1,0 +1,121 @@
+{
+  "source_checks": [
+    {
+      "key": "bp",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "bubble",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "kepaper",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "local",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "maser",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "ned-CGCG 074-064",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "ned-NGC 4258",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "ned-NGC 5765B",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "ned-NGC 6264",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "ned-NGC 6323",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "ned-UGC 3789",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "omnia",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "optic",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "sesame-CGCG 074-064",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sesame-NGC 4258",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sesame-NGC 5765B",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sesame-NGC 6264",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sesame-NGC 6323",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sesame-UGC 3789",
+      "original_hash_matches": false,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sim",
+      "original_hash_matches": true,
+      "dynamic_catalogue": true
+    },
+    {
+      "key": "sncat",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    },
+    {
+      "key": "sncov",
+      "original_hash_matches": true,
+      "dynamic_catalogue": false
+    }
+  ],
+  "survey_revision": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+  "measured_rows_identical": true,
+  "full_subcovariance_identical": true,
+  "selected_unique_supernovae": 306,
+  "parent_release_rows": 1701,
+  "maser_directions_verified": 6,
+  "maximum_resolver_difference_deg": 0.00041307986358938653
+}

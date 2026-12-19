@@ -1,0 +1,5 @@
+# Public tensor likelihood check
+
+Use only the black curve of Figure 4 from the BICEP/Keck 2018 analysis. It is a public marginalized likelihood in the tensor-to-scalar ratio, independent of the bounce calibration. To test whether that observable can break the single-screen ambiguity, restore the same late primordial tensor covariance separately for each history at every released value of r, including the zero-power limit. Hold the standard downstream tensor template, scalar spectrum and late evolution fixed. Differences exceeding 1e-9 in relative likelihood at any grid point would falsify the implemented equivalence. This test cannot infer a bounce parameter from an arbitrary initial covariance. Report the actual table extent, hash, and integrated one-sided 95% point as an independent check of data selection. Keep the four-epoch forecast separate from the astronomical likelihood.
+
+Source: BICEP/Keck Collaboration, Physical Review Letters 127, 151301, and NASA LAMBDA, October 2021 release, BK18_r_likelihood_20210607.txt.

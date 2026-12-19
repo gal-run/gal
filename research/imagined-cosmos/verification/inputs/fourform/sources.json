@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "local": {
+      "url": "https://arxiv.org/e-print/1505.01492",
+      "bytes": 13220,
+      "sha256": "76f7f8cf4d45b865c2b11df90fa2b4702c5fde337670b6d17109c202668bad61"
+    },
+    "omnia": {
+      "url": "https://arxiv.org/e-print/1903.02829",
+      "bytes": 28802,
+      "sha256": "47725279575667560ac3f5da216b72c97273f299c98351ac57778c9bfdd19947"
+    },
+    "bubble": {
+      "url": "https://arxiv.org/e-print/1604.04000",
+      "bytes": 4819644,
+      "sha256": "4636f6a536f61dd5a55f6b2ec4fb0a433083fe25993ac62d2a4dc6286b6e8184"
+    },
+    "bp": {
+      "url": "https://arxiv.org/e-print/hep-th/0004134",
+      "bytes": 25335,
+      "sha256": "0ddbda112312979587d88a015e1ea6fc23d32c1bb929f57f5718d5d410e01e50"
+    },
+    "optic": {
+      "url": "https://arxiv.org/e-print/0903.0395",
+      "bytes": 2384986,
+      "sha256": "e7098bdbd44d4c67f083d71af3faf5e0e30e568c37ece1cbb94a8bab802f335f"
+    },
+    "maser": {
+      "url": "https://arxiv.org/e-print/2001.09213",
+      "bytes": 1141281,
+      "sha256": "59c0f914e1edf0e40a2bb9266a9c72527fb925130810c637f4a1bb7c58b8320e"
+    },
+    "kepaper": {
+      "url": "https://arxiv.org/e-print/1210.0858v3",
+      "bytes": 44453,
+      "sha256": "823c87f5dda0c3df60b53ad01065e7b7e97b06434dfaf0c782dcc68f0f500e37"
+    },
+    "sncat": {
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES.dat",
+      "bytes": 579283,
+      "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8"
+    },
+    "sncov": {
+      "url": "https://raw.githubusercontent.com/PantheonPlusSH0ES/DataRelease/c447f0fea703fcd0fff57de5000947b5ca81286b/Pantheon+_Data/4_DISTANCES_AND_COVAR/Pantheon+SH0ES_STAT+SYS.cov",
+      "bytes": 33284960,
+      "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc"
+    },
+    "ned-UGC 3789": {
+      "url": "https://ned.ipac.caltech.edu/srs/ObjectLookup?json=%7B%22name%22%3A%20%7B%22v%22%3A%20%22UGC%203789%22%7D%7D",
+      "bytes": 617,
+      "sha256": "4a155b98fbd033ee007d4c62992ed8b3e6eac2acf2fe87c45971df40b81df4ca"
+    },
+    "sesame-UGC 3789": {
+      "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?UGC%203789",
+      "bytes": 753,
+      "sha256": "8928680c4d3e4ebe0185e7a173105f0b7af9c17835938448a7f71a47dc5fd240"
+    },
+    "ned-NGC 6264": {
+      "url": "https://ned.ipac.caltech.edu/srs/ObjectLookup?json=%7B%22name%22%3A%20%7B%22v%22%3A%20%22NGC%206264%22%7D%7D",
+      "bytes": 605,
+      "sha256": "166875e8dbcfed03432d302aede51becbabb14ffd00c6967aa927259960e65df"
+    },
+    "sesame-NGC 6264": {
+      "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?NGC%206264",
+      "bytes": 815,
+      "sha256": "ab9e0e2d64e20917b048d313e0f726434ff846a62e0d0721d4b74849ac2e446c"
+    },
+    "ned-NGC 6323": {
+      "url": "https://ned.ipac.caltech.edu/srs/ObjectLookup?json=%7B%22name%22%3A%20%7B%22v%22%3A%20%22NGC%206323%22%7D%7D",
+      "bytes": 615,
+      "sha256": "a5b159f20b0d774ec2f4e33280b29c63b73e5b1af43678bd2d250bb2a3fb47cb"
+    },
+    "sesame-NGC 6323": {
+      "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?NGC%206323",
+      "bytes": 814,
+      "sha256": "fb5a260d45e7b1008e3f3f613f8c7c25182f20dd1806c7938dc2388b07aff7ba"
+    },
+    "ned-NGC 5765B": {
+      "url": "https://ned.ipac.caltech.edu/srs/ObjectLookup?json=%7B%22name%22%3A%20%7B%22v%22%3A%20%22NGC%205765B%22%7D%7D",
+      "bytes": 616,
+      "sha256": "6984f3a09f43c66210f490daf76cdae9664bbc2d104ff1ef3a62e16bb5e4c0cf"
+    },
+    "sesame-NGC 5765B": {
+      "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?NGC%205765B",
+      "bytes": 1019,
+      "sha256": "2729b3505686e06c0246d3f57d5c15ab56c9449fcd243b5d2bc6904d16785764"
+    },
+    "ned-CGCG 074-064": {
+      "url": "https://ned.ipac.caltech.edu/srs/ObjectLookup?json=%7B%22name%22%3A%20%7B%22v%22%3A%20%22CGCG%20074-064%22%7D%7D",
+      "bytes": 623,
+      "sha256": "b90f962aed8fa7ec113ec04b142551570c2ca923c0faa836ec9092fd469a40c8"
+    },
+    "sesame-CGCG 074-064": {
+      "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?CGCG%20074-064",
+      "bytes": 648,
+      "sha256": "c31083b37a7621658ef000e9376ff23f7cc21eb4a6c88e24651ee9d7acfd1343"
+    },
+    "ned-NGC 4258": {
+      "url": "https://ned.ipac.caltech.edu/srs/ObjectLookup?json=%7B%22name%22%3A%20%7B%22v%22%3A%20%22NGC%204258%22%7D%7D",
+      "bytes": 612,
+      "sha256": "bfde60a208f3859a815acb3a59aab3d6f533120237b16a161e1a3bfc4cd1f5d4"
+    },
+    "sesame-NGC 4258": {
+      "url": "https://cds.unistra.fr/cgi-bin/nph-sesame/-oxp/SNV?NGC%204258",
+      "bytes": 780,
+      "sha256": "cbb29e77123ec360d342c2332b1a9dad6cfe34a4b4abaeb75016fb3d09ea5a7f"
+    },
+    "sim": {
+      "url": "https://simbad.cfa.harvard.edu/simbad/sim-tap/sync?request=doQuery&lang=adql&format=json&query=SELECT+ident.id%2Cbasic.main_id%2Cbasic.ra%2Cbasic.dec+FROM+basic+JOIN+ident+ON+basic.oid%3Dident.oidref+WHERE+ident.id+IN+%28%27UGC+3789%27%2C%27NGC+6264%27%2C%27NGC+6323%27%2C%27NGC+5765B%27%2C%27CGCG+074-064%27%2C%27NGC+4258%27%29",
+      "bytes": 941,
+      "sha256": "6a43fcd48217f11e79a53fb666449632d896470ebf6df67f48f04a85b9c397f0"
+    }
+  },
+  "PantheonPlus_commit": "c447f0fea703fcd0fff57de5000947b5ca81286b",
+  "catalogue": "Pantheon+ statistical and systematic covariance; first flow row per source, no Cepheid calibration."
+}

@@ -1,0 +1,175 @@
+{
+  "independent_extrema": [
+    {
+      "spectrum": "published",
+      "R": 16.242545388760103,
+      "bulk": 1e-12,
+      "max_fractional_error": 5.662137425588298e-15,
+      "bessel_density": -4.861225332832282e-11,
+      "polylog_density": -4.861225332832298e-11,
+      "polylog_log_curvature": 3.1610901183057683e-09
+    },
+    {
+      "spectrum": "published",
+      "R": 36.52270098851851,
+      "bulk": 1e-12,
+      "max_fractional_error": 8.881784197001252e-16,
+      "bessel_density": 1.4522899864938527e-11,
+      "polylog_density": 1.4522899864938525e-11,
+      "polylog_log_curvature": -6.551707988622073e-11
+    },
+    {
+      "spectrum": "published",
+      "R": 16.759821258207623,
+      "bulk": 3e-12,
+      "max_fractional_error": 1.176836406102666e-14,
+      "bessel_density": 3.2966542426158034e-11,
+      "polylog_density": 3.296654242615767e-11,
+      "polylog_log_curvature": 2.097740541855085e-09
+    },
+    {
+      "spectrum": "published",
+      "R": 26.38324471220942,
+      "bulk": 3e-12,
+      "max_fractional_error": 1.354472090042691e-14,
+      "bessel_density": 5.914971711481184e-11,
+      "polylog_density": 5.914971711481186e-11,
+      "polylog_log_curvature": -2.372604451060898e-10
+    },
+    {
+      "spectrum": "own_splittings_corrected",
+      "R": 18.024436967334314,
+      "bulk": 1e-12,
+      "max_fractional_error": 1.532107773982716e-14,
+      "bessel_density": -2.0096181409028298e-11,
+      "polylog_density": -2.0096181409028586e-11,
+      "polylog_log_curvature": 1.853274564674329e-09
+    },
+    {
+      "spectrum": "own_splittings_corrected",
+      "R": 36.48780095047184,
+      "bulk": 1e-12,
+      "max_fractional_error": 5.551115123125783e-16,
+      "bessel_density": 1.4527149350908221e-11,
+      "polylog_density": 1.4527149350908228e-11,
+      "polylog_log_curvature": -6.49549127261139e-11
+    },
+    {
+      "spectrum": "own_splittings_corrected",
+      "R": 19.050887524310202,
+      "bulk": 3e-12,
+      "max_fractional_error": 9.658940314238862e-15,
+      "bessel_density": 5.270724961928715e-11,
+      "polylog_density": 5.270724961928734e-11,
+      "polylog_log_curvature": 8.650985156212848e-10
+    },
+    {
+      "spectrum": "own_splittings_corrected",
+      "R": 25.876055947654518,
+      "bulk": 3e-12,
+      "max_fractional_error": 2.220446049250313e-15,
+      "bessel_density": 5.95114037031107e-11,
+      "polylog_density": 5.951140370311067e-11,
+      "polylog_log_curvature": -2.0389404319218716e-10
+    },
+    {
+      "spectrum": "NuFIT6",
+      "R": 18.041269095012964,
+      "bulk": 1e-12,
+      "max_fractional_error": 1.8207657603852567e-14,
+      "bessel_density": -1.9699300279948994e-11,
+      "polylog_density": -1.9699300279948932e-11,
+      "polylog_log_curvature": 1.8369761121700705e-09
+    },
+    {
+      "spectrum": "NuFIT6",
+      "R": 36.44825799230637,
+      "bulk": 1e-12,
+      "max_fractional_error": 2.220446049250313e-16,
+      "bessel_density": 1.454025689946118e-11,
+      "polylog_density": 1.4540256899461183e-11,
+      "polylog_log_curvature": -6.496562258018553e-11
+    },
+    {
+      "spectrum": "NuFIT6",
+      "R": 19.081487792336176,
+      "bulk": 3e-12,
+      "max_fractional_error": 8.659739592076221e-15,
+      "bessel_density": 5.301817437547971e-11,
+      "polylog_density": 5.30181743754798e-11,
+      "polylog_log_curvature": 8.480618824210326e-10
+    },
+    {
+      "spectrum": "NuFIT6",
+      "R": 25.82938333331701,
+      "bulk": 3e-12,
+      "max_fractional_error": 5.551115123125783e-16,
+      "bessel_density": 5.958718503686778e-11,
+      "polylog_density": 5.958718503686781e-11,
+      "polylog_log_curvature": -2.0306600833121552e-10
+    }
+  ],
+  "independent_match": {
+    "R": 18.345700138645476,
+    "bulk_eV5": 1.7493077911430598e-12
+  },
+  "juno_substitution": {
+    "radius_um": 3.619268399148035,
+    "solar_1sigma_only_range_um": [
+      3.6093637176884945,
+      3.6293482075495516
+    ],
+    "experiments": "JUNO replaces the solar splitting only; the atmospheric input remains NuFIT6."
+  },
+  "needed_sigma_at_fixed_other_inputs": {
+    "d21_eV2": 6.186334396675723e-08,
+    "d31_eV2": 1.0589219732167192e-06,
+    "relative_d21": 0.000825945847353234,
+    "relative_d31": 0.000421377625633394,
+    "d_rho_d21": 1.0860421874389155e-05,
+    "d_rho_d31": 6.344773562479726e-07,
+    "brane_tension_eV4": 6.718620140394306e-13
+  },
+  "solar": {
+    "mchi_eV": 2.2898922391545977e-32,
+    "compton_m": 8.6173042130948e+24,
+    "peak_radius_ratio": 1.1512031605458464,
+    "homogeneous_density_ceiling_eV4": 5.038793887640603e-10,
+    "density_ceiling_over_cosmic": 20.02742909773717,
+    "solar_mean_density_over_ceiling": 1.2044888075741862e+28,
+    "finite_bodies": [
+      {
+        "Phi": 1e-08,
+        "center_field_over_Mp": 1.2247448662884857e-08,
+        "edge_field_over_Mp": 8.164965776617399e-09,
+        "charge_over_bare": 0.9999999959999999,
+        "integral_check": 1.0000305135780743,
+        "mass_radius": 8.073290472243265e-17,
+        "potential_nonlinearity_relative": 1.3511410734690088e-07
+      },
+      {
+        "Phi": 2.12e-06,
+        "center_field_over_Mp": 2.596456833814277e-06,
+        "edge_field_over_Mp": 1.7309712837037748e-06,
+        "charge_over_bare": 0.9999991520010914,
+        "integral_check": 1.0000296695684336,
+        "mass_radius": 8.073290472243265e-17,
+        "potential_nonlinearity_relative": 2.9978560443622015e-05
+      },
+      {
+        "Phi": 0.0001,
+        "center_field_over_Mp": 0.0001224693843507639,
+        "edge_field_over_Mp": 8.164639230472696e-05,
+        "charge_over_bare": 0.9999600024284006,
+        "integral_check": 0.9999905194979088,
+        "mass_radius": 8.073290472243265e-17,
+        "potential_nonlinearity_relative": 0.0014131053426585938
+      }
+    ],
+    "bare_gamma": 0.5000000000000001,
+    "cassini_lower_95": 0.99997592,
+    "allowed_alpha_95": 1.2040144963336306e-05,
+    "maximum_charge_product_over_bare": 3.612043489000892e-05,
+    "boundary_condition": "isolated spherical constant density source in the cosmological stable vacuum; exterior Yukawa tail; minimal universal point-mass coupling"
+  }
+}

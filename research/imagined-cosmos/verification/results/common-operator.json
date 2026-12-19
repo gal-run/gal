@@ -1,0 +1,78 @@
+{
+  "source": "https://raw.githubusercontent.com/sjoudaki/CosmoLSS/e3b2625d35cfdbda39f94f009dd4e5686adcc2e5/cosmolss_onlyupdatedfiles.tar.gz",
+  "commit": "e3b2625d35cfdbda39f94f009dd4e5686adcc2e5",
+  "archive_sha256": "7e72dea78162f6a0e21673484b2987e1cd86366b850335b14a756ed58316aee1",
+  "fortran_sha256": "62d9d2a763b11158d82cc9a1c6304ac2439d7b30b13e481a52825de2caf6ecaa",
+  "theory": {
+    "2dfloz": {
+      "z_eff": 0.31,
+      "input_nodes": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45
+      ],
+      "first_output": 0.075,
+      "spacing": 0.05
+    },
+    "2dfhiz": {
+      "z_eff": 0.56,
+      "input_nodes": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45
+      ],
+      "first_output": 0.075,
+      "spacing": 0.05
+    },
+    "cmass": {
+      "z_eff": 0.57,
+      "input_nodes": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45
+      ],
+      "first_output": 0.075,
+      "spacing": 0.05
+    },
+    "lowz": {
+      "z_eff": 0.32,
+      "input_nodes": [
+        0.0,
+        0.05,
+        0.1,
+        0.15000000000000002,
+        0.2,
+        0.25,
+        0.30000000000000004,
+        0.35000000000000003,
+        0.4,
+        0.45
+      ],
+      "first_output": 0.075,
+      "spacing": 0.05
+    }
+  },
+  "cross_cut_covariance_max_difference_in_correlation_units": 0.0,
+  "implemented": "Unit AP, released 30 by 30 P0/P2/P4 convolution followed by cubic interpolation at observed k. Natural vs not-a-knot boundary is tested. This response implements differential linear velocity; author likelihood includes additional noise and FoG profiles."
+}

@@ -1,0 +1,48 @@
+{
+ "unit": "COSMOS-NONLOCAL-SCREENING-20261209",
+ "registration": "private record monorepo#5521 comment 7567112733",
+ "amendments": [
+  "private record monorepo#5521 comment 7567592092"
+ ],
+ "files": {
+  "nonlocal_screening.py": "ec3ab792c40301b68eb733db612ae32384398496200a425368dfe2e1f48a6e3b",
+  "nonlocal_screening_checks.py": "778a2ed07167f31015c1ba91bf81246b22daff78695a7fb2edd15cc000844128",
+  "nonlocal_screening_identities.py": "6e2b6ad762418580a31c04f3834cfb1a22eb54e05e8805a2228193476c4eb4c9",
+  "NonlocalScreening.lean": "071e7f19dde70daabeec0352cb9f0a388779b8cc3fcba3953911f572dc5ed114",
+  "nonlocal_screening_replay.sh": "a25849fd66c5fca31971923587a07f28aeafac59f1722d60ed6b6f5aa4266808",
+  "nonlocal_growth.py": "bfdb4d22e074e2115f13e7e8dfc8186d0d392d42d765c890abea736cf403f9de",
+  "nonlocal_growth_checks.py": "81e67fe9ca3644af58c1cf8a7b54a1970b2446c2e0eba886dafa11eb9953d180",
+  "nonlocal-growth-identities.json": "250faa8fc972553bf5cb7452f3c461175aec85835f5246a1b359456779e8d10e"
+ },
+ "runs": {
+  "reported": {
+   "start": "2026-12-09 22:16:30 UTC",
+   "identities_end": "2026-12-09 22:16:31 UTC",
+   "main_end": "2026-12-09 22:16:36 UTC",
+   "end": "2026-12-09 22:20:04 UTC"
+  },
+  "lean": {
+   "start": "2026-12-09 22:16:30 UTC",
+   "end": "2026-12-09 22:16:41 UTC",
+   "theorems": 3,
+   "axiom_lines": [
+    "'NonlocalScreening.sign_stays' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalScreening.gamma_lt_one' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalScreening.matter_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "pre_run_commits": [
+  "f9a1f27755816d3d6786c44986a4e6c90c476df6"
+ ],
+ "pre_run_review": "no reviewer agents (multi-agent runs turned off 2026-12-09); independent mpmath check",
+ "lean_probe": "three probe compilations before the digests (import, unused-hypothesis warning, clean), as stated in Amendment 1",
+ "data": "published measurements as numbers (Cassini 2003, Hofmann and Mueller 2018, Biskupek et al. 2021); Planck 2018 parameter values; no Euclid or DESI data",
+ "paper": {
+  "whitepaper/mono-whitepaper.md": "1455f396332ba99a8a9dff055d033e3f951e1bca036c98a46058e4329b9f5a21",
+  "whitepaper/mono-whitepaper.pdf": "b98f870535d6dda8d91fbbaa0ee077b699e7ac4fc9e049e90e13b8c884d2eb19",
+  "whitepaper/pdf/journal.typ": "7b5c14050ca40e75a25bb76b208e3e48ac44af05abf895fdaacf4cf5429e80fd",
+  "verification/results/nonlocal-screening-paper-audit.json": "1d1ace6f0687020e655f25dda8e6ff326a1172c082c6ce02de8945a871d9569d"
+ },
+ "science_commit": "ae0f88d282aa68e760fab2225f646ec7f41e1c2f"
+}

@@ -1,0 +1,300 @@
+{
+  "cases": [
+    {
+      "s_over_K": 0.03,
+      "time_in_Hubble_units": 0.6,
+      "turn_on": "step",
+      "profile": "gaussian",
+      "finite_time_Z": 0.000587290448836706,
+      "spectral_Z": 0.0005872904488367066,
+      "static_Z": 0.07852367945876777,
+      "vacuum_Z": 1.0,
+      "input_exposure": 1.0,
+      "stable_modal_fraction": [
+        0.00014098537428985924,
+        0.9999756469364502
+      ],
+      "discrepancy": 5.204170427930421e-19
+    },
+    {
+      "s_over_K": 0.03,
+      "time_in_Hubble_units": 0.6,
+      "turn_on": "step",
+      "profile": "compensated",
+      "finite_time_Z": 0.00042964609446164364,
+      "spectral_Z": 0.00042964609446164386,
+      "static_Z": 0.0805438439468347,
+      "vacuum_Z": 1.0,
+      "input_exposure": 1.0,
+      "stable_modal_fraction": [
+        0.00014098537428985924,
+        0.9999756469364502
+      ],
+      "discrepancy": 2.6020852139652105e-19
+    },
+    {
+      "s_over_K": 0.03,
+      "time_in_Hubble_units": 0.6,
+      "turn_on": "linear",
+      "profile": "gaussian",
+      "finite_time_Z": 0.0004176698540878313,
+      "spectral_Z": 0.0004176698541617781,
+      "static_Z": 0.07852367945876777,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5508333333333333,
+      "stable_modal_fraction": [
+        9.135642012564358e-05,
+        0.9980142609686212
+      ],
+      "discrepancy": 7.394683823602754e-14
+    },
+    {
+      "s_over_K": 0.03,
+      "time_in_Hubble_units": 0.6,
+      "turn_on": "linear",
+      "profile": "compensated",
+      "finite_time_Z": 0.0003089484459458519,
+      "spectral_Z": 0.00030894844594406723,
+      "static_Z": 0.0805438439468347,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5508333333333333,
+      "stable_modal_fraction": [
+        9.135642012564358e-05,
+        0.9980142609686212
+      ],
+      "discrepancy": 1.7846661648501793e-15
+    },
+    {
+      "s_over_K": 0.03,
+      "time_in_Hubble_units": 0.6,
+      "turn_on": "smooth",
+      "profile": "gaussian",
+      "finite_time_Z": 0.0003842255201347115,
+      "spectral_Z": 0.0003842255200851943,
+      "static_Z": 0.07852367945876777,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5355085043074295,
+      "stable_modal_fraction": [
+        8.100765641430799e-05,
+        0.9980474568914717
+      ],
+      "discrepancy": 4.9517161204715167e-14
+    },
+    {
+      "s_over_K": 0.03,
+      "time_in_Hubble_units": 0.6,
+      "turn_on": "smooth",
+      "profile": "compensated",
+      "finite_time_Z": 0.00028502541789718013,
+      "spectral_Z": 0.00028502541786595126,
+      "static_Z": 0.0805438439468347,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5355085043074295,
+      "stable_modal_fraction": [
+        8.100765641430799e-05,
+        0.9980474568914717
+      ],
+      "discrepancy": 3.122887365369919e-14
+    },
+    {
+      "s_over_K": 1.0,
+      "time_in_Hubble_units": 1.7,
+      "turn_on": "step",
+      "profile": "gaussian",
+      "finite_time_Z": 0.051086570642680615,
+      "spectral_Z": 0.051086570642680684,
+      "static_Z": 0.11763673788793523,
+      "vacuum_Z": 1.0,
+      "input_exposure": 1.0,
+      "stable_modal_fraction": [
+        0.033441063794708126,
+        0.9999978596959935
+      ],
+      "discrepancy": 6.938893903907228e-17
+    },
+    {
+      "s_over_K": 1.0,
+      "time_in_Hubble_units": 1.7,
+      "turn_on": "step",
+      "profile": "compensated",
+      "finite_time_Z": 0.042716269531224385,
+      "spectral_Z": 0.04271626953122418,
+      "static_Z": 0.11121189803746338,
+      "vacuum_Z": 1.0,
+      "input_exposure": 1.0,
+      "stable_modal_fraction": [
+        0.033441063794708126,
+        0.9999978596959935
+      ],
+      "discrepancy": 2.0816681711721685e-16
+    },
+    {
+      "s_over_K": 1.0,
+      "time_in_Hubble_units": 1.7,
+      "turn_on": "linear",
+      "profile": "gaussian",
+      "finite_time_Z": 0.04338341935894306,
+      "spectral_Z": 0.043383419359302566,
+      "static_Z": 0.11763673788793523,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5508333333333333,
+      "stable_modal_fraction": [
+        0.021749941303376704,
+        0.9997622404177576
+      ],
+      "discrepancy": 3.595040931614335e-13
+    },
+    {
+      "s_over_K": 1.0,
+      "time_in_Hubble_units": 1.7,
+      "turn_on": "linear",
+      "profile": "compensated",
+      "finite_time_Z": 0.03530114657596459,
+      "spectral_Z": 0.03530114657618767,
+      "static_Z": 0.11121189803746338,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5508333333333333,
+      "stable_modal_fraction": [
+        0.021749941303376704,
+        0.9997622404177576
+      ],
+      "discrepancy": 2.230854390106174e-13
+    },
+    {
+      "s_over_K": 1.0,
+      "time_in_Hubble_units": 1.7,
+      "turn_on": "smooth",
+      "profile": "gaussian",
+      "finite_time_Z": 0.042174671405527754,
+      "spectral_Z": 0.042174671405495835,
+      "static_Z": 0.11763673788793523,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5355085043074294,
+      "stable_modal_fraction": [
+        0.01931574380660975,
+        0.9997560589428544
+      ],
+      "discrepancy": 3.191891195797325e-14
+    },
+    {
+      "s_over_K": 1.0,
+      "time_in_Hubble_units": 1.7,
+      "turn_on": "smooth",
+      "profile": "compensated",
+      "finite_time_Z": 0.034087877904640115,
+      "spectral_Z": 0.0340878779042422,
+      "static_Z": 0.11121189803746338,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5355085043074294,
+      "stable_modal_fraction": [
+        0.01931574380660975,
+        0.9997560589428544
+      ],
+      "discrepancy": 3.979178098134639e-13
+    },
+    {
+      "s_over_K": 20.0,
+      "time_in_Hubble_units": 2.3,
+      "turn_on": "step",
+      "profile": "gaussian",
+      "finite_time_Z": 0.46008021410049293,
+      "spectral_Z": 0.4600802141004906,
+      "static_Z": 0.4663273816928442,
+      "vacuum_Z": 1.0,
+      "input_exposure": 1.0,
+      "stable_modal_fraction": [
+        0.44879452902712935,
+        0.9999982912205264
+      ],
+      "discrepancy": 2.3592239273284576e-15
+    },
+    {
+      "s_over_K": 20.0,
+      "time_in_Hubble_units": 2.3,
+      "turn_on": "step",
+      "profile": "compensated",
+      "finite_time_Z": 0.36637170089041005,
+      "spectral_Z": 0.3663717008904074,
+      "static_Z": 0.3720168540405761,
+      "vacuum_Z": 1.0,
+      "input_exposure": 1.0,
+      "stable_modal_fraction": [
+        0.44879452902712935,
+        0.9999982912205264
+      ],
+      "discrepancy": 2.706168622523819e-15
+    },
+    {
+      "s_over_K": 20.0,
+      "time_in_Hubble_units": 2.3,
+      "turn_on": "linear",
+      "profile": "gaussian",
+      "finite_time_Z": 0.4559481292567133,
+      "spectral_Z": 0.4559481292559541,
+      "static_Z": 0.4663273816928442,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5508333333333333,
+      "stable_modal_fraction": [
+        0.3093166262591844,
+        0.9998694999375438
+      ],
+      "discrepancy": 7.591843820264899e-13
+    },
+    {
+      "s_over_K": 20.0,
+      "time_in_Hubble_units": 2.3,
+      "turn_on": "linear",
+      "profile": "compensated",
+      "finite_time_Z": 0.36290107582367637,
+      "spectral_Z": 0.36290107582374886,
+      "static_Z": 0.3720168540405761,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5508333333333333,
+      "stable_modal_fraction": [
+        0.3093166262591844,
+        0.9998694999375438
+      ],
+      "discrepancy": 7.251144129583054e-14
+    },
+    {
+      "s_over_K": 20.0,
+      "time_in_Hubble_units": 2.3,
+      "turn_on": "smooth",
+      "profile": "gaussian",
+      "finite_time_Z": 0.4554017500114841,
+      "spectral_Z": 0.4554017500120735,
+      "static_Z": 0.4663273816928442,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5355085043074295,
+      "stable_modal_fraction": [
+        0.2811261100450316,
+        0.9998672101583027
+      ],
+      "discrepancy": 5.8938964819788e-13
+    },
+    {
+      "s_over_K": 20.0,
+      "time_in_Hubble_units": 2.3,
+      "turn_on": "smooth",
+      "profile": "compensated",
+      "finite_time_Z": 0.362543757150803,
+      "spectral_Z": 0.36254375715123327,
+      "static_Z": 0.3720168540405761,
+      "vacuum_Z": 1.0,
+      "input_exposure": 0.5355085043074295,
+      "stable_modal_fraction": [
+        0.2811261100450316,
+        0.9998672101583027
+      ],
+      "discrepancy": 4.3028081098128723e-13
+    }
+  ],
+  "control": {
+    "phase": 4.71238898038469,
+    "uniform_window": 1.2122065907891937,
+    "triangular_window": 0.9099367256512553,
+    "with_initial_displacement": 1.270189823046234,
+    "paired_initial_state_subtraction": 0.9099367256512553
+  },
+  "scope": "Linear retarded solution with a static background, positive spectral weights and the same spatial source and detector. The two temporal records must have the same initial state for paired cancellation."
+}

@@ -1,0 +1,19 @@
+{
+  "revision": "7eb29dc87ba223b4ec8457cd3cccba1216c36fb7",
+  "release": "https://doi.org/10.3847/1538-4357/aab9bb",
+  "archive": "https://doi.org/10.17909/T95Q4X",
+  "files": {
+    "local-horizon-pantheon-lcparam_DS17f.txt": {
+      "sha256": "085daafcc4ae19ece72e69d69ac84fb0a4a1f52626ac4782e46571e6d679b000",
+      "source": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/Binned_data/lcparam_DS17f.txt",
+      "bytes": 2735,
+      "repository_input": "rolling-pantheon/lcparam_DS17f.txt.gz"
+    },
+    "local-horizon-pantheon-sys_DS17f.txt": {
+      "sha256": "642391b0a56ee4f0c3275e85376fbdb880c1c289503520fd32b3920c19f4d7d9",
+      "source": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/Binned_data/sys_DS17f.txt",
+      "bytes": 17662,
+      "repository_input": "rolling-pantheon/sys_DS17f.txt.gz"
+    }
+  }
+}

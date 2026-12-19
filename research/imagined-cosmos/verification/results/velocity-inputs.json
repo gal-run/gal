@@ -1,0 +1,74 @@
+{
+  "doi": "10.1088/1475-7516/2021/11/031",
+  "files": {
+    "C_1000_eBOSS_DR16_QSO_SGC_1_1_1_1_1_10_200_200_prerecon.matrix.gz": {
+      "bytes": 435063,
+      "sha256": "9b4a1a51beb3594f4cb445a9d57163057bcf7f0e31252ec8bbfaac9bb8a88c85"
+    },
+    "C_600_6dFGS_DR3_1_1_1_1_1_10_200_200_prerecon.matrix.gz": {
+      "bytes": 434372,
+      "sha256": "d46e6ba78ff1e28f5393bcf45de2abb6a10d298d2b3b1cbde2e754404ee69512"
+    },
+    "C_896_eBOSS_DR16_QSO_NGC_1_1_1_1_1_10_200_200_prerecon.matrix.gz": {
+      "bytes": 434960,
+      "sha256": "a88fec859a7b3d64688324bce43ca23c203b1c87a8433a27f79cbed84ac35e83"
+    },
+    "M_6dFGS_DR3_1_1_1_1_1_1200_2000.matrix.gz": {
+      "bytes": 177403,
+      "sha256": "a7af2bf9ef0982e52a95276155f296ac51039387111e465d6b0d8779233b5115"
+    },
+    "M_eBOSS_DR16_QSO_NGC_1_1_1_1_1_1200_2000.matrix.gz": {
+      "bytes": 177296,
+      "sha256": "2fe1b537abe668d17198c9e8312e3ac393bbb270688b7382d31159974cdc51d5"
+    },
+    "M_eBOSS_DR16_QSO_SGC_1_1_1_1_1_1200_2000.matrix.gz": {
+      "bytes": 177296,
+      "sha256": "393adbaf86ac0459c8290c81dd295b206827c60ae244054e6c2b6f2dd981bc23"
+    },
+    "W_6dFGS_DR3_1_1_1_1_1_10_200_2000_averaged_v1.matrix.gz": {
+      "bytes": 4473440,
+      "sha256": "9c5dc28b722b13b0e380ed241ba8c9b8cad0db99f44140833594b92594bd4d22"
+    },
+    "W_eBOSS_DR16_QSO_NGC_1_1_1_1_1_10_200_2000_averaged_v1.matrix.gz": {
+      "bytes": 4462916,
+      "sha256": "fad3db30cbadd684e6f59e6f66b5ce7ceba3b99c970f5a41a6463c2c14807315"
+    },
+    "W_eBOSS_DR16_QSO_SGC_1_1_1_1_1_10_200_2000_averaged_v1.matrix.gz": {
+      "bytes": 4474530,
+      "sha256": "7f4b01ddbc4e9b0d4cb50c757e520556fba7e180c55136cc62128d6dfbd99a30"
+    },
+    "ps1D_6dFGS_DR3_TSC_600_600_600_400_renorm.dat": {
+      "bytes": 43041,
+      "sha256": "32b8203f2585198e07209b28879f47b05410808151e5bc0cf9585c4358c900c3"
+    },
+    "ps1D_eBOSS_DR16_QSO_NGC_TSC_0.8_2.2_1270_1270_1270_400_renorm.dat": {
+      "bytes": 43515,
+      "sha256": "17f356b1323ffeb90c21e5bb4319acd50291c3c48557e695f68bd66f663317b0"
+    },
+    "ps1D_eBOSS_DR16_QSO_SGC_TSC_0.8_2.2_1040_1040_1040_400_renorm.dat": {
+      "bytes": 43435,
+      "sha256": "29ca8f64a5d30087e4a207dd08fa6297baefff86b9527f48dbc6a28549143241"
+    }
+  },
+  "samples": {
+    "6dF": {
+      "C": "C_600_6dFGS_DR3_1_1_1_1_1_10_200_200_prerecon.matrix.gz",
+      "M": "M_6dFGS_DR3_1_1_1_1_1_1200_2000.matrix.gz",
+      "P": "ps1D_6dFGS_DR3_TSC_600_600_600_400_renorm.dat",
+      "W": "W_6dFGS_DR3_1_1_1_1_1_10_200_2000_averaged_v1.matrix.gz"
+    },
+    "QSO_N": {
+      "C": "C_896_eBOSS_DR16_QSO_NGC_1_1_1_1_1_10_200_200_prerecon.matrix.gz",
+      "M": "M_eBOSS_DR16_QSO_NGC_1_1_1_1_1_1200_2000.matrix.gz",
+      "P": "ps1D_eBOSS_DR16_QSO_NGC_TSC_0.8_2.2_1270_1270_1270_400_renorm.dat",
+      "W": "W_eBOSS_DR16_QSO_NGC_1_1_1_1_1_10_200_2000_averaged_v1.matrix.gz"
+    },
+    "QSO_S": {
+      "C": "C_1000_eBOSS_DR16_QSO_SGC_1_1_1_1_1_10_200_200_prerecon.matrix.gz",
+      "M": "M_eBOSS_DR16_QSO_SGC_1_1_1_1_1_1200_2000.matrix.gz",
+      "P": "ps1D_eBOSS_DR16_QSO_SGC_TSC_0.8_2.2_1040_1040_1040_400_renorm.dat",
+      "W": "W_eBOSS_DR16_QSO_SGC_1_1_1_1_1_10_200_2000_averaged_v1.matrix.gz"
+    }
+  },
+  "source": "https://fbeutler.github.io/hub/deconv_paper.html"
+}

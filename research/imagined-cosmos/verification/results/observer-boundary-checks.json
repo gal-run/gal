@@ -1,0 +1,323 @@
+{
+ "mpmath": "1.3.0",
+ "digits": 30,
+ "all_agree": true,
+ "failures": [],
+ "comparisons": 38,
+ "own_quadrature": [
+  {
+   "name": "conformal age of the matter universe is 2",
+   "difference": "2.5982e-22"
+  },
+  {
+   "name": "age of the matter universe is 2/3",
+   "difference": "0.0"
+  }
+ ],
+ "rows": [
+  {
+   "name": "P fraction at h=0.674",
+   "check": "0.67189220912118534221",
+   "main": "0.6718922091211855",
+   "difference": "1.5779e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P x_c at h=0.674",
+   "check": "3.1293521709873829344",
+   "main": "3.1293521709873837",
+   "difference": "7.6563e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P ratio 2023 at h=0.674",
+   "check": "1.0990564074840410009",
+   "main": "1.0990564074840412",
+   "difference": "1.9913e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P age 2023 at h=0.674",
+   "check": "15.521320337172863728",
+   "main": "15.521320337172856",
+   "difference": "7.7281e-15",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P ratio 2025 at h=0.674",
+   "check": "1.0976745255703466236",
+   "main": "1.0976745255703464",
+   "difference": "2.2355e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P age 2025 at h=0.674",
+   "check": "15.420155134795574623",
+   "main": "15.420155134795571",
+   "difference": "3.6234e-15",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P fraction at h=0.732",
+   "check": "0.67116055272514147191",
+   "main": "0.6711605527251415",
+   "difference": "2.8088e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P x_c at h=0.732",
+   "check": "3.1310574163755069416",
+   "main": "3.131057416375507",
+   "difference": "5.8399e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P ratio 2023 at h=0.732",
+   "check": "1.098994215228603441",
+   "main": "1.0989942152286032",
+   "difference": "2.4098e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P age 2023 at h=0.732",
+   "check": "15.521950906465304173",
+   "main": "15.521950906465305",
+   "difference": "8.2661e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P ratio 2025 at h=0.732",
+   "check": "1.0976139752032894518",
+   "main": "1.0976139752032898",
+   "difference": "3.4815e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P age 2025 at h=0.732",
+   "check": "15.420773639478241951",
+   "main": "15.420773639478238",
+   "difference": "3.9513e-15",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P fraction without radiation",
+   "check": "0.66267814259866755027",
+   "main": "0.6626781425986675",
+   "difference": "5.0271e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "P fraction radiation only",
+   "check": "0.93132270316176981177",
+   "main": "0.9313227031617698",
+   "difference": "1.1768e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 1 at h_0.674",
+   "check": "0.30791718247033451669",
+   "main": "0.30791718247033445",
+   "difference": "6.6691e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 1 at h_0.732",
+   "check": "0.30749952621247601724",
+   "main": "0.30749952621247606",
+   "difference": "4.2756e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 1 without radiation",
+   "check": "0.30266498788922833943",
+   "main": "0.3026649878892283",
+   "difference": "3.9425e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 2 at h_0.674",
+   "check": "0.67189220912118534221",
+   "main": "0.6718922091211855",
+   "difference": "1.5779e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 2 at h_0.732",
+   "check": "0.67116055272514147191",
+   "main": "0.6711605527251415",
+   "difference": "2.8088e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 2 without radiation",
+   "check": "0.66267814259866755027",
+   "main": "0.6626781425986675",
+   "difference": "5.0271e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 3 at h_0.674",
+   "check": "0.84513102138151151025",
+   "main": "0.8451310213815115",
+   "difference": "1.0247e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 3 at h_0.732",
+   "check": "0.84439707422239212996",
+   "main": "0.8443970742223922",
+   "difference": "7.0038e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 3 without radiation",
+   "check": "0.83587877261029357503",
+   "main": "0.8358787726102935",
+   "difference": "7.5032e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 4 at h_0.674",
+   "check": "0.92042577756071336585",
+   "main": "0.9204257775607132",
+   "difference": "1.6585e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 4 at h_0.732",
+   "check": "0.91977145793826945856",
+   "main": "0.9197714579382693",
+   "difference": "1.5856e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "mode 4 without radiation",
+   "check": "0.91217505630042528796",
+   "main": "0.9121750563004248",
+   "difference": "4.8796e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "calibration integral, fit",
+   "check": "144.10551845017719706",
+   "main": "144.1055184501772",
+   "difference": "2.9355e-15",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "calibration integral, fixed",
+   "check": "144.27784068810056081",
+   "main": "144.27784068810053",
+   "difference": "3.0808e-14",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_A 2025, fit",
+   "check": "0.81792707813823515862",
+   "main": "0.8179270781382351",
+   "difference": "5.8624e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_A 2025, fixed",
+   "check": "0.81110272895764024282",
+   "main": "0.8111027289576395",
+   "difference": "7.4282e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_B 2025",
+   "check": "0.65507672833035368026",
+   "main": "0.6550767283303536",
+   "difference": "8.0257e-17",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_P 2025",
+   "check": "0.72330446548765849016",
+   "main": "0.7233044654876585",
+   "difference": "9.8378e-18",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_A 2023, fit",
+   "check": "0.82329600829613105995",
+   "main": "0.8232960082961314",
+   "difference": "3.4005e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_A 2023, fixed",
+   "check": "0.81642686361346387272",
+   "main": "0.8164268636134636",
+   "difference": "2.7272e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_B 2023",
+   "check": "0.65937669747977241283",
+   "main": "0.6593766974797723",
+   "difference": "1.1283e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "h_P 2023",
+   "check": "0.72805228624319184476",
+   "main": "0.7280522862431921",
+   "difference": "2.5524e-16",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "2020 age, two thirds of the Hubble time",
+   "check": "9.6715353281977161227",
+   "main": "9.671535328197715",
+   "difference": "1.1227e-15",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  },
+  {
+   "name": "2020 age with eq. 19",
+   "check": "17.232176953426723834",
+   "main": "17.232176953426727",
+   "difference": "3.1661e-15",
+   "tolerance": "1.0e-7",
+   "agrees": true
+  }
+ ]
+}

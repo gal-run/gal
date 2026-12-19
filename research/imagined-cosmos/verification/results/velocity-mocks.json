@@ -1,0 +1,78 @@
+{
+  "samples": {
+    "6dF": {
+      "count": 600,
+      "release_cov_fractional_Frobenius": 4.755402680874128e-16,
+      "empirical_variance": 0.027450147725218883,
+      "release_variance": 0.027450147725218883,
+      "source": "https://fbeutler.github.io/hub/COLA_6dFGS_DR3.tar.gz",
+      "sha256": "b87abeffe110d2af36aaf461875dfbcc83514b02a1640d5739a7148a92ef11bc"
+    },
+    "QSO_N": {
+      "count": 896,
+      "release_cov_fractional_Frobenius": 3.232711725764905e-16,
+      "empirical_variance": 0.710337213936659,
+      "release_variance": 0.710337213936659,
+      "source": "https://fbeutler.github.io/hub/EZmocks_eBOSS_DR16_QSO_NGC.tar.gz",
+      "sha256": "7cf32a5f7ad6524f40721ed114bb6a3236530de90d3db4dcc658202df3e332fd"
+    },
+    "QSO_S": {
+      "count": 1000,
+      "release_cov_fractional_Frobenius": 4.262948965779892e-16,
+      "empirical_variance": 0.22792848023223702,
+      "release_variance": 0.22792848023223705,
+      "source": "https://fbeutler.github.io/hub/EZmocks_eBOSS_DR16_QSO_SGC.tar.gz",
+      "sha256": "b2127a9ef78b38ce073977ffe5ef2f257ec53e06350bfac80de7d458e419ff38"
+    }
+  },
+  "empirical_total_sigma": 0.9827084216053686,
+  "split_calibration": [
+    {
+      "training_parity": 0,
+      "held_out_sigma": 0.9648562933445304,
+      "D": 0.002525773568769038,
+      "data_score": -1.6498941765798751,
+      "samples": {
+        "6dF": {
+          "training": 300,
+          "testing": 300,
+          "variance": 0.023118667170880923
+        },
+        "QSO_N": {
+          "training": 448,
+          "testing": 448,
+          "variance": 0.6897074527749945
+        },
+        "QSO_S": {
+          "training": 500,
+          "testing": 500,
+          "variance": 0.21812154686067103
+        }
+      }
+    },
+    {
+      "training_parity": 1,
+      "held_out_sigma": 0.987230677176363,
+      "D": 0.0025558120751018347,
+      "data_score": -1.5282087316483137,
+      "samples": {
+        "6dF": {
+          "training": 300,
+          "testing": 300,
+          "variance": 0.03193534049077765
+        },
+        "QSO_N": {
+          "training": 448,
+          "testing": 448,
+          "variance": 0.7136657748822892
+        },
+        "QSO_S": {
+          "training": 500,
+          "testing": 500,
+          "variance": 0.2290232945850334
+        }
+      }
+    }
+  ],
+  "note": "Independent variance sums assume independent survey blocks. Full mocks underlie the release covariance. Split-covariance weights are refitted on training parity and scored on the disjoint remaining realizations, with no survey-central-value tuning."
+}

@@ -1,0 +1,121 @@
+{
+  "assumptions": "canonical scalar; homogeneous perturbation about visible theta=0; finite-temperature preparation is separate",
+  "H0_eV": 1.4377226629626768e-33,
+  "min_reheating_H_eV": 7.134341061432986e-15,
+  "quasistatic_edm_central_angle": 4.615384615384616e-11,
+  "conservative_angular_patch": 1e-09,
+  "odd_N": 121,
+  "even_N": 120,
+  "odd_relative_excess_at_patch_edge": 3.3140735546098846e-15,
+  "slow_patch_relative_excess_upper": 2.4330900243309e-19,
+  "necessary_patch_mass_over_H_at_f_M": 2027313493.2713294,
+  "early_visible_temperature_limit": [
+    {
+      "visible_strength": 0.0,
+      "V_pi_minus_V_zero_units_chi": -2.9058
+    },
+    {
+      "visible_strength": 0.5,
+      "V_pi_minus_V_zero_units_chi": -1.4529
+    },
+    {
+      "visible_strength": 0.999,
+      "V_pi_minus_V_zero_units_chi": -0.0029058000000000027
+    },
+    {
+      "visible_strength": 1.0,
+      "V_pi_minus_V_zero_units_chi": 0.0
+    }
+  ],
+  "pi_over_zero_pion_mass_squared": 0.3765572303668524,
+  "even_linear_history": [
+    {
+      "normalization": "published_chiral_benchmark",
+      "f_over_M": 0.1,
+      "abs_mass_over_H": 1722.5700877958311,
+      "log10_growth_dust": 707.823021601009,
+      "log10_growth_with_radiation": 707.5560580794137,
+      "log10_allowed_initial_angle": -716.5560580794137,
+      "exact_vs_ode_error_in_log_growth": 9.117684385273606e-11,
+      "log10_minimum_reheating_fluctuation": -41.331324966703214,
+      "conditional_threshold_f_over_M_dust": 1.9795250034284189
+    },
+    {
+      "normalization": "published_chiral_benchmark",
+      "f_over_M": 1.0,
+      "abs_mass_over_H": 172.25700877958312,
+      "log10_growth_dust": 68.5333557367769,
+      "log10_growth_with_radiation": 68.50958690756268,
+      "log10_allowed_initial_angle": -77.50958690756268,
+      "exact_vs_ode_error_in_log_growth": 9.953282642527483e-11,
+      "log10_minimum_reheating_fluctuation": -42.331324966703214,
+      "conditional_threshold_f_over_M_dust": 1.9795250034284189
+    },
+    {
+      "normalization": "published_chiral_benchmark",
+      "f_over_M": 10.0,
+      "abs_mass_over_H": 17.22570087795831,
+      "log10_growth_dust": 5.519715391874613,
+      "log10_growth_with_radiation": 5.517977990364881,
+      "log10_allowed_initial_angle": -14.51797799036488,
+      "exact_vs_ode_error_in_log_growth": 5.7482907322992105e-12,
+      "log10_minimum_reheating_fluctuation": -43.331324966703214,
+      "conditional_threshold_f_over_M_dust": 1.9795250034284189
+    },
+    {
+      "normalization": "published_chiral_benchmark",
+      "f_over_M": 120.0,
+      "abs_mass_over_H": 1.4354750731631927,
+      "log10_growth_dust": 0.1178671763181954,
+      "log10_growth_with_radiation": 0.11782505625197585,
+      "log10_allowed_initial_angle": -9.117825056251975,
+      "exact_vs_ode_error_in_log_growth": 2.2987167724863866e-13,
+      "log10_minimum_reheating_fluctuation": -44.41050621275084,
+      "conditional_threshold_f_over_M_dust": 1.9795250034284189
+    },
+    {
+      "normalization": "width_conditioned_to_observed",
+      "f_over_M": 0.1,
+      "abs_mass_over_H": 1215.7460285087132,
+      "log10_growth_dust": 498.6521678509613,
+      "log10_growth_with_radiation": 498.46590567781476,
+      "log10_allowed_initial_angle": -507.46590567781476,
+      "exact_vs_ode_error_in_log_growth": 5.2295945351943374e-11,
+      "log10_minimum_reheating_fluctuation": -41.331324966703214,
+      "conditional_threshold_f_over_M_dust": 1.4030065943245715
+    },
+    {
+      "normalization": "width_conditioned_to_observed",
+      "f_over_M": 1.0,
+      "abs_mass_over_H": 121.57460285087132,
+      "log10_growth_dust": 47.75322216308844,
+      "log10_growth_with_radiation": 47.73692883643595,
+      "log10_allowed_initial_angle": -56.73692883643595,
+      "exact_vs_ode_error_in_log_growth": 1.4271961390477372e-10,
+      "log10_minimum_reheating_fluctuation": -42.331324966703214,
+      "conditional_threshold_f_over_M_dust": 1.4030065943245715
+    },
+    {
+      "normalization": "width_conditioned_to_observed",
+      "f_over_M": 10.0,
+      "abs_mass_over_H": 12.157460285087131,
+      "log10_growth_dust": 3.58435782164385,
+      "log10_growth_with_radiation": 3.583233297097954,
+      "log10_allowed_initial_angle": -12.583233297097955,
+      "exact_vs_ode_error_in_log_growth": 3.780087354243733e-12,
+      "log10_minimum_reheating_fluctuation": -43.331324966703214,
+      "conditional_threshold_f_over_M_dust": 1.4030065943245715
+    },
+    {
+      "normalization": "width_conditioned_to_observed",
+      "f_over_M": 120.0,
+      "abs_mass_over_H": 1.0131216904239275,
+      "log10_growth_dust": 0.0601280511310511,
+      "log10_growth_with_radiation": 0.060106297131994994,
+      "log10_allowed_initial_angle": -9.060106297131995,
+      "exact_vs_ode_error_in_log_growth": 6.981359934599141e-13,
+      "log10_minimum_reheating_fluctuation": -44.41050621275084,
+      "conditional_threshold_f_over_M_dust": 1.4030065943245715
+    }
+  ]
+}

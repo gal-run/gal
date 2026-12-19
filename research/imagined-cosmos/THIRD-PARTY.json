@@ -1,0 +1,83 @@
+{
+  "about": "Third-party files the tests and checks read. They are not stored in this repository; scripts/fetch_third_party.py downloads each one and refuses it unless its SHA-256 matches.",
+  "files": [
+    {
+      "path": "tests/fixtures/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt",
+      "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+      "source": "DESI DR2 BAO (Cobaya bao_data)"
+    },
+    {
+      "path": "tests/fixtures/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/bao_data/bb0c1c9009dc76d1391300e169e8df38fd1096db/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt",
+      "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+      "source": "DESI DR2 BAO (Cobaya bao_data)"
+    },
+    {
+      "path": "tests/fixtures/union3_lcparam_full.txt",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/61d96434cafc2770928322c38e5a750e686368ae/Union3/lcparam_full.txt",
+      "sha256": "a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7",
+      "source": "Union3 supernovae (Cobaya sn_data)"
+    },
+    {
+      "path": "tests/fixtures/union3_mag_covmat.txt",
+      "url": "https://raw.githubusercontent.com/CobayaSampler/sn_data/61d96434cafc2770928322c38e5a750e686368ae/Union3/mag_covmat.txt",
+      "sha256": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
+      "source": "Union3 supernovae (Cobaya sn_data)"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/README.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/README.txt",
+      "sha256": "0c8a49f474862d4185545c4e458d6b43efd5c40f4bad2201088247e648f3a789",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_DR12_LRG_FSBAO_DMDHfs8.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_DR12_LRG_FSBAO_DMDHfs8.txt",
+      "sha256": "682af33ea03b1e7c3e5609684c7c4aeeae0239e28ab491eeba1927d68ee5dec7",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_DR12_LRG_FSBAO_DMDHfs8_covtot.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_DR12_LRG_FSBAO_DMDHfs8_covtot.txt",
+      "sha256": "9d7d7a7347193223da5223aad33f1d58942ac268ed704907df473579b6aa8feb",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_DR16_LRG_FSBAO_DMDHfs8.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_DR16_LRG_FSBAO_DMDHfs8.txt",
+      "sha256": "81c29b1b129b7c97e06e60a56e0fc1663f8bcf49e9a916832cbf9e9562238ebf",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_DR16_LRG_FSBAO_DMDHfs8_covtot.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_DR16_LRG_FSBAO_DMDHfs8_covtot.txt",
+      "sha256": "c33caf5a0a746aeb3e744e5b2cbfdaef6aae087b4d0c2bc39dea6f3fbd4be15a",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_DR16_QSO_FSBAO_DMDHfs8.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_DR16_QSO_FSBAO_DMDHfs8.txt",
+      "sha256": "197608b1b0e6790ccb63d72531c2f43a03ed98ea770aa4cfe6b9aeb8470d5ec5",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_DR16_QSO_FSBAO_DMDHfs8_covtot.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_DR16_QSO_FSBAO_DMDHfs8_covtot.txt",
+      "sha256": "19d6ccaef41d3560d0b71c024b8a05fc36957b0442c29b6746e694fa767e4f14",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_MGS_FSBAO_DVfs8.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_MGS_FSBAO_DVfs8.txt",
+      "sha256": "a9dc96415d41be56581661de8529c55be726f69a3787316a37a970c839861e3f",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/data/sdss-dr16-bao-plus/sdss_MGS_FSBAO_DVfs8_covtot.txt",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_MGS_FSBAO_DVfs8_covtot.txt",
+      "sha256": "fd1754bf36e9e14cd5300df726a431c080a74b37c405ef14d042da1cff24e071",
+      "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    }
+  ]
+}

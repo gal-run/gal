@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeEver",
+ "solution_module": "SolutionEver",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Ever.ever_free",
+  "ImaginedCosmos.Census.Ever.ever_bij",
+  "ImaginedCosmos.Census.Ever.ever_sensitivity",
+  "ImaginedCosmos.Census.Ever.ever_age_input"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

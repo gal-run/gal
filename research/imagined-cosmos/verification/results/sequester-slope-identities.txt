@@ -1,0 +1,30 @@
+ok    the flow keeps the Friedmann constraint
+ok    A1  (a^3 y)' = -3 sig a^3
+ok    A6  (a^3 h)' = 3/2 + r/a + 3 sig a^3 x - 2a
+ok    A2  the volume falls at sqrt(3/2) p
+ok    A2  Kin gains p/(3 sqrt 6) per unit of ln rho
+ok    A6  the constraint without the potential
+ok    A3  ln rho* = L_e - 3 sqrt6 (Kin - 4 sig B - T)/p
+ok    A3  second form, with the curvature integral
+ok    A4  static radius 3/2, critical vacuum 4/27
+ok    A4  acceleration at the turn
+ok    A5  dust: the expansion rate of the era
+ok    A5  dust: the start solves the field equation
+ok    A5  dust: starting value of v
+ok    A5  dust: starting value of k
+ok    A5  dust: starting value of b
+ok    A5  dust: starting value of w
+ok    A5  dust: starting value of q
+ok    A5  radiation: the expansion rate of the era
+ok    A5  radiation: the start solves the field equation
+ok    A5  radiation: starting value of v
+ok    A5  radiation: starting value of k
+ok    A5  radiation: starting value of b
+ok    A5  radiation: starting value of w
+ok    A5  radiation: starting value of q
+ok    limit  (a^3 h)' = 3 sig a^3 x
+ok    limit  mean field -1/sqrt 6
+ok    second route  a_eta_eta
+ok    second route  x_eta_eta
+ok    cutoffs [79.212, 125.264, 276.19, 282.638]
+29 symbolic and numerical identities hold.

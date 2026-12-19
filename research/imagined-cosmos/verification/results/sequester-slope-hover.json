@@ -1,0 +1,143 @@
+{
+ "note": "Each route finds by bisection the largest starting field whose universe stays below the size. The sizes reached differ, and ln_rho_star falls steeply with the size, so the main route is read at the size the second route reached, by linear interpolation between its two nearest universes.",
+ "cases": [
+  {
+   "sig": 0.01,
+   "size": 2.0,
+   "main_x_start": "14.91299446547313",
+   "main_a_max": 2.0001225950810264,
+   "main_universes": 28,
+   "second": {
+    "x_start": "14.91299446374922",
+    "a_max": 2.0000002521162883,
+    "n_acc": 0.19708273728612197,
+    "lifetime": 27.170038015771947,
+    "ln_rho_star": 157.64189207096143
+   },
+   "main_at_the_size_of_the_second": {
+    "ln_rho_star": 157.64189213497042,
+    "n_acc": 0.19708273687495373,
+    "lifetime": 27.170038065758785
+   },
+   "relative_difference_of_x_start": 1.1559783702114217e-10,
+   "difference_of_ln_rho_star": 6.400898655556375e-08,
+   "difference_of_n_acc": 4.111682383456383e-10,
+   "relative_difference_of_lifetime": 1.8397779966150551e-09
+  },
+  {
+   "sig": 0.01,
+   "size": 3.0,
+   "main_x_start": "14.912995612951612",
+   "main_a_max": 3.0002049214118713,
+   "main_universes": 26,
+   "second": {
+    "x_start": "14.912995612928023",
+    "a_max": 2.9999909345654197,
+    "n_acc": 0.5653670859325888,
+    "lifetime": 41.260546172427695,
+    "ln_rho_star": 87.22284710910576
+   },
+   "main_at_the_size_of_the_second": {
+    "ln_rho_star": 87.22284699887099,
+    "n_acc": 0.5653670859769684,
+    "lifetime": 41.26054621266268
+   },
+   "relative_difference_of_x_start": 1.5817239595987041e-12,
+   "difference_of_ln_rho_star": 1.1023476531590859e-07,
+   "difference_of_n_acc": 4.437961109715616e-11,
+   "relative_difference_of_lifetime": 9.751442986427605e-10
+  },
+  {
+   "sig": 0.01,
+   "size": 5.0,
+   "main_x_start": "14.912995613982782",
+   "main_a_max": 5.000653470335936,
+   "main_universes": 32,
+   "second": {
+    "x_start": "14.912995613960003",
+    "a_max": 4.9997799160911205,
+    "n_acc": 1.02549414756446,
+    "lifetime": 53.72542870435525,
+    "ln_rho_star": 32.740821197767886
+   },
+   "main_at_the_size_of_the_second": {
+    "ln_rho_star": 32.740821202177635,
+    "n_acc": 1.0254941475489971,
+    "lifetime": 53.72542871590492
+   },
+   "relative_difference_of_x_start": 1.5274076611591036e-12,
+   "difference_of_ln_rho_star": 4.409749010392261e-09,
+   "difference_of_n_acc": 1.546274219776933e-11,
+   "relative_difference_of_lifetime": 2.1497581492724294e-10
+  },
+  {
+   "sig": 0.008,
+   "size": 3.0,
+   "main_x_start": "18.597351286916524",
+   "main_a_max": 2.999632329544753,
+   "main_universes": 29,
+   "second": {
+    "x_start": "18.5973512868906",
+    "a_max": 2.999679502912686,
+    "n_acc": 0.5821161467509914,
+    "lifetime": 49.94740509187534,
+    "ln_rho_star": 112.78375708856146
+   },
+   "main_at_the_size_of_the_second": {
+    "ln_rho_star": 112.78375726403742,
+    "n_acc": 0.5821161467530628,
+    "lifetime": 49.94740509688556
+   },
+   "relative_difference_of_x_start": 1.393970104358099e-12,
+   "difference_of_ln_rho_star": 1.754759608729728e-07,
+   "difference_of_n_acc": 2.0713430970431546e-12,
+   "relative_difference_of_lifetime": 1.0030998254251244e-10
+  },
+  {
+   "sig": 0.006,
+   "size": 2.0,
+   "main_x_start": "24.750672365661195",
+   "main_a_max": 2.000170296964867,
+   "main_universes": 23,
+   "second": {
+    "x_start": "24.750672365625913",
+    "a_max": 1.9999865577386293,
+    "n_acc": 0.2240712904954481,
+    "lifetime": 40.98427718953901,
+    "ln_rho_star": 269.6351275866779
+   },
+   "main_at_the_size_of_the_second": {
+    "ln_rho_star": 269.63512837969347,
+    "n_acc": 0.22407129072810406,
+    "lifetime": 40.984277108350625
+   },
+   "relative_difference_of_x_start": 1.4254966096645367e-12,
+   "difference_of_ln_rho_star": 7.930155447866127e-07,
+   "difference_of_n_acc": 2.3265595006094486e-10,
+   "relative_difference_of_lifetime": 1.980964059455914e-09
+  },
+  {
+   "sig": 0.03162277660168379,
+   "size": 3.0,
+   "main_x_start": "4.983970071023194",
+   "main_a_max": 3.0005637346658736,
+   "main_universes": 27,
+   "second": {
+    "x_start": "4.983968184909099",
+    "a_max": 3.000000474000135,
+    "n_acc": 0.47807572861136416,
+    "lifetime": 16.765274731815296,
+    "ln_rho_star": 19.803616419100138
+   },
+   "main_at_the_size_of_the_second": {
+    "ln_rho_star": 19.803615675103398,
+    "n_acc": 0.47807572856670427,
+    "lifetime": 16.765274814867507
+   },
+   "relative_difference_of_x_start": 3.7843607972178675e-07,
+   "difference_of_ln_rho_star": 7.439967397715463e-07,
+   "difference_of_n_acc": 4.465988689972278e-11,
+   "relative_difference_of_lifetime": 4.953823351527831e-09
+  }
+ ]
+}

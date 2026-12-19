@@ -1,0 +1,6 @@
+'GrowthInformation.measurement_contracts_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthInformation.equal_prior_accuracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthInformation.raychaudhuri_and_slip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthInformation.lensing_dynamics_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthInformation.reconstructed_matter_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthInformation.positive_window_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,37 @@
+{
+ "challenge_module": "ChallengeQcdFockWard",
+ "solution_module": "SolutionQcdFockWard",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdFockWard.linear_symbol_is_transverse",
+  "ImaginedCosmos.Census.QcdFockWard.equation_requires_transverse_source",
+  "ImaginedCosmos.Census.QcdFockWard.algebraic_trace_subtraction_divergence",
+  "ImaginedCosmos.Census.QcdFockWard.conserved_stress_source_requires_zero_trace",
+  "ImaginedCosmos.Census.QcdFockWard.scalar_stress_is_transverse",
+  "ImaginedCosmos.Census.QcdFockWard.scalar_stress_trace_exact",
+  "ImaginedCosmos.Census.QcdFockWard.scalar_stress_retained_algebraic_norm",
+  "ImaginedCosmos.Census.QcdFockWard.scalar_stress_is_incompatible_with_equation",
+  "ImaginedCosmos.Census.QcdFockWard.linear_symbol_reduces_in_fock_gauge",
+  "ImaginedCosmos.Census.QcdFockWard.transverse_traceless_source_has_exact_fock_inverse"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdFockWard.Momentum",
+  "ImaginedCosmos.Census.QcdFockWard.SymmetricComponents",
+  "ImaginedCosmos.Census.QcdFockWard.momentumSquared",
+  "ImaginedCosmos.Census.QcdFockWard.momentumDivergence",
+  "ImaginedCosmos.Census.QcdFockWard.tensorTrace",
+  "ImaginedCosmos.Census.QcdFockWard.linearSymbol",
+  "ImaginedCosmos.Census.QcdFockWard.algebraicTraceFree",
+  "ImaginedCosmos.Census.QcdFockWard.scalarStress",
+  "ImaginedCosmos.Census.QcdFockWard.tensorSquared"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

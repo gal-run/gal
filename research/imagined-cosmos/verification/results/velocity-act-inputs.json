@@ -1,0 +1,25 @@
+{
+  "archive_sha256": "bbcde3bcacd7c9a97138c4873c8a1217635a18504d15c4f86b1fba39d3601085",
+  "centers": [
+    53.0,
+    83.5,
+    123.0,
+    172.0,
+    231.5,
+    301.5,
+    382.5,
+    476.0,
+    582.0,
+    700.5
+  ],
+  "files": {
+    "binning_matrix_act.txt": "a88fa3dc1ac5289e0580d8d0c1c3e9ee149f06cf62dad328cb5a248fd9985084",
+    "clkk_bandpowers_act.txt": "7660d216c48aa639dd374a6284b927a2821427fca8e98a3a7845da47c16806ae",
+    "cosmo2017_10K_acc3_lenspotentialCls.dat": "53d01931defba4cadda8781f9d6049cc56fea075295f58405812096abc2da9ae",
+    "covmat_act.txt": "e710817fc88e0321e6d2a8dc3805489ada0df3f3d930e6e341e4aa929a36f361",
+    "covmat_act_cmbmarg.txt": "18ce4a7c542b7e23ecc17d492a8dbf748bf84a3bc30dc337a8999d9f4925c294"
+  },
+  "nbins": 10,
+  "release": "https://lambda.gsfc.nasa.gov/data/suborbital/ACT/ACT_dr6/likelihood/data/ACT_dr6_likelihood_v1.2.tgz",
+  "selection": "ACT-only baseline, lens_only=true, multipole rows [2:-6], trim_lmax=2998, no primary-CMB correction matrices, CMB-marginalized covariance and Hartlap with 792 mocks."
+}

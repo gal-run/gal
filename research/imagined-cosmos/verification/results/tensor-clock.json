@@ -1,0 +1,38 @@
+{
+  "volume_endpoints": [
+    1.2,
+    2.0
+  ],
+  "backgrounds": [
+    {
+      "label": "octic",
+      "proper_interval": 0.19051869171818125,
+      "conformal_radius": 0.1652799086750349,
+      "independent_proper": 0.1905186917181793,
+      "independent_radius": 0.1652799086750337
+    },
+    {
+      "label": "matched-0.02",
+      "proper_interval": 0.19096553846190498,
+      "conformal_radius": 0.16565174835678026,
+      "independent_proper": 0.1909655384619012,
+      "independent_radius": 0.16565174835677599
+    },
+    {
+      "label": "matched-0.04",
+      "proper_interval": 0.19141795967125555,
+      "conformal_radius": 0.16602814063854213,
+      "independent_proper": 0.19141795967125494,
+      "independent_radius": 0.1660281406385416
+    },
+    {
+      "label": "signed-matched-at-two",
+      "proper_interval": 0.19050203605257598,
+      "conformal_radius": 0.1652656410740831,
+      "independent_proper": 0.19050203605257235,
+      "independent_radius": 0.16526564107407984
+    }
+  ],
+  "ideal_proper_time_sigma": 0.0002997559843580984,
+  "fractional_sigma_relative_to_reference": 0.0015733678499194345
+}

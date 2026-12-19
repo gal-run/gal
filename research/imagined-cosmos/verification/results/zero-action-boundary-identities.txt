@@ -1,0 +1,50 @@
+ 1. the mixed component R^0_0 of the flat Friedmann metric is 3 a''/a: ok
+ 2. its Ricci scalar is 6 (a''/a + a'^2/a^2): ok
+ 3. its volume element is a^3: ok
+ 4. tt equation: a'^2/a^2 = 8 pi G rho/3 + Lambda/3: ok
+ 5. xx equation: a''/a = -4 pi G (rho + 3p)/3 + Lambda/3: ok
+ 6. G21 eq. 18: on solutions R^0_0 = Lambda - 4 pi G (rho + 3p): ok
+ 7. G21 eq. 18: on solutions R = 4 Lambda + 8 pi G (rho - 3p): ok
+ 8. a. a^2 a'' = (a^2 a')' - 2 a a'^2: ok
+ 9. a. sqrt(-g) R^0_0 = (sqrt(-g) theta)' - (2/3) sqrt(-g) theta^2, with theta = 3a'/a the expansion: ok
+10. a. G21 eq. 12 is an identity: g^mu = (0, (a''/a) x^i) has covariant divergence R^0_0: ok
+11. a. flux of g through the wall of a comoving ball of radius X = comoving volume times 3 a^2 a'': ok
+12. a. Gauss's law: the flux of -G M/r^2 through a sphere is -4 pi G M at every radius, not zero at infinity: ok
+13. a. matter era, a = t^(2/3): a^2 a'' = -2/9: ok
+14. a. matter era: the flux term (a^2 a')' = 2/3: ok
+15. a. matter era: the bulk term -2 a a'^2 = -8/9: ok
+16. b. a^3 = (Om/OL) sinh^2 tau with tau = (3/2) sqrt(OL) t: ok
+17. b. it solves a'^2/a^2 = Om/a^3 + OL: ok
+18. b. and a''/a = OL - Om/(2 a^3): ok
+19. b. the integrand of the rule over a comoving ball: a^3 (Om/a^3 - 2 OL) = Om (1 - 2 sinh^2 tau): ok
+20. b. integral of (1 - 2 sinh^2) from 0 to T is 2T - sinh(2T)/2: ok
+21. b. fraction of the constant: OL/(Om/a^3 + OL) = tanh^2 tau: ok
+22. b. with Lambda = 3 OL (units H0 = 1), tau = (3/2) sqrt(Lambda/3) t and Lambda t^2 = 4 tau^2/3: ok
+23. b. the same condition as the earlier unit's sinh 2x = 4x: 2T - sinh(2T)/2 = -(sinh 2T - 4T)/2: ok
+24. c. with L = -rho: (R - 2 Lambda)/16 pi G - rho = [Lambda - 4 pi G (rho + 3p)]/8 pi G: ok
+25. c. with L = p: (R - 2 Lambda)/16 pi G + p = [Lambda + 4 pi G (rho - p)]/8 pi G: ok
+26. c. the two densities differ by rho + p, whatever Lambda: ok
+27. c. zero action with L = -rho: Lambda = 4 pi G <rho + 3p>: ok
+28. c. zero action with L = p: Lambda = -4 pi G <rho - p>: ok
+29. c. that Lambda is negative for pressureless matter: ok
+30. d. Lambda/8 pi G + rho_v under the rule does not depend on rho_v: ok
+31. d. for matter and radiation it is <rho_m/2 + rho_r>: ok
+32. runs: (a^2 E)^2 = Or + Om a + OL a^4: ok
+33. runs: measure (A), a^3 eta^2 d eta = (a eta^2/E) da: ok
+34. runs: measure (B), a^3 eta^3 dt = (a^2 eta^3/E) da with dt = da/(a E): ok
+35. runs: measure (C), a^3 dt = (a^2/E) da: ok
+36. runs: the rule rho_Lambda = <rho_m/2 + rho_r> is <Om a^-3 + 2 Or a^-4 - 2 OL> = 0: ok
+37. runs: main variable s = sqrt(a): (d eta/ds)^2 = 4/(Or/s^2 + Om + OL s^6): ok
+38. runs: check variable v = sqrt(Or + Om a): (d eta/dv)^2 = (4/Om^2)/(1 + OL a^4/v^2): ok
+39. runs: without radiation and with a = a_L x, a_L^3 = Om/OL: (a^2 E)^2 = Om a_L x (1 + x^3): ok
+40. runs: and a^3 (Om a^-3 - 2 OL) = Om (1 - 2 x^3): ok
+41. runs: the fraction at entry OL/E^2 is x^3/(1 + x^3): ok
+42. runs: companion form, a^2 E^2 = 4/(q^2 a) with q = d eta/ds and a = s^2: ok
+43. runs: companion form without radiation, a = a_L x: a^2 E^2 a_L/Om = (1 + x^3)/x: ok
+44. companion form: in a matter era, eta = 2 sqrt(a/Om), a^2 E^2 eta^2 = 4, so 1 - H^2 r^2 = -3 on the cone: ok
+45. companion form: in a radiation era, eta = a/sqrt(Or), a^2 E^2 eta^2 = 1, so 1 - H^2 r^2 = 0 on the cone: ok
+46. closed form: the series of h' is the binomial series of (1 + x^3)^(-1/2)/sqrt(x), terms 0 to 12: ok
+47. closed form: h' = 1/sqrt(x (1 + x^3)) at x = 0.3, 1.2, 2.5 beyond the unit circle, to 1e-12: ok
+48. closed form: h(x) is the integral of 1/sqrt(y (1 + y^3)) from 0 to x at the same points, taken in u = sqrt(y), to 1e-20: ok
+49. closed form: h(infinity) = Gamma(1/6) Gamma(1/3)/(3 Gamma(1/2)), to 1e-18: ok
+49 identities hold (SymPy 1.14.0, mpmath 1.3.0).

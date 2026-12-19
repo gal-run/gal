@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftScalarPlaneMagneticLocality",
+ "solution_module": "SolutionGftScalarPlaneMagneticLocality",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.symmetric_axial_phase",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.symmetric_absolute_tilt",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.split_tilt_area",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.quadratic_tilt_optimum",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.linear_tilt_optimum",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.joint_total_magnetic_bound",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.rotor_stationary_ellipse",
+  "ImaginedCosmos.Census.GftScalarPlaneMagneticLocality.rotor_stationary_hessian_determinants"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

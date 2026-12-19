@@ -1,0 +1,200 @@
+{
+  "B": 15.844978295269897,
+  "C": 126.17374086596348,
+  "cases": [
+    {
+      "density_gap": 1.4694280259274084,
+      "eps": 0.07692307692307693,
+      "h_MeV": 2.002363352643214,
+      "leading": 0.6094222421257653,
+      "log_distance": 0.10984139158705251,
+      "n": 4,
+      "ratio_log": 1.4279380906316825,
+      "rho_MeV4": -0.6112969474412582,
+      "through_second": 1.0295959674548583
+    },
+    {
+      "density_gap": 0.5742314182999539,
+      "eps": 0.045454545454545456,
+      "h_MeV": 1.896193883717155,
+      "leading": 0.36011314307431586,
+      "log_distance": 0.05536189028462762,
+      "n": 5,
+      "ratio_log": 1.2179615862618076,
+      "rho_MeV4": 0.2838996601861963,
+      "through_second": 0.5068266959268297
+    },
+    {
+      "density_gap": 0.32296288991234956,
+      "eps": 0.030303030303030304,
+      "h_MeV": 1.8569110035486271,
+      "leading": 0.24007542871621057,
+      "log_distance": 0.034427588704922074,
+      "n": 6,
+      "ratio_log": 1.1361104272624285,
+      "rho_MeV4": 0.5351681885738007,
+      "through_second": 0.3052814522062167
+    },
+    {
+      "density_gap": 0.1514879084266032,
+      "eps": 0.01639344262295082,
+      "h_MeV": 1.8258041400677818,
+      "leading": 0.1298768712727041,
+      "log_distance": 0.017533747018012108,
+      "n": 8,
+      "ratio_log": 1.0695585680987385,
+      "rho_MeV4": 0.706643170059547,
+      "through_second": 0.14896027884610283
+    },
+    {
+      "density_gap": 0.05995160503660557,
+      "eps": 0.0070921985815602835,
+      "h_MeV": 1.8072109259447382,
+      "leading": 0.05618786629528332,
+      "log_distance": 0.007297964274972046,
+      "n": 12,
+      "ratio_log": 1.0290129627710585,
+      "rho_MeV4": 0.7981794734495447,
+      "through_second": 0.05975958600659647
+    },
+    {
+      "density_gap": 0.020414780387743026,
+      "eps": 0.0025188916876574307,
+      "h_MeV": 1.7986406111751634,
+      "leading": 0.019955892059533874,
+      "log_distance": 0.0025443959044830836,
+      "n": 20,
+      "ratio_log": 1.0101251740797843,
+      "rho_MeV4": 0.8377162980984072,
+      "through_second": 0.02040643333306912
+    },
+    {
+      "density_gap": 0.004988826334348939,
+      "eps": 0.0006261740763932373,
+      "h_MeV": 1.7951965356553758,
+      "leading": 0.0049608573247557596,
+      "log_distance": 0.0006277388978272859,
+      "n": 40,
+      "ratio_log": 1.0024990198301755,
+      "rho_MeV4": 0.8531422521518013,
+      "through_second": 0.004988699666741149
+    },
+    {
+      "density_gap": 0.0012402066801300293,
+      "eps": 0.0001563232765358762,
+      "h_MeV": 1.794350626095546,
+      "leading": 0.001238469461878216,
+      "log_distance": 0.0001564206298836646,
+      "n": 80,
+      "ratio_log": 1.0006227693658023,
+      "rho_MeV4": 0.8568908718060202,
+      "through_second": 0.0012402047152398476
+    },
+    {
+      "density_gap": 0.0003096169105858415,
+      "eps": 3.9067078173223425e-05,
+      "h_MeV": 1.7941400759359403,
+      "leading": 0.0003095085028571688,
+      "log_distance": 3.907315578922542e-05,
+      "n": 160,
+      "ratio_log": 1.0001555687368031,
+      "rho_MeV4": 0.8578214615755644,
+      "through_second": 0.00030961687994048975
+    },
+    {
+      "density_gap": 3.0223276932250798e-05,
+      "eps": 3.814740921870291e-06,
+      "h_MeV": 1.7940768186199483,
+      "leading": 3.022224355455632e-05,
+      "log_distance": 3.81479886306943e-06,
+      "n": 512,
+      "ratio_log": 1.0000151887638833,
+      "rho_MeV4": 0.858100855209218,
+      "through_second": 3.0223276900388634e-05
+    },
+    {
+      "density_gap": 7.5555606251498375e-06,
+      "eps": 9.536770448981616e-07,
+      "h_MeV": 1.79407168556146,
+      "leading": 7.555496038554253e-06,
+      "log_distance": 9.536806666537055e-07,
+      "n": 1024,
+      "ratio_log": 1.000003797675076,
+      "rho_MeV4": 0.8581235229255251,
+      "through_second": 7.555560621560114e-06
+    }
+  ],
+  "different_mass_zero_density": {
+    "4": {
+      "Dirac_keV": 0.7997290460937005,
+      "h_MeV": 0.8790779061104512,
+      "omega": 4.999999999999107
+    },
+    "5": {
+      "Dirac_keV": 0.5220940394383677,
+      "h_MeV": 0.45536462443980225,
+      "omega": 5.000000000001077
+    }
+  },
+  "endpoint_MeV": 1.7940699745907946,
+  "nonlinear": [
+    {
+      "combination": 7.933705297046345,
+      "cubic": 121.18921170755576,
+      "field_projection": -0.19472242403865017,
+      "h_MeV": 2.002363352643214,
+      "metric_endpoint": -1.0540476781326081e-16,
+      "mode": 4,
+      "order": 3,
+      "quartic": 732.6338522208622,
+      "retuning_amplitude_power": 2,
+      "rho_MeV4": -0.6112969474412582,
+      "scalar_metric_integral": -0.1947224240386498,
+      "source_retuning_coefficient": 0.47721238990576553,
+      "third_order_initial_value": -0.19472242403862924
+    },
+    {
+      "cubic": 209.97585911417457,
+      "field_projection": -1.3193172328485925,
+      "h_MeV": 1.896193883717155,
+      "mode": 5,
+      "order": 2,
+      "retuning_amplitude_power": 1,
+      "rho_MeV4": 0.2838996601861963,
+      "second_order_initial_value": -1.3193172328485891,
+      "source_retuning_coefficient": -0.8414506083812553
+    },
+    {
+      "combination": 54.19323951954965,
+      "cubic": 318.55522739479017,
+      "field_projection": -0.39410435914085473,
+      "h_MeV": 1.8569110035486271,
+      "metric_endpoint": -5.056952909372747e-16,
+      "mode": 6,
+      "order": 3,
+      "quartic": 2058.9091859201985,
+      "retuning_amplitude_power": 2,
+      "rho_MeV4": 0.5351681885738007,
+      "scalar_metric_integral": -0.39410435914085784,
+      "source_retuning_coefficient": 0.11704503627339831,
+      "third_order_initial_value": -0.39410435913992453
+    },
+    {
+      "combination": 126.11557369472894,
+      "cubic": 594.9870712861743,
+      "field_projection": -0.3869177342017799,
+      "h_MeV": 1.8258041400677818,
+      "metric_endpoint": 1.90568292112326e-14,
+      "mode": 8,
+      "order": 3,
+      "quartic": 3917.4646880631117,
+      "retuning_amplitude_power": 2,
+      "rho_MeV4": 0.706643170059547,
+      "scalar_metric_integral": -0.3869177342017777,
+      "source_retuning_coefficient": 0.045463217839303835,
+      "third_order_initial_value": -0.38691773420061726
+    }
+  ],
+  "rho_c_MeV4": 0.8581310784861502,
+  "scope": "Infinitely many linear regular modes near the simple endpoint. For fixed n and prescribed vacuum density the reported finite-amplitude Taylor coefficients test higher-order solvability, not all possible isolated nonlinear solutions."
+}

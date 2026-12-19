@@ -1,0 +1,74 @@
+{
+  "donors": {
+    "omega_BH": 0.1,
+    "omega_other_dust": 0.2,
+    "omega_donor": 0.7,
+    "k": 3,
+    "cases": {
+      "0": {
+        "q0": 0.5,
+        "donor_at_a_0p2": 99.89999999999995,
+        "max_ODE_abs_error": 1.0682299489417346e-10
+      },
+      "-1": {
+        "q0": -0.5499999999999998,
+        "donor_at_a_0p2": 1.18283137373023,
+        "max_ODE_abs_error": 6.661338147750939e-16
+      }
+    }
+  },
+  "effective_particles": {
+    "alpha": 6.0,
+    "lambda_slope": 1.0,
+    "k": 2.571428571428571,
+    "Omega_BH": 0.08163265306122448,
+    "phi_prime": 0.42857142857142855,
+    "w_total": -0.8571428571428571,
+    "q": -0.7857142857142858,
+    "eigenvalues": [
+      [
+        -1.3928569478556536,
+        2.9517803003273078
+      ],
+      [
+        -1.3928569478556536,
+        -2.9517803003273078
+      ]
+    ],
+    "physical_integration_relative_error": 1.4267476089457887e-12,
+    "final_perturbed_distance": 7.839539195583856e-13,
+    "alpha_required_for_k3_at_w_minus_0p95_Omega_0p7": 9.258200997725515,
+    "scale_input": "Multiplying all physical densities by a common factor preserves the fixed point and scales H squared."
+  },
+  "horizon": {
+    "mixed_positive_inward_flux": "16*pi*m**2*mu**2",
+    "conserved_shift_current": "4*m**2*mu",
+    "KG_IVP_current_max_absolute_residual": 1.4081233956630967e-09,
+    "benchmark_h0": 67.4,
+    "benchmark_omega_phi": 0.7,
+    "benchmark_w": -0.95,
+    "rows": [
+      {
+        "mass_solar": 32.7,
+        "k": 7.387983620902105e-23,
+        "required_flux_multiplier": 4.060647876251906e+22,
+        "light_crossing_times_Hubble": 7.036174877049624e-22
+      },
+      {
+        "mass_solar": 6500000000.0,
+        "k": 1.468559435347513e-14,
+        "required_flux_multiplier": 204281823928365.16,
+        "light_crossing_times_Hubble": 1.3986280336642983e-13
+      },
+      {
+        "mass_solar": 100000000000.0,
+        "k": 2.259322208226943e-13,
+        "required_flux_multiplier": 13278318555343.734,
+        "light_crossing_times_Hubble": 2.1517354364066127e-12
+      }
+    ],
+    "mass_solar_formal_for_k3": 1.3278318555343737e+24,
+    "schwarzschild_radius_over_hubble_radius_at_k3": 28.571428571428577,
+    "assumptions": "Leading test-field response, slow rolling at infinity, nonrotating horizon, minimal canonical coupling. Formal extrapolation at H*r_s/c >= 1 lies outside the solution."
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "revision": "7eb29dc87ba223b4ec8457cd3cccba1216c36fb7",
+  "doi": "10.3847/1538-4357/aab9bb",
+  "files": {
+    "lcparam_full_long.txt": {
+      "bytes": 69326,
+      "git": "fa1e719b029bb9dc87019cb0107955e4bb28c451",
+      "sha256": "9d0e3d2d2b3b460fd2d1a474f2b69a4c22c67d3e15bb2f0efdefed1607ba29a1",
+      "source": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/lcparam_full_long.txt"
+    },
+    "sys_full_long.txt": {
+      "bytes": 12087118,
+      "git": "94c6b1a3fdcdc11b1880ff54e8052fbaad6bbf08",
+      "sha256": "0ec3388b984a708f27bcedf7171c8a3e74621aca73dabb41a21246e9ae3fb53d",
+      "source": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/sys_full_long.txt"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "numerator_at_external_root": "0",
+  "numerator_derivative": "2*p*q*(R - T)",
+  "denominator_at_root": "2*p**2*q**2*(R - T)**4*(b - c)/(p + q)**4",
+  "squared_polynomial_residual_at_root": "256*p**16*q**12*(R - T)**24*(b - c)**4/(p + q)**20",
+  "desitter_retuning": "-2*A**2*b + 2",
+  "two_tidal_observers": [
+    {
+      "R": 1,
+      "b": "-1/2",
+      "scale": 1,
+      "local_expansion": "1/2",
+      "local_tidal_acceleration": "1/6",
+      "radial_curvature": "5/12",
+      "radial_third_derivative": "-23/24",
+      "scale_at_chi_point_four": 0.827311131664928
+    },
+    {
+      "R": 2,
+      "b": "-1/8",
+      "scale": 1,
+      "local_expansion": "1/2",
+      "local_tidal_acceleration": "1/6",
+      "radial_curvature": "5/12",
+      "radial_third_derivative": "1/24",
+      "scale_at_chi_point_four": 0.8337525407222742
+    }
+  ],
+  "scope": "Exact homogeneous Li\u2013Miao optical histories at the same matter content and spatial curvature, under a constant additive vacuum shift. Identical instantaneous expansion and relative free-fall acceleration can coexist with distinct histories. The control uses dimensionless units."
+}

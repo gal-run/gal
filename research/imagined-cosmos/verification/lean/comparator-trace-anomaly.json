@@ -1,0 +1,56 @@
+{
+ "challenge_module": "ChallengeTraceAnomaly",
+ "solution_module": "SolutionTraceAnomaly",
+ "theorem_names": [
+  "ImaginedCosmos.Census.TraceAnomaly.anomaly_conservation_identity",
+  "ImaginedCosmos.Census.TraceAnomaly.anomaly_density_time_derivative",
+  "ImaginedCosmos.Census.TraceAnomaly.trace_residual_is_matter_conservation",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_friedmann_equivalence",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_vacuum_response",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_vacuum_derivative",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_discriminant_square",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_branches_exhaustive",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_branches_attained",
+  "ImaginedCosmos.Census.TraceAnomaly.positive_branches_and_opposite_slopes",
+  "ImaginedCosmos.Census.TraceAnomaly.zero_bare_anomaly_branch",
+  "ImaginedCosmos.Census.TraceAnomaly.factor_characteristic",
+  "ImaginedCosmos.Census.TraceAnomaly.normalized_characteristic",
+  "ImaginedCosmos.Census.TraceAnomaly.quadratic_modes_stable_iff",
+  "ImaginedCosmos.Census.TraceAnomaly.homogeneous_spectral_criterion",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_branches_have_opposite_spectral_conditions",
+  "ImaginedCosmos.Census.TraceAnomaly.zero_curvature_counterterm_reduces_to_fluid_mode",
+  "ImaginedCosmos.Census.TraceAnomaly.merged_branches_have_zero_mode",
+  "ImaginedCosmos.Census.TraceAnomaly.exact_trace_linearization",
+  "ImaginedCosmos.Census.TraceAnomaly.linearization_has_characteristic",
+  "ImaginedCosmos.Census.TraceAnomaly.free_field_coefficient_bound",
+  "ImaginedCosmos.Census.TraceAnomaly.anomaly_species_needed_for_target",
+  "ImaginedCosmos.Census.TraceAnomaly.high_squared_rate_lower_bound",
+  "ImaginedCosmos.Census.TraceAnomaly.conditional_species_cutoff_bound",
+  "ImaginedCosmos.Census.TraceAnomaly.high_branch_above_assumed_species_cutoff"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.TraceAnomaly.anomalyDensity",
+  "ImaginedCosmos.Census.TraceAnomaly.anomalyTrace",
+  "ImaginedCosmos.Census.TraceAnomaly.densityDerivative",
+  "ImaginedCosmos.Census.TraceAnomaly.matterDensity",
+  "ImaginedCosmos.Census.TraceAnomaly.traceResidual",
+  "ImaginedCosmos.Census.TraceAnomaly.stationaryVacuum",
+  "ImaginedCosmos.Census.TraceAnomaly.discriminant",
+  "ImaginedCosmos.Census.TraceAnomaly.lowSquaredRate",
+  "ImaginedCosmos.Census.TraceAnomaly.highSquaredRate",
+  "ImaginedCosmos.Census.TraceAnomaly.slopeGap",
+  "ImaginedCosmos.Census.TraceAnomaly.characteristic",
+  "ImaginedCosmos.Census.TraceAnomaly.stableHomogeneousSpectrum",
+  "ImaginedCosmos.Census.TraceAnomaly.fieldAnomalyCoefficient"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

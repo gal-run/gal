@@ -1,0 +1,251 @@
+{
+  "ring_only_certificate": {
+    "central_ring_velocity_threshold_km_s": 936.876842693185,
+    "threshold_using_97p5_lower_ring_mass_km_s": 899.4024719445674,
+    "independent_97p5_escape_sigma_if_800": 50.71647883769507,
+    "equivalent_gravitational_doppler_velocity_km_s": 1.3491413558842738,
+    "equivalent_fractional_clock_shift": 4.500251156699459e-06,
+    "circular_lens_angular_threshold_km_s": 922.0833044562371,
+    "corresponding_circular_lens_mass_solar": 145300318914.77762,
+    "ratio_Ds_to_Dls": 1.027,
+    "theta_E_arcsec": 2.85
+  },
+  "hidden_shells": [
+    {
+      "radius_kpc": 3.0,
+      "total_mass_for_point3_lens": 185238833464.7265,
+      "zero_force_interior": true,
+      "added_escape_speed_squared": 531131.2652865445
+    },
+    {
+      "radius_kpc": 5.0,
+      "total_mass_for_point3_lens": 562255536449.7822,
+      "zero_force_interior": true,
+      "added_escape_speed_squared": 967285.8187561526
+    },
+    {
+      "radius_kpc": 10.0,
+      "total_mass_for_point3_lens": 2320053501158.0596,
+      "zero_force_interior": true,
+      "added_escape_speed_squared": 1995671.6341077671
+    },
+    {
+      "radius_kpc": 20.0,
+      "total_mass_for_point3_lens": 9348541093442.545,
+      "zero_force_interior": true,
+      "added_escape_speed_squared": 4020730.183843089
+    },
+    {
+      "radius_kpc": 50.0,
+      "total_mass_for_point3_lens": 58546837455541.82,
+      "zero_force_interior": true,
+      "added_escape_speed_squared": 10072204.17274187
+    }
+  ],
+  "ensemble_size": 120,
+  "largest_random_ratio": 0.8592206539665037,
+  "gaussian_tests": [
+    {
+      "halo_width_kpc": 1.0,
+      "outer_radius_kpc": 3.0,
+      "cap_fraction": 0.006459763586511251,
+      "measured_fraction": 0.005770637097982032,
+      "independent_column": 0.005770637097982032
+    },
+    {
+      "halo_width_kpc": 1.0,
+      "outer_radius_kpc": 10.0,
+      "cap_fraction": 2.9849047707645885e-23,
+      "measured_fraction": 2.955352291827096e-23,
+      "independent_column": 2.9553522918148777e-23
+    },
+    {
+      "halo_width_kpc": 1.0,
+      "outer_radius_kpc": 30.0,
+      "cap_fraction": 1.8890710016431224e-197,
+      "measured_fraction": 1.887522025975344e-197,
+      "independent_column": 1.8875314711165277e-197
+    },
+    {
+      "halo_width_kpc": 1.0,
+      "outer_radius_kpc": 100.0,
+      "cap_fraction": 0.0,
+      "measured_fraction": 0.0,
+      "independent_column": 0.0
+    },
+    {
+      "halo_width_kpc": 5.0,
+      "outer_radius_kpc": 3.0,
+      "cap_fraction": 0.09714015263210808,
+      "measured_fraction": 0.044036822077145876,
+      "independent_column": 0.044036822077145876
+    },
+    {
+      "halo_width_kpc": 5.0,
+      "outer_radius_kpc": 10.0,
+      "cap_fraction": 0.004188857699843087,
+      "measured_fraction": 0.003521323340321372,
+      "independent_column": 0.0035213233403213733
+    },
+    {
+      "halo_width_kpc": 5.0,
+      "outer_radius_kpc": 30.0,
+      "cap_fraction": 1.5577381610583057e-10,
+      "measured_fraction": 1.5175715085454718e-10,
+      "independent_column": 1.5175715085454708e-10
+    },
+    {
+      "halo_width_kpc": 5.0,
+      "outer_radius_kpc": 100.0,
+      "cap_fraction": 4.242262511643004e-90,
+      "measured_fraction": 4.231756615314887e-90,
+      "independent_column": 4.231756639979859e-90
+    },
+    {
+      "halo_width_kpc": 25.0,
+      "outer_radius_kpc": 3.0,
+      "cap_fraction": 0.023092707977920013,
+      "measured_fraction": 0.0028092788192386558,
+      "independent_column": 0.0028092788192386558
+    },
+    {
+      "halo_width_kpc": 25.0,
+      "outer_radius_kpc": 10.0,
+      "cap_fraction": 0.005714404880879695,
+      "measured_fraction": 0.002123463086858702,
+      "independent_column": 0.0021234630868587016
+    },
+    {
+      "halo_width_kpc": 25.0,
+      "outer_radius_kpc": 30.0,
+      "cap_fraction": 0.0009957105351414569,
+      "measured_fraction": 0.0007077248437918935,
+      "independent_column": 0.0007077248437918937
+    },
+    {
+      "halo_width_kpc": 25.0,
+      "outer_radius_kpc": 100.0,
+      "cap_fraction": 2.0566863243219867e-07,
+      "measured_fraction": 1.946860629821499e-07,
+      "independent_column": 1.9468606298214983e-07
+    },
+    {
+      "halo_width_kpc": 100.0,
+      "outer_radius_kpc": 3.0,
+      "cap_fraction": 0.0058122777558016125,
+      "measured_fraction": 0.00018799740690035314,
+      "independent_column": 0.00018799740690035312
+    },
+    {
+      "halo_width_kpc": 100.0,
+      "outer_radius_kpc": 10.0,
+      "cap_fraction": 0.0015398666132095012,
+      "measured_fraction": 0.00017691015780047382,
+      "independent_column": 0.00017691015780047382
+    },
+    {
+      "halo_width_kpc": 100.0,
+      "outer_radius_kpc": 30.0,
+      "cap_fraction": 0.0004889020813846011,
+      "measured_fraction": 0.0001468159863147187,
+      "independent_column": 0.00014681598631471874
+    },
+    {
+      "halo_width_kpc": 100.0,
+      "outer_radius_kpc": 100.0,
+      "cap_fraction": 9.296440269014727e-05,
+      "measured_fraction": 6.09520766266479e-05,
+      "independent_column": 6.09520766266479e-05
+    },
+    {
+      "halo_width_kpc": 1000.0,
+      "outer_radius_kpc": 3.0,
+      "cap_fraction": 0.0005814867702409594,
+      "measured_fraction": 1.9167331588996714e-06,
+      "independent_column": 1.9167331588996714e-06
+    },
+    {
+      "halo_width_kpc": 1000.0,
+      "outer_radius_kpc": 10.0,
+      "cap_fraction": 0.00015475078494020219,
+      "measured_fraction": 1.9056207961692013e-06,
+      "independent_column": 1.9056207961692015e-06
+    },
+    {
+      "halo_width_kpc": 1000.0,
+      "outer_radius_kpc": 30.0,
+      "cap_fraction": 5.1117511732860885e-05,
+      "measured_fraction": 1.8748768708739834e-06,
+      "independent_column": 1.8748768708739836e-06
+    },
+    {
+      "halo_width_kpc": 1000.0,
+      "outer_radius_kpc": 100.0,
+      "cap_fraction": 1.5250793890817653e-05,
+      "measured_fraction": 1.7678103289091387e-06,
+      "independent_column": 1.7678103289091387e-06
+    }
+  ],
+  "lens_mass_solar": 150000000000.0,
+  "lens_sigma_solar": 6000000000.0,
+  "assumed_inner_aperture_mass": 150000000000.0,
+  "assumed_inner_sigma": 12000000000.0,
+  "assumed_independent_inner_and_ring": true,
+  "radius_kpc": 1.96,
+  "direct_mass_gap_sigma_solar": 14422205101.855957,
+  "one_sided_deterministic_vcap_design": [
+    {
+      "tracer_radius_kpc": 3.0,
+      "max_total_escape_upper_km_s": 556.9130441170772,
+      "outer_mass_cap_at_800_km_s": 54223883778.45249,
+      "design_gap_after_stat_solar": 26277583629.574203
+    },
+    {
+      "tracer_radius_kpc": 5.0,
+      "max_total_escape_upper_km_s": 751.56036197391,
+      "outer_mass_cap_at_800_km_s": 29774033115.707573,
+      "design_gap_after_stat_solar": 26277583629.574203
+    },
+    {
+      "tracer_radius_kpc": 10.0,
+      "max_total_escape_upper_km_s": 1079.5207605685844,
+      "outer_mass_cap_at_800_km_s": 14431231825.80887,
+      "design_gap_after_stat_solar": 26277583629.574203
+    },
+    {
+      "tracer_radius_kpc": 20.0,
+      "max_total_escape_upper_km_s": 1532.2827825603504,
+      "outer_mass_cap_at_800_km_s": 7162878055.267171,
+      "design_gap_after_stat_solar": 26277583629.574203
+    },
+    {
+      "tracer_radius_kpc": 30.0,
+      "max_total_escape_upper_km_s": 1877.9140771827156,
+      "outer_mass_cap_at_800_km_s": 4768853333.754786,
+      "design_gap_after_stat_solar": 26277583629.574203
+    },
+    {
+      "tracer_radius_kpc": 50.0,
+      "max_total_escape_upper_km_s": 2425.2064630705877,
+      "outer_mass_cap_at_800_km_s": 2859354269.0427833,
+      "design_gap_after_stat_solar": 26277583629.574203
+    },
+    {
+      "tracer_radius_kpc": 100.0,
+      "max_total_escape_upper_km_s": 3430.2543546920897,
+      "outer_mass_cap_at_800_km_s": 1429264978.3950863,
+      "design_gap_after_stat_solar": 26277583629.574203
+    }
+  ],
+  "simultaneous_95_design": {
+    "radius_kpc": 10.0,
+    "escape_97p5_upper_limit_km_s": 981.7436470172863,
+    "escape_error_if_center_800_km_s": 92.72805441878629,
+    "assumed_center_km_s": 800.0,
+    "conservative_exterior_allowance_solar": 21732997422.71328
+  },
+  "observed_group_los_dispersion_km_s": 288,
+  "observed_group_error_km_s": 26,
+  "group_source": "10.1093/mnras/stt1141",
+  "caveats": "The aperture mass attributed to r <= r0 is a prospective measurement. The group dispersion is measured but is not an upper bound on escape speed. Potential reference, environment, geometry and covariance must be controlled."
+}

@@ -1,0 +1,119 @@
+{
+ "files": {
+  "verification/DIFFUSION-ESTIMATE.md": {
+   "bytes": 13187,
+   "sha256": "70d4e07e14aa22aad6aa90a5e1c624aa2336012c8e4355caf8eb0b223eac9efa"
+  },
+  "verification/DIFFUSION-ESTIMATE-PROTOCOL.md": {
+   "bytes": 10805,
+   "sha256": "0cef2f1950c30c8fd57233ad17e90d53163a0c42fb9cea150e7b3b8ab1c7cf4a"
+  },
+  "verification/lean/DiffusionEstimate.lean": {
+   "bytes": 5562,
+   "sha256": "f8125288074505ba9f750bdc889fbba42839082d17cc2fddfacf71a1861cfc2c"
+  },
+  "verification/scripts/diffusion_estimate_replay.sh": {
+   "bytes": 1954,
+   "sha256": "e9dc379a11de63275fef6117b5316df953414d9158d60a9fdd786d522335e207"
+  },
+  "verification/python/diffusion_estimate.py": {
+   "bytes": 13460,
+   "sha256": "4c1fa20f0b626f5aba817f6c8b9fe2bf40e894eda0f271a7b5cfd732a2de55ad"
+  },
+  "verification/python/diffusion_estimate_checks.py": {
+   "bytes": 8992,
+   "sha256": "27ca31c41a1612a030f74f88cd13e3cd8d027eb4ba1016a0239f5f5740c778fd"
+  },
+  "verification/python/diffusion_estimate_identities.py": {
+   "bytes": 7552,
+   "sha256": "821701ef9331dad9a19662e174698764d5a52054e585177846420c68ebfb133e"
+  },
+  "verification/results/diffusion-estimate.json": {
+   "bytes": 11904,
+   "sha256": "bf312fda6bf07361dd8e9138dcf06108323df94c344500f5588320c2b0e9cfe4"
+  },
+  "verification/results/diffusion-estimate-checks.json": {
+   "bytes": 5550,
+   "sha256": "0b455c7596898d3f9b5507d3c3c0ee7f15c5502b724ecf6bae83d8531e2cd63f"
+  },
+  "verification/results/diffusion-estimate-identities.txt": {
+   "bytes": 1690,
+   "sha256": "526f6311c7f27267d16aef0dd0e8ad2f0931b4ea98256e48cdee4279a1637437"
+  },
+  "verification/results/diffusion-estimate-proof-audit.txt": {
+   "bytes": 1361,
+   "sha256": "a5a28a1e55dbe3eb1f7df4c753e3c9eb48f3ab67bbad2a6d0463054c5fc45042"
+  },
+  "verification/results/diffusion-estimate-run.log": {
+   "bytes": 1776,
+   "sha256": "148e425a46052a9dcf1ef47defc865ef8141a19f5a80895d5e23e0d49d012ca4"
+  },
+  "verification/results/diffusion-estimate-stopped-run.log": {
+   "bytes": 2737,
+   "sha256": "1ca810231256368c80e097c740df94270e7dc5ed0fc5bdfc036832aee0931dcd"
+  },
+  "verification/results/diffusion-estimate-paper-audit.json": {
+   "bytes": 337,
+   "sha256": "8f9b3f242aaafb7431c04bcc49fd7103721139a59721d3dbc08e23ad651723aa"
+  },
+  "whitepaper/mono-whitepaper.md": {
+   "bytes": 940091,
+   "sha256": "1f9d84ebeb5668d7fdf604e84262dd68fdca1a33069a6144eba97793a8bd6087"
+  },
+  "whitepaper/mono-whitepaper.pdf": {
+   "bytes": 7662804,
+   "sha256": "b2eed7dbd38b951743e59e4b595fa699266231f13d3b9019ee171472bc534d20"
+  },
+  "whitepaper/pdf/journal.typ": {
+   "bytes": 20151,
+   "sha256": "dcc89b878ce70ce5ec704622b438044c6eeb80235991747a0ba4da13506e7c56"
+  }
+ },
+ "registration": "private record monorepo#5387 comment 7320816197",
+ "amendments": [
+  "private record monorepo#5387 comment 7321389820"
+ ],
+ "runs": {
+  "worker": "a research worker, 8 cores",
+  "registered_run": "2026-12-01 18:42:47 to 18:43:32 UTC, one process: main script, checks, identities",
+  "first_start": {
+   "times": "2026-12-01 18:28:31 to 18:28:32 UTC",
+   "outcome": "the identity script failed on statement (a) and the main script stopped at a self-check while loading the table; no result file was written and no number was printed",
+   "script_sha256": {
+    "verification/python/diffusion_estimate.py": "834f055b4dc0db265d0567209519185a4ff67562b70c338254ebd019e1942b03",
+    "verification/python/diffusion_estimate_checks.py": "3e6eda53f423da2e1c910ffea370d09dae2c8cb66c95a393944876fb4a56604f",
+    "verification/python/diffusion_estimate_identities.py": "c7a705c3baf9e30f7d0d5568b8eb554d5acedb8b8b00e6c20bdd05b649e21903"
+   },
+   "log": "verification/results/diffusion-estimate-stopped-run.log",
+   "correction": "private record monorepo#5387 comment 7321389820"
+  },
+  "lean_replay": "2026-12-01 18:47:46 to 18:48:00 UTC",
+  "lean_earlier_builds": [
+   "18:44:34 UTC: import Mathlib is not built on the worker; imports replaced by four modules",
+   "18:45:48 UTC: stopped by a linter warning on a redundant tactic alternative, then removed"
+  ],
+  "scripts_as_run": {
+   "verification/python/diffusion_estimate.py": "4c1fa20f0b626f5aba817f6c8b9fe2bf40e894eda0f271a7b5cfd732a2de55ad",
+   "verification/python/diffusion_estimate_checks.py": "27ca31c41a1612a030f74f88cd13e3cd8d027eb4ba1016a0239f5f5740c778fd",
+   "verification/python/diffusion_estimate_identities.py": "821701ef9331dad9a19662e174698764d5a52054e585177846420c68ebfb133e"
+  }
+ },
+ "inputs": {
+  "equation_of_state": {
+   "url": "http://laine.itp.unibe.ch/eos15/standardmodel.dat",
+   "bytes": 312028,
+   "sha256": "457f9beba66f4e4442d012e37eb30506ed018cfada609017e101d691243e64e3",
+   "stored_in_repository": false,
+   "reference": "Laine and Meyer, JCAP 07 (2015) 035, arXiv:1503.04935"
+  }
+ },
+ "lean": "4.36.0",
+ "data": "Lambda_obs from the Planck 2018 parameters; no Euclid or DESI data",
+ "prior_work": [
+  "arXiv:1711.05183",
+  "arXiv:1804.07162",
+  "arXiv:2211.07424",
+  "arXiv:1508.07161",
+  "arXiv:1503.04935"
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualRootSum",
+ "solution_module": "SolutionGftCoherentDualRootSum",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.anchor_squared_deviation",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.paired_return_radial_weights",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.capped_root_power_summability",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.exact_large_radius_detuning",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.relative_rotation_carrier",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.anchored_integer_carrier",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.anchored_carrier_range",
+  "ImaginedCosmos.Census.GftCoherentDualRootSum.high_total_source_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

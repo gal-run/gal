@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeStab",
+ "solution_module": "SolutionStab",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Stab.stab_sound_sign",
+  "ImaginedCosmos.Census.Stab.stab_region",
+  "ImaginedCosmos.Census.Stab.stab_subluminal",
+  "ImaginedCosmos.Census.Stab.stab_force"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

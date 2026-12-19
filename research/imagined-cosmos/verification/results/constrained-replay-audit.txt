@@ -1,0 +1,6 @@
+'ConstraintVolume.nested_vacuum_bracket' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ConstraintVolume.four_constraint_minor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'GrowthInformation.measurement_contracts_distance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScreenedRinging.expanding_complete_stroke' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ScreenedRinging.shared_observer_extremum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullConeBenchmarks.radial_sum_absolutely_converges' depends on axioms: [propext, Classical.choice, Quot.sound]

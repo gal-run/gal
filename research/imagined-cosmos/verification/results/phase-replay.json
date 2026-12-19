@@ -1,0 +1,69 @@
+{
+  "cases": [
+    {
+      "bytes": 32032,
+      "identical_bytes": true,
+      "script": "spectrum",
+      "sha256": "0c3a26f94c025f25e44d4737f6862eb884208a644668fec6e3f9fd1220091c90"
+    },
+    {
+      "bytes": 1434,
+      "identical_bytes": true,
+      "script": "cutoff",
+      "sha256": "0b02cbc524287fa72942c6ff63248ab13265811f325fd183d3dd7fe962da01e9"
+    },
+    {
+      "bytes": 2182,
+      "identical_bytes": true,
+      "script": "mass",
+      "sha256": "fda26b99498069517cb6ca70fcd06af2ef251024a5a5d0be1288c711c302b3b9"
+    },
+    {
+      "bytes": 6409,
+      "identical_bytes": true,
+      "script": "region",
+      "sha256": "11021cee57deb81ae26747fa3a3996174c10afdf6ec5b5cb84cae21299a6c578"
+    },
+    {
+      "bytes": 2204,
+      "identical_bytes": true,
+      "script": "uniform",
+      "sha256": "ad412dec770ad4d53fa2421df1314487b93b3fe38d264e850e4060faba0508eb"
+    },
+    {
+      "bytes": 3777,
+      "identical_bytes": true,
+      "script": "rival",
+      "sha256": "91d0d9a10697635db5fed66ac5ad103083398d5d8ea4baf8634b3fb883330609"
+    },
+    {
+      "bytes": 7175,
+      "identical_bytes": true,
+      "script": "harmonics",
+      "sha256": "7f405169f9e9766063509f1029fed4c96924e699b939f8affd21afc5012f6f3d"
+    },
+    {
+      "bytes": 8918,
+      "identical_bytes": true,
+      "script": "lift",
+      "sha256": "2510dd694cfc9167357b5f06288c62f9ac19841eb42bedbfe355a4c88cfb6cd7"
+    },
+    {
+      "bytes": 97604,
+      "identical_bytes": true,
+      "script": "dynamics",
+      "sha256": "d4db0d242cecbf83e55e83932c7b1d69e4eb65bcf3262fd5d0565200c3f5ed39"
+    }
+  ],
+  "inputs": {
+    "phase-contours.json": "91415e6b2164e30b762eac8ecb02fa83c70f8143157ea4c1ad2e6be5a12cca33",
+    "phase-inputs.json": "8d3fb1ba3e693665fe50af7d1cfe079a4b660c4e19d6308218bf5160c53aef0b"
+  },
+  "python": "3.12.3",
+  "versions": {
+    "mpmath": "1.3.0",
+    "numpy": "2.5.5",
+    "python-flint": "0.8.0",
+    "scipy": "1.18.1"
+  }
+}

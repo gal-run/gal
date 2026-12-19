@@ -1,0 +1,30 @@
+{
+  "redshifts": [
+    0.0,
+    0.08504834754510893,
+    0.15851766683083013,
+    0.22369115044773458,
+    0.28257609483810064,
+    0.3365
+  ],
+  "weights": [
+    -12.344126995058694,
+    34.53093502567597,
+    -42.03093502567597,
+    33.02062335045065,
+    -14.257733756418993,
+    2.581237401027039
+  ],
+  "absolute_standard_error_in_H2_over_H02": 0.0033198875940383984,
+  "noise_weight_norm": 65.263253808876,
+  "polynomial_replays": 60,
+  "pole_residuals_exact": [
+    "-9477/1000000",
+    "-106782741/100000000000",
+    "-12613887/100000000000",
+    "-115950155841/10000000000000000",
+    "-12961038987/10000000000000000",
+    "-116894731586841/1000000000000000000000"
+  ],
+  "conditions": "Exact H0, independent equal absolute squared-rate uncertainties at five nonzero nodes, flat homogeneous Octic plus optional conserved dust."
+}

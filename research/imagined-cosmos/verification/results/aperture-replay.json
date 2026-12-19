@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "script": "aperture_causal.py",
+      "result": "aperture-causal.json",
+      "identical_bytes": true,
+      "sha256": "95963ba61e9fec67111ae99508763d16fc30228cef04dd0935a66ddf4217688c",
+      "bytes": 8719
+    },
+    {
+      "script": "aperture_projection.py",
+      "result": "aperture-projection.json",
+      "identical_bytes": true,
+      "sha256": "681f7b92a48dc7555efd7a9e0a091530cdfdf9738775dad506f8cabf2e13c748",
+      "bytes": 6117
+    },
+    {
+      "script": "aperture_dust.py",
+      "result": "aperture-dust.json",
+      "identical_bytes": true,
+      "sha256": "ab997ea462787aa0cb08b79d3d690cae68500487e80286d6bc44c680100c9c18",
+      "bytes": 9163
+    },
+    {
+      "script": "aperture_escape.py",
+      "result": "aperture-escape.json",
+      "identical_bytes": true,
+      "sha256": "e68a0c7a988cb6a834ab24bfbb1c535c16fe9e8f66d8aafb048337fb8b8ae1aa",
+      "bytes": 8412
+    },
+    {
+      "script": "aperture_jeans.py",
+      "result": "aperture-jeans.json",
+      "identical_bytes": true,
+      "sha256": "49d02e0181e021fc59206c1b233e1e72b29f38dcc19d32e0ececcbd827ff301b",
+      "bytes": 20285
+    },
+    {
+      "script": "aperture_horizon.py",
+      "result": "aperture-horizon.json",
+      "identical_bytes": true,
+      "sha256": "a877166f61c9715636edcfd52c6ef8a202759d56e6c0817f8d207a8f1b468b05",
+      "bytes": 6312
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+# Finite curvature measurements and future light travel
+
+A technical companion to the cumulative white paper. The comparisons use fixed incoming states and parameters within each exchange calculation. The Einstein-ring calculation is an inverse-problem diagnostic on public data. The scalar-horizon construction uses the same freely chosen present Hubble rate on both branches.
+
+## Finite causal exposure
+
+With $K=H^2>0$, the stationary conserved-source Ricci transfer of the preceding unit reads $Z(x)=C+6\int(4K-x)/(s+x)\,d\rho_0(s)$. The vacuum derivative is $V=Z(0)$. Write the transfer as a local contact $C-6\int d\rho_0$ plus a positive sum of resolvents with weights $6(s+4K)d\rho_0$. The claim assumes these moments exist or the common regulated limit exists and preserves the displayed order. Local higher-derivative contacts, negative weights, dynamical backgrounds and nonlinear screening need a new argument.
+
+For $A=1-Kr^2$ the spatial divergence has measure $d^3x$. Substitute $\varphi=\sqrt A y$ into the wave equation, impose the same source-off initial state, and test with the actual spatial source. The static quadratic form for a mode is $\langle F,B_s^{-1} F\rangle$, with $F=\sqrt A f$, $B_s=\sqrt A(D+s)\sqrt A$. An initially retarded step multiplies its spectral integrand by $1-\cos(t\sqrt\lambda)$. Triangular time averaging gives $1-\mathrm{sinc}^2(T\sqrt\lambda/2)$. The static upper bound follows spectrally, including a continuous spectrum when the static quadratic form is finite. Comparing the static resolvent to $s^{-1}$ then gives the vacuum upper bound. A ramp's exposure is $\int_0^Tq'(u)(1-u/T)^2du$ plus any step at zero. Holding the source and detector fixed under the paired measurement is essential.
+
+Conservation alone does not forbid a chosen smooth ramp. In units of the Newton coefficient, a compact spatial lapse perturbation $q(t)p(r)$ has zero perturbed Eulerian density and momentum, radial pressure $2Aqp'/r$, and tangential pressure $q[Ap''+(3A'/2+A/r)p']$. These stresses obey the radial conservation law $p'_r+(A'/2A)p_r+2(p_r-p_t)/r=0$ and yield the stated trace. This is a signed source difference, with no claim of a realized apparatus. In a separate scalar trace example, conserved test dust is annihilated by $-\Box$ only on exact de Sitter or for a vanishing density. Relative transients can grow while the absolute curvature decays.
+
+## Crossed spatial windows and a closed cylinder
+
+The angular and complete-chord conditional expectation $\Pi$ is orthogonal with respect to $d^3x$. The range of functions of $u=x^2+y^2$ is invariant under the divergence generator. For the regular self-adjoint natural horizon realization the closed Dirichlet form restricted to this subspace is $\int 2\pi b\ell(b)(1-Kb^2)|g'(b)|^2 db$. To see the reduction at the operator level, integrate the Cartesian form against smooth test functions of $u$ and use symmetry. Regular polynomial cores are dense on the compact weighted interval, with zero natural endpoint flux. Thus $\Pi$ commutes with each regular massive resolvent. A truncated or obscured line of sight requires explicit boundary and selection terms. If the kernel is sub-Markov, the reversibility identity adds $\int[1-P1]Wf$ to half the pairwise Dirichlet form. Its sign requires $Wf\geq0$.
+
+At first order write the static metric lapse as $N_0(1+\Phi)$ and spatial metric as $(1-2\Psi)h_0$. The identity $R^{(4)}=R^{(3)}-2N^{-1}\Delta_h N$ gives $\delta R=-2D(2\Psi-\Phi)+24K\Psi+2K\,\mathbf x\cdot\nabla(\Phi+\Psi)$. Through an aperture of radius $b$ the gradient term is $4\pi b\ell(b)(1-Kb^2)\partial_b\Pi(2\Psi-\Phi)$. In the thin-lens limit it yields the test $2d_L>3d_D$. Cosmological terms are normally small on kpc scales, but a sign certificate needs actual bounds on them, exterior structure and distance calibration. The co-ordering condition concerns the projected material trace and telescope weighting, and is additional to fitting the metric.
+
+## The E325 measurement
+
+The original ESO-hosted Collett et al. article supplies Fig. 4 marker centers, both caps, independent vertical bars, pixel size, seeing and Table S1 total light amplitudes. Fig. 3 supplies an independent graphic cross-check. Inverting the three innermost radii recovers a square grid with center offsets 0.240 and 0.192 arcsec. Fourteen radial points have more than one possible orientation. The circularized model averages those candidate square-pixel responses, integrates the central cusp in polar coordinates and convolves with the observed seeing. The check independently integrates the Abel expression in line-of-sight distance. The reported errors are the plotted diagonal uncertainties. The reported 2.2% template difference, intrinsic flattening, orbital anisotropy, correlated stellar spectra, contributions from the environment, lens mass model and distance uncertainty all matter to a physical fit. Two presentations of the same telescope data do not give an independent observational replication.
+
+The projected light potential is held constant by compensating $\Phi$ against $\Psi$. For a spherical Gaussian of width $a$, adding a fixed projected mass $\Delta M_E$ takes $M_a=\Delta M_E/[1-\exp(-R_E^2/2a^2)]$. At fixed radius the enclosed force shrinks as $1/a$ while the total mass grows as $a^2$. The weak-field expansion eventually fails in the infinite-width limit. The finite 1 Mpc example changes central measured velocities very little but its group mass is implausible. Even restricting the profile to local widths, the diagonal best fit and the $4/3$ fit differ by less than one unit in chi-square. The poor absolute fit prevents turning that number into a likelihood ratio for physical gravity models.
+
+The paper reporting the mass uses 2.85 arcsec and 1.96 kpc. The later kinematic paper quotes 2.95 arcsec. We use the former aperture for all masses and normalize physical radii consistently. Its group dispersion is $288\pm26$ km/s. In a nonnegative spherical Newtonian effective density, an exterior shell contributes $p_R(r)dM$ to a cylinder and $GdM/r$ to the potential, with $r p_R(r)=R^2/[r(1+\sqrt{1-R^2/r^2})]$. This proves the sharp outer-mass bound by integration against any nonnegative mass measure, including shell atoms. On the ring, $GM_{\rm dyn}^{2d}\leq R v_{\rm esc}^2/2$. The resulting upper-limit experiment gives a sufficient condition. A larger escape speed leaves the sign open. Checking outer-redshift tracers, or measuring the gravitational component of a clock comparison, requires an upper bound with a controlled reference potential. An observed fastest tracer gives a lower bound on escape speed.
+
+The paper quotes a mass uncertainty that includes modelling. The joint 95% design uses the union bound for one-sided 97.5% limits and a Gaussian approximation for each calibrated measurement. A fixed angular radius and the circular-lens approximation remove the absolute $H_0$ dependence from the geometric version, $v^2_{\rm esc}< (2/3)c^2\theta_E D_s/D_{ls}$. Finite ellipticity, external convergence and a potential defined relative to the group environment must be assessed. This criterion constrains a proposed class of gravity responses and cannot by itself identify dark energy.
+
+## Reconstructing the two futures
+
+Choose $\epsilon_A=1/2$ and $\epsilon_B=1/2+S(N)$ with $S=0$ for $N\leq0$, $S=1$ for $N\geq1$ and, in between, $S=[1+\exp(1/N-1/(1-N))]^{-1}$. Both are smooth and give positive kinetic energy. With $H_N=-\epsilon H$, $\phi_N=M\sqrt{2\epsilon}$ and $V=M^2H^2(3-\epsilon)$, the scalar continuity equation, the Klein–Gordon equation and both flat Friedmann equations hold. The field is strictly increasing, so each solution determines a single-valued smooth potential. The two actions differ only for $\phi>\phi_{\rm today}$; uniqueness for a fully specified potential is respected. A prior requiring a globally real-analytic potential would exclude this exact smooth switch. Starting from identical past initial data for additional test particles or light gives identical past observations in the shared geometry.
+
+Since $S(N)+S(1-N)=1$, $H_B(1)=H_0/e$. After $N=1$, let $y=\exp[(N-1)/2]$. Future null travel on the first branch increases by $C_A(1-1/y)$, and on the second by $C_B(y-1)$, with positive $C_i=2c/[eH_i(1)]$. Lean checks the two null speeds, the sharp finite supremum and unbounded reach above any proposed finite limit. A separate cosmic-time scalar integrator reconstructs the potential and checks seven future epochs per branch. Both theories admit the rescaling $H\mapsto\alpha H$ and $V\mapsto\alpha^2 V$ for $\alpha>0$. The example therefore identifies exactly where the absolute acceleration scale enters.
+
+## Reproduction
+
+From the research verification directory, run the following using the pinned Lean environment and Python packages recorded in the results. The figure check additionally uses pypdf and Pillow. The source audit reuses the journal retrieval code from the preceding study.
+
+```sh
+(cd lean && lake env lean RicciAperture.lean)
+python python/aperture_data.py inputs/aperture-e325.json
+python python/aperture_map.py results/aperture-map.json
+python python/aperture_sources.py results/aperture-sources.json
+python python/aperture_replay.py /tmp/aperture-replay.json
+python python/aperture_figures.py ../whitepaper/figures
+```

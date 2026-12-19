@@ -1,0 +1,31 @@
+{
+ "challenge_module": "ChallengeGftSignedScalarDecay",
+ "solution_module": "SolutionGftSignedScalarDecay",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSignedScalarDecay.translate_determinant",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.cross_norm_squared",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.sphere_cap_chord",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.projection_disk_radial_bound",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.sorted_radius_product",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.two_small_radius_inverse",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.axial_sinc_bound",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.chord_projection_gap"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftSignedScalarDecay.Vector3",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.difference",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.inner",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.cross",
+  "ImaginedCosmos.Census.GftSignedScalarDecay.normSq"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

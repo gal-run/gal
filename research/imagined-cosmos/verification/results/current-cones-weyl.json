@@ -1,0 +1,156 @@
+{
+  "rows": [
+    {
+      "k": 1.0,
+      "reference": "Euclidean",
+      "analytic": 0.26666666666666666,
+      "runs": [
+        {
+          "step": 0.006,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 0.26666668383039827,
+          "absolute_error": 1.7163731602654053e-08
+        },
+        {
+          "step": 0.003,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 0.2666666565346798,
+          "absolute_error": 1.0131986860617559e-08
+        },
+        {
+          "step": 0.006,
+          "seed": 4e-05,
+          "delta_C0z0z_per_seed": 0.26666671351603305,
+          "absolute_error": 4.684936638632564e-08
+        }
+      ]
+    },
+    {
+      "k": 1.0,
+      "reference": "Lorentzian",
+      "analytic": 0.0,
+      "runs": [
+        {
+          "step": 0.006,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": -3.0130057818920805e-08,
+          "absolute_error": 3.0130057818920805e-08
+        },
+        {
+          "step": 0.003,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": -4.138233299006099e-08,
+          "absolute_error": 4.138233299006099e-08
+        },
+        {
+          "step": 0.006,
+          "seed": 4e-05,
+          "delta_C0z0z_per_seed": -2.947379050864414e-08,
+          "absolute_error": 2.947379050864414e-08
+        }
+      ]
+    },
+    {
+      "k": 2.0,
+      "reference": "Euclidean",
+      "analytic": 4.266666666666667,
+      "runs": [
+        {
+          "step": 0.006,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 4.266667220898763,
+          "absolute_error": 5.542320966611669e-07
+        },
+        {
+          "step": 0.003,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 4.266667200114406,
+          "absolute_error": 5.334477393148518e-07
+        },
+        {
+          "step": 0.006,
+          "seed": 4e-05,
+          "delta_C0z0z_per_seed": 4.2666667802904445,
+          "absolute_error": 1.1362377794199574e-07
+        }
+      ]
+    },
+    {
+      "k": 2.0,
+      "reference": "Lorentzian",
+      "analytic": 0.0,
+      "runs": [
+        {
+          "step": 0.006,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 1.3393795559492292e-07,
+          "absolute_error": 1.3393795559492292e-07
+        },
+        {
+          "step": 0.003,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 4.1236199775509154e-08,
+          "absolute_error": 4.1236199775509154e-08
+        },
+        {
+          "step": 0.006,
+          "seed": 4e-05,
+          "delta_C0z0z_per_seed": 5.6877694574609215e-08,
+          "absolute_error": 5.6877694574609215e-08
+        }
+      ]
+    },
+    {
+      "k": 3.0,
+      "reference": "Euclidean",
+      "analytic": 21.599999999999998,
+      "runs": [
+        {
+          "step": 0.006,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 21.60000730148337,
+          "absolute_error": 7.30148337169112e-06
+        },
+        {
+          "step": 0.003,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 21.600007387637177,
+          "absolute_error": 7.387637179334661e-06
+        },
+        {
+          "step": 0.006,
+          "seed": 4e-05,
+          "delta_C0z0z_per_seed": 21.600001788586926,
+          "absolute_error": 1.7885869283418288e-06
+        }
+      ]
+    },
+    {
+      "k": 3.0,
+      "reference": "Lorentzian",
+      "analytic": 0.0,
+      "runs": [
+        {
+          "step": 0.006,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 2.4993062319631487e-06,
+          "absolute_error": 2.4993062319631487e-06
+        },
+        {
+          "step": 0.003,
+          "seed": 8e-05,
+          "delta_C0z0z_per_seed": 2.3559316837272176e-06,
+          "absolute_error": 2.3559316837272176e-06
+        },
+        {
+          "step": 0.006,
+          "seed": 4e-05,
+          "delta_C0z0z_per_seed": 6.494858678113871e-07,
+          "absolute_error": 6.494858678113871e-07
+        }
+      ]
+    }
+  ],
+  "tt_scalar_projector_error": 4.440892098500626e-16,
+  "field": "q=sqrt(2) t + epsilon cos(kz) cosh(kt); exact solution on the Euclidean reference background"
+}

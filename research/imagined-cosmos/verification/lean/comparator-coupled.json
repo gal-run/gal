@@ -1,0 +1,19 @@
+{
+ "challenge_module": "ChallengeCoupled",
+ "solution_module": "SolutionCoupled",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Coupled.coupled_scale_input",
+  "ImaginedCosmos.Census.Coupled.coupled_correction_bound"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

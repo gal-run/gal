@@ -1,0 +1,15 @@
+{
+  "Gamma_inverse_seconds": 5.584602152789813e-19,
+  "elapsed_seconds": 86400.0,
+  "cycles": 24.0,
+  "combined_gaussian_sigma_metres": 0.03,
+  "central_separation_metres": 0.1,
+  "one_arm_excursion_metres": 0.015,
+  "gamma_T": 4.8250962600103984e-14,
+  "absolute_response_bound_over_static_Newtonian": 3.601667980710162e-26,
+  "signed_response_over_static_Newtonian": -5.090018882736591e-28,
+  "required_fractional_1sigma_for_three_sigma": 1.696672960912197e-28,
+  "Fourier_coarse_over_fine_error": 5.895284260759581e-14,
+  "independent_normalized_real_space_error": 1.0369483049998962e-13,
+  "normalized_response_without_Gamma_T_squared": -0.21862882952676027
+}

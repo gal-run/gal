@@ -1,0 +1,35 @@
+{
+  "cases": [
+    {
+      "result": "fourform-boundary.json",
+      "sha256": "b53ea7ceddc63e0a56ea80e19e81fe91907825e4df038fd0dac6eae070d54eef",
+      "identical_bytes": true
+    },
+    {
+      "result": "fourform-transition.json",
+      "sha256": "98027ab254df7b9d94fc9af3def1b81012114316bfc8d7fd58e75696b2965241",
+      "identical_bytes": true
+    },
+    {
+      "result": "fourform-topology.json",
+      "sha256": "c86b784b58f2896f28bc3cc18d35b265282b77210fe46c785b395f8d8b5fc926",
+      "identical_bytes": true
+    },
+    {
+      "result": "fourform-quantum.json",
+      "sha256": "d8d11332e8e9a8cbb82c31d28eadf69bd649f2cb991bcbf0089858a612c4b183",
+      "identical_bytes": true
+    },
+    {
+      "result": "fourform-optics.json",
+      "sha256": "762c74a04dd1677258b95c49c2ece93c9cd287ddad0f8afb3a51e1faf99d8b72",
+      "identical_bytes": true
+    },
+    {
+      "result": "fourform-sky.json",
+      "sha256": "2ded6c3e01c346ff6ab2c13392b3b9570c3cf181976281d0c40ec7dc7edc5b9a",
+      "identical_bytes": true
+    }
+  ],
+  "external_team_replication": false
+}

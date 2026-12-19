@@ -1,0 +1,68 @@
+{
+  "rows": [
+    {
+      "radius_hinv_Mpc": 100,
+      "limiting_coefficient_d_times_rms_q": 3.553697916472262e-05,
+      "limiting_stop_fraction": 9.884981722052544e-12,
+      "fixed_width_checks": [
+        {
+          "width": 0.0003,
+          "d_times_rms": 3.625987460624345e-05
+        },
+        {
+          "width": 3e-05,
+          "d_times_rms": 3.560791926375631e-05
+        },
+        {
+          "width": 3e-06,
+          "d_times_rms": 3.5544059407498185e-05
+        }
+      ],
+      "width_where_linear_rms_equals_q0": 0.00036418340919506723,
+      "threshold_residual": 2.7240737443534613e-11
+    },
+    {
+      "radius_hinv_Mpc": 300,
+      "limiting_coefficient_d_times_rms_q": 2.383499833069275e-05,
+      "limiting_stop_fraction": 6.388778395205463e-12,
+      "fixed_width_checks": [
+        {
+          "width": 0.0003,
+          "d_times_rms": 2.397361248677337e-05
+        },
+        {
+          "width": 3e-05,
+          "d_times_rms": 2.38488318003095e-05
+        },
+        {
+          "width": 3e-06,
+          "d_times_rms": 2.3836381396468668e-05
+        }
+      ],
+      "width_where_linear_rms_equals_q0": 0.00023945588489188304,
+      "threshold_residual": -1.796011672716702e-10
+    },
+    {
+      "radius_hinv_Mpc": 1000,
+      "limiting_coefficient_d_times_rms_q": 9.322243444283195e-06,
+      "limiting_stop_fraction": 4.838907052828745e-12,
+      "fixed_width_checks": [
+        {
+          "width": 0.0003,
+          "d_times_rms": 9.34229046090143e-06
+        },
+        {
+          "width": 3e-05,
+          "d_times_rms": 9.324247787797482e-06
+        },
+        {
+          "width": 3e-06,
+          "d_times_rms": 9.3224438750358e-06
+        }
+      ],
+      "width_where_linear_rms_equals_q0": 9.328476274488937e-05,
+      "threshold_residual": -8.364673814709178e-10
+    }
+  ],
+  "meaning": "The limiting clock is a test variable approached from positive widths. A pure cosmological constant has no material clock."
+}

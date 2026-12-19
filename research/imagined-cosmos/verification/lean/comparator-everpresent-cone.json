@@ -1,0 +1,30 @@
+{
+ "challenge_module": "ChallengeEverpresentCone",
+ "solution_module": "SolutionEverpresentCone",
+ "theorem_names": [
+  "ImaginedCosmos.Census.EverpresentCone.de_sitter_slice_radius",
+  "ImaginedCosmos.Census.EverpresentCone.de_sitter_cone_volume",
+  "ImaginedCosmos.Census.EverpresentCone.scale_ratio_bound_of_hubble_upper",
+  "ImaginedCosmos.Census.EverpresentCone.cone_volume_lower_bound",
+  "ImaginedCosmos.Census.EverpresentCone.asymptotic_hubble_implies_unbounded_cone",
+  "ImaginedCosmos.Census.EverpresentCone.decaying_envelope_excludes_positive_limit",
+  "ImaginedCosmos.Census.EverpresentCone.sublinear_element_action_limit",
+  "ImaginedCosmos.Census.EverpresentCone.centered_marks_decay_on_growing_histories",
+  "ImaginedCosmos.Census.EverpresentCone.centered_marks_exclude_positive_hubble_limit"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.EverpresentCone.physicalRadius",
+  "ImaginedCosmos.Census.EverpresentCone.coneVolume",
+  "ImaginedCosmos.Census.EverpresentCone.deSitterScale"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

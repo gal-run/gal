@@ -1,0 +1,3 @@
+### What is the largest conserved release permitted by the scalar gradient?
+
+Treat the stability condition after a pure radiation release on the zero-current de Sitter branch as a differential inequality for z(N), with 0<z<1 and N the number of e-folds. Attempt to determine the sharp threshold over all differentiable kinetic functions. Use the limiting Riccati equation, two-endpoint Sturm–Liouville problem and a separate numerical shooting calculation. Search for explicit strictly healthy profiles below the threshold, and independently reconstruct X(N), K(X) and the scalar gradient along them. Distinguish an upper bound, a supremum attained only at a marginal or singular boundary, and a strictly viable physical theory. State the scope of every formal proof.

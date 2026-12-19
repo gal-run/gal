@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentTransverseTail",
+ "solution_module": "SolutionGftCoherentTransverseTail",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.transverse_displacement_radius_dot",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.projected_source_stays_transverse",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.transverse_projection_floor",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.bounded_cells_little_displacement",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.large_cells_little_displacement",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.normalized_spatial_tail_factor",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.damped_shell_weight",
+  "ImaginedCosmos.Census.GftCoherentTransverseTail.mixed_transverse_power_budget"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

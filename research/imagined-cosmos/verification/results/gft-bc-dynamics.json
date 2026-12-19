@@ -1,0 +1,103 @@
+{
+  "bare_pure_spacelike_volume_controls": {
+    "exact_b_over_a": 2,
+    "exact_clock_exponent": "2/3",
+    "exact_proper_time_power": "4/3",
+    "maximum_hubble_relative_error": 2.220446049250313e-16,
+    "varied_solution_final_log_hubble_slope_vs_log_radius": -0.5000000000000001
+  },
+  "gaussian_control_stiffness_at_origin": [
+    1.0,
+    2.0
+  ],
+  "local_sextic_mixed_ray_controls": [
+    {
+      "a_over_b": 0.1750666228760609,
+      "angular_curvature": -752.4881941644061,
+      "curvature_ratio_on_quadrupling_sextic": 4.0,
+      "expected_hubble_unit_clock_and_volume": 345.63629862601,
+      "g": 1.0,
+      "h": 1.0,
+      "illustrative_gaussian_instability_radius": 1.1534162108911186,
+      "max_angular_error": 2.1893598045608087e-13,
+      "max_hubble_relative_error": 3.787414826206259e-12,
+      "preparations": 3,
+      "sextic": [
+        36.0,
+        120.0,
+        108.0
+      ]
+    },
+    {
+      "a_over_b": -0.17506662287606076,
+      "angular_curvature": -752.488194164406,
+      "curvature_ratio_on_quadrupling_sextic": 4.0,
+      "expected_hubble_unit_clock_and_volume": 345.6362986260106,
+      "g": 1.0,
+      "h": -1.0,
+      "illustrative_gaussian_instability_radius": 0.4467807512645241,
+      "max_angular_error": 2.191580250610059e-13,
+      "max_hubble_relative_error": 3.8079539521618244e-12,
+      "preparations": 3,
+      "sextic": [
+        36.0,
+        -120.0,
+        108.0
+      ]
+    },
+    {
+      "a_over_b": 0.2882950720235264,
+      "angular_curvature": -246.4203617273198,
+      "curvature_ratio_on_quadrupling_sextic": 4.0,
+      "expected_hubble_unit_clock_and_volume": 74.57301655465965,
+      "g": 1.0,
+      "h": 0.45,
+      "illustrative_gaussian_instability_radius": 1.0104698026069618,
+      "max_angular_error": 4.1300296516055823e-14,
+      "max_hubble_relative_error": 2.682298827494378e-13,
+      "preparations": 3,
+      "sextic": [
+        36.0,
+        54.0,
+        28.25
+      ]
+    },
+    {
+      "a_over_b": 0.40824829046386296,
+      "angular_curvature": -35.26530612244898,
+      "curvature_ratio_on_quadrupling_sextic": 4.0,
+      "expected_hubble_unit_clock_and_volume": 19.59591794226543,
+      "g": 1.0,
+      "h": 0.0,
+      "illustrative_gaussian_instability_radius": 0.8786853900784035,
+      "max_angular_error": 2.933014076056395e-08,
+      "max_hubble_relative_error": 1.8577182026024985e-07,
+      "preparations": 3,
+      "sextic": [
+        36.0,
+        0.0,
+        8.0
+      ]
+    }
+  ],
+  "problem": "two real clock-local modes of the (4,1) and (3,2) Lorentzian Barrett\u2013Crane interaction",
+  "spacelike_dominant_local_ray_control": {
+    "a_over_b": -4.37130483564316,
+    "illustrative_gaussian_instability_radius": 2.147368048014948,
+    "max_hubble_relative_error": 8.659739592076221e-15,
+    "preparations": 2,
+    "spacelike_to_timelike_squared_amplitude": 19.10830596611728,
+    "test_h_over_g": 1.8,
+    "unit_bubble_h_over_g_thresholds": [
+      0.04472612636026622,
+      1.1427822590026528
+    ]
+  },
+  "symmetric_local_sextic_threshold": {
+    "A": 36,
+    "B": 0,
+    "mixed_control_abs_a_over_b": 0.408248290463863,
+    "strict_mixed_below_C": 12
+  },
+  "time_dictionary": "dot(chi) = pi_chi / V, V = v * a**2"
+}

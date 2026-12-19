@@ -1,0 +1,228 @@
+{
+  "cases": {
+    "electron_yukawa": {
+      "ideal_spacelike_kernel": [
+        {
+          "Q_MeV": 50.0,
+          "all_phases_envelope_eV": [
+            0.06906390431239487,
+            0.1963118673283806
+          ],
+          "individual_suppression": [
+            0.9999999985856808,
+            0.9999999985829305,
+            0.999999998673871
+          ]
+        },
+        {
+          "Q_MeV": 100.0,
+          "all_phases_envelope_eV": [
+            0.06906390401877609,
+            0.19631186649613885
+          ],
+          "individual_suppression": [
+            0.9999999943431664,
+            0.9999999943321665,
+            0.9999999946958996
+          ]
+        },
+        {
+          "Q_MeV": 200.0,
+          "all_phases_envelope_eV": [
+            0.06906390284430095,
+            0.19631186316717195
+          ],
+          "individual_suppression": [
+            0.9999999773731092,
+            0.9999999773291101,
+            0.9999999787840145
+          ]
+        }
+      ],
+      "projector": [
+        {
+          "dominant_eigen_index": 1,
+          "n_sigma_convention": "known zero versus the predicted ratio; absolute error on the largest off-diagonal/diagonal amplitude",
+          "offdiagonal_to_dominant_amplitude": [
+            "4.786182661914022057222e-29",
+            "1.0178704956774179708e-25"
+          ],
+          "one_minus_t": "0.999999999999999999999999999999999999999999999999989644190467",
+          "one_sigma_3sigma_vs_exact_alignment": "3.392901652258059902667e-26",
+          "t": "1.03558095331376142934921325054467011112014837761910695913357e-50",
+          "weights": [
+            "2.290754447320639396593e-57",
+            "1.0",
+            "1.03606034597059255598e-50"
+          ]
+        },
+        {
+          "dominant_eigen_index": 2,
+          "n_sigma_convention": "known zero versus the predicted ratio; absolute error on the largest off-diagonal/diagonal amplitude",
+          "offdiagonal_to_dominant_amplitude": [
+            "4.713292747217866665199e-29",
+            "1.003335247890416051405e-25"
+          ],
+          "one_minus_t": "1.00714674408313086091174856292018382563958230428373872362447e-50",
+          "one_sigma_3sigma_vs_exact_alignment": "3.344450826301386838016e-26",
+          "t": "0.999999999999999999999999999999999999999999999999989928532559",
+          "weights": [
+            "2.221512852097654475484e-57",
+            "1.006681619659322627531e-50",
+            "1.0"
+          ]
+        }
+      ]
+    },
+    "one_eV": {
+      "ideal_spacelike_kernel": [
+        {
+          "Q_MeV": 50.0,
+          "all_phases_envelope_eV": [
+            6.869483937196319e-16,
+            1.959096072630027e-15
+          ],
+          "individual_suppression": [
+            9.970934596806795e-15,
+            9.95080693273363e-15,
+            1.0660622408812437e-14
+          ]
+        },
+        {
+          "Q_MeV": 100.0,
+          "all_phases_envelope_eV": [
+            1.717370984299093e-16,
+            4.897740181575106e-16
+          ],
+          "individual_suppression": [
+            2.492733649201718e-15,
+            2.4877017331834267e-15,
+            2.6651556022031312e-15
+          ]
+        },
+        {
+          "Q_MeV": 200.0,
+          "all_phases_envelope_eV": [
+            4.293427460747741e-17,
+            1.224435045393779e-16
+          ],
+          "individual_suppression": [
+            6.231834123004307e-16,
+            6.219254332958579e-16,
+            6.662889005507842e-16
+          ]
+        }
+      ],
+      "projector": [
+        {
+          "dominant_eigen_index": 1,
+          "n_sigma_convention": "known zero versus the predicted ratio; absolute error on the largest off-diagonal/diagonal amplitude",
+          "offdiagonal_to_dominant_amplitude": [
+            "0.000003531781739114251497572",
+            "0.006970311859959948013592"
+          ],
+          "one_minus_t": "0.999951441305526961878431347951595179959727211484416649082001",
+          "one_sigma_3sigma_vs_exact_alignment": "0.002323437286653316004531",
+          "t": "0.0000485586944730381215686520484048200402727885155833509179992811",
+          "weights": [
+            "1.24728762548063642252e-11",
+            "0.9999514171005142175807",
+            "0.00004858288701290616450796"
+          ]
+        },
+        {
+          "dominant_eigen_index": 2,
+          "n_sigma_convention": "known zero versus the predicted ratio; absolute error on the largest off-diagonal/diagonal amplitude",
+          "offdiagonal_to_dominant_amplitude": [
+            "0.000003477736077679904400426",
+            "0.006870784750361633028696"
+          ],
+          "one_minus_t": "0.0000472289245360395229704308971691273564312699731924297387868728",
+          "one_sigma_3sigma_vs_exact_alignment": "0.002290261583453877676232",
+          "t": "0.999952771075463960477029569102830872643568730026807570261213",
+          "weights": [
+            "1.209407729248209375494e-11",
+            "0.00004720545462508917211503",
+            "0.9999527945332808335354"
+          ]
+        }
+      ]
+    },
+    "one_keV": {
+      "ideal_spacelike_kernel": [
+        {
+          "Q_MeV": 50.0,
+          "all_phases_envelope_eV": [
+            0.0007072582447468433,
+            0.002016686570732329
+          ],
+          "individual_suppression": [
+            0.010264481926081401,
+            0.01024476494867872,
+            0.01093962296984829
+          ]
+        },
+        {
+          "Q_MeV": 100.0,
+          "all_phases_envelope_eV": [
+            0.0001781827148685319,
+            0.0005080866387374126
+          ],
+          "individual_suppression": [
+            0.002586028665662461,
+            0.002581022716227266,
+            0.0027575305012892525
+          ]
+        },
+        {
+          "Q_MeV": 200.0,
+          "all_phases_envelope_eV": [
+            4.463201674831539e-05,
+            0.00012726872685398313
+          ],
+          "individual_suppression": [
+            0.0006477635177331431,
+            0.0006465071663671274,
+            0.000690811325349196
+          ]
+        }
+      ],
+      "projector": [
+        {
+          "dominant_eigen_index": 1,
+          "n_sigma_convention": "known zero versus the predicted ratio; absolute error on the largest off-diagonal/diagonal amplitude",
+          "offdiagonal_to_dominant_amplitude": [
+            "3.263392662081132218838e-18",
+            "6.940209124385477794366e-15"
+          ],
+          "one_minus_t": "0.999999999999999999999999999951855784302522280075612954525842",
+          "one_sigma_3sigma_vs_exact_alignment": "2.313403041461825931455e-15",
+          "t": "4.81442156974777199243870454741582658182335955459149105634341e-29",
+          "weights": [
+            "1.064973166692497881922e-35",
+            "1.0",
+            "4.816650269020344038727e-29"
+          ]
+        },
+        {
+          "dominant_eigen_index": 2,
+          "n_sigma_convention": "known zero versus the predicted ratio; absolute error on the largest off-diagonal/diagonal amplitude",
+          "offdiagonal_to_dominant_amplitude": [
+            "3.213693678424064824448e-18",
+            "6.841102548701291212246e-15"
+          ],
+          "one_minus_t": "4.68223077435807507506161045848892024169154729077186192277975e-29",
+          "one_sigma_3sigma_vs_exact_alignment": "2.280367516233763737415e-15",
+          "t": "0.999999999999999999999999999953177692256419249249383895415111",
+          "weights": [
+            "1.032782705874279657496e-35",
+            "4.680068408184730250246e-29",
+            "1.0"
+          ]
+        }
+      ]
+    }
+  },
+  "interpretation": "Unmeasured scalar coupling ratios; common to any f. Electron phases vary freely in nuclear-kernel envelopes. Momentum-dependent exchange requires a nuclear response for a half-life.",
+  "kernel": "light and heavy exchange with their measured-state admixtures and opposite intrinsic type-I signs"
+}

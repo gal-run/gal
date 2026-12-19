@@ -1,0 +1,31 @@
+{
+ "challenge_module": "ChallengeQcdWickUV",
+ "solution_module": "SolutionQcdWickUV",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdWickUV.straight_line_tree_scalar_derivative",
+  "ImaginedCosmos.Census.QcdWickUV.tree_directional_correlations_exact",
+  "ImaginedCosmos.Census.QcdWickUV.exact_tree_trace_cancellation_keeps_projected_pairing",
+  "ImaginedCosmos.Census.QcdWickUV.inverse_seventh_power_cutoff_exact",
+  "ImaginedCosmos.Census.QcdWickUV.directional_fourth_power_cutoff_exact",
+  "ImaginedCosmos.Census.QcdWickUV.tree_fourth_power_cutoff_exact",
+  "ImaginedCosmos.Census.QcdWickUV.nonzero_leading_channel_has_unbounded_cutoff",
+  "ImaginedCosmos.Census.QcdWickUV.arbitrarily_small_opposite_leakage_is_unbounded",
+  "ImaginedCosmos.Census.QcdWickUV.locally_controlled_residual_cutoff_bound"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdWickUV.treeScalar",
+  "ImaginedCosmos.Census.QcdWickUV.treeParallel",
+  "ImaginedCosmos.Census.QcdWickUV.treePerpendicular",
+  "ImaginedCosmos.Census.QcdWickUV.cutoffDirectional"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

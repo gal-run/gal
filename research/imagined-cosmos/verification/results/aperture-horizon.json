@@ -1,0 +1,200 @@
+{
+  "eternal": {
+    "rows": [
+      {
+        "log_scale": 0.2,
+        "cosmic_time": 0.21034183615129526,
+        "H": 0.9048374180359595,
+        "phi": 0.2000000000000001,
+        "w": -0.6666666666666667,
+        "conformal_distance": 0.19032516392808085,
+        "cosmic_ode_distance": 0.19032516392806526,
+        "max_check_error": 1.6397994073713562e-12
+      },
+      {
+        "log_scale": 0.65,
+        "cosmic_time": 0.768061291961503,
+        "H": 0.7225273536420721,
+        "phi": 0.6500000000000001,
+        "w": -0.6666666666666667,
+        "conformal_distance": 0.5549452927158557,
+        "cosmic_ode_distance": 0.5549452927151953,
+        "max_check_error": 5.922307089178958e-11
+      },
+      {
+        "log_scale": 1.0,
+        "cosmic_time": 1.2974425414002564,
+        "H": 0.6065306597126333,
+        "phi": 1.0000000000000002,
+        "w": -0.6666666666666667,
+        "conformal_distance": 0.7869386805747332,
+        "cosmic_ode_distance": 0.7869386805753635,
+        "max_check_error": 2.382760655450511e-12
+      },
+      {
+        "log_scale": 1.5,
+        "cosmic_time": 2.2340000332253496,
+        "H": 0.47236655274101463,
+        "phi": 1.5000000000000002,
+        "w": -0.6666666666666667,
+        "conformal_distance": 1.0552668945179706,
+        "cosmic_ode_distance": 1.0552668945169348,
+        "max_check_error": 1.7622192594046737e-10
+      },
+      {
+        "log_scale": 2.0,
+        "cosmic_time": 3.4365636569180906,
+        "H": 0.36787944117144233,
+        "phi": 2.0,
+        "w": -0.6666666666666667,
+        "conformal_distance": 1.2642411176571153,
+        "cosmic_ode_distance": 1.264241117656919,
+        "max_check_error": 1.0078493595244709e-10
+      },
+      {
+        "log_scale": 4.0,
+        "cosmic_time": 12.778112197861303,
+        "H": 0.1353352832366127,
+        "phi": 4.0,
+        "w": -0.6666666666666667,
+        "conformal_distance": 1.7293294335267748,
+        "cosmic_ode_distance": 1.7293294335309566,
+        "max_check_error": 1.815504413471558e-10
+      },
+      {
+        "log_scale": 6.0,
+        "cosmic_time": 38.171073846375336,
+        "H": 0.049787068367863944,
+        "phi": 6.0,
+        "w": -0.6666666666666667,
+        "conformal_distance": 1.900425863264272,
+        "cosmic_ode_distance": 1.9004258632660447,
+        "max_check_error": 1.5083534421478362e-10
+      }
+    ],
+    "common_history": [
+      {
+        "log_scale": -4,
+        "H": 7.38905609893065,
+        "phi": -4,
+        "tidal_acceleration": 27.299075016572118
+      },
+      {
+        "log_scale": -1,
+        "H": 1.6487212707001282,
+        "phi": -1,
+        "tidal_acceleration": 1.3591409142295225
+      },
+      {
+        "log_scale": 0,
+        "H": 1.0,
+        "phi": 0,
+        "tidal_acceleration": 0.5
+      }
+    ],
+    "dimensionless_future_reach": 2.0,
+    "tail_coefficient": 1.213061319425267,
+    "tail_coordinate": "y=exp((N-1)/2)",
+    "tail_switch_distance": 0.7869386805747332
+  },
+  "transition": {
+    "rows": [
+      {
+        "log_scale": 0.2,
+        "cosmic_time": 0.21035880199115883,
+        "H": 0.9042378455587423,
+        "phi": 0.2006585942990656,
+        "w": -0.6513484200599828,
+        "conformal_distance": 0.19033933232131695,
+        "cosmic_ode_distance": 0.19033933232130132,
+        "max_check_error": 6.874945057688819e-12
+      },
+      {
+        "log_scale": 0.65,
+        "cosmic_time": 0.8008881419392435,
+        "H": 0.6120149788375981,
+        "phi": 0.787822755274504,
+        "w": -0.14069184756580622,
+        "conformal_distance": 0.5740427567879216,
+        "cosmic_ode_distance": 0.5740427567878345,
+        "max_check_error": 3.2736036104097366e-12
+      },
+      {
+        "log_scale": 1.0,
+        "cosmic_time": 1.5426398345597474,
+        "H": 0.36787944117144283,
+        "phi": 1.3845970808769066,
+        "w": 0.0,
+        "conformal_distance": 0.8959121159416809,
+        "cosmic_ode_distance": 0.8959121159417827,
+        "max_check_error": 1.6344703368531555e-12
+      },
+      {
+        "log_scale": 1.5,
+        "cosmic_time": 3.5668537329242014,
+        "H": 0.17377394345044536,
+        "phi": 2.250622484661345,
+        "w": 0.0,
+        "conformal_distance": 1.463962949317163,
+        "cosmic_ode_distance": 1.463962949317996,
+        "max_check_error": 6.2876370776621116e-12
+      },
+      {
+        "log_scale": 2.0,
+        "cosmic_time": 7.852114589389357,
+        "H": 0.08208499862389891,
+        "phi": 3.116647888445784,
+        "w": 0.0,
+        "conformal_distance": 2.1933546573419354,
+        "cosmic_ode_distance": 2.1933546573436593,
+        "max_check_error": 1.687761042035163e-12
+      },
+      {
+        "log_scale": 4.0,
+        "cosmic_time": 162.85840679180095,
+        "H": 0.004086771438464074,
+        "phi": 6.580749503583538,
+        "w": 0.0,
+        "conformal_distance": 7.859290256617802,
+        "cosmic_ode_distance": 7.859290256632668,
+        "max_check_error": 2.084110661826344e-12
+      },
+      {
+        "log_scale": 6.0,
+        "cosmic_time": 3276.2430121484067,
+        "H": 0.00020346836901064455,
+        "phi": 10.044851118721292,
+        "w": 0.0,
+        "conformal_distance": 23.2609000373486,
+        "cosmic_ode_distance": 23.260900037397228,
+        "max_check_error": 2.4709123636057484e-12
+      }
+    ],
+    "common_history": [
+      {
+        "log_scale": -4,
+        "H": 7.38905609893065,
+        "phi": -4,
+        "tidal_acceleration": 27.299075016572118
+      },
+      {
+        "log_scale": -1,
+        "H": 1.6487212707001282,
+        "phi": -1,
+        "tidal_acceleration": 1.3591409142295225
+      },
+      {
+        "log_scale": 0,
+        "H": 1.0,
+        "phi": 0,
+        "tidal_acceleration": 0.5
+      }
+    ],
+    "dimensionless_future_reach": "unbounded",
+    "tail_coefficient": 1.9999999999999973,
+    "tail_coordinate": "y=exp((N-1)/2)",
+    "tail_switch_distance": 0.8959121159416809
+  },
+  "scale": "H0 is freely normalized to one; restoring units gives the finite horizon 2 c/H0. This construction does not predict dark energy density.",
+  "assumption": "Canonical minimally coupled scalar in GR on infinite spatially flat slices. Distinct smooth potentials agree identically on all field values attained through today. The example is not a fit of either toy model to the actual universe."
+}

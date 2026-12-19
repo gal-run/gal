@@ -1,0 +1,15 @@
+START 2026-12-05 05:18:31 UTC
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+8e7cf2cb76917233334c29d388bd35a2b248f1c7b5a4fb7b90965afe02cd344e  NonlocalGrowth.lean
+replaying NonlocalGrowth
+'NonlocalGrowth.newtonian_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalGrowth.spatial_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalGrowth.slip' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalGrowth.opposite_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalGrowth.no_solution_at_pole' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalGrowth.early_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NonlocalGrowth.early_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.
+lean-rc=0
+END 2026-12-05 05:18:42 UTC
+ng-lean-done

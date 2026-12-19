@@ -1,0 +1,798 @@
+name = "imagined_cosmos_verification"
+version = "0.1.0"
+description = "Canonical propositions and candidate proofs for the Imagined Cosmos verification toolchain, judged with `lake comparator`."
+defaultTargets = ["Challenge", "Solution", "ChallengeCC", "SolutionCC", "Negative", "ChallengeNu", "SolutionNu", "ChallengeA1", "SolutionA1", "ChallengeSeq", "SolutionSeq", "ChallengeUni", "SolutionUni", "ChallengeEinstein", "SolutionEinstein", "ChallengeObs", "SolutionObs"]
+
+# Pinned by commit, not by tag: the v4.36.0 tag of mathlib4 resolves to this commit (checked against the GitHub API
+# and the commit id embedded in the release archive). Physlib v4.36.0 pins the SAME commit (see ../AUDIT.md), so adding it
+# later would not move Mathlib.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "ChallengeCC"
+
+[[lean_lib]]
+name = "SolutionCC"
+
+# Negative controls and their paired challenges. They all BUILD; the point is that the judge, not the compiler, rejects them.
+
+[[lean_lib]]
+name = "Negative"
+globs = ["Negative.+"]
+
+[[lean_lib]]
+name = "ChallengeNu"
+
+[[lean_lib]]
+name = "SolutionNu"
+
+[[lean_lib]]
+name = "ChallengeA1"
+
+[[lean_lib]]
+name = "SolutionA1"
+
+[[lean_lib]]
+name = "ChallengeSeq"
+
+[[lean_lib]]
+name = "SolutionSeq"
+
+[[lean_lib]]
+name = "ChallengeUni"
+
+[[lean_lib]]
+name = "SolutionUni"
+
+[[lean_lib]]
+name = "ChallengeEinstein"
+
+[[lean_lib]]
+name = "SolutionEinstein"
+
+[[lean_lib]]
+name = "ChallengeObs"
+
+[[lean_lib]]
+name = "SolutionObs"
+
+[[lean_lib]]
+name = "ChallengeQuint"
+
+[[lean_lib]]
+name = "SolutionQuint"
+
+[[lean_lib]]
+name = "ChallengeCoupled"
+
+[[lean_lib]]
+name = "SolutionCoupled"
+
+[[lean_lib]]
+name = "ChallengeMG"
+
+[[lean_lib]]
+name = "SolutionMG"
+
+[[lean_lib]]
+name = "ChallengeHorn"
+
+[[lean_lib]]
+name = "SolutionHorn"
+
+[[lean_lib]]
+name = "ChallengeTransmute"
+
+[[lean_lib]]
+name = "SolutionTransmute"
+
+[[lean_lib]]
+name = "ChallengeNuQ"
+
+[[lean_lib]]
+name = "SolutionNuQ"
+
+[[lean_lib]]
+name = "ChallengeQT"
+
+[[lean_lib]]
+name = "SolutionQT"
+
+[[lean_lib]]
+name = "ChallengeSens"
+
+[[lean_lib]]
+name = "SolutionSens"
+
+[[lean_lib]]
+name = "ChallengeTransVac"
+
+[[lean_lib]]
+name = "SolutionTransVac"
+
+[[lean_lib]]
+name = "ChallengeGate"
+
+[[lean_lib]]
+name = "SolutionGate"
+
+[[lean_lib]]
+name = "ChallengeHolo"
+
+[[lean_lib]]
+name = "SolutionHolo"
+
+[[lean_lib]]
+name = "ChallengeDegen"
+
+[[lean_lib]]
+name = "SolutionDegen"
+
+[[lean_lib]]
+name = "ChallengeDarkDim"
+
+[[lean_lib]]
+name = "SolutionDarkDim"
+
+[[lean_lib]]
+name = "ChallengeRelax"
+
+[[lean_lib]]
+name = "SolutionRelax"
+
+[[lean_lib]]
+name = "ChallengeSens2"
+
+[[lean_lib]]
+name = "SolutionSens2"
+
+[[lean_lib]]
+name = "ChallengeSens3"
+
+[[lean_lib]]
+name = "SolutionSens3"
+
+[[lean_lib]]
+name = "ChallengeMeta"
+
+[[lean_lib]]
+name = "SolutionMeta"
+
+[[lean_lib]]
+name = "ChallengeMenu"
+
+[[lean_lib]]
+name = "SolutionMenu"
+
+[[lean_lib]]
+name = "ChallengeMono"
+
+[[lean_lib]]
+name = "SolutionMono"
+
+[[lean_lib]]
+name = "ChallengeEver"
+
+[[lean_lib]]
+name = "SolutionEver"
+
+[[lean_lib]]
+name = "ChallengeStab"
+
+[[lean_lib]]
+name = "SolutionStab"
+
+[[lean_lib]]
+name = "ChallengeDyn"
+
+[[lean_lib]]
+name = "SolutionDyn"
+
+[[lean_lib]]
+name = "ChallengeKess"
+
+[[lean_lib]]
+name = "SolutionKess"
+
+[[lean_lib]]
+name = "ChallengeKessPower"
+
+[[lean_lib]]
+name = "SolutionKessPower"
+
+[[lean_lib]]
+name = "ChallengeKessOffset"
+
+[[lean_lib]]
+name = "SolutionKessOffset"
+
+[[lean_lib]]
+name = "ChallengeBraiding"
+
+[[lean_lib]]
+name = "SolutionBraiding"
+
+[[lean_lib]]
+name = "ChallengeBraidingFlow"
+
+[[lean_lib]]
+name = "SolutionBraidingFlow"
+
+[[lean_lib]]
+name = "ChallengeBraidingStability"
+
+[[lean_lib]]
+name = "SolutionBraidingStability"
+
+[[lean_lib]]
+name = "ChallengeBraidingUniform"
+
+[[lean_lib]]
+name = "SolutionBraidingUniform"
+
+[[lean_lib]]
+name = "ChallengeBraidingThreshold"
+
+[[lean_lib]]
+name = "SolutionBraidingThreshold"
+
+[[lean_lib]]
+name = "ChallengeBraidingPhase"
+
+[[lean_lib]]
+name = "SolutionBraidingPhase"
+
+[[lean_lib]]
+name = "ChallengeBraidingTime"
+
+[[lean_lib]]
+name = "SolutionBraidingTime"
+
+[[lean_lib]]
+name = "ChallengeBraidingScale"
+
+[[lean_lib]]
+name = "SolutionBraidingScale"
+
+[[lean_lib]]
+name = "ChallengeQcdGhostFluid"
+
+[[lean_lib]]
+name = "SolutionQcdGhostFluid"
+
+[[lean_lib]]
+name = "ChallengeQcdReconstruction"
+
+[[lean_lib]]
+name = "SolutionQcdReconstruction"
+
+[[lean_lib]]
+name = "ChallengeEverpresentCone"
+
+[[lean_lib]]
+name = "SolutionEverpresentCone"
+
+[[lean_lib]]
+name = "ChallengeEverpresentVolumeClock"
+
+[[lean_lib]]
+name = "SolutionEverpresentVolumeClock"
+
+[[lean_lib]]
+name = "ChallengeElectroweakAxion"
+
+[[lean_lib]]
+name = "SolutionElectroweakAxion"
+
+[[lean_lib]]
+name = "ChallengeOmniaFlux"
+
+[[lean_lib]]
+name = "SolutionOmniaFlux"
+
+[[lean_lib]]
+name = "ChallengeOmniaDust"
+
+[[lean_lib]]
+name = "SolutionOmniaDust"
+
+[[lean_lib]]
+name = "ChallengeTraceAnomaly"
+
+[[lean_lib]]
+name = "SolutionTraceAnomaly"
+
+[[lean_lib]]
+name = "ChallengeTraceAnomalyNonlinear"
+
+[[lean_lib]]
+name = "SolutionTraceAnomalyNonlinear"
+
+[[lean_lib]]
+name = "ChallengeTraceAnomalyResponse"
+
+[[lean_lib]]
+name = "SolutionTraceAnomalyResponse"
+
+[[lean_lib]]
+name = "ChallengeMetricFR"
+
+[[lean_lib]]
+name = "SolutionMetricFR"
+
+[[lean_lib]]
+name = "ChallengeMetricFRModes"
+
+[[lean_lib]]
+name = "SolutionMetricFRModes"
+
+[[lean_lib]]
+name = "ChallengeMetricFRA4"
+
+[[lean_lib]]
+name = "SolutionMetricFRA4"
+
+[[lean_lib]]
+name = "ChallengeMetricFRPower"
+
+[[lean_lib]]
+name = "SolutionMetricFRPower"
+
+[[lean_lib]]
+name = "ChallengeNeutrinoCW"
+
+[[lean_lib]]
+name = "SolutionNeutrinoCW"
+
+[[lean_lib]]
+name = "ChallengeQcdGluonicBubble"
+
+[[lean_lib]]
+name = "SolutionQcdGluonicBubble"
+
+[[lean_lib]]
+name = "ChallengeQcdGravitonCorrelation"
+
+[[lean_lib]]
+name = "SolutionQcdGravitonCorrelation"
+
+[[lean_lib]]
+name = "ChallengeQcdWickTensor"
+
+[[lean_lib]]
+name = "SolutionQcdWickTensor"
+
+[[lean_lib]]
+name = "ChallengeQcdWickUV"
+
+[[lean_lib]]
+name = "SolutionQcdWickUV"
+
+[[lean_lib]]
+name = "ChallengeQcdFockWard"
+
+[[lean_lib]]
+name = "SolutionQcdFockWard"
+
+[[lean_lib]]
+name = "ChallengeQcdWickNLO"
+
+[[lean_lib]]
+name = "SolutionQcdWickNLO"
+
+[[lean_lib]]
+name = "ChallengeQcdLocalMatching"
+
+[[lean_lib]]
+name = "SolutionQcdLocalMatching"
+
+[[lean_lib]]
+name = "ChallengeCompactAnomalyAction"
+
+[[lean_lib]]
+name = "SolutionCompactAnomalyAction"
+
+[[lean_lib]]
+name = "ChallengePregeometricSector"
+
+[[lean_lib]]
+name = "SolutionPregeometricSector"
+
+[[lean_lib]]
+name = "ChallengeScramblingClock"
+
+[[lean_lib]]
+name = "SolutionScramblingClock"
+
+[[lean_lib]]
+name = "ChallengeGftFixedNewton"
+
+[[lean_lib]]
+name = "SolutionGftFixedNewton"
+
+[[lean_lib]]
+name = "ChallengeGftKineticCompletion"
+
+[[lean_lib]]
+name = "SolutionGftKineticCompletion"
+
+[[lean_lib]]
+name = "ChallengeGftSpinVertex"
+
+[[lean_lib]]
+name = "SolutionGftSpinVertex"
+
+[[lean_lib]]
+name = "ChallengeGftEprlEdge"
+
+[[lean_lib]]
+name = "SolutionGftEprlEdge"
+
+[[lean_lib]]
+name = "ChallengeGftScalarKernel"
+
+[[lean_lib]]
+name = "SolutionGftScalarKernel"
+
+[[lean_lib]]
+name = "ChallengeGftDufloVolume"
+
+[[lean_lib]]
+name = "SolutionGftDufloVolume"
+
+[[lean_lib]]
+name = "ChallengeGftDufloSimplicity"
+
+[[lean_lib]]
+name = "SolutionGftDufloSimplicity"
+
+[[lean_lib]]
+name = "ChallengeGftLiteralClock"
+
+[[lean_lib]]
+name = "SolutionGftLiteralClock"
+
+[[lean_lib]]
+name = "ChallengeGftSpinRadon"
+
+[[lean_lib]]
+name = "SolutionGftSpinRadon"
+
+[[lean_lib]]
+name = "ChallengeGftProjectedMelon"
+
+[[lean_lib]]
+name = "SolutionGftProjectedMelon"
+
+[[lean_lib]]
+name = "ChallengeGftMelonShells"
+
+[[lean_lib]]
+name = "SolutionGftMelonShells"
+
+[[lean_lib]]
+name = "ChallengeGftSoftFourier"
+
+[[lean_lib]]
+name = "SolutionGftSoftFourier"
+
+[[lean_lib]]
+name = "ChallengeGftSoftMoments"
+
+[[lean_lib]]
+name = "SolutionGftSoftMoments"
+
+[[lean_lib]]
+name = "ChallengeGftSoftCaustic"
+
+[[lean_lib]]
+name = "SolutionGftSoftCaustic"
+
+[[lean_lib]]
+name = "ChallengeGftSoftDensity"
+
+[[lean_lib]]
+name = "SolutionGftSoftDensity"
+
+[[lean_lib]]
+name = "ChallengeGftSmallFace"
+
+[[lean_lib]]
+name = "SolutionGftSmallFace"
+
+[[lean_lib]]
+name = "ChallengeGftBalancedFold"
+
+[[lean_lib]]
+name = "SolutionGftBalancedFold"
+
+[[lean_lib]]
+name = "ChallengeGftGlobalFold"
+
+[[lean_lib]]
+name = "SolutionGftGlobalFold"
+
+[[lean_lib]]
+name = "ChallengeGftUniformShape"
+
+[[lean_lib]]
+name = "SolutionGftUniformShape"
+
+[[lean_lib]]
+name = "ChallengeGftForbiddenShell"
+
+[[lean_lib]]
+name = "SolutionGftForbiddenShell"
+
+[[lean_lib]]
+name = "ChallengeGftTurningShell"
+
+[[lean_lib]]
+name = "SolutionGftTurningShell"
+
+[[lean_lib]]
+name = "ChallengeGftSpectralExterior"
+
+[[lean_lib]]
+name = "SolutionGftSpectralExterior"
+
+[[lean_lib]]
+name = "ChallengeGftSpinzeroPhase"
+
+[[lean_lib]]
+name = "SolutionGftSpinzeroPhase"
+
+[[lean_lib]]
+name = "ChallengeGftPlanarFrame"
+
+[[lean_lib]]
+name = "SolutionGftPlanarFrame"
+
+[[lean_lib]]
+name = "ChallengeGftRadialTensors"
+
+[[lean_lib]]
+name = "SolutionGftRadialTensors"
+
+[[lean_lib]]
+name = "ChallengeGftRadialMellin"
+
+[[lean_lib]]
+name = "SolutionGftRadialMellin"
+
+[[lean_lib]]
+name = "ChallengeGftThinHilbert"
+
+[[lean_lib]]
+name = "SolutionGftThinHilbert"
+
+[[lean_lib]]
+name = "ChallengeGftThinAnalytic"
+
+[[lean_lib]]
+name = "SolutionGftThinAnalytic"
+
+[[lean_lib]]
+name = "ChallengeGftStretched"
+
+[[lean_lib]]
+name = "SolutionGftStretched"
+
+[[lean_lib]]
+name = "ChallengeGftSignedPackets"
+
+[[lean_lib]]
+name = "SolutionGftSignedPackets"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentSheets"
+
+[[lean_lib]]
+name = "SolutionGftCoherentSheets"
+
+[[lean_lib]]
+name = "ChallengeGftStretchedScalar"
+
+[[lean_lib]]
+name = "SolutionGftStretchedScalar"
+
+[[lean_lib]]
+name = "ChallengeGftFiniteProfile"
+
+[[lean_lib]]
+name = "SolutionGftFiniteProfile"
+
+[[lean_lib]]
+name = "ChallengeGftRelativeMarginal"
+
+[[lean_lib]]
+name = "SolutionGftRelativeMarginal"
+
+[[lean_lib]]
+name = "ChallengeGftStretchedRacah"
+
+[[lean_lib]]
+name = "SolutionGftStretchedRacah"
+
+[[lean_lib]]
+name = "ChallengeGftOuterShell"
+
+[[lean_lib]]
+name = "SolutionGftOuterShell"
+
+[[lean_lib]]
+name = "ChallengeGftProjectedDeterminant"
+
+[[lean_lib]]
+name = "SolutionGftProjectedDeterminant"
+
+[[lean_lib]]
+name = "ChallengeGftMagneticBulk"
+
+[[lean_lib]]
+name = "SolutionGftMagneticBulk"
+
+[[lean_lib]]
+name = "ChallengeGftGramResummation"
+
+[[lean_lib]]
+name = "SolutionGftGramResummation"
+
+[[lean_lib]]
+name = "ChallengeGftRankOneRay"
+
+[[lean_lib]]
+name = "SolutionGftRankOneRay"
+
+[[lean_lib]]
+name = "ChallengeGftEndpointGamma"
+
+[[lean_lib]]
+name = "SolutionGftEndpointGamma"
+
+[[lean_lib]]
+name = "ChallengeGftSignedScalarDecay"
+
+[[lean_lib]]
+name = "SolutionGftSignedScalarDecay"
+
+[[lean_lib]]
+name = "ChallengeGftScalarPlaneSlices"
+
+[[lean_lib]]
+name = "SolutionGftScalarPlaneSlices"
+
+[[lean_lib]]
+name = "ChallengeGftScalarPlaneConditional"
+
+[[lean_lib]]
+name = "SolutionGftScalarPlaneConditional"
+
+[[lean_lib]]
+name = "ChallengeGftScalarFiniteResonance"
+
+[[lean_lib]]
+name = "SolutionGftScalarFiniteResonance"
+
+[[lean_lib]]
+name = "ChallengeGftScalarFinitePairAnchor"
+
+[[lean_lib]]
+name = "SolutionGftScalarFinitePairAnchor"
+
+[[lean_lib]]
+name = "ChallengeGftScalarPlaneFixedClock"
+
+[[lean_lib]]
+name = "SolutionGftScalarPlaneFixedClock"
+
+[[lean_lib]]
+name = "ChallengeGftScalarPlaneMagneticLocality"
+
+[[lean_lib]]
+name = "SolutionGftScalarPlaneMagneticLocality"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDeterminantTransfer"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDeterminantTransfer"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentAnchoredTail"
+
+[[lean_lib]]
+name = "SolutionGftCoherentAnchoredTail"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentPolarTransition"
+
+[[lean_lib]]
+name = "SolutionGftCoherentPolarTransition"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentTransverseTail"
+
+[[lean_lib]]
+name = "SolutionGftCoherentTransverseTail"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentFirstSource"
+
+[[lean_lib]]
+name = "SolutionGftCoherentFirstSource"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualPlane"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualPlane"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualDilation"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualDilation"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualRootChart"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualRootChart"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualRootCurvature"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualRootCurvature"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualRootSum"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualRootSum"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualLowSource"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualLowSource"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualShiftedPhase"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualShiftedPhase"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualEquatorial"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualEquatorial"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualLatitudeReturns"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualLatitudeReturns"
+
+[[lean_lib]]
+name = "ChallengeGftCoherentDualSmallArea"
+
+[[lean_lib]]
+name = "SolutionGftCoherentDualSmallArea"
+
+[[lean_lib]]
+name = "ChallengeGftSexticMatching"
+
+[[lean_lib]]
+name = "SolutionGftSexticMatching"

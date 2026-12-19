@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftThinHilbert",
+ "solution_module": "SolutionGftThinHilbert",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftThinHilbert.legendre_mode_order",
+  "ImaginedCosmos.Census.GftThinHilbert.bessel_sum_square",
+  "ImaginedCosmos.Census.GftThinHilbert.chord_trace_scaling",
+  "ImaginedCosmos.Census.GftThinHilbert.chiral_to_rate_scaling",
+  "ImaginedCosmos.Census.GftThinHilbert.small_cover_shell_powers",
+  "ImaginedCosmos.Census.GftThinHilbert.one_zero_shell_powers",
+  "ImaginedCosmos.Census.GftThinHilbert.strengthened_thresholds",
+  "ImaginedCosmos.Census.GftThinHilbert.explicit_small_cover_powers"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

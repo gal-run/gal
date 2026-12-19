@@ -1,0 +1,20 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+03322194bd659958825b49894e507f77d3658cb3f674d7f8faf3e0fc51994691  SequesterSlope.lean
+replaying SequesterSlope
+'SequesterSlope.momentum_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.rate_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.volume_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.density_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.log_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.one_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.solving_cutoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.constraint_without_potential' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.flat_field_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.flat_field_no_solution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.turn_sign' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.no_acceleration_constant_vacuum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.start_velocity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.start_acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.start_dust' depends on axioms: [propext, Classical.choice, Quot.sound]
+'SequesterSlope.start_radiation' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

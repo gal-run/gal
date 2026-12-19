@@ -1,0 +1,3 @@
+### Can quantum control or the fixed particle and radiation sector select the absolute Hubble scale?
+
+Keep the gravitational and matter scales and the scalar's independent Wilson coefficients explicit. Work out how the scale of the reconstructed scalar action, derivative couplings, and perturbative hierarchy transform under a physical change of the acceleration scale. Test whether regularity, a cutoff inequality, or the acoustic background matching produces a unique value before any acceleration or distance is supplied. If it does not, exhibit a continuum of actions or two explicit couplings with the same particle sector and different late relative acceleration in free fall. Condition any nonuniqueness theorem on its operator class and its actual normalization.

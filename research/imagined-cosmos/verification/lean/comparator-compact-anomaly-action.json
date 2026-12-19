@@ -1,0 +1,33 @@
+{
+ "challenge_module": "ChallengeCompactAnomalyAction",
+ "solution_module": "SolutionCompactAnomalyAction",
+ "theorem_names": [
+  "ImaginedCosmos.Census.CompactAnomalyAction.curvature_polynomial_actual_slope",
+  "ImaginedCosmos.Census.CompactAnomalyAction.curvature_slope_actual_second",
+  "ImaginedCosmos.Census.CompactAnomalyAction.lower_curvature_coefficients_fixed",
+  "ImaginedCosmos.Census.CompactAnomalyAction.primitive_round_saddle_is_preserved",
+  "ImaginedCosmos.Census.CompactAnomalyAction.primitive_saddle_scalar_and_tensor_signs",
+  "ImaginedCosmos.Census.CompactAnomalyAction.primitive_round_action_exact",
+  "ImaginedCosmos.Census.CompactAnomalyAction.sphere_action_shift_changes_with_curvature",
+  "ImaginedCosmos.Census.CompactAnomalyAction.common_constant_cannot_remove_both_action_shifts",
+  "ImaginedCosmos.Census.CompactAnomalyAction.compact_prediction_exact_response"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.CompactAnomalyAction.curvaturePolynomial",
+  "ImaginedCosmos.Census.CompactAnomalyAction.curvatureSlope",
+  "ImaginedCosmos.Census.CompactAnomalyAction.curvatureSecond",
+  "ImaginedCosmos.Census.CompactAnomalyAction.roundExponent",
+  "ImaginedCosmos.Census.CompactAnomalyAction.compactPrediction",
+  "ImaginedCosmos.Census.CompactAnomalyAction.scalarMassSquared"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualShiftedPhase",
+ "solution_module": "SolutionGftCoherentDualShiftedPhase",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.endpoint_phase_numerator",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.endpoint_weighted_gradient",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.transported_source_difference",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.weak_stabilizer_planar_balance",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.aligned_area_vanishes",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.radial_phase_gap",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.improved_sinc_floor_budget",
+  "ImaginedCosmos.Census.GftCoherentDualShiftedPhase.dyadic_radial_derivative_scale"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

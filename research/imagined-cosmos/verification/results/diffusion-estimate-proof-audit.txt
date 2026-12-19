@@ -1,0 +1,15 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+f8125288074505ba9f750bdc889fbba42839082d17cc2fddfacf71a1861cfc2c  DiffusionEstimate.lean
+replaying DiffusionEstimate
+'DiffusionEstimate.negHalfSq_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.halfSq_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.spin_average' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.cutPrimitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.cut_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.uncut_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.cut_location' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.prefactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.mean_field_minimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.mean_field_gas_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DiffusionEstimate.mean_field_total_trace' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

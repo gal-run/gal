@@ -1,0 +1,151 @@
+{
+  "mass_units": "solar mass per comoving Mpc cubed",
+  "fiducial_H0": 70,
+  "conventional_reference_density": 95192184543.83443,
+  "critical_density": 135988835062.62062,
+  "measured_window": [
+    0.02,
+    15.5
+  ],
+  "power_weighted_star_formation": {
+    "0": {
+      "by_source": {
+        "Driver": 407857046.87963045,
+        "HST": 8159933.970522724,
+        "JWST": 221773.5311782129
+      },
+      "total": 416238754.3813314,
+      "independent_relative_error": 0.0
+    },
+    "1": {
+      "by_source": {
+        "Driver": 995454533.1327947,
+        "HST": 56597573.425357,
+        "JWST": 2443076.6631197995
+      },
+      "total": 1054495183.2212715,
+      "independent_relative_error": 1.1102230246251565e-16
+    },
+    "2": {
+      "by_source": {
+        "Driver": 2885354640.7901692,
+        "HST": 397743325.0621146,
+        "JWST": 27268414.90286533
+      },
+      "total": 3310366380.7551494,
+      "independent_relative_error": 1.1102230246251565e-16
+    },
+    "3": {
+      "by_source": {
+        "Driver": 9779115576.730558,
+        "HST": 2834741627.098802,
+        "JWST": 308749173.353432
+      },
+      "total": 12922606377.182793,
+      "independent_relative_error": 3.3306690738754696e-16
+    }
+  },
+  "k3_all_bins_shifted": [
+    10744610154.52218,
+    15546850158.782501
+  ],
+  "choices": [
+    {
+      "remnant_fraction": 1.0,
+      "present_mass_density": 12922606377.182793,
+      "fraction_of_reference": 0.1357528082700124,
+      "uniform_multiplier_to_reference": 7.366330116803179,
+      "missing_initial_seed_Msun_per_comoving_Mpc3": {
+        "10": 61810351.74053467,
+        "15": 20085346.232092686,
+        "20": 8883444.354459738,
+        "25": 4680790.746850912
+      },
+      "missing_initial_seed_fraction_of_baryons": {
+        "10": 0.009276024382633762,
+        "15": 0.003014254993477914,
+        "20": 0.0013331593190028653,
+        "25": 0.0007024572401732782
+      }
+    },
+    {
+      "remnant_fraction": 0.20913713978034953,
+      "present_mass_density": 2702596936.231314,
+      "fraction_of_reference": 0.028390954038740576,
+      "uniform_multiplier_to_reference": 35.22248666372608,
+      "missing_initial_seed_Msun_per_comoving_Mpc3": {
+        "10": 69488796.09887537,
+        "15": 22580465.72451248,
+        "20": 9986997.906014806,
+        "25": 5262266.02228056
+      },
+      "missing_initial_seed_fraction_of_baryons": {
+        "10": 0.010428346527436507,
+        "15": 0.0033887034248090797,
+        "20": 0.0014987721874547015,
+        "25": 0.0007897205978617428
+      }
+    },
+    {
+      "remnant_fraction": 0.11452439051846099,
+      "present_mass_density": 1479953619.2568364,
+      "fraction_of_reference": 0.015547007628292659,
+      "uniform_multiplier_to_reference": 64.32105932592367,
+      "missing_initial_seed_Msun_per_comoving_Mpc3": {
+        "10": 70407386.1191417,
+        "15": 22878962.6280707,
+        "20": 10119018.564364279,
+        "25": 5331829.251512152
+      },
+      "missing_initial_seed_fraction_of_baryons": {
+        "10": 0.010566201485153024,
+        "15": 0.0034334995548678405,
+        "20": 0.0015185848371383948,
+        "25": 0.0008001601147438936
+      }
+    },
+    {
+      "remnant_fraction": 0.03,
+      "present_mass_density": 387678191.31548375,
+      "fraction_of_reference": 0.004072584248100372,
+      "uniform_multiplier_to_reference": 245.54433722677265,
+      "missing_initial_seed_Msun_per_comoving_Mpc3": {
+        "10": 71228028.81481513,
+        "15": 23145631.433720443,
+        "20": 10236962.137190253,
+        "25": 5393975.099710909
+      },
+      "missing_initial_seed_fraction_of_baryons": {
+        "10": 0.010689357258258017,
+        "15": 0.0034735191676614793,
+        "20": 0.0015362849055978209,
+        "25": 0.0008094864878664895
+      }
+    }
+  ],
+  "source_remapping": [
+    {
+      "z": 0.5,
+      "luminosity_ratio": 0.8834567597997861,
+      "inferred_rate_ratio": 1.060109691118231,
+      "weighted_mass_ratio": 1.0000000000000002
+    },
+    {
+      "z": 3,
+      "luminosity_ratio": 0.9460508711843378,
+      "inferred_rate_ratio": 0.9706886606462728,
+      "weighted_mass_ratio": 0.9999999999999998
+    },
+    {
+      "z": 9,
+      "luminosity_ratio": 0.9901295710039154,
+      "inferred_rate_ratio": 0.9486412434977948,
+      "weighted_mass_ratio": 1.0000000000000002
+    }
+  ],
+  "estimated_local_SMBH_density": 1000000.0,
+  "SMBH_inventory_fraction_of_reference": 1.0505064095251606e-05,
+  "independence": "Empirical rate bins, assumed instantaneous remnant production and universal k. f is an assumption; Kroupa proxy assumes maximal retention of all initial mass above 8 or 20 solar masses. The source catalogs use Chabrier-equivalent normalizations; no measured remnant yield or time-resolved accretion history supplied.",
+  "uncertainties": "All-bin shifts are sensitivity ranges, not a joint confidence interval. UV measurements truncate at M_UV=-17 and do not bound unseen dusty/faint populations. IMF, delay, accretion, later sources and earlier seeds may change the ledger. SMBH inventory is only its own population.",
+  "comparison": "RHO_REF is an independently specified comparison benchmark, not a seed-density input."
+}

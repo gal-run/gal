@@ -1,0 +1,321 @@
+{
+  "schema": "desi-dr2-chain-moments/1",
+  "generated_by": "scripts/derive-dr2-posteriors.mjs",
+  "status": "reproduction: summary of a published posterior, no new measurement",
+  "source": {
+    "paper": "DESI Collaboration, DESI DR2 Results II (arXiv:2503.14738v3; Phys. Rev. D 112, 083515)",
+    "data": "DESI DR2 Results II: Supplementary data, Zenodo doi:10.5281/zenodo.16644577 (CC BY 4.0), cosmology_chains/cobaya/base_w_wa/"
+  },
+  "method": {
+    "burn_in_fraction": 0.3,
+    "alpha": 0.45985401459854014,
+    "nu_domain": 0.1,
+    "note": "moments are weighted sample moments of the (w0, wa) chain columns; rho is their correlation"
+  },
+  "combinations": {
+    "desi_cmb": {
+      "label": "DESI DR2 BAO + CMB",
+      "files": [
+        {
+          "name": "chain.1.txt",
+          "bytes": 19346836,
+          "sha256": "c228de7bbaec19ddb22eec25c3dd7c40ef218976c020a7b55dd1c78dc3a638c5"
+        },
+        {
+          "name": "chain.2.txt",
+          "bytes": 19727892,
+          "sha256": "01bb30f43b3207d8575cc16354159fceff2ad4deffacc87964b0aef7f8e8ee44"
+        },
+        {
+          "name": "chain.3.txt",
+          "bytes": 20007272,
+          "sha256": "db12623c8c69c03ad219b28bbc517416fc941cbb1e717054344f30b4e43a4adc"
+        },
+        {
+          "name": "chain.4.txt",
+          "bytes": 19485152,
+          "sha256": "339312d9b7d3027147c38433fb4335cb9a12585776c4dfffc592c7c43af9a5ff"
+        }
+      ],
+      "rows_after_burn_in": 60039,
+      "weight_sum": 168848,
+      "n_eff": 36528.25703091167,
+      "w0": {
+        "mean": -0.4177632834718961,
+        "std": 0.20505961199394454
+      },
+      "wa": {
+        "mean": -1.7514896785948113,
+        "std": 0.5796020648514303
+      },
+      "rho": -0.977673102380741,
+      "cov": [
+        [
+          0.04204944447110709,
+          -0.11619935633526278
+        ],
+        [
+          -0.11619935633526278,
+          0.33593855358004154
+        ]
+      ],
+      "range": {
+        "w0": [
+          -1.2523053,
+          0.111157
+        ],
+        "wa": [
+          -2.9999073,
+          0.47960048
+        ]
+      },
+      "margestats": [
+        "w | -0.42\\pm 0.21",
+        "wa | -1.75\\pm 0.58"
+      ],
+      "gaussian_check": {
+        "note": "tail mass beyond the Gaussian Mahalanobis radius; resolution about 1/n_eff",
+        "resolution_1_over_n_eff": 0.000027376066675006147,
+        "lcdm": {
+          "gaussian_chi2": 9.431602944858744,
+          "gaussian_tail_mass": 0.008952687858207839,
+          "chain_tail_mass": 0.00669240974130579
+        },
+        "rvm_line_min": {
+          "gaussian_chi2": 8.6692959611391,
+          "gaussian_tail_mass": 0.01310648699911281,
+          "chain_tail_mass": 0.009600350611200606,
+          "nu": -0.039900000000000005
+        }
+      }
+    },
+    "desi_cmb_pantheonplus": {
+      "label": "DESI DR2 BAO + CMB + Pantheon+",
+      "files": [
+        {
+          "name": "chain.1.txt",
+          "bytes": 24049386,
+          "sha256": "db81d299d59051ae5e1e8f67952320e08a1644a4a1f8d19267705aee32798877"
+        },
+        {
+          "name": "chain.2.txt",
+          "bytes": 24118074,
+          "sha256": "442390266f6a3bfe88e9c7cd8e29d1e7cff47fc8582f3a3af80a6b40b9f83939"
+        },
+        {
+          "name": "chain.3.txt",
+          "bytes": 23704992,
+          "sha256": "1c92edf523df34784633f6852f7564f3d953203ae939d5d2e8cd4c3fd6f580ae"
+        },
+        {
+          "name": "chain.4.txt",
+          "bytes": 24407136,
+          "sha256": "b17dc02689c3a30dd34a96d91ac35180006f17d10b82331396ef55ce999594af"
+        }
+      ],
+      "rows_after_burn_in": 70644,
+      "weight_sum": 199337,
+      "n_eff": 42804.90793149101,
+      "w0": {
+        "mean": -0.837966973593317,
+        "std": 0.05516687715036547
+      },
+      "wa": {
+        "mean": -0.6165883622459347,
+        "std": 0.20755677965382893
+      },
+      "rho": -0.8939927973488537,
+      "cov": [
+        [
+          0.003043384334523516,
+          -0.010236449399986362
+        ],
+        [
+          -0.010236449399986362,
+          0.04307981678026809
+        ]
+      ],
+      "range": {
+        "w0": [
+          -1.0744372,
+          -0.58963433
+        ],
+        "wa": [
+          -1.681731,
+          0.1080376
+        ]
+      },
+      "margestats": [
+        "w | -0.838\\pm 0.055",
+        "wa | -0.62^{+0.22}_{-0.19}"
+      ],
+      "gaussian_check": {
+        "note": "tail mass beyond the Gaussian Mahalanobis radius; resolution about 1/n_eff",
+        "resolution_1_over_n_eff": 0.000023361807052604662,
+        "lcdm": {
+          "gaussian_chi2": 9.219331908001259,
+          "gaussian_tail_mass": 0.009955143228247884,
+          "chain_tail_mass": 0.010600139462317583
+        },
+        "rvm_line_min": {
+          "gaussian_chi2": 9.219266582841218,
+          "gaussian_tail_mass": 0.00995546839422054,
+          "chain_tail_mass": 0.010600139462317583,
+          "nu": 0.00025
+        }
+      }
+    },
+    "desi_cmb_union3": {
+      "label": "DESI DR2 BAO + CMB + Union3",
+      "files": [
+        {
+          "name": "chain.1.txt",
+          "bytes": 25731564,
+          "sha256": "f95d091203f615e1654ea9f4fea332db08fa66c59a5fe188b4915e67e1d73b11"
+        },
+        {
+          "name": "chain.2.txt",
+          "bytes": 26142996,
+          "sha256": "23aac58326257d207b8ee3699d21ed908e46238e42041d8c2ccf12fd85c8b839"
+        },
+        {
+          "name": "chain.3.txt",
+          "bytes": 25179828,
+          "sha256": "9e0998c5685e7552b94fd45e985dd137604f34692bebbc6fb922a1588669ab6a"
+        },
+        {
+          "name": "chain.4.txt",
+          "bytes": 26019756,
+          "sha256": "7710ababc2ab0c7fb5f3f67c8b790409703bce18707a2f99a1cd3fea531b4c20"
+        }
+      ],
+      "rows_after_burn_in": 76109,
+      "weight_sum": 214149,
+      "n_eff": 45954.322241851485,
+      "w0": {
+        "mean": -0.6668729291848728,
+        "std": 0.0884834088256745
+      },
+      "wa": {
+        "mean": -1.0852710298213972,
+        "std": 0.2932977885337528
+      },
+      "rho": -0.9331055454809206,
+      "cov": [
+        [
+          0.007829313637411451,
+          -0.024215944040822973
+        ],
+        [
+          -0.024215944040822973,
+          0.08602359275879
+        ]
+      ],
+      "range": {
+        "w0": [
+          -1.0261122,
+          -0.243132
+        ],
+        "wa": [
+          -2.6609701,
+          0.07534535
+        ]
+      },
+      "margestats": [
+        "w | -0.667\\pm 0.088",
+        "wa | -1.09^{+0.31}_{-0.27}"
+      ],
+      "gaussian_check": {
+        "note": "tail mass beyond the Gaussian Mahalanobis radius; resolution about 1/n_eff",
+        "resolution_1_over_n_eff": 0.000021760738733935255,
+        "lcdm": {
+          "gaussian_chi2": 14.445207529844943,
+          "gaussian_tail_mass": 0.000729899455921222,
+          "chain_tail_mass": 0.0010413310358675502
+        },
+        "rvm_line_min": {
+          "gaussian_chi2": 14.400327212590353,
+          "gaussian_tail_mass": 0.0007464636722299331,
+          "chain_tail_mass": 0.0010693489112720582,
+          "nu": 0.007850000000000001
+        }
+      }
+    },
+    "desi_cmb_desy5": {
+      "label": "DESI DR2 BAO + CMB + DES-SN5YR",
+      "files": [
+        {
+          "name": "chain.1.txt",
+          "bytes": 14457000,
+          "sha256": "8c783ebf283a205b7f569ce36a6694a32646ced5e28fd3b4683742733f6165e0"
+        },
+        {
+          "name": "chain.2.txt",
+          "bytes": 14562228,
+          "sha256": "cd4f2ff3a66aa92aceecd47c8452520c2de09d887f231fc0df033cd68597a886"
+        },
+        {
+          "name": "chain.3.txt",
+          "bytes": 14544216,
+          "sha256": "f7f8dbf28ff23d371e0b987b938d321adb920f1a09e97f746b3c0bb2d6247a01"
+        },
+        {
+          "name": "chain.4.txt",
+          "bytes": 14427612,
+          "sha256": "4a3607867d34890832f431c4d61947e5572a72ff1a407141f4b8cb8d3d7ec769"
+        }
+      ],
+      "rows_after_burn_in": 42819,
+      "weight_sum": 118796,
+      "n_eff": 26061.55724220969,
+      "w0": {
+        "mean": -0.7520679982018758,
+        "std": 0.05720625377502834
+      },
+      "wa": {
+        "mean": -0.8611043418200076,
+        "std": 0.22127931535586023
+      },
+      "rho": -0.9052096966408504,
+      "cov": [
+        [
+          0.0032725554709729437,
+          -0.011458651863468115
+        ],
+        [
+          -0.011458651863468115,
+          0.048964535404358245
+        ]
+      ],
+      "range": {
+        "w0": [
+          -0.97736689,
+          -0.52791366
+        ],
+        "wa": [
+          -1.7272986,
+          -0.072161859
+        ]
+      },
+      "margestats": [
+        "w | -0.752\\pm 0.057",
+        "wa | -0.86^{+0.23}_{-0.20}"
+      ],
+      "gaussian_check": {
+        "note": "tail mass beyond the Gaussian Mahalanobis radius; resolution about 1/n_eff",
+        "resolution_1_over_n_eff": 0.000038370692537911166,
+        "lcdm": {
+          "gaussian_chi2": 18.789134793295304,
+          "gaussian_tail_mass": 0.00008317469553115716,
+          "chain_tail_mass": 0.00007576012660358934
+        },
+        "rvm_line_min": {
+          "gaussian_chi2": 17.50162956802543,
+          "gaussian_tail_mass": 0.00015833226594622732,
+          "chain_tail_mass": 0.00015152025320717868,
+          "nu": 0.0346
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,419 @@
+{
+  "articles": [
+    {
+      "doi": "10.1016/j.physletb.2005.08.075",
+      "title": "Dark energy and right-handed neutrinos",
+      "journal": "Physics Letters B",
+      "date": [
+        2005,
+        10
+      ],
+      "pdf": "https://arxiv.org/pdf/hep-ph/0505124",
+      "sha256": "115d477ef660d4d9d6d12086527f01caf01a57f2aa369d2e32306ada2d5c09d9",
+      "pages": 10,
+      "pages_with_terms": {
+        "vanishingvacuumenergy": [
+          2
+        ],
+        "radiativestability": [
+          4
+        ],
+        "right-handed": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          9
+        ]
+      }
+    },
+    {
+      "doi": "10.1016/S0550-3213(01)00475-8",
+      "title": "Oscillating neutrinos and \u03bc\u2192e,\u03b3",
+      "journal": "Nuclear Physics B",
+      "date": [
+        2001,
+        12
+      ],
+      "pdf": "https://arxiv.org/pdf/hep-ph/0103065",
+      "sha256": "d973e83b9d2e5930892635840c530b22245082f96b8ac3e9ba00fc09db398d56",
+      "pages": 42,
+      "pages_with_terms": {
+        "neutrino": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          18,
+          20,
+          22,
+          23,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39
+        ],
+        "orthogonal": [
+          7,
+          9,
+          16,
+          26,
+          32
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevLett.43.1566",
+      "title": "Baryon- and Lepton-Nonconserving Processes",
+      "journal": "Physical Review Letters",
+      "date": [
+        1979,
+        11,
+        19
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevLett.55.1039",
+      "title": "Commutator of the Quark Mass Matrices in the Standard Electroweak Model and a Measure of Maximal<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>CP</mml:mi></mml:math>Nonconservation",
+      "journal": "Physical Review Letters",
+      "date": [
+        1985,
+        9,
+        2
+      ]
+    },
+    {
+      "doi": "10.1007/JHEP09(2024)201",
+      "title": "Neutrinoless double beta decay rates in the presence of light sterile neutrinos",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2024,
+        9,
+        27
+      ],
+      "pdf": "https://arxiv.org/pdf/2402.07993",
+      "sha256": "ff63eda7770660c0d48dedc55fb8c337252edcf219ab187b3919bce9972be837",
+      "pages": 47,
+      "pages_with_terms": {
+        "ultrasoft": [
+          1,
+          5,
+          7,
+          9,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          30,
+          33,
+          35,
+          36,
+          37
+        ],
+        "136xe": [
+          1,
+          5,
+          8,
+          9,
+          10,
+          11,
+          12,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          25,
+          26,
+          27,
+          28,
+          30,
+          32,
+          34,
+          36
+        ]
+      }
+    },
+    {
+      "doi": "10.1088/1126-6708/2007/06/078",
+      "title": "Quantum horizons of the standard model landscape",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2007,
+        6,
+        26
+      ],
+      "pdf": "https://arxiv.org/pdf/hep-th/0703067",
+      "sha256": "cd347b3a121ef176ac7f0b88efde6f3796a0bd7bf20c3335f2b60e389b8f09aa",
+      "pages": 44,
+      "pages_with_terms": {
+        "casimir": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          29,
+          30,
+          31,
+          32,
+          33,
+          35,
+          39,
+          40,
+          41,
+          44
+        ],
+        "majorana": [
+          1,
+          2,
+          5,
+          6,
+          7,
+          8,
+          26,
+          34
+        ]
+      }
+    },
+    {
+      "doi": "10.1007/JHEP11(2017)066",
+      "title": "Constraining neutrino masses, the cosmological constant and BSM physics from the weak gravity conjecture",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2017,
+        11
+      ]
+    },
+    {
+      "doi": "10.1016/0370-2693(86)90307-2",
+      "title": "Majorana neutrinos and CP violation in the leptonic sector",
+      "journal": "Physics Letters B",
+      "date": [
+        1986,
+        11
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevD.100.046021",
+      "title": "Vacuum energy in the effective field theory of general relativity",
+      "journal": "Physical Review D",
+      "date": [
+        2019,
+        8,
+        28
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevLett.106.041803",
+      "title": "Measurement of the Positive Muon Lifetime and Determination of the Fermi Constant to Part-per-Million Precision",
+      "journal": "Physical Review Letters",
+      "date": [
+        2011,
+        1,
+        25
+      ],
+      "pdf": "https://arxiv.org/pdf/1010.0991",
+      "sha256": "4741a21e28172e59554a833b09126c17f4b4b0767d1b1d7652e95d5d002b35fb",
+      "pages": 5,
+      "pages_with_terms": {
+        "lifetime": [
+          1,
+          3,
+          4
+        ],
+        "1.166": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevD.108.032006",
+      "title": "Measurement of the\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mi>\u03c4</mml:mi>\n                    </mml:math>\n                    -lepton mass with the Belle II experiment",
+      "journal": "Physical Review D",
+      "date": [
+        2023,
+        8,
+        8
+      ],
+      "pdf": "https://arxiv.org/pdf/2305.19116",
+      "sha256": "8fbbca7ca1ed92454e34964d2dc714f24ca83d40b1a80fe4e45a5ea120d4c0b4",
+      "pages": 9,
+      "pages_with_terms": {
+        "1777.09": [
+          2,
+          5,
+          7
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41586-025-09599-3",
+      "title": "Joint neutrino oscillation analysis from the T2K and NOvA experiments",
+      "journal": "Nature",
+      "date": [
+        2025,
+        10,
+        22
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.19888",
+      "sha256": "caec93480fea8d550e0ea5c5a3a96ca4bf3f50ac4441ed93e898158c14957dbe",
+      "pages": 25,
+      "pages_with_terms": {
+        "0.563": [
+          17,
+          22
+        ],
+        "0.0859": [
+          17
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41586-026-10538-z",
+      "title": "Measurement of reactor neutrino oscillation with the first JUNO data",
+      "journal": "Nature",
+      "date": [
+        2026,
+        6,
+        10
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.14593",
+      "sha256": "227fcd2fd015d1faa8c894047b71a4a6f4aeaff92f7fc932642a7dbd6f15d34f",
+      "pages": 30,
+      "pages_with_terms": {
+        "0.3092": [
+          9,
+          15
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/jkf6-48j8",
+      "title": "Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset",
+      "journal": "Physical Review Letters",
+      "date": [
+        2025,
+        12,
+        29
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.11438",
+      "sha256": "9179276492be1e8fcfe305564b1421b32763f1db16e52e084f1ebcd4ad4bf9b7",
+      "pages": 6,
+      "pages_with_terms": {
+        "122": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "3.8": [
+          1,
+          2,
+          5
+        ]
+      }
+    },
+    {
+      "doi": "10.1051/0004-6361/201833910",
+      "title": "<i>Planck</i>\n                    2018 results",
+      "journal": "Astronomy &amp; Astrophysics",
+      "date": [
+        2020,
+        9
+      ],
+      "pdf": "https://arxiv.org/pdf/1807.06209",
+      "sha256": "8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77",
+      "pages": 73,
+      "pages_with_terms": {
+        "67.36": [
+          15,
+          16,
+          24,
+          40
+        ],
+        "0.6847": [
+          16,
+          17
+        ],
+        "0.26": [
+          15,
+          16,
+          39,
+          44,
+          46,
+          48,
+          52,
+          54,
+          71
+        ]
+      }
+    },
+    {
+      "doi": "10.1126/science.adq9592",
+      "title": "Direct neutrino-mass measurement based on 259 days of KATRIN data",
+      "journal": "Science",
+      "date": [
+        2025,
+        4,
+        11
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.13516",
+      "sha256": "3a67fb8c9c7e3b68590292afbb5ba8445ae817ce112053f148ddee563695cb24",
+      "pages": 61,
+      "pages_with_terms": {
+        "0.45": [
+          3,
+          12,
+          14,
+          20,
+          49,
+          50,
+          58
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+holds  3(a) squared gradient of f(|x|) is f'(r)^2
+holds  3(a) redshift gradient at the observer is a0 a'(eta0)/a(eta0)^2
+holds  3(b) with H0^2 = 3E the constant is 2/3 of H0^2
+holds  3(b) with d directions the constant is (d-1)/d
+holds  3(c) for a = (t/t0)^(2/3), t0 (da/dt)/a at t0 is 2/3
+holds  3(c) age with H_F = H0 sqrt(1-OL)
+holds  3(c) age with H_F = H0/sqrt(3) is 2/(sqrt(3) H0)
+holds  3(d) R_theta_theta = g_theta_theta (a'' /a + 2 a'^2/a^2) - eps (r^2 lap h + r h')/2
+holds  3(d) R_rr = g_rr (a''/a + 2 a'^2/a^2) - eps (h'' + lap h)/2
+holds  3(d) the paper's eq. 9 differs from R_theta_theta by -eps r h'/2
+holds  3(d) R_tt = -3 a''/a at first order
+holds  3(d) R_tr = 0 at first order
+holds  3(d) R^r_r - R^theta_theta = -eps (h'' - h'/r) / (2 a^2)
+holds  3(d) h = A + B r^2 has h'' = h'/r
+holds  3(d) the general solution of h'' = h'/r is C1 + C2 r^2
+holds  3(d) sin(kr)/r solves lap h + k^2 h = 0
+holds  3(d) for sin(kr)/r, r^3 (h'' - h'/r) = (3 - k^2 r^2) sin(kr) - 3 k r cos(kr)
+holds  3(d) that expression starts at k^5 r^5 / 15, so it vanishes identically only for k = 0
+holds  3(e) on a null ray of -dt^2 + a^2 dr^2, d(1/a)/dr = (da/dt)/a for dr = -dt/a
+19 identities hold (SymPy 1.14.0)

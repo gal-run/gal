@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftSpectralExterior",
+ "solution_module": "SolutionGftSpectralExterior",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSpectralExterior.translated_distance_factor",
+  "ImaginedCosmos.Census.GftSpectralExterior.shell_quartic_bound",
+  "ImaginedCosmos.Census.GftSpectralExterior.opposite_bin_cancellation",
+  "ImaginedCosmos.Census.GftSpectralExterior.angular_loss_orders",
+  "ImaginedCosmos.Census.GftSpectralExterior.radial_exponent_sum",
+  "ImaginedCosmos.Census.GftSpectralExterior.weighted_clock_scaling",
+  "ImaginedCosmos.Census.GftSpectralExterior.exterior_frequency_exponents",
+  "ImaginedCosmos.Census.GftSpectralExterior.exterior_graph_exponents"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

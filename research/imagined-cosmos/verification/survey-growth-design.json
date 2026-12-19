@@ -1,0 +1,6 @@
+{
+  "inputs": "Use only public DESI DR2 BAO posterior weights from the survey prediction study. No measured growth values as inputs.",
+  "observable": "log[f(z)D(z)/(f(0.1)D(0.1))], amplitude independent. Test target z = 0.35,0.50,0.80,1.10,1.50,2.00; independent hypothetical Gaussian error sigma(log ratio)=0.01 or 0.02. No costs assigned.",
+  "dynamics": "Standard general relativity with conserved pressureless matter, smooth dark energy on subhorizon scales, background radiation as in the survey calculation; growing initial solution D=a, dD/d ln a=a. This is an explicit completion assumption only.",
+  "comparison": "Expected equal-model-weight information in bits (Jensen-Shannon divergence of posterior predictive mixtures). Benchmark beta upper .5 and sensitivities .25,1; integrate over acoustic calibration and matter and octic shape. Check quadrature, initial epoch, constant-density growing-mode reference. Forecast only. Never treat as a growth measurement or a discovery."
+}

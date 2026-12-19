@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftForbiddenShell",
+ "solution_module": "SolutionGftForbiddenShell",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftForbiddenShell.recurrence_classical_numerator",
+  "ImaginedCosmos.Census.GftForbiddenShell.forbidden_gram_sign",
+  "ImaginedCosmos.Census.GftForbiddenShell.recurrence_positive_maximum_impossible",
+  "ImaginedCosmos.Census.GftForbiddenShell.exponential_barrier_neighbors",
+  "ImaginedCosmos.Census.GftForbiddenShell.barrier_asymmetry_bound",
+  "ImaginedCosmos.Census.GftForbiddenShell.row_gap_with_two_errors",
+  "ImaginedCosmos.Census.GftForbiddenShell.forbidden_window_and_shell_powers",
+  "ImaginedCosmos.Census.GftForbiddenShell.poly_exponent_margin"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

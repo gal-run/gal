@@ -1,0 +1,25 @@
+{
+  "v_GeV": 246.21965079413738,
+  "tree_depth_GeV4": 118614964.51060972,
+  "tested_shift_width_M4": 3.373988679082026e-66,
+  "mass_error_band_width_M4": 1.1865998072065316e-68,
+  "observed_tolerance_M4": 7.156579972781065e-121,
+  "independent_energy_minimum_relative_error": 1.1102230246251565e-16,
+  "comparisons": [
+    {
+      "pairs": 30,
+      "difference_radius": 100,
+      "full_depth_max_covered_fraction": 1.0,
+      "experimental_mass_band_max_covered_fraction": 1.0,
+      "full_depth_necessary_pairs": 24
+    },
+    {
+      "pairs": 12,
+      "difference_radius": 10000,
+      "full_depth_max_covered_fraction": 0.0008693255137104297,
+      "experimental_mass_band_max_covered_fraction": 0.24718480686434513,
+      "full_depth_necessary_pairs": 13
+    }
+  ],
+  "scope": "Classical symmetry-breaking potential difference, with an arbitrary common vacuum counterterm. The interval from zero to this depth tests resilience to a hypothetical additive shift. Neither a uniform physical prior nor observation of cosmic vacuum energy across a phase transition is implied."
+}

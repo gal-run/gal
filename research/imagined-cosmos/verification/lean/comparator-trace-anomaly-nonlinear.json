@@ -1,0 +1,50 @@
+{
+ "challenge_module": "ChallengeTraceAnomalyNonlinear",
+ "solution_module": "SolutionTraceAnomalyNonlinear",
+ "theorem_names": [
+  "ImaginedCosmos.Census.TraceAnomaly.sqrt_hubble_nonlinear_equation",
+  "ImaginedCosmos.Census.TraceAnomaly.potential_derivative",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_potential_curvature",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinear_energy_balance",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinear_energy_dissipation_bound",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_potential_difference",
+  "ImaginedCosmos.Census.TraceAnomaly.stable_branch_strict_local_potential_minimum",
+  "ImaginedCosmos.Census.TraceAnomaly.total_energy_dominates_potential",
+  "ImaginedCosmos.Census.TraceAnomaly.positive_interval_admits_matter_energy_coefficient",
+  "ImaginedCosmos.Census.TraceAnomaly.stable_branch_admits_energy_barrier",
+  "ImaginedCosmos.Census.TraceAnomaly.energy_barrier_traps_state",
+  "ImaginedCosmos.Census.TraceAnomaly.anomaly_homogeneous_energy_trapping",
+  "ImaginedCosmos.Census.TraceAnomaly.damping_primitive_factor",
+  "ImaginedCosmos.Census.TraceAnomaly.damping_primitive_derivative",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_potential_quadratic_factor",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_force_linear_factor",
+  "ImaginedCosmos.Census.TraceAnomaly.stationary_energy_quotients_at_equilibrium",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinear_lyapunov_balance",
+  "ImaginedCosmos.Census.TraceAnomaly.energy_exponential_comparison",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinear_lyapunov_coercivity",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinear_lyapunov_dissipation",
+  "ImaginedCosmos.Census.TraceAnomaly.stable_branch_has_strict_lyapunov_neighborhood",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinear_homogeneous_exponential_stability"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.TraceAnomaly.homogeneousPotential",
+  "ImaginedCosmos.Census.TraceAnomaly.potentialForce",
+  "ImaginedCosmos.Census.TraceAnomaly.homogeneousEnergy",
+  "ImaginedCosmos.Census.TraceAnomaly.dampingPrimitive",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinearLyapunov",
+  "ImaginedCosmos.Census.TraceAnomaly.nonlinearLyapunovRate",
+  "ImaginedCosmos.Census.TraceAnomaly.homogeneousDeviation",
+  "ImaginedCosmos.Census.TraceAnomaly.potentialQuotient",
+  "ImaginedCosmos.Census.TraceAnomaly.forceQuotient"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

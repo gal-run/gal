@@ -1,0 +1,125 @@
+{
+  "cases": [
+    {
+      "duration": 3.1415926535937855,
+      "duration_minus_pi": 3.992361996552063e-12,
+      "field_velocity_residual": [
+        8.475165014232289e-13,
+        -1.4144241333724494e-13
+      ],
+      "initial_amplitude": -0.003,
+      "measured_to_perturbative_shift": 1.0061862448513728,
+      "n": 4,
+      "radius_mismatch": 6.661338147750939e-16,
+      "rho_MeV4": -0.6112926262688649,
+      "shift_MeV4": 4.321480883362483e-06,
+      "south_over_north": -1.0062292191869597
+    },
+    {
+      "duration": 3.1415926535898415,
+      "duration_minus_pi": 4.8405723873656825e-14,
+      "field_velocity_residual": [
+        -4.0361464170857175e-13,
+        2.644551244657123e-13
+      ],
+      "initial_amplitude": -0.001,
+      "measured_to_perturbative_shift": 1.0020484244567018,
+      "n": 4,
+      "radius_mismatch": 0.0,
+      "rho_MeV4": -0.6112964695598249,
+      "shift_MeV4": 4.781899234362896e-07,
+      "south_over_north": -1.0020678076760907
+    },
+    {
+      "duration": 3.141592653589842,
+      "duration_minus_pi": 4.884981308350689e-14,
+      "field_velocity_residual": [
+        -2.5279778270714814e-13,
+        1.2723155862204294e-13
+      ],
+      "initial_amplitude": 0.001,
+      "measured_to_perturbative_shift": 0.9979237721987897,
+      "n": 4,
+      "radius_mismatch": -2.220446049250313e-16,
+      "rho_MeV4": -0.61129647152816,
+      "shift_MeV4": 4.7622158827476113e-07,
+      "south_over_north": -0.9979407087723267
+    },
+    {
+      "duration": 3.141592653593687,
+      "duration_minus_pi": 3.893774191965349e-12,
+      "field_velocity_residual": [
+        8.115036420619504e-14,
+        -1.0558220964185239e-13
+      ],
+      "initial_amplitude": 0.003,
+      "measured_to_perturbative_shift": 0.9938050162384181,
+      "n": 4,
+      "radius_mismatch": -4.440892098500626e-16,
+      "rho_MeV4": -0.6112926794451462,
+      "shift_MeV4": 4.268304602095263e-06,
+      "south_over_north": -0.9938474326701049
+    },
+    {
+      "duration": 3.1415926595905126,
+      "duration_minus_pi": 6.000719476872973e-09,
+      "field_velocity_residual": [
+        -3.608224830031759e-16,
+        6.938893903907228e-18
+      ],
+      "initial_amplitude": -0.003,
+      "measured_to_perturbative_shift": 1.001012866451196,
+      "n": 5,
+      "radius_mismatch": 2.220446049250313e-16,
+      "rho_MeV4": 0.286426569235553,
+      "shift_MeV4": 0.0025269086564184695,
+      "south_over_north": 0.9999999999999962
+    },
+    {
+      "duration": 3.1415926538104637,
+      "duration_minus_pi": 2.2067059290975521e-10,
+      "field_velocity_residual": [
+        4.3548498140921765e-14,
+        -4.0260546632642225e-14
+      ],
+      "initial_amplitude": -0.001,
+      "measured_to_perturbative_shift": 1.000338976070126,
+      "n": 5,
+      "radius_mismatch": 2.220446049250313e-16,
+      "rho_MeV4": 0.2847413964191362,
+      "shift_MeV4": 0.0008417358400016894,
+      "south_over_north": 1.0000000000029767
+    },
+    {
+      "duration": 3.1415926533706884,
+      "duration_minus_pi": -2.191047343558239e-10,
+      "field_velocity_residual": [
+        -6.583622536027178e-14,
+        -1.099120794378905e-13
+      ],
+      "initial_amplitude": 0.001,
+      "measured_to_perturbative_shift": 0.9996596753021918,
+      "n": 5,
+      "radius_mismatch": 4.440892098500626e-16,
+      "rho_MeV4": 0.2830584963371773,
+      "shift_MeV4": -0.0008411642419572374,
+      "south_over_north": 1.0000000000001559
+    },
+    {
+      "duration": 3.1415926477159193,
+      "duration_minus_pi": -5.87387383177429e-09,
+      "field_velocity_residual": [
+        3.83026943495679e-15,
+        -6.966649479522857e-15
+      ],
+      "initial_amplitude": 0.003,
+      "measured_to_perturbative_shift": 0.9989749835182611,
+      "n": 5,
+      "radius_mismatch": 0.0,
+      "rho_MeV4": 0.28137789625621723,
+      "shift_MeV4": -0.002521764322917286,
+      "south_over_north": 0.9999999999998941
+    }
+  ],
+  "scope": "Two smooth Lorentzian centres matched by field, derivative and scale factor at the turning surface. Vacuum density and southern central field were allowed to vary; the Euclidean exterior was not imposed."
+}

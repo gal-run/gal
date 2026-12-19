@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftScalarFinitePairAnchor",
+ "solution_module": "SolutionGftScalarFinitePairAnchor",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.shifted_radius_quadratic",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.inverse_angle_radius",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.anchored_determinant_expansion",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.moment_product_difference",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.reciprocal_window",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.dyadic_rescale",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.paired_positive_moment",
+  "ImaginedCosmos.Census.GftScalarFinitePairAnchor.Fourier_balance_exponents"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

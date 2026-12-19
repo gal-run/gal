@@ -1,0 +1,46 @@
+{
+ "challenge_module": "ChallengeNeutrinoCW",
+ "solution_module": "SolutionNeutrinoCW",
+ "theorem_names": [
+  "ImaginedCosmos.Census.NeutrinoCW.normal_potential_first_derivative",
+  "ImaginedCosmos.Census.NeutrinoCW.normal_potential_second_derivative",
+  "ImaginedCosmos.Census.NeutrinoCW.normal_potential_third_derivative",
+  "ImaginedCosmos.Census.NeutrinoCW.normal_stationary_jet",
+  "ImaginedCosmos.Census.NeutrinoCW.normalized_positive_curvature_iff",
+  "ImaginedCosmos.Census.NeutrinoCW.normalized_no_minimum_above_threshold",
+  "ImaginedCosmos.Census.NeutrinoCW.cold_neutrino_interval_stiffness",
+  "ImaginedCosmos.Census.NeutrinoCW.cold_neutrino_load_capacity_positive",
+  "ImaginedCosmos.Census.NeutrinoCW.cold_neutrino_source_has_unique_stationary_response",
+  "ImaginedCosmos.Census.NeutrinoCW.published_potential_normalization",
+  "ImaginedCosmos.Census.NeutrinoCW.physical_potential_derivative_jet",
+  "ImaginedCosmos.Census.NeutrinoCW.positive_physical_curvature_region",
+  "ImaginedCosmos.Census.NeutrinoCW.positive_physical_curvature_gives_local_minimum",
+  "ImaginedCosmos.Census.NeutrinoCW.physical_curvature_exact_density",
+  "ImaginedCosmos.Census.NeutrinoCW.physical_mass_approximation_overestimate",
+  "ImaginedCosmos.Census.NeutrinoCW.fixed_neutrino_mass_admits_every_stable_density",
+  "ImaginedCosmos.Census.NeutrinoCW.finite_constant_transmits_to_stationary_curvature",
+  "ImaginedCosmos.Census.NeutrinoCW.mass_calibration_leaves_quartic_scale_shift",
+  "ImaginedCosmos.Census.NeutrinoCW.quartic_running_cancels_explicit_scale_dependence",
+  "ImaginedCosmos.Census.NeutrinoCW.mass_calibrated_scale_changes_energy_and_curvature"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.NeutrinoCW.normalPotential",
+  "ImaginedCosmos.Census.NeutrinoCW.normalFirst",
+  "ImaginedCosmos.Census.NeutrinoCW.normalSecond",
+  "ImaginedCosmos.Census.NeutrinoCW.publishedPotential",
+  "ImaginedCosmos.Census.NeutrinoCW.loopNormalization",
+  "ImaginedCosmos.Census.NeutrinoCW.loopMassScale",
+  "ImaginedCosmos.Census.NeutrinoCW.massCalibratedScalePotential",
+  "ImaginedCosmos.Census.NeutrinoCW.scalePotentialCorrection"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

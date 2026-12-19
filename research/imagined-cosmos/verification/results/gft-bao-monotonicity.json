@@ -1,0 +1,54 @@
+{
+  "calibration_sweep": [
+    {
+      "constant_density_reference_chi2": 3.7959945423240202,
+      "linearized_global_p": 0.7419712901435492,
+      "max_pair_redshifts": [
+        0.934,
+        2.33
+      ],
+      "max_standardized_violation": 0.9867618011945187,
+      "nonlinear_constant_density_reference_p": 0.7348863255683722,
+      "omega_m_h2": 0.1397,
+      "pair_count": 15,
+      "r_drag_mpc": 146.31
+    },
+    {
+      "constant_density_reference_chi2": 5.5084170170980125,
+      "linearized_global_p": 0.980880095599522,
+      "max_pair_redshifts": [
+        1.321,
+        1.484
+      ],
+      "max_standardized_violation": 0.2676798056835238,
+      "nonlinear_constant_density_reference_p": 0.979640101799491,
+      "omega_m_h2": 0.143,
+      "pair_count": 15,
+      "r_drag_mpc": 147.09
+    },
+    {
+      "constant_density_reference_chi2": 10.663989560684298,
+      "linearized_global_p": 0.9869000654996725,
+      "max_pair_redshifts": [
+        1.321,
+        1.484
+      ],
+      "max_standardized_violation": 0.20378274318297177,
+      "nonlinear_constant_density_reference_p": 0.9862450687746561,
+      "omega_m_h2": 0.14629999999999999,
+      "pair_count": 15,
+      "r_drag_mpc": 147.87
+    }
+  ],
+  "redshifts": [
+    0.51,
+    0.706,
+    0.934,
+    1.321,
+    1.484,
+    2.33
+  ],
+  "seed": 20261126,
+  "source_bundle": "DESI DR2 Gaussian BAO likelihood, CobayaSampler/bao_data @ bb0c1c9009dc76d1391300e169e8df38fd1096db, desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_{mean,cov}.txt; Table IV of arXiv:2503.14738v3",
+  "trials": 200000
+}

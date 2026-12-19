@@ -1,0 +1,151 @@
+{
+  "critical_degenerate_sterile_masses": {
+    "4": {
+      "integral": {
+        "counts_at_factors": [
+          [
+            0.98,
+            0.03167657901472997
+          ],
+          [
+            1.02,
+            -0.030618892092965613
+          ]
+        ],
+        "derivative_dC_dlogM": -0.17074118005278027,
+        "endpoint_counts": [
+          1.999999997209029,
+          4.292601714973487
+        ],
+        "inverse_length_eV": 354486.6053866983,
+        "ratio_to_electron": 3.3271407243426014,
+        "residual_count": -2.1812201061086064e-12,
+        "sampled_minimum_count": 0.0002982347705567207,
+        "sterile_mass_eV": 1700165.418937036
+      },
+      "winding": {
+        "counts_at_factors": [
+          [
+            0.98,
+            0.03167657901472795
+          ],
+          [
+            1.02,
+            -0.030618892092966622
+          ]
+        ],
+        "derivative_dC_dlogM": -0.1707411800544456,
+        "endpoint_counts": [
+          1.9999999972090385,
+          4.292601714973496
+        ],
+        "inverse_length_eV": 354486.6053872216,
+        "ratio_to_electron": 3.327140724342618,
+        "residual_count": -2.1812201061086064e-12,
+        "sampled_minimum_count": 0.0002982347705567207,
+        "sterile_mass_eV": 1700165.4189370445
+      }
+    },
+    "5": {
+      "integral": {
+        "counts_at_factors": [
+          [
+            0.98,
+            0.04142291947083796
+          ],
+          [
+            1.02,
+            -0.0404142063203182
+          ]
+        ],
+        "derivative_dC_dlogM": -0.2243415079039579,
+        "endpoint_counts": [
+          0.9999999972090285,
+          3.4295882593117715
+        ],
+        "inverse_length_eV": 233841.37284251134,
+        "ratio_to_electron": 1.9249354161975594,
+        "residual_count": 1.540622741457773e-12,
+        "sampled_minimum_count": 0.0001621210201555776,
+        "sterile_mass_eV": 983639.9778229713
+      },
+      "winding": {
+        "counts_at_factors": [
+          [
+            0.98,
+            0.04142291947083872
+          ],
+          [
+            1.02,
+            -0.04041420632031971
+          ]
+        ],
+        "derivative_dC_dlogM": -0.2243415079034028,
+        "endpoint_counts": [
+          0.9999999972090379,
+          3.4295882593117795
+        ],
+        "inverse_length_eV": 233841.37284266463,
+        "ratio_to_electron": 1.9249354161975656,
+        "residual_count": 1.5408758419574374e-12,
+        "sampled_minimum_count": 0.0001621210201555776,
+        "sterile_mass_eV": 983639.9778229744
+      }
+    }
+  },
+  "floors": {
+    "electron_yukawa": {
+      "integral": {
+        "inverse_length_eV": 5000000.000000003,
+        "sample_min_eV4": -1.708064176468874e+26,
+        "witness_eV4": 1.708064176468874e+26
+      },
+      "ratio_to_cosmological_reference": 6.792819418879086e+36,
+      "stationary_inverse_lengths_eV": [
+        135334.9639794504
+      ],
+      "winding": {
+        "inverse_length_eV": 5000000.000000003,
+        "sample_min_eV4": -1.7080641764688693e+26,
+        "witness_eV4": 1.7080641764688693e+26
+      }
+    },
+    "one_eV": {
+      "integral": {
+        "inverse_length_eV": 19999.99999999998,
+        "sample_min_eV4": 1.2282174096093333e+17,
+        "witness_eV4": 0.0
+      },
+      "ratio_to_cosmological_reference": 0.0,
+      "stationary_inverse_lengths_eV": [],
+      "winding": {
+        "inverse_length_eV": 19999.99999999998,
+        "sample_min_eV4": 1.2282174096093402e+17,
+        "witness_eV4": 0.0
+      }
+    },
+    "one_keV": {
+      "integral": {
+        "inverse_length_eV": 1794069.980680711,
+        "sample_min_eV4": -8.581310784861575e+23,
+        "witness_eV4": 8.581310784861575e+23
+      },
+      "ratio_to_cosmological_reference": 3.412711029356692e+34,
+      "stationary_inverse_lengths_eV": [
+        135334.96397946964,
+        1794069.9745907937
+      ],
+      "winding": {
+        "inverse_length_eV": 1794069.9806752012,
+        "sample_min_eV4": -8.58131078486149e+23,
+        "witness_eV4": 8.58131078486149e+23
+      }
+    }
+  },
+  "interpretation": "The witness is a necessary lower bound for an everywhere nonnegative compact energy. A conjecture excluding only absolutely stable AdS vacua is weaker. Degenerate sterile masses are an auxiliary one-loop benchmark with the light spectrum fixed; their critical values are conditional and do not constitute measurements.",
+  "interval_inverse_eV": [
+    20000.0,
+    5000000.0
+  ],
+  "reference_eV4": 2.514514329236688e-11
+}

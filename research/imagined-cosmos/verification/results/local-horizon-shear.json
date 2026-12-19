@@ -1,0 +1,221 @@
+{
+  "observational_scope": "LVK bounds constant positive mass dispersion over the observed paths, used as a conditional transfer. No event-level refit or constraint on an arbitrary future-only mass.",
+  "electroweak": {
+    "higgs_v_GeV": 246.21964023926208,
+    "threshold_magnitude_GeV4": 118614954.34110351,
+    "negative_vacuum_abs_H2_eV2": 6.668378770193603e-12,
+    "target_H_eV": 1.1732158229831295e-33,
+    "required_c": 2.9068035864047855e+55,
+    "susceptibility_abs": 2.0641229521190196e-55,
+    "tensor_mass_eV_for_beta_5": 5.164640847220106e-06,
+    "LVK_90pct_eV": 2.42e-23,
+    "one_sided_width_betac": 8.78234455753624e-35,
+    "relative_width_for_ratio_4": 2.19558613938406e-35,
+    "mass_ratio": 2.1341491104215312e+17,
+    "threshold_relative_1sigma": 0.0017584526641589214
+  },
+  "volume_preserving_matrix_checks": 120,
+  "matrix_error": 2.6645352591003757e-15,
+  "tests": [
+    {
+      "c": 6,
+      "velocity": -0.01,
+      "enthalpy": -0.0796,
+      "kinetic": 11.8806,
+      "scalar_gradient": -0.0398,
+      "scalar_speed_squared": -0.0033499991582916686,
+      "lin_tensor_mass_squared": 3.1268666666666665,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 6,
+      "velocity": -1e-06,
+      "enthalpy": -7.999996e-06,
+      "kinetic": 11.999988000006,
+      "scalar_gradient": -3.999998e-06,
+      "scalar_speed_squared": -3.333335e-07,
+      "lin_tensor_mass_squared": 3.1666626666686666,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 6,
+      "velocity": 0,
+      "enthalpy": 0.0,
+      "kinetic": 12.0,
+      "scalar_gradient": 0.0,
+      "scalar_speed_squared": 0.0,
+      "lin_tensor_mass_squared": 3.1666666666666665,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 6,
+      "velocity": 1e-06,
+      "enthalpy": 8.000004e-06,
+      "kinetic": 12.000012000006,
+      "scalar_gradient": 4.000002e-06,
+      "scalar_speed_squared": 3.333331666666667e-07,
+      "lin_tensor_mass_squared": 3.166670666668667,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 6,
+      "velocity": 0.01,
+      "enthalpy": 0.0804,
+      "kinetic": 12.1206,
+      "scalar_gradient": 0.0402,
+      "scalar_speed_squared": 0.0033166674917083313,
+      "lin_tensor_mass_squared": 3.2068666666666665,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 12.25,
+      "velocity": -0.01,
+      "enthalpy": -0.0796,
+      "kinetic": 24.3806,
+      "scalar_gradient": -0.0398,
+      "scalar_speed_squared": -0.0016324454689384182,
+      "lin_tensor_mass_squared": 7.293533333333333,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 12.25,
+      "velocity": -1e-06,
+      "enthalpy": -7.999996e-06,
+      "kinetic": 24.499988000006,
+      "scalar_gradient": -3.999998e-06,
+      "scalar_speed_squared": -1.6326530445643566e-07,
+      "lin_tensor_mass_squared": 7.3333293333353335,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 12.25,
+      "velocity": 0,
+      "enthalpy": 0.0,
+      "kinetic": 24.5,
+      "scalar_gradient": 0.0,
+      "scalar_speed_squared": 0.0,
+      "lin_tensor_mass_squared": 7.333333333333333,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 12.25,
+      "velocity": 1e-06,
+      "enthalpy": 8.000004e-06,
+      "kinetic": 24.500012000006,
+      "scalar_gradient": 4.000002e-06,
+      "scalar_speed_squared": 1.6326530778838068e-07,
+      "lin_tensor_mass_squared": 7.333337333335334,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 12.25,
+      "velocity": 0.01,
+      "enthalpy": 0.0804,
+      "kinetic": 24.6206,
+      "scalar_gradient": 0.0402,
+      "scalar_speed_squared": 0.0016327790549377351,
+      "lin_tensor_mass_squared": 7.3735333333333335,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 18,
+      "velocity": -0.01,
+      "enthalpy": -0.0796,
+      "kinetic": 35.8806,
+      "scalar_gradient": -0.0398,
+      "scalar_speed_squared": -0.0011092345167026192,
+      "lin_tensor_mass_squared": 11.126866666666666,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 18,
+      "velocity": -1e-06,
+      "enthalpy": -7.999996e-06,
+      "kinetic": 35.999988000006,
+      "scalar_gradient": -3.999998e-06,
+      "scalar_speed_squared": -1.111110925925679e-07,
+      "lin_tensor_mass_squared": 11.166662666668667,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 18,
+      "velocity": 0,
+      "enthalpy": 0.0,
+      "kinetic": 36.0,
+      "scalar_gradient": 0.0,
+      "scalar_speed_squared": 0.0,
+      "lin_tensor_mass_squared": 11.166666666666666,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 18,
+      "velocity": 1e-06,
+      "enthalpy": 8.000004e-06,
+      "kinetic": 36.000012000006,
+      "scalar_gradient": 4.000002e-06,
+      "scalar_speed_squared": 1.1111112962960494e-07,
+      "lin_tensor_mass_squared": 11.166670666668667,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 18,
+      "velocity": 0.01,
+      "enthalpy": 0.0804,
+      "kinetic": 36.1206,
+      "scalar_gradient": 0.0402,
+      "scalar_speed_squared": 0.0011129383232836663,
+      "lin_tensor_mass_squared": 11.206866666666667,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 60,
+      "velocity": -0.01,
+      "enthalpy": -0.0796,
+      "kinetic": 119.8806,
+      "scalar_gradient": -0.0398,
+      "scalar_speed_squared": -0.00033199700368533356,
+      "lin_tensor_mass_squared": 39.126866666666665,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 60,
+      "velocity": -1e-06,
+      "enthalpy": -7.999996e-06,
+      "kinetic": 119.999988000006,
+      "scalar_gradient": -3.999998e-06,
+      "scalar_speed_squared": -3.3333319999997e-08,
+      "lin_tensor_mass_squared": 39.166662666668664,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 60,
+      "velocity": 0,
+      "enthalpy": 0.0,
+      "kinetic": 120.0,
+      "scalar_gradient": 0.0,
+      "scalar_speed_squared": 0.0,
+      "lin_tensor_mass_squared": 39.166666666666664,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 60,
+      "velocity": 1e-06,
+      "enthalpy": 8.000004e-06,
+      "kinetic": 120.000012000006,
+      "scalar_gradient": 4.000002e-06,
+      "scalar_speed_squared": 3.333334666666367e-08,
+      "lin_tensor_mass_squared": 39.166670666668665,
+      "volume_tensor_mass_squared": 0.0
+    },
+    {
+      "c": 60,
+      "velocity": 0.01,
+      "enthalpy": 0.0804,
+      "kinetic": 120.1206,
+      "scalar_gradient": 0.0402,
+      "scalar_speed_squared": 0.00033466366301866625,
+      "lin_tensor_mass_squared": 39.20686666666667,
+      "volume_tensor_mass_squared": 0.0
+    }
+  ]
+}

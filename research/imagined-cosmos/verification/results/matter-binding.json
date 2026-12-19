@@ -1,0 +1,175 @@
+{
+  "curves": [
+    {
+      "N": 4000,
+      "points": 51,
+      "mass_range": [
+        0.001,
+        0.05
+      ],
+      "high_range_linear_slope": 3.272599729985996,
+      "high_range_intercept": 0.06725073735070276,
+      "examples": {
+        "0.005": {
+          "actual_bare": 0.005,
+          "m": 0.01656813390525751,
+          "marginal_sigma": 0.0009396771225359425,
+          "flat_m": 0.006324546755860296,
+          "ratio": 2.619655533403331
+        },
+        "0.01": {
+          "actual_bare": 0.01,
+          "m": 0.057580147454466185,
+          "marginal_sigma": 0.0028875245367137904,
+          "flat_m": 0.012649042126219246,
+          "ratio": 4.5521350059474175
+        },
+        "0.02": {
+          "actual_bare": 0.02,
+          "m": 0.1286137340422334,
+          "marginal_sigma": 0.0058243342970480455,
+          "flat_m": 0.025297673203494315,
+          "ratio": 5.0840143679486
+        },
+        "0.04": {
+          "actual_bare": 0.04,
+          "m": 0.20075233002034698,
+          "marginal_sigma": 0.008630020397763562,
+          "flat_m": 0.05059205914582551,
+          "ratio": 3.9680600752324113
+        }
+      }
+    },
+    {
+      "N": 8000,
+      "points": 51,
+      "mass_range": [
+        0.001,
+        0.05
+      ],
+      "high_range_linear_slope": 2.424759095169193,
+      "high_range_intercept": 0.10431978178579812,
+      "examples": {
+        "0.005": {
+          "actual_bare": 0.005,
+          "m": 0.0358073295781776,
+          "marginal_sigma": 0.001921022406720546,
+          "flat_m": 0.006324546755860296,
+          "ratio": 5.66164358655404
+        },
+        "0.01": {
+          "actual_bare": 0.01,
+          "m": 0.08656878027537777,
+          "marginal_sigma": 0.00445017460559718,
+          "flat_m": 0.012649042126219246,
+          "ratio": 6.843900068601706
+        },
+        "0.02": {
+          "actual_bare": 0.02,
+          "m": 0.15636629544694658,
+          "marginal_sigma": 0.007282248674333635,
+          "flat_m": 0.025297673203494315,
+          "ratio": 6.181054446752361
+        },
+        "0.04": {
+          "actual_bare": 0.04,
+          "m": 0.23175035873093433,
+          "marginal_sigma": 0.009908545650494883,
+          "flat_m": 0.05059205914582551,
+          "ratio": 4.580765492524071
+        }
+      }
+    },
+    {
+      "N": 16000,
+      "points": 51,
+      "mass_range": [
+        0.001,
+        0.05
+      ],
+      "high_range_linear_slope": 2.1788318857673326,
+      "high_range_intercept": 0.11958337226186802,
+      "examples": {
+        "0.005": {
+          "actual_bare": 0.005,
+          "m": 0.05634586341750117,
+          "marginal_sigma": 0.002571518876547569,
+          "flat_m": 0.006324546755860296,
+          "ratio": 8.909075320739996
+        },
+        "0.01": {
+          "actual_bare": 0.01,
+          "m": 0.11910774093413862,
+          "marginal_sigma": 0.005109049532311533,
+          "flat_m": 0.012649042126219246,
+          "ratio": 9.416344711766685
+        },
+        "0.02": {
+          "actual_bare": 0.02,
+          "m": 0.1576740774393838,
+          "marginal_sigma": 0.007125048328343841,
+          "flat_m": 0.025297673203494315,
+          "ratio": 6.232750188962225
+        },
+        "0.04": {
+          "actual_bare": 0.04,
+          "m": 0.20602427697540385,
+          "marginal_sigma": 0.008845362552875304,
+          "flat_m": 0.05059205914582551,
+          "ratio": 4.072265103532626
+        }
+      }
+    },
+    {
+      "N": 32000,
+      "points": 51,
+      "mass_range": [
+        0.001,
+        0.05
+      ],
+      "high_range_linear_slope": 2.086028996291033,
+      "high_range_intercept": 0.1264917022043741,
+      "examples": {
+        "0.005": {
+          "actual_bare": 0.005,
+          "m": 0.08261938500448018,
+          "marginal_sigma": 0.0036648514696448397,
+          "flat_m": 0.006324546755860296,
+          "ratio": 13.063289464644315
+        },
+        "0.01": {
+          "actual_bare": 0.01,
+          "m": 0.1421846869788585,
+          "marginal_sigma": 0.006173383749472247,
+          "flat_m": 0.012649042126219246,
+          "ratio": 11.240747367275707
+        },
+        "0.02": {
+          "actual_bare": 0.02,
+          "m": 0.18123138212000997,
+          "marginal_sigma": 0.007787981122645578,
+          "flat_m": 0.025297673203494315,
+          "ratio": 7.163954592273603
+        },
+        "0.04": {
+          "actual_bare": 0.04,
+          "m": 0.22554750968305073,
+          "marginal_sigma": 0.009740927330247947,
+          "flat_m": 0.05059205914582551,
+          "ratio": 4.458160302053277
+        }
+      }
+    }
+  ],
+  "shared_mass_values": 51,
+  "largest_volume_curvature_input": "The simulations fix a target volume and retune kappa2 along beta=0; a matter propagator probes each geometry without reweighting it. No bare-to-physical curvature inference follows from these mass fits alone.",
+  "published_ell_Planck_over_fiducial_link": [
+    3.9,
+    0.7
+  ],
+  "published_all_ensemble_configurations": 8163,
+  "common_mass_min_max": [
+    0.001,
+    0.05
+  ]
+}

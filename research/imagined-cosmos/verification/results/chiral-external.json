@@ -1,0 +1,116 @@
+{
+  "galaxy_z": 14.1793,
+  "galaxy_sigma": 0.0007,
+  "threshold": 14.1772,
+  "release_grid_peak_DM_DH": [
+    37.763371428571425,
+    8.917058775510204
+  ],
+  "release_F_support": [
+    3.038642344196285,
+    6.836945274441639
+  ],
+  "geometric_extrema": {
+    "absolute_analytic_F_ceiling": 4.321110968258047,
+    "numerical_F_supremum_with_galaxy": 3.8105850357074407,
+    "global_geometry_parameters": [
+      0.9999999999866377,
+      0.9999989999999986
+    ],
+    "max_F_with_sn_delta25": 2.585990286020716,
+    "sn_chi2_on_contour": 1051.6519546529062,
+    "sn_contour_parameters": [
+      0.9999999999999999,
+      -0.28990209469049627
+    ],
+    "converged_starts": 25
+  },
+  "frozen": {
+    "cycle": {
+      "parameters": [
+        0.8982129353773867,
+        -0.576023255482387
+      ],
+      "sn_chi2": 1026.651954652729,
+      "max_cosmological_z": 3.741353556435196,
+      "galaxy_reachable": false,
+      "F_AP": 1.4398339219489324,
+      "within_published_grid": false,
+      "auto_minus2logL": null,
+      "profiled_DH_over_rd": null,
+      "published_combined_ratio_diagnostic_marginal_sd_floor": 17.877444060412017
+    },
+    "flat": {
+      "parameters": [
+        0.2981376554151193
+      ],
+      "sn_chi2": 1026.861849308542,
+      "max_cosmological_z": null,
+      "galaxy_reachable": true,
+      "F_AP": 4.512105402882198,
+      "within_published_grid": true,
+      "auto_minus2logL": 1.1549123342068872,
+      "profiled_DH_over_rd": 8.706419591836735,
+      "published_combined_ratio_diagnostic_marginal_sd_floor": 1.5653336383564522
+    }
+  },
+  "refitted_cycle": {
+    "SN_and_galaxy": {
+      "parameters": [
+        0.9695689220452219,
+        -0.5550316552324916
+      ],
+      "sn_chi2": 1034.3578967478038,
+      "max_cosmological_z": 14.177200000000008,
+      "galaxy_reachable": true,
+      "F_AP": 2.119909561542089,
+      "within_published_grid": false,
+      "auto_minus2logL": null,
+      "profiled_DH_over_rd": null,
+      "published_combined_ratio_diagnostic_marginal_sd_floor": 12.271908380160918,
+      "best_objective": 1034.3578967478038,
+      "differential_evolution_gap": 4.951061782776378e-09,
+      "independent_multistart_gap": 0.0,
+      "e_limit_unattained": false
+    },
+    "joint": {
+      "parameters": [
+        1.0,
+        0.4148498835590086
+      ],
+      "sn_chi2": 1371.817901894265,
+      "max_cosmological_z": null,
+      "galaxy_reachable": true,
+      "F_AP": 3.0386423441966453,
+      "within_published_grid": true,
+      "auto_minus2logL": 28.354980468720473,
+      "profiled_DH_over_rd": 10.321319999998776,
+      "published_combined_ratio_diagnostic_marginal_sd_floor": 6.070679116172694,
+      "best_objective": 1400.1728823629855,
+      "differential_evolution_gap": 4.770754458149895e-07,
+      "independent_multistart_gap": 0.0,
+      "e_limit_unattained": true
+    }
+  },
+  "refitted_flat": {
+    "parameters": [
+      0.2934879010916753
+    ],
+    "sn_chi2": 1026.9073399682836,
+    "max_cosmological_z": null,
+    "galaxy_reachable": true,
+    "F_AP": 4.498986076153885,
+    "within_published_grid": true,
+    "auto_minus2logL": 1.0642898882427922,
+    "profiled_DH_over_rd": 8.706419591836735,
+    "published_combined_ratio_diagnostic_marginal_sd_floor": 1.5069949567604741,
+    "best_objective": 1027.9716298565263
+  },
+  "delta_joint_profile": 372.20125250645924,
+  "independent_profile_scan_gaps": [
+    7.626951609784882e-05,
+    0.0,
+    0.00011224485844452126
+  ],
+  "finite_grid_extrapolated": false
+}

@@ -1,0 +1,222 @@
+{
+  "rows": [
+    {
+      "size": 2,
+      "mass": 0.0,
+      "weighted_up": 4.0,
+      "mean_down": 1.3333333333333333,
+      "ratio": 3.0,
+      "partition_ratio": 3.0,
+      "analytic_ratio": 3.0
+    },
+    {
+      "size": 2,
+      "mass": 0.4,
+      "weighted_up": 3.3406400920712787,
+      "mean_down": 1.2510261071629962,
+      "ratio": 2.670320046035639,
+      "partition_ratio": 2.670320046035639,
+      "analytic_ratio": 2.670320046035639
+    },
+    {
+      "size": 2,
+      "mass": 1.2,
+      "weighted_up": 2.6023884238244044,
+      "mean_down": 1.13088604618987,
+      "ratio": 2.301194211912202,
+      "partition_ratio": 2.301194211912202,
+      "analytic_ratio": 2.3011942119122017
+    },
+    {
+      "size": 3,
+      "mass": 0.0,
+      "weighted_up": 6.0,
+      "mean_down": 2.5714285714285716,
+      "ratio": 2.333333333333333,
+      "partition_ratio": 2.3333333333333335,
+      "analytic_ratio": 2.3333333333333335
+    },
+    {
+      "size": 3,
+      "mass": 0.4,
+      "weighted_up": 5.010960138106919,
+      "mean_down": 2.4505785419350765,
+      "ratio": 2.0448069924541414,
+      "partition_ratio": 2.0448069924541414,
+      "analytic_ratio": 2.0448069924541414
+    },
+    {
+      "size": 3,
+      "mass": 1.2,
+      "weighted_up": 3.903582635736606,
+      "mean_down": 2.2489298356157197,
+      "ratio": 1.735751188817267,
+      "partition_ratio": 1.735751188817267,
+      "analytic_ratio": 1.7357511888172676
+    },
+    {
+      "size": 4,
+      "mass": 0.0,
+      "weighted_up": 8.0,
+      "mean_down": 3.7333333333333334,
+      "ratio": 2.142857142857143,
+      "partition_ratio": 2.142857142857143,
+      "analytic_ratio": 2.142857142857143
+    },
+    {
+      "size": 4,
+      "mass": 0.4,
+      "weighted_up": 6.681280184142557,
+      "mean_down": 3.604759890261356,
+      "ratio": 1.8534605320572808,
+      "partition_ratio": 1.8534605320572806,
+      "analytic_ratio": 1.8534605320572806
+    },
+    {
+      "size": 4,
+      "mass": 1.2,
+      "weighted_up": 5.204776847648809,
+      "mean_down": 3.3545639628676285,
+      "ratio": 1.551550933373629,
+      "partition_ratio": 1.551550933373629,
+      "analytic_ratio": 1.5515509333736288
+    },
+    {
+      "size": 5,
+      "mass": 0.0,
+      "weighted_up": 10.0,
+      "mean_down": 4.838709677419355,
+      "ratio": 2.0666666666666664,
+      "partition_ratio": 2.066666666666667,
+      "analytic_ratio": 2.066666666666667
+    },
+    {
+      "size": 5,
+      "mass": 0.4,
+      "weighted_up": 8.351600230178196,
+      "mean_down": 4.720738376119409,
+      "ratio": 1.7691300734703002,
+      "partition_ratio": 1.7691300734703004,
+      "analytic_ratio": 1.7691300734703004
+    },
+    {
+      "size": 5,
+      "mass": 1.2,
+      "weighted_up": 6.505971059561011,
+      "mean_down": 4.448365341702849,
+      "ratio": 1.462553221195295,
+      "partition_ratio": 1.462553221195295,
+      "analytic_ratio": 1.4625532211952952
+    },
+    {
+      "size": 6,
+      "mass": 0.0,
+      "weighted_up": 12.0,
+      "mean_down": 5.904761904761905,
+      "ratio": 2.032258064516129,
+      "partition_ratio": 2.032258064516129,
+      "analytic_ratio": 2.032258064516129
+    },
+    {
+      "size": 6,
+      "mass": 0.4,
+      "weighted_up": 10.021920276213836,
+      "mean_down": 5.805862986615227,
+      "ratio": 1.7261723708117571,
+      "partition_ratio": 1.7261723708117573,
+      "analytic_ratio": 1.7261723708117576
+    },
+    {
+      "size": 6,
+      "mass": 1.2,
+      "weighted_up": 7.807165271473212,
+      "mean_down": 5.5310296321303465,
+      "ratio": 1.4115211435716324,
+      "partition_ratio": 1.4115211435716324,
+      "analytic_ratio": 1.4115211435716324
+    },
+    {
+      "size": 7,
+      "mass": 0.0,
+      "weighted_up": 14.0,
+      "mean_down": 6.94488188976378,
+      "ratio": 2.015873015873016,
+      "partition_ratio": 2.015873015873016,
+      "analytic_ratio": 2.015873015873016
+    },
+    {
+      "size": 7,
+      "mass": 0.4,
+      "weighted_up": 11.692240322249475,
+      "mean_down": 6.866978125203249,
+      "ratio": 1.7026762149331016,
+      "partition_ratio": 1.7026762149331018,
+      "analytic_ratio": 1.7026762149331014
+    },
+    {
+      "size": 7,
+      "mass": 1.2,
+      "weighted_up": 9.108359483385415,
+      "mean_down": 6.603342342592609,
+      "ratio": 1.3793559398904776,
+      "partition_ratio": 1.3793559398904776,
+      "analytic_ratio": 1.3793559398904778
+    },
+    {
+      "size": 8,
+      "mass": 0.0,
+      "weighted_up": 16.0,
+      "mean_down": 7.968627450980392,
+      "ratio": 2.0078740157480315,
+      "partition_ratio": 2.0078740157480315,
+      "analytic_ratio": 2.0078740157480315
+    },
+    {
+      "size": 8,
+      "mass": 0.4,
+      "weighted_up": 13.362560368285115,
+      "mean_down": 7.910008338027395,
+      "ratio": 1.6893231710066037,
+      "partition_ratio": 1.6893231710066037,
+      "analytic_ratio": 1.6893231710066037
+    },
+    {
+      "size": 8,
+      "mass": 1.2,
+      "weighted_up": 10.40955369529762,
+      "mean_down": 7.666148812542335,
+      "ratio": 1.35785959154183,
+      "partition_ratio": 1.3578595915418297,
+      "analytic_ratio": 1.3578595915418297
+    },
+    {
+      "size": 9,
+      "mass": 0.0,
+      "weighted_up": 18.0,
+      "mean_down": 8.982387475538161,
+      "ratio": 2.003921568627451,
+      "partition_ratio": 2.003921568627451,
+      "analytic_ratio": 2.003921568627451
+    },
+    {
+      "size": 9,
+      "mass": 0.4,
+      "weighted_up": 15.032880414320754,
+      "mean_down": 8.939793954639109,
+      "ratio": 1.6815690037822149,
+      "partition_ratio": 1.6815690037822149,
+      "analytic_ratio": 1.6815690037822149
+    },
+    {
+      "size": 9,
+      "mass": 1.2,
+      "weighted_up": 11.710747907209818,
+      "mean_down": 8.720325099918565,
+      "ratio": 1.34292561034441,
+      "partition_ratio": 1.3429256103444103,
+      "analytic_ratio": 1.3429256103444103
+    }
+  ],
+  "max_fractional_error": 3.3306690738754696e-16,
+  "scope": "Rooted binary strip counting measure. The local mark weights are a toy model. Four-dimensional matter and curvature are unmeasured here."
+}

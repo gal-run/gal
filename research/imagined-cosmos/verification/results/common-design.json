@@ -1,0 +1,365 @@
+{
+  "nulls": {
+    "kaiser": [
+      [
+        1.0,
+        0.6666666666666666,
+        0.2
+      ],
+      [
+        0.0,
+        1.3333333333333333,
+        0.5714285714285714
+      ],
+      [
+        0.0,
+        0.0,
+        0.22857142857142856
+      ]
+    ],
+    "kaiser_null": [
+      0.08571428571428572,
+      -0.42857142857142855,
+      1.0
+    ],
+    "P4_response": 0.22857142857142856,
+    "positive_cov_eigenvalues": [
+      [
+        0.5566018867943396,
+        2.44339811320566
+      ],
+      [
+        0.6713129987805688,
+        2.4372584297908597
+      ]
+    ],
+    "deterministic_beta_max_error": 4.261174746389429e-13,
+    "null_target": 1.046650890345568,
+    "release": {
+      "2dfloz": [
+        {
+          "max_released_change": 0.0,
+          "response_rank": 2,
+          "true_power_directions": 6,
+          "singular_values": [
+            0.9952936789706471,
+            0.524896874023707
+          ],
+          "velocity_component_in_null": [
+            0.97147596495728,
+            0.9498290446514516
+          ]
+        },
+        {
+          "max_released_change": 0.0,
+          "response_rank": 4,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.1431176723323337,
+            0.6080374039049359,
+            0.42302204616436173,
+            0.20885325286573564
+          ],
+          "velocity_component_in_null": [
+            0.9152930866394791,
+            0.9153100424882917
+          ]
+        }
+      ],
+      "2dfhiz": [
+        {
+          "max_released_change": 0.0,
+          "response_rank": 2,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.1220719546456708,
+            0.5544009741103066
+          ],
+          "velocity_component_in_null": [
+            0.9685031954987152,
+            0.9518646190722259
+          ]
+        },
+        {
+          "max_released_change": 0.0,
+          "response_rank": 4,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.2785209481308184,
+            0.6358057511881492,
+            0.5076349942341623,
+            0.24096457335039714
+          ],
+          "velocity_component_in_null": [
+            0.9162459060759843,
+            0.9157131396340504
+          ]
+        }
+      ],
+      "cmass": [
+        {
+          "max_released_change": 0.0,
+          "response_rank": 2,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.2038998849805413,
+            0.614509765888089
+          ],
+          "velocity_component_in_null": [
+            0.9642616415720059,
+            0.9549042905402921
+          ]
+        },
+        {
+          "max_released_change": 0.0,
+          "response_rank": 4,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.3440313833410373,
+            0.707940012410708,
+            0.5946313082770639,
+            0.28812325403160943
+          ],
+          "velocity_component_in_null": [
+            0.9152852890734623,
+            0.9173433496695258
+          ]
+        }
+      ],
+      "lowz": [
+        {
+          "max_released_change": 0.0,
+          "response_rank": 2,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.0049726348498993,
+            0.5075616879377617
+          ],
+          "velocity_component_in_null": [
+            0.9697609303016747,
+            0.9501496455422404
+          ]
+        },
+        {
+          "max_released_change": 0.0,
+          "response_rank": 4,
+          "true_power_directions": 6,
+          "singular_values": [
+            1.1440239581050804,
+            0.5944609818617913,
+            0.43517415137332915,
+            0.2059313889298958
+          ],
+          "velocity_component_in_null": [
+            0.9129996652955007,
+            0.9149784508327081
+          ]
+        }
+      ]
+    },
+    "geometry": "Fixed unit AP. Smooth compact velocity perturbation centered at k=.03, half-width .012 h/Mpc. It vanishes at all ten native theory nodes. The two forced cosmologies can still be compared conditionally on their shapes."
+  },
+  "orientation": {
+    "2dfloz": {
+      "released_foreground": {
+        "0.03": {
+          "mu2": 0.028096357070981185,
+          "mu4": 0.009633654421719316,
+          "relative_RSD_mu4": 0.04816827210859658
+        },
+        "0.1": {
+          "mu2": 0.00852459706760198,
+          "mu4": 0.0029291296508490534,
+          "relative_RSD_mu4": 0.014645648254245264
+        }
+      },
+      "slice_dz_0.02": {
+        "0.03": {
+          "mu2": 0.3161012039955175,
+          "mu4": 0.18531795934521067,
+          "relative_RSD_mu4": 0.9265897967260532
+        },
+        "0.1": {
+          "mu2": 0.1648448776446203,
+          "mu4": 0.06597134055396078,
+          "relative_RSD_mu4": 0.32985670276980394
+        }
+      }
+    },
+    "2dfhiz": {
+      "released_foreground": {
+        "0.03": {
+          "mu2": 0.029255874174997587,
+          "mu4": 0.007174816848056716,
+          "relative_RSD_mu4": 0.03587408424028358
+        },
+        "0.1": {
+          "mu2": 0.0061657271353836645,
+          "mu4": 0.0017120176444407641,
+          "relative_RSD_mu4": 0.00856008822220382
+        }
+      },
+      "slice_dz_0.02": {
+        "0.03": {
+          "mu2": 0.3205220293491198,
+          "mu4": 0.18906755640558567,
+          "relative_RSD_mu4": 0.9453377820279284
+        },
+        "0.1": {
+          "mu2": 0.20113234396301413,
+          "mu4": 0.09263194443886853,
+          "relative_RSD_mu4": 0.46315972219434265
+        }
+      }
+    },
+    "cmass": {
+      "released_foreground": {
+        "0.03": {
+          "mu2": 0.0275603514297238,
+          "mu4": 0.0037195820804017373,
+          "relative_RSD_mu4": 0.018597910402008686
+        },
+        "0.1": {
+          "mu2": 0.0028418925446733953,
+          "mu4": 0.0002014324333372843,
+          "relative_RSD_mu4": 0.0010071621666864219
+        }
+      },
+      "slice_dz_0.02": {
+        "0.03": {
+          "mu2": 0.32067615939019023,
+          "mu4": 0.18919849831060806,
+          "relative_RSD_mu4": 0.9459924915530404
+        },
+        "0.1": {
+          "mu2": 0.20251048286934173,
+          "mu4": 0.09367617329083003,
+          "relative_RSD_mu4": 0.4683808664541501
+        }
+      }
+    },
+    "lowz": {
+      "released_foreground": {
+        "0.03": {
+          "mu2": 0.02634983120727331,
+          "mu4": 0.006392206881302758,
+          "relative_RSD_mu4": 0.031961034406513794
+        },
+        "0.1": {
+          "mu2": 0.005619235430529125,
+          "mu4": 0.0015673041319464412,
+          "relative_RSD_mu4": 0.007836520659732204
+        }
+      },
+      "slice_dz_0.02": {
+        "0.03": {
+          "mu2": 0.3162981080411666,
+          "mu4": 0.18548471356998097,
+          "relative_RSD_mu4": 0.9274235678499049
+        },
+        "0.1": {
+          "mu2": 0.16632115480706663,
+          "mu4": 0.0670202751882938,
+          "relative_RSD_mu4": 0.3351013759414691
+        }
+      }
+    }
+  },
+  "design": {
+    "point_ratio": 1.046650890345568,
+    "band_ratio": 1.0395072004586092,
+    "band_log": 0.0387467551400491,
+    "band_log_precision_3sigma": 0.012915585046683033,
+    "cells_modes_fullsky": [
+      204.87275210638433,
+      1500.5544816440595,
+      60347.209203244696,
+      442002.5322724142
+    ],
+    "sky_grids": [
+      {
+        "sky": 1.0,
+        "noise_to_signal_each": 0.0,
+        "sigma_delta_c2_Mpc_h_squared": 0.0,
+        "minimum_intrinsic_field_correlation": 0.9849019802735433
+      },
+      {
+        "sky": 1.0,
+        "noise_to_signal_each": 0.0,
+        "sigma_delta_c2_Mpc_h_squared": 1.0,
+        "minimum_intrinsic_field_correlation": 0.9904354320244302
+      },
+      {
+        "sky": 1.0,
+        "noise_to_signal_each": 0.01,
+        "sigma_delta_c2_Mpc_h_squared": 0.0,
+        "minimum_intrinsic_field_correlation": 0.9950537225430328
+      },
+      {
+        "sky": 1.0,
+        "noise_to_signal_each": 0.01,
+        "sigma_delta_c2_Mpc_h_squared": 1.0,
+        "minimum_intrinsic_field_correlation": null
+      },
+      {
+        "sky": 1.0,
+        "noise_to_signal_each": 0.03,
+        "sigma_delta_c2_Mpc_h_squared": 0.0,
+        "minimum_intrinsic_field_correlation": null
+      },
+      {
+        "sky": 1.0,
+        "noise_to_signal_each": 0.03,
+        "sigma_delta_c2_Mpc_h_squared": 1.0,
+        "minimum_intrinsic_field_correlation": null
+      },
+      {
+        "sky": 0.25,
+        "noise_to_signal_each": 0.0,
+        "sigma_delta_c2_Mpc_h_squared": 0.0,
+        "minimum_intrinsic_field_correlation": 0.996246946136693
+      },
+      {
+        "sky": 0.25,
+        "noise_to_signal_each": 0.0,
+        "sigma_delta_c2_Mpc_h_squared": 1.0,
+        "minimum_intrinsic_field_correlation": 0.9976174548655186
+      },
+      {
+        "sky": 0.25,
+        "noise_to_signal_each": 0.01,
+        "sigma_delta_c2_Mpc_h_squared": 0.0,
+        "minimum_intrinsic_field_correlation": null
+      },
+      {
+        "sky": 0.25,
+        "noise_to_signal_each": 0.01,
+        "sigma_delta_c2_Mpc_h_squared": 1.0,
+        "minimum_intrinsic_field_correlation": null
+      },
+      {
+        "sky": 0.25,
+        "noise_to_signal_each": 0.03,
+        "sigma_delta_c2_Mpc_h_squared": 0.0,
+        "minimum_intrinsic_field_correlation": null
+      },
+      {
+        "sky": 0.25,
+        "noise_to_signal_each": 0.03,
+        "sigma_delta_c2_Mpc_h_squared": 1.0,
+        "minimum_intrinsic_field_correlation": null
+      }
+    ],
+    "delta_mean_k_squared": 0.007800155579934178,
+    "max_sigma_delta_c2_if_other_errors_vanish": 1.6558112097030788,
+    "max_equal_independent_noise_fullsky_rho1": 0.014873435090924536,
+    "simulated_18000_sigma": 0.01487487849204181,
+    "predicted_rho98_fullsky_sigma": 0.01484247083652091,
+    "convention": "Independent real Gaussian modes, P variance 2P\u00b2/N. For independent additive field noise fractions nW,nV and intrinsic signal correlation rho, variance per log amplitude ratio is [(1+nW)^2+(1+nV)^2-2rho\u00b2]/(2N). Includes differential velocity c2 in quadrature; no assumption that released statistic-level canonical r equals field-level rho."
+  },
+  "higher_redshift": {
+    "publication": "https://doi.org/10.1093/mnras/staa3672",
+    "z_eff": 1.5,
+    "source": "Planck 2018 lensing \u00d7 eBOSS DR16 quasars, 0.8 < z < 2.2. An RSD beta fitted across scales is reused in the E_G angular bins. Its logarithmic derivative in the ratio of two angular bins is exactly zero. Underlying quasar multipoles could be reanalysed; this statement concerns only the published E_G compression."
+  }
+}

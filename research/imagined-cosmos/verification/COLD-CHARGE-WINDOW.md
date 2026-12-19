@@ -1,0 +1,5 @@
+# Oscillation length control for the coherent state
+
+Analytic inspection of a circular scalar in a static reference box gives a signed finite-duration endpoint response. This is a follow-up motivated by that derivation, not a blind analytic discovery. No finite-window grid or independent Gaussian comparison was run before this specification. The long-cone field grid is a separate registered experiment.
+
+With initially circular X and Y and a fixed dimensionless cut of 0.35, use a spherical past cone of conformal depth T=x/(m a_initial). Fix the canonical scalar data, initial York expansion and T under each vacuum variation. Test x = 0.3, 1.0, 2.0, 2.7, 3.0, 4.0 and 8.0 at both registered vacua and m/H_initial = 36 and 108. Compare the finite expanding solutions with the exact static limit and an independent phase-space propagator and Gaussian overlap. Report all values. A negative response on a short cone cannot be extrapolated to the full observation window. The cut and mass must be selected by independent physics for a cosmological prediction. No short window will be fitted to the existing posterior.

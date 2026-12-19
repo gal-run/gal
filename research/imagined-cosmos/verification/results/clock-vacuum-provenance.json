@@ -1,0 +1,51 @@
+{
+  "files": {
+    "verification/CLOCK-VACUUM.md": {
+      "bytes": 5072,
+      "sha256": "a9f45e11325c61e29818e09c745a147c0af70d9e01a913b6f51b42c24621e688"
+    },
+    "verification/CLOCK-VACUUM-PROTOCOL.md": {
+      "bytes": 2723,
+      "sha256": "446ab7af6b613c70f12d96f7893d4ed4509accebb39c6cc97b6a8f8e445a1397"
+    },
+    "verification/lean/ClockVacuum.lean": {
+      "bytes": 5570,
+      "sha256": "45788d461162d953c6acb7e4513999f6561e1e6626e623d76fe613199f858ca2"
+    },
+    "verification/python/clock_vacuum_checks.py": {
+      "bytes": 7699,
+      "sha256": "694496707cec6591855354f57a18cd91f84182d83d7e7822cf6c793151179870"
+    },
+    "verification/scripts/clock_vacuum_replay.sh": {
+      "bytes": 1463,
+      "sha256": "a5931a21242fdfbc4eff4bf61d497e352247d085c5f6d78334817a78055287f8"
+    },
+    "verification/results/clock-vacuum.json": {
+      "bytes": 2014,
+      "sha256": "e00a28f9ca81abec25c3d87b614b8d65d20d675c290349a1fd610128b5ca84bf"
+    },
+    "verification/results/clock-vacuum-proof-audit.txt": {
+      "bytes": 1002,
+      "sha256": "1e65a1675d962bba00d2cc0d14a8cd7820f42645618ca5cb4d2608c4a4d2e952"
+    },
+    "verification/results/clock-vacuum-paper-audit.json": {
+      "bytes": 337,
+      "sha256": "54ea69b949d89e96c8ae30ecf9c1a38ae36134cfc6728d22c178e2c6b04ea113"
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "bytes": 925307,
+      "sha256": "43140fcb3cd7cdd5726e45a8cadc758ba3135171bba4f33a84a085481b05ab95"
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "bytes": 7585362,
+      "sha256": "89589bb00aac61b069789c5f908a4bcaaa6a3b1f6e2ea0d24e759b9ede15a0ae"
+    },
+    "whitepaper/pdf/journal.typ": {
+      "bytes": 19547,
+      "sha256": "17606ff4964db7b44c3dd5f271baa180138256fde0e830c0fc04b4bb0d7a803c"
+    }
+  },
+  "registration": "private record monorepo#5379 comment 7310031732",
+  "lean": "4.36.0",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+}

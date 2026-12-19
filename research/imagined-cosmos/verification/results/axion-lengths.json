@@ -1,0 +1,24 @@
+{
+  "assumptions": "one metre, flat FLRW benchmark, present comoving particle horizon, conventional Planck units",
+  "planck_m": 1.6162550244237053e-35,
+  "horizon_m": 4.3645443839869226e+26,
+  "horizon_Glyr": 46.13327054011629,
+  "hubble_m": 1.3724968349418282e+26,
+  "de_sitter_m": 1.6584226942991277e+26,
+  "decades_down": 34.7914901120258,
+  "decades_up": 26.639938914284905,
+  "middle_m": 8.39893849836938e-05,
+  "vacuum_length_m": 8.808099486372589e-05,
+  "Lambda_m_minus2": 1.0907639863909964e-52,
+  "Lambda_times_planck_length_squared": 2.8493812779343156e-122,
+  "cosmological_to_planck_energy_density": 1.1337327878418701e-123,
+  "density_J_per_m3": 5.252523677763367e-10,
+  "density_eV4": 2.518935435190545e-11,
+  "relative_length_crosscheck": 0.0,
+  "independent_horizon_integrals": [
+    3.180003241444203,
+    3.1800032414441954
+  ],
+  "torsion_balance_minimum_separation_um": 52,
+  "experimental_unit_strength_Yukawa_range_95pct_upper_um": 38.6
+}

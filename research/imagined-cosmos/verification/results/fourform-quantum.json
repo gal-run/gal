@@ -1,0 +1,204 @@
+{
+  "dual_sums": [
+    {
+      "width": 0.7,
+      "theta": "0",
+      "winding": 1.7548609130099042,
+      "canonical": 1.7548609130099042,
+      "absolute_normalized_error": 1.2016367108330508e-81
+    },
+    {
+      "width": 0.7,
+      "theta": ".07",
+      "winding": 1.6738561581943212,
+      "canonical": 1.6738561581943212,
+      "absolute_normalized_error": 0.0
+    },
+    {
+      "width": 0.7,
+      "theta": ".43",
+      "winding": 0.36918235335765226,
+      "canonical": 0.36918235335765226,
+      "absolute_normalized_error": 0.0
+    },
+    {
+      "width": 0.7,
+      "theta": ".98",
+      "winding": 1.748101366504349,
+      "canonical": 1.748101366504349,
+      "absolute_normalized_error": 0.0
+    },
+    {
+      "width": 0.7,
+      "theta": "1.13",
+      "winding": 1.4912087591830343,
+      "canonical": 1.4912087591830343,
+      "absolute_normalized_error": 0.0
+    },
+    {
+      "width": 2.0,
+      "theta": "0",
+      "winding": 5.013256549262001,
+      "canonical": 5.013256549262001,
+      "absolute_normalized_error": 1.6822913951662714e-81
+    },
+    {
+      "width": 2.0,
+      "theta": ".07",
+      "winding": 3.4048375228622985,
+      "canonical": 3.4048375228622985,
+      "absolute_normalized_error": 8.411456975831357e-82
+    },
+    {
+      "width": 2.0,
+      "theta": ".43",
+      "winding": 2.289865920658905e-06,
+      "canonical": 2.289865920658905e-06,
+      "absolute_normalized_error": 1.7389316533973866e-82
+    },
+    {
+      "width": 2.0,
+      "theta": ".98",
+      "winding": 4.8573983695903955,
+      "canonical": 4.8573983695903955,
+      "absolute_normalized_error": 0.0
+    },
+    {
+      "width": 2.0,
+      "theta": "1.13",
+      "winding": 1.3201101746211965,
+      "canonical": 1.3201101746211965,
+      "absolute_normalized_error": 8.411456975831357e-82
+    },
+    {
+      "width": 6.0,
+      "theta": "0",
+      "winding": 15.039769647786002,
+      "canonical": 15.039769647786002,
+      "absolute_normalized_error": 1.121527596777514e-81
+    },
+    {
+      "width": 6.0,
+      "theta": ".07",
+      "winding": 0.4624122682600826,
+      "canonical": 0.4624122682600826,
+      "absolute_normalized_error": 3.8552511139227054e-82
+    },
+    {
+      "width": 6.0,
+      "theta": ".43",
+      "winding": 1.3013390063706015e-56,
+      "canonical": 1.3013390063706015e-56,
+      "absolute_normalized_error": 3.196099752359786e-82
+    },
+    {
+      "width": 6.0,
+      "theta": ".98",
+      "winding": 11.318667973675543,
+      "canonical": 11.318667973675543,
+      "absolute_normalized_error": 3.364582790332543e-81
+    },
+    {
+      "width": 6.0,
+      "theta": "1.13",
+      "winding": 9.154896128242616e-05,
+      "canonical": 9.154896128242616e-05,
+      "absolute_normalized_error": 2.5718416460862784e-81
+    },
+    {
+      "width": 20.0,
+      "theta": "0",
+      "winding": 50.13256549262001,
+      "canonical": 50.13256549262001,
+      "absolute_normalized_error": 0.0
+    },
+    {
+      "width": 20.0,
+      "theta": ".07",
+      "winding": 7.902530640307852e-16,
+      "canonical": 7.902530640307852e-16,
+      "absolute_normalized_error": 3.151679642570777e-82
+    },
+    {
+      "width": 20.0,
+      "theta": ".43",
+      "winding": -1.4748766249845636e-79,
+      "canonical": 0.0,
+      "absolute_normalized_error": 2.9419532204105525e-81
+    },
+    {
+      "width": 20.0,
+      "theta": ".98",
+      "winding": 2.1305867226004818,
+      "canonical": 2.1305867226004818,
+      "absolute_normalized_error": 2.35520795323278e-81
+    },
+    {
+      "width": 20.0,
+      "theta": "1.13",
+      "winding": 5.612350437975578e-57,
+      "canonical": 5.612350437975578e-57,
+      "absolute_normalized_error": 6.210282680957227e-81
+    }
+  ],
+  "coherent_cases": [
+    {
+      "vacuum_phase_shift": 0.0,
+      "two_sector_return_probability": 1.0,
+      "three_sector_return_probability": 1.0,
+      "density_matrix_probability_error": 0.0,
+      "max_diagonal_change": 0.0
+    },
+    {
+      "vacuum_phase_shift": 0.125,
+      "two_sector_return_probability": 0.14644660940672624,
+      "three_sector_return_probability": 0.14644660940672624,
+      "density_matrix_probability_error": 0.0,
+      "max_diagonal_change": 5.064350488901099e-18
+    },
+    {
+      "vacuum_phase_shift": 0.3333333333333333,
+      "two_sector_return_probability": 1.0,
+      "three_sector_return_probability": 0.3700000000000002,
+      "density_matrix_probability_error": 1.1102230246251565e-16,
+      "max_diagonal_change": 1.1155498318426024e-16
+    },
+    {
+      "vacuum_phase_shift": 0.5,
+      "two_sector_return_probability": 3.374459510989179e-32,
+      "three_sector_return_probability": 6.145186081587427e-32,
+      "density_matrix_probability_error": 1.15539389154921e-17,
+      "max_diagonal_change": 2.411627138981888e-32
+    },
+    {
+      "vacuum_phase_shift": 1.0,
+      "two_sector_return_probability": 1.0,
+      "three_sector_return_probability": 1.0,
+      "density_matrix_probability_error": 0.0,
+      "max_diagonal_change": 4.823254277963776e-32
+    }
+  ],
+  "periodic_gcd": 1,
+  "canonical_mesh": [
+    {
+      "reference_scale": "electroweak",
+      "mu_eV": 246219650794.1374,
+      "log10_step_over_observed_if_unit_ratio": 56.164589453147556,
+      "minimum_slope_over_charge_for_uniform_observed_tolerance": 7.303978018082912e+55
+    },
+    {
+      "reference_scale": "reduced_Planck",
+      "mu_eV": 2.435e+27,
+      "log10_step_over_observed_if_unit_ratio": 120.14529447123881,
+      "minimum_slope_over_charge_for_uniform_observed_tolerance": 6.986577414095447e+119
+    },
+    {
+      "reference_scale": "one_milli_eV",
+      "mu_eV": 0.001,
+      "log10_step_over_observed_if_unit_ratio": -1.4007013909637942,
+      "minimum_slope_over_charge_for_uniform_observed_tolerance": 0.01987323707252783
+    }
+  ],
+  "maximum_mu_for_unit_ratio_meV": 2.6633782366388914,
+  "assumptions": "The classical spacetime four-cycle winding and the canonical momentum on a compact spatial three-cycle are different constructions. A periodic one-coordinate rotor has integer momentum up to a fixed theta offset. Winding amplitudes use an illustrative Gaussian regulator and a coherent projection. No membrane transition or direct flux measurement is assumed. Diagonal observables alone are insensitive to the relative phase."
+}

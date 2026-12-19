@@ -1,0 +1,127 @@
+{
+  "articles": [
+    {
+      "date": [
+        2019,
+        10,
+        17
+      ],
+      "doi": "10.1103/PhysRevD.100.083527",
+      "journal": "Physical Review D",
+      "title": "Stability analysis of de Sitter solutions in models with the Gauss-Bonnet term"
+    },
+    {
+      "date": [
+        1989,
+        1,
+        1
+      ],
+      "doi": "10.1103/RevModPhys.61.1",
+      "journal": "Reviews of Modern Physics",
+      "title": "The cosmological constant problem"
+    },
+    {
+      "date": [
+        2012,
+        1,
+        30
+      ],
+      "doi": "10.1103/PhysRevLett.108.051101",
+      "journal": "Physical Review Letters",
+      "title": "General Second-Order Scalar-Tensor Theory and Self-Tuning"
+    },
+    {
+      "date": [
+        2014,
+        10,
+        14
+      ],
+      "doi": "10.1103/PhysRevD.90.084023",
+      "journal": "Physical Review D",
+      "title": "Vacuum energy sequestering: The framework and its cosmological consequences"
+    },
+    {
+      "date": [
+        2026,
+        2,
+        16
+      ],
+      "doi": "10.1007/JHEP02(2026)156",
+      "journal": "Journal of High Energy Physics",
+      "title": "Casimir energy stabilization of Standard Model landscape in dark dimension"
+    },
+    {
+      "date": [
+        2024,
+        8
+      ],
+      "doi": "10.1016/j.physletb.2024.138775",
+      "journal": "Physics Letters B",
+      "title": "Anti-de Sitter \u2192 de Sitter transition driven by Casimir forces and mitigating tensions in cosmological parameters"
+    },
+    {
+      "date": [
+        2003,
+        9
+      ],
+      "doi": "10.1038/nature01997",
+      "journal": "Nature",
+      "title": "A test of general relativity using radio links with the Cassini spacecraft"
+    },
+    {
+      "date": [
+        2020,
+        3,
+        10
+      ],
+      "doi": "10.1103/PhysRevLett.124.101101",
+      "journal": "Physical Review Letters",
+      "title": "New Test of the Gravitational\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mn>1</mml:mn>\n                      <mml:mo stretchy=\"false\">/</mml:mo>\n                      <mml:msup>\n                        <mml:mi>r</mml:mi>\n                        <mml:mn>2</mml:mn>\n                      </mml:msup>\n                    </mml:math>\n                    Law at Separations down to\n                    <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\">\n                      <mml:mrow>\n                        <mml:mn>52</mml:mn>\n                        <mml:mtext>\u2009</mml:mtext>\n                        <mml:mtext>\u2009</mml:mtext>\n                        <mml:mi>\u03bc</mml:mi>\n                        <mml:mi mathvariant=\"normal\">m</mml:mi>\n                      </mml:mrow>\n                    </mml:math>"
+    },
+    {
+      "date": [
+        2007,
+        6,
+        26
+      ],
+      "doi": "10.1088/1126-6708/2007/06/078",
+      "journal": "Journal of High Energy Physics",
+      "title": "Quantum horizons of the standard model landscape"
+    },
+    {
+      "date": [
+        2025,
+        10,
+        22
+      ],
+      "doi": "10.1038/s41586-025-09599-3",
+      "journal": "Nature",
+      "title": "Joint neutrino oscillation analysis from the T2K and NOvA experiments"
+    },
+    {
+      "date": [
+        2026,
+        6,
+        10
+      ],
+      "doi": "10.1038/s41586-026-10538-z",
+      "journal": "Nature",
+      "title": "Measurement of reactor neutrino oscillation with the first JUNO data"
+    },
+    {
+      "date": [
+        2020,
+        9
+      ],
+      "doi": "10.1051/0004-6361/201833910",
+      "journal": "Astronomy &amp; Astrophysics",
+      "title": "<i>Planck</i>\n                    2018 results"
+    }
+  ],
+  "benchmark_pdf": {
+    "bytes": 652618,
+    "inspected": "Published Figure 1 caption and equations 3.6, 3.9 and 4.2. The radius reference is 107 inverse-square eV.",
+    "sha256": "c1f10bca2fb238b56f0792e186b3037916523108b3c5d212fad490b3dbd1a3bc",
+    "source": "https://inspirehep.net/files/c604fffe477db915e66640565bd4ce8c"
+  }
+}

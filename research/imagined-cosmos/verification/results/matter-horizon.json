@@ -1,0 +1,126 @@
+{
+  "symbolic_metric": {
+    "tidal_eigenvalues": [
+      "Lambda/3 + 2*mu/r**3",
+      "Lambda/3 - mu/r**3",
+      "Lambda/3 - mu/r**3"
+    ],
+    "R": "4*Lambda",
+    "trace": "Lambda",
+    "Kretschmann": "8*Lambda**2/3 + 48*mu**2/r**6",
+    "Weyl_squared": "48*mu**2/r**6"
+  },
+  "cosmological_B_per_s2": 3.2628972238395553e-36,
+  "cosmological_lambda_per_m2": 1.089138833700683e-52,
+  "tidal_trace_s_minus2": 9.788691671518665e-36,
+  "max_equal_axis_absolute_sigma_for_3sigma_s_minus2": 1.88383459052185e-36,
+  "holes": [
+    {
+      "name": "Sgr A*",
+      "mass_solar": 4261000.0,
+      "r_g_m": 6291899287.131582,
+      "balance_radius_pc": 18068.52548925525,
+      "estimates": [
+        {
+          "r_over_rg": 2.01,
+          "mass_tide_s_minus2": 0.0002795694479442554,
+          "vacuum_to_mass_tide": 1.1671150935241533e-32,
+          "epsilon_each_eigenvalue_for_3sigma": 4.7647274170580726e-33,
+          "log10_Weyl_to_vacuum_Kretschmann": 64.16680262458817
+        },
+        {
+          "r_over_rg": 3.0,
+          "mass_tide_s_minus2": 8.408414587205809e-05,
+          "vacuum_to_mass_tide": 3.880514203955118e-32,
+          "epsilon_each_eigenvalue_for_3sigma": 1.5842132898854153e-32,
+          "log10_Weyl_to_vacuum_Kretschmann": 63.12325144079313
+        },
+        {
+          "r_over_rg": 6.0,
+          "mass_tide_s_minus2": 1.0510518234007261e-05,
+          "vacuum_to_mass_tide": 3.1044113631640945e-31,
+          "epsilon_each_eigenvalue_for_3sigma": 1.2673706319083322e-31,
+          "log10_Weyl_to_vacuum_Kretschmann": 61.317071466809246
+        },
+        {
+          "r_over_rg": 10.0,
+          "mass_tide_s_minus2": 2.2702719385455673e-06,
+          "vacuum_to_mass_tide": 1.4372274829463408e-30,
+          "epsilon_each_eigenvalue_for_3sigma": 5.867456629205245e-31,
+          "log10_Weyl_to_vacuum_Kretschmann": 59.98597896911111
+        },
+        {
+          "r_over_rg": 1000.0,
+          "mass_tide_s_minus2": 2.270271938545568e-12,
+          "vacuum_to_mass_tide": 1.4372274829463402e-24,
+          "epsilon_each_eigenvalue_for_3sigma": 5.867456629205243e-25,
+          "log10_Weyl_to_vacuum_Kretschmann": 47.98597896911111
+        }
+      ]
+    },
+    {
+      "name": "M87*",
+      "mass_solar": 6500000000.0,
+      "r_g_m": 9598062747325.812,
+      "balance_radius_pc": 207996.8000343631,
+      "estimates": [
+        {
+          "r_over_rg": 2.01,
+          "mass_tide_s_minus2": 1.2013956745039292e-10,
+          "vacuum_to_mass_tide": 2.715922233686121e-26,
+          "epsilon_each_eigenvalue_for_3sigma": 1.1087706089351553e-26,
+          "log10_Weyl_to_vacuum_Kretschmann": 51.43319533481857
+        },
+        {
+          "r_over_rg": 3.0,
+          "mass_tide_s_minus2": 3.6133536725082525e-11,
+          "vacuum_to_mass_tide": 9.030107538780106e-26,
+          "epsilon_each_eigenvalue_for_3sigma": 3.6865259654118206e-26,
+          "log10_Weyl_to_vacuum_Kretschmann": 50.389644151023525
+        },
+        {
+          "r_over_rg": 6.0,
+          "mass_tide_s_minus2": 4.516692090635316e-12,
+          "vacuum_to_mass_tide": 7.224086031024085e-25,
+          "epsilon_each_eigenvalue_for_3sigma": 2.9492207723294565e-25,
+          "log10_Weyl_to_vacuum_Kretschmann": 48.58346417703964
+        },
+        {
+          "r_over_rg": 10.0,
+          "mass_tide_s_minus2": 9.756054915772281e-13,
+          "vacuum_to_mass_tide": 3.3444842736222615e-24,
+          "epsilon_each_eigenvalue_for_3sigma": 1.3653799871895632e-24,
+          "log10_Weyl_to_vacuum_Kretschmann": 47.2523716793415
+        },
+        {
+          "r_over_rg": 1000.0,
+          "mass_tide_s_minus2": 9.756054915772282e-19,
+          "vacuum_to_mass_tide": 3.3444842736222616e-18,
+          "epsilon_each_eigenvalue_for_3sigma": 1.3653799871895632e-18,
+          "log10_Weyl_to_vacuum_Kretschmann": 35.2523716793415
+        }
+      ]
+    }
+  ],
+  "s2": {
+    "a_AU": 1031.3158086,
+    "e": 0.884649,
+    "period_year": 16.045008355985303,
+    "GR_precession_arcmin": 12.155920161636041,
+    "cosmological_precession_arcsec": 1.9206740502914334e-14,
+    "reported_precession_scale": [
+      1.1,
+      0.19
+    ],
+    "approx_observed_sigma_arcsec": 138.5774898426509,
+    "cosmological_signal_over_observed_sigma": 1.3859928134593005e-16,
+    "conditional_sigma_Lambda_per_m2": 7.85818528872672e-37,
+    "scalar_equivalent_lambda_central_per_m2": 4.1358869940666985e-37,
+    "analytic_derivative": 4.39437432463889,
+    "independent_orbital_derivatives": [
+      4.394374324586299,
+      4.3943743251142715
+    ]
+  },
+  "caveats": "At momentary rest outside the static horizon or for radial boosts, these vacuum tidal eigenvalues have the given form. For any freely falling timelike observer the Ricci trace is unchanged. Imaging calibrates mass only. S2 is a published 14-parameter relativistic precession fit; an actual Lambda posterior requires joint orbital, extended-mass and reference-frame modelling."
+}

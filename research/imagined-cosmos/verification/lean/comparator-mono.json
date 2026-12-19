@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeMono",
+ "solution_module": "SolutionMono",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Mono.mono_free",
+  "ImaginedCosmos.Census.Mono.mono_ratio",
+  "ImaginedCosmos.Census.Mono.mono_bij",
+  "ImaginedCosmos.Census.Mono.mono_inversion"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

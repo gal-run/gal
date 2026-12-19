@@ -1,0 +1,54 @@
+{
+  "critical_mass_solar": 2.163051678415128e+22,
+  "holes": [
+    {
+      "Tb_kelvin": 1.4480780124301753e-14,
+      "Tc_kelvin": 2.1959108635203132e-30,
+      "temperature_ratio": 6594429839965040.0,
+      "name": "Sgr A*",
+      "mass_over_critical": 1.9699020797885157e-16,
+      "r_b_m": 12583798574.263163,
+      "r_c_m": 1.6596595363646105e+26,
+      "fractional_black_horizon_shift": 5.748909931785362e-33,
+      "fractional_cosmic_horizon_shift": -3.791078320143677e-17
+    },
+    {
+      "Tb_kelvin": 9.492708324561502e-18,
+      "Tc_kelvin": 2.1959108635200596e-30,
+      "temperature_ratio": 4322902392014.505,
+      "name": "M87*",
+      "mass_over_critical": 3.005013733542678e-13,
+      "r_b_m": 19196125494651.62,
+      "r_c_m": 1.6596595363645147e+26,
+      "fractional_black_horizon_shift": 1.3377937094489047e-26,
+      "fractional_cosmic_horizon_shift": -5.783151626598461e-14
+    }
+  ],
+  "near_coalescence": [
+    {
+      "one_minus_9Lambda_mu2": 0.01,
+      "r_b_over_mu": 2.839096223562624,
+      "r_c_over_mu": 3.1877696271793523,
+      "gap_over_asymptote": 1.0065334171869054
+    },
+    {
+      "one_minus_9Lambda_mu2": 0.001,
+      "r_b_over_mu": 2.946526537293782,
+      "r_c_over_mu": 3.0561421063217336,
+      "gap_over_asymptote": 1.0006486635062302
+    },
+    {
+      "one_minus_9Lambda_mu2": 1e-06,
+      "r_b_over_mu": 2.998269281404126,
+      "r_c_over_mu": 3.0017333852645165,
+      "gap_over_asymptote": 1.000000648148663
+    },
+    {
+      "one_minus_9Lambda_mu2": 1e-10,
+      "r_b_over_mu": 2.9999826796252567,
+      "r_c_over_mu": 3.00001732064141,
+      "gap_over_asymptote": 1.0000000000648148
+    }
+  ],
+  "qualifications": "Ideal spherical vacuum with positive constant Lambda and isolated mass. Two distinct areal horizon radii identify Lambda. The cosmological event horizon is a global surface and these two radii have not been observed together. The numerical examples use a cosmological benchmark as input."
+}

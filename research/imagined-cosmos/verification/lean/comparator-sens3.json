@@ -1,0 +1,10 @@
+{
+ "challenge_module": "ChallengeSens3",
+ "solution_module": "SolutionSens3",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Sens3.sens_sharp"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

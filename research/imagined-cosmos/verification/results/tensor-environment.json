@@ -1,0 +1,13 @@
+{
+  "python": "3.12.3",
+  "mathlib": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "packages": {
+    "mpmath": "1.3.0",
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "sympy": "1.14.0",
+    "python-flint": "0.8.0"
+  },
+  "threads": 1
+}

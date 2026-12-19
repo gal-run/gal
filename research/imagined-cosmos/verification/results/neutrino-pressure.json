@@ -1,0 +1,32 @@
+{
+  "coexistence": {
+    "coexistence_endpoint": 1.414,
+    "exact_endpoint": 1.4142135623730951,
+    "grid_points": 6001,
+    "hull_max_abs_error": 2.2804443444712774e-08,
+    "minimum_equilibrium_pressure": 0.0,
+    "pressure_left": 0.125,
+    "pressure_right": -0.875,
+    "pure_crossing_density": 0.5
+  },
+  "mass_to_temperature_count": 7,
+  "massless_saturation": 1.0000000000000002,
+  "moment_crosscheck_max_rel": 1.9984014443252818e-14,
+  "stable_branch": {
+    "direct_pressure_gain_over_cap": 0.2053401929220518,
+    "finite_difference_energy_error": 2.8238522631340857e-12,
+    "finite_difference_pressure_error": 1.3974821300166695e-11,
+    "minimizer_scaled_distance": 2.117210277480806e-08,
+    "positive_stability_margin": 0.8047461586262483,
+    "sampled_temperatures": 40
+  },
+  "thermal_derivative_ratios": [
+    0.9999998552555841,
+    0.9996389077216414,
+    0.9682303090595844,
+    0.5582265695522054,
+    0.051215042873547834,
+    0.017104093869852146,
+    0.002052973043979309
+  ]
+}

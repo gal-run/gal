@@ -1,0 +1,75 @@
+{
+  "design": "Noiseless GR mean against the finite alternative. Independent normalization in the temperature spectrum and each galaxy redshift. GR galaxy bias normalization uses the observed best fit. Multiply all errors by the reported fraction holding covariance correlations fixed for expected squared separation nine. No cross-survey combination, precision floors, or nuisance refit beyond amplitudes. Spectral truncation can set a numerical floor.",
+  "models": {
+    "ext_field_attr-eps-2e-02": {
+      "epsilon": 0.02,
+      "planck_shape_delta_chi2": 2247.8286119986556,
+      "planck_sigma_fraction_for_three": 15.803756979481724,
+      "wigglez_shape_delta_chi2": 8.002695992153186,
+      "wigglez_sigma_fraction_for_three": 0.9429678910612896
+    },
+    "ext_field_attr-eps-2e-03": {
+      "epsilon": 0.002,
+      "planck_shape_delta_chi2": 29.69226247151872,
+      "planck_sigma_fraction_for_three": 1.8163535654197922,
+      "wigglez_shape_delta_chi2": 4.5894167052672925,
+      "wigglez_sigma_fraction_for_three": 0.7140974649682938
+    },
+    "ext_field_attr-eps-2e-04": {
+      "epsilon": 0.0002,
+      "planck_shape_delta_chi2": 16.462482171705446,
+      "planck_sigma_fraction_for_three": 1.352466149574565,
+      "wigglez_shape_delta_chi2": 0.48429640013316233,
+      "wigglez_sigma_fraction_for_three": 0.23197135841716954
+    },
+    "ext_field_attr-eps-2e-06": {
+      "epsilon": 2e-06,
+      "planck_shape_delta_chi2": 16.868408984694053,
+      "planck_sigma_fraction_for_three": 1.369038956701381,
+      "wigglez_shape_delta_chi2": 0.11809884434928253,
+      "wigglez_sigma_fraction_for_three": 0.11455170804744445
+    },
+    "ext_field_attr-eps-2e-08": {
+      "epsilon": 2e-08,
+      "planck_shape_delta_chi2": 16.922039346892923,
+      "planck_sigma_fraction_for_three": 1.3712135479564127,
+      "wigglez_shape_delta_chi2": 0.1514792973534232,
+      "wigglez_sigma_fraction_for_three": 0.12973447128373108
+    },
+    "zero-eps-2e-02": {
+      "epsilon": 0.02,
+      "planck_shape_delta_chi2": 2394.93047026856,
+      "planck_sigma_fraction_for_three": 16.31267561086763,
+      "wigglez_shape_delta_chi2": 5.909485581009817,
+      "wigglez_sigma_fraction_for_three": 0.8103144506925016
+    },
+    "zero-eps-2e-03": {
+      "epsilon": 0.002,
+      "planck_shape_delta_chi2": 21.616944650643127,
+      "planck_sigma_fraction_for_three": 1.5498008707444797,
+      "wigglez_shape_delta_chi2": 3.0838339496427167,
+      "wigglez_sigma_fraction_for_three": 0.5853616118494349
+    },
+    "zero-eps-2e-04": {
+      "epsilon": 0.0002,
+      "planck_shape_delta_chi2": 0.16939950871036522,
+      "planck_sigma_fraction_for_three": 0.13719390523811553,
+      "wigglez_shape_delta_chi2": 1.0187626036507977,
+      "wigglez_sigma_fraction_for_three": 0.3364459018179426
+    },
+    "zero-eps-2e-06": {
+      "epsilon": 2e-06,
+      "planck_shape_delta_chi2": 0.018382806377721363,
+      "planck_sigma_fraction_for_three": 0.04519440277256732,
+      "wigglez_shape_delta_chi2": 0.002636949504149864,
+      "wigglez_sigma_fraction_for_three": 0.01711707887900225
+    },
+    "zero-eps-2e-08": {
+      "epsilon": 2e-08,
+      "planck_shape_delta_chi2": 0.018889381581036858,
+      "planck_sigma_fraction_for_three": 0.045812882202179356,
+      "wigglez_shape_delta_chi2": 7.549641897643423e-05,
+      "wigglez_sigma_fraction_for_three": 0.002896289177099134
+    }
+  }
+}

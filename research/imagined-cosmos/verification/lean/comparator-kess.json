@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeKess",
+ "solution_module": "SolutionKess",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Kess.kess_x2_stable",
+  "ImaginedCosmos.Census.Kess.kess_cs2_form",
+  "ImaginedCosmos.Census.Kess.kess_stable_iff",
+  "ImaginedCosmos.Census.Kess.kess_subluminal"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

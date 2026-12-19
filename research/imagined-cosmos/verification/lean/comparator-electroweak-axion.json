@@ -1,0 +1,39 @@
+{
+ "challenge_module": "ChallengeElectroweakAxion",
+ "solution_module": "SolutionElectroweakAxion",
+ "theorem_names": [
+  "ImaginedCosmos.Census.ElectroweakAxion.threshold_residual",
+  "ImaginedCosmos.Census.ElectroweakAxion.matched_thresholds_cancel",
+  "ImaginedCosmos.Census.ElectroweakAxion.threshold_residual_bound",
+  "ImaginedCosmos.Census.ElectroweakAxion.amplitude_log_sensitivity",
+  "ImaginedCosmos.Census.ElectroweakAxion.matching_coefficient_unique",
+  "ImaginedCosmos.Census.ElectroweakAxion.cosine_phase_range",
+  "ImaginedCosmos.Census.ElectroweakAxion.potential_derivatives",
+  "ImaginedCosmos.Census.ElectroweakAxion.stationary_nonnegative_curvature_density",
+  "ImaginedCosmos.Census.ElectroweakAxion.additive_vacuum_response",
+  "ImaginedCosmos.Census.ElectroweakAxion.friedmann_vacuum_response",
+  "ImaginedCosmos.Census.ElectroweakAxion.hilltop_stationarity_and_curvature",
+  "ImaginedCosmos.Census.ElectroweakAxion.growing_exponent_positive_root",
+  "ImaginedCosmos.Census.ElectroweakAxion.hilltop_growing_mode",
+  "ImaginedCosmos.Census.ElectroweakAxion.stable_stationary_de_sitter_requires_positive_offset",
+  "ImaginedCosmos.Census.ElectroweakAxion.zero_offset_hilltop_growth_ratio",
+  "ImaginedCosmos.Census.ElectroweakAxion.hilltop_growth_under_decay_constant_bound",
+  "ImaginedCosmos.Census.ElectroweakAxion.growing_mode_initial_displacement"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.ElectroweakAxion.amplitude",
+  "ImaginedCosmos.Census.ElectroweakAxion.amplitudeWithThresholds",
+  "ImaginedCosmos.Census.ElectroweakAxion.potential",
+  "ImaginedCosmos.Census.ElectroweakAxion.growingExponent"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

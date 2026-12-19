@@ -1,0 +1,134 @@
+{
+  "formula": "rho = (1/8 pi) G (m_e/alpha)^6 c^4 / hbar^4",
+  "density_gev_per_m3": 4.096148004313913,
+  "density_natural_units_route": 4.096148004229594,
+  "theory_sigma": 9.011525609490609e-05,
+  "language_size": 6358,
+  "single_mass_members": 748,
+  "calibrations": {
+    "planck_2018": {
+      "density": 3.273482909827707,
+      "sigma": 0.08738516071916287,
+      "source": "arXiv:1807.06209, base LCDM TT,TE,EE+lowE+lensing",
+      "z": 9.414237500742335,
+      "ratio": 1.2513118648080876,
+      "chance_count": {
+        "beck_distance_in_ln": 0.22419249282912396,
+        "closer_than_beck": 30,
+        "closer_than_beck_single_mass": 3,
+        "inside_two_sigma": 8,
+        "inside_two_sigma_single_mass": 1,
+        "beck_rank": 31,
+        "closest_five": [
+          {
+            "prefactor": "4pi",
+            "alpha_power": 2,
+            "masses": {
+              "muon": 1,
+              "pion": 5
+            },
+            "ln_distance": 0.0011783256892714533
+          },
+          {
+            "prefactor": "1/(2pi)",
+            "alpha_power": 1,
+            "masses": {
+              "muon": 3,
+              "pion": 3
+            },
+            "ln_distance": 0.006552070002527444
+          },
+          {
+            "prefactor": "1/pi",
+            "alpha_power": -4,
+            "masses": {
+              "electron": 5,
+              "proton": 1
+            },
+            "ln_distance": 0.02142556038551402
+          },
+          {
+            "prefactor": "2",
+            "alpha_power": 4,
+            "masses": {
+              "proton": 6
+            },
+            "ln_distance": 0.031640849715110164
+          },
+          {
+            "prefactor": "8pi",
+            "alpha_power": 3,
+            "masses": {
+              "electron": 1,
+              "proton": 5
+            },
+            "ln_distance": 0.03251896747207628
+          }
+        ]
+      }
+    },
+    "pantheon_plus_sh0es": {
+      "density": 3.7806976039258737,
+      "sigma": 0.1525841054603868,
+      "source": "arXiv:2202.04077, flat LCDM",
+      "z": 2.0673866679724404,
+      "ratio": 1.0834370884517386,
+      "chance_count": {
+        "beck_distance_in_ln": 0.08013847704295497,
+        "closer_than_beck": 10,
+        "closer_than_beck_single_mass": 1,
+        "inside_two_sigma": 10,
+        "inside_two_sigma_single_mass": 1,
+        "beck_rank": 11,
+        "closest_five": [
+          {
+            "prefactor": "1/pi",
+            "alpha_power": -1,
+            "masses": {
+              "electron": 2,
+              "pion": 4
+            },
+            "ln_distance": 0.0018110602968997025
+          },
+          {
+            "prefactor": "1/(2pi)",
+            "alpha_power": 0,
+            "masses": {
+              "electron": 1,
+              "pion": 5
+            },
+            "ln_distance": 0.005245095849027326
+          },
+          {
+            "prefactor": "1/(4pi)",
+            "alpha_power": 1,
+            "masses": {
+              "pion": 6
+            },
+            "ln_distance": 0.008679131401158724
+          },
+          {
+            "prefactor": "8pi",
+            "alpha_power": 2,
+            "masses": {
+              "muon": 3,
+              "pion": 3
+            },
+            "ln_distance": 0.00880125088048489
+          },
+          {
+            "prefactor": "1/pi",
+            "alpha_power": 1,
+            "masses": {
+              "muon": 5,
+              "pion": 1
+            },
+            "ln_distance": 0.01417499519373755
+          }
+        ]
+      }
+    }
+  },
+  "verdict": "excluded on one calibration",
+  "registered_expectation_met": true
+}

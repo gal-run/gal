@@ -1,0 +1,18 @@
+{
+  "default2048": {
+    "physical_quadrature_B": 0.00025263563048822784,
+    "pseudovalue_sigma": 0.0008662256299144782,
+    "numerical_agreement": 2.6020852139652106e-18,
+    "B_with_scheduled_interpolation_only": 0.0002499946191540532,
+    "maximum_particle_velocity_conversion_relative_shift": 0.0009133367666012138,
+    "equivalent_iid_boxes_for_statistical_target": 6
+  },
+  "var_Om_p2048": {
+    "physical_quadrature_B": 0.0011566286117508228,
+    "pseudovalue_sigma": 0.0008389524005481273,
+    "numerical_agreement": 6.5052130349130266e-18,
+    "B_with_scheduled_interpolation_only": 0.0011606111834942814,
+    "maximum_particle_velocity_conversion_relative_shift": 0.0009133367666012138,
+    "equivalent_iid_boxes_for_statistical_target": 6
+  }
+}

@@ -1,0 +1,202 @@
+{
+ "source": "DESI Collaboration, DESI DR2 Results II: Supplementary data, Zenodo doi:10.5281/zenodo.16644577 (CC BY 4.0), cosmology_chains/{iminuit,cobaya}/...",
+ "best_fits": {
+  "lcdm:desi_cmb": {
+   "file": "iminuit/base/desi-bao-all_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 15.141953,
+   "chi2_bao": 11.464569,
+   "chi2_cmb": 3.6773848,
+   "chi2_sn": null,
+   "h": 0.68356641,
+   "omega_b": 0.022411268,
+   "omega_c": 0.11737435,
+   "omega_m": 0.30053841,
+   "rdrag": 147.75492,
+   "zdrag": 1059.8394,
+   "z_star_roots": [
+    1089.6506443510302,
+    1089.8397500556434
+   ],
+   "kappa_z_star": [
+    0.9982417975511847,
+    0.998415039515918
+   ]
+  },
+  "lcdm:desi_cmb_pantheonplus": {
+   "file": "iminuit/base/desi-bao-all_pantheonplus_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 1420.9379,
+   "chi2_bao": 12.24123,
+   "chi2_cmb": 3.0330209,
+   "chi2_sn": 1405.6637,
+   "h": 0.68250274,
+   "omega_b": 0.022390902,
+   "omega_c": 0.1176056,
+   "omega_m": 0.30192861,
+   "rdrag": 147.71577,
+   "zdrag": 1059.809,
+   "z_star_roots": [
+    1089.6963031538103,
+    1089.8907623503617
+   ],
+   "kappa_z_star": [
+    0.9982402149876834,
+    0.9984183536026443
+   ]
+  },
+  "lcdm:desi_cmb_union3": {
+   "file": "iminuit/base/desi-bao-all_union3_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 43.575616,
+   "chi2_bao": 12.145306,
+   "chi2_cmb": 3.1011566,
+   "chi2_sn": 28.329153,
+   "h": 0.68262147,
+   "omega_b": 0.022393269,
+   "omega_c": 0.11758013,
+   "omega_m": 0.30177402,
+   "rdrag": 147.71994,
+   "zdrag": 1059.8127,
+   "z_star_roots": [
+    1089.691157912203,
+    1089.8854177179464
+   ],
+   "kappa_z_star": [
+    0.9982404378587455,
+    0.9984183946973743
+   ]
+  },
+  "lcdm:desi_cmb_desy5": {
+   "file": "iminuit/base/desi-bao-all_desy5sn_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 1664.6492,
+   "chi2_bao": 13.246211,
+   "chi2_cmb": 2.4397478,
+   "chi2_sn": 1648.9633,
+   "h": 0.6814119,
+   "omega_b": 0.022370053,
+   "omega_c": 0.11784315,
+   "omega_m": 0.30336278,
+   "rdrag": 147.67554,
+   "zdrag": 1059.778,
+   "z_star_roots": [
+    1089.7429367768373,
+    1089.9423370361167
+   ],
+   "kappa_z_star": [
+    0.998238375864284,
+    0.998421032694856
+   ]
+  },
+  "cpl:desi_cmb": {
+   "file": "iminuit/base_w_wa/desi-bao-all_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 7.1322106,
+   "chi2_bao": 7.0786104,
+   "chi2_cmb": 0.053600232,
+   "chi2_sn": null,
+   "h": 0.6371973599999999,
+   "omega_b": 0.022248854,
+   "omega_c": 0.11956121,
+   "omega_m": 0.35085652,
+   "rdrag": 147.35383,
+   "zdrag": 1059.6185,
+   "w0": -0.4456729,
+   "wa": -1.643616,
+   "z_star_roots": [
+    1090.0467418426788,
+    1090.0984555877772
+   ],
+   "kappa_z_star": [
+    0.9982297918826605,
+    0.9982771496692814
+   ]
+  },
+  "cpl:desi_cmb_pantheonplus": {
+   "file": "iminuit/base_w_wa/desi-bao-all_pantheonplus_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 1413.3714,
+   "chi2_bao": 9.5648444,
+   "chi2_cmb": 0.8362161,
+   "chi2_sn": 1402.9703,
+   "h": 0.6749499400000001,
+   "omega_b": 0.022314444,
+   "omega_c": 0.11867184,
+   "omega_m": 0.31089638,
+   "rdrag": 147.51665,
+   "zdrag": 1059.7085,
+   "w0": -0.85319116,
+   "wa": -0.5216008,
+   "z_star_roots": [
+    1089.8857449742125,
+    1089.9951591558233
+   ],
+   "kappa_z_star": [
+    0.9982345962372751,
+    0.9983348095136727
+   ]
+  },
+  "cpl:desi_cmb_union3": {
+   "file": "iminuit/base_w_wa/desi-bao-all_union3_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 29.792142,
+   "chi2_bao": 7.9243249,
+   "chi2_cmb": 0.31151372,
+   "chi2_sn": 21.556304,
+   "h": 0.65951118,
+   "omega_b": 0.022280646,
+   "omega_c": 0.11913292,
+   "omega_m": 0.32660489,
+   "rdrag": 147.43176,
+   "zdrag": 1059.6638,
+   "w0": -0.68572333,
+   "wa": -0.99317232,
+   "z_star_roots": [
+    1089.9689613246057,
+    1090.046432020009
+   ],
+   "kappa_z_star": [
+    0.9982322033839818,
+    0.9983031537924009
+   ]
+  },
+  "cpl:desi_cmb_desy5": {
+   "file": "iminuit/base_w_wa/desi-bao-all_desy5sn_CMB-compressed-theta-ombh2-ombch2/bestfit.minimum.txt",
+   "chi2": 1646.6726,
+   "chi2_bao": 8.6850226,
+   "chi2_cmb": 0.46346787,
+   "chi2_sn": 1637.5242,
+   "h": 0.6673594300000001,
+   "omega_b": 0.022292622,
+   "omega_c": 0.1189744,
+   "omega_m": 0.31863919,
+   "rdrag": 147.46051,
+   "zdrag": 1059.68,
+   "w0": -0.76672144,
+   "wa": -0.77486491,
+   "z_star_roots": [
+    1089.9399344326453,
+    1090.0292535887158
+   ],
+   "kappa_z_star": [
+    0.9982331042835275,
+    0.9983149081844762
+   ]
+  }
+ },
+ "z_drag_regression": {
+  "z": 1059.8371323143863,
+  "omega_b": 0.022409204427313936,
+  "omega_c": 0.11740938674896402,
+  "a_b": 0.048949242648311284,
+  "a_c": 0.008035670697545096,
+  "rms_ppm": 0.7413908477240098,
+  "rows": 11534
+ },
+ "r_drag_check_at_camb_zdrag": {
+  "mean": 1.0000014717840833,
+  "std": 2.5310133181281984e-08,
+  "n": 300
+ },
+ "kappa_z_star": {
+  "mean": 0.9982995852324978,
+  "min": 0.9982534707759709,
+  "max": 0.9983297042795699,
+  "adopted": 0.9983,
+  "n": 8
+ }
+}

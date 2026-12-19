@@ -1,0 +1,119 @@
+{
+  "frozen_prediction_digest": "e4cb6f5d53b5fd1c0cc5f385fefa8a7b09f468197d42a85a0d39a87f50f5bcc1",
+  "redshifts": [
+    0.38,
+    0.51,
+    0.61
+  ],
+  "BOSS_input_byte_hashes": {
+    "BAO_consensus_results_dM_Hz.txt": "30e784fa08e7eddb2fdd1ab09411424e67aa9b75df58f4bb330a889c9b9c478e",
+    "BAO_consensus_covtot_dM_Hz.txt": "05c04829c8edc117870efe809494593a23de6c35547f8b66760a5250804b65cf"
+  },
+  "BOSS_AP_estimate": [
+    0.4096016878216463,
+    0.5988272291292932,
+    0.761324894624267
+  ],
+  "BOSS_AP_covariance": [
+    [
+      0.00025348006934933416,
+      0.00013721934261036575,
+      6.975446087008981e-05
+    ],
+    [
+      0.00013721934261036575,
+      0.000435994878763106,
+      0.0002642521850448932
+    ],
+    [
+      6.975446087008981e-05,
+      0.0002642521850448932,
+      0.0007259236059558291
+    ]
+  ],
+  "Gaussian_covariance_MC_max_standardized_disagreement": 0.006335726947653614,
+  "causal_models_without_BOSS_calibration": [
+    {
+      "baryon_action_coefficient": 0.35,
+      "AP_prediction": [
+        0.4203861079838195,
+        0.5874888654901961,
+        0.7255039599859272
+      ],
+      "approximate_chi_squared_BOSS_covariance": 2.6656267632604793,
+      "approximate_chi_squared_including_calibration_covariance": 2.604143089208843
+    },
+    {
+      "baryon_action_coefficient": 0.5,
+      "AP_prediction": [
+        0.42018140123009207,
+        0.5871281060609727,
+        0.7249991536037241
+      ],
+      "approximate_chi_squared_BOSS_covariance": 2.70141255870621,
+      "approximate_chi_squared_including_calibration_covariance": 2.636959665703658
+    },
+    {
+      "baryon_action_coefficient": 0.65,
+      "AP_prediction": [
+        0.41997701840939516,
+        0.5867677486531216,
+        0.7244947571169558
+      ],
+      "approximate_chi_squared_BOSS_covariance": 2.738162461810255,
+      "approximate_chi_squared_including_calibration_covariance": 2.6707010074167177
+    }
+  ],
+  "flat_control_without_BOSS_calibration": {
+    "baryon_action_coefficient": 0,
+    "AP_prediction": [
+      0.4208650149116679,
+      0.5883321956071308,
+      0.7266834276995977
+    ],
+    "approximate_chi_squared_BOSS_covariance": 2.5858937754391715,
+    "approximate_chi_squared_including_calibration_covariance": 2.5311736223261625
+  },
+  "AP_separation_sigma_perfect_calibration": 0.07379541733610953,
+  "AP_separation_sigma_propagating_causal_model_calibration": 0.07038384809893476,
+  "AP_vector_causal_minus_flat": [
+    -0.0006836136815758231,
+    -0.001204089546158138,
+    -0.0016842740958735725
+  ],
+  "single_bin_precision_design": {
+    "z": 0.61,
+    "required_fractional_std_for_target": 0.0007725849761040793,
+    "measured_fractional_std": 0.03538958163474445,
+    "target_sigma": 3.0
+  },
+  "inverse_scale_measurement_design": {
+    "design_fractional_density_error": 0.1,
+    "reference_density_L": 0.31097614065722035,
+    "relation_at_reference": {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.0028018474090725004,
+      "effective_vacuum_L": 0.31097614065722035,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.00621781478969408,
+      "H0_km_per_s_per_Mpc": 67.12794449766415,
+      "proper_age_Gyr": 13.860539775681488,
+      "local_tide_per_s2": 2.5178459694904893e-36,
+      "K_times_squared_conformal_depth": 0.0628934793498635
+    },
+    "dK_dL_along_fixed_source_curve": 0.0005181103349357291,
+    "change_in_dK_dL_after_halving_step": 7.047314121155779e-15,
+    "dK_d_effective_matter_action_source": 0.25875568539394095,
+    "required_physical_K_std_if_source_exact": 1.6111995239293283e-05,
+    "equivalent_Omega_k_std_if_H0_fixed": 3.575548117501573e-05,
+    "required_action_source_std_if_K_exact": 6.226721246632197e-05,
+    "required_fractional_action_source_precision_if_K_exact": 0.005749511769743487,
+    "required_baryon_coefficient_std_if_K_and_rest_exact": 0.0028747558848717437,
+    "one_sigma_BBN_error_contribution_to_L_if_zeta_fixed": 0.04644892841987309,
+    "conditional_stellar_clock_std_Gyr_for_target": 0.2089367293683927,
+    "published_conditional_marginal_Omega_k_std_for_orientation": 0.002
+  },
+  "published_Pantheon_SH0ES_flat_LCDM_fourth_root_density_meV": 2.3247363984533527,
+  "published_curved_LCDM_joint_Planck_BOSS_Omega_k_for_orientation": 0.0004
+}

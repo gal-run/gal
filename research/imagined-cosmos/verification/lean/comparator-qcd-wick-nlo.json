@@ -1,0 +1,31 @@
+{
+ "challenge_module": "ChallengeQcdWickNLO",
+ "solution_module": "SolutionQcdWickNLO",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdWickNLO.log_affine_scalar_derivative",
+  "ImaginedCosmos.Census.QcdWickNLO.loop_axial_projections",
+  "ImaginedCosmos.Census.QcdWickNLO.loop_two_point_trace",
+  "ImaginedCosmos.Census.QcdWickNLO.loop_axial_paired_polynomial",
+  "ImaginedCosmos.Census.QcdWickNLO.positive_paired_log_coefficient",
+  "ImaginedCosmos.Census.QcdWickNLO.radial_log_primitive_derivative",
+  "ImaginedCosmos.Census.QcdWickNLO.loop_axial_exact_cutoff"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdWickNLO.logAffineScalar",
+  "ImaginedCosmos.Census.QcdWickNLO.loopAxialA",
+  "ImaginedCosmos.Census.QcdWickNLO.loopAxialP",
+  "ImaginedCosmos.Census.QcdWickNLO.axialQuadraticConstant",
+  "ImaginedCosmos.Census.QcdWickNLO.axialQuadraticLinear",
+  "ImaginedCosmos.Census.QcdWickNLO.radialLogPrimitive"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

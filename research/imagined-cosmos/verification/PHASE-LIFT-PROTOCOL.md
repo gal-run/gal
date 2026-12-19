@@ -1,0 +1,3 @@
+### Can the squared-mass circle come from a smooth periodic fermion mass?
+
+Attempt an explicit degree-one complex Dirac mass matrix M(z) with A=M M† on the entire unit circle, including the massless boundary. Demand a constructive factorization for all phases and independent matrix and determinant checks. Determine whether the measured weak-sector squared masses fix the winding of det M, whether a flavour rotation alone can produce a varying spectrum, and what a symmetry actually protects. Distinguish a low-energy mass construction, a symmetric Majorana mass, an electroweak gauge-invariant ultraviolet theory and the gravitational energy offset. If a previously assumed obstruction fails, report it.

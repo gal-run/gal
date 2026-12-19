@@ -1,0 +1,328 @@
+{
+  "source_ode": "D rho = -3 dot(H) rho for conserved pressureless test matter in a Friedmann background",
+  "stationary_result": "Homogeneous dust and a constant share D-eigenvalue zero on de Sitter. Equal prepared transfer at this eigenvalue does not imply equal finite-history responses.",
+  "conserved_trace": "2 q [(1-Kr^2) p''+(2/r-5Kr)p']; no time-derivatives of the chosen ramp enter the external trace.",
+  "preparation": "Zero-initial-state transfer is an initial-value Green-function control. A bare sudden creation of dust would require compensation by another stress.",
+  "tests": [
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": false,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.019475426203824236,
+      "relative_response": 0.08728280475785463
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": false,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.03428403953971909,
+      "relative_response": 0.6886133420510537
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": false,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.037898444014590214,
+      "relative_response": 15.2893235440581
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": false,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 0.029378529949217903,
+      "relative_response": 4781.4965140819195
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": true,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.22313016014844042,
+      "relative_response": 1.0000000000000475
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": true,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.049787068367869,
+      "relative_response": 1.0000000000001017
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": true,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.0024787521766650757,
+      "relative_response": 0.9999999999994825
+    },
+    {
+      "mass2_over_H2": 0.4,
+      "prepared": true,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 6.144212353596609e-06,
+      "relative_response": 1.0000000000436833
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": false,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.04803133268165138,
+      "relative_response": 0.21526149871312847
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": false,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.08096828205208317,
+      "relative_response": 1.62629141876419
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": false,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.07582211698333714,
+      "relative_response": 30.588825174652722
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": false,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 0.03704079149566741,
+      "relative_response": 6028.566293872164
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": true,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.22313016014844012,
+      "relative_response": 1.0000000000000462
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": true,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.04978706836786813,
+      "relative_response": 1.000000000000084
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": true,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.002478752176664859,
+      "relative_response": 0.999999999999395
+    },
+    {
+      "mass2_over_H2": 1.0,
+      "prepared": true,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 6.14421235358373e-06,
+      "relative_response": 1.0000000000415872
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": false,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.10503852196317354,
+      "relative_response": 0.47074999584681965
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": false,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.1613521484420779,
+      "relative_response": 3.240844535169013
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": false,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.10205288891239649,
+      "relative_response": 41.17107384637624
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": false,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 0.012399905095683863,
+      "relative_response": 2018.143967463471
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": true,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.2231301601484373,
+      "relative_response": 1.0000000000000335
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": true,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.04978706836786907,
+      "relative_response": 1.000000000000103
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": true,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.002478752176668674,
+      "relative_response": 1.0000000000009341
+    },
+    {
+      "mass2_over_H2": 2.25,
+      "prepared": true,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 6.144212353567699e-06,
+      "relative_response": 1.000000000038978
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": false,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.17938266137264874,
+      "relative_response": 0.803937312881954
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": false,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.24030354659872202,
+      "relative_response": 4.82662575798158
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": false,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.07312875749020371,
+      "relative_response": 29.5022464038957
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": false,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": -0.003702793387562106,
+      "relative_response": -602.6473654603375
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": true,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.22313016014835374,
+      "relative_response": 0.999999999999659
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": true,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.04978706836787265,
+      "relative_response": 1.000000000000175
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": true,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.0024787521766681136,
+      "relative_response": 1.000000000000708
+    },
+    {
+      "mass2_over_H2": 4.0,
+      "prepared": true,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 6.144212353738241e-06,
+      "relative_response": 1.0000000000667344
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": false,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.5386148515975494,
+      "relative_response": 2.413904293526496
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": false,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.18961830916094646,
+      "relative_response": 3.8085855499646044
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": false,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": -0.00038707034214792,
+      "relative_response": -0.15615532112955555
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": false,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 0.0023639221839606823,
+      "relative_response": 384.73966198127704
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": true,
+      "Ht": 0.5,
+      "density": 0.22313016014842982,
+      "scalar_response": 0.22313016014841436,
+      "relative_response": 0.9999999999999307
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": true,
+      "Ht": 1.0,
+      "density": 0.049787068367863944,
+      "scalar_response": 0.04978706836786742,
+      "relative_response": 1.0000000000000697
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": true,
+      "Ht": 2.0,
+      "density": 0.0024787521766663585,
+      "scalar_response": 0.0024787521766649304,
+      "relative_response": 0.9999999999994239
+    },
+    {
+      "mass2_over_H2": 16.0,
+      "prepared": true,
+      "Ht": 4.0,
+      "density": 6.14421235332821e-06,
+      "scalar_response": 6.144212353369957e-06,
+      "relative_response": 1.0000000000067946
+    }
+  ]
+}

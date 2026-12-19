@@ -1,0 +1,54 @@
+{
+ "challenge_module": "ChallengeMetricFRModes",
+ "solution_module": "SolutionMetricFRModes",
+ "theorem_names": [
+  "ImaginedCosmos.Census.MetricFR.physical_momentum_squared_derivative",
+  "ImaginedCosmos.Census.MetricFR.exact_linear_mode_energy_balance",
+  "ImaginedCosmos.Census.MetricFR.mode_lyapunov_controls_energy",
+  "ImaginedCosmos.Census.MetricFR.mode_lyapunov_strict_dissipation",
+  "ImaginedCosmos.Census.MetricFR.linear_modes_decay_uniformly_in_wave_number",
+  "ImaginedCosmos.Census.MetricFR.linear_mode_zero_initial_unique",
+  "ImaginedCosmos.Census.MetricFR.linear_mode_equal_initial_data",
+  "ImaginedCosmos.Census.MetricFR.tensor_phase_derivative",
+  "ImaginedCosmos.Census.MetricFR.tensor_phase_squares_to_physical_momentum",
+  "ImaginedCosmos.Census.MetricFR.tensor_amplitudes_have_exact_time_derivatives",
+  "ImaginedCosmos.Census.MetricFR.tensor_velocities_have_exact_time_derivatives",
+  "ImaginedCosmos.Census.MetricFR.tensor_basis_satisfies_massless_equation",
+  "ImaginedCosmos.Census.MetricFR.tensor_wronskian",
+  "ImaginedCosmos.Census.MetricFR.tensor_basis_matches_arbitrary_initial_data",
+  "ImaginedCosmos.Census.MetricFR.tensor_nonzero_mode_closed_form",
+  "ImaginedCosmos.Census.MetricFR.tensor_zero_mode_closed_form",
+  "ImaginedCosmos.Census.MetricFR.tensor_basis_future_limits",
+  "ImaginedCosmos.Census.MetricFR.tensor_modes_freeze_to_finite_amplitude",
+  "ImaginedCosmos.Census.MetricFR.exact_constant_curvature_trace_linearization",
+  "ImaginedCosmos.Census.MetricFR.trace_linear_mode_equivalence",
+  "ImaginedCosmos.Census.MetricFR.hs_positive_vacuum_scalar_mode_decays",
+  "ImaginedCosmos.Census.MetricFR.constant_curvature_tensor_friction"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.MetricFR.physicalMomentumSquared",
+  "ImaginedCosmos.Census.MetricFR.modeEnergy",
+  "ImaginedCosmos.Census.MetricFR.modeLyapunov",
+  "ImaginedCosmos.Census.MetricFR.modeLyapunovRate",
+  "ImaginedCosmos.Census.MetricFR.SolvesLinearMode",
+  "ImaginedCosmos.Census.MetricFR.tensorPhase",
+  "ImaginedCosmos.Census.MetricFR.tensorAmplitudeA",
+  "ImaginedCosmos.Census.MetricFR.tensorAmplitudeB",
+  "ImaginedCosmos.Census.MetricFR.tensorVelocityA",
+  "ImaginedCosmos.Census.MetricFR.tensorVelocityB",
+  "ImaginedCosmos.Census.MetricFR.tensorAccelerationA",
+  "ImaginedCosmos.Census.MetricFR.tensorAccelerationB",
+  "ImaginedCosmos.Census.MetricFR.metricTraceResidual",
+  "ImaginedCosmos.Census.MetricFR.tensorDampingFactor"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

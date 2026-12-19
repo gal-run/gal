@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftProjectedMelon",
+ "solution_module": "SolutionGftProjectedMelon",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftProjectedMelon.conditional_uniform_second_moment",
+  "ImaginedCosmos.Census.GftProjectedMelon.face_dimensions_cancel_strong_raw_edge_factors",
+  "ImaginedCosmos.Census.GftProjectedMelon.recoupling_column_fourth_power_lower",
+  "ImaginedCosmos.Census.GftProjectedMelon.recoupling_matrix_fourth_power_lower",
+  "ImaginedCosmos.Census.GftProjectedMelon.bounded_recoupling_dimensions_lower_tetrahedral_fourth_weight",
+  "ImaginedCosmos.Census.GftProjectedMelon.four_parallel_rates_amgm_power",
+  "ImaginedCosmos.Census.GftProjectedMelon.equal_spin_bounded_rate_power_summable",
+  "ImaginedCosmos.Census.GftProjectedMelon.positive_rate_short_time_difference"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

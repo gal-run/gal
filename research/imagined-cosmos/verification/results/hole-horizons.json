@@ -1,0 +1,151 @@
+{
+  "kerr": [
+    {
+      "spin": 0,
+      "flux_ratio_at_fixed_mass": 1.0,
+      "regular_chart_radial_gradient_at_horizon": -2.0,
+      "surface_gravity_times_M": 0.25
+    },
+    {
+      "spin": 0.5,
+      "flux_ratio_at_fixed_mass": 0.9330127018922191,
+      "regular_chart_radial_gradient_at_horizon": -2.1547005383792515,
+      "surface_gravity_times_M": 0.23205080756887728
+    },
+    {
+      "spin": 0.9,
+      "flux_ratio_at_fixed_mass": 0.7179449471770338,
+      "regular_chart_radial_gradient_at_horizon": -3.2941573387056184,
+      "surface_gravity_times_M": 0.15178388540374524
+    },
+    {
+      "spin": 0.99,
+      "flux_ratio_at_fixed_mass": 0.5705336798983294,
+      "regular_chart_radial_gradient_at_horizon": -8.088812050083353,
+      "surface_gravity_times_M": 0.06181377400094834
+    },
+    {
+      "spin": 0.9999,
+      "flux_ratio_at_fixed_mass": 0.5070708910329592,
+      "regular_chart_radial_gradient_at_horizon": -71.71244595191486,
+      "surface_gravity_times_M": 0.0069722904213205
+    },
+    {
+      "spin": 0.999999,
+      "flux_ratio_at_fixed_mass": 0.5007071066044237,
+      "regular_chart_radial_gradient_at_horizon": -708.106957949282,
+      "surface_gravity_times_M": 0.0007061080171391458
+    }
+  ],
+  "two_horizons": [
+    {
+      "rb_over_rc": 1e-05,
+      "metric_Lambda_times_rc2": 2.999970000000003,
+      "mass_over_rc": 4.999999999500005e-06,
+      "static_geodesic_radius_over_rc": 0.0170998164657752,
+      "coordinate_drift_over_minus_Vprime_rc": 0.3333333332999997,
+      "proper_drift_over_minus_Vprime_rc": 0.33347962995541963,
+      "independent_shooting_relative_error": 5.551115123125783e-16,
+      "horizon_energy_fraction_inner": 9.999999999000001e-11
+    },
+    {
+      "rb_over_rc": 0.01,
+      "metric_Lambda_times_rc2": 2.97000297000297,
+      "mass_over_rc": 0.004999504999505,
+      "static_geodesic_radius_over_rc": 0.17156569716217096,
+      "coordinate_drift_over_minus_Vprime_rc": 0.33329967003299665,
+      "proper_drift_over_minus_Vprime_rc": 0.3488990168809862,
+      "independent_shooting_relative_error": 6.661338147750939e-16,
+      "horizon_energy_fraction_inner": 9.999000099990002e-05
+    },
+    {
+      "rb_over_rc": 0.1,
+      "metric_Lambda_times_rc2": 2.7027027027027026,
+      "mass_over_rc": 0.04954954954954955,
+      "static_geodesic_radius_over_rc": 0.3802952460761392,
+      "coordinate_drift_over_minus_Vprime_rc": 0.3297029702970297,
+      "proper_drift_over_minus_Vprime_rc": 0.42244516638032154,
+      "independent_shooting_relative_error": 4.440892098500626e-16,
+      "horizon_energy_fraction_inner": 0.009900990099009903
+    },
+    {
+      "rb_over_rc": 0.3,
+      "metric_Lambda_times_rc2": 2.158273381294964,
+      "mass_over_rc": 0.14028776978417265,
+      "static_geodesic_radius_over_rc": 0.5798889997648998,
+      "coordinate_drift_over_minus_Vprime_rc": 0.2975535168195718,
+      "proper_drift_over_minus_Vprime_rc": 0.5682034652162794,
+      "independent_shooting_relative_error": 2.220446049250313e-16,
+      "horizon_energy_fraction_inner": 0.08256880733944953
+    },
+    {
+      "rb_over_rc": 0.5,
+      "metric_Lambda_times_rc2": 1.7142857142857142,
+      "mass_over_rc": 0.21428571428571427,
+      "static_geodesic_radius_over_rc": 0.7211247851537042,
+      "coordinate_drift_over_minus_Vprime_rc": 0.23333333333333334,
+      "proper_drift_over_minus_Vprime_rc": 0.7082569923415257,
+      "independent_shooting_relative_error": 2.220446049250313e-16,
+      "horizon_energy_fraction_inner": 0.2
+    },
+    {
+      "rb_over_rc": 0.8,
+      "metric_Lambda_times_rc2": 1.2295081967213113,
+      "mass_over_rc": 0.29508196721311475,
+      "static_geodesic_radius_over_rc": 0.896280949311433,
+      "coordinate_drift_over_minus_Vprime_rc": 0.0991869918699187,
+      "proper_drift_over_minus_Vprime_rc": 0.893901559881505,
+      "independent_shooting_relative_error": 6.661338147750939e-16,
+      "horizon_energy_fraction_inner": 0.39024390243902446
+    },
+    {
+      "rb_over_rc": 0.99,
+      "metric_Lambda_times_rc2": 1.0100670011110737,
+      "mass_over_rc": 0.33165549981482106,
+      "static_geodesic_radius_over_rc": 0.9949916247201221,
+      "coordinate_drift_over_minus_Vprime_rc": 0.004999915829166882,
+      "proper_drift_over_minus_Vprime_rc": 0.9949860416662569,
+      "independent_shooting_relative_error": 2.220446049250313e-16,
+      "horizon_energy_fraction_inner": 0.4949750012625625
+    },
+    {
+      "rb_over_rc": 0.9999,
+      "metric_Lambda_times_rc2": 1.000100006667,
+      "mass_over_rc": 0.3333166655555,
+      "static_geodesic_radius_over_rc": 0.999949999166625,
+      "coordinate_drift_over_minus_Vprime_rc": 4.999999991665283e-05,
+      "proper_drift_over_minus_Vprime_rc": 0.9999499986110417,
+      "independent_shooting_relative_error": 0.0,
+      "horizon_energy_fraction_inner": 0.4999499975000001
+    },
+    {
+      "rb_over_rc": 0.99999999,
+      "metric_Lambda_times_rc2": 1.00000001,
+      "mass_over_rc": 0.3333333316666666,
+      "static_geodesic_radius_over_rc": 0.9999999949999999,
+      "coordinate_drift_over_minus_Vprime_rc": 5.000000025123796e-09,
+      "proper_drift_over_minus_Vprime_rc": 0.9999999949999996,
+      "independent_shooting_relative_error": 0.0,
+      "horizon_energy_fraction_inner": 0.4999999949999999
+    }
+  ],
+  "nariai_direct": [
+    {
+      "R": 0.5,
+      "slope": 0.7,
+      "geodesic_observer_drift": -0.3500000000000014
+    },
+    {
+      "R": 1.0,
+      "slope": 0.7,
+      "geodesic_observer_drift": -0.6999999999999993
+    },
+    {
+      "R": 2.0,
+      "slope": 0.7,
+      "geodesic_observer_drift": -1.4
+    }
+  ],
+  "physical_domain": "Axisymmetric leading stationary scalar response on subextremal Kerr with a uniform distant drift; the strict extremal solution is singular in this ansatz. Slow variation also requires time resolution relative to surface gravity. Schwarzschild-de Sitter is a fixed background and the physical clock is the geodesic observer between the horizons. The product-throat calculation is independent.",
+  "scale_result": "Future boundary conditions fix the scalar drift for each chosen potential slope and background curvature. A constant offset is absent from the fixed-background scalar equation and affects the gravitating curvature through Einstein equations."
+}

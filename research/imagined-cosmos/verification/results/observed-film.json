@@ -1,0 +1,29 @@
+{
+  "frames": 2784,
+  "duration_seconds": 116.0,
+  "native_size": [
+    3840,
+    2160
+  ],
+  "fps": 24,
+  "chapters": 11,
+  "captions": 22,
+  "source_products": 24,
+  "encoded_frames_compared": 22,
+  "max_video_mean_error": 6.466,
+  "independent_observatory_video_and_image": true,
+  "integrated_lufs": -13.8,
+  "true_peak_db": -1.2,
+  "loudness_range_lu": 9.9,
+  "stereo_side_to_mid": 0.256,
+  "break_and_return_db": 33.74,
+  "audio_hz": 48000,
+  "film_bytes": 67331250,
+  "movie_sha256": "b32a9a9e1140acbfed4457efb8f2b2aaabff073cefa5d287ccd2727c05a7ecc1",
+  "catalog_sha256": "2abc0dd9e497ba440e15907382ee1b16183cea954f64b7bd5b68b51d050099d1",
+  "sky_texture_size": [
+    4096,
+    2048
+  ],
+  "native_volume_camera_frames": 120
+}

@@ -1,0 +1,207 @@
+{
+  "counts": [
+    301,
+    41,
+    13,
+    13
+  ],
+  "means_mag": [
+    0.3218801275260186,
+    0.4313313327227164
+  ],
+  "covariance_mag2": [
+    [
+      0.0011999448838071244,
+      -0.00019675848846558992
+    ],
+    [
+      -0.00019675848846559,
+      0.007064640059171599
+    ]
+  ],
+  "lower_supports_99_mag": [
+    0.21675210648750087,
+    0.17624754344854798
+  ],
+  "critical_distance2": 9.21034037197618,
+  "foreground_radial_m": 3.085677581491367e+16,
+  "external_abs_b_eV2": 6.668378770193603e-12,
+  "designs": [
+    {
+      "width_m": 100000000.0,
+      "signs": {
+        "closed": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              0.00306327554858263,
+              7.037262800957037e-09
+            ],
+            "margins_mag": [
+              0.21368883093891824,
+              0.17624753641128518
+            ],
+            "nearest_union_d2": 26.334917413950556,
+            "kernel_eta": 4.551198956837183e-18,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.3247499999999998,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 0.8299560056340073,
+            "entire_registered_domain": false,
+            "limiting_contrast": "distance shape"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.0533466746392004e-26,
+          "at_zero_curvature": {
+            "caps_mag": [
+              3.793475119603275e-08,
+              7.037262800957037e-09
+            ],
+            "margins_mag": [
+              0.21675206855274967,
+              0.17624753641128518
+            ],
+            "nearest_union_d2": 26.334917413950556,
+            "kernel_eta": 4.551198956837183e-18,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.3247499999999998,
+            "all_constraints_excluded": true
+          }
+        },
+        "open": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              3.793475119603275e-08,
+              7.060704603570167e-09
+            ],
+            "margins_mag": [
+              0.21675206855274967,
+              0.17624753638784338
+            ],
+            "nearest_union_d2": 26.334917411088085,
+            "kernel_eta": 4.551198956837183e-18,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.3247499999999998,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 1.5707963267948966,
+            "entire_registered_domain": true,
+            "limiting_contrast": "geometric domain"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.0102646773173283e-26,
+          "at_zero_curvature": {
+            "caps_mag": [
+              3.793475119603275e-08,
+              7.037262800957037e-09
+            ],
+            "margins_mag": [
+              0.21675206855274967,
+              0.17624753641128518
+            ],
+            "nearest_union_d2": 26.334917413950556,
+            "kernel_eta": 4.551198956837183e-18,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.3247499999999998,
+            "all_constraints_excluded": true
+          }
+        }
+      },
+      "sufficient_flat_abs_b_eV2": 3.0102646773173283e-26
+    },
+    {
+      "width_m": 30856775814913.67,
+      "signs": {
+        "closed": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              0.014730568450093245,
+              0.002170387396593203
+            ],
+            "margins_mag": [
+              0.20202153803740763,
+              0.17407715605195478
+            ],
+            "nearest_union_d2": 26.070559214705217,
+            "kernel_eta": 4.779965155766552e-29,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.32475,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 0.8085999816699408,
+            "entire_registered_domain": false,
+            "limiting_contrast": "distance shape"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.3803019248291016e-37,
+          "at_zero_curvature": {
+            "caps_mag": [
+              0.011672918055202833,
+              0.002170387396593203
+            ],
+            "margins_mag": [
+              0.20507918843229805,
+              0.17407715605195478
+            ],
+            "nearest_union_d2": 26.070559214705217,
+            "kernel_eta": 4.779965155766552e-29,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.32475,
+            "all_constraints_excluded": true
+          }
+        },
+        "open": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              0.011672918055202833,
+              0.0021776099861752817
+            ],
+            "margins_mag": [
+              0.20507918843229805,
+              0.1740699334623727
+            ],
+            "nearest_union_d2": 26.069681710044286,
+            "kernel_eta": 4.779965155766552e-29,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.32475,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 1.5707963267948966,
+            "entire_registered_domain": true,
+            "limiting_contrast": "geometric domain"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.3299919529530383e-37,
+          "at_zero_curvature": {
+            "caps_mag": [
+              0.011672918055202833,
+              0.002170387396593203
+            ],
+            "margins_mag": [
+              0.20507918843229805,
+              0.17407715605195478
+            ],
+            "nearest_union_d2": 26.070559214705217,
+            "kernel_eta": 4.779965155766552e-29,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.24679349441342088,
+            "minimum_pair_slope_margin": 0.32475,
+            "all_constraints_excluded": true
+          }
+        }
+      },
+      "sufficient_flat_abs_b_eV2": 3.3299919508168733e-37
+    }
+  ],
+  "both_signs_delta_supremum": 0.8299560056340073,
+  "both_signs_sufficient_abs_b_at_delta_point_one_eV2": 3.3803019248291016e-37,
+  "foreground_transverse_to_radial_factor_open_point_one": 1.0016675001984403,
+  "scope": "Necessary conditions for the curved homogeneous Li\u2013Miao action with a negative external vacuum, conserved nonnegative dust and monotone expansion. Confidence is conditional on the supplied Gaussian covariance, source standardization, ordinary photons and the absolute foreground floor. The supremum refers to these sufficient inequalities."
+}

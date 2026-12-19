@@ -1,0 +1,84 @@
+{
+  "action_hessian": [
+    {
+      "clocks": 2,
+      "eigenvalues": [
+        3.3409558876152446e-52,
+        0.7458948989152573
+      ],
+      "other_abs_eigenvalues": 3.3409558876152446e-52
+    },
+    {
+      "clocks": 3,
+      "eigenvalues": [
+        -4.0091470651382935e-51,
+        -1.6704779438076223e-52,
+        2.6488522065008424
+      ],
+      "other_abs_eigenvalues": 4.0091470651382935e-51
+    },
+    {
+      "clocks": 5,
+      "eigenvalues": [
+        1.550909963328682e-52,
+        6.160602447839933e-52,
+        6.244856122875152e-51,
+        3.207317652110635e-50,
+        16.752203782366603
+      ],
+      "other_abs_eigenvalues": 3.207317652110635e-50
+    }
+  ],
+  "likelihood_replay": {
+    "ext_field_attr": {
+      "cmb_error": 1.0913936421275139e-11,
+      "wigglez_error": 2.842170943040401e-14
+    },
+    "ext_field_attr-fine": {
+      "cmb_error": 7.275957614183426e-12,
+      "wigglez_error": 8.526512829121202e-14
+    },
+    "gr": {
+      "cmb_error": 4.547473508864641e-13,
+      "wigglez_error": 2.842170943040401e-14
+    },
+    "single_clock": {
+      "cmb_error": null,
+      "wigglez_error": 2.2737367544323206e-13
+    },
+    "single_clock-fine": {
+      "cmb_error": null,
+      "wigglez_error": 5.684341886080802e-14
+    },
+    "zero": {
+      "cmb_error": 3.637978807091713e-12,
+      "wigglez_error": 2.5579538487363607e-13
+    },
+    "zero-fine": {
+      "cmb_error": 0.0,
+      "wigglez_error": 1.7053025658242404e-13
+    }
+  },
+  "raw_constraints": [
+    {
+      "k": 1.0,
+      "spatial_trace_residual": 1.7995548453948022e-09,
+      "state_error": 2.0769229631460296e-10
+    },
+    {
+      "k": 30.0,
+      "spatial_trace_residual": 1.9018768387020465e-09,
+      "state_error": 5.092578623737459e-09
+    },
+    {
+      "k": 100.0,
+      "spatial_trace_residual": 3.469612791812417e-10,
+      "state_error": 3.574711344642195e-09
+    },
+    {
+      "k": 300.0,
+      "spatial_trace_residual": 5.550698771283859e-11,
+      "state_error": 1.2623386007340937e-08
+    }
+  ]
+}

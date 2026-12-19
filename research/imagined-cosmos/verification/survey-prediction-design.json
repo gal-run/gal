@@ -1,0 +1,7 @@
+{
+  "data": "Public DESI DR2 Gaussian BAO archive. Retrospective seven effective redshift blocks. No reserved release.",
+  "models": "Flat background with physical radiation fixed relative to matter at 4.18e-5/0.1430. LCDM or positive octic density rho_de(a)/rho_de(1)=1+beta(1-a^3). Beta independent of matter and acoustic normalization.",
+  "priors": "Independent uniform benchmarks. Omega_m [0.16,0.48], scale c/(H0*r_d) [23,39], beta [0,0.5]. Sensitivity: upper beta 0.25 and 1 with same shared priors. These choices measure predictive prior sensitivity, not microscopic parameter probabilities.",
+  "test": "Log predictive density of each withheld redshift block conditional on other blocks using joint evidence ratio with the 13x13 covariance. Also report marginalized full data geometry, anonymous withheld alternatives before computing scores. No threshold interpreted as a discovery. Quadrature convergence 0.02 log score, nested predictions checked against original physically calibrated code. Independent numerical integration of calibration for likelihood and conditional means sanity check.",
+  "visual": "Measurements are explicit ratios with covariance archive marginal 1-sigma and source. Compare held-out predictions and display correlated marginal errors, no mapping of observed coordinates into the illustrative field."
+}

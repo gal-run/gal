@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDeterminantTransfer",
+ "solution_module": "SolutionGftCoherentDeterminantTransfer",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.determinant_column_replacement",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.relative_source_residual",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.coherent_linear_cancellation",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.affine_fourier_shifts",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.rescaled_source_bound",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.shell_index_exponent_balance",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.shell_index_exponent_negative",
+  "ImaginedCosmos.Census.GftCoherentDeterminantTransfer.phase_scale_compensation"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

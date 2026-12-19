@@ -1,0 +1,42 @@
+834f055b4dc0db265d0567209519185a4ff67562b70c338254ebd019e1942b03  diffusion_estimate.py
+3e6eda53f423da2e1c910ffea370d09dae2c8cb66c95a393944876fb4a56604f  diffusion_estimate_checks.py
+c7a705c3baf9e30f7d0d5568b8eb554d5acedb8b8b00e6c20bdd05b649e21903  diffusion_estimate_identities.py
+457f9beba66f4e4442d012e37eb30506ed018cfada609017e101d691243e64e3  /var/tmp/imagined-cosmos-resume-20261201/data/eos15/standardmodel.dat
+START 2026-12-01 18:28:31 UTC
+Traceback (most recent call last):
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate_identities.py", line 22, in <module>
+    ok("a. integral of |u| over [-1, 1], divided by 2, is 1/2", sp.integrate(sp.Abs(u), (u, -1, 1)) / 2 - sp.Rational(1, 2))
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate_identities.py", line 14, in ok
+    assert sp.simplify(expression) == 0, (label, sp.simplify(expression))
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: ('a. integral of |u| over [-1, 1], divided by 2, is 1/2', -1/2)
+identities-rc=1
+Traceback (most recent call last):
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate.py", line 231, in <module>
+    run(sys.argv[1], sys.argv[2])
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate.py", line 135, in run
+    table, table_held = Table(text), Table(text, held=True)
+                        ^^^^^^^^^^^
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate.py", line 75, in __init__
+    assert 125.6 < self.T_join < 125.7
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError
+main-rc=1
+MAIN-END 2026-12-01 18:28:32 UTC
+Traceback (most recent call last):
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate_checks.py", line 155, in <module>
+    sys.exit(run(sys.argv[1], sys.argv[2], sys.argv[3]))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/diffusion_estimate_checks.py", line 139, in run
+    main = json.loads(Path(main_path).read_text())
+                      ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1029, in read_text
+    with self.open(mode='r', encoding=encoding, errors=errors) as f:
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.12/pathlib.py", line 1015, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '../results/diffusion-estimate.json'
+checks-rc=1
+END 2026-12-01 18:28:32 UTC
+diffusion-run-done

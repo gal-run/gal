@@ -1,0 +1,24 @@
+{
+  "python": "3.12.3",
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "camb": "2.0.5",
+    "cobaya": "3.6.2"
+  },
+  "results_recomputed": [
+    "octic-branch.json",
+    "octic-rods.json",
+    "octic-sound-spectra.json",
+    "octic-act.json",
+    "octic-independent.json",
+    "octic-annuli.json",
+    "octic-tomography.json"
+  ],
+  "spectral_arrays": 15,
+  "numeric_rtol": 2e-08,
+  "numeric_atol": 2e-12,
+  "archive_spectrum_atol": 2e-22,
+  "network_required_for_replay": false
+}

@@ -1,0 +1,3 @@
+# Resolve the dependence on Pantheon's forty-bin compression
+
+Repeat the already specified horizon test on the released individual Pantheon distances. Keep the same two redshift intervals and the same coasting shape. Use equal positive weight per supernova in each interval and add the published systematic matrix to the quoted independent magnitude variances. Redshifts for the radial integral and photon-arrival factor follow the release. Report the contrast, its full covariance and object counts whether or not it agrees with the binned result. This is a within-survey robustness test. Record its overlap with the compressed sample.

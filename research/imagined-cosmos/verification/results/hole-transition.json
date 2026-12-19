@@ -1,0 +1,755 @@
+{
+  "cases": [
+    {
+      "branch": "low",
+      "eta": 1e-08,
+      "release_over_initial_curvature_density": 0.01,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.0001,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.0,
+      "last_initial_Hubble_times": 6.028962687225086,
+      "constraint_relative_error": 3.085218898311713e-14,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10008805014093602,
+          "expansion_response_over_GR": 0.9999999609494401,
+          "geodesic_acceleration_response_over_GR": 0.9999999615869101,
+          "scalar_displacement": 4.424245741990628e-08
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.25046143172372,
+          "expansion_response_over_GR": 0.9999999625206512,
+          "geodesic_acceleration_response_over_GR": 0.9999999659565436,
+          "scalar_displacement": 2.412155160621482e-07
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0037968486819964,
+          "expansion_response_over_GR": 0.9999999863814423,
+          "geodesic_acceleration_response_over_GR": 1.0000000077881788,
+          "scalar_displacement": 2.228232663123322e-06
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.0088118489952316,
+          "expansion_response_over_GR": 1.0000000363860908,
+          "geodesic_acceleration_response_over_GR": 1.0000000626237533,
+          "scalar_displacement": 5.442282545080975e-06
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.0138492466728675,
+          "expansion_response_over_GR": 1.0000000892746264,
+          "geodesic_acceleration_response_over_GR": 1.0000001157936087,
+          "scalar_displacement": 8.705717726160678e-06
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.028962687225086,
+          "expansion_response_over_GR": 1.0000002484654127,
+          "geodesic_acceleration_response_over_GR": 1.0000002749987464,
+          "scalar_displacement": 1.850366610275788e-05
+        }
+      ],
+      "independent_solver_max_difference": 1.6206769259952125e-09
+    },
+    {
+      "branch": "low",
+      "eta": 1e-08,
+      "release_over_initial_curvature_density": 0.1,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.001,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.000000000000001,
+      "last_initial_Hubble_times": 6.310490078438699,
+      "constraint_relative_error": 1.1493584919261148e-12,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10089430018669925,
+          "expansion_response_over_GR": 0.9999999628370467,
+          "geodesic_acceleration_response_over_GR": 0.9999999648282119,
+          "scalar_displacement": 4.449960646711953e-07
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2547629489733876,
+          "expansion_response_over_GR": 0.999999966003062,
+          "geodesic_acceleration_response_over_GR": 0.9999999714253978,
+          "scalar_displacement": 2.444828432019391e-06
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0402952134277959,
+          "expansion_response_over_GR": 0.9999999929008887,
+          "geodesic_acceleration_response_over_GR": 1.0000000155387763,
+          "scalar_displacement": 2.305814831214138e-05
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.094124739322357,
+          "expansion_response_over_GR": 1.0000000454798488,
+          "geodesic_acceleration_response_over_GR": 1.0000000730349057,
+          "scalar_displacement": 5.676394595306303e-05
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.148212475788395,
+          "expansion_response_over_GR": 1.0000001010246797,
+          "geodesic_acceleration_response_over_GR": 1.0000001288760374,
+          "scalar_displacement": 9.103523570430038e-05
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.310490078438699,
+          "expansion_response_over_GR": 1.0000002682147813,
+          "geodesic_acceleration_response_over_GR": 1.0000002960814534,
+          "scalar_displacement": 0.0001939381484379658
+        }
+      ],
+      "independent_solver_max_difference": 1.5409207243521905e-10
+    },
+    {
+      "branch": "low",
+      "eta": 1e-08,
+      "release_over_initial_curvature_density": 2.0,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.02,
+      "endpoint": "turnaround",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 0.17328679534111785,
+      "last_initial_Hubble_times": 0.39269907907995294,
+      "constraint_relative_error": 1.0296798136355534e-11,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.12854604845495343,
+          "expansion_response_over_GR": 0.9999999905388779,
+          "geodesic_acceleration_response_over_GR": 1.000000007574781,
+          "scalar_displacement": 1.092543270929515e-05
+        }
+      ],
+      "independent_solver_max_difference": 2.8919089345436078e-12
+    },
+    {
+      "branch": "low",
+      "eta": 0.0001,
+      "release_over_initial_curvature_density": 0.01,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.0001,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.0,
+      "last_initial_Hubble_times": 6.028991062283709,
+      "constraint_relative_error": 3.1105029100947625e-14,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10008801546698282,
+          "expansion_response_over_GR": 0.9996088482344623,
+          "geodesic_acceleration_response_over_GR": 0.9996158576126515,
+          "scalar_displacement": 4.422505208535297e-06
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2504612534775314,
+          "expansion_response_over_GR": 0.9996252763113926,
+          "geodesic_acceleration_response_over_GR": 0.9996596450391438,
+          "scalar_displacement": 2.411224522386269e-05
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0037957726916966,
+          "expansion_response_over_GR": 0.9998637561938326,
+          "geodesic_acceleration_response_over_GR": 1.0000776940099811,
+          "scalar_displacement": 0.0002227589627719888
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.008811319050246,
+          "expansion_response_over_GR": 1.0003636005032301,
+          "geodesic_acceleration_response_over_GR": 1.0006259290713901,
+          "scalar_displacement": 0.0005441876165334472
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.0138519021479726,
+          "expansion_response_over_GR": 1.000892525104924,
+          "geodesic_acceleration_response_over_GR": 1.0011578033310915,
+          "scalar_displacement": 0.000870721217263731
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.028991062283709,
+          "expansion_response_over_GR": 1.0024862296668349,
+          "geodesic_acceleration_response_over_GR": 1.0027520739302462,
+          "scalar_displacement": 0.0018521254095230928
+        }
+      ],
+      "independent_solver_max_difference": 4.024583999395759e-10
+    },
+    {
+      "branch": "low",
+      "eta": 0.0001,
+      "release_over_initial_curvature_density": 0.1,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.001,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.0,
+      "last_initial_Hubble_times": 6.310858408579656,
+      "constraint_relative_error": 7.582983315653115e-13,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.1008939536224251,
+          "expansion_response_over_GR": 0.9996265893620014,
+          "geodesic_acceleration_response_over_GR": 0.9996480151157083,
+          "scalar_displacement": 4.4482540119417825e-05
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2547611732038147,
+          "expansion_response_over_GR": 0.999659960714721,
+          "geodesic_acceleration_response_over_GR": 0.9997142335607849,
+          "scalar_displacement": 0.00024439330781177545
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0402853361799276,
+          "expansion_response_over_GR": 0.9999288354814557,
+          "geodesic_acceleration_response_over_GR": 1.000155116684784,
+          "scalar_displacement": 0.002305245894484833
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.094125701925044,
+          "expansion_response_over_GR": 1.000454514321047,
+          "geodesic_acceleration_response_over_GR": 1.0007300724207024,
+          "scalar_displacement": 0.005676348506909842
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.148256293483243,
+          "expansion_response_over_GR": 1.0010101353802265,
+          "geodesic_acceleration_response_over_GR": 1.0012888158476634,
+          "scalar_displacement": 0.009105936879473541
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.310858408579656,
+          "expansion_response_over_GR": 1.00268451100734,
+          "geodesic_acceleration_response_over_GR": 1.0029638360844115,
+          "scalar_displacement": 0.019415692978023407
+        }
+      ],
+      "independent_solver_max_difference": 4.994837876637348e-11
+    },
+    {
+      "branch": "low",
+      "eta": 0.0001,
+      "release_over_initial_curvature_density": 2.0,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.02,
+      "endpoint": "turnaround",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 0.17328878166627906,
+      "last_initial_Hubble_times": 0.3926729431028805,
+      "constraint_relative_error": 2.124862785723991e-12,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.12853851744036798,
+          "expansion_response_over_GR": 0.9999052596326344,
+          "geodesic_acceleration_response_over_GR": 1.0000757130940172,
+          "scalar_displacement": 0.0010923005603132583
+        }
+      ],
+      "independent_solver_max_difference": 9.556244684461035e-13
+    },
+    {
+      "branch": "low",
+      "eta": 1.0,
+      "release_over_initial_curvature_density": 0.01,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.0001,
+      "endpoint": "kinetic_matrix_condition_limit",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 5.813755762873997,
+      "last_initial_Hubble_times": 5.994184221746242,
+      "constraint_relative_error": 3.503274059735162e-12,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10001778562442892,
+          "expansion_response_over_GR": 0.2028992401492457,
+          "geodesic_acceleration_response_over_GR": 0.20527492686821147,
+          "scalar_displacement": 8.943475955499435e-05
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.25009442982319335,
+          "expansion_response_over_GR": 0.20916516845277483,
+          "geodesic_acceleration_response_over_GR": 0.22300187307052963,
+          "scalar_displacement": 0.0004940076546699862
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.000952436673458,
+          "expansion_response_over_GR": 0.3256686065138896,
+          "geodesic_acceleration_response_over_GR": 0.4477993898189898,
+          "scalar_displacement": 0.005518104844778946
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.00347813282036,
+          "expansion_response_over_GR": 0.7465418392993052,
+          "geodesic_acceleration_response_over_GR": 1.063290167584429,
+          "scalar_displacement": 0.020753754918962662
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.0094332001493833,
+          "expansion_response_over_GR": 1.7602401329744006,
+          "geodesic_acceleration_response_over_GR": 2.5252148840336357,
+          "scalar_displacement": 0.056455970978314014
+        }
+      ],
+      "independent_solver_max_difference": 7.704020754673024e-11,
+      "event_time_difference_if_threshold_ten_times_larger": 3.696123892282799e-06
+    },
+    {
+      "branch": "low",
+      "eta": 1.0,
+      "release_over_initial_curvature_density": 0.1,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.001,
+      "endpoint": "kinetic_matrix_condition_limit",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 3.0668343772181608,
+      "last_initial_Hubble_times": 3.237935641883181,
+      "constraint_relative_error": 2.9972552217927273e-12,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10017932330713122,
+          "expansion_response_over_GR": 0.2044157755111471,
+          "geodesic_acceleration_response_over_GR": 0.20809862932193218,
+          "scalar_displacement": 0.0008999170932842795
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2509607817088347,
+          "expansion_response_over_GR": 0.2124394103730243,
+          "geodesic_acceleration_response_over_GR": 0.2287838081477137,
+          "scalar_displacement": 0.005006694257000409
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0100021556502004,
+          "expansion_response_over_GR": 0.34339755503357844,
+          "geodesic_acceleration_response_over_GR": 0.4833156887972763,
+          "scalar_displacement": 0.057483187722073205
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.0394647418056864,
+          "expansion_response_over_GR": 0.8876251583049376,
+          "geodesic_acceleration_response_over_GR": 1.3542879978733626,
+          "scalar_displacement": 0.23137868264263856
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.146998195823798,
+          "expansion_response_over_GR": 3.883373662518193,
+          "geodesic_acceleration_response_over_GR": 10.496302655256239,
+          "scalar_displacement": 0.8200255328854424
+        }
+      ],
+      "independent_solver_max_difference": 1.1576695158055372e-10,
+      "event_time_difference_if_threshold_ten_times_larger": 3.7091396012378652e-06
+    },
+    {
+      "branch": "low",
+      "eta": 1.0,
+      "release_over_initial_curvature_density": 2.0,
+      "initial_Lambda": 0.01,
+      "delta_rho": 0.02,
+      "endpoint": "kinetic_matrix_condition_limit",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 0.23763036311947572,
+      "last_initial_Hubble_times": 0.27375179781774917,
+      "constraint_relative_error": 1.0529901603439917e-11,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10443894899514562,
+          "expansion_response_over_GR": 0.24997297722690195,
+          "geodesic_acceleration_response_over_GR": 0.3109291910696023,
+          "scalar_displacement": 0.02112890386702663
+        }
+      ],
+      "independent_solver_max_difference": 2.6362800831236655e-12,
+      "event_time_difference_if_threshold_ten_times_larger": 3.953808887180443e-06
+    },
+    {
+      "branch": "high",
+      "eta": 1e-08,
+      "release_over_initial_curvature_density": 0.01,
+      "initial_Lambda": 0.999900980391205,
+      "delta_rho": 0.00999900980391205,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.0,
+      "last_initial_Hubble_times": 6.028962684388205,
+      "constraint_relative_error": 3.001460820640293e-14,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10008805014484867,
+          "expansion_response_over_GR": 1.000000000080384,
+          "geodesic_acceleration_response_over_GR": 1.0000000000124192,
+          "scalar_displacement": 4.4246840064638936e-10
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2504614317413587,
+          "expansion_response_over_GR": 1.0000000000180758,
+          "geodesic_acceleration_response_over_GR": 1.0000000000066802,
+          "scalar_displacement": 2.4123941297554082e-09
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.00379684878962,
+          "expansion_response_over_GR": 1.000000000001602,
+          "geodesic_acceleration_response_over_GR": 1.000000000003646,
+          "scalar_displacement": 2.228453376553827e-08
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.0088118490483162,
+          "expansion_response_over_GR": 1.000000000006636,
+          "geodesic_acceleration_response_over_GR": 1.0000000000092526,
+          "scalar_displacement": 5.442821445871911e-08
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.0138492464071565,
+          "expansion_response_over_GR": 1.0000000000118832,
+          "geodesic_acceleration_response_over_GR": 1.000000000014532,
+          "scalar_displacement": 8.706579454675086e-08
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.028962684388205,
+          "expansion_response_over_GR": 1.0000000000277973,
+          "geodesic_acceleration_response_over_GR": 1.000000000030451,
+          "scalar_displacement": 1.8505495516029686e-07
+        }
+      ],
+      "independent_solver_max_difference": 5.81974579638711e-10
+    },
+    {
+      "branch": "high",
+      "eta": 1e-08,
+      "release_over_initial_curvature_density": 0.1,
+      "initial_Lambda": 0.999900980391205,
+      "delta_rho": 0.09999009803912051,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 5.999999999999999,
+      "last_initial_Hubble_times": 6.31049004162777,
+      "constraint_relative_error": 1.206159742016594e-12,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10089430022408627,
+          "expansion_response_over_GR": 1.0000000001720246,
+          "geodesic_acceleration_response_over_GR": 1.0000000000311682,
+          "scalar_displacement": 4.450401561037491e-09
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2547629491506958,
+          "expansion_response_over_GR": 1.000000000015748,
+          "geodesic_acceleration_response_over_GR": 1.0000000000059446,
+          "scalar_displacement": 2.4450706302807586e-08
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0402952144157926,
+          "expansion_response_over_GR": 1.0000000000119746,
+          "geodesic_acceleration_response_over_GR": 1.0000000000137796,
+          "scalar_displacement": 2.3060432210144876e-07
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.0941247392255997,
+          "expansion_response_over_GR": 1.0000000000166032,
+          "geodesic_acceleration_response_over_GR": 1.0000000000193519,
+          "scalar_displacement": 5.676956649140622e-07
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.148212471405795,
+          "expansion_response_over_GR": 1.0000000000221594,
+          "geodesic_acceleration_response_over_GR": 1.0000000000249443,
+          "scalar_displacement": 9.104424614768493e-07
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.31049004162777,
+          "expansion_response_over_GR": 1.000000000038886,
+          "geodesic_acceleration_response_over_GR": 1.000000000041673,
+          "scalar_displacement": 1.9395732040629475e-06
+        }
+      ],
+      "independent_solver_max_difference": 1.5658807583918133e-10
+    },
+    {
+      "branch": "high",
+      "eta": 0.0001,
+      "release_over_initial_curvature_density": 0.01,
+      "initial_Lambda": 0.999900980391205,
+      "delta_rho": 0.00999900980391205,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.000000000000001,
+      "last_initial_Hubble_times": 6.028962687224788,
+      "constraint_relative_error": 3.033942545376284e-14,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10008805014137928,
+          "expansion_response_over_GR": 0.9999999609463616,
+          "geodesic_acceleration_response_over_GR": 0.9999999615799774,
+          "scalar_displacement": 4.424680994956542e-08
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.25046143172352375,
+          "expansion_response_over_GR": 0.9999999625285624,
+          "geodesic_acceleration_response_over_GR": 0.9999999659576322,
+          "scalar_displacement": 2.4123846639782766e-07
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0037968486819795,
+          "expansion_response_over_GR": 0.9999999863823713,
+          "geodesic_acceleration_response_over_GR": 1.0000000077956366,
+          "scalar_displacement": 2.2283386155803263e-06
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.008811848995387,
+          "expansion_response_over_GR": 1.0000000363972268,
+          "geodesic_acceleration_response_over_GR": 1.0000000626373597,
+          "scalar_displacement": 5.441962757643638e-06
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.0138492466729554,
+          "expansion_response_over_GR": 1.0000000892840797,
+          "geodesic_acceleration_response_over_GR": 1.0000001157987208,
+          "scalar_displacement": 8.704139666035535e-06
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.028962687224788,
+          "expansion_response_over_GR": 1.0000002483859989,
+          "geodesic_acceleration_response_over_GR": 1.0000002748940215,
+          "scalar_displacement": 1.849315011207553e-05
+        }
+      ],
+      "independent_solver_max_difference": 8.28874302527538e-10
+    },
+    {
+      "branch": "high",
+      "eta": 0.0001,
+      "release_over_initial_curvature_density": 0.1,
+      "initial_Lambda": 0.999900980391205,
+      "delta_rho": 0.09999009803912051,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.0,
+      "last_initial_Hubble_times": 6.310490078433469,
+      "constraint_relative_error": 1.2036359156335817e-12,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.100894300189407,
+          "expansion_response_over_GR": 0.9999999628139862,
+          "geodesic_acceleration_response_over_GR": 0.999999964818188,
+          "scalar_displacement": 4.4503990029499985e-07
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.2547629489730242,
+          "expansion_response_over_GR": 0.9999999659983075,
+          "geodesic_acceleration_response_over_GR": 0.9999999714209322,
+          "scalar_displacement": 2.4450623966536994e-06
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0402952134277448,
+          "expansion_response_over_GR": 0.999999992901567,
+          "geodesic_acceleration_response_over_GR": 1.0000000155445,
+          "scalar_displacement": 2.3059371684223313e-05
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.0941247393225226,
+          "expansion_response_over_GR": 1.0000000454875797,
+          "geodesic_acceleration_response_over_GR": 1.0000000730436744,
+          "scalar_displacement": 5.676148958866257e-05
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.148212475788952,
+          "expansion_response_over_GR": 1.000000101028088,
+          "geodesic_acceleration_response_over_GR": 1.0000001288740024,
+          "scalar_displacement": 9.102116797606407e-05
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.310490078433469,
+          "expansion_response_over_GR": 1.0000002681254438,
+          "geodesic_acceleration_response_over_GR": 1.0000002959666356,
+          "scalar_displacement": 0.00019383995153116228
+        }
+      ],
+      "independent_solver_max_difference": 1.47742040823573e-10
+    },
+    {
+      "branch": "high",
+      "eta": 1.0,
+      "release_over_initial_curvature_density": 0.01,
+      "initial_Lambda": 0.999900980391205,
+      "delta_rho": 0.00999900980391205,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 5.999999999999999,
+      "last_initial_Hubble_times": 6.028967407331062,
+      "constraint_relative_error": 7.0853024659492e-15,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10008801567259158,
+          "expansion_response_over_GR": 0.9996137210708859,
+          "geodesic_acceleration_response_over_GR": 0.9996305550709261,
+          "scalar_displacement": 4.394661645232867e-06
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.25046126017783454,
+          "expansion_response_over_GR": 0.9996560003138404,
+          "geodesic_acceleration_response_over_GR": 0.9997460902498224,
+          "scalar_displacement": 2.319284205596816e-05
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0037963114887996,
+          "expansion_response_over_GR": 1.000112436438755,
+          "geodesic_acceleration_response_over_GR": 1.0003613675876692,
+          "scalar_displacement": 0.00013166481327329997
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.008812468977009,
+          "expansion_response_over_GR": 1.0002403570924336,
+          "geodesic_acceleration_response_over_GR": 1.0001967500573705,
+          "scalar_displacement": 0.00012736876649516927
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.0138509209521773,
+          "expansion_response_over_GR": 1.0001929744081977,
+          "geodesic_acceleration_response_over_GR": 1.0001941674186716,
+          "scalar_displacement": 0.00012220501051406695
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.028967407331062,
+          "expansion_response_over_GR": 1.0002010170447297,
+          "geodesic_acceleration_response_over_GR": 1.0002011330312737,
+          "scalar_displacement": 0.00012375552719800557
+        }
+      ],
+      "independent_solver_max_difference": 1.512023839467247e-10
+    },
+    {
+      "branch": "high",
+      "eta": 1.0,
+      "release_over_initial_curvature_density": 0.1,
+      "initial_Lambda": 0.999900980391205,
+      "delta_rho": 0.09999009803912051,
+      "endpoint": "six_e_folds",
+      "relative_determinant_event": 0.0001,
+      "last_e_folds": 6.000000000000001,
+      "last_initial_Hubble_times": 6.310553128698854,
+      "constraint_relative_error": 3.7078611944197794e-13,
+      "snapshots": [
+        {
+          "e_folds": 0.1,
+          "H0_elapsed": 0.10089395416257928,
+          "expansion_response_over_GR": 0.9996279501626724,
+          "geodesic_acceleration_response_over_GR": 0.999652553852466,
+          "scalar_displacement": 4.424881272210961e-05
+        },
+        {
+          "e_folds": 0.25,
+          "H0_elapsed": 0.254761198334159,
+          "expansion_response_over_GR": 0.9996716718379888,
+          "geodesic_acceleration_response_over_GR": 0.9997513557791023,
+          "scalar_displacement": 0.00023638698038501774
+        },
+        {
+          "e_folds": 1.0,
+          "H0_elapsed": 1.0402889989231925,
+          "expansion_response_over_GR": 1.0000970327208103,
+          "geodesic_acceleration_response_over_GR": 1.0003679985236704,
+          "scalar_displacement": 0.001442406092053588
+        },
+        {
+          "e_folds": 2.0,
+          "H0_elapsed": 2.094132782009741,
+          "expansion_response_over_GR": 1.0002798400070447,
+          "geodesic_acceleration_response_over_GR": 1.0002459316977534,
+          "scalar_displacement": 0.0014971529022662
+        },
+        {
+          "e_folds": 3.0,
+          "H0_elapsed": 3.1482349645131134,
+          "expansion_response_over_GR": 1.0002263319171694,
+          "geodesic_acceleration_response_over_GR": 1.0002212691177663,
+          "scalar_displacement": 0.0014110629788685555
+        },
+        {
+          "e_folds": 6.0,
+          "H0_elapsed": 6.310553128698854,
+          "expansion_response_over_GR": 1.0002322561263184,
+          "geodesic_acceleration_response_over_GR": 1.0002322592222623,
+          "scalar_displacement": 0.001429687954401126
+        }
+      ],
+      "independent_solver_max_difference": 4.391553787286284e-11
+    }
+  ],
+  "matched_initial_H_and_total_energy": true,
+  "radiation_continuity": "rho_rad=delta*exp(-4N), created from an equal loss of matter vacuum at N=0",
+  "initial_scalar": "Exactly old steady solution, zero velocity, no initial perturbation or retuning.",
+  "weak_low_branch_at_one_efold": {
+    "e_folds": 1.0,
+    "H0_elapsed": 1.0402952134277959,
+    "expansion_response_over_GR": 0.9999999929008887,
+    "geodesic_acceleration_response_over_GR": 1.0000000155387763,
+    "scalar_displacement": 2.305814831214138e-05
+  },
+  "weak_large_release_turnaround": 0.39269907907995294,
+  "no_observational_calibration": true
+}

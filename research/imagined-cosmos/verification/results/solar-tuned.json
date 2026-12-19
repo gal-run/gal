@@ -1,0 +1,158 @@
+{
+  "absolute_gap_in_solver": 7.355227538141662e-16,
+  "cases": [
+    {
+      "barrier_inverse_length_eV": 146087.56315623384,
+      "bracket_samples": [
+        [
+          -43.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -41.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -39.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -37.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -35.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -33.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -31.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -29.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -27.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -25.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -23.5,
+          1.0,
+          "turned"
+        ]
+      ],
+      "density_over_reference": 41537734.69338747,
+      "initial_signed_displacement": -4.3014849198315575e-25,
+      "leading_retuned_density_MeV4": 1.0444722909055471e-27,
+      "log10_displacement": -24.36638159531248,
+      "lower_inverse_length_eV": 455364.6254967831,
+      "mass_precision_keV_for_displacement": 1.5893434401314153e-25,
+      "match_displacement": 0.003,
+      "matched": true,
+      "mesh": 850,
+      "parent_inverse_length_eV": 0.19180709548503408,
+      "relative_match_residual": 1.172582936665468e-05,
+      "switch_displacement": 0.0007
+    },
+    {
+      "barrier_inverse_length_eV": 146087.56315623384,
+      "bracket_samples": [
+        [
+          -43.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -41.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -39.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -37.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -35.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -33.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -31.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -29.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -27.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -25.5,
+          -20.0,
+          "overshoot"
+        ],
+        [
+          -23.5,
+          1.0,
+          "turned"
+        ]
+      ],
+      "density_over_reference": 41551646.31129208,
+      "initial_signed_displacement": -4.302925552429095e-25,
+      "leading_retuned_density_MeV4": 1.0448221005311872e-27,
+      "log10_displacement": -24.366236167849337,
+      "lower_inverse_length_eV": 455364.6254967831,
+      "mass_precision_keV_for_displacement": 1.5898757353762454e-25,
+      "match_displacement": 0.004,
+      "matched": true,
+      "mesh": 1200,
+      "parent_inverse_length_eV": 0.19180709548503408,
+      "relative_match_residual": -6.191147791266213e-06,
+      "switch_displacement": 0.0003
+    }
+  ],
+  "density_response_to_mass_MeV4_per_keV": 0.006571721784809359,
+  "dirac_mass_keV": 0.5220940402408982,
+  "domega_drho": 905.8359887248005,
+  "inverse_length_MeV": 0.4553646254967829,
+  "mass_precision_keV_for_reference": 3.826264123123758e-33,
+  "nonlinear_retuning_coefficient_MeV4": -0.002428166808373811,
+  "reference_MeV4": 2.514514329236688e-35,
+  "scope": "Conditional on an exact zero-density linear resonance in the one-loop real-species mass family, with the measured light eigenvalues kept fixed and all heavy masses scaled as d^2. The rounded mass used for Euclidean matching cannot resolve the additive vacuum residual on the reference scale. Compare the leading correction only. No independent input enforces this mass or the fifth harmonic.",
+  "zero_density_frequency": 5
+}

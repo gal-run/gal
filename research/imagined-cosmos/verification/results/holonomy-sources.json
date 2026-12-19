@@ -1,0 +1,444 @@
+{
+  "articles": [
+    {
+      "doi": "10.1088/1126-6708/2007/06/078",
+      "title": "Quantum horizons of the standard model landscape",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2007,
+        6,
+        26
+      ],
+      "pdf": "https://arxiv.org/pdf/hep-th/0703067",
+      "sha256": "cd347b3a121ef176ac7f0b88efde6f3796a0bd7bf20c3335f2b60e389b8f09aa",
+      "pages": 44,
+      "pages_with_terms": {
+        "casimir": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          9,
+          12,
+          13,
+          14,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          25,
+          29,
+          30,
+          31,
+          32,
+          33,
+          35,
+          39,
+          40,
+          41,
+          44
+        ],
+        "wilson": [
+          8,
+          9,
+          10,
+          31,
+          33,
+          34,
+          35,
+          36
+        ]
+      }
+    },
+    {
+      "doi": "10.1007/JHEP11(2017)043",
+      "title": "Weak gravity conjecture, multiple point principle and the standard model landscape",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2017,
+        11
+      ],
+      "pdf": "https://arxiv.org/pdf/1707.06326",
+      "sha256": "a90bf245e7f91533b27281c228124ebde1802e556bfcf85a2c0cac5300fa54ae",
+      "pages": 56,
+      "pages_with_terms": {
+        "wilson": [
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          23,
+          24,
+          25,
+          26,
+          29,
+          48,
+          49,
+          52
+        ],
+        "radion": [
+          6,
+          17,
+          18,
+          19
+        ]
+      }
+    },
+    {
+      "doi": "10.1007/JHEP06(2018)051",
+      "title": "AdS-phobia, the WGC, the Standard Model and Supersymmetry",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2018,
+        6
+      ],
+      "pdf": "https://arxiv.org/pdf/1803.08455",
+      "sha256": "1475affed9c7aa7aca381ca29210eaaf92097be1cc57a129d70888f5ec3fe11e",
+      "pages": 59,
+      "pages_with_terms": {
+        "bounce": [
+          16
+        ],
+        "runaway": [
+          5,
+          6,
+          7,
+          8,
+          12,
+          15,
+          16,
+          17,
+          18,
+          23,
+          29,
+          30,
+          31,
+          32,
+          33,
+          39,
+          42,
+          49,
+          54
+        ]
+      }
+    },
+    {
+      "doi": "10.1007/JHEP07(2017)104",
+      "title": "Line operators in the Standard Model",
+      "journal": "Journal of High Energy Physics",
+      "date": [
+        2017,
+        7
+      ],
+      "pdf": "https://arxiv.org/pdf/1705.01853",
+      "sha256": "895e0b22c93bca1b83d0a42b4735c2bdd923720cc50dea2ecf3fa50b5a07a5b8",
+      "pages": 18,
+      "pages_with_terms": {
+        "lineoperators": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          15,
+          16
+        ],
+        "magnetic": [
+          1,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          13,
+          14,
+          15,
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "doi": "10.1016/0550-3213(82)90007-4",
+      "title": "Instability of the Kaluza-Klein vacuum",
+      "journal": "Nuclear Physics B",
+      "date": [
+        1982,
+        2
+      ],
+      "author_institution": "https://collaborate.princeton.edu/en/publications/instability-of-the-kaluza-klein-vacuum/",
+      "statement_checked": [
+        "barrier penetration",
+        "elementary fermions"
+      ]
+    },
+    {
+      "doi": "10.1016/0003-4916(82)90116-6",
+      "title": "Stability in gauged extended supergravity",
+      "journal": "Annals of Physics",
+      "date": [
+        1982,
+        12
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevD.21.3305",
+      "title": "Gravitational effects on and of vacuum decay",
+      "journal": "Physical Review D",
+      "date": [
+        1980,
+        6,
+        15
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevD.90.124002",
+      "title": "Negative modes of Coleman-De Luccia bounces",
+      "journal": "Physical Review D",
+      "date": [
+        2014,
+        12,
+        1
+      ],
+      "pdf": "https://arxiv.org/pdf/1408.6547",
+      "sha256": "ac3c301b3ad1b7c8f3a37cf7a6f3e11e8ca16d64e692ea96b0ad2b8ae86f5274",
+      "pages": 41,
+      "pages_with_terms": {
+        "negativemodes": [
+          1,
+          3,
+          4,
+          13,
+          14,
+          15,
+          16,
+          21,
+          22,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37
+        ],
+        "kinetic": [
+          4,
+          21,
+          22
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevD.98.085017",
+      "title": "Negative modes of Coleman\u2013De Luccia and black hole bubbles",
+      "journal": "Physical Review D",
+      "date": [
+        2018,
+        10,
+        19
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevD.104.096009",
+      "title": "Negative mode problem of false vacuum decay revisited",
+      "journal": "Physical Review D",
+      "date": [
+        2021,
+        11,
+        15
+      ]
+    },
+    {
+      "doi": "10.1016/j.physletb.2019.07.027",
+      "title": "The charged and neutral pion masses revisited",
+      "journal": "Physics Letters B",
+      "date": [
+        2019,
+        9
+      ],
+      "pdf": "https://s3.cern.ch/inspire-prod-files-f/fc2607a3e1402604764842decf1d4151",
+      "sha256": "67cebac455154b95fe49800acecdf90eae2a702c60cba7a208312446ff363cf5",
+      "pages": 4,
+      "pages_with_terms": {
+        "139.57021": [
+          1,
+          2
+        ],
+        "134.97657": [
+          1,
+          3
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevLett.115.071801",
+      "title": "Improved Measurement of the<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:mi>\u03c0</mml:mi><mml:mo stretchy=\"false\">\u2192</mml:mo><mml:mi mathvariant=\"normal\">e</mml:mi><mml:mi>\u03bd</mml:mi></mml:mrow></mml:math>Branching Ratio",
+      "journal": "Physical Review Letters",
+      "date": [
+        2015,
+        8,
+        13
+      ],
+      "pdf": "https://arxiv.org/pdf/1506.05845",
+      "sha256": "0d605a32b061de46bab07e14b97cfb35afd16261305300e085819e81552fdc8d",
+      "pages": 5,
+      "pages_with_terms": {
+        "1.2344": [
+          1,
+          4
+        ],
+        "0.0023": [
+          1,
+          4
+        ],
+        "0.0019": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevLett.99.231801",
+      "title": "Two-Loop Effective Theory Analysis of<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>\u03c0</mml:mi></mml:math><mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mo stretchy=\"false\">(</mml:mo><mml:mi>K</mml:mi><mml:mo stretchy=\"false\">)</mml:mo><mml:mo>\u2192</mml:mo><mml:mi>e</mml:mi><mml:msub><mml:mover accent=\"true\"><mml:mi>\u03bd</mml:mi><mml:mo>\u00af</mml:mo></mml:mover><mml:mi>e</mml:mi></mml:msub><mml:mo stretchy=\"false\">[</mml:mo><mml:mi>\u03b3</mml:mi><mml:mo stretchy=\"false\">]</mml:mo></mml:math>Branching Ratios",
+      "journal": "Physical Review Letters",
+      "date": [
+        2007,
+        12,
+        6
+      ],
+      "pdf": "https://arxiv.org/pdf/0707.3439",
+      "sha256": "2f1aa71f70d88d0124c58eb0f1d5d1f4531700a2d1eb62824100398e6b696580",
+      "pages": 4,
+      "pages_with_terms": {
+        "1.2352": [
+          1,
+          4
+        ],
+        "0.0001": [
+          1,
+          4
+        ]
+      }
+    },
+    {
+      "doi": "10.1016/j.nima.2015.04.004",
+      "title": "Detector for measuring the <mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" altimg=\"si0009.gif\" overflow=\"scroll\"><mml:msup><mml:mrow><mml:mi mathvariant=\"normal\">\u03c0</mml:mi></mml:mrow><mml:mrow><mml:mo>+</mml:mo></mml:mrow></mml:msup><mml:mo>\u2192</mml:mo><mml:msup><mml:mrow><mml:mi mathvariant=\"normal\">e</mml:mi></mml:mrow><mml:mrow><mml:mo>+</mml:mo></mml:mrow></mml:msup><mml:msub><mml:mrow><mml:mi mathvariant=\"normal\">\u03bd</mml:mi></mml:mrow><mml:mrow><mml:mi>e</mml:mi></mml:mrow></mml:msub></mml:math> branching fraction",
+      "journal": "Nuclear Instruments and Methods in Physics Research Section A: Accelerators, Spectrometers, Detectors and Associated Equipment",
+      "date": [
+        2015,
+        8
+      ],
+      "pdf": "https://arxiv.org/pdf/1505.02737",
+      "sha256": "3b6af964692f9eb15850639a05284505142dc97eb7cec6c22900e749bd8b589a",
+      "pages": 16,
+      "pages_with_terms": {
+        "2.2%": [
+          3,
+          8
+        ],
+        "fwhm": [
+          3,
+          8
+        ]
+      }
+    },
+    {
+      "doi": "10.1063/5.0279860",
+      "title": "CODATA recommended values of the fundamental physical constants: 2022",
+      "journal": "Journal of Physical and Chemical Reference Data",
+      "date": [
+        2025,
+        9,
+        1
+      ]
+    },
+    {
+      "doi": "10.1088/1475-7516/2020/03/003",
+      "title": "Towards a precision calculation of the effective number of neutrinos <i>N</i><sub><i>eff</i></sub> in the Standard Model: the QED equation of state",
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "date": [
+        2020,
+        3,
+        2
+      ],
+      "pdf": "https://arxiv.org/pdf/1911.04504",
+      "sha256": "893f2cf90100f889925dfcde72f8dee561b8ba080c46ac47c93b1e3fe211c010",
+      "pages": 36,
+      "pages_with_terms": {
+        "equationofstate": [
+          1,
+          2,
+          3,
+          4,
+          9,
+          10,
+          12,
+          13,
+          16,
+          18,
+          24,
+          25,
+          34,
+          35
+        ],
+        "log-dependent": [
+          11
+        ],
+        "5e": [
+          2,
+          11,
+          19
+        ]
+      },
+      "author_tex_sha256": "858effabf7a03f3d6047021d455f889f070dd64370f9e1b2c4a018695569b5f6"
+    },
+    {
+      "doi": "10.1051/0004-6361/201833910",
+      "title": "<i>Planck</i>\n                    2018 results",
+      "journal": "Astronomy &amp; Astrophysics",
+      "date": [
+        2020,
+        9
+      ],
+      "pdf": "https://arxiv.org/pdf/1807.06209",
+      "sha256": "8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77",
+      "pages": 73,
+      "pages_with_terms": {
+        "67.36": [
+          15,
+          16,
+          24,
+          40
+        ],
+        "0.6847": [
+          16,
+          17
+        ]
+      }
+    }
+  ]
+}

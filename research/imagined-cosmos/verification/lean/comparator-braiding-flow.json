@@ -1,0 +1,29 @@
+{
+ "challenge_module": "ChallengeBraidingFlow",
+ "solution_module": "SolutionBraidingFlow",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingFlow.friedmann_elimination",
+  "ImaginedCosmos.Census.BraidingFlow.hubble_flow",
+  "ImaginedCosmos.Census.BraidingFlow.regular_pole_density",
+  "ImaginedCosmos.Census.BraidingFlow.dust_ratio_conserved",
+  "ImaginedCosmos.Census.BraidingFlow.dust_crossing_initial_ratio"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.BraidingFlow.logVelocity",
+  "ImaginedCosmos.Census.BraidingFlow.reducedCurrent",
+  "ImaginedCosmos.Census.BraidingFlow.hubblePole",
+  "ImaginedCosmos.Census.BraidingFlow.ConservesAt",
+  "ImaginedCosmos.Census.BraidingFlow.dustRatio",
+  "ImaginedCosmos.Census.BraidingFlow.DustHistory"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

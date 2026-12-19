@@ -1,0 +1,58 @@
+{
+  "files": {
+    "verification/SEQUESTER-LEFTOVER.md": {
+      "bytes": 5422,
+      "sha256": "900ef2252203b4c7348d4b0f2c6678195042781bce37cc6327e954b5bc428f09"
+    },
+    "verification/SEQUESTER-LEFTOVER-PROTOCOL.md": {
+      "bytes": 2938,
+      "sha256": "cc38ddacc8e50f3b973deb2151065acd255b08b0729a4716f3d26a16fa8e6346"
+    },
+    "verification/lean/SequesterLeftover.lean": {
+      "bytes": 3837,
+      "sha256": "3dfff6749188c27df07d4a4fc7680e3d60028104b0df2a2c3db5d50fe86ae104"
+    },
+    "verification/python/sequester_leftover_checks.py": {
+      "bytes": 4684,
+      "sha256": "084cf145b1961df2cdf6826982d2da26ed238432f8b17d49f45cd9e023a0a8b3"
+    },
+    "verification/scripts/sequester_leftover_replay.sh": {
+      "bytes": 1929,
+      "sha256": "6f7f7d1512b91896f95e03ca63f0293a4b0dcfa7a4575b65a7a4d16cb4430206"
+    },
+    "verification/results/sequester-leftover.json": {
+      "bytes": 3046,
+      "sha256": "726ed7d6d5a396094c9475d116d3838bbebfa90cc4c6670c6e070708f5716312"
+    },
+    "verification/results/sequester-leftover-proof-audit.txt": {
+      "bytes": 1281,
+      "sha256": "0bc95ec30a1fcf613e1d3aad46d250ec93b633cff6ee6f6165a280da72fe93b2"
+    },
+    "verification/THEORY-CENSUS.md": {
+      "bytes": 118896,
+      "sha256": "50cea7c14d2c04f63207ba053a6b3813d333bbcb1e81ba5e4b03cb9bb2f29d9e"
+    },
+    "verification/results/sequester-leftover-paper-audit.json": {
+      "bytes": 337,
+      "sha256": "9f3ad57033680e27ae9ba978f233ee1c99135168749f15f140b284223e72bfa5"
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "bytes": 934062,
+      "sha256": "f450770da72fbb009741c20ce72c615888e88814a13aff691fd6abca678e670c"
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "bytes": 7639729,
+      "sha256": "cd6eec8ffc2662482c6205071394dd8def4fd62e99ff4779bbba4b80122fc98b"
+    },
+    "whitepaper/pdf/journal.typ": {
+      "bytes": 19944,
+      "sha256": "1a942b8e91834ecd6d9e17a460c01398105d3016cfa05957170e4ce5452b93ed"
+    }
+  },
+  "registration": "private record monorepo#5384 comment 7312012104",
+  "lean": "4.36.0",
+  "prior_work": [
+    "arXiv:1406.0711",
+    "arXiv:1309.6562"
+  ]
+}

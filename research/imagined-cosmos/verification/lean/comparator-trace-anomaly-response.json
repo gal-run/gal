@@ -1,0 +1,28 @@
+{
+ "challenge_module": "ChallengeTraceAnomalyResponse",
+ "solution_module": "SolutionTraceAnomalyResponse",
+ "theorem_names": [
+  "ImaginedCosmos.Census.TraceAnomaly.species_cutoff_bounds_anomaly_fraction",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_stationary_vacuum_near_einstein",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_stationary_slope_bounds",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_finite_vacuum_shift",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_positive_shift_forces_higher_rate",
+  "ImaginedCosmos.Census.TraceAnomaly.low_branch_rationalized",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_stationary_strict_mono",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_stationary_exact_range",
+  "ImaginedCosmos.Census.TraceAnomaly.regulated_cutoff_threshold_exists_iff",
+  "ImaginedCosmos.Census.TraceAnomaly.cutoff_compatible_spectrum_condition",
+  "ImaginedCosmos.Census.TraceAnomaly.species_cutoff_threshold_exists_iff"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,23 @@
+{
+  "rows": [
+    {
+      "survey": "Pantheon",
+      "redshift": 1.7,
+      "envelope_width_m": 100000000.0,
+      "closed_curvature_limit": 0.8299560056340073,
+      "required_lower_distance_ratio": 0.889085294468064,
+      "one_sided_sigma_if_centered_at_unity": 0.047677609513867944
+    },
+    {
+      "survey": "DES, weighted follow-up",
+      "redshift": 1.1,
+      "envelope_width_m": 100000000.0,
+      "closed_curvature_limit": 0.6622578664077238,
+      "required_lower_distance_ratio": 0.9284887590584588,
+      "one_sided_sigma_if_centered_at_unity": 0.030739702234355393
+    }
+  ],
+  "one_sided_probability": 0.99,
+  "definition": "D_M/chi, with both distances calibrated in the same units, at the stated upper survey redshift. Uses the pre-equator branch for closed geometry.",
+  "interpretation": "Prospective single Gaussian measurement centered at unity. This precision is conditional on the benchmark, standard photon propagation and foreground floor. Its separate 99% interval cannot be multiplied into the supernova result or described as joint 99%."
+}

@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftRelativeMarginal",
+ "solution_module": "SolutionGftRelativeMarginal",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftRelativeMarginal.affine_shear_identity",
+  "ImaginedCosmos.Census.GftRelativeMarginal.symmetric_shell_volume",
+  "ImaginedCosmos.Census.GftRelativeMarginal.monotone_shell_nonnegative",
+  "ImaginedCosmos.Census.GftRelativeMarginal.alias_prefactor",
+  "ImaginedCosmos.Census.GftRelativeMarginal.balanced_gaussian_scale",
+  "ImaginedCosmos.Census.GftRelativeMarginal.hyperbolic_projector_gap",
+  "ImaginedCosmos.Census.GftRelativeMarginal.radial_hole_l2",
+  "ImaginedCosmos.Census.GftRelativeMarginal.real_fourier_split_powers"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

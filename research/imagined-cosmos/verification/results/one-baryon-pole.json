@@ -1,0 +1,193 @@
+{
+  "Breit_density_dipole_radius_fm_central": 0.7259988901832618,
+  "approximate_GFF_ensemble_mass_GeV": 0.9040177816347253,
+  "caveat": "Lattice fit predictions. Dipole envelope is a worst-correlation linear propagation of published marginals, not a joint confidence interval. Approximate ensemble scale is held fixed.",
+  "example_fractional_finite_size_at_inverse_Mpc": 9.226130065383994e-77,
+  "finite_momentum": [
+    {
+      "Q2_GeV2": 0,
+      "dipole_first_order_marginal_error_envelope": 0.052000000000000005,
+      "models": {
+        "dipole": {
+          "A_J_D": [
+            1.0110000000000001,
+            0.506,
+            -3.87
+          ],
+          "energy_over_mass": 1.0110000000000001,
+          "explicit_spinors": 1.011
+        },
+        "z_expansion": {
+          "A_J_D": [
+            1.07804857462104,
+            0.519949189480164,
+            -3.333676978581881
+          ],
+          "energy_over_mass": 1.07804857462104,
+          "explicit_spinors": 1.0780485746210398
+        }
+      }
+    },
+    {
+      "Q2_GeV2": 0.1,
+      "dipole_first_order_marginal_error_envelope": 0.08802517725964872,
+      "models": {
+        "dipole": {
+          "A_J_D": [
+            0.9098242331590427,
+            0.46372366731370784,
+            -2.3984901183050638
+          ],
+          "energy_over_mass": 0.8359142089755423,
+          "explicit_spinors": 0.8359142089755425
+        },
+        "z_expansion": {
+          "A_J_D": [
+            0.9234785478521367,
+            0.4652435049119462,
+            -2.2284158976761095
+          ],
+          "energy_over_mass": 0.8550958797181274,
+          "explicit_spinors": 0.8550958797181275
+        }
+      }
+    },
+    {
+      "Q2_GeV2": 0.25,
+      "dipole_first_order_marginal_error_envelope": 0.11828781294734761,
+      "models": {
+        "dipole": {
+          "A_J_D": [
+            0.7847952395984898,
+            0.4097433795625235,
+            -1.421496464945907
+          ],
+          "energy_over_mass": 0.6734315747386794,
+          "explicit_spinors": 0.6734315747386793
+        },
+        "z_expansion": {
+          "A_J_D": [
+            0.7763039136548653,
+            0.4060243471100169,
+            -1.4177763565055723
+          ],
+          "energy_over_mass": 0.6651441990428557,
+          "explicit_spinors": 0.6651441990428555
+        }
+      }
+    },
+    {
+      "Q2_GeV2": 0.5,
+      "dipole_first_order_marginal_error_envelope": 0.13829600435255643,
+      "models": {
+        "dipole": {
+          "A_J_D": [
+            0.6277328233922532,
+            0.3388744469095779,
+            -0.7641673775936026
+          ],
+          "energy_over_mass": 0.5032015765936364,
+          "explicit_spinors": 0.5032015765936362
+        },
+        "z_expansion": {
+          "A_J_D": [
+            0.6201012271671376,
+            0.3362824429628559,
+            -0.7909885330827979
+          ],
+          "energy_over_mass": 0.4910932581149505,
+          "explicit_spinors": 0.4910932581149504
+        }
+      }
+    },
+    {
+      "Q2_GeV2": 1.0,
+      "dipole_first_order_marginal_error_envelope": 0.14378137856046272,
+      "models": {
+        "dipole": {
+          "A_J_D": [
+            0.4288396255143444,
+            0.2433007277469753,
+            -0.33353391891636586
+          ],
+          "energy_over_mass": 0.3091404407778188,
+          "explicit_spinors": 0.30914044077781877
+        },
+        "z_expansion": {
+          "A_J_D": [
+            0.43465007244069115,
+            0.24513668265820676,
+            -0.32973362616134433
+          ],
+          "energy_over_mass": 0.3167676033071478,
+          "explicit_spinors": 0.31676760330714765
+        }
+      }
+    },
+    {
+      "Q2_GeV2": 2.0,
+      "dipole_first_order_marginal_error_envelope": 0.13099513505811344,
+      "models": {
+        "dipole": {
+          "A_J_D": [
+            0.2372674165114424,
+            0.14321786816693655,
+            -0.12039949660029464
+          ],
+          "energy_over_mass": 0.13352425323598782,
+          "explicit_spinors": 0.13352425323598782
+        },
+        "z_expansion": {
+          "A_J_D": [
+            0.23554261518138003,
+            0.13817513127977388,
+            -0.14314273667318966
+          ],
+          "energy_over_mass": 0.1230000635945391,
+          "explicit_spinors": 0.12300006359453901
+        }
+      }
+    }
+  ],
+  "forward_ward": {
+    "A": 1,
+    "B": 0,
+    "J": 0.5,
+    "spinor_at_unit_A": 1.0
+  },
+  "measured_fit_totals": {
+    "dipole": [
+      [
+        1.011,
+        0.037
+      ],
+      [
+        0.506,
+        0.025
+      ],
+      [
+        -3.87,
+        0.97
+      ]
+    ],
+    "z_expansion": [
+      [
+        1.079,
+        0.044
+      ],
+      [
+        0.52,
+        0.055
+      ],
+      [
+        -3.35,
+        0.58
+      ]
+    ]
+  },
+  "physical_experimental_proton_mass_MeV": [
+    938.27208943,
+    2.9e-07
+  ],
+  "relative_mass_uncertainty": 3.0907878777058676e-10
+}

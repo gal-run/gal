@@ -1,0 +1,26 @@
+# Evidence for a de Sitter QCD vacuum stress
+
+The required observable is the common-renormalization limit of the invariant vacuum stress difference over $\Lambda_{\rm QCD}^3H$, with physical quarks and the same vacuum prescription on a family of weakly curved geometries. The review covers the sources and released products below. Zero of these products supplies the required measurement. The proposal remains open outside the response classes tested here.
+
+| Primary source | Observable or calculation | Scope relative to this test |
+| --- | --- | --- |
+| [Klinkhamer and Volovik, PRD 79, 063527](https://doi.org/10.1103/PhysRevD.79.063527) | Equation (6.3) and Appendix A | The specified pure-gluon zero-point estimate is negative. The positive late remnant needs a signed coefficient from a completed calculation. |
+| [Thomas and Zhitnitsky, PRD 86, 065029](https://doi.org/10.1103/PhysRevD.86.065029) | Monopole fugacity and inverse-size response in deformed QCD | The center-stabilized compactification and large finite spatial region give a useful example of a response outside the local analytic control. Its geometry and dynamics differ from those of full QCD on the de Sitter family. |
+| [Yamamoto, PRD 90, 054510](https://doi.org/10.1103/PhysRevD.90.054510) | Equations (25)–(27) and Figs. 2–3 | A quenched $10^3\times20$ Euclidean lattice with an imaginary Lorentzian expansion parameter measures a fermion vector current. The paper explicitly conditions Lorentzian interpretation on analytic continuation. The renormalized vacuum stress across real curvature is unmeasured. |
+| [Lee et al., ApJ 1012, 172](https://doi.org/10.3847/1538-4357/aeb9cc) | Published 20 November 2026 online, §§2.1–2.5 | The authors motivate the linear de Sitter term and fit a phenomenological transition function for general expansion. They distinguish Yamamoto's observable from vacuum energy. Their inferred cosmological parameters calibrate the late branch. The work supplies a model to test and leaves a microscopic signed normalization open. |
+| [Etesi, Letters in Mathematical Physics](https://doi.org/10.1007/s11005-023-01662-2) | Theorem 1.1 and §3 | The formal $S^4$ partition-function calculation uses pure $SU(2)$ near a flat connection, weak coupling and a sufficiently small radius. The weak-curvature, fixed-microphysics limit of physical QCD lies outside that regime. |
+| [Asakawa et al., PRD 90, 011501](https://doi.org/10.1103/PhysRevD.90.011501) | Gradient-flow energy-momentum tensor and continuum thermodynamics | This is a renormalized stress measurement on a thermal, flat lattice. It provides a candidate measurement method for a curved calculation. |
+| [Borsanyi et al., Nature 539, 69](https://doi.org/10.1038/nature20115) | Equation of state, topological susceptibility and public supplementary inputs | The ensembles vary temperature and lattice parameters. The topological susceptibility is a derivative with respect to $\theta$. A derivative with respect to the metric is a separate measurement. |
+| [Chernodub et al., PRD 108, 014515](https://doi.org/10.1103/PhysRevD.108.014515) | Casimir energy and boundary states in four-dimensional pure Yang–Mills | The measured stress difference is sourced by imposed parallel plates. A correspondence to a de Sitter invariant stress and a full-quark continuum extrapolation would require additional assumptions and tests. |
+| [Jersák, Lang and Neuhaus, PRD 54, 6909](https://doi.org/10.1103/PhysRevD.54.6909) | Spherical lattice weights and the compact $U(1)$ phase transition | The spherical discretization is relevant to a test on several four-sphere radii. The phase-transition data concern an Abelian gauge theory. |
+
+The source trace extends from the 2009 appendix through the primary 2026 phenomenology and its lattice citation. It also covers the specific real-curvature, deformed, thermal, topological and boundary products in the table. Literature and published method sections were used for provenance. The calculation consumes zero survey likelihoods, reserved Euclid/DESI datasets or cosmological outputs from Lee et al. The most useful existing ingredients are a gauge-invariant lattice action on a curved background, metric variation as the stress readout, and the flat-space gradient-flow and topological charge checks.
+
+## An observable for a direct calculation
+
+For a round Euclidean four-sphere in the state chosen by the Euclidean path integral,
+$$
+V_4=\frac{8\pi^2}{3H^4},\qquad
+\rho(H)=\frac{dW}{d V_4},\quad W=-\log Z.
+$$
+Here $\rho(H)$ denotes the scalar coefficient of the invariant stress after consistent metric variation and continuation. A rehearsal must keep the same renormalization conditions and test recovery of de Sitter invariance. Use the four-curvature combination in the calculation to remove constant, $H^2$ and $H^4$ terms. Estimate its uncertainty with the full covariance of the four stresses, including shared bare parameters and renormalization. Vary the lattice spacing at fixed physical radius and sample topological sectors before extrapolating in radius. Keep the geometric variation and quark-mass and coupling normalization traceable. A flat finite box and a large sphere give two different boundary and curvature tests.

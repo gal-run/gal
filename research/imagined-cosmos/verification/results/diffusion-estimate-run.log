@@ -1,0 +1,27 @@
+4c1fa20f0b626f5aba817f6c8b9fe2bf40e894eda0f271a7b5cfd732a2de55ad  diffusion_estimate.py
+27ca31c41a1612a030f74f88cd13e3cd8d027eb4ba1016a0239f5f5740c778fd  diffusion_estimate_checks.py
+821701ef9331dad9a19662e174698764d5a52054e585177846420c68ebfb133e  diffusion_estimate_identities.py
+457f9beba66f4e4442d012e37eb30506ed018cfada609017e101d691243e64e3  /var/tmp/imagined-cosmos-resume-20261201/data/eos15/standardmodel.dat
+START 2026-12-01 18:42:47 UTC
+step 0  Lambda/(alpha Lambda_obs) = 3.69064   alpha_fit = 0.271   the estimate holds
+step 1  Lambda/(alpha Lambda_obs) = 467.234   alpha_fit = 0.00214   the coincidence is lost
+step 2  Lambda/(alpha Lambda_obs) = 4149.92   alpha_fit = 0.000241   the coincidence is lost
+step 3  Lambda/(alpha Lambda_obs) = 9542.97   alpha_fit = 0.0001048   the coincidence is lost
+step 4  Lambda/(alpha Lambda_obs) = 19466.8   alpha_fit = 5.137e-05   the coincidence is lost
+step 5  Lambda/(alpha Lambda_obs) = 1549.12   alpha_fit = 0.0006455   the coincidence is lost
+grid: alpha_fit from 0.0005174 to 0.000972; verdict: the coincidence is lost
+quadrature: 12622 pieces, 0 warnings, largest relative error estimate 1.2e-14
+main-rc=0
+MAIN-END 2026-12-01 18:43:18 UTC
+thermal: largest relative difference 1.51e-14, passed True
+loss rate: largest distance 1.51 standard errors from the normalized average (from 4 pi times it: -18120), passed True
+ode: 1549.11982 against 1549.11982, relative difference 3.62e-11, passed True
+all passed: True
+checks-rc=0
+CHECKS-END 2026-12-01 18:43:30 UTC
+identities-rc=0
+25. e. v^2 = v0^2 (1 - T^2/T0^2) minimizes D T^2 phi^2 + (lambda/4)(phi^2 - v0^2)^2: ok
+26. e. thermodynamic trace T dp/dT - 4p of that part equals lambda v0^4 T^2/T0^2: ok
+26 identities, all ok
+END 2026-12-01 18:43:32 UTC
+diffusion-run-done

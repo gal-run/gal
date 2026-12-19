@@ -1,0 +1,28 @@
+{
+ "challenge_module": "ChallengeBraidingPhase",
+ "solution_module": "SolutionBraidingPhase",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingPhase.normalized_friedmann_and_current",
+  "ImaginedCosmos.Census.BraidingPhase.unique_phase_root",
+  "ImaginedCosmos.Census.BraidingPhase.continuous_phase_branch",
+  "ImaginedCosmos.Census.BraidingPhase.phase_field_rates",
+  "ImaginedCosmos.Census.BraidingPhase.phase_scalar_coefficients",
+  "ImaginedCosmos.Census.BraidingPhase.phase_matter_fraction"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.BraidingPhase.phaseConstraint",
+  "ImaginedCosmos.Census.BraidingPhase.phaseMatter",
+  "ImaginedCosmos.Census.BraidingPhase.excessRate",
+  "ImaginedCosmos.Census.BraidingPhase.logVelocityRate"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

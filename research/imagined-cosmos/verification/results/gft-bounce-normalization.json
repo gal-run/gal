@@ -1,0 +1,96 @@
+{
+  "cell_scaling": [
+    {
+      "fiducial_cell_factor": 0.2,
+      "late_sextic_rate_factor_if_coupling_kept_fixed": 0.04000000000000001,
+      "matched_H2": 0.05181179461432123
+    },
+    {
+      "fiducial_cell_factor": 1,
+      "late_sextic_rate_factor_if_coupling_kept_fixed": 1,
+      "matched_H2": 0.05181179461432125
+    },
+    {
+      "fiducial_cell_factor": 4,
+      "late_sextic_rate_factor_if_coupling_kept_fixed": 16,
+      "matched_H2": 0.05181179461432125
+    },
+    {
+      "fiducial_cell_factor": 32,
+      "late_sextic_rate_factor_if_coupling_kept_fixed": 1024,
+      "matched_H2": 0.051811794614321234
+    }
+  ],
+  "leading_turnaround_volume_ratio": 3703.7037037037044,
+  "matched_bounce_solutions": [
+    {
+      "H2_plateau_coefficient": 1.2773998488284208e-09,
+      "bounce_volume": 1.008,
+      "clock_density_at_bounce": 0.20791013164525068,
+      "energy": -0.4364986160877511,
+      "initial_volume_curvature_ricci": 1.686154410622466,
+      "negative_charge_coefficient_magnitude": 0.037655191452382754,
+      "sextic": -1e-08,
+      "stabilizer_coefficient": 0.0,
+      "stiff_coefficient": 0.14969529478458057,
+      "trajectory_rate_error": 6.675974877079494e-17
+    },
+    {
+      "H2_plateau_coefficient": 1.2773998488284206e-06,
+      "bounce_volume": 1.008,
+      "clock_density_at_bounce": 0.20791013164525068,
+      "energy": -0.4365035877511111,
+      "initial_volume_curvature_ricci": 1.6861888659285882,
+      "negative_charge_coefficient_magnitude": 0.037655191452382754,
+      "sextic": -1e-05,
+      "stabilizer_coefficient": 0.0,
+      "stiff_coefficient": 0.14969529478458057,
+      "trajectory_rate_error": 7.456600441269057e-17
+    },
+    {
+      "H2_plateau_coefficient": 0.012773998488284208,
+      "bounce_volume": 1.008,
+      "clock_density_at_bounce": 0.20791013164525068,
+      "energy": -0.4862650111111111,
+      "initial_volume_curvature_ricci": 2.0310523353163434,
+      "negative_charge_coefficient_magnitude": 0.037655191452382754,
+      "sextic": -0.1,
+      "stabilizer_coefficient": 0.0,
+      "stiff_coefficient": 0.14969529478458057,
+      "trajectory_rate_error": 8.06781941600776e-17
+    },
+    {
+      "H2_plateau_coefficient": 0.05109599395313683,
+      "bounce_volume": 1.008,
+      "clock_density_at_bounce": 0.20791013164525068,
+      "energy": -0.635564211111111,
+      "initial_volume_curvature_ricci": 3.0657462128673645,
+      "negative_charge_coefficient_magnitude": 0.037655191452382754,
+      "sextic": -0.4,
+      "stabilizer_coefficient": 0.0,
+      "stiff_coefficient": 0.14969529478458057,
+      "trajectory_rate_error": 4.0535066622715554e-15
+    }
+  ],
+  "planck_curvature_comparison": {
+    "benchmark_cosmological_constant_in_planck_units": 2.8497646031961645e-122,
+    "maximum_log10_stabilizer_for_unit_stiff_coefficient": -186.15857114080256,
+    "maximum_one_plus_w": 0.05,
+    "minimum_log10_expansion_volume_factor_from_bounce": 61.511156133452964,
+    "required_scale_factor_efolds": 1,
+    "stiff_fraction_at_window_start": 0.1
+  },
+  "stabilized_bounce_solution": {
+    "H2_plateau_coefficient": 0.05109599395313683,
+    "bounce_volume": 1.008,
+    "clock_density_at_bounce": 0.20791013164525068,
+    "energy": -0.6355104633991111,
+    "initial_volume_curvature_ricci": 3.06524955980614,
+    "negative_charge_coefficient_magnitude": 0.037655191452382754,
+    "sextic": -0.4,
+    "stabilizer_coefficient": 1.3795918367346943e-05,
+    "stiff_coefficient": 0.14969529478458057,
+    "trajectory_rate_error": 3.780287714805208e-15
+  },
+  "turnaround_volume_ratio": 3703.704494486247
+}

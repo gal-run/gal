@@ -1,0 +1,33 @@
+{
+ "challenge_module": "ChallengeGftSpinVertex",
+ "solution_module": "SolutionGftSpinVertex",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSpinVertex.projected_vertex_magnetic_sum",
+  "ImaginedCosmos.Census.GftSpinVertex.laplacian_frequency_comparable",
+  "ImaginedCosmos.Census.GftSpinVertex.equal_pair_volume_moment_bound",
+  "ImaginedCosmos.Census.GftSpinVertex.two_moment_probability_bound",
+  "ImaginedCosmos.Census.GftSpinVertex.phase_increment_varies_with_spin_ratio",
+  "ImaginedCosmos.Census.GftSpinVertex.adjacent_phase_gap_forces_mismatch",
+  "ImaginedCosmos.Census.GftSpinVertex.bare_mode_shell_lower_bound",
+  "ImaginedCosmos.Census.GftSpinVertex.dyson_mode_volume_shell_lower_bound",
+  "ImaginedCosmos.Census.GftSpinVertex.shell_count_offsets_per_mode_decay"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftSpinVertex.projectedVertexNormSquared",
+  "ImaginedCosmos.Census.GftSpinVertex.oscillatorFrequency",
+  "ImaginedCosmos.Census.GftSpinVertex.firstVolumeMixingSquared",
+  "ImaginedCosmos.Census.GftSpinVertex.secondVolumeMixingSquared",
+  "ImaginedCosmos.Census.GftSpinVertex.bareModeWeight",
+  "ImaginedCosmos.Census.GftSpinVertex.dysonVolumeWeight"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

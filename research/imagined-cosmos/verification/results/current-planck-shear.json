@@ -1,0 +1,2014 @@
+{
+  "controls": {
+    "desdovekie-cpl-des-y1": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "des_y1.shear": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_desdovekie": 0.0
+        },
+        "lensing": "des-y1",
+        "raw_supernova": {
+          "compressed_chi2": 1629.370762889128,
+          "full_covariance_chi2": 1629.3707622528311,
+          "full_minus_compressed_chi2": -6.362968179018935e-07,
+          "observations": 1820
+        },
+        "replay_cosmology": "cpl",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 10.42623509431932,
+          "des_y1.shear": 229.23344420111513,
+          "planck_2018_lowl.EE_sroll2": 390.0046252415338,
+          "planck_2018_lowl.TT": 22.64488752666722,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.861493183764,
+          "sn_desdovekie": 1629.370762889128
+        },
+        "shear_components": [
+          "xip",
+          "xim"
+        ],
+        "shear_measurements": 227,
+        "source_cosmology": "cpl",
+        "supernovae": "desdovekie"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005862691677339,
+        "DES_AIA": 0.9998288748230709,
+        "DES_DzS1": 0.0021977021731617486,
+        "DES_DzS2": -0.014901480577184927,
+        "DES_DzS3": 0.0069538621704377,
+        "DES_DzS4": -0.018059873081351523,
+        "DES_alphaIA": 0.9969794037901705,
+        "DES_m1": 0.011940721796886405,
+        "DES_m2": 0.011998529937207224,
+        "DES_m3": 0.00690120628720301,
+        "DES_m4": 0.011938819323188254,
+        "H0": 67.69521452310579,
+        "amp_143": 18.44124871187619,
+        "amp_143x217": 9.201255477860927,
+        "amp_217": 12.277379215550637,
+        "calEE": 0.9984166028289571,
+        "calTE": 0.997882575385196,
+        "logA": 3.036874949634098,
+        "n_143": 1.0085588971595913,
+        "n_143x217": 1.5516079283186766,
+        "n_217": 1.4198973252433205,
+        "ns": 0.9673316237470136,
+        "ombh2": 0.02230393294003158,
+        "omch2": 0.1175309132175107,
+        "tau_reio": 0.05504536922039845,
+        "w0_fld": -0.8278268675644036,
+        "wa_fld": -0.5913775766398852
+      },
+      "first_pass_penalized_chi2": 12828.312498781966,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.2845523146115738
+    },
+    "desdovekie-cpl-none": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_desdovekie": 0.0
+        },
+        "lensing": "none",
+        "raw_supernova": {
+          "compressed_chi2": 1629.3799592763535,
+          "full_covariance_chi2": 1629.3799597404434,
+          "full_minus_compressed_chi2": 4.640899078367511e-07,
+          "observations": 1820
+        },
+        "replay_cosmology": "cpl",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 10.256817138023086,
+          "planck_2018_lowl.EE_sroll2": 390.0240561020548,
+          "planck_2018_lowl.TT": 22.59936565940393,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.283562109578,
+          "sn_desdovekie": 1629.3799592763535
+        },
+        "source_cosmology": "cpl",
+        "supernovae": "desdovekie"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.000582956879787,
+        "H0": 67.68965035854272,
+        "amp_143": 18.463896589422863,
+        "amp_143x217": 9.227460417240698,
+        "amp_217": 12.307560868132056,
+        "calEE": 0.9986240351196599,
+        "calTE": 0.9982990854673505,
+        "logA": 3.036946275814405,
+        "n_143": 1.0029055226667913,
+        "n_143x217": 1.551649596122096,
+        "n_217": 1.4224897693800371,
+        "ns": 0.96756193622536,
+        "ombh2": 0.022303937314938297,
+        "omch2": 0.11749939667403354,
+        "tau_reio": 0.05501775974415412,
+        "w0_fld": -0.8266893669662947,
+        "wa_fld": -0.5919226746913608
+      },
+      "first_pass_penalized_chi2": 12599.081518275776,
+      "first_rhoend": 0.035,
+      "refinement_change": -0.43674138129426865
+    },
+    "desdovekie-lcdm-des-y1": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "des_y1.shear": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_desdovekie": 0.0
+        },
+        "lensing": "des-y1",
+        "raw_supernova": {
+          "compressed_chi2": 1635.05048371249,
+          "full_covariance_chi2": 1635.05047266096,
+          "full_minus_compressed_chi2": -1.1051530009353883e-05,
+          "observations": 1820
+        },
+        "replay_cosmology": "lcdm",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 11.93911677939484,
+          "des_y1.shear": 229.31836256399527,
+          "planck_2018_lowl.EE_sroll2": 390.1297611726016,
+          "planck_2018_lowl.TT": 22.635073705591765,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10547.008380199699,
+          "sn_desdovekie": 1635.05048371249
+        },
+        "shear_components": [
+          "xip",
+          "xim"
+        ],
+        "shear_measurements": 227,
+        "source_cosmology": "lcdm",
+        "supernovae": "desdovekie"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005802156240484,
+        "DES_AIA": 0.9992494238235653,
+        "DES_DzS1": 0.001985698009554203,
+        "DES_DzS2": -0.015084865200297632,
+        "DES_DzS3": 0.006975021905548184,
+        "DES_DzS4": -0.01803534222266729,
+        "DES_alphaIA": 0.9948020765823489,
+        "DES_m1": 0.012077993175975939,
+        "DES_m2": 0.012007335286360377,
+        "DES_m3": 0.0070745496320817804,
+        "DES_m4": 0.011974946227928829,
+        "H0": 68.22170256036156,
+        "amp_143": 18.425904510952797,
+        "amp_143x217": 9.196225777761732,
+        "amp_217": 12.307957956233643,
+        "calEE": 0.9986925138783975,
+        "calTE": 0.9976093434273478,
+        "logA": 3.036925886046523,
+        "n_143": 1.0027070238622091,
+        "n_143x217": 1.5450986201761212,
+        "n_217": 1.4299530700276804,
+        "ns": 0.9676282970364721,
+        "ombh2": 0.022304936961719726,
+        "omch2": 0.1174844183549062,
+        "tau_reio": 0.05498285778531777
+      },
+      "first_pass_penalized_chi2": 12836.846385221177,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.27348029746826796
+    },
+    "desdovekie-lcdm-none": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_desdovekie": 0.0
+        },
+        "lensing": "none",
+        "raw_supernova": {
+          "compressed_chi2": 1635.0069973245845,
+          "full_covariance_chi2": 1635.0069861577,
+          "full_minus_compressed_chi2": -1.11668844056112e-05,
+          "observations": 1820
+        },
+        "replay_cosmology": "lcdm",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 12.02951174575377,
+          "planck_2018_lowl.EE_sroll2": 390.10401315450304,
+          "planck_2018_lowl.TT": 22.626988438894216,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.915117876548,
+          "sn_desdovekie": 1635.0069973245845
+        },
+        "source_cosmology": "lcdm",
+        "supernovae": "desdovekie"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.00057749422284,
+        "H0": 68.20786303356516,
+        "amp_143": 18.427739992959467,
+        "amp_143x217": 9.195956871059172,
+        "amp_217": 12.306105044162367,
+        "calEE": 0.9986558100160365,
+        "calTE": 0.9975833278666439,
+        "logA": 3.0369240037439322,
+        "n_143": 1.0025786130652379,
+        "n_143x217": 1.545938956710094,
+        "n_217": 1.4301282420564232,
+        "ns": 0.9676066312377848,
+        "ombh2": 0.022306588813314782,
+        "omch2": 0.11747197594961711,
+        "tau_reio": 0.0549779160781293
+      },
+      "first_pass_penalized_chi2": 12606.998664135464,
+      "first_rhoend": 0.035,
+      "refinement_change": -0.17214915054501034
+    },
+    "pantheonplus-cpl-des-y1": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "des_y1.shear": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "des-y1",
+        "raw_supernova": {
+          "compressed_chi2": 1403.2952580827405,
+          "full_covariance_chi2": 1403.295292768605,
+          "full_minus_compressed_chi2": 3.4685864420680446e-05,
+          "observations": 1590
+        },
+        "replay_cosmology": "cpl",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 10.404909970489172,
+          "des_y1.shear": 229.2292048938856,
+          "planck_2018_lowl.EE_sroll2": 390.04239552388526,
+          "planck_2018_lowl.TT": 22.625716315599504,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.181503288393,
+          "sn_pantheonplus": 1403.2952580827405
+        },
+        "shear_components": [
+          "xip",
+          "xim"
+        ],
+        "shear_measurements": 227,
+        "source_cosmology": "cpl",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005682081896567,
+        "DES_AIA": 0.9989558554939693,
+        "DES_DzS1": 0.002019535486957716,
+        "DES_DzS2": -0.014938745999256249,
+        "DES_DzS3": 0.006930888983932914,
+        "DES_DzS4": -0.018069045262523394,
+        "DES_alphaIA": 0.9982122348796073,
+        "DES_m1": 0.012042981060037225,
+        "DES_m2": 0.012036224067738322,
+        "DES_m3": 0.006896532356698964,
+        "DES_m4": 0.012035935043909126,
+        "H0": 67.69213508524,
+        "amp_143": 18.458269065185387,
+        "amp_143x217": 9.211824415929636,
+        "amp_217": 12.287919061071264,
+        "calEE": 0.9985089149470934,
+        "calTE": 0.9981711853926276,
+        "logA": 3.036671252084979,
+        "n_143": 1.0067981987851249,
+        "n_143x217": 1.5499485395744659,
+        "n_217": 1.4153533450650746,
+        "ns": 0.9676123979702107,
+        "ombh2": 0.02230345399145274,
+        "omch2": 0.11752011120736083,
+        "tau_reio": 0.05513556638611215,
+        "w0_fld": -0.8285477286426096,
+        "wa_fld": -0.5901088820756785
+      },
+      "first_pass_penalized_chi2": 12602.4280925737,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.19229541329696076
+    },
+    "pantheonplus-cpl-none": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "none",
+        "raw_supernova": {
+          "compressed_chi2": 1403.2867774768092,
+          "full_covariance_chi2": 1403.2868096431005,
+          "full_minus_compressed_chi2": 3.21662912483589e-05,
+          "observations": 1590
+        },
+        "replay_cosmology": "cpl",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 10.422737086089407,
+          "planck_2018_lowl.EE_sroll2": 390.0046252415338,
+          "planck_2018_lowl.TT": 22.634435405339275,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.058676084402,
+          "sn_pantheonplus": 1403.2867774768092
+        },
+        "source_cosmology": "cpl",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005796202484032,
+        "H0": 67.68554755668796,
+        "amp_143": 18.459597839947648,
+        "amp_143x217": 9.220522448652147,
+        "amp_217": 12.297682241819103,
+        "calEE": 0.9985587415310971,
+        "calTE": 0.9982989158936907,
+        "logA": 3.0369366147310104,
+        "n_143": 1.002527401374367,
+        "n_143x217": 1.5502935391172408,
+        "n_217": 1.421104007822241,
+        "ns": 0.9675669279465461,
+        "ombh2": 0.022304515854042764,
+        "omch2": 0.11750044490968474,
+        "tau_reio": 0.055029817740842826,
+        "w0_fld": -0.8277185130166385,
+        "wa_fld": -0.5920765701186773
+      },
+      "first_pass_penalized_chi2": 12373.029402082588,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.5060888781808899
+    },
+    "pantheonplus-cpl-pr4": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "planckpr4lensing.PlanckPR4Lensing": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "pr4",
+        "raw_supernova": {
+          "compressed_chi2": 1403.2498338663427,
+          "full_covariance_chi2": 1403.2498648506844,
+          "full_minus_compressed_chi2": 3.098434171988629e-05,
+          "observations": 1590
+        },
+        "replay_cosmology": "cpl",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 10.275247564963221,
+          "planck_2018_lowl.EE_sroll2": 390.0507866021004,
+          "planck_2018_lowl.TT": 22.598481127936452,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.175927849934,
+          "planckpr4lensing.PlanckPR4Lensing": 9.509551019547592,
+          "sn_pantheonplus": 1403.2498338663427
+        },
+        "source_cosmology": "cpl",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005594477251103,
+        "H0": 67.69115842937707,
+        "amp_143": 18.457806580275342,
+        "amp_143x217": 9.214083283281104,
+        "amp_217": 12.284407572808792,
+        "calEE": 0.9985975778526349,
+        "calTE": 0.9981278657644562,
+        "logA": 3.0367518883212754,
+        "n_143": 0.9981742098285373,
+        "n_143x217": 1.5501334219089744,
+        "n_217": 1.4208068934601574,
+        "ns": 0.967494765979758,
+        "ombh2": 0.022302963000956633,
+        "omch2": 0.11753239623407848,
+        "tau_reio": 0.05515564828179424,
+        "w0_fld": -0.8303931218108647,
+        "wa_fld": -0.5818071090464598
+      },
+      "first_pass_penalized_chi2": 12382.040175009011,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.07274795479679597
+    },
+    "pantheonplus-cpl-pr4-des-y1": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "des_y1.shear": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "planckpr4lensing.PlanckPR4Lensing": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "pr4-des-y1",
+        "raw_supernova": {
+          "compressed_chi2": 1403.2316975548747,
+          "full_covariance_chi2": 1403.2317280022266,
+          "full_minus_compressed_chi2": 3.0447351946349954e-05,
+          "observations": 1590
+        },
+        "replay_cosmology": "cpl",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 10.163249542536958,
+          "des_y1.shear": 229.23540909214162,
+          "planck_2018_lowl.EE_sroll2": 390.05824907437034,
+          "planck_2018_lowl.TT": 22.622847507782637,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.923589974043,
+          "planckpr4lensing.PlanckPR4Lensing": 9.466879856701647,
+          "sn_pantheonplus": 1403.2316975548747
+        },
+        "shear_components": [
+          "xip",
+          "xim"
+        ],
+        "shear_measurements": 227,
+        "source_cosmology": "cpl",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005570464934677,
+        "DES_AIA": 1.0001214512320507,
+        "DES_DzS1": 0.0021148990730826605,
+        "DES_DzS2": -0.01471743853437563,
+        "DES_DzS3": 0.007069020160387833,
+        "DES_DzS4": -0.017979559241760375,
+        "DES_alphaIA": 0.9993304221961725,
+        "DES_m1": 0.012001221924595483,
+        "DES_m2": 0.011991606062382944,
+        "DES_m3": 0.006676628604578644,
+        "DES_m4": 0.012119259815503875,
+        "H0": 67.68538655535544,
+        "amp_143": 18.445983466248745,
+        "amp_143x217": 9.190328333198911,
+        "amp_217": 12.26633986698111,
+        "calEE": 0.9982114849342653,
+        "calTE": 0.9978642020210255,
+        "logA": 3.0367765055807334,
+        "n_143": 1.0024774906938112,
+        "n_143x217": 1.5483844237103734,
+        "n_217": 1.4154174644096116,
+        "ns": 0.9673727327090609,
+        "ombh2": 0.022301509518817618,
+        "omch2": 0.11756308406105585,
+        "tau_reio": 0.05515224592096095,
+        "w0_fld": -0.8313900465142275,
+        "wa_fld": -0.5804233671511405
+      },
+      "first_pass_penalized_chi2": 12611.390209693101,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.17194274468783988
+    },
+    "pantheonplus-lcdm-des-y1": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "des_y1.shear": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "des-y1",
+        "raw_supernova": {
+          "compressed_chi2": 1405.7152291531384,
+          "full_covariance_chi2": 1405.715235268929,
+          "full_minus_compressed_chi2": 6.1157907111919485e-06,
+          "observations": 1590
+        },
+        "replay_cosmology": "lcdm",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 11.870615923318303,
+          "des_y1.shear": 229.38285100147218,
+          "planck_2018_lowl.EE_sroll2": 390.09177688877196,
+          "planck_2018_lowl.TT": 22.70198796984164,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.909969357455,
+          "sn_pantheonplus": 1405.7152291531384
+        },
+        "shear_components": [
+          "xip",
+          "xim"
+        ],
+        "shear_measurements": 227,
+        "source_cosmology": "lcdm",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.000603838989165,
+        "DES_AIA": 0.9996298941457485,
+        "DES_DzS1": 0.001979399718247873,
+        "DES_DzS2": -0.015276870994524646,
+        "DES_DzS3": 0.006776841683226965,
+        "DES_DzS4": -0.01784510009327919,
+        "DES_alphaIA": 0.9986947996152457,
+        "DES_m1": 0.012046601625330163,
+        "DES_m2": 0.011975335418824456,
+        "DES_m3": 0.006994002639905336,
+        "DES_m4": 0.011944350774710795,
+        "H0": 68.22815008434748,
+        "amp_143": 18.450496654507738,
+        "amp_143x217": 9.205013096760993,
+        "amp_217": 12.296016292505929,
+        "calEE": 0.9986053183635771,
+        "calTE": 0.9978146033323919,
+        "logA": 3.0369570253787157,
+        "n_143": 1.0060855320131494,
+        "n_143x217": 1.5487091343051653,
+        "n_217": 1.4241005045876667,
+        "ns": 0.967296933232941,
+        "ombh2": 0.022304605971764934,
+        "omch2": 0.11746979037495509,
+        "tau_reio": 0.054951274679899936
+      },
+      "first_pass_penalized_chi2": 12607.315185256894,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.18280309956753626
+    },
+    "pantheonplus-lcdm-none": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "none",
+        "raw_supernova": {
+          "compressed_chi2": 1405.717145677103,
+          "full_covariance_chi2": 1405.7171517845052,
+          "full_minus_compressed_chi2": 6.107402214183821e-06,
+          "observations": 1590
+        },
+        "replay_cosmology": "lcdm",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 11.864025511211858,
+          "planck_2018_lowl.EE_sroll2": 390.05825766227997,
+          "planck_2018_lowl.TT": 22.68716156072844,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.918666770543,
+          "sn_pantheonplus": 1405.717145677103
+        },
+        "source_cosmology": "lcdm",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005985852887165,
+        "H0": 68.22736650562825,
+        "amp_143": 18.456978394252754,
+        "amp_143x217": 9.217290210010255,
+        "amp_217": 12.30130795568401,
+        "calEE": 0.9985074824629528,
+        "calTE": 0.9979058126988806,
+        "logA": 3.0369702614799214,
+        "n_143": 1.0048991344116003,
+        "n_143x217": 1.552800290563279,
+        "n_217": 1.428678588078535,
+        "ns": 0.9673889177098759,
+        "ombh2": 0.0223048999844115,
+        "omch2": 0.11746641866009225,
+        "tau_reio": 0.05496007992144953
+      },
+      "first_pass_penalized_chi2": 12377.510784895163,
+      "first_rhoend": 0.035,
+      "refinement_change": -0.13373400243108335
+    },
+    "pantheonplus-lcdm-pr4": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "planckpr4lensing.PlanckPR4Lensing": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "pr4",
+        "raw_supernova": {
+          "compressed_chi2": 1405.700839202298,
+          "full_covariance_chi2": 1405.7008453526248,
+          "full_minus_compressed_chi2": 6.1503267261286965e-06,
+          "observations": 1590
+        },
+        "replay_cosmology": "lcdm",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 11.921433454096432,
+          "planck_2018_lowl.EE_sroll2": 390.09309150409365,
+          "planck_2018_lowl.TT": 22.675303271028895,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.886947331785,
+          "planckpr4lensing.PlanckPR4Lensing": 10.62787400542128,
+          "sn_pantheonplus": 1405.700839202298
+        },
+        "source_cosmology": "lcdm",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0006005569989334,
+        "H0": 68.22665275792953,
+        "amp_143": 18.461252590565486,
+        "amp_143x217": 9.218060812294503,
+        "amp_217": 12.270015549270832,
+        "calEE": 0.9984965283109065,
+        "calTE": 0.9978075352509623,
+        "logA": 3.036941333838793,
+        "n_143": 1.0061361471157693,
+        "n_143x217": 1.5529605395585127,
+        "n_217": 1.4272441998124232,
+        "ns": 0.9673925268889375,
+        "ombh2": 0.022304714697302268,
+        "omch2": 0.11746635138177643,
+        "tau_reio": 0.05502604211016326
+      },
+      "first_pass_penalized_chi2": 12388.116520397418,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.08406679753170465
+    },
+    "pantheonplus-lcdm-pr4-des-y1": {
+      "cold_replay": {
+        "change_in_total_chi2": 0.0,
+        "difference_per_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 0.0,
+          "des_y1.shear": 0.0,
+          "planck_2018_lowl.EE_sroll2": 0.0,
+          "planck_2018_lowl.TT": 0.0,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+          "planckpr4lensing.PlanckPR4Lensing": 0.0,
+          "sn_pantheonplus": 0.0
+        },
+        "lensing": "pr4-des-y1",
+        "raw_supernova": {
+          "compressed_chi2": 1405.7004978067998,
+          "full_covariance_chi2": 1405.7005039504832,
+          "full_minus_compressed_chi2": 6.143683322079596e-06,
+          "observations": 1590
+        },
+        "replay_cosmology": "lcdm",
+        "replayed_chi2": {
+          "bao.desi_dr2.desi_bao_all": 11.93471333889301,
+          "des_y1.shear": 229.36519576080354,
+          "planck_2018_lowl.EE_sroll2": 390.1079462286374,
+          "planck_2018_lowl.TT": 22.697360909257952,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.832023943069,
+          "planckpr4lensing.PlanckPR4Lensing": 10.601651834377941,
+          "sn_pantheonplus": 1405.7004978067998
+        },
+        "shear_components": [
+          "xip",
+          "xim"
+        ],
+        "shear_measurements": 227,
+        "source_cosmology": "lcdm",
+        "supernovae": "pantheonplus"
+      },
+      "first_pass_parameters": {
+        "A_planck": 1.0005963181153525,
+        "DES_AIA": 0.9993996307047421,
+        "DES_DzS1": 0.001970568893557697,
+        "DES_DzS2": -0.01507541551053203,
+        "DES_DzS3": 0.007045666185627429,
+        "DES_DzS4": -0.018001482892656653,
+        "DES_alphaIA": 0.9952342145159784,
+        "DES_m1": 0.011977729985539243,
+        "DES_m2": 0.012010715550368582,
+        "DES_m3": 0.0068453671568227785,
+        "DES_m4": 0.011989049077905092,
+        "H0": 68.21980496055366,
+        "amp_143": 18.41983487557942,
+        "amp_143x217": 9.159530627263324,
+        "amp_217": 12.213184909899866,
+        "calEE": 0.9984132707191451,
+        "calTE": 0.9978005434542818,
+        "logA": 3.0368745715916305,
+        "n_143": 1.0061376914275444,
+        "n_143x217": 1.559395463333039,
+        "n_217": 1.4380256306190926,
+        "ns": 0.967358494263607,
+        "ombh2": 0.022303625048929045,
+        "omch2": 0.11747020154768614,
+        "tau_reio": 0.05493369493309361
+      },
+      "first_pass_penalized_chi2": 12617.909589087647,
+      "first_rhoend": 0.025,
+      "refinement_change": -0.19906339519002358
+    }
+  },
+  "input_bytes_and_sha256": {
+    "bao_data/desi_bao_dr2": {
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_cov.txt": {
+        "bytes": 2547,
+        "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_ALL_GCcomb_mean.txt": {
+        "bytes": 472,
+        "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_BGS_BRIGHT-21.35_GCcomb_cov.txt": {
+        "bytes": 15,
+        "sha256": "06d7260009fa0030171753fe2f8ece92c5e167da5fdf57f3a98aa2dfe9dc142f"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_BGS_BRIGHT-21.35_GCcomb_mean.txt": {
+        "bytes": 63,
+        "sha256": "06fc72ca4f4b4a03973c514bf7568c856716ff76a8c05df02e42b93aca769d59"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_ELG_LOPnotqso_GCcomb_z1.1-1.6_cov.txt": {
+        "bytes": 62,
+        "sha256": "8d1afedca817a80f44c9dd492101d6653f1f353a59da6f24a6bcb0f0d80ad6bc"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_ELG_LOPnotqso_GCcomb_z1.1-1.6_mean.txt": {
+        "bytes": 98,
+        "sha256": "75d2dd246d2f17145f202fccf80da0bd723a67270a76f83b5be204161e204794"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_LRG+ELG_LOPnotqso_GCcomb_cov.txt": {
+        "bytes": 62,
+        "sha256": "8c8f5270dc3db24cbecd9aee1e463819a93e4fbfb0805fdf18357c39e5a8e95a"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_LRG+ELG_LOPnotqso_GCcomb_mean.txt": {
+        "bytes": 98,
+        "sha256": "c34585b9afdb683e68c2522e9715950fd24b63435ceb8a94ae52acd5d2626f4a"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_LRG_GCcomb_z0.4-0.6_cov.txt": {
+        "bytes": 62,
+        "sha256": "1fc0b21fd34a0e194f3fce2601ea3d1f411b03c7c1006c5b865b9f66991b8740"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_LRG_GCcomb_z0.4-0.6_mean.txt": {
+        "bytes": 98,
+        "sha256": "86336445497058eee24ecf255e8a7486d8b46d709daa7a919566a58818dbed0c"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_LRG_GCcomb_z0.6-0.8_cov.txt": {
+        "bytes": 62,
+        "sha256": "16fa8c323f54139ef1249a24f8f9c8663dbac7890d5a6d9c3b97e84ee89847ae"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_LRG_GCcomb_z0.6-0.8_mean.txt": {
+        "bytes": 98,
+        "sha256": "6d2f38d0727b2aefcd82fdd5a1c6df5a7d34ad8459437c195d575b5ad0c6ab32"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_Lya_GCcomb_cov.txt": {
+        "bytes": 102,
+        "sha256": "02a049dbf3a1cd391189948516378a694abfd8d5b5cba1a15e97c6c5cf972357"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_Lya_GCcomb_mean.txt": {
+        "bytes": 99,
+        "sha256": "9b4ab92080d038d0a0a5d76b9abead4e3919d7227e343d1e7feab7103e1f30cb"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_QSO_GCcomb_cov.txt": {
+        "bytes": 62,
+        "sha256": "7445c6bca01e2732b15ff29e832cc7b682c27d096f3b3ae8a171b63b20e8f6da"
+      },
+      "bao_data/desi_bao_dr2/desi_gaussian_bao_QSO_GCcomb_mean.txt": {
+        "bytes": 98,
+        "sha256": "9bffdd0bf27615ab5225e5232fcdf53e16318bf9d06b031a2756d6e89368dadd"
+      }
+    },
+    "des_data": {
+      "des_data/DES.paramnames": {
+        "bytes": 616,
+        "sha256": "2f38d46296651f17cca7d99e3afd98bed93e6e95d3ff37a0687b65a4b0e0a091"
+      },
+      "des_data/DES_1YR_final.dataset": {
+        "bytes": 718,
+        "sha256": "cd5a319d5d8bc6b772316605d99fabaad4930a69824d32c2f0b4830c979dbe69"
+      },
+      "des_data/DES_1YR_final_cov.dat": {
+        "bytes": 9013010,
+        "sha256": "6765f38616a2f2ac61093bcf5968ada3d1f2198bf9127230b5dd3cedd70e226a"
+      },
+      "des_data/DES_1YR_final_gammat.dat": {
+        "bytes": 9095,
+        "sha256": "7896341880d4cd005a2a7d1a8d1ca9debcd332ac885db30e22dc986ea464f358"
+      },
+      "des_data/DES_1YR_final_nz_lens.dat": {
+        "bytes": 36902,
+        "sha256": "afe4776930844a62aa33f26dc4384db479b37ed66c8662e745c60794bd88e0a3"
+      },
+      "des_data/DES_1YR_final_nz_source.dat": {
+        "bytes": 32334,
+        "sha256": "b9a04714f635d205ce1da269b8d345f1469c44f91f8c698256af2ae864202c7b"
+      },
+      "des_data/DES_1YR_final_selection.dat": {
+        "bytes": 1101,
+        "sha256": "9568c4c413e2868c3dd89e4807452de379f2b0bb3a4359356c82df33d1901777"
+      },
+      "des_data/DES_1YR_final_theta_bins.dat": {
+        "bytes": 536,
+        "sha256": "b6d225d059e924013628244367050e849d8768266b761bfac0a7443746886be9"
+      },
+      "des_data/DES_1YR_final_wtheta.dat": {
+        "bytes": 2284,
+        "sha256": "0c6e3b170692b541723edbf791b6bd7911d2de110240e0718be8140eecaf3549"
+      },
+      "des_data/DES_1YR_final_xim.dat": {
+        "bytes": 4551,
+        "sha256": "d4f5b7df8a972309f8ee6fd54b419ad4bfe47704df3f8f1c121910bee56e7a18"
+      },
+      "des_data/DES_1YR_final_xip.dat": {
+        "bytes": 4547,
+        "sha256": "78df3097d182c15545684e3b886fd2afc9bb4306382e672a8cb4d3d6cccc0302"
+      },
+      "des_data/README.md": {
+        "bytes": 365,
+        "sha256": "d4dcc70d0cac781051494e995fc8d447351bf7b0c2bb0cd020f0c42b68da7376"
+      },
+      "des_data/version.dat": {
+        "bytes": 4,
+        "sha256": "fa8b919c909d5eb9e373d090928170eb0e7936ac20ccf413332b96520903168e"
+      }
+    },
+    "planck_2018_lowT_native": {
+      "planck_2018_lowT_native/cl2x_1.txt": {
+        "bytes": 6225000,
+        "sha256": "9c681e02595b14a3a934a32d3cfa93be7fba1968083a59326828834e37ac83b5"
+      },
+      "planck_2018_lowT_native/cl2x_2.txt": {
+        "bytes": 6341136,
+        "sha256": "46714e527337832604f42eade620277910e7cc8d62af0150d2eb2873676ebb05"
+      },
+      "planck_2018_lowT_native/cov.txt": {
+        "bytes": 1582091,
+        "sha256": "f3bedefd70c80388a4bda13faffc2cd803e59437216ca842e9df85aaa8c119d4"
+      },
+      "planck_2018_lowT_native/mu.txt": {
+        "bytes": 6356,
+        "sha256": "aa2ffbcb2d26c2881553de428aba729422390f3bb04a20b7ee9ea3865aee579f"
+      },
+      "planck_2018_lowT_native/mu_sigma.txt": {
+        "bytes": 6225,
+        "sha256": "3c396bb6997c2746f5da0736c3d95eb6c748887e10613e37c481851a4fed6996"
+      },
+      "planck_2018_lowT_native/version.dat": {
+        "bytes": 2,
+        "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+      }
+    },
+    "planck_NPIPE_CamSpec": {
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/100x100_10.5_dust.dat": {
+        "bytes": 62979,
+        "sha256": "2c1f3a37e2e310b1881ccf07ec541c53f6876750b6a299570c3f0e847520d6b1"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/143x143_10.5_dust.dat": {
+        "bytes": 62979,
+        "sha256": "045a3bcaa0b4debf3a0e9f0053028310906dd56eb5d6e6b7da124d23af004f0a"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/143x217_10.5_dust.dat": {
+        "bytes": 62979,
+        "sha256": "9ebff4056bb45970d9bb024d89da94860584bb7978c4fd816ce30079c64a19ce"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/217x217_10.5_dust.dat": {
+        "bytes": 62979,
+        "sha256": "35b990801f88af38d68b0c1a3dfd7e1fe651bb95f92dc639c44ea9d6b8cf4d43"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/CamSpecHM.paramnames": {
+        "bytes": 2174,
+        "sha256": "2cdc9435e3d62c2ebc175553c09d55b9900df2daa7f84dd692131ae54e5f75c8"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/CamSpec_NPIPE_12_6_cl.dataset": {
+        "bytes": 773,
+        "sha256": "9adc3d2cba43c314724094384feb64f935d936cfbc5f1acb3871c0952404781a"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/CamSpec_NPIPE_12_6_cl_covinv_7ca1326fc793dc0c41bc8bbcbd8a148a.npy": {
+        "bytes": 393229028,
+        "sha256": "5547f2d66c3ae21916374234f574d61a1a9185103df98270321a0c4238186090"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/README.md": {
+        "bytes": 698,
+        "sha256": "ff9b1ea3b177eaf83c21fdab2ff5ebf09060ef7cc31708413acaecde23b45dff"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/cib217.txt": {
+        "bytes": 221000,
+        "sha256": "eeca4d3b07ca41de7763d429a39e5798329c2949a54d997aa36796527ff7d4e0"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/cl_ksz_148_trac.dat": {
+        "bytes": 148866,
+        "sha256": "f154d6d001dfdbc6ba68d90a91c0166d536f408020758015eb060cb2e13851bc"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/like_NPIPE_12.6_unified_cov.bin": {
+        "bytes": 509495184,
+        "sha256": "f788df648a3ac46237533125dc92559c3a576f81035ffdeb55020946ac0cdd82"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/like_NPIPE_12.6_unified_data_ranges.txt": {
+        "bytes": 198,
+        "sha256": "11e194aa01a9a62d4bf76029e0a15c7785fab3e4f49e96be121e2245bc95b0e9"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/like_NPIPE_12.6_unified_spectra.txt": {
+        "bytes": 257603,
+        "sha256": "640a8f58fadbc730e70cf43e93000f5be21c65138a5bb294ec986b94801a059e"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/sz_x_cib_template.dat": {
+        "bytes": 178860,
+        "sha256": "3d7f8408c5931354d9b937e5de6d30890a049537f67486009143f32da7a7af00"
+      },
+      "planck_NPIPE_CamSpec/CamSpec_NPIPE/tsz_143_eps0.50.dat": {
+        "bytes": 209979,
+        "sha256": "c4cc9cff1f0b3ca45f1fc859b3be045fe36a548e89da887e8ad039b5f0f52cbd"
+      },
+      "planck_NPIPE_CamSpec/version.dat": {
+        "bytes": 2,
+        "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+      }
+    },
+    "planck_sroll2_lowE_native": {
+      "planck_sroll2_lowE_native/sroll2_prob_table.txt": {
+        "bytes": 2187000,
+        "sha256": "38ac5776ecf18dd5f59ce20dbc1650ee425ce35ab6da0d645c9a8ada8e504417"
+      },
+      "planck_sroll2_lowE_native/version.dat": {
+        "bytes": 2,
+        "sha256": "3bfc269594ef649228e9a74bab00f042efc91d5acc6fbee31a382e80d42388fe"
+      }
+    }
+  },
+  "meaning_of_positive_delta": "The best fit in the evolving CPL model scores lower than the best fit in flat LCDM",
+  "nested_limit": {
+    "des-y1": {
+      "change_in_total_chi2": 0.0,
+      "difference_per_likelihood": {
+        "bao.desi_dr2.desi_bao_all": 0.0,
+        "des_y1.shear": 0.0,
+        "planck_2018_lowl.EE_sroll2": 0.0,
+        "planck_2018_lowl.TT": 0.0,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+        "sn_pantheonplus": 0.0
+      },
+      "lensing": "des-y1",
+      "raw_supernova": {
+        "compressed_chi2": 1405.7152291531384,
+        "full_covariance_chi2": 1405.715235268929,
+        "full_minus_compressed_chi2": 6.1157907111919485e-06,
+        "observations": 1590
+      },
+      "replay_cosmology": "cpl",
+      "replayed_chi2": {
+        "bao.desi_dr2.desi_bao_all": 11.870615923318303,
+        "des_y1.shear": 229.38285100147218,
+        "planck_2018_lowl.EE_sroll2": 390.09177688877196,
+        "planck_2018_lowl.TT": 22.70198796984164,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.909969357455,
+        "sn_pantheonplus": 1405.7152291531384
+      },
+      "shear_components": [
+        "xip",
+        "xim"
+      ],
+      "shear_measurements": 227,
+      "source_cosmology": "lcdm",
+      "supernovae": "pantheonplus"
+    },
+    "none": {
+      "change_in_total_chi2": 0.0,
+      "difference_per_likelihood": {
+        "bao.desi_dr2.desi_bao_all": 0.0,
+        "planck_2018_lowl.EE_sroll2": 0.0,
+        "planck_2018_lowl.TT": 0.0,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+        "sn_pantheonplus": 0.0
+      },
+      "lensing": "none",
+      "raw_supernova": {
+        "compressed_chi2": 1405.717145677103,
+        "full_covariance_chi2": 1405.7171517845052,
+        "full_minus_compressed_chi2": 6.107402214183821e-06,
+        "observations": 1590
+      },
+      "replay_cosmology": "cpl",
+      "replayed_chi2": {
+        "bao.desi_dr2.desi_bao_all": 11.864025511211858,
+        "planck_2018_lowl.EE_sroll2": 390.05825766227997,
+        "planck_2018_lowl.TT": 22.68716156072844,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.918666770543,
+        "sn_pantheonplus": 1405.717145677103
+      },
+      "source_cosmology": "lcdm",
+      "supernovae": "pantheonplus"
+    },
+    "pr4": {
+      "change_in_total_chi2": 0.0,
+      "difference_per_likelihood": {
+        "bao.desi_dr2.desi_bao_all": 0.0,
+        "planck_2018_lowl.EE_sroll2": 0.0,
+        "planck_2018_lowl.TT": 0.0,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+        "planckpr4lensing.PlanckPR4Lensing": 0.0,
+        "sn_pantheonplus": 0.0
+      },
+      "lensing": "pr4",
+      "raw_supernova": {
+        "compressed_chi2": 1405.700839202298,
+        "full_covariance_chi2": 1405.7008453526248,
+        "full_minus_compressed_chi2": 6.1503267261286965e-06,
+        "observations": 1590
+      },
+      "replay_cosmology": "cpl",
+      "replayed_chi2": {
+        "bao.desi_dr2.desi_bao_all": 11.921433454096432,
+        "planck_2018_lowl.EE_sroll2": 390.09309150409365,
+        "planck_2018_lowl.TT": 22.675303271028895,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.886947331785,
+        "planckpr4lensing.PlanckPR4Lensing": 10.62787400542128,
+        "sn_pantheonplus": 1405.700839202298
+      },
+      "source_cosmology": "lcdm",
+      "supernovae": "pantheonplus"
+    },
+    "pr4-des-y1": {
+      "change_in_total_chi2": 0.0,
+      "difference_per_likelihood": {
+        "bao.desi_dr2.desi_bao_all": 0.0,
+        "des_y1.shear": 0.0,
+        "planck_2018_lowl.EE_sroll2": 0.0,
+        "planck_2018_lowl.TT": 0.0,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+        "planckpr4lensing.PlanckPR4Lensing": 0.0,
+        "sn_pantheonplus": 0.0
+      },
+      "lensing": "pr4-des-y1",
+      "raw_supernova": {
+        "compressed_chi2": 1405.7004978067998,
+        "full_covariance_chi2": 1405.7005039504832,
+        "full_minus_compressed_chi2": 6.143683322079596e-06,
+        "observations": 1590
+      },
+      "replay_cosmology": "cpl",
+      "replayed_chi2": {
+        "bao.desi_dr2.desi_bao_all": 11.93471333889301,
+        "des_y1.shear": 229.36519576080354,
+        "planck_2018_lowl.EE_sroll2": 390.1079462286374,
+        "planck_2018_lowl.TT": 22.697360909257952,
+        "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.832023943069,
+        "planckpr4lensing.PlanckPR4Lensing": 10.601651834377941,
+        "sn_pantheonplus": 1405.7004978067998
+      },
+      "shear_components": [
+        "xip",
+        "xim"
+      ],
+      "shear_measurements": 227,
+      "source_cosmology": "lcdm",
+      "supernovae": "pantheonplus"
+    }
+  },
+  "pr4_lensing_package": {
+    "source": "https://github.com/carronj/planck_PR4_lensing/tree/e08f1dc256f0c442662a708eb22e2cb488408fee",
+    "version": "1.0.3"
+  },
+  "profiles": {
+    "desdovekie": {
+      "des-y1": {
+        "change_in_advantage_on_adding_lensing": 0.36322036591627693,
+        "delta_chi2_by_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 1.51288168507552,
+          "des_y1.shear": 0.08491836288013133,
+          "planck_2018_lowl.EE_sroll2": 0.12513593106780263,
+          "planck_2018_lowl.TT": -0.009813821075454143,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 1.1468870159351354,
+          "sn_desdovekie": 5.679720823362004
+        },
+        "delta_chi2_lcdm_minus_cpl": 8.539729997244649,
+        "delta_penalized_chi2_lcdm_minus_cpl": 8.544958456353925,
+        "models": {
+          "cpl": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 10.42623509431932,
+              "des_y1.shear": 229.23344420111513,
+              "planck_2018_lowl.EE_sroll2": 390.0046252415338,
+              "planck_2018_lowl.TT": 22.64488752666722,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.861493183764,
+              "sn_desdovekie": 1629.370762889128
+            },
+            "chi2_total": 12827.541448136528,
+            "cosmology": "cpl",
+            "derived": {
+              "Omega_m": 0.3065396863552061,
+              "S8": 0.8085656575929216,
+              "rs_drag": 147.8462567206722,
+              "sigma8": 0.799894230854656
+            },
+            "fixed_supernova_fixture_sha256": "e21371cf9be66d463dd7475588e6bd8eb2d5bb42cc0cc0a2964f62a1c21fa6d3",
+            "gaussian_foreground_penalty": 0.4864983308272945,
+            "lensing": "des-y1",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005816707610218,
+              "DES_AIA": 0.9887467641798005,
+              "DES_DzS1": 0.002139848827397612,
+              "DES_DzS2": -0.014939088941296226,
+              "DES_DzS3": 0.007059018344507449,
+              "DES_DzS4": -0.018045656968459448,
+              "DES_alphaIA": 0.9970061078842904,
+              "DES_m1": 0.011941708322177556,
+              "DES_m2": 0.011649571885894454,
+              "DES_m3": 0.0020254777155461904,
+              "DES_m4": 0.011860442429660736,
+              "H0": 67.69398563267403,
+              "amp_143": 18.443517525553393,
+              "amp_143x217": 9.198203916178251,
+              "amp_217": 12.269833603283828,
+              "calEE": 0.9983386795779958,
+              "calTE": 0.9977822420502297,
+              "logA": 3.0368806304511335,
+              "n_143": 1.0074064886883471,
+              "n_143x217": 1.5497455875183488,
+              "n_217": 1.418843833822166,
+              "ns": 0.9672950096728457,
+              "ombh2": 0.02229665654168248,
+              "omch2": 0.11753027365531653,
+              "tau_reio": 0.055062920650676424,
+              "w0_fld": -0.8283831545708398,
+              "wa_fld": -0.590601266213369
+            },
+            "penalized_chi2": 12828.027946467355,
+            "rhoend": 0.008,
+            "supernovae": "desdovekie",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "Omega_Lambda": 0,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl",
+                  "use_ppf": "yes"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          },
+          "lcdm": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 11.93911677939484,
+              "des_y1.shear": 229.31836256399527,
+              "planck_2018_lowl.EE_sroll2": 390.1297611726016,
+              "planck_2018_lowl.TT": 22.635073705591765,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10547.008380199699,
+              "sn_desdovekie": 1635.05048371249
+            },
+            "chi2_total": 12836.081178133772,
+            "cosmology": "lcdm",
+            "derived": {
+              "Omega_m": 0.3017406725660898,
+              "S8": 0.8028732178409352,
+              "rs_drag": 147.85187870559332,
+              "sigma8": 0.8005540728481926
+            },
+            "fixed_supernova_fixture_sha256": "e21371cf9be66d463dd7475588e6bd8eb2d5bb42cc0cc0a2964f62a1c21fa6d3",
+            "gaussian_foreground_penalty": 0.49172678993715463,
+            "lensing": "des-y1",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005868826208213,
+              "DES_AIA": 1.0033853868941447,
+              "DES_DzS1": 0.002466112175369833,
+              "DES_DzS2": -0.015529002708224961,
+              "DES_DzS3": 0.006890580605549378,
+              "DES_DzS4": -0.017819627004210567,
+              "DES_alphaIA": 1.0014885323809228,
+              "DES_m1": 0.012232065827034096,
+              "DES_m2": 0.011594313218348388,
+              "DES_m3": 0.0017753589538749993,
+              "DES_m4": 0.012119070284143661,
+              "H0": 68.21862199253324,
+              "amp_143": 18.41652197039962,
+              "amp_143x217": 9.196350646271013,
+              "amp_217": 12.297270988944337,
+              "calEE": 0.9986692999162388,
+              "calTE": 0.99743511046245,
+              "logA": 3.036867486356175,
+              "n_143": 1.0033736097595523,
+              "n_143x217": 1.5479178919991194,
+              "n_217": 1.4291208266403534,
+              "ns": 0.9675855962935512,
+              "ombh2": 0.02230510020137089,
+              "omch2": 0.11747424627723835,
+              "tau_reio": 0.05501109773820272
+            },
+            "penalized_chi2": 12836.572904923709,
+            "rhoend": 0.008,
+            "supernovae": "desdovekie",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          }
+        }
+      },
+      "none": {
+        "delta_chi2_by_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 1.772694607730683,
+          "planck_2018_lowl.EE_sroll2": 0.07995705244826468,
+          "planck_2018_lowl.TT": 0.027622779490286575,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.6315557669695409,
+          "sn_desdovekie": 5.627038048231043
+        },
+        "delta_chi2_lcdm_minus_cpl": 8.13886825487134,
+        "delta_penalized_chi2_lcdm_minus_cpl": 8.181738090437648,
+        "models": {
+          "cpl": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 10.256817138023086,
+              "planck_2018_lowl.EE_sroll2": 390.0240561020548,
+              "planck_2018_lowl.TT": 22.59936565940393,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.283562109578,
+              "sn_desdovekie": 1629.3799592763535
+            },
+            "chi2_total": 12598.543760285413,
+            "cosmology": "cpl",
+            "derived": {
+              "Omega_m": 0.3066458037292761,
+              "S8": 0.808313618871885,
+              "rs_drag": 147.84609615426612,
+              "sigma8": 0.7995065211995889
+            },
+            "fixed_supernova_fixture_sha256": "e21371cf9be66d463dd7475588e6bd8eb2d5bb42cc0cc0a2964f62a1c21fa6d3",
+            "gaussian_foreground_penalty": 0.1010166090696519,
+            "lensing": "none",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005649332065794,
+              "H0": 67.6783277605373,
+              "amp_143": 18.462759120217314,
+              "amp_143x217": 9.22714594293447,
+              "amp_217": 12.303729995960861,
+              "calEE": 0.9986032721205909,
+              "calTE": 0.9982551734494484,
+              "logA": 3.036819402189771,
+              "n_143": 1.0013995416692378,
+              "n_143x217": 1.5515724768387305,
+              "n_217": 1.422403638573737,
+              "ns": 0.9675439079898763,
+              "ombh2": 0.022302033478978887,
+              "omch2": 0.11750852680278698,
+              "tau_reio": 0.05509574307583488,
+              "w0_fld": -0.8305892994740394,
+              "wa_fld": -0.5776940404442422
+            },
+            "penalized_chi2": 12598.644776894482,
+            "rhoend": 0.008,
+            "supernovae": "desdovekie",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "Omega_Lambda": 0,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl",
+                  "use_ppf": "yes"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          },
+          "lcdm": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 12.02951174575377,
+              "planck_2018_lowl.EE_sroll2": 390.10401315450304,
+              "planck_2018_lowl.TT": 22.626988438894216,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.915117876548,
+              "sn_desdovekie": 1635.0069973245845
+            },
+            "chi2_total": 12606.682628540284,
+            "cosmology": "lcdm",
+            "derived": {
+              "Omega_m": 0.30190783397870974,
+              "S8": 0.8032200063523096,
+              "rs_drag": 147.84474469365364,
+              "sigma8": 0.8006781063879087
+            },
+            "fixed_supernova_fixture_sha256": "e21371cf9be66d463dd7475588e6bd8eb2d5bb42cc0cc0a2964f62a1c21fa6d3",
+            "gaussian_foreground_penalty": 0.14388644463545433,
+            "lensing": "none",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005913659242232,
+              "H0": 68.20761460229,
+              "amp_143": 18.424624381319468,
+              "amp_143x217": 9.124704841466276,
+              "amp_217": 12.290953129235763,
+              "calEE": 0.9984716159932614,
+              "calTE": 0.9974588844398229,
+              "logA": 3.0368554719402905,
+              "n_143": 1.0065637024262963,
+              "n_143x217": 1.5448052056848656,
+              "n_217": 1.4295677912924774,
+              "ns": 0.9675690747232711,
+              "ombh2": 0.022303236203429604,
+              "omch2": 0.1175085661219322,
+              "tau_reio": 0.055055379285743916
+            },
+            "penalized_chi2": 12606.82651498492,
+            "rhoend": 0.008,
+            "supernovae": "desdovekie",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          }
+        }
+      }
+    },
+    "pantheonplus": {
+      "des-y1": {
+        "change_in_advantage_on_adding_lensing": 0.04284730859762931,
+        "delta_chi2_by_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 1.465705952829131,
+          "des_y1.shear": 0.1536461075865816,
+          "planck_2018_lowl.EE_sroll2": 0.049381364886698975,
+          "planck_2018_lowl.TT": 0.07627165424213445,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.7284660690620512,
+          "sn_pantheonplus": 2.419971070397878
+        },
+        "delta_chi2_lcdm_minus_cpl": 4.89344221900501,
+        "delta_penalized_chi2_lcdm_minus_cpl": 4.896584996922684,
+        "models": {
+          "cpl": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 10.404909970489172,
+              "des_y1.shear": 229.2292048938856,
+              "planck_2018_lowl.EE_sroll2": 390.04239552388526,
+              "planck_2018_lowl.TT": 22.625716315599504,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.181503288393,
+              "sn_pantheonplus": 1403.2952580827405
+            },
+            "chi2_total": 12601.778988074993,
+            "cosmology": "cpl",
+            "derived": {
+              "Omega_m": 0.30655003353801075,
+              "S8": 0.8084194744770851,
+              "rs_drag": 147.84106867687376,
+              "sigma8": 0.7997361181246517
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.4568090854093354,
+            "lensing": "des-y1",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.000570831992098,
+              "DES_AIA": 0.9971973783480239,
+              "DES_DzS1": 0.002004440886959382,
+              "DES_DzS2": -0.015029996590697883,
+              "DES_DzS3": 0.007007147596170285,
+              "DES_DzS4": -0.01808289766666395,
+              "DES_alphaIA": 0.9975384453417653,
+              "DES_m1": 0.012081731467683703,
+              "DES_m2": 0.01209701440312515,
+              "DES_m3": 0.002015131776859967,
+              "DES_m4": 0.01209102805413514,
+              "H0": 67.69232784280328,
+              "amp_143": 18.46156195602902,
+              "amp_143x217": 9.206964768017594,
+              "amp_217": 12.291213518378356,
+              "calEE": 0.9985298348644045,
+              "calTE": 0.9981781191122032,
+              "logA": 3.0366926936132463,
+              "n_143": 1.0065327921026543,
+              "n_143x217": 1.550518728817451,
+              "n_217": 1.4153103069947761,
+              "ns": 0.9672991146438253,
+              "ombh2": 0.0223034584779912,
+              "omch2": 0.11752133301829988,
+              "tau_reio": 0.05514223837212285,
+              "w0_fld": -0.8282842337430946,
+              "wa_fld": -0.5910221387796802
+            },
+            "penalized_chi2": 12602.235797160403,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "Omega_Lambda": 0,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl",
+                  "use_ppf": "yes"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          },
+          "lcdm": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 11.870615923318303,
+              "des_y1.shear": 229.38285100147218,
+              "planck_2018_lowl.EE_sroll2": 390.09177688877196,
+              "planck_2018_lowl.TT": 22.70198796984164,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.909969357455,
+              "sn_pantheonplus": 1405.7152291531384
+            },
+            "chi2_total": 12606.672430293998,
+            "cosmology": "lcdm",
+            "derived": {
+              "Omega_m": 0.30166007304815234,
+              "S8": 0.8027660434664913,
+              "rs_drag": 147.85260651541373,
+              "sigma8": 0.8005541352800871
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.4599518633282154,
+            "lensing": "des-y1",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0006202366298862,
+              "DES_AIA": 1.0035598261695133,
+              "DES_DzS1": 0.002073389756258162,
+              "DES_DzS2": -0.015479480796269934,
+              "DES_DzS3": 0.0067535589653417005,
+              "DES_DzS4": -0.017938583981999528,
+              "DES_alphaIA": 0.9999327302065757,
+              "DES_m1": 0.012097695335892708,
+              "DES_m2": 0.01200068222217619,
+              "DES_m3": 0.0025248040568358263,
+              "DES_m4": 0.011995321334844477,
+              "H0": 68.2272849093992,
+              "amp_143": 18.438881348913156,
+              "amp_143x217": 9.196834984943704,
+              "amp_217": 12.20799488469077,
+              "calEE": 0.9985764040662117,
+              "calTE": 0.9976240365547842,
+              "logA": 3.037030072764642,
+              "n_143": 1.0075334342457332,
+              "n_143x217": 1.5474508256185127,
+              "n_217": 1.422984461505923,
+              "ns": 0.967314542100081,
+              "ombh2": 0.022304823709886193,
+              "omch2": 0.11747267033347389,
+              "tau_reio": 0.05496326645826754
+            },
+            "penalized_chi2": 12607.132382157326,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          }
+        }
+      },
+      "none": {
+        "delta_chi2_by_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 1.4412884251224511,
+          "planck_2018_lowl.EE_sroll2": 0.05363242074616892,
+          "planck_2018_lowl.TT": 0.05272615538916625,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.8599906861418276,
+          "sn_pantheonplus": 2.430368200293742
+        },
+        "delta_chi2_lcdm_minus_cpl": 4.8380058876937255,
+        "delta_penalized_chi2_lcdm_minus_cpl": 4.8537376883250545,
+        "models": {
+          "cpl": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 10.422737086089407,
+              "planck_2018_lowl.EE_sroll2": 390.0046252415338,
+              "planck_2018_lowl.TT": 22.634435405339275,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.058676084402,
+              "sn_pantheonplus": 1403.2867774768092
+            },
+            "chi2_total": 12372.407251294173,
+            "cosmology": "cpl",
+            "derived": {
+              "Omega_m": 0.30652195036330854,
+              "S8": 0.8083223117400856,
+              "rs_drag": 147.8446668763743,
+              "sigma8": 0.7996766292188273
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.11606191023371987,
+            "lensing": "none",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005841738784746,
+              "H0": 67.69407194553612,
+              "amp_143": 18.45126469587686,
+              "amp_143x217": 9.185898350702155,
+              "amp_217": 12.28274338084595,
+              "calEE": 0.9984800234245665,
+              "calTE": 0.9980415015167655,
+              "logA": 3.0369308576103053,
+              "n_143": 1.0049883834907671,
+              "n_143x217": 1.549771858465508,
+              "n_217": 1.4197582494085221,
+              "ns": 0.9673923644284343,
+              "ombh2": 0.022300993547730494,
+              "omch2": 0.11751816736739407,
+              "tau_reio": 0.055087887024691425,
+              "w0_fld": -0.8288852497501717,
+              "wa_fld": -0.5852122385772366
+            },
+            "penalized_chi2": 12372.523313204407,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "Omega_Lambda": 0,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl",
+                  "use_ppf": "yes"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          },
+          "lcdm": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 11.864025511211858,
+              "planck_2018_lowl.EE_sroll2": 390.05825766227997,
+              "planck_2018_lowl.TT": 22.68716156072844,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.918666770543,
+              "sn_pantheonplus": 1405.717145677103
+            },
+            "chi2_total": 12377.245257181867,
+            "cosmology": "lcdm",
+            "derived": {
+              "Omega_m": 0.301650073386001,
+              "S8": 0.802840806506563,
+              "rs_drag": 147.85668456337743,
+              "sigma8": 0.8006419625816462
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.13179371086433064,
+            "lensing": "none",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005970084692037,
+              "H0": 68.2263710549673,
+              "amp_143": 18.49028490445896,
+              "amp_143x217": 9.213059374309063,
+              "amp_217": 12.250434618415078,
+              "calEE": 0.9982651051108913,
+              "calTE": 0.9978865182722906,
+              "logA": 3.0372967107506463,
+              "n_143": 1.0024209209026786,
+              "n_143x217": 1.5532818137288407,
+              "n_217": 1.4304418462736948,
+              "ns": 0.9673085243425087,
+              "ombh2": 0.02230271942362312,
+              "omch2": 0.11746635827503708,
+              "tau_reio": 0.05532028491099716
+            },
+            "penalized_chi2": 12377.377050892732,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          }
+        }
+      },
+      "pr4": {
+        "change_in_advantage_on_adding_lensing": 1.211288857346517,
+        "delta_chi2_by_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 1.6461858891332106,
+          "planck_2018_lowl.EE_sroll2": 0.04230490199324777,
+          "planck_2018_lowl.TT": 0.07682214309244273,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.7110194818505988,
+          "planckpr4lensing.PlanckPR4Lensing": 1.1183229858736876,
+          "sn_pantheonplus": 2.451005335955415
+        },
+        "delta_chi2_lcdm_minus_cpl": 6.045660737898288,
+        "delta_penalized_chi2_lcdm_minus_cpl": 6.0650265456715715,
+        "models": {
+          "cpl": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 10.275247564963221,
+              "planck_2018_lowl.EE_sroll2": 390.0507866021004,
+              "planck_2018_lowl.TT": 22.598481127936452,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.175927849934,
+              "planckpr4lensing.PlanckPR4Lensing": 9.509551019547592,
+              "sn_pantheonplus": 1403.2498338663427
+            },
+            "chi2_total": 12381.859828030825,
+            "cosmology": "cpl",
+            "derived": {
+              "Omega_m": 0.30659340897913717,
+              "S8": 0.808550970325608,
+              "rs_drag": 147.838653256729,
+              "sigma8": 0.7998096188387412
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.10759902338861876,
+            "lensing": "pr4",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005604269074417,
+              "H0": 67.69014765159226,
+              "amp_143": 18.45621908083843,
+              "amp_143x217": 9.205866671615517,
+              "amp_217": 12.288744259432942,
+              "calEE": 0.9985524830603609,
+              "calTE": 0.9980922935364778,
+              "logA": 3.036784683855219,
+              "n_143": 0.9986331942786553,
+              "n_143x217": 1.5497380259686364,
+              "n_217": 1.420357514936346,
+              "ns": 0.9674728691867044,
+              "ombh2": 0.022302879026320124,
+              "omch2": 0.11753273878555125,
+              "tau_reio": 0.05515008180883477,
+              "w0_fld": -0.8307739855934435,
+              "wa_fld": -0.5810284178284865
+            },
+            "penalized_chi2": 12381.967427054215,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "Omega_Lambda": 0,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl",
+                  "use_ppf": "yes"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          },
+          "lcdm": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 11.921433454096432,
+              "planck_2018_lowl.EE_sroll2": 390.09309150409365,
+              "planck_2018_lowl.TT": 22.675303271028895,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.886947331785,
+              "planckpr4lensing.PlanckPR4Lensing": 10.62787400542128,
+              "sn_pantheonplus": 1405.700839202298
+            },
+            "chi2_total": 12387.905488768723,
+            "cosmology": "lcdm",
+            "derived": {
+              "Omega_m": 0.3017352264404866,
+              "S8": 0.8028665943495076,
+              "rs_drag": 147.84982695046045,
+              "sigma8": 0.8005546931384079
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.12696483116314278,
+            "lensing": "pr4",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005952090331707,
+              "H0": 68.22122305244929,
+              "amp_143": 18.420465106457435,
+              "amp_143x217": 9.165576298241946,
+              "amp_217": 12.214559225152838,
+              "calEE": 0.9985083722436023,
+              "calTE": 0.9978083912160308,
+              "logA": 3.0368852896296987,
+              "n_143": 1.0064606686289255,
+              "n_143x217": 1.5595657302253858,
+              "n_217": 1.4306281457043224,
+              "ns": 0.9674185702035107,
+              "ombh2": 0.022304922585021186,
+              "omch2": 0.1174825976138344,
+              "tau_reio": 0.054937610203939884
+            },
+            "penalized_chi2": 12388.032453599886,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          }
+        }
+      },
+      "pr4-des-y1": {
+        "change_in_advantage_on_adding_lensing": 1.638521055718229,
+        "delta_chi2_by_likelihood": {
+          "bao.desi_dr2.desi_bao_all": 1.771463796356052,
+          "des_y1.shear": 0.12978666866192157,
+          "planck_2018_lowl.EE_sroll2": 0.04969715426705079,
+          "planck_2018_lowl.TT": 0.07451340147531482,
+          "planck_NPIPE_highl_CamSpec.TTTEEE": 0.9084339690252818,
+          "planckpr4lensing.PlanckPR4Lensing": 1.1347719776762943,
+          "sn_pantheonplus": 2.4688002519251313
+        },
+        "delta_chi2_lcdm_minus_cpl": 6.537467219386599,
+        "delta_penalized_chi2_lcdm_minus_cpl": 6.4922587440432835,
+        "models": {
+          "cpl": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 10.163249542536958,
+              "des_y1.shear": 229.23540909214162,
+              "planck_2018_lowl.EE_sroll2": 390.05824907437034,
+              "planck_2018_lowl.TT": 22.622847507782637,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.923589974043,
+              "planckpr4lensing.PlanckPR4Lensing": 9.466879856701647,
+              "sn_pantheonplus": 1403.2316975548747
+            },
+            "chi2_total": 12610.701922602451,
+            "cosmology": "cpl",
+            "derived": {
+              "Omega_m": 0.306722092679774,
+              "S8": 0.8089494325150137,
+              "rs_drag": 147.82847647391085,
+              "sigma8": 0.8000358948704713
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.5163443459628951,
+            "lensing": "pr4-des-y1",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.0005531983488871,
+              "DES_AIA": 1.0003763066202385,
+              "DES_DzS1": 0.0021200319016230033,
+              "DES_DzS2": -0.014616448022446177,
+              "DES_DzS3": 0.006729974701244438,
+              "DES_DzS4": -0.01788662888423375,
+              "DES_alphaIA": 0.9957696750286381,
+              "DES_m1": 0.011922217660326846,
+              "DES_m2": 0.011991116987425816,
+              "DES_m3": 0.0017513188996414733,
+              "DES_m4": 0.012119838481585222,
+              "H0": 67.68484083884273,
+              "amp_143": 18.42746486969309,
+              "amp_143x217": 9.175404542911826,
+              "amp_217": 12.25879135651181,
+              "calEE": 0.9979149830526499,
+              "calTE": 0.998240091637328,
+              "logA": 3.0369066709925012,
+              "n_143": 0.998350052539058,
+              "n_143x217": 1.5439757495596342,
+              "n_217": 1.410672220893835,
+              "ns": 0.9673313472468373,
+              "ombh2": 0.022303190880974617,
+              "omch2": 0.11756935402435155,
+              "tau_reio": 0.05520200791992896,
+              "w0_fld": -0.8318536514773096,
+              "wa_fld": -0.578742641168772
+            },
+            "penalized_chi2": 12611.218266948414,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "Omega_Lambda": 0,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl",
+                  "use_ppf": "yes"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          },
+          "lcdm": {
+            "chi2_by_likelihood": {
+              "bao.desi_dr2.desi_bao_all": 11.93471333889301,
+              "des_y1.shear": 229.36519576080354,
+              "planck_2018_lowl.EE_sroll2": 390.1079462286374,
+              "planck_2018_lowl.TT": 22.697360909257952,
+              "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.832023943069,
+              "planckpr4lensing.PlanckPR4Lensing": 10.601651834377941,
+              "sn_pantheonplus": 1405.7004978067998
+            },
+            "chi2_total": 12617.239389821838,
+            "cosmology": "lcdm",
+            "derived": {
+              "Omega_m": 0.3017370017139045,
+              "S8": 0.8028046436130606,
+              "rs_drag": 147.85442314546066,
+              "sigma8": 0.8004905659342096
+            },
+            "fixed_supernova_fixture_sha256": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+            "gaussian_foreground_penalty": 0.47113587061925327,
+            "lensing": "pr4-des-y1",
+            "max_evals": 2400,
+            "parameters": {
+              "A_planck": 1.000592130953014,
+              "DES_AIA": 0.9990454307724062,
+              "DES_DzS1": 0.002199234169655886,
+              "DES_DzS2": -0.01541537551148576,
+              "DES_DzS3": 0.0070128661012702756,
+              "DES_DzS4": -0.01786116134923646,
+              "DES_alphaIA": 0.9789432704358368,
+              "DES_m1": 0.012394438396084846,
+              "DES_m2": 0.0120046222455654,
+              "DES_m3": 0.001995936378597328,
+              "DES_m4": 0.012013231507795666,
+              "H0": 68.21795803383695,
+              "amp_143": 18.412292655396573,
+              "amp_143x217": 9.153678005284837,
+              "amp_217": 12.21035706310562,
+              "calEE": 0.9982960567998976,
+              "calTE": 0.997812964970521,
+              "logA": 3.036909437950701,
+              "n_143": 1.0035745708726245,
+              "n_143x217": 1.5587478707214624,
+              "n_217": 1.4356473622777888,
+              "ns": 0.967333980854921,
+              "ombh2": 0.022303496995292642,
+              "omch2": 0.11747140776651716,
+              "tau_reio": 0.054907744432187836
+            },
+            "penalized_chi2": 12617.710525692457,
+            "rhoend": 0.008,
+            "supernovae": "pantheonplus",
+            "theory": {
+              "classy": {
+                "extra_args": {
+                  "G_scale": 1.0,
+                  "N_ncdm": 1,
+                  "N_ur": 2.0308,
+                  "T_ncdm": 0.71611,
+                  "YHe": 0.2454,
+                  "lensing": "yes",
+                  "m_ncdm": 0.06,
+                  "non_linear": "halofit",
+                  "output": "tCl,pCl,lCl"
+                }
+              }
+            },
+            "versions": {
+              "classy": "3.4.3.0",
+              "cobaya": "3.6.2",
+              "numpy": "2.5.5",
+              "py-bobyqa": "1.5.0",
+              "scipy": "1.18.1"
+            }
+          }
+        }
+      }
+    }
+  }
+}

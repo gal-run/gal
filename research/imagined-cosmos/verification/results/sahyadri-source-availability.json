@@ -1,0 +1,38 @@
+{
+  "checked_date": "2026-11-27",
+  "release": "https://sahyadri.tifr.res.in/downloads.html",
+  "requested": "var_w_p2048",
+  "product_order": [
+    "basic halo catalogue",
+    "subsample1 particle positions",
+    "subsample1 particle velocities"
+  ],
+  "registered_fallback": "var_Om_p2048",
+  "http_range_responses": {
+    "100": [
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ],
+    "64": [
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ],
+    "46": [
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ],
+    "35": [
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ],
+    "25": [
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found",
+      "HTTP Error 404: Not Found"
+    ]
+  }
+}

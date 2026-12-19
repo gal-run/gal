@@ -1,0 +1,15 @@
+START 2026-12-04 21:07:56 UTC
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+77a04412535817981f268033f010e9d539da9d69ca478e9baa40b6b96fb5fee0  ObserverBoundary.lean
+replaying ObserverBoundary
+'ObserverBoundary.gradient_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBoundary.redshift_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBoundary.constant_two_thirds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBoundary.constant_general' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBoundary.intrinsic_age' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBoundary.intrinsic_age_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ObserverBoundary.curvature_profile' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.
+lean-rc=0
+END 2026-12-04 21:08:08 UTC
+ob-lean-done

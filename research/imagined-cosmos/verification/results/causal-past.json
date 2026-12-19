@@ -1,0 +1,513 @@
+{
+  "historical_reproduction": {
+    "physical_matter_M": 0.2754532906484439,
+    "physical_radiation_R": 8.5e-05,
+    "physical_curvature_K": 0.0055382906484437765,
+    "effective_vacuum_L": 0.73,
+    "effective_matter_action_source": 0.02115,
+    "Omega_k": -0.0055382906484437765,
+    "H0_km_per_s_per_Mpc": 100.0,
+    "proper_age_Gyr": 9.667051283192965,
+    "local_tide_per_s2": 6.219547261823228e-36,
+    "K_times_squared_conformal_depth": 0.06253205554145932
+  },
+  "scale_grid": [
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002503575161989056,
+      "effective_vacuum_L": -0.05,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.027836608588820633,
+      "H0_km_per_s_per_Mpc": 29.989702372316223,
+      "proper_age_Gyr": 18.604270438369344,
+      "local_tide_per_s2": -1.2733602396172935e-36,
+      "K_times_squared_conformal_depth": 0.07262776072883138
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.00257083486977246,
+      "effective_vacuum_L": 0.0,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.01838004669074008,
+      "H0_km_per_s_per_Mpc": 37.399326883010545,
+      "proper_age_Gyr": 17.361265894471938,
+      "local_tide_per_s2": -7.482277194727173e-37,
+      "K_times_squared_conformal_depth": 0.07021281098981877
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.0026137005109474355,
+      "effective_vacuum_L": 0.04,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.014534438824487217,
+      "H0_km_per_s_per_Mpc": 42.40614336261346,
+      "proper_age_Gyr": 16.62723017289209,
+      "local_tide_per_s2": -3.281217033570564e-37,
+      "K_times_squared_conformal_depth": 0.06874480245214072
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002650471899459092,
+      "effective_vacuum_L": 0.08,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.012059037644318092,
+      "H0_km_per_s_per_Mpc": 46.881907821732355,
+      "proper_age_Gyr": 16.030770401329715,
+      "local_tide_per_s2": 9.198431275860456e-38,
+      "K_times_squared_conformal_depth": 0.06752744450802216
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.0027049576115607717,
+      "effective_vacuum_L": 0.15,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.009335911820058898,
+      "H0_km_per_s_per_Mpc": 53.8272089549922,
+      "proper_age_Gyr": 15.199358907293918,
+      "local_tide_per_s2": 8.271698409610112e-37,
+      "K_times_squared_conformal_depth": 0.06579168775130889
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002796110200219157,
+      "effective_vacuum_L": 0.3,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.006359917235837191,
+      "H0_km_per_s_per_Mpc": 66.30578329224237,
+      "proper_age_Gyr": 13.935213756190853,
+      "local_tide_per_s2": 2.4025674013947397e-36,
+      "K_times_squared_conformal_depth": 0.06305869890912862
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.0028670476351565313,
+      "effective_vacuum_L": 0.45,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.004862907754540905,
+      "H0_km_per_s_per_Mpc": 76.78377122575078,
+      "proper_age_Gyr": 13.049264699567445,
+      "local_tide_per_s2": 3.9779649618284686e-36,
+      "K_times_squared_conformal_depth": 0.061069389670221685
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002943515768084851,
+      "effective_vacuum_L": 0.65,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.003728337131154795,
+      "H0_km_per_s_per_Mpc": 88.85371597361109,
+      "proper_age_Gyr": 12.178876955335133,
+      "local_tide_per_s2": 6.078495042406773e-36,
+      "K_times_squared_conformal_depth": 0.0590494442949415
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.003048321783699196,
+      "effective_vacuum_L": 1.0,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.002675389882405933,
+      "H0_km_per_s_per_Mpc": 106.74237575659917,
+      "proper_age_Gyr": 11.111381505365426,
+      "local_tide_per_s2": 9.754422683418806e-36,
+      "K_times_squared_conformal_depth": 0.056473808609106516
+    }
+  ],
+  "same_early_densities_same_curve_coefficient_opposite_tides": [
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.0026137005109474355,
+      "effective_vacuum_L": 0.04,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.014534438824487217,
+      "H0_km_per_s_per_Mpc": 42.40614336261346,
+      "proper_age_Gyr": 16.62723017289209,
+      "local_tide_per_s2": -3.281217033570564e-37,
+      "K_times_squared_conformal_depth": 0.06874480245214072
+    },
+    {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002796110200219157,
+      "effective_vacuum_L": 0.3,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.006359917235837191,
+      "H0_km_per_s_per_Mpc": 66.30578329224237,
+      "proper_age_Gyr": 13.935213756190853,
+      "local_tide_per_s2": 2.4025674013947397e-36,
+      "K_times_squared_conformal_depth": 0.06305869890912862
+    }
+  ],
+  "same_early_densities_and_physical_curvature_opposite_tides": [
+    {
+      "baryon_action_zeta": 0.534908777323905,
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002796110200219157,
+      "effective_vacuum_L": 0.04,
+      "effective_matter_action_source": 0.01158612411683578,
+      "Omega_k": -0.015564582725783649,
+      "H0_km_per_s_per_Mpc": 42.38463044545521,
+      "proper_age_Gyr": 16.632924427455794,
+      "local_tide_per_s2": -3.281217033570564e-37,
+      "K_times_squared_conformal_depth": 0.07357155420025083
+    },
+    {
+      "baryon_action_zeta": 0.5,
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.002796110200219157,
+      "effective_vacuum_L": 0.3,
+      "effective_matter_action_source": 0.01083,
+      "Omega_k": -0.006359917235837191,
+      "H0_km_per_s_per_Mpc": 66.30578329224237,
+      "proper_age_Gyr": 13.935213756190853,
+      "local_tide_per_s2": 2.4025674013947397e-36,
+      "K_times_squared_conformal_depth": 0.06305869890912862
+    }
+  ],
+  "same_curvature_matched_pair_early_local_H_fractional_difference": 5.169591421605446e-10,
+  "reverse_solve_at_fixed_physical_curvature_and_fixed_zeta": 0.30000000000000276,
+  "independent_action_derivative_checks": [
+    {
+      "case": "historical",
+      "scale_factor_integral_derivative": 5.421010862427522e-20,
+      "independent_fixed_endpoint_action_derivative": -3.23815048849004e-14,
+      "error_relative_to_larger_action_term": 9.397103848441106e-11,
+      "conformal_depth_relative_error": 3.660888566038451e-13,
+      "moving_temperature_endpoint_derivative": 0.019361132588749153,
+      "boundary_motion_chain_rule_term": 0.019361132588753927,
+      "boundary_motion_chain_rule_relative_error": 8.011357700400338e-11,
+      "boundary_motion_as_fraction_of_larger_action_term": 56.18589103585449
+    },
+    {
+      "case": "same curvature deceleration",
+      "scale_factor_integral_derivative": 0.0,
+      "independent_fixed_endpoint_action_derivative": -1.61907524424502e-14,
+      "error_relative_to_larger_action_term": 4.1889539881883545e-12,
+      "conformal_depth_relative_error": 7.164945309192832e-13,
+      "moving_temperature_endpoint_derivative": 0.29824807896330446,
+      "boundary_motion_chain_rule_term": 0.2982480789791848,
+      "boundary_motion_chain_rule_relative_error": 4.104488661870821e-09,
+      "boundary_motion_as_fraction_of_larger_action_term": 77.16495198549642
+    },
+    {
+      "case": "scale grid L=-0.05",
+      "scale_factor_integral_derivative": 0.0,
+      "independent_fixed_endpoint_action_derivative": -2.1279274638648832e-13,
+      "error_relative_to_larger_action_term": 3.4073973274279983e-11,
+      "conformal_depth_relative_error": 5.299990355344257e-13,
+      "moving_temperature_endpoint_derivative": 0.610766659994553,
+      "boundary_motion_chain_rule_term": 0.6107666604166928,
+      "boundary_motion_chain_rule_relative_error": 6.756220304104969e-08,
+      "boundary_motion_as_fraction_of_larger_action_term": 97.80067920112798
+    },
+    {
+      "case": "scale grid L=0",
+      "scale_factor_integral_derivative": 0.0,
+      "independent_fixed_endpoint_action_derivative": 3.0531133177191805e-13,
+      "error_relative_to_larger_action_term": 6.85524370734223e-11,
+      "conformal_depth_relative_error": 1.2401478758739849e-12,
+      "moving_temperature_endpoint_derivative": 0.37349828664727064,
+      "boundary_motion_chain_rule_term": 0.37349828669904617,
+      "boundary_motion_chain_rule_relative_error": 1.1693861677176394e-08,
+      "boundary_motion_as_fraction_of_larger_action_term": 83.86265142469291
+    },
+    {
+      "case": "scale grid L=0.04",
+      "scale_factor_integral_derivative": -8.673617379884035e-19,
+      "independent_fixed_endpoint_action_derivative": 4.625929269271485e-15,
+      "error_relative_to_larger_action_term": 1.283169373720034e-12,
+      "conformal_depth_relative_error": 7.15770177049799e-13,
+      "moving_temperature_endpoint_derivative": 0.2781922531873195,
+      "boundary_motion_chain_rule_term": 0.27819225320282964,
+      "boundary_motion_chain_rule_relative_error": 4.302639498709321e-09,
+      "boundary_motion_as_fraction_of_larger_action_term": 77.14984144760734
+    },
+    {
+      "case": "scale grid L=0.08",
+      "scale_factor_integral_derivative": 1.3010426069826053e-18,
+      "independent_fixed_endpoint_action_derivative": 1.989149585786739e-13,
+      "error_relative_to_larger_action_term": 6.594796315998522e-11,
+      "conformal_depth_relative_error": 5.93347651143323e-13,
+      "moving_temperature_endpoint_derivative": 0.2181754693125921,
+      "boundary_motion_chain_rule_term": 0.21817546931770024,
+      "boundary_motion_chain_rule_relative_error": 1.7595049541354952e-09,
+      "boundary_motion_as_fraction_of_larger_action_term": 72.33398417298532
+    },
+    {
+      "case": "scale grid L=0.15",
+      "scale_factor_integral_derivative": 8.673617379884035e-19,
+      "independent_fixed_endpoint_action_derivative": 5.551115123125783e-14,
+      "error_relative_to_larger_action_term": 2.3875017957599722e-11,
+      "conformal_depth_relative_error": 4.918318339165173e-13,
+      "moving_temperature_endpoint_derivative": 0.15439223463978072,
+      "boundary_motion_chain_rule_term": 0.15439223464097604,
+      "boundary_motion_chain_rule_relative_error": 5.379841856414952e-10,
+      "boundary_motion_as_fraction_of_larger_action_term": 66.40422490365611
+    },
+    {
+      "case": "scale grid L=0.3",
+      "scale_factor_integral_derivative": 1.5178830414797062e-18,
+      "independent_fixed_endpoint_action_derivative": 9.71445146547012e-14,
+      "error_relative_to_larger_action_term": 6.386056188418267e-11,
+      "conformal_depth_relative_error": 4.152004641232568e-13,
+      "moving_temperature_endpoint_derivative": 0.08941386093604352,
+      "boundary_motion_chain_rule_term": 0.08941386093585763,
+      "boundary_motion_chain_rule_relative_error": 5.834209634516228e-11,
+      "boundary_motion_as_fraction_of_larger_action_term": 58.7795269794429
+    },
+    {
+      "case": "scale grid L=0.45",
+      "scale_factor_integral_derivative": -6.505213034913027e-19,
+      "independent_fixed_endpoint_action_derivative": 1.1564823173178713e-15,
+      "error_relative_to_larger_action_term": 1.0483539253604057e-12,
+      "conformal_depth_relative_error": 3.960511254358912e-13,
+      "moving_temperature_endpoint_derivative": 0.059846730678603244,
+      "boundary_motion_chain_rule_term": 0.05984673067863691,
+      "boundary_motion_chain_rule_relative_error": 3.155435293183734e-11,
+      "boundary_motion_as_fraction_of_larger_action_term": 54.22408928147051
+    },
+    {
+      "case": "scale grid L=0.65",
+      "scale_factor_integral_derivative": 1.3516748484376784e-15,
+      "independent_fixed_endpoint_action_derivative": 1.1102230246251565e-13,
+      "error_relative_to_larger_action_term": 1.3918943751237466e-10,
+      "conformal_depth_relative_error": 3.662624432085969e-13,
+      "moving_temperature_endpoint_derivative": 0.03959508749138557,
+      "boundary_motion_chain_rule_term": 0.03959508749128262,
+      "boundary_motion_chain_rule_relative_error": 1.0242026916493155e-11,
+      "boundary_motion_as_fraction_of_larger_action_term": 50.252452056327186
+    },
+    {
+      "case": "scale grid L=1",
+      "scale_factor_integral_derivative": -2.1434676950038423e-16,
+      "independent_fixed_endpoint_action_derivative": 4.972873964466847e-14,
+      "error_relative_to_larger_action_term": 9.917387866096043e-11,
+      "conformal_depth_relative_error": 3.3697157477083293e-13,
+      "moving_temperature_endpoint_derivative": 0.023135564705493532,
+      "boundary_motion_chain_rule_term": 0.02313556470546816,
+      "boundary_motion_chain_rule_relative_error": 4.836363895415582e-11,
+      "boundary_motion_as_fraction_of_larger_action_term": 45.941134024180755
+    },
+    {
+      "case": "off stationary solution",
+      "scale_factor_integral_derivative": -0.0004235498172178321,
+      "independent_fixed_endpoint_action_derivative": -0.00042354981729988045,
+      "error_relative_to_larger_action_term": 5.4234214265870776e-11,
+      "conformal_depth_relative_error": 4.1488165885161363e-13,
+      "moving_temperature_endpoint_derivative": 0.09293110849716707,
+      "boundary_motion_chain_rule_term": 0.0933546583145565,
+      "boundary_motion_chain_rule_relative_error": 5.919508806755758e-11,
+      "boundary_motion_as_fraction_of_larger_action_term": 61.707756458773524
+    }
+  ],
+  "maximum_action_check_error": 1.3918943751237466e-10,
+  "maximum_endpoint_chain_rule_error": 6.756220304104969e-08,
+  "maximum_curvature_discrepancy_doubled_quadrature": 3.329088283504431e-14,
+  "coefficient_controls_at_unfitted_positive_L": {
+    "baryon_action_sensitivity": [
+      {
+        "zeta_b": 0.35,
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.0019571836811962543,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.007580999999999999,
+        "Omega_k": -0.004443250930197593,
+        "H0_km_per_s_per_Mpc": 66.36901508375755,
+        "proper_age_Gyr": 13.921385075180305,
+        "local_tide_per_s2": 2.4025674013947397e-36,
+        "K_times_squared_conformal_depth": 0.04408376438136046
+      },
+      {
+        "zeta_b": 0.5,
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.002796110200219157,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.006359917235837191,
+        "H0_km_per_s_per_Mpc": 66.30578329224237,
+        "proper_age_Gyr": 13.935213756190853,
+        "local_tide_per_s2": 2.4025674013947397e-36,
+        "K_times_squared_conformal_depth": 0.06305869890912862
+      },
+      {
+        "zeta_b": 0.65,
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.003635116891747895,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.014079,
+        "Omega_k": -0.008284096463615446,
+        "H0_km_per_s_per_Mpc": 66.24248509138619,
+        "proper_age_Gyr": 13.94908820521967,
+        "local_tide_per_s2": 2.4025674013947397e-36,
+        "K_times_squared_conformal_depth": 0.0820831459331939
+      }
+    ],
+    "point_particle_baryons_only": {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.005593111205214404,
+      "effective_vacuum_L": 0.3,
+      "effective_matter_action_source": 0.02166,
+      "Omega_k": -0.01280331462283919,
+      "H0_km_per_s_per_Mpc": 66.09452993968453,
+      "proper_age_Gyr": 13.981641369012662,
+      "local_tide_per_s2": 2.4025674013947397e-36,
+      "K_times_squared_conformal_depth": 0.12666755610015182
+    },
+    "point_particle_baryons_and_dark_matter": {
+      "physical_matter_M": 0.1424,
+      "physical_radiation_R": 4.18e-05,
+      "physical_curvature_K": 0.036836734974207475,
+      "effective_vacuum_L": 0.3,
+      "effective_matter_action_source": 0.1424,
+      "Omega_k": -0.09081921837407286,
+      "H0_km_per_s_per_Mpc": 63.687130962682915,
+      "proper_age_Gyr": 14.53678251051405,
+      "local_tide_per_s2": 2.4025674013947397e-36,
+      "K_times_squared_conformal_depth": 0.8762181587250274
+    }
+  },
+  "background_checks_at_unfitted_positive_L": {
+    "matter_scan": [
+      {
+        "physical_matter_M": 0.12,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.0028291816098286694,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.0067811506294923685,
+        "H0_km_per_s_per_Mpc": 64.59199783178806,
+        "proper_age_Gyr": 14.792716610278527,
+        "local_tide_per_s2": 2.5201970859071247e-36,
+        "K_times_squared_conformal_depth": 0.07380453850971128
+      },
+      {
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.002796110200219157,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.006359917235837191,
+        "H0_km_per_s_per_Mpc": 66.30578329224237,
+        "proper_age_Gyr": 13.935213756190853,
+        "local_tide_per_s2": 2.4025674013947397e-36,
+        "K_times_squared_conformal_depth": 0.06305869890912862
+      },
+      {
+        "physical_matter_M": 0.16,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.0027752895256381066,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.006069304141164985,
+        "H0_km_per_s_per_Mpc": 67.62148404718444,
+        "proper_age_Gyr": 13.365048395290879,
+        "local_tide_per_s2": 2.310144077849294e-36,
+        "K_times_squared_conformal_depth": 0.05661765750707745
+      }
+    ],
+    "radiation_scan": [
+      {
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 2.47e-05,
+        "physical_curvature_K": 0.0027840695904491277,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.006332603035018863,
+        "H0_km_per_s_per_Mpc": 66.30540177161667,
+        "proper_age_Gyr": 13.937413661744694,
+        "local_tide_per_s2": 2.4027469967166295e-36,
+        "K_times_squared_conformal_depth": 0.06333159554904613
+      },
+      {
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 4.18e-05,
+        "physical_curvature_K": 0.002796110200219157,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.006359917235837191,
+        "H0_km_per_s_per_Mpc": 66.30578329224237,
+        "proper_age_Gyr": 13.935213756190853,
+        "local_tide_per_s2": 2.4025674013947397e-36,
+        "K_times_squared_conformal_depth": 0.06305869890912862
+      },
+      {
+        "physical_matter_M": 0.1424,
+        "physical_radiation_R": 5e-05,
+        "physical_curvature_K": 0.00280093118544241,
+        "effective_vacuum_L": 0.3,
+        "effective_matter_action_source": 0.01083,
+        "Omega_k": -0.006370833885750439,
+        "H0_km_per_s_per_Mpc": 66.30603809718671,
+        "proper_age_Gyr": 13.934150904410755,
+        "local_tide_per_s2": 2.402481279661436e-36,
+        "K_times_squared_conformal_depth": 0.0629470233840651
+      }
+    ]
+  },
+  "paired_uniform_shift": [
+    {
+      "pre_shift_effective_L": "1/25",
+      "sign": -1,
+      "offset_in_critical_density_units": -1.4599408124308088e+54,
+      "translated_past_cone_effective_L": "1/25",
+      "translated_past_cone_tidal_difference_per_s2": 0,
+      "fixed_bare_GR_and_smooth_Octic_tidal_difference_per_s2": -1.5333247961874213e+19,
+      "saddle_in_fixed_interval_minus_one_to_one_before": true,
+      "translated_saddle_in_same_fixed_interval_after": false,
+      "saddle_in_wide_interval_before_and_after": true
+    },
+    {
+      "pre_shift_effective_L": "1/25",
+      "sign": 1,
+      "offset_in_critical_density_units": 1.4599408124308088e+54,
+      "translated_past_cone_effective_L": "1/25",
+      "translated_past_cone_tidal_difference_per_s2": 0,
+      "fixed_bare_GR_and_smooth_Octic_tidal_difference_per_s2": 1.5333247961874213e+19,
+      "saddle_in_fixed_interval_minus_one_to_one_before": true,
+      "translated_saddle_in_same_fixed_interval_after": false,
+      "saddle_in_wide_interval_before_and_after": true
+    },
+    {
+      "pre_shift_effective_L": "3/10",
+      "sign": -1,
+      "offset_in_critical_density_units": -1.4599408124308088e+54,
+      "translated_past_cone_effective_L": "3/10",
+      "translated_past_cone_tidal_difference_per_s2": 0,
+      "fixed_bare_GR_and_smooth_Octic_tidal_difference_per_s2": -1.5333247961874213e+19,
+      "saddle_in_fixed_interval_minus_one_to_one_before": true,
+      "translated_saddle_in_same_fixed_interval_after": false,
+      "saddle_in_wide_interval_before_and_after": true
+    },
+    {
+      "pre_shift_effective_L": "3/10",
+      "sign": 1,
+      "offset_in_critical_density_units": 1.4599408124308088e+54,
+      "translated_past_cone_effective_L": "3/10",
+      "translated_past_cone_tidal_difference_per_s2": 0,
+      "fixed_bare_GR_and_smooth_Octic_tidal_difference_per_s2": 1.5333247961874213e+19,
+      "saddle_in_fixed_interval_minus_one_to_one_before": true,
+      "translated_saddle_in_same_fixed_interval_after": false,
+      "saddle_in_wide_interval_before_and_after": true
+    }
+  ],
+  "units": {
+    "H_unit_per_s": 3.240779289444365e-18,
+    "critical_density_at_unit_GeV4": 8.095897552394895e-47
+  },
+  "late_time_acceleration_inputs_for_scored_calculation": []
+}

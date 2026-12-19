@@ -1,0 +1,93 @@
+{
+  "witness_beta": 4.2,
+  "rational_exp_lower": "28614915907091/429687500000",
+  "universal_rational_upper": 0.7875,
+  "sharp_uniform_max": 0.7750251919357299,
+  "species": [
+    {
+      "species": "scalar",
+      "logZ_at_witness": 0.016039894332621076,
+      "rational_upper": "139425/8388608",
+      "beta_E0": 0.0175,
+      "maximum": {
+        "counts": {
+          "scalar": 1
+        },
+        "beta": 4.133467690323892,
+        "sharp_hemisphere_max": 0.7750251919357299,
+        "zero_point": 0.004166666666666667
+      }
+    },
+    {
+      "species": "weyl",
+      "logZ_at_witness": 0.007679079734104656,
+      "rational_upper": "4225/524288",
+      "beta_E0": 0.074375,
+      "maximum": {
+        "counts": {
+          "weyl": 1
+        },
+        "beta": 2.98481061591728,
+        "sharp_hemisphere_max": 0.55965199048449,
+        "zero_point": 0.017708333333333333
+      }
+    },
+    {
+      "species": "maxwell",
+      "logZ_at_witness": 0.0014048621668327533,
+      "rational_upper": "409825/276824064",
+      "beta_E0": 0.385,
+      "maximum": {
+        "counts": {
+          "maxwell": 1
+        },
+        "beta": 1.9609491650924944,
+        "sharp_hemisphere_max": 0.36767796845484263,
+        "zero_point": 0.09166666666666666
+      }
+    }
+  ],
+  "mixtures": [
+    {
+      "counts": {
+        "scalar": 6,
+        "weyl": 4,
+        "maxwell": 1
+      },
+      "beta": 3.034077793462861,
+      "sharp_hemisphere_max": 0.5688895862742864,
+      "zero_point": 0.1875
+    },
+    {
+      "counts": {
+        "scalar": 1,
+        "weyl": 200,
+        "maxwell": 3
+      },
+      "beta": 2.952223992523085,
+      "sharp_hemisphere_max": 0.5535419985980784,
+      "zero_point": 3.8208333333333333
+    },
+    {
+      "counts": {
+        "scalar": 130,
+        "weyl": 1,
+        "maxwell": 1
+      },
+      "beta": 3.998105840121976,
+      "sharp_hemisphere_max": 0.7496448450228704,
+      "zero_point": 0.6510416666666666
+    },
+    {
+      "counts": {
+        "scalar": 600,
+        "weyl": 400,
+        "maxwell": 100
+      },
+      "beta": 3.034077793462861,
+      "sharp_hemisphere_max": 0.5688895862742864,
+      "zero_point": 18.75
+    }
+  ],
+  "interpretation": "Independent free modes. Physical singlet projection can only lower the fixed-beta partition function at the same vacuum energy."
+}

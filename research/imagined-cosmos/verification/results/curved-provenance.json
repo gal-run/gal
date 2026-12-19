@@ -1,0 +1,179 @@
+{
+  "scientific_parent": "f3528655bfa05ca2340b6dba61ac1368752a0940",
+  "files": {
+    "verification/CURVED-DES-PRIMARY-PROTOCOL.md": {
+      "sha256": "59782c50b6ce4fcd511bbe9795b90038e161b752ee01fbc6f61c7f642a6a2a36",
+      "bytes": 2036
+    },
+    "verification/CURVED-DES-WEIGHTED-PROTOCOL.md": {
+      "sha256": "a634937464921102c4ebc4d24b6565c0f5acac1cb165b79577fee8c2c98ffb96",
+      "bytes": 1976
+    },
+    "verification/CURVED-GEOMETRY-PROTOCOL.md": {
+      "sha256": "870668ba39390aace1129fd94710edf80113f4f8a68b5c98c88ceeb2e8f64ea6",
+      "bytes": 1897
+    },
+    "verification/CURVED-OPTICS.md": {
+      "sha256": "e5106c869ca6d36fc99464f8733a6596a3b36f2af2b0776e4e033874adda9f4c",
+      "bytes": 12678
+    },
+    "verification/TIDAL-DERIVATIVE-PROTOCOL.md": {
+      "sha256": "89f4343f720e1f5610dce62a5b83eaa17d48239b7767622257ef682bdb2415dd",
+      "bytes": 1354
+    },
+    "verification/VACUUM-SHIFT-PROTOCOL.md": {
+      "sha256": "e2d79fdadaee628c7233225eeb3777ca2a6aa3e524a9825f095f9dc172568ca7",
+      "bytes": 1568
+    },
+    "verification/inputs/curved-survey-sources.json": {
+      "sha256": "79bcfb9a4d1fa4bb502da21e8d5c9acbd215a13565c3fa6b3bc4edd2c6586485",
+      "bytes": 2862
+    },
+    "verification/inputs/curved-surveys/Ancillary_G10.FITRES.gz": {
+      "sha256": "b95b10dc66dbc95fc8ed642174ee361641780fbc796536ead5850d22248c457b",
+      "bytes": 172658
+    },
+    "verification/inputs/curved-surveys/DES-SN5YR_DES_HEAD.FITS.gz": {
+      "sha256": "08c1fb41dfe8b4e8a969f205144f94c9f6838a1a895a0fedc75b837fb87fd00a",
+      "bytes": 2929622
+    },
+    "verification/inputs/curved-surveys/DES-SN5YR_HD+MetaData.csv": {
+      "sha256": "80e081d13145a7ee66730b59826ed83e6414087fd1e26a5a206a196f650f02c5",
+      "bytes": 662006
+    },
+    "verification/inputs/curved-surveys/DES-SN5YR_HD.csv": {
+      "sha256": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+      "bytes": 91860
+    },
+    "verification/inputs/curved-surveys/STAT+SYS.txt.gz": {
+      "sha256": "20bc94a881893235a94fc5a1b1c995f4b35bfae333996c2a0ce2696cb05381f2",
+      "bytes": 16284316
+    },
+    "verification/inputs/curved-surveys/pantheon-positions.tsv": {
+      "sha256": "160cc1fc845995674a06ac96a9e0a795c678bee391ad7dcc580c95b291ab985c",
+      "bytes": 27879
+    },
+    "verification/inputs/curved-versions.json": {
+      "sha256": "c0340c067d7725d4cb2d176263af5b9f60418de6b7595a0f69837409a948abfb",
+      "bytes": 288
+    },
+    "verification/lean/CurvedOptics.lean": {
+      "sha256": "301a41c2a8e3823b850805dd5e3e0abfd126212ad6799208b6a8af2e20598613",
+      "bytes": 5850
+    },
+    "verification/lean/TidalDerivatives.lean": {
+      "sha256": "41ab861b25eb0b0471d69ab53be9efbce74ad34ddd76104ff2b56e1a05c17eac",
+      "bytes": 8347
+    },
+    "verification/lean/VacuumShift.lean": {
+      "sha256": "580baeb468c2be7f644c671a4dcc16abae38b8cc8ce9707893250b2ad0ae3573",
+      "bytes": 13449
+    },
+    "verification/python/curved_checks.py": {
+      "sha256": "a440dd2bdf27cb0e8e1d1f89d456d046dd5501c38704e18b05387f1f06cb7ef6",
+      "bytes": 5901
+    },
+    "verification/python/curved_figures.py": {
+      "sha256": "08215b64128b27c8644510c6bfa4f3127b69859df3025b9915bf53eacfe0b121",
+      "bytes": 2912
+    },
+    "verification/python/curved_geometry_measurement.py": {
+      "sha256": "4f5336d14888bef39fe700eeb9db123e1c9ab64dd4b180256ceff22ac6b7dd80",
+      "bytes": 2027
+    },
+    "verification/python/curved_numeric_replay.py": {
+      "sha256": "94a9032543ec4fbf2b3dbde34137192f425c2f45f75e3cc5b5ef0eda83eb7c3e",
+      "bytes": 2022
+    },
+    "verification/python/curved_optics.py": {
+      "sha256": "6da13e32a00ea7d62f2bd014291a7d8dad30d14dae5450c810470d33a63e4fbd",
+      "bytes": 8704
+    },
+    "verification/python/curved_sources.py": {
+      "sha256": "b4eaaa146a44b8d7472ef72f61d408fc614e8315f4dab7d2ca52a4f8eff7ddc7",
+      "bytes": 7311
+    },
+    "verification/python/des_science.py": {
+      "sha256": "34ed48999ab6bc2489825898f4c203fd3f831c35b1da5672db495d1493d62e74",
+      "bytes": 4897
+    },
+    "verification/python/tidal_checks.py": {
+      "sha256": "3b0524dfde7ddada86b3f4a7ba353157686802b0bfc72b8d211cee0f37b31c07",
+      "bytes": 4097
+    },
+    "verification/python/vacuum_shift_checks.py": {
+      "sha256": "2a05e80644414a4acde557395a572f0750d5ca6af562953df8147e674afadf33",
+      "bytes": 3016
+    },
+    "verification/results/curved-checks.json": {
+      "sha256": "8be50d68c968735ed4b59c813046fe3fbce1ab1bb96c5a8a0f2f3eb8bee94dcc",
+      "bytes": 1809
+    },
+    "verification/results/curved-des-weighted.json": {
+      "sha256": "f893f69ee2ea8fd7fcf4f62e889cab6106233eb4d5065af6698dc568e14a0808",
+      "bytes": 9949
+    },
+    "verification/results/curved-des.json": {
+      "sha256": "671af0aa4237ecbc6689c7bdcd5c6165f65f4c9a4c756c41ff72a4d395b60ef0",
+      "bytes": 9833
+    },
+    "verification/results/curved-geometry-measurement.json": {
+      "sha256": "eb4e4bddadf6aeb998bb303ff594b45949c499df6bdcfd886c11dd719aac8a25",
+      "bytes": 1072
+    },
+    "verification/results/curved-numeric-audit.json": {
+      "sha256": "59fd5893ad9c36b8d58dc7e4010ce2e73c3a8f9c86b7468ad5d7220385fe4353",
+      "bytes": 1022
+    },
+    "verification/results/curved-optics.json": {
+      "sha256": "9d120ec3659136d49c44b803e60afc6a71a62a3f3a0629db49c6b8ba2f800881",
+      "bytes": 7192
+    },
+    "verification/results/curved-paper-audit.json": {
+      "sha256": "0ae90342c21bc011b938239630cdfe4c91b9083496314c10cba18b661255711f",
+      "bytes": 393
+    },
+    "verification/results/curved-proof-audit.txt": {
+      "sha256": "cf495a31358f4eaba4fcad59b7c3d5e21d94a3c64e58af086699966e5752fc09",
+      "bytes": 2535
+    },
+    "verification/results/curved-survey-identity.json": {
+      "sha256": "a2eced656918c6b53f46964852354afc20eb7f3d0f8ac7ea81f4641d94c642b8",
+      "bytes": 2121
+    },
+    "verification/results/tidal-derivatives.json": {
+      "sha256": "190281cf11b86b35ff38e3d182a2569d09c914cfa20128fc4a82b49c3ea6f67c",
+      "bytes": 3724
+    },
+    "verification/results/vacuum-shift.json": {
+      "sha256": "7554b96f6baccc265df7d15902a91132150423f9a9795e5faccd11b560e95ce3",
+      "bytes": 1146
+    },
+    "verification/scripts/curved_replay.sh": {
+      "sha256": "d77714c6095091ebf76e0acab8301bb22825091ec7bcb9e2133b37a1a5ad770c",
+      "bytes": 1864
+    },
+    "whitepaper/figures/curved-optics.png": {
+      "sha256": "c157dee37629daa71395a47f01b9f4f62345580cbf465d71c8f5e5ae15814b51",
+      "bytes": 63598
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "sha256": "1d02efb4c97d3917c0bd56a06747cf92b26f0ae74a8a5eecc4c1b49ec7387ec6",
+      "bytes": 919965
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "sha256": "1a64bcf9cd715aa3c49d1b9efd46bead7ae3952bc119d933e0f3b91722cac2ba",
+      "bytes": 7552173
+    },
+    "whitepaper/pdf/journal.typ": {
+      "sha256": "c56eb915effaa75d7a30f6a30661c1d37e23d408b6861046d57ceb4a0389399b",
+      "bytes": 19365
+    },
+    "whitepaper/render-pdf.py": {
+      "sha256": "7123db284bc10bef67298f2c8b669be341f765e22fb685ccfbcd9e49033270ad",
+      "bytes": 10631
+    }
+  },
+  "book": "verification/results/curved-paper-audit.json",
+  "machine": "an unprivileged research worker"
+}

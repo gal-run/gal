@@ -1,0 +1,556 @@
+{
+ "tag": "planck_PR4_CamSpec+lowl+lensing_PR3+DESI_DR2_BAO",
+ "note": "BOBYQA best fits, nu fixed; Delta is relative to nu = 0; chi2 per likelihood excludes the Gaussian nuisance priors",
+ "points": [
+  {
+   "nu": -0.03,
+   "minuslogpost": 5490.1801,
+   "m2logpost": 10980.3602,
+   "chi2_total": 10986.235,
+   "chi2": {
+    "BAO": 12.293453,
+    "CMB": 10973.942,
+    "planck_2018_lowl.TT": 23.802007,
+    "planck_2018_lowl.EE_sroll2": 389.94668,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10549.67,
+    "planck_2018_lensing.native": 10.522991,
+    "bao.desi_dr2.desi_bao_all": 12.293453
+   },
+   "params": {
+    "ombh2": 0.022225673,
+    "omch2": 0.11728223,
+    "H0": 67.087866,
+    "logA": 3.0348582,
+    "ns": 0.96135386,
+    "tau_reio": 0.05679078,
+    "A_planck": 0.99966255,
+    "amp_143": 17.657711,
+    "amp_217": 11.496794,
+    "amp_143x217": 8.4244274,
+    "n_143": 1.0133999,
+    "n_217": 1.4310142,
+    "n_143x217": 1.6007447,
+    "calTE": 0.99581338,
+    "calEE": 0.9956781,
+    "rs_drag": 150.2293
+   },
+   "passes": {
+    "runs": 10980.7462,
+    "runs_tight": 10980.4284,
+    "runs_tight2": 10980.3602
+   },
+   "delta_m2logpost": 4.165599999998449,
+   "delta_chi2": {
+    "BAO": 0.37093299999999907,
+    "CMB": 3.5449999999982538,
+    "planck_2018_lowl.TT": 1.1188809999999982,
+    "planck_2018_lowl.EE_sroll2": -0.1149599999999964,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 2.8320000000003347,
+    "planck_2018_lensing.native": -0.29088899999999995,
+    "bao.desi_dr2.desi_bao_all": 0.37093299999999907
+   }
+  },
+  {
+   "nu": -0.01,
+   "minuslogpost": 5488.7598,
+   "m2logpost": 10977.5196,
+   "chi2_total": 10983.549,
+   "chi2": {
+    "BAO": 11.925893,
+    "CMB": 10971.623,
+    "planck_2018_lowl.TT": 23.276561,
+    "planck_2018_lowl.EE_sroll2": 389.99284,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10547.733,
+    "planck_2018_lensing.native": 10.620911,
+    "bao.desi_dr2.desi_bao_all": 11.925893
+   },
+   "params": {
+    "ombh2": 0.022292625,
+    "omch2": 0.11738356,
+    "H0": 67.860491,
+    "logA": 3.0364373,
+    "ns": 0.96435671,
+    "tau_reio": 0.055343152,
+    "A_planck": 1.0004327,
+    "amp_143": 18.4019,
+    "amp_217": 12.187503,
+    "amp_143x217": 9.1076035,
+    "n_143": 1.0146109,
+    "n_217": 1.4084402,
+    "n_143x217": 1.5394565,
+    "calTE": 0.99637253,
+    "calEE": 0.99745322,
+    "rs_drag": 148.63892
+   },
+   "passes": {
+    "runs": 10977.968,
+    "runs_tight": 10977.7056,
+    "runs_tight2": 10977.5196
+   },
+   "delta_m2logpost": 1.3249999999989086,
+   "delta_chi2": {
+    "BAO": 0.0033729999999998483,
+    "CMB": 1.2259999999987485,
+    "planck_2018_lowl.TT": 0.5934349999999995,
+    "planck_2018_lowl.EE_sroll2": -0.06880000000001019,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 0.8950000000004366,
+    "planck_2018_lensing.native": -0.19296899999999972,
+    "bao.desi_dr2.desi_bao_all": 0.0033729999999998483
+   }
+  },
+  {
+   "nu": 0.0,
+   "minuslogpost": 5488.0973,
+   "m2logpost": 10976.1946,
+   "chi2_total": 10982.319,
+   "chi2": {
+    "BAO": 11.92252,
+    "CMB": 10970.397,
+    "planck_2018_lowl.TT": 22.683126,
+    "planck_2018_lowl.EE_sroll2": 390.06164,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.838,
+    "planck_2018_lensing.native": 10.81388,
+    "bao.desi_dr2.desi_bao_all": 11.92252
+   },
+   "params": {
+    "ombh2": 0.022306239,
+    "omch2": 0.11745826,
+    "H0": 68.220714,
+    "logA": 3.037209,
+    "ns": 0.96738883,
+    "tau_reio": 0.055148655,
+    "A_planck": 1.0005984,
+    "amp_143": 18.401482,
+    "amp_217": 12.286279,
+    "amp_143x217": 9.1869272,
+    "n_143": 1.0081345,
+    "n_217": 1.4196695,
+    "n_143x217": 1.5518351,
+    "calTE": 0.99779385,
+    "calEE": 0.99842391,
+    "rs_drag": 147.85492
+   },
+   "passes": {
+    "runs": 10976.4152,
+    "runs_tight": 10976.3188,
+    "runs_tight2": 10976.1946
+   },
+   "delta_m2logpost": 0.0,
+   "delta_chi2": {
+    "BAO": 0.0,
+    "CMB": 0.0,
+    "planck_2018_lowl.TT": 0.0,
+    "planck_2018_lowl.EE_sroll2": 0.0,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+    "planck_2018_lensing.native": 0.0,
+    "bao.desi_dr2.desi_bao_all": 0.0
+   }
+  },
+  {
+   "nu": 0.01,
+   "minuslogpost": 5487.8391,
+   "m2logpost": 10975.6782,
+   "chi2_total": 10981.892,
+   "chi2": {
+    "BAO": 12.171882,
+    "CMB": 10969.72,
+    "planck_2018_lowl.TT": 22.663948,
+    "planck_2018_lowl.EE_sroll2": 390.12466,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.361,
+    "planck_2018_lensing.native": 10.57052,
+    "bao.desi_dr2.desi_bao_all": 12.171882
+   },
+   "params": {
+    "ombh2": 0.022327471,
+    "omch2": 0.11761771,
+    "H0": 68.564223,
+    "logA": 3.0376774,
+    "ns": 0.96814877,
+    "tau_reio": 0.05476572,
+    "A_planck": 1.0000056,
+    "amp_143": 18.507253,
+    "amp_217": 12.365903,
+    "amp_143x217": 9.2511939,
+    "n_143": 1.0136938,
+    "n_217": 1.4241623,
+    "n_143x217": 1.5355626,
+    "calTE": 0.99799808,
+    "calEE": 0.99960079,
+    "rs_drag": 147.03644
+   },
+   "passes": {
+    "runs": 10976.0348,
+    "runs_tight": 10975.7136,
+    "runs_tight2": 10975.6782
+   },
+   "delta_m2logpost": -0.5164000000004307,
+   "delta_chi2": {
+    "BAO": 0.24936199999999964,
+    "CMB": -0.6770000000014988,
+    "planck_2018_lowl.TT": -0.01917800000000014,
+    "planck_2018_lowl.EE_sroll2": 0.06301999999999452,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": -0.47699999999895226,
+    "planck_2018_lensing.native": -0.24335999999999913,
+    "bao.desi_dr2.desi_bao_all": 0.24936199999999964
+   }
+  },
+  {
+   "nu": 0.02,
+   "minuslogpost": 5487.6181,
+   "m2logpost": 10975.2362,
+   "chi2_total": 10981.409,
+   "chi2": {
+    "BAO": 12.060707,
+    "CMB": 10969.348,
+    "planck_2018_lowl.TT": 22.119041,
+    "planck_2018_lowl.EE_sroll2": 390.27238,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.184,
+    "planck_2018_lensing.native": 10.772341,
+    "bao.desi_dr2.desi_bao_all": 12.060707
+   },
+   "params": {
+    "ombh2": 0.022350965,
+    "omch2": 0.11766943,
+    "H0": 68.95436,
+    "logA": 3.0381634,
+    "ns": 0.97123319,
+    "tau_reio": 0.053949959,
+    "A_planck": 1.0005991,
+    "amp_143": 18.399361,
+    "amp_217": 12.334253,
+    "amp_143x217": 9.2366498,
+    "n_143": 1.0144962,
+    "n_217": 1.4315892,
+    "n_143x217": 1.5757316,
+    "calTE": 0.99841092,
+    "calEE": 1.0000457,
+    "rs_drag": 146.24097
+   },
+   "passes": {
+    "runs": 10975.889,
+    "runs_tight": 10975.5266,
+    "runs_tight2": 10975.2528,
+    "runs_tight3": 10975.2362
+   },
+   "delta_m2logpost": -0.9584000000013475,
+   "delta_chi2": {
+    "BAO": 0.13818700000000028,
+    "CMB": -1.0490000000008877,
+    "planck_2018_lowl.TT": -0.5640850000000022,
+    "planck_2018_lowl.EE_sroll2": 0.21073999999998705,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": -0.6540000000004511,
+    "planck_2018_lensing.native": -0.04153899999999844,
+    "bao.desi_dr2.desi_bao_all": 0.13818700000000028
+   }
+  },
+  {
+   "nu": 0.03,
+   "minuslogpost": 5488.1551,
+   "m2logpost": 10976.3102,
+   "chi2_total": 10982.375,
+   "chi2": {
+    "BAO": 11.918436,
+    "CMB": 10970.457,
+    "planck_2018_lowl.TT": 21.830682,
+    "planck_2018_lowl.EE_sroll2": 390.37822,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10547.44,
+    "planck_2018_lensing.native": 10.80819,
+    "bao.desi_dr2.desi_bao_all": 11.918436
+   },
+   "params": {
+    "ombh2": 0.022328665,
+    "omch2": 0.11769222,
+    "H0": 69.32173,
+    "logA": 3.0391421,
+    "ns": 0.97323194,
+    "tau_reio": 0.053567529,
+    "A_planck": 1.0008124,
+    "amp_143": 18.407813,
+    "amp_217": 12.561665,
+    "amp_143x217": 9.2333197,
+    "n_143": 0.99667243,
+    "n_217": 1.4044981,
+    "n_143x217": 1.4554939,
+    "calTE": 0.99832843,
+    "calEE": 1.002386,
+    "rs_drag": 145.50006
+   },
+   "passes": {
+    "runs": 10978.362,
+    "runs_tight": 10976.784,
+    "runs_tight2": 10976.3398,
+    "runs_tight3": 10976.3102
+   },
+   "delta_m2logpost": 0.11559999999917636,
+   "delta_chi2": {
+    "BAO": -0.004084000000000643,
+    "CMB": 0.05999999999949068,
+    "planck_2018_lowl.TT": -0.852444000000002,
+    "planck_2018_lowl.EE_sroll2": 0.31657999999998765,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 0.6020000000007713,
+    "planck_2018_lensing.native": -0.005689999999999529,
+    "bao.desi_dr2.desi_bao_all": -0.004084000000000643
+   }
+  },
+  {
+   "nu": 0.05,
+   "minuslogpost": 5487.1778,
+   "m2logpost": 10974.3556,
+   "chi2_total": 10979.684,
+   "chi2": {
+    "BAO": 12.42548,
+    "CMB": 10967.258,
+    "planck_2018_lowl.TT": 21.562808,
+    "planck_2018_lowl.EE_sroll2": 390.2582,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10545.462,
+    "planck_2018_lensing.native": 9.9753265,
+    "bao.desi_dr2.desi_bao_all": 12.42548
+   },
+   "params": {
+    "ombh2": 0.022459373,
+    "omch2": 0.11806446,
+    "H0": 70.113304,
+    "logA": 3.0484746,
+    "ns": 0.97632501,
+    "tau_reio": 0.054909117,
+    "A_planck": 1.0023251,
+    "amp_143": 18.935686,
+    "amp_217": 12.921333,
+    "amp_143x217": 9.6876054,
+    "n_143": 1.0297579,
+    "n_217": 1.4624212,
+    "n_143x217": 1.5761762,
+    "calTE": 0.99954252,
+    "calEE": 1.0024495,
+    "rs_drag": 143.73088
+   },
+   "passes": {
+    "runs": 10975.1972,
+    "runs_tight": 10974.954,
+    "runs_tight2": 10974.4212,
+    "runs_tight3": 10974.3556
+   },
+   "delta_m2logpost": -1.8389999999999418,
+   "delta_chi2": {
+    "BAO": 0.5029599999999999,
+    "CMB": -3.139000000001033,
+    "planck_2018_lowl.TT": -1.120318000000001,
+    "planck_2018_lowl.EE_sroll2": 0.19655999999997675,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": -1.3760000000002037,
+    "planck_2018_lensing.native": -0.8385534999999997,
+    "bao.desi_dr2.desi_bao_all": 0.5029599999999999
+   }
+  },
+  {
+   "nu": 0.07,
+   "minuslogpost": 5489.184,
+   "m2logpost": 10978.368,
+   "chi2_total": 10984.167,
+   "chi2": {
+    "BAO": 11.438317,
+    "CMB": 10972.729,
+    "planck_2018_lowl.TT": 21.073076,
+    "planck_2018_lowl.EE_sroll2": 391.27725,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10548.886,
+    "planck_2018_lensing.native": 11.492384,
+    "bao.desi_dr2.desi_bao_all": 11.438317
+   },
+   "params": {
+    "ombh2": 0.02253018,
+    "omch2": 0.11793754,
+    "H0": 71.059947,
+    "logA": 3.0367165,
+    "ns": 0.98037638,
+    "tau_reio": 0.05115943,
+    "A_planck": 0.99893815,
+    "amp_143": 19.187476,
+    "amp_217": 13.076211,
+    "amp_143x217": 10.021883,
+    "n_143": 1.0903339,
+    "n_217": 1.5366139,
+    "n_143x217": 1.6982606,
+    "calTE": 1.0016782,
+    "calEE": 1.0049788,
+    "rs_drag": 142.14352
+   },
+   "passes": {
+    "runs": 10985.1604,
+    "runs_tight": 10978.9668,
+    "runs_tight2": 10978.368
+   },
+   "delta_m2logpost": 2.173399999999674,
+   "delta_chi2": {
+    "BAO": -0.4842030000000008,
+    "CMB": 2.3319999999985157,
+    "planck_2018_lowl.TT": -1.610050000000001,
+    "planck_2018_lowl.EE_sroll2": 1.2156099999999697,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 2.048000000000684,
+    "planck_2018_lensing.native": 0.6785040000000002,
+    "bao.desi_dr2.desi_bao_all": -0.4842030000000008
+   }
+  },
+  {
+   "nu": 0.1,
+   "minuslogpost": 5492.0233,
+   "m2logpost": 10984.0466,
+   "chi2_total": 10988.178,
+   "chi2": {
+    "BAO": 12.189384,
+    "CMB": 10975.989,
+    "planck_2018_lowl.TT": 20.731824,
+    "planck_2018_lowl.EE_sroll2": 390.99165,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 10553.093,
+    "planck_2018_lensing.native": 11.172513,
+    "bao.desi_dr2.desi_bao_all": 12.189384
+   },
+   "params": {
+    "ombh2": 0.02263023,
+    "omch2": 0.11851313,
+    "H0": 72.259007,
+    "logA": 3.0401591,
+    "ns": 0.98512937,
+    "tau_reio": 0.052370988,
+    "A_planck": 0.99693664,
+    "amp_143": 20.146793,
+    "amp_217": 14.172422,
+    "amp_143x217": 11.022,
+    "n_143": 1.070591,
+    "n_217": 1.4524574,
+    "n_143x217": 1.5494796,
+    "calTE": 1.0026839,
+    "calEE": 1.0074195,
+    "rs_drag": 139.54687
+   },
+   "passes": {
+    "runs": 10987.0962,
+    "runs_tight": 10986.1596,
+    "runs_tight2": 10984.4732,
+    "runs_tight3": 10984.0466
+   },
+   "delta_m2logpost": 7.851999999998952,
+   "delta_chi2": {
+    "BAO": 0.266864,
+    "CMB": 5.591999999998734,
+    "planck_2018_lowl.TT": -1.9513020000000019,
+    "planck_2018_lowl.EE_sroll2": 0.9300099999999816,
+    "planck_NPIPE_highl_CamSpec.TTTEEE": 6.255000000001019,
+    "planck_2018_lensing.native": 0.3586330000000011,
+    "bao.desi_dr2.desi_bao_all": 0.266864
+   }
+  }
+ ],
+ "quadratic_fit": {
+  "c2": 961.7414965985779,
+  "c1": -84.46244897957722,
+  "c0": 0.4988911564617412,
+  "vertex": 0.043911201335441116,
+  "min_delta": -1.3555326447515776,
+  "nu_at_delta_1": 0.03224562673665566,
+  "nu_at_delta_4": 0.06449125347331132
+ },
+ "extra": {
+  "pantheonplus": {
+   "baseline": "own nu = 0 run",
+   "points": [
+    {
+     "nu": 0.0,
+     "minuslogpost": 6190.8815,
+     "m2logpost": 12381.763,
+     "chi2_total": 12387.853,
+     "chi2": {
+      "BAO": 12.052736,
+      "CMB": 10970.119,
+      "planck_2018_lowl.TT": 22.787283,
+      "planck_2018_lowl.EE_sroll2": 390.04376,
+      "planck_NPIPE_highl_CamSpec.TTTEEE": 10546.539,
+      "planck_2018_lensing.native": 10.74872,
+      "bao.desi_dr2.desi_bao_all": 12.052736,
+      "sn_pantheonplus": 1405.6806
+     },
+     "params": {
+      "ombh2": 0.022309337,
+      "omch2": 0.11746807,
+      "H0": 68.206785,
+      "logA": 3.037096,
+      "ns": 0.96688678,
+      "tau_reio": 0.055056031,
+      "A_planck": 1.0005623,
+      "amp_143": 18.500093,
+      "amp_217": 12.25426,
+      "amp_143x217": 9.203718,
+      "n_143": 1.011657,
+      "n_217": 1.4138486,
+      "n_143x217": 1.5541023,
+      "calTE": 0.99721799,
+      "calEE": 0.99805019,
+      "rs_drag": 147.84881
+     },
+     "passes": {
+      "runs_pp": 12382.1492,
+      "runs_pp_tight": 12381.763
+     },
+     "delta_m2logpost": 0.0,
+     "delta_chi2": {
+      "BAO": 0.0,
+      "CMB": 0.0,
+      "planck_2018_lowl.TT": 0.0,
+      "planck_2018_lowl.EE_sroll2": 0.0,
+      "planck_NPIPE_highl_CamSpec.TTTEEE": 0.0,
+      "planck_2018_lensing.native": 0.0,
+      "bao.desi_dr2.desi_bao_all": 0.0,
+      "sn_pantheonplus": 0.0
+     }
+    },
+    {
+     "nu": 0.02,
+     "minuslogpost": 6190.8792,
+     "m2logpost": 12381.7584,
+     "chi2_total": 12387.851,
+     "chi2": {
+      "BAO": 12.064461,
+      "CMB": 10970.135,
+      "planck_2018_lowl.TT": 21.984746,
+      "planck_2018_lowl.EE_sroll2": 390.27835,
+      "planck_NPIPE_highl_CamSpec.TTTEEE": 10547.046,
+      "planck_2018_lensing.native": 10.8263,
+      "bao.desi_dr2.desi_bao_all": 12.064461,
+      "sn_pantheonplus": 1405.6513
+     },
+     "params": {
+      "ombh2": 0.022300518,
+      "omch2": 0.11761818,
+      "H0": 68.91649,
+      "logA": 3.0383945,
+      "ns": 0.97182855,
+      "tau_reio": 0.054087679,
+      "A_planck": 1.0007861,
+      "amp_143": 18.361954,
+      "amp_217": 12.296951,
+      "amp_143x217": 9.2497699,
+      "n_143": 1.0040109,
+      "n_217": 1.3834677,
+      "n_143x217": 1.5388516,
+      "calTE": 0.99747814,
+      "calEE": 1.000228,
+      "rs_drag": 146.3103
+     },
+     "passes": {
+      "runs_pp": 12382.538,
+      "runs_pp_tight": 12381.7584
+     },
+     "delta_m2logpost": -0.004600000000209548,
+     "delta_chi2": {
+      "BAO": 0.011725000000000207,
+      "CMB": 0.01599999999962165,
+      "planck_2018_lowl.TT": -0.8025369999999974,
+      "planck_2018_lowl.EE_sroll2": 0.23458999999996877,
+      "planck_NPIPE_highl_CamSpec.TTTEEE": 0.5069999999996071,
+      "planck_2018_lensing.native": 0.07757999999999932,
+      "bao.desi_dr2.desi_bao_all": 0.011725000000000207,
+      "sn_pantheonplus": -0.029299999999921056
+     }
+    }
+   ]
+  }
+ }
+}

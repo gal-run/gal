@@ -1,0 +1,62 @@
+{
+  "cases": [
+    {
+      "e": 0,
+      "squared_rate": 0.858310546875,
+      "estimated": 0.8583106092708824,
+      "screens": [
+        {
+          "spacing": 0.08,
+          "mass_contrast": 0.0002448753679483162,
+          "reconstructed": 0.8507729261577035
+        },
+        {
+          "spacing": 0.04,
+          "mass_contrast": 6.08138470977182e-05,
+          "reconstructed": 0.8564387194522273
+        },
+        {
+          "spacing": 0.02,
+          "mass_contrast": 1.5178567479123828e-05,
+          "reconstructed": 0.8578433604648013
+        },
+        {
+          "spacing": 0.01,
+          "mass_contrast": 3.7930923579843068e-06,
+          "reconstructed": 0.8581937970693622
+        }
+      ],
+      "largest_solver_difference": 3.9968028886505635e-15
+    },
+    {
+      "e": 0.04,
+      "squared_rate": 0.8508714843749998,
+      "estimated": 0.8508715458240824,
+      "screens": [
+        {
+          "spacing": 0.08,
+          "mass_contrast": 0.0002470861703815497,
+          "reconstructed": 0.8431606391066956
+        },
+        {
+          "spacing": 0.04,
+          "mass_contrast": 6.134987582534501e-05,
+          "reconstructed": 0.8489558068806478
+        },
+        {
+          "spacing": 0.02,
+          "mass_contrast": 1.531154267386814e-05,
+          "reconstructed": 0.8503933020123237
+        },
+        {
+          "spacing": 0.01,
+          "mass_contrast": 3.826271805673631e-06,
+          "reconstructed": 0.8507519848711427
+        }
+      ],
+      "largest_solver_difference": 6.661338147750939e-15
+    }
+  ],
+  "ideal_total_contrast_sigma_at_spacing_004": 1.786762425422713e-07,
+  "mode": "Canonical scalar probes with prescribed dimensionless pole masses. No neutrino identification."
+}

@@ -1,0 +1,168 @@
+{
+  "near": 26,
+  "far": 10,
+  "excluded": [
+    "1995D"
+  ],
+  "cases": [
+    {
+      "delta_mag": 0.20634854867449803,
+      "se_mag": 0.07007236351479902,
+      "z_stat": 2.9447921880202883,
+      "near_intercept": 43.32408482054804,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.0,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.20634854867449803,
+      "se_mag": 0.07287068085691349,
+      "z_stat": 2.8317088059006523,
+      "near_intercept": 43.32408482054804,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.02,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.20634854867449803,
+      "se_mag": 0.0860821475600495,
+      "z_stat": 2.397111997357555,
+      "near_intercept": 43.32408482054804,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.05,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.20634854867449803,
+      "se_mag": 0.12210706829889144,
+      "z_stat": 1.6898984763879668,
+      "near_intercept": 43.32408482054804,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.1,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.1978338292738897,
+      "se_mag": 0.07205296686217853,
+      "z_stat": 2.7456722171108137,
+      "near_intercept": 43.33263017396471,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.0,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.1978338292738897,
+      "se_mag": 0.07477720263317021,
+      "z_stat": 2.6456436227547933,
+      "near_intercept": 43.33263017396471,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.02,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.1978338292738897,
+      "se_mag": 0.08770193859683034,
+      "z_stat": 2.2557520670476907,
+      "near_intercept": 43.33263017396471,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.05,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.1978338292738897,
+      "se_mag": 0.1232543306891981,
+      "z_stat": 1.6050862324079596,
+      "near_intercept": 43.33263017396471,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.1,
+      "reference": "flat"
+    },
+    {
+      "delta_mag": 0.14671078043156882,
+      "se_mag": 0.07007236351479902,
+      "z_stat": 2.0937038951252736,
+      "near_intercept": 43.323109028994956,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.0,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.14671078043156882,
+      "se_mag": 0.07287068085691349,
+      "z_stat": 2.013303275149101,
+      "near_intercept": 43.323109028994956,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.02,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.14671078043156882,
+      "se_mag": 0.0860821475600495,
+      "z_stat": 1.7043113420146234,
+      "near_intercept": 43.323109028994956,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.05,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.14671078043156882,
+      "se_mag": 0.12210706829889144,
+      "z_stat": 1.2014929395606557,
+      "near_intercept": 43.323109028994956,
+      "pec_km_s": 0.0,
+      "diff_systematic_mag": 0.1,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.13840076328231987,
+      "se_mag": 0.07205751792760284,
+      "z_stat": 1.9206984539957785,
+      "near_intercept": 43.33144318484966,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.0,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.13840076328231987,
+      "se_mag": 0.0747815879069628,
+      "z_stat": 1.8507331437586871,
+      "near_intercept": 43.33144318484966,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.02,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.13840076328231987,
+      "se_mag": 0.08770567763769234,
+      "z_stat": 1.578013727389991,
+      "near_intercept": 43.33144318484966,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.05,
+      "reference": "milne"
+    },
+    {
+      "delta_mag": 0.13840076328231987,
+      "se_mag": 0.12325699124141724,
+      "z_stat": 1.122863392075191,
+      "near_intercept": 43.33144318484966,
+      "pec_km_s": 300.0,
+      "diff_systematic_mag": 0.1,
+      "reference": "milne"
+    }
+  ],
+  "loo_delta_minmax": [
+    0.16507235989572422,
+    0.22721644674916064
+  ],
+  "unconfirmed_redshift_note": "Table 5 includes SN 1997ck. The leave-one-out check removes it explicitly.",
+  "without_1997ck": {
+    "delta_mag": 0.1870010021127797,
+    "se_mag": 0.0733541557942691,
+    "z_stat": 2.54928981307136,
+    "near_intercept": 43.33263017396471,
+    "pec_km_s": 300.0,
+    "diff_systematic_mag": 0,
+    "reference": "flat"
+  },
+  "conventions": "Quoted two-decimal high-z redshifts; published diagonal MLCS errors, supplemental coherent high-minus-low magnitude uncertainty. No full historical covariance supplied."
+}

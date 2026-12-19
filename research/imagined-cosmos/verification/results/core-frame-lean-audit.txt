@@ -1,0 +1,8 @@
+'MaterialFrame.radial_pressure_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.invariant_vacuum_shift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.current_discriminant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.both_frames' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.vacuum_degeneracy' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.normalized_root_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.no_large_frame' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MaterialFrame.split_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

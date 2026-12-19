@@ -1,0 +1,112 @@
+{
+  "assumptions": "Bound uses comoving momentum and per-state Pauli occupation, fixed total comoving relativistic energy, three active species with shared fixed endpoint flavour weights. It bounds the mass-weighted number exactly and gives a conservative pressure ceiling.",
+  "energy_unit_one_species_eV4": 4.546771905631306e-16,
+  "fixed_mass_tests": [
+    {
+      "LP_fraction_500": 0.9999973584961731,
+      "LP_fraction_80": 0.9999180878522143,
+      "endpoint": [
+        0.47147401051052834,
+        0.3300318073573698,
+        0.9429480210210567
+      ],
+      "fermi_momenta": [
+        0.0002364074152460076,
+        0.0001654851906722053,
+        0.0004728148304920152
+      ],
+      "limit_eV4": 3.627102445993671e-12
+    },
+    {
+      "LP_fraction_500": 0.999997451547495,
+      "LP_fraction_80": 0.9999180878522144,
+      "endpoint": [
+        0.28090738458663594,
+        0.7022684614665898,
+        0.0
+      ],
+      "fermi_momenta": [
+        0.0001914747574709694,
+        0.00047868689367742344,
+        0.0
+      ],
+      "limit_eV4": 2.668177928396712e-12
+    },
+    {
+      "LP_fraction_500": 0.9999974509418152,
+      "LP_fraction_80": 0.9999180878522141,
+      "endpoint": [
+        0.0,
+        0.0,
+        3.051427861615295
+      ],
+      "fermi_momenta": [
+        0.0,
+        0.0,
+        0.00048172151088694907
+      ],
+      "limit_eV4": 1.1520470777987769e-11
+    },
+    {
+      "LP_fraction_500": 0.9999974509418174,
+      "LP_fraction_80": 0.9999180878522146,
+      "endpoint": [
+        0.45,
+        0.45,
+        0.45
+      ],
+      "fermi_momenta": [
+        0.00036602919451790604,
+        0.00036602919451790604,
+        0.00036602919451790604
+      ],
+      "limit_eV4": 2.2359389777407443e-12
+    }
+  ],
+  "max_thermal_number_for_comparison": 8.606597873638466e-13,
+  "minimum_relativistic_species_equivalent_at_045_eV": 8.493755832216362,
+  "rows": [
+    {
+      "empty_beta_required_eV": 1.1261139449537738,
+      "max_pressure_fraction_at_045_eV": 0.39960432247242283,
+      "minimum_excess_fraction": 0.6003956775275772,
+      "relativistic_species_equivalent": 2.5
+    },
+    {
+      "empty_beta_required_eV": 0.9821920214567391,
+      "max_pressure_fraction_at_045_eV": 0.45815888356798307,
+      "minimum_excess_fraction": 0.5418411164320169,
+      "relativistic_species_equivalent": 3.0
+    },
+    {
+      "empty_beta_required_eV": 0.9715247231642209,
+      "max_pressure_fraction_at_045_eV": 0.4631894477521543,
+      "minimum_excess_fraction": 0.5368105522478457,
+      "relativistic_species_equivalent": 3.044
+    },
+    {
+      "empty_beta_required_eV": 0.8749561935295117,
+      "max_pressure_fraction_at_045_eV": 0.5143114630513462,
+      "minimum_excess_fraction": 0.48568853694865377,
+      "relativistic_species_equivalent": 3.5
+    },
+    {
+      "empty_beta_required_eV": 0.7915755101507963,
+      "max_pressure_fraction_at_045_eV": 0.5684865110522107,
+      "minimum_excess_fraction": 0.4315134889477893,
+      "relativistic_species_equivalent": 4.0
+    },
+    {
+      "empty_beta_required_eV": 0.5840148701076298,
+      "max_pressure_fraction_at_045_eV": 0.7705283256179217,
+      "minimum_excess_fraction": 0.22947167438207827,
+      "relativistic_species_equivalent": 6.0
+    },
+    {
+      "empty_beta_required_eV": 0.398141403432774,
+      "max_pressure_fraction_at_045_eV": 1.1302517048468241,
+      "minimum_excess_fraction": 0,
+      "relativistic_species_equivalent": 10.0
+    }
+  ]
+}

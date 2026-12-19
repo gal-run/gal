@@ -1,0 +1,60 @@
+{
+  "cases": [
+    {
+      "script": "tensor_geometry.py",
+      "result": "tensor-geometry.json",
+      "identical_bytes": true,
+      "sha256": "3e6a556d5ac0e08638a1d22118feefe59525decebb05691bf1a2e33d0138774b",
+      "bytes": 570
+    },
+    {
+      "script": "tensor_modes.py",
+      "result": "tensor-modes.json",
+      "identical_bytes": true,
+      "sha256": "b92ebad29cfabac7795bdadad614fea9dc2a7b69df6a046ae75227985bb0aa53",
+      "bytes": 5737
+    },
+    {
+      "script": "tensor_spectrum.py",
+      "result": "tensor-spectrum.json",
+      "identical_bytes": true,
+      "sha256": "4bd5412b97a3b67b17ad403a52d7fef26f8eef1eb145597fadceed8eb3e4b207",
+      "bytes": 2629
+    },
+    {
+      "script": "tensor_projection.py",
+      "result": "tensor-projection.json",
+      "identical_bytes": true,
+      "sha256": "4a57f830ef9bceb23d6e9100296d719c16e838d36296988bc53e1f7efe4b0666",
+      "bytes": 3422
+    },
+    {
+      "script": "tensor_response.py",
+      "result": "tensor-response.json",
+      "identical_bytes": true,
+      "sha256": "7dcc371caeaa95397ff7be54e096621e7bd833b648c436498a84493a08896356",
+      "bytes": 17354
+    },
+    {
+      "script": "tensor_enclosure.py",
+      "result": "tensor-enclosure.json",
+      "identical_bytes": true,
+      "sha256": "46c2c90410e3068809c067e3b6bda98bff45c9280ba7d57637662d022dbee418",
+      "bytes": 2072
+    },
+    {
+      "script": "tensor_exchange.py",
+      "result": "tensor-exchange.json",
+      "identical_bytes": true,
+      "sha256": "9e056a8d9ae190f9f7a919682a443cda04cc681c9c6956b77fd7d02068684177",
+      "bytes": 4269
+    },
+    {
+      "script": "tensor_ricci.py",
+      "result": "tensor-ricci.json",
+      "identical_bytes": true,
+      "sha256": "8962773cd391d7e8685cb328df3a9bb495c0cb91d176ac6946706a12a10a244e",
+      "bytes": 2548
+    }
+  ]
+}

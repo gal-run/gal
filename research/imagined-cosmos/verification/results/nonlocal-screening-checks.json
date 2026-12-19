@@ -1,0 +1,351 @@
+{
+ "mpmath": "1.3.0",
+ "dps": 30,
+ "all_agree": true,
+ "comparisons": 42,
+ "integrator_error": "2.66e-14",
+ "green_reconstruction_relative": {
+  "X": "5.98e-11",
+  "Y": "3.86e-15",
+  "U": "5.43e-13",
+  "V": "3.51e-14"
+ },
+ "checks": [
+  {
+   "name": "F today",
+   "check": "0.701973937869758",
+   "main": 0.7019739378698264,
+   "relative_difference": "9.76e-14",
+   "tolerance": 1e-08,
+   "agree": true
+  },
+  {
+   "name": "Y_s at moon_orbit (X_s = 2 Psi)",
+   "check": "-1.39811050637071e-9",
+   "main": -1.3981105063707085e-09,
+   "relative_difference": "5.07e-17",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "Y_s at sun_surface (X_s = 2 Psi)",
+   "check": "-1.44290946758393e-9",
+   "main": -1.4429094675839265e-09,
+   "relative_difference": "7.38e-17",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "Y_s at neutron_star (X_s = 2 Psi)",
+   "check": "-0.118711838815428",
+   "main": -0.11871183881542821,
+   "relative_difference": "2.79e-17",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "gamma (b_unscreened)",
+   "check": "0.598688429996137",
+   "main": 0.5986884299961638,
+   "relative_difference": "4.4e-14",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "dln G_Psi/dN (b_unscreened)",
+   "check": "0.925593352762813",
+   "main": 0.9255933527670956,
+   "relative_difference": "4.63e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "-dln F/dN (b_unscreened)",
+   "check": "0.714791695578203",
+   "main": 0.7147916955776249,
+   "relative_difference": "8.09e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "gamma (b_forced)",
+   "check": "0.676881030706594",
+   "main": 0.6768810307066054,
+   "relative_difference": "1.64e-14",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "dln G_Psi/dN (b_forced)",
+   "check": "-1.26959847182149",
+   "main": -1.2695984718422981,
+   "relative_difference": "1.64e-11",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "-dln F/dN (b_forced)",
+   "check": "-1.41447701330824",
+   "main": -1.4144770133318607,
+   "relative_difference": "1.67e-11",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value X, 1 Mpc",
+   "check": "1.43269485427411e-8",
+   "main": 1.4326948542741124e-08,
+   "relative_difference": "1.99e-15",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate X, 1 Mpc",
+   "check": "1.25509327235916e-7",
+   "main": 1.2550932723706624e-07,
+   "relative_difference": "9.17e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value Y, 1 Mpc",
+   "check": "1.45556633371027e-8",
+   "main": 1.455566333710269e-08,
+   "relative_difference": "2.64e-15",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate Y, 1 Mpc",
+   "check": "1.41128881533265e-7",
+   "main": 1.4112888153450456e-07,
+   "relative_difference": "8.78e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value U, 1 Mpc",
+   "check": "6.41688898532836e-7",
+   "main": 6.416888985329015e-07,
+   "relative_difference": "1.02e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate U, 1 Mpc",
+   "check": "8.31278707907405e-7",
+   "main": 8.312787077916789e-07,
+   "relative_difference": "1.39e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value V, 1 Mpc",
+   "check": "5.3605160391489e-7",
+   "main": 5.360516039149569e-07,
+   "relative_difference": "1.25e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate V, 1 Mpc",
+   "check": "7.00772787721162e-7",
+   "main": 7.007727876423463e-07,
+   "relative_difference": "1.12e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value X, 3 Mpc",
+   "check": "1.28855605469727e-7",
+   "main": 1.2885560546972768e-07,
+   "relative_difference": "2.19e-15",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate X, 3 Mpc",
+   "check": "1.12834436566179e-6",
+   "main": 1.128344365659497e-06,
+   "relative_difference": "2.03e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value Y, 3 Mpc",
+   "check": "1.30904109272849e-7",
+   "main": 1.3090410927284857e-07,
+   "relative_difference": "2.59e-16",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate Y, 3 Mpc",
+   "check": "1.26862373039804e-6",
+   "main": 1.2686237303945142e-06,
+   "relative_difference": "2.78e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value U, 3 Mpc",
+   "check": "5.76490243312102e-6",
+   "main": 5.764902433121596e-06,
+   "relative_difference": "9.96e-14",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate U, 3 Mpc",
+   "check": "7.46640901268172e-6",
+   "main": 7.466409011610955e-06,
+   "relative_difference": "1.43e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value V, 3 Mpc",
+   "check": "4.81654164162386e-6",
+   "main": 4.816541641624447e-06,
+   "relative_difference": "1.23e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate V, 3 Mpc",
+   "check": "6.29494304812358e-6",
+   "main": 6.294943047388304e-06,
+   "relative_difference": "1.17e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value X, 10 Mpc",
+   "check": "1.42835729006665e-6",
+   "main": 1.4283572900667064e-06,
+   "relative_difference": "4.08e-14",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate X, 10 Mpc",
+   "check": "1.24891086017503e-5",
+   "main": 1.248910860168844e-05,
+   "relative_difference": "4.95e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value Y, 10 Mpc",
+   "check": "1.45073445242876e-6",
+   "main": 1.4507344524287968e-06,
+   "relative_difference": "2.76e-14",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate Y, 10 Mpc",
+   "check": "1.40362777480985e-5",
+   "main": 1.4036277748031852e-05,
+   "relative_difference": "4.75e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value U, 10 Mpc",
+   "check": "6.36560164152543e-5",
+   "main": 6.365601641526294e-05,
+   "relative_difference": "1.37e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate U, 10 Mpc",
+   "check": "8.23762140756855e-5",
+   "main": 8.237621406387119e-05,
+   "relative_difference": "1.43e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value V, 10 Mpc",
+   "check": "5.32104734605571e-5",
+   "main": 5.3210473460565486e-05,
+   "relative_difference": "1.58e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate V, 10 Mpc",
+   "check": "6.94792070681615e-5",
+   "main": 6.947920705998829e-05,
+   "relative_difference": "1.18e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value X, 30 Mpc",
+   "check": "1.27692056260882e-5",
+   "main": 1.2769205626088779e-05,
+   "relative_difference": "4.46e-14",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate X, 30 Mpc",
+   "check": "0.000111178217653693",
+   "main": 0.00011117821765336094,
+   "relative_difference": "2.99e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value Y, 30 Mpc",
+   "check": "1.2960890392116e-5",
+   "main": 1.2960890392116023e-05,
+   "relative_difference": "3.18e-16",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate Y, 30 Mpc",
+   "check": "0.00012481070435645",
+   "main": 0.00012481070435611404,
+   "relative_difference": "2.69e-12",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value U, 30 Mpc",
+   "check": "0.000562811195654255",
+   "main": 0.000562811195654328,
+   "relative_difference": "1.3e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate U, 30 Mpc",
+   "check": "0.000726623538970351",
+   "main": 0.0007266235388679261,
+   "relative_difference": "1.41e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps value V, 30 Mpc",
+   "check": "0.000471119533464852",
+   "main": 0.00047111953346492316,
+   "relative_difference": "1.51e-13",
+   "tolerance": 1e-06,
+   "agree": true
+  },
+  {
+   "name": "eps rate V, 30 Mpc",
+   "check": "0.000613558407576082",
+   "main": 0.0006135584075059092,
+   "relative_difference": "1.14e-10",
+   "tolerance": 1e-06,
+   "agree": true
+  }
+ ]
+}

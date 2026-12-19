@@ -1,0 +1,114 @@
+{
+  "relational_end": 0.2621510686562876,
+  "volume_ratio": 1.6,
+  "charge": 1.224744871391589,
+  "radial_cartesian_error": 4.1808778661334145e-11,
+  "background": "r''=Q\u00b2/r\u00b3+1.5 r+4.5 r\u2075-0.6 r\u2077",
+  "coordinates": "dimensionless relational rods; physical lengths and stress are uncalibrated",
+  "rows": [
+    {
+      "k": 2,
+      "spatial_coefficient": 0.25,
+      "tangent_cartesian": [
+        1.8441823281526855,
+        0.08109688500512532
+      ],
+      "volume_mode_today": 4.543571216192431,
+      "checks": [
+        {
+          "grid": 24,
+          "epsilon": 0.0001,
+          "abs_error": 1.6344189779360363e-08
+        },
+        {
+          "grid": 48,
+          "epsilon": 0.0001,
+          "abs_error": 1.6343854047917716e-08
+        },
+        {
+          "grid": 48,
+          "epsilon": 5e-05,
+          "abs_error": 4.0874201800988885e-09
+        }
+      ]
+    },
+    {
+      "k": 2,
+      "spatial_coefficient": 1.0,
+      "tangent_cartesian": [
+        1.714131724642436,
+        0.07796240407630031
+      ],
+      "volume_mode_today": 4.224950182209841,
+      "checks": [
+        {
+          "grid": 24,
+          "epsilon": 0.0001,
+          "abs_error": 1.5197547886813823e-08
+        },
+        {
+          "grid": 48,
+          "epsilon": 0.0001,
+          "abs_error": 1.5196553349028363e-08
+        },
+        {
+          "grid": 48,
+          "epsilon": 5e-05,
+          "abs_error": 3.8026581883343624e-09
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "spatial_coefficient": 0.25,
+      "tangent_cartesian": [
+        1.506361741389952,
+        0.07288797957922712
+      ],
+      "volume_mode_today": 3.7158722261979102,
+      "checks": [
+        {
+          "grid": 24,
+          "epsilon": 0.0001,
+          "abs_error": 1.7870380952800247e-08
+        },
+        {
+          "grid": 48,
+          "epsilon": 0.0001,
+          "abs_error": 1.347621081393413e-08
+        },
+        {
+          "grid": 48,
+          "epsilon": 5e-05,
+          "abs_error": 3.373042289922523e-09
+        }
+      ]
+    },
+    {
+      "k": 6,
+      "spatial_coefficient": 1.0,
+      "tangent_cartesian": [
+        0.563936313716655,
+        0.0485346588794367
+      ],
+      "volume_mode_today": 1.4058168472162744,
+      "checks": [
+        {
+          "grid": 24,
+          "epsilon": 0.0001,
+          "abs_error": 9.431340486365514e-09
+        },
+        {
+          "grid": 48,
+          "epsilon": 0.0001,
+          "abs_error": 7.21318427210349e-09
+        },
+        {
+          "grid": 48,
+          "epsilon": 5e-05,
+          "abs_error": 1.800870119694764e-09
+        }
+      ]
+    }
+  ]
+}

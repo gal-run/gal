@@ -1,0 +1,22 @@
+{
+  "results": [
+    "tides",
+    "weyl",
+    "flight",
+    "gamma",
+    "matching",
+    "mixing"
+  ],
+  "verified_original_FITS": 3,
+  "verified_selection_arrays": 12,
+  "python": "3.12.3",
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "mpmath": "1.3.0"
+  },
+  "astropy": "8.0.3",
+  "rtol": 1e-07,
+  "atol": 3e-12,
+  "network_used": false
+}

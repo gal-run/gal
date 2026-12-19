@@ -1,0 +1,298 @@
+{
+  "inputs": "bounce-mixture.json",
+  "units": "synthetic; no late acceleration input",
+  "pure_sextic": {
+    "sextic": "1/2",
+    "octic": "0",
+    "local_coefficients": [
+      [
+        "4/9",
+        "4/9",
+        "2/27",
+        "0"
+      ],
+      [
+        "16/9",
+        "64/9",
+        "32/27",
+        "0"
+      ]
+    ],
+    "bounce_slopes": [
+      "10/9",
+      "112/9"
+    ],
+    "mean_coefficients": [
+      "4/3",
+      "44/9",
+      "22/27",
+      "0"
+    ],
+    "volume_jets": [
+      "39",
+      "-5396",
+      "4890066"
+    ],
+    "curvature_jets": [
+      "78",
+      "-15862",
+      "15509648"
+    ],
+    "homogeneous_inferred": [
+      "3850/1053",
+      "748/351"
+    ],
+    "clock_covariance": "2992/81",
+    "signed_null": "0",
+    "excess_second_clock_moment": "8/9",
+    "trajectory": {
+      "times": [
+        0.01,
+        0.03,
+        0.06
+      ],
+      "volume_scalar_clock": [
+        1.0019477584345517,
+        1.0173726848875835,
+        1.0675678414747503
+      ],
+      "volume_proper_ode": [
+        1.0019477584346617,
+        1.0173726848876226,
+        1.06756784147479
+      ],
+      "max_volume_error": 1.099120794378905e-13,
+      "max_scaled_energy_drift": 1.1723955140041653e-13
+    }
+  },
+  "positive_octic": {
+    "sextic": "225957/1984",
+    "octic": "114213/1984",
+    "local_coefficients": [
+      [
+        "4/9",
+        "4/9",
+        "75319/4464",
+        "38071/5952"
+      ],
+      [
+        "16/9",
+        "64/9",
+        "75319/279",
+        "38071/186"
+      ]
+    ],
+    "bounce_slopes": [
+      "7232/279",
+      "11/279"
+    ],
+    "mean_coefficients": [
+      "4/3",
+      "44/9",
+      "828509/4464",
+      "2474615/17856"
+    ],
+    "volume_jets": [
+      "39",
+      "-5396",
+      "4302889692483/953312"
+    ],
+    "curvature_jets": [
+      "78",
+      "-15862",
+      "7033897870979/476656"
+    ],
+    "homogeneous_inferred": [
+      "3850/1053",
+      "748/351"
+    ],
+    "clock_covariance": "-211816/2511",
+    "signed_null": "304568/2511",
+    "excess_second_clock_moment": "8/9",
+    "trajectory": {
+      "times": [
+        0.01,
+        0.03,
+        0.06
+      ],
+      "volume_scalar_clock": [
+        1.0019477578881328,
+        1.0173721566661893,
+        1.0675117635885671
+      ],
+      "volume_proper_ode": [
+        1.0019477578885565,
+        1.0173721566661476,
+        1.067511763588582
+      ],
+      "max_volume_error": 4.2366110619695974e-13,
+      "max_scaled_energy_drift": 2.1402392120325403e-14
+    }
+  },
+  "common_clock_control": {
+    "sextic": "1/2",
+    "octic": "0",
+    "local_coefficients": [
+      [
+        "4/9",
+        "4/9",
+        "2/27",
+        "0"
+      ],
+      [
+        "4/9",
+        "4/9",
+        "8/27",
+        "0"
+      ]
+    ],
+    "bounce_slopes": [
+      "10/9",
+      "16/9"
+    ],
+    "mean_coefficients": [
+      "4/9",
+      "4/9",
+      "2/9",
+      "0"
+    ],
+    "volume_jets": [
+      "7",
+      "-84",
+      "9426"
+    ],
+    "curvature_jets": [
+      "14",
+      "-994/3",
+      "39824"
+    ],
+    "homogeneous_inferred": [
+      "2/9",
+      "0"
+    ],
+    "clock_covariance": "0",
+    "signed_null": "0",
+    "excess_second_clock_moment": "0",
+    "scalar_slice_inferred": [
+      "26/189",
+      "-4/63"
+    ],
+    "scalar_slice_curvature": [
+      "14",
+      "-946/3",
+      "111904/3"
+    ],
+    "pure_sextic_fourth_curvature_gap": "960",
+    "lower_bound": "816"
+  },
+  "proper_volume_difference": [
+    -5.464189101189731e-10,
+    -5.282213941804059e-07,
+    -5.60778861831146e-05
+  ],
+  "second_constraint": {
+    "linear": "13844/243",
+    "quadratic": "-7936/8019",
+    "roots": [
+      "0",
+      "114213/1984"
+    ]
+  },
+  "curvature_fourth_difference": "-358868906109/476656",
+  "half_separation_precision": "358868906109/953312",
+  "dimensionless_shape": {
+    "pure": 32.682715487449215,
+    "octic": 31.096190346144468,
+    "half_separation": 0.7932625706523732
+  },
+  "mild_clock_contrasts": [
+    {
+      "contrast": "1/10",
+      "apparent_octic": "5590459/344205000",
+      "scaled_by_contrast_squared": "5590459/3442050"
+    },
+    {
+      "contrast": "1/100",
+      "apparent_octic": "4547830145089/30404020050000000",
+      "scaled_by_contrast_squared": "4547830145089/3040402005000"
+    },
+    {
+      "contrast": "1/1000",
+      "apparent_octic": "4454678230114500889/3004004002000500000000000",
+      "scaled_by_contrast_squared": "4454678230114500889/3004004002000500000"
+    }
+  ],
+  "random_families": 120,
+  "structured_grid": {
+    "2": {
+      "cases": 90,
+      "distinct_regular_partner": 14,
+      "split_by_fourth_curvature": 14
+    },
+    "3": {
+      "cases": 90,
+      "distinct_regular_partner": 0,
+      "split_by_fourth_curvature": 0
+    },
+    "4": {
+      "cases": 90,
+      "distinct_regular_partner": 0,
+      "split_by_fourth_curvature": 0
+    },
+    "5": {
+      "cases": 90,
+      "distinct_regular_partner": 0,
+      "split_by_fourth_curvature": 0
+    },
+    "6": {
+      "cases": 90,
+      "distinct_regular_partner": 0,
+      "split_by_fourth_curvature": 0
+    }
+  },
+  "decic_family": {
+    "A": "1",
+    "B": "1",
+    "C": "1",
+    "D": "1/10",
+    "fixed_volume_ratio": "2",
+    "cases": [
+      {
+        "decic": "0",
+        "sextic_coefficient": "1",
+        "octic_coefficient": "1/10",
+        "rate_squared": "7/8",
+        "direct": 0.8750000000004083
+      },
+      {
+        "decic": "1/100",
+        "sextic_coefficient": "59/60",
+        "octic_coefficient": "3/40",
+        "rate_squared": "4169/4800",
+        "direct": 0.8685416666670491
+      },
+      {
+        "decic": "1/50",
+        "sextic_coefficient": "29/30",
+        "octic_coefficient": "1/20",
+        "rate_squared": "2069/2400",
+        "direct": 0.8620833333330964
+      },
+      {
+        "decic": "3/100",
+        "sextic_coefficient": "19/20",
+        "octic_coefficient": "1/40",
+        "rate_squared": "1369/1600",
+        "direct": 0.8556249999993853
+      },
+      {
+        "decic": "1/25",
+        "sextic_coefficient": "14/15",
+        "octic_coefficient": "0",
+        "rate_squared": "1019/1200",
+        "direct": 0.8491666666661963
+      }
+    ],
+    "separation_per_decic_unit": "31/48"
+  }
+}

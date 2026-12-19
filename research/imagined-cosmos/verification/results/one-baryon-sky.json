@@ -1,0 +1,103 @@
+{
+  "cold_per_baryon": 5.574330563250231,
+  "conditions": {
+    "baryon": 0.02166,
+    "cold_coefficient": 0.0,
+    "curvature": 0.002796110200219157,
+    "matter": 0.1424,
+    "original_benchmark": "verification/results/causal-past.json, same_curvature construction; this is a conditional test, not independent curvature data",
+    "radiation": 4.18e-05,
+    "vacua": [
+      0.04,
+      0.3
+    ]
+  },
+  "finite_fixed_clock_flux": [
+    {
+      "clock_quadratic": 0,
+      "four_volume": 3.9630002487425955,
+      "lower_conformal_fraction": 0.0,
+      "signed_endpoint_count": 3.9630002487425933
+    },
+    {
+      "clock_quadratic": 0.17,
+      "four_volume": 4.234782258330233,
+      "lower_conformal_fraction": 0.0,
+      "signed_endpoint_count": 4.2347822583302275
+    },
+    {
+      "clock_quadratic": 0,
+      "four_volume": 3.344047028715165,
+      "lower_conformal_fraction": 0.23,
+      "signed_endpoint_count": 3.344047028715156
+    },
+    {
+      "clock_quadratic": 0.17,
+      "four_volume": 3.6135467834293666,
+      "lower_conformal_fraction": 0.23,
+      "signed_endpoint_count": 3.613546783429355
+    }
+  ],
+  "meaning": "conditional benchmark comparisons, no likelihood or global exclusion",
+  "prescriptions": {
+    "direct": {
+      "absolute_gap_zeta_b": 0.01542451118036764,
+      "conditional_sigma_zeta_b_3sigma": 0.005141503726789213,
+      "conditional_sigma_zeta_c_if_only_uncertainty": 0.0009223535756356993,
+      "histories": [
+        {
+          "conditional_zeta_b_at_zeta_c_zero": 0.2472850559605145,
+          "constructed_clock_alpha": 0.7527149440394855,
+          "no_added_phase_action_gradient_at_fixed_K": -0.0054298211026963345,
+          "no_added_phase_required_K_at_same_L": 0.01121157525369899,
+          "no_added_phase_required_Omega_k_at_same_L": -0.06547661354944981,
+          "tide_in_Hunit_squared": -0.0312418,
+          "unreduced_or_independent_zeta": 0.24728505602781217,
+          "vacuum": 0.04,
+          "value_zeta_c_to_compensate_zeta_b_one": -0.13503234792028537
+        },
+        {
+          "conditional_zeta_b_at_zeta_c_zero": 0.23186054478014687,
+          "constructed_clock_alpha": 0.7681394552198532,
+          "no_added_phase_action_gradient_at_fixed_K": -0.002333682898899332,
+          "no_added_phase_required_K_at_same_L": 0.01197907906831987,
+          "no_added_phase_required_Omega_k_at_same_L": -0.02782837743159901,
+          "tide_in_Hunit_squared": 0.2287582,
+          "unreduced_or_independent_zeta": 0.2318605446700505,
+          "vacuum": 0.3,
+          "value_zeta_c_to_compensate_zeta_b_one": -0.13779940864719245
+        }
+      ]
+    },
+    "leading": {
+      "absolute_gap_zeta_b": 0.0349087773237432,
+      "conditional_sigma_zeta_b_3sigma": 0.0116362591079144,
+      "conditional_sigma_zeta_c_if_only_uncertainty": 0.002087472024825459,
+      "histories": [
+        {
+          "conditional_zeta_b_at_zeta_c_zero": 0.5349087773233816,
+          "constructed_clock_alpha": 0.4650912226766184,
+          "no_added_phase_action_gradient_at_fixed_K": -0.0033605935067046325,
+          "no_added_phase_required_K_at_same_L": 0.0052254381254709025,
+          "no_added_phase_required_Omega_k_at_same_L": -0.0294862058457704,
+          "tide_in_Hunit_squared": -0.0312418,
+          "unreduced_or_independent_zeta": 0.5349087773220249,
+          "vacuum": 0.04,
+          "value_zeta_c_to_compensate_zeta_b_one": -0.08343445323153516
+        },
+        {
+          "conditional_zeta_b_at_zeta_c_zero": 0.4999999999996384,
+          "constructed_clock_alpha": 0.5000000000003616,
+          "no_added_phase_action_gradient_at_fixed_K": -0.0015211735366278878,
+          "no_added_phase_required_K_at_same_L": 0.005593111205218524,
+          "no_added_phase_required_Omega_k_at_same_L": -0.012803314622848741,
+          "tide_in_Hunit_squared": 0.2287582,
+          "unreduced_or_independent_zeta": 0.4999999999994909,
+          "vacuum": 0.3,
+          "value_zeta_c_to_compensate_zeta_b_one": -0.08969686930601152
+        }
+      ]
+    }
+  },
+  "units": "physical densities in (100 km/s/Mpc)^2; positive K is closed"
+}

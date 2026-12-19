@@ -1,0 +1,13 @@
+{
+  "scope": "External comparison only, added after the fixed-input computation.",
+  "reference_energy_scale_meV": 2.24,
+  "reference_density_eV4": 2.517630976000001e-11,
+  "de_Sitter_H_eV_at_reference": 1.1896972117806434e-33,
+  "coefficient_required_if_other_vacuum_terms_cancel": 0.002645243418945032,
+  "signed_zero_mass_weight_required_in_tested_family": -0.008310277291914461,
+  "curvature_measurement_design_example": {
+    "min_H_over_Lambda": 0.01,
+    "max_equal_independent_stress_std_over_Lambda4_for_3sigma": 2.2929034681036603e-06,
+    "interpretation": "Conditional precision target. Estimate the actual four-radius covariance."
+  }
+}

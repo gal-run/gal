@@ -1,0 +1,36 @@
+{
+ "challenge_module": "ChallengeGftFixedNewton",
+ "solution_module": "SolutionGftFixedNewton",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftFixedNewton.phase_locked_energy_has_zero_derivative",
+  "ImaginedCosmos.Census.GftFixedNewton.phase_locked_friedmann_split",
+  "ImaginedCosmos.Census.GftFixedNewton.kinetic_matching_fixes_only_newton_term",
+  "ImaginedCosmos.Census.GftFixedNewton.every_positive_vacuum_scale_at_fixed_clock",
+  "ImaginedCosmos.Census.GftFixedNewton.exact_proper_volume_derivative",
+  "ImaginedCosmos.Census.GftFixedNewton.expanding_proper_volume_satisfies_friedmann_constraint",
+  "ImaginedCosmos.Census.GftFixedNewton.normalized_phase_roots_have_negative_real_part",
+  "ImaginedCosmos.Census.GftFixedNewton.sextic_interaction_has_constant_curvature_coefficient",
+  "ImaginedCosmos.Census.GftFixedNewton.quintic_simplicial_interaction_decays_with_condensate_amplitude",
+  "ImaginedCosmos.Census.GftFixedNewton.cell_rescaling_preserves_density_and_requires_compensated_coupling",
+  "ImaginedCosmos.Census.GftFixedNewton.oriented_quintic_external_charge_is_multiple_of_five",
+  "ImaginedCosmos.Census.GftFixedNewton.charge_preserving_sextic_from_quintics_has_three_fields_of_each_orientation"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftFixedNewton.clockHubbleSquared",
+  "ImaginedCosmos.Census.GftFixedNewton.scalarDensity",
+  "ImaginedCosmos.Census.GftFixedNewton.vacuumCurvature",
+  "ImaginedCosmos.Census.GftFixedNewton.properVolume",
+  "ImaginedCosmos.Census.GftFixedNewton.properVolumeRate",
+  "ImaginedCosmos.Census.GftFixedNewton.interactionHubbleSquared"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

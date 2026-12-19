@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftStretchedScalar",
+ "solution_module": "SolutionGftStretchedScalar",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftStretchedScalar.curvature_cancellation",
+  "ImaginedCosmos.Census.GftStretchedScalar.transverse_quadratic",
+  "ImaginedCosmos.Census.GftStretchedScalar.radial_trigonometric_weight",
+  "ImaginedCosmos.Census.GftStretchedScalar.folded_root_curvature",
+  "ImaginedCosmos.Census.GftStretchedScalar.laguerre_first_factorial",
+  "ImaginedCosmos.Census.GftStretchedScalar.laguerre_second_factorial",
+  "ImaginedCosmos.Census.GftStretchedScalar.high_frequency_prefactor",
+  "ImaginedCosmos.Census.GftStretchedScalar.retained_coefficient_lower"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

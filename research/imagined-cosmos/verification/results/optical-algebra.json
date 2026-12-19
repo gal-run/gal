@@ -1,0 +1,17 @@
+{
+  "radial_to_optical_residual": "0",
+  "polynomial_coefficients": {
+    "0": "B*p**2",
+    "1": "-p**2*(-M + 4*p)",
+    "3": "-4*B*p*q",
+    "4": "-p*(-L*p + 4*M*q + 12*p*q)",
+    "6": "4*B*q**2",
+    "7": "-4*q*(L*p - M*q + 3*p*q)",
+    "10": "-4*q**2*(-L + q)"
+  },
+  "quartic_after_substitution": "-27*p**2*q",
+  "convex_minorant_second_derivative": "3*t*v**2*(8*C + t*v**3)/(4*(C - t*v**3)**(5/2))",
+  "kernel_area": "1/30",
+  "kernel_max_abs_derivative": "1/(3 sqrt(3))",
+  "pure_de_sitter_polynomial_zero": true
+}

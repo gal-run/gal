@@ -1,0 +1,3 @@
+### Does the reconstructed CMB lensing field rule out a primordial covariance that fits the primary sky?
+
+Use the Planck 2018 baseline lensing reconstruction, its native conservative bins, covariance, bin weights and fiducial response corrections if these are distributed. Include the linear response to changed primary CMB and lensing spectra, or report the uncorrected lensing comparison separately with its assumptions. Calibrate on the already registered primary TT/TE/EE. Evaluate lensing reconstruction and galaxy tomography separately, explicitly tracking shared microwave modes. Use no reserved Euclid or DESI product and preserve the CI hold.

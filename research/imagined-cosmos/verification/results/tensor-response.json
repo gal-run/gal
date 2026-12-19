@@ -1,0 +1,514 @@
+{
+  "studies": [
+    {
+      "state": "nominal late scale",
+      "xi": -1,
+      "w": 0,
+      "exceptional_inverse_at_no_contact": 2.0,
+      "rows": [
+        {
+          "case": "zero contact",
+          "zeta": 0.0,
+          "scalar_endpoint": 2.0,
+          "sector": "scalar",
+          "p": 0.79128784747792,
+          "L": 3.0,
+          "curvature_of_resonant_mode_over_H2": null
+        },
+        {
+          "case": "below transition",
+          "zeta": 0.49,
+          "scalar_endpoint": 0.040000000000000036,
+          "sector": "scalar",
+          "p": 0.992181231249658,
+          "L": 3.960967289393061,
+          "curvature_of_resonant_mode_over_H2": null
+        },
+        {
+          "case": "endpoint equality",
+          "zeta": 0.5,
+          "scalar_endpoint": 0.0,
+          "sector": "scalar",
+          "p": 1.0,
+          "L": 4.0,
+          "curvature_of_resonant_mode_over_H2": 30
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.0,
+          "scalar_endpoint": -0.3999999999999999,
+          "tensor_at_zero": -0.3999999999999999,
+          "sector": "negative massless residue",
+          "residue": -2.5000000000000004
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.19999999999999996,
+          "scalar_endpoint": -0.3999999999999999,
+          "tensor_at_zero": 0.0,
+          "sector": "double massless pole",
+          "inverse_quadratic_coefficient": 0.19999999999999996
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.20199999999999996,
+          "scalar_endpoint": -0.3999999999999999,
+          "tensor_at_zero": 0.0040000000000000036,
+          "sector": "negative massive residue",
+          "L": -0.019801980198019823,
+          "p": -0.006615247231317091,
+          "m2_over_H2": 0.019801980198019823,
+          "inverse_slope": -0.0040000000000000036,
+          "residue": -249.99999999999977,
+          "normalized_to_massless": -1.0,
+          "residual": 0.0
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.3999999999999999,
+          "scalar_endpoint": -0.3999999999999999,
+          "tensor_at_zero": 0.3999999999999999,
+          "sector": "negative massive residue",
+          "L": -1.0,
+          "p": -0.38196601125010515,
+          "m2_over_H2": 1.0,
+          "inverse_slope": -0.3999999999999999,
+          "residue": -2.5000000000000004,
+          "normalized_to_massless": -1.0,
+          "residual": 0.0
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 3.999999999999999,
+          "scalar_endpoint": -0.3999999999999999,
+          "tensor_at_zero": 7.599999999999998,
+          "sector": "negative massive residue",
+          "L": -1.9,
+          "p": -0.9083920216900383,
+          "m2_over_H2": 1.9,
+          "inverse_slope": -7.599999999999992,
+          "residue": -0.13157894736842118,
+          "normalized_to_massless": -1.0000000000000009,
+          "residual": 3.3306690738754696e-16
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 0.0,
+          "scalar_endpoint": -2.0,
+          "tensor_at_zero": -2.0,
+          "sector": "negative massless residue",
+          "residue": -0.5
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 1.0,
+          "scalar_endpoint": -2.0,
+          "tensor_at_zero": 0.0,
+          "sector": "double massless pole",
+          "inverse_quadratic_coefficient": 1.0
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 1.01,
+          "scalar_endpoint": -2.0,
+          "tensor_at_zero": 0.020000000000000018,
+          "sector": "negative massive residue",
+          "L": -0.01980198019801982,
+          "p": -0.00661524723131709,
+          "m2_over_H2": 0.01980198019801982,
+          "inverse_slope": -0.020000000000000018,
+          "residue": -49.99999999999996,
+          "normalized_to_massless": -1.0,
+          "residual": 0.0
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 2.0,
+          "scalar_endpoint": -2.0,
+          "tensor_at_zero": 2.0,
+          "sector": "negative massive residue",
+          "L": -1.0,
+          "p": -0.38196601125010515,
+          "m2_over_H2": 1.0,
+          "inverse_slope": -2.0,
+          "residue": -0.5,
+          "normalized_to_massless": -1.0,
+          "residual": 0.0
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 20.0,
+          "scalar_endpoint": -2.0,
+          "tensor_at_zero": 38.0,
+          "sector": "negative massive residue",
+          "L": -1.9,
+          "p": -0.9083920216900383,
+          "m2_over_H2": 1.9,
+          "inverse_slope": -37.99999999999997,
+          "residue": -0.02631578947368423,
+          "normalized_to_massless": -1.0000000000000007,
+          "residual": 1.7763568394002505e-15
+        }
+      ],
+      "spectral_integral_at_minus_one": 6.221056846041214e-06,
+      "max_direct_quadrature_in_gap": 1.5972880111694812e-05
+    },
+    {
+      "state": "one percent Planck mass",
+      "xi": -1,
+      "w": 0,
+      "exceptional_inverse_at_no_contact": 2.0000006553510565,
+      "rows": [
+        {
+          "case": "zero contact",
+          "zeta": 0.0,
+          "scalar_endpoint": 2.0000006553510565,
+          "sector": "scalar",
+          "p": 0.7912877793313214,
+          "L": 2.9999996877130584,
+          "curvature_of_resonant_mode_over_H2": null
+        },
+        {
+          "case": "below transition",
+          "zeta": 0.49,
+          "scalar_endpoint": 0.04000065535105657,
+          "sector": "scalar",
+          "p": 0.9921811053770736,
+          "L": 3.9609666619984925,
+          "curvature_of_resonant_mode_over_H2": null
+        },
+        {
+          "case": "endpoint equality",
+          "zeta": 0.5000001638377641,
+          "scalar_endpoint": 0.0,
+          "sector": "scalar",
+          "p": 1.0,
+          "L": 4.0,
+          "curvature_of_resonant_mode_over_H2": 30
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.0,
+          "scalar_endpoint": -0.3999993446489434,
+          "tensor_at_zero": -0.3999993446489434,
+          "sector": "negative massless residue",
+          "residue": -2.5000040959508145
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.1999996723244717,
+          "scalar_endpoint": -0.3999993446489434,
+          "tensor_at_zero": 0.0,
+          "sector": "double massless pole",
+          "inverse_quadratic_coefficient": 0.1999996831081277
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.2019996690477164,
+          "scalar_endpoint": -0.3999993446489434,
+          "tensor_at_zero": 0.003999993446489436,
+          "sector": "negative massive residue",
+          "L": -0.019801979144501956,
+          "p": -0.006615246878588879,
+          "m2_over_H2": 0.019801979144501956,
+          "inverse_slope": -0.0039999934457578944,
+          "residue": -250.00040964080281,
+          "normalized_to_massless": -1.0000000001828857,
+          "residual": 1.1102230246251565e-16
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.3999993446489434,
+          "scalar_endpoint": -0.3999993446489434,
+          "tensor_at_zero": 0.3999993446489434,
+          "sector": "negative massive residue",
+          "L": -0.9999999795335224,
+          "p": -0.38196600209721815,
+          "m2_over_H2": 0.9999999795335224,
+          "inverse_slope": -0.39999934091413347,
+          "residue": -2.500004119293453,
+          "normalized_to_massless": -1.0000000093370403,
+          "residual": 5.551115123125783e-17
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 3.999993446489434,
+          "scalar_endpoint": -0.3999993446489434,
+          "tensor_at_zero": 7.599987548329924,
+          "sector": "negative massive residue",
+          "L": -1.8999999991586498,
+          "p": -0.9083920209789677,
+          "m2_over_H2": 1.8999999991586498,
+          "inverse_slope": -7.599987494062641,
+          "residue": -0.13157916388431332,
+          "normalized_to_massless": -1.0000000071404438,
+          "residual": 3.885780586188048e-16
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 0.0,
+          "scalar_endpoint": -1.9999993446489435,
+          "tensor_at_zero": -1.9999993446489435,
+          "sector": "negative massless residue",
+          "residue": -0.5000001638378179
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 0.9999996723244717,
+          "scalar_endpoint": -1.9999993446489435,
+          "tensor_at_zero": 0.0,
+          "sector": "double massless pole",
+          "inverse_quadratic_coefficient": 0.9999996831081277
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 1.0099996690477164,
+          "scalar_endpoint": -1.9999993446489435,
+          "tensor_at_zero": 0.019999993446489395,
+          "sector": "negative massive residue",
+          "L": -0.019801979987316514,
+          "p": -0.006615247160771536,
+          "m2_over_H2": 0.019801979987316514,
+          "inverse_slope": -0.01999999344575791,
+          "residue": -50.00001638561059,
+          "normalized_to_massless": -1.0000000000365743,
+          "residual": 0.0
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 1.9999993446489435,
+          "scalar_endpoint": -1.9999993446489435,
+          "tensor_at_zero": 1.9999993446489435,
+          "sector": "negative massive residue",
+          "L": -0.9999999959067097,
+          "p": -0.38196600941953013,
+          "m2_over_H2": 0.9999999959067097,
+          "inverse_slope": -1.9999993409141334,
+          "residue": -0.500000164771521,
+          "normalized_to_massless": -1.0000000018674056,
+          "residual": 0.0
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 19.999993446489434,
+          "scalar_endpoint": -1.9999993446489435,
+          "tensor_at_zero": 37.999987548329926,
+          "sector": "negative massive residue",
+          "L": -1.89999999983173,
+          "p": -0.9083920215478244,
+          "m2_over_H2": 1.89999999983173,
+          "inverse_slope": -37.999987494062594,
+          "residue": -0.026315798134308534,
+          "normalized_to_massless": -1.000000001428088,
+          "residual": 1.5543122344752192e-15
+        }
+      ],
+      "spectral_integral_at_minus_one": 6.221053307162423e-06,
+      "max_direct_quadrature_in_gap": 1.5972869592176725e-05
+    },
+    {
+      "state": "Planck-mass stress test",
+      "xi": -1,
+      "w": 0,
+      "exceptional_inverse_at_no_contact": 2.006546525978925,
+      "rows": [
+        {
+          "case": "zero contact",
+          "zeta": 0.0,
+          "scalar_endpoint": 2.006546525978925,
+          "sector": "scalar",
+          "p": 0.7906060837566692,
+          "L": 2.9968762309430654,
+          "curvature_of_resonant_mode_over_H2": null
+        },
+        {
+          "case": "below transition",
+          "zeta": 0.49,
+          "scalar_endpoint": 0.04654652597892506,
+          "sector": "scalar",
+          "p": 0.9909272660671559,
+          "L": 3.9547186448367957,
+          "curvature_of_resonant_mode_over_H2": null
+        },
+        {
+          "case": "endpoint equality",
+          "zeta": 0.5016366314947313,
+          "scalar_endpoint": 0.0,
+          "sector": "scalar",
+          "p": 1.0,
+          "L": 4.0,
+          "curvature_of_resonant_mode_over_H2": 30
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.0,
+          "scalar_endpoint": -0.3934534740210749,
+          "tensor_at_zero": -0.3934534740210749,
+          "sector": "negative massless residue",
+          "residue": -2.5415965699325254
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.19672673701053744,
+          "scalar_endpoint": -0.3934534740210749,
+          "tensor_at_zero": 0.0,
+          "sector": "double massless pole",
+          "inverse_quadratic_coefficient": 0.19683396332016237
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.19869400438064283,
+          "scalar_endpoint": -0.3934534740210749,
+          "tensor_at_zero": 0.003934534740210771,
+          "sector": "negative massive residue",
+          "L": -0.01979133610826631,
+          "p": -0.006611683488941416,
+          "m2_over_H2": 0.01979133610826631,
+          "inverse_slope": -0.003934527465725494,
+          "residue": -254.1601269050001,
+          "normalized_to_massless": -1.0000018488841012,
+          "residual": 5.551115123125783e-17
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 0.3934534740210749,
+          "scalar_endpoint": -0.3934534740210749,
+          "tensor_at_zero": 0.3934534740210749,
+          "sector": "negative massive residue",
+          "L": -0.9997931913424728,
+          "p": -0.38187352743192454,
+          "m2_over_H2": 0.9997931913424728,
+          "inverse_slope": -0.393416336821137,
+          "residue": -2.54183648823572,
+          "normalized_to_massless": -1.000094396689873,
+          "residual": 0.0
+        },
+        {
+          "case": "above transition",
+          "zeta": 0.6,
+          "b": 3.934534740210749,
+          "scalar_endpoint": -0.3934534740210749,
+          "tensor_at_zero": 7.475616006400423,
+          "sector": "negative massive residue",
+          "L": -1.8999915028310137,
+          "p": -0.9083848403151028,
+          "m2_over_H2": 1.8999915028310137,
+          "inverse_slope": -7.475076856277125,
+          "residue": -0.13377788873973376,
+          "normalized_to_massless": -1.0000721263652086,
+          "residual": 2.7755575615628914e-16
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 0.0,
+          "scalar_endpoint": -1.993453474021075,
+          "tensor_at_zero": -1.993453474021075,
+          "sector": "negative massless residue",
+          "residue": -0.5016420062128965
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 0.9967267370105375,
+          "scalar_endpoint": -1.993453474021075,
+          "tensor_at_zero": 0.0,
+          "sector": "double massless pole",
+          "inverse_quadratic_coefficient": 0.9968339633201624
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 1.006694004380643,
+          "scalar_endpoint": -1.993453474021075,
+          "tensor_at_zero": 0.019934534740210896,
+          "sector": "negative massive residue",
+          "L": -0.019799878440678056,
+          "p": -0.006614543542317088,
+          "m2_over_H2": 0.019799878440678056,
+          "inverse_slope": -0.019934527459410586,
+          "residue": -50.16421894304423,
+          "normalized_to_massless": -1.0000003652356608,
+          "residual": 2.220446049250313e-16
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 1.993453474021075,
+          "scalar_endpoint": -1.993453474021075,
+          "tensor_at_zero": 1.993453474021075,
+          "sector": "negative massive residue",
+          "L": -0.9999591779152003,
+          "p": -0.3819477552078348,
+          "m2_over_H2": 0.9999591779152003,
+          "inverse_slope": -1.993416318731246,
+          "residue": -0.5016513563190214,
+          "normalized_to_massless": -1.000018639001537,
+          "residual": 2.220446049250313e-16
+        },
+        {
+          "case": "unit contact",
+          "zeta": 1.0,
+          "b": 19.93453474021075,
+          "scalar_endpoint": -1.993453474021075,
+          "tensor_at_zero": 37.87561600640043,
+          "sector": "negative massive residue",
+          "L": -1.8999983229811144,
+          "p": -0.9083906043520898,
+          "m2_over_H2": 1.8999983229811144,
+          "inverse_slope": -37.87507684173409,
+          "residue": -0.026402586697807356,
+          "normalized_to_massless": -1.0000142353418473,
+          "residual": 2.220446049250313e-16
+        }
+      ],
+      "spectral_integral_at_minus_one": 6.185678779464251e-06,
+      "max_direct_quadrature_in_gap": 1.5867773055222493e-05
+    }
+  ],
+  "healthy_local_controls": [
+    {
+      "einstein_plus_R2_alpha_times_kappa": 0.0,
+      "static_scalar_inverse": 1.0,
+      "massless_residue": 1.0,
+      "scalaron_mass_over_H_squared": null
+    },
+    {
+      "einstein_plus_R2_alpha_times_kappa": 0.01,
+      "static_scalar_inverse": 1.0,
+      "massless_residue": 0.6756756756756757,
+      "scalaron_mass_over_H_squared": 8.333333333333334
+    },
+    {
+      "einstein_plus_R2_alpha_times_kappa": 0.3,
+      "static_scalar_inverse": 1.0,
+      "massless_residue": 0.06493506493506494,
+      "scalaron_mass_over_H_squared": 0.2777777777777778
+    }
+  ],
+  "interpretation": "Negative-residue exchange and a tachyonic growth rate are distinct failures. A sub-Higuchi pole can decay in this homogeneous time coordinate."
+}

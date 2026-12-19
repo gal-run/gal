@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualLatitudeReturns",
+ "solution_module": "SolutionGftCoherentDualLatitudeReturns",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.radial_detuning_transformation",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.anchor_detuning_transformation",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.planar_area_transformation",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.chirp_cross_product_invariant",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.latitude_phase_derivative_numerator",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.latitude_gradient_dominates",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.nonpolar_return_mass_expansion",
+  "ImaginedCosmos.Census.GftCoherentDualLatitudeReturns.eighth_power_threshold"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

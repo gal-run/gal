@@ -1,0 +1,109 @@
+{
+  "bare_vertex_sector_labels": {
+    "32": "-----",
+    "41": "+----"
+  },
+  "lowest_allowed_pure_spacelike_six_point_order": {
+    "loops": 7,
+    "vertex_count": 6
+  },
+  "negative_of_one_loop_coefficient_in_one_mode_hessian_control": "36*a**2*b**4*c_minus**2*g**2 + 120*a*b**5*c_minus**2*g*h + 100*b**6*c_minus**2*h**2 + 8*b**6*c_minus*c_plus*g**2",
+  "one_loop_sextic_channels": [
+    {
+      "line_types": "--",
+      "projected_weight": "100",
+      "spacelike_external_legs": 0,
+      "vertex_types": [
+        "32",
+        "32"
+      ]
+    },
+    {
+      "line_types": "--",
+      "projected_weight": "120",
+      "spacelike_external_legs": 1,
+      "vertex_types": [
+        "41",
+        "32"
+      ]
+    },
+    {
+      "line_types": "+-",
+      "projected_weight": "8",
+      "spacelike_external_legs": 0,
+      "vertex_types": [
+        "41",
+        "41"
+      ]
+    },
+    {
+      "line_types": "--",
+      "projected_weight": "36",
+      "spacelike_external_legs": 2,
+      "vertex_types": [
+        "41",
+        "41"
+      ]
+    }
+  ],
+  "source": "Dekhil, Jercher and Pithis, arXiv:2407.02325, equations (16) and (76)",
+  "unit_scalar_mode_gaussian_wick_control": {
+    "counts": [
+      {
+        "all_adjacencies": 1,
+        "all_pairings": 3,
+        "connected_adjacencies": 1,
+        "connected_pairings": 3,
+        "loop_order": 2,
+        "vertices": 1
+      },
+      {
+        "all_adjacencies": 3,
+        "all_pairings": 105,
+        "connected_adjacencies": 2,
+        "connected_pairings": 96,
+        "connected_pairings_without_self_loops": 24,
+        "loop_order": 3,
+        "vertices": 2
+      },
+      {
+        "all_adjacencies": 15,
+        "all_pairings": 10395,
+        "connected_adjacencies": 8,
+        "connected_pairings": 9504,
+        "connected_pairings_without_self_loops": 1728,
+        "loop_order": 4,
+        "vertices": 3
+      },
+      {
+        "all_adjacencies": 138,
+        "all_pairings": 2027025,
+        "connected_adjacencies": 81,
+        "connected_pairings": 1880064,
+        "connected_pairings_without_self_loops": 366336,
+        "loop_order": 5,
+        "vertices": 4
+      },
+      {
+        "all_adjacencies": 2021,
+        "all_pairings": 654729075,
+        "connected_adjacencies": 1295,
+        "connected_pairings": 616108032,
+        "connected_pairings_without_self_loops": 123752448,
+        "loop_order": 6,
+        "vertices": 5
+      },
+      {
+        "all_adjacencies": 43581,
+        "all_pairings": 316234143225,
+        "connected_adjacencies": 30075,
+        "connected_pairings": 301093355520,
+        "connected_pairings_without_self_loops": 61557719040,
+        "loop_order": 7,
+        "vertices": 6
+      }
+    ],
+    "sextic_action_coefficient_over_minus_g6_variance12": "418185216",
+    "sixth_cumulant": 301093355520
+  }
+}

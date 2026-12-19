@@ -1,0 +1,44 @@
+{
+ "challenge_module": "ChallengeQcdGluonicBubble",
+ "solution_module": "SolutionQcdGluonicBubble",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GluonicBubble.shell_energy_bounds",
+  "ImaginedCosmos.Census.GluonicBubble.orbital_weight_at_least_one",
+  "ImaginedCosmos.Census.GluonicBubble.orbital_weight_monotone",
+  "ImaginedCosmos.Census.GluonicBubble.orbital_weight_endpoint_envelope",
+  "ImaginedCosmos.Census.GluonicBubble.orbital_weight_interval_integrable",
+  "ImaginedCosmos.Census.GluonicBubble.all_orbital_moments_interval_integrable",
+  "ImaginedCosmos.Census.GluonicBubble.volume_weighted_interior_exposure",
+  "ImaginedCosmos.Census.GluonicBubble.null_shell_exact_moments",
+  "ImaginedCosmos.Census.GluonicBubble.moment_zero_at_least_one",
+  "ImaginedCosmos.Census.GluonicBubble.bubble_rate_from_volume_weighted_kick",
+  "ImaginedCosmos.Census.GluonicBubble.weighted_fourth_moment_bounds",
+  "ImaginedCosmos.Census.GluonicBubble.orbital_second_moment_exact",
+  "ImaginedCosmos.Census.GluonicBubble.fourth_moment_controlled_by_second",
+  "ImaginedCosmos.Census.GluonicBubble.null_shell_rate",
+  "ImaginedCosmos.Census.GluonicBubble.bubble_finite_mass_rate_lower_bound",
+  "ImaginedCosmos.Census.GluonicBubble.bubble_finite_mass_rate_upper_bound",
+  "ImaginedCosmos.Census.GluonicBubble.lambda_exact_radius_scaling",
+  "ImaginedCosmos.Census.GluonicBubble.bubble_radius_selects_unique_positive_lambda"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GluonicBubble.shellEnergy",
+  "ImaginedCosmos.Census.GluonicBubble.orbitalWeight",
+  "ImaginedCosmos.Census.GluonicBubble.orbitalMoment",
+  "ImaginedCosmos.Census.GluonicBubble.bubbleRate",
+  "ImaginedCosmos.Census.GluonicBubble.bubbleLambda",
+  "ImaginedCosmos.Census.GluonicBubble.orbitalExposure",
+  "ImaginedCosmos.Census.GluonicBubble.weakFieldKick",
+  "ImaginedCosmos.Census.GluonicBubble.bubbleRateFromKick"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

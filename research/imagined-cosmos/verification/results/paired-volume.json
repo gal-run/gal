@@ -1,0 +1,53 @@
+{
+  "As": 2.1e-09,
+  "D_over_Dinit": {
+    "constant_response": [
+      16.353434444132436,
+      32.69109147051885,
+      37.43545018397256
+    ],
+    "octic_GR": [
+      16.229975342189878,
+      31.231987073791945,
+      35.31953188493432
+    ]
+  },
+  "D_redshifts": [
+    2.0,
+    0.35,
+    0.1
+  ],
+  "H0": 69.0,
+  "box_length": 240.0,
+  "camb_version": "1.6.5",
+  "constant_gamma": 0.2329036893106585,
+  "density_correlation": 0.9942160214030531,
+  "density_ranges": {
+    "constant_response": [
+      0.0,
+      43.29769515991211
+    ],
+    "octic_GR": [
+      0.0,
+      39.8773193359375
+    ]
+  },
+  "density_rms_difference": 0.1234680830472632,
+  "fixed_octic_beta": 0.5,
+  "gaussian_smoothing_radius": 3.5,
+  "grid": 96,
+  "initial_z": 49.0,
+  "interpretation": "Illustrative fixed-parameter first-order Zel\u2019dovich density. Dimensions, phases, transfer function and exposure are shared. The two fields are not posterior mean forecasts or observed galaxy maps.",
+  "mean_density": {
+    "constant_response": 1.0000000000177256,
+    "octic_GR": 1.000000000032741
+  },
+  "neutrino_mass_eV": 0.06,
+  "ns": 0.965,
+  "omega_b_h2": 0.0223,
+  "omega_m": 0.31,
+  "particles": 884736,
+  "render_z": 0.35,
+  "seed": 261135,
+  "units": "comoving Mpc/h"
+}

@@ -1,0 +1,11 @@
+{
+  "author_cpp_tests": 32,
+  "max_deviance_difference": 1.3642420526593924e-12,
+  "maser_max_quadrature_order_difference": 1.503293569271591e-05,
+  "independent_distance_max_difference": 9.336037151697063e-11,
+  "optimized_matter_fraction": [
+    0.01661456955357198,
+    0.29625439209226406
+  ],
+  "official_revision": "759723f51e236f1932648fbe32bd86b207694196"
+}

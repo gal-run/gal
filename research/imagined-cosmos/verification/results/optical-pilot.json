@@ -1,0 +1,12 @@
+{
+  "status": "Worker pilot, four bounded searches in the bounded-coefficient approximation. No global exclusion or verified trajectory is inferred.",
+  "source": "python/optical_pilot.py",
+  "rows": [
+    "FIT [1.08401304e-08 1.13257403e+00 1.00000057e-02] 73.32690016704339 limit 63.690739751564465",
+    "FIT [1.00664727e-07 1.43242506e+00 5.00000003e-01] 109.05453304261789 limit 63.690739751564465",
+    "FIT [1.00002887e-06 1.12631158e+00 1.01348541e-08] 72.74881811937186 limit 63.690739751564465",
+    "FIT [8.00000009e-02 1.01830143e+00 1.00000131e-03] 79.51630239016319 limit 63.690739751564465"
+  ],
+  "bins": 40,
+  "original_registration": "private record monorepo#5325 comment 7252447586"
+}

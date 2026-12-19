@@ -1,0 +1,8 @@
+'Turnaround.wronskian_source' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.radial_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.clock_precedes_turnaround' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.integrated_momentum_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.clock_boundary_term' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.kinematic_tilt_necessity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.mass_moment_envelope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Turnaround.zero_velocity_rms_budget' depends on axioms: [propext, Classical.choice, Quot.sound]

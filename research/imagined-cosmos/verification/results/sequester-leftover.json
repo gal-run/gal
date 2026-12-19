@@ -1,0 +1,91 @@
+{
+  "rows": [
+    {
+      "radiation_over_matter_at_turn": 0.0,
+      "solutions": 1,
+      "gap_increasing_on_grid": true,
+      "gap_at_low_end": -0.45522584767861146,
+      "gap_at_high_end": 0.49796785508580527,
+      "beta": 0.48400508812069976,
+      "curvature_share_at_turn": 0.5159949118793002,
+      "time_average_of_cube": 0.5165234955911367,
+      "conformal_time_check": {
+        "a_at_turn": 1.0000000000000036,
+        "ratio": 1.0000000000000557
+      },
+      "fraction_relation_coefficient": 3.5230083273632578
+    },
+    {
+      "radiation_over_matter_at_turn": 0.0001,
+      "solutions": 1,
+      "gap_increasing_on_grid": true,
+      "gap_at_low_end": -0.45520639838210397,
+      "gap_at_high_end": 0.49809431667722814,
+      "beta": 0.48397786302370654,
+      "curvature_share_at_turn": 0.5161221369762934,
+      "time_average_of_cube": 0.5165525514702194,
+      "conformal_time_check": {
+        "a_at_turn": 0.9999999999999858,
+        "ratio": 1.000000000000046
+      },
+      "fraction_relation_coefficient": 3.520205663251463
+    },
+    {
+      "radiation_over_matter_at_turn": 0.01,
+      "solutions": 1,
+      "gap_increasing_on_grid": true,
+      "gap_at_low_end": -0.4536112899882429,
+      "gap_at_high_end": 0.510111009310181,
+      "beta": 0.48173530894749467,
+      "curvature_share_at_turn": 0.5282646910525053,
+      "time_average_of_cube": 0.5189571853186457,
+      "conformal_time_check": {
+        "a_at_turn": 0.9999999999998986,
+        "ratio": 1.0000000000000209
+      },
+      "fraction_relation_coefficient": 3.2677869068878773
+    },
+    {
+      "radiation_over_matter_at_turn": 0.1,
+      "solutions": 1,
+      "gap_increasing_on_grid": true,
+      "gap_at_low_end": -0.44521741983844737,
+      "gap_at_high_end": 0.6110516858538011,
+      "beta": 0.4694769980931594,
+      "curvature_share_at_turn": 0.6305230019068406,
+      "time_average_of_cube": 0.5325074519420692,
+      "conformal_time_check": {
+        "a_at_turn": 1.0000000000000753,
+        "ratio": 1.0000000000000517
+      },
+      "fraction_relation_coefficient": 1.8728867419106172
+    },
+    {
+      "radiation_over_matter_at_turn": 1.0,
+      "solutions": 1,
+      "gap_increasing_on_grid": true,
+      "gap_at_low_end": -0.4273406868556231,
+      "gap_at_high_end": 1.5335161032356446,
+      "beta": 0.4407940605086763,
+      "curvature_share_at_turn": 1.5592059394913236,
+      "time_average_of_cube": 0.5671582772950706,
+      "conformal_time_check": {
+        "a_at_turn": 1.0000000000001372,
+        "ratio": 0.9999999999996558
+      },
+      "fraction_relation_coefficient": 0.11628542716321183
+    }
+  ],
+  "verdict": "fixed",
+  "leftover_sign": "negative",
+  "symbolic": {
+    "past_average_over_present_density": "(p + 2)/p",
+    "causal_quadratic": "-8*c**2 + 6*c - 3",
+    "discriminant": -60
+  },
+  "exact_checks": {
+    "flat_average": "1/2",
+    "no_leftover_average": "35/64"
+  },
+  "scope": "Closed FRW universe with dust, radiation and the sequestering leftover only; whole-history average with weight a^3 dt."
+}

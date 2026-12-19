@@ -1,0 +1,28 @@
+{
+ "challenge_module": "ChallengeKessOffset",
+ "solution_module": "SolutionKessOffset",
+ "theorem_names": [
+  "ImaginedCosmos.Census.KessOffset.vacuum_shift_invariants",
+  "ImaginedCosmos.Census.KessOffset.arbitrary_de_sitter_scale",
+  "ImaginedCosmos.Census.KessOffset.scherrer_stationary_branch"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.KessOffset.vacuumShift",
+  "ImaginedCosmos.Census.KessOffset.gradientCoefficient",
+  "ImaginedCosmos.Census.KessOffset.density",
+  "ImaginedCosmos.Census.KessOffset.kineticCoefficient",
+  "ImaginedCosmos.Census.KessOffset.soundSpeedSq",
+  "ImaginedCosmos.Census.KessOffset.deSitterAt",
+  "ImaginedCosmos.Census.KessOffset.scherrerShape"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

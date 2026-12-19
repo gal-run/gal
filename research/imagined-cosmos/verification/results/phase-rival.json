@@ -1,0 +1,114 @@
+{
+  "inverted": {
+    "clock": {
+      "atmospheric_step_eV2": -3.5772773797338793e-07,
+      "example_solar_step_eV2": 7.499999999999999e-07,
+      "independent_perturbed_epoch_eV2": 8.431723644650234e-08,
+      "sigma_atmospheric_difference_for_3sigma_eV2": 1.1924257932446265e-07,
+      "slope": -0.4769703172978506
+    },
+    "design": {
+      "matched": {
+        "near_lab": {
+          "affine_chord_slope": -0.504862823474322,
+          "common_additive_response": -5.551115123125783e-17,
+          "common_x_slope": 1.83181304993402e-16,
+          "residual_ratio": 1.684341867042168e-11,
+          "sigma_independent_ratio": 4.584197918511177e-12,
+          "sigma_independent_x": 0.0036323393910274574,
+          "t": 0.49999999781098675,
+          "x": [
+            -0.996147322304284,
+            -0.9807366115888887,
+            -0.9653259007385564
+          ]
+        },
+        "whole": {
+          "affine_chord_slope": -0.5048626843616483,
+          "common_additive_response": 0.0,
+          "common_x_slope": -1.426797386092044e-13,
+          "residual_ratio": 7.092250212156327e-08,
+          "sigma_independent_ratio": 1.930266016436501e-08,
+          "sigma_independent_x": 0.23570226024098284,
+          "t": 0.499999857955436,
+          "x": [
+            -1.0,
+            -2.8408912799982033e-07,
+            1.0
+          ]
+        }
+      },
+      "threshold": {
+        "near_lab": {
+          "affine_chord_slope": -15.594709214178973,
+          "common_additive_response": 0.0,
+          "common_x_slope": -0.0011441663448369158,
+          "residual_ratio": 0.00011102325511767815,
+          "sigma_independent_ratio": 3.0214406688823296e-05,
+          "sigma_independent_x": 0.0035737103874214065,
+          "t": 0.48932329560807475,
+          "x": [
+            -0.996147322304284,
+            -0.9810656827284164,
+            -0.9653259007385564
+          ]
+        },
+        "whole": {
+          "affine_chord_slope": -15.167231485097176,
+          "common_additive_response": -5.551115123125783e-17,
+          "common_x_slope": -0.09692419128529255,
+          "residual_ratio": 0.1756976785971315,
+          "sigma_independent_ratio": 0.04778593100610117,
+          "sigma_independent_x": 0.20975653233359703,
+          "t": 0.46784843379512825,
+          "x": [
+            -1.0,
+            -0.0643031324097435,
+            1.0
+          ]
+        }
+      }
+    }
+  },
+  "normal": {
+    "clock": {
+      "atmospheric_step_eV2": -3.920972644376899e-07,
+      "example_solar_step_eV2": 7.499999999999999e-07,
+      "independent_perturbed_epoch_eV2": 9.24182115228618e-08,
+      "sigma_atmospheric_difference_for_3sigma_eV2": 1.3069908814589663e-07,
+      "slope": -0.5227963525835866
+    },
+    "design": {
+      "threshold": {
+        "near_lab": {
+          "affine_chord_slope": -22.702827700365436,
+          "common_additive_response": 0.0,
+          "common_x_slope": -7.790945518726341e-07,
+          "residual_ratio": 2.3605037391762737e-06,
+          "sigma_independent_ratio": 6.42447742814882e-07,
+          "sigma_independent_x": 0.0005479744513618327,
+          "t": 0.4999451907550788,
+          "x": [
+            0.9947690669319041,
+            0.9970936712257319,
+            0.999418785214656
+          ]
+        },
+        "whole": {
+          "affine_chord_slope": -23.929466966197825,
+          "common_additive_response": -5.551115123125783e-17,
+          "common_x_slope": -0.6726265464215314,
+          "residual_ratio": 0.7425037848257021,
+          "sigma_independent_ratio": 0.2017516345350395,
+          "sigma_independent_x": 0.1870573915139925,
+          "t": 0.45027433552836243,
+          "x": [
+            -1.0,
+            -0.09945132894327513,
+            1.0
+          ]
+        }
+      }
+    }
+  }
+}

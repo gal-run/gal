@@ -1,0 +1,98 @@
+{
+  "action": "F R/2 - (gradient phi)^2/2 - V0 - m^2 phi^2/2 - lambda phi^4/4 + eta phi^2 GB/2",
+  "stationary_examples": {
+    "F": 1,
+    "eta": 1,
+    "quartic": 1,
+    "mass_squared": 0.1,
+    "units": "illustrative internal units"
+  },
+  "branches": [
+    {
+      "vacuum_offset": 0,
+      "Lambda": 0.8263134686766197,
+      "field": 1.3117865156763753,
+      "H": 0.5248217058127518,
+      "K": -10.366352838961411,
+      "kinetic": 13.532701953741766,
+      "dLambda_doffset": -0.3319940753401498,
+      "independent_finite_difference": -0.33199407534212355,
+      "exponents_over_H": [
+        [
+          0.7430132070079247,
+          0.0
+        ],
+        [
+          -3.743013207007925,
+          0.0
+        ]
+      ],
+      "stable_homogeneous": false,
+      "nonlinear_to_linear_trajectory_relative_error": 2.996929812594984e-06,
+      "full_Friedmann_max_residual": 1.0373459530873142e-13,
+      "elapsed_Hubble_times": 5.383484387993304,
+      "final_scalar_perturbation_over_initial": 45.55501134761997
+    },
+    {
+      "vacuum_offset": 0.3,
+      "Lambda": 0.3150042302515767,
+      "field": 0.4057180139830729,
+      "H": 0.3240392107197197,
+      "K": 0.25603879771781834,
+      "kinetic": 1.1742248412770797,
+      "dLambda_doffset": 1.2857981551044717,
+      "independent_finite_difference": 1.285798155115092,
+      "exponents_over_H": [
+        [
+          -1.0836242617360572,
+          0.0
+        ],
+        [
+          -1.9163757382639428,
+          0.0
+        ]
+      ],
+      "stable_homogeneous": true,
+      "nonlinear_to_linear_trajectory_relative_error": 6.506856164766126e-07,
+      "full_Friedmann_max_residual": 3.9468428525424315e-14,
+      "elapsed_Hubble_times": 8.0,
+      "final_scalar_perturbation_over_initial": 0.0003946268312127188
+    },
+    {
+      "vacuum_offset": 0.3,
+      "Lambda": 0.6819163244540207,
+      "field": 1.0677201550429853,
+      "H": 0.47676560434313375,
+      "K": -2.861278799399979,
+      "kinetic": 6.654650659470325,
+      "dLambda_doffset": -0.7968649051075235,
+      "independent_finite_difference": -0.7968649051171006,
+      "exponents_over_H": [
+        [
+          0.535087616798115,
+          0.0
+        ],
+        [
+          -3.535087616798115,
+          0.0
+        ]
+      ],
+      "stable_homogeneous": false,
+      "nonlinear_to_linear_trajectory_relative_error": 2.492965836150432e-06,
+      "full_Friedmann_max_residual": 8.554021309344249e-14,
+      "elapsed_Hubble_times": 7.475411268037572,
+      "final_scalar_perturbation_over_initial": 47.42049522943326
+    }
+  ],
+  "kinetic": "(F + 96*H**4*g**2)/F",
+  "restoring": "-(24*F*H**4*g2 - F*Vpp + 384*H**6*g**2)/F",
+  "threshold_example": {
+    "Lambda_value": 1,
+    "eta": 0.5,
+    "m_squared": 2,
+    "dS4_effective_mass_squared": 0.6666666666666667,
+    "Nariai_effective_mass_squared": -2.0,
+    "Nariai_growing_exponent": 1.0
+  },
+  "absolute_observed_scale_predicted": false
+}

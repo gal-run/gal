@@ -1,0 +1,307 @@
+{
+  "source_rows_including_interpolation_brackets": 443,
+  "temperature_bracket_GeV": [
+    95.80025900000001,
+    300.0
+  ],
+  "reduced_Planck_mass_GeV": 2.4353234600842885e+18,
+  "hbar_GeV_s": 6.582119569509066e-25,
+  "H_at_crossover_GeV": 3.543348352004841e-14,
+  "theta_at_crossover_over_T4": 0.7194063718056,
+  "center_T_GeV": 159.5,
+  "unit_drive_at_crossover_GeV4": 3.0816084321679753e-57,
+  "inflation_normalizations": [
+    {
+      "N": 50,
+      "scalaron_mass_GeV": 32545435793841.094,
+      "M_scalar_over_M_reduced": 1.336390681865097e-05,
+      "A_gain": 933215346.392173,
+      "A_gain_amplitude_one_sigma": [
+        920241361.3457378,
+        946372244.634054
+      ],
+      "leading_large_N_A_gain": 838079790.6797631
+    },
+    {
+      "N": 55,
+      "scalaron_mass_GeV": 29694245131808.887,
+      "M_scalar_over_M_reduced": 1.219314215072734e-05,
+      "A_gain": 1121030621.5054882,
+      "A_gain_amplitude_one_sigma": [
+        1105445542.9100318,
+        1136835425.6915758
+      ],
+      "leading_large_N_A_gain": 1014076546.7225133
+    },
+    {
+      "N": 60,
+      "scalaron_mass_GeV": 27304731836556.73,
+      "M_scalar_over_M_reduced": 1.1211952861330253e-05,
+      "A_gain": 1325825059.1188393,
+      "A_gain_amplitude_one_sigma": [
+        1307392834.9192512,
+        1344517149.2744503
+      ],
+      "leading_large_N_A_gain": 1206834898.5788589
+    }
+  ],
+  "thermal_data_trace_column_max_relative_difference": 5.600437181752983e-05,
+  "thermal_data_entropy_column_max_relative_difference": 2.2485382709291935e-08,
+  "max_fractional_correction_to_K_on_thermal_grid": 5.617107992613189e-56,
+  "windows": [
+    {
+      "T_bounds_GeV": [
+        157.0,
+        162.0
+      ],
+      "peak_T_GeV": 162.0,
+      "duration_in_H_at_crossover_inverse": 0.03180653687665993,
+      "unit_peak_density_GeV4": 3.177663468566386e-57,
+      "unrestricted_unit_scale_meV": 0.007508046873524182,
+      "unrestricted_inflation_scale_meV": [
+        1.3122677121330715,
+        1.3738247757376043,
+        1.4326777992393234
+      ],
+      "capped_schedule": [
+        {
+          "cap_over_H_at_crossover": 1.0,
+          "best_retention_fraction": 0.02981361411910972,
+          "constant_cap_retention_fraction": 0.029813614112092844,
+          "integrated_cap": 0.03180653687665993,
+          "constant_peak_envelope_fraction": 0.031306029486666546,
+          "resolution_checks": [
+            0.029813614214356896,
+            0.029813614112092844
+          ],
+          "relative_difference_from_fine_midpoint": 2.353581365550935e-10,
+          "max_frozen_unit_scale_meV": 0.0031198278587090326,
+          "max_frozen_inflation_scale_meV": [
+            0.5452882001621584,
+            0.5708670817499875,
+            0.5953223502616152
+          ]
+        },
+        {
+          "cap_over_H_at_crossover": 2.0,
+          "best_retention_fraction": 0.058671553046080425,
+          "constant_cap_retention_fraction": 0.058671553071495394,
+          "integrated_cap": 0.06361307375331986,
+          "constant_peak_envelope_fraction": 0.061631991491113064,
+          "resolution_checks": [
+            0.05867155327907916,
+            0.058671553071495394
+          ],
+          "relative_difference_from_fine_midpoint": 4.33173615170606e-10,
+          "max_frozen_unit_scale_meV": 0.0036951653034683275,
+          "max_frozen_inflation_scale_meV": [
+            0.645846543104999,
+            0.6761425081471157,
+            0.7051076510279672
+          ]
+        },
+        {
+          "cap_over_H_at_crossover": 4.0,
+          "best_retention_fraction": 0.11364016207586898,
+          "constant_cap_retention_fraction": 0.11364016209631075,
+          "integrated_cap": 0.12722614750663971,
+          "constant_peak_envelope_fraction": 0.1194654806070655,
+          "resolution_checks": [
+            0.11364016252335737,
+            0.11364016209631075
+          ],
+          "relative_difference_from_fine_midpoint": 1.798815920417831e-10,
+          "max_frozen_unit_scale_meV": 0.004359231532902085,
+          "max_frozen_inflation_scale_meV": [
+            0.7619130363333283,
+            0.7976535554401013,
+            0.8318240874275897
+          ]
+        }
+      ]
+    },
+    {
+      "T_bounds_GeV": [
+        150.0,
+        170.0
+      ],
+      "peak_T_GeV": 170.0,
+      "duration_in_H_at_crossover_inverse": 0.12694693236528062,
+      "unit_peak_density_GeV4": 3.3741885408042495e-57,
+      "unrestricted_unit_scale_meV": 0.007621533037682745,
+      "unrestricted_inflation_scale_meV": [
+        1.3321029943985927,
+        1.3945905097095443,
+        1.4543331126183787
+      ],
+      "capped_schedule": [
+        {
+          "cap_over_H_at_crossover": 1.0,
+          "best_retention_fraction": 0.0973926324258256,
+          "constant_cap_retention_fraction": 0.09739263249186533,
+          "integrated_cap": 0.12694693236528062,
+          "constant_peak_envelope_fraction": 0.11921958770984911,
+          "resolution_checks": [
+            0.09739263317186608,
+            0.09739263249186533
+          ],
+          "relative_difference_from_fine_midpoint": 6.780772589854941e-10,
+          "max_frozen_unit_scale_meV": 0.004257688285911477,
+          "max_frozen_inflation_scale_meV": [
+            0.744165155072648,
+            0.7790731402036871,
+            0.8124477092460516
+          ]
+        },
+        {
+          "cap_over_H_at_crossover": 2.0,
+          "best_retention_fraction": 0.18191991687962786,
+          "constant_cap_retention_fraction": 0.18191991721455425,
+          "integrated_cap": 0.25389386473056125,
+          "constant_peak_envelope_fraction": 0.2242258653259918,
+          "resolution_checks": [
+            0.18191991873990956,
+            0.18191991721455425
+          ],
+          "relative_difference_from_fine_midpoint": 1.8410650022313333e-09,
+          "max_frozen_unit_scale_meV": 0.004977512951885966,
+          "max_frozen_inflation_scale_meV": [
+            0.8699771916072455,
+            0.9107868837326504,
+            0.9498039132840325
+          ]
+        },
+        {
+          "cap_over_H_at_crossover": 4.0,
+          "best_retention_fraction": 0.3185675356839282,
+          "constant_cap_retention_fraction": 0.318567536076189,
+          "integrated_cap": 0.5077877294611225,
+          "constant_peak_envelope_fraction": 0.3981744919707938,
+          "resolution_checks": [
+            0.31856753969441876,
+            0.318567536076189
+          ],
+          "relative_difference_from_fine_midpoint": 1.2313269102316081e-09,
+          "max_frozen_unit_scale_meV": 0.00572588624248183,
+          "max_frozen_inflation_scale_meV": [
+            1.0007789996426772,
+            1.047724463564019,
+            1.0926077365741111
+          ]
+        }
+      ]
+    },
+    {
+      "T_bounds_GeV": [
+        100.0,
+        300.0
+      ],
+      "peak_T_GeV": 269.66667,
+      "duration_in_H_at_crossover_inverse": 1.153518687070176,
+      "unit_peak_density_GeV4": 7.892048098105957e-57,
+      "unrestricted_unit_scale_meV": 0.009425348798199843,
+      "unrestricted_inflation_scale_meV": [
+        1.6473766229517757,
+        1.72465328427786,
+        1.798535384866289
+      ],
+      "capped_schedule": [
+        {
+          "cap_over_H_at_crossover": 1.0,
+          "best_retention_fraction": 0.16830573648282396,
+          "constant_cap_retention_fraction": 0.11028577343537863,
+          "integrated_cap": 1.153518687070176,
+          "constant_peak_envelope_fraction": 0.6844754184593056,
+          "resolution_checks": [
+            0.1683057312725871,
+            0.16830573577239277
+          ],
+          "relative_difference_from_fine_midpoint": 4.221075293973728e-09,
+          "max_frozen_unit_scale_meV": 0.006037013687260867,
+          "max_frozen_inflation_scale_meV": [
+            1.0551583218578504,
+            1.1046546611573036,
+            1.15197675629092
+          ]
+        },
+        {
+          "cap_over_H_at_crossover": 2.0,
+          "best_retention_fraction": 0.2685730507931982,
+          "constant_cap_retention_fraction": 0.10046044915056604,
+          "integrated_cap": 2.307037374140352,
+          "constant_peak_envelope_fraction": 0.9004442384435697,
+          "resolution_checks": [
+            0.26857301728357214,
+            0.26857304584984193
+          ],
+          "relative_difference_from_fine_midpoint": 1.8406002632335443e-08,
+          "max_frozen_unit_scale_meV": 0.006785206023668266,
+          "max_frozen_inflation_scale_meV": [
+            1.185928502448369,
+            1.2415591299344164,
+            1.2947460500884607
+          ]
+        },
+        {
+          "cap_over_H_at_crossover": 4.0,
+          "best_retention_fraction": 0.3787439105550616,
+          "constant_cap_retention_fraction": 0.05532490604718992,
+          "integrated_cap": 4.614074748280704,
+          "constant_peak_envelope_fraction": 0.9900886503409192,
+          "resolution_checks": [
+            0.37874398694828054,
+            0.3787439186072666
+          ],
+          "relative_difference_from_fine_midpoint": 2.1260288902238606e-08,
+          "max_frozen_unit_scale_meV": 0.007394074900814649,
+          "max_frozen_inflation_scale_meV": [
+            1.2923475195191663,
+            1.3529701483643803,
+            1.4109297843711353
+          ]
+        }
+      ]
+    }
+  ],
+  "fixed_action": {
+    "constant_curvature_solution": "R = 4 * (rho_initial + added_vacuum_density) / M^2",
+    "permanent_vacuum_density_at_zero_offset_GeV4": 0.0,
+    "exact_rational_controls": 135,
+    "paired_clock_test": {
+      "offset_GeV4": 118195312.5,
+      "unshifted_vacuum_tidal_coefficient_per_s2": 0.0,
+      "shifted_vacuum_tidal_coefficient_per_s2": 1.5333247961874223e+19,
+      "curvature_shift_GeV2": 7.971626453123363e-29,
+      "fractional_shift_of_spin_two_coefficient_at_offset": 3.0135687670766323e-56,
+      "relative_response_to_GR_at_fixed_Einstein_coefficient": 1.0,
+      "geodesic_deviation_samples": [
+        {
+          "proper_time_s": 0.0,
+          "shifted_relative_separation": 1.0,
+          "unshifted_relative_separation": 1.0
+        },
+        {
+          "proper_time_s": 2.5537767016223348e-12,
+          "shifted_relative_separation": 1.000050000416668,
+          "unshifted_relative_separation": 1.0
+        },
+        {
+          "proper_time_s": 2.5537767016223348e-11,
+          "shifted_relative_separation": 1.0050041680558486,
+          "unshifted_relative_separation": 1.0
+        },
+        {
+          "proper_time_s": 7.661330104867005e-11,
+          "shifted_relative_separation": 1.0453385141288596,
+          "unshifted_relative_separation": 1.0
+        }
+      ]
+    }
+  },
+  "late_time_cosmic_acceleration_inputs": [],
+  "runtime": {
+    "scipy": "1.18.1",
+    "numpy": "2.5.5",
+    "mpmath": "1.3.0"
+  }
+}

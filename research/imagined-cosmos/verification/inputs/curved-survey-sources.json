@@ -1,0 +1,47 @@
+{
+  "des_tag": "v1.2",
+  "des_revision": "95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c",
+  "likelihood": "https://github.com/des-science/DES-SN5YR/blob/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/5_COSMOLOGY/SN_only_cosmosis_likelihood.py",
+  "release_doi": "10.5281/zenodo.12720778",
+  "pantheon_release": "10.3847/1538-4357/aab9bb",
+  "data": {
+    "DES-SN5YR_DES_HEAD.FITS.gz": {
+      "sha256": "08c1fb41dfe8b4e8a969f205144f94c9f6838a1a895a0fedc75b837fb87fd00a",
+      "bytes": 2929622,
+      "git": "6b5d1b83a9f744a83f81dfd3776b02e296eb971c",
+      "source": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_HEAD.FITS.gz"
+    },
+    "STAT+SYS.txt.gz": {
+      "sha256": "20bc94a881893235a94fc5a1b1c995f4b35bfae333996c2a0ce2696cb05381f2",
+      "bytes": 16284316,
+      "git": "d5aa174d198cf24cfa749b49be288041e5d4721f",
+      "source": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/4_DISTANCES_COVMAT/STAT%2BSYS.txt.gz"
+    },
+    "DES-SN5YR_HD.csv": {
+      "sha256": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+      "bytes": 91860,
+      "git": "15ea34bd50958cb628e38072076d43d2545f46f5",
+      "source": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/4_DISTANCES_COVMAT/DES-SN5YR_HD.csv"
+    },
+    "DES-SN5YR_HD+MetaData.csv": {
+      "sha256": "80e081d13145a7ee66730b59826ed83e6414087fd1e26a5a206a196f650f02c5",
+      "bytes": 662006,
+      "git": "1ca06bb6579daca5a320ea434c4ddf1e31c815cb",
+      "source": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/4_DISTANCES_COVMAT/DES-SN5YR_HD%2BMetaData.csv"
+    },
+    "pantheon-positions.tsv": {
+      "sha256": "160cc1fc845995674a06ac96a9e0a795c678bee391ad7dcc580c95b291ab985c",
+      "bytes": 27879,
+      "source": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F859%2F101%2Ffullz&-out=Name%2C_RA%2C_DE&-out.max=2000&-oc.form=d&-out.meta=hu",
+      "columns": "Name,_RA,_DE. Strip metadata, preserve the released coordinate decimals, emit the tab-separated header name, ra_deg, dec_deg. The CDS release supplies positions from Steinhardt et al. and SIMBAD for Frodo."
+    },
+    "Ancillary_G10.FITRES.gz": {
+      "sha256": "b95b10dc66dbc95fc8ed642174ee361641780fbc796536ead5850d22248c457b",
+      "bytes": 172658,
+      "uncompressed_sha256": "0a77d98038354da76074a3d72e92f1a392e39c240a745aa90cca4c73d690e9aa",
+      "git": "8436a3f57247f18b4c7beaa2bed088c884d2c58b",
+      "source": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/data_fitres/Ancillary_G10.FITRES",
+      "encoding": "gzip in this repository; SHA-256 of the unpacked publication is pinned separately."
+    }
+  }
+}

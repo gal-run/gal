@@ -1,0 +1,26 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+e2f4e35889800409e95c82be428bb85e24bc2eec729ad104d5c0388d01bf1854  ZeroActionBoundary.lean
+replaying ZeroActionBoundary
+'ZeroActionBoundary.expansion_flux_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.ricci_integral_split' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.matter_era_terms' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.wall_flux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.flat_solution_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.flat_solution_friedmann' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.flat_acceleration' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.flat_ricci_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.ball_integrand' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.ballPrimitive_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.ball_condition_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.ball_condition_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.root_unique_aux' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.root_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.root_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.entry_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.entry_time' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.action_density_minus_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.action_density_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.zero_action_minus_rho' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.zero_action_pressure' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ZeroActionBoundary.vacuum_cancels' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

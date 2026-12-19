@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeHolo",
+ "solution_module": "SolutionHolo",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Holo.holo_L_free",
+  "ImaginedCosmos.Census.Holo.holo_hubble_form",
+  "ImaginedCosmos.Census.Holo.holo_bij",
+  "ImaginedCosmos.Census.Holo.holo_ratio"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

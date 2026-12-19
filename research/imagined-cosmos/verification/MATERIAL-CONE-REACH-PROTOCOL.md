@@ -1,0 +1,3 @@
+### Can a measured expansion history locate an edge of the universe?
+
+Construct two smooth spatially flat cosmological histories with precisely the same past dark component, dust and present acceleration. Give one an event horizon and the other infinite future conformal travel distance. Check the tail integrals, an explicit superluminal comoving emitter whose photon arrives, and a flat compact spatial identification as a topology control. Distinguish the observer's causal range from a geometric boundary, and classify which assumptions fix the future. These are identifiability tests of background distance data.

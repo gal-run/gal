@@ -1,0 +1,32 @@
+{
+ "challenge_module": "ChallengeQcdGhostFluid",
+ "solution_module": "SolutionQcdGhostFluid",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdGhostFluid.dust_branch_equations",
+  "ImaginedCosmos.Census.QcdGhostFluid.pressure_derivative",
+  "ImaginedCosmos.Census.QcdGhostFluid.density_sign_on_unbounded_branch",
+  "ImaginedCosmos.Census.QcdGhostFluid.adiabatic_instability",
+  "ImaginedCosmos.Census.QcdGhostFluid.stable_positive_density_interval_bound",
+  "ImaginedCosmos.Census.QcdGhostFluid.stationary_response",
+  "ImaginedCosmos.Census.QcdGhostFluid.additive_response_bounds",
+  "ImaginedCosmos.Census.QcdGhostFluid.smooth_local_curvature_has_zero_linear_response"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdGhostFluid.density",
+  "ImaginedCosmos.Census.QcdGhostFluid.dust",
+  "ImaginedCosmos.Census.QcdGhostFluid.attractor",
+  "ImaginedCosmos.Census.QcdGhostFluid.hubbleRate",
+  "ImaginedCosmos.Census.QcdGhostFluid.pressure",
+  "ImaginedCosmos.Census.QcdGhostFluid.adiabaticSpeedSq"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

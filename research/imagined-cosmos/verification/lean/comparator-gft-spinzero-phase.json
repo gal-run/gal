@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftSpinzeroPhase",
+ "solution_module": "SolutionGftSpinzeroPhase",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSpinzeroPhase.transverse_product_is_orthogonal",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.scaled_phase_lower",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.small_area_budget",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.large_area_tail_powers",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.small_area_tail_powers",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.full_graph_tail_powers",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.area_component_shell_powers",
+  "ImaginedCosmos.Census.GftSpinzeroPhase.revised_contact_tail_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

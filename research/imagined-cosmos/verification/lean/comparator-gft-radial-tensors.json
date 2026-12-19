@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftRadialTensors",
+ "solution_module": "SolutionGftRadialTensors",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftRadialTensors.diagonal_casimir_coefficients",
+  "ImaginedCosmos.Census.GftRadialTensors.adjacent_jump_square",
+  "ImaginedCosmos.Census.GftRadialTensors.radial_dual_weight",
+  "ImaginedCosmos.Census.GftRadialTensors.radial_inverse_power",
+  "ImaginedCosmos.Census.GftRadialTensors.tensor_conditioned_scaling",
+  "ImaginedCosmos.Census.GftRadialTensors.tensor_exterior_graph_powers",
+  "ImaginedCosmos.Census.GftRadialTensors.tensor_limiting_thresholds",
+  "ImaginedCosmos.Census.GftRadialTensors.weighted_legendre_energy_bound"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

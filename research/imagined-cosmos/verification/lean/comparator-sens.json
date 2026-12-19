@@ -1,0 +1,14 @@
+{
+ "challenge_module": "ChallengeSens",
+ "solution_module": "SolutionSens",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Sens.sens_ratio",
+  "ImaginedCosmos.Census.Sens.sens_log_shift",
+  "ImaginedCosmos.Census.Sens.sens_bound",
+  "ImaginedCosmos.Census.Sens.sens_bound_half",
+  "ImaginedCosmos.Census.Sens.sens_ratio_pos"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

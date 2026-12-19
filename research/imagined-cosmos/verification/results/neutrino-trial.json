@@ -1,0 +1,92 @@
+{
+  "largest_1sigma_for_045_central_to_exclude_simple_95_one_sided": 2.2193148409590027,
+  "necessary_missing_observation": "An independent upper limit on the minimal-potential vacuum electron-flavour beta mass, with the same mixing weights. KATRIN measures its local environment.",
+  "records": [
+    {
+      "attainable_pressure_budget": 2.757714995885285e-12,
+      "beta_limit_eV": 0.45,
+      "case": "all_massless_conservative",
+      "constrained_optimizer_relative": 8.881784197001252e-16,
+      "dual_relative_width": 1.1102230246251565e-15,
+      "endpoint_masses_eV": [
+        0.09345649555052671,
+        0.2087995528168945,
+        2.904041338278559
+      ],
+      "masses": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "maximum_energy_lower": 2.7595337046475375e-12,
+      "maximum_energy_upper": 2.7595337046475403e-12,
+      "required_excess_fraction": 0.8903281256415657,
+      "target_beta_eV": 4.100744600133582
+    },
+    {
+      "attainable_pressure_budget": 2.7080543427322656e-12,
+      "beta_limit_eV": 0.45,
+      "case": "normal_lowest",
+      "constrained_optimizer_relative": 8.881784197001252e-16,
+      "dual_relative_width": 1.1102230246251565e-15,
+      "endpoint_masses_eV": [
+        0.09345649555052671,
+        0.2087995528168945,
+        2.904041338278559
+      ],
+      "masses": [
+        0.0,
+        0.008660254037844387,
+        0.05040833264451424
+      ],
+      "maximum_energy_lower": 2.7595337046475375e-12,
+      "maximum_energy_upper": 2.7595337046475403e-12,
+      "required_excess_fraction": 0.8923030856795979,
+      "target_beta_eV": 4.108842821288345
+    },
+    {
+      "attainable_pressure_budget": 2.707526733307519e-12,
+      "beta_limit_eV": 0.45,
+      "case": "normal_1_meV",
+      "constrained_optimizer_relative": 8.881784197001252e-16,
+      "dual_relative_width": 1.1102230246251565e-15,
+      "endpoint_masses_eV": [
+        0.09345649555052671,
+        0.2087995528168945,
+        2.904041338278559
+      ],
+      "masses": [
+        0.001,
+        0.008717797887081347,
+        0.05041825066382212
+      ],
+      "maximum_energy_lower": 2.7595337046475375e-12,
+      "maximum_energy_upper": 2.7595337046475403e-12,
+      "required_excess_fraction": 0.8923240682374864,
+      "target_beta_eV": 4.108928859178175
+    },
+    {
+      "attainable_pressure_budget": 2.6722787769947207e-12,
+      "beta_limit_eV": 0.45,
+      "case": "inverted_lowest",
+      "constrained_optimizer_relative": 8.881784197001252e-16,
+      "dual_relative_width": 1.1102230246251565e-15,
+      "endpoint_masses_eV": [
+        0.09345649555052671,
+        0.2087995528168945,
+        2.904041338278559
+      ],
+      "masses": [
+        0.049959983987187186,
+        0.05070502933634887,
+        0.0
+      ],
+      "maximum_energy_lower": 2.7595337046475375e-12,
+      "maximum_energy_upper": 2.7595337046475403e-12,
+      "required_excess_fraction": 0.8937258481320356,
+      "target_beta_eV": 4.11467678489686
+    }
+  ],
+  "simple_fraction_at_lab_limit": 0.10974410425696617,
+  "universal_analytic_minimum_beta_eV": 4.100448065495378
+}

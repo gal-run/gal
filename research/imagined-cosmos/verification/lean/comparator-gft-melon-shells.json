@@ -1,0 +1,32 @@
+{
+ "challenge_module": "ChallengeGftMelonShells",
+ "solution_module": "SolutionGftMelonShells",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftMelonShells.sorted_fixed_face_majorant",
+  "ImaginedCosmos.Census.GftMelonShells.fixed_face_majorant_cases",
+  "ImaginedCosmos.Census.GftMelonShells.tetrahedral_zero_patterns",
+  "ImaginedCosmos.Census.GftMelonShells.zero_face_zeta_weight",
+  "ImaginedCosmos.Census.GftMelonShells.euler_harmonic_pair_telescope",
+  "ImaginedCosmos.Census.GftMelonShells.unequal_trivalent_closure_square",
+  "ImaginedCosmos.Census.GftMelonShells.two_equal_spin_soft_square",
+  "ImaginedCosmos.Census.GftMelonShells.small_minimum_face_dyadic_exponent"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftMelonShells.fixedFaceMajorant",
+  "ImaginedCosmos.Census.GftMelonShells.edgeEnds",
+  "ImaginedCosmos.Census.GftMelonShells.present",
+  "ImaginedCosmos.Census.GftMelonShells.degree",
+  "ImaginedCosmos.Census.GftMelonShells.zeroCount",
+  "ImaginedCosmos.Census.GftMelonShells.validZeroPatterns"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,64 @@
+fa2c9ca0368c952a0f0d15b83b9749afb9bba99e7927516d1d52ed87e3106384  zero_action_boundary.py
+d01520241fee42080f687fb195eac8d23d9ed804bdbb1eac883bebef0bc09316  zero_action_boundary_checks.py
+c3ebe7cb8dc4c1e900a101efa9f63fcd98e1d2461f967860ac4d2f8dd331f2cd  zero_action_boundary_identities.py
+START 2026-12-02 07:01:25 UTC
+G20  Omega_Lambda 0.68  Omega_r 4.2e-05  a_entry 0.94861  chi_entry 3.12599  chi_0 3.17946  chi_CMB 3.10533  theta 57.677 deg  fraction at entry 0.64462
+G20  Omega_Lambda 0.69  Omega_r 4.2e-05  a_entry 0.93399  chi_entry 3.15054  chi_0 3.22004  chi_CMB 3.14515  theta 57.394 deg  fraction at entry 0.64457
+G20  Omega_Lambda 0.70  Omega_r 4.2e-05  a_entry 0.91934  chi_entry 3.17644  chi_0 3.26241  chi_CMB 3.18673  theta 57.111 deg  fraction at entry 0.64451
+G20  Omega_Lambda 0.69  Omega_r 0.0e+00  a_entry 0.93737  chi_entry 3.19557  chi_0 3.26134  chi_CMB 3.15238  theta 58.081 deg  fraction at entry 0.64705
+precondition P: True  statement without radiation: False
+theta (A) at 0.1 ... 0.9: 86.93 76.56 70.66 66.42 62.98 59.96 57.11 54.19 50.73  monotone: {'A': True, 'B': True, 'C': True}
+angle 57.00 deg -> Omega_Lambda 0.70391
+angle 60.00 deg -> Omega_Lambda 0.59854
+angle 63.00 deg -> Omega_Lambda 0.49930
+angle 47.50 deg -> Omega_Lambda 0.96089
+angle 56.70 deg -> Omega_Lambda 0.71446
+angle 65.90 deg -> Omega_Lambda 0.41395
+angle 75.10 deg -> Omega_Lambda 0.22106
+angle 84.30 deg -> Omega_Lambda 0.11875
+theta (A) towards one: {'with_radiation': {'0.950': 48.24344766542643, '0.980': 45.69741499907309, '0.990': 44.055984200725625, '0.995': 42.553328957741456}, 'without_radiation': {'0.9000': 51.94384755500744, '0.9900': 47.38993029891116, '0.9990': 46.36107568308676, '0.9999': 47.03808735138983}}  pure limit of chi_entry/chi_0: {'A': 41.53674265622104, 'B': 39.16447663777863, 'C': 41.28652866470105}
+I68 0.2211 to 0.7145 (half-width 0.2467)  I95 0.1188 to 0.9609  Planck inside I95: True  theta at Planck 57.544 deg
+measure A at 0.69: a_entry 0.93399  chi_entry 3.15054  theta 57.394 deg  fraction at entry 0.64457  Omega_Lambda(60) 0.5985403290082756  Omega_Lambda(65.9) 0.41395104931611143
+measure B at 0.69: a_entry 0.78918  chi_entry 2.97008  theta 54.107 deg  fraction at entry 0.52243  Omega_Lambda(60) 0.4794321409907547  Omega_Lambda(65.9) 0.31613398673316423
+measure C at 0.69: a_entry 0.92037  chi_entry 3.13529  theta 57.116 deg  fraction at entry 0.63441  Omega_Lambda(60) 0.5880288532282629  Omega_Lambda(65.9) 0.4043886276708605
+pure numbers without radiation: {'A': 0.6470474965961227, 'B': 0.5235842748793659, 'C': 0.6342344133498719}  spread 1.887379141862766e-15
+ball: T 1.088659492483  fraction 0.634234413350  Lambda t^2 1.580239321  (C) minus closed form 1.11e-15
+G21 printed  Omega_Lambda 0.6  chi_0 2.90646  roots: [(1.255252, 3.12189, 63.036)]
+G21 capped  Omega_Lambda 0.6  chi_0 2.90646  roots: [(1.266714, 3.12995, 63.198)]
+G21 printed  Omega_Lambda 0.7  chi_0 3.26241  roots: [(1.082461, 3.33987, 60.049)]
+G21 capped  Omega_Lambda 0.7  chi_0 3.26241  roots: [(1.092379, 3.34855, 60.205)]
+G21 printed  Omega_Lambda 0.8  chi_0 3.82693  roots: [(0.903232, 3.72158, 56.992)]
+G21 capped  Omega_Lambda 0.8  chi_0 3.82693  roots: [(0.911565, 3.73138, 57.142)]
+G21 reproduced: True
+companion form (H)  Omega_Lambda 0.6800  Omega_r 4.2e-05  a_entry 0.85999  chi_entry 3.02317  chi_0 3.17946  theta 55.780 deg
+companion form (H)  Omega_Lambda 0.6900  Omega_r 4.2e-05  a_entry 0.84670  chi_entry 3.04682  chi_0 3.22004  theta 55.505 deg
+companion form (H)  Omega_Lambda 0.7000  Omega_r 4.2e-05  a_entry 0.83338  chi_entry 3.07177  chi_0 3.26241  theta 55.229 deg
+companion form (H)  Omega_Lambda 0.6900  Omega_r 0.0e+00  a_entry 0.85176  chi_entry 3.09453  chi_0 3.26134  theta 56.244 deg
+companion form (H)  Omega_Lambda 0.6847  Omega_r 4.2e-05  a_entry 0.85375  chi_entry 3.03413  chi_0 3.19832  theta 55.651 deg
+companion form (H)  Omega_Lambda 0.6847  Omega_r 0.0e+00  a_entry 0.85879  chi_entry 3.08105  chi_0 3.23893  theta 56.384 deg
+companion form reproduced: True  its statement without radiation: True  theta at 0.5 and 0.7: [60.929313621479245, 55.22883928068424]  Omega_Lambda at 58, 60, 62 deg: [0.599901621536179, 0.5306526191129912, 0.4661190836147386]
+verdict: consistent with the measured angle, and not a prediction of the fraction
+numerics: 2913 integrations, 7845258 right-hand sides, 6265 quadratures (largest error estimate 1e-12), 0 warnings
+main-rc=0
+MAIN-END 2026-12-02 07:02:31 UTC
+pure entry points x = a_entry/a_L: {'A': '1.22388317617222', 'B': '1.03196943761523', 'C': '1.20138531832792', 'H': '1.11210498707453'}
+fractions at entry: {'A': '0.647047496596126', 'B': '0.523584274879376', 'C': '0.634234413349871', 'H': '0.579022954305932'}
+quadrature against closed form without radiation, largest difference: 6.9e-28
+comparisons: 140, largest differences: {'angle': '6.45e-12', 'entry': '1.01e-13', 'other': '1.48e-16'}
+root of sinh 2T = 4T: 1.088659492482653376315212, enclosed between 1.088659492482653376315212023 and 1.088659492482653376315212223: True
+G21 printed  Omega_Lambda 0.6  a 1.255252  sign change within 1e-5: True  (crossing - main -1.08e-10, bound/scale 3.8e-08, 68 panels)
+G21 capped  Omega_Lambda 0.6  a 1.266714  sign change within 1e-5: True  (crossing - main -1.13e-10, bound/scale 0.0e+00, 68 panels)
+G21 printed  Omega_Lambda 0.7  a 1.082461  sign change within 1e-5: True  (crossing - main -8.88e-11, bound/scale 4.2e-08, 71 panels)
+G21 capped  Omega_Lambda 0.7  a 1.092379  sign change within 1e-5: True  (crossing - main -1.31e-10, bound/scale 0.0e+00, 71 panels)
+G21 printed  Omega_Lambda 0.8  a 0.903232  sign change within 1e-5: True  (crossing - main -1.90e-10, bound/scale 4.6e-08, 77 panels)
+G21 capped  Omega_Lambda 0.8  a 0.911565  sign change within 1e-5: True  (crossing - main -1.58e-10, bound/scale 0.0e+00, 77 panels)
+internal checks hold: True
+all agree: True
+checks-rc=0
+CHECKS-END 2026-12-02 07:05:33 UTC
+identities-rc=0
+48. closed form: h(x) is the integral of 1/sqrt(y (1 + y^3)) from 0 to x at the same points, taken in u = sqrt(y), to 1e-20: ok
+49. closed form: h(infinity) = Gamma(1/6) Gamma(1/3)/(3 Gamma(1/2)), to 1e-18: ok
+49 identities hold (SymPy 1.14.0, mpmath 1.3.0).
+END 2026-12-02 07:05:33 UTC
+za-run-done

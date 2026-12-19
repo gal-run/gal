@@ -1,0 +1,442 @@
+{
+  "KZ_T90_years": 3.8e+26,
+  "calibration": "Central published shell model, choice of unknown couplings and equal electron energies. Nuclear responses are theoretical. Varying the subtraction scale is a diagnostic, not a confidence interval.",
+  "cases": {
+    "electron_yukawa": [
+      {
+        "all_phases_survive": false,
+        "any_phase_survives": false,
+        "half_life_envelope_years": [
+          1.3854802453729089e+25,
+          1.119415184613063e+26
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.1838432974865792,
+              6.120728551745563e-08
+            ],
+            "heavy_eV": 1329593757921.5383,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.1838432974865792,
+              6.132795237187813e-08
+            ],
+            "heavy_eV": 1328302909278.3206,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.18384329748657915,
+              5.733973750044821e-08
+            ],
+            "heavy_eV": 1373092525588.0508,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          0.2577231469480871,
+          0.7325695345060983
+        ],
+        "ultrasoft_scale_over_mpi": 0.5,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 0.5427549569734275
+      },
+      {
+        "all_phases_survive": false,
+        "any_phase_survives": false,
+        "half_life_envelope_years": [
+          1.4238896791262146e+25,
+          1.1504485418345031e+26
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.2345181762504693,
+              6.120728551745563e-08
+            ],
+            "heavy_eV": 1329593757921.5383,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.2345181762504693,
+              6.132795237187813e-08
+            ],
+            "heavy_eV": 1328302909278.3206,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.23451817625046925,
+              5.733973750044821e-08
+            ],
+            "heavy_eV": 1373092525588.0508,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          0.2542233419651359,
+          0.7226214544152618
+        ],
+        "ultrasoft_scale_over_mpi": 1.0,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 0.5502268770900215
+      },
+      {
+        "all_phases_survive": false,
+        "any_phase_survives": false,
+        "half_life_envelope_years": [
+          1.4639187645753892e+25,
+          1.1827905158394525e+26
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.28519305501435943,
+              6.120728551745563e-08
+            ],
+            "heavy_eV": 1329593757921.5383,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.28519305501435943,
+              6.132795237187813e-08
+            ],
+            "heavy_eV": 1328302909278.3206,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              -2.7,
+              -1.2155053485240679,
+              0.2851930550143594,
+              5.733973750044821e-08
+            ],
+            "heavy_eV": 1373092525588.0508,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          0.2507235369821847,
+          0.7126733743244253
+        ],
+        "ultrasoft_scale_over_mpi": 2.0,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 0.5579073955980632
+      }
+    ],
+    "one_eV": [
+      {
+        "all_phases_survive": true,
+        "any_phase_survives": true,
+        "half_life_envelope_years": [
+          9.520173235568294e+50,
+          7.741211529207605e+51
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              1.4046336088677588e-15,
+              3.1467934951994053e-17,
+              -4.685847492500587e-13,
+              0.0
+            ],
+            "heavy_eV": 5.091889285129562,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              1.4018993986729516e-15,
+              3.140668058075734e-17,
+              -4.677032074620924e-13,
+              0.0
+            ],
+            "heavy_eV": 5.086945776380394,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              1.4983141935924042e-15,
+              3.356665630311909e-17,
+              -4.987520671795611e-13,
+              0.0
+            ],
+            "heavy_eV": 5.258474685879108,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          3.099163975395732e-14,
+          8.83744241546945e-14
+        ],
+        "ultrasoft_scale_over_mpi": 0.5,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 4513491917284.048
+      },
+      {
+        "all_phases_survive": true,
+        "any_phase_survives": true,
+        "half_life_envelope_years": [
+          9.520173235568294e+50,
+          7.741211529207605e+51
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              1.4046336088677588e-15,
+              3.1467934951994053e-17,
+              -4.685847492500587e-13,
+              0.0
+            ],
+            "heavy_eV": 5.091889285129562,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              1.4018993986729516e-15,
+              3.140668058075734e-17,
+              -4.677032074620924e-13,
+              0.0
+            ],
+            "heavy_eV": 5.086945776380394,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              1.4983141935924042e-15,
+              3.356665630311909e-17,
+              -4.987520671795611e-13,
+              0.0
+            ],
+            "heavy_eV": 5.258474685879108,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          3.099163975395732e-14,
+          8.83744241546945e-14
+        ],
+        "ultrasoft_scale_over_mpi": 1.0,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 4513491917284.048
+      },
+      {
+        "all_phases_survive": true,
+        "any_phase_survives": true,
+        "half_life_envelope_years": [
+          9.520173235568294e+50,
+          7.741211529207605e+51
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              1.4046336088677588e-15,
+              3.1467934951994053e-17,
+              -4.685847492500587e-13,
+              0.0
+            ],
+            "heavy_eV": 5.091889285129562,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              1.4018993986729516e-15,
+              3.140668058075734e-17,
+              -4.677032074620924e-13,
+              0.0
+            ],
+            "heavy_eV": 5.086945776380394,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              1.4983141935924042e-15,
+              3.356665630311909e-17,
+              -4.987520671795611e-13,
+              0.0
+            ],
+            "heavy_eV": 5.258474685879108,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          3.099163975395732e-14,
+          8.83744241546945e-14
+        ],
+        "ultrasoft_scale_over_mpi": 2.0,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 4513491917284.048
+      }
+    ],
+    "one_keV": [
+      {
+        "all_phases_survive": true,
+        "any_phase_survives": true,
+        "half_life_envelope_years": [
+          1.521292390271978e+29,
+          1.2345297046727096e+30
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              0.001406837661726733,
+              3.147648270169424e-05,
+              -0.03703006572675638,
+              0.0
+            ],
+            "heavy_eV": 5091889.285129562,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              0.00140410789991791,
+              3.141546814429663e-05,
+              -0.03697881066461899,
+              0.0
+            ],
+            "heavy_eV": 5086945.776380395,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              0.00150037290455795,
+              3.3567012651866905e-05,
+              -0.038766781667159224,
+              0.0
+            ],
+            "heavy_eV": 5258474.6858791085,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          0.002454133876722057,
+          0.006991054312548944
+        ],
+        "ultrasoft_scale_over_mpi": 0.5,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 56.99791558221806
+      },
+      {
+        "all_phases_survive": true,
+        "any_phase_survives": true,
+        "half_life_envelope_years": [
+          1.521292390271978e+29,
+          1.2345297046727096e+30
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              0.001406837661726733,
+              3.147648270169424e-05,
+              -0.03703006572675638,
+              0.0
+            ],
+            "heavy_eV": 5091889.285129562,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              0.00140410789991791,
+              3.141546814429663e-05,
+              -0.03697881066461899,
+              0.0
+            ],
+            "heavy_eV": 5086945.776380395,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              0.00150037290455795,
+              3.3567012651866905e-05,
+              -0.038766781667159224,
+              0.0
+            ],
+            "heavy_eV": 5258474.6858791085,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          0.002454133876722057,
+          0.006991054312548944
+        ],
+        "ultrasoft_scale_over_mpi": 1.0,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 56.99791558221806
+      },
+      {
+        "all_phases_survive": true,
+        "any_phase_survives": true,
+        "half_life_envelope_years": [
+          1.521292390271978e+29,
+          1.2345297046727096e+30
+        ],
+        "pairs": [
+          {
+            "dimensionless_response_difference": [
+              0.001406837661726733,
+              3.147648270169424e-05,
+              -0.03703006572675638,
+              0.0
+            ],
+            "heavy_eV": 5091889.285129562,
+            "light_eV": 0.196390758715123
+          },
+          {
+            "dimensionless_response_difference": [
+              0.00140410789991791,
+              3.141546814429663e-05,
+              -0.03697881066461899,
+              0.0
+            ],
+            "heavy_eV": 5086945.776380395,
+            "light_eV": 0.19658161182750958
+          },
+          {
+            "dimensionless_response_difference": [
+              0.00150037290455795,
+              3.3567012651866905e-05,
+              -0.038766781667159224,
+              0.0
+            ],
+            "heavy_eV": 5258474.6858791085,
+            "light_eV": 0.19016921440838327
+          }
+        ],
+        "response_weighted_mass_eV": [
+          0.002454133876722057,
+          0.006991054312548944
+        ],
+        "ultrasoft_scale_over_mpi": 2.0,
+        "uniform_amplitude_factor_for_all_phase_exclusion": 56.99791558221806
+      }
+    ]
+  },
+  "chiEFT_components": [
+    "potential",
+    "hard",
+    "ultrasoft",
+    "dimension nine"
+  ],
+  "linear_slope_inverse_MeV": 58.40269488852185,
+  "max_relative_loop_identity_error": 3.577082301727851e-48,
+  "qcd_running_at_100GeV": 0.8090376979632056,
+  "qcd_running_at_1TeV": 0.7510824411678284,
+  "zero_mass_parts": [
+    -2.7,
+    -1.2155053485240679,
+    0.23451817625046845,
+    0.0
+  ]
+}

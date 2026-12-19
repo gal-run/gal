@@ -1,0 +1,17 @@
+55ebc0e0c016d597c89f7fafc03b12fc55fc1fb705a21edbe97777f23a60057f  observer_boundary.py
+52a2ce047141299f9f24e8defa8223b9e7e7225619bd0c0ead37e77a95bcc72a  observer_boundary_checks.py
+567e8c0653f560dcb0d8b4acee00533ca82d025d5b70802a0d6b087b268f73a9  observer_boundary_identities.py
+START 2026-12-04 21:09:44 UTC
+verdict: not reproduced
+P holds: False | quadratures: 283 | warnings: 0
+main-rc=0
+MAIN-END 2026-12-04 21:09:45 UTC
+all agree: True | comparisons: 38 | failures: []
+checks-rc=0
+CHECKS-END 2026-12-04 21:09:53 UTC
+identities-rc=0
+holds  3(d) that expression starts at k^5 r^5 / 15, so it vanishes identically only for k = 0
+holds  3(e) on a null ray of -dt^2 + a^2 dr^2, d(1/a)/dr = (da/dt)/a for dr = -dt/a
+19 identities hold (SymPy 1.14.0)
+END 2026-12-04 21:09:53 UTC
+ob-run-done

@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "script": "chiral_harmonics.py",
+      "result": "chiral-harmonics.json",
+      "bytes": 103748,
+      "sha256": "ef44f7ddb0c55b9a870754e7edef71b2e94120ad7d839344cef3dc40cd9c8e2b",
+      "identical_bytes": true
+    },
+    {
+      "script": "chiral_alignment.py",
+      "result": "chiral-alignment.json",
+      "bytes": 99236,
+      "sha256": "bc0c2d3a750b174e566b6fd477f980fa989b14259a7a1a5d088a1e23c7c05f5b",
+      "identical_bytes": true
+    },
+    {
+      "script": "chiral_cycles.py",
+      "result": "chiral-cycles.json",
+      "bytes": 3580,
+      "sha256": "4ff3b872c04a243963c4ae6eaba2b95f2aa07740b377d46a0bd2094759e3264a",
+      "identical_bytes": true
+    },
+    {
+      "script": "chiral_distances.py",
+      "result": "chiral-distances.json",
+      "bytes": 2011,
+      "sha256": "47f71f9cf96844512c6d80935acda06ca64c1b476df2106af022ee7137e07217",
+      "identical_bytes": true
+    },
+    {
+      "script": "chiral_external.py",
+      "result": "chiral-external.json",
+      "bytes": 3487,
+      "sha256": "5c648b45950b762085db11052bcd0d07c700f808e61ceb7ffb761dd52b774fe4",
+      "identical_bytes": true
+    }
+  ]
+}

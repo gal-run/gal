@@ -1,0 +1,4 @@
+'HorizonMemory.primitive_slope' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMemory.positive_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMemory.radius_to_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonMemory.missing_boundary_term' depends on axioms: [propext, Classical.choice, Quot.sound]

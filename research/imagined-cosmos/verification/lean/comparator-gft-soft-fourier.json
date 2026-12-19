@@ -1,0 +1,26 @@
+{
+ "challenge_module": "ChallengeGftSoftFourier",
+ "solution_module": "SolutionGftSoftFourier",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSoftFourier.relative_fourier_planar_cross",
+  "ImaginedCosmos.Census.GftSoftFourier.quaternion_cross_character_bound",
+  "ImaginedCosmos.Census.GftSoftFourier.planar_split_constant",
+  "ImaginedCosmos.Census.GftSoftFourier.bessel_shell_exponents",
+  "ImaginedCosmos.Census.GftSoftFourier.mixed_order_two_thirds_window_power",
+  "ImaginedCosmos.Census.GftSoftFourier.sharp_negative_window_layer_exponent",
+  "ImaginedCosmos.Census.GftSoftFourier.four_parallel_compact_laplace_bound",
+  "ImaginedCosmos.Census.GftSoftFourier.compact_laplace_short_and_long_integral",
+  "ImaginedCosmos.Census.GftSoftFourier.soft_graph_spin_sum_exponent"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

@@ -1,0 +1,24 @@
+{
+  "environment": "Clean directory with four input JSONs, two specified parent mass/vacuum records and source only. Independent numerical methods are recorded in the individual outputs.",
+  "flint": "0.8.0",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.5",
+  "python": "3.12.3",
+  "replayed": {
+    "bounce": "93bbfbe15856594e4b2a5c1de2b7d243ce64d20931d56c5cd0fbe55d289190cc",
+    "center": "0657a03f867313bf7d0a97948ddc802b47dc876a67816e297564121c51058187",
+    "certificate": "0349992e965646e1b68e23ea476c3a6df9b6a7f35c8b0877f2e48c6ac59b897d",
+    "circle": "57a455703c805fa2d6fb8b16354bec9dedb652ed89080799ac43fe82a30523ed",
+    "jacobi": "7d26848d169364e92e9b77ffa1e25dbc0065f25a5b90b062b0b40cb03d44dfde",
+    "modes": "548e9ea181c965aeb5f6f12e0d43dccfe4fd1ba79fa7e5ab077ea6999f1eaf65",
+    "pion": "a31929ff83fa211b4413e538f2cf3d01498ffa2548a099a662b61dcab12a5682",
+    "qed": "e1e2b5117022d8c37eeb80582a4ab4ca05e9e60ca82f6190dc3c5ee367305616",
+    "response": "0ed74f683aa7be324f7ffe2815809670be41320dd73a24f422935840b1ad70b1",
+    "scan": "1ec5a9d21c23c65833d1fc563acddf8d36315d2f154efa35c4deec80f04c9afd",
+    "spin": "a9a7f8963033ba5a03ff680206dd11bd46d6268d4bb3ffde6d761e5b9e71bd24",
+    "threshold": "4a3670f04c09b7c2f8eda13f1aa6787bca1533a5375f52243495fa78eda70167",
+    "wilson": "848353d367d35e16f3899bd1d61298be9f4733393bbf9f56fba49e7d2259f581"
+  },
+  "scipy": "1.18.1",
+  "sympy": "1.14.0"
+}

@@ -1,0 +1,283 @@
+{
+  "scope": "Prescribed infrared kernel, analytic local control, compact flux control and conditional background equation. Physical full-QCD slope unresolved.",
+  "spectrum": {
+    "pure_gluon_coefficient": -0.3183098861837907,
+    "finite_signed_spectral_limit": "pure_gluon_coefficient times the net point mass at zero",
+    "max_quadrature_relative_error": 2.220446049250313e-16,
+    "numerical_comparisons": 42,
+    "samples": [
+      {
+        "H_over_Lambda": 0.1,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.3162835300543472,
+          "positive_gap": -0.03151889010169365,
+          "gapless_continuum": -0.055656151944317014,
+          "positive_atom_and_continuum": -0.12131958550418544,
+          "negative_atom_and_continuum": 0.03783535758770991
+        }
+      },
+      {
+        "H_over_Lambda": 0.01,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.3181072438840534,
+          "positive_gap": -0.0031827806155977894,
+          "gapless_continuum": -0.009228328598887562,
+          "positive_atom_and_continuum": -0.08649871799511334,
+          "negative_atom_and_continuum": 0.072656225096782
+        }
+      },
+      {
+        "H_over_Lambda": 0.001,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.31828962194712973,
+          "positive_gap": -0.00031830956787454114,
+          "gapless_continuum": -0.0012892986898357783,
+          "positive_atom_and_continuum": -0.0805444455633245,
+          "negative_atom_and_continuum": 0.07861049752857084
+        }
+      },
+      {
+        "H_over_Lambda": 0.0001,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.3183078597601179,
+          "positive_gap": -3.183098830006919e-05,
+          "gapless_continuum": -0.00016557664695800726,
+          "positive_atom_and_continuum": -0.07970165403116618,
+          "negative_atom_and_continuum": 0.07945328906072917
+        }
+      },
+      {
+        "H_over_Lambda": 1e-05,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.3183096835414234,
+          "positive_gap": -3.183098861519597e-06,
+          "gapless_continuum": -2.0222342688228326e-05,
+          "positive_atom_and_continuum": -0.07959263830296384,
+          "negative_atom_and_continuum": 0.0795623047889315
+        }
+      },
+      {
+        "H_over_Lambda": 1e-06,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.31830986591955396,
+          "positive_gap": -3.1830988618347237e-07,
+          "gapless_continuum": -2.388702068260577e-06,
+          "positive_atom_and_continuum": -0.07957926307249887,
+          "negative_atom_and_continuum": 0.07957568001939648
+        }
+      },
+      {
+        "H_over_Lambda": 1e-08,
+        "slope": {
+          "unshifted": -0.3183098861837907,
+          "ultraviolet_cutoff_at_ten": -0.31830988598114834,
+          "positive_gap": -3.183098861837907e-09,
+          "gapless_continuum": -3.1216376671399846e-08,
+          "positive_atom_and_continuum": -0.07957749495823017,
+          "negative_atom_and_continuum": 0.07957744813366517
+        }
+      }
+    ]
+  },
+  "expansion": {
+    "Lambda_eV": 200000000.0,
+    "M_reduced_eV": 2.435e+27,
+    "H_unit_eV": 4.49749615955992e-31,
+    "density_unit_eV4": 3.597996927647936e-06,
+    "pure_gluon_positive_vacuum_root": false,
+    "pure_gluon_H_root_eV": 0.0,
+    "positive_control_coefficient": 0.25,
+    "positive_control_H_eV": 1.12437403988998e-31,
+    "response_of_H_squared_relative_to_GR": 2.0,
+    "response_checked_by_finite_difference": 2.0000000002129426,
+    "offset_samples": [
+      {
+        "added_density_over_branch_density": -0.24,
+        "H_squared_over_unshifted": 0.3600000000000001
+      },
+      {
+        "added_density_over_branch_density": -0.1,
+        "H_squared_over_unshifted": 0.7872983346207417
+      },
+      {
+        "added_density_over_branch_density": 0,
+        "H_squared_over_unshifted": 1.0
+      },
+      {
+        "added_density_over_branch_density": 0.01,
+        "H_squared_over_unshifted": 1.0199019513592789
+      },
+      {
+        "added_density_over_branch_density": 0.1,
+        "H_squared_over_unshifted": 1.1916079783099618
+      },
+      {
+        "added_density_over_branch_density": 1,
+        "H_squared_over_unshifted": 2.618033988749895
+      },
+      {
+        "added_density_over_branch_density": 100,
+        "H_squared_over_unshifted": 110.51249219725041
+      }
+    ],
+    "constant_coefficient_budget_at_H_over_branch_H": {
+      "1": 1.0,
+      "10": 0.1,
+      "100": 0.01,
+      "1000": 0.001,
+      "1000000": 1e-06
+    }
+  },
+  "energy_accounting": {
+    "separately_conserved_dust_example": [
+      {
+        "a": 0.001,
+        "H_over_H_star": 31623.276605636638,
+        "vacuum_w": -0.5000079056941494,
+        "energy_in_unit_comoving_volume": 3.162327660563664e-05
+      },
+      {
+        "a": 0.1,
+        "H_over_H_star": 32.126729201736936,
+        "vacuum_w": -0.5079047061239033,
+        "energy_in_unit_comoving_volume": 0.032126729201736946
+      },
+      {
+        "a": 0.5,
+        "H_over_H_star": 3.3722813232690143,
+        "vacuum_w": -0.5870388279778489,
+        "energy_in_unit_comoving_volume": 0.4215351654086268
+      },
+      {
+        "a": 1,
+        "H_over_H_star": 1.618033988749895,
+        "vacuum_w": -0.723606797749979,
+        "energy_in_unit_comoving_volume": 1.618033988749895
+      },
+      {
+        "a": 2,
+        "H_over_H_star": 1.1123724356957945,
+        "vacuum_w": -0.908248290463863,
+        "energy_in_unit_comoving_volume": 8.898979485566356
+      },
+      {
+        "a": 10,
+        "H_over_H_star": 1.000999001995014,
+        "vacuum_w": -0.9990029900348744,
+        "energy_in_unit_comoving_volume": 1000.9990019950139
+      },
+      {
+        "a": 100,
+        "H_over_H_star": 1.000000999999,
+        "vacuum_w": -0.999999000003,
+        "energy_in_unit_comoving_volume": 1000000.9999990001
+      }
+    ],
+    "max_relative_pressure_work_residual": 1.4990342300791326e-10
+  },
+  "flux_control": {
+    "shape": "round four-sphere",
+    "theta": 0,
+    "samples": [
+      {
+        "q_squared_V_over_two": 0.2,
+        "H_over_sqrt_q": 2.8480795901707565,
+        "rho_over_q_squared_on_two": 2.5,
+        "theta_susceptibility_in_flat_limit_units": 7.307285759543858e-20
+      },
+      {
+        "q_squared_V_over_two": 1.0,
+        "H_over_sqrt_q": 1.9046256137279147,
+        "rho_over_q_squared_on_two": 0.49897913083282047,
+        "theta_susceptibility_in_flat_limit_units": 0.0020417383343590764
+      },
+      {
+        "q_squared_V_over_two": 5.0,
+        "H_over_sqrt_q": 1.2736999137903107,
+        "rho_over_q_squared_on_two": 0.013296725173624157,
+        "theta_susceptibility_in_flat_limit_units": 0.8670327482637584
+      },
+      {
+        "q_squared_V_over_two": 10.0,
+        "H_over_sqrt_q": 1.0710496916152374,
+        "rho_over_q_squared_on_two": 9.07916156590558e-05,
+        "theta_susceptibility_in_flat_limit_units": 0.9981841676868188
+      },
+      {
+        "q_squared_V_over_two": 40.0,
+        "H_over_sqrt_q": 0.7573464999288949,
+        "rho_over_q_squared_on_two": 8.496708510583178e-18,
+        "theta_susceptibility_in_flat_limit_units": 0.9999999999999993
+      },
+      {
+        "q_squared_V_over_two": 120.0,
+        "H_over_sqrt_q": 0.5754588970493056,
+        "rho_over_q_squared_on_two": 1.5335296147444e-52,
+        "theta_susceptibility_in_flat_limit_units": 1.0
+      }
+    ]
+  },
+  "curvature_combination": {
+    "levels": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "weights": [
+      -64,
+      84,
+      -21,
+      1
+    ],
+    "linear_normalization": 28,
+    "independent_equal_noise_amplification": 3.845551365685089,
+    "samples": [
+      {
+        "smallest_H_over_Lambda": 0.1,
+        "analytic_control": 0.00162,
+        "nonanalytic_control": -0.3166898861837907
+      },
+      {
+        "smallest_H_over_Lambda": 0.001,
+        "analytic_control": 1.62e-13,
+        "nonanalytic_control": -0.3183098861836287
+      },
+      {
+        "smallest_H_over_Lambda": 1e-05,
+        "analytic_control": 1.62e-23,
+        "nonanalytic_control": -0.3183098861837907
+      },
+      {
+        "smallest_H_over_Lambda": 1e-07,
+        "analytic_control": 1.62e-33,
+        "nonanalytic_control": -0.3183098861837907
+      }
+    ]
+  },
+  "current_and_stress_control": {
+    "current_readouts": [
+      0.112,
+      0.112,
+      0.112
+    ],
+    "curvature_slopes": [
+      -0.3,
+      0.0,
+      0.3
+    ],
+    "scope": "Counterexample to inferring vacuum stress from a current observable."
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "scipy": "1.18.1",
+    "mpmath": "1.3.0"
+  },
+  "late_time_cosmology_inputs": []
+}

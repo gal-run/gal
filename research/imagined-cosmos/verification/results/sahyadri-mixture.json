@@ -1,0 +1,128 @@
+{
+  "default2048": {
+    "natural_fraction": [
+      0.12046112882932966,
+      0.12205579693574205,
+      0.10738174868609651,
+      0.08954261672095548,
+      0.06212819036653233
+    ],
+    "natural_B": 0.0006549774628913388,
+    "mixed_mode_max_error_kms": 2.2469334198890888e-14,
+    "epoch_derivatives": [
+      -0.00013403368174165004,
+      0.001988152616785323,
+      -0.00021915291765990143,
+      -0.0003410753779927027,
+      0.0038512947140059792
+    ],
+    "derivative_internal_sigma": [
+      0.000785041543745753,
+      0.0029598503048757466,
+      0.0019713331356722564,
+      0.0033894901235692605,
+      0.0058865536042418416
+    ],
+    "derivative_common_shift": 0.005145185353397048,
+    "common_derivative_internal_sigma": 0.008002808836453032,
+    "worst_case_linear_fraction_error": 0.05600793878000676,
+    "finite_fraction_error": 0.05533047198111325,
+    "witness_fractions": [
+      0.06513065684821641,
+      0.1773862689168553,
+      0.05205127670498326,
+      0.03421214473984223,
+      0.11745866234764558
+    ],
+    "witness_delta_B": 0.0003659395909393039,
+    "target": 0.00036593959093921696,
+    "corner_crosscheck_absolute": 0.0,
+    "examples": {
+      "0.01": {
+        "worst_displacement": 6.548401749336015e-05,
+        "common_shift_displacements": [
+          -5.130409194174237e-05,
+          5.1598957752335695e-05
+        ]
+      },
+      "0.02": {
+        "worst_displacement": 0.0001312598351978693,
+        "common_shift_displacements": [
+          -0.00010231136072107357,
+          0.00010349079453230239
+        ]
+      },
+      "0.05": {
+        "worst_displacement": 0.00033030700049876255,
+        "common_shift_displacements": [
+          -0.0002535331016312204,
+          0.0002609032755449828
+        ]
+      }
+    },
+    "description": "Absolute fractional errors on the satellite number fraction at each epoch. The finite witness is conditional on this box, catalogue, reference and interpolation. It is not a measured error or a survey constraint."
+  },
+  "var_Om_p2048": {
+    "natural_fraction": [
+      0.12283249099489012,
+      0.1286732324445512,
+      0.11154388000331482,
+      0.09277211927843908,
+      0.06789332230721522
+    ],
+    "natural_B": 0.00024010372613745531,
+    "mixed_mode_max_error_kms": 3.557151798805476e-14,
+    "epoch_derivatives": [
+      5.2420461150546795e-05,
+      0.00014236884471346715,
+      -0.0027234937172030535,
+      -0.004550052318724905,
+      -0.003590752117939111
+    ],
+    "derivative_internal_sigma": [
+      0.0009425887356275516,
+      0.003633609255856023,
+      0.0016092953915854665,
+      0.0029383049058546895,
+      0.006515138133973446
+    ],
+    "derivative_common_shift": -0.010669508848003054,
+    "common_derivative_internal_sigma": 0.009026272709310428,
+    "worst_case_linear_fraction_error": 0.033089492444263145,
+    "finite_fraction_error": 0.032921668669212714,
+    "witness_fractions": [
+      0.0899108223256774,
+      0.09575156377533849,
+      0.14446554867252753,
+      0.1256937879476518,
+      0.10081499097642793
+    ],
+    "witness_delta_B": -0.0003659395909392167,
+    "target": 0.00036593959093921696,
+    "corner_crosscheck_absolute": 5.421010862427522e-20,
+    "examples": {
+      "0.01": {
+        "worst_displacement": 0.00011076341275963766,
+        "common_shift_displacements": [
+          0.00010652139560330423,
+          -0.00010686760338136434
+        ]
+      },
+      "0.02": {
+        "worst_displacement": 0.00022186963903392736,
+        "common_shift_displacements": [
+          0.0002126930495200129,
+          -0.00021407788071867322
+        ]
+      },
+      "0.05": {
+        "worst_displacement": 0.0005572112631899346,
+        "common_shift_displacements": [
+          0.0005290742272046072,
+          -0.0005377294258924912
+        ]
+      }
+    },
+    "description": "Absolute fractional errors on the satellite number fraction at each epoch. The finite witness is conditional on this box, catalogue, reference and interpolation. It is not a measured error or a survey constraint."
+  }
+}

@@ -1,0 +1,100 @@
+{
+  "cmb": {
+    "CL": 0.95,
+    "doi": "10.1051/0004-6361/201833910",
+    "selection": "TT,TE,EE+lowE, constant mass LCDM extension, no BAO",
+    "sum_eV": 0.26
+  },
+  "conditional": {
+    "inverted": {
+      "2": {
+        "beta_eV": 0.19631404448456052,
+        "conservative_xenon_half_life_yr": 1.1857714903883185e+27,
+        "double_beta_range_eV": [
+          0.06906390441027799,
+          0.19631186760582348
+        ],
+        "lab_sum_eV": 0.5831415849510159,
+        "lightest_eV": 0.19016921440838327,
+        "phases_checked": true,
+        "sum_range_eV": [
+          0.5831415829783869,
+          0.5831417877840189
+        ]
+      },
+      "4": {
+        "beta_eV": 0.2762581858457061,
+        "conservative_xenon_half_life_yr": null,
+        "double_beta_range_eV": null,
+        "lab_sum_eV": 0.8246870235434001,
+        "lightest_eV": 0.2719259297926116,
+        "phases_checked": false,
+        "sum_range_eV": [
+          0.824687023194802,
+          0.8246870593876099
+        ]
+      }
+    },
+    "normal": {
+      "2": null,
+      "4": null
+    }
+  },
+  "kamland": {
+    "CL": 0.9,
+    "doi": "10.1103/jkf6-48j8",
+    "half_life_yr": 3.8e+26,
+    "mass_upper_eV_range": [
+      0.028,
+      0.122
+    ]
+  },
+  "meaning": "Light Majorana exchange with nuclear-model uncertainty; no Dirac double-beta inference. Planck shares calibration data and assumes a cosmology.",
+  "solar_sensitivity": [
+    [
+      -2,
+      0.19625848374042493,
+      [
+        0.07573136334200478,
+        0.1962563079614735
+      ],
+      9.861698199160225e+26
+    ],
+    [
+      -1,
+      0.19628630702966735,
+      [
+        0.0723980942791726,
+        0.19628413069520995
+      ],
+      1.0790684356520089e+27
+    ],
+    [
+      0,
+      0.19631404448456052,
+      [
+        0.06906390441027799,
+        0.19631186760582348
+      ],
+      1.1857714903883185e+27
+    ],
+    [
+      1,
+      0.19634169839751522,
+      [
+        0.06572879885468963,
+        0.19633952098578483
+      ],
+      1.3091574035138807e+27
+    ],
+    [
+      2,
+      0.19636927087916095,
+      [
+        0.06239278251847999,
+        0.19636709294577734
+      ],
+      1.452896071762031e+27
+    ]
+  ]
+}

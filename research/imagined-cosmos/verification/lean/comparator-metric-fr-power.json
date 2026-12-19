@@ -1,0 +1,55 @@
+{
+ "challenge_module": "ChallengeMetricFRPower",
+ "solution_module": "SolutionMetricFRPower",
+ "theorem_names": [
+  "ImaginedCosmos.Census.MetricFR.published_power_action_matches",
+  "ImaginedCosmos.Census.MetricFR.power_shape_derivative",
+  "ImaginedCosmos.Census.MetricFR.power_action_first_derivative",
+  "ImaginedCosmos.Census.MetricFR.power_action_second_derivative",
+  "ImaginedCosmos.Census.MetricFR.power_stationary_vacuum_exact",
+  "ImaginedCosmos.Census.MetricFR.power_zero_vacuum_forces_positive_denominator",
+  "ImaginedCosmos.Census.MetricFR.power_zero_vacuum_amplitude",
+  "ImaginedCosmos.Census.MetricFR.power_zero_vacuum_coefficients",
+  "ImaginedCosmos.Census.MetricFR.power_scalar_second_positive_on_tensor_branch",
+  "ImaginedCosmos.Census.MetricFR.power_zero_vacuum_stability_equivalence",
+  "ImaginedCosmos.Census.MetricFR.vacuum_response_positive_for_small_exponents",
+  "ImaginedCosmos.Census.MetricFR.vacuum_response_factor_large_exponents",
+  "ImaginedCosmos.Census.MetricFR.vacuum_response_threshold_bounds",
+  "ImaginedCosmos.Census.MetricFR.vacuum_response_exact_large_exponent_threshold",
+  "ImaginedCosmos.Census.MetricFR.power_zero_vacuum_exact_stability_classification",
+  "ImaginedCosmos.Census.MetricFR.published_power_derivative_jet",
+  "ImaginedCosmos.Census.MetricFR.published_power_every_curvature_with_near_einstein_tensor",
+  "ImaginedCosmos.Census.MetricFR.power_shape_strictly_increases",
+  "ImaginedCosmos.Census.MetricFR.power_response_numerator_exact",
+  "ImaginedCosmos.Census.MetricFR.power_response_correction_derivative",
+  "ImaginedCosmos.Census.MetricFR.power_response_correction_nonnegative",
+  "ImaginedCosmos.Census.MetricFR.power_response_correction_antitone",
+  "ImaginedCosmos.Census.MetricFR.large_power_stationary_response_numerator_nondecreasing",
+  "ImaginedCosmos.Census.MetricFR.large_power_positive_derivative_jet",
+  "ImaginedCosmos.Census.MetricFR.power_stationary_vacuum_grows_at_least_linearly",
+  "ImaginedCosmos.Census.MetricFR.large_power_stationary_map_strict_mono",
+  "ImaginedCosmos.Census.MetricFR.large_power_stationary_ray_has_unique_response",
+  "ImaginedCosmos.Census.MetricFR.large_power_positive_vacuum_shift_transmits"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.MetricFR.powerShape",
+  "ImaginedCosmos.Census.MetricFR.powerAction",
+  "ImaginedCosmos.Census.MetricFR.publishedPowerAction",
+  "ImaginedCosmos.Census.MetricFR.powerFirst",
+  "ImaginedCosmos.Census.MetricFR.powerSecond",
+  "ImaginedCosmos.Census.MetricFR.vacuumResponsePolynomial",
+  "ImaginedCosmos.Census.MetricFR.vacuumResponseUpperThreshold",
+  "ImaginedCosmos.Census.MetricFR.vacuumResponseLowerThreshold",
+  "ImaginedCosmos.Census.MetricFR.powerResponseCorrection"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

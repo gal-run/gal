@@ -1,0 +1,292 @@
+{
+  "Jacobi_cases": [
+    {
+      "z": 0.003,
+      "mu": 0.26,
+      "relative_distance_error": 1.9984014443252818e-14,
+      "inverse_redshift_error": 1.5543122344752192e-15
+    },
+    {
+      "z": 0.003,
+      "mu": 0.4,
+      "relative_distance_error": 4.285460875053104e-14,
+      "inverse_redshift_error": 3.3306690738754696e-16
+    },
+    {
+      "z": 0.003,
+      "mu": 0.62,
+      "relative_distance_error": 7.926992395823618e-14,
+      "inverse_redshift_error": 3.3306690738754696e-16
+    },
+    {
+      "z": 0.003,
+      "mu": 0.87,
+      "relative_distance_error": 4.796163466380676e-14,
+      "inverse_redshift_error": 3.3306690738754696e-16
+    },
+    {
+      "z": 0.003,
+      "mu": 0.9999,
+      "relative_distance_error": 5.639932965095795e-14,
+      "inverse_redshift_error": 2.220446049250313e-16
+    },
+    {
+      "z": 0.003,
+      "mu": 1.0,
+      "relative_distance_error": 5.839773109528323e-14,
+      "inverse_redshift_error": 0.0
+    },
+    {
+      "z": 0.025,
+      "mu": 0.26,
+      "relative_distance_error": 1.5543122344752192e-15,
+      "inverse_redshift_error": 1.1102230246251565e-16
+    },
+    {
+      "z": 0.025,
+      "mu": 0.4,
+      "relative_distance_error": 1.3322676295501878e-15,
+      "inverse_redshift_error": 4.440892098500626e-15
+    },
+    {
+      "z": 0.025,
+      "mu": 0.62,
+      "relative_distance_error": 1.021405182655144e-14,
+      "inverse_redshift_error": 1.5543122344752192e-15
+    },
+    {
+      "z": 0.025,
+      "mu": 0.87,
+      "relative_distance_error": 1.7763568394002505e-15,
+      "inverse_redshift_error": 0.0
+    },
+    {
+      "z": 0.025,
+      "mu": 0.9999,
+      "relative_distance_error": 7.105427357601002e-15,
+      "inverse_redshift_error": 1.1102230246251565e-16
+    },
+    {
+      "z": 0.025,
+      "mu": 1.0,
+      "relative_distance_error": 6.439293542825908e-15,
+      "inverse_redshift_error": 2.220446049250313e-16
+    },
+    {
+      "z": 0.07,
+      "mu": 0.26,
+      "relative_distance_error": 1.4432899320127035e-15,
+      "inverse_redshift_error": 3.3306690738754696e-14
+    },
+    {
+      "z": 0.07,
+      "mu": 0.4,
+      "relative_distance_error": 1.2212453270876722e-15,
+      "inverse_redshift_error": 1.4432899320127035e-14
+    },
+    {
+      "z": 0.07,
+      "mu": 0.62,
+      "relative_distance_error": 8.881784197001252e-16,
+      "inverse_redshift_error": 5.10702591327572e-15
+    },
+    {
+      "z": 0.07,
+      "mu": 0.87,
+      "relative_distance_error": 3.774758283725532e-15,
+      "inverse_redshift_error": 1.3322676295501878e-15
+    },
+    {
+      "z": 0.07,
+      "mu": 0.9999,
+      "relative_distance_error": 2.1649348980190553e-14,
+      "inverse_redshift_error": 0.0
+    },
+    {
+      "z": 0.07,
+      "mu": 1.0,
+      "relative_distance_error": 2.142730437526552e-14,
+      "inverse_redshift_error": 0.0
+    },
+    {
+      "z": 0.16,
+      "mu": 0.26,
+      "relative_distance_error": 2.220446049250313e-16,
+      "inverse_redshift_error": 6.683542608243442e-14
+    },
+    {
+      "z": 0.16,
+      "mu": 0.4,
+      "relative_distance_error": 2.220446049250313e-16,
+      "inverse_redshift_error": 3.064215547965432e-14
+    },
+    {
+      "z": 0.16,
+      "mu": 0.62,
+      "relative_distance_error": 8.881784197001252e-16,
+      "inverse_redshift_error": 2.6645352591003757e-15
+    },
+    {
+      "z": 0.16,
+      "mu": 0.87,
+      "relative_distance_error": 1.9984014443252818e-15,
+      "inverse_redshift_error": 3.1086244689504383e-15
+    },
+    {
+      "z": 0.16,
+      "mu": 0.9999,
+      "relative_distance_error": 2.220446049250313e-16,
+      "inverse_redshift_error": 3.3306690738754696e-16
+    },
+    {
+      "z": 0.16,
+      "mu": 1.0,
+      "relative_distance_error": 4.440892098500626e-16,
+      "inverse_redshift_error": 2.220446049250313e-16
+    }
+  ],
+  "first_distance_maximum_X": 2.365020372431352,
+  "masers": {
+    "primary": {
+      "H_parallel": 145.52063530602192,
+      "axis_ra_deg": 200.8228113430648,
+      "axis_dec_deg": 47.80541397715855,
+      "deviance": 17.33929234853634,
+      "isotropic_H": 73.2119821227621,
+      "isotropic_deviance": 14.712527967592141,
+      "deviance_difference": 2.6267643809441985,
+      "predicted_median_velocities": [
+        3067.4463491164674,
+        10039.595706567916,
+        10045.987261854098,
+        8140.226907685521,
+        7865.754340800014,
+        1067.9167448735454
+      ],
+      "observed_velocities": [
+        3319.9,
+        10192.6,
+        7801.5,
+        8525.7,
+        7172.2,
+        679.3
+      ],
+      "direction_cosines": [
+        0.6317614680851513,
+        0.6993851525561375,
+        0.773149273336094,
+        0.6867819220216648,
+        0.7687343254830755,
+        0.9821354821098178
+      ],
+      "peculiar_sigma_kms": 250,
+      "quadrature": 120
+    },
+    "wider_search": {
+      "H_parallel": 145.68020946188724,
+      "axis_ra_deg": 201.12872285753602,
+      "axis_dec_deg": 47.94553524469302,
+      "deviance": 17.425694653573114,
+      "isotropic_H": 73.52944335624092,
+      "isotropic_deviance": 14.733953778789001,
+      "deviance_difference": 2.691740874784113,
+      "predicted_median_velocities": [
+        3067.0456816425594,
+        10119.020551397567,
+        10125.554063603468,
+        8144.653394634627,
+        7856.142606471947,
+        1067.6680859916398
+      ],
+      "observed_velocities": [
+        3319.9,
+        10192.6,
+        7801.5,
+        8525.7,
+        7172.2,
+        679.3
+      ],
+      "direction_cosines": [
+        0.6313653753855076,
+        0.7017340542768551,
+        0.7757547099328234,
+        0.6865711273131843,
+        0.7678254755659298,
+        0.9814811615597893
+      ],
+      "peculiar_sigma_kms": 250,
+      "quadrature": 180
+    },
+    "linear": {
+      "H_parallel": 151.00276995258935,
+      "axis_ra_deg": 201.54044380086503,
+      "axis_dec_deg": 47.554541946925546,
+      "deviance": 17.88973894655155,
+      "isotropic_H": 75.155556515027,
+      "isotropic_deviance": 14.816356454072576,
+      "deviance_difference": 3.0733824924789737,
+      "predicted_median_velocities": [
+        3036.687278143777,
+        9933.818887653732,
+        9986.054535253557,
+        8127.26599275863,
+        7900.267247771977,
+        1100.2977440139884
+      ],
+      "observed_velocities": [
+        3319.9,
+        10192.6,
+        7801.5,
+        8525.7,
+        7172.2,
+        679.3
+      ],
+      "direction_cosines": [
+        0.6248905593375219,
+        0.705690470876218,
+        0.7774918562676728,
+        0.6926013782639022,
+        0.7728164918193831,
+        0.9804558710756949
+      ],
+      "peculiar_sigma_kms": 250,
+      "quadrature": 120
+    },
+    "larger_peculiar": {
+      "H_parallel": 144.31238318150136,
+      "axis_ra_deg": 200.19603775758426,
+      "axis_dec_deg": 47.38964027845787,
+      "deviance": 10.663667226725437,
+      "isotropic_H": 73.83032801666589,
+      "isotropic_deviance": 9.165897343740514,
+      "deviance_difference": 1.4977698829849224,
+      "predicted_median_velocities": [
+        3036.713699776595,
+        9815.8476143571,
+        9808.24120496099,
+        8109.53732039997,
+        7861.6560081819125,
+        1061.736028104448
+      ],
+      "observed_velocities": [
+        3319.9,
+        10192.6,
+        7801.5,
+        8525.7,
+        7172.2,
+        679.3
+      ],
+      "direction_cosines": [
+        0.6312811844925312,
+        0.6946331114533997,
+        0.7673166466908636,
+        0.6885102111530613,
+        0.7718840249152272,
+        0.9833952978280958
+      ],
+      "peculiar_sigma_kms": 450,
+      "quadrature": 120
+    }
+  },
+  "assumptions": "Comoving galaxies and observer in the planar Nariai congruence, independent Gaussian peculiar velocities and log-distance posterior summaries. Positive primary angular distances on the branch up to the first angular-diameter maximum. Parameter searches are numerical. An independent supernova calculation covers the whole angular parameter space."
+}

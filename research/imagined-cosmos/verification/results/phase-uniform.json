@@ -1,0 +1,98 @@
+{
+  "nominal": {
+    "arb_precision_bits": 96,
+    "boxes": 1162,
+    "certified_strict_Dirac_bound": 0.99,
+    "domain": [
+      [
+        -1,
+        1
+      ],
+      [
+        0.37,
+        0.63
+      ]
+    ],
+    "evaluations": 2323,
+    "largest_leaf_upper_approx": 0.9899780112564548
+  },
+  "parameter_order": [
+    "delta/pi",
+    "sin2theta23",
+    "sin2theta12",
+    "sin2_2theta13",
+    "d21_eV2",
+    "d32_eV2"
+  ],
+  "scope": "Interval certificate only at central nuisance inputs; simultaneous nuisance envelopes are adversarial boxes, not joint credible regions. Attained lower bounds on the nuisance-box maxima.",
+  "stress": [
+    {
+      "absolute_mass_floor_eV": 0.017002816528416557,
+      "independent_checks": [
+        "fixed Gauss quadrature",
+        "adaptive integral"
+      ],
+      "numerically_attained_Dirac_ratio": 0.8616243680079368,
+      "parameters": [
+        0.4902121359983019,
+        0.63,
+        0.3092,
+        0.0855,
+        7.5e-05,
+        0.00243
+      ],
+      "sigma_box": 0
+    },
+    {
+      "absolute_mass_floor_eV": 0.016999995872737803,
+      "independent_checks": [
+        "fixed Gauss quadrature",
+        "adaptive integral"
+      ],
+      "numerically_attained_Dirac_ratio": 0.9098497974659658,
+      "parameters": [
+        -0.4899747507773456,
+        0.63,
+        0.3179,
+        0.0828,
+        7.62e-05,
+        0.00247
+      ],
+      "sigma_box": 1
+    },
+    {
+      "absolute_mass_floor_eV": 0.016989820339171655,
+      "independent_checks": [
+        "fixed Gauss quadrature",
+        "adaptive integral"
+      ],
+      "numerically_attained_Dirac_ratio": 0.9596359769750491,
+      "parameters": [
+        0.510269191337348,
+        0.37,
+        0.3266,
+        0.0801,
+        7.74e-05,
+        0.00251
+      ],
+      "sigma_box": 2
+    },
+    {
+      "absolute_mass_floor_eV": 0.0169720081234493,
+      "independent_checks": [
+        "fixed Gauss quadrature",
+        "adaptive integral"
+      ],
+      "numerically_attained_Dirac_ratio": 1.0110123720882422,
+      "parameters": [
+        0.5105201500072004,
+        0.37,
+        0.3353,
+        0.0774,
+        7.86e-05,
+        0.00255
+      ],
+      "sigma_box": 3
+    }
+  ]
+}

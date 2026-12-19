@@ -1,0 +1,40 @@
+{
+  "cases": [
+    {
+      "script": "massive_ratio.py",
+      "result": "massive-ratio.json",
+      "identical_bytes": true,
+      "sha256": "b09edcd906b1312d6b5722139b08a8c07823d2cec820651772cbf841988875d0",
+      "bytes": 4448
+    },
+    {
+      "script": "massive_certificate.py",
+      "result": "massive-certificate.json",
+      "identical_bytes": true,
+      "sha256": "ac192cc57eef9059d5d8ea66b83ff4fc39ab0303f2571976d77a3d02616686c4",
+      "bytes": 18881
+    },
+    {
+      "script": "massive_cells.py",
+      "result": "massive-cells.json",
+      "identical_bytes": true,
+      "sha256": "09d96844dfdfa66a385faa91b5bcf7b7de4688bc52dacc95e9f1ee6a1aa252f3",
+      "bytes": 1994,
+      "generated_lean_fragment_sha256": "15fa99855a2de8dd62d16f7838115630713baca88e9da4542bd02a48f49a7eb0"
+    },
+    {
+      "script": "massive_pole.py",
+      "result": "massive-pole.json",
+      "identical_bytes": true,
+      "sha256": "210ea1633419f169ae818164196b604649c12c1bf70f717b5e9e77635abc0559",
+      "bytes": 18113
+    },
+    {
+      "script": "massive_stability.py",
+      "result": "massive-stability.json",
+      "identical_bytes": true,
+      "sha256": "49eef21407af7c1ef9ac3947aaeccb462a33cff49ecd07ae7370ecd15326e0f1",
+      "bytes": 8262
+    }
+  ]
+}

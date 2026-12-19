@@ -1,0 +1,5 @@
+'NullConeBenchmarks.radial_mode_norm' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullConeBenchmarks.radial_sum_absolutely_converges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullConeBenchmarks.radial_amplitude_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullConeBenchmarks.perturbative_harmonic_diverges' depends on axioms: [propext, Classical.choice, Quot.sound]
+'NullConeBenchmarks.sphere_log_coefficients' depends on axioms: [propext, Classical.choice, Quot.sound]

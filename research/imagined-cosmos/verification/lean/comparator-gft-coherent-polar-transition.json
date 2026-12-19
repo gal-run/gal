@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentPolarTransition",
+ "solution_module": "SolutionGftCoherentPolarTransition",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.radial_difference_eliminates_linear",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.normalized_axial_projection",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.transition_matrix_determinant",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.transition_affine_zero",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.transition_y_coefficient_floor",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.self_consistent_sinc_detunings",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.equal_radius_midpoint_perpendicular",
+  "ImaginedCosmos.Census.GftCoherentPolarTransition.transition_weight_scale"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

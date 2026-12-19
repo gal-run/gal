@@ -1,0 +1,98 @@
+{
+  "cache_size": 2309,
+  "lightest_to_heaviest": [
+    0,
+    1
+  ],
+  "normalized_circumference_parameter": [
+    0.01,
+    4.0
+  ],
+  "results": {
+    "inverted_even": {
+      "bounds": {
+        "DDD:cubic+": 0.0008081270695836482,
+        "DDM:cubic+": 0.007626650572821999,
+        "DMD:cubic+": 0.00037465385907307057,
+        "DMM:cubic+": 0.10251332880608695,
+        "MDD:cubic+": 0.0002728429077419308,
+        "MDM:cubic+": 0.12781068352882127,
+        "MMD:cubic+": 0.0011265263418098323,
+        "MMM:cubic+": 0.17041475274958823
+      },
+      "leaves": {
+        "cubic+": 4550,
+        "density": 1938,
+        "frequency": 756,
+        "source": 389,
+        "stationary": 2970
+      },
+      "unresolved": []
+    },
+    "inverted_fourth": {
+      "bounds": {
+        "DDD:sign": 9.550945456058177e-05,
+        "DDM:sign": 0.060813232929050456,
+        "DMD:sign": 1.6239545142179873e-05,
+        "DMM:sign": 0.00156712365725907,
+        "MDD:sign": 2.307420338142641e-05,
+        "MDM:sign": 0.005281699014921985,
+        "MMD:sign": 0.0003398906061509722,
+        "MMM:sign": 0.0001906684158411618
+      },
+      "leaves": {
+        "frequency": 249,
+        "heavy": 132,
+        "sign": 810,
+        "source": 283,
+        "stationary": 1778
+      },
+      "unresolved": []
+    },
+    "normal_even": {
+      "bounds": {
+        "DDD:cubic+": 0.008081748079277902,
+        "DDM:cubic+": 0.0024090122831511426,
+        "DMD:cubic+": 0.0012640260564073381,
+        "DMM:cubic+": 0.0005099618049800004,
+        "MDD:cubic+": 0.001882061197694736,
+        "MDM:cubic+": 0.005320323546622474,
+        "MMD:cubic+": 0.09134867027880353,
+        "MMM:cubic+": 0.0009347994151159803
+      },
+      "leaves": {
+        "cubic+": 969,
+        "density": 946,
+        "frequency": 660,
+        "source": 383,
+        "stationary": 2297
+      },
+      "unresolved": []
+    },
+    "normal_fourth": {
+      "bounds": {
+        "DDD:sign": 7.537745526201006e-06,
+        "DDM:sign": 7.537835545378093e-06,
+        "DMD:sign": 1.6465285179330104e-05,
+        "DMM:sign": 1.6465285179330104e-05,
+        "MDD:sign": 3.735328958102857e-05,
+        "MDM:sign": 2.6532035602551942e-05,
+        "MMD:sign": 0.0012228295272604574,
+        "MMM:sign": 0.00025749100464297247
+      },
+      "leaves": {
+        "frequency": 1022,
+        "heavy": 60,
+        "sign": 3280,
+        "source": 981,
+        "stationary": 2009
+      },
+      "unresolved": []
+    }
+  },
+  "solar_fraction": [
+    0.028,
+    0.032
+  ],
+  "tails": "Fourth-mode low t: at most four light polarizations, all others y>=12 (second mass >=sqrt(.028)); high t gives C>0. Higher even modes: t<.01 excludes the density when m0<.01 eV and gives d<0 for m0>=.01 eV. Further details and independent algebra in paper."
+}

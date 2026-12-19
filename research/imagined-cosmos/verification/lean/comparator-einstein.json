@@ -1,0 +1,21 @@
+{
+ "challenge_module": "ChallengeEinstein",
+ "solution_module": "SolutionEinstein",
+ "theorem_names": [
+  "ImaginedCosmos.CC.Einstein.ricci00_eq",
+  "ImaginedCosmos.CC.Einstein.ricciII_eq",
+  "ImaginedCosmos.CC.Einstein.einstein_00",
+  "ImaginedCosmos.CC.Einstein.einstein_ii"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

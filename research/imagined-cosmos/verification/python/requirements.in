@@ -1,0 +1,9 @@
+camb==2.0.5
+cobaya==3.6.2
+Py-BOBYQA==1.5.0
+opentimestamps-client==0.8.0
+numpy
+scipy
+cython
+setuptools
+wheel

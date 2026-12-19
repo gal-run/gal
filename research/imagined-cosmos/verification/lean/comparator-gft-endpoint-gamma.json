@@ -1,0 +1,30 @@
+{
+ "challenge_module": "ChallengeGftEndpointGamma",
+ "solution_module": "SolutionGftEndpointGamma",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftEndpointGamma.scaled_gram_determinant",
+  "ImaginedCosmos.Census.GftEndpointGamma.endpoint_deficit_factor",
+  "ImaginedCosmos.Census.GftEndpointGamma.augmented_pair_bilinear",
+  "ImaginedCosmos.Census.GftEndpointGamma.saddle_deficit",
+  "ImaginedCosmos.Census.GftEndpointGamma.saddle_global_maximum",
+  "ImaginedCosmos.Census.GftEndpointGamma.saddle_curvature",
+  "ImaginedCosmos.Census.GftEndpointGamma.watson_phase",
+  "ImaginedCosmos.Census.GftEndpointGamma.gamma_power_bookkeeping"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftEndpointGamma.gramDet",
+  "ImaginedCosmos.Census.GftEndpointGamma.gramQuadratic",
+  "ImaginedCosmos.Census.GftEndpointGamma.gramCubic",
+  "ImaginedCosmos.Census.GftEndpointGamma.gramQuartic"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

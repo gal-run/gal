@@ -1,0 +1,138 @@
+{
+  "energy_and_clock_current": 2.0,
+  "finite_field_pole": [
+    {
+      "asymptotic": "finite proper time singularity",
+      "computed_proper_time": 2.0995626825886617,
+      "conformal_field_speed_over_sqrt_energy": 1.0000000000000047,
+      "degree_or_pole_order": 2,
+      "endpoint": 16,
+      "hubble": 1395.8540837476417,
+      "measured_exponent_or_hubble": 0.9999999999999928,
+      "predicted_exponent_or_hubble": 1.0,
+      "remaining_proper_time_to_pole": 0.0007164072603600192,
+      "two_time_integrators_relative_error": 1.0480505352461478e-13
+    },
+    {
+      "asymptotic": "constant Hubble rate",
+      "computed_proper_time": 25.602608579748292,
+      "conformal_field_speed_over_sqrt_energy": 1.0000000000000002,
+      "degree_or_pole_order": 4,
+      "endpoint": 24,
+      "hubble": 0.9365137582048807,
+      "measured_exponent_or_hubble": 0.9365137582048807,
+      "predicted_exponent_or_hubble": 0.9365137582048804,
+      "two_time_integrators_relative_error": 3.68594044175552e-14
+    },
+    {
+      "asymptotic": "accelerating power law",
+      "computed_proper_time": 347573.71449270495,
+      "conformal_field_speed_over_sqrt_energy": 1.0,
+      "degree_or_pole_order": 6,
+      "endpoint": 24,
+      "hubble": 8.631209103336384e-06,
+      "measured_exponent_or_hubble": 2.999981408609876,
+      "predicted_exponent_or_hubble": 3.0,
+      "two_time_integrators_relative_error": 4.440892098500626e-16
+    },
+    {
+      "asymptotic": "accelerating power law",
+      "computed_proper_time": 28284818986.114563,
+      "conformal_field_speed_over_sqrt_energy": 0.9999999999999997,
+      "degree_or_pole_order": 8,
+      "endpoint": 24,
+      "hubble": 7.070930879583771e-11,
+      "measured_exponent_or_hubble": 1.999999999923548,
+      "predicted_exponent_or_hubble": 2.0,
+      "two_time_integrators_relative_error": 4.75175454539567e-14
+    }
+  ],
+  "gaussian_resolvent": {
+    "inverse_maximum_pole_order": 1,
+    "lowest_eigenvalues": [
+      5.450440241402954e-05,
+      5.450505085602408e-07
+    ],
+    "sample_distances": [
+      1e-05,
+      1e-07
+    ],
+    "small_eigenvalue_power": 0.9999974166022153
+  },
+  "localized_inverse_quartic_energy": {
+    "energies": [
+      -63.65383003963605,
+      -2498.90194079758,
+      -45904.1936934149,
+      -758154.1496572528
+    ],
+    "potential_moment": 0.23018324314246527,
+    "widths": [
+      0.2,
+      0.1,
+      0.05,
+      0.025
+    ]
+  },
+  "potential_strength": 1.3,
+  "regular_polynomial": [
+    {
+      "asymptotic": "decelerating power law",
+      "computed_proper_time": 1.0612459095740161e+18,
+      "conformal_field_speed_over_sqrt_energy": 0.9999999999999997,
+      "degree_or_pole_order": 3,
+      "endpoint": 24,
+      "hubble": 4.038380027712146e-19,
+      "measured_exponent_or_hubble": 0.42857142857149166,
+      "predicted_exponent_or_hubble": 0.42857142857142855,
+      "two_time_integrators_relative_error": 1.4832579608992091e-13
+    },
+    {
+      "asymptotic": "decelerating power law",
+      "computed_proper_time": 1.3433999962210194e+23,
+      "conformal_field_speed_over_sqrt_energy": 1.0,
+      "degree_or_pole_order": 5,
+      "endpoint": 24,
+      "hubble": 4.135444075617147e-24,
+      "measured_exponent_or_hubble": 0.5555555555556313,
+      "predicted_exponent_or_hubble": 0.5555555555555556,
+      "two_time_integrators_relative_error": 1.3677947663381929e-13
+    },
+    {
+      "asymptotic": "decelerating power law",
+      "computed_proper_time": 4.877696156882337e+25,
+      "conformal_field_speed_over_sqrt_energy": 1.0,
+      "degree_or_pole_order": 6,
+      "endpoint": 24,
+      "hubble": 1.2300889204701604e-26,
+      "measured_exponent_or_hubble": 0.6000000000000844,
+      "predicted_exponent_or_hubble": 0.6,
+      "two_time_integrators_relative_error": 1.412203687323199e-13
+    },
+    {
+      "asymptotic": "decelerating power law",
+      "computed_proper_time": 6.615570171822243e+30,
+      "conformal_field_speed_over_sqrt_energy": 0.9999999999999997,
+      "degree_or_pole_order": 8,
+      "endpoint": 24,
+      "hubble": 1.0077236721126559e-31,
+      "measured_exponent_or_hubble": 0.6666666666667664,
+      "predicted_exponent_or_hubble": 0.6666666666666666,
+      "two_time_integrators_relative_error": 1.5054624213917123e-13
+    }
+  ],
+  "transient_acceleration": [
+    {
+      "degree": 5,
+      "end_eta": 1.2947270864500684,
+      "maximum_log_growth": 0.31950003749147365,
+      "maximum_redshift_since_eta_zero": 0.37643942417081444
+    },
+    {
+      "degree": 6,
+      "end_eta": 1.5811388300841898,
+      "maximum_log_growth": 0.35651560972634205,
+      "maximum_redshift_since_eta_zero": 0.42834382640090163
+    }
+  ]
+}

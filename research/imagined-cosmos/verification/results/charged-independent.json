@@ -1,0 +1,168 @@
+{
+  "archived_profile_errors": {
+    "LYAUTO": 1.0464597307580092e-05,
+    "LYxQSO": 4.81116924078151e-10
+  },
+  "checks": "Direct K(X), G(X) differentiation, Noether current and Einstein constraint, original alpha-functions, distinct profile quadrature, independently based growth null and radiation initial-value problem.",
+  "independent_growth_chi2": {
+    "GR": 0.8252672168250136,
+    "scalar": 0.8324990893465468
+  },
+  "maximum_mixed_action_error": 1.347586179651733e-56,
+  "mixed_action_cases": [
+    [
+      ".30",
+      ".25",
+      "1.0001",
+      true,
+      true
+    ],
+    [
+      ".30",
+      ".25",
+      "1.2",
+      true,
+      true
+    ],
+    [
+      ".30",
+      ".25",
+      "1.4",
+      true,
+      true
+    ],
+    [
+      ".30",
+      ".25",
+      "2",
+      true,
+      true
+    ],
+    [
+      ".30",
+      ".25",
+      "10",
+      true,
+      true
+    ],
+    [
+      ".30",
+      ".25",
+      "100",
+      true,
+      true
+    ],
+    [
+      ".30",
+      ".25",
+      "10000",
+      true,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "1.0001",
+      true,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "1.2",
+      true,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "1.4",
+      false,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "2",
+      false,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "10",
+      false,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "100",
+      false,
+      true
+    ],
+    [
+      ".10",
+      ".25",
+      "10000",
+      false,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "1.0001",
+      true,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "1.2",
+      true,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "1.4",
+      true,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "2",
+      true,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "10",
+      true,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "100",
+      true,
+      true
+    ],
+    [
+      ".05",
+      ".01",
+      "10000",
+      true,
+      true
+    ]
+  ],
+  "powers": {
+    "max_normalized_discrepancy": 4.052919942289461e-12,
+    "samples": 519,
+    "smallest_sampled_abs_one_minus_half_braiding": 0.5000000608615003
+  },
+  "precision_decimal_digits": 65,
+  "transfer_error": 1.0044448319155313e-15
+}

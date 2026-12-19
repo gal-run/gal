@@ -1,0 +1,65 @@
+{
+  "editions": {
+    "same-note.mp4": {
+      "frames": 4008,
+      "seconds": 167.0,
+      "dimensions": "3840x2160",
+      "sha256": "14fb92a8a6286262df94ad443003a52fdfddc3f109ad1ece31198c5457299529",
+      "bytes": 48988875
+    },
+    "same-note-720p.mp4": {
+      "frames": 4008,
+      "seconds": 167.0,
+      "dimensions": "1280x720",
+      "sha256": "678bda4e6449dd452b80317aa6eaa1002cb61c411b3bbb9e23487761ca4038d7",
+      "bytes": 11287601
+    }
+  },
+  "chapters": 12,
+  "captions": 23,
+  "decoded_shots_checked": 24,
+  "maximum_mean_pixel_difference": 3.745114954846822,
+  "sound": {
+    "ebu_integrated_LUFS": -16.38,
+    "ebu_true_peak_dBTP": -1.74,
+    "loudness_range_LU": 4.9,
+    "chapter_rms": [
+      0.09350259602069855,
+      0.09718715399503708,
+      0.09955106675624847,
+      0.09254101663827896,
+      0.08003737777471542,
+      0.1012897863984108,
+      0.10066637396812439,
+      0.10396230965852737,
+      0.10856090486049652,
+      0.09995022416114807,
+      0.1009284108877182,
+      0.09322166442871094
+    ],
+    "forecast_voice_dominant_frequencies": [
+      {
+        "response": "one",
+        "left_peak_Hz": 245.83333333333334,
+        "right_peak_Hz": 233.75
+      },
+      {
+        "response": "two",
+        "left_peak_Hz": 245.83333333333334,
+        "right_peak_Hz": 248.75
+      }
+    ],
+    "three_note_motif_opening_and_return_Hz": [
+      [
+        195.6521739130435,
+        295.6521739130435,
+        195.6521739130435
+      ],
+      [
+        195.6521739130435,
+        295.6521739130435,
+        195.6521739130435
+      ]
+    ]
+  }
+}

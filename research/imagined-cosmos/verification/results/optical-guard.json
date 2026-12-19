@@ -1,0 +1,51 @@
+{
+  "groups": {
+    "low": 301,
+    "high": 41,
+    "guard": 13,
+    "outer": 13
+  },
+  "global_coverage": "A right W window fits completely below z=1.70 for every high source, or the ordered outer-minus-guard log-distance difference is bounded by its cap.",
+  "means_mag": [
+    0.3218801275260186,
+    0.4313313327227164
+  ],
+  "covariance_mag2": [
+    [
+      0.0011999448838071244,
+      -0.00019675848846558992
+    ],
+    [
+      -0.00019675848846559,
+      0.007064640059171599
+    ]
+  ],
+  "sigma_mag": [
+    0.03464022060852275,
+    0.08405141318961626
+  ],
+  "simultaneous_99_radius": 3.0348542587702925,
+  "lower_99_mag": [
+    0.21675210648750085,
+    0.17624754344854798
+  ],
+  "caps_at_one_pc_mag": [
+    7.038864458118016e-06,
+    7.037262800957037e-09
+  ],
+  "signed_standard_deviations": [
+    9.29188911061288,
+    5.131755782765832
+  ],
+  "nearest_halfspace_d2": [
+    86.33920324392625,
+    26.334917413950556
+  ],
+  "critical_d2": 9.21034037197618,
+  "floor_m": 3.085677581491367e+16,
+  "minimum_sufficient_foreground_m": 952873021310.3074,
+  "max_low_curve_error_m": 26079647323.057907,
+  "all_trajectories_excluded": true,
+  "kernel_width_m": 100000000.0,
+  "scope": "Two-dimensional Gaussian projection of the released individual Pantheon covariance. Follow-up selection was disclosed after prior use of Pantheon. Reuse precludes independent observational confirmation."
+}

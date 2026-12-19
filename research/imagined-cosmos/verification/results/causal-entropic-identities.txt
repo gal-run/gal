@@ -1,0 +1,9 @@
+OK  S1 Friedmann equations for a(t) | passed = True
+OK  C1 control: a = t^(1/2) must fail | passed = False
+OK  S2 tau(0) closed form equals the conformal-time integral | passed = True
+OK  C2 control: Gamma(3/4) in place of Gamma(1/3) must fail | passed = False
+OK  S3 the diamond's comoving volume peaks at tau(0)/2 (u = ln(2)/2) | passed = True
+OK  S4 constant entropy rate: rho_L DeltaS independent of rho_L (eq. 4.3) | passed = True
+OK  S5 eq. 3.20 inverts the lifetime and is continuous at 1e5 yr | passed = True
+OK  S6 incomplete-beta form of the conformal time (Amendment 1) | passed = True
+identities: 8 of 8 as expected

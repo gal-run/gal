@@ -1,0 +1,14 @@
+Exchange variant BAO-only profile (Om,beta profiled):
+  nu=-0.05 chi2=15.963 Om=0.256 beta=29.003
+  nu=-0.02 chi2=11.821 Om=0.280 beta=29.308
+  nu=-0.01 chi2=10.925 Om=0.289 beta=29.425
+  nu=+0.00 chi2=10.274 Om=0.297 beta=29.514
+  nu=+0.01 chi2=9.869 Om=0.307 beta=29.644
+  nu=+0.02 chi2=9.712 Om=0.316 beta=29.747
+  nu=+0.05 chi2=10.763 Om=0.346 beta=30.095
+  nu=+0.10 chi2=17.679 Om=0.402 beta=30.700
+Conserved (control):
+  nu=-0.05 chi2=10.272 Om=0.312 beta=29.517
+  nu=+0.00 chi2=10.274 Om=0.297 beta=29.514
+  nu=+0.05 chi2=10.274 Om=0.283 beta=29.535
+Exchange global best: chi2=9.712 nu=0.020 Om=0.316 beta=29.747 (dof=10)

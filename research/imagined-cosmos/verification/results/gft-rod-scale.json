@@ -1,0 +1,88 @@
+{
+  "benchmark": "SU(2) BF spectators with one clock and three Gaussian scalar rods",
+  "cell": {
+    "cell_volumes": [
+      "1/7",
+      "2/5",
+      "1",
+      "7/3",
+      "37"
+    ],
+    "doubled_finite_matching_g_lambda": "4096/13125",
+    "fixed_density_g_lambda": "2048/13125"
+  },
+  "controls": {
+    "counts": {
+      "clock_integral": 36,
+      "finite_cutoff_spectrum": 24,
+      "log_slope": 6,
+      "regulator_offset": 6,
+      "sharp_static": 9,
+      "subtracted_spectrum": 12
+    },
+    "max_clock_integral_relative_error": 4.440892098500626e-16,
+    "max_finite_cutoff_spectrum_error_in_slope_units": 2.406886852165123e-07,
+    "max_log_slope_relative_error": 4.1136351214277056e-07,
+    "max_regulator_offset_error_in_slope_units": 3.681575931335779e-07,
+    "max_sharp_static_relative_error": 4.440892098500626e-16,
+    "max_subtracted_spectrum_error_in_slope_units": 1.9349367154897278e-16,
+    "parameter_cases_gap_alpha_z": [
+      [
+        1,
+        1.0,
+        1.0
+      ],
+      [
+        2,
+        0.5,
+        1.7
+      ],
+      [
+        0.7,
+        2.3,
+        0.9
+      ]
+    ],
+    "rod_cutoffs_for_uv_check": [
+      16384,
+      32768
+    ]
+  },
+  "gaps": [
+    1,
+    2
+  ],
+  "gaussian_minus_sharp_in_units_of_graph_log_slope": -0.28860783245076643,
+  "graph_log_slope_in_units_of_g_squared_over_pi2_z2_alpha3halves": "9/256",
+  "no_rods_c6_per_g_squared": "37/1024",
+  "quartic_dispersion_checks_at_alpha_and_z_equal_one": [
+    {
+      "length": 0.125,
+      "loop_density_per_g_squared": 0.004420939763827824
+    },
+    {
+      "length": 0.25,
+      "loop_density_per_g_squared": 0.0026687987490497363
+    },
+    {
+      "length": 0.5,
+      "loop_density_per_g_squared": 0.0014152396849019524
+    },
+    {
+      "length": 1.0,
+      "loop_density_per_g_squared": 0.000660746289036798
+    },
+    {
+      "length": 2.0,
+      "loop_density_per_g_squared": 0.0002776296710092044
+    },
+    {
+      "length": 4.0,
+      "loop_density_per_g_squared": 0.00010833757390758925
+    }
+  ],
+  "spectator_weights": [
+    "1/16",
+    "5/64"
+  ]
+}

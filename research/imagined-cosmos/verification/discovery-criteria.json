@@ -1,0 +1,32 @@
+{
+  "schema": 1,
+  "intent": [
+    "You have to be like einstien, to prompt yourself just like his mind works, to daydream and always have this though experiments that create extraordinary discoveries",
+    "we need to aim for it so we don't miss it when we have it and aspire to get there every second"
+  ],
+  "breakthrough": {
+    "requires": [
+      "observations with a preregistered score and predictions for both fixed rungs",
+      "the strongest credible rival fails the preregistered test after permitted nuisance and calibration profiling",
+      "independent observations or an independently acquired and reduced sample reproduce the distinction"
+    ],
+    "criterion": "For this clock and lensing experiment, include the prespecified error and systematics allocation in the total interval, reject a fixed rung at three standard deviations from its predicted log ratio, and require the surviving rung to fit the matched observations and replicate independently."
+  },
+  "solution": {
+    "requires": [
+      "a specified physical mechanism for acceleration",
+      "a derivation of the measured absolute acceleration scale from independently fixed quantities, with no adjustment to reproduce the observation",
+      "an independent novel prediction that passes a different observational test",
+      "independent replication and explicit scope for stability, matter coupling, and competing explanations"
+    ]
+  },
+  "present_experiment": "Relativistic cross-correlation paired with the same-window Weyl potential. Discriminates a fixed perturbation response when applicable.",
+  "status_values": [
+    "open",
+    "insufficient_observable",
+    "distinguishable_forecast",
+    "candidate_observational_result",
+    "independently_replicated"
+  ],
+  "permitted_holdout_scope": "Keep the existing Euclid/DESI and CI gates."
+}

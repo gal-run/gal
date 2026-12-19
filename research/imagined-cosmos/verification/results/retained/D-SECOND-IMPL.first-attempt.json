@@ -1,0 +1,98 @@
+{
+ "id": "D-SECOND-IMPL",
+ "kind": "data",
+ "title": "A SECOND implementation (CAMB 2.0.5 distances + independent NumPy/SciPy likelihood read from the RAW published files) reproduces DESI's best-fit chi2 and the repository's numbers",
+ "status": "unreproduced",
+ "notes": [],
+ "proof": "n/a",
+ "data": "unreproduced",
+ "expect": {
+  "data": "reproduced"
+ },
+ "evidence": [
+  {
+   "rows": [
+    {
+     "combo": "lcdm:desi_cmb",
+     "bao_chi2": 11.46,
+     "desi_bao_chi2": 11.464569,
+     "d_bao": -0.0046,
+     "r_drag": 147.75583,
+     "desi_rdrag": 147.75492,
+     "rel_rdrag": 6.15e-06
+    },
+    {
+     "combo": "lcdm:desi_cmb_pantheonplus",
+     "bao_chi2": 12.2355,
+     "desi_bao_chi2": 12.24123,
+     "d_bao": -0.0058,
+     "r_drag": 147.71668,
+     "desi_rdrag": 147.71577,
+     "rel_rdrag": 6.16e-06,
+     "sn_chi2": 1764.1846,
+     "desi_sn_chi2": 1405.6637,
+     "d_sn": 358.5209,
+     "n_sn": 1701
+    },
+    {
+     "combo": "lcdm:desi_cmb_union3",
+     "bao_chi2": 12.1397,
+     "desi_bao_chi2": 12.145306,
+     "d_bao": -0.0056,
+     "r_drag": 147.72084,
+     "desi_rdrag": 147.71994,
+     "rel_rdrag": 6.1e-06,
+     "sn_chi2": 28.3291,
+     "desi_sn_chi2": 28.329153,
+     "d_sn": 0,
+     "n_sn": 22
+    },
+    {
+     "combo": "lcdm:desi_cmb_desy5",
+     "bao_chi2": 13.2385,
+     "desi_bao_chi2": 13.246211,
+     "d_bao": -0.0077,
+     "r_drag": 147.67653,
+     "desi_rdrag": 147.67554,
+     "rel_rdrag": 6.68e-06,
+     "sn_chi2": 1648.9633,
+     "desi_sn_chi2": 1648.9633,
+     "d_sn": 0,
+     "n_sn": 1829
+    }
+   ],
+   "problems": [
+    "lcdm:desi_cmb_pantheonplus: SN chi2 differs from DESI's by 358.5209"
+   ],
+   "summary": "CAMB 2.0.5 + own likelihoods on raw files: worst |BAO chi2 - DESI| 0.008 (tol 0.15), worst |SN chi2 - DESI| 358.5209 (tol 0.01)"
+  }
+ ],
+ "versions": {
+  "camb": "2.0.5",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "python": "3.12.3"
+ },
+ "inputs": {
+  "bao/mean": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+  "bao/cov": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+  "PantheonPlus/Pantheon+SH0ES.dat": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+  "PantheonPlus/Pantheon+SH0ES_STAT+SYS.cov": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+  "Union3/lcparam_full.txt": "a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7",
+  "Union3/mag_covmat.txt": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
+  "DESY5/DES-SN5YR_HD.csv": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+  "DESY5/covsys_000.txt": "a9e8deeb219375dcb507eaff261eede8314175729be41dae18235a817f68a474"
+ },
+ "adapters": [
+  {
+   "adapter": "independent_replay",
+   "exit": 0,
+   "seconds": 22.8,
+   "timedOut": false
+  }
+ ],
+ "started": "2026-11-21T17:30:45.368Z",
+ "finished": "2026-11-21T17:31:08.126Z",
+ "host": "ip-10-90-0-10",
+ "retained_note": "FIRST ATTEMPT, kept on purpose. status=unreproduced: Pantheon+ chi2 differed from DESI's recorded value by 358.5 because this adapter did not apply the low-redshift cut of DESI's published likelihood (Cobaya sn.pantheonplus masks zHD > 0.01 and the matching covariance block). BAO, Union3 and DES-SN5YR already agreed with DESI (BAO to 0.008; Union3 28.3291 vs 28.329153; DES-SN5YR 1648.9633 vs 1648.9633). The cut was then read from Cobaya's pantheonplus.py (the published code), not from the repository's reference, and the adapter was corrected; no tolerance was changed."
+}

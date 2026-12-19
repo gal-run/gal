@@ -1,0 +1,174 @@
+{
+  "variations": {
+    "Lambda(t)": "0",
+    "K(t)": "0",
+    "A(t)": "0",
+    "B(t)": "0",
+    "N(t)": "0",
+    "a (constant K, unit lapse)": "0"
+  },
+  "relaxed_gravitational_coupling": [
+    {
+      "reference_X": "0.02",
+      "vacuum_shift": "-.20",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 0.9061735722648407,
+      "K_over_K0": 1.0492622052110792,
+      "G_over_G0": 0.9530506245565482,
+      "tidal_ratio": 0.9061735722648407,
+      "max_equation_error": 1.778206999588062e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 1.2214027581601699,
+      "independent_residual_norm": 5.745404152435185e-15
+    },
+    {
+      "reference_X": "0.02",
+      "vacuum_shift": ".04",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 1.019899866651853,
+      "K_over_K0": 0.9901477737359844,
+      "G_over_G0": 1.0099502584617663,
+      "tidal_ratio": 1.019899866651853,
+      "max_equation_error": 1.778206999588062e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 0.9607894391523232,
+      "independent_residual_norm": 1.3877787807814457e-17
+    },
+    {
+      "reference_X": "0.02",
+      "vacuum_shift": ".70",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 1.4119165978661403,
+      "K_over_K0": 0.8275259646702466,
+      "G_over_G0": 1.20842129757038,
+      "tidal_ratio": 1.4119165978661403,
+      "max_equation_error": 1.778206999588062e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 0.4965853037914095,
+      "independent_residual_norm": 0.0
+    },
+    {
+      "reference_X": "1e-60",
+      "vacuum_shift": "-.20",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 0.9048374180359596,
+      "K_over_K0": 1.05,
+      "G_over_G0": 0.9523809523809523,
+      "tidal_ratio": 0.9048374180359596,
+      "max_equation_error": 2.667310499382093e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 1.2214027581601699,
+      "independent_residual_norm": 6.206335383118183e-17
+    },
+    {
+      "reference_X": "1e-60",
+      "vacuum_shift": ".04",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 1.0202013400267558,
+      "K_over_K0": 0.99,
+      "G_over_G0": 1.0101010101010102,
+      "tidal_ratio": 1.0202013400267558,
+      "max_equation_error": 2.667310499382093e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 0.9607894391523232,
+      "independent_residual_norm": 7.757919228897728e-18
+    },
+    {
+      "reference_X": "1e-60",
+      "vacuum_shift": ".70",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 1.4190675485932573,
+      "K_over_K0": 0.825,
+      "G_over_G0": 1.2121212121212122,
+      "tidal_ratio": 1.4190675485932573,
+      "max_equation_error": 3.556413999176124e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 0.4965853037914095,
+      "independent_residual_norm": 2.5438405243138006e-16
+    },
+    {
+      "reference_X": "1e-120",
+      "vacuum_shift": "-.20",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 0.9048374180359596,
+      "K_over_K0": 1.05,
+      "G_over_G0": 0.9523809523809523,
+      "tidal_ratio": 0.9048374180359596,
+      "max_equation_error": 3.556413999176124e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 1.2214027581601699,
+      "independent_residual_norm": 6.206335383118183e-17
+    },
+    {
+      "reference_X": "1e-120",
+      "vacuum_shift": ".04",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 1.0202013400267558,
+      "K_over_K0": 0.99,
+      "G_over_G0": 1.0101010101010102,
+      "tidal_ratio": 1.0202013400267558,
+      "max_equation_error": 1.778206999588062e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 0.9607894391523232,
+      "independent_residual_norm": 7.757919228897728e-18
+    },
+    {
+      "reference_X": "1e-120",
+      "vacuum_shift": ".70",
+      "alpha": 1,
+      "beta": 2,
+      "X_over_X0": 1.4190675485932573,
+      "K_over_K0": 0.825,
+      "G_over_G0": 1.2121212121212122,
+      "tidal_ratio": 1.4190675485932573,
+      "max_equation_error": 1.778206999588062e-161,
+      "fixed_K_and_geometry_first_flux_ratio": 0.4965853037914095,
+      "independent_residual_norm": 2.5438405243138006e-16
+    }
+  ],
+  "same_metric_affine_max_tidal_difference": 3.556413999176124e-161,
+  "periodic_slope_response": [
+    {
+      "shift": 0.13,
+      "first_flux_ratio": 1.0080582401055294
+    },
+    {
+      "shift": 0.7,
+      "first_flux_ratio": 1.0104387649862547
+    },
+    {
+      "shift": 6.283185307179586,
+      "first_flux_ratio": 1.0
+    }
+  ],
+  "finite_lorentzian_slabs": [
+    {
+      "T": 1.0,
+      "Vi": 1.0,
+      "H": 0.2,
+      "V": 1.3701980006508483,
+      "integrated_R": 0.6576950403124072,
+      "recovered_H": 0.2,
+      "separate_volume_error": 0.0
+    },
+    {
+      "T": 2.0,
+      "Vi": 2.0,
+      "H": 0.3,
+      "V": 11.221438809806546,
+      "integrated_R": 12.119153914591068,
+      "recovered_H": 0.3,
+      "separate_volume_error": 1.778206999588062e-161
+    },
+    {
+      "T": 3.0,
+      "Vi": 1.0,
+      "H": 0.4,
+      "V": 29.66519536973166,
+      "integrated_R": 56.957175109884794,
+      "recovered_H": 0.4,
+      "separate_volume_error": 1.778206999588062e-161
+    }
+  ],
+  "assumptions": "Ordinary matter vacuum, independently fixed action functions, real classical flux convention, positive K. Fixed K and the same metric compare exact shift invariance. Allowing K to move tests radiative stability in a different pair of universes. No metric perturbations or graviton-loop cancellation are assumed."
+}

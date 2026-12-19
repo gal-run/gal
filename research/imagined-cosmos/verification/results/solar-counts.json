@@ -1,0 +1,120 @@
+{
+  "assumptions": "Weak visible decay; incoherent mass eigenstates; common source flux. Majorana-conjugate channels summed; tree Wilson couplings. Full-vessel bound allows unit survival and acceptance, m/E<=1. It covers reconstructed events sourced inside the scintillator.",
+  "calibration": {
+    "10": {
+      "extra_branch_normalization": 5.768123153259942,
+      "one_charge_isotropic_kinematics": 15.93035383457436,
+      "published": 52.28530652872574,
+      "ratio": 3.2821183428611986,
+      "scope": "Uses the one-charge width in the collaboration's Eq. (2). Isotropizing directions is a diagnostic; the full polarized Dirac angular prediction is computed separately.",
+      "visible_branch": 0.3620838063710252
+    },
+    "12": {
+      "extra_branch_normalization": 2.6713857784676147,
+      "one_charge_isotropic_kinematics": 7.326579733959749,
+      "published": 19.67264364825208,
+      "ratio": 2.685106060753909,
+      "scope": "Uses the one-charge width in the collaboration's Eq. (2). Isotropizing directions is a diagnostic; the full polarized Dirac angular prediction is computed separately.",
+      "visible_branch": 0.3646156699947396
+    },
+    "4": {
+      "extra_branch_normalization": 0.07991017887124542,
+      "one_charge_isotropic_kinematics": 0.2505368769948869,
+      "published": 1.3792835509975243,
+      "ratio": 5.505311503606207,
+      "scope": "Uses the one-charge width in the collaboration's Eq. (2). Isotropizing directions is a diagnostic; the full polarized Dirac angular prediction is computed separately.",
+      "visible_branch": 0.31895575545501936
+    },
+    "8": {
+      "extra_branch_normalization": 3.870160468114198,
+      "one_charge_isotropic_kinematics": 10.827699453894338,
+      "published": 41.59521758789164,
+      "ratio": 3.841556349528276,
+      "scope": "Uses the one-charge width in the collaboration's Eq. (2). Isotropizing directions is a diagnostic; the full polarized Dirac angular prediction is computed separately.",
+      "visible_branch": 0.3574314640514185
+    }
+  },
+  "correlated_shape": {
+    "-1": [
+      1.635727254650035e-05,
+      4.374010136043508e-06,
+      1.686891593785081e-07
+    ],
+    "1": [
+      1.6290799912952762e-05,
+      4.356250189580046e-06,
+      1.679951957488249e-07
+    ]
+  },
+  "modes": [
+    {
+      "alternative_momentum_integral": 0.4698150785127629,
+      "electron_mixing": 2.6058673600361257e-08,
+      "full_vessel_all_parents_bound": 0.0001967076039936412,
+      "lifetime_s": 79087267.79048571,
+      "mass_MeV": 5.091889285129562,
+      "partial_s": 3.4772149164860853e-09,
+      "shape_error_unit": 0.0,
+      "single_electron_state_published_limit": 1.227723916719179e-05,
+      "source_boost_integral": 0.4698150897291794,
+      "total_fiducial": 3.3159055276961386e-05,
+      "total_mixing": 3.856932862110849e-08,
+      "total_s": 1.2644260295464412e-08,
+      "unsuppressed_integral": 0.4698193688907368,
+      "vessel_plus_3sigma_flux_bound": 0.00021853257999804724,
+      "window": {
+        "gaussian": 1.6324036575387326e-05,
+        "true": 1.6321522815054587e-05
+      }
+    },
+    {
+      "alternative_momentum_integral": 0.46995680815369356,
+      "electron_mixing": 1.1686464653564544e-08,
+      "full_vessel_all_parents_bound": 5.259491749274079e-05,
+      "lifetime_s": 89178332.42055845,
+      "mass_MeV": 5.086945776380395,
+      "partial_s": 2.0731146465743034e-09,
+      "shape_error_unit": 0.0,
+      "single_electron_state_published_limit": 1.2306226832025145e-05,
+      "source_boost_integral": 0.4699568207668895,
+      "total_fiducial": 8.86861443048398e-06,
+      "total_mixing": 3.864432861531746e-08,
+      "total_s": 1.1213486200707068e-08,
+      "unsuppressed_integral": 0.46996061050534815,
+      "vessel_plus_3sigma_flux_bound": 5.84303950692451e-05,
+      "window": {
+        "gaussian": 4.365130255164321e-06,
+        "true": 4.364440192274121e-06
+      }
+    },
+    {
+      "alternative_momentum_integral": 0.4645178797768607,
+      "electron_mixing": 7.940643225622149e-10,
+      "full_vessel_all_parents_bound": 1.978196263515693e-06,
+      "lifetime_s": 88935635.36674054,
+      "mass_MeV": 5.258474685879109,
+      "partial_s": 1.1475625987508259e-09,
+      "shape_error_unit": 0.0,
+      "single_electron_state_published_limit": 1.133933104584565e-05,
+      "source_boost_integral": 0.4645179031946974,
+      "total_fiducial": 3.2970525783844997e-07,
+      "total_mixing": 3.616432880084292e-08,
+      "total_s": 1.1244086758657962e-08,
+      "unsuppressed_integral": 0.46452177627963376,
+      "vessel_plus_3sigma_flux_bound": 2.197679827479145e-06,
+      "window": {
+        "gaussian": 1.6834218117230948e-07,
+        "true": 1.683332313500235e-07
+      }
+    }
+  ],
+  "sums": {
+    "all_fiducial": 4.235737496528381e-05,
+    "all_vessel_bound": 0.00025128071774989765,
+    "fit_window_gaussian": 2.0857509011723955e-05,
+    "fit_window_true": 2.0854296238678733e-05,
+    "probability_at_least_one_window": 2.0857291495395154e-05,
+    "upper_flux_vessel_bound": 0.00027916065489477147,
+    "years_one_ideal_fiducial_decay": 28840.999288071867
+  }
+}

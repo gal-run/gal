@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+45788d461162d953c6acb7e4513999f6561e1e6626e623d76fe613199f858ca2  ClockVacuum.lean
+'ClockVacuum.horizon_moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.vacuum_is_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.quadratic_form' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.leading_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.quad_three_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.at_most_two_vacua' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.horizon_unique' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockVacuum.horizon_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClockVacuum
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

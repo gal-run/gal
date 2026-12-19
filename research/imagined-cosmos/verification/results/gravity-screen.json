@@ -1,0 +1,112 @@
+{
+  "editions": {
+    "gravity-afterword.mp4": {
+      "pixels": [
+        3840,
+        2160
+      ],
+      "frames": 1152,
+      "sha256": "803b0e9d44f4a6e44db080944397a9fc2edd554acff4ab9060f6f676a2b32187"
+    },
+    "gravity-afterword-720p.mp4": {
+      "pixels": [
+        1280,
+        720
+      ],
+      "frames": 1152,
+      "sha256": "b615e8826d6ee26aa79921c0fb98e20002c372419302b89b9fe3adc5c36af585"
+    }
+  },
+  "sampled_frames_full_muted_cut": 96,
+  "shot_motion": [
+    0.7311111111111112,
+    0.3223958333333333,
+    0.02342013888888889,
+    0.11185763888888889,
+    0.4596875
+  ],
+  "decoded_stereo_peak_Hz": {
+    "unison": [
+      246.09375,
+      246.09375
+    ],
+    "split": [
+      246.09375,
+      231.8115234375
+    ]
+  },
+  "expected_short_wave_Hz": 231.8112384487416,
+  "integrated_LUFS": -15.2,
+  "true_peak_dBTP": -1.1,
+  "independent_audio_transcript": [
+    {
+      "start": 0.0,
+      "end": 6.0,
+      "text": "That arc was a galaxy before it was a question, its light took the long way around a cluster."
+    },
+    {
+      "start": 9.0,
+      "end": 11.0,
+      "text": "Galaxies fall, light bends."
+    },
+    {
+      "start": 11.0,
+      "end": 14.0,
+      "text": "Gravity has to tell both stories with the same equations."
+    },
+    {
+      "start": 17.0,
+      "end": 19.0,
+      "text": "Tune two universes to agree nearby."
+    },
+    {
+      "start": 19.0,
+      "end": 20.0,
+      "text": "Listen further back."
+    },
+    {
+      "start": 20.0,
+      "end": 23.0,
+      "text": "Only one separates the short waves from the long."
+    },
+    {
+      "start": 26.0,
+      "end": 29.0,
+      "text": "The microwave sky gives us a second reading."
+    },
+    {
+      "start": 29.0,
+      "end": 32.0,
+      "text": "Its uncertainty is wider than the difference we predict."
+    },
+    {
+      "start": 36.0,
+      "end": 39.0,
+      "text": "Measure both scales at Redshift 2."
+    },
+    {
+      "start": 39.0,
+      "end": 42.0,
+      "text": "A split would challenge our octach hypothesis."
+    },
+    {
+      "start": 42.0,
+      "end": 44.0,
+      "text": "A single note would challenge its rival."
+    }
+  ],
+  "voice_review": "Automated speech transcription renders Octic approximately. The embedded and offline captions spell it correctly.",
+  "offline_files": [
+    "same-note.html",
+    "same-note.mp4",
+    "same-note-720p.mp4",
+    "same-note.vtt",
+    "gravity-afterword.mp4",
+    "gravity-afterword-720p.mp4",
+    "gravity-afterword.vtt",
+    "gravity-afterword.jpg",
+    "same-note-poster.jpg",
+    "mono-whitepaper.pdf"
+  ],
+  "offline_bytes": 83736578
+}

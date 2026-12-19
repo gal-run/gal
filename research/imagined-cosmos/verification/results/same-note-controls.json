@@ -1,0 +1,34 @@
+{
+  "independent_scale_factor_RK4_max_relative_error": {
+    "A": 2.352585646292482e-07,
+    "GR": 1.9596270262045579e-07,
+    "one": 1.829823245147466e-07,
+    "two": 2.0813015289000703e-07
+  },
+  "exploratory": {
+    "exact_mu_paired_octic_bao_weight_inside": [
+      0.3468304858220731,
+      0.8998120543629571
+    ],
+    "quadrature_nodes": 2048,
+    "unweighted_node_counts": [
+      972,
+      1626
+    ],
+    "bounded_response": {
+      "c2": -0.1742105239650385,
+      "c3": 0.4242105239650385,
+      "min_mu": 0.9956473225715158,
+      "max_mu": 1.25,
+      "target_means": {
+        "0.35": 1.0456444900426747,
+        "0.8": 0.9964422031273634,
+        "2.0": 0.7202947851548611,
+        "LRGpCMASS": 1.015184355008341,
+        "QSO": 0.8366859468392976
+      },
+      "rationale": "After registration, impose mu(today)=1.25 and calibrate the remaining degree of freedom at z=0.35 only."
+    }
+  },
+  "note": "The paired exact inversion is a growth identifiability construction. The enclosed mass is conditional on the Octic BAO posterior and its beta prior, not a model probability or a joint fit."
+}

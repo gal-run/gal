@@ -1,0 +1,17 @@
+{
+ "challenge_module": "ChallengeQT",
+ "solution_module": "SolutionQT",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QT.remnant_ratio",
+  "ImaginedCosmos.Census.QT.remnant_K_free",
+  "ImaginedCosmos.Census.QT.remnant_C_free",
+  "ImaginedCosmos.Census.QT.remnant_fixed_predicts",
+  "ImaginedCosmos.Census.QT.gravDensity_comp_free",
+  "ImaginedCosmos.Census.QT.qt_a1_reapplies",
+  "ImaginedCosmos.Census.QT.qt_decouple_bound",
+  "ImaginedCosmos.Census.QT.qt_lcdm_degenerate"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

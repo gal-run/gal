@@ -1,0 +1,131 @@
+{
+  "joint": [
+    {
+      "attainable_lower": 3.3563881992151177,
+      "bins": 8192,
+      "gamma_over_H": 10,
+      "k_witness_over_H": 77.2853300133789,
+      "meff_min_over_H": 10,
+      "necessary_upper": 3.3746945972092934,
+      "positive_and_infinite_tails": true,
+      "realizing_charge_over_H": [
+        175582.78759500757,
+        233491.29040225537,
+        2378995.705629754
+      ],
+      "relative_gap": 0.005424608795508323
+    },
+    {
+      "attainable_lower": 0.04639448069478982,
+      "bins": 8192,
+      "gamma_over_H": 10,
+      "k_witness_over_H": 229.36863837330475,
+      "meff_min_over_H": 100,
+      "necessary_upper": 0.04661380575330866,
+      "positive_and_infinite_tails": true,
+      "realizing_charge_over_H": [
+        865638.4968124786,
+        391532.6843898123,
+        2510559.8164501833
+      ],
+      "relative_gap": 0.004705152367939336
+    },
+    {
+      "attainable_lower": 0.002177345135317211,
+      "bins": 8192,
+      "gamma_over_H": 10,
+      "k_witness_over_H": 932.7771963832834,
+      "meff_min_over_H": 1000,
+      "necessary_upper": 0.0021830460407330308,
+      "positive_and_infinite_tails": true,
+      "realizing_charge_over_H": [
+        6950324.201925935,
+        1370083.7336077811,
+        3887033.586543623
+      ],
+      "relative_gap": 0.0026114453426303585
+    },
+    {
+      "attainable_lower": 0.0005621115991521882,
+      "bins": 8192,
+      "gamma_over_H": 10,
+      "k_witness_over_H": 4351.426286232478,
+      "meff_min_over_H": 10000,
+      "necessary_upper": 0.0005626144861265477,
+      "positive_and_infinite_tails": true,
+      "realizing_charge_over_H": [
+        61685398.61659339,
+        8827190.418062098,
+        14816911.753241334
+      ],
+      "relative_gap": 0.0008938393638275866
+    },
+    {
+      "attainable_lower": 0.0005621115996822367,
+      "bins": 8192,
+      "gamma_over_H": 1,
+      "k_witness_over_H": 435.1432068443053,
+      "meff_min_over_H": 1000,
+      "necessary_upper": 0.0005626144861270263,
+      "positive_and_infinite_tails": true,
+      "realizing_charge_over_H": [
+        6168541.398903774,
+        882719.1435801928,
+        1481690.9499422398
+      ],
+      "relative_gap": 0.0008938384225607443
+    },
+    {
+      "attainable_lower": 0.00033741212122899726,
+      "bins": 8192,
+      "gamma_over_H": 10,
+      "k_witness_over_H": 98919.6883798491,
+      "meff_min_over_H": 1000000.0,
+      "necessary_upper": 0.00033743047765753077,
+      "positive_and_infinite_tails": true,
+      "realizing_charge_over_H": [
+        5843549622.928889,
+        754662544.2509284,
+        1007394665.282691
+      ],
+      "relative_gap": 5.4400623977213236e-05
+    }
+  ],
+  "realizations": {
+    "constructed": 128,
+    "max_drift_relative_error": 7.235829779071016e-15,
+    "minimum_static_ratio_outside": 1.000999999999999
+  },
+  "thresholds": [
+    {
+      "fluid_threshold_m_over_T": 3.4858349332361067,
+      "kinetic_threshold_m_over_T": 2.1380202477871193,
+      "m0_over_m": 1.0,
+      "relativistic_control": [
+        -0.9976563310512931,
+        0.3328977755185071
+      ],
+      "transition_meaning": "stationary model ensemble at each mass; the numerical thresholds depend on local m0/m"
+    },
+    {
+      "fluid_threshold_m_over_T": 3.0257584759403917,
+      "kinetic_threshold_m_over_T": 1.8682338820387925,
+      "m0_over_m": 1000.0,
+      "relativistic_control": [
+        -0.9970683363486316,
+        0.33284891606561473
+      ],
+      "transition_meaning": "stationary model ensemble at each mass; the numerical thresholds depend on local m0/m"
+    },
+    {
+      "fluid_threshold_m_over_T": 3.024787350062149,
+      "kinetic_threshold_m_over_T": 1.867665360949592,
+      "m0_over_m": 1e+16,
+      "relativistic_control": [
+        -0.9970668631069849,
+        0.3328487936465172
+      ],
+      "transition_meaning": "stationary model ensemble at each mass; the numerical thresholds depend on local m0/m"
+    }
+  ]
+}

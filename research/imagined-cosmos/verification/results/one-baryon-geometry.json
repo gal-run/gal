@@ -1,0 +1,789 @@
+{
+  "assumptions": "homogeneous comoving pressureless baryons and cold matter with constant coefficients; mapped at a=1",
+  "bound": "alpha_b >= 1 - zeta_effective (for zeta_c >= 0); no chosen prior on alpha or cold response",
+  "datasets": {
+    "cmb_lensing": {
+      "prescriptions": {
+        "direct": {
+          "independent_dust_controls": [
+            [
+              0,
+              3.376192540816003e-09
+            ],
+            [
+              2479,
+              1.9862628153344275e-08
+            ],
+            [
+              4959,
+              2.980285029874352e-08
+            ],
+            [
+              7438,
+              1.3958725841867192e-08
+            ],
+            [
+              9918,
+              2.648346220102127e-08
+            ],
+            [
+              12397,
+              4.565656819277564e-08
+            ],
+            [
+              14877,
+              1.9498631931291754e-08
+            ],
+            [
+              17356,
+              1.1780472569666856e-08
+            ],
+            [
+              19836,
+              2.849611896449389e-08
+            ]
+          ],
+          "max_absolute_257_vs_513": 1.0899695230826012e-06,
+          "neutrino_assumptions": {
+            "simple_dust_radiation": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 1,
+                "contiguous_block_jackknife_std": 0.00017878440777624224,
+                "members": 4,
+                "total_blocks": 48,
+                "weighted_fraction": 0.00017878293516883814
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 4,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.31993182074543075,
+                  1.04974599583627
+                ],
+                "median": 0.6555983483632122,
+                "range_in_retained_draws": [
+                  -0.035734739622481415,
+                  1.4311658709277788
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.1954687524344638,
+                  -0.062312546149823844
+                ],
+                "median": -0.12449748043576062,
+                "range_in_retained_draws": [
+                  -0.2648008606925452,
+                  0.007014723850485102
+                ]
+              }
+            },
+            "thermal_background_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 1,
+                "contiguous_block_jackknife_std": 0.00017878440777624224,
+                "members": 4,
+                "total_blocks": 48,
+                "weighted_fraction": 0.00017878293516883814
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 4,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.3197834204455474,
+                  1.0497566137460614
+                ],
+                "median": 0.6555239720331445,
+                "range_in_retained_draws": [
+                  -0.03596400591227833,
+                  1.4312565084589999
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.19547033529092261,
+                  -0.062283370689075745
+                ],
+                "median": -0.12448211188569538,
+                "range_in_retained_draws": [
+                  -0.26481763086347077,
+                  0.007059728787645436
+                ]
+              }
+            },
+            "thermal_pressure_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 1,
+                "contiguous_block_jackknife_std": 0.00017878440777624224,
+                "members": 4,
+                "total_blocks": 48,
+                "weighted_fraction": 0.00017878293516883814
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 4,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.3197748914400709,
+                  1.0497471876430988
+                ],
+                "median": 0.6555150228956992,
+                "range_in_retained_draws": [
+                  -0.035972085100075546,
+                  1.431246664736113
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.19546855749379435,
+                  -0.06228170521309966
+                ],
+                "median": -0.12448037249944575,
+                "range_in_retained_draws": [
+                  -0.26481580953280204,
+                  0.007061314730958089
+                ]
+              }
+            },
+            "thermal_worldlines": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 1,
+                "contiguous_block_jackknife_std": 2.234805097203028e-05,
+                "members": 1,
+                "total_blocks": 48,
+                "weighted_fraction": 2.2347866896104768e-05
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 1,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.3482699523888084,
+                  1.0784696180635387
+                ],
+                "median": 0.6842011730187204,
+                "range_in_retained_draws": [
+                  -0.007668424903667814,
+                  1.46006073598409
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.2008421367731362,
+                  -0.06777840463647364
+                ],
+                "median": -0.12993421376604747,
+                "range_in_retained_draws": [
+                  -0.27014712089336035,
+                  0.001505310620301009
+                ]
+              }
+            }
+          },
+          "primary": "thermal_pressure_only"
+        },
+        "leading": {
+          "independent_dust_controls": [
+            [
+              0,
+              6.766540439073765e-09
+            ],
+            [
+              2479,
+              3.9416088504218294e-08
+            ],
+            [
+              4959,
+              5.8882251074976466e-08
+            ],
+            [
+              7438,
+              2.7770771182655807e-08
+            ],
+            [
+              9918,
+              5.23925137718706e-08
+            ],
+            [
+              12397,
+              8.95170400028178e-08
+            ],
+            [
+              14877,
+              3.8705783800274673e-08
+            ],
+            [
+              17356,
+              2.3461691867066037e-08
+            ],
+            [
+              19836,
+              5.633315358632984e-08
+            ]
+          ],
+          "max_absolute_257_vs_513": 2.114158621946416e-06,
+          "neutrino_assumptions": {
+            "simple_dust_radiation": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 48,
+                "contiguous_block_jackknife_std": 0.010170249638184942,
+                "members": 4880,
+                "total_blocks": 48,
+                "weighted_fraction": 0.24218383355308737
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 1053,
+                "2": 1223,
+                "3": 1304,
+                "4": 1300
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  -0.4608657795401824,
+                  1.1075349114122712
+                ],
+                "median": 0.25795804604567396,
+                "range_in_retained_draws": [
+                  -1.21770107177622,
+                  1.9349393933234782
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.20599165247372975,
+                  0.08911792540534857
+                ],
+                "median": -0.04904846653635534,
+                "range_in_retained_draws": [
+                  -0.3580113438617796,
+                  0.23903453169632408
+                ]
+              }
+            },
+            "thermal_background_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 48,
+                "contiguous_block_jackknife_std": 0.010149863143445608,
+                "members": 4886,
+                "total_blocks": 48,
+                "weighted_fraction": 0.24256374729032115
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 1054,
+                "2": 1224,
+                "3": 1307,
+                "4": 1301
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  -0.4611504595133813,
+                  1.1075558312757752
+                ],
+                "median": 0.2578131808542301,
+                "range_in_retained_draws": [
+                  -1.2181333855287568,
+                  1.9351205488828813
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.20599627224563538,
+                  0.08917308422114566
+                ],
+                "median": -0.04902200541759245,
+                "range_in_retained_draws": [
+                  -0.3580448620926315,
+                  0.2391193948189563
+                ]
+              }
+            },
+            "thermal_pressure_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 48,
+                "contiguous_block_jackknife_std": 0.010149863143445608,
+                "members": 4886,
+                "total_blocks": 48,
+                "weighted_fraction": 0.24256374729032115
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 1054,
+                "2": 1224,
+                "3": 1307,
+                "4": 1301
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  -0.46115903034406264,
+                  1.1075464081816813
+                ],
+                "median": 0.2578042217775899,
+                "range_in_retained_draws": [
+                  -1.2181415226771954,
+                  1.935110731714846
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.20599455019861557,
+                  0.08917474740737077
+                ],
+                "median": -0.049020336755069616,
+                "range_in_retained_draws": [
+                  -0.35804304567526285,
+                  0.23912099213993387
+                ]
+              }
+            },
+            "thermal_worldlines": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 48,
+                "contiguous_block_jackknife_std": 0.009911133915750518,
+                "members": 4387,
+                "total_blocks": 48,
+                "weighted_fraction": 0.21724361409703444
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 940,
+                "2": 1092,
+                "3": 1174,
+                "4": 1181
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  -0.4327703215110119,
+                  1.1362688342104192
+                ],
+                "median": 0.2864916491697972,
+                "range_in_retained_draws": [
+                  -1.189837777607849,
+                  1.963924764242873
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.21130979570071767,
+                  0.08365752635378582
+                ],
+                "median": -0.05444974287672723,
+                "range_in_retained_draws": [
+                  -0.3633743498716788,
+                  0.23356497136873208
+                ]
+              }
+            }
+          },
+          "primary": "thermal_pressure_only"
+        }
+      },
+      "rows": 19837,
+      "source_sha256": "e9547cd25165149a035a9893007af4f4cd25a7a33a219c01300a9bc1b16739ae",
+      "sum_of_weights": 44747.0
+    },
+    "cmb_lensing_bao": {
+      "prescriptions": {
+        "direct": {
+          "independent_dust_controls": [
+            [
+              0,
+              2.0933529770728043e-09
+            ],
+            [
+              585,
+              2.077285385371219e-09
+            ],
+            [
+              1171,
+              9.370528269991851e-09
+            ],
+            [
+              1757,
+              1.1005202374403389e-09
+            ],
+            [
+              2343,
+              7.284361308590448e-09
+            ],
+            [
+              2929,
+              2.2802848845260293e-09
+            ],
+            [
+              3515,
+              1.0984850556949866e-08
+            ],
+            [
+              4101,
+              2.0960591378890725e-10
+            ],
+            [
+              4687,
+              1.1572181102259549e-08
+            ]
+          ],
+          "max_absolute_257_vs_513": 3.670744021522232e-07,
+          "neutrino_assumptions": {
+            "simple_dust_radiation": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.8942462500385262,
+                  1.17087426540607
+                ],
+                "median": 1.0261617593277428,
+                "range_in_retained_draws": [
+                  0.7874361732148432,
+                  1.322993792333409
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.2146520471842707,
+                  -0.17037045835584158
+                ],
+                "median": -0.19211701656182806,
+                "range_in_retained_draws": [
+                  -0.2408828166083333,
+                  -0.15328505261638103
+                ]
+              }
+            },
+            "thermal_background_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.8942232745639133,
+                  1.1709101712917287
+                ],
+                "median": 1.0261673334894974,
+                "range_in_retained_draws": [
+                  0.7873897403652607,
+                  1.323061058162701
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.21465857174189318,
+                  -0.17036674186705672
+                ],
+                "median": -0.19211805850884517,
+                "range_in_retained_draws": [
+                  -0.24089506396921678,
+                  -0.15327601383706982
+                ]
+              }
+            },
+            "thermal_pressure_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.8942139032898908,
+                  1.1709006851374828
+                ],
+                "median": 1.0261578914531195,
+                "range_in_retained_draws": [
+                  0.7873805527755225,
+                  1.3230514369510564
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.21465682395130492,
+                  -0.17036501234019086
+                ],
+                "median": -0.19211629399831012,
+                "range_in_retained_draws": [
+                  -0.2408933121964016,
+                  -0.15327422534903187
+                ]
+              }
+            },
+            "thermal_worldlines": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.923005229500846,
+                  1.1996129287875748
+                ],
+                "median": 1.0549035578366301,
+                "range_in_retained_draws": [
+                  0.8158498656175678,
+                  1.3519114621024713
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.22002057828712246,
+                  -0.17577802585553343
+                ],
+                "median": -0.19749961094954263,
+                "range_in_retained_draws": [
+                  -0.24614797339447028,
+                  -0.15881616038502175
+                ]
+              }
+            }
+          },
+          "primary": "thermal_pressure_only"
+        },
+        "leading": {
+          "independent_dust_controls": [
+            [
+              0,
+              4.186001531514272e-09
+            ],
+            [
+              585,
+              4.153887192548389e-09
+            ],
+            [
+              1171,
+              1.882392514085396e-08
+            ],
+            [
+              1757,
+              2.2016194908824893e-09
+            ],
+            [
+              2343,
+              1.4534050768455486e-08
+            ],
+            [
+              2929,
+              4.559436009299311e-09
+            ],
+            [
+              3515,
+              2.2081785400196452e-08
+            ],
+            [
+              4101,
+              4.1946781291490876e-10
+            ],
+            [
+              4687,
+              2.3268018234379184e-08
+            ]
+          ],
+          "max_absolute_257_vs_513": 7.410315813194401e-07,
+          "neutrino_assumptions": {
+            "simple_dust_radiation": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.7717181634032502,
+                  1.3697856692654449
+                ],
+                "median": 1.0565465404362682,
+                "range_in_retained_draws": [
+                  0.541608457128534,
+                  1.699851825945202
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.2507509151737663,
+                  -0.1467020503833489
+                ],
+                "median": -0.19792826881929157,
+                "range_in_retained_draws": [
+                  -0.30949887899950845,
+                  -0.10543137802455653
+                ]
+              }
+            },
+            "thermal_background_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.7716731742198647,
+                  1.369856743495084
+                ],
+                "median": 1.0565575136304757,
+                "range_in_retained_draws": [
+                  0.5415179304146791,
+                  1.6999857266089682
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.2507641707960771,
+                  -0.14669380716455982
+                ],
+                "median": -0.1979310142909339,
+                "range_in_retained_draws": [
+                  -0.3095232588335036,
+                  -0.10541375578091512
+                ]
+              }
+            },
+            "thermal_pressure_only": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.7716637964798646,
+                  1.369847267536936
+                ],
+                "median": 1.056548073163328,
+                "range_in_retained_draws": [
+                  0.5415087298570798,
+                  1.699976124715035
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.25076242430208145,
+                  -0.146692056057997
+                ],
+                "median": -0.1979292846530882,
+                "range_in_retained_draws": [
+                  -0.309521510577942,
+                  -0.10541196476850842
+                ]
+              }
+            },
+            "thermal_worldlines": {
+              "alpha_zero_allows_nonnegative_cold": {
+                "blocks_with_events": 0,
+                "contiguous_block_jackknife_std": 0.0,
+                "members": 0,
+                "total_blocks": 48,
+                "weighted_fraction": 0.0
+              },
+              "members_per_chain_allowing_alpha_zero": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0
+              },
+              "minimum_alpha_given_nonnegative_cold": {
+                "equal_tail_95": [
+                  0.8004551321306258,
+                  1.398690907134831
+                ],
+                "median": 1.0853251249790448,
+                "range_in_retained_draws": [
+                  0.5699780616352983,
+                  1.728836121682603
+                ]
+              },
+              "required_cold_if_alpha_zero": {
+                "equal_tail_95": [
+                  -0.2560650644224789,
+                  -0.1521153307556341
+                ],
+                "median": -0.2033343944771872,
+                "range_in_retained_draws": [
+                  -0.31477616664446406,
+                  -0.11095390349067935
+                ]
+              }
+            }
+          },
+          "primary": "thermal_pressure_only"
+        }
+      },
+      "rows": 4688,
+      "source_sha256": "5f755424d04a76037be2fbd10d3af39e906d1b008cc2b56485afb6c9f2e7964d",
+      "sum_of_weights": 46.3296699927
+    }
+  },
+  "source": "Planck 2018 VI public nonflat chains, with and without legacy BAO. Previously inspected geometries, independent of microscopic calibration; a posterior transformation within the stated model, not model odds."
+}

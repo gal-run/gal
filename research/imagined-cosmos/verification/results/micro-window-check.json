@@ -1,0 +1,35 @@
+{
+  "coverage": {
+    "inverted_even": {
+      "partition_nodes": 10094,
+      "roots": 266,
+      "terminal_weight_claims": 10603
+    },
+    "inverted_fourth": {
+      "partition_nodes": 1288,
+      "roots": 266,
+      "terminal_weight_claims": 3252
+    },
+    "normal_even": {
+      "partition_nodes": 3154,
+      "roots": 266,
+      "terminal_weight_claims": 5255
+    },
+    "normal_fourth": {
+      "partition_nodes": 4758,
+      "roots": 266,
+      "terminal_weight_claims": 7352
+    }
+  },
+  "lattice_nodes": 2309,
+  "low_t_density_upper_eV4": 3.103705462237683e-14,
+  "quadrature_order_difference": 7.823372644502459e-15,
+  "scope": "Arb signs replayed across a complete shared-endpoint partition. Numerical independent continuum integrals at every spectral lattice node test B,L,S,J,K; they do not replace the directed interval enclosures.",
+  "tree_nodes": 19294,
+  "tree_sha256": "c697a8cef3a9e800f202b9e4908fad1dea88e01395a18afc8e311a6268e71f9c",
+  "winding_vs_rapidity_max_relative_distance": 1.0608746698846166e-14,
+  "worst_node": [
+    54.375,
+    1.0608746698846166e-14
+  ]
+}

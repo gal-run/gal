@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftGlobalFold",
+ "solution_module": "SolutionGftGlobalFold",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftGlobalFold.polar_displacement_split",
+  "ImaginedCosmos.Census.GftGlobalFold.polar_displacement_bounds",
+  "ImaginedCosmos.Census.GftGlobalFold.radial_reciprocal_residual",
+  "ImaginedCosmos.Census.GftGlobalFold.lobe_amplitude_and_energy_powers",
+  "ImaginedCosmos.Census.GftGlobalFold.summable_lobe_tail_powers",
+  "ImaginedCosmos.Census.GftGlobalFold.growing_band_error_exponents",
+  "ImaginedCosmos.Census.GftGlobalFold.normalized_band_infrared_shell_powers",
+  "ImaginedCosmos.Census.GftGlobalFold.physical_band_scale_exponents"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

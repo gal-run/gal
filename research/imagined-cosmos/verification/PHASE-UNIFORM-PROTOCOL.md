@@ -1,0 +1,3 @@
+### Does the apparent ordering dependence survive between the published contour vertices?
+
+The sampled normal-ordering two-dimensional slice stays below the reference density even for a Dirac loop. Challenge that result by bounding the entire interval of the unknown CP angle and 0.37 through 0.63 in sin²θ23. First fix the other measured inputs to the published benchmarks. Then vary the solar splitting, solar mixing, reactor amplitude and atmospheric splitting together across their reported uncertainty scales. Report a verified upper bound when possible, and report concrete counterexamples or inconclusiveness honestly. The continuous bound is a follow-up prompted by the sampled contours. Its result cannot validate the assumed vacuum offset or the neutrino mass path.

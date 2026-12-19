@@ -1,0 +1,21 @@
+{
+  "all_integer_n_at_least": 128,
+  "conservative_cap_eV4": 16,
+  "derivation": "For F=h^4 C, |C|<=g*pi^2/90 by t^2K2(t)<=2. The log derivative of C is bounded by 4g*pi^2/90 since t^3K1(t)<=t^3K3(t)<=8. Stationarity gives |rho|=|F+F'/2|<=5g(pi^2/90)h^4. Compare with the independently certified +/-10^20 eV^4 nonresonance interval. The all-integer statement uses continuity, the nondegenerate zero, positive F'' and the endpoint ratio via intermediate values.",
+  "endpoint_density_MeV4": "[0.9 +/- 0.0506]",
+  "endpoint_h_bracket_MeV": [
+    "1.79395",
+    "1.79419"
+  ],
+  "parent_density_cap_eV4": "[15.3527179572501134070758748886962 +/- 4.21e-32]",
+  "parent_max_inverse_length_eV": 1,
+  "parent_min_circumference_um": 0.1973269804,
+  "phase_spectrum_relative_difference": 0.0,
+  "positive_second_all": true,
+  "ratio_at_right": "[0.00057 +/- 3.28e-6]",
+  "right_h_MeV": "1.79510",
+  "sign_left": "[-0.0011 +/- 5.05e-5]",
+  "sign_right": "[0.0011 +/- 5.36e-5]",
+  "signed_density_strictly_decreasing": true,
+  "species_absolute_count": 28
+}

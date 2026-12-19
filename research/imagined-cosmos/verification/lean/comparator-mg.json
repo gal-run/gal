@@ -1,0 +1,22 @@
+{
+ "challenge_module": "ChallengeMG",
+ "solution_module": "SolutionMG",
+ "theorem_names": [
+  "ImaginedCosmos.Census.MG.fr_scale_input",
+  "ImaginedCosmos.Census.MG.fr_stability_sign",
+  "ImaginedCosmos.Census.MG.mg_scale_input",
+  "ImaginedCosmos.Census.MG.mg_higuchi_sign",
+  "ImaginedCosmos.Census.MG.dgp_scale_input"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

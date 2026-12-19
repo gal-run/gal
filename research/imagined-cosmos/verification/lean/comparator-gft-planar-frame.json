@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftPlanarFrame",
+ "solution_module": "SolutionGftPlanarFrame",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftPlanarFrame.gegenbauer_dimension_comparison",
+  "ImaginedCosmos.Census.GftPlanarFrame.planar_sheet_density",
+  "ImaginedCosmos.Census.GftPlanarFrame.derivative_dimension_bound",
+  "ImaginedCosmos.Census.GftPlanarFrame.pair_and_clock_exponents",
+  "ImaginedCosmos.Census.GftPlanarFrame.planar_weighted_tail_power",
+  "ImaginedCosmos.Census.GftPlanarFrame.planar_exterior_shell_powers",
+  "ImaginedCosmos.Census.GftPlanarFrame.planar_one_line_change_power",
+  "ImaginedCosmos.Census.GftPlanarFrame.planar_contact_tail_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

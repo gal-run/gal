@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeMeta",
+ "solution_module": "SolutionMeta",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Meta.meta_frozen",
+  "ImaginedCosmos.Census.Meta.meta_unfrozen",
+  "ImaginedCosmos.Census.Meta.meta_threshold_iff",
+  "ImaginedCosmos.Census.Meta.meta_input"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

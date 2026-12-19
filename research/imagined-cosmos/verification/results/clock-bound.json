@@ -1,0 +1,105 @@
+{
+  "symbolic": {
+    "vacuum_solution": "-(-H**4*a**4*j*q - 6*H**4*a**4*j + 6*H**4*a**4*q - H**4*a**4*s + 2*H*a*g*q*x**3 + 2*H*a*g*x**3 + 6*g*x**4)/(12*H**2*a**4)",
+    "claimed": "H**2*(j*q/12 + j/2 - q/2 + s/12) - g*x**3*(H*a*(q + 1) + 3*x)/(6*H**2*a**4)",
+    "residual": "0",
+    "lcdm_bound": "ol",
+    "radial_jets_in_clock_variables": [
+      "-H*a**2",
+      "-H**2*a**3*(q - 1)",
+      "H**3*a**4*(-j + 4*q - 1)",
+      "H**4*a**5*(7*j + 4*q**2 - 11*q + s + 1)"
+    ]
+  },
+  "numerical": {
+    "universes": 240,
+    "seed": 20261201,
+    "digits": 60,
+    "tolerance": 1e-06,
+    "worst_equality_error": 3.4133174137509025e-14,
+    "bound_applies": 169,
+    "violations": 0,
+    "coverage": {
+      "open": 136,
+      "closed": 104,
+      "negative_vacuum": 132,
+      "positive_vacuum": 108
+    },
+    "first_run": {
+      "digits": 40,
+      "step": 0.0001,
+      "worst_equality_error": 3.4133162648752494e-06,
+      "violations": 0
+    },
+    "smallest_margin": 6.440717107111445e-05,
+    "sample": [
+      {
+        "k": 0.4672012273162288,
+        "b_over_H2": -17.028834920656116,
+        "q": 38.32958931487983,
+        "j": 44.34935522979563,
+        "s": -1928.7003759271304,
+        "bound": -16.057434008320918,
+        "margin": 0.9714009123351995,
+        "bound_applies": true,
+        "equality_error": 9.831784349130434e-15
+      },
+      {
+        "k": -0.27041964873439583,
+        "b_over_H2": 0.5534652754782847,
+        "q": -0.5866471237600847,
+        "j": 0.07067759622379356,
+        "s": 2.741594202784413,
+        "bound": 0.5536733095123931,
+        "margin": 0.00020803403410835506,
+        "bound_applies": true,
+        "equality_error": 2.382721860946082e-16
+      },
+      {
+        "k": -0.40329359989888935,
+        "b_over_H2": 0.44823791161153864,
+        "q": -0.261482951002286,
+        "j": 0.8008298942288117,
+        "s": -0.769914200533277,
+        "bound": 0.44954662557162595,
+        "margin": 0.001308713960087276,
+        "bound_applies": true,
+        "equality_error": 3.902379204651475e-17
+      },
+      {
+        "k": 0.052877469667450105,
+        "b_over_H2": -0.7958148365145641,
+        "q": 2.2424515016649074,
+        "j": 3.235067493801378,
+        "s": -22.68095031966635,
+        "bound": -0.789231033948775,
+        "margin": 0.006583802565789037,
+        "bound_applies": true,
+        "equality_error": 5.664426713863317e-15
+      },
+      {
+        "k": 0.011149476204554754,
+        "b_over_H2": -4.731528354039225,
+        "q": 8.3286754882107,
+        "j": 4.239189968849035,
+        "s": -65.9379657264744,
+        "bound": -4.597336771601896,
+        "margin": 0.1341915824373288,
+        "bound_applies": true,
+        "equality_error": 2.4784676383474514e-15
+      },
+      {
+        "k": 0.38883983659800914,
+        "b_over_H2": 0.4030162535005145,
+        "q": -0.47997088039402824,
+        "j": -0.6579204333368274,
+        "s": 5.784263195037361,
+        "bound": 0.41936237724987196,
+        "margin": 0.016346123749357445,
+        "bound_applies": true,
+        "equality_error": 1.8892121982208492e-16
+      }
+    ]
+  },
+  "scope": "Homogeneous Li-Miao optical equation with dust, curvature, positive horizon coupling and positive horizon length all free. The bound is one-sided: it cannot exclude any negative vacuum value."
+}

@@ -1,0 +1,32 @@
+{
+ "challenge_module": "ChallengePregeometricSector",
+ "solution_module": "SolutionPregeometricSector",
+ "theorem_names": [
+  "ImaginedCosmos.Census.PregeometricSector.curvature_ratio_recovers_exact_entropy",
+  "ImaginedCosmos.Census.PregeometricSector.curvature_falls_between_adjacent_sectors",
+  "ImaginedCosmos.Census.PregeometricSector.adjacent_entropy_weight_ratio",
+  "ImaginedCosmos.Census.PregeometricSector.entropy_weight_strictly_increases",
+  "ImaginedCosmos.Census.PregeometricSector.no_finite_maximum_entropy_sector",
+  "ImaginedCosmos.Census.PregeometricSector.cutoff_total_positive",
+  "ImaginedCosmos.Census.PregeometricSector.entropy_totals_exceed_every_finite_bound",
+  "ImaginedCosmos.Census.PregeometricSector.finite_cutoff_mode_is_its_upper_boundary",
+  "ImaginedCosmos.Census.PregeometricSector.exact_weighted_sector_ratio_at_finite_cutoff"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.PregeometricSector.curvatureRatio",
+  "ImaginedCosmos.Census.PregeometricSector.sectorEntropy",
+  "ImaginedCosmos.Census.PregeometricSector.entropyWeight",
+  "ImaginedCosmos.Census.PregeometricSector.cutoffTotal",
+  "ImaginedCosmos.Census.PregeometricSector.cutoffProbability"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

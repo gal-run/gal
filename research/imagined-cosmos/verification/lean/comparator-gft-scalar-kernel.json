@@ -1,0 +1,37 @@
+{
+ "challenge_module": "ChallengeGftScalarKernel",
+ "solution_module": "SolutionGftScalarKernel",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarKernel.oriented_covariance_times_inverse",
+  "ImaginedCosmos.Census.GftScalarKernel.oriented_covariance_has_constant_magnitude",
+  "ImaginedCosmos.Census.GftScalarKernel.invertible_covariance_stays_nonzero_under_strict_small_error",
+  "ImaginedCosmos.Census.GftScalarKernel.reflected_gaussian_determinant_exact",
+  "ImaginedCosmos.Census.GftScalarKernel.distinct_reflected_times_have_negative_determinant",
+  "ImaginedCosmos.Census.GftScalarKernel.gaussian_cusp_bound",
+  "ImaginedCosmos.Census.GftScalarKernel.exponential_clock_reflection_gram",
+  "ImaginedCosmos.Census.GftScalarKernel.momentum_gaussian_has_geometry_moment_majorant",
+  "ImaginedCosmos.Census.GftScalarKernel.positive_spectral_component_has_momentum_tail",
+  "ImaginedCosmos.Census.GftScalarKernel.geometry_density_tail_lower_bound",
+  "ImaginedCosmos.Census.GftScalarKernel.five_fresnel_half_weights_are_at_volume_threshold",
+  "ImaginedCosmos.Census.GftScalarKernel.spin_four_face_dimension_adds_a_quadratic_term",
+  "ImaginedCosmos.Census.GftScalarKernel.fourth_derivative_positive_frequency_requires_tuned_coefficient"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftScalarKernel.orientedCovariance",
+  "ImaginedCosmos.Census.GftScalarKernel.orientedInverse",
+  "ImaginedCosmos.Census.GftScalarKernel.euclideanGaussian",
+  "ImaginedCosmos.Census.GftScalarKernel.reflectedDeterminant",
+  "ImaginedCosmos.Census.GftScalarKernel.geometryMixDensity",
+  "ImaginedCosmos.Census.GftScalarKernel.fifthVertexRescaling"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

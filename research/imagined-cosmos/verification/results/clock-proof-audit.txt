@@ -1,0 +1,13 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+223bfc757f8438b81a4e8ba781eb50db652cc223e4e4c57e3048790e448b7c04  ClockBound.lean
+'ClockBound.radial_from_clock' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.cosmographic_substitution' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.vacuum_from_jet' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.vacuum_formula' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.clock_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.attained' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.every_lower_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.lcdm_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ClockBound.error_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying ClockBound
+Fresh build, separate kernel replay, and missing-theorem negative control passed.

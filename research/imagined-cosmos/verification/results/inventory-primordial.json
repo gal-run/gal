@@ -1,0 +1,186 @@
+{
+  "coefficient": 2.8944050182330705,
+  "late_from_anchors": {
+    "Omega_m": 0.24463332231864626,
+    "h": 0.7336031773600884,
+    "Omega_r": 7.767010181146539e-05,
+    "Omega_horizon": 0.7552890075795422,
+    "early_to_today_Mpc": 13100.186473222499,
+    "event_today_Mpc": 13610.12831516716,
+    "post_Mpc": 26710.31478838966,
+    "last_scattering_Mpc": 12814.155546377284,
+    "Omega_horizon_at_a_1em9": 2.536786745243672e-15,
+    "scalar_fractional_k_precision_for_1pct_rho": 0.0025477289247603997
+  },
+  "late_from_joint": {
+    "Omega_m": 0.1264037143440152,
+    "h": 0.7464519115915207,
+    "Omega_r": 7.501923180122852e-05,
+    "Omega_horizon": 0.8735212664241836,
+    "early_to_today_Mpc": 15840.2701747356,
+    "event_today_Mpc": 12437.738725871739,
+    "post_Mpc": 28278.00890060734,
+    "last_scattering_Mpc": 15512.763103184527,
+    "Omega_horizon_at_a_1em9": 2.256734231200997e-15,
+    "scalar_fractional_k_precision_for_1pct_rho": 0.0021991892656920073
+  },
+  "early_tensor_tilt": -3.788810036466141,
+  "numerical_IR_tilt": -3.7885835861263804,
+  "IR_integral_power": 0.211189963533859,
+  "IR_decade_fraction": 0.6149078487564827,
+  "IR_ten_decades_fraction": 0.007728591708020258,
+  "epsilon_floor_at_Omega1": 0.6545058505286645,
+  "analytic_bounds": [
+    {
+      "eps_cap": 0.001,
+      "Omega_max": 0.0010111080298157164,
+      "min_k_Dpost": 90.02396445380438,
+      "min_k_Mpc": 0.0033703820103586223,
+      "min_projected_ell": 43.18859933144716
+    },
+    {
+      "eps_cap": 0.01,
+      "Omega_max": 0.010364558216056788,
+      "min_k_Dpost": 27.42036018801459,
+      "min_k_Mpc": 0.0010265831909975682,
+      "min_projected_ell": 13.154796690739177
+    },
+    {
+      "eps_cap": 0.03,
+      "Omega_max": 0.031975448262298874,
+      "min_k_Dpost": 15.155498745965811,
+      "min_k_Mpc": 0.0005674024760110108,
+      "min_projected_ell": 7.270783585004698
+    },
+    {
+      "eps_cap": 0.1,
+      "Omega_max": 0.11314988199525781,
+      "min_k_Dpost": 7.493519868548354,
+      "min_k_Mpc": 0.0002805477931621236,
+      "min_projected_ell": 3.5949830597723333
+    }
+  ],
+  "spectrum": [
+    {
+      "k_Dpost": 0.012,
+      "h_power": 155112078.26164535,
+      "v_power": 155112071.8869033,
+      "relative_check": 4.109765261439691e-08
+    },
+    {
+      "k_Dpost": 0.022,
+      "h_power": 15607503.384550063,
+      "v_power": 15607502.754556287,
+      "relative_check": 4.036480305558143e-08
+    },
+    {
+      "k_Dpost": 0.04,
+      "h_power": 1621111.3118412457,
+      "v_power": 1621111.2475947924,
+      "relative_check": 3.9631119275185256e-08
+    },
+    {
+      "k_Dpost": 0.08,
+      "h_power": 117520.0845111882,
+      "v_power": 117520.07998261652,
+      "relative_check": 3.853445029733393e-08
+    },
+    {
+      "k_Dpost": 0.15,
+      "h_power": 10929.885375004682,
+      "v_power": 10929.884961867645,
+      "relative_check": 3.7798845831105155e-08
+    },
+    {
+      "k_Dpost": 0.3,
+      "h_power": 813.2883875254221,
+      "v_power": 813.2883575476183,
+      "relative_check": 3.685999372393667e-08
+    },
+    {
+      "k_Dpost": 0.6,
+      "h_power": 66.05320009598857,
+      "v_power": 66.05319771742951,
+      "relative_check": 3.600974873840812e-08
+    },
+    {
+      "k_Dpost": 1.0,
+      "h_power": 12.539267744074621,
+      "v_power": 12.53926729842672,
+      "relative_check": 3.554018679352566e-08
+    },
+    {
+      "k_Dpost": 2.0,
+      "h_power": 2.541338788626573,
+      "v_power": 2.541338699304069,
+      "relative_check": 3.5147815546920924e-08
+    },
+    {
+      "k_Dpost": 3.0,
+      "h_power": 1.570560667786412,
+      "v_power": 1.570560612599158,
+      "relative_check": 3.513856983161645e-08
+    },
+    {
+      "k_Dpost": 5.0,
+      "h_power": 1.1834062828002763,
+      "v_power": 1.1834062413487578,
+      "relative_check": 3.5027294176259716e-08
+    },
+    {
+      "k_Dpost": 10.0,
+      "h_power": 1.043103205813222,
+      "v_power": 1.043103169318155,
+      "relative_check": 3.4987015729015525e-08
+    },
+    {
+      "k_Dpost": 30.0,
+      "h_power": 1.0046709598734613,
+      "v_power": 1.0046709281128932,
+      "relative_check": 3.161290651476634e-08
+    },
+    {
+      "k_Dpost": 100.0,
+      "h_power": 1.000419022780546,
+      "v_power": 1.0004190006184144,
+      "relative_check": 2.215284955475738e-08
+    },
+    {
+      "k_Dpost": 600.0,
+      "h_power": 1.0000116016487166,
+      "v_power": 1.000011646799938,
+      "relative_check": 4.5150695515694395e-08
+    }
+  ],
+  "max_independent_relative_error": 4.5150695515694395e-08,
+  "twice_plateau_k_Dpost": 2.372860340197798,
+  "twice_plateau_k_Mpc": 8.883685418897513e-05,
+  "twice_plateau_projected_ell": 1.1383692678283654,
+  "high_curvature": [
+    {
+      "HI_over_reduced_Mpl": 0.001,
+      "k_Dpost_at_planck_H": 0.06092557017363338,
+      "k_Mpc_at_limit": 2.2809753706128644e-06,
+      "IR_fraction_relative_to_K_1_if_pure_power": 0.5538113757949178
+    },
+    {
+      "HI_over_reduced_Mpl": 1e-05,
+      "k_Dpost_at_planck_H": 0.005358693425183386,
+      "k_Mpc_at_limit": 2.0062262341860092e-07,
+      "IR_fraction_relative_to_K_1_if_pure_power": 0.3314362712014173
+    },
+    {
+      "HI_over_reduced_Mpl": 1e-08,
+      "k_Dpost_at_planck_H": 0.00013978103167119841,
+      "k_Mpc_at_limit": 5.233222924499486e-09,
+      "IR_fraction_relative_to_K_1_if_pure_power": 0.15344662993047586
+    },
+    {
+      "HI_over_reduced_Mpl": 1e-10,
+      "k_Dpost_at_planck_H": 1.2294412910657675e-05,
+      "k_Mpc_at_limit": 4.6028708414929516e-10,
+      "IR_fraction_relative_to_K_1_if_pure_power": 0.09183232254576944
+    }
+  ],
+  "assumptions": "Inflationary vacuum constant, exact future-horizon relation during inflation, flat Einstein tensor dynamics, adiabatic short-wave state, abrupt transition to radiation at very large a H_I Dpost/c. Late background calibrated for illustrating k in Mpc, not a prediction of the present acceleration. A k-to-ell projection is a scale only."
+}

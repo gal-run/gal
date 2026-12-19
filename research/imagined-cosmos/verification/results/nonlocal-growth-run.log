@@ -1,0 +1,20 @@
+bfdb4d22e074e2115f13e7e8dfc8186d0d392d42d765c890abea736cf403f9de  nonlocal_growth.py
+81e67fe9ca3644af58c1cf8a7b54a1970b2446c2e0eba886dafa11eb9953d180  nonlocal_growth_checks.py
+0511991ce771e995d2fb8169c850e6dbad58618c7369b9601c5c023fceaec388  nonlocal_growth_identities.py
+sdss_DR16_QSO_FSBAO_DMDHfs8_covtot.txt: OK
+sdss_MGS_FSBAO_DVfs8.txt: OK
+sdss_MGS_FSBAO_DVfs8_covtot.txt: OK
+START 2026-12-05 05:18:27 UTC
+identities-rc=0
+IDENTITIES-END 2026-12-05 05:18:31 UTC
+holds        early-time V: homogeneous exponents are 3 and -4
+coefficient: 6 | established: True | required identities holding: 13 of 13 | Psi/Psi_GR = (F + 8*V)/(F*(F + 6*V))
+verdict: f is unique; growth verdict withheld until the difference between the published fits is explained
+uniqueness: unique | spread: 0.0023176080216698357 | control agrees: True
+dynamics (A): regular | growth (A): not distinguished from a constant | warnings: 0
+main-rc=0
+MAIN-END 2026-12-05 05:18:40 UTC
+all agree: True | comparisons: 30 | failures: [] | step error: 1.4529e-13 | own: [('n: x1 at a=0.001', '2.9967e-22'), ('n: y1 at a=0.001', '1.1292e-22'), ('n: F1 at a=0.001', '2.5501e-14'), ('ion: x1 at a=0.1', '7.0769e-22'), ('ion: y1 at a=0.1', '1.1803e-21'), ('ion: F1 at a=0.1', '1.5544e-18'), ('ion: x1 at a=1.0', '1.0374e-21'), ('ion: y1 at a=1.0', '1.4559e-20'), ('ion: F1 at a=1.0', '2.2484e-17')]
+checks-rc=0
+END 2026-12-05 05:19:45 UTC
+ng-run-done

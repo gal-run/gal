@@ -1,0 +1,484 @@
+{
+  "default2048": {
+    "high_only": {
+      "z": [
+        1.5014745847667847,
+        1.6897997709593446,
+        1.9820643641875133,
+        2.2559480881413783
+      ],
+      "rise": [
+        0.7632516634469522,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "data_fit": {
+        "epoch_constant": {
+          "identified": true,
+          "alpha": 0.012583706634053254,
+          "internal_sigma": 0.006629036236548319,
+          "sigma_over_probe": 1.4976892408528928,
+          "conditional_probe_snr": 0.6676952552790775,
+          "condition": 3.2668811116739502,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.37101467893914686
+        },
+        "stationary_quadratic": {
+          "identified": true,
+          "alpha": -0.01722864955840935,
+          "internal_sigma": 0.03425599424571108,
+          "sigma_over_probe": 7.739410705534787,
+          "conditional_probe_snr": 0.1292088038802304,
+          "condition": 38.13576606499233,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3708054683412131
+        },
+        "quartic_each_epoch": {
+          "identified": true,
+          "alpha": 0.06410521043155051,
+          "internal_sigma": 0.1602329608882288,
+          "sigma_over_probe": 36.20121733974074,
+          "conditional_probe_snr": 0.027623380468540945,
+          "condition": 163.05314477145467,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3698025902125552
+        }
+      },
+      "template_power": {
+        "stationary_quadratic": {
+          "residual_template_power": 100.6935854264108,
+          "raw_template_power": 25112.431847777625,
+          "residual_fraction": 0.00400971064995929,
+          "conditional_unit_signal_kms": 0.04441499174363475
+        },
+        "quartic_each_epoch": {
+          "residual_template_power": 5.816134354562059,
+          "raw_template_power": 25112.431847777625,
+          "residual_fraction": 0.000231603788506718,
+          "conditional_unit_signal_kms": 0.010674459609898388
+        }
+      }
+    },
+    "anchor_near_1": {
+      "z": [
+        0.9966696725106428,
+        1.5014745847667847,
+        1.6897997709593446,
+        1.9820643641875133,
+        2.2559480881413783
+      ],
+      "rise": [
+        0.0,
+        0.7632516634469522,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "data_fit": {
+        "epoch_constant": {
+          "identified": true,
+          "alpha": 0.012583706634053254,
+          "internal_sigma": 0.00662903623654832,
+          "sigma_over_probe": 1.497689240852893,
+          "conditional_probe_snr": 0.6676952552790774,
+          "condition": 3.2668811116739547,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3719782133551734
+        },
+        "stationary_quadratic": {
+          "identified": true,
+          "alpha": -0.000779234856806466,
+          "internal_sigma": 0.011441471164410154,
+          "sigma_over_probe": 2.5849561913675934,
+          "conditional_probe_snr": 0.3868537514637497,
+          "condition": 8.345294991059468,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3710963005169844
+        },
+        "quartic_each_epoch": {
+          "identified": true,
+          "alpha": 0.02254465996964578,
+          "internal_sigma": 0.05413096223469379,
+          "sigma_over_probe": 12.229735491403545,
+          "conditional_probe_snr": 0.08176791727858009,
+          "condition": 40.99285171608847,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3702490384487764
+        }
+      },
+      "template_power": {
+        "stationary_quadratic": {
+          "residual_template_power": 2006.9691826005794,
+          "raw_template_power": 25112.43184777762,
+          "residual_fraction": 0.07991934810479896,
+          "conditional_unit_signal_kms": 0.1982891883314534
+        },
+        "quartic_each_epoch": {
+          "residual_template_power": 115.63626689440942,
+          "raw_template_power": 25112.43184777762,
+          "residual_fraction": 0.00460474189020618,
+          "conditional_unit_signal_kms": 0.047596576322334196
+        }
+      },
+      "improvement": {
+        "epoch_constant": 0.9999999999999999,
+        "stationary_quadratic": 2.9940200655548384,
+        "quartic_each_epoch": 2.9600981448198196
+      }
+    },
+    "anchor_near_onset": {
+      "z": [
+        1.3352392829414197,
+        1.5014745847667847,
+        1.6897997709593446,
+        1.9820643641875133,
+        2.2559480881413783
+      ],
+      "rise": [
+        0.0,
+        0.7632516634469522,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "data_fit": {
+        "epoch_constant": {
+          "identified": true,
+          "alpha": 0.012583706634053254,
+          "internal_sigma": 0.00662903623654832,
+          "sigma_over_probe": 1.497689240852893,
+          "conditional_probe_snr": 0.6676952552790774,
+          "condition": 3.2668811116739502,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.37101827273551863
+        },
+        "stationary_quadratic": {
+          "identified": true,
+          "alpha": 0.002273947864249487,
+          "internal_sigma": 0.00944086038865919,
+          "sigma_over_probe": 2.132960889628721,
+          "conditional_probe_snr": 0.46883185006456796,
+          "condition": 8.689105578175647,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.37054257607043123
+        },
+        "quartic_each_epoch": {
+          "identified": true,
+          "alpha": -0.01093919608706316,
+          "internal_sigma": 0.04613059179792826,
+          "sigma_over_probe": 10.422222559143536,
+          "conditional_probe_snr": 0.09594882419035357,
+          "condition": 42.58637645501723,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.36919761580213445
+        }
+      },
+      "template_power": {
+        "stationary_quadratic": {
+          "residual_template_power": 1859.5888372797217,
+          "raw_template_power": 25112.43184777762,
+          "residual_fraction": 0.07405052798358475,
+          "conditional_unit_signal_kms": 0.19086976921572676
+        },
+        "quartic_each_epoch": {
+          "residual_template_power": 107.19576035461779,
+          "raw_template_power": 25112.43184777762,
+          "residual_fraction": 0.004268633201451747,
+          "conditional_unit_signal_kms": 0.045826584249743695
+        }
+      },
+      "improvement": {
+        "epoch_constant": 0.9999999999999999,
+        "stationary_quadratic": 3.6284822394853977,
+        "quartic_each_epoch": 3.473464238007563
+      }
+    },
+    "near_anchor_vs_high": {
+      "epoch_constant": {
+        "delta": 0.0,
+        "paired_internal_sigma": 1.7343262898345708e-17
+      },
+      "stationary_quadratic": {
+        "delta": 0.019502597422658835,
+        "paired_internal_sigma": 0.027787106100929417
+      },
+      "quartic_each_epoch": {
+        "delta": -0.07504440651861367,
+        "paired_internal_sigma": 0.12778483630311796
+      }
+    },
+    "conditional_phase_volume_scaling": {
+      "epoch_constant": {
+        "independent_equal_boxes_at_1_sigma": 3,
+        "independent_equal_boxes_at_3_sigma": 21,
+        "box_length_hmpc_at_3_sigma": 544.5761769364266
+      },
+      "stationary_quadratic": {
+        "independent_equal_boxes_at_1_sigma": 5,
+        "independent_equal_boxes_at_3_sigma": 41,
+        "box_length_hmpc_at_3_sigma": 689.3388579115186
+      },
+      "quartic_each_epoch": {
+        "independent_equal_boxes_at_1_sigma": 109,
+        "independent_equal_boxes_at_3_sigma": 978,
+        "box_length_hmpc_at_3_sigma": 1984.9568066203578
+      }
+    },
+    "new_source": {
+      "redshift": 1.3352392829414197,
+      "measurement": {
+        "identified": true,
+        "alpha": -0.01093919608706316,
+        "internal_sigma": 0.04613059179792826,
+        "sigma_over_probe": 10.422222559143536,
+        "conditional_probe_snr": 0.09594882419035357,
+        "condition": 42.58637645501723,
+        "mode_groups": 73,
+        "residual_rms_kms": 0.36919761580213445
+      },
+      "sha256": "4458ac22cbd7cf071fe9f60061cea600d60fd5e774bebd0fd04a78ae2d2de889"
+    }
+  },
+  "var_Om_p2048": {
+    "high_only": {
+      "z": [
+        1.5014745847667847,
+        1.6897997709593446,
+        1.9820643641875133,
+        2.2559480881413783
+      ],
+      "rise": [
+        0.7632516634469522,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "data_fit": {
+        "epoch_constant": {
+          "identified": true,
+          "alpha": 0.01666613431118815,
+          "internal_sigma": 0.006591096200684665,
+          "sigma_over_probe": 1.4891174995796617,
+          "conditional_probe_snr": 0.67153867997809,
+          "condition": 3.2641265582503634,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3733270120943713
+        },
+        "stationary_quadratic": {
+          "identified": true,
+          "alpha": 0.00338160000142303,
+          "internal_sigma": 0.034971596826731975,
+          "sigma_over_probe": 7.901085834177561,
+          "conditional_probe_snr": 0.12656488247151057,
+          "condition": 38.03093570514426,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.37328281607860014
+        },
+        "quartic_each_epoch": {
+          "identified": true,
+          "alpha": -0.02266976770722891,
+          "internal_sigma": 0.1667861456234913,
+          "sigma_over_probe": 37.681769552928586,
+          "conditional_probe_snr": 0.026538031835139256,
+          "condition": 163.9171947966888,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3712089692068258
+        }
+      },
+      "template_power": {
+        "stationary_quadratic": {
+          "residual_template_power": 107.8177395376383,
+          "raw_template_power": 26843.801970219996,
+          "residual_fraction": 0.0040164854314321515,
+          "conditional_unit_signal_kms": 0.04595934115653267
+        },
+        "quartic_each_epoch": {
+          "residual_template_power": 6.133586109672567,
+          "raw_template_power": 26843.801970219996,
+          "residual_fraction": 0.00022849170607341877,
+          "conditional_unit_signal_kms": 0.01096190203405931
+        }
+      }
+    },
+    "anchor_near_1": {
+      "z": [
+        0.9966696725106428,
+        1.5014745847667847,
+        1.6897997709593446,
+        1.9820643641875133,
+        2.2559480881413783
+      ],
+      "rise": [
+        0.0,
+        0.7632516634469522,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "data_fit": {
+        "epoch_constant": {
+          "identified": true,
+          "alpha": 0.016666134311188165,
+          "internal_sigma": 0.006591096200684667,
+          "sigma_over_probe": 1.489117499579662,
+          "conditional_probe_snr": 0.6715386799780898,
+          "condition": 3.264126558250361,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3682504594904072
+        },
+        "stationary_quadratic": {
+          "identified": true,
+          "alpha": 0.011311532324299899,
+          "internal_sigma": 0.009082407767050757,
+          "sigma_over_probe": 2.051976170948408,
+          "conditional_probe_snr": 0.4873350939245105,
+          "condition": 8.330781116837883,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.36809743930354355
+        },
+        "quartic_each_epoch": {
+          "identified": true,
+          "alpha": 0.041685852575112335,
+          "internal_sigma": 0.03524721510349901,
+          "sigma_over_probe": 7.963355900740259,
+          "conditional_probe_snr": 0.12557519875597192,
+          "condition": 41.139915764419854,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.36645114432228626
+        }
+      },
+      "template_power": {
+        "stationary_quadratic": {
+          "residual_template_power": 2148.5064506094227,
+          "raw_template_power": 26843.801970219996,
+          "residual_fraction": 0.08003733796698899,
+          "conditional_unit_signal_kms": 0.2051620425162996
+        },
+        "quartic_each_epoch": {
+          "residual_template_power": 122.22409055754008,
+          "raw_template_power": 26843.801970219996,
+          "residual_fraction": 0.0045531587028220955,
+          "conditional_unit_signal_kms": 0.048933591298084736
+        }
+      },
+      "improvement": {
+        "epoch_constant": 0.9999999999999998,
+        "stationary_quadratic": 3.8504764071045408,
+        "quartic_each_epoch": 4.7318957010857385
+      }
+    },
+    "anchor_near_onset": {
+      "z": [
+        1.3352392829414197,
+        1.5014745847667847,
+        1.6897997709593446,
+        1.9820643641875133,
+        2.2559480881413783
+      ],
+      "rise": [
+        0.0,
+        0.7632516634469522,
+        1.0,
+        1.0,
+        1.0
+      ],
+      "data_fit": {
+        "epoch_constant": {
+          "identified": true,
+          "alpha": 0.01666613431118815,
+          "internal_sigma": 0.006591096200684667,
+          "sigma_over_probe": 1.489117499579662,
+          "conditional_probe_snr": 0.6715386799780898,
+          "condition": 3.2641265582503634,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3743430315685201
+        },
+        "stationary_quadratic": {
+          "identified": true,
+          "alpha": -0.0023713880975222063,
+          "internal_sigma": 0.008559093631001482,
+          "sigma_over_probe": 1.9337445120496295,
+          "conditional_probe_snr": 0.5171313965049459,
+          "condition": 8.656826645689321,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.3726119318595545
+        },
+        "quartic_each_epoch": {
+          "identified": true,
+          "alpha": 0.01511896613582087,
+          "internal_sigma": 0.03647616618890992,
+          "sigma_over_probe": 8.241011166524833,
+          "conditional_probe_snr": 0.12134433260593332,
+          "condition": 42.62516912788201,
+          "mode_groups": 73,
+          "residual_rms_kms": 0.37089580069475764
+        }
+      },
+      "template_power": {
+        "stationary_quadratic": {
+          "residual_template_power": 1996.7340649057357,
+          "raw_template_power": 26843.801970219996,
+          "residual_fraction": 0.07438343000447085,
+          "conditional_unit_signal_kms": 0.19778292561983743
+        },
+        "quartic_each_epoch": {
+          "residual_template_power": 113.81375790316028,
+          "raw_template_power": 26843.801970219996,
+          "residual_fraction": 0.0042398523886230085,
+          "conditional_unit_signal_kms": 0.047220008908775576
+        }
+      },
+      "improvement": {
+        "epoch_constant": 0.9999999999999998,
+        "stationary_quadratic": 4.0858995513336875,
+        "quartic_each_epoch": 4.572469177810698
+      }
+    },
+    "near_anchor_vs_high": {
+      "epoch_constant": {
+        "delta": 0.0,
+        "paired_internal_sigma": 2.6237821539629308e-17
+      },
+      "stationary_quadratic": {
+        "delta": -0.005752988098945236,
+        "paired_internal_sigma": 0.029667016090392663
+      },
+      "quartic_each_epoch": {
+        "delta": 0.03778873384304978,
+        "paired_internal_sigma": 0.14455161677709413
+      }
+    },
+    "conditional_phase_volume_scaling": {
+      "epoch_constant": {
+        "independent_equal_boxes_at_1_sigma": 3,
+        "independent_equal_boxes_at_3_sigma": 20,
+        "box_length_hmpc_at_3_sigma": 542.4963373040637
+      },
+      "stationary_quadratic": {
+        "independent_equal_boxes_at_1_sigma": 4,
+        "independent_equal_boxes_at_3_sigma": 34,
+        "box_length_hmpc_at_3_sigma": 645.7189941730273
+      },
+      "quartic_each_epoch": {
+        "independent_equal_boxes_at_1_sigma": 68,
+        "independent_equal_boxes_at_3_sigma": 612,
+        "box_length_hmpc_at_3_sigma": 1697.3230166932503
+      }
+    },
+    "new_source": {
+      "redshift": 1.3352392829414197,
+      "measurement": {
+        "identified": true,
+        "alpha": 0.01511896613582087,
+        "internal_sigma": 0.03647616618890992,
+        "sigma_over_probe": 8.241011166524833,
+        "conditional_probe_snr": 0.12134433260593332,
+        "condition": 42.62516912788201,
+        "mode_groups": 73,
+        "residual_rms_kms": 0.37089580069475764
+      },
+      "sha256": "04c860783230d372931d16b4cff9d8b9576c54d7a814dbdbba157e6a891d39b5"
+    }
+  }
+}

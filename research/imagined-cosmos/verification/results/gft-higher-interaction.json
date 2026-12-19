@@ -1,0 +1,84 @@
+{
+  "bare_couplings_for_scaling_control": [
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "perturbative_orders": [
+    {
+      "connected_wick_pairings": 301093355520,
+      "correction_relative_to_sextic_at_stiff_equality": [
+        1.0,
+        1.0,
+        1.0
+      ],
+      "external_spacelike_legs": 6,
+      "loop_count": 7,
+      "single_external_leg_vertices": 6,
+      "timelike_internal_lines": 12,
+      "unit_variance_effective_coefficient": "-418185216"
+    },
+    {
+      "connected_wick_pairings": 185587468924354560,
+      "correction_relative_to_sextic_at_stiff_equality": [
+        100.0,
+        1000.0,
+        10000.0
+      ],
+      "external_spacelike_legs": 8,
+      "loop_count": 9,
+      "single_external_leg_vertices": 8,
+      "timelike_internal_lines": 16,
+      "unit_variance_effective_coefficient": "-4602863812608"
+    },
+    {
+      "connected_wick_pairings": 312052349085504377978880,
+      "correction_relative_to_sextic_at_stiff_equality": [
+        9999.999999999998,
+        1000000.0000000001,
+        100000000.0
+      ],
+      "external_spacelike_legs": 10,
+      "loop_count": 11,
+      "single_external_leg_vertices": 10,
+      "timelike_internal_lines": 20,
+      "unit_variance_effective_coefficient": "-429966309917196288/5"
+    },
+    {
+      "connected_wick_pairings": 1169709883001610144905900851200,
+      "correction_relative_to_sextic_at_stiff_equality": [
+        999999.9999999998,
+        1000000000.0000002,
+        999999999999.9999
+      ],
+      "external_spacelike_legs": 12,
+      "loop_count": 13,
+      "single_external_leg_vertices": 12,
+      "timelike_internal_lines": 24,
+      "unit_variance_effective_coefficient": "-2441974897373224108032"
+    }
+  ],
+  "static_resummation": [
+    {
+      "expected_negative_source_power": 3.0,
+      "measured_negative_source_power": 3.000000121283602,
+      "measured_positive_source_log_coefficient": 0.24841922724308965,
+      "negative_source_saddle_relative_error": 2.813572153037569e-09,
+      "timelike_regulator_degree": 6
+    },
+    {
+      "expected_negative_source_power": 2.0,
+      "measured_negative_source_power": 2.000007927173893,
+      "measured_positive_source_log_coefficient": 0.24841962609371723,
+      "negative_source_saddle_relative_error": 5.384334663682822e-07,
+      "timelike_regulator_degree": 8
+    },
+    {
+      "expected_negative_source_power": 1.5,
+      "measured_negative_source_power": 1.5001055187432788,
+      "measured_positive_source_log_coefficient": 0.24841964256486795,
+      "negative_source_saddle_relative_error": 1.1950753338929587e-05,
+      "timelike_regulator_degree": 12
+    }
+  ]
+}

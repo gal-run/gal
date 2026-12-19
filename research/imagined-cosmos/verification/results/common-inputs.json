@@ -1,0 +1,66 @@
+{
+  "bytes": 4543652,
+  "catalogue": "Joint final blind2 release. Column 2 is the measurement. Marginalize over unused cosmic shear by subselecting covariance. 930 SLICS common simulations. Public files contain their computed covariance and source-redshift bootstraps.",
+  "doi": "10.1093/mnras/stx2820",
+  "files": {
+    "Multipole_overlap/plconv_kids_regcomb_2dflenshiz_dk0pt05.dat": "9d0c6f33ce65174b21816a230d8bb4d8061a17d4914f05618fecccaf9933d829",
+    "Multipole_overlap/plconv_kids_regcomb_2dflensloz_dk0pt05.dat": "3801c2c9cbec6a8d1597e640f094353dfd6c1e7c8e8209481cc0676267e50ebe",
+    "Multipole_overlap/plconv_kids_regcomb_cmass_dk0pt05.dat": "3ab1d5ddea68b8300d715096547e2dc2dcd05181cad1431e6956b0d70f7275d3",
+    "Multipole_overlap/plconv_kids_regcomb_lowz_dk0pt05.dat": "91a65c94d7fd137b23c8a875993241186b5e3c9d3102a775d0d98de1aac0eaf1",
+    "lensingrsdfiles/nz_2dfhiz_modelsj.dat": "c575bd0009617df71d08fb615e40244e6dc581d123161d505f9f5b7552d1e7fa",
+    "lensingrsdfiles/nz_2dfloz_modelsj.dat": "f53a41bf11cd94640d1952cdafc1424f67311f616ceec3789f530e4fe5549f89",
+    "lensingrsdfiles/nz_cmass_modelsj.dat": "4e48e71920b37c122c92db2887f9af39d90a1aecc85ab927ee7d52af114ddc4b",
+    "lensingrsdfiles/nz_lowz_modelsj.dat": "f181348d79e103dac728fbb815c3d14d01d574ec994a161aa362190395b69bc5",
+    "lensingrsdfiles/nz_z1_kids_binned.dat": "2d17e83c2874709a7d516f4910deca2de484c95a810011e991a72681c2919e7c",
+    "lensingrsdfiles/nz_z2_kids_binned.dat": "fda39e5917c10ef6ca2464916af51e4f77b3efcefe9c961120efaa77c24a3cc9",
+    "lensingrsdfiles/nz_z3_kids_binned.dat": "7f0b2285b1f625880d0803611de8fab597cc59f6cbdcb01fc0832dfc649dc751",
+    "lensingrsdfiles/nz_z4_kids_binned.dat": "921da5d66fd0aa52881dcf861423044aff74ea5e92c094304424c34050f7e715",
+    "lensingrsdfiles/xipmgtpllarge4_kids4tom_selectsj.dat": "d84c599caccd4ad72aeedaf0a46c6845e7dd7c75bbdafd229c437a2f413f5dc4",
+    "lensingrsdfiles/xipmgtpllarge4_kids_regcomb_blind2sj.dat": "e8d4d78702f32815c9ab83f5f43de7ba4909f6eb8e93309110411a17bf57d0fe",
+    "lensingrsdfiles/xipmgtpllarge4cov_kids_regcomb_blind2sj.dat": "f4529a2d7e8f04bede4cf628faf7e0d3009f6dc5be0bfbcf5271461b796c313c",
+    "lensingrsdfiles/xipmgtpllarge7_kids4tom_selectsj.dat": "3d4a6003fecfb737f923cca819226c164bd4b7584f0f32f0a28a04dd25e735d6",
+    "lensingrsdfiles/xipmgtpllarge7_kids_regcomb_blind2sj.dat": "cc7f6f9a85afbf3d5268dc4e82c9ae5cff030205e9201cb5c2f3daee00d92279",
+    "lensingrsdfiles/xipmgtpllarge7cov_kids_regcomb_blind2sj.dat": "2b213113c68d309462376e06937d430922767acaca699eb8c9895596aa4b2ea5"
+  },
+  "ordering": [
+    "2dfloz",
+    "2dfhiz",
+    "cmass",
+    "lowz"
+  ],
+  "provenance": "https://kids.strw.leidenuniv.nl/sciencedata.php",
+  "readme": "https://kids.strw.leidenuniv.nl/sci_data/joudaki2018_data_readme.rtf",
+  "samples": {
+    "conservative": {
+      "clustering": 8,
+      "k": [
+        0.07500000000000001
+      ],
+      "lensing": 48,
+      "source_cut": 3,
+      "theta_arcmin": [
+        24.93,
+        50.75,
+        103.3
+      ]
+    },
+    "fiducial": {
+      "clustering": 16,
+      "k": [
+        0.07500000000000001,
+        0.125
+      ],
+      "lensing": 64,
+      "source_cut": 4,
+      "theta_arcmin": [
+        12.25,
+        24.93,
+        50.75,
+        103.3
+      ]
+    }
+  },
+  "sha256": "3e804567543047bdf1b5c01c360c41ee19668bdbea8b0932f16f0407b9969fc6",
+  "source": "https://kids.strw.leidenuniv.nl/sci_data/kids2dflensdata.tar.gz",
+  "source_bootstrap_count": 1000
+}

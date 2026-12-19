@@ -1,0 +1,165 @@
+{
+  "coupling": 0.25,
+  "forced_harmonic_linear_response": [
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.6193327737993664,
+      "first_order_forced_amplitude": 1.6714119216350515e-06,
+      "initial_rod_momentum": 4,
+      "inverted_rate": 15.459624833740307,
+      "leak_rod_momentum": 16,
+      "stable_seed_frequency": 1
+    },
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.35365778171813433,
+      "first_order_forced_amplitude": 1.837125078853144e-06,
+      "initial_rod_momentum": 8,
+      "inverted_rate": 30.967725134404045,
+      "leak_rod_momentum": 32,
+      "stable_seed_frequency": 1
+    },
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.19909625496342,
+      "first_order_forced_amplitude": 2.6378983635416965e-06,
+      "initial_rod_momentum": 16,
+      "inverted_rate": 61.95966429863868,
+      "leak_rod_momentum": 64,
+      "stable_seed_frequency": 1
+    },
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.11071962205444227,
+      "first_order_forced_amplitude": 9.240993587187585e-06,
+      "initial_rod_momentum": 32,
+      "inverted_rate": 123.93143265531953,
+      "leak_rod_momentum": 128,
+      "stable_seed_frequency": 1
+    },
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.060950715242955665,
+      "first_order_forced_amplitude": 0.0003332759160168454,
+      "initial_rod_momentum": 64,
+      "inverted_rate": 247.86891697024055,
+      "leak_rod_momentum": 256,
+      "stable_seed_frequency": 1
+    },
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.03327150625414922,
+      "first_order_forced_amplitude": 1.6856962607903099,
+      "initial_rod_momentum": 128,
+      "inverted_rate": 495.7408597241103,
+      "leak_rod_momentum": 512,
+      "stable_seed_frequency": 1
+    },
+    {
+      "clock": 0.04,
+      "first_order_clock_for_one_tenth_of_seed": 0.018033920933011607,
+      "first_order_forced_amplitude": 172444911.9809568,
+      "initial_rod_momentum": 256,
+      "inverted_rate": 991.4832323342639,
+      "leak_rod_momentum": 1024,
+      "stable_seed_frequency": 1
+    }
+  ],
+  "free_kinetic": "one rod on the periodic torus; mass squared 1 + seed rod momentum squared",
+  "initial_cosine_amplitude": 0.6,
+  "nonlinear_galerkin_controls": [
+    {
+      "fourth_harmonic_cutoff_difference": 1.0164395367051604e-20,
+      "full_coarse": {
+        "at_clock": 0.11,
+        "final_seed_cosine_half_amplitude": 0.29818684110536564,
+        "fourth_harmonic_amplitude": 1.7570301271370413e-05,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 5,
+        "max_energy_drift": 4.163336342344337e-17,
+        "max_rod_harmonic": 8
+      },
+      "full_fine": {
+        "at_clock": 0.11,
+        "final_seed_cosine_half_amplitude": 0.29818684110536564,
+        "fourth_harmonic_amplitude": 1.7570301271370423e-05,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 5,
+        "max_energy_drift": 5.551115123125783e-17,
+        "max_rod_harmonic": 12
+      },
+      "linear_response": 1.7570300772353017e-05,
+      "projected_stable": {
+        "at_clock": 0.11,
+        "final_seed_cosine_half_amplitude": 0.2981868352733965,
+        "fourth_harmonic_amplitude": 0.0,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 5,
+        "max_energy_drift": 6.938893903907228e-17,
+        "max_rod_harmonic": 1
+      }
+    },
+    {
+      "fourth_harmonic_cutoff_difference": 2.541098841762901e-21,
+      "full_coarse": {
+        "at_clock": 0.045,
+        "final_seed_cosine_half_amplitude": 0.29969630158864624,
+        "fourth_harmonic_amplitude": 3.773130020955952e-06,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 16,
+        "max_energy_drift": 2.7755575615628914e-17,
+        "max_rod_harmonic": 8
+      },
+      "full_fine": {
+        "at_clock": 0.045,
+        "final_seed_cosine_half_amplitude": 0.29969630158864624,
+        "fourth_harmonic_amplitude": 3.7731300209559546e-06,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 16,
+        "max_energy_drift": 4.163336342344337e-17,
+        "max_rod_harmonic": 12
+      },
+      "linear_response": 3.7731300183175346e-06,
+      "projected_stable": {
+        "at_clock": 0.045,
+        "final_seed_cosine_half_amplitude": 0.2996963014193582,
+        "fourth_harmonic_amplitude": 0.0,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 16,
+        "max_energy_drift": 5.551115123125783e-17,
+        "max_rod_harmonic": 1
+      }
+    },
+    {
+      "fourth_harmonic_cutoff_difference": 7.691059161069047e-19,
+      "full_coarse": {
+        "at_clock": 0.045,
+        "final_seed_cosine_half_amplitude": 0.2996963016216369,
+        "fourth_harmonic_amplitude": 1.728472367693428e-05,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 32,
+        "max_energy_drift": 4.163336342344337e-17,
+        "max_rod_harmonic": 8
+      },
+      "full_fine": {
+        "at_clock": 0.045,
+        "final_seed_cosine_half_amplitude": 0.2996963016216369,
+        "fourth_harmonic_amplitude": 1.728472367693505e-05,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 32,
+        "max_energy_drift": 2.7755575615628914e-17,
+        "max_rod_harmonic": 12
+      },
+      "linear_response": 1.728472367125184e-05,
+      "projected_stable": {
+        "at_clock": 0.045,
+        "final_seed_cosine_half_amplitude": 0.2996963014110509,
+        "fourth_harmonic_amplitude": 0.0,
+        "initial_energy": 0.09,
+        "initial_rod_momentum": 32,
+        "max_energy_drift": 8.326672684688674e-17,
+        "max_rod_harmonic": 1
+      }
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "actual_gap_squared": -4.797143155623566,
+  "actual_residual_MeV4": -7.706228248844184,
+  "eighth_power": [
+    {
+      "eighth_coefficient": -0.05,
+      "h": 0.8865900668327217,
+      "predicted": 0.006362556319259717,
+      "rho": 0.0063625563192599155
+    },
+    {
+      "eighth_coefficient": -0.01,
+      "h": 0.8698735075673353,
+      "predicted": 0.001092767022473117,
+      "rho": 0.001092767022472907
+    },
+    {
+      "eighth_coefficient": 0.001,
+      "h": 0.8656470966458744,
+      "predicted": -0.00010510073648685464,
+      "rho": -0.00010510073648667406
+    },
+    {
+      "eighth_coefficient": 0.07,
+      "h": 0.8419935535441516,
+      "predicted": -0.005894499254296123,
+      "rho": -0.005894499252672658
+    }
+  ],
+  "electron_photon_gas_C8_eVminus4": -5.510062311649775e-29,
+  "fifth_order_quadratic_residue": -1.492808667221211,
+  "inverse_length_eV_required_by_eighth_term_only": 184.94915754678942,
+  "parent_eighth_over_reference": 1.3381305684401378e-24,
+  "parent_eighth_term_only_density_eV4": 3.3647484887323614e-35,
+  "parent_h_eV": 0.19180709548503402,
+  "reference_eV4": 2.514514329236688e-11,
+  "scope": "The photon contribution in isolation is a known eighth-power term. An independent negative fourth-power and stabilizing sixth-power sector would be required for the toy vacuum. Massive neutrinos and other thresholds enter the full residual; the inverse length inferred by equating one term to the measured density is diagnostic only.",
+  "source": "G. Barton, Annals of Physics 205, 49 (1991), eq. (1.1) and pressure correction 3 delta-kappa/2. A periodic photon gas at h << m_e inherits the bulk free energy; the phase of a wrapping electron contributes terms exponentially small in m_e/h.",
+  "two_powers": [
+    {
+      "a": "1",
+      "b": "2",
+      "cubic": 237.58787847867995,
+      "h": 0.6123724356957945,
+      "omega2": 25.0
+    },
+    {
+      "a": "0.003",
+      "b": "17",
+      "cubic": 237.58787847867995,
+      "h": 0.011504474832710557,
+      "omega2": 25.0
+    },
+    {
+      "a": "120",
+      "b": "0.002",
+      "cubic": 237.58787847867995,
+      "h": 212.13203435596427,
+      "omega2": 25.0
+    }
+  ]
+}

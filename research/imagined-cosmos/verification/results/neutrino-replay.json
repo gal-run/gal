@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "script": "laboratory",
+      "bytes": 10138,
+      "sha256": "759ef2a923e32dd9befe76e95f890aa85e6db47d0fcc36c0ac28cb9c17fed9c2",
+      "identical_bytes": true
+    },
+    {
+      "script": "kinetic",
+      "bytes": 1836,
+      "sha256": "32b3797903f99720af291674aea69dfa2dd81e074943443b5047e736f7b363ea",
+      "identical_bytes": true
+    },
+    {
+      "script": "pressure",
+      "bytes": 1005,
+      "sha256": "a1352f89d4a7ca107b538edc1c87540f204d4b7b79d6a87e25952bad63241836",
+      "identical_bytes": true
+    },
+    {
+      "script": "log",
+      "bytes": 5765,
+      "sha256": "18d05536c417e34a39491526151145b8d823b18955975878e3e3f890c8168928",
+      "identical_bytes": true
+    },
+    {
+      "script": "expansion",
+      "bytes": 9345,
+      "sha256": "87ceb74f80d543459ae1ea39c1836a60739a419887abf143d42c5f0c26b86e72",
+      "identical_bytes": true
+    },
+    {
+      "script": "envelope",
+      "bytes": 3939,
+      "sha256": "c93ce5cb0aa77366146d754d69107540b7e9fc3f6797f5cf258add465c18c3d4",
+      "identical_bytes": true
+    },
+    {
+      "script": "trial",
+      "bytes": 3088,
+      "sha256": "3bddc1867bff3917dc86c8827ae773e10d602aa4fe8126d43665ac04535b0a2f",
+      "identical_bytes": true
+    },
+    {
+      "script": "pauli",
+      "bytes": 3460,
+      "sha256": "ccc6f88638b34036557b06000b8fabf5335d406d2ce67e5a59eeadf065078068",
+      "identical_bytes": true
+    },
+    {
+      "script": "supernova",
+      "bytes": 4760,
+      "sha256": "a2b90c11ce58e2f7c6480e0892d75e71ebdfead97fc2d477ab9645c2ea2bf888",
+      "identical_bytes": true
+    }
+  ],
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "inputs": {
+    "neutrino-supernovae.json": "709cc4efa6f70095ac6bba20155cd8e9a8e19efa0c48ccf8104f8189db16a13b",
+    "neutrino-inputs.json": "b86273f186d4909922c0e9deb0689e011332cafc08028d3be3826e294e28d9fd"
+  }
+}

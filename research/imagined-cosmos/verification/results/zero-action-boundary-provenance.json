@@ -1,0 +1,146 @@
+{
+ "files": {
+  "verification/ZERO-ACTION-BOUNDARY.md": {
+   "bytes": 26087,
+   "sha256": "8ac75a9c088b7539a204dfe4aa69c6b8366301ca428a0a8c56db7d024a799a27"
+  },
+  "verification/ZERO-ACTION-BOUNDARY-PROTOCOL.md": {
+   "bytes": 28129,
+   "sha256": "b1a5765cfbcbfaee0a8c888e3d3b8fce446c7d38a6d0d14fc2bb76f1d009d816"
+  },
+  "verification/lean/ZeroActionBoundary.lean": {
+   "bytes": 14958,
+   "sha256": "e2f4e35889800409e95c82be428bb85e24bc2eec729ad104d5c0388d01bf1854"
+  },
+  "verification/scripts/zero_action_boundary_replay.sh": {
+   "bytes": 2582,
+   "sha256": "4dba37df2371f324d510017bd1006de74ea91407885856710468c363e486055c"
+  },
+  "verification/python/zero_action_boundary.py": {
+   "bytes": 26470,
+   "sha256": "fa2c9ca0368c952a0f0d15b83b9749afb9bba99e7927516d1d52ed87e3106384"
+  },
+  "verification/python/zero_action_boundary_checks.py": {
+   "bytes": 23442,
+   "sha256": "d01520241fee42080f687fb195eac8d23d9ed804bdbb1eac883bebef0bc09316"
+  },
+  "verification/python/zero_action_boundary_identities.py": {
+   "bytes": 12221,
+   "sha256": "c3ebe7cb8dc4c1e900a101efa9f63fcd98e1d2461f967860ac4d2f8dd331f2cd"
+  },
+  "verification/results/zero-action-boundary.json": {
+   "bytes": 25993,
+   "sha256": "55bbb806985779991b66edd87c5579dc57c8b8857353d6e843a225c6ddbdb0ac"
+  },
+  "verification/results/zero-action-boundary-checks.json": {
+   "bytes": 34564,
+   "sha256": "d66676018709fda6b3f0cb4658d933c6742c1cb0a29b3a26c6fe42f6f8a5bb2c"
+  },
+  "verification/results/zero-action-boundary-identities.txt": {
+   "bytes": 3736,
+   "sha256": "f08d47deefe93d603dd8cc2e364107c3cbbaed4d976dcb2c97247ca6d90bf793"
+  },
+  "verification/results/zero-action-boundary-proof-audit.txt": {
+   "bytes": 2480,
+   "sha256": "9b385ce045d014b52984c21f3af3e1934fe2245da038f695457e9e72fc85061b"
+  },
+  "verification/results/zero-action-boundary-run.log": {
+   "bytes": 6243,
+   "sha256": "58699cca9761011b3aa14d7363bf2181004d14c2962b81ca7aa8ccd939b27cb4"
+  },
+  "verification/results/zero-action-boundary-paper-audit.json": {
+   "bytes": 338,
+   "sha256": "349dd8e06c106ff60eef39014b0f591a62547aa5a2543a50abeb5a280f27ed1b"
+  },
+  "whitepaper/mono-whitepaper.md": {
+   "bytes": 948045,
+   "sha256": "ed9214ffb1ba930e2edddef9cceb707d54711a612f701f7e56db958fb1e0487a"
+  },
+  "whitepaper/mono-whitepaper.pdf": {
+   "bytes": 7696208,
+   "sha256": "f2e5d6edd3b47041c84479b5a605849b0e208c9120c2753683a1abeb9cc2286b"
+  },
+  "whitepaper/pdf/journal.typ": {
+   "bytes": 20366,
+   "sha256": "ddcc28b3e6ec61f578025c6eebc689c9166e25472450608bf2c867cd6665d313"
+  }
+ },
+ "registration": "private record monorepo#5390 comment 7324874938",
+ "registration_posted": "2026-12-01T20:32:56Z",
+ "amendments": [
+  {
+   "url": "private record monorepo#5390 comment 7325708547",
+   "posted": "2026-12-01T21:04:42Z",
+   "before": "the first run of any numerical or symbolic script (2026-12-02 07:01:25 UTC)"
+  },
+  {
+   "url": "private record monorepo#5390 comment 7325928965",
+   "posted": "2026-12-01T21:13:23Z",
+   "before": "the same first run (2026-12-02 07:01:25 UTC)"
+  },
+  {
+   "url": "private record monorepo#5390 comment 7326376614",
+   "posted": "2026-12-01T21:30:44Z",
+   "before": "the same first run (2026-12-02 07:01:25 UTC)"
+  },
+  {
+   "url": "private record monorepo#5390 comment 7327053762",
+   "posted": "2026-12-01T21:57:03Z",
+   "before": "the same first run (2026-12-02 07:01:25 UTC)"
+  }
+ ],
+ "pre_run_commits": [
+  "1df23e559fb46d0336967e63d785fc42d9d7d8d0 (2026-12-01 21:36:33 UTC: the files of Amendment 3)",
+  "7e5efb031567515820c6751ec82b13cccaec0c74 (2026-12-01 21:57:41 UTC: the files of Amendment 4, the files that ran)"
+ ],
+ "runs": {
+  "worker": "a research worker, 8 cores",
+  "registered_run": {
+   "start": "2026-12-02 07:01:25 UTC",
+   "main_end": "2026-12-02 07:02:31 UTC",
+   "checks_end": "2026-12-02 07:05:33 UTC",
+   "end": "2026-12-02 07:05:33 UTC",
+   "main_rc": 0,
+   "checks_rc": 0,
+   "identities_rc": 0
+  },
+  "lean_replay": {
+   "start": "2026-12-02 07:01:33 UTC",
+   "end": "2026-12-02 07:01:49 UTC",
+   "rc": 0,
+   "theorems": 22
+  },
+  "launch_not_delivered": "2026-12-01 21:04:56 UTC (Lean replay) and 21:05:05 UTC (the scripts of Amendment 1): two launch commands were not delivered to the worker, which had been unreachable since 20:44:43 UTC (Run Command status Failed, response code -1). Nothing ran.",
+  "worker_outage": "2026-12-01 20:44:43 UTC to 2026-12-02 06:24:44 UTC (last and first check-ins of the worker): a network change outside this unit cut the worker's connection; the registration and its four amendments were posted before any script of the unit had run",
+  "lean_earlier_builds": [
+   "2026-12-01 20:39 UTC: failed before compiling; an imported Mathlib module has no object file in the worker's partial build",
+   "2026-12-01 20:41 UTC: failed at one line; a lemma name does not exist in this Mathlib",
+   "2026-12-01 20:42:04 to 20:42:11 UTC: the 21-theorem state compiled without warnings; Amendment 2 then added the theorem wall_flux, and the 22-theorem state was first compiled in the replay above"
+  ],
+  "files_as_run": {
+   "verification/python/zero_action_boundary.py": "fa2c9ca0368c952a0f0d15b83b9749afb9bba99e7927516d1d52ed87e3106384",
+   "verification/python/zero_action_boundary_checks.py": "d01520241fee42080f687fb195eac8d23d9ed804bdbb1eac883bebef0bc09316",
+   "verification/python/zero_action_boundary_identities.py": "c3ebe7cb8dc4c1e900a101efa9f63fcd98e1d2461f967860ac4d2f8dd331f2cd",
+   "verification/lean/ZeroActionBoundary.lean": "e2f4e35889800409e95c82be428bb85e24bc2eec729ad104d5c0388d01bf1854",
+   "verification/scripts/zero_action_boundary_replay.sh": "4dba37df2371f324d510017bd1006de74ea91407885856710468c363e486055c"
+  }
+ },
+ "inputs": "none: no file is read by the main script; the check script reads the main result",
+ "lean": "4.36.0",
+ "data": "the Planck 2018 value of Omega_Lambda only places the interval of item 2 and one row of item 6; the angles are the published numbers of G20 (60 +- 3 degrees) and CG22 (65.9 +- 9.2 degrees); no sky map is analysed; no Euclid or DESI data",
+ "prior_work": [
+  "arXiv:2003.11544",
+  "arXiv:2101.07368",
+  "arXiv:1904.08218",
+  "arXiv:1911.13199",
+  "arXiv:2106.14303",
+  "arXiv:2011.00910",
+  "arXiv:gr-qc/9304026",
+  "arXiv:1209.2754",
+  "arXiv:1901.08588",
+  "arXiv:2003.04303",
+  "arXiv:2010.07743",
+  "arXiv:2301.04334",
+  "arXiv:2106.16014"
+ ]
+}

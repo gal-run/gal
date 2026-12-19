@@ -1,0 +1,112 @@
+{
+  "backgrounds": [
+    {
+      "epsilon": "0",
+      "q_now": -0.19999999999999996,
+      "q_at_source": 0.4630541871921183,
+      "u_at_source": 0.7308,
+      "H0_times_photon_integral": 0.29120709999999994,
+      "H0_times_phase_integral": 0.2211552479211839,
+      "scalar_energy_certificates": {
+        "U": {
+          "degree": 1,
+          "lower": "1827/2500",
+          "lower_decimal": 0.7308,
+          "upper_decimal": 1.0
+        },
+        "density_numerator": {
+          "degree": 5,
+          "lower": "308752738255143221/500000000000000000",
+          "lower_decimal": 0.6175054765102864,
+          "upper_decimal": 0.7
+        },
+        "density_derivative_numerator": {
+          "degree": 5,
+          "lower": "7/10",
+          "lower_decimal": 0.7,
+          "upper_decimal": 0.9725544382350557
+        },
+        "potential_numerator": {
+          "degree": 6,
+          "lower": "1759773758376439994301/1250000000000000000000",
+          "lower_decimal": 1.407819006701152,
+          "upper_decimal": 3.5
+        }
+      },
+      "canonical_replay": {
+        "max_hubble_error": 7.895906151134113e-13,
+        "photon_error": 3.186340080674199e-14,
+        "phase_error": 1.970645868709653e-14
+      },
+      "z_chronometer": 0.1791,
+      "predicted_H_km_s_Mpc": 81.70697544121766,
+      "chronometer_residual_sigma": {
+        "BC03": 1.6767438603044162,
+        "MaStro": 0.141395088243533
+      },
+      "drift_z": 0.084125,
+      "drift_cm_s_per_20_years": 0.4738892144288039
+    },
+    {
+      "epsilon": "-9/100",
+      "q_now": 0.06745913818722138,
+      "q_at_source": 0.4630541871921192,
+      "u_at_source": 0.7307999999999999,
+      "H0_times_photon_integral": 0.2912071,
+      "H0_times_phase_integral": 0.22115524792118393,
+      "scalar_energy_certificates": {
+        "U": {
+          "degree": 8,
+          "lower": "1827/2500",
+          "lower_decimal": 0.7308,
+          "upper_decimal": 1.0
+        },
+        "density_numerator": {
+          "degree": 19,
+          "lower": "308752738255143221/500000000000000000",
+          "lower_decimal": 0.6175054765102864,
+          "upper_decimal": 0.7
+        },
+        "density_derivative_numerator": {
+          "degree": 26,
+          "lower": "98951282514846932150682627841/247911664000000000000000000000",
+          "lower_decimal": 0.3991392777503479,
+          "upper_decimal": 1.2349182763744428
+        },
+        "potential_numerator": {
+          "degree": 27,
+          "lower": "1759773758376439994301/1250000000000000000000",
+          "lower_decimal": 1.407819006701152,
+          "upper_decimal": 3.376650491035358
+        }
+      },
+      "canonical_replay": {
+        "max_hubble_error": 3.3462610460333053e-10,
+        "photon_error": 1.1909917496666367e-11,
+        "phase_error": 7.836564730467899e-12
+      },
+      "z_chronometer": 0.1791,
+      "predicted_H_km_s_Mpc": 81.32167378999814,
+      "chronometer_residual_sigma": {
+        "BC03": 1.580418447499536,
+        "MaStro": 0.06433475799962877
+      },
+      "drift_z": 0.084125,
+      "drift_cm_s_per_20_years": 0.4930566676114203
+    }
+  ],
+  "neutrino": {
+    "phase_radians": 19356427239563.223,
+    "cycles": 3080671075775.0977,
+    "fractional_energy_for_one_radian": 5.166242652239396e-14,
+    "energy_for_one_radian_eV": 14.982103691494249,
+    "phase_cycles_across_published_event_energy_interval": 4674171581522.637,
+    "splitting_for_one_radian_eV2": 3.916011930397462e-18,
+    "laboratory_fractional_stat_plus_sys": 0.02706897695076938
+  },
+  "separation": {
+    "drift_cm_s_per_20_years": 0.019167453182616423,
+    "ideal_three_sigma_error_cm_s": 0.006389151060872141,
+    "ideal_chronometer_sigma_km_s_Mpc": 0.12843388373984035
+  }
+}

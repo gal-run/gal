@@ -1,0 +1,21 @@
+{
+ "challenge_module": "ChallengeTransmute",
+ "solution_module": "SolutionTransmute",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Transmute.transmute_range",
+  "ImaginedCosmos.Census.Transmute.transmute_realises",
+  "ImaginedCosmos.Census.Transmute.transmute_strictmono",
+  "ImaginedCosmos.Census.Transmute.transmute_target_iff"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

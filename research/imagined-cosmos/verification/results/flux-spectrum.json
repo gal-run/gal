@@ -1,0 +1,131 @@
+{
+  "symbolic_minimum_checked": true,
+  "finite_boxes": [
+    {
+      "radius": 7,
+      "pairs": 1,
+      "microstates": 64,
+      "difference_vectors": 15,
+      "unique_energies": 15,
+      "largest_multiplicity": 8,
+      "offset_fraction_covered": 0.21875,
+      "tolerance_width_fraction": 0.015625,
+      "explicit_uncovered_offset": "-383885/1157184",
+      "minimum_positive_residual": "25467/128576"
+    },
+    {
+      "radius": 2,
+      "pairs": 2,
+      "microstates": 81,
+      "difference_vectors": 25,
+      "unique_energies": 25,
+      "largest_multiplicity": 9,
+      "offset_fraction_covered": 0.1469582031831028,
+      "tolerance_width_fraction": 0.012345679012345678,
+      "explicit_uncovered_offset": "10651933/3905496",
+      "minimum_positive_residual": "23929/139482"
+    },
+    {
+      "radius": 3,
+      "pairs": 2,
+      "microstates": 256,
+      "difference_vectors": 49,
+      "unique_energies": 49,
+      "largest_multiplicity": 16,
+      "offset_fraction_covered": 0.11905434236947791,
+      "tolerance_width_fraction": 0.00390625,
+      "explicit_uncovered_offset": "173752721/83317248",
+      "minimum_positive_residual": "1955687/11902464"
+    },
+    {
+      "radius": 2,
+      "pairs": 3,
+      "microstates": 729,
+      "difference_vectors": 125,
+      "unique_energies": 125,
+      "largest_multiplicity": 27,
+      "offset_fraction_covered": 0.10721143877654782,
+      "tolerance_width_fraction": 0.0013717421124828531,
+      "explicit_uncovered_offset": "459008171827/100656348408",
+      "minimum_positive_residual": "1124819897/7189739172"
+    }
+  ],
+  "benchmarks": [
+    {
+      "name": "high",
+      "pairs": 30,
+      "max_abs_difference": 100,
+      "modes_per_pair": 201,
+      "capacity": "1247043843401799788137848682393850289099220653806384287245800497406001",
+      "log10_capacity": 69.09588172261466,
+      "tight_interval": {
+        "log10_one_sided_coverage_bound": -42.90411827738534,
+        "log10_two_sided_coverage_bound": -42.603088281721355,
+        "minimum_width_for_complete_lifting_M4": 4.0094821256328444e-78,
+        "log10_mean_width_lower_bound": -77.09588172261466
+      },
+      "unit_interval": {
+        "log10_one_sided_coverage_bound": -50.90411827738534,
+        "log10_two_sided_coverage_bound": -50.603088281721355,
+        "minimum_width_for_complete_lifting_M4": 4.009482125632844e-70,
+        "log10_mean_width_lower_bound": -69.09588172261466
+      },
+      "necessary_pairs_tight": 49,
+      "necessary_pairs_unit": 53,
+      "doubled_difference_cap_tight": {
+        "log10_one_sided_coverage_bound": -33.90566882139453,
+        "log10_two_sided_coverage_bound": -33.60463882573055,
+        "minimum_width_for_complete_lifting_M4": 4.023822601746424e-87,
+        "log10_mean_width_lower_bound": -86.09433117860547
+      },
+      "tenfold_difference_cap_tight": {
+        "log10_one_sided_coverage_bound": -12.962587340913657,
+        "log10_two_sided_coverage_bound": -12.661557345249676,
+        "minimum_width_for_complete_lifting_M4": 4.5873021359961596e-108,
+        "log10_mean_width_lower_bound": -107.03741265908634
+      }
+    },
+    {
+      "name": "low",
+      "pairs": 12,
+      "max_abs_difference": 10000,
+      "modes_per_pair": 20001,
+      "capacity": "4098458275952652673013819138534479201760026400240001",
+      "log10_capacity": 51.61262051814272,
+      "tight_interval": {
+        "log10_one_sided_coverage_bound": -36.38737948185728,
+        "log10_two_sided_coverage_bound": -36.0863494861933,
+        "minimum_width_for_complete_lifting_M4": 1.2199709411065778e-84,
+        "log10_mean_width_lower_bound": -83.61262051814272
+      },
+      "unit_interval": {
+        "log10_one_sided_coverage_bound": -68.38737948185728,
+        "log10_two_sided_coverage_bound": -68.0863494861933,
+        "minimum_width_for_complete_lifting_M4": 1.2199709411065777e-52,
+        "log10_mean_width_lower_bound": -51.61262051814272
+      },
+      "necessary_pairs_tight": 21,
+      "necessary_pairs_unit": 28,
+      "doubled_difference_cap_tight": {
+        "log10_one_sided_coverage_bound": -32.775149817348456,
+        "log10_two_sided_coverage_bound": -32.474119821684475,
+        "minimum_width_for_complete_lifting_M4": 2.9793383143672734e-88,
+        "log10_mean_width_lower_bound": -87.22485018265154
+      },
+      "tenfold_difference_cap_tight": {
+        "log10_one_sided_coverage_bound": -24.387613994428456,
+        "log10_two_sided_coverage_bound": -24.086583998764475,
+        "minimum_width_for_complete_lifting_M4": 1.2206298851928156e-96,
+        "log10_mean_width_lower_bound": -95.61238600557155
+      }
+    }
+  ],
+  "constructive_escape": {
+    "binary_directions": 9,
+    "energies": 512,
+    "chosen_spacing": "1/512",
+    "offset_width": 1,
+    "coverage": 1
+  },
+  "assumptions": "One-sided acceptance 0<=rho<=epsilon; independent additive offset over an interval. Normalized Lebesgue length is prior-free as a coverage fraction. A probability interpretation requires a uniform offset. No distribution of the actual vacuum is measured."
+}

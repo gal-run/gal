@@ -1,0 +1,169 @@
+{
+  "critical": [
+    {
+      "L": 0.7,
+      "max_relative_Friedmann_mismatch": 6.112724637493284e-85,
+      "sound_speed_squared": [
+        0.7999989333390422,
+        0.7998933903494045,
+        0.7968494826596948,
+        0.7804838923605321,
+        0.7182566939272488,
+        0.5871223793360115,
+        0.23393677854349565,
+        0.0031843454724365117,
+        3.3408675609356382e-09,
+        9.419080548850034e-17
+      ],
+      "early_K_at_first_sample": 4.0816380952553795,
+      "analytic_K": 4.081632653061225,
+      "late_H": 45.75256285660082,
+      "radius_limit": 0.0218566991128832
+    },
+    {
+      "L": 1.5,
+      "max_relative_Friedmann_mismatch": 2.5737787947340145e-84,
+      "sound_speed_squared": [
+        0.7999989333452616,
+        0.7998934523001423,
+        0.7968993519621843,
+        0.7817618055812092,
+        0.7252466355017076,
+        0.5981428510195254,
+        0.2421673827098805,
+        0.0033757147286167266,
+        3.572681930039668e-09,
+        1.0089877651377338e-16
+      ],
+      "early_K_at_first_sample": 0.8888900740812935,
+      "analytic_K": 0.8888888888888888,
+      "late_H": 4.990956539332053,
+      "radius_limit": 0.20036239388568816
+    },
+    {
+      "L": 3.0,
+      "max_relative_Friedmann_mismatch": 1.008599565186392e-83,
+      "sound_speed_squared": [
+        0.7999989333569225,
+        0.7998935679927804,
+        0.7969830594516631,
+        0.7832052199168801,
+        0.7298608053112463,
+        0.6039674462439676,
+        0.2461654145445384,
+        0.0034684613857916837,
+        3.685151212570385e-09,
+        1.0415328783688952e-16
+      ],
+      "early_K_at_first_sample": 0.22222251852194294,
+      "analytic_K": 0.2222222222222222,
+      "late_H": 0.6445584927567911,
+      "radius_limit": 1.5514495755427526
+    },
+    {
+      "L": 8.0,
+      "max_relative_Friedmann_mismatch": 6.913813287354246e-83,
+      "sound_speed_squared": [
+        0.7999989333957881,
+        0.7998939493081937,
+        0.7971943804610256,
+        0.785095414488051,
+        0.733521499532188,
+        0.607990013992598,
+        0.2488029312619062,
+        0.003529582114267824,
+        3.7593126045114666e-09,
+        1.0629929069789616e-16
+      ],
+      "early_K_at_first_sample": 0.03125004166790732,
+      "analytic_K": 0.03125,
+      "late_H": 0.034709798894920506,
+      "radius_limit": 28.810308092748464
+    },
+    {
+      "L": 20.0,
+      "max_relative_Friedmann_mismatch": 4.032628787824188e-82,
+      "sound_speed_squared": [
+        0.7999989334890375,
+        0.7998948381339549,
+        0.7974774062701562,
+        0.7862197935322279,
+        0.7350265562039072,
+        0.6095177898250458,
+        0.2497801779869688,
+        0.0035522165769119305,
+        3.786785078727792e-09,
+        1.0709426026714724e-16
+      ],
+      "early_K_at_first_sample": 0.005000006667156576,
+      "analytic_K": 0.005,
+      "late_H": 0.0022384830994672785,
+      "radius_limit": 446.7310922463446
+    }
+  ],
+  "independent_distances": [
+    {
+      "omega": 0.1,
+      "Hubble_normalization": 3.1622776601684612,
+      "max_relative_distance_error": 5.020872606564808e-12,
+      "bins": 40
+    },
+    {
+      "omega": 0.2084257586,
+      "Hubble_normalization": 2.1904044069900497,
+      "max_relative_distance_error": 8.08686451136964e-12,
+      "bins": 40
+    },
+    {
+      "omega": 0.32,
+      "Hubble_normalization": 1.7677669529662912,
+      "max_relative_distance_error": 7.576161920042068e-12,
+      "bins": 40
+    },
+    {
+      "omega": 0.55,
+      "Hubble_normalization": 1.348399724926474,
+      "max_relative_distance_error": 5.231370892033738e-13,
+      "bins": 40
+    },
+    {
+      "omega": 0.85,
+      "Hubble_normalization": 1.0846522890932655,
+      "max_relative_distance_error": 2.304822999121825e-13,
+      "bins": 40
+    }
+  ],
+  "early": {
+    "reference_H100_km_s_Mpc": 100,
+    "benchmark_H_infinity_km_s_Mpc": 55,
+    "radiation": 4.18e-05,
+    "matter": 0.143,
+    "conformal_span_H100": 6.027704277872584,
+    "K_H100_squared": 0.055046044987777945,
+    "elasticity_log_H_per_log_K": 1.4784670538192566,
+    "K_change_for_ten_percent": 0.06660442909586961,
+    "one_sigma_relative_K_for_three_sigma_fixed_inputs": 0.02220147636528987,
+    "early_H": [
+      {
+        "z": 1090,
+        "relative_H_change_for_ten_percent_late": 9.217101061996645e-06,
+        "one_sigma_relative_H_for_three_sigma_fixed_inputs": 3.0723670206655483e-06
+      },
+      {
+        "z": 3400,
+        "relative_H_change_for_ten_percent_late": 1.9153009462373047e-06,
+        "one_sigma_relative_H_for_three_sigma_fixed_inputs": 6.384336487457682e-07
+      },
+      {
+        "z": 100000.0,
+        "relative_H_change_for_ten_percent_late": 4.242584949740412e-09,
+        "one_sigma_relative_H_for_three_sigma_fixed_inputs": 1.414194983246804e-09
+      },
+      {
+        "z": 100000000.0,
+        "relative_H_change_for_ten_percent_late": 4.3853909299453366e-15,
+        "one_sigma_relative_H_for_three_sigma_fixed_inputs": 1.4617969766484455e-15
+      }
+    ]
+  }
+}

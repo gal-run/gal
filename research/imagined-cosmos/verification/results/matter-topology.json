@@ -1,0 +1,48 @@
+{
+  "assumptions": "One real massless conformally coupled scalar in the conformal vacuum, fixed comoving cubic side, periodic zero mode defined by zero-mass ground-state limit. Common local curvature stress subtracted.",
+  "chi_rec_Mpc": 13872.82681778888,
+  "cubic_side_lower_Mpc": 26913.284026510428,
+  "benchmark_density_J_m3": 5.244697829924281e-10,
+  "results": [
+    {
+      "twist": "periodic",
+      "rho_coefficient": -0.8375369106960806,
+      "independent_mode_limit": -0.8375369103647204,
+      "mode_sequence": [
+        -0.8277753143271283,
+        -0.8256904885226667,
+        -0.8234104512890363,
+        -0.8209374414719326,
+        -0.8182738769665989,
+        -0.8154223498216835,
+        -0.8123856210238858,
+        -0.8091666149789463
+      ],
+      "absolute_density_matching_length_m": 8.429369413453177e-05,
+      "max_absolute_density_J_m3": 5.567136374049611e-134,
+      "max_fraction_of_benchmark": 1.0614789554291604e-124,
+      "log10_fraction": -123.97408861160781,
+      "pressure_over_density": 0.3333333333333333
+    },
+    {
+      "twist": "antiperiodic along all axes",
+      "rho_coefficient": 0.19571016477469907,
+      "independent_mode_limit": 0.19571016445383135,
+      "mode_sequence": [
+        0.1901622978188759,
+        0.1889814567903962,
+        0.1876916898019895,
+        0.18629470874372892,
+        0.1847923601616678,
+        0.18318662097572855,
+        0.1814795939208025,
+        0.17967350272881033
+      ],
+      "absolute_density_matching_length_m": 5.8606723713987516e-05,
+      "max_absolute_density_J_m3": 1.3008921316470033e-134,
+      "max_fraction_of_benchmark": 2.4803948174565944e-125,
+      "log10_fraction": -124.60547918474016,
+      "pressure_over_density": 0.3333333333333333
+    }
+  ]
+}

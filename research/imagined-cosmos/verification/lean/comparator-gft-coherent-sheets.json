@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentSheets",
+ "solution_module": "SolutionGftCoherentSheets",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentSheets.gram_discriminant",
+  "ImaginedCosmos.Census.GftCoherentSheets.angular_lower_average",
+  "ImaginedCosmos.Census.GftCoherentSheets.projective_quaternion_gap",
+  "ImaginedCosmos.Census.GftCoherentSheets.radial_cancellation_identity",
+  "ImaginedCosmos.Census.GftCoherentSheets.diagonal_local_power",
+  "ImaginedCosmos.Census.GftCoherentSheets.separated_sheet_power",
+  "ImaginedCosmos.Census.GftCoherentSheets.radial_defect_integrability",
+  "ImaginedCosmos.Census.GftCoherentSheets.mixed_fourier_tail_balance"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

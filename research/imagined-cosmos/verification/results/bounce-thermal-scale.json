@@ -1,0 +1,125 @@
+{
+  "reduced_Planck_energy_eV": 2.4353234600842886e+27,
+  "continuum": [
+    {
+      "effective_dof": 2.0,
+      "T_over_M": 6.039505452538444,
+      "R_times_M": 0.041394117774150425,
+      "rho_over_M4": 875.4150266697982,
+      "RT": 0.25
+    },
+    {
+      "effective_dof": 3.36,
+      "T_over_M": 4.65957961720501,
+      "R_times_M": 0.05365290874672496,
+      "rho_over_M4": 521.0803730177373,
+      "RT": 0.25
+    },
+    {
+      "effective_dof": 106.75,
+      "T_over_M": 0.8266704880186341,
+      "R_times_M": 0.3024179568804986,
+      "rho_over_M4": 16.4012182982632,
+      "RT": 0.25
+    }
+  ],
+  "entropy_family": [
+    {
+      "total_entropy": 1000000.0,
+      "rho_over_M4": 1.5320630922090247e-06
+    },
+    {
+      "total_entropy": 1e+30,
+      "rho_over_M4": 1.5320630922090305e-38
+    },
+    {
+      "total_entropy": 1e+60,
+      "rho_over_M4": 1.5320630922090384e-78
+    },
+    {
+      "total_entropy": 1e+80,
+      "rho_over_M4": 3.3007298731726795e-105
+    },
+    {
+      "total_entropy": 2.7994415633492138e+91,
+      "rho_over_M4": 1.8023872589922216e-120
+    },
+    {
+      "total_entropy": 5.5988831266984275e+91,
+      "rho_over_M4": 7.152778577445834e-121
+    },
+    {
+      "total_entropy": 1.1197766253396855e+92,
+      "rho_over_M4": 2.838582059583278e-121
+    }
+  ],
+  "observed_comparison": {
+    "rho_eV4": 2.515946436784499e-11,
+    "rho_over_M4": 7.152778577445723e-121,
+    "photon_seed_T_K": 28.8569440368423,
+    "photon_radius_Mpc": 3802.6601325622837,
+    "RT": 1.4786820899383034e+30,
+    "S_photon_full": 5.5988831266984275e+91,
+    "S_area": 1.655793640621346e+122,
+    "required_thermal_area_fraction": 1.6906947186357752e-31,
+    "required_continuum_species_at_saturation": 2.44776213101346e+123
+  },
+  "holographic": {
+    "black_holes": [
+      {
+        "horizon_over_AdS": 0.2,
+        "stable_dominant_large_black_hole": false,
+        "hemisphere_ratio": 0.021547274715979378,
+        "vacuum_subtracted_energy_ratio": 0.15103810834566306,
+        "first_law_relative_error": 2.150725153526878e-10
+      },
+      {
+        "horizon_over_AdS": 0.5,
+        "stable_dominant_large_black_hole": false,
+        "hemisphere_ratio": 0.17453292519943295,
+        "vacuum_subtracted_energy_ratio": 0.31415926535897937,
+        "first_law_relative_error": 3.224270850310518e-10
+      },
+      {
+        "horizon_over_AdS": 1.0,
+        "stable_dominant_large_black_hole": true,
+        "hemisphere_ratio": 0.3490658503988659,
+        "vacuum_subtracted_energy_ratio": 0.39269908169872414,
+        "first_law_relative_error": 2.920972352882245e-10
+      },
+      {
+        "horizon_over_AdS": 1.224744871391589,
+        "stable_dominant_large_black_hole": true,
+        "hemisphere_ratio": 0.3607171397330242,
+        "vacuum_subtracted_energy_ratio": 0.3847649490485591,
+        "first_law_relative_error": 2.0170265457863934e-10
+      },
+      {
+        "horizon_over_AdS": 2.0,
+        "stable_dominant_large_black_hole": true,
+        "hemisphere_ratio": 0.310280755910103,
+        "vacuum_subtracted_energy_ratio": 0.3141592653589793,
+        "first_law_relative_error": 1.2904122215218194e-10
+      },
+      {
+        "horizon_over_AdS": 4.0,
+        "stable_dominant_large_black_hole": true,
+        "hemisphere_ratio": 0.18462987128535055,
+        "vacuum_subtracted_energy_ratio": 0.1847995678582231,
+        "first_law_relative_error": 1.1654677223305043e-10
+      },
+      {
+        "horizon_over_AdS": 10.0,
+        "stable_dominant_large_black_hole": true,
+        "hemisphere_ratio": 0.07776026963663753,
+        "vacuum_subtracted_energy_ratio": 0.07776219439578695,
+        "first_law_relative_error": 1.012800954214299e-10
+      }
+    ],
+    "max_fraction_including_Casimir": 0.3607171397330242,
+    "peak_horizon": 1.224744871391589,
+    "optimized_horizon": 1.2247441524565423,
+    "max_fraction_subtracted": 0.39269908169872414,
+    "formalism": "global AdS5 Schwarzschild thermal states of a 4D CFT at large central charge"
+  }
+}

@@ -1,0 +1,376 @@
+{
+  "prior_expectation": "A possible first-order mismatch was stated before the audit.",
+  "controls": [
+    {
+      "coefficient_v": 0,
+      "curvature": 0.0,
+      "comoving": {
+        "raw_bulk": 0.08333333333333379,
+        "raw_null": -0.08333333333333286,
+        "raw_total": 9.223055970488333e-16,
+        "reduced": 0.0,
+        "published_leading_form": 0.0
+      },
+      "null_chart": {
+        "raw_bulk": 0.08333333333333295,
+        "raw_null": -0.08333333333333356,
+        "raw_total": -6.106226635438361e-16,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.0003323343329999998,
+            "area_times_absolute_log_lapse": 6.893946676179464e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.3323334333296284e-05,
+            "area_times_absolute_log_lapse": 9.208498396003274e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.333233334320458e-06,
+            "area_times_absolute_log_lapse": 1.1512695207511985e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 9.197569563556018e-15,
+      "split_bulk_face_error": 4.996003610813205e-15,
+      "resolution_relative_error": 6.494804694057167e-15,
+      "integration_by_parts_relative_error": 5.533833582293001e-15
+    },
+    {
+      "coefficient_v": 0,
+      "curvature": 0.035,
+      "comoving": {
+        "raw_bulk": 0.0833333333333339,
+        "raw_null": -0.08294493008299686,
+        "raw_total": 0.0003884032503370278,
+        "reduced": 0.00038840325033603055,
+        "published_leading_form": 0.000972222222222217
+      },
+      "null_chart": {
+        "raw_bulk": 0.08333333333333293,
+        "raw_null": -0.0829449300829975,
+        "raw_total": 0.00038840325033542844,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.0003283056055815052,
+            "area_times_absolute_log_lapse": 6.712974034949176e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.291787903312092e-05,
+            "area_times_absolute_log_lapse": 8.960527345217795e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.2926619071045538e-06,
+            "area_times_absolute_log_lapse": 1.1198348232611542e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 9.618580335647847e-15,
+      "split_bulk_face_error": 5.842285856177657e-15,
+      "resolution_relative_error": 6.3430532152785995e-15,
+      "integration_by_parts_relative_error": 5.9974715742323765e-15
+    },
+    {
+      "coefficient_v": 0,
+      "curvature": -0.035,
+      "comoving": {
+        "raw_bulk": 0.083333333333334,
+        "raw_null": -0.08372270880599138,
+        "raw_total": -0.0003893754726573745,
+        "reduced": -0.0003893754726585042,
+        "published_leading_form": -0.000972222222222217
+      },
+      "null_chart": {
+        "raw_bulk": 0.08333333333333294,
+        "raw_null": -0.0837227088059921,
+        "raw_total": -0.00038937547265915917,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.00033641430674785584,
+            "area_times_absolute_log_lapse": 7.079245781319049e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.3733983359483405e-05,
+            "area_times_absolute_log_lapse": 9.462608681488894e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.37432482892671e-06,
+            "area_times_absolute_log_lapse": 1.1834964908475201e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 1.0682947848910242e-14,
+      "split_bulk_face_error": 6.313521258418567e-15,
+      "resolution_relative_error": 6.6458118509669126e-15,
+      "integration_by_parts_relative_error": 6.762308259877905e-15
+    },
+    {
+      "coefficient_v": 0.2,
+      "curvature": 0.0,
+      "comoving": {
+        "raw_bulk": 0.09077922077922122,
+        "raw_null": -0.09077922077922028,
+        "raw_total": 9.092567286236062e-16,
+        "reduced": 0.0,
+        "published_leading_form": 0.0
+      },
+      "null_chart": {
+        "raw_bulk": 0.09077922077922043,
+        "raw_null": -0.09077922077922101,
+        "raw_total": -5.828670879282072e-16,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.0003323343330003987,
+            "area_times_absolute_log_lapse": 6.89394667618202e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.3323334333296284e-05,
+            "area_times_absolute_log_lapse": 9.208498396003274e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.333233334320458e-06,
+            "area_times_absolute_log_lapse": 1.1512695207511985e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 8.218421593311135e-15,
+      "split_bulk_face_error": 4.356910635800978e-15,
+      "resolution_relative_error": 5.885651209766233e-15,
+      "integration_by_parts_relative_error": 5.008066387984099e-15
+    },
+    {
+      "coefficient_v": 0.2,
+      "curvature": 0.035,
+      "comoving": {
+        "raw_bulk": 0.09077922077922128,
+        "raw_null": -0.09036790160018147,
+        "raw_total": 0.00041131917903985173,
+        "reduced": 0.00041131917903882743,
+        "published_leading_form": 0.0010237373737373681
+      },
+      "null_chart": {
+        "raw_bulk": 0.09077922077922038,
+        "raw_null": -0.09036790160018214,
+        "raw_total": 0.0004113191790382359,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.00032830560558189093,
+            "area_times_absolute_log_lapse": 6.712974034951579e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.291787903312092e-05,
+            "area_times_absolute_log_lapse": 8.960527345217795e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.2926619071045538e-06,
+            "area_times_absolute_log_lapse": 1.1198348232611542e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 8.920046239428973e-15,
+      "split_bulk_face_error": 4.979688308924015e-15,
+      "resolution_relative_error": 5.822404791972694e-15,
+      "integration_by_parts_relative_error": 5.65451986761534e-15
+    },
+    {
+      "coefficient_v": 0.2,
+      "curvature": -0.035,
+      "comoving": {
+        "raw_bulk": 0.0907792207792215,
+        "raw_null": -0.09119152342112413,
+        "raw_total": -0.00041230264190262857,
+        "reduced": -0.0004123026419038421,
+        "published_leading_form": -0.0010237373737373681
+      },
+      "null_chart": {
+        "raw_bulk": 0.09077922077922042,
+        "raw_null": -0.09119152342112485,
+        "raw_total": -0.00041230264190443566,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.00033641430674826817,
+            "area_times_absolute_log_lapse": 7.0792457813217665e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.3733983359483405e-05,
+            "area_times_absolute_log_lapse": 9.462608681488894e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.37432482892671e-06,
+            "area_times_absolute_log_lapse": 1.1834964908475201e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 9.930684071944253e-15,
+      "split_bulk_face_error": 5.948579557479611e-15,
+      "resolution_relative_error": 5.7197880360380875e-15,
+      "integration_by_parts_relative_error": 6.668915363268158e-15
+    },
+    {
+      "coefficient_v": -0.05,
+      "curvature": 0.0,
+      "comoving": {
+        "raw_bulk": 0.08156655844155893,
+        "raw_null": -0.081566558441558,
+        "raw_total": 9.149510655689226e-16,
+        "reduced": 0.0,
+        "published_leading_form": 0.0
+      },
+      "null_chart": {
+        "raw_bulk": 0.08156655844155805,
+        "raw_null": -0.0815665584415587,
+        "raw_total": -6.522560269672795e-16,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.0003323343329999001,
+            "area_times_absolute_log_lapse": 6.893946676178824e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.3323334333296284e-05,
+            "area_times_absolute_log_lapse": 9.208498396003274e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.333233334320458e-06,
+            "area_times_absolute_log_lapse": 1.1512695207511985e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 9.606921773333666e-15,
+      "split_bulk_face_error": 5.359430682114273e-15,
+      "resolution_relative_error": 6.890696591289779e-15,
+      "integration_by_parts_relative_error": 5.608616343819844e-15
+    },
+    {
+      "coefficient_v": -0.05,
+      "curvature": 0.035,
+      "comoving": {
+        "raw_bulk": 0.08156655844155898,
+        "raw_null": -0.08118366555659282,
+        "raw_total": 0.0003828928849661808,
+        "reduced": 0.0003828928849651915,
+        "published_leading_form": 0.000959816919191914
+      },
+      "null_chart": {
+        "raw_bulk": 0.08156655844155805,
+        "raw_null": -0.08118366555659344,
+        "raw_total": 0.00038289288496461127,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.0003283056055814087,
+            "area_times_absolute_log_lapse": 6.71297403494857e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.291787903312092e-05,
+            "area_times_absolute_log_lapse": 8.960527345217795e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.2926619071045538e-06,
+            "area_times_absolute_log_lapse": 1.1198348232611542e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 9.643890106206332e-15,
+      "split_bulk_face_error": 5.71312137262636e-15,
+      "resolution_relative_error": 6.395285118611597e-15,
+      "integration_by_parts_relative_error": 6.07885174034696e-15
+    },
+    {
+      "coefficient_v": -0.05,
+      "curvature": -0.035,
+      "comoving": {
+        "raw_bulk": 0.0815665584415591,
+        "raw_null": -0.08195042056873968,
+        "raw_total": -0.0003838621271805832,
+        "reduced": -0.0003838621271816778,
+        "published_leading_form": -0.000959816919191914
+      },
+      "null_chart": {
+        "raw_bulk": 0.08156655844155805,
+        "raw_null": -0.08195042056874038,
+        "raw_total": -0.0003838621271823328,
+        "cap_regulator": [
+          {
+            "initial_conformal_time": 0.001,
+            "absolute_York_per_4pi": 0.0003364143067477528,
+            "area_times_absolute_log_lapse": 7.079245781318371e-06
+          },
+          {
+            "initial_conformal_time": 0.0001,
+            "absolute_York_per_4pi": 3.3733983359483405e-05,
+            "area_times_absolute_log_lapse": 9.462608681488894e-08
+          },
+          {
+            "initial_conformal_time": 1e-05,
+            "absolute_York_per_4pi": 3.37432482892671e-06,
+            "area_times_absolute_log_lapse": 1.1834964908475201e-09
+          }
+        ]
+      },
+      "coordinate_error_over_bulk_plus_abs_null": 1.0699997434139765e-14,
+      "split_bulk_face_error": 6.450167314597158e-15,
+      "resolution_relative_error": 6.874520427399603e-15,
+      "integration_by_parts_relative_error": 6.694170354458564e-15
+    }
+  ],
+  "small_curvature_slopes": [
+    {
+      "coefficient_v": 0.0,
+      "small_K_slope_from_two_dimensional_action": [
+        0.011111115520282336,
+        0.011111111155207715,
+        0.011111111111496152
+      ],
+      "linear_slope_reduced": 0.011111111111111136,
+      "linear_slope_published": 0.02777777777777784,
+      "ratio": 0.4
+    },
+    {
+      "coefficient_v": 0.2,
+      "small_K_slope_from_two_dimensional_action": [
+        0.011766016418238504,
+        0.01176601181253692,
+        0.011766011766382867
+      ],
+      "linear_slope_reduced": 0.01176601176601179,
+      "linear_slope_published": 0.02924963924963931,
+      "ratio": 0.4022617737467269
+    },
+    {
+      "coefficient_v": -0.05,
+      "small_K_slope_from_two_dimensional_action": [
+        0.010953634055313813,
+        0.010953629747137428,
+        0.010953629704067713
+      ],
+      "linear_slope_reduced": 0.010953629703629727,
+      "linear_slope_published": 0.027423340548340603,
+      "ratio": 0.3994272573875955
+    }
+  ],
+  "initial_conformal_radius_max_error": 4.440892098500626e-16,
+  "reference": "On-shell pressure reference; fixed null chart normalization f(0)=0 and f'(0)=1, past endpoint, regular initial data, unit ordinary conformal depth.",
+  "scope": "Two coordinate calculations of the explicitly stated Einstein-Hilbert plus null surface functional. Boundary-state terms beyond the stated regular reference, corrections to homogeneous spacetime, and an independent external derivation remain open."
+}

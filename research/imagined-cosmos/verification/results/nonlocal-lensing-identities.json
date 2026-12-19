@@ -1,0 +1,52 @@
+{
+ "sympy": "1.14.0",
+ "established": true,
+ "sigma": "1/F",
+ "mu_psi": "(F + 8*V)/(F*(F + 6*V))",
+ "mu_phi": "(F + 4*V)/(F*(F + 6*V))",
+ "sum_with_dU_free": "-a_s**2*src/F",
+ "checks": [
+  {
+   "name": "Phi + Psi from the two metric equations with dU and dY free: -src a_s^2 / F",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "mu_psi equals the previous unit's (F + 8V)/(F(F + 6V))",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "mu_phi equals the previous unit's (F + 4V)/(F(F + 6V))",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "Sigma = (Phi + Psi)/(Phi + Psi)_GR = 1/F",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "Sigma independent of V",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "general relativity limit F = 1, V = 0: Sigma = 1",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "control: Sigma is not 1/F^2",
+   "holds": false,
+   "expected": false
+  },
+  {
+   "name": "control: Sigma is not mu_psi",
+   "holds": false,
+   "expected": false
+  }
+ ],
+ "required": 8,
+ "holding_as_expected": 8
+}

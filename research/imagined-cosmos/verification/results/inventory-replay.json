@@ -1,0 +1,41 @@
+{
+  "cases": [
+    {
+      "program": "horizon_inventory",
+      "result": "inventory-fit.json",
+      "sha256": "07c2d1edfa1834ad5f8423e35b3e04deac4cddc434f591c4428a10d74d90d3eb",
+      "identical_bytes": true
+    },
+    {
+      "program": "inventory_crosscheck",
+      "result": "inventory-crosscheck.json",
+      "sha256": "7d254e5c4304befe0f72ebb2d1a436944c25d1beb9041550e4369072993856aa",
+      "identical_bytes": true
+    },
+    {
+      "program": "inventory_prediction",
+      "result": "inventory-prediction.json",
+      "sha256": "c927618d35572b7abe06474ef583a0b97c76787cecea167eb85acbc17ee418ab",
+      "identical_bytes": true
+    },
+    {
+      "program": "horizon_vacuum_shift",
+      "result": "inventory-vacuum-shift.json",
+      "sha256": "d6b79f396b8eadbb9b18a949f19186336f66fa34f850d8da5fc4c316719f4bf7",
+      "identical_bytes": true
+    },
+    {
+      "program": "horizon_primordial",
+      "result": "inventory-primordial.json",
+      "sha256": "6d7fbe95546b71c4379b05ea61ecbe670cbc3a317ce67a93923258b8305c3d0b",
+      "identical_bytes": true
+    },
+    {
+      "program": "horizon_tensor_sky",
+      "result": "inventory-tensor-sky.json",
+      "sha256": "ee1ec550780cfa695e7210b2f29025b53d6fb0a7adb08280932c6de6860d6fff",
+      "identical_bytes": true
+    }
+  ],
+  "external_team_replication": false
+}

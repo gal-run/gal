@@ -1,0 +1,121 @@
+{
+ "sympy": "1.14.0",
+ "coefficient": 6,
+ "established": true,
+ "mu_psi": "(F + 8*V)/(F*(F + 6*V))",
+ "mu_phi": "(F + 4*V)/(F*(F + 6*V))",
+ "time_time_has_factor_v": true,
+ "perturbations": {
+  "dX": "4*Phi - 2*Psi",
+  "dY": "0",
+  "dV": "2*f_Y*(2*Phi - Psi)",
+  "dU": "4*V*(-2*Phi + Psi)"
+ },
+ "metric_k2": {
+  "time_time": "-2*F*Phi/a_s**2 + dU/a_s**2 + dY*f_Y/a_s**2",
+  "trace_free": "-F*Phi + F*Psi + dU + dY*f_Y"
+ },
+ "background": {
+  "time_time_minus_common": "V0(t)*Derivative(X0(t), t)**2/2",
+  "space_space_minus_common": "V0(t)*Derivative(X0(t), t)**2/2"
+ },
+ "required": 13,
+ "required_holding": 13,
+ "identities": [
+  {
+   "name": "background X: -(X'' + 3H X') = 6(H' + 2H^2)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "background Y: -(Y'' + 3H Y') = -X'^2",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "background V: -(V'' + 3H V') = 6(H' + 2H^2) f_Y",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "background U: (a^3 U')' = -2 (a^3 V X')'",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "time-time background equation has V X'^2 / 2 (eq. 17 with the factor V)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "time-time background equation has X'^2 / 2 without V (eq. 17 as converted)",
+   "holds": false,
+   "expected": false
+  },
+  {
+   "name": "space-space background equation has V X'^2 / 2 (eq. 18 with the factor V)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "space-space background equation has X'^2 / 2 without V (eq. 18 as converted)",
+   "holds": false,
+   "expected": false
+  },
+  {
+   "name": "dX = -2 (Psi - 2 Phi)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "dY = 0",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "dV = f_Y dX",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "dU = -2 V dX = 4 V (Psi - 2 Phi)",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "general-relativity limit has Psi = Phi",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "Psi / Psi_GR = (F + 8V) / [F (F + 6V)]  (Ding and Deng)",
+   "holds": true,
+   "expected": null
+  },
+  {
+   "name": "Psi / Psi_GR = (F + 8V) / [F (F + 2V)]  (Jackson and Bufalo)",
+   "holds": false,
+   "expected": null
+  },
+  {
+   "name": "Phi / Phi_GR = (F + 4V) / [F (F + 6V)]",
+   "holds": true,
+   "expected": null
+  },
+  {
+   "name": "slip (Psi - Phi) / (Psi + Phi) = 2V / (F + 6V)",
+   "holds": true,
+   "expected": null
+  },
+  {
+   "name": "early-time V: v = (16/35) N + c solves v'' + 7 v' = 16/5 for every c",
+   "holds": true,
+   "expected": true
+  },
+  {
+   "name": "early-time V: homogeneous exponents are 3 and -4",
+   "holds": true,
+   "expected": true
+  }
+ ]
+}

@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentFirstSource",
+ "solution_module": "SolutionGftCoherentFirstSource",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentFirstSource.packet_phase_translation",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.small_spatial_difference_exponent",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.unresolved_cells_exponent",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.unresolved_cells_decay",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.compact_root_volume_exponent",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.regular_transverse_gaussian_scale",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.center_shift_below_regular_threshold",
+  "ImaginedCosmos.Census.GftCoherentFirstSource.high_derivative_power_balance"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

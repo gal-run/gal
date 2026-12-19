@@ -1,0 +1,135 @@
+{
+  "direct": [
+    {
+      "step": 2e-06,
+      "dimension": 300,
+      "minimum_eigenvalue": -0.022263832740314876,
+      "maximum_eigenvalue": 77327.39853221938,
+      "positive_count": 298,
+      "skew_max": 9.445029017058005,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 1e-06,
+      "dimension": 300,
+      "minimum_eigenvalue": -0.003735495455507396,
+      "maximum_eigenvalue": 77327.89068987704,
+      "positive_count": 299,
+      "skew_max": 2.360766542385136,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 5e-07,
+      "dimension": 300,
+      "minimum_eigenvalue": -0.00038767489153203013,
+      "maximum_eigenvalue": 77328.0142464019,
+      "positive_count": 299,
+      "skew_max": 0.5900536203935189,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 2.5e-07,
+      "dimension": 300,
+      "minimum_eigenvalue": -2.5205902613011436e-05,
+      "maximum_eigenvalue": 77328.05215330835,
+      "positive_count": 299,
+      "skew_max": 0.21737030807628344,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 1.25e-07,
+      "dimension": 300,
+      "minimum_eigenvalue": 2.8383086159732036e-06,
+      "maximum_eigenvalue": 77328.04277322599,
+      "positive_count": 300,
+      "skew_max": 0.2478643950806827,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 6.25e-08,
+      "dimension": 300,
+      "minimum_eigenvalue": 6.219468505523111e-06,
+      "maximum_eigenvalue": 77328.04344303545,
+      "positive_count": 300,
+      "skew_max": 0.26001283138703,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 3.125e-08,
+      "dimension": 300,
+      "minimum_eigenvalue": 6.832854306250643e-06,
+      "maximum_eigenvalue": 77328.06729543122,
+      "positive_count": 300,
+      "skew_max": 0.15581426629898942,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    }
+  ],
+  "richardson": [
+    {
+      "step": 1e-06,
+      "dimension": 300,
+      "minimum_eigenvalue": 7.08987934973339e-06,
+      "maximum_eigenvalue": 77328.05496804733,
+      "positive_count": 300,
+      "skew_max": 0.08387209914508276,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units."
+    },
+    {
+      "step": 5e-07,
+      "dimension": 300,
+      "minimum_eigenvalue": 7.025910373981336e-06,
+      "maximum_eigenvalue": 77328.05544605682,
+      "positive_count": 300,
+      "skew_max": 0.10572702227887021,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units.",
+      "previous_relative_form_difference": 0.011538639697984129
+    },
+    {
+      "step": 2.5e-07,
+      "dimension": 300,
+      "minimum_eigenvalue": 7.018418869332703e-06,
+      "maximum_eigenvalue": 77328.06478982867,
+      "positive_count": 300,
+      "skew_max": 0.27205941248934096,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units.",
+      "previous_relative_form_difference": 0.006119462247210284
+    },
+    {
+      "step": 1.25e-07,
+      "dimension": 300,
+      "minimum_eigenvalue": 6.9922715327028675e-06,
+      "maximum_eigenvalue": 77328.0396465906,
+      "positive_count": 300,
+      "skew_max": 0.2580290907487779,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units.",
+      "previous_relative_form_difference": 0.005384239779023078
+    },
+    {
+      "step": 6.25e-08,
+      "dimension": 300,
+      "minimum_eigenvalue": 7.035861332131099e-06,
+      "maximum_eigenvalue": 77328.04366631937,
+      "positive_count": 300,
+      "skew_max": 0.30052764110769203,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units.",
+      "previous_relative_form_difference": 0.020752577690304072
+    },
+    {
+      "step": 3.125e-08,
+      "dimension": 300,
+      "minimum_eigenvalue": 7.008612994353469e-06,
+      "maximum_eigenvalue": 77328.07524626915,
+      "positive_count": 300,
+      "skew_max": 0.19085251845433504,
+      "coords": "Hessian of V/V_dS in deposited real Kahler and axion coordinates. No canonical mass units.",
+      "previous_relative_form_difference": 0.08360862163731644
+    }
+  ],
+  "criterion": {
+    "relative_tolerance": 0.01,
+    "positive_count_ok": true,
+    "smallest_eigenvalue_stable": true,
+    "form_converged": false,
+    "passed": false
+  }
+}

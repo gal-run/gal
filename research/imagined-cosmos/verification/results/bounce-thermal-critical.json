@@ -1,0 +1,190 @@
+{
+  "mixed_equilibria": [
+    {
+      "B": 0,
+      "C": 1,
+      "R_static": 1.4142135623730951,
+      "lambda_reduced": 0.24999999999999994,
+      "saddle_eigenvalue": 0.9999999999999999,
+      "independently_solved_radius": 1.4142135623730951,
+      "shift_tests": [
+        {
+          "fractional_vacuum_shift": -0.05,
+          "velocity_squared_minimum": -0.025320565519103777,
+          "turning_radii": [
+            1.2784803497656545,
+            1.604996670106386
+          ],
+          "ode_constraint_error": 8.849258131826687e-16
+        },
+        {
+          "fractional_vacuum_shift": 0.05,
+          "velocity_squared_minimum": 0.02469507659595971,
+          "turning_radii": [],
+          "ode_constraint_error": 1.5959455978986625e-16
+        }
+      ]
+    },
+    {
+      "B": 0.3,
+      "C": 0.18,
+      "R_static": 0.8658002808988148,
+      "lambda_reduced": 0.5514532513884013,
+      "saddle_eigenvalue": 1.4052375976665785,
+      "independently_solved_radius": 0.8658002808987605,
+      "shift_tests": [
+        {
+          "fractional_vacuum_shift": -0.05,
+          "velocity_squared_minimum": -0.02096518719665491,
+          "turning_radii": [
+            0.7781838500525404,
+            0.9896096040883099
+          ],
+          "ode_constraint_error": 4.549683654993253e-14
+        },
+        {
+          "fractional_vacuum_shift": 0.05,
+          "velocity_squared_minimum": 0.02038750009571852,
+          "turning_radii": [],
+          "ode_constraint_error": 1.3183898417423734e-16
+        }
+      ]
+    },
+    {
+      "B": 1,
+      "C": 0.001,
+      "R_static": 1.5013321502504735,
+      "lambda_reduced": 0.14795096772324787,
+      "saddle_eigenvalue": 0.6663705679877927,
+      "independently_solved_radius": 1.5013321502504733,
+      "shift_tests": [
+        {
+          "fractional_vacuum_shift": -0.05,
+          "velocity_squared_minimum": -0.01695982111139664,
+          "turning_radii": [
+            1.335658031569165,
+            1.7362953039961753
+          ],
+          "ode_constraint_error": 1.665368418255625e-16
+        },
+        {
+          "fractional_vacuum_shift": 0.05,
+          "velocity_squared_minimum": 0.016403750377113373,
+          "turning_radii": [],
+          "ode_constraint_error": 3.0878077872387166e-16
+        }
+      ]
+    },
+    {
+      "B": 1,
+      "C": 0,
+      "R_static": 1.5,
+      "lambda_reduced": 0.14814814814814814,
+      "saddle_eigenvalue": 0.6666666666666666,
+      "independently_solved_radius": 1.4999999999999998,
+      "shift_tests": [
+        {
+          "fractional_vacuum_shift": -0.05,
+          "velocity_squared_minimum": -0.016952427508441614,
+          "turning_radii": [
+            1.334436189791058,
+            1.7348067175130935
+          ],
+          "ode_constraint_error": 2.067387195681461e-16
+        },
+        {
+          "fractional_vacuum_shift": 0.05,
+          "velocity_squared_minimum": 0.016396356814853408,
+          "turning_radii": [],
+          "ode_constraint_error": 1.97758476261356e-16
+        }
+      ]
+    }
+  ],
+  "radiation": [
+    {
+      "discriminant": 0.8,
+      "kind": "two_turns",
+      "analytic_error": 3.3306690738754696e-15,
+      "constraint_error": 2.7755575615628914e-15
+    },
+    {
+      "discriminant": 0.1,
+      "kind": "two_turns",
+      "analytic_error": 1.7763568394002505e-15,
+      "constraint_error": 5.551115123125783e-16
+    },
+    {
+      "discriminant": 0.001,
+      "kind": "two_turns",
+      "analytic_error": 5.551115123125783e-16,
+      "constraint_error": 6.049848122469115e-17
+    },
+    {
+      "discriminant": 0,
+      "kind": "static",
+      "analytic_error": 0.0,
+      "constraint_error": 3.1554436208840484e-32
+    },
+    {
+      "discriminant": -0.01,
+      "kind": "crosses",
+      "analytic_error": 5.551115123125783e-16,
+      "constraint_error": 1.3704315460216776e-16
+    },
+    {
+      "discriminant": -0.3,
+      "kind": "crosses",
+      "analytic_error": 1.6653345369377348e-15,
+      "constraint_error": 6.106226635438361e-16
+    }
+  ],
+  "near_static_dwell": [
+    {
+      "detuning": 0.001,
+      "elapsed": 2.531277486468381,
+      "leading": -0.9226001530226875
+    },
+    {
+      "detuning": 1e-05,
+      "elapsed": 4.84010949475077,
+      "leading": -0.9163532377343442
+    },
+    {
+      "detuning": 1e-07,
+      "elapsed": 7.142756468604419,
+      "leading": -0.9162913568747415
+    },
+    {
+      "detuning": 1e-09,
+      "elapsed": 9.445342180349051,
+      "leading": -0.9162907381241538
+    },
+    {
+      "detuning": 1e-11,
+      "elapsed": 11.747927279530597,
+      "leading": -0.9162907319366553
+    }
+  ],
+  "asymptotic_intercept": -0.916290731874155,
+  "galaxy_z_lower": 14.1772,
+  "required_omega_vac_photon": 1.3121203305113727,
+  "required_omega_vac_baryon": 39.03315883724864,
+  "observed_omega_vac_for_comparison": 0.31117906000000006,
+  "min_photon_in_observed_units": 4.216608696328643,
+  "min_combined_in_observed_units": 129.6529373401925,
+  "static_tests": [
+    {
+      "baryon_omega": 0.0,
+      "max_static_or_bounce_z": 9.59133810441313,
+      "static_T_K": 28.866480176815898,
+      "required_R0_for_static_Mpc": 40248.65341763327
+    },
+    {
+      "baryon_omega": 0.02233,
+      "max_static_or_bounce_z": 2.0251747695843623,
+      "static_T_K": 8.245053331006789,
+      "required_R0_for_static_Mpc": 9396.966078343103
+    }
+  ]
+}

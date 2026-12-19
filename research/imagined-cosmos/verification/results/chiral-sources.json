@@ -1,0 +1,140 @@
+{
+  "papers": [
+    {
+      "key": "chiral",
+      "doi": "10.1007/JHEP01(2016)034",
+      "url": "https://arxiv.org/pdf/1511.02867",
+      "sha256": "a5426dfdd4a323ea229c3a16fe87250a4b57dc3b78ca0a6da6ad71f180169c46",
+      "pages": 38,
+      "verified_tokens": [
+        "susceptibility",
+        "potential",
+        "physic",
+        "003",
+        "007"
+      ]
+    },
+    {
+      "key": "twisted_mass",
+      "doi": "10.1103/PhysRevD.104.074513",
+      "url": "https://arxiv.org/pdf/2107.11895v1",
+      "sha256": "bcbccff7bc87142d326d6a47555ff2184619233933a73b4019758195323ca327",
+      "pages": 17,
+      "verified_tokens": [
+        "25",
+        "14",
+        "splitting",
+        "lattice"
+      ]
+    },
+    {
+      "key": "staggered_published",
+      "doi": "10.1103/8sy5-f78d",
+      "url": "https://arxiv.org/pdf/2512.09880v3",
+      "sha256": "5392e7cb27c795aeb2097a35bd090dac34901b8c01d08d2ec12d96ff157c96b3",
+      "pages": 16,
+      "verified_tokens": [
+        "279",
+        "61",
+        "lattice",
+        "continuum"
+      ]
+    },
+    {
+      "key": "staggered_first_version",
+      "doi": "unpublished v1 of later 10.1103/8sy5-f78d",
+      "url": "https://arxiv.org/pdf/2512.09880v1",
+      "sha256": "fbecca2ac9e4c8a82b8ea8bcd16697d0b0b19714fa93b623e20032d773e2b63d",
+      "pages": 14,
+      "verified_tokens": [
+        "198",
+        "54",
+        "lattice"
+      ]
+    },
+    {
+      "key": "three_flavour",
+      "doi": "10.1007/JHEP05(2020)001",
+      "url": "https://arxiv.org/pdf/2003.01625",
+      "sha256": "e5ed5aefcfd04c6f8ae7558681b89730c250367a2e9cdfd339199f58d1be6429",
+      "pages": 23,
+      "verified_tokens": [
+        "alignment",
+        "vacuum",
+        "quark",
+        "flavor"
+      ]
+    },
+    {
+      "key": "replicas",
+      "doi": "10.1007/JHEP05(2021)184",
+      "url": "https://arxiv.org/pdf/2102.00012v2",
+      "sha256": "aed899a0cf402f150801c3acb2755b30e05093d265b41f9fd3bb3e14aa84a9a4",
+      "pages": 35,
+      "verified_tokens": [
+        "axion",
+        "cos",
+        "quark"
+      ]
+    },
+    {
+      "key": "quark_ratio",
+      "doi": "10.1103/PhysRevD.99.034503",
+      "url": "https://arxiv.org/pdf/1807.05556v2",
+      "sha256": "4e2e36665b4b2d45936475b1afa610a7013e559c516cfc42455d235389d83dc8",
+      "pages": 87,
+      "verified_tokens": [
+        "04529"
+      ]
+    },
+    {
+      "key": "pantheon",
+      "doi": "10.3847/1538-4357/aab9bb",
+      "url": "https://arxiv.org/pdf/1710.00845",
+      "sha256": "23db3434b893988fa8803437617feaa45f3bedfecb087e3df09a9521c3175828",
+      "pages": 36,
+      "verified_tokens": [
+        "1048",
+        "pantheon"
+      ]
+    },
+    {
+      "key": "eboss",
+      "doi": "10.3847/1538-4357/abb085",
+      "url": "https://arxiv.org/pdf/2007.08995",
+      "sha256": "59f4cc37e1fb3ce363ae0b98f89f668cc7ff9cb65b333b768aef9d63f18d9c08",
+      "pages": 38,
+      "verified_tokens": [
+        "correlation",
+        "2334",
+        "lya"
+      ]
+    },
+    {
+      "key": "jades",
+      "doi": "10.3847/1538-4357/adbf1b",
+      "url": "https://arxiv.org/pdf/2409.20549",
+      "sha256": "7cea7e3be8b33f6bc5c6071e33cb62fa3a74db3c851e5180e5e5acdba80f278a",
+      "pages": 11,
+      "verified_tokens": [
+        "141793",
+        "alma",
+        "redshift"
+      ]
+    },
+    {
+      "key": "fourform",
+      "doi": "10.1103/PhysRevLett.116.051302",
+      "url": "https://arxiv.org/pdf/1505.01492",
+      "sha256": "4a4f9dfab05e8fa89df3b441b273e1199e53aff55ec2f042e6364ec1df396540",
+      "pages": 9,
+      "verified_tokens": [
+        "sequester",
+        "flux",
+        "vacuum"
+      ]
+    }
+  ],
+  "published_staggered_l7": 0.00279,
+  "first_version_l7": 0.00198
+}

@@ -1,0 +1,27 @@
+{
+  "dimension": 300,
+  "positive_count": 300,
+  "min_eigenvalue": 7.0185846503581755e-06,
+  "max_eigenvalue": 77328.05016293234,
+  "max_skew": 2.716337803576607e-07,
+  "relative_form_difference_reversed_and_rescaled": 1.9360565745470597e-05,
+  "gradient_checks": [
+    {
+      "fractional_perturbation": 0.0,
+      "energy_error_over_reference": 6.320721723795941e-12,
+      "relative_sup_gradient_error": 7.465840382633062e-07
+    },
+    {
+      "fractional_perturbation": 2e-06,
+      "energy_error_over_reference": 7.568032867055763e-10,
+      "relative_sup_gradient_error": 3.462330550784153e-08
+    },
+    {
+      "fractional_perturbation": -1e-05,
+      "energy_error_over_reference": 2.09232631220857e-10,
+      "relative_sup_gradient_error": 1.247968150718818e-09
+    }
+  ],
+  "max_abs_stationary_gradient_over_reference": 2.563996084865158e-07,
+  "units": "Scalar potential divided by the tabulated positive energy, in deposited Kahler and axion coordinates."
+}

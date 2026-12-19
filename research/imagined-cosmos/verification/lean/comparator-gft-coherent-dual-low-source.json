@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualLowSource",
+ "solution_module": "SolutionGftCoherentDualLowSource",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.shifted_plane_cancels_linear_phase",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.chirp_translation_unit_jacobian",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.planar_weight_dilation",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.preconditioned_gram_entry",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.relative_gram_lower",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.dyadic_sinc_cutoff_balance",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.noncompact_low_source_volume",
+  "ImaginedCosmos.Census.GftCoherentDualLowSource.angular_shift_derivative_ratio"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

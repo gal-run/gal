@@ -1,0 +1,8 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "mpmath": "1.3.0",
+  "method": "CPU, float64 and 85\u201395 digit independent checks",
+  "pinned_release": "7eb29dc87ba223b4ec8457cd3cccba1216c36fb7"
+}

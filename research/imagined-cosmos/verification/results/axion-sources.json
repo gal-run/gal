@@ -1,0 +1,109 @@
+{
+  "papers": [
+    {
+      "key": "microscopic",
+      "doi": "10.1103/PhysRevD.111.086015",
+      "url": "https://arxiv.org/pdf/2406.13751",
+      "sha256": "c12cb3abc9859ecf95aa88355ca312b55e1d5dfdb3afb82ce0fe55fe5367f9d2",
+      "pages": 100,
+      "verified_tokens": [
+        "compactification",
+        "condens",
+        "axion"
+      ]
+    },
+    {
+      "key": "replica",
+      "doi": "10.1007/JHEP05(2021)184",
+      "url": "https://arxiv.org/pdf/2102.00012v2",
+      "sha256": "aed899a0cf402f150801c3acb2755b30e05093d265b41f9fd3bb3e14aa84a9a4",
+      "pages": 35,
+      "verified_tokens": [
+        "axion",
+        "cos",
+        "quark"
+      ]
+    },
+    {
+      "key": "thermal",
+      "doi": "10.1088/1475-7516/2021/10/001",
+      "url": "https://arxiv.org/pdf/2102.01082v2",
+      "sha256": "a0334dbbcd74239a6d4cea01a7c1f536f325c5f29cce39997aaacbec2761c9d2",
+      "pages": 49,
+      "verified_tokens": [
+        "trapped",
+        "temperature"
+      ]
+    },
+    {
+      "key": "quark_ratio",
+      "doi": "10.1103/PhysRevD.99.034503",
+      "url": "https://arxiv.org/pdf/1807.05556v2",
+      "sha256": "4e2e36665b4b2d45936475b1afa610a7013e559c516cfc42455d235389d83dc8",
+      "pages": 87,
+      "verified_tokens": [
+        "04529"
+      ]
+    },
+    {
+      "key": "susceptibility",
+      "doi": "10.1007/JHEP01(2016)034",
+      "url": "https://arxiv.org/pdf/1511.02867",
+      "sha256": "a5426dfdd4a323ea229c3a16fe87250a4b57dc3b78ca0a6da6ad71f180169c46",
+      "pages": 38,
+      "verified_tokens": [
+        "755",
+        "susceptibility"
+      ]
+    },
+    {
+      "key": "edm",
+      "doi": "10.1103/PhysRevLett.124.081803",
+      "url": "https://arxiv.org/pdf/2001.11966v1",
+      "sha256": "1afeb830f372c7725cca9fd3d004333fe19cade698fd9798af9dfac7adc5c180",
+      "pages": 8,
+      "verified_tokens": [
+        "neutron",
+        "dipole",
+        "18"
+      ]
+    },
+    {
+      "key": "slope",
+      "doi": "10.1103/PhysRevLett.115.062001",
+      "url": "https://arxiv.org/pdf/1502.02295v2",
+      "sha256": "d7936611cdf3944236fe2e06d4070571f1109bfafe87590b92278051a5341e49",
+      "pages": 12,
+      "verified_tokens": [
+        "39",
+        "dipole",
+        "neutron"
+      ]
+    },
+    {
+      "key": "reheating",
+      "doi": "10.1103/PhysRevD.92.123534",
+      "url": "https://arxiv.org/pdf/1511.00672v1",
+      "sha256": "fce36d5ee2405e82455f30a946ba8eada645699e493fe8952aaaf0c00d378da2",
+      "pages": 9,
+      "verified_tokens": [
+        "41mev",
+        "reheating"
+      ]
+    },
+    {
+      "key": "torsion",
+      "doi": "10.1103/PhysRevLett.124.101101",
+      "url": "https://arxiv.org/pdf/2002.11761",
+      "sha256": "ffcddf6d2c1a758f07112a3125ae8583254a3089b1022ac2cf459a052652504c",
+      "pages": 5,
+      "verified_tokens": [
+        "386",
+        "52",
+        "yukawa"
+      ]
+    }
+  ],
+  "toric_deposition_sha256": "2c1e8871bbcc6c2636599060b4ab11c1082b58a88d75db74633f1ea2c6632b84",
+  "toric_deposition_commit": "83c2eb2e24fddad696424cf851fb130c67321ffa"
+}

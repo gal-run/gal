@@ -1,0 +1,147 @@
+{
+  "tower_assumptions": "eight massless periodic boson degrees, twelve fermions with nonnegative periodic masses, circle potential, canonical radion; tree-level bulk and brane offsets both free",
+  "universal_upper_R_um_for_positive_density_and_mass": 18.68416768013042,
+  "mass_specific_upper_R_um_for_positive_density_and_mass": 4.4935851335158015,
+  "for_all_R_at_least_one_um": {
+    "upper_scalar_mass_eV": 8.30253886553815e-31,
+    "lower_Compton_Mpc": 7.7023811834630145,
+    "upper_10_AU_over_range": 6.2943350836807355e-12
+  },
+  "independent_nonzero_tension_examples": [
+    {
+      "R_um": 1.0,
+      "tension_eV4": -1.1723249559452451e-06,
+      "bulk_eV5": 3.037520917551205e-08,
+      "target_density_eV4": 2.5159464368289793e-11,
+      "stable": true,
+      "mass_squared_eV2": 5.928822532865449e-61,
+      "mass_over_vacuum_H_squared": 419277.57258496917,
+      "stationarity_residual_over_target": 9.145409162675253e-13,
+      "counterterm_free_rhs": 5.274449892772773e-06,
+      "mass_relative_precision_for_one_sigma_density": 1.2738170565825573e-07,
+      "compton_Mpc": 8.305230678122147
+    },
+    {
+      "R_um": 1.5786158432,
+      "tension_eV4": -1.3254823001626903e-07,
+      "bulk_eV5": 2.2384790016123053e-09,
+      "target_density_eV4": 2.515946436781771e-11,
+      "stable": true,
+      "mass_squared_eV2": 7.655622368553431e-62,
+      "mass_over_vacuum_H_squared": 54139.43064615457,
+      "stationarity_residual_over_target": 3.041090755402479e-12,
+      "counterterm_free_rhs": 6.811098570474063e-07,
+      "mass_relative_precision_for_one_sigma_density": 9.864952716106922e-07,
+      "compton_Mpc": 23.11243344469873
+    },
+    {
+      "R_um": 2.3679237648,
+      "tension_eV4": -1.2951091395593368e-08,
+      "bulk_eV5": 1.5424705714127196e-10,
+      "target_density_eV4": 2.5159464367845995e-11,
+      "stable": true,
+      "mass_squared_eV2": 9.603183749212415e-63,
+      "mass_over_vacuum_H_squared": 6791.2297073112295,
+      "stationarity_residual_over_target": 2.90819295288497e-13,
+      "counterterm_free_rhs": 8.54821698462094e-08,
+      "mass_relative_precision_for_one_sigma_density": 7.864303615386294e-06,
+      "compton_Mpc": 65.25718046446549
+    },
+    {
+      "R_um": 3.1572316864,
+      "tension_eV4": -1.1918054289614342e-09,
+      "bulk_eV5": 1.3026997603331345e-11,
+      "target_density_eV4": 2.5159464367845365e-11,
+      "stable": true,
+      "mass_squared_eV2": 1.5705572667831965e-63,
+      "mass_over_vacuum_H_squared": 1110.674901757068,
+      "stationarity_residual_over_target": -8.512338754462521e-14,
+      "counterterm_free_rhs": 1.4022311736244024e-08,
+      "mass_relative_precision_for_one_sigma_density": 4.808634124678203e-05,
+      "compton_Mpc": 161.36488642014552
+    },
+    {
+      "R_um": 3.6201016116827733,
+      "tension_eV4": -6.591595506281939e-25,
+      "bulk_eV5": 1.7493077911430653e-12,
+      "target_density_eV4": 2.515946436784495e-11,
+      "stable": true,
+      "mass_squared_eV2": 5.2436064669404506e-64,
+      "mass_over_vacuum_H_squared": 370.82010447478723,
+      "stationarity_residual_over_target": 2.6721665636585922e-14,
+      "counterterm_free_rhs": 4.715136531442665e-09,
+      "mass_relative_precision_for_one_sigma_density": 0.00014402749930662897,
+      "compton_Mpc": 279.26781024639314
+    },
+    {
+      "R_um": 3.8478761177999994,
+      "tension_eV4": 2.1840965257910548e-10,
+      "bulk_eV5": -1.2018916427451248e-13,
+      "target_density_eV4": 2.5159464367845097e-11,
+      "stable": true,
+      "mass_squared_eV2": 2.8571564042128304e-64,
+      "mass_over_vacuum_H_squared": 202.05388085296244,
+      "stationarity_residual_over_target": -1.741486421062605e-14,
+      "counterterm_free_rhs": 2.592102636588142e-09,
+      "mass_relative_precision_for_one_sigma_density": 0.00026432698107388733,
+      "compton_Mpc": 378.32837714897283
+    },
+    {
+      "R_um": 4.489091548382285,
+      "tension_eV4": 3.840748336846593e-10,
+      "bulk_eV5": -1.4692375409082746e-12,
+      "target_density_eV4": 2.5159464367844967e-11,
+      "stable": true,
+      "mass_squared_eV2": 9.121121757794328e-67,
+      "mass_over_vacuum_H_squared": 0.6450322587091581,
+      "stationarity_residual_over_target": 1.6299814019408564e-15,
+      "counterterm_free_rhs": 5.843326180024021e-11,
+      "mass_relative_precision_for_one_sigma_density": 0.08279941292704869,
+      "compton_Mpc": 6695.943775780653
+    },
+    {
+      "R_um": 4.4980787186493165,
+      "tension_eV4": 3.841755042604816e-10,
+      "bulk_eV5": -1.4706445197605658e-12,
+      "target_density_eV4": 2.5159464367844883e-11,
+      "stable": false,
+      "mass_squared_eV2": -9.029051077892059e-67,
+      "mass_over_vacuum_H_squared": -0.6385211562159261,
+      "stationarity_residual_over_target": -5.2148242329714795e-15,
+      "counterterm_free_rhs": 4.228650359672209e-11,
+      "mass_relative_precision_for_one_sigma_density": 0.08364373180152802
+    }
+  ],
+  "fixed_R_degeneracy": [
+    {
+      "tension_ratio": -4.0,
+      "rho_ratio": 3.4509442792683576,
+      "curvature_ratio": 194.35542251237163,
+      "invariant_ratio": 201.25731107090834
+    },
+    {
+      "tension_ratio": -1.0,
+      "rho_ratio": 0.45094427926835695,
+      "curvature_ratio": 200.35542251237163,
+      "invariant_ratio": 201.25731107090834
+    },
+    {
+      "tension_ratio": 0.0,
+      "rho_ratio": -0.549055720731644,
+      "curvature_ratio": 202.35542251237163,
+      "invariant_ratio": 201.25731107090834
+    },
+    {
+      "tension_ratio": 1.0,
+      "rho_ratio": -1.549055720731644,
+      "curvature_ratio": 204.35542251237163,
+      "invariant_ratio": 201.25731107090834
+    },
+    {
+      "tension_ratio": 4.0,
+      "rho_ratio": -4.549055720731644,
+      "curvature_ratio": 210.35542251237163,
+      "invariant_ratio": 201.25731107090834
+    }
+  ]
+}

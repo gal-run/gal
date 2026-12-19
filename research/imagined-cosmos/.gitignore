@@ -1,0 +1,51 @@
+# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
+.yarn/*
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+!.yarn/versions
+
+# testing
+/coverage
+
+# next.js
+/.next/
+/out/
+
+# production
+/build
+
+# misc
+.DS_Store
+*.pem
+
+# debug
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# env files (can opt-in for committing if needed)
+.env*
+
+# vercel
+.vercel
+
+# typescript
+*.tsbuildinfo
+next-env.d.ts
+
+# third-party files fetched by scripts/fetch_third_party.py (see THIRD-PARTY.json); never committed
+/tests/fixtures/desi_gaussian_bao_ALL_GCcomb_mean.txt
+/tests/fixtures/desi_gaussian_bao_ALL_GCcomb_cov.txt
+/tests/fixtures/union3_lcparam_full.txt
+/tests/fixtures/union3_mag_covmat.txt
+/verification/data/sdss-dr16-bao-plus/*.txt
+# OpenTimestamps proofs decoded from their .base64 copies by check.sh
+*.ots
+*.ots.upgraded

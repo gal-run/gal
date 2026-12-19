@@ -1,0 +1,65 @@
+{
+  "assumptions": "Periodic intrinsic spin structure, charge-conjugation-symmetric leading loop for electrons, muons and pions. Other charged particles and higher-loop corrections are outside this coefficient. The Planck mass enters the canonical normalization.",
+  "cases": {
+    "electron_yukawa": {
+      "BF_conclusion": "positive at pi; negative but above the AdS3 bound at zero, at the parent point to exponentially small radial corrections",
+      "L_inverse_eV": 5.213571466015063,
+      "bf_bound_m2ell2": -1,
+      "circumference_um": 1.0287783144883536,
+      "electron_mL": 2664129.5484810225,
+      "log10_leading_abs_angular_curvature_eV4": -1157010.5873985307,
+      "log10_leading_abs_m2ell2": -1156951.09898533,
+      "log10_upper_bound_fractional_radial_force_at_parent": -1156999.5420428035,
+      "maximum_angle_mod_2pi_pi_units": 0,
+      "minimum_angle_mod_2pi_pi_units": 1,
+      "scaled_K2_library": 1.2533150193913718,
+      "scaled_K2_quadrature": 1.2533150193913716,
+      "sources_of_uniform_bound": {
+        "all_charged_pion_windings": -314861381.5833528,
+        "all_muon_windings": -238077347.24568412,
+        "electron_windings_n_ge_2": -1157016.460950714
+      },
+      "uniform_log10_relative_error_upper": -1157015.9838294594
+    },
+    "one_eV": {
+      "BF_conclusion": "positive at pi; negative but above the AdS3 bound at zero, at the parent point to exponentially small radial corrections",
+      "L_inverse_eV": 5.213571487401501,
+      "bf_bound_m2ell2": -1,
+      "circumference_um": 1.028778318708475,
+      "electron_mL": 2664129.55940947,
+      "log10_leading_abs_angular_curvature_eV4": -1157010.5921446993,
+      "log10_leading_abs_m2ell2": -1156951.103731497,
+      "log10_upper_bound_fractional_radial_force_at_parent": -1156999.5467889726,
+      "maximum_angle_mod_2pi_pi_units": 0,
+      "minimum_angle_mod_2pi_pi_units": 1,
+      "scaled_K2_library": 1.2533150193913682,
+      "scaled_K2_quadrature": 1.253315019391368,
+      "sources_of_uniform_bound": {
+        "all_charged_pion_windings": -314861382.8749364,
+        "all_muon_windings": -238077348.22229418,
+        "electron_windings_n_ge_2": -1157016.4656968785
+      },
+      "uniform_log10_relative_error_upper": -1157015.9885756238
+    },
+    "one_keV": {
+      "BF_conclusion": "positive at pi; negative but above the AdS3 bound at zero, at the parent point to exponentially small radial corrections",
+      "L_inverse_eV": 5.213571466015063,
+      "bf_bound_m2ell2": -1,
+      "circumference_um": 1.0287783144883536,
+      "electron_mL": 2664129.5484810225,
+      "log10_leading_abs_angular_curvature_eV4": -1157010.5873985307,
+      "log10_leading_abs_m2ell2": -1156951.09898533,
+      "log10_upper_bound_fractional_radial_force_at_parent": -1156999.5420428035,
+      "maximum_angle_mod_2pi_pi_units": 0,
+      "minimum_angle_mod_2pi_pi_units": 1,
+      "scaled_K2_library": 1.2533150193913718,
+      "scaled_K2_quadrature": 1.2533150193913716,
+      "sources_of_uniform_bound": {
+        "all_charged_pion_windings": -314861381.5833528,
+        "all_muon_windings": -238077347.24568412,
+        "electron_windings_n_ge_2": -1157016.460950714
+      },
+      "uniform_log10_relative_error_upper": -1157015.9838294594
+    }
+  }
+}

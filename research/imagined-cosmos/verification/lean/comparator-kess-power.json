@@ -1,0 +1,19 @@
+{
+ "challenge_module": "ChallengeKessPower",
+ "solution_module": "SolutionKessPower",
+ "theorem_names": [
+  "ImaginedCosmos.Census.KessPower.action_coefficients",
+  "ImaginedCosmos.Census.KessPower.stable_decelerates"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

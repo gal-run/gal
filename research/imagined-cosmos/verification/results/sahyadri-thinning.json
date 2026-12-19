@@ -1,0 +1,196 @@
+{
+  "full_host_B": 0.00025263563048822675,
+  "particle_half_B": [
+    0.00024531764027373626,
+    0.0002643588485097771
+  ],
+  "absolute_particle_half_difference_over_two": 9.520604118020424e-06,
+  "halo_partitions": 6435,
+  "halo_half_difference_over_two_rms": 0.0011126513147256736,
+  "halo_half_difference_over_two_absolute_quantiles": [
+    0.0007751824408915993,
+    0.0018340307924384956,
+    0.002155070768602725
+  ],
+  "particle_groups_by_epoch": [
+    {
+      "particles": [
+        42947741,
+        42951605
+      ],
+      "recombined_max_error_kms": 2.2851054382044822e-11,
+      "meshes": {
+        "half0": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        },
+        "half1": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        }
+      }
+    },
+    {
+      "particles": [
+        42949744,
+        42949602
+      ],
+      "recombined_max_error_kms": 1.8417267710901797e-11,
+      "meshes": {
+        "half0": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        },
+        "half1": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        }
+      }
+    },
+    {
+      "particles": [
+        42956185,
+        42943161
+      ],
+      "recombined_max_error_kms": 1.0345502232667059e-11,
+      "meshes": {
+        "half0": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        },
+        "half1": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        }
+      }
+    },
+    {
+      "particles": [
+        42955066,
+        42944280
+      ],
+      "recombined_max_error_kms": 7.901235221652314e-12,
+      "meshes": {
+        "half0": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        },
+        "half1": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        }
+      }
+    },
+    {
+      "particles": [
+        42952544,
+        42946802
+      ],
+      "recombined_max_error_kms": 7.16227077646181e-12,
+      "meshes": {
+        "half0": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        },
+        "half1": {
+          "empty_before_periodic_fill": 0,
+          "fraction_empty": 0.0
+        }
+      }
+    }
+  ],
+  "counts_by_epoch": [
+    [
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1879,
+      1878,
+      1878,
+      1878,
+      1878
+    ],
+    [
+      1920,
+      1920,
+      1920,
+      1920,
+      1920,
+      1920,
+      1920,
+      1920,
+      1920,
+      1920,
+      1919,
+      1919,
+      1919,
+      1919,
+      1919,
+      1919
+    ],
+    [
+      1869,
+      1869,
+      1869,
+      1869,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868,
+      1868
+    ],
+    [
+      1678,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677,
+      1677
+    ],
+    [
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1222,
+      1221,
+      1221,
+      1221
+    ]
+  ],
+  "target": 0.00036593959093921696,
+  "interpretation": "Conditional thinning of one finite realisation. Random assignments are independent at each epoch. All 6,435 complementary partitions share the same 16 host groups. Their distribution is a sensitivity to the host catalogue, not 6,435 independent universes or an external covariance."
+}

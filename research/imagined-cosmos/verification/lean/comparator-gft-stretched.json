@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftStretched",
+ "solution_module": "SolutionGftStretched",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftStretched.invariant_exponents",
+  "ImaginedCosmos.Census.GftStretched.beta_binomial_total",
+  "ImaginedCosmos.Census.GftStretched.beta_binomial_variance",
+  "ImaginedCosmos.Census.GftStretched.linear_phase_cancellation",
+  "ImaginedCosmos.Census.GftStretched.quadratic_phase_coefficient",
+  "ImaginedCosmos.Census.GftStretched.diagonal_excitation_factor",
+  "ImaginedCosmos.Census.GftStretched.laguerre_two_mixture",
+  "ImaginedCosmos.Census.GftStretched.stretched_variance_coefficient"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

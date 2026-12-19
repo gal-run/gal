@@ -1,0 +1,51 @@
+b3ea87c2639a5be9a398193ec4bc93ca8a4a9f61206d2335578104bbb0be7951  planck_mass_variation.py
+968f5d492a243afcc639b0466f3cb685651504fd252dc0be9fa45d48c450c080  planck_mass_variation_checks.py
+2601770aba5b6a76fa66d6b86dac247281aa1b8f3a4fb5529a16738bc4b3c1b1  planck_mass_variation_identities.py
+START 2026-12-01 19:54:42 UTC
+background  Omega_m 0.3150  <rho>/(2 M^2)  today 81.60%  full at a = 0.9273, age 0.8769/H0  (sinh 2x = 4.000000 x)
+background  Omega_m 0.3111  <rho>/(2 M^2)  today 80.29%  full at a = 0.9217, age 0.8744/H0  (sinh 2x = 4.000000 x)
+background  Omega_m 0.3153  <rho>/(2 M^2)  today 81.70%  full at a = 0.9277, age 0.8771/H0  (sinh 2x = 4.000000 x)
+background  Omega_m 0.3080  <rho>/(4 M^2)  today 39.63%  full at a = 0.7133, age 0.6500/H0  (sinh 2x = 3.000000 x)
+background  Omega_m 0.3089  <rho>/(4 M^2)  today 39.78%  full at a = 0.7143, age 0.6504/H0  (sinh 2x = 3.000000 x)
+cell  kappa - kappa_c = 1e-02  t_turn 1.630822  ratio 3.955600511  (ratio - 2) t_turn 3.189236
+cell  kappa - kappa_c = 1e-04  t_turn 2.960240  ratio 2.778910656  (ratio - 2) t_turn 2.305762
+cell  kappa - kappa_c = 1e-06  t_turn 4.289644  ratio 2.479946661  (ratio - 2) t_turn 2.058800
+cell  kappa - kappa_c = 1e-08  t_turn 5.619042  ratio 2.346715667  (ratio - 2) t_turn 1.948210
+cell  kappa - kappa_c = 1e-10  t_turn 6.948440  ratio 2.271379968  (ratio - 2) t_turn 1.885667
+cell  kappa - kappa_c = 1e-12  t_turn 8.277838  ratio 2.222938929  (ratio - 2) t_turn 1.845452
+limit of (ratio - 2) t_turn: 1.660371643
+letter:    Omega_Lambda at y = 1/2 on the critical cell = 0.704387  (a = 1.335659, t = 0.812483)
+precursor: Omega_Lambda = 0.697470, t_max/t0 = 4.00755  (kappa - kappa_c = 0.0107639, expanding branch)
+items 1 and 3 within tolerance: True
+uniform prior on y: Omega_Lambda quantiles {'0.025': 0.0003, '0.16': 0.0596, '0.5': 0.7044, '0.84': 0.9914, '0.975': 1.0} mean 0.58898 P(within 3 sigma of Planck) 0.0241
+quadrature: 160 calls, 0 warnings, largest relative error estimate 7.8e-14
+main-rc=0
+MAIN-END 2026-12-01 19:54:42 UTC
+constraint  flat background, Lambda > 0, up to today         metric +2.225483071  trace +2.225483077  difference -5.82e-09  (by parts -5.82e-09)
+constraint  flat dust, Lambda < 0, whole history             metric -0.000000002  trace +0.000000004  difference -5.76e-09  (by parts -5.78e-09)
+constraint  closed dust, Lambda < 0, whole history           metric +0.666833610  trace +0.666833614  difference -4.48e-09  (by parts -4.11e-09)
+constraint  near-critical cell, Lambda > 0, whole history    metric +1.639844427  trace +1.639844434  difference -7.35e-09  (by parts -5.75e-09)
+constraint: passed True
+eq. 11: critical delta_i 0.00113418618769, Omega_Lambda 0.704386510 against 0.704386510, difference -3.04e-13, passed True
+eq. 11, precursor (added): Omega_Lambda 0.697470081 against 0.697470081, t_max/t0 4.007548
+mpmath  kappa - kappa_c = 1e-2  t_turn 1.630822  ratio - 2 = 1.955600511e+00  (ratio - 2) t_turn = 3.189236
+mpmath  kappa - kappa_c = 1e-4  t_turn 2.960240  ratio - 2 = 7.789106565e-01  (ratio - 2) t_turn = 2.305762
+mpmath  kappa - kappa_c = 1e-6  t_turn 4.289644  ratio - 2 = 4.799466612e-01  (ratio - 2) t_turn = 2.058800
+mpmath  kappa - kappa_c = 1e-8  t_turn 5.619042  ratio - 2 = 3.467156665e-01  (ratio - 2) t_turn = 1.948210
+mpmath  kappa - kappa_c = 1e-10  t_turn 6.948440  ratio - 2 = 2.713799683e-01  (ratio - 2) t_turn = 1.885667
+mpmath  kappa - kappa_c = 1e-12  t_turn 8.277838  ratio - 2 = 2.229389293e-01  (ratio - 2) t_turn = 1.845452
+mpmath  kappa - kappa_c = 1e-20  t_turn 13.595431  ratio - 2 = 1.300697058e-01  (ratio - 2) t_turn = 1.768354
+mpmath  kappa - kappa_c = 1e-30  t_turn 20.242421  ratio - 2 = 8.553222247e-02  (ratio - 2) t_turn = 1.731379
+mpmath  kappa - kappa_c = 1e-40  t_turn 26.889412  ratio - 2 = 6.371530901e-02  (ratio - 2) t_turn = 1.713267
+mpmath  kappa - kappa_c = 1e-50  t_turn 33.536403  ratio - 2 = 5.076623988e-02  (ratio - 2) t_turn = 1.702517
+mpmath  kappa - kappa_c = 1e-60  t_turn 40.183393  ratio - 2 = 4.219152023e-02  (ratio - 2) t_turn = 1.695398
+mpmath: limit 1.660371642576, largest relative difference from the main run 5.11e-15, passed True
+all passed: True
+checks-rc=0
+CHECKS-END 2026-12-01 19:54:51 UTC
+identities-rc=0
+67. eq. 11 is the cell equation b'' = -1/(2b^2) + b with b = y a: ok
+68. check 1: a^3 R = 4 u u'' + (4/3) u'^2 + 6 k u^(2/3) with u = a^(3/2): ok
+68 identities, all ok
+END 2026-12-01 19:54:56 UTC
+pmv-run-done

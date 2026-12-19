@@ -1,0 +1,103 @@
+{
+  "Lambda_lP_squared": 2.846e-122,
+  "rho_over_planck_density": 1.1323874200988354e-123,
+  "L_mminus2": 1.0894696414021826e-52,
+  "density_length_um": 88.10714371903111,
+  "density_fourth_root_meV": 2.239625211654403,
+  "rho_eV4": 2.515946436784499e-11,
+  "rho_J_m3": 5.246290976136052e-10,
+  "particle_radius_m": 4.365490997657349e+26,
+  "observer_lengths": [
+    {
+      "m": 1,
+      "decades_above_Planck": 34.79149011858855,
+      "decades_below_horizon": 26.640033096971962
+    },
+    {
+      "m": 1e-10,
+      "decades_above_Planck": 24.79149011858855,
+      "decades_below_horizon": 36.64003309697196
+    },
+    {
+      "m": 0.0001,
+      "decades_above_Planck": 30.79149011858855,
+      "decades_below_horizon": 30.640033096971962
+    },
+    {
+      "m": 8.39984919651459e-05,
+      "decades_above_Planck": 30.715761607780255,
+      "decades_below_horizon": 30.715761607780255
+    }
+  ],
+  "horizon_definitions": {
+    "particle_horizon": {
+      "radius_m": 4.365490997657349e+26,
+      "midpoint_um": 83.9984919651459
+    },
+    "Hubble_radius": {
+      "radius_m": 1.3733118568153092e+26,
+      "midpoint_um": 47.11286613163147
+    },
+    "future_event_horizon": {
+      "radius_m": 1.5791760353737807e+26,
+      "midpoint_um": 50.52079931130395
+    },
+    "de_Sitter_curvature_radius": {
+      "radius_m": 1.659407546855757e+26,
+      "midpoint_um": 51.78827806215757
+    }
+  },
+  "epochs": [
+    {
+      "a": 0.01,
+      "particle_radius_Gly": 0.04361978527765939,
+      "midpoint_um": 2.5826112434814865,
+      "midpoint_over_density_length": 0.029312166238384632
+    },
+    {
+      "a": 0.1,
+      "particle_radius_Gly": 1.5487949928365419,
+      "midpoint_um": 15.389136211504194,
+      "midpoint_over_density_length": 0.174663887193748
+    },
+    {
+      "a": 0.5,
+      "particle_radius_Gly": 17.523121869004115,
+      "midpoint_um": 51.76342644038487,
+      "midpoint_over_density_length": 0.5875054422993852
+    },
+    {
+      "a": 1,
+      "particle_radius_Gly": 46.14327625450769,
+      "midpoint_um": 83.9984919651459,
+      "midpoint_over_density_length": 0.9533675524996307
+    },
+    {
+      "a": 1.0759376861433654,
+      "particle_radius_Gly": 50.767723959933484,
+      "midpoint_um": 88.1071437190311,
+      "midpoint_over_density_length": 0.9999999999999999
+    },
+    {
+      "a": 2,
+      "particle_radius_Gly": 108.24981453614178,
+      "midpoint_um": 128.6562403752403,
+      "midpoint_over_density_length": 1.4602248460751155
+    },
+    {
+      "a": 5,
+      "particle_radius_Gly": 296.64017431110807,
+      "midpoint_um": 212.97678142291952,
+      "midpoint_over_density_length": 2.417247596881484
+    }
+  ],
+  "equality_scale_factor": 1.0759376861433654,
+  "independent_horizon_relative_error": 0.0,
+  "lab_observation": {
+    "lee_min_separation_um": 52.0,
+    "lee_alpha_one_upper_range_um_95": 38.6,
+    "cassini_gamma_minus_one": 2.1000000000000002e-05,
+    "cassini_sigma": 2.3e-05
+  },
+  "note": "Cosmological constant branch of flat LCDM, fixed 3-component background, approximate relativistic species. Time and observer changes are conditional thought experiments; absolute magnitudes on a linear ruler are a different comparison."
+}

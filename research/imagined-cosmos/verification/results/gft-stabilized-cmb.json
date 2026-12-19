@@ -1,0 +1,355 @@
+{
+  "fits": {
+    "bao-only": {
+      "constant": {
+        "H0": 68.35836993432909,
+        "chi2": 15.048614929912723,
+        "chi2_parts": {
+          "BAO": 11.445351039492273,
+          "CMB": 3.6032638904204504
+        },
+        "drag_horizon": 147.75153519477382,
+        "early_dark_fraction_at_last_scattering": 1.3578491313469094e-09,
+        "local_cpl_slope": -0.0,
+        "octic_fraction_today": 0.0,
+        "omega_b": 0.022408603105831836,
+        "omega_bc": 0.13980753121076803,
+        "physical_dark_density_today": 0.3267957648991532,
+        "theta_star": 0.01041279779819981,
+        "w0": -1.0
+      },
+      "cpl": {
+        "H0": 63.73665679608196,
+        "chi2": 7.103099043887463,
+        "chi2_parts": {
+          "BAO": 7.056205976911124,
+          "CMB": 0.04689306697633871
+        },
+        "drag_horizon": 147.35074099659758,
+        "early_dark_fraction_at_last_scattering": 1.9356852043896684e-17,
+        "omega_b": 0.022247721259859025,
+        "omega_bc": 0.14182593420972758,
+        "physical_dark_density_today": 0.263726829846489,
+        "theta_star": 0.010410617458019357,
+        "w0": -0.44791928989110147,
+        "wa": -1.635846238543793
+      },
+      "cpl_gain": 7.945515886025261,
+      "octic": {
+        "H0": 68.1646503318839,
+        "chi2": 15.034790489863465,
+        "chi2_parts": {
+          "BAO": 11.257370971340034,
+          "CMB": 3.77741951852343
+        },
+        "drag_horizon": 147.76217870083934,
+        "early_dark_fraction_at_last_scattering": 1.3683843505222654e-09,
+        "local_cpl_slope": -0.04715809305374156,
+        "octic_fraction_today": 0.015243772279605584,
+        "omega_b": 0.02241318539710736,
+        "omega_bc": 0.13975326791285478,
+        "physical_dark_density_today": 0.32420530967600786,
+        "theta_star": 0.010412851833505026,
+        "w0": -0.9845202580593033
+      },
+      "octic_gain": 0.013824440049258868,
+      "quadrature_gain_error": 4.235865258550575e-08,
+      "recombination_redshift_shift_variations": [
+        {
+          "cpl_gain": 8.052359986890089,
+          "octic_gain": 0.012263063216380488,
+          "z_star_shift": -0.1
+        },
+        {
+          "cpl_gain": 7.8392272125301234,
+          "octic_gain": 0.015481259797073932,
+          "z_star_shift": 0.1
+        }
+      ]
+    },
+    "desdovekie": {
+      "constant": {
+        "H0": 68.21609828683185,
+        "chi2": 1650.1562641136318,
+        "chi2_parts": {
+          "BAO": 12.524398424039118,
+          "CMB": 2.761944289757712,
+          "SN": 1634.869921399835
+        },
+        "drag_horizon": 147.69858793144965,
+        "early_dark_fraction_at_last_scattering": 1.3462792950917948e-09,
+        "local_cpl_slope": -0.0,
+        "octic_fraction_today": 0.0,
+        "omega_b": 0.02238146365853086,
+        "omega_bc": 0.14009156184352423,
+        "physical_dark_density_today": 0.32456866680640867,
+        "theta_star": 0.010412565066802075,
+        "w0": -1.0
+      },
+      "cpl": {
+        "H0": 67.33029780131994,
+        "chi2": 1639.4230159379279,
+        "chi2_parts": {
+          "BAO": 9.433062945946661,
+          "CMB": 0.5047983562855315,
+          "SN": 1629.4851546356956
+        },
+        "drag_horizon": 147.46891057116474,
+        "early_dark_fraction_at_last_scattering": 5.509871201511065e-13,
+        "omega_b": 0.022294496406396913,
+        "omega_bc": 0.14123047641426537,
+        "physical_dark_density_today": 0.3114230458892399,
+        "theta_star": 0.010411275052381428,
+        "w0": -0.8210632492962332,
+        "wa": -0.6397802650814524
+      },
+      "cpl_gain": 10.73324817570392,
+      "octic": {
+        "H0": 67.15408952618421,
+        "chi2": 1645.370759818002,
+        "chi2_parts": {
+          "BAO": 10.641854969044415,
+          "CMB": 4.769097896574912,
+          "SN": 1629.9598069523827
+        },
+        "drag_horizon": 147.81861781421784,
+        "early_dark_fraction_at_last_scattering": 1.423727582640542e-09,
+        "local_cpl_slope": -0.3305521871011741,
+        "octic_fraction_today": 0.09103582175639104,
+        "omega_b": 0.022437485987628597,
+        "omega_bc": 0.13946580791250063,
+        "physical_dark_density_today": 0.3108179881986384,
+        "theta_star": 0.010413137228006328,
+        "w0": -0.8998466342949846
+      },
+      "octic_gain": 4.785504295629835,
+      "quadrature_gain_error": 3.1305944503401406e-08,
+      "recombination_redshift_shift_variations": [
+        {
+          "cpl_gain": 10.81036800100378,
+          "octic_gain": 4.7812241238066235,
+          "z_star_shift": -0.1
+        },
+        {
+          "cpl_gain": 10.656508262620264,
+          "octic_gain": 4.789809495864347,
+          "z_star_shift": 0.1
+        }
+      ]
+    },
+    "desy5": {
+      "constant": {
+        "H0": 68.14507631288063,
+        "chi2": 1664.5411340518021,
+        "chi2_parts": {
+          "BAO": 13.197281073580806,
+          "CMB": 2.386029736231103,
+          "SN": 1648.9578232419901
+        },
+        "drag_horizon": 147.67217032705165,
+        "early_dark_fraction_at_last_scattering": 1.3405211990164157e-09,
+        "local_cpl_slope": -0.0,
+        "octic_fraction_today": 0.0,
+        "omega_b": 0.022367877031126568,
+        "omega_bc": 0.14023359916879238,
+        "physical_dark_density_today": 0.3234581655021027,
+        "theta_star": 0.010412448576452373,
+        "w0": -1.0
+      },
+      "cpl": {
+        "H0": 66.73676459581517,
+        "chi2": 1646.6207102429205,
+        "chi2_parts": {
+          "BAO": 8.66351346819795,
+          "CMB": 0.43061661279609376,
+          "SN": 1637.5265801619264
+        },
+        "drag_horizon": 147.45593413501524,
+        "early_dark_fraction_at_last_scattering": 1.4662321567015142e-13,
+        "omega_b": 0.02228942962924278,
+        "omega_bc": 0.14129554082668722,
+        "physical_dark_density_today": 0.3034006561471004,
+        "theta_star": 0.010411202629135332,
+        "w0": -0.7665773878242549,
+        "wa": -0.7754705093732196
+      },
+      "cpl_gain": 17.92042380888165,
+      "octic": {
+        "H0": 66.50400279893734,
+        "chi2": 1653.8663268126923,
+        "chi2_parts": {
+          "BAO": 10.69915955881378,
+          "CMB": 5.332191156513358,
+          "SN": 1637.8349760973651
+        },
+        "drag_horizon": 147.8484049118095,
+        "early_dark_fraction_at_last_scattering": 1.4573190296861378e-09,
+        "local_cpl_slope": -0.5444678178934765,
+        "octic_fraction_today": 0.13560494039754042,
+        "omega_b": 0.022449817146683492,
+        "omega_bc": 0.13931585528031487,
+        "physical_dark_density_today": 0.30227900564985405,
+        "theta_star": 0.01041329136161261,
+        "w0": -0.8431215693667824
+      },
+      "octic_gain": 10.674807239109896,
+      "quadrature_gain_error": 3.4653112379601225e-08,
+      "recombination_redshift_shift_variations": [
+        {
+          "cpl_gain": 18.004355601505722,
+          "octic_gain": 10.667509711900948,
+          "z_star_shift": -0.1
+        },
+        {
+          "cpl_gain": 17.836860966697486,
+          "octic_gain": 10.68214088456648,
+          "z_star_shift": 0.1
+        }
+      ]
+    },
+    "pantheonplus": {
+      "constant": {
+        "H0": 68.25234063581084,
+        "chi2": 1420.83756843946,
+        "chi2_parts": {
+          "BAO": 12.215498507678843,
+          "CMB": 2.965105573967557,
+          "SN": 1405.6569643578136
+        },
+        "drag_horizon": 147.71207215538814,
+        "early_dark_fraction_at_last_scattering": 1.3492221400212112e-09,
+        "local_cpl_slope": -0.0,
+        "octic_fraction_today": 0.0,
+        "omega_b": 0.02238838702890987,
+        "omega_bc": 0.14001914482721967,
+        "physical_dark_density_today": 0.3251356775015184,
+        "theta_star": 0.010412624432566164,
+        "w0": -1.0
+      },
+      "cpl": {
+        "H0": 67.49768781072076,
+        "chi2": 1413.3094179701104,
+        "chi2_parts": {
+          "BAO": 9.538688471957036,
+          "CMB": 0.8040507770016122,
+          "SN": 1402.9666787211518
+        },
+        "drag_horizon": 147.51312997778646,
+        "early_dark_fraction_at_last_scattering": 2.4229920405016873e-12,
+        "omega_b": 0.022312330224774964,
+        "omega_bc": 0.14100712460752,
+        "physical_dark_density_today": 0.3139032834738948,
+        "theta_star": 0.010411516392583768,
+        "w0": -0.853502594689869,
+        "wa": -0.5201146293650717
+      },
+      "cpl_gain": 7.528150469349612,
+      "octic": {
+        "H0": 67.343800340894,
+        "chi2": 1417.8384894107887,
+        "chi2_parts": {
+          "BAO": 10.806085797186372,
+          "CMB": 4.470858853255675,
+          "SN": 1402.5615447603466
+        },
+        "drag_horizon": 147.8025514720939,
+        "early_dark_fraction_at_last_scattering": 1.411576996473016e-09,
+        "local_cpl_slope": -0.2686557130947876,
+        "octic_fraction_today": 0.07639234977007074,
+        "omega_b": 0.02243020007142126,
+        "omega_bc": 0.1395487582788908,
+        "physical_dark_density_today": 0.31328660825859117,
+        "theta_star": 0.010413059350411672,
+        "w0": -0.9172891760358924
+      },
+      "octic_gain": 2.9990790286713036,
+      "quadrature_gain_error": 2.5725739760673605e-08,
+      "recombination_redshift_shift_variations": [
+        {
+          "cpl_gain": 7.592067840962045,
+          "octic_gain": 2.9945150915959857,
+          "z_star_shift": -0.1
+        },
+        {
+          "cpl_gain": 7.464627775001645,
+          "octic_gain": 3.00366343000087,
+          "z_star_shift": 0.1
+        }
+      ]
+    },
+    "union3": {
+      "constant": {
+        "H0": 68.26379672661453,
+        "chi2": 43.47606473619637,
+        "chi2_parts": {
+          "BAO": 12.122696825850069,
+          "CMB": 3.0309140641885803,
+          "SN": 28.32245384615772
+        },
+        "drag_horizon": 147.71633515503396,
+        "early_dark_fraction_at_last_scattering": 1.3501530018186298e-09,
+        "local_cpl_slope": -0.0,
+        "octic_fraction_today": 0.0,
+        "omega_b": 0.022390574000912152,
+        "omega_bc": 0.13999626262046597,
+        "physical_dark_density_today": 0.3253149538348513,
+        "theta_star": 0.010412643185508172,
+        "w0": -1.0
+      },
+      "cpl": {
+        "H0": 65.95711765240733,
+        "chi2": 29.746573991113607,
+        "chi2_parts": {
+          "BAO": 7.8994146928856015,
+          "CMB": 0.2933389617904556,
+          "SN": 21.55382033643755
+        },
+        "drag_horizon": 147.42848647933272,
+        "early_dark_fraction_at_last_scattering": 1.5951948105200373e-14,
+        "omega_b": 0.022278816944027106,
+        "omega_bc": 0.1414329101221298,
+        "physical_dark_density_today": 0.292917848881283,
+        "theta_star": 0.010411048269040117,
+        "w0": -0.6864428919472079,
+        "wa": -0.9902796267792424
+      },
+      "cpl_gain": 13.729490745082764,
+      "octic": {
+        "H0": 66.36208263955578,
+        "chi2": 38.382014050873494,
+        "chi2_parts": {
+          "BAO": 10.764823857967183,
+          "CMB": 5.439551406298309,
+          "SN": 22.177638786608004
+        },
+        "drag_horizon": 147.85396051091587,
+        "early_dark_fraction_at_last_scattering": 1.464354903439239e-09,
+        "local_cpl_slope": -0.5945244985320423,
+        "octic_fraction_today": 0.14490347075643756,
+        "omega_b": 0.022452033791883007,
+        "omega_bc": 0.13928816601260954,
+        "physical_dark_density_today": 0.30042105731537594,
+        "theta_star": 0.010413320775511332,
+        "w0": -0.8305413882516604
+      },
+      "octic_gain": 5.094050685322877,
+      "quadrature_gain_error": 3.5748993099105064e-08,
+      "recombination_redshift_shift_variations": [
+        {
+          "cpl_gain": 13.817633252454371,
+          "octic_gain": 5.080733890119426,
+          "z_star_shift": -0.1
+        },
+        {
+          "cpl_gain": 13.641721420566352,
+          "octic_gain": 5.10740893236872,
+          "z_star_shift": 0.1
+        }
+      ]
+    }
+  },
+  "lcdm_implementation_check": {
+    "drag_ratio": 1.0000000000000002,
+    "theta_ratio": 0.9999999999945378
+  }
+}

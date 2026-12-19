@@ -1,0 +1,73 @@
+{
+  "conservative": {
+    "n_lensing": 48,
+    "n_clustering": 8,
+    "canonical": [
+      0.15999636814786378,
+      0.14346311637953088,
+      0.0926446010313047,
+      0.08522301056032419,
+      0.08340047094359149,
+      0.08295968352057068,
+      0.07344808191266361,
+      0.06056545561762868
+    ],
+    "max_r": 0.15999636814786378,
+    "D_gain_min": 0.9284781443757644,
+    "D_gain_max": 1.0910870924521616,
+    "conditional_gain_max": 1.0130505189523311,
+    "nonzero_cross_entries": 96,
+    "empirical_diagonalized_max": 0.06734680319140249,
+    "finite_930_gaussian_plugin_95": [
+      0.1928209909755139,
+      0.23210613935833616,
+      0.2897584053954817
+    ],
+    "finite_930_zero_cross_95": [
+      0.14313697080210758,
+      0.17149736076566158,
+      0.2137192422528365
+    ],
+    "hartlap_joint": 0.9386437029063509
+  },
+  "fiducial": {
+    "n_lensing": 64,
+    "n_clustering": 16,
+    "canonical": [
+      0.17572551992228078,
+      0.15237676030028532,
+      0.12721873142049148,
+      0.12688282002150028,
+      0.1127947464651436,
+      0.10867359332378206,
+      0.10691632489745051,
+      0.0996379666237404,
+      0.0980145462600196,
+      0.0925946856548504,
+      0.08195391717238545,
+      0.07577902560762041,
+      0.07492450399443266,
+      0.07039651308901382,
+      0.069303951459208,
+      0.06522136472047275
+    ],
+    "max_r": 0.17572551992228078,
+    "D_gain_min": 0.9222465250622717,
+    "D_gain_max": 1.1014481883821452,
+    "conditional_gain_max": 1.0158067642715678,
+    "nonzero_cross_entries": 256,
+    "empirical_diagonalized_max": 0.06734680319140249,
+    "finite_930_gaussian_plugin_95": [
+      0.24359146562038755,
+      0.2789078594781993,
+      0.3236319966588233
+    ],
+    "finite_930_zero_cross_95": [
+      0.19377245441476787,
+      0.2200729186056135,
+      0.2563890504188408
+    ],
+    "hartlap_joint": 0.9128094725511302
+  },
+  "uncertainty": "Published 930 SLICS covariance, including collaboration area and calibration adjustments. Gaussian plug-in and zero-cross simulations are finite-mock sensitivity experiments (600 per cut and null); neither is an empirical interval for the underlying r. The full-precision bound is conditional on the released matrix."
+}

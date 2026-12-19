@@ -1,0 +1,46 @@
+{
+  "cases": [
+    {
+      "script": "bounce_focusing.py",
+      "result": "bounce-thermal-focusing.json",
+      "bytes": 5968,
+      "sha256": "38107e74c7f349af6dfabc976999c2f4410bb74d4b14c9e4c7e69426848a9aa9",
+      "identical_bytes": true
+    },
+    {
+      "script": "bounce_critical.py",
+      "result": "bounce-thermal-critical.json",
+      "bytes": 5345,
+      "sha256": "4b37fd38880faa3e534157de11590ad6015d6157b893ed4d21d8ef4c53d78d12",
+      "identical_bytes": true
+    },
+    {
+      "script": "bounce_scale.py",
+      "result": "bounce-thermal-scale.json",
+      "bytes": 3991,
+      "sha256": "f79aea4a3c8b4bea0f234554faa45db5643505bd7c15879190e41fe568d6ad5d",
+      "identical_bytes": true
+    },
+    {
+      "script": "bounce_maxwell.py",
+      "result": "bounce-thermal-maxwell.json",
+      "bytes": 21225,
+      "sha256": "3d3b09114ed794f52aa46466f6f0779cb53535599429ad5d8ef261d757bd9f19",
+      "identical_bytes": true
+    },
+    {
+      "script": "bounce_species.py",
+      "result": "bounce-thermal-species.json",
+      "bytes": 2318,
+      "sha256": "a3e0157963565a228972c1aa4e999b91e51a8e401d5a0c77fdfe807379be30b5",
+      "identical_bytes": true
+    },
+    {
+      "script": "bounce_regional.py",
+      "result": "bounce-thermal-regional.json",
+      "bytes": 19576,
+      "sha256": "be27bdc51dd74e4b1b141c4952a0ac0d4ca3c71aae54c411c94d80a2fedd49c8",
+      "identical_bytes": true
+    }
+  ]
+}

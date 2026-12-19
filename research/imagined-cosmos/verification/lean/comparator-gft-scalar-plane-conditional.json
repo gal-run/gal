@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftScalarPlaneConditional",
+ "solution_module": "SolutionGftScalarPlaneConditional",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.conditional_area_affine",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.reciprocal_tail_cancellation",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.abel_weighted_prefix",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.radius_lobe_reciprocal_shift",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.fold_trim_balance",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.frequency_power_balance",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.lobe_boundary_phase",
+  "ImaginedCosmos.Census.GftScalarPlaneConditional.lobe_spatial_rescaling"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

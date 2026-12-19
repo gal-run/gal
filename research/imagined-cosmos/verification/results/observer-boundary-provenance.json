@@ -1,0 +1,44 @@
+{
+ "unit": "COSMOS-OBSERVER-BOUNDARY-20261204",
+ "registration": "private record monorepo#5394 comment 7424154503",
+ "amendments": [
+  "private record monorepo#5394 comment 7424266258",
+  "private record monorepo#5394 comment 7424285239",
+  "private record monorepo#5394 comment 7424314834"
+ ],
+ "files": {
+  "observer_boundary.py": "55ebc0e0c016d597c89f7fafc03b12fc55fc1fb705a21edbe97777f23a60057f",
+  "observer_boundary_checks.py": "52a2ce047141299f9f24e8defa8223b9e7e7225619bd0c0ead37e77a95bcc72a",
+  "observer_boundary_identities.py": "567e8c0653f560dcb0d8b4acee00533ca82d025d5b70802a0d6b087b268f73a9",
+  "ObserverBoundary.lean": "77a04412535817981f268033f010e9d539da9d69ca478e9baa40b6b96fb5fee0",
+  "observer_boundary_replay.sh": "aa7dfd56b3f1d2486873f4e69d64d09d974c76b9445e688c14c512ca519633ed"
+ },
+ "runs": {
+  "first": "2026-12-04 21:07:49 UTC, stopped at the first root, no number",
+  "second": "2026-12-04 21:08:33 UTC, main complete, check stopped",
+  "reported": {
+   "start": "2026-12-04 21:09:44 UTC",
+   "main_end": "2026-12-04 21:09:45 UTC",
+   "checks_end": "2026-12-04 21:09:53 UTC",
+   "end": "2026-12-04 21:09:53 UTC"
+  },
+  "lean": {
+   "start": "2026-12-04 21:07:56 UTC",
+   "end": "2026-12-04 21:08:08 UTC",
+   "theorems": 7
+  }
+ },
+ "pre_run_commits": [
+  "7a64e060542c89f04399e3e850813570842f76cf",
+  "577656c9c39f465521b1df63acfe603fc215f4ae",
+  "889ebcf56399d83c467bbed239047257a7e4a998"
+ ],
+ "data": "published Planck 2018 parameter values and the quoted distance-ladder value; no Euclid or DESI data",
+ "paper": {
+  "whitepaper/mono-whitepaper.md": "b9032c0b25329c6a7913da8d4758a65c0306072be29b97090c88c895c3f17dbd",
+  "whitepaper/mono-whitepaper.pdf": "311c02adfa86e1f34d10da7c938ccf7075c743a5a3bc8202d2a54c9dd9a1fd36",
+  "whitepaper/pdf/journal.typ": "af0400d74da4e43d70d15195d362a277f29a0ce92f333aac4bbef9c3c5224e8a",
+  "verification/results/observer-boundary-paper-audit.json": "793066475e92363ab3db6affc3631fe8e69c5f3d5c9af023caeaa0ab8cf30ac7"
+ },
+ "science_commit": "5d27057a8323f41ac2693e41873fe7237d943246"
+}

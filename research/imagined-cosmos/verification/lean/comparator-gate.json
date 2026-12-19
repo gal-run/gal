@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeGate",
+ "solution_module": "SolutionGate",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Gate.gate_log",
+  "ImaginedCosmos.Census.Gate.gate_required",
+  "ImaginedCosmos.Census.Gate.gate_exponent_su3",
+  "ImaginedCosmos.Census.Gate.gate_primary_miss"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

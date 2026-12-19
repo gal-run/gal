@@ -1,0 +1,392 @@
+{
+  "assumptions": "Flat GR, matter plus a constant vacuum density. The H0 and SN shape estimates share supernovae; rectangular error ranges are robustness comparisons, not a joint significance. The light-exchange mass range depends on Majorana phases and neglects other double-beta mechanisms. Direct mass limit figures use the published experiments; no reserved observations enter.",
+  "fixed_spectra": [
+    {
+      "H0_at_SN_central": 862.6853390899757,
+      "H0_min_if_positive_matter": 704.0273518770445,
+      "cubic": 205.7358979227053,
+      "density_interval": [
+        3.908595853763946e-09,
+        4.150057005184799e-09
+      ],
+      "fixed_density_quadratic_residue": -1.292676770987341,
+      "local_density_ratio": 139.5029225011641,
+      "omegaLambda_at_local_H0": 92.9089463857753,
+      "order": "inverted",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": -138.86341957866293,
+      "rho_eV4": 4.011702269126472e-09,
+      "rho_over_cmb_reference": 159.54183368460954,
+      "sector": "MMM"
+    },
+    {
+      "H0_at_SN_central": 457.82461035963496,
+      "H0_min_if_positive_matter": 373.6252761587922,
+      "cubic": 213.67669656094228,
+      "density_interval": [
+        1.1006645313956257e-09,
+        1.1688256454100863e-09
+      ],
+      "fixed_density_quadratic_residue": -1.3425702803183832,
+      "local_density_ratio": 39.28952152036746,
+      "omegaLambda_at_local_H0": 26.166821332564723,
+      "order": "inverted",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": -38.75023199884709,
+      "rho_eV4": 1.1298534812762522e-09,
+      "rho_over_cmb_reference": 44.93326874853138,
+      "sector": "MDM"
+    },
+    {
+      "H0_at_SN_central": 453.1621798685436,
+      "H0_min_if_positive_matter": 369.82032150937573,
+      "cubic": 213.67668427928794,
+      "density_interval": [
+        1.0776788138417765e-09,
+        1.1457736157745433e-09
+      ],
+      "fixed_density_quadratic_residue": -1.3425702031504732,
+      "local_density_ratio": 38.49335681554449,
+      "omegaLambda_at_local_H0": 25.63657563915263,
+      "order": "inverted",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": -37.954863458728944,
+      "rho_eV4": 1.1069580773974549e-09,
+      "rho_over_cmb_reference": 44.02273888546444,
+      "sector": "DMM"
+    },
+    {
+      "H0_at_SN_central": 290.7678943874472,
+      "H0_min_if_positive_matter": 237.2922564238779,
+      "cubic": 219.0393371613587,
+      "density_interval": [
+        4.43553635738173e-10,
+        4.719975859771473e-10
+      ],
+      "fixed_density_quadratic_residue": -1.3762647449466043,
+      "local_density_ratio": 15.8478872936939,
+      "omegaLambda_at_local_H0": 10.554692937600137,
+      "order": "inverted",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": -15.332039406400204,
+      "rho_eV4": 4.557395951073489e-10,
+      "rho_over_cmb_reference": 18.124358640886896,
+      "sector": "DDM"
+    },
+    {
+      "H0_at_SN_central": 119.87159625988775,
+      "H0_min_if_positive_matter": 97.82579888183432,
+      "cubic": 221.20135632536602,
+      "density_interval": [
+        7.174578668720678e-11,
+        8.341676467353471e-11
+      ],
+      "fixed_density_quadratic_residue": -1.389849111991736,
+      "local_density_ratio": 2.6934632117087665,
+      "omegaLambda_at_local_H0": 1.7938464989980385,
+      "order": "normal",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": -2.1907697484970576,
+      "rho_eV4": 7.745624453230051e-11,
+      "rho_over_cmb_reference": 3.0803660027586046,
+      "sector": "MMM"
+    },
+    {
+      "H0_at_SN_central": 81.87725967837159,
+      "H0_min_if_positive_matter": 66.81906797108668,
+      "cubic": 229.37141749397568,
+      "density_interval": [
+        3.2226314629984095e-11,
+        4.0158601767974624e-11
+      ],
+      "fixed_density_quadratic_residue": -1.4411831202851026,
+      "local_density_ratio": 1.2566231867951791,
+      "omegaLambda_at_local_H0": 0.8369110424055892,
+      "order": "normal",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": true,
+      "q0_at_local_H0": -0.7553665636083837,
+      "rho_eV4": 3.6136863655032684e-11,
+      "rho_over_cmb_reference": 1.4371309494984057,
+      "sector": "MMD"
+    },
+    {
+      "H0_at_SN_central": 26.4590350608784,
+      "H0_min_if_positive_matter": 21.592907104208077,
+      "cubic": 205.9877438459287,
+      "density_interval": [
+        3.3703808267095013e-12,
+        4.180217292137854e-12
+      ],
+      "fixed_density_quadratic_residue": -1.2942591655918114,
+      "local_density_ratio": 0.13122798929077711,
+      "omegaLambda_at_local_H0": 0.08739784086765755,
+      "order": "normal",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": 0.3689032386985137,
+      "rho_eV4": 3.773739022609522e-12,
+      "rho_over_cmb_reference": 0.1500782468698473,
+      "sector": "MDM"
+    },
+    {
+      "H0_at_SN_central": 26.424660256169474,
+      "H0_min_if_positive_matter": 21.56485423065856,
+      "cubic": 206.239659288014,
+      "density_interval": [
+        3.3599816130964733e-12,
+        4.1707994746144366e-12
+      ],
+      "fixed_density_quadratic_residue": -1.2958419969961734,
+      "local_density_ratio": 0.13088723564987992,
+      "omegaLambda_at_local_H0": 0.08717089894282003,
+      "order": "normal",
+      "overlaps_local_1sigma_rectangle": false,
+      "overlaps_local_3sigma_rectangle": false,
+      "q0_at_local_H0": 0.36924365158577,
+      "rho_eV4": 3.7639399293010005e-12,
+      "rho_over_cmb_reference": 0.14968854563829792,
+      "sector": "MDD"
+    }
+  ],
+  "inverse_targets": [
+    {
+      "m0_eV": 0.0045237450582790405,
+      "m_beta_eV": 0.04894219266171728,
+      "mbb_eV": [
+        0.018152256501972684,
+        0.04839615038096296
+      ],
+      "order": "inverted",
+      "sampled_beta": [
+        0.048604695597371725,
+        0.04939836786472641
+      ],
+      "sampled_mbb": [
+        0.018017841480016006,
+        0.04884631831829714
+      ],
+      "second_order": -1.4625551701405461,
+      "sector": "MMD",
+      "sum_eV": 0.10377739026072018,
+      "turnaround_Gyr": 8.677898512942402
+    },
+    {
+      "m0_eV": 0.005273475823053543,
+      "m_beta_eV": 0.049017175565720626,
+      "mbb_eV": [
+        0.03332454916548221,
+        0.03332454916548221
+      ],
+      "order": "inverted",
+      "sampled_beta": [
+        0.04867073617401269,
+        0.049489515884836965
+      ],
+      "sampled_mbb": [
+        0.033084718960326394,
+        0.03365031240411762
+      ],
+      "second_order": -1.4748111878518846,
+      "sector": "MDD",
+      "sum_eV": 0.10467502961163277,
+      "turnaround_Gyr": 7.61761600904765
+    },
+    {
+      "m0_eV": 0.005281431289990332,
+      "m_beta_eV": 0.049018032086725366,
+      "mbb_eV": [
+        0.015144395041973477,
+        0.015144395041973477
+      ],
+      "order": "inverted",
+      "sampled_beta": [
+        0.04867140753525741,
+        0.04949071014604789
+      ],
+      "sampled_mbb": [
+        0.015042258468276759,
+        0.015284562391386248
+      ],
+      "second_order": -1.4740216412810505,
+      "sector": "DMD",
+      "sum_eV": 0.10468467465656606,
+      "turnaround_Gyr": 7.644385883494393
+    },
+    {
+      "m0_eV": 0.006009175823564374,
+      "m_beta_eV": 0.049101773361690915,
+      "mbb_eV": [
+        0,
+        0.0
+      ],
+      "order": "inverted",
+      "sampled_beta": [
+        0.04874540309776718,
+        0.049592203101526906
+      ],
+      "sampled_mbb": [
+        0,
+        0.0
+      ],
+      "second_order": -1.4810816575977714,
+      "sector": "DDD",
+      "sum_eV": 0.10557761153290268,
+      "turnaround_Gyr": 6.838496748725433
+    },
+    {
+      "m0_eV": 0.005938990359899818,
+      "m_beta_eV": 0.010615810940993104,
+      "mbb_eV": [
+        0.0029116092773498374,
+        0.005114393014711478
+      ],
+      "order": "normal",
+      "sampled_beta": [
+        0.010215381149022451,
+        0.011268177999588153
+      ],
+      "sampled_mbb": [
+        0.002411875820114687,
+        0.00584570672963358
+      ],
+      "second_order": -1.2760251014507489,
+      "sector": "MDM",
+      "sum_eV": 0.0668411263853389,
+      "turnaround_Gyr": 15.98831158184516
+    },
+    {
+      "m0_eV": 0.0060187591061041795,
+      "m_beta_eV": 0.010660642411095024,
+      "mbb_eV": [
+        0.004066901228458293,
+        0.004066901228458293
+      ],
+      "order": "normal",
+      "sampled_beta": [
+        0.01024575339649121,
+        0.011345496207341488
+      ],
+      "sampled_mbb": [
+        0.0035567652914881755,
+        0.004829985956905809
+      ],
+      "second_order": -1.290516534005964,
+      "sector": "MDD",
+      "sum_eV": 0.0669756762882612,
+      "turnaround_Gyr": 15.624337388555155
+    },
+    {
+      "m0_eV": 0.0076337794021550665,
+      "m_beta_eV": 0.011648966623726453,
+      "mbb_eV": [
+        0.0023851764362518143,
+        0.004597911156835996
+      ],
+      "order": "normal",
+      "sampled_beta": [
+        0.011263083123527215,
+        0.012264647396222478
+      ],
+      "sampled_mbb": [
+        0.002257936843719174,
+        0.004796667174487676
+      ],
+      "second_order": -1.2730651972206515,
+      "sector": "DMM",
+      "sum_eV": 0.06980703284119741,
+      "turnaround_Gyr": 16.189737632883368
+    },
+    {
+      "m0_eV": 0.007692661341636465,
+      "m_beta_eV": 0.011687637655105247,
+      "mbb_eV": [
+        0.0035033451069973404,
+        0.0035033451069973404
+      ],
+      "order": "normal",
+      "sampled_beta": [
+        0.011288638814128586,
+        0.012332986856113658
+      ],
+      "sampled_mbb": [
+        0.003378037929381077,
+        0.003702788445202677
+      ],
+      "second_order": -1.2868202834862854,
+      "sector": "DMD",
+      "sum_eV": 0.06991384634437289,
+      "turnaround_Gyr": 15.845376504911096
+    },
+    {
+      "m0_eV": 0.010292581325362147,
+      "m_beta_eV": 0.013541088057431705,
+      "mbb_eV": [
+        0.0011166061214308365,
+        0.0011166061214308365
+      ],
+      "order": "normal",
+      "sampled_beta": [
+        0.0129703212669095,
+        0.014450987268398701
+      ],
+      "sampled_mbb": [
+        0.0011068845861848613,
+        0.0011304818194222503
+      ],
+      "second_order": -1.3013076856306773,
+      "sector": "DDM",
+      "sum_eV": 0.07484120330530407,
+      "turnaround_Gyr": 13.42191585036198
+    },
+    {
+      "m0_eV": 0.010340691124956596,
+      "m_beta_eV": 0.013577692306930587,
+      "mbb_eV": [
+        0,
+        0.0
+      ],
+      "order": "normal",
+      "sampled_beta": [
+        0.012994419171036426,
+        0.014515846875277473
+      ],
+      "sampled_mbb": [
+        0,
+        0.0
+      ],
+      "second_order": -1.3074888589305533,
+      "sector": "DDD",
+      "sum_eV": 0.07493587357428891,
+      "turnaround_Gyr": 13.268716434040126
+    }
+  ],
+  "late_universe": {
+    "central": 2.875711990258122e-11,
+    "rectangle_1": [
+      2.7188774247916258e-11,
+      3.0381392753986197e-11
+    ],
+    "rectangle_3": [
+      2.4216082715762807e-11,
+      3.380150186005967e-11
+    ]
+  },
+  "plateau": {
+    "C_lower": "[0.099662270931844 +/- 4.44e-16]",
+    "DF_over_h4_lower": "[0.398649074158803 +/- 6.52e-16]",
+    "range_eV": [
+      1,
+      10000
+    ],
+    "weak_DF_over_h4_upper": 5.8318935e-13,
+    "weak_F_over_h4_upper": 9.331029599999999e-14
+  },
+  "smallest_absolute_inverted_beta": 0.048604695597371725,
+  "smallest_absolute_normal_beta": 0.010215381149022451
+}

@@ -1,0 +1,366 @@
+{
+  "cases": [
+    {
+      "charged_radians_mass": 7.31162681266863,
+      "conformal_depth": 2.008836336107287,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 1.452458027187974e-15,
+          "minimum_vacuum_divided_modulus": 0.34870751859227433,
+          "pressure_minus_return_response": 0.7372401210935021,
+          "spacing_halving_change": 1.209543576408123e-11
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 4.449557262054371e-16,
+          "minimum_vacuum_divided_modulus": 0.9520424105109193,
+          "pressure_minus_return_response": 0.7172979314518588,
+          "spacing_halving_change": 5.565425897913201e-11
+        }
+      },
+      "mass_over_H": 4,
+      "same_incoming_inclusive": 0.9926364570795815,
+      "short_window": null,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 21.93488043800589,
+      "conformal_depth": 2.0743657339032873,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 3.1298969151056443e-15,
+          "minimum_vacuum_divided_modulus": 0.39153376754553754,
+          "pressure_minus_return_response": 0.9718678301149913,
+          "spacing_halving_change": 2.623290473735551e-11
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 7.108895957933346e-16,
+          "minimum_vacuum_divided_modulus": 0.9933713812027374,
+          "pressure_minus_return_response": 0.9708068880179869,
+          "spacing_halving_change": 2.5154767158142022e-11
+        }
+      },
+      "mass_over_H": 12,
+      "same_incoming_inclusive": 1.0005108338270718,
+      "short_window": null,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 65.80464131401767,
+      "conformal_depth": 2.0816973593759216,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 7.816041058999314e-16,
+          "minimum_vacuum_divided_modulus": 0.3916695573295245,
+          "pressure_minus_return_response": 0.996885278662533,
+          "spacing_halving_change": 9.234035758254322e-11
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 4.002966042486721e-16,
+          "minimum_vacuum_divided_modulus": 0.999183472830133,
+          "pressure_minus_return_response": 0.996781332189075,
+          "spacing_halving_change": 9.265410660930229e-11
+        }
+      },
+      "mass_over_H": 36,
+      "same_incoming_inclusive": 1.0000721254454008,
+      "short_window": null,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 197.413923942053,
+      "conformal_depth": 2.082516103080972,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 2.0104684502957663e-14,
+          "minimum_vacuum_divided_modulus": 0.39515809081854447,
+          "pressure_minus_return_response": 0.9996540590707462,
+          "spacing_halving_change": 7.438349935995348e-11
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 2.2887833992611187e-16,
+          "minimum_vacuum_divided_modulus": 0.9999055686374345,
+          "pressure_minus_return_response": 0.9996427084950452,
+          "spacing_halving_change": 7.425171588693047e-11
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": 1.0000082342486982,
+      "short_window": null,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 197.413923942053,
+      "conformal_depth": 0.004341856136725466,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 2.482534153247273e-16,
+          "minimum_vacuum_divided_modulus": 0.9999992324814115,
+          "pressure_minus_return_response": -1.9608835627402725,
+          "spacing_halving_change": 2.041045110701134e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 2.3714374201337736e-16,
+          "minimum_vacuum_divided_modulus": 0.9999915907224349,
+          "pressure_minus_return_response": -1.9658014439717444,
+          "spacing_halving_change": 1.7452195244516133e-10
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": -1.9608410128421438,
+      "short_window": 0.3,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 197.413923942053,
+      "conformal_depth": 0.039076705230529196,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 2.482534153247273e-16,
+          "minimum_vacuum_divided_modulus": 0.9991022199453565,
+          "pressure_minus_return_response": -0.18096940945149603,
+          "spacing_halving_change": 6.856994139159411e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 4.577566798522237e-16,
+          "minimum_vacuum_divided_modulus": 0.9999055732989063,
+          "pressure_minus_return_response": -0.19046367560168276,
+          "spacing_halving_change": 6.710292044243005e-10
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": -0.1669790052242467,
+      "short_window": 2.7,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 197.413923942053,
+      "conformal_depth": 0.11578283031267908,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 8.671119018262734e-16,
+          "minimum_vacuum_divided_modulus": 0.9934111552641931,
+          "pressure_minus_return_response": 0.8651886665234545,
+          "spacing_halving_change": 3.7198155666828825e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 6.473657049138938e-16,
+          "minimum_vacuum_divided_modulus": 0.9999056622235674,
+          "pressure_minus_return_response": 0.8649953051747085,
+          "spacing_halving_change": 3.7229042071373897e-10
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": 0.874905090062125,
+      "short_window": 8.0,
+      "vacuum": 0.04
+    },
+    {
+      "charged_radians_mass": 7.590776419295645,
+      "conformal_depth": 1.671719880124538,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 5.816657516807273e-14,
+          "minimum_vacuum_divided_modulus": 0.3881775686433458,
+          "pressure_minus_return_response": 0.6565691029485186,
+          "spacing_halving_change": 1.006391636693138e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 5.055173512955352e-15,
+          "minimum_vacuum_divided_modulus": 0.95050463912076,
+          "pressure_minus_return_response": 0.6372524360735023,
+          "spacing_halving_change": 1.163060758813117e-10
+        }
+      },
+      "mass_over_H": 4,
+      "same_incoming_inclusive": 0.9761287624851752,
+      "short_window": null,
+      "vacuum": 0.3
+    },
+    {
+      "charged_radians_mass": 22.772329257886938,
+      "conformal_depth": 1.7135557138219333,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 2.482534153247273e-16,
+          "minimum_vacuum_divided_modulus": 0.376119566181281,
+          "pressure_minus_return_response": 0.9619063830556388,
+          "spacing_halving_change": 3.831823747191265e-12
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 5.811463456374355e-15,
+          "minimum_vacuum_divided_modulus": 0.9932976092220319,
+          "pressure_minus_return_response": 0.9613185262325338,
+          "spacing_halving_change": 1.6897594434794883e-12
+        }
+      },
+      "mass_over_H": 12,
+      "same_incoming_inclusive": 0.99857394394711,
+      "short_window": null,
+      "vacuum": 0.3
+    },
+    {
+      "charged_radians_mass": 68.31698777366081,
+      "conformal_depth": 1.718357350124981,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 1.8906416838689214e-15,
+          "minimum_vacuum_divided_modulus": 0.39544827367858576,
+          "pressure_minus_return_response": 0.99576517369447,
+          "spacing_halving_change": 3.719180519112797e-11
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 3.1294949997080952e-15,
+          "minimum_vacuum_divided_modulus": 0.9991800271752597,
+          "pressure_minus_return_response": 0.9957252572278859,
+          "spacing_halving_change": 3.719002883428857e-11
+        }
+      },
+      "mass_over_H": 36,
+      "same_incoming_inclusive": 0.9998629938884656,
+      "short_window": null,
+      "vacuum": 0.3
+    },
+    {
+      "charged_radians_mass": 204.95096332098242,
+      "conformal_depth": 1.7188899753036329,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 4.613190423717512e-16,
+          "minimum_vacuum_divided_modulus": 0.3980952134147273,
+          "pressure_minus_return_response": 0.999529437905712,
+          "spacing_halving_change": 1.8791301847898012e-11
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 2.482534153247273e-16,
+          "minimum_vacuum_divided_modulus": 0.9999054249201826,
+          "pressure_minus_return_response": 0.9995253544004187,
+          "spacing_halving_change": 1.8661627798621794e-11
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": 0.9999850831535636,
+      "short_window": null,
+      "vacuum": 0.3
+    },
+    {
+      "charged_radians_mass": 204.95096332098242,
+      "conformal_depth": 0.004182185061508832,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 6.280369834735101e-16,
+          "minimum_vacuum_divided_modulus": 0.9999992323283818,
+          "pressure_minus_return_response": -1.9608833954964673,
+          "spacing_halving_change": 1.71895830902713e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 6.473657049138938e-16,
+          "minimum_vacuum_divided_modulus": 0.9999915882185777,
+          "pressure_minus_return_response": -1.965801641450297,
+          "spacing_halving_change": 2.2754376161060463e-10
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": -1.9608408421499124,
+      "short_window": 0.3,
+      "vacuum": 0.3
+    },
+    {
+      "charged_radians_mass": 204.95096332098242,
+      "conformal_depth": 0.03763966555357949,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 7.108895957933346e-16,
+          "minimum_vacuum_divided_modulus": 0.9991000963092723,
+          "pressure_minus_return_response": -0.1809583449420317,
+          "spacing_halving_change": 6.364455351626219e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 3.608224830031759e-16,
+          "minimum_vacuum_divided_modulus": 0.9999054278516714,
+          "pressure_minus_return_response": -0.19045493114527026,
+          "spacing_halving_change": 6.460087742521381e-10
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": -0.16695729694180622,
+      "short_window": 2.7,
+      "vacuum": 0.3
+    },
+    {
+      "charged_radians_mass": 204.95096332098242,
+      "conformal_depth": 0.11152493497356886,
+      "detectors": {
+        "inherited": {
+          "maximum_radial_integral_error": 7.108895957933346e-16,
+          "minimum_vacuum_divided_modulus": 0.9933590209623309,
+          "pressure_minus_return_response": 0.8652068040324539,
+          "spacing_halving_change": 4.722633395459752e-10
+        },
+        "reference_instantaneous": {
+          "maximum_radial_integral_error": 2.3714374201337736e-16,
+          "minimum_vacuum_divided_modulus": 0.999905520409741,
+          "pressure_minus_return_response": 0.8650144505525311,
+          "spacing_halving_change": 4.858518032335724e-10
+        }
+      },
+      "mass_over_H": 108,
+      "same_incoming_inclusive": 0.8749346495416055,
+      "short_window": 8.0,
+      "vacuum": 0.3
+    }
+  ],
+  "count": 14,
+  "full_cone_ranges": {
+    "inherited": [
+      0.6565691029485186,
+      0.9996540590707462
+    ],
+    "reference_instantaneous": [
+      0.6372524360735023,
+      0.9996427084950452
+    ]
+  },
+  "high_mass_full_cone_ranges": {
+    "inherited": [
+      0.999529437905712,
+      0.9996540590707462
+    ],
+    "reference_instantaneous": [
+      0.9995253544004187,
+      0.9996427084950452
+    ]
+  },
+  "max_radial_error": 5.816657516807273e-14,
+  "short_window_ranges": {
+    "0.3": {
+      "inherited": [
+        -1.9608835627402725,
+        -1.9608833954964673
+      ],
+      "reference_instantaneous": [
+        -1.965801641450297,
+        -1.9658014439717444
+      ]
+    },
+    "2.7": {
+      "inherited": [
+        -0.18096940945149603,
+        -0.1809583449420317
+      ],
+      "reference_instantaneous": [
+        -0.19046367560168276,
+        -0.19045493114527026
+      ]
+    },
+    "8.0": {
+      "inherited": [
+        0.8651886665234545,
+        0.8652068040324539
+      ],
+      "reference_instantaneous": [
+        0.8649953051747085,
+        0.8650144505525311
+      ]
+    }
+  }
+}

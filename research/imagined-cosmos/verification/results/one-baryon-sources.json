@@ -1,0 +1,35 @@
+{
+  "published_tables": [
+    {
+      "printed_page": 3,
+      "values_A_J_D_dipole_then_z": [
+        [
+          1.011,
+          0.037
+        ],
+        [
+          0.506,
+          0.025
+        ],
+        [
+          -3.87,
+          0.97
+        ],
+        [
+          1.079,
+          0.044
+        ],
+        [
+          0.52,
+          0.055
+        ],
+        [
+          -3.35,
+          0.58
+        ]
+      ]
+    }
+  ],
+  "six_central_values_and_errors_match_author_archive": true,
+  "source_pdf_sha256": "c0ffedc47ba93e14bac288d5a921114a129ab7ee8b1f0e6ca1d5a91dad8a66e2"
+}

@@ -1,0 +1,68 @@
+{
+  "concepts": {
+    "framework": {
+      "label": "Theory or framework",
+      "definition": "A general set of principles and equations that can describe many systems.",
+      "example": "Group field theory provides a mathematical framework for quantum geometry."
+    },
+    "family": {
+      "label": "Model family",
+      "definition": "A group of related models that share a mechanism or mathematical form.",
+      "example": "Condensate cosmologies form a family of models built within group field theory."
+    },
+    "model": {
+      "label": "Model",
+      "definition": "A specific choice of equations, assumptions, parameters, and observables.",
+      "example": "The Neutral Sextic Condensate Model specifies how a condensate and selected fluctuations evolve."
+    },
+    "mechanism": {
+      "label": "Proposed mechanism",
+      "definition": "A physical process proposed to explain a phenomenon. A specified mechanism can generate testable hypotheses.",
+      "example": "The condensate proposal attributes acceleration to interactions between quanta of geometry."
+    },
+    "formula": {
+      "label": "Proposed formula",
+      "definition": "A closed-form expression proposed to reproduce a measured value, with no physical process behind it. A numerical match alone is not evidence.",
+      "example": "Beck's electron formula gives a vacuum energy density of 4.096 GeV/m³ from electron constants, with no free number."
+    },
+    "alternative": {
+      "label": "Observational alternative",
+      "definition": "A model built to reproduce what is already observed (here, the ΛCDM expansion history), so it can be tested only where it predicts something else, such as the growth of structure, lensing or local gravity.",
+      "example": "Deser and Woodard's nonlocal gravity reproduces the ΛCDM expansion by construction; census rows 45 to 47 test its growth, lensing and screening."
+    },
+    "measure": {
+      "label": "Statistical prediction (landscape measure)",
+      "definition": "A probability distribution for a constant over many possible universes, under a stated weighting (the measure). It can make the observed value typical or atypical; it does not derive the value.",
+      "example": "The Causal Entropic Principle weights each vacuum energy by the entropy produced inside a causal diamond."
+    },
+    "hypothesis": {
+      "label": "Hypothesis",
+      "definition": "A testable claim about a model, a physical mechanism, or the universe.",
+      "example": "The condensate dynamics could explain the observed acceleration and its strength."
+    },
+    "theorem": {
+      "label": "Theorem",
+      "definition": "A mathematical statement proved from explicit assumptions.",
+      "example": "With finitely many quadratic spectator modes and the prescribed scalar clock, the Hubble rate cannot approach a positive constant. The technical note gives the analytic proof."
+    },
+    "evidence": {
+      "label": "Numerical or observational evidence",
+      "definition": "A result of a simulation, numerical check, or comparison with observations, valid within the stated method and inputs.",
+      "example": "Three numerical condensate trajectories accelerate over the sampled late-time range while their Hubble rates fall."
+    }
+  },
+  "verification": {
+    "proof": {
+      "label": "Formal proof check",
+      "definition": "Checks a named Lean theorem against its assumptions and the proof kernel."
+    },
+    "data": {
+      "label": "Data or computation replay",
+      "definition": "Checks a calculation, pinned input, or observational comparison within the specified data and procedure."
+    },
+    "control": {
+      "label": "Verification control",
+      "definition": "Checks that the verification harness behaves as expected on a deliberately chosen input."
+    }
+  }
+}

@@ -1,0 +1,412 @@
+{
+  "cases": [
+    {
+      "conformal_depth": 0.013025568410176396,
+      "dust_reference_gradient": 8.484147468222498e-11,
+      "end_scale": 0.35292304279215125,
+      "inclusive": -1.9540787470930188,
+      "initial_frequency_times_conformal_depth": 0.3,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 1.0436096431476471e-14,
+      "net_charge": -1.9548269599130637,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.04341856136725466,
+      "dust_reference_gradient": 1.0557794682685407e-08,
+      "end_scale": 0.35979560537569977,
+      "inclusive": -1.5887360539179187,
+      "initial_frequency_times_conformal_depth": 1.0,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 7.416289804496046e-14,
+      "net_charge": -1.6102193902083533,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.08683712273450932,
+      "dust_reference_gradient": 1.708945543125138e-07,
+      "end_scale": 0.36973932051554975,
+      "inclusive": -0.6964428805520465,
+      "initial_frequency_times_conformal_depth": 2.0,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 5.605516051332415e-13,
+      "net_charge": -0.7765785729074707,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.11723011569158757,
+      "dust_reference_gradient": 5.723144470424426e-07,
+      "end_scale": 0.37677858362437094,
+      "inclusive": -0.09530358300104065,
+      "initial_frequency_times_conformal_depth": 2.7,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 2.3503421431314564e-12,
+      "net_charge": -0.1905558761069654,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.13025568410176397,
+      "dust_reference_gradient": 8.753927745916142e-07,
+      "end_scale": 0.3798148609499358,
+      "inclusive": 0.111017980105661,
+      "initial_frequency_times_conformal_depth": 3.0,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 3.8025832482802e-12,
+      "net_charge": 0.016729062695096043,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.17367424546901863,
+      "dust_reference_gradient": 2.7997318455024204e-06,
+      "end_scale": 0.3900305893796343,
+      "inclusive": 0.5411511995599665,
+      "initial_frequency_times_conformal_depth": 4.0,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 1.3766432438444554e-11,
+      "net_charge": 0.46172849455043175,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.34734849093803727,
+      "dust_reference_gradient": 4.7055292065598644e-05,
+      "end_scale": 0.4323263227794193,
+      "inclusive": 0.898652396108696,
+      "initial_frequency_times_conformal_depth": 8.0,
+      "initial_scale": 0.35,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "mesh_change": 2.7254609680227304e-10,
+      "net_charge": 0.8572065773033885,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.004341856136725466,
+      "dust_reference_gradient": 1.0450847731219694e-12,
+      "end_scale": 0.3509729211897331,
+      "inclusive": -1.9608410128421068,
+      "initial_frequency_times_conformal_depth": 0.3,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 6.661338147750939e-15,
+      "net_charge": -1.9610913453416063,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.014472853789084885,
+      "dust_reference_gradient": 1.2936013571297307e-10,
+      "end_scale": 0.3532486010435741,
+      "inclusive": -1.614424515844513,
+      "initial_frequency_times_conformal_depth": 1.0,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 6.88338275267597e-14,
+      "net_charge": -1.621639945233425,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.02894570757816977,
+      "dust_reference_gradient": 2.0775534298446115e-09,
+      "end_scale": 0.35651298170569967,
+      "inclusive": -0.7552339750901381,
+      "initial_frequency_times_conformal_depth": 2.0,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 6.045164369083977e-13,
+      "net_charge": -0.7821672796860395,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.039076705230529196,
+      "dust_reference_gradient": 6.918862515377344e-09,
+      "end_scale": 0.3588070906528981,
+      "inclusive": -0.16697900522443326,
+      "initial_frequency_times_conformal_depth": 2.7,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 2.418149014360438e-12,
+      "net_charge": -0.19932013623969422,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.04341856136725466,
+      "dust_reference_gradient": 1.0557406654024582e-08,
+      "end_scale": 0.35979253773828723,
+      "inclusive": 0.03926187158359769,
+      "initial_frequency_times_conformal_depth": 3.0,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 3.764620559731924e-12,
+      "net_charge": 0.0070715312466493666,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.05789141515633954,
+      "dust_reference_gradient": 3.3493253612382724e-08,
+      "end_scale": 0.3630875047551607,
+      "inclusive": 0.4868652491861963,
+      "initial_frequency_times_conformal_depth": 4.0,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 1.3157197553681499e-11,
+      "net_charge": 0.45933871228021933,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.11578283031267908,
+      "dust_reference_gradient": 5.44168524671248e-07,
+      "end_scale": 0.3764233814951423,
+      "inclusive": 0.8749050900467508,
+      "initial_frequency_times_conformal_depth": 8.0,
+      "initial_scale": 0.35,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "mesh_change": 2.3094093304365515e-10,
+      "net_charge": 0.8602195889122007,
+      "vacuum": 0.04
+    },
+    {
+      "conformal_depth": 0.012546555184526494,
+      "dust_reference_gradient": 7.30330108651586e-11,
+      "end_scale": 0.35292435197892624,
+      "inclusive": -1.954077223668466,
+      "initial_frequency_times_conformal_depth": 0.3,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 1.176836406102666e-14,
+      "net_charge": -1.9548255753383141,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.041821850615088314,
+      "dust_reference_gradient": 9.088279543425703e-09,
+      "end_scale": 0.35981035963570707,
+      "inclusive": -1.5887144517589495,
+      "initial_frequency_times_conformal_depth": 1.0,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 7.482903185973555e-14,
+      "net_charge": -1.6102113474541144,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.08364370123017663,
+      "dust_reference_gradient": 1.4710605343857055e-07,
+      "end_scale": 0.36980055005510926,
+      "inclusive": -0.6963292491107899,
+      "initial_frequency_times_conformal_depth": 2.0,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 5.679900993982301e-13,
+      "net_charge": -0.7765733811073918,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.11291899666073846,
+      "dust_reference_gradient": 4.926438568341519e-07,
+      "end_scale": 0.37689383858727327,
+      "inclusive": -0.0951107362775855,
+      "initial_frequency_times_conformal_depth": 2.7,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 2.3538671012346413e-12,
+      "net_charge": -0.19053829175428216,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.12546555184526495,
+      "dust_reference_gradient": 7.535291118169476e-07,
+      "end_scale": 0.37995909411662837,
+      "inclusive": 0.11123305304237555,
+      "initial_frequency_times_conformal_depth": 3.0,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 3.791619795912027e-12,
+      "net_charge": 0.016755089262355177,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.16728740246035326,
+      "dust_reference_gradient": 2.4099681801267606e-06,
+      "end_scale": 0.3902976390784788,
+      "inclusive": 0.5413734565183915,
+      "initial_frequency_times_conformal_depth": 4.0,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 1.3752554650636739e-11,
+      "net_charge": 0.4617621022538121,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.3345748049207065,
+      "dust_reference_gradient": 4.050540034637695e-05,
+      "end_scale": 0.43356926904263404,
+      "inclusive": 0.8989140749955793,
+      "initial_frequency_times_conformal_depth": 8.0,
+      "initial_scale": 0.35,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "mesh_change": 2.727804648827714e-10,
+      "net_charge": 0.8572968108613765,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.004182185061508832,
+      "dust_reference_gradient": 8.996275731744635e-13,
+      "end_scale": 0.3509730662463552,
+      "inclusive": -1.9608408421498829,
+      "initial_frequency_times_conformal_depth": 0.3,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 1.1324274851176597e-14,
+      "net_charge": -1.9610911901979196,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.013940616871696107,
+      "dust_reference_gradient": 1.1135543446756774e-10,
+      "end_scale": 0.353250220183103,
+      "inclusive": -1.6144220827894133,
+      "initial_frequency_times_conformal_depth": 1.0,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 5.573319583618286e-14,
+      "net_charge": -1.621639040534433,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.027881233743392214,
+      "dust_reference_gradient": 1.7883909118523554e-09,
+      "end_scale": 0.3565195359703505,
+      "inclusive": -0.7552212715291317,
+      "initial_frequency_times_conformal_depth": 2.0,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 6.088463067044358e-13,
+      "net_charge": -0.7821666814128995,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.03763966555357949,
+      "dust_reference_gradient": 5.955860001522997e-09,
+      "end_scale": 0.35881916430230437,
+      "inclusive": -0.16695729694196165,
+      "initial_frequency_times_conformal_depth": 2.7,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 2.4147905897109467e-12,
+      "net_charge": -0.19931818071032378,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.04182185061508832,
+      "dust_reference_gradient": 9.087969635837935e-09,
+      "end_scale": 0.3598075116270326,
+      "inclusive": 0.0392862634540425,
+      "initial_frequency_times_conformal_depth": 3.0,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 3.772732126705591e-12,
+      "net_charge": 0.007074446520108721,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.05576246748678443,
+      "dust_reference_gradient": 2.8831459015850974e-08,
+      "end_scale": 0.36311449344332497,
+      "inclusive": 0.4868910635258989,
+      "initial_frequency_times_conformal_depth": 4.0,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 1.3157530620588886e-11,
+      "net_charge": 0.4593426998677107,
+      "vacuum": 0.3
+    },
+    {
+      "conformal_depth": 0.11152493497356886,
+      "dust_reference_gradient": 4.684279525176437e-07,
+      "end_scale": 0.37653691560983193,
+      "inclusive": 0.8749346495262219,
+      "initial_frequency_times_conformal_depth": 8.0,
+      "initial_scale": 0.35,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "mesh_change": 2.3091484280257646e-10,
+      "net_charge": 0.8602290181193522,
+      "vacuum": 0.3
+    }
+  ],
+  "closed_values": [
+    [
+      0.003,
+      -1.9999964000023143
+    ],
+    [
+      0.3,
+      -1.9642305053768319
+    ],
+    [
+      1.0,
+      -1.6273392355378593
+    ],
+    [
+      2.0,
+      -0.7849127316321092
+    ],
+    [
+      2.7,
+      -0.20363536011978478
+    ],
+    [
+      3.0,
+      0.0022127618527574434
+    ],
+    [
+      4.0,
+      0.45763574278179203
+    ],
+    [
+      8.0,
+      0.8615257489407849
+    ],
+    [
+      15.0,
+      0.9600751776488989
+    ]
+  ],
+  "count": 28,
+  "direct_static_phase_error": 2.263919769706678e-72,
+  "maximum_mesh_change": 2.727804648827714e-10,
+  "root_divided_by_full_period": 0.4769087466253977,
+  "static_root_mass_radians": 2.9965060296621306,
+  "static_shell_quadrature_error": 8.614486394106275e-67
+}

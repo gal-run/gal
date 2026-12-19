@@ -1,0 +1,24 @@
+{
+  "baseline": "independently executed implementations in one collaboration; external replication is open",
+  "inputs": {
+    "inputs/charged-isospin-inputs.json": "6de112ea5c640b4d26c2385201a8048ba802b729dd8f4aeb3b89ef2f56e48d6a",
+    "inputs/charged-wigglez.json": "f0df90bc9ad9d80a4ccd5114b2bfbd6182303cd168e3094433e724b1e84a0b13",
+    "inputs/fig10_left_nI_24x32_MS_0.dat": "2afd736f2e6ca3a87b9b3b812c1c6982a48114d1dc79669cc06f0ca0bc0bd657",
+    "inputs/fig10_left_nI_32x48_MS_0.dat": "7d041820d547b0780f8976df8375a6c3111e2070039c844795b00471415774c4",
+    "inputs/rolling-LYAUTO.txt.gz": "a970932ad01dd1d2bddd330cc296b572ea2478ebe356c7c39c4eb5793fc543ad",
+    "inputs/rolling-LYxQSO.txt.gz": "3f3bb654622a21ea3164f8eb21570c34d39e11b330f88d18287485320a715fe7",
+    "inputs/rolling-ap-inputs.json": "f11b0244545d861a70404d059475cf323298b80c86da185eead259ad734f8851",
+    "python/charged_dust.py": "d424b425c6fd4e432d20a1128ca47eb46fe4b73abed8c879d654f79ffaa2c731",
+    "python/charged_independent.py": "113ed74244eaa7ebafc283ecdcc42c4e68df8a0571f37db1bd5f1f16dc70dece",
+    "python/mixed_dust.py": "c1077073f93cf19a0e11d485838377ff9689700332bf24ef56cbb67e5121742c"
+  },
+  "mpmath": "1.3.0",
+  "numpy": "2.5.5",
+  "outputs": {
+    "results/charged-dust.json": "340337151a0421ce568c26a8cfe61e93acbc063bfe7b9420499460e2fb754059",
+    "results/charged-fraction.json": "da13cb53a2f68ec982068b80486f9a7aa93342291a1ef13ab39082a653303ec7",
+    "results/charged-independent.json": "cb9f479b5ab9c62937ff5394143598ca7b093f5c698dd0ff0e1f26f3ec3a8172"
+  },
+  "python": "3.12.3",
+  "scipy": "1.18.1"
+}

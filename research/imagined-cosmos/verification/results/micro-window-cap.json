@@ -1,0 +1,335 @@
+{
+  "euclidean": "Two independently integrated continuations per finite-amplitude shot. With V>=-B, a'<0 and E>B imply a'<=-1; a^4(E-B) grows, and the Ricci scalar is at least 2(E-B)-6B. A trapped section must develop a curvature singularity in finite remaining proper distance. ODE trajectories are numerical; the implication from the criterion is analytic.",
+  "rows": [
+    {
+      "amp": -0.47399230887114074,
+      "first": {
+        "E": 2.287874225037958,
+        "ap": -1.3083948430418193,
+        "classification": "trapped",
+        "constraint": -6.448253042634633e-10,
+        "field": -2.1362564990481534,
+        "radius": 0.5578180057453311,
+        "remaining_distance_upper": 0.5578180057453311,
+        "ricci": 4.612442952381093,
+        "time": 42.95762594328418,
+        "velocity": -2.141243114560374
+      },
+      "independent": {
+        "E": 2.2878742250379718,
+        "ap": -1.3083948363459432,
+        "classification": "trapped",
+        "constraint": 3.829312422709563e-10,
+        "field": -2.136256479108154,
+        "radius": 0.5578179984779722,
+        "remaining_distance_upper": 0.5578179984779722,
+        "ricci": 4.61244295292737,
+        "time": 42.95762596250268,
+        "velocity": -2.141243114592269
+      },
+      "minus_V_lower_bound": 1.1439371125189757,
+      "order": "normal",
+      "sector": "MMM"
+    },
+    {
+      "amp": 0.20283072943586583,
+      "first": {
+        "E": 2.2878742250379105,
+        "ap": -1.105371183124618,
+        "classification": "trapped",
+        "constraint": 1.9220562669231e-08,
+        "field": 0.9900325072115153,
+        "radius": 0.31139323530730706,
+        "remaining_distance_upper": 0.31139323530730706,
+        "ricci": 2252.2045832406916,
+        "time": 0.35351225072859965,
+        "velocity": 23.800902443977407
+      },
+      "independent": {
+        "E": 2.287874225037285,
+        "ap": -1.1053711696723931,
+        "classification": "trapped",
+        "constraint": -1.0677940115444429e-08,
+        "field": 0.990032505343031,
+        "radius": 0.3113932354190095,
+        "remaining_distance_upper": 0.3113932354190095,
+        "ricci": 2252.204559853203,
+        "time": 0.3535122506562321,
+        "velocity": 23.800902321148598
+      },
+      "minus_V_lower_bound": 1.1439371125189757,
+      "order": "normal",
+      "sector": "MMM"
+    },
+    {
+      "amp": -0.49464967883300986,
+      "first": {
+        "E": 2.339897321048088,
+        "ap": -1.1617532348900699,
+        "classification": "trapped",
+        "constraint": -1.8196670281689364e-08,
+        "field": -1.6500461016756527,
+        "radius": 0.386572679313417,
+        "remaining_distance_upper": 0.386572679313417,
+        "ricci": 4.75396837827409,
+        "time": 31.70614986558778,
+        "velocity": -2.1675650108222024
+      },
+      "independent": {
+        "E": 2.339897321048023,
+        "ap": -1.1617532310477525,
+        "classification": "trapped",
+        "constraint": 1.0689554796883272e-10,
+        "field": -1.6500460751014445,
+        "radius": 0.3865726642609072,
+        "remaining_distance_upper": 0.3865726642609072,
+        "ricci": 4.75396837760786,
+        "time": 31.706149890148986,
+        "velocity": -2.1675650107837594
+      },
+      "minus_V_lower_bound": 1.1699486605240201,
+      "order": "normal",
+      "sector": "MMD"
+    },
+    {
+      "amp": 0.04292406643721818,
+      "first": {
+        "E": 2.3398973210480705,
+        "ap": -1.5383387029439501,
+        "classification": "trapped",
+        "constraint": 1.4439669704380265e-07,
+        "field": 0.780509298827761,
+        "radius": 0.7641949522105416,
+        "remaining_distance_upper": 0.7641949522105416,
+        "ricci": 852.4687393793137,
+        "time": 0.772537262639528,
+        "velocity": 14.718255019750151
+      },
+      "independent": {
+        "E": 2.339897321048312,
+        "ap": -1.538338672141229,
+        "classification": "trapped",
+        "constraint": 2.276023391978299e-08,
+        "field": 0.7805092942238606,
+        "radius": 0.7641949597229067,
+        "remaining_distance_upper": 0.7641949597229067,
+        "ricci": 852.468714768469,
+        "time": 0.7725372682421653,
+        "velocity": 14.718254810733837
+      },
+      "minus_V_lower_bound": 1.1699486605240201,
+      "order": "normal",
+      "sector": "MMD"
+    },
+    {
+      "amp": -0.44486369137274046,
+      "first": {
+        "E": 2.2485691769748066,
+        "ap": -3.7142908431188983,
+        "classification": "trapped",
+        "constraint": -4.488747151754069e-09,
+        "field": -5.595453749677687,
+        "radius": 2.385521035239754,
+        "remaining_distance_upper": 2.385521035239754,
+        "ricci": 4.4971464805908585,
+        "time": 626.1766445209269,
+        "velocity": -2.1206462188705415
+      },
+      "independent": {
+        "E": 2.2485691769739575,
+        "ap": -3.7142908539302013,
+        "classification": "trapped",
+        "constraint": 4.174157908209963e-09,
+        "field": -5.595453750774017,
+        "radius": 2.3855210419189534,
+        "remaining_distance_upper": 2.3855210419189534,
+        "ricci": 4.497146480589148,
+        "time": 626.1766445137798,
+        "velocity": -2.1206462188701405
+      },
+      "minus_V_lower_bound": 1.124284588487277,
+      "order": "inverted",
+      "sector": "MMM"
+    },
+    {
+      "amp": -0.47157564480798797,
+      "first": {
+        "E": 2.254585518943901,
+        "ap": -3.0981866997509986,
+        "classification": "trapped",
+        "constraint": 9.803763134641486e-09,
+        "field": -4.872880107645151,
+        "radius": 1.952920560698322,
+        "remaining_distance_upper": 1.952920560698322,
+        "ricci": 4.509224384920185,
+        "time": 302.42197075734373,
+        "velocity": -2.1234840179869257
+      },
+      "independent": {
+        "E": 2.2545855189437707,
+        "ap": -3.09818669448985,
+        "classification": "trapped",
+        "constraint": -2.4508075568974164e-09,
+        "field": -4.872880115812987,
+        "radius": 1.9529205583879823,
+        "remaining_distance_upper": 1.9529205583879823,
+        "ricci": 4.5092243849193085,
+        "time": 302.4219706819412,
+        "velocity": -2.123484017986828
+      },
+      "minus_V_lower_bound": 1.1272927594719624,
+      "order": "inverted",
+      "sector": "MDM"
+    },
+    {
+      "amp": 0.2799452667772362,
+      "first": {
+        "E": 2.254585518943884,
+        "ap": -1.0632438808175468,
+        "classification": "trapped",
+        "constraint": 3.5718865837308655e-08,
+        "field": 1.0892789110331214,
+        "radius": 0.2405753479556001,
+        "remaining_distance_upper": 0.2405753479556001,
+        "ricci": 3099.9014991571057,
+        "time": 0.2803981561210037,
+        "velocity": 27.899054698460525
+      },
+      "independent": {
+        "E": 2.2545855189454187,
+        "ap": -1.0632438630347172,
+        "classification": "trapped",
+        "constraint": -2.0971940295488878e-09,
+        "field": 1.0892789085135126,
+        "radius": 0.24057534795652366,
+        "remaining_distance_upper": 0.24057534795652366,
+        "ricci": 3099.901458560228,
+        "time": 0.28039815589816874,
+        "velocity": 27.89905451656875
+      },
+      "minus_V_lower_bound": 1.1272927594719624,
+      "order": "inverted",
+      "sector": "MDM"
+    },
+    {
+      "amp": -0.4715977839347717,
+      "first": {
+        "E": 2.2542678615774183,
+        "ap": -3.0881389569828284,
+        "classification": "trapped",
+        "constraint": 9.705578563057315e-09,
+        "field": -4.8594310539664525,
+        "radius": 1.9459862284983827,
+        "remaining_distance_upper": 1.9459862284983827,
+        "ricci": 4.508591225353368,
+        "time": 297.75024130649274,
+        "velocity": -2.1233345470519875
+      },
+      "independent": {
+        "E": 2.25426786157723,
+        "ap": -3.0881389349961834,
+        "classification": "trapped",
+        "constraint": -9.82513448377631e-09,
+        "field": -4.859431053822299,
+        "radius": 1.9459862152467087,
+        "remaining_distance_upper": 1.9459862152467087,
+        "ricci": 4.508591225353002,
+        "time": 297.75024129935105,
+        "velocity": -2.1233345470518996
+      },
+      "minus_V_lower_bound": 1.127133930788765,
+      "order": "inverted",
+      "sector": "DMM"
+    },
+    {
+      "amp": 0.27978952194706447,
+      "first": {
+        "E": 2.254267861577432,
+        "ap": -1.0633010109996188,
+        "classification": "trapped",
+        "constraint": 5.496167182483802e-08,
+        "field": 1.089101819099557,
+        "radius": 0.24070425502337736,
+        "remaining_distance_upper": 0.24070425502337736,
+        "ricci": 3097.3017455269464,
+        "time": 0.2805378251152224,
+        "velocity": 27.887395686476406
+      },
+      "independent": {
+        "E": 2.2542678615787963,
+        "ap": -1.063300984438846,
+        "classification": "trapped",
+        "constraint": -1.591471621154028e-09,
+        "field": 1.0891018152591445,
+        "radius": 0.24070425508684054,
+        "remaining_distance_upper": 0.24070425508684054,
+        "ricci": 3097.3016835648395,
+        "time": 0.2805378248542839,
+        "velocity": 27.887395408742965
+      },
+      "minus_V_lower_bound": 1.127133930788765,
+      "order": "inverted",
+      "sector": "DMM"
+    },
+    {
+      "amp": -0.48491329677185135,
+      "first": {
+        "E": 2.259697570907742,
+        "ap": -2.7835053520331186,
+        "classification": "trapped",
+        "constraint": -3.932169256870566e-09,
+        "field": -4.452660043599525,
+        "radius": 1.7280616233646713,
+        "remaining_distance_upper": 1.7280616233646713,
+        "ricci": 4.519551090933388,
+        "time": 203.21129884152953,
+        "velocity": -2.1258960767391617
+      },
+      "independent": {
+        "E": 2.259697570907734,
+        "ap": -2.7835053446375184,
+        "classification": "trapped",
+        "constraint": 2.2604504934520264e-09,
+        "field": -4.452660038435536,
+        "radius": 1.7280616172999805,
+        "remaining_distance_upper": 1.7280616172999805,
+        "ricci": 4.519551090934508,
+        "time": 203.2112988741302,
+        "velocity": -2.1258960767392248
+      },
+      "minus_V_lower_bound": 1.1298487854538655,
+      "order": "inverted",
+      "sector": "DDM"
+    },
+    {
+      "amp": 0.13714220231617885,
+      "first": {
+        "E": 2.25969757090769,
+        "ap": -1.1818427777998375,
+        "classification": "trapped",
+        "constraint": -1.6668559732480048e-07,
+        "field": 0.917697176670027,
+        "radius": 0.41901993633786294,
+        "remaining_distance_upper": 0.41901993633786294,
+        "ricci": 1453.0088031834716,
+        "time": 0.4639895419482934,
+        "velocity": 19.147891454471676
+      },
+      "independent": {
+        "E": 2.259697570907832,
+        "ap": -1.1818428600591486,
+        "classification": "trapped",
+        "constraint": 2.9022693082136897e-08,
+        "field": 0.9176971871756225,
+        "radius": 0.41901993566555373,
+        "remaining_distance_upper": 0.41901993566555373,
+        "ricci": 1453.008889063476,
+        "time": 0.46398954246373847,
+        "velocity": 19.147892015107846
+      },
+      "minus_V_lower_bound": 1.1298487854538655,
+      "order": "inverted",
+      "sector": "DDM"
+    }
+  ]
+}

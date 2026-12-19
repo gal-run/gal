@@ -1,0 +1,57 @@
+{
+ "challenge_module": "ChallengeQcdWickTensor",
+ "solution_module": "SolutionQcdWickTensor",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdWickTensor.trace_free_pairing_is_sum_of_squared_incident_channels",
+  "ImaginedCosmos.Census.QcdWickTensor.axial_trace_free_pairing_exact",
+  "ImaginedCosmos.Census.QcdWickTensor.isotropic_pairing_exact",
+  "ImaginedCosmos.Census.QcdWickTensor.directional_two_point_trace_exact",
+  "ImaginedCosmos.Census.QcdWickTensor.trace_projection_loses_directional_difference",
+  "ImaginedCosmos.Census.QcdWickTensor.cancellation_in_two_point_trace_leaves_positive_pairing",
+  "ImaginedCosmos.Census.QcdWickTensor.directional_functional_keeps_mean_and_difference",
+  "ImaginedCosmos.Census.QcdWickTensor.directional_functional_bounds_trace_replacement",
+  "ImaginedCosmos.Census.QcdWickTensor.vanishing_two_point_trace_leaves_one_third_functional",
+  "ImaginedCosmos.Census.QcdWickTensor.finite_pair_weights_are_a_probability_law",
+  "ImaginedCosmos.Census.QcdWickTensor.second_moments_do_not_depend_on_rare_amplitude",
+  "ImaginedCosmos.Census.QcdWickTensor.exact_mixed_fourth_moment",
+  "ImaginedCosmos.Census.QcdWickTensor.exact_square_covariance",
+  "ImaginedCosmos.Census.QcdWickTensor.exact_fourth_pairing_residual",
+  "ImaginedCosmos.Census.QcdWickTensor.any_nonnegative_square_covariance_with_fixed_two_point_data",
+  "ImaginedCosmos.Census.QcdWickTensor.nonzero_correlation_allows_failure_of_fourth_pairing",
+  "ImaginedCosmos.Census.QcdWickTensor.actual_single_plane_projected_covariance",
+  "ImaginedCosmos.Census.QcdWickTensor.actual_single_plane_projection_varies_at_fixed_pairing_data"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdWickTensor.planeWeights",
+  "ImaginedCosmos.Census.QcdWickTensor.indexDelta",
+  "ImaginedCosmos.Census.QcdWickTensor.pairCovariance",
+  "ImaginedCosmos.Census.QcdWickTensor.stressPairing",
+  "ImaginedCosmos.Census.QcdWickTensor.traceStressPairing",
+  "ImaginedCosmos.Census.QcdWickTensor.traceFreePairing",
+  "ImaginedCosmos.Census.QcdWickTensor.axialWeights",
+  "ImaginedCosmos.Census.QcdWickTensor.directionalTwoPointTrace",
+  "ImaginedCosmos.Census.QcdWickTensor.directionalRadialFunctional",
+  "ImaginedCosmos.Census.QcdWickTensor.occurrenceWeight",
+  "ImaginedCosmos.Census.QcdWickTensor.relationWeight",
+  "ImaginedCosmos.Census.QcdWickTensor.pairOutcomeWeight",
+  "ImaginedCosmos.Census.QcdWickTensor.outcomeX",
+  "ImaginedCosmos.Census.QcdWickTensor.outcomeY",
+  "ImaginedCosmos.Census.QcdWickTensor.jointMoment",
+  "ImaginedCosmos.Census.QcdWickTensor.squareCovariance",
+  "ImaginedCosmos.Census.QcdWickTensor.fourthPairingResidual",
+  "ImaginedCosmos.Census.QcdWickTensor.singlePlaneField",
+  "ImaginedCosmos.Census.QcdWickTensor.fieldStress",
+  "ImaginedCosmos.Census.QcdWickTensor.projectedFieldStress",
+  "ImaginedCosmos.Census.QcdWickTensor.actualSinglePlaneProjectedCovariance"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

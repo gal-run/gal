@@ -1,0 +1,18 @@
+n=22 cov asymmetry max=1.01e-16 cov00=0.0086044441289678
+chi2(0, 0.315) = (26.411350194364786, 43.08264511335114)
+chi2(0, 0.30)  = (28.65796423665597, 43.08042693187285)
+degeneracy nu=0.05 om=0.3: dChi2=+0.00e+00 dOffset=+0.00e+00
+degeneracy nu=-0.08 om=0.33: dChi2=+0.00e+00 dOffset=+0.00e+00
+degeneracy nu=0.1 om=0.27: dChi2=+0.00e+00 dOffset=+0.00e+00
+LCDM best: (23.959062803711277, 0.0, 0.355)
+exchange best: (22.5769935947028, 0.21, 0.42500000000000004)
+exchange nu=-0.10 slice best: (25.67310828436166, -0.1, 0.325)
+exchange nu=-0.05 slice best: (24.72964573765057, -0.05, 0.34)
+exchange nu=+0.00 slice best: (23.959062803711277, 0.0, 0.355)
+exchange nu=+0.05 slice best: (23.361803636798868, 0.05, 0.37)
+exchange nu=+0.10 slice best: (22.93449315681937, 0.1, 0.39)
+exchange nu=+0.15 slice best: (22.669340529333567, 0.15, 0.405)
+exchange nu=+0.20 slice best: (22.578041306114756, 0.2, 0.42000000000000004)
+exchange nu=+0.25 slice best: (22.647979387635132, 0.25, 0.44)
+exchange nu=+0.30 slice best: (22.881618085404625, 0.3, 0.455)
+conserved nu profile (flat expected): [23.96, 23.959, 23.963]

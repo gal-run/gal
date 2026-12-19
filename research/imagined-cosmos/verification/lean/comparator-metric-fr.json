@@ -1,0 +1,59 @@
+{
+ "challenge_module": "ChallengeMetricFR",
+ "solution_module": "SolutionMetricFR",
+ "theorem_names": [
+  "ImaginedCosmos.Census.MetricFR.stationary_trace_equivalence",
+  "ImaginedCosmos.Census.MetricFR.stationary_vacuum_derivative",
+  "ImaginedCosmos.Census.MetricFR.scalaron_trace_factorization",
+  "ImaginedCosmos.Census.MetricFR.canonical_scalar_derivative",
+  "ImaginedCosmos.Census.MetricFR.einstein_potential_derivative",
+  "ImaginedCosmos.Census.MetricFR.potential_stationary_curvature",
+  "ImaginedCosmos.Census.MetricFR.canonical_scalar_mass",
+  "ImaginedCosmos.Census.MetricFR.scalaron_mass_sign",
+  "ImaginedCosmos.Census.MetricFR.high_curvature_einstein_limit_bounds_derivative",
+  "ImaginedCosmos.Census.MetricFR.stable_branch_stationary_vacuum_strict_mono",
+  "ImaginedCosmos.Census.MetricFR.stationary_finite_shift_no_screening",
+  "ImaginedCosmos.Census.MetricFR.hs_first_derivative",
+  "ImaginedCosmos.Census.MetricFR.hs_second_derivative",
+  "ImaginedCosmos.Census.MetricFR.hs_stationary_vacuum_exact",
+  "ImaginedCosmos.Census.MetricFR.hs_mass_numerator_exact",
+  "ImaginedCosmos.Census.MetricFR.hs_zero_vacuum_branch_equation",
+  "ImaginedCosmos.Census.MetricFR.hs_branch_coefficient_exceeds_one",
+  "ImaginedCosmos.Census.MetricFR.hs_y_at_stationary_root",
+  "ImaginedCosmos.Census.MetricFR.hs_stationary_y_unique",
+  "ImaginedCosmos.Census.MetricFR.hs_exact_de_sitter_coefficients",
+  "ImaginedCosmos.Census.MetricFR.hs_positive_de_sitter_unique",
+  "ImaginedCosmos.Census.MetricFR.hs_free_crossover_realizes_every_positive_curvature",
+  "ImaginedCosmos.Census.MetricFR.hs_dimensionless_slope_derivative",
+  "ImaginedCosmos.Census.MetricFR.hs_dimensionless_slope_mono",
+  "ImaginedCosmos.Census.MetricFR.hs_all_rates_above_stationary_have_positive_coefficients",
+  "ImaginedCosmos.Census.MetricFR.hs_stationary_vacuum_lower_linear_bound",
+  "ImaginedCosmos.Census.MetricFR.hs_positive_vacuum_requires_upper_branch",
+  "ImaginedCosmos.Census.MetricFR.hs_vacuum_strict_mono_above_stationary",
+  "ImaginedCosmos.Census.MetricFR.hs_nonnegative_vacuum_positive_curvature_exists_unique",
+  "ImaginedCosmos.Census.MetricFR.hs_fixed_action_positive_vacuum_shift"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.MetricFR.stationaryVacuum",
+  "ImaginedCosmos.Census.MetricFR.scalaronNumerator",
+  "ImaginedCosmos.Census.MetricFR.scalaronJordanMass",
+  "ImaginedCosmos.Census.MetricFR.einsteinDensity",
+  "ImaginedCosmos.Census.MetricFR.einsteinPotential",
+  "ImaginedCosmos.Census.MetricFR.canonicalScalar",
+  "ImaginedCosmos.Census.MetricFR.hsAction",
+  "ImaginedCosmos.Census.MetricFR.hsFirst",
+  "ImaginedCosmos.Census.MetricFR.hsSecond",
+  "ImaginedCosmos.Census.MetricFR.hsStationaryY",
+  "ImaginedCosmos.Census.MetricFR.hsDimensionlessSlope"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

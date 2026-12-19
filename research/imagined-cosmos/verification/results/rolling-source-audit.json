@@ -1,0 +1,33 @@
+{
+  "inputs_identical": true,
+  "pantheon_source_readback": {
+    "rolling-pantheon/distances": "085daafcc4ae19ece72e69d69ac84fb0a4a1f52626ac4782e46571e6d679b000",
+    "rolling-pantheon/systematic_covariance": "642391b0a56ee4f0c3275e85376fbdb880c1c289503520fd32b3920c19f4d7d9",
+    "rolling-pantheon-full/distances": "9d0e3d2d2b3b460fd2d1a474f2b69a4c22c67d3e15bb2f0efdefed1607ba29a1",
+    "rolling-pantheon-full/systematic_covariance": "0ec3388b984a708f27bcedf7171c8a3e74621aca73dabb41a21246e9ae3fb53d"
+  },
+  "original_count": 9,
+  "fresh_sha256": {
+    "rolling": "ec8cfe5c287b4a607d4083c919e7e17ac953064eb4d1975b9a06c51dbe2eb880",
+    "lee": "114bac164ab553858a310a569b5a165cc3a97b03285dc880288c5ecbf3284952",
+    "planck": "868a49562c9550e510d7446739aa36f9ece5c72a9d5e2f7248eb4772dd11e18b",
+    "cui": "8726aa5b5a08aa263fedc320ff7ff650ded2149a0140f8d5804f695d74d1337a",
+    "cui-journal": "c1f10bca2fb238b56f0792e186b3037916523108b3c5d212fad490b3dbd1a3bc",
+    "nufit": "a4d6aa0951cc71bd913bbd3b2b3fc7fcce937709565ccdc8c50bee4fe74d8ca0",
+    "cassini": "66d1980783ce3ec96e71da31c1ab78334f715a75016aa909d3698ce095b675aa",
+    "nist": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+    "juno": "3800bf2a1e4a3a63f18dba0f121bb89b57751b44d9cb49a15e09573628422ce9"
+  },
+  "same_source_bytes": {
+    "rolling": true,
+    "lee": true,
+    "planck": true,
+    "cui": true,
+    "cui-journal": true,
+    "nufit": true,
+    "cassini": false,
+    "nist": true,
+    "juno": true
+  },
+  "method": "Fresh publisher or author-source retrieval, primary numerical rows parsed; journal PDF checksum verified. Cassini HTML shell may change, measured coefficient and its uncertainty must reproduce."
+}

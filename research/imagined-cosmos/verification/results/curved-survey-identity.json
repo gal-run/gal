@@ -1,0 +1,79 @@
+{
+  "pantheon_catalogue_ids": 1048,
+  "pantheon_positions": 1048,
+  "des_hubble_rows": 1829,
+  "des_only": 1635,
+  "des_positions": 1635,
+  "des_photometry_headers": 19706,
+  "retained_des_only": 1631,
+  "nearest_arcsec": 0.14894147392162946,
+  "drops": [
+    {
+      "des": "1255735",
+      "nearest": "560121",
+      "separation_arcsec": 0.24910714473806742,
+      "name_match": false,
+      "angular_match": true
+    },
+    {
+      "des": "1261579",
+      "nearest": "580104",
+      "separation_arcsec": 0.16617881751427604,
+      "name_match": false,
+      "angular_match": true
+    },
+    {
+      "des": "1262131",
+      "nearest": "580276",
+      "separation_arcsec": 0.30338079419347663,
+      "name_match": false,
+      "angular_match": true
+    },
+    {
+      "des": "1262135",
+      "nearest": "580275",
+      "separation_arcsec": 0.14894147392162946,
+      "name_match": false,
+      "angular_match": true
+    }
+  ],
+  "normalized_alias_differences": [
+    [
+      "vespesian"
+    ],
+    [
+      "vespasian"
+    ]
+  ],
+  "verified_alias_primary_separation_arcsec": 0.42340860938521857,
+  "alias_source": "https://doi.org/10.3847/1538-4357/aaa5a9",
+  "original_valid_alternates": 1030,
+  "minimum_canonical_arcsec": 0.14894147392162946,
+  "groups": [
+    [
+      0.25,
+      0.45
+    ],
+    [
+      0.65,
+      0.77
+    ],
+    [
+      0.82,
+      0.9
+    ],
+    [
+      0.97,
+      1.1
+    ]
+  ],
+  "group_counts": [
+    494,
+    240,
+    55,
+    25
+  ],
+  "selected_ids_sha256": "320d2ca67fb5d41ffaaf827dee3b7b7d2ec63acdc80c8549a3a46cfbe101dfa7",
+  "identity_rule": "30 arcseconds from the published transient coordinates of any of 1048 Pantheon objects, or a normalized exact name. The DES FITS transient positions are joined by SNID, independently of the distance-table order.",
+  "dependence": "DES-only removal separates object identities from Pantheon within this audit. Photometric calibration, flux standards, models of Type Ia supernova populations and dust, and aspects of reduction can be shared. The DES survey was examined previously in this programme. No cross-survey posterior is constructed."
+}

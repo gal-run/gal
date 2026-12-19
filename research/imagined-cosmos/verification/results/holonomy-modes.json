@@ -1,0 +1,50 @@
+{
+  "charged_pion_to_electron_derivative_uniform_upper": 8.972842426484339e-27,
+  "radial_real_gauge": [
+    {
+      "all_six_negative": true,
+      "log_b_test_interval": [
+        11.614748694366849,
+        15.069477258214658
+      ],
+      "min_Q": -110158455.71189393,
+      "min_Q_inverse_length_eV": 135340.52762234802,
+      "normalized_variation_eigenvalues": [
+        -1.670045339736394e+18,
+        -1.1218726972579297e+18,
+        -7.397003749719255e+17,
+        -4.3943046145965536e+17,
+        -2.1746582138198586e+17,
+        -7.299663480628411e+16
+      ],
+      "quadrature_nodes": 160,
+      "zero_log_b": [
+        10.801871385226187,
+        15.88235456735532
+      ]
+    },
+    {
+      "all_six_negative": true,
+      "log_b_test_interval": [
+        11.614748694366849,
+        15.069477258214658
+      ],
+      "min_Q": -110158455.71189393,
+      "min_Q_inverse_length_eV": 135340.52762234802,
+      "normalized_variation_eigenvalues": [
+        -1.670045339736601e+18,
+        -1.1218726972583688e+18,
+        -7.397003749722513e+17,
+        -4.394304614598409e+17,
+        -2.174658213820335e+17,
+        -7.29966348063011e+16
+      ],
+      "quadrature_nodes": 260,
+      "zero_log_b": [
+        10.801871385226187,
+        15.88235456735532
+      ]
+    }
+  ],
+  "statement": "Six negative directions in the real O(3) areal-gauge reduced functional on a patch with Q<0, away from its zeros. These do not settle the constrained gravitational contour or a decay rate. The charged Wilson angle is a minimum for the retained particles throughout the tested path."
+}

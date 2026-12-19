@@ -1,0 +1,346 @@
+{
+  "cpl_box_order_matter_w0_wa": [
+    [
+      0.05,
+      0.65
+    ],
+    [
+      -3.0,
+      -0.2
+    ],
+    [
+      -5.0,
+      4.0
+    ]
+  ],
+  "fixture_sha256": {
+    "bao.json": "778ef1e38ee23b364362e46144b733547cfd588c1d21a636a1191b8856bc04c2",
+    "sn-desdovekie.json": "e21371cf9be66d463dd7475588e6bd8eb2d5bb42cc0cc0a2964f62a1c21fa6d3",
+    "sn-pantheonplus.json": "9f69fed759f5de360a3d7c1fd9c4ce0f6682347e2ee584c4bc5f183c02486d76",
+    "sn-union3.json": "6ee1735b76ca1dd23a23aa0b6a31ec414a256c6ca4b2b949e26f5d07823ebabd"
+  },
+  "models": {
+    "cpl": "flat matter and w(a)=w0+wa(1-a) with late-time radiation neglected",
+    "fixed_power_law": "flat and a(t) proportional to t^(4/3) throughout fitted interval",
+    "free_power_law": "flat and H/H0=(1+z)^beta",
+    "lcdm": "flat matter and cosmological constant with late-time radiation neglected"
+  },
+  "panels": {
+    "bao_all": {
+      "cpl_delta_chi2_from_lcdm": -4.649969390831983,
+      "cpl_search_delta_chi2": 1.5617729332007002e-11,
+      "fixed_power_bao_tail_probability": 5.061146048357971e-285,
+      "fixed_power_delta_chi2_from_lcdm": 1354.6560688954632,
+      "model_fits": {
+        "cpl": {
+          "bao": 5.621071611732947,
+          "c_over_h0_rd": 32.77523039764553,
+          "parameters": [
+            0.3844066166883666,
+            -0.20000000000000007,
+            -2.6445860945314297
+          ],
+          "quadrature_max_relative_error": 8.881784197001252e-16,
+          "sn": 0.0,
+          "total": 5.621071611732947
+        },
+        "fixed_power_law": {
+          "bao": 1364.9271098980282,
+          "c_over_h0_rd": 28.161167292433365,
+          "parameters": [
+            0.75
+          ],
+          "quadrature_max_relative_error": 2.220446049250313e-16,
+          "sn": 0.0,
+          "total": 1364.9271098980282
+        },
+        "free_power_law": {
+          "bao": 96.96552166151587,
+          "c_over_h0_rd": 33.96637268200685,
+          "parameters": [
+            1.0958960955007528
+          ],
+          "quadrature_max_relative_error": 2.220446049250313e-16,
+          "sn": 0.0,
+          "total": 96.96552166151587
+        },
+        "lcdm": {
+          "bao": 10.27104100256493,
+          "c_over_h0_rd": 29.524633439986133,
+          "parameters": [
+            0.2974618206768597
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 0.0,
+          "total": 10.27104100256493
+        }
+      },
+      "n_bao": 13,
+      "scale_free_ratio_test": {
+        "chi2": 188.1705332002444,
+        "degrees_of_freedom": 6,
+        "gaussian_tail_probability": 6.230636011318371e-38
+      }
+    },
+    "bao_all_plus_desdovekie": {
+      "cpl_delta_chi2_from_lcdm": -7.157993323085293,
+      "cpl_search_delta_chi2": 1.772104951669462e-08,
+      "fixed_power_delta_chi2_from_lcdm": 1356.6027127533546,
+      "full_supernova_covariance_replay": {
+        "cpl": {
+          "full_chi2": 1629.5367915030638,
+          "full_minus_fixture_chi2": -1.5298010112019256e-06
+        },
+        "fixed_power_law": {
+          "full_chi2": 1636.9534442120926,
+          "full_minus_fixture_chi2": -4.073634499945911e-06
+        },
+        "free_power_law": {
+          "full_chi2": 1801.3665117712428,
+          "full_minus_fixture_chi2": -5.518768170986732e-05
+        },
+        "lcdm": {
+          "full_chi2": 1634.045494155071,
+          "full_minus_fixture_chi2": -1.1740644822566537e-05
+        }
+      },
+      "model_fits": {
+        "cpl": {
+          "bao": 8.583059074450388,
+          "c_over_h0_rd": 30.149923229532973,
+          "parameters": [
+            0.314159212248562,
+            -0.8434367272204883,
+            -0.5357105008683294
+          ],
+          "quadrature_max_relative_error": 6.661338147750939e-16,
+          "sn": 1629.5367930328648,
+          "total": 1638.1198521073152
+        },
+        "fixed_power_law": {
+          "bao": 1364.9271098980282,
+          "c_over_h0_rd": 28.161167292433365,
+          "parameters": [
+            0.75
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 1636.953448285727,
+          "total": 3001.880558183755
+        },
+        "free_power_law": {
+          "bao": 123.02641312821729,
+          "c_over_h0_rd": 33.09550897519102,
+          "parameters": [
+            1.0439381384121886
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 1801.3665669589245,
+          "total": 1924.3929800871417
+        },
+        "lcdm": {
+          "bao": 11.23233953468463,
+          "c_over_h0_rd": 29.72005273008436,
+          "parameters": [
+            0.3060460218282561
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 1634.045505895716,
+          "total": 1645.2778454304005
+        }
+      },
+      "n_bao": 13
+    },
+    "bao_all_plus_pantheonplus": {
+      "cpl_delta_chi2_from_lcdm": -4.858694886170952,
+      "cpl_search_delta_chi2": 1.7928414308698848e-09,
+      "fixed_power_delta_chi2_from_lcdm": 1361.838972217735,
+      "full_supernova_covariance_replay": {
+        "cpl": {
+          "full_chi2": 1402.5816914285726,
+          "full_minus_fixture_chi2": 2.2234152538658236e-05
+        },
+        "fixed_power_law": {
+          "full_chi2": 1413.0510233130353,
+          "full_minus_fixture_chi2": -5.364285243558697e-06
+        },
+        "free_power_law": {
+          "full_chi2": 1548.4955890115314,
+          "full_minus_fixture_chi2": -0.00014039230086382304
+        },
+        "lcdm": {
+          "full_chi2": 1405.2692688670907,
+          "full_minus_fixture_chi2": 6.5232418364757905e-06
+        }
+      },
+      "model_fits": {
+        "cpl": {
+          "bao": 8.69880227702237,
+          "c_over_h0_rd": 30.066423913825947,
+          "parameters": [
+            0.30518065105303394,
+            -0.8905599913630942,
+            -0.21477728442883132
+          ],
+          "quadrature_max_relative_error": 1.1102230246251565e-15,
+          "sn": 1402.58166919442,
+          "total": 1411.2804714714425
+        },
+        "fixed_power_law": {
+          "bao": 1364.9271098980282,
+          "c_over_h0_rd": 28.161167292433365,
+          "parameters": [
+            0.75
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 1413.0510286773206,
+          "total": 2777.9781385753486
+        },
+        "free_power_law": {
+          "bao": 112.72751421682463,
+          "c_over_h0_rd": 33.28786902931277,
+          "parameters": [
+            1.0554074987140147
+          ],
+          "quadrature_max_relative_error": 3.3306690738754696e-16,
+          "sn": 1548.4957294038322,
+          "total": 1661.2232436206568
+        },
+        "lcdm": {
+          "bao": 10.86990401376455,
+          "c_over_h0_rd": 29.67860474706512,
+          "parameters": [
+            0.30421422687956706
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 1405.2692623438488,
+          "total": 1416.1391663576135
+        }
+      },
+      "n_bao": 13
+    },
+    "bao_all_plus_union3": {
+      "cpl_delta_chi2_from_lcdm": -10.030641994694392,
+      "cpl_search_delta_chi2": 2.000639653942926e-10,
+      "fixed_power_delta_chi2_from_lcdm": 1352.1457052166006,
+      "full_supernova_covariance_replay": {
+        "cpl": {
+          "full_chi2": 21.48914312742784,
+          "full_minus_fixture_chi2": -1.9957688834892906e-09
+        },
+        "fixed_power_law": {
+          "full_chi2": 26.03238642930689,
+          "full_minus_fixture_chi2": -2.0544845824588265e-09
+        },
+        "free_power_law": {
+          "full_chi2": 71.31824264772801,
+          "full_minus_fixture_chi2": -2.0452972648854484e-09
+        },
+        "lcdm": {
+          "full_chi2": 28.02684763222748,
+          "full_minus_fixture_chi2": -2.0551240709210106e-09
+        }
+      },
+      "model_fits": {
+        "cpl": {
+          "bao": 7.294005988670974,
+          "c_over_h0_rd": 30.79274608072691,
+          "parameters": [
+            0.33090209976184537,
+            -0.6960332873432153,
+            -1.0059008629973303
+          ],
+          "quadrature_max_relative_error": 1.1102230246251565e-15,
+          "sn": 21.48914312942361,
+          "total": 28.783149118094585
+        },
+        "fixed_power_law": {
+          "bao": 1364.9271098980282,
+          "c_over_h0_rd": 28.161167292433365,
+          "parameters": [
+            0.75
+          ],
+          "quadrature_max_relative_error": 2.220446049250313e-16,
+          "sn": 26.032386431361374,
+          "total": 1390.9594963293896
+        },
+        "free_power_law": {
+          "bao": 99.63774365646266,
+          "c_over_h0_rd": 33.68594135502938,
+          "parameters": [
+            1.0791551102472519
+          ],
+          "quadrature_max_relative_error": 4.440892098500626e-16,
+          "sn": 71.31824264977331,
+          "total": 170.95598630623596
+        },
+        "lcdm": {
+          "bao": 10.78694347850637,
+          "c_over_h0_rd": 29.667475144142955,
+          "parameters": [
+            0.3037233722406018
+          ],
+          "quadrature_max_relative_error": 6.661338147750939e-16,
+          "sn": 28.026847634282603,
+          "total": 38.81379111278898
+        }
+      },
+      "n_bao": 13
+    },
+    "bao_z_lt_one": {
+      "cpl_delta_chi2_from_lcdm": -4.636041264090994,
+      "cpl_search_delta_chi2": 2.141842259106852e-11,
+      "fixed_power_bao_tail_probability": 9.713318737943198e-06,
+      "fixed_power_delta_chi2_from_lcdm": 24.65609579201367,
+      "model_fits": {
+        "cpl": {
+          "bao": 3.8805393425993424,
+          "c_over_h0_rd": 31.825319136560886,
+          "parameters": [
+            0.05000000000000002,
+            -0.3962017401238908,
+            -0.13549591106737208
+          ],
+          "quadrature_max_relative_error": 2.220446049250313e-16,
+          "sn": 0.0,
+          "total": 3.8805393425993424
+        },
+        "fixed_power_law": {
+          "bao": 33.172676398704006,
+          "c_over_h0_rd": 30.045433101688243,
+          "parameters": [
+            0.75
+          ],
+          "quadrature_max_relative_error": 2.220446049250313e-16,
+          "sn": 0.0,
+          "total": 33.172676398704006
+        },
+        "free_power_law": {
+          "bao": 3.875859054397925,
+          "c_over_h0_rd": 31.66596684129077,
+          "parameters": [
+            0.8940904187620056
+          ],
+          "quadrature_max_relative_error": 0.0,
+          "sn": 0.0,
+          "total": 3.875859054397925
+        },
+        "lcdm": {
+          "bao": 8.516580606690336,
+          "c_over_h0_rd": 29.711798355693883,
+          "parameters": [
+            0.30958144987733394
+          ],
+          "quadrature_max_relative_error": 2.220446049250313e-16,
+          "sn": 0.0,
+          "total": 8.516580606690336
+        }
+      },
+      "n_bao": 7,
+      "scale_free_ratio_test": {
+        "chi2": 13.339934093316005,
+        "degrees_of_freedom": 3,
+        "gaussian_tail_probability": 0.0039562820733863024
+      }
+    }
+  }
+}

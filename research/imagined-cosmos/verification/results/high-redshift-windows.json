@@ -1,0 +1,257 @@
+{
+  "configurations": {
+    "plateau_only": [
+      1.65,
+      1.85,
+      2.05,
+      2.25
+    ],
+    "high_edge": [
+      1.5,
+      1.69,
+      1.98,
+      2.25
+    ],
+    "onset_bracket": [
+      1.35,
+      1.69,
+      1.98,
+      2.25
+    ],
+    "earlier_anchor": [
+      1.0,
+      1.69,
+      1.98,
+      2.25
+    ]
+  },
+  "unit_noise": {
+    "plateau_only": {
+      "0": {
+        "identified": false,
+        "window_responses": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "0.03": {
+        "identified": true,
+        "window_responses": [
+          0.9999946379164297,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 215345.4945725483,
+        "separation": 2.0553836294565422e-08
+      },
+      "0.06": {
+        "identified": true,
+        "window_responses": [
+          0.9950522079446196,
+          0.9999999927113052,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 233.37704827897093,
+        "separation": 1.8965772662123504e-05
+      },
+      "0.12": {
+        "identified": true,
+        "window_responses": [
+          0.9202820099369082,
+          0.99872915041981,
+          0.9999982217556963,
+          0.9999999998075035
+        ],
+        "sigma_alpha": 14.560649143337114,
+        "separation": 0.000303982054552958
+      },
+      "0.2": {
+        "identified": true,
+        "window_responses": [
+          0.8060765343185322,
+          0.9678816043964328,
+          0.9977285694756156,
+          0.9999347138949869
+        ],
+        "sigma_alpha": 6.249527418790061,
+        "separation": 0.000708241719031183
+      }
+    },
+    "high_edge": {
+      "0": {
+        "identified": true,
+        "window_responses": [
+          0.7499999999999999,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 4.618802153517005,
+        "separation": 0.0009582952235453635
+      },
+      "0.03": {
+        "identified": true,
+        "window_responses": [
+          0.7066063125647268,
+          0.9999999886913216,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 3.935669384399193,
+        "separation": 0.0011246310627009313
+      },
+      "0.06": {
+        "identified": true,
+        "window_responses": [
+          0.6420210415326246,
+          0.9992763336494064,
+          0.9999999999999949,
+          1.0
+        ],
+        "sigma_alpha": 3.227779238760621,
+        "separation": 0.0013712759500603005
+      },
+      "0.12": {
+        "identified": true,
+        "window_responses": [
+          0.5796228457127806,
+          0.9580825822483612,
+          0.9999763803344355,
+          0.9999999998075035
+        ],
+        "sigma_alpha": 2.8279803993541766,
+        "separation": 0.0015651367467848032
+      },
+      "0.2": {
+        "identified": true,
+        "window_responses": [
+          0.5490886334796841,
+          0.8556359360884331,
+          0.9936524187621089,
+          0.9999347138949869
+        ],
+        "sigma_alpha": 2.7349046763155576,
+        "separation": 0.0016184023086973892
+      }
+    },
+    "onset_bracket": {
+      "0": {
+        "identified": true,
+        "window_responses": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 1.1547005383792517,
+        "separation": 0.0038331808941814522
+      },
+      "0.03": {
+        "identified": true,
+        "window_responses": [
+          0.0013954329840940353,
+          0.9999999886913216,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 1.1563141015753575,
+        "separation": 0.00382783193267831
+      },
+      "0.06": {
+        "identified": true,
+        "window_responses": [
+          0.033478821463148276,
+          0.9992763336494064,
+          0.9999999999999949,
+          1.0
+        ],
+        "sigma_alpha": 1.1949955526482605,
+        "separation": 0.003703926790695933
+      },
+      "0.12": {
+        "identified": true,
+        "window_responses": [
+          0.15749343949311262,
+          0.9580825822483612,
+          0.9999763803344355,
+          0.9999999998075035
+        ],
+        "sigma_alpha": 1.392098272614518,
+        "separation": 0.003179499701485532
+      },
+      "0.2": {
+        "identified": true,
+        "window_responses": [
+          0.26868304858590847,
+          0.8556359360884331,
+          0.9936524187621089,
+          0.9999347138949869
+        ],
+        "sigma_alpha": 1.6639341468382791,
+        "separation": 0.0026600668365552647
+      }
+    },
+    "earlier_anchor": {
+      "0": {
+        "identified": true,
+        "window_responses": [
+          0.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 1.1547005383792517,
+        "separation": 0.0038331808941814522
+      },
+      "0.03": {
+        "identified": true,
+        "window_responses": [
+          0.0,
+          0.9999999886913216,
+          1.0,
+          1.0
+        ],
+        "sigma_alpha": 1.1547005427319637,
+        "separation": 0.0038331808797320505
+      },
+      "0.06": {
+        "identified": true,
+        "window_responses": [
+          2.0382985019198957e-13,
+          0.9992763336494064,
+          0.9999999999999949,
+          1.0
+        ],
+        "sigma_alpha": 1.154978875939896,
+        "separation": 0.00383225713856841
+      },
+      "0.12": {
+        "identified": true,
+        "window_responses": [
+          6.506908460949504e-05,
+          0.9580825822483612,
+          0.9999763803344355,
+          0.9999999998075035
+        ],
+        "sigma_alpha": 1.1702106673447736,
+        "separation": 0.0037823754010544506
+      },
+      "0.2": {
+        "identified": true,
+        "window_responses": [
+          0.009536060055469035,
+          0.8556359360884331,
+          0.9936524187621089,
+          0.9999347138949869
+        ],
+        "sigma_alpha": 1.2159976680664124,
+        "separation": 0.0036399543835100895
+      }
+    }
+  },
+  "interpretation": "Four Gaussian redshift windows of identical specified width and unit independent error on the k\u00b2 amplitude. The number labeled separation is in these arbitrary unit-amplitude noise units. Ratios isolate how the window and location change leverage after an unknown stationary quadratic is removed. Real survey covariance and calibration would dictate forecast significance."
+}

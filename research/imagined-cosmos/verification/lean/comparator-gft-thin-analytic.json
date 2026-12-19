@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftThinAnalytic",
+ "solution_module": "SolutionGftThinAnalytic",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftThinAnalytic.replace_middle_determinant",
+  "ImaginedCosmos.Census.GftThinAnalytic.conditional_casimir_shift",
+  "ImaginedCosmos.Census.GftThinAnalytic.casimir_area_factor",
+  "ImaginedCosmos.Census.GftThinAnalytic.casimir_area_rearrangement",
+  "ImaginedCosmos.Census.GftThinAnalytic.thin_second_moment_leading",
+  "ImaginedCosmos.Census.GftThinAnalytic.lattice_leakage_term",
+  "ImaginedCosmos.Census.GftThinAnalytic.adaptive_four_line_powers",
+  "ImaginedCosmos.Census.GftThinAnalytic.adaptive_rate_shell_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

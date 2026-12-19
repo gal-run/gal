@@ -1,0 +1,100 @@
+{
+  "analytic_hubble_limit_for_unit_clock_charge": 0.03333333333333333,
+  "analytic_median_limit": 16,
+  "analytic_relative_sd_log_slope": -1.5,
+  "measured_last_three_relative_sd_log_slope": -1.499877319916131,
+  "momentum_second_moment": 10,
+  "samples": [
+    {
+      "endpoint_distance": 0.3000333314816872,
+      "half_mean_probability": 0.28042556521145984,
+      "hubble_for_unit_clock_charge": 0.14230202465652111,
+      "mean_volume": 38.26063126760822,
+      "median_volume": 7.716049382716051,
+      "paley_zygmund_lower_probability": 0.014894501341411917,
+      "relative_volume_standard_deviation": 3.972998575383752,
+      "scaled_mean": 3.826063126760822,
+      "scaled_second_moment": 0.24570743783912283,
+      "spectral_projection_upper_probability": 0.9556984413854114,
+      "tau": 0.1
+    },
+    {
+      "endpoint_distance": 0.03146426862331306,
+      "half_mean_probability": 0.06731296323170276,
+      "hubble_for_unit_clock_charge": 0.045977202916489185,
+      "mean_volume": 827.6536342703051,
+      "median_volume": 14.781526816424227,
+      "paley_zygmund_lower_probability": 6.084501281447492e-05,
+      "relative_volume_standard_deviation": 64.09212265563355,
+      "scaled_mean": 8.276536342703052,
+      "scaled_second_moment": 0.2814571427610421,
+      "spectral_projection_upper_probability": 0.09429074216544049,
+      "tau": 0.01
+    },
+    {
+      "endpoint_distance": 0.0031606961261721896,
+      "half_mean_probability": 0.01393611774750777,
+      "hubble_for_unit_clock_charge": 0.03525603919550922,
+      "mean_volume": 9694.655652677557,
+      "median_volume": 15.872637448931414,
+      "paley_zygmund_lower_probability": 8.236151460638905e-08,
+      "relative_volume_standard_deviation": 1742.2391577331744,
+      "scaled_mean": 9.694655652677557,
+      "scaled_second_moment": 0.28528599999999904,
+      "spectral_projection_upper_probability": 0.015032575572204726,
+      "tau": 0.001
+    },
+    {
+      "endpoint_distance": 0.0003162119542332272,
+      "half_mean_probability": 0.002695712413932288,
+      "hubble_for_unit_clock_charge": 0.0336103189570803,
+      "mean_volume": 99557.264052597,
+      "median_volume": 15.987206397440897,
+      "paley_zygmund_lower_probability": 8.673993734753987e-11,
+      "relative_volume_standard_deviation": 53685.9264666839,
+      "scaled_mean": 9.955726405259702,
+      "scaled_second_moment": 0.2856714314285714,
+      "spectral_projection_upper_probability": 0.0027404089786097156,
+      "tau": 0.0001
+    },
+    {
+      "endpoint_distance": 3.162261848732557e-05,
+      "half_mean_probability": 0.000502102571207174,
+      "hubble_for_unit_clock_charge": 0.03337008452656024,
+      "mean_volume": 999419.2101565816,
+      "median_volume": 15.998720063997446,
+      "paley_zygmund_lower_probability": 8.739970227941971e-14,
+      "relative_volume_standard_deviation": 1691278.1093281861,
+      "scaled_mean": 9.994192101565817,
+      "scaled_second_moment": 0.28571000002857144,
+      "spectral_projection_upper_probability": 0.0005039142660761242,
+      "tau": 1e-05
+    },
+    {
+      "endpoint_distance": 3.1622760790581305e-06,
+      "half_mean_probability": 9.159156932838803e-05,
+      "hubble_for_unit_clock_charge": 0.03333792670661337,
+      "mean_volume": 9999281.067658661,
+      "median_volume": 15.999872000639995,
+      "paley_zygmund_lower_probability": 8.748755036752036e-17,
+      "relative_volume_standard_deviation": 53456051.42173102,
+      "scaled_mean": 9.99928106765866,
+      "scaled_second_moment": 0.28571385714314285,
+      "spectral_projection_upper_probability": 9.166496656396704e-05,
+      "tau": 1e-06
+    },
+    {
+      "endpoint_distance": 3.1622775010849847e-07,
+      "half_mean_probability": 1.6519046674881806e-05,
+      "hubble_for_unit_clock_charge": 0.03333388473099005,
+      "mean_volume": 99999142.91406253,
+      "median_volume": 15.999987200006407,
+      "paley_zygmund_lower_probability": 8.749851323081321e-20,
+      "relative_volume_standard_deviation": 1690322870.2035174,
+      "scaled_mean": 9.999914291406252,
+      "scaled_second_moment": 0.28571424285714575,
+      "spectral_projection_upper_probability": 1.6522031567475466e-05,
+      "tau": 1e-07
+    }
+  ]
+}

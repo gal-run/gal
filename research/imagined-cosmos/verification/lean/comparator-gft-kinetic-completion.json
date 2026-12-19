@@ -1,0 +1,33 @@
+{
+ "challenge_module": "ChallengeGftKineticCompletion",
+ "solution_module": "SolutionGftKineticCompletion",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftKineticCompletion.rescaled_classical_volume_identity",
+  "ImaginedCosmos.Census.GftKineticCompletion.rescaled_classical_volume_derivative",
+  "ImaginedCosmos.Census.GftKineticCompletion.classical_hubble_limit",
+  "ImaginedCosmos.Census.GftKineticCompletion.ordering_potential_difference_is_square",
+  "ImaginedCosmos.Census.GftKineticCompletion.ordering_potential_frontier",
+  "ImaginedCosmos.Census.GftKineticCompletion.position_from_weighted_identity",
+  "ImaginedCosmos.Census.GftKineticCompletion.physical_momentum_coefficient_bound",
+  "ImaginedCosmos.Census.GftKineticCompletion.conserved_energy_controls_volume",
+  "ImaginedCosmos.Census.GftKineticCompletion.uniform_volume_excludes_eternal_exponential_growth"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftKineticCompletion.positionMomentumVolume",
+  "ImaginedCosmos.Census.GftKineticCompletion.rescaledVolume",
+  "ImaginedCosmos.Census.GftKineticCompletion.rescaledVolumeSlope",
+  "ImaginedCosmos.Census.GftKineticCompletion.classicalHubble",
+  "ImaginedCosmos.Census.GftKineticCompletion.orderingPotential",
+  "ImaginedCosmos.Census.GftKineticCompletion.volumeCeiling"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

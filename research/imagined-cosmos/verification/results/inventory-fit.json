@@ -1,0 +1,278 @@
+{
+  "fits": {
+    "event": {
+      "SN_only": {
+        "Omega_m": 0.01661456955357198,
+        "chi2": 46.96575163488012,
+        "h_min_for_baryons_at_BBN_central": 1.1593106204483186
+      },
+      "floor": {
+        "Omega_m": 0.04084127519088897,
+        "h": 0.7392716151286128,
+        "omega_b": 0.022320676675519315,
+        "coefficient": 2.8944050182330705,
+        "baryon_fraction_of_critical": 0.04084127519088897,
+        "dark_matter_fraction_of_critical": 0.0,
+        "maser_deviance": 60.01003636320315,
+        "SN_chi2": 47.94266185888012,
+        "cluster_deviance": 0.0,
+        "calibration_penalty": 0.0006707128037972828,
+        "total_deviance": 107.95336893488707,
+        "SN_predicted_contrast": 0.08132954491206607,
+        "cluster_nuisance": null
+      },
+      "compressed_anchors": {
+        "Omega_m": 0.27170842355139824,
+        "h": 0.7332784915775685,
+        "omega_b": 0.0223300812574656,
+        "coefficient": 2.8944050182330705,
+        "baryon_fraction_of_critical": 0.041529089579573825,
+        "dark_matter_fraction_of_critical": 0.2301793339718244,
+        "maser_deviance": 59.9664622328483,
+        "SN_chi2": 119.76108964130297,
+        "cluster_deviance": 4.059252601624474e-06,
+        "calibration_penalty": 5.094734348670297e-08,
+        "total_deviance": 59.966466343048246,
+        "SN_predicted_contrast": 0.011147310688453593,
+        "cluster_nuisance": null
+      },
+      "compressed_joint": {
+        "Omega_m": 0.18458965844211028,
+        "h": 0.7549703652906391,
+        "omega_b": 0.022126675120056727,
+        "coefficient": 2.8944050182330705,
+        "baryon_fraction_of_critical": 0.03882007319426324,
+        "dark_matter_fraction_of_critical": 0.14576958524784706,
+        "maser_deviance": 60.45660559588743,
+        "SN_chi2": 82.99828794236498,
+        "cluster_deviance": 10.416523605789967,
+        "calibration_penalty": 0.3189892500304461,
+        "total_deviance": 154.19040639407282,
+        "SN_predicted_contrast": 0.035844229751966564,
+        "cluster_nuisance": null
+      },
+      "raw_anchors": {
+        "Omega_m": 0.24463332231864626,
+        "h": 0.7336031773600884,
+        "omega_b": 0.022329650228096402,
+        "coefficient": 2.8944050182330705,
+        "baryon_fraction_of_critical": 0.04149153604379567,
+        "dark_matter_fraction_of_critical": 0.20314178627485058,
+        "maser_deviance": 59.96944978749567,
+        "SN_chi2": 107.47195460479197,
+        "cluster_deviance": -33.619799882035245,
+        "calibration_penalty": 0.0002137945437196523,
+        "total_deviance": 26.349863700004143,
+        "SN_predicted_contrast": 0.018614027951643457,
+        "cluster_nuisance": [
+          0.71,
+          0.9284321374082861,
+          0.047420060469914836,
+          0.001,
+          -0.05,
+          -0.05,
+          0.3899253161683117,
+          1.065001650494476
+        ]
+      },
+      "raw_joint": {
+        "Omega_m": 0.1264037143440152,
+        "h": 0.7464519115915207,
+        "omega_b": 0.022226040588515426,
+        "coefficient": 2.8944050182330705,
+        "baryon_fraction_of_critical": 0.039889485429027566,
+        "dark_matter_fraction_of_critical": 0.08651422891498764,
+        "maser_deviance": 60.139075232109406,
+        "SN_chi2": 63.95319158047389,
+        "cluster_deviance": -33.608382534433936,
+        "calibration_penalty": 15.902729496723211,
+        "total_deviance": 106.38661377487257,
+        "SN_predicted_contrast": 0.05348990874432624,
+        "cluster_nuisance": [
+          0.71,
+          0.49249119068850106,
+          0.047246289158327265,
+          0.001,
+          -0.05,
+          -0.05,
+          0.39003750886413974,
+          1.0649991413808158
+        ]
+      },
+      "maser_only_at_m0p3": {
+        "h": 0.7330435334179576,
+        "lower": 0.7038593370397772,
+        "upper": 0.7633393065497375
+      },
+      "raw_anchor_SN_consistency_deviance": 33.0709984399883
+    },
+    "LCDM": {
+      "SN_only": {
+        "Omega_m": 0.29625439209226406,
+        "chi2": 39.29792770175505,
+        "h_min_for_baryons_at_BBN_central": 0.2745440036737381
+      },
+      "floor": {
+        "Omega_m": 0.2962980478903028,
+        "h": 0.7376302596558849,
+        "omega_b": 0.022329980132795302,
+        "coefficient": 0.0,
+        "baryon_fraction_of_critical": 0.0410403341278647,
+        "dark_matter_fraction_of_critical": 0.2552577137624381,
+        "maser_deviance": 60.021735370424636,
+        "SN_chi2": 39.29793170069118,
+        "cluster_deviance": 0.0,
+        "calibration_penalty": 3.0455696182258943e-09,
+        "total_deviance": 99.31966707416139,
+        "SN_predicted_contrast": 0.11868724872783953,
+        "cluster_nuisance": null
+      },
+      "compressed_anchors": {
+        "Omega_m": 0.27089553109999875,
+        "h": 0.737970862305584,
+        "omega_b": 0.02233014633062191,
+        "coefficient": 0.0,
+        "baryon_fraction_of_critical": 0.04100276457910587,
+        "dark_matter_fraction_of_critical": 0.22989276652089288,
+        "maser_deviance": 60.0264417682824,
+        "SN_chi2": 40.71613704516664,
+        "cluster_deviance": 1.1688584849937642e-05,
+        "calibration_penalty": 1.6522107183029675e-07,
+        "total_deviance": 60.026453622088326,
+        "SN_predicted_contrast": 0.130726498084138,
+        "cluster_nuisance": null
+      },
+      "compressed_joint": {
+        "Omega_m": 0.29086540853018794,
+        "h": 0.7356397480403798,
+        "omega_b": 0.022349719533988174,
+        "coefficient": 0.0,
+        "baryon_fraction_of_critical": 0.04129920613530368,
+        "dark_matter_fraction_of_critical": 0.24956620239488425,
+        "maser_deviance": 60.02750657055317,
+        "SN_chi2": 39.359976362587794,
+        "cluster_deviance": 0.243314671907787,
+        "calibration_penalty": 0.0030004631227682154,
+        "total_deviance": 99.63379806817153,
+        "SN_predicted_contrast": 0.12123752896054811,
+        "cluster_nuisance": null
+      },
+      "raw_anchors": {
+        "Omega_m": 0.29579423899157214,
+        "h": 0.7376185272381856,
+        "omega_b": 0.02233015038820081,
+        "coefficient": 0.0,
+        "baryon_fraction_of_critical": 0.04104195262033866,
+        "dark_matter_fraction_of_critical": 0.2547522863712335,
+        "maser_deviance": 60.0218287849575,
+        "SN_chi2": 39.2983770127194,
+        "cluster_deviance": -33.777883268717346,
+        "calibration_penalty": 9.729099649879207e-06,
+        "total_deviance": 26.2439552453398,
+        "SN_predicted_contrast": 0.1189232045754825,
+        "cluster_nuisance": [
+          0.87,
+          0.9303400140838274,
+          0.0643852674176634,
+          0.001,
+          0.028404747707174844,
+          0.028404825759655843,
+          0.38999978795395646,
+          1.0649999930473728
+        ]
+      },
+      "raw_joint": {
+        "Omega_m": 0.2961401509707103,
+        "h": 0.7375641478168319,
+        "omega_b": 0.022330569114442696,
+        "coefficient": 0.0,
+        "baryon_fraction_of_critical": 0.04104877447420725,
+        "dark_matter_fraction_of_critical": 0.25509137649650304,
+        "maser_deviance": 60.02176961119351,
+        "SN_chi2": 39.29795545655279,
+        "cluster_deviance": -33.7778680707863,
+        "calibration_penalty": 0.00013756947280514035,
+        "total_deviance": 65.5419945664328,
+        "SN_predicted_contrast": 0.11876118672770172,
+        "cluster_nuisance": [
+          0.87,
+          0.93127841246661,
+          0.06431069212803543,
+          0.001,
+          0.028821715953952727,
+          0.028821677892429332,
+          0.38999926768816356,
+          1.0650001507404225
+        ]
+      },
+      "maser_only_at_m0p3": {
+        "h": 0.7375776403490365,
+        "lower": 0.7081776436396153,
+        "upper": 0.7680996817072278
+      },
+      "raw_anchor_SN_consistency_deviance": 0.0001116193379502306
+    },
+    "free_coefficient": {
+      "Omega_m": 0.27700093538371307,
+      "h": 0.7380160166151206,
+      "omega_b": 0.02233001252349409,
+      "coefficient": 0.8325449671348106,
+      "baryon_fraction_of_critical": 0.04099750169020063,
+      "dark_matter_fraction_of_critical": 0.23600343369351243,
+      "maser_deviance": 60.02662148359955,
+      "SN_chi2": 39.29246873324812,
+      "cluster_deviance": -33.78747498046812,
+      "calibration_penalty": 8.20671693234682e-09,
+      "total_deviance": 65.53161524458626,
+      "SN_predicted_contrast": 0.1220142537193036,
+      "cluster_nuisance": [
+        0.8156067232800916,
+        0.9300018639086188,
+        0.06450032121422304,
+        0.001,
+        0.039619550896441244,
+        0.03961920030754758,
+        0.390001963864468,
+        1.0649999408704887
+      ]
+    },
+    "event_wider_depletion_prior": {
+      "Omega_m": 0.04084111095380087,
+      "h": 0.7392736321245186,
+      "omega_b": 0.02232070871341797,
+      "coefficient": 2.8944050182330705,
+      "baryon_fraction_of_critical": 0.04084111095380087,
+      "dark_matter_fraction_of_critical": 0.0,
+      "maser_deviance": 60.010053872115265,
+      "SN_chi2": 47.942648957517655,
+      "cluster_deviance": -33.738101891156,
+      "calibration_penalty": 0.000666375791815864,
+      "total_deviance": 74.21526731426874,
+      "SN_predicted_contrast": 0.08132960069602678,
+      "cluster_nuisance": [
+        0.12013810178145161,
+        0.9300041472208502,
+        0.06318536029118273,
+        0.001,
+        -0.05,
+        -0.05,
+        0.3899876925466489,
+        1.0650002455905878
+      ]
+    }
+  },
+  "clusters": [
+    "a2029",
+    "a2204",
+    "a478",
+    "perseus",
+    "pks0745",
+    "rxj1524.2-3154"
+  ],
+  "preselected_contrast": [
+    0.1570154313744063,
+    0.021907754486314955
+  ],
+  "raw_joint_delta_deviance": 40.84461920843977,
+  "assumptions": "Six geometric posterior summaries approximated by lognormals and a 250 km/s peculiar velocity distribution integrated in true redshift. Six low-redshift relaxed clusters use independent K0 calibration and the corrected published depletion range. X-ray mass-fraction covariance and geometry both included. Nuisance profiles are not posterior marginalizations; cross-model differences are descriptive."
+}

@@ -1,0 +1,286 @@
+{
+  "spectra": [
+    {
+      "lambda_input": 0.25,
+      "spacing": 0.25,
+      "max_length": 192,
+      "levels": [
+        1.0013025905398345,
+        2.002605181079668,
+        3.0039077716195677
+      ],
+      "analytic_levels": [
+        1.0013025905398392,
+        2.0026051810796783,
+        3.0039077716195175
+      ],
+      "continuum_gap": 1.0,
+      "continuum_relative_error": 0.0013025905398345028,
+      "max_spectral_relative_error": 1.6653345369377348e-14
+    },
+    {
+      "lambda_input": 0.25,
+      "spacing": 0.125,
+      "max_length": 384,
+      "levels": [
+        1.0003255526002939,
+        2.00065110520058,
+        3.0009766578009986
+      ],
+      "analytic_levels": [
+        1.0003255526002965,
+        2.000651105200593,
+        3.00097665780089
+      ],
+      "continuum_gap": 1.0,
+      "continuum_relative_error": 0.0003255526002938769,
+      "max_spectral_relative_error": 3.6193270602780103e-14
+    },
+    {
+      "lambda_input": 0.25,
+      "spacing": 0.0625,
+      "max_length": 768,
+      "levels": [
+        1.0000813821947536,
+        2.000162764389297,
+        3.000244146584597
+      ],
+      "analytic_levels": [
+        1.0000813821948082,
+        2.0001627643896165,
+        3.000244146584425
+      ],
+      "continuum_gap": 1.0,
+      "continuum_relative_error": 8.138219475362085e-05,
+      "max_spectral_relative_error": 1.596500709410975e-13
+    },
+    {
+      "lambda_input": 0.25,
+      "spacing": 0.03125,
+      "max_length": 1536,
+      "levels": [
+        1.000020345175807,
+        2.000040690352578,
+        3.0000610355293547
+      ],
+      "analytic_levels": [
+        1.000020345175913,
+        2.000040690351826,
+        3.0000610355277395
+      ],
+      "continuum_gap": 1.0,
+      "continuum_relative_error": 2.0345175806957272e-05,
+      "max_spectral_relative_error": 5.384581669432009e-13
+    },
+    {
+      "lambda_input": 1.0,
+      "spacing": 0.25,
+      "max_length": 96,
+      "levels": [
+        2.0104327607338934,
+        4.0208655214677895,
+        6.031298282201762
+      ],
+      "analytic_levels": [
+        2.0104327607338965,
+        4.020865521467793,
+        6.031298282201689
+      ],
+      "continuum_gap": 2.0,
+      "continuum_relative_error": 0.005216380366946716,
+      "max_spectral_relative_error": 1.199040866595169e-14
+    },
+    {
+      "lambda_input": 1.0,
+      "spacing": 0.125,
+      "max_length": 192,
+      "levels": [
+        2.002605181079669,
+        4.005210362159336,
+        6.007815543239135
+      ],
+      "analytic_levels": [
+        2.0026051810796783,
+        4.005210362159357,
+        6.007815543239035
+      ],
+      "continuum_gap": 2.0,
+      "continuum_relative_error": 0.0013025905398345028,
+      "max_spectral_relative_error": 1.6653345369377348e-14
+    },
+    {
+      "lambda_input": 1.0,
+      "spacing": 0.0625,
+      "max_length": 384,
+      "levels": [
+        2.0006511052005878,
+        4.00130221040116,
+        6.001953315601997
+      ],
+      "analytic_levels": [
+        2.000651105200593,
+        4.001302210401186,
+        6.00195331560178
+      ],
+      "continuum_gap": 2.0,
+      "continuum_relative_error": 0.0003255526002938769,
+      "max_spectral_relative_error": 3.6193270602780103e-14
+    },
+    {
+      "lambda_input": 1.0,
+      "spacing": 0.03125,
+      "max_length": 768,
+      "levels": [
+        2.0001627643895072,
+        4.000325528778594,
+        6.000488293169194
+      ],
+      "analytic_levels": [
+        2.0001627643896165,
+        4.000325528779233,
+        6.00048829316885
+      ],
+      "continuum_gap": 2.0,
+      "continuum_relative_error": 8.138219475362085e-05,
+      "max_spectral_relative_error": 1.596500709410975e-13
+    },
+    {
+      "lambda_input": 4.0,
+      "spacing": 0.25,
+      "max_length": 48,
+      "levels": [
+        4.083830764017016,
+        8.167661528034028,
+        12.25149229205108
+      ],
+      "analytic_levels": [
+        4.083830764017016,
+        8.167661528034031,
+        12.251492292051047
+      ],
+      "continuum_gap": 4.0,
+      "continuum_relative_error": 0.02095769100425393,
+      "max_spectral_relative_error": 2.6645352591003757e-15
+    },
+    {
+      "lambda_input": 4.0,
+      "spacing": 0.125,
+      "max_length": 96,
+      "levels": [
+        4.020865521467787,
+        8.041731042935579,
+        12.062596564403524
+      ],
+      "analytic_levels": [
+        4.020865521467793,
+        8.041731042935586,
+        12.062596564403378
+      ],
+      "continuum_gap": 4.0,
+      "continuum_relative_error": 0.005216380366946716,
+      "max_spectral_relative_error": 1.199040866595169e-14
+    },
+    {
+      "lambda_input": 4.0,
+      "spacing": 0.0625,
+      "max_length": 192,
+      "levels": [
+        4.005210362159338,
+        8.010420724318672,
+        12.01563108647827
+      ],
+      "analytic_levels": [
+        4.005210362159357,
+        8.010420724318713,
+        12.01563108647807
+      ],
+      "continuum_gap": 4.0,
+      "continuum_relative_error": 0.0013025905398345028,
+      "max_spectral_relative_error": 1.6653345369377348e-14
+    },
+    {
+      "lambda_input": 4.0,
+      "spacing": 0.03125,
+      "max_length": 384,
+      "levels": [
+        4.0013022104011755,
+        8.00260442080232,
+        12.003906631203995
+      ],
+      "analytic_levels": [
+        4.001302210401186,
+        8.002604420802372,
+        12.00390663120356
+      ],
+      "continuum_gap": 4.0,
+      "continuum_relative_error": 0.0003255526002938769,
+      "max_spectral_relative_error": 3.6193270602780103e-14
+    }
+  ],
+  "traces": [
+    {
+      "time_steps": 2,
+      "fugacity": 0.24,
+      "enumeration_ceiling": 70,
+      "histories": 37028581148587897903,
+      "enumerated_trace": 0.004292592361833836,
+      "spectral_trace": 0.004292592361833836,
+      "enumerated_mean_volume": 4.579180062314066,
+      "spectral_mean_volume": 4.579180062314066
+    },
+    {
+      "time_steps": 2,
+      "fugacity": 0.32,
+      "enumeration_ceiling": 70,
+      "histories": 37028581148587897903,
+      "enumerated_trace": 0.017455731057581,
+      "spectral_trace": 0.01745573105758143,
+      "enumerated_mean_volume": 5.296662969144469,
+      "spectral_mean_volume": 5.296662969146144
+    },
+    {
+      "time_steps": 3,
+      "fugacity": 0.24,
+      "enumeration_ceiling": 70,
+      "histories": 24059151000770040943,
+      "enumerated_trace": 0.00027951843753184054,
+      "spectral_trace": 0.0002795184375318406,
+      "enumerated_mean_volume": 6.841323030370384,
+      "spectral_mean_volume": 6.8413230303703845
+    },
+    {
+      "time_steps": 3,
+      "fugacity": 0.32,
+      "enumeration_ceiling": 70,
+      "histories": 24059151000770040943,
+      "enumerated_trace": 0.0022522199774687216,
+      "spectral_trace": 0.002252219977469002,
+      "enumerated_mean_volume": 7.826274977746263,
+      "spectral_mean_volume": 7.826274977754403
+    },
+    {
+      "time_steps": 4,
+      "fugacity": 0.24,
+      "enumeration_ceiling": 70,
+      "histories": 17359531932844439476,
+      "enumerated_trace": 1.8269502134242278e-05,
+      "spectral_trace": 1.8269502134242278e-05,
+      "enumerated_mean_volume": 9.119381655269915,
+      "spectral_mean_volume": 9.119381655269915
+    },
+    {
+      "time_steps": 4,
+      "fugacity": 0.32,
+      "enumeration_ceiling": 70,
+      "histories": 17359531932844439476,
+      "enumerated_trace": 0.0002944237820418466,
+      "spectral_trace": 0.00029442378204204905,
+      "enumerated_mean_volume": 10.4146495438392,
+      "spectral_mean_volume": 10.414649543882469
+    }
+  ],
+  "critical_fugacity": 0.5,
+  "normalization": "kappa = ln(2) + a^2 * Lambda / 2; continuum energies are 2 k sqrt(Lambda)",
+  "fixed_volume_mean_entrance_length_squared": 57960.0,
+  "uncalibrated_dimensionless_gap_ratio": 2
+}

@@ -1,0 +1,3 @@
+### Does using the causal horizon as a physical length predict the acceleration scale?
+
+In Li's flat, separately conserved dust plus holographic dark energy, fix Newton's constant, a present physical dust density, and the dimensionless horizon coefficient before solving. Check whether an expanding matter-dominated past and the actual future event-horizon boundary condition uniquely fix the absolute late curvature. Derive an invariant or a genuine uniqueness theorem and integrate photons independently of the fluid to check the nonlocal boundary condition. Add a gravitating constant vacuum contribution in a second universe, check the de Sitter response and homogeneous stability wherever a branch exists. Preserve the Euclid and DESI holdouts.

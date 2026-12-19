@@ -1,0 +1,8 @@
+'CosmicReach.accelerated_null_ray' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.accelerated_reach_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.accelerated_horizon_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.matter_ray_parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.unbounded_matter_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.superluminal_emitter_arrives' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.constant_H_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CosmicReach.matter_tail_exceeds' depends on axioms: [propext, Classical.choice, Quot.sound]

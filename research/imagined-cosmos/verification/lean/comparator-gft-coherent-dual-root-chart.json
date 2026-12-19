@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualRootChart",
+ "solution_module": "SolutionGftCoherentDualRootChart",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.projected_angular_rotation",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.projected_first_coordinate",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.projected_second_coordinate",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.rescaled_sinc_positive_derivative",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.total_angular_phase_gap",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.anchored_product_bound",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.growing_root_family_scale",
+  "ImaginedCosmos.Census.GftCoherentDualRootChart.all_angle_deep_root_scale"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

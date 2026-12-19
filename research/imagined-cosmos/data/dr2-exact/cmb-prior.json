@@ -1,0 +1,49 @@
+{
+ "source": "DESI DR2 compressed prior on (theta_*, omega_b, omega_bc), unrounded: Zenodo doi:10.5281/zenodo.16644577, iminuit/base/desi-bao-all_CMB-compressed-theta-ombh2-ombch2/bestfit.minimize.updated.yaml (CMB_standard_compression_PR4); printed rounded in arXiv:2503.14738v3 Eqs. 35-36",
+ "mean": [
+  0.01041027,
+  0.02223208,
+  0.14207901
+ ],
+ "cov": [
+  [
+   6.6209942e-12,
+   1.24442058e-10,
+   -1.19287532e-09
+  ],
+  [
+   1.24442058e-10,
+   2.13441666e-08,
+   -9.40008323e-08
+  ],
+  [
+   -1.19287532e-09,
+   -9.40008323e-08,
+   1.48841714e-06
+  ]
+ ],
+ "paper_rounded": {
+  "mean": [
+   0.01041,
+   0.02223,
+   0.14208
+  ],
+  "cov_times_1e9": [
+   [
+    0.006621,
+    0.12444,
+    -1.1929
+   ],
+   [
+    0.12444,
+    21.344,
+    -94.001
+   ],
+   [
+    -1.1929,
+    -94.001,
+    1488.4
+   ]
+  ]
+ }
+}

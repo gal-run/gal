@@ -1,0 +1,27 @@
+{
+  "reconstructed_inputs": 2,
+  "cases": [
+    "ensemble",
+    "shapes",
+    "binding",
+    "topology",
+    "horizon",
+    "horizons",
+    "anomaly",
+    "population"
+  ],
+  "classes": 11,
+  "labelled_states": 23646,
+  "measured_mass_points": 204,
+  "archived_source_members": 6,
+  "packages": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  },
+  "pypdf": "6.1.3",
+  "relative_tolerance": 3e-07,
+  "nonzero_absolute_tolerance": 0,
+  "network_used": false
+}

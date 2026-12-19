@@ -1,0 +1,57 @@
+{
+  "scope": "One massive real mode, classical external metric, independently varied clock, renormalized flat-space determinant. The mass deformation is a counterfactual matching test, not an observed change.",
+  "rows": [
+    {
+      "mass_squared_ratio": 0.25,
+      "portal": 0.0,
+      "third_derivative": 0.012665147955292222,
+      "mixed_clock_threshold_derivative": 0.0
+    },
+    {
+      "mass_squared_ratio": 0.25,
+      "portal": 0.125,
+      "third_derivative": 0.012665147955292222,
+      "mixed_clock_threshold_derivative": 0.0015831434944115277
+    },
+    {
+      "mass_squared_ratio": 1.0,
+      "portal": 0.0,
+      "third_derivative": 0.0031662869888230555,
+      "mixed_clock_threshold_derivative": 0.0
+    },
+    {
+      "mass_squared_ratio": 1.0,
+      "portal": 0.125,
+      "third_derivative": 0.0031662869888230555,
+      "mixed_clock_threshold_derivative": 0.00039578587360288194
+    },
+    {
+      "mass_squared_ratio": 2.0,
+      "portal": 0.0,
+      "third_derivative": 0.0015831434944115277,
+      "mixed_clock_threshold_derivative": 0.0
+    },
+    {
+      "mass_squared_ratio": 2.0,
+      "portal": 0.125,
+      "third_derivative": 0.0015831434944115277,
+      "mixed_clock_threshold_derivative": 0.00019789293680144097
+    },
+    {
+      "mass_squared_ratio": 4.0,
+      "portal": 0.0,
+      "third_derivative": 0.0007915717472057639,
+      "mixed_clock_threshold_derivative": 0.0
+    },
+    {
+      "mass_squared_ratio": 4.0,
+      "portal": 0.125,
+      "third_derivative": 0.0007915717472057639,
+      "mixed_clock_threshold_derivative": 9.894646840072048e-05
+    }
+  ],
+  "finite_three_subtraction_residual_GeV4": 105729.52007810234,
+  "direct_vs_radial_relative": 3.162659382969157e-81,
+  "clock_independent_at_minimal_coupling": true,
+  "finite_constant_unfixed": true
+}

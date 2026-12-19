@@ -1,0 +1,178 @@
+{
+  "gaussian_controls": [
+    {
+      "distance_floor": 0.12337480486646281,
+      "log_volume_width": 0.125,
+      "overlap_at_geometric_volume_ratio": 9.769806900926034e-28,
+      "samples": [
+        {
+          "clock_distance": 0.7057270610760641,
+          "generator_standard_deviation": 5.667913589569545,
+          "generator_variance_length": 1.3941068611198906,
+          "hubble_for_unit_clock_charge": 0.3307393127534145,
+          "length_lower_bound": 0.0,
+          "mean_volume": 1.4280918967025718,
+          "relative_volume_standard_deviation": 0.12548987443887943,
+          "singular_volume_resolvent_norm": 0.5785596362055043
+        },
+        {
+          "clock_distance": 0.04342411107048021,
+          "generator_standard_deviation": 92.11472385716162,
+          "generator_variance_length": 12.546961750079015,
+          "hubble_for_unit_clock_charge": 0.3307393127534145,
+          "length_lower_bound": 0.12337480486646281,
+          "mean_volume": 23.209297147629616,
+          "relative_volume_standard_deviation": 0.12548987443887943,
+          "singular_volume_resolvent_norm": 0.044062344757969746
+        },
+        {
+          "clock_distance": 0.0026719301643134304,
+          "generator_standard_deviation": 1497.0451149601156,
+          "generator_variance_length": 23.69981663903814,
+          "hubble_for_unit_clock_charge": 0.3307393127534145,
+          "length_lower_bound": 0.24674960973292562,
+          "mean_volume": 377.1966463297965,
+          "relative_volume_standard_deviation": 0.12548987443887943,
+          "singular_volume_resolvent_norm": 0.002713996301859189
+        },
+        {
+          "clock_distance": 1.011610748223601e-05,
+          "generator_standard_deviation": 395409.00559074146,
+          "generator_variance_length": 46.005526416956386,
+          "hubble_for_unit_clock_charge": 0.3307393127534145,
+          "length_lower_bound": 0.49349921946585124,
+          "mean_volume": 99627.55921447366,
+          "relative_volume_standard_deviation": 0.12548987443887943,
+          "singular_volume_resolvent_norm": 1.0275412994320407e-05
+        },
+        {
+          "clock_distance": 1.4500737783260552e-10,
+          "generator_standard_deviation": 27584803337.50703,
+          "generator_variance_length": 90.61694597279289,
+          "hubble_for_unit_clock_charge": 0.3307393127534145,
+          "length_lower_bound": 0.9869984389317025,
+          "mean_volume": 6950288407.875963,
+          "relative_volume_standard_deviation": 0.12548987443887943,
+          "singular_volume_resolvent_norm": 1.4729091176163284e-10
+        }
+      ],
+      "volume_ratio": 16.25196333738697
+    },
+    {
+      "distance_floor": 0.11769818751083837,
+      "log_volume_width": 0.25,
+      "overlap_at_geometric_volume_ratio": 1.0435616491722482e-07,
+      "samples": [
+        {
+          "clock_distance": 0.7016040325587534,
+          "generator_standard_deviation": 2.8506107536269285,
+          "generator_variance_length": 0.7087721805599453,
+          "hubble_for_unit_clock_charge": 0.323077744825448,
+          "length_lower_bound": 0.0,
+          "mean_volume": 1.4705494262003163,
+          "relative_volume_standard_deviation": 0.25395759275489194,
+          "singular_volume_resolvent_norm": 0.581733827430247
+        },
+        {
+          "clock_distance": 0.04119349956926901,
+          "generator_standard_deviation": 48.551349628280455,
+          "generator_variance_length": 6.378949625039508,
+          "hubble_for_unit_clock_charge": 0.323077744825448,
+          "length_lower_bound": 0.11769818751083837,
+          "mean_volume": 25.046267452081185,
+          "relative_volume_standard_deviation": 0.25395759275489194,
+          "singular_volume_resolvent_norm": 0.043796256982907136
+        },
+        {
+          "clock_distance": 0.0024186069748982873,
+          "generator_standard_deviation": 826.9222824366115,
+          "generator_variance_length": 12.04912706951907,
+          "hubble_for_unit_clock_charge": 0.323077744825448,
+          "length_lower_bound": 0.23539637502167673,
+          "mean_volume": 426.58580670904246,
+          "relative_volume_standard_deviation": 0.25395759275489194,
+          "singular_volume_resolvent_norm": 0.002574582766728716
+        },
+        {
+          "clock_distance": 8.337551421551715e-06,
+          "generator_standard_deviation": 239878.58051828085,
+          "generator_variance_length": 23.389481958478193,
+          "hubble_for_unit_clock_charge": 0.323077744825448,
+          "length_lower_bound": 0.47079275004335347,
+          "mean_volume": 123746.57202498948,
+          "relative_volume_standard_deviation": 0.25395759275489194,
+          "singular_volume_resolvent_norm": 8.875277288735685e-06
+        },
+        {
+          "clock_distance": 9.907976647953143e-11,
+          "generator_standard_deviation": 20185756093.93643,
+          "generator_variance_length": 46.070191736396445,
+          "hubble_for_unit_clock_charge": 0.323077744825448,
+          "length_lower_bound": 0.9415855000867069,
+          "mean_volume": 10413260387.651876,
+          "relative_volume_standard_deviation": 0.25395759275489194,
+          "singular_volume_resolvent_norm": 1.0546986240833668e-10
+        }
+      ],
+      "volume_ratio": 17.031911342685753
+    },
+    {
+      "distance_floor": 0.09750452251846876,
+      "log_volume_width": 0.5,
+      "overlap_at_geometric_volume_ratio": 0.010378475386915595,
+      "samples": [
+        {
+          "clock_distance": 0.685351392649594,
+          "generator_standard_deviation": 1.4591055197742617,
+          "generator_variance_length": 0.37782359027997264,
+          "hubble_for_unit_clock_charge": 0.2941656341948651,
+          "length_lower_bound": 0.0,
+          "mean_volume": 1.6533831625934725,
+          "relative_volume_standard_deviation": 0.5329403500277882,
+          "singular_volume_resolvent_norm": 0.5901065321715904
+        },
+        {
+          "clock_distance": 0.033359512579661355,
+          "generator_standard_deviation": 29.976457168312482,
+          "generator_variance_length": 3.400412312519754,
+          "hubble_for_unit_clock_charge": 0.2941656341948651,
+          "length_lower_bound": 0.09750452251846876,
+          "mean_volume": 33.96777606869727,
+          "relative_volume_standard_deviation": 0.5329403500277882,
+          "singular_volume_resolvent_norm": 0.042728913187362924
+        },
+        {
+          "clock_distance": 0.0016237759074950403,
+          "generator_standard_deviation": 615.8485265018347,
+          "generator_variance_length": 6.423001034759535,
+          "hubble_for_unit_clock_charge": 0.2941656341948651,
+          "length_lower_bound": 0.19500904503693753,
+          "mean_volume": 697.8478051290385,
+          "relative_volume_standard_deviation": 0.5329403500277882,
+          "singular_volume_resolvent_norm": 0.0020849572179235877
+        },
+        {
+          "clock_distance": 3.847147939056437e-06,
+          "generator_standard_deviation": 259932.81668426376,
+          "generator_variance_length": 12.468178479239096,
+          "hubble_for_unit_clock_charge": 0.2941656341948651,
+          "length_lower_bound": 0.39001809007387506,
+          "mean_volume": 294542.46912707645,
+          "relative_volume_standard_deviation": 0.5329403500277882,
+          "singular_volume_resolvent_norm": 4.939835735342495e-06
+        },
+        {
+          "clock_distance": 2.1595560210021152e-11,
+          "generator_standard_deviation": 46305814263.43191,
+          "generator_variance_length": 24.558533368198223,
+          "hubble_for_unit_clock_charge": 0.2941656341948651,
+          "length_lower_bound": 0.7800361801477501,
+          "mean_volume": 52471361800.60766,
+          "relative_volume_standard_deviation": 0.5329403500277882,
+          "singular_volume_resolvent_norm": 2.772924819727763e-11
+        }
+      ],
+      "volume_ratio": 20.544406667003862
+    }
+  ]
+}

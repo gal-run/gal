@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentAnchoredTail",
+ "solution_module": "SolutionGftCoherentAnchoredTail",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.all_anchored_sources",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.anchored_source_triangle",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.at_least_one_large_source",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.relative_quaternion_components",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.displacement_in_bisector_frame",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.translated_ellipsoid_quadratic",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.translated_ellipsoid_positive_ray",
+  "ImaginedCosmos.Census.GftCoherentAnchoredTail.anchored_shell_exponent"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

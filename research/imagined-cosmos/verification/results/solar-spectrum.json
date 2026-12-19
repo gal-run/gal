@@ -1,0 +1,231 @@
+{
+  "radiative": [
+    {
+      "R4_time_unit_s": 1.7883401817035773,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 2.809118188479697,
+      "h_MeV": 1.9343694036321066,
+      "omega": 4.494758818121529,
+      "qed_order": 0,
+      "residue": 0.22245118916655562,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1
+    },
+    {
+      "R4_time_unit_s": 1.80424582055428,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 2.834102707561707,
+      "h_MeV": 1.926402495977279,
+      "omega": 4.498202966820565,
+      "qed_order": 2,
+      "residue": 0.22230745729399448,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1
+    },
+    {
+      "R4_time_unit_s": 1.8027390088229258,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 2.8317358132289243,
+      "h_MeV": 1.9271381006993122,
+      "omega": 4.497866736718579,
+      "qed_order": 3,
+      "residue": 0.2223226256488411,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1
+    }
+  ],
+  "resonant_densities": [
+    {
+      "h_MeV": 2.0023633552890883,
+      "n": 4,
+      "qed_order": 0,
+      "rho_MeV4": -0.6112969493274669
+    },
+    {
+      "h_MeV": 1.8961938862475132,
+      "n": 5,
+      "qed_order": 0,
+      "rho_MeV4": 0.2838996625571554
+    },
+    {
+      "h_MeV": 1.99523921306881,
+      "n": 4,
+      "qed_order": 3,
+      "rho_MeV4": -0.6061243135001977
+    },
+    {
+      "h_MeV": 1.8893838686525506,
+      "n": 5,
+      "qed_order": 3,
+      "rho_MeV4": 0.27786093615041585
+    }
+  ],
+  "scope": "Independent thermal momentum integration and analytic differentiation on a circle in complex log h. Real pressure corrections use locally differentiated polynomial interpolation. The four-dimensional proper time is for an observer comoving in the hypothetical bubble, lifted using ds4=(L0 h) ds3 along the constant-radius background.",
+  "sterile_variations": [
+    {
+      "R4_time_unit_s": 37.62977137929152,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 59.108706660722845,
+      "h_MeV": 0.5339227525312724,
+      "omega": 5.582799093416478,
+      "qed_order": 0,
+      "residue": -0.17309576111789293,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.42250000000000004
+    },
+    {
+      "R4_time_unit_s": 15.069948806935205,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 23.671820230920954,
+      "h_MeV": 0.7601404391144945,
+      "omega": 5.094502361111577,
+      "qed_order": 0,
+      "residue": -0.05742380302273114,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.5625
+    },
+    {
+      "R4_time_unit_s": 7.989590260829814,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 12.550019034307752,
+      "h_MeV": 1.0050389061939073,
+      "omega": 4.937578223951331,
+      "qed_order": 0,
+      "residue": 0.03946252220703797,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.7224999999999999
+    },
+    {
+      "R4_time_unit_s": 3.817558278832786,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 5.996606521715988,
+      "h_MeV": 1.4188590317560268,
+      "omega": 4.840428743239346,
+      "qed_order": 0,
+      "residue": 0.0992831282914998,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1
+    },
+    {
+      "R4_time_unit_s": 1.756048315726496,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 2.7583942440175444,
+      "h_MeV": 2.0652191512186007,
+      "omega": 4.789938059844727,
+      "qed_order": 0,
+      "residue": 0.12798929573504056,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1.44
+    },
+    {
+      "R4_time_unit_s": 0.539569923730348,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 0.847554454244633,
+      "h_MeV": 3.6961864110526133,
+      "omega": 4.7588569462907255,
+      "qed_order": 0,
+      "residue": 0.14439610757948151,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 2.5600000000000005
+    },
+    {
+      "R4_time_unit_s": 0.21926014762510615,
+      "bosons": 4,
+      "comoving_4d_turnaround_s": 0.3444130345020235,
+      "h_MeV": 5.7858062371775,
+      "omega": 4.7503630126455585,
+      "qed_order": 0,
+      "residue": 0.14868335499951443,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 4.0
+    },
+    {
+      "R4_time_unit_s": 29.93865929370501,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 47.02753604771572,
+      "h_MeV": 0.522786954000805,
+      "omega": 4.867728923315983,
+      "qed_order": 0,
+      "residue": 0.08293101910907488,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.30250000000000005
+    },
+    {
+      "R4_time_unit_s": 12.021423635205421,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 18.883208089026027,
+      "h_MeV": 0.7781593633599972,
+      "omega": 4.649510760625522,
+      "qed_order": 0,
+      "residue": 0.19178431809800803,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.42250000000000004
+    },
+    {
+      "R4_time_unit_s": 6.1427100704331306,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 9.648946415202381,
+      "h_MeV": 1.0638862348139362,
+      "omega": 4.565255022913798,
+      "qed_order": 0,
+      "residue": 0.21445900014515676,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.5625
+    },
+    {
+      "R4_time_unit_s": 3.5475545952345713,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 5.572485727298821,
+      "h_MeV": 1.3844603344511224,
+      "omega": 4.524371558965776,
+      "qed_order": 0,
+      "residue": 0.22037763255018256,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 0.7224999999999999
+    },
+    {
+      "R4_time_unit_s": 1.7883401817035773,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 2.809118188479697,
+      "h_MeV": 1.9343694036321066,
+      "omega": 4.494758818121529,
+      "qed_order": 0,
+      "residue": 0.22245118916655562,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1
+    },
+    {
+      "R4_time_unit_s": 0.8457285211743875,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 1.3284672545264078,
+      "h_MeV": 2.800241475475216,
+      "omega": 4.47803207318057,
+      "qed_order": 0,
+      "residue": 0.22278077591716614,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 1.44
+    },
+    {
+      "R4_time_unit_s": 0.2642888457450307,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 0.4151439481091572,
+      "h_MeV": 4.994903105981451,
+      "omega": 4.467302784144747,
+      "qed_order": 0,
+      "residue": 0.22266876667376345,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 2.5600000000000005
+    },
+    {
+      "R4_time_unit_s": 0.10788466065717343,
+      "bosons": 5,
+      "comoving_4d_turnaround_s": 0.1694648286778019,
+      "h_MeV": 7.812888354748462,
+      "omega": 4.461849186711735,
+      "qed_order": 0,
+      "residue": 0.22251448313786978,
+      "rho_MeV4": 0,
+      "sterile_mass_factor": 4.0
+    }
+  ]
+}

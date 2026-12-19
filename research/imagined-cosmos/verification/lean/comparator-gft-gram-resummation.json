@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftGramResummation",
+ "solution_module": "SolutionGftGramResummation",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftGramResummation.trace_generating_denominator",
+  "ImaginedCosmos.Census.GftGramResummation.expansion_remaining_degree",
+  "ImaginedCosmos.Census.GftGramResummation.expansion_spin_degree",
+  "ImaginedCosmos.Census.GftGramResummation.gram_determinant_polynomial",
+  "ImaginedCosmos.Census.GftGramResummation.gaussian_factor_ratio_step",
+  "ImaginedCosmos.Census.GftGramResummation.beta_gamma_ratio_step",
+  "ImaginedCosmos.Census.GftGramResummation.principal_change_of_variables",
+  "ImaginedCosmos.Census.GftGramResummation.normalized_odd_even_sign"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

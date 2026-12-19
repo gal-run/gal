@@ -1,0 +1,14 @@
+LCDM best: chi2=10.274 Om=0.297 beta=29.514 (dof=11)
+RVM  best: chi2=10.271 nu=-0.022 Om=0.304 beta=29.524 (dof=10)
+LCDM Om=0.315: chi2=14.154 beta=29.921
+
+nu profile (Om,beta profiled):
+# sub-0.01 dChi2_vs_LCDMbest values below are Om-grid discretization noise on an
+# exactly flat profile (twin identity), not evidence for nu != 0.
+  nu=-0.100 chi2=10.272 at Om=0.327  dChi2_vs_LCDMbest=-0.002
+  nu=-0.050 chi2=10.272 at Om=0.312  dChi2_vs_LCDMbest=-0.002
+  nu=-0.022 chi2=10.271 at Om=0.304  dChi2_vs_LCDMbest=-0.003
+  nu=+0.000 chi2=10.274 at Om=0.297  dChi2_vs_LCDMbest=+0.000
+  nu=+0.045 chi2=10.271 at Om=0.284  dChi2_vs_LCDMbest=-0.003
+  nu=+0.050 chi2=10.274 at Om=0.283  dChi2_vs_LCDMbest=-0.000
+  nu=+0.100 chi2=10.272 at Om=0.268  dChi2_vs_LCDMbest=-0.002

@@ -1,0 +1,27 @@
+{
+ "challenge_module": "ChallengeBraidingTime",
+ "solution_module": "SolutionBraidingTime",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingTime.selected_root_derivative",
+  "ImaginedCosmos.Census.BraidingTime.clock_density_regular",
+  "ImaginedCosmos.Census.BraidingTime.clock_integral_control",
+  "ImaginedCosmos.Census.BraidingTime.clock_inverse",
+  "ImaginedCosmos.Census.BraidingTime.connecting_dust_history"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.BraidingTime.normalizedExcess",
+  "ImaginedCosmos.Census.BraidingTime.clockDensity",
+  "ImaginedCosmos.Census.BraidingTime.properClock",
+  "ImaginedCosmos.Census.BraidingTime.InRootBand"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

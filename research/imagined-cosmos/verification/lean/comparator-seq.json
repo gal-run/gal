@@ -1,0 +1,19 @@
+{
+ "challenge_module": "ChallengeSeq",
+ "solution_module": "SolutionSeq",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Seq.sequester_cancels_correction",
+  "ImaginedCosmos.Census.Seq.sequester_residual_free"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

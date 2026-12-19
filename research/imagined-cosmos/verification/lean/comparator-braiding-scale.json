@@ -1,0 +1,23 @@
+{
+ "challenge_module": "ChallengeBraidingScale",
+ "solution_module": "SolutionBraidingScale",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingScale.proper_clock_scale",
+  "ImaginedCosmos.Census.BraidingScale.common_normalized_clock",
+  "ImaginedCosmos.Census.BraidingScale.fixed_bare_vacuum_action_scaling",
+  "ImaginedCosmos.Census.BraidingScale.fixed_vacuum_field_scaling",
+  "ImaginedCosmos.Census.BraidingScale.normalized_scalar_coefficients",
+  "ImaginedCosmos.Census.BraidingScale.every_positive_de_sitter_scale"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

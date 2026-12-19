@@ -1,0 +1,22 @@
+{
+  "Python": "3.12.3",
+  "flint": "0.8.0",
+  "implementation": "fresh directory, three input files and source only; byte-identical outputs on this software stack",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.5",
+  "replayed": {
+    "boundary": "8fef5d9ae71526824a27e8abf29ebca27ae0ec57b06c911f0f11b517c4c9311a",
+    "circle": "491a82b933b480b6f2f31a2db81d6922fcc5c4bb086a542a08568263194dbe55",
+    "flavour": "afae843e09f15b64bef2fdde8cbd8c8312d171ff55fa23c0074740b7adae5786",
+    "heavy": "b0f1334b539b648e1e9d56976574c00c0597f3c7f29d68a18eecd1cf566385e5",
+    "joint": "a15edccf9beca1b5a83f9ee898b611ca8a36b3719349410e0ae8671fa286f3a6",
+    "light": "ea543d974d71550d4317778e16b614728948c2f2801347f1858eb575209e37fe",
+    "majorana": "df0b04484daa42e55870aa466e3dee85942d39994c55d72a08a9e593f5b518d1",
+    "projector": "5f08ab7fdbe056af19aa4cb6e3b89e899e5ade2872d3e584ba2cdbd05a58905c",
+    "texture": "d1d0d64bc37df1f17b0cd3e09526dbe31f7ea38e46f79c18feb58116d9e68960",
+    "threshold": "ffaeeedc6ddad59e1646b839e41c57dd4bc591349bc498e76efde92d1f6a3149",
+    "xenon": "e85c1405224ed4503de1ddde80d99e63808d9daa1ad8c3748d8424a5852e28bb"
+  },
+  "scipy": "1.18.1",
+  "sympy": "1.14.0"
+}

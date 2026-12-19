@@ -1,0 +1,14 @@
+{
+  "exact_Bianchi_R": "12*H**2 + 7*q**2*Derivative(h(t), t)**2/18",
+  "tensor_einstein_coefficient": "48*H**2*alpha + M2 - Q*xi",
+  "trace_shift_per_alpha": -12,
+  "metric_diffeomorphism_component_tests": 16,
+  "exceptional_hessian_component_tests": 16,
+  "exceptional_scalar_laplacian_over_H2": -4,
+  "exceptional_tensor_L": -2,
+  "einstein_operator": "L",
+  "weyl_operator": "L(L+2)",
+  "normalized_local_inverse": "(M2-xi*Q+4*alpha*R)/M2 - 4*gamma*H2/M2*(L+2)",
+  "direct_time_operator_checks": 2,
+  "curvature_shear_factor": "p*(p+1) in the electric Weyl tensor"
+}

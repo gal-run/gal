@@ -1,0 +1,13 @@
+{
+  "originals": {
+    "binding": "4a2d5b42f38b5343df3e40dcf0b8f4395176f66e283c96ea1908170bf3ec1ff5",
+    "binding-aps": "5e5f4eccc52d4d719ec25f939b77996b8b9d72b1a8f6b4d470cc53daef41bd05",
+    "moves": "4d284bfb5c11d78be8aeb59b519c19d3e9fa597f283668935fef25913282b3a4",
+    "gravity-s2": "bda7cc9454c57c8d2bfdd93e67d1c6735a516a401a97052baf34c253a765e23e",
+    "planck-parameters": "868a49562c9550e510d7446739aa36f9ece5c72a9d5e2f7248eb4772dd11e18b",
+    "planck-topology": "03d554f8e00ee6eb86835e719c215aa547c3f47be51e9cbe1db1a7802f78919b",
+    "eht": "e6f82aa9283a4b3019641bd6c417a7c1e2e0b8c614ca547c4f36d66fcc7ad9e3"
+  },
+  "rebuilt_archive_sha256": "af31ec705b659431e0e097cace5e03f2c5e4608028763b92df8cc800a66b2453",
+  "extracted_measurements_match": true
+}

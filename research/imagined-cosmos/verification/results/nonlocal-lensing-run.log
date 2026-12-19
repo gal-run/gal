@@ -1,0 +1,21 @@
+714b9450bc8cbad0cb2360b731b6d8d627370ebaaba98bf0f4fa86134f27a72c  nonlocal_lensing.py
+970454afee63bb3ab32d7eb0285a803d4d8cc14bcaef5833f9aff3887f8d664c  nonlocal_lensing_checks.py
+107c5ea396ca26e3bfd0abffab27ae2d8a714b10609c39b1ef3b00c3af7dfc0c  nonlocal_lensing_identities.py
+bfdb4d22e074e2115f13e7e8dfc8186d0d392d42d765c890abea736cf403f9de  nonlocal_growth.py
+81e67fe9ca3644af58c1cf8a7b54a1970b2446c2e0eba886dafa11eb9953d180  nonlocal_growth_checks.py
+250faa8fc972553bf5cb7452f3c461175aec85835f5246a1b359456779e8d10e  ../results/nonlocal-growth-identities.json
+START 2026-12-09 21:34:41 UTC
+identities-rc=0
+IDENTITIES-END 2026-12-09 21:34:41 UTC
+sigma: 1/F | established: True | checks as expected: 8 of 8
+Sigma today: 1.424554 | sigma8 model: 0.8586 | table: [(0.0, np.float64(1.4246), 1.0574), (0.25, np.float64(1.2439), 1.0359), (0.5, np.float64(1.1508), 1.0232), (1.0, np.float64(1.0679), 1.0108), (2.0, np.float64(1.0209), 1.0034), (3.0, np.float64(1.0089), 1.0015), (5.0, np.float64(1.0027), 1.0004)]
+CMB: R min 1.06908 at L=400, max 1.40597 | P model 0.6298 | n_C 1.93 (LCDM 0.95) | consistent with CMB lensing
+controls: {'bbks': 1.0682984457830205, 'z_star': {'1080.0': 1.0690939574873581, '1100.0': 1.0690606456480183}, 'z_i_49': 1.0690850315775497}
+shear: R min 1.43909 | S8 model 1.0007 | n {'KiDS-1000': 8.38, 'DES Y3': 8.14, 'DES Y3 + KiDS-1000': 8.75} | excluded by cosmic shear in linear theory
+verdict: consistent with CMB lensing; excluded by cosmic shear in linear theory, no screening | warnings: 0
+main-rc=0
+MAIN-END 2026-12-09 21:34:55 UTC
+all agree: True | comparisons: 15 | failures: [] | largest: 0.000000018659
+checks-rc=0
+END 2026-12-09 21:36:11 UTC
+nl-run-done

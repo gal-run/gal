@@ -1,0 +1,163 @@
+{
+  "H_target_eV": 1.1899272340368604e-33,
+  "Mbar_eV": 2.435323460084288e+27,
+  "cases": {
+    "free_SM_UV": {
+      "H_eV": 1.301314104082446e+28,
+      "H_over_target": 1.0936081357409585e+61,
+      "a": "1991/720",
+      "anomaly_fraction_at_target": 8.361352542327482e-123,
+      "branches": {
+        "double": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-1.672270508465496489236e-122",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 2.0
+        },
+        "negative_one": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "8.361352542327482446179e-123",
+          "low_de_Sitter": false,
+          "response_low": 1.0,
+          "small_H2_relative_observed": -1.0
+        },
+        "one": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-8.361352542327482446179e-123",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 1.0
+        },
+        "particle_threshold": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-3.318953491604699091848e-68",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 3.969397863328017e+54
+        },
+        "zero": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-2.791563537593634182885e-181",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 0.0
+        }
+      },
+      "tidal_ratio": 1.1959787545588146e+122
+    },
+    "one_scalar": {
+      "H_eV": 4.105847068139803e+29,
+      "H_over_target": 3.4505026447798876e+62,
+      "a": "1/360",
+      "anomaly_fraction_at_target": 8.399148711529365e-126,
+      "branches": {
+        "double": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-1.679829742305872917364e-125",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 2.0
+        },
+        "negative_one": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "8.39914871152936458682e-126",
+          "low_de_Sitter": false,
+          "response_low": 1.0,
+          "small_H2_relative_observed": -1.0
+        },
+        "one": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-8.39914871152936458682e-126",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 1.0
+        },
+        "particle_threshold": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-3.333956294931892608587e-71",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 3.969397863328017e+54
+        },
+        "zero": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-1.435741367401246310032e-181",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 0.0
+        }
+      },
+      "tidal_ratio": 1.1905968501633e+125
+    },
+    "photon": {
+      "H_eV": 5.214430990971148e+28,
+      "H_over_target": 4.3821427410153893e+61,
+      "a": "31/180",
+      "anomaly_fraction_at_target": 5.207472201148206e-124,
+      "branches": {
+        "double": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-1.041494440229641208766e-123",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 2.0
+        },
+        "negative_one": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "5.207472201148206043828e-124",
+          "low_de_Sitter": false,
+          "response_low": 1.0,
+          "small_H2_relative_observed": -1.0
+        },
+        "one": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-5.207472201148206043828e-124",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 1.0
+        },
+        "particle_threshold": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-2.067052902857773417324e-69",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 3.969397863328017e+54
+        },
+        "zero": {
+          "large_H2_relative_zero": 1.0,
+          "large_fractional_change": "-2.781748899339914725688e-181",
+          "low_de_Sitter": true,
+          "response_low": 1.0,
+          "small_H2_relative_observed": 0.0
+        }
+      },
+      "tidal_ratio": 1.9203175002633868e+123
+    }
+  },
+  "domain": "Maximally symmetric 4D vacuum, conformal matter, effective semiclassical trace. The UV SM count is a free-field benchmark; the high branch is outside a controlled observed late-time EFT.",
+  "inputs": {
+    "G_SI": "0.000000000066743",
+    "J_per_eV": "0.0000000000000000001602176634",
+    "Mpc_m": "30856775814913673000000.0",
+    "Weyl_fermions": 45,
+    "benchmark_OmegaLambda": 0.685,
+    "c_SI": "299792458.0",
+    "cosmological_benchmark_H0_km_s_Mpc": 67.4,
+    "h_SI": "0.000000000000000000000000000000000662607015",
+    "real_scalars": 4,
+    "vectors": 12
+  },
+  "photon_a_units": 1.9203175002633868e+123,
+  "required_a": 3.307213472675833e+122,
+  "required_scalar_species": 1.1905968501633e+125,
+  "rho_target_eV4": 2.519273790210542e-11,
+  "sources": {
+    "SI": "https://physics.nist.gov/cuu/Constants/",
+    "anomaly": "10.1103/PhysRevD.63.083504",
+    "cosmological_benchmark": "10.1051/0004-6361/201833910",
+    "heat_kernel": "10.1016/0550-3213(79)90516-9",
+    "species": "10.1103/PhysRevD.77.045027"
+  },
+  "species_cutoff_over_H_scalar": 0.005931354528476476
+}

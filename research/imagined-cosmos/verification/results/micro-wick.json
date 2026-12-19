@@ -1,0 +1,149 @@
+{
+  "forward_electron_coefficient": -3.771236166327411,
+  "forward_neutrino_coefficient": -3.771236166327411,
+  "forward_primary_value": -3.771236166328254,
+  "interpretation": "One tree W or Z exchange through two derivatives; all finite winding factors use the same measured-mass subtraction. Finite-temperature index-of-refraction crosscheck uses thermal phases for both species. The physical vacuum uses periodic neutral fields and the charged symmetry angle. Terms with two Fermi vertices and full radiative matching are different perturbative orders and are not included.",
+  "massive_leptonic": [
+    {
+      "W_derivative_eV4": 0.0,
+      "Z_derivative_eV4": -1.2888095264832963e-53,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 0.1,
+      "neutral_contact_eV4": 1.8178765059684956e-31,
+      "photon_eighth_eV4": -5.510062311649778e-37,
+      "spin_crosscheck_relative": 1.1102230246251565e-16
+    },
+    {
+      "W_derivative_eV4": 0.0,
+      "Z_derivative_eV4": -4.256869848152831e-51,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 0.19,
+      "neutral_contact_eV4": 1.1431390186297765e-29,
+      "photon_eighth_eV4": -9.358049062974215e-35,
+      "spin_crosscheck_relative": 2.220446049250313e-16
+    },
+    {
+      "W_derivative_eV4": 0.0,
+      "Z_derivative_eV4": -3.3889486862646356e-45,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 1.0,
+      "neutral_contact_eV4": 3.6465281514741897e-26,
+      "photon_eighth_eV4": -5.510062311649775e-29,
+      "spin_crosscheck_relative": 1.1102230246251565e-16
+    },
+    {
+      "W_derivative_eV4": 0.0,
+      "Z_derivative_eV4": -3.435257645615596e-29,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 100.0,
+      "neutral_contact_eV4": 5.175718227522309e-18,
+      "photon_eighth_eV4": -5.510062311649775e-13,
+      "spin_crosscheck_relative": 1.1102230246251565e-16
+    },
+    {
+      "W_derivative_eV4": 0.0,
+      "Z_derivative_eV4": -4.713392247713723e-27,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 185.0,
+      "neutral_contact_eV4": 6.072908378885902e-17,
+      "photon_eighth_eV4": -7.560148695114956e-11,
+      "spin_crosscheck_relative": 0.0
+    },
+    {
+      "W_derivative_eV4": 1.0304049656752572e-31,
+      "Z_derivative_eV4": -3.4352625749313777e-13,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 10000.0,
+      "neutral_contact_eV4": 5.194750209240766e-10,
+      "photon_eighth_eV4": -5510.062311649775,
+      "spin_crosscheck_relative": 4.440892098500626e-16
+    },
+    {
+      "W_derivative_eV4": 21.567306058646427,
+      "Z_derivative_eV4": -17.617356238314372,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 511000.0,
+      "neutral_contact_eV4": 441782277.73043144,
+      "photon_eighth_eV4": -2.5616731204568992e+17,
+      "spin_crosscheck_relative": 0.0
+    },
+    {
+      "W_derivative_eV4": 985728.9319425828,
+      "Z_derivative_eV4": -744907.2575634336,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 1930000.0,
+      "neutral_contact_eV4": 185777769327.43158,
+      "photon_eighth_eV4": -1.0607547428170774e+22,
+      "spin_crosscheck_relative": 2.220446049250313e-16
+    },
+    {
+      "W_derivative_eV4": 2013107056.5658,
+      "Z_derivative_eV4": -1513700412.4121287,
+      "charged_current_contact_eV4": 0.0,
+      "h_eV": 5000000.0,
+      "neutral_contact_eV4": 9098259802422.107,
+      "photon_eighth_eV4": -2.152368090488194e+25,
+      "spin_crosscheck_relative": 2.220446049250313e-16
+    }
+  ],
+  "massless_neutrino_C8": -3.4352628350806973e-45,
+  "photon_C8": -5.510062311649775e-29,
+  "point_split": {
+    "richardson": 0.09760303093735279,
+    "trace_contraction": 0.09760303104396068,
+    "values": [
+      0.09759584781068231,
+      0.09760123395628881,
+      0.0976025816920868
+    ]
+  },
+  "real_holonomy": [
+    {
+      "contact": 0.0,
+      "tadpole": 0.0,
+      "theta": 0.0
+    },
+    {
+      "contact": -0.000345665781225311,
+      "tadpole": 0.026075026986925015,
+      "theta": 0.17
+    },
+    {
+      "contact": -0.004779875458117324,
+      "tadpole": 0.09696273622190721,
+      "theta": 1.0471975511965976
+    },
+    {
+      "contact": 0.0,
+      "tadpole": 0.0,
+      "theta": 3.141592653589793
+    },
+    {
+      "contact": -0.004487769269302083,
+      "tadpole": -0.09395325529641979,
+      "theta": 4.5553093477052
+    }
+  ],
+  "thermal_chemical_potential": [
+    [
+      -1.0,
+      -0.36710706121411263
+    ],
+    [
+      -0.2,
+      -0.06693685648971294
+    ],
+    [
+      0.0,
+      0.0
+    ],
+    [
+      0.2,
+      0.06693685648971294
+    ],
+    [
+      1.0,
+      0.36710706121411263
+    ]
+  ]
+}

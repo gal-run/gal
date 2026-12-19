@@ -1,0 +1,391 @@
+{
+  "closest_over_reference": 126101.42757292512,
+  "closest_registered_levels": {
+    "h_eV": 0.19092698638899594,
+    "n": 4,
+    "negative_compact_vacuum": true,
+    "omega_squared": 15.99999999999997,
+    "residual_eV4": -0.0008907228466058038,
+    "source_eV4": 3.170838465693226e-06,
+    "source_independent_condition": "linear frequency 4",
+    "weak_F_eV4": 1.1755025955479359e-29
+  },
+  "fifth": [
+    {
+      "h_eV": 0.18167130063558282,
+      "negative_compact_vacuum": true,
+      "omega_squared": 25.000000000000128,
+      "residual_eV4": -0.0007607608374106603,
+      "source_eV4": 3.169836822544439e-05,
+      "source_independent_condition": "D\u00b2F\u221222 DF=0",
+      "weak_F_eV4": 8.822231185104255e-30
+    },
+    {
+      "h_eV": 143175.09610191613,
+      "negative_compact_vacuum": false,
+      "omega_squared": 24.999999999999673,
+      "residual_eV4": 6.931485471018143e+19,
+      "source_eV4": -2.888118946257255e+18,
+      "source_independent_condition": "D\u00b2F\u221222 DF=0",
+      "weak_F_eV4": 48625.68434727956
+    },
+    {
+      "h_eV": 1896193.8837169993,
+      "negative_compact_vacuum": true,
+      "omega_squared": 25.000000000000195,
+      "residual_eV4": -6.813591844465208e+24,
+      "source_eV4": 2.8389966018605914e+23,
+      "source_independent_condition": "D\u00b2F\u221222 DF=0",
+      "weak_F_eV4": 172569740260.5105
+    }
+  ],
+  "frequency_levels": {
+    "10": [
+      {
+        "h_eV": 0.1740529666937065,
+        "negative_compact_vacuum": true,
+        "omega_squared": 99.99999999999575,
+        "residual_eV4": -0.0006623264015368365,
+        "source_eV4": 4.912755269437976e-05,
+        "source_independent_condition": "linear frequency 10",
+        "weak_F_eV4": 6.86364569090663e-30
+      },
+      {
+        "h_eV": 1813459.4063820723,
+        "negative_compact_vacuum": true,
+        "omega_squared": 99.99999999997789,
+        "residual_eV4": -5.106926917493231e+24,
+        "source_eV4": 7.683062702555853e+23,
+        "source_independent_condition": "linear frequency 10",
+        "weak_F_eV4": 143197980024.91724
+      }
+    ],
+    "11": [
+      {
+        "h_eV": 0.17371310108600607,
+        "negative_compact_vacuum": true,
+        "omega_squared": 121.00000000001164,
+        "residual_eV4": -0.0006581132009373254,
+        "source_eV4": 4.978872896856182e-05,
+        "source_independent_condition": "linear frequency 11",
+        "weak_F_eV4": 6.784921340935666e-30
+      },
+      {
+        "h_eV": 1809873.075484894,
+        "negative_compact_vacuum": true,
+        "omega_squared": 120.99999999994206,
+        "residual_eV4": -5.039736916641811e+24,
+        "source_eV4": 7.855608991744969e+23,
+        "source_independent_condition": "linear frequency 11",
+        "weak_F_eV4": 142015481767.16922
+      }
+    ],
+    "12": [
+      {
+        "h_eV": 0.1734602536492614,
+        "negative_compact_vacuum": true,
+        "omega_squared": 144.00000000000318,
+        "residual_eV4": -0.0006549885620504797,
+        "source_eV4": 5.027445440376444e-05,
+        "source_independent_condition": "linear frequency 12",
+        "weak_F_eV4": 6.726809143196067e-30
+      },
+      {
+        "h_eV": 1807210.9259446412,
+        "negative_compact_vacuum": true,
+        "omega_squared": 144.0000000000069,
+        "residual_eV4": -4.990216009953148e+24,
+        "source_eV4": 7.981794734493563e+23,
+        "source_independent_condition": "linear frequency 12",
+        "weak_F_eV4": 141142420569.4266
+      }
+    ],
+    "13": [
+      {
+        "h_eV": 0.17326675815799425,
+        "negative_compact_vacuum": true,
+        "omega_squared": 169.0000000000362,
+        "residual_eV4": -0.0006526030432427611,
+        "source_eV4": 5.0642625922213176e-05,
+        "source_independent_condition": "linear frequency 13",
+        "weak_F_eV4": 6.682599268430093e-30
+      },
+      {
+        "h_eV": 1805177.1094140797,
+        "negative_compact_vacuum": true,
+        "omega_squared": 168.99999999996663,
+        "residual_eV4": -4.952586258236656e+24,
+        "source_eV4": 8.077114900040479e+23,
+        "source_independent_condition": "linear frequency 13",
+        "weak_F_eV4": 140478120640.15768
+      }
+    ],
+    "14": [
+      {
+        "h_eV": 0.1731152223042072,
+        "negative_compact_vacuum": true,
+        "omega_squared": 195.99999999995188,
+        "residual_eV4": -0.0006507382515480635,
+        "source_eV4": 5.092882467330716e-05,
+        "source_independent_condition": "linear frequency 14",
+        "weak_F_eV4": 6.648134002572034e-30
+      },
+      {
+        "h_eV": 1803586.4107438137,
+        "negative_compact_vacuum": true,
+        "omega_squared": 195.99999999997712,
+        "residual_eV4": -4.923277378369212e+24,
+        "source_eV4": 8.151016398321548e+23,
+        "source_independent_condition": "linear frequency 14",
+        "weak_F_eV4": 139960179474.48883
+      }
+    ],
+    "2": [
+      {
+        "h_eV": 102748.32092412835,
+        "negative_compact_vacuum": true,
+        "omega_squared": 3.999999999999985,
+        "residual_eV4": -6.062016554540507e+18,
+        "source_eV4": -2.172503536486965e+19,
+        "source_independent_condition": "linear frequency 2",
+        "weak_F_eV4": 1047.1806937705358
+      }
+    ],
+    "3": [
+      {
+        "h_eV": 0.24985198164593592,
+        "negative_compact_vacuum": true,
+        "omega_squared": 9.0,
+        "residual_eV4": -0.0019925338948383075,
+        "source_eV4": -0.00044701763433206693,
+        "source_independent_condition": "linear frequency 3",
+        "weak_F_eV4": 5.187726374888221e-29
+      },
+      {
+        "h_eV": 2774107.8174323626,
+        "negative_compact_vacuum": true,
+        "omega_squared": 8.999999999999982,
+        "residual_eV4": -4.8182950648435756e+25,
+        "source_eV4": -2.242658954709608e+25,
+        "source_independent_condition": "linear frequency 3",
+        "weak_F_eV4": 831309454099.2908
+      }
+    ],
+    "4": [
+      {
+        "h_eV": 0.19092698638899594,
+        "negative_compact_vacuum": true,
+        "omega_squared": 15.99999999999997,
+        "residual_eV4": -0.0008907228466058038,
+        "source_eV4": 3.170838465693226e-06,
+        "source_independent_condition": "linear frequency 4",
+        "weak_F_eV4": 1.1755025955479359e-29
+      },
+      {
+        "h_eV": 2002363.3526433685,
+        "negative_compact_vacuum": true,
+        "omega_squared": 16.0000000000001,
+        "residual_eV4": -9.469496216772215e+24,
+        "source_eV4": -6.11296947441346e+23,
+        "source_independent_condition": "linear frequency 4",
+        "weak_F_eV4": 216567061525.52368
+      }
+    ],
+    "5": [
+      {
+        "h_eV": 0.18167130063558282,
+        "negative_compact_vacuum": true,
+        "omega_squared": 25.000000000000128,
+        "residual_eV4": -0.0007607608374106603,
+        "source_eV4": 3.169836822544439e-05,
+        "source_independent_condition": "linear frequency 5",
+        "weak_F_eV4": 8.822231185104255e-30
+      },
+      {
+        "h_eV": 1896193.8837169993,
+        "negative_compact_vacuum": true,
+        "omega_squared": 25.000000000000195,
+        "residual_eV4": -6.813591844465208e+24,
+        "source_eV4": 2.8389966018605914e+23,
+        "source_independent_condition": "linear frequency 5",
+        "weak_F_eV4": 172569740260.5105
+      }
+    ],
+    "6": [
+      {
+        "h_eV": 0.1781047556700802,
+        "negative_compact_vacuum": true,
+        "omega_squared": 35.99999999999981,
+        "residual_eV4": -0.0007137246993067265,
+        "source_eV4": 4.049428802537808e-05,
+        "source_independent_condition": "linear frequency 6",
+        "weak_F_eV4": 7.857863317352845e-30
+      },
+      {
+        "h_eV": 1856911.0035485271,
+        "negative_compact_vacuum": true,
+        "omega_squared": 35.99999999999889,
+        "residual_eV4": -5.965266437748763e+24,
+        "source_eV4": 5.351681885736301e+23,
+        "source_independent_condition": "linear frequency 6",
+        "weak_F_eV4": 158115002364.949
+      }
+    ],
+    "7": [
+      {
+        "h_eV": 0.17628693934069006,
+        "negative_compact_vacuum": true,
+        "omega_squared": 49.00000000000293,
+        "residual_eV4": -0.000690397799025398,
+        "source_eV4": 4.454132787802916e-05,
+        "source_independent_condition": "linear frequency 7",
+        "weak_F_eV4": 7.398903808847809e-30
+      },
+      {
+        "h_eV": 1837259.0308351188,
+        "negative_compact_vacuum": true,
+        "omega_squared": 48.99999999999714,
+        "residual_eV4": -5.566842508402487e+24,
+        "source_eV4": 6.462206932385954e+23,
+        "source_independent_condition": "linear frequency 7",
+        "weak_F_eV4": 151232038452.75668
+      }
+    ],
+    "8": [
+      {
+        "h_eV": 0.17521629599534214,
+        "negative_compact_vacuum": true,
+        "omega_squared": 63.99999999999545,
+        "residual_eV4": -0.000676862575758025,
+        "source_eV4": 4.6791768457808176e-05,
+        "source_independent_condition": "linear frequency 8",
+        "weak_F_eV4": 7.138488411100744e-30
+      },
+      {
+        "h_eV": 1825804.140067826,
+        "negative_compact_vacuum": true,
+        "omega_squared": 63.99999999999592,
+        "residual_eV4": -5.342423117361235e+24,
+        "source_eV4": 7.06643170059618e+23,
+        "source_independent_condition": "linear frequency 8",
+        "weak_F_eV4": 147324439933.48102
+      }
+    ],
+    "9": [
+      {
+        "h_eV": 0.17452625720921996,
+        "negative_compact_vacuum": true,
+        "omega_squared": 81.00000000000585,
+        "residual_eV4": -0.0006682188753673791,
+        "source_eV4": 4.8190885233589114e-05,
+        "source_independent_condition": "linear frequency 9",
+        "weak_F_eV4": 6.974453983019873e-30
+      },
+      {
+        "h_eV": 1818468.8911598157,
+        "negative_compact_vacuum": true,
+        "omega_squared": 81.00000000000145,
+        "residual_eV4": -5.201700919984705e+24,
+        "source_eV4": 7.437099693762009e+23,
+        "source_independent_condition": "linear frequency 9",
+        "weak_F_eV4": 144861977086.58002
+      }
+    ]
+  },
+  "hierarchy": {
+    "free_over_reference": -102693667679766.89,
+    "photon_over_reference": -2.9999999999999987,
+    "weak_over_reference": 2.412486496044871e-06
+  },
+  "illustrative_radii": [
+    {
+      "h_eV": 0.1,
+      "isolated_photon_eighth": -5.510062311649778e-37,
+      "massless_quartic": -2.240977885189215e-05,
+      "operator_residual": -8.215877756550639e-05,
+      "stationarity_at_zero": -9.912190379398902e-05,
+      "weak_F": 1.8178765059684959e-31
+    },
+    {
+      "h_eV": 0.19,
+      "isolated_photon_eighth": -9.358049062974215e-35,
+      "massless_quartic": -4.8854380810192255e-05,
+      "operator_residual": -0.000877190273715295,
+      "stationarity_at_zero": -1.2842157583750905e-05,
+      "weak_F": 1.1431390186297768e-29
+    },
+    {
+      "h_eV": 1,
+      "isolated_photon_eighth": -5.510062311649775e-29,
+      "massless_quartic": 0.10126592636025566,
+      "operator_residual": -0.060597662712638514,
+      "stationarity_at_zero": 0.6234271799661368,
+      "weak_F": 3.64652815147419e-26
+    },
+    {
+      "h_eV": 10,
+      "isolated_photon_eighth": -5.510062311649775e-21,
+      "massless_quartic": 1095.6894114461059,
+      "operator_residual": -7.387132997578539,
+      "stationarity_at_zero": 6575.99170472266,
+      "weak_F": 5.00753704776861e-22
+    },
+    {
+      "h_eV": 184.94915754678942,
+      "isolated_photon_eighth": -7.54354298771006e-11,
+      "massless_quartic": 128311497.17706859,
+      "operator_residual": -2582.2469890264438,
+      "stationarity_at_zero": 769869628.7859347,
+      "weak_F": 6.066231863394837e-17
+    },
+    {
+      "h_eV": 10000.0,
+      "isolated_photon_eighth": -5510.062311649775,
+      "massless_quartic": 1096622710286784.2,
+      "operator_residual": -7558357.381360602,
+      "stationarity_at_zero": 6579736263610303.0,
+      "weak_F": 5.194750209240769e-10
+    },
+    {
+      "h_eV": 1000000.0,
+      "isolated_photon_eighth": -5.510062311649776e+19,
+      "massless_quartic": -2.1793795099452623e+23,
+      "operator_residual": 2.4314239873107454e+23,
+      "stationarity_at_zero": -1.202251165384441e+24,
+      "weak_F": 11021969574.231041
+    }
+  ],
+  "lowest_positive_fifth_ratio": 1260615.9311514772,
+  "photon_inverted_h_eV": 184.94915754678942,
+  "reference_eV4": 2.514514329236688e-11,
+  "scope": "One-loop thermodynamic integral for all declared massive species plus additive external source. All roots found on an explicit logarithmic mesh within 0.0001 eV to 5 MeV. The separate interval artifact rigorously covers its stated windows. h inferred from the photon term is a diagnostic only.",
+  "zero_density": [
+    {
+      "h_eV": 0.1918070954850198,
+      "negative_compact_vacuum": true,
+      "omega_squared": 15.586457317150014,
+      "residual_eV4": -0.0009036779340843779,
+      "source_eV4": -9.95530999799803e-19,
+      "source_independent_condition": "2F+DF=0",
+      "weak_F_eV4": 1.2068805177787848e-29
+    },
+    {
+      "h_eV": 144654.29382365127,
+      "negative_compact_vacuum": false,
+      "omega_squared": 22.24761945568093,
+      "residual_eV4": 7.608460449299895e+19,
+      "source_eV4": 467881.9442798107,
+      "source_independent_condition": "2F+DF=0",
+      "weak_F_eV4": 54001.31900796061
+    },
+    {
+      "h_eV": 1934369.4009352745,
+      "negative_compact_vacuum": true,
+      "omega_squared": 20.20285684437563,
+      "residual_eV4": -7.706228248849326e+24,
+      "source_eV4": 7383486649.619979,
+      "source_independent_condition": "2F+DF=0",
+      "weak_F_eV4": 187538233875.3217
+    }
+  ]
+}

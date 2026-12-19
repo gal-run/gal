@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftSignedPackets",
+ "solution_module": "SolutionGftSignedPackets",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSignedPackets.fourth_difference_cubic",
+  "ImaginedCosmos.Census.GftSignedPackets.centered_difference_multiplier",
+  "ImaginedCosmos.Census.GftSignedPackets.lattice_tail_budget",
+  "ImaginedCosmos.Census.GftSignedPackets.near_origin_envelope",
+  "ImaginedCosmos.Census.GftSignedPackets.far_from_origin_envelope",
+  "ImaginedCosmos.Census.GftSignedPackets.disjoint_frequency_windows",
+  "ImaginedCosmos.Census.GftSignedPackets.rescaled_noise_phase",
+  "ImaginedCosmos.Census.GftSignedPackets.squared_band_lower"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

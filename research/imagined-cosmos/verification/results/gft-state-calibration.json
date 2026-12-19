@@ -1,0 +1,448 @@
+{
+  "basis_sizes": {
+    "coarse": {
+      "hermite": 82,
+      "spatial": 12,
+      "timelike": 13
+    },
+    "fine": {
+      "hermite": 104,
+      "spatial": 18,
+      "timelike": 21
+    }
+  },
+  "coefficient_ratios": {
+    "coefficient_6": 72.7260851303492,
+    "coefficient_8": 301.57917987983694
+  },
+  "driving_frequency": [
+    0.18,
+    0.09
+  ],
+  "harmonic_static_relative_error": 3.3306690738754696e-16,
+  "matched_models": [
+    {
+      "confining_octic_margin": 0.1168362997429229,
+      "constrained_energy_bounds": [
+        {
+          "lower": 73275822.95359072,
+          "mean": -10000.0,
+          "relative_width": 1.0337426028778056e-05,
+          "upper": 73276580.4369902
+        },
+        {
+          "lower": 7327.582295359072,
+          "mean": -100.0,
+          "relative_width": 0.003765011636330829,
+          "upper": 7355.170727967271
+        },
+        {
+          "lower": 73.27582295359072,
+          "mean": -10.0,
+          "relative_width": 0.090604070914753,
+          "upper": 79.91491081281474
+        },
+        {
+          "lower": 78.39582295359072,
+          "mean": 10.0,
+          "relative_width": 0.025628117688264607,
+          "upper": 80.4049603305137
+        },
+        {
+          "lower": 7839.582295359072,
+          "mean": 100.0,
+          "relative_width": 0.0004081900424182248,
+          "upper": 7842.782334788756
+        },
+        {
+          "lower": 78395822.95359072,
+          "mean": 10000.0,
+          "relative_width": 1.5741994556222013e-07,
+          "upper": 78395835.2946569
+        }
+      ],
+      "coupling": 0.16,
+      "dressed_energy_coefficients": [
+        0.26232051985630594,
+        -0.0955207584171583,
+        0.04977105355989192,
+        -0.027907994214832386,
+        0.015810993724324273,
+        -0.008838923489938762,
+        0.004812573050429176,
+        -0.002524028706633045
+      ],
+      "dressed_gaps": [
+        1.2500000000000508,
+        1.5655691912581482
+      ],
+      "legendre": {
+        "coefficient_6": -1.4075145347355218e-07,
+        "coefficient_8": -9.635317481071198e-10,
+        "linear_susceptibility": 0.6397784815359477,
+        "mean_at_zero_force": -0.026768826192344067
+      },
+      "mass": 1.0160642442708594,
+      "omega": 1.2521647092422843,
+      "single_frequency_response": {
+        "6": {
+          "dressed_composite": [
+            -0.05653282459093277,
+            -0.005950213568787232
+          ],
+          "relative_disagreement": 1.3313381547237807e-08,
+          "spatial_direct": [
+            5.307109944910349e-08,
+            6.833104410075563e-08
+          ],
+          "transferred": [
+            5.3071098809702356e-08,
+            6.833104314264669e-08
+          ]
+        },
+        "8": {
+          "dressed_composite": [
+            -0.023028097842685568,
+            -0.00735308654903025
+          ],
+          "relative_disagreement": 1.5065714542325289e-06,
+          "spatial_direct": [
+            -6.71932923797941e-11,
+            2.9670695414485415e-10
+          ],
+          "transferred": [
+            -6.719320075630998e-11,
+            2.96707403223548e-10
+          ]
+        }
+      },
+      "spectral_moments": {
+        "absolute_g_error": 6.495637361325635e-13,
+        "mass_sum_rule_error": 1.7763568394002505e-15,
+        "mean_b6": 0.32505487510478565,
+        "moment_1_3_5": [
+          1.0000000000000018,
+          1.5679164590718213,
+          2.591504499470152
+        ],
+        "partial_lower_bounds": [
+          {
+            "levels": 1,
+            "minimum_abs_g": 0.0
+          },
+          {
+            "levels": 2,
+            "minimum_abs_g": 0.0005897741426974271
+          },
+          {
+            "levels": 4,
+            "minimum_abs_g": 0.10581680477123208
+          },
+          {
+            "levels": 8,
+            "minimum_abs_g": 0.10596228140525855
+          },
+          {
+            "levels": 16,
+            "minimum_abs_g": 0.1515788987880308
+          },
+          {
+            "levels": 32,
+            "minimum_abs_g": 0.15158663655068136
+          },
+          {
+            "levels": 377,
+            "minimum_abs_g": 0.15999999999935044
+          }
+        ],
+        "spectral_g_magnitude": 0.15999999999935044,
+        "stiffness_sum_rule_error": 6.8833827526759706e-15
+      },
+      "spectroscopy": {
+        "absolute_g_error": 5.63132873665495e-13,
+        "absolute_omega_squared_error": 1.6209256159527285e-14,
+        "condition_number": 231.91779178457168,
+        "fitted_g": 0.15999999999943687,
+        "fitted_omega_squared": 1.5679164590717982,
+        "identity_residual": 3.2441091506150113e-15,
+        "measurements": [
+          {
+            "mixed": [
+              -0.02137010039866377,
+              -0.0010837208894640962
+            ],
+            "spatial": [
+              0.6957510508465478,
+              0.032318729339453185
+            ],
+            "z": [
+              0.37,
+              0.09
+            ]
+          },
+          {
+            "mixed": [
+              0.018584773831603625,
+              -0.003059569470615497
+            ],
+            "spatial": [
+              -0.4630340779807542,
+              0.09384407574033973
+            ],
+            "z": [
+              1.91,
+              0.11
+            ]
+          }
+        ]
+      },
+      "static_displacement_error": 1.4144241333724494e-13
+    },
+    {
+      "cauchy_controls": [
+        {
+          "branch_distance_margin": 0.9477193973374941,
+          "coefficients": {
+            "6": -0.011516811857058837,
+            "8": -0.003944140418876567
+          },
+          "largest_relative_error": 1.404698579676733e-11,
+          "levels": 75,
+          "nodes": 40,
+          "radius": 0.45
+        },
+        {
+          "branch_distance_margin": 0.8046661214854878,
+          "coefficients": {
+            "6": -0.011516811857054967,
+            "8": -0.003944140418818451
+          },
+          "largest_relative_error": 6.87672141452822e-13,
+          "levels": 75,
+          "nodes": 40,
+          "radius": 0.6
+        }
+      ],
+      "confining_octic_margin": 0.09268847167657962,
+      "constrained_energy_bounds": [
+        {
+          "lower": 58748688.11328973,
+          "mean": -10000.0,
+          "relative_width": 2.158345760916651e-05,
+          "upper": 58749956.113109216
+        },
+        {
+          "lower": 5874.868811328974,
+          "mean": -100.0,
+          "relative_width": 0.007698056719268275,
+          "upper": 5920.093884656844
+        },
+        {
+          "lower": 58.74868811328973,
+          "mean": -10.0,
+          "relative_width": 0.1683827441856721,
+          "upper": 68.64095343511363
+        },
+        {
+          "lower": 79.22868811328973,
+          "mean": 10.0,
+          "relative_width": 0.028004878300227357,
+          "upper": 81.44747788178908
+        },
+        {
+          "lower": 7922.868811328974,
+          "mean": 100.0,
+          "relative_width": 0.0004861648827734933,
+          "upper": 7926.720631915863
+        },
+        {
+          "lower": 79228688.11328973,
+          "mean": 10000.0,
+          "relative_width": 1.9415210822967788e-07,
+          "upper": 79228703.49570656
+        }
+      ],
+      "coupling": 0.32,
+      "dressed_energy_coefficients": [
+        0.26208169779365115,
+        -0.09806434158031113,
+        0.0534145782783812,
+        -0.03173008147819018,
+        0.019291740292010078,
+        -0.01173594166889067,
+        0.007066603462788441,
+        -0.004182393868101196
+      ],
+      "dressed_gaps": [
+        1.2499999999999922,
+        1.5655691917921921
+      ],
+      "legendre": {
+        "coefficient_6": -1.023630218753794e-05,
+        "coefficient_8": -2.9058111438233084e-07,
+        "linear_susceptibility": 0.639083177518936,
+        "mean_at_zero_force": -0.05292662625818535
+      },
+      "liouville_max_relative_6_and_8": 1.793400649186303e-15,
+      "mass": 1.0633535497653885,
+      "omega": 1.2587985391895697,
+      "single_frequency_response": {
+        "6": {
+          "dressed_composite": [
+            -0.07557205978973984,
+            -0.010634414676251518
+          ],
+          "relative_disagreement": 3.1837073887261574e-10,
+          "spatial_direct": [
+            4.137294214882903e-06,
+            5.615173655125483e-06
+          ],
+          "transferred": [
+            4.137294213608957e-06,
+            5.615173653306704e-06
+          ]
+        },
+        "8": {
+          "dressed_composite": [
+            -0.03677625254636463,
+            -0.01650957676573458
+          ],
+          "relative_disagreement": 2.50150559166176e-09,
+          "spatial_direct": [
+            -3.827571369509515e-08,
+            1.1393061158902762e-07
+          ],
+          "transferred": [
+            -3.8275713577361535e-08,
+            1.1393061186566847e-07
+          ]
+        }
+      },
+      "slow_switch": [
+        {
+          "relative_static_errors": [
+            0.013745666723459005,
+            0.04059844937939927
+          ],
+          "switch_rate": 0.06
+        },
+        {
+          "relative_static_errors": [
+            0.003479689382847706,
+            0.010450502039699328
+          ],
+          "switch_rate": 0.03
+        },
+        {
+          "relative_static_errors": [
+            0.0008727004456099419,
+            0.0026324105686152954
+          ],
+          "switch_rate": 0.015
+        }
+      ],
+      "spectral_moments": {
+        "absolute_g_error": 5.396794122702886e-12,
+        "mass_sum_rule_error": 1.4988010832439613e-14,
+        "mean_b6": 0.32620086576903906,
+        "moment_1_3_5": [
+          0.999999999999985,
+          1.5845737622657228,
+          3.045321506555003
+        ],
+        "partial_lower_bounds": [
+          {
+            "levels": 1,
+            "minimum_abs_g": 0.0
+          },
+          {
+            "levels": 2,
+            "minimum_abs_g": 0.0049622701801451995
+          },
+          {
+            "levels": 4,
+            "minimum_abs_g": 0.21085385899901377
+          },
+          {
+            "levels": 8,
+            "minimum_abs_g": 0.21207187393873658
+          },
+          {
+            "levels": 16,
+            "minimum_abs_g": 0.30271916653419495
+          },
+          {
+            "levels": 32,
+            "minimum_abs_g": 0.3029727820243002
+          },
+          {
+            "levels": 377,
+            "minimum_abs_g": 0.3200000000053968
+          }
+        ],
+        "spectral_g_magnitude": 0.3200000000053968,
+        "stiffness_sum_rule_error": 7.194245199571014e-14
+      },
+      "spectroscopy": {
+        "absolute_g_error": 2.3059887332976814e-12,
+        "absolute_omega_squared_error": 1.2212453270876722e-13,
+        "condition_number": 111.79710335858076,
+        "fitted_g": 0.320000000002306,
+        "fitted_omega_squared": 1.5845737622659168,
+        "identity_residual": 3.500910735850011e-14,
+        "measurements": [
+          {
+            "mixed": [
+              -0.0434222389189249,
+              -0.002204830384565627
+            ],
+            "spatial": [
+              0.6949880012408644,
+              0.032279566938041945
+            ],
+            "z": [
+              0.37,
+              0.09
+            ]
+          },
+          {
+            "mixed": [
+              0.037956613542481386,
+              -0.006212939107268211
+            ],
+            "spatial": [
+              -0.46234500964232106,
+              0.09373441218620485
+            ],
+            "z": [
+              1.91,
+              0.11
+            ]
+          }
+        ]
+      },
+      "static_displacement_error": 9.160727731938323e-14
+    }
+  ],
+  "refinement": [
+    {
+      "g": 0.16,
+      "maximum_gap_error": 3.444562413079666e-10,
+      "relative_c6": 1.1612314443354421e-09,
+      "relative_c8": 1.2217466482944417e-08
+    },
+    {
+      "g": 0.32,
+      "maximum_gap_error": 1.895876788893247e-10,
+      "relative_c6": 6.732150170662976e-09,
+      "relative_c8": 5.8587075080218654e-08
+    }
+  ],
+  "selection": "unique normalized ground state of both dynamical coordinates",
+  "target_gaps": [
+    1.25,
+    1.5655691916026044
+  ],
+  "timelike_octic_eta": 0.125,
+  "units": "hbar=1; benchmark oscillator units"
+}

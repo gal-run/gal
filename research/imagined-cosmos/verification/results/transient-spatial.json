@@ -1,0 +1,376 @@
+{
+  "rows": [
+    {
+      "width": 0.0,
+      "fsigma8_velocity": 0.43285271031309364,
+      "dsigma8_dln_a": 0.43285271031309364,
+      "sigma8_z": 0.7835642742710532,
+      "observed_residual_sigma": 0.1791401875107936,
+      "velocity_per_band_mode": [
+        0.4328527103130936,
+        0.4328527103130936,
+        0.4328527103130936,
+        0.4328527103130936,
+        0.4328527103130936,
+        0.4328527103130936,
+        0.4328527103130936
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.0008642709453512411,
+          "rms_field_term": 0.0,
+          "rms_dust": 0.02272884352304044,
+          "rms_field_shift_over_d_sqrt_B": 0.0,
+          "clock_rms_Myr": 0.0,
+          "coarser_q": 0.0008642709453512411,
+          "coarser_fraction": 0.0
+        },
+        "300": {
+          "rms_delta_q": 0.00012291906966886075,
+          "rms_field_term": 0.0,
+          "rms_dust": 0.003232560709727242,
+          "rms_field_shift_over_d_sqrt_B": 0.0,
+          "clock_rms_Myr": 0.0,
+          "coarser_q": 0.00012291906966886075,
+          "coarser_fraction": 0.0
+        },
+        "1000": {
+          "rms_delta_q": 1.2029935005844135e-05,
+          "rms_field_term": 0.0,
+          "rms_dust": 0.0003163666577141003,
+          "rms_field_shift_over_d_sqrt_B": 0.0,
+          "clock_rms_Myr": 0.0,
+          "coarser_q": 1.2029935005844135e-05,
+          "coarser_fraction": 0.0
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        -0.029621909560594573,
+        -0.029621909560594573
+      ],
+      "conditional_tail_sensitivity": 0.0
+    },
+    {
+      "width": 0.1,
+      "fsigma8_velocity": 0.4112220441837553,
+      "dsigma8_dln_a": 0.41122576005119565,
+      "sigma8_z": 0.7665605744216073,
+      "observed_residual_sigma": -0.2141446512044489,
+      "velocity_per_band_mode": [
+        0.4112637074656722,
+        0.41123303843683784,
+        0.4112247486255707,
+        0.4112226185232886,
+        0.41122208170800373,
+        0.4112219472196602,
+        0.4112219135794998
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.004322753459313829,
+          "rms_field_term": 0.0003989718599186424,
+          "rms_dust": 0.022222917748483145,
+          "rms_field_shift_over_d_sqrt_B": 0.0002813196913461517,
+          "clock_rms_Myr": 0.39296029401769744,
+          "coarser_q": 0.004324360609396327,
+          "coarser_fraction": 0.00037178851341512775
+        },
+        "300": {
+          "rms_delta_q": 0.0008003619231022968,
+          "rms_field_term": 0.0002697146580664545,
+          "rms_dust": 0.0031623861490329254,
+          "rms_field_shift_over_d_sqrt_B": 0.0001909363102164587,
+          "clock_rms_Myr": 0.2667086269087088,
+          "coarser_q": 0.0008014616996252184,
+          "coarser_fraction": 0.0013740990059329938
+        },
+        "1000": {
+          "rms_delta_q": 0.00016231665335954146,
+          "rms_field_term": 0.00010711074719628219,
+          "rms_dust": 0.00031037473408959297,
+          "rms_field_shift_over_d_sqrt_B": 7.597245509588488e-05,
+          "clock_rms_Myr": 0.10612182229004008,
+          "coarser_q": 0.0001623466044037778,
+          "coarser_fraction": 0.00018452231250720708
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        0.6565182981946923,
+        0.4445080847726004
+      ],
+      "conditional_tail_sensitivity": 4.4942645571879435e-06
+    },
+    {
+      "width": 0.03,
+      "fsigma8_velocity": 0.42337141051801325,
+      "dsigma8_dln_a": 0.4233724293620144,
+      "sigma8_z": 0.7776000107558102,
+      "observed_residual_sigma": 0.006752918509331998,
+      "velocity_per_band_mode": [
+        0.4233781162508503,
+        0.42337325297206874,
+        0.42337187409414656,
+        0.4233715099957495,
+        0.42337141724582344,
+        0.4233713939331875,
+        0.4233713880968168
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.004938431744839497,
+          "rms_field_term": 0.00122604439314422,
+          "rms_dust": 0.022548225185337247,
+          "rms_field_shift_over_d_sqrt_B": 0.0009232060710129093,
+          "clock_rms_Myr": 0.3868730205498841,
+          "coarser_q": 0.0049438109731069005,
+          "coarser_fraction": 0.0010892584013184603
+        },
+        "300": {
+          "rms_delta_q": 0.00131795571970705,
+          "rms_field_term": 0.000823666324759975,
+          "rms_dust": 0.003207476968191162,
+          "rms_field_shift_over_d_sqrt_B": 0.0006210716563074092,
+          "clock_rms_Myr": 0.26026244323755876,
+          "coarser_q": 0.001321211546093069,
+          "coarser_fraction": 0.0024703609820386774
+        },
+        "1000": {
+          "rms_delta_q": 0.00037857690874234113,
+          "rms_field_term": 0.00032344135980862506,
+          "rms_dust": 0.000314204357319166,
+          "rms_field_shift_over_d_sqrt_B": 0.00024406807489297323,
+          "clock_rms_Myr": 0.10227765643919771,
+          "coarser_q": 0.00037861620511382937,
+          "coarser_fraction": 0.00010380023340239575
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        1.6694614660558198,
+        1.0556792584737578
+      ],
+      "conditional_tail_sensitivity": 7.235054448696013e-07
+    },
+    {
+      "width": 0.01,
+      "fsigma8_velocity": 0.42910337433087853,
+      "dsigma8_dln_a": 0.42910355627118996,
+      "sigma8_z": 0.7814608419557113,
+      "observed_residual_sigma": 0.11097044237960985,
+      "velocity_per_band_mode": [
+        0.4291043123966121,
+        0.4291036374479047,
+        0.4291034414446502,
+        0.4291033888369772,
+        0.42910337533328075,
+        0.42910337193037207,
+        0.4291033710778328
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.0068538425781029585,
+          "rms_field_term": 0.0035936401018776447,
+          "rms_dust": 0.022664134925202476,
+          "rms_field_shift_over_d_sqrt_B": 0.002747887482660777,
+          "clock_rms_Myr": 0.38383757210414,
+          "coarser_q": 0.006871501381051201,
+          "coarser_fraction": 0.0025764821334910426
+        },
+        "300": {
+          "rms_delta_q": 0.002873161735749469,
+          "rms_field_term": 0.0024115089940418472,
+          "rms_dust": 0.003223568482110423,
+          "rms_field_shift_over_d_sqrt_B": 0.0018444769301944233,
+          "clock_rms_Myr": 0.2576450277368667,
+          "coarser_q": 0.0028822466872795963,
+          "coarser_fraction": 0.0031620049150338225
+        },
+        "1000": {
+          "rms_delta_q": 0.0009994343446177686,
+          "rms_field_term": 0.0009444200867480367,
+          "rms_dust": 0.0003155880951506154,
+          "rms_field_shift_over_d_sqrt_B": 0.0007224531997750814,
+          "clock_rms_Myr": 0.10091558839666194,
+          "coarser_q": 0.000999489014369898,
+          "coarser_fraction": 5.470069387136789e-05
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        4.577915160250112,
+        2.805555765465443
+      ],
+      "conditional_tail_sensitivity": 1.0122379167100754e-07
+    },
+    {
+      "width": 0.003,
+      "fsigma8_velocity": 0.43164304827094285,
+      "dsigma8_dln_a": 0.4316430681949239,
+      "sigma8_z": 0.7829193783758234,
+      "observed_residual_sigma": 0.1571463321989612,
+      "velocity_per_band_mode": [
+        0.43164314087093386,
+        0.4316430744792544,
+        0.43164305499875255,
+        0.4316430497303383,
+        0.43164304837283196,
+        0.43164304803027553,
+        0.4316430479444188
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.014624133165351539,
+          "rms_field_term": 0.011884731561249702,
+          "rms_dust": 0.02270877249014221,
+          "rms_field_shift_over_d_sqrt_B": 0.009127451455577444,
+          "clock_rms_Myr": 0.3824893298922322,
+          "coarser_q": 0.014685566854484746,
+          "coarser_fraction": 0.004200843115868214
+        },
+        "300": {
+          "rms_delta_q": 0.008415820038812699,
+          "rms_field_term": 0.007972465939729011,
+          "rms_dust": 0.0032297706128730386,
+          "rms_field_shift_over_d_sqrt_B": 0.006123045528494098,
+          "clock_rms_Myr": 0.256588555139587,
+          "coarser_q": 0.008444699053021787,
+          "coarser_fraction": 0.0034315151792578824
+        },
+        "1000": {
+          "rms_delta_q": 0.0031743530108166176,
+          "rms_field_term": 0.0031193986448262217,
+          "rms_dust": 0.00031612456534185095,
+          "rms_field_shift_over_d_sqrt_B": 0.002395811178957434,
+          "clock_rms_Myr": 0.10039738001868935,
+          "coarser_q": 0.003174453860643575,
+          "coarser_fraction": 3.177019903377598e-05
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        14.76452278742614,
+        8.932450332204136
+      ],
+      "conditional_tail_sensitivity": 9.992761651430278e-09
+    },
+    {
+      "width": 0.001,
+      "fsigma8_velocity": 0.4324403548419513,
+      "dsigma8_dln_a": 0.4324403571919592,
+      "sigma8_z": 0.7833479197199392,
+      "observed_residual_sigma": 0.17164281530820594,
+      "velocity_per_band_mode": [
+        0.43244036542105413,
+        0.4324403578444896,
+        0.4324403556142817,
+        0.4324403550096808,
+        0.4324403548537006,
+        0.43244035481432186,
+        0.4324403548044505
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.03805581641897557,
+          "rms_field_term": 0.035575732947721136,
+          "rms_dust": 0.022722072310369615,
+          "rms_field_shift_over_d_sqrt_B": 0.027351930290249595,
+          "clock_rms_Myr": 0.382064352387719,
+          "coarser_q": 0.03823841198940137,
+          "coarser_fraction": 0.004798098887579094
+        },
+        "300": {
+          "rms_delta_q": 0.02429941306086385,
+          "rms_field_term": 0.02386228637828568,
+          "rms_dust": 0.003231619314172371,
+          "rms_field_shift_over_d_sqrt_B": 0.018346280205122262,
+          "clock_rms_Myr": 0.2562692866979262,
+          "coarser_q": 0.024384515654890648,
+          "coarser_fraction": 0.003502248956122278
+        },
+        "1000": {
+          "rms_delta_q": 0.009389097378045864,
+          "rms_field_term": 0.009334161856473892,
+          "rms_dust": 0.00031628490838762246,
+          "rms_field_shift_over_d_sqrt_B": 0.007176490861084039,
+          "clock_rms_Myr": 0.10024452768636524,
+          "coarser_q": 0.009389327480320644,
+          "coarser_fraction": 2.4507390382177974e-05
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        43.87144871840565,
+        26.438718679283102
+      ],
+      "conditional_tail_sensitivity": 1.1416460562468745e-09
+    },
+    {
+      "width": 0.0003,
+      "fsigma8_velocity": 0.4327280063946861,
+      "dsigma8_dln_a": 0.4327280066107452,
+      "sigma8_z": 0.7834992196940189,
+      "observed_residual_sigma": 0.17687284353974778,
+      "velocity_per_band_mode": [
+        0.4327280073562761,
+        0.4327280066678748,
+        0.43272800646500864,
+        0.43272800640996506,
+        0.432728006395758,
+        0.43272800639217024,
+        0.4327280063912707
+      ],
+      "spatial": {
+        "100": {
+          "rms_delta_q": 0.12086624868747571,
+          "rms_field_term": 0.11849522707002579,
+          "rms_dust": 0.02272680184647824,
+          "rms_field_shift_over_d_sqrt_B": 0.09113639820257718,
+          "clock_rms_Myr": 0.38191054805330726,
+          "coarser_q": 0.12146858396397923,
+          "coarser_fraction": 0.0049834861513819995
+        },
+        "300": {
+          "rms_delta_q": 0.07991204162257615,
+          "rms_field_term": 0.07947721629203434,
+          "rms_dust": 0.0032322768411021567,
+          "rms_field_shift_over_d_sqrt_B": 0.06112710481766519,
+          "clock_rms_Myr": 0.2561554610698485,
+          "coarser_q": 0.08019378079726545,
+          "coarser_fraction": 0.0035256160269308
+        },
+        "1000": {
+          "rms_delta_q": 0.031140968203004042,
+          "rms_field_term": 0.031086039429525373,
+          "rms_dust": 0.00031634199842322863,
+          "rms_field_shift_over_d_sqrt_B": 0.023908737926193368,
+          "clock_rms_Myr": 0.10019047696354091,
+          "coarser_q": 0.031141649677797957,
+          "coarser_fraction": 2.1883545478607047e-05
+        }
+      },
+      "normalized_today_q_at_long_k": [
+        145.74656443406843,
+        87.71099354042249
+      ],
+      "conditional_tail_sensitivity": 1.0377090772075673e-10
+    }
+  ],
+  "band_K": [
+    15,
+    30,
+    60,
+    120,
+    240,
+    480,
+    960
+  ],
+  "sampled_k_H0": [
+    0.015,
+    960.0
+  ],
+  "integrated_CAMB_sigma8": 0.8498425703041799,
+  "weight_outside_sampled_k": 0.10753401917794436,
+  "camb_relative_to_dust_growth_range": [
+    0.994494385654218,
+    0.9951285735549882
+  ],
+  "maximum_spatial_coarse_difference": 0.0049834861513819995,
+  "tail_model": "For the top-hat only, ratios outside the stated nodes are continued at their endpoint values. Tail sensitivity assumes the range across fitted linear-band velocities. The spatial Gaussian has negligible high-k tail.",
+  "reference": "Common early CAMB spectrum. Growth statistic normalized to reference sigma8=0.8111. Spatial rms uses absolute CAMB primordial amplitude."
+}

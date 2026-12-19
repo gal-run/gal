@@ -1,0 +1,360 @@
+{
+  "absolute_scale": {
+    "evidence": "GFT-SEXTIC-MATCHING.md",
+    "next_test": "Determine the physical six-point coefficient from independent inputs in a stable model.",
+    "status": "undetermined"
+  },
+  "design_scope": "Conditional discrimination of two specified CAMB forecasts at each public distance calibration.",
+  "error_bar_multiplier": 1,
+  "interpretation": "No measured central values or observed fit scores enter the design utility. The catalog calibrations are alternatives. The LRG and QSO blocks are evaluated separately. Equal relative costs are a comparison convention. Point forecasts omit within-model parameter uncertainty.",
+  "microscopic_controls": {
+    "assumption": "Exact noiseless homogeneous controls with equal weight per distinct parameter point.",
+    "designs": {
+      "two_and_four_point": {
+        "distinguishable_groups": 6,
+        "information_about_parameter_point_bits": 2.584962500721156,
+        "largest_remaining_coupling_ratio": "1"
+      },
+      "two_and_three_point": {
+        "distinguishable_groups": 4,
+        "information_about_parameter_point_bits": 1.792481250360578,
+        "largest_remaining_coupling_ratio": "189"
+      },
+      "two_point": {
+        "distinguishable_groups": 1,
+        "information_about_parameter_point_bits": 0.0,
+        "largest_remaining_coupling_ratio": "729/2"
+      },
+      "two_three_four_point": {
+        "distinguishable_groups": 6,
+        "information_about_parameter_point_bits": 2.584962500721156,
+        "largest_remaining_coupling_ratio": "1"
+      }
+    },
+    "distinct_parameter_points": 6
+  },
+  "models": [
+    "constant dark energy",
+    "canonical scalar with the paper's octic background"
+  ],
+  "observational_designs": {
+    "bao-only": {
+      "LRG/distances": {
+        "bits_per_relative_cost": 0.0007414127246422414,
+        "correct_choice_equal_prior": 0.5127910143526461,
+        "expected_bits": 0.0007414127246422414,
+        "relative_cost": 1.0,
+        "separation": 0.06413562703471036,
+        "sigma_multiplier_for_90pct_equal_prior": 0.02502264784306813
+      },
+      "LRG/growth": {
+        "bits_per_relative_cost": 0.0006032775275506472,
+        "correct_choice_equal_prior": 0.5115378959988872,
+        "expected_bits": 0.0006032775275506472,
+        "relative_cost": 1.0,
+        "separation": 0.05785049863206244,
+        "sigma_multiplier_for_90pct_equal_prior": 0.02257049196747641
+      },
+      "LRG/joint": {
+        "additional_bits_from_distances": 0.001452762886121261,
+        "additional_bits_from_growth": 0.0013146276890296667,
+        "bits_per_relative_cost": 0.0020560404136719082,
+        "correct_choice_equal_prior": 0.5213037762416851,
+        "expected_bits": 0.0020560404136719082,
+        "relative_cost": 1.0,
+        "separation": 0.106852106107294,
+        "sigma_multiplier_for_90pct_equal_prior": 0.04168857070604364
+      },
+      "QSO/distances": {
+        "bits_per_relative_cost": 1.609237166374722e-05,
+        "correct_choice_equal_prior": 0.5018842938415111,
+        "expected_bits": 1.609237166374722e-05,
+        "relative_cost": 1.0,
+        "separation": 0.009446483565192936,
+        "sigma_multiplier_for_90pct_equal_prior": 0.0036855651458623188
+      },
+      "QSO/growth": {
+        "bits_per_relative_cost": 0.00010396756516154558,
+        "correct_choice_equal_prior": 0.5047895195086627,
+        "expected_bits": 0.00010396756516154558,
+        "relative_cost": 1.0,
+        "separation": 0.024011666872573022,
+        "sigma_multiplier_for_90pct_equal_prior": 0.009368201607388762
+      },
+      "QSO/joint": {
+        "additional_bits_from_distances": 0.00016875076202898352,
+        "additional_bits_from_growth": 0.00025662595552678185,
+        "bits_per_relative_cost": 0.0002727183271905291,
+        "correct_choice_equal_prior": 0.5077572651434213,
+        "expected_bits": 0.0002727183271905291,
+        "relative_cost": 1.0,
+        "separation": 0.03889161122040033,
+        "sigma_multiplier_for_90pct_equal_prior": 0.015173642741356718
+      }
+    },
+    "desdovekie": {
+      "LRG/distances": {
+        "bits_per_relative_cost": 0.021815421483221232,
+        "correct_choice_equal_prior": 0.569549569706296,
+        "expected_bits": 0.021815421483221232,
+        "relative_cost": 1.0,
+        "separation": 0.35045504111569226,
+        "sigma_multiplier_for_90pct_equal_prior": 0.1367307607972704
+      },
+      "LRG/growth": {
+        "bits_per_relative_cost": 0.0288348029962981,
+        "correct_choice_equal_prior": 0.580021926832236,
+        "expected_bits": 0.0288348029962981,
+        "relative_cost": 1.0,
+        "separation": 0.40389914706149277,
+        "sigma_multiplier_for_90pct_equal_prior": 0.1575820895235902
+      },
+      "LRG/joint": {
+        "additional_bits_from_distances": 0.04278156266465392,
+        "additional_bits_from_growth": 0.04980094417773079,
+        "bits_per_relative_cost": 0.07161636566095202,
+        "correct_choice_equal_prior": 0.6266893823957849,
+        "expected_bits": 0.07161636566095202,
+        "relative_cost": 1.0,
+        "separation": 0.6461954445188071,
+        "sigma_multiplier_for_90pct_equal_prior": 0.2521144922655546
+      },
+      "QSO/distances": {
+        "bits_per_relative_cost": 0.0011137539036796442,
+        "correct_choice_equal_prior": 0.5156779126194478,
+        "expected_bits": 0.0011137539036796442,
+        "relative_cost": 1.0,
+        "separation": 0.07861763987075653,
+        "sigma_multiplier_for_90pct_equal_prior": 0.030672835172788248
+      },
+      "QSO/growth": {
+        "bits_per_relative_cost": 0.004429547960255959,
+        "correct_choice_equal_prior": 0.5312779946586893,
+        "expected_bits": 0.004429547960255959,
+        "relative_cost": 1.0,
+        "separation": 0.1569656023789797,
+        "sigma_multiplier_for_90pct_equal_prior": 0.06124045516353317
+      },
+      "QSO/joint": {
+        "additional_bits_from_distances": 0.004278807893871304,
+        "additional_bits_from_growth": 0.0075946019504476185,
+        "bits_per_relative_cost": 0.008708355854127263,
+        "correct_choice_equal_prior": 0.5438772688833162,
+        "expected_bits": 0.008708355854127263,
+        "relative_cost": 1.0,
+        "separation": 0.2204133661521203,
+        "sigma_multiplier_for_90pct_equal_prior": 0.08599473172913442
+      }
+    },
+    "desy5": {
+      "LRG/distances": {
+        "bits_per_relative_cost": 0.04971501361561262,
+        "correct_choice_equal_prior": 0.6053120409096402,
+        "expected_bits": 0.04971501361561262,
+        "relative_cost": 1.0,
+        "separation": 0.5342422105096467,
+        "sigma_multiplier_for_90pct_equal_prior": 0.20843570593377506
+      },
+      "LRG/growth": {
+        "bits_per_relative_cost": 0.06419521093315783,
+        "correct_choice_equal_prior": 0.6198533325601299,
+        "expected_bits": 0.06419521093315783,
+        "relative_cost": 1.0,
+        "separation": 0.6101912193313997,
+        "sigma_multiplier_for_90pct_equal_prior": 0.23806736917062585
+      },
+      "LRG/joint": {
+        "additional_bits_from_distances": 0.09213664861336093,
+        "additional_bits_from_growth": 0.10661684593090615,
+        "bits_per_relative_cost": 0.15633185954651876,
+        "correct_choice_equal_prior": 0.6887375831275265,
+        "expected_bits": 0.15633185954651876,
+        "relative_cost": 1.0,
+        "separation": 0.9845503314674575,
+        "sigma_multiplier_for_90pct_equal_prior": 0.3841243528304961
+      },
+      "QSO/distances": {
+        "bits_per_relative_cost": 0.0024389253607556348,
+        "correct_choice_equal_prior": 0.5232038024802099,
+        "expected_bits": 0.0024389253607556348,
+        "relative_cost": 1.0,
+        "separation": 0.11639228077206525,
+        "sigma_multiplier_for_90pct_equal_prior": 0.045410689628631484
+      },
+      "QSO/growth": {
+        "bits_per_relative_cost": 0.010198294523543825,
+        "correct_choice_equal_prior": 0.5474907307927783,
+        "expected_bits": 0.010198294523543825,
+        "relative_cost": 1.0,
+        "separation": 0.23864833240686759,
+        "sigma_multiplier_for_90pct_equal_prior": 0.09310914161516905
+      },
+      "QSO/joint": {
+        "additional_bits_from_distances": 0.010205184404141506,
+        "additional_bits_from_growth": 0.017964553566929695,
+        "bits_per_relative_cost": 0.02040347892768533,
+        "correct_choice_equal_prior": 0.5672506272553796,
+        "expected_bits": 0.02040347892768533,
+        "relative_cost": 1.0,
+        "separation": 0.3387574785272917,
+        "sigma_multiplier_for_90pct_equal_prior": 0.13216693250393532
+      }
+    },
+    "pantheonplus": {
+      "LRG/distances": {
+        "bits_per_relative_cost": 0.015146511248225003,
+        "correct_choice_equal_prior": 0.5579087833049465,
+        "expected_bits": 0.015146511248225003,
+        "relative_cost": 1.0,
+        "separation": 0.29133866198613967,
+        "sigma_multiplier_for_90pct_equal_prior": 0.11366638292948211
+      },
+      "LRG/growth": {
+        "bits_per_relative_cost": 0.019200401270665534,
+        "correct_choice_equal_prior": 0.565229036412246,
+        "expected_bits": 0.019200401270665534,
+        "relative_cost": 1.0,
+        "separation": 0.3284807266583501,
+        "sigma_multiplier_for_90pct_equal_prior": 0.12815743645818922
+      },
+      "LRG/joint": {
+        "additional_bits_from_distances": 0.03083403313824303,
+        "additional_bits_from_growth": 0.03488792316068356,
+        "bits_per_relative_cost": 0.05003443440890856,
+        "correct_choice_equal_prior": 0.605653419211292,
+        "expected_bits": 0.05003443440890856,
+        "relative_cost": 1.0,
+        "separation": 0.5360159980459166,
+        "sigma_multiplier_for_90pct_equal_prior": 0.2091277528181765
+      },
+      "QSO/distances": {
+        "bits_per_relative_cost": 0.0006640642602677518,
+        "correct_choice_equal_prior": 0.5121053164259213,
+        "expected_bits": 0.0006640642602677518,
+        "relative_cost": 1.0,
+        "separation": 0.06069637258486073,
+        "sigma_multiplier_for_90pct_equal_prior": 0.023680815589760356
+      },
+      "QSO/growth": {
+        "bits_per_relative_cost": 0.0030089726403346733,
+        "correct_choice_equal_prior": 0.5257749298824321,
+        "expected_bits": 0.0030089726403346733,
+        "relative_cost": 1.0,
+        "separation": 0.12930636374930257,
+        "sigma_multiplier_for_90pct_equal_prior": 0.050449145873561994
+      },
+      "QSO/joint": {
+        "additional_bits_from_distances": 0.0032415789911499015,
+        "additional_bits_from_growth": 0.005586487371216823,
+        "bits_per_relative_cost": 0.006250551631484575,
+        "correct_choice_equal_prior": 0.5371628413112977,
+        "expected_bits": 0.006250551631484575,
+        "relative_cost": 1.0,
+        "separation": 0.1865771272231519,
+        "sigma_multiplier_for_90pct_equal_prior": 0.0727934529672496
+      }
+    },
+    "union3": {
+      "LRG/distances": {
+        "bits_per_relative_cost": 0.06365672205847778,
+        "correct_choice_equal_prior": 0.6193428675722479,
+        "expected_bits": 0.06365672205847778,
+        "relative_cost": 1.0,
+        "separation": 0.6075107551151278,
+        "sigma_multiplier_for_90pct_equal_prior": 0.237021580499948
+      },
+      "LRG/growth": {
+        "bits_per_relative_cost": 0.06461379655351357,
+        "correct_choice_equal_prior": 0.6202487122817162,
+        "expected_bits": 0.06461379655351357,
+        "relative_cost": 1.0,
+        "separation": 0.6122681212327561,
+        "sigma_multiplier_for_90pct_equal_prior": 0.2388776767529328
+      },
+      "LRG/joint": {
+        "additional_bits_from_distances": 0.11571939196076406,
+        "additional_bits_from_growth": 0.11667646645579985,
+        "bits_per_relative_cost": 0.18033318851427763,
+        "correct_choice_equal_prior": 0.7031537040730151,
+        "expected_bits": 0.18033318851427763,
+        "relative_cost": 1.0,
+        "separation": 1.0669853165684464,
+        "sigma_multiplier_for_90pct_equal_prior": 0.41628653315835434
+      },
+      "QSO/distances": {
+        "bits_per_relative_cost": 0.0019219617077398702,
+        "correct_choice_equal_prior": 0.5205971167012695,
+        "expected_bits": 0.0019219617077398702,
+        "relative_cost": 1.0,
+        "separation": 0.10330454717596581,
+        "sigma_multiplier_for_90pct_equal_prior": 0.0403044832347679
+      },
+      "QSO/growth": {
+        "bits_per_relative_cost": 0.011104669620340053,
+        "correct_choice_equal_prior": 0.5495612860828937,
+        "expected_bits": 0.011104669620340053,
+        "relative_cost": 1.0,
+        "separation": 0.24910602847619695,
+        "sigma_multiplier_for_90pct_equal_prior": 0.09718923341580031
+      },
+      "QSO/joint": {
+        "additional_bits_from_distances": 0.014980127382983733,
+        "additional_bits_from_growth": 0.024162835295583916,
+        "bits_per_relative_cost": 0.026084797003323786,
+        "correct_choice_equal_prior": 0.5760873253238885,
+        "expected_bits": 0.026084797003323786,
+        "relative_cost": 1.0,
+        "separation": 0.3837877141927685,
+        "sigma_multiplier_for_90pct_equal_prior": 0.14973557229812928
+      }
+    }
+  },
+  "prior_octic": 0.5,
+  "ranking_by_calibration": {
+    "bao-only": [
+      "LRG/joint"
+    ],
+    "desdovekie": [
+      "LRG/joint"
+    ],
+    "desy5": [
+      "LRG/joint"
+    ],
+    "pantheonplus": [
+      "LRG/joint"
+    ],
+    "union3": [
+      "LRG/joint"
+    ]
+  },
+  "source_sha256": {
+    "growth": "6eb360d5f53fbf33e27978afb53e4795c3822a3953208dfdb16b256fd4011f64",
+    "quintic": "1650cf6ac39a4aab025f1eb72b94534874aa777bfad9a8196aee19700552e505"
+  },
+  "utility_ranges_across_calibrations": {
+    "LRG/distances": {
+      "maximum": 0.06365672205847778,
+      "minimum": 0.0007414127246422414
+    },
+    "LRG/growth": {
+      "maximum": 0.06461379655351357,
+      "minimum": 0.0006032775275506472
+    },
+    "LRG/joint": {
+      "maximum": 0.18033318851427763,
+      "minimum": 0.0020560404136719082
+    },
+    "QSO/distances": {
+      "maximum": 0.0024389253607556348,
+      "minimum": 1.609237166374722e-05
+    },
+    "QSO/growth": {
+      "maximum": 0.011104669620340053,
+      "minimum": 0.00010396756516154558
+    },
+    "QSO/joint": {
+      "maximum": 0.026084797003323786,
+      "minimum": 0.0002727183271905291
+    }
+  }
+}

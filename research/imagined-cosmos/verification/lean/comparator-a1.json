@@ -1,0 +1,20 @@
+{
+ "challenge_module": "ChallengeA1",
+ "solution_module": "SolutionA1",
+ "theorem_names": [
+  "ImaginedCosmos.CC.A1.a1_shift_independent_of_subtraction",
+  "ImaginedCosmos.CC.A1.a1_instability_any_additive_scheme",
+  "ImaginedCosmos.CC.A1.a1_nonadditive_counterexample"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

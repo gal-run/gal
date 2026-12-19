@@ -1,0 +1,313 @@
+{
+  "redshifts": [
+    1.45,
+    2.0
+  ],
+  "interpretation": "Change of cross-transfer between two epochs in one set of initial phases. It is differential hydro-minus-gravity halo momentum on the matched catalogue, not an absolute tracer-matter response.",
+  "redshift_differential": {
+    "mesh_96_radius_0.10_mass_0": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 0.0001829705024130358,
+        "paired_mode_sigma": 0.00020692897200600603
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": -2.5581147659069973e-05,
+        "paired_mode_sigma": 0.0003036286292598779
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": 3.347525046508364e-05,
+        "paired_mode_sigma": 0.0003733927214891672
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": -4.547286716090248e-05,
+        "paired_mode_sigma": 0.00041537023788636694
+      }
+    ],
+    "mesh_96_radius_0.10_mass_1": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 0.0004980343810770467,
+        "paired_mode_sigma": 0.0004288527010738355
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": 3.56859338191109e-05,
+        "paired_mode_sigma": 0.0005613740023884045
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": 0.0006755115970234512,
+        "paired_mode_sigma": 0.0006294334803161294
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": 6.350864633908901e-05,
+        "paired_mode_sigma": 0.0005789246048165934
+      }
+    ],
+    "mesh_96_radius_0.20_mass_0": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 7.10231771379463e-05,
+        "paired_mode_sigma": 0.00020813560238251884
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": -0.0001758167417422235,
+        "paired_mode_sigma": 0.000347706723868598
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": -0.0003260765685341237,
+        "paired_mode_sigma": 0.00045111922564278006
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": -9.600570258515328e-05,
+        "paired_mode_sigma": 0.0004608535072171591
+      }
+    ],
+    "mesh_96_radius_0.20_mass_1": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 0.0005002265966821897,
+        "paired_mode_sigma": 0.0004919106487824753
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": 0.00025552767773271497,
+        "paired_mode_sigma": 0.0005648534630514006
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": 0.0002910353418515627,
+        "paired_mode_sigma": 0.0006799955715698143
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": -0.00020688738613576393,
+        "paired_mode_sigma": 0.0005951066898086438
+      }
+    ],
+    "mesh_128_radius_0.10_mass_0": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 0.00018300181502091905,
+        "paired_mode_sigma": 0.00020725730951405279
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": -2.790384798848013e-05,
+        "paired_mode_sigma": 0.00030379631737710117
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": 3.171818675413502e-05,
+        "paired_mode_sigma": 0.0003734562936493054
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": -5.324737165101468e-05,
+        "paired_mode_sigma": 0.0004152347738757744
+      }
+    ],
+    "mesh_128_radius_0.10_mass_1": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 0.0004988634540115069,
+        "paired_mode_sigma": 0.0004290709624789055
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": 3.307877845781024e-05,
+        "paired_mode_sigma": 0.0005617531217578076
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": 0.0006726581223494702,
+        "paired_mode_sigma": 0.0006289435374309532
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": 6.28715232190487e-05,
+        "paired_mode_sigma": 0.0005775140090617547
+      }
+    ],
+    "mesh_128_radius_0.20_mass_0": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 7.129968083532187e-05,
+        "paired_mode_sigma": 0.00020841500263474395
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": -0.00017783038636881256,
+        "paired_mode_sigma": 0.00034742414309979746
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": -0.0003278516502350711,
+        "paired_mode_sigma": 0.00045068689066078135
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": -0.0001045886883766058,
+        "paired_mode_sigma": 0.00045953008164399266
+      }
+    ],
+    "mesh_128_radius_0.20_mass_1": [
+      {
+        "k_range": [
+          0.03,
+          0.05
+        ],
+        "mode_pairs": 272,
+        "difference": 0.0005016645685215946,
+        "paired_mode_sigma": 0.0004921304103917735
+      },
+      {
+        "k_range": [
+          0.05,
+          0.07
+        ],
+        "mode_pairs": 574,
+        "difference": 0.000251422020544472,
+        "paired_mode_sigma": 0.0005654995548227719
+      },
+      {
+        "k_range": [
+          0.07,
+          0.085
+        ],
+        "mode_pairs": 700,
+        "difference": 0.00028279616353192767,
+        "paired_mode_sigma": 0.0006795555733974502
+      },
+      {
+        "k_range": [
+          0.085,
+          0.1
+        ],
+        "mode_pairs": 1069,
+        "difference": -0.0002121241606166497,
+        "paired_mode_sigma": 0.000593970370846026
+      }
+    ]
+  }
+}

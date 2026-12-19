@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeRelax",
+ "solution_module": "SolutionRelax",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Relax.relax_decay",
+  "ImaginedCosmos.Census.Relax.relax_small",
+  "ImaginedCosmos.Census.Relax.relax_scale_free",
+  "ImaginedCosmos.Census.Relax.relax_never_zero"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

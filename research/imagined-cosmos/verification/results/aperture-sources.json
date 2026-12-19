@@ -1,0 +1,109 @@
+{
+  "papers": [
+    {
+      "doi": "10.1126/science.aao2469",
+      "title": "A precise extragalactic test of General Relativity",
+      "journal": "Science",
+      "date": [
+        2018,
+        6,
+        22
+      ],
+      "pdf": "https://www.eso.org/public/archives/releases/sciencepapers/eso1819/eso1819a.pdf",
+      "sha256": "0a96efeb3f3fc4312a72e8286a9e8a3b93039fbd2443408f2f8af237408dacfe",
+      "pages": 43,
+      "pages_with_terms": {
+        "figure4:": [
+          20
+        ],
+        "0.57": [
+          22
+        ],
+        "371": [
+          14,
+          15,
+          23
+        ],
+        "tables1:": [
+          24
+        ]
+      }
+    },
+    {
+      "doi": "10.1093/mnras/stt1141",
+      "title": "A giant elliptical galaxy with a lightweight initial mass function\u2605\u2020",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "date": [
+        2013,
+        7,
+        30
+      ],
+      "pdf": "https://arxiv.org/pdf/1306.4983",
+      "sha256": "d719b53e79ec224c03677cb0b880d3b77ac8b9a3f2bcafec90d7cf574190236d",
+      "pages": 14,
+      "pages_with_terms": {
+        "288": [
+          7,
+          9
+        ],
+        "1.50": [
+          1,
+          4,
+          7,
+          9
+        ],
+        "s0740": [
+          6,
+          7,
+          9
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevLett.119.251306",
+      "title": "Gravitational Mechanisms to Self-Tune the Cosmological Constant: Obstructions and Ways Forward",
+      "journal": "Physical Review Letters",
+      "date": [
+        2017,
+        12,
+        22
+      ]
+    },
+    {
+      "doi": "10.1111/j.1365-2966.2008.13754.x",
+      "title": "Measuring the inclination and mass-to-light ratio of axisymmetric galaxies via anisotropic Jeans models of stellar kinematics",
+      "journal": "Monthly Notices of the Royal Astronomical Society",
+      "date": [
+        2008,
+        10,
+        11
+      ]
+    },
+    {
+      "doi": "10.1071/AS03040",
+      "title": "Expanding Confusion: Common Misconceptions of Cosmological Horizons and the Superluminal Expansion of the Universe",
+      "journal": "Publications of the Astronomical Society of Australia",
+      "date": [
+        2004
+      ]
+    },
+    {
+      "doi": "10.1023/A:1026757718530",
+      "title": "Geometry and Destiny",
+      "journal": "General Relativity and Gravitation",
+      "date": [
+        1999,
+        10
+      ]
+    },
+    {
+      "doi": "10.1134/1.567941",
+      "title": "How to determine an effective potential for a variable cosmological term",
+      "journal": "Journal of Experimental and Theoretical Physics Letters",
+      "date": [
+        1998,
+        11
+      ]
+    }
+  ]
+}

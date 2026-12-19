@@ -1,0 +1,22 @@
+{
+  "environment": "New directory; five explicit inputs, six previous published records and pinned source programs. Source extraction is hash-checked separately by solar_primary.py.",
+  "flint": "0.8.0",
+  "mpmath": "1.3.0",
+  "numpy": "2.5.5",
+  "python": "3.12.3",
+  "replayed": {
+    "cone": "56b74c1b178aa6cd6ee0e5be61117a1c4b0f703e5585fa0ab051ebb4b8abda8c",
+    "counts": "c224ab19bb62cfaeae93d82e1f6c1306e147b4bd6b55a95bd5c68173a99e1a49",
+    "domain": "f957553d1dac36dfa9a174e5a9411594e7d4242000ef92c4cdfbaac0e82ae7ee",
+    "interior": "a4bdbfddf05612045410044966b0c48a9e878b09ae62dc34a5d203f6244c1958",
+    "interval": "6b3dfc325634a91343a72da35ce972fcfb43d86c97d94fc42ec3531473c42569",
+    "lapse": "2f4a898357b8dd90c39720a65a5ba84f5b2cc8c7159ef870d5e1d8f7cb9029b2",
+    "matching": "65b2264149cbe84e3cfacd4cbc0d2be9452fa3040c6477f5d3589a9c0a8b00d9",
+    "scaling": "9ab308018f051884205246d383b7ec1c649cb7410085457f5f958ce8c86a28e8",
+    "spectrum": "26b9a08cfcbbda6bb1e0f85510e95476d5cbb878b0f141aa7f5562d3935b15c5",
+    "spin": "b5ea5b96ee23b184379cad162c30d4a2c1d09dd96f8f738ec8a10484e1e2d05e",
+    "tower": "394d62f6038a1a329d299e3e0fd979c7f3871889ee5f12dceb2f4e75fccded20",
+    "tuned": "d1760f8f8f6511ab449e4b587820b982bd964e59a0d1af3ceb3ed6cb939ff69b"
+  },
+  "scipy": "1.18.1"
+}

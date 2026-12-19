@@ -1,0 +1,8 @@
+'HorizonShear.determinant_constraint' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.shear_invariance' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.multiplier_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.correct_inertia' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.characteristic_when_enthalpy_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.point_has_kinetic_but_zero_gradient' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.tensor_relation' depends on axioms: [propext, Classical.choice, Quot.sound]
+'HorizonShear.tensor_window' depends on axioms: [propext, Classical.choice, Quot.sound]

@@ -1,0 +1,1984 @@
+{
+  "primary_mesh": 96,
+  "box_mpc_h": 200,
+  "primary_sample": "hosts",
+  "reference": "default2048",
+  "variant": "var_Om_p2048",
+  "required_external_sigma": 0.00036593959093921696,
+  "metadata": {
+    "default2048": {
+      "omega_m": 0.3137721,
+      "snapshots": [
+        100,
+        64,
+        46,
+        35,
+        25
+      ],
+      "redshifts": [
+        2.220446049250313e-16,
+        0.4992357922069919,
+        0.9966696725106428,
+        1.5014745847667847,
+        2.2559480881413783
+      ],
+      "scheduled_redshifts": [
+        0.0,
+        0.4976965427173008,
+        0.9938668655216552,
+        1.5,
+        2.2500032500032496
+      ],
+      "epoch_headers": [
+        {
+          "snapshot": 100,
+          "sha256": "7c26f309d836519d8b25da03d4f66d17dd4326ae8d65bf3f38a252a6358a11d0"
+        },
+        {
+          "snapshot": 64,
+          "sha256": "c38d41fbe437a8096b6fbbd38cd127e4d478533372077f2dba99ed9f7d05d251"
+        },
+        {
+          "snapshot": 46,
+          "sha256": "689677e543e1a8a61322438e33fe28be55b759533bdc84c7f7c22d2b61b61085"
+        },
+        {
+          "snapshot": 35,
+          "sha256": "d02db4a44b0655bffd64d494da1a4272c04fee25bbdd1da8f8b1f77cbd379e44"
+        },
+        {
+          "snapshot": 25,
+          "sha256": "ff91a9876732a3160d8b2313a4105b81c09d6183e26b66a7ff345d8921a47a4b"
+        }
+      ],
+      "source_header": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/comp_snapshot_100_info.json",
+      "fields": [
+        {
+          "snapshot": 100,
+          "redshift": 2.220446049250313e-16,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 10549241,
+          "selected_union": 43843
+        },
+        {
+          "snapshot": 64,
+          "redshift": 0.4992357922069919,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 11043547,
+          "selected_union": 43400
+        },
+        {
+          "snapshot": 46,
+          "redshift": 0.9966696725106428,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 12114918,
+          "selected_union": 39918
+        },
+        {
+          "snapshot": 35,
+          "redshift": 1.5014745847667847,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 12914628,
+          "selected_union": 33822
+        },
+        {
+          "snapshot": 25,
+          "redshift": 2.2559480881413783,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 13279051,
+          "selected_union": 22633
+        }
+      ],
+      "inputs": [
+        {
+          "snapshot": 100,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/default2048/r1/compressed/out_100_basic.fits.gz",
+          "bytes": 602859215,
+          "sha256": "4752bb08230ec6840e5623eb86cde8e2224a35ff729bce9a7c085f9daa6f4346"
+        },
+        {
+          "snapshot": 100,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_100_subsample1_positions.h5",
+          "bytes": 279549432,
+          "sha256": "8424cdc49565645d66475a9159373394ddd7ba9faa335d4c32d68281b1121528"
+        },
+        {
+          "snapshot": 100,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_100_subsample1_velocities.h5",
+          "bytes": 341990788,
+          "sha256": "bae3b3c976bbf51b66e0b25dfb5914a2a4737770d8bc234eba4c73075dbcbd96"
+        },
+        {
+          "snapshot": 64,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/default2048/r1/compressed/out_64_basic.fits.gz",
+          "bytes": 685067530,
+          "sha256": "a806caaf8f7d8f0a38f52022cbd3e497e6ccccf963ab4c92ffa41ee3f7e8df84"
+        },
+        {
+          "snapshot": 64,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_064_subsample1_positions.h5",
+          "bytes": 281870581,
+          "sha256": "3ff4ca43b63216c7311ab78ea99093ff7a3065065535134b9af62fb84ca21860"
+        },
+        {
+          "snapshot": 64,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_064_subsample1_velocities.h5",
+          "bytes": 346295157,
+          "sha256": "bd3f96908d706c0922e8eab9544b0283064cc818890a9be03e2e52af0e3ee46a"
+        },
+        {
+          "snapshot": 46,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/default2048/r1/compressed/out_46_basic.fits.gz",
+          "bytes": 753728019,
+          "sha256": "590351e71dd6d21bb2f60acbbf37e8fdc2a6f769c1cf904a91dcfaa101058cbd"
+        },
+        {
+          "snapshot": 46,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_046_subsample1_positions.h5",
+          "bytes": 283860885,
+          "sha256": "0c92a2fcf7369ddf67947839fe5a0c30144587dc064d838f08be7acd502195c7"
+        },
+        {
+          "snapshot": 46,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_046_subsample1_velocities.h5",
+          "bytes": 347372348,
+          "sha256": "ff4afa477a9e1c5e864f0649ec0168fea625e85cb9d8dfbc05a59df741112a51"
+        },
+        {
+          "snapshot": 35,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/default2048/r1/compressed/out_35_basic.fits.gz",
+          "bytes": 804193075,
+          "sha256": "0403f731fa85a18a8a3616e9626ac4304412c3f1f9117d1050c42ec98ca50c75"
+        },
+        {
+          "snapshot": 35,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_035_subsample1_positions.h5",
+          "bytes": 285377396,
+          "sha256": "175899a740790dabf6803306b3e155a8d9a97e50fa19307ab12f510fda296d2b"
+        },
+        {
+          "snapshot": 35,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_035_subsample1_velocities.h5",
+          "bytes": 347312469,
+          "sha256": "9f03120ed57207008542b924a9cfb30b16953dc7ae5086a6803632bce943f66b"
+        },
+        {
+          "snapshot": 25,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/default2048/r1/compressed/out_25_basic.fits.gz",
+          "bytes": 821897406,
+          "sha256": "00146631337cd7cbd2f343a052b40c173b5b6a37291946e26ed8cc55e9b72b8b"
+        },
+        {
+          "snapshot": 25,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_025_subsample1_positions.h5",
+          "bytes": 286918021,
+          "sha256": "6c38a58b11ed2ad0f3f355b3e4fbdcc8fc8681a090a1e4cf3f3ecd54d8080dbd"
+        },
+        {
+          "snapshot": 25,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/default2048/r1/compressed/subsample1/comp_snapshot_025_subsample1_velocities.h5",
+          "bytes": 346496714,
+          "sha256": "fa41c8e6a3b028c425f3ec4c3c0c251420f1da9a528b138c051334f4ecab031c"
+        }
+      ],
+      "selected_counts": {
+        "hosts": [
+          30060,
+          30714,
+          29892,
+          26833,
+          19549
+        ],
+        "all": [
+          34177,
+          34984,
+          33488,
+          29472,
+          20844
+        ],
+        "subhaloes": [
+          4117,
+          4270,
+          3596,
+          2639,
+          1295
+        ],
+        "peak_all": [
+          40557,
+          40684,
+          37911,
+          32641,
+          22262
+        ]
+      },
+      "independent_checks": [
+        {
+          "interpolation_kms": 1.1368683772161603e-13,
+          "complex_mode_kms": 3.925231146709438e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 1.1368683772161603e-13,
+          "complex_mode_kms": 6.206335383118183e-17,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 1.1368683772161603e-13,
+          "complex_mode_kms": 2.2247786310271853e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 5.684341886080802e-14,
+          "complex_mode_kms": 1.3877787807814457e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 5.684341886080802e-14,
+          "complex_mode_kms": 1.2412670766236366e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        }
+      ]
+    },
+    "var_Om_p2048": {
+      "omega_m": 0.3294607,
+      "snapshots": [
+        100,
+        64,
+        46,
+        35,
+        25
+      ],
+      "redshifts": [
+        2.220446049250313e-16,
+        0.4992357922069919,
+        0.9966696725106428,
+        1.5014745847667847,
+        2.2559480881413783
+      ],
+      "scheduled_redshifts": [
+        0.0,
+        0.4976965427173008,
+        0.9938668655216552,
+        1.5,
+        2.2500032500032496
+      ],
+      "epoch_headers": [
+        {
+          "snapshot": 100,
+          "sha256": "d1564a7284c9f270647668910743e57450034d97e119186e73f520ff3df6a5a5"
+        },
+        {
+          "snapshot": 64,
+          "sha256": "ace11f166d3aef3ed8f4f72fb23f9751c0f944895b6d34ab98756b5cea7686a0"
+        },
+        {
+          "snapshot": 46,
+          "sha256": "b4cbc3019ffd612bacbe7d581df099142fbef86727c470192e3ac78c2ece03f3"
+        },
+        {
+          "snapshot": 35,
+          "sha256": "391acbe15cafc70b62011d509d0f9c8572d5f49ce5c24fca31ffb3b884646e2d"
+        },
+        {
+          "snapshot": 25,
+          "sha256": "e8f8d5b608e3faf5438fb7e40cb9086c3185323c65cc6a070e9f72159e59ddae"
+        }
+      ],
+      "source_header": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/comp_snapshot_100_info.json",
+      "fields": [
+        {
+          "snapshot": 100,
+          "redshift": 2.220446049250313e-16,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 10381939,
+          "selected_union": 46441
+        },
+        {
+          "snapshot": 64,
+          "redshift": 0.4992357922069919,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 10979368,
+          "selected_union": 46771
+        },
+        {
+          "snapshot": 46,
+          "redshift": 0.9966696725106428,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 12122545,
+          "selected_union": 43609
+        },
+        {
+          "snapshot": 35,
+          "redshift": 1.5014745847667847,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 13010291,
+          "selected_union": 37636
+        },
+        {
+          "snapshot": 25,
+          "redshift": 2.2559480881413783,
+          "particles": 85899346,
+          "velocity_decode_check_kms": 0.0,
+          "meshes": {
+            "64": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "96": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            },
+            "128": {
+              "empty_before_periodic_fill": 0,
+              "fraction_empty": 0.0
+            }
+          },
+          "total_haloes": 13542511,
+          "selected_union": 26427
+        }
+      ],
+      "inputs": [
+        {
+          "snapshot": 100,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/var_Om_p2048/r1/compressed/out_100_basic.fits.gz",
+          "bytes": 593950464,
+          "sha256": "a82216c86ad3cf2a9d6a05d974d7a16a0ebea7f063a6f1fbe3ddcaca25b64a69"
+        },
+        {
+          "snapshot": 100,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_100_subsample1_positions.h5",
+          "bytes": 279107645,
+          "sha256": "9ab3c0504b24caec1f139dfe24ed0b853ac06b3115b694844a116a8a21266f0d"
+        },
+        {
+          "snapshot": 100,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_100_subsample1_velocities.h5",
+          "bytes": 344106776,
+          "sha256": "8c596ea8c4cd575f142d0f13975d8a2a544424fbae66ed8f17ad486fbde9dd83"
+        },
+        {
+          "snapshot": 64,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/var_Om_p2048/r1/compressed/out_64_basic.fits.gz",
+          "bytes": 681106495,
+          "sha256": "45b414bcbea9ec3af22998680c594763dfac8499203870bec9c9bbb022c74f8c"
+        },
+        {
+          "snapshot": 64,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_064_subsample1_positions.h5",
+          "bytes": 281473336,
+          "sha256": "c0baaa68f16cc9e8db7175c7c1f273e48eaa691a65bfca812bfedcc514a3ac57"
+        },
+        {
+          "snapshot": 64,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_064_subsample1_velocities.h5",
+          "bytes": 348257465,
+          "sha256": "57b963d631c32e988bb67a586558b15f2e6cf8d561231305cd0dcdd1fa182811"
+        },
+        {
+          "snapshot": 46,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/var_Om_p2048/r1/compressed/out_46_basic.fits.gz",
+          "bytes": 753390381,
+          "sha256": "52bdbccecb3421aaa384b6c2a23e51714ec45e66e6d91aa610abd4da2d1b0d2f"
+        },
+        {
+          "snapshot": 46,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_046_subsample1_positions.h5",
+          "bytes": 283505399,
+          "sha256": "04e923bf4c9db106704d7759210a9f70adc1c40835ba07c048057811be2f2679"
+        },
+        {
+          "snapshot": 46,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_046_subsample1_velocities.h5",
+          "bytes": 349306968,
+          "sha256": "9a11541cf508a754bb7cbedc8c40a423838afe3b3f459f32b29ab4d3559ff7d5"
+        },
+        {
+          "snapshot": 35,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/var_Om_p2048/r1/compressed/out_35_basic.fits.gz",
+          "bytes": 810497284,
+          "sha256": "1a14ade6053eda01244befb7642aa01f2fa02f5cb0cead7895bdc88b73611f18"
+        },
+        {
+          "snapshot": 35,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_035_subsample1_positions.h5",
+          "bytes": 285078159,
+          "sha256": "134caaac6177a603fbcaf517a233f95d6bed0a5cee214493411c0eb9f68f7c84"
+        },
+        {
+          "snapshot": 35,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_035_subsample1_velocities.h5",
+          "bytes": 349304737,
+          "sha256": "a1c8a4e8a59e3f96415132eb16526d7dffdcd2f5ac186902b29a409c700c62f8"
+        },
+        {
+          "snapshot": 25,
+          "product": "halos",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/halos/sahyadri/var_Om_p2048/r1/compressed/out_25_basic.fits.gz",
+          "bytes": 838727069,
+          "sha256": "6d264305831f69e27210f498e4544f02358dc260c957714f48dd0b240c8ed6d5"
+        },
+        {
+          "snapshot": 25,
+          "product": "positions",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_025_subsample1_positions.h5",
+          "bytes": 286685940,
+          "sha256": "bf2f845cffef4d02ea9f277f094d7ae16b2dc325d855bbe54f941b2a9156f98d"
+        },
+        {
+          "snapshot": 25,
+          "product": "velocities",
+          "url": "https://sahyadri.tifr.res.in/data/sahyadri_sims/sims/sahyadri/var_Om_p2048/r1/compressed/subsample1/comp_snapshot_025_subsample1_velocities.h5",
+          "bytes": 348603248,
+          "sha256": "e4d1bceb2421112b3558b4052fab5b3b88cbe9d52b79afa719f07d17a659f456"
+        }
+      ],
+      "selected_counts": {
+        "hosts": [
+          31414,
+          32646,
+          32163,
+          29572,
+          22543
+        ],
+        "all": [
+          35813,
+          37467,
+          36201,
+          32596,
+          24185
+        ],
+        "subhaloes": [
+          4399,
+          4821,
+          4038,
+          3024,
+          1642
+        ],
+        "peak_all": [
+          42931,
+          43617,
+          41371,
+          36199,
+          25893
+        ]
+      },
+      "independent_checks": [
+        {
+          "interpolation_kms": 1.1368683772161603e-13,
+          "complex_mode_kms": 3.236828524569469e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 2.2737367544323206e-13,
+          "complex_mode_kms": 2.2591401799415137e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 5.684341886080802e-14,
+          "complex_mode_kms": 3.1309716410295113e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 1.1368683772161603e-13,
+          "complex_mode_kms": 5.967448757360216e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        },
+        {
+          "interpolation_kms": 1.1368683772161603e-13,
+          "complex_mode_kms": 5.661048867003676e-16,
+          "injected_coefficients": [
+            0.018,
+            -0.036,
+            0.022
+          ]
+        }
+      ]
+    }
+  },
+  "independent_complex_modes_per_epoch": 73,
+  "native_shells": [
+    {
+      "index_squared": 1,
+      "k_h_mpc": 0.031415926535897934,
+      "pairs": 3
+    },
+    {
+      "index_squared": 2,
+      "k_h_mpc": 0.044428829381583664,
+      "pairs": 6
+    },
+    {
+      "index_squared": 3,
+      "k_h_mpc": 0.05441398092702653,
+      "pairs": 4
+    },
+    {
+      "index_squared": 4,
+      "k_h_mpc": 0.06283185307179587,
+      "pairs": 3
+    },
+    {
+      "index_squared": 5,
+      "k_h_mpc": 0.07024814731040727,
+      "pairs": 12
+    },
+    {
+      "index_squared": 6,
+      "k_h_mpc": 0.07695298980971184,
+      "pairs": 12
+    },
+    {
+      "index_squared": 8,
+      "k_h_mpc": 0.08885765876316733,
+      "pairs": 6
+    },
+    {
+      "index_squared": 9,
+      "k_h_mpc": 0.09424777960769379,
+      "pairs": 15
+    },
+    {
+      "index_squared": 10,
+      "k_h_mpc": 0.09934588265796102,
+      "pairs": 12
+    }
+  ],
+  "matter_mode_coherence_across_backgrounds": [
+    0.9999756263340317,
+    0.9999715932151385,
+    0.9999698223788557,
+    0.9999678010719749,
+    0.9999670202426916
+  ],
+  "fits": {
+    "default2048": {
+      "64": {
+        "hosts": {
+          "B": 6.228311565824015e-05,
+          "sigma_delete_mode": 0.0009293596553328927,
+          "first_order_B": 5.974258925744492e-05,
+          "phase_cross_B": 1.741090307357646e-05,
+          "max_design_condition": 24.133075697242063,
+          "coefficients": [
+            [
+              0.005701379060564153,
+              -0.005441579303354269,
+              0.010598521316376258
+            ],
+            [
+              0.005519757141104716,
+              -0.004480117316875058,
+              0.024206913504194474
+            ],
+            [
+              0.0012072432824102037,
+              0.032588365250658786,
+              -0.01051015946970398
+            ],
+            [
+              -0.0017898002755502216,
+              0.04469699540107252,
+              -0.018577653227438373
+            ],
+            [
+              -0.010049667546771186,
+              0.05978268347067757,
+              -0.035850368276783465
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.00817950110373587,
+            "2": 0.03403873452446121,
+            "3": 0.002099261758012011,
+            "4": 0.009233680538617669,
+            "5": 0.015311656654809698,
+            "6": 0.004806460616924804,
+            "8": 0.01836000581405672,
+            "9": 0.3163032501320623,
+            "10": 0.5916674488573197
+          }
+        },
+        "all": {
+          "B": 0.000526125716586974,
+          "sigma_delete_mode": 0.0011072464585471275,
+          "first_order_B": 0.000530195538588267,
+          "phase_cross_B": 0.0005038337451848311,
+          "max_design_condition": 24.266235728562737,
+          "coefficients": [
+            [
+              -0.013505029812801342,
+              0.09660936645777789,
+              -0.07820834705477826
+            ],
+            [
+              -0.00532889771904953,
+              0.05562042398140539,
+              -0.032007680191766426
+            ],
+            [
+              0.005294275592001223,
+              0.005018823276563393,
+              0.014332790505467562
+            ],
+            [
+              0.007234826498935491,
+              -0.015270991976198623,
+              0.0347608025248583
+            ],
+            [
+              -0.002351383854499192,
+              0.010074767141601508,
+              0.012879129661313625
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.003447535123681549,
+            "2": 0.10160623796005594,
+            "3": 0.01808291234135476,
+            "4": 0.0004086725739018473,
+            "5": 0.007629834392967586,
+            "6": 0.005665186997798381,
+            "8": 0.04319801970354578,
+            "9": 0.24782539669632783,
+            "10": 0.5721362042103664
+          }
+        },
+        "subhaloes": {
+          "B": 0.007047161538028409,
+          "sigma_delete_mode": 0.007988993175704914,
+          "first_order_B": 0.007147826532486877,
+          "phase_cross_B": 0.005741822844879375,
+          "max_design_condition": 26.394666445858018,
+          "coefficients": [
+            [
+              -0.17153742444224301,
+              0.9311297061368587,
+              -0.8118500934579231
+            ],
+            [
+              -0.08974678148905399,
+              0.511515127737905,
+              -0.4571616729205528
+            ],
+            [
+              0.050443773053988214,
+              -0.27224940087654786,
+              0.26160120042729085
+            ],
+            [
+              0.1047430595754022,
+              -0.6714092956637006,
+              0.6216716433202738
+            ],
+            [
+              0.09189341219075918,
+              -0.6411569516710113,
+              0.6752600557880276
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.010196883437599983,
+            "2": 0.2174282635807602,
+            "3": 0.032371203689104844,
+            "4": 0.00916662492902958,
+            "5": 0.03597492094156492,
+            "6": 0.01867235838503192,
+            "8": 0.07753225092180692,
+            "9": 0.1038175853589466,
+            "10": 0.494839908756155
+          }
+        },
+        "peak_all": {
+          "B": 0.00015918169496402003,
+          "sigma_delete_mode": 0.0010889404669714325,
+          "first_order_B": 0.0001560495686371544,
+          "phase_cross_B": 0.00017870815704668802,
+          "max_design_condition": 24.31085162575425,
+          "coefficients": [
+            [
+              -0.011461841804996844,
+              0.0941667181902181,
+              -0.09051682427261466
+            ],
+            [
+              0.00015094996255258654,
+              0.03937219958141726,
+              -0.023256322711146582
+            ],
+            [
+              0.004273919792688507,
+              0.01915481939242728,
+              -0.001573626682440279
+            ],
+            [
+              -0.007928509526504372,
+              0.06836539457114954,
+              -0.05538988419833072
+            ],
+            [
+              -0.012567877374379467,
+              0.08128087200745683,
+              -0.05242081284297705
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.004223057436396088,
+            "2": 0.07810803453679102,
+            "3": 0.016951777858642013,
+            "4": 0.0014223496021452762,
+            "5": 0.01639974255880886,
+            "6": 0.007223020556572596,
+            "8": 0.03877221766733474,
+            "9": 0.3177630339428164,
+            "10": 0.519136765840493
+          }
+        }
+      },
+      "96": {
+        "hosts": {
+          "B": 0.00025263563048823044,
+          "sigma_delete_mode": 0.0008662256299144808,
+          "first_order_B": 0.00025247304305475596,
+          "phase_cross_B": 0.00022911338452946749,
+          "max_design_condition": 24.131127808238908,
+          "coefficients": [
+            [
+              0.0026260510336304794,
+              -0.0009111844814568456,
+              -0.004611032417146323
+            ],
+            [
+              0.0072587205222763,
+              -0.023990058013083283,
+              0.030408242850994405
+            ],
+            [
+              -4.817274394808569e-06,
+              0.018184251077059118,
+              -0.006167776922827197
+            ],
+            [
+              -0.0011177532963080195,
+              0.02622016106469135,
+              -0.011141843101034542
+            ],
+            [
+              -0.00919967646709432,
+              0.039001451387824224,
+              -0.02539634542048955
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.004648675430413661,
+            "2": 0.0697036928913608,
+            "3": 0.003344572222152652,
+            "4": 0.009826947299766036,
+            "5": 0.013835063187456583,
+            "6": 0.00407182378817937,
+            "8": 0.015259496258535885,
+            "9": 0.2756862867184155,
+            "10": 0.6036234422037196
+          }
+        },
+        "all": {
+          "B": 0.0006549774628913368,
+          "sigma_delete_mode": 0.0010216152712848542,
+          "first_order_B": 0.0006569547665195273,
+          "phase_cross_B": 0.0006540070134282447,
+          "max_design_condition": 24.264419838348704,
+          "coefficients": [
+            [
+              -0.015721518935568526,
+              0.09590750736105473,
+              -0.08882053154570274
+            ],
+            [
+              -0.0037399246630537317,
+              0.03600864465168091,
+              -0.026370276126752412
+            ],
+            [
+              0.003841776118553624,
+              -0.008162795501265961,
+              0.017492541968501255
+            ],
+            [
+              0.0073985184876337075,
+              -0.029639678539073122,
+              0.03715242393466876
+            ],
+            [
+              -0.0013092981187592773,
+              -0.009938405587888995,
+              0.02191706384019454
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.003700891629457702,
+            "2": 0.14917599808294849,
+            "3": 0.01667750236330116,
+            "4": 0.00033207359442567405,
+            "5": 0.006013155314545113,
+            "6": 0.005585470201120423,
+            "8": 0.045178500752370766,
+            "9": 0.2303525872112561,
+            "10": 0.5429838208505747
+          }
+        },
+        "subhaloes": {
+          "B": 0.006306414293001829,
+          "sigma_delete_mode": 0.007588345849375336,
+          "first_order_B": 0.006348600439133101,
+          "phase_cross_B": 0.005022153202657063,
+          "max_design_condition": 26.395350429135238,
+          "coefficients": [
+            [
+              -0.1681197735904341,
+              0.8964529891456237,
+              -0.7954457724575511
+            ],
+            [
+              -0.0889449958679295,
+              0.48841485735577056,
+              -0.45303248402395685
+            ],
+            [
+              0.046448637804772444,
+              -0.27043500815789234,
+              0.24879741572921837
+            ],
+            [
+              0.09909876887338046,
+              -0.6430723625853517,
+              0.5736012987890023
+            ],
+            [
+              0.10010320284862609,
+              -0.6602733068831597,
+              0.6702397536690872
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.011958503812960906,
+            "2": 0.24924701382734263,
+            "3": 0.03519967173893128,
+            "4": 0.010947162116470746,
+            "5": 0.03799176545545315,
+            "6": 0.021047891174458246,
+            "8": 0.08620625090761676,
+            "9": 0.11029549747504457,
+            "10": 0.4371062434917218
+          }
+        },
+        "peak_all": {
+          "B": 0.000275559034974032,
+          "sigma_delete_mode": 0.001019598684186861,
+          "first_order_B": 0.00027499477397092747,
+          "phase_cross_B": 0.00031268198275765594,
+          "max_design_condition": 24.309049733727488,
+          "coefficients": [
+            [
+              -0.01152455615300662,
+              0.08373714967536373,
+              -0.09200229653039366
+            ],
+            [
+              0.0006587078983145571,
+              0.026546749630914294,
+              -0.022268712190046742
+            ],
+            [
+              0.003090480409184761,
+              0.00492213487323226,
+              0.0025569933451497296
+            ],
+            [
+              -0.007598706732321886,
+              0.050823014106040884,
+              -0.04881475153977417
+            ],
+            [
+              -0.011349131327942397,
+              0.06033363367633994,
+              -0.0423886120321147
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.006652843348053186,
+            "2": 0.11604669123846312,
+            "3": 0.02183614356464234,
+            "4": 0.001378521610597775,
+            "5": 0.014594059364168964,
+            "6": 0.007257129316120119,
+            "8": 0.038772820662911024,
+            "9": 0.272403017073366,
+            "10": 0.5210587738216775
+          }
+        }
+      },
+      "128": {
+        "hosts": {
+          "B": 5.3157635146907365e-05,
+          "sigma_delete_mode": 0.0007742415233820928,
+          "first_order_B": 5.214781385162715e-05,
+          "phase_cross_B": 6.686170110151092e-05,
+          "max_design_condition": 24.130414238244967,
+          "coefficients": [
+            [
+              0.0017163421757399897,
+              -0.001936864349598219,
+              -0.00575917826978849
+            ],
+            [
+              0.0069856889750118814,
+              -0.027779455152101232,
+              0.032154616567400526
+            ],
+            [
+              4.569358334853341e-05,
+              0.008028459083028213,
+              -0.00014324650450153287
+            ],
+            [
+              -0.0006423242570684831,
+              0.018279945961703733,
+              -0.007537577457859229
+            ],
+            [
+              -0.008336446803975862,
+              0.032939528347282664,
+              -0.02466549766429667
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.002671881861355312,
+            "2": 0.11393668967237552,
+            "3": 0.0042234523340751486,
+            "4": 0.008805139855894494,
+            "5": 0.015884752350981912,
+            "6": 0.003996712448096592,
+            "8": 0.01740208943871395,
+            "9": 0.24446079798382034,
+            "10": 0.5886184840546866
+          }
+        },
+        "all": {
+          "B": 0.0005069438429470346,
+          "sigma_delete_mode": 0.000952697017742704,
+          "first_order_B": 0.0005072501638735156,
+          "phase_cross_B": 0.000542364539503778,
+          "max_design_condition": 24.263597596372055,
+          "coefficients": [
+            [
+              -0.01589717133840586,
+              0.09203690816273825,
+              -0.08834828714888852
+            ],
+            [
+              -0.003815933960070232,
+              0.030438298675328553,
+              -0.023256749939590787
+            ],
+            [
+              0.002811063754234797,
+              -0.012750433609568063,
+              0.01881206883132518
+            ],
+            [
+              0.00749909293202108,
+              -0.03678891882334852,
+              0.04047200724505889
+            ],
+            [
+              -5.814032365326143e-05,
+              -0.018061000595668654,
+              0.024681587210851383
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.005172138344541759,
+            "2": 0.1903198412827114,
+            "3": 0.015534066917510404,
+            "4": 0.00012892945873744008,
+            "5": 0.005502719226303606,
+            "6": 0.005885077643354906,
+            "8": 0.04502277159492274,
+            "9": 0.20442696184386913,
+            "10": 0.5280074936880488
+          }
+        },
+        "subhaloes": {
+          "B": 0.006764806560798002,
+          "sigma_delete_mode": 0.0073967421728406155,
+          "first_order_B": 0.0067851090554491775,
+          "phase_cross_B": 0.005477150220104783,
+          "max_design_condition": 26.392363389415756,
+          "coefficients": [
+            [
+              -0.16274754045377413,
+              0.8722713688576492,
+              -0.7847983557399402
+            ],
+            [
+              -0.08853005045516592,
+              0.47259475373748977,
+              -0.44219575100130715
+            ],
+            [
+              0.03498214916703499,
+              -0.22264835771515332,
+              0.2049860200839238
+            ],
+            [
+              0.09509128844929313,
+              -0.6413786066983287,
+              0.5749340279038277
+            ],
+            [
+              0.10958399679635089,
+              -0.7097271194762438,
+              0.7119205307641526
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.01244892202959876,
+            "2": 0.2563515893396942,
+            "3": 0.03542015495603198,
+            "4": 0.01094024195206388,
+            "5": 0.038056901592202846,
+            "6": 0.022770059557036808,
+            "8": 0.08706154700342315,
+            "9": 0.11005002639547165,
+            "10": 0.4269005571744767
+          }
+        },
+        "peak_all": {
+          "B": 0.00012674224999641243,
+          "sigma_delete_mode": 0.0009902775856875904,
+          "first_order_B": 0.0001262569296610421,
+          "phase_cross_B": 0.00018556935100016102,
+          "max_design_condition": 24.308159923307276,
+          "coefficients": [
+            [
+              -0.010331534599619129,
+              0.07299874560631671,
+              -0.0856927948660475
+            ],
+            [
+              0.0010397294515059005,
+              0.021622738633658066,
+              -0.019605349672852598
+            ],
+            [
+              0.0023329561550806317,
+              4.685857377860746e-06,
+              0.0042505507571430285
+            ],
+            [
+              -0.006530938874824774,
+              0.039520412239399824,
+              -0.04197861981638696
+            ],
+            [
+              -0.009628214808404728,
+              0.04923268984153011,
+              -0.03675587645838388
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.007425723595928101,
+            "2": 0.14321556830726942,
+            "3": 0.02204777236748805,
+            "4": 0.0018396537306573334,
+            "5": 0.014040085593959752,
+            "6": 0.007024272149094335,
+            "8": 0.036629554384665516,
+            "9": 0.254737392165202,
+            "10": 0.5130399777057354
+          }
+        }
+      }
+    },
+    "var_Om_p2048": {
+      "64": {
+        "hosts": {
+          "B": 0.0010235569449572684,
+          "sigma_delete_mode": 0.0010160195652574766,
+          "first_order_B": 0.0010386850270735636,
+          "phase_cross_B": 0.0008433961485093594,
+          "max_design_condition": 24.22782530307656,
+          "coefficients": [
+            [
+              0.007207798678973744,
+              0.00021923616889545306,
+              0.0029212003883258672
+            ],
+            [
+              -0.0018707538506837526,
+              0.04505942046852383,
+              -0.027104386486712016
+            ],
+            [
+              0.00486823349979474,
+              0.0226461498892174,
+              -0.006366279959610552
+            ],
+            [
+              -0.007129249181604899,
+              0.07222536996583438,
+              -0.047190674246363945
+            ],
+            [
+              -0.0059370967445938755,
+              0.04330800456884737,
+              -0.010467517515065897
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.026126704450128522,
+            "2": 0.028302831478403755,
+            "3": 0.021762243870170984,
+            "4": 0.002126487342585892,
+            "5": 0.02107808516846857,
+            "6": 0.006353782806075118,
+            "8": 0.019470904591884122,
+            "9": 0.30032339933701846,
+            "10": 0.5744555609552645
+          }
+        },
+        "all": {
+          "B": 0.0001518614155869239,
+          "sigma_delete_mode": 0.0010572610353289699,
+          "first_order_B": 0.00015402592854761593,
+          "phase_cross_B": 5.631775546353099e-05,
+          "max_design_condition": 24.226074523850755,
+          "coefficients": [
+            [
+              0.004668110300922142,
+              0.0072777242409433705,
+              -0.004018656727406415
+            ],
+            [
+              -0.007878541173270139,
+              0.07452371774778851,
+              -0.05357758706936742
+            ],
+            [
+              -0.0036556527537695087,
+              0.040966235213464555,
+              -0.011424395051312247
+            ],
+            [
+              0.0029165798361366958,
+              0.038021623832659904,
+              -0.024801115832969105
+            ],
+            [
+              -0.0028500621085650077,
+              0.028222563977581386,
+              -0.0019213296625896273
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.005261699420710008,
+            "2": 0.07249714289210529,
+            "3": 0.0066725445409412994,
+            "4": 0.0004375263587089193,
+            "5": 0.009214893071371485,
+            "6": 0.005956985818585923,
+            "8": 0.0650018250186504,
+            "9": 0.1981048962023206,
+            "10": 0.6368524866766062
+          }
+        },
+        "subhaloes": {
+          "B": -0.010179789522669552,
+          "sigma_delete_mode": 0.008882417639037864,
+          "first_order_B": -0.01029748733929566,
+          "phase_cross_B": -0.008969618770973308,
+          "max_design_condition": 24.42314562001326,
+          "coefficients": [
+            [
+              -0.03042777381069204,
+              0.09948230090753543,
+              -0.062033189759070816
+            ],
+            [
+              -0.0496658735485477,
+              0.2694158850036646,
+              -0.21468971073601795
+            ],
+            [
+              -0.07284293859211813,
+              0.18428449219629625,
+              -0.033864106497732374
+            ],
+            [
+              0.11523721371428709,
+              -0.38614299733952223,
+              0.2691165779240045
+            ],
+            [
+              0.05544382845561523,
+              -0.2492838798819838,
+              0.18668660957419744
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.011086422849009103,
+            "2": 0.07152036637508945,
+            "3": 0.00589208087625952,
+            "4": 0.0033483508928158975,
+            "5": 0.010407250251876745,
+            "6": 0.008714108674318726,
+            "8": 0.13757795950209145,
+            "9": 0.21835011651714065,
+            "10": 0.5331033440613986
+          }
+        },
+        "peak_all": {
+          "B": 0.0016200783991388457,
+          "sigma_delete_mode": 0.0010947884122272853,
+          "first_order_B": 0.0016443242461878118,
+          "phase_cross_B": 0.0015385510426886703,
+          "max_design_condition": 24.29832440409144,
+          "coefficients": [
+            [
+              0.0004747248786057369,
+              0.03396263648036139,
+              -0.030015394744866305
+            ],
+            [
+              -0.011985728009507054,
+              0.10375402109146831,
+              -0.08576135634372513
+            ],
+            [
+              0.007948864862182659,
+              -0.0012606137075882394,
+              0.019031476717515237
+            ],
+            [
+              -0.012540209780517241,
+              0.09823970748714851,
+              -0.07760851100407398
+            ],
+            [
+              -0.015810813992414605,
+              0.07372062706245933,
+              -0.024386227937082592
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.01454915106322554,
+            "2": 0.06775588212066032,
+            "3": 0.025935022318396464,
+            "4": 0.007167883137626514,
+            "5": 0.011943221913049487,
+            "6": 0.004139433874118824,
+            "8": 0.13058237971079117,
+            "9": 0.32655164841060225,
+            "10": 0.4113753774515293
+          }
+        }
+      },
+      "96": {
+        "hosts": {
+          "B": 0.0011566286117508182,
+          "sigma_delete_mode": 0.0008389524005481208,
+          "first_order_B": 0.0011652413511911153,
+          "phase_cross_B": 0.0010053163280991204,
+          "max_design_condition": 24.226669859800882,
+          "coefficients": [
+            [
+              0.0052512237438637425,
+              -0.004598162770108286,
+              -0.003381329545376587
+            ],
+            [
+              -0.00035906114587243396,
+              0.021878312029945016,
+              -0.015663780498021525
+            ],
+            [
+              0.004517636646248677,
+              0.006728210980191043,
+              -0.0019513204515545864
+            ],
+            [
+              -0.00686481525410067,
+              0.052761967384874736,
+              -0.0374144232176921
+            ],
+            [
+              -0.0039009657845003984,
+              0.01934951023364971,
+              0.0018411539302764922
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.025909285660364146,
+            "2": 0.030264709134942426,
+            "3": 0.027885729876783234,
+            "4": 0.0031097485999377495,
+            "5": 0.019682892181990527,
+            "6": 0.007155053546391866,
+            "8": 0.023690052496658547,
+            "9": 0.35032176274741494,
+            "10": 0.5119807657555169
+          }
+        },
+        "all": {
+          "B": 0.000240103726137459,
+          "sigma_delete_mode": 0.000975663679663812,
+          "first_order_B": 0.00024141027543747058,
+          "phase_cross_B": 0.00017625147223028855,
+          "max_design_condition": 24.22484854200438,
+          "coefficients": [
+            [
+              0.003200895817864516,
+              0.0011727210438834514,
+              -0.009456589420512376
+            ],
+            [
+              -0.006357233440490246,
+              0.050708342958589156,
+              -0.04151532611332022
+            ],
+            [
+              -0.0035646722327391223,
+              0.022365145716317668,
+              -0.005411397490676311
+            ],
+            [
+              0.0026992292413956006,
+              0.022082914474994334,
+              -0.019161568175961468
+            ],
+            [
+              -0.0005975959329779592,
+              0.005194886460287404,
+              0.00939766143543977
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.005346645240647025,
+            "2": 0.13102386642820782,
+            "3": 0.009734681510473263,
+            "4": 0.0004816889624381736,
+            "5": 0.006808531606526531,
+            "6": 0.006189064511652305,
+            "8": 0.07115261550981238,
+            "9": 0.17918123341800943,
+            "10": 0.5900816728122331
+          }
+        },
+        "subhaloes": {
+          "B": -0.010375320093546476,
+          "sigma_delete_mode": 0.008371059931095545,
+          "first_order_B": -0.010407014836428112,
+          "phase_cross_B": -0.009205107124485213,
+          "max_design_condition": 24.4136735296731,
+          "coefficients": [
+            [
+              -0.027558690259764797,
+              0.08844397340702671,
+              -0.0708789061508923
+            ],
+            [
+              -0.04733025906602042,
+              0.23874843356506506,
+              -0.198176521393821
+            ],
+            [
+              -0.06911800282243374,
+              0.1434627841070906,
+              -0.014889512785485027
+            ],
+            [
+              0.11119750260166096,
+              -0.3699303878587232,
+              0.23618192884635403
+            ],
+            [
+              0.06239577566030439,
+              -0.2688182435006267,
+              0.19376588515104506
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.01084780257591801,
+            "2": 0.08845203580508877,
+            "3": 0.004881324308915505,
+            "4": 0.003673163291316001,
+            "5": 0.011681158857942228,
+            "6": 0.009679930295604704,
+            "8": 0.13657784039221765,
+            "9": 0.22491429637372065,
+            "10": 0.5092924480992764
+          }
+        },
+        "peak_all": {
+          "B": 0.0018432281667101877,
+          "sigma_delete_mode": 0.0010025278076261337,
+          "first_order_B": 0.0018578144769784758,
+          "phase_cross_B": 0.0017870692199402382,
+          "max_design_condition": 24.296801928594437,
+          "coefficients": [
+            [
+              0.00042114528853816726,
+              0.023275693499432173,
+              -0.03169260573430857
+            ],
+            [
+              -0.011050815653011248,
+              0.08503106039863383,
+              -0.07971918365292252
+            ],
+            [
+              0.008194997579663098,
+              -0.01870076688143545,
+              0.02362124108731693
+            ],
+            [
+              -0.012689577250682225,
+              0.0815108571358856,
+              -0.07095448524159721
+            ],
+            [
+              -0.01395220042535611,
+              0.05336659489326243,
+              -0.015346472850420673
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.017420098672440654,
+            "2": 0.1080353867135072,
+            "3": 0.03420955187601478,
+            "4": 0.007646009874450949,
+            "5": 0.01058195177183172,
+            "6": 0.004323394947787684,
+            "8": 0.13200863750221747,
+            "9": 0.29430591809171514,
+            "10": 0.39146905055003434
+          }
+        }
+      },
+      "128": {
+        "hosts": {
+          "B": 0.0009937192205586465,
+          "sigma_delete_mode": 0.0007072759926693609,
+          "first_order_B": 0.000998720476392208,
+          "phase_cross_B": 0.0008766032406399063,
+          "max_design_condition": 24.226468411085985,
+          "coefficients": [
+            [
+              0.005958117803193239,
+              -0.013525108096198531,
+              0.0020980990705543744
+            ],
+            [
+              -0.00039234544000385594,
+              0.01814033217762591,
+              -0.013572660793783258
+            ],
+            [
+              0.004721118014471088,
+              -0.004667727272697184,
+              0.005197979168535224
+            ],
+            [
+              -0.006232938468128606,
+              0.04477941805768496,
+              -0.03352637468180162
+            ],
+            [
+              -0.0025197131590243785,
+              0.009943695635354655,
+              0.006305064525000251
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.025998071930530796,
+            "2": 0.03623641230980203,
+            "3": 0.0334493207355465,
+            "4": 0.002300475373607754,
+            "5": 0.021645380237132146,
+            "6": 0.008079355357613519,
+            "8": 0.02585191855620615,
+            "9": 0.33593726567648075,
+            "10": 0.5105017998230804
+          }
+        },
+        "all": {
+          "B": 0.00020472230696860395,
+          "sigma_delete_mode": 0.0008923849999322565,
+          "first_order_B": 0.00020547833862685696,
+          "phase_cross_B": 0.00016760699812621302,
+          "max_design_condition": 24.224532951210364,
+          "coefficients": [
+            [
+              0.003999711070989605,
+              -0.006566498762776918,
+              -0.0059299780629893
+            ],
+            [
+              -0.006343921991309229,
+              0.04634956319867055,
+              -0.03892699548163033
+            ],
+            [
+              -0.003598009568679522,
+              0.013073934966983709,
+              -0.0009193182026915129
+            ],
+            [
+              0.002539464969260912,
+              0.01514691464202674,
+              -0.01507808303507364
+            ],
+            [
+              0.0009124663926533796,
+              -0.004971337892397226,
+              0.015267821591328647
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.006106551554028445,
+            "2": 0.16894495257957876,
+            "3": 0.012006401137104829,
+            "4": 0.00022968883528905846,
+            "5": 0.006351042162913978,
+            "6": 0.00689334884213727,
+            "8": 0.08227276480912027,
+            "9": 0.1619670071032703,
+            "10": 0.5552282429765569
+          }
+        },
+        "subhaloes": {
+          "B": -0.008888899192774913,
+          "sigma_delete_mode": 0.008069544434806898,
+          "first_order_B": -0.008898424874557682,
+          "phase_cross_B": -0.00783976793370672,
+          "max_design_condition": 24.41259276803667,
+          "coefficients": [
+            [
+              -0.026131532031720313,
+              0.09391401049395887,
+              -0.08860871864989994
+            ],
+            [
+              -0.046980478890179526,
+              0.23152223325689283,
+              -0.19504943308990347
+            ],
+            [
+              -0.07170654079942178,
+              0.15428344897352306,
+              -0.03481495501244073
+            ],
+            [
+              0.10288819307433329,
+              -0.3628496249208693,
+              0.23872081119225153
+            ],
+            [
+              0.06614261150786051,
+              -0.2928694941546743,
+              0.22307838641087918
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.012016562604963173,
+            "2": 0.0958080584825281,
+            "3": 0.005856426113013711,
+            "4": 0.0031952499892401198,
+            "5": 0.012094261230584021,
+            "6": 0.009982538176420409,
+            "8": 0.13493907179576028,
+            "9": 0.2185119822245601,
+            "10": 0.5075958493829302
+          }
+        },
+        "peak_all": {
+          "B": 0.0018688106241330437,
+          "sigma_delete_mode": 0.0009316811453458136,
+          "first_order_B": 0.00188024030375929,
+          "phase_cross_B": 0.001831742270271649,
+          "max_design_condition": 24.29619925876238,
+          "coefficients": [
+            [
+              0.0013760687630913512,
+              0.012943598291604403,
+              -0.02523259251423916
+            ],
+            [
+              -0.010460260777443822,
+              0.08013798393283299,
+              -0.07745978714486552
+            ],
+            [
+              0.00866921561801817,
+              -0.028570544331613268,
+              0.028460895843193768
+            ],
+            [
+              -0.012526687809676345,
+              0.07338628425113436,
+              -0.06582568903618523
+            ],
+            [
+              -0.01191245072783609,
+              0.03987212612674069,
+              -0.006300269163385094
+            ]
+          ],
+          "jackknife_variance_fractions": {
+            "1": 0.01814690094734132,
+            "2": 0.13163533339643513,
+            "3": 0.03828819381438712,
+            "4": 0.010380554097527661,
+            "5": 0.009974894957117139,
+            "6": 0.0047804570653288345,
+            "8": 0.14020153931261395,
+            "9": 0.2920959352881118,
+            "10": 0.3544961911211371
+          }
+        }
+      }
+    }
+  },
+  "selection_and_grid_contrasts": {
+    "default2048": {
+      "all": {
+        "delta": 0.0004023418324031063,
+        "sigma_paired": 0.0006645125989878295,
+        "shift_in_accuracy_budgets": 1.0994760948670783,
+        "paired_approximate_95_percent": [
+          -0.0009001028616130394,
+          0.0017047865264192522
+        ]
+      },
+      "subhaloes": {
+        "delta": 0.006053778662513599,
+        "sigma_paired": 0.0075960819663111285,
+        "shift_in_accuracy_budgets": 16.543109333909538,
+        "paired_approximate_95_percent": [
+          -0.008834541991456214,
+          0.02094209931648341
+        ]
+      },
+      "peak_all": {
+        "delta": 2.2923404485801567e-05,
+        "sigma_paired": 0.0010912711491621783,
+        "shift_in_accuracy_budgets": 0.0626425919834653,
+        "paired_approximate_95_percent": [
+          -0.002115968047872068,
+          0.002161814856843671
+        ]
+      },
+      "hosts_mesh_64_minus_96": {
+        "delta": -0.0001903525148299903,
+        "sigma_paired": 0.00023544340010556327,
+        "shift_in_accuracy_budgets": 0.5201746942478495,
+        "paired_approximate_95_percent": [
+          -0.0006518215790368943,
+          0.0002711165493769137
+        ]
+      },
+      "hosts_mesh_128_minus_96": {
+        "delta": -0.00019947799534132308,
+        "sigma_paired": 0.00017532008752094215,
+        "shift_in_accuracy_budgets": 0.5451118170333655,
+        "paired_approximate_95_percent": [
+          -0.0005431053668823696,
+          0.00014414937619972355
+        ]
+      }
+    },
+    "var_Om_p2048": {
+      "all": {
+        "delta": -0.0009165248856133593,
+        "sigma_paired": 0.0007926218941011661,
+        "shift_in_accuracy_budgets": 2.504579740227111,
+        "paired_approximate_95_percent": [
+          -0.002470063798051645,
+          0.0006370140268249264
+        ]
+      },
+      "subhaloes": {
+        "delta": -0.011531948705297295,
+        "sigma_paired": 0.008568528260570885,
+        "shift_in_accuracy_budgets": 31.51325790057181,
+        "paired_approximate_95_percent": [
+          -0.028326264096016227,
+          0.005262366685421639
+        ]
+      },
+      "peak_all": {
+        "delta": 0.0006865995549593695,
+        "sigma_paired": 0.0009581964578978234,
+        "shift_in_accuracy_budgets": 1.8762647495920017,
+        "paired_approximate_95_percent": [
+          -0.0011914655025203644,
+          0.0025646646124391033
+        ]
+      },
+      "hosts_mesh_64_minus_96": {
+        "delta": -0.00013307166679354986,
+        "sigma_paired": 0.0002746684072186209,
+        "shift_in_accuracy_budgets": 0.36364380922001205,
+        "paired_approximate_95_percent": [
+          -0.0006714217449420468,
+          0.0004052784113549471
+        ]
+      },
+      "hosts_mesh_128_minus_96": {
+        "delta": -0.00016290939119217168,
+        "sigma_paired": 0.00018559174289679782,
+        "shift_in_accuracy_budgets": 0.4451811042747521,
+        "paired_approximate_95_percent": [
+          -0.0005266692072698955,
+          0.00020085042488555206
+        ]
+      }
+    }
+  },
+  "matched_background_contrasts": {
+    "hosts": {
+      "delta": 0.0009039929812625878,
+      "sigma_paired": 0.0006515251603348171,
+      "shift_in_accuracy_budgets": 2.4703339120602075,
+      "paired_approximate_95_percent": [
+        -0.0003729963329936535,
+        0.002180982295518829
+      ]
+    },
+    "all": {
+      "delta": -0.00041487373675387775,
+      "sigma_paired": 0.0007165542216891156,
+      "shift_in_accuracy_budgets": 1.133721923033982,
+      "paired_approximate_95_percent": [
+        -0.0018193200112645443,
+        0.0009895725377567887
+      ]
+    },
+    "subhaloes": {
+      "delta": -0.016681734386548304,
+      "sigma_paired": 0.009710976984764048,
+      "shift_in_accuracy_budgets": 45.58603332242114,
+      "paired_approximate_95_percent": [
+        -0.03571524927668584,
+        0.0023517805035892306
+      ]
+    },
+    "peak_all": {
+      "delta": 0.0015676691317361557,
+      "sigma_paired": 0.0007601528607869778,
+      "shift_in_accuracy_budgets": 4.2839560696687435,
+      "paired_approximate_95_percent": [
+        7.776952459367936e-05,
+        0.003057568738878632
+      ]
+    }
+  },
+  "interpretation": "A mode deletion is a within-realization sensitivity diagnostic. These are selected ROCKSTAR tracers in two matched-phase GR simulations. Galaxy selection, unequal-time interpolation and force-law transport contribute additional calibration uncertainty."
+}

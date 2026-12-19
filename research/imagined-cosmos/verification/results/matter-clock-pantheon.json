@@ -1,0 +1,30 @@
+{
+  "rows": 1179,
+  "distinct_cid": 1065,
+  "redshifts": [
+    0.01016,
+    0.3351
+  ],
+  "degrees_of_freedom": 1178,
+  "fits": {
+    "accelerating_now": {
+      "chi2": 1140.995327854626,
+      "profiled_absolute_magnitude": -19.303051449048898,
+      "GLS_difference": 1.3642420526593924e-12
+    },
+    "decelerating_now": {
+      "chi2": 1135.1157180031491,
+      "profiled_absolute_magnitude": -19.301007957983444,
+      "GLS_difference": 6.821210263296962e-13
+    },
+    "flat_Lambda_comparator": {
+      "chi2": 1091.4666645602717,
+      "profiled_absolute_magnitude": -19.35770600383203,
+      "GLS_difference": 2.2737367544323206e-13
+    }
+  },
+  "observed_delta_chi2_rival_minus_reference": -5.879609851476971,
+  "projected_pair_distance_sigma": 0.7039751261244639,
+  "largest_model_magnitude_difference": 0.006956864165779564,
+  "scope": "Fixed two histories on the specified low-redshift subset, independent intercept per fit; covariance includes systematics."
+}

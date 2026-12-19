@@ -1,0 +1,27 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "ImaginedCosmos.lcdm_limit",
+    "ImaginedCosmos.friedmann_constraint",
+    "ImaginedCosmos.rvm_eq_lcdm_effective_matter",
+    "ImaginedCosmos.rvm_eq_lcdm_as_functions",
+    "ImaginedCosmos.rvm_general_eq_lcdm_twin",
+    "ImaginedCosmos.distance_degeneracy",
+    "ImaginedCosmos.nu_not_identified_by_distances",
+    "ImaginedCosmos.wa_lcdm_limit",
+    "ImaginedCosmos.wa_sign_positive",
+    "ImaginedCosmos.wa_closed_form"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "external_kernels": {
+    "nanoda": [
+      "nanoda_bin"
+    ]
+  }
+}

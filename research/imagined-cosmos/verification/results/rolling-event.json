@@ -1,0 +1,59 @@
+{
+  "exact_equality_coefficient": 2.8944050182330705,
+  "global_minimum_q": -0.3454941494713355,
+  "envelope": {
+    "delta_mag": 0.06151314895016217,
+    "full_sigma_mag": 0.021907754486314955,
+    "significance_sigma": 2.807825374736027,
+    "rejects_at_three_sigma": false,
+    "one_sided_gaussian_p": 0.002493863248468272
+  },
+  "full_shape": {
+    "event": {
+      "matter_fraction": 0.016613151710038892,
+      "chi2": 46.96575165600915,
+      "free_intercept": 23.8337984914495,
+      "chi2_at_matter_0": 47.469522373025455,
+      "chi2_at_matter_1": 532.2029591884016,
+      "independent_distance_relative_error": 1.3656631381309126e-10,
+      "nominal_data_minus_parameters": 38
+    },
+    "LCDM": {
+      "matter_fraction": 0.29625459343205945,
+      "chi2": 39.297928583454905,
+      "free_intercept": 23.807423331518848,
+      "chi2_at_matter_0": 401.01547183138734,
+      "chi2_at_matter_1": 532.2029591884016,
+      "independent_distance_relative_error": 1.4546130966408555e-10,
+      "nominal_data_minus_parameters": 38
+    }
+  },
+  "chi2_difference_event_minus_LCDM": 7.667823072554242,
+  "same_future_boundary_examples": [
+    {
+      "matter_fraction": 0.15,
+      "initial_H_event_radius_over_c": 3.139423028589579,
+      "future_integral_with_asymptotic_tail": 3.1394230286187534,
+      "asymptotic_tail": 5.044875899794441e-05,
+      "omega_at_log_a_32": 0.9999999999999949,
+      "present_q": -0.19575038701677355
+    },
+    {
+      "matter_fraction": 0.3,
+      "initial_H_event_radius_over_c": 3.459475684793203,
+      "future_integral_with_asymptotic_tail": 3.4594756848229213,
+      "asymptotic_tail": 5.684132527280548e-05,
+      "omega_at_log_a_32": 0.9999999999999989,
+      "present_q": -0.05234280098483873
+    },
+    {
+      "matter_fraction": 0.5,
+      "initial_H_event_radius_over_c": 4.093306831785953,
+      "future_integral_with_asymptotic_tail": 4.09330683181123,
+      "asymptotic_tail": 7.020447629727661e-05,
+      "omega_at_log_a_32": 0.9999999999999463,
+      "present_q": 0.12784937202427
+    }
+  ],
+  "limitations": "Dust and homogeneous dark component, flat FLRW for the shape fits at SN redshifts. Positive radiation preserves the analytic lower q bound. One survey, common intercept, nestedness not assumed. Future condition is satisfied for a continuum of present fractions."
+}

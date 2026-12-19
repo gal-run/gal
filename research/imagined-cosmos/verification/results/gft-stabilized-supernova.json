@@ -1,0 +1,130 @@
+{
+  "desdovekie": {
+    "conditional_constant_tail_fraction": 0.012093707413991807,
+    "constant_chi2": 1645.4831391140513,
+    "draws": 4096,
+    "equation_of_state_today": -0.8982408424974374,
+    "full_covariance_absolute_differences": {
+      "constant_chi2": 1.1183380593138281e-05,
+      "octic_chi2": 9.929247198670055e-06,
+      "octic_fraction_today": 2.4071887885779297e-08,
+      "octic_gain": 1.2541333802573718e-06,
+      "opposite_sign_gain": 2.5437429940211587e-12,
+      "upper_octic_fraction_at_delta_chi2_2_706": 3.066806697482605e-08
+    },
+    "full_covariance_check": {
+      "constant_chi2": 1645.4831279306707,
+      "octic_chi2": 1640.3298592367717,
+      "octic_fraction_today": 0.09236059468006103,
+      "octic_gain": 5.153268693899008,
+      "opposite_sign_gain": 2.7284841053187847e-12,
+      "upper_octic_fraction_at_delta_chi2_2_706": 0.15295412643315556
+    },
+    "importance_sampling_standard_error": 0.00029746172704662766,
+    "local_cpl_slope": -0.336342250914582,
+    "octic_chi2": 1640.3298691660189,
+    "octic_fraction_today": 0.09236061875194891,
+    "octic_gain": 5.1532699480323885,
+    "opposite_sign_gain": 1.8474111129762605e-13,
+    "sn_covariance_rank": 63,
+    "supernova_entries": 1820,
+    "tilted_null_exceedances": 2074,
+    "upper_octic_fraction_at_delta_chi2_2_706": 0.15295415710122254
+  },
+  "desy5": {
+    "conditional_constant_tail_fraction": 0.00037797589563566276,
+    "constant_chi2": 1659.816206020398,
+    "draws": 4096,
+    "equation_of_state_today": -0.841050226923949,
+    "full_covariance_absolute_differences": {
+      "constant_chi2": 2.1528017441596603e-05,
+      "octic_chi2": 1.808109868761676e-05,
+      "octic_fraction_today": 3.2756218293350514e-08,
+      "octic_gain": 3.44691871134728e-06,
+      "opposite_sign_gain": 3.410605131648481e-13,
+      "upper_octic_fraction_at_delta_chi2_2_706": 3.608109686026317e-08
+    },
+    "full_covariance_check": {
+      "constant_chi2": 1659.8161844923807,
+      "octic_chi2": 1648.4407689261614,
+      "octic_fraction_today": 0.13714980476794897,
+      "octic_gain": 11.375415566219317,
+      "opposite_sign_gain": 4.547473508864641e-13,
+      "upper_octic_fraction_at_delta_chi2_2_706": 0.19587492667973253
+    },
+    "importance_sampling_standard_error": 1.1292996861670943e-05,
+    "local_cpl_slope": -0.5526444103109369,
+    "octic_chi2": 1648.44078700726,
+    "octic_fraction_today": 0.13714983752416726,
+    "octic_gain": 11.375419013138028,
+    "opposite_sign_gain": 1.1368683772161603e-13,
+    "sn_covariance_rank": 63,
+    "supernova_entries": 1829,
+    "tilted_null_exceedances": 2045,
+    "upper_octic_fraction_at_delta_chi2_2_706": 0.19587496276082939
+  },
+  "pantheonplus": {
+    "conditional_constant_tail_fraction": 0.034364907116514874,
+    "constant_chi2": 1416.209460606414,
+    "draws": 4096,
+    "equation_of_state_today": -0.9138812948793451,
+    "full_covariance_absolute_differences": {
+      "constant_chi2": 6.328645667963428e-06,
+      "octic_chi2": 2.0543830942187924e-05,
+      "octic_fraction_today": 1.7604280132255123e-07,
+      "octic_gain": 1.421518531685706e-05,
+      "opposite_sign_gain": 4.831690603168681e-13,
+      "upper_octic_fraction_at_delta_chi2_2_706": 1.749984797905224e-07
+    },
+    "full_covariance_check": {
+      "constant_chi2": 1416.2094669350597,
+      "octic_chi2": 1412.8522980343892,
+      "octic_fraction_today": 0.07929014896001509,
+      "octic_gain": 3.3571689006705583,
+      "opposite_sign_gain": 0.0,
+      "upper_octic_fraction_at_delta_chi2_2_706": 0.14402572857089324
+    },
+    "importance_sampling_standard_error": 0.0007809932679180909,
+    "local_cpl_slope": -0.2806054094769394,
+    "octic_chi2": 1412.8522774905582,
+    "octic_fraction_today": 0.07929032500281641,
+    "octic_gain": 3.357183115855875,
+    "opposite_sign_gain": 4.831690603168681e-13,
+    "sn_covariance_rank": 63,
+    "supernova_entries": 1590,
+    "tilted_null_exceedances": 2071,
+    "upper_octic_fraction_at_delta_chi2_2_706": 0.14402590356937303
+  },
+  "union3": {
+    "conditional_constant_tail_fraction": 0.006963954835685205,
+    "constant_chi2": 38.863740719149426,
+    "draws": 4096,
+    "equation_of_state_today": -0.8165809455977204,
+    "full_covariance_absolute_differences": {
+      "constant_chi2": 8.282441399387608e-10,
+      "octic_chi2": 8.350156122105545e-10,
+      "octic_fraction_today": 6.031286581276163e-14,
+      "octic_gain": 6.771472271793755e-12,
+      "opposite_sign_gain": 3.055333763768431e-13,
+      "upper_octic_fraction_at_delta_chi2_2_706": 1.5182299861749016e-14
+    },
+    "full_covariance_check": {
+      "constant_chi2": 38.86374071832118,
+      "octic_chi2": 32.827098808089524,
+      "octic_fraction_today": 0.1549907902192703,
+      "octic_gain": 6.036641910231658,
+      "opposite_sign_gain": 7.815970093361102e-13,
+      "upper_octic_fraction_at_delta_chi2_2_706": 0.24410316386594438
+    },
+    "importance_sampling_standard_error": 0.0001846710215293272,
+    "local_cpl_slope": -0.6511848117603181,
+    "octic_chi2": 32.82709880892454,
+    "octic_fraction_today": 0.15499079021921,
+    "octic_gain": 6.036641910224887,
+    "opposite_sign_gain": 4.760636329592671e-13,
+    "sn_covariance_rank": 21,
+    "supernova_entries": 22,
+    "tilted_null_exceedances": 2006,
+    "upper_octic_fraction_at_delta_chi2_2_706": 0.24410316386595957
+  }
+}

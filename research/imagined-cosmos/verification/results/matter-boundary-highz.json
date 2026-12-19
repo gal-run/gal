@@ -1,0 +1,173 @@
+{
+  "survey": "SDSS-IV eBOSS DR16 Ly-alpha, z=2.334, auto and cross correlation",
+  "official_directory": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/",
+  "inputs": {
+    "sdss_DR16_LYAUTO_BAO_DMDHgrid.txt": {
+      "rows": 2500,
+      "minimum_likelihood": 5.757171625014869e-15,
+      "sha256": "946c6e0ab0005c77a46132c0e821131dec506370fd8896a99b2346828d7ddfa0"
+    },
+    "sdss_DR16_LYxQSO_BAO_DMDHgrid.txt": {
+      "rows": 2500,
+      "minimum_likelihood": 1.711306523783247e-17,
+      "sha256": "0441c8c7dac365ec915a5197d7666d60442ff271a8c2cc916a85a243819781f1"
+    }
+  },
+  "best_joint_F_under_bilinear_log_interpolation": 4.166263526612875,
+  "grid_support": {
+    "DM_over_rd": [
+      31.3628,
+      47.0442
+    ],
+    "DH_over_rd": [
+      6.880880000000001,
+      10.32132
+    ]
+  },
+  "profile_intervals_by_delta_chi2": {
+    "1": [
+      3.9880236739410284,
+      4.347403916549968
+    ],
+    "4": [
+      3.8203728956831022,
+      4.5488062271242375
+    ],
+    "9": [
+      3.6586748509170874,
+      4.7677939859731495
+    ]
+  },
+  "models": [
+    {
+      "zeta": 0,
+      "central": {
+        "F": 4.4882482821664595,
+        "profile_delta_chi2": 2.958809874275298,
+        "best_common_DH_over_rd": 8.748774865367945,
+        "independent_profile_delta_chi2": 2.958809874275296,
+        "cubic_log_surface_minus_bilinear_at_F": -0.06313565603626436
+      },
+      "stellar_age_sensitivity": [
+        {
+          "F": 4.41883348864749,
+          "profile_delta_chi2": 1.8822073796613803,
+          "best_common_DH_over_rd": 8.776632653061226,
+          "independent_profile_delta_chi2": 1.8822073968653115,
+          "cubic_log_surface_minus_bilinear_at_F": -0.040313738336924754
+        },
+        {
+          "F": 4.557749696624197,
+          "profile_delta_chi2": 4.16976929583414,
+          "best_common_DH_over_rd": 8.706419591836735,
+          "independent_profile_delta_chi2": 4.169769362097986,
+          "cubic_log_surface_minus_bilinear_at_F": -0.02052499692087828
+        }
+      ],
+      "formation_sensitivity": [
+        {
+          "F": 4.553490955635183,
+          "profile_delta_chi2": 4.088927799270833,
+          "best_common_DH_over_rd": 8.706419591836735,
+          "independent_profile_delta_chi2": 4.088927836415332,
+          "cubic_log_surface_minus_bilinear_at_F": -0.02182073216478475
+        },
+        {
+          "F": 4.466338447570944,
+          "profile_delta_chi2": 2.5858870779580116,
+          "best_common_DH_over_rd": 8.771069777992762,
+          "independent_profile_delta_chi2": 2.585887077958021,
+          "cubic_log_surface_minus_bilinear_at_F": -0.045130183775684785
+        }
+      ]
+    },
+    {
+      "zeta": 0.5,
+      "central": {
+        "F": 4.472120346395573,
+        "profile_delta_chi2": 2.6866884730416407,
+        "best_common_DH_over_rd": 8.765165041045096,
+        "independent_profile_delta_chi2": 2.6866884730416416,
+        "cubic_log_surface_minus_bilinear_at_F": -0.05423391195096894
+      },
+      "stellar_age_sensitivity": [
+        {
+          "F": 4.4031683240762725,
+          "profile_delta_chi2": 1.6794865724675745,
+          "best_common_DH_over_rd": 8.79445306033828,
+          "independent_profile_delta_chi2": 1.679486622673989,
+          "cubic_log_surface_minus_bilinear_at_F": -0.04604753359212799
+        },
+        {
+          "F": 4.541156228227665,
+          "profile_delta_chi2": 3.8547839934145145,
+          "best_common_DH_over_rd": 8.706419591836735,
+          "independent_profile_delta_chi2": 3.8547841450859543,
+          "cubic_log_surface_minus_bilinear_at_F": -0.02173336011421556
+        }
+      ],
+      "formation_sensitivity": [
+        {
+          "F": 4.536967779520298,
+          "profile_delta_chi2": 3.775276819191977,
+          "best_common_DH_over_rd": 8.706419591836735,
+          "independent_profile_delta_chi2": 3.775276842850364,
+          "cubic_log_surface_minus_bilinear_at_F": -0.020397482818997226
+        },
+        {
+          "F": 4.450348204690727,
+          "profile_delta_chi2": 2.3010092309074106,
+          "best_common_DH_over_rd": 8.776632653061226,
+          "independent_profile_delta_chi2": 2.301009294111598,
+          "cubic_log_surface_minus_bilinear_at_F": -0.006431348361416234
+        }
+      ]
+    },
+    {
+      "zeta": 1,
+      "central": {
+        "F": 4.455956464876603,
+        "profile_delta_chi2": 2.401192038727807,
+        "best_common_DH_over_rd": 8.776632653061226,
+        "independent_profile_delta_chi2": 2.4011920609159585,
+        "cubic_log_surface_minus_bilinear_at_F": -0.021517458920507604
+      },
+      "stellar_age_sensitivity": [
+        {
+          "F": 4.387468630130758,
+          "profile_delta_chi2": 1.4760694386901942,
+          "best_common_DH_over_rd": 8.825922281683203,
+          "independent_profile_delta_chi2": 1.4760694400703254,
+          "cubic_log_surface_minus_bilinear_at_F": -0.040140637431376636
+        },
+        {
+          "F": 4.524525389547709,
+          "profile_delta_chi2": 3.5390893100659238,
+          "best_common_DH_over_rd": 8.706419591836735,
+          "independent_profile_delta_chi2": 3.539089340049022,
+          "cubic_log_surface_minus_bilinear_at_F": -0.012489686506798048
+        }
+      ],
+      "formation_sensitivity": [
+        {
+          "F": 4.52040695307942,
+          "profile_delta_chi2": 3.463903959991989,
+          "best_common_DH_over_rd": 8.707958087467949,
+          "independent_profile_delta_chi2": 3.463903968887226,
+          "cubic_log_surface_minus_bilinear_at_F": -0.01155524664004215
+        },
+        {
+          "F": 4.4343225453277055,
+          "profile_delta_chi2": 2.083811985645407,
+          "best_common_DH_over_rd": 8.776632653061226,
+          "independent_profile_delta_chi2": 2.0838121604841713,
+          "cubic_log_surface_minus_bilinear_at_F": -0.024898888084537774
+        }
+      ]
+    }
+  ],
+  "fixed_flat_to_flux_separation_in_halfwidths": 0.17970836156953326,
+  "fixed_flat_to_flux_single_point_fractional_precision_for_3sigma": 0.002398249477282322,
+  "max_abs_profile_crosscheck": 1.8983520266857568e-07,
+  "interpretation": "Conditional geometric predictions with one profiled acoustic ruler. A freely curved GR background duplicates each central metric. Profile contour widths describe the released pair of grids and are not a model discovery significance."
+}

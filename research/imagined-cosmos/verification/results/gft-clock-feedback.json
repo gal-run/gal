@@ -1,0 +1,303 @@
+{
+  "cases": [
+    {
+      "final_hubble_fractional_effect_of_feedback": 3.032927629931237e-05,
+      "first_instability_radius": 27.144176165949062,
+      "initial": {
+        "coupling": 0.0001,
+        "phase": 0.0,
+        "phase_rate": 0.0,
+        "radius": 8.0,
+        "squeeze": 1.0
+      },
+      "late_log_hubble_vs_log_radius_slope": -0.5001874642840339,
+      "maximum_hubble_replay_relative_error": 3.0171420917213254e-11,
+      "maximum_relative_energy_residual": 2.4994866981735717e-11,
+      "maximum_symplectic_error": 1.651997982854425e-10,
+      "sampled_evolution": [
+        {
+          "deceleration": 1.8607764795386206,
+          "feedback_to_bare_force": 1.023541443293377e-05,
+          "hubble": 0.003722802855410457,
+          "minimum_squared_frequency": 0.875,
+          "proper_time": 59.27137856033953,
+          "radius": 13.572088082974533,
+          "radius_over_first_instability": 0.5,
+          "spectator_variance_to_radius_squared": 0.008144236528311097,
+          "symplectic_error": 4.1564751640521536e-11
+        },
+        {
+          "deceleration": 1.3229194518491814,
+          "feedback_to_bare_force": 6.822076210664016e-05,
+          "hubble": 0.001197834431067772,
+          "minimum_squared_frequency": 0.14262500000000067,
+          "proper_time": 277.04444791203105,
+          "radius": 25.786967357651605,
+          "radius_over_first_instability": 0.95,
+          "spectator_variance_to_radius_squared": 0.0022611570477308863,
+          "symplectic_error": 3.6357583610424626e-12
+        },
+        {
+          "deceleration": 1.1735436252374307,
+          "feedback_to_bare_force": 8.439341164671147e-05,
+          "hubble": 0.00103089175962539,
+          "minimum_squared_frequency": -0.15762499999999924,
+          "proper_time": 337.19429917661955,
+          "radius": 28.501384974246513,
+          "radius_over_first_instability": 1.05,
+          "spectator_variance_to_radius_squared": 0.0018541690690284415,
+          "symplectic_error": 3.19211324040225e-12
+        },
+        {
+          "deceleration": 0.19973194805785743,
+          "feedback_to_bare_force": 0.0001644639442709198,
+          "hubble": 0.0005058229075041701,
+          "minimum_squared_frequency": -6.999999999999997,
+          "proper_time": 966.642290070324,
+          "radius": 54.288352331898125,
+          "radius_over_first_instability": 2,
+          "spectator_variance_to_radius_squared": 0.0005487771069611688,
+          "symplectic_error": 1.823652340249282e-12
+        },
+        {
+          "deceleration": -0.18180437510595748,
+          "feedback_to_bare_force": 0.00015484569624055788,
+          "hubble": 0.00032488288552907723,
+          "minimum_squared_frequency": -63.00000000000006,
+          "proper_time": 2132.0964551475668,
+          "radius": 108.57670466379629,
+          "radius_over_first_instability": 4,
+          "spectator_variance_to_radius_squared": 0.00020776450792993836,
+          "symplectic_error": 1.5880075032725927e-12
+        },
+        {
+          "deceleration": -0.24887379031198043,
+          "feedback_to_bare_force": 9.239154108355561e-05,
+          "hubble": 0.0001599956276428029,
+          "minimum_squared_frequency": -4094.9999999999773,
+          "proper_time": 6287.3582723251175,
+          "radius": 434.30681865518426,
+          "radius_over_first_instability": 16,
+          "spectator_variance_to_radius_squared": 8.507189148738074e-05,
+          "symplectic_error": 1.7115753259133726e-12
+        },
+        {
+          "deceleration": -0.2499670857853653,
+          "feedback_to_bare_force": 5.64597100160612e-05,
+          "hubble": 7.997702663636851e-05,
+          "minimum_squared_frequency": -262142.99999997046,
+          "proper_time": 14622.658302143533,
+          "radius": 1737.227274620675,
+          "radius_over_first_instability": 64,
+          "spectator_variance_to_radius_squared": 4.938646331857706e-05,
+          "symplectic_error": 1.8670620605121258e-12
+        }
+      ]
+    },
+    {
+      "final_hubble_fractional_effect_of_feedback": 2.5270131565946485e-05,
+      "first_instability_radius": 27.144176165949062,
+      "initial": {
+        "coupling": 0.0001,
+        "phase": 0.08,
+        "phase_rate": 0.03,
+        "radius": 8.0,
+        "squeeze": 1.15
+      },
+      "late_log_hubble_vs_log_radius_slope": -0.5001847743576057,
+      "maximum_hubble_replay_relative_error": 3.000133474984068e-11,
+      "maximum_relative_energy_residual": 2.442977525813787e-11,
+      "maximum_symplectic_error": 1.4777872834459723e-10,
+      "sampled_evolution": [
+        {
+          "deceleration": 1.8735273080086248,
+          "feedback_to_bare_force": 1.383406613720361e-05,
+          "hubble": 0.003713667277602033,
+          "minimum_squared_frequency": 0.8749999999999999,
+          "proper_time": 59.33907550957068,
+          "radius": 13.572088082974531,
+          "radius_over_first_instability": 0.5,
+          "spectator_variance_to_radius_squared": 0.008084349356546148,
+          "symplectic_error": 3.175504303953858e-11
+        },
+        {
+          "deceleration": 1.3395927223630464,
+          "feedback_to_bare_force": 6.39590197173532e-05,
+          "hubble": 0.0011848660767716458,
+          "minimum_squared_frequency": 0.14262500000000042,
+          "proper_time": 278.690777426842,
+          "radius": 25.78696735765161,
+          "radius_over_first_instability": 0.95,
+          "spectator_variance_to_radius_squared": 0.002116599581382707,
+          "symplectic_error": 3.3428815271463463e-12
+        },
+        {
+          "deceleration": 1.1812563573187171,
+          "feedback_to_bare_force": 7.723377357713202e-05,
+          "hubble": 0.0010188807249476314,
+          "minimum_squared_frequency": -0.15762499999999943,
+          "proper_time": 339.5280045637102,
+          "radius": 28.501384974246513,
+          "radius_over_first_instability": 1.05,
+          "spectator_variance_to_radius_squared": 0.001829023230050087,
+          "symplectic_error": 1.574296248918472e-12
+        },
+        {
+          "deceleration": 0.1768890545972699,
+          "feedback_to_bare_force": 0.0001520111882816304,
+          "hubble": 0.0005044129192482112,
+          "minimum_squared_frequency": -7.000000000000004,
+          "proper_time": 973.9952208902807,
+          "radius": 54.28835233189814,
+          "radius_over_first_instability": 2,
+          "spectator_variance_to_radius_squared": 0.0006128667094449361,
+          "symplectic_error": 1.0281775431053575e-12
+        },
+        {
+          "deceleration": -0.18251780306212417,
+          "feedback_to_bare_force": 0.00014190063825869186,
+          "hubble": 0.0003247765820072489,
+          "minimum_squared_frequency": -62.99999999999992,
+          "proper_time": 2140.2659724766468,
+          "radius": 108.57670466379622,
+          "radius_over_first_instability": 4,
+          "spectator_variance_to_radius_squared": 0.0002091068034293262,
+          "symplectic_error": 1.0514367154712545e-12
+        },
+        {
+          "deceleration": -0.24889577591785805,
+          "feedback_to_bare_force": 7.976244272003675e-05,
+          "hubble": 0.0001599942202598921,
+          "minimum_squared_frequency": -4094.9999999999995,
+          "proper_time": 6295.765302320808,
+          "radius": 434.306818655185,
+          "radius_over_first_instability": 16,
+          "spectator_variance_to_radius_squared": 7.639161323303421e-05,
+          "symplectic_error": 9.44743014319811e-12
+        },
+        {
+          "deceleration": -0.24996874947433234,
+          "feedback_to_bare_force": 4.67791506195015e-05,
+          "hubble": 7.99766213624166e-05,
+          "minimum_squared_frequency": -262143.0000000022,
+          "proper_time": 14631.115290967435,
+          "radius": 1737.227274620745,
+          "radius_over_first_instability": 64,
+          "spectator_variance_to_radius_squared": 4.196535903522521e-05,
+          "symplectic_error": 7.256322981608413e-11
+        }
+      ]
+    },
+    {
+      "final_hubble_fractional_effect_of_feedback": 7.626442958885704e-05,
+      "first_instability_radius": 18.820720577620566,
+      "initial": {
+        "coupling": 0.0003,
+        "phase": -0.06,
+        "phase_rate": 0.06,
+        "radius": 8.0,
+        "squeeze": 0.85
+      },
+      "late_log_hubble_vs_log_radius_slope": -0.500206683346357,
+      "maximum_hubble_replay_relative_error": 3.1239011377692805e-11,
+      "maximum_relative_energy_residual": 3.0282999113265056e-11,
+      "maximum_symplectic_error": 1.1082571541810405e-10,
+      "sampled_evolution": [
+        {
+          "deceleration": 1.8270842773557674,
+          "feedback_to_bare_force": 2.9049727069814086e-05,
+          "hubble": 0.0076560877043937055,
+          "minimum_squared_frequency": 0.875,
+          "proper_time": 12.172432052497516,
+          "radius": 9.410360288810283,
+          "radius_over_first_instability": 0.5,
+          "spectator_variance_to_radius_squared": 0.013092316396493348,
+          "symplectic_error": 1.6892043319671757e-13
+        },
+        {
+          "deceleration": 1.3138881406573275,
+          "feedback_to_bare_force": 0.0001245901552027589,
+          "hubble": 0.0024818355581594886,
+          "minimum_squared_frequency": 0.14262500000000114,
+          "proper_time": 117.51375480741464,
+          "radius": 17.879684548739537,
+          "radius_over_first_instability": 0.95,
+          "spectator_variance_to_radius_squared": 0.005947750897077843,
+          "symplectic_error": 7.283063041541027e-12
+        },
+        {
+          "deceleration": 1.1649140500297417,
+          "feedback_to_bare_force": 0.00016754556154728402,
+          "hubble": 0.0021371938420975856,
+          "minimum_squared_frequency": -0.15762499999999938,
+          "proper_time": 146.53572543318188,
+          "radius": 19.761756606501596,
+          "radius_over_first_instability": 1.05,
+          "spectator_variance_to_radius_squared": 0.004930878347615699,
+          "symplectic_error": 2.1116441928370477e-12
+        },
+        {
+          "deceleration": 0.19642644488239824,
+          "feedback_to_bare_force": 0.000407596868428989,
+          "hubble": 0.0010518643657846008,
+          "minimum_squared_frequency": -6.999999999999991,
+          "proper_time": 449.5771404945425,
+          "radius": 37.641441155241125,
+          "radius_over_first_instability": 2,
+          "spectator_variance_to_radius_squared": 0.0012380407980519482,
+          "symplectic_error": 4.691802502065912e-13
+        },
+        {
+          "deceleration": -0.18196446047049486,
+          "feedback_to_bare_force": 0.00037790750510214736,
+          "hubble": 0.0006758302099108444,
+          "minimum_squared_frequency": -62.999999999999915,
+          "proper_time": 1009.8656456435361,
+          "radius": 75.28288231048225,
+          "radius_over_first_instability": 4,
+          "spectator_variance_to_radius_squared": 0.0004518663750892395,
+          "symplectic_error": 3.638200851696638e-13
+        },
+        {
+          "deceleration": -0.2488384590330046,
+          "feedback_to_bare_force": 0.00022798352374412128,
+          "hubble": 0.0003328284708740172,
+          "minimum_squared_frequency": -4094.999999999901,
+          "proper_time": 3007.3375953373265,
+          "radius": 301.1315292419267,
+          "radius_over_first_instability": 16,
+          "spectator_variance_to_radius_squared": 0.00020405762831993737,
+          "symplectic_error": 1.8981770983344826e-12
+        },
+        {
+          "deceleration": -0.24994476635629947,
+          "feedback_to_bare_force": 0.00014238166111372804,
+          "hubble": 0.0001663665606019889,
+          "minimum_squared_frequency": -262143.00000001254,
+          "proper_time": 7014.3048741604625,
+          "radius": 1204.5261169677358,
+          "radius_over_first_instability": 64,
+          "spectator_variance_to_radius_squared": 0.00012281480094968283,
+          "symplectic_error": 1.5530345487119224e-11
+        }
+      ]
+    }
+  ],
+  "spectator_spectrum": [
+    [
+      1,
+      0.25,
+      1
+    ],
+    [
+      2,
+      0.0625,
+      2
+    ],
+    [
+      2,
+      0.1875,
+      2
+    ]
+  ]
+}

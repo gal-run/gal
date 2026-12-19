@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeDyn",
+ "solution_module": "SolutionDyn",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Dyn.dyn_canonical_stable",
+  "ImaginedCosmos.Census.Dyn.dyn_phantom_ghost",
+  "ImaginedCosmos.Census.Dyn.dyn_gradient_fail",
+  "ImaginedCosmos.Census.Dyn.dyn_coeff_free"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

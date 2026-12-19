@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftRadialMellin",
+ "solution_module": "SolutionGftRadialMellin",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftRadialMellin.oscillator_forcing",
+  "ImaginedCosmos.Census.GftRadialMellin.translated_mellin_weight",
+  "ImaginedCosmos.Census.GftRadialMellin.gaussian_cross_term",
+  "ImaginedCosmos.Census.GftRadialMellin.mellin_piece_scaling",
+  "ImaginedCosmos.Census.GftRadialMellin.mellin_full_line_powers",
+  "ImaginedCosmos.Census.GftRadialMellin.mellin_exterior_shell_powers",
+  "ImaginedCosmos.Census.GftRadialMellin.mellin_contact_tail_power",
+  "ImaginedCosmos.Census.GftRadialMellin.mellin_limiting_thresholds"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

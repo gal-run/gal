@@ -1,0 +1,69 @@
+ 1. Ricci scalar of the Friedmann metric is 6(a''/a + a'^2/a^2 + k/a^2): ok
+ 2. trace of the Einstein tensor is -R: ok
+ 3. G_tt = 3(a'^2 + k)/a^2: ok
+ 4. G_rr = -(2 a a'' + a'^2 + k)/(1 - k r^2): ok
+ 5. eq. 2, tt: a'^2/a^2 = rho/(3M^2) - k/a^2 + Lambda/3: ok
+ 6. eq. 2, rr: a''/a = -(rho + 3p)/(6M^2) + Lambda/3: ok
+ 7. dust: trace of T_mn = rho u_m u_n is -rho: ok
+ 8. a. R - 2 Lambda = 2 Lambda + (rho - 3p)/M^2: ok
+ 9. a. dust and radiation: R - 2 Lambda = 2 Lambda + rho_m/M^2: ok
+10. convention (signature -+++, Ricci sign +): R is +1 times the standard one: ok
+11. convention (signature -+++, Ricci sign +): de Sitter space solves the vacuum equation of R - 2 Lambda_c with Lambda_c = R/4: ok
+12. convention (signature -+++, Ricci sign +): that Lambda_c is +1 times 3H^2: ok
+13. convention (signature -+++, Ricci sign +): R of a dust universe has the sign of R of de Sitter space: ok
+14. convention (signature -+++, Ricci sign +): trace of T for dust and Lambda_c of de Sitter space have opposite signs: ok
+15. convention (signature -+++, Ricci sign +): R - 2 Lambda_c = +1 (2 Lambda + rho_m/M^2), Lambda the physical constant: ok
+16. convention (signature -+++, Ricci sign -): R is -1 times the standard one: ok
+17. convention (signature -+++, Ricci sign -): de Sitter space solves the vacuum equation of R - 2 Lambda_c with Lambda_c = R/4: ok
+18. convention (signature -+++, Ricci sign -): that Lambda_c is -1 times 3H^2: ok
+19. convention (signature -+++, Ricci sign -): R of a dust universe has the sign of R of de Sitter space: ok
+20. convention (signature -+++, Ricci sign -): trace of T for dust and Lambda_c of de Sitter space have opposite signs: ok
+21. convention (signature -+++, Ricci sign -): R - 2 Lambda_c = -1 (2 Lambda + rho_m/M^2), Lambda the physical constant: ok
+22. convention (signature +---, Ricci sign +): R is -1 times the standard one: ok
+23. convention (signature +---, Ricci sign +): de Sitter space solves the vacuum equation of R - 2 Lambda_c with Lambda_c = R/4: ok
+24. convention (signature +---, Ricci sign +): that Lambda_c is -1 times 3H^2: ok
+25. convention (signature +---, Ricci sign +): R of a dust universe has the sign of R of de Sitter space: ok
+26. convention (signature +---, Ricci sign +): trace of T for dust and Lambda_c of de Sitter space have opposite signs: ok
+27. convention (signature +---, Ricci sign +): R - 2 Lambda_c = -1 (2 Lambda + rho_m/M^2), Lambda the physical constant: ok
+28. convention (signature +---, Ricci sign -): R is +1 times the standard one: ok
+29. convention (signature +---, Ricci sign -): de Sitter space solves the vacuum equation of R - 2 Lambda_c with Lambda_c = R/4: ok
+30. convention (signature +---, Ricci sign -): that Lambda_c is +1 times 3H^2: ok
+31. convention (signature +---, Ricci sign -): R of a dust universe has the sign of R of de Sitter space: ok
+32. convention (signature +---, Ricci sign -): trace of T for dust and Lambda_c of de Sitter space have opposite signs: ok
+33. convention (signature +---, Ricci sign -): R - 2 Lambda_c = +1 (2 Lambda + rho_m/M^2), Lambda the physical constant: ok
+34. b. the constraint gives Lambda = -<rho_m>/(2M^2): ok
+35. b. that Lambda is negative: ok
+36. c. the acceleration is -C/(2a^2) - Cr/a^3 + Lambda a/3: ok
+37. c. d(a^2 a')/dt = 3C/2 + Cr/a - 2ka + Lambda a^3: ok
+38. d. 2 Lambda a^3 + 3C = 2 d(a^2 a')/dt - 2 Cr/a + 4ka: ok
+39. d. (a^2 a')^2 = C a^3 + Cr a^2 - k a^4 + Lambda a^6/3: ok
+40. d. the boundary term a^2 a' vanishes where a = 0: ok
+41. d. with the boundary term gone the constraint integral is -2 Cr Q + 4 k W; it vanishes when Cr Q = 2 k W: ok
+42. d. dust alone: 4 k W = 0 only for k = 0: ok
+43. e. with a = u^(2/3), (9/4) a a'^2 = u'^2: ok
+44. e. u = sqrt(3C/L) sin(sqrt(3L) t/2) solves u'^2 = (9/4)C - (3/4) L u^2: ok
+45. e. integral of a^3 over the cycle is (3C/L) pi/(2 omega): ok
+46. e. the mean density is twice the density at the turn: ok
+47. e. the constraint 2 Lambda V + 3C T = 0 holds for every L: ok
+48. e. such a universe never accelerates: a''/a = -C/(2a^3) - L/3 < 0: ok
+49. f. the acceleration b - 1/(2b^2) vanishes at b^3 = 1/2: ok
+50. f. the cell is at rest there for kappa = 3 b^2: ok
+51. f. its density there is 2 M^2 Lambda: ok
+52. f. the letter's rule returns Lambda, the rule of (b) returns -Lambda: ok
+53. f. there R - 2 Lambda = 4 Lambda, so R = 6 Lambda, not 2 Lambda: ok
+54. g. 1 - kappa_c b + b^3 = (b - b_s)^2 (b + 2 b_s): ok
+55. g. 1/b + b^2 has its minimum at the static radius: ok
+56. g. at a turn, b^3 - 1/2 is b^2 times the acceleration: ok
+57. g. a cubic with roots b_t, b_2: (b - b_t)(b - b_2)(b + b_t + b_2) = b^3 - (b_t^2 + b_t b_2 + b_2^2) b + b_t b_2 (b_t + b_2): ok
+58. g. time on the critical cell: d/dr of (2/sqrt 3) atanh(sqrt(3z/(z+2))) - 2 asinh(sqrt(z/2)) is 2r^2/((1-r^2) sqrt(r^2+2)): ok
+59. h. u = sinh(3t/2) solves u'^2 = (9/4)(1 + u^2): ok
+60. h. Omega_Lambda = a^3/(1 + a^3) = tanh^2(3t/2): ok
+61. h. integral of sinh^2 from 0 to x is (sinh 2x - 2x)/4: ok
+62. h. the letter's rule, 2x/(S - 2x) = 1, means S = 4x: ok
+63. h. the precursor's rule, x/(S - 2x) = 1, means S = 3x: ok
+64. i. total constant is [(1 - alpha) Lambda + <tau>/(2M^2)]/(2 - alpha): ok
+65. i. alpha = 1 gives <tau>/(2M^2): ok
+66. i. alpha = 0 gives <tau>/(4M^2) + Lambda/2: ok
+67. eq. 11 is the cell equation b'' = -1/(2b^2) + b with b = y a: ok
+68. check 1: a^3 R = 4 u u'' + (4/3) u'^2 + 6 k u^(2/3) with u = a^(3/2): ok
+68 identities, all ok

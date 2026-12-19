@@ -1,0 +1,39 @@
+{
+  "cases": [
+    {
+      "script": "axion_quotient.py",
+      "result": "axion-quotient.json",
+      "bytes": 23183,
+      "sha256": "88acf08bc7a21e1025c98140a097890d425a8474ed6c2f8c517fa893a7df85bb",
+      "identical_bytes": true
+    },
+    {
+      "script": "axion_basins.py",
+      "result": "axion-basins.json",
+      "bytes": 3732,
+      "sha256": "8920191e0dac8a8eb811a8a20d7a80db0a0a8f17d3aaf001f4f43b232101128c",
+      "identical_bytes": true
+    },
+    {
+      "script": "axion_qcd.py",
+      "result": "axion-qcd.json",
+      "bytes": 23045,
+      "sha256": "e7ac8dd0d129c36e0f2196728324ba361cdc16db9ac640a89ef705038feaaa25",
+      "identical_bytes": true
+    },
+    {
+      "script": "axion_history.py",
+      "result": "axion-history.json",
+      "bytes": 4955,
+      "sha256": "56790d5fb07f67c6f6fd2f0a6c256acbc00e9f4f1a920071a900aa5ce2d265b0",
+      "identical_bytes": true
+    },
+    {
+      "script": "axion_lengths.py",
+      "result": "axion-lengths.json",
+      "bytes": 962,
+      "sha256": "a2fd65e0d01ffb82fe5746aec13600c64593be9b3accf9d76c70c99352752929",
+      "identical_bytes": true
+    }
+  ]
+}

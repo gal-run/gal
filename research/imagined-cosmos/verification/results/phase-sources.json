@@ -1,0 +1,205 @@
+{
+  "papers": [
+    {
+      "doi": "10.1038/s41586-025-09599-3",
+      "title": "Joint neutrino oscillation analysis from the T2K and NOvA experiments",
+      "journal": "Nature",
+      "date": [
+        2025,
+        10,
+        22
+      ],
+      "pdf": "https://arxiv.org/pdf/2510.19888",
+      "sha256": "caec93480fea8d550e0ea5c5a3a96ca4bf3f50ac4441ed93e898158c14957dbe",
+      "pages": 25,
+      "pages_with_terms": {
+        "0.561": [
+          17,
+          22
+        ],
+        "0.563": [
+          17,
+          22
+        ],
+        "0.0855": [
+          17
+        ],
+        "0.0859": [
+          17
+        ]
+      }
+    },
+    {
+      "doi": "10.1038/s41586-026-10538-z",
+      "title": "Measurement of reactor neutrino oscillation with the first JUNO data",
+      "journal": "Nature",
+      "date": [
+        2026,
+        6,
+        10
+      ],
+      "pdf": "https://arxiv.org/pdf/2511.14593",
+      "sha256": "227fcd2fd015d1faa8c894047b71a4a6f4aeaff92f7fc932642a7dbd6f15d34f",
+      "pages": 30,
+      "pages_with_terms": {
+        "7.50": [
+          9,
+          15
+        ],
+        "0.3092": [
+          9,
+          15
+        ]
+      }
+    },
+    {
+      "doi": "10.1126/science.adq9592",
+      "title": "Direct neutrino-mass measurement based on 259 days of KATRIN data",
+      "journal": "Science",
+      "date": [
+        2025,
+        4,
+        11
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.13516",
+      "sha256": "3a67fb8c9c7e3b68590292afbb5ba8445ae817ce112053f148ddee563695cb24",
+      "pages": 61,
+      "pages_with_terms": {
+        "0.45": [
+          3,
+          12,
+          14,
+          20,
+          49,
+          50,
+          58
+        ],
+        "259": [
+          1,
+          4,
+          5,
+          12
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/jkf6-48j8",
+      "title": "Search for Majorana Neutrinos with the Complete KamLAND-Zen Dataset",
+      "journal": "Physical Review Letters",
+      "date": [
+        2025,
+        12,
+        29
+      ],
+      "pdf": "https://arxiv.org/pdf/2406.11438",
+      "sha256": "9179276492be1e8fcfe305564b1421b32763f1db16e52e084f1ebcd4ad4bf9b7",
+      "pages": 6,
+      "pages_with_terms": {
+        "122": [
+          1,
+          3,
+          5,
+          6
+        ],
+        "3.8": [
+          1,
+          2,
+          5
+        ],
+        "decay": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      }
+    },
+    {
+      "doi": "10.1051/0004-6361/201833910",
+      "title": "<i>Planck</i>\n                    2018 results",
+      "journal": "Astronomy &amp; Astrophysics",
+      "date": [
+        2020,
+        9
+      ],
+      "pdf": "https://arxiv.org/pdf/1807.06209",
+      "sha256": "8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77",
+      "pages": 73,
+      "pages_with_terms": {
+        "0.26": [
+          15,
+          16,
+          39,
+          44,
+          46,
+          48,
+          52,
+          54,
+          71
+        ],
+        "67.36": [
+          15,
+          16,
+          24,
+          40
+        ],
+        "0.6847": [
+          16,
+          17
+        ]
+      }
+    },
+    {
+      "doi": "10.1016/j.physletb.2005.08.075",
+      "title": "Dark energy and right-handed neutrinos",
+      "journal": "Physics Letters B",
+      "date": [
+        2005,
+        10
+      ],
+      "pdf": "https://arxiv.org/pdf/hep-ph/0505124",
+      "sha256": "115d477ef660d4d9d6d12086527f01caf01a57f2aa369d2e32306ada2d5c09d9",
+      "pages": 10,
+      "pages_with_terms": {
+        "goldstone": [
+          1,
+          2,
+          3,
+          5
+        ],
+        "neutrino": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevD.7.1888",
+      "title": "Radiative Corrections as the Origin of Spontaneous Symmetry Breaking",
+      "journal": "Physical Review D",
+      "date": [
+        1973,
+        3,
+        15
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevLett.55.1039",
+      "title": "Commutator of the Quark Mass Matrices in the Standard Electroweak Model and a Measure of Maximal<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>CP</mml:mi></mml:math>Nonconservation",
+      "journal": "Physical Review Letters",
+      "date": [
+        1985,
+        9,
+        2
+      ]
+    }
+  ]
+}

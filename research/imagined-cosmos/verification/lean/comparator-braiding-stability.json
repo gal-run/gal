@@ -1,0 +1,29 @@
+{
+ "challenge_module": "ChallengeBraidingStability",
+ "solution_module": "SolutionBraidingStability",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingStability.current_and_braiding_derivatives",
+  "ImaginedCosmos.Census.BraidingStability.off_shell_coefficients",
+  "ImaginedCosmos.Census.BraidingStability.ghost_boundary",
+  "ImaginedCosmos.Census.BraidingStability.high_hubble_ghost",
+  "ImaginedCosmos.Census.BraidingStability.de_sitter_sound_window"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.BraidingStability.braidingStrength",
+  "ImaginedCosmos.Census.BraidingStability.offKinetic",
+  "ImaginedCosmos.Census.BraidingStability.offGradient",
+  "ImaginedCosmos.Census.BraidingStability.mixingFactor",
+  "ImaginedCosmos.Census.BraidingStability.curvatureKinetic",
+  "ImaginedCosmos.Census.BraidingStability.deSitterSoundSq"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

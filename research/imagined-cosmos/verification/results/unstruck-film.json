@@ -1,0 +1,81 @@
+{
+  "held_hammer_region_pixel_difference": 17.511028826246218,
+  "held_hammer_opaque_pixels": 132948,
+  "chapters": 15,
+  "captions": 32,
+  "editions": {
+    "unstruck-bell.mp4": {
+      "frames": 3360,
+      "duration": 140.0,
+      "bytes": 73075335,
+      "sha256": "e1de145c8873aa88a694639f5682dcbcbc24a0148d997a1fefcf155181de84e6",
+      "dimensions": "3840x2160"
+    },
+    "unstruck-bell-720p.mp4": {
+      "frames": 3360,
+      "duration": 140.0,
+      "bytes": 11408169,
+      "sha256": "c74f774aaafe96e93825f0aa3aa8a81f5425235301af3f6a2dd7e2a825043d9c",
+      "dimensions": "1280x720"
+    }
+  },
+  "decoded_samples": 26,
+  "max_mean_pixel_error": 6.553914108939186,
+  "archive_correlations": {
+    "hubble": 0.9769226080032472,
+    "webb": 0.9981824667820902
+  },
+  "audio": {
+    "LUFS": -15.4,
+    "dBTP": -1.8,
+    "loudness_range_LU": 13.0,
+    "stereo_side_to_mid": 0.27358764123652857,
+    "fork_frequencies_Hz": [
+      220.0,
+      231.66666666666666
+    ],
+    "rest_contrast_dB": 135.19810682795026
+  },
+  "evidence": {
+    "products": 24,
+    "measured_distance": 17.35069094,
+    "observational_standard_error": 0.17993122074837373,
+    "distance_predictions": [
+      17.47939842030214,
+      17.46723932944384
+    ],
+    "separation_in_observational_sigma": 0.06757632615245185,
+    "z2_mean": [
+      0.750177059272223,
+      0.7125500429007393
+    ],
+    "posterior_predictive_95": {
+      "0.010": {
+        "A": [
+          0.716949240865279,
+          0.7838193802929563
+        ],
+        "B": [
+          0.6801840883071554,
+          0.7453149898107789
+        ]
+      },
+      "0.025": {
+        "A": [
+          0.6942627168218222,
+          0.8062392348447682
+        ],
+        "B": [
+          0.6571455591714658,
+          0.7680920429018122
+        ]
+      }
+    },
+    "density_rms_by_epoch": {
+      "early": 0.006047441950764032,
+      "middle": 0.1234680830472632,
+      "late": 0.20892998554475634
+    },
+    "microwave_sample_uK": -156
+  }
+}

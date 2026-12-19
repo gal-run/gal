@@ -1,0 +1,30 @@
+{
+  "max_input_asymmetry": 5.0000000000109636e-09,
+  "affected_transposed_entries": 6,
+  "lower_upper_triangle_sigmas": [
+    0.03464022061011591,
+    0.03464022060692962
+  ],
+  "total": 1048,
+  "low": 301,
+  "high": 41,
+  "outer": 13,
+  "low_z": [
+    0.25001,
+    0.49737
+  ],
+  "high_z": [
+    0.82212,
+    0.95886
+  ],
+  "contrast_mag": 0.32188012752601813,
+  "sigma_mag": 0.034640220608522766,
+  "gaussian_z": 9.292092309793887,
+  "lower_single_two_sided_99_mag": 0.23265283220118665,
+  "binned_contrast_mag": 0.289755159703768,
+  "individual_minus_binned_mag": 0.03212496782225016,
+  "outer_mean_gap_mag": 0.6739964943259149,
+  "outer_mean_gap_sigma_mag": 0.07777730351376351,
+  "shared_data": true,
+  "method": "Equal object weights within each fixed group. Per-SN corrected apparent magnitudes and full public systematic covariance. This regrouping changes the weights: it is a robustness check within Pantheon, with one contrast and no separate discovery sample."
+}

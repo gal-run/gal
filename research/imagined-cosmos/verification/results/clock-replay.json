@@ -1,0 +1,54 @@
+{
+  "independent_lapse": {
+    "RMS": 2.04950618212644,
+    "ratio_error": 3.061444402430169e-07,
+    "n": 8193
+  },
+  "refetched_files": 39,
+  "reconstructed_planck_arrays": 14,
+  "native_errors": {
+    "k": 0.0,
+    "z": 0.0,
+    "fields": 0.0,
+    "background": 0.0
+  },
+  "acoustic_replay": {
+    "Rb": 1.4987258101228917e-09,
+    "zeq": 0.0,
+    "theta": 1.006980943074609e-09
+  },
+  "refitted_chi2": 249.37573419327347,
+  "lensing_marginalized": 9.865859970392009,
+  "inputs": {
+    "inputs/finite-solver.json": "ec88b5178e2939c0045921a35a17d1d52f6c2a80e9ee3869c5b3718b52e93c80",
+    "inputs/cone-planck.npz": "4b3fb2943513863982f12e12b2d0dc551173c8f3a1b75f58d2455a96c72427eb",
+    "inputs/cone-planck-sources.json": "01a3a71afe9516a35cfb9015575196c576890b7059ed7492c25ccfbc4279576e",
+    "results/cone-sky-bridge.json": "32014ab444f278aeb1f43fb936f66f319bd9e89c43356bec43c3100af08064fb",
+    "results/cone-sky-cold.json": "86672201f6f19fb2b205568cb048955bd1b02b14b0a5ebe26ce9a54c8eccff04",
+    "results/cone-sky-regular.json": "6f1d7d8a0893fefbdbd3c1c4e23111de766feb300db43caa78218512b8289a87",
+    "python/cone_pipeline.py": "1c6c57f427530beacf580d95bda77047894b6a0154d1a5274c56cb1194b4738f",
+    "python/cone_modes.py": "13b589dbcb166ec4b437463f783b8adddd1221a927f07ccbfbe50ff73bbe7892",
+    "python/cone_cmb.py": "3062e23669b033098390a6652d7c3964dc3d40ed5bfe0f5eb93673d6019151ef",
+    "python/cone_sky.py": "7a1e337e7da75238b6bfffeea89592eed0f1b67ea27254bc06dae43ab6ec3eaa",
+    "python/cone_direct.py": "d086492045ee535923cc0a40af4c7471520634252b874a0e242ec1dba491c5b2",
+    "python/cone_opt.py": "34743efbc256c0ce43c758dd1f7898c9a6a9930057fdd88a238b723031d34bd0",
+    "python/cone_survey.py": "e1df4c71cc8fde2b4612c034cf1213f0a022a8dc87c7ea437e0b89fa3e0b40a8",
+    "python/cone_observations.py": "70bb16a565a4cff64ce5fa7df060e433c73f170128e4b11948608eb6b0ed495c",
+    "python/primordial_pipeline.py": "6670959ff8397c67a7f09e33ec6f4ff475696a86e8080af95a9097fc29b46532",
+    "python/primordial_runs.py": "92223fa622ba2dab9032f78a601be6c904befa01d84f31886eeb60fb921d5fc0",
+    "python/primordial_export.py": "68c595b4830d2e744038582b62cc0f0834ace0234114712d61abdc6a55f7e2cc",
+    "python/primordial_patch.py": "165585f56f370f6be3576bb95522f8e3bcb4ad98addd48634effe40f71b582b8",
+    "python/primordial_grid.py": "5394a816c3a1c4ec2fb274b29f73ec30fe79b71a3eab4d0b0b364f7fbf65e35c",
+    "python/primordial_project.py": "07a058191d55e9540ebcf61b3534b49a8f66bbdf0e06e2de5f51109f30e7e9d5",
+    "python/finite_hiclass.py": "8dcd4d2e3a842bfe9967aa271e35ff2cf1e0971af2d2ced9e5f95e829f7914df",
+    "python/wave_boltzmann.py": "be8c9d1503675636514c3a1cf6ee1212732e1b30acf4b63f90b4701446a14bf8"
+  },
+  "software": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "camb": "2.0.5",
+    "clarabel": "0.11.1",
+    "sympy": "1.14.0",
+    "mpmath": "1.3.0"
+  }
+}

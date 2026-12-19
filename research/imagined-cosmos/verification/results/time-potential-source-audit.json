@@ -1,0 +1,98 @@
+{
+  "scope": "Four journal analyses and one additional cluster study for the requested scale test. Census restricted to public BOSS LOWZ/CMASS redshift asymmetry, the cited ACT–BOSS and DES Y3 lensing compressions, and the SKA forecast. No reserved observations or new bearing on the absolute acceleration scale.",
+  "studies": [
+    {
+      "name": "Gaztañaga, Bonvin & Hui 2017",
+      "doi": "10.1088/1475-7516/2017/01/032",
+      "published": "JCAP 01, 032",
+      "role": "SDSS/BOSS LOWZ and CMASS two-tracer odd moments",
+      "historical_effective_z": [
+        0.303,
+        0.575
+      ],
+      "large_angle_max_significance_approx": 50,
+      "relativistic_single_separation_signal_to_noise_order": 0.2,
+      "proof": "Their angle difference is explicitly a geometric combination of even multipoles (Eq. 29), removing the relativistic, wide-angle and evolution signal. The 0.2 figure describes the order of the expected intrinsic signal relative to noise, not a cumulative observed detection. No jointly covaried same-mode time/Weyl likelihood is supplied."
+    },
+    {
+      "name": "Alam et al. 2017",
+      "doi": "10.1093/mnras/stx1421",
+      "published": "MNRAS 470, 2822–2833",
+      "role": "SDSS BOSS DR12 CMASS brighter/fainter shell asymmetry",
+      "shell_fit_range_mpc_over_h": [
+        3,
+        25
+      ],
+      "dominant_separation_approx_mpc_over_h": 10,
+      "detected_shell_amplitude_sigma": 2.7,
+      "proof": "Fit includes nonlinear velocities and selection. No direct linear cosmological-time-potential likelihood or matched lensing covariance."
+    },
+    {
+      "name": "Wojtak, Hansen & Hjorth 2011",
+      "doi": "10.1038/nature10445",
+      "published": "Nature 477, 567–569",
+      "role": "SDSS galaxy-cluster gravitational redshift",
+      "proof": "Stacked bound systems. A small-scale gravitational-clock detection; the cluster radial profile is outside the registered linear Fourier test."
+    },
+    {
+      "name": "Tutusaus et al. 2024",
+      "doi": "10.1038/s41467-024-53363-6",
+      "published": "Nature Communications 15, 9295",
+      "role": "Weyl potential amplitude from Dark Energy Survey Year 3 galaxy–galaxy lensing and clustering",
+      "effective_z": [
+        0.295,
+        0.467,
+        0.626,
+        0.771
+      ],
+      "proof": "Four compressed Weyl amplitudes; the requisite time-potential estimator and common mode covariance are absent."
+    },
+    {
+      "name": "ACT DR6 × BOSS DR12",
+      "doi": "10.1103/PhysRevD.111.043535",
+      "role": "CMB lensing ratios with BOSS tracer clustering and RSD",
+      "proof": "Angular band edges and the existing count-derived radial sensitivity inform this calculation. The E_G statistic uses a velocity term; it is not the independent time-potential estimator."
+    }
+  ],
+  "forecast": {
+    "name": "Sobral Blanco & Bonvin 2023",
+    "doi": "10.1093/mnrasl/slac124",
+    "role": "SKA phase-two prospective direct time-potential precision, published Fisher forecast",
+    "source": "Table 1, minimum separation 32 Mpc/h, fixed fiducial, common velocities, five-point derivative; evolution-bias baseline zero and magnification modeled.",
+    "z": [
+      0.35,
+      0.45,
+      0.55,
+      0.65,
+      0.75,
+      0.85,
+      0.95,
+      1.05
+    ],
+    "fractional_I_error": [
+      0.27,
+      0.28,
+      0.32,
+      0.37,
+      0.45,
+      0.55,
+      0.69,
+      0.87
+    ],
+    "fractional_G_error": [
+      0.004,
+      0.004,
+      0.005,
+      0.006,
+      0.006,
+      0.007,
+      0.008,
+      0.009
+    ]
+  },
+  "availability": {
+    "matched_direct_clock_likelihood": false,
+    "measured_job_joint_covariance": false,
+    "status": "insufficient_observable"
+  }
+}

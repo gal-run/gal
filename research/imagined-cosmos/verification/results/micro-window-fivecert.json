@@ -1,0 +1,166 @@
+{
+  "exclusions": "The unique radius threshold follows from strict monotonicity of the scaled kernel and nonnegative source. All masses grow with the lightest mass and the kernel decreases in each mass, so the maximum permitted radius uses zero lightest mass. Bare 5D and brane vacuum energies cancel in this particular local observable.",
+  "matter_density_critical_eV4": {
+    "cells": 198,
+    "lower": 2.7221580113426637e-10,
+    "relative_width": 0.003911007484922235,
+    "upper": 2.732804391700366e-10
+  },
+  "published_mass_eV": 3.07e-33,
+  "radius": {
+    "inverted_central": {
+      "masses": [
+        0.04904079934095691,
+        0.04979959839195493,
+        0.0
+      ],
+      "threshold_um": {
+        "lower_density": [
+          2.26942102518563,
+          2.2694210251858298
+        ],
+        "positive": [
+          2.2697217226959316,
+          2.2697217226961315
+        ],
+        "reference": [
+          2.2693437234539693,
+          2.269343723454169
+        ],
+        "upper_density": [
+          2.269195724574299,
+          2.269195724574499
+        ]
+      }
+    },
+    "inverted_max_radius": {
+      "masses": [
+        0.0487216584282596,
+        0.049497474683058325,
+        0.0
+      ],
+      "threshold_um": {
+        "lower_density": [
+          2.283770100654849,
+          2.283770100655049
+        ],
+        "positive": [
+          2.2840804275744024,
+          2.2840804275746023
+        ],
+        "reference": [
+          2.2836903248901543,
+          2.283690324890354
+        ],
+        "upper_density": [
+          2.2835375909706483,
+          2.283537590970848
+        ]
+      }
+    },
+    "inverted_min_at_rank_two": {
+      "masses": [
+        0.04945907399052271,
+        0.050199601592044535,
+        0.0
+      ],
+      "threshold_um": {
+        "lower_density": [
+          2.2507947455401824,
+          2.2507947455403823
+        ],
+        "positive": [
+          2.251083301735605,
+          2.2510833017358047
+        ],
+        "reference": [
+          2.2507205633275427,
+          2.2507205633277425
+        ],
+        "upper_density": [
+          2.250578535011704,
+          2.2505785350119036
+        ]
+      }
+    },
+    "normal_central": {
+      "masses": [
+        0.0,
+        0.008660254037844387,
+        0.050049975024968794
+      ],
+      "threshold_um": {
+        "lower_density": [
+          4.503336045403368,
+          4.503336045403569
+        ],
+        "positive": [
+          4.526541666121989,
+          4.526541666122189
+        ],
+        "reference": [
+          4.49755804272853,
+          4.4975580427287305
+        ],
+        "upper_density": [
+          4.48669682299199,
+          4.486696822992191
+        ]
+      }
+    },
+    "normal_max_radius": {
+      "masses": [
+        0.0,
+        0.008590692637965813,
+        0.0497373099393202
+      ],
+      "threshold_um": {
+        "lower_density": [
+          4.533517954954458,
+          4.533517954954659
+        ],
+        "positive": [
+          4.557552323912032,
+          4.557552323912232
+        ],
+        "reference": [
+          4.527539181618273,
+          4.527539181618474
+        ],
+        "upper_density": [
+          4.516306361388361,
+          4.516306361388562
+        ]
+      }
+    },
+    "normal_min_at_rank_two": {
+      "masses": [
+        0.0,
+        0.008729261137118078,
+        0.05045988505734035
+      ],
+      "threshold_um": {
+        "lower_density": [
+          4.467769751982018,
+          4.467769751982218
+        ],
+        "positive": [
+          4.490078530358387,
+          4.490078530358588
+        ],
+        "reference": [
+          4.462209539386838,
+          4.462209539387039
+        ],
+        "upper_density": [
+          4.451751958593331,
+          4.4517519585935315
+        ]
+      }
+    }
+  },
+  "reduced_mass_eV": 1.5357880738196272e-32,
+  "reduced_to_published": 5.002567015699111,
+  "reference_eV4": 2.514514329236688e-11,
+  "unreduced_convention_mass_eV": 3.06345398191463e-33
+}

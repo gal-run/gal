@@ -1,0 +1,83 @@
+{
+  "compressed": {
+    "source_rows": 40,
+    "maximum_covariance_asymmetry_mag2": 0.0,
+    "low_count": 7,
+    "high_count": 14,
+    "low_range": [
+      0.0264,
+      0.0721
+    ],
+    "high_range": [
+      0.2067,
+      0.5742
+    ],
+    "low_bins": [
+      0.0264,
+      0.0329,
+      0.0396,
+      0.0475,
+      0.056,
+      0.064,
+      0.0721
+    ],
+    "high_bins": [
+      0.2067,
+      0.2216,
+      0.2405,
+      0.2558,
+      0.2762,
+      0.2972,
+      0.3215,
+      0.3453,
+      0.3708,
+      0.4049,
+      0.4355,
+      0.4738,
+      0.5174,
+      0.5742
+    ],
+    "delta_mag": 0.1570154313744063,
+    "full_sigma_mag": 0.021907754486314955,
+    "stat_only_sigma_mag": 0.013933895044905747,
+    "systematic_sigma_mag": 0.01690551021147259,
+    "significance_sigma": 7.167116624046915,
+    "one_sided_gaussian_p": 3.829689073573756e-13,
+    "relative_distance_ratio": 1.074986688089663,
+    "sign_rejection_three_sigma": true,
+    "pair_recalculation_mag": 0.15701543137440613,
+    "block_covariance_sigma": 0.021907754486314955,
+    "particle_rule_w_on_reference_background": -0.12361093592873915,
+    "event_rule_w_on_reference_background": -0.9130921552560394,
+    "null": "flat FLRW, photon distance duality, redshift-independent calibrated SN luminosity and nonaccelerating expansion throughout the relevant interval; equal positive weights per datum and released covariance"
+  },
+  "individual": {
+    "source_rows": 1048,
+    "maximum_covariance_asymmetry_mag2": 5.0000000000109636e-09,
+    "low_count": 125,
+    "high_count": 475,
+    "low_range": [
+      0.02525,
+      0.07976
+    ],
+    "high_range": [
+      0.20072,
+      0.59185
+    ],
+    "low_bins": null,
+    "high_bins": null,
+    "delta_mag": 0.15632601678928099,
+    "full_sigma_mag": 0.02140339634156263,
+    "stat_only_sigma_mag": 0.013955241088796231,
+    "systematic_sigma_mag": 0.016228266115256736,
+    "significance_sigma": 7.303794888183987,
+    "one_sided_gaussian_p": 1.3988137736754827e-13,
+    "relative_distance_ratio": 1.0746454478030734,
+    "sign_rejection_three_sigma": true,
+    "pair_recalculation_mag": 0.156326016789282,
+    "block_covariance_sigma": 0.02140339634156263,
+    "particle_rule_w_on_reference_background": -0.12361093592873915,
+    "event_rule_w_on_reference_background": -0.9130921552560394,
+    "null": "flat FLRW, photon distance duality, redshift-independent calibrated SN luminosity and nonaccelerating expansion throughout the relevant interval; equal positive weights per datum and released covariance"
+  }
+}

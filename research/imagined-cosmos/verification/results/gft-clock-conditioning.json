@@ -1,0 +1,119 @@
+{
+  "fixed_resolution": [
+    {
+      "acceptance_probability": 0.0015641360422060696,
+      "acceptance_upper_from_prior_second_moment": 0.5435401038080098,
+      "clock_reading": 0.1,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 9.615384725349074,
+      "conditional_relative_volume_standard_deviation": 0.20848583756413983
+    },
+    {
+      "acceptance_probability": 6.258714351927668e-05,
+      "acceptance_upper_from_prior_second_moment": 0.06347414984876827,
+      "clock_reading": 0.01,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 33.53627884008282,
+      "conditional_relative_volume_standard_deviation": 0.6944881731886463
+    },
+    {
+      "acceptance_probability": 3.255573801883326e-05,
+      "acceptance_upper_from_prior_second_moment": 0.049074324439365026,
+      "clock_reading": 0.001,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 39.2157761890846,
+      "conditional_relative_volume_standard_deviation": 0.753043104539922
+    },
+    {
+      "acceptance_probability": 3.0320292284053142e-05,
+      "acceptance_upper_from_prior_second_moment": 0.04782703353744311,
+      "clock_reading": 0.0001,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 39.82596452171215,
+      "conditional_relative_volume_standard_deviation": 0.7583808351050088
+    },
+    {
+      "acceptance_probability": 3.0103546816456833e-05,
+      "acceptance_upper_from_prior_second_moment": 0.047704094766734234,
+      "clock_reading": 1e-05,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 39.88739751509832,
+      "conditional_relative_volume_standard_deviation": 0.7589092719720582
+    },
+    {
+      "acceptance_probability": 3.0081939370771858e-05,
+      "acceptance_upper_from_prior_second_moment": 0.04769181865780229,
+      "clock_reading": 1e-06,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 39.893544945917064,
+      "conditional_relative_volume_standard_deviation": 0.7589620622362173
+    },
+    {
+      "acceptance_probability": 3.0079779296323992e-05,
+      "acceptance_upper_from_prior_second_moment": 0.04769059122445563,
+      "clock_reading": 1e-07,
+      "clock_resolution": 0.02,
+      "conditional_mean_volume": 39.89415973030344,
+      "conditional_relative_volume_standard_deviation": 0.7589673407283566
+    }
+  ],
+  "prior_second_volume_moment": 3.0100000000000002,
+  "shrinking_resolution": [
+    {
+      "acceptance_probability": 0.0007595083672131934,
+      "acceptance_upper_from_prior_second_moment": 0.4978469381386669,
+      "clock_reading": 0.1,
+      "clock_resolution": 0.010000000000000002,
+      "conditional_mean_volume": 9.900990099009901,
+      "conditional_relative_volume_standard_deviation": 0.11561430130683216
+    },
+    {
+      "acceptance_probability": 7.520636812375395e-08,
+      "acceptance_upper_from_prior_second_moment": 0.004833503094299771,
+      "clock_reading": 0.01,
+      "clock_resolution": 0.0001,
+      "conditional_mean_volume": 99.99000099989998,
+      "conditional_relative_volume_standard_deviation": 0.05859749710241235
+    },
+    {
+      "acceptance_probability": 7.519892343777827e-12,
+      "acceptance_upper_from_prior_second_moment": 4.832067829507837e-05,
+      "clock_reading": 0.001,
+      "clock_resolution": 1e-06,
+      "conditional_mean_volume": 999.9990000009997,
+      "conditional_relative_volume_standard_deviation": 0.05774371538676206
+    },
+    {
+      "acceptance_probability": 7.51988489909185e-16,
+      "acceptance_upper_from_prior_second_moment": 4.832053478294931e-07,
+      "clock_reading": 0.0001,
+      "clock_resolution": 1e-08,
+      "conditional_mean_volume": 9999.999900000004,
+      "conditional_relative_volume_standard_deviation": 0.05773511381011095
+    },
+    {
+      "acceptance_probability": 7.519884824644992e-20,
+      "acceptance_upper_from_prior_second_moment": 4.83205333478295e-09,
+      "clock_reading": 1e-05,
+      "clock_resolution": 1.0000000000000002e-10,
+      "conditional_mean_volume": 99999.99999000001,
+      "conditional_relative_volume_standard_deviation": 0.057735027787877
+    },
+    {
+      "acceptance_probability": 7.519884823900522e-24,
+      "acceptance_upper_from_prior_second_moment": 4.832053333347834e-11,
+      "clock_reading": 1e-06,
+      "clock_resolution": 1e-12,
+      "conditional_mean_volume": 999999.9999989999,
+      "conditional_relative_volume_standard_deviation": 0.05773502692765696
+    },
+    {
+      "acceptance_probability": 7.519884823893076e-28,
+      "acceptance_upper_from_prior_second_moment": 4.832053333333481e-13,
+      "clock_reading": 1e-07,
+      "clock_resolution": 9.999999999999998e-15,
+      "conditional_mean_volume": 9999999.9999999,
+      "conditional_relative_volume_standard_deviation": 0.05773502691905362
+    }
+  ]
+}

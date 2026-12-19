@@ -1,0 +1,42 @@
+14:46:51
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:107: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h1[:-1] - target)*(h1[1:] - target) < 0)[0]:
+/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py:115: RuntimeWarning: overflow encountered in multiply
+  for i in np.nonzero((h2[:-1] - target)*(h2[1:] - target) < 0)[0]:
+Traceback (most recent call last):
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py", line 424, in <module>
+    run(int(sys.argv[1]) if len(sys.argv) > 1 else 15)
+  File "/var/tmp/imagined-cosmos-resume-20261201/verification/python/sequester_slope_supernova.py", line 377, in run
+    sliver = digest([dict(tagged(r, v), rate=r["rate"], lam=r["lam"]) for r in found for v in r["views"]], base)
+                                                                                              ~^^^^^^^^^
+KeyError: 'views'
+sn-rc=1
+15:41:25

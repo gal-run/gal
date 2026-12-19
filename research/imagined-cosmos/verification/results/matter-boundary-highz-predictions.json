@@ -1,0 +1,162 @@
+{
+  "redshift": 2.334,
+  "quantity": "F = D_M / D_H",
+  "models": [
+    {
+      "zeta": 0,
+      "central": {
+        "stellar_age_Gyr": 13.39,
+        "formation_redshift": 20,
+        "curvature": 0,
+        "vacuum": 0.3497478020543462,
+        "Omega_k": 0.0,
+        "F": 4.4882482821664595,
+        "H0_km_s_Mpc": 70.15622581455948
+      },
+      "stellar_age_sensitivity": [
+        {
+          "stellar_age_Gyr": 13.139201275920312,
+          "formation_redshift": 20,
+          "curvature": 0,
+          "vacuum": 0.3925424392472273,
+          "Omega_k": 0.0,
+          "F": 4.41883348864749,
+          "H0_km_s_Mpc": 73.14261680082463
+        },
+        {
+          "stellar_age_Gyr": 13.640798724079689,
+          "formation_redshift": 20,
+          "curvature": 0,
+          "vacuum": 0.31045704784392575,
+          "Omega_k": 0.0,
+          "F": 4.557749696624197,
+          "H0_km_s_Mpc": 67.29775983225042
+        }
+      ],
+      "formation_sensitivity": [
+        {
+          "stellar_age_Gyr": 13.39,
+          "formation_redshift": 11,
+          "curvature": 0,
+          "vacuum": 0.3127688717443755,
+          "Omega_k": 0.0,
+          "F": 4.553490955635183,
+          "H0_km_s_Mpc": 67.46930203762119
+        },
+        {
+          "stellar_age_Gyr": 13.39,
+          "formation_redshift": 30,
+          "curvature": 0,
+          "vacuum": 0.3628542974296318,
+          "Omega_k": 0.0,
+          "F": 4.466338447570944,
+          "H0_km_s_Mpc": 71.08418230729195
+        }
+      ]
+    },
+    {
+      "zeta": 0.5,
+      "central": {
+        "stellar_age_Gyr": 13.39,
+        "formation_redshift": 20,
+        "curvature": 0.002824734839809611,
+        "vacuum": 0.35672857693938287,
+        "Omega_k": -0.005691064049360452,
+        "F": 4.472120346395573,
+        "H0_km_s_Mpc": 70.45180211318751
+      },
+      "stellar_age_sensitivity": [
+        {
+          "stellar_age_Gyr": 13.139201275920312,
+          "formation_redshift": 20,
+          "curvature": 0.002844906997405235,
+          "vacuum": 0.39974724272071455,
+          "Omega_k": -0.005274752813600091,
+          "F": 4.4031683240762725,
+          "H0_km_s_Mpc": 73.44005281338714
+        },
+        {
+          "stellar_age_Gyr": 13.640798724079689,
+          "formation_redshift": 20,
+          "curvature": 0.0028050688859762875,
+          "vacuum": 0.31722471758711734,
+          "Omega_k": -0.006139867773810002,
+          "F": 4.541156228227665,
+          "H0_km_s_Mpc": 67.59152673975792
+        }
+      ],
+      "formation_sensitivity": [
+        {
+          "stellar_age_Gyr": 13.39,
+          "formation_redshift": 11,
+          "curvature": 0.002806247517450691,
+          "vacuum": 0.3195263197595969,
+          "Omega_k": -0.006111673653884685,
+          "F": 4.536967779520298,
+          "H0_km_s_Mpc": 67.76148406300929
+        },
+        {
+          "stellar_age_Gyr": 13.39,
+          "formation_redshift": 30,
+          "curvature": 0.00283104548852212,
+          "vacuum": 0.36990980967053094,
+          "Omega_k": -0.005556292890880898,
+          "F": 4.450348204690727,
+          "H0_km_s_Mpc": 71.38070917145674
+        }
+      ]
+    },
+    {
+      "zeta": 1,
+      "central": {
+        "stellar_age_Gyr": 13.39,
+        "formation_redshift": 20,
+        "curvature": 0.005657459351094643,
+        "vacuum": 0.3637562679189625,
+        "Omega_k": -0.011302698031397692,
+        "F": 4.455956464876603,
+        "H0_km_s_Mpc": 70.74889458980033
+      },
+      "stellar_age_sensitivity": [
+        {
+          "stellar_age_Gyr": 13.139201275920312,
+          "formation_redshift": 20,
+          "curvature": 0.005697812794153997,
+          "vacuum": 0.4070001220302436,
+          "Omega_k": -0.010478849696705494,
+          "F": 4.387468630130758,
+          "H0_km_s_Mpc": 73.73900658647969
+        },
+        {
+          "stellar_age_Gyr": 13.640798724079689,
+          "formation_redshift": 20,
+          "curvature": 0.0056181184261636435,
+          "vacuum": 0.3240381921787951,
+          "Omega_k": -0.01219046040935723,
+          "F": 4.524525389547709,
+          "H0_km_s_Mpc": 67.88680827323019
+        }
+      ],
+      "formation_sensitivity": [
+        {
+          "stellar_age_Gyr": 13.39,
+          "formation_redshift": 11,
+          "curvature": 0.005620452629174349,
+          "vacuum": 0.3263292770989432,
+          "Omega_k": -0.012135258665814908,
+          "F": 4.52040695307942,
+          "H0_km_s_Mpc": 68.0551705948761
+        },
+        {
+          "stellar_age_Gyr": 13.39,
+          "formation_redshift": 30,
+          "curvature": 0.005670088543070642,
+          "vacuum": 0.37701267546102984,
+          "Omega_k": -0.011035930027153662,
+          "F": 4.4343225453277055,
+          "H0_km_s_Mpc": 71.67875465700833
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "cases": {
+    "electron_yukawa": {
+      "planar": {
+        "dC_dx": -0.16040665841837395,
+        "discriminant": 0.0,
+        "turning_h_eV": 195857.21911444672,
+        "w": 0.1811694896802755,
+        "x": 0.42856215314599966
+      },
+      "refined_planar": {
+        "dC_dx": -0.1604066459006399,
+        "discriminant": 0.0,
+        "turning_h_eV": 195857.21884587206,
+        "w": 0.18116948912080885,
+        "x": 0.42856215120672003
+      }
+    },
+    "one_keV": {
+      "planar": {
+        "dC_dx": -0.16040665443730345,
+        "discriminant": 6.938893903907228e-18,
+        "turning_h_eV": 195857.21924307416,
+        "w": 0.18116948946061023,
+        "x": 0.428562154073337
+      },
+      "refined_planar": {
+        "dC_dx": -0.16040664192188805,
+        "discriminant": 0.0,
+        "turning_h_eV": 195857.21897451472,
+        "w": 0.18116948890113668,
+        "x": 0.4285621521341674
+      },
+      "regular_shoots": [
+        {
+          "R": 5,
+          "eps": 0.0001,
+          "event": "turned",
+          "log10_center_displacement": -10.93608472016694,
+          "log_b": 14.726015875627024,
+          "log_r": 14.724973468138284,
+          "p": -9.64939933512099e-18,
+          "u": 0.9983342474667249,
+          "x": -7.996751594464364
+        },
+        {
+          "R": 8,
+          "eps": 0.0001,
+          "event": "turned",
+          "log10_center_displacement": -15.489327862492852,
+          "log_b": 22.73003568988559,
+          "log_r": 22.72989507631287,
+          "p": 5.55653613398821e-19,
+          "u": 0.9997750610559418,
+          "x": -12.241680352806034
+        },
+        {
+          "R": 12,
+          "eps": 0.0001,
+          "event": "turned",
+          "log10_center_displacement": -21.56034489475459,
+          "log_b": 33.48146720636567,
+          "log_r": 33.48145801464424,
+          "p": 1.4426029882924803e-19,
+          "u": 0.9999860657790853,
+          "x": -17.898869719938585
+        },
+        {
+          "R": 14,
+          "eps": 0.0001,
+          "event": "crossed",
+          "log10_center_displacement": -24.59585343529787,
+          "log_b": 25.724891680975702,
+          "log_r": 24.601830514805272,
+          "p": -0.6322887169467483,
+          "u": 0.5529043605797259,
+          "x": -19.13907132175018
+        },
+        {
+          "R": 18,
+          "eps": 0.0001,
+          "event": "crossed",
+          "log10_center_displacement": -30.666870516416324,
+          "log_b": 29.613091542649535,
+          "log_r": 24.490030453427774,
+          "p": -0.7070816825187626,
+          "u": 0.5000177474389284,
+          "x": -19.13907132175018
+        }
+      ]
+    }
+  },
+  "meaning": "The real superpotential branch via the positive root from the false AdS extremum ends when C+w^2 reaches zero. The sign-change bracket comes from regular curvature-carrying trajectories, separate from the planar equation."
+}

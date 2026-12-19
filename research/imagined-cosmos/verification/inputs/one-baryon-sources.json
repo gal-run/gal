@@ -1,0 +1,232 @@
+{
+  "forward_total_fit_A_J_D": {
+    "dipole": [
+      [
+        1.011,
+        0.037
+      ],
+      [
+        0.506,
+        0.025
+      ],
+      [
+        -3.87,
+        0.97
+      ]
+    ],
+    "z_expansion": [
+      [
+        1.079,
+        0.044
+      ],
+      [
+        0.52,
+        0.055
+      ],
+      [
+        -3.35,
+        0.58
+      ]
+    ]
+  },
+  "gff_parameters": {
+    "ensemble_am": 0.4169,
+    "hbar_c_GeV_fm": 0.1973269804,
+    "lattice_spacing_fm_approx": 0.091,
+    "pion_mass_GeV_approx": 0.17
+  },
+  "literature": {
+    "CODATA_2022": "https://doi.org/10.1103/RevModPhys.97.025002",
+    "GFF": "https://doi.org/10.1103/PhysRevLett.132.251904",
+    "Planck_2018": "https://doi.org/10.1051/0004-6361/201833910",
+    "cosmological_action": "https://doi.org/10.1103/PhysRevD.83.043518",
+    "nucleon_propagator": "https://doi.org/10.1038/s41586-018-0161-8"
+  },
+  "mass_MeV_value_and_standard_uncertainty": [
+    938.27208943,
+    2.9e-07
+  ],
+  "quark_gluon_fit_parameters": {
+    "A": {
+      "g": {
+        "dipole": [
+          [
+            0.501,
+            0.027
+          ],
+          [
+            1.262,
+            0.018000000000000002
+          ]
+        ],
+        "z_expansion": [
+          [
+            0.271,
+            0.014
+          ],
+          [
+            -0.648,
+            0.035
+          ],
+          [
+            -0.089,
+            0.078
+          ]
+        ]
+      },
+      "q": {
+        "dipole": [
+          [
+            0.51,
+            0.025
+          ],
+          [
+            1.477,
+            0.044
+          ]
+        ],
+        "z_expansion": [
+          [
+            0.314,
+            0.013000000000000001
+          ],
+          [
+            -0.591,
+            0.039
+          ],
+          [
+            -0.06,
+            0.13
+          ]
+        ]
+      }
+    },
+    "D": {
+      "g": {
+        "dipole": [
+          [
+            -2.57,
+            0.84
+          ],
+          [
+            0.538,
+            0.065
+          ]
+        ],
+        "z_expansion": [
+          [
+            -0.303,
+            0.028
+          ],
+          [
+            2.2,
+            0.3
+          ],
+          [
+            -5.2,
+            1.1
+          ]
+        ]
+      },
+      "q": {
+        "dipole": [
+          [
+            -1.3,
+            0.49
+          ],
+          [
+            0.81,
+            0.14
+          ]
+        ],
+        "z_expansion": [
+          [
+            -0.378,
+            0.043000000000000003
+          ],
+          [
+            1.49,
+            0.45
+          ],
+          [
+            -1.1,
+            1.7
+          ]
+        ]
+      }
+    },
+    "J": {
+      "g": {
+        "dipole": [
+          [
+            0.255,
+            0.013000000000000001
+          ],
+          [
+            1.399,
+            0.049
+          ]
+        ],
+        "z_expansion": [
+          [
+            0.1539,
+            0.0054
+          ],
+          [
+            -0.301,
+            0.024
+          ],
+          [
+            -0.26,
+            0.11
+          ]
+        ]
+      },
+      "q": {
+        "dipole": [
+          [
+            0.251,
+            0.021
+          ],
+          [
+            1.62,
+            0.13
+          ]
+        ],
+        "z_expansion": [
+          [
+            0.1658,
+            0.0085
+          ],
+          [
+            -0.29,
+            0.042
+          ],
+          [
+            -0.01,
+            0.23
+          ]
+        ]
+      }
+    }
+  },
+  "scope": "PRL Table I reports fitted totals including correlations. Supplemental Table of dipole and z parameters gives marginal errors, with no joint parameter covariance in that table. Both are evaluated on the same finite lattice ensemble.",
+  "sources": {
+    "callat_gA.h5": {
+      "sha256": "7256d97b63a601ab65164d24d8f7555bae00779d202977adb31dbc0d20b18039",
+      "url": "https://raw.githubusercontent.com/callat-qcd/project_gA/9913f3615505ad760eccf2ba2f5e777b22d852e5/correlation_functions/callat_gA.h5"
+    },
+    "gff.pdf": {
+      "sha256": "c0ffedc47ba93e14bac288d5a921114a129ab7ee8b1f0e6ca1d5a91dad8a66e2",
+      "url": "https://scoap3-prod-backend.s3.cern.ch/media/files/86455/10.1103/PhysRevLett.132.251904.pdf"
+    },
+    "gff.tgz": {
+      "sha256": "63d3bf968d47f900cc26d44b8ec033280013bef4a396a7bf8d5f6e8332be1bdf",
+      "url": "https://arxiv.org/src/2310.08484v3"
+    },
+    "nist.txt": {
+      "sha256": "77fb90e66c40db3e6eb16630bc9c88e4c7c8beddbe5e71be406f2f26e3f67e67",
+      "url": "https://physics.nist.gov/cuu/Constants/Table/allascii.txt"
+    }
+  }
+}

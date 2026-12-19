@@ -1,0 +1,22 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+e3c10a8e88c7293e3448df512512113e3c36f086885dad9403c8de68aa12ea05  OpticalHorizon.lean
+'OpticalHorizon.radial_to_optical' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.weak_flux_derivative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.clamped_weak_integral' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.eliminate_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.exact_agreement_requires_empty_matter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.pure_de_sitter_control' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.differentiated_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.shared_profile_implies_empty_target' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.secant_defect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalHorizon.joint_endpoint_separation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ac2d29fb5d61ced9d756f7a3f259c519626fbe37a23e312a55c9254493d01b45  OpticalAperture.lean
+'OpticalAperture.weighted_curvature' depends on axioms: [propext, Classical.choice, Quot.sound]
+56d4da8759434d44faecfac9da90516a39787200a6af875eed896af8c48c5c38  OpticalCoupling.lean
+'OpticalCoupling.slope_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalCoupling.pair_scale' depends on axioms: [propext, Classical.choice, Quot.sound]
+'OpticalCoupling.free_scale_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+replaying OpticalHorizon
+replaying OpticalAperture
+replaying OpticalCoupling
+Fresh build, separate kernel replay of all three modules, and missing-theorem negative control passed.

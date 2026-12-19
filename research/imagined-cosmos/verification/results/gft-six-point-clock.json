@@ -1,0 +1,100 @@
+{
+  "admissible_internal_twice_spins": [
+    1,
+    3
+  ],
+  "causal_clock_samples": [
+    {
+      "causal": 0.0809034312549571,
+      "causal_over_local": 0.07080520324525501,
+      "local": 1.1426198576780275,
+      "remaining_clock": 0.1
+    },
+    {
+      "causal": 0.194581517718465,
+      "causal_over_local": 0.005385174976856977,
+      "local": 36.1328125,
+      "remaining_clock": 0.01
+    },
+    {
+      "causal": 0.2433973315938442,
+      "causal_over_local": 0.00021301689267720544,
+      "local": 1142.6198576780278,
+      "remaining_clock": 0.001
+    },
+    {
+      "causal": 0.2602834707424259,
+      "causal_over_local": 7.2035209200065995e-06,
+      "local": 36132.81249999999,
+      "remaining_clock": 0.0001
+    },
+    {
+      "causal": 0.265770789212008,
+      "causal_over_local": 2.3259773355601703e-07,
+      "local": 1142619.8576780276,
+      "remaining_clock": 1e-05
+    }
+  ],
+  "causal_response_absolute_bound": 0.287262129857035,
+  "clock_regulator_cases": 140,
+  "largest_relative_error_at_cutoff_256": {
+    "gaussian": 0.00018166888390391822,
+    "sharp": 4.047519467365035e-07
+  },
+  "spectators": [
+    {
+      "frobenius_norm_squared": "1/16",
+      "gap": 1,
+      "matrix": [
+        [
+          "1/4"
+        ]
+      ],
+      "quadratic_stability_threshold_eta": "2"
+    },
+    {
+      "frobenius_norm_squared": "5/64",
+      "gap": 2,
+      "matrix": [
+        [
+          "1/8",
+          "-1/16",
+          "0",
+          "0"
+        ],
+        [
+          "-1/16",
+          "1/8",
+          "0",
+          "0"
+        ],
+        [
+          "0",
+          "0",
+          "-1/8",
+          "-1/16"
+        ],
+        [
+          "0",
+          "0",
+          "-1/16",
+          "-1/8"
+        ]
+      ],
+      "quadratic_stability_threshold_eta": "32/3"
+    }
+  ],
+  "spin_three_half_slot_amplitudes": [
+    "1/8",
+    "-1/8",
+    "-1/8",
+    "1/8",
+    "-1/8",
+    "1/8",
+    "-1/8",
+    "-1/8",
+    "-1/8",
+    "1/8"
+  ],
+  "static_c6_over_abs_g_squared": "37/1024"
+}

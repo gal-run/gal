@@ -1,0 +1,114 @@
+{
+  "example": "example 1",
+  "effective_model": "saxions at deposited coordinates",
+  "random_seed": 61126,
+  "active_branch_components": 1,
+  "number_starts": 10,
+  "independent_energy_gradient_errors": [
+    1.532107773982716e-14,
+    9.670841905062844e-11,
+    3.192903719195783e-10
+  ],
+  "search": [
+    {
+      "seed": "deposition",
+      "iterations": 0,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 4.611434359132575e-12,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 1.0000000002277794
+    },
+    {
+      "seed": "single_integer_0",
+      "iterations": 3,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 1.8233683945623018e-09,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 1.4572087868848418
+    },
+    {
+      "seed": "single_integer_1",
+      "iterations": 4,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 3.9126246569814114e-12,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 1.4626779795551634
+    },
+    {
+      "seed": "single_integer_2",
+      "iterations": 14,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 2.945573894622471e-10,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 8.949400366369812
+    },
+    {
+      "seed": "random_cell_0",
+      "iterations": 36,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 6.17961128131577e-09,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 215.840239477059
+    },
+    {
+      "seed": "random_cell_1",
+      "iterations": 24,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 5.082851901867691e-09,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 229.12279044569607
+    },
+    {
+      "seed": "random_cell_2",
+      "iterations": 28,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 6.377801407352092e-09,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 228.14289921806977
+    },
+    {
+      "seed": "random_cell_3",
+      "iterations": 39,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 1.516974031150802e-08,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 207.0228917935632
+    },
+    {
+      "seed": "random_cell_4",
+      "iterations": 31,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 7.453340684591126e-09,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 245.47167326933828
+    },
+    {
+      "seed": "random_cell_5",
+      "iterations": 41,
+      "solver_success": true,
+      "energy_ratio": 1.0000000002277794,
+      "max_axion_gradient": 1.7381280866668177e-09,
+      "min_axion_hessian": 2.0781008391523712e-05,
+      "max_saxion_gradient": 2.5639960854491445e-07,
+      "start_energy_ratio": 222.41156656441026
+    }
+  ]
+}

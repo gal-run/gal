@@ -1,0 +1,185 @@
+{
+  "assumptions": "Stable nonrelativistic particle, leading soft-metric order, vacuum divided out. The joint boundary control specifies an additional clock-dependent preparation/readout. Equal endpoint data fix the same response.",
+  "clock_shift": "B = alpha m integral_boundary tau J.dSigma; zeta_b=1-alpha for calibrated comoving clocks that follow the history.",
+  "coherence": [
+    {
+      "alpha": 0.0,
+      "coherent_X": 0.8628070705147608,
+      "inclusive_trace": 0.9999999999999998,
+      "incoherent_X": 0,
+      "passive_relabel_X": 0.8628070705147608
+    },
+    {
+      "alpha": 0.25,
+      "coherent_X": 0.9790609845195047,
+      "inclusive_trace": 0.9999999999999998,
+      "incoherent_X": 0,
+      "passive_relabel_X": 0.8628070705147607
+    },
+    {
+      "alpha": 0.5,
+      "coherent_X": 0.992808635853866,
+      "inclusive_trace": 0.9999999999999998,
+      "incoherent_X": 0,
+      "passive_relabel_X": 0.8628070705147607
+    },
+    {
+      "alpha": 1.0,
+      "coherent_X": 0.7179106696109432,
+      "inclusive_trace": 0.9999999999999998,
+      "incoherent_X": 0,
+      "passive_relabel_X": 0.8628070705147608
+    }
+  ],
+  "inclusive_histories": [
+    {
+      "diagonal_trace": 0.9999999999999994,
+      "energy_in_ground_mass_units": 1.0,
+      "energy_variance": 0.0,
+      "overlap_visibility_curvature": 3.3306690738754696e-08,
+      "relative_time_phase_slope": -0.9999999999989436,
+      "slope_with_applied_alpha_025": -0.7499999999991509,
+      "weights": [
+        1.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "diagonal_trace": 0.9999999999999994,
+      "energy_in_ground_mass_units": 1.2449999999999999,
+      "energy_variance": 0.12172500000000001,
+      "overlap_visibility_curvature": 0.12172501895335586,
+      "relative_time_phase_slope": -1.2449999999992214,
+      "slope_with_applied_alpha_025": -0.9949999999993411,
+      "weights": [
+        0.6,
+        0.3,
+        0.1
+      ]
+    }
+  ],
+  "monopole_zeta_for_fixed_state": 1,
+  "phase_controls": [
+    {
+      "compact_phase_derivative": -0.4549999999996593,
+      "finite_Euclidean_time_slopes": [
+        [
+          0.0,
+          2.6258557408677117
+        ],
+        [
+          2.0,
+          1.4815866891380534
+        ],
+        [
+          5.0,
+          1.0472807146594432
+        ],
+        [
+          10.0,
+          1.0007529751743158
+        ],
+        [
+          24.0,
+          1.0000000101042863
+        ]
+      ],
+      "ground_state_overlap_squared": 0.033333333333333326,
+      "method": "manufactured finite-sector control, not a QCD lattice simulation",
+      "normalized_lapse_integral": 0.455,
+      "rebased_derivative": -0.4549999999992177,
+      "rephase_amplitude_error": 1.5700924586837752e-16
+    },
+    {
+      "compact_phase_derivative": -0.4549999999974513,
+      "finite_Euclidean_time_slopes": [
+        [
+          0.0,
+          2.6258557408677126
+        ],
+        [
+          2.0,
+          1.4815866891380514
+        ],
+        [
+          5.0,
+          1.0472807146594345
+        ],
+        [
+          10.0,
+          1.0007529751743127
+        ],
+        [
+          24.0,
+          1.0000000101042947
+        ]
+      ],
+      "ground_state_overlap_squared": 0.033333333333333326,
+      "method": "manufactured finite-sector control, not a QCD lattice simulation",
+      "normalized_lapse_integral": 0.455,
+      "rebased_derivative": -0.45499999999700974,
+      "rephase_amplitude_error": 3.510833468576701e-16
+    },
+    {
+      "compact_phase_derivative": -0.4549999999974518,
+      "finite_Euclidean_time_slopes": [
+        [
+          0.0,
+          2.6258557408677112
+        ],
+        [
+          2.0,
+          1.4815866891380503
+        ],
+        [
+          5.0,
+          1.0472807146594372
+        ],
+        [
+          10.0,
+          1.000752975174311
+        ],
+        [
+          24.0,
+          1.0000000101043156
+        ]
+      ],
+      "ground_state_overlap_squared": 0.033333333333333326,
+      "method": "manufactured finite-sector control, not a QCD lattice simulation",
+      "normalized_lapse_integral": 0.455,
+      "rebased_derivative": -0.45499999999745155,
+      "rephase_amplitude_error": 5.551115123125783e-16
+    },
+    {
+      "compact_phase_derivative": -0.45499999999833457,
+      "finite_Euclidean_time_slopes": [
+        [
+          0.0,
+          2.6258557408677143
+        ],
+        [
+          2.0,
+          1.4815866891380483
+        ],
+        [
+          5.0,
+          1.047280714659434
+        ],
+        [
+          10.0,
+          1.0007529751743134
+        ],
+        [
+          24.0,
+          1.0000000101042983
+        ]
+      ],
+      "ground_state_overlap_squared": 0.033333333333333326,
+      "method": "manufactured finite-sector control, not a QCD lattice simulation",
+      "normalized_lapse_integral": 0.455,
+      "rebased_derivative": -0.45499999999877666,
+      "rephase_amplitude_error": 1.4217791915866692e-15
+    }
+  ]
+}

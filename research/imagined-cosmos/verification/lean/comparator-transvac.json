@@ -1,0 +1,13 @@
+{
+ "challenge_module": "ChallengeTransVac",
+ "solution_module": "SolutionTransVac",
+ "theorem_names": [
+  "ImaginedCosmos.Census.TransVac.a3_cond_shift",
+  "ImaginedCosmos.Census.TransVac.a3_sm_obstruction",
+  "ImaginedCosmos.Census.TransVac.a3_decouple_bound",
+  "ImaginedCosmos.Census.TransVac.a3_cancel_free"
+ ],
+ "definition_names": [],
+ "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+ "external_kernels": {"nanoda": ["nanoda_bin"]}
+}

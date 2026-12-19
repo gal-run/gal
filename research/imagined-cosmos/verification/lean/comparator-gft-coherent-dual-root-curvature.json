@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualRootCurvature",
+ "solution_module": "SolutionGftCoherentDualRootCurvature",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.directional_scale_angular_floor",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.directional_projected_gap",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.chirp_constant_parallel",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.inverse_dilation_preserves_chirp",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.radial_detuning_exact",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.inverse_dilation_curvature_gap",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.anchor_deficit_positive",
+  "ImaginedCosmos.Census.GftCoherentDualRootCurvature.deep_return_band_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

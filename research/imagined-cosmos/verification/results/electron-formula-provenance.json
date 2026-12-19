@@ -1,0 +1,47 @@
+{
+  "files": {
+    "verification/ELECTRON-FORMULA.md": {
+      "bytes": 5158,
+      "sha256": "c29703c231cb4e3d6ee46d08a37ef1180d5dea2a36952610865deaf2a58ea908"
+    },
+    "verification/ELECTRON-FORMULA-PROTOCOL.md": {
+      "bytes": 2890,
+      "sha256": "e2dd92b7e87f12d1832c97294506199062331689fb26274822561e7690cca82d"
+    },
+    "verification/python/electron_formula_checks.py": {
+      "bytes": 5690,
+      "sha256": "54fa290a2600a9bfe1cd2323c5a0190a0b2b384756f3451de47d2d03ec49a517"
+    },
+    "verification/results/electron-formula.json": {
+      "bytes": 3617,
+      "sha256": "9bb00d3060c51c2aef28471321e04d9081fb682526cd8c123f7850dff1599692"
+    },
+    "verification/THEORY-CENSUS.md": {
+      "bytes": 118233,
+      "sha256": "4ce20ee23779ef3974d9329aeefd7a2b869f8aeeb2cfe21760912dd3f980cc0c"
+    },
+    "verification/results/electron-formula-paper-audit.json": {
+      "bytes": 337,
+      "sha256": "65cdab984687c3c079dc25babbe25bbc3db39e62c87a1b485f40ea4b30977a62"
+    },
+    "whitepaper/mono-whitepaper.md": {
+      "bytes": 931985,
+      "sha256": "c5f9a6614d1a9d60ebafcecc3d0b37820eaec64a9e76ca2e559144e7748e380c"
+    },
+    "whitepaper/mono-whitepaper.pdf": {
+      "bytes": 7628209,
+      "sha256": "4d32dd96f1d435211e336ca881249889c9e797d5e1c5ab69584e2c383ab53b39"
+    },
+    "whitepaper/pdf/journal.typ": {
+      "bytes": 19861,
+      "sha256": "a5a8157b821cfdee45d11ee9eea3383626ec57c2239ec460ad3e88de631362ae"
+    }
+  },
+  "registration": "private record monorepo#5383 comment 7311751340",
+  "sources": [
+    "arXiv:0810.0752",
+    "arXiv:1807.06209",
+    "arXiv:2202.04077"
+  ],
+  "constants": "CODATA 2022"
+}

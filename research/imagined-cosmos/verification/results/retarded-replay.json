@@ -1,0 +1,53 @@
+{
+  "cases": [
+    {
+      "script": "retarded_spectrum.py",
+      "result": "retarded-spectrum.json",
+      "identical_bytes": true,
+      "sha256": "2a7af065f1595b87ee459761304b4975e84e5199f123caaae804f39204992360",
+      "bytes": 3485
+    },
+    {
+      "script": "retarded_modes.py",
+      "result": "retarded-modes.json",
+      "identical_bytes": true,
+      "sha256": "e80610d1b0861c2964f6c060cd1c86d237c6c51fd50775301902306d9590aad2",
+      "bytes": 12952
+    },
+    {
+      "script": "retarded_response.py",
+      "result": "retarded-response.json",
+      "identical_bytes": true,
+      "sha256": "9bff733db450529a686f8bdfa0a9fb8d5e8792d6a73e8233b7e8cd0581cf8591",
+      "bytes": 29363
+    },
+    {
+      "script": "retarded_enclosure.py",
+      "result": "retarded-enclosure.json",
+      "identical_bytes": true,
+      "sha256": "876f0c051d0e9762d0a729086a4d701d3774c962961cfe763b2465f099ec0ea2",
+      "bytes": 2614
+    },
+    {
+      "script": "retarded_balls.py",
+      "result": "retarded-balls.json",
+      "identical_bytes": true,
+      "sha256": "da2893036d8975f80d044ff260372a15330cef5f4bf4b269a721f41b1cbd603b",
+      "bytes": 4661
+    },
+    {
+      "script": "retarded_complex.py",
+      "result": "retarded-complex.json",
+      "identical_bytes": true,
+      "sha256": "76fbb5f9c68bb835cb75a547c665b3afb913da860b3222b2614169bd67081fb3",
+      "bytes": 4283
+    },
+    {
+      "script": "retarded_flat.py",
+      "result": "retarded-flat.json",
+      "identical_bytes": true,
+      "sha256": "b87291f1a45c7a167d3a820ba982793241023041ff27a3b6e1bdf15dfcca712e",
+      "bytes": 6794
+    }
+  ]
+}

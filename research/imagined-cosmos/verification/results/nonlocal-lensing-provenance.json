@@ -1,0 +1,47 @@
+{
+ "unit": "COSMOS-NONLOCAL-LENSING-20261209",
+ "registration": "private record monorepo#5518 comment 7566377757",
+ "amendments": [
+  "private record monorepo#5518 comment 7566547429"
+ ],
+ "files": {
+  "nonlocal_lensing.py": "714b9450bc8cbad0cb2360b731b6d8d627370ebaaba98bf0f4fa86134f27a72c",
+  "nonlocal_lensing_checks.py": "970454afee63bb3ab32d7eb0285a803d4d8cc14bcaef5833f9aff3887f8d664c",
+  "nonlocal_lensing_identities.py": "107c5ea396ca26e3bfd0abffab27ae2d8a714b10609c39b1ef3b00c3af7dfc0c",
+  "NonlocalLensing.lean": "5c74229217ac23eb9ef3e200d3d1052a8d93b72be62da56f785a59b768d7062c",
+  "nonlocal_lensing_replay.sh": "8d0b66a83f83b02fba62a6364e53ccce186b00e6479937bae111640a8d701dfe",
+  "nonlocal_growth.py": "bfdb4d22e074e2115f13e7e8dfc8186d0d392d42d765c890abea736cf403f9de",
+  "nonlocal_growth_checks.py": "81e67fe9ca3644af58c1cf8a7b54a1970b2446c2e0eba886dafa11eb9953d180",
+  "nonlocal-growth-identities.json": "250faa8fc972553bf5cb7452f3c461175aec85835f5246a1b359456779e8d10e"
+ },
+ "runs": {
+  "reported": {
+   "start": "2026-12-09 21:34:41 UTC",
+   "identities_end": "2026-12-09 21:34:41 UTC",
+   "main_end": "2026-12-09 21:34:55 UTC",
+   "end": "2026-12-09 21:36:11 UTC"
+  },
+  "lean": {
+   "start": "2026-12-09 21:34:41 UTC",
+   "end": "2026-12-09 21:34:52 UTC",
+   "theorems": 3,
+   "axiom_lines": [
+    "'NonlocalLensing.lensing_sum' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalLensing.sigma_eq' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'NonlocalLensing.sigma_gt_one' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "pre_run_commits": [
+  "2b7b657cd0b995ef0c5efb491854e1b0f4d114a8"
+ ],
+ "pre_run_review": "no reviewer agents (multi-agent runs turned off 2026-12-09); independent mpmath check",
+ "data": "Planck 2018 parameter values; published lensing values of Planck 2018, KiDS-1000, DES Y3 and DES Y3 + KiDS-1000 as numbers; no Euclid or DESI data",
+ "paper": {
+  "whitepaper/mono-whitepaper.md": "0be73c3203090fa470922f88e6cfb6944115517f5d2d63d4ad4126e7615d6183",
+  "whitepaper/mono-whitepaper.pdf": "883431f175b741896a572a7228ac8adea82f9c0a1e34cf38aa5c7f090cd52d34",
+  "whitepaper/pdf/journal.typ": "3d56277fcf258cb13aadee13b084974bd8ff035b24c9d08f40f5f75c3ae4f839",
+  "verification/results/nonlocal-lensing-paper-audit.json": "2d158a40212b85e6d69d2245bb934f8a2f4493c410e405cfcf72c627a66fbc15"
+ },
+ "science_commit": "f91ee99a1ee625e9dde6823e999304055bb38835"
+}

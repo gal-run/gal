@@ -1,0 +1,7 @@
+# Blinded numerical challenge and decision
+
+Before examining the large-box velocity reconstruction, create a private, salted hash commitment to a signed velocity transfer. Draw a constant term and a direction in the quadratic and quartic terms, with a hidden projected amplitude between 1.25 and 2 times the archived external budget. The reduction reads the altered catalogue. Fit it before opening the answer. Use the actual particle sites and catalogue positions with a known periodic longitudinal velocity field on the large box. Compare cases with and without additional unresolved power above the science band.
+
+The reference test uses an independent dense Sahyadri velocity field and physically equivalent 200 h⁻¹ Mpc patches of the measured large-box particle sampling. Use three fixed, disjoint patches along the box diagonal. In each patch compare the independent sparse references with the existing dense field, with the same sampled halo positions and injected transfer.
+
+For each candidate estimator, report the signed z=2-node error projected onto B. The primary interpolation nodes are 0, 0.5, 1.0, 1.5, 2.0 and 2.255948088. Only the z=2 node changes. Hold the other nodes fixed in each comparison. A split or method change whose magnitude plus 1.96 times its paired internal error exceeds the full B budget fails this numerical test. A known-truth error of that size also fails. Results for the other epochs require those epochs to be measured.

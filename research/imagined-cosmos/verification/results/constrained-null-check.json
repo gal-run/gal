@@ -1,0 +1,49 @@
+{
+  "reference": "https://arxiv.org/html/2611.34924v1#S4.SS4",
+  "scope": "Numerical and rational checks of two displayed formulas of a preprint. The construction of the gravitational Hilbert space, the clock, and the heat-kernel determinant are inputs to these checks.",
+  "coefficient_log_area": "106/45",
+  "coefficient_log_length": "212/45",
+  "ensemble": "large Schwarzschild, fixed mass, angular momenta summed",
+  "rows": [
+    {
+      "scale": 0.75,
+      "modes": 200000,
+      "real": -0.6809585423647883,
+      "imag": -0.28862645204247817,
+      "direct_error": 1.1431782329810975e-11,
+      "summation_by_parts_bound": 2.2863600617381436e-11
+    },
+    {
+      "scale": 2.0,
+      "modes": 200000,
+      "real": 0.040517217506666224,
+      "imag": -0.12674489154509605,
+      "direct_error": 3.259110016306256e-12,
+      "summation_by_parts_bound": 6.518152452479672e-12
+    },
+    {
+      "scale": 7.0,
+      "modes": 200000,
+      "real": 0.012413706934701072,
+      "imag": -0.006571128917033252,
+      "direct_error": 8.958999234048433e-13,
+      "summation_by_parts_bound": 1.7917847186886729e-12
+    },
+    {
+      "scale": 20.0,
+      "modes": 200000,
+      "real": 0.0018629430427109209,
+      "imag": -0.0004128404986035208,
+      "direct_error": 3.1262887143290973e-13,
+      "summation_by_parts_bound": 6.252542400835229e-13
+    },
+    {
+      "scale": 100.0,
+      "modes": 200000,
+      "real": 8.068090701561643e-05,
+      "imag": -4.912028560994813e-06,
+      "direct_error": 6.250071989761798e-14,
+      "summation_by_parts_bound": 1.2500083334618066e-13
+    }
+  ]
+}

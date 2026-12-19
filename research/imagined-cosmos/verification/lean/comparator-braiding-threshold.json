@@ -1,0 +1,28 @@
+{
+ "challenge_module": "ChallengeBraidingThreshold",
+ "solution_module": "SolutionBraidingThreshold",
+ "theorem_names": [
+  "ImaginedCosmos.Census.BraidingThreshold.logarithmic_derivatives_and_kinetic",
+  "ImaginedCosmos.Census.BraidingThreshold.matched_friedmann_states",
+  "ImaginedCosmos.Census.BraidingThreshold.matched_dust_tangent",
+  "ImaginedCosmos.Census.BraidingThreshold.matched_quadratic_stability",
+  "ImaginedCosmos.Census.BraidingThreshold.sharp_hubble_threshold"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.BraidingThreshold.alpha",
+  "ImaginedCosmos.Census.BraidingThreshold.matter",
+  "ImaginedCosmos.Census.BraidingThreshold.velocity",
+  "ImaginedCosmos.Census.BraidingThreshold.hubbleRate",
+  "ImaginedCosmos.Census.BraidingThreshold.velocityRate"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

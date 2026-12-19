@@ -1,0 +1,32 @@
+{
+ "challenge_module": "ChallengeQcdLocalMatching",
+ "solution_module": "SolutionQcdLocalMatching",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdLocalMatching.transverse_polynomial_annihilates_momentum",
+  "ImaginedCosmos.Census.QcdLocalMatching.transverse_polynomial_trace",
+  "ImaginedCosmos.Census.QcdLocalMatching.transverse_polynomial_scaled_idempotence",
+  "ImaginedCosmos.Census.QcdLocalMatching.spin_two_contact_is_transverse",
+  "ImaginedCosmos.Census.QcdLocalMatching.spin_two_contact_has_zero_pair_trace",
+  "ImaginedCosmos.Census.QcdLocalMatching.spin_two_contact_contraction",
+  "ImaginedCosmos.Census.QcdLocalMatching.sharp_contact_shift_exact",
+  "ImaginedCosmos.Census.QcdLocalMatching.sharp_contact_can_set_any_unmatched_value",
+  "ImaginedCosmos.Census.QcdLocalMatching.two_cutoffs_cancel_same_contact"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdLocalMatching.transversePolynomial",
+  "ImaginedCosmos.Census.QcdLocalMatching.spinTwoContact",
+  "ImaginedCosmos.Census.QcdLocalMatching.sharpContactShift",
+  "ImaginedCosmos.Census.QcdLocalMatching.shiftedCutoff",
+  "ImaginedCosmos.Census.QcdLocalMatching.cutoffContrast"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

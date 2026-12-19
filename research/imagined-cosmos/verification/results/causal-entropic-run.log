@@ -1,0 +1,26 @@
+3ecb9b3d3cd8a172558363d7e812aca96108c1f908f5efc68fe3c9ee4497f8aa  causal_entropic.py
+02b65f4cf55ae8ca67fa8a289f706b21270986909290568402930f69fe3b457b  causal_entropic_identities.py
+c46648b22d8c70e73c4a818d1e175e7c9965c6e35180597ae8742fa436b13ec6  causal_entropic_checks.py
+8a91a91f9763abc4141ff9746249d74696dc082f2adb25788bc787f6164820e8  ../lean/CausalEntropic.lean
+1559d48b95e4f2979b95ec4a8fe9d53cd6d710046a78c0cb82188c54994191cd  ../scripts/causal_entropic_replay.sh
+python 3.12.3 numpy 2.5.5 scipy 1.18.1 sympy 1.14.0 mpmath 1.3.0
+START 2026-12-11 08:30:27 UTC
+P: {'N': ({'median': 1.601, 'lo': 1.312, 'hi': 2.841}, False), 'H': ({'median': 1.157, 'lo': 1.142, 'hi': 1.242}, True)}
+item 1: median 1.91e-123 band 2.027e-124 to 1.543e-122 q 0.4031 peak 4.063 Gyr t_L/peak 4.318
+item 2: {'MF17': ('q 0.3931', 'median 1.999e-123'), 'MD14_kroupa': ('q 0.3921', 'median 2.018e-123')} q at the paper's rho 0.4210
+table check worst 1.38e-08; warnings 0
+verdict: the published distribution is not reproduced; the observed value is typical under the Causal Entropic Principle (central 68%)
+main-rc=0
+MAIN-END 2026-12-11 08:31:54 UTC
+identities-rc=0
+IDENTITIES-END 2026-12-11 08:33:52 UTC
+identities: 8 of 8 as expected
+N median 8.96427e-123 q 0.229072 (240 s)
+H median 2.42931e-123 q 0.357274 (311 s)
+MD14 median 1.91018e-123 q 0.403045 (260 s)
+MF17 median 1.99921e-123 q 0.39306 (258 s)
+MD14_kroupa median 2.01839e-123 q 0.392126 (269 s)
+checks: 80 of 80 comparisons agree; 41 of 41 self-checks pass | all agree: True
+checks-rc=0
+END 2026-12-11 08:54:13 UTC
+ce-run-done

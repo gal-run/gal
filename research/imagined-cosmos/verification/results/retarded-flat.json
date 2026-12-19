@@ -1,0 +1,179 @@
+{
+  "convention": "Same V=0, mass, Newton coefficient, xi=-1 and local beta3 in matched flat and invariant near-critical de Sitter vacua.",
+  "flat_Jprime_0": "-0.001055428996274351785874",
+  "phase_space_threshold_in_mass_units": 4,
+  "same_physical_Omega_or_laplacian_squared_over_m_squared": "0.2857142857142857142857",
+  "de_sitter_minus_flat_at_vertex": "2.464410694338745912333e-122",
+  "zeta_flat_critical": "0.2916666666666666666667",
+  "spectral_controls": [
+    {
+      "z": "0",
+      "from_feynman": "0.0010554289962743517858737",
+      "from_phase_space": "0.0010554289962743517858737",
+      "difference": "0.0",
+      "spin_zero_trace": "0.0",
+      "spin_zero_from_published_dispersion": "0.0",
+      "spin_zero_difference": "0.0"
+    },
+    {
+      "z": "1e-60",
+      "from_feynman": "0.0010554289962743517858737",
+      "from_phase_space": "0.0010554289962743517858737",
+      "difference": "0.0",
+      "spin_zero_trace": "-1.266514795529222143048e-63",
+      "spin_zero_from_published_dispersion": "-1.266514795529222143048e-63",
+      "spin_zero_difference": "1.8557041e-170"
+    },
+    {
+      "z": ".01",
+      "from_feynman": "0.0010543750725254204036174",
+      "from_phase_space": "0.0010543750725254204036174",
+      "difference": "0.0",
+      "spin_zero_trace": "-0.00001220951816408828600318",
+      "spin_zero_from_published_dispersion": "-0.00001220951816408828600318",
+      "spin_zero_difference": "3.5191792e-170"
+    },
+    {
+      "z": ".2",
+      "from_feynman": "0.0010349041192196379596723",
+      "from_phase_space": "0.0010349041192196379596723",
+      "difference": "0.0",
+      "spin_zero_trace": "-0.00007449577605084603979721",
+      "spin_zero_from_published_dispersion": "-0.00007449577605084603979721",
+      "spin_zero_difference": "1.6560843e-170"
+    },
+    {
+      "z": "0.2857142857142857",
+      "from_feynman": "0.0010264489789990199775281",
+      "from_phase_space": "0.0010264489789990199775281",
+      "difference": "0.0",
+      "spin_zero_trace": "-1.759048327123919557585e-20",
+      "spin_zero_from_published_dispersion": "-1.759048327123919557585e-20",
+      "spin_zero_difference": "1.7978851e-169"
+    },
+    {
+      "z": "1",
+      "from_feynman": "0.0009628343411821440649507",
+      "from_phase_space": "0.0009628343411821440649507",
+      "difference": "0.0",
+      "spin_zero_trace": "0.002885429041024759956875",
+      "spin_zero_from_published_dispersion": "0.002885429041024759956875",
+      "spin_zero_difference": "5.2994698e-169"
+    },
+    {
+      "z": "16",
+      "from_feynman": "0.00048605159308870792579178",
+      "from_phase_space": "0.00048605159308870792579178",
+      "difference": "0.0",
+      "spin_zero_trace": "0.5094515546294769412477",
+      "spin_zero_from_published_dispersion": "0.5094515546294769412477",
+      "spin_zero_difference": "0.0"
+    },
+    {
+      "z": "10000",
+      "from_feynman": "0.0000045672944253730694673261",
+      "from_phase_space": "0.0000045672944253730694673261",
+      "difference": "0.0",
+      "spin_zero_trace": "1877.184974826711482046",
+      "spin_zero_from_published_dispersion": "1877.184974826711482046",
+      "spin_zero_difference": "2.7784484e-163"
+    }
+  ],
+  "coefficient_tests": [
+    {
+      "case": "zero",
+      "zeta": "0.0",
+      "flat_at_vertex": "1.0",
+      "de_sitter_at_vertex": "1.0",
+      "de_sitter_open_sign_bracket": true,
+      "flat_open_sign_bracket": false
+    },
+    {
+      "case": "below",
+      "zeta": "0.2625",
+      "flat_at_vertex": "0.1",
+      "de_sitter_at_vertex": "0.1",
+      "de_sitter_open_sign_bracket": true,
+      "flat_open_sign_bracket": false
+    },
+    {
+      "case": "flat equality",
+      "zeta": "0.291666666666666667",
+      "flat_at_vertex": "0.0",
+      "de_sitter_at_vertex": "2.46441069434e-122",
+      "de_sitter_open_sign_bracket": true,
+      "flat_open_sign_bracket": false
+    },
+    {
+      "case": "inside overlap",
+      "zeta": "0.291666666666666667",
+      "flat_at_vertex": "-1.23220534717e-122",
+      "de_sitter_at_vertex": "1.23220534717e-122",
+      "de_sitter_open_sign_bracket": true,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "1.851640199545102923133",
+      "flat_doubling_time_in_reference_Hubble_units": "0.3743422619201249303793"
+    },
+    {
+      "case": "curved equality",
+      "zeta": "0.291666666666666667",
+      "flat_at_vertex": "-2.46441069434e-122",
+      "de_sitter_at_vertex": "0.0",
+      "de_sitter_open_sign_bracket": false,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "1.851640199545102923133",
+      "flat_doubling_time_in_reference_Hubble_units": "0.3743422619201249303793"
+    },
+    {
+      "case": "above overlap",
+      "zeta": "0.291666666666666667",
+      "flat_at_vertex": "-4.92882138868e-122",
+      "de_sitter_at_vertex": "-2.46441069434e-122",
+      "de_sitter_open_sign_bracket": false,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "1.851640199545102923133",
+      "flat_doubling_time_in_reference_Hubble_units": "0.3743422619201249303793"
+    },
+    {
+      "case": "zeta one",
+      "zeta": "1.0",
+      "flat_at_vertex": "-2.42857142857",
+      "de_sitter_at_vertex": "-2.42857142857",
+      "de_sitter_open_sign_bracket": false,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "1.0",
+      "flat_doubling_time_in_reference_Hubble_units": "0.6931471805599453094172"
+    },
+    {
+      "case": "zeta ten",
+      "zeta": "10.0",
+      "flat_at_vertex": "-33.2857142857",
+      "de_sitter_at_vertex": "-33.2857142857",
+      "de_sitter_open_sign_bracket": false,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "0.3162277660168379331999",
+      "flat_doubling_time_in_reference_Hubble_units": "2.191923844293413002032"
+    },
+    {
+      "case": "zeta 1e120",
+      "zeta": "1.0e+120",
+      "flat_at_vertex": "-3.42857142857e+120",
+      "de_sitter_at_vertex": "-3.42857142857e+120",
+      "de_sitter_open_sign_bracket": false,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "1.0e-60",
+      "flat_doubling_time_in_reference_Hubble_units": "6.931471805599453094172e+59"
+    },
+    {
+      "case": "zeta 1e245",
+      "zeta": "1.0e+245",
+      "flat_at_vertex": "-3.42857142857e+245",
+      "de_sitter_at_vertex": "-3.42857142857e+245",
+      "de_sitter_open_sign_bracket": false,
+      "flat_open_sign_bracket": true,
+      "flat_growth_Omega_over_H": "3.162277660168379331999e-123",
+      "flat_doubling_time_in_reference_Hubble_units": "2.191923844293413002032e+122"
+    }
+  ],
+  "limitation": "At least one exact background is unstable; the disjunction alone does not prove that every positive coefficient destabilizes de Sitter. An arbitrarily slow flat mode need not be measurable."
+}

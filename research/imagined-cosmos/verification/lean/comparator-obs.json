@@ -1,0 +1,19 @@
+{
+ "challenge_module": "ChallengeObs",
+ "solution_module": "SolutionObs",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Obs.affine_family_realises_all",
+  "ImaginedCosmos.Census.Obs.affine_family_no_preferred_member"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

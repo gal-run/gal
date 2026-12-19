@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftFiniteProfile",
+ "solution_module": "SolutionGftFiniteProfile",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftFiniteProfile.largest_leg_shift_parity",
+  "ImaginedCosmos.Census.GftFiniteProfile.least_leg_shift_parity",
+  "ImaginedCosmos.Census.GftFiniteProfile.normalized_beta_offsets",
+  "ImaginedCosmos.Census.GftFiniteProfile.shifted_determinant_parity",
+  "ImaginedCosmos.Census.GftFiniteProfile.even_power_survives",
+  "ImaginedCosmos.Census.GftFiniteProfile.balanced_exact_square",
+  "ImaginedCosmos.Census.GftFiniteProfile.balanced_variance_gap",
+  "ImaginedCosmos.Census.GftFiniteProfile.balanced_variance_gap_positive"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

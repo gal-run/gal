@@ -1,0 +1,119 @@
+{
+  "bounce": {
+    "A": 1.7,
+    "B": 0.4,
+    "C": 0.13,
+    "D": 0.024,
+    "bounce_R": 21.546,
+    "proper_time_second_derivative_R": -880.951302,
+    "inferred_C": 0.13,
+    "inferred_D": 0.024
+  },
+  "rays": [
+    {
+      "example": "example 1",
+      "fixed_coordinate_cut": 0.3910114964199791,
+      "volume_ray": [
+        {
+          "fractional_half_width": 0.02,
+          "scale_at_zero": 0.9999775126359383,
+          "critical_cut": 0.3909885493680667,
+          "independent_reminimized_zero": 0.3909885493741949
+        },
+        {
+          "fractional_half_width": 0.04,
+          "scale_at_zero": 0.9999775134284065,
+          "critical_cut": 0.3909885493695787,
+          "independent_reminimized_zero": 0.390988549376376
+        }
+      ],
+      "reference_density_reduced_Planck_units": 7.161371624716398e-121,
+      "energy_over_reference": 2.7049708000475492e+101,
+      "cut_resolution_for_one_reference_energy": 1.4453599277379786e-102
+    },
+    {
+      "example": "example 2",
+      "fixed_coordinate_cut": 0.2831584836100761,
+      "volume_ray": [
+        {
+          "fractional_half_width": 0.02,
+          "scale_at_zero": 0.9999909876700425,
+          "critical_cut": 0.2831524498227874,
+          "independent_reminimized_zero": 0.2831524498261356
+        },
+        {
+          "fractional_half_width": 0.04,
+          "scale_at_zero": 0.9999909798508478,
+          "critical_cut": 0.2831524498232988,
+          "independent_reminimized_zero": 0.28315244982873083
+        }
+      ],
+      "reference_density_reduced_Planck_units": 7.161371624716398e-121,
+      "energy_over_reference": 2.3626095000700252e+100,
+      "cut_resolution_for_one_reference_energy": 1.1984477917740732e-101
+    },
+    {
+      "example": "example 3",
+      "fixed_coordinate_cut": 0.31060378836824054,
+      "volume_ray": [
+        {
+          "fractional_half_width": 0.02,
+          "scale_at_zero": 0.9999940621863891,
+          "critical_cut": 0.3105997485413351,
+          "independent_reminimized_zero": 0.31059974854124056
+        },
+        {
+          "fractional_half_width": 0.04,
+          "scale_at_zero": 0.9999940633089547,
+          "critical_cut": 0.31059974854380146,
+          "independent_reminimized_zero": 0.3105997485417646
+        }
+      ],
+      "reference_density_reduced_Planck_units": 7.161371624716398e-121,
+      "energy_over_reference": 6.958494210228522e+101,
+      "cut_resolution_for_one_reference_energy": 4.463547806633823e-103
+    },
+    {
+      "example": "example 4",
+      "fixed_coordinate_cut": 0.44054845657765695,
+      "volume_ray": [
+        {
+          "fractional_half_width": 0.02,
+          "scale_at_zero": 0.9999859438089895,
+          "critical_cut": 0.44053520723111805,
+          "independent_reminimized_zero": 0.4405352072298012
+        },
+        {
+          "fractional_half_width": 0.04,
+          "scale_at_zero": 0.9999859307831738,
+          "critical_cut": 0.4405352072319919,
+          "independent_reminimized_zero": 0.44053520722967804
+        }
+      ],
+      "reference_density_reduced_Planck_units": 7.161371624716398e-121,
+      "energy_over_reference": 3.268812583195273e+105,
+      "cut_resolution_for_one_reference_energy": 1.3476513414063302e-106
+    },
+    {
+      "example": "example 5",
+      "fixed_coordinate_cut": 0.6540461796697312,
+      "volume_ray": [
+        {
+          "fractional_half_width": 0.02,
+          "scale_at_zero": 0.9999131727088806,
+          "critical_cut": 0.6539126310280986,
+          "independent_reminimized_zero": 0.6539126310271248
+        },
+        {
+          "fractional_half_width": 0.04,
+          "scale_at_zero": 0.9999131616898588,
+          "critical_cut": 0.6539126310274914,
+          "independent_reminimized_zero": 0.6539126310273295
+        }
+      ],
+      "reference_density_reduced_Planck_units": 7.161371624716398e-121,
+      "energy_over_reference": 2.950174925534771e+105,
+      "cut_resolution_for_one_reference_energy": 2.2160728550794046e-106
+    }
+  ]
+}

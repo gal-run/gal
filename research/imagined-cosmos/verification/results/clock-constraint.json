@@ -1,0 +1,38 @@
+{
+  "regular": {
+    "F_second": -1.1562512663667823,
+    "quartic_shear_coefficient": 0.04804799542414719,
+    "constraint_relative": 1.8477400506899636e-13,
+    "eliminated_action_relative": 1.4977971141672795e-13,
+    "dimensionless_shear_squared": 1.3838788244937134e-13,
+    "dimensionless_bare_density": 1.3001468966965815,
+    "higher_lapse": [
+      -6.085217643118941,
+      191.5509313313056
+    ]
+  },
+  "bridge": {
+    "F_second": 21.809571041252113,
+    "quartic_shear_coefficient": -0.002547301615904044,
+    "constraint_relative": 1.2496330039128716e-14,
+    "eliminated_action_relative": 8.302681060372914e-15,
+    "dimensionless_shear_squared": 2.768187344152344e-15,
+    "dimensionless_bare_density": 1.3001582045487183,
+    "higher_lapse": [
+      -12970.69806392292,
+      11649833.950754855
+    ]
+  },
+  "cold": {
+    "F_second": 2322574.615394438,
+    "quartic_shear_coefficient": -2.3919815185838786e-08,
+    "constraint_relative": 1.0763925932704049e-19,
+    "eliminated_action_relative": 7.175950356943355e-20,
+    "dimensionless_shear_squared": 2.7682002036835396e-20,
+    "dimensionless_bare_density": 1.3001585430027922,
+    "higher_lapse": [
+      -125853076690322.22,
+      1.1365965211866984e+22
+    ]
+  }
+}

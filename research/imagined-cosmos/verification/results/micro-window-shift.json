@@ -1,0 +1,152 @@
+{
+  "central_difference_relative_errors": [
+    [
+      0.00045023524108245283,
+      -2.8964947723086887e-05,
+      0.00010647811052955092,
+      3.4248236134182264e-05
+    ],
+    [
+      4.497338931264139e-06,
+      -2.895130670754753e-07,
+      1.0636133476182863e-06,
+      3.4202848864239854e-07
+    ],
+    [
+      4.49826100812345e-08,
+      -2.893886241750465e-09,
+      1.0637810632374567e-08,
+      3.421783079105012e-09
+    ],
+    [
+      6.296769772262678e-10,
+      -3.855071817326916e-11,
+      1.0793144156195922e-10,
+      3.076872090446159e-11
+    ]
+  ],
+  "cubic_coupling_eV": -3.071128194931952e-90,
+  "density_step_ratios": [
+    0.1,
+    0.01,
+    0.001,
+    0.0001
+  ],
+  "direct_mpf_polylog_derivatives": [
+    363181097.31338704,
+    0.9999999999999998,
+    1.0628610483868601,
+    1.0314305241934298
+  ],
+  "independent_critical_radii": [
+    {
+      "critical_radius_um": 4.49755804272863,
+      "relative_error": 3.3306690738754696e-16,
+      "spectrum": "measured_normal"
+    },
+    {
+      "critical_radius_um": 2.269343723454069,
+      "relative_error": 3.3306690738754696e-16,
+      "spectrum": "measured_inverted"
+    }
+  ],
+  "max_relative_mpf_error": 2.220446049250313e-16,
+  "radion_mass_eV": 2.4883346349584546e-32,
+  "reference_radius_um": 3.307164920925838,
+  "response": {
+    "Einstein_eV4": 1.0,
+    "log_radius": 363181097.3133869,
+    "matter_rod_eV4": 1.06286104838686,
+    "tidal_times_3MP0sq_eV4": 1.0314305241934298
+  },
+  "rho_eV4": 8.654229095604253e-11,
+  "shifted": [
+    {
+      "Einstein_eV4": 7.786110707448313e-11,
+      "MPJ_squared_ratio": 0.9969136557417752,
+      "delta_T_eV4": -8.654229095604253e-12,
+      "log_radius": -0.003091116841083919,
+      "matter_rod_eV4": 7.738123638056761e-11,
+      "radius_um": 3.296957871461136,
+      "tidal_times_3MP0sq_eV4": 7.762080089372477e-11
+    },
+    {
+      "Einstein_eV4": 8.567659628960098e-11,
+      "MPJ_squared_ratio": 0.9996862756264684,
+      "delta_T_eV4": -8.654229095604253e-13,
+      "log_radius": -0.0003137735953178689,
+      "matter_rod_eV4": 8.562284704915256e-11,
+      "radius_um": 3.306127382682855,
+      "tidal_times_3MP0sq_eV4": 8.564971745310371e-11
+    },
+    {
+      "Einstein_eV4": 8.645574594526726e-11,
+      "MPJ_squared_ratio": 0.9999685752987161,
+      "delta_T_eV4": -8.654229095604253e-14,
+      "log_radius": -3.142519505019167e-05,
+      "matter_rod_eV4": 8.645031233866211e-11,
+      "radius_um": 3.3070609942561013,
+      "tidal_times_3MP0sq_eV4": 8.645302909927665e-11
+    },
+    {
+      "Einstein_eV4": 8.65336366997464e-11,
+      "MPJ_squared_ratio": 0.9999968570058239,
+      "delta_T_eV4": -8.654229095604253e-15,
+      "log_radius": -3.1429991153583785e-06,
+      "matter_rod_eV4": 8.653309275116884e-11,
+      "radius_um": 3.307154526525752,
+      "tidal_times_3MP0sq_eV4": 8.65333647250302e-11
+    },
+    {
+      "Einstein_eV4": 8.654229095604307e-11,
+      "MPJ_squared_ratio": 1.0000000000000002,
+      "delta_T_eV4": 0.0,
+      "log_radius": 2.2204460492503128e-16,
+      "matter_rod_eV4": 8.654229095604311e-11,
+      "radius_um": 3.307164920925839,
+      "tidal_times_3MP0sq_eV4": 8.654229095604308e-11
+    },
+    {
+      "Einstein_eV4": 8.655094515793694e-11,
+      "MPJ_squared_ratio": 1.0000031431106668,
+      "delta_T_eV4": 8.654229095604253e-15,
+      "log_radius": 3.143105727285822e-06,
+      "matter_rod_eV4": 8.655148923718989e-11,
+      "radius_um": 3.307175315711178,
+      "tidal_times_3MP0sq_eV4": 8.655121719713589e-11
+    },
+    {
+      "Einstein_eV4": 8.662883052667846e-11,
+      "MPJ_squared_ratio": 1.000031436350276,
+      "delta_T_eV4": 8.654229095604253e-14,
+      "log_radius": 3.143585616432222e-05,
+      "matter_rod_eV4": 8.663427720080977e-11,
+      "radius_um": 3.307268886120713,
+      "tidal_times_3MP0sq_eV4": 8.66315538209389e-11
+    },
+    {
+      "Einstein_eV4": 8.740744160761935e-11,
+      "MPJ_squared_ratio": 1.0003148892828502,
+      "delta_T_eV4": 8.654229095604253e-13,
+      "log_radius": 0.0003148397156251313,
+      "matter_rod_eV4": 8.746249760773417e-11,
+      "radius_um": 3.308206311716056,
+      "tidal_times_3MP0sq_eV4": 8.743496527422294e-11
+    },
+    {
+      "Einstein_eV4": 9.516906392710496e-11,
+      "MPJ_squared_ratio": 1.0032029366987552,
+      "delta_T_eV4": 8.654229095604253e-12,
+      "log_radius": 0.0031978182235295814,
+      "matter_rod_eV4": 9.577968122270731e-11,
+      "radius_um": 3.3177575608199072,
+      "tidal_times_3MP0sq_eV4": 9.547388441454326e-11
+    }
+  ],
+  "third_identity_eV4": [
+    -6.493693892539927e-08,
+    -6.493693892539928e-08
+  ],
+  "tidal_eV2": 4.865295265178981e-66,
+  "units": "Geodesic deviation in de Sitter: D\u00b2xi/dtau\u00b2=H_J\u00b2 xi with H_J\u00b2=V_J/(3MPJ\u00b2), in induced rods at the stationary radius."
+}

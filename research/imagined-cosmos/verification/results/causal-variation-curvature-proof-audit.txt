@@ -1,0 +1,13 @@
+START 2026-12-04 23:55:27 UTC
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+6fe69203233890399e96af045e78895ec5db4155ae61afe0d9b4f8e2d67c1fa1  CausalVariationCurvature.lean
+replaying CausalVariationCurvature
+'CausalVariationCurvature.weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalVariationCurvature.curvature_negative' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalVariationCurvature.curvature_linear' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalVariationCurvature.curvature_monotone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalVariationCurvature.matter_only' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.
+lean-rc=0
+END 2026-12-04 23:55:38 UTC
+cv-lean-done

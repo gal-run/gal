@@ -1,0 +1,394 @@
+{
+  "modes": [
+    {
+      "k": 0.03,
+      "p": 0.4,
+      "T": 2.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -125.42458095044287,
+      "mode_tangent": -125.42458095028472,
+      "two_nonlinear_runs": -125.4245809569454,
+      "covariance_tangent": -125.42458095031138,
+      "covariance_kinetic_tangent": -394907.51466440526,
+      "wronskian_error": 8.201217482906031e-13,
+      "maximum_difference": 6.502531846308557e-09
+    },
+    {
+      "k": 0.03,
+      "p": 0.4,
+      "T": 4.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -206.97361032304548,
+      "mode_tangent": -206.97361032247122,
+      "two_nonlinear_runs": -206.97361033654713,
+      "covariance_tangent": -206.97361032242287,
+      "covariance_kinetic_tangent": -525904.2042112572,
+      "wronskian_error": 1.1224354778960333e-12,
+      "maximum_difference": 1.3501647799785133e-08
+    },
+    {
+      "k": 0.6,
+      "p": 0.4,
+      "T": 2.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.7367074937287458,
+      "mode_tangent": -0.7367074937280895,
+      "two_nonlinear_runs": -0.736707493703692,
+      "covariance_tangent": -0.7367074937287147,
+      "covariance_kinetic_tangent": -4.189209133437769,
+      "wronskian_error": 1.1861622795095172e-12,
+      "maximum_difference": 2.5053736862901133e-11
+    },
+    {
+      "k": 0.6,
+      "p": 0.4,
+      "T": 4.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.7522723107546944,
+      "mode_tangent": -0.752272310751157,
+      "two_nonlinear_runs": -0.7522723107666883,
+      "covariance_tangent": -0.7522723107552839,
+      "covariance_kinetic_tangent": -4.218162454169826,
+      "wronskian_error": 1.3534728893205283e-12,
+      "maximum_difference": 1.1993961379630491e-11
+    },
+    {
+      "k": 2.0,
+      "p": 0.4,
+      "T": 2.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.06436922202512954,
+      "mode_tangent": -0.06436922202492458,
+      "two_nonlinear_runs": -0.06436922208308271,
+      "covariance_tangent": -0.06436922202544826,
+      "covariance_kinetic_tangent": 0.08021003924584115,
+      "wronskian_error": 5.193623309196482e-13,
+      "maximum_difference": 5.7953170040647706e-11
+    },
+    {
+      "k": 2.0,
+      "p": 0.4,
+      "T": 4.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.06495163422516709,
+      "mode_tangent": -0.06495163422409611,
+      "two_nonlinear_runs": -0.06495163427100437,
+      "covariance_tangent": -0.06495163422598701,
+      "covariance_kinetic_tangent": 0.08098759617670098,
+      "wronskian_error": 8.871570145174701e-12,
+      "maximum_difference": 4.5837278417337757e-11
+    },
+    {
+      "k": 0.03,
+      "p": 0.8,
+      "T": 2.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -84.59185436392448,
+      "mode_tangent": -84.59185436388871,
+      "two_nonlinear_runs": -84.59185436322514,
+      "covariance_tangent": -84.59185436388942,
+      "covariance_kinetic_tangent": -307486.92882216495,
+      "wronskian_error": 8.197886813832156e-13,
+      "maximum_difference": 6.99344582244521e-10
+    },
+    {
+      "k": 0.03,
+      "p": 0.8,
+      "T": 4.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -110.80426618858358,
+      "mode_tangent": -110.80426618837599,
+      "two_nonlinear_runs": -110.80426617908755,
+      "covariance_tangent": -110.80426618834314,
+      "covariance_kinetic_tangent": -349625.9601140043,
+      "wronskian_error": 1.1218803663837207e-12,
+      "maximum_difference": 9.496034181211144e-09
+    },
+    {
+      "k": 0.6,
+      "p": 0.8,
+      "T": 2.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.5704495880819512,
+      "mode_tangent": -0.570449588081156,
+      "two_nonlinear_runs": -0.5704495880665128,
+      "covariance_tangent": -0.5704495880818252,
+      "covariance_kinetic_tangent": -3.647266658252865,
+      "wronskian_error": 1.184830011879967e-12,
+      "maximum_difference": 1.543842831353004e-11
+    },
+    {
+      "k": 0.6,
+      "p": 0.8,
+      "T": 4.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.5773166266037295,
+      "mode_tangent": -0.5773166266006565,
+      "two_nonlinear_runs": -0.5773166267597496,
+      "covariance_tangent": -0.5773166266042632,
+      "covariance_kinetic_tangent": -3.660423848416687,
+      "wronskian_error": 1.3553602684623911e-12,
+      "maximum_difference": 1.560200857397831e-10
+    },
+    {
+      "k": 2.0,
+      "p": 0.8,
+      "T": 2.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.05939586613027769,
+      "mode_tangent": -0.05939586613008413,
+      "two_nonlinear_runs": -0.05939586611436453,
+      "covariance_tangent": -0.05939586613053606,
+      "covariance_kinetic_tangent": 0.07272282670269238,
+      "wronskian_error": 5.188072194073357e-13,
+      "maximum_difference": 1.5913159678859756e-11
+    },
+    {
+      "k": 2.0,
+      "p": 0.8,
+      "T": 4.0,
+      "scaling_dimension": 0.15,
+      "retarded_green": -0.05965735260520278,
+      "mode_tangent": -0.059657352604201686,
+      "two_nonlinear_runs": -0.05965735261903581,
+      "covariance_tangent": -0.05965735260614062,
+      "covariance_kinetic_tangent": 0.07307106427710867,
+      "wronskian_error": 8.867351297681125e-12,
+      "maximum_difference": 1.3833031942134255e-11
+    },
+    {
+      "k": 0.03,
+      "p": 0.4,
+      "T": 2.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.7019028323276223,
+      "mode_tangent": -0.7019028323260224,
+      "two_nonlinear_runs": -0.7019028310115137,
+      "covariance_tangent": -0.7019028323255828,
+      "covariance_kinetic_tangent": 1.403805664651161,
+      "wronskian_error": 2.220446049250313e-16,
+      "maximum_difference": 1.3161085554713736e-09
+    },
+    {
+      "k": 0.03,
+      "p": 0.4,
+      "T": 4.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -1.1257801506844747,
+      "mode_tangent": -1.1257801506833114,
+      "two_nonlinear_runs": -1.1257801651246013,
+      "covariance_tangent": -1.1257801506829899,
+      "covariance_kinetic_tangent": 2.2515603013659806,
+      "wronskian_error": 2.4580337765200966e-13,
+      "maximum_difference": 1.444012664997274e-08
+    },
+    {
+      "k": 0.6,
+      "p": 0.4,
+      "T": 2.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.22307758526687554,
+      "mode_tangent": -0.22307758526640703,
+      "two_nonlinear_runs": -0.22307758105605255,
+      "covariance_tangent": -0.22307758526670415,
+      "covariance_kinetic_tangent": 0.4461551705334083,
+      "wronskian_error": 3.93574062229618e-13,
+      "maximum_difference": 4.2108229958426335e-09
+    },
+    {
+      "k": 0.6,
+      "p": 0.4,
+      "T": 4.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.22535491740611266,
+      "mode_tangent": -0.2253549174047396,
+      "two_nonlinear_runs": -0.22535491338293576,
+      "covariance_tangent": -0.22535491740530023,
+      "covariance_kinetic_tangent": 0.45070983481060056,
+      "wronskian_error": 3.1163960301228144e-12,
+      "maximum_difference": 4.023176902734349e-09
+    },
+    {
+      "k": 2.0,
+      "p": 0.4,
+      "T": 2.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.04594593876281326,
+      "mode_tangent": -0.045945938762635155,
+      "two_nonlinear_runs": -0.04594593880635766,
+      "covariance_tangent": -0.04594593876277958,
+      "covariance_kinetic_tangent": 0.09189187752555912,
+      "wronskian_error": 1.2119194536808209e-12,
+      "maximum_difference": 4.3544397254624556e-11
+    },
+    {
+      "k": 2.0,
+      "p": 0.4,
+      "T": 4.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.046424387146754474,
+      "mode_tangent": -0.0464243871459551,
+      "two_nonlinear_runs": -0.0464243872719261,
+      "covariance_tangent": -0.0464243871455321,
+      "covariance_kinetic_tangent": 0.09284877429106415,
+      "wronskian_error": 1.0273781825276274e-11,
+      "maximum_difference": 1.251716230665778e-10
+    },
+    {
+      "k": 0.03,
+      "p": 0.8,
+      "T": 2.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.45520432947357203,
+      "mode_tangent": -0.45520432947260786,
+      "two_nonlinear_runs": -0.4552043277455952,
+      "covariance_tangent": -0.45520432947240896,
+      "covariance_kinetic_tangent": 0.9104086589448142,
+      "wronskian_error": 2.220446049250313e-16,
+      "maximum_difference": 1.7279768171896137e-09
+    },
+    {
+      "k": 0.03,
+      "p": 0.8,
+      "T": 4.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.6020755254569641,
+      "mode_tangent": -0.6020755254561929,
+      "two_nonlinear_runs": -0.6020755419125501,
+      "covariance_tangent": -0.6020755254561097,
+      "covariance_kinetic_tangent": 1.2041510509122204,
+      "wronskian_error": 2.057243264630415e-13,
+      "maximum_difference": 1.6455586004937572e-08
+    },
+    {
+      "k": 0.6,
+      "p": 0.8,
+      "T": 2.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.1812555969832324,
+      "mode_tangent": -0.18125559698298582,
+      "two_nonlinear_runs": -0.18125559012177603,
+      "covariance_tangent": -0.18125559698297977,
+      "covariance_kinetic_tangent": 0.3625111939659593,
+      "wronskian_error": 4.0956127378422025e-13,
+      "maximum_difference": 6.86145637529556e-09
+    },
+    {
+      "k": 0.6,
+      "p": 0.8,
+      "T": 4.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.1823482327126315,
+      "mode_tangent": -0.18234823271156048,
+      "two_nonlinear_runs": -0.18234822589668906,
+      "covariance_tangent": -0.182348232711837,
+      "covariance_kinetic_tangent": 0.3646964654236741,
+      "wronskian_error": 3.1264990596469033e-12,
+      "maximum_difference": 6.815942449334145e-09
+    },
+    {
+      "k": 2.0,
+      "p": 0.8,
+      "T": 2.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.042982790512448715,
+      "mode_tangent": -0.042982790512280114,
+      "two_nonlinear_runs": -0.04298279047687536,
+      "covariance_tangent": -0.04298279051243321,
+      "covariance_kinetic_tangent": 0.08596558102486636,
+      "wronskian_error": 1.212807632100521e-12,
+      "maximum_difference": 3.5573356760298935e-11
+    },
+    {
+      "k": 2.0,
+      "p": 0.8,
+      "T": 4.0,
+      "scaling_dimension": 1.0,
+      "retarded_green": -0.04319919486152687,
+      "mode_tangent": -0.043199194860767044,
+      "two_nonlinear_runs": -0.043199194987852955,
+      "covariance_tangent": -0.04319919486048885,
+      "covariance_kinetic_tangent": 0.08639838972097703,
+      "wronskian_error": 1.0268674799362998e-11,
+      "maximum_difference": 1.2632608847873428e-10
+    }
+  ],
+  "conformal_noninteger": [
+    {
+      "p": ".125",
+      "L": 0.390625,
+      "time_integral": -0.0009829660762036274,
+      "spectral": -0.0009829660762036296,
+      "absolute_difference": 2.071124222712845e-18
+    },
+    {
+      "p": ".4",
+      "L": 1.36,
+      "time_integral": -0.0029144637572394976,
+      "spectral": -0.0029144637572395046,
+      "absolute_difference": 6.805809411399424e-18
+    },
+    {
+      "p": ".791287847",
+      "L": 2.9999999978098955,
+      "time_integral": -0.005243676170700636,
+      "spectral": -0.005243676170700647,
+      "absolute_difference": 1.1186646187581256e-17
+    },
+    {
+      "p": ".884",
+      "L": 3.433456,
+      "time_integral": -0.005738816175607822,
+      "spectral": -0.005738816175607835,
+      "absolute_difference": 1.3040683031403594e-17
+    },
+    {
+      "p": "1",
+      "L": 4.0,
+      "time_integral": -0.006332573977646111,
+      "spectral": -0.006332573977646125,
+      "absolute_difference": 1.4125680925279422e-17
+    },
+    {
+      "p": "2",
+      "L": 10.0,
+      "time_integral": -0.010554289962743518,
+      "spectral": -0.01055428996274354,
+      "absolute_difference": 2.2964560383473433e-17
+    },
+    {
+      "p": "3.5",
+      "L": 22.75,
+      "time_integral": -0.01505010693934354,
+      "spectral": -0.01505010693934357,
+      "absolute_difference": 3.065396569363753e-17
+    }
+  ],
+  "late_comparison_finite_history": [
+    {
+      "past_efolds": 1,
+      "slow_atom_static_fraction": "4.12649462687e-123",
+      "slow_atom_fraction_at_growth": "0.433138291094",
+      "variance_prepared_from_empty_IR_band": "6.03939993165e-123"
+    },
+    {
+      "past_efolds": 4,
+      "slow_atom_static_fraction": "2.21444787852e-122",
+      "slow_atom_fraction_at_growth": "0.946659489955",
+      "variance_prepared_from_empty_IR_band": "2.41575997266e-122"
+    },
+    {
+      "past_efolds": 10,
+      "slow_atom_static_fraction": "5.8380866006e-122",
+      "slow_atom_fraction_at_growth": "0.999537463461",
+      "variance_prepared_from_empty_IR_band": "6.03939993165e-122"
+    },
+    {
+      "past_efolds": 60,
+      "slow_atom_static_fraction": "3.60350862589e-121",
+      "slow_atom_fraction_at_growth": "1.0",
+      "variance_prepared_from_empty_IR_band": "3.62363995899e-121"
+    }
+  ],
+  "scope": "Finite individual free modes use a mass insertion. A previously prepared invariant covariance and a state prepared over T e-folds have different infrared amplitudes."
+}

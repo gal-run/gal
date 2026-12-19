@@ -1,0 +1,113 @@
+{
+  "papers": [
+    {
+      "doi": "10.1016/j.physletb.2019.134912",
+      "title": "Semi-classical gravity in de Sitter spacetime and the cosmological constant",
+      "journal": "Physics Letters B",
+      "date": [
+        2019,
+        10
+      ],
+      "pdf": "https://scoap3-prod-backend.s3.cern.ch/media/files/49576/10.1016/j.physletb.2019.134912.pdf",
+      "sha256": "aa1a65290261dbfe4a0aa352fe5869697b2e520cac0b430d2f341473a770782b",
+      "pages": 6,
+      "pages_with_terms": {
+        "4.89707": [
+          1,
+          4
+        ],
+        "9.23706": [
+          4
+        ]
+      }
+    },
+    {
+      "doi": "10.1007/s00023-023-01315-z",
+      "title": "Cosmological de Sitter Solutions of the Semiclassical Einstein Equation",
+      "journal": "Annales Henri Poincar\u00e9",
+      "date": [
+        2023,
+        5,
+        9
+      ],
+      "pdf": "https://arxiv.org/pdf/2206.07774",
+      "sha256": "954b55e2983427ab505a5a063e89e96279d2f22967d0732317014b454877ee71",
+      "pages": 82,
+      "pages_with_terms": {
+        "back-reaction": [
+          3,
+          4
+        ],
+        "digamma": [
+          11,
+          14,
+          19,
+          78
+        ]
+      }
+    },
+    {
+      "doi": "10.1103/PhysRevLett.131.251802",
+      "title": "Combined Measurement of the Higgs Boson Mass from the \n<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:mi>H</mml:mi><mml:mo stretchy=\"false\">\u2192</mml:mo><mml:mi>\u03b3</mml:mi><mml:mi>\u03b3</mml:mi></mml:mrow></mml:math>\n and \n<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:mi>H</mml:mi><mml:mo stretchy=\"false\">\u2192</mml:mo><mml:mi>Z</mml:mi><mml:msup><mml:mrow><mml:mi>Z</mml:mi></mml:mrow><mml:mrow><mml:mo>*</mml:mo></mml:mrow></mml:msup><mml:mo stretchy=\"false\">\u2192</mml:mo><mml:mn>4</mml:mn><mml:mo>\u2113</mml:mo></mml:mrow></mml:math>\n Decay Channels with the ATLAS Detector Using \n<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mrow><mml:msqrt><mml:mrow><mml:mi>s</mml:mi></mml:mrow></mml:msqrt><mml:mo>=</mml:mo><mml:mn>7</mml:mn></mml:mrow></mml:math>\n, 8, and 13\u00a0TeV \n<mml:math xmlns:mml=\"http://www.w3.org/1998/Math/MathML\" display=\"inline\"><mml:mi>p</mml:mi><mml:mi>p</mml:mi></mml:math>\n Collision Data",
+      "journal": "Physical Review Letters",
+      "date": [
+        2023,
+        12,
+        21
+      ]
+    },
+    {
+      "doi": "10.1103/RevModPhys.97.025002",
+      "title": "CODATA recommended values of the fundamental physical constants: 2022",
+      "journal": "Reviews of Modern Physics",
+      "date": [
+        2025,
+        4,
+        30
+      ]
+    },
+    {
+      "doi": "10.1051/0004-6361/201833910",
+      "title": "<i>Planck</i>\n                    2018 results",
+      "journal": "Astronomy &amp; Astrophysics",
+      "date": [
+        2020,
+        9
+      ]
+    },
+    {
+      "doi": "10.1098/rspa.1978.0060",
+      "title": "Quantum field theory in de Sitter space: renormalization by point-splitting",
+      "journal": "Proceedings of the Royal Society of London. A. Mathematical and Physical Sciences",
+      "date": [
+        1978,
+        3,
+        21
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevD.70.044037",
+      "title": "de Sitter attractors in generalized gravity",
+      "journal": "Physical Review D",
+      "date": [
+        2004,
+        8,
+        25
+      ]
+    },
+    {
+      "doi": "10.1103/PhysRevLett.108.051101",
+      "title": "General Second-Order Scalar-Tensor Theory and Self-Tuning",
+      "journal": "Physical Review Letters",
+      "date": [
+        2012,
+        1,
+        30
+      ]
+    }
+  ],
+  "identities": [
+    "https://dlmf.nist.gov/5.9",
+    "https://dlmf.nist.gov/5.11#ii"
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "assumptions": "H0=69, omega_b=0.0223, omega_nu=0.000644 in matter accounting, 0.06 eV massive neutrino and smooth canonical scalar in CAMB. Fixed parameter spot check.",
+  "camb_version": "1.6.5",
+  "checked_redshifts": [
+    0.35,
+    0.1
+  ],
+  "max_absolute_relative_difference": 0.000372207610566222,
+  "rows": [
+    {
+      "beta": 0.0,
+      "boltzmann": 1.0860529401141106,
+      "fluid": 1.0856487029443223,
+      "omega_m": 0.27,
+      "relative_difference": -0.000372207610566222
+    },
+    {
+      "beta": 0.25,
+      "boltzmann": 1.0732396252978778,
+      "fluid": 1.0728520587085357,
+      "omega_m": 0.27,
+      "relative_difference": -0.00036111841214814255
+    },
+    {
+      "beta": 0.5,
+      "boltzmann": 1.0620280363917365,
+      "fluid": 1.061655129874567,
+      "omega_m": 0.27,
+      "relative_difference": -0.00035112681058457884
+    },
+    {
+      "beta": 0.0,
+      "boltzmann": 1.0594650407061281,
+      "fluid": 1.0590965945253694,
+      "omega_m": 0.31,
+      "relative_difference": -0.0003477662467400444
+    },
+    {
+      "beta": 0.25,
+      "boltzmann": 1.0489710376307704,
+      "fluid": 1.0486167575910603,
+      "omega_m": 0.31,
+      "relative_difference": -0.00033774053524893155
+    },
+    {
+      "beta": 0.5,
+      "boltzmann": 1.0396960526156802,
+      "fluid": 1.03935433954154,
+      "omega_m": 0.31,
+      "relative_difference": -0.00032866631866146356
+    },
+    {
+      "beta": 0.0,
+      "boltzmann": 1.0353610189665168,
+      "fluid": 1.0350213551137304,
+      "omega_m": 0.35,
+      "relative_difference": -0.0003280632036208875
+    },
+    {
+      "beta": 0.25,
+      "boltzmann": 1.0268003343432646,
+      "fluid": 1.026472837942613,
+      "omega_m": 0.35,
+      "relative_difference": -0.00031894847488644906
+    },
+    {
+      "beta": 0.5,
+      "boltzmann": 1.0191628474772616,
+      "fluid": 1.0188462035801924,
+      "omega_m": 0.35,
+      "relative_difference": -0.0003106901883767055
+    }
+  ]
+}

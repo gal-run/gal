@@ -1,0 +1,34 @@
+{
+ "challenge_module": "ChallengeGftDufloVolume",
+ "solution_module": "SolutionGftDufloVolume",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftDufloVolume.single_alternating_contraction",
+  "ImaginedCosmos.Census.GftDufloVolume.double_commutator_alternating_contraction",
+  "ImaginedCosmos.Census.GftDufloVolume.closure_reduces_duflo_square_defect",
+  "ImaginedCosmos.Census.GftDufloVolume.spin_half_duflo_square_value",
+  "ImaginedCosmos.Census.GftDufloVolume.spin_one_zero_volume_defect_negative",
+  "ImaginedCosmos.Census.GftDufloVolume.spin_one_even_block_determinant_negative",
+  "ImaginedCosmos.Census.GftDufloVolume.left_endpoint_squared_ratio_bounds",
+  "ImaginedCosmos.Census.GftDufloVolume.dual_area_is_duflo_shifted_radius",
+  "ImaginedCosmos.Census.GftDufloVolume.shifted_four_face_rates_stay_positive",
+  "ImaginedCosmos.Census.GftDufloVolume.compressed_nondegenerate_volume_stays_positive",
+  "ImaginedCosmos.Census.GftDufloVolume.orthogonal_flux_fresnel_star_defect",
+  "ImaginedCosmos.Census.GftDufloVolume.zero_clock_momentum_star_defect_nonzero"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.GftDufloVolume.alternatingSymbol",
+  "ImaginedCosmos.Census.GftDufloVolume.identitySymbol",
+  "ImaginedCosmos.Census.GftDufloVolume.closureDefect",
+  "ImaginedCosmos.Census.GftDufloVolume.rawDefect"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

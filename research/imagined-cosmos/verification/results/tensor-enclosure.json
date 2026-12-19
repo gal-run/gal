@@ -1,0 +1,41 @@
+{
+  "bounds": [
+    {
+      "uniform_nonlocal_inverse_bound": "[2.19094e-122 +/- 5.91e-128]",
+      "positive_J_lower": "[2.87364e-7 +/- 6.71e-13]",
+      "uniform_J_upper": "[0.00058191 +/- 3.46e-9]",
+      "matched_mass_squared_over_H2_above_one_minus": "[2.00000000000000e-122 +/- 3e-141]",
+      "matched_mass_squared_over_H2_strictly_below_one": true,
+      "state": "nominal",
+      "source": "0",
+      "delta": "[9.059099897501176e-123 +/- 2.61e-139]",
+      "kappa": "[2.38425952582095378e-121 +/- 7.35e-140]",
+      "static_wick_over_M2_at_zero_source": "[1.000000000000000 +/- 1e-20]",
+      "ward_at_zero_contact": "[2.000000000000000000000000000 +/- 1e-32]",
+      "zeta_endpoint_changes_sign": "[0.500000000000000000000 +/- 1e-26]",
+      "endpoint_at_zeta_one": "[-2.00000000000000000000 +/- 3e-25]",
+      "previous_scalar_bound": "[3.8635184947738850e+122 +/- 4.35e+105]",
+      "certified_negative_at_and_above_zeta_one": true,
+      "arb_precision_bits": 1856
+    },
+    {
+      "uniform_nonlocal_inverse_bound": "[7.6577e-7 +/- 6.11e-12]",
+      "positive_J_lower": "[2.87364e-7 +/- 6.46e-13]",
+      "uniform_J_upper": "[0.00058191 +/- 3.40e-9]",
+      "matched_mass_squared_over_H2_above_one_minus": "[5.00000000000000e-7 +/- 3e-26]",
+      "matched_mass_squared_over_H2_strictly_below_one": true,
+      "state": "one percent Planck mass",
+      "source": "0",
+      "delta": "[3.166287955307921e-7 +/- 3.09e-25]",
+      "kappa": "[8.33333311345223113e-6 +/- 2.44e-24]",
+      "static_wick_over_M2_at_zero_source": "[1.000000404287910 +/- 4.33e-16]",
+      "ward_at_zero_contact": "[2.0000007 +/- 5.74e-8]",
+      "zeta_endpoint_changes_sign": "[0.50000016 +/- 5.52e-9]",
+      "endpoint_at_zeta_one": "[-1.9999993 +/- 5.74e-8]",
+      "previous_scalar_bound": "10.000000000000000",
+      "certified_negative_at_and_above_zeta_one": true,
+      "arb_precision_bits": 1856
+    }
+  ],
+  "scope": "Arb balls for the full scalar susceptibility at L=4. The identification with the tensor endpoint uses the separately derived exceptional Ward identity."
+}

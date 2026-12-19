@@ -1,0 +1,10 @@
+{
+  "curvature": "12/r**2",
+  "stationary_cosmological_constant": "3/r**2",
+  "cosmological_constant_times_radius_squared": 3.0,
+  "coeff_Einstein": 4.898979485566356,
+  "coeff_printed_CDT": 1.632993161855452,
+  "ratio": 3.0,
+  "independent_volume_integration": 26.318945069571622,
+  "stationarity_of_printed_radius": "128*pi**2*r"
+}

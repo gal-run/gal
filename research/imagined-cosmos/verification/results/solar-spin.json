@@ -1,0 +1,35 @@
+{
+  "control": {
+    "4": {
+      "isotropic": 0.25053668354443415,
+      "negative_helicity": 0.23095596407092728,
+      "opposite_helicity": 0.270117403017941,
+      "published": 1.3792835509975243,
+      "ratio": 5.972062927865947
+    },
+    "8": {
+      "isotropic": 10.827591951953066,
+      "negative_helicity": 10.40948267905525,
+      "opposite_helicity": 11.245701224850878,
+      "published": 41.59521758789164,
+      "ratio": 3.995896709793725
+    },
+    "10": {
+      "isotropic": 15.930413224932197,
+      "negative_helicity": 15.683875090967442,
+      "opposite_helicity": 16.176951358896943,
+      "published": 52.28530652872574,
+      "ratio": 3.3336982235236983
+    },
+    "12": {
+      "isotropic": 7.326577646374401,
+      "negative_helicity": 7.308796548805498,
+      "opposite_helicity": 7.344358743943301,
+      "published": 19.67264364825208,
+      "ratio": 2.691639248251786
+    }
+  },
+  "max_invariant_trace_error": 1.0012462607367374e-15,
+  "max_polar_moment_error": 6.201957761642197e-16,
+  "traces": 162
+}

@@ -1,0 +1,13 @@
+holds  4 (tau0 - tau) + 6 tau = 4 tau0 + 2 tau
+holds  d/dLambda of 1/(a^2 H) at fixed a is -1/(6 a^2 H^3), so delta tau = -(delta Lambda/6) J and delta ln a = a H J delta Lambda/6
+holds  E(a = s^2) = sqrt(g)/s^4
+holds  d tau = da/(a^2 E) = 2 s ds/sqrt(g)
+holds  dJ = da/(a^2 E^3) = 2 s^9 ds/g^(3/2)
+holds  numerator integrand (tau0-tau)^3 a A dtau = (tau0-tau)^3 J s ds/3
+holds  denominator integrand a^2 A dtau = s^3 J ds/3
+holds  kappa rho_b a^4 = 3 Omega_b a in units of H0 with a0 = 1
+holds  matter only: J = 2 s^7/7
+holds  matter only: numerator integral = 4/3465
+holds  matter only: denominator integral = 8/539
+holds  matter only: ratio = 7/90, so -Omega_k = (7/30) zeta Omega_b
+12 identities hold (SymPy 1.14.0)

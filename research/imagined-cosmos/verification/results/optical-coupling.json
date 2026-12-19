@@ -1,0 +1,52 @@
+{
+  "foreground_m": 3.085677581491367e+16,
+  "electroweak_abs_b_eV2": 6.668378770193603e-12,
+  "parameter": "abs_b = abs(rho_ext)/(3 reduced_Planck_mass^2) in eV^2",
+  "simultaneous_99_lower_mag": [
+    0.21675210648750087,
+    0.17624754344854798
+  ],
+  "trials": [
+    {
+      "width_m": 100000000.0,
+      "at_electroweak": {
+        "shape_mag": 5.397984264353069e-08,
+        "guard_mag": 7.037262800957038e-09,
+        "eta": 4.551198956837183e-18,
+        "pair_slope": 0.3247499999999998,
+        "error_fraction": 1.538685266003013e-16,
+        "independent_linear_program_mag": 5.397983873192938e-08
+      },
+      "nearest_halfplane_d2": 26.334917413950556,
+      "electroweak_excluded": true
+    },
+    {
+      "width_m": 30856775814913.67,
+      "at_electroweak": {
+        "shape_mag": 0.01659288061342123,
+        "guard_mag": 0.0021703873965932033,
+        "eta": 4.779965155766552e-29,
+        "pair_slope": 0.32475,
+        "error_fraction": 1.6160273428909793e-27,
+        "independent_linear_program_mag": 0.01659288061342137
+      },
+      "nearest_halfplane_d2": 26.070559214705213,
+      "electroweak_excluded": true
+    }
+  ],
+  "chi2_2d_99": 9.21034037197618,
+  "sufficient_threshold_at_fractional_width": {
+    "abs_b_eV2": 1.3483745467882655e-36,
+    "independent_abs_b_eV2": 1.3483745467882727e-36,
+    "at_boundary": {
+      "shape_mag": 0.216752106487502,
+      "guard_mag": 0.0021703873965932033,
+      "eta": 0.00023639290909860288,
+      "pair_slope": 0.31645818207074744,
+      "error_fraction": 0.008012357536996993,
+      "independent_linear_program_mag": 0.16245739579546342
+    }
+  },
+  "coverage": "Every positive coupling for the flat homogeneous negative-external-vacuum optical equation. Above the sufficient threshold the distance certificate excludes monotone expansion with ordinary photons and nonnegative conserved dust under the stated foreground and Pantheon Gaussian assumptions.",
+  "selection": "Width and two estimators registered after earlier Pantheon work. This is an analytic follow-up on the same sample."
+}

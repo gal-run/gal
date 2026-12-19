@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftCoherentDualDilation",
+ "solution_module": "SolutionGftCoherentDualDilation",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftCoherentDualDilation.dual_chirp_invariant_on_ray",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.dual_chirp_euler_derivatives",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.simultaneous_derivative_identity",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.polar_ray_density",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.competition_product_bound",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.competition_relative_square",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.simultaneous_derivative_gap",
+  "ImaginedCosmos.Census.GftCoherentDualDilation.regular_band_power"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

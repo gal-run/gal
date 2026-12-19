@@ -1,0 +1,23 @@
+{
+  "modules": {
+    "pk": {
+      "url": "https://raw.githubusercontent.com/fbeutler/pk_tools/953f452f299ec5c7c3a8e8e098ab9f361a811232/pk_tools.py",
+      "sha256": "818898a7f952d2398ac232126336743965ca24fc6616ecdc556fdbdf6c76c069"
+    },
+    "act": {
+      "url": "https://raw.githubusercontent.com/ACTCollaboration/act_dr6_lenslike/b386ddbb5821c1216c709f051c9289292f174d30/act_dr6_lenslike/act_dr6_lenslike.py",
+      "sha256": "dc8148148f55c6a319b82e81a66b1d1567c2c8e9d96b1319589828fcd462c284"
+    }
+  },
+  "galaxy_samples": [
+    "6dF",
+    "QSO_N",
+    "QSO_S"
+  ],
+  "checked": "All populated original bins and all five multipoles. ACT standardizer, retained data, CMB-marginalized covariance and simulator-count precision.",
+  "ACT_shape": [
+    10,
+    3000
+  ],
+  "ACT_precision_fractional_error": 6.559050690666143e-17
+}

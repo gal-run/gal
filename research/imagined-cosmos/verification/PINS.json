@@ -1,0 +1,234 @@
+{
+ "schema": "imagined-cosmos/pins/v1",
+ "audited": "2026-11-21; each entry says what it was verified against. Heavy artifacts are NOT committed: only identifiers and digests.",
+ "toolchain": {
+  "elan": {
+   "version": "4.4.0",
+   "source": "https://github.com/leanprover/elan",
+   "license": "Apache-2.0",
+   "tag_object": "75160ec0ffe6b1b93c9e5312809ababc9878b48f",
+   "asset": "elan-x86_64-unknown-linux-gnu.tar.gz",
+   "size": 5341840,
+   "sha256": "0e8250aa2be86c7af929ade68db617af9edc8b9ccf6eaf5ece228250d0d032e2",
+   "verified_against": "GitHub release asset digest (published 2026-11-18)"
+  },
+  "lean": {
+   "version": "4.36.0",
+   "commit": "611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9",
+   "source": "https://github.com/leanprover/lean4",
+   "license": "Apache-2.0",
+   "asset": "lean-4.36.0-linux.tar.zst",
+   "size": 607649028,
+   "sha256": "2b7ab1ed8b92d2e6abfaf41344823b510064dbc9c0260cac73eb496ab2dea6eb",
+   "verified_against": "GitHub release asset digest (published 2026-11-16) = sha256 of the staged file, recomputed here",
+   "unpacked_bytes": 3221225472
+  },
+  "lake": {
+   "version": "5.0.0 (Lean 4.36.0)",
+   "note": "bundled with the Lean toolchain; `lake comparator` is built into this Lake (leanprover/comparator is archived)"
+  },
+  "bundled_independent_kernels": [
+   "leanchecker",
+   "leanchecker-paranoid",
+   "lean4lean",
+   "nanoda_bin",
+   "con-leche",
+   "con-ron"
+  ],
+  "mathlib": {
+   "tag": "v4.36.0",
+   "commit": "fc4f59e577feb1a4956671bc04ac18aaaf8cd842",
+   "source": "https://github.com/leanprover-community/mathlib4",
+   "license": "Apache-2.0",
+   "verified_against": "GitHub tag ref and the commit id embedded in the release archive (both = this commit); the archive digest 0fde10048c3041db4f1cadab74e1d8f0aa686a5f89f737a56d82c93ff89d1088 is informational (GitHub archives have no published digest)"
+  },
+  "mathlib_dependencies": {
+   "plausible": {
+    "rev": "054b228ce0ac61d767c6e71ba73a24728f191b72",
+    "license": "Apache-2.0"
+   },
+   "LeanSearchClient": {
+    "rev": "4fb58e749ef3fc0395fe274f6cab70c2ea85f1c9",
+    "license": "Apache-2.0"
+   },
+   "importGraph": {
+    "rev": "8370c640afcd1cc3fb1cb9bf1560cc66eafee5e0",
+    "license": "Apache-2.0"
+   },
+   "proofwidgets": {
+    "rev": "2f0f3520daeac2d9310ff25b7a877a0e5cdaa203",
+    "license": "Apache-2.0"
+   },
+   "aesop": {
+    "rev": "66ff77cf0c4c898799e4b94d14db55f7a02d0c5a",
+    "license": "Apache-2.0"
+   },
+   "Qq": {
+    "rev": "ff055a2fcc835935e0ae607339b455a5f5896b4b",
+    "license": "Apache-2.0"
+   },
+   "batteries": {
+    "rev": "b4b25a3886a16daacaf6615c2eea7170a6e8f458",
+    "license": "Apache-2.0"
+   },
+   "Cli": {
+    "rev": "50810f72af7618bee62fe9800dc26e806c188703",
+    "license": "MIT"
+   },
+   "verified_against": "lake-manifest.json of mathlib4 at the pinned commit"
+  },
+  "physlib": {
+   "tag": "v4.36.0",
+   "commit": "7d983883c5",
+   "source": "https://github.com/leanprover-community/physlib",
+   "license": "Apache-2.0",
+   "lean_toolchain": "leanprover/lean4:v4.36.0",
+   "mathlib_rev": "fc4f59e577fe (v4.36.0)",
+   "decision": "EVALUATED, COMPATIBLE, NOT ADDED",
+   "reason": "the stated theorems are dimensionless scalar identities that need no unit or tensor library; importing Physlib would add its whole build to the trusted base for no definition used. The compatibility check (same Lean, same Mathlib commit) is recorded so a later tensor-level theorem can add it without moving Mathlib."
+  },
+  "scilean": {
+   "source": "https://github.com/lecopivo/SciLean",
+   "license": "Apache-2.0",
+   "latest_tag": "v4.20.1",
+   "default_branch_lean_toolchain": "leanprover/lean4:v4.28.0-rc1",
+   "decision": "EVALUATED, NOT ADDED",
+   "reason": "no concrete numerical requirement in the proof layer (every theorem is exact algebra or an exact derivative), and its newest toolchain is eight minor versions behind the pinned Lean 4.36.0, so it cannot be built against the pinned Mathlib. Numerics stay in NumPy/SciPy/CAMB/CLASS."
+  }
+ },
+ "python": {
+  "version": "3.12",
+  "requirements_in": "python/requirements.in",
+  "requirements_in_sha256": "05fa672fac929174fb94a6d6be0cac7169a1d64602efa1bab10fba974334c3c2",
+  "lock": "python/requirements.lock",
+  "lock_sha256": "7135be800a50387584331aa520097db84f43227f6c1e24101e18914a60cbcbf0",
+  "packages": 42,
+  "verified_against": "every one of the 42 wheels was checked against both the lock's hashes and the digest PyPI publishes for that filename",
+  "pinned": {
+   "numpy": "2.5.5",
+   "scipy": "1.18.1",
+   "cobaya": "3.6.2",
+   "camb": "2.0.5",
+   "Py-BOBYQA": "1.5.0",
+   "opentimestamps-client": "0.8.0",
+   "opentimestamps": "0.5.0",
+   "getdist": "1.7.7"
+  }
+ },
+ "node": {
+  "version_used": "v24.19.0",
+  "typescript": {
+   "version": "5.9.3",
+   "license": "Apache-2.0",
+   "integrity": "from research/imagined-cosmos/package-lock.json"
+  }
+ },
+ "class": {
+  "tag": "v3.4.3",
+  "commit": "1542f2c9bf5b7d3df598ab62ec7b3945e72f8525",
+  "source": "https://github.com/lesgourg/class_public",
+  "archive_sha256_informational": "e78a67452c2bbb12e2666dad90b8716042d4bdbd010805d363632399ab788f34",
+  "verified_against": "GitHub tag ref and the commit id embedded in the archive (both = this commit); the repository's own note pins the same short commit 1542f2c9bf5b",
+  "patch": "scripts/class-g-scale.patch",
+  "patch_sha256": "bfd8167483ba8e82b19c63205c682283aaffc89b70b40d5ea70b1fef1d364bd8",
+  "hyrec": "HyRec2020, shipped in the CLASS tree (recombination = hyrec)"
+ },
+ "camb": {
+  "version": "2.0.5",
+  "wheel": "camb-2.0.5-py3-none-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl",
+  "wheel_sha256": "17ae2f94dd17303fd29aa804e72558e02346ce44b8928aaae8642c10a7d985fe",
+  "license": "LGPL-3.0 (PyPI: LicenseRef-LGPLv3-arxiv)"
+ },
+ "planck_native_data": {
+  "source": "https://github.com/CobayaSampler/planck_native_data",
+  "release": "v1",
+  "tag_object": "abcbf96ae4a88f966f572b4209ef45d35098c4b4",
+  "published": "2021-05-21",
+  "assets": {
+   "CamSpec_NPIPE.zip": {
+    "sha256": "1978dd0c148a87678b4cf07340401814a3bc81b5cb87dbdccb76565a3a883e15",
+    "size": 85421478
+   },
+   "planck_2018_lowT.zip": {
+    "sha256": "ca6310b737c314131e45144be85cfa0e526401e6f49592c79fcc799a43659e6d",
+    "size": 5523441
+   },
+   "planck_sroll2_lowE.zip": {
+    "sha256": "e1b1ea4dea33d3d9b0b0dfe1735ca808c39246c8eefa5726d66b2a81cd6f8854",
+    "size": 841272
+   }
+  },
+  "selected_by_script": {
+   "lowl_TT": "planck_2018_lowT.zip",
+   "lowl_EE": "planck_sroll2_lowE.zip",
+   "highl_TTTEEE": "CamSpec_NPIPE.zip",
+   "lensing": "planck_2018_lensing.native (PR3, via Cobaya; its data source is recorded when the VM run installs it)"
+  },
+  "verified_against": "INTEGRITY ONLY: the release publishes NO checksums (asset digest is null). Sizes match the release listing; the SHA-256 values are the ones computed locally on first download (trust on first use) and re-computed independently by a second download on the VM. A mismatch between the two downloads is a rejection.",
+  "license": "not stated by the repository (GitHub reports none); the data are Planck Collaboration products"
+ },
+ "desi_dr2_data": {
+  "bao_source": "CobayaSampler/bao_data @ bb0c1c9009dc76d1391300e169e8df38fd1096db",
+  "sn_source": "CobayaSampler/sn_data @ 61d96434cafc2770928322c38e5a750e686368ae",
+  "zenodo": "doi:10.5281/zenodo.16644577 (CC BY 4.0), DESI DR2 supplementary chains and best fits",
+  "verified_against": "ten raw files: SHA-256 pinned by the existing prepare-dr2-exact-data.py, re-computed here on the staged bytes and equal to the staging receipt"
+ },
+ "raw_inputs": {
+  "DES-Dovekie/DES-Dovekie_HD.csv": {
+   "sha256": "c614821f2108f97279b753d1376b4200006ab0e95ab218d081db733fe7afd372",
+   "size": 108591
+  },
+  "DES-Dovekie/covtot_inv_000.npz": {
+   "sha256": "ffd3124b32148b1372bd95fda9299269f0352a9f8eee02d416c610e38495463b",
+   "size": 6244951
+  },
+  "DESY5/DES-SN5YR_HD.csv": {
+   "sha256": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+   "size": 91860
+  },
+  "DESY5/covsys_000.txt": {
+   "sha256": "a9e8deeb219375dcb507eaff261eede8314175729be41dae18235a817f68a474",
+   "size": 53523861
+  },
+  "PantheonPlus/Pantheon+SH0ES.dat": {
+   "sha256": "1cb0fc379ef066afdc2ffd1857681cc478024570d8a3eba284fb645775198cf8",
+   "size": 579283
+  },
+  "PantheonPlus/Pantheon+SH0ES_STAT+SYS.cov": {
+   "sha256": "abf806d966485e64afdb359c87bffc0ecc00d05eff0a31ced66f247385df0fdc",
+   "size": 33284960
+  },
+  "Union3/lcparam_full.txt": {
+   "sha256": "a840fe71c606bda11b869dbfcacc21c0199a5dc393f3790d10a7b58de97deae7",
+   "size": 1556
+  },
+  "Union3/mag_covmat.txt": {
+   "sha256": "64c79abd24bf5154bc1e38ad0c031e31dd6247cdcc5ca930829698169809a146",
+   "size": 9199
+  },
+  "bao/cov": {
+   "sha256": "252a143274c8a07c78694c119617d36594f6d7965d00319ca611c6ffb886e509",
+   "size": 2547
+  },
+  "bao/mean": {
+   "sha256": "9ac154ab583ce759c0f7eef3c978c7c70a6ead2d18774caceadf1a350a640585",
+   "size": 472
+  }
+ },
+ "euclid": {
+  "note": "whitepaper/prereg-euclid-dr1-v0-20261117.md",
+  "note_sha256": "b7445c3ad1826d99fdb13c34feab129947a3df5b98c0adfee73e5b2b7f168523",
+  "tag": "prereg/euclid-dr1-v0",
+  "tag_object": "d5c4eb07eec9ed44efd65930e52413d0c19011ef",
+  "tag_target": "fe1f59a99c955ad0b9fff21f99d3cd3190428e9c",
+  "ots_proof": "whitepaper/prereg-euclid-dr1-v0-20261117.md.ots",
+  "ots_state_at_staging": "four pending calendar attestations (finney.calendar.eternitywall.com, bob.btc.calendar.opentimestamps.org, alice.btc.calendar.opentimestamps.org, btc.calendar.catallaxy.com), no Bitcoin attestation"
+ },
+ "research_refs": {
+  "main": "fc6b6e2460e1d7857b366fc223677d39c311a81f",
+  "pr2518": "273d0f7c01b7b1aa186c9fa056f9b718cc1f98d0",
+  "pr2519": "fc9a40d331989e189f6c6568bfbdf1766bfc370d",
+  "stack_issue": "gal-run/enterprise#2392"
+ },
+ "reference_method": "https://math.mit.edu/~drew/grh/ (method only: axiom audit, byte-identical Mathlib oleans vs the official cache, pinned challenge export, several independent kernels, comparator plus statement matching). The page's own mathematical claim was not evaluated here."
+}

@@ -1,0 +1,103 @@
+{
+  "Fock_basis_sizes": [
+    32,
+    64
+  ],
+  "cases": [
+    {
+      "complete_relative_amplitude": [
+        -0.7169017202298043,
+        0.49077906891293316
+      ],
+      "final_chart": 1.0,
+      "intermediate_chart": 0.65,
+      "intermediate_single_occupation_error": 0.07744303447124723,
+      "pair_series_abs_ratio": 0.08913800595398762
+    },
+    {
+      "complete_relative_amplitude": [
+        -0.7169017202298046,
+        0.49077906891293327
+      ],
+      "final_chart": 1.0,
+      "intermediate_chart": 1.0,
+      "intermediate_single_occupation_error": 0.06679864098001233,
+      "pair_series_abs_ratio": 0.07688616152567375
+    },
+    {
+      "complete_relative_amplitude": [
+        -0.716901720229804,
+        0.49077906891293266
+      ],
+      "final_chart": 1.0,
+      "intermediate_chart": 1.45,
+      "intermediate_single_occupation_error": 0.1268394156540389,
+      "pair_series_abs_ratio": 0.14599392527636249
+    },
+    {
+      "complete_relative_amplitude": [
+        -0.6928657582139934,
+        0.5676997349618238
+      ],
+      "final_chart": 1.22,
+      "intermediate_chart": 0.65,
+      "intermediate_single_occupation_error": 0.07513218114776483,
+      "pair_series_abs_ratio": 0.08387743963090508
+    },
+    {
+      "complete_relative_amplitude": [
+        -0.6928657582139938,
+        0.5676997349618242
+      ],
+      "final_chart": 1.22,
+      "intermediate_chart": 1.0,
+      "intermediate_single_occupation_error": 0.047726773540627064,
+      "pair_series_abs_ratio": 0.05328208904994519
+    },
+    {
+      "complete_relative_amplitude": [
+        -0.6928657582139935,
+        0.567699734961824
+      ],
+      "final_chart": 1.22,
+      "intermediate_chart": 1.45,
+      "intermediate_single_occupation_error": 0.08909504740022454,
+      "pair_series_abs_ratio": 0.09946555983816595
+    }
+  ],
+  "effect_exceeds_threshold": false,
+  "effect_size_threshold": 0.01,
+  "final_chart_scales": [
+    1.0,
+    1.22
+  ],
+  "gradient_separation": 0.005222755172864746,
+  "laboratory_history": {
+    "conformal_durations": [
+      0.71,
+      0.89
+    ],
+    "mass": 2.3,
+    "scale_derivatives": [
+      0.3,
+      0.65
+    ],
+    "scale_factors": [
+      0.91,
+      1.14
+    ]
+  },
+  "max_Fock_truncation_change": 1.0532500405730103e-15,
+  "max_complete_sum_vs_Fock_error": 1.5700924586837751e-15,
+  "meaning": "A complete intermediate sum removes the arbitrary intermediate chart. Every chosen final detector obeys composition; their return-phase gradients can differ.",
+  "normalized_return_phase_gradients": [
+    -1.3766206773885992,
+    -1.381843432561464
+  ],
+  "number_sectors": [
+    0,
+    1,
+    2
+  ],
+  "pair_terms": 256
+}

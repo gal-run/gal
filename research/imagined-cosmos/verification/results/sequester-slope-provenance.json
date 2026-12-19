@@ -1,0 +1,129 @@
+{
+ "files": {
+  "verification/SEQUESTER-SLOPE.md": {
+   "bytes": 22270,
+   "sha256": "bfc3c6768e7dbc4ad1a482461c27be8acc26391201b90521abf2f245aeb47966"
+  },
+  "verification/SEQUESTER-SLOPE-PROTOCOL.md": {
+   "bytes": 17493,
+   "sha256": "04dab0109a3bee3eadb9443de66c260b2207bac1151933fd1d6239063a9fd840"
+  },
+  "verification/SEQUESTER-LEFTOVER.md": {
+   "bytes": 5828,
+   "sha256": "778044019c5eec95d8725658df44069720a9fd4f9bb87dccc7c4eaa594d3045d"
+  },
+  "verification/lean/SequesterSlope.lean": {
+   "bytes": 8723,
+   "sha256": "03322194bd659958825b49894e507f77d3658cb3f674d7f8faf3e0fc51994691"
+  },
+  "verification/scripts/sequester_slope_replay.sh": {
+   "bytes": 2091,
+   "sha256": "a906aa6beb04043f03fb8f5fe5837f53f34d2bc492348583d53981b1a98223de"
+  },
+  "verification/python/sequester_slope_identities.py": {
+   "bytes": 5901,
+   "sha256": "e754e61794b29ea3e59d58cb0bacdebeff8f94aef70c68a67e3433368bee3f8c"
+  },
+  "verification/python/sequester_slope_checks.py": {
+   "bytes": 21135,
+   "sha256": "44d6fefcb5331feb1c78cc72aaabcd506b600cf7414c794a098e1d27885be1c1"
+  },
+  "verification/python/sequester_slope_hover.py": {
+   "bytes": 4681,
+   "sha256": "43dc20616c5d5eeb59b19125a7b796a94f142a67a5b45a66f11891f56a369a05"
+  },
+  "verification/python/sequester_slope_supernova.py": {
+   "bytes": 25742,
+   "sha256": "e7bda8ba055a439fe93fd7adb74fcd229e8ee5e82ab84045e1b0c5d9f26134a3"
+  },
+  "verification/results/sequester-slope.json": {
+   "bytes": 109833,
+   "sha256": "9813393722f5acdb910d482513786f51cdcafce5c7ad5209bf844fc351e6cc65"
+  },
+  "verification/results/sequester-slope-hover.json": {
+   "bytes": 4637,
+   "sha256": "6e6b2b1fb4b350ee07597b579ea39431a181d306ad6ef4157c956256187edb44"
+  },
+  "verification/results/sequester-slope-supernova.json": {
+   "bytes": 427091,
+   "sha256": "fae38cbdc8be6ec0e6ad2d76f179ffa5a28cdec28a6dbd44731f5206927e5ab0"
+  },
+  "verification/results/sequester-slope-proof-audit.txt": {
+   "bytes": 1780,
+   "sha256": "92888b6ec12f697b345338c4b29436b2717591af75621babf5bb9f2ad2dd69a4"
+  },
+  "verification/results/sequester-slope-identities.txt": {
+   "bytes": 1274,
+   "sha256": "83951ebddb8f2414282a8ee7c49c3d1de87f1e9858e6307244dd0babed148e28"
+  },
+  "verification/results/sequester-slope-supernova-stopped-run.log": {
+   "bytes": 3983,
+   "sha256": "5e13c3d5b2a34de22a452e360c957a38cd52dfb21630575959a3eb3869bb8d98"
+  },
+  "verification/THEORY-CENSUS.md": {
+   "bytes": 119955,
+   "sha256": "ac5ba639e1f6a298fa423118d7665bc80cbb5a26490571c55f9468e57aa79edd"
+  },
+  "verification/inputs/optical-catalog/lcparam_full_long.txt.gz": {
+   "bytes": 16518,
+   "sha256": "738f4eb8e528035dcfcd66f8f87688310e8f3f896c618d2f1f8bf937c573031f"
+  },
+  "verification/inputs/optical-catalog/sys_full_long.txt.gz": {
+   "bytes": 3182315,
+   "sha256": "dd4a66a077595559ce42981f33d766ea65a5451ec72e1a985868a431007b545a"
+  },
+  "verification/results/sequester-slope-paper-audit.json": {
+   "bytes": 337,
+   "sha256": "4321b04402b0531a1b5bb9a7b8a95d19c44b110266fd22e8234d9ce8bcf0e5ed"
+  },
+  "whitepaper/mono-whitepaper.md": {
+   "bytes": 937065,
+   "sha256": "ca1fb0d9901e260cbeae8fe1f63fe7b5d2528dfc92932a8eb17c3ac447a1da4a"
+  },
+  "whitepaper/mono-whitepaper.pdf": {
+   "bytes": 7649707,
+   "sha256": "3317e2550c12a74596c7947ee55c3189503cd7370154e49dfa6359815d090681"
+  },
+  "whitepaper/pdf/journal.typ": {
+   "bytes": 20040,
+   "sha256": "158b9db717cc1cfd0712690d28690a89abcc24b392db9edebd14fdec6152f053"
+  }
+ },
+ "registration": "private record monorepo#5385 comment 7312995298",
+ "amendments": [
+  "private record monorepo#5385 comment 7313090194",
+  "private record monorepo#5385 comment 7313468100",
+  "private record monorepo#5385 comment 7313654161",
+  "private record monorepo#5385 comment 7314181700",
+  "private record monorepo#5385 comment 7314338564",
+  "private record monorepo#5385 comment 7314541426",
+  "private record monorepo#5385 comment 7316716832"
+ ],
+ "runs": {
+  "worker": "a research worker, 8 cores",
+  "numerical_checks": "2026-12-01 14:24:08 to 14:43:05 UTC, 15 processes",
+  "supernova": "2026-12-01 15:55:21 to 16:49:55 UTC, 8 processes, exit 0 (second start; the first start is recorded under supernova_first_start)",
+  "supernova_first_start": {
+   "times": "2026-12-01 14:46:51 to 15:41:25 UTC, 8 processes",
+   "outcome": "stopped in its summary step with KeyError('views') after every universe had been computed; no result file was written and no number was printed",
+   "script_sha256": "d28db3ce06d5ca8011a29fd8b1c93bc0ebfd21789a3d7aae4190f681048dd371",
+   "log": "verification/results/sequester-slope-supernova-stopped-run.log",
+   "correction": "private record monorepo#5385 comment 7316716832"
+  },
+  "scripts_as_run": {
+   "verification/python/sequester_slope_identities.py": "e754e61794b29ea3e59d58cb0bacdebeff8f94aef70c68a67e3433368bee3f8c",
+   "verification/python/sequester_slope_checks.py": "44d6fefcb5331feb1c78cc72aaabcd506b600cf7414c794a098e1d27885be1c1",
+   "verification/python/sequester_slope_hover.py": "43dc20616c5d5eeb59b19125a7b796a94f142a67a5b45a66f11891f56a369a05",
+   "verification/python/sequester_slope_supernova.py": "e7bda8ba055a439fe93fd7adb74fcd229e8ee5e82ab84045e1b0c5d9f26134a3"
+  }
+ },
+ "lean": "4.36.0",
+ "data": "original Pantheon catalogue (1,048 supernovae); no Euclid or DESI data",
+ "prior_work": [
+  "arXiv:1409.7073",
+  "arXiv:1410.4555",
+  "arXiv:1508.00631",
+  "arXiv:1406.0711",
+  "arXiv:1505.01492"
+ ]
+}

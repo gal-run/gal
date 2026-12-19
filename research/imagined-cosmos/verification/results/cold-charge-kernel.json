@@ -1,0 +1,496 @@
+{
+  "cases": [
+    {
+      "absolute_mesh_change": 1.094794076228478e-08,
+      "depth": 2.0088363361074197,
+      "initial_counterrotation_ratio": 0,
+      "mass": 7.31162681266863,
+      "mass_per_initial_H": 4,
+      "quadrature_panels": 24000,
+      "relative_negative_weight_mesh_change": 3.5200481434048794e-07,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 22.608259231725864,
+          "critical_symmetric_fraction": 0.9152838851704784,
+          "negative_magnitude": 0.04593782620055942,
+          "positive": 1.0385742832842157,
+          "signed": 0.9926364570836563
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 134.2675347630117,
+          "critical_symmetric_fraction": 0.9852144862142717,
+          "negative_magnitude": 0.004870457082866928,
+          "positive": 0.6539442656855917,
+          "signed": 0.6490738086027248
+        }
+      },
+      "signed_mismatch": 4.074851567281712e-12,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 9.843237336326638e-13,
+      "depth": 2.081697359375864,
+      "initial_counterrotation_ratio": 0,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "quadrature_panels": 65756,
+      "relative_negative_weight_mesh_change": 1.942769593667782e-06,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 2234209.574639753,
+          "critical_symmetric_fraction": 0.9999991048292302,
+          "negative_magnitude": 4.4761806814822607e-07,
+          "positive": 1.000072573638516,
+          "signed": 1.000072126020448
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 1965779.9339454314,
+          "critical_symmetric_fraction": 0.9999989825926351,
+          "negative_magnitude": 5.064356023703111e-07,
+          "positive": 0.9955409449751248,
+          "signed": 0.9955404385395225
+        }
+      },
+      "signed_mismatch": 5.750471210319574e-10,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 1.1299215596505263e-07,
+      "depth": 2.0810212714881238,
+      "initial_counterrotation_ratio": 0.3333333333333333,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "quadrature_panels": 65732,
+      "relative_negative_weight_mesh_change": 3.395644548975144e-05,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.039056323428726,
+          "critical_symmetric_fraction": 0.7512145804761592,
+          "negative_magnitude": 0.165845325279724,
+          "positive": 1.1673945856213352,
+          "signed": 1.0015492603416112
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 3594.055203386867,
+          "critical_symmetric_fraction": 0.9994436803089655,
+          "negative_magnitude": 0.00022189916425196165,
+          "positive": 0.7975178459069598,
+          "signed": 0.7972959467427079
+        }
+      },
+      "signed_mismatch": 5.243523393261285e-10,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 5.845715689289932e-08,
+      "depth": 2.082296261543119,
+      "initial_counterrotation_ratio": -0.3333333333333333,
+      "mass": 65.80464131401767,
+      "mass_per_initial_H": 36,
+      "quadrature_panels": 65772,
+      "relative_negative_weight_mesh_change": 1.385743654607586e-05,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.076350819484176,
+          "critical_symmetric_fraction": 0.7523634071002705,
+          "negative_magnitude": 0.16443817003340222,
+          "positive": 1.163622179270344,
+          "signed": 0.9991840092369418
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 5506.6113538571635,
+          "critical_symmetric_fraction": 0.9996368661709218,
+          "negative_magnitude": 0.00014461305079725782,
+          "positive": 0.7963278674361026,
+          "signed": 0.7961832543853054
+        }
+      },
+      "signed_mismatch": 6.206763991656317e-10,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 2.7755575615628914e-14,
+      "depth": 2.0825161030804105,
+      "initial_counterrotation_ratio": 0,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "quadrature_panels": 197340,
+      "relative_negative_weight_mesh_change": 4.5064536498791675e-06,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 164854955.57186452,
+          "critical_symmetric_fraction": 0.9999999878681233,
+          "negative_magnitude": 6.065988355882671e-09,
+          "positive": 1.0000082409084852,
+          "signed": 1.0000082348424968
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 157494293.0709861,
+          "critical_symmetric_fraction": 0.9999999873011273,
+          "negative_magnitude": 6.346289263016226e-09,
+          "positive": 0.9995043411027298,
+          "signed": 0.9995043347564405
+        }
+      },
+      "signed_mismatch": 5.937985658732714e-10,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 5.212849085722837e-08,
+      "depth": 2.0824408673151362,
+      "initial_counterrotation_ratio": 0.3333333333333333,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "quadrature_panels": 197332,
+      "relative_negative_weight_mesh_change": 4.744528032164728e-05,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.094388860632171,
+          "critical_symmetric_fraction": 0.7529152559339976,
+          "negative_magnitude": 0.16411357805559548,
+          "positive": 1.164285540036105,
+          "signed": 1.0001719619805094
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 96393.96255934772,
+          "critical_symmetric_fraction": 0.9999792520278352,
+          "negative_magnitude": 8.296244979081192e-06,
+          "positive": 0.799707927896729,
+          "signed": 0.7996996316517498
+        }
+      },
+      "signed_mismatch": 5.715714568310659e-10,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 5.300795419271864e-08,
+      "depth": 2.082582757565549,
+      "initial_counterrotation_ratio": -0.3333333333333333,
+      "mass": 197.413923942053,
+      "mass_per_initial_H": 108,
+      "quadrature_panels": 197344,
+      "relative_negative_weight_mesh_change": 0.0003407163828790683,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.09861019785693,
+          "critical_symmetric_fraction": 0.7530440469243422,
+          "negative_magnitude": 0.1639569626285361,
+          "positive": 1.1638665669245738,
+          "signed": 0.9999096042960377
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 142650.25912989405,
+          "critical_symmetric_fraction": 0.9999859797942745,
+          "negative_magnitude": 5.60518558679918e-06,
+          "positive": 0.7995811764280503,
+          "signed": 0.7995755712424635
+        }
+      },
+      "signed_mismatch": 6.74093558750144e-10,
+      "vacuum": 0.04
+    },
+    {
+      "absolute_mesh_change": 6.282393050227597e-09,
+      "depth": 1.6717198801245747,
+      "initial_counterrotation_ratio": 0,
+      "mass": 7.590776419295645,
+      "mass_per_initial_H": 4,
+      "quadrature_panels": 24000,
+      "relative_negative_weight_mesh_change": 1.4760881649965817e-07,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 15.833016027229734,
+          "critical_symmetric_fraction": 0.8811858791814419,
+          "negative_magnitude": 0.06580784114942653,
+          "positive": 1.0419366036362587,
+          "signed": 0.9761287624868322
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 24.70165264473607,
+          "critical_symmetric_fraction": 0.9221839923041053,
+          "negative_magnitude": 0.023210111162414504,
+          "positive": 0.5733281037796744,
+          "signed": 0.5501179926172599
+        }
+      },
+      "signed_mismatch": 1.6570078642530461e-12,
+      "vacuum": 0.3
+    },
+    {
+      "absolute_mesh_change": 2.2543078515013804e-12,
+      "depth": 1.7183573501252853,
+      "initial_counterrotation_ratio": 0,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "quadrature_panels": 56352,
+      "relative_negative_weight_mesh_change": 2.5502849779706303e-06,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 1202677.7007538294,
+          "critical_symmetric_fraction": 0.9999983370454646,
+          "negative_magnitude": 8.313647329002593e-07,
+          "positive": 0.9998638254523053,
+          "signed": 0.9998629940875724
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 1125059.8132057213,
+          "critical_symmetric_fraction": 0.9999982223183169,
+          "negative_magnitude": 8.835434607564069e-07,
+          "positive": 0.9940392409177397,
+          "signed": 0.9940383573742789
+        }
+      },
+      "signed_mismatch": 1.9910684212476326e-10,
+      "vacuum": 0.3
+    },
+    {
+      "absolute_mesh_change": 1.4184366375902258e-08,
+      "depth": 1.717905685219052,
+      "initial_counterrotation_ratio": 0.3333333333333333,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "quadrature_panels": 56336,
+      "relative_negative_weight_mesh_change": 1.5212321817568636e-05,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.036554796153545,
+          "critical_symmetric_fraction": 0.751137141383365,
+          "negative_magnitude": 0.165936485927662,
+          "positive": 1.1676211759111552,
+          "signed": 1.0016846899834932
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 2666.480480202219,
+          "critical_symmetric_fraction": 0.999250228815227,
+          "negative_magnitude": 0.0002988261268384687,
+          "positive": 0.7968140341892092,
+          "signed": 0.7965152080623706
+        }
+      },
+      "signed_mismatch": 1.8879209306987832e-10,
+      "vacuum": 0.3
+    },
+    {
+      "absolute_mesh_change": 6.577756028747217e-08,
+      "depth": 1.7187710544039538,
+      "initial_counterrotation_ratio": -0.3333333333333333,
+      "mass": 68.31698777366081,
+      "mass_per_initial_H": 36,
+      "quadrature_panels": 56364,
+      "relative_negative_weight_mesh_change": 3.5285772114446935e-05,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.070264792431369,
+          "critical_symmetric_fraction": 0.752176656969709,
+          "negative_magnitude": 0.16451645813691906,
+          "positive": 1.1631749217409681,
+          "signed": 0.9986584636040491
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 3664.970387263982,
+          "critical_symmetric_fraction": 0.9994544418561186,
+          "negative_magnitude": 0.0002169086279314553,
+          "positive": 0.7949636981108447,
+          "signed": 0.7947467894829132
+        }
+      },
+      "signed_mismatch": 2.1658919102662821e-10,
+      "vacuum": 0.3
+    },
+    {
+      "absolute_mesh_change": 1.84297022087776e-14,
+      "depth": 1.7188899753041536,
+      "initial_counterrotation_ratio": 0,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "quadrature_panels": 169100,
+      "relative_negative_weight_mesh_change": 1.678283729029513e-06,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 91813298.79297107,
+          "critical_symmetric_fraction": 0.9999999782166635,
+          "negative_magnitude": 1.0891505994567962e-08,
+          "positive": 0.9999850941847038,
+          "signed": 0.9999850832931978
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 93346326.84743495,
+          "critical_symmetric_fraction": 0.9999999785744116,
+          "negative_magnitude": 1.0705693196598928e-08,
+          "positive": 0.9993371362580842,
+          "signed": 0.999337125552391
+        }
+      },
+      "signed_mismatch": 1.3963419309703795e-10,
+      "vacuum": 0.3
+    },
+    {
+      "absolute_mesh_change": 5.5404658555469055e-08,
+      "depth": 1.718838195314638,
+      "initial_counterrotation_ratio": 0.3333333333333333,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "quadrature_panels": 169096,
+      "relative_negative_weight_mesh_change": 3.650651658399587e-05,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.094109480101004,
+          "critical_symmetric_fraction": 0.7529067274272843,
+          "negative_magnitude": 0.16412354087746128,
+          "positive": 1.1643103672465427,
+          "signed": 1.0001868263690814
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 71498.86196208482,
+          "critical_symmetric_fraction": 0.9999720279180252,
+          "negative_magnitude": 1.1183727605150522e-05,
+          "positive": 0.7996237962622147,
+          "signed": 0.7996126125346096
+        }
+      },
+      "signed_mismatch": 1.7984813638349806e-10,
+      "vacuum": 0.3
+    },
+    {
+      "absolute_mesh_change": 6.225102167078944e-08,
+      "depth": 1.7189374953713725,
+      "initial_counterrotation_ratio": -0.3333333333333333,
+      "mass": 204.95096332098242,
+      "mass_per_initial_H": 108,
+      "quadrature_panels": 169104,
+      "relative_negative_weight_mesh_change": 0.00013547705774643812,
+      "results": {
+        "inclusive": {
+          "critical_max_over_min_weight": 7.097923802375429,
+          "critical_symmetric_fraction": 0.7530231144662878,
+          "negative_magnitude": 0.1639659008477429,
+          "positive": 1.1638174704051238,
+          "signed": 0.999851569557381
+        },
+        "net_charge": {
+          "critical_max_over_min_weight": 93976.596359665,
+          "critical_symmetric_fraction": 0.9999787183320549,
+          "negative_magnitude": 8.506632934021755e-06,
+          "positive": 0.7994244096203953,
+          "signed": 0.7994159029874612
+        }
+      },
+      "signed_mismatch": 1.989918230194121e-10,
+      "vacuum": 0.3
+    }
+  ],
+  "count": 14,
+  "critical_ratios": {
+    "inclusive": {
+      "108": [
+        7.094109480101004,
+        164854955.57186452
+      ],
+      "36": [
+        7.036554796153545,
+        2234209.574639753
+      ],
+      "4": [
+        15.833016027229734,
+        22.608259231725864
+      ]
+    },
+    "net_charge": {
+      "108": [
+        71498.86196208482,
+        157494293.0709861
+      ],
+      "36": [
+        2666.480480202219,
+        1965779.9339454314
+      ],
+      "4": [
+        24.70165264473607,
+        134.2675347630117
+      ]
+    }
+  },
+  "dimensional_example": {
+    "hbar_eV_second": 6.582119569509067e-16,
+    "input_mass_floor_eV": 2e-21,
+    "model": "published all-fuzzy-dark-matter analysis, conservative combined 2-sigma limit",
+    "source": "https://doi.org/10.1103/PhysRevLett.119.031302",
+    "static_crossing_days_upper": 11.413982047448513
+  },
+  "maximum_relative_negative_weight_mesh_change": 0.0003407163828790683,
+  "maximum_signed_mismatch": 6.74093558750144e-10,
+  "static_profiles": [
+    {
+      "forward_mode_error": 1.1102230246251565e-14,
+      "integrated_response": -0.784912731632109,
+      "lower_bound": -3.5,
+      "mass_times_depth": 2.0,
+      "mass_times_effective_depth": 1.4142135623730951,
+      "profile": "constant"
+    },
+    {
+      "forward_mode_error": 9.725553695716371e-14,
+      "integrated_response": -1.2208404196930542,
+      "lower_bound": -13.205882352941178,
+      "mass_times_depth": 2.0,
+      "mass_times_effective_depth": 0.795952493978634,
+      "profile": "rising"
+    },
+    {
+      "forward_mode_error": 1.2212453270876722e-14,
+      "integrated_response": -1.994128223044212,
+      "lower_bound": -1835.7346938775504,
+      "mass_times_depth": 2.0,
+      "mass_times_effective_depth": 0.07,
+      "profile": "late narrow"
+    },
+    {
+      "forward_mode_error": 2.6645352591003757e-15,
+      "integrated_response": 0.750542173754401,
+      "lower_bound": 0.5,
+      "mass_times_depth": 6.0,
+      "mass_times_effective_depth": 4.242640687119286,
+      "profile": "constant"
+    },
+    {
+      "forward_mode_error": 1.2490009027033011e-14,
+      "integrated_response": 0.3420927688245301,
+      "lower_bound": -0.5784313725490198,
+      "mass_times_depth": 6.0,
+      "mass_times_effective_depth": 2.387857481935902,
+      "profile": "rising"
+    },
+    {
+      "forward_mode_error": 8.58424442640171e-13,
+      "integrated_response": -1.9477403094803003,
+      "lower_bound": -203.08163265306115,
+      "mass_times_depth": 6.0,
+      "mass_times_effective_depth": 0.21000000000000002,
+      "profile": "late narrow"
+    },
+    {
+      "forward_mode_error": 6.050715484207103e-14,
+      "integrated_response": 0.977546882632984,
+      "lower_bound": 0.955,
+      "mass_times_depth": 20.0,
+      "mass_times_effective_depth": 14.142135623730951,
+      "profile": "constant"
+    },
+    {
+      "forward_mode_error": 4.18554080283684e-14,
+      "integrated_response": 0.9301393135204805,
+      "lower_bound": 0.8579411764705882,
+      "mass_times_depth": 20.0,
+      "mass_times_effective_depth": 7.9595249397863395,
+      "profile": "rising"
+    },
+    {
+      "forward_mode_error": 2.90878432451791e-14,
+      "integrated_response": -1.48609837021416,
+      "lower_bound": -17.367346938775505,
+      "mass_times_depth": 20.0,
+      "mass_times_effective_depth": 0.7000000000000001,
+      "profile": "late narrow"
+    }
+  ]
+}

@@ -1,0 +1,3 @@
+### Does an independent scalar charge supply a second observable direction?
+
+Use truly independent curvature and charge seeds in the pinned Boltzmann equations. Compare the pure solutions with independently evolved mixed initial amplitudes, moved initial surfaces and refined wavenumber meshes. At fixed k test the exact rank and adjugate conditions for arbitrary positive primordial covariance, a null combination for three coherent responses and Cauchy–Binet generation of full rank by window mixing. Apply these to the conserved material density and Weyl potentials and their evolution. A statistic requiring observations of the same realization at separated epochs is an ideal observability calculation until a finite survey window is applied.

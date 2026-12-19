@@ -1,0 +1,1182 @@
+{
+  "clock": "Flat dust plus Lambda benchmarks; other terms assumed negligible. The separate ceiling requires conserved known matter and nonnegative remaining densities in flat GR.",
+  "independent_inverse": "Closed-form sinh solution checked by quadrature and root finding.",
+  "caveat": "The age of the present stellar companion or its old cluster need not date the last mass-setting event. Delay, late capture from an unrelated population or a different minimum mass alter the test. Published posterior fractions are conditional on stellar priors; no independent probabilities are multiplied.",
+  "systems": [
+    {
+      "name": "Gaia BH1",
+      "observed_mass": 9.62,
+      "reference_ages": [
+        {
+          "assumed_coeval_age_Gyr": 7.1,
+          "formation_z": 0.8113297038141893,
+          "inferred_birth_mass": 1.6187602994253483,
+          "k_max_for_floor_2p2": 2.4835603776866737
+        }
+      ],
+      "limits": [
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.47933379596924336,
+          "flat_LCDM_age_limit_Gyr": 8.28422109468141,
+          "conserved_matter_age_ceiling_Gyr": 11.513478176624172
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.6039227394676641,
+          "flat_LCDM_age_limit_Gyr": 6.245321873255358,
+          "conserved_matter_age_ceiling_Gyr": 9.144715584146127
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6234174352244058,
+          "flat_LCDM_age_limit_Gyr": 5.923302738554332,
+          "conserved_matter_age_ceiling_Gyr": 8.749975910090944
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6913189612704602,
+          "flat_LCDM_age_limit_Gyr": 4.8049706235928955,
+          "conserved_matter_age_ceiling_Gyr": 7.327100118822714
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.47019171890282624,
+          "flat_LCDM_age_limit_Gyr": 8.430870012592202,
+          "conserved_matter_age_ceiling_Gyr": 11.67630011738386
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.592404444131924,
+          "flat_LCDM_age_limit_Gyr": 6.43553595104119,
+          "conserved_matter_age_ceiling_Gyr": 9.374980581020385
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.6115273279853675,
+          "flat_LCDM_age_limit_Gyr": 6.119706436840465,
+          "conserved_matter_age_ceiling_Gyr": 8.991479876236538
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.678133804549703,
+          "flat_LCDM_age_limit_Gyr": 5.02138413743152,
+          "conserved_matter_age_ceiling_Gyr": 7.609115992805461
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.46170945051970996,
+          "flat_LCDM_age_limit_Gyr": 8.566367256474877,
+          "conserved_matter_age_ceiling_Gyr": 11.82596222112893
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.581717455645178,
+          "flat_LCDM_age_limit_Gyr": 6.611914049919712,
+          "conserved_matter_age_ceiling_Gyr": 9.586634757909955
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6004953622763884,
+          "flat_LCDM_age_limit_Gyr": 6.301930406696724,
+          "conserved_matter_age_ceiling_Gyr": 9.213464649710488
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6659002566189213,
+          "flat_LCDM_age_limit_Gyr": 5.222579833679655,
+          "conserved_matter_age_ceiling_Gyr": 7.868338360459571
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.47933379596924336,
+          "flat_LCDM_age_limit_Gyr": 8.042069843337753,
+          "conserved_matter_age_ceiling_Gyr": 11.359600238575924
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.6039227394676641,
+          "flat_LCDM_age_limit_Gyr": 6.0490699346306815,
+          "conserved_matter_age_ceiling_Gyr": 9.022496220324072
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6234174352244058,
+          "flat_LCDM_age_limit_Gyr": 5.735163272976102,
+          "conserved_matter_age_ceiling_Gyr": 8.633032252374173
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6913189612704602,
+          "flat_LCDM_age_limit_Gyr": 4.646834430337762,
+          "conserved_matter_age_ceiling_Gyr": 7.229173233405358
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.47019171890282624,
+          "flat_LCDM_age_limit_Gyr": 8.185772072424951,
+          "conserved_matter_age_ceiling_Gyr": 11.520246059823439
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.592404444131924,
+          "flat_LCDM_age_limit_Gyr": 6.234603553125318,
+          "conserved_matter_age_ceiling_Gyr": 9.249683719470873
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.6115273279853675,
+          "flat_LCDM_age_limit_Gyr": 5.926590845186024,
+          "conserved_matter_age_ceiling_Gyr": 8.871308511672986
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.678133804549703,
+          "flat_LCDM_age_limit_Gyr": 4.8572222770835545,
+          "conserved_matter_age_ceiling_Gyr": 7.507419957829681
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.46170945051970996,
+          "flat_LCDM_age_limit_Gyr": 8.318587151214196,
+          "conserved_matter_age_ceiling_Gyr": 11.66790792562347
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.581717455645178,
+          "flat_LCDM_age_limit_Gyr": 6.4067156622182155,
+          "conserved_matter_age_ceiling_Gyr": 9.458509132730597
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6004953622763884,
+          "flat_LCDM_age_limit_Gyr": 6.104276883454721,
+          "conserved_matter_age_ceiling_Gyr": 9.090326452822572
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6659002566189213,
+          "flat_LCDM_age_limit_Gyr": 5.052909886945226,
+          "conserved_matter_age_ceiling_Gyr": 7.763177811735757
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.47933379596924336,
+          "flat_LCDM_age_limit_Gyr": 7.711573822378668,
+          "conserved_matter_age_ceiling_Gyr": 10.892767352059103
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.6039227394676641,
+          "flat_LCDM_age_limit_Gyr": 5.800478019508873,
+          "conserved_matter_age_ceiling_Gyr": 8.651708704420344
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6234174352244058,
+          "flat_LCDM_age_limit_Gyr": 5.499471631620919,
+          "conserved_matter_age_ceiling_Gyr": 8.27825010501633
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.079999999999998,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6913189612704602,
+          "flat_LCDM_age_limit_Gyr": 4.455868631830731,
+          "conserved_matter_age_ceiling_Gyr": 6.932083922443493
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.47019171890282624,
+          "flat_LCDM_age_limit_Gyr": 7.8493704804074875,
+          "conserved_matter_age_ceiling_Gyr": 11.046811290241653
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.592404444131924,
+          "flat_LCDM_age_limit_Gyr": 5.978386968750304,
+          "conserved_matter_age_ceiling_Gyr": 8.869559730999468
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.6115273279853675,
+          "flat_LCDM_age_limit_Gyr": 5.683032317301667,
+          "conserved_matter_age_ceiling_Gyr": 8.506734189275464
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.62,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.678133804549703,
+          "flat_LCDM_age_limit_Gyr": 4.6576104026828595,
+          "conserved_matter_age_ceiling_Gyr": 7.198895849973666
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.46170945051970996,
+          "flat_LCDM_age_limit_Gyr": 7.976727405273887,
+          "conserved_matter_age_ceiling_Gyr": 11.188404860186889
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.581717455645178,
+          "flat_LCDM_age_limit_Gyr": 6.143425977469522,
+          "conserved_matter_age_ceiling_Gyr": 9.069803277960846
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6004953622763884,
+          "flat_LCDM_age_limit_Gyr": 5.853416189614116,
+          "conserved_matter_age_ceiling_Gyr": 8.716751393117534
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 10.16,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6659002566189213,
+          "flat_LCDM_age_limit_Gyr": 4.845256055974875,
+          "conserved_matter_age_ceiling_Gyr": 7.444143107143876
+        }
+      ],
+      "central_mass_failure_probability_bracket": [
+        0.5,
+        0.8415
+      ],
+      "published_mass_and_age_marginalized_failure_probability": 0.6996
+    },
+    {
+      "name": "Gaia BH2",
+      "observed_mass": 8.9,
+      "reference_ages": [
+        {
+          "assumed_coeval_age_Gyr": 7.9,
+          "formation_z": 0.987592802926144,
+          "inferred_birth_mass": 1.133464076004456,
+          "k_max_for_floor_2p2": 2.0345677074755404
+        }
+      ],
+      "limits": [
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.5,
+          "flat_LCDM_age_limit_Gyr": 7.9506126999637265,
+          "conserved_matter_age_ceiling_Gyr": 11.139682364239436
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.6299605249474366,
+          "flat_LCDM_age_limit_Gyr": 5.81524587499158,
+          "conserved_matter_age_ceiling_Gyr": 8.616088476713362
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6502957234256935,
+          "flat_LCDM_age_limit_Gyr": 5.4796707529239,
+          "conserved_matter_age_ceiling_Gyr": 8.195547122432867
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.7211247851537042,
+          "flat_LCDM_age_limit_Gyr": 4.31779763159839,
+          "conserved_matter_age_ceiling_Gyr": 6.679666780115866
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.48254371613791286,
+          "flat_LCDM_age_limit_Gyr": 8.232588351825564,
+          "conserved_matter_age_ceiling_Gyr": 11.45593811500854
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.6079669854566528,
+          "flat_LCDM_age_limit_Gyr": 6.178519047157885,
+          "conserved_matter_age_ceiling_Gyr": 9.063341648629509
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.6275922299408531,
+          "flat_LCDM_age_limit_Gyr": 5.854354396973673,
+          "conserved_matter_age_ceiling_Gyr": 8.66463020651069
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.6959484672544448,
+          "flat_LCDM_age_limit_Gyr": 4.729105022423862,
+          "conserved_matter_age_ceiling_Gyr": 7.227437808633791
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.4672951871697985,
+          "flat_LCDM_age_limit_Gyr": 8.477203150520506,
+          "conserved_matter_age_ceiling_Gyr": 11.727559943688526
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.5887550428297939,
+          "flat_LCDM_age_limit_Gyr": 6.495780391808796,
+          "conserved_matter_age_ceiling_Gyr": 9.447472922585334
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.607760123587858,
+          "flat_LCDM_age_limit_Gyr": 6.181936097266826,
+          "conserved_matter_age_ceiling_Gyr": 9.067510485494429
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6739562829023619,
+          "flat_LCDM_age_limit_Gyr": 5.090048541467592,
+          "conserved_matter_age_ceiling_Gyr": 7.697900616352301
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.5,
+          "flat_LCDM_age_limit_Gyr": 7.715337003613593,
+          "conserved_matter_age_ceiling_Gyr": 10.990800217035488
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.6299605249474366,
+          "flat_LCDM_age_limit_Gyr": 5.629881745663967,
+          "conserved_matter_age_ceiling_Gyr": 8.500934228058098
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6502957234256935,
+          "flat_LCDM_age_limit_Gyr": 5.303095091233496,
+          "conserved_matter_age_ceiling_Gyr": 8.086013420016366
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.7211247851537042,
+          "flat_LCDM_age_limit_Gyr": 4.1736043346956695,
+          "conserved_matter_age_ceiling_Gyr": 6.590392858264825
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.48254371613791286,
+          "flat_LCDM_age_limit_Gyr": 7.991485511008539,
+          "conserved_matter_age_ceiling_Gyr": 11.302829201394154
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.6079669854566528,
+          "flat_LCDM_age_limit_Gyr": 5.983930534418287,
+          "conserved_matter_age_ceiling_Gyr": 8.942209849591624
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.6275922299408531,
+          "flat_LCDM_age_limit_Gyr": 5.66798272578508,
+          "conserved_matter_age_ceiling_Gyr": 8.548827196362511
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.6959484672544448,
+          "flat_LCDM_age_limit_Gyr": 4.573105798849941,
+          "conserved_matter_age_ceiling_Gyr": 7.130842912608147
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.4672951871697985,
+          "flat_LCDM_age_limit_Gyr": 8.231183699290284,
+          "conserved_matter_age_ceiling_Gyr": 11.570820797204021
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.5887550428297939,
+          "flat_LCDM_age_limit_Gyr": 6.293382877819537,
+          "conserved_matter_age_ceiling_Gyr": 9.321207198987953
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.607760123587858,
+          "flat_LCDM_age_limit_Gyr": 5.987262250233668,
+          "conserved_matter_age_ceiling_Gyr": 8.946322969842415
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6739562829023619,
+          "flat_LCDM_age_limit_Gyr": 4.923996671698994,
+          "conserved_matter_age_ceiling_Gyr": 7.5950179725523075
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.5,
+          "flat_LCDM_age_limit_Gyr": 7.398268359629473,
+          "conserved_matter_age_ceiling_Gyr": 10.539123495787454
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.6299605249474366,
+          "flat_LCDM_age_limit_Gyr": 5.3985167424175025,
+          "conserved_matter_age_ceiling_Gyr": 8.151580766631053
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.6502957234256935,
+          "flat_LCDM_age_limit_Gyr": 5.0851596765252705,
+          "conserved_matter_age_ceiling_Gyr": 7.7537114986458295
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.0,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.7211247851537042,
+          "flat_LCDM_age_limit_Gyr": 4.002086348338313,
+          "conserved_matter_age_ceiling_Gyr": 6.319554795596407
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.48254371613791286,
+          "flat_LCDM_age_limit_Gyr": 7.663068298227366,
+          "conserved_matter_age_ceiling_Gyr": 10.83832937119987
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.6079669854566528,
+          "flat_LCDM_age_limit_Gyr": 5.738015580949042,
+          "conserved_matter_age_ceiling_Gyr": 8.57472177358101
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.6275922299408531,
+          "flat_LCDM_age_limit_Gyr": 5.4350519288350085,
+          "conserved_matter_age_ceiling_Gyr": 8.197505530758573
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 8.9,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.6959484672544448,
+          "flat_LCDM_age_limit_Gyr": 4.3851699441026835,
+          "conserved_matter_age_ceiling_Gyr": 6.83779457373384
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.4672951871697985,
+          "flat_LCDM_age_limit_Gyr": 7.892915876031779,
+          "conserved_matter_age_ceiling_Gyr": 11.095307613757281
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.5887550428297939,
+          "flat_LCDM_age_limit_Gyr": 6.03475070475846,
+          "conserved_matter_age_ceiling_Gyr": 8.938143889440504
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.607760123587858,
+          "flat_LCDM_age_limit_Gyr": 5.741210376936394,
+          "conserved_matter_age_ceiling_Gyr": 8.578665861492727
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 9.8,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.6739562829023619,
+          "flat_LCDM_age_limit_Gyr": 4.721640644094926,
+          "conserved_matter_age_ceiling_Gyr": 7.282893946283034
+        }
+      ],
+      "central_mass_failure_probability_bracket": [
+        0.5,
+        0.8415
+      ],
+      "published_mass_and_age_marginalized_failure_probability": 0.7692
+    },
+    {
+      "name": "Gaia BH3",
+      "observed_mass": 32.7,
+      "reference_ages": [
+        {
+          "assumed_coeval_age_Gyr": 10,
+          "formation_z": 1.709670606783432,
+          "inferred_birth_mass": 1.6436080196384282,
+          "k_max_for_floor_2p2": 2.707508424650516
+        },
+        {
+          "assumed_coeval_age_Gyr": 11,
+          "formation_z": 2.3400519898029644,
+          "inferred_birth_mass": 0.8775827376848584,
+          "k_max_for_floor_2p2": 2.2379338429410143
+        },
+        {
+          "assumed_coeval_age_Gyr": 12,
+          "formation_z": 3.503105445535722,
+          "inferred_birth_mass": 0.35810583942488483,
+          "k_max_for_floor_2p2": 1.7935781786805738
+        },
+        {
+          "assumed_coeval_age_Gyr": 13,
+          "formation_z": 6.762031119735129,
+          "inferred_birth_mass": 0.06992325128542719,
+          "k_max_for_floor_2p2": 1.3170308962651096
+        }
+      ],
+      "limits": [
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.3209761309256965,
+          "flat_LCDM_age_limit_Gyr": 10.698985262293697,
+          "conserved_matter_age_ceiling_Gyr": 14.09853587096833
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.40440458386709777,
+          "flat_LCDM_age_limit_Gyr": 9.464486777702756,
+          "conserved_matter_age_ceiling_Gyr": 12.80053923500456
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.4174588105254118,
+          "flat_LCDM_age_limit_Gyr": 9.262865957049774,
+          "conserved_matter_age_ceiling_Gyr": 12.584236102460975
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.4629276869065202,
+          "flat_LCDM_age_limit_Gyr": 8.54694202808631,
+          "conserved_matter_age_ceiling_Gyr": 11.804551385923656
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.3127164657199403,
+          "flat_LCDM_age_limit_Gyr": 10.815207227511031,
+          "conserved_matter_age_ceiling_Gyr": 14.218711137310764
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.3939980578092812,
+          "flat_LCDM_age_limit_Gyr": 9.62377662583335,
+          "conserved_matter_age_ceiling_Gyr": 12.970492726527828
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.40671636060494926,
+          "flat_LCDM_age_limit_Gyr": 9.428924414426472,
+          "conserved_matter_age_ceiling_Gyr": 12.76248482814799
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.4510151883126352,
+          "flat_LCDM_age_limit_Gyr": 8.73636061558252,
+          "conserved_matter_age_ceiling_Gyr": 12.012701053041873
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.30524627853240943,
+          "flat_LCDM_age_limit_Gyr": 10.919252644333811,
+          "conserved_matter_age_ceiling_Gyr": 14.326042438287129
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.38458621172505614,
+          "flat_LCDM_age_limit_Gyr": 9.766674487887615,
+          "conserved_matter_age_ceiling_Gyr": 13.122282108035753
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.3970006990424678,
+          "flat_LCDM_age_limit_Gyr": 9.577951977333164,
+          "conserved_matter_age_ceiling_Gyr": 12.921682874531776
+        },
+        {
+          "h0": 67.4,
+          "omega_m": 0.315,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.44024131405130296,
+          "flat_LCDM_age_limit_Gyr": 8.9066010441009,
+          "conserved_matter_age_ceiling_Gyr": 12.198604319575402
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.3209761309256965,
+          "flat_LCDM_age_limit_Gyr": 10.413664037693176,
+          "conserved_matter_age_ceiling_Gyr": 13.910108568979908
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.40440458386709777,
+          "flat_LCDM_age_limit_Gyr": 9.19987428362789,
+          "conserved_matter_age_ceiling_Gyr": 12.629459692126948
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.4174588105254118,
+          "flat_LCDM_age_limit_Gyr": 9.001893438402236,
+          "conserved_matter_age_ceiling_Gyr": 12.416047456627558
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.4629276869065202,
+          "flat_LCDM_age_limit_Gyr": 8.299544076787573,
+          "conserved_matter_age_ceiling_Gyr": 11.646783246792728
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.3127164657199403,
+          "flat_LCDM_age_limit_Gyr": 10.528062844559301,
+          "conserved_matter_age_ceiling_Gyr": 14.028677689733192
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.3939980578092812,
+          "flat_LCDM_age_limit_Gyr": 9.35634265540973,
+          "conserved_matter_age_ceiling_Gyr": 12.797141750774893
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.40671636060494926,
+          "flat_LCDM_age_limit_Gyr": 9.164948320917333,
+          "conserved_matter_age_ceiling_Gyr": 12.59191388341691
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.4510151883126352,
+          "flat_LCDM_age_limit_Gyr": 8.48526972848589,
+          "conserved_matter_age_ceiling_Gyr": 11.852150988146185
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.30524627853240943,
+          "flat_LCDM_age_limit_Gyr": 10.630492554935854,
+          "conserved_matter_age_ceiling_Gyr": 14.134574505054664
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.38458621172505614,
+          "flat_LCDM_age_limit_Gyr": 9.496749146726737,
+          "conserved_matter_age_ceiling_Gyr": 12.94690246321464
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.3970006990424678,
+          "flat_LCDM_age_limit_Gyr": 9.311324857940445,
+          "conserved_matter_age_ceiling_Gyr": 12.74898424373198
+        },
+        {
+          "h0": 70.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.44024131405130296,
+          "flat_LCDM_age_limit_Gyr": 8.652254151006638,
+          "conserved_matter_age_ceiling_Gyr": 12.035569652642712
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 1.0,
+          "min_scale_factor": 0.3209761309256965,
+          "flat_LCDM_age_limit_Gyr": 9.985705241623593,
+          "conserved_matter_age_ceiling_Gyr": 13.33846027162457
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 2.0,
+          "min_scale_factor": 0.40440458386709777,
+          "flat_LCDM_age_limit_Gyr": 8.82179725827332,
+          "conserved_matter_age_ceiling_Gyr": 12.110440800669677
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 2.2,
+          "min_scale_factor": 0.4174588105254118,
+          "flat_LCDM_age_limit_Gyr": 8.631952612166529,
+          "conserved_matter_age_ceiling_Gyr": 11.905798931012727
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 30.240000000000002,
+          "mass_sigma_offset": -3,
+          "floor": 3.0,
+          "min_scale_factor": 0.4629276869065202,
+          "flat_LCDM_age_limit_Gyr": 7.958466922946989,
+          "conserved_matter_age_ceiling_Gyr": 11.168148318842343
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 1.0,
+          "min_scale_factor": 0.3127164657199403,
+          "flat_LCDM_age_limit_Gyr": 10.095402727659604,
+          "conserved_matter_age_ceiling_Gyr": 13.452156688785252
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 2.0,
+          "min_scale_factor": 0.3939980578092812,
+          "flat_LCDM_age_limit_Gyr": 8.971835422995632,
+          "conserved_matter_age_ceiling_Gyr": 12.27123181581154
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 2.2,
+          "min_scale_factor": 0.40671636060494926,
+          "flat_LCDM_age_limit_Gyr": 8.788306609098813,
+          "conserved_matter_age_ceiling_Gyr": 12.074437970399776
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 32.7,
+          "mass_sigma_offset": 0,
+          "floor": 3.0,
+          "min_scale_factor": 0.4510151883126352,
+          "flat_LCDM_age_limit_Gyr": 8.136560013616606,
+          "conserved_matter_age_ceiling_Gyr": 11.365076290003188
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 1.0,
+          "min_scale_factor": 0.30524627853240943,
+          "flat_LCDM_age_limit_Gyr": 10.193622997883695,
+          "conserved_matter_age_ceiling_Gyr": 13.553701580189403
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 2.0,
+          "min_scale_factor": 0.38458621172505614,
+          "flat_LCDM_age_limit_Gyr": 9.106471784532486,
+          "conserved_matter_age_ceiling_Gyr": 12.414837978424996
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 2.2,
+          "min_scale_factor": 0.3970006990424678,
+          "flat_LCDM_age_limit_Gyr": 8.928667671997687,
+          "conserved_matter_age_ceiling_Gyr": 12.225053384400528
+        },
+        {
+          "h0": 73.0,
+          "omega_m": 0.3,
+          "mass": 35.160000000000004,
+          "mass_sigma_offset": 3,
+          "floor": 3.0,
+          "min_scale_factor": 0.44024131405130296,
+          "flat_LCDM_age_limit_Gyr": 8.296682062609104,
+          "conserved_matter_age_ceiling_Gyr": 11.540957201164243
+        }
+      ],
+      "minimum_delay_after_13_Gyr_population_Gyr": 3.571075585573528,
+      "maximum_physical_conserved_omega_m_at_age_13": [
+        {
+          "mass_sigma_offset": 0,
+          "omega_m": 0.13791583077731334
+        },
+        {
+          "mass_sigma_offset": 3,
+          "omega_m": 0.14137798869407195
+        }
+      ],
+      "conservative_age_precision_at_mass_plus_3sigma_Gyr": 0.026105708489408148,
+      "timing_forecast": {
+        "fixed_specific_angular_momentum": {
+          "Pdot_over_P_per_year": -4.041907634520163e-10,
+          "ephemeris_offset_seconds_10yr": 0.6377645218356675,
+          "ephemeris_offset_seconds_20yr": 2.55105808734267
+        },
+        "fixed_total_orbital_angular_momentum": {
+          "Pdot_over_P_per_year": -4.1828181759071044e-10,
+          "ephemeris_offset_seconds_10yr": 0.6599985143400301,
+          "ephemeris_offset_seconds_20yr": 2.6399940573601204
+        }
+      },
+      "conditional_age_precision_3sigma_Gyr": 1.1406826742222786
+    }
+  ]
+}

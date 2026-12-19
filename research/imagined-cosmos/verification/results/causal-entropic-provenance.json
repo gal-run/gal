@@ -1,0 +1,48 @@
+{
+ "unit": "COSMOS-CAUSAL-ENTROPIC-20261211",
+ "registration": "private record monorepo#5522 comment 7613880297",
+ "amendments": [
+  "private record monorepo#5522 comment 7614662340"
+ ],
+ "files": {
+  "causal_entropic.py": "3ecb9b3d3cd8a172558363d7e812aca96108c1f908f5efc68fe3c9ee4497f8aa",
+  "causal_entropic_identities.py": "02b65f4cf55ae8ca67fa8a289f706b21270986909290568402930f69fe3b457b",
+  "causal_entropic_checks.py": "c46648b22d8c70e73c4a818d1e175e7c9965c6e35180597ae8742fa436b13ec6",
+  "CausalEntropic.lean": "8a91a91f9763abc4141ff9746249d74696dc082f2adb25788bc787f6164820e8",
+  "causal_entropic_replay.sh": "1559d48b95e4f2979b95ec4a8fe9d53cd6d710046a78c0cb82188c54994191cd"
+ },
+ "runs": {
+  "reported": {
+   "start": "2026-12-11 08:30:27 UTC",
+   "identities_end": "2026-12-11 08:33:52 UTC",
+   "main_end": "2026-12-11 08:31:54 UTC",
+   "end": "2026-12-11 08:54:13 UTC"
+  },
+  "lean": {
+   "start": "2026-12-11 08:30:27 UTC",
+   "end": "2026-12-11 08:30:38 UTC",
+   "theorems": 4,
+   "axiom_lines": [
+    "'CausalEntropic.radius_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalEntropic.flat_weight' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalEntropic.mmax_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CausalEntropic.cap_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]"
+   ]
+  }
+ },
+ "pre_run_commits": [
+  "83cf5ac9090a610e97985f6f321c2bfb8da5d770"
+ ],
+ "pre_run_review": "no reviewer agents (founder 2026-12-10: reviews in session); independent mpmath check",
+ "development": "toy star formation rates only before the digests, including one end-to-end toy run of both scripts; identities three runs and Lean three compilations, as stated in Amendment 1",
+ "route": "research worker over an internal route (Vault-signed SSH); results archive fetched in 6,500-character chunks, sha256 6189a665afec277b6f77b94d0fd826f27fc3e305e74a8a9a3e1b04ebc8509767",
+ "data": "published numbers only: Planck 2018; Nagamine et al. 2006, Hopkins and Beacom 2006, Madau and Dickinson 2014, Madau and Fragos 2017 fits; hep-th/0702115; no Euclid or DESI data",
+ "paper": {
+  "whitepaper/mono-whitepaper.md": "0357a5e132510649d21ca5eb670806462b4ff9f3b831beab37dda106698311e5",
+  "whitepaper/mono-whitepaper.pdf": "564634a287102fae5eb3d5e6ed0511b6c8da868dea1145370e22f41d7481e0d0",
+  "whitepaper/pdf/journal.typ": "6bb140ab9c9bf1917d0f715c251fca86cddc9afe3130843909bc5a5a5b462459",
+  "verification/results/causal-entropic-paper-audit.json": "8a617fddaaf9b0988ae5dfd1323763383d09eb17d028b0c35a3efc7e1b76e5e6",
+  "transfer": "rendered on the worker (Pandoc 3.8.3, Typst 0.14.2); fetched as a zstd 1.5.5 patch against the previous PDF (b98f870535d6dda8d91fbbaa0ee077b699e7ac4fc9e049e90e13b8c884d2eb19), 175,103 bytes, sha256 22fa4ebfada67ffeafc6238d757b8df4b44e7b019072b7daa4ab8cc08561513a"
+ },
+ "science_commit": "512fef7a82e7360d7279ed85ef46861ababf2ba1"
+}

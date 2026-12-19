@@ -1,0 +1,73 @@
+{
+  "exterior_trace_sign": "negative Ricci correction for one real conformal scalar",
+  "volume": "Invariant four-volume per unit static-coordinate time in isolated Schwarzschild exteriors; it also agrees with proper volume on the standard flat Painleve-Gullstrand slice. The flat FLRW matter density fixes the population budget.",
+  "omega_budget": 0.3153,
+  "omega_reference": 0.6847,
+  "inner_cutoff_over_rg": 2,
+  "required_minimum_rg_over_Planck_length_for_unit_upper_bound": 0.010089174627554655,
+  "rows": [
+    {
+      "name": "one Planck radius (outside controlled regime)",
+      "mass_kg": 2.1764343427178984e-08,
+      "rg_m": 1.6162550244237053e-35,
+      "vacuole_m": 1245808.8663627799,
+      "physical_number_density_per_m3": 1.2346877477048544e-19,
+      "integral_length_m": 3.5916778320526787e-37,
+      "external_finite_cell_fraction": 1.0,
+      "missing_outer_fraction": 1.7468893563152094e-122,
+      "magnitude_over_cosmic_Ricci": 0.00010179144466529259
+    },
+    {
+      "name": "local crossover",
+      "mass_kg": 3.2731819789869326e+21,
+      "rg_m": 2.430717396594796e-06,
+      "vacuole_m": 6625107727231743.0,
+      "physical_number_density_per_m3": 8.209799619725285e-49,
+      "integral_length_m": 2.388211542114575e-66,
+      "external_finite_cell_fraction": 1.0,
+      "missing_outer_fraction": 3.951068518980532e-64,
+      "magnitude_over_cosmic_Ricci": 4.500513984901233e-63
+    },
+    {
+      "name": "Sgr A*",
+      "mass_kg": 8.472614459044396e+36,
+      "rg_m": 6291899287.131582,
+      "vacuole_m": 9.096522027968872e+20,
+      "physical_number_density_per_m3": 3.1716500610614846e-64,
+      "integral_length_m": 9.226255979715242e-82,
+      "external_finite_cell_fraction": 1.0,
+      "missing_outer_fraction": 2.6473364999152027e-33,
+      "magnitude_over_cosmic_Ricci": 6.716879069035801e-94
+    },
+    {
+      "name": "M87*",
+      "mass_kg": 1.2924664159537333e+40,
+      "rg_m": 9598062747325.812,
+      "vacuole_m": 1.0471510109581205e+22,
+      "physical_number_density_per_m3": 2.0791386015666126e-67,
+      "integral_length_m": 6.04816565070256e-85,
+      "external_finite_cell_fraction": 1.0,
+      "missing_outer_fraction": 6.160455040006474e-27,
+      "magnitude_over_cosmic_Ricci": 2.886448973249263e-100
+    }
+  ],
+  "mass_mixtures": [
+    {
+      "decades": 1.0,
+      "direct": 6.0757625675256355e-64,
+      "upper": 4.5005139849012334e-63
+    },
+    {
+      "decades": 3.0,
+      "direct": 3.375547329153937e-64,
+      "upper": 4.5005139849012334e-63
+    },
+    {
+      "decades": 9.0,
+      "direct": 3.21480533876823e-64,
+      "upper": 4.5005139849012334e-63
+    }
+  ],
+  "comoving_number_redshift_power": 3,
+  "caveat": "A conditional bound on an exterior trace contribution. Interior stress, other fields, evaporation, cosmological junction dynamics and the full nonlinear averaged expansion have not been calculated here."
+}

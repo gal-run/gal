@@ -1,0 +1,144 @@
+{
+  "exact": {
+    "mixtures": 96,
+    "minimum_normalized_scalar_remainder": 3.189080486536531e-13
+  },
+  "optimizations": [
+    {
+      "x_over_K": 0.1,
+      "trace_allowance": 0.0001,
+      "lp_minimum": 0.9937,
+      "analytic_lower_bound": 0.9937,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 0.1,
+      "trace_allowance": 0.02,
+      "lp_minimum": -0.26,
+      "analytic_lower_bound": -0.26,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 0.1,
+      "trace_allowance": 0.12,
+      "lp_minimum": -6.56,
+      "analytic_lower_bound": -6.56,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 1.0,
+      "trace_allowance": 0.0001,
+      "lp_minimum": 0.9991,
+      "analytic_lower_bound": 0.9991,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 1.0,
+      "trace_allowance": 0.02,
+      "lp_minimum": 0.8200000000000001,
+      "analytic_lower_bound": 0.8200000000000001,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 1.0,
+      "trace_allowance": 0.12,
+      "lp_minimum": -0.07999999999999996,
+      "analytic_lower_bound": -0.08000000000000007,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 10.0,
+      "trace_allowance": 0.0001,
+      "lp_minimum": 0.99964,
+      "analytic_lower_bound": 0.99964,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 10.0,
+      "trace_allowance": 0.02,
+      "lp_minimum": 0.9279999999999999,
+      "analytic_lower_bound": 0.928,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 10.0,
+      "trace_allowance": 0.12,
+      "lp_minimum": 0.5680000000000001,
+      "analytic_lower_bound": 0.5680000000000001,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 1000.0,
+      "trace_allowance": 0.0001,
+      "lp_minimum": 0.9996994,
+      "analytic_lower_bound": 0.9996994,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 1000.0,
+      "trace_allowance": 0.02,
+      "lp_minimum": 0.93988,
+      "analytic_lower_bound": 0.93988,
+      "scalar_weight": 0.0
+    },
+    {
+      "x_over_K": 1000.0,
+      "trace_allowance": 0.12,
+      "lp_minimum": 0.6392800000000001,
+      "analytic_lower_bound": 0.63928,
+      "scalar_weight": 0.0
+    }
+  ],
+  "heavy_exchange": [
+    {
+      "mass_times_radius": 6.0,
+      "s_over_K": 360000.0,
+      "weight": 179999.0,
+      "constant_source_response": 0.0,
+      "real_space_force_kernel_times_weight": 3123.210391334375,
+      "momentum_trace_fraction": 0.33326667999733384
+    },
+    {
+      "mass_times_radius": 15.0,
+      "s_over_K": 2250000.0,
+      "weight": 1124999.0,
+      "constant_source_response": 0.0,
+      "real_space_force_kernel_times_weight": 5.506236874595736,
+      "momentum_trace_fraction": 0.33326667999733384
+    },
+    {
+      "mass_times_radius": 30.0,
+      "s_over_K": 9000000.0,
+      "weight": 4499999.0,
+      "constant_source_response": 0.0,
+      "real_space_force_kernel_times_weight": 1.3053881140668923e-05,
+      "momentum_trace_fraction": 0.3332666799973339
+    },
+    {
+      "mass_times_radius": 60.0,
+      "s_over_K": 36000000.0,
+      "weight": 17999999.0,
+      "constant_source_response": 0.0,
+      "real_space_force_kernel_times_weight": 9.614648283293623e-18,
+      "momentum_trace_fraction": 0.33326667999733384
+    },
+    {
+      "mass_times_radius": 120.0,
+      "s_over_K": 144000000.0,
+      "weight": 71999999.0,
+      "constant_source_response": 0.0,
+      "real_space_force_kernel_times_weight": 6.680054909048064e-43,
+      "momentum_trace_fraction": 0.3332666799973339
+    }
+  ],
+  "cassini_control": {
+    "measured_gamma_minus_one": 2.1e-05,
+    "one_sigma": 2.3e-05,
+    "gaussian_95_lower": -2.4080000000000003e-05,
+    "long_range_gamma": 0.5,
+    "force_window_threshold": 3.6120434890036085e-05,
+    "mass_times_orbital_radius_at_threshold": 12.857476711050923,
+    "scope": "One unscreened, conformally coupled scalar and a single circular orbit used to fix GM. The published fit uses spacecraft and planetary tracking; the finite-range value is an illustration, not a reanalysis."
+  },
+  "scope": "Exact finite-x algebra for the two resolvents specified in the input. Their published leading short-distance identification with conserved-source exchange is asymptotic. No universal finite-radius observable is identified here."
+}

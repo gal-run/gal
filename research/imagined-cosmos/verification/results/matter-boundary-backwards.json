@@ -1,0 +1,456 @@
+{
+  "functional_comparison": {
+    "cmb_lensing": {
+      "published": {
+        "mean": 0.7135423979903329,
+        "weighted_std": 0.4045858412981262,
+        "median": 0.7421957782224101,
+        "equal_tail_68": [
+          0.2938427990964358,
+          1.1067373090432804
+        ],
+        "equal_tail_95": [
+          -0.10754640818168132,
+          1.4611590303440627
+        ],
+        "equal_tail_99": [
+          -0.3838187263469514,
+          1.734570536062111
+        ],
+        "one_sided_95_upper": 1.3362438550362725,
+        "chiral_bag_band_weight": 0.22137796947281382,
+        "sample_extrema": [
+          -0.9351107317148459,
+          2.2181415226771954
+        ],
+        "upper_tails": {
+          "0": {
+            "weighted_fraction": 0.9552595704739982,
+            "members": 18937,
+            "contiguous_block_jackknife_std": 0.0035573628159928207,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.35": {
+            "weighted_fraction": 0.8089033901714081,
+            "members": 16080,
+            "contiguous_block_jackknife_std": 0.00863340552997864,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.5": {
+            "weighted_fraction": 0.7054551143093392,
+            "members": 14057,
+            "contiguous_block_jackknife_std": 0.010851287878069656,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.65": {
+            "weighted_fraction": 0.5875254206985944,
+            "members": 11691,
+            "contiguous_block_jackknife_std": 0.01218670421291639,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "1": {
+            "weighted_fraction": 0.24256374729032115,
+            "members": 4886,
+            "contiguous_block_jackknife_std": 0.010149863143445608,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          }
+        }
+      },
+      "compensating_cold_dark_matter_coefficient_at_fixed_baryons": {
+        "0.35": {
+          "median": 0.07442666909648779,
+          "equal_tail_95": [
+            -0.08538358931894323,
+            0.21503922965806363
+          ],
+          "weight_at_nonnegative_coefficient": 0.8089033901714081
+        },
+        "0.5": {
+          "median": 0.04591115037274075,
+          "equal_tail_95": [
+            -0.11329652764554499,
+            0.1859405500433232
+          ],
+          "weight_at_nonnegative_coefficient": 0.7054551143093392
+        },
+        "1.0": {
+          "median": -0.049020336755069616,
+          "equal_tail_95": [
+            -0.20599455019861557,
+            0.08917474740737077
+          ],
+          "weight_at_nonnegative_coefficient": 0.24256374729032115
+        }
+      },
+      "explicit_face": {
+        "mean": 0.3314656273564605,
+        "weighted_std": 0.188267961641467,
+        "median": 0.3444849771043008,
+        "equal_tail_68": [
+          0.13615908464072124,
+          0.5144955382221595
+        ],
+        "equal_tail_95": [
+          -0.04974718764309892,
+          0.6802251085599291
+        ],
+        "equal_tail_99": [
+          -0.17736294552836684,
+          0.8084518562056985
+        ],
+        "one_sided_95_upper": 0.6217598875295428,
+        "chiral_bag_band_weight": 0.45209734730819945,
+        "sample_extrema": [
+          -0.43124666473611306,
+          1.0359720851000755
+        ],
+        "upper_tails": {
+          "0": {
+            "weighted_fraction": 0.9552595704739982,
+            "members": 18937,
+            "contiguous_block_jackknife_std": 0.0035573628159928207,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.35": {
+            "weighted_fraction": 0.4887255011509151,
+            "members": 9695,
+            "contiguous_block_jackknife_std": 0.012131530234633028,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.5": {
+            "weighted_fraction": 0.1809283303908642,
+            "members": 3639,
+            "contiguous_block_jackknife_std": 0.009146754150050848,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.65": {
+            "weighted_fraction": 0.03662815384271571,
+            "members": 732,
+            "contiguous_block_jackknife_std": 0.004630604355970031,
+            "blocks_with_events": 46,
+            "total_blocks": 48
+          },
+          "1": {
+            "weighted_fraction": 0.00017878293516883814,
+            "members": 4,
+            "contiguous_block_jackknife_std": 0.00017878440777624224,
+            "blocks_with_events": 1,
+            "total_blocks": 48
+          }
+        }
+      },
+      "explicit_face_plus_area": {
+        "mean": 0.715202873540815,
+        "weighted_std": 0.4059600012048123,
+        "median": 0.7435327797599044,
+        "equal_tail_68": [
+          0.2940525849378761,
+          1.1097559514662538
+        ],
+        "equal_tail_95": [
+          -0.10751880829021437,
+          1.4665083484774366
+        ],
+        "equal_tail_99": [
+          -0.38347389517034014,
+          1.7421824580196748
+        ],
+        "one_sided_95_upper": 1.3406923619378905,
+        "chiral_bag_band_weight": 0.22095336000178784,
+        "sample_extrema": [
+          -0.9330778408034055,
+          2.230801032720491
+        ],
+        "upper_tails": {
+          "0": {
+            "weighted_fraction": 0.9552595704739982,
+            "members": 18937,
+            "contiguous_block_jackknife_std": 0.0035573628159928207,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.35": {
+            "weighted_fraction": 0.8092162603079536,
+            "members": 16084,
+            "contiguous_block_jackknife_std": 0.008620980195740858,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.5": {
+            "weighted_fraction": 0.7059244195141574,
+            "members": 14068,
+            "contiguous_block_jackknife_std": 0.010822819147622962,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.65": {
+            "weighted_fraction": 0.5882629003061658,
+            "members": 11704,
+            "contiguous_block_jackknife_std": 0.012101870572894469,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "1": {
+            "weighted_fraction": 0.2442621851744251,
+            "members": 4921,
+            "contiguous_block_jackknife_std": 0.010147408015134095,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          }
+        }
+      }
+    },
+    "cmb_lensing_bao": {
+      "published": {
+        "mean": -0.060561442684676094,
+        "weighted_std": 0.1534585952266126,
+        "median": -0.056548073163328015,
+        "equal_tail_68": [
+          -0.21290311821769115,
+          0.09260456629472111
+        ],
+        "equal_tail_95": [
+          -0.3698472675369185,
+          0.2283362035201262
+        ],
+        "equal_tail_99": [
+          -0.49445779300754983,
+          0.3221767416218251
+        ],
+        "one_sided_95_upper": 0.18590724279811927,
+        "chiral_bag_band_weight": 0.0022710896714045006,
+        "sample_extrema": [
+          -0.6999761247150349,
+          0.4584912701429203
+        ],
+        "upper_tails": {
+          "0": {
+            "weighted_fraction": 0.3508967983597022,
+            "members": 1576,
+            "contiguous_block_jackknife_std": 0.009908937344793142,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.35": {
+            "weighted_fraction": 0.0022710896714045006,
+            "members": 9,
+            "contiguous_block_jackknife_std": 0.0007791874199124086,
+            "blocks_with_events": 8,
+            "total_blocks": 48
+          },
+          "0.5": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "0.65": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "1": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          }
+        }
+      },
+      "compensating_cold_dark_matter_coefficient_at_fixed_baryons": {
+        "0.35": {
+          "median": -0.0761605471913826,
+          "equal_tail_95": [
+            -0.1318944613694825,
+            -0.023075587685870876
+          ],
+          "weight_at_nonnegative_coefficient": 0.0022710896714045006
+        },
+        "0.5": {
+          "median": -0.10427767640837764,
+          "equal_tail_95": [
+            -0.1595668060670065,
+            -0.05169375244053334
+          ],
+          "weight_at_nonnegative_coefficient": 0.0
+        },
+        "1.0": {
+          "median": -0.1979292846530882,
+          "equal_tail_95": [
+            -0.25076242430208145,
+            -0.146692056057997
+          ],
+          "weight_at_nonnegative_coefficient": 0.0
+        }
+      },
+      "explicit_face": {
+        "mean": -0.02797057700630756,
+        "weighted_std": 0.07097953881923845,
+        "median": -0.026157891453119437,
+        "equal_tail_68": [
+          -0.09843541356723466,
+          0.042876750845962146
+        ],
+        "equal_tail_95": [
+          -0.17090068513747492,
+          0.10578609671010474
+        ],
+        "equal_tail_99": [
+          -0.22837436801365865,
+          0.14933362739243974
+        ],
+        "one_sided_95_upper": 0.08610852894159489,
+        "chiral_bag_band_weight": 0.0,
+        "sample_extrema": [
+          -0.3230514369510565,
+          0.21261944722447748
+        ],
+        "upper_tails": {
+          "0": {
+            "weighted_fraction": 0.35117381954293153,
+            "members": 1577,
+            "contiguous_block_jackknife_std": 0.009874745602838193,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.35": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "0.5": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "0.65": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "1": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          }
+        }
+      },
+      "explicit_face_plus_area": {
+        "mean": -0.06049728217881175,
+        "weighted_std": 0.15340769286868616,
+        "median": -0.056540526724516094,
+        "equal_tail_68": [
+          -0.21279714523135682,
+          0.09262506706609876
+        ],
+        "equal_tail_95": [
+          -0.36952809660889585,
+          0.22846289687671711
+        ],
+        "equal_tail_99": [
+          -0.4938946980434067,
+          0.3224338588690711
+        ],
+        "one_sided_95_upper": 0.1859904241432231,
+        "chiral_bag_band_weight": 0.0022710896714045006,
+        "sample_extrema": [
+          -0.6988470625467451,
+          0.45901169093324967
+        ],
+        "upper_tails": {
+          "0": {
+            "weighted_fraction": 0.3508967983597022,
+            "members": 1576,
+            "contiguous_block_jackknife_std": 0.009908937344793142,
+            "blocks_with_events": 48,
+            "total_blocks": 48
+          },
+          "0.35": {
+            "weighted_fraction": 0.0022710896714045006,
+            "members": 9,
+            "contiguous_block_jackknife_std": 0.0007791874199124086,
+            "blocks_with_events": 8,
+            "total_blocks": 48
+          },
+          "0.5": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "0.65": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          },
+          "1": {
+            "weighted_fraction": 0.0,
+            "members": 0,
+            "contiguous_block_jackknife_std": 0.0,
+            "blocks_with_events": 0,
+            "total_blocks": 48
+          }
+        }
+      }
+    }
+  },
+  "fixed_vacuum_derivative_checks": [
+    {
+      "K": 0.002796110200219157,
+      "L": 0.3,
+      "fixed_T": 4.7489255482839265,
+      "raw_vacuum_derivative": 0.0007044150445063845,
+      "relative_finite_difference_error": 9.548184465302256e-11,
+      "exact": 0.0007044150444391257,
+      "primitive_linear": 0.0007038339164863375,
+      "published": 0.0015211735366159004,
+      "area": 0.0008173396201295631
+    },
+    {
+      "K": 0.002796110200219157,
+      "L": 0.04,
+      "fixed_T": 5.129532944241214,
+      "raw_vacuum_derivative": 0.0017838274997405976,
+      "relative_finite_difference_error": 1.7849144384740612e-10,
+      "exact": 0.0017838275000589955,
+      "primitive_linear": 0.0017824076976589462,
+      "published": 0.003865071788287391,
+      "area": 0.0020826640906284445
+    },
+    {
+      "K": -0.002796110200219157,
+      "L": 0.3,
+      "fixed_T": 4.729276097079764,
+      "raw_vacuum_derivative": -0.0006767285868602053,
+      "relative_finite_difference_error": 1.7675416685847267e-11,
+      "exact": -0.0006767285868721668,
+      "primitive_linear": -0.0006772798075133195,
+      "published": -0.0014635477469712476,
+      "area": -0.0007862679394579283
+    }
+  ],
+  "statement": "The area term is the exact difference of the two first-order kernels. The added curved-area continuation is an explicit sensitivity, with its physical boundary origin unresolved."
+}

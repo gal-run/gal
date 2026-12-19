@@ -1,0 +1,429 @@
+{
+  "fixed_number_fermion": {
+    "histories": [
+      {
+        "lapse_amplitude": -0.3,
+        "proper_time": 2.07,
+        "unwrapped_worldline_phase": -3.5189999999999997,
+        "projection_error": 5.117875266520903e-16,
+        "evolution_error": 6.5503746492101e-14,
+        "restored_endpoint_error": 1.1102230246251565e-16,
+        "omitted_endpoint_amplitude_error": 1.9644964655677182,
+        "phase_response_to_lapse_deformation": -1.3033333333357238,
+        "analytic_phase_response": -1.3033333333333332
+      },
+      {
+        "lapse_amplitude": 0.0,
+        "proper_time": 2.3,
+        "unwrapped_worldline_phase": -3.9099999999999997,
+        "projection_error": 1.1102230246251565e-16,
+        "evolution_error": 7.90828779353902e-14,
+        "restored_endpoint_error": 5.551115123125783e-16,
+        "omitted_endpoint_amplitude_error": 1.8541944131739152,
+        "phase_response_to_lapse_deformation": -1.3033333333369297,
+        "analytic_phase_response": -1.3033333333333332
+      },
+      {
+        "lapse_amplitude": 0.4,
+        "proper_time": 2.6066666666666665,
+        "unwrapped_worldline_phase": -4.431333333333333,
+        "projection_error": 2.7755575615628914e-16,
+        "evolution_error": 5.399440445653255e-14,
+        "restored_endpoint_error": 6.661338147750939e-16,
+        "omitted_endpoint_amplitude_error": 1.5983554233844597,
+        "phase_response_to_lapse_deformation": -1.3033333333417934,
+        "analytic_phase_response": -1.3033333333333332
+      }
+    ],
+    "relative_arm_phase_rad": -0.9123333333333333
+  },
+  "null_boundary": [
+    {
+      "curvature": 0.002796110200219157,
+      "vacuum": 0.3,
+      "start": 0.5698710657940712,
+      "end": 4.7489255482839265,
+      "tests": [
+        {
+          "initial_potential": 0.37,
+          "volume_action_per_4pi": -5.392969124379412,
+          "worldline_action_per_4pi": -5.392969124379411,
+          "flux_action_per_4pi": -5.392969124379393,
+          "without_entry_cap_per_4pi": -16.9811532806154,
+          "action_relative_error": 3.4585302425310943e-15,
+          "vacuum_derivative_volume_tangent": -0.10332691428231024,
+          "vacuum_derivative_boundary_finite_difference": -0.10332691428952914,
+          "derivative_relative_error": 6.986472090690693e-11
+        },
+        {
+          "initial_potential": 4.1,
+          "volume_action_per_4pi": -5.392969124379412,
+          "worldline_action_per_4pi": -5.392969124379411,
+          "flux_action_per_4pi": -5.392969124379164,
+          "without_entry_cap_per_4pi": -133.8025773421295,
+          "action_relative_error": 4.594904465077025e-14,
+          "vacuum_derivative_volume_tangent": -0.10332691428231024,
+          "vacuum_derivative_boundary_finite_difference": -0.10332691434911111,
+          "derivative_relative_error": 6.465001965342674e-10
+        }
+      ]
+    },
+    {
+      "curvature": 0.002796110200219157,
+      "vacuum": 0.04,
+      "start": 0.6155439533089457,
+      "end": 5.129532944241214,
+      "tests": [
+        {
+          "initial_potential": 0.37,
+          "volume_action_per_4pi": -8.459089569950047,
+          "worldline_action_per_4pi": -8.45908956995007,
+          "flux_action_per_4pi": -8.45908956995001,
+          "without_entry_cap_per_4pi": -23.039014576637356,
+          "action_relative_error": 4.409870981851484e-15,
+          "vacuum_derivative_volume_tangent": -0.24533905429642835,
+          "vacuum_derivative_boundary_finite_difference": -0.24533905430039007,
+          "derivative_relative_error": 1.6147938013512117e-11
+        },
+        {
+          "initial_potential": 4.1,
+          "volume_action_per_4pi": -8.459089569950047,
+          "worldline_action_per_4pi": -8.45908956995007,
+          "flux_action_per_4pi": -8.459089569949498,
+          "without_entry_cap_per_4pi": -170.0204207251336,
+          "action_relative_error": 6.48881015901004e-14,
+          "vacuum_derivative_volume_tangent": -0.24533905429642835,
+          "vacuum_derivative_boundary_finite_difference": -0.24533905426930383,
+          "derivative_relative_error": 1.1055934378739004e-10
+        }
+      ]
+    },
+    {
+      "curvature": -0.002796110200219157,
+      "vacuum": 0.3,
+      "start": 0.5675131316495717,
+      "end": 4.729276097079764,
+      "tests": [
+        {
+          "initial_potential": 0.37,
+          "volume_action_per_4pi": -5.321417451367832,
+          "worldline_action_per_4pi": -5.321417451367813,
+          "flux_action_per_4pi": -5.321417451367855,
+          "without_entry_cap_per_4pi": -16.991163199070332,
+          "action_relative_error": 4.3395653739338676e-15,
+          "vacuum_derivative_volume_tangent": -0.09965787231255217,
+          "vacuum_derivative_boundary_finite_difference": -0.09965787231706416,
+          "derivative_relative_error": 4.527477760401436e-11
+        },
+        {
+          "initial_potential": 4.1,
+          "volume_action_per_4pi": -5.321417451367832,
+          "worldline_action_per_4pi": -5.321417451367813,
+          "flux_action_per_4pi": -5.321417451368319,
+          "without_entry_cap_per_4pi": -134.63481627726063,
+          "action_relative_error": 9.146468557368306e-14,
+          "vacuum_derivative_volume_tangent": -0.09965787231255217,
+          "vacuum_derivative_boundary_finite_difference": -0.09965787236628405,
+          "derivative_relative_error": 5.391634279317266e-10
+        }
+      ]
+    },
+    {
+      "curvature": 0.0,
+      "vacuum": 0.3,
+      "start": 0.5686865692685974,
+      "end": 4.739054743904979,
+      "tests": [
+        {
+          "initial_potential": 0.37,
+          "volume_action_per_4pi": -5.356951306757432,
+          "worldline_action_per_4pi": -5.356951306757431,
+          "flux_action_per_4pi": -5.356951306757431,
+          "without_entry_cap_per_4pi": -16.986075664733228,
+          "action_relative_error": 3.3159846668001186e-16,
+          "vacuum_derivative_volume_tangent": -0.10146917971710306,
+          "vacuum_derivative_boundary_finite_difference": -0.10146917972371956,
+          "derivative_relative_error": 6.52069823939717e-11
+        },
+        {
+          "initial_potential": 4.1,
+          "volume_action_per_4pi": -5.356951306757432,
+          "worldline_action_per_4pi": -5.356951306757431,
+          "flux_action_per_4pi": -5.3569513067574235,
+          "without_entry_cap_per_4pi": -134.2202212194622,
+          "action_relative_error": 1.6579923334000593e-15,
+          "vacuum_derivative_volume_tangent": -0.10146917971710306,
+          "vacuum_derivative_boundary_finite_difference": -0.10146917976664818,
+          "derivative_relative_error": 4.882775060011938e-10
+        }
+      ]
+    }
+  ],
+  "nested_cones": [
+    {
+      "curvature": 0.002796110200219157,
+      "vacuum": 0.3,
+      "epochs": [
+        {
+          "scale_factor": 0.25,
+          "redshift_label": 3.0,
+          "end_conformal_time": 2.556738059248771,
+          "required_constant_source": 0.0028895339933152396,
+          "local_source_response": 0.005936861189054892,
+          "original_geometry_integral": 2.7456439240480603e-07,
+          "reconstructed_geometry_integral": 2.745643924051847e-07,
+          "reconstruction_relative_error": 1.3791907379729376e-12,
+          "denominator_crosscheck_relative_error": 3.0233593406592263e-12,
+          "curvature_times_squared_depth": 0.018277919340956742
+        },
+        {
+          "scale_factor": 0.5,
+          "redshift_label": 1.0,
+          "end_conformal_time": 3.5995350476503276,
+          "required_constant_source": 0.005756657326242404,
+          "local_source_response": 0.012422774854587187,
+          "original_geometry_integral": 2.986288196745069e-05,
+          "reconstructed_geometry_integral": 2.986288196747564e-05,
+          "reconstruction_relative_error": 8.354921176568746e-13,
+          "denominator_crosscheck_relative_error": 4.269917752708352e-13,
+          "curvature_times_squared_depth": 0.036228228381651045
+        },
+        {
+          "scale_factor": 0.75,
+          "redshift_label": 0.33333333333333326,
+          "end_conformal_time": 4.287830845286216,
+          "required_constant_source": 0.008426399430074998,
+          "local_source_response": 0.02028245483561763,
+          "original_geometry_integral": 0.0003471357376875879,
+          "reconstructed_geometry_integral": 0.0003471357376878269,
+          "reconstruction_relative_error": 6.883709537012884e-13,
+          "denominator_crosscheck_relative_error": 5.495603971894525e-13,
+          "curvature_times_squared_depth": 0.05140786551377231
+        },
+        {
+          "scale_factor": 1.0,
+          "redshift_label": 0.0,
+          "end_conformal_time": 4.748925548284149,
+          "required_constant_source": 0.010829999999992419,
+          "local_source_response": 0.030227822476985154,
+          "original_geometry_integral": 0.0015211735366159678,
+          "reconstructed_geometry_integral": 0.0015211735366169549,
+          "reconstruction_relative_error": 6.488790621658006e-13,
+          "denominator_crosscheck_relative_error": 5.406786129924512e-13,
+          "curvature_times_squared_depth": 0.06305869890908215
+        }
+      ],
+      "fractional_source_change_half_to_today_relative_to_today": 0.4684526937907263,
+      "passes_constant_source_half_and_today": false
+    },
+    {
+      "curvature": 0.002796110200219157,
+      "vacuum": 0.04,
+      "epochs": [
+        {
+          "scale_factor": 0.25,
+          "redshift_label": 3.0,
+          "end_conformal_time": 2.562075413110731,
+          "required_constant_source": 0.0028948292427653363,
+          "local_source_response": 0.005906088756048788,
+          "original_geometry_integral": 2.8147345443179265e-07,
+          "reconstructed_geometry_integral": 2.814734544323401e-07,
+          "reconstruction_relative_error": 1.9449364517425706e-12,
+          "denominator_crosscheck_relative_error": 3.325340003357269e-12,
+          "curvature_times_squared_depth": 0.01835431164084755
+        },
+        {
+          "scale_factor": 0.5,
+          "redshift_label": 1.0,
+          "end_conformal_time": 3.6547347153230647,
+          "required_constant_source": 0.005834060965501966,
+          "local_source_response": 0.011957219185866192,
+          "original_geometry_integral": 3.5855301726057166e-05,
+          "reconstructed_geometry_integral": 3.585530172610788e-05,
+          "reconstruction_relative_error": 1.4143949200448186e-12,
+          "denominator_crosscheck_relative_error": 1.0635936575909e-12,
+          "curvature_times_squared_depth": 0.03734788396071442
+        },
+        {
+          "scale_factor": 0.75,
+          "redshift_label": 0.33333333333333326,
+          "end_conformal_time": 4.473639945344791,
+          "required_constant_source": 0.008745591873616829,
+          "local_source_response": 0.018249458778401003,
+          "original_geometry_integral": 0.0005790906926284977,
+          "reconstructed_geometry_integral": 0.0005790906926293832,
+          "reconstruction_relative_error": 1.5290660436101378e-12,
+          "denominator_crosscheck_relative_error": 1.1894929485833927e-12,
+          "curvature_times_squared_depth": 0.05595982387925102
+        },
+        {
+          "scale_factor": 1.0,
+          "redshift_label": 0.0,
+          "end_conformal_time": 5.12953294424162,
+          "required_constant_source": 0.011586124116824819,
+          "local_source_response": 0.025019160858228917,
+          "original_geometry_integral": 0.00386507178828709,
+          "reconstructed_geometry_integral": 0.0038650717882916033,
+          "reconstruction_relative_error": 1.167718751641313e-12,
+          "denominator_crosscheck_relative_error": 1.1253220577600587e-12,
+          "curvature_times_squared_depth": 0.07357155420015704
+        }
+      ],
+      "fractional_source_change_half_to_today_relative_to_today": 0.4964613785700759,
+      "passes_constant_source_half_and_today": false
+    },
+    {
+      "curvature": -0.002796110200219157,
+      "vacuum": 0.3,
+      "epochs": [
+        {
+          "scale_factor": 0.25,
+          "redshift_label": 3.0,
+          "end_conformal_time": 2.5524927880624606,
+          "required_constant_source": -0.0028886294141998803,
+          "local_source_response": -0.0059452453283404495,
+          "original_geometry_integral": -2.700862381429471e-07,
+          "reconstructed_geometry_integral": -2.70086238142823e-07,
+          "reconstruction_relative_error": 4.594470552293685e-13,
+          "denominator_crosscheck_relative_error": 5.327072116756426e-12,
+          "curvature_times_squared_depth": -0.018217271513587385
+        },
+        {
+          "scale_factor": 0.5,
+          "redshift_label": 1.0,
+          "end_conformal_time": 3.588651722606926,
+          "required_constant_source": -0.005754254654095046,
+          "local_source_response": -0.012451610800083094,
+          "original_geometry_integral": -2.8985769828875063e-05,
+          "reconstructed_geometry_integral": -2.8985769828899972e-05,
+          "reconstruction_relative_error": 8.593715143642678e-13,
+          "denominator_crosscheck_relative_error": 6.283862319378386e-13,
+          "curvature_times_squared_depth": -0.03600948484136747
+        },
+        {
+          "scale_factor": 0.75,
+          "redshift_label": 0.33333333333333326,
+          "end_conformal_time": 4.271467157868718,
+          "required_constant_source": -0.00842501053146319,
+          "local_source_response": -0.02032744334442355,
+          "original_geometry_integral": -0.00033459658695634604,
+          "reconstructed_geometry_integral": -0.0003345965869565875,
+          "reconstruction_relative_error": 7.216207015405792e-13,
+          "denominator_crosscheck_relative_error": 6.45261621912141e-13,
+          "curvature_times_squared_depth": -0.0510162376299498
+        },
+        {
+          "scale_factor": 1.0,
+          "redshift_label": 0.0,
+          "end_conformal_time": 4.729276097079984,
+          "required_constant_source": -0.010833445493355633,
+          "local_source_response": -0.030272726774790624,
+          "original_geometry_integral": -0.0014635477469713421,
+          "reconstructed_geometry_integral": -0.0014635477469722264,
+          "reconstruction_relative_error": 6.041998245080094e-13,
+          "denominator_crosscheck_relative_error": 4.82280881897168e-13,
+          "curvature_times_squared_depth": -0.0625379472610206
+        }
+      ],
+      "fractional_source_change_half_to_today_relative_to_today": 0.4688435311162783,
+      "passes_constant_source_half_and_today": false
+    },
+    {
+      "curvature": 0.0,
+      "vacuum": 0.3,
+      "epochs": [
+        {
+          "scale_factor": 0.25,
+          "redshift_label": 3.0,
+          "end_conformal_time": 2.5546108294292886,
+          "required_constant_source": 0.0,
+          "local_source_response": 0.0,
+          "original_geometry_integral": 0.0,
+          "reconstructed_geometry_integral": 0.0,
+          "reconstruction_relative_error": 0.0,
+          "denominator_crosscheck_relative_error": 6.52322640348757e-12,
+          "curvature_times_squared_depth": 0.0
+        },
+        {
+          "scale_factor": 0.5,
+          "redshift_label": 1.0,
+          "end_conformal_time": 3.5940725810383825,
+          "required_constant_source": 0.0,
+          "local_source_response": 0.0,
+          "original_geometry_integral": 0.0,
+          "reconstructed_geometry_integral": 0.0,
+          "reconstruction_relative_error": 0.0,
+          "denominator_crosscheck_relative_error": 5.488942633746774e-13,
+          "curvature_times_squared_depth": 0.0
+        },
+        {
+          "scale_factor": 0.75,
+          "redshift_label": 0.33333333333333326,
+          "end_conformal_time": 4.279611766398538,
+          "required_constant_source": 0.0,
+          "local_source_response": 0.0,
+          "original_geometry_integral": 0.0,
+          "reconstructed_geometry_integral": 0.0,
+          "reconstruction_relative_error": 0.0,
+          "denominator_crosscheck_relative_error": 6.410427744185654e-13,
+          "curvature_times_squared_depth": 0.0
+        },
+        {
+          "scale_factor": 1.0,
+          "redshift_label": 0.0,
+          "end_conformal_time": 4.739054743905199,
+          "required_constant_source": 0.0,
+          "local_source_response": 0.0,
+          "original_geometry_integral": 0.0,
+          "reconstructed_geometry_integral": 0.0,
+          "reconstruction_relative_error": 0.0,
+          "denominator_crosscheck_relative_error": 5.240252676230739e-13,
+          "curvature_times_squared_depth": 0.0
+        }
+      ],
+      "fractional_source_change_half_to_today_relative_to_today": null,
+      "passes_constant_source_half_and_today": null
+    }
+  ],
+  "one_epoch_conditional_inversion": [
+    {
+      "baryon_coefficient": 0,
+      "curvature": 0.0,
+      "Omega_k": -0.0,
+      "K_times_depth_squared": 0.0,
+      "vacuum_fixed": 0.3
+    },
+    {
+      "baryon_coefficient": 0.5,
+      "curvature": 0.002796110200219157,
+      "Omega_k": -0.006359917235837191,
+      "K_times_depth_squared": 0.06305869890908215,
+      "vacuum_fixed": 0.3
+    },
+    {
+      "baryon_coefficient": 1,
+      "curvature": 0.005593111205214404,
+      "Omega_k": -0.01280331462283919,
+      "K_times_depth_squared": 0.12666755610005817,
+      "vacuum_fixed": 0.3
+    }
+  ],
+  "laboratory_phase": {
+    "measured_vertical": 10.619,
+    "predicted_vertical_final_calibration": 10.618,
+    "predicted_from_separate_Fig2_grating_example": 10.619297441795775,
+    "Fig2_grating_only_std": 0.02729896514600456,
+    "measured_to_predicted_ratio": 1.0000941796948577,
+    "ratio_std_zero_covariance": 0.0024142143195468114,
+    "ratio_std_extremes_over_unknown_correlation": [
+      0.0014129082984249942,
+      0.00310814280586519
+    ],
+    "difference": 0.0009999999999994458,
+    "difference_std_zero_covariance": 0.025632011235952594,
+    "horizontal_null_fit_over_quoted_error": -2.466666666666667,
+    "inclination_slope_fraction": 0.89,
+    "overall_accuracy_as_reported": 0.0025,
+    "scope": "Local neutron phase and a conditional comparison using separate calibration and fit uncertainties. Both cosmological boundary prescriptions can share this laboratory limit."
+  }
+}

@@ -1,0 +1,55 @@
+{
+  "start": {
+    "weyl": {
+      "rms_norm_pure": 0.000582420247127337,
+      "rms_norm_curvature": 5.1004446793591e-05
+    },
+    "delta_m": {
+      "rms_norm_pure": 5.3009848108333495e-05,
+      "rms_norm_curvature": 2.537023454845692e-06
+    },
+    "dweyl_dchi": {
+      "rms_norm_pure": 0.00019935688743780527,
+      "rms_norm_curvature": 1.3148822312069091e-05
+    }
+  },
+  "window_refinement": {
+    "[1, 0, 0]": 0.07857863252809293,
+    "[0, 0, 1]": 0.00019329144561088188,
+    "[1, 0.25, 0.0625]": 0.07779803226909453
+  },
+  "limber": {
+    "gr": {
+      "primary_band_distance": 0.023765335882456547,
+      "lensing_sigma_max": 0.030046859351925196
+    },
+    "regular": {
+      "primary_band_distance": 0.012993855796141662,
+      "lensing_sigma_max": 0.07687156464173633
+    },
+    "pure": {
+      "primary_band_distance": 4.175745751198971e-08,
+      "lensing_sigma_max": 0.00010625308052587655
+    },
+    "quarter": {
+      "primary_band_distance": 0.0128487070510197,
+      "lensing_sigma_max": 0.07546699344687165
+    },
+    "bridge": {
+      "primary_band_distance": 0.012237559892624459,
+      "lensing_sigma_max": 0.01529740346506122
+    },
+    "bridgepure": {
+      "primary_band_distance": 2.1386185759927047e-08,
+      "lensing_sigma_max": 8.14957881134833e-06
+    },
+    "cold": {
+      "primary_band_distance": 0.0252194659239007,
+      "lensing_sigma_max": 0.03349640953734125
+    },
+    "coldpure": {
+      "primary_band_distance": 4.349591703571314e-08,
+      "lensing_sigma_max": 1.700871331299126e-05
+    }
+  }
+}

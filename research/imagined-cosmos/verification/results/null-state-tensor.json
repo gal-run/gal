@@ -1,0 +1,42 @@
+{
+  "sympy": "1.14.0",
+  "exact_identities": {
+    "initial_slice_R3rr": "-2*(r*Derivative(sigma(t, r), (r, 2)) + Derivative(sigma(t, r), r))/r",
+    "lapse_acceleration": "Derivative(sigma(t, r), r)",
+    "angular_expansion_of_radial_unit_vector": "2*(r*Derivative(sigma(t, r), r) + 1)/r",
+    "volume_scalar_from_source_definition": "-(3*r*Derivative(sigma(t, r), r)**2 + r*Derivative(sigma(t, r), (r, 2)) + 4*Derivative(sigma(t, r), r))/r",
+    "volume_scalar_from_oriented_face_flux": "-2*(-Derivative(sigma(t, r), r)**2 + Derivative(sigma(t, r), (r, 2)))",
+    "volume_scalar_difference": "(-5*r*Derivative(sigma(t, r), r)**2 + r*Derivative(sigma(t, r), (r, 2)) - 4*Derivative(sigma(t, r), r))/r",
+    "pressure_reference_density": "-2*r*exp(2*sigma(t, r))*Derivative(sigma(t, r), r)",
+    "source_residual_in_geometric_variables": "(-5*r*Derivative(sigma(t, r), r)**2 + r*Derivative(sigma(t, r), (r, 2)) - 4*Derivative(sigma(t, r), r))*exp(-2*sigma(t, r))/r"
+  },
+  "metric_radial_curvature_jet": "r*(-t*Derivative(a(t), t) - a(t))/(2*a(t))",
+  "local_slopes": {
+    "direct": "H*t + 1",
+    "source_geometric": "5*H*t/2 + 5/2",
+    "source_perturbative": "2*H*t + 3"
+  },
+  "unit_depth": [
+    {
+      "power": 1,
+      "bare": "1/90",
+      "source_scalar": "1/36",
+      "leading": "1/36",
+      "difference": "1/60"
+    },
+    {
+      "power": 2,
+      "bare": "1/280",
+      "source_scalar": "1/112",
+      "leading": "1/120",
+      "difference": "1/210"
+    },
+    {
+      "power": 3,
+      "bare": "1/630",
+      "source_scalar": "1/252",
+      "leading": "1/280",
+      "difference": "1/504"
+    }
+  ]
+}

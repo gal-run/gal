@@ -1,0 +1,48 @@
+{
+  "cases": {
+    "inverted": {
+      "2": {
+        "massless_minimum_density_over_reference": 387.83605441029704,
+        "matched_circumference_um": 1.8157216548701296,
+        "matched_density_over_reference": 474212.7561461525,
+        "upper_lightest_eV_under_radion_nonnegativity": null
+      },
+      "4": {
+        "massless_minimum_density_over_reference": 0.0,
+        "matched_circumference_um": 3.324700537654654,
+        "matched_density_over_reference": 77270.88558718312,
+        "upper_lightest_eV_under_radion_nonnegativity": 0.0025354755938092072
+      }
+    },
+    "normal": {
+      "2": {
+        "massless_minimum_density_over_reference": 9.90361253028489,
+        "matched_circumference_um": 1.8344763326273996,
+        "matched_density_over_reference": 455112.56190047157,
+        "upper_lightest_eV_under_radion_nonnegativity": null
+      },
+      "4": {
+        "massless_minimum_density_over_reference": 0.0,
+        "matched_circumference_um": 3.3590566983650203,
+        "matched_density_over_reference": 74157.49048311361,
+        "upper_lightest_eV_under_radion_nonnegativity": 0.007641221948285663
+      }
+    }
+  },
+  "caveat": "Critical density is the lower edge of a half-line. Exactly saturating it would require an additional physical law. This test does not exclude a four-dimensional theory without assumptions on stability of the lower-dimensional vacuum.",
+  "reference_eV4": 2.514514329236688e-11,
+  "six_state_examples": {
+    "electron_yukawa": {
+      "circumference_um": 1.8157216548701296,
+      "ratio": 474212.7561461525
+    },
+    "one_eV": {
+      "circumference_um": 1.8157216548701296,
+      "ratio": 474212.7561461525
+    },
+    "one_keV": {
+      "circumference_um": 1.8157216548701296,
+      "ratio": 474212.7561461525
+    }
+  }
+}

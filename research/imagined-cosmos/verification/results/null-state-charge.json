@@ -1,0 +1,370 @@
+{
+  "microscopic_action": "P(X)=X^2; kappa=1, phi'=sqrt(2), fixed comoving charge, L=Lambda/3",
+  "exact_kernel_grid": {
+    "points": 2424,
+    "dimensionless_KT2_bounds": [
+      -16,
+      9.095827416043953
+    ],
+    "maximum_relative_identity_error": 9.626548339379574e-37,
+    "minimum_W_over_Kr3_in_grid": 0.10537171223813756
+  },
+  "expanding_histories": [
+    {
+      "K": -0.8,
+      "L": -0.07,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0000000070103965,
+      "stationarity": -1.5864092997770034e-05,
+      "explicit_vacuum": -0.0004026605325124846,
+      "boundary_response": 0.00038679643951471603,
+      "full_action_finite_difference": -1.5864093002573507e-05,
+      "max_tangent_inverse_relative_error": 2.0838904690490034e-13
+    },
+    {
+      "K": -0.8,
+      "L": 0.0,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0000000070103965,
+      "stationarity": -1.5895042518820773e-05,
+      "explicit_vacuum": -0.0004031958691642718,
+      "boundary_response": 0.00038730082664545254,
+      "full_action_finite_difference": -1.5895042535368314e-05,
+      "max_tangent_inverse_relative_error": 2.318421346619391e-13
+    },
+    {
+      "K": -0.8,
+      "L": 0.16,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0000000070103967,
+      "stationarity": -1.5966195535252143e-05,
+      "explicit_vacuum": -0.00040442551717993384,
+      "boundary_response": 0.0003884593216446831,
+      "full_action_finite_difference": -1.5966195577485413e-05,
+      "max_tangent_inverse_relative_error": 2.866298734984807e-13
+    },
+    {
+      "K": -0.05,
+      "L": -0.07,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0000000004381497,
+      "stationarity": -8.98114133516057e-07,
+      "explicit_vacuum": -0.00035978566939451,
+      "boundary_response": 0.0003588875552609934,
+      "full_action_finite_difference": -8.981141361817245e-07,
+      "max_tangent_inverse_relative_error": 2.022650459200919e-14
+    },
+    {
+      "K": -0.05,
+      "L": 0.0,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0000000004381497,
+      "stationarity": -8.997887140079777e-07,
+      "explicit_vacuum": -0.00036023803202859443,
+      "boundary_response": 0.00035933824331458556,
+      "full_action_finite_difference": -8.997886906384118e-07,
+      "max_tangent_inverse_relative_error": 1.5410650772610589e-15
+    },
+    {
+      "K": -0.05,
+      "L": 0.16,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0000000004381497,
+      "stationarity": -9.036375039185185e-07,
+      "explicit_vacuum": -0.0003612768129564536,
+      "boundary_response": 0.00036037317545253454,
+      "full_action_finite_difference": -9.036374985955942e-07,
+      "max_tangent_inverse_relative_error": 4.815814514504575e-14
+    },
+    {
+      "K": 0.0,
+      "L": -0.07,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.9889702386468125,
+      "stationarity": 0.0,
+      "explicit_vacuum": -0.00035709880540905263,
+      "boundary_response": 0.00035709880540905344,
+      "full_action_finite_difference": 2.963699043102919e-14,
+      "max_tangent_inverse_relative_error": 2.292648961715414e-14
+    },
+    {
+      "K": 0.0,
+      "L": 0.0,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0,
+      "stationarity": 0.0,
+      "explicit_vacuum": -0.00035754612513950855,
+      "boundary_response": 0.0003575461251395098,
+      "full_action_finite_difference": -2.6051741975941376e-14,
+      "max_tangent_inverse_relative_error": 2.6972306786581793e-15
+    },
+    {
+      "K": 0.0,
+      "L": 0.16,
+      "T": 0.75,
+      "minimum_expansion_velocity": 1.0,
+      "stationarity": 0.0,
+      "explicit_vacuum": -0.000358573308006666,
+      "boundary_response": 0.00035857330800666704,
+      "full_action_finite_difference": -2.0212883054288866e-14,
+      "max_tangent_inverse_relative_error": 4.87426713593355e-14
+    },
+    {
+      "K": 0.05,
+      "L": -0.07,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.9750586615654101,
+      "stationarity": 8.863377446531799e-07,
+      "explicit_vacuum": -0.00035443245339373993,
+      "boundary_response": 0.00035531879113838834,
+      "full_action_finite_difference": 8.86337752268193e-07,
+      "max_tangent_inverse_relative_error": 2.0810064216776234e-14
+    },
+    {
+      "K": 0.05,
+      "L": 0.0,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.9859753688968861,
+      "stationarity": 8.879804670357734e-07,
+      "explicit_vacuum": -0.0003548747874101793,
+      "boundary_response": 0.00035576276787721036,
+      "full_action_finite_difference": 8.879804744994034e-07,
+      "max_tangent_inverse_relative_error": 2.119540910787794e-15
+    },
+    {
+      "K": 0.05,
+      "L": 0.16,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.9980450272770677,
+      "stationarity": 8.917558994979577e-07,
+      "explicit_vacuum": -0.00035589050401039015,
+      "boundary_response": 0.0003567822599098832,
+      "full_action_finite_difference": 8.917558931887423e-07,
+      "max_tangent_inverse_relative_error": 4.8556615765115057e-14
+    },
+    {
+      "K": 0.9,
+      "L": -0.07,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.7483091824724535,
+      "stationarity": 1.4259723548294267e-05,
+      "explicit_vacuum": -0.0003120951824688707,
+      "boundary_response": 0.00032635490601716586,
+      "full_action_finite_difference": 1.425972355245577e-05,
+      "max_tangent_inverse_relative_error": 2.671012633056674e-13
+    },
+    {
+      "K": 0.9,
+      "L": 0.0,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.7574571308344231,
+      "stationarity": 1.4284843311732973e-05,
+      "explicit_vacuum": -0.0003124609046346215,
+      "boundary_response": 0.00032674574794635516,
+      "full_action_finite_difference": 1.4284843295944474e-05,
+      "max_tangent_inverse_relative_error": 2.910492393008909e-13
+    },
+    {
+      "K": 0.9,
+      "L": 0.16,
+      "T": 0.75,
+      "minimum_expansion_velocity": 0.7785827888673691,
+      "stationarity": 1.4342558452322542e-05,
+      "explicit_vacuum": -0.0003133004620535764,
+      "boundary_response": 0.00032764302050589973,
+      "full_action_finite_difference": 1.4342558431566557e-05,
+      "max_tangent_inverse_relative_error": 3.2832268451707134e-13
+    },
+    {
+      "K": -0.8,
+      "L": -0.07,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.0000000124629271,
+      "stationarity": -0.00030444884537064195,
+      "explicit_vacuum": -0.004403477781400259,
+      "boundary_response": 0.004099028936029623,
+      "full_action_finite_difference": -0.00030444884531668814,
+      "max_tangent_inverse_relative_error": 1.402713090023183e-14
+    },
+    {
+      "K": -0.8,
+      "L": 0.0,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.0000000124629274,
+      "stationarity": -0.00030639922978988873,
+      "explicit_vacuum": -0.004422853418232754,
+      "boundary_response": 0.004116454188442867,
+      "full_action_finite_difference": -0.0003063992299155947,
+      "max_tangent_inverse_relative_error": 6.995320521190723e-14
+    },
+    {
+      "K": -0.8,
+      "L": 0.16,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.0000000124629274,
+      "stationarity": -0.00031094339859851703,
+      "explicit_vacuum": -0.004467868293266148,
+      "boundary_response": 0.00415692489466763,
+      "full_action_finite_difference": -0.0003109433986776475,
+      "max_tangent_inverse_relative_error": 2.6122912132131864e-13
+    },
+    {
+      "K": -0.05,
+      "L": -0.07,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.9898466430262225,
+      "stationarity": -1.5966144312634406e-05,
+      "explicit_vacuum": -0.003605011752339349,
+      "boundary_response": 0.0035890456080267226,
+      "full_action_finite_difference": -1.5966144212251007e-05,
+      "max_tangent_inverse_relative_error": 8.318872845591144e-14
+    },
+    {
+      "K": -0.05,
+      "L": 0.0,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.000000000778933,
+      "stationarity": -1.606048963438256e-05,
+      "explicit_vacuum": -0.003619373779375274,
+      "boundary_response": 0.0036033132897408983,
+      "full_action_finite_difference": -1.6060489492284124e-05,
+      "max_tangent_inverse_relative_error": 2.2827837968490108e-15
+    },
+    {
+      "K": -0.05,
+      "L": 0.16,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.0000000007789331,
+      "stationarity": -1.627994820839164e-05,
+      "explicit_vacuum": -0.0036526887952807044,
+      "boundary_response": 0.003636408847072322,
+      "full_action_finite_difference": -1.6279948210409328e-05,
+      "max_tangent_inverse_relative_error": 1.930684598259562e-13
+    },
+    {
+      "K": 0.0,
+      "L": -0.07,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.9653885734339599,
+      "stationarity": 0.0,
+      "explicit_vacuum": -0.003557349681561599,
+      "boundary_response": 0.0035573496815616084,
+      "full_action_finite_difference": -1.2303180907504137e-13,
+      "max_tangent_inverse_relative_error": 8.631774559509377e-14
+    },
+    {
+      "K": 0.0,
+      "L": 0.0,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.0,
+      "stationarity": 0.0,
+      "explicit_vacuum": -0.0035714285714285687,
+      "boundary_response": 0.003571428571428577,
+      "full_action_finite_difference": -7.93244952306414e-14,
+      "max_tangent_inverse_relative_error": 7.315034095021621e-16
+    },
+    {
+      "K": 0.0,
+      "L": 0.16,
+      "T": 1.0,
+      "minimum_expansion_velocity": 1.0,
+      "stationarity": 0.0,
+      "explicit_vacuum": -0.003604083604510701,
+      "boundary_response": 0.003604083604510706,
+      "full_action_finite_difference": 2.0492623198937052e-14,
+      "max_tangent_inverse_relative_error": 1.934808930598616e-13
+    },
+    {
+      "K": 0.05,
+      "L": -0.07,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.9411282864351503,
+      "stationarity": 1.5596524098481374e-05,
+      "explicit_vacuum": -0.003510331295663322,
+      "boundary_response": 0.003525927819761824,
+      "full_action_finite_difference": 1.5596524152250782e-05,
+      "max_tangent_inverse_relative_error": 8.597277596954054e-14
+    },
+    {
+      "K": 0.05,
+      "L": 0.0,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.9751127448047725,
+      "stationarity": 1.568770597646558e-05,
+      "explicit_vacuum": -0.0035241327241080415,
+      "boundary_response": 0.0035398204300845335,
+      "full_action_finite_difference": 1.5687705992848e-05,
+      "max_tangent_inverse_relative_error": 1.46336058060889e-15
+    },
+    {
+      "K": 0.05,
+      "L": 0.16,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.998047724409324,
+      "stationarity": 1.5899762860692254e-05,
+      "explicit_vacuum": -0.003556141088646561,
+      "boundary_response": 0.0035720408515072747,
+      "full_action_finite_difference": 1.5899762728427067e-05,
+      "max_tangent_inverse_relative_error": 1.915155753184202e-13
+    },
+    {
+      "K": 0.9,
+      "L": -0.07,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.5581135440501277,
+      "stationarity": 0.00022999182362613404,
+      "explicit_vacuum": -0.0028014985327486646,
+      "boundary_response": 0.003031490356374802,
+      "full_action_finite_difference": 0.00022999182361227213,
+      "max_tangent_inverse_relative_error": 2.4555775057252113e-15
+    },
+    {
+      "K": 0.9,
+      "L": 0.0,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.5828896856450052,
+      "stationarity": 0.00023122079831564203,
+      "explicit_vacuum": -0.0028113489977203408,
+      "boundary_response": 0.0030425697960359886,
+      "full_action_finite_difference": 0.00023122079832217646,
+      "max_tangent_inverse_relative_error": 8.375510740980671e-14
+    },
+    {
+      "K": 0.9,
+      "L": 0.16,
+      "T": 1.0,
+      "minimum_expansion_velocity": 0.6413095374292248,
+      "stationarity": 0.00023407432698696053,
+      "explicit_vacuum": -0.0028341587910610884,
+      "boundary_response": 0.003068233118048055,
+      "full_action_finite_difference": 0.00023407432700519684,
+      "max_tangent_inverse_relative_error": 2.800995184306327e-13
+    }
+  ],
+  "mixed_response": {
+    "primitive_and_published_steps": [
+      [
+        0.0003174640477658682,
+        0.0007142937052782123
+      ],
+      [
+        0.0003174603547631969,
+        0.0007142857941952269
+      ],
+      [
+        0.0003174603178333462,
+        0.0007142857150848093
+      ]
+    ],
+    "extrapolation": [
+      "0.000317460317460317442531",
+      "0.000714285714285714244065"
+    ],
+    "exact": [
+      "1/3150",
+      "1/1400"
+    ],
+    "published_minus_bare": "1/2520"
+  },
+  "scope": "Homogeneous pressure-action matter with independently fixed early state, regular endpoints and no extra boundary phase. The actual baryon action of the Shaw-Barrow proposal lies outside the scalar example."
+}

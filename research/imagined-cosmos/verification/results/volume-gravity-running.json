@@ -1,0 +1,90 @@
+{
+  "A": 0.146,
+  "B": 0.138,
+  "G_fid": 0.604,
+  "K": 1.2828371213238203,
+  "reference_dict": "y=mu^2/M_Pl^2; the running from an Euclidean volume to H^2 has an order-one matching ambiguity",
+  "author_input_1e_minus_123": 0.000515051060995647,
+  "today_y": 1.3851012637438108e-122,
+  "today_nu": 0.0005198714039176077,
+  "zero_intercept_positive_root_y": 1.1085735803231915,
+  "positive_root_uncertainty_box": [
+    0.724503817638004,
+    1.6106364835553417
+  ],
+  "zero_intercept_response": -6.849315068493154,
+  "fold_y": 0.8082077343885142,
+  "fold_source": 0.552805779812205,
+  "root_over_Hubble_squared": 8.003556197232912e+121,
+  "independent_root": "1.1085735803231914505420492100308489807020728412222793697779136654",
+  "bbn": [
+    {
+      "T_MeV": 0.03,
+      "gstar": 3.36,
+      "H_seconds_inverse": 0.0003408147587735781,
+      "y": 3.376099562756734e-94,
+      "nu": 0.0006775716980174375,
+      "fractional_increase": 0.3033448135662855,
+      "Gcos_over_bare": 1.0006780311127097,
+      "Gcos_over_local_if_matched_today": 1.0001578072198056,
+      "sigmaG_3sigma_bare": 0.00022601037090323275,
+      "sigmaG_3sigma_present_match": 5.2602406601875984e-05
+    },
+    {
+      "T_MeV": 0.1,
+      "gstar": 3.36,
+      "H_seconds_inverse": 0.003786830653039757,
+      "y": 4.168024151551524e-92,
+      "nu": 0.0006930616816172745,
+      "fractional_increase": 0.33314061207166334,
+      "Gcos_over_bare": 1.0006935423492442,
+      "Gcos_over_local_if_matched_today": 1.0001733103924917,
+      "sigmaG_3sigma_bare": 0.00023118078308141202,
+      "sigmaG_3sigma_present_match": 5.777013083056263e-05
+    },
+    {
+      "T_MeV": 1.0,
+      "gstar": 10.75,
+      "H_seconds_inverse": 0.677345854771797,
+      "y": 1.3335196318207993e-87,
+      "nu": 0.0007289570249450987,
+      "fractional_increase": 0.4021871937019028,
+      "Gcos_over_bare": 1.000729488790924,
+      "Gcos_over_local_if_matched_today": 1.0002092381466443,
+      "sigmaG_3sigma_bare": 0.00024316293030797928,
+      "sigmaG_3sigma_present_match": 6.97460488814361e-05
+    }
+  ],
+  "BBN_abundance_only": {
+    "source": "https://doi.org/10.1140/epjc/s10052-020-7727-y",
+    "BBN_only_central": 0.98,
+    "halfwidth_95_4": 0.06
+  },
+  "bbn_fixed_bare_range_95_4": [
+    0.9199999999999999,
+    1.04
+  ],
+  "clock_test": {
+    "redshifts": [
+      0.1,
+      0.8,
+      2.0
+    ],
+    "coefficients": [
+      4.7029548989113525,
+      -5.7029548989113525,
+      1.0
+    ],
+    "E2": [
+      1.1043645031183214,
+      2.5235339406966832,
+      9.197838101916004
+    ],
+    "combination": 1.4302374895081016e-05,
+    "fractional_H_sigma_equal_independent_for_3sigma": 1.335273315130927e-07,
+    "assumptions": "flat, dust, known redshifts, negligible radiation or independently removed"
+  },
+  "one_decade_sigma_nu_for_3sigma": 1.4325469927505329e-06,
+  "derivative_max_error": 1.0842021724855044e-19,
+  "differential_pressure_correction_over_frozen": 0.0035607630405315597
+}

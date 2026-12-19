@@ -1,0 +1,235 @@
+{
+  "papers": [
+    {
+      "key": "cmb",
+      "doi": "10.1088/0004-637X/707/2/916",
+      "url": "https://arxiv.org/pdf/0911.1955",
+      "sha256": "36cbaee69b8106ca45d007f46a2e002f9f593b67c310f6d808007a5c3d998f85",
+      "pages": 6,
+      "verified_tokens": [
+        "272548",
+        "firas"
+      ]
+    },
+    {
+      "key": "maser",
+      "doi": "10.3847/2041-8213/ab552d",
+      "url": "https://arxiv.org/pdf/1908.05625v2",
+      "sha256": "a7723092cec14a76d279e9ffbea775b2b80d74862bda6b4f20b303315ee78f87",
+      "pages": 15,
+      "verified_tokens": [
+        "7576",
+        "0082",
+        "0076"
+      ]
+    },
+    {
+      "key": "tracking",
+      "doi": "10.1093/mnras/stag1327",
+      "url": "https://arxiv.org/pdf/2601.14374",
+      "sha256": "b606e530ca82404933013de597a9a71111f97912f488296876b2661484bd9cf5",
+      "pages": 28,
+      "verified_tokens": [
+        "67",
+        "81",
+        "tracking",
+        "maser"
+      ]
+    },
+    {
+      "key": "distinct_hosts",
+      "doi": "10.3847/2041-8213/ab75f0",
+      "url": "https://arxiv.org/pdf/2001.09213v2",
+      "sha256": "c9f2d2b626fee60d77928856d217a2cbe546f06c69cd9e7ac804f4ab652e731a",
+      "pages": 13,
+      "verified_tokens": [
+        "1122",
+        "1321",
+        "ngc5765b"
+      ]
+    },
+    {
+      "key": "deuterium",
+      "doi": "10.1038/s41586-020-2878-4",
+      "url": "https://www.pure.ed.ac.uk/ws/portalfiles/portal/166986970/mossa_nature_R2.pdf",
+      "sha256": "9f6e57f84c7c315268de93ca213025004bb10630c917706e3afa15df1328e8f5",
+      "pages": 29,
+      "verified_tokens": [
+        "002233",
+        "000036",
+        "baryon"
+      ]
+    },
+    {
+      "key": "eboss",
+      "doi": "10.3847/1538-4357/abb085",
+      "url": "https://arxiv.org/pdf/2007.08995",
+      "sha256": "59f4cc37e1fb3ce363ae0b98f89f668cc7ff9cb65b333b768aef9d63f18d9c08",
+      "pages": 38,
+      "verified_tokens": [
+        "2334",
+        "correlation"
+      ]
+    },
+    {
+      "key": "jades",
+      "doi": "10.3847/1538-4357/adbf1b",
+      "url": "https://arxiv.org/pdf/2409.20549",
+      "sha256": "7cea7e3be8b33f6bc5c6071e33cb62fa3a74db3c851e5180e5e5acdba80f278a",
+      "pages": 11,
+      "verified_tokens": [
+        "141793",
+        "alma"
+      ]
+    },
+    {
+      "key": "ruler",
+      "doi": "10.1051/0004-6361/201833910",
+      "url": "https://arxiv.org/pdf/1807.06209v4",
+      "sha256": "8e172730faf07c9f4ff3fdcc7043f76ed67df6f76066d47df30d693025b6ce77",
+      "pages": 73,
+      "verified_tokens": [
+        "14709",
+        "026",
+        "rdrag"
+      ]
+    },
+    {
+      "key": "radiation",
+      "doi": "10.1103/PhysRevD.84.104025",
+      "url": "https://arxiv.org/pdf/1110.4504",
+      "sha256": "6ac47b057e6fc59caf0f5888c9a0c6ba403cc62b06b74ce26b972eba0eda2e8f",
+      "pages": 23,
+      "verified_tokens": [
+        "120",
+        "electromagnetic",
+        "entropy"
+      ]
+    },
+    {
+      "key": "backreaction",
+      "doi": "10.1103/PhysRevD.65.044028",
+      "url": "https://arxiv.org/pdf/gr-qc/0104100",
+      "sha256": "16a1805e835eeaca8b3ed83e2d2c0410a7e178f20b60e82e41686e1670396c4a",
+      "pages": 14,
+      "verified_tokens": [
+        "photon",
+        "radius",
+        "temperature"
+      ]
+    },
+    {
+      "key": "emergent",
+      "doi": "10.1088/0264-9381/21/1/015",
+      "url": "https://arxiv.org/pdf/gr-qc/0211082",
+      "sha256": "63b6904d124bafdd90a01e8f3d8c27db41fb20c5ad88a84cee41c42c5aee02cd",
+      "pages": 6,
+      "verified_tokens": [
+        "einstein",
+        "static",
+        "curvature"
+      ]
+    },
+    {
+      "key": "covariant",
+      "doi": "10.1088/1126-6708/1999/07/004",
+      "url": "https://arxiv.org/pdf/hep-th/9905177",
+      "sha256": "55d6cd6e7758a42a03c088a70c0b9365243b8072f877d71985fe2646f2cba9eb",
+      "pages": 41,
+      "verified_tokens": [
+        "entropy",
+        "surface",
+        "area"
+      ]
+    },
+    {
+      "key": "apparent",
+      "doi": "10.1088/1126-6708/2005/02/050",
+      "url": "https://arxiv.org/pdf/hep-th/0501055",
+      "sha256": "a21fe41881f56d8b5ce3d606a08eadd67f4c311b5f2e1272aa7640636da7cad1",
+      "pages": 15,
+      "verified_tokens": [
+        "apparent",
+        "horizon",
+        "entropy"
+      ]
+    },
+    {
+      "key": "modular",
+      "doi": "10.1007/JHEP05(2011)036",
+      "url": "https://arxiv.org/pdf/1102.0440",
+      "sha256": "5ca30728bd91f92a40ea71766237b10027719ee38da779866caf64bde4fe711a",
+      "pages": 45,
+      "verified_tokens": [
+        "modular",
+        "sphere",
+        "entropy"
+      ]
+    },
+    {
+      "key": "scalar_thermal",
+      "doi": "10.1007/JHEP10(2014)028",
+      "url": "https://arxiv.org/pdf/1407.1358",
+      "sha256": "0f0fd64317108096c5f743d5ec3b8e48ca9c1fb7b06532dd91e27593e698539a",
+      "pages": 21,
+      "verified_tokens": [
+        "thermal",
+        "sphere",
+        "boundary"
+      ]
+    },
+    {
+      "key": "scalar_edge",
+      "doi": "10.1007/JHEP12(2016)138",
+      "url": "https://arxiv.org/pdf/1610.02261",
+      "sha256": "c8b6c0f7d92ffe2ee39df286d0eff14e59e836d10ade5a83093bd5739cd9acb6",
+      "pages": 43,
+      "verified_tokens": [
+        "scalar",
+        "boundary",
+        "modular"
+      ]
+    },
+    {
+      "key": "ads_casimir",
+      "doi": "10.1007/s002200050764",
+      "url": "https://arxiv.org/pdf/hep-th/9902121",
+      "sha256": "d511e53dc902d31e2a05ce80917b0c4478652221fce1ff4e37889a5bf67d08e1",
+      "pages": 20,
+      "verified_tokens": [
+        "casimir",
+        "mass",
+        "ads"
+      ]
+    },
+    {
+      "key": "ads_thermal",
+      "doi": "10.4310/ATMP.1998.v2.n3.a3",
+      "url": "https://arxiv.org/pdf/hep-th/9803131",
+      "sha256": "f1bbdeadec58f29af06e5001649c0b7d6ac6da3c6e7f36850837a709b3a3847c",
+      "pages": 29,
+      "verified_tokens": [
+        "temperature",
+        "horizon",
+        "entropy"
+      ]
+    },
+    {
+      "key": "finite_volume",
+      "doi": "10.1088/1126-6708/2001/01/001",
+      "url": "https://arxiv.org/pdf/hep-th/0009244",
+      "sha256": "48e315ba88c1ed36ddf183bcea21321c0ebbd5d8221d28ee708450a374088286",
+      "pages": 20,
+      "verified_tokens": [
+        "partition",
+        "vector",
+        "entropy"
+      ]
+    }
+  ],
+  "calibrated_ruler": "Planck TT,TE,EE+lowE+lensing baseline",
+  "same_host_alternatives": [
+    "maser",
+    "tracking"
+  ]
+}

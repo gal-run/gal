@@ -1,0 +1,57 @@
+{
+  "redshift_ceiling": 0.003,
+  "smoothing_radius_hinv_Mpc": 100,
+  "models": [
+    0,
+    0.0003
+  ],
+  "temperature_microK": 2725500.0,
+  "rows": [
+    {
+      "ell": 2,
+      "smoothed_late_difference_Dl_microK2": 8.712248769473348e-15,
+      "parts_fractional_rms_error": 5.4447109834740484e-08,
+      "observed_Dl_microK2": 225.895,
+      "observed_minus_error": 132.369,
+      "observed_plus_error": 533.062,
+      "max_cross_plus_auto_at_measured_amplitude_microK2": 2.8057465658910557e-06,
+      "fraction_of_smaller_reported_error": 2.1196402223262664e-08
+    },
+    {
+      "ell": 3,
+      "smoothed_late_difference_Dl_microK2": 1.0990460686918315e-18,
+      "parts_fractional_rms_error": 4.9607276052248914e-08,
+      "observed_Dl_microK2": 936.92,
+      "observed_minus_error": 450.471,
+      "observed_plus_error": 1212.308,
+      "max_cross_plus_auto_at_measured_amplitude_microK2": 6.417844631070523e-08,
+      "fraction_of_smaller_reported_error": 1.424696513442713e-10
+    },
+    {
+      "ell": 4,
+      "smoothed_late_difference_Dl_microK2": 2.444022903098575e-22,
+      "parts_fractional_rms_error": 3.1918997700756404e-08,
+      "observed_Dl_microK2": 692.238,
+      "observed_minus_error": 294.111,
+      "observed_plus_error": 666.469,
+      "max_cross_plus_auto_at_measured_amplitude_microK2": 8.226409973727682e-10,
+      "fraction_of_smaller_reported_error": 2.7970426042302673e-12
+    },
+    {
+      "ell": 5,
+      "smoothed_late_difference_Dl_microK2": 6.198958622503506e-26,
+      "parts_fractional_rms_error": 1.3540115409641094e-07,
+      "observed_Dl_microK2": 1501.705,
+      "observed_minus_error": 574.432,
+      "observed_plus_error": 1155.804,
+      "max_cross_plus_auto_at_measured_amplitude_microK2": 1.929663924957575e-11,
+      "fraction_of_smaller_reported_error": 3.3592556211310914e-14
+    }
+  ],
+  "radial_doubling_fraction": 1.259091850780436e-07,
+  "upstream": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TT-full_R3.01.txt",
+  "sha256": "ccf3113604020536f6f13ccf51680a7316ad0f32da558eee7f625e613bdd5522",
+  "bytes": 170547,
+  "upstream_rows": 2507,
+  "scope": "Same primordial phases, late smoothed ISW difference only. Measured TT is a comparison amplitude; this is not a joint CMB likelihood."
+}

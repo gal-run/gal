@@ -1,0 +1,87 @@
+{
+  "expanding_high_mass_mixed": [
+    {
+      "counterrotation": 0.3333333333333333,
+      "critical_weight_ratio": 7.094388860632171,
+      "vacuum": 0.04
+    },
+    {
+      "counterrotation": -0.3333333333333333,
+      "critical_weight_ratio": 7.09861019785693,
+      "vacuum": 0.04
+    },
+    {
+      "counterrotation": 0.3333333333333333,
+      "critical_weight_ratio": 7.094109480101004,
+      "vacuum": 0.3
+    },
+    {
+      "counterrotation": -0.3333333333333333,
+      "critical_weight_ratio": 7.097923802375429,
+      "vacuum": 0.3
+    }
+  ],
+  "high_frequency_quadrature_negative": 0.16389699585737108,
+  "limiting_critical_weight_ratio": 7.101393102227668,
+  "limiting_mixed_negative_fraction_in_dust_units": 0.163896995857371,
+  "max_two_time_contraction_error": 2.220446049250313e-16,
+  "previous_geometry_check": {
+    "conditional_required_cold": {
+      "equal_tail_95": [
+        -0.21465682395130492,
+        -0.17036501234019086
+      ],
+      "median": -0.19211629399831012,
+      "range_in_retained_draws": [
+        -0.2408933121964016,
+        -0.15327422534903187
+      ]
+    },
+    "retained_rows": 4688
+  },
+  "sinusoidal_modulation_required_for_cancellation": 1.1111111111111112,
+  "static_finite_windows": [
+    {
+      "coherent_ratio": 0.3333333333333333,
+      "mass_times_depth": 60.0,
+      "negative": 0.1643285145405216,
+      "positive": 1.1638333400629517,
+      "threshold": 7.082357820352372
+    },
+    {
+      "coherent_ratio": -0.3333333333333333,
+      "mass_times_depth": 60.0,
+      "negative": 0.16505957420954986,
+      "positive": 1.1605548777281123,
+      "threshold": 7.031127296225425
+    },
+    {
+      "coherent_ratio": 0.3333333333333333,
+      "mass_times_depth": 600.0,
+      "negative": 0.16390120180429835,
+      "positive": 1.1638962010685805,
+      "threshold": 7.101206020797201
+    },
+    {
+      "coherent_ratio": -0.3333333333333333,
+      "mass_times_depth": 600.0,
+      "negative": 0.16390881222136752,
+      "positive": 1.1638638129573564,
+      "threshold": 7.1006787077774485
+    },
+    {
+      "coherent_ratio": 0.3333333333333333,
+      "mass_times_depth": 6000.0,
+      "negative": 0.16389703753229323,
+      "positive": 1.163896987525849,
+      "threshold": 7.101391245686927
+    },
+    {
+      "coherent_ratio": -0.3333333333333333,
+      "mass_times_depth": 6000.0,
+      "negative": 0.1638971135862216,
+      "positive": 1.1638966635926682,
+      "threshold": 7.101385973953564
+    }
+  ]
+}

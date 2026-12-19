@@ -1,0 +1,12 @@
+START 2026-12-11 08:30:27 UTC
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+8a91a91f9763abc4141ff9746249d74696dc082f2adb25788bc787f6164820e8  CausalEntropic.lean
+replaying CausalEntropic
+'CausalEntropic.radius_le_half' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalEntropic.flat_weight' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalEntropic.mmax_antitone' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CausalEntropic.cap_continuous' depends on axioms: [propext, Classical.choice, Quot.sound]
+Fresh build, separate kernel replay, and missing-theorem negative control passed.
+lean-rc=0
+END 2026-12-11 08:30:38 UTC
+ce-lean-done

@@ -1,0 +1,21 @@
+{
+ "challenge_module": "ChallengeNu",
+ "solution_module": "SolutionNu",
+ "theorem_names": [
+  "ImaginedCosmos.CC.Nu.nu_shift_effect",
+  "ImaginedCosmos.CC.Nu.nu_shift_today_zero",
+  "ImaginedCosmos.CC.Nu.nu_shift_relative_bound",
+  "ImaginedCosmos.CC.Nu.nu_shift_unbounded"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

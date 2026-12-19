@@ -1,0 +1,183 @@
+{
+  "controls": [
+    {
+      "d": 0.12,
+      "p": -1.0,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -7.519737854444485,
+      "tangent": -7.519737853727062,
+      "eight_dimensional_retarded": -7.519737853732885,
+      "normalized_max_difference": 8.352365768716218e-11
+    },
+    {
+      "d": 0.12,
+      "p": -1.0,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.3462916432828144,
+      "tangent": 0.3462916434008029,
+      "eight_dimensional_retarded": 0.3462916434001978,
+      "normalized_max_difference": 8.719015777056517e-11
+    },
+    {
+      "d": 0.12,
+      "p": -0.4,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -3.6945878121308335,
+      "tangent": -3.6945878123885274,
+      "eight_dimensional_retarded": -3.6945878123910045,
+      "normalized_max_difference": 5.5419348035537294e-11
+    },
+    {
+      "d": 0.12,
+      "p": -0.4,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.2932706506142413,
+      "tangent": 0.29327065068482144,
+      "eight_dimensional_retarded": 0.2932706506845303,
+      "normalized_max_difference": 5.43497966244976e-11
+    },
+    {
+      "d": 0.12,
+      "p": 0.0,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -2.3686127798683287,
+      "tangent": -2.368612779328511,
+      "eight_dimensional_retarded": -2.3686127793298732,
+      "normalized_max_difference": 1.5984487908849475e-10
+    },
+    {
+      "d": 0.12,
+      "p": 0.0,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.25704086802080806,
+      "tangent": 0.2570408680445675,
+      "eight_dimensional_retarded": 0.2570408680444201,
+      "normalized_max_difference": 1.878384176244599e-11
+    },
+    {
+      "d": 0.12,
+      "p": 0.8,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -1.0498915904655348,
+      "tangent": -1.0498915903819404,
+      "eight_dimensional_retarded": -1.0498915903822714,
+      "normalized_max_difference": 4.0618438832799735e-11
+    },
+    {
+      "d": 0.12,
+      "p": 0.8,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.19135491215183095,
+      "tangent": 0.19135491211311143,
+      "eight_dimensional_retarded": 0.19135491211324704,
+      "normalized_max_difference": 3.238658224295614e-11
+    },
+    {
+      "d": 1.75,
+      "p": -1.0,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -1.030805734403284,
+      "tangent": -1.0308057341809205,
+      "eight_dimensional_retarded": -1.0308057341814088,
+      "normalized_max_difference": 1.0925475596064754e-10
+    },
+    {
+      "d": 1.75,
+      "p": -1.0,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.12042461112610202,
+      "tangent": 0.12042461116622902,
+      "eight_dimensional_retarded": 0.12042461116591038,
+      "normalized_max_difference": 3.5529713057938155e-11
+    },
+    {
+      "d": 1.75,
+      "p": -0.4,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -0.5329406623566513,
+      "tangent": -0.5329406622849152,
+      "eight_dimensional_retarded": -0.5329406622851908,
+      "normalized_max_difference": 4.661661467978318e-11
+    },
+    {
+      "d": 1.75,
+      "p": -0.4,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.11527194628407898,
+      "tangent": 0.11527194631181857,
+      "eight_dimensional_retarded": 0.11527194631160298,
+      "normalized_max_difference": 2.4679179873130072e-11
+    },
+    {
+      "d": 1.75,
+      "p": 0.0,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -0.351975557022488,
+      "tangent": -0.35197555705635336,
+      "eight_dimensional_retarded": -0.3519755570565127,
+      "normalized_max_difference": 2.5166632481771676e-11
+    },
+    {
+      "d": 1.75,
+      "p": 0.0,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.107715201014269,
+      "tangent": 0.10771520102201745,
+      "eight_dimensional_retarded": 0.10771520102197221,
+      "normalized_max_difference": 6.954145849326312e-12
+    },
+    {
+      "d": 1.75,
+      "p": 0.8,
+      "k": 0.3,
+      "history_efolds": 2.0,
+      "directional_projection": -0.4523809523809524,
+      "anisotropic_metric": -0.16356177513499048,
+      "tangent": -0.1635617751504441,
+      "eight_dimensional_retarded": -0.16356177515043513,
+      "normalized_max_difference": 1.327359311066327e-11
+    },
+    {
+      "d": 1.75,
+      "p": 0.8,
+      "k": 1.2,
+      "history_efolds": 2.5,
+      "directional_projection": 0.4285714285714286,
+      "anisotropic_metric": 0.08883281474303394,
+      "tangent": 0.08883281473421212,
+      "eight_dimensional_retarded": 0.08883281473430621,
+      "normalized_max_difference": 8.015672155028151e-12
+    }
+  ],
+  "angular_integral": 7.7333333333333325,
+  "exact_angular_average": 7.733333333333333,
+  "preparation": "Smooth finite initial preparation in both integrations, before the contact terms are added."
+}

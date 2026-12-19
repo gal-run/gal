@@ -1,0 +1,33 @@
+{
+ "challenge_module": "ChallengeQcdReconstruction",
+ "solution_module": "SolutionQcdReconstruction",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdReconstruction.canonical_field_normalization",
+  "ImaginedCosmos.Census.QcdReconstruction.regular_coordinate_conservation",
+  "ImaginedCosmos.Census.QcdReconstruction.reconstructed_field_stress_and_speed",
+  "ImaginedCosmos.Census.QcdReconstruction.reconstructed_scalar_equation",
+  "ImaginedCosmos.Census.QcdReconstruction.reconstructed_de_sitter_mass",
+  "ImaginedCosmos.Census.QcdReconstruction.reconstructed_additive_shift"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdReconstruction.regularH",
+  "ImaginedCosmos.Census.QcdReconstruction.enthalpyFactor",
+  "ImaginedCosmos.Census.QcdReconstruction.decayRate",
+  "ImaginedCosmos.Census.QcdReconstruction.fieldVelocity",
+  "ImaginedCosmos.Census.QcdReconstruction.fieldNormalization",
+  "ImaginedCosmos.Census.QcdReconstruction.potential",
+  "ImaginedCosmos.Census.QcdReconstruction.fieldPressure",
+  "ImaginedCosmos.Census.QcdReconstruction.fieldDensity",
+  "ImaginedCosmos.Census.QcdReconstruction.canonicalField"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

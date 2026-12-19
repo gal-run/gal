@@ -1,0 +1,25 @@
+{
+ "challenge_module": "ChallengeGftSoftDensity",
+ "solution_module": "SolutionGftSoftDensity",
+ "theorem_names": [
+  "ImaginedCosmos.Census.GftSoftDensity.sine_square_difference",
+  "ImaginedCosmos.Census.GftSoftDensity.radial_sheet_separation",
+  "ImaginedCosmos.Census.GftSoftDensity.shifted_harmonic_difference",
+  "ImaginedCosmos.Census.GftSoftDensity.angular_annulus_exponents",
+  "ImaginedCosmos.Census.GftSoftDensity.square_integrable_cutoff_exponents",
+  "ImaginedCosmos.Census.GftSoftDensity.bounded_rate_and_contact_exponents",
+  "ImaginedCosmos.Census.GftSoftDensity.radial_rate_integral_factor",
+  "ImaginedCosmos.Census.GftSoftDensity.graph_clock_spin_exponent"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

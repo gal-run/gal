@@ -1,0 +1,215 @@
+{
+  "columns": [
+    "critical light trio",
+    "critical plus smooth singlets",
+    "gapped light trio plus singlets",
+    "critical plus smooth singlets and matching two bosonic real degrees of freedom"
+  ],
+  "orders": {
+    "inverted": {
+      "mass2_curvature_eV2": 1.2689320673633816e-05,
+      "potential_log_coefficient_eV4": -5.098319187080907e-13,
+      "rows": [
+        {
+          "h_rad": 0.1,
+          "ratios": [
+            1.187966287853734,
+            1.5611571663024506,
+            0.4906240010316436,
+            0.4808053536225735
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.919434428362499e-17
+        },
+        {
+          "h_rad": 0.03,
+          "ratios": [
+            1.0204314182415135,
+            1.054132941242229,
+            0.044330645403963774,
+            0.043412739153577476
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.604741886973623e-19
+        },
+        {
+          "h_rad": 0.01,
+          "ratios": [
+            1.0026182554121537,
+            1.0063639880447666,
+            0.004927338038133623,
+            0.004825009797913163
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.919434428362498e-21
+        },
+        {
+          "h_rad": 0.003,
+          "ratios": [
+            1.0002698691211138,
+            1.000606996515356,
+            0.0004434779433930722,
+            0.0004342649307479348
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.604741886973624e-23
+        },
+        {
+          "h_rad": 0.001,
+          "ratios": [
+            1.0000334541316191,
+            1.0000709128428966,
+            4.927549818527993e-05,
+            4.825179620421487e-05
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.919434428362498e-25
+        },
+        {
+          "h_rad": 0.0003,
+          "ratios": [
+            1.0000033529751375,
+            1.0000067242602984,
+            4.434796588743326e-06,
+            4.342663063296129e-06
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.6047418869736234e-27
+        },
+        {
+          "h_rad": 0.0001,
+          "ratios": [
+            1.0000004072376538,
+            1.000000781824905,
+            4.927551936412613e-07,
+            4.825181318672574e-07
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.919434428362498e-29
+        },
+        {
+          "h_rad": 3e-05,
+          "ratios": [
+            1.0000000400723994,
+            1.0000000737852521,
+            4.4347967602920395e-08,
+            4.3426632008544866e-08
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.604741886973624e-31
+        },
+        {
+          "h_rad": 1e-05,
+          "ratios": [
+            1.0000000047993371,
+            1.0000000085452097,
+            4.9275519575914664e-09,
+            4.825181335655088e-09
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.919434428362499e-33
+        }
+      ],
+      "two_resolution_limit_eV4": 1.6962650736575058e-11
+    },
+    "normal": {
+      "mass2_curvature_eV2": 3.9369835703339086e-05,
+      "potential_log_coefficient_eV4": -4.907694055906237e-12,
+      "rows": [
+        {
+          "h_rad": 0.1,
+          "ratios": [
+            1.0245884742434084,
+            1.0633571137381401,
+            0.06671058548445874,
+            0.05033640230289663
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.660718163813288e-16
+        },
+        {
+          "h_rad": 0.03,
+          "ratios": [
+            1.0029194067325584,
+            1.0064204628169657,
+            0.006052161280860194,
+            0.004544348194246711
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.395181712688764e-18
+        },
+        {
+          "h_rad": 0.01,
+          "ratios": [
+            1.0003957519849644,
+            1.00078487445945,
+            0.000672942035778929,
+            0.0005050652467105845
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.660718163813288e-20
+        },
+        {
+          "h_rad": 0.003,
+          "ratios": [
+            1.0000426544462695,
+            1.0000776766592063,
+            6.0569702184695245e-05,
+            4.5457281794109825e-05
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.395181712688764e-22
+        },
+        {
+          "h_rad": 0.001,
+          "ratios": [
+            1.0000054527888165,
+            1.0000093441574358,
+            6.730014966971263e-06,
+            5.050822857339699e-06
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.660718163813289e-24
+        },
+        {
+          "h_rad": 0.0003,
+          "ratios": [
+            1.0000005611147529,
+            1.0000009113380475,
+            6.057018390250475e-07,
+            4.5457419812198615e-07
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.395181712688763e-26
+        },
+        {
+          "h_rad": 0.0001,
+          "ratios": [
+            1.0000000694800986,
+            1.0000001083937993,
+            6.730020914196315e-08,
+            5.0508245612688914e-08
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.660718163813288e-28
+        },
+        {
+          "h_rad": 3e-05,
+          "ratios": [
+            1.000000006956846,
+            1.000000010459079,
+            6.057018871976548e-09,
+            4.545742119238146e-09
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 5.395181712688764e-30
+        },
+        {
+          "h_rad": 1e-05,
+          "ratios": [
+            1.000000000844323,
+            1.00000000123346,
+            6.730020973668678e-10,
+            5.050824578308186e-10
+          ],
+          "three_sigma_independent_energy_sigma_eV4": 6.660718163813289e-32
+        }
+      ],
+      "two_resolution_limit_eV4": 1.632842062993061e-10
+    }
+  },
+  "scope": "Ideal independently known phase and seven equal independent effective-potential errors; no present experiment scans this phase.",
+  "stencil": {
+    "-4": -0.0625,
+    "-2": 1.25,
+    "-1": -4,
+    "0": 5.625,
+    "1": -4,
+    "2": 1.25,
+    "4": -0.0625
+  },
+  "white_noise_weight_norm": 8.171501545003832
+}

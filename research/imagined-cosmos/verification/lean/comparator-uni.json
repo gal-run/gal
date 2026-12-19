@@ -1,0 +1,19 @@
+{
+ "challenge_module": "ChallengeUni",
+ "solution_module": "SolutionUni",
+ "theorem_names": [
+  "ImaginedCosmos.Census.Uni.unimodular_correction_decoupled",
+  "ImaginedCosmos.Census.Uni.unimodular_scale_free"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

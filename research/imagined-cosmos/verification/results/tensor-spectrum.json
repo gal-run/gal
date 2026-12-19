@@ -1,0 +1,127 @@
+{
+  "sphere_tests": [
+    {
+      "d": 0.0,
+      "degrees": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sphere": -1.3614704475492825e-08,
+      "principal_spectrum": -1.3614704475492852e-08,
+      "relative_error": 1.9984014443252818e-15
+    },
+    {
+      "d": 0.0,
+      "degrees": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "sphere": -6.777883180440151e-09,
+      "principal_spectrum": -6.777883180440155e-09,
+      "relative_error": 6.661338147750939e-16
+    },
+    {
+      "d": 0.12,
+      "degrees": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sphere": -1.326279183134251e-08,
+      "principal_spectrum": -1.3262791831342528e-08,
+      "relative_error": 1.3322676295501878e-15
+    },
+    {
+      "d": 0.12,
+      "degrees": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "sphere": -6.6674657860272335e-09,
+      "principal_spectrum": -6.667465786027236e-09,
+      "relative_error": 4.440892098500626e-16
+    },
+    {
+      "d": 1.75,
+      "degrees": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sphere": -9.684304090078487e-09,
+      "principal_spectrum": -9.684304090078505e-09,
+      "relative_error": 1.7763568394002505e-15
+    },
+    {
+      "d": 1.75,
+      "degrees": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "sphere": -5.453342322246946e-09,
+      "principal_spectrum": -5.453342322246952e-09,
+      "relative_error": 1.1102230246251565e-15
+    },
+    {
+      "d": 4.0,
+      "degrees": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "sphere": -6.906366907628793e-09,
+      "principal_spectrum": -6.906366907628795e-09,
+      "relative_error": 2.220446049250313e-16
+    },
+    {
+      "d": 4.0,
+      "degrees": [
+        0,
+        2,
+        4,
+        6
+      ],
+      "sphere": -4.350297920723455e-09,
+      "principal_spectrum": -4.350297920723455e-09,
+      "relative_error": 0.0
+    }
+  ],
+  "flat_spin_two": [
+    {
+      "mass": 0.0,
+      "s": 3.0,
+      "lifted_density": 0.0009498860966469168,
+      "published_spin_two": 0.0009498860966469166
+    },
+    {
+      "mass": 0.4,
+      "s": 0.8,
+      "lifted_density": 1.208325622320036e-06,
+      "published_spin_two": 1.2083256223200356e-06
+    },
+    {
+      "mass": 1.0,
+      "s": 10.0,
+      "lifted_density": 0.0029431144264859812,
+      "published_spin_two": 0.0029431144264859817
+    },
+    {
+      "mass": 2.0,
+      "s": 19.0,
+      "lifted_density": 0.0003774464611605164,
+      "published_spin_two": 0.0003774464611605164
+    }
+  ],
+  "support": "s >= 9/4; the limiting d=0 is a check of the differentiated tensor kernel only."
+}

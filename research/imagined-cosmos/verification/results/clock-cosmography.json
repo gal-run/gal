@@ -1,0 +1,110 @@
+{
+  "series_in_y": [
+    "1",
+    "-(q - 3)/2",
+    "(-j + 3*q**2 - 5*q + 11)/6",
+    "-(-10*j*q + 7*j + 15*q**3 - 21*q**2 + 26*q - s - 50)/24"
+  ],
+  "threshold_sigma_bound": 0.1,
+  "fourth_order_all": {
+    "supernovae": 1048,
+    "chi2": 1025.1643358580768,
+    "degrees_of_freedom": 1044,
+    "q": -1.6647183956760019,
+    "j": 35.01221053659591,
+    "s": 856.8893800237713,
+    "snap_fixed": false,
+    "sigma": [
+      0.5189550577262712,
+      14.797814671839076,
+      457.11304129888765
+    ],
+    "correlation": [
+      [
+        1.0,
+        -0.985201,
+        -0.983479
+      ],
+      [
+        -0.985201,
+        1.0,
+        0.999813
+      ],
+      [
+        -0.983479,
+        0.999813,
+        1.0
+      ]
+    ],
+    "bound": 84.88879022198753,
+    "sigma_bound": 42.213866074350385,
+    "upper_limit_95": 154.3305999142939,
+    "informative": false,
+    "precision_shortfall_factor": 422.1386607435038
+  },
+  "snap_fixed_at_fourth_order_best_fit": {
+    "supernovae": 1048,
+    "chi2": 1025.1643358580768,
+    "degrees_of_freedom": 1045,
+    "q": -1.6647229225028894,
+    "j": 35.012228234814245,
+    "s": 856.8893800237713,
+    "snap_fixed": true,
+    "sigma": [
+      0.0939432662278379,
+      0.2860925652677749
+    ],
+    "correlation": [
+      [
+        1.0,
+        -0.544647
+      ],
+      [
+        -0.544647,
+        1.0
+      ]
+    ],
+    "bound": 84.88878567143966,
+    "sigma_bound": 0.19158259800309413,
+    "upper_limit_95": 85.20393904515475,
+    "informative": false,
+    "precision_shortfall_factor": 1.9158259800309412
+  },
+  "fourth_order_below_redshift_0_8": {
+    "supernovae": 966,
+    "chi2": 955.1914451122284,
+    "degrees_of_freedom": 962,
+    "q": -1.3260296182096667,
+    "j": 25.007779020542117,
+    "s": 565.2027925866028,
+    "snap_fixed": false,
+    "sigma": [
+      0.6769594990822241,
+      19.037214741499344,
+      512.7976511902554
+    ],
+    "correlation": [
+      [
+        1.0,
+        -0.987767,
+        -0.984579
+      ],
+      [
+        -0.987767,
+        1.0,
+        0.999674
+      ],
+      [
+        -0.984579,
+        0.999674,
+        1.0
+      ]
+    ],
+    "bound": 57.503715729352685,
+    "sigma_bound": 49.113273837402275,
+    "upper_limit_95": 138.29505119187942,
+    "informative": false,
+    "precision_shortfall_factor": 491.1327383740227
+  },
+  "scope": "Original Pantheon catalogue, CMB-frame redshifts, statistical plus systematic covariance, magnitude offset marginalized. Covariance from the numerical Hessian at the best fit. Flat distance mapping. Truncated series; the three registered variants are all reported."
+}

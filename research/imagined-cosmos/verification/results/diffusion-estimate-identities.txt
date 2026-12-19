@@ -1,0 +1,27 @@
+ 1. a. integral of |c| over [-1, 1], divided by 2, is 1/2: ok
+ 2. a. the same over the sphere: integral of |cos| is 2 pi, the area 4 pi: ok
+ 3. b. 3 * integral_x^1 (1-u^2)^2 u^2 du = 8/35 - x^3 + (6/5) x^5 - (3/7) x^7: ok
+ 4. b. without the cut epsilon = 8/35: ok
+ 5. c. 2 m sqrt(1 - x^2) = x T_ew at x^2 = 4 m^2/(T_ew^2 + 4 m^2): ok
+ 6. d. 32 pi^3 sqrt(45/(4 pi^3 g)) = 48 sqrt(5 pi^3/g): ok
+ 7. 1. eq. 13 follows from eqs. 10, 11 and 12: ok
+ 8. 1. the working formula with the letter's inputs is the integrand of eq. 13: ok
+ 9. 1. Fermi-Dirac trace integral, x/(e^x + 1) = pi**2/12 to 35 digits: ok
+10. 1. Bose-Einstein trace integral, x/(e^x - 1) = pi**2/6 to 35 digits: ok
+11. 1. Fermi-Dirac flux integral, x^2/(e^x + 1) = 3*zeta(3)/2 to 35 digits: ok
+12. 1. Bose-Einstein flux integral, x^2/(e^x - 1) = 2*zeta(3) to 35 digits: ok
+13. eq. 7: with the measure d^3p/(2E) and Boltzmann weights the mean momentum is 2T: ok
+14. eq. 7: the normalized mean of |s_0| is |s| T/m: ok
+15. eq. 8 as printed uses 4 pi |s| T/m: larger by 4 pi: ok
+16. Fermi-Dirac flux factor over the letter's: 1.096144: ok
+17. eq. 1: d(u.u)/dtau = 2 k (s.u): ok
+18. eqs. 1 and 3: d(s.u)/dtau = k (s.s)(u.u + 1): ok
+19. eq. 3: d(s.s)/dtau = 2 k (s.s)(s.u): ok
+20. eq. 2: dE/dtau = -kappa m |s^0| when s^0 has sign +1: ok
+21. eq. 2: dE/dtau = -kappa m |s^0| when s^0 has sign -1: ok
+22. E = -m u.xi is m u^0: ok
+23. e. gas trace is lambda v0^4 (T^2/T0^2)(1 - T^2/T0^2): ok
+24. e. gas trace + 4 V = lambda v0^4 T^2/T0^2: ok
+25. e. v^2 = v0^2 (1 - T^2/T0^2) minimizes D T^2 phi^2 + (lambda/4)(phi^2 - v0^2)^2: ok
+26. e. thermodynamic trace T dp/dT - 4p of that part equals lambda v0^4 T^2/T0^2: ok
+26 identities, all ok

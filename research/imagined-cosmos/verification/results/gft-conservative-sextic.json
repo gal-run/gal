@@ -1,0 +1,196 @@
+{
+  "controls": [
+    {
+      "angular_drift": 0.015,
+      "constrained_unconstrained_solution_error": 1.9203388879063255e-15,
+      "derivative_identity_error": 5.591542853733422e-13,
+      "displacement": 0.035,
+      "hamiltonian_linear_discriminant": 2.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -3.414213562373095,
+          0.0
+        ],
+        [
+          -0.5857864376269051,
+          0.0
+        ]
+      ],
+      "harmonic": 2,
+      "most_negative_w_plus_one": -0.0008303315698332547,
+      "proper_time_equation_of_state_difference_control": 1.5396992141029475e-05,
+      "selected_single_phase_discriminant_at_negative_m": -2
+    },
+    {
+      "angular_drift": 0.018,
+      "constrained_unconstrained_solution_error": 2.9455604622086184e-15,
+      "derivative_identity_error": 1.2740897746554847e-12,
+      "displacement": -0.035,
+      "hamiltonian_linear_discriminant": 2.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -3.414213562373095,
+          0.0
+        ],
+        [
+          -0.5857864376269051,
+          0.0
+        ]
+      ],
+      "harmonic": 2,
+      "most_negative_w_plus_one": -0.0009282022653513033,
+      "proper_time_equation_of_state_difference_control": 6.332947483266493e-07,
+      "selected_single_phase_discriminant_at_negative_m": -2
+    },
+    {
+      "angular_drift": -0.022,
+      "constrained_unconstrained_solution_error": 6.0645932720149176e-15,
+      "derivative_identity_error": 1.357464488038751e-12,
+      "displacement": 0.055,
+      "hamiltonian_linear_discriminant": 2.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -3.414213562373095,
+          0.0
+        ],
+        [
+          -0.5857864376269051,
+          0.0
+        ]
+      ],
+      "harmonic": 2,
+      "most_negative_w_plus_one": -0.002027177122335279,
+      "proper_time_equation_of_state_difference_control": 4.569568900487757e-07,
+      "selected_single_phase_discriminant_at_negative_m": -2
+    },
+    {
+      "angular_drift": 0.015,
+      "constrained_unconstrained_solution_error": 5.263151026113633e-15,
+      "derivative_identity_error": 1.8711872329379986e-12,
+      "displacement": 0.0175,
+      "hamiltonian_linear_discriminant": -4.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -2.0000000000000004,
+          -2.0
+        ],
+        [
+          -2.0000000000000004,
+          2.0
+        ]
+      ],
+      "harmonic": 4,
+      "most_negative_w_plus_one": -0.002057885195013333,
+      "proper_time_equation_of_state_difference_control": 3.191105968291348e-05,
+      "selected_single_phase_discriminant_at_negative_m": -8
+    },
+    {
+      "angular_drift": 0.018,
+      "constrained_unconstrained_solution_error": 7.632783294297951e-15,
+      "derivative_identity_error": 2.4330789119564322e-12,
+      "displacement": -0.0175,
+      "hamiltonian_linear_discriminant": -4.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -2.0000000000000004,
+          -2.0
+        ],
+        [
+          -2.0000000000000004,
+          2.0
+        ]
+      ],
+      "harmonic": 4,
+      "most_negative_w_plus_one": -0.0020838574743745294,
+      "proper_time_equation_of_state_difference_control": 1.9148905665627644e-06,
+      "selected_single_phase_discriminant_at_negative_m": -8
+    },
+    {
+      "angular_drift": -0.022,
+      "constrained_unconstrained_solution_error": 1.206673649889467e-14,
+      "derivative_identity_error": 2.3334893045623417e-12,
+      "displacement": 0.0275,
+      "hamiltonian_linear_discriminant": -4.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -2.0000000000000004,
+          -2.0
+        ],
+        [
+          -2.0000000000000004,
+          2.0
+        ]
+      ],
+      "harmonic": 4,
+      "most_negative_w_plus_one": -0.0049452006545366595,
+      "proper_time_equation_of_state_difference_control": 4.8700636891014365e-06,
+      "selected_single_phase_discriminant_at_negative_m": -8
+    },
+    {
+      "angular_drift": 0.015,
+      "constrained_unconstrained_solution_error": 3.3008318300886685e-14,
+      "derivative_identity_error": 2.359275101670999e-12,
+      "displacement": 0.011666666666666667,
+      "hamiltonian_linear_discriminant": -14.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -2.0,
+          -3.7416573867739418
+        ],
+        [
+          -2.0,
+          3.7416573867739418
+        ]
+      ],
+      "harmonic": 6,
+      "most_negative_w_plus_one": -0.0030968247724856906,
+      "proper_time_equation_of_state_difference_control": 5.467069374653173e-05,
+      "selected_single_phase_discriminant_at_negative_m": -14
+    },
+    {
+      "angular_drift": 0.018,
+      "constrained_unconstrained_solution_error": 1.0443035325380379e-14,
+      "derivative_identity_error": 2.6318426604721168e-12,
+      "displacement": -0.011666666666666667,
+      "hamiltonian_linear_discriminant": -14.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -2.0,
+          -3.7416573867739418
+        ],
+        [
+          -2.0,
+          3.7416573867739418
+        ]
+      ],
+      "harmonic": 6,
+      "most_negative_w_plus_one": -0.0031305428478666294,
+      "proper_time_equation_of_state_difference_control": 6.306013425726436e-06,
+      "selected_single_phase_discriminant_at_negative_m": -14
+    },
+    {
+      "angular_drift": -0.022,
+      "constrained_unconstrained_solution_error": 4.416605969836951e-14,
+      "derivative_identity_error": 2.0215322471539565e-12,
+      "displacement": 0.018333333333333333,
+      "hamiltonian_linear_discriminant": -14.0,
+      "hamiltonian_linear_eigenvalues": [
+        [
+          -2.0,
+          -3.7416573867739418
+        ],
+        [
+          -2.0,
+          3.7416573867739418
+        ]
+      ],
+      "harmonic": 6,
+      "most_negative_w_plus_one": -0.007454593166870367,
+      "proper_time_equation_of_state_difference_control": 1.8234290792830572e-05,
+      "selected_single_phase_discriminant_at_negative_m": -14
+    }
+  ],
+  "mass_term": 0.3,
+  "prefactor": 0.7,
+  "relational_energy": 0.2
+}

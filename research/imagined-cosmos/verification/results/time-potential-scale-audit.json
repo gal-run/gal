@@ -1,0 +1,34 @@
+{
+  "setup": "Illustrative retrospective structural check. Hold dimensionless densities, octic shape and H0*rd fixed. No measured acceleration or survey likelihood was used.",
+  "condition": "An externally fixed physical density or ruler breaks this rescaling. An inference using that calibration is distinct from a mechanism fixing the acceleration scale.",
+  "omega_m_fraction": 0.31,
+  "octic_coefficient": 0.25,
+  "present_q": -0.27610275000000006,
+  "H0_times_ruler_km_per_sec": 10000.0,
+  "test_cases": [
+    {
+      "H0_km_s_Mpc": 60.0,
+      "ruler_mpc": 166.66666666666666,
+      "omega_m": 0.11159999999999999,
+      "acceleration_s_inverse_squared": 1.043931837069705e-36,
+      "max_absolute_distance_residual": 3.552713678800501e-15
+    },
+    {
+      "H0_km_s_Mpc": 70.0,
+      "ruler_mpc": 142.85714285714286,
+      "omega_m": 0.15189999999999998,
+      "acceleration_s_inverse_squared": 1.4209072226782098e-36,
+      "max_absolute_distance_residual": 7.105427357601002e-15
+    },
+    {
+      "H0_km_s_Mpc": 80.0,
+      "ruler_mpc": 125.0,
+      "omega_m": 0.19840000000000005,
+      "acceleration_s_inverse_squared": 1.8558788214572535e-36,
+      "max_absolute_distance_residual": 7.105427357601002e-15
+    }
+  ],
+  "high_to_low_acceleration_ratio": 1.777777777777778,
+  "theoretical_scale_power": 2,
+  "status": "scale_requires_external_input"
+}

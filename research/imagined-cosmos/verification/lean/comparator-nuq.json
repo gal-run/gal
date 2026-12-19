@@ -1,0 +1,21 @@
+{
+ "challenge_module": "ChallengeNuQ",
+ "solution_module": "SolutionNuQ",
+ "theorem_names": [
+  "ImaginedCosmos.Census.NuQ.nuq_coef_free",
+  "ImaginedCosmos.Census.NuQ.nuq_fixed_predicts",
+  "ImaginedCosmos.Census.NuQ.nuq_m1_input",
+  "ImaginedCosmos.Census.NuQ.nuq_a1_reapplies"
+ ],
+ "definition_names": [],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}

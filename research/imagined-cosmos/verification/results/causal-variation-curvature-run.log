@@ -1,0 +1,17 @@
+55d9116970350c13fb53443c5dc4bf51a7bc16e7372ece42bd96bde2dc2e5937  causal_variation_curvature.py
+163f6439ac19617188e351dccc45c9699daee4490b74f58b7bd3567f618cd4f0  causal_variation_curvature_checks.py
+62a2831615b81dfb34701880272f0279397310fd062893943ecef28a6424172e  causal_variation_curvature_identities.py
+START 2026-12-04 23:55:17 UTC
+verdict: disfavoured by the measured curvature over the authors' range of zeta_b
+P holds: True | item 3 agrees: True | quadratures: 40565 | warnings: 0
+main-rc=0
+MAIN-END 2026-12-04 23:55:20 UTC
+all agree: True | comparisons: 25 | failures: [] | own: [{'name': 'matter-only ratio is 7/90', 'difference': '1.4791e-31'}, {'name': '12 panels against 18 panels at the Planck inputs', 'difference': '6.163e-32'}]
+checks-rc=0
+CHECKS-END 2026-12-04 23:56:48 UTC
+identities-rc=0
+holds  matter only: denominator integral = 8/539
+holds  matter only: ratio = 7/90, so -Omega_k = (7/30) zeta Omega_b
+12 identities hold (SymPy 1.14.0)
+END 2026-12-04 23:56:48 UTC
+cv-run-done

@@ -1,0 +1,100 @@
+{
+  "field_equations": {
+    "mixed_Einstein": "Matrix([[-2*Derivative(m(v, r), r)/r**2, 0, 0, 0], [2*Derivative(m(v, r), v)/r**2, -2*Derivative(m(v, r), r)/r**2, 0, 0], [0, 0, -Derivative(m(v, r), (r, 2))/r, 0], [0, 0, 0, -Derivative(m(v, r), (r, 2))/r]])",
+    "ricci_scalar": "2*(r*Derivative(m(v, r), (r, 2)) + 2*Derivative(m(v, r), r))/r**2",
+    "sectional_angular_Riemann": "2*m(v, r)/r**3",
+    "weyl_mass": "(r**2*Derivative(m(v, r), (r, 2)) - 4*r*Derivative(m(v, r), r) + 6*m(v, r))/6",
+    "normal_current": "For m=M(v)+Lambda*r^3/6, T_ab u^a n^b = M'(v) (dv/dtau)^2 /(4 pi r^2) in G=c=1. It vanishes on a smooth junction to a comoving perfect fluid."
+  },
+  "shells": [
+    {
+      "u": 0.4,
+      "v": 0.1,
+      "sigma_4piR": 0.17408662880903036,
+      "P_8piR": 0.1895215162770767,
+      "P_over_sigma": 0.5443310539518176,
+      "dominant": true,
+      "Komar_core_over_R": -0.08164965809277262,
+      "Komar_layer_over_R": 0.2816496580927726,
+      "Komar_total_over_R": 0.19999999999999996,
+      "ADM_over_R": 0.2
+    },
+    {
+      "u": 0.5,
+      "v": 0.5,
+      "sigma_4piR": 0.0,
+      "P_8piR": 1.0606601717798212,
+      "P_over_sigma": null,
+      "dominant": false,
+      "Komar_core_over_R": -0.5,
+      "Komar_layer_over_R": 0.75,
+      "Komar_total_over_R": 0.25,
+      "ADM_over_R": 0.25
+    },
+    {
+      "u": 0.9,
+      "v": 0.05,
+      "sigma_4piR": 0.6584516684640584,
+      "P_8piR": 0.8158721962159702,
+      "P_over_sigma": 0.6195384075182919,
+      "dominant": true,
+      "Komar_core_over_R": -0.016222142113076255,
+      "Komar_layer_over_R": 0.4662221421130762,
+      "Komar_total_over_R": 0.44999999999999996,
+      "ADM_over_R": 0.45
+    },
+    {
+      "u": 0.96,
+      "v": 0.0,
+      "sigma_4piR": 0.7999999999999999,
+      "P_8piR": 1.5999999999999988,
+      "P_over_sigma": 0.9999999999999993,
+      "dominant": true,
+      "Komar_core_over_R": -0.0,
+      "Komar_layer_over_R": 0.4799999999999999,
+      "Komar_total_over_R": 0.4799999999999999,
+      "ADM_over_R": 0.48
+    },
+    {
+      "u": 0.99,
+      "v": 0.05,
+      "sigma_4piR": 0.8746794344808962,
+      "P_8piR": 4.126619483123359,
+      "P_over_sigma": 2.3589324959791815,
+      "dominant": false,
+      "Komar_core_over_R": -0.005129891760425774,
+      "Komar_layer_over_R": 0.5001298917604258,
+      "Komar_total_over_R": 0.495,
+      "ADM_over_R": 0.495
+    }
+  ],
+  "global_maximum_u": 0.96,
+  "largest_admissible_v": 0.27353278856376256,
+  "domain": [
+    {
+      "v": 0,
+      "max_u": 0.96
+    },
+    {
+      "v": 0.05,
+      "max_u": 0.9542695438104543
+    },
+    {
+      "v": 0.1,
+      "max_u": 0.9465472940779517
+    },
+    {
+      "v": 0.2,
+      "max_u": 0.917633330578057
+    },
+    {
+      "v": 0.25,
+      "max_u": 0.88
+    },
+    {
+      "v": 0.27,
+      "max_u": 0.8361548113253816
+    }
+  ],
+  "assumptions": "Static de Sitter interior, Schwarzschild exterior, timelike isotropic layer with the usual outward orientation and asymptotically flat time normalization. This compactness bound is known for this shell class. Nonstationary, rotating, anisotropic and nonlocal completions have additional dynamics."
+}

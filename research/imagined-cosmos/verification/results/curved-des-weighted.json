@@ -1,0 +1,300 @@
+{
+  "counts": [
+    494,
+    240,
+    55,
+    25
+  ],
+  "means_mag": [
+    0.19738933222412036,
+    0.2683598823489398
+  ],
+  "covariance_mag2": [
+    [
+      0.0006529233047134966,
+      -0.0003835684979934707
+    ],
+    [
+      -0.0003835684979934707,
+      0.0026435887661703118
+    ]
+  ],
+  "lower_supports_99_mag": [
+    0.1198416315927875,
+    0.11232029653828368
+  ],
+  "critical_distance2": 9.21034037197618,
+  "foreground_radial_m": 3.085677581491367e+16,
+  "external_abs_b_eV2": 6.668378770193603e-12,
+  "designs": [
+    {
+      "width_m": 100000000.0,
+      "signs": {
+        "closed": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              0.0026831205242585222,
+              7.037262800957037e-09
+            ],
+            "margins_mag": [
+              0.11715851106852898,
+              0.11232028950102088
+            ],
+            "nearest_union_d2": 27.242142801820016,
+            "kernel_eta": 3.5398214108733645e-18,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999985,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 0.6622578664077238,
+            "entire_registered_domain": false,
+            "limiting_contrast": "distance shape"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.4676247859400964e-26,
+          "at_zero_curvature": {
+            "caps_mag": [
+              2.87745693660671e-08,
+              7.037262800957037e-09
+            ],
+            "margins_mag": [
+              0.11984160281821814,
+              0.11232028950102088
+            ],
+            "nearest_union_d2": 27.242142801820016,
+            "kernel_eta": 3.5398214108733645e-18,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999985,
+            "all_constraints_excluded": true
+          }
+        },
+        "open": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              2.87745693660671e-08,
+              7.060704603570167e-09
+            ],
+            "margins_mag": [
+              0.11984160281821814,
+              0.11232028947757908
+            ],
+            "nearest_union_d2": 27.242142797060716,
+            "kernel_eta": 3.5398214108733645e-18,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999985,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 1.5707963267948966,
+            "entire_registered_domain": true,
+            "limiting_contrast": "geometric domain"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.391635186689035e-26,
+          "at_zero_curvature": {
+            "caps_mag": [
+              2.87745693660671e-08,
+              7.037262800957037e-09
+            ],
+            "margins_mag": [
+              0.11984160281821814,
+              0.11232028950102088
+            ],
+            "nearest_union_d2": 27.242142801820016,
+            "kernel_eta": 3.5398214108733645e-18,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999985,
+            "all_constraints_excluded": true
+          }
+        }
+      },
+      "sufficient_flat_abs_b_eV2": 3.391635186689035e-26
+    },
+    {
+      "width_m": 30856775814913.67,
+      "signs": {
+        "closed": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              0.011536118369160693,
+              0.002170387396593203
+            ],
+            "margins_mag": [
+              0.1083055132236268,
+              0.11014990914169048
+            ],
+            "nearest_union_d2": 26.80327898564706,
+            "kernel_eta": 3.717750676707318e-29,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999997,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 0.6385912864554724,
+            "entire_registered_domain": false,
+            "limiting_contrast": "distance shape"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.928516676549982e-37,
+          "at_zero_curvature": {
+            "caps_mag": [
+              0.008860314080665678,
+              0.002170387396593203
+            ],
+            "margins_mag": [
+              0.11098131751212183,
+              0.11014990914169048
+            ],
+            "nearest_union_d2": 26.80327898564706,
+            "kernel_eta": 3.717750676707318e-29,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999997,
+            "all_constraints_excluded": true
+          }
+        },
+        "open": {
+          "at_delta_point_one": {
+            "caps_mag": [
+              0.008860314080665678,
+              0.0021776099861752817
+            ],
+            "margins_mag": [
+              0.11098131751212183,
+              0.1101426865521084
+            ],
+            "nearest_union_d2": 26.8018244845425,
+            "kernel_eta": 3.717750676707318e-29,
+            "curvature_eta": 3.066349077109833e-38,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999997,
+            "all_constraints_excluded": true
+          },
+          "continuous_coverage": {
+            "delta_supremum": 1.5707963267948966,
+            "entire_registered_domain": true,
+            "limiting_contrast": "geometric domain"
+          },
+          "sufficient_abs_b_at_delta_point_one_eV2": 3.835675993423113e-37,
+          "at_zero_curvature": {
+            "caps_mag": [
+              0.008860314080665678,
+              0.002170387396593203
+            ],
+            "margins_mag": [
+              0.11098131751212183,
+              0.11014990914169048
+            ],
+            "nearest_union_d2": 26.80327898564706,
+            "kernel_eta": 3.717750676707318e-29,
+            "curvature_eta": 0.0,
+            "positive_dust_denominator": 0.21327189580262157,
+            "minimum_pair_slope_margin": 0.20111999999999997,
+            "all_constraints_excluded": true
+          }
+        }
+      },
+      "sufficient_flat_abs_b_eV2": 3.835675990259512e-37
+    }
+  ],
+  "both_signs_delta_supremum": 0.6622578664077238,
+  "both_signs_sufficient_abs_b_at_delta_point_one_eV2": 3.928516676549982e-37,
+  "foreground_transverse_to_radial_factor_open_point_one": 1.0016675001984403,
+  "scope": "Necessary conditions for the curved homogeneous Li\u2013Miao action with a negative external vacuum, conserved nonnegative dust and monotone expansion. Confidence is conditional on the supplied Gaussian covariance, source standardization, ordinary photons and the absolute foreground floor. The supremum refers to these sufficient inequalities.",
+  "weighting": "positive inverse released statistical variance",
+  "group_diagnostics": [
+    {
+      "n": 494,
+      "errors_above_100_mag": 22,
+      "max_published_error_mag": 300.036,
+      "median_error_mag": 0.16094999999999998,
+      "effective_count": 368.10490422044643,
+      "max_weight": 0.005812063089401995
+    },
+    {
+      "n": 240,
+      "errors_above_100_mag": 7,
+      "max_published_error_mag": 314.7,
+      "median_error_mag": 0.16795,
+      "effective_count": 198.31365912635076,
+      "max_weight": 0.009587198113865646
+    },
+    {
+      "n": 55,
+      "errors_above_100_mag": 3,
+      "max_published_error_mag": 449.6125,
+      "median_error_mag": 0.2353,
+      "effective_count": 38.41017267556353,
+      "max_weight": 0.04896391103813715
+    },
+    {
+      "n": 25,
+      "errors_above_100_mag": 1,
+      "max_published_error_mag": 172.6372,
+      "median_error_mag": 0.1949,
+      "effective_count": 19.953052902924917,
+      "max_weight": 0.07851020517788773
+    }
+  ],
+  "release": "DES-SN5YR v1.2",
+  "source_identity": "320d2ca67fb5d41ffaaf827dee3b7b7d2ec63acdc80c8549a3a46cfbe101dfa7",
+  "published_systematic_max_asymmetry_mag2": 0.0,
+  "projected_statistical_mag2": [
+    [
+      0.00016849471194825856,
+      0.0
+    ],
+    [
+      0.0,
+      0.0020998255931742823
+    ]
+  ],
+  "projected_systematic_mag2": [
+    [
+      0.0004844285927652381,
+      -0.00038356849799347077
+    ],
+    [
+      -0.00038356849799347077,
+      0.0005437631729960297
+    ]
+  ],
+  "precision_at_delta_point_one": [
+    {
+      "width_m": 100000000.0,
+      "largest_allowed_sigma_at_observed_means_mag": [
+        0.06415669257829726,
+        0.08842595143167543
+      ],
+      "observed_sigma_mag": [
+        0.025552363975051246,
+        0.051415841587688825
+      ],
+      "worst_sign_error_inflation": 1.7198191977635242,
+      "worst_sign_mean_shift_mag": [
+        0.11715851106852898,
+        0.11232028947757908
+      ]
+    },
+    {
+      "width_m": 30856775814913.67,
+      "largest_allowed_sigma_at_observed_means_mag": [
+        0.06123958450982304,
+        0.08770842013040199
+      ],
+      "observed_sigma_mag": [
+        0.025552363975051246,
+        0.051415841587688825
+      ],
+      "worst_sign_error_inflation": 1.7058637459199577,
+      "worst_sign_mean_shift_mag": [
+        0.1083055132236268,
+        0.1101426865521084
+      ]
+    }
+  ],
+  "shared_evidence": "DES-only removal separates object identities from Pantheon within this audit. Photometric calibration, flux standards, models of Type Ia supernova populations and dust, and aspects of reduction can be shared. The DES survey was examined previously in this programme. No cross-survey posterior is constructed."
+}

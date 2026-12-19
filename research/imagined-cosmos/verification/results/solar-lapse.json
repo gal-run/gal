@@ -1,0 +1,154 @@
+{
+  "boundary_ratio_log_derivative": [
+    0.44158043447632694,
+    -1.0301358805352485
+  ],
+  "checks": [
+    {
+      "angle_degrees": 30.0,
+      "connected_volume": [
+        5.655633621733199,
+        36.61614043629079
+      ],
+      "green": [
+        0.0005694771196785196,
+        0.018348269141182576
+      ],
+      "inverse_lambda_from_WDW": [
+        1.0,
+        -2.494074126912587e-43
+      ],
+      "lambda_input": 1,
+      "relative_errors": [
+        4.922770325430067e-43,
+        0.0,
+        0.0
+      ],
+      "wrong_second_derivative_fraction": 0.06093815124863996
+    },
+    {
+      "angle_degrees": 22.5,
+      "connected_volume": [
+        28.011712597022132,
+        21.200350517910234
+      ],
+      "green": [
+        0.08125670059967646,
+        0.04113194733331789
+      ],
+      "inverse_lambda_from_WDW": [
+        2.0,
+        -3.4155556694895287e-46
+      ],
+      "lambda_input": 2,
+      "relative_errors": [
+        1.1247672576156589e-45,
+        0.0,
+        0.0
+      ],
+      "wrong_second_derivative_fraction": 0.07339478453116174
+    },
+    {
+      "angle_degrees": 30.0,
+      "connected_volume": [
+        28.011712597022132,
+        21.200350517910234
+      ],
+      "green": [
+        0.08125670059967646,
+        0.04113194733331789
+      ],
+      "inverse_lambda_from_WDW": [
+        2.0,
+        -3.4155556694895287e-46
+      ],
+      "lambda_input": 2,
+      "relative_errors": [
+        1.1247672576156589e-45,
+        0.0,
+        0.0
+      ],
+      "wrong_second_derivative_fraction": 0.07339478453116174
+    },
+    {
+      "angle_degrees": 30.0,
+      "connected_volume": [
+        24.779720543379884,
+        9.633884037021572
+      ],
+      "green": [
+        0.1197356084547633,
+        -0.14657341667359305
+      ],
+      "inverse_lambda_from_WDW": [
+        3.0,
+        -7.197667638913675e-46
+      ],
+      "lambda_input": 3,
+      "relative_errors": [
+        6.479922755621584e-46,
+        0.0,
+        0.0
+      ],
+      "wrong_second_derivative_fraction": 0.07952280798432355
+    },
+    {
+      "angle_degrees": 30.0,
+      "connected_volume": [
+        20.931362516975362,
+        5.155375410373353
+      ],
+      "green": [
+        -0.12240258527188341,
+        -0.24177251412343792
+      ],
+      "inverse_lambda_from_WDW": [
+        4.0,
+        -2.8863371552284932e-46
+      ],
+      "lambda_input": 4,
+      "relative_errors": [
+        2.0561107819556692e-46,
+        0.0,
+        0.0
+      ],
+      "wrong_second_derivative_fraction": 0.08238625722557522
+    }
+  ],
+  "interpretation": "The positive-lapse contour gives a causal Green function at each input lambda. Its parameter can be reconstructed from its curvature if the Green function is known. The contour supplies no measured value of that curvature.",
+  "jump": [
+    0.0,
+    -3.0
+  ],
+  "saddles": [
+    {
+      "height": -2.0138685822731004,
+      "n": [
+        -0.7745966692414834,
+        1.3133925536563698
+      ]
+    },
+    {
+      "height": 2.0138685822731004,
+      "n": [
+        -0.7745966692414834,
+        -1.3133925536563698
+      ]
+    },
+    {
+      "height": 2.0138685822731004,
+      "n": [
+        0.7745966692414834,
+        -1.3133925536563698
+      ]
+    },
+    {
+      "height": -2.0138685822731004,
+      "n": [
+        0.7745966692414834,
+        1.3133925536563698
+      ]
+    }
+  ],
+  "units": "k=1, 8 pi G=1 and hbar=2 pi^2. q is a squared scale factor in the source's rescaled variables; numbers test the contour, not late-universe data."
+}

@@ -1,0 +1,40 @@
+{
+ "challenge_module": "ChallengeQcdGravitonCorrelation",
+ "solution_module": "SolutionQcdGravitonCorrelation",
+ "theorem_names": [
+  "ImaginedCosmos.Census.QcdGraviton.radial_kernel_moment",
+  "ImaginedCosmos.Census.QcdGraviton.difference_profile_radial_functional",
+  "ImaginedCosmos.Census.QcdGraviton.weighted_exponential_moment",
+  "ImaginedCosmos.Census.QcdGraviton.weighted_gaussian_moment",
+  "ImaginedCosmos.Census.QcdGraviton.exponential_profile_width_formula",
+  "ImaginedCosmos.Census.QcdGraviton.gaussian_profile_width_formula",
+  "ImaginedCosmos.Census.QcdGraviton.equal_profile_width_inputs_do_not_fix_radial_functional",
+  "ImaginedCosmos.Census.QcdGraviton.mixture_unit_normalization_and_positive_weights",
+  "ImaginedCosmos.Census.QcdGraviton.exact_mixture_difference",
+  "ImaginedCosmos.Census.QcdGraviton.normalized_mixture_energies_vary_quadratically",
+  "ImaginedCosmos.Census.QcdGraviton.matched_mixture_exact_functional",
+  "ImaginedCosmos.Census.QcdGraviton.normalized_mixtures_share_initial_slope",
+  "ImaginedCosmos.Census.QcdGraviton.normalized_mixtures_share_longest_decay_scale",
+  "ImaginedCosmos.Census.QcdGraviton.matched_mixture_shape_integrable_positive",
+  "ImaginedCosmos.Census.QcdGraviton.every_positive_value_below_matched_mixture_bound"
+ ],
+ "definition_names": [
+  "ImaginedCosmos.Census.QcdGraviton.radialFunctional",
+  "ImaginedCosmos.Census.QcdGraviton.decayProfile",
+  "ImaginedCosmos.Census.QcdGraviton.weightedMoment",
+  "ImaginedCosmos.Census.QcdGraviton.slowProfile",
+  "ImaginedCosmos.Census.QcdGraviton.referenceMixture",
+  "ImaginedCosmos.Census.QcdGraviton.shiftedMixture",
+  "ImaginedCosmos.Census.QcdGraviton.mixtureDifferenceShape"
+ ],
+ "permitted_axioms": [
+  "propext",
+  "Quot.sound",
+  "Classical.choice"
+ ],
+ "external_kernels": {
+  "nanoda": [
+   "nanoda_bin"
+  ]
+ }
+}
