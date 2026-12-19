@@ -1,6 +1,6 @@
 # Core values that hold for years, and the line between open and secret
 
-**001 • GAL Research, company • 19 December 2026** · [Preregistration](prereg.md) · [Contract](SPEC.md) · [Proofs](formal/Line.lean) · [Reference](reference/line.py) · [Paper](paper/001.pdf) · [Proposed values](VALUES-proposal.md)
+**001 • GAL Research, company • 19 December 2026** · [Preregistration](prereg.md) · [Contract](SPEC.md) · [Proofs](formal/Line.lean) · [Reference](reference/line.py) · [Paper](paper/001.pdf) · [Values](../../../VALUES.md)
 
 A company that wants to publish its work and also keep a few things secret needs a rule for which is which. If the
 rule names products, vendors, laws or dates, it is out of date within a year. This study asks what GAL Runtime's core
@@ -61,11 +61,11 @@ the item, so it cannot depend on a date. Four mutations of these guarantees are 
 theorem against all 128 combinations of properties, replay the decision set under both codebooks, and run five
 negative controls, each of which must make a named test fail ([record](data/tests-20261219.txt)).
 
-## What this proposes
+## What this produced
 
-[`VALUES-proposal.md`](VALUES-proposal.md) is a draft of the core values as one public file next to `MISSION.md`,
-with the line above as its openness section and, for each value, the mechanism that enforces it or a note that
-nothing does yet. The founder decides the final text.
+The company's core values, [`VALUES.md`](../../../VALUES.md), next to `MISSION.md`, adopted by the founder on 19 December
+2026. The line above is its openness section, and each value names the mechanism that enforces it or says that
+nothing does yet.
 
 ## Limits
 

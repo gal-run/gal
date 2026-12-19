@@ -17,7 +17,7 @@ what it treats as a trade secret, so it could not show today which items those m
 The fix is small and fits an open-by-default company: **name trade secrets instead of assuming them.** An item is a
 trade secret only while it has a register entry with an owner, a reason, a review date and a need-to-know list, and
 only those people can read it. Each reviewed batch of work re-checks the register; anything released moves to the
-open side ([study 001](../001-core-values/VALUES-proposal.md), value 13). Most of what the company keeps closed is
+open side ([`VALUES.md`](../../../VALUES.md), value 13, from study 001). Most of what the company keeps closed is
 not a trade secret at all but a credential, personal data or customer data, which other rules protect.
 
 ## Results

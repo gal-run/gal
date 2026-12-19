@@ -1,7 +1,9 @@
-# Proposed: GAL Runtime's core values
+# GAL Runtime's core values
 
-*A draft from [study 001](README.md) for the founder to edit. On adoption it moves to the repository root as `VALUES.md`,
-next to `MISSION.md`. Each value names what enforces it today, or says that nothing does yet.*
+*GAL Runtime · 19 December 2026 · [CC BY 4.0](LICENSE-TEXT)*
+
+*Derived in [company study 001](research/company/001-core-values/) and adopted by the founder on 19 December 2026. Each value
+names what enforces it today, or says that nothing does yet.*
 
 We want to understand the most complex things in the universe. Dark energy is where we started. Everything below
 serves that, and none of it names a product, a vendor, a law or a date, so that it still holds when those change.
@@ -54,4 +56,3 @@ serves that, and none of it names a product, a vendor, a law or a date, so that 
 15. **One source.** We publish by moving an item to the public repository, not by copying it, and we retire the
     closed copy, so that nothing is maintained twice. Over time, more of what we keep closed should become open.
 
-Text under [CC BY 4.0](../LICENSE-TEXT).

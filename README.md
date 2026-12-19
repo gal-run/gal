@@ -9,7 +9,7 @@
 
 **The Governing Agentic Layer, in the open: research, data, specifications and code from GAL Runtime.**
 
-[What GAL means](#what-is-gal) · [Why we do this](MISSION.md) · [Projects](#projects) · [How to cite](#how-to-cite) ·
+[What GAL means](#what-is-gal) · [Why we do this](MISSION.md) · [Our values](VALUES.md) · [Projects](#projects) · [How to cite](#how-to-cite) ·
 [Security](#security) · [Contributing](#contributing)
 
 </div>
@@ -77,6 +77,7 @@ Actions is off, secret scanning with push protection is on, and the repository's
 
 - [gal.run](https://gal.run), the site of GAL Runtime, the company behind this repository.
 - [*The math in between*](MISSION.md), why GAL Runtime exists, by its founder.
+- [Core values](VALUES.md), what GAL Runtime holds itself to, including where the line between open and secret runs.
 - The open standards the research measures: [AGENTS.md](https://agents.md/), [Agent Skills](https://agentskills.io/),
   the [Model Context Protocol](https://modelcontextprotocol.io/) and [Agent Plugins](https://agent-plugins.org/).
 

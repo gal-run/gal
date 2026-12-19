@@ -24,7 +24,7 @@ that matter, and a reference implementation tested against those proofs. They ar
 
 | | Question | Answer | Status |
 |---|---|---|---|
-| [001](001-core-values/) | What are the company's core values, and where is the line between open and secret? | Open unless the item itself is a credential, unpublished personal data, customer data, attack detail, material we may not redistribute, or a registered trade secret. The values are durable; only 5 of 14 commitments are enforced. | answered, 19 Dec 2026; [proposed values file](001-core-values/VALUES-proposal.md) for the founder |
+| [001](001-core-values/) | What are the company's core values, and where is the line between open and secret? | Open unless the item itself is a credential, unpublished personal data, customer data, attack detail, material we may not redistribute, or a registered trade secret. The values are durable; only 5 of 14 commitments are enforced. | answered, 19 Dec 2026; [`VALUES.md`](../../VALUES.md) adopted |
 | [002](002-why-open-source/) | Why open source, and how without maintaining two copies? | By moving, not copying. Keeping two trees apart already costs 52,838 lines; closed projects get open forks within six months. | answered, 19 Dec 2026 |
 | [003](003-trade-secrets/) | What does keeping a trade secret require, and what does publishing do to it? | Four regimes, one definition; publication ends protection. The company has secrecy measures but no register, and needs one. | answered, 19 Dec 2026 |
 
