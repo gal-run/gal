@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{microtype}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue}
+\title{Where Should an Agent's Memory Live When the Code Lives in One Repository?}
+\author{GAL Research (H003)}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Coding agents that share a memory need a durable, verifiable place to keep it. We study one organization whose
+agents share a signed, cited memory log published over git, and whose log sat on a branch of the code monorepo.
+When the organization adopted a one-long-lived-branch rule for that repository, the branch became the last
+exception. We compare six placements against four requirements: isolation of each memory scope to its intended
+readers, no lost changesets, an unchanged write path, and independence from code clones and CI. In a model
+checked in Lean 4, any placement that shares a repository between two scopes with different readers cannot
+isolate them, and a scope kept with the code is readable by every reader of the code. Measurements on the live
+system show four code-only service roles able to read the organization memory, two of four CI workflows fetching
+it with every full-history checkout, and a repository-wide snapshot import that had already copied the log into
+main. One repository per scope, with a single main branch and the scope's readers only, isolates every scope and,
+because the log's integrity comes from signatures and non-forced pushes, loses nothing in the move.
+\end{abstract}
+
+\section{Setting}
+The memory tool publishes each scope as signed changesets. Every host folds the same log into the same notes and
+verifies each changeset against the scope's trust file. The organization scope is published from one orchestration
+host every five minutes. Table~\ref{tab:measure} reports counts measured on 19 December 2026; no note was read.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lr}
+\toprule
+Measure & Value \\
+\midrule
+Changesets on the memory branch since 27 November & 452 \\
+Mean commits per day, 14--19 December & 72.7 \\
+Log size (tree / on disk) & 22 MiB / 13.5 MiB \\
+Roles that can read the code repository & 6 \\
+Roles the organization memory is meant for & 2 \\
+CI workflows fetching full history & 2 of 4 \\
+Memory commits already in main's history & 16 \\
+CI runs triggered by memory pushes & 0 \\
+\bottomrule
+\end{tabular}
+\caption{The memory log in the code monorepo, 19 December 2026.}
+\label{tab:measure}
+\end{table}
+
+\section{Model}
+Git authorizes reads per repository; the forges studied offer no per-branch read permission. A \emph{placement}
+maps each scope to a repository; \emph{access} is repository read access; \emph{allowed} is who a scope is meant
+for. A reader can read a scope exactly when it can read the scope's repository. A placement is \emph{isolated} when
+readability equals intent for every reader and scope. The log is a list of changesets; a non-forced push replaces
+it only by an extension (a fast-forward). The model and its proofs are in \texttt{formal/Placement.lean} (Lean 4.36,
+core only, no placeholders, no declared axioms). Seven deliberate mutations of the guarantees are each rejected for
+a proof reason.
+
+\paragraph{Theorems.}
+(1) A repository per scope whose read list equals the scope's readers isolates every scope.
+(2) Two scopes in one repository, with a reader allowed one and not the other, cannot be isolated by any read list.
+(3) A scope kept in the code repository is readable by every code reader, so isolating it requires every code
+reader to be one of its intended readers.
+(4) A fast-forward loses no accepted changeset; folding is incremental; a log moved by exact copy and then only
+fast-forwarded holds every changeset the old place accepted and folds to the same state.
+
+\section{Findings}
+\textbf{H1: a memory branch in the code repository exposes memory to every code reader.} Supported: the CI runner,
+code review, release publisher and a model-serving reader can each read the organization memory (Theorem 3).
+
+\textbf{H2: operations on the code repository carry the memory with them.} Supported: a repository-wide import of
+branch snapshots copied the memory branch into main on 8 December; two of four CI workflows check out every branch.
+
+\textbf{H3: a repository of its own keeps the memory tool's guarantees.} Supported in the model (Theorem 4); the
+live move confirms it by an equal fold from the new remote.
+
+\section{Placements compared}
+\begin{table}[h]
+\centering\small
+\begin{tabular}{llll}
+\toprule
+Placement & Isolates & Write path & In code clones/CI \\
+\midrule
+Branch of the code repository & No & Direct push & Yes \\
+Directory on main & No & A reviewed batch per write & Yes \\
+Non-branch ref in the code repository & No & Direct, if accepted & Mirror clones \\
+\textbf{One repository per scope, main only} & \textbf{Yes} & \textbf{Direct push} & \textbf{No} \\
+Object-store bucket per scope & Yes & Needs conditional writes & No \\
+Directory on a shared filesystem & Yes & Direct, one host & No \\
+\bottomrule
+\end{tabular}
+\caption{Six placements against the requirements.}
+\end{table}
+
+\section{Recommendation}
+Create one private repository per scope, as code, readable by the scope's readers only; push the existing log to
+its main unchanged; point the hosts' memory remote and sync at it and check that a fresh fold matches; freeze the
+old branch, then delete it. The snapshot already in main stays in history.
+
+\section{Limits}
+The isolation results assume repository-level read authorization; a forge with per-ref read rules could isolate a
+non-branch ref. One organization, one forge and six days of write rate were measured. The study counts who can read
+the memory, not what the notes contain. Theorem 4 covers the model; the live move verifies it in production.
+
+\end{document}

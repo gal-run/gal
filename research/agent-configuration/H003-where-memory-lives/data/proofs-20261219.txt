@@ -1,0 +1,8 @@
+Placement checks: 7 theorems, no placeholders, no declared axioms
+Placement rejected: a per-scope repository isolates without a matching read list
+Placement rejected: two scopes leak without sharing a repository
+Placement rejected: two scopes leak although their readers agree
+Placement rejected: code readers must be allowed without isolation being required
+Placement rejected: any replacement keeps every event
+Placement rejected: folding the extension first
+Placement rejected: a move keeps every event without an exact copy

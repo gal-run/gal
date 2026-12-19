@@ -1,0 +1,24 @@
+{
+ "commits_per_day_last_6": {
+  "2026-12-14": 64,
+  "2026-12-15": 115,
+  "2026-12-16": 68,
+  "2026-12-17": 45,
+  "2026-12-18": 88,
+  "2026-12-19": 56
+ },
+ "log_repo_disk_kib": 13825,
+ "main_holds_memory_snapshot": [
+  "archive/remote-branch-snapshots/memory"
+ ],
+ "mean_commits_per_day_last_6": 72.7,
+ "memory_commits": 452,
+ "memory_commits_in_main": 16,
+ "memory_first_commit": "2026-11-27T15:05:34+00:00",
+ "memory_last_commit": "2026-12-19T11:49:04+00:00",
+ "memory_root_in_main_history": true,
+ "memory_tree_files": 456,
+ "memory_tree_kib": 22601,
+ "workflows": 4,
+ "workflows_fetching_all_history": 2
+}

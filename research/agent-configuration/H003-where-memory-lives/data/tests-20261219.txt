@@ -1,0 +1,16 @@
+PASS monorepo branch: four code-only roles read org memory
+PASS monorepo branch: not isolated
+PASS per-scope repositories: isolated
+PASS shared memory repository: never isolated
+PASS missing reader reported as under
+PASS fast-forward accepted
+PASS divergent push refused, remote kept
+PASS shorter push refused
+PASS accepted push keeps every earlier event
+PASS fold is incremental
+PASS move: copy then fast-forward keeps the old log
+NEGATIVE CONTROL reads ignore the repository -> fails: per-scope repositories: isolated
+NEGATIVE CONTROL exposure reports nothing -> fails: monorepo branch: four code-only roles read org memory
+NEGATIVE CONTROL any update is a fast-forward -> fails: divergent push refused, remote kept
+NEGATIVE CONTROL refused push overwrites -> fails: divergent push refused, remote kept
+NEGATIVE CONTROL fold drops the last event -> fails: fold is incremental

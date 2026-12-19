@@ -35,6 +35,7 @@ the reproduction guide explains which claims can be checked from the published d
 | Configuration | What instructions, capabilities and restrictions reach the agent? | [Foundation](007-the-foundation/) and [measured behavior](008-behavioral-conformance/) |
 | Enforcement | Who can check the actual result and stop a failed change? | [Keeping the requested feature](E008-preserving-the-requested-change/) |
 | Recursive harness improvement | Can experience improve both the next policy and the procedure that revises it? | [H001](H001-recursive-harness-improvement/) and [H002](H002-learning-to-revise/) |
+| Harness memory | Where should a shared, signed agent memory live when the code lives in one repository? | [H003](H003-where-memory-lives/) |
 | Governance (draft) | How does a recorded risk decision become real-time enforcement, and how does the register learn what is enforced? | [G001](G001-from-risk-decision-to-enforcement/) |
 
 A repository instruction can inform all three layers. An agent receives a requirement. A Git receiver checks
@@ -59,7 +60,7 @@ the proposed revision. A harness can learn how to respond to the next failed che
 
 ## Status
 
-The project covers configuration (001–012), enforcement (E001–E008), recursive harness improvement (H001–H002)
+The project covers configuration (001–012), enforcement (E001–E008), recursive harness improvement (H001–H002), harness memory (H003)
 and governance (G001, draft).
 The [research reports](#papers) describe the evidence for each question. Each answer is limited to
 its stated documents, interfaces, versions, workloads or mathematical assumptions.
@@ -184,6 +185,9 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
   In the first pass on 36 held-out issues, the self-selecting procedure scored 67.88 net points per 100,
   versus 68.06 for independent selection and 72.22 for a fixed review policy. Only one paired decision
   changed the score. The study also measures fresh replies, edit history and sensitivity to test labels.
+- **H003** (19 December 2026) [asks where a shared agent memory should live](H003-where-memory-lives/).
+  A branch of the code repository exposed the memory to four code-only service roles and was copied into main by a
+  repository-wide import. One repository per memory scope, main only, isolates every scope; the move is proved to lose no changeset.
 
 ## Papers
 
