@@ -1,0 +1,22 @@
+'Chain.admit_needs_complete' depends on axioms: [propext]
+'Chain.monotone_tightening' depends on axioms: [propext, Quot.sound]
+'Chain.gate_sound' does not depend on any axioms
+'Chain.gate_fail_closed' does not depend on any axioms
+'Chain.host_fail_closed_iff' depends on axioms: [propext]
+'Chain.active_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chain.no_silent_disablement' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chain.disablement_visible_within_T' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chain.presence_unsound' depends on axioms: [propext]
+'Chain.enforced_or_reported' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Chain.effect_sound' depends on axioms: [propext]
+Chain rejected: unknown or incomplete decision admits
+Chain rejected: lapsed review still stands
+Chain rejected: uncovered action admitted
+Chain rejected: extra decisions may admit
+Chain rejected: monotonicity without tightening
+Chain rejected: gate ignores the signature
+Chain rejected: missing release admits
+Chain rejected: host admits when the hook does not run
+Chain rejected: register reads presence as activation
+Chain rejected: attestation not required to be truthful
+Chain rejected: disablement visible before the window ends

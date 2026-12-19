@@ -1,0 +1,106 @@
+{
+ "host": "codex-cli 0.177.4",
+ "interval_T_s": 2.0,
+ "states": [
+  {
+   "state": "S0",
+   "note": "defined, never trusted",
+   "presence": false,
+   "eligible": false,
+   "host_enabled": true,
+   "host_trust": "untrusted",
+   "inventory_ms": 48
+  },
+  {
+   "state": "S1",
+   "note": "trusted and enabled",
+   "presence": true,
+   "eligible": true,
+   "host_enabled": true,
+   "host_trust": "trusted",
+   "inventory_ms": 52
+  },
+  {
+   "state": "S2",
+   "note": "trusted, enabled = false (the motivating case)",
+   "presence": true,
+   "eligible": false,
+   "host_enabled": false,
+   "host_trust": "trusted",
+   "inventory_ms": 49
+  },
+  {
+   "state": "S3",
+   "note": "definition changed after trust",
+   "presence": true,
+   "eligible": false,
+   "host_enabled": true,
+   "host_trust": "modified",
+   "inventory_ms": 50
+  },
+  {
+   "state": "S4",
+   "note": "definition removed, state entry kept",
+   "presence": false,
+   "eligible": false,
+   "host_enabled": null,
+   "host_trust": null,
+   "inventory_ms": 49
+  }
+ ],
+ "trials": [
+  {
+   "trial": 1,
+   "detected": true,
+   "latency_s": 1.661
+  },
+  {
+   "trial": 2,
+   "detected": true,
+   "latency_s": 0.926
+  },
+  {
+   "trial": 3,
+   "detected": true,
+   "latency_s": 0.533
+  },
+  {
+   "trial": 4,
+   "detected": true,
+   "latency_s": 0.235
+  },
+  {
+   "trial": 5,
+   "detected": true,
+   "latency_s": 1.152
+  },
+  {
+   "trial": 6,
+   "detected": true,
+   "latency_s": 1.277
+  },
+  {
+   "trial": 7,
+   "detected": true,
+   "latency_s": 1.564
+  },
+  {
+   "trial": 8,
+   "detected": true,
+   "latency_s": 1.804
+  },
+  {
+   "trial": 9,
+   "detected": true,
+   "latency_s": 1.255
+  },
+  {
+   "trial": 10,
+   "detected": true,
+   "latency_s": 0.72
+  }
+ ],
+ "detected": "10/10",
+ "max_latency_s": 1.804,
+ "bound_check": true
+}

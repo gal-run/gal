@@ -1,0 +1,359 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.4cm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage[numbers,sort]{natbib}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{definition}{Definition}
+\newcommand{\refuse}{\mathsf{refuse}}
+\newcommand{\hold}{\mathsf{hold}}
+\newcommand{\admit}{\mathsf{admit}}
+\setlist{itemsep=2pt,topsep=4pt}
+
+\title{From Risk Decision to Enforcement:\\Keeping a Governance Register and Agent Runtime Guards in Sync}
+\author{GAL Research\\\small Agent Configuration Research, Governance study G001\\\small Draft of 19 December 2026}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Organizations record AI risk decisions in a governance, risk and compliance (GRC) register and enforce
+restrictions on coding agents with local hooks. The two can drift apart in both directions. In the case that
+motivates this study, a register held a runtime-gate requirement as non-compliant and planned for months ahead.
+Meanwhile a separate local guard was installed with verified bytes. It was active in one agent runtime and silently
+disabled in two others, and the register held no record of it. We ask what must hold for a recorded risk decision to
+reach a running agent as real-time enforcement, and for the register to learn what is actually enforced.
+We give a model with three verdicts (refuse, hold, admit). It covers decision records, signed releases,
+enforcement points inside hosts, and attestations written back to the register. We prove eleven properties in
+Lean~4, among them fail-closed compilation, monotone tightening, gate soundness, a necessary and sufficient
+condition on host defaults, and a theorem that every point is either enforced within a bound $T$ or reported as
+drift. Each theorem maps to assertions against a reference implementation, and every claimed guarantee has a
+mutation that must make its proof or test fail. Three empirical checks follow.
+\emph{(i)}~None of the seven requirement records behind the motivating audit could be compiled into a rule without
+reading free text.
+\emph{(ii)}~On a frozen set of 24 synthetic actions, the case's lexical guard stopped 6 of 12 harmful and 2 of 12
+harmless actions.
+\emph{(iii)}~On Codex CLI 0.177.4, an attestor reading the host's effective hook inventory detected 10 of 10
+disablements within 1.8\,s at $T=2$\,s. Reading file presence reported a disabled hook and a modified hook as
+present. Our conclusion is that a register must hold decisions as structured records, a release must carry them
+to enforcement points whose host cannot admit by default, and the register must judge activation by the host's own
+eligibility decision, never by the presence of files.
+\end{abstract}
+
+\section{Introduction}
+
+A risk decision is useful only if it changes what can happen. In AI governance the decision is usually made in a
+register: a GRC platform holding requirements, controls, evidence and risk treatments. The restriction itself is
+applied somewhere else, in an agent runtime, by a hook that sees prompts and tool calls before they take effect.
+Between these two sits a configuration layer that decides which hook runs where. This paper studies that chain
+as a whole. We follow a design rule stated by the founder of the organization in our case:
+\begin{quote}
+``GRC decides the risk, configurations is the means and enforcement is the how real-time risk should be
+mitigated.''
+\end{quote}
+Read as a specification, the rule makes three demands. The register must be the only source of the decision.
+Configuration must carry the decision without reinterpretation. Enforcement must apply it at the moment of the
+action. Drift in either direction breaks the chain: enforcement that the register does not know about, or a
+register that believes something is enforced when it is not.
+
+Earlier work in this series studied the step from a configuration instruction to an enforceable rule~\citep{gal-e007}.
+This study starts one layer earlier and asks three questions.
+\begin{enumerate}
+\item \textbf{Derivation.} What must a recorded decision contain for a deterministic rule to be compiled from it
+without reinterpreting source documents at each action?
+\item \textbf{Delivery.} What must a release carry, and what must a host guarantee, for every enforcement point to
+apply the same rule and to hold when the rule is missing, stale or invalid?
+\item \textbf{Feedback.} What must each point report for the register to tell an active control from one that is
+present, disabled or drifted?
+\end{enumerate}
+
+\paragraph{Contributions.}
+(1)~A small formal model of the chain and eleven theorems, checked in Lean~4 without placeholders or added axioms.
+Every claimed guarantee also has a mutation that must fail (Section~\ref{sec:model}).
+(2)~A reference implementation whose tests map one to one to the theorems, with negative controls
+(Section~\ref{sec:reference}).
+(3)~Three empirical checks: the compilability of a real register, a replay comparing a lexical guard with compiled
+rules, and a drift study on a real agent host (Section~\ref{sec:empirical}).
+(4)~Design consequences for registers, releases and hosts (Section~\ref{sec:design}).
+
+\section{Motivating case}\label{sec:case}
+
+The case comes from a single organization and is de-identified here. On 19 December 2026 a read-only check found
+the following.
+\begin{itemize}
+\item The organization's register ran an audit of seven requirements on AI-provider terms. The requirement
+for a runtime permission gate was recorded as non-compliant, and its applied control was ``to do'' with an
+estimated date three months later.
+\item A separate local guard existed. Its installed bytes matched the approved plan, and its own harness passed
+16 of 16 synthetic events.
+\item The guard was active in one agent runtime. In two others it was trusted but disabled
+(\texttt{enabled = false}), one of them the runtime of the most sensitive work. The change happened within a
+42-hour window. No decision log, status file or note recorded who made it or why.
+\item The register held no record of the guard, its scope or its state.
+\item The guard matched patterns in prompts and tool inputs. It did not read the register, the provider route or
+the account, and during the check it refused harmless read-only commands.
+\end{itemize}
+The organization decided to keep the guard disabled until it is derived from the register and kept in sync with
+it, and to study the chain before building the gate. This paper is that study. The register later received an
+evidence record of the guard and its state, which is the write-back step of the chain done by hand.
+
+\section{Related work}\label{sec:related}
+
+\paragraph{Compliance as code.}
+NIST's OSCAL separates control, implementation and assessment layers. Its assessment results model ``represents
+information related to the findings of a periodic or continuous assessment'', and it is designed so that risk
+information flows from results into a plan of action and milestones~\citep{nist-oscal-layers}. OSCAL Compass's
+Compliance-to-Policy (C2P) is the closest prior art to our chain. It generates native policies for policy
+validation points from OSCAL component definitions. It then turns the engines' native results into OSCAL
+assessment results and a control-level posture, collected ``by a scheduled task or Kubernetes
+controller''~\citep{c2p}. C2P targets infrastructure policy engines such as Kyverno. We study agent hooks, where the
+host itself can skip a check, and we make the activation of the enforcement point part of the evidence.
+
+\paragraph{GRC platforms.}
+CISO Assistant ``explicitly decouples compliance from cybersecurity controls'', is ``API-first'', and ships
+frameworks including the EU AI Act and ISO/IEC 42001~\citep{ciso-assistant}. We use a deployment of it as the
+register in Section~\ref{sec:h1}.
+
+\paragraph{Policy as code.}
+Open Policy Agent decouples policy from the software it governs, so that its owners can ``read, write, analyze,
+version, distribute, and in general manage policy separate from the service itself''~\citep{opa}. Cedar was
+designed for a sound and complete logical encoding, modelled in Lean, and shown to preserve permissions under
+refactoring~\citep{cedar}. Its verification-guided development pairs proofs about an executable model with
+differential and property-based testing of the production code~\citep{cedar-vgd}. Our method follows that pattern
+at a much smaller scale.
+
+\paragraph{Runtime enforcement for agents.}
+Progent expresses privilege as symbolic rules over tool names and arguments, checked deterministically. An SMT
+solver classifies each policy update as a narrowing, applied automatically, or an expansion, which needs approval.
+This ensures ``monotonic confinement''~\citep{progent}. Our monotone-tightening theorem states the same idea for
+releases compiled from a register. AgentSpec specifies rules as triggers, predicates and enforcement
+actions~\citep{agentspec}. ShieldAgent extracts verifiable rules from policy documents into probabilistic rule
+circuits and checks action trajectories~\citep{shieldagent}. PCAS (later titled \emph{Formal Policy Enforcement
+for Agentic Systems}) enforces Datalog policies over event graphs that include past events~\citep{pcas}. All four
+place the rule at or near the agent. None of them, as far as their abstracts state, addresses how the rule is
+derived from a governance decision or how its activation is reported back. We read only the abstracts of these
+four works. Their mechanisms are compatible with the gate in our model, and any of them could implement the rule.
+
+\paragraph{AI management standards.}
+The NIST AI RMF asks for mechanisms ``to supersede, disengage, or deactivate AI systems that demonstrate
+performance or outcomes inconsistent with intended use'' (MANAGE~2.4). It also asks for post-deployment monitoring
+plans covering ``appeal and override, decommissioning, incident response, recovery, and change management''
+(MANAGE~4.1)~\citep{ai-rmf}. NIST's crosswalk maps MANAGE~4.1 to ISO/IEC 42001 clause~9.2.1 and Annex~A control
+B.6.2.6, \emph{AI system operation and monitoring}~\citep{rmf-42001}. Our attestation and drift findings are one
+concrete way to satisfy these items for agent runtimes.
+
+\paragraph{Host semantics.}
+Two host behaviours drive the model. Claude Code merges hook entries across settings levels. It lets managed
+settings restrict which hooks run and keeps lower levels from disabling managed hooks. It also notes that direct
+edits to hook settings are normally picked up by a file watcher~\citep{claude-hooks}. Codex requires non-managed
+hooks to be trusted against their current hash, ``so new or changed hooks are marked for review and skipped until
+trusted''. It documents that ``a PreToolUse error, timeout, or malformed response can let the tool run''. Managed
+hooks can be enforced ``even for users who disabled hooks locally''~\citep{codex-hooks}. So a hook that is not
+eligible is skipped, and a hook that fails can admit. Section~\ref{sec:host} shows that either behaviour breaks
+soundness unless the host's default is not an admit.
+
+\section{Model and theorems}\label{sec:model}
+
+All definitions and proofs are in \texttt{formal/Chain.lean}, which uses Lean~4.36.0 core with no library. The
+theorems use only the standard axioms (\texttt{propext}, \texttt{Quot.sound}, \texttt{Classical.choice}).
+
+\subsection{Verdicts and decisions}
+\begin{definition}
+Verdicts are $\refuse < \hold < \admit$, ordered by permissiveness. $\mathrm{meet}(u,v)$ is the less permissive
+of the two. A \emph{decision} is $d=(\mathit{scope}, \mathit{verdict}, \mathit{owner}, \mathit{review})$, where
+$\mathit{scope}$ is a predicate on actions and the other fields are optional. Its rule at time $t$ is the recorded
+verdict when all fields are present and $t<\mathit{review}$; otherwise it is $\hold$. The register's verdict on an
+action $a$ is the meet of the rules of all decisions covering $a$, or $\hold$ when none covers it.
+\end{definition}
+An unknown verdict, an empty owner and a lapsed review all hold. A block wins over an allow. An action nobody has
+decided on is held, not admitted.
+
+\begin{theorem}[Fail-closed derivation, \texttt{admit\_needs\_complete}]
+If the register admits $a$ at $t$, then some decision covers $a$, and every covering decision has the verdict
+$\admit$, an owner, and a review time later than $t$.
+\end{theorem}
+
+A release $D'$ \emph{tightens} $D$ when it keeps the decisions of $D$ in order and with the same scope, each at
+most as permissive at every time, followed by extra decisions that never admit.
+\begin{theorem}[Monotone tightening, \texttt{monotone\_tightening}]
+If $D'$ tightens $D$, every action $D'$ admits at $t$ is admitted by $D$ at $t$.
+\end{theorem}
+The extra-decision clause is necessary. Appending an allow on an action no decision covered turns a hold into an
+admit, and the corresponding mutation fails. The reference tests found a subtler consequence. A block decision
+whose review lapses, or whose owner is removed, relaxes from refuse to hold. That change is not a tightening, yet
+it still never admits.
+
+\subsection{Releases and gates}
+A release is $(\mathit{version}, \mathit{signed}, \mathit{expires}, \mathit{rule})$. A gate with current version
+$c$ returns $\hold$ for no release, or for a release that is unsigned, expired or of another version. Otherwise it
+applies the rule.
+\begin{theorem}[Gate soundness and fail-closed delivery, \texttt{gate\_sound}, \texttt{gate\_fail\_closed}]
+If the gate admits, the release is signed, unexpired and current, and its rule admits. A missing or invalid
+release never admits.
+\end{theorem}
+
+\subsection{The host}\label{sec:host}
+A hook runs in a host that has two defaults: $f$ for a hook that fails (error, timeout, malformed answer) and $s$
+for a hook that is not run (disabled, untrusted, modified, removed). The effect is the hook's verdict when it
+answers, $f$ when it fails, and $s$ when it is not run.
+\begin{theorem}[\texttt{host\_fail\_closed\_iff}]
+The effect admits only answered admits if and only if $f\neq\admit$ and $s\neq\admit$.
+\end{theorem}
+A host that skips a disabled hook and lets the action proceed has $s=\admit$, and so does a disabled guard. Under
+the documented failure behaviour, $f=\admit$ is also possible~\citep{codex-hooks}. Neither kind of host can be the
+enforcement point on its own. It can still produce evidence, which is the next step.
+
+\subsection{Attestation and drift}
+An attestation reports a point, a time, a release version, \emph{eligible} (the host's decision that the hook will
+run) and \emph{present} (its files and entries exist). The register calls a point \emph{active} at $t$ if some
+attestation in $[t-T,t]$ reports it eligible on the current version; otherwise the point is in \emph{drift}.
+Attestations are \emph{truthful} if their eligible and version fields match the world at their time.
+\begin{theorem}[\texttt{active\_sound}, \texttt{no\_silent\_disablement}, \texttt{enforced\_or\_reported}]
+Assume truthful attestation. For every point and time, either the register reports drift, or the point was eligible
+on the current release at some time within the last $T$. A point that was not eligible on the current release
+anywhere in $[t-T,t]$ is reported as drift.
+\end{theorem}
+\begin{theorem}[\texttt{disablement\_visible\_within\_T}]
+A point disabled from time $d$ onward is reported as drift at every $t\ge d+T$.
+\end{theorem}
+\begin{theorem}[\texttt{presence\_unsound}]
+A register that reads \emph{present} where it should read \emph{eligible} can report a point as active although the
+point never ran, even under truthful attestation.
+\end{theorem}
+The last theorem describes the motivating case: a present, trusted, disabled hook. The bound $T$ limits how long a
+disabled point can go unreported. It does not limit how long the point can act unenforced.
+
+\subsection{Negative controls}
+The checker \texttt{formal/check.py} applies eleven mutations, one per claimed guarantee. Examples: an unknown
+decision admits, a lapsed review still stands, an uncovered action is admitted, appended decisions may admit, the
+gate ignores the signature, a missing release admits, the host admits a hook that did not run, the register reads
+presence, attestation need not be truthful, and drift becomes visible before the window ends. Every mutant fails
+with a proof error rather than a parse or elaboration error.
+
+\section{Reference implementation}\label{sec:reference}
+
+\texttt{reference/chain.py} implements the model in the Python standard library. HMAC-SHA256 stands in for the
+signed release, because the property under test is the gate's refusal to use an unsigned, expired or superseded
+release, not the signature scheme. \texttt{reference/tests.py} has seven checks, one per theorem group, over a
+synthetic register of seven decisions with placeholder providers and routes. The checks cover boundary instants
+(the review time, the expiry time, $d+T-1$ and $d+T$), refusals, 200 seeded random tightenings, an expansion that
+must be detected, and a concurrent rollout in which one of three points stays on the previous release. Seven
+negative controls each replace one function with a version that breaks one guarantee, and each makes exactly the
+intended check fail. One of them replaces meet with join. Join is also monotone, so the tightening check cannot
+catch it. The fail-closed check does, through the rule that a block wins over an allow. Writing the negative
+controls showed which test actually defends which guarantee.
+
+\section{Empirical checks}\label{sec:empirical}
+
+\subsection{H1: can the register's records be compiled?}\label{sec:h1}
+We read the field shapes of the seven requirement records behind the motivating audit, using a read-only auditor
+token on a CISO Assistant~4.3.2 deployment (types and emptiness only, no text). The prespecified threshold was that
+at least 80\% compile with no free text. \textbf{None did.} Scope, activity, route and conditions appear only in
+the description and observation prose. The records' \texttt{result} field states compliance with a requirement,
+not a permission verdict over a scope of actions. An owner exists only on the one applied control linked to the
+runtime requirement. The due date and estimated date were empty on all seven records, so no review time can be
+derived. The platform's structured questionnaire field (\texttt{answers}), which could carry a decision tuple,
+was empty on all seven. H1 is falsified for the register as configured. The finding concerns how the register
+was used, not what the platform can express. A structured decision object is a precondition for the chain.
+
+\subsection{H2: text observation versus compiled rules}
+We froze 24 synthetic actions before any run: 12 that the synthetic register stops and 12 it admits. Each action
+has the text a hook on its channel would see (prompt, shell command or file write) and the structured fields a
+route-aware point would observe. Results:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+& harmful stopped & harmless stopped \\
+\midrule
+Compiled register, fields observed correctly & 12/12 & 0/12 \\
+Lexical guard from the case & 6/12 & 2/12 \\
+\bottomrule
+\end{tabular}
+\end{center}
+The guard missed three actions inside its own design scope: an indirect reference to earlier assistant answers,
+a configuration file naming another provider's completions, and a copy of exported outputs into a data folder. It
+missed three more that depend on the route, which text cannot carry. It also stopped two harmless fine-tuning
+actions on the organization's own data. The compiled row holds by construction once the fields are observed. What
+the comparison shows is the limit of text observation, not the merit of a particular rule set. The guard ran with a
+neutral working directory. Its behaviour depends on the path, so these counts are not its rates in production.
+
+\subsection{H3: is disablement visible on a real host?}
+In a disposable home, we drove Codex CLI 0.177.4 through five states and read each one two ways: by file presence,
+and through the host's own effective inventory (\texttt{hooks/list} on the app server, which returns enabled,
+trust status and the current hash).
+\begin{center}
+\begin{tabularx}{\linewidth}{lXccl}
+\toprule
+State & Description & Presence & Eligible & Host trust \\
+\midrule
+S0 & defined, never trusted & no & no & untrusted \\
+S1 & trusted and enabled & yes & yes & trusted \\
+S2 & trusted, \texttt{enabled = false} & \textbf{yes} & no & trusted \\
+S3 & definition changed after trust & \textbf{yes} & no & modified \\
+S4 & definition removed, state kept & no & no & -- \\
+\bottomrule
+\end{tabularx}
+\end{center}
+Reading presence counts S2 and S3 as present although the host will not run the hook. S2 is the motivating case.
+A polling attestor with $T=2$\,s then detected 10 of 10 disablements made at random moments, with latencies between
+0.235\,s and 1.804\,s. One inventory read took about 50\,ms warm. H3 is not falsified on this host. We did not
+measure Claude Code, whose hook inventory we did not read programmatically, and we did not run a multi-host rollout
+for H4.
+
+\section{Design consequences}\label{sec:design}
+
+\begin{enumerate}
+\item \textbf{The register holds decisions as structured records.} Each decision has a scope over observed action
+fields, a verdict, an owner, a review time and named conditions. Prose stays as evidence for reviewers. In a
+platform like the one in Section~\ref{sec:h1}, a custom framework with structured answers, or a decision object
+linked to a requirement, can carry this record.
+\item \textbf{Configuration compiles and signs.} A release is compiled from the register's export, signed, given an
+expiry and versioned. Only tightenings may apply without review. An expansion needs the decision owner, matching
+Progent's monotonic confinement at the release level~\citep{progent}.
+\item \textbf{Enforcement points have no admit default.} Where the host offers it, deliver the gate as a managed
+hook: managed settings with managed-only hooks in Claude Code, and managed hooks with pinned enablement in
+Codex~\citep{claude-hooks,codex-hooks}. Where a host can skip or fail open, place the binding check where the
+effect happens (a gateway or an operating-system boundary), and keep the hook as an early, advisory check.
+\item \textbf{Activation is attested by the host, not inferred from files.} An attestor independent of the hook
+reads the host's effective inventory and writes the result back as assessment evidence. A missing or stale
+attestation becomes a drift finding with a remediation item, which is the OSCAL results-to-POA\&M flow applied to
+agent runtimes~\citep{nist-oscal-layers}.
+\item \textbf{Changes in provider terms are review triggers, not rule changes.} Archived terms monitoring
+\citep{ota} can open a review of the affected decisions. Only the reviewed decision changes the rule.
+\end{enumerate}
+
+\section{Limitations}
+The motivating case is one organization. The synthetic sets were written by the authors, and the replay is not an
+estimate of rates. The theorems assume truthful attestation, a host whose defaults are not admit, and correct
+observation of action fields. None of these is proved, and the drift study measures the first on one host only.
+Route and account observation was not studied. We read only the abstracts of four of the agent-enforcement papers.
+A hook is not an operating-system boundary: a process that never calls the host's tool interface is outside every
+hook. The bound $T$ limits silence, not exposure.
+
+\section{Conclusion}
+A risk decision reaches enforcement only when three conditions hold together. The decision is a structured
+record. The release carries it to a point whose host cannot admit by default. The register judges activation by
+the host's own eligibility decision. The case broke all three: decisions were held as prose, the guard ran in
+hosts that skip disabled hooks, and nothing reported that it had been switched off. The formal model makes the
+conditions precise and shows where each is necessary. The checks show that a real register and a real host fall
+short of the first and third conditions as configured, and that the host provides what the third needs.
+
+\appendix
+\section{Reproduction}
+\texttt{./check.sh} re-derives the proof output, all mutations, the reference tests with their negative controls,
+and the compiled replay, then compares them with the recorded files in \texttt{data/}. The drift study runs with
+\texttt{study/drift\_codex.py} against any Codex CLI. The lexical replay accepts any hook script that takes the
+event name as its argument. Raw sources, the register field shapes and the per-item guard results are kept in a
+private appendix.
+
+\bibliographystyle{plainnat}
+\bibliography{../references}
+\end{document}

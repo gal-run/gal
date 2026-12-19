@@ -28,13 +28,14 @@ repository too.
 Each study links its methods, public evidence, code and sources. Where the record omits raw text or code,
 the reproduction guide explains which claims can be checked from the published data.
 
-## Three research questions
+## Four research questions
 
 | Category | Question | Entry point |
 |---|---|---|
 | Configuration | What instructions, capabilities and restrictions reach the agent? | [Foundation](007-the-foundation/) and [measured behavior](008-behavioral-conformance/) |
 | Enforcement | Who can check the actual result and stop a failed change? | [Keeping the requested feature](E008-preserving-the-requested-change/) |
 | Recursive harness improvement | Can experience improve both the next policy and the procedure that revises it? | [H001](H001-recursive-harness-improvement/) and [H002](H002-learning-to-revise/) |
+| Governance (draft) | How does a recorded risk decision become real-time enforcement, and how does the register learn what is enforced? | [G001](G001-from-risk-decision-to-enforcement/) |
 
 A repository instruction can inform all three layers. An agent receives a requirement. A Git receiver checks
 the proposed revision. A harness can learn how to respond to the next failed check while the receiver's rule stays fixed.
@@ -58,7 +59,8 @@ the proposed revision. A harness can learn how to respond to the next failed che
 
 ## Status
 
-The project covers configuration (001–012), enforcement (E001–E008) and recursive harness improvement (H001–H002).
+The project covers configuration (001–012), enforcement (E001–E008), recursive harness improvement (H001–H002)
+and governance (G001, draft).
 The [research reports](#papers) describe the evidence for each question. Each answer is limited to
 its stated documents, interfaces, versions, workloads or mathematical assumptions.
 

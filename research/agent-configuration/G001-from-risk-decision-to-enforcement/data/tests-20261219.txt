@@ -1,0 +1,15 @@
+pass P2a admit needs a complete, current, covering decision
+pass P3 monotone tightening (200 random tightenings) and a detected expansion
+pass P1/P2b gate admits only under a signed, unexpired, current release
+pass Host: effect admits only answered admits iff neither default admits
+pass P4/P5/H3 active is sound; disablement is drift from d + T on; boundary d + T - 1 can be active
+pass Presence is not activation: a present, disabled point reads active by presence
+pass Concurrent rollout: a point left on the previous release is drift and holds
+negative control rejected: unknown verdict admits
+negative control rejected: uncovered action admitted
+negative control rejected: combine joins instead of meets (allow overrides block)
+negative control rejected: tightening check ignores appended allows
+negative control rejected: gate skips the signature
+negative control rejected: register reads presence
+negative control rejected: window ignored
+7 checks passed; 7 negative controls failed as intended
