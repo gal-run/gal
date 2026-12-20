@@ -120,6 +120,24 @@ The kernel's side is read from its own documents (the index of `docs.kernel.org/
 | 2 | `check_patch.py`, `get_maintainer.py`, with tests | now | none |
 | 3 | The starter tasks and the first-patch walkthrough | now | none |
 | 4 | The archive repository, intake parser, sandbox checker | after step 2 | none for code; deploying the poller is a security deploy |
-| 5 | `patches@gal.run` (stack 53), GitHub settings (stack 56) | code is done | the founder applies (consent token; GitHub is his) |
+| 5 | `patches@gal.run` and `conduct@gal.run` (stack 53, applied 20 December 2026), GitHub settings (the repository's own Terraform, in the contribution kit) | stack 53 done | the founder applies the GitHub change (his account, his passkey) |
 | 6 | The public archive mirror and its reader pages | after step 4 | a website deploy |
 | 7 | Batch windows, signed maintainer batches | after the study's paper | the founder decides |
+
+## Prior art found after this design was written (20 December 2026)
+
+An internal pilot of a kernel-style maintainer workflow already existed at GAL, unactivated and exercised only in offline rehearsals:
+independent maintainer trees, plaintext patch series with explicit base and head commits, local mail-archive replicas, signed
+integration tags, and a `MAINTAINERS` reader. This design and the contribution kit were written without consulting it, and the first
+measurement in this study (no `Signed-off-by` or `Reviewed-by` in the last 400 `main` commits) is about practice, which the pilot never
+changed. It does not alter any registered hypothesis or result.
+
+The two `MAINTAINERS` readers were run on the same nine inputs. The kit's was the lenient one in four cases: two sections with no blank
+line between them were merged, a section whose title was not in capitals was dropped without a word, a tagged line outside a section was
+ignored, and `F:` paths with traversal, a home or absolute prefix, or a backslash were accepted. The kit now refuses each with the line
+number, and its tests cover them. One difference stays on purpose: the kit requires capitals in a title, as the kernel's own prose
+header requires to be skipped, and reports a mixed-case title as an error instead of dropping its section.
+
+Rule from here: one reader of the format, one meaning of one file. The internal pilot is the half for maintainers' own trees; the kit
+and the intake are the half for outsiders; the shared parts move into this repository, and the pilot reads them from here.
+
