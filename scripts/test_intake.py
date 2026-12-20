@@ -215,6 +215,29 @@ class HoldAndRelease(StoreCase):
         self.assertEqual(self.s.list_messages(), [])
 
 
+class Report(StoreCase):
+    def test_a_held_patch_without_a_signoff_is_reported_for_the_maintainer(self):
+        self.put(body=PATCH.replace("Signed-off-by: Ann <ann@example.org>\n", ""))
+        found = self.s.report("<a1@example.org>")
+        self.assertTrue(any("no-signoff" in line for line in found), found)
+
+    def test_a_clean_signed_patch_has_no_error(self):
+        self.put()
+        self.assertEqual([line for line in self.s.report("<a1@example.org>") if line.startswith("error")], [])
+
+    def test_the_report_is_advice_it_never_stops_a_release(self):
+        self.put(body=PATCH.replace("Signed-off-by: Ann <ann@example.org>\n", ""))
+        self.assertEqual(self.s.release("<a1@example.org>", "Maya Maintainer", NOW + 1).status, "released")
+
+    def test_only_a_held_patch_has_a_report(self):
+        self.put(body="A question.\n", mid="<q@example.org>")
+        self.assertEqual(self.s.report("<q@example.org>"), [])
+        self.assertEqual(self.s.report("<unknown@example.org>"), [])
+        self.put()
+        self.s.release("<a1@example.org>", "Maya Maintainer", NOW + 1)
+        self.assertEqual(self.s.report("<a1@example.org>"), [])
+
+
 class Threads(StoreCase):
     def test_good_replies_are_older_a_reply_waits_for_its_parent(self):
         self.put("<v1@example.org>")
@@ -335,7 +358,8 @@ class Command(StoreCase):
 
     def test_receive_held_release_list(self):
         self.assertEqual(self.run_cli("receive", data=mail()).stdout.strip(), b"held")
-        self.assertEqual(self.run_cli("held").stdout.split(), [b"<a1@example.org>"])
+        held = self.run_cli("held").stdout.decode().splitlines()
+        self.assertEqual(held[0].split("\t"), ["<a1@example.org>", "patch", "ann@example.org", "-"])
         self.assertEqual(self.run_cli("release", "<a1@example.org>", "--by", "agent:claude").returncode, 1)
         self.assertEqual(self.run_cli("release", "<a1@example.org>", "--by", "Maya Maintainer").stdout.strip(), b"released")
         self.assertIn(b"Message-ID: <a1@example.org>", self.run_cli("list").stdout)

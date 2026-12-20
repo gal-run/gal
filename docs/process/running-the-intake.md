@@ -7,8 +7,8 @@ What happens to a patch between an outsider's mail and the public list. If you a
 
 1. A message arrives at `patches@gal.run`. `scripts/intake_store.py ROOT receive` reads it on standard input and either **holds** it or
    **drops** it with one reason. A held message is the exact bytes received, in a private repository (`held.git`). Nothing is public.
-2. A maintainer reads it (`held` lists what waits; `scripts/check_patch.py` and `scripts/get_maintainer.py` say what it is and who
-   covers it). The maintainer **releases** it, **replies**, or **discards** it.
+2. A maintainer reads it. `held` lists what waits, and under each patch what `scripts/check_patch.py` finds in the text that would be
+   published (advice, never a condition of release); `scripts/get_maintainer.py` says who covers it. The maintainer **releases** it, **replies**, or **discards** it.
 3. A released message goes to the public list (`list.git`) as a normalised plain-text copy: the same words in UTF-8 under a fixed set of
    headers (`Message-ID`, `From`, `Date`, `Subject`, `In-Reply-To`, `References`, `X-Received`). No HTML, no attachment, no other header
    and no trailer reaches the list. A reply waits for its parent: a message that answers something not yet on the list cannot be released.

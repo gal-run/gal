@@ -2,7 +2,7 @@
 """The patch intake's store: what is held, what the public list carries, and who may move a message from one to the other.
 
   python3 -I scripts/intake_store.py ROOT receive          one message on standard input; held, or dropped with a reason
-  python3 -I scripts/intake_store.py ROOT held             what waits for a maintainer
+  python3 -I scripts/intake_store.py ROOT held             what waits for a maintainer, with what check_patch.py finds in each patch
   python3 -I scripts/intake_store.py ROOT release MSGID --by NAME [--maintainers FILE]
   python3 -I scripts/intake_store.py ROOT reply PARENT-MSGID NEW-MSGID --by NAME < text
   python3 -I scripts/intake_store.py ROOT take-down MSGID --by NAME --reason TEXT
@@ -38,6 +38,7 @@ from contextlib import contextmanager
 from dataclasses import dataclass
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import check_patch as cp  # noqa: E402
 import get_maintainer as gm  # noqa: E402
 import intake_message as im  # noqa: E402
 
@@ -223,6 +224,15 @@ class Store:
     def held_ids(self) -> list[str]:
         return [r[0] for r in self.db.execute("SELECT msgid FROM messages WHERE state='held' ORDER BY received, msgid")]
 
+    def report(self, msgid: str) -> list[str]:
+        """What scripts/check_patch.py says about a held patch, read on the text that would be published: advice for the maintainer who reads
+        it, never a condition of release (a message that is not a patch has nothing to check)."""
+        row = self._row(msgid)
+        if row is None or row["state"] != "held" or row["kind"] != "patch":
+            return []
+        d = im.examine(_git(self.held, "show", f"{row['held_commit']}:m"))
+        return [str(f) for f in cp.check(im.normalise(d, iso(row["received"])).decode("utf-8"))] if d.ok else []
+
     def needs_rewrite(self) -> list[str]:
         return [r[0] for r in self.db.execute("SELECT msgid FROM messages WHERE rewrite_needed=1 ORDER BY msgid")]
 
@@ -262,7 +272,11 @@ def main(argv: list[str]) -> int:
     if a.action == "receive":
         out = store.receive(sys.stdin.buffer.read(), now)
     elif a.action == "held":
-        print("\n".join(store.held_ids()))
+        for msgid in store.held_ids():
+            row = store._row(msgid)
+            print("\t".join([msgid, row["kind"], row["sender"], row["flags"] or "-"]))
+            for line in store.report(msgid):
+                print("    " + line)
         return 0
     elif a.action == "list":
         sys.stdout.buffer.write(b"\n\x00\n".join(store.list_messages()))
