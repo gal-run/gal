@@ -9,7 +9,9 @@ python3 -IB formal/check.py > "$scratch/proofs"
 diff -u data/proofs-20261220.txt "$scratch/proofs"
 python3 -IB reference/tests.py > "$scratch/tests"
 diff -u data/tests-20261220.txt "$scratch/tests"
-for t in study/test_measure_kernel.py study/test_measure_galvc.py study/test_inventory_channels.py; do
+for t in study/test_*.py paper/test_make_numbers.py; do
   python3 -IB "$t" > /dev/null 2>&1 || { echo "FAILED: $t" >&2; exit 1; }
 done
-echo "Recorded proofs and tests agree; the study scripts' tests pass."
+python3 -IB paper/make_numbers.py data "$scratch" > /dev/null
+cmp -s "$scratch/tables.tex" paper/tables.tex && cmp -s "$scratch/numbers.tex" paper/numbers.tex || { echo "FAILED: the paper's tables and numbers are not current" >&2; exit 1; }
+echo "Recorded proofs and tests agree; every script's tests pass; the paper's tables and numbers are current."

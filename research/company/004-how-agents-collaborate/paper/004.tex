@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\input{numbers.tex}
+\input{tables.tex}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{What a Forge for Agent-Written Code Should Take from How the Linux Kernel Collaborates:\\ A Preregistered Study with Four Amendments}
+\author{GAL Research (company study 004)}
+\date{20 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+When most of a project's authors are agents, what should its forge take from the way the Linux kernel collaborates? We measure the kernel's mainline history over
+the release cycles v6.15 to v7.3 and GAL Runtime's own forge, GAL VC, against hypotheses registered before the data were read, and then amended four times as new
+questions came; each amendment is dated and says what was seen first. The kernel records who handled and reviewed a change (\KoneB{} of commits carry a review, acknowledgement or test trailer),
+ties it to its thread (\KtwoP{} under any archive address, but only \Ktwo{} under the one address first registered), merges on a calendar of \HtenMin{} to \HtenMax{} days with a release
+candidate every Sunday (\Heleven{}), and merges signed tags (at least \Keight{}). It has no roadmap file (\DoneRoadmap{} paths); \Hfourteen{} of its commits come from company addresses and no company exceeds \HfifteenLargest{}.
+GAL VC records review elsewhere: a commit names its pull request in \HfourA{} of cases, and \HfourB{} of the named pull requests carry a review card. A git store laid out as a mailing-list archive
+holds all \ReplayFound{} texts of 100 merged pull requests at \ReplayRatio{} times their size. We prove \Theorems{} rules about such an archive in Lean 4 and test an implementation
+against them. Two registered tests did not hold as written, and we say so.
+\end{abstract}
+
+\section{Question}
+
+When most of a project's authors are agents, what should its forge take from how the Linux kernel collaborates (mailing lists, patch series, maintainers and their trees, merge windows, trailers,
+sign-off), what must it change, and what does each mechanism record that a pull-request flow does not? ``Record'' means information kept in a durable place that a commit can point to and a program
+can check: who proposed a change, what changed between its versions, who reviewed it, who tested it, who accepted it, and who answers for it. The study does not test whether the kernel's way
+produces better software for agents than a pull-request flow; no controlled comparison exists.
+
+\section{Method and the order of events}
+
+\textbf{Subjects.} The kernel's mainline tree at git.kernel.org, read as commits, over the completed cycles v6.15 to v7.3; and GAL VC's closed repository (counts and paths only) and its public repository, each at a pinned commit.
+Every measurement script is standard-library Python with a test and a deliberate breakage that the test must catch; the commit each reads is in its data file.
+
+\textbf{The order.} Table~\ref{tab:order} gives the preregistration and its four amendments. The order matters: two of the registered tests turned out to have been defined too narrowly, and the amended versions
+were run on cycles that had not been read when the amendment was written.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Commit & Registered & What had been seen first\\
+\midrule
+\texttt{0ff1f38} & H1 to H7 & only descriptive counts of GAL's last 400 commits and the kernel's own rules for AI-written patches\\
+\texttt{bffb028} & amendment 1: H2p, H3p, H4p, H4q & the first measurement of H1 to H3: H2 had named one archive address and H3 had counted merge commits, not commits\\
+\texttt{71a334c} & amendment 2: H8, H9 & a description of the kernel's way of working (maintainers, trees, signed pulls, stable)\\
+\texttt{f041104} & amendment 3: H10 to H13 & the question how the kernel plans ahead, if at all\\
+\texttt{9529401} & amendment 4: H14 to H17 & the question how the kernel decides what is worth doing\\
+\bottomrule
+\end{tabularx}
+\caption{The preregistration and its amendments.}\label{tab:order}
+\end{table}
+
+\section{What the kernel records}
+
+\begin{table}[h]\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Cycle & Commits & S-o-b & Review & Lore & Any & Win.\ merges & Win.\ commits & Signed\\
+\midrule
+\rowsKernel
+\bottomrule
+\end{tabular}
+\caption{Non-merge commits in each cycle. ``S-o-b'' is the share with two or more different Signed-off-by (H1a); ``Review'' with a Reviewed-by, Acked-by or Tested-by (H1b); ``Lore'' with a trailer to lore.kernel.org only (the registered H2); ``Any'' with a trailer to any of the archive's addresses
+(the amended H2p); ``Win.\ merges'' is the registered H3 (merge commits before the first release candidate); ``Win.\ commits'' is the amended H3p; ``Signed'' is the share of first-parent merges that merge a signed tag (H8). A dash is a cycle the amended test was not run on.}\label{tab:kernel}
+\end{table}
+
+\textbf{Who handled and who reviewed (H1).} Two or more different sign-offs are on \KoneA{} of commits, short of the registered 90\% (H1a not supported); a review, acknowledgement or test trailer is on \KoneB{} (H1b supported, threshold 40\%).
+
+\textbf{The thread (H2, H2p).} Registered as a link to lore.kernel.org only, H2 gave \Ktwo{} and was not supported. The first measurement showed why: most of a commit's link goes through an alias of the archive, \texttt{patch.msgid.link}, and in earlier cycles
+\texttt{lkml.kernel.org}. Amendment 1 redefined the test as a link to any address of the archive and ran it on \LaterCycles{} cycles that had not been read when the test was defined (two named in amendment 1, two more with amendment 2): \KtwoP{} (H2p supported). \textbf{This is a corrected definition, not a confirmation of the registered one;} a reader who wants the registered claim has it: not supported.
+
+\textbf{The window (H3, H3p).} Registered as the share of first-parent merge commits dated before the first release candidate, H3 gave \Kthree{} and was not supported; but a merge commit is not a change. Counted in commits that arrive through a merge made in the window, H3p gives \KthreeP{} over the later cycles (supported, threshold 75\%). The same caution applies.
+
+\textbf{Signed tags and the stable tag (H8, H9).} A merge into mainline merges a signed tag in at least \Keight{} of first-parent merges (H8 supported). Over the same cycles \KnineStable{} of commits carry a \texttt{Cc: stable@} trailer and \KnineFixes{} a \texttt{Fixes:} trailer (H9, reported, no threshold).
+
+\section{How the kernel plans and what starts the work}
+
+\textbf{A calendar and no roadmap (H10 to H12, D1 to D3).} In \HtenCycles{} of the last \HtenOf{} completed cycles the release came \HtenMin{} to \HtenMax{} days after the previous one (H10 supported); \Heleven{} of \ElevenTags{} release-candidate tags were made on a Sunday (H11); \Htwelve{} of cycles had 7 or 8 candidates (H12). The tree holds \DoneRoadmap{} roadmap files; \DtwoPlanning{} of \DtwoObsolete{} files in the obsolete part of the ABI documentation plan a removal; the MAINTAINERS file lists \StatusMaintained{} areas as Maintained, \StatusSupported{} Supported, \StatusOrphan{} Orphan and \StatusOdd{} Odd Fixes.
+The plan is a calendar and an ownership file, not a list of things to do.
+
+\textbf{Automated gates (H13).} Registered at 5\%, the share of commits crediting an automated reporter was \Hthirteen{} (\ThirteenWith{} of \ThirteenOf{}) and H13 was not supported. Counted by family, the reporters are syzbot (\FamSyzbot{}), the kernel test robot (\FamRobot{}) and an AI review bot (\FamSashiko{}).
+
+\textbf{Who starts it (H14 to H17).} \Hfourteen{} of \OriginCommits{} commits have an author at a company domain (H14); the largest domain is \HfifteenDomain{} at \HfifteenLargest{} and the ten largest hold \HfifteenTop{}, so no company sets the agenda (H15). Only \Hsixteen{} carry a \texttt{Reported-by:}, below the registered 10\% (H16 not supported): most of the work is not reported by someone else. \Hseventeen{} were committed under an address other than the author's (H17). \Authors{} authors sent patches against \Committers{} committers, and the twenty most active committers applied \TopTwenty{} of the commits. The work is proposed by many and approved by few.
+
+\section{What GAL VC records today}
+
+On the closed repository's last \GalvcCommits{} commits, \GalvcNamingPR{} name a pull request (\HfourA{}, H4a not supported at 80\%); read by first-parent entry instead, \GalvcMerges{} of the 400 are merges and \GalvcMergesShare{} of them name their pull request, while \GalvcDirect{} are direct commits to main. Of the \GalvcPRs{} pull requests those commits name, \GalvcCards{} carry a review card (\HfourB{}, H4b supported at 50\%).
+The review that happened is therefore recorded somewhere else, on the forge page and not in the commit. Of the five channels the agents use to coordinate, \ChannelsLinkable{} leave a record that a commit can link to (H5 supported: at most 2). The two amended tests on GAL VC's own merges (H4p, H4q) wait for 50 merges after the registered commit; 18 had happened when this was written, and they are not reported.
+
+\textbf{A list store holds the pull requests (H6).} \ReplayPRs{} merged pull requests, re-expressed as patch series stored one message to a commit as a mailing-list archive is, gave \ReplayMessages{} messages; \ReplayFound{} of \ReplayUnits{} descriptions and comments were read back with their text, threaded under the right series (H6a), at \ReplayRatio{} times the size of the text (H6b, threshold 3). This is feasibility and cost, not value.
+
+\section{The rules, proved}
+
+H7 asks for a model of a list, a series and a tree in Lean 4, without placeholders, and a reference implementation tested against it. The model has \Theorems{} theorems: the archive refuses a taken message identifier and a reply to a missing or younger message and never loses a message;
+a series is applied only after a review by someone other than its author and an acceptance by a maintainer of every area it touches; a sign-off is accepted only from a registered human, never from an agent; a subsystem tree is merged only while a window is open; and every entry of the integration tree has a responsible maintainer.
+Each of \ProofMutations{} deliberate violations is rejected, and \TestsRun{} tests of the reference implementation catch \TestMutants{} mutants. A proof covers its model and its assumptions; it does not show that the kernel's practice or GAL's follows the model.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}lllX@{}}
+\toprule
+ & Question & Verdict & Numbers\\
+\midrule
+\rowsVerdicts
+\bottomrule
+\end{tabularx}
+\caption{Every hypothesis with its verdict, from the data files.}\label{tab:verdicts}
+\end{table}
+
+\section{What follows}
+
+The decision rule registered before the data: recommend a mechanism if the kernel's data show it is used, the pull-request flow does not already record what it records, and the list-and-patch record can hold it.
+\begin{itemize}
+\item \textbf{Sign-off and review trailers.} Used (\KoneA{} two sign-offs, \KoneB{} review); GAL VC's last 400 commits carry none. Recommended for outside contributors only, with the rule that an agent never signs off (the model's third rule, and the kernel's own).
+\item \textbf{Links from a commit to its thread.} Used (\KtwoP{} with any archive address); GAL VC's commits name their pull request in \HfourA{}. Recommended in the form the merge commit already has, plus the review card's address.
+\item \textbf{Merge windows and a calendar.} Used (\KthreeP{} of commits through the window; a calendar in every cycle). GAL VC's batches serve as windows but have no calendar; whether to adopt one is a decision for the founder.
+\item \textbf{Signed pulls from trees.} Used (at least \Keight{}). Not built at GAL; the merge commit is made by one service identity.
+\item \textbf{An archive laid out as a list.} Feasible at \ReplayRatio{} times the text, with all \ReplayFound{} texts read back. Built afterwards as the intake store behind the public patch address, with the model's rules as its tests.
+\item \textbf{Automated reporters and a roadmap.} The kernel's gates feed only \Hthirteen{} of its commits, and it keeps no roadmap file: neither is a mechanism to copy.
+\end{itemize}
+
+\section{Limits}
+
+The kernel is one project, read as commits; its mailing lists were not crawled (the archive refused a plain request), so every statement about lists is about what the commits point to. The registered H2 and H3 did not hold as written and the amended versions are definitions
+corrected after the fact; they were run on cycles not read before the amendment, which is the only protection against fitting. H4p and H4q wait for merges that have not happened. GAL VC is measured on 400 commits and 100 pull requests of one closed repository. An internal pilot of a kernel-style
+maintainer workflow was found after the design was written; it changes no registered result and is recorded in the design notes. Nothing here says that the kernel's way is better for agents.
+
+\section{Reproduction}
+
+\texttt{bash check.sh} in \texttt{research/company/004-how-agents-collaborate/} runs the tests and the Lean check and recomputes the verdicts from the data; the clone of the mainline tree is needed only to re-measure.
+The contribution kit and the intake store that came out of the study are separate pull requests on the same repository.
+
+\begin{thebibliography}{99}\small
+\bibitem{} Linux kernel documentation: Submitting patches; A guide to the Kernel Development Process; Posting patches; The MAINTAINERS file; Pull requests; AI Coding Assistants (docs.kernel.org, read 20 December 2026; see \texttt{sources.md}).
+\bibitem{} public-inbox design notes (public-inbox.org/design\_notes.html); b4 (b4.docs.kernel.org); git send-email (git-scm.com/docs/git-send-email); Developer Certificate of Origin (developercertificate.org).
+\bibitem{} LWN: ``docs: remove Assisted-by references'' (lwn.net/Articles/1099653/), and ``Toward a policy for machine-learning tools in kernel development'' (lwn.net/Articles/1049830/).
+\end{thebibliography}
+
+\end{document}
