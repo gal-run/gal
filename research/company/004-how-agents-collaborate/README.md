@@ -55,7 +55,7 @@ design was written (see `design/contribution-ecosystem.md`); it changes no regis
 | `study/` | the measurement scripts and a test for each |
 | `formal/Forge.lean`, `formal/check.py` | the model in Lean 4 (20 theorems) and the check that rejects seven mutations |
 | `reference/` | the reference implementation and its tests |
-| `design/` | the contribution ecosystem and the public intake, written from these results |
+| `design/` | the contribution ecosystem, the public intake and the note on patches by mail beside pull requests in GAL VC, written from these results |
 | `data/` | the measurements, the proof and the test records |
 | `paper/` | the paper, the generator of its tables and numbers, and its test and breakages |
 | `sources.md` | the sources, with the date they were fetched |
