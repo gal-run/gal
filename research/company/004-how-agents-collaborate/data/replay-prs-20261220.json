@@ -1,0 +1,27 @@
+{
+ "study": "004",
+ "hypothesis": "H6",
+ "repo": "galvc/enterprise",
+ "thresholds": {
+  "H6a": 0.95,
+  "H6b_max_ratio": 3.0
+ },
+ "measured_at": "2026-12-20T07:32:37+00:00",
+ "prs": 100,
+ "messages": 466,
+ "messages_read_back": 466,
+ "comments": 45,
+ "reviews_with_text": 0,
+ "commits": 321,
+ "units": 145,
+ "found": 145,
+ "H6a": 1.0,
+ "text_bytes": 411723,
+ "message_file_bytes": 512014,
+ "packed_repo_bytes": 317440,
+ "H6b_ratio": 1.2435885291810271,
+ "supported": {
+  "H6a": true,
+  "H6b": true
+ }
+}

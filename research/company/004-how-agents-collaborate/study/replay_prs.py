@@ -83,6 +83,14 @@ def render(headers: dict[str, str], body: str) -> str:
     return f"{head}\n{body.rstrip(chr(10))}\n"
 
 
+def commit_sender(c: dict) -> str:
+    """The commit's own author as git recorded it (name and address). The forge's `author` account is empty for an identity that
+    has no account on the forge, which is the case for every bot that writes to this repository."""
+    a = c["commit"].get("author") or {}
+    name = " ".join((a.get("name") or "").split()) or (c.get("author") or {}).get("login") or "unknown"
+    return f"{name} <{a.get('email') or name.replace(' ', '.') + '@' + DOMAIN}>"
+
+
 def series_messages(pr: dict, comments: list[dict], reviews: list[dict], commits: list[dict]) -> list[tuple[str, str]]:
     """The messages of one series, in order: (message-id, text). Comments and reviews with no text are not messages."""
     n, title = pr["number"], " ".join((pr.get("title") or "").split())
@@ -97,7 +105,7 @@ def series_messages(pr: dict, comments: list[dict], reviews: list[dict], commits
         subject, _, rest = text.partition("\n")
         out.append((mid("patch", n, i), render({
             "Message-ID": mid("patch", n, i), "In-Reply-To": mid("cover", n), "Date": rfc_date(c["commit"].get("author", {}).get("date", "")),
-            "From": sender((c.get("author") or {}).get("login") or "unknown"), "Subject": f"[PATCH {i}/{k}] {' '.join(subject.split())}",
+            "From": commit_sender(c), "Subject": f"[PATCH {i}/{k}] {' '.join(subject.split())}",
             "X-Commit": c.get("sha", "")}, rest.lstrip("\n"))))
     for c in comments:
         if (c.get("body") or "").strip():

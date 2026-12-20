@@ -31,8 +31,8 @@ COMMENTS = {7: [{"id": 100, "user": user("galvc-review"), "body": "## GAL Review
             9: []}
 REVIEWS = {7: [{"id": 5, "user": user("galvc-review"), "body": "Approved with a note.", "submitted_at": "2026-12-19T10:45:00Z"},
                {"id": 6, "user": user("shay"), "body": "", "submitted_at": "2026-12-19T10:46:00Z"}], 9: []}
-COMMITS = {7: [{"sha": "a" * 40, "commit": {"message": "fix: the thing\n\nBody of the commit.", "author": {"date": "2026-12-19T09:00:00Z"}},
-                "author": user("galvc-seat")},
+COMMITS = {7: [{"sha": "a" * 40, "commit": {"message": "fix: the thing\n\nBody of the commit.", "author": {"name": "GAL Build", "email": "build@example.org", "date": "2026-12-19T09:00:00Z"}},
+                "author": None},
                {"sha": "b" * 40, "commit": {"message": "test: the thing", "author": {"date": "2026-12-19T09:30:00Z"}}, "author": user("galvc-seat")}],
            9: [{"sha": "c" * 40, "commit": {"message": "docs: words", "author": {"date": "2026-12-19T12:30:00Z"}}, "author": user("galvc-seat")}]}
 
@@ -76,6 +76,15 @@ class Replay(unittest.TestCase):
         self.assertEqual(msgs[rp.mid("patch", 7, 2)][0], rp.mid("cover", 7))
         self.assertEqual(msgs[rp.mid("r", 7, 5)][0], rp.mid("cover", 7))
         self.assertNotIn(rp.mid("c", 7, 101), msgs)                   # a comment with no text is not a message
+
+    def test_a_commit_keeps_the_author_git_recorded_when_the_forge_has_no_account_for_it(self):
+        rp.run(FakeForge(), self.store, 100)
+        commit = subprocess.run(["git", "-C", self.store, "log", "--format=%H"], capture_output=True, text=True, check=True).stdout.split()
+        senders = [subprocess.run(["git", "-C", self.store, "show", f"{c}:m"], capture_output=True, text=True, check=True).stdout
+                   for c in commit]
+        patch1 = next(t for t in senders if "Message-ID: " + rp.mid("patch", 7, 1) in t)
+        self.assertIn("From: GAL Build <build@example.org>", patch1)
+        self.assertNotIn("From: unknown", "".join(t for t in senders if "[PATCH 1/2]" in t))
 
     def test_the_text_survives_byte_for_byte(self):
         rp.run(FakeForge(), self.store, 100)
