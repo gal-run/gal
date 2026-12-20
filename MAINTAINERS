@@ -1,0 +1,93 @@
+List of maintainers and how to submit a change
+==============================================
+
+Send every change to the patch list, as a plain-text patch series (see docs/process/sending-a-patch.md). Find who looks after the files
+you changed with `python3 -I scripts/get_maintainer.py --diff your.patch`. A maintainer is a person; an agent of GAL may triage, check and
+reply in the archive, and is labelled when it does (docs/process/agents-and-ai.md).
+
+Descriptions of section entries:
+
+	M: A maintainer: the person who decides whether a change to these files is accepted. Written to as "Name <address>"; until each
+	   maintainer has a public address, the patch list is the address.
+	R: A designated reviewer, who is asked to read changes to these files.
+	L: The patch list that discussion of these files goes to.
+	S: Status, one of the following:
+	   Supported:   Someone is paid to look after these files.
+	   Maintained:  Someone looks after them.
+	   Odd Fixes:   It has a maintainer who has little time for more than the odd fix.
+	   Orphan:      No current maintainer. You could take the role as you work on it.
+	   Obsolete:    Old. Replaced by something better.
+	F: Files and directories with wildcard patterns. A trailing / matches everything below it; * matches within one directory.
+	X: Files and directories that are excluded from the section.
+	P: Profile: the document that gives this area's own rules (a README, a codebook, a preregistration).
+	W: Web page with status or information.
+
+Maintainers List
+----------------
+
+THE REPOSITORY
+L:	patches@gal.run
+S:	Supported
+P:	CONTRIBUTING.md
+F:	*.md
+F:	CITATION.cff
+F:	LICENSE
+F:	LICENSE-TEXT
+F:	docs/
+X:	AGENTS.md
+X:	GEMINI.md
+
+AGENT INSTRUCTIONS
+L:	patches@gal.run
+S:	Supported
+P:	docs/process/agents-and-ai.md
+F:	AGENTS.md
+F:	GEMINI.md
+
+REPOSITORY CHECKS
+L:	patches@gal.run
+S:	Supported
+P:	docs/process/checklist.md
+F:	scripts/
+F:	.githooks/
+
+INFRASTRUCTURE AS CODE
+L:	patches@gal.run
+S:	Supported
+P:	infra/terraform/main.tf
+F:	infra/
+
+AGENT CONFIGURATION RESEARCH
+L:	patches@gal.run
+S:	Supported
+P:	research/agent-configuration/README.md
+W:	https://github.com/gal-run/gal/tree/main/research/agent-configuration
+F:	research/agent-configuration/
+
+COMPANY RESEARCH
+L:	patches@gal.run
+S:	Supported
+P:	research/company/README.md
+F:	research/company/
+
+IMAGINED COSMOS
+L:	patches@gal.run
+S:	Maintained
+P:	research/imagined-cosmos/CONTRIBUTING.md
+F:	research/imagined-cosmos/
+
+SECURITY
+L:	security@gal.run
+S:	Supported
+P:	SECURITY.md
+F:	SECURITY.md
+
+LOGO
+L:	patches@gal.run
+S:	Maintained
+F:	logo/
+
+THE REST
+L:	patches@gal.run
+S:	Maintained
+F:	*
