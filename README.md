@@ -16,6 +16,8 @@
 
 ## What is GAL?
 
+In plain words, with examples of what it does and who needs it: [`docs/what-gal-does.md`](docs/what-gal-does.md).
+
 GAL stands for **Governing Agentic Layer**. An AI agent is a model running inside a harness, the program that runs its
 loop, calls its tools and enforces its rules; *agentic* software is software of that kind, which chooses its own next
 step. Around the model and the harness sits a layer that people write: instructions, skills, tool declarations,

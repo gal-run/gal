@@ -4,6 +4,8 @@ This repository is open research by GAL Runtime: questions answered from primary
 number. Corrections, counter-evidence, reproductions and new measurements are welcome. A counter-example to a claim is the most
 useful contribution there is.
 
+New here? [`docs/what-gal-does.md`](docs/what-gal-does.md) says in plain words what GAL does and who needs it.
+
 ## How a contribution works here
 
 You send a change as a **patch series, by e-mail, to the patch list: `patches@gal.run`**. You do not open a pull request or an issue on
