@@ -59,23 +59,27 @@ an agent prepared).
 What not to do: fork Gitea to add a mail feature (the mail door belongs to the bridge, beside `trail_intake.py`, and the forge only shows
 it); give the mail door a path to `main`; keep two readers of `MAINTAINERS` or two archive formats.
 
-## Open questions, for the founder
+## Decisions (the founder, 20 December 2026) and what follows
 
-1. **Scope of the mail door.** The list is public, so it can carry only public code. Does the private monorepo get no mail door (the
-   recommendation), or a second, tailnet-only instance of the same host?
-2. **What is the authority for the public repo?** Today batches move `main`. The pilot's answer is a maintainer-signed acceptance tag and
-   `accept()`. Which is the target for gal-run/gal, and is `accept()` meant to be run by a service?
-3. **One reader.** The study's rule says the pilot reads `MAINTAINERS` from gal-run/gal. Confirm the direction, then the two readers merge.
-4. **One archive format.** The pilot keeps mbox replicas; the pages and H6 use the public-inbox layout. The recommendation is the
-   public-inbox layout with an mbox export derived from it.
-5. **Gitea's AGit flow** is the pilot's forge door. Is it still the plan, or are pull requests (as used today) the forge door?
+1. **Scope: the public repo, and also a tailnet-only list for the monorepo.** A second instance of the same mail host, reachable only on the
+   tailnet, with its own private archive. The public list stays the front door for outsiders; the private one is for our own work. It needs its
+   own storage and retention decision and a way for the tailnet to reach it (to be designed; the public host is not reused).
+2. **Authority: today's merge path.** A released mail series is merged as a pull request is merged today; the maintainer's release is the
+   recorded approval. The pilot's signed acceptance chain stays unactivated; it comes back only when the gates do (his 2026-12-13 call: "remove
+   all the gates untill they are efficient enough to be a gate").
+3. **Forge door: AGit, as the pilot designed.** `git push <remote> HEAD:refs/for/main/<topic>` opens the review and `trail_intake.py` reads
+   it into the series record. Pull requests stay as they are until the AGit door is proved on GAL VC (it has not been tried here).
+4. **One reader and one archive format** are not asked; the study's rule stands. The pilot reads `MAINTAINERS` from gal-run/gal, and the
+   archive is the public-inbox layout, with an mbox export derived from it.
 
 ## Order of work, each step small and real
 
-1. Stage 2 on the mail host: the poller and a private store (needs the kit merged; one release).
-2. Read the pilot's series manifest and write the adapter from a released mail series to it (no second schema).
-3. One archive writer for both doors; point the pages at it.
-4. The forge page shows a mailed series read-only.
-5. Retire the duplicate `MAINTAINERS` reader and the duplicate archive reader (questions 3 and 4).
+1. Prove the AGit door on GAL VC: one push to `refs/for/main/<topic>` of a scratch change, read back as a review, then closed.
+2. Stage 2 on the public mail host: the poller and a private store (needs the kit merged; one release, with the host's pending output fix).
+3. Read the pilot's series manifest and write the adapter from a released mail series to it (no second schema).
+4. One archive writer for both doors; point the pages at it.
+5. The forge page shows a mailed series read-only.
+6. Retire the duplicate `MAINTAINERS` reader and the duplicate archive reader (decision 4).
+7. The tailnet-only list: design its reach and storage, then build it from the same host code.
 
-Step 1 is already in the plan; steps 2 to 5 wait on questions 1, 2 and 5.
+Steps 1 and 2 do not depend on each other and can run side by side; step 2 waits for the founder's read of the kit.
