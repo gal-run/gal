@@ -69,6 +69,42 @@ class GetMaintainer(unittest.TestCase):
         self.assertEqual(gm.paths_of_diff(diff), ["alpha/x.py"])
 
 
+class Strictness(unittest.TestCase):
+    """The parser refuses what it would otherwise route wrongly. Each case was found by running this parser and the private maintainer
+    workflow's MAINTAINERS reader on the same input: they disagreed, and this parser was the lenient one."""
+
+    def test_a_title_starts_a_section_even_with_no_blank_line_before_it(self):
+        sections = gm.parse("AAA\nM:\tA <a@x.org>\nF:\ta/\nBBB\nM:\tB <b@x.org>\nF:\tb/\n")
+        self.assertEqual([(s["title"], s["F"]) for s in sections], [("AAA", ["a/"]), ("BBB", ["b/"])])
+        self.assertEqual([s["title"] for s in gm.areas_for(sections, "b/x.py")], ["BBB"])
+
+    def test_a_section_whose_title_is_not_in_capitals_is_an_error_not_a_silent_drop(self):
+        with self.assertRaises(gm.MaintainersError):
+            gm.parse("Foo driver\nM:\tA <a@x.org>\nF:\tfoo/\n")
+
+    def test_a_tagged_line_outside_any_section_is_an_error(self):
+        with self.assertRaises(gm.MaintainersError):
+            gm.parse("M:\tA <a@x.org>\nAAA\nF:\ta/\n")
+        with self.assertRaises(gm.MaintainersError):  # a blank line ends a section
+            gm.parse("AAA\nF:\ta/\n\nM:\tA <a@x.org>\n")
+
+    def test_an_unsafe_path_is_an_error(self):
+        for bad in ("../etc/", "/etc/", "~/x/", "a\\b/", "a/../b/", "", "."):
+            with self.assertRaises(gm.MaintainersError, msg=repr(bad)):
+                gm.parse(f"AAA\nM:\tA <a@x.org>\nF:\t{bad}\n")
+        self.assertEqual(gm.parse("AAA\nF:\t./a/\n")[0]["F"], ["a/"])  # a leading ./ is only tidied
+
+    def test_the_command_line_reports_the_line_and_exits_2(self):
+        with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False) as fh:
+            fh.write("AAA\nF:\t../x/\n")
+        try:
+            done = subprocess.run([sys.executable, "-I", gm.__file__, "--file", fh.name, "a.py"], capture_output=True, text=True)
+        finally:
+            os.unlink(fh.name)
+        self.assertEqual(done.returncode, 2)
+        self.assertIn("line 2", done.stderr)
+
+
 class TheRealFile(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

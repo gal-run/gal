@@ -20,16 +20,43 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DEFAULT = os.path.join(HERE, "..", "MAINTAINERS")
 
 
+class MaintainersError(ValueError):
+    """MAINTAINERS is malformed. Nothing is guessed: a wrong route is worse than a refusal."""
+
+
+TAGGED = re.compile(r"^([A-Z]):[ \t]*(.*)$")
+
+
+def clean_path(value: str, tag: str, number: int) -> str:
+    """An F: or X: entry is a relative path: no traversal, no home, no backslash, no empty part. Every reader of this file applies the
+    same rules, so one MAINTAINERS means the same to all of them."""
+    path = value.strip()
+    while path.startswith("./"):
+        path = path[2:]
+    if path.startswith(("/", "~")) or "\\" in path:
+        raise MaintainersError(f"line {number}: {tag}: not a relative path: {path}")
+    if any(part in ("", ".", "..") for part in path.rstrip("/").split("/")):
+        raise MaintainersError(f"line {number}: {tag}: unsafe path: {path}")
+    return path
+
+
 def parse(text: str) -> list[dict]:
+    """The sections that own files. A title is a line in capitals at the start of a section; a tagged line outside a section, or under a
+    title that is not in capitals, is an error, not something to skip; a title starts a new section even with no blank line before it."""
     sections, cur = [], None
-    for line in text.split("\n"):
+    for number, line in enumerate(text.split("\n"), 1):
         if not line.strip():
             cur = None
             continue
-        m = re.match(r"^([A-Z]):\s*(.*)$", line)
-        if m and cur is not None:
-            cur.setdefault(m.group(1), []).append(m.group(2).strip())
-        elif not m and cur is None and not line.startswith((" ", "\t")) and line == line.upper() and re.search(r"[A-Z]", line):
+        if line.lstrip().startswith("#"):
+            continue
+        m = TAGGED.match(line)
+        if m:
+            tag, value = m.group(1), m.group(2).strip()
+            if cur is None:
+                raise MaintainersError(f"line {number}: {tag}: is outside a section (a section starts with a title in capitals)")
+            cur.setdefault(tag, []).append(clean_path(value, tag, number) if tag in ("F", "X") else value)
+        elif not line.startswith((" ", "\t")) and line == line.upper() and re.search(r"[A-Z]", line):
             cur = {"title": line.strip()}
             sections.append(cur)
     return [s for s in sections if "F" in s]
@@ -69,8 +96,12 @@ def main(argv: list[str]) -> int:
     if not paths:
         ap.print_usage(sys.stderr)
         return 2
-    with open(args.file, encoding="utf-8") as fh:
-        sections = parse(fh.read())
+    try:
+        with open(args.file, encoding="utf-8") as fh:
+            sections = parse(fh.read())
+    except MaintainersError as e:
+        print(f"get_maintainer: {args.file}: {e}", file=sys.stderr)
+        return 2
     status = 0
     for p in paths:
         found = areas_for(sections, p)
