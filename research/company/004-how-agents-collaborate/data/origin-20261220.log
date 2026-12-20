@@ -1,0 +1,2 @@
+v6.15..v7.3: 121065 commits; H14 75.4% company addresses; H15 largest gmail.com 12.0%, top ten 52.8%; H16 6.1% Reported-by; H17 82.5% applied by another; supported {'H14': True, 'H15': True, 'H16': False, 'H17': True}
+D5 8463 authors, 453 committers; D6 top 20 committers 42.7%; D8 Suggested-by 3.8%, Requested-by 0.0%; D7 [('gmail.com', 14510, 0.1199), ('kernel.org', 13613, 0.1124), ('intel.com', 8019, 0.0662), ('amd.com', 6180, 0.051), ('google.com', 4839, 0.04)]
