@@ -13,7 +13,7 @@ recording the result.
 You send a change as a **patch series, by e-mail, to the patch list: `patches@gal.run`**. You do not open a pull request or an issue on
 GitHub: GitHub holds a read-only copy of this repository, and its issues, discussions and pull requests are switched off.
 
-The maintainers work in a private forge, GAL VC. Your message is written into a public archive of the list. A maintainer, helped by
+The maintainers work in a private forge, GAL VC. Your message is written into a public archive of the list, with your name and address as you sent them, and is never removed from it. A maintainer, helped by
 agents that check the patch and route it, reads it, asks for changes by replying in the archive, and when it is right applies it. You
 read the replies in the archive. Nothing is sent back to you by e-mail. The whole path is in
 [`docs/process/how-a-change-travels.md`](docs/process/how-a-change-travels.md).

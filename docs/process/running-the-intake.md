@@ -36,10 +36,18 @@ releasing is a command a person runs on the store's host.
 stays in its history, and so in every mirror, until the repository is rewritten.** That is a founder's decision, because every mirror
 must be rewritten with it. This is why nothing is public until a maintainer has read it: take-down is for what a reader missed.
 
-## What is not built yet
+## What is built, and what is not
 
-- the poller that feeds `receive` from the group's mailbox (read-only, with a label), a security deploy;
-- the read-only mirror of `list.git` and the reader pages;
+Built and tested, not deployed:
+- `scripts/intake_poll.py` feeds `receive` from a Maildir (`tmp/`, `new/`, `done/`, `dropped/`). It reads at most the size limit of any file, follows no
+  link, deletes nothing, and logs a hash of each file name and the outcome, never the text.
+- `scripts/intake_pages.py` renders `list.git` as static pages: an index of threads and one page for each thread. Everything an outsider wrote is escaped
+  and stays text: nothing in a message becomes a link, a character that hides or moves text is shown as a marker such as `[U+202E]`, and the pages hold no
+  script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
+
+Not built, or not deployed (each is a decision for the founder):
+- the exporter that fills the Maildir from the group's mailbox, read-only: it needs the mailbox's read consent, so it is a security deploy;
+- the read-only mirror of `list.git` to a public repository, and the hosting of the pages, a website deploy;
 - release by signed record instead of a name typed by a person at a terminal.
 
-Until they exist, a person runs `receive` on what arrives and publishes nothing by script.
+Until they are deployed, nobody is onboarded through this path: the docs promise replies in the public archive, and the archive is not public yet.

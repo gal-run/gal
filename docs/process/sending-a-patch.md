@@ -45,6 +45,6 @@ survived.
 
 ## Afterwards
 
-Your series appears in the public archive once a maintainer has released it, and replies appear there. Nothing is mailed back to you, so
+Your series appears in the public archive once a maintainer has released it, with the name and address you sent it under, and replies appear there. The record is never rewritten to remove a message; a maintainer can add a note that one was withdrawn. Send from an address you are willing to see published. Nothing is mailed back to you, so
 look at the archive. If a week passes with nothing, that is normal; if a month does, write one short reply under your own series, asking
 whether it was seen.

@@ -137,6 +137,7 @@ def normalise(d: Decision, received: str, **extra: str) -> bytes:
         return f"{name}: {' '.join(value.split())}\n" if value else ""
     head = (line("Message-ID", d.msgid) + line("From", d.sender_header) + line("Date", d.date or received) + line("Subject", d.subject)
             + line("In-Reply-To", d.in_reply_to) + line("References", d.references) + line("X-Received", received)
+            + "MIME-Version: 1.0\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: 8bit\n"  # without these a reader must guess US-ASCII
             + "".join(line(k.replace("_", "-"), v) for k, v in extra.items()))
     return (head + "\n").encode("utf-8") + d.text.encode("utf-8")
 

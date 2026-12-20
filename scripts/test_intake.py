@@ -82,9 +82,16 @@ class Take(unittest.TestCase):
         out = im.normalise(d, "2026-12-20T00:00:00Z")
         head, body = out.split(b"\n\n", 1)
         names = {line.split(b":")[0] for line in head.split(b"\n")}
-        self.assertEqual(names, {b"Message-ID", b"From", b"Date", b"Subject", b"X-Received"})
+        self.assertEqual(names, {b"Message-ID", b"From", b"Date", b"Subject", b"X-Received", b"MIME-Version", b"Content-Type", b"Content-Transfer-Encoding"})
+        self.assertIn(b"charset=utf-8", head)
         self.assertEqual(body, b"Hello, one question.\n")
         self.assertNotIn(b"Signed-off-by", out)
+
+    def test_non_ascii_text_survives_a_reader_that_obeys_the_declared_charset(self):
+        d = im.examine(mail(body="caf\u00e9 \u2014 \u05e9\u05dc\u05d5\u05dd\n", subject="hello"))
+        out = im.normalise(d, "2026-12-20T00:00:00Z")
+        parsed = email.message_from_bytes(out, policy=email.policy.default)
+        self.assertEqual(parsed.get_content(), "caf\u00e9 \u2014 \u05e9\u05dc\u05d5\u05dd\n")
 
     def test_a_folded_subject_cannot_become_a_header(self):
         raw = b"Message-ID: <f@example.org>\nFrom: a@example.org\nSubject: hi\n X-Injected: 1\n\nbody\n"
