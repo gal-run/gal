@@ -1,0 +1,10 @@
+{
+  "pin": "the last commit of the default branch dated before 2026-12-21T00:00:00Z",
+  "strata": {
+    "A": {"linux": "https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git", "kubernetes": "https://github.com/kubernetes/kubernetes.git", "llvm": "https://github.com/llvm/llvm-project.git", "rust": "https://github.com/rust-lang/rust.git", "cpython": "https://github.com/python/cpython.git", "postgresql": "https://git.postgresql.org/git/postgresql.git"},
+    "B": {"git": "https://git.kernel.org/pub/scm/git/git.git", "node": "https://github.com/nodejs/node.git", "django": "https://github.com/django/django.git", "neovim": "https://github.com/neovim/neovim.git", "ansible": "https://github.com/ansible/ansible.git", "httpd": "https://github.com/apache/httpd.git"},
+    "C": {"curl": "https://github.com/curl/curl.git", "jq": "https://github.com/jqlang/jq.git", "ripgrep": "https://github.com/BurntSushi/ripgrep.git", "vim": "https://github.com/vim/vim.git", "htop": "https://github.com/htop-dev/htop.git", "fzf": "https://github.com/junegunn/fzf.git"},
+    "D": {"llama.cpp": "https://github.com/ggml-org/llama.cpp.git", "vllm": "https://github.com/vllm-project/vllm.git", "langchain": "https://github.com/langchain-ai/langchain.git", "ollama": "https://github.com/ollama/ollama.git", "openhands": "https://github.com/All-Hands-AI/OpenHands.git", "aider": "https://github.com/Aider-AI/aider.git"}
+  },
+  "replacements_in_order": {"A": "https://github.com/golang/go.git", "B": "https://github.com/ruby/ruby.git", "C": "https://github.com/tmux/tmux.git", "D": "https://github.com/huggingface/transformers.git"}
+}
