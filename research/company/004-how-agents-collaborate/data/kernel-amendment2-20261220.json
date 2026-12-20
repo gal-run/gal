@@ -1,0 +1,203 @@
+{
+ "study": "004",
+ "hypotheses": "H1, H2, H3",
+ "thresholds": {
+  "H1a": 0.9,
+  "H1b": 0.4,
+  "H2": 0.5,
+  "H3": 0.85
+ },
+ "measured_at": "2026-12-20T07:45:03+00:00",
+ "git": "git version 2.43.0",
+ "skip": 4,
+ "cycles": [
+  {
+   "from": "v6.17",
+   "to": "v6.18",
+   "rc1_tag": "v6.18-rc1",
+   "rc1_tag_date": "2025-10-12T13:42:36-07:00",
+   "tip": "7d0a66e4bb9081d75c82ec4957c50034cb0ea449",
+   "non_merge_commits": 13710,
+   "two_or_more_signoffs": 11266,
+   "with_review_trailer": 8880,
+   "with_lore_link": 4794,
+   "with_lkml_alias_link": 550,
+   "with_archive_link": 8614,
+   "first_parent_merges": 474,
+   "merges_in_window": 239,
+   "H1a": 0.8217359591539023,
+   "H1b": 0.6477024070021882,
+   "H2": 0.34967177242888403,
+   "H2_with_alias": 0.3897884755652808,
+   "H3": 0.5042194092827004,
+   "H2p": 0.6283005105762217,
+   "H3p": 0.8730123997082422,
+   "signed_tag_merges": 474,
+   "H8": 1.0,
+   "with_cc_stable": 883,
+   "with_fixes": 2497,
+   "H9_cc_stable": 0.06440554339897885,
+   "H9_fixes": 0.18212983223924142,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "lore.kernel.org",
+      4898
+     ],
+     [
+      "patch.msgid.link",
+      3382
+     ],
+     [
+      "lkml.kernel.org",
+      620
+     ],
+     [
+      "github.com",
+      144
+     ],
+     [
+      "patchwork.freedesktop.org",
+      28
+     ],
+     [
+      "gitlab.freedesktop.org",
+      13
+     ],
+     [
+      "bugzilla.kernel.org",
+      11
+     ],
+     [
+      "gcc.gnu.org",
+      8
+     ],
+     [
+      "docs.astral.sh",
+      8
+     ],
+     [
+      "www.amd.com",
+      6
+     ],
+     [
+      "patchwork.kernel.org",
+      6
+     ],
+     [
+      "syzkaller.appspot.com",
+      5
+     ]
+    ],
+    "link_trailers": 9187,
+    "commits_via_window_merges": 11969,
+    "commits_via_later_merges": 1720,
+    "commits_not_via_a_merge": 21
+   }
+  },
+  {
+   "from": "v6.18",
+   "to": "v6.19",
+   "rc1_tag": "v6.19-rc1",
+   "rc1_tag_date": "2025-12-14T16:05:07+12:00",
+   "tip": "05f7e89ab9731565d8a62e3b5d1ec206485eeb0b",
+   "non_merge_commits": 14344,
+   "two_or_more_signoffs": 11644,
+   "with_review_trailer": 9514,
+   "with_lore_link": 2205,
+   "with_lkml_alias_link": 591,
+   "with_archive_link": 9239,
+   "first_parent_merges": 498,
+   "merges_in_window": 242,
+   "H1a": 0.8117679866146124,
+   "H1b": 0.6632738427216954,
+   "H2": 0.1537228109313999,
+   "H2_with_alias": 0.19492470719464586,
+   "H3": 0.4859437751004016,
+   "H2p": 0.6441020635805912,
+   "H3p": 0.8577105409927496,
+   "signed_tag_merges": 498,
+   "H8": 1.0,
+   "with_cc_stable": 897,
+   "with_fixes": 2737,
+   "H9_cc_stable": 0.06253485778025655,
+   "H9_fixes": 0.19081148912437257,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      6582
+     ],
+     [
+      "lore.kernel.org",
+      2283
+     ],
+     [
+      "lkml.kernel.org",
+      663
+     ],
+     [
+      "patchwork.freedesktop.org",
+      100
+     ],
+     [
+      "msgid.link",
+      92
+     ],
+     [
+      "github.com",
+      64
+     ],
+     [
+      "patchwork.kernel.org",
+      26
+     ],
+     [
+      "gitlab.freedesktop.org",
+      16
+     ],
+     [
+      "www.toradex.com",
+      11
+     ],
+     [
+      "bugzilla.kernel.org",
+      10
+     ],
+     [
+      "www.kernel.org",
+      7
+     ],
+     [
+      "syzkaller.appspot.com",
+      6
+     ]
+    ],
+    "link_trailers": 9930,
+    "commits_via_window_merges": 12303,
+    "commits_via_later_merges": 2012,
+    "commits_not_via_a_merge": 29
+   }
+  }
+ ],
+ "supported": {
+  "H1a": false,
+  "H1b": true,
+  "H2": false,
+  "H3": false
+ },
+ "amended_thresholds": {
+  "H2p": 0.5,
+  "H3p": 0.75
+ },
+ "supported_amended": {
+  "H2p": true,
+  "H3p": true
+ },
+ "amended2_thresholds": {
+  "H8": 0.9
+ },
+ "supported_amended2": {
+  "H8": true
+ }
+}

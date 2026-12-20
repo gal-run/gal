@@ -24,6 +24,10 @@ import sys
 
 THRESHOLDS = {"H10_min_cycles": 18, "H10_of": 20, "H11": 0.90, "H12": 0.80, "H13": 0.05}
 BOT = re.compile(r"syzbot|kernel test robot|kbuild test robot|kernelci|lkp@intel\.com|\[bot\]|bot@", re.I)
+# Exploratory (D4): the variants of one reporter's name counted as one family.
+FAMILIES = [("syzbot", re.compile(r"syzbot", re.I)),
+            ("kernel test robot (0-day)", re.compile(r"kernel test robot|kbuild test robot|lkp@intel\.com", re.I)),
+            ("Sashiko (AI review)", re.compile(r"sashiko", re.I)), ("KernelCI", re.compile(r"kernelci", re.I))]
 RELEASE = re.compile(r"^v(\d+)\.(\d+)$")
 RC = re.compile(r"^v(\d+)\.(\d+)-rc(\d+)$")
 RS, US = "\x1e", "\x1f"
@@ -64,10 +68,18 @@ def calendar(dates: dict, n: int) -> dict:
             "interval_days": {"min": min(c["days"] for c in cycles), "max": max(c["days"] for c in cycles)} if cycles else None}
 
 
-def reporters(git_dir: str, rev_range: str) -> tuple[int, int, collections.Counter]:
+def family(value: str) -> str:
+    for name, rx in FAMILIES:
+        if rx.search(value):
+            return name
+    return re.sub(r"\s*<[^>]*>", "", value).strip()
+
+
+def reporters(git_dir: str, rev_range: str) -> tuple[int, int, collections.Counter, collections.Counter]:
     raw = git(git_dir, "log", "--no-merges", f"--format=%H{US}%(trailers:key=Reported-by,valueonly,unfold){RS}", rev_range)
     n = bot = 0
     names: collections.Counter = collections.Counter()
+    fams: collections.Counter = collections.Counter()
     for rec in raw.split(RS):
         rec = rec.strip("\n")
         if not rec:
@@ -79,19 +91,23 @@ def reporters(git_dir: str, rev_range: str) -> tuple[int, int, collections.Count
             bot += 1
             for v in set(found):
                 names[re.sub(r"\s*<[^>]*>", "", v).strip()] += 1
-    return n, bot, names
+            fams.update({family(v) for v in found})
+    return n, bot, names, fams
 
 
 def trailers(git_dir: str, dates: dict, m: int) -> dict:
     rel = releases(dates)[-(m + 1):]
     total = bot = 0
     names: collections.Counter = collections.Counter()
+    fams: collections.Counter = collections.Counter()
     for prev, tag in zip(rel, rel[1:]):
-        n, b, c = reporters(git_dir, f"{prev}..{tag}")
+        n, b, c, f = reporters(git_dir, f"{prev}..{tag}")
         total, bot = total + n, bot + b
         names.update(c)
+        fams.update(f)
     return {"cycles": list(zip(rel, rel[1:])), "non_merge_commits": total, "with_automated_reporter": bot,
-            "H13": (bot / total) if total else None, "D4_top_reporters": names.most_common(10)}
+            "H13": (bot / total) if total else None, "D4_top_reporters": names.most_common(10),
+            "D4_families_exploratory": fams.most_common(10)}
 
 
 def tree_facts(git_dir: str, tag: str) -> dict:
@@ -140,7 +156,7 @@ def main() -> int:
           f"{cal['interval_days']['max']}); H11 {pct(cal['H11'])} of {cal['H11_rc_tags']} rc tags on a Sunday; H12 {pct(cal['H12'])} "
           f"with 7 or 8 rcs; H13 {pct(tr['H13'])} of {tr['non_merge_commits']} commits; supported {supported}")
     print(f"D1 roadmap paths {tree['D1_roadmap_paths']}; D2 {tree['D2_planning_a_removal']} of {tree['D2_obsolete_abi_files']} obsolete ABI files "
-          f"plan a removal; D3 {tree['D3_maintainers_status']}; D4 {tr['D4_top_reporters'][:5]}")
+          f"plan a removal; D3 {tree['D3_maintainers_status']}; D4 {tr['D4_top_reporters'][:3]}; families {tr['D4_families_exploratory'][:4]}")
     return 0
 
 

@@ -1,0 +1,2 @@
+H10 20 of 20 cycles in 56-84 days (min 62.38, max 69.93); H11 99.3% of 142 rc tags on a Sunday; H12 100.0% with 7 or 8 rcs; H13 2.0% of 121065 commits; supported {'H10': True, 'H11': True, 'H12': True, 'H13': False}
+D1 roadmap paths 0; D2 4 of 26 obsolete ABI files plan a removal; D3 {'Maintained': 2235, 'Odd Fixes': 86, 'Supported': 807, 'Orphan': 144, 'Obsolete': 2}; D4 [('kernel test robot', 826), ('Sashiko', 259), ('sashiko-bot', 149), ('sashiko-bot@kernel.org', 61), ('sashiko-bot@kernel.org # Running on a local machine', 29)]

@@ -1,0 +1,286 @@
+{
+ "study": "004",
+ "amendment": 3,
+ "thresholds": {
+  "H10_min_cycles": 18,
+  "H10_of": 20,
+  "H11": 0.9,
+  "H12": 0.8,
+  "H13": 0.05
+ },
+ "measured_at": "2026-12-20T07:48:38+00:00",
+ "calendar": {
+  "cycles": [
+   {
+    "from": "v6.3",
+    "to": "v6.4",
+    "days": 63.19,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.4",
+    "to": "v6.5",
+    "days": 62.93,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.5",
+    "to": "v6.6",
+    "days": 63.2,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.6",
+    "to": "v6.7",
+    "days": 69.74,
+    "rcs": 8,
+    "rc_tags": 8,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.7",
+    "to": "v6.8",
+    "days": 63.01,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.8",
+    "to": "v6.9",
+    "days": 63.02,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.9",
+    "to": "v6.10",
+    "days": 63.06,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.10",
+    "to": "v6.11",
+    "days": 62.68,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.11",
+    "to": "v6.12",
+    "days": 63.3,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.12",
+    "to": "v6.13",
+    "days": 63.07,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.13",
+    "to": "v6.14",
+    "days": 63.59,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.14",
+    "to": "v6.15",
+    "days": 62.38,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.15",
+    "to": "v6.16",
+    "days": 62.93,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.16",
+    "to": "v6.17",
+    "days": 63.01,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.17",
+    "to": "v6.18",
+    "days": 63.04,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v6.18",
+    "to": "v6.19",
+    "days": 69.93,
+    "rcs": 8,
+    "rc_tags": 8,
+    "rc_on_sunday": 8
+   },
+   {
+    "from": "v6.19",
+    "to": "v7.0",
+    "days": 62.99,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v7.0",
+    "to": "v7.1",
+    "days": 62.76,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v7.1",
+    "to": "v7.2",
+    "days": 63.27,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   },
+   {
+    "from": "v7.2",
+    "to": "v7.3",
+    "days": 63.07,
+    "rcs": 7,
+    "rc_tags": 7,
+    "rc_on_sunday": 7
+   }
+  ],
+  "H10_cycles_in_56_84_days": 20,
+  "H10_of": 20,
+  "H11": 0.9929577464788732,
+  "H11_rc_tags": 142,
+  "H12": 1.0,
+  "interval_days": {
+   "min": 62.38,
+   "max": 69.93
+  }
+ },
+ "automated_reporters": {
+  "cycles": [
+   [
+    "v6.15",
+    "v6.16"
+   ],
+   [
+    "v6.16",
+    "v6.17"
+   ],
+   [
+    "v6.17",
+    "v6.18"
+   ],
+   [
+    "v6.18",
+    "v6.19"
+   ],
+   [
+    "v6.19",
+    "v7.0"
+   ],
+   [
+    "v7.0",
+    "v7.1"
+   ],
+   [
+    "v7.1",
+    "v7.2"
+   ],
+   [
+    "v7.2",
+    "v7.3"
+   ]
+  ],
+  "non_merge_commits": 121065,
+  "with_automated_reporter": 2462,
+  "H13": 0.02033618304216743,
+  "D4_top_reporters": [
+   [
+    "kernel test robot",
+    826
+   ],
+   [
+    "Sashiko",
+    259
+   ],
+   [
+    "sashiko-bot",
+    149
+   ],
+   [
+    "sashiko-bot@kernel.org",
+    61
+   ],
+   [
+    "sashiko-bot@kernel.org # Running on a local machine",
+    29
+   ],
+   [
+    "syzbot",
+    25
+   ],
+   [
+    "Sashiko AI review",
+    14
+   ],
+   [
+    "Sashiko bot",
+    11
+   ],
+   [
+    "Sashiko AI",
+    9
+   ],
+   [
+    "syzbot+881d65229ca4f9ae8c84@syzkaller.appspotmail.com",
+    7
+   ]
+  ]
+ },
+ "tree": {
+  "tag": "v7.3",
+  "D1_roadmap_paths": 0,
+  "D1_first_five": [],
+  "D2_obsolete_abi_files": 26,
+  "D2_planning_a_removal": 4,
+  "D3_maintainers_status": {
+   "Maintained": 2235,
+   "Odd Fixes": 86,
+   "Supported": 807,
+   "Orphan": 144,
+   "Obsolete": 2
+  }
+ },
+ "supported": {
+  "H10": true,
+  "H11": true,
+  "H12": true,
+  "H13": false
+ }
+}

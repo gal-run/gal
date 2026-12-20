@@ -121,10 +121,12 @@ class Planning(unittest.TestCase):
         self.assertEqual(t["with_automated_reporter"], 2)  # h (syzbot+...) and i (kernel test robot); the cycle before has syzbot too, outside
         self.assertAlmostEqual(t["H13"], 2 / 14)
         self.assertEqual(dict(t["D4_top_reporters"]), {"syzbot+abc@syzkaller.appspotmail.com": 1, "kernel test robot": 1})
+        self.assertEqual(dict(t["D4_families_exploratory"]), {"syzbot": 1, "kernel test robot (0-day)": 1})
 
     def test_three_cycles_reach_the_syzbot_of_cycle_two(self):
         t = mp.trailers(self.gd, self.dates, 3)
         self.assertEqual(t["with_automated_reporter"], 3)
+        self.assertEqual(dict(t["D4_families_exploratory"]), {"syzbot": 2, "kernel test robot (0-day)": 1})
 
     def test_tree_facts_at_the_latest_tag(self):
         f = mp.tree_facts(self.gd, "v1.4")
