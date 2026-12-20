@@ -26,8 +26,8 @@ Maintainers List
 ----------------
 
 THE REPOSITORY
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Supported
 P:	CONTRIBUTING.md
 F:	*.md
@@ -39,65 +39,65 @@ X:	AGENTS.md
 X:	GEMINI.md
 
 AGENT INSTRUCTIONS
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Supported
 P:	docs/process/agents-and-ai.md
 F:	AGENTS.md
 F:	GEMINI.md
 
 REPOSITORY CHECKS
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Supported
 P:	docs/process/checklist.md
 F:	scripts/
 F:	.githooks/
 
 INFRASTRUCTURE AS CODE
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Supported
 P:	infra/terraform/main.tf
 F:	infra/
 
 AGENT CONFIGURATION RESEARCH
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Supported
 P:	research/agent-configuration/README.md
 W:	https://github.com/gal-run/gal/tree/main/research/agent-configuration
 F:	research/agent-configuration/
 
 COMPANY RESEARCH
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Supported
 P:	research/company/README.md
 F:	research/company/
 
 IMAGINED COSMOS
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Maintained
 P:	research/imagined-cosmos/CONTRIBUTING.md
 F:	research/imagined-cosmos/
 
 SECURITY
-M:	Shay <patches@gal.run>
+M:	Shay <patches@lists.gal.run>
 L:	security@gal.run
 S:	Supported
 P:	SECURITY.md
 F:	SECURITY.md
 
 LOGO
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Maintained
 F:	logo/
 
 THE REST
-M:	Shay <patches@gal.run>
-L:	patches@gal.run
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
 S:	Maintained
 F:	*

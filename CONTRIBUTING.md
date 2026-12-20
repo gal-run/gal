@@ -10,7 +10,7 @@ recording the result.
 
 ## How a contribution works here
 
-You send a change as a **patch series, by e-mail, to the patch list: `patches@gal.run`**. You do not open a pull request or an issue on
+You send a change as a **patch series, by e-mail, to the patch list: `patches@lists.gal.run`**. You do not open a pull request or an issue on
 GitHub: GitHub holds a read-only copy of this repository, and its issues, discussions and pull requests are switched off.
 
 The maintainers work in a private forge, GAL VC. Your message is written into a public archive of the list, with your name and address as you sent them, and is never removed from it. A maintainer, helped by

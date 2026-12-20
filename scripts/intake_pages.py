@@ -21,7 +21,7 @@ import subprocess
 import sys
 import unicodedata
 
-NOTICE = ("Everything sent to patches@gal.run is published here once a maintainer has read it, with the sender's name and address as sent. "
+NOTICE = ("Everything sent to patches@lists.gal.run is published here once a maintainer has read it, with the sender's name and address as sent. "
           "A message is never removed from the record: a maintainer can add a note that it was withdrawn.")
 CSP = "default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'"
 STYLE = ("body{font:16px/1.5 system-ui,sans-serif;max-width:52rem;margin:1rem auto;padding:0 1rem;color:#1a1a1a;background:#fff}"

@@ -73,7 +73,7 @@ The checker should say `ok`. The second command tells you the area your change f
 ## 6. Send it
 
 ```sh
-git send-email --to patches@gal.run outgoing/*.patch
+git send-email --to patches@lists.gal.run outgoing/*.patch
 ```
 
 or paste it into a plain-text mail ([sending-a-patch.md](sending-a-patch.md)).

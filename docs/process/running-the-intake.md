@@ -5,7 +5,7 @@ What happens to a patch between an outsider's mail and the public list. If you a
 
 ## The path
 
-1. A message arrives at `patches@gal.run`. `scripts/intake_store.py ROOT receive` reads it on standard input and either **holds** it or
+1. A message arrives at `patches@lists.gal.run`. `scripts/intake_store.py ROOT receive` reads it on standard input and either **holds** it or
    **drops** it with one reason. A held message is the exact bytes received, in a private repository (`held.git`). Nothing is public.
 2. A maintainer reads it. `held` lists what waits, and under each patch what `scripts/check_patch.py` finds in the text that would be
    published (advice, never a condition of release); `scripts/get_maintainer.py` says who covers it. The maintainer **releases** it, **replies**, or **discards** it.
@@ -46,7 +46,7 @@ Built and tested, not deployed:
   script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
 
 Not built, or not deployed (each is a decision for the founder):
-- the exporter that fills the Maildir from the group's mailbox, read-only: it needs the mailbox's read consent, so it is a security deploy;
+- the mail host for `lists.gal.run`: a mail server that accepts mail for `patches@lists.gal.run` and writes each message into the Maildir the poller reads. It is new infrastructure (a host, DNS records, a port opened on the router), made as code, and a security deploy;
 - the read-only mirror of `list.git` to a public repository, and the hosting of the pages, a website deploy;
 - release by signed record instead of a name typed by a person at a terminal.
 

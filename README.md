@@ -86,12 +86,12 @@ Actions is off, secret scanning with push protection is on, and the repository's
 
 ## Maintainers
 
-Maintained by [GAL Runtime](https://gal.run). Who looks after which files is in [`MAINTAINERS`](MAINTAINERS); write to the patch list, `patches@gal.run`, and name the project folder in the subject.
+Maintained by [GAL Runtime](https://gal.run). Who looks after which files is in [`MAINTAINERS`](MAINTAINERS); write to the patch list, `patches@lists.gal.run`, and name the project folder in the subject.
 
 ## Contributing
 
 Corrections, counter-evidence, reproductions and new measurements are welcome; a counter-example to a claim is the most useful
-contribution. Send a change as a plain-text patch series to the patch list, `patches@gal.run`: GitHub holds a read-only copy, and its
+contribution. Send a change as a plain-text patch series to the patch list, `patches@lists.gal.run`: GitHub holds a read-only copy, and its
 issues, discussions and pull requests are switched off. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, [`docs/process/`](docs/process/)
 gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. A change to a
 measurement changes its script and its dated data file together, and keeps every number in the text traceable to one of them. Each

@@ -2,7 +2,7 @@
 
 From your mail to `main`, with who does each step. A person decides at steps 4 and 6. An agent never does.
 
-1. **You send** a patch series to `patches@gal.run`, in plain text ([sending-a-patch.md](sending-a-patch.md)). It arrives in a mailbox
+1. **You send** a patch series to `patches@lists.gal.run`, in plain text ([sending-a-patch.md](sending-a-patch.md)). It arrives in a mailbox
    that only maintainers can read.
 2. **An agent reads it as data.** It parses the message, drops what breaks the limits (size, rate, shape: no HTML-only mail, no
    attachments but patches), and writes what passes into the list's archive on GAL VC, threaded by `In-Reply-To`. It holds the message

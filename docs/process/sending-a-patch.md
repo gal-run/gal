@@ -30,13 +30,13 @@ Fix every error. A warning is advice. The second command names the areas your ch
 With `git send-email`, once your mail account is set up (`git config sendemail.smtpServer`, `smtpUser`, `smtpEncryption`):
 
 ```sh
-git send-email --to patches@gal.run outgoing/*.patch
+git send-email --to patches@lists.gal.run outgoing/*.patch
 ```
 
 A new version goes as a reply to the first message of the earlier one, so the archive keeps one thread:
 
 ```sh
-git send-email --to patches@gal.run --in-reply-to '<message-id-of-your-first-mail>' outgoing/*.patch
+git send-email --to patches@lists.gal.run --in-reply-to '<message-id-of-your-first-mail>' outgoing/*.patch
 ```
 
 With a mail client instead, paste each patch into the body as plain text, set the subject to the one in the file, and turn off HTML,
