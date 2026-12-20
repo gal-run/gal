@@ -29,7 +29,7 @@ Pick a project from `research/agent-configuration/` that has a `check.sh` and re
 ```sh
 cd research/agent-configuration/012-minimal-configuration
 cat README.md | head -60        # what it needs and what it does
-./check.sh
+bash check.sh                     # `bash`, because some of the check scripts are not marked executable
 cd ../../..
 ```
 
