@@ -17,6 +17,7 @@ M = [
  ("merges are read", '"--no-merges", ', ""),
  ("the mailmap is not read", "%aE", "%ae"),
  ("median is the mean", "statistics.median(gaps)", "statistics.mean(gaps)"),
+ ("git output is decoded strictly", '.stdout.decode("utf-8", "replace")', '.stdout.decode("utf-8")'),
 ]
 bad = 0
 for name, old, new in M:

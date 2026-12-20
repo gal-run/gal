@@ -16,6 +16,7 @@ M = [
  ("test share counts file names", 'p.split("/")[:-1]', 'p.split("/")'),
  ("governance may sit in .github", "at_root_or(p, NAMES[\"governance\"], DOC_FOLDERS)", "at_root_or(p, NAMES[\"governance\"])"),
  ("the guide is not read", '(read(first_file) or "").lower()', '"first patch"'),
+ ("git output is decoded strictly", '.stdout.decode("utf-8", "replace")', '.stdout.decode("utf-8")'),
 ]
 bad = 0
 for name, old, new in M:

@@ -124,5 +124,19 @@ class FromGit(unittest.TestCase):
             self.assertEqual(m["layout"]["files"], 4)  # the file name with a space and a non-ASCII letter is read whole
 
 
+    def test_a_guide_that_is_not_utf8_and_a_file_name_that_is_not_either_do_not_stop_the_reader(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "-C", d, "init", "-q", "-b", "main"], check=True, capture_output=True)
+            guide, other = b"Getting started, caf\xe9 \xff ok\n", b"x\n"
+            stream = (b"commit refs/heads/main\nauthor a <a@x> 1600000000 +0000\ncommitter a <a@x> 1600000000 +0000\ndata 1\nc\n"
+                      b"M 100644 inline CONTRIBUTING.md\ndata %d\n%s\n" % (len(guide), guide)
+                      + b"M 100644 inline caf\xe9.txt\ndata %d\n%s\n" % (len(other), other))
+            subprocess.run(["git", "-C", d, "fast-import", "--quiet"], input=stream, check=True, capture_output=True)
+            m = ma.measure(d, "main")
+            self.assertEqual(m["artifacts"]["contributing"], "CONTRIBUTING.md")
+            self.assertEqual(m["artifacts"]["first_contribution_phrase"], "CONTRIBUTING.md")
+            self.assertEqual(m["layout"]["files"], 2)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -140,5 +140,17 @@ class FromGit(unittest.TestCase):
             self.assertEqual(result["main"]["authors_in_window"], 3)  # Ann (one address), Bob and Cy
 
 
+    def test_an_author_name_that_is_not_utf8_does_not_stop_the_reader(self):
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "-C", d, "init", "-q", "-b", "main"], check=True, capture_output=True)
+            stream = (b"commit refs/heads/main\nauthor Ren\xe9 <rene@example.org> 1600000000 +0000\ncommitter Ren\xe9 <rene@example.org> 1600000000 +0000\n"
+                      b"data 1\nc\n")  # a Latin-1 name, as old history holds
+            subprocess.run(["git", "-C", d, "fast-import", "--quiet"], input=stream, check=True, capture_output=True)
+            rows, pin_time = mf.read_history(d, "main")
+            self.assertEqual((len(rows), pin_time), (1, 1600000000))
+            self.assertEqual(rows[0][2], "rene@example.org")
+            self.assertEqual(mf.measure(d, "main")["commits_read"], 1)
+
+
 if __name__ == "__main__":
     unittest.main()

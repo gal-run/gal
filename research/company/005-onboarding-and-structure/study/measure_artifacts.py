@@ -78,7 +78,7 @@ def classify(paths: list[str], read) -> dict:
 
 
 def git(repo: str, *args: str) -> str:
-    return subprocess.run(["git", "-C", repo, *args], capture_output=True, text=True, check=True).stdout
+    return subprocess.run(["git", "-C", repo, *args], capture_output=True, check=True).stdout.decode("utf-8", "replace")  # file names and texts need not be UTF-8
 
 
 def measure(repo: str, pin: str) -> dict:
