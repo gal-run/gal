@@ -15,6 +15,14 @@ if [ -f data/projects-20261220.json ] && [ -f data/results-20261220.json ]; then
   if cmp -s "$tmp" data/results-20261220.json; then echo "the recomputed verdicts equal data/results-20261220.json"; else echo "DIFFERENT from data/results-20261220.json"; rm -f "$tmp"; exit 1; fi
   rm -f "$tmp"
 fi
+if [ -f paper/tables.tex ]; then
+  echo "== the paper's tables and numbers equal what the data give"
+  python3 -I paper/test_make_tables.py
+  tmp="$(mktemp -d)"
+  python3 -I paper/make_tables.py data "$tmp" > /dev/null
+  cmp -s "$tmp/tables.tex" paper/tables.tex && cmp -s "$tmp/numbers.tex" paper/numbers.tex && echo "paper/tables.tex and paper/numbers.tex are current" || { echo "paper tables are out of date"; rm -rf "$tmp"; exit 1; }
+  rm -rf "$tmp"
+fi
 if [ "${1:-}" = "mutants" ]; then
   for m in study/mutants/mutate_*.py; do
     echo "== $m"

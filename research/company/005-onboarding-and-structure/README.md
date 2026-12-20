@@ -3,7 +3,7 @@
 **Question.** What do projects that keep receiving new contributors write down for a newcomer and how do they structure themselves; how much
 of the newcomers' arrival and return does that account for; and where does GAL Runtime stand?
 
-**Status.** Preregistered, measured and sensitivity-checked on 20 December 2026. The paper is not written yet.
+**Status.** Preregistered, measured and sensitivity-checked on 20 December 2026. The paper is [`paper/005.pdf`](paper/005.pdf) (source `paper/005.tex`; its tables and every number in its prose are generated from `data/` by `paper/make_tables.py`, and `bash check.sh` checks that they are current).
 
 ## What was found (24 projects, four strata, each at one pinned commit)
 
@@ -40,6 +40,7 @@ supported and H2 strengthens (rho 0.493); with the two committer-authored projec
 | `study/mutants/` | deliberate breakages of each script that a test must catch (`bash check.sh mutants`) |
 | `data/` | per-project counts and ratios, the verdicts, the sensitivity results, GAL's count; no names or addresses of people |
 | `sources.md` | what was read, after registration, and at what depth |
+| `paper/` | the paper (`005.tex`, `005.pdf`), the generator of its tables and numbers, and its test; build with `tectonic -X compile 005.tex` |
 
 ## Reproduce
 
