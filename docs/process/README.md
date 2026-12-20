@@ -16,6 +16,7 @@ Start with [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md). These pages give th
 | [how-we-decide.md](how-we-decide.md) | you want to know who accepts what, and why |
 | [regressions.md](regressions.md) | a change broke a reproduction |
 | [continuity.md](continuity.md) | an area has no maintainer |
+| [running-the-intake.md](running-the-intake.md) | you are a maintainer and a patch has arrived |
 
 The kernel's equivalents of these pages, and what GAL does differently, are compared in
 `research/company/004-how-agents-collaborate/design/contribution-ecosystem.md`.

@@ -1,0 +1,45 @@
+# Running the intake (for maintainers)
+
+What happens to a patch between an outsider's mail and the public list. If you are sending a patch, you do not need this page: read
+[sending-a-patch.md](sending-a-patch.md).
+
+## The path
+
+1. A message arrives at `patches@gal.run`. `scripts/intake_store.py ROOT receive` reads it on standard input and either **holds** it or
+   **drops** it with one reason. A held message is the exact bytes received, in a private repository (`held.git`). Nothing is public.
+2. A maintainer reads it (`held` lists what waits; `scripts/check_patch.py` and `scripts/get_maintainer.py` say what it is and who
+   covers it). The maintainer **releases** it, **replies**, or **discards** it.
+3. A released message goes to the public list (`list.git`) as a normalised plain-text copy: the same words in UTF-8 under a fixed set of
+   headers (`Message-ID`, `From`, `Date`, `Subject`, `In-Reply-To`, `References`, `X-Received`). No HTML, no attachment, no other header
+   and no trailer reaches the list. A reply waits for its parent: a message that answers something not yet on the list cannot be released.
+4. A maintainer's reply is published at once, threaded under the message it answers. The outsider reads the answer on the list; nothing
+   is mailed to them. Nothing in this directory sends e-mail.
+
+## What is dropped, and why
+
+Too big (1 MiB), a NUL byte, headers too large or too many, no Message-ID or more than one, a Message-ID that is not `<local@domain>`, no
+sender address, HTML alone, any attachment other than plain text (a PGP signature part is ignored), more
+than 8 parts or 4 levels of nesting, an encoding the bytes do not follow, an empty body, a message that cannot be parsed. A mail
+client's HTML alternative is ignored when a plain-text part sits beside it. A message whose text holds invisible or control characters
+is held and **flagged**, not dropped: look at it before you release it. A flood is dropped and counted: 20 a sender an hour, 500 a day,
+2,000 waiting.
+
+## Who may release
+
+Only a name listed as `M:` in `MAINTAINERS`. An agent prepares, quotes and recommends; it does not release, reply or take down, and no
+step adds a `Signed-off-by:` or `Reviewed-by:` for anyone. The store trusts its operator: `--by NAME` is not authenticated here, so
+releasing is a command a person runs on the store's host.
+
+## Taking a message down
+
+`take-down` publishes a message saying that a maintainer removed it, and flags the original. **The list is append-only: the original
+stays in its history, and so in every mirror, until the repository is rewritten.** That is a founder's decision, because every mirror
+must be rewritten with it. This is why nothing is public until a maintainer has read it: take-down is for what a reader missed.
+
+## What is not built yet
+
+- the poller that feeds `receive` from the group's mailbox (read-only, with a label), a security deploy;
+- the read-only mirror of `list.git` and the reader pages;
+- release by signed record instead of a name typed by a person at a terminal.
+
+Until they exist, a person runs `receive` on what arrives and publishes nothing by script.
