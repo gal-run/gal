@@ -7,7 +7,7 @@
   "H2": 0.5,
   "H3": 0.85
  },
- "measured_at": "2026-12-20T07:12:50+00:00",
+ "measured_at": "2026-12-20T07:16:01+00:00",
  "git": "git version 2.43.0",
  "cycles": [
   {
@@ -27,7 +27,63 @@
    "H1b": 0.5856377147033743,
    "H2": 0.13387745157753686,
    "H2_with_alias": 0.13387745157753686,
-   "H3": 0.4875
+   "H3": 0.4875,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      8874
+     ],
+     [
+      "lore.kernel.org",
+      2377
+     ],
+     [
+      "github.com",
+      138
+     ],
+     [
+      "sashiko.dev",
+      83
+     ],
+     [
+      "gitlab.freedesktop.org",
+      22
+     ],
+     [
+      "bugzilla.kernel.org",
+      14
+     ],
+     [
+      "www.toradex.com",
+      11
+     ],
+     [
+      "developer.toradex.com",
+      11
+     ],
+     [
+      "patchwork.kernel.org",
+      10
+     ],
+     [
+      "git.kernel.org",
+      7
+     ],
+     [
+      "docs.kernel.org",
+      6
+     ],
+     [
+      "syzkaller.appspot.com",
+      5
+     ]
+    ],
+    "link_trailers": 11639,
+    "commits_via_window_merges": 13410,
+    "commits_via_later_merges": 2992,
+    "commits_not_via_a_merge": 16
+   }
   },
   {
    "from": "v7.2",
@@ -46,7 +102,63 @@
    "H1b": 0.5914734878763656,
    "H2": 0.1508126831867839,
    "H2_with_alias": 0.1508126831867839,
-   "H3": 0.461839530332681
+   "H3": 0.461839530332681,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      10206
+     ],
+     [
+      "lore.kernel.org",
+      3130
+     ],
+     [
+      "github.com",
+      106
+     ],
+     [
+      "sashiko.dev",
+      86
+     ],
+     [
+      "developer.toradex.com",
+      24
+     ],
+     [
+      "syzkaller.appspot.com",
+      21
+     ],
+     [
+      "bugzilla.kernel.org",
+      21
+     ],
+     [
+      "gitlab.freedesktop.org",
+      19
+     ],
+     [
+      "netdev-ai.bots.linux.dev",
+      12
+     ],
+     [
+      "patchwork.kernel.org",
+      10
+     ],
+     [
+      "variscite.com",
+      7
+     ],
+     [
+      "rust-for-linux.zulipchat.com",
+      6
+     ]
+    ],
+    "link_trailers": 13757,
+    "commits_via_window_merges": 15263,
+    "commits_via_later_merges": 3486,
+    "commits_not_via_a_merge": 16
+   }
   }
  ],
  "supported": {

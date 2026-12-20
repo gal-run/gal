@@ -105,6 +105,36 @@ class MeasureKernel(unittest.TestCase):
         self.assertAlmostEqual(c["H2_with_alias"], 0.4)
         self.assertAlmostEqual(c["H3"], 2 / 3)
 
+    def test_exploratory_counts_by_hand(self):
+        x = mk.cycle(self.gd, "v1.0", "v1.1")["exploratory"]
+        self.assertEqual(dict(x["link_hosts_top12"]), {"lore.kernel.org": 1, "lkml.kernel.org": 1, "example.com": 1})
+        self.assertEqual((x["commits_via_window_merges"], x["commits_via_later_merges"], x["commits_not_via_a_merge"]), (4, 1, 0))
+
+    def test_exploratory_counts_never_change_the_verdict(self):
+        a, b = mk.cycle(self.gd, "v1.0", "v1.1"), mk.cycle(self.gd, "v1.1", "v1.2")
+        self.assertEqual(mk.verdict([a, b]), {"H1a": False, "H1b": True, "H2": False, "H3": False})
+
+    def test_amended_measures_by_hand(self):
+        a, b = mk.cycle(self.gd, "v1.0", "v1.1"), mk.cycle(self.gd, "v1.1", "v1.2")
+        self.assertEqual(a["with_archive_link"], 2)                 # the lore link (a) and the lkml alias (c); not example.com
+        self.assertAlmostEqual(a["H2p"], 0.4)
+        self.assertAlmostEqual(a["H3p"], 4 / 5)                     # four of five commits arrive through the two merges in the window
+        self.assertEqual((b["H2p"], b["H3p"]), (1.0, 1.0))
+        self.assertEqual(mk.verdict([a, b], mk.AMENDED), {"H2p": False, "H3p": True})
+        self.assertEqual(mk.verdict([b], mk.AMENDED), {"H2p": True, "H3p": True})
+
+    def test_the_msgid_address_counts_as_the_archive(self):
+        self.assertEqual(mk.link_kind("https://patch.msgid.link/20260101-abc@x.org"), "msgid-alias")
+
+    def test_skip_leaves_out_the_most_recent_cycles(self):
+        out = os.path.join(self.tmp.name, "skip.json")
+        done = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "measure_kernel.py"),
+                               self.gd, out, "--cycles", "1", "--skip", "1"], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        with open(out, encoding="utf-8") as f:
+            data = json.load(f)
+        self.assertEqual([(c["from"], c["to"]) for c in data["cycles"]], [("v1.0", "v1.1")])
+
     def test_cycle_b_counts_by_hand(self):
         c = mk.cycle(self.gd, "v1.1", "v1.2")
         self.assertEqual((c["non_merge_commits"], c["first_parent_merges"], c["merges_in_window"]), (2, 2, 2))
