@@ -46,6 +46,24 @@ def at_root_or(parts: list[str], rx, places=PLACES) -> bool:
     return bool(rx.match(parts[0])) or (len(parts) >= 2 and parts[0] in places and bool(rx.match(parts[1])))
 
 
+EXCLUDED_FOLDERS = {"vendor", "third_party", "node_modules", "testdata", "test", "tests", "examples", "fixtures", "deps"}
+DEEPER = {"contributing": NAMES["contributing"], "conduct": NAMES["conduct"], "owners": NAMES["owners"], "governance": NAMES["governance"],
+          "security": NAMES["security"], "architecture": ARCHITECTURE_ROOT}
+
+
+def elsewhere(paths: list[str]) -> dict:
+    """Amendment 1, S1: for six artifacts, the first path (at most three parts, outside the excluded folders) with a part named like the artifact."""
+    found: dict = {name: None for name in DEEPER}
+    for path in sorted(paths):
+        parts = path.lower().split("/")
+        if len(parts) > 3 or any(d in EXCLUDED_FOLDERS for d in parts[:-1]):
+            continue
+        for name, rx in DEEPER.items():
+            if found[name] is None and any(rx.match(part) for part in parts):
+                found[name] = path
+    return found
+
+
 def classify(paths: list[str], read) -> dict:
     """The nine artifacts (each the first matching path, or None), README and licence, and the layout counts."""
     found = {

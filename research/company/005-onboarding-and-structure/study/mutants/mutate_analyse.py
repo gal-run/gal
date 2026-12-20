@@ -21,6 +21,11 @@ M = [
  ("ties get the minimum rank", "out[order[k]] = (i + j) / 2 + 1", "out[order[k]] = i + 1"),
  ("bootstrap ignores the seed", "rng = random.Random(seed)", "rng = random.Random()"),
  ("interval uses the wrong tail", "return sorted_stats[int(0.025 * n)], sorted_stats[int(0.975 * n) - 1]", "return sorted_stats[int(0.25 * n)], sorted_stats[int(0.75 * n) - 1]"),
+ ("S1 copies the registered count", '"count": sum(1 for v in arts.values() if v)})', '"count": r["count"]})'),
+ ("S1 widens every artifact", 'if k in DEEPER_NAMES else None)', 'if True else None)'),
+ ("S1 is not applied", '"S1_deeper": evaluate(with_deeper(records, elsewhere)),', '"S1_deeper": evaluate(records),'),
+ ("S2 leaves nobody out", 'if r["name"] not in COMMITTER_AUTHORED', 'if True'),
+ ("S3 reads the registered flow", '"flow": r["sensitivity_local_part"]', '"flow": r["flow"]'),
 ]
 bad = 0
 for name, old, new in M:

@@ -151,5 +151,55 @@ class Hypotheses(unittest.TestCase):
         self.assertEqual((r["median_count_D"], r["supported"]), (None, False))
 
 
+class Variants(unittest.TestCase):
+    def named(self, name, **kw):
+        r = rec(**kw)
+        r["name"] = name
+        r["sensitivity_local_part"] = dict(r["flow"])
+        return r
+
+    def corpus20(self, have, **kw):
+        return [self.named(f"p{i}", have=have, **kw) for i in range(20)]
+
+    def test_s1_a_deeper_artifact_can_turn_h1(self):
+        fewer = ("contributing", "environment")  # conduct and owners are missing by the registered rule
+        records = self.corpus20(fewer)
+        elsewhere = [{"name": r["name"], "elsewhere": {"contributing": None, "conduct": f"docs/{r['name']}/code-of-conduct.rst", "owners": "MAINTAINERS",
+                                                       "governance": None, "security": None, "architecture": None}} for r in records]
+        v = an.variants(records, elsewhere)
+        self.assertFalse(v["registered"]["H1"]["supported"])
+        self.assertTrue(v["S1_deeper"]["H1"]["supported"])
+        self.assertEqual(v["S1_deeper"]["verdict_changes"]["H1"], [False, True])
+
+    def test_s1_only_the_six_named_artifacts_are_widened(self):
+        records = self.corpus20(("contributing",))
+        elsewhere = [{"name": r["name"], "elsewhere": {"environment": "x/Makefile", "templates": "x", "first_contribution_phrase": "x", "contributing": None}} for r in records]
+        widened = an.with_deeper(records, elsewhere)
+        self.assertIsNone(widened[0]["artifacts"]["environment"])
+        self.assertEqual(widened[0]["count"], 1)
+
+    def test_s1_a_count_is_recomputed_not_copied(self):
+        records = [self.named("a", have=("contributing",), count=99)]
+        out = an.with_deeper(records, [{"name": "a", "elsewhere": {"conduct": "d/CONDUCT.md"}}])
+        self.assertEqual(out[0]["count"], 2)
+
+    def test_s2_leaves_the_two_committer_authored_projects_out(self):
+        records = [self.named(n, ret=0.9) for n in ("postgresql", "httpd")] + [self.named(f"q{i}", ret=0.1) for i in range(22)]
+        elsewhere = [{"name": r["name"], "elsewhere": {}} for r in records]
+        v = an.variants(records, elsewhere)
+        self.assertEqual(v["S2_committers_left_out"]["projects"], 22)
+        self.assertEqual(v["registered"]["projects"], 24)
+
+    def test_s3_reads_the_folded_flow(self):
+        records = [self.named(f"p{i}", ret=0.1) for i in range(24)]
+        for r in records:
+            r["sensitivity_local_part"] = {"return_rate": 0.9, "concentration": 0.1}
+        v = an.variants(records, [{"name": r["name"], "elsewhere": {}} for r in records])
+        self.assertTrue(v["registered"]["H3"]["supported"])
+        self.assertFalse(v["S3_addresses_folded"]["H3"]["supported"])
+        self.assertFalse(v["S3_addresses_folded"]["H4"]["supported"])
+        self.assertIn("H3", v["S3_addresses_folded"]["verdict_changes"])
+
+
 if __name__ == "__main__":
     unittest.main()

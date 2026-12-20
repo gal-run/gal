@@ -101,9 +101,50 @@ def evaluate(records: list[dict]) -> dict:
             "count_median": statistics.median([r["count"] for r in records]) if records else None}
 
 
+COMMITTER_AUTHORED = ("postgresql", "httpd")
+DEEPER_NAMES = ("contributing", "conduct", "owners", "governance", "security", "architecture")
+
+
+def with_deeper(records: list[dict], elsewhere: list[dict]) -> list[dict]:
+    """S1: each artifact counts if the registered rule or the deeper search found it; the count is recomputed."""
+    deeper = {e["name"]: e["elsewhere"] for e in elsewhere}
+    out = []
+    for r in records:
+        arts = {k: (v or (deeper[r["name"]].get(k) if k in DEEPER_NAMES else None)) for k, v in r["artifacts"].items()}
+        out.append({**r, "artifacts": arts, "count": sum(1 for v in arts.values() if v)})
+    return out
+
+
+def variants(records: list[dict], elsewhere: list[dict]) -> dict:
+    """Amendment 1: the registered verdicts and S1 (deeper), S2 (committer-authored projects left out), S3 (addresses folded)."""
+    registered = evaluate(records)
+    chosen = {
+        "S1_deeper": evaluate(with_deeper(records, elsewhere)),
+        "S2_committers_left_out": evaluate([r for r in records if r["name"] not in COMMITTER_AUTHORED]),
+        "S3_addresses_folded": evaluate([{**r, "flow": r["sensitivity_local_part"]} for r in records]),
+    }
+    out = {"registered": registered}
+    for name, res in chosen.items():
+        out[name] = {**res, "verdict_changes": {h: [registered[h]["supported"], res[h]["supported"]] for h in ("H1", "H2", "H3", "H4", "H5")
+                                                 if registered[h]["supported"] != res[h]["supported"]}}
+    return out
+
+
 def main(argv: list[str]) -> int:
+    if len(argv) == 4 and argv[0] == "--variants":
+        with open(argv[1], encoding="utf-8") as fh:
+            records = json.load(fh)
+        with open(argv[2], encoding="utf-8") as fh:
+            elsewhere = json.load(fh)
+        result = variants(records, elsewhere)
+        with open(argv[3], "w", encoding="utf-8") as fh:
+            json.dump(result, fh, indent=1)
+            fh.write("\n")
+        for name, res in result.items():
+            print(name, {h: res[h]["supported"] for h in ("H1", "H2", "H3", "H4", "H5")}, res.get("verdict_changes", ""))
+        return 0
     if len(argv) != 2:
-        print(__doc__.split("\n")[0], file=sys.stderr)
+        print(__doc__.split("\n")[0] + "   or   --variants DATA.json ELSEWHERE.json OUT.json", file=sys.stderr)
         return 2
     with open(argv[0], encoding="utf-8") as fh:
         records = json.load(fh)

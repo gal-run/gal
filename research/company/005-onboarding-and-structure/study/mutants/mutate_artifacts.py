@@ -17,6 +17,9 @@ M = [
  ("governance may sit in .github", "at_root_or(p, NAMES[\"governance\"], DOC_FOLDERS)", "at_root_or(p, NAMES[\"governance\"])"),
  ("the guide is not read", '(read(first_file) or "").lower()', '"first patch"'),
  ("git output is decoded strictly", '.stdout.decode("utf-8", "replace")', '.stdout.decode("utf-8")'),
+ ("deeper: four parts allowed", 'if len(parts) > 3 or any(d in EXCLUDED_FOLDERS', 'if len(parts) > 4 or any(d in EXCLUDED_FOLDERS'),
+ ("deeper: vendored folders count", 'or any(d in EXCLUDED_FOLDERS for d in parts[:-1]):', ':'),
+ ("deeper: the last path wins", 'if found[name] is None and any(rx.match(part) for part in parts):', 'if any(rx.match(part) for part in parts):'),
 ]
 bad = 0
 for name, old, new in M:

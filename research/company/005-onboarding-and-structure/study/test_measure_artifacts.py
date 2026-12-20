@@ -90,6 +90,32 @@ class Phrase(unittest.TestCase):
         self.assertEqual(ma.classify(paths, read)["artifacts"]["first_contribution_phrase"], "Documentation/process/a-first.rst")
 
 
+class Elsewhere(unittest.TestCase):
+    def test_the_kernels_conduct_and_security_pages_are_found_one_level_down(self):
+        paths = ["Documentation/process/code-of-conduct.rst", "Documentation/process/security-bugs.rst", "MAINTAINERS", "README"]
+        e = ma.elsewhere(paths)
+        self.assertEqual((e["conduct"], e["security"], e["owners"]), ("Documentation/process/code-of-conduct.rst", "Documentation/process/security-bugs.rst", "MAINTAINERS"))
+        self.assertIsNone(ma.classify(paths, lambda p: "")["artifacts"]["conduct"])  # the registered rule does not see it
+
+    def test_three_parts_at_most(self):
+        self.assertIsNotNone(ma.elsewhere(["a/b/CONTRIBUTING.md"])["contributing"])
+        self.assertIsNone(ma.elsewhere(["a/b/c/CONTRIBUTING.md"])["contributing"])
+
+    def test_vendored_and_test_folders_do_not_count(self):
+        for folder in ("vendor", "third_party", "node_modules", "testdata", "test", "tests", "examples", "fixtures", "deps"):
+            self.assertIsNone(ma.elsewhere([f"{folder}/lib/CODE_OF_CONDUCT.md"])["conduct"], folder)
+            self.assertIsNone(ma.elsewhere([f"{folder.upper()}/CODEOWNERS"])["owners"], folder)
+        self.assertIsNotNone(ma.elsewhere(["src/CODEOWNERS"])["owners"])
+
+    def test_a_folder_named_like_the_artifact_counts_and_the_first_path_wins(self):
+        e = ma.elsewhere(["docs/governance/process.md", "b/GOVERNANCE.md"])
+        self.assertEqual(e["governance"], "b/GOVERNANCE.md")  # sorted, so the first
+        self.assertIsNotNone(ma.elsewhere(["x/design/overview.md"])["architecture"])
+
+    def test_environment_templates_and_the_phrase_are_not_widened(self):
+        self.assertEqual(sorted(ma.elsewhere(["src/Makefile", "a/.github/ISSUE_TEMPLATE/x.md"])), ["architecture", "conduct", "contributing", "governance", "owners", "security"])
+
+
 class Layout(unittest.TestCase):
     def test_counts(self):
         m = ma.classify(["README.md", "src/a.py", "src/test/t.py", "tests/b.py", "docs/x.md", "docs/tests-guide.md", "bin/test"], lambda p: "")["layout"]
