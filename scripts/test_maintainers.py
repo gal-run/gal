@@ -127,6 +127,10 @@ class TheRealFile(unittest.TestCase):
         self.assertEqual(self.titles("infra/terraform/main.tf"), ["INFRASTRUCTURE AS CODE"])
         self.assertEqual(self.titles("README.md"), ["THE REPOSITORY"])
 
+    def test_every_section_names_a_person_who_decides(self):
+        for section in self.sections:
+            self.assertTrue(section.get("M"), section["title"])
+
     def test_the_command_line_names_the_areas(self):
         done = subprocess.run([sys.executable, "-I", os.path.join(HERE, "get_maintainer.py"), "SECURITY.md"], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stderr)

@@ -356,6 +356,10 @@ class Command(StoreCase):
         return subprocess.run([sys.executable, "-I", st.__file__, os.path.join(self.tmp.name, "cli"), *args, "--maintainers", mfile],
                               input=data, capture_output=True)
 
+    def test_the_repositorys_own_maintainers_file_registers_its_maintainer(self):
+        root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "MAINTAINERS")
+        self.assertEqual(st.maintainers_from(root), {"Shay": "patches@gal.run"})
+
     def test_receive_held_release_list(self):
         self.assertEqual(self.run_cli("receive", data=mail()).stdout.strip(), b"held")
         held = self.run_cli("held").stdout.decode().splitlines()
