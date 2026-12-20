@@ -1,0 +1,75 @@
+{
+ "public_main": {
+  "rev": "6d677fa3c010",
+  "artifacts": {
+   "contributing": null,
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "environment": null,
+   "templates": null,
+   "architecture": null,
+   "security": "SECURITY.md",
+   "first_contribution_phrase": null
+  },
+  "count": 1,
+  "readme": true,
+  "license": true,
+  "layout": {
+   "root_entries": 15,
+   "files": 3491,
+   "test_share": 0.01031223145230593,
+   "docs_share": 0.0
+  }
+ },
+ "public_with_open_prs": {
+  "revs": [
+   "ee0da16651e89022a94df9b29d1451abbf500930",
+   "62cfa6a45d290b625d46b826022e813f725c87f1"
+  ],
+  "artifacts": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": "MAINTAINERS",
+   "governance": null,
+   "environment": "Makefile",
+   "templates": null,
+   "architecture": null,
+   "security": "SECURITY.md",
+   "first_contribution_phrase": "CONTRIBUTING.md"
+  },
+  "count": 6,
+  "readme": true,
+  "license": true,
+  "layout": {
+   "root_entries": 21,
+   "files": 3521,
+   "test_share": 0.010224368077250781,
+   "docs_share": 0.0042601533655211585
+  }
+ },
+ "closed_monorepo": {
+  "rev": "20952375eed01079bbdbe09c759408319ed60b08",
+  "artifacts": {
+   "contributing": false,
+   "conduct": false,
+   "owners": false,
+   "governance": true,
+   "environment": true,
+   "templates": false,
+   "architecture": true,
+   "security": true,
+   "first_contribution_phrase": false
+  },
+  "count": 4,
+  "readme": true,
+  "license": false
+ },
+ "H6": {
+  "public_main_count": 1,
+  "H6a_public_main_at_most_4": true,
+  "with_prs_count": 6,
+  "corpus_median": 4.0,
+  "H6b_with_prs_at_least_median": true
+ }
+}

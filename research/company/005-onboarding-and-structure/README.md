@@ -16,6 +16,9 @@ of the newcomers' arrival and return does that account for; and where does GAL R
 | H5, new and fast-moving projects write less down | **not supported** | medians 4.5 and 3.5 |
 | H6, where GAL stands | (a) and (b) supported | the public `main`: 1 of 9; with the three open contribution pull requests: 5 of 9, the corpus median being 4; the closed monorepo: 4 of 9, no licence file at its root |
 
+After the registered count, the contribution guide gained one sentence saying what a first patch is; the same count then gives 6 of 9
+(`data/gal-after-guide-20261220.json`). It is reported beside the registered count, not in place of it.
+
 Amendment 1 adds three sensitivity analyses, written after the registered counts were seen: with deeper-lying artifacts counted, H5 turns
 supported and H2 strengthens (rho 0.493); with the two committer-authored projects left out, or addresses folded, no verdict changes.
 `data/results-sensitivity-20261220.json`.
