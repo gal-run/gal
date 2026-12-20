@@ -12,7 +12,7 @@ GitHub holds a read-only copy. Clone it:
 ```sh
 git clone https://github.com/gal-run/gal.git
 cd gal
-git switch -c reproduce-012
+git switch -c reproduce-008
 ```
 
 Tell git who you are, as you want to appear in the history, with an address you read:
@@ -27,7 +27,7 @@ git config user.email "you@example.org"
 Pick a project from `research/agent-configuration/` that has a `check.sh` and read its README for what it needs. For example:
 
 ```sh
-cd research/agent-configuration/012-minimal-configuration
+cd research/agent-configuration/008-behavioral-conformance
 cat README.md | head -60        # what it needs and what it does
 bash check.sh                     # `bash`, because some of the check scripts are not marked executable
 cd ../../..
@@ -51,9 +51,9 @@ git commit -s
 In the editor, write:
 
 ```
-research/agent-configuration: record a reproduction of 012 on <your system>
+research/agent-configuration: record a reproduction of 008 on <your system>
 
-I ran research/agent-configuration/012-minimal-configuration/check.sh at
+I ran research/agent-configuration/008-behavioral-conformance/check.sh at
 <commit> on <system> with <tool versions>. It <passed | failed with ...>.
 <One sentence about anything that surprised you or that the README did not say.>
 ```

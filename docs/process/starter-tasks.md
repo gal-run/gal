@@ -7,7 +7,7 @@ Each task says what to do, what a good result is, and where to send it. All go t
 
 ## 1. Reproduce a study and record it (an hour)
 
-Pick a project under `research/agent-configuration/` with a `check.sh` (for example 008 to 012, E007, E008, G001, H001, H002), run it on your machine,
+Pick a project under `research/agent-configuration/` with a `check.sh` (008, 009, 010, 011, G001 and H003 need only Python 3; 012, E007, E008, H001 and H002 also need Lean 4), run it on your machine,
 and record what happened in [`research/agent-configuration/REPRODUCTIONS.md`](../../research/agent-configuration/REPRODUCTIONS.md): the
 project, the commit, your operating system and tool versions, and whether it passed. A failure with its output is worth more than a pass.
 This is [first-patch.md](first-patch.md).
