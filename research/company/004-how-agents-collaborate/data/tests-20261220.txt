@@ -1,0 +1,8 @@
+tests: 13 run, 0 failures, 0 errors
+mutation caught (2 tests failed): an archive that accepts a taken identifier
+mutation caught (2 tests failed): an archive that accepts a reply to a missing or younger message
+mutation caught (1 tests failed): a review by the author counts
+mutation caught (1 tests failed): an acceptance in one area counts for another
+mutation caught (2 tests failed): an agent's sign-off is accepted
+mutation caught (1 tests failed): a merge while the window is closed
+mutation caught (2 tests failed): an entry made under the series' author
