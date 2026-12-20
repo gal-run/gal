@@ -45,6 +45,8 @@ Built and tested, not deployed:
   and stays text: nothing in a message becomes a link, a character that hides or moves text is shown as a marker such as `[U+202E]`, and the pages hold no
   script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
 
+- `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`; Postfix itself has not read it yet.
+
 Not built, or not deployed (each is a decision for the founder):
 - the mail host for `lists.gal.run`: a mail server that accepts mail for `patches@lists.gal.run` and writes each message into the Maildir the poller reads. It is new infrastructure (a host, DNS records, a port opened on the router), made as code, and a security deploy;
 - the read-only mirror of `list.git` to a public repository, and the hosting of the pages, a website deploy;
