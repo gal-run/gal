@@ -8,6 +8,7 @@ the script makes can be checked by hand.
 """
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -49,6 +50,38 @@ class Repo:
         self.git("tag", "-a", "-m", name, name, date=date)
 
 
+def build_signed(path):
+    """Cycle v2.0..v2.1: a merge of a signed tag, a merge of an unsigned annotated tag, a merge of a plain branch, and a merge of
+    an unsigned tag into a signed merge commit (gpgsig only)."""
+    r = Repo(path)
+    key = os.path.join(path, "..", os.path.basename(path) + ".key")
+    subprocess.run(["ssh-keygen", "-q", "-t", "ed25519", "-N", "", "-f", key], check=True, capture_output=True)
+    r.git("config", "gpg.format", "ssh")
+    r.git("config", "user.signingkey", key + ".pub")
+    r.commit("base", date="2025-12-31T00:00:00+00:00")
+    r.tag("v2.0", "2026-01-01T00:00:00+00:00")
+
+    def topic(name, msg):
+        r.git("checkout", "-q", "-b", name)
+        r.commit(msg, date="2026-01-01T00:00:00+00:00")
+        r.git("checkout", "-q", "main")
+
+    topic("s1", "a\n\nSigned-off-by: A <a@x.org>\nCc: Stable <stable@vger.kernel.org>\nFixes: 123456789abc (\"x\")\n")
+    r.git("tag", "-s", "-m", "pull s1", "pull-s1", "s1", date="2026-01-03T00:00:00+00:00")
+    r.git("merge", "-q", "--no-ff", "-m", "Merge tag 'pull-s1'", "pull-s1", date="2026-01-04T00:00:00+00:00")
+    topic("s2", "b\n\nCc: stable@kernel.org\n")
+    r.git("tag", "-a", "-m", "pull s2", "pull-s2", "s2", date="2026-01-05T00:00:00+00:00")
+    r.git("merge", "-q", "--no-ff", "-m", "Merge tag 'pull-s2'", "pull-s2", date="2026-01-06T00:00:00+00:00")
+    topic("s3", "c\n\nCc: Someone <someone@x.org>\n")
+    r.git("merge", "-q", "--no-ff", "-m", "Merge branch s3", "s3", date="2026-01-07T00:00:00+00:00")
+    topic("s4", "d\n")
+    r.git("tag", "-a", "-m", "pull s4", "pull-s4", "s4", date="2026-01-08T00:00:00+00:00")
+    r.git("merge", "-q", "--no-ff", "-S", "-m", "Merge tag 'pull-s4' (merge signed, tag not)", "pull-s4", date="2026-01-09T00:00:00+00:00")
+    r.tag("v2.0-rc1", "2026-01-14T00:00:00+00:00")
+    r.tag("v2.1", "2026-01-25T00:00:00+00:00")
+    return r
+
+
 def build(path):
     r = Repo(path)
     r.commit("base", date="2025-12-31T00:00:00+00:00")
@@ -75,6 +108,36 @@ def build(path):
     r.tag("v1.2-rc1", "2026-02-12T00:00:00+00:00")
     r.tag("v1.2", "2026-02-22T00:00:00+00:00")
     return r
+
+
+@unittest.skipUnless(shutil.which("ssh-keygen"), "needs ssh-keygen to sign a tag")
+class SignedMerges(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = tempfile.TemporaryDirectory()
+        cls.dir = os.path.join(cls.tmp.name, "repo")
+        os.makedirs(cls.dir)
+        cls.repo = build_signed(cls.dir)
+        cls.gd = os.path.join(cls.dir, ".git")
+        cls.c = mk.cycle(cls.gd, "v2.0", "v2.1")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.tmp.cleanup()
+
+    def test_only_a_merge_of_a_signed_tag_counts(self):
+        # four merges: signed tag (yes), unsigned tag (no), plain branch (no), unsigned tag in a signed merge commit (no)
+        self.assertEqual((self.c["first_parent_merges"], self.c["signed_tag_merges"]), (4, 1))
+        self.assertAlmostEqual(self.c["H8"], 0.25)
+
+    def test_the_stable_path_marks(self):
+        self.assertEqual(self.c["non_merge_commits"], 4)
+        self.assertEqual(self.c["with_cc_stable"], 2)          # stable@vger.kernel.org in a name-and-address form; bare stable@kernel.org
+        self.assertEqual(self.c["with_fixes"], 1)
+        self.assertAlmostEqual(self.c["H9_cc_stable"], 0.5)
+
+    def test_the_verdict_for_amendment_2(self):
+        self.assertEqual(mk.verdict([self.c], mk.AMENDED2), {"H8": False})
 
 
 class MeasureKernel(unittest.TestCase):

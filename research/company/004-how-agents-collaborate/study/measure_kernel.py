@@ -22,6 +22,13 @@ registered (--skip 2 leaves out the two cycles first read):
   H3p  the share of non-merge commits that arrive through a first-parent merge dated no later than the first release
        candidate's tag
 
+Amendment 2 (prereg-amendment-2.md) adds, tested only on cycles read after it was registered (--skip 4):
+
+  H8   the share of first-parent merge commits into mainline that merge a signed tag (the merge commit carries a `mergetag`
+       header whose tag holds a PGP or SSH signature): the kernel's rule that a pull request names a signed tag
+  H9   reported, not tested: the share of non-merge commits with a `Cc: stable@` trailer, and with a `Fixes:` trailer (the
+       marks the stable path reads)
+
 A trailer is what git itself calls one: a "Key: value" line in the last paragraph of the message (git's `%(trailers)`).
 The output file records the commits read and the verdict on each hypothesis against the thresholds registered in prereg.md.
 Standard library only; needs git.
@@ -39,6 +46,7 @@ from urllib.parse import urlparse
 
 THRESHOLDS = {"H1a": 0.90, "H1b": 0.40, "H2": 0.50, "H3": 0.85}
 AMENDED = {"H2p": 0.50, "H3p": 0.75}
+AMENDED2 = {"H8": 0.90}
 REVIEW_KEYS = {"reviewed-by", "acked-by", "tested-by"}
 RS, US = "\x1e", "\x1f"
 RELEASE = re.compile(r"^v(\d+)\.(\d+)$")
@@ -83,6 +91,39 @@ def link_host(value: str) -> str:
     return urlparse(value.split()[0] if value.split() else "").hostname or "(none)"
 
 
+SIGNATURE = re.compile(r"-----BEGIN (PGP|SSH) SIGNATURE-----")
+
+
+def mergetag_block(header: str) -> str:
+    """The text of the `mergetag` header of a commit: its first line and the continuation lines that start with a space.
+    (A commit's own `gpgsig` header is another header and is not part of it.)"""
+    out, inside = [], False
+    for line in header.split("\n"):
+        if line.startswith("mergetag "):
+            inside = True
+        elif not line.startswith(" "):
+            inside = False
+        if inside:
+            out.append(line)
+    return "\n".join(out)
+
+
+def signed_tag_merges(git_dir: str, shas: list[str]) -> int:
+    """How many of the merge commits carry a mergetag header whose tag holds a signature."""
+    if not shas:
+        return 0
+    batch = subprocess.run(["git", "--git-dir", git_dir, "cat-file", "--batch"], input="".join(f"{s}\n" for s in shas),
+                           capture_output=True, text=True, check=True).stdout
+    signed, pos = 0, 0
+    while pos < len(batch):
+        end = batch.index("\n", pos)
+        size = int(batch[pos:end].split()[2])
+        body = batch[end + 1:end + 1 + size]
+        pos = end + 1 + size + 1
+        signed += bool(SIGNATURE.search(mergetag_block(body.split("\n\n", 1)[0])))
+    return signed
+
+
 def commits(git_dir: str, rev_range: str) -> list[list[tuple[str, str]]]:
     raw = git(git_dir, "log", "--no-merges", f"--format=%H{US}%(trailers:only,unfold){RS}", rev_range)
     out = []
@@ -112,6 +153,9 @@ def cycle(git_dir: str, prev: str, tag: str) -> dict:
         cutoff = datetime.datetime.fromisoformat(rc1_date)
         in_window = sum(datetime.datetime.fromisoformat(d) <= cutoff for _, d in merges)
     share = lambda a, b: (a / b) if b else None  # noqa: E731
+    stable = sum(any(k == "cc" and re.match(r"stable@", v.strip().split("<")[-1].lstrip("<"), re.I) for k, v in t) for t in rows)
+    fixes = sum(any(k == "fixes" for k, _ in t) for t in rows)
+    signed = signed_tag_merges(git_dir, [h for h, _ in merges])
     # Exploratory, not registered: where the Link: trailers point, and how many commits arrive through merges made in the window.
     hosts = collections.Counter(link_host(v) for t in rows for k, v in t if k == "link")
     via = {"in_window": 0, "after_rc1": 0}
@@ -131,6 +175,8 @@ def cycle(git_dir: str, prev: str, tag: str) -> dict:
         "H1a": share(chain, n), "H1b": share(review, n), "H2": share(lore, n), "H2_with_alias": share(lore + alias, n),
         "H3": share(in_window, len(merges)) if in_window is not None else None,
         "H2p": share(archive, n), "H3p": share(via["in_window"], n) if rc1_date else None,
+        "signed_tag_merges": signed, "H8": share(signed, len(merges)),
+        "with_cc_stable": stable, "with_fixes": fixes, "H9_cc_stable": share(stable, n), "H9_fixes": share(fixes, n),
         "exploratory": exploratory,
     }
 
@@ -156,6 +202,7 @@ def main() -> int:
         "measured_at": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "git": git(args.git_dir, "--version").strip(), "skip": args.skip, "cycles": cycles, "supported": verdict(cycles),
         "amended_thresholds": AMENDED, "supported_amended": verdict(cycles, AMENDED),
+        "amended2_thresholds": AMENDED2, "supported_amended2": verdict(cycles, AMENDED2),
     }
     with open(args.out, "w", encoding="utf-8") as f:
         json.dump(result, f, indent=1)
@@ -164,8 +211,9 @@ def main() -> int:
         pct = lambda v: "n/a" if v is None else f"{100 * v:.1f}%"  # noqa: E731
         print(f"{c['from']}..{c['to']}: {c['non_merge_commits']} commits; H1a {pct(c['H1a'])}, H1b {pct(c['H1b'])}, "
               f"H2 {pct(c['H2'])} (with alias {pct(c['H2_with_alias'])}), H3 {pct(c['H3'])} of {c['first_parent_merges']} merges; "
-              f"amended: H2p {pct(c['H2p'])}, H3p {pct(c['H3p'])}")
-    print("supported:", result["supported"], "amended:", result["supported_amended"])
+              f"amended: H2p {pct(c['H2p'])}, H3p {pct(c['H3p'])}; amendment 2: H8 {pct(c['H8'])}, "
+              f"Cc stable {pct(c['H9_cc_stable'])}, Fixes {pct(c['H9_fixes'])}")
+    print("supported:", result["supported"], "amended:", result["supported_amended"], "amendment 2:", result["supported_amended2"])
     return 0
 
 
