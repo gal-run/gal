@@ -75,7 +75,25 @@ it); give the mail door a path to `main`; keep two readers of `MAINTAINERS` or t
 4. **One reader and one archive format** are not asked; the study's rule stands. The pilot reads `MAINTAINERS` from gal-run/gal, and the
    archive is the public-inbox layout, with an mbox export derived from it.
 
-## Order of work, each step small and real
+## Status and open items (21 December 2026)
+
+Built and proved: the AGit door on GAL VC (review 36, closed unmerged); the series assembler and its safe apply (gal-run/gal #37 and #39); release by signed record, live on the mail host
+(#38; the first real release at 08:55:55Z); the seat's join from a released series to a review on GAL VC (review 40, closed unmerged). Door A, from mail to a review, now runs end to end;
+door B is the forge's own AGit. The one record is the series.
+
+Open, each recorded with what it waits on:
+
+| Item | Waits on |
+|---|---|
+| One archive writer for pull requests and AGit reviews, stored as list texts (H6), and the pages that read it | a read-only mirror and hosting: a website deploy, the founder's yes |
+| The tailnet-only list for the monorepo (decision 1) | the founder's storage and retention decision, and a way for the tailnet to reach the host |
+| Exporting a series from the mail host to the seat | a small read-only runner action: one release and its approval; there is no real series to carry yet |
+| Retire the duplicate `MAINTAINERS` reader and archive reader of the pilot (decision 4) | the kit stack merged |
+| A release key that needs a typed passphrase or a hardware touch, so that the cryptography, not only a recorded approval, separates the maintainer from the seat | the maintainer's choice; one reviewed change and one release |
+| The kit stack gal-run/gal #28 to #39 merged | the founder's read of #28 |
+| A scheduled stale-poll alarm, a public-address monitor, a backup of held mail, router as code | each is small; none is urgent while the list has no outside senders |
+
+## Order of work as planned on 21 December 2026 (steps 1 to 3b are done)
 
 1. **Done (21 December 2026).** The AGit door on GAL VC: `galvc push COMMIT main --repo gal-run/gal --agit TOPIC [--pr-title T]` pushes only
    `refs/for/main/TOPIC`. Its guard is 18 tests; four deliberate breakages (a branch ref, the public main path, a non-main base, an extra
