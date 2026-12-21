@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Release by signed record: a maintainer's decision about one held message, made with an SSH key, checked by the host that holds the store.
 
-  python3 -I scripts/intake_release.py ROOT show MSGID                       the held message as the maintainer reads it (control and hidden characters shown as markers), and what check_patch.py finds
+  python3 -I scripts/intake_release.py ROOT show MSGID                       (MSGID is the id, or sha256:HEX of the id) the held message as the maintainer reads it (control and hidden characters shown as markers), and what check_patch.py finds
   python3 -I scripts/intake_release.py ROOT record MSGID --by NAME [--hours N]   the record to sign: exactly this message (its id and the SHA-256 of the held bytes), this store, this name, a time window
   python3 -I scripts/intake_release.py ROOT release-signed RECORD SIGNATURE --allowed-signers FILE [--maintainers FILE]
 
@@ -66,6 +66,19 @@ def held_bytes(store: st.Store, msgid: str) -> tuple[bytes, object]:
     if row is None or row["state"] != "held":
         raise Refused("that message is not held")
     return st._git(store.held, "show", f"{row['held_commit']}:m"), row
+
+
+def resolve_msgid(store: st.Store, ident: str) -> str:
+    """A held message by its id, or by `sha256:` and the SHA-256 of its id (a caller that can pass only 64 hex characters uses the second form)."""
+    if not ident.startswith("sha256:"):
+        return ident
+    want = ident[len("sha256:"):]
+    if not HEX64.match(want):
+        raise Refused("a sha256: selector is 64 lowercase hex characters")
+    found = [m for m in store.held_ids() if hashlib.sha256(m.encode()).hexdigest() == want]
+    if len(found) != 1:
+        raise Refused("no held message has that id digest")
+    return found[0]
 
 
 def make_record(store: st.Store, root: str, msgid: str, by: str, now: int, hours: int) -> bytes:
@@ -176,10 +189,10 @@ def main(argv: list[str]) -> int:
     now = int(datetime.datetime.now(datetime.timezone.utc).timestamp())
     try:
         if a.action == "show" and len(a.args) == 1:
-            sys.stdout.write(show(store, a.args[0]))
+            sys.stdout.write(show(store, resolve_msgid(store, a.args[0])))
             return 0
         if a.action == "record" and len(a.args) == 1:
-            sys.stdout.buffer.write(make_record(store, a.root, a.args[0], a.by, now, a.hours))
+            sys.stdout.buffer.write(make_record(store, a.root, resolve_msgid(store, a.args[0]), a.by, now, a.hours))
             return 0
         if a.action == "release-signed" and len(a.args) == 2 and a.allowed_signers:
             with open(a.args[0], "rb") as fh:

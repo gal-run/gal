@@ -48,6 +48,20 @@ allowed-signers file; `ssh-keygen -Y verify` accepts the signature over exactly 
 record's window (at most 48 hours). A record is used once, because the message is no longer held afterwards. The store writes each release to its
 `release_records` table with the key's fingerprint.
 
+**When the store is on a mail host nobody logs in to,** the signed record travels by mail, from the maintainer's own machine, to the list's own address:
+
+```sh
+python3 -I scripts/send_release.py record record.sig --from you@example.org          # prints the mail: read it first
+python3 -I scripts/send_release.py record record.sig --from you@example.org --send   # delivers it to the list's mail host, port 25, no login
+```
+
+The mail is one plain ASCII part: the record exactly as signed, then the armored signature, with the Subject `GAL RELEASE <message id>`. On the host, `scripts/intake_release_poll.py`
+runs before the normal poller, once a minute. Every mail whose Subject starts with `GAL RELEASE` is a release command and **never reaches the normal intake**: it is released if
+`release_signed` accepts it, and otherwise refused. The file moves to `Maildir/release/done` or `Maildir/release/refused`, and `Maildir/release-log.jsonl` gets a line
+(time, a hash of the file name, status, reason, the first 16 characters of the record's digest; never the text). Any other mail is left for the normal poller. A command mail is
+read up to 16 KiB, ignores links, and is single-use like any record. The authority is the signature, not the sender: anyone can mail the list, and only a valid signature by a
+registered maintainer does anything. Send it as plain text: a client that rewraps lines or adds trailing spaces changes the signed bytes, and the release is refused.
+
 The allowed-signers file holds the maintainer's **public** key, one line per maintainer, restricted to the namespace:
 
 ```
@@ -99,6 +113,7 @@ Built and tested (the poller runs on the mail host since 2026-12-21; the rest is
   script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
 
 - `scripts/intake_release.py` shows a held message safely, makes the record a maintainer signs, and releases on a valid signature (see "Releasing by signed record"). It holds no key and sends nothing.
+- `scripts/intake_release_poll.py` and `scripts/send_release.py`: the mail-borne release (see "Releasing by signed record"). The first runs on the host before the normal poller; the second is run by the maintainer.
 - `scripts/intake_series.py` reads the released messages and finds the patch series in them, complete or not, and exports a complete one as files `git am` applies (see "From a released series to a tree"). It applies nothing and sends nothing.
 - `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`. The mail host runs it (`postfix check` passes) and two test messages, one from a Mac by `git send-email` and one from Gmail, were delivered to its Maildir on 2026-12-20.
 

@@ -247,6 +247,14 @@ class Release(unittest.TestCase):
         with self.assertRaises(ir.Refused):
             ir.show(self.store, "<nobody@x>")
 
+    def test_a_held_message_can_be_named_by_the_digest_of_its_id(self):
+        self.assertEqual(ir.resolve_msgid(self.store, "<a@x>"), "<a@x>")
+        self.assertEqual(ir.resolve_msgid(self.store, "sha256:" + hashlib.sha256(b"<a@x>").hexdigest()), "<a@x>")
+        for bad in ("sha256:" + "0" * 64, "sha256:abc", "sha256:" + "A" * 64, "sha256:"):
+            with self.subTest(bad=bad), self.assertRaises(ir.Refused):
+                ir.resolve_msgid(self.store, bad)
+        self.assertIn("state: held | kind: patch", ir.show(self.store, ir.resolve_msgid(self.store, "sha256:" + hashlib.sha256(b"<a@x>").hexdigest())))
+
     # the command line, end to end
     def test_the_command_line_round_trip(self):
         maint = os.path.join(self.t, "MAINTAINERS")
