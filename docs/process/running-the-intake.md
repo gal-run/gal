@@ -133,5 +133,6 @@ Deployed (2026-12-21): the pages are served from the mail host by a small web se
 Cloudflare tunnel; `lists.gal.run` itself carries the MX record, and a CNAME cannot share a name with it). The mail host renders them after each poll, keeps the previous set until the next change, and
 never lets a failed render replace the pages being served; a watch reads whether they are current once a day.
 
-Not built, or not deployed (each is a decision for the founder):
-- the read-only mirror of `list.git` to a public repository (the pages are the public record until then).
+The same pages directory also holds `list.git`, a bare read-only copy of the released list made fit for plain HTTP (`git update-server-info`), so `git clone https://patches.gal.run/list.git` fetches the whole
+record with no server but the static one. It holds the released messages only (the held mail is another repository and is never copied), has no remote, hook or description, and is replaced with the pages in
+one rename. A mirror on another host (a GitHub repository) is not built: a copy there could not be withdrawn.
