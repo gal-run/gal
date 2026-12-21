@@ -81,8 +81,15 @@ it); give the mail door a path to `main`; keep two readers of `MAINTAINERS` or t
    `refs/for/main/TOPIC`. Its guard is 18 tests; four deliberate breakages (a branch ref, the public main path, a non-main base, an extra
    pull-request POST) are each caught by the intended tests.
 2. Stage 2 on the public mail host: the poller and a private store (needs the kit merged; one release, with the host's pending output fix).
-3. Read the pilot's series manifest and write the adapter from a released mail series to it (no second schema).
-4. One archive writer for both doors; point the pages at it.
+3. **The series, from the list (done in draft, 21 December 2026, gal-run/gal #37).** `intake_series.py` finds the series on the list, says whether
+   each is whole, and exports a whole one as `git am` files plus a record (`series.json`). Run on the real intake, the tree, every commit
+   message and every author come back identical to what was sent.
+3b. **From the series to a review on GAL VC.** A seat-side step takes the exported files, applies them in a scratch clone on the base the record
+   names, pushes the result (by branch and pull request, or by the AGit door of step 1) and puts the thread's link and the series record in the
+   review. After that the change travels exactly as one of our own does (decision 2). Not built: it needs a real series on a real list to test
+   against, so it follows step 2. *Correction to an earlier version of this note, which planned an adapter into the pilot's schema-2 manifest:
+   that manifest is read only by the signed acceptance chain, which decision 2 leaves unactivated; it comes back with the gates.*
+4. One archive writer for both doors (a pull request or an AGit review stored as its texts, as H6 measured); point the pages at it.
 5. The forge page shows a mailed series read-only.
 6. Retire the duplicate `MAINTAINERS` reader and the duplicate archive reader (decision 4).
 7. The tailnet-only list: design its reach and storage, then build it from the same host code.
