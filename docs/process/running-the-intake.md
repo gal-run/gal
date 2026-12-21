@@ -129,8 +129,9 @@ Built and tested (the poller runs on the mail host since 2026-12-21; the rest is
 - `scripts/intake_series.py` reads the released messages and finds the patch series in them, complete or not, and exports a complete one as files `git am` applies (see "From a released series to a tree"). It applies nothing and sends nothing.
 - `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`. The mail host runs it (`postfix check` passes) and two test messages, one from a Mac by `git send-email` and one from Gmail, were delivered to its Maildir on 2026-12-20.
 
-Not built, or not deployed (each is a decision for the founder):
-- `intake_release.py` on the mail host with a maintainer's public key in its allowed-signers file (a release of the host's code, and the maintainer's key to pin);
-- the read-only mirror of `list.git` to a public repository, and the hosting of the pages, a website deploy.
+Deployed (2026-12-21): the pages are served from the mail host by a small web server that only the tunnel connector may reach, and published at https://patches.gal.run/ (a name on the existing
+Cloudflare tunnel; `lists.gal.run` itself carries the MX record, and a CNAME cannot share a name with it). The mail host renders them after each poll, keeps the previous set until the next change, and
+never lets a failed render replace the pages being served; a watch reads whether they are current once a day.
 
-Until they are deployed, nobody is onboarded through this path: the docs promise replies in the public archive, and the archive is not public yet.
+Not built, or not deployed (each is a decision for the founder):
+- the read-only mirror of `list.git` to a public repository (the pages are the public record until then).
