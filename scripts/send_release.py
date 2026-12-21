@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Compose, and with --send deliver, the mail that carries a signed release record to the patch list.
 
-  python3 -I scripts/send_release.py RECORD SIGNATURE --from ADDRESS [--to patches@lists.gal.run] [--smtp-host HOST] [--send]
+  python3 -I scripts/send_release.py RECORD SIGNATURE --from ADDRESS [--to patches@lists.gal.run] [--smtp-host mx.lists.gal.run] [--send]
 
 Run by the maintainer on their own machine, after `ssh-keygen -Y sign -f KEY -n gal-list-release RECORD`. Without --send it prints the message (read it first).
 With --send it delivers it straight to the list's mail host on port 25, as any mail server would, with no login: the signature is the authority, not the sender.
@@ -39,7 +39,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("signature")
     ap.add_argument("--from", dest="sender", required=True)
     ap.add_argument("--to", default="patches@lists.gal.run")
-    ap.add_argument("--smtp-host", default="lists.gal.run")
+    ap.add_argument("--smtp-host", default="mx.lists.gal.run")   # the list domain has an MX record, not an address: deliver to the host it names
     ap.add_argument("--send", action="store_true")
     a = ap.parse_args(argv)
     with open(a.record, "rb") as fh:
