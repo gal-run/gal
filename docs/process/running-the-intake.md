@@ -73,6 +73,10 @@ a plain file, or loaded unlocked in an agent, on a machine an agent can run comm
 a passphrase typed for each signature (and not kept in `ssh-agent`), or a hardware key that wants a touch (`ssh-keygen -t ed25519-sk`; add `verify-required`
 to the allowed-signers line to require its PIN as well).
 
+**If the key is kept by a service instead** (in a secrets store, used by a tool), the signature proves that the tool signed, not that a person did. That can be right for a small project that wants
+the release to be one command, but then say so, and make the person's decision a recorded fact that the tool checks before it signs: a decision that names this record's digest, made by the
+maintainer, used once, and recent. Keep the secrets store's audit log. The evidence is then the record of the decision and the audit log, not the cryptography.
+
 ## From a released series to a tree
 
 A series on the list is the messages of one thread that carry the same `[PATCH ... vN i/n]` version. `scripts/intake_series.py` lists them and says
