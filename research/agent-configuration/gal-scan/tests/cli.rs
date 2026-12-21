@@ -1,0 +1,169 @@
+//! `gal-scan`, run as a program on synthetic folders. The demo folder is the one question 001's demo used; its expected output is the golden file.
+
+use serde_json::Value;
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::Path;
+use std::process::{Command, Output, Stdio};
+use tempfile::TempDir;
+
+const BIN: &str = env!("CARGO_BIN_EXE_gal-scan");
+
+const DEMO: [(&str, &str); 9] = [
+    ("CLAUDE.md", "# Project rules\nUse tabs.\n"),
+    ("AGENTS.md", "# Agents\nRun the tests.\n"),
+    ("GEMINI.md", "# Gemini\nBe brief.\n"),
+    (".github/copilot-instructions.md", "Prefer small functions.\n"),
+    (".claude/settings.json", "{\"permissions\": {\"allow\": []}}\n"),
+    (".gemini/settings.json", "{\"theme\": \"plain\"}\n"),
+    (".codex/config.toml", "model = \"x\"\n"),
+    (".cursor/rules/style.mdc", "---\nalwaysApply: true\n---\nUse tabs.\n"),
+    (".mcp.json", "{\"mcpServers\": {}}\n"),
+];
+
+fn tree(files: &[(&str, &str)]) -> TempDir {
+    let dir = tempfile::tempdir().unwrap();
+    for (rel, content) in files {
+        let abs = dir.path().join(rel);
+        fs::create_dir_all(abs.parent().unwrap()).unwrap();
+        fs::write(abs, content).unwrap();
+    }
+    dir
+}
+
+fn run(args: &[&str]) -> Output {
+    Command::new(BIN).env_clear().stdin(Stdio::null()).args(args).output().unwrap()
+}
+
+fn out(o: &Output) -> String {
+    String::from_utf8_lossy(&o.stdout).into_owned()
+}
+
+fn err(o: &Output) -> String {
+    String::from_utf8_lossy(&o.stderr).into_owned()
+}
+
+fn snapshot(root: &Path) -> BTreeMap<String, Vec<u8>> {
+    fn walk(base: &Path, dir: &Path, into: &mut BTreeMap<String, Vec<u8>>) {
+        for entry in fs::read_dir(dir).unwrap() {
+            let path = entry.unwrap().path();
+            if path.is_dir() {
+                walk(base, &path, into);
+            } else {
+                into.insert(path.strip_prefix(base).unwrap().to_string_lossy().into_owned(), fs::read(&path).unwrap());
+            }
+        }
+    }
+    let mut into = BTreeMap::new();
+    walk(root, root, &mut into);
+    into
+}
+
+#[test]
+fn the_demo_folder_prints_exactly_the_golden_report() {
+    let dir = tree(&DEMO);
+    let folder = dir.path().to_str().unwrap();
+    let o = run(&[folder]);
+    assert!(o.status.success(), "{}", err(&o));
+    assert_eq!(out(&o).replace(folder, "<folder>"), include_str!("golden/acme-service.txt"));
+}
+
+#[test]
+fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
+    let dir = tree(&DEMO);
+    let o = run(&["--json", dir.path().to_str().unwrap()]);
+    let v: Value = serde_json::from_str(&out(&o)).unwrap();
+    assert_eq!((v["schema"].as_i64(), v["truncated"].as_bool()), (Some(1), Some(false)));
+    let c = &v["configuration"];
+    assert_eq!(c["source"], "question 001 registry of 2026-12-10 (gal-run/gal)");
+    let coded: Vec<(&str, &str)> = c["files"].as_array().unwrap().iter().map(|f| (f["path"].as_str().unwrap(), f["half"].as_str().unwrap())).collect();
+    assert_eq!(
+        coded,
+        vec![
+            (".claude/settings.json", "controls"),
+            (".gemini/settings.json", "controls"),
+            (".github/copilot-instructions.md", "guidance"),
+            ("AGENTS.md", "guidance"),
+            ("CLAUDE.md", "guidance"),
+            ("GEMINI.md", "guidance"),
+        ]
+    );
+    let none: Vec<&str> = c["not_coded"].as_array().unwrap().iter().map(|f| f["path"].as_str().unwrap()).collect();
+    assert_eq!(none, vec![".codex/config.toml", ".cursor/rules/style.mdc", ".mcp.json"]);
+    assert_eq!(c["files"][1]["name"], "Gemini CLI", "a listed-only file carries the agent's name");
+    assert!(c["files"][4].get("name").is_none(), "a file the scanner recognises carries none");
+}
+
+#[test]
+fn with_no_folder_given_it_reads_the_current_folder() {
+    let dir = tree(&DEMO);
+    let o = Command::new(BIN).env_clear().current_dir(dir.path()).output().unwrap();
+    assert!(out(&o).contains("guidance: 4 files, controls: 2 files"), "{}", out(&o));
+}
+
+#[test]
+fn a_folder_with_no_agent_configuration_says_so() {
+    let dir = tree(&[("README.md", "hello\n"), ("src/main.rs", "fn main() {}\n")]);
+    let o = run(&[dir.path().to_str().unwrap()]);
+    assert!(out(&o).contains("No agent configuration file found."));
+    assert!(!out(&o).contains("guidance:"));
+}
+
+#[test]
+fn bad_use_is_refused_before_anything_is_read() {
+    let dir = tree(&DEMO);
+    let folder = dir.path().to_str().unwrap();
+    for args in [vec!["--nope"], vec![folder, "second-folder"], vec!["--halves"]] {
+        let o = run(&args);
+        assert_eq!(o.status.code(), Some(2), "{args:?}");
+        assert!(err(&o).contains("usage: gal-scan"), "{args:?}");
+        assert_eq!(out(&o), "");
+    }
+}
+
+#[test]
+fn a_missing_folder_or_a_file_is_an_error_not_an_empty_report() {
+    for target in ["/definitely/not/here", "Cargo.toml"] {
+        let o = Command::new(BIN).env_clear().current_dir(env!("CARGO_MANIFEST_DIR")).arg(target).output().unwrap();
+        assert_eq!(o.status.code(), Some(1), "{target}");
+        assert!(err(&o).starts_with("gal-scan: cannot read "), "{target}: {}", err(&o));
+        assert_eq!(out(&o), "");
+    }
+}
+
+#[test]
+fn help_and_version_work() {
+    assert!(out(&run(&["--help"])).starts_with("usage: gal-scan"));
+    assert!(out(&run(&["-V"])).starts_with("gal-scan 0.1.0"));
+}
+
+#[test]
+fn it_changes_no_file() {
+    let dir = tree(&DEMO);
+    let before = snapshot(dir.path());
+    run(&[dir.path().to_str().unwrap()]);
+    run(&["--json", dir.path().to_str().unwrap()]);
+    assert_eq!(before, snapshot(dir.path()));
+}
+
+#[test]
+fn a_file_name_cannot_write_to_the_terminal() {
+    let dir = tree(&[(".cursor/rules/\u{1b}[31mred.mdc", "x\n"), (".cursor/rules/ok.mdc", "x\n")]);
+    let o = run(&[dir.path().to_str().unwrap()]);
+    assert!(!o.stdout.contains(&0x1b), "an escape character in a file name reached the output");
+    assert!(out(&o).contains("Found, not coded in 001 (no half): 2 files"));
+}
+
+#[test]
+fn a_folder_with_more_files_than_the_limit_says_the_list_may_be_incomplete() {
+    let dir = tempfile::tempdir().unwrap();
+    fs::write(dir.path().join("CLAUDE.md"), "x\n").unwrap();
+    for i in 0..5001 {
+        fs::write(dir.path().join(format!("f{i:05}.txt")), "").unwrap();
+    }
+    let o = run(&[dir.path().to_str().unwrap()]);
+    assert!(out(&o).contains("the scan stopped there, so the list above may be incomplete."));
+    let v: Value = serde_json::from_str(&out(&run(&["--json", dir.path().to_str().unwrap()]))).unwrap();
+    assert_eq!(v["truncated"], true);
+    assert_eq!(v["configuration"]["files"][0]["path"], "CLAUDE.md", "the files found before the limit are still reported");
+}
