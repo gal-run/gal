@@ -68,13 +68,18 @@ it); give the mail door a path to `main`; keep two readers of `MAINTAINERS` or t
    recorded approval. The pilot's signed acceptance chain stays unactivated; it comes back only when the gates do (his 2026-12-13 call: "remove
    all the gates untill they are efficient enough to be a gate").
 3. **Forge door: AGit, as the pilot designed.** `git push <remote> HEAD:refs/for/main/<topic>` opens the review and `trail_intake.py` reads
-   it into the series record. Pull requests stay as they are until the AGit door is proved on GAL VC (it has not been tried here).
+   it into the series record. **Proved on GAL VC on 21 December 2026** (step 1 below): a push of a scratch commit to
+   `refs/for/main/agit-probe-20261221` opened pull request 36 on `gal-run/gal` with `refs/pull/36/head` equal to the pushed commit, base `main`,
+   and the title taken from a push option; the forge's `main` did not move and no branch was created. The review was closed unmerged.
+   Pull requests stay as they are until the adapter (step 3) exists.
 4. **One reader and one archive format** are not asked; the study's rule stands. The pilot reads `MAINTAINERS` from gal-run/gal, and the
    archive is the public-inbox layout, with an mbox export derived from it.
 
 ## Order of work, each step small and real
 
-1. Prove the AGit door on GAL VC: one push to `refs/for/main/<topic>` of a scratch change, read back as a review, then closed.
+1. **Done (21 December 2026).** The AGit door on GAL VC: `galvc push COMMIT main --repo gal-run/gal --agit TOPIC [--pr-title T]` pushes only
+   `refs/for/main/TOPIC`. Its guard is 18 tests; four deliberate breakages (a branch ref, the public main path, a non-main base, an extra
+   pull-request POST) are each caught by the intended tests.
 2. Stage 2 on the public mail host: the poller and a private store (needs the kit merged; one release, with the host's pending output fix).
 3. Read the pilot's series manifest and write the adapter from a released mail series to it (no second schema).
 4. One archive writer for both doors; point the pages at it.
