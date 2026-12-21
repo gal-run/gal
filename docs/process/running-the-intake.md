@@ -88,6 +88,14 @@ python3 -I scripts/intake_series.py ROOT series                    # every serie
 python3 -I scripts/intake_series.py ROOT export MSGID OUT_DIR      # a complete one: OUT_DIR/0001.mbox ... and series.json
 ```
 
+```sh
+python3 -I scripts/intake_series.py OUT_DIR apply REPO   # REPO: a scratch clone, clean, with HEAD at the series' base commit
+```
+
+`apply` does what the commands below do by hand, with the checks built in: it refuses unless the series is complete, the directory is exactly the export, the repository is clean and at the base the
+series names (an author whose series is based on an older commit must rebase), every patch applies, and the result adds no symbolic link or submodule (git itself refuses a path inside `.git`); it runs `git am` with the
+repository's hooks switched off and the list as committer, and a refusal puts the repository back where it was. It prints the base, the new head, the paths and the series' digest and thread.
+
 `export` refuses an incomplete series and creates nothing. Its `series.json` names the base commit (from `git format-patch --base`), every patch
 with its digest, the replies of the thread, and one digest over the patches in order. Apply the files in a scratch clone, on a base you have
 checked, with hooks off, and read the result before anything is pushed:

@@ -4,10 +4,13 @@
   python3 -I scripts/intake_series.py ROOT series                    every series the list carries, complete or not, as JSON lines
   python3 -I scripts/intake_series.py ROOT export MSGID OUT_DIR      one series (MSGID: its cover letter or any of its messages) as
                                                                      OUT_DIR/series.json and OUT_DIR/0001.mbox, 0002.mbox, ...
+  python3 -I scripts/intake_series.py SERIES_DIR apply REPO          the exported files, applied to the clean git repository REPO whose HEAD is the base
 
 ROOT is the intake store (intake_store.py). Only released messages are on `list.git`, so a series is built from nothing a maintainer has not
-released. This tool reads the list and writes files; it applies nothing, makes no network call and sends no mail. A consumer applies the
-files with `git am --patch-format=mboxrd --keep-cr` on a base it has checked, in a scratch repository, with hooks off.
+released. `series` and `export` read the list and write files; they apply nothing. `apply` runs `git am --patch-format=mboxrd --keep-cr` on the
+exported files in a scratch repository you name, with hooks off and no identity of anyone's: it refuses unless the series is complete, the
+repository is clean and at the series' base commit, every patch applies, and the result adds no symbolic link or submodule (a refused apply leaves the
+repository where it was; git itself refuses a path inside .git). Nothing here makes a network call or sends mail.
 
 A series is the messages of one thread that carry the same `[PATCH ... vN i/n]` version, ordered by i. It is **complete** only when
 patches 1..n are each present exactly once, every message names the same n, n is at most MAX_PATCHES, and nothing names a prerequisite
@@ -26,6 +29,7 @@ import hashlib
 import json
 import os
 import re
+import subprocess
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -186,6 +190,53 @@ def export(root: str, msgid: str, out: str) -> dict:
     return chosen
 
 
+GIT_ENV = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0", "GIT_AUTHOR_NAME": "gal patch list", "GIT_AUTHOR_EMAIL": "list@gal.invalid",
+           "GIT_COMMITTER_NAME": "gal patch list", "GIT_COMMITTER_EMAIL": "list@gal.invalid"}
+
+
+def run_git(repo: str, *args: str) -> subprocess.CompletedProcess:
+    """git in REPO with the repository's hooks switched off, no signing and the list as committer."""
+    return subprocess.run(["git", "-C", repo, "-c", "core.hooksPath=" + os.devnull, "-c", "commit.gpgsign=false", *args], capture_output=True, text=True,
+                          env={**os.environ, **GIT_ENV}, timeout=600)
+
+
+def git(repo: str, *args: str) -> str:
+    run = run_git(repo, *args)
+    if run.returncode:
+        raise SystemExit(f"git {args[0]} failed: {(run.stderr or run.stdout).strip().splitlines()[-1:] or ['']}")
+    return run.stdout
+
+
+def apply_series(series_dir: str, repo: str) -> dict:
+    """The exported series on REPO's HEAD, or a refusal that leaves REPO as it was."""
+    with open(os.path.join(series_dir, "series.json"), encoding="utf-8") as fh:
+        info = json.load(fh)
+    if info.get("kind") != "gal-list-series" or info.get("complete") is not True or not info.get("patches"):
+        raise SystemExit("not applied: series.json is not a complete series")
+    files = ["%04d.mbox" % p["index"] for p in info["patches"]]
+    if sorted(os.listdir(series_dir)) != sorted(files + ["series.json"]):
+        raise SystemExit("not applied: the directory is not exactly series.json and one file for each patch")
+    base = git(repo, "rev-parse", "--verify", "HEAD^{commit}").strip()
+    if git(repo, "status", "--porcelain", "--untracked-files=all").strip():
+        raise SystemExit("not applied: the repository is not clean")
+    if info.get("base_commit") and info["base_commit"] != base:
+        raise SystemExit(f"not applied: the series is based on {info['base_commit'][:12]} and the repository is at {base[:12]}: the author must rebase")
+    run = run_git(repo, "am", "--patch-format=mboxrd", "--keep-cr", "--no-3way", *[os.path.join(os.path.abspath(series_dir), f) for f in files])
+    if run.returncode:
+        run_git(repo, "am", "--abort")
+        run_git(repo, "reset", "-q", "--hard", base)
+        raise SystemExit("not applied: git am refused: " + ((run.stderr or run.stdout).strip().splitlines() or [""])[-1])
+    head = git(repo, "rev-parse", "HEAD").strip()
+    count = len(git(repo, "rev-list", f"{base}..{head}").split())
+    raw = git(repo, "diff", "--raw", "-z", "--no-renames", base, head).split("\0")
+    changes = [(raw[i].split(), raw[i + 1]) for i in range(0, len(raw) - 1, 2) if raw[i].startswith(":")]   # (old mode, new mode, ...), path
+    if count != info["total"] or any(m[0] in (":120000", ":160000") or m[1] in ("120000", "160000") for m, path in changes):
+        run_git(repo, "reset", "-q", "--hard", base)
+        raise SystemExit("not applied: the result has the wrong number of commits, a symbolic link or a submodule")
+    return {"base": base, "head": head, "commits": count, "paths": sorted({path for _, path in changes}), "series_digest": info["digest"], "root": info["root"],
+            "cover": info["cover"], "subject": info["subject"], "thread": info["thread"]}
+
+
 def main(argv: list[str]) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("root")
@@ -194,8 +245,12 @@ def main(argv: list[str]) -> int:
     ex = sub.add_parser("export")
     ex.add_argument("msgid")
     ex.add_argument("out")
+    ap_ = sub.add_parser("apply")
+    ap_.add_argument("repo")
     a = ap.parse_args(argv)
-    if a.cmd == "series":
+    if a.cmd == "apply":
+        print(json.dumps(apply_series(a.root, a.repo), sort_keys=True))
+    elif a.cmd == "series":
         for s in assemble(raw_messages(a.root)):
             print(json.dumps(s, sort_keys=True))
     else:

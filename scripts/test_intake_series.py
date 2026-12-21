@@ -7,6 +7,7 @@ of the chain, not of the test.
 import hashlib
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -290,6 +291,129 @@ class RealChain(unittest.TestCase):
             authors = git(work, "log", "--format=%an <%ae>", f"{self.base}..HEAD").decode().split("\n")[:n]
             self.assertEqual(authors, ["Zoë Örn <zoe@example.org>"] * n)
 
+
+
+class ApplySeries(unittest.TestCase):
+    """`apply`: the exported files on a clean repository at the series' base, hooks off, every refusal leaving the repository as it was."""
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.t = self.tmp.name
+        self.repo = os.path.join(self.t, "repo")
+        os.makedirs(self.repo)
+        self.mails = RealChain.build(self, self.repo, ())
+        self.store_root = os.path.join(self.t, "store")
+        self.out = os.path.join(self.t, "export")
+        self.release_and_export(self.mails, self.out)
+        self.work = os.path.join(self.t, "work")
+        git(self.t, "clone", "-q", self.repo, self.work)
+        git(self.work, "checkout", "-q", "--detach", self.base)
+
+    def tearDown(self):
+        self.tmp.cleanup()
+
+    def release_and_export(self, mails, out):
+        store = st.Store(self.store_root, {"Maya": "maya@example.org"})
+        for i, m in enumerate(mails):
+            self.assertEqual(store.receive(m, NOW + i).status, "held")
+            self.assertEqual(store.release(se.Msg(m).msgid, "Maya", NOW + 10 + i).status, "released")
+        info = se.assemble(se.raw_messages(self.store_root))[0]
+        se.export(self.store_root, info["cover"] or info["patches"][0]["msgid"], out)
+        return info
+
+    def head(self):
+        return git(self.work, "rev-parse", "HEAD").decode().strip()
+
+    def test_the_series_applies_and_the_tree_is_the_one_that_was_sent(self):
+        info = se.apply_series(self.out, self.work)
+        self.assertEqual((info["base"], info["commits"]), (self.base, 3))
+        self.assertEqual(git(self.work, "rev-parse", "HEAD^{tree}").decode().strip(), self.head_tree)
+        self.assertEqual(info["head"], self.head())
+        self.assertIn("a.txt", info["paths"])
+        self.assertEqual(git(self.work, "log", "-1", "--format=%cn <%ce>").decode().strip(), "gal patch list <list@gal.invalid>")
+        self.assertEqual(git(self.work, "log", "-1", "--format=%an <%ae>").decode().strip(), "Zoë Örn <zoe@example.org>")
+        self.assertEqual(git(self.work, "status", "--porcelain").decode(), "")
+
+    def test_the_command_line(self):
+        run = subprocess.run([sys.executable, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "intake_series.py"), self.out, "apply", self.work],
+                             capture_output=True, text=True, env={"PATH": os.environ["PATH"], "HOME": self.t})
+        self.assertEqual(run.returncode, 0, run.stderr)
+        self.assertEqual(json.loads(run.stdout)["commits"], 3)
+
+    def refused(self, text, clean=True):
+        before = self.head()
+        with self.assertRaises(SystemExit) as caught:
+            se.apply_series(self.out, self.work)
+        self.assertIn(text, str(caught.exception))
+        self.assertEqual(self.head(), before, "a refusal leaves HEAD where it was")
+        if clean:
+            self.assertEqual(git(self.work, "status", "--porcelain").decode(), "", "a refusal leaves the repository clean")
+
+    def test_a_repository_that_is_not_at_the_base_is_refused(self):
+        with open(os.path.join(self.work, "other.txt"), "w") as fh:
+            fh.write("x\n")
+        git(self.work, "add", "-A")
+        git(self.work, "commit", "-q", "-m", "moved on")
+        self.refused("must rebase")
+
+    def test_a_dirty_repository_is_refused(self):
+        with open(os.path.join(self.work, "stray.txt"), "w") as fh:
+            fh.write("x\n")
+        self.refused("not clean", clean=False)
+        self.assertTrue(os.path.exists(os.path.join(self.work, "stray.txt")), "the person's own file is not touched")
+
+    def test_a_directory_that_is_not_exactly_the_export_is_refused(self):
+        with open(os.path.join(self.out, "extra.txt"), "w") as fh:
+            fh.write("x\n")
+        self.refused("exactly series.json")
+
+    def test_an_incomplete_series_record_is_refused(self):
+        path = os.path.join(self.out, "series.json")
+        info = json.load(open(path))
+        info["complete"] = False
+        json.dump(info, open(path, "w"))
+        self.refused("not a complete series")
+
+    def test_a_patch_that_does_not_apply_is_refused_and_leaves_nothing_behind(self):
+        path = os.path.join(self.out, "0003.mbox")
+        data = open(path, "rb").read()
+        self.assertEqual(data.count(b"\n one\n"), 1)
+        open(path, "wb").write(data.replace(b"\n one\n", b"\n ONE\n"))      # a context line that is not in the file
+        self.refused("git am refused")
+
+    def test_hooks_do_not_run(self):
+        hooks = os.path.join(self.work, ".git", "hooks")
+        os.makedirs(hooks, exist_ok=True)
+        for name in ("applypatch-msg", "pre-applypatch", "post-applypatch", "post-commit", "commit-msg"):
+            with open(os.path.join(hooks, name), "w") as fh:
+                fh.write(f"#!/bin/sh\ntouch {os.path.join(self.t, 'hook-ran')}\nexit 0\n")
+            os.chmod(os.path.join(hooks, name), 0o755)
+        se.apply_series(self.out, self.work)
+        self.assertFalse(os.path.exists(os.path.join(self.t, "hook-ran")), "a hook of the repository ran")
+
+    def test_a_series_that_adds_a_symbolic_link_is_refused(self):
+        os.symlink("a.txt", os.path.join(self.repo, "link"))
+        git(self.repo, "add", "-A")
+        git(self.repo, "commit", "-q", "-m", "Add a link\n\nA link to a file.\n")
+        out = os.path.join(self.t, "format")
+        git(self.repo, "format-patch", "--thread=shallow", f"--base={self.base_of_link}" if hasattr(self, "base_of_link") else f"--base={self.head_oid()}~1", "-o", out, "-1")
+        mails = [read(os.path.join(out, f)) for f in sorted(os.listdir(out))]
+        shutil.rmtree(self.store_root)
+        os.makedirs(self.store_root)
+        link_out = os.path.join(self.t, "export-link")
+        self.release_and_export(mails, link_out)
+        work = os.path.join(self.t, "work-link")
+        git(self.t, "clone", "-q", self.repo, work)
+        git(work, "checkout", "-q", "--detach", git(self.repo, "rev-parse", "HEAD~1").decode().strip())
+        before = git(work, "rev-parse", "HEAD").decode().strip()
+        with self.assertRaises(SystemExit) as caught:
+            se.apply_series(link_out, work)
+        self.assertIn("symbolic link", str(caught.exception))
+        self.assertEqual(git(work, "rev-parse", "HEAD").decode().strip(), before)
+        self.assertFalse(os.path.lexists(os.path.join(work, "link")))
+
+    def head_oid(self):
+        return git(self.repo, "rev-parse", "HEAD").decode().strip()
 
 if __name__ == "__main__":
     unittest.main()
