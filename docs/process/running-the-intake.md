@@ -27,8 +27,37 @@ is held and **flagged**, not dropped: look at it before you release it. A flood 
 ## Who may release
 
 Only a name listed as `M:` in `MAINTAINERS`. An agent prepares, quotes and recommends; it does not release, reply or take down, and no
-step adds a `Signed-off-by:` or `Reviewed-by:` for anyone. The store trusts its operator: `--by NAME` is not authenticated here, so
-releasing is a command a person runs on the store's host.
+step adds a `Signed-off-by:` or `Reviewed-by:` for anyone. `release --by NAME` trusts its operator: the name is not authenticated, so it is
+for a person at the store's own terminal. Everywhere else a message is released by a signed record (next section).
+
+## Releasing by signed record
+
+A maintainer reads a held message, decides, and signs a small record with an SSH key. The host that holds the store checks the signature; nothing
+on the host can sign. The three commands (`ROOT` is the store):
+
+```sh
+python3 -I scripts/intake_release.py ROOT show MSGID                       # the message as it would be published, hidden and control characters shown as [U+XXXX], and what check_patch.py finds
+python3 -I scripts/intake_release.py ROOT record MSGID --by NAME           # the record to sign: this store, this message and the SHA-256 of its held bytes, this name, 24 hours
+ssh-keygen -Y sign -f ~/.ssh/YOUR_RELEASE_KEY -n gal-list-release record   # on the maintainer's own machine; writes record.sig
+python3 -I scripts/intake_release.py ROOT release-signed record record.sig --allowed-signers FILE
+```
+
+`release-signed` releases the message only if all of these hold, and otherwise changes nothing: the record is exactly seven lines of the format; it names
+this store, a message that is still held, and the digest of the held bytes as they are now; `by` is a registered maintainer (`M:`) and a principal of the
+allowed-signers file; `ssh-keygen -Y verify` accepts the signature over exactly these bytes in the namespace `gal-list-release`; and the time is inside the
+record's window (at most 48 hours). A record is used once, because the message is no longer held afterwards. The store writes each release to its
+`release_records` table with the key's fingerprint.
+
+The allowed-signers file holds the maintainer's **public** key, one line per maintainer, restricted to the namespace:
+
+```
+Maya namespaces="gal-list-release" ssh-ed25519 AAAA... maya@example.org
+```
+
+**Keep the key out of an agent's reach.** This check proves that a key signed; it cannot tell a person from a program that can use the key. If the key is
+a plain file, or loaded unlocked in an agent, on a machine an agent can run commands on, an agent could sign. Use a key that needs something it cannot give:
+a passphrase typed for each signature (and not kept in `ssh-agent`), or a hardware key that wants a touch (`ssh-keygen -t ed25519-sk`; add `verify-required`
+to the allowed-signers line to require its PIN as well).
 
 ## From a released series to a tree
 
@@ -62,19 +91,19 @@ must be rewritten with it. This is why nothing is public until a maintainer has 
 
 ## What is built, and what is not
 
-Built and tested, not deployed:
+Built and tested (the poller runs on the mail host since 2026-12-21; the rest is not deployed):
 - `scripts/intake_poll.py` feeds `receive` from a Maildir (`tmp/`, `new/`, `done/`, `dropped/`). It reads at most the size limit of any file, follows no
   link, deletes nothing, and logs a hash of each file name and the outcome, never the text.
 - `scripts/intake_pages.py` renders `list.git` as static pages: an index of threads and one page for each thread. Everything an outsider wrote is escaped
   and stays text: nothing in a message becomes a link, a character that hides or moves text is shown as a marker such as `[U+202E]`, and the pages hold no
   script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
 
+- `scripts/intake_release.py` shows a held message safely, makes the record a maintainer signs, and releases on a valid signature (see "Releasing by signed record"). It holds no key and sends nothing.
 - `scripts/intake_series.py` reads the released messages and finds the patch series in them, complete or not, and exports a complete one as files `git am` applies (see "From a released series to a tree"). It applies nothing and sends nothing.
 - `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`. The mail host runs it (`postfix check` passes) and two test messages, one from a Mac by `git send-email` and one from Gmail, were delivered to its Maildir on 2026-12-20.
 
 Not built, or not deployed (each is a decision for the founder):
-- the poller on the mail host: the host accepts mail for `patches@lists.gal.run` and keeps each message in its Maildir, but nothing there reads the Maildir into the intake yet (a store on the host and `intake_poll.py` on a timer: a release of the host's code);
-- the read-only mirror of `list.git` to a public repository, and the hosting of the pages, a website deploy;
-- release by signed record instead of a name typed by a person at a terminal.
+- `intake_release.py` on the mail host with a maintainer's public key in its allowed-signers file (a release of the host's code, and the maintainer's key to pin);
+- the read-only mirror of `list.git` to a public repository, and the hosting of the pages, a website deploy.
 
 Until they are deployed, nobody is onboarded through this path: the docs promise replies in the public archive, and the archive is not public yet.
