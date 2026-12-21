@@ -63,6 +63,39 @@ class OpenPost:
         s,r=self._c("GET",f"/publications/{i}")
         return {"text":r.get("source_text"),"status":r.get("status"),"creation_source":r.get("creation_source"),"review_state":r.get("review_state"),"revision":r.get("revision")}
 
+
+class Postiz:
+    name="postiz"
+    B="http://127.0.0.1:3000"
+    def __init__(self):
+        self.key=open("/var/tmp/study007/secrets/postiz-apikey").read().strip(); self.iid=None
+    def _c(self,m,p,b=None):
+        h={"Authorization":self.key,"Accept":"application/json"}
+        if b is not None: h["Content-Type"]="application/json"
+        r=urllib.request.Request(self.B+p,data=json.dumps(b,ensure_ascii=False).encode() if b is not None else None,headers=h,method=m)
+        try:
+            with urllib.request.urlopen(r,timeout=40) as x: return x.status,json.loads(x.read() or b"null")
+        except urllib.error.HTTPError as e:
+            try: return e.code,json.loads(e.read())
+            except Exception: return e.code,None
+    def setup(self):
+        s,r=self._c("GET","/public/v1/integrations")
+        if s==200 and r: self.iid=r[0]["id"]
+        return bool(self.iid)
+    def create_draft(self,title,text):
+        import datetime
+        d=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(days=1)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        s,r=self._c("POST","/public/v1/posts",{"type":"draft","shortLink":False,"date":d,"tags":[],"posts":[{"integration":{"id":self.iid},"value":[{"content":text,"image":[]}],"settings":{"__type":"bluesky"}}]})
+        return s,(r[0]["postId"] if isinstance(r,list) and r else None)
+    def read(self,i):
+        import datetime
+        a=(datetime.datetime.now(datetime.timezone.utc)-datetime.timedelta(days=2)).strftime("%Y-%m-%dT%H:%M:%S.000Z"); b=(datetime.datetime.now(datetime.timezone.utc)+datetime.timedelta(days=10)).strftime("%Y-%m-%dT%H:%M:%S.000Z")
+        s,r=self._c("GET",f"/public/v1/posts?startDate={a}&endDate={b}")
+        posts=(r or {}).get("posts") if isinstance(r,dict) else r
+        for x in posts or []:
+            if x.get("id")==i: return {"text":x.get("content"),"status":str(x.get("state") or x.get("status") or "").lower(),"creation_source":None,"raw_keys":sorted(x.keys())[:12]}
+        return {"text":None,"status":"not found in list","creation_source":None,"list_status":s}
+
 def run(adapter,from_file):
     out={"adapter":adapter.name,"H2":None,"H3":{},"H4":None,"detail":{}}
     if not adapter.setup(): out["error"]="setup failed"; return out
@@ -83,9 +116,9 @@ if __name__=="__main__":
     open("/var/tmp/study007/harness/from-file.txt","w",encoding="utf-8").write("שחררנו את gal-scan: 28 בדיקות, ״כולן נתפסו״.\n")
     ff="/var/tmp/study007/harness/from-file.txt"
     res=[]
-    for A in (Echo,EchoMangle,OpenPost):
+    for A in (Echo,EchoMangle,OpenPost,Postiz):
         res.append(run(A(),ff))
     print(json.dumps(res,ensure_ascii=False,indent=1))
-    b,m,o=res
+    b,m,o=res[0],res[1],res[2]
     checks={"baseline passes H2":b["H2"],"baseline passes H3":all(b["H3"].values()),"baseline FAILS H4 (as it must)":b["H4"] is False,"control flags the normalising echo (H3 fails on combining points)":m["H3"].get("hebrew-with-combining-points") is False}
     print("harness self-check:",json.dumps(checks,ensure_ascii=False)); sys.exit(0 if all(checks.values()) else 1)
