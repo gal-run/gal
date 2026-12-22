@@ -1,0 +1,23 @@
+context (T3) & instruction-file & 26 & 0 & 11 & text for the model & always \\
+ & scoped-rule & 12 & 0 & 10 & text for the model & on a condition \\
+ & skill & 26 & 0 & 2 & text for the model; a capability added & by the model \\
+ & command & 25 & 1 & 15 & text for the model & by the user \\
+ & memory & 14 & 2 & 10 & text for the model & -- \\
+ & system-prompt & 14 & 0 & 11 & text for the model & always \\
+\addlinespace
+tools (T2) & mcp-server & 26 & 0 & 2 & a capability added & -- \\
+ & tool-selection & 22 & 0 & 20 & a capability removed & -- \\
+ & lsp-server & 9 & 0 & 6 & a capability added & -- \\
+\addlinespace
+control (T4) & settings-file & 27 & 0 & 13 & a value with precedence & always \\
+ & permission & 25 & 1 & 16 & a decision on an action & -- \\
+ & sandbox & 21 & 2 & 13 & a confinement & always \\
+ & hook & 25 & 0 & 7 & text for the model; a decision on an action & at an event \\
+ & ignore-file & 9 & 0 & 9 & hidden content & -- \\
+ & managed-policy & 20 & 0 & 16 & a value with precedence & -- \\
+\addlinespace
+loop (T1) & subagent & 23 & 2 & 10 & a further loop & by the model \\
+ & mode & 16 & 10 & 12 & a further loop & by the user \\
+ & model-choice & 27 & 0 & 5 & a value with precedence & -- \\
+\addlinespace
+packaging & plugin & 26 & 0 & 7 & a bundle & -- \\

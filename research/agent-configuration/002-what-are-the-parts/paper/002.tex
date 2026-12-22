@@ -1,0 +1,154 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\input{numbers.tex}
+\makeatletter\newcommand{\TableRows}{\@@input tables.tex }\makeatother
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{What Are the Parts of Agent Configuration?\\ \NKinds{} Documented Mechanisms, Nine Effects, Five Triggers}
+\author{GAL Research (question 002)}
+\date{Study of 13 December 2026. Paper of 22 December 2026.}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+Coding agents are configured through instruction files, rules, skills, hooks, permissions and more. Vendors use one name for different things and different names for one thing.
+We read the documentation of \NAgents{} coding agents on one day and coded, for each of \NKinds{} kinds of mechanism, whether a user or an organization can write it.
+Every agent documents both text that its model reads and controls that its harness enforces; the median agent documents \NMedianKinds{} of the \NKinds{} kinds.
+Names agree where an open standard names the mechanism and scatter where none does: \NNamesSkill{} names for skills among \NAgentsSkill{} agents, \NNamesPermission{} for permissions among \NAgentsPermission{}.
+We propose to sort the parts by two properties instead of by name: the \emph{effect}, what an item does to the agent, and the \emph{trigger}, when it reaches the agent. Nine effects and five triggers describe the kinds we found.
+Two coders agreed on the kinds (Cohen's kappa \NKappaYes{}). One coder applied the effects and triggers, and no one has yet coded them independently, so the two properties are a proposal. We read documentation; we did not test behaviour.
+\end{abstract}
+
+\section{Question}
+Question 001 \cite{q001} proposed the name \emph{agent configuration} for everything a person or an organization writes, outside the model's weights and the code of the harness (the program that runs the model and its tools), that changes what an agent reads, what it can do, or what it is allowed to do.
+It split the layer in two: \emph{guidance}, text the model reads and may ignore, and \emph{controls}, values the harness enforces.
+
+Vendors document many more kinds than two. Kiro calls its instruction files \emph{steering}, Devin calls them \emph{rules}, and Copilot calls them \emph{custom instructions}. We ask which of the differences are real: what are the parts of agent configuration, across agents, by what each one does to the agent?
+
+\section{Method}
+\textbf{Reading.} We read the documentation of question 001's \NAgents{} agents on 13 December 2026, between 20:46 and 20:56 UTC: 701 files. Ten agents publish their whole documentation as one file. The other 17 were read through their index and the linked pages on configuration, about 60 pages at most, or through the Markdown files of their repository.
+A script counted a deliberately wide marker for each kind and kept five snippets per kind.
+
+\textbf{Coding.} For each of the \NPairs{} pairs of agent and kind, the codebook asks one thing: does the documentation describe a mechanism of this kind that a user or an organization writes and the agent's harness reads? The codes are \emph{yes}, \emph{built-in} (the agent has it, but the user writes nothing) and \emph{no}.
+
+Coder A is the AI assistant that conducted the study. It searched each agent's whole text before coding \emph{no}, and gave a verbatim quote for each \emph{yes}; a script confirmed that all \NQuotes{} quotes occur in the text that was read.
+Coder B is a separate run of a language model (Claude Sonnet 5.5), which saw only the codebook and the snippets, not coder A's codes.
+
+\textbf{Agreement.} The coders agreed on \NAgreeYes{} of the pairs for \emph{yes} against the rest (Cohen's kappa \NKappaYes{}), and on \NAgreeThree{} over the three codes (\NKappaThree{}).
+The \NDisagreements{} disagreements were settled by reading the vendor's text: \NChanged{} changed coder A's code and \NStood{} did not. Settling needed five rules that the codebook had not stated. They were written after both coders had finished and applied to every agent.
+
+\section{What the documentation shows}
+
+\begin{table}[t]\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}llrrrXl@{}}
+\toprule
+Part & Kind & Yes & Built-in & Names & Effect (proposed) & Trigger (proposed)\\
+\midrule
+\TableRows
+\bottomrule
+\end{tabularx}
+\caption{The \NKinds{} kinds. \emph{Yes} and \emph{Built-in} count agents, of \NAgents{}. \emph{Names} counts the different names the agents use, a rough measure. A dash means that the study states no trigger for the kind.}\label{tab:kinds}
+\end{table}
+
+\textbf{Both halves are universal.} Table~\ref{tab:kinds} gives the counts. All \NBothHalves{} agents document at least one kind of guidance and one kind of control. The median agent documents \NMedianKinds{} of the \NKinds{} kinds, \NMedianGuidance{} of the 6 kinds of guidance and \NMedianControls{} of the 6 kinds of control. The range is \NFewestKinds{} to \NMostKinds{}.
+
+\textbf{Names follow standards.} Where an open standard names the mechanism, vendors use its word: \NNamesSkill{} names for skills among \NAgentsSkill{} agents, and \NNamesServer{} for MCP servers among \NAgentsServer{}.
+Where none does, names scatter: \NNamesPermission{} for permissions among \NAgentsPermission{} agents, \NNamesPolicy{} for managed policy among \NAgentsPolicy{}, and \NNamesTools{} for tool selection among \NAgentsTools{}.
+A standard that names a file does less: the \NAgentsInstruction{} agents with an instruction file use \NNamesInstruction{} names for it.
+
+\textbf{One file, several triggers.} In 12 of the \NAgents{} agents, one kind of file for the model can be started in more than one way. A Kiro steering file is included always, on a file match, automatically from its description, or by name \cite{kiro}. A Devin rule has a \texttt{trigger} field with five values \cite{devin}.
+In Claude Code, commands ``have been merged into skills'' \cite{claude}. In 8 agents, one agent definition serves both as the main conversation and as a subagent. Instruction file, scoped rule, skill and command therefore differ mainly in one property: when the text reaches the model.
+
+\textbf{One name, opposite halves.} Codex \texttt{.rules} files decide whether a shell command runs, asks or is refused \cite{codex}. Devin, Kiro and Antigravity rules are text for the model \cite{devin,kiro,antigravity}. The name does not say which half a file belongs to. What the harness does with it does.
+
+\textbf{A mechanism is often a bundle.} A hook can return text for the model, or refuse an action \cite{claude,gemini}. An agent definition carries a prompt, a tool list and a model, and in two agents permission rules as well \cite{opencode,kilo}.
+
+\textbf{A control holds only where it is consulted.} A \texttt{.geminiignore} file hides paths ``from tools that support this feature'' \cite{gemini}. Mistral Vibe's sensitive patterns for file tools ``don't apply to shell tools'' \cite{vibe}. Being enforced is not the same as being complete.
+
+\section{Proposal: an effect and a trigger}
+Every item of agent configuration that we found does one or more of nine things to the agent, and reaches it in one of five ways. The kinds that vendors document are combinations of the two, with a location and a format.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Effect & Who settles the outcome & Half\\
+\midrule
+Text for the model & the model & guidance\\
+A capability added & the model, which may or may not use it & between the two\\
+A capability removed & the harness & controls\\
+A decision on an action & the harness & controls\\
+A confinement & the operating system, set up by the harness & controls\\
+Hidden content & the harness, for the tools that consult it & controls\\
+A value with precedence & the harness & controls\\
+A further loop & the harness runs it; the model or the user starts it & a container\\
+A bundle & the installer & a container\\
+\bottomrule
+\end{tabularx}
+\caption{The nine effects.}\label{tab:effects}
+\end{table}
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}lXl@{}}
+\toprule
+Trigger & Who starts it & Example\\
+\midrule
+Always & the harness, at the start & an instruction file\\
+On a condition & the harness, when the condition holds & a rule on a path match\\
+At an event & the harness, at a point in the loop & a hook before a tool call\\
+By the model & the model, from a description & a skill\\
+By the user & the user, by name & a slash command\\
+\bottomrule
+\end{tabularx}
+\caption{The five triggers.}\label{tab:triggers}
+\end{table}
+
+With these two properties, an instruction file is text, always. A scoped rule is text, on a condition. A skill is text, and perhaps capabilities, by the model. A command is text, by the user. A subagent is a further loop started by the model, and a mode is a further loop started by the user.
+
+Guidance is then an effect whose outcome the model settles, and a control is an effect that the harness carries out whatever the model writes.
+
+The scheme can fail. A mechanism whose effect is none of the nine would break it. It was drafted on the first six agents. At the 26th, Oh My Pi, we found rules that watch the model's own output \cite{omp}. They fit an existing cell, text on a condition, although the kind of condition was new.
+
+\section{Limits}
+\textbf{The effects and triggers were applied by one coder.} Coder B coded the \NKinds{} kinds, not the effects or the triggers. An independent coding of both is the test this answer most needs. For \NTriggerNotStated{} of the \NKinds{} kinds the study states no trigger, and we leave them open here.
+
+\textbf{Documentation is not behaviour.} We coded what vendors say. Whether the effects happen is for later questions to measure.
+
+\textbf{Both coders were language models.} Coder B also saw less than coder A, so the agreement measures that difference as well as the codebook.
+
+\textbf{Some cases strain the scheme.} A hook runs arbitrary code, and the scheme records only what the harness does with its output. Memory is mostly written by the model, while question 001's definition counts only what a person or an organization writes.
+
+\textbf{The reading has a date and a sample.} Documentation changes monthly. ``Not found'' means not in the text read that day. The \NAgents{} agents are question 001's sample, and 8 of them were included by choice.
+
+\textbf{Other schemes are reasonable.} Galster et al.\ sort configuration by mechanism \cite{galster}. De Macedo sorts the harness by part \cite{macedo}, and we keep those parts as the grouping of Table~\ref{tab:kinds}.
+
+\section{What follows}
+Two items with the same effect combine in one of a few ways: texts are joined and the model settles a conflict, values have an order of precedence, and decisions combine by a rule. Question 003 can therefore ask how items combine per effect, not per vendor.
+A standard for guidance could make the trigger a field of one file format, as Kiro, Devin, Grok Build \cite{grok} and Antigravity \cite{antigravity} already do, instead of defining a separate mechanism for each trigger.
+
+\section{Reproduction}
+The data, codebook and scripts are in \texttt{research/agent-configuration/} at \url{https://github.com/gal-run/gal}. \texttt{002-what-are-the-parts/paper/make\_tables.py check} recomputes Table~\ref{tab:kinds}, the agreement and the counts of kinds, names and settled disagreements from the coded files.
+The vendors' pages are not stored there; their hashes are. The counts of 12 and 8 agents were made by reading and are listed by name in the study's \texttt{README.md}, section 2.3.
+
+\textbf{Correction, 22 December 2026.} The study first said that settling changed 20 of coder A's codes and left 33. Recomputing from the published file gives \NChanged{} and \NStood{}. No code, no agreement figure and no other count changes.
+
+\begin{thebibliography}{99}\small
+\bibitem{q001} GAL Research, ``What is it, and what is it called?'', question 001, December 2026. \url{https://gal.run/research/001}
+\bibitem{galster} M. Galster et al., ``Harness Engineering for Agentic AI Coding Tools: An Exploratory Study'', version 5, 30 June 2026. \href{https://arxiv.org/abs/2602.14690}{arXiv:2602.14690}
+\bibitem{macedo} de Macedo, ``What makes a harness a harness: necessary and sufficient conditions for an agent harness''. \href{https://arxiv.org/abs/2606.10106}{arXiv:2606.10106}
+\bibitem{claude} Claude Code documentation. \url{https://code.claude.com/docs/llms-full.txt}
+\bibitem{codex} OpenAI Codex documentation. \url{https://learn.chatgpt.com/docs/llms-full.txt}
+\bibitem{gemini} Gemini CLI documentation. \url{https://geminicli.com/llms.txt}
+\bibitem{kiro} Kiro documentation. \url{https://kiro.dev/llms.txt}
+\bibitem{devin} Devin Desktop documentation. \url{https://docs.devin.ai/llms-full.txt}
+\bibitem{opencode} OpenCode documentation. \url{https://opencode.ai/docs/llms.txt}
+\bibitem{antigravity} Antigravity CLI documentation. \url{https://antigravity.google/llms.txt}
+\bibitem{grok} Grok Build documentation. \url{https://docs.grok.com/llms.txt}
+\bibitem{vibe} Mistral Vibe documentation. \url{https://docs.mistral.ai/llms/vibe/code/llms-full.txt}
+\bibitem{kilo} Kilo Code documentation. \url{https://kilo.ai/docs/llms.txt}
+\bibitem{omp} Oh My Pi documentation. \url{https://omp.sh/llms-full.txt}
+\end{thebibliography}
+\noindent All vendor documentation was read on 13 December 2026. Text and data: CC BY 4.0.
+\end{document}

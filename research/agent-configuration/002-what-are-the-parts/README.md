@@ -1,6 +1,7 @@
 # 002. What are the parts?
 
-*Question asked 13 December 2026. Answered the same day. Sources: [sources.md](sources.md). Raw data: [data/](data/).*
+*Question asked 13 December 2026. Answered the same day. Sources: [sources.md](sources.md). Raw data: [data/](data/).
+Paper: [paper/002.pdf](paper/002.pdf).*
 
 ## The question
 
@@ -58,8 +59,8 @@ nothing in it is written by the user) or `no` (not found in the documentation re
   recoded the agents already done, and coder B was run again from the start. Its first run, with the earlier codebook,
   is kept: [`data/mechanisms-coder-b-first-run-20261213.tsv`](data/mechanisms-coder-b-first-run-20261213.tsv) (kappa
   0.725).
-- **Settling.** The 53 disagreements were settled by reading the vendor's text. 20 changed coder A's code and 33 stood;
-  the reason for each is in the note column of
+- **Settling.** The 53 disagreements were settled by reading the vendor's text. 19 changed coder A's code and 34
+  stood (corrected 22 December 2026: this said 20 and 33); the reason for each is in the note column of
   [`data/mechanisms-coded-20261213.tsv`](data/mechanisms-coded-20261213.tsv). Settling needed five rules that the
   codebook did not state. They were written after both coders had finished, applied to every agent, and added to the
   codebook. One of them shapes section 2.3: a text file that the user can also start by name counts as a command.
@@ -298,7 +299,7 @@ and a bundle are containers: what they hold is guidance or control.
   on a release note rather than a reference page; the note column says so (for example OpenHands' memory).
 - Coder A is the AI assistant that conducted the study. The codebook gained two sentences while coder A coded the
   fourth agent; coder A recoded the agents already done and coder B was run again. Five more rules were written while
-  settling the disagreements, after both coders had finished, and applied to every agent; they changed 20 codes.
+  settling the disagreements, after both coders had finished, and applied to every agent; they changed 19 codes.
 - Coder B saw only the five kept snippets per pair; coder A also searched the whole text. Most disagreements where
   coder A said `yes` and coder B `no` come from that difference, and the agreement figures measure it as well as the
   codebook.
