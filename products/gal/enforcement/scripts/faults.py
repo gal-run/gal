@@ -1,0 +1,88 @@
+#!/usr/bin/env python3
+"""Breaks the code on purpose, one fault at a time, and requires a test to fail each time. Works in a copy.
+
+  python3 -I scripts/faults.py            # needs cargo; about a minute
+"""
+import concurrent.futures as cf
+import os
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+HERE = Path(__file__).resolve().parents[1]
+REPO = HERE.parents[2]
+WORKERS = 4
+FAULTS = [  # file, what it says, what the fault says, the guarantee it breaks
+    ("gate.rs", "code: 2 }", "code: 0 }", "an error refuses"),
+    ("gate.rs", ".unwrap_or_else(|why| vec![why])", ".unwrap_or_default()", "a state it can't read refuses"),
+    ("gate.rs", "workspace.canonicalize()", "Path::new(event[\"cwd\"].as_str().unwrap_or(\".\")).canonicalize()", "the agent can't move the gate"),
+    ("gate.rs", "Ok(done) if done.ok => vec![],", "Ok(_) => vec![],", "a judge can refuse"),
+    ("gate.rs", "if judge.on_error == OnError::Abstain => vec![],", "=> vec![],", "a judge that can't answer refuses"),
+    ("gate.rs", "if regex.is_match(command) {", "if false {", "a forbidden command is refused"),
+    ("gate.rs", "receipt(&root, &doc, \"release\", &decision)?;", "let _ = receipt(&root, &doc, \"release\", &decision);", "no receipt, no permission"),
+    ("gate.rs", "\"rules\": decision.refused_by,", "\"rules\": [],", "a receipt names the rules"),
+    ("gate.rs", "\"document\": doc.sha256,", "\"document\": \"\",", "a receipt names the document"),
+    ("gate.rs", "if !problems.is_empty() {", "if false {", "a document with problems refuses"),
+    ("gate.rs", "        if !found.is_empty() {", "        if found.len() > 1 {", "one breach is enough"),
+    ("claude.rs", "insert(LIMIT.into(), \"0\".into());", "insert(LIMIT.into(), \"8\".into());", "the limit on refusals is lifted"),
+    ("claude.rs", "\"timeout\": seconds(doc)", "\"timeout\": 60", "the hook outlives its checks"),
+    ("claude.rs", "Some(\".claude/**\"), ", "", "the settings are protected"),
+    ("claude.rs", "!implemented(r) || (r.settles == Settles::Order)", "!implemented(r)", "an order rule isn't called enforced"),
+    ("claude.rs", "if !list.contains(&item) {", "if true {", "a second run changes nothing"),
+    ("points.rs", "first(&[Point::End, Point::Host])", "first(&[Point::Call, Point::End, Point::Host])", "files are decided at the release"),
+    ("points.rs", "=> first(&[Point::End]),", "=> first(&[Point::End, Point::Host]),", "the host doesn't see the reply"),
+    ("points.rs", "=> first(&[Point::Process]),", "=> first(&[Point::Call, Point::Process]),", "access needs the process"),
+    ("rules.rs", "if outcome == Outcome::ExactOnceStated {", "if false {", "an unfinished rule is refused"),
+    ("rules.rs", "!seen.insert(&rule.id)", "{ seen.insert(&rule.id); false }", "ids are unique"),
+    ("state.rs", "is_match(reply) == wanted", "is_match(reply) != wanted", "the reply is read the right way round"),
+    ("state.rs", "return Err(format!(\"{path} is a link to a folder, so what it hands over can't be read\"));", "continue;", "a linked folder refuses"),
+    ("state.rs", "if !meta.is_file() {", "if false {", "only regular files are read"),
+    ("state.rs", "String::from_utf8(bytes).map_err(|_| format!(\"{name} isn't UTF-8 text\"))?", "String::from_utf8_lossy(&bytes).into_owned()", "a file it can't read refuses"),
+    ("state.rs", "'*' => out.push_str(\".*\"),", "'*' => out.push_str(\"[^/]*\"),", "* covers folders below"),
+    ("state.rs", "path == \".claude\" ||", "name == \".claude\" ||", "nothing hides in a folder named like the settings"),
+    ("state.rs", "|| path == \".enforce\"", "", "the receipts aren't part of the state"),
+    ("run.rs", "if start.elapsed() >= limit {", "if start.elapsed() >= limit * 40 {", "a check has a time limit"),
+    ("run.rs", "        stop(&mut child);\n        return Err(\"could not run: left", "        return Err(\"could not run: left", "nothing a check started keeps running"),
+]
+
+
+def attempt(crate, fault):
+    name, old, new, guarantee = fault
+    path = crate / "src" / name
+    source = path.read_text(encoding="utf-8")
+    if source.count(old) != 1:
+        return guarantee, f"the fault doesn't fit the code ({source.count(old)} places)"
+    path.write_text(source.replace(old, new), encoding="utf-8")
+    try:
+        run = subprocess.run(["cargo", "test", "--quiet", "--offline"], cwd=crate, capture_output=True, text=True, timeout=600,
+                             env={**os.environ, "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_INCREMENTAL": "0"})
+    finally:
+        path.write_text(source, encoding="utf-8")
+    if run.returncode == 0:
+        return guarantee, "NOT CAUGHT"
+    return guarantee, "caught" if "panicked at" in run.stdout + run.stderr else "didn't compile"
+
+
+def share(faults):
+    """One copy of the crate for each worker, so its dependencies are built once."""
+    with tempfile.TemporaryDirectory(dir=REPO.parent) as temp:
+        crate = Path(temp) / "products/gal/enforcement"
+        shutil.copytree(HERE, crate, ignore=shutil.ignore_patterns("target"))
+        (Path(temp) / "research").symlink_to(REPO / "research")
+        return [attempt(crate, fault) for fault in faults]
+
+
+def main():
+    with cf.ThreadPoolExecutor(WORKERS) as pool:
+        results = [r for part in pool.map(share, [FAULTS[i::WORKERS] for i in range(WORKERS)]) for r in part]
+    for guarantee, result in results:
+        print(f"{result:12} {guarantee}")
+    bad = [r for r in results if r[1] != "caught"]
+    print(f"{len(results) - len(bad)} of {len(results)} faults caught")
+    return bool(bad)
+
+
+if __name__ == "__main__":
+    sys.exit(main())
