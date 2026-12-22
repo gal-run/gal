@@ -1,0 +1,10 @@
+GAL agent configuration — question 001's view of <folder>
+
+Agent configuration (question 001's two halves, from its registry)
+  guidance: 4 files, controls: 2 files
+  Gemini CLI: .gemini/settings.json (controls; listed only, no rule reads it)
+  Found, not coded in 001 (no half): 3 files
+    - .codex/config.toml (codex, config)
+    - .cursor/rules/style.mdc (cursor, rules)
+    - .mcp.json (mcp, mcp)
+  A file listed here is a file the documentation names for that agent; it does not show that the agent loaded or followed it.

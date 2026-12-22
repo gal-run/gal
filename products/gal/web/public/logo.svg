@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" role="img" aria-labelledby="t">
+  <title id="t">The GAL mark: a cyan cube holding a purple cube, with a green layer floating above them</title>
+  <rect width="256" height="256" rx="48" fill="#0e0e11"/>
+  <g transform="translate(128 128) scale(0.4) translate(-599.5 -459)" stroke-linejoin="miter">
+    <path d="M418.5 377 599.5 467.5 599.5 697 418.5 606.5Z" fill="#0e1317"/>
+    <path d="M599.5 467.5 780.5 377 780.5 606.5 599.5 697Z" fill="#0e1519"/>
+    <path d="M485.5 430 599.5 373 713.5 430 599.5 487Z" fill="#241832"/>
+    <path d="M485.5 430 599.5 487 599.5 615.5 485.5 558.5Z" fill="#301e44"/>
+    <path d="M599.5 487 713.5 430 713.5 558.5 599.5 615.5Z" fill="#41265d"/>
+    <path d="M535.609 318.446 418.5 377 418.5 606.5 599.5 697 780.5 606.5 780.5 377 663.391 318.446" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M418.5 377 495.609 415.554" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M780.5 377 703.391 415.554" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M599.5 697 599.5 626" fill="none" stroke="#00c8ff" stroke-width="7"/>
+    <path d="M485.5 430 599.5 373 713.5 430 713.5 558.5 599.5 615.5 485.5 558.5Z M485.5 430 599.5 487 713.5 430 M599.5 487 599.5 615.5" fill="none" stroke="#a855f7" stroke-width="4.5"/>
+    <path d="M480.5 281.5 599.5 222 718.5 281.5 599.5 341Z" fill="none" stroke="#00ff2a" stroke-width="4.5"/>
+  </g>
+</svg>

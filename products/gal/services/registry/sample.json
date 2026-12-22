@@ -1,0 +1,19 @@
+{
+  "name": "security-baseline",
+  "organization": "acme-corp",
+  "sections": [
+    { "kind": "instructions", "label": "AGENTS.md", "items": [
+      { "name": "AGENTS.md", "content": "# Working in this repository\n\n- Never commit secrets, API keys or credentials.\n- Add unit tests with every change.\n- Ask before changing the CI pipeline." } ] },
+    { "kind": "commands", "label": "Commands", "items": [
+      { "name": "review-pr", "content": "# Review a pull request\n\nCheck input validation, test coverage and type safety. Give each finding a severity." },
+      { "name": "commit", "content": "# Commit\n\nWrite a Conventional Commits message: feat, fix, chore or docs." },
+      { "name": "security-check", "content": "# Security check\n\nLook for hard-coded credentials and review the authorization logic." } ] },
+    { "kind": "hooks", "label": "Hooks", "items": [
+      { "name": "before a commit", "content": "npm run lint && npm test" },
+      { "name": "after a tool runs", "content": "./scripts/log-tool-use.sh" } ] },
+    { "kind": "settings", "label": "Settings", "items": [
+      { "name": "permissions", "content": "{\n  \"permissions\": {\n    \"allow\": [\"Read\", \"Edit\"],\n    \"deny\": [\"WebFetch\"]\n  }\n}" } ] },
+    { "kind": "subagents", "label": "Subagents", "items": [
+      { "name": "code-reviewer", "content": "Reviews changes for authentication, input validation and data exposure." } ] }
+  ]
+}
