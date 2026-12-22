@@ -1,0 +1,138 @@
+# Running the intake (for maintainers)
+
+What happens to a patch between an outsider's mail and the public list. If you are sending a patch, you do not need this page: read
+[sending-a-patch.md](sending-a-patch.md).
+
+## The path
+
+1. A message arrives at `patches@lists.gal.run`. `scripts/intake_store.py ROOT receive` reads it on standard input and either **holds** it or
+   **drops** it with one reason. A held message is the exact bytes received, in a private repository (`held.git`). Nothing is public.
+2. A maintainer reads it. `held` lists what waits, and under each patch what `scripts/check_patch.py` finds in the text that would be
+   published (advice, never a condition of release); `scripts/get_maintainer.py` says who covers it. The maintainer **releases** it, **replies**, or **discards** it.
+3. A released message goes to the public list (`list.git`) as a normalised plain-text copy: the same words in UTF-8 under a fixed set of
+   headers (`Message-ID`, `From`, `Date`, `Subject`, `In-Reply-To`, `References`, `X-Received`). No HTML, no attachment, no other header
+   and no trailer reaches the list. A reply waits for its parent: a message that answers something not yet on the list cannot be released.
+4. A maintainer's reply is published at once, threaded under the message it answers. The outsider reads the answer on the list; nothing
+   is mailed to them. Nothing in this directory sends e-mail.
+
+## What is dropped, and why
+
+Too big (1 MiB), a NUL byte, headers too large or too many, no Message-ID or more than one, a Message-ID that is not `<local@domain>`, no
+sender address, HTML alone, any attachment other than plain text (a PGP signature part is ignored), more
+than 8 parts or 4 levels of nesting, an encoding the bytes do not follow, an empty body, a message that cannot be parsed. A mail
+client's HTML alternative is ignored when a plain-text part sits beside it. A message whose text holds invisible or control characters
+is held and **flagged**, not dropped: look at it before you release it. A flood is dropped and counted: 20 a sender an hour, 500 a day,
+2,000 waiting.
+
+## Who may release
+
+Only a name listed as `M:` in `MAINTAINERS`. An agent prepares, quotes and recommends; it does not release, reply or take down, and no
+step adds a `Signed-off-by:` or `Reviewed-by:` for anyone. `release --by NAME` trusts its operator: the name is not authenticated, so it is
+for a person at the store's own terminal. Everywhere else a message is released by a signed record (next section).
+
+## Releasing by signed record
+
+A maintainer reads a held message, decides, and signs a small record with an SSH key. The host that holds the store checks the signature; nothing
+on the host can sign. The three commands (`ROOT` is the store):
+
+```sh
+python3 -I scripts/intake_release.py ROOT show MSGID                       # the message as it would be published, hidden and control characters shown as [U+XXXX], and what check_patch.py finds
+python3 -I scripts/intake_release.py ROOT record MSGID --by NAME           # the record to sign: this store, this message and the SHA-256 of its held bytes, this name, 24 hours
+ssh-keygen -Y sign -f ~/.ssh/YOUR_RELEASE_KEY -n gal-list-release record   # on the maintainer's own machine; writes record.sig
+python3 -I scripts/intake_release.py ROOT release-signed record record.sig --allowed-signers FILE
+```
+
+`release-signed` releases the message only if all of these hold, and otherwise changes nothing: the record is exactly seven lines of the format; it names
+this store, a message that is still held, and the digest of the held bytes as they are now; `by` is a registered maintainer (`M:`) and a principal of the
+allowed-signers file; `ssh-keygen -Y verify` accepts the signature over exactly these bytes in the namespace `gal-list-release`; and the time is inside the
+record's window (at most 48 hours). A record is used once, because the message is no longer held afterwards. The store writes each release to its
+`release_records` table with the key's fingerprint.
+
+**When the store is on a mail host nobody logs in to,** the signed record travels by mail, from the maintainer's own machine, to the list's own address:
+
+```sh
+python3 -I scripts/send_release.py record record.sig --from you@example.org          # prints the mail: read it first
+python3 -I scripts/send_release.py record record.sig --from you@example.org --send   # delivers it to the list's mail host, port 25, no login
+```
+
+The mail is one plain ASCII part: the record exactly as signed, then the armored signature, with the Subject `GAL RELEASE <message id>`. On the host, `scripts/intake_release_poll.py`
+runs before the normal poller, once a minute. Every mail whose Subject starts with `GAL RELEASE` is a release command and **never reaches the normal intake**: it is released if
+`release_signed` accepts it, and otherwise refused. The file moves to `Maildir/release/done` or `Maildir/release/refused`, and `Maildir/release-log.jsonl` gets a line
+(time, a hash of the file name, status, reason, the first 16 characters of the record's digest; never the text). Any other mail is left for the normal poller. A command mail is
+read up to 16 KiB, ignores links, and is single-use like any record. The authority is the signature, not the sender: anyone can mail the list, and only a valid signature by a
+registered maintainer does anything. Send it as plain text: a client that rewraps lines or adds trailing spaces changes the signed bytes, and the release is refused.
+
+The allowed-signers file holds the maintainer's **public** key, one line per maintainer, restricted to the namespace:
+
+```
+Maya namespaces="gal-list-release" ssh-ed25519 AAAA... maya@example.org
+```
+
+**Keep the key out of an agent's reach.** This check proves that a key signed; it cannot tell a person from a program that can use the key. If the key is
+a plain file, or loaded unlocked in an agent, on a machine an agent can run commands on, an agent could sign. Use a key that needs something it cannot give:
+a passphrase typed for each signature (and not kept in `ssh-agent`), or a hardware key that wants a touch (`ssh-keygen -t ed25519-sk`; add `verify-required`
+to the allowed-signers line to require its PIN as well).
+
+**If the key is kept by a service instead** (in a secrets store, used by a tool), the signature proves that the tool signed, not that a person did. That can be right for a small project that wants
+the release to be one command, but then say so, and make the person's decision a recorded fact that the tool checks before it signs: a decision that names this record's digest, made by the
+maintainer, used once, and recent. Keep the secrets store's audit log. The evidence is then the record of the decision and the audit log, not the cryptography.
+
+## From a released series to a tree
+
+A series on the list is the messages of one thread that carry the same `[PATCH ... vN i/n]` version. `scripts/intake_series.py` lists them and says
+whether each is **complete**: patches 1 to n each present exactly once, every message naming the same n, n at most 100, and no prerequisite patches.
+A reply is never a patch, whatever subject it quotes, and a numbered message without a diff is not one either.
+
+```sh
+python3 -I scripts/intake_series.py ROOT series                    # every series, one JSON line each, with its problems
+python3 -I scripts/intake_series.py ROOT export MSGID OUT_DIR      # a complete one: OUT_DIR/0001.mbox ... and series.json
+```
+
+```sh
+python3 -I scripts/intake_series.py OUT_DIR apply REPO   # REPO: a scratch clone, clean, with HEAD at the series' base commit
+```
+
+`apply` does what the commands below do by hand, with the checks built in: it refuses unless the series is complete, the directory is exactly the export, the repository is clean and at the base the
+series names (an author whose series is based on an older commit must rebase), every patch applies, and the result adds no symbolic link or submodule (git itself refuses a path inside `.git`); it runs `git am` with the
+repository's hooks switched off and the list as committer, and a refusal puts the repository back where it was. It prints the base, the new head, the paths and the series' digest and thread.
+
+`export` refuses an incomplete series and creates nothing. Its `series.json` names the base commit (from `git format-patch --base`), every patch
+with its digest, the replies of the thread, and one digest over the patches in order. Apply the files in a scratch clone, on a base you have
+checked, with hooks off, and read the result before anything is pushed:
+
+```sh
+git clone REPO work && git -C work checkout --detach BASE
+git -C work -c core.hooksPath=/dev/null am --patch-format=mboxrd --keep-cr OUT_DIR/0*.mbox
+```
+
+The tests run this chain end to end with the real intake: `git format-patch`, `receive`, `release`, `export`, `git am`. The tree, every commit
+message and every author come back identical, including a message line that starts with `From`, non-ASCII names and text, trailing spaces, a long
+line and CRLF content. What the list shows is a normalised copy (whitespace in a subject is collapsed); that is why the check is on the result.
+
+## Taking a message down
+
+`take-down` publishes a message saying that a maintainer removed it, and flags the original. **The list is append-only: the original
+stays in its history, and so in every mirror, until the repository is rewritten.** That is a founder's decision, because every mirror
+must be rewritten with it. This is why nothing is public until a maintainer has read it: take-down is for what a reader missed.
+
+## What is built, and what is not
+
+Built and tested (the poller runs on the mail host since 2026-12-21; the rest is not deployed):
+- `scripts/intake_poll.py` feeds `receive` from a Maildir (`tmp/`, `new/`, `done/`, `dropped/`). It reads at most the size limit of any file, follows no
+  link, deletes nothing, and logs a hash of each file name and the outcome, never the text.
+- `scripts/intake_pages.py` renders `list.git` as static pages: an index of threads and one page for each thread. Everything an outsider wrote is escaped
+  and stays text: nothing in a message becomes a link, a character that hides or moves text is shown as a marker such as `[U+202E]`, and the pages hold no
+  script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
+
+- `scripts/intake_release.py` shows a held message safely, makes the record a maintainer signs, and releases on a valid signature (see "Releasing by signed record"). It holds no key and sends nothing.
+- `scripts/intake_release_poll.py` and `scripts/send_release.py`: the mail-borne release (see "Releasing by signed record"). The first runs on the host before the normal poller; the second is run by the maintainer.
+- `scripts/intake_series.py` reads the released messages and finds the patch series in them, complete or not, and exports a complete one as files `git am` applies (see "From a released series to a tree"). It applies nothing and sends nothing.
+- `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`. The mail host runs it (`postfix check` passes) and two test messages, one from a Mac by `git send-email` and one from Gmail, were delivered to its Maildir on 2026-12-20.
+
+Deployed (2026-12-21): the pages are served from the mail host by a small web server that only the tunnel connector may reach, and published at https://patches.gal.run/ (a name on the existing
+Cloudflare tunnel; `lists.gal.run` itself carries the MX record, and a CNAME cannot share a name with it). The mail host renders them after each poll, keeps the previous set until the next change, and
+never lets a failed render replace the pages being served; a watch reads whether they are current once a day.
+
+The same pages directory also holds `list.git`, a bare read-only copy of the released list made fit for plain HTTP (`git update-server-info`), so `git clone https://patches.gal.run/list.git` fetches the whole
+record with no server but the static one. It holds the released messages only (the held mail is another repository and is never copied), has no remote, hook or description, and is replaced with the pages in
+one rename. A mirror on another host (a GitHub repository) is not built: a copy there could not be withdrawn.

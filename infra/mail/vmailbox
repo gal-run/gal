@@ -1,0 +1,3 @@
+# The only recipient of the list's mail host. A trailing slash makes the destination a Maildir.
+# After editing: postmap /etc/postfix/vmailbox
+patches@lists.gal.run	Maildir/

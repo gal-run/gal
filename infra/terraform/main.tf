@@ -6,14 +6,20 @@
 # configured by the environment as well (backend.tf). Cost: none (a public repository on the organization's plan).
 #
 # What it makes:
-#   - the repository, public, issues and discussions on (questions and corrections from readers are part of the method),
-#     wiki and projects off, archived (never deleted) if Terraform ever destroys it;
+#   - the repository, public, a read-only copy of GAL VC's gal-run/gal: issues, discussions, wiki and projects off (readers send
+#     questions and corrections to the patch list, CONTRIBUTING.md), archived (never deleted) if Terraform ever destroys it;
 #   - the default branch cannot be deleted or force-pushed, with no bypass;
-#   - secret scanning with push protection, vulnerability alerts and Dependabot security updates on;
+#   - secret scanning with push protection and vulnerability alerts on; Dependabot security updates off, because they open pull
+#     requests and pull requests are off (a maintainer makes the fix from the alert, on GAL VC);
 #   - GitHub Actions off, so no pull request can run code with this repository's credentials; should Actions ever be
 #     turned on, its token is read-only and cannot approve pull requests.
 #
-# Not here, because the provider has no resource for it yet (pull request integrations/terraform-provider-github#2969,
+# Not here, because the provider has no argument for it (integrations/terraform-provider-github v6.13.0): pull requests off.
+# GitHub added the repository setting in February 2026 (REST has_pull_requests, pull_request_creation_policy). It is set by hand in
+# Settings > General > Features > Pull requests, by a maintainer, logged as
+# IAC_EXCEPTION="no provider argument for has_pull_requests (integrations/github v6.13.0)", and bring it here when the provider has it.
+#
+# Also not here, because the provider has no resource for it yet (pull request integrations/terraform-provider-github#2969,
 # open): private vulnerability reporting, turned on on 10 Dec 2026 with
 #   gh api -X PUT repos/gal-run/gal/private-vulnerability-reporting
 # and read back with the same path and no -X. Move it here when the provider supports it.
@@ -55,8 +61,8 @@ resource "github_repository" "research" {
   homepage_url = "https://gal.run"
   visibility   = "public"
 
-  has_issues      = true
-  has_discussions = true
+  has_issues      = false
+  has_discussions = false
   has_projects    = false
   has_wiki        = false
 
@@ -93,7 +99,7 @@ resource "github_repository_vulnerability_alerts" "research" {
 
 resource "github_repository_dependabot_security_updates" "research" {
   repository = github_repository.research.name
-  enabled    = true
+  enabled    = false
 
   depends_on = [github_repository_vulnerability_alerts.research]
 }

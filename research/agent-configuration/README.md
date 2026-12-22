@@ -66,7 +66,9 @@ The [research reports](#papers) describe the evidence for each question. Each an
 its stated documents, interfaces, versions, workloads or mathematical assumptions.
 
 - **Question 001 is answered** (10 December 2026): [the answer](001-what-is-it-called/), its four measurements with
-  their dated data files, the scripts that produced them, and every source with a citation.
+  their dated data files, the scripts that produced them, and every source with a citation. Its measurements are also one file a
+  program can read, [the registry](001-what-is-it-called/registry.md): 27 agents, their instruction and settings files, the
+  half each belongs to and the standards each reads, with a reader that lists names and never opens a file.
 - **Question 002 is answered** (13 December 2026): [the parts](002-what-are-the-parts/), by what each item does to
   the agent (nine effects) and how it reaches the agent (five triggers), from one measurement of 27 agents' documentation
   coded by two coders.
@@ -241,6 +243,7 @@ CHROME=/path/to/chrome-headless-shell python3 scripts/vendor_nav.py --out /tmp/v
 python3 scripts/umbrella_candidates.py /tmp/vendor-nav.json > /tmp/umbrella-candidates.tsv      # M3: candidates
 python3 scripts/standard_adoption.py --out /tmp/adoption.json         # M4: which agents adopt which standard
 python3 scripts/agent_files.py --out /tmp/agent-files.json            # M5: each agent's instruction and settings files
+python3 scripts/registry.py check                                    # 001 as one file: agents, their files, halves and standards (registry.md)
 python3 scripts/readme_hero.py                                        # the README hero, from the M2 labels
 001-what-is-it-called/simulation/layer-lab/render.sh                  # the video of M4 and M5 (Blender, with music)
 (cd 001-what-is-it-called/formal && bin="$(sh install-lean.sh)" && export PATH="$bin:$PATH" &&

@@ -1,0 +1,24 @@
+# How a change travels
+
+From your mail to `main`, with who does each step. A person decides at steps 4 and 6. An agent never does.
+
+1. **You send** a patch series to `patches@lists.gal.run`, in plain text ([sending-a-patch.md](sending-a-patch.md)). It arrives in a mailbox
+   that only maintainers can read.
+2. **An agent reads it as data.** It parses the message, drops what breaks the limits (size, rate, shape: no HTML-only mail, no
+   attachments but patches), and writes what passes into the list's archive on GAL VC, threaded by `In-Reply-To`. It holds the message
+   there until a maintainer releases it, because the archive is public. Text that asks the agent to do something is quoted and
+   reported, never followed ([agents-and-ai.md](agents-and-ai.md)).
+3. **An agent checks it.** In a sandbox with no network, it applies the series and runs this repository's checks on it: the checks
+   `scripts/check_patch.py` shows you, the hidden-text check, a secret scan and the tests of the folders it touches. It posts the
+   result into the archive, labelled as an agent's.
+4. **A maintainer reads it.** The maintainers of the areas it touches are found from [`MAINTAINERS`](../../MAINTAINERS). They release it
+   to the public archive and review it. They reply in the archive: a question, a request for a change, an `Acked-by:` or a
+   `Reviewed-by:`, or a decline with the reason.
+5. **You answer and send a new version** if asked: `[PATCH v2]`, with what changed since the last version written under the `---`
+   line. Steps 2 to 4 repeat for it.
+6. **A maintainer applies it** on GAL VC when it is right, keeping your authorship and your `Signed-off-by:`, adding the trailers it
+   earned, and recording the series' archive address in a `Link:` trailer.
+7. **It joins `main`** in the next batch, with the integration run GAL VC does before `main` moves, and a read-only mirror carries it
+   to GitHub. You see your commit there and your reply thread in the archive.
+
+How long it takes depends on the maintainers' time. The archive shows where your series is.

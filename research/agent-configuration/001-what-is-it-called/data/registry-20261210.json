@@ -1,0 +1,890 @@
+{
+ "schema": 1,
+ "study": "001",
+ "documentation_read": "2026-12-10",
+ "derived_from": {
+  "agent-files-coded-20261210.tsv": "7c39fff725657981771317f5b57fc4c534c136dc59cb1c52ef915ca76d0ce69a",
+  "standard-adoption-coded-20261210.tsv": "f7813053abaaba47050ece8d1c14cea3b4a6c1f82a8f764c0b813a69cebd9e8d"
+ },
+ "halves": {
+  "instruction": "guidance",
+  "settings": "controls"
+ },
+ "standard_codes": {
+  "S": "the documentation describes the agent reading or loading the format",
+  "P": "only when a setting names it",
+  "M": "mentioned, but not as something the agent reads",
+  "N": "not found in the documentation read that day",
+  "null": "no row in the coded table"
+ },
+ "agents": [
+  {
+   "ref": "V1",
+   "id": "claude-code",
+   "name": "Claude Code",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "CLAUDE.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 675
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".claude/settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 257
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V2",
+   "id": "openai-codex",
+   "name": "OpenAI Codex",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 87
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.codex/config.toml",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 37
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V3",
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".github/copilot-instructions.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 8
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.copilot/settings.json",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 3
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V4",
+   "id": "vs-code",
+   "name": "VS Code",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".github/copilot-instructions.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 8
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": true,
+     "mentions": 1
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V5",
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "GEMINI.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 226
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".gemini/settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 31
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "P",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "M"
+   }
+  },
+  {
+   "ref": "V6",
+   "id": "kiro",
+   "name": "Kiro",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".kiro/steering/",
+     "base": "project",
+     "is_dir": true,
+     "generic": false,
+     "mentions": 19
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "managed-settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 2
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V7",
+   "id": "devin-desktop",
+   "name": "Devin Desktop",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".devin/rules/",
+     "base": "project",
+     "is_dir": true,
+     "generic": false,
+     "mentions": 10
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".devin/config.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 26
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V8",
+   "id": "cline",
+   "name": "Cline",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".clinerules/",
+     "base": "project",
+     "is_dir": true,
+     "generic": false,
+     "mentions": 26
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.cline/data/settings/global-settings.json",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 2
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V9",
+   "id": "amp",
+   "name": "Amp",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 22
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".amp/settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 5
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V10",
+   "id": "zed",
+   "name": "Zed",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 8
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".zed/settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 5
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V11",
+   "id": "goose",
+   "name": "goose",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".goosehints",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 29
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.config/goose/config.yaml",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 3
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V12",
+   "id": "opencode",
+   "name": "OpenCode",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 23
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "opencode.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 22
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V13",
+   "id": "factory",
+   "name": "Factory",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 47
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".factory/settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 7
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V14",
+   "id": "antigravity-cli",
+   "name": "Antigravity CLI",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "GEMINI.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 17
+    },
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".agents/rules/",
+     "base": "project",
+     "is_dir": true,
+     "generic": false,
+     "mentions": 14
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.gemini/antigravity-cli/settings.json",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 7
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V15",
+   "id": "grok-build",
+   "name": "Grok Build",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".grok/rules/",
+     "base": "project",
+     "is_dir": true,
+     "generic": false,
+     "mentions": 4
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "config.toml",
+     "base": "project",
+     "is_dir": false,
+     "generic": true,
+     "mentions": 9
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V16",
+   "id": "muse-code",
+   "name": "Muse Code",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 7
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.config/muse/settings.json",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 1
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V17",
+   "id": "deepseek-harness",
+   "name": "DeepSeek Harness",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 11
+    }
+   ],
+   "no_file_of_kind": [
+    "settings"
+   ],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V18",
+   "id": "mistral-vibe",
+   "name": "Mistral Vibe",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 11
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.vibe/config.toml",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 13
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V19",
+   "id": "pi",
+   "name": "Pi",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 7
+    },
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "SYSTEM.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 3
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".pi/settings.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 7
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V20",
+   "id": "zcode",
+   "name": "ZCode",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 14
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".zcode/config.json",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 2
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V21",
+   "id": "kimi-code-cli",
+   "name": "Kimi Code CLI",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 14
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.kimi/config.toml",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 30
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V22",
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "QWEN.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 36
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.qwen/settings.json",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 18
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "M"
+   }
+  },
+  {
+   "ref": "V23",
+   "id": "mini-swe-agent",
+   "name": "mini-swe-agent",
+   "files": [
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "mini.yaml",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 5
+    }
+   ],
+   "no_file_of_kind": [
+    "instruction"
+   ],
+   "standards": {
+    "AGENTS.md": "N",
+    "Agent Skills": "N",
+    "MCP": "N",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V24",
+   "id": "hermes-agent",
+   "name": "Hermes Agent",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".hermes.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": null
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.hermes/config.yaml",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 222
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  },
+  {
+   "ref": "V25",
+   "id": "kilo-code",
+   "name": "Kilo Code",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": ".kilo/rules/",
+     "base": "project",
+     "is_dir": true,
+     "generic": false,
+     "mentions": 30
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "~/.config/kilo/config.json",
+     "base": "home",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 5
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V26",
+   "id": "oh-my-pi",
+   "name": "Oh My Pi",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "RULES.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 12
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": ".omp/config.yml",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 13
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "N"
+   }
+  },
+  {
+   "ref": "V27",
+   "id": "openhands",
+   "name": "OpenHands",
+   "files": [
+    {
+     "kind": "instruction",
+     "half": "guidance",
+     "path": "AGENTS.md",
+     "base": "project",
+     "is_dir": false,
+     "generic": false,
+     "mentions": 38
+    },
+    {
+     "kind": "settings",
+     "half": "controls",
+     "path": "config.toml",
+     "base": "project",
+     "is_dir": false,
+     "generic": true,
+     "mentions": 2
+    }
+   ],
+   "no_file_of_kind": [],
+   "standards": {
+    "AGENTS.md": "S",
+    "Agent Skills": "S",
+    "MCP": "S",
+    "Agent Plugins": "S"
+   }
+  }
+ ]
+}

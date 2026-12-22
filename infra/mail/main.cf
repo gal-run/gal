@@ -1,0 +1,59 @@
+# Postfix for the patch list's own mail host: it receives mail for one address and sends none.
+#
+#   patches@lists.gal.run  ->  /var/lib/gal-lists/Maildir/   (the folder scripts/intake_poll.py reads)
+#
+# One domain, one recipient, one Maildir, delivered by an unprivileged user. The host never relays, and it refuses an unknown recipient while the
+# sender is still connected, so it never writes a bounce to an address a stranger forged. The size limit is the intake's own (scripts/intake_message.py
+# LIMITS["bytes"]), so an oversize message is refused at the door instead of being accepted and dropped later. scripts/test_mail_config.py checks each
+# of these lines against the code and the MAINTAINERS file, and fails if one drifts.
+#
+# Not here: the host's own certificate (the stack that makes the host puts it at the two paths below), its firewall, its DNS records and the
+# Maildir's owner. Those belong to the infrastructure code of the host, not to this public file.
+
+compatibility_level = 3.9
+myhostname = mx.lists.gal.run
+mydomain = lists.gal.run
+myorigin = $mydomain
+mydestination =
+inet_interfaces = all
+inet_protocols = ipv4
+mynetworks = 127.0.0.0/8
+smtpd_banner = $myhostname ESMTP
+biff = no
+append_dot_mydomain = no
+readme_directory = no
+disable_vrfy_command = yes
+
+# One domain, one recipient (the file vmailbox), delivered to one Maildir by one unprivileged user (uid and gid 5025: gal-lists).
+virtual_mailbox_domains = lists.gal.run
+virtual_mailbox_base = /var/lib/gal-lists
+virtual_mailbox_maps = hash:/etc/postfix/vmailbox
+virtual_uid_maps = static:5025
+virtual_gid_maps = static:5025
+virtual_minimum_uid = 1000
+virtual_mailbox_limit = 1073741824
+local_recipient_maps =
+
+# Never relay. Refuse what is not for the list, and any recipient that is not listed, during the SMTP conversation.
+smtpd_helo_required = yes
+smtpd_relay_restrictions = reject_unauth_destination
+smtpd_recipient_restrictions = reject_unauth_destination
+smtpd_reject_unlisted_recipient = yes
+
+# Limits. The size is the intake's (1 MiB); the rates keep one client from filling the Maildir faster than the intake's own limits hold.
+message_size_limit = 1048576
+smtpd_client_connection_count_limit = 10
+smtpd_client_connection_rate_limit = 30
+smtpd_client_message_rate_limit = 30
+smtpd_client_recipient_rate_limit = 30
+
+# This host sends no mail. A delivery failure ends in the error transport, never in a message to someone else.
+relayhost =
+default_transport = error:this host sends no mail
+
+# Encryption is offered, not required: mail servers that cannot do TLS still reach the list, and what they send is public once released.
+smtpd_tls_security_level = may
+smtpd_tls_cert_file = /etc/ssl/gal-lists/fullchain.pem
+smtpd_tls_key_file = /etc/ssl/gal-lists/privkey.pem
+smtpd_tls_protocols = >=TLSv1.2
+smtpd_tls_loglevel = 1
