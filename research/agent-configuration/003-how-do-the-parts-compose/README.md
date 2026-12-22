@@ -1,7 +1,7 @@
 # 003. How do the parts compose?
 
 *Question asked 13 December 2026. Answered 14 December 2026. Sources: [sources.md](sources.md). Raw data: [data/](data/).
-Formal model: [formal/](formal/).*
+Formal model: [formal/](formal/). Paper: [paper/003.pdf](paper/003.pdf).*
 
 ## The question
 

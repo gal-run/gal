@@ -1,0 +1,116 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\input{numbers.tex}
+\makeatletter\newcommand{\TableRows}{\@@input tables.tex }\makeatother
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{How Do the Parts of Agent Configuration Combine?\\ When a Control Holds After Someone Else Adds a Rule}
+\author{GAL Research (question 003)}
+\date{Study of 14 December 2026. Paper of 22 December 2026.}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+A coding agent rarely reads one configuration item of a kind. A user, a project, a plugin and an organization each add instructions, settings, rules and hooks, and none of them sees what the others added.
+We read the documentation of \NAgents{} coding agents on one day and coded, in \NDimensions{} situations where several items apply at once, what it says the agent does with them.
+When an allow rule and a deny rule both match, the strictest wins in \NStrictest{} agents and the order of the rules decides in \NOrderDecides{}. A list set at several scopes is combined in \NMerged{} agents and replaced in \NReplaced{}.
+We propose that the ways of combining fall under two laws. Under a \emph{join}, an added item can only make the outcome stricter, so a control holds whatever is added. Under a \emph{rank} or an order, an added item can undo it, unless the control already sits at the top. Both statements are proved in Lean 4 for the definitions we give.
+We read documentation and ran nothing: which agent follows which law is what its vendor says. In \NSilent{} of the \NPairs{} cases the documentation says nothing.
+\end{abstract}
+
+\section{Question}
+Question 001 \cite{q001} split agent configuration into \emph{guidance}, text the model reads and may ignore, and \emph{controls}, values the harness (the program that runs the model and its tools) enforces. Question 002 \cite{q002} sorted the parts by what each does to the agent and by when it reaches the agent.
+
+Here we ask two things. When several parts of one kind apply at the same time, how does each agent combine them? And which ways of combining let a control hold whatever else is added? The second question matters because several people write the configuration. A security team that denies a command wants to know whether a project's own file can allow it again.
+
+\section{Method}
+\textbf{Reading.} We read the documentation of question 001's \NAgents{} agents on 14 December 2026, between 06:15 and 06:25 UTC: 706 files. Ten agents publish their whole documentation as one file. The other 17 were read through their index and linked pages, or, for three of them, through the Markdown files of their repository.
+For each of \NDimensions{} situations, a script found the places where a word about combining, such as precedence, merged or first match, stands near a word for the parts concerned. It kept six of them per agent and situation.
+
+\textbf{Coding.} For each of the \NPairs{} pairs of agent and situation, the codebook asks: when several parts of this kind apply at once, what does the documentation say the harness does with them? Each situation has two to four codes, and two more for \emph{not documented} and for an agent without the mechanism.
+
+Coder A is the AI assistant that conducted the study. It searched each agent's whole text before coding \emph{not documented}, and gave a verbatim quote for every rule. A script confirmed that all \NQuotes{} quotes occur in the text that was read.
+Coder B is a separate run of a language model (Claude Sonnet 5.5). It saw only the codebook and the six kept places, not coder A's codes.
+
+\textbf{Agreement.} The coders agreed on whether a rule is documented in \NAgreeYes{} of the pairs (Cohen's kappa \NKappaYes{}, which is moderate), and on the exact code in \NAgreeCodes{} (\NKappaCodes{}). The \NDisagreements{} disagreements were settled by reading the vendor's text: \NChanged{} changed coder A's code and \NStood{} did not.
+
+\section{What the documentation says}
+
+\begin{table}[t]\centering\footnotesize
+\begin{tabularx}{\textwidth}{@{}lXrll@{}}
+\toprule
+Situation & What the documentation says happens & Agents & Law & Control holds\\
+\midrule
+\TableRows
+\bottomrule
+\end{tabularx}
+\caption{The \NDimensions{} situations, counted over \NAgents{} agents; agents without the mechanism are left out. \emph{Law} and \emph{Control holds} are our reading (section 4). \emph{Top scope} means that a control holds only when nothing sits above it. A dash means that the study gives no answer. Text is not a control.}\label{tab:rules}
+\end{table}
+
+\textbf{Text is joined, and the model settles conflicts.} \NAllText{} of the \NWithText{} agents with instruction files give the model every file that applies. When two of them disagree, \NStatedText{} agents state which one should win. Both texts still reach the model, so this is an expectation about how the model reads, not something the harness carries out. Claude Code says so: ``If the two conflict, Claude may follow either one'' \cite{claude}. \NTextSilent{} agents say nothing.
+
+\textbf{Decisions follow one of two rules.} \NRulesStated{} agents say what happens when an allow rule and a deny rule both match an action. In \NStrictest{} the strictest wins wherever it was written. Kiro: ``There is no precedence between scopes - the most restrictive effect wins regardless of which scope it came from'' \cite{kiro}.
+In \NOrderDecides{} an order decides. In Amp \cite{amp} and Oh My Pi \cite{omp} the first matching rule wins, in OpenCode \cite{opencode} and Kilo Code \cite{kilo} the last, and in Gemini CLI the rule with the highest priority, a number its writer sets \cite{gemini}.
+
+\textbf{Lists are combined or replaced.} \NMerged{} agents combine a list that is set at several scopes. \NReplaced{} replace the lower list with the higher one. Oh My Pi's troubleshooting table describes the result: ``A list from your global config disappeared in a project'' \cite{omp}.
+
+\textbf{Hooks all run, and most agents stop there.} \NHooksAll{} agents run every hook that matches an event. Only \NHooksBlock{} of them say how the results combine, and in all \NHooksBlock{} the strictest result wins. The other \NHooksUnstated{} do not say what happens when one hook denies and another allows.
+
+\textbf{Values and names have a rank.} \NValues{} agents say which scope wins when a setting is set at several, and in \NNamesOne{} one scope's definition of a shared name is used. An organization's managed settings sit above every other scope in \NManagedAbsolute{} agents, and in \NManagedExceptions{} more with stated exceptions.
+
+\section{Proposal: a join or a rank}
+The ways of combining fall under two laws, with text as a case of its own.
+
+\textbf{A join.} The strictest decision wins, any blocking hook blocks, lists add up. The outcome depends only on which items apply, not on where they sit. An added item can only make it stricter.
+
+\textbf{A rank or an order.} The highest scope's value is used, the first or last matching rule decides, one list replaces another. The outcome depends on where each item sits, and an added item can make it less strict.
+
+One agent can use both. Mistral Vibe denies by the strictest rule, but a project's settings replace the user's \cite{vibe}. What decides whether a control holds is the law of that setting, not the agent.
+
+\textbf{What is proved.} \texttt{formal/Composition.lean} states each law as a definition and proves ten theorems in Lean 4 with Mathlib. For the joins they hold for every set of items: a matching deny stays a deny whatever is added, a blocking hook still blocks, and a combined list keeps every pattern. For the first-match order and for replacement they are counterexamples: one added rule turns a deny into an allow, and a higher list drops a deny that a lower one set. With question 001's result on managed settings, they give the condition:
+
+\begin{quote}
+A control holds whatever else is added when it combines by a join, or when it sits at a rank that nothing added can outrank. Under first match, or under replacement below the top rank, it does not.
+\end{quote}
+
+The theorems rest only on Lean's standard axioms. Five deliberate mutations, each swapping a rule for its opposite, are rejected. The premises are definitions taken from quoted documentation. That an agent follows one of them is a measurement, not a theorem.
+
+\section{Limits}
+\textbf{Documentation is not behaviour.} We ran no agent. One could document the strictest rule and follow the first match. The test this answer most needs is to give each agent two items that conflict, at two scopes, and read the outcome.
+
+\textbf{Much is not documented.} \NTextSilent{} of \NWithText{} agents say nothing about conflicting instructions, \NListsSilent{} of \NAgents{} about lists, \NRulesSilent{} about allow against deny, and \NHooksSilent{} about several hooks. There the law is unknown.
+
+\textbf{The laws are our construction.} The codes were written before the coding, and both coders used them. Both coders were language models, and coder B saw less than coder A, so the agreement measures that difference as well as the codebook.
+
+\textbf{A hook is code.} The result covers a hook's decision, not what else the hook does.
+
+\textbf{A rank is not always weaker.} It holds as well as a join for whoever holds the top scope. The claim is narrower: under a rank, a control holds only against its writer's own scope and those below it.
+
+\textbf{Two effects were not measured.} Sandboxes and ignore files are in the formal model, but not in the reading.
+
+\textbf{The reading has a date and a sample.} Documentation changes monthly. ``Not documented'' means not found in the text read that day. The \NAgents{} agents are question 001's sample.
+
+\section{What follows}
+Moving a rule from one agent to another can keep its text and lose its guarantee: a deny list written for an agent where the strictest rule wins may be undone in one where the first match decides. Question 004, on what is portable, therefore has to carry the law with the item.
+A standard for controls could state, for each one, how it combines, and use a join wherever a control must hold against items that others add.
+
+\section{Reproduction}
+The data, codebook, scripts and proofs are in \texttt{research/agent-configuration/} at \url{https://github.com/gal-run/gal}. \texttt{003-how-do-the-parts-compose/paper/make\_tables.py check} recomputes Table~\ref{tab:rules}, the agreement and every count of agents here from the coded files, and \texttt{scripts/compose.py check} compares the laws with the study's own tables. The vendors' pages are not stored there; their hashes are. The assignment of agents to first or last match is in the coded file's detail column.
+
+\begin{thebibliography}{99}\small
+\bibitem{q001} GAL Research, ``What is it, and what is it called?'', question 001, December 2026. \url{https://gal.run/research/001}
+\bibitem{q002} GAL Research, ``What are the parts?'', question 002, December 2026. \url{https://gal.run/research/002}
+\bibitem{claude} Claude Code documentation. \url{https://code.claude.com/docs/llms-full.txt}
+\bibitem{gemini} Gemini CLI documentation. \url{https://geminicli.com/llms.txt}
+\bibitem{kiro} Kiro documentation. \url{https://kiro.dev/llms.txt}
+\bibitem{amp} Amp documentation. \url{https://ampcode.com/llms.txt}
+\bibitem{opencode} OpenCode documentation. \url{https://opencode.ai/docs/llms.txt}
+\bibitem{vibe} Mistral Vibe documentation. \url{https://docs.mistral.ai/llms/vibe/code/llms-full.txt}
+\bibitem{kilo} Kilo Code documentation. \url{https://kilo.ai/docs/llms.txt}
+\bibitem{omp} Oh My Pi documentation. \url{https://omp.sh/llms-full.txt}
+\end{thebibliography}
+\noindent All vendor documentation was read on 14 December 2026. Text and data: CC BY 4.0.
+\end{document}
