@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ChevronRight } from 'lucide-react'
 import { Unavailable } from '@/components/Unavailable'
-import { getAgents, type Agent } from '@/lib/registry'
+import { getAgents, type Agent, type Rule } from '@/lib/registry'
 
 export const metadata: Metadata = { title: 'Agents' }
 export const dynamic = 'force-dynamic'
@@ -28,10 +28,13 @@ const TOGETHER: Record<string, { when: string; says: Record<string, string> }> =
 }
 const HOLDS = { yes: 'yes', no: 'no', 'top scope': 'only at the top scope' }
 
+/** What the study adds to a rule: that the documentation states it for one part only, or else the documentation's own detail. */
+const narrow = (rule: Rule) => (rule.stated ? `stated ${rule.stated}` : rule.detail)
+
 /** Which rule decides when an allow and a deny both match. Whether a deny also survives a replaced list is the table's to say. */
 function decides(agent: Agent) {
   const rule = agent.rules.find(({ dimension }) => dimension === 'permission-conflict')
-  if (rule) return rule.holds === 'yes' ? 'the strictest rule wins' : 'the order of rules decides'
+  if (rule) return (rule.holds === 'yes' ? 'the strictest rule wins' : 'the order of rules decides') + (rule.stated ? `, stated ${rule.stated}` : '')
   return agent.rules_not_documented.includes('permission-conflict') ? 'allow against deny: not documented' : 'no allow or deny rules'
 }
 
@@ -74,7 +77,7 @@ export default async function Agents() {
           <tbody>
             {agent.rules.map((rule) => <tr key={rule.dimension}>
               <th scope="row">{TOGETHER[rule.dimension].when}</th>
-              <td>{TOGETHER[rule.dimension].says[rule.code]}</td>
+              <td>{TOGETHER[rule.dimension].says[rule.code]}{narrow(rule) && <><br /><small>{narrow(rule)}</small></>}</td>
               <td>{rule.law === 'text' ? 'text is not a control' : rule.holds ? HOLDS[rule.holds] : 'not said'}</td>
             </tr>)}
             {agent.rules_not_documented.map((dimension) => <tr key={dimension}>

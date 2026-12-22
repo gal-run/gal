@@ -86,14 +86,19 @@ test('Agents lists each agent\'s parts under its own names, with what each does 
 test('Agents says what happens when several items apply, and whether a control holds', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
   const html = await page(`${app}/agents`)
-  const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
+  const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)(?:<br\/?><small>([^<]+)<\/small>)?<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
   assert.equal(rows.length, 153)
-  assert.deepEqual(rows.map(([, , holds]) => holds),
+  assert.deepEqual(rows.map(([, , , holds]) => holds),
     registry.agents.flatMap((a) => a.rules.map((r) => ({ yes: 'yes', no: 'no', 'top scope': 'only at the top scope' })[r.holds] ?? (r.law === 'text' ? 'text is not a control' : 'not said'))))
   assert.equal([...html.matchAll(/<td colSpan="2">Not found in the documentation read<\/td>/g)].length, 48)
-  assert.deepEqual(rows.find(([when]) => when.startsWith('An allow')), ['An allow and a deny rule both match', 'the strictest wins', 'yes'])
+  assert.deepEqual(rows.find(([when]) => when.startsWith('An allow')), ['An allow and a deny rule both match', 'the strictest wins', 'deny, then ask, then allow', 'yes'])
+  // a rule that the documentation states for one part only must not read as the agent's rule for everything
+  const narrow = registry.agents.flatMap((a) => a.rules.filter((r) => r.stated).map((r) => `stated ${r.stated}`))
+  assert.deepEqual(rows.map(([, , note]) => note).filter((note) => note?.startsWith('stated ')), narrow)
+  assert.equal(narrow.length, 7)
   const said = [...html.matchAll(/<span class="part">([^<]+)<\/span>/g)].map((m) => m[1])
-  const count = (text) => said.filter((s) => s === text).length
+  const count = (text) => said.filter((s) => s.startsWith(text)).length
+  assert.equal(said.filter((s) => s === 'the strictest rule wins, stated for MCP servers only').length, 1)
   assert.deepEqual([count('the strictest rule wins'), count('the order of rules decides'), count('allow against deny: not documented'), count('no allow or deny rules')], [12, 5, 7, 3])
   assert.match(html, /Nothing was run/)
 })

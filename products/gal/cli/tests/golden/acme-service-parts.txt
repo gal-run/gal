@@ -31,14 +31,14 @@ What each file does (question 002's proposal: an effect and a trigger)
 
 Does a deny hold when someone else adds a rule? (question 003: what the documentation says; nothing was run)
   Claude Code: .claude/settings.json
-    an allow and a deny rule both match: the strictest wins, so a deny holds
+    an allow and a deny rule both match: the strictest wins, so a deny holds (deny, then ask, then allow)
     a list is set at several scopes: the lists are combined, so a deny in one stays
-    several hooks match one event: all run and any block wins, so a block holds
+    several hooks match one event: all run and any block wins, so a block holds (run in parallel; most restrictive permission result applies)
   OpenAI Codex: .codex/config.toml
-    an allow and a deny rule both match: the strictest wins, so a deny holds
+    an allow and a deny rule both match: the strictest wins, so a deny holds (forbidden > prompt > allow)
     a list is set at several scopes: not found in the documentation read
-    several hooks match one event: all run; how their results combine is not stated
+    several hooks match one event: all run; how their results combine is not stated (concurrently)
   Gemini CLI: .gemini/settings.json
-    an allow and a deny rule both match: their order decides, so an added rule can undo a deny
-    a list is set at several scopes: the lists are combined, so a deny in one stays
-    several hooks match one event: all run; how their results combine is not stated
+    an allow and a deny rule both match: their order decides, so an added rule can undo a deny (highest-priority matching rule; tiers admin > user > workspace/extension > default)
+    a list is set at several scopes: the lists are combined, so a deny in one stays (objects merged; arrays concatenated across scopes)
+    several hooks match one event: all run; how their results combine is not stated (group runs sequential or parallel)

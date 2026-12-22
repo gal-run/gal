@@ -13,7 +13,7 @@ use std::sync::OnceLock;
 const RAW: &str = include_str!("../../../../research/agent-configuration/003-how-do-the-parts-compose/data/compose-20261214.json");
 
 /// sha256 of `data/compose-20261214.json`.
-pub const COMPOSE_SHA256: &str = "bc62b4bea035f70435b8663bb336fcb49142f177b28c0a809b99fc449742e856";
+pub const COMPOSE_SHA256: &str = "ef93fdff2422aaca5413c481da402e2c22b8a10b06adf2f2e40c4f05e5c220ac";
 
 /// The kinds of file that hold rules an agent enforces.
 const RULE_FILES: [&str; 3] = ["settings-file", "permission", "hook"];
@@ -57,6 +57,7 @@ struct Agent {
 struct Stated {
     code: String,
     detail: Option<String>,
+    stated: Option<String>,
 }
 
 fn table() -> &'static Table {
@@ -74,6 +75,8 @@ pub struct Rule {
     /// `yes` or `no`: whether a control holds when someone else adds an item. `None` when the study does not say.
     pub holds: Option<String>,
     pub detail: Option<String>,
+    /// Set when the documentation states the rule for one part only, such as "for MCP servers only".
+    pub stated: Option<String>,
 }
 
 /// An agent whose rule files are in the folder.
@@ -95,11 +98,11 @@ pub struct Combinations {
 fn rule(agent: &Agent, dimension: &str) -> Rule {
     let Some(stated) = agent.rules.get(dimension) else {
         let code = if agent.without.iter().any(|d| d == dimension) { "none" } else { "not-documented" };
-        return Rule { dimension: dimension.into(), code: code.into(), law: None, holds: None, detail: None };
+        return Rule { dimension: dimension.into(), code: code.into(), law: None, holds: None, detail: None, stated: None };
     };
     let known = table().dimensions.iter().filter(|d| d.id == dimension).flat_map(|d| &d.codes).find(|c| c.code == stated.code);
     let known = known.expect("every code an agent has is one the table describes");
-    Rule { dimension: dimension.into(), code: stated.code.clone(), law: known.law.clone(), holds: known.holds.clone(), detail: stated.detail.clone() }
+    Rule { dimension: dimension.into(), code: stated.code.clone(), law: known.law.clone(), holds: known.holds.clone(), detail: stated.detail.clone(), stated: stated.stated.clone() }
 }
 
 /// Build the view from question 002's: the agents whose documentation names a rule file found here, in the study's order.
@@ -136,7 +139,9 @@ pub fn render(view: &Combinations) -> Vec<String> {
         let files: Vec<String> = agent.files.iter().map(|f| f.escape_debug().to_string()).collect();
         out.push(format!("  {}: {}", agent.name, files.join(", ")));
         for (rule, (_, question)) in agent.rules.iter().zip(QUESTIONS) {
-            out.push(format!("    {question}: {}", answer(&rule.code)));
+            // a rule stated for one part only must not read as the agent's rule for everything
+            let narrow = rule.stated.as_ref().map(|s| format!("stated {s}")).or_else(|| rule.detail.clone());
+            out.push(format!("    {question}: {}{}", answer(&rule.code), narrow.map(|n| format!(" ({n})")).unwrap_or_default()));
         }
     }
     out
@@ -194,6 +199,16 @@ mod tests {
         let codes = |i: usize| found.agents[i].rules.iter().map(|r| r.code.as_str()).collect::<Vec<_>>();
         assert_eq!((found.agents[0].agent.as_str(), codes(0)), ("openai-codex", vec!["deny-wins", "not-documented", "all-run"]));
         assert_eq!((found.agents[1].agent.as_str(), codes(1)), ("pi", vec!["none", "not-documented", "all-run"]));
+    }
+
+    #[test]
+    fn a_rule_stated_for_one_part_only_says_so() {
+        let stated = |id: &str, dimension: &str| rule(table().agents.iter().find(|a| a.id == id).unwrap(), dimension).stated;
+        assert_eq!(stated("vs-code", "permission-conflict").as_deref(), Some("for MCP servers only"));
+        assert_eq!(stated("claude-code", "permission-conflict"), None);
+        assert_eq!(table().agents.iter().flat_map(|a| a.rules.values()).filter(|r| r.stated.is_some()).count(), 7);
+        let text = render(&view(&[".devin/config.json"])).join("\n");
+        assert!(text.contains("so a deny holds (stated against the default allow)"), "{text}");
     }
 
     #[test]

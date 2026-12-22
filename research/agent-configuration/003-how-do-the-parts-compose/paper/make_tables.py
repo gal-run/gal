@@ -87,6 +87,7 @@ def results() -> tuple[str, str]:
         "HooksAll": n("hook-combination", "all-run") + n("hook-combination", "all-run-any-blocks"), "HooksBlock": n("hook-combination", "all-run-any-blocks"),
         "HooksUnstated": n("hook-combination", "all-run"), "HooksChain": n("hook-combination", "chain"), "HooksSilent": silent["hook-combination"],
         "Values": n("settings-precedence", "ordered") + n("settings-precedence", "partial"), "NamesOne": n("name-collision", "scope-precedence"),
+        "Narrow": sum(bool(r["stated"]) for g in table["agents"] for r in g["rules"].values()),
         "ManagedAbsolute": n("managed-precedence", "absolute"), "ManagedExceptions": n("managed-precedence", "with-exceptions"),
     }
     return "\n".join(lines) + "\n", "".join(f"\\newcommand{{\\N{k}}}{{{v}}}\n" for k, v in numbers.items())

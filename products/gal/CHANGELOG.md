@@ -20,6 +20,7 @@ What [question 003](../../research/agent-configuration/003-how-do-the-parts-comp
 
 - This is what each agent's documentation said on 14 December 2026. Nothing was run: an agent can document one rule and follow another.
 - 48 of the 216 answers were not found in the documentation. The product says so and does not guess.
+- Seven rules are stated for one part only: VS Code's and Amp's rule for allow against deny covers MCP servers only. The report and the screen say so beside the rule.
 - The laws are the study's own construction. Two coders agreed moderately on whether a rule is documented (Cohen's kappa 0.589).
 - `gal scan` opens no file, so it does not know whether you have a rule to undo.
 

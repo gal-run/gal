@@ -176,35 +176,43 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "highest directory down to the working directory"
+     "detail": "highest directory down to the working directory",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "model-settles",
-     "detail": null
+     "detail": null,
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "managed > --settings > .claude/settings.local.json > .claude/settings.json > ~/.claude/settings.json"
+     "detail": "managed > --settings > .claude/settings.local.json > .claude/settings.json > ~/.claude/settings.json",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": null
+     "detail": null,
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny, then ask, then allow"
+     "detail": "deny, then ask, then allow",
+     "stated": null
     },
     "managed-precedence": {
      "code": "with-exceptions",
-     "detail": "a few security-sensitive keys"
+     "detail": "a few security-sensitive keys",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run-any-blocks",
-     "detail": "run in parallel; most restrictive permission result applies"
+     "detail": "run in parallel; most restrictive permission result applies",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "subagents: managed > project > user > plugin (the table)"
+     "detail": "subagents: managed > project > user > plugin (the table)",
+     "stated": null
     }
    },
    "not_documented": [],
@@ -216,31 +224,38 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "global, then project root down to the working directory; one file per directory"
+     "detail": "global, then project root down to the working directory; one file per directory",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "position",
-     "detail": "closer files later in the prompt"
+     "detail": "closer files later in the prompt",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "CLI and --config > project .codex/config.toml (closest wins) > user config.toml > defaults; managed layers above"
+     "detail": "CLI and --config > project .codex/config.toml (closest wins) > user config.toml > defaults; managed layers above",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "forbidden > prompt > allow"
+     "detail": "forbidden > prompt > allow",
+     "stated": null
     },
     "managed-precedence": {
      "code": "with-exceptions",
-     "detail": "requirements absolute; managed config.toml defaults overridable"
+     "detail": "requirements absolute; managed config.toml defaults overridable",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "concurrently"
+     "detail": "concurrently",
+     "stated": null
     },
     "name-collision": {
      "code": "error-or-both",
-     "detail": "skills"
+     "detail": "skills",
+     "stated": null
     }
    },
    "not_documented": [
@@ -254,23 +269,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "most clients combine; GitHub.com provides all relevant instructions"
+     "detail": "most clients combine; GitHub.com provides all relevant instructions",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "GitHub.com only: personal > repository (path-specific, then repository-wide) > organization"
+     "detail": "GitHub.com only: personal > repository (path-specific, then repository-wide) > organization",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "repository defaults over organization team defaults (plugins)"
+     "detail": "repository defaults over organization team defaults (plugins)",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny rules over automatic or saved approvals"
+     "detail": "deny rules over automatic or saved approvals",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "enterprise policy over local settings"
+     "detail": "enterprise policy over local settings",
+     "stated": null
     }
    },
    "not_documented": [
@@ -286,23 +306,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "all folders from the workspace folder up to the repository root"
+     "detail": "all folders from the workspace folder up to the repository root",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "model-settles",
-     "detail": "no precedence; remove the conflicting rule"
+     "detail": "no precedence; remove the conflicting rule",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "MCP: deny rules beat registry membership"
+     "detail": "MCP: deny rules beat registry membership",
+     "stated": "for MCP servers only"
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "organization restrictions over local configuration"
+     "detail": "organization restrictions over local configuration",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "hooks from all sources run together"
+     "detail": "hooks from all sources run together",
+     "stated": null
     }
    },
    "not_documented": [
@@ -318,31 +343,38 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "global, project root, subdirectories"
+     "detail": "global, project root, subdirectories",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "system defaults < user < project < system settings < environment < command line"
+     "detail": "system defaults < user < project < system settings < environment < command line",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "objects merged; arrays concatenated across scopes"
+     "detail": "objects merged; arrays concatenated across scopes",
+     "stated": null
     },
     "permission-conflict": {
      "code": "ordered-match",
-     "detail": "highest-priority matching rule; tiers admin > user > workspace/extension > default"
+     "detail": "highest-priority matching rule; tiers admin > user > workspace/extension > default",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "system settings file"
+     "detail": "system settings file",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "group runs sequential or parallel"
+     "detail": "group runs sequential or parallel",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "workspace > user > extension > built-in skills"
+     "detail": "workspace > user > extension > built-in skills",
+     "stated": null
     }
    },
    "not_documented": [
@@ -356,35 +388,43 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "global and workspace steering, AGENTS.md always included"
+     "detail": "global and workspace steering, AGENTS.md always included",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "workspace steering over global"
+     "detail": "workspace steering over global",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "workspace over global (MCP); effort has its own order"
+     "detail": "workspace over global (MCP); effort has its own order",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "MCP configurations"
+     "detail": "MCP configurations",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny > ask > allow > evaluate, no precedence between scopes"
+     "detail": "deny > ask > allow > evaluate, no precedence between scopes",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "organization controls; locked values"
+     "detail": "organization controls; locked values",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run-any-blocks",
-     "detail": "deny from any hook wins"
+     "detail": "deny from any hook wins",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "workspace agents over global"
+     "detail": "workspace agents over global",
+     "stated": null
     }
    },
    "not_documented": [],
@@ -396,31 +436,38 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "system, workspace and global rules"
+     "detail": "system, workspace and global rules",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "organization > session grants > project local > project > user"
+     "detail": "organization > session grants > project local > project > user",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "permissions merged across levels; MCP servers by name"
+     "detail": "permissions merged across levels; MCP servers by name",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny rules from any scope over the read-only default"
+     "detail": "deny rules from any scope over the read-only default",
+     "stated": "against the default allow"
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "organization settings"
+     "detail": "organization settings",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "collected from all sources"
+     "detail": "collected from all sources",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "workflows: system > workspace > global; MCP: higher level"
+     "detail": "workflows: system > workspace > global; MCP: higher level",
+     "stated": null
     }
    },
    "not_documented": [
@@ -434,23 +481,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "workspace and global rules"
+     "detail": "workspace and global rules",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "workspace over global"
+     "detail": "workspace over global",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "telemetry: environment > remote configuration > defaults"
+     "detail": "telemetry: environment > remote configuration > defaults",
+     "stated": "for telemetry configuration only"
     },
     "managed-precedence": {
      "code": "with-exceptions",
-     "detail": "remote configuration not overridable, but environment variables override dashboard telemetry"
+     "detail": "remote configuration not overridable, but environment variables override dashboard telemetry",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "global skill over project skill"
+     "detail": "global skill over project skill",
+     "stated": null
     }
    },
    "not_documented": [
@@ -467,27 +519,33 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "cwd and parent AGENTS.md always, subtree files on read, user and system files"
+     "detail": "cwd and parent AGENTS.md always, subtree files on read, user and system files",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "local managed-settings.json > workspace document > local settings"
+     "detail": "local managed-settings.json > workspace document > local settings",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "workspace entries first"
+     "detail": "workspace entries first",
+     "stated": null
     },
     "permission-conflict": {
      "code": "ordered-match",
-     "detail": "first matching rule (MCP permissions)"
+     "detail": "first matching rule (MCP permissions)",
+     "stated": "for amp.mcpPermissions"
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "workspace-managed and managed-settings.json values win scalars"
+     "detail": "workspace-managed and managed-settings.json values win scalars",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "plugins: project, system, personal, workspace"
+     "detail": "plugins: project, system, personal, workspace",
+     "stated": null
     }
    },
    "not_documented": [
@@ -502,31 +560,38 @@
    "rules": {
     "instruction-load": {
      "code": "one-wins",
-     "detail": "first matching project file of nine names, plus personal AGENTS.md"
+     "detail": "first matching project file of nine names, plus personal AGENTS.md",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "project over personal"
+     "detail": "project over personal",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "project over user"
+     "detail": "project over user",
+     "stated": null
     },
     "list-merge": {
      "code": "replaced",
-     "detail": "a list in the user's settings replaces the default list"
+     "detail": "a list in the user's settings replaces the default list",
+     "stated": "for language_servers"
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "built-in > always_deny > always_confirm > always_allow"
+     "detail": "built-in > always_deny > always_confirm > always_allow",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "Zed Business enforced data settings"
+     "detail": "Zed Business enforced data settings",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "project-local skill over global"
+     "detail": "project-local skill over global",
+     "stated": null
     }
    },
    "not_documented": [],
@@ -540,15 +605,18 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "global hints plus AGENTS.md and .goosehints at each level"
+     "detail": "global hints plus AGENTS.md and .goosehints at each level",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "local hints over global hints"
+     "detail": "local hints over global hints",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "environment > config file > defaults"
+     "detail": "environment > config file > defaults",
+     "stated": null
     }
    },
    "not_documented": [
@@ -567,31 +635,38 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "system prompt, then instruction files in a stated order; nested AGENTS.md on read"
+     "detail": "system prompt, then instruction files in a stated order; nested AGENTS.md on read",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "global < repository < package < system < managed"
+     "detail": "global < repository < package < system < managed",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "skills arrays combined; MCP server objects replaced by name"
+     "detail": "skills arrays combined; MCP server objects replaced by name",
+     "stated": null
     },
     "permission-conflict": {
      "code": "ordered-match",
-     "detail": "last matching rule wins"
+     "detail": "last matching rule wins",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "managed settings highest"
+     "detail": "managed settings highest",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "retry hooks run in registration order"
+     "detail": "retry hooks run in registration order",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "project over global, nearer over ancestor"
+     "detail": "project over global, nearer over ancestor",
+     "stated": null
     }
    },
    "not_documented": [
@@ -605,35 +680,43 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "root and nested AGENTS.md"
+     "detail": "root and nested AGENTS.md",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "request > nested project > root project > personal"
+     "detail": "request > nested project > root project > personal",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "org > project > user; local files over their level"
+     "detail": "org > project > user; local files over their level",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "user and project arrays combined"
+     "detail": "user and project arrays combined",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "block > deny > allow; other sources' restrictions remain"
+     "detail": "block > deny > allow; other sources' restrictions remain",
+     "stated": null
     },
     "managed-precedence": {
      "code": "with-exceptions",
-     "detail": "org hard controls cap; org defaults user-overridable"
+     "detail": "org hard controls cap; org defaults user-overridable",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run-any-blocks",
-     "detail": "parallel, strongest result wins"
+     "detail": "parallel, strongest result wins",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "project droid over personal"
+     "detail": "project droid over personal",
+     "stated": null
     }
    },
    "not_documented": [],
@@ -645,23 +728,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "workspace rules up to the repository root, plus global"
+     "detail": "workspace rules up to the repository root, plus global",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "permission preset: all projects, overridden per project"
+     "detail": "permission preset: all projects, overridden per project",
+     "stated": "for the permission preset"
     },
     "list-merge": {
      "code": "merged",
-     "detail": "global and workspace MCP servers both run"
+     "detail": "global and workspace MCP servers both run",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny > ask > allow"
+     "detail": "deny > ask > allow",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "personal repository folder > workspace > personal"
+     "detail": "personal repository folder > workspace > personal",
+     "stated": null
     }
    },
    "not_documented": [
@@ -677,23 +765,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "nested AGENTS.md combined with parents; user and team rules"
+     "detail": "nested AGENTS.md combined with parents; user and team rules",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "more specific nested file; team rules over others"
+     "detail": "more specific nested file; team rules over others",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "team over individual and project"
+     "detail": "team over individual and project",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "team settings"
+     "detail": "team settings",
+     "stated": null
     },
     "name-collision": {
      "code": "error-or-both",
-     "detail": "plugins with the same name both load in the editor"
+     "detail": "plugins with the same name both load in the editor",
+     "stated": null
     }
    },
    "not_documented": [
@@ -709,23 +802,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "user rules always; one file per directory level up to .git"
+     "detail": "user rules always; one file per directory level up to .git",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "project over user; deeper over shallower"
+     "detail": "project over user; deeper over shallower",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny over allow whatever the specificity"
+     "detail": "deny over allow whatever the specificity",
+     "stated": null
     },
     "managed-precedence": {
      "code": "with-exceptions",
-     "detail": "managed definitions cannot be replaced; managed config cannot set the token command"
+     "detail": "managed definitions cannot be replaced; managed config cannot set the token command",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "managed > --agents > project > user > plugins > built-in"
+     "detail": "managed > --agents > project > user > plugins > built-in",
+     "stated": null
     }
    },
    "not_documented": [
@@ -741,19 +839,23 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "root AGENTS.md as a prompt section; subtree files injected on touch"
+     "detail": "root AGENTS.md as a prompt section; subtree files injected on touch",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "CLI flag over configured preset"
+     "detail": "CLI flag over configured preset",
+     "stated": null
     },
     "hook-combination": {
      "code": "chain",
-     "detail": "waterfall hooks; a reject is authoritative"
+     "detail": "waterfall hooks; a reject is authoritative",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "nearest layer wins a duplicate skill name"
+     "detail": "nearest layer wins a duplicate skill name",
+     "stated": null
     }
    },
    "not_documented": [
@@ -771,35 +873,43 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "every AGENTS.md from the working directory up to the trusted root"
+     "detail": "every AGENTS.md from the working directory up to the trusted root",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "stated-precedence",
-     "detail": "closest file wins"
+     "detail": "closest file wins",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "admin > agent settings > CLI flags > environment > project > user"
+     "detail": "admin > agent settings > CLI flags > environment > project > user",
+     "stated": null
     },
     "list-merge": {
      "code": "replaced",
-     "detail": "project key replaces user key; a set list replaces defaults"
+     "detail": "project key replaces user key; a set list replaces defaults",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "fixed order: scratchpad, denylist, allowlist, sensitive patterns"
+     "detail": "fixed order: scratchpad, denylist, allowlist, sensitive patterns",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "admin-managed configuration highest"
+     "detail": "admin-managed configuration highest",
+     "stated": null
     },
     "hook-combination": {
      "code": "chain",
-     "detail": "first deny skips remaining hooks"
+     "detail": "first deny skips remaining hooks",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "project plugin > user > built-in; same scope loads neither"
+     "detail": "project plugin > user > built-in; same scope loads neither",
+     "stated": null
     }
    },
    "not_documented": [],
@@ -811,19 +921,23 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "agent directory, working directory and parents"
+     "detail": "agent directory, working directory and parents",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "project over global after a recursive merge"
+     "detail": "project over global after a recursive merge",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "extension handlers in order, later ones see earlier results"
+     "detail": "extension handlers in order, later ones see earlier results",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "file-configured MCP server over an extension's; extension tool over built-in"
+     "detail": "file-configured MCP server over an extension's; extension tool over built-in",
+     "stated": null
     }
    },
    "not_documented": [
@@ -841,23 +955,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "global first, then workspace AGENTS.md"
+     "detail": "global first, then workspace AGENTS.md",
+     "stated": null
     },
     "settings-precedence": {
      "code": "partial",
-     "detail": "workspace over user (MCP servers)"
+     "detail": "workspace over user (MCP servers)",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "MCP servers across user and workspace, workspace wins names"
+     "detail": "MCP servers across user and workspace, workspace wins names",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run-any-blocks",
-     "detail": "user, then workspace, then plugin hooks; deny > ask > allow"
+     "detail": "user, then workspace, then plugin hooks; deny > ask > allow",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "workspace MCP server over user; plugin servers namespaced"
+     "detail": "workspace MCP server over user; plugin servers namespaced",
+     "stated": null
     }
    },
    "not_documented": [
@@ -874,19 +993,23 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "AGENTS.md from the git root down to the working directory"
+     "detail": "AGENTS.md from the git root down to the working directory",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "environment > CLI flags > config file > defaults"
+     "detail": "environment > CLI flags > config file > defaults",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "parallel; failures fail open"
+     "detail": "parallel; failures fail open",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "project > user > extra > built-in"
+     "detail": "project > user > extra > built-in",
+     "stated": null
     }
    },
    "not_documented": [
@@ -904,31 +1027,38 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "user, project and local QWEN.md plus AGENTS.md"
+     "detail": "user, project and local QWEN.md plus AGENTS.md",
+     "stated": null
     },
     "instruction-conflict": {
      "code": "position",
-     "detail": "the local file loads after the shared QWEN.md"
+     "detail": "the local file loads after the shared QWEN.md",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "defaults < system defaults < user < project < system settings < environment < command line"
+     "detail": "defaults < system defaults < user < project < system settings < environment < command line",
+     "stated": null
     },
     "list-merge": {
      "code": "merged",
-     "detail": "permission lists merged across scopes; some tool lists replaced"
+     "detail": "permission lists merged across scopes; some tool lists replaced",
+     "stated": null
     },
     "permission-conflict": {
      "code": "deny-wins",
-     "detail": "deny > ask > allow"
+     "detail": "deny > ask > allow",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "system settings file"
+     "detail": "system settings file",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "project agents > user > extension; MCP objects replaced by precedence"
+     "detail": "project agents > user > extension; MCP objects replaced by precedence",
+     "stated": null
     }
    },
    "not_documented": [
@@ -942,7 +1072,8 @@
    "rules": {
     "settings-precedence": {
      "code": "partial",
-     "detail": "environment over .env file"
+     "detail": "environment over .env file",
+     "stated": null
     }
    },
    "not_documented": [
@@ -963,27 +1094,33 @@
    "rules": {
     "instruction-load": {
      "code": "one-wins",
-     "detail": "one project file type, first match; AGENTS.md hierarchical; SOUL.md always"
+     "detail": "one project file type, first match; AGENTS.md hierarchical; SOUL.md always",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "CLI > config.yaml > .env > defaults"
+     "detail": "CLI > config.yaml > .env > defaults",
+     "stated": null
     },
     "list-merge": {
      "code": "replaced",
-     "detail": "a managed list replaces the agent's"
+     "detail": "a managed list replaces the agent's",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "managed directory pins values"
+     "detail": "managed directory pins values",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run-any-blocks",
-     "detail": "block > approve > no directive, regardless of registration order"
+     "detail": "block > approve > no directive, regardless of registration order",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "user model-provider plugins over bundled; bundled memory providers win"
+     "detail": "user model-provider plugins over bundled; bundled memory providers win",
+     "stated": null
     }
    },
    "not_documented": [
@@ -998,27 +1135,33 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "agent instructions, global and project rules, MCP instructions"
+     "detail": "agent instructions, global and project rules, MCP instructions",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "built-in < global < project < .kilo directory < environment"
+     "detail": "built-in < global < project < .kilo directory < environment",
+     "stated": null
     },
     "permission-conflict": {
      "code": "ordered-match",
-     "detail": "last matching rule wins, config order"
+     "detail": "last matching rule wins, config order",
+     "stated": null
     },
     "managed-precedence": {
      "code": "absolute",
-     "detail": "organization model restrictions"
+     "detail": "organization model restrictions",
+     "stated": null
     },
     "hook-combination": {
      "code": "all-run",
-     "detail": "plugin hooks run sequentially in load order"
+     "detail": "plugin hooks run sequentially in load order",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "same agent name: properties merged by level; custom tool over built-in"
+     "detail": "same agent name: properties merged by level; custom tool over built-in",
+     "stated": null
     }
    },
    "not_documented": [
@@ -1033,23 +1176,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "user level and project level walking up to the repository root"
+     "detail": "user level and project level walking up to the repository root",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "defaults < global < project < --config overlays < environment"
+     "detail": "defaults < global < project < --config overlays < environment",
+     "stated": null
     },
     "list-merge": {
      "code": "replaced",
-     "detail": "a project list replaces the global list; some lists prepend"
+     "detail": "a project list replaces the global list; some lists prepend",
+     "stated": null
     },
     "permission-conflict": {
      "code": "ordered-match",
-     "detail": "first matching bash pattern; higher layers prepended"
+     "detail": "first matching bash pattern; higher layers prepended",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "commands: project wins; prompts: user wins; MCP: first source wins"
+     "detail": "commands: project wins; prompts: user wins; MCP: first source wins",
+     "stated": null
     }
    },
    "not_documented": [
@@ -1066,23 +1214,28 @@
    "rules": {
     "instruction-load": {
      "code": "concatenated",
-     "detail": "AGENTS.md in the memory block plus repository and organization skills in the dynamic context"
+     "detail": "AGENTS.md in the memory block plus repository and organization skills in the dynamic context",
+     "stated": null
     },
     "settings-precedence": {
      "code": "ordered",
-     "detail": "sandbox: explicit choice first, then later sources"
+     "detail": "sandbox: explicit choice first, then later sources",
+     "stated": "for the sandbox image"
     },
     "list-merge": {
      "code": "merged",
-     "detail": "disabled skills: union of member, profile and request"
+     "detail": "disabled skills: union of member, profile and request",
+     "stated": null
     },
     "managed-precedence": {
      "code": "with-exceptions",
-     "detail": "organization minimum; members may only choose stronger"
+     "detail": "organization minimum; members may only choose stronger",
+     "stated": null
     },
     "name-collision": {
      "code": "scope-precedence",
-     "detail": "plugin skills over project skills"
+     "detail": "plugin skills over project skills",
+     "stated": null
     }
    },
    "not_documented": [

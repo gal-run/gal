@@ -6,7 +6,7 @@ export interface AgentFile { path: string; half: Half; base: 'project' | 'home';
 /** effects and trigger are question 002's proposal for the kind; an empty trigger is one the study does not state. */
 export interface Part { kind: string; name: string; effects: string[]; trigger: string }
 /** How the documentation says items that apply together combine (question 003). holds: whether a control survives what someone else adds; null is not said. */
-export interface Rule { dimension: string; code: string; law: string | null; holds: 'yes' | 'no' | 'top scope' | null; detail: string | null }
+export interface Rule { dimension: string; code: string; law: string | null; holds: 'yes' | 'no' | 'top scope' | null; detail: string | null; stated: string | null }
 export interface Agent {
   id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[]
   rules: Rule[]; rules_not_documented: string[]

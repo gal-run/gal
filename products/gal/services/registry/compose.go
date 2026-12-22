@@ -11,7 +11,7 @@ import (
 //go:embed compose.json
 var composeJSON []byte
 
-const composeSHA256 = "bc62b4bea035f70435b8663bb336fcb49142f177b28c0a809b99fc449742e856"
+const composeSHA256 = "ef93fdff2422aaca5413c481da402e2c22b8a10b06adf2f2e40c4f05e5c220ac"
 
 // Code is one way of combining items that question 003 found. Law and Holds are nil where the study gives none: Holds says whether a control
 // survives an item someone else adds ("yes", "no", or "top scope" when only the highest scope that sets it is safe).
@@ -35,6 +35,7 @@ type Combining struct {
 	Rules map[string]struct {
 		Code   string  `json:"code"`
 		Detail *string `json:"detail"`
+		Stated *string `json:"stated"`
 	} `json:"rules"`
 	NotDocumented []string `json:"not_documented"`
 	Without       []string `json:"without"`
@@ -48,11 +49,13 @@ type Compose struct {
 	Agents            []Combining `json:"agents"`
 }
 
-// Rule is one agent's documented way of combining the items of one dimension. Detail is the study's own note.
+// Rule is one agent's documented way of combining the items of one dimension. Detail is the study's own note, and Stated
+// is set when the documentation states the rule for one part only.
 type Rule struct {
 	Dimension string `json:"dimension"`
 	Code
 	Detail *string `json:"detail"`
+	Stated *string `json:"stated"`
 }
 
 func loadCompose(raw []byte) (Compose, error) {
@@ -80,7 +83,7 @@ func addRules(agents []Agent, compose Compose) error {
 			if code < 0 {
 				return fmt.Errorf("%s: question 003 does not describe %s %q", a.ID, d.ID, said.Code)
 			}
-			a.Rules = append(a.Rules, Rule{Dimension: d.ID, Code: d.Codes[code], Detail: said.Detail})
+			a.Rules = append(a.Rules, Rule{Dimension: d.ID, Code: d.Codes[code], Detail: said.Detail, Stated: said.Stated})
 		}
 	}
 	return nil

@@ -29,11 +29,11 @@ What each file does (question 002's proposal: an effect and a trigger)
 
 Does a deny hold when someone else adds a rule? (question 003: what the documentation says; nothing was run)
   Claude Code: .claude/settings.json
-    an allow and a deny rule both match: the strictest wins, so a deny holds
+    an allow and a deny rule both match: the strictest wins, so a deny holds (deny, then ask, then allow)
     a list is set at several scopes: the lists are combined, so a deny in one stays
-    several hooks match one event: all run and any block wins, so a block holds
+    several hooks match one event: all run and any block wins, so a block holds (run in parallel; most restrictive permission result applies)
   Gemini CLI: .gemini/settings.json
-    an allow and a deny rule both match: their order decides, so an added rule can undo a deny
+    an allow and a deny rule both match: their order decides, so an added rule can undo a deny (highest-priority matching rule; tiers admin > user > workspace/extension > default)
     ...
 ```
 
@@ -49,7 +49,7 @@ The third comes from [question 003](../../../research/agent-configuration/003-ho
 - The walk is bounded: depth 8, 5,000 files, and `node_modules`, `.git`, `dist` and `target` are not entered. A symlink to a file inside the folder is listed; a symlink to anything outside it, to a directory, or that does not resolve is skipped. When the file limit ends a walk, the report says the list may be incomplete.
 - The half of a file comes **only** from the registry in `../../../research/agent-configuration/001-what-is-it-called/data/registry-20261210.json`, the study's own file, read at build time (27 agents, 54 files, documentation read 2026-12-10; sha256 `d586fd46fc40e5d9e81358e71dc9d08c755994c4ac824a6f5a4d725262f740f5`, checked by a test). A file the scanner recognises that the registry does not name is reported as *not coded in 001*; it is never given a half.
 - The kind, effect and trigger come **only** from question 002's table, `../../../research/agent-configuration/002-what-are-the-parts/data/parts-20261213.json`, which the study's own script writes from its coded data (sha256 checked by a test). A trigger the study does not state is reported as not stated. A path that fits several kinds is listed with all of them, because the scanner opens no file.
-- How an agent combines rules comes **only** from question 003's table, `../../../research/agent-configuration/003-how-do-the-parts-compose/data/compose-20261214.json`, written and checked the same way. What the documentation does not say is reported as not found, never guessed.
+- How an agent combines rules comes **only** from question 003's table, `../../../research/agent-configuration/003-how-do-the-parts-compose/data/compose-20261214.json`, written and checked the same way. What the documentation does not say is reported as not found, never guessed. A rule that the documentation states for one part only says so: Devin Desktop's deny is stated against the default allow, not against an explicit one.
 - A file listed here is a file an agent's documentation names. It does not show that the agent loaded or followed it, and no rule reads it.
 
 ## Why this much and no more

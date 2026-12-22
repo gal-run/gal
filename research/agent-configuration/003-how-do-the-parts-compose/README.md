@@ -273,6 +273,9 @@ it. Details and how to check it yourself: [formal/README.md](formal/README.md).
 - **Much is undocumented.** 13 of 26 agents say nothing about conflicting instructions, 12 of 27 nothing about lists, 10
   of 25 nothing about how hooks combine. Where the text is silent, the law is unknown, and the formal model cannot say
   whether a control holds there.
+- **Some rules cover one part only.** Seven of the 153 are stated for one kind of item, not for the agent in general. Of
+  the 17 rules on allow against deny, VS Code's and Amp's are stated for MCP servers only, and Devin Desktop's against
+  the default allow, not against an explicit one (V4, V9, V7). The counts in section 2 include them.
 - **The laws are this study's construction.** The codebook's codes were written before coding, from what 002 found,
   and both coders used them. Coder B agreed with coder A on whether a rule is documented with kappa
   0.589, which is moderate; most of the difference comes from the six windows coder B saw (section 1).

@@ -13,6 +13,9 @@ someone else adds an item; for each agent, its code in every dimension and the d
 where only the highest scope that sets it is safe, and null where the study gives no answer: text for the model, a rule the
 documentation does not state, a hook chain, managed settings with exceptions, and two definitions kept side by side.
 
+`stated` is set where the documentation states the rule for one part only ("for MCP servers only"): a reader must not take it
+for the agent's rule in general.
+
 Documentation is not behaviour (section 3.4): nothing was run. Standard library only. Run from research/agent-configuration.
 """
 import collections
@@ -51,6 +54,7 @@ DIMENSIONS = {
         "scope-precedence": ("rank", "top scope", "scope"), "error-or-both": (None, None, "both")}),
 }
 SILENT = "not-documented"
+NARROW = re.compile(r"\bstated ((?:for|against) [^;(]+)")   # how the coded file's note says that a rule covers one part only
 
 
 def build():
@@ -64,8 +68,8 @@ def build():
         elif code.startswith("no-"):
             agent["without"].append(dimension)
         else:
-            detail = row["detail"]
-            agent["rules"][dimension] = {"code": code, "detail": None if detail in ("", "-") else detail}
+            detail, narrow = row["detail"], NARROW.search(row["note"])
+            agent["rules"][dimension] = {"code": code, "detail": None if detail in ("", "-") else detail, "stated": narrow and narrow.group(1).strip()}
     return {
         "question": "003",
         "documentation_read": "2026-12-14",
