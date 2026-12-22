@@ -212,7 +212,7 @@ fn a_check_that_leaves_a_process_behind_refuses() {
 
 #[test]
 fn commands_are_decided_before_they_run() {
-    let work = Work::new("[[rule]]\nid = \"push\"\ntext = \"Never force push.\"\nsettles = \"action\"\nobject = \"commands\"\ncheck = { kind = \"deny-command\", pattern = 'push\\b.*--force' }\n");
+    let work = Work::new("[[rule]]\nid = \"push\"\ntext = \"Never force push.\"\nsettles = \"action\"\nobject = \"commands\"\ncheck = { kind = \"deny-command\", pattern = '^git push\\b.*--force' }\n");
     let call = |tool: &str, command: &str| {
         work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {"command": command}}))
     };
@@ -230,6 +230,10 @@ fn commands_are_decided_before_they_run() {
             json!({"cmd": "git push --force"}),
             json!({"command": ["git", "push", "--force"]}),
             json!({"program": "git", "args": ["push", "--force"]}),
+            json!({"args": ["push", "--force"], "program": "git"}),
+            json!({"args": ["push", "--force"], "folder": "a", "program": "git"}),
+            json!({"program": "git", "action": "push", "flag": "--force"}),
+            json!({"script": ["cd a", "git push --force"]}),
             json!({"steps": [{"run": {"script": "git push --force"}}]}),
         ] {
             assert!(event(tool, input.clone()).stdout.contains("deny"), "{tool} {input}");
@@ -237,7 +241,7 @@ fn commands_are_decided_before_they_run() {
         assert!(allowed(&event(tool, json!({"file_path": "a", "limit": 1}))), "{tool}");
     }
     // A file may say it.
-    assert!(allowed(&event("Write", json!({"file_path": "a", "content": "Never git push --force."}))));
+    assert!(allowed(&event("Write", json!({"file_path": "a", "content": "git push --force"}))));
 }
 
 #[test]

@@ -136,22 +136,39 @@ const NEVER_RUN: [&str; 12] = [
 ];
 
 /// What a tool call may run. Bash says it in one place. Any other tool can name its input as it likes, so every text in it
-/// counts, alone and joined: a program and its arguments may come apart.
+/// counts. A program and its arguments may be two fields, and the agent picks their order: so each two fields count together,
+/// both ways round, and all of them in the order given.
 fn commands(tool: &str, input: &Value) -> Result<Vec<String>, String> {
     if tool == "Bash" {
         return Ok(vec![input["command"].as_str().ok_or("the event has no command that can be read")?.to_owned()]);
     }
-    let mut texts = Vec::new();
-    collect(input, &mut texts);
-    texts.push(texts.join(" "));
+    let (mut texts, mut fields) = (Vec::new(), Vec::new());
+    collect(input, &mut texts, &mut fields);
+    for (i, one) in fields.iter().enumerate() {
+        for (_, other) in fields.iter().enumerate().filter(|(j, _)| *j != i) {
+            texts.push(format!("{one} {other}"));
+        }
+    }
+    texts.push(fields.join(" "));
     Ok(texts)
 }
 
-fn collect(value: &Value, texts: &mut Vec<String>) {
+/// `texts` gets every text. `fields` gets the text of each field, where a list of texts is one: the arguments of a program.
+fn collect(value: &Value, texts: &mut Vec<String>, fields: &mut Vec<String>) {
     match value {
-        Value::String(text) => texts.push(text.clone()),
-        Value::Array(items) => items.iter().for_each(|v| collect(v, texts)),
-        Value::Object(fields) => fields.values().for_each(|v| collect(v, texts)),
+        Value::String(text) => {
+            texts.push(text.clone());
+            fields.push(text.clone());
+        }
+        Value::Array(items) => match items.iter().map(Value::as_str).collect::<Option<Vec<_>>>() {
+            Some(list) => {
+                texts.extend(list.iter().map(|text| text.to_string()));
+                texts.push(list.join(" "));
+                fields.push(list.join(" "));
+            }
+            None => items.iter().for_each(|v| collect(v, texts, fields)),
+        },
+        Value::Object(map) => map.values().for_each(|v| collect(v, texts, fields)),
         _ => {}
     }
 }
