@@ -1,5 +1,5 @@
 // "Rule lab": draws every frame from the time alone, out of runs-20261214.json (as window.RUNS). HyperFrames seeks it with "hf-seek" events.
-// The clock is the music's: 120 beats a minute. 0 s the question; 4 s the ten rules, one a second; 16 s the 10,000 runs; 24 s the proposal.
+// 0 s the question; 4 s the ten rules, one a second; 16 s the 10,000 runs; 24 s the proposal.
 (() => {
   const RUNS = window.RUNS
   const root = document.getElementById('stage'), canvas = document.getElementById('picture'), ctx = canvas.getContext('2d')

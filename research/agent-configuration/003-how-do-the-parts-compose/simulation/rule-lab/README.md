@@ -20,7 +20,7 @@ for each run: under the strictest rule all 10,000 denies hold after ten added ru
 | the counts in the 10,000 runs | the same program. A deny holds under an order with chance 1 in n + 1 after n added rules, and `simulate.py` stops if its counts are not close to that |
 | where a rule sits on an agent's line | its random place in the list, measured from the end that decides: the first match, the last match or the highest priority |
 | "a control holds if the strictest rule wins, or if nothing ranks above it" | the study's proposal, [section 3.3](../../README.md), in shorter words |
-| the ring, its tilt, the stars, the order of the dots, the music's key, chords and drums | illustrative |
+| the ring, its tilt, the stars, the order of the dots, the music | illustrative |
 
 Three things to know before quoting it:
 
@@ -39,6 +39,9 @@ python3 003-how-do-the-parts-compose/simulation/rule-lab/simulate.py check   # t
 ```
 
 [`render.sh`](render.sh) lists what it needs. The frames are drawn by [`scene.js`](scene.js) from the time alone, and
-[HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) steps through them. [`music.py`](music.py) makes the music from the same data and clock.
+[HyperFrames](https://github.com/heygen-com/hyperframes) (Apache-2.0) steps through them.
+
+Music: 'Resonance' by Scott Buckley, released under CC-BY 4.0, www.scottbuckley.com.au. The track is not in this repository. Download it there and pass it as
+`MUSIC=resonance.mp3`; without it the video is silent.
 
 The typeface is JetBrains Mono (SIL OFL). The code is Apache-2.0 and this text, the data and the video are CC BY 4.0, as the rest of the repository is.
