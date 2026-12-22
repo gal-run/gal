@@ -1,0 +1,28 @@
+{
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "linkedin",
+  "threads",
+  "x"
+ ],
+ "posts": 10,
+ "H3b_as_registered": {
+  "bluesky": true,
+  "facebook": true,
+  "linkedin": false,
+  "threads": true,
+  "x": true
+ },
+ "H3b_amended": {
+  "bluesky": true,
+  "facebook": true,
+  "linkedin": true,
+  "threads": true,
+  "x": true
+ },
+ "H3b_holds_as_registered": false,
+ "H3b_holds_amended": true,
+ "H4b_holds": true,
+ "H4c_holds": true
+}

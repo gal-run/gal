@@ -35,3 +35,8 @@ The rule's intent that a person decides before anything is sent also favours it:
 
 1. The real-provider arm for the chosen tool in an environment that can observe outbound calls (H3 and H4 halves).
 2. Whether each platform permits the automated posting we intend (a legal-reading study).
+
+## Added 22 December 2026
+
+The two halves listed above as not measured were measured for OpenPost against a local recorder (`prereg-amendment-2.md`, `prereg-amendment-3.md`, `data/observed-20261222.json`).
+The choice did not change. The current summary is `README.md`.

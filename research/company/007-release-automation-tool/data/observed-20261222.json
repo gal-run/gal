@@ -1,0 +1,173 @@
+{
+ "commit": "fae012c + recorder.patch",
+ "platforms": [
+  "bluesky",
+  "facebook",
+  "linkedin",
+  "threads",
+  "x"
+ ],
+ "wait_seconds": 60,
+ "texts": {
+  "plain": {
+   "create": [
+    200,
+    "draft"
+   ],
+   "writes_before_publish": [],
+   "requests_before_publish": 0,
+   "publish": [
+    200,
+    null
+   ],
+   "writes_after_publish": [
+    "x",
+    "threads",
+    "threads-publish",
+    "facebook",
+    "linkedin",
+    "bluesky"
+   ],
+   "payload": {
+    "x": {
+     "identical": true,
+     "sent": "'\\u05d1-GAL Runtime \\u05e9\\u05d7\\u05e8\\u05e8\\u05e0\\u05d5 \\u05d0\\u05ea gal-scan 0.1.0: \\u05f4\\u05ea\\u05e6\\u05d5\\u05e8\\u05ea \\u05e1\\u05d5\\u05db\\u05df\\u05f4 (agent configuration), 28 \\u05d1\\u05d3\\u05d9\\u05e7\\u05d5\\u05ea, 2026-12-21.'",
+     "control_flags_a_moved_mark": null
+    },
+    "threads": {
+     "identical": true,
+     "sent": "'\\u05d1-GAL Runtime \\u05e9\\u05d7\\u05e8\\u05e8\\u05e0\\u05d5 \\u05d0\\u05ea gal-scan 0.1.0: \\u05f4\\u05ea\\u05e6\\u05d5\\u05e8\\u05ea \\u05e1\\u05d5\\u05db\\u05df\\u05f4 (agent configuration), 28 \\u05d1\\u05d3\\u05d9\\u05e7\\u05d5\\u05ea, 2026-12-21.'",
+     "control_flags_a_moved_mark": null
+    },
+    "facebook": {
+     "identical": true,
+     "sent": "'\\u05d1-GAL Runtime \\u05e9\\u05d7\\u05e8\\u05e8\\u05e0\\u05d5 \\u05d0\\u05ea gal-scan 0.1.0: \\u05f4\\u05ea\\u05e6\\u05d5\\u05e8\\u05ea \\u05e1\\u05d5\\u05db\\u05df\\u05f4 (agent configuration), 28 \\u05d1\\u05d3\\u05d9\\u05e7\\u05d5\\u05ea, 2026-12-21.'",
+     "control_flags_a_moved_mark": null
+    },
+    "linkedin": {
+     "identical": false,
+     "sent": "'\\u05d1-GAL Runtime \\u05e9\\u05d7\\u05e8\\u05e8\\u05e0\\u05d5 \\u05d0\\u05ea gal-scan 0.1.0: \\u05f4\\u05ea\\u05e6\\u05d5\\u05e8\\u05ea \\u05e1\\u05d5\\u05db\\u05df\\u05f4 \\\\(agent configuration\\\\), 28 \\u05d1\\u05d3\\u05d9\\u05e7\\u05d5\\u05ea, 2026-12-21.'",
+     "control_flags_a_moved_mark": null
+    },
+    "bluesky": {
+     "identical": true,
+     "sent": "'\\u05d1-GAL Runtime \\u05e9\\u05d7\\u05e8\\u05e8\\u05e0\\u05d5 \\u05d0\\u05ea gal-scan 0.1.0: \\u05f4\\u05ea\\u05e6\\u05d5\\u05e8\\u05ea \\u05e1\\u05d5\\u05db\\u05df\\u05f4 (agent configuration), 28 \\u05d1\\u05d3\\u05d9\\u05e7\\u05d5\\u05ea, 2026-12-21.'",
+     "control_flags_a_moved_mark": null
+    }
+   },
+   "repeat_same_key": 200,
+   "repeat_new_key": 409,
+   "writes_after_repeat": [],
+   "final": [
+    "published",
+    [
+     [
+      "x",
+      "published",
+      ""
+     ],
+     [
+      "threads",
+      "published",
+      ""
+     ],
+     [
+      "facebook",
+      "published",
+      ""
+     ],
+     [
+      "linkedin",
+      "published",
+      ""
+     ],
+     [
+      "bluesky",
+      "published",
+      ""
+     ]
+    ]
+   ]
+  },
+  "marks": {
+   "create": [
+    200,
+    "draft"
+   ],
+   "writes_before_publish": [],
+   "requests_before_publish": 0,
+   "publish": [
+    200,
+    null
+   ],
+   "writes_after_publish": [
+    "x",
+    "threads",
+    "threads-publish",
+    "facebook",
+    "linkedin",
+    "bluesky"
+   ],
+   "payload": {
+    "x": {
+     "identical": true,
+     "sent": "'\\u05e9\\u05c1\\u05b7\\u05dc\\u05d5\\u05b9\\u05dd cafe\\u0301'",
+     "control_flags_a_moved_mark": true
+    },
+    "threads": {
+     "identical": true,
+     "sent": "'\\u05e9\\u05c1\\u05b7\\u05dc\\u05d5\\u05b9\\u05dd cafe\\u0301'",
+     "control_flags_a_moved_mark": true
+    },
+    "facebook": {
+     "identical": true,
+     "sent": "'\\u05e9\\u05c1\\u05b7\\u05dc\\u05d5\\u05b9\\u05dd cafe\\u0301'",
+     "control_flags_a_moved_mark": true
+    },
+    "linkedin": {
+     "identical": true,
+     "sent": "'\\u05e9\\u05c1\\u05b7\\u05dc\\u05d5\\u05b9\\u05dd cafe\\u0301'",
+     "control_flags_a_moved_mark": true
+    },
+    "bluesky": {
+     "identical": true,
+     "sent": "'\\u05e9\\u05c1\\u05b7\\u05dc\\u05d5\\u05b9\\u05dd cafe\\u0301'",
+     "control_flags_a_moved_mark": true
+    }
+   },
+   "repeat_same_key": 200,
+   "repeat_new_key": 409,
+   "writes_after_repeat": [],
+   "final": [
+    "published",
+    [
+     [
+      "x",
+      "published",
+      ""
+     ],
+     [
+      "threads",
+      "published",
+      ""
+     ],
+     [
+      "facebook",
+      "published",
+      ""
+     ],
+     [
+      "linkedin",
+      "published",
+      ""
+     ],
+     [
+      "bluesky",
+      "published",
+      ""
+     ]
+    ]
+   ]
+  }
+ }
+}

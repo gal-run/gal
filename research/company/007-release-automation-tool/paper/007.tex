@@ -1,0 +1,93 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\input{numbers.tex}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{Which Open-Source Tool Should Publish a Release to Every Platform We Use?\\ A Preregistered Comparison}
+\author{GAL Research (company study 007)}
+\date{22 December 2026}
+\begin{document}
+\sloppy
+\maketitle
+\begin{abstract}
+A software release is announced in many places. We asked whether one self-hosted, open-source tool can take a single text from a script, keep Hebrew intact, and send nothing until a person approves.
+We registered the tests and the decision rule before installing anything. Of six tools, three had an open-source licence and code for all eight of our platforms; two of those could be run.
+Both passed the tests they shared, and the registered tie-break on footprint selected OpenPost. We then recorded what it sends to \ObsPlatforms{} platforms, using a local server in their place.
+It sent nothing before the publish call, exactly \ObsPosts{} posts for two drafts after it, and no duplicate on a repeated call. The text was identical on \ObsStrict{} of \ObsPlatforms{} platforms as registered;
+the fifth, LinkedIn, requires escaping that our test had not allowed for. No real platform was contacted.
+\end{abstract}
+
+\section{Question}
+Is there one self-hosted tool under an open-source licence that can publish a release post, from a script and without a browser, to the platforms we use, keep our Hebrew text intact, and hold everything until a person approves?
+The platforms, fixed before counting, are LinkedIn, Facebook, Instagram, Bluesky, X, Threads, TikTok and YouTube.
+
+\section{Method}
+The hypotheses, controls and decision rule were committed on 21 December 2026, before any candidate was installed. Candidates came from two web searches, used only for names. Phase A read each repository.
+Phase B ran the candidates natively, because the machine has no container runtime; this change was recorded before any result. A harness created drafts through each tool's API and read them back.
+Its controls are an echo service that must pass the storage tests and fail the approval test, and a service that normalises Unicode, which must fail the Hebrew test. The second control was at first blind, because the test string did not change under normalisation; the string was replaced before any tool was judged.
+
+Phase C observed the selected tool. OpenPost refuses proxies, so we built it at the same commit with a four-line patch that connects to a local recorder. The recorder answers for the platforms and keeps every request.
+The tests were committed before this build was made. All accounts and tokens were invented.
+
+\section{Results}
+\textbf{Licence and platforms.} Table~\ref{tab:a} gives phase A. Two lists that named the candidates reported an MIT licence for tools whose repositories carry the AGPL-3.0.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}lXll@{}}
+\toprule
+Tool & Licence & Platforms, of 8 & Meets H1\\
+\midrule
+OpenPost & AGPL-3.0 & 8 & yes\\
+Postiz & AGPL-3.0 & 8 & yes\\
+TryPost & AGPL-3.0 & 8 & yes, not run\\
+Activepieces & MIT with an enterprise part & 6 & not run\\
+Mixpost & AGPL-3.0 & 4 & no\\
+n8n & source-available & 4 & no\\
+\bottomrule
+\end{tabularx}
+\caption{Licence and platform code, counted from each repository on 21 December 2026.}\label{tab:a}
+\end{table}
+
+\textbf{Drafts and Hebrew.} OpenPost and Postiz both created drafts from a script and returned both Hebrew texts byte for byte. TryPost needs a newer PHP than the machine offers and was not run.
+
+\textbf{The choice.} The two are tied on platforms, licence and recency. OpenPost needs Postgres. Postiz needs Postgres, Redis and a Temporal server. The registered rule prefers the smaller footprint. The tools also differ in one way the rule did not score:
+OpenPost's create call always makes a draft, while in Postiz the caller chooses between a draft and immediate publication.
+
+\textbf{What is sent, and when.} Table~\ref{tab:c} gives phase C.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}Xl@{}}
+\toprule
+Test on OpenPost & Result\\
+\midrule
+Requests in the 60 seconds after a draft is created & 0\\
+Posts after the publish call, two drafts on \ObsPlatforms{} platforms & \ObsPosts{}\\
+Posts after the publish call is repeated & 0\\
+Platforms that received the text unchanged, as registered & \ObsStrict{} of \ObsPlatforms{}\\
+The same after undoing LinkedIn's documented escaping (corrected) & \ObsAmended{} of \ObsPlatforms{}\\
+\bottomrule
+\end{tabularx}
+\caption{What the recorder received.}\label{tab:c}
+\end{table}
+
+The one failure is our test's. LinkedIn's documentation requires a backslash before reserved characters such as parentheses, and OpenPost adds it. We corrected the test after seeing this, so the corrected result is not a confirmation.
+We had also registered that such a failure would send Postiz through the same phase. We did not do that: its source applies the same escaping, so the test could not have told the tools apart.
+
+\section{Limits}
+No platform was contacted, so nothing here shows that a post would be accepted. Instagram, TikTok and YouTube, which need media, were not observed, and no post carried media. TryPost and Activepieces were not run and may be as good.
+Credential handling was read from source. The observed build differs from the released one in its connection step. Each platform also has its own conditions for posting through an API; from its documentation, TikTok keeps posts private until an audit and does not accept internal tools, and LinkedIn asks a company to apply (\texttt{platforms.md}).
+
+\section{What follows}
+A release pipeline can hand one text to OpenPost as a draft and leave the publish call to a person. Adopting the tool is a separate decision and a separate release.
+
+\section{Reproduction}
+\texttt{bash check.sh} in \texttt{research/company/007-release-automation-tool/} recomputes the verdicts from the captured requests and runs the tests that must fail when that evidence is changed.
+
+\begin{thebibliography}{9}\small
+\bibitem{} OpenPost, commit \texttt{fae012c} (github.com/getopenpost/openpost); Postiz, commit \texttt{98d02c1} (github.com/gitroomhq/postiz-app).
+\bibitem{} LinkedIn, ``little Text Format'' (learn.microsoft.com, read 22 December 2026).
+\end{thebibliography}
+\end{document}
