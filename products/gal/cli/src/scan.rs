@@ -1,7 +1,8 @@
 //! `gal scan [FOLDER] [--json]`: the agent configuration files a folder holds, each with the half question 001 gives it and the effect and trigger
-//! question 002 gives its kind.
+//! question 002 gives its kind, and what question 003 says happens to a deny when someone else adds a rule.
 //! Read-only: it reads names and sizes and opens no file. No network, nothing written.
 
+use crate::compose::{self, combinations_view, Combinations};
 use crate::parts::{self, parts_view, Parts};
 use crate::registry::{self, configuration_view, Configuration};
 use crate::walk::{walk, Limits, MAX_FILES};
@@ -15,6 +16,8 @@ struct JsonReport<'a> {
     configuration: &'a Configuration,
     #[serde(skip_serializing_if = "Option::is_none")]
     parts: Option<&'a Parts>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    combinations: Option<&'a Combinations>,
     truncated: bool,
 }
 
@@ -26,6 +29,9 @@ public registry; a file the registry does not name is listed as not coded in 001
 
 Then, for each file question 002's table names, what it does (its effect) and when it reaches the agent (its trigger).
 A path can fit several kinds; this opens no file, so it lists them all. Effects and triggers are the study's proposal.
+
+Then, for each agent whose settings, permission or hook file is here, whether its documentation says a deny holds when
+someone else adds a rule (question 003). Nothing was run: this is what the documentation says, not what the agent does.
 
   --json         print the result as JSON (schema 1)
   --halves-only  question 001's two halves and nothing else
@@ -66,14 +72,15 @@ pub fn run(args: Vec<String>) -> i32 {
     };
     let view = configuration_view(&found.files);
     let parts = (!halves_only).then(|| parts_view(&found.files));
+    let combinations = parts.as_ref().map(combinations_view);
     if json {
-        let report = JsonReport { schema: 1, configuration: &view, parts: parts.as_ref(), truncated: found.stopped };
+        let report = JsonReport { schema: 1, configuration: &view, parts: parts.as_ref(), combinations: combinations.as_ref(), truncated: found.stopped };
         println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         return 0;
     }
-    let title = if halves_only { "question 001's view" } else { "the view of questions 001 and 002" };
+    let title = if halves_only { "question 001's view" } else { "the view of questions 001 to 003" };
     println!("GAL agent configuration \u{2014} {title} of {}", folder.display().to_string().escape_debug());
-    let sections = [registry::render(&view), parts.as_ref().map(parts::render).unwrap_or_default()];
+    let sections = [registry::render(&view), parts.as_ref().map(parts::render).unwrap_or_default(), combinations.as_ref().map(compose::render).unwrap_or_default()];
     if sections.iter().all(Vec::is_empty) {
         println!("\nNo agent configuration file found.");
     }

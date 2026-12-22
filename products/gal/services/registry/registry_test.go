@@ -123,6 +123,57 @@ func TestAgentsCarryTheirPartsUnderTheirOwnNames(t *testing.T) {
 	}
 }
 
+func TestComposeIsTheStudysOwnTable(t *testing.T) {
+	study, err := os.ReadFile("../../../../research/agent-configuration/003-how-do-the-parts-compose/data/compose-20261214.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(study, composeJSON) {
+		t.Fatal("compose.json differs from the study's table")
+	}
+	if _, err := loadCompose(append(bytes.Clone(study), ' ')); err == nil {
+		t.Fatal("a changed table was accepted")
+	}
+	var c Compose
+	if code := get(t, "GET", "/v1/compose", &c); code != http.StatusOK || len(c.Dimensions) != 8 || len(c.Agents) != 27 {
+		t.Fatalf("%d: %d dimensions, %d agents", code, len(c.Dimensions), len(c.Agents))
+	}
+}
+
+func TestAgentsCarryHowTheyCombineRules(t *testing.T) {
+	var a Agents
+	get(t, "GET", "/v1/agents", &a)
+	if a.RulesRead != "2026-12-14" {
+		t.Fatalf("read %s", a.RulesRead)
+	}
+	count, stated, silent := map[string]int{}, 0, 0
+	for _, agent := range a.Agents {
+		stated += len(agent.Rules)
+		silent += len(agent.RulesNotDocumented)
+		for _, r := range agent.Rules {
+			holds := "not said"
+			if r.Holds != nil {
+				holds = *r.Holds
+			}
+			count[r.Dimension+" "+holds]++
+		}
+	}
+	// Sections 1 and 2 of the study: 153 documented rules; the strictest rule wins in 12 agents and an order decides in 5; lists merge in 11 and
+	// are replaced in 4; any blocking hook blocks in 5.
+	if stated != 153 || silent != 48 {
+		t.Fatalf("%d rules, %d not documented", stated, silent)
+	}
+	want := map[string]int{"permission-conflict yes": 12, "permission-conflict no": 5, "list-merge yes": 11, "list-merge no": 4, "hook-combination yes": 5, "hook-combination no": 0}
+	for key, n := range want {
+		if count[key] != n {
+			t.Errorf("%s: %d agents, the study says %d", key, count[key], n)
+		}
+	}
+	if err := addRules([]Agent{{ID: "other"}}, Compose{}); err == nil {
+		t.Fatal("an agent missing from question 003's table was accepted")
+	}
+}
+
 func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
 	var g Grouped
 	if code := get(t, "GET", "/v1/configurations/sample", &g); code != http.StatusOK {

@@ -83,6 +83,21 @@ test('Agents lists each agent\'s parts under its own names, with what each does 
   assert.match(html, /were not checked agent by agent/)
 })
 
+test('Agents says what happens when several items apply, and whether a control holds', async () => {
+  const registry = await (await fetch(`${service}/v1/agents`)).json()
+  const html = await page(`${app}/agents`)
+  const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
+  assert.equal(rows.length, 153)
+  assert.deepEqual(rows.map(([, , holds]) => holds),
+    registry.agents.flatMap((a) => a.rules.map((r) => ({ yes: 'yes', no: 'no', 'top scope': 'only at the top scope' })[r.holds] ?? (r.law === 'text' ? 'text is not a control' : 'not said'))))
+  assert.equal([...html.matchAll(/<td colSpan="2">Not found in the documentation read<\/td>/g)].length, 48)
+  assert.deepEqual(rows.find(([when]) => when.startsWith('An allow')), ['An allow and a deny rule both match', 'the strictest wins', 'yes'])
+  const said = [...html.matchAll(/<span class="part">([^<]+)<\/span>/g)].map((m) => m[1])
+  const count = (text) => said.filter((s) => s === text).length
+  assert.deepEqual([count('the strictest rule wins'), count('the order of rules decides'), count('allow against deny: not documented'), count('no allow or deny rules')], [12, 5, 7, 3])
+  assert.match(html, /Nothing was run/)
+})
+
 test('the first page is Configurations, and pages carry a content policy', async () => {
   const response = await fetch(app)
   assert.equal(new URL(response.url).pathname, '/configurations')

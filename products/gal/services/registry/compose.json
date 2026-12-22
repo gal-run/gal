@@ -1,0 +1,1096 @@
+{
+ "question": "003",
+ "documentation_read": "2026-12-14",
+ "source": "data/composition-coded-20261214.tsv",
+ "source_sha256": "e7d7fdf7b8922adc64b6dc1c52471589d14ab335846044dd1afc376db32a15af",
+ "note": "Laws are question 003's construction (section 3.2). What agents document, not what they do: nothing was run. Written by scripts/compose.py; never edited by hand.",
+ "dimensions": [
+  {
+   "id": "instruction-load",
+   "kinds": [
+    "instruction-file",
+    "scoped-rule"
+   ],
+   "codes": [
+    {
+     "code": "concatenated",
+     "law": "text",
+     "holds": null
+    },
+    {
+     "code": "one-wins",
+     "law": "text",
+     "holds": null
+    }
+   ]
+  },
+  {
+   "id": "instruction-conflict",
+   "kinds": [
+    "instruction-file",
+    "scoped-rule"
+   ],
+   "codes": [
+    {
+     "code": "model-settles",
+     "law": "text",
+     "holds": null
+    },
+    {
+     "code": "position",
+     "law": "text",
+     "holds": null
+    },
+    {
+     "code": "stated-precedence",
+     "law": "text",
+     "holds": null
+    }
+   ]
+  },
+  {
+   "id": "settings-precedence",
+   "kinds": [
+    "settings-file"
+   ],
+   "codes": [
+    {
+     "code": "ordered",
+     "law": "rank",
+     "holds": "top scope"
+    },
+    {
+     "code": "partial",
+     "law": "rank",
+     "holds": "top scope"
+    }
+   ]
+  },
+  {
+   "id": "list-merge",
+   "kinds": [
+    "settings-file",
+    "permission",
+    "tool-selection",
+    "mcp-server"
+   ],
+   "codes": [
+    {
+     "code": "merged",
+     "law": "join",
+     "holds": "yes"
+    },
+    {
+     "code": "replaced",
+     "law": "rank",
+     "holds": "no"
+    }
+   ]
+  },
+  {
+   "id": "permission-conflict",
+   "kinds": [
+    "permission"
+   ],
+   "codes": [
+    {
+     "code": "deny-wins",
+     "law": "join",
+     "holds": "yes"
+    },
+    {
+     "code": "ordered-match",
+     "law": "order",
+     "holds": "no"
+    }
+   ]
+  },
+  {
+   "id": "managed-precedence",
+   "kinds": [
+    "managed-policy"
+   ],
+   "codes": [
+    {
+     "code": "absolute",
+     "law": "rank",
+     "holds": "top scope"
+    },
+    {
+     "code": "with-exceptions",
+     "law": "rank",
+     "holds": null
+    }
+   ]
+  },
+  {
+   "id": "hook-combination",
+   "kinds": [
+    "hook"
+   ],
+   "codes": [
+    {
+     "code": "all-run-any-blocks",
+     "law": "join",
+     "holds": "yes"
+    },
+    {
+     "code": "all-run",
+     "law": null,
+     "holds": null
+    },
+    {
+     "code": "chain",
+     "law": "chain",
+     "holds": null
+    }
+   ]
+  },
+  {
+   "id": "name-collision",
+   "kinds": [
+    "skill",
+    "command",
+    "subagent",
+    "mcp-server",
+    "plugin"
+   ],
+   "codes": [
+    {
+     "code": "scope-precedence",
+     "law": "rank",
+     "holds": "top scope"
+    },
+    {
+     "code": "error-or-both",
+     "law": null,
+     "holds": null
+    }
+   ]
+  }
+ ],
+ "agents": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "highest directory down to the working directory"
+    },
+    "instruction-conflict": {
+     "code": "model-settles",
+     "detail": null
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "managed > --settings > .claude/settings.local.json > .claude/settings.json > ~/.claude/settings.json"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": null
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny, then ask, then allow"
+    },
+    "managed-precedence": {
+     "code": "with-exceptions",
+     "detail": "a few security-sensitive keys"
+    },
+    "hook-combination": {
+     "code": "all-run-any-blocks",
+     "detail": "run in parallel; most restrictive permission result applies"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "subagents: managed > project > user > plugin (the table)"
+    }
+   },
+   "not_documented": [],
+   "without": []
+  },
+  {
+   "id": "openai-codex",
+   "name": "OpenAI Codex",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "global, then project root down to the working directory; one file per directory"
+    },
+    "instruction-conflict": {
+     "code": "position",
+     "detail": "closer files later in the prompt"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "CLI and --config > project .codex/config.toml (closest wins) > user config.toml > defaults; managed layers above"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "forbidden > prompt > allow"
+    },
+    "managed-precedence": {
+     "code": "with-exceptions",
+     "detail": "requirements absolute; managed config.toml defaults overridable"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "concurrently"
+    },
+    "name-collision": {
+     "code": "error-or-both",
+     "detail": "skills"
+    }
+   },
+   "not_documented": [
+    "list-merge"
+   ],
+   "without": []
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "most clients combine; GitHub.com provides all relevant instructions"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "GitHub.com only: personal > repository (path-specific, then repository-wide) > organization"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "repository defaults over organization team defaults (plugins)"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny rules over automatic or saved approvals"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "enterprise policy over local settings"
+    }
+   },
+   "not_documented": [
+    "list-merge",
+    "hook-combination",
+    "name-collision"
+   ],
+   "without": []
+  },
+  {
+   "id": "vs-code",
+   "name": "VS Code",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "all folders from the workspace folder up to the repository root"
+    },
+    "instruction-conflict": {
+     "code": "model-settles",
+     "detail": "no precedence; remove the conflicting rule"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "MCP: deny rules beat registry membership"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "organization restrictions over local configuration"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "hooks from all sources run together"
+    }
+   },
+   "not_documented": [
+    "settings-precedence",
+    "list-merge",
+    "name-collision"
+   ],
+   "without": []
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "global, project root, subdirectories"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "system defaults < user < project < system settings < environment < command line"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "objects merged; arrays concatenated across scopes"
+    },
+    "permission-conflict": {
+     "code": "ordered-match",
+     "detail": "highest-priority matching rule; tiers admin > user > workspace/extension > default"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "system settings file"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "group runs sequential or parallel"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "workspace > user > extension > built-in skills"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict"
+   ],
+   "without": []
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "global and workspace steering, AGENTS.md always included"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "workspace steering over global"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "workspace over global (MCP); effort has its own order"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "MCP configurations"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny > ask > allow > evaluate, no precedence between scopes"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "organization controls; locked values"
+    },
+    "hook-combination": {
+     "code": "all-run-any-blocks",
+     "detail": "deny from any hook wins"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "workspace agents over global"
+    }
+   },
+   "not_documented": [],
+   "without": []
+  },
+  {
+   "id": "devin-desktop",
+   "name": "Devin Desktop",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "system, workspace and global rules"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "organization > session grants > project local > project > user"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "permissions merged across levels; MCP servers by name"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny rules from any scope over the read-only default"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "organization settings"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "collected from all sources"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "workflows: system > workspace > global; MCP: higher level"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict"
+   ],
+   "without": []
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "workspace and global rules"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "workspace over global"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "telemetry: environment > remote configuration > defaults"
+    },
+    "managed-precedence": {
+     "code": "with-exceptions",
+     "detail": "remote configuration not overridable, but environment variables override dashboard telemetry"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "global skill over project skill"
+    }
+   },
+   "not_documented": [
+    "list-merge",
+    "hook-combination"
+   ],
+   "without": [
+    "permission-conflict"
+   ]
+  },
+  {
+   "id": "amp",
+   "name": "Amp",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "cwd and parent AGENTS.md always, subtree files on read, user and system files"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "local managed-settings.json > workspace document > local settings"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "workspace entries first"
+    },
+    "permission-conflict": {
+     "code": "ordered-match",
+     "detail": "first matching rule (MCP permissions)"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "workspace-managed and managed-settings.json values win scalars"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "plugins: project, system, personal, workspace"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "hook-combination"
+   ],
+   "without": []
+  },
+  {
+   "id": "zed",
+   "name": "Zed",
+   "rules": {
+    "instruction-load": {
+     "code": "one-wins",
+     "detail": "first matching project file of nine names, plus personal AGENTS.md"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "project over personal"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "project over user"
+    },
+    "list-merge": {
+     "code": "replaced",
+     "detail": "a list in the user's settings replaces the default list"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "built-in > always_deny > always_confirm > always_allow"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "Zed Business enforced data settings"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "project-local skill over global"
+    }
+   },
+   "not_documented": [],
+   "without": [
+    "hook-combination"
+   ]
+  },
+  {
+   "id": "goose",
+   "name": "goose",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "global hints plus AGENTS.md and .goosehints at each level"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "local hints over global hints"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "environment > config file > defaults"
+    }
+   },
+   "not_documented": [
+    "list-merge",
+    "permission-conflict",
+    "hook-combination",
+    "name-collision"
+   ],
+   "without": [
+    "managed-precedence"
+   ]
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "system prompt, then instruction files in a stated order; nested AGENTS.md on read"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "global < repository < package < system < managed"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "skills arrays combined; MCP server objects replaced by name"
+    },
+    "permission-conflict": {
+     "code": "ordered-match",
+     "detail": "last matching rule wins"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "managed settings highest"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "retry hooks run in registration order"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "project over global, nearer over ancestor"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict"
+   ],
+   "without": []
+  },
+  {
+   "id": "factory",
+   "name": "Factory",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "root and nested AGENTS.md"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "request > nested project > root project > personal"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "org > project > user; local files over their level"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "user and project arrays combined"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "block > deny > allow; other sources' restrictions remain"
+    },
+    "managed-precedence": {
+     "code": "with-exceptions",
+     "detail": "org hard controls cap; org defaults user-overridable"
+    },
+    "hook-combination": {
+     "code": "all-run-any-blocks",
+     "detail": "parallel, strongest result wins"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "project droid over personal"
+    }
+   },
+   "not_documented": [],
+   "without": []
+  },
+  {
+   "id": "antigravity-cli",
+   "name": "Antigravity CLI",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "workspace rules up to the repository root, plus global"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "permission preset: all projects, overridden per project"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "global and workspace MCP servers both run"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny > ask > allow"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "personal repository folder > workspace > personal"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "managed-precedence",
+    "hook-combination"
+   ],
+   "without": []
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok Build",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "nested AGENTS.md combined with parents; user and team rules"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "more specific nested file; team rules over others"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "team over individual and project"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "team settings"
+    },
+    "name-collision": {
+     "code": "error-or-both",
+     "detail": "plugins with the same name both load in the editor"
+    }
+   },
+   "not_documented": [
+    "list-merge",
+    "permission-conflict",
+    "hook-combination"
+   ],
+   "without": []
+  },
+  {
+   "id": "muse-code",
+   "name": "Muse Code",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "user rules always; one file per directory level up to .git"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "project over user; deeper over shallower"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny over allow whatever the specificity"
+    },
+    "managed-precedence": {
+     "code": "with-exceptions",
+     "detail": "managed definitions cannot be replaced; managed config cannot set the token command"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "managed > --agents > project > user > plugins > built-in"
+    }
+   },
+   "not_documented": [
+    "settings-precedence",
+    "list-merge",
+    "hook-combination"
+   ],
+   "without": []
+  },
+  {
+   "id": "deepseek-harness",
+   "name": "DeepSeek Harness",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "root AGENTS.md as a prompt section; subtree files injected on touch"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "CLI flag over configured preset"
+    },
+    "hook-combination": {
+     "code": "chain",
+     "detail": "waterfall hooks; a reject is authoritative"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "nearest layer wins a duplicate skill name"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "list-merge",
+    "permission-conflict"
+   ],
+   "without": [
+    "managed-precedence"
+   ]
+  },
+  {
+   "id": "mistral-vibe",
+   "name": "Mistral Vibe",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "every AGENTS.md from the working directory up to the trusted root"
+    },
+    "instruction-conflict": {
+     "code": "stated-precedence",
+     "detail": "closest file wins"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "admin > agent settings > CLI flags > environment > project > user"
+    },
+    "list-merge": {
+     "code": "replaced",
+     "detail": "project key replaces user key; a set list replaces defaults"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "fixed order: scratchpad, denylist, allowlist, sensitive patterns"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "admin-managed configuration highest"
+    },
+    "hook-combination": {
+     "code": "chain",
+     "detail": "first deny skips remaining hooks"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "project plugin > user > built-in; same scope loads neither"
+    }
+   },
+   "not_documented": [],
+   "without": []
+  },
+  {
+   "id": "pi",
+   "name": "Pi",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "agent directory, working directory and parents"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "project over global after a recursive merge"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "extension handlers in order, later ones see earlier results"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "file-configured MCP server over an extension's; extension tool over built-in"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "list-merge"
+   ],
+   "without": [
+    "permission-conflict",
+    "managed-precedence"
+   ]
+  },
+  {
+   "id": "zcode",
+   "name": "ZCode",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "global first, then workspace AGENTS.md"
+    },
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "workspace over user (MCP servers)"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "MCP servers across user and workspace, workspace wins names"
+    },
+    "hook-combination": {
+     "code": "all-run-any-blocks",
+     "detail": "user, then workspace, then plugin hooks; deny > ask > allow"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "workspace MCP server over user; plugin servers namespaced"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "permission-conflict"
+   ],
+   "without": [
+    "managed-precedence"
+   ]
+  },
+  {
+   "id": "kimi-code-cli",
+   "name": "Kimi Code CLI",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "AGENTS.md from the git root down to the working directory"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "environment > CLI flags > config file > defaults"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "parallel; failures fail open"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "project > user > extra > built-in"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "list-merge",
+    "permission-conflict"
+   ],
+   "without": [
+    "managed-precedence"
+   ]
+  },
+  {
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "user, project and local QWEN.md plus AGENTS.md"
+    },
+    "instruction-conflict": {
+     "code": "position",
+     "detail": "the local file loads after the shared QWEN.md"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "defaults < system defaults < user < project < system settings < environment < command line"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "permission lists merged across scopes; some tool lists replaced"
+    },
+    "permission-conflict": {
+     "code": "deny-wins",
+     "detail": "deny > ask > allow"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "system settings file"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "project agents > user > extension; MCP objects replaced by precedence"
+    }
+   },
+   "not_documented": [
+    "hook-combination"
+   ],
+   "without": []
+  },
+  {
+   "id": "mini-swe-agent",
+   "name": "mini-swe-agent",
+   "rules": {
+    "settings-precedence": {
+     "code": "partial",
+     "detail": "environment over .env file"
+    }
+   },
+   "not_documented": [
+    "list-merge"
+   ],
+   "without": [
+    "instruction-load",
+    "instruction-conflict",
+    "permission-conflict",
+    "managed-precedence",
+    "hook-combination",
+    "name-collision"
+   ]
+  },
+  {
+   "id": "hermes-agent",
+   "name": "Hermes Agent",
+   "rules": {
+    "instruction-load": {
+     "code": "one-wins",
+     "detail": "one project file type, first match; AGENTS.md hierarchical; SOUL.md always"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "CLI > config.yaml > .env > defaults"
+    },
+    "list-merge": {
+     "code": "replaced",
+     "detail": "a managed list replaces the agent's"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "managed directory pins values"
+    },
+    "hook-combination": {
+     "code": "all-run-any-blocks",
+     "detail": "block > approve > no directive, regardless of registration order"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "user model-provider plugins over bundled; bundled memory providers win"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "permission-conflict"
+   ],
+   "without": []
+  },
+  {
+   "id": "kilo-code",
+   "name": "Kilo Code",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "agent instructions, global and project rules, MCP instructions"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "built-in < global < project < .kilo directory < environment"
+    },
+    "permission-conflict": {
+     "code": "ordered-match",
+     "detail": "last matching rule wins, config order"
+    },
+    "managed-precedence": {
+     "code": "absolute",
+     "detail": "organization model restrictions"
+    },
+    "hook-combination": {
+     "code": "all-run",
+     "detail": "plugin hooks run sequentially in load order"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "same agent name: properties merged by level; custom tool over built-in"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "list-merge"
+   ],
+   "without": []
+  },
+  {
+   "id": "oh-my-pi",
+   "name": "Oh My Pi",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "user level and project level walking up to the repository root"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "defaults < global < project < --config overlays < environment"
+    },
+    "list-merge": {
+     "code": "replaced",
+     "detail": "a project list replaces the global list; some lists prepend"
+    },
+    "permission-conflict": {
+     "code": "ordered-match",
+     "detail": "first matching bash pattern; higher layers prepended"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "commands: project wins; prompts: user wins; MCP: first source wins"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "hook-combination"
+   ],
+   "without": [
+    "managed-precedence"
+   ]
+  },
+  {
+   "id": "openhands",
+   "name": "OpenHands",
+   "rules": {
+    "instruction-load": {
+     "code": "concatenated",
+     "detail": "AGENTS.md in the memory block plus repository and organization skills in the dynamic context"
+    },
+    "settings-precedence": {
+     "code": "ordered",
+     "detail": "sandbox: explicit choice first, then later sources"
+    },
+    "list-merge": {
+     "code": "merged",
+     "detail": "disabled skills: union of member, profile and request"
+    },
+    "managed-precedence": {
+     "code": "with-exceptions",
+     "detail": "organization minimum; members may only choose stronger"
+    },
+    "name-collision": {
+     "code": "scope-precedence",
+     "detail": "plugin skills over project skills"
+    }
+   },
+   "not_documented": [
+    "instruction-conflict",
+    "permission-conflict",
+    "hook-combination"
+   ],
+   "without": []
+  }
+ ]
+}

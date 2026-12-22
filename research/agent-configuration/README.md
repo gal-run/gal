@@ -265,6 +265,7 @@ python3 scripts/code_mechanisms.py tally 002-what-are-the-parts/data/mechanisms-
 For question 003, one measurement (M7), its coding, and a formal model:
 
 ```sh
+python3 scripts/compose.py check                                     # 003 as one file: each agent's rule per dimension, its law, and whether a control holds
 python3 scripts/composition.py --out /tmp/m7.json --keep-text /tmp/m7-text   # M7: 8 dimensions of composition, 27 agents
 python3 scripts/code_composition.py sheet /tmp/m7.json 002-what-are-the-parts/data/mechanisms-coded-20261213.tsv > /tmp/m7-sheet.jsonl
 python3 scripts/code_composition.py code /tmp/m7-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m7-coder-b.tsv   # needs `claude` signed in

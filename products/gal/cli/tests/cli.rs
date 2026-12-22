@@ -115,13 +115,19 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
     assert_eq!(mcp["parts"][0]["kind"], "mcp-server");
     assert_eq!(mcp["parts"][0]["effects"][0], "a capability added");
     assert!(mcp["parts"][0]["trigger"].is_null(), "a trigger the study does not state is null, not guessed");
+    let combinations = &v["combinations"];
+    assert_eq!(combinations["source"], "question 003 table of 2026-12-14 (gal-run/gal)");
+    let agents: Vec<&str> = combinations["agents"].as_array().unwrap().iter().map(|a| a["agent"].as_str().unwrap()).collect();
+    assert_eq!(agents, vec!["claude-code", "openai-codex", "gemini-cli"], "only agents whose rule files are here");
+    assert_eq!(combinations["agents"][2]["rules"][0]["holds"], "no", "Gemini CLI lets an order decide");
+    assert!(combinations["agents"][1]["rules"][1]["holds"].is_null(), "what the documentation does not say is null, not guessed");
 }
 
 #[test]
 fn halves_only_leaves_the_parts_out_of_the_json_too() {
     let dir = tree(&DEMO);
     let v: Value = serde_json::from_str(&out(&run(&["--json", "--halves-only", dir.path().to_str().unwrap()]))).unwrap();
-    assert!(v.get("parts").is_none() && v.get("configuration").is_some());
+    assert!(v.get("parts").is_none() && v.get("combinations").is_none() && v.get("configuration").is_some());
 }
 
 #[test]

@@ -2,6 +2,27 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the service and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## [0.3.0] - unreleased
+
+What [question 003](../../research/agent-configuration/003-how-do-the-parts-compose/README.md) changed in the product. The study asks what happens when several parts of agent configuration apply at once. It finds two laws. Under a join, an added item can only make the outcome stricter, so a control holds. Under a rank or an order, an added item can undo it.
+
+### Added
+
+- **Command line**: for each agent whose settings, permission or hook file is in the folder, `gal scan` says whether its documentation lets a deny hold when someone else adds a rule. `--json` carries the same under `combinations`.
+- **Registry service**: `/v1/compose` serves the study's table: eight questions, the ways of combining found for each, and the answers of 27 agents. Each agent of `/v1/agents` carries its `rules`, and `rules_not_documented`.
+- **Web app**: the Agents screen says, for each agent, which rule decides when an allow and a deny both match. Each agent opens to what happens when several items apply.
+
+### Changed
+
+- **Web app**: an agent's file paths moved from its closed row into the table inside.
+
+### Known limits
+
+- This is what each agent's documentation said on 14 December 2026. Nothing was run: an agent can document one rule and follow another.
+- 48 of the 216 answers were not found in the documentation. The product says so and does not guess.
+- The laws are the study's own construction. Two coders agreed moderately on whether a rule is documented (Cohen's kappa 0.589).
+- `gal scan` opens no file, so it does not know whether you have a rule to undo.
+
 ## [0.2.0](https://github.com/gal-run/gal/releases/tag/v0.2.0) - 2026-12-22
 
 What [question 002](../../research/agent-configuration/002-what-are-the-parts/README.md) changed in the product. The study proposes that every part of agent configuration has an **effect** (what it does to the agent) and a **trigger** (when it reaches the agent).

@@ -5,8 +5,13 @@ export type Half = 'guidance' | 'controls'
 export interface AgentFile { path: string; half: Half; base: 'project' | 'home'; generic: boolean; mentions: number | null }
 /** effects and trigger are question 002's proposal for the kind; an empty trigger is one the study does not state. */
 export interface Part { kind: string; name: string; effects: string[]; trigger: string }
-export interface Agent { id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[] }
-export interface Agents { documentation_read: string; parts_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
+/** How the documentation says items that apply together combine (question 003). holds: whether a control survives what someone else adds; null is not said. */
+export interface Rule { dimension: string; code: string; law: string | null; holds: 'yes' | 'no' | 'top scope' | null; detail: string | null }
+export interface Agent {
+  id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[]
+  rules: Rule[]; rules_not_documented: string[]
+}
+export interface Agents { documentation_read: string; parts_read: string; rules_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
 
 export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[] }
 export interface Group { half: Half | 'neither'; title: string; meaning: string; sections: Section[] }

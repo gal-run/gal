@@ -1,4 +1,4 @@
-GAL agent configuration — the view of questions 001 and 002 of <folder>
+GAL agent configuration — the view of questions 001 to 003 of <folder>
 
 Agent configuration (question 001's two halves, from its registry)
   guidance: 4 files, controls: 2 files
@@ -28,3 +28,17 @@ What each file does (question 002's proposal: an effect and a trigger)
     instruction-file: text for the model; always
   GEMINI.md
     instruction-file or memory: text for the model; always, or a trigger 002 does not state
+
+Does a deny hold when someone else adds a rule? (question 003: what the documentation says; nothing was run)
+  Claude Code: .claude/settings.json
+    an allow and a deny rule both match: the strictest wins, so a deny holds
+    a list is set at several scopes: the lists are combined, so a deny in one stays
+    several hooks match one event: all run and any block wins, so a block holds
+  OpenAI Codex: .codex/config.toml
+    an allow and a deny rule both match: the strictest wins, so a deny holds
+    a list is set at several scopes: not found in the documentation read
+    several hooks match one event: all run; how their results combine is not stated
+  Gemini CLI: .gemini/settings.json
+    an allow and a deny rule both match: their order decides, so an added rule can undo a deny
+    a list is set at several scopes: the lists are combined, so a deny in one stays
+    several hooks match one event: all run; how their results combine is not stated

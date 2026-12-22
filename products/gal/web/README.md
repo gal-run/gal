@@ -3,7 +3,7 @@
 The two screens of the GAL dashboard that [question 001](../../../research/agent-configuration/001-what-is-it-called/README.md) changed:
 
 - **Configurations**: an approved configuration grouped into guidance, controls and neither (sample data, invented organization);
-- **Agents**: the study's 27 agents. Each opens to its parts (question 002: the agent's own name for each kind, its effect and its trigger) and its files (question 001: the file its documentation names, and its half).
+- **Agents**: the study's 27 agents, each with the rule that decides when an allow and a deny both match. Each opens to its parts (question 002: the agent's own name for each kind, its effect and its trigger), what happens when several apply (question 003) and its files (question 001: the file its documentation names, and its half).
 
 Next.js. The pages are rendered on the server from the [registry service](../services/registry/); the browser talks only to this app. There is no sign-in and nothing is stored. `GAL_REGISTRY_URL` says where the service is (default `http://127.0.0.1:8411`).
 

@@ -1,11 +1,12 @@
 # registry service
 
-A small Go service that serves the results of [question 001](../../../../research/agent-configuration/001-what-is-it-called/README.md) and [question 002](../../../../research/agent-configuration/002-what-are-the-parts/README.md).
+A small Go service that serves the results of questions [001](../../../../research/agent-configuration/001-what-is-it-called/README.md), [002](../../../../research/agent-configuration/002-what-are-the-parts/README.md) and [003](../../../../research/agent-configuration/003-how-do-the-parts-compose/README.md).
 
 | Request | Answer |
 |---|---|
-| `GET /v1/agents` | the study's registry: 27 agents, the files their documentation names, the half of each, and the counts; and question 002's parts of each agent, under the agent's own names |
+| `GET /v1/agents` | the study's registry: 27 agents, the files their documentation names, the half of each, and the counts; question 002's parts of each agent, under the agent's own names; and question 003's rules of each agent, for items that apply at the same time |
 | `GET /v1/parts` | question 002's table: 19 kinds with their effects and triggers, the 77 project paths the documentation names, and each agent's own names |
+| `GET /v1/compose` | question 003's table: eight questions about items that apply together, the ways of combining found for each with their law and whether a control holds, and each agent's answer |
 | `GET /v1/configurations/sample` | an invented configuration, grouped into guidance, controls and neither, with each part's effects and trigger |
 | `GET /healthz` | `{"status":"ok"}` |
 
