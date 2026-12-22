@@ -39,6 +39,44 @@ func TestRegistryIsTheStudysOwnFile(t *testing.T) {
 	}
 }
 
+func TestPartsIsTheStudysOwnTable(t *testing.T) {
+	study, err := os.ReadFile("../../../../research/agent-configuration/002-what-are-the-parts/data/parts-20261213.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(study, partsJSON) {
+		t.Fatal("parts.json differs from the study's table")
+	}
+	if _, err := loadParts(append(bytes.Clone(study), ' ')); err == nil {
+		t.Fatal("a changed table was accepted")
+	}
+	var p Parts
+	if code := get(t, "GET", "/v1/parts", &p); code != http.StatusOK || len(p.Kinds) != 19 || len(p.Files) != 77 {
+		t.Fatalf("%d: %d kinds, %d files", code, len(p.Kinds), len(p.Files))
+	}
+}
+
+func TestEachSectionCarriesItsEffectAndTrigger(t *testing.T) {
+	var g Grouped
+	get(t, "GET", "/v1/configurations/sample", &g)
+	got := map[string][]string{}
+	for _, group := range g.Groups {
+		for _, s := range group.Sections {
+			got[s.Kind] = append(append([]string{}, s.Effects...), s.Trigger)
+		}
+	}
+	want := map[string][]string{
+		"instructions": {"text for the model", "always"},
+		"commands":     {"text for the model", "by the user"},
+		"hooks":        {"text for the model", "a decision on an action", "at an event"},
+		"settings":     {"a value with precedence", "always"},
+		"subagents":    {"a further loop", "by the model"},
+	}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+}
+
 func TestAgentsCarryTheStudysCounts(t *testing.T) {
 	var a Agents
 	if code := get(t, "GET", "/v1/agents", &a); code != http.StatusOK {
@@ -70,8 +108,11 @@ func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
 }
 
 func TestAKindTheStudyDoesNotCodeIsRefused(t *testing.T) {
-	if _, err := group(Configuration{Sections: []Section{{Kind: "plugins"}}}); err == nil {
+	if _, err := group(Configuration{Sections: []Section{{Kind: "plugins"}}}, Parts{}); err == nil {
 		t.Fatal("plugins got a half")
+	}
+	if _, err := group(Configuration{Sections: []Section{{Kind: "hooks"}}}, Parts{}); err == nil {
+		t.Fatal("a kind missing from question 002's table was accepted")
 	}
 }
 

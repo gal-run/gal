@@ -1,0 +1,30 @@
+GAL agent configuration — the view of questions 001 and 002 of <folder>
+
+Agent configuration (question 001's two halves, from its registry)
+  guidance: 4 files, controls: 2 files
+  Gemini CLI: .gemini/settings.json (controls; listed only, no rule reads it)
+  Found, not coded in 001 (no half): 3 files
+    - .codex/config.toml (codex, config)
+    - .cursor/rules/style.mdc (cursor, rules)
+    - .mcp.json (mcp, mcp)
+  A file listed here is a file the documentation names for that agent; it does not show that the agent loaded or followed it.
+
+What each file does (question 002's proposal: an effect and a trigger)
+  .claude/settings.json
+    settings-file: a value with precedence; always
+  .codex/config.toml
+    settings-file: a value with precedence; always
+  .cursor/rules/style.mdc
+    instruction-file or scoped-rule: text for the model; always or on a condition
+  .gemini/settings.json
+    settings-file: a value with precedence; always
+  .github/copilot-instructions.md
+    instruction-file: text for the model; always
+  .mcp.json
+    mcp-server: a capability added; trigger not stated in 002
+  AGENTS.md
+    instruction-file: text for the model; always
+  CLAUDE.md
+    instruction-file: text for the model; always
+  GEMINI.md
+    instruction-file or memory: text for the model; always, or a trigger 002 does not state

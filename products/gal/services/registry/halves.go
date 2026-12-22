@@ -44,13 +44,18 @@ type Agents struct {
 	Agents            []Agent `json:"agents"`
 }
 
-func loadAgents(raw []byte) (Agents, error) {
+// decodeStudyFile reads a study's file into v, and refuses one whose bytes are not the pinned ones.
+func decodeStudyFile(name string, raw []byte, want string, v any) error {
 	sum := sha256.Sum256(raw)
-	if got := hex.EncodeToString(sum[:]); got != registrySHA256 {
-		return Agents{}, fmt.Errorf("registry.json is not the study's file: sha256 %s", got)
+	if got := hex.EncodeToString(sum[:]); got != want {
+		return fmt.Errorf("%s is not the study's file: sha256 %s", name, got)
 	}
+	return json.Unmarshal(raw, v)
+}
+
+func loadAgents(raw []byte) (Agents, error) {
 	var a Agents
-	if err := json.Unmarshal(raw, &a); err != nil {
+	if err := decodeStudyFile("registry.json", raw, registrySHA256, &a); err != nil {
 		return Agents{}, err
 	}
 	for _, agent := range a.Agents {
@@ -80,6 +85,9 @@ type Section struct {
 	Kind  string `json:"kind"`
 	Label string `json:"label"`
 	Items []Item `json:"items"`
+	// Effects and Trigger are question 002's: what the kind does to the agent, and when it reaches it. An empty trigger is one the study does not state.
+	Effects []string `json:"effects"`
+	Trigger string   `json:"trigger"`
 }
 
 // Configuration is what an organization approved, before it is grouped.
@@ -114,7 +122,16 @@ var halfOf = map[string]string{
 	"subagents":    "neither",
 }
 
-func group(c Configuration) (Grouped, error) {
+// kindOf is question 002's name for each kind of section.
+var kindOf = map[string]string{
+	"instructions": "instruction-file",
+	"commands":     "command",
+	"hooks":        "hook",
+	"settings":     "settings-file",
+	"subagents":    "subagent",
+}
+
+func group(c Configuration, parts Parts) (Grouped, error) {
 	g := Grouped{Name: c.Name, Organization: c.Organization, Groups: []Group{
 		{Half: "guidance", Title: "Guidance", Meaning: "text the model reads and may or may not follow", Sections: []Section{}},
 		{Half: "controls", Title: "Controls", Meaning: "values the harness enforces", Sections: []Section{}},
@@ -125,6 +142,14 @@ func group(c Configuration) (Grouped, error) {
 		if !ok {
 			return Grouped{}, fmt.Errorf("question 001 gives no half to %q", s.Kind)
 		}
+		kind, ok := parts.kind(kindOf[s.Kind])
+		if !ok {
+			return Grouped{}, fmt.Errorf("question 002 has no kind for %q", s.Kind)
+		}
+		for _, e := range kind.Effects {
+			s.Effects = append(s.Effects, e.Effect)
+		}
+		s.Trigger = kind.Trigger
 		for i := range g.Groups {
 			if g.Groups[i].Half == half {
 				g.Groups[i].Sections = append(g.Groups[i].Sections, s)

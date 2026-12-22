@@ -65,11 +65,11 @@ fn the_demo_folder_prints_exactly_the_golden_report() {
     let folder = dir.path().to_str().unwrap();
     let o = run(&[folder]);
     assert!(o.status.success(), "{}", err(&o));
-    assert_eq!(out(&o).replace(folder, "<folder>"), include_str!("golden/acme-service.txt"));
+    assert_eq!(out(&o).replace(folder, "<folder>"), include_str!("golden/acme-service-parts.txt"));
 }
 
 #[test]
-fn the_command_in_the_demo_video_prints_the_golden_report_too() {
+fn the_command_in_question_001s_demo_video_still_prints_what_the_video_shows() {
     let dir = tree(&DEMO);
     let o = Command::new(BIN).env_clear().current_dir(dir.path()).args(["scan", ".", "--halves-only"]).output().unwrap();
     assert!(o.status.success(), "{}", err(&o));
@@ -109,6 +109,27 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
     assert_eq!(none, vec![".codex/config.toml", ".cursor/rules/style.mdc", ".mcp.json"]);
     assert_eq!(c["files"][1]["name"], "Gemini CLI", "a listed-only file carries the agent's name");
     assert!(c["files"][4].get("name").is_none(), "a file the scanner recognises carries none");
+    let parts = &v["parts"];
+    assert_eq!(parts["source"], "question 002 table of 2026-12-13 (gal-run/gal)");
+    let mcp = parts["files"].as_array().unwrap().iter().find(|f| f["path"] == ".mcp.json").unwrap();
+    assert_eq!(mcp["parts"][0]["kind"], "mcp-server");
+    assert_eq!(mcp["parts"][0]["effects"][0], "a capability added");
+    assert!(mcp["parts"][0]["trigger"].is_null(), "a trigger the study does not state is null, not guessed");
+}
+
+#[test]
+fn halves_only_leaves_the_parts_out_of_the_json_too() {
+    let dir = tree(&DEMO);
+    let v: Value = serde_json::from_str(&out(&run(&["--json", "--halves-only", dir.path().to_str().unwrap()]))).unwrap();
+    assert!(v.get("parts").is_none() && v.get("configuration").is_some());
+}
+
+#[test]
+fn a_file_only_question_002_names_is_found() {
+    let dir = tree(&[(".github/prompts/release.prompt.md", "Release.\n")]);
+    let text = out(&run(&[dir.path().to_str().unwrap()]));
+    assert!(text.contains("  .github/prompts/release.prompt.md\n    command: text for the model; by the user"), "{text}");
+    assert!(!text.contains("No agent configuration file found."));
 }
 
 #[test]

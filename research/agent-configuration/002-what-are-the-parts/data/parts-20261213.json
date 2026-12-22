@@ -1,0 +1,861 @@
+{
+ "question": "002",
+ "documentation_read": "2026-12-13",
+ "source": "data/mechanisms-coded-20261213.tsv",
+ "source_sha256": "4118bfa481eaecaba2f2c1e4d6449f74995ca9dd492c7ff2a4acb541ac03a867",
+ "note": "Effects and triggers are question 002's proposal (section 3.2), applied by one coder. Written by scripts/parts.py; never edited by hand.",
+ "kinds": [
+  {
+   "id": "instruction-file",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    }
+   ],
+   "trigger": "always"
+  },
+  {
+   "id": "scoped-rule",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    }
+   ],
+   "trigger": "on a condition"
+  },
+  {
+   "id": "skill",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    },
+    {
+     "effect": "a capability added",
+     "half": "tools"
+    }
+   ],
+   "trigger": "by the model"
+  },
+  {
+   "id": "command",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    }
+   ],
+   "trigger": "by the user"
+  },
+  {
+   "id": "memory",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "system-prompt",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    }
+   ],
+   "trigger": "always"
+  },
+  {
+   "id": "mcp-server",
+   "effects": [
+    {
+     "effect": "a capability added",
+     "half": "tools"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "tool-selection",
+   "effects": [
+    {
+     "effect": "a capability removed",
+     "half": "controls"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "lsp-server",
+   "effects": [
+    {
+     "effect": "a capability added",
+     "half": "tools"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "settings-file",
+   "effects": [
+    {
+     "effect": "a value with precedence",
+     "half": "controls"
+    }
+   ],
+   "trigger": "always"
+  },
+  {
+   "id": "permission",
+   "effects": [
+    {
+     "effect": "a decision on an action",
+     "half": "controls"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "sandbox",
+   "effects": [
+    {
+     "effect": "a confinement",
+     "half": "controls"
+    }
+   ],
+   "trigger": "always"
+  },
+  {
+   "id": "hook",
+   "effects": [
+    {
+     "effect": "text for the model",
+     "half": "guidance"
+    },
+    {
+     "effect": "a decision on an action",
+     "half": "controls"
+    }
+   ],
+   "trigger": "at an event"
+  },
+  {
+   "id": "ignore-file",
+   "effects": [
+    {
+     "effect": "hidden content",
+     "half": "controls"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "managed-policy",
+   "effects": [
+    {
+     "effect": "a value with precedence",
+     "half": "controls"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "subagent",
+   "effects": [
+    {
+     "effect": "a further loop",
+     "half": "loop"
+    }
+   ],
+   "trigger": "by the model"
+  },
+  {
+   "id": "mode",
+   "effects": [
+    {
+     "effect": "a further loop",
+     "half": "loop"
+    }
+   ],
+   "trigger": "by the user"
+  },
+  {
+   "id": "model-choice",
+   "effects": [
+    {
+     "effect": "a value with precedence",
+     "half": "controls"
+    }
+   ],
+   "trigger": null
+  },
+  {
+   "id": "plugin",
+   "effects": [
+    {
+     "effect": "a bundle",
+     "half": "packaging"
+    }
+   ],
+   "trigger": null
+  }
+ ],
+ "files": [
+  {
+   "path": "*.rules",
+   "folder": false,
+   "kind": "permission",
+   "agents": [
+    "openai-codex"
+   ]
+  },
+  {
+   "path": ".agents/commands",
+   "folder": true,
+   "kind": "command",
+   "agents": [
+    "zcode"
+   ]
+  },
+  {
+   "path": ".agents/hooks.json",
+   "folder": false,
+   "kind": "hook",
+   "agents": [
+    "antigravity-cli"
+   ]
+  },
+  {
+   "path": ".agents/mcp.json",
+   "folder": false,
+   "kind": "mcp-server",
+   "agents": [
+    "zcode"
+   ]
+  },
+  {
+   "path": ".agents/rules/*.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "antigravity-cli"
+   ]
+  },
+  {
+   "path": ".agents/skills",
+   "folder": true,
+   "kind": "skill",
+   "agents": [
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".agents/skills/*/SKILL.md",
+   "folder": false,
+   "kind": "skill",
+   "agents": [
+    "zed"
+   ]
+  },
+  {
+   "path": ".agents/workflows/*.js",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "muse-code"
+   ]
+  },
+  {
+   "path": ".claude/agents/*.md",
+   "folder": false,
+   "kind": "subagent",
+   "agents": [
+    "claude-code"
+   ]
+  },
+  {
+   "path": ".claude/commands/*.md",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "claude-code"
+   ]
+  },
+  {
+   "path": ".claude/rules",
+   "folder": true,
+   "kind": "scoped-rule",
+   "agents": [
+    "amp"
+   ]
+  },
+  {
+   "path": ".claude/rules/*.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "claude-code"
+   ]
+  },
+  {
+   "path": ".claude/settings.json",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "claude-code"
+   ]
+  },
+  {
+   "path": ".claude/settings.local.json",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "claude-code"
+   ]
+  },
+  {
+   "path": ".claude/skills",
+   "folder": true,
+   "kind": "skill",
+   "agents": [
+    "claude-code",
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".cline/hooks/*.sh",
+   "folder": false,
+   "kind": "hook",
+   "agents": [
+    "cline"
+   ]
+  },
+  {
+   "path": ".cline/rules",
+   "folder": true,
+   "kind": "instruction-file",
+   "agents": [
+    "cline"
+   ]
+  },
+  {
+   "path": ".clineignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "cline"
+   ]
+  },
+  {
+   "path": ".codeiumignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "devin-desktop"
+   ]
+  },
+  {
+   "path": ".codex/config.toml",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "openai-codex"
+   ]
+  },
+  {
+   "path": ".cursor/rules",
+   "folder": true,
+   "kind": "instruction-file",
+   "agents": [
+    "grok-build"
+   ]
+  },
+  {
+   "path": ".cursor/rules",
+   "folder": true,
+   "kind": "scoped-rule",
+   "agents": [
+    "grok-build"
+   ]
+  },
+  {
+   "path": ".cursorignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "grok-build"
+   ]
+  },
+  {
+   "path": ".cursorrules",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "zed"
+   ]
+  },
+  {
+   "path": ".devin/config.json",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "devin-desktop"
+   ]
+  },
+  {
+   "path": ".devin/rules/*.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "devin-desktop"
+   ]
+  },
+  {
+   "path": ".devinignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "devin-desktop"
+   ]
+  },
+  {
+   "path": ".factory/hooks.json",
+   "folder": false,
+   "kind": "hook",
+   "agents": [
+    "factory"
+   ]
+  },
+  {
+   "path": ".factory/output-styles/*.md",
+   "folder": false,
+   "kind": "system-prompt",
+   "agents": [
+    "factory"
+   ]
+  },
+  {
+   "path": ".factory/skills/*/SKILL.md",
+   "folder": false,
+   "kind": "skill",
+   "agents": [
+    "factory"
+   ]
+  },
+  {
+   "path": ".gemini/agents/*.md",
+   "folder": false,
+   "kind": "subagent",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": ".gemini/commands",
+   "folder": true,
+   "kind": "command",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": ".gemini/settings.json",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": ".gemini/system.md",
+   "folder": false,
+   "kind": "system-prompt",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": ".geminiignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": ".github/agents/*.agent.md",
+   "folder": false,
+   "kind": "subagent",
+   "agents": [
+    "github-copilot",
+    "vs-code"
+   ]
+  },
+  {
+   "path": ".github/copilot-instructions.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "github-copilot",
+    "vs-code"
+   ]
+  },
+  {
+   "path": ".github/hooks/*.json",
+   "folder": false,
+   "kind": "hook",
+   "agents": [
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".github/instructions/**/*.instructions.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".github/instructions/*.instructions.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "vs-code"
+   ]
+  },
+  {
+   "path": ".github/prompts/*.prompt.md",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".github/skills/*/SKILL.md",
+   "folder": false,
+   "kind": "skill",
+   "agents": [
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".goosehints",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "goose"
+   ]
+  },
+  {
+   "path": ".kilo/agents/*.md",
+   "folder": false,
+   "kind": "subagent",
+   "agents": [
+    "kilo-code"
+   ]
+  },
+  {
+   "path": ".kilo/agents/*.md",
+   "folder": false,
+   "kind": "mode",
+   "agents": [
+    "kilo-code"
+   ]
+  },
+  {
+   "path": ".kilo/commands",
+   "folder": true,
+   "kind": "command",
+   "agents": [
+    "kilo-code"
+   ]
+  },
+  {
+   "path": ".kilocodeignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "kilo-code"
+   ]
+  },
+  {
+   "path": ".kimi/AGENTS.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "kimi-code-cli"
+   ]
+  },
+  {
+   "path": ".kiro/settings/mcp.json",
+   "folder": false,
+   "kind": "mcp-server",
+   "agents": [
+    "kiro"
+   ]
+  },
+  {
+   "path": ".kiro/skills/**/SKILL.md",
+   "folder": false,
+   "kind": "skill",
+   "agents": [
+    "kiro"
+   ]
+  },
+  {
+   "path": ".kiro/steering/*.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "kiro"
+   ]
+  },
+  {
+   "path": ".kiro/steering/*.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "kiro"
+   ]
+  },
+  {
+   "path": ".kiro/steering/*.md",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "kiro"
+   ]
+  },
+  {
+   "path": ".kiroignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "kiro"
+   ]
+  },
+  {
+   "path": ".mcp.json",
+   "folder": false,
+   "kind": "mcp-server",
+   "agents": [
+    "claude-code",
+    "openhands"
+   ]
+  },
+  {
+   "path": ".omp/extensions",
+   "folder": true,
+   "kind": "plugin",
+   "agents": [
+    "oh-my-pi"
+   ]
+  },
+  {
+   "path": ".omp/mcp.json",
+   "folder": false,
+   "kind": "mcp-server",
+   "agents": [
+    "oh-my-pi"
+   ]
+  },
+  {
+   "path": ".opencode/commands/*.md",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "opencode"
+   ]
+  },
+  {
+   "path": ".opencode/skills/*/SKILL.md",
+   "folder": false,
+   "kind": "skill",
+   "agents": [
+    "opencode"
+   ]
+  },
+  {
+   "path": ".pi/settings.json",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "pi"
+   ]
+  },
+  {
+   "path": ".qwen/settings.json",
+   "folder": false,
+   "kind": "settings-file",
+   "agents": [
+    "qwen-code"
+   ]
+  },
+  {
+   "path": ".qwen/workflows/*.js",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "qwen-code"
+   ]
+  },
+  {
+   "path": ".qwenignore",
+   "folder": false,
+   "kind": "ignore-file",
+   "agents": [
+    "qwen-code"
+   ]
+  },
+  {
+   "path": ".rules",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "zed"
+   ]
+  },
+  {
+   "path": ".vscode/mcp.json",
+   "folder": false,
+   "kind": "mcp-server",
+   "agents": [
+    "github-copilot"
+   ]
+  },
+  {
+   "path": ".windsurf/rules/*.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "devin-desktop"
+   ]
+  },
+  {
+   "path": ".zcode-plugin/plugin.json",
+   "folder": false,
+   "kind": "plugin",
+   "agents": [
+    "zcode"
+   ]
+  },
+  {
+   "path": ".zcode/commands/*.md",
+   "folder": false,
+   "kind": "command",
+   "agents": [
+    "zcode"
+   ]
+  },
+  {
+   "path": ".zcode/workflows",
+   "folder": true,
+   "kind": "command",
+   "agents": [
+    "zcode"
+   ]
+  },
+  {
+   "path": "AGENTS.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "amp",
+    "cline",
+    "deepseek-harness",
+    "devin-desktop",
+    "factory",
+    "github-copilot",
+    "grok-build",
+    "hermes-agent",
+    "kilo-code",
+    "kimi-code-cli",
+    "mistral-vibe",
+    "muse-code",
+    "oh-my-pi",
+    "openai-codex",
+    "opencode",
+    "openhands",
+    "pi",
+    "vs-code",
+    "zcode",
+    "zed"
+   ]
+  },
+  {
+   "path": "CLAUDE.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "amp",
+    "claude-code",
+    "pi"
+   ]
+  },
+  {
+   "path": "GEMINI.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": "GEMINI.md",
+   "folder": false,
+   "kind": "memory",
+   "agents": [
+    "gemini-cli"
+   ]
+  },
+  {
+   "path": "HERMES.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "hermes-agent"
+   ]
+  },
+  {
+   "path": "QWEN.md",
+   "folder": false,
+   "kind": "instruction-file",
+   "agents": [
+    "qwen-code"
+   ]
+  },
+  {
+   "path": "SKILL.md",
+   "folder": false,
+   "kind": "scoped-rule",
+   "agents": [
+    "qwen-code"
+   ]
+  },
+  {
+   "path": "SKILL.md",
+   "folder": false,
+   "kind": "skill",
+   "agents": [
+    "amp",
+    "cline",
+    "devin-desktop",
+    "gemini-cli",
+    "grok-build",
+    "hermes-agent",
+    "kilo-code",
+    "mistral-vibe",
+    "pi",
+    "qwen-code",
+    "vs-code",
+    "zcode"
+   ]
+  }
+ ]
+}

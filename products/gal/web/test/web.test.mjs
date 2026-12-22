@@ -49,6 +49,18 @@ test('Configurations puts each section under the half the study gives it', async
   assert.match(html, /Sample data/)
 })
 
+test('Configurations says what each part does and when it reaches the agent', async () => {
+  const html = await page(`${app}/configurations`)
+  const found = Object.fromEntries([...html.matchAll(/<\/svg> ([^<]+) <span class="count">\d+<\/span> <span class="part">([^<]+)<\/span>/g)].map(([, label, part]) => [label, part]))
+  assert.deepEqual(found, {
+    'AGENTS.md': 'text for the model · always',
+    Commands: 'text for the model · by the user',
+    Hooks: 'text for the model or a decision on an action · at an event',
+    Settings: 'a value with precedence · always',
+    Subagents: 'a further loop · by the model',
+  })
+})
+
 test('Agents lists every file the service serves, with its half', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
   const html = await page(`${app}/agents`)

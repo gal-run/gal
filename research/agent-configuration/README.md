@@ -253,6 +253,7 @@ python3 scripts/readme_hero.py                                        # the READ
 For question 002, one measurement (M6) and its coding:
 
 ```sh
+python3 scripts/parts.py check                                       # 002 as one file: kinds, effects, triggers and the paths the documentation names
 python3 scripts/mechanisms.py --out /tmp/m6.json --keep-text /tmp/m6-text   # M6: 19 kinds of mechanism, 27 agents
 python3 scripts/code_mechanisms.py sheet /tmp/m6.json > /tmp/m6-sheet.jsonl
 python3 scripts/code_mechanisms.py code /tmp/m6-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m6-coder-b.tsv   # needs `claude` signed in

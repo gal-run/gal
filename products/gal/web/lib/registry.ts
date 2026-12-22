@@ -6,7 +6,8 @@ export interface AgentFile { path: string; half: Half; base: 'project' | 'home';
 export interface Agent { id: string; name: string; files: AgentFile[]; no_file_of_kind: string[] }
 export interface Agents { documentation_read: string; files: number; guidance: number; controls: number; agents: Agent[] }
 
-export interface Section { kind: string; label: string; items: { name: string; content: string }[] }
+/** effects and trigger are question 002's proposal; an empty trigger is one the study does not state. */
+export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[] }
 export interface Group { half: Half | 'neither'; title: string; meaning: string; sections: Section[] }
 export interface Configuration { name: string; organization: string; groups: Group[] }
 

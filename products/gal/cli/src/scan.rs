@@ -1,7 +1,9 @@
-//! `gal scan [FOLDER] [--json]`: the agent configuration files a folder holds, each with the half question 001 gives it.
+//! `gal scan [FOLDER] [--json]`: the agent configuration files a folder holds, each with the half question 001 gives it and the effect and trigger
+//! question 002 gives its kind.
 //! Read-only: it reads names and sizes and opens no file. No network, nothing written.
 
-use crate::registry::{configuration_view, render, Configuration};
+use crate::parts::{self, parts_view, Parts};
+use crate::registry::{self, configuration_view, Configuration};
 use crate::walk::{walk, Limits, MAX_FILES};
 use serde::Serialize;
 use std::path::PathBuf;
@@ -11,6 +13,8 @@ use std::path::PathBuf;
 struct JsonReport<'a> {
     schema: u32,
     configuration: &'a Configuration,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    parts: Option<&'a Parts>,
     truncated: bool,
 }
 
@@ -20,18 +24,22 @@ Lists the agent configuration files in FOLDER (default: the current folder) and,
 guidance (the model reads it and can ignore it) or controls (the harness enforces it). The half comes only from the study's
 public registry; a file the registry does not name is listed as not coded in 001.
 
+Then, for each file question 002's table names, what it does (its effect) and when it reaches the agent (its trigger).
+A path can fit several kinds; this opens no file, so it lists them all. Effects and triggers are the study's proposal.
+
   --json         print the result as JSON (schema 1)
-  --halves-only  the two halves and nothing else, which is all this prints anyway
+  --halves-only  question 001's two halves and nothing else
   -h, --help     show this text";
 
 /// Runs the scan on the arguments that follow the command's name and returns the exit code.
 pub fn run(args: Vec<String>) -> i32 {
     let mut folder: Option<String> = None;
     let mut json = false;
+    let mut halves_only = false;
     for arg in &args {
         match arg.as_str() {
             "--json" => json = true,
-            "--halves-only" => {} // the only view there is; accepted so the command in question 001's demo video runs as shown
+            "--halves-only" => halves_only = true,
             "-h" | "--help" => {
                 println!("{USAGE}");
                 return 0;
@@ -57,20 +65,20 @@ pub fn run(args: Vec<String>) -> i32 {
         }
     };
     let view = configuration_view(&found.files);
+    let parts = (!halves_only).then(|| parts_view(&found.files));
     if json {
-        let report = JsonReport { schema: 1, configuration: &view, truncated: found.stopped };
+        let report = JsonReport { schema: 1, configuration: &view, parts: parts.as_ref(), truncated: found.stopped };
         println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         return 0;
     }
-    println!("GAL agent configuration \u{2014} question 001's view of {}", folder.display().to_string().escape_debug());
-    let lines = render(&view);
-    if lines.is_empty() {
+    let title = if halves_only { "question 001's view" } else { "the view of questions 001 and 002" };
+    println!("GAL agent configuration \u{2014} {title} of {}", folder.display().to_string().escape_debug());
+    let sections = [registry::render(&view), parts.as_ref().map(parts::render).unwrap_or_default()];
+    if sections.iter().all(Vec::is_empty) {
         println!("\nNo agent configuration file found.");
-    } else {
-        println!();
-        for line in lines {
-            println!("{line}");
-        }
+    }
+    for section in sections.iter().filter(|s| !s.is_empty()) {
+        println!("\n{}", section.join("\n"));
     }
     if found.stopped {
         println!("\nThe folder holds more than {MAX_FILES} files; the scan stopped there, so the list above may be incomplete.");
