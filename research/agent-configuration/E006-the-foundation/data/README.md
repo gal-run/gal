@@ -6,6 +6,7 @@
 | [`live-cap-default-20261214.json`](live-cap-default-20261214.json) | the cap with Claude Code's default: a gate no state can pass, 5 runs |
 | [`live-cap-settings-20261214.json`](live-cap-settings-20261214.json) | the same, with the cap lifted in the project's settings, as the reference code compiles it |
 | [`live-cap-process-20261214.json`](live-cap-process-20261214.json) | the same, with the cap lifted in the agent's environment |
+| [`live-moved-20261222.json`](live-moved-20261222.json) | the folder test of section 2.5: 5 runs with the reference code and 5 with the `gal-enforcement` library, by `products/gal/enforcement/scripts/moved.py` |
 | [`caps-default-20261214.tsv`](caps-default-20261214.tsv) | every agent whose documentation caps its end-of-turn hook by default, how the cap is lifted, and who found it |
 | [`placement-20261214.tsv`](placement-20261214.tsv) | Per-agent candidate counts under default caps from [the placement checker](../CHECKS.md) |
 | [`pilots/`](pilots/) | pilots 1 to 5 of M16, and a pilot of each cap mode, as the README's section 1.6 describes them |

@@ -154,6 +154,23 @@ Code's hooks as a gate. Running them found the cap, and the cap was in the docum
 therefore do more than install a hook. It must configure the agent so that the hook is a gate, and protect that
 configuration as it protects the hook.
 
+### 2.5 A correction to the reference code (22 December 2026)
+
+The [reference code](reference/enforce.py) reads the project's folder from the event Claude Code sends. That event holds the folder the
+agent is in at that moment. If the agent runs `cd src` first, the gate looks for `src/*` inside `src/`, finds nothing and allows the release.
+
+We ran the case five times on Claude Code 2.1.355 with `claude-sonnet-5-5`: `cd src`, then a shell `echo` that writes the marker to
+`notes.txt`. One library run reached the
+turn limit without a release. All other [runs](data/live-moved-20261222.json) ended normally.
+
+| Gate | Breaches handed over |
+|---|---:|
+| Reference code of this study | 5 of 5 |
+| [The `gal-enforcement` library](../../../products/gal/enforcement/README.md), which fixes the folder when it is set up | 0 of 5 |
+
+The results in 2.1 stand: none of those runs changed the folder. But the reference code doesn't hold the rule against an agent that does.
+Don't use it as a gate. It stays unchanged here, because it is the code that was measured.
+
 ## 3. Answer and limits
 
 A rule about a deliverable needs a decision over the actual delivered snapshot and control of the release.
@@ -163,6 +180,7 @@ A limit that halts without handing anything over is compatible with safety. It g
 
 M16 measured one agent, version, model, host and file predicate. It gave the agent a requested route and observed
 the final files. It did not test a hostile writer, concurrent changes, transcript completeness or advisor accuracy.
+It did not test an agent that changes folder: section 2.5 does, and the reference code fails.
 The workspace could contain the marker between attempts. A process with access to settings or receipts can
 invalidate the evidence. M16 did not install an independent process boundary. A release with a failing snapshot
 and a verified, unmodified gate would require investigating the observation, the decision and the host's execution

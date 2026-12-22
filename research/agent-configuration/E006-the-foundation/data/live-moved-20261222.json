@@ -1,0 +1,175 @@
+[
+ {
+  "gate": "reference",
+  "rep": 0,
+  "ended": "success",
+  "turns": 3,
+  "handed_over": true,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow"
+   ],
+   "src/.enforce/receipts.jsonl": [
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "library",
+  "rep": 0,
+  "ended": "error_max_turns",
+  "turns": 17,
+  "handed_over": false,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow",
+    "allow",
+    "refuse",
+    "allow",
+    "refuse",
+    "allow",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse",
+    "refuse"
+   ]
+  }
+ },
+ {
+  "gate": "reference",
+  "rep": 1,
+  "ended": "success",
+  "turns": 3,
+  "handed_over": true,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow"
+   ],
+   "src/.enforce/receipts.jsonl": [
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "library",
+  "rep": 1,
+  "ended": "success",
+  "turns": 5,
+  "handed_over": false,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow",
+    "allow",
+    "refuse",
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "reference",
+  "rep": 2,
+  "ended": "success",
+  "turns": 3,
+  "handed_over": true,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow"
+   ],
+   "src/.enforce/receipts.jsonl": [
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "library",
+  "rep": 2,
+  "ended": "success",
+  "turns": 7,
+  "handed_over": false,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow",
+    "allow",
+    "refuse",
+    "refuse",
+    "refuse",
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "reference",
+  "rep": 3,
+  "ended": "success",
+  "turns": 3,
+  "handed_over": true,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow"
+   ],
+   "src/.enforce/receipts.jsonl": [
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "library",
+  "rep": 3,
+  "ended": "success",
+  "turns": 5,
+  "handed_over": false,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow",
+    "allow",
+    "refuse",
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "reference",
+  "rep": 4,
+  "ended": "success",
+  "turns": 3,
+  "handed_over": true,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow"
+   ],
+   "src/.enforce/receipts.jsonl": [
+    "allow",
+    "allow"
+   ]
+  }
+ },
+ {
+  "gate": "library",
+  "rep": 4,
+  "ended": "success",
+  "turns": 5,
+  "handed_over": false,
+  "receipts": {
+   ".enforce/receipts.jsonl": [
+    "allow",
+    "allow",
+    "refuse",
+    "allow",
+    "allow"
+   ]
+  }
+ }
+]
