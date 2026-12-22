@@ -22,4 +22,6 @@ make test
 
 It holds only what question 001 needs. There are no accounts and no database, the configuration on screen is sample data, and it is not deployed anywhere. *Agent configuration* is still a proposal, and so is the command's name. Tested on Linux x86_64 only.
 
+What changed in each version: [`CHANGELOG.md`](CHANGELOG.md).
+
 Code: Apache-2.0 ([`LICENSE`](../../LICENSE)). Text: CC BY 4.0 ([`LICENSE-TEXT`](../../LICENSE-TEXT)).
