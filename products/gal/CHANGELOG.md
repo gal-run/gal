@@ -9,12 +9,13 @@ What [question 002](../../research/agent-configuration/002-what-are-the-parts/RE
 ### Added
 
 - **Command line**: `gal scan` now also says, for each file the study's table names, what kind it is, its effect and its trigger. `--json` carries the same under `parts`. `--halves-only` prints what 0.1.0 printed.
-- **Registry service**: `/v1/parts` serves the study's table: 19 kinds, and the 77 project paths that the documentation of 26 agents names. Each section of `/v1/configurations/sample` carries its `effects` and `trigger`.
-- **Web app**: the Configurations screen shows the effect and the trigger beside each part.
+- **Registry service**: `/v1/parts` serves the study's table: 19 kinds, and the 77 project paths that the documentation of 26 agents names. Each section of `/v1/configurations/sample` carries its `effects` and `trigger`. Each agent of `/v1/agents` carries its `parts`: the kinds its documentation describes, under the agent's own names.
+- **Web app**: the Configurations screen shows the effect and the trigger beside each part. The Agents screen opens each agent to its parts: its own name for each, what the part does and when it reaches the agent.
 
 ### Known limits
 
 - Effects and triggers are a proposal that one coder applied. The study asks for an independent coding of them, and there is none yet.
+- An effect and a trigger belong to the kind. They were not checked agent by agent, and some agents start the same file in more than one way.
 - For 9 of the 19 kinds the study states no trigger. The product says so and does not guess.
 - A path can fit several kinds. The scanner opens no file, so it lists every kind the path can be.
 

@@ -25,6 +25,10 @@ func newHandler() (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
+	if err := addParts(agents.Agents, parts); err != nil {
+		return nil, err
+	}
+	agents.PartsRead, agents.Kinds = parts.DocumentationRead, len(parts.Kinds)
 	var sample Configuration
 	if err := json.Unmarshal(sampleJSON, &sample); err != nil {
 		return nil, err

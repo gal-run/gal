@@ -90,6 +90,39 @@ func TestAgentsCarryTheStudysCounts(t *testing.T) {
 	}
 }
 
+func TestAgentsCarryTheirPartsUnderTheirOwnNames(t *testing.T) {
+	var a Agents
+	get(t, "GET", "/v1/agents", &a)
+	if a.Kinds != 19 || a.PartsRead != "2026-12-13" {
+		t.Fatalf("%d kinds, read %s", a.Kinds, a.PartsRead)
+	}
+	total, count, called := 0, map[string]int{}, map[string]Part{}
+	for _, agent := range a.Agents {
+		if n := len(agent.Parts) + len(agent.BuiltIn) + len(agent.NotFound); n != 19 {
+			t.Errorf("%s: %d of 19 kinds accounted for", agent.Name, n)
+		}
+		total += len(agent.Parts)
+		count[agent.ID] = len(agent.Parts)
+		for _, p := range agent.Parts {
+			called[agent.ID+" "+p.Kind] = p
+		}
+	}
+	// Section 2.1 of the study: 393 pairs coded yes, 18 kinds in Claude Code, and the fewest, 5, in mini-swe-agent.
+	if total != 393 || count["claude-code"] != 18 || count["mini-swe-agent"] != 5 {
+		t.Fatalf("%d parts, Claude Code %d, mini-swe-agent %d", total, count["claude-code"], count["mini-swe-agent"])
+	}
+	want := Part{Kind: "hook", Name: "hooks", Effects: []string{"text for the model", "a decision on an action"}, Trigger: "at an event"}
+	if got := called["claude-code hook"]; !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %+v, want %+v", got, want)
+	}
+	if got := called["amp hook"].Name; got != "plugin event handlers" {
+		t.Fatalf("Amp calls its hooks %q", got)
+	}
+	if err := addParts([]Agent{{ID: "other"}}, Parts{}); err == nil {
+		t.Fatal("an agent missing from question 002's table was accepted")
+	}
+}
+
 func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
 	var g Grouped
 	if code := get(t, "GET", "/v1/configurations/sample", &g); code != http.StatusOK {

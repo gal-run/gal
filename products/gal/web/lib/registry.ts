@@ -3,10 +3,11 @@
 export type Half = 'guidance' | 'controls'
 
 export interface AgentFile { path: string; half: Half; base: 'project' | 'home'; generic: boolean; mentions: number | null }
-export interface Agent { id: string; name: string; files: AgentFile[]; no_file_of_kind: string[] }
-export interface Agents { documentation_read: string; files: number; guidance: number; controls: number; agents: Agent[] }
+/** effects and trigger are question 002's proposal for the kind; an empty trigger is one the study does not state. */
+export interface Part { kind: string; name: string; effects: string[]; trigger: string }
+export interface Agent { id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[] }
+export interface Agents { documentation_read: string; parts_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
 
-/** effects and trigger are question 002's proposal; an empty trigger is one the study does not state. */
 export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[] }
 export interface Group { half: Half | 'neither'; title: string; meaning: string; sections: Section[] }
 export interface Configuration { name: string; organization: string; groups: Group[] }

@@ -13,7 +13,7 @@ use std::sync::OnceLock;
 const RAW: &str = include_str!("../../../../research/agent-configuration/002-what-are-the-parts/data/parts-20261213.json");
 
 /// sha256 of `data/parts-20261213.json`.
-pub const PARTS_SHA256: &str = "5a7091baa88e3a355573ab5cad5554244acfb6caee66502ca4b1989a54a779d6";
+pub const PARTS_SHA256: &str = "7972877c94439d2380a62bc8b83d05370f4235974c54dcc8c0f6ec1678c534bb";
 
 #[derive(Deserialize)]
 struct Table {

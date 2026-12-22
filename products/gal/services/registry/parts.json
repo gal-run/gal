@@ -857,5 +857,595 @@
     "zcode"
    ]
   }
+ ],
+ "agents": [
+  {
+   "id": "claude-code",
+   "names": {
+    "instruction-file": "CLAUDE.md",
+    "scoped-rule": "path-scoped rules",
+    "skill": "skills",
+    "command": "custom commands",
+    "memory": "auto memory",
+    "system-prompt": "system prompt flags; output styles",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools lists; allowed-tools",
+    "lsp-server": "LSP servers (code intelligence plugins)",
+    "settings-file": "settings",
+    "permission": "permission rules; permission modes",
+    "sandbox": "sandbox",
+    "hook": "hooks",
+    "managed-policy": "managed settings",
+    "subagent": "subagents",
+    "mode": "agent as the main session",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "openai-codex",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "skills",
+    "command": "presets",
+    "system-prompt": "model instructions file",
+    "mcp-server": "MCP servers",
+    "tool-selection": "enabled tools",
+    "settings-file": "config.toml",
+    "permission": "approval policy; rules",
+    "sandbox": "sandbox mode",
+    "hook": "hooks",
+    "managed-policy": "managed configuration; requirements",
+    "subagent": "custom agents",
+    "mode": "profiles",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "memory"
+   ]
+  },
+  {
+   "id": "github-copilot",
+   "names": {
+    "instruction-file": "custom instructions",
+    "scoped-rule": "path-specific instructions",
+    "skill": "agent skills",
+    "command": "prompt files",
+    "memory": "Copilot Memory",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools",
+    "lsp-server": "LSP server configurations",
+    "settings-file": "settings.json",
+    "permission": "tool approvals",
+    "sandbox": "sandboxing",
+    "hook": "hooks",
+    "ignore-file": "content exclusion",
+    "managed-policy": "enterprise and organization policies",
+    "subagent": "custom agents",
+    "mode": "custom agents, picked by the user",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "vs-code",
+   "names": {
+    "instruction-file": "custom instructions",
+    "scoped-rule": "instructions files with applyTo",
+    "skill": "Agent Skills",
+    "command": "prompt files",
+    "memory": "memory tool; user memory",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools",
+    "settings-file": "settings.json",
+    "permission": "tool approvals; auto-approve settings",
+    "sandbox": "agent sandboxing",
+    "hook": "agent hooks",
+    "ignore-file": "search.exclude",
+    "managed-policy": "enterprise policies",
+    "subagent": "custom agents",
+    "mode": "custom agents in the agent picker",
+    "model-choice": "language models",
+    "plugin": "agent plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "gemini-cli",
+   "names": {
+    "instruction-file": "context files (GEMINI.md)",
+    "skill": "Agent Skills",
+    "command": "custom commands",
+    "memory": "memory (/memory, Auto Memory)",
+    "system-prompt": "system prompt override",
+    "mcp-server": "MCP servers",
+    "tool-selection": "coreTools, excludeTools",
+    "settings-file": "settings.json",
+    "permission": "policy engine",
+    "sandbox": "sandboxing",
+    "hook": "hooks",
+    "ignore-file": ".geminiignore",
+    "managed-policy": "system settings; admin controls",
+    "subagent": "subagents",
+    "model-choice": "model",
+    "plugin": "extensions"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "kiro",
+   "names": {
+    "instruction-file": "steering (inclusion: always); AGENTS.md",
+    "scoped-rule": "steering (inclusion: fileMatch)",
+    "skill": "skills",
+    "command": "manual steering as slash commands",
+    "memory": "memories",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools; allowedTools",
+    "lsp-server": "LSP integration",
+    "settings-file": "CLI settings",
+    "permission": "capability-based permissions",
+    "sandbox": "command sandbox",
+    "hook": "hooks",
+    "ignore-file": ".kiroignore",
+    "managed-policy": "managed settings",
+    "subagent": "custom agents and subagents",
+    "mode": "agent profiles",
+    "model-choice": "model",
+    "plugin": "powers"
+   },
+   "built_in": []
+  },
+  {
+   "id": "devin-desktop",
+   "names": {
+    "instruction-file": "AGENTS.md; global rules",
+    "scoped-rule": "rules (trigger: glob)",
+    "skill": "skills",
+    "command": "custom slash commands",
+    "memory": "memories",
+    "mcp-server": "MCP servers",
+    "tool-selection": "allowed-tools",
+    "settings-file": ".devin/config.json",
+    "permission": "permission rules",
+    "sandbox": "sandbox mode",
+    "hook": "hooks",
+    "ignore-file": ".devinignore",
+    "managed-policy": "organization and enterprise settings",
+    "subagent": "subagents (agent profiles)",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "cline",
+   "names": {
+    "instruction-file": "Cline Rules; AGENTS.md",
+    "scoped-rule": "conditional rules",
+    "skill": "skills",
+    "command": "skills via slash commands",
+    "system-prompt": "system prompt override",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tool policies",
+    "lsp-server": "LSP through plugins",
+    "settings-file": "configuration directory",
+    "permission": "auto-approval",
+    "sandbox": "sandbox mode",
+    "hook": "hooks",
+    "ignore-file": ".clineignore",
+    "managed-policy": "enterprise policy",
+    "subagent": "agent definitions",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "amp",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "scoped-rule": "files with globs frontmatter",
+    "skill": "skills",
+    "command": "plugin commands",
+    "mcp-server": "MCP servers",
+    "tool-selection": "amp.tools.disable",
+    "settings-file": "settings.json",
+    "permission": "MCP permissions; dangerouslyAllowAll",
+    "sandbox": "orbs (cloud sandboxes)",
+    "hook": "plugin event handlers",
+    "managed-policy": "managed settings",
+    "subagent": "custom subagents",
+    "mode": "custom agents",
+    "model-choice": "model selector",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "zed",
+   "names": {
+    "instruction-file": "instructions (AGENTS.md and compatible files)",
+    "skill": "skills",
+    "command": "skills as slash commands",
+    "mcp-server": "MCP servers (context servers)",
+    "tool-selection": "agent profiles' tool availability",
+    "settings-file": "settings.json",
+    "permission": "tool permissions",
+    "sandbox": "Zed Agent sandboxing",
+    "managed-policy": "admin controls",
+    "mode": "agent profiles",
+    "model-choice": "model; subagent model",
+    "plugin": "extensions"
+   },
+   "built_in": [
+    "subagent"
+   ]
+  },
+  {
+   "id": "goose",
+   "names": {
+    "instruction-file": ".goosehints",
+    "skill": "skills",
+    "command": "recipes; custom slash commands",
+    "system-prompt": "system prompt (set or append)",
+    "mcp-server": "extensions (MCP servers)",
+    "settings-file": "config.yaml",
+    "permission": "tool permission levels; approval modes",
+    "hook": "plugin-provided hooks",
+    "subagent": "sub-recipes; subagents",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "memory",
+    "mode"
+   ]
+  },
+  {
+   "id": "opencode",
+   "names": {
+    "instruction-file": "AGENTS.md; instructions",
+    "skill": "skills",
+    "command": "commands",
+    "mcp-server": "MCP servers",
+    "settings-file": "opencode.json(c)",
+    "permission": "permissions",
+    "hook": "plugin hooks",
+    "managed-policy": "system directory; managed preferences",
+    "subagent": "agents (mode: subagent)",
+    "mode": "primary agents",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "factory",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "skills",
+    "command": "custom slash commands",
+    "memory": "automation memory files",
+    "system-prompt": "output styles",
+    "mcp-server": "MCP servers",
+    "tool-selection": "enabled and disabled tools",
+    "settings-file": "settings.json",
+    "permission": "permission rules; autonomy levels",
+    "sandbox": "sandbox",
+    "hook": "hooks",
+    "managed-policy": "organization-managed settings",
+    "subagent": "custom droids",
+    "mode": "agent profiles",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "antigravity-cli",
+   "names": {
+    "instruction-file": "rules; AGENTS.md; GEMINI.md",
+    "scoped-rule": "rules (glob trigger)",
+    "skill": "skills",
+    "command": "rules started by @-mention",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tool allowlists",
+    "settings-file": "settings.json",
+    "permission": "permission rules (allow, ask, deny)",
+    "sandbox": "sandbox",
+    "hook": "hooks",
+    "managed-policy": "organization policies",
+    "subagent": "agents (subagents)",
+    "mode": "agents as the primary session agent",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "grok-build",
+   "names": {
+    "instruction-file": "AGENTS.md; rules",
+    "scoped-rule": "rules (Apply to Specific Files)",
+    "skill": "skills",
+    "command": "commands",
+    "mcp-server": "MCP servers",
+    "settings-file": "settings.json; config.toml",
+    "permission": "permissions.allow",
+    "sandbox": "sandbox",
+    "hook": "hooks",
+    "ignore-file": ".cursorignore",
+    "managed-policy": "team read policy",
+    "subagent": "subagents",
+    "model-choice": "model picker",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "muse-code",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "skills",
+    "command": "workflows",
+    "memory": "project and personal memory",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools, disallowedTools",
+    "settings-file": "settings.json",
+    "permission": "approval modes; permission profiles",
+    "sandbox": "sandbox",
+    "hook": "hooks",
+    "managed-policy": "enterprise-managed configuration",
+    "subagent": "custom agents",
+    "model-choice": "model; effort",
+    "plugin": "plugin bundles"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "deepseek-harness",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "skills",
+    "system-prompt": "system prompt sections",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tool exclude lists",
+    "lsp-server": "local language servers",
+    "settings-file": "profile patch files",
+    "permission": "approval policy",
+    "sandbox": "sandbox policy",
+    "hook": "hooks",
+    "subagent": "custom subagent compositions",
+    "model-choice": "default model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "command",
+    "mode"
+   ]
+  },
+  {
+   "id": "mistral-vibe",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "skills",
+    "command": "custom slash commands (as skills)",
+    "system-prompt": "system prompt",
+    "mcp-server": "MCP servers",
+    "tool-selection": "disabled tools",
+    "settings-file": "config.toml",
+    "permission": "approval policy; tool permissions",
+    "hook": "hooks",
+    "managed-policy": "admin config",
+    "subagent": "custom agents; custom subagents",
+    "mode": "custom agents as the starting agent",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "sandbox"
+   ]
+  },
+  {
+   "id": "pi",
+   "names": {
+    "instruction-file": "context files (AGENTS.md, CLAUDE.md)",
+    "skill": "skills",
+    "command": "prompt templates",
+    "system-prompt": "system prompt files; --append-system-prompt",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools, noTools, excludeTools",
+    "settings-file": "settings.json",
+    "sandbox": "isolated environment",
+    "hook": "extension event handlers",
+    "model-choice": "model",
+    "plugin": "Pi packages; extensions"
+   },
+   "built_in": []
+  },
+  {
+   "id": "zcode",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "skills",
+    "command": "commands; workflows",
+    "memory": "memory",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tools / disallowedTools; allowed-tools",
+    "settings-file": "config.json",
+    "permission": "permission modes",
+    "hook": "hooks",
+    "subagent": "subagents",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "sandbox",
+    "mode"
+   ]
+  },
+  {
+   "id": "kimi-code-cli",
+   "names": {
+    "instruction-file": "AGENTS.md",
+    "skill": "Agent Skills",
+    "command": "skills as slash commands",
+    "mcp-server": "MCP servers",
+    "tool-selection": "allowed_tools",
+    "settings-file": "config.toml",
+    "permission": "approval; YOLO mode",
+    "hook": "hooks",
+    "subagent": "subagents",
+    "mode": "custom agent file",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "qwen-code",
+   "names": {
+    "instruction-file": "QWEN.md",
+    "scoped-rule": "path-gated skills",
+    "skill": "Skills",
+    "command": "workflows",
+    "memory": "auto-memory",
+    "system-prompt": "system prompt flags; output styles",
+    "mcp-server": "MCP servers",
+    "tool-selection": "tool lists",
+    "lsp-server": "LSP servers",
+    "settings-file": "settings.json",
+    "permission": "approval modes; permissions",
+    "sandbox": "sandboxing",
+    "hook": "hooks",
+    "ignore-file": ".qwenignore",
+    "managed-policy": "system settings",
+    "subagent": "subagents",
+    "model-choice": "model; fast model",
+    "plugin": "extensions"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "mini-swe-agent",
+   "names": {
+    "system-prompt": "prompt templates",
+    "settings-file": "global settings; config files",
+    "sandbox": "environments",
+    "mode": "named agent config files",
+    "model-choice": "model"
+   },
+   "built_in": [
+    "permission"
+   ]
+  },
+  {
+   "id": "hermes-agent",
+   "names": {
+    "instruction-file": "context files (.hermes.md, AGENTS.md, CLAUDE.md, .cursorrules)",
+    "skill": "skills",
+    "command": "skills as slash commands",
+    "memory": "persistent memory",
+    "system-prompt": "SOUL.md (agent identity)",
+    "mcp-server": "MCP servers",
+    "tool-selection": "toolsets",
+    "lsp-server": "LSP integration",
+    "settings-file": "config.yaml",
+    "permission": "command approvals; write safety",
+    "sandbox": "terminal backends (sandboxes)",
+    "hook": "lifecycle hooks",
+    "managed-policy": "managed scope",
+    "mode": "profiles",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": [
+    "subagent"
+   ]
+  },
+  {
+   "id": "kilo-code",
+   "names": {
+    "instruction-file": "AGENTS.md; instructions",
+    "skill": "skills",
+    "command": "workflows as slash commands",
+    "memory": "project memory",
+    "mcp-server": "MCP servers",
+    "lsp-server": "language servers",
+    "settings-file": "kilo.json",
+    "permission": "permissions",
+    "sandbox": "Cloud Agent sandbox",
+    "hook": "plugin hooks",
+    "ignore-file": ".kilocodeignore",
+    "managed-policy": "organization/MDM-managed config",
+    "subagent": "agents (mode: subagent)",
+    "mode": "agents (mode: primary)",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  },
+  {
+   "id": "oh-my-pi",
+   "names": {
+    "instruction-file": "context files (AGENTS.md, RULES.md, CLAUDE.md)",
+    "scoped-rule": "stream rules",
+    "skill": "skills",
+    "command": "prompt templates",
+    "memory": "cross-session memory",
+    "system-prompt": "SYSTEM.md, APPEND_SYSTEM.md",
+    "mcp-server": "MCP servers",
+    "tool-selection": "agent tools",
+    "lsp-server": "language servers",
+    "settings-file": "config.yml",
+    "permission": "approval modes; restricted folders; tool interceptor",
+    "hook": "lifecycle hooks (extensions)",
+    "subagent": "custom subagents",
+    "model-choice": "model",
+    "plugin": "plugins and marketplaces; extensions"
+   },
+   "built_in": [
+    "mode"
+   ]
+  },
+  {
+   "id": "openhands",
+   "names": {
+    "instruction-file": "repository AGENTS.md",
+    "scoped-rule": "keyword-triggered skills",
+    "skill": "skills",
+    "command": "plugin slash commands",
+    "memory": "persistent memory",
+    "system-prompt": "system_prompt",
+    "mcp-server": "MCP servers",
+    "tool-selection": "custom tool sets",
+    "settings-file": "config.toml",
+    "permission": "confirmation policy; security analyzer",
+    "sandbox": "sandbox images",
+    "hook": "hooks",
+    "managed-policy": "verified models registry",
+    "subagent": "registered agents",
+    "mode": "agent profiles",
+    "model-choice": "model",
+    "plugin": "plugins"
+   },
+   "built_in": []
+  }
  ]
 }

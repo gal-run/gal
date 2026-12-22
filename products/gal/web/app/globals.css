@@ -39,6 +39,9 @@ th { background: var(--raised); white-space: nowrap }
 td[data-half] { font-weight: 600; white-space: nowrap }
 td[data-half]::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--ink) }
 td[data-half='guidance']::before { border-radius: 50%; background: var(--link) }
+th[scope='row']::first-letter { text-transform: uppercase }
+details .table { margin: 0 1rem 1rem }
+details > p { margin: 0 1rem .75rem; font-size: .875rem }
 .note { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--raised) }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
 @media (max-width: 700px) {

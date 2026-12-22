@@ -4,8 +4,8 @@ A small Go service that serves the results of [question 001](../../../../researc
 
 | Request | Answer |
 |---|---|
-| `GET /v1/agents` | the study's registry: 27 agents, the files their documentation names, the half of each, and the counts |
-| `GET /v1/parts` | question 002's table: 19 kinds with their effects and triggers, and the 77 project paths the documentation names |
+| `GET /v1/agents` | the study's registry: 27 agents, the files their documentation names, the half of each, and the counts; and question 002's parts of each agent, under the agent's own names |
+| `GET /v1/parts` | question 002's table: 19 kinds with their effects and triggers, the 77 project paths the documentation names, and each agent's own names |
 | `GET /v1/configurations/sample` | an invented configuration, grouped into guidance, controls and neither, with each part's effects and trigger |
 | `GET /healthz` | `{"status":"ok"}` |
 

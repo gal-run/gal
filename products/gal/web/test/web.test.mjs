@@ -66,8 +66,21 @@ test('Agents lists every file the service serves, with its half', async () => {
   const html = await page(`${app}/agents`)
   const rows = [...html.matchAll(/<td><code>([^<]+)<\/code>.*?<td data-half="(\w+)">/g)].map(([, path, half]) => [path, half])
   assert.deepEqual(rows, registry.agents.flatMap((a) => a.files.map((f) => [f.path, f.half])))
-  assert.match(html, /<strong>27 agents<\/strong> · 54 files · 28 guidance · 26 controls/)
-  assert.match(html, /read on 10 December 2026/)
+  assert.match(html, /<strong>27 agents<\/strong> · 19 kinds of part · 54 files: 28 guidance, 26 controls/)
+  assert.match(html, /files on 10 December 2026/)
+})
+
+test('Agents lists each agent\'s parts under its own names, with what each does and when', async () => {
+  const registry = await (await fetch(`${service}/v1/agents`)).json()
+  const html = await page(`${app}/agents`)
+  const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
+  assert.equal(rows.length, 393)
+  assert.deepEqual(rows.map(([, , does, when]) => [does, when]),
+    registry.agents.flatMap((a) => a.parts.map((p) => [p.effects.join(' or '), p.trigger || 'not stated'])))
+  assert.deepEqual(rows[0], ['instruction file', 'CLAUDE.md', 'text for the model', 'always'])
+  assert.deepEqual(rows.find(([kind]) => kind === 'permission'), ['permission', 'permission rules; permission modes', 'a decision on an action', 'not stated'])
+  assert.match(html, /Not found in the documentation read: ignore file\./)
+  assert.match(html, /were not checked agent by agent/)
 })
 
 test('the first page is Configurations, and pages carry a content policy', async () => {

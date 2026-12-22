@@ -4,7 +4,7 @@
 Question 002 coded, for each of 27 coding agents, which of 19 kinds of configuration its documentation names and where
 (M6), and answered that every item has an effect and a trigger (section 3.2). This script turns the two into a table a
 program can read: for each kind, its effects, its trigger and its half; for each project path the documentation names,
-the kind of file it is and the agents that name it.
+the kind of file it is and the agents that name it; for each agent, its own name for every kind it documents.
 
   python3 scripts/parts.py build   write 002-what-are-the-parts/data/parts-20261213.json
   python3 scripts/parts.py check   rebuild in memory, compare with the file and with section 3.2, print the tallies
@@ -19,7 +19,10 @@ Paths in the home directory are left out, and so are names other tools use for t
 reads a project folder cannot tell whose they are. A path several kinds share is listed once per kind.
 
 The effect and the trigger of a kind are the study's own construction, applied by one coder (section 3.4). A kind whose
-trigger section 3.2 does not state has none here.
+trigger section 3.2 does not state has none here. They belong to the kind and were not coded for each agent.
+
+An agent's `names` holds the kinds coded `yes` and its `built_in` those coded `built-in`: the agent has the capability, but
+the user writes nothing in it. A kind in neither was not found in the documentation read.
 
 Standard library only. Run from research/agent-configuration.
 """
@@ -91,12 +94,16 @@ def build():
     with open(REGISTRY, encoding="utf-8") as f:
         names = {agent["ref"]: agent["id"] for agent in json.load(f)["agents"]}
     paths, kinds = collections.defaultdict(list), []
+    agents = {ref: {"id": agent, "names": {}, "built_in": []} for ref, agent in names.items()}
     for row in rows:
         ref, _, kind = row["row"].partition("|")
         if kind not in kinds:
             kinds.append(kind)
+        if row["code"] == "built-in":
+            agents[ref]["built_in"].append(kind)
         if row["code"] != "yes":
             continue
+        agents[ref]["names"][kind] = row["name"]
         for path in patterns(row["where"]):
             parts, folder = segments(path)
             key = ("/".join(parts), folder, kind)
@@ -118,9 +125,10 @@ def build():
             for k in kinds
         ],
         "files": [
-            {"path": p, "folder": folder, "kind": k, "agents": sorted(agents)}
-            for (p, folder, k), agents in sorted(paths.items(), key=lambda x: (x[0][0], order[x[0][2]]))
+            {"path": p, "folder": folder, "kind": k, "agents": sorted(named_by)}
+            for (p, folder, k), named_by in sorted(paths.items(), key=lambda x: (x[0][0], order[x[0][2]]))
         ],
+        "agents": list(agents.values()),
     }
 
 
@@ -148,6 +156,11 @@ def check():
             problems.append(f"{effect}: half {half!r}, section 3.2 says {cell_half!r}")
         problems += [f"{effect}: section 3.2 does not list {k}" for k in kinds if k not in cell]
     problems += [f"{k['id']} has no effect" for k in table["kinds"] if not k["effects"]]
+    counts = {k: (int(y), int(b)) for k, y, b in re.findall(r"^\| ([\w-]+) \| \w+ \| (\d+) \| (\d+) \| \d+ \|", open(README, encoding="utf-8").read(), re.M)}
+    for kind in (k["id"] for k in table["kinds"]):
+        found = (sum(kind in a["names"] for a in table["agents"]), sum(kind in a["built_in"] for a in table["agents"]))
+        if found != counts.get(kind):
+            problems.append(f"{kind}: {found} agents (yes, built-in), section 2.1 says {counts.get(kind)}")
     print(f"{len(table['kinds'])} kinds, {sum(k['trigger'] is not None for k in table['kinds'])} with a trigger; "
           f"{len(table['files'])} project paths of {len({f['kind'] for f in table['files']})} kinds, "
           f"named by {len({a for f in table['files'] for a in f['agents']})} agents")

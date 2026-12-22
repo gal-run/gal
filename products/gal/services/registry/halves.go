@@ -33,14 +33,20 @@ type Agent struct {
 	Name         string   `json:"name"`
 	Files        []File   `json:"files"`
 	NoFileOfKind []string `json:"no_file_of_kind"`
+	// Parts, BuiltIn and NotFound are question 002's: the kinds its documentation describes, those that are built in, and those not found in it.
+	Parts    []Part   `json:"parts"`
+	BuiltIn  []string `json:"built_in"`
+	NotFound []string `json:"not_found"`
 }
 
-// Agents is the study's registry, with its counts.
+// Agents is the study's registry, with its counts. The two questions read the documentation on different days.
 type Agents struct {
 	DocumentationRead string  `json:"documentation_read"`
+	PartsRead         string  `json:"parts_read"`
 	Files             int     `json:"files"`
 	Guidance          int     `json:"guidance"`
 	Controls          int     `json:"controls"`
+	Kinds             int     `json:"kinds"`
 	Agents            []Agent `json:"agents"`
 }
 
@@ -146,10 +152,7 @@ func group(c Configuration, parts Parts) (Grouped, error) {
 		if !ok {
 			return Grouped{}, fmt.Errorf("question 002 has no kind for %q", s.Kind)
 		}
-		for _, e := range kind.Effects {
-			s.Effects = append(s.Effects, e.Effect)
-		}
-		s.Trigger = kind.Trigger
+		s.Effects, s.Trigger = kind.effects(), kind.Trigger
 		for i := range g.Groups {
 			if g.Groups[i].Half == half {
 				g.Groups[i].Sections = append(g.Groups[i].Sections, s)
