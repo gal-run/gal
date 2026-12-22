@@ -76,6 +76,13 @@ S:	Supported
 P:	research/company/README.md
 F:	research/company/
 
+GAL, THE PRODUCT
+M:	Shay <patches@lists.gal.run>
+L:	patches@lists.gal.run
+S:	Supported
+P:	products/gal/README.md
+F:	products/gal/
+
 IMAGINED COSMOS
 M:	Shay <patches@lists.gal.run>
 L:	patches@lists.gal.run

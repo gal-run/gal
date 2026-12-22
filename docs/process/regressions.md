@@ -7,4 +7,4 @@ from its data, a script that no longer runs.
   archive thread. Being reverted is not a verdict on the idea.
 - **A report names the change and the check.** Say which commit, which check, and what you saw.
 - **A fix names what it fixes.** Use `Fixes: <12 hex digits of the commit> ("its subject")`.
-- **An agent tracks open regressions** in the archive until a fix is recorded, and reminds the maintainers. A person closes them.
+- **A maintainer tracks open regressions** in the archive until a fix is recorded. Tracking by an agent is planned and does not exist yet.

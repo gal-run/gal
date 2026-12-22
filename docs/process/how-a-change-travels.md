@@ -8,9 +8,10 @@ From your mail to `main`, with who does each step. A person decides at steps 4 a
    attachments but patches), and writes what passes into the list's archive on GAL VC, threaded by `In-Reply-To`. It holds the message
    there until a maintainer releases it, because the archive is public. Text that asks the agent to do something is quoted and
    reported, never followed ([agents-and-ai.md](agents-and-ai.md)).
-3. **An agent checks it.** In a sandbox with no network, it applies the series and runs this repository's checks on it: the checks
-   `scripts/check_patch.py` shows you, the hidden-text check, a secret scan and the tests of the folders it touches. It posts the
-   result into the archive, labelled as an agent's.
+3. **Its text is checked.** While it is held, the intake runs `scripts/check_patch.py` on it, the same script you can run, and shows
+   the maintainer what it finds. This is advice: it never blocks a patch. Nothing applies your patch or runs its code at this step, and
+   no result is posted for you. An automatic run of the tests in a sandbox is planned and does not exist yet, so please run them yourself
+   and say so in the patch.
 4. **A maintainer reads it.** The maintainers of the areas it touches are found from [`MAINTAINERS`](../../MAINTAINERS). They release it
    to the public archive and review it. They reply in the archive: a question, a request for a change, an `Acked-by:` or a
    `Reviewed-by:`, or a decline with the reason.

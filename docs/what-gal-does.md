@@ -28,18 +28,21 @@ as "run any shell command without asking", is enough for an agent to delete a fo
 
 ## What is in this repository
 
-This repository is the **open research** behind that work, not the product. It holds questions answered from primary sources, the data, and
+This repository holds the **open research** behind that work and the **first open part of the product**. The research is questions answered from primary sources, the data, and
 the code that makes every number: what the layer of agent files is and what to call it ([001](../research/agent-configuration/001-what-is-it-called/)),
-what its parts are ([002](../research/agent-configuration/002-what-are-the-parts/)), and later studies that measure how agents behave. Because it is
-research, there is nothing to install here.
+what its parts are ([002](../research/agent-configuration/002-what-are-the-parts/)), and later studies that measure how agents behave. The product part is
+[`products/gal`](../products/gal/): a study's result goes in there once the study is done. The signed releases described above (`gal install`,
+`gal status`, `gal restore`) are not in this repository.
 
 ## What you can run today
 
 - Any study's `check.sh`, which reruns its checks and compares them with the recorded results ([`first-patch.md`](process/first-patch.md)).
 - The checks in `scripts/`: `check_patch.py` and `get_maintainer.py`.
 
-The scanner described above is a separate free tool; it is waiting for review and will be published in this repository. Until it is, there is
-no single thing here you can run and see GAL work, and that is the gap this page admits.
+- `gal scan`, which lists the agent configuration files in a folder and says which are guidance and which are controls
+  ([`products/gal`](../products/gal/) says how to build it). It reads names and sizes only and never opens a file.
+
+The scoring and the risk findings described above belong to a separate scanner that is not in this repository.
 
 ## Why a company does this
 

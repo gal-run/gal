@@ -50,7 +50,25 @@ resolves to a file or a heading. Standard library only, with tests that build th
 The checks (`scripts/check_hidden_text.py`, `scripts/check_patch.py`, `scripts/get_maintainer.py`) are written for Linux and macOS. Run
 them and their tests on Windows, or on a Python version we have not tried, and report what breaks, with the output.
 
-## 8. Improve these pages
+## 8. Try the product on another system (an hour)
+
+[`products/gal`](../../products/gal/) has been tested on Linux x86_64 only. Build it on macOS, Windows or Linux on ARM, run `make test`, and
+send what happened: your system and tool versions, whether it passed, and the output if it did not. A fix is welcome as a second patch.
+
+## 9. Find a file `gal scan` gets wrong (an hour)
+
+Run `gal scan` on a project you know. If it misses an agent's configuration file, or names the wrong agent or half for one, send the
+file's path, what `gal scan` said, and the vendor's page that says what the file is. Paths only, please: do not send what is in the files, and leave out
+any path you would not want published. A good patch adds a case to the tests that fails before the fix.
+
+## 10. Bring a study's result into the product (several days)
+
+The product takes in one study at a time, and only what the study found. 001 is in it and a maintainer is working on 002. Studies
+[003](../../research/agent-configuration/003-how-do-the-parts-compose/) to [012](../../research/agent-configuration/012-minimal-configuration/) are not started. Pick one
+and send a plan to the list before any code: which result, what `gal scan` or the web app would show that it does not show now, and
+which of the study's data files it reads. If a study gives the product nothing to show, saying so with the reason is a good result too.
+
+## 11. Improve these pages
 
 If something in `CONTRIBUTING.md` or `docs/process/` was unclear, or wrong, or a step failed for you, send the fix. You are the best
 judge of what a newcomer needs. Translations of `CONTRIBUTING.md` are welcome; a translation says which version of the English it
