@@ -1,0 +1,74 @@
+// The built web app against the real registry service: run `npm run build` first. `make test` in products/gal does both.
+import assert from 'node:assert/strict'
+import { spawn } from 'node:child_process'
+import { createServer } from 'node:net'
+import { after, before, test } from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+const WEB = fileURLToPath(new URL('..', import.meta.url))
+const running = []
+
+const freePort = () => new Promise((resolve) => {
+  const server = createServer().listen(0, '127.0.0.1', () => { const { port } = server.address(); server.close(() => resolve(port)) })
+})
+async function start(command, args, options, url) {
+  const child = spawn(command, args, { stdio: 'inherit', ...options, env: { ...process.env, ...options.env } })
+  running.push(child)
+  for (let i = 0; i < 150; i++) {
+    if (await fetch(url).then((r) => r.ok, () => false)) return
+    await new Promise((resolve) => setTimeout(resolve, 200))
+  }
+  throw new Error(`${command} did not answer on ${url}`)
+}
+async function web(service) {
+  const url = `http://127.0.0.1:${await freePort()}`
+  await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', new URL(url).port],
+    { cwd: WEB, env: { GAL_REGISTRY_URL: service, NEXT_TELEMETRY_DISABLED: '1' } }, `${url}/logo.svg`)
+  return url
+}
+const page = async (url) => (await (await fetch(url)).text()).replaceAll('<!-- -->', '')
+
+let service, app
+before(async () => {
+  const address = `127.0.0.1:${await freePort()}`
+  service = `http://${address}`
+  await start(process.env.REGISTRY_BIN ?? `${WEB}../services/registry/registry`, [], { env: { GAL_REGISTRY_ADDR: address } }, `${service}/healthz`)
+  app = await web(service)
+})
+after(() => running.forEach((child) => child.kill()))
+
+test('Configurations puts each section under the half the study gives it', async () => {
+  const html = await page(`${app}/configurations`)
+  const found = {}
+  let half
+  for (const [, title, label] of html.matchAll(/<h3><b>([^<]+)<\/b>|<\/svg> ([^<]+) <span class="count">/g)) {
+    if (title) half = title
+    else found[label] = half
+  }
+  assert.deepEqual(found, { 'AGENTS.md': 'Guidance', Commands: 'Guidance', Hooks: 'Controls', Settings: 'Controls', Subagents: 'Neither half' })
+  assert.match(html, /Sample data/)
+})
+
+test('Agents lists every file the service serves, with its half', async () => {
+  const registry = await (await fetch(`${service}/v1/agents`)).json()
+  const html = await page(`${app}/agents`)
+  const rows = [...html.matchAll(/<td><code>([^<]+)<\/code>.*?<td data-half="(\w+)">/g)].map(([, path, half]) => [path, half])
+  assert.deepEqual(rows, registry.agents.flatMap((a) => a.files.map((f) => [f.path, f.half])))
+  assert.match(html, /<strong>27 agents<\/strong> · 54 files · 28 guidance · 26 controls/)
+  assert.match(html, /read on 10 December 2026/)
+})
+
+test('the first page is Configurations, and pages carry a content policy', async () => {
+  const response = await fetch(app)
+  assert.equal(new URL(response.url).pathname, '/configurations')
+  assert.match(response.headers.get('content-security-policy'), /default-src 'self'/)
+})
+
+test('without the service both pages say so instead of showing an empty result', async () => {
+  const alone = await web(`http://127.0.0.1:${await freePort()}`)
+  for (const path of ['/configurations', '/agents']) {
+    const html = await page(alone + path)
+    assert.match(html, /The registry service is not answering/)
+    assert.doesNotMatch(html, /27 agents|Guidance<\/b>/)
+  }
+})

@@ -1,8 +1,8 @@
-//! `gal-scan [FOLDER] [--json]`: the agent configuration files a folder holds, each with the half question 001 gives it.
+//! `gal scan [FOLDER] [--json]`: the agent configuration files a folder holds, each with the half question 001 gives it.
 //! Read-only: it reads names and sizes and opens no file. No network, nothing written.
 
-use gal_scan::registry::{configuration_view, render, Configuration};
-use gal_scan::walk::{walk, Limits, MAX_FILES};
+use crate::registry::{configuration_view, render, Configuration};
+use crate::walk::{walk, Limits, MAX_FILES};
 use serde::Serialize;
 use std::path::PathBuf;
 
@@ -14,41 +14,35 @@ struct JsonReport<'a> {
     truncated: bool,
 }
 
-const USAGE: &str = "usage: gal-scan [FOLDER] [--json]
+pub const USAGE: &str = "usage: gal scan [FOLDER] [--json]
 
 Lists the agent configuration files in FOLDER (default: the current folder) and, for each, the half question 001 gives it:
 guidance (the model reads it and can ignore it) or controls (the harness enforces it). The half comes only from the study's
 public registry; a file the registry does not name is listed as not coded in 001.
 
-  --json       print the result as JSON (schema 1)
-  -h, --help   show this text
-  -V, --version";
+  --json         print the result as JSON (schema 1)
+  --halves-only  the two halves and nothing else, which is all this prints anyway
+  -h, --help     show this text";
 
-fn main() {
-    std::process::exit(run(std::env::args().skip(1).collect()));
-}
-
-fn run(args: Vec<String>) -> i32 {
+/// Runs the scan on the arguments that follow the command's name and returns the exit code.
+pub fn run(args: Vec<String>) -> i32 {
     let mut folder: Option<String> = None;
     let mut json = false;
     for arg in &args {
         match arg.as_str() {
             "--json" => json = true,
+            "--halves-only" => {} // the only view there is; accepted so the command in question 001's demo video runs as shown
             "-h" | "--help" => {
                 println!("{USAGE}");
                 return 0;
             }
-            "-V" | "--version" => {
-                println!("gal-scan {}", env!("CARGO_PKG_VERSION"));
-                return 0;
-            }
             other if other.starts_with('-') => {
-                eprintln!("gal-scan: unknown option {other}\n{USAGE}");
+                eprintln!("gal scan: unknown option {other}\n{USAGE}");
                 return 2;
             }
             other => {
                 if folder.replace(other.to_string()).is_some() {
-                    eprintln!("gal-scan: one folder at most\n{USAGE}");
+                    eprintln!("gal scan: one folder at most\n{USAGE}");
                     return 2;
                 }
             }
@@ -58,7 +52,7 @@ fn run(args: Vec<String>) -> i32 {
     let found = match walk(&folder, Limits::default()) {
         Ok(found) => found,
         Err(e) => {
-            eprintln!("gal-scan: cannot read {}: {e}", folder.display().to_string().escape_debug());
+            eprintln!("gal scan: cannot read {}: {e}", folder.display().to_string().escape_debug());
             return 1;
         }
     };

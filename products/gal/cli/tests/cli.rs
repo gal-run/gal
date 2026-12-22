@@ -1,4 +1,4 @@
-//! `gal-scan`, run as a program on synthetic folders. The demo folder is the one question 001's demo used; its expected output is the golden file.
+//! `gal scan`, run as a program on synthetic folders. The demo folder is the one question 001's demo used; its expected output is the golden file.
 
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -7,7 +7,7 @@ use std::path::Path;
 use std::process::{Command, Output, Stdio};
 use tempfile::TempDir;
 
-const BIN: &str = env!("CARGO_BIN_EXE_gal-scan");
+const BIN: &str = env!("CARGO_BIN_EXE_gal");
 
 const DEMO: [(&str, &str); 9] = [
     ("CLAUDE.md", "# Project rules\nUse tabs.\n"),
@@ -32,7 +32,7 @@ fn tree(files: &[(&str, &str)]) -> TempDir {
 }
 
 fn run(args: &[&str]) -> Output {
-    Command::new(BIN).env_clear().stdin(Stdio::null()).args(args).output().unwrap()
+    Command::new(BIN).env_clear().stdin(Stdio::null()).arg("scan").args(args).output().unwrap()
 }
 
 fn out(o: &Output) -> String {
@@ -69,6 +69,23 @@ fn the_demo_folder_prints_exactly_the_golden_report() {
 }
 
 #[test]
+fn the_command_in_the_demo_video_prints_the_golden_report_too() {
+    let dir = tree(&DEMO);
+    let o = Command::new(BIN).env_clear().current_dir(dir.path()).args(["scan", ".", "--halves-only"]).output().unwrap();
+    assert!(o.status.success(), "{}", err(&o));
+    assert_eq!(out(&o), include_str!("golden/acme-service.txt").replace("<folder>", "."));
+}
+
+#[test]
+fn anything_but_scan_is_refused_with_the_usage() {
+    for args in [vec![], vec!["."], vec!["--json"], vec!["install"]] {
+        let o = Command::new(BIN).env_clear().args(&args).output().unwrap();
+        assert_eq!((o.status.code(), out(&o).as_str()), (Some(2), ""), "{args:?}");
+        assert!(err(&o).starts_with("usage: gal scan"), "{args:?}");
+    }
+}
+
+#[test]
 fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
     let dir = tree(&DEMO);
     let o = run(&["--json", dir.path().to_str().unwrap()]);
@@ -97,7 +114,7 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
 #[test]
 fn with_no_folder_given_it_reads_the_current_folder() {
     let dir = tree(&DEMO);
-    let o = Command::new(BIN).env_clear().current_dir(dir.path()).output().unwrap();
+    let o = Command::new(BIN).env_clear().current_dir(dir.path()).arg("scan").output().unwrap();
     assert!(out(&o).contains("guidance: 4 files, controls: 2 files"), "{}", out(&o));
 }
 
@@ -116,7 +133,7 @@ fn bad_use_is_refused_before_anything_is_read() {
     for args in [vec!["--nope"], vec![folder, "second-folder"], vec!["--halves"]] {
         let o = run(&args);
         assert_eq!(o.status.code(), Some(2), "{args:?}");
-        assert!(err(&o).contains("usage: gal-scan"), "{args:?}");
+        assert!(err(&o).contains("usage: gal scan"), "{args:?}");
         assert_eq!(out(&o), "");
     }
 }
@@ -124,17 +141,18 @@ fn bad_use_is_refused_before_anything_is_read() {
 #[test]
 fn a_missing_folder_or_a_file_is_an_error_not_an_empty_report() {
     for target in ["/definitely/not/here", "Cargo.toml"] {
-        let o = Command::new(BIN).env_clear().current_dir(env!("CARGO_MANIFEST_DIR")).arg(target).output().unwrap();
+        let o = Command::new(BIN).env_clear().current_dir(env!("CARGO_MANIFEST_DIR")).args(["scan", target]).output().unwrap();
         assert_eq!(o.status.code(), Some(1), "{target}");
-        assert!(err(&o).starts_with("gal-scan: cannot read "), "{target}: {}", err(&o));
+        assert!(err(&o).starts_with("gal scan: cannot read "), "{target}: {}", err(&o));
         assert_eq!(out(&o), "");
     }
 }
 
 #[test]
 fn help_and_version_work() {
-    assert!(out(&run(&["--help"])).starts_with("usage: gal-scan"));
-    assert!(out(&run(&["-V"])).starts_with("gal-scan 0.1.0"));
+    assert!(out(&run(&["--help"])).starts_with("usage: gal scan"));
+    let version = Command::new(BIN).env_clear().arg("--version").output().unwrap();
+    assert_eq!(out(&version), "gal 0.1.0\n");
 }
 
 #[test]

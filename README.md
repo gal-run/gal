@@ -57,6 +57,12 @@ internally: one tree, one history, every project a folder.
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 003 answered, 19 Dec 2026 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | A reproduction of a running-vacuum cosmology calculation, compared with public DESI summary statistics, with its independent verification records | published here 19 Dec 2026; large inputs, films and pages held back |
 
+### Product
+
+| Project | What it is | Status |
+|---|---|---|
+| [GAL](products/gal/) | What question 001 changed in the product: the `gal scan` command (Rust), a registry service (Go) and a web app | runs on your machine, sample data; not deployed |
+
 ## Conventions
 
 - Every project folder has a README in one layout: its logo and name, one sentence on what it does, then only the

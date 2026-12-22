@@ -12,7 +12,7 @@ use crate::walk::Walked;
 use serde::{Deserialize, Serialize};
 use std::sync::OnceLock;
 
-const RAW: &str = include_str!("../../001-what-is-it-called/data/registry-20261210.json");
+const RAW: &str = include_str!("../../../../research/agent-configuration/001-what-is-it-called/data/registry-20261210.json");
 
 /// sha256 of `data/registry-20261210.json`.
 pub const REGISTRY_SHA256: &str = "d586fd46fc40e5d9e81358e71dc9d08c755994c4ac824a6f5a4d725262f740f5";

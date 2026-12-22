@@ -1,6 +1,6 @@
-//! `gal-scan`: which agent configuration files a folder holds, and the half of each that question 001 gives it.
+//! `gal scan`: which agent configuration files a folder holds, and the half of each that question 001 gives it.
 //!
-//! Question 001 (`../001-what-is-it-called`) proposes "agent configuration" in two halves: guidance, which the model
+//! Question 001 (`../../../research/agent-configuration/001-what-is-it-called`) proposes "agent configuration" in two halves: guidance, which the model
 //! reads and can ignore, and controls, which the harness enforces. Its registry names, for 27 coding agents, the file each one's documentation
 //! says it reads. This crate lists a folder's files against that registry and nothing more.
 //!
@@ -13,4 +13,5 @@
 
 pub mod recognize;
 pub mod registry;
+pub mod scan;
 pub mod walk;

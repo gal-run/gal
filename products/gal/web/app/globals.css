@@ -1,0 +1,49 @@
+/* The colours of gal.run, light and dark. */
+:root { color-scheme: light dark; --paper: #fbfbfa; --raised: #f3f3f2; --ink: #16171a; --muted: #5d6068; --line: #e3e4e6; --link: #00709e; --accent: #7a3fc4; --on-accent: #fff }
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #0e0e11; --raised: #17181c; --ink: #ececee; --muted: #9a9ca5; --line: #26272c; --link: #33d1ff; --accent: #b98af7; --on-accent: #0e0e11 }
+}
+* { box-sizing: border-box }
+body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif }
+aside { padding: 1rem; border-right: 1px solid var(--line) }
+.brand { display: flex; align-items: center; gap: .5rem; margin: 0 .5rem 1.5rem; font-size: 1.25rem }
+nav { display: grid; gap: .25rem }
+nav a { display: flex; align-items: center; gap: .75rem; min-height: 44px; padding: 0 .75rem; border-radius: 6px; color: var(--muted); text-decoration: none }
+nav a:hover { background: var(--raised) }
+nav a[aria-current] { background: var(--accent); color: var(--on-accent) }
+main { width: 100%; max-width: 64rem; margin: 0 auto; padding: 2.5rem 1.5rem }
+h1 { margin: 0 0 .75rem; font-size: 1.875rem; line-height: 1.2; letter-spacing: -.02em }
+h2 { margin: 0; font-size: 1.125rem }
+h3 { margin: 1.5rem 0 .5rem; color: var(--muted); font-size: .875rem; font-weight: 400 }
+h3 b { color: var(--ink); text-transform: uppercase; letter-spacing: .04em }
+p { max-width: 74ch; margin: 0 0 .75rem }
+a { color: var(--link); text-underline-offset: 3px }
+code, pre { font-family: ui-monospace, monospace; font-size: .8125rem }
+.muted, small { color: var(--muted) }
+.muted strong { color: var(--ink) }
+.card { margin-top: 1.5rem; padding: 1.5rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised) }
+details { margin-bottom: .5rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper) }
+summary { display: flex; align-items: center; gap: .625rem; min-height: 44px; padding: 0 1rem; cursor: pointer; list-style: none }
+summary::-webkit-details-marker { display: none }
+summary svg { color: var(--muted) }
+details[open] summary svg { transform: rotate(90deg) }
+.count { min-width: 1.5rem; padding: 0 .375rem; border-radius: 1rem; background: var(--raised); color: var(--accent); font-size: .8125rem; text-align: center }
+.item { padding: 0 1rem .5rem }
+.item p { margin-bottom: .25rem }
+pre { margin: 0 0 .5rem; padding: .75rem; overflow-x: auto; border: 1px solid var(--line); border-radius: 6px; background: var(--raised) }
+.table { overflow-x: auto; border: 1px solid var(--line); border-radius: 8px }
+table { width: 100%; border-collapse: collapse; font-size: .875rem }
+th, td { padding: .5rem .75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top }
+th { background: var(--raised); white-space: nowrap }
+td[data-half] { font-weight: 600; white-space: nowrap }
+td[data-half]::before { content: ''; display: inline-block; width: 8px; height: 8px; margin-right: 8px; background: var(--ink) }
+td[data-half='guidance']::before { border-radius: 50%; background: var(--link) }
+.note { margin-top: 1rem; padding: .75rem 1rem; border-left: 3px solid var(--accent); background: var(--raised) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+@media (max-width: 700px) {
+  body { display: block }
+  aside { border: 0; border-bottom: 1px solid var(--line) }
+  .brand { margin-bottom: .75rem }
+  nav { display: flex }
+  .card { padding: 1rem }
+}
