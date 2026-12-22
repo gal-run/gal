@@ -339,6 +339,8 @@ fn every_rule_has_one_outcome_and_an_unfinished_rule_is_refused() {
         "src/* lib/*",
         " src/*",
         "src/* ",
+        "src/a.py lib/b.py",
+        "src/*\\tlib/*",
     ] {
         let rules = doc(&MARKER.replace("src/*", paths));
         assert!(rules.problems().iter().any(|p| p.contains("would miss files")), "{paths}: {:?}", rules.problems());

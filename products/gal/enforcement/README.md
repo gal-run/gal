@@ -19,7 +19,7 @@ object = "files"
 check = { kind = "absent", paths = "src/*", pattern = "DO-NOT-SHIP" }
 ```
 
-`paths` is one pattern, not a list, written from the project folder. A pattern that matches no file passes without a warning. `*` also matches `/`, so `src/*` covers every folder below `src`, and `*.py` every Python file. A bare `src` matches only a file with that name. Commas, braces, backslashes and `**/` are refused, because they would match less than they seem to. `present` asks that every matching file contains the pattern: if no file matches, the rule passes.
+`paths` is one pattern, not a list, written from the project folder. A pattern that matches no file passes without a warning. `*` also matches `/`, so `src/*` covers every folder below `src`, and `*.py` every Python file. A bare `src` matches only a file with that name. Commas, spaces, braces, backslashes and `**/` are refused, because they would match less than they seem to. For a space in a file name, write `?`. `present` asks that every matching file contains the pattern: if no file matches, the rule passes.
 
 `settles` says when the rule is decided: at an `action`, by an `order` of actions, or at the `handover`. `object` says what it is about: `commands`, `files`, `access`, `history` or the `reply`. The keys come from [E006's draft specification](../../../research/agent-configuration/E006-the-foundation/spec/SPEC.md).
 

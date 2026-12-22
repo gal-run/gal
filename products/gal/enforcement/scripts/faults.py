@@ -68,7 +68,7 @@ FAULTS = [  # file, what it says, what the fault says, the guarantee it breaks
     ("rules.rs", "matches!(part, \"\" | \".\" | \"..\")", "part == \"-\"", "paths that match nothing are refused"),
     ("rules.rs", "|| paths.contains(\"**/\")", "", "a pattern that misses the files at the top is refused"),
     ("rules.rs", "paths.contains(['{', '}', '\\\\', ','])", "paths.is_empty()", "a pattern the gate would read as plain text is refused"),
-    ("rules.rs", "|| paths.contains(\"* \")", "", "two patterns with a space between them are refused"),
+    ("rules.rs", "|| paths.contains(char::is_whitespace)", "", "two patterns with a space between them are refused"),
     ("rules.rs", "&& !name.starts_with('_')", "", "vouching for a server doesn't cover one whose name ends in a line"),
     ("state.rs", "if text.contains('\\0') {", "if false {", "a file in another encoding refuses"),
     ("state.rs", "&& reaches(paths, &path)", "", "a link the rule can't reach doesn't matter"),

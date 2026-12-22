@@ -194,11 +194,11 @@ impl Rule {
 }
 
 /// Would these paths match less than they seem to say? Then the rule would pass without a look at the file. The files are written as
-/// `src/a.py`, `*` already covers folders, this is one pattern and not a list, and braces and backslashes are ordinary characters here.
+/// `src/a.py`, `*` already covers folders, and braces and backslashes are ordinary characters here.
+/// Two patterns with a space or a comma between them would be read as one long name. `?` matches a space in a file name.
 fn misses(paths: &str) -> bool {
     paths.contains(['{', '}', '\\', ','])
-        || paths.contains("* ")
-        || paths.trim() != paths
+        || paths.contains(char::is_whitespace)
         || paths.contains("**/")
         || paths.split('/').any(|part| matches!(part, "" | "." | ".."))
 }
