@@ -1,0 +1,28 @@
+{
+ "study": "004",
+ "hypothesis": "H4",
+ "repo": "galvc/enterprise",
+ "thresholds": {
+  "H4a": 0.8,
+  "H4b": 0.5
+ },
+ "measured_at": "2026-12-22T10:34:23+00:00",
+ "after": "ba1e1551d05035179c7e5ffbccc8f168fc337ecd",
+ "rev": "bf924295d56d993f4d0323f9021848ceaef94e2e",
+ "merges_read": 50,
+ "merges_wanted": 50,
+ "enough": true,
+ "merges_naming_a_pr": 50,
+ "prs": 50,
+ "prs_with_card": 30,
+ "H4p": 1.0,
+ "H4q": 0.6,
+ "supported_amended": {
+  "H4p": true,
+  "H4q": true
+ },
+ "amended_thresholds": {
+  "H4p": 0.8,
+  "H4q": 0.5
+ }
+}

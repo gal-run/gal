@@ -1,0 +1,3 @@
+v7.1..v7.2: 16418 commits; H1a 83.5%, H1b 58.6%, H2 13.4% (with alias 13.4%), H3 48.8% of 480 merges
+v7.2..v7.3: 18765 commits; H1a 85.0%, H1b 59.1%, H2 15.1% (with alias 15.1%), H3 46.2% of 511 merges
+supported: {'H1a': False, 'H1b': True, 'H2': False, 'H3': False}

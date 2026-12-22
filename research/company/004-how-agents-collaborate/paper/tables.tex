@@ -1,0 +1,32 @@
+\newcommand{\rowsKernel}{%
+v6.17 to v6.18 & 13{,}710 & 82.2\% & 64.8\% & 35.0\% & 62.8\% & 50.4\% & 87.3\% & 100.0\% \\
+v6.18 to v6.19 & 14{,}344 & 81.2\% & 66.3\% & 15.4\% & 64.4\% & 48.6\% & 85.8\% & 100.0\% \\
+v6.19 to v7.0 & 14{,}251 & 83.8\% & 64.1\% & 12.2\% & 64.2\% & 44.8\% & 81.2\% & 100.0\% \\
+v7.0 to v7.1 & 15{,}849 & 84.7\% & 60.6\% & 12.9\% & 66.8\% & 49.1\% & 82.0\% & 99.8\% \\
+v7.1 to v7.2 & 16{,}418 & 83.5\% & 58.6\% & 13.4\% & -- & 48.8\% & -- & -- \\
+v7.2 to v7.3 & 18{,}765 & 85.0\% & 59.1\% & 15.1\% & -- & 46.2\% & -- & -- \\
+}
+\newcommand{\rowsVerdicts}{%
+H1a & two or more sign-offs & not supported & 83.5\% to 85.0\% (threshold 90\%) \\
+H1b & a review, ack or test trailer & supported & 58.6\% to 59.1\% (threshold 40\%) \\
+H2 & a link to lore.kernel.org & not supported & 13.4\% to 15.1\% (threshold 50\%) \\
+H3 & merges in the window & not supported & 46.2\% to 48.8\% of merge commits (threshold 85\%) \\
+H2p & a link to any archive address (amended) & supported & 62.8\% to 66.8\% over 4 later cycles \\
+H3p & commits arriving in the window (amended) & supported & 81.2\% to 87.3\% over 4 later cycles \\
+H4a & a commit names its pull request & not supported & 13.0\% of 400 commits (threshold 80\%) \\
+H4b & a named pull request has a review card & supported & 56.4\% (62 of 110) \\
+H4p & a merge names its pull request (later merges) & supported & 100\% (50 of 50; threshold 80\%) \\
+H4q & that pull request has a review card (later merges) & supported & 60\% (30 of 50; threshold 50\%) \\
+H5 & coordination channels that a commit can link to & supported & 2 of 5 (at most 2) \\
+H6 & a list store holds the pull requests & supported & 145 of 145 texts read back; size 1.24 times the text \\
+H7 & the rules, proved in Lean & supported & 20 theorems, no placeholders; 7 mutations rejected; 13 tests, 7 mutants caught \\
+H8 & a merge into mainline merges a signed tag & supported & 99.8\% to 100.0\% \\
+H10 & the release is on a calendar & supported & 20 of 20 cycles, 62.4 to 69.9 days \\
+H11 & the weekly beat & supported & 99.3\% of 142 release candidates on a Sunday \\
+H12 & the end is decided late & supported & 100\% of cycles have 7 or 8 candidates \\
+H13 & automated gates feed the work & not supported & 2.0\% of commits (2{,}462 of 121{,}065) \\
+H14 & the work is paid for by companies & supported & 75.4\% \\
+H15 & no one company sets the agenda & supported & largest gmail.com 12.0\%; ten largest 52.8\% \\
+H16 & much of the work is a reaction & not supported & 6.1\% carry Reported-by \\
+H17 & someone else decides it stands & supported & 82.5\% \\
+}

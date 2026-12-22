@@ -1,0 +1,84 @@
+{
+ "study": "004",
+ "amendment": 4,
+ "thresholds": {
+  "H14": 0.75,
+  "H15_largest_max": 0.2,
+  "H15_top10_min": 0.4,
+  "H16": 0.1,
+  "H17": 0.8
+ },
+ "from": "v6.15",
+ "to": "v7.3",
+ "measured_at": "2026-12-20T07:54:36+00:00",
+ "non_merge_commits": 121065,
+ "H14": 0.7536116961962582,
+ "H15_largest": 0.11985297154421179,
+ "H15_largest_domain": "gmail.com",
+ "H15_top10": 0.5280469169454425,
+ "H16": 0.060983769049684056,
+ "H17": 0.8248461570230867,
+ "D5_authors": 8463,
+ "D5_committers": 453,
+ "D6_top20_committers": 0.4271507041671829,
+ "D7_top_domains": [
+  [
+   "gmail.com",
+   14510,
+   0.1199
+  ],
+  [
+   "kernel.org",
+   13613,
+   0.1124
+  ],
+  [
+   "intel.com",
+   8019,
+   0.0662
+  ],
+  [
+   "amd.com",
+   6180,
+   0.051
+  ],
+  [
+   "google.com",
+   4839,
+   0.04
+  ],
+  [
+   "oss.qualcomm.com",
+   4519,
+   0.0373
+  ],
+  [
+   "redhat.com",
+   3610,
+   0.0298
+  ],
+  [
+   "nvidia.com",
+   3180,
+   0.0263
+  ],
+  [
+   "linux.intel.com",
+   2981,
+   0.0246
+  ],
+  [
+   "linaro.org",
+   2477,
+   0.0205
+  ]
+ ],
+ "D8_suggested_by": 0.03800437781357122,
+ "D8_requested_by": 6.608020484863503e-05,
+ "supported": {
+  "H14": true,
+  "H15": true,
+  "H16": false,
+  "H17": true
+ }
+}

@@ -1,0 +1,3 @@
+v6.19..v7.0: 14251 commits; H1a 83.8%, H1b 64.1%, H2 12.2% (with alias 16.0%), H3 44.8% of 527 merges; amended: H2p 64.2%, H3p 81.2%; amendment 2: H8 100.0%, Cc stable 8.8%, Fixes 23.8%
+v7.0..v7.1: 15849 commits; H1a 84.7%, H1b 60.6%, H2 12.9% (with alias 16.1%), H3 49.1% of 503 merges; amended: H2p 66.8%, H3p 82.0%; amendment 2: H8 99.8%, Cc stable 10.4%, Fixes 26.0%
+supported: {'H1a': False, 'H1b': True, 'H2': False, 'H3': False} amended: {'H2p': True, 'H3p': True} amendment 2: {'H8': True}

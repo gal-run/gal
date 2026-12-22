@@ -1,0 +1,31 @@
+{
+ "study": "004",
+ "hypothesis": "H4",
+ "repo": "galvc/enterprise",
+ "thresholds": {
+  "H4a": 0.8,
+  "H4b": 0.5
+ },
+ "measured_at": "2026-12-20T07:15:31+00:00",
+ "rev": "375149c4f8c9794929439b42262ad15aac527818",
+ "commits_read": 400,
+ "commits_naming_a_pr": 52,
+ "prs_named": 110,
+ "prs_named_with_card": 62,
+ "H4a": 0.13,
+ "H4b": 0.5636363636363636,
+ "exploratory": {
+  "first_parent_entries": 400,
+  "merge_commits": 243,
+  "direct_commits_to_main": 157,
+  "merge_commits_naming_a_pr": 202,
+  "prs_in_merges": 202,
+  "prs_in_merges_with_card": 118,
+  "share_of_merges_naming_a_pr": 0.831275720164609,
+  "share_of_merged_prs_with_card": 0.5841584158415841
+ },
+ "supported": {
+  "H4a": false,
+  "H4b": true
+ }
+}

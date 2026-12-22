@@ -1,0 +1,8 @@
+Forge checks: 20 theorems, no placeholders, no declared axioms
+Forge rejected: an archive that accepts a message whose identifier is taken
+Forge rejected: an archive that accepts a reply to a message that is missing or not older
+Forge rejected: applying a series that nobody but its author has reviewed
+Forge rejected: an acceptance in one area counted for every area the series touches
+Forge rejected: a sign-off from an agent
+Forge rejected: a merge into the integration tree while the window is closed
+Forge rejected: an entry made under the series' author instead of a maintainer

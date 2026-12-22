@@ -1,0 +1,203 @@
+{
+ "study": "004",
+ "hypotheses": "H1, H2, H3",
+ "thresholds": {
+  "H1a": 0.9,
+  "H1b": 0.4,
+  "H2": 0.5,
+  "H3": 0.85
+ },
+ "measured_at": "2026-12-20T07:44:15+00:00",
+ "git": "git version 2.43.0",
+ "skip": 2,
+ "cycles": [
+  {
+   "from": "v6.19",
+   "to": "v7.0",
+   "rc1_tag": "v7.0-rc1",
+   "rc1_tag_date": "2026-02-22T13:18:59-08:00",
+   "tip": "028ef9c96e96197026887c0f092424679298aae8",
+   "non_merge_commits": 14251,
+   "two_or_more_signoffs": 11940,
+   "with_review_trailer": 9134,
+   "with_lore_link": 1742,
+   "with_lkml_alias_link": 535,
+   "with_archive_link": 9146,
+   "first_parent_merges": 527,
+   "merges_in_window": 236,
+   "H1a": 0.83783594133745,
+   "H1b": 0.6409374780717143,
+   "H2": 0.12223703599747386,
+   "H2_with_alias": 0.1597782611746544,
+   "H3": 0.4478178368121442,
+   "H2p": 0.6417795242439127,
+   "H3p": 0.8118026805136481,
+   "signed_tag_merges": 527,
+   "H8": 1.0,
+   "with_cc_stable": 1261,
+   "with_fixes": 3388,
+   "H9_cc_stable": 0.0884850185951863,
+   "H9_fixes": 0.23773770261736019,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      7072
+     ],
+     [
+      "lore.kernel.org",
+      1805
+     ],
+     [
+      "lkml.kernel.org",
+      583
+     ],
+     [
+      "github.com",
+      101
+     ],
+     [
+      "bugzilla.kernel.org",
+      37
+     ],
+     [
+      "www.kernel.org",
+      10
+     ],
+     [
+      "patchwork.kernel.org",
+      8
+     ],
+     [
+      "docs.kernel.org",
+      7
+     ],
+     [
+      "www.amd.com",
+      6
+     ],
+     [
+      "rust-for-linux.zulipchat.com",
+      4
+     ],
+     [
+      "git.kernel.org",
+      4
+     ],
+     [
+      "(none)",
+      3
+     ]
+    ],
+    "link_trailers": 9722,
+    "commits_via_window_merges": 11569,
+    "commits_via_later_merges": 2645,
+    "commits_not_via_a_merge": 37
+   }
+  },
+  {
+   "from": "v7.0",
+   "to": "v7.1",
+   "rc1_tag": "v7.1-rc1",
+   "rc1_tag_date": "2026-04-26T14:19:00-07:00",
+   "tip": "8cd9520d35a6c38db6567e97dd93b1f11f185dc6",
+   "non_merge_commits": 15849,
+   "two_or_more_signoffs": 13418,
+   "with_review_trailer": 9600,
+   "with_lore_link": 2052,
+   "with_lkml_alias_link": 498,
+   "with_archive_link": 10593,
+   "first_parent_merges": 503,
+   "merges_in_window": 247,
+   "H1a": 0.846614928386649,
+   "H1b": 0.6057164489873178,
+   "H2": 0.12947189097103917,
+   "H2_with_alias": 0.1608934317622563,
+   "H3": 0.49105367793240556,
+   "H2p": 0.6683702441794435,
+   "H3p": 0.8196731654994006,
+   "signed_tag_merges": 502,
+   "H8": 0.9980119284294234,
+   "with_cc_stable": 1643,
+   "with_fixes": 4127,
+   "H9_cc_stable": 0.103665846425642,
+   "H9_fixes": 0.26039497760111047,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      8271
+     ],
+     [
+      "lore.kernel.org",
+      2144
+     ],
+     [
+      "lkml.kernel.org",
+      545
+     ],
+     [
+      "github.com",
+      114
+     ],
+     [
+      "sashiko.dev",
+      78
+     ],
+     [
+      "gitlab.freedesktop.org",
+      26
+     ],
+     [
+      "msgid.link",
+      25
+     ],
+     [
+      "bugzilla.kernel.org",
+      23
+     ],
+     [
+      "www.toradex.com",
+      19
+     ],
+     [
+      "patchwork.kernel.org",
+      10
+     ],
+     [
+      "packages.ubuntu.com",
+      7
+     ],
+     [
+      "gcc.gnu.org",
+      6
+     ]
+    ],
+    "link_trailers": 11366,
+    "commits_via_window_merges": 12991,
+    "commits_via_later_merges": 2834,
+    "commits_not_via_a_merge": 24
+   }
+  }
+ ],
+ "supported": {
+  "H1a": false,
+  "H1b": true,
+  "H2": false,
+  "H3": false
+ },
+ "amended_thresholds": {
+  "H2p": 0.5,
+  "H3p": 0.75
+ },
+ "supported_amended": {
+  "H2p": true,
+  "H3p": true
+ },
+ "amended2_thresholds": {
+  "H8": 0.9
+ },
+ "supported_amended2": {
+  "H8": true
+ }
+}

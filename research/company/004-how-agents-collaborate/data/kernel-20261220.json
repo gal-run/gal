@@ -1,0 +1,170 @@
+{
+ "study": "004",
+ "hypotheses": "H1, H2, H3",
+ "thresholds": {
+  "H1a": 0.9,
+  "H1b": 0.4,
+  "H2": 0.5,
+  "H3": 0.85
+ },
+ "measured_at": "2026-12-20T07:16:01+00:00",
+ "git": "git version 2.43.0",
+ "cycles": [
+  {
+   "from": "v7.1",
+   "to": "v7.2",
+   "rc1_tag": "v7.2-rc1",
+   "rc1_tag_date": "2026-06-28T12:01:31-07:00",
+   "tip": "8d3ae59288f1e7d58d76558a6ee96d533bc5019f",
+   "non_merge_commits": 16418,
+   "two_or_more_signoffs": 13701,
+   "with_review_trailer": 9615,
+   "with_lore_link": 2198,
+   "with_lkml_alias_link": 0,
+   "first_parent_merges": 480,
+   "merges_in_window": 234,
+   "H1a": 0.8345109026678036,
+   "H1b": 0.5856377147033743,
+   "H2": 0.13387745157753686,
+   "H2_with_alias": 0.13387745157753686,
+   "H3": 0.4875,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      8874
+     ],
+     [
+      "lore.kernel.org",
+      2377
+     ],
+     [
+      "github.com",
+      138
+     ],
+     [
+      "sashiko.dev",
+      83
+     ],
+     [
+      "gitlab.freedesktop.org",
+      22
+     ],
+     [
+      "bugzilla.kernel.org",
+      14
+     ],
+     [
+      "www.toradex.com",
+      11
+     ],
+     [
+      "developer.toradex.com",
+      11
+     ],
+     [
+      "patchwork.kernel.org",
+      10
+     ],
+     [
+      "git.kernel.org",
+      7
+     ],
+     [
+      "docs.kernel.org",
+      6
+     ],
+     [
+      "syzkaller.appspot.com",
+      5
+     ]
+    ],
+    "link_trailers": 11639,
+    "commits_via_window_merges": 13410,
+    "commits_via_later_merges": 2992,
+    "commits_not_via_a_merge": 16
+   }
+  },
+  {
+   "from": "v7.2",
+   "to": "v7.3",
+   "rc1_tag": "v7.3-rc1",
+   "rc1_tag_date": "2026-08-30T13:34:40-07:00",
+   "tip": "c03c1a14507dfaf8b856c2608f9ac216021fc222",
+   "non_merge_commits": 18765,
+   "two_or_more_signoffs": 15948,
+   "with_review_trailer": 11099,
+   "with_lore_link": 2830,
+   "with_lkml_alias_link": 0,
+   "first_parent_merges": 511,
+   "merges_in_window": 236,
+   "H1a": 0.8498800959232614,
+   "H1b": 0.5914734878763656,
+   "H2": 0.1508126831867839,
+   "H2_with_alias": 0.1508126831867839,
+   "H3": 0.461839530332681,
+   "exploratory": {
+    "link_hosts_top12": [
+     [
+      "patch.msgid.link",
+      10206
+     ],
+     [
+      "lore.kernel.org",
+      3130
+     ],
+     [
+      "github.com",
+      106
+     ],
+     [
+      "sashiko.dev",
+      86
+     ],
+     [
+      "developer.toradex.com",
+      24
+     ],
+     [
+      "syzkaller.appspot.com",
+      21
+     ],
+     [
+      "bugzilla.kernel.org",
+      21
+     ],
+     [
+      "gitlab.freedesktop.org",
+      19
+     ],
+     [
+      "netdev-ai.bots.linux.dev",
+      12
+     ],
+     [
+      "patchwork.kernel.org",
+      10
+     ],
+     [
+      "variscite.com",
+      7
+     ],
+     [
+      "rust-for-linux.zulipchat.com",
+      6
+     ]
+    ],
+    "link_trailers": 13757,
+    "commits_via_window_merges": 15263,
+    "commits_via_later_merges": 3486,
+    "commits_not_via_a_merge": 16
+   }
+  }
+ ],
+ "supported": {
+  "H1a": false,
+  "H1b": true,
+  "H2": false,
+  "H3": false
+ }
+}

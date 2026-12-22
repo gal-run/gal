@@ -1,0 +1,85 @@
+{
+ "study": "004",
+ "hypothesis": "H5",
+ "threshold": "at most 2 of 5 channels linkable",
+ "channels": [
+  {
+   "channel": "pane messages",
+   "what": "text typed into or sent between the agents' terminal panes and sessions",
+   "places": [
+    {
+     "path": "~/.claude/projects",
+     "exists": true,
+     "in_git": false,
+     "bare": false,
+     "has_remote_or_relay": false
+    }
+   ],
+   "linkable": false,
+   "basis": "no place is a git repository with a remote or relay (none: session transcripts are local files; the panes keep a terminal buffer, not an archive)"
+  },
+  {
+   "channel": "handoff files",
+   "what": "files an agent writes for the next one to read",
+   "places": [
+    {
+     "path": "~/orchestrator",
+     "exists": true,
+     "in_git": false,
+     "bare": false,
+     "has_remote_or_relay": false
+    }
+   ],
+   "linkable": false,
+   "basis": "no place is a git repository with a remote or relay (none unless the file is copied into a repository)"
+  },
+  {
+   "channel": "parked human-decision rows",
+   "what": "the queue of questions and recorded answers kept as JSON lines",
+   "places": [
+    {
+     "path": "~/.local/state/cc-orchestrator",
+     "exists": true,
+     "in_git": false,
+     "bare": false,
+     "has_remote_or_relay": false
+    }
+   ],
+   "linkable": false,
+   "basis": "no place is a git repository with a remote or relay (none: a local state directory)"
+  },
+  {
+   "channel": "memory notes",
+   "what": "the notes an agent keeps between sessions",
+   "places": [
+    {
+     "path": "~/.claude/projects",
+     "exists": true,
+     "in_git": false,
+     "bare": false,
+     "has_remote_or_relay": false
+    },
+    {
+     "path": "~/.local/share/gal-mem/transport/gal-run.git",
+     "exists": true,
+     "in_git": true,
+     "bare": true,
+     "has_remote_or_relay": true,
+     "relay_check": "same head on the forge"
+    }
+   ],
+   "linkable": true,
+   "basis": "the notes' transport: a bare repository relayed to the forge"
+  },
+  {
+   "channel": "pull request comments",
+   "what": "comments and review cards on the forge's pull request pages",
+   "places": [],
+   "linkable": true,
+   "basis": "a forge page, addressed by the pull request's URL"
+  }
+ ],
+ "linkable_count": 2,
+ "supported": true,
+ "measured_at": "2026-12-20T07:17:45+00:00"
+}
