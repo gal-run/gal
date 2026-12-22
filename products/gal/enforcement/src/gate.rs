@@ -2,7 +2,7 @@
 
 use std::fs::OpenOptions;
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc;
 use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
@@ -49,13 +49,7 @@ pub struct Answer {
 ///
 /// `seconds` is the time limit in the settings, which [`claude::settings`] adds to the command as its last argument.
 pub fn answer(rules: &Path, workspace: &Path, started: Option<&Path>, seconds: u64, event: &[u8]) -> Answer {
-    let same = |s: &Path| matches!((s.canonicalize(), workspace.canonicalize()), (Ok(a), Ok(b)) if a == b);
-    let decided = if started.is_some_and(same) {
-        in_time(rules, workspace, seconds, event)
-    } else {
-        Err(format!("it was set up for {}, and Claude Code wasn't started there", workspace.display()))
-    };
-    match decided {
+    match in_time(rules, workspace, started, seconds, event) {
         Ok(None) => Answer { stdout: String::new(), stderr: String::new(), code: 0 },
         Ok(Some(out)) => Answer { stdout: format!("{out}\n"), stderr: String::new(), code: 0 },
         Err(why) => {
@@ -67,9 +61,14 @@ pub fn answer(rules: &Path, workspace: &Path, started: Option<&Path>, seconds: u
 /// Claude Code lets the turn end when a hook runs out of time, so the gate stops itself [`SPARE`] seconds earlier.
 const SPARE: u64 = 20;
 
-fn in_time(rules: &Path, workspace: &Path, seconds: u64, event: &[u8]) -> Result<Option<Value>, String> {
+fn in_time(rules: &Path, workspace: &Path, started: Option<&Path>, seconds: u64, event: &[u8]) -> Result<Option<Value>, String> {
     let (rules, workspace, event) = (rules.to_owned(), workspace.to_owned(), event.to_owned());
+    let started = started.map(Path::to_owned);
     within(Duration::from_secs(seconds.saturating_sub(SPARE)), move || {
+        let same = |s: PathBuf| matches!((s.canonicalize(), workspace.canonicalize()), (Ok(a), Ok(b)) if a == b);
+        if !started.is_some_and(same) {
+            return Err(format!("it was set up for {}, and Claude Code wasn't started there", workspace.display()));
+        }
         let doc = Document::load(&rules)?;
         // The rules can change after the setup. The time limit in the settings doesn't change with them.
         if claude::seconds(&doc) > seconds {

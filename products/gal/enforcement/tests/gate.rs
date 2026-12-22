@@ -282,9 +282,17 @@ fn a_tool_it_does_not_know_is_refused_until_a_person_vouches_for_it() {
         assert!(answer.stderr.contains(&format!("can't tell what {tool} runs")), "{}", answer.stderr);
     }
     let vouch = |names: &str| fs::write(work.path("rules.toml"), format!("tools_without_commands = {names}\n{rule}")).unwrap();
-    vouch("[\"mcp__mail__*\", \"Skill\"]");
-    assert!(allowed(&call("mcp__mail__send")) && allowed(&call("Skill")));
-    for tool in ["mcp__box__run", "mcp__mailbox__run", "mcp__mailbox", "mcp__mail__box__run", "Skills"] {
+    vouch("[\"mcp__mail__*\", \"SomethingNew\"]");
+    assert!(allowed(&call("mcp__mail__send")) && allowed(&call("SomethingNew")));
+    for tool in [
+        "mcp__box__run",
+        "mcp__mailbox__run",
+        "mcp__mailbox",
+        "mcp__mail__box__run",
+        "mcp__mail___run",
+        "Skill",
+        "SomethingNewer",
+    ] {
         assert_eq!(call(tool).code, 2, "{tool}");
     }
     // Nobody can vouch for a tool that is known to run commands.
@@ -317,7 +325,21 @@ fn every_rule_has_one_outcome_and_an_unfinished_rule_is_refused() {
     for (rules, expected) in bad {
         assert!(doc(&rules).problems().iter().any(|p| p.contains(expected)), "{expected}: {:?}", doc(&rules).problems());
     }
-    for paths in ["./src/*", "/src/*", "src/", "src//*", "../src/*", "{src,lib}/*", "src\\\\*", "**/*.py"] {
+    for paths in [
+        "./src/*",
+        "/src/*",
+        "src/",
+        "src//*",
+        "../src/*",
+        "{src,lib}/*",
+        "src\\\\*",
+        "**/*.py",
+        "src/*, lib/*",
+        "src/*,lib/*",
+        "src/* lib/*",
+        " src/*",
+        "src/* ",
+    ] {
         let rules = doc(&MARKER.replace("src/*", paths));
         assert!(rules.problems().iter().any(|p| p.contains("would miss files")), "{paths}: {:?}", rules.problems());
     }
