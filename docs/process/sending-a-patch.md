@@ -1,7 +1,8 @@
 # Sending a patch
 
 A patch goes to the list as plain-text e-mail: the commit message and the diff, nothing else. Any mail client that can send plain text
-and keeps your lines as you wrote them will do, and `git send-email` is the usual tool.
+and keeps your lines as you wrote them will do, and `git send-email` is the usual tool
+(on Debian and Ubuntu, `sudo apt install git-email`).
 
 ## Make the patches
 

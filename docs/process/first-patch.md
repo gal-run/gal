@@ -3,7 +3,8 @@
 A worked example, from nothing to a sent series: you reproduce one of the studies and record the result. It touches one file, needs no
 review of someone else's reasoning, and is useful whatever the outcome.
 
-You need git, Python 3, and a mail account that can send plain text. Allow an hour.
+You need git with `git send-email` (on Debian and Ubuntu it is a separate package: `sudo apt install git-email`), Python 3, and a mail
+account that can send plain text. Allow an hour.
 
 ## 1. Get the code
 
