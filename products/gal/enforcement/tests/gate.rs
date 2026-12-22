@@ -1,11 +1,11 @@
 //! What the gate guarantees, tested through the same entry point the hook uses.
 
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
-use gal_enforcement::claude::{points, settings, unsupported};
+use gal_enforcement::claude::{install, points, settings, unsupported};
 use gal_enforcement::gate::{answer, Answer};
 use gal_enforcement::points::{agents, place, Point, Points};
 use gal_enforcement::rules::{Document, Outcome};
@@ -59,7 +59,7 @@ fn blocked(a: &Answer) -> String {
 }
 
 fn doc(rules: &str) -> Document {
-    Document::parse(rules.as_bytes(), "rules.toml".into()).unwrap()
+    Document::parse(rules.as_bytes(), "/w/rules.toml".into()).unwrap()
 }
 
 fn judged(argv: &str, more: &str) -> String {
@@ -220,7 +220,14 @@ fn commands_are_decided_before_they_run() {
     let out: Value = serde_json::from_str(&call("Bash", "git push --force").stdout).unwrap();
     assert_eq!(out["hookSpecificOutput"]["permissionDecision"], "deny");
     assert!(out["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap().contains("push (Never force push.)"));
-    assert!(allowed(&call("Read", "git push --force")));
+    // Other tools run commands too. A tool without a command isn't asked about.
+    for tool in ["Monitor", "PowerShell", "mcp__box__run"] {
+        assert!(!allowed(&call(tool, "git push --force")), "{tool}");
+        assert!(allowed(&call(tool, "git push")), "{tool}");
+    }
+    let event = |input: Value| work.event(json!({"hook_event_name": "PreToolUse", "tool_name": "Read", "tool_input": input}));
+    assert!(allowed(&event(json!({"file_path": "a"}))));
+    assert_eq!(event(json!({"command": ["git", "push", "--force"]})).code, 2, "a command that can't be read is refused");
 }
 
 #[test]
@@ -275,7 +282,7 @@ fn a_rule_the_hooks_cannot_hold_is_never_called_enforced() {
     for (object, settles) in [("history", "handover"), ("access", "action"), ("files", "action"), ("files", "order")] {
         let rules = judged("[\"true\"]", "").replace("\"files\"", &format!("\"{object}\"")).replace("handover", settles);
         assert_eq!(unsupported(&doc(&rules)).len(), 1, "{object} {settles}");
-        assert!(settings(&doc(&rules), &json!({}), "gal", None).is_err());
+        assert!(settings(&doc(&rules), &json!({}), "gal", Path::new("/w")).is_err());
         let work = Work::new(&rules);
         assert_eq!(work.stop().code, 2);
     }
@@ -286,18 +293,62 @@ fn settings_keep_what_was_there_and_protect_themselves() {
     let before = json!({"model": "x", "env": {"A": "1", "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP": "2"},
         "hooks": {"PreToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "other"}]}]},
         "permissions": {"deny": ["Read(./notes/**)"]}});
-    let once = settings(&doc(MARKER), &before, "gal hook", Some("rules.toml")).unwrap();
+    let once = settings(&doc(MARKER), &before, "gal hook", Path::new("/w")).unwrap();
     assert_eq!(once["model"], "x");
     assert_eq!(once["env"], json!({"A": "1", "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP": "0"}));
+    assert_eq!(once["disableAllHooks"], false, "a person's own settings can't switch the hooks off");
     assert_eq!(once["hooks"]["PreToolUse"].as_array().unwrap().len(), 2);
-    assert_eq!(once["hooks"]["Stop"][0]["hooks"][0]["command"], "gal hook");
+    assert_eq!(once["hooks"]["PreToolUse"][1]["matcher"], "*");
+    assert_eq!(once["hooks"]["Stop"][0]["hooks"][0]["command"], "gal hook || exit 2");
     let deny: Vec<&str> = once["permissions"]["deny"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
-    for wanted in ["Read(./notes/**)", "Edit(./.claude/**)", "Write(./.enforce/**)", "Write(./rules.toml)"] {
+    // Two slashes: a full path, not one that starts at the project.
+    for wanted in ["Read(./notes/**)", "Edit(//w/.claude/**)", "Write(//w/.enforce/**)", "Write(//w/rules.toml)"] {
         assert!(deny.contains(&wanted), "{wanted}");
     }
-    assert_eq!(settings(&doc(MARKER), &once, "gal hook", Some("rules.toml")).unwrap(), once, "a second run changes nothing");
-    assert!(settings(&doc(MARKER), &json!([]), "gal hook", None).is_err());
-    assert!(settings(&doc(MARKER), &json!({"hooks": []}), "gal hook", None).is_err());
+    let again = settings(&doc(MARKER), &once, "gal hook", Path::new("/w")).unwrap();
+    assert_eq!(again, once, "a second run changes nothing");
+    assert!(settings(&doc(MARKER), &json!([]), "gal hook", Path::new("/w")).is_err());
+    assert!(settings(&doc(MARKER), &json!({"hooks": []}), "gal hook", Path::new("/w")).is_err());
+    assert!(settings(&doc(MARKER), &json!({"disableAllHooks": true}), "gal hook", Path::new("/w")).is_err());
+    for folder in ["w", "/w (1)", "/w[1]", "/w*"] {
+        assert!(settings(&doc(MARKER), &json!({}), "gal hook", Path::new(folder)).is_err(), "{folder}");
+    }
+}
+
+#[test]
+fn personal_settings_that_undo_the_gate_stop_the_setup() {
+    let work = Work::new(MARKER);
+    let rules = Document::load(&work.path("rules.toml")).unwrap();
+    fs::create_dir(work.path(".claude")).unwrap();
+    for bad in ["{\"disableAllHooks\": true}", "{\"env\": {\"CLAUDE_CODE_STOP_HOOK_BLOCK_CAP\": \"8\"}}", "not json"] {
+        fs::write(work.path(".claude/settings.local.json"), bad).unwrap();
+        assert!(install(&rules, work.0.path(), "gal hook").is_err(), "{bad}");
+        assert!(!work.path(".claude/settings.json").exists());
+    }
+    fs::write(work.path(".claude/settings.local.json"), "{\"model\": \"x\"}").unwrap();
+    let path = install(&rules, work.0.path(), "gal hook").unwrap();
+    let written: Value = serde_json::from_slice(&fs::read(path).unwrap()).unwrap();
+    let rules_path = rules.path.display();
+    assert!(written["permissions"]["deny"].as_array().unwrap().contains(&json!(format!("Edit(/{rules_path})"))));
+}
+
+#[test]
+fn a_gate_that_is_missing_or_crashes_still_refuses() {
+    for gate in ["/nonexistent/gal hook", "sh -c 'exit 101'", "sh -c 'kill -9 $$'"] {
+        let out = settings(&doc(MARKER), &json!({}), gate, Path::new("/w")).unwrap();
+        let command = out["hooks"]["Stop"][0]["hooks"][0]["command"].as_str().unwrap().to_owned();
+        let done = std::process::Command::new("sh").args(["-c", &command]).output().unwrap();
+        assert_eq!(done.status.code(), Some(2), "{gate}");
+    }
+}
+
+#[test]
+fn a_file_too_large_to_read_is_refused() {
+    let work = Work::new(MARKER);
+    fs::File::create(work.path("src/large")).unwrap().set_len((16 << 20) + 1).unwrap();
+    assert!(blocked(&work.stop()).contains("src/large is larger than 16 MiB"));
+    fs::File::create(work.path("src/large")).unwrap().set_len(16 << 20).unwrap();
+    assert!(allowed(&work.stop()));
 }
 
 #[test]
@@ -307,7 +358,7 @@ fn the_hook_has_more_time_than_its_checks() {
         judged("[\"true\"]", ", timeout = 700"),
         judged("[\"true\"]", ", timeout = 100").replace("id = \"judged\"", "id = \"two\"")
     );
-    let out = settings(&doc(&rules), &json!({}), "gal hook", None).unwrap();
+    let out = settings(&doc(&rules), &json!({}), "gal hook", Path::new("/w")).unwrap();
     assert_eq!(out["hooks"]["Stop"][0]["hooks"][0]["timeout"], 860);
 }
 

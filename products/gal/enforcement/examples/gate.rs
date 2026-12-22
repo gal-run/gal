@@ -41,18 +41,8 @@ fn main() -> ExitCode {
 fn write(rules: &Path, workspace: &Path) -> Result<String, String> {
     let doc = Document::load(rules)?;
     let workspace = workspace.canonicalize().map_err(|e| e.to_string())?;
-    let path = workspace.join(".claude/settings.json");
-    let existing = match std::fs::read(&path) {
-        Ok(bytes) => serde_json::from_slice(&bytes).map_err(|e| format!("{}: {e}", path.display()))?,
-        Err(e) if e.kind() == std::io::ErrorKind::NotFound => serde_json::json!({}),
-        Err(e) => return Err(format!("{}: {e}", path.display())),
-    };
     let quote = |p: &Path| format!("'{}'", p.display().to_string().replace('\'', r"'\''"));
-    let gate = std::env::current_exe().map_err(|e| e.to_string())?;
-    let hook = format!("{} hook {} {}", quote(&gate), quote(&doc.path), quote(&workspace));
-    let inside = doc.path.strip_prefix(&workspace).ok().and_then(Path::to_str);
-    let settings = claude::settings(&doc, &existing, &hook, inside)?;
-    std::fs::create_dir_all(workspace.join(".claude")).map_err(|e| e.to_string())?;
-    std::fs::write(&path, format!("{settings:#}\n")).map_err(|e| format!("{}: {e}", path.display()))?;
-    Ok(path.display().to_string())
+    let program = std::env::current_exe().map_err(|e| e.to_string())?;
+    let gate = format!("{} hook {} {}", quote(&program), quote(&doc.path), quote(&workspace));
+    claude::install(&doc, &workspace, &gate).map(|path| path.display().to_string())
 }

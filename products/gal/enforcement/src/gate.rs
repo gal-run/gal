@@ -3,6 +3,8 @@
 use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::Path;
+use std::sync::mpsc;
+use std::thread;
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 use regex::Regex;
@@ -42,7 +44,7 @@ pub struct Answer {
 /// `workspace` is fixed when the settings are written. The event also names a folder, but the agent chooses that one: after
 /// `cd src` a rule about `src/*` would find nothing. So the event's folder is never used.
 pub fn answer(rules: &Path, workspace: &Path, event: &[u8]) -> Answer {
-    match decide(rules, workspace, event) {
+    match in_time(rules, workspace, event) {
         Ok(None) => Answer { stdout: String::new(), stderr: String::new(), code: 0 },
         Ok(Some(out)) => Answer { stdout: format!("{out}\n"), stderr: String::new(), code: 0 },
         Err(why) => {
@@ -51,9 +53,26 @@ pub fn answer(rules: &Path, workspace: &Path, event: &[u8]) -> Answer {
     }
 }
 
-fn decide(rules: &Path, workspace: &Path, event: &[u8]) -> Result<Option<Value>, String> {
+fn in_time(rules: &Path, workspace: &Path, event: &[u8]) -> Result<Option<Value>, String> {
     let doc = Document::load(rules)?;
-    let problems = [doc.problems(), claude::unsupported(&doc)].concat();
+    let (limit, workspace, event) = (claude::own_limit(&doc), workspace.to_owned(), event.to_owned());
+    within(limit, move || decide(&doc, &workspace, &event))
+}
+
+/// Runs `work` on a thread of its own, so that a slow disk or a crash ends in a refusal and not in a hook that never answered.
+fn within<T: Send + 'static>(limit: Duration, work: impl FnOnce() -> Result<T, String> + Send + 'static) -> Result<T, String> {
+    let (send, receive) = mpsc::channel();
+    thread::spawn(move || send.send(work()));
+    receive.recv_timeout(limit).unwrap_or_else(|e| {
+        Err(match e {
+            mpsc::RecvTimeoutError::Timeout => "out of time".into(),
+            mpsc::RecvTimeoutError::Disconnected => "the check crashed".into(),
+        })
+    })
+}
+
+fn decide(doc: &Document, workspace: &Path, event: &[u8]) -> Result<Option<Value>, String> {
+    let problems = [doc.problems(), claude::unsupported(doc)].concat();
     if !problems.is_empty() {
         return Err(problems.join("; "));
     }
@@ -62,12 +81,14 @@ fn decide(rules: &Path, workspace: &Path, event: &[u8]) -> Result<Option<Value>,
     match event["hook_event_name"].as_str() {
         Some("PreToolUse") => {
             let tool = event["tool_name"].as_str().ok_or("the event has no tool name")?;
-            if tool != "Bash" {
+            let command = &event["tool_input"]["command"];
+            if tool != "Bash" && command.is_null() {
                 return Ok(None);
             }
-            let command = event["tool_input"]["command"].as_str().ok_or("the event has no command")?;
-            let decision = before_command(&doc, command)?;
-            receipt(&root, &doc, "call", &decision)?;
+            // Bash is not the only tool that runs a command. Any tool with a command in its input is held to the same rules.
+            let command = command.as_str().ok_or("the event has no command that can be read")?;
+            let decision = before_command(doc, command)?;
+            receipt(&root, doc, "call", &decision)?;
             Ok(decision.refuses().then(|| {
                 json!({"hookSpecificOutput": {
                     "hookEventName": "PreToolUse",
@@ -77,8 +98,8 @@ fn decide(rules: &Path, workspace: &Path, event: &[u8]) -> Result<Option<Value>,
             }))
         }
         Some("Stop") => {
-            let decision = at_release(&doc, &root, event["last_assistant_message"].as_str());
-            receipt(&root, &doc, "release", &decision)?;
+            let decision = at_release(doc, &root, event["last_assistant_message"].as_str());
+            receipt(&root, doc, "release", &decision)?;
             Ok(decision.refuses().then(|| {
                 json!({
                     "decision": "block",
@@ -165,5 +186,23 @@ pub(crate) fn implemented(rule: &Rule) -> bool {
         (Some(Point::End), Some(Check::Command { .. })) => rule.object == Object::Files,
         (Some(Point::End), None) => rule.object == Object::Files && rule.judge.is_some(),
         _ => false,
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::within;
+    use std::time::Duration;
+
+    #[test]
+    fn a_decision_that_is_late_or_crashes_is_a_refusal() {
+        let limit = Duration::from_millis(200);
+        assert_eq!(within(limit, || Ok(1)), Ok(1));
+        let late = within(limit, || {
+            std::thread::sleep(Duration::from_secs(2));
+            Ok(1)
+        });
+        assert_eq!(late, Err("out of time".into()));
+        assert_eq!(within::<i32>(limit, || panic!("on purpose")), Err("the check crashed".into()));
     }
 }

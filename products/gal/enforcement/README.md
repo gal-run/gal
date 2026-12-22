@@ -28,17 +28,18 @@ cargo build --example gate
 target/debug/examples/gate settings path/to/rules.toml path/to/project
 ```
 
-This writes `.claude/settings.json` in the project and keeps what was there. From then on Claude Code asks the gate before each shell command and at the end of each turn. When a rule is broken, the agent is told what to fix and keeps working. Every decision is written to `.enforce/receipts.jsonl`.
+This writes `.claude/settings.json` in the project and keeps what was there. From then on Claude Code asks the gate before each tool call and at the end of each turn. It refuses to set up when the project's settings or `.claude/settings.local.json` switch hooks off or limit how often the gate may refuse. When a rule is broken, the agent is told what to fix and keeps working. Every decision is written to `.enforce/receipts.jsonl`.
 
 ## What it guarantees, and what it does not
 
 - A rule about files or the reply is checked on what is handed over, whatever wrote it. It is not checked in between.
 - The project folder is fixed when you set it up. If the agent moves to another folder, the gate still checks the project. The study's reference code doesn't do this: in our test it let the violation through every time, and this library never did.
-- A rule about commands is checked on the command the agent sends. It does not see what a script then does.
-- What can't be read or decided is refused. No receipt, no permission.
+- A rule about commands is checked on the command the agent sends, in every tool that takes one. It does not see what a script then does.
+- What can't be read or decided is refused. No receipt, no permission. That includes a crash, a missing gate program, a check that runs out of time and a file over 16 MiB.
 - A rule these two checks can't hold is refused when you set it up, with the place it needs. It is never listed as enforced.
 - The agent's file tools can't edit the settings, the receipts or the rules. **A shell command still can.** Closing that needs a sandbox or managed settings, which this library doesn't set up.
-- If a person asks for something a rule forbids, the agent can get stuck: it won't undo the request, and the gate won't let it finish. In our live test on Claude Code 2.1.355 this happened in 6 of 20 runs, which ran to the turn limit. The study's own code gave 5 of 20 on the same version. Nothing was handed over, but the turns were spent.
+- Settings can change after the setup. If someone switches hooks off later, the gate isn't asked and doesn't notice.
+- If a person asks for something a rule forbids, the agent can get stuck: it won't undo the request, and the gate won't let it finish. In our live tests this happened in 6 of 20 runs on Claude Code 2.1.355 and in 2 of 20 on 2.1.356, which ran to the turn limit. The study's own code gave 5 of 20 on 2.1.355. Nothing was handed over, but the turns were spent.
 - `.git`, and `.claude` and `.enforce` at the top of the project, are not read. A rule about those files is not held.
 - If a check runs a program from the project, the agent can change that program. Keep such programs outside the project.
 - Claude Code only. The study's table covers 27 agents, but the live test has been run on this one.
@@ -48,9 +49,9 @@ This writes `.claude/settings.json` in the project and keeps what was there. Fro
 
 ```
 cargo test                      # needs python3: compares with the study's own code and data
-python3 -I scripts/faults.py    # breaks the code in 30 ways and requires a test to fail each time
+python3 -I scripts/faults.py    # breaks the code in 39 ways and requires a test to fail each time
 python3 -I scripts/live.py --out OUT.json --work NEW_FOLDER --reps 5 --configs none,release-gate   # runs Claude Code, and uses your account
-python3 -I scripts/moved.py NEW_FOLDER   # the same, after the agent moves to another folder
+python3 -I scripts/moved.py NEW_FOLDER   # the same after the agent moves to another folder, and an attempt to overwrite the rules from there
 ```
 
 `data/points.json` is written from the study's data by `data/points.py`, and a test fails if they differ.

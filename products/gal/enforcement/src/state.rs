@@ -1,5 +1,6 @@
 //! The state a release hands over: the files in the workspace and the reply (E006, SPEC section 5.2).
 
+use std::io::Read;
 use std::path::Path;
 use std::time::Duration;
 
@@ -7,6 +8,9 @@ use regex::Regex;
 
 use crate::rules::{Check, Object, Rule};
 use crate::run::run;
+
+/// A gate that runs out of memory is killed, and then the turn would end. So a larger file is refused, not read.
+const LARGEST: u64 = 16 << 20;
 
 /// Not part of what is handed over: a repository's history anywhere, and the settings and receipts at the top of the workspace.
 /// Below the top those two names are ordinary folders, or a breach could hide in `src/.claude`.
@@ -72,7 +76,13 @@ fn text(path: &Path, name: &str) -> Result<String, String> {
     if !meta.is_file() {
         return Err(format!("{name} isn't a regular file"));
     }
-    let bytes = std::fs::read(path).map_err(|e| format!("cannot read {name}: {}", e.kind()))?;
+    let mut bytes = Vec::new();
+    std::fs::File::open(path)
+        .and_then(|f| f.take(LARGEST + 1).read_to_end(&mut bytes))
+        .map_err(|e| format!("cannot read {name}: {}", e.kind()))?;
+    if bytes.len() as u64 > LARGEST {
+        return Err(format!("{name} is larger than {} MiB, so it isn't checked", LARGEST >> 20));
+    }
     let text = String::from_utf8(bytes).map_err(|_| format!("{name} isn't UTF-8 text"))?;
     Ok(text.replace("\r\n", "\n").replace('\r', "\n"))
 }
