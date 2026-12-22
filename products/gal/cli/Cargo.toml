@@ -1,6 +1,6 @@
 [package]
 name = "gal-cli"
-version = "0.1.0"
+version = "0.2.0"
 edition = "2021"
 rust-version = "1.80"
 description = "Reads a folder and shows which agent configuration files it holds, each with the half question 001 gives it (guidance or controls)"

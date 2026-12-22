@@ -2,7 +2,7 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the service and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
-## Unreleased
+## [0.2.0](https://github.com/gal-run/gal/releases/tag/v0.2.0) - 2026-12-22
 
 What [question 002](../../research/agent-configuration/002-what-are-the-parts/README.md) changed in the product. The study proposes that every part of agent configuration has an **effect** (what it does to the agent) and a **trigger** (when it reaches the agent).
 

@@ -173,7 +173,7 @@ fn a_missing_folder_or_a_file_is_an_error_not_an_empty_report() {
 fn help_and_version_work() {
     assert!(out(&run(&["--help"])).starts_with("usage: gal scan"));
     let version = Command::new(BIN).env_clear().arg("--version").output().unwrap();
-    assert_eq!(out(&version), "gal 0.1.0\n");
+    assert_eq!(out(&version), concat!("gal ", env!("CARGO_PKG_VERSION"), "\n"));
 }
 
 #[test]
