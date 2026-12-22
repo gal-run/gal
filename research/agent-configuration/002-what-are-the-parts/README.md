@@ -102,8 +102,9 @@ What the counts say:
 - **Both halves are universal.** All 27 agents document at least one guidance kind and at least one control kind. The
   median agent documents 4 of the 6 guidance kinds and 5 of the 6 control kinds; 17 document at least 5 control kinds,
   and 9 document all six.
-- **Eight kinds are nearly universal** (25 agents or more): settings file, model choice, instruction file, skill, MCP
-  server, plugin, command and hook. Three of them are covered by an open standard (AGENTS.md, Agent Skills, MCP; 001,
+- **Nine kinds are nearly universal** (25 agents or more): settings file, model choice, instruction file, skill, MCP
+  server, plugin, command, hook and permission (corrected 22 December 2026: this said eight and left out permission,
+  which the table above gives 25). Three of them are covered by an open standard (AGENTS.md, Agent Skills, MCP; 001,
   section 2.6), and a fourth, plugins, by Agent Plugins for part of what plugins carry.
 - **The rarest kinds** are language servers and ignore files (9 agents each), scoped rules (12), and replacements for
   the system prompt (14).
