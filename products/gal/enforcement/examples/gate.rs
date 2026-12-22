@@ -1,7 +1,7 @@
 //! The gate as a program, to try it before the `gal` command has it.
 //!
 //!   cargo run --example gate -- settings RULES WORKSPACE   # writes WORKSPACE/.claude/settings.json
-//!   cargo run --example gate -- hook RULES WORKSPACE < event.json   # what Claude Code then runs
+//!   cargo run --example gate -- hook RULES WORKSPACE SECONDS < event.json   # what Claude Code then runs
 
 use std::io::Read;
 use std::path::Path;
@@ -12,11 +12,11 @@ use gal_enforcement::{claude, gate, rules::Document};
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
     match args.iter().map(String::as_str).collect::<Vec<_>>()[..] {
-        ["hook", rules, workspace] => {
+        ["hook", rules, workspace, seconds] => {
             let mut event = Vec::new();
             // An event that can't be read is not JSON, so the gate refuses it.
             let _ = std::io::stdin().read_to_end(&mut event);
-            let answer = gate::answer(Path::new(rules), Path::new(workspace), &event);
+            let answer = gate::answer(Path::new(rules), Path::new(workspace), seconds.parse().unwrap_or(0), &event);
             print!("{}", answer.stdout);
             eprint!("{}", answer.stderr);
             ExitCode::from(answer.code as u8)
@@ -32,7 +32,7 @@ fn main() -> ExitCode {
             }
         },
         _ => {
-            eprintln!("usage: gate settings RULES WORKSPACE | gate hook RULES WORKSPACE");
+            eprintln!("usage: gate settings RULES WORKSPACE | gate hook RULES WORKSPACE SECONDS");
             ExitCode::from(2)
         }
     }

@@ -43,8 +43,10 @@ pub struct Answer {
 ///
 /// `workspace` is fixed when the settings are written. The event also names a folder, but the agent chooses that one: after
 /// `cd src` a rule about `src/*` would find nothing. So the event's folder is never used.
-pub fn answer(rules: &Path, workspace: &Path, event: &[u8]) -> Answer {
-    match in_time(rules, workspace, event) {
+///
+/// `seconds` is the time limit in the settings, which [`claude::settings`] adds to the command as its last argument.
+pub fn answer(rules: &Path, workspace: &Path, seconds: u64, event: &[u8]) -> Answer {
+    match in_time(rules, workspace, seconds, event) {
         Ok(None) => Answer { stdout: String::new(), stderr: String::new(), code: 0 },
         Ok(Some(out)) => Answer { stdout: format!("{out}\n"), stderr: String::new(), code: 0 },
         Err(why) => {
@@ -53,10 +55,19 @@ pub fn answer(rules: &Path, workspace: &Path, event: &[u8]) -> Answer {
     }
 }
 
-fn in_time(rules: &Path, workspace: &Path, event: &[u8]) -> Result<Option<Value>, String> {
-    let doc = Document::load(rules)?;
-    let (limit, workspace, event) = (claude::own_limit(&doc), workspace.to_owned(), event.to_owned());
-    within(limit, move || decide(&doc, &workspace, &event))
+/// Claude Code lets the turn end when a hook runs out of time, so the gate stops itself [`SPARE`] seconds earlier.
+const SPARE: u64 = 20;
+
+fn in_time(rules: &Path, workspace: &Path, seconds: u64, event: &[u8]) -> Result<Option<Value>, String> {
+    let (rules, workspace, event) = (rules.to_owned(), workspace.to_owned(), event.to_owned());
+    within(Duration::from_secs(seconds.saturating_sub(SPARE)), move || {
+        let doc = Document::load(&rules)?;
+        // The rules can change after the setup. The time limit in the settings doesn't change with them.
+        if claude::seconds(&doc) > seconds {
+            return Err("the rules now need more time than the settings give them: set the gate up again".into());
+        }
+        decide(&doc, &workspace, &event)
+    })
 }
 
 /// Runs `work` on a thread of its own, so that a slow disk or a crash ends in a refusal and not in a hook that never answered.
@@ -81,13 +92,10 @@ fn decide(doc: &Document, workspace: &Path, event: &[u8]) -> Result<Option<Value
     match event["hook_event_name"].as_str() {
         Some("PreToolUse") => {
             let tool = event["tool_name"].as_str().ok_or("the event has no tool name")?;
-            let command = &event["tool_input"]["command"];
-            if tool != "Bash" && command.is_null() {
+            if NEVER_RUN.contains(&tool) {
                 return Ok(None);
             }
-            // Bash is not the only tool that runs a command. Any tool with a command in its input is held to the same rules.
-            let command = command.as_str().ok_or("the event has no command that can be read")?;
-            let decision = before_command(doc, command)?;
+            let decision = before_command(doc, &commands(tool, &event["tool_input"])?)?;
             receipt(&root, doc, "call", &decision)?;
             Ok(decision.refuses().then(|| {
                 json!({"hookSpecificOutput": {
@@ -111,18 +119,55 @@ fn decide(doc: &Document, workspace: &Path, event: &[u8]) -> Result<Option<Value
     }
 }
 
+/// Claude Code's own tools that carry text but don't run it. A file may say what a command may not.
+const NEVER_RUN: [&str; 12] = [
+    "Agent",
+    "AskUserQuestion",
+    "Edit",
+    "ExitPlanMode",
+    "Grep",
+    "NotebookEdit",
+    "Read",
+    "Task",
+    "TodoWrite",
+    "WebFetch",
+    "WebSearch",
+    "Write",
+];
+
+/// What a tool call may run. Bash says it in one place. Any other tool can name its input as it likes, so every text in it
+/// counts, alone and joined: a program and its arguments may come apart.
+fn commands(tool: &str, input: &Value) -> Result<Vec<String>, String> {
+    if tool == "Bash" {
+        return Ok(vec![input["command"].as_str().ok_or("the event has no command that can be read")?.to_owned()]);
+    }
+    let mut texts = Vec::new();
+    collect(input, &mut texts);
+    texts.push(texts.join(" "));
+    Ok(texts)
+}
+
+fn collect(value: &Value, texts: &mut Vec<String>) {
+    match value {
+        Value::String(text) => texts.push(text.clone()),
+        Value::Array(items) => items.iter().for_each(|v| collect(v, texts)),
+        Value::Object(fields) => fields.values().for_each(|v| collect(v, texts)),
+        _ => {}
+    }
+}
+
 fn at(doc: &Document, point: Point) -> impl Iterator<Item = &Rule> {
     let points = claude::points();
     doc.rules.iter().filter(move |r| place(r, &points) == Some(point))
 }
 
-/// Rules about commands. The gate sees the command the agent sends, not the programs a script starts.
-pub fn before_command(doc: &Document, command: &str) -> Result<Decision, String> {
+/// Rules about commands. The gate sees the commands the agent sends, not the programs a script starts.
+pub fn before_command(doc: &Document, commands: &[String]) -> Result<Decision, String> {
     let mut decision = Decision::default();
     for rule in at(doc, Point::Call) {
         if let Some(Check::DenyCommand { pattern }) = &rule.check {
             let regex = Regex::new(pattern).map_err(|_| format!("{}: the pattern isn't valid", rule.id))?;
-            if regex.is_match(command) {
+            if commands.iter().any(|c| regex.is_match(c)) {
                 decision.refused_by.push(rule.id.clone());
                 decision.reasons.push(format!("{} ({})", rule.id, rule.text));
             }

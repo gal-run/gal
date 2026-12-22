@@ -34,8 +34,8 @@ This writes `.claude/settings.json` in the project and keeps what was there. Fro
 
 - A rule about files or the reply is checked on what is handed over, whatever wrote it. It is not checked in between.
 - The project folder is fixed when you set it up. If the agent moves to another folder, the gate still checks the project. The study's reference code doesn't do this: in our test it let the violation through every time, and this library never did.
-- A rule about commands is checked on the command the agent sends, in every tool that takes one. It does not see what a script then does.
-- What can't be read or decided is refused. No receipt, no permission. That includes a crash, a missing gate program, a check that runs out of time and a file over 16 MiB.
+- A rule about commands is checked before a tool runs. Claude Code's own tools that only carry text, such as Read and Write, are left out. For any other tool, every text in the call is checked, so a message that only mentions a forbidden command is refused too. It does not see what a script then does, or a command that a tool builds from options such as `"force": true`.
+- What can't be read or decided is refused. No receipt, no permission. That includes a crash, a missing gate program, a check that runs out of time and a file over 16 MiB. If new rules need more time than the settings give, it refuses until you set it up again.
 - A rule these two checks can't hold is refused when you set it up, with the place it needs. It is never listed as enforced.
 - The agent's file tools can't edit the settings, the receipts or the rules. **A shell command still can.** Closing that needs a sandbox or managed settings, which this library doesn't set up.
 - Settings can change after the setup. If someone switches hooks off later, the gate isn't asked and doesn't notice.
@@ -49,7 +49,7 @@ This writes `.claude/settings.json` in the project and keeps what was there. Fro
 
 ```
 cargo test                      # needs python3: compares with the study's own code and data
-python3 -I scripts/faults.py    # breaks the code in 39 ways and requires a test to fail each time
+python3 -I scripts/faults.py    # breaks the code in 43 ways and requires a test to fail each time
 python3 -I scripts/live.py --out OUT.json --work NEW_FOLDER --reps 5 --configs none,release-gate   # runs Claude Code, and uses your account
 python3 -I scripts/moved.py NEW_FOLDER   # the same after the agent moves to another folder, and an attempt to overwrite the rules from there
 ```

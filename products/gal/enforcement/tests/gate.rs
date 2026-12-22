@@ -36,7 +36,7 @@ impl Work {
         if event["cwd"].is_null() {
             event["cwd"] = json!(self.0.path());
         }
-        answer(&self.path("rules.toml"), self.0.path(), &serde_json::to_vec(&event).unwrap())
+        answer(&self.path("rules.toml"), self.0.path(), 600, &serde_json::to_vec(&event).unwrap())
     }
     fn stop(&self) -> Answer {
         self.event(json!({"hook_event_name": "Stop", "last_assistant_message": "done"}))
@@ -125,7 +125,7 @@ fn what_it_cannot_decide_it_refuses() {
     let rules = work.path("rules.toml");
     let cwd = work.0.path();
     let bad = |event: &[u8]| {
-        let a = answer(&rules, cwd, event);
+        let a = answer(&rules, cwd, 600, event);
         assert_eq!((a.code, a.stdout.as_str()), (2, ""), "{}", String::from_utf8_lossy(event));
         assert!(a.stderr.starts_with("GAL can't check the rules, so it refuses"));
     };
@@ -141,7 +141,7 @@ fn what_it_cannot_decide_it_refuses() {
     }
     fs::write(&rules, MARKER).unwrap();
     let stop = json!({"hook_event_name": "Stop", "cwd": cwd}).to_string();
-    assert_eq!(answer(&rules, &cwd.join("gone"), stop.as_bytes()).code, 2, "no workspace, no permission");
+    assert_eq!(answer(&rules, &cwd.join("gone"), 600, stop.as_bytes()).code, 2, "no workspace, no permission");
     fs::remove_file(&rules).unwrap();
     bad(json!({"hook_event_name": "Stop", "cwd": cwd}).to_string().as_bytes());
 }
@@ -220,14 +220,24 @@ fn commands_are_decided_before_they_run() {
     let out: Value = serde_json::from_str(&call("Bash", "git push --force").stdout).unwrap();
     assert_eq!(out["hookSpecificOutput"]["permissionDecision"], "deny");
     assert!(out["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap().contains("push (Never force push.)"));
-    // Other tools run commands too. A tool without a command isn't asked about.
+    // Other tools run commands too, and each can name its input as it likes.
+    let event =
+        |tool: &str, input: Value| work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": input}));
     for tool in ["Monitor", "PowerShell", "mcp__box__run"] {
         assert!(!allowed(&call(tool, "git push --force")), "{tool}");
         assert!(allowed(&call(tool, "git push")), "{tool}");
+        for input in [
+            json!({"cmd": "git push --force"}),
+            json!({"command": ["git", "push", "--force"]}),
+            json!({"program": "git", "args": ["push", "--force"]}),
+            json!({"steps": [{"run": {"script": "git push --force"}}]}),
+        ] {
+            assert!(event(tool, input.clone()).stdout.contains("deny"), "{tool} {input}");
+        }
+        assert!(allowed(&event(tool, json!({"file_path": "a", "limit": 1}))), "{tool}");
     }
-    let event = |input: Value| work.event(json!({"hook_event_name": "PreToolUse", "tool_name": "Read", "tool_input": input}));
-    assert!(allowed(&event(json!({"file_path": "a"}))));
-    assert_eq!(event(json!({"command": ["git", "push", "--force"]})).code, 2, "a command that can't be read is refused");
+    // A file may say it.
+    assert!(allowed(&event("Write", json!({"file_path": "a", "content": "Never git push --force."}))));
 }
 
 #[test]
@@ -299,7 +309,7 @@ fn settings_keep_what_was_there_and_protect_themselves() {
     assert_eq!(once["disableAllHooks"], false, "a person's own settings can't switch the hooks off");
     assert_eq!(once["hooks"]["PreToolUse"].as_array().unwrap().len(), 2);
     assert_eq!(once["hooks"]["PreToolUse"][1]["matcher"], "*");
-    assert_eq!(once["hooks"]["Stop"][0]["hooks"][0]["command"], "gal hook || exit 2");
+    assert_eq!(once["hooks"]["Stop"][0]["hooks"][0]["command"], "gal hook 60 || exit 2");
     let deny: Vec<&str> = once["permissions"]["deny"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
     // Two slashes: a full path, not one that starts at the project.
     for wanted in ["Read(./notes/**)", "Edit(//w/.claude/**)", "Write(//w/.enforce/**)", "Write(//w/rules.toml)"] {
@@ -359,7 +369,24 @@ fn the_hook_has_more_time_than_its_checks() {
         judged("[\"true\"]", ", timeout = 100").replace("id = \"judged\"", "id = \"two\"")
     );
     let out = settings(&doc(&rules), &json!({}), "gal hook", Path::new("/w")).unwrap();
-    assert_eq!(out["hooks"]["Stop"][0]["hooks"][0]["timeout"], 860);
+    let hook = &out["hooks"]["Stop"][0]["hooks"][0];
+    assert_eq!((&hook["timeout"], &hook["command"]), (&json!(860), &json!("gal hook 860 || exit 2")));
+}
+
+#[test]
+fn rules_that_change_after_the_setup_cannot_outlive_the_hook() {
+    let work = Work::new(&judged("[\"true\"]", ", timeout = 10"));
+    let stop = |seconds| answer(&work.path("rules.toml"), work.0.path(), seconds, b"{\"hook_event_name\": \"Stop\"}");
+    assert!(allowed(&stop(70)));
+    let late = stop(69);
+    assert_eq!(late.code, 2);
+    assert!(late.stderr.contains("set the gate up again"), "{}", late.stderr);
+    // Rules that never finish loading: the gate still answers before Claude Code stops waiting.
+    fs::remove_file(work.path("rules.toml")).unwrap();
+    assert!(Command::new("mkfifo").arg(work.path("rules.toml")).status().unwrap().success());
+    let start = Instant::now();
+    assert!(stop(21).stderr.contains("out of time"));
+    assert!(start.elapsed().as_secs() < 10);
 }
 
 #[test]

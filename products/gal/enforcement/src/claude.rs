@@ -2,7 +2,6 @@
 
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
-use std::time::Duration;
 
 use serde_json::{json, Map, Value};
 
@@ -35,7 +34,8 @@ pub fn unsupported(doc: &Document) -> Vec<String> {
 }
 
 /// Writes the project's `.claude/settings.json`, so that Claude Code calls `gate` (a program and its arguments, quoted for a
-/// shell). Keeps what the file already holds. Refuses when the personal settings next to it would undo the gate.
+/// shell). The time limit in seconds is added as the last argument, for [`crate::gate::answer`]. Keeps what the file already
+/// holds. Refuses when the personal settings next to it would undo the gate.
 pub fn install(doc: &Document, workspace: &Path, gate: &str) -> Result<PathBuf, String> {
     let workspace = workspace.canonicalize().map_err(|e| format!("cannot read the workspace: {}", e.kind()))?;
     let folder = workspace.join(".claude");
@@ -79,7 +79,8 @@ pub fn settings(doc: &Document, existing: &Value, gate: &str, workspace: &Path) 
     // A person's own settings may switch hooks off for every project. The project's settings win over those.
     out.insert("disableAllHooks".into(), json!(false));
     // Claude Code goes on when a hook ends with any code but 2. So a missing or crashed gate must end with 2.
-    let entry = json!({"type": "command", "command": format!("{gate} || exit 2"), "timeout": seconds(doc)});
+    let seconds = seconds(doc);
+    let entry = json!({"type": "command", "command": format!("{gate} {seconds} || exit 2"), "timeout": seconds});
     let hooks = object(&mut out, "hooks")?;
     // Every tool: more than one can run a command.
     add(hooks, "PreToolUse", json!({"matcher": "*", "hooks": [entry]}))?;
@@ -98,21 +99,14 @@ pub fn settings(doc: &Document, existing: &Value, gate: &str, workspace: &Path) 
     Ok(Value::Object(out))
 }
 
-/// The time limit in the settings. Claude Code lets the turn end when a hook runs out of time, so the gate stops itself
-/// [`SPARE`] seconds earlier and refuses.
-fn seconds(doc: &Document) -> u64 {
+/// The time limit in the settings: what the checks may take, and a minute more.
+pub(crate) fn seconds(doc: &Document) -> u64 {
     let one = |r: &crate::rules::Rule| match (&r.check, &r.judge) {
         (Some(Check::Command { timeout, .. }), _) => *timeout,
         (_, Some(judge)) => judge.timeout,
         _ => 0,
     };
     60 + doc.rules.iter().map(one).sum::<u64>()
-}
-
-const SPARE: u64 = 20;
-
-pub(crate) fn own_limit(doc: &Document) -> Duration {
-    Duration::from_secs(seconds(doc) - SPARE)
 }
 
 fn object<'a>(map: &'a mut Map<String, Value>, key: &str) -> Result<&'a mut Map<String, Value>, String> {
