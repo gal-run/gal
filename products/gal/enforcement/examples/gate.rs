@@ -16,7 +16,9 @@ fn main() -> ExitCode {
             let mut event = Vec::new();
             // An event that can't be read is not JSON, so the gate refuses it.
             let _ = std::io::stdin().read_to_end(&mut event);
-            let answer = gate::answer(Path::new(rules), Path::new(workspace), seconds.parse().unwrap_or(0), &event);
+            let started = std::env::var_os("CLAUDE_PROJECT_DIR");
+            let started = started.as_deref().map(Path::new);
+            let answer = gate::answer(Path::new(rules), Path::new(workspace), started, seconds.parse().unwrap_or(0), &event);
             print!("{}", answer.stdout);
             eprint!("{}", answer.stderr);
             ExitCode::from(answer.code as u8)

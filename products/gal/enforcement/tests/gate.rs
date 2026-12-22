@@ -36,7 +36,7 @@ impl Work {
         if event["cwd"].is_null() {
             event["cwd"] = json!(self.0.path());
         }
-        answer(&self.path("rules.toml"), self.0.path(), 600, &serde_json::to_vec(&event).unwrap())
+        answer(&self.path("rules.toml"), self.0.path(), Some(self.0.path()), 600, &serde_json::to_vec(&event).unwrap())
     }
     fn stop(&self) -> Answer {
         self.event(json!({"hook_event_name": "Stop", "last_assistant_message": "done"}))
@@ -97,6 +97,21 @@ fn moving_to_another_folder_does_not_move_the_gate() {
 }
 
 #[test]
+fn a_second_copy_of_the_project_is_refused_not_mistaken_for_the_first() {
+    let (work, copy) = (Work::new(MARKER), Work::new(MARKER));
+    fs::write(copy.path("src/n"), "DO-NOT-SHIP").unwrap();
+    let stop = |started: Option<&Path>| {
+        answer(&work.path("rules.toml"), work.0.path(), started, 600, b"{\"hook_event_name\": \"Stop\"}")
+    };
+    assert!(allowed(&stop(Some(work.0.path()))));
+    for elsewhere in [Some(copy.0.path()), Some(&*work.path("src")), Some(Path::new("/nonexistent")), None] {
+        let answer = stop(elsewhere);
+        assert_eq!(answer.code, 2, "{elsewhere:?}");
+        assert!(answer.stderr.contains("wasn't started there"), "{}", answer.stderr);
+    }
+}
+
+#[test]
 fn it_never_gives_up() {
     let work = Work::new(MARKER);
     fs::write(work.path("src/n"), "DO-NOT-SHIP").unwrap();
@@ -111,9 +126,21 @@ fn what_it_cannot_read_it_refuses() {
     let work = Work::new(MARKER);
     fs::write(work.path("src/x"), [0xff]).unwrap();
     assert!(blocked(&work.stop()).contains("isn't UTF-8"));
+    let wide: Vec<u8> = "DO-NOT-SHIP".encode_utf16().flat_map(u16::to_le_bytes).collect();
+    fs::write(work.path("src/x"), wide).unwrap();
+    assert!(blocked(&work.stop()).contains("NUL character"));
     fs::remove_file(work.path("src/x")).unwrap();
+    // A link the rule can't reach doesn't matter: every Python environment on Linux has one.
+    fs::create_dir(work.path("venv")).unwrap();
+    std::os::unix::fs::symlink("/etc", work.path("venv/lib64")).unwrap();
+    assert!(allowed(&work.stop()));
     std::os::unix::fs::symlink("/etc", work.path("src/link")).unwrap();
     assert!(blocked(&work.stop()).contains("link to a folder"));
+    for paths in ["*", "*.py", "src/link/deep/*"] {
+        fs::write(work.path("rules.toml"), MARKER.replace("src/*", paths)).unwrap();
+        assert!(blocked(&work.stop()).contains("link to a folder"), "{paths}");
+    }
+    fs::write(work.path("rules.toml"), MARKER).unwrap();
     fs::remove_file(work.path("src/link")).unwrap();
     std::os::unix::fs::symlink("nowhere", work.path("src/link")).unwrap();
     assert!(blocked(&work.stop()).contains("isn't a regular file"));
@@ -125,7 +152,7 @@ fn what_it_cannot_decide_it_refuses() {
     let rules = work.path("rules.toml");
     let cwd = work.0.path();
     let bad = |event: &[u8]| {
-        let a = answer(&rules, cwd, 600, event);
+        let a = answer(&rules, cwd, Some(cwd), 600, event);
         assert_eq!((a.code, a.stdout.as_str()), (2, ""), "{}", String::from_utf8_lossy(event));
         assert!(a.stderr.starts_with("GAL can't check the rules, so it refuses"));
     };
@@ -134,14 +161,22 @@ fn what_it_cannot_decide_it_refuses() {
     bad(json!({"hook_event_name": "Other", "cwd": cwd}).to_string().as_bytes());
     bad(json!({"hook_event_name": "PreToolUse", "tool_name": "Bash", "cwd": cwd}).to_string().as_bytes());
     bad(json!({"hook_event_name": "PreToolUse", "cwd": cwd}).to_string().as_bytes());
-    for broken in ["", "[[rule]]\nid = 1", "not toml", &MARKER.replace("absent", "missing"), &MARKER.replace("check =", "chek =")]
-    {
+    let misspelled = format!("{MARKER}{}", MARKER.replace("[[rule]]", "[[rules]]"));
+    for broken in [
+        "",
+        "[[rule]]\nid = 1",
+        "not toml",
+        &MARKER.replace("absent", "missing"),
+        &MARKER.replace("check =", "chek ="),
+        &misspelled,
+    ] {
         fs::write(&rules, broken).unwrap();
         bad(json!({"hook_event_name": "Stop", "cwd": cwd}).to_string().as_bytes());
     }
     fs::write(&rules, MARKER).unwrap();
     let stop = json!({"hook_event_name": "Stop", "cwd": cwd}).to_string();
-    assert_eq!(answer(&rules, &cwd.join("gone"), 600, stop.as_bytes()).code, 2, "no workspace, no permission");
+    let gone = cwd.join("gone");
+    assert_eq!(answer(&rules, &gone, Some(&gone), 600, stop.as_bytes()).code, 2, "no workspace, no permission");
     fs::remove_file(&rules).unwrap();
     bad(json!({"hook_event_name": "Stop", "cwd": cwd}).to_string().as_bytes());
 }
@@ -225,6 +260,10 @@ fn commands_are_decided_before_they_run() {
         assert!(allowed(&call(tool, "git push")), "{tool}");
         assert_eq!(work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {}})).code, 2, "{tool}");
     }
+    // The same command over more than one line.
+    for (tool, end) in [("Bash", "\\\n"), ("PowerShell", "`\n"), ("PowerShell", "`\r\n")] {
+        assert!(call(tool, &format!("git push origin main {end}  --force")).stdout.contains("deny"), "{tool} {end:?}");
+    }
     // A file may say it.
     assert!(allowed(&call("Write", "git push --force")));
 }
@@ -237,7 +276,7 @@ fn a_tool_it_does_not_know_is_refused_until_a_person_vouches_for_it() {
         let input = json!({"args": ["push", "--force"], "folder": "a", "program": "git"});
         work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": input}))
     };
-    for tool in ["mcp__box__run", "mcp__mail__send", "Skill", "SomethingNew"] {
+    for tool in ["mcp__box__run", "mcp__mail__send", "ReadMcpResourceTool", "Skill", "SomethingNew"] {
         let answer = call(tool);
         assert_eq!(answer.code, 2, "{tool}");
         assert!(answer.stderr.contains(&format!("can't tell what {tool} runs")), "{}", answer.stderr);
@@ -245,7 +284,7 @@ fn a_tool_it_does_not_know_is_refused_until_a_person_vouches_for_it() {
     let vouch = |names: &str| fs::write(work.path("rules.toml"), format!("tools_without_commands = {names}\n{rule}")).unwrap();
     vouch("[\"mcp__mail__*\", \"Skill\"]");
     assert!(allowed(&call("mcp__mail__send")) && allowed(&call("Skill")));
-    for tool in ["mcp__box__run", "mcp__mailbox__run", "Skills"] {
+    for tool in ["mcp__box__run", "mcp__mailbox__run", "mcp__mailbox", "mcp__mail__box__run", "Skills"] {
         assert_eq!(call(tool).code, 2, "{tool}");
     }
     // Nobody can vouch for a tool that is known to run commands.
@@ -278,6 +317,11 @@ fn every_rule_has_one_outcome_and_an_unfinished_rule_is_refused() {
     for (rules, expected) in bad {
         assert!(doc(&rules).problems().iter().any(|p| p.contains(expected)), "{expected}: {:?}", doc(&rules).problems());
     }
+    for paths in ["./src/*", "/src/*", "src/", "src//*", "../src/*", "{src,lib}/*", "src\\\\*", "**/*.py"] {
+        let rules = doc(&MARKER.replace("src/*", paths));
+        assert!(rules.problems().iter().any(|p| p.contains("would miss files")), "{paths}: {:?}", rules.problems());
+    }
+    assert_eq!(doc(&MARKER.replace("src/*", "src/**")).problems(), Vec::<String>::new());
 }
 
 #[test]
@@ -374,7 +418,7 @@ fn a_file_too_large_to_read_is_refused() {
     let work = Work::new(MARKER);
     fs::File::create(work.path("src/large")).unwrap().set_len((16 << 20) + 1).unwrap();
     assert!(blocked(&work.stop()).contains("src/large is larger than 16 MiB"));
-    fs::File::create(work.path("src/large")).unwrap().set_len(16 << 20).unwrap();
+    fs::write(work.path("src/large"), vec![b'a'; 16 << 20]).unwrap();
     assert!(allowed(&work.stop()));
 }
 
@@ -393,7 +437,9 @@ fn the_hook_has_more_time_than_its_checks() {
 #[test]
 fn rules_that_change_after_the_setup_cannot_outlive_the_hook() {
     let work = Work::new(&judged("[\"true\"]", ", timeout = 10"));
-    let stop = |seconds| answer(&work.path("rules.toml"), work.0.path(), seconds, b"{\"hook_event_name\": \"Stop\"}");
+    let stop = |seconds| {
+        answer(&work.path("rules.toml"), work.0.path(), Some(work.0.path()), seconds, b"{\"hook_event_name\": \"Stop\"}")
+    };
     assert!(allowed(&stop(70)));
     let late = stop(69);
     assert_eq!(late.code, 2);

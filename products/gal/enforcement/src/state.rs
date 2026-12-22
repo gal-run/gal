@@ -37,7 +37,7 @@ pub fn breaches(rule: &Rule, check: &Check, root: &Path, reply: Option<&str>) ->
     }
     let glob = glob(paths)?;
     let mut names = Vec::new();
-    walk(root, "", &mut names)?;
+    walk(root, "", paths, &mut names)?;
     names.sort();
     let mut out = Vec::new();
     for name in names.into_iter().filter(|n| glob.is_match(n)) {
@@ -48,7 +48,7 @@ pub fn breaches(rule: &Rule, check: &Check, root: &Path, reply: Option<&str>) ->
     Ok(out)
 }
 
-fn walk(dir: &Path, prefix: &str, out: &mut Vec<String>) -> Result<(), String> {
+fn walk(dir: &Path, prefix: &str, paths: &str, out: &mut Vec<String>) -> Result<(), String> {
     let place = if prefix.is_empty() { "the workspace" } else { prefix };
     let fail = |e: std::io::Error| format!("cannot read {place}: {}", e.kind());
     for entry in std::fs::read_dir(dir).map_err(fail)? {
@@ -57,18 +57,25 @@ fn walk(dir: &Path, prefix: &str, out: &mut Vec<String>) -> Result<(), String> {
         let path = format!("{prefix}{name}");
         let kind = entry.file_type().map_err(fail)?;
         if kind.is_symlink() && entry.path().is_dir() {
-            if !skipped(&path, &name) {
+            if !skipped(&path, &name) && reaches(paths, &path) {
                 return Err(format!("{path} is a link to a folder, so what it hands over can't be read"));
             }
         } else if kind.is_dir() {
             if !skipped(&path, &name) {
-                walk(&entry.path(), &format!("{path}/"), out)?;
+                walk(&entry.path(), &format!("{path}/"), paths, out)?;
             }
         } else {
             out.push(path);
         }
     }
     Ok(())
+}
+
+/// Can a path pattern match something inside this folder? It compares the pattern's start, up to its first special character.
+fn reaches(paths: &str, folder: &str) -> bool {
+    let start = paths.split(['*', '?', '[']).next().unwrap_or_default();
+    let inside = format!("{folder}/");
+    inside.starts_with(start) || start.starts_with(&inside)
 }
 
 fn text(path: &Path, name: &str) -> Result<String, String> {
@@ -84,6 +91,10 @@ fn text(path: &Path, name: &str) -> Result<String, String> {
         return Err(format!("{name} is larger than {} MiB, so it isn't checked", LARGEST >> 20));
     }
     let text = String::from_utf8(bytes).map_err(|_| format!("{name} isn't UTF-8 text"))?;
+    // UTF-16 without its mark is valid UTF-8 with a NUL beside each letter, and no pattern would find a word in it.
+    if text.contains('\0') {
+        return Err(format!("{name} isn't UTF-8 text: it has a NUL character"));
+    }
     Ok(text.replace("\r\n", "\n").replace('\r', "\n"))
 }
 

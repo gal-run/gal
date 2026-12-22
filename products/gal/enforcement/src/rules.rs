@@ -165,6 +165,9 @@ impl Rule {
                 {
                     out.push("needs paths and pattern".into())
                 }
+                Check::Absent { paths, .. } | Check::Present { paths, .. } if self.object == Object::Files && misses(paths) => {
+                    out.push("has paths that would miss files: write them from the project folder, as in src/* or *.py".into())
+                }
                 Check::DenyCommand { pattern } if pattern.is_empty() => out.push("needs a pattern".into()),
                 _ => {}
             }
@@ -188,7 +191,14 @@ impl Rule {
     }
 }
 
+/// Would these paths match less than they seem to say? Then the rule would pass without a look at the file. The files are written as
+/// `src/a.py`, `*` already covers folders, and braces and backslashes are ordinary characters here.
+fn misses(paths: &str) -> bool {
+    paths.contains(['{', '}', '\\']) || paths.contains("**/") || paths.split('/').any(|part| matches!(part, "" | "." | ".."))
+}
+
 #[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
 struct Raw {
     #[serde(default, rename = "rule")]
     rules: Vec<Rule>,
@@ -222,7 +232,10 @@ impl Document {
 
     pub(crate) fn runs_no_command(&self, tool: &str) -> bool {
         self.tools_without_commands.iter().any(|name| match name.strip_suffix("__*") {
-            Some(server) => tool.strip_prefix(server).is_some_and(|rest| rest.starts_with("__")),
+            // `mcp__mail__box__run` can be the tool `run` of a server called `mail__box`.
+            Some(server) => {
+                tool.strip_prefix(server).and_then(|rest| rest.strip_prefix("__")).is_some_and(|name| !name.contains("__"))
+            }
             None => name == tool,
         })
     }

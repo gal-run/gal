@@ -146,7 +146,7 @@ fn the_gate_decides_as_the_reference_does() {
         }
         event["cwd"] = json!(root);
         let bytes = serde_json::to_vec(&event).unwrap();
-        let got = answer(&rules, &root, 600, &bytes);
+        let got = answer(&rules, &root, Some(&root), 600, &bytes);
         let refused = got.code == 2 || !got.stdout.is_empty();
         let receipts = std::fs::read_to_string(root.join(".enforce/receipts.jsonl")).unwrap();
         let receipt: Value = serde_json::from_str(receipts.lines().last().unwrap()).unwrap();

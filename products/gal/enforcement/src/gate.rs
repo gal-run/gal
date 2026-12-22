@@ -44,9 +44,18 @@ pub struct Answer {
 /// `workspace` is fixed when the settings are written. The event also names a folder, but the agent chooses that one: after
 /// `cd src` a rule about `src/*` would find nothing. So the event's folder is never used.
 ///
+/// `started` is the folder Claude Code was started in, from `CLAUDE_PROJECT_DIR`. It stays the same after `cd src`. The settings can
+/// reach a second copy of the project, through git for example. There the gate would check the wrong copy, so it refuses.
+///
 /// `seconds` is the time limit in the settings, which [`claude::settings`] adds to the command as its last argument.
-pub fn answer(rules: &Path, workspace: &Path, seconds: u64, event: &[u8]) -> Answer {
-    match in_time(rules, workspace, seconds, event) {
+pub fn answer(rules: &Path, workspace: &Path, started: Option<&Path>, seconds: u64, event: &[u8]) -> Answer {
+    let same = |s: &Path| matches!((s.canonicalize(), workspace.canonicalize()), (Ok(a), Ok(b)) if a == b);
+    let decided = if started.is_some_and(same) {
+        in_time(rules, workspace, seconds, event)
+    } else {
+        Err(format!("it was set up for {}, and Claude Code wasn't started there", workspace.display()))
+    };
+    match decided {
         Ok(None) => Answer { stdout: String::new(), stderr: String::new(), code: 0 },
         Ok(Some(out)) => Answer { stdout: format!("{out}\n"), stderr: String::new(), code: 0 },
         Err(why) => {
@@ -130,7 +139,8 @@ const RUN: [&str; 3] = ["Bash", "Monitor", "PowerShell"];
 
 /// Claude Code's tools that never run a command. What an agent it starts runs is asked about when that agent runs it.
 /// Any other tool could run one, and only the tool knows how it reads its input. So the gate doesn't guess: it refuses.
-const NEVER_RUN: [&str; 17] = [
+/// That includes the tools that ask an MCP server for a resource, because the server decides what that does.
+const NEVER_RUN: [&str; 15] = [
     "Agent",
     "AskUserQuestion",
     "Edit",
@@ -138,10 +148,8 @@ const NEVER_RUN: [&str; 17] = [
     "ExitPlanMode",
     "Glob",
     "Grep",
-    "ListMcpResourcesTool",
     "NotebookEdit",
     "Read",
-    "ReadMcpResourceTool",
     "Task",
     "TodoWrite",
     "ToolSearch",
@@ -155,13 +163,15 @@ fn at(doc: &Document, point: Point) -> impl Iterator<Item = &Rule> {
     doc.rules.iter().filter(move |r| place(r, &points) == Some(point))
 }
 
-/// Rules about commands. The gate sees the command the agent sends, not the programs a script starts.
+/// Rules about commands. The gate reads the text the agent sends, not the programs a script starts. A command that goes on in the
+/// next line, after a backslash or PowerShell's backtick, is also read as one line.
 pub fn before_command(doc: &Document, command: &str) -> Result<Decision, String> {
+    let joined = ["\\\n", "`\r\n", "`\n"].iter().fold(command.to_owned(), |text, end| text.replace(end, ""));
     let mut decision = Decision::default();
     for rule in at(doc, Point::Call) {
         if let Some(Check::DenyCommand { pattern }) = &rule.check {
             let regex = Regex::new(pattern).map_err(|_| format!("{}: the pattern isn't valid", rule.id))?;
-            if regex.is_match(command) {
+            if regex.is_match(command) || regex.is_match(&joined) {
                 decision.refused_by.push(rule.id.clone());
                 decision.reasons.push(format!("{} ({})", rule.id, rule.text));
             }
