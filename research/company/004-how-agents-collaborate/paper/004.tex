@@ -91,7 +91,7 @@ The plan is a calendar and an ownership file, not a list of things to do.
 \section{What GAL VC records today}
 
 On the closed repository's last \GalvcCommits{} commits, \GalvcNamingPR{} name a pull request (\HfourA{}, H4a not supported at 80\%); read by first-parent entry instead, \GalvcMerges{} of the 400 are merges and \GalvcMergesShare{} of them name their pull request, while \GalvcDirect{} are direct commits to main. Of the \GalvcPRs{} pull requests those commits name, \GalvcCards{} carry a review card (\HfourB{}, H4b supported at 50\%).
-The review that happened is therefore recorded somewhere else, on the forge page and not in the commit. Of the five channels the agents use to coordinate, \ChannelsLinkable{} leave a record that a commit can link to (H5 supported: at most 2). The two amended tests on GAL VC's own merges (H4p, H4q) wait for 50 merges after the registered commit; 18 had happened when this was written, and they are not reported.
+The review that happened is therefore recorded somewhere else, on the forge page and not in the commit. Of the five channels the agents use to coordinate, \ChannelsLinkable{} leave a record that a commit can link to (H5 supported: at most 2). On the first \AfterMerges{} merges after the registered commit, \AfterNaming{} name their pull request (H4p supported at 80\%) and \AfterCards{} of those \AfterPRs{} pull requests carry a review card (\HfourQ{}, H4q supported at 50\%).
 
 \textbf{A list store holds the pull requests (H6).} \ReplayPRs{} merged pull requests, re-expressed as patch series stored one message to a commit as a mailing-list archive is, gave \ReplayMessages{} messages; \ReplayFound{} of \ReplayUnits{} descriptions and comments were read back with their text, threaded under the right series (H6a), at \ReplayRatio{} times the size of the text (H6b, threshold 3). This is feasibility and cost, not value.
 
@@ -127,7 +127,7 @@ The decision rule registered before the data: recommend a mechanism if the kerne
 \section{Limits}
 
 The kernel is one project, read as commits; its mailing lists were not crawled (the archive refused a plain request), so every statement about lists is about what the commits point to. The registered H2 and H3 did not hold as written and the amended versions are definitions
-corrected after the fact; they were run on cycles not read before the amendment, which is the only protection against fitting. H4p and H4q wait for merges that have not happened. GAL VC is measured on 400 commits and 100 pull requests of one closed repository. An internal pilot of a kernel-style
+corrected after the fact; they were run on cycles not read before the amendment, which is the only protection against fitting. H4p says little by itself, because the batch tool that makes the merges writes the pull request into the subject; H4q leaves the other merged pull requests without a review card. GAL VC is measured on 400 commits and 100 pull requests of one closed repository. An internal pilot of a kernel-style
 maintainer workflow was found after the design was written; it changes no registered result and is recorded in the design notes. Nothing here says that the kernel's way is better for agents.
 
 \section{Reproduction}

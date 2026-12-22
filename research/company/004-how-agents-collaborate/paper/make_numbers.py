@@ -55,7 +55,7 @@ def numbers_and_verdicts(D):
     k1, kf, k2 = D["kernel"], D["fresh"], D["amend2"]
     reg = k1["cycles"]
     later = kf["cycles"] + k2["cycles"]
-    pl, orig, gv, ch, rp = D["planning"], D["origin"], D["galvc"], D["channels"], D["replay"]
+    pl, orig, gv, ga, ch, rp = D["planning"], D["origin"], D["galvc"], D["galvc_after"], D["channels"], D["replay"]
     cal, rep, tree = pl["calendar"], pl["automated_reporters"], pl["tree"]
     proofs, tests = D["proofs"], D["tests"]
     theorems = int(re.search(r"(\d+) theorems", proofs).group(1))
@@ -71,6 +71,8 @@ def numbers_and_verdicts(D):
         "GalvcCommits": str(gv["commits_read"]), "GalvcNamingPR": str(gv["commits_naming_a_pr"]), "HfourA": pct(gv["H4a"], 1), "HfourB": pct(gv["H4b"], 1),
         "GalvcPRs": str(gv["prs_named"]), "GalvcCards": str(gv["prs_named_with_card"]), "GalvcMergesShare": pct(gv["exploratory"]["share_of_merges_naming_a_pr"], 1),
         "GalvcMerges": str(gv["exploratory"]["merge_commits"]), "GalvcDirect": str(gv["exploratory"]["direct_commits_to_main"]),
+        "AfterMerges": str(ga["merges_read"]), "AfterNaming": str(ga["merges_naming_a_pr"]), "HfourP": pct(ga["H4p"], 0), "HfourQ": pct(ga["H4q"], 0),
+        "AfterPRs": str(ga["prs"]), "AfterCards": str(ga["prs_with_card"]),
         "ChannelsLinkable": str(ch["linkable_count"]), "ChannelsOf": str(len(ch["channels"])),
         "ReplayPRs": str(rp["prs"]), "ReplayMessages": str(rp["messages"]), "ReplayFound": str(rp["found"]), "ReplayUnits": str(rp["units"]), "ReplayRatio": f"{rp['H6b_ratio']:.2f}",
         "Theorems": str(theorems), "ProofMutations": str(mutations), "TestsRun": str(nrun), "TestMutants": str(caught),
@@ -97,6 +99,8 @@ def numbers_and_verdicts(D):
         ("H3p", "commits arriving in the window (amended)", yes(amended("H3p")), f"{m['KthreeP']} over {m['LaterCycles']} later cycles"),
         ("H4a", "a commit names its pull request", yes(gv["supported"]["H4a"]), f"{m['HfourA']} of {m['GalvcCommits']} commits (threshold 80\\%)"),
         ("H4b", "a named pull request has a review card", yes(gv["supported"]["H4b"]), f"{m['HfourB']} ({m['GalvcCards']} of {m['GalvcPRs']})"),
+        ("H4p", "a merge names its pull request (later merges)", yes(ga["enough"] and ga["supported_amended"]["H4p"]), f"{m['HfourP']} ({m['AfterNaming']} of {m['AfterMerges']}; threshold 80\\%)"),
+        ("H4q", "that pull request has a review card (later merges)", yes(ga["enough"] and ga["supported_amended"]["H4q"]), f"{m['HfourQ']} ({m['AfterCards']} of {m['AfterPRs']}; threshold 50\\%)"),
         ("H5", "coordination channels that a commit can link to", yes(ch["supported"]), f"{m['ChannelsLinkable']} of {m['ChannelsOf']} (at most 2)"),
         ("H6", "a list store holds the pull requests", yes(all(rp["supported"].values())), f"{m['ReplayFound']} of {m['ReplayUnits']} texts read back; size {m['ReplayRatio']} times the text"),
         ("H7", "the rules, proved in Lean", yes(True), f"{m['Theorems']} theorems, no placeholders; {m['ProofMutations']} mutations rejected; {m['TestsRun']} tests, {m['TestMutants']} mutants caught"),
@@ -119,7 +123,7 @@ def main(argv):
         return 2
     d, out = argv
     D = {"kernel": load(d, "kernel-20261220.json"), "fresh": load(d, "kernel-fresh-20261220.json"), "amend2": load(d, "kernel-amendment2-20261220.json"),
-         "planning": load(d, "planning-20261220.json"), "origin": load(d, "origin-20261220.json"), "galvc": load(d, "galvc-enterprise-20261220.json"),
+         "planning": load(d, "planning-20261220.json"), "origin": load(d, "origin-20261220.json"), "galvc": load(d, "galvc-enterprise-20261220.json"), "galvc_after": load(d, "galvc-enterprise-after-20261222.json"),
          "channels": load(d, "channels-20261220.json"), "replay": load(d, "replay-prs-20261220.json")}
     for key, name in (("proofs", "proofs-20261220.txt"), ("tests", "tests-20261220.txt")):
         with open(os.path.join(d, name), encoding="utf-8") as fh:

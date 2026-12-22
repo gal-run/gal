@@ -26,7 +26,7 @@ class OnRecordedData(unittest.TestCase):
         def load(name):
             return mn.load(DATA, name)
         cls.D = {"kernel": load("kernel-20261220.json"), "fresh": load("kernel-fresh-20261220.json"), "amend2": load("kernel-amendment2-20261220.json"),
-                 "planning": load("planning-20261220.json"), "origin": load("origin-20261220.json"), "galvc": load("galvc-enterprise-20261220.json"),
+                 "planning": load("planning-20261220.json"), "origin": load("origin-20261220.json"), "galvc": load("galvc-enterprise-20261220.json"), "galvc_after": load("galvc-enterprise-after-20261222.json"),
                  "channels": load("channels-20261220.json"), "replay": load("replay-prs-20261220.json")}
         for key, name in (("proofs", "proofs-20261220.txt"), ("tests", "tests-20261220.txt")):
             with open(os.path.join(DATA, name), encoding="utf-8") as fh:
@@ -44,7 +44,7 @@ class OnRecordedData(unittest.TestCase):
         verdicts = {r[0]: r[2] for r in self.rows}
         self.assertEqual([verdicts[h] for h in ("H1a", "H1b", "H2", "H3", "H2p", "H3p")], ["not supported", "supported", "not supported", "not supported", "supported", "supported"])
         self.assertEqual([verdicts[h] for h in ("H13", "H14", "H15", "H16", "H17")], ["not supported", "supported", "supported", "not supported", "supported"])
-        self.assertEqual(len(self.rows), 20)
+        self.assertEqual(len(self.rows), 22)
 
     def test_the_kernel_table_is_in_cycle_order_with_dashes_where_a_test_was_not_run(self):
         body, cycles = mn.kernel_rows([("registered", self.D["kernel"]), ("fresh", self.D["fresh"]), ("amend2", self.D["amend2"])])
@@ -79,6 +79,21 @@ class OnRecordedData(unittest.TestCase):
         D["amend2"]["supported_amended"]["H3p"] = False
         verdicts = {r[0]: r[2] for r in mn.numbers_and_verdicts(D)[1]}
         self.assertEqual((verdicts["H2p"], verdicts["H3p"]), ("supported", "not supported"))
+
+    def test_h4p_and_h4q_are_judged_separately_and_need_fifty_merges(self):
+        import copy
+        verdict = lambda D: tuple({r[0]: r[2] for r in mn.numbers_and_verdicts(D)[1]}[h] for h in ("H4p", "H4q"))  # noqa: E731
+        self.assertEqual(verdict(self.D), ("supported", "supported"))
+        self.assertEqual((self.m["AfterNaming"], self.m["AfterMerges"], self.m["AfterCards"], self.m["HfourQ"]), ("50", "50", "30", "60\\%"))
+        D = copy.deepcopy(self.D)
+        D["galvc_after"]["supported_amended"]["H4q"] = False
+        self.assertEqual(verdict(D), ("supported", "not supported"))
+        D = copy.deepcopy(self.D)
+        D["galvc_after"]["supported_amended"]["H4p"] = False
+        self.assertEqual(verdict(D), ("not supported", "supported"))
+        D = copy.deepcopy(self.D)
+        D["galvc_after"]["enough"] = False
+        self.assertEqual(verdict(D), ("not supported", "not supported"))
 
     def test_every_macro_name_is_letters_only(self):
         import re

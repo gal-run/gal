@@ -9,6 +9,8 @@ M = [
  ("a missing amended column is printed as zero", 'pct(c["H2p"], 1) if "H2p" in c else "--"', 'pct(c.get("H2p", 0), 1)'),
  ("H8 holds if any cycle does", 'yes(amended2("H8"))', 'yes(kf["supported_amended2"]["H8"] or k2["supported_amended2"]["H8"])'),
  ("H3p reads the H2p flag", 'yes(amended("H3p"))', 'yes(amended("H2p"))'),
+ ("H4q reads the H4p flag", 'yes(ga["enough"] and ga["supported_amended"]["H4q"])', 'yes(ga["enough"] and ga["supported_amended"]["H4p"])'),
+ ("too few merges still count for H4p", 'yes(ga["enough"] and ga["supported_amended"]["H4p"])', 'yes(ga["supported_amended"]["H4p"])'),
  ("H2p holds if either file holds", 'amended = lambda key: kf["supported_amended"][key] and k2["supported_amended"][key]', 'amended = lambda key: kf["supported_amended"][key] or k2["supported_amended"][key]'),
  ("the proved theorems are counted by the word", 'int(re.search(r"(\\d+) theorems", proofs).group(1))', 'len(re.findall(r"theorem", proofs))'),
  ("the later cycles leave out the fresh ones", "later = kf[\"cycles\"] + k2[\"cycles\"]", "later = k2[\"cycles\"]"),
