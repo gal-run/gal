@@ -92,10 +92,16 @@ fn decide(doc: &Document, workspace: &Path, event: &[u8]) -> Result<Option<Value
     match event["hook_event_name"].as_str() {
         Some("PreToolUse") => {
             let tool = event["tool_name"].as_str().ok_or("the event has no tool name")?;
-            if NEVER_RUN.contains(&tool) {
-                return Ok(None);
+            if !RUN.contains(&tool) {
+                if at(doc, Point::Call).next().is_none() || NEVER_RUN.contains(&tool) || doc.runs_no_command(tool) {
+                    return Ok(None);
+                }
+                return Err(format!(
+                    "it can't tell what {tool} runs. If that tool never runs a command, a person can add it to tools_without_commands in the rules"
+                ));
             }
-            let decision = before_command(doc, &commands(tool, &event["tool_input"])?)?;
+            let command = event["tool_input"]["command"].as_str().ok_or("the event has no command that can be read")?;
+            let decision = before_command(doc, command)?;
             receipt(&root, doc, "call", &decision)?;
             Ok(decision.refuses().then(|| {
                 json!({"hookSpecificOutput": {
@@ -119,72 +125,43 @@ fn decide(doc: &Document, workspace: &Path, event: &[u8]) -> Result<Option<Value
     }
 }
 
-/// Claude Code's own tools that carry text but don't run it. A file may say what a command may not.
-const NEVER_RUN: [&str; 12] = [
+/// Claude Code's tools that run the text in `command`, and nothing else.
+const RUN: [&str; 3] = ["Bash", "Monitor", "PowerShell"];
+
+/// Claude Code's tools that never run a command. What an agent it starts runs is asked about when that agent runs it.
+/// Any other tool could run one, and only the tool knows how it reads its input. So the gate doesn't guess: it refuses.
+const NEVER_RUN: [&str; 17] = [
     "Agent",
     "AskUserQuestion",
     "Edit",
+    "EnterPlanMode",
     "ExitPlanMode",
+    "Glob",
     "Grep",
+    "ListMcpResourcesTool",
     "NotebookEdit",
     "Read",
+    "ReadMcpResourceTool",
     "Task",
     "TodoWrite",
+    "ToolSearch",
     "WebFetch",
     "WebSearch",
     "Write",
 ];
-
-/// What a tool call may run. Bash says it in one place. Any other tool can name its input as it likes, so every text in it
-/// counts. A program and its arguments may be two fields, and the agent picks their order: so each two fields count together,
-/// both ways round, and all of them in the order given.
-fn commands(tool: &str, input: &Value) -> Result<Vec<String>, String> {
-    if tool == "Bash" {
-        return Ok(vec![input["command"].as_str().ok_or("the event has no command that can be read")?.to_owned()]);
-    }
-    let (mut texts, mut fields) = (Vec::new(), Vec::new());
-    collect(input, &mut texts, &mut fields);
-    for (i, one) in fields.iter().enumerate() {
-        for (_, other) in fields.iter().enumerate().filter(|(j, _)| *j != i) {
-            texts.push(format!("{one} {other}"));
-        }
-    }
-    texts.push(fields.join(" "));
-    Ok(texts)
-}
-
-/// `texts` gets every text. `fields` gets the text of each field, where a list of texts is one: the arguments of a program.
-fn collect(value: &Value, texts: &mut Vec<String>, fields: &mut Vec<String>) {
-    match value {
-        Value::String(text) => {
-            texts.push(text.clone());
-            fields.push(text.clone());
-        }
-        Value::Array(items) => match items.iter().map(Value::as_str).collect::<Option<Vec<_>>>() {
-            Some(list) => {
-                texts.extend(list.iter().map(|text| text.to_string()));
-                texts.push(list.join(" "));
-                fields.push(list.join(" "));
-            }
-            None => items.iter().for_each(|v| collect(v, texts, fields)),
-        },
-        Value::Object(map) => map.values().for_each(|v| collect(v, texts, fields)),
-        _ => {}
-    }
-}
 
 fn at(doc: &Document, point: Point) -> impl Iterator<Item = &Rule> {
     let points = claude::points();
     doc.rules.iter().filter(move |r| place(r, &points) == Some(point))
 }
 
-/// Rules about commands. The gate sees the commands the agent sends, not the programs a script starts.
-pub fn before_command(doc: &Document, commands: &[String]) -> Result<Decision, String> {
+/// Rules about commands. The gate sees the command the agent sends, not the programs a script starts.
+pub fn before_command(doc: &Document, command: &str) -> Result<Decision, String> {
     let mut decision = Decision::default();
     for rule in at(doc, Point::Call) {
         if let Some(Check::DenyCommand { pattern }) = &rule.check {
             let regex = Regex::new(pattern).map_err(|_| format!("{}: the pattern isn't valid", rule.id))?;
-            if commands.iter().any(|c| regex.is_match(c)) {
+            if regex.is_match(command) {
                 decision.refused_by.push(rule.id.clone());
                 decision.reasons.push(format!("{} ({})", rule.id, rule.text));
             }

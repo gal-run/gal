@@ -220,28 +220,41 @@ fn commands_are_decided_before_they_run() {
     let out: Value = serde_json::from_str(&call("Bash", "git push --force").stdout).unwrap();
     assert_eq!(out["hookSpecificOutput"]["permissionDecision"], "deny");
     assert!(out["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap().contains("push (Never force push.)"));
-    // Other tools run commands too, and each can name its input as it likes.
-    let event =
-        |tool: &str, input: Value| work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": input}));
-    for tool in ["Monitor", "PowerShell", "mcp__box__run"] {
-        assert!(!allowed(&call(tool, "git push --force")), "{tool}");
+    for tool in ["Monitor", "PowerShell"] {
+        assert!(call(tool, "git push --force").stdout.contains("deny"), "{tool}");
         assert!(allowed(&call(tool, "git push")), "{tool}");
-        for input in [
-            json!({"cmd": "git push --force"}),
-            json!({"command": ["git", "push", "--force"]}),
-            json!({"program": "git", "args": ["push", "--force"]}),
-            json!({"args": ["push", "--force"], "program": "git"}),
-            json!({"args": ["push", "--force"], "folder": "a", "program": "git"}),
-            json!({"program": "git", "action": "push", "flag": "--force"}),
-            json!({"script": ["cd a", "git push --force"]}),
-            json!({"steps": [{"run": {"script": "git push --force"}}]}),
-        ] {
-            assert!(event(tool, input.clone()).stdout.contains("deny"), "{tool} {input}");
-        }
-        assert!(allowed(&event(tool, json!({"file_path": "a", "limit": 1}))), "{tool}");
+        assert_eq!(work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": {}})).code, 2, "{tool}");
     }
     // A file may say it.
-    assert!(allowed(&event("Write", json!({"file_path": "a", "content": "git push --force"}))));
+    assert!(allowed(&call("Write", "git push --force")));
+}
+
+#[test]
+fn a_tool_it_does_not_know_is_refused_until_a_person_vouches_for_it() {
+    let rule = "[[rule]]\nid = \"push\"\ntext = \"Never force push.\"\nsettles = \"action\"\nobject = \"commands\"\ncheck = { kind = \"deny-command\", pattern = 'git push\\b.*--force' }\n";
+    let work = Work::new(rule);
+    let call = |tool: &str| {
+        let input = json!({"args": ["push", "--force"], "folder": "a", "program": "git"});
+        work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": input}))
+    };
+    for tool in ["mcp__box__run", "mcp__mail__send", "Skill", "SomethingNew"] {
+        let answer = call(tool);
+        assert_eq!(answer.code, 2, "{tool}");
+        assert!(answer.stderr.contains(&format!("can't tell what {tool} runs")), "{}", answer.stderr);
+    }
+    let vouch = |names: &str| fs::write(work.path("rules.toml"), format!("tools_without_commands = {names}\n{rule}")).unwrap();
+    vouch("[\"mcp__mail__*\", \"Skill\"]");
+    assert!(allowed(&call("mcp__mail__send")) && allowed(&call("Skill")));
+    for tool in ["mcp__box__run", "mcp__mailbox__run", "Skills"] {
+        assert_eq!(call(tool).code, 2, "{tool}");
+    }
+    // Nobody can vouch for a tool that is known to run commands.
+    vouch("[\"Bash\"]");
+    let bash = json!({"hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": "git push --force"}});
+    assert!(work.event(bash).stdout.contains("deny"));
+    // Without a rule about commands there is nothing to refuse.
+    fs::write(work.path("rules.toml"), MARKER).unwrap();
+    assert!(allowed(&call("mcp__box__run")));
 }
 
 #[test]

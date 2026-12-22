@@ -34,7 +34,8 @@ This writes `.claude/settings.json` in the project and keeps what was there. Fro
 
 - A rule about files or the reply is checked on what is handed over, whatever wrote it. It is not checked in between.
 - The project folder is fixed when you set it up. If the agent moves to another folder, the gate still checks the project. The study's reference code doesn't do this: in our test it let the violation through every time, and this library never did.
-- A rule about commands is checked before a tool runs. Claude Code's own tools that only carry text, such as Read and Write, are left out. For any other tool, every text in the call is checked, so a message that only mentions a forbidden command is refused too. It does not see what a script then does, a command that a tool builds from options such as `"force": true`, or one split over three or more fields in another order.
+- A rule about commands is checked on the command that Bash, PowerShell or Monitor is given. It does not see what a script then does.
+- Other tools can run commands too, for example from an MCP server, and only the tool knows how it reads its input. So once there is a rule about commands, a tool the gate doesn't know is refused. If it never runs a command, a person adds it at the top of the rules: `tools_without_commands = ["mcp__mail__*", "Skill"]`. This key is ours and isn't in the study's specification.
 - What can't be read or decided is refused. No receipt, no permission. That includes a crash, a missing gate program, a check that runs out of time and a file over 16 MiB. If new rules need more time than the settings give, it refuses until you set it up again.
 - A rule these two checks can't hold is refused when you set it up, with the place it needs. It is never listed as enforced.
 - The agent's file tools can't edit the settings, the receipts or the rules. **A shell command still can.** Closing that needs a sandbox or managed settings, which this library doesn't set up.

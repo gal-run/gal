@@ -192,12 +192,16 @@ impl Rule {
 struct Raw {
     #[serde(default, rename = "rule")]
     rules: Vec<Rule>,
+    #[serde(default)]
+    tools_without_commands: Vec<String>,
 }
 
 /// A rule document and the hash of the bytes it was read from.
 #[derive(Debug, Clone)]
 pub struct Document {
     pub rules: Vec<Rule>,
+    /// The agent's other tools that never run a command, as a person states it: a name, or a server's tools as `mcp__name__*`.
+    pub tools_without_commands: Vec<String>,
     pub sha256: String,
     pub path: PathBuf,
 }
@@ -213,7 +217,14 @@ impl Document {
         let text = std::str::from_utf8(raw).map_err(|_| "the rule document isn't UTF-8".to_string())?;
         let doc: Raw = toml::from_str(text).map_err(|e| format!("the rule document isn't valid: {e}"))?;
         let sha256 = Sha256::digest(raw).iter().map(|b| format!("{b:02x}")).collect();
-        Ok(Document { rules: doc.rules, sha256, path })
+        Ok(Document { rules: doc.rules, tools_without_commands: doc.tools_without_commands, sha256, path })
+    }
+
+    pub(crate) fn runs_no_command(&self, tool: &str) -> bool {
+        self.tools_without_commands.iter().any(|name| match name.strip_suffix("__*") {
+            Some(server) => tool.strip_prefix(server).is_some_and(|rest| rest.starts_with("__")),
+            None => name == tool,
+        })
     }
 
     /// Why the document can't be used yet. Empty when it can.
