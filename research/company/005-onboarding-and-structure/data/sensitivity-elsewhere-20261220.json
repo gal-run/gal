@@ -1,0 +1,290 @@
+[
+ {
+  "name": "linux",
+  "pin": "1e61db4fe7c354e8414e0ea90424301678ab0d41",
+  "elsewhere": {
+   "contributing": "Documentation/doc-guide/contributing.rst",
+   "conduct": "Documentation/process/code-of-conduct-interpretation.rst",
+   "owners": "Documentation/process/maintainers.rst",
+   "governance": null,
+   "security": "Documentation/process/security-bugs.rst",
+   "architecture": "Documentation/crypto/architecture.rst"
+  }
+ },
+ {
+  "name": "kubernetes",
+  "pin": "5a0d3e2fd9a437f38c0243f8f8c0dc8c726d3086",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "code-of-conduct.md",
+   "owners": ".github/OWNERS",
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "llvm",
+  "pin": "f59eb4efd1cf04bc25967fc3a5bce254e16240c4",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": ".github/CODEOWNERS",
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": "libc/docs/design_philosophy.md"
+  }
+ },
+ {
+  "name": "rust",
+  "pin": "897b4f1c8174d6143fa58e3481710164448d8ddd",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": null,
+   "governance": null,
+   "security": null,
+   "architecture": null
+  }
+ },
+ {
+  "name": "cpython",
+  "pin": "4941cef1099881b076d5fe9c983a2bce3a14f723",
+  "elsewhere": {
+   "contributing": ".github/CONTRIBUTING.rst",
+   "conduct": null,
+   "owners": ".github/CODEOWNERS",
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "architecture": "Doc/faq/design.rst"
+  }
+ },
+ {
+  "name": "postgresql",
+  "pin": "5c6276d533ed519c615c5d60692c95888f171340",
+  "elsewhere": {
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": ".github/CODE_OF_CONDUCT.md",
+   "owners": null,
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "git",
+  "pin": "be38539fbd77a80afb21fa2096ac8d85c762a077",
+  "elsewhere": {
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "node",
+  "pin": "5b5139c7189f34704e9c65a2e0907231fbf4ef7b",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": ".github/CODEOWNERS",
+   "governance": "GOVERNANCE.md",
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "django",
+  "pin": "75c356457b9c742933124e6dc2eb7422135c5c30",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.rst",
+   "conduct": ".github/CODE_OF_CONDUCT.md",
+   "owners": null,
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "architecture": "docs/misc/design-philosophies.txt"
+  }
+ },
+ {
+  "name": "neovim",
+  "pin": "964d9c7914d3b05387096724095aa719d41c86f2",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "owners": "runtime/ftplugin/codeowners.vim",
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "ansible",
+  "pin": "8d6e64f2b9fe2c8177b9951dac499df04227ea64",
+  "elsewhere": {
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": ".github/CODE_OF_CONDUCT.md",
+   "owners": null,
+   "governance": null,
+   "security": ".github/SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "httpd",
+  "pin": "60e80748cbd2ff7afdced2b3005e1b7fa1c2ee65",
+  "elsewhere": {
+   "contributing": null,
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "curl",
+  "pin": "ee4a5fa3c07f662437271358b54991e38f31555f",
+  "elsewhere": {
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": "docs/CODE_OF_CONDUCT.md",
+   "owners": ".github/CODEOWNERS",
+   "governance": "docs/GOVERNANCE.md",
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "jq",
+  "pin": "dd3604ae37f8c0790590aa6c61feefb447ee15a5",
+  "elsewhere": {
+   "contributing": null,
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "ripgrep",
+  "pin": "3e85c6c148fdce38a99ceeb9d2780dc7b03b4a4f",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "security": null,
+   "architecture": null
+  }
+ },
+ {
+  "name": "vim",
+  "pin": "4828f9294bc654b5c274ec3cfbf1ca5e087910f9",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": ".github/MAINTAINERS",
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "htop",
+  "pin": "069c4dda0a630a5cf06be363700c63bba85ee7ab",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": "CODE_OF_CONDUCT.md",
+   "owners": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "fzf",
+  "pin": "9438a918fbdefe05b1ead1fcfe598d906c3011f1",
+  "elsewhere": {
+   "contributing": null,
+   "conduct": null,
+   "owners": ".github/CODEOWNERS",
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "llama.cpp",
+  "pin": "f8de65784b4bce0bf7e1782e15daa7f7e19c11aa",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "owners": "CODEOWNERS",
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "vllm",
+  "pin": "aeed514c39d20790e692a806070a109fc6f871e0",
+  "elsewhere": {
+   "contributing": ".github/CONTRIBUTING.md",
+   "conduct": ".github/CODE_OF_CONDUCT.md",
+   "owners": ".github/CODEOWNERS",
+   "governance": "docs/governance/collaboration.md",
+   "security": "SECURITY.md",
+   "architecture": "docs/design/arch_overview.md"
+  }
+ },
+ {
+  "name": "langchain",
+  "pin": "e05f625e5719bd82eb82e92790ee0fc2005caef4",
+  "elsewhere": {
+   "contributing": null,
+   "conduct": null,
+   "owners": ".github/CODEOWNERS",
+   "governance": null,
+   "security": null,
+   "architecture": null
+  }
+ },
+ {
+  "name": "ollama",
+  "pin": "8a71c43b48a2f3adc89651b62d0ee95060f08cea",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "security": "SECURITY.md",
+   "architecture": null
+  }
+ },
+ {
+  "name": "openhands",
+  "pin": "d7067329bae6315f348279ade363e9a1a4d3d25d",
+  "elsewhere": {
+   "contributing": null,
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "security": null,
+   "architecture": "docs/architecture.md"
+  }
+ },
+ {
+  "name": "aider",
+  "pin": "5dc9490bb35f9729ef2c95d00a19ccd30c26339c",
+  "elsewhere": {
+   "contributing": "CONTRIBUTING.md",
+   "conduct": null,
+   "owners": null,
+   "governance": null,
+   "security": null,
+   "architecture": null
+  }
+ }
+]

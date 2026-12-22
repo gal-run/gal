@@ -1,0 +1,210 @@
+{
+ "registered": {
+  "projects": 24,
+  "thresholds": {
+   "H1": {
+    "readme_and_license": 0.95,
+    "contributing": 0.85,
+    "conduct": 0.6,
+    "owners": 0.6,
+    "environment": 0.6
+   },
+   "H2_rho": 0.4,
+   "H3_median_return_max": 0.4,
+   "H4_concentration": 0.5,
+   "H4_share_of_projects": 0.9,
+   "H5_gap": 2
+  },
+  "H1": {
+   "readme_and_license": 0.9583333333333334,
+   "contributing": 0.7916666666666666,
+   "conduct": 0.5,
+   "owners": 0.4583333333333333,
+   "environment": 0.5833333333333334,
+   "supported": false
+  },
+  "H2": {
+   "projects": 22,
+   "rho": 0.4148870332899306,
+   "interval95": [
+    0.01739734787904063,
+    0.7387142920252635
+   ],
+   "supported": true
+  },
+  "H3": {
+   "projects": 22,
+   "median_return_rate": 0.2996794871794872,
+   "supported": true
+  },
+  "H4": {
+   "projects": 24,
+   "share_with_top_tenth_at_least_half": 0.9583333333333334,
+   "supported": true
+  },
+  "H5": {
+   "median_count_A": 4.5,
+   "median_count_D": 3.5,
+   "supported": false
+  },
+  "count_median": 4.0
+ },
+ "S1_deeper": {
+  "projects": 24,
+  "thresholds": {
+   "H1": {
+    "readme_and_license": 0.95,
+    "contributing": 0.85,
+    "conduct": 0.6,
+    "owners": 0.6,
+    "environment": 0.6
+   },
+   "H2_rho": 0.4,
+   "H3_median_return_max": 0.4,
+   "H4_concentration": 0.5,
+   "H4_share_of_projects": 0.9,
+   "H5_gap": 2
+  },
+  "H1": {
+   "readme_and_license": 0.9583333333333334,
+   "contributing": 0.7916666666666666,
+   "conduct": 0.5416666666666666,
+   "owners": 0.5,
+   "environment": 0.5833333333333334,
+   "supported": false
+  },
+  "H2": {
+   "projects": 22,
+   "rho": 0.49267736740493767,
+   "interval95": [
+    0.09297087742201943,
+    0.7826343623813057
+   ],
+   "supported": true
+  },
+  "H3": {
+   "projects": 22,
+   "median_return_rate": 0.2996794871794872,
+   "supported": true
+  },
+  "H4": {
+   "projects": 24,
+   "share_with_top_tenth_at_least_half": 0.9583333333333334,
+   "supported": true
+  },
+  "H5": {
+   "median_count_A": 6.0,
+   "median_count_D": 3.5,
+   "supported": true
+  },
+  "count_median": 4.5,
+  "verdict_changes": {
+   "H5": [
+    false,
+    true
+   ]
+  }
+ },
+ "S2_committers_left_out": {
+  "projects": 22,
+  "thresholds": {
+   "H1": {
+    "readme_and_license": 0.95,
+    "contributing": 0.85,
+    "conduct": 0.6,
+    "owners": 0.6,
+    "environment": 0.6
+   },
+   "H2_rho": 0.4,
+   "H3_median_return_max": 0.4,
+   "H4_concentration": 0.5,
+   "H4_share_of_projects": 0.9,
+   "H5_gap": 2
+  },
+  "H1": {
+   "readme_and_license": 1.0,
+   "contributing": 0.8181818181818182,
+   "conduct": 0.5,
+   "owners": 0.5,
+   "environment": 0.5909090909090909,
+   "supported": false
+  },
+  "H2": {
+   "projects": 22,
+   "rho": 0.4148870332899306,
+   "interval95": [
+    0.01739734787904063,
+    0.7387142920252635
+   ],
+   "supported": true
+  },
+  "H3": {
+   "projects": 22,
+   "median_return_rate": 0.2996794871794872,
+   "supported": true
+  },
+  "H4": {
+   "projects": 22,
+   "share_with_top_tenth_at_least_half": 1.0,
+   "supported": true
+  },
+  "H5": {
+   "median_count_A": 5,
+   "median_count_D": 3.5,
+   "supported": false
+  },
+  "count_median": 4.5,
+  "verdict_changes": {}
+ },
+ "S3_addresses_folded": {
+  "projects": 24,
+  "thresholds": {
+   "H1": {
+    "readme_and_license": 0.95,
+    "contributing": 0.85,
+    "conduct": 0.6,
+    "owners": 0.6,
+    "environment": 0.6
+   },
+   "H2_rho": 0.4,
+   "H3_median_return_max": 0.4,
+   "H4_concentration": 0.5,
+   "H4_share_of_projects": 0.9,
+   "H5_gap": 2
+  },
+  "H1": {
+   "readme_and_license": 0.9583333333333334,
+   "contributing": 0.7916666666666666,
+   "conduct": 0.5,
+   "owners": 0.4583333333333333,
+   "environment": 0.5833333333333334,
+   "supported": false
+  },
+  "H2": {
+   "projects": 22,
+   "rho": 0.408566039707951,
+   "interval95": [
+    0.006326027730872747,
+    0.7279676332330403
+   ],
+   "supported": true
+  },
+  "H3": {
+   "projects": 22,
+   "median_return_rate": 0.31874039938556065,
+   "supported": true
+  },
+  "H4": {
+   "projects": 24,
+   "share_with_top_tenth_at_least_half": 0.9583333333333334,
+   "supported": true
+  },
+  "H5": {
+   "median_count_A": 4.5,
+   "median_count_D": 3.5,
+   "supported": false
+  },
+  "count_median": 4.0,
+  "verdict_changes": {}
+ }
+}

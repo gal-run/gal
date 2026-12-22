@@ -1,0 +1,45 @@
+\newcommand{\rowsProjects}{%
+cpython & A & 5 & 68\% & 0.29 & 456 & 75\% \\
+kubernetes & A & 6 & 65\% & 0.45 & 295 & 67\% \\
+linux & A & 4 & 54\% & 0.59 & 2203 & 68\% \\
+llvm & A & 5 & 59\% & 0.53 & 1307 & 73\% \\
+postgresql & A & 4 & 0\% & n/a & 2 & 33\% \\
+rust & A & 4 & 65\% & 0.52 & 635 & 79\% \\
+ansible & B & 4 & 68\% & 0.14 & 42 & 71\% \\
+django & B & 5 & 74\% & 0.28 & 138 & 71\% \\
+git & B & 6 & 68\% & 0.46 & 92 & 75\% \\
+httpd & B & 2 & 67\% & n/a & 0 & 77\% \\
+neovim & B & 5 & 74\% & 0.27 & 180 & 88\% \\
+node & B & 7 & 70\% & 0.39 & 192 & 77\% \\
+curl & C & 8 & 84\% & 0.15 & 98 & 91\% \\
+fzf & C & 4 & 85\% & 0.09 & 33 & 87\% \\
+htop & C & 4 & 84\% & 0.25 & 24 & 72\% \\
+jq & C & 3 & 97\% & 0.12 & 26 & 53\% \\
+ripgrep & C & 2 & 93\% & 0.06 & 35 & 52\% \\
+vim & C & 6 & 65\% & 0.37 & 169 & 78\% \\
+aider & D & 2 & 84\% & 0.36 & 131 & 82\% \\
+langchain & D & 3 & 83\% & 0.24 & 514 & 85\% \\
+llama.cpp & D & 6 & 88\% & 0.39 & 439 & 74\% \\
+ollama & D & 4 & 83\% & 0.13 & 184 & 85\% \\
+openhands & D & 2 & 88\% & 0.31 & 221 & 88\% \\
+vllm & D & 7 & 85\% & 0.46 & 1285 & 68\% \\
+}
+\newcommand{\rowsVerdicts}{%
+H1 & written minimum & not supported & README and licence 95.8\%, guide 79.2\%, conduct 50.0\%, owners 45.8\%, environment 58.3\% \\
+H2 & writing it down, return & supported & $\rho$ = 0.415 over 22 projects, interval 0.017 to 0.739 \\
+H3 & a newcomer rarely stays & supported & median return 0.30 \\
+H4 & work concentrates & supported & 95.8\% of projects \\
+H5 & the new write less down & not supported & medians 4.5 (A) and 3.5 (D) \\
+}
+\newcommand{\rowsSensitivity}{%
+registered & no & yes & yes & yes & no & 0.415 & 0.300 & 4.5 / 3.5 \\
+S1 deeper & no & yes & yes & yes & yes & 0.493 & 0.300 & 6.0 / 3.5 \\
+S2 committers out & no & yes & yes & yes & no & 0.415 & 0.300 & 5 / 3.5 \\
+S3 addresses folded & no & yes & yes & yes & no & 0.409 & 0.319 & 4.5 / 3.5 \\
+}
+\newcommand{\rowsGal}{%
+public main & 1 & security \\
+with the open pull requests (registered count) & 5 & conduct, contributing, environment, owners, security \\
+after the guide gained one sentence & 6 & conduct, contributing, environment, first contribution phrase, owners, security \\
+closed monorepo (present or not, never a path) & 4 & architecture, environment, governance, security \\
+}

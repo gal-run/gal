@@ -1,0 +1,219 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\input{numbers.tex}
+\input{tables.tex}
+\hypersetup{colorlinks=true,linkcolor=black,urlcolor=blue,citecolor=black}
+\title{How a Project Should Onboard Newcomers and Structure Itself:\\ A Preregistered Measurement of \Projects{} Open-Source Projects}
+\author{GAL Research (company study 005)}
+\date{20 December 2026}
+
+\begin{document}
+\sloppy
+\maketitle
+
+\begin{abstract}
+Projects tell newcomers how to start by writing things down: a contributing guide, a code of conduct, a file that names who owns what, a way to
+set up the tools. We ask how many of \Projects{} well-known open-source projects write down nine such things, how many of each year's authors
+are new and how many of those come back, and where GAL Runtime stands. The corpus, the measures and every threshold were fixed before any
+project was read. Among the \Projects{} projects, \HoneGuide{} have a contributing guide, \HoneConduct{} a code of conduct, \HoneOwners{} an owners
+file and \HoneEnv{} an environment spec, so the expectation that these are near-universal was not met. In \ArrivalAbove{} of the \Projects{} projects more
+than half of the last year's authors were new; a median of \HthreeMedian{} of a year's newcomers made a second commit within a year, from
+\ReturnMin{} (\ReturnMinName) to \ReturnMax{} (\ReturnMaxName). Writing more down goes with a higher return only weakly (Spearman $\rho=\HtwoRho$ over \HtwoN{}
+projects, 95\% interval \HtwoLow{} to \HtwoHigh{}), and the study cannot say it causes it. The kernel has the highest return and, by the registered patterns,
+\KernelCount{} of the nine. GAL's public repository has \GalMain{} of the nine on its main branch and \GalPrs{} with its open contribution pull requests.
+We say what follows for GAL and what the data cannot say.
+\end{abstract}
+
+\section{Question}
+
+A person who wants to contribute to a project meets, before anything else, what the project has written down for them. Which things do
+projects write down, how often, and does it matter for whether newcomers arrive and come back? The question came to GAL when a prospective
+outside contributor asked how to get started. It is asked here of well-known projects first, so that GAL's own answer can be set beside theirs.
+
+\textbf{What this paper claims.} It reports counts and ratios on \Projects{} projects chosen by a stated rule, measured by scripts that anyone can re-run, with
+thresholds fixed before the data were read. It does not claim that any artifact causes newcomers to arrive or return, and the \Projects{} projects are not
+a random sample of open source.
+
+\section{Related work}
+
+The barriers newcomers meet have been reviewed more than once. Steinmacher and colleagues' systematic review retrieved 291 studies and, in its
+conference version, grouped the barriers in five categories: social interactions, finding a way to start, documentation problems, code issues and
+newcomers' knowledge \cite{steinmacher2015,steinmacher2014}. The nine artifacts measured here are what a project writes against the second and third.
+GitHub's 2017 survey reports incomplete or confusing documentation as the most frequent problem, by 93\% of respondents as secondary coverage quotes it
+\cite{github2017}. Whether writing the files helps is less clear: a 2025 study of 714 CONTRIBUTING files in Debian-packaged projects found that projects
+neither write them as prevailing advice says nor in a way consistent with a causal effect on growth or contribution \cite{readme2025}, and a study of
+1{,}155 GitHub projects found that four onboarding recommendations correlate positively with the acceptance of a newcomer's first patch, four depend on context
+and four correlate negatively \cite{firstpatch2024}. On whether newcomers return, a 2026 preprint states that most newcomers become inactive after their first
+contributions \cite{newcomer2026}, and another that event-based contributors more often become core and stay longer \cite{ouf2026}. Studies of the ``good first issue'' label
+find it on a small share of issues and note that labelled tasks may not match real work \cite{gfi2021}. We read these after registering the study, from abstracts
+and excerpts; none gave a threshold (\texttt{sources.md} lists what was read and at what depth).
+
+\section{Registration, corpus and measures}
+
+\subsection{The order of events}
+
+The order matters for what the numbers can be trusted to say, so it is in Table~\ref{tab:order}. The registration (commit \texttt{85e4555}) fixed the question, the
+corpus, the nine artifacts, four measures of newcomer flow, six hypotheses and their thresholds. The measurement code (\texttt{cbe9ee7}) was committed before any project
+was measured. The first corpus run crashed at the kernel, before writing any data, because some old author names are not valid UTF-8 and the script decoded strictly:
+a defect of the code, fixed with a test, not a result. The data and the verdicts (\texttt{02786b9}) are by the registered thresholds. Reading the per-project
+counts afterwards showed two limits of the measurement, and an amendment (\texttt{26cae35}) added three sensitivity analyses \emph{after} the registered counts were seen,
+before their code existed; it changed no threshold and no registered verdict.
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}llX@{}}
+\toprule
+Commit & Step & What it fixed or recorded\\
+\midrule
+\texttt{85e4555} & registration & question, 24 projects, nine artifacts, four measures, six hypotheses with thresholds; no project read, literature not read\\
+\texttt{cbe9ee7} & measurement code & 49 tests and 48 deliberate breakages, before any measurement\\
+\texttt{02786b9} & data and verdicts & as registered; records the first run's crash and its fix\\
+\texttt{26cae35} & amendment 1 & three sensitivity analyses, written after the registered counts were seen\\
+\texttt{902c5b0} & sensitivity results & by the rules of the amendment\\
+\texttt{7418f77} & H6 & GAL's own count, last\\
+\bottomrule
+\end{tabularx}
+\caption{The order in which the study was fixed and run (all on one branch; times are in the history).}\label{tab:order}
+\end{table}
+
+\subsection{Corpus}
+
+\Projects{} projects in four strata of six, named before measurement: A, large and foundation-governed (Linux, Kubernetes, LLVM, Rust, CPython, PostgreSQL); B, mid-size
+and community-governed (Git, Node.js, Django, Neovim, Ansible, Apache HTTP Server); C, one person or a small team (curl, jq, ripgrep, Vim, htop, fzf); D, agent and AI
+tooling, new and fast-moving (llama.cpp, vLLM, LangChain, Ollama, OpenHands, aider). Each is read at one pinned commit, the last of its default branch dated before
+21 December 2026, from a read-only clone of history without file contents. A project with no commit in the 24 months before the pin would have been replaced in a fixed order; none was.
+
+\subsection{Artifacts and newcomer flow}
+
+\textbf{The nine artifacts} are a contributing guide, a code of conduct, an owners file, a governance document, an environment spec (a Makefile, a container
+file or a devcontainer), issue or pull-request templates, an architecture or design document, a security policy and a first-contribution phrase in the guide.
+Each is matched on the path, case-insensitively, at the root, under \texttt{.github/} or one level into a documentation folder, by patterns written in the registration.
+A project's \emph{count} is how many of the nine it has.
+
+\textbf{Newcomer flow} is measured on non-merge commits by author address after the project's mailmap, bots left out, over the 24 months before the pin. A newcomer is an author
+with no earlier commit. \emph{Arrival} is the share of the last 365 days' authors who are new. \emph{Return} is, of the newcomers whose first commit falls 366 to 730 days before the pin,
+the share with a second commit within 365 days of the first, computed only for projects with at least 20 such newcomers. \emph{Concentration} is the share of the last year's commits made by the
+most active tenth of the authors.
+
+\subsection{Hypotheses}
+
+H1: README and a licence in at least 95\% of projects, a contributing guide in 85\%, and a code of conduct, an owners file and an environment spec each in 60\%.
+H2: Spearman's $\rho$ between count and return at least $+0.40$ (about $p<0.05$ at 24 projects), with a bootstrap interval reported. H3: median return at most 0.40.
+H4: in at least 90\% of projects the top tenth of authors write at least half of the commits. H5: stratum D's median count is at least 2 below stratum A's.
+H6: GAL's public main has at most 4 of the nine, and with its open contribution pull requests at least the corpus median.
+
+\section{Results}
+
+\subsection{Per project}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}llrrrrr@{}}
+\toprule
+Project & Stratum & Count of 9 & Arrival & Return & Cohort & Top tenth\\
+\midrule
+\rowsProjects
+\bottomrule
+\end{tabular}
+\caption{The measures of each project at its pinned commit. ``Return'' is n/a where the cohort of newcomers 13 to 24 months back has fewer than 20 authors.}\label{tab:projects}
+\end{table}
+
+\subsection{The verdicts}
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}llll@{}}
+\toprule
+ & Question & Verdict by the registered threshold & Numbers\\
+\midrule
+\rowsVerdicts
+\bottomrule
+\end{tabularx}
+\caption{The registered verdicts.}\label{tab:verdicts}
+\end{table}
+
+H1 is not supported: only the README and licence expectation was met. H2 is supported by the registered rule, at \HtwoRho{}, 0.015 above the threshold, over \HtwoN{} projects,
+with an interval from \HtwoLow{} to \HtwoHigh{} that nearly touches zero. H3 is supported (median \HthreeMedian{}). H4 is supported in \HfourShare{} of the projects. H5 is not supported:
+the medians are \HfiveA{} (A) and \HfiveD{} (D), a gap of one.
+
+\subsection{Sensitivity}
+
+\begin{table}[h]\centering\small
+\begin{tabular}{@{}lccccccrr@{}}
+\toprule
+ & H1 & H2 & H3 & H4 & H5 & $\rho$ & median return & medians A / D\\
+\midrule
+\rowsSensitivity
+\bottomrule
+\end{tabular}
+\caption{The registered verdicts and the three sensitivity analyses of amendment 1. S1 counts an artifact found deeper in the tree; S2 leaves out the two projects that record the committer as the author;
+S3 folds author addresses to the part before the \texttt{@}.}\label{tab:sensitivity}
+\end{table}
+
+Two limits appeared when the per-project counts were read. The registered patterns look at the root and one level into documentation folders, so they missed the kernel's code of conduct, which sits at
+\texttt{Documentation/process/code-of-conduct.rst}. And PostgreSQL and the Apache HTTP Server record the committer as the git author, so for them the newcomer measures describe committers. The
+amendment adds S1 to S3. With deeper-lying artifacts counted (S1), H5 turns supported (medians \SoneFiveA{} and \SoneFiveD{}) and H2 strengthens ($\rho=\SoneRho{}$, interval \SoneLow{} to \SoneHigh{}); H1 stays not
+supported (conduct \SoneConduct{}, owners \SoneOwners{}). Leaving the two committer-authored projects out (S2) or folding addresses (S3, $\rho=\SthreeRho{}$) changes no verdict. The rule for S1 was written after the registered counts were
+seen, so S1 is an exploration of how much the registered rule undercounts, not a corrected result.
+
+\subsection{Where GAL stands}
+
+\begin{table}[h]\centering\small
+\begin{tabularx}{\textwidth}{@{}Xrl@{}}
+\toprule
+ & of 9 & present\\
+\midrule
+\rowsGal
+\bottomrule
+\end{tabularx}
+\caption{GAL's count by the same patterns. The closed monorepo is reported as present or not, never by path.}\label{tab:gal}
+\end{table}
+
+The public repository's main branch has \GalMain{} of the nine; with its three open contribution pull requests it has \GalPrs{}, above the corpus median of \CorpusMedian{}. The count showed that the
+contribution guide had no first-contribution phrase; one sentence was added after the registered count, and the same count then gives \GalAfter{}. That is reported beside the registered count, not in its place.
+The closed monorepo has \GalClosed{}. Governance, templates and an architecture document are missing from the public repository; templates for pull requests and issues do not apply to a project that takes patches by mail.
+
+\section{What the numbers do not show}
+
+\begin{itemize}
+\item \textbf{No cause.} Older and larger projects write more down and also differ in everything else. The weak association in H2 agrees with the 2025 study of CONTRIBUTING files in saying that writing
+a file is not shown to cause return \cite{readme2025}.
+\item \textbf{The kernel.} It has the highest return (\KernelReturn) and \KernelCount{} of the nine by the registered patterns. Its newcomer path is a person who replies on a list and a maintainer who applies
+or declines a patch; none of the nine artifacts counts that. We cannot say how much of its return that accounts for.
+\item \textbf{The sample.} \Projects{} projects chosen by one person by a stated rule: a sample of convenience.
+\item \textbf{Identity.} A person who changes address looks new twice; squash merges credit one author for many people's work. S3 shows that folding addresses moves the rank correlation by 0.006.
+\item \textbf{Layout (M2).} Root entries, file counts and the shares of test and documentation files were measured and are in the data; no hypothesis concerned them and they are not analysed here.
+\item \textbf{No formal model.} The study makes no claim about a rule that a proof would cover.
+\end{itemize}
+
+\section{What follows for GAL}
+
+These are consequences for GAL's choices, each tied to a number above, not claims about cause.
+\begin{enumerate}
+\item The public repository started with one of the nine. The contribution kit brings it to \GalAfter{}; the three it does not have are governance, templates and an architecture document. A governance file that points
+to the existing decision page, and an architecture page, are cheap; templates are not needed for a mail intake.
+\item A fifth of the \Projects{} projects have no contributing guide and half have no code of conduct. GAL's kit includes one, with a contact address that exists.
+\item The check that matters is the one this study could not make for GAL: GAL has too few outside authors to compute a return rate. The scripts here compute it for any repository. We will run them on the public repository
+once it has 20 newcomers in a year, and report the number, whatever it is.
+\item The kernel's higher return points at the human path: a reply, an owner who decides. Time to the first reply to a newcomer's patch is not among the nine artifacts and is the next thing to measure.
+\end{enumerate}
+
+\section{Reproduction}
+
+Everything is in \texttt{research/company/005-onboarding-and-structure/} of the public repository. \texttt{bash check.sh} runs every test and recomputes the verdicts from the recorded data with Python 3 alone;
+\texttt{bash check.sh mutants} also breaks each measurement script on purpose and requires a test to fail. The clone script and the corpus driver reproduce the data (history only, about 1.5 GB).
+The first run's crash and its fix, and the order of commits, are in the history.
+
+\begin{thebibliography}{99}\small
+\bibitem{steinmacher2015} I.~Steinmacher, M.~A.~Graciotto Silva, M.~A.~Gerosa, D.~F.~Redmiles. A systematic literature review on the barriers faced by newcomers to open source software projects. \emph{Information and Software Technology}, 2015. (Read: abstract.)
+\bibitem{steinmacher2014} The same authors. Barriers faced by newcomers to open source projects: a systematic review. IFIP OSS 2014, Springer, doi:10.1007/978-3-642-55128-4\_21. (Read: abstract.)
+\bibitem{github2017} GitHub. Open Source Survey 2017, \url{https://opensourcesurvey.org/2017/}; summary analysis arXiv:1706.02777. (Read: secondary coverage; the question wording was not confirmed.)
+\bibitem{readme2025} The Introduction of README and CONTRIBUTING Files in Open Source Software Development. arXiv:2502.18440, 2025. (Read: abstract.)
+\bibitem{firstpatch2024} From First Patch to Long-Term Contributor: Evaluating Onboarding Recommendations for OSS Newcomers. arXiv:2407.04159. (Read: abstract.)
+\bibitem{newcomer2026} Do Good, Stay Longer? Temporal Patterns and Predictors of Newcomer-to-Core Transitions in Conventional OSS and OSS4SG. arXiv:2601.23142, 2026, preprint. (Read: abstract.)
+\bibitem{ouf2026} Ouf and Guizani. Same Project, Different Start: How Contribution Events Shape Activity and Retention in Open Source. arXiv:2604.22120, 2026, preprint. (Read: abstract.)
+\bibitem{gfi2021} Alderliesten and Zaidman. An Initial Exploration of the ``Good First Issue'' Label for Newcomer Developers. 2021, TU Delft. (Read: abstract excerpt.)
+\end{thebibliography}
+
+\end{document}
