@@ -196,7 +196,7 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) covers 004, 008–010, 014, 015 and 018–020.
+1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) starts from 001 and 002 and covers 004, 008–010, 014, 015 and 018–022.
    A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and [a shorter one](papers/simulation/line-lab/) the difference between advice and locks.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
@@ -440,6 +440,8 @@ primary sources or a measurement that anyone can rerun.
 | [018](018-better-than-the-labs/) | Where can configurations be better than what the labs already give? | answered, 23 Dec 2026 |
 | [019](019-what-is-possible/) | What is possible at all? One law for every agent, also for one that doesn't exist yet | proved, 23 Dec 2026 |
 | [020](020-what-is-a-configuration-worth/) | What is a configuration worth? P = 2^(-m), proved and tested on three models | proved and measured, 23 Dec 2026 |
+| [021](021-which-forces-act/) | Which forces act on an agent? What it knows, what it can do and what it may do | proved and measured, 23 Dec 2026 |
+| [022](022-how-many-bits-does-an-instruction-hold/) | How many bits does a real instruction hold? About 0.1 to 0.2 when the choice is closed | measured, 23 Dec 2026 |
 
 ## After configuration: enforcement
 

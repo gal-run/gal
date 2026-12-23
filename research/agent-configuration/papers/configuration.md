@@ -29,7 +29,7 @@ Let $c$ be the configuration. For a task $t$,
 
 $$\mathit{result}(c,t) \;=\; \mathit{control}_{c}\bigl(\,\mathit{model}(\mathit{received}(c),\,t)\,\bigr).$$
 
-The configuration appears twice, once for each half. Inside is the guidance: the text that the model receives. Outside are the controls: what the harness permits, whatever the model proposes. This gives three separate questions. Does the text arrive (*received*)? Does the model act on it (*model*)? Does a rule hold against the model (*control*)? This paper answers the first. Figure 1 shows where it stands between the others.
+The configuration appears twice, once for each half. Inside is the guidance: the text that the model receives. Outside are the controls: what the harness permits, whatever the model proposes. This gives three separate questions. Does the text arrive (*received*)? Does the model act on it (*model*)? Does a rule hold against the model (*control*)? This paper answers the first. Figure 1 shows where it stands between the others. The equation shows one step of work. An agent repeats it, and what a step brings about can be part of what the next one receives.
 
 ![**Figure 1.** From a written file to an agent that acts on it. This paper measures the two steps in the middle. Percentages are of the 656 projects with an `AGENTS.md`.](figures/steps-wide.svg)
 
@@ -51,9 +51,17 @@ $$P \;=\; 2^{-m}$$
 
 is the best chance, over all agents, of the wanted result.
 
-**Proposition 5 (the limit).** No agent is right more often than $P$, and some agent reaches it. No later step raises it. With $n$ tries it rises at most $n$ times.
+**Proposition 5 (the limit).** No agent is right more often than $P$, and some agent reaches it. A later step raises it only if it knows more about the decision than the agent received. With $n$ tries it rises at most $n$ times.
 
-This is the guessing probability of information theory [14]. If the options aren't equally likely, $m$ is the conditional min-entropy. We don't claim the mathematics. We claim that it is the right measure of a configuration, for three reasons. It says what is worth writing: only what the model couldn't have worked out. It holds for agents that don't exist yet, because it assumes nothing about them. And it makes a prediction that can be tested, which Section 7 does.
+This is the guessing probability of information theory [14]. If the options aren't equally likely, $m$ is the conditional min-entropy. We don't claim the mathematics. We claim that it is a good measure of a configuration, for three reasons. It says what is worth writing: only what the model couldn't have worked out. It holds for agents that don't exist yet, because it assumes nothing about them. And it makes a prediction that can be tested, which Section 7 does.
+
+**Which forces act.** Text isn't the only way to give an agent a decision. A person can also write it into a control, as with a formatter that sets the quotes. And the agent can find it out while it works, from a file, from a refusal or by asking. The same law counts all three.
+
+**Proposition 6 (bits add up).** Let $t$ bits be told, $f$ found and $e$ enforced. No agent is right more often than $2^{-m}$ with $m = k - (t + f + e)$, and there are cases in which this is reached. Bits that say the same thing count once. A control that can only refuse adds nothing at the first try. Its refusal is an answer, from which the agent can learn for the next.
+
+**Proposition 7 (reach).** What the tools can't do, or the controls don't permit, doesn't happen, however much the agent knows.
+
+So three things act on the result: what an agent knows, what it can do and what it may do. The choice of the model changes $k$, and the number of steps changes $f$. A program around a model has no fifth place to act, since it can only make the model's input, choose the model, carry out its answer and decide when to stop. Guidance and controls differ in one respect that bits don't show. A control can hold for every model, and a text can't.
 
 ## 3. Questions and method
 
@@ -72,7 +80,8 @@ We ask five questions:
 | RQ1 | agents × kinds of file | 27 × 8 | two AI coders read the makers' documentation, with adjudication |
 | RQ2 | agents × file layouts × folders | 6 × 128 × 4 | the first request or the shipped loader of each agent |
 | RQ3 | public projects | 782 | the input that Claude Code and Codex prepare for their model |
-| RQ4 | answers of three models | 6,912 | made-up decisions with a known number of missing bits |
+| RQ4 | answers of three models | 10,368 | made-up decisions with a known number of missing bits |
+| RQ4 | real instructions | 694 | two models guess the hidden text |
 | RQ4 | paired tasks | 86 | the project's tests and a required answer format |
 | RQ4 | problem reports from 16 trackers | 320 | random sample per tracker, sorted by topic |
 | RQ5 | files × agents | 1,728 | our program's answer against the real agent |
@@ -147,6 +156,10 @@ The three models lie at the limit (Figure 5). Together they were right in 52.2% 
 
 These numbers come from a repetition. In a first run of 128 answers per point, two of 12 intervals missed the limit, one above and one below, and our registered rule allowed for one. We registered a repetition with new names and a rule that allows for 12 comparisons, and let it decide. All 12 intervals then contained the limit.
 
+**The forces, measured.** We repeated this with two missing bits and gave the models one more bit in different ways, with 384 answers of each model for each way ([study 021](../021-which-forces-act/)). With the text alone, where the limit is 25%, Opus was right in 25.0% and Astra in 25.8% of the answers. A control that put one bit into the result raised this to 48.4% and 50.8%. Hearing which answers were wrong and trying again gave 50.8% and 49.7%, and one yes-or-no question of their own gave 49.7% and 51.8%. The limit of all three is 50%. So a bit counts the same, whether it is told, found or enforced. Haiku lay below the limit, with 19.5%, 41.1%, 45.3% and 35.4%. In one request it ignored the file, and it asked questions that were worth less than a bit. No model was above the limit.
+
+**Bits in real instructions.** The names above are made up. What does a real instruction hold? From the files of our 782 projects we took 694 decisions with a closed choice, such as the package manager, the indentation or the line length. We hid the text and asked two models to guess it ([study 022](../022-how-many-bits-does-an-instruction-hold/)). With the project's name and the names in its top folder, Opus 5.6 was right in 92.2% and Astra in 87.3%. So 0.12 and 0.20 bits were left for the text to say, on average. Most such lines repeat what the model would have guessed. The few that it gets wrong are the ones worth writing, and those that must arrive. That may be one reason why a loss goes unnoticed. Open decisions, such as a design, have no list of choices, and we couldn't count their bits.
+
 **A software task.** Two studies found that instruction files don't generally raise the share of solved tasks [8, 9]. The limit offers a reason: a file that repeats what a model can find in the code adds no bits. It also says when a file should help, namely when it states a convention that nobody can guess. We tested such a rule. From SWE-bench Verified [19] we took 92 issues in nine projects. The answer to each had to use one of two formats, one bit, and the task named both without saying which one the project accepts. In one condition a sentence in the project's `AGENTS.md` gave the answer. In the other the file was empty. The agent was Codex CLI 0.177.4 with GPT-6.3 Astra and no tools. An interruption of the computer left 86 complete pairs.
 
 **Table 3.** The effect of one delivered sentence, out of 86 paired tasks.
@@ -195,6 +208,8 @@ By Proposition 2, a check needs to know the agent. We built one from the documen
 
 **What we measured.** We read the input at the start of a session, in the project's root folder. Files in subfolders, which some agents load later, aren't counted. A model may still open a file that is only named. Our measure compares lines, so a rewritten text would count as lost. We looked for messages at the start of a session and in one list, and a program may say more elsewhere.
 
+**The forces.** That a program around a model has four places to act is proved for our definition of a run. That a real harness is such a program is an argument. In the experiment a script played the control. The answers in one request aren't independent, and Haiku's 50 errors came from a single one. The real instructions all had a closed choice and came from public projects, which a model may remember.
+
 **Whether a loss is a fault.** Some projects support one agent on purpose. Our 24.3% therefore describes what a team with both agents would meet, and doesn't count mistakes. We don't know how many teams use both.
 
 **Samples.** Both samples come from public projects on GitHub with at least 100 stars. Private projects may differ. The numbers hold for two agents, in one version each, on Linux with default settings, and versions change every few days. We copied no settings, and a project can raise Codex's limit there. None of the 28 projects does.
@@ -223,7 +238,7 @@ People now maintain instructions for coding agents as they maintain code. We fou
 
 ## Data, code and use of AI
 
-The scripts, codebooks, counts and proofs are in the [public repository](../), in the studies [001](../001-what-is-it-called/) and [002](../002-what-are-the-parts/) (the definition), [004](../004-what-is-portable/) (RQ1), [008](../008-behavioral-conformance/) and [009](../009-configuration-equivalence/) (RQ2), [014](../014-how-does-it-reach-everyone/) (RQ3 and the reports), [010](../010-configuration-effectiveness/) (the software task), [020](../020-what-is-a-configuration-worth/) (the limit), [015](../015-how-should-a-person-meet-it/) and [018](../018-better-than-the-labs/) (RQ5) and [019](../019-what-is-possible/) (the propositions). `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published. AI agents from two of the makers studied here wrote the code, collected the data and drafted this text under the direction of a person, who is responsible for it.
+The scripts, codebooks, counts and proofs are in the [public repository](../), in the studies [001](../001-what-is-it-called/) and [002](../002-what-are-the-parts/) (the definition), [004](../004-what-is-portable/) (RQ1), [008](../008-behavioral-conformance/) and [009](../009-configuration-equivalence/) (RQ2), [014](../014-how-does-it-reach-everyone/) (RQ3 and the reports), [010](../010-configuration-effectiveness/) (the software task), [021](../021-which-forces-act/) (the forces), [022](../022-how-many-bits-does-an-instruction-hold/) (real instructions), [020](../020-what-is-a-configuration-worth/) (the limit), [015](../015-how-should-a-person-meet-it/) and [018](../018-better-than-the-labs/) (RQ5) and [019](../019-what-is-possible/) (the propositions). `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published. AI agents from two of the makers studied here wrote the code, collected the data and drafted this text under the direction of a person, who is responsible for it.
 
 ## References
 
@@ -264,7 +279,7 @@ $$\begin{array}{c}\exists f.\;\forall x.\; f(k(x)) = w(x)\\[2pt] \iff\; \forall 
 
 What is wanted can be recovered from what was kept exactly when what was kept tells its cases apart. Proposition 2 takes the project and what is known about the agent as $k$, and the received text as $w$. Proposition 3 takes the received text as both. Proposition 4 is the mirror image: a function $m$ with $b(m(p)) = a(p)$ for all $p$ exists exactly when every value of $a$ is also a value of $b$. Proposition 1 is substitution in the equation of Section 2.
 
-The same law answers other questions about configuration. One project can serve all agents exactly when no two of them read the same place and should get different text. An edit can be undone from its result exactly when it never makes two projects equal, and always if the old state is kept. The [file with the proofs](../019-what-is-possible/formal/Possible.lean) has 21 theorems. The [limit](../020-what-is-a-configuration-worth/formal/Limit.lean) has six more: for a finite set of decisions, an agent is right about at most as many of them as there are different things that it can receive. Neither file has placeholders or added axioms.
+The same law answers other questions about configuration. One project can serve all agents exactly when no two of them read the same place and should get different text. An edit can be undone from its result exactly when it never makes two projects equal, and always if the old state is kept. The [file with the proofs](../019-what-is-possible/formal/Possible.lean) has 21 theorems. The [limit](../020-what-is-a-configuration-worth/formal/Limit.lean) has six more: for a finite set of decisions, an agent is right about at most as many of them as there are different things that it can receive. Propositions 6 and 7 are among the 13 theorems on [the forces](../021-which-forces-act/formal/Forces.lean). No file has placeholders or added axioms.
 
 ## Appendix B. What configuration is, and what is possible
 
@@ -283,6 +298,8 @@ This paper asks whether configuration arrives. The studies before it asked what 
 | [Is one standard for everything needed?](../006-what-must-a-standard-guarantee/) | Not inside one agent. For a rule that is written once and holds in every agent, yes. It has to name effects, such as reading a file, and not tools. |
 | [How do the files change?](../011-configuration-evolution/) | They grow: 62 of 77 histories ended with a longer file. At the median, 79% of the first version's lines were still there. |
 | [When can a file go?](../012-minimal-configuration/) | When no agent tells the difference, now or after a change that one is prepared for. A file that nobody reads today can be the one that is needed tomorrow. |
+| [Which forces act on the result?](../021-which-forces-act/) | Three: what the agent knows, what it can do and what it may do. What it knows is told, found or enforced, and the bits add up. |
+| [How much does one instruction hold?](../022-how-many-bits-does-an-instruction-hold/) | About 0.1 to 0.2 bits if it has a closed choice, for two of today's models. The most valuable lines are those that a model gets wrong without them. |
 | **What people wish for** ([proofs](../019-what-is-possible/)) | |
 | To write once and share it with every agent | Possible exactly when no two agents read the same place and should get different text. Always, when all should get the same. |
 | To see clearly what an agent received | Never from the files alone. Always with a receipt from the agent itself. |

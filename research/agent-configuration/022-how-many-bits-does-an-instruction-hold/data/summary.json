@@ -1,0 +1,376 @@
+{
+ "decisions": 694,
+ "projects": 423,
+ "requests": 72,
+ "asked twice": 0,
+ "left out": 0,
+ "kinds": {
+  "JavaScript package manager": {
+   "choices": {
+    "npm": 120,
+    "pnpm": 109,
+    "bun": 30,
+    "yarn": 25
+   },
+   "nothing": {
+    "right": 120,
+    "of": 284,
+    "percent": 42.3,
+    "from": 36.6,
+    "to": 48.1,
+    "bits left": 1.24
+   },
+   "name, opus": {
+    "right": 250,
+    "of": 284,
+    "percent": 88.0,
+    "from": 83.7,
+    "to": 91.3,
+    "bits left": 0.18
+   },
+   "name, astra": {
+    "right": 199,
+    "of": 284,
+    "percent": 70.1,
+    "from": 64.5,
+    "to": 75.1,
+    "bits left": 0.51
+   },
+   "files, opus": {
+    "right": 274,
+    "of": 284,
+    "percent": 96.5,
+    "from": 93.6,
+    "to": 98.1,
+    "bits left": 0.05
+   },
+   "files, astra": {
+    "right": 264,
+    "of": 284,
+    "percent": 93.0,
+    "from": 89.4,
+    "to": 95.4,
+    "bits left": 0.11
+   }
+  },
+  "JavaScript test runner": {
+   "choices": {
+    "vitest": 99,
+    "bun test": 16,
+    "node:test": 18,
+    "jest": 33,
+    "mocha": 3
+   },
+   "nothing": {
+    "right": 99,
+    "of": 169,
+    "percent": 58.6,
+    "from": 51.0,
+    "to": 65.7,
+    "bits left": 0.77
+   },
+   "name, opus": {
+    "right": 144,
+    "of": 169,
+    "percent": 85.2,
+    "from": 79.1,
+    "to": 89.8,
+    "bits left": 0.23
+   },
+   "name, astra": {
+    "right": 116,
+    "of": 169,
+    "percent": 68.6,
+    "from": 61.3,
+    "to": 75.2,
+    "bits left": 0.54
+   },
+   "files, opus": {
+    "right": 156,
+    "of": 169,
+    "percent": 92.3,
+    "from": 87.3,
+    "to": 95.4,
+    "bits left": 0.12
+   },
+   "files, astra": {
+    "right": 142,
+    "of": 169,
+    "percent": 84.0,
+    "from": 77.8,
+    "to": 88.8,
+    "bits left": 0.25
+   }
+  },
+  "Python tool": {
+   "choices": {
+    "uv": 67,
+    "poetry": 1,
+    "pip": 26
+   },
+   "nothing": {
+    "right": 67,
+    "of": 94,
+    "percent": 71.3,
+    "from": 61.4,
+    "to": 79.4,
+    "bits left": 0.49
+   },
+   "name, opus": {
+    "right": 83,
+    "of": 94,
+    "percent": 88.3,
+    "from": 80.2,
+    "to": 93.3,
+    "bits left": 0.18
+   },
+   "name, astra": {
+    "right": 70,
+    "of": 94,
+    "percent": 74.5,
+    "from": 64.8,
+    "to": 82.2,
+    "bits left": 0.43
+   },
+   "files, opus": {
+    "right": 87,
+    "of": 94,
+    "percent": 92.6,
+    "from": 85.4,
+    "to": 96.3,
+    "bits left": 0.11
+   },
+   "files, astra": {
+    "right": 85,
+    "of": 94,
+    "percent": 90.4,
+    "from": 82.8,
+    "to": 94.9,
+    "bits left": 0.15
+   }
+  },
+  "Indentation": {
+   "choices": {
+    "tabs": 12,
+    "2 spaces": 28,
+    "4 spaces": 25
+   },
+   "nothing": {
+    "right": 28,
+    "of": 65,
+    "percent": 43.1,
+    "from": 31.8,
+    "to": 55.2,
+    "bits left": 1.22
+   },
+   "name, opus": {
+    "right": 58,
+    "of": 65,
+    "percent": 89.2,
+    "from": 79.4,
+    "to": 94.7,
+    "bits left": 0.16
+   },
+   "name, astra": {
+    "right": 53,
+    "of": 65,
+    "percent": 81.5,
+    "from": 70.4,
+    "to": 89.1,
+    "bits left": 0.29
+   },
+   "files, opus": {
+    "right": 57,
+    "of": 65,
+    "percent": 87.7,
+    "from": 77.5,
+    "to": 93.6,
+    "bits left": 0.19
+   },
+   "files, astra": {
+    "right": 56,
+    "of": 65,
+    "percent": 86.2,
+    "from": 75.7,
+    "to": 92.5,
+    "bits left": 0.22
+   }
+  },
+  "Quotes": {
+   "choices": {
+    "single": 23,
+    "double": 18
+   },
+   "nothing": {
+    "right": 23,
+    "of": 41,
+    "percent": 56.1,
+    "from": 41.0,
+    "to": 70.1,
+    "bits left": 0.83
+   },
+   "name, opus": {
+    "right": 31,
+    "of": 41,
+    "percent": 75.6,
+    "from": 60.7,
+    "to": 86.2,
+    "bits left": 0.4
+   },
+   "name, astra": {
+    "right": 31,
+    "of": 41,
+    "percent": 75.6,
+    "from": 60.7,
+    "to": 86.2,
+    "bits left": 0.4
+   },
+   "files, opus": {
+    "right": 34,
+    "of": 41,
+    "percent": 82.9,
+    "from": 68.7,
+    "to": 91.5,
+    "bits left": 0.27
+   },
+   "files, astra": {
+    "right": 32,
+    "of": 41,
+    "percent": 78.0,
+    "from": 63.3,
+    "to": 88.0,
+    "bits left": 0.36
+   }
+  },
+  "Line length": {
+   "choices": {
+    "88": 3,
+    "120": 17,
+    "100": 14,
+    "79": 1,
+    "80": 6
+   },
+   "nothing": {
+    "right": 17,
+    "of": 41,
+    "percent": 41.5,
+    "from": 27.8,
+    "to": 56.6,
+    "bits left": 1.27
+   },
+   "name, opus": {
+    "right": 29,
+    "of": 41,
+    "percent": 70.7,
+    "from": 55.5,
+    "to": 82.4,
+    "bits left": 0.5
+   },
+   "name, astra": {
+    "right": 22,
+    "of": 41,
+    "percent": 53.7,
+    "from": 38.7,
+    "to": 67.9,
+    "bits left": 0.9
+   },
+   "files, opus": {
+    "right": 32,
+    "of": 41,
+    "percent": 78.0,
+    "from": 63.3,
+    "to": 88.0,
+    "bits left": 0.36
+   },
+   "files, astra": {
+    "right": 27,
+    "of": 41,
+    "percent": 65.9,
+    "from": 50.5,
+    "to": 78.4,
+    "bits left": 0.6
+   }
+  },
+  "all": {
+   "choices": {},
+   "nothing": {
+    "right": 354,
+    "of": 694,
+    "percent": 51.0,
+    "from": 47.3,
+    "to": 54.7,
+    "bits left": 0.97
+   },
+   "name, opus": {
+    "right": 595,
+    "of": 694,
+    "percent": 85.7,
+    "from": 82.9,
+    "to": 88.1,
+    "bits left": 0.22
+   },
+   "name, astra": {
+    "right": 491,
+    "of": 694,
+    "percent": 70.7,
+    "from": 67.3,
+    "to": 74.0,
+    "bits left": 0.5
+   },
+   "files, opus": {
+    "right": 640,
+    "of": 694,
+    "percent": 92.2,
+    "from": 90.0,
+    "to": 94.0,
+    "bits left": 0.12
+   },
+   "files, astra": {
+    "right": 606,
+    "of": 694,
+    "percent": 87.3,
+    "from": 84.6,
+    "to": 89.6,
+    "bits left": 0.2
+   }
+  }
+ },
+ "with the names of the files, by sample": {
+  "popular": {
+   "opus": {
+    "right": 475,
+    "of": 507,
+    "percent": 93.7,
+    "from": 91.2,
+    "to": 95.5,
+    "bits left": 0.09
+   },
+   "astra": {
+    "right": 452,
+    "of": 507,
+    "percent": 89.2,
+    "from": 86.1,
+    "to": 91.6,
+    "bits left": 0.17
+   }
+  },
+  "ordinary": {
+   "opus": {
+    "right": 165,
+    "of": 187,
+    "percent": 88.2,
+    "from": 82.8,
+    "to": 92.1,
+    "bits left": 0.18
+   },
+   "astra": {
+    "right": 154,
+    "of": 187,
+    "percent": 82.4,
+    "from": 76.3,
+    "to": 87.1,
+    "bits left": 0.28
+   }
+  }
+ }
+}

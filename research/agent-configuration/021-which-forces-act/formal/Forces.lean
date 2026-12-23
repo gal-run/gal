@@ -90,6 +90,11 @@ theorem the_bits_add_up [Fintype Reply] (told : Wish → Told) (enforced : Wish 
   calc _ ≤ 2 ^ (t + n * b + e) * 2 ^ (k - (t + n * b + e)) := Nat.mul_le_mul_right _ l
     _ = Fintype.card Wish := by rw [← pow_add, Nat.add_sub_cancel' h, hk]
 
+/-- And the three can add up in full: one part told, one part found in one step, one part enforced, and every decision is right. -/
+theorem all_three_can_add_up {A B C : Type*} [Nonempty A] [Nonempty B] [Nonempty C] : ∃ (ask : A → List B → Unit) (world : A × B × C → Unit → B) (model : A × List B → A × B × C) (control : C → A × B × C → A × B × C),
+    ∀ w : A × B × C, control w.2.2 (model (w.1, seen ask world Prod.fst w 1)) = w :=
+  ⟨fun _ _ => (), fun w _ => w.2.1, fun x => (x.1, x.2.headD (Classical.arbitrary B), Classical.arbitrary C), fun c g => (g.1, g.2.1, c), fun _ => rfl⟩
+
 /-! ## Reach: what no information replaces -/
 
 omit [Fintype Wish] [DecidableEq Wish] in
@@ -129,6 +134,7 @@ theorem none_of_the_four_is_spare :
 #print axioms saying_no_adds_nothing
 #print axioms told_found_and_enforced
 #print axioms the_bits_add_up
+#print axioms all_three_can_add_up
 #print axioms out_of_reach
 #print axioms both_limits
 #print axioms four_places_are_enough

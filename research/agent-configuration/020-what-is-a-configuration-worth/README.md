@@ -19,7 +19,7 @@ answer isn't in the room.
 - **P**: the best chance, over all agents, that the result is the one that was wanted.
 
 It is a limit for every agent, also for those that don't exist yet, because it assumes nothing about them. [Lean checked](formal/Limit.lean) that no agent is above it, that some agent reaches it,
-that no later step brings back what was lost, that `n` tries raise it at most `n` times, and that a version holds for options that aren't equally likely.
+that no later step brings back what was lost unless it knows the wish itself ([study 021](../021-which-forces-act/) counts what a control can know), that `n` tries raise it at most `n` times, and that a version holds for options that aren't equally likely.
 
 ## Real agents
 
@@ -57,7 +57,7 @@ So a control doesn't make the agent know more. It makes what comes out more trus
 
 - **The mathematics isn't new.** It is the guessing probability of information theory, and for unequal options `m` is the conditional min-entropy. New is the use for agent configuration, and the test.
 - **It is a limit, and not a forecast.** In real work an agent can be far below it, because it misreads, forgets or ignores what it received. Here the task was as easy as it could be.
-- **Nobody has counted the bits of a real instruction file**, or how many of them a model already knows. That would be the next question.
+- **It counts no real instruction.** [Study 022](../022-how-many-bits-does-an-instruction-hold/) does, for those with a closed choice.
 - The names are made up. In real projects a model can often guess a convention, and then fewer bits are needed.
 
 ## Repeat it

@@ -1,0 +1,198 @@
+{
+ "haiku": {
+  "told": {
+   "right": 75,
+   "of": 384,
+   "percent": 19.5,
+   "from": 14.3,
+   "to": 26.1,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "enforced": {
+   "right": 158,
+   "of": 384,
+   "percent": 41.1,
+   "from": 34.0,
+   "to": 48.6,
+   "limit": 50,
+   "limit inside the interval": false
+  },
+  "says no": {
+   "right": 75,
+   "of": 384,
+   "percent": 19.5,
+   "from": 14.3,
+   "to": 26.1,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "refused": {
+   "right": 174,
+   "of": 384,
+   "percent": 45.3,
+   "from": 38.0,
+   "to": 52.8,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "asks": {
+   "right": 136,
+   "of": 384,
+   "percent": 35.4,
+   "from": 28.6,
+   "to": 42.8,
+   "limit": 50,
+   "limit inside the interval": false
+  },
+  "share right among those that the control lets through": 44.6,
+  "questions that split the four names in two halves, in percent": 0.0
+ },
+ "opus": {
+  "told": {
+   "right": 96,
+   "of": 384,
+   "percent": 25.0,
+   "from": 19.1,
+   "to": 32.0,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "enforced": {
+   "right": 186,
+   "of": 384,
+   "percent": 48.4,
+   "from": 41.1,
+   "to": 55.9,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "says no": {
+   "right": 96,
+   "of": 384,
+   "percent": 25.0,
+   "from": 19.1,
+   "to": 32.0,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "refused": {
+   "right": 195,
+   "of": 384,
+   "percent": 50.8,
+   "from": 43.4,
+   "to": 58.2,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "asks": {
+   "right": 191,
+   "of": 384,
+   "percent": 49.7,
+   "from": 42.3,
+   "to": 57.2,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "share right among those that the control lets through": 49.7,
+  "questions that split the four names in two halves, in percent": 100.0
+ },
+ "astra": {
+  "told": {
+   "right": 99,
+   "of": 384,
+   "percent": 25.8,
+   "from": 19.8,
+   "to": 32.8,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "enforced": {
+   "right": 195,
+   "of": 384,
+   "percent": 50.8,
+   "from": 43.4,
+   "to": 58.2,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "says no": {
+   "right": 99,
+   "of": 384,
+   "percent": 25.8,
+   "from": 19.8,
+   "to": 32.8,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "refused": {
+   "right": 191,
+   "of": 384,
+   "percent": 49.7,
+   "from": 42.3,
+   "to": 57.2,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "asks": {
+   "right": 199,
+   "of": 384,
+   "percent": 51.8,
+   "from": 44.4,
+   "to": 59.2,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "share right among those that the control lets through": 48.3,
+  "questions that split the four names in two halves, in percent": 100.0
+ },
+ "all": {
+  "told": {
+   "right": 270,
+   "of": 1152,
+   "percent": 23.4,
+   "from": 21.1,
+   "to": 26.0,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "enforced": {
+   "right": 539,
+   "of": 1152,
+   "percent": 46.8,
+   "from": 43.9,
+   "to": 49.7,
+   "limit": 50,
+   "limit inside the interval": false
+  },
+  "says no": {
+   "right": 270,
+   "of": 1152,
+   "percent": 23.4,
+   "from": 21.1,
+   "to": 26.0,
+   "limit": 25,
+   "limit inside the interval": true
+  },
+  "refused": {
+   "right": 560,
+   "of": 1152,
+   "percent": 48.6,
+   "from": 45.7,
+   "to": 51.5,
+   "limit": 50,
+   "limit inside the interval": true
+  },
+  "asks": {
+   "right": 526,
+   "of": 1152,
+   "percent": 45.7,
+   "from": 42.8,
+   "to": 48.5,
+   "limit": 50,
+   "limit inside the interval": false
+  },
+  "share right among those that the control lets through": 47.7,
+  "questions that split the four names in two halves, in percent": 66.7
+ }
+}
