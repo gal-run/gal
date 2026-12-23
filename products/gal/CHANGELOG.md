@@ -2,7 +2,7 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the service and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
-## [0.3.0] - unreleased
+## [0.3.0](https://github.com/gal-run/gal/releases/tag/v0.3.0) - 2026-12-23
 
 What [question 003](../../research/agent-configuration/003-how-do-the-parts-compose/README.md) changed in the product. The study asks what happens when several parts of agent configuration apply at once. It finds two laws. Under a join, an added item can only make the outcome stricter, so a control holds. Under a rank or an order, an added item can undo it.
 
