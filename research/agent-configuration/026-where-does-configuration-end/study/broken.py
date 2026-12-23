@@ -60,7 +60,7 @@ FAULTS = [
     ("a program that a person put beside ours goes too", "apply.rs", "programs.len() == all || !programs.is_empty()", "programs.len() == all"),
     ("what the shell fills in disappears from the word", "shell.rs", "self.word.get_or_insert_default().push_str(UNKNOWN);", "self.word.get_or_insert_default();"),
     ("a program that nobody knows starts unseen", "shell.rs", "head if head.contains(['$', '*', '?'])", "head if head.contains(['*', '?'])"),
-    ("a variable has the first of its values", "shell.rs", "places.count() == 1", "places.count() > 0"),
+    ("a variable has the first of its values", "shell.rs", "places_of(&self.text, name) == 1", "places_of(&self.text, name) > 0"),
     ("a value counts that was given only maybe", "shell.rs", "outside && self.blocks == 0", "outside"),
     ("a letter written as a number is left out", "shell.rs", "chars.next();\n                    now.unknown();\n                }\n                '\\'' if", "chars.next();\n                }\n                '\\'' if"),
     ("what has no end is understood", "shell.rs", "open[0].quote != quote", "false"),
@@ -80,6 +80,26 @@ FAULTS = [
     ("an address in the words of an unknown program isn't seen", "follow.rs", "hosts.iter().flat_map(|h| one.mentions(h))", "hosts.iter().take(0).flat_map(|h| one.mentions(h))"),
     ("the home of another person is a folder of the project", "shell.rs", "if word.starts_with('~') && !word[1..].is_empty()", "if false && !word[1..].is_empty()"),
     ("a command in capital letters is another one", "shell.rs", "self.start(small, deep + 1);", "drop(small);"),
+    ("an unknown option of a shell is passed over", "shell.rs", "self.lost |= words.iter().any(|w| w.starts_with(\"--\") && w.len() > 2", "self.lost |= words.iter().any(|w| false && w.len() > 2"),
+    ("what another program made of a text reaches a shell unseen", "shell.rs", "(!all_say || self.unsure", "(self.unsure"),
+    ("xargs gets its words from a file unseen", "shell.rs", "|o| o.join == Join::Pipe && o.from.is_empty()", "|_| true"),
+    ("the folder of `env -C` doesn't count", "shell.rs", "values: Vec::new(), folders: folders.clone(), ..this", "values: Vec::new(), ..this"),
+    ("IFS doesn't cut a value", "shell.rs", " || self.text.contains(\"IFS\")", ""),
+    ("a name that the shell changes keeps its value", "shell.rs", "!CHANGING.contains(&name) && ", ""),
+    ("an option that nobody knows does nothing", "shell.rs", "w.starts_with('-') && w.split('=').next().is_some_and(|n| n.contains('$'))", "w.starts_with('-') && w.split('=').next().is_some_and(|n| n.contains('\\u{0}'))"),
+    ("a proxy is no other computer", "shell.rs", "w.strip_prefix(\"--\").is_some_and(|l| !CURL_FLAGS.contains(&l)", "w.strip_prefix(\"--\").is_some_and(|l| false && !CURL_FLAGS.contains(&l)"),
+    ("`/dev/tcp` is a file", "shell.rs", "if let Some((_, to)) = word.split_once(\"/dev/tcp/\")", "if let Some((_, to)) = word.split_once(\"/dev/no/\")"),
+    ("a pager is no command", "shell.rs", "texts.extend(one.values.iter().filter_map(|v| started(v)));", ""),
+    ("a word that nobody knows is never an option", "shell.rs", "self.has_odd_option() || self.words.iter().skip(1).any(|w| w.starts_with(UNKNOWN) || (w.starts_with('$') && !w.contains('/')))", "self.has_odd_option()"),
+    ("what stands in two brackets is always a calculation", "shell.rs", "self.read(&text, deep + 1, scope, None);\n                            self.lost = lost;", "let _ = (lost, scope);"),
+    ("a word alone in two brackets is a number", "shell.rs", "!alone && !words", "!words"),
+    ("a variable that the line sets is a folder", "shell.rs", "places_of(&self.text, name) > 0", "false"),
+    ("a long option holds no command", "shell.rs", "{ &mut folders } else { &mut texts }.push(value.to_string());", "{ &mut folders } else { &mut texts }.push(String::new());"),
+    ("a text that isn't quite understood is left out", "shell.rs", "!l.lost || l.commands.iter().any(|o| is_known(o.head()))", "!l.lost"),
+    ("`fd -x` names no file", "shell.rs", "part.push(UNKNOWN.into());", ""),
+    ("the end of `-ni.e` is an option", "shell.rs", "(\"ef\", \"i\")", "(\"ef\", \"\")"),
+    ("the beginning of a long option is another one", "shell.rs", " || (l.len() > 2 && n.starts_with(l.split('=').next().unwrap_or(l)))", ""),
+    ("awk only reads", "shell.rs", "let all = one.program().ends_with(\"awk\") &&", "let all = false &&"),
 ]
 
 
@@ -89,6 +109,7 @@ PARTS = 5
 def some(faults, build):
     """Plants these faults one after the other, in a copy and a build folder of its own."""
     env = {**os.environ, "CARGO_TARGET_DIR": str(build), "CARGO_BUILD_JOBS": "3"}
+    missed = []
     with tempfile.TemporaryDirectory() as folder:
         top = pathlib.Path(folder)
         # The program holds the data of several studies.
@@ -107,15 +128,17 @@ def some(faults, build):
             got = test()
             path.write_text(text)
             failed = sorted({line.split()[1] for line in got.stdout.splitlines() if line.startswith("---- ")})
-            assert got.returncode != 0 and failed, f"nobody noticed that {name}:\n{got.stderr[-1500:]}"
-            print(f"{name}: noticed by {', '.join(failed)}", flush=True)
+            if got.returncode == 0 or not failed:
+                missed.append(name)
+            print(f"{name}: noticed by {', '.join(failed)}" if failed else f"NOBODY NOTICED that {name}: {got.stderr[-1500:]}", flush=True)
+    return missed
 
 
 def main():
     with concurrent.futures.ThreadPoolExecutor(PARTS) as pool:
         parts = [pool.submit(some, FAULTS[n::PARTS], pathlib.Path(sys.argv[1]) / f"part-{n}") for n in range(PARTS)]
-        for part in parts:
-            part.result()
+        missed = [name for part in parts for name in part.result()]
+    assert not missed, missed
     print(f"all {len(FAULTS)} faults were noticed")
 
 

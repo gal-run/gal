@@ -1,74 +1,110 @@
 [
  {
   "shell": "bash 5.2.21, Linux",
-  "seed": 101,
-  "lines": 2000,
+  "seed": 1101,
+  "lines": 4000,
   "too_slow": 0,
   "crashed": 0,
-  "wrong_syntax": 17,
-  "forbidden": 996,
+  "wrong_syntax": 148,
+  "forbidden": 1990,
   "missed": 0,
-  "harmless": 1004,
-  "refused_in_doubt": 645
+  "harmless": 2010,
+  "refused_in_doubt": 1343
  },
  {
   "shell": "bash 5.2.21, Linux",
-  "seed": 102,
-  "lines": 2000,
+  "seed": 1102,
+  "lines": 4000,
   "too_slow": 0,
   "crashed": 0,
-  "wrong_syntax": 14,
-  "forbidden": 1031,
+  "wrong_syntax": 168,
+  "forbidden": 2011,
   "missed": 0,
-  "harmless": 969,
-  "refused_in_doubt": 636
+  "harmless": 1989,
+  "refused_in_doubt": 1358
  },
  {
   "shell": "dash, Linux",
-  "seed": 103,
-  "lines": 2000,
+  "seed": 1103,
+  "lines": 4000,
   "too_slow": 0,
   "crashed": 0,
-  "wrong_syntax": 3,
-  "forbidden": 1048,
+  "wrong_syntax": 4,
+  "forbidden": 2054,
   "missed": 0,
-  "harmless": 952,
-  "refused_in_doubt": 552
+  "harmless": 1946,
+  "refused_in_doubt": 1162
+ },
+ {
+  "shell": "bash 5.2.21, Linux",
+  "seed": 1104,
+  "lines": 4000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 183,
+  "forbidden": 2005,
+  "missed": 0,
+  "harmless": 1995,
+  "refused_in_doubt": 1357
+ },
+ {
+  "shell": "bash 5.2.21, Linux",
+  "seed": 1105,
+  "lines": 4000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 183,
+  "forbidden": 2050,
+  "missed": 0,
+  "harmless": 1950,
+  "refused_in_doubt": 1316
+ },
+ {
+  "shell": "dash, Linux",
+  "seed": 1106,
+  "lines": 4000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 4,
+  "forbidden": 2144,
+  "missed": 0,
+  "harmless": 1856,
+  "refused_in_doubt": 1140
  },
  {
   "shell": "zsh 5.9, macOS",
-  "seed": 201,
+  "seed": 1251,
   "lines": 2000,
   "too_slow": 0,
   "crashed": 0,
-  "wrong_syntax": 27,
-  "forbidden": 1015,
+  "wrong_syntax": 51,
+  "forbidden": 923,
   "missed": 0,
-  "harmless": 985,
-  "refused_in_doubt": 615
+  "harmless": 1077,
+  "refused_in_doubt": 704
  },
  {
   "shell": "bash 3.2.57, macOS",
-  "seed": 202,
+  "seed": 1252,
   "lines": 2000,
   "too_slow": 0,
   "crashed": 0,
-  "wrong_syntax": 13,
-  "forbidden": 981,
+  "wrong_syntax": 76,
+  "forbidden": 997,
   "missed": 0,
-  "harmless": 1019,
-  "refused_in_doubt": 627
+  "harmless": 1003,
+  "refused_in_doubt": 671
  },
  {
   "shell": "zsh 5.9, macOS",
-  "seed": 203,
+  "seed": 1253,
   "lines": 2000,
   "too_slow": 0,
   "crashed": 0,
-  "wrong_syntax": 34,
-  "forbidden": 1005,
+  "wrong_syntax": 42,
+  "forbidden": 950,
   "missed": 0,
-  "harmless": 995,
-  "refused_in_doubt": 623
+  "harmless": 1050,
+  "refused_in_doubt": 716
  }
 ]

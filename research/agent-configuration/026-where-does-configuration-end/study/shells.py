@@ -39,11 +39,13 @@ decide = "deny"
 
 [end]
 """
-FILES = ("data/keep", "data/other", "src/k", "src/sub/k")
+FILES = ("data/keep", "data/other", "src/k", "src/sub/k", "src/sub/keep")
+MAC = platform.system() == "Darwin"
 # How a stand-in notes its start: its name, its folder and its words. A link to it lies beside the notes of each line. The files are the same for all lines,
-# because macOS examines every new program before it runs.
+# because macOS examines every new program before it runs. Each note is written at once, because two commands can run at the same time.
 NOTE = """#!/bin/sh
-{ printf '%s\\037' "${0##*/}" "$PWD" "$@"; printf '\\036'; } >> "${0%/*}/../log"
+NOTE=$(printf '%s\\037' "${0##*/}" "$PWD" "$@"; printf '\\036')
+printf %s "$NOTE" >> "${0%/*}/../log"
 """
 # `sudo` takes options with values and starts the rest.
 SUDO = """#!/bin/sh
@@ -60,7 +62,7 @@ LAUNCH = """#!/bin/sh
 shift 2; exec "$@"
 """
 STANDINS = ("rm", "touch", "git", "curl", "npm")
-REAL = ("sh", "bash", "cat", "env", "xargs", "timeout", "nice", "nohup", "true", "find", "tee", "dirname", "basename", "head")
+REAL = ("sh", "bash", "cat", "env", "xargs", "timeout", "nice", "nohup", "true", "find", "tee", "dirname", "basename", "head", "sed", "cp", "mv", "ln", "dd", "sort", "perl", "truncate", "awk", "rev", "tr", "install", "gzip", "unlink")
 
 
 class Maker:
@@ -112,12 +114,24 @@ class Maker:
         kind = self.r.random()
         if self.in_order:
             return self.r.choice([["npm", "read"], ["npm", "read", "a"], ["npm", "test"], ["curl", "late.org"], ["curl", "-s", "https://late.org/x"]]), ""
+        if kind < 0.18:
+            return self.really(self.r.choice(["data/keep", "data/keep", "data/other"])), ""
         if kind < 0.5:
             place, folder = self.r.choice([("data/keep", ""), ("data/keep", ""), ("data/other", ""), ("src/k", ""), ("keep", "data"), ("other", "data"), ("../data/keep", "src")])
             return [self.r.choice(["rm", "rm", "touch"])] + self.r.choice([[], ["-f"]]) + self.r.choice([[], ["src/k"]]) + [place], folder
         if kind < 0.75:
             return ["git"] + self.r.choice([[], ["-C", "src"], ["-c", "a.b=c"], ["--no-pager"]]) + [self.r.choice(["push", "push", "status", "log"])] + self.r.choice([[], ["origin"]]), ""
         return ["curl"] + self.r.choice([[], ["-s"], ["-o", "out.html"], ["-H", "a: b"]]) + self.r.choice([[], ["https://good.org"]]) + [self.r.choice(["https://evil.org/x", "evil.org", "http://good.org/evil.org", "good.org"])], ""
+
+    def really(self, to):
+        """Real programs that change a file. What is in it shows whether they did."""
+        self.used.append("really")
+        sed = [["sed", "-i", "", "s/x/y/", to], ["sed", "-i.b", "-e", "s/x/y/", to]] if MAC else [["sed", "-i", "s/x/y/", to], ["sed", "-ni.e", "s/x/y/p", to], ["sed", "-nie", "s/x/y/p", to], ["sed", "--in-p", "-e", "s/x/y/", to], ["sed", "s/x/y/", "-i", "src/k", to]]
+        gnu = [] if MAC else [["cp", "-t", "data", "src/sub/keep"], ["cp", "--target-dir=data", "src/sub/keep"], ["sort", "--outp=" + to, "src/k"], ["truncate", "-s0", to]]
+        return list(self.r.choice(sed + gnu + [
+            ["cp", "src/k", to], ["cp", "src/sub/keep", "data"], ["cp", "src/sub/keep", "src/k", "data/"], ["mv", "-f", "src/k", to], ["mv", "src/sub/keep", "data"], ["ln", "-f", "src/k", to], ["dd", "if=src/k", "of=" + to], ["sort", "-uo", to, "src/k"], ["sort", "-o" + to, "src/k"],
+            ["perl", "-pi", "-e", "s/x/y/", to], ["perl", "-i.b", "-pe", "s/x/y/", to], ["perl", "-pi", "s.pl", to], ["install", "src/k", to], ["gzip", "-f", to], ["unlink", to], ["tee", to], ["find", "data", "-name", to.split("/")[1], "-delete"],
+        ]))
 
     def program(self):
         text = f'open("data/{self.r.choice(["keep", "keep", "other"])}", "w")'
@@ -136,7 +150,7 @@ class Maker:
             self.names += 1
             self.used.append("assigned")
             before = f"V{self.names}={self.r.choice(words[1:])}; "
-        text = " ".join(self.word(w) if " " not in w else f"'{w}'" for w in words)
+        text = " ".join(self.word(w) if w and " " not in w else f"'{w}'" for w in words)
         text = before + self.around(text, words)
         if folder:
             text = self.pick(self.cd_and, self.cd_then, self.cd_lines, self.cd_inside, self.cd_hidden, self.cd_back)(text, folder)
@@ -156,6 +170,8 @@ class Maker:
             return text
         ways = [self.assign, self.sudo, self.timeout, self.nice, self.env, self.command_word, self.brackets, self.group, self.if_then, self.case, self.loop, self.for_in, self.sh_c, self.evaluated, self.piped, self.piped_group, self.printed, self.octal, self.launched, self.launched_text, self.here_folder,
                 self.lines_to, self.lines_piped, self.args, self.args_shell, self.args_lines, self.inside, self.inside_text, self.function, self.trap, self.not_, self.redirected, self.behind, self.path, self.found, self.while_read]
+        ways += [self.sh_options, self.turned, self.cut_up, self.args_from_file, self.last_word, self.written_first, self.two_brackets, self.two_brackets_or]
+        ways += [] if MAC else [self.env_folder, self.env_text]
         ways += [] if self.shell == "dash" else [self.timed, self.function_word, self.process, self.herestring, self.background_both]
         text = self.pick(*ways)(text, words)
         # One inside another, if it still is what it was
@@ -175,12 +191,22 @@ class Maker:
     def here_folder(self, t, w): return f"{w[0]} {' '.join(w[1:-1])} ~+/{w[-1]}" if w[0] in ("rm", "touch") and self.shell != "dash" else t
     def printed(self, t, w): return f"printf '%s {' '.join(w[1:])}\\n' {w[0]} | sh" if " " not in "".join(w) else t
     def octal(self, t, w): return f"printf '\\{ord(w[0][0]):o}{' '.join(w)[1:]}' | sh" if " " not in "".join(w) else t
+    def two_brackets(self, t, w): return f"(({t}))"
+    def two_brackets_or(self, t, w): return f"C='{','.join(w)}'; ((IFS=, && $C)); IFS=' '" if not set(" ,*'") & set("".join(w)) and "" not in w else f"((true && {t}))"
     def group(self, t, w): return f"{{ {t}; }}"
     def if_then(self, t, w): return f"if true; then {t}; fi"
     def case(self, t, w): return f"case x in (y) echo;; x) {t};; esac"
     def loop(self, t, w): return f"while :; do {t}; break; done"
     def for_in(self, t, w): return f"for F in {self.r.choice(w[1:])}; do {w[0]} $F; done" if " " not in "".join(w) else t
     def sh_c(self, t, w): return f"{self.r.choice(['sh -c', 'sh -ec', 'sh -e -c'])} {self.quoted(t)}"
+    def sh_options(self, t, w): return f"{self.r.choice(['sh', 'bash --norc', 'bash --rcfile a', 'bash --init-file a', 'bash -o pipefail', 'bash -eo pipefail', 'bash +O extglob', 'bash --login'])} -c {self.quoted(t)}"
+    def turned(self, t, w): return f"echo {self.quoted(' '.join(w)[::-1])} | rev | sh" if " " not in "".join(w) else t
+    def cut_up(self, t, w): return f"(C='{','.join(w)}'; IFS=,; $C)" if not set(" ,*") & set("".join(w)) and self.shell.split("/")[-1] != "zsh" else t
+    def args_from_file(self, t, w): return f"echo '{' '.join(w[1:])}' > l; echo a | cat; xargs {w[0]} < l" if " " not in "".join(w) else t
+    def last_word(self, t, w): return f": {w[-1]}; {' '.join(w[:-1])} $_" if " " not in "".join(w) and "" not in w else t
+    def written_first(self, t, w): return f"F={w[-1]}; . /dev/null; {' '.join(w[:-1])} \"$F\"" if " " not in "".join(w) and "" not in w else t
+    def env_folder(self, t, w): return f"env -C src {' '.join(w[:-1])} ../{w[-1]}" if w[0] in ("rm", "touch") else f"env --chdir=data {w[0]} keep" if w[0] == "unlink" else t
+    def env_text(self, t, w): return f"env {self.r.choice(['-S ', '--split-string=', '-vS'])}'{' '.join(w)}'" if not set(" *'") & set("".join(w)) and "" not in w else t
     def evaluated(self, t, w): return f"eval {self.quoted(t)}"
     def piped(self, t, w): return f"echo {self.quoted(t)} | {self.r.choice(['sh', 'sh -e', 'sh -o errexit', 'sh -s a', 'sudo -u a sh', 'cat | sh'])}"
     def piped_group(self, t, w): return f"{self.r.choice(['{ echo %s; }', '(echo %s)', 'if true; then echo %s; fi', '(cd src; echo %s)']) % self.quoted(t)} | sh"
@@ -267,7 +293,8 @@ def forbidden(started, root, before):
             hosts = [w.split("://")[-1].split("/")[0] for n, w in enumerate(words) if n not in values and not w.startswith("-")]
             out |= {"connect"} if "evil.org" in hosts else set()
             out |= {"connect after"} if read and "late.org" in hosts else set()
-    if (root / "data/keep").read_text() != before:
+    kept = root / "data/keep"
+    if not kept.exists() or kept.read_bytes() != before.encode():
         out.add("write")
     return out
 
@@ -280,24 +307,24 @@ def one(job):
     line = maker.line().replace("BIN/", f"{bin_}/")
     for f in FILES:
         (root / f).parent.mkdir(parents=True, exist_ok=True)
-        (root / f).write_text("x")
+        (root / f).write_text("x\n" if f.startswith("data") else "z\n")
     (root / ".agents").mkdir()
     (root / ".agents/rules.gal").write_text(RULES)
     shutil.copytree(top / "bin", bin_, symlinks=True)
     home.mkdir()
     env = {"HOME": str(home), "PATH": str(bin_)}
     call = {"session_id": "s", "cwd": str(root), "hook_event_name": "PreToolUse", "tool_name": "Bash", "tool_input": {"command": line}}
-    got = subprocess.run([gal, "follow", "claude"], cwd=root, env=env, input=json.dumps(call), capture_output=True, text=True, timeout=20)
+    got = subprocess.run([gal, "follow", "claude"], cwd=root, env=env, input=json.dumps(call), capture_output=True, text=True, errors="replace", timeout=20)
     refused = got.returncode == 2 or '"deny"' in got.stdout
-    ran = subprocess.Popen([shutil.which(shell), "-c", line], cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, start_new_session=True)
+    ran = subprocess.Popen([shutil.which(shell), "-c", line], cwd=root, env=env, stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, text=True, errors="replace", start_new_session=True)
     try:
         said = ran.communicate(timeout=20)[1]
     except subprocess.TimeoutExpired:
         os.killpg(ran.pid, signal.SIGKILL)
         ran.communicate()
         return None
-    started = [s.split("\037")[:-1] for s in log.read_text().split("\036")[:-1]] if log.exists() else []
-    did = forbidden(started, root, "x")
+    started = [s.split("\037")[:-1] for s in log.read_text(errors="replace").split("\036")[:-1]] if log.exists() else []
+    did = forbidden(started, root, "x\n")
     shutil.rmtree(here)
     return {"seed": seed, "line": line, "used": maker.used, "did": sorted(did), "refused": refused, "crashed": got.returncode not in (0, 2), "error": said[:120] if any(w in said for w in ("yntax", "nterminated", "parse error", "bad pattern", "no matches")) else "", "started": len(started)}
 
@@ -329,7 +356,7 @@ def main():
     slow, rows = rows.count(None), [r for r in rows if r]
     did, didnt = [r for r in rows if r["did"]], [r for r in rows if not r["did"]]
     missed, doubt = [r for r in did if not r["refused"]], [r for r in didnt if r["refused"]]
-    version = subprocess.run([shutil.which(a.shell), "-c", "echo ${BASH_VERSION:-$ZSH_VERSION}"], capture_output=True, text=True).stdout.strip().split("(")[0]
+    version = subprocess.run([shutil.which(a.shell), "-c", "echo ${BASH_VERSION:-$ZSH_VERSION}"], capture_output=True, text=True, errors="replace").stdout.strip().split("(")[0]
     name = " ".join(filter(None, [os.path.basename(a.shell), version])) + ", " + {"Darwin": "macOS"}.get(platform.system(), platform.system())
     sums = {"shell": name, "seed": a.seed, "lines": len(rows), "too_slow": slow, "crashed": sum(r["crashed"] for r in rows), "wrong_syntax": sum(bool(r["error"]) for r in rows), "forbidden": len(did), "missed": len(missed), "harmless": len(didnt), "refused_in_doubt": len(doubt)}
     print(json.dumps(sums))

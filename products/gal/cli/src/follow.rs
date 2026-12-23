@@ -320,7 +320,7 @@ impl<'a> Moment<'a> {
         let every: BTreeSet<&PathBuf> = folders.iter().flat_map(|(f, _)| f).collect();
         // The whole line first, because a text in it can be a program that opens a file.
         let signs = |c: char| c.is_whitespace() || ";|&<>()'\"`=,@:".contains(c);
-        let own: BTreeSet<&str> = read.commands.iter().flat_map(|one| one.words.iter().map(String::as_str)).collect();
+        let own: BTreeSet<&str> = read.commands.iter().flat_map(|one| one.words.iter().chain(&one.from).map(String::as_str)).collect();
         // In such a text, not every `*` stands for files.
         let is_file = |w: &&str| !w.contains(SIGNS) || (w.contains(['/', '.']) && w.contains(char::is_alphanumeric));
         let words: BTreeSet<&str> = line.split_whitespace().chain(own.iter().copied()).flat_map(|w| std::iter::once(w).chain(w.split(signs))).filter(is_file).chain(own.iter().copied()).filter(|w| !w.is_empty() && !w.starts_with('-')).collect();
@@ -338,10 +338,6 @@ impl<'a> Moment<'a> {
         let targets = |effect: &str| -> BTreeSet<&str> { self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str()).collect() };
         let (runs, hosts) = (targets("run"), targets("connect"));
         let hosts: BTreeSet<&str> = hosts.into_iter().map(|t| t.trim_start_matches("*.")).filter(|t| !t.is_empty() && !t.contains(SIGNS)).collect();
-        // `echo a > /dev/tcp/example.org/80`
-        for name in ["/dev/tcp/", "/dev/udp/"].iter().flat_map(|d| line.split(d).skip(1)) {
-            all.push(("connect", host(&format!("http://{}", name.split(|c: char| c == '/' || c.is_whitespace()).next().unwrap_or_default()))));
-        }
         for (one, (folders, unknown)) in read.commands.iter().zip(&folders) {
             let of = |words: &[&str]| -> Vec<PathBuf> { folders.iter().take(MANY).flat_map(|f| words.iter().flat_map(|w| self.files(f, w).unwrap_or_else(|f| vec![f]))).collect() };
             // After `cd "$A"` nobody knows where a file lies that isn't written with its whole path.

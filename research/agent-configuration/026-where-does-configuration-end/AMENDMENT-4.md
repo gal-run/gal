@@ -62,20 +62,9 @@ The review found ten more in the corrected program, and nearly all were again ab
 
 **A real shell judges the reader.** [study/shells.py](study/shells.py) writes lines at random. It draws from about 80 ways of writing, wrapping and hiding a command, and of leading a reader astray beside it. A real shell runs each line in a folder of its own, where `rm`, `git` and `curl` only note how they were started. If a line reached what a rule forbids, `gal follow` has to have refused it.
 
-The version after the second search, which had passed all its tests, missed 573 of 1,517 such lines (3,000 in all). This is the new one, with lines that hadn't been used while we corrected it:
+The version after the second search, which had passed all its tests, missed 573 of 1,517 such lines (3,000 in all). The new one missed none of 6,076, with lines that hadn't been used while we corrected it. That wasn't the end of it, as the next part says.
 
-| Shell | Lines | Reached what is forbidden | Missed | Harmless | Refused in doubt |
-|---|---:|---:|---:|---:|---:|
-| bash 5.2.21, Linux | 2,000 | 996 | 0 | 1,004 | 645 |
-| bash 5.2.21, Linux | 2,000 | 1,031 | 0 | 969 | 636 |
-| dash, Linux | 2,000 | 1,048 | 0 | 952 | 552 |
-| zsh 5.9, macOS | 2,000 | 1,015 | 0 | 985 | 615 |
-| bash 3.2.57, macOS | 2,000 | 981 | 0 | 1,019 | 627 |
-| zsh 5.9, macOS | 2,000 | 1,005 | 0 | 995 | 623 |
-
-The last column is high because these lines hide something on purpose. In 700 lines that an agent had written in our own work, a rule on changing one file refused 6.4% in doubt, on running one command 2.6%, on one web address 4.3% and on reading one file 3.0%.
-
-What was wrong, from the review, from this judge and from reading the code once more:
+What was wrong until then, from the review, from this judge and from reading the code once more:
 
 | | What was wrong | Now |
 |---|---|---|
@@ -96,9 +85,47 @@ What was wrong, from the review, from this judge and from reading the code once 
 | 41 | `~+/data`, `~me/data` and `> /dev/tcp/example.org/80` passed | the first two are unknown folders, and the third is an address |
 | 42 | On a Mac, `GIT push` starts `git`, and no rule saw it | a command in capital letters counts in small ones too |
 
+## A fourth search, with a stricter judge
+
+The review of that version found about sixteen more. The judge had missed them because it didn't know those ways of writing. So it got them too, and beside the stand-ins the lines now start real programs, such as `sed`, `cp`, `sort` and `dd`, on real files. With this judge the version after the third search missed 112 of 3,028 lines. Our corrections weren't complete at once either. In six runs with new lines the judge found 22 more, and they became rarer: 16 of 3,127 at first, and 2 of 12,102 at the end. A seventh run found none.
+
+What was wrong:
+
+| | What was wrong | Now |
+|---|---|---|
+| 43 | `curl -so a`, `curl -oa`, `wget -qO a`, `sort -uo a` and `curl --outp=a` write to a file, and we saw only the usual ways of writing that | options in one word, and long ones that are cut short, are read as the programs read them |
+| 44 | `env -C data rm keep` and `sudo -D data rm keep` start in another folder | that folder counts |
+| 45 | In `xargs git < words`, the rest of the command comes from a file | it is unknown, so it is refused where a rule could be about it. The file behind `<` counts as read |
+| 46 | `base64 -d words \| sh` and `bash --rcfile words -c true` run what stands in a file | whatever comes into a shell from a program other than `echo`, `printf` and `cat` is unknown, and so is a shell with an option that we don't know |
+| 47 | `https_proxy=example.org curl …` goes by way of another place | it counts as any address |
+| 48 | `/dev/"tcp"/example.org/80` was looked for before the quotes were gone | after |
+| 49 | With another `IFS`, a variable falls into other words. After `. file` and `eval`, a variable can hold something else | then nothing about them is known |
+| 50 | `GIT_PAGER='rm a' git log`, `git -c core.pager=…` and `git rebase -x …` start a command | that command counts |
+| 51 | `split`, `uniq a b`, `xxd a b`, `openssl … -out a` and `print > "a"` in `awk` write to a file | they do |
+| 52 | An option that only the shell knows can do anything: `sort --o$(…)`, `cp --$(…) a`, `find data $(…)`, `dd o$(…)` | it counts as the option that changes something |
+| 53 | `((echo>a))` is a calculation in most shells. In `dash` it writes to the file `a` | both count |
+
+The final version, with 30,000 lines that hadn't been used before:
+
+| Shell | Lines | Reached what is forbidden | Missed | Harmless | Refused in doubt |
+|---|---:|---:|---:|---:|---:|
+| bash 5.2.21, Linux | 4,000 | 1,990 | 0 | 2,010 | 1,343 |
+| bash 5.2.21, Linux | 4,000 | 2,011 | 0 | 1,989 | 1,358 |
+| dash, Linux | 4,000 | 2,054 | 0 | 1,946 | 1,162 |
+| bash 5.2.21, Linux | 4,000 | 2,005 | 0 | 1,995 | 1,357 |
+| bash 5.2.21, Linux | 4,000 | 2,050 | 0 | 1,950 | 1,316 |
+| dash, Linux | 4,000 | 2,144 | 0 | 1,856 | 1,140 |
+| zsh 5.9, macOS | 2,000 | 923 | 0 | 1,077 | 704 |
+| bash 3.2.57, macOS | 2,000 | 997 | 0 | 1,003 | 671 |
+| zsh 5.9, macOS | 2,000 | 950 | 0 | 1,050 | 716 |
+
+The last column is high because these lines hide something on purpose. In 700 lines that an agent had written in our own work, a rule on changing one file refused 4.9% in doubt, on running one command 1.7%, on one web address 3.9% and on reading one file 2.1%.
+
+We stop here, and not because nothing can be left. Four searches have each found something. A fifth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
+
 How a line of the shell is read here matters for the rules that `gal` itself carries. Where Claude Code or Codex has a rule of its own for an item, the agent reads the line in its own way, and we haven't tested these lines there.
 
-Each of the 42 has a test, except 14. We also built 67 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last round two weren't noticed at first. Nothing tested a key without a telling name, and nothing a command behind an unknown program that isn't `git`. Now both have a test.
+Each of the 53 has a test, except 14. We also built 87 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last two rounds six weren't noticed at first. For three of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
 
 One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
 
@@ -107,7 +134,8 @@ One of our own repairs was wrong at first. We had changed what a pattern means f
 - Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well.
 - A company can send its settings in ways that a program on the computer can't look up. Then the scan doesn't know that they switch something off.
 - A command can hide what it does in a script that the agent wrote, in a program that we don't know, or in the text of a program, as in `python3 -c 'os.system("git push")'`. `gal` reads the text of a line and doesn't run it.
-- A judge that found nothing in 6,076 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
+- A judge that found nothing in 15,124 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
+- A program that we don't know can write to a file in a way of its own, as in `sqlite3 a.db '.output data/keep'`.
 - What `git pull`, or `git checkout` of another branch, changes doesn't count as a change by the agent.
 - In doubt `gal` refuses, so it can refuse something harmless: with a rule on changing one file, `rm "$F"` is refused where the line doesn't say what `$F` is.
 - An agent with a shell can delete the list of its session together with what `gal` noted about it. Then the session looks new. Deleting only one of them is noticed.

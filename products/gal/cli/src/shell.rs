@@ -25,6 +25,10 @@ pub struct Single {
     pub writes: Vec<String>,
     /// The programs in it that go to other computers.
     calls: Vec<String>,
+    /// The folders in which another command starts it, as in `env -C app`.
+    folders: Vec<String>,
+    /// The files that it gets with `<`, or that `xargs` takes its words from.
+    pub from: Vec<String>,
     /// Its output goes to another command.
     feeds: bool,
     /// Its last words come from another command, as with `xargs`.
@@ -98,9 +102,9 @@ const WRAPPERS: &[(&str, &str, &str, usize)] = &[
     ("toybox", "", "", 0),
 ];
 /// These run a program that can stand in the line, and these words in it say that it changes files.
-const PROGRAMS: &[&str] = &["python", "node", "ruby", "perl", "php", "deno", "bun", "lua", "awk", "osascript"];
+const PROGRAMS: &[&str] = &["python", "node", "ruby", "perl", "php", "deno", "bun", "lua", "awk", "gawk", "mawk", "osascript"];
 const WRITES: &[&str] = &[
-    "write", "Write", "unlink", "remove", "rename", "rmtree", "truncate", "move(", "copy", "touch", "mkdir", "symlink", "chmod", "dump(", "save", "to_csv", "to_json", "os.replace", "rmSync", ",'w", ",\"w", ",'a", ",\"a", "mode=",
+    "write", "Write", "unlink", "remove", "rename", "rmtree", "truncate", "move(", "copy", "touch", "mkdir", "symlink", "chmod", "dump(", "save", "to_csv", "to_json", "os.replace", "rmSync", ",'>", ",\">", ",'+", ",\"+", ",'w", ",\"w", ",'a", ",\"a", ",'x", ",\"x", ",'r+", ",\"r+", ",'rb+", ",\"rb+", "('w'", "(\"w\"", "('wb'", "(\"wb\"", "('a'", "(\"a\"", "('x'", "(\"x\"", "('r+", "(\"r+", "mode=",
 ];
 const CALLS: &[&str] = &["urlopen", "requests", "http", "socket", "fetch(", "axios", "connect", "system", "popen", "subprocess", "exec"];
 /// What stands in the words of these is a text, or `gal` reads it in another way.
@@ -109,6 +113,15 @@ const QUIET: &[&str] = &[
     "mkdir", "touch", "rm", "rmdir", "cp", "mv", "ln", "tee", "wc", "sort", "cut", "tr", "diff", "basename", "dirname", "sleep", "date", "kill", "pkill", "pgrep", "chmod", "find", "trap", "eval", "for", "case",
 ];
 const SHELLS: &[&str] = &["sh", "bash", "zsh", "dash", "ksh", "ash"];
+/// Their long options that take nothing. After any other one, nobody knows which word holds the commands.
+const SHELL_FLAGS: &[&str] = &["--norc", "--noprofile", "--login", "--posix", "--verbose", "--restricted", "--debugger"];
+/// The shell itself gives these another value.
+const CHANGING: &[&str] = &[
+    "_", "REPLY", "OPTARG", "OPTIND", "OPTERR", "RANDOM", "SRANDOM", "SECONDS", "LINENO", "PWD", "OLDPWD", "IFS", "PIPESTATUS", "MAPFILE", "COPROC", "COLUMNS", "LINES", "EPOCHSECONDS", "EPOCHREALTIME", "BASHPID", "HISTCMD", "FUNCNAME", "DIRSTACK", "GROUPS", "UID", "EUID", "PPID", "SHLVL",
+    "PATH", "path", "status", "argv", "match", "MATCH", "pipestatus", "options", "functions", "aliases", "commands",
+];
+/// What stands in a value with such a name is a command: `GIT_PAGER='rm a' git log`, and `git -c core.sshCommand=…`.
+const STARTS: &[&str] = &["command", "pager", "editor", "visual", "askpass", "helper", "fsmonitor", "textconv", "program", "driver", "external", ".cmd", ".clean", ".smudge", ".process"];
 /// These change every file that they name.
 const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shred", "unlink", "rmdir", "mkdir", "chmod", "chown", "chgrp", "trash", "sponge", "ex", "ed", "black", "isort", "rustfmt", "dos2unix", "gzip", "gunzip", "xz", "unxz", "bzip2", "bunzip2"];
 /// These change the last one.
@@ -117,7 +130,12 @@ const GIT_CHANGES: &[&str] = &["checkout", "restore", "rm", "mv", "clean"];
 const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"];
 const CURL_VALUES: &[&str] = &[
     "header", "data", "data-raw", "data-binary", "data-ascii", "data-urlencode", "json", "form", "form-string", "output", "output-dir", "user", "request", "cookie", "cookie-jar", "referer", "max-time", "connect-timeout", "retry", "retry-delay",
-    "retry-max-time", "write-out", "upload-file", "cacert", "cert", "key", "range", "limit-rate", "user-agent", "max-redirs", "dump-header", "resolve",
+    "retry-max-time", "write-out", "upload-file", "cacert", "cert", "key", "range", "limit-rate", "user-agent", "max-redirs", "dump-header", "url", "oauth2-bearer", "ciphers", "interface", "stderr", "trace", "trace-ascii",
+];
+/// The long ones that take nothing. Any other one can lead to another computer, as `--proxy` does.
+const CURL_FLAGS: &[&str] = &[
+    "silent", "show-error", "location", "location-trusted", "fail", "fail-with-body", "fail-early", "insecure", "include", "head", "get", "compressed", "verbose", "no-progress-meter", "progress-bar", "remote-name", "remote-name-all", "remote-header-name", "remote-time",
+    "create-dirs", "http1.0", "http1.1", "http2", "http3", "ipv4", "ipv6", "globoff", "parallel", "tlsv1.2", "tlsv1.3", "no-buffer", "basic", "digest", "path-as-is", "retry-all-errors", "retry-connrefused", "append", "list-only", "version", "help", "junk-session-cookies", "raw", "disable",
 ];
 const WGET_VALUES: &[&str] = &[
     "header", "post-data", "post-file", "body-data", "method", "user", "password", "output-document", "output-file", "timeout", "tries", "directory-prefix", "user-agent", "level", "accept", "reject",
@@ -133,7 +151,7 @@ const CONNECT: &[(&str, &str, &[&str])] = &[
     ("mosh", "", &[]),
     ("ftp", "", &[]),
     ("lftp", "eupc", &[]),
-    ("curl", "AbcCDdeEFHmoPQrtTuUwXyYz", CURL_VALUES),
+    ("curl", "AbcCDdeEFHmoPQrtTuUwXyYzK", CURL_VALUES),
     ("wget", "OPoaeUtTwQBADRIXl", WGET_VALUES),
     ("http", "apAos", HTTP_VALUES),
     ("https", "apAos", HTTP_VALUES),
@@ -142,9 +160,9 @@ const CONNECT: &[(&str, &str, &[&str])] = &[
     ("nc", "wpsiqXIOTVM", &[]),
     ("ncat", "wpsiqXIOTVM", &[]),
     ("telnet", "blne", &[]),
-    ("ssh", "bcDEeFIiLlmOopQRSWwB", &[]),
-    ("scp", "cFiloPSXD", &[]),
-    ("sftp", "bBcFiloPRsS", &[]),
+    ("ssh", "bcDEeFIiJLlmOopQRSWwB", &[]),
+    ("scp", "cFiloPSXDJ", &[]),
+    ("sftp", "bBcFiloPRsSJ", &[]),
     ("rsync", "efTBM", &["rsh", "exclude", "include", "exclude-from", "include-from", "files-from", "filter"]),
 ];
 /// The options of `grep` and `rg` that take the next word.
@@ -180,22 +198,24 @@ fn value<'a>(option: &'a str, letters: &str) -> Option<(char, &'a str)> {
     Some((c, &option[n + c.len_utf8()..]))
 }
 
-/// Does this name get its value in one place only? Everywhere else it has to stand as `$A` or `${A}`.
-fn is_once(line: &str, name: &str) -> bool {
+/// In how many places can this name get a value? Everywhere else it has to stand as `$A` or `${A}`.
+fn places_of(line: &str, name: &str) -> usize {
     let part = |c: Option<char>| c.is_some_and(|c| c.is_ascii_alphanumeric() || c == '_');
     let places = line.match_indices(name).filter(|(n, _)| {
         let (before, after) = (&line[..*n], line[n + name.len()..].chars().next());
         let used = before.ends_with('$') || (before.ends_with("${") && !matches!(after, Some(':' | '=')));
         !part(before.chars().last()) && !part(after) && !used
     });
-    places.count() == 1
+    places.count()
 }
 
 /// In one shell `((a b))` calculates, and in another one it starts `a`. Only in a calculation, a sign stands between two words.
 fn is_sum(text: &str) -> bool {
     let part = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || "_$)(".contains(c));
     let words: Vec<&str> = text.split_whitespace().collect();
-    !words.windows(2).any(|w| part(w[0].chars().last()) && part(w[1].chars().next())) && text.contains(|c: char| "+-*/%<>=!&|^~?:".contains(c))
+    // In `((A=1 && $B))`, nobody knows whether `$B` is a number or a command.
+    let alone = text.split([';', '&', '|', ',', '\n']).map(|p| p.trim_matches([' ', '"', '\'', '!', '(', ')'])).any(|p| p.starts_with('$') && p[1..].chars().all(|c| part(Some(c)) || "{}".contains(c)));
+    !alone && !words.windows(2).any(|w| part(w[0].chars().last()) && part(w[1].chars().next())) && text.contains(|c: char| "+-*/%<>=!&|^~?:".contains(c))
 }
 
 /// The parts of a program that name a file which it may change: all if it changes any, but not those that only read.
@@ -207,6 +227,23 @@ fn written(program: &str) -> Vec<String> {
     }
     let reads = |part: &str| has(part, &["read", "load", "open("]) && !has(&part.replace(' ', ""), WRITES);
     program.split(['\n', ';']).filter(|part| !reads(part)).map(String::from).collect()
+}
+
+/// The address of a computer, or an empty one if nobody knows which it is.
+fn address(host: &str) -> String {
+    if host.contains('$') { String::new() } else { format!("http://{host}") }
+}
+
+/// Of `GIT_PAGER=less` and `core.pager=less` the command.
+fn started(setting: &str) -> Option<String> {
+    let (name, value) = setting.split_once('=')?;
+    let name = name.to_ascii_lowercase();
+    STARTS.iter().any(|s| name.ends_with(s)).then(|| value.trim_start_matches('!').to_string())
+}
+
+/// Is this a command whose name we know, and that can do something a rule is about?
+fn is_known(name: &str) -> bool {
+    SHELLS.contains(&name) || CHANGE_ALL.contains(&name) || ["cp", "rsync", "git"].contains(&name) || CONNECT.iter().any(|c| c.0 == name) || WRAPPERS.iter().any(|c| c.0 == name && name != "-")
 }
 
 /// A word as the shell gives it to a program.
@@ -284,11 +321,31 @@ impl Single {
     }
 
     fn is_empty(&self) -> bool {
-        self.words.is_empty() && self.into.is_empty() && self.values.is_empty()
+        self.words.is_empty() && self.into.is_empty() && self.from.is_empty() && self.values.is_empty()
     }
 
     fn flag(&self, letters: &[char], long: &[&str]) -> bool {
-        self.words.iter().any(|w| w.strip_prefix("--").map_or(w.starts_with('-') && w.contains(letters), |l| long.iter().any(|n| l.starts_with(n))))
+        // Many programs also take the beginning of a long option.
+        let is = |l: &str| long.iter().any(|n| l.starts_with(n) || (l.len() > 2 && n.starts_with(l.split('=').next().unwrap_or(l))));
+        self.has_odd_option() || self.words.iter().any(|w| w.strip_prefix("--").map_or(w.starts_with('-') && w.contains(letters), is))
+    }
+
+    /// In `sed -$(echo i) a` nobody knows the option, so it can be any.
+    fn has_odd_option(&self) -> bool {
+        self.words.iter().skip(1).any(|w| w.starts_with('-') && w.split('=').next().is_some_and(|n| n.contains('$')))
+    }
+
+    /// Whether one of its words can be an option that nobody sees, as in `find a $B` and `cp $B a`.
+    fn has_unknown(&self) -> bool {
+        self.has_odd_option() || self.words.iter().skip(1).any(|w| w.starts_with(UNKNOWN) || (w.starts_with('$') && !w.contains('/')))
+    }
+
+    /// In `sed $A s/x/y/ a` the first word can be an option too.
+    fn may_have_option(&self) -> bool {
+        let first = self.words.iter().position(|w| w.starts_with('$')).unwrap_or(self.words.len());
+        // With `-e s/x/y/`, each word after it is a file already.
+        let given = usize::from(!self.words.iter().any(|w| ["-e", "-f"].contains(&w.as_str()) || w.starts_with("--expr") || w.starts_with("--file")));
+        self.has_odd_option() || self.words.iter().skip(first + 1).filter(|w| !is_option(w)).count() > given
     }
 
     fn free(&self) -> impl Iterator<Item = &str> {
@@ -318,7 +375,7 @@ impl Single {
         let force = self.flag(&['f'], &["force", "hard", "discard-changes"]);
         match self.git_does() {
             "reset" | "checkout" | "switch" => force,
-            "stash" => !self.words[self.git().unwrap_or_default() + 1..].iter().any(|w| ["list", "show", "drop", "clear", "create", "store"].contains(&w.as_str())),
+            "stash" => !self.words.get(self.git().unwrap_or_default() + 1).is_some_and(|w| ["list", "show", "drop", "clear", "create", "store"].contains(&w.as_str())),
             _ => false,
         }
     }
@@ -331,10 +388,14 @@ impl Single {
 
     /// The words of `sed` and `perl` that name files, and not what to do with them.
     fn edited(&self) -> Vec<String> {
-        let ends = if self.head() == "perl" { ['e', 'E'] } else { ['e', 'f'] };
-        let script = |w: &str| if w.starts_with("--") { ["--expression", "--file"].contains(&w) } else { is_option(w) && w.ends_with(ends) };
-        let given = self.words.iter().any(|w| if w.starts_with("--") { w.starts_with("--expression") || w.starts_with("--file") } else { is_option(w) && w.contains(ends) });
-        let files = self.words.windows(2).filter(|w| !w[1].is_empty() && !is_option(&w[1]) && !script(&w[0])).map(|w| w[1].clone());
+        // What stands after the `i` in `-i.bak` belongs to it.
+        let (ends, stops) = if self.head() == "perl" { ("eE", "iFIMm") } else { ("ef", "i") };
+        let script = |w: &str| match w.strip_prefix("--") {
+            Some(long) => ["expression", "file"].iter().find(|n| long.starts_with(*n)).map(|n| long.len() == n.len()),
+            None => value(w, &format!("{ends}{stops}")).filter(|(c, _)| ends.contains(*c)).map(|(_, rest)| rest.is_empty()),
+        };
+        let given = self.words.iter().any(|w| script(w).is_some());
+        let files = self.words.windows(2).filter(|w| !w[1].is_empty() && !is_option(&w[1]) && script(&w[0]) != Some(true)).map(|w| w[1].clone());
         files.skip(usize::from(!given)).collect()
     }
 
@@ -352,29 +413,51 @@ impl Single {
                 out.extend(self.words[self.git().unwrap_or_default() + 1..].iter().filter(|w| !w.starts_with('-')).cloned());
                 out.extend((self.git_does() == "clean" || self.git_drops()).then(|| ".".into()));
             }
-            "dd" => out.extend(free.iter().filter_map(|w| w.strip_prefix("of=")).map(String::from)),
+            "dd" => out.extend(free.iter().filter_map(|w| w.strip_prefix("of=").or(w.split('=').next().filter(|n| n.contains('$')).map(|_| UNKNOWN))).map(String::from)),
+            "uniq" | "xxd" if free.len() > 1 => out.extend(free.last().cloned()),
+            "split" => out.extend(free.get(1).map(|w| format!("{w}*"))),
             "find" => {
                 out.extend(self.after(|w| w.starts_with("-fprint") || w == "-fls").into_iter().map(String::from));
-                out.extend(if self.words.iter().any(|w| w == "-delete") { self.places() } else { Vec::new() });
+                out.extend(if self.has_unknown() || self.words.iter().any(|w| w == "-delete") { self.places() } else { Vec::new() });
             }
-            // In `sed $A s/x/y/ a` the first one can be `-i`.
-            "sed" | "perl" if self.flag(&['i'], &["in-place"]) || (self.words.len() > 3 && self.words[1].starts_with('$')) => out.extend(self.edited()),
+            "sed" | "perl" if self.flag(&['i'], &["i"]) || self.may_have_option() => out.extend(if self.may_have_option() { free.clone() } else { self.edited() }),
+            "sort" if self.may_have_option() => out.extend(free.iter().cloned()),
+            "tar" | "unzip" if self.has_unknown() => out.push(UNKNOWN.into()),
             "tar" if self.flag(&['x'], &["extract", "get"]) || self.words.get(1).is_some_and(|w| !w.starts_with('-') && w.contains('x')) => out.push(".".into()),
             "tar" => out.extend(self.after(|w| w == "--file" || (!w.starts_with("--") && w.ends_with('f'))).into_iter().take(1).map(String::from)),
             "zip" => out.extend(free.first().cloned()),
             "unzip" => out.push(self.after(|w| w == "-d").first().unwrap_or(&".").to_string()),
             // `prettier --write a` and `gofmt -w a`
-            head if to_folder || CHANGE_ALL.contains(&head) || (!self.is_quiet() && self.flag(&[], &["write", "fix", "in-place", "inplace"])) || (["gofmt", "goimports", "shfmt", "prettier"].contains(&head) && self.flag(&['w'], &[])) || (["yq", "clang-format", "autopep8", "gsed", "ruby"].contains(&head) && self.flag(&['i'], &[])) || (head == "ruff" && self.words.iter().any(|w| w == "format")) => out.extend(free.iter().cloned()),
+            head if to_folder || CHANGE_ALL.contains(&head) || (!self.is_quiet() && self.flag(&[], &["write", "fix", "in-place", "inplace"])) || (["gofmt", "goimports", "shfmt", "prettier"].contains(&head) && (self.has_unknown() || self.flag(&['w'], &[]))) || (["yq", "clang-format", "autopep8", "gsed", "ruby"].contains(&head) && (self.has_unknown() || self.flag(&['i'], &[]))) || (head == "ruff" && self.words.iter().any(|w| w == "format")) => out.extend(free.iter().cloned()),
             _ if last => out.extend(free.last().cloned()),
             _ => {}
         }
         if last || ["mv", "ln"].contains(&self.head()) {
             // Into a folder, each file keeps its name.
-            let folders = self.words.iter().filter_map(|w| w.strip_prefix("--target-directory=")).chain(if to_folder { free.first() } else { None }.map(String::as_str)).chain(free.last().map(String::as_str));
-            out.extend(folders.take(3).flat_map(|to| free.iter().map(move |from| format!("{to}/{}", name(from.trim_end_matches('/'))))).collect::<Vec<_>>());
+            let folders = self.words.iter().filter_map(|w| w.split_once('=')).filter(|(n, _)| n.len() > 3 && "--target-directory".starts_with(n)).map(|(_, to)| to).chain(if to_folder { free.first() } else { None }.map(String::as_str)).chain(free.last().map(String::as_str));
+            let any = free.iter().filter(|_| self.may_have_option()).map(String::as_str);
+            out.extend(self.has_unknown().then(|| UNKNOWN.into()));
+            out.extend(folders.take(3).chain(any).take(MANY).flat_map(|to| free.iter().map(move |from| format!("{to}/{}", name(from.trim_end_matches('/'))))).collect::<Vec<_>>());
         }
-        out.extend(self.after(|w| ["-o", "-O", "--output", "--output-document"].contains(&w)).into_iter().map(String::from));
-        out.extend(self.words.iter().filter_map(|w| w.strip_prefix("--output=")).map(String::from));
+        // `-o a`, `-so a`, `-oa` and `--output=a`
+        let letters = match self.head() {
+            "curl" => "oDc",
+            "wget" => "oOa",
+            "sort" => "o",
+            _ => "",
+        };
+        let long = |w: &str| w.strip_prefix("--").filter(|l| l.len() > 3).is_some_and(|l| ["output", "output-document", "output-file", "dump-header", "cookie-jar", "trace", "trace-ascii", "stderr", "outfile", "out-file", "log-file"].iter().any(|n| n.starts_with(l)));
+        out.extend(self.after(|w| long(w) || value(w, letters).is_some_and(|(_, rest)| rest.is_empty()) || ["-o", "-O", "-out"].contains(&w) || (!self.is_quiet() && is_option(w) && !w.starts_with("--") && w.ends_with(['o', 'O']))).into_iter().map(String::from));
+        out.extend(self.words.iter().filter_map(|w| value(w, letters)).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.into()));
+        out.extend(self.words.iter().filter_map(|w| w.split_once('=')).filter(|(name, _)| long(name)).map(|(_, file)| file.into()));
+        let remote = |sign: char| self.words.iter().any(|w| value(w, "AbcCDdeEFHmoPQrtTuUwXyYzKOJ").is_some_and(|(c, rest)| c == sign || ("OJ".contains(c) && rest.contains(sign))));
+        if self.head() == "curl" && (remote('O') || self.flag(&[], &["remote-name"])) {
+            // Its name comes from the other computer.
+            out.extend((remote('J') || self.flag(&[], &["remote-header-name", "output-dir"])).then(|| UNKNOWN.into()));
+            out.extend(free.iter().map(|w| name(w).split(['?', '#']).next().unwrap_or_default().to_string()));
+        }
+        out.extend((!letters.is_empty() && self.has_unknown()).then(|| UNKNOWN.into()));
+        out.retain(|w| !w.is_empty());
         out
     }
 
@@ -395,20 +478,32 @@ impl Single {
 
     /// The folders that it goes to by itself, one after the other, as in `git -C app`.
     fn starts_in(&self) -> Vec<&str> {
-        if !["git", "make", "tar", "env"].contains(&self.head()) {
-            return Vec::new();
+        let mut out: Vec<&str> = self.folders.iter().map(String::as_str).collect();
+        if !["git", "make", "tar"].contains(&self.head()) {
+            return out;
         }
-        let same = |w: &'_ str| ["-C", "--directory", "--work-tree", "--chdir"].contains(&w);
-        let joined = self.words.iter().filter_map(|w| ["--directory=", "--work-tree=", "--chdir=", "-C"].iter().find_map(|s| w.strip_prefix(s)).filter(|w| !w.is_empty()));
-        self.after(same).into_iter().chain(joined).collect()
+        let same = |w: &'_ str| ["-C", "--directory", "--work-tree"].contains(&w);
+        let joined = self.words.iter().filter_map(|w| ["--directory=", "--work-tree=", "-C"].iter().find_map(|s| w.strip_prefix(s)).filter(|w| !w.is_empty()));
+        out.extend(self.after(same).into_iter().chain(joined));
+        out
     }
 
     /// The web addresses that it names, with an empty one if it goes somewhere and nobody knows where. A command that only writes its words down doesn't go there.
     pub fn addresses(&self) -> Vec<String> {
-        if ["echo", "printf"].contains(&self.head()) || self.git_does() == "commit" {
-            return Vec::new();
-        }
         let mut out = Vec::new();
+        // `echo a > /dev/tcp/example.org/80` goes there, and nobody knows whether `> $(a)` does.
+        for word in self.into.iter().chain(&self.from).chain(&self.words) {
+            if let Some((_, to)) = word.split_once("/dev/tcp/").or_else(|| word.split_once("/dev/udp/")).filter(|(before, _)| before.is_empty() || !self.is_quiet()) {
+                let host = to.split('/').next().unwrap_or_default();
+                out.push(address(host));
+            }
+        }
+        out.extend(self.into.iter().filter(|w| w.starts_with(UNKNOWN) || (w.starts_with("/dev/") && w.contains('$'))).map(|_| String::new()));
+        // `https_proxy=example.org curl …`
+        out.extend(self.values.iter().chain(&self.words).filter(|w| sets(w) && w.split('=').next().is_some_and(|n| n.to_ascii_lowercase().ends_with("_proxy"))).map(|_| String::new()));
+        if ["echo", "printf"].contains(&self.head()) || self.git_does() == "commit" {
+            return out;
+        }
         for word in self.words.iter().chain(&self.values) {
             let (small, mut from) = (word.to_ascii_lowercase(), 0);
             while let Some(n) = ["https://", "http://"].iter().filter_map(|s| small[from..].find(s)).min() {
@@ -435,11 +530,13 @@ impl Single {
             _ => {}
         }
         // From a list, or by way of another place.
-        let short = |w: &str, letter: char| is_option(w) && !w.starts_with("--") && w.contains(letter);
+        let short = |w: &str, letters: &str| is_option(w) && !w.starts_with("--") && w.contains(|c| letters.contains(c));
+        let other = |w: &str| ["proxy", "hostname"].iter().any(|n| w.to_ascii_lowercase().contains(n));
         let listed = self.words.iter().any(|w| match *program {
-            "curl" => w == "--config" || short(w, 'K'),
-            "wget" | "aria2c" => w.starts_with("--input-file") || short(w, 'i'),
-            "ssh" | "scp" | "sftp" => w.starts_with("-J") || w.contains("Proxy"),
+            "curl" => w.strip_prefix("--").is_some_and(|l| !CURL_FLAGS.contains(&l) && !CURL_VALUES.contains(&l) && !l.starts_with("url=")) || value(w, letters).is_some_and(|(c, _)| c == 'K') || value(w, &format!("{letters}x")).is_some_and(|(c, _)| c == 'x'),
+            "wget" | "aria2c" => w.starts_with("--input-file") || short(w, "i") || other(w),
+            "ssh" | "scp" | "sftp" => value(w, letters).is_some_and(|(c, _)| "JF".contains(c)) || other(w),
+            "rsync" | "mosh" | "lftp" => short(w, "e") || w.starts_with("--rsh") || w.starts_with("--ssh") || other(w),
             _ => false,
         });
         if listed || (out.is_empty() && to.is_empty() && !["scp", "rsync"].contains(program)) {
@@ -449,7 +546,7 @@ impl Single {
         for word in to.into_iter().filter(|w| !["http://", "https://"].iter().any(|s| w.to_ascii_lowercase().starts_with(s))) {
             let host = word.split_once("://").map_or(word, |(_, after)| after);
             let host = host[..host.find('/').unwrap_or(host.len())].rsplit('@').next().unwrap_or_default();
-            out.push(if host.contains('$') { String::new() } else { format!("http://{host}") });
+            out.push(address(host));
         }
         out
     }
@@ -531,6 +628,7 @@ struct Where {
 enum Next {
     File,
     FileOrNumber,
+    From,
     Text,
 }
 
@@ -600,6 +698,7 @@ impl Open {
         match self.next.take() {
             Some(Next::FileOrNumber) if word.chars().all(|c| c.is_ascii_digit() || c == '-') => {}
             Some(Next::Text) => self.one.texts.extend(all),
+            Some(Next::From) => self.one.from.extend(all),
             Some(_) => self.one.into.extend(all),
             None => self.one.words.extend(all),
         }
@@ -631,7 +730,9 @@ pub fn read(line: &str) -> Line {
     let Line { commands, said, .. } = &mut out;
     for one in commands.iter_mut().filter(|o| PROGRAMS.contains(&o.program())) {
         let texts: Vec<&String> = one.words.iter().skip(1).chain(said.iter()).collect();
-        let writes = texts.iter().flat_map(|p| written(p)).collect();
+        // `awk '{ print > "a" }'`
+        let all = one.program().ends_with("awk") && texts.iter().any(|p| p.contains(['>', '|']));
+        let writes = texts.iter().flat_map(|p| if all { vec![p.to_string()] } else { written(p) }).collect();
         let calls = texts.iter().filter(|p| CALLS.iter().any(|w| p.contains(w))).map(|p| p.to_string()).collect();
         (one.writes, one.calls) = (writes, calls);
     }
@@ -688,10 +789,15 @@ impl Line {
         out
     }
 
+    /// How `$A` stands in a word if nobody knows it. A name from outside, as in `$HOME/a`, is taken for a folder.
+    fn unknown(&self, name: &str) -> String {
+        if places_of(&self.text, name) > 0 { UNKNOWN.into() } else { format!("${name}") }
+    }
+
     /// What `$A` is here, if the line says so. If it isn't in quotes, a shell can make several words of it.
     fn value(&self, name: &str, deep: usize, quoted: bool) -> Option<&str> {
         let (value, _) = self.named.get(name).filter(|_| deep == 0)?;
-        (quoted || !value.contains([' ', '\t', '\n', '*', '?', '['])).then_some(value)
+        (quoted || !(value.contains([' ', '\t', '\n', '*', '?', '[']) || self.text.contains("IFS"))).then_some(value)
     }
 
     /// New brackets inside others.
@@ -723,17 +829,20 @@ impl Line {
                     return;
                 }
             }
-            // Several texts can be one command: `{ echo -n 'rm '; echo a; } | sh`
-            self.lost |= (self.unsure || self.together && self.said.len() > 1) && self.commands.iter().any(|o| o.listens);
+            // Only of `echo` one knows what it says.
+            let says = |o: &Single| ["echo", "printf"].contains(&o.head()) || (o.head() == "cat" && o.words.len() == 1 && o.from.is_empty());
+            let all_say = self.commands.iter().filter(|o| o.feeds).all(says);
+            // Several texts can be one command: `{ echo -n 'rm '; echo a; } | sh`. And in `echo 'a mr' | rev | sh` it is another one.
+            self.lost |= (!all_say || self.unsure || self.together && self.said.len() > 1) && self.commands.iter().any(|o| o.listens);
             let fed = self.commands.iter().filter(|o| o.fed).count();
             if fed == 0 {
                 // Of several that got their words, one can miss what another one said later.
                 self.lost |= given > 1 && self.said.len() > said;
                 return;
             }
-            // Only of `echo` one knows what it says, and of several texts not in which order they come.
-            let says = |o: &Single| ["echo", "printf"].contains(&o.head()) || (o.head() == "cat" && o.words.len() == 1);
-            let known = !self.together && self.commands.iter().filter(|o| o.feeds).all(says) && !self.said.iter().any(|t| t.contains(['%', '\\', '$']));
+            // Of several texts one doesn't know in which order they come, and `xargs a < b` gets none of them.
+            let given_here = self.commands.iter().filter(|o| o.fed).all(|o| o.join == Join::Pipe && o.from.is_empty());
+            let known = !self.together && all_say && given_here && !self.said.iter().any(|t| t.contains(['%', '\\', '$']));
             let mut texts: Vec<Vec<String>> = self.said.iter().map(|t| t.split_whitespace().map(|w| w.replace(['\'', '"'], "")).collect()).collect();
             if !known || texts.is_empty() {
                 texts.push(vec![UNKNOWN.into()]);
@@ -832,7 +941,7 @@ impl Line {
                         while let Some(c) = chars.next_if(|c| c.is_ascii_alphanumeric() || *c == '_') {
                             name.push(c);
                         }
-                        let value = self.value(&name, deep, now.quote.is_some()).map_or(format!("${name}"), String::from);
+                        let value = self.value(&name, deep, now.quote.is_some()).map(String::from).unwrap_or_else(|| self.unknown(&name));
                         now.word.get_or_insert_default().push_str(&value);
                     }
                     Some(c) if "@*#?$!-".contains(c) => {
@@ -853,7 +962,7 @@ impl Line {
                     let known = !text.is_empty() && text.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
                     let around = open.last_mut().expect("one is always open");
                     let value = self.value(&text, deep, around.quote.is_some()).map(String::from);
-                    around.word.get_or_insert_default().push_str(&value.unwrap_or(if known { format!("${{{text}}}") } else { UNKNOWN.into() }));
+                    around.word.get_or_insert_default().push_str(&value.unwrap_or_else(|| if known { self.unknown(&text) } else { UNKNOWN.into() }));
                 }
                 ')' if now.text && now.until == Some(')') && now.round == 0 => {
                     // Without a second one it was no calculation, and what stands in it are commands.
@@ -862,6 +971,12 @@ impl Line {
                     let around = open.last_mut().expect("one is always open");
                     if around.word.as_deref() == Some("((") {
                         self.lost |= !is_sum(&text);
+                        // In a shell that doesn't calculate, `((a>b))` starts `a` and writes to `b`. So both count.
+                        if !around.one.words.iter().any(|w| w == "for") {
+                            let (lost, scope) = (self.lost, self.scope(folders));
+                            self.read(&text, deep + 1, scope, None);
+                            self.lost = lost;
+                        }
                     } else {
                         around.unknown();
                     }
@@ -963,6 +1078,7 @@ impl Line {
                     self.lost |= !now.end_word();
                     if chars.next_if_eq(&'<').is_none() {
                         chars.next_if_eq(&'&');
+                        now.next = Some(Next::From);
                     } else if chars.next_if_eq(&'<').is_some() {
                         now.next = Some(Next::Text);
                     } else {
@@ -1035,7 +1151,7 @@ impl Line {
         let given = if one.words.is_empty() && one.into.is_empty() { &one.values[..] } else if ["export", "readonly"].contains(&one.head()) { &one.words[1..] } else { &[] };
         let given = if other.is_empty() { given } else { &[] };
         for (name, value) in given.iter().filter(|_| sure).filter_map(|w| w.split_once('=')) {
-            if !value.contains(['$', DOLLAR]) && is_once(&self.text, name) {
+            if !value.contains(['$', DOLLAR]) && !CHANGING.contains(&name) && places_of(&self.text, name) == 1 {
                 self.named.insert(name.into(), (value.into(), join == Join::And));
             }
         }
@@ -1061,13 +1177,15 @@ impl Line {
             small.words[0].make_ascii_lowercase();
             self.start(small, deep + 1);
         }
-        let (mut starts, mut n, mut texts, mut fed) = (vec![0], 0, Vec::new(), usize::MAX);
+        let (mut starts, mut n, mut texts, mut fed, mut folders) = (vec![0], 0, Vec::new(), usize::MAX, one.folders.clone());
+        texts.extend(one.values.iter().filter_map(|v| started(v)));
         while let Some(at) = starts.get(n).copied() {
             n += 1;
             let head = one.words.get(at).map_or("", |w| name(w)).to_string();
             let Some((_, letters, others, mut before)) = WRAPPERS.iter().find(|w| w.0 == head).copied() else { continue };
             if ["xargs", "parallel"].contains(&head.as_str()) {
                 fed = fed.min(at);
+                one.from.extend(one.words[at..].iter().filter(|w| w.starts_with("--arg-f") || value(w, letters).is_some_and(|(c, _)| c == 'a')).cloned().collect::<Vec<_>>());
                 // `xargs -I F rm F`
                 let sign = (at + 1..one.words.len()).find_map(|k| one.words[k].strip_prefix("-I").map(|s| if s.is_empty() { one.words.get(k + 1).cloned().unwrap_or_default() } else { s.into() }));
                 for sign in [sign.unwrap_or_default(), "{}".into()].iter().filter(|s| !s.is_empty()) {
@@ -1085,12 +1203,22 @@ impl Line {
                     // `su -c` and `env -S`
                     if (letter == 'c' && ["su", "script", "flock"].contains(&head.as_str())) || (letter == 'S' && head == "env") {
                         texts.push(value.to_string());
+                    } else if (letter == 'C' && head == "env") || (letter == 'D' && head == "sudo") {
+                        folders.push(value.to_string());
                     }
                     k += usize::from(rest.is_empty());
+                } else if let Some((name, value)) = word.split_once('=').filter(|_| word.starts_with("--")) {
+                    // `--command='rm a'`, `--split-string='rm a'` and `--chdir=app`
+                    if name.starts_with("--ch") || name.starts_with("--w") { &mut folders } else { &mut texts }.push(value.to_string());
+                } else if word.starts_with("--ch") && ["env", "sudo"].contains(&head.as_str()) {
+                    folders.extend(one.words.get(k).cloned());
+                    k += 1;
                 } else if is_option(word) {
                     either += usize::from(!word.contains('=') && (word.starts_with("--") || word.chars().skip(1).any(|c| !others.contains(c))));
                 } else if before > 0 {
                     before -= 1;
+                    // `su --command 'rm a' me`
+                    texts.extend(Some(word).filter(|w| w.contains(char::is_whitespace)).cloned());
                 } else {
                     if !starts.contains(&(k - 1)) {
                         starts.push(k - 1);
@@ -1107,16 +1235,16 @@ impl Line {
             }
         }
         // Behind a program that nobody knows, only the name of one that we know shows that a command starts there.
-        let knows = |w: &str| SHELLS.contains(&w) || CHANGE_ALL.contains(&w) || ["cp", "rsync", "git"].contains(&w) || CONNECT.iter().any(|c| c.0 == w) || WRAPPERS.iter().any(|c| c.0 == w && w != "-");
-        if starts.len() == 1 && !one.is_quiet() && !knows(one.head()) {
-            starts.extend((1..one.words.len().saturating_sub(1)).find(|n| knows(name(&one.words[*n]))));
-            // `tmux new -d 'git push'`
-            texts.extend(one.words.iter().skip(1).filter(|w| w.contains(char::is_whitespace) && deep <= DEEP && !read(w).lost).cloned());
+        if starts.len() == 1 && !one.is_quiet() && !is_known(one.head()) {
+            starts.extend((1..one.words.len().saturating_sub(1)).find(|n| is_known(name(&one.words[*n]))));
+            // `tmux new -d 'git push'`, but not `--title "it's done"`
+            let command = |w: &str| Some(read(w)).is_some_and(|l| !l.lost || l.commands.iter().any(|o| is_known(o.head())));
+            texts.extend(one.words.iter().skip(1).filter(|w| w.contains(char::is_whitespace) && deep <= DEEP && command(w)).cloned());
         }
         for at in starts {
             let mut this = one.clone();
             if at > 0 {
-                this = Single { words: one.words[at..].to_vec(), into: Vec::new(), values: Vec::new(), ..this };
+                this = Single { words: one.words[at..].to_vec(), into: Vec::new(), values: Vec::new(), folders: folders.clone(), ..this };
                 if this.words[0].contains(|c: char| c.is_ascii_uppercase()) {
                     self.start(this, deep + 1);
                     continue;
@@ -1129,6 +1257,8 @@ impl Line {
             self.known(Single { fed: fed < at, deep, ..this }, deep);
         }
         if !texts.is_empty() {
+            // `env -C app -S 'rm a'`
+            self.lost |= !folders.is_empty();
             let inner = self.scope(one.scope);
             texts.iter().for_each(|t| self.read(t, deep + 1, inner, None));
         }
@@ -1137,6 +1267,9 @@ impl Line {
     /// Adds a command, and before it those that its own words hold.
     fn known(&mut self, mut one: Single, deep: usize) {
         let words = one.words.get(1..).unwrap_or_default().to_vec();
+        if [".", "source", "eval"].contains(&one.head()) {
+            self.named.clear();
+        }
         std::mem::take(&mut one.texts).into_iter().for_each(|t| self.say(t));
         let head = one.head().to_string();
         match head.as_str() {
@@ -1144,7 +1277,7 @@ impl Line {
             head if head.contains(['$', '*', '?']) || (head.contains('[') && !["[", "[["].contains(&head)) => self.lost = true,
             // After these, a word can mean something else, or something starts later.
             "alias" | "shopt" | "setopt" | "emulate" | "at" | "batch" => self.lost = true,
-            "crontab" => self.lost |= !one.flag(&['l'], &[]),
+            "crontab" => self.lost |= !words.iter().any(|w| w == "-l"),
             "parallel" => self.lost |= words.iter().any(|w| w.starts_with(":::")),
             "hash" => self.lost |= one.flag(&['p'], &[]),
             // These give a value to a name that nobody knows.
@@ -1164,20 +1297,32 @@ impl Line {
             "printf" => self.say(words.join(" ")),
             "." | "source" => one.listens = words.iter().any(|w| w.starts_with("/dev/")),
             head if SHELLS.contains(&head) => {
-                // `-o` takes the next word.
-                let takes = |w: &str| w.starts_with(['-', '+']) && w.ends_with(['o', 'O']);
+                // `-o` takes the next word, or the rest of its own.
+                let takes = |w: &str| w.starts_with(['-', '+']) && !w.starts_with("--") && w.contains(['o', 'O']);
                 let own = (0..words.len()).find(|n| !words[*n].starts_with(['-', '+']) && !(*n > 0 && takes(&words[n - 1]))).map(|n| words[n].clone());
                 let given = words.iter().any(|w| value(w, "c").is_some());
-                one.listens = !given && (one.join == Join::Pipe || own.as_ref().is_none_or(|w| w.starts_with("/dev/")) || one.flag(&['s'], &[]));
+                self.lost |= words.iter().any(|w| w.starts_with("--") && w.len() > 2 && !SHELL_FLAGS.contains(&w.as_str()));
+                self.lost |= given && words.iter().any(|w| takes(w) && !w.ends_with(['o', 'O', 'c']));
+                one.listens = !given && (own.as_ref().is_none_or(|w| w.starts_with("/dev/") || (one.join == Join::Pipe && w.contains('$'))) || one.flag(&['s'], &[]));
                 let inner = self.scope(one.scope);
                 own.iter().filter(|_| given).for_each(|w| self.read(w, deep + 1, inner, None));
             }
             "find" | "fd" | "fdfind" => {
                 let places = one.places();
                 let signs: &[&str] = if one.head() == "find" { &["-exec", "-execdir", "-ok", "-okdir"] } else { &["-x", "-X", "--exec", "--exec-batch"] };
+                // `find a -$(echo exec) rm {} +`, and a word where only a test can stand
+                let tests = one.words.iter().position(|w| w.starts_with('-')).unwrap_or(one.words.len());
+                self.lost |= one.has_odd_option() || one.words[tests..].windows(2).any(|w| w[1].starts_with('$') && !w[0].starts_with('-'));
+                // `fd -xrm` and `--exec=rm`
+                self.lost |= one.head() != "find" && one.words.iter().any(|w| w.starts_with("--exec=") || w.starts_with("--exec-batch=") || value(w, "xX").is_some_and(|(_, rest)| !rest.is_empty() || w.len() > 2));
                 for part in one.words.split(|w| signs.contains(&w.as_str())).skip(1).take(MANY) {
                     let part = part.iter().take_while(|w| ![";", "+"].contains(&w.as_str()));
-                    let part: Vec<String> = part.flat_map(|w| if w == "{}" { places.clone() } else { vec![w.replace("{}", UNKNOWN)] }).collect();
+                    let mut part: Vec<String> = part.flat_map(|w| if w == "{}" { places.clone() } else { vec![w.replace("{}", UNKNOWN)] }).collect();
+                    if one.head() != "find" {
+                        // `{/}`, `{//}`, `{.}` and `{/.}`, and without any of them the file comes last.
+                        part.iter_mut().filter(|w| w.contains('{')).for_each(|w| *w = UNKNOWN.into());
+                        part.push(UNKNOWN.into());
+                    }
                     let scope = self.scope(one.scope);
                     if !part.is_empty() {
                         self.start(Single { words: part, scope, ..Single::default() }, deep + 1);
@@ -1186,9 +1331,18 @@ impl Line {
             }
             // `git -c alias.p=push p`
             "git" if words.iter().any(|w| w.to_lowercase().contains("alias.")) => self.lost = true,
+            // `git -c core.pager='rm a' log`, `--upload-pack='rm a'` and `git config core.editor`
+            "git" if ["config", "bisect", "filter-branch"].contains(&one.git_does()) && words.iter().any(|w| STARTS.iter().any(|s| w.to_lowercase().ends_with(s)) || w == "run" || w.contains("filter")) => self.lost = true,
             "git" if one.git_does() == "submodule" => {
                 let text = words.iter().skip_while(|w| *w != "foreach").skip(1).filter(|w| !is_option(w)).cloned().collect::<Vec<_>>().join(" ");
                 self.read(&text, deep + 1, one.scope, None);
+            }
+            "git" => {
+                let starts = |w: &str| ["--upload-pack", "--receive-pack", "--exec"].contains(&w) || (w == "-x" && one.git_does() == "rebase");
+                let joined = words.iter().filter_map(|w| started(w).or_else(|| w.split_once('=').filter(|(n, _)| starts(n)).map(|(_, v)| v.into())));
+                let all: Vec<String> = joined.chain(one.after(starts).into_iter().map(String::from)).collect();
+                let inner = self.scope(one.scope);
+                all.iter().for_each(|w| self.read(w, deep + 1, inner, None));
             }
             _ => {}
         }
@@ -1332,6 +1486,7 @@ mod tests {
         for line in [
             &("$(".repeat(20) + "git push"), &"sudo ".repeat(100), &"{a,b}".repeat(9), "$A push", "`echo git` push", "gi? push", "$'g\\x69t' push", "echo 'a", "echo $(a", "cat <<EOF\ngit push", "alias a='git push'\na", "echo $[1<<2]", "A[1<<2]=3\nls\n2]=3", "ls a(b|c)", "ls (a|b)",
             "printf 'git %s' push | sh", "echo 'g\\0151t push' | sh", "printf '\\147it push' | sh -s", "CDPATH=a; cd b", "CDPATH=a cd b && c", "git -c alias.a=push a", "git config Alias.a push; git a",
+            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
             "while true { git push; break }", "coproc A { git push; }", "at now <<< 'git push'", "crontab a", "parallel git ::: push",
             "((a); b)", "((git push))", "((git -f push))", "((deploy))", "echo \"${A:-it's}\"", "eval \"$A\"", "sh -c \"$A\"", "declare $A=b", "HOME=a; ls ~", "echo \u{F8F0}", "{ echo -n 'git '; echo push; } | sh",
         ] {
@@ -1350,7 +1505,7 @@ mod tests {
         }
         for line in [
             "rm $A", "A=k rm $A", "a && A=k; rm $A", "a || A=k; rm $A", "A=k; A=l; rm $A", "A=k; read A; rm $A", "(A=k); rm $A", "A=k | b; rm $A", "if a; then b; A=k; fi; rm $A", "f() { b; A=k; }; rm $A", "for A in k; do rm $A; done", "A=k; sh -c 'rm $A'", "A=$(b); rm $A",
-            "A='k l'; rm $A", "rm $A; A=k", "A=k; : ${A:=l}; rm $A", "A=k; ((A++)); rm $A",
+            "A='k l'; rm $A", "A=k,l; IFS=,; rm $A", "A=k; . ./b; rm $A", "A=k; eval \"$(b)\"; rm $A", "_=k; rm $_", "path=k; rm $path", "rm $A; A=k", "A=k; : ${A:=l}; rm $A", "A=k; ((A++)); rm $A",
         ] {
             assert!(all(line, Single::changes).iter().any(|w| w.contains('$')), "{line}");
         }
@@ -1361,7 +1516,7 @@ mod tests {
         let writes = |line: &str, file: &str| read(line).commands.iter().any(|o| o.writes.iter().any(|w| w.contains(file)));
         for line in [
             "python3 - <<'E'\nopen('a/k', 'w')\nE", "python3.12 -c \"p = Path('a/k'); p.write_text('')\"", "echo \"open('a/k','a')\" | python3", "node -e 'fs.writeFileSync(\"a/k\", \"\")'", "python3 <<E\nimport os\nos.remove('a/k')\nE", "cat <<E | python3\nshutil.rmtree('a/k')\nE",
-            "sudo python3 -c 'p = \"a/k\"; open(p, mode=\"w\")'",
+            "sudo python3 -c 'p = \"a/k\"; open(p, mode=\"w\")'", "python3 -c \"open('a/k', 'r+')\"", "python3 -c \"Path('a/k').open('w')\"", "python3 -c \"open('a/k','x')\"", "awk '{print > \"a/k\"}'", "awk -v f=a/k '{print > f}'", "perl -e 'open(F, \">a/k\")'",
         ] {
             assert!(writes(line, "a/k"), "{line}");
         }
@@ -1425,7 +1580,40 @@ mod tests {
             ("sed --in-place s/x/y/ a", vec!["a"]),
             ("perl -pi -e s/x/y/ a", vec!["a"]),
             ("sed -n 1,2p $A", vec![]),
-            ("sed $A s/x/y/ a", vec!["s/x/y/", "a"]),
+            ("sed $A s/x/y/ a", vec!["$A", "s/x/y/", "a"]),
+            ("sed -$(b) s/x/y/ a", vec!["s/x/y/", "a"]),
+            ("sed -n \"${A}p\" a", vec![]),
+            ("sort --o$(b) a", vec!["a", "$_"]),
+            ("sort $'-\\x6fa' b", vec!["$_"]),
+            ("sort \"$A\"", vec!["$_"]),
+            ("sort $'-oa/b' c", vec!["$_"]),
+            ("A=$(b); sort $A/b c", vec!["$_"]),
+            ("A=$(b); sort ${A}/b c", vec!["$_"]),
+            ("sort $A/b c", vec![]),
+            ("dd if=a o$(b)", vec!["$_"]),
+            ("((a>b))", vec!["b"]),
+            ("for ((i=0;i>b;i++)); do c; done", vec![]),
+            ("find a -name b $(c)", vec!["a"]),
+            ("find a -name 'b*'", vec![]),
+            ("cp --$(b) a", vec!["a", "$_", "a/a"]),
+            ("cp $(b) a", vec!["a", "$_", "a/$_", "a/a"]),
+            ("sed -e s/x/y/ $(b) a", vec!["s/x/y/", "$_", "a"]),
+            ("sed -n \"$A\"p a", vec![]),
+            ("tar $(b) a.tar", vec!["$_"]),
+            ("xxd -r a b", vec!["b"]),
+            ("prettier $(b) a", vec!["$_", "a"]),
+            ("sed -e s/x/y/ -i.e a", vec!["a"]),
+            ("echo a | cat; xargs rm < b", vec!["a", "$_"]),
+            ("echo a | xargs rm -a b", vec!["b", "a", "$_"]),
+            ("echo a | xargs -a b rm", vec!["a", "$_"]),
+            ("sort $(b) a c", vec!["$_", "a", "c"]),
+            ("cp $A a b/c", vec!["b/c", "$_", "b/c/$A", "b/c/a", "b/c/c", "$A/$A", "$A/a", "$A/c", "a/$A", "a/a", "a/c"]),
+            ("dd $(b)", vec!["$_"]),
+            ("find a -name $B", vec!["a"]),
+            ("uniq a b", vec!["b"]),
+            ("uniq a", vec![]),
+            ("split -l 1 a b", vec!["a*"]),
+            ("openssl enc -out a", vec!["a"]),
             ("ln -s a b", vec!["a", "b", "b/a", "b/b"]),
             ("tar xf a.tar", vec!["."]),
             ("tar -czf a b", vec!["a"]),
@@ -1465,6 +1653,33 @@ mod tests {
             ("find a -exec rm {} +", vec!["a"]),
             ("echo a | xargs rm", vec!["a"]),
             ("dd if=b of=a", vec!["a"]),
+            ("curl -so a https://b.org", vec!["a"]),
+            ("curl -soa https://b.org", vec!["a"]),
+            ("curl -D a b", vec!["a"]),
+            ("curl -sO https://b.org/a?c", vec!["https://b.org/a?c", "a"]),
+            ("curl -OJ https://b.org/a", vec!["$_", "a"]),
+            ("curl -XPOST https://b.org/a", vec![]),
+            ("wget -qO a b", vec!["a"]),
+            ("wget --output-doc=a b", vec!["a"]),
+            ("sort -uo a b", vec!["a"]),
+            ("cp --target-dir=a b", vec!["b", "a/b", "b/b"]),
+            ("sed -nie s/x/y/ a", vec!["a"]),
+            ("sed -ni.e s/x/y/ a b", vec!["a", "b"]),
+            ("sed --in-p s/x/y/ a", vec!["a"]),
+            ("fd x -x rm", vec!["$_"]),
+            ("fd x -x rm {//}/b", vec!["$_", "{//}/b"]),
+            ("env --split-string='rm a'", vec!["a"]),
+            ("su --command='rm a' b", vec!["a"]),
+            ("su --command 'rm a' b", vec!["a"]),
+            ("git stash push -m list", vec!["push", "list", "."]),
+            ("git reset --har", vec!["."]),
+            ("git -c core.pager='rm a' log", vec!["a"]),
+            ("GIT_PAGER='rm a' git log", vec!["a"]),
+            ("git rebase -x 'rm a' b", vec!["a"]),
+            ("tmux new -d \"rm a; echo 'b\"", vec!["a"]),
+            ("gh pr create --title \"it's rm a\"", vec![]),
+            ("bash -oc pipefail 'rm a'", vec!["a"]),
+            ("bash -c 'rm a' $B", vec!["a"]),
             ("curl -o a https://b.org", vec!["a"]),
             ("cat a", vec![]),
         ] {
@@ -1487,7 +1702,21 @@ mod tests {
             ("curl https://a.org $U", vec!["https://a.org", ""]),
             ("curl -sSo a.html -H \"$A\" b", vec!["http://b"]),
             ("curl --retry-connrefused b", vec!["http://b"]),
-            ("curl https://a.org -K b", vec!["https://a.org", "", "http://b"]),
+            ("curl https://a.org -K b", vec!["https://a.org", ""]),
+            ("curl -x b https://a.org", vec!["https://a.org", "", "http://b"]),
+            ("curl -xb https://a.org", vec!["https://a.org", ""]),
+            ("curl --resolve a.org:443:1.2.3.4 https://a.org", vec!["https://a.org", "", "http://a.org:443:1.2.3.4"]),
+            ("https_proxy=b curl https://a.org", vec!["", "https://a.org"]),
+            ("wget -e use_proxy=on a.org", vec!["", "http://a.org"]),
+            ("ssh -o HostName=b a", vec!["", "http://a"]),
+            ("ssh -Jb a", vec!["", "http://a"]),
+            ("rsync -e 'ssh -J b' a:c d", vec!["", "http://a"]),
+            ("echo a > /dev/tcp/b/80", vec!["http://b"]),
+            ("echo a > \"/dev/tcp\"/b/80", vec!["http://b"]),
+            ("cat < '/dev/tcp/b/80'", vec!["http://b"]),
+            ("exec 3<>/dev/tcp/$A/80", vec![""]),
+            ("echo a > $(b)", vec![""]),
+            ("echo a > $B/c", vec![]),
             ("curl $'https://a.org\\x2fb'", vec!["https://a.org$_2fb", ""]),
             ("curl $'a.org'", vec![""]),
             ("ssh a.org rm b.txt", vec!["http://a.org"]),
@@ -1508,7 +1737,7 @@ mod tests {
         for (line, last) in [
             ("cd a; pushd b; popd; x", vec!["/", "/a", "/a/b"]), ("for i in 1 2; do x; cd a; done", vec!["/", "/a"]), ("f() { x; }; cd a; f", vec!["/", "/a"]), ("cd a && cd $OLDPWD && x", vec!["/", "/a"]), ("cd a && x", vec!["/a"]), ("cd a; x", vec!["/a"]), ("cd a\ncd b\nx", vec!["/a/b"]), ("(cd a); x", vec!["/"]), ("(cd a; x)", vec!["/a"]), ("echo $(cd a); x", vec!["/"]), ("cd a || x", vec!["/", "/a"]),
             ("cd a & x", vec!["/", "/a"]), ("y && cd a; x", vec!["/", "/a"]), ("y && cd a && x", vec!["/a"]), ("if y; then cd a; fi; x", vec!["/", "/a"]), ("cd a | y; x", vec!["/", "/a"]), ("cd a; cd -; x", vec!["/", "/a"]),
-            ("cd a; git -C b x", vec!["/a/b"]), ("cd a; git -C b y; x", vec!["/a"]), ("cd no; x", vec!["/"]), ("bash -c 'cd a'; x", vec!["/"]), ("{ cd a; }; x", vec!["/a"]), ("eval cd a; x", vec!["/a"]), ("cd a; (cd b); x", vec!["/a"]),
+            ("cd a; git -C b x", vec!["/a/b"]), ("cd a; git -C b y; x", vec!["/a"]), ("cd no; x", vec!["/"]), ("bash -c 'cd a'; x", vec!["/"]), ("{ cd a; }; x", vec!["/a"]), ("eval cd a; x", vec!["/a"]), ("cd a; (cd b); x", vec!["/a"]), ("env -C a x", vec!["/a"]), ("cd a; sudo -D b env --chdir=c x", vec!["/a/b/c"]), ("env --chdir a x", vec!["/a"]),
         ] {
             let go = |from: &Path, word: &str| if word == "no" { vec![] } else { vec![from.join(word)] };
             assert_eq!(super::read(line).folders("/".into(), go).pop().unwrap(), (last.into_iter().map(PathBuf::from).collect(), false), "{line}");
