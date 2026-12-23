@@ -7,7 +7,7 @@ Lists the agent configuration files in a folder and, for each one, the half that
 
 ```
 $ gal scan path/to/project
-GAL agent configuration — the view of questions 001 to 006, 008, 009, 011 and 012 of path/to/project
+GAL agent configuration — the view of questions 001 to 006 and 008 to 012 of path/to/project
 
 Agent configuration (question 001's two halves, from its registry)
   guidance: 4 files, controls: 2 files
@@ -62,7 +62,7 @@ An answer is about a family of files, such as another agent's rule file, and age
 
 The report also says, for each agent whose rules are here, whether a rule about a file holds when a shell command opens the file ([question 006](../../../research/agent-configuration/006-what-must-a-standard-guarantee/README.md)), and for each kind of file, which published specification defines it and how many agents support that ([question 005](../../../research/agent-configuration/005-who-standardizes-what/README.md)).
 
-For `AGENTS.md`, `AGENTS.override.md` and `CLAUDE.md`, the report says which of them reach six clients when they are started in each folder ([question 008](../../../research/agent-configuration/008-behavioral-conformance/README.md)), where a client's limit cuts the text, and which file is hidden behind another. The study started and observed those six clients. Claude Code was not one of them.
+For `AGENTS.md`, `AGENTS.override.md` and `CLAUDE.md`, the report says which of them reach six clients when they are started in each folder ([question 008](../../../research/agent-configuration/008-behavioral-conformance/README.md)), where a client's limit cuts the text, which file is hidden behind another, and which one Codex followed when two disagreed ([question 010](../../../research/agent-configuration/010-configuration-effectiveness/README.md)). Question 008 started and observed those six clients. Claude Code was not one of them.
 
 `gal scan --json [FOLDER]` prints the same facts as JSON (`schema` 1, with a `truncated` flag).
 

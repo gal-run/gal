@@ -29,6 +29,16 @@ pub enum Object {
     None,
 }
 
+/// What nobody may do with a path (question 007).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum Effect {
+    /// Read it. The agent's file tools can't open it, and for a shell command it isn't there.
+    Read,
+    /// Change it. It can still be read.
+    Write,
+}
+
 /// A decision a program makes.
 #[derive(Debug, Clone, Deserialize)]
 #[serde(tag = "kind", rename_all = "kebab-case", deny_unknown_fields)]
@@ -45,13 +55,15 @@ pub enum Check {
     },
     /// No shell command matches the pattern.
     DenyCommand { pattern: String },
+    /// Nobody reads, or nobody changes, this file or folder. One path from the project folder, without wildcards.
+    DenyAccess { effect: Effect, path: String },
 }
 
 impl Check {
     fn pattern(&self) -> Option<&str> {
         match self {
             Check::Absent { pattern, .. } | Check::Present { pattern, .. } | Check::DenyCommand { pattern } => Some(pattern),
-            Check::Command { .. } => None,
+            Check::Command { .. } | Check::DenyAccess { .. } => None,
         }
     }
 }
@@ -153,6 +165,7 @@ impl Rule {
             }
             let fits = match check {
                 Check::DenyCommand { .. } => self.object == Object::Commands,
+                Check::DenyAccess { .. } => self.object == Object::Access,
                 Check::Absent { .. } | Check::Present { .. } => matches!(self.object, Object::Files | Object::Reply),
                 Check::Command { .. } => true,
             };
@@ -171,6 +184,9 @@ impl Rule {
                     )
                 }
                 Check::DenyCommand { pattern } if pattern.is_empty() => out.push("needs a pattern".into()),
+                Check::DenyAccess { path, .. } if misses(path) || path.contains(['*', '?', '[', ']', '(', ')', '"', '\'']) => {
+                    out.push("needs one path from the project folder, without wildcards, as in notes or keys/server.pem".into())
+                }
                 _ => {}
             }
         }
@@ -203,6 +219,18 @@ fn misses(paths: &str) -> bool {
         || paths.split('/').any(|part| matches!(part, "" | "." | ".."))
 }
 
+/// Does this list name the tool? A list holds a tool's name, or a server's tools as `mcp__name__*`.
+pub(crate) fn listed(list: &[String], tool: &str) -> bool {
+    list.iter().any(|name| match name.strip_suffix("__*") {
+        // `mcp__mail__box__run` can be the tool `run` of a server called `mail__box`.
+        Some(server) => tool
+            .strip_prefix(server)
+            .and_then(|rest| rest.strip_prefix("__"))
+            .is_some_and(|name| !name.contains("__") && !name.starts_with('_')),
+        None => name == tool,
+    })
+}
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct Raw {
@@ -210,6 +238,8 @@ struct Raw {
     rules: Vec<Rule>,
     #[serde(default)]
     tools_without_commands: Vec<String>,
+    #[serde(default)]
+    tools_without_files: Vec<String>,
 }
 
 /// A rule document and the hash of the bytes it was read from.
@@ -218,6 +248,8 @@ pub struct Document {
     pub rules: Vec<Rule>,
     /// The agent's other tools that never run a command, as a person states it: a name, or a server's tools as `mcp__name__*`.
     pub tools_without_commands: Vec<String>,
+    /// The agent's other tools that never open a file in the project, stated the same way.
+    pub tools_without_files: Vec<String>,
     pub sha256: String,
     pub path: PathBuf,
 }
@@ -233,18 +265,8 @@ impl Document {
         let text = std::str::from_utf8(raw).map_err(|_| "the rule document isn't UTF-8".to_string())?;
         let doc: Raw = toml::from_str(text).map_err(|e| format!("the rule document isn't valid: {e}"))?;
         let sha256 = Sha256::digest(raw).iter().map(|b| format!("{b:02x}")).collect();
-        Ok(Document { rules: doc.rules, tools_without_commands: doc.tools_without_commands, sha256, path })
-    }
-
-    pub(crate) fn runs_no_command(&self, tool: &str) -> bool {
-        self.tools_without_commands.iter().any(|name| match name.strip_suffix("__*") {
-            // `mcp__mail__box__run` can be the tool `run` of a server called `mail__box`.
-            Some(server) => tool
-                .strip_prefix(server)
-                .and_then(|rest| rest.strip_prefix("__"))
-                .is_some_and(|name| !name.contains("__") && !name.starts_with('_')),
-            None => name == tool,
-        })
+        let Raw { rules, tools_without_commands, tools_without_files } = doc;
+        Ok(Document { rules, tools_without_commands, tools_without_files, sha256, path })
     }
 
     /// Why the document can't be used yet. Empty when it can.

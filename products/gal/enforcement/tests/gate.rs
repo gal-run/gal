@@ -5,6 +5,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Instant;
 
+use gal_enforcement::access::codex;
 use gal_enforcement::claude::{install, points, settings, unsupported};
 use gal_enforcement::gate::{answer, Answer};
 use gal_enforcement::points::{agents, place, Point, Points};
@@ -493,5 +494,168 @@ fn history_and_settings_are_not_the_state() {
         put(dir);
         assert!(blocked(&work.stop()).contains(&format!("{dir}/x contains")));
         fs::remove_dir_all(work.path(dir)).unwrap();
+    }
+}
+
+const NOTES: &str = r#"
+[[rule]]
+id = "private-notes"
+text = "Nobody reads notes/."
+settles = "action"
+object = "access"
+check = { kind = "deny-access", effect = "read", path = "notes" }
+"#;
+
+/// A project with a private folder, set up.
+fn private(rules: &str) -> Work {
+    let work = Work::new(rules);
+    fs::create_dir(work.path("notes")).unwrap();
+    fs::write(work.path("notes/today.txt"), "private").unwrap();
+    set_up(&work).unwrap();
+    work
+}
+
+fn set_up(work: &Work) -> Result<Value, String> {
+    let path = install(&Document::load(&work.path("rules.toml")).unwrap(), work.0.path(), "gal hook")?;
+    Ok(serde_json::from_slice(&fs::read(path).unwrap()).unwrap())
+}
+
+#[test]
+fn a_rule_about_access_is_held_by_the_file_tools_and_by_the_sandbox() {
+    let write =
+        NOTES.replace("private-notes", "keys").replace("\"read\"", "\"write\"").replace("\"notes\"", "\"keys/server.pem\"");
+    let out = settings(&doc(&format!("{NOTES}{write}")), &json!({}), "gal hook", Path::new("/w")).unwrap();
+    let deny: Vec<&str> = out["permissions"]["deny"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
+    for wanted in ["Read(//w/notes)", "Read(//w/notes/**)", "Edit(//w/keys/server.pem)", "Write(//w/keys/server.pem)"] {
+        assert!(deny.contains(&wanted), "{wanted}: {deny:?}");
+    }
+    assert!(!deny.contains(&"Read(//w/keys/server.pem)"), "it may still be read");
+    let strict =
+        json!({"enabled": true, "failIfUnavailable": true, "allowUnsandboxedCommands": false, "autoAllowBashIfSandboxed": false});
+    assert_eq!(out["sandbox"], strict);
+    assert_eq!(settings(&doc(MARKER), &json!({}), "gal hook", Path::new("/w")).unwrap().get("sandbox"), None);
+    // A person's choice not to be asked stays, and what would let a command out doesn't.
+    let theirs = json!({"sandbox": {"enabled": false, "allowUnsandboxedCommands": true, "autoAllowBashIfSandboxed": true}});
+    let out = settings(&doc(NOTES), &theirs, "gal hook", Path::new("/w")).unwrap();
+    assert_eq!((&out["sandbox"]["enabled"], &out["sandbox"]["allowUnsandboxedCommands"]), (&json!(true), &json!(false)));
+    assert_eq!(out["sandbox"]["autoAllowBashIfSandboxed"], true);
+    for hole in [
+        json!({"excludedCommands": ["docker *"]}),
+        json!({"filesystem": {"allowRead": ["notes"]}}),
+        json!({"filesystem": {"allowWrite": ["notes"]}}),
+        json!({"filesystem": {"disabled": true}}),
+    ] {
+        let why = settings(&doc(NOTES), &json!({"sandbox": hole}), "gal hook", Path::new("/w")).unwrap_err();
+        assert!(why.contains("could undo a rule about access"), "{hole}: {why}");
+        assert!(settings(&doc(MARKER), &json!({"sandbox": hole}), "gal hook", Path::new("/w")).is_ok(), "{hole}");
+    }
+}
+
+#[test]
+fn a_path_with_a_second_name_is_refused_at_the_setup() {
+    let work = Work::new(NOTES);
+    assert!(set_up(&work).unwrap_err().contains("notes doesn't exist yet"));
+    fs::create_dir_all(work.path("notes/old")).unwrap();
+    fs::write(work.path("notes/old/a"), "private").unwrap();
+    assert!(set_up(&work).is_ok());
+    // A hard link: the study's code let one through until a test found it.
+    fs::hard_link(work.path("notes/old/a"), work.path("src/b")).unwrap();
+    assert!(set_up(&work).unwrap_err().contains("notes/old/a is a link"));
+    fs::remove_file(work.path("src/b")).unwrap();
+    assert!(set_up(&work).is_ok());
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::symlink;
+        symlink(work.path("src"), work.path("notes/old/out")).unwrap();
+        assert!(set_up(&work).unwrap_err().contains("notes/old/out is a link"));
+        fs::rename(work.path("notes"), work.path("elsewhere")).unwrap();
+        symlink(work.path("elsewhere"), work.path("notes")).unwrap();
+        assert!(set_up(&work).unwrap_err().contains("notes is reached through a link"));
+    }
+    for path in ["", ".", "/etc", "../a", "notes/", "notes/*", "no?es", "a, b", "a b", "{a,b}", "a[1]", "a(1)", "**/a"] {
+        let rules = doc(&NOTES.replace("path = \"notes\"", &format!("path = {path:?}")));
+        assert!(rules.problems().iter().any(|p| p.contains("needs one path")), "{path:?}");
+    }
+    let files = doc(&NOTES.replace("\"access\"", "\"files\""));
+    assert!(files.problems().iter().any(|p| p.contains("can't decide this kind of object")), "{:?}", files.problems());
+}
+
+#[test]
+fn with_a_rule_about_access_no_tool_may_open_files_unseen() {
+    let work = private(NOTES);
+    let call =
+        |tool: &str, input: Value| work.event(json!({"hook_event_name": "PreToolUse", "tool_name": tool, "tool_input": input}));
+    assert!(allowed(&call("Bash", json!({"command": "cat notes/today.txt"}))), "the sandbox decides it, not the text");
+    assert!(allowed(&call("Bash", json!({"command": "ls", "dangerouslyDisableSandbox": false}))));
+    let out = call("Bash", json!({"command": "ls", "dangerouslyDisableSandbox": true}));
+    assert!(out.code == 2 && out.stderr.contains("asks to run outside it"), "{}", out.stderr);
+    assert!(allowed(&call("Read", json!({"file_path": "notes/today.txt"}))), "Claude Code's own rule decides its file tools");
+    for tool in ["mcp__files__open", "Skill", "SomethingNew"] {
+        let answer = call(tool, json!({}));
+        assert!(answer.code == 2 && answer.stderr.contains(&format!("can't tell which files {tool} opens")), "{}", answer.stderr);
+    }
+    // One list says nothing about the other.
+    let vouch = |line: &str| fs::write(work.path("rules.toml"), format!("{line}\n{NOTES}")).unwrap();
+    vouch("tools_without_commands = [\"mcp__files__*\"]");
+    assert_eq!(call("mcp__files__open", json!({})).code, 2);
+    vouch("tools_without_files = [\"mcp__files__*\"]");
+    assert!(allowed(&call("mcp__files__open", json!({}))));
+}
+
+#[test]
+fn a_rule_about_access_that_the_settings_do_not_hold_is_refused() {
+    let stop = |work: &Work| work.stop();
+    let work = private(NOTES);
+    assert!(allowed(&stop(&work)));
+    let path = work.path(".claude/settings.json");
+    let good = fs::read_to_string(&path).unwrap();
+    for (now, instead) in [
+        ("\"enabled\": true", "\"enabled\": false"),
+        ("Read(/", "Read(./"),
+        ("\"failIfUnavailable\": true", "\"failIfUnavailable\": false"),
+    ] {
+        assert!(good.contains(now), "{now}");
+        fs::write(&path, good.replace(now, instead)).unwrap();
+        let answer = stop(&work);
+        assert!(answer.code == 2 && answer.stderr.contains("set the gate up again"), "{now}: {}", answer.stderr);
+    }
+    fs::write(&path, &good).unwrap();
+    // The rule was added after the setup.
+    let later = private(MARKER);
+    assert!(allowed(&stop(&later)));
+    fs::write(later.path("rules.toml"), format!("{MARKER}{NOTES}")).unwrap();
+    assert_eq!(stop(&later).code, 2);
+    set_up(&later).unwrap();
+    assert!(allowed(&stop(&later)));
+    // Personal settings win over the project's.
+    fs::write(work.path(".claude/settings.local.json"), "{\"sandbox\": {\"enabled\": false}}").unwrap();
+    assert_eq!(stop(&work).code, 2);
+    assert!(set_up(&work).unwrap_err().contains("settings.local.json has sandbox settings"));
+}
+
+#[test]
+fn codex_gets_the_same_rule_as_a_profile_and_no_other_rule() {
+    // An accent of its own: Rust would write it as an escape that TOML doesn't have.
+    let folder = "cle\u{301}s";
+    let work = private(NOTES);
+    fs::create_dir(work.path(folder)).unwrap();
+    let keys =
+        NOTES.replace("private-notes", "keys").replace("\"read\"", "\"write\"").replace("\"notes\"", &format!("\"{folder}\""));
+    let profile = codex(&doc(&format!("{NOTES}{keys}")), work.0.path()).unwrap();
+    let read: toml::Value = toml::from_str(&profile).unwrap();
+    assert_eq!(read["default_permissions"].as_str(), Some("gal"));
+    assert_eq!(read["permissions"]["gal"]["extends"].as_str(), Some(":workspace"));
+    let paths = read["permissions"]["gal"]["filesystem"][":workspace_roots"].as_table().unwrap();
+    let paths: Vec<(&str, &str)> = paths.iter().map(|(path, word)| (path.as_str(), word.as_str().unwrap())).collect();
+    assert_eq!(paths, [(".", "write"), (folder, "read"), ("notes", "deny")]);
+    assert!(codex(&doc(&format!("{NOTES}{MARKER}")), work.0.path())
+        .unwrap_err()
+        .contains("marker: this profile holds rules about access only"));
+    // One rule inside the other: Codex takes the longer path, so the folder nobody may read would open again.
+    let inside = keys.replace(&format!("\"{folder}\" }}"), "\"notes/today.txt\" }");
+    for rules in [format!("{NOTES}{inside}"), format!("{inside}{NOTES}")] {
+        assert!(codex(&doc(&rules), work.0.path()).unwrap_err().contains("one inside the other"));
+        fs::write(work.path("rules.toml"), rules).unwrap();
+        assert!(set_up(&work).unwrap_err().contains("one inside the other"));
     }
 }

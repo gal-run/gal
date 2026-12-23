@@ -4,7 +4,8 @@
 //! every observation of the study; it is never edited by hand. The scanner looks at names and sizes only: it opens no file and starts no client.
 //!
 //! The same rules answer three more studies about this folder: which clients see the same text (question 009), whether a chain of files is longer than a client
-//! reads even when no single file is (question 011), and which file a client reads again once another is deleted (question 012).
+//! reads even when no single file is (question 011), and which file a client reads again once another is deleted (question 012). Question 010 adds which file one
+//! client followed when two of them disagreed.
 
 use crate::walk::Walked;
 use serde::{Deserialize, Serialize};
@@ -15,6 +16,11 @@ const RAW: &str = include_str!("../../../../research/agent-configuration/008-beh
 
 /// sha256 of `data/loading-20261215.json`.
 pub const LOADING_SHA256: &str = "c604f3792bdef9370ed31a784ae1a4de3b12f7630e76452170433a48d04e0ac7";
+
+const FOLLOWED: &str = include_str!("../../../../research/agent-configuration/010-configuration-effectiveness/data/followed-20261215.json");
+
+/// sha256 of question 010's `data/followed-20261215.json`.
+pub const FOLLOWED_SHA256: &str = "20d5fd8fde40ff5cd2c83c6246a229819e9146d7db6bd13b8e838c8e7d3ef86f";
 
 /// Folders listed in the report; `--json` lists all of them.
 const MAX_SHOWN: usize = 8;
@@ -42,6 +48,19 @@ struct Client {
 fn table() -> &'static Table {
     static TABLE: OnceLock<Table> = OnceLock::new();
     TABLE.get_or_init(|| serde_json::from_str(RAW).expect("the embedded question 008 table is valid JSON"))
+}
+
+/// Question 010: how often one client followed the closer of two instruction files that disagreed.
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+pub struct Followed {
+    pub client: String,
+    pub closer_file: Count,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Deserialize, Serialize)]
+pub struct Count {
+    pub kept: u32,
+    pub of: u32,
 }
 
 /// The files of a folder that a client can read, with their sizes.
@@ -139,6 +158,8 @@ pub struct Loading {
     pub folders: Vec<Started>,
     pub hidden: Vec<Hidden>,
     pub may_cut: Vec<MayCut>,
+    /// Only when that client reads more than one file from some folder here.
+    pub followed: Option<Followed>,
 }
 
 fn named(client: &Client) -> String {
@@ -182,12 +203,16 @@ pub fn loading_view(walked: &[Walked], only: Option<&str>) -> Loading {
         }
         folders.push(Started { folder: start.to_string(), readings });
     }
+    let followed: Followed = serde_json::from_str(FOLLOWED).expect("the embedded question 010 counts are valid JSON");
+    let reads_two = folders.iter().flat_map(|f| &f.readings).any(|r| r.files.len() > 1 && r.clients.contains(&followed.client));
+    let followed = reads_two.then_some(followed);
     Loading {
         source: format!("question 008 rules of {} (gal-run/gal)", table().observed_on),
         clients: clients.iter().map(|c| (named(c), c.only_if.clone())).collect(),
         folders,
         hidden: hidden(&clients, &files),
         may_cut,
+        followed,
     }
 }
 
@@ -233,6 +258,10 @@ pub fn render(view: &Loading) -> Vec<String> {
         out.push(format!("  and {} more folders: --json lists them", view.folders.len() - MAX_SHOWN));
     }
     out.extend(view.clients.iter().filter_map(|(name, only_if)| only_if.as_ref().map(|only_if| format!("  {name} reads them only if {only_if}"))));
+    out.extend(view.followed.iter().map(|f| {
+        let Count { kept, of } = f.closer_file;
+        format!("  when two of its files disagreed, {} followed the closer one in {kept} of {of} replies; the closer one was also the later one (question 010)", f.client)
+    }));
     out.extend(view.may_cut.iter().map(|c| format!("  {} may cut the {} bytes it reads from {}: the study saw a cut at {} and did not measure where it starts", c.client, c.bytes, place(&c.folder), c.seen_at)));
     out.extend(view.hidden.iter().map(|h| format!("  {} is not read by {} while {} is there, and is read again without it (question 012)", h.path.escape_debug(), h.clients.join(", "), h.behind.join(" or ").escape_debug())));
     out
@@ -255,9 +284,9 @@ mod tests {
     }
 
     #[test]
-    fn the_embedded_table_is_the_pinned_one() {
-        let hex: String = Sha256::digest(RAW.as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
-        assert_eq!(hex, LOADING_SHA256);
+    fn the_embedded_tables_are_the_pinned_ones() {
+        let hex = |raw: &str| Sha256::digest(raw.as_bytes()).iter().map(|b| format!("{b:02x}")).collect::<String>();
+        assert_eq!((hex(RAW).as_str(), hex(FOLLOWED).as_str()), (LOADING_SHA256, FOLLOWED_SHA256));
     }
 
     #[test]
@@ -294,6 +323,24 @@ mod tests {
         // layout 36 of the study: four answers from six clients
         let here = view(&[("CLAUDE.md", 60), ("src/sample/AGENTS.override.md", 60)]);
         assert_eq!(here.folders.iter().find(|f| f.folder == "src/sample").unwrap().readings.len(), 4);
+    }
+
+    #[test]
+    fn question_010_says_which_file_wins_only_where_two_are_read() {
+        let two = [("AGENTS.md", 60), ("src/AGENTS.md", 60)];
+        let text = render(&view(&two)).join("\n");
+        assert!(text.contains("when two of its files disagreed, Codex CLI 0.177.4 followed the closer one in 171 of 171 replies"), "{text}");
+        // the closer file is the one the report lists last
+        assert!(text.contains("AGENTS.md, then src/AGENTS.md"), "{text}");
+        // one file, or two of which Codex reads one: nothing to disagree with
+        assert_eq!(view(&[("AGENTS.md", 60)]).followed, None);
+        assert_eq!(view(&[("AGENTS.md", 60), ("CLAUDE.md", 60), ("AGENTS.override.md", 60)]).followed, None);
+        let walked: Vec<Walked> = two.iter().map(|(path, bytes)| Walked { path: path.to_string(), bytes: *bytes }).collect();
+        assert_eq!(loading_view(&walked, Some("pi")).followed, None);
+        assert!(loading_view(&walked, Some("openai-codex")).followed.is_some());
+        // the client of question 010 is the version question 008 started
+        let followed: Followed = serde_json::from_str(FOLLOWED).unwrap();
+        assert!(table().clients.iter().any(|c| named(c) == followed.client));
     }
 
     #[test]

@@ -1,4 +1,4 @@
-GAL agent configuration — the view of questions 001 to 006, 008, 009, 011 and 012 of <folder>
+GAL agent configuration — the view of questions 001 to 006 and 008 to 012 of <folder>
 
 Agent configuration (question 001's two halves, from its registry)
   guidance: 4 files, controls: 2 files

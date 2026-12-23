@@ -12,7 +12,7 @@ use serde_json::{json, Value};
 
 use crate::claude;
 use crate::points::{place, Point};
-use crate::rules::{Check, Document, Object, OnError, Outcome, Rule};
+use crate::rules::{listed, Check, Document, Object, OnError, Outcome, Rule};
 use crate::run::run;
 use crate::state::breaches;
 
@@ -97,16 +97,30 @@ fn decide(doc: &Document, workspace: &Path, event: &[u8]) -> Result<Option<Value
     }
     let event: Value = serde_json::from_slice(event).map_err(|_| "the event isn't JSON".to_string())?;
     let root = workspace.canonicalize().map_err(|e| format!("cannot read the workspace: {}", e.kind()))?;
+    claude::holds_access(doc, &root)?;
     match event["hook_event_name"].as_str() {
         Some("PreToolUse") => {
             let tool = event["tool_name"].as_str().ok_or("the event has no tool name")?;
+            let (commands, access) = (at(doc, Point::Call).next().is_some(), at(doc, Point::Process).next().is_some());
             if !RUN.contains(&tool) {
-                if at(doc, Point::Call).next().is_none() || NEVER_RUN.contains(&tool) || doc.runs_no_command(tool) {
+                // The agent's own rules decide its file tools, so the gate has nothing to add about access there.
+                if NEVER_RUN.contains(&tool) {
                     return Ok(None);
                 }
-                return Err(format!(
-                    "it can't tell what {tool} runs. If that tool never runs a command, a person can add it to tools_without_commands in the rules"
-                ));
+                if commands && !listed(&doc.tools_without_commands, tool) {
+                    return Err(format!(
+                        "it can't tell what {tool} runs. If that tool never runs a command, a person can add it to tools_without_commands in the rules"
+                    ));
+                }
+                if access && !listed(&doc.tools_without_files, tool) {
+                    return Err(format!(
+                        "it can't tell which files {tool} opens. If that tool never opens a file here, a person can add it to tools_without_files in the rules"
+                    ));
+                }
+                return Ok(None);
+            }
+            if access && event["tool_input"].get("dangerouslyDisableSandbox").is_some_and(|v| v != &json!(false)) {
+                return Err("a rule about access needs the sandbox, and this command asks to run outside it".into());
             }
             let command = event["tool_input"]["command"].as_str().ok_or("the event has no command that can be read")?;
             let decision = before_command(doc, command)?;
@@ -230,6 +244,7 @@ fn receipt(root: &Path, doc: &Document, event: &str, decision: &Decision) -> Res
 pub(crate) fn implemented(rule: &Rule) -> bool {
     match (place(rule, &claude::points()), &rule.check) {
         (Some(Point::Call), Some(Check::DenyCommand { .. })) => true,
+        (Some(Point::Process), Some(Check::DenyAccess { .. })) => true,
         (Some(Point::End), Some(Check::Absent { .. } | Check::Present { .. })) => true,
         (Some(Point::End), Some(Check::Command { .. })) => rule.object == Object::Files,
         (Some(Point::End), None) => rule.object == Object::Files && rule.judge.is_some(),

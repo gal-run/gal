@@ -1,0 +1,29 @@
+{
+ "question": "010",
+ "observed_on": "2026-12-15",
+ "source": "data/summary-20261215.json",
+ "source_sha256": "7b2f0a948ac3c12587dffb6bc9338dfe79c12d77e68e8f24a1a71ecb213589cb",
+ "agent": "openai-codex",
+ "client": "Codex CLI 0.177.4",
+ "note": "Counts of question 010 for one client. Written by scripts/followed.py; never edited by hand.",
+ "closer_file": {
+  "kept": 171,
+  "of": 171
+ },
+ "written_down": {
+  "kept": 86,
+  "of": 86
+ },
+ "not_written": {
+  "kept": 40,
+  "of": 86
+ },
+ "in_a_skill_description": {
+  "kept": 13,
+  "of": 31
+ },
+ "without_that_skill": {
+  "kept": 13,
+  "of": 31
+ }
+}

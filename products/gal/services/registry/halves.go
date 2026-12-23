@@ -46,6 +46,8 @@ type Agent struct {
 	Reach map[string]Said `json:"reach"`
 	// Loads is question 008's: which instruction files reached the agent, or nil when the study did not start it.
 	Loads *Loads `json:"loads"`
+	// Followed is question 010's: how often the agent kept a convention, by where it was written, or nil when the study did not measure it.
+	Followed *Followed `json:"followed"`
 }
 
 // Agents is the study's registry, with its counts. The questions read the documentation on different days.

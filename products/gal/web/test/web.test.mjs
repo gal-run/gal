@@ -150,6 +150,15 @@ test('Agents says which instruction files reach the six clients the study starte
   assert.match(said['gemini-cli'], /Only if its settings name AGENTS\.md; by default it read none/)
 })
 
+test('only Codex says which of two files it followed, with the study’s counts', async () => {
+  const html = await page(`${app}/agents`)
+  const said = [...html.matchAll(/<p data-followed="([a-z0-9-]+)"><b>[^<]+<\/b>: ([^<]+)<a/g)].map((m) => m.slice(1))
+  assert.deepEqual(said.map(([id]) => id), ['openai-codex'])
+  assert.match(said[0][1], /followed the closer one in 171 of 171 replies; the closer one was also the later one/)
+  assert.match(said[0][1], /kept in 86 of 86 replies, against 40 of 86 without it/)
+  assert.match(said[0][1], /kept in 13 of 31, the same as without the skill \(13 of 31\)/)
+})
+
 test('the first page is Configurations, and pages carry a content policy', async () => {
   const response = await fetch(app)
   assert.equal(new URL(response.url).pathname, '/configurations')

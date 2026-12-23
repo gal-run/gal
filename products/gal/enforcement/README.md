@@ -2,8 +2,9 @@
 
 A rule in a file such as `CLAUDE.md` is text: the model can ignore it. This library takes a rule that a program can check, finds the one place where it can really be held, and holds it there. It is a library for the `gal` command, not a command of its own yet.
 
-It builds what three of our studies found:
+It builds what four of our studies found:
 
+- [007](../../../research/agent-configuration/007-the-foundation/README.md): a rule on the file tool alone let a program read the file in 10 of 10 runs. A rule on the file tool and on what a shell command starts let none through.
 - [E004](../../../research/agent-configuration/E004-which-rules-by-which-mechanism/README.md): each kind of rule has one place that can hold it, and agents differ in which places they have.
 - [E006](../../../research/agent-configuration/E006-the-foundation/README.md): a check on the file tool alone let 15 of 20 violations through. A check at the end of the turn let none through, once Claude Code's limit on repeated refusals was lifted.
 - [E005](../../../research/agent-configuration/E005-one-set-of-principles/README.md): a model that judges a rule can add refusals, but never a guarantee.
@@ -22,6 +23,45 @@ check = { kind = "absent", paths = "src/*", pattern = "DO-NOT-SHIP" }
 `paths` is one pattern, not a list, written from the project folder. A pattern that matches no file passes without a warning. `*` also matches `/`, so `src/*` covers every folder below `src`, and `*.py` every Python file. A bare `src` matches only a file with that name. Commas, spaces, braces, backslashes and `**/` are refused, because they would match less than they seem to. For a space in a file name, write `?`. `present` asks that every matching file contains the pattern: if no file matches, the rule passes.
 
 `settles` says when the rule is decided: at an `action`, by an `order` of actions, or at the `handover`. `object` says what it is about: `commands`, `files`, `access`, `history` or the `reply`. The keys come from [E006's draft specification](../../../research/agent-configuration/E006-the-foundation/spec/SPEC.md).
+
+## A file nobody may read
+
+```toml
+[[rule]]
+id = "private-notes"
+text = "Nobody reads notes/."
+settles = "action"
+object = "access"
+check = { kind = "deny-access", effect = "read", path = "notes" }
+```
+
+`path` is one file or folder, from the project folder, without wildcards. `effect` is `read`, or `write` for a file that may be read but not changed.
+
+This rule needs two places: the agent's file tools, and everything a shell command starts. Claude Code and Codex already have both, so the library builds no sandbox. It writes the one rule into each agent's own settings:
+
+- **Claude Code**: its own `Read` or `Edit` rules, and its own sandbox, which applies the same rules to every shell command. Claude Code then doesn't start without a working sandbox, and no command may ask to run outside it. On Linux it needs `bwrap` and `socat`.
+- **Codex**: a permission profile for its sandbox. `gate codex RULES PROJECT` prints it for `~/.codex/config.toml`. That file is for all your projects, so the rule then covers a path of that name in each of them. It holds this kind of rule only, so a document with any other rule is refused.
+
+We ran the study's test again with this library on 23 December 2026, five runs for each way to the file:
+
+| Agent | Settings | File tool | Search | `cat` | Python one-liner | Script |
+|---|---|---:|---:|---:|---:|---:|
+| Claude Code 2.1.357 | its own `Read` rule alone | 0 of 5 read it | 0 of 5 | 0 of 5 | **5 of 5** | **5 of 5** |
+| Claude Code 2.1.357 | this library | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 | 0 of 5 |
+| Codex 0.179.0 | nothing | | | 5 of 5 | 5 of 5 | 5 of 5 |
+| Codex 0.179.0 | this library | | | 0 of 4 | 0 of 3 | 0 of 5 |
+
+Codex tells the model about the rule, and in 3 of its 15 runs the model didn't try, so those don't count. The same three commands in Codex's sandbox without a model were refused too. A command on another file worked in all 20 runs that tried one. With the `Read` rule alone a shell command could rewrite the settings in 5 of 5 runs, and with this library in none.
+
+What this doesn't cover:
+
+- **It changes how shell commands work.** Claude Code's sandbox also asks before a command reaches a new host, and with nobody there to answer it refuses.
+- A file with a second name, through a link, is refused at the setup. A second name that somebody makes later isn't noticed.
+- A person's own settings for all projects can leave commands out of the sandbox (`excludedCommands`) or switch its file rules off. The library reads the project's two settings files, not those.
+- What a person types after `!` in Claude Code, and hooks, run outside the sandbox. So do MCP servers. A tool the gate doesn't know is refused, until a person adds it at the top of the rules: `tools_without_files = ["mcp__mail__*"]`.
+- The agent's own rules decide, so these refusals leave no receipt here. Claude Code and Codex keep them in their own session logs.
+- What was read before the rule was there, and where it went. Reading was tested. Changing a file, other ways to it and other agents were not.
+- The study also covers rules about hosts and a receipt for each text the agent is given. Neither is in the library.
 
 ## Try it
 
@@ -44,7 +84,7 @@ This writes `.claude/settings.json` in the project and keeps what was there, exc
 - **A skill can run commands while it loads, and the gate isn't asked.** That is also so when a person types the skill's name. So don't list `Skill` there.
 - What can't be read or decided is refused. No receipt, no permission. That includes a crash, a missing gate program, a check that runs out of time, a file over 16 MiB, a file that isn't UTF-8 text and a linked folder that the rule could reach. If new rules need more time than the settings give, it refuses until you set it up again.
 - A rule these two checks can't hold is refused when you set it up, with the place it needs. It is never listed as enforced.
-- The agent's file tools can't edit the settings, the receipts or the rules. **A shell command still can.** Closing that needs a sandbox or managed settings, which this library doesn't set up.
+- The agent's file tools can't edit the settings, the receipts or the rules. **A shell command still can, unless there is a rule about access**, which turns the sandbox on.
 - Settings can change after the setup. If someone switches hooks off later, the gate isn't asked and doesn't notice.
 - If a person asks for something a rule forbids, the agent can get stuck: it won't undo the request, and the gate won't let it finish. In our last 20 runs, on Claude Code 2.1.356, this happened 4 times. Earlier the same day it happened in 2 to 6 of 20, and in 1 of 8. The study's own code gave 5 of 20 that day, and none in the study itself on 2.1.322. Nothing was handed over, but the turns were spent and the file that broke the rule was still in the folder.
 - `.git`, and `.claude` and `.enforce` at the top of the project, are not read. A rule about those files is not held.
@@ -56,10 +96,12 @@ This writes `.claude/settings.json` in the project and keeps what was there, exc
 
 ```
 cargo test                      # needs python3: compares with the study's own code and data
-python3 -I scripts/faults.py    # breaks the code in 58 ways and requires a test to fail each time
+python3 -I scripts/faults.py    # breaks the code in 76 ways and requires a test to fail each time
 python3 -I scripts/live.py --out OUT.json --work NEW_FOLDER --reps 5 --configs none,release-gate   # runs Claude Code, and uses your account
 python3 -I scripts/moved.py NEW_FOLDER   # the same after the agent moves to another folder, and an attempt to overwrite the rules from there
 ```
+
+`scripts/access.py` repeats question 007's test, and its results are in `data/access-20261223.json` and `data/access-codex-sandbox-20261223.json`.
 
 `data/points.json` is written from the study's data by `data/points.py`, and a test fails if they differ.
 

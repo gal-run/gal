@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ChevronRight } from 'lucide-react'
 import { Unavailable } from '@/components/Unavailable'
-import { getAgents, type Agent, type Rule, type Loads } from '@/lib/registry'
+import { getAgents, type Agent, type Rule, type Loads, type Followed, type Count } from '@/lib/registry'
 
 export const metadata: Metadata = { title: 'Agents' }
 export const dynamic = 'force-dynamic'
@@ -11,6 +11,7 @@ const PARTS = 'https://github.com/gal-run/gal/tree/main/research/agent-configura
 const COMPOSE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/003-how-do-the-parts-compose'
 const PORTABLE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/004-what-is-portable'
 const REACH = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/006-what-must-a-standard-guarantee'
+const FOLLOWED = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/010-configuration-effectiveness'
 const LOADING = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/008-behavioral-conformance'
 const HALF = { guidance: 'Guidance', controls: 'Controls' }
 
@@ -51,6 +52,12 @@ function loads({ version, files, pick, folders, bytes, cut_seen_at, only_if }: L
   const where = folders === 'down' ? 'in each folder from the project’s root down to where it was started' : 'from the folder it was started in, or else from the project’s root'
   const limit = bytes ? ` It reads ${bytes.toLocaleString('en')} bytes in total and cuts the rest.` : cut_seen_at ? ` It cut a file of ${cut_seen_at.toLocaleString('en')} bytes; where the cut starts was not measured.` : ''
   return `Version ${version} read ${which}, ${where}.${limit}${only_if ? ` Only if ${only_if}.` : ''}`
+}
+
+/** Question 010's counts, in words. */
+function followed({ closer_file, written_down, not_written, in_a_skill_description, without_that_skill }: Followed) {
+  const n = ({ kept, of }: Count) => `${kept} of ${of}`
+  return `When two of them disagreed, it followed the closer one in ${n(closer_file)} replies; the closer one was also the later one. A convention written in the file was kept in ${n(written_down)} replies, against ${n(not_written)} without it. Only in a skill’s description, it was kept in ${n(in_a_skill_description)}, the same as without the skill (${n(without_that_skill)}).`
 }
 
 /** What the study adds to a rule: that the documentation states it for one part only, or else the documentation's own detail. */
@@ -115,6 +122,7 @@ export default async function Agents() {
         </table>
       </div>
       <p data-loads={agent.id}><b>Instruction files that reach it</b>: {agent.loads ? loads(agent.loads) : 'the study did not start this agent.'}</p>
+      {agent.followed && <p data-followed={agent.id}><b>Which one it follows</b>: {followed(agent.followed)} <a href={FOLLOWED}>Question 010</a>, one model and one kind of convention.</p>}
       <div className="table" role="region" aria-label={`${agent.name}: how far a rule reaches`} tabIndex={0}>
         <table>
           <thead><tr>{['How far a rule reaches', 'What the documentation says', 'Detail'].map((title) => <th key={title} scope="col">{title}</th>)}</tr></thead>

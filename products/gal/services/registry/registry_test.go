@@ -234,6 +234,7 @@ func TestStandardsAndReachAreTheStudiesOwnTables(t *testing.T) {
 		"005-who-standardizes-what/data/standard-table-20261214.json": {standardsJSON, func(b []byte) error { _, err := loadStandards(b); return err }},
 		"006-what-must-a-standard-guarantee/data/reach-20261214.json": {reachJSON, func(b []byte) error { _, err := loadReach(b); return err }},
 		"008-behavioral-conformance/data/loading-20261215.json":       {loadingJSON, func(b []byte) error { _, err := loadLoading(b); return err }},
+		"010-configuration-effectiveness/data/followed-20261215.json": {followedJSON, func(b []byte) error { _, err := loadFollowed(b); return err }},
 	} {
 		study, err := os.ReadFile("../../../../research/agent-configuration/" + file)
 		if err != nil {
@@ -267,6 +268,26 @@ func TestOnlyTheClientsTheStudyStartedSayWhatReachesThem(t *testing.T) {
 	}
 	if addLoading([]Agent{{ID: "other"}}, Loading{Clients: []Loads{{Agent: "codex"}}}) == nil {
 		t.Fatal("a client question 001 does not list was accepted")
+	}
+}
+
+func TestOnlyTheMeasuredAgentSaysWhichFileItFollowed(t *testing.T) {
+	var a Agents
+	get(t, "GET", "/v1/agents", &a)
+	for _, agent := range a.Agents {
+		if (agent.Followed != nil) != (agent.ID == "openai-codex") {
+			t.Errorf("%s: %+v", agent.ID, agent.Followed)
+		}
+	}
+	var f Followed
+	get(t, "GET", "/v1/followed", &f)
+	// M44, M45 and M46 of the study.
+	want := [5]Count{{171, 171}, {86, 86}, {40, 86}, {13, 31}, {13, 31}}
+	if got := [5]Count{f.CloserFile, f.WrittenDown, f.NotWritten, f.InASkillDescription, f.WithoutThatSkill}; got != want || f.Client != "Codex CLI 0.177.4" {
+		t.Fatalf("got %v for %s, want %v", got, f.Client, want)
+	}
+	if addFollowed([]Agent{{ID: "other"}}, &f) == nil {
+		t.Fatal("an agent question 001 does not list was accepted")
 	}
 }
 

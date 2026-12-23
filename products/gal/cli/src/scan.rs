@@ -54,8 +54,8 @@ Then, for each agent whose rules are here, whether a rule about a file also hold
 (question 006), and for each kind of file, which published standard defines it (question 005).
 
 For AGENTS.md, AGENTS.override.md and CLAUDE.md, it also says which of them reach six clients from each folder (question
-008), which clients see the same (009), where a client's limit cuts a chain of files (011) and which file is hidden behind
-another (012). Those clients were started and observed; Claude Code was not one of them.
+008), which clients see the same (009), which file one of them followed when two disagreed (010), where a client's limit
+cuts a chain of files (011) and which file is hidden behind another (012). Those clients were started and observed; Claude Code was not one of them.
 
   --for AGENT    one agent, by id or name: openai-codex, \"Gemini CLI\"
   --json         print the result as JSON (schema 1)
@@ -116,7 +116,7 @@ pub fn run(args: Vec<String>) -> i32 {
         println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         return 0;
     }
-    let title = if halves_only { "question 001's view" } else { "the view of questions 001 to 006, 008, 009, 011 and 012" };
+    let title = if halves_only { "question 001's view" } else { "the view of questions 001 to 006 and 008 to 012" };
     println!("GAL agent configuration \u{2014} {title} of {}", folder.display().to_string().escape_debug());
     let sections = [
         registry::render(&view),

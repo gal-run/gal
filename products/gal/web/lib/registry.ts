@@ -11,7 +11,7 @@ export interface Rule { dimension: string; code: string; law: string | null; hol
 export interface Taken { item: string; name: string; code: string; detail: string | null }
 export interface Agent {
   id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[]
-  rules: Rule[]; rules_not_documented: string[]; takes: Taken[]; reach: Record<string, { code: string; detail: string | null }>; loads: Loads | null
+  rules: Rule[]; rules_not_documented: string[]; takes: Taken[]; reach: Record<string, { code: string; detail: string | null }>; loads: Loads | null; followed: Followed | null
 }
 export interface Agents { documentation_read: string; parts_read: string; rules_read: string; takes_read: string; reach_read: string; loads_observed: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
 
@@ -19,6 +19,9 @@ export interface Agents { documentation_read: string; parts_read: string; rules_
 export interface Standard { name: string; agents: number; defines: string }
 /** Question 008: which instruction files reached a client the study started. null for the agents it did not start. */
 export interface Loads { version: string; files: string[]; pick: string; folders: string; bytes: number | null; cut_seen_at: number | null; only_if: string | null }
+/** Question 010: how often one agent kept a convention, by where it was written. null for the agents it did not measure. */
+export interface Followed { client: string; closer_file: Count; written_down: Count; not_written: Count; in_a_skill_description: Count; without_that_skill: Count }
+export interface Count { kept: number; of: number }
 export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[]; standards: Standard[] }
 export interface Group { half: Half | 'neither'; title: string; meaning: string; sections: Section[] }
 export interface Configuration { name: string; organization: string; groups: Group[] }

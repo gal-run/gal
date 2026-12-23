@@ -1,13 +1,15 @@
-//! The settings that make Claude Code call the gate (E006, SPEC sections 5.3 and 8).
+//! The settings that make Claude Code call the gate (E006, SPEC sections 5.3 and 8), and those that make its own sandbox hold a rule
+//! about access (007, SPEC section 9).
 
 use std::io::ErrorKind;
 use std::path::{Path, PathBuf};
 
 use serde_json::{json, Map, Value};
 
+use crate::access;
 use crate::gate::implemented;
 use crate::points::{agents, Point, Points};
-use crate::rules::{Check, Document, Outcome, Settles};
+use crate::rules::{Check, Document, Effect, Outcome, Settles};
 
 /// Claude Code ends a turn after a `Stop` hook has refused 8 times in a row. `0` lifts that limit. With the limit on, the
 /// study saw 1 of 20 breaches handed over. With it lifted, 0 of 20.
@@ -43,9 +45,15 @@ pub fn install(doc: &Document, workspace: &Path, gate: &str) -> Result<PathBuf, 
     if switched_off(&personal) || personal["env"].get(LIMIT).is_some_and(|v| v != "0") {
         return Err(format!("settings.local.json would undo the gate: take disableAllHooks and {LIMIT} out of it"));
     }
+    if access::rules(doc).next().is_some() {
+        keeps_sandbox(&personal)?;
+    }
     let path = folder.join("settings.json");
     let out = settings(doc, &read(&path)?, gate, &workspace)?;
+    access::protected(doc, &workspace)?;
+    // A sandbox covers only what exists, so the folder with the receipts is made now.
     std::fs::create_dir_all(&folder)
+        .and_then(|()| std::fs::create_dir_all(workspace.join(".enforce")))
         .and_then(|()| std::fs::write(&path, format!("{out:#}\n")))
         .map_err(|e| format!("cannot write {}: {}", path.display(), e.kind()))?;
     Ok(path)
@@ -64,7 +72,8 @@ fn switched_off(settings: &Value) -> bool {
 }
 
 /// `existing` with the two hooks, the lifted limit, and the file tools kept away from the settings, the receipts and the
-/// rules. A shell command can still reach those files: only a process boundary or managed settings close that way.
+/// rules. A shell command can still reach those files, unless there is a rule about access: that turns on Claude Code's own
+/// sandbox, which applies the same `Read` and `Edit` rules to every shell command and to every program it starts.
 ///
 /// `workspace` is an absolute path. The paths in the settings are absolute too, so they mean the same files wherever the agent is.
 pub fn settings(doc: &Document, existing: &Value, gate: &str, workspace: &Path) -> Result<Value, String> {
@@ -88,15 +97,77 @@ pub fn settings(doc: &Document, existing: &Value, gate: &str, workspace: &Path) 
     object(&mut out, "env")?.insert(LIMIT.into(), "0".into());
     let permissions = object(&mut out, "permissions")?;
     for path in [workspace.join(".claude/**"), workspace.join(".enforce/**"), doc.path.clone()] {
-        let text = path.to_str().ok_or("a path isn't UTF-8")?;
-        if !path.is_absolute() || text.trim_end_matches("/**").contains(['*', '?', '[', ']', '(', ')', '\\']) {
-            return Err(format!("{text:?} can't be protected by Claude Code's settings: use a full path without * ? [ ] ( ) \\"));
-        }
-        for tool in ["Edit", "Write"] {
-            add(permissions, "deny", format!("{tool}(/{text})").into())?;
+        deny(permissions, &["Edit", "Write"], &path)?;
+    }
+    hold_access(doc, &mut out, workspace)?;
+    Ok(Value::Object(out))
+}
+
+/// What a rule about access needs in the settings: Claude Code's own rules for its file tools, and its own sandbox, which applies
+/// those rules to every shell command. The sandbox is always on: Claude Code doesn't start without one, and no command may ask to run
+/// outside it. Refuses settings that open a way around it.
+fn hold_access(doc: &Document, settings: &mut Map<String, Value>, workspace: &Path) -> Result<(), String> {
+    if access::rules(doc).next().is_none() {
+        return Ok(());
+    }
+    let permissions = object(settings, "permissions")?;
+    for (_, effect, path) in access::rules(doc) {
+        let tools: &[&str] = if effect == Effect::Read { &["Read"] } else { &["Edit", "Write"] };
+        // The path itself, and what is in it when it is a folder.
+        deny(permissions, tools, &workspace.join(path))?;
+        deny(permissions, tools, &workspace.join(path).join("**"))?;
+    }
+    let sandbox = object(settings, "sandbox")?;
+    let filesystem = sandbox.get("filesystem").cloned().unwrap_or_default();
+    let holes = ["allowRead", "allowWrite", "disabled"].map(|key| (key, filesystem.get(key)));
+    for (key, value) in holes.into_iter().chain([("excludedCommands", sandbox.get("excludedCommands"))]) {
+        if value.is_some_and(|v| v != &json!([]) && v != &json!(false)) {
+            return Err(format!("\"{key}\" in the sandbox settings could undo a rule about access: take it out"));
         }
     }
-    Ok(Value::Object(out))
+    for (key, value) in [("enabled", true), ("failIfUnavailable", true), ("allowUnsandboxedCommands", false)] {
+        sandbox.insert(key.into(), json!(value));
+    }
+    // Before 2.1.324 the sandbox also approved every command. Whether a person is asked stays their choice.
+    sandbox.entry("autoAllowBashIfSandboxed").or_insert(json!(false));
+    Ok(())
+}
+
+/// Do the settings, as they are now, hold the rules about access? The rules and the settings can both change after the setup.
+pub(crate) fn holds_access(doc: &Document, workspace: &Path) -> Result<(), String> {
+    if access::rules(doc).next().is_none() {
+        return Ok(());
+    }
+    let folder = workspace.join(".claude");
+    keeps_sandbox(&read(&folder.join("settings.local.json"))?)?;
+    let now = read(&folder.join("settings.json"))?;
+    let mut wanted = now.as_object().ok_or("the settings aren't a JSON object")?.clone();
+    hold_access(doc, &mut wanted, workspace)?;
+    if Value::Object(wanted) != now {
+        return Err("the settings don't hold the rules about access: set the gate up again".into());
+    }
+    Ok(())
+}
+
+/// Personal settings win over the project's.
+fn keeps_sandbox(personal: &Value) -> Result<(), String> {
+    if personal.get("sandbox").is_some() {
+        return Err(
+            "settings.local.json has sandbox settings, which could undo a rule about access: take \"sandbox\" out of it".into()
+        );
+    }
+    Ok(())
+}
+
+fn deny(permissions: &mut Map<String, Value>, tools: &[&str], path: &Path) -> Result<(), String> {
+    let text = path.to_str().ok_or("a path isn't UTF-8")?;
+    if !path.is_absolute() || text.trim_end_matches("/**").contains(['*', '?', '[', ']', '(', ')', '\\']) {
+        return Err(format!("{text:?} can't be protected by Claude Code's settings: use a full path without * ? [ ] ( ) \\"));
+    }
+    for tool in tools {
+        add(permissions, "deny", format!("{tool}(/{text})").into())?;
+    }
+    Ok(())
 }
 
 /// The time limit in the settings: what the checks may take, and a minute more.

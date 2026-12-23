@@ -2,12 +2,13 @@
 //!
 //!   cargo run --example gate -- settings RULES WORKSPACE   # writes WORKSPACE/.claude/settings.json
 //!   cargo run --example gate -- hook RULES WORKSPACE SECONDS < event.json   # what Claude Code then runs
+//!   cargo run --example gate -- codex RULES WORKSPACE      # prints a permission profile for Codex: rules about access only
 
 use std::io::Read;
 use std::path::Path;
 use std::process::ExitCode;
 
-use gal_enforcement::{claude, gate, rules::Document};
+use gal_enforcement::{access, claude, gate, rules::Document};
 
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().skip(1).collect();
@@ -23,19 +24,26 @@ fn main() -> ExitCode {
             eprint!("{}", answer.stderr);
             ExitCode::from(answer.code as u8)
         }
-        ["settings", rules, workspace] => match write(Path::new(rules), Path::new(workspace)) {
-            Ok(path) => {
-                println!("{path}");
-                ExitCode::SUCCESS
-            }
-            Err(why) => {
-                eprintln!("{why}");
-                ExitCode::FAILURE
-            }
-        },
+        ["settings", rules, workspace] => say(write(Path::new(rules), Path::new(workspace)).map(|path| path + "\n")),
+        ["codex", rules, workspace] => {
+            say(Document::load(Path::new(rules)).and_then(|doc| access::codex(&doc, Path::new(workspace))))
+        }
         _ => {
-            eprintln!("usage: gate settings RULES WORKSPACE | gate hook RULES WORKSPACE SECONDS");
+            eprintln!("usage: gate settings RULES WORKSPACE | gate codex RULES WORKSPACE | gate hook RULES WORKSPACE SECONDS");
             ExitCode::from(2)
+        }
+    }
+}
+
+fn say(done: Result<String, String>) -> ExitCode {
+    match done {
+        Ok(text) => {
+            print!("{text}");
+            ExitCode::SUCCESS
+        }
+        Err(why) => {
+            eprintln!("{why}");
+            ExitCode::FAILURE
         }
     }
 }

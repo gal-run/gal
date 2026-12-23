@@ -27,7 +27,7 @@ pub fn breaches(rule: &Rule, check: &Check, root: &Path, reply: Option<&str>) ->
             let done = run(argv, root, "", Duration::from_secs(*timeout)).map_err(|e| format!("{} {e}", argv.join(" ")))?;
             return Ok(if done.ok { vec![] } else { vec![format!("{} exited {}: {}", argv.join(" "), done.code, done.said)] });
         }
-        Check::DenyCommand { .. } => return Err("a check on commands can't read the state".into()),
+        Check::DenyCommand { .. } | Check::DenyAccess { .. } => return Err("a check on commands can't read the state".into()),
     };
     let regex = Regex::new(pattern).map_err(|_| "the pattern isn't valid".to_string())?;
     let verb = if wanted { "lacks" } else { "contains" };

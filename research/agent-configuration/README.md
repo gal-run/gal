@@ -335,6 +335,12 @@ For question 008, one rule per client that gives every observation, as a file a 
 python3 scripts/loading.py check                                     # 008 as one file: which instruction files reach six clients
 ```
 
+For question 010, three of its counts as a file a program can show, checked against the study's summary:
+
+```sh
+python3 scripts/followed.py check                                    # 010 as one file: which instruction the agent followed
+```
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh
