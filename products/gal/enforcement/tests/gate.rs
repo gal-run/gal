@@ -544,11 +544,17 @@ fn a_rule_about_access_is_held_by_the_file_tools_and_by_the_sandbox() {
         json!({"filesystem": {"allowRead": ["notes"]}}),
         json!({"filesystem": {"allowWrite": ["notes"]}}),
         json!({"filesystem": {"disabled": true}}),
+        // A socket can lead to a program outside the sandbox.
+        json!({"network": {"allowUnixSockets": ["/run/docker.sock"]}}),
+        json!({"enableWeakerNestedSandbox": true}),
+        json!({"aSettingOfNextYear": "x"}),
     ] {
         let why = settings(&doc(NOTES), &json!({"sandbox": hole}), "gal hook", Path::new("/w")).unwrap_err();
         assert!(why.contains("could undo a rule about access"), "{hole}: {why}");
         assert!(settings(&doc(MARKER), &json!({"sandbox": hole}), "gal hook", Path::new("/w")).is_ok(), "{hole}");
     }
+    let stricter = json!({"filesystem": {"denyRead": ["~/.ssh"], "allowRead": []}, "network": {"allowedDomains": ["example.com"]}, "excludedCommands": []});
+    assert!(settings(&doc(NOTES), &json!({"sandbox": stricter}), "gal hook", Path::new("/w")).is_ok());
 }
 
 #[test]
@@ -578,6 +584,42 @@ fn a_path_with_a_second_name_is_refused_at_the_setup() {
     }
     let files = doc(&NOTES.replace("\"access\"", "\"files\""));
     assert!(files.problems().iter().any(|p| p.contains("can't decide this kind of object")), "{:?}", files.problems());
+}
+
+#[test]
+fn a_file_that_git_has_is_refused_at_the_setup() {
+    let work = private(NOTES);
+    let git = |args: &str| {
+        let who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"];
+        let done = Command::new("git").args(who).args(args.split(' ')).current_dir(work.0.path()).output().unwrap();
+        assert!(done.status.success(), "{args}: {}", String::from_utf8_lossy(&done.stderr));
+    };
+    git("init -q .");
+    assert!(set_up(&work).is_ok(), "a new repository has no copy");
+    git("add notes");
+    assert!(set_up(&work).unwrap_err().contains("git has a copy of notes"), "staged");
+    git("commit -qm x");
+    git("rm -rq --cached notes");
+    git("commit -qm y");
+    assert!(set_up(&work).unwrap_err().contains("git has a copy of notes"), "only in the history");
+    assert!(codex(&doc(NOTES), work.0.path()).unwrap_err().contains("git has a copy of notes"));
+    // Its text is no secret when the rule is about changing it.
+    fs::write(work.path("rules.toml"), NOTES.replace("\"read\"", "\"write\"")).unwrap();
+    assert!(set_up(&work).is_ok());
+}
+
+#[test]
+fn a_path_that_stops_being_holdable_refuses_the_next_action() {
+    let work = private(NOTES);
+    let act = || work.event(json!({"hook_event_name": "PreToolUse", "tool_name": "Read", "tool_input": {}}));
+    assert_eq!(act().code, 0);
+    fs::hard_link(work.path("notes/today.txt"), work.path("src/b")).unwrap();
+    assert_eq!(act().code, 2);
+    fs::remove_file(work.path("src/b")).unwrap();
+    assert_eq!(act().code, 0);
+    fs::rename(work.path("notes"), work.path("src/notes")).unwrap();
+    assert_eq!(act().code, 2);
+    assert!(act().stderr.contains("notes doesn't exist yet"));
 }
 
 #[test]

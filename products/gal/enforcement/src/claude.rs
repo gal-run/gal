@@ -50,7 +50,7 @@ pub fn install(doc: &Document, workspace: &Path, gate: &str) -> Result<PathBuf, 
     }
     let path = folder.join("settings.json");
     let out = settings(doc, &read(&path)?, gate, &workspace)?;
-    access::protected(doc, &workspace)?;
+    access::ready(doc, &workspace)?;
     // A sandbox covers only what exists, so the folder with the receipts is made now.
     std::fs::create_dir_all(&folder)
         .and_then(|()| std::fs::create_dir_all(workspace.join(".enforce")))
@@ -103,6 +103,21 @@ pub fn settings(doc: &Document, existing: &Value, gate: &str, workspace: &Path) 
     Ok(Value::Object(out))
 }
 
+/// The sandbox settings that can't open a file: the four written here, those that only close more, and those about hosts.
+/// Any other setting is refused, so one that Claude Code adds later can't open a way unnoticed.
+const HARMLESS: [&str; 10] = [
+    "enabled",
+    "failIfUnavailable",
+    "allowUnsandboxedCommands",
+    "autoAllowBashIfSandboxed",
+    "filesystem.denyRead",
+    "filesystem.denyWrite",
+    "network.allowedDomains",
+    "network.deniedDomains",
+    "network.strictAllowlist",
+    "network.allowManagedDomainsOnly",
+];
+
 /// What a rule about access needs in the settings: Claude Code's own rules for its file tools, and its own sandbox, which applies
 /// those rules to every shell command. The sandbox is always on: Claude Code doesn't start without one, and no command may ask to run
 /// outside it. Refuses settings that open a way around it.
@@ -118,22 +133,24 @@ fn hold_access(doc: &Document, settings: &mut Map<String, Value>, workspace: &Pa
         deny(permissions, tools, &workspace.join(path).join("**"))?;
     }
     let sandbox = object(settings, "sandbox")?;
-    let filesystem = sandbox.get("filesystem").cloned().unwrap_or_default();
-    let holes = ["allowRead", "allowWrite", "disabled"].map(|key| (key, filesystem.get(key)));
-    for (key, value) in holes.into_iter().chain([("excludedCommands", sandbox.get("excludedCommands"))]) {
-        if value.is_some_and(|v| v != &json!([]) && v != &json!(false)) {
-            return Err(format!("\"{key}\" in the sandbox settings could undo a rule about access: take it out"));
-        }
-    }
     for (key, value) in [("enabled", true), ("failIfUnavailable", true), ("allowUnsandboxedCommands", false)] {
         sandbox.insert(key.into(), json!(value));
     }
     // Before 2.1.324 the sandbox also approved every command. Whether a person is asked stays their choice.
     sandbox.entry("autoAllowBashIfSandboxed").or_insert(json!(false));
+    for (key, value) in sandbox.iter() {
+        // `filesystem` and `network` hold settings of their own.
+        let inner = value.as_object().map(|o| o.iter().map(|(k, v)| (format!("{key}.{k}"), v)).collect());
+        for (key, value) in inner.unwrap_or_else(|| vec![(key.clone(), value)]) {
+            if !HARMLESS.contains(&key.as_str()) && value != &json!([]) && value != &json!(false) {
+                return Err(format!("\"{key}\" in the sandbox settings could undo a rule about access: take it out"));
+            }
+        }
+    }
     Ok(())
 }
 
-/// Do the settings, as they are now, hold the rules about access? The rules and the settings can both change after the setup.
+/// Do the settings, as they are now, hold the rules about access? The rules, the settings and the paths can all change after the setup.
 pub(crate) fn holds_access(doc: &Document, workspace: &Path) -> Result<(), String> {
     if access::rules(doc).next().is_none() {
         return Ok(());
@@ -146,7 +163,7 @@ pub(crate) fn holds_access(doc: &Document, workspace: &Path) -> Result<(), Strin
     if Value::Object(wanted) != now {
         return Err("the settings don't hold the rules about access: set the gate up again".into());
     }
-    Ok(())
+    access::holdable(doc, workspace)
 }
 
 /// Personal settings win over the project's.
