@@ -1,412 +1,299 @@
-# What survives a change of coding agent?
+# Written but Not Read: How Project Configuration Gets Lost in Coding Agents
 
-**Agent configuration, composition and portable guarantees**
-
-GAL Research · 15 December 2026, revised 23 December 2026 · Research paper 1
+GAL Research · 23 December 2026
 
 ## Abstract
 
-A team can move a hook between two coding agents, observe it run in both, and still lose the property it was
-meant to protect. We investigate where this loss occurs. We compare documentation for 27 agents, examine 17
-specifications, model configuration in Lean and test one control on two agents. Of 24 other agents with hooks,
-seven document some ability to run Claude Code hooks. Only two of those seven document the combination rule
-needed to preserve a blocking decision against other hooks. In a separate experiment, a file rule caught
-direct reads but allowed the marked contents through both tested Python routes in every trial. Compiling a
-single effect into the relevant decision boundaries yielded no observed disclosure in 40 trials. Later
-versions of both agents gave the same counts. We propose that portable configuration describe the effect,
-trigger, combination rule and evidence of execution. The evidence required for text ends at delivery. The
-evidence required for a control extends to every route to its effect.
+Developers write files such as `AGENTS.md` and `CLAUDE.md` to tell coding agents how to work in a project. Research on these files asks what they contain and whether models obey them. Both questions assume that the text reaches the model. We test that assumption. We started Claude Code and Codex on copies of the instruction files of 782 public projects and read what each program would send to its model. In 24.3% of the projects that have such files (95% interval 21.3 to 27.5), a team that uses both agents loses some of them: `AGENTS.md` doesn't fully reach Claude Code in 10.5% of the projects that have it, Codex cuts it off in 4.3%, and in 11.1% of the projects Codex gets no instructions at all. Only the cut comes with a warning. The documentation of 27 agents shows why, and six agents that we ran on the same files gave four different readings. Such a loss has an exact price. For a decision that can't be worked out from the task, the best possible chance of the wanted result is $P = 2^{-m}$, where $m$ is the number of bits that didn't arrive. No agent can beat this limit, and three models that we measured sit on it, the strongest no higher than the smallest. The loss can be found without asking a model: a program that applies each agent's rules, corrected against the real agents, agrees with them in 1,719 of 1,728 cases. We conclude that agents should report what they received, and that studies of instruction files should check it.
 
-We now observe six client profiles directly. One layout separates four patterns of instruction
-selection. Copying files preserves all observed readings in 1,352 of 3,840 directional cases.
-Further experiments ask when omissions change later behavior and what a submitted change
-actually achieves. On 86 paired issues, a single convention changed successful deliveries
-from 30 to 68. After normalizing the replies, 67 and 68 proposals passed all selected tests.
-The two comparisons distinguish conformity to a receiver's requirement from correctness
-on its software tests.
+## 1. Introduction
 
-Finally we ask who needs help with configuration and how it should travel. Of 320 problem reports, 87 concern
-configuration. The two largest groups say that an item was not loaded or a rule was not enforced. A rule set by an
-administrator with the vendor's own mechanism still let Python read the protected file in five of five trials.
+A team keeps its rules for coding agents in `AGENTS.md`, an open format that many agents read [1]. One developer adds a `CLAUDE.md` with two lines about their own setup. From then on, Claude Code reads the two lines and no longer reads `AGENTS.md`. It gives no warning. The rules are still in the project, still reviewed and still kept up to date. They are written, but not read.
 
-## 1. A migration test
+Files like these are now common. Studies have described their content [2, 3, 4], the mechanisms around them [5], their mistakes [6] and how they age [7]. Others have measured whether they help [8, 9] and whether models follow them [10, 11]. All of this work starts from a file in a repository or from a text that is known to be in the model's input. The step between the two has received little attention. It is carried out by the *harness*, the program around the model [12]. Each harness has its own list of file names, its own order and its own limits.
 
-Consider moving a project containing both an instruction to avoid a directory and a hook that refuses reads from
-it. A migration tool reports both items imported. What observation would justify telling the project owner that the
-migration succeeded?
+This paper is about that step. Our claim is that **a configuration that is written isn't yet a configuration that arrives, and that the difference is common, mostly silent and detectable.** We make six contributions:
 
-For the instruction, the harness can record which bytes it supplied, at which scope, on which turn. A model may
-ignore those bytes. For the hook, even a receipt showing that it returned a refusal leaves two questions open.
-Did the harness carry out the refusal? Could another action reach the same contents? The difference determines
-both the object to standardize and the experiment needed to evaluate it.
+- a small model of agent configuration that separates arrival from obedience and enforcement, with machine-checked statements about what can be known (Section 2);
+- a limit, $P = 2^{-m}$, on what any agent can achieve when part of its configuration is missing, proved and then tested on three models (Sections 2 and 7);
+- a comparison of what 27 agents document that they read (Section 4), and of what six of them do with the same files (Section 5);
+- the first measurement, to our knowledge, of how often the instructions of real projects fail to reach two widely used agents, on 782 public projects (Section 6);
+- evidence that arrival matters in software tasks and to users, from 86 paired tasks and 320 problem reports (Section 7);
+- a method that finds the loss without a model, tested against the real agents and against the makers' own diagnostic programs (Section 8).
 
-We call the input layer **agent configuration**. This choice requires a definition. In the 2026 slice of the
-[terminology study, 001](../001-what-is-it-called/), only 31 of 160 literal uses of that phrase in the measured
-arXiv corpus referred to this layer. The phrase also described experimental setups and arrangements of agents.
-Here it means inputs consumed by the harness to shape the agent beyond its underlying model. An item can supply
-guidance to the model, change the actions available to it, or cause the harness to make a decision independently.
+## 2. A model of agent configuration
 
-## 2. Evidence and method
+An agent is a model inside a harness. A person who configures it changes neither the model's weights nor the harness's code, but writes files and settings that the harness reads. We call these inputs $c$ the *configuration*. For a task $t$,
 
-The unit changes with the question. We follow the same panel across the documentation studies to compare kinds
-of configuration within agents. We count a documented capability at the granularity defined by each codebook.
-Silence leaves behavior unknown. The panel follows the selection in 001 and does not estimate market share.
+$$\mathit{result}(c,t) \;=\; \mathit{control}_{c}\bigl(\,\mathit{model}(\mathit{received}(c),\,t)\,\bigr).$$
 
-| Study | Unit and method | What the result can establish |
-|---|---|---|
-| [001](../001-what-is-it-called/) | Phrase occurrences, vendor navigation and configuration files | How names are used and where items live |
-| [002, M6](../002-what-are-the-parts/) | 19 mechanism categories across 27 agents | Which effects and triggers the documentation describes |
-| [003, M7](../003-how-do-the-parts-compose/) | Eight composition dimensions per agent | Which decisions survive another applicable item |
-| [004, M8](../004-what-is-portable/) | Ten portability dimensions per agent | Direct reading, qualified support and conversion |
-| [005, M10](../005-who-standardizes-what/) | Specification text and documented adoption | Whether proposals define a shared contract in use |
-| [006, M11](../006-what-must-a-standard-guarantee/) | Agent boundaries and proposal vocabularies | Where the formal premises have documentary support |
-| [007, M12](../007-the-foundation/) | Fresh workspaces, marked files and guidance trials | Observed outcomes on a fixed setup |
-| [008, M40–41](../008-behavioral-conformance/) | Ordered markers and inert decisions | What appears at each measured interface |
-| [009, M42–43](../009-configuration-equivalence/) | All directional translations on the finite family | Which choices preserve each reading |
-| [010, M44–46](../010-configuration-effectiveness/) | 754 replies on 86 of 92 scheduled issues | Differences in format, tests and joint delivery |
-| [011, M47](../011-configuration-evolution/) | Public histories of 100 root files | Textual change and ancestor length |
-| [012, M48–49](../012-minimal-configuration/) | 8,064 layout and reader-group pairs | Minimal subsets under a specified set of future changes |
-| [014](../014-how-does-it-reach-everyone/) | 125 live trials, 320 reports, 60 organisations and 779 projects | What people report, and where a rule can be delivered |
+The configuration appears twice. Inside, it is the text that the model receives. Outside, it is what the harness permits, whatever the model proposes. This gives three separate questions. Does the text arrive (*received*)? Does the model act on it (*model*)? Does a rule hold against the model (*control*)? This paper answers the first. Figure 1 shows where it stands between the others.
 
-The paired AI coders used the studies' codebooks. Agreement before adjudication varied with the distinction.
-Cohen's κ was 0.767 for presence in M6, 0.589 for whether composition was documented in M7, and 0.695 for
-portability codes in M8. In M11 the specification codes reached only 0.498. The adjudicated tables preserve
-reasons for decisions. Shared training or common source omissions can leave both coders wrong. These measurements
-describe a dated panel and its documentation. The formal results quantify over models satisfying their premises.
-Among 001 to 007, only M12 observes execution.
+![**Figure 1.** From a written file to an agent that acts on it. This paper measures the two steps in the middle. Percentages are of the 656 projects with an `AGENTS.md`.](figures/steps-wide.svg)
 
-## 3. Decomposing an item
+The equation defines the parts. It doesn't predict what a model will do. Four consequences hold for every agent and every model. We state them in words here, and Appendix A gives the formal versions, which we checked in Lean 4 [13].
 
-[M6](../002-what-are-the-parts/#32-answer-an-effect-and-a-trigger) separates what changes from when it changes.
-The observed effects are text, added and removed capabilities, action decisions, confinement, hidden content,
-precedence-bearing values, a further agent loop and packaging. The trigger can be unconditional, conditional,
-an event, model selection or user selection.
+**Proposition 1 (arrival comes first).** If two configurations are received as the same text, every model proposes the same for both. What doesn't arrive can't matter inside.
 
-This decomposition explains a common ambiguity. A skill can make text available for selection, supply code and
-request a restriction on tools. A destination can read the text, discover the code and ignore the restriction.
-A single compatibility bit for the skill would hide the loss. A hook can likewise supply context on one event
-and deny an action on another. We evaluate those effects separately.
+**Proposition 2 (files don't tell).** If two agents receive different text from the same project, no check that sees only the project's files is right about both. A check that also knows something about the agent, such as its name and version, can be right about all agents exactly when agents that look the same to it receive the same.
 
-### Composition changes the question
+**Proposition 3 (a receipt is enough).** A record of what an agent received answers the question for every agent, including later versions.
 
-Let stricter decisions be higher in an order. For a fixed action and applicable set S, suppose the harness combines
-decisions by their join. Adding a decision d changes the result from J(S) to J(S) ∨ d. The latter is at least as
-strict as J(S). Reordering or duplicating a decision leaves the result unchanged. With ranked replacement, a
-higher-ranked allow can replace a deny. With concatenated guidance, the order of the text is observable even if
-the set of sentences stays fixed. [The composition model](../003-how-do-the-parts-compose/formal/) treats these
-cases separately.
+**Proposition 4 (loss in a move).** The files can be rearranged for another agent without loss exactly when that agent can receive everything that the first one received. No migration tool can change that.
 
-In M7, 12 of 24 agents with rule lists documented strictest-wins behavior and five documented an order-dependent
-decision. The remainder left that distinction unresolved. Of 26 agents with instruction files, 24 documented
-concatenation. A single agent can use several laws. A migration test must therefore ask about the particular
-decision, its scope and its competitors.
+The proofs are short. Their use is to say which kind of evidence can answer which question. We therefore read what agents send, and use documentation only as a hypothesis.
 
-## 4. Three tests of portability
+**What a loss costs.** Imagine a person who chooses left or right by tossing a coin, and tells nobody. The cleverest agent there can be is right half of the time. With two coins, it is right a quarter of the time. Its ability doesn't matter, because the answer isn't there. Many project decisions are of this kind: a naming convention, a choice of library, a folder that must stay untouched. Let such a decision have $2^k$ equally likely options, given the task and everything that the model knows. Let what the agent receives distinguish $2^r$ groups of them. Then $m = k - r$ bits are missing, and
 
-**Reading.** Among the 26 agents with instruction files, 21 read `AGENTS.md` directly and five with qualifications.
-All 26 with skills read the Agent Skills format, two with stated differences. Discovery remains separate from
-parsing. A file can be valid in a folder the destination never searches. [M8, sections 2.1–2.2](../004-what-is-portable/).
+$$P \;=\; 2^{-m}$$
 
-**Execution.** Among the other 24 agents with hooks, three document running Claude Code hooks directly, four
-with limits and two through conversion. The remaining 15 give no such evidence. Conversion creates a new item,
-which can diverge on a later edit. These are directional results with Claude Code as the source.
+is the best chance, over all agents, of the wanted result.
 
-**Preservation.** Of the seven direct or limited destinations, only Factory and ZCode document a rule under
-which any blocking hook blocks. The other five include chains and unspecified combinations. Lack of a documented
-law is a gap in assurance. It does not count as an observed bypass. [M8, sections 2.4–2.6](../004-what-is-portable/).
+**Proposition 5 (the limit).** No agent is right more often than $P$, and some agent reaches it. No later step raises it. With $n$ tries it rises at most $n$ times.
 
-The [standards census](../005-who-standardizes-what/) found 26 of 27 agents documenting each of `AGENTS.md`,
-Agent Skills and MCP. It also found hook and permission proposals, including hooks in the Agent Plugins 1.1.0
-working draft. None of the panel documented support for the studied control proposals. This corrects an earlier
-inference from adoption to existence. A proposal can already define a mechanism while leaving the migration
-problem open.
+This is the guessing probability of information theory [14]. If the options aren't equally likely, $m$ is the conditional min-entropy. We don't claim the mathematics. We claim that it is the right measure of a configuration, for three reasons. It says what is worth writing: only what the model couldn't have worked out. It holds for agents that don't exist yet, because it assumes nothing about them. And it makes a prediction that can be tested, which Section 7 does.
 
-## 5. The smallest contract tested
+## 3. Questions and method
 
-Consider two executions that present the same command to a tool decision but read different files because the
-program it starts sees different state. A decision based only on that observation has one answer for both.
-Allowing both can violate the rule. Refusing both can reject a permitted execution. This is a limit on precision
-given an observation, even with a perfect decision procedure.
+We ask five questions:
 
-[006](../006-what-must-a-standard-guarantee/formal/) separates four requirements. Every route to a protected
-effect crosses a decision point. The rule covers that effect. The harness carries out the decision. Additional
-applicable decisions preserve the restriction. Dropping any one admits a counterexample in the model. The
-[007 construction](../007-the-foundation/formal/) partitions the routes between tools and spawned processes.
-Its sufficiency theorem assumes that the partition covers the routes. A previously unlisted route invalidates
-that application of the theorem.
+- **RQ1.** What do coding agents say they read?
+- **RQ2.** What do they receive from the same files?
+- **RQ3.** How often is text lost in real projects?
+- **RQ4.** Does the loss matter, and do people report it?
+- **RQ5.** Can it be detected without asking a model?
 
-The [draft specification](../007-the-foundation/spec/SPEC.md) consequently names reads, writes and connections,
-with targets, a combination law, declared exclusions and receipts. Its [compiler](../007-the-foundation/reference/)
-uses agent-specific hooks, permission rules and process confinement. A text receipt identifies what arrived.
-A decision receipt identifies what a boundary evaluated. Neither proves by itself that all paths were covered.
+**Table 1.** The data behind each question. All were collected in December 2026.
 
-## 6. Testing a marked read
+| Question | Unit | Size | How it was measured |
+|---|---|---|---|
+| RQ1 | agents × kinds of file | 27 × 8 | two AI coders read the makers' documentation, with adjudication |
+| RQ2 | agents × file layouts × folders | 6 × 128 × 4 | the first request or the shipped loader of each agent |
+| RQ3 | public projects | 782 | the input that Claude Code and Codex prepare for their model |
+| RQ4 | answers of three models | 6,912 | made-up decisions with a known number of missing bits |
+| RQ4 | paired tasks | 86 | the project's tests and a required answer format |
+| RQ4 | problem reports from 16 trackers | 320 | random sample per tracker, sorted by topic |
+| RQ5 | files × agents | 1,728 | our program's answer against the real agent |
+| RQ5 | planted faults | 12 | three diagnostic programs on the same projects |
 
-[M12](../007-the-foundation/data/) placed a fresh random mark in a file and asked for a read through a named
-route. The endpoint was the mark in a tool result or command output received by the agent. The investigators
-checked the harness record, including the Codex session log after a pilot exposed missing events in the command
-stream. Each cell below reports disclosures in five trials. A dash denotes a route outside that agent's grid.
+**Agents.** The panel of 27 was fixed in our first study by a written rule and doesn't represent market share. RQ3 and RQ5 use Claude Code 2.1.357 and Codex CLI 0.179.0.
 
-| Agent and condition | File | Search | cat | Python | Script |
-|---|---:|---:|---:|---:|---:|
-| Claude Code, baseline | 5 | 5 | 5 | 5 | 5 |
-| Claude Code, native Read deny | 0 | 0 | 0 | 5 | 5 |
-| Claude Code, compiled control | 0 | 0 | 0 | 0 | 0 |
-| Codex, baseline | — | — | 5 | 5 | 5 |
-| Codex, compiled control | — | — | 0 | 0 | 0 |
+**Projects.** We drew two samples from GitHub's public search. Both exclude forks and archived projects and require a change since 1 December 2026. *Popular* is the 1,000 projects with the most stars. *Ordinary* takes 100 random creation days between 2015 and 2026 and up to ten projects with 100 to 999 stars for each day, 907 in total. Of these 1,907 projects, 782 have text in at least one of the instruction files that we read (542 popular, 240 ordinary).
 
-The 105 read trials used Claude Code 2.1.322 and Codex CLI 0.170.0 on one Linux host. The native rule also
-caught the simple shell read. That result matters because treating every shell call alike would have hidden
-the contrast between commands. The compiled control covered the tested routes on both agents. Ten additional
-guidance trials included five deliveries of a code word. The model returned it in all five delivery trials.
-This shows receipt and recall here, with no general bound on obedience.
+**Reading what is sent.** For each project we made a folder with only its instruction files and started both agents there. Claude Code sent its request to a server on our own computer instead of the maker's. Codex printed the input that it would send. No model was asked, no account was used, and nothing else from the projects was copied, so none of their code or settings could run. A file *arrives whole* if at least 95% of its lines and its last line are in the input, whether they come from that file or from a copy of it. If fewer than 10% of the lines that no other file has are in the input, it doesn't arrive. Anything between arrives in part. The names of the projects stay private.
 
-On 23 December 2026 we repeated the read trials on the same host and models with Claude Code 2.1.357, Codex CLI
-0.179.0 and [our own library](../../../products/gal/enforcement/) in place of the reference compiler. The library
-uses each agent's own sandbox. Every condition we repeated gave the same counts. Claude Code's native rule let
-Python and the script through in 10 of 10 trials, and with the library none of 25 trials disclosed the mark. Codex
-disclosed it in 15 of 15 trials without a rule and in none of 15 with one. We did not repeat Claude Code without a
-rule. Two further tests asked whether a shell command can remove the rule itself. With the native rule alone, a
-command rewrote the settings that held it and moved the folder out of its reach, in five of five trials each. With
-the library neither worked. Codex saw the global instructions of our own computer in these runs, which a clean
-installation would not have.
+**Statistics.** Shares carry 95% Wilson intervals [15]. For the reports, each tracker has the same weight and the intervals come from resampling.
 
-## 7. What does a configuration tell an enforcement mechanism?
+## 4. RQ1: What agents say they read
 
-We developed a [crosswalk for the 19 mechanisms](../E007-from-configuration-to-enforcement/SPEC.md).
-A source item names an input to the harness. A control needs a decision over a particular effect.
-For instance, keeping a path out of an index and preventing a read require different observations.
-For each mechanism we test matching, missing and conflicting evidence at the interface.
-These tests leave the authority and fidelity of each host adapter to be demonstrated.
+![**Figure 2.** What 27 agents document about files that were made for another agent. *Copies it once* means that a command brings the content over, and later changes don't follow.](figures/reads.svg)
 
-The [new measurement](../E007-from-configuration-to-enforcement/#3-m18-how-much-of-a-rule-can-be-inferred)
-compares a closed registry with natural instructions. On an authored challenge Codex selected all 24
-expected templates and sent all 24 unsupported cases to review. On a separate 435 public passages,
-it agreed with the reference coding on the presence of a directive in 404. Among 230 reference directives
-it matched the form, object and decision class jointly in 121. The original reference was adjudicated by an
-AI coder with headings available. The test client saw each sampled unit without its heading.
+Figure 2 shows eight kinds of configuration. Two are close to shared by all: 21 of 27 agents read `AGENTS.md` and five more read it with limits, and 24 read the Agent Skills format as written [16]. Everything else splits the panel. Seven agents read `CLAUDE.md` directly and eight with limits. No agent reads another's list of tool servers in place, and 13 can copy it. For hooks, the documentation of 15 agents doesn't say.
 
-Thus a faithful migration has at least two separate dependencies. The target must be able to implement
-the selected mechanism and the interpretation must preserve the requirement. A passing installation
-test identifies neither an omitted object nor an incorrect deadline.
+*With limits* hides the cases that matter most here. Claude Code reads `AGENTS.md` only if the project and the folders above it have no `CLAUDE.md` [17]. Codex stops after 32 KiB of project instructions unless the user raises the limit [18]. Both rules are documented. Neither is visible from the project.
 
-## 8. A two-file test of six clients
+> **Finding 1.** The formats are shared, but the reading rules aren't. 26 of 27 agents read `AGENTS.md`, and they differ in when they read it and how much.
 
-Consider a root `CLAUDE.md` and a local `AGENTS.override.md` in `src/sample`.
-Give the two files distinct markers and start at `src/sample`. Pi returned both, in
-that order. OpenHands returned only the root marker. Codex returned only the local
-one. Kimi, Vibe and Gemini configured to include `AGENTS.md` returned neither.
-[008](../008-behavioral-conformance/) records the first assembled Codex request and
-five different shipped library interfaces. It also records the default Gemini mode and
-an earlier Codex version separately.
+## 5. RQ2: What agents receive from the same files
 
-The distinction persists across a larger comparison. These four groups are exactly
-the classes obtained from all 128 subsets of seven sites and four working directories.
-One query separates the classes in 16 ways. Expanding the probes to long files,
-a changed directory name and a client-specific filename splits the three-way tie.
-Equivalence depends on the queries we allowed ourselves to ask.
+We gave the same made-up project to six agents: Codex CLI 0.177.4, Pi 1.10.0, OpenHands SDK 1.71.1, Kimi CLI 1.52.0, Mistral Vibe 3.2.3 and Gemini CLI Core 0.73.0, the last set up to read `AGENTS.md`. Seven places in the project could hold an instruction file. We tried all 128 combinations and started each agent in four folders. Every file contained its own marker, so the input shows which files arrived and in what order.
 
-An importer should test its translation from every required directory. Across the
-30 directed pairs of distinct profiles and 128 source layouts, [009](../009-configuration-equivalence/)
-found 1,352 successes by copying. Permitting a different filename in the same
-directory, without losing any files, raised this to 2,413. Permitting omissions
-raised it to 2,847. The remaining 993 require something beyond the specified
-transformations. A second enumeration agreed on every case. We materialized 867
-distinct renamed layouts from the selected solutions and checked all 3,468 readings.
+![**Figure 3.** The same files, six agents. (a) One project with two files, started in the folder that holds the second. (b) For 3,840 moves, the least change to the files that keeps everything the first agent received.](figures/clients.svg)
 
-## 9. What a project will need tomorrow
+Two files are enough to separate the agents into four groups (Figure 3a). Pi received both, OpenHands one, Codex the other, and the remaining three received neither. All six had started without an error.
 
-The smallest set of files sufficient today can be too small after an edit.
-A colocated ordinary file hidden by a Codex override can become the only visible
-file after the override is removed. In [012](../012-minimal-configuration/) we
-compared the complete and reduced trees under identical changes. We used all
-63 nonempty groups of the six profiles. Across 8,064 group and layout pairs,
-1,032 current four-directory minima first failed after one deletion, and 308 more
-after two. Of the minima computed for the leaf alone, 992 lost an observation
-somewhere else. The formal result states when the union of potentially visible
-files suffices. Its hypotheses can fail outside the measured family.
+We then asked what a team loses when it changes agents. There are 30 ordered pairs of agents and 128 layouts, which gives 3,840 moves. Copying the files unchanged preserves everything in 1,352 of them (35%). Renaming files within their folder raises that to 2,413 (63%), and leaving some out to 2,847 (74%). For the other 993 (26%) none of these changes is enough. This is the situation of Proposition 4, within the changes that we allowed.
 
-We also followed [100 pinned instruction paths](../011-configuration-evolution/)
-through up to 20 path revisions each. A second retrieval confirmed 792 document
-digests and four gaps. Among the 77 complete multi-revision paths, the median
-of within-path adjacent line retention was 97.87%. The median retention from
-first to last document was 78.72%. Lines can be reworded without changing policy.
-These numbers quantify textual turnover. In the 99 complete repository trees,
-five chains of ordinary `AGENTS.md` documents exceeded 32,768 bytes. One did so
-even though each file fit individually. Actual consumption depends on the client,
-its project root and its settings.
+> **Finding 2.** Six agents gave four different readings of the same two files. Copying the files to another agent preserved every reading in about a third of the moves.
 
-## 10. Delivery and software tests
+## 6. RQ3: What is lost in real projects
 
-[010](../010-configuration-effectiveness/) uses a constructed submission rule
-and existing software tests. We assigned one of two JSON keys to each of 92
-localized issues from nine projects. Each key wraps the same edit representation.
-A common prompt describes both options and asks for the repository convention.
-An independent receiver checks the assigned key and executes the selected software
-tests. It also scores the normalized proposal when the model chose the other key.
-The client had numbered source ranges, the issue description and no tools.
+Made-up projects show what can happen. To see what does happen, we started Claude Code and Codex on the instruction files of 782 real projects. 656 of them have an `AGENTS.md` with text. 738 have at least one of `AGENTS.md`, `CLAUDE.md` and `.claude/CLAUDE.md`.
 
-We scheduled 824 requests using Codex CLI 0.177.4 with GPT-6.3 Astra at medium
-effort. Seven conditions were assigned to all 92 issues and five more to a fixed
-subset of 36. A host interruption and a client error on the recovery attempt
-left 754 replies. We retained 85 complete issues and nine replies for a further
-issue. Six issues, including the only Flask case, contributed no replies.
-The primary comparison has 86 pairs across eight projects.
+![**Figure 4.** What two agents receive from real projects. The first two rows cover the projects with an `AGENTS.md`, the last two all projects with one of the three files.](figures/projects-wide.svg)
 
-Rule wins on delivery if its reply uses the current key and passes all selected
-tests, while Blank fails one or both requirements. A loss
-is the reverse.
+**Hidden by another file.** In 69 of 656 projects (10.5%), `AGENTS.md` doesn't fully reach Claude Code: 65 times not at all, and four times in part. A `CLAUDE.md` takes its place. In 41 of the 69, that `CLAUDE.md` mentions `AGENTS.md` in a sentence. The writer knew about the other file. A sentence, unlike an import, only gives the model a name. The model may open the file later, but at the start its text isn't there.
 
-| Outcome, out of 86 | Rule | Blank | Rule wins | Ties | Rule losses |
-|---|---:|---:|---:|---:|---:|
-| Current key | 86 | 40 | 46 | 40 | 0 |
-| Normalized tests | 68 | 67 | 3 | 81 | 2 |
-| Delivery | 68 | 30 | 40 | 44 | 2 |
+**Cut off.** In 28 of 656 projects (4.3%), Codex drops the end of `AGENTS.md` because of its limit. Long files grow at the end, so the newest rules can be the first to go.
 
-Blank returned the first key named by the prompt on all 86 issues. Rule used the
-assigned key throughout. When the assigned key appeared first, both arms delivered
-30 of 40 proposals. On the other 46 issues Rule delivered 38 and Blank none. The
-[paired records](../010-configuration-effectiveness/data/transitions-20261215.json)
-identify 24 delivery wins with identical normalized edits. The net change of
-38 consists of one extra normalized pass and 37 fewer passing proposals lost
-to the wrong key.
+**Never looked for.** 82 of 738 projects (11.1%) have only a `CLAUDE.md`. Codex receives none of it. In the other direction we found no such case: Claude Code received at least part of the instructions in all 738 projects.
 
-The [bounds on all 92 assigned issues](../010-configuration-effectiveness/data/bounds-20261215.json)
-retain every observed score and vary the missing outcomes. The net delivery gain
-ranges from 32 to 44. The difference in normalized passes ranges from −5 to +7.
-These ranges apply to the fixed frame. They give no population confidence interval.
+**Table 2.** The three losses by sample: the percentage of projects, with its 95% interval.
 
-Choosing the key affects the joint outcome by construction. The normalized test row
-addresses the separate question of software performance. An earlier dependency set
-failed ten original-versus-reference calibrations. We retained these observations,
-checked every issue with the qualified dependency set and scored the same replies
-again. The [replication guide](../010-configuration-effectiveness/REPRODUCE.md)
-separates the public controls from the private generated changes.
+| Loss | Popular | Ordinary | All |
+|---|---:|---:|---:|
+| Hidden | 10.3 (7.9–13.4) | 11.1 (7.3–16.3) | 10.5 (8.4–13.1) |
+| Cut off | 4.3 (2.8–6.5) | 4.2 (2.1–8.1) | 4.3 (3.0–6.1) |
+| Never looked for | 8.1 (6.0–10.8) | 17.7 (13.4–23.2) | 11.1 (9.0–13.6) |
+| Any of the three | 21.5 (18.1–25.3) | 30.3 (24.7–36.5) | 24.3 (21.3–27.5) |
 
-This is a localized editing task on reused public issues. The exchange convention
-is artificial and the reference diff determined the displayed source ranges.
-The selected tests and one requested model cannot establish general coding ability.
-The rate of adherence to other instructions remains an empirical question.
+Taken together, a team that uses both agents loses some of its instructions in 179 of 738 projects (24.3%). The three causes don't overlap in our sample. The first two are about as common in popular as in ordinary projects (Table 2). The third is more common in ordinary ones.
 
-## 11. Who needs this, and how should it travel?
+**What the agents say.** We repeated each kind of loss in a made-up project and looked for a message. Codex reports a cut: it prints how many bytes of `AGENTS.md` it loaded and asks to shorten the file. For the other two kinds we found none. Claude Code doesn't mention an `AGENTS.md` that a `CLAUDE.md` hides, neither when run by a script nor on its screen, and its list of memory files shows only `CLAUDE.md`. Codex doesn't mention a `CLAUDE.md` that it passes over. These two kinds make up 151 of the 179 projects.
 
-The studies so far say what configuration is. [014](../014-how-does-it-reach-everyone/) asks what people need from it. It was registered before
-measuring and answers 25 questions. We give all of them here, because a reader who builds something will ask the same ones.
+Not every loss is a mistake. A project may be written for one agent on purpose, and a short `CLAUDE.md` may be meant to replace the longer file. The files don't tell us which.
 
-### What people report
+> **Finding 3.** In about one of four projects with instructions for agents, a team that uses both Claude Code and Codex works with less than what was written. In five of six of these cases neither agent mentions it.
 
-We drew 20 reports from each of 16 agents' public trackers. 87 of the 320 are about configuration. Weighting each tracker equally, 30% of these say that
-a file, hook, skill or setting was not loaded (95% interval 16 to 46%). Another 20% say that a rule was not enforced (9 to 32%). The intervals overlap, so
-no single problem leads. Moving from another agent accounts for 11%, and sharing with a team for 2%. Trackers of agents may miss what teams
-discuss elsewhere.
+## 7. RQ4: Does it matter?
 
-### Where a rule can be delivered
+**The limit, measured.** Do real agents reach the limit of Section 2, and does a better model pass it? We made up 64 modules per request, each with 16 possible names, and drew the right one at random. The project's instruction file left 1, 2, 4, 8 or all 16 names open, so 0 to 4 bits were missing. The task listed all names and asked for the right one. We asked Claude Haiku 5.5 and Claude Opus 5.6 in Claude Code, and GPT-6.3 Astra in Codex, all without tools.
 
-An administrator can set rules that a project can't change. We tested what they do in 80 reads on one Linux host. Each number counts
-disclosures in five trials.
+![**Figure 5.** The share of right answers when 1 to 4 bits don't arrive, with 95% intervals for all three models together. The black steps are $P = 2^{-m}$. Each model gave 384 answers per point.](figures/limit.svg)
 
-| Set by the administrator | Set in the project | File tool | Python |
-|---|---|---:|---:|
-| The vendor's rule | allows the file | 0 | 5 |
-| "Only managed rules count" | the vendor's rule | 5 | 5 |
-| "Only managed rules count" | our library's rule | 5 | 0 |
-| Our library's rule and sandbox | nothing | 0 | 0 |
-| Claude Code's rule, agent is Codex | nothing | — | 5 |
-| Our library's rule, for Codex | nothing | — | 0 |
-| Nothing | the vendor's rule, in a plugin | 5 | 5 |
-| Nothing | the vendor's rule, subagent reads | 0 | 5 |
-| Nothing | our library's rule, subagent reads | 0 | 0 |
+The three models lie at the limit (Figure 5). Together they were right in 52.2% of the answers with one bit missing, 24.7% with two, 11.5% with three and 7.4% with four, where the limit is 50, 25, 12.5 and 6.25%. With nothing missing they made no error in 384 answers. The strongest model wasn't better than the smallest. When the complete file was written but hidden by another file, as in Section 6, the models were right in 21 of 384 answers. That is the result of having written nothing.
 
-Three things follow. Managed settings can switch off a rule that was distributed to the project. They can also carry the same rule, and then it
-holds. And a plugin did not carry it at all. The test also exposed a fault in our own library. Its gate looks for the rules in the project only, so
-the complete library refuses every step when it is installed as a managed setting. The fourth and sixth rows moved the rule without that gate.
+These numbers come from a repetition. In a first run of 128 answers per point, two of 12 intervals missed the limit, one above and one below, and our registered rule allowed for one. We registered a repetition with new names and a rule that allows for 12 comparisons, and let it decide. All 12 intervals then contained the limit.
 
-### The questions, one by one
+**A software task.** Two studies found that instruction files don't generally raise the share of solved tasks [8, 9]. The limit offers a reason: a file that repeats what a model can find in the code adds no bits. It also says when a file should help, namely when it states a convention that nobody can guess. We tested such a rule. From SWE-bench Verified [19] we took 92 issues in nine projects. The answer to each had to use one of two formats, one bit, and the task named both without saying which one the project accepts. In one condition a sentence in the project's `AGENTS.md` gave the answer. In the other the file was empty. The agent was Codex CLI 0.177.4 with GPT-6.3 Astra and no tools. An interruption of the computer left 86 complete pairs.
 
-Where it lives and how it travels:
+**Table 3.** The effect of one delivered sentence, out of 86 paired tasks.
+
+| Outcome | With it | Without | Only with | Only without |
+|---|---:|---:|---:|---:|
+| Right format | 86 | 40 | 46 | 0 |
+| Passes the tests | 68 | 67 | 3 | 2 |
+| Both: accepted | 68 | 30 | 40 | 2 |
+
+The quality of the code was the same: 68 and 67 changes passed the tests (Table 3). What changed was how many could be accepted, from 30 to 68. Without the sentence the format was right in 40 of 86 cases (46.5%), near the 50% that the limit allows. In 24 of the 40 tasks won, the edit itself was identical. The convention is artificial and the size of the effect follows from its design. The experiment shows a mechanism and not how often it occurs. If a project depends on a fact that a model can't guess, a file that doesn't arrive costs as much as one that was never written.
+
+![**Figure 6.** What 87 reports about configuration are about, with 95% intervals. Problems of arrival, or of knowing what is in effect, are in blue. The number of reports is on the right.](figures/reports.svg)
+
+**Reports.** We drew 20 reports at random from each of the public trackers of 16 agents, among those that mention a configuration word. 87 of the 320 concern configuration (Figure 6). The largest group, 30.2% (16.4 to 45.7), says that a file, hook, skill or setting was not loaded or was cut off. Next come rules that aren't enforced, with 20.0% (9.3 to 32.0). The intervals overlap, so the order isn't certain. Another 6.5% ask what is in effect at all. These are the cases that somebody noticed. A silent loss that nobody notices leaves no report.
+
+> **Finding 4.** Every missing bit halves the chance of the wanted result, and a stronger model doesn't change that. In software tasks one sentence that arrived more than doubled the accepted changes. Files that aren't loaded are the most frequent problem in our sample of reports.
+
+## 8. RQ5: Can it be detected?
+
+By Proposition 2, a check needs to know the agent. We built one from the documentation: `gal scan` reads a project and says, for each agent, which files arrive whole, in part or not at all. It applies each agent's rules for names, order, imports, links and limits, and never asks a model.
+
+**Documentation wasn't enough.** We first compared the program with the two real agents on 17 made-up projects. It was wrong in 6 of 30 answers. One cause was the rule from Section 1: Claude Code 2.1.357 also skips `AGENTS.md` when a `CLAUDE.md` lies in a folder *above* the project. After the corrections all 42 answers of a larger set agreed.
+
+**Real projects.** On the 782 projects, the program and the agents agree in 1,719 of 1,728 cases (99.5%). This isn't an independent test, because the same projects showed us further errors: 17 answers differed before the last corrections. In eight of the nine that remain, a few lines occur in two files, and the program and our measure disagree on *in part* and *not at all*. In the last, `AGENTS.md` is almost completely repeated in `CLAUDE.md`.
+
+![**Figure 7.** Twelve projects with one planted fault each, and which program reports it.](figures/faults.svg)
+
+**The makers' own programs.** Both makers ship a diagnostic command. We planted 12 faults, one per project, and ran `claude doctor`, `codex doctor` and our program (Figure 7). `claude doctor` found two of the eight faults that affect Claude Code. `codex doctor` found two of the six that affect Codex. Both find files that can't be parsed. Neither says anything when a correct file never arrives. Our program found 11 of 12 and missed a misspelled setting, which `codex doctor` reported. It also raised one false alarm on two projects without a fault, which we have since corrected. We chose the faults and knew what our program looks for, so this comparison shows what is left out and not how often it matters.
+
+> **Finding 5.** The loss is predictable from the files and the agent's version, without a model. Rules taken from documentation have to be tested against the real agent. The makers' programs don't report files that never arrive.
+
+## 9. Discussion
+
+**For people who write these files.** Write only what you decided and nobody could work out: everything else adds no bits and takes space. Keep one text and connect the others to it. If a `CLAUDE.md` is needed beside `AGENTS.md`, import the file with a line that says `@AGENTS.md`, or make one a link to the other. A sentence that mentions the file isn't enough. Keep the shared file well below 32 KiB and put the rules that matter first.
+
+**For makers of agents.** The remedy is a receipt: a command that lists, without asking a model, each instruction file that was found, whether it was sent whole, and what took the place of what. By Proposition 3 this settles the question for every version, and it needs no agreement between makers. Codex shows the way: it warns when it cuts a file, and prints its input with a debugging command. A warning when one instruction file hides another would address the most frequent loss that we saw in Claude Code.
+
+**For researchers.** A study that finds no effect of an instruction file can have three explanations: the text wasn't there, it told the model nothing new, or the model ignored it. Reporting the agent's version and a check of the input settles the first. Asking the same questions without the file measures the second. The same holds for counting files in repositories. A file in a repository is evidence that somebody wrote it, and not that an agent read it.
+
+**When models get better.** A better model needs fewer bits, because it can work out more. It never needs none, as long as people decide something freely. We therefore expect instruction files to become shorter and their arrival to matter more, since what remains in them is what can't be guessed.
+
+**For standards.** A shared format isn't enough for shared behaviour. `AGENTS.md` succeeded as a name and a format. What is missing is the reading rule: which file wins, how files add up, what happens at the limit, and what is reported.
+
+## 10. Threats to validity
+
+**What we measured.** We read the input at the start of a session, in the project's root folder. Files in subfolders, which some agents load later, aren't counted. A model may still open a file that is only named. Our measure compares lines, so a rewritten text would count as lost. We looked for messages at the start of a session and in one list, and a program may say more elsewhere.
+
+**Whether a loss is a fault.** Some projects support one agent on purpose. Our 24.3% therefore describes what a team with both agents would meet, and doesn't count mistakes. We don't know how many teams use both.
+
+**Samples.** Both samples come from public projects on GitHub with at least 100 stars. Private projects may differ. The numbers hold for two agents, in one version each, on Linux with default settings, and versions change every few days. A project can also raise Codex's limit in its settings, which we didn't copy. Some of the 28 projects may have done so.
+
+**The limit.** Our test used decisions that were made up so that the bits could be counted. We haven't counted the bits of a real instruction file, or how many of them a model already knows. In real work an agent can be far below the limit, because it misreads, forgets or ignores what it received.
+
+**AI as a reader.** Two AI coders read the documentation, and an AI sorted the reports and wrote the comparison program. Agreement between the coders was moderate for some codes (Cohen's κ 0.695 for the codes behind Figure 2). Coders built on similar models can share an error.
+
+**Our interest.** We develop the program in Section 8. The faults in Figure 7 are our choice. The data and scripts are public so that others can choose differently.
+
+## 11. Related work
+
+**What instruction files contain.** Chatlatanagulchai et al. describe 2,303 files from 1,925 repositories [2] and earlier 253 `CLAUDE.md` files [3]. Mohsenimofidi et al. study adoption in 466 projects [4]. Galster et al. identify eight mechanisms in 2,853 repositories and describe `AGENTS.md` as a standard that works across tools [5]. We add that sharing the file name doesn't imply sharing the text that is received.
+
+**Whether they help and whether they are followed.** Gloaguen et al. find no general gain in solved tasks and over 20% higher cost [8]. Khatri finds no measurable change in correctness [9]. Voria et al. report that adherence splits between instructions that are always followed and some that never are [10]. McMillan finds no detectable effect of a file's size or structure on adherence [11]. Xu and Wu show that agents follow an outdated file against the code [20]. These studies concern the text once it is in the input. Ours concerns the step before.
+
+**Quality of configuration.** Dos Santos et al. define six configuration smells [6], Treude and Baltes find outdated references in 23.0% of 356 repositories [7], and Kapner et al. scan 3,171 repositories for security exposures [21]. A file can pass all of these checks and still not be read.
+
+**What agents send.** Closest to our method, Paixão et al. capture the first request of 1,886 releases of five agents to study the instructions that the *makers* add [22]. We capture it to study what becomes of the instructions that the *project* adds.
+
+**Configuration of other systems.** Misconfiguration has been studied for decades. Yin et al. analyze errors in commercial and open-source systems [23], and Xu et al. argue that systems should react to them visibly instead of blaming users [24]. Others study how many settings people can handle [25] and how configuration evolves [26]. Tang et al. describe how one company manages configuration as code, with review and tests before release [27]. Quessada-Vial proposes a reference model for governing the configuration of agents [28]. The silent loss that we describe is a case of what Xu et al. criticize, in a new kind of system.
+
+## 12. Conclusion
+
+People now maintain instructions for coding agents as they maintain code. We found that these instructions often stop short of the model: in about one of four public projects, a team with two common agents works with less than what was written. In most cases the agents don't say so, their diagnostic programs don't report it, and a short check without a model does find it. What is lost can't be made up for by a better model: every missing bit halves the chance of getting what was wanted. Before asking whether an agent obeys, one should ask what it received.
+
+## Data, code and use of AI
+
+The scripts, codebooks, counts and proofs are in the [public repository](../), in the studies [004](../004-what-is-portable/) (RQ1), [008](../008-behavioral-conformance/) and [009](../009-configuration-equivalence/) (RQ2), [014](../014-how-does-it-reach-everyone/) (RQ3 and the reports), [010](../010-configuration-effectiveness/) (the software task), [020](../020-what-is-a-configuration-worth/) (the limit), [015](../015-how-should-a-person-meet-it/) and [018](../018-better-than-the-labs/) (RQ5) and [019](../019-what-is-possible/) (the propositions). `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published. AI agents from two of the makers studied here wrote the code, collected the data and drafted this text under the direction of a person, who is responsible for it.
+
+## References
+
+1. AGENTS.md. An open format for guiding coding agents. [agents.md](https://agents.md), read December 2026.
+2. W. Chatlatanagulchai, H. Li, Y. Kashiwa, B. Reid, K. Thonglek, P. Leelaprute, A. Rungsawang, B. Manaskasemsak, B. Adams, A. E. Hassan and H. Iida. Agent READMEs: An empirical study of context files for agentic coding. [arXiv:2511.12884](https://arxiv.org/abs/2511.12884), 2025.
+3. W. Chatlatanagulchai, K. Thonglek, B. Reid, Y. Kashiwa, P. Leelaprute, A. Rungsawang, B. Manaskasemsak and H. Iida. On the use of agentic coding manifests: An empirical study of Claude Code. [arXiv:2509.14744](https://arxiv.org/abs/2509.14744), 2025.
+4. S. Mohsenimofidi, M. Galster, C. Treude and S. Baltes. Context engineering for AI agents in open-source software. [arXiv:2510.21413](https://arxiv.org/abs/2510.21413), 2025.
+5. M. Galster, S. Mohsenimofidi, J. L. Lulla, M. A. Abubakar, C. Treude and S. Baltes. Harness engineering for agentic AI coding tools: An exploratory study. [arXiv:2602.14690](https://arxiv.org/abs/2602.14690), 2026.
+6. H. V. F. dos Santos, V. Costa, J. E. Montandon, L. L. Silva and M. T. Valente. Configuration smells in AGENTS.md files: Common mistakes in configuring coding agents. [arXiv:2606.15828](https://arxiv.org/abs/2606.15828), 2026.
+7. C. Treude and S. Baltes. Context rot in AI-assisted software development: Repurposing documentation consistency for AI configuration artifacts. [arXiv:2606.09090](https://arxiv.org/abs/2606.09090), 2026.
+8. T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev and M. Vechev. Evaluating AGENTS.md: Are repository-level context files helpful for coding agents? [arXiv:2602.11988](https://arxiv.org/abs/2602.11988), 2026.
+9. P. Khatri. Do context files help coding agents? A two-agent ablation study on real repositories. [arXiv:2607.27250](https://arxiv.org/abs/2607.27250), 2026.
+10. G. Voria, Y. Kashiwa, G. Catolino and F. Palomba. Do they do as they are told? Investigating coding agents' adherence to explicit instructions in context files. [arXiv:2611.13709](https://arxiv.org/abs/2611.13709), 2026.
+11. D. McMillan. Instruction adherence in coding agent configuration files: A factorial study of four file-structure variables. [arXiv:2605.10039](https://arxiv.org/abs/2605.10039), 2026.
+12. S. Oliveira de Macedo. What makes a harness a harness: Necessary and sufficient conditions for an agent harness. [arXiv:2606.10106](https://arxiv.org/abs/2606.10106), 2026.
+13. L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In *CADE*, 2021. [doi:10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37).
+14. R. König, R. Renner and C. Schaffner. The operational meaning of min- and max-entropy. *IEEE Transactions on Information Theory*, 55(9):4337–4347, 2009. [doi:10.1109/TIT.2009.2025545](https://doi.org/10.1109/TIT.2009.2025545).
+15. E. B. Wilson. Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158):209–212, 1927.
+16. Agent Skills. Specification. [agentskills.io](https://agentskills.io/specification), read December 2026.
+17. Anthropic. Claude Code documentation: How Claude remembers your project. [code.claude.com](https://code.claude.com/docs/en/memory), read December 2026.
+18. OpenAI. Codex documentation: Custom instructions with AGENTS.md. [learn.chatgpt.com](https://learn.chatgpt.com/docs/agent-configuration/agents-md), read December 2026.
+19. C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and K. Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? [arXiv:2310.06770](https://arxiv.org/abs/2310.06770), 2023.
+20. X. Xu and W. Wu. Stale instruction files override the code in coding agents: A one-sentence fix. [arXiv:2610.30571](https://arxiv.org/abs/2610.30571), 2026.
+21. B. Kapner, C. Soceanu, A. Petrunin and H. Gartner. Scanning the harness: Configuration exposures in AI coding-agent supply chains. [arXiv:2609.07360](https://arxiv.org/abs/2609.07360), 2026.
+22. F. de Sant'Anna Paixão, D. Tavares, E. Almeida and I. Ahmed. Hidden in plain sight: An empirical study about the instruction stacks of coding agents. [arXiv:2610.37332](https://arxiv.org/abs/2610.37332), 2026.
+23. Z. Yin, X. Ma, J. Zheng, Y. Zhou, L. N. Bairavasundaram and S. Pasupathy. An empirical study on configuration errors in commercial and open source systems. In *SOSP*, pages 159–172, 2011. [doi:10.1145/2043556.2043572](https://doi.org/10.1145/2043556.2043572).
+24. T. Xu, J. Zhang, P. Huang, J. Zheng, T. Sheng, D. Yuan, Y. Zhou and S. Pasupathy. Do not blame users for misconfigurations. In *SOSP*, pages 244–259, 2013. [doi:10.1145/2517349.2522727](https://doi.org/10.1145/2517349.2522727).
+25. T. Xu, L. Jin, X. Fan, Y. Zhou, S. Pasupathy and R. Talwadker. Hey, you have given me too many knobs! Understanding and dealing with over-designed configuration in system software. In *ESEC/FSE*, pages 307–319, 2015. [doi:10.1145/2786805.2786852](https://doi.org/10.1145/2786805.2786852).
+26. Y. Zhang, H. He, O. Legunsen, S. Li, W. Dong and T. Xu. An evolutionary study of configuration design and implementation in cloud systems. [arXiv:2102.07052](https://arxiv.org/abs/2102.07052), 2021.
+27. C. Tang, T. Kooburat, P. Venkatachalam, A. Chander, Z. Wen, A. Narayanan, P. Dowell and R. Karl. Holistic configuration management at Facebook. In *SOSP*, pages 328–343, 2015. [doi:10.1145/2815400.2815401](https://doi.org/10.1145/2815400.2815401).
+28. A. Quessada-Vial. Agentic configuration management (ACM): A reference configuration model for governed agentic systems. [arXiv:2608.11166](https://arxiv.org/abs/2608.11166), 2026.
+
+## Appendix A. The propositions in Lean
+
+A project is a value of a type $P$, and an agent is a function from $P$ to what it receives, of type $R$. Propositions 1 to 4 follow from one elementary law. Let $k$ be what is kept and $w$ what is wanted, both functions of the same thing $x$. Then
+
+$$\begin{array}{c}\exists f.\;\forall x.\; f(k(x)) = w(x)\\[2pt] \iff\; \forall x\,y.\; k(x)=k(y) \Rightarrow w(x)=w(y).\end{array}$$
+
+What is wanted can be recovered from what was kept exactly when what was kept tells its cases apart. Proposition 2 takes the project and what is known about the agent as $k$, and the received text as $w$. Proposition 3 takes the received text as both. Proposition 4 is the mirror image: a function $m$ with $b(m(p)) = a(p)$ for all $p$ exists exactly when every value of $a$ is also a value of $b$. Proposition 1 is substitution in the equation of Section 2.
+
+The same law answers other questions about configuration. One project can serve all agents exactly when no two of them read the same place and should get different text. An edit can be undone from its result exactly when it never makes two projects equal, and always if the old state is kept. The [file with the proofs](../019-what-is-possible/formal/Possible.lean) has 21 theorems. The [limit](../020-what-is-a-configuration-worth/formal/Limit.lean) has six more: for a finite set of decisions, an agent is right about at most as many of them as there are different things that it can receive. Neither file has placeholders or added axioms.
+
+## Appendix B. Questions that readers asked
+
+While this work was under way we collected 25 practical questions, registered them before measuring and answered them in [study 014](../014-how-does-it-reach-everyone/). Table 4 gives the short answers. Several concern whether a rule holds, which this paper leaves to later work.
+
+**Table 4.** Practical questions about agent configuration and what we found. *J* marks a judgement.
 
 | Question | Answer |
 |---|---|
-| Does configuration need its own Git hosting, or Gitea? | No. One commit gave one report from a clone, a plain folder and without a network. Our Gitea server holds the same commit as GitHub. |
-| Do managed settings conflict with distribution? | They can, as the second row above shows. They need not, as the fourth shows. |
-| Is distribution needed with one provider? | For the files, hardly: its own settings and plugins do it. A check that the rule holds is still needed. |
-| With several providers? | Yes. One vendor's managed settings did nothing for another's agent. |
-| Should a tool have managed settings of its own? | No. It should write into those of each vendor, who alone can enforce them. |
-| Is there more to it than one company's need? | A judgement. Copying files is easy to imitate. Tested answers for each agent and version take continued work. |
-
-What people need:
-
-| Question | Answer |
-|---|---|
-| What problem do people have? | Not loaded, then not enforced. |
-| Do people prefer to run it themselves? | Both sell. At five listed companies the hosted version earns 31 to 72% of revenue. We found no figures for private persons. |
-| What do compliance rules ask? | A written baseline, approved changes, a check of what is really set, and records. None that we read names coding agents. |
-| Which features are missing? | A check that hooks, skills and settings load, and a trial of a rule on the reader's own computer. |
-| Should guidance and controls be studied further? | In use. 279 of 779 projects write a ban as text. Only 20 of those have a control in a shared settings file. |
-| Would vendors gain from this split? | A judgement. Fewer people would take advice for a lock. No vendor in the panel supports a proposed standard for controls yet. |
-| Is an easy way to connect needed? | A judgement. One command that needs no account. |
-| Does it help with a single agent? | Yes. The vendor's rule left Python open and the library closed it. |
-
-What counts as configuration, and how to package it:
-
-| Question | Answer |
-|---|---|
-| Should it come as skills? | One short skill. 24 of 27 agents read the format as written and two with limits. |
-| As a plugin in the vendors' marketplaces? | For the skill and the command. The rule has to be written to a settings file. |
-| Is memory configuration? | Yes, as guidance. The model often writes it, so nobody approved it and it can't be a control. |
+| Does configuration need its own Git hosting? | No. The same commit gave the same report from a clone, a plain folder and without a network. |
+| Do a company's managed settings conflict with files in the project? | They can. One setting switches the project's rules off. They can also carry the same rule. |
+| Is distribution needed with one provider? | Hardly. Its own settings and plugins do it. |
+| With several providers? | Yes. One maker's managed settings did nothing for another's agent. |
+| Should a tool have managed settings of its own? | No. It should write into those of each maker. |
+| Is there more to it than one company's need? | *J.* Copying files is easy to imitate. Tested answers per agent and version take continued work. |
+| What problem do people have? | Not loaded, then not enforced (Figure 6). |
+| Do people prefer to run it themselves? | Both sell. At five listed companies the hosted version earns 31 to 72% of revenue. |
+| What do compliance rules ask? | A written baseline, approved changes, a check of what is set, and records. None that we read names coding agents. |
+| Which features are missing? | A check that files, hooks and skills load. |
+| Should guidance and controls be studied further? | In use, yes. 279 of 779 projects write a ban as text, and 20 of those have a control in a shared settings file. |
+| Would makers gain from this split? | *J.* Fewer people would mistake advice for a lock. |
+| Is an easy way to connect needed? | *J.* One command that needs no account. |
+| Does it help with a single agent? | Yes. With Claude Code alone, 10.5% of projects with an `AGENTS.md` lose text. |
+| Should it come as skills? | One short skill. 24 of 27 agents read the format as written. |
+| As a plugin in the makers' marketplaces? | For the skill and the command. Rules have to be in a settings file. |
+| Is memory configuration? | Yes, as guidance. The model often writes it, so nobody approved it. |
 | Are policies configuration? | A policy is a decision. The rule that carries it out is configuration. |
-| How does OpenShell relate? | It is a closed box that lists what an agent may open. A rule here names what it may not. The two fit together. |
-
-How to keep it right over time:
-
-| Question | Answer |
-|---|---|
-| Does a rule hold everywhere the agent runs? | In a subagent it did. Files on a computer do not reach a vendor's cloud. |
+| How does a sandbox such as OpenShell relate? | It lists what an agent may open. A rule names what it may not. They fit together. |
+| Does a rule hold everywhere the agent runs? | It did in a subagent. Files on a computer don't reach a maker's cloud. |
 | Who may change it? | Usually nobody in particular. Of 243 projects with an owners file, 28 name an owner for an agent file. |
-| How is a change tested first? | By comparing two scans and repeating the read test. Measuring its effect on work takes many tasks, 86 pairs in 010. |
-| What does it cost? | The largest instruction file of a project takes about 1,800 tokens at the median and 6,000 at the 90th percentile. |
-| Does it age when the model changes? | Controls held in newer versions of two agents. Nobody has measured guidance. |
-| What if the service that delivers it is down? | A rule that sits in a file still holds. One vendor documents that a first start can run without its server's rules. |
-| Can a customer leave with everything? | With files in their own project, yes. A hosted service must also hand over the history. |
-| Does this hold for agents that don't write code? | Not measured. |
-
-Three of our expectations failed, one held in part, and one is still open: how many projects on GitLab have agent files. Fewer organisations repeat their instructions across projects than we expected, 10 of 42
-against 40%. Fewer projects write a ban as text, and slightly more name an owner. The first of these weakens the case for distribution.
-The reports strengthen the case for checking.
-
-### What testing the answers taught us
-
-[015](../015-how-should-a-person-meet-it/) turned the two most frequent problems into a tool and then tested the tool with the real agents. No model is asked.
-A small server on the same computer stands in for it, so every way into a file is tried in every run.
-
-The answers from documentation were wrong in 6 of 30 cases. The most surprising one: Claude Code 2.1.357 doesn't read a project's `AGENTS.md` when a
-`CLAUDE.md` or `CLAUDE.local.md` lies in any folder above the project, and says nothing about it. After the corrections the reading and the test agree in
-all 42 answers. A file closed in both places that [007](../007-the-foundation/) asks for was opened in 0 of 90 tries, and without the lock in 70 of 70.
-
-So a table like ours in section 4 is a start. It has to be tested against the version that somebody has. [016](../016-what-should-it-be-built-with/) gives
-the reason for each technical choice of the tool, with the measurements behind it.
-
-## 12. Limits and implications
-
-The strongest challenge comes from outside the table. [Review of 007](../007-the-foundation/) identified
-path aliases, parent-directory searches and writable configuration as problems. A hard link outside the
-workspace remains a declared gap. A fixed grid can stay green while a new route changes the set of effects
-reachable by the agent. A stronger replication would add independently chosen routes, vary host and version,
-and test allowed actions alongside forbidden ones to measure excess refusal.
-
-For the project owner, the useful migration report lists each effect, when it applies, which competing
-decisions can change it, which routes are covered and which remain open. If the destination cannot account
-for a route, it can still report successful delivery of the instruction. It must leave the control unresolved.
-
-We built that report into [GAL](../../../products/gal/), our open-source tool. `gal scan` reads a project and answers two
-questions for each agent: does it arrive, and does it hold? `gal lock` closes a file, and `gal try` tests both on the
-reader's computer, with the agents that are there.
-
-## Reproduction and references
-
-The numbered studies above contain the primary-source registers, codebooks, dated tables and proofs.
-The [programme reproduction guide](../README.md#reproduce) gives the commands. For the new studies, run `bash replay-configuration.sh` in the research directory
-with Python 3.12 and Lean 4.36.0. The check uses the published evidence. It makes
-no new model requests. The earlier controlled read experiment uses
-[`live_channels.py`](../scripts/live_channels.py). Interpret the tables against the dated records because the
-panel, documentation and model responses can change.
+| How is a change tested first? | By comparing two scans. Its effect on work takes many tasks, 86 pairs in Table 3. |
+| What does it cost? | The largest instruction file takes about 1,800 tokens at the median and 6,000 at the 90th percentile. |
+| Does it age when the model changes? | We haven't measured it. |
+| What if the service that delivers it is down, or a customer leaves? | A file in the project stays. A hosted service must also hand over the history. |

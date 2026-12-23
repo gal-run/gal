@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 177.2" role="img" aria-label="Which program finds which planted fault." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="242" height="177.2" fill="#ffffff"/>
+<text x="164.00" y="7.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">claude</text>
+<text x="164.00" y="14.50" font-size="6.7" fill="#5f5f5f" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">doctor</text>
+<text x="196.00" y="7.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">codex</text>
+<text x="196.00" y="14.50" font-size="6.7" fill="#5f5f5f" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">doctor</text>
+<text x="228.00" y="7.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">gal</text>
+<text x="228.00" y="14.50" font-size="6.7" fill="#5f5f5f" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace">scan</text>
+<line x1="0.00" y1="18.00" x2="242.00" y2="18.00" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="26.20" font-size="7.1" fill="#191919" text-anchor="start">Settings file with a syntax error</text>
+<rect x="160.60" y="20.40" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<rect x="224.60" y="20.40" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="29.60" x2="242.00" y2="29.60" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="37.80" font-size="7.1" fill="#191919" text-anchor="start">Codex settings with a syntax error</text>
+<rect x="192.60" y="32.00" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<rect x="224.60" y="32.00" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="41.20" x2="242.00" y2="41.20" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="49.40" font-size="7.1" fill="#191919" text-anchor="start">Tool servers with a syntax error</text>
+<rect x="160.60" y="43.60" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<rect x="224.60" y="43.60" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="52.80" x2="242.00" y2="52.80" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="61.00" font-size="7.1" fill="#191919" text-anchor="start">Skill without a description</text>
+<rect x="160.90" y="55.50" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="192.90" y="55.50" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="55.20" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="64.40" x2="242.00" y2="64.40" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="72.60" font-size="7.1" fill="#191919" text-anchor="start">Imported file is missing</text>
+<rect x="160.90" y="67.10" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="66.80" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="76.00" x2="242.00" y2="76.00" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="84.20" font-size="7.1" fill="#191919" text-anchor="start">Hook starts a missing program</text>
+<rect x="160.90" y="78.70" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="78.40" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="87.60" x2="242.00" y2="87.60" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="95.80" font-size="7.1" fill="#191919" text-anchor="start">CLAUDE.md hides AGENTS.md</text>
+<rect x="160.90" y="90.30" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="90.00" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="99.20" x2="242.00" y2="99.20" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="107.40" font-size="7.1" fill="#191919" text-anchor="start">CLAUDE.md in the folder above hides it</text>
+<rect x="160.90" y="101.90" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="101.60" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="110.80" x2="242.00" y2="110.80" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="119.00" font-size="7.1" fill="#191919" text-anchor="start">Empty override file hides AGENTS.md</text>
+<rect x="192.90" y="113.50" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="113.20" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="122.40" x2="242.00" y2="122.40" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="130.60" font-size="7.1" fill="#191919" text-anchor="start">AGENTS.md is too long</text>
+<rect x="192.90" y="125.10" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="124.80" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="134.00" x2="242.00" y2="134.00" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="142.20" font-size="7.1" fill="#191919" text-anchor="start">Codex reads none of the files</text>
+<rect x="192.90" y="136.70" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="224.60" y="136.40" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<line x1="0.00" y1="145.60" x2="242.00" y2="145.60" stroke="#c9c9c9" stroke-width="0.35"/>
+<text x="0.00" y="153.80" font-size="7.1" fill="#191919" text-anchor="start">Setting with a misspelled name</text>
+<rect x="160.90" y="148.30" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="192.60" y="148.00" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<rect x="224.90" y="148.30" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="0.00" y="164.20" width="6.80" height="6.80" rx="0" fill="#2a5d9f"/>
+<text x="10.00" y="170.00" font-size="6.8" fill="#5f5f5f" text-anchor="start">found</text>
+<rect x="40.30" y="164.50" width="6.20" height="6.20" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<text x="50.00" y="170.00" font-size="6.8" fill="#5f5f5f" text-anchor="start">not found</text>
+<text x="92.00" y="170.00" font-size="6.8" fill="#5f5f5f" text-anchor="start">empty: does not affect that agent</text>
+</svg>

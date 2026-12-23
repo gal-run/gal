@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 160" role="img" aria-label="What 87 reports about configuration say." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="242" height="160" fill="#ffffff"/>
+<line x1="104.00" y1="4.00" x2="104.00" y2="130.00" stroke="#5f5f5f" stroke-width="0.4"/>
+<text x="104.00" y="139.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">0%</text>
+<line x1="126.40" y1="4.00" x2="126.40" y2="130.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="126.40" y="139.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">10%</text>
+<line x1="148.80" y1="4.00" x2="148.80" y2="130.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="148.80" y="139.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">20%</text>
+<line x1="171.20" y1="4.00" x2="171.20" y2="130.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="171.20" y="139.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">30%</text>
+<line x1="193.60" y1="4.00" x2="193.60" y2="130.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="193.60" y="139.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">40%</text>
+<line x1="216.00" y1="4.00" x2="216.00" y2="130.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="216.00" y="139.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">50%</text>
+<text x="96.00" y="13.50" font-size="7.2" fill="#191919" text-anchor="end" font-weight="600">Not loaded, or cut off</text>
+<line x1="140.74" y1="11.00" x2="206.37" y2="11.00" stroke="#2a5d9f" stroke-width="1.2"/>
+<circle cx="171.65" cy="11.00" r="2.8" fill="#2a5d9f"/>
+<text x="242.00" y="13.50" font-size="7" fill="#5f5f5f" text-anchor="end">23</text>
+<text x="96.00" y="27.50" font-size="7.2" fill="#191919" text-anchor="end">A rule is not enforced</text>
+<line x1="124.83" y1="25.00" x2="175.68" y2="25.00" stroke="#8c8c8c" stroke-width="1.2"/>
+<circle cx="148.80" cy="25.00" r="2.8" fill="#8c8c8c"/>
+<text x="242.00" y="27.50" font-size="7" fill="#5f5f5f" text-anchor="end">18</text>
+<text x="96.00" y="41.50" font-size="7.2" fill="#191919" text-anchor="end">Something else</text>
+<line x1="116.99" y1="39.00" x2="159.78" y2="39.00" stroke="#8c8c8c" stroke-width="1.2"/>
+<circle cx="136.03" cy="39.00" r="2.8" fill="#8c8c8c"/>
+<text x="242.00" y="41.50" font-size="7" fill="#5f5f5f" text-anchor="end">13</text>
+<text x="96.00" y="55.50" font-size="7.2" fill="#191919" text-anchor="end" font-weight="600">Moving between agents</text>
+<line x1="109.38" y1="53.00" x2="154.40" y2="53.00" stroke="#2a5d9f" stroke-width="1.2"/>
+<circle cx="129.09" cy="53.00" r="2.8" fill="#2a5d9f"/>
+<text x="242.00" y="55.50" font-size="7" fill="#5f5f5f" text-anchor="end">10</text>
+<text x="96.00" y="69.50" font-size="7.2" fill="#191919" text-anchor="end" font-weight="600">What is in effect?</text>
+<line x1="104.00" y1="67.00" x2="138.94" y2="67.00" stroke="#2a5d9f" stroke-width="1.2"/>
+<circle cx="118.56" cy="67.00" r="2.8" fill="#2a5d9f"/>
+<text x="242.00" y="69.50" font-size="7" fill="#5f5f5f" text-anchor="end">6</text>
+<text x="96.00" y="83.50" font-size="7.2" fill="#191919" text-anchor="end">The model ignores it</text>
+<line x1="105.34" y1="81.00" x2="133.79" y2="81.00" stroke="#8c8c8c" stroke-width="1.2"/>
+<circle cx="117.22" cy="81.00" r="2.8" fill="#8c8c8c"/>
+<text x="242.00" y="83.50" font-size="7" fill="#5f5f5f" text-anchor="end">7</text>
+<text x="96.00" y="97.50" font-size="7.2" fill="#191919" text-anchor="end">Keeping it up to date</text>
+<line x1="104.00" y1="95.00" x2="133.12" y2="95.00" stroke="#8c8c8c" stroke-width="1.2"/>
+<circle cx="116.10" cy="95.00" r="2.8" fill="#8c8c8c"/>
+<text x="242.00" y="97.50" font-size="7" fill="#5f5f5f" text-anchor="end">4</text>
+<text x="96.00" y="111.50" font-size="7.2" fill="#191919" text-anchor="end">How to write it</text>
+<line x1="104.00" y1="109.00" x2="130.88" y2="109.00" stroke="#8c8c8c" stroke-width="1.2"/>
+<circle cx="114.53" cy="109.00" r="2.8" fill="#8c8c8c"/>
+<text x="242.00" y="111.50" font-size="7" fill="#5f5f5f" text-anchor="end">4</text>
+<text x="96.00" y="125.50" font-size="7.2" fill="#191919" text-anchor="end">Sharing with a team</text>
+<line x1="104.00" y1="123.00" x2="116.99" y2="123.00" stroke="#8c8c8c" stroke-width="1.2"/>
+<circle cx="107.81" cy="123.00" r="2.8" fill="#8c8c8c"/>
+<text x="242.00" y="125.50" font-size="7" fill="#5f5f5f" text-anchor="end">2</text>
+<text x="121.00" y="151.00" font-size="6.7" fill="#5f5f5f" text-anchor="middle">share of the reports (every tracker weighs the same) and their number</text>
+</svg>

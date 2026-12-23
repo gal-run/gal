@@ -1,0 +1,163 @@
+#!/usr/bin/env python3
+"""Draws the figures of configuration.md from the studies' data: figures/NAME.svg for the page, figures/NAME.tex for the PDF. Python only.
+
+    python3 papers/figures.py
+"""
+import json, math, pathlib
+HERE = pathlib.Path(__file__).resolve().parent; STUDIES = HERE.parent; OUT = HERE / "figures"
+load = lambda path: json.loads((STUDIES / path).read_text())
+BLUE, PALE, AMBER, RED, INK, SOFT, RULE = "#2a5d9f", "#a9c3e4", "#e69f00", "#b2182b", "#191919", "#5f5f5f", "#c9c9c9"
+COLUMN, PAGE = 242, 504  # points
+
+
+class Drawing:
+    """The same shapes twice, once as SVG and once for LaTeX. y grows downwards."""
+    def __init__(self, name, width, height, about):
+        self.name, self.w, self.h, self.about, self.svg, self.tex = name, width, height, about, [], []
+
+    def _tex(self, options, path): self.tex.append(rf"\path[{options}] {path};")
+    @staticmethod
+    def _colour(c): return "{rgb,255:red,%d;green,%d;blue,%d}" % tuple(int(c[i:i + 2], 16) for i in (1, 3, 5))
+
+    def rect(self, x, y, w, h, fill=None, line=None, r=0, width=.6):
+        self.svg.append(f'<rect x="{x:.2f}" y="{y:.2f}" width="{w:.2f}" height="{h:.2f}" rx="{r}" fill="{fill or "none"}"' + (f' stroke="{line}" stroke-width="{width}"' if line else "") + "/>")
+        self._tex(",".join(filter(None, [f"fill={self._colour(fill)}" if fill else "", f"draw={self._colour(line)},line width={width}pt" if line else "", f"rounded corners={r}pt" if r else ""])), f"({x:.2f},{-y:.2f}) rectangle ({x + w:.2f},{-y - h:.2f})")
+
+    def shape(self, points, fill):
+        self.svg.append(f'<polygon points="{" ".join(f"{x:.2f},{y:.2f}" for x, y in points)}" fill="{fill}"/>'); self._tex(f"fill={self._colour(fill)}", " -- ".join(f"({x:.2f},{-y:.2f})" for x, y in points) + " -- cycle")
+
+    def dot(self, x, y, r, fill):
+        self.svg.append(f'<circle cx="{x:.2f}" cy="{y:.2f}" r="{r}" fill="{fill}"/>'); self._tex(f"fill={self._colour(fill)}", f"({x:.2f},{-y:.2f}) circle ({r}pt)")
+
+    def line(self, x1, y1, x2, y2, colour=RULE, width=.6):
+        self.svg.append(f'<line x1="{x1:.2f}" y1="{y1:.2f}" x2="{x2:.2f}" y2="{y2:.2f}" stroke="{colour}" stroke-width="{width}"/>'); self._tex(f"draw={self._colour(colour)},line width={width}pt", f"({x1:.2f},{-y1:.2f}) -- ({x2:.2f},{-y2:.2f})")
+
+    def text(self, x, y, words, size=7.5, colour=INK, at="start", bold=False, code=False, turn=0):
+        """y is the line on which the letters stand."""
+        plain = words.replace("&", "&amp;").replace("<", "&lt;")
+        self.svg.append(f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{colour}" text-anchor="{at}"' + (' font-weight="600"' if bold else "") + (' font-family="ui-monospace, Menlo, Consolas, monospace"' if code else "") + (f' transform="rotate({-turn} {x:.2f} {y:.2f})"' if turn else "") + f">{plain}</text>")
+        for a, b in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("−", "$-$")): words = words.replace(a, b)
+        anchor = {"start": "base west", "middle": "base", "end": "base east"}[at]; font = rf"\fontsize{{{size}}}{{{size + 1}}}\selectfont" + (r"\bfseries" if bold else "") + (r"\ttfamily" if code else r"\sffamily")
+        self.tex.append(rf"\node[anchor={anchor},inner sep=0pt,text={self._colour(colour)}{f',rotate={turn}' if turn else ''}] at ({x:.2f},{-y:.2f}) {{{font} {words}}};")
+
+    def save(self):
+        (OUT / f"{self.name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.about}" font-family="Inter, Helvetica, Arial, sans-serif">\n<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>\n' + "\n".join(self.svg) + "\n</svg>\n")
+        (OUT / f"{self.name}.tex").write_text("\\begin{tikzpicture}[x=1pt,y=1pt]\n" + rf"\useasboundingbox (0,0) rectangle ({self.w},{-self.h});" + "\n" + "\n".join(self.tex) + "\n\\end{tikzpicture}\n")
+
+
+def steps(real):
+    d = Drawing("steps-wide", PAGE, 128, "Four steps from a written file to an agent that acts on it. This paper measures the two in the middle.")
+    lost, cut = real["AGENTS.md doesn't reach Claude Code whole"]["percent"], real["AGENTS.md doesn't reach Codex whole"]["percent"]
+    boxes = [("1  Written", ["A person writes a file", "for the agent."], ["The text is stale, too long", "or contradicts itself."], "earlier work"), ("2  Found", ["The agent looks for names", "it knows, in its own order."], ["Another file hides it:", f"{lost}% in Claude Code."], None),
+             ("3  Sent", ["The text goes to the model,", "up to a limit."], ["The end is cut off:", f"{cut}% in Codex."], None), ("4  Acted on", ["The model follows it, or a", "control enforces it."], ["The model ignores it, or a", "command gets around it."], "other work")]
+    w, gap = 114, 16; d.rect(w + gap - 7, 0, 2 * w + gap + 14, 128, "#eef3fa", None, 4); d.text(2 * w + 1.5 * gap, 11, "This paper: does it arrive?", 8, BLUE, "middle", True)
+    for i, (title, does, wrong, whose) in enumerate(boxes):
+        x = i * (w + gap); ours = whose is None; d.rect(x, 18, w, 46, "#ffffff", BLUE if ours else RULE, 3, .9); d.text(x + 7, 31, title, 8.5, BLUE if ours else INK, bold=True)
+        for k, l in enumerate(does): d.text(x + 7, 43 + 10 * k, l, 7.3, SOFT)
+        if i < 3: d.line(x + w + 2, 41, x + w + gap - 5, 41, INK, .9); d.shape([(x + w + gap - 6, 38), (x + w + gap - 1, 41), (x + w + gap - 6, 44)], INK)
+        d.text(x + 7, 81, "What goes wrong", 6.6, SOFT)
+        for k, l in enumerate(wrong): d.text(x + 7, 92 + 10 * k, l, 7.5, INK, bold=ours and k == 1)
+        if whose: d.text(x + 7, 118, whose, 7, SOFT)
+    d.save()
+
+
+KINDS = [("agents-md", "AGENTS.md"), ("claude-md", "CLAUDE.md"), ("other-instruction-files", "Other rule files"), ("skill-format", "Skill format"), ("foreign-skill-paths", "Skill folders"), ("mcp-config", "Tool servers"), ("command-agent-files", "Commands"), ("hook-format", "Hooks")]
+MARK = {"reads": "yes", "reads-with-limits": "limits", "imports": "copy", "own-format": "no", "same-shape": "no", "other-shape": "no", "none": "no", "not-documented": "silent"}
+
+def mark(d, x, y, s, kind):
+    if kind == "yes": d.rect(x, y, s, s, BLUE)
+    if kind == "limits": d.rect(x, y, s, s, None, BLUE, 0, .7); d.shape([(x, y), (x, y + s), (x + s, y + s)], BLUE)
+    if kind == "copy": d.rect(x + .35, y + .35, s - .7, s - .7, "#ffffff", AMBER, 0, .9); d.dot(x + s / 2, y + s / 2, s / 5, AMBER)
+    if kind == "no": d.rect(x + .3, y + .3, s - .6, s - .6, None, RULE, 0, .6)
+    if kind == "silent": d.line(x + s * .3, y + s / 2, x + s * .7, y + s / 2, RULE, .8)
+
+def reads():
+    agents = load("004-what-is-portable/data/portable-20261214.json")["agents"]; agents = list(agents.values()) if isinstance(agents, dict) else agents
+    rows = sorted(((a["name"], [MARK[a["items"][k]["code"]] for k, _ in KINDS]) for a in agents), key=lambda r: (-r[1].count("yes"), -r[1].count("limits"), r[0].lower()))
+    s, step, left, top = 6.6, 9.4, 84, 62; d = Drawing("reads", COLUMN, top + len(rows) * step + 27, "What 27 agents say they read of files made for another agent."); across = (COLUMN - left - 34) / (len(KINDS) - 1)
+    for i, (_, label) in enumerate(KINDS): d.text(left + i * across + 4, top - 5, label, 6.8, INK, turn=60)
+    for j, (name, marks) in enumerate(rows):
+        y = top + j * step; d.text(left - 7, y + 5.7, name, 6.9, INK, "end")
+        for i, m in enumerate(marks): mark(d, left + i * across, y, s, m)
+    y = top + len(rows) * step + 8
+    for x, m, label in ((0, "yes", "reads it"), (44, "limits", "with limits"), (97, "copy", "copies it once"), (160, "no", "no"), (184, "silent", "docs silent")): mark(d, x, y, s, m); d.text(x + 9.5, y + 5.6, label, 6.7, SOFT)
+    d.save(); return rows
+
+
+def clients():
+    t = load("009-configuration-equivalence/data/summary-20261215.json")["totals"]; total, copy, rename, omit = t["n"], t["same"], t["retain"], t["possible"]
+    d = Drawing("clients", COLUMN, 178, "One project, six agents, four different answers, and how often moving the files keeps every reading.")
+    d.text(0, 9, "(a) The same two files, read by six agents", 7.6, INK, bold=True); left = 104
+    d.text(left + 24, 22, "CLAUDE.md", 6.6, SOFT, "middle", code=True); d.text(left + 24, 30, "in the root", 6.4, SOFT, "middle"); d.text(left + 90, 22, "AGENTS.override.md", 6.6, SOFT, "middle", code=True); d.text(left + 90, 30, "in the folder", 6.4, SOFT, "middle")
+    for i, (name, a, b) in enumerate((("Pi", 1, 1), ("OpenHands", 1, 0), ("Codex", 0, 1), ("Kimi, Vibe, Gemini CLI", 0, 0))):
+        y = 36 + i * 14; d.line(0, y - .5, COLUMN, y - .5, RULE, .4); d.text(0, y + 9, name, 7.4)
+        for x, yes in ((left + 24, a), (left + 90, b)): mark(d, x - 3.5, y + 3, 7, "yes" if yes else "no")
+    d.text(0, 109, f"(b) {total:,} moves to another agent: what loses nothing", 7.6, INK, bold=True); x = 0
+    parts = [(copy, "copy the files", BLUE, "#ffffff"), (rename - copy, "rename them", PALE, INK), (omit - rename, "drop some", AMBER, INK), (total - omit, "nothing works", RED, "#ffffff")]
+    for n, label, fill, ink in parts:
+        w = COLUMN * n / total; d.rect(x, 117, w - 1.5, 22, fill); d.text(x + w / 2 - .7, 131, f"{100 * n / total:.0f}%", 7.6, ink, "middle", True); x += w
+    for i, (n, label, fill, _) in enumerate(parts): d.rect((i % 2) * 121, 148 + (i // 2) * 12, 7, 7, fill); d.text((i % 2) * 121 + 11, 154 + (i // 2) * 12, f"{label} ({n:,})", 7, SOFT)
+    d.save()
+
+
+def projects(real):
+    d = Drawing("projects-wide", PAGE, 112, "What reaches Claude Code and Codex in real projects."); A, B = real["with AGENTS.md"], real["with one of the three files"]
+    lost, named, cut = real["AGENTS.md doesn't reach Claude Code whole"]["projects"], real["of those, CLAUDE.md names the file"], real["AGENTS.md doesn't reach Codex whole"]["projects"]; none, team = real["Codex gets none of the three files"]["projects"], real["a team with both agents misses something"]["projects"]
+    rows = [("Claude Code", "gets AGENTS.md", A, [(A - lost, BLUE, "whole"), (named, AMBER, "only its name"), (lost - named, RED, "in part or not at all")]), ("Codex", "gets AGENTS.md", A, [(A - cut, BLUE, "whole"), (cut, RED, "cut off")]),
+            ("Codex", "gets any instructions", B, [(B - none, BLUE, "some"), (none, RED, "none")]), ("A team with both", "gets everything", B, [(B - team, BLUE, "yes"), (team, RED, "misses something")])]
+    left, wide = 104, 318
+    for i, (who, what, n, parts) in enumerate(rows):
+        y = 4 + i * 27; d.text(left - 10, y + 8, who, 7.8, INK, "end", True); d.text(left - 10, y + 17, what, 7.2, SOFT, "end"); x = left; last = []
+        for k, fill, label in parts:
+            w = wide * k / n; d.rect(x, y, w - 1.5, 19, fill)
+            if fill == BLUE: d.text(x + 7, y + 12.6, f"{k} of {n}  {label}", 7.8, "#ffffff", bold=True)
+            else: last.append((k, label, fill))
+            x += w
+        for j, (k, label, fill) in enumerate(last): yy = y + (12.6 if len(last) == 1 else 7.5 + 10 * j); d.rect(left + wide + 6, yy - 5.6, 6, 6, fill); d.text(left + wide + 15, yy, f"{k}  {label}", 7.6)
+    d.save()
+
+
+NAMES = {"LOAD": "Not loaded, or cut off", "ENFORCE": "A rule is not enforced", "OTHER": "Something else", "PORT": "Moving between agents", "FIND": "What is in effect?", "FOLLOW": "The model ignores it", "CHANGE": "Keeping it up to date", "WRITE": "How to write it", "SHARE": "Sharing with a team"}
+def reports():
+    table = load("014-how-does-it-reach-everyone/data/problems-20261223.json")["table"]; rows = sorted(table.items(), key=lambda r: -r[1]["share"]); step, left, wide = 14, 104, 112; d = Drawing("reports", COLUMN, 18 + len(rows) * step + 16, "What 87 reports about configuration say."); at = lambda v: left + wide * v / .5
+    for v in (0, .1, .2, .3, .4, .5): d.line(at(v), 4, at(v), 4 + len(rows) * step, RULE if v else SOFT, .4); d.text(at(v), 13 + len(rows) * step, f"{100 * v:.0f}%", 6.7, SOFT, "middle")
+    for i, (key, r) in enumerate(rows):
+        y = 11 + i * step; arrival = key in ("LOAD", "PORT", "FIND"); c = BLUE if arrival else "#8c8c8c"; d.text(left - 8, y + 2.5, NAMES[key], 7.2, INK, "end", arrival); d.line(at(r["low"]), y, at(r["high"]), y, c, 1.2); d.dot(at(r["share"]), y, 2.8, c); d.text(COLUMN, y + 2.5, str(r["issues"]), 7, SOFT, "end")
+    d.text(COLUMN / 2, 25 + len(rows) * step, "share of the reports (every tracker weighs the same) and their number", 6.7, SOFT, "middle"); d.save()
+
+
+FAULTS = [("Settings file with a syntax error", "C"), ("Codex settings with a syntax error", "X"), ("Tool servers with a syntax error", "C"), ("Skill without a description", "CX"), ("Imported file is missing", "C"), ("Hook starts a missing program", "C"), ("CLAUDE.md hides AGENTS.md", "C"),
+          ("CLAUDE.md in the folder above hides it", "C"), ("Empty override file hides AGENTS.md", "X"), ("AGENTS.md is too long", "X"), ("Codex reads none of the files", "X"), ("Setting with a misspelled name", "CX")]
+def limit():
+    """The share that was right against the number of missing bits, counted in halves. The black steps are the limit."""
+    data = load("020-what-is-a-configuration-worth/data/summary-again.json"); d = Drawing("limit", COLUMN, 158, "The share of right answers halves with every missing bit, for three models."); left, top, wide, high = 34, 4, COLUMN - 34, 112
+    x = lambda m: left + wide * (m - .5) / 4; y = lambda p: top + high * (math.log2(75) - math.log2(p)) / (math.log2(75) - math.log2(4.6))
+    models = (("haiku", "Claude Haiku 5.5", BLUE), ("opus", "Claude Opus 5.6", AMBER), ("astra", "GPT-6.3 Astra", RED), ("all", "all three", INK))
+    for m, words in enumerate(("50%", "25%", "12.5%", "6.25%"), 1):
+        p = 100 / 2 ** m; d.line(left, y(p), left + wide, y(p), RULE, .4); d.text(left - 5, y(p) + 2.5, words, 6.9, SOFT, "end"); d.line(x(m) - 21, y(p), x(m) + 21, y(p), INK, 1.3); d.text(x(m), top + high + 11, str(m), 7, SOFT, "middle")
+        for i, (name, _, c) in enumerate(models):
+            a, at = data[name][str(m)], x(m) - 15 + 10 * i
+            if name == "all": d.line(at, y(a["from"]), at, y(a["to"]), c, 1.1)
+            d.dot(at, y(a["percent"]), 2.4, c)
+    d.text(left + wide / 2, top + high + 22, "bits that didn't arrive", 7, SOFT, "middle"); place = 4
+    for _, label, c in models: d.dot(place, top + high + 35.5, 2.4, c); d.text(place + 6, top + high + 38, label, 6.7, SOFT); place += 24 + 3.35 * len(label)
+    d.save()
+
+
+def faults():
+    """The planted faults of question 018, in the order of its count.py."""
+    import importlib.util, contextlib, io
+    spec = importlib.util.spec_from_file_location("count", STUDIES / "018-better-than-the-labs/study/count.py"); count = importlib.util.module_from_spec(spec)
+    with contextlib.redirect_stdout(io.StringIO()): spec.loader.exec_module(count)
+    right, names = count.right, list(count.FAULTS); assert [count.FAULTS[n][1] for n in names] == [f[1] for f in FAULTS]
+    step, left, top = 11.6, 150, 18; d = Drawing("faults", COLUMN, top + 12 * step + 20, "Which program finds which planted fault."); columns = [("claude doctor", "C", 14), ("codex doctor", "X", 46), ("gal scan", "CX", 78)]
+    for title, _, x in columns: a, b = title.split(); d.text(left + x, 7, a, 6.7, SOFT, "middle", code=True); d.text(left + x, 14.5, b, 6.7, SOFT, "middle", code=True)
+    for i, (label, hurts) in enumerate(FAULTS):
+        y = top + i * step; d.line(0, y, COLUMN, y, RULE, .35); d.text(0, y + 8.2, label, 7.1)
+        for title, who, x in columns:
+            if title == "gal scan" or who in hurts: mark(d, left + x - 3.4, y + 2.4, 6.8, "yes" if names[i] in right[title] else "no")
+    y = top + 12 * step + 7; mark(d, 0, y, 6.8, "yes"); d.text(10, y + 5.8, "found", 6.8, SOFT); mark(d, 40, y, 6.8, "no"); d.text(50, y + 5.8, "not found", 6.8, SOFT); d.text(92, y + 5.8, "empty: does not affect that agent", 6.8, SOFT); d.save()
+
+
+if __name__ == "__main__":
+    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

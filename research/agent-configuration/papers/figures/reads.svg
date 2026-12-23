@@ -1,0 +1,323 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 342.8" role="img" aria-label="What 27 agents say they read of files made for another agent." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="242" height="342.8" fill="#ffffff"/>
+<text x="88.00" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 88.00 57.00)">AGENTS.md</text>
+<text x="105.71" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 105.71 57.00)">CLAUDE.md</text>
+<text x="123.43" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 123.43 57.00)">Other rule files</text>
+<text x="141.14" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 141.14 57.00)">Skill format</text>
+<text x="158.86" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 158.86 57.00)">Skill folders</text>
+<text x="176.57" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 176.57 57.00)">Tool servers</text>
+<text x="194.29" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 194.29 57.00)">Commands</text>
+<text x="212.00" y="57.00" font-size="6.8" fill="#191919" text-anchor="start" transform="rotate(-60 212.00 57.00)">Hooks</text>
+<text x="77.00" y="67.70" font-size="6.9" fill="#191919" text-anchor="end">Devin Desktop</text>
+<rect x="84.00" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="119.43" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="137.14" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="62.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="65.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.29" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="208.00" y="62.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<text x="77.00" y="77.10" font-size="6.9" fill="#191919" text-anchor="end">Grok Build</text>
+<rect x="84.00" y="71.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="71.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="119.43" y="71.40" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="119.43,71.40 119.43,78.00 126.03,78.00" fill="#2a5d9f"/>
+<rect x="137.14" y="71.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="71.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="71.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.29" y="71.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="208.00" y="71.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<text x="77.00" y="86.50" font-size="6.9" fill="#191919" text-anchor="end">OpenHands</text>
+<rect x="84.00" y="80.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="80.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="119.43" y="80.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="137.14" y="80.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="80.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="81.10" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="192.27" y1="84.10" x2="194.91" y2="84.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="208.00" y="80.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<text x="77.00" y="95.90" font-size="6.9" fill="#191919" text-anchor="end">Factory</text>
+<rect x="84.00" y="90.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="90.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="121.41" y1="93.50" x2="124.05" y2="93.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="90.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="90.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="90.50" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.64" y="90.55" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="193.59" cy="93.50" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="208.00" y="90.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="208.00,90.20 208.00,96.80 214.60,96.80" fill="#2a5d9f"/>
+<text x="77.00" y="105.30" font-size="6.9" fill="#191919" text-anchor="end">Oh My Pi</text>
+<rect x="84.00" y="99.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="99.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="119.78" y="99.95" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="122.73" cy="102.90" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="137.14" y="99.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="99.60" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="154.86,99.60 154.86,106.20 161.46,106.20" fill="#2a5d9f"/>
+<rect x="172.92" y="99.95" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="102.90" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.29" y="99.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="209.98" y1="102.90" x2="212.62" y2="102.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="114.70" font-size="6.9" fill="#191919" text-anchor="end">Cline</text>
+<rect x="84.00" y="109.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="103.69" y1="112.30" x2="106.33" y2="112.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="119.43" y="109.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="137.14" y="109.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="109.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="109.30" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="192.27" y1="112.30" x2="194.91" y2="112.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="112.30" x2="212.62" y2="112.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="124.10" font-size="6.9" fill="#191919" text-anchor="end">Kilo Code</text>
+<rect x="84.00" y="118.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="118.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="119.78" y="118.75" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="122.73" cy="121.70" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="137.14" y="118.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="118.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="118.75" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="121.70" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.59" y="118.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="209.98" y1="121.70" x2="212.62" y2="121.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="133.50" font-size="6.9" fill="#191919" text-anchor="end">VS Code</text>
+<rect x="84.00" y="127.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="127.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,127.80 101.71,134.40 108.31,134.40" fill="#2a5d9f"/>
+<line x1="121.41" y1="131.10" x2="124.05" y2="131.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="127.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="127.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="128.15" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="131.10" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.29" y="127.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="190.29,127.80 190.29,134.40 196.89,134.40" fill="#2a5d9f"/>
+<rect x="208.00" y="127.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="208.00,127.80 208.00,134.40 214.60,134.40" fill="#2a5d9f"/>
+<text x="77.00" y="142.90" font-size="6.9" fill="#191919" text-anchor="end">goose</text>
+<rect x="84.00" y="137.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="137.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,137.20 101.71,143.80 108.31,143.80" fill="#2a5d9f"/>
+<rect x="119.43" y="137.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="119.43,137.20 119.43,143.80 126.03,143.80" fill="#2a5d9f"/>
+<rect x="137.14" y="137.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="137.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="137.50" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="192.27" y1="140.50" x2="194.91" y2="140.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="140.50" x2="212.62" y2="140.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="152.30" font-size="6.9" fill="#191919" text-anchor="end">Amp</text>
+<rect x="84.00" y="146.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="146.60" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,146.60 101.71,153.20 108.31,153.20" fill="#2a5d9f"/>
+<line x1="121.41" y1="149.90" x2="124.05" y2="149.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="146.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="146.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="146.90" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="192.27" y1="149.90" x2="194.91" y2="149.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="149.90" x2="212.62" y2="149.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="161.70" font-size="6.9" fill="#191919" text-anchor="end">Muse Code</text>
+<rect x="84.00" y="156.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="156.00" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,156.00 101.71,162.60 108.31,162.60" fill="#2a5d9f"/>
+<line x1="121.41" y1="159.30" x2="124.05" y2="159.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="156.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="156.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="156.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="159.30" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="192.27" y1="159.30" x2="194.91" y2="159.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="159.30" x2="212.62" y2="159.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="171.10" font-size="6.9" fill="#191919" text-anchor="end">OpenCode</text>
+<rect x="84.00" y="165.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="165.40" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,165.40 101.71,172.00 108.31,172.00" fill="#2a5d9f"/>
+<line x1="121.41" y1="168.70" x2="124.05" y2="168.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="165.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="165.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="165.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.59" y="165.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="209.98" y1="168.70" x2="212.62" y2="168.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="180.50" font-size="6.9" fill="#191919" text-anchor="end">Pi</text>
+<rect x="84.00" y="174.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="174.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="121.41" y1="178.10" x2="124.05" y2="178.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="174.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="137.14,174.80 137.14,181.40 143.74,181.40" fill="#2a5d9f"/>
+<rect x="154.86" y="174.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="175.15" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="178.10" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="192.27" y1="178.10" x2="194.91" y2="178.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="178.10" x2="212.62" y2="178.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="189.90" font-size="6.9" fill="#191919" text-anchor="end">Antigravity CLI</text>
+<rect x="84.00" y="184.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="102.06" y="184.55" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="105.01" cy="187.50" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="119.78" y="184.55" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="122.73" cy="187.50" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="137.14" y="184.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="184.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="184.55" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="187.50" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.64" y="184.55" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="193.59" cy="187.50" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="209.98" y1="187.50" x2="212.62" y2="187.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="199.30" font-size="6.9" fill="#191919" text-anchor="end">Kiro</text>
+<rect x="84.00" y="193.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="103.69" y1="196.90" x2="106.33" y2="196.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="121.41" y1="196.90" x2="124.05" y2="196.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="193.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="193.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="193.90" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.59" y="193.90" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="209.98" y1="196.90" x2="212.62" y2="196.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="208.70" font-size="6.9" fill="#191919" text-anchor="end">Mistral Vibe</text>
+<rect x="84.00" y="203.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="102.06" y="203.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="105.01" cy="206.30" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="121.41" y1="206.30" x2="124.05" y2="206.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="203.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="203.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="203.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="206.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.64" y="203.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="193.59" cy="206.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="208.35" y="203.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="211.30" cy="206.30" r="1.3199999999999998" fill="#e69f00"/>
+<text x="77.00" y="218.10" font-size="6.9" fill="#191919" text-anchor="end">OpenAI Codex</text>
+<rect x="84.00" y="212.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="102.06" y="212.75" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="105.01" cy="215.70" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="121.41" y1="215.70" x2="124.05" y2="215.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="212.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="212.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="212.75" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="215.70" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.64" y="212.75" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="193.59" cy="215.70" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="208.35" y="212.75" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="211.30" cy="215.70" r="1.3199999999999998" fill="#e69f00"/>
+<text x="77.00" y="227.50" font-size="6.9" fill="#191919" text-anchor="end">Qwen Code</text>
+<rect x="84.00" y="221.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="103.69" y1="225.10" x2="106.33" y2="225.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="121.41" y1="225.10" x2="124.05" y2="225.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="221.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="221.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="222.10" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.59" y="222.10" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="209.98" y1="225.10" x2="212.62" y2="225.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="236.90" font-size="6.9" fill="#191919" text-anchor="end">GitHub Copilot</text>
+<rect x="84.00" y="231.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="84.00,231.20 84.00,237.80 90.60,237.80" fill="#2a5d9f"/>
+<rect x="101.71" y="231.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,231.20 101.71,237.80 108.31,237.80" fill="#2a5d9f"/>
+<rect x="119.43" y="231.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="119.43,231.20 119.43,237.80 126.03,237.80" fill="#2a5d9f"/>
+<rect x="137.14" y="231.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="231.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="231.55" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="234.50" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.59" y="231.50" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="209.98" y1="234.50" x2="212.62" y2="234.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="246.30" font-size="6.9" fill="#191919" text-anchor="end">Hermes Agent</text>
+<rect x="84.00" y="240.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="101.71" y="240.60" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,240.60 101.71,247.20 108.31,247.20" fill="#2a5d9f"/>
+<rect x="119.43" y="240.60" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="119.43,240.60 119.43,247.20 126.03,247.20" fill="#2a5d9f"/>
+<rect x="137.14" y="240.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="240.60" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="154.86,240.60 154.86,247.20 161.46,247.20" fill="#2a5d9f"/>
+<rect x="172.92" y="240.95" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="243.90" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="192.27" y1="243.90" x2="194.91" y2="243.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="243.90" x2="212.62" y2="243.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="255.70" font-size="6.9" fill="#191919" text-anchor="end">Zed</text>
+<rect x="84.00" y="250.00" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="84.00,250.00 84.00,256.60 90.60,256.60" fill="#2a5d9f"/>
+<rect x="101.71" y="250.00" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="101.71,250.00 101.71,256.60 108.31,256.60" fill="#2a5d9f"/>
+<rect x="119.43" y="250.00" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="119.43,250.00 119.43,256.60 126.03,256.60" fill="#2a5d9f"/>
+<rect x="137.14" y="250.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="250.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="250.30" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="192.27" y1="253.30" x2="194.91" y2="253.30" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="208.30" y="250.30" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<text x="77.00" y="265.10" font-size="6.9" fill="#191919" text-anchor="end">DeepSeek Harness</text>
+<rect x="84.00" y="259.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="103.69" y1="262.70" x2="106.33" y2="262.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="121.41" y1="262.70" x2="124.05" y2="262.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="259.40" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="137.14,259.40 137.14,266.00 143.74,266.00" fill="#2a5d9f"/>
+<rect x="154.86" y="259.40" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="174.55" y1="262.70" x2="177.19" y2="262.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="192.27" y1="262.70" x2="194.91" y2="262.70" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="208.00" y="259.40" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="208.00,259.40 208.00,266.00 214.60,266.00" fill="#2a5d9f"/>
+<text x="77.00" y="274.50" font-size="6.9" fill="#191919" text-anchor="end">ZCode</text>
+<rect x="84.00" y="268.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="84.00,268.80 84.00,275.40 90.60,275.40" fill="#2a5d9f"/>
+<rect x="102.06" y="269.15" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="105.01" cy="272.10" r="1.3199999999999998" fill="#e69f00"/>
+<line x1="121.41" y1="272.10" x2="124.05" y2="272.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="268.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="268.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.92" y="269.15" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="272.10" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.59" y="269.10" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="208.00" y="268.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="208.00,268.80 208.00,275.40 214.60,275.40" fill="#2a5d9f"/>
+<text x="77.00" y="283.90" font-size="6.9" fill="#191919" text-anchor="end">Gemini CLI</text>
+<rect x="84.00" y="278.20" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="84.00,278.20 84.00,284.80 90.60,284.80" fill="#2a5d9f"/>
+<line x1="103.69" y1="281.50" x2="106.33" y2="281.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="121.41" y1="281.50" x2="124.05" y2="281.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="278.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="278.20" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="172.87" y="278.50" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.59" y="278.50" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="209.98" y1="281.50" x2="212.62" y2="281.50" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="293.30" font-size="6.9" fill="#191919" text-anchor="end">Kimi Code CLI</text>
+<rect x="84.00" y="287.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<line x1="103.69" y1="290.90" x2="106.33" y2="290.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="121.41" y1="290.90" x2="124.05" y2="290.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<rect x="137.14" y="287.60" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="154.86" y="287.60" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="154.86,287.60 154.86,294.20 161.46,294.20" fill="#2a5d9f"/>
+<rect x="172.87" y="287.90" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<line x1="192.27" y1="290.90" x2="194.91" y2="290.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<line x1="209.98" y1="290.90" x2="212.62" y2="290.90" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="77.00" y="302.70" font-size="6.9" fill="#191919" text-anchor="end">Claude Code</text>
+<rect x="84.00" y="297.00" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="84.00,297.00 84.00,303.60 90.60,303.60" fill="#2a5d9f"/>
+<rect x="102.01" y="297.30" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="119.78" y="297.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="122.73" cy="300.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="137.14" y="297.00" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<rect x="155.21" y="297.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="158.16" cy="300.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="172.92" y="297.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="175.87" cy="300.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="190.64" y="297.35" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="193.59" cy="300.30" r="1.3199999999999998" fill="#e69f00"/>
+<rect x="208.30" y="297.30" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<text x="77.00" y="312.10" font-size="6.9" fill="#191919" text-anchor="end">mini-swe-agent</text>
+<rect x="84.30" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="102.01" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="119.73" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="137.44" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="155.16" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="172.87" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="190.59" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="208.30" y="306.70" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<rect x="0.00" y="323.80" width="6.60" height="6.60" rx="0" fill="#2a5d9f"/>
+<text x="9.50" y="329.40" font-size="6.7" fill="#5f5f5f" text-anchor="start">reads it</text>
+<rect x="44.00" y="323.80" width="6.60" height="6.60" rx="0" fill="none" stroke="#2a5d9f" stroke-width="0.7"/>
+<polygon points="44.00,323.80 44.00,330.40 50.60,330.40" fill="#2a5d9f"/>
+<text x="53.50" y="329.40" font-size="6.7" fill="#5f5f5f" text-anchor="start">with limits</text>
+<rect x="97.35" y="324.15" width="5.90" height="5.90" rx="0" fill="#ffffff" stroke="#e69f00" stroke-width="0.9"/>
+<circle cx="100.30" cy="327.10" r="1.3199999999999998" fill="#e69f00"/>
+<text x="106.50" y="329.40" font-size="6.7" fill="#5f5f5f" text-anchor="start">copies it once</text>
+<rect x="160.30" y="324.10" width="6.00" height="6.00" rx="0" fill="none" stroke="#c9c9c9" stroke-width="0.6"/>
+<text x="169.50" y="329.40" font-size="6.7" fill="#5f5f5f" text-anchor="start">no</text>
+<line x1="185.98" y1="327.10" x2="188.62" y2="327.10" stroke="#c9c9c9" stroke-width="0.8"/>
+<text x="193.50" y="329.40" font-size="6.7" fill="#5f5f5f" text-anchor="start">docs silent</text>
+</svg>

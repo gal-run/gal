@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 128" role="img" aria-label="Four steps from a written file to an agent that acts on it. This paper measures the two in the middle." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="504" height="128" fill="#ffffff"/>
+<rect x="123.00" y="0.00" width="258.00" height="128.00" rx="4" fill="#eef3fa"/>
+<text x="252.00" y="11.00" font-size="8" fill="#2a5d9f" text-anchor="middle" font-weight="600">This paper: does it arrive?</text>
+<rect x="0.00" y="18.00" width="114.00" height="46.00" rx="3" fill="#ffffff" stroke="#c9c9c9" stroke-width="0.9"/>
+<text x="7.00" y="31.00" font-size="8.5" fill="#191919" text-anchor="start" font-weight="600">1  Written</text>
+<text x="7.00" y="43.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">A person writes a file</text>
+<text x="7.00" y="53.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">for the agent.</text>
+<line x1="116.00" y1="41.00" x2="125.00" y2="41.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="124.00,38.00 129.00,41.00 124.00,44.00" fill="#191919"/>
+<text x="7.00" y="81.00" font-size="6.6" fill="#5f5f5f" text-anchor="start">What goes wrong</text>
+<text x="7.00" y="92.00" font-size="7.5" fill="#191919" text-anchor="start">The text is stale, too long</text>
+<text x="7.00" y="102.00" font-size="7.5" fill="#191919" text-anchor="start">or contradicts itself.</text>
+<text x="7.00" y="118.00" font-size="7" fill="#5f5f5f" text-anchor="start">earlier work</text>
+<rect x="130.00" y="18.00" width="114.00" height="46.00" rx="3" fill="#ffffff" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="137.00" y="31.00" font-size="8.5" fill="#2a5d9f" text-anchor="start" font-weight="600">2  Found</text>
+<text x="137.00" y="43.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">The agent looks for names</text>
+<text x="137.00" y="53.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">it knows, in its own order.</text>
+<line x1="246.00" y1="41.00" x2="255.00" y2="41.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="254.00,38.00 259.00,41.00 254.00,44.00" fill="#191919"/>
+<text x="137.00" y="81.00" font-size="6.6" fill="#5f5f5f" text-anchor="start">What goes wrong</text>
+<text x="137.00" y="92.00" font-size="7.5" fill="#191919" text-anchor="start">Another file hides it:</text>
+<text x="137.00" y="102.00" font-size="7.5" fill="#191919" text-anchor="start" font-weight="600">10.5% in Claude Code.</text>
+<rect x="260.00" y="18.00" width="114.00" height="46.00" rx="3" fill="#ffffff" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="267.00" y="31.00" font-size="8.5" fill="#2a5d9f" text-anchor="start" font-weight="600">3  Sent</text>
+<text x="267.00" y="43.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">The text goes to the model,</text>
+<text x="267.00" y="53.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">up to a limit.</text>
+<line x1="376.00" y1="41.00" x2="385.00" y2="41.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="384.00,38.00 389.00,41.00 384.00,44.00" fill="#191919"/>
+<text x="267.00" y="81.00" font-size="6.6" fill="#5f5f5f" text-anchor="start">What goes wrong</text>
+<text x="267.00" y="92.00" font-size="7.5" fill="#191919" text-anchor="start">The end is cut off:</text>
+<text x="267.00" y="102.00" font-size="7.5" fill="#191919" text-anchor="start" font-weight="600">4.3% in Codex.</text>
+<rect x="390.00" y="18.00" width="114.00" height="46.00" rx="3" fill="#ffffff" stroke="#c9c9c9" stroke-width="0.9"/>
+<text x="397.00" y="31.00" font-size="8.5" fill="#191919" text-anchor="start" font-weight="600">4  Acted on</text>
+<text x="397.00" y="43.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">The model follows it, or a</text>
+<text x="397.00" y="53.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">control enforces it.</text>
+<text x="397.00" y="81.00" font-size="6.6" fill="#5f5f5f" text-anchor="start">What goes wrong</text>
+<text x="397.00" y="92.00" font-size="7.5" fill="#191919" text-anchor="start">The model ignores it, or a</text>
+<text x="397.00" y="102.00" font-size="7.5" fill="#191919" text-anchor="start">command gets around it.</text>
+<text x="397.00" y="118.00" font-size="7" fill="#5f5f5f" text-anchor="start">other work</text>
+</svg>
