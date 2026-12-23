@@ -1,0 +1,12 @@
+{
+ "five items": {
+  "items": 5,
+  "bytes": 285,
+  "microseconds": 40
+ },
+ "a thousand items": {
+  "items": 1000,
+  "bytes": 55806,
+  "microseconds": 6036
+ }
+}

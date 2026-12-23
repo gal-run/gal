@@ -1,0 +1,6 @@
+{
+ "one bit": {"answer": 1, "instructions": 5, "nanoseconds": 1.48},
+ "one rule": {"answer": 2, "instructions": 223, "nanoseconds": 5.89},
+ "five rules": {"answer": 0, "instructions": 142, "nanoseconds": 4.60},
+ "a thousand rules": {"answer": 0, "instructions": 47966, "nanoseconds": 1023.66}
+}

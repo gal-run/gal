@@ -1,0 +1,41 @@
+{
+ "assumed": {
+  "vocabulary": 200000,
+  "tokens in a context": 1000000,
+  "tokens in an answer": 100,
+  "tokens in an outcome": 1000
+ },
+ "bits that a context can hold": 17609640,
+ "bits of a file with 1 MB": 8000000,
+ "digits of the number of bits that name one configuration": {
+  "1": 534,
+  "2": 1064,
+  "10": 5305
+ },
+ "agents needed for a certain hit with m bits missing": {
+  "1": 2,
+  "2": 4,
+  "4": 16,
+  "10": 1024,
+  "20": 1048576,
+  "30": 1073741824
+ },
+ "the best chance with 10 bits missing": {
+  "1": 0.0009765625,
+  "10": 0.009765625,
+  "100": 0.09765625,
+  "1000": 0.9765625
+ },
+ "controls of 3 decisions with k conditions and a patterns, digits": {
+  "0, 1": 1,
+  "0, 5": 16,
+  "3, 5": 123,
+  "5, 5": 489
+ },
+ "messages between n agents if each talks to each": {
+  "2": 1,
+  "10": 45,
+  "100": 4950,
+  "1000": 499500
+ }
+}

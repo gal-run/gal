@@ -1,0 +1,50 @@
+[
+ {
+  "inputs": 2,
+  "answers": 2,
+  "outcomes": 2,
+  "steps": 1,
+  "counted": 8,
+  "formula": 8
+ },
+ {
+  "inputs": 3,
+  "answers": 2,
+  "outcomes": 2,
+  "steps": 1,
+  "counted": 12,
+  "formula": 12
+ },
+ {
+  "inputs": 2,
+  "answers": 3,
+  "outcomes": 2,
+  "steps": 1,
+  "counted": 16,
+  "formula": 16
+ },
+ {
+  "inputs": 2,
+  "answers": 2,
+  "outcomes": 3,
+  "steps": 1,
+  "counted": 18,
+  "formula": 18
+ },
+ {
+  "inputs": 2,
+  "answers": 2,
+  "outcomes": 2,
+  "steps": 2,
+  "counted": 512,
+  "formula": 512
+ },
+ {
+  "inputs": 3,
+  "answers": 2,
+  "outcomes": 2,
+  "steps": 2,
+  "counted": 1728,
+  "formula": 1728
+ }
+]

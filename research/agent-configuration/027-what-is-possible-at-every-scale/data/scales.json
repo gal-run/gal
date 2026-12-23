@@ -1,0 +1,49 @@
+{
+ "the rule in words": "Never read a file in the folder secrets.",
+ "tokens": 9,
+ "parameters, assumed": 100000000000.0,
+ "operations to read it once": 1800000000000.0,
+ "instructions of the compiled rule": 223,
+ "times as many": 8071748878.923767,
+ "energy to erase one bit, joules": 2.870978885078724e-21,
+ "bits in a file that has more contents than the universe has made operations": 399,
+ "in bytes": 50,
+ "items": 35,
+ "characters of content": 586,
+ "bits for the choices": 344,
+ "bits for the choices, each item": 9.8,
+ "characters": {
+  "TOML": 2560,
+  "JSON": 4973,
+  "YAML": 2540,
+  "Guidance and controls, by reader": 2507,
+  "Amazon Ion": 4633,
+  "KDL": 2602,
+  "XML": 3671,
+  "HCL": 3266,
+  "HOCON": 2871
+ },
+ "share of content, percent": {
+  "TOML": 22.9,
+  "JSON": 11.8,
+  "YAML": 23.1,
+  "Guidance and controls, by reader": 23.4,
+  "Amazon Ion": 12.6,
+  "KDL": 22.5,
+  "XML": 16.0,
+  "HCL": 17.9,
+  "HOCON": 20.4
+ },
+ "characters around the content, each item": {
+  "TOML": 56.4,
+  "JSON": 125.3,
+  "YAML": 55.8,
+  "Guidance and controls, by reader": 54.9,
+  "Amazon Ion": 115.6,
+  "KDL": 57.6,
+  "XML": 88.1,
+  "HCL": 76.6,
+  "HOCON": 65.3
+ },
+ "of them reach the model": 0
+}

@@ -1,0 +1,132 @@
+{
+ "actions": 270,
+ "histories": 9,
+ "Guidance and controls, short": {
+  "characters": 1992,
+  "slips": 8255,
+  "all": {
+   "refused": 4660,
+   "same": 887,
+   "words": 1586,
+   "named": 611,
+   "words, looser": 442,
+   "changed": 52,
+   "changed, looser": 17
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 855,
+    "same": 236,
+    "words": 529,
+    "named": 202,
+    "words, looser": 148,
+    "changed, looser": 6,
+    "changed": 16
+   },
+   "double a character": {
+    "refused": 763,
+    "same": 306,
+    "words": 547,
+    "named": 202,
+    "words, looser": 156,
+    "changed, looser": 3,
+    "changed": 15
+   },
+   "cut the file": {
+    "refused": 1976,
+    "same": 8
+   },
+   "swap two characters": {
+    "refused": 879,
+    "same": 161,
+    "words": 490,
+    "named": 167,
+    "words, looser": 138,
+    "changed, looser": 8,
+    "changed": 10
+   },
+   "delete a line": {
+    "refused": 70,
+    "named": 34,
+    "same": 35,
+    "changed": 11,
+    "words": 7
+   },
+   "double a line": {
+    "named": 6,
+    "refused": 109,
+    "same": 35,
+    "words": 7
+   },
+   "move a line": {
+    "same": 106,
+    "refused": 8,
+    "words": 6
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 507,
+    "same": 87,
+    "words": 202,
+    "named": 40,
+    "words, looser": 36,
+    "changed": 1
+   },
+   "permissions": {
+    "refused": 584,
+    "same": 118,
+    "named": 90,
+    "words": 62,
+    "words, looser": 82
+   },
+   "rules that look back": {
+    "refused": 569,
+    "same": 119,
+    "named": 129,
+    "words": 62,
+    "words, looser": 147,
+    "changed, looser": 13,
+    "changed": 6
+   },
+   "tools and hooks": {
+    "refused": 500,
+    "same": 95,
+    "words": 139,
+    "named": 78,
+    "words, looser": 44
+   },
+   "settings": {
+    "refused": 635,
+    "same": 154,
+    "changed": 40,
+    "words": 116,
+    "named": 65,
+    "words, looser": 25
+   },
+   "a long text": {
+    "refused": 657,
+    "same": 88,
+    "words": 693,
+    "changed": 2,
+    "named": 39
+   },
+   "limits": {
+    "refused": 570,
+    "same": 108,
+    "named": 80,
+    "words": 170,
+    "words, looser": 3,
+    "changed": 3
+   },
+   "a sandbox": {
+    "refused": 638,
+    "same": 118,
+    "words": 142,
+    "named": 90,
+    "words, looser": 105,
+    "changed, looser": 4
+   }
+  }
+ }
+}

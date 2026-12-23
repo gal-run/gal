@@ -446,6 +446,9 @@ primary sources or a measurement that anyone can rerun.
 | [022](022-how-many-bits-does-an-instruction-hold/) | How many bits does a real instruction hold? About 0.1 to 0.2 when the choice is closed | measured, 23 Dec 2026 |
 | [023](023-physical-properties/) | What are the physical properties of agent configuration? Two: what goes in, and what comes of the answer. Every harness is one loop | proved and measured, 23 Dec 2026 |
 | [024](024-one-form-for-every-file/) | Can one form replace every kind of configuration file? Three parts and five words cover all 549 fields of Claude Code and Codex that change the agent | measured, 23 Dec 2026 |
+| [025](025-which-file-holds-the-form/) | Which file should hold the form, and is a new format needed? No. TOML does it with two halves, guidance and controls, and a last line `[end]` | proved and measured, 23 Dec 2026 |
+| [026](026-where-does-configuration-end/) | Where does configuration end, and where does context begin? Context is what the configuration makes of the history at each step | proved and measured, 23 Dec 2026 |
+| [027](027-what-is-possible-at-every-scale/) | How far can configuration be scaled, and what are its limits? From one bit up to any number of agents it is the same two functions | proved and measured, 23 Dec 2026 |
 
 ## After configuration: enforcement
 

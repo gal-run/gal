@@ -1,0 +1,36 @@
+{
+ "the eight": {
+  "changed": {
+   "slips": 51,
+   "warned": 0
+  },
+  "words": {
+   "slips": 1603,
+   "warned": 316
+  },
+  "words, looser": {
+   "slips": 463,
+   "warned": 446
+  },
+  "loosened and not warned": {
+   "{\"effect\": \"write\", \"target\": \"src/*\"}": 14,
+   "{\"when\": {\"events\": 5000}, \"then\": {\"decide\": \"deny\"}}": 2,
+   "{\"when\": {\"events\": 5500}, \"then\": {\"decide\": \"deny\"}}": 1
+  }
+ },
+ "four others": {
+  "changed": {
+   "slips": 42,
+   "warned": 0
+  },
+  "words": {
+   "slips": 1259,
+   "warned": 228
+  },
+  "words, looser": {
+   "slips": 198,
+   "warned": 198
+  },
+  "loosened and not warned": {}
+ }
+}
