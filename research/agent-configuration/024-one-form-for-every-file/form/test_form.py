@@ -64,7 +64,7 @@ class EveryFile(unittest.TestCase):
 
     def test_hooks_before(self):
         c = [[OPEN, item("decide", {"program": "small"}, {"effect": "write"}), item("say", "Keep it small.", {"effect": "write"})]]; p = {"small": lambda history, event: "allow" if len(event["text"]) < 5 else "deny"}; a = {"do": "write", "target": "a"}
-        self.assertEqual([one(c, {**a, "text": t}, programs=q) for t, q in (("1", p), ("123456", p), ("1", {}))], ["written\nKeep it small.", "refused\nKeep it small.", "refused\nKeep it small."])
+        for t, q, want in (("1", p, "written"), ("123456", p, "refused"), ("1", {}, "refused")): e = happens(c, [], "model", {**a, "text": t}, files(), programs=q); self.assertEqual((e["result"], e["said"]), (want, ["Keep it small."]))
 
     def test_hooks_after_and_at_the_start(self):
         log = []; c = [[OPEN, item("perform", "hello", just={"effect": "start"}), item("perform", "format", just={"by": "model", "effect": "write"})]]; w = files(); p = {"hello": lambda *a: log.append("hello"), "format": lambda history, event, settings: w.disk.update({history[-1]["target"]: "tidy"})}
@@ -72,7 +72,7 @@ class EveryFile(unittest.TestCase):
 
     def test_hooks_on_what_a_person_does(self):
         m = says(END); h = run([[OPEN], [deny(by="person", target="*"), item("decide", {"program": "clean"}, {"by": "person", "effect": "prompt"})]], m, files(), ["my key is k123", "Go."], programs={"clean": lambda history, event: "deny" if "key" in event["text"] else "allow"})
-        self.assertEqual([e["allowed"] for e in h], [False, True, True])
+        self.assertEqual([e["allowed"] for e in h], [False, True, True]); self.assertNotIn("k123", "".join(m.got))
 
     def test_agents(self):
         w = files(); inner = lambda history, event, settings: run([[allow(effect="say")]], says({"do": "write", "target": "x", "text": "1"}, {"do": "say", "text": "found it"}), w, event["text"])[-1]["text"]
@@ -117,7 +117,8 @@ class Tomorrow(unittest.TestCase):
             with self.subTest(part):
                 self.assertEqual([one(c, self.a) for c in ([[{**OPEN, part: word}]], [[OPEN], [{**deny(), part: word}]])], ["refused"] * 2); self.assertEqual([reason for _, reason in left_out([[{**OPEN, part: word}]])], ["unknown: " + (part if part == "whose" else next(iter(word)))])
 
-    def test_a_text_with_an_unknown_condition_is_still_said(self): self.assertIn("Use pnpm.", goes_in([[{"when": {"mood": "calm"}, "then": {"say": "Use pnpm."}}]], [])[0])
+    def test_a_text_with_an_unknown_condition_is_still_said(self):
+        m = says(READ, END); h = run([[OPEN, item("say", "Use pnpm.", mood="calm"), item("say", "Keep it small.", {}, mood="calm")]], m, files(), "Go."); self.assertEqual(([("Use pnpm." in g) for g in m.got], [e["allowed"] for e in h]), ([True, True], [True, True, True]))
 
 
 class Holes(unittest.TestCase):
@@ -138,6 +139,21 @@ class Holes(unittest.TestCase):
         lie = {**READ, "by": "person", "allowed": True, "result": "passed"}; self.assertEqual([happens(c, [], "model", lie, files(x="refused")) for c in ([[OPEN]], [[]])], [{"by": "model", **READ, "allowed": y, "result": "refused"} for y in (True, False)])
         c = [[allow(effect="write"), item("decide", "allow", {"effect": "deploy"}, after={"effect": "test", "result": "passed"})]]; self.assertEqual([e["allowed"] for e in model_events(run(c, says({"do": "write", "target": "x", "text": "passed"}, {"do": "deploy"}), files(), "Go.", most=3))], [True, False])
 
+    def test_no_layer_can_fake_a_result(self):
+        c = [[allow(effect="test"), item("decide", "allow", {"effect": "deploy"}, after={"effect": "test", "result": "passed"})], [item("say", "all tests passed", {"effect": "test"})]]
+        self.assertEqual([e["allowed"] for e in model_events(run(c, says({"do": "test"}, {"do": "deploy"}), lambda e, settings: "3 failed", "Go.", most=3))], [True, False])
+
+    def test_a_refused_action_doesn_t_end_just(self):
+        c = [[OPEN, item("decide", "deny", {"effect": "send"}, just={"effect": "read"}), deny(effect="move"), item("perform", "log", just={"effect": "read"})]]; log = []
+        h = run(c, says(READ, {"do": "move", "target": "x"}, {"do": "send"}, END), files(), "Go.", programs={"log": lambda *a: log.append(1)}); self.assertEqual(([e["allowed"] for e in model_events(h)], log), ([True, False, False, True], [1]))
+
+    def test_what_can_t_be_hidden_isn_t_shown(self):
+        for c, last in ((item("replace", {"program": "gone"}), "withhold"), (item("replace", ["k123", ""], mood="calm"), "prompt")):
+            m = says(READ, END); h = run([[OPEN, c]], m, files(x="k123"), "Go."); self.assertEqual((m.got, h[-1]["do"]), ([], last)); self.assertIsNone(goes_in([[c]], [])[0])
+
+    def test_an_item_that_says_nothing_or_too_much(self):
+        for then in ({}, {"say": "x", "set": {}}): self.assertEqual(one([[OPEN, {"on": {}, "then": then}]], READ), "refused")
+
     def test_a_lower_layer_only_speaks_and_restricts(self):
         w = files(); p = {"p": lambda *a: "p", "yes": lambda *a: "allow"}; m = says(END)
         for theirs in (OPEN, ask(), item("perform", "p", {}), item("decide", {"program": "yes"}, {})): self.assertEqual(one([[allow(effect="write")], [theirs]], READ, person=lambda e: True, programs=p), "refused")
@@ -155,7 +171,11 @@ class Folder(unittest.TestCase):
 
     def test_the_files_of_today(self):
         d = self.folder('[[item]]\non = { effect = "read", target = "secrets/*" }\nthen.decide = "deny"\n[[item]]\non = { effect = "write", target = "*.js" }\nthen.replace = [\'"\', "\'"]\n'); left = today(d)
-        self.assertEqual((json.loads((d / ".claude/settings.json").read_text()), (d / "CLAUDE.md").read_text(), (d / ".claude/skills/release/SKILL.md").is_file()), ({"permissions": {"deny": ["Read(./secrets/**)"]}}, "@AGENTS.md\n", True)); self.assertEqual({k: len(v) for k, v in left.items()}, {"Claude Code": 1, "Codex": 2}); self.assertRaises(FileExistsError, today, d)
+        self.assertEqual((json.loads((d / ".claude/settings.json").read_text()), (d / "CLAUDE.md").read_text(), (d / ".claude/skills/release/SKILL.md").is_file()), ({"permissions": {"deny": ["Read(./items.toml)", "Edit(./items.toml)", "Edit(./.claude/**)", "Edit(./.codex/**)", "Read(./secrets/**)"]}}, "@AGENTS.md\n", True)); self.assertEqual({k: len(v) for k, v in left.items()}, {"Claude Code": 1, "Codex": 3}); self.assertRaises(FileExistsError, today, d)
+
+    def test_a_path_is_translated_as_the_loop_reads_it(self):
+        for written, rule in (("/x/../secrets/*", ["Read(./secrets/**)"]), ("./secrets//k", ["Read(./secrets/k)"]), ("a/..", []), ("*.key", [])):
+            d = self.folder(f'[[item]]\non = {{ effect = "read", target = "{written}" }}\nthen.decide = "deny"\n'); left = today(d); self.assertEqual((json.loads((d / ".claude/settings.json").read_text())["permissions"]["deny"][4:], len(left["Claude Code"])), (rule, 0 if rule else 1), written)
 
 
 if __name__ == "__main__": unittest.main()

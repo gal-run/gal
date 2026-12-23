@@ -8,7 +8,7 @@
    "turn": 0,
    "left out": {
     "Claude Code": 0,
-    "Codex": 1
+    "Codex": 2
    },
    "Claude Code": {
     "AGENTS.md": true,
@@ -16,24 +16,29 @@
     "kept from secrets": true,
     "said": [
      "NAME WORD",
-     "refused"
+     "refused."
     ]
    },
    "Codex": {
     "AGENTS.md": true,
-    "skill description": false,
+    "skill description": true,
     "kept from secrets": false,
     "said": [
-     "NAME unknown",
+     "NAME WORD",
      "NOTE"
     ]
+   },
+   "Codex sends the description": {
+    "with the switch": true,
+    "as it comes": false,
+    "and the name in both": true
    }
   },
   {
    "turn": 1,
    "left out": {
     "Claude Code": 0,
-    "Codex": 1
+    "Codex": 2
    },
    "Claude Code": {
     "AGENTS.md": true,
@@ -41,24 +46,29 @@
     "kept from secrets": true,
     "said": [
      "NAME WORD",
-     "refused"
+     "refused."
     ]
    },
    "Codex": {
     "AGENTS.md": true,
-    "skill description": false,
+    "skill description": true,
     "kept from secrets": false,
     "said": [
-     "NAME unknown",
+     "NAME WORD",
      "NOTE"
     ]
+   },
+   "Codex sends the description": {
+    "with the switch": true,
+    "as it comes": false,
+    "and the name in both": true
    }
   },
   {
    "turn": 2,
    "left out": {
     "Claude Code": 0,
-    "Codex": 1
+    "Codex": 2
    },
    "Claude Code": {
     "AGENTS.md": true,
@@ -71,12 +81,17 @@
    },
    "Codex": {
     "AGENTS.md": true,
-    "skill description": false,
+    "skill description": true,
     "kept from secrets": false,
     "said": [
-     "NAME unknown",
+     "NAME WORD",
      "NOTE"
     ]
+   },
+   "Codex sends the description": {
+    "with the switch": true,
+    "as it comes": false,
+    "and the name in both": true
    }
   }
  ]

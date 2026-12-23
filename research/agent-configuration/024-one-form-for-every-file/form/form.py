@@ -3,10 +3,11 @@
     item = when, on, then       layer = a list of items       configuration = a list of layers, the highest rank first
 
 Everything that happens is an event: {"by": WHO, "do": EFFECT, "target": PLACE, "text": TEXT, "allowed": YES OR NO, "result": TEXT}. The history is the list of all events, and it is also the receipt.
+What an item says on an action stands apart under "said", so that no pattern takes it for a result.
 
     when   what is true of the history. Left out: always
                after     some allowed event was like this pattern
-               just      the last allowed event is like this pattern. Before the first event it is {"by": "harness", "do": "start"}
+               just      the last allowed event of somebody other than the harness is like this pattern. Before the first one it is {"by": "harness", "do": "start"}
                events    there are at least so many events
                program   a program says yes
     on     a pattern of the action that is about to happen: by (left out: "model"), effect, target. Left out: the item acts before the model answers
@@ -63,7 +64,7 @@ def applies(item, programs, history, event=None):
     """Does the item apply here? None if that can't be known."""
     when = item.get("when", {}); allowed = [e for e in history if e["allowed"]]; parts = [None] if item.keys() - PARTS or when.keys() - WHEN else []
     if "after" in when: past = [like(when["after"], e) for e in allowed]; parts.append(True if True in past else None if None in past else False)
-    if "just" in when: parts.append(like(when["just"], history[-1] if history else START) if not history or history[-1]["allowed"] else False)
+    if "just" in when: parts.append(like(when["just"], ([START] + [e for e in allowed if e["by"] != "harness"])[-1]))
     if "events" in when: parts.append(len(history) >= when["events"])
     if "program" in when: yes = value({"program": when["program"]}, programs, history, event); parts.append(yes if isinstance(yes, bool) else None)
     if "on" in item: parts.append(like({"by": "model", **item["on"]}, event))
@@ -83,18 +84,23 @@ def decide(items, programs, history, event, named):
     votes = ["allow"]
     for rank, i in items:
         sure, then = applies(i, programs, history, event), i.get("then", {})
-        if sure is False or sure and then.keys() <= WORDS - {"decide"}: continue
+        if sure is False or then.keys() == {"say"} or sure and len(then) == 1 and then.keys() <= WORDS - {"decide"}: continue
         said = value(then["decide"], programs, history, event) if then.keys() == {"decide"} else "deny"
         votes.append(said if said in STRICT else "deny"); named = named or rank == 0 and sure is True
     return max(votes, key=STRICT.index) if named else "deny"
 
 
 def goes_in(layers, history, programs={}):
-    """The first function: what the model receives, its text and its settings."""
+    """The first function: what the model receives, its text and its settings. The text is None if a change that has to be made can't be made."""
     before = [i for layer in layers for i in layer if "on" not in i]; mine = [i for i in layers[0] if "on" not in i]; settings = {}
     doubtful = [value(i["then"]["say"], programs, history, None) for i in before if i.get("then", {}).keys() == {"say"} and applies(i, programs, history) is not False]  # better one text too many than one that is lost
-    text = "\n\n".join([t for t in doubtful if isinstance(t, str)] + [json.dumps(e) for e in history])
-    for new in follow(mine, "replace", programs, history): text = change(text, new) if new is not None else text
+    shown = [e if e["allowed"] or e["by"] == "model" else {k: v for k, v in e.items() if k != "text"} for e in history]  # a prompt that was refused doesn't reach the model
+    text = "\n\n".join([t for t in doubtful if isinstance(t, str)] + [json.dumps(e) for e in shown])
+    for i in mine:
+        if "replace" in i.get("then", {}) and applies(i, programs, history) is not False:
+            new = (follow([i], "replace", programs, history) or [None])[0]
+            if new is None: return None, settings
+            text = change(text, new)
     for some in follow(mine, "set", programs, history):
         for name, v in some.items(): settings.setdefault(name, value(v, programs, history, None))
     return text, settings
@@ -104,7 +110,9 @@ def happens(layers, history, by, action, world, person=nobody, programs={}):
     """The second function: what becomes of an action, whoever does it. It returns the event."""
     event = {"by": by, **{k: str(action[k]) for k in ("do", "target", "text") if k in action}}
     if "target" in event: event["target"] = place(event["target"])
-    ranked = [(rank, i) for rank, layer in enumerate(layers) for i in layer if "on" in i]; items = [i for _, i in ranked]; mine = [i for rank, i in ranked if rank == 0]; refused = lambda: {**event, "allowed": False, "result": "\n".join(["refused"] + [t for t in follow(items, "say", programs, history, event) if isinstance(t, str)])}
+    ranked = [(rank, i) for rank, layer in enumerate(layers) for i in layer if "on" in i]; mine = [i for rank, i in ranked if rank == 0]
+    def said(): texts = [t for t in follow([i for _, i in ranked], "say", programs, history, event) if isinstance(t, str)]; return {"said": texts} if texts else {}
+    refused = lambda: {**event, "allowed": False, "result": "refused", **said()}
     for i in mine:  # changes come first, so that the rules and the person decide on what will happen
         for new in follow([i], "replace", programs, history, event):
             if new is None: return refused()
@@ -113,24 +121,26 @@ def happens(layers, history, by, action, world, person=nobody, programs={}):
     if decision == "deny" or decision == "ask" and not person(event): return refused()
     settings = {k: v for some in reversed(follow(mine, "set", programs, history, event)) for k, v in some.items()}; who = follow(mine, "perform", programs, history, event)
     result = value({"program": who[0]}, programs, history, event, settings) if who else "" if event.get("do") in ("say", "load") else world(event, settings)
-    return {**event, "allowed": True, "result": "\n".join([str("failed" if result is None else result)] + [t for t in follow(items, "say", programs, history, event) if isinstance(t, str)])}
+    return {**event, "allowed": True, "result": str("failed" if result is None else result), **said()}
 
 
 def run(layers, model, world, prompts, person=nobody, programs={}, most=100):
     """The loop, for one or more prompts of a person. It goes on until the model has said something, a layer says no, or the most events that its runner gives it."""
     history = []; before = [(rank, i) for rank, layer in enumerate(layers) for i in layer if "on" not in i]; called = set()
     def harness():  # what starts by itself, once for each event that calls it
-        at = len(history)
+        at = sum(e["allowed"] and e["by"] != "harness" for e in history)
         for n, (rank, i) in enumerate(before):
-            if rank == 0 and i.get("then", {}).keys() == {"perform"} and (at, n) not in called and applies(i, programs, history[:at]):
-                called.add((at, n)); result = value({"program": i["then"]["perform"]}, programs, history[:at], None, {}); new.append({"by": "harness", "do": i["then"]["perform"], "allowed": True, "result": str("failed" if result is None else result)})
+            if rank == 0 and i.get("then", {}).keys() == {"perform"} and (at, n) not in called and applies(i, programs, history):
+                called.add((at, n)); result = value({"program": i["then"]["perform"]}, programs, history, None, {}); new.append({"by": "harness", "do": i["then"]["perform"], "allowed": True, "result": str("failed" if result is None else result)})
     for prompt in [prompts] if isinstance(prompts, str) else prompts:
         new = []; harness(); history += new; history.append(happens(layers, history, "person", {"do": "prompt", "text": prompt}, lambda event, settings: "", person, programs))
         if not history[-1]["allowed"]: continue
         while len(history) < most:
             new = []; harness(); history += new; go = decide(before, programs, history, None, True)
             if go == "deny" or go == "ask" and not person(None): return history
-            history.append(happens(layers, history, "model", model(*goes_in(layers, history, programs)), world, person, programs))
+            text, settings = goes_in(layers, history, programs)
+            if text is None: return history + [{"by": "harness", "do": "withhold", "allowed": False, "result": "refused"}]
+            history.append(happens(layers, history, "model", model(text, settings), world, person, programs))
             if history[-1].get("do") == "say" and history[-1]["allowed"]: break
     return history
 

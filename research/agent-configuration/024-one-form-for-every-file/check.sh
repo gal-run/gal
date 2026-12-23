@@ -17,7 +17,12 @@ fault 'if e["allowed"]]; parts' ']; parts'
 fault 'else "deny"
         votes' 'else "allow"
         votes'
-echo "5 faults seen"
+fault 'and len(then) == 1 and then.keys()' 'and then.keys()'
+fault '([START] + [e for e in allowed if e["by"] != "harness"])[-1]' '([START] + history)[-1]'
+fault 'if new is None: return None, settings' 'if new is None: continue'
+fault 'if e["allowed"] or e["by"] == "model" else' 'if True else'
+fault '"result": str("failed" if result is None else result), **said()}' '"result": str("failed" if result is None else result) + str(said())}'
+echo "10 faults seen"
 python3 -B study/codes.py data/fields.json "$tmp/codes.json" > /dev/null; cmp data/codes.json "$tmp/codes.json"; cp data/{codes,second}.json "$tmp/"; python3 -B study/count.py "$tmp" > /dev/null; cmp data/summary.json "$tmp/summary.json"
 python3 -B - <<'P'
 import json, sys, tomllib
