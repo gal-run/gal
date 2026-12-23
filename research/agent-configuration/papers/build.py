@@ -86,7 +86,8 @@ def latex(markdown: str) -> str:
             kind = "section" if m[1] == "##" else "subsection"
             out.append(rf"\{kind}{'' if m[2] else '*'}{{{inline(m[3])}}}")
         elif first.startswith("|"):
-            out.append(table(block.split("\n")))
+            # a line that introduces the table stays on its page
+            out.append(("\\nopagebreak\n" if out[-1].endswith(":") else "") + table(block.split("\n")))
         else:
             assert not re.match(r"[-*>]\s|\d+\. |#|```|    ", first), f"not read: {first[:80]}"
             out.append(inline(" ".join(line.strip() for line in block.split("\n"))))

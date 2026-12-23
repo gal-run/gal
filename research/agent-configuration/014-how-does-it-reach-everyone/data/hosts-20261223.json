@@ -1,0 +1,8 @@
+{
+ "commit": "76ea97476d1e4919ff0e4c30e745e1a8e2c3792b",
+ "github_main": "76ea97476d1e4919ff0e4c30e745e1a8e2c3792b",
+ "gitea_main": "76ea97476d1e4919ff0e4c30e745e1a8e2c3792b",
+ "gitea_version": "28.5.0",
+ "report": {"command": "gal scan --all --json", "from_a_clone": "b9b5a30c1d56b63c", "from_a_plain_folder": "b9b5a30c1d56b63c", "without_a_network": "b9b5a30c1d56b63c"},
+ "note": "The Gitea copy was compared by its commit, which names the content of every file; it was not cloned again."
+}

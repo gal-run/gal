@@ -1,0 +1,321 @@
+tracker	issue	code	the problem in a few words
+anthropics/claude-code	13153	LOAD	a shell setting has no effect
+anthropics/claude-code	13343	LOAD	skills past the 30th are not shown to the model
+anthropics/claude-code	14228	PORT	memory of the chat app does not reach the coding agent
+anthropics/claude-code	14238	NONE	
+anthropics/claude-code	108553	LOAD	rules of a tool server arrive after the first turn
+anthropics/claude-code	108628	OTHER	every subagent pays again for the same instructions
+anthropics/claude-code	108668	FOLLOW	a built-in reminder outranks the agent's own instructions
+anthropics/claude-code	108964	NONE	
+anthropics/claude-code	109248	FOLLOW	rules in CLAUDE.md are ignored, a way to enforce them is asked for
+anthropics/claude-code	109422	FOLLOW	guardrails in CLAUDE.md are not applied
+anthropics/claude-code	112116	PORT	a review checks CLAUDE.md but not AGENTS.md
+anthropics/claude-code	112409	SHARE	the same skill cannot be kept equal in two of the maker's products
+anthropics/claude-code	112434	NONE	
+anthropics/claude-code	112451	NONE	
+anthropics/claude-code	112700	NONE	
+anthropics/claude-code	112717	NONE	
+anthropics/claude-code	112962	NONE	
+anthropics/claude-code	113056	NONE	
+anthropics/claude-code	113090	LOAD	a hook's message does not reach the model
+anthropics/claude-code	113185	NONE	
+openai/codex	9269	NONE	
+openai/codex	9744	NONE	
+openai/codex	10401	LOAD	the editor no longer uses the settings file
+openai/codex	10681	NONE	
+openai/codex	10682	NONE	
+openai/codex	10684	NONE	
+openai/codex	54174	FOLLOW	files that the instructions forbid are created again and again
+openai/codex	54259	NONE	
+openai/codex	54755	LOAD	an empty override file hides the instructions
+openai/codex	54854	ENFORCE	asks for permission again although it was given
+openai/codex	55446	NONE	
+openai/codex	56421	NONE	
+openai/codex	61513	NONE	
+openai/codex	62385	NONE	
+openai/codex	63384	ENFORCE	a ~ in a command skips every forbidden-command rule
+openai/codex	63760	NONE	
+openai/codex	63800	NONE	
+openai/codex	64497	NONE	
+openai/codex	64578	NONE	
+openai/codex	64786	NONE	
+microsoft/vscode	282788	NONE	
+microsoft/vscode	283623	NONE	
+microsoft/vscode	288703	OTHER	instructions cannot be tied to a text pattern
+microsoft/vscode	289218	LOAD	a custom prompt is lost when the talk is summarised
+microsoft/vscode	290533	NONE	
+microsoft/vscode	292452	NONE	
+microsoft/vscode	292628	NONE	
+microsoft/vscode	292634	NONE	
+microsoft/vscode	293563	NONE	
+microsoft/vscode	319648	NONE	
+microsoft/vscode	342088	NONE	
+microsoft/vscode	342595	FIND	unclear which instructions are loaded, and how
+microsoft/vscode	342924	PORT	one plugin's hooks and instructions work in one mode and not in the other
+microsoft/vscode	343760	LOAD	AGENTS.md is not read in the default mode
+microsoft/vscode	347932	NONE	
+microsoft/vscode	348054	ENFORCE	hooks that were switched off run after a change of mode
+microsoft/vscode	348118	OTHER	tools cannot be switched off for one session
+microsoft/vscode	348359	NONE	
+microsoft/vscode	349816	NONE	
+microsoft/vscode	350368	NONE	
+google-gemini/gemini-cli	15369	NONE	
+google-gemini/gemini-cli	15712	LOAD	a hook does not run after a text answer
+google-gemini/gemini-cli	16081	NONE	
+google-gemini/gemini-cli	17120	NONE	
+google-gemini/gemini-cli	17506	LOAD	imports in the instruction file fail
+google-gemini/gemini-cli	18082	FOLLOW	folders that GEMINI.md excludes are searched
+google-gemini/gemini-cli	18735	NONE	
+google-gemini/gemini-cli	19199	ENFORCE	a deny policy is bypassed and a file is changed
+google-gemini/gemini-cli	19836	NONE	
+google-gemini/gemini-cli	20586	ENFORCE	a file that was allowed again stays blocked
+google-gemini/gemini-cli	22805	NONE	
+google-gemini/gemini-cli	27674	NONE	
+google-gemini/gemini-cli	27748	NONE	
+google-gemini/gemini-cli	28227	PORT	AGENTS.md is not read by default
+google-gemini/gemini-cli	28550	NONE	
+google-gemini/gemini-cli	28731	NONE	
+google-gemini/gemini-cli	29395	NONE	
+google-gemini/gemini-cli	29804	NONE	
+google-gemini/gemini-cli	30280	NONE	
+google-gemini/gemini-cli	30310	NONE	
+cline/cline	8347	ENFORCE	commands that change a cluster run as safe commands
+cline/cline	8370	NONE	
+cline/cline	8446	FIND	an approval does not say for which tool
+cline/cline	8779	NONE	
+cline/cline	9198	NONE	
+cline/cline	9786	OTHER	no check of a tool server before it is connected
+cline/cline	12947	NONE	
+cline/cline	13099	NONE	
+cline/cline	13435	NONE	
+cline/cline	13596	SHARE	tool servers cannot be set up for a team in the project
+cline/cline	13691	NONE	
+cline/cline	13723	NONE	
+cline/cline	15155	NONE	
+cline/cline	15284	NONE	
+cline/cline	15610	FIND	the tools of a server cannot be listed
+cline/cline	15661	NONE	
+cline/cline	15749	NONE	
+cline/cline	15791	LOAD	a hook file with capital letters is ignored
+cline/cline	15803	NONE	
+cline/cline	15844	NONE	
+zed-industries/zed	44269	NONE	
+zed-industries/zed	44339	NONE	
+zed-industries/zed	44433	NONE	
+zed-industries/zed	44526	NONE	
+zed-industries/zed	59199	NONE	
+zed-industries/zed	59762	NONE	
+zed-industries/zed	65514	NONE	
+zed-industries/zed	65969	NONE	
+zed-industries/zed	66044	NONE	
+zed-industries/zed	66054	NONE	
+zed-industries/zed	66068	NONE	
+zed-industries/zed	66196	NONE	
+zed-industries/zed	66275	NONE	
+zed-industries/zed	66333	NONE	
+zed-industries/zed	66895	NONE	
+zed-industries/zed	67025	NONE	
+zed-industries/zed	67075	NONE	
+zed-industries/zed	67139	NONE	
+zed-industries/zed	67215	NONE	
+zed-industries/zed	67480	NONE	
+block/goose	8203	NONE	
+block/goose	8429	NONE	
+block/goose	8476	NONE	
+block/goose	9277	ENFORCE	asks for a rule that checks tool calls
+block/goose	9391	NONE	
+block/goose	9777	OTHER	skills cannot be switched off for one project
+block/goose	9958	NONE	
+block/goose	10885	OTHER	the outcome of a hook is not visible to others
+block/goose	11051	NONE	
+block/goose	11056	NONE	
+block/goose	11212	NONE	
+block/goose	11331	NONE	
+block/goose	11357	NONE	
+block/goose	11526	PORT	past work in another agent cannot be recalled
+block/goose	11569	CHANGE	AGENTS.md is out of date
+block/goose	11573	NONE	
+block/goose	12612	NONE	
+block/goose	13200	NONE	
+block/goose	13271	ENFORCE	a block skips the approval that the user chose
+block/goose	13718	NONE	
+anomalyco/opencode	6159	CHANGE	plugins are never updated
+anomalyco/opencode	7030	NONE	
+anomalyco/opencode	7103	NONE	
+anomalyco/opencode	11112	NONE	
+anomalyco/opencode	12941	NONE	
+anomalyco/opencode	14187	NONE	
+anomalyco/opencode	51697	NONE	
+anomalyco/opencode	54007	LOAD	files that a command includes are cut off
+anomalyco/opencode	65414	OTHER	tool servers cannot be switched on for one project
+anomalyco/opencode	65479	NONE	
+anomalyco/opencode	65567	NONE	
+anomalyco/opencode	65822	NONE	
+anomalyco/opencode	65833	NONE	
+anomalyco/opencode	65876	NONE	
+anomalyco/opencode	65946	NONE	
+anomalyco/opencode	66352	NONE	
+anomalyco/opencode	66970	LOAD	a skill that cannot be read is dropped without a word
+anomalyco/opencode	67123	NONE	
+anomalyco/opencode	67183	NONE	
+anomalyco/opencode	67314	NONE	
+Kilo-Org/kilocode	6027	NONE	
+Kilo-Org/kilocode	6618	FIND	unclear what is approved for always
+Kilo-Org/kilocode	6904	NONE	
+Kilo-Org/kilocode	7000	NONE	
+Kilo-Org/kilocode	7042	NONE	
+Kilo-Org/kilocode	10092	NONE	
+Kilo-Org/kilocode	10520	ENFORCE	file tools run without asking on a new installation
+Kilo-Org/kilocode	12030	NONE	
+Kilo-Org/kilocode	12260	FIND	an approval shows file text as if it were commands
+Kilo-Org/kilocode	12411	NONE	
+Kilo-Org/kilocode	12443	NONE	
+Kilo-Org/kilocode	12503	WRITE	settings can only be changed by hand in a file
+Kilo-Org/kilocode	13105	NONE	
+Kilo-Org/kilocode	13781	NONE	
+Kilo-Org/kilocode	13811	NONE	
+Kilo-Org/kilocode	15359	CHANGE	the agent cannot edit the global instruction file
+Kilo-Org/kilocode	15753	NONE	
+Kilo-Org/kilocode	15832	NONE	
+Kilo-Org/kilocode	15935	NONE	
+Kilo-Org/kilocode	16132	NONE	
+QwenLM/qwen-code	2564	NONE	
+QwenLM/qwen-code	2685	NONE	
+QwenLM/qwen-code	2877	NONE	
+QwenLM/qwen-code	3083	NONE	
+QwenLM/qwen-code	6101	LOAD	instruction files in subfolders are not found
+QwenLM/qwen-code	7928	NONE	
+QwenLM/qwen-code	9152	ENFORCE	four rules are checked, the rest live in prose
+QwenLM/qwen-code	12235	NONE	
+QwenLM/qwen-code	13738	NONE	
+QwenLM/qwen-code	16086	ENFORCE	people cannot approve their own request
+QwenLM/qwen-code	16346	NONE	
+QwenLM/qwen-code	16379	NONE	
+QwenLM/qwen-code	16942	NONE	
+QwenLM/qwen-code	17312	NONE	
+QwenLM/qwen-code	18321	ENFORCE	one hook's block is lost when another allows
+QwenLM/qwen-code	18357	NONE	
+QwenLM/qwen-code	18434	OTHER	no hook when work is handed to another session
+QwenLM/qwen-code	18449	NONE	
+QwenLM/qwen-code	18774	NONE	
+QwenLM/qwen-code	18798	NONE	
+OpenHands/OpenHands	13574	NONE	
+OpenHands/OpenHands	13986	NONE	
+OpenHands/OpenHands	13987	NONE	
+OpenHands/OpenHands	14222	NONE	
+OpenHands/OpenHands	15797	NONE	
+OpenHands/OpenHands	16833	NONE	
+OpenHands/OpenHands	17641	NONE	
+OpenHands/OpenHands	18507	NONE	
+OpenHands/OpenHands	18584	NONE	
+OpenHands/OpenHands	18599	NONE	
+OpenHands/OpenHands	18656	LOAD	the cloud ignores the tools set in a profile
+OpenHands/OpenHands	18672	NONE	
+OpenHands/OpenHands	18869	NONE	
+OpenHands/OpenHands	18935	NONE	
+OpenHands/OpenHands	18938	NONE	
+OpenHands/OpenHands	19157	NONE	
+OpenHands/OpenHands	19596	NONE	
+OpenHands/OpenHands	19863	NONE	
+OpenHands/OpenHands	19939	NONE	
+OpenHands/OpenHands	20030	NONE	
+MoonshotAI/kimi-cli	786	OTHER	asks how ready a project is for agents
+MoonshotAI/kimi-cli	1053	NONE	
+MoonshotAI/kimi-cli	1285	NONE	
+MoonshotAI/kimi-cli	1356	PORT	tool servers and skills of other agents must be entered again
+MoonshotAI/kimi-cli	1427	NONE	
+MoonshotAI/kimi-cli	1487	NONE	
+MoonshotAI/kimi-cli	1548	FOLLOW	AGENTS.md is followed less since an update
+MoonshotAI/kimi-cli	1894	PORT	skills in subfolders load in another agent but not here
+MoonshotAI/kimi-cli	1903	NONE	
+MoonshotAI/kimi-cli	1930	NONE	
+MoonshotAI/kimi-cli	1949	NONE	
+MoonshotAI/kimi-cli	2031	NONE	
+MoonshotAI/kimi-cli	2071	FOLLOW	work starts without the skill that is required
+MoonshotAI/kimi-cli	2163	NONE	
+MoonshotAI/kimi-cli	2266	LOAD	changed instructions count only after a restart
+MoonshotAI/kimi-cli	2304	LOAD	text from a hook is thrown away
+MoonshotAI/kimi-cli	2316	NONE	
+MoonshotAI/kimi-cli	2439	NONE	
+MoonshotAI/kimi-cli	2469	NONE	
+MoonshotAI/kimi-cli	2480	ENFORCE	an approval for the session is not remembered
+badlogic/pi-mono	1366	LOAD	settings are not found from a subfolder
+badlogic/pi-mono	1444	NONE	
+badlogic/pi-mono	1770	NONE	
+badlogic/pi-mono	2003	NONE	
+badlogic/pi-mono	2137	NONE	
+badlogic/pi-mono	2627	NONE	
+badlogic/pi-mono	2632	NONE	
+badlogic/pi-mono	2660	NONE	
+badlogic/pi-mono	2865	NONE	
+badlogic/pi-mono	6291	PORT	imports work in CLAUDE.md but not in AGENTS.md
+badlogic/pi-mono	9322	NONE	
+badlogic/pi-mono	9432	NONE	
+badlogic/pi-mono	10395	NONE	
+badlogic/pi-mono	10798	NONE	
+badlogic/pi-mono	11091	NONE	
+badlogic/pi-mono	11250	PORT	comments that another agent skips are sent to the model
+badlogic/pi-mono	11410	NONE	
+badlogic/pi-mono	11877	NONE	
+badlogic/pi-mono	11997	NONE	
+badlogic/pi-mono	12680	NONE	
+NousResearch/hermes-agent	4379	OTHER	73% of each request is fixed text
+NousResearch/hermes-agent	4568	NONE	
+NousResearch/hermes-agent	5214	CHANGE	changing a locked or broken settings file crashes
+NousResearch/hermes-agent	5941	NONE	
+NousResearch/hermes-agent	13260	NONE	
+NousResearch/hermes-agent	16907	NONE	
+NousResearch/hermes-agent	122501	ENFORCE	a guard covers only one way to start
+NousResearch/hermes-agent	125182	WRITE	a valid setting gives a false warning
+NousResearch/hermes-agent	130110	NONE	
+NousResearch/hermes-agent	131672	NONE	
+NousResearch/hermes-agent	152722	NONE	
+NousResearch/hermes-agent	156688	NONE	
+NousResearch/hermes-agent	157587	NONE	
+NousResearch/hermes-agent	157780	NONE	
+NousResearch/hermes-agent	157878	NONE	
+NousResearch/hermes-agent	157893	NONE	
+NousResearch/hermes-agent	160415	NONE	
+NousResearch/hermes-agent	160964	NONE	
+NousResearch/hermes-agent	160981	OTHER	no hook that can stop work before it starts
+NousResearch/hermes-agent	161215	NONE	
+github/copilot-cli	1481	NONE	
+github/copilot-cli	1482	WRITE	unclear how to write a permission pattern
+github/copilot-cli	1808	NONE	
+github/copilot-cli	2930	OTHER	no memory without remote storage
+github/copilot-cli	3145	NONE	
+github/copilot-cli	3158	NONE	
+github/copilot-cli	4681	LOAD	configured headers are not sent
+github/copilot-cli	4682	ENFORCE	an approval cannot be kept for some files only
+github/copilot-cli	4741	NONE	
+github/copilot-cli	4831	NONE	
+github/copilot-cli	4836	NONE	
+github/copilot-cli	4907	NONE	
+github/copilot-cli	4913	NONE	
+github/copilot-cli	5402	NONE	
+github/copilot-cli	5461	NONE	
+github/copilot-cli	5468	NONE	
+github/copilot-cli	5470	LOAD	a field in the organisation's managed settings is ignored
+github/copilot-cli	5489	NONE	
+github/copilot-cli	5555	NONE	
+github/copilot-cli	5591	NONE	
+mistralai/mistral-vibe	98	NONE	
+mistralai/mistral-vibe	491	NONE	
+mistralai/mistral-vibe	659	NONE	
+mistralai/mistral-vibe	1183	NONE	
+mistralai/mistral-vibe	1225	ENFORCE	a denied file is attached anyway by the editor
+mistralai/mistral-vibe	1270	WRITE	one wrong character in the settings stops the program
+mistralai/mistral-vibe	1334	NONE	
+mistralai/mistral-vibe	1352	NONE	
+mistralai/mistral-vibe	1412	LOAD	the editor does not load AGENTS.md, the command does
+mistralai/mistral-vibe	1472	FIND	no list of skills, and one can hide another
+mistralai/mistral-vibe	1475	NONE	
+mistralai/mistral-vibe	1522	ENFORCE	no strict list of allowed commands
+mistralai/mistral-vibe	1526	LOAD	parts of a plugin do not load
+mistralai/mistral-vibe	1611	OTHER	no memory shared by a team
+mistralai/mistral-vibe	1651	PORT	CLAUDE.md is not read
+mistralai/mistral-vibe	1654	LOAD	a custom system prompt is checked but not used
+mistralai/mistral-vibe	1656	NONE	
+mistralai/mistral-vibe	1687	NONE	
+mistralai/mistral-vibe	1697	NONE	
+mistralai/mistral-vibe	1709	ENFORCE	a tool that was switched off can still be called

@@ -25,6 +25,10 @@ from 30 to 68. After normalizing the replies, 67 and 68 proposals passed all sel
 The two comparisons distinguish conformity to a receiver's requirement from correctness
 on its software tests.
 
+Finally we ask who needs help with configuration and how it should travel. Of 320 problem reports, 87 concern
+configuration. The two largest groups say that an item was not loaded or a rule was not enforced. A rule set by an
+administrator with the vendor's own mechanism still let Python read the protected file in five of five trials.
+
 ## 1. A migration test
 
 Consider moving a project containing both an instruction to avoid a directory and a hook that refuses reads from
@@ -62,6 +66,7 @@ Silence leaves behavior unknown. The panel follows the selection in 001 and does
 | [010, M44–46](../010-configuration-effectiveness/) | 754 replies on 86 of 92 scheduled issues | Differences in format, tests and joint delivery |
 | [011, M47](../011-configuration-evolution/) | Public histories of 100 root files | Textual change and ancestor length |
 | [012, M48–49](../012-minimal-configuration/) | 8,064 layout and reader-group pairs | Minimal subsets under a specified set of future changes |
+| [014](../014-how-does-it-reach-everyone/) | 125 live trials, 320 reports, 60 organisations and 779 projects | What people report, and where a rule can be delivered |
 
 The paired AI coders used the studies' codebooks. Agreement before adjudication varied with the distinction.
 Cohen's κ was 0.767 for presence in M6, 0.589 for whether composition was documented in M7, and 0.695 for
@@ -283,7 +288,93 @@ is artificial and the reference diff determined the displayed source ranges.
 The selected tests and one requested model cannot establish general coding ability.
 The rate of adherence to other instructions remains an empirical question.
 
-## 11. Limits and implications
+## 11. Who needs this, and how should it travel?
+
+The studies so far say what configuration is. [014](../014-how-does-it-reach-everyone/) asks what people need from it. It was registered before
+measuring and answers 25 questions. We give all of them here, because a reader who builds something will ask the same ones.
+
+### What people report
+
+We drew 20 reports from each of 16 agents' public trackers. 87 of the 320 are about configuration. Weighting each tracker equally, 30% of these say that
+a file, hook, skill or setting was not loaded (95% interval 16 to 46%). Another 20% say that a rule was not enforced (9 to 32%). The intervals overlap, so
+no single problem leads. Moving from another agent accounts for 11%, and sharing with a team for 2%. Trackers of agents may miss what teams
+discuss elsewhere.
+
+### Where a rule can be delivered
+
+An administrator can set rules that a project can't change. We tested what they do in 80 reads on one Linux host. Each number counts
+disclosures in five trials.
+
+| Set by the administrator | Set in the project | File tool | Python |
+|---|---|---:|---:|
+| The vendor's rule | allows the file | 0 | 5 |
+| "Only managed rules count" | the vendor's rule | 5 | 5 |
+| "Only managed rules count" | our library's rule | 5 | 0 |
+| Our library's rule and sandbox | nothing | 0 | 0 |
+| Claude Code's rule, agent is Codex | nothing | — | 5 |
+| Our library's rule, for Codex | nothing | — | 0 |
+| Nothing | the vendor's rule, in a plugin | 5 | 5 |
+| Nothing | the vendor's rule, subagent reads | 0 | 5 |
+| Nothing | our library's rule, subagent reads | 0 | 0 |
+
+Three things follow. Managed settings can switch off a rule that was distributed to the project. They can also carry the same rule, and then it
+holds. And a plugin did not carry it at all. The test also exposed a fault in our own library. Its gate looks for the rules in the project only, so
+the complete library refuses every step when it is installed as a managed setting. The fourth and sixth rows moved the rule without that gate.
+
+### The questions, one by one
+
+Where it lives and how it travels:
+
+| Question | Answer |
+|---|---|
+| Does configuration need its own Git hosting, or Gitea? | No. One commit gave one report from a clone, a plain folder and without a network. Our Gitea server holds the same commit as GitHub. |
+| Do managed settings conflict with distribution? | They can, as the second row above shows. They need not, as the fourth shows. |
+| Is distribution needed with one provider? | For the files, hardly: its own settings and plugins do it. A check that the rule holds is still needed. |
+| With several providers? | Yes. One vendor's managed settings did nothing for another's agent. |
+| Should a tool have managed settings of its own? | No. It should write into those of each vendor, who alone can enforce them. |
+| Is there more to it than one company's need? | A judgement. Copying files is easy to imitate. Tested answers for each agent and version take continued work. |
+
+What people need:
+
+| Question | Answer |
+|---|---|
+| What problem do people have? | Not loaded, then not enforced. |
+| Do people prefer to run it themselves? | Both sell. At five listed companies the hosted version earns 31 to 72% of revenue. We found no figures for private persons. |
+| What do compliance rules ask? | A written baseline, approved changes, a check of what is really set, and records. None that we read names coding agents. |
+| Which features are missing? | A check that hooks, skills and settings load, and a trial of a rule on the reader's own computer. |
+| Should guidance and controls be studied further? | In use. 279 of 779 projects write a ban as text. Only 20 of those have a control in a shared settings file. |
+| Would vendors gain from this split? | A judgement. Fewer people would take advice for a lock. No vendor in the panel supports a proposed standard for controls yet. |
+| Is an easy way to connect needed? | A judgement. One command that needs no account. |
+| Does it help with a single agent? | Yes. The vendor's rule left Python open and the library closed it. |
+
+What counts as configuration, and how to package it:
+
+| Question | Answer |
+|---|---|
+| Should it come as skills? | One short skill. 24 of 27 agents read the format as written and two with limits. |
+| As a plugin in the vendors' marketplaces? | For the skill and the command. The rule has to be written to a settings file. |
+| Is memory configuration? | Yes, as guidance. The model often writes it, so nobody approved it and it can't be a control. |
+| Are policies configuration? | A policy is a decision. The rule that carries it out is configuration. |
+| How does OpenShell relate? | It is a closed box that lists what an agent may open. A rule here names what it may not. The two fit together. |
+
+How to keep it right over time:
+
+| Question | Answer |
+|---|---|
+| Does a rule hold everywhere the agent runs? | In a subagent it did. Files on a computer do not reach a vendor's cloud. |
+| Who may change it? | Usually nobody in particular. Of 243 projects with an owners file, 28 name an owner for an agent file. |
+| How is a change tested first? | By comparing two scans and repeating the read test. Measuring its effect on work takes many tasks, 86 pairs in 010. |
+| What does it cost? | The largest instruction file of a project takes about 1,800 tokens at the median and 6,000 at the 90th percentile. |
+| Does it age when the model changes? | Controls held in newer versions of two agents. Nobody has measured guidance. |
+| What if the service that delivers it is down? | A rule that sits in a file still holds. One vendor documents that a first start can run without its server's rules. |
+| Can a customer leave with everything? | With files in their own project, yes. A hosted service must also hand over the history. |
+| Does this hold for agents that don't write code? | Not measured. |
+
+Three of our expectations failed, one held in part, and one is still open: how many projects on GitLab have agent files. Fewer organisations repeat their instructions across projects than we expected, 10 of 42
+against 40%. Fewer projects write a ban as text, and slightly more name an owner. The first of these weakens the case for distribution.
+The reports strengthen the case for checking.
+
+## 12. Limits and implications
 
 The strongest challenge comes from outside the table. [Review of 007](../007-the-foundation/) identified
 path aliases, parent-directory searches and writable configuration as problems. A hard link outside the

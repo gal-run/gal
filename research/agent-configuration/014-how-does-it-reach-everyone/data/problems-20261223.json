@@ -1,0 +1,76 @@
+{
+ "read": 320,
+ "trackers": 16,
+ "about_configuration": 87,
+ "trackers_with_one": 15,
+ "leading": [
+  "LOAD",
+  "ENFORCE"
+ ],
+ "one_problem_leads": false,
+ "table": {
+  "LOAD": {
+   "share": 0.302,
+   "low": 0.164,
+   "high": 0.457,
+   "issues": 23,
+   "trackers": 12
+  },
+  "FIND": {
+   "share": 0.065,
+   "low": 0.0,
+   "high": 0.156,
+   "issues": 6,
+   "trackers": 4
+  },
+  "FOLLOW": {
+   "share": 0.059,
+   "low": 0.006,
+   "high": 0.133,
+   "issues": 7,
+   "trackers": 4
+  },
+  "ENFORCE": {
+   "share": 0.2,
+   "low": 0.093,
+   "high": 0.32,
+   "issues": 18,
+   "trackers": 11
+  },
+  "PORT": {
+   "share": 0.112,
+   "low": 0.024,
+   "high": 0.225,
+   "issues": 10,
+   "trackers": 7
+  },
+  "SHARE": {
+   "share": 0.017,
+   "low": 0.0,
+   "high": 0.058,
+   "issues": 2,
+   "trackers": 2
+  },
+  "CHANGE": {
+   "share": 0.054,
+   "low": 0.0,
+   "high": 0.13,
+   "issues": 4,
+   "trackers": 4
+  },
+  "WRITE": {
+   "share": 0.047,
+   "low": 0.0,
+   "high": 0.12,
+   "issues": 4,
+   "trackers": 4
+  },
+  "OTHER": {
+   "share": 0.143,
+   "low": 0.058,
+   "high": 0.249,
+   "issues": 13,
+   "trackers": 10
+  }
+ }
+}

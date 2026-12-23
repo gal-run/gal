@@ -60,7 +60,7 @@ the proposed revision. A harness can learn how to respond to the next failed che
 
 ## Status
 
-The project covers configuration (001–012), enforcement (E001–E008), recursive harness improvement (H001–H002), harness memory (H003)
+The project covers configuration (001–012 and 014), enforcement (E001–E008), recursive harness improvement (H001–H002), harness memory (H003)
 and governance (G001, draft).
 The [research reports](#papers) describe the evidence for each question. Each answer is limited to
 its stated documents, interfaces, versions, workloads or mathematical assumptions.
@@ -114,6 +114,9 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
   [012](012-minimal-configuration/) gives the smallest subsets that preserve the measured readings.
   Of 8,064 layout and profile-group pairs, 1,340 required retaining more files when up to two future
   deletions had to be tolerated. These are finite results under the stated edit rules.
+- **014** (23 December 2026) [asks what people need from configuration and how it should reach them](014-how-does-it-reach-everyone/).
+  Of 320 public reports, 87 are about configuration, most often a file that wasn't loaded or a rule that wasn't enforced.
+  In 80 reads, an administrator's settings could switch off a rule in the project, and could also carry a rule that held.
 - The enforcement studies begin with [which enforcement, and the questions it
   asks](#after-configuration-enforcement). **Question E001 is answered** (14 December 2026), [the kinds of
   enforcement](E001-what-kinds-of-enforcement/) in computer security, control theory, law and AI agents, with one
@@ -193,7 +196,8 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-1. [What survives a change of coding agent?](papers/configuration.md) ([PDF](papers/configuration.pdf)) covers 001–012 and the configuration evidence from E007.
+1. [What survives a change of coding agent?](papers/configuration.md) ([PDF](papers/configuration.pdf)) covers 001–012, 014 and the configuration evidence from E007.
+   A [34-second simulation](papers/simulation/line-lab/) shows the main idea.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).
@@ -429,6 +433,7 @@ primary sources or a measurement that anyone can rerun.
 | [010](010-configuration-effectiveness/) | Does a configuration help deliver working changes? | measured, 15 Dec 2026 |
 | [011](011-configuration-evolution/) | What survives edits to a real instruction file? | measured, 15 Dec 2026 |
 | [012](012-minimal-configuration/) | Which files suffice now and after a move or deletion? | measured and proved within the model, 15 Dec 2026 |
+| [014](014-how-does-it-reach-everyone/) | What do people need from configuration, and how should it reach them? | answered, 23 Dec 2026 |
 
 ## After configuration: enforcement
 

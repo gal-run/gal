@@ -1,0 +1,408 @@
+{
+ "controls": {
+  "popular": {
+   "with_instructions": 540,
+   "write_a_ban": 211,
+   "of_those_with_a_control": 16,
+   "of_those_another_agents_settings_folder": 40,
+   "any_control": 31,
+   "median_bans_per_project": 1
+  },
+  "ordinary": {
+   "with_instructions": 239,
+   "write_a_ban": 68,
+   "of_those_with_a_control": 4,
+   "of_those_another_agents_settings_folder": 10,
+   "any_control": 11,
+   "median_bans_per_project": 1.0
+  }
+ },
+ "cost": {
+  "projects": 779,
+  "characters": {
+   "median": 7078,
+   "p90": 23985,
+   "largest": 509769
+  },
+  "tokens_estimate": {
+   "median": 1769,
+   "p90": 5996,
+   "largest": 127442
+  }
+ },
+ "organisations": {
+  "drawn": 60,
+  "two_or_more_projects_with_files": 42,
+  "share_a_block": 10,
+  "of_those_drifted": 5,
+  "drifted_at_all": 5,
+  "median_projects_with_files": 3.0,
+  "rows": [
+   {
+    "projects": 29,
+    "with_files": 13,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 10,
+    "shared": 2,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 10,
+    "shared": 18,
+    "drifted": 1
+   },
+   {
+    "projects": 7,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 5,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 8,
+    "with_files": 6,
+    "shared": 1,
+    "drifted": 0
+   },
+   {
+    "projects": 13,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 14,
+    "with_files": 4,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 21,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 12,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 3,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 12,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 19,
+    "shared": 21,
+    "drifted": 12
+   },
+   {
+    "projects": 2,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 9,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 11,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 19,
+    "shared": 17,
+    "drifted": 3
+   },
+   {
+    "projects": 30,
+    "with_files": 4,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 3,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 7,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 6,
+    "with_files": 2,
+    "shared": 3,
+    "drifted": 0
+   },
+   {
+    "projects": 2,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 3,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 11,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 6,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 2,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 1,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 10,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 6,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 11,
+    "with_files": 5,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 2,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 10,
+    "with_files": 5,
+    "shared": 8,
+    "drifted": 26
+   },
+   {
+    "projects": 6,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 26,
+    "with_files": 4,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 3,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 8,
+    "shared": 3,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 5,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 10,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 4,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 9,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 30,
+    "with_files": 15,
+    "shared": 2,
+    "drifted": 4
+   },
+   {
+    "projects": 30,
+    "with_files": 9,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 18,
+    "with_files": 5,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 13,
+    "with_files": 3,
+    "shared": 17,
+    "drifted": 0
+   },
+   {
+    "projects": 2,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 7,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 21,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 1,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 9,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 9,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 6,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 4,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 1,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 6,
+    "with_files": 3,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 2,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 2,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 5,
+    "with_files": 1,
+    "shared": 0,
+    "drifted": 0
+   },
+   {
+    "projects": 6,
+    "with_files": 2,
+    "shared": 0,
+    "drifted": 0
+   }
+  ]
+ },
+ "owners": {
+  "with_an_owners_file": 243,
+  "name_an_agent_file": 28,
+  "one_owner_for_everything": 111
+ }
+}
