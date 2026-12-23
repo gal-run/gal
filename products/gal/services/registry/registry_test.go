@@ -174,6 +174,58 @@ func TestAgentsCarryHowTheyCombineRules(t *testing.T) {
 	}
 }
 
+func TestPortableIsTheStudysOwnTable(t *testing.T) {
+	study, err := os.ReadFile("../../../../research/agent-configuration/004-what-is-portable/data/portable-20261214.json")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !bytes.Equal(study, portableJSON) {
+		t.Fatal("portable.json differs from the study's table")
+	}
+	if _, err := loadPortable(append(bytes.Clone(study), ' ')); err == nil {
+		t.Fatal("a changed table was accepted")
+	}
+	var p Portable
+	if code := get(t, "GET", "/v1/portable", &p); code != http.StatusOK || len(p.Items) != 10 || len(p.Agents) != 27 {
+		t.Fatalf("%d: %d items, %d agents", code, len(p.Items), len(p.Agents))
+	}
+}
+
+func TestAgentsCarryWhatTheyTakeFromOthers(t *testing.T) {
+	var a Agents
+	get(t, "GET", "/v1/agents", &a)
+	if a.TakesRead != "2026-12-14" {
+		t.Fatalf("read %s", a.TakesRead)
+	}
+	count, total := map[string]int{}, 0
+	for _, agent := range a.Agents {
+		for _, taken := range agent.Takes {
+			total++
+			count[taken.Item+" "+taken.Code]++
+			if taken.Code == "reads-with-limits" && taken.Detail == nil {
+				t.Errorf("%s: a limit on %s that does not say what it is", agent.Name, taken.Name)
+			}
+		}
+	}
+	// Section 3.2 of the study: 26 agents read AGENTS.md, 5 of them with a limit; 15 of 25 read CLAUDE.md; 7 of 24 run Claude Code's hooks.
+	want := map[string]int{"agents-md reads": 21, "agents-md reads-with-limits": 5, "claude-md reads": 7, "claude-md reads-with-limits": 8,
+		"claude-md imports": 4, "hook-format reads": 3, "hook-format reads-with-limits": 4, "hook-format imports": 2, "hook-format not-documented": 15}
+	for key, n := range want {
+		if count[key] != n {
+			t.Errorf("%s: %d agents, the study says %d", key, count[key], n)
+		}
+	}
+	if total != 270 {
+		t.Errorf("%d answers, the study has 270", total)
+	}
+	if err := addPortable([]Agent{{ID: "other"}}, Portable{}); err == nil {
+		t.Fatal("an agent missing from question 004's table was accepted")
+	}
+	if err := addPortable([]Agent{{ID: "x"}}, Portable{Items: []PortableItem{{ID: "hooks"}}, Agents: []Taking{{ID: "x"}}}); err == nil {
+		t.Fatal("an item with no answer was accepted")
+	}
+}
+
 func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
 	var g Grouped
 	if code := get(t, "GET", "/v1/configurations/sample", &g); code != http.StatusOK {

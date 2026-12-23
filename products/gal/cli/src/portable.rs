@@ -1,0 +1,268 @@
+//! Question 004's table of what each agent does with configuration written for another, pinned by hash.
+//!
+//! `research/agent-configuration/004-what-is-portable/data/portable-20261214.json` is read at build time. The study's own script writes it from the coded
+//! data; it is never edited by hand. It holds what each agent's documentation says on one day. Nothing was run, so nothing here says what an agent does.
+//!
+//! An item is a family of files ("skills from another agent's or a shared folder"), and agents differ in which of them they read. The study's detail says
+//! which, so an answer about one agent always carries it.
+
+use crate::compose;
+use crate::parts::{self, Parts};
+use crate::walk::Walked;
+use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
+use std::sync::OnceLock;
+
+const RAW: &str = include_str!("../../../../research/agent-configuration/004-what-is-portable/data/portable-20261214.json");
+
+/// sha256 of `data/portable-20261214.json`.
+pub const PORTABLE_SHA256: &str = "138fcc3b25b89ace76296adc1dab9aa98fb3c64aaa7a93dadfed2b2bba630f34";
+
+#[derive(Deserialize)]
+struct Table {
+    documentation_read: String,
+    items: Vec<ItemEntry>,
+    agents: Vec<Agent>,
+}
+
+#[derive(Deserialize)]
+struct ItemEntry {
+    id: String,
+    paths: Vec<String>,
+}
+
+#[derive(Deserialize)]
+struct Agent {
+    id: String,
+    name: String,
+    items: BTreeMap<String, Said>,
+}
+
+#[derive(Deserialize)]
+struct Said {
+    code: String,
+    detail: Option<String>,
+}
+
+fn table() -> &'static Table {
+    static TABLE: OnceLock<Table> = OnceLock::new();
+    TABLE.get_or_init(|| serde_json::from_str(RAW).expect("the embedded question 004 table is valid JSON"))
+}
+
+/// What one agent's documentation says it does with an item.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Reader {
+    pub agent: String,
+    pub name: String,
+    /// The study's code, or `none` when the agent has no such mechanism.
+    pub code: String,
+    /// Which files, and under which limit.
+    pub detail: Option<String>,
+    /// The files listed that question 002's table names for this agent: its own, or shared by name.
+    pub own: Vec<String>,
+}
+
+/// An item of question 004 that is in the folder.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Item {
+    pub item: String,
+    pub files: Vec<String>,
+    pub agents: Vec<Reader>,
+}
+
+/// The question 004 view of a folder.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+pub struct Portability {
+    pub source: String,
+    pub items: Vec<Item>,
+}
+
+/// The id of an agent given by id or by name, in any case.
+pub fn agent_id(given: &str) -> Option<&'static str> {
+    table().agents.iter().find(|a| a.id.eq_ignore_ascii_case(given) || a.name.eq_ignore_ascii_case(given)).map(|a| a.id.as_str())
+}
+
+pub fn agent_ids() -> Vec<&'static str> {
+    table().agents.iter().map(|a| a.id.as_str()).collect()
+}
+
+/// Build the view: every item with a file here and, for each agent (or the one asked for), what it does with it.
+pub fn portability_view(walked: &[Walked], parts: &Parts, only: Option<&str>) -> Portability {
+    let items = table().items.iter().filter_map(|entry| {
+        let holds = |path: &str| {
+            let segments: Vec<&str> = path.split('/').collect();
+            entry.paths.iter().any(|p| parts::names(p.trim_end_matches('/'), p.ends_with('/'), &segments))
+        };
+        let mut files: Vec<String> = walked.iter().map(|w| w.path.clone()).filter(|p| holds(p)).collect();
+        files.sort();
+        let own = |agent: &str| {
+            let names_it = |f: &&String| parts.files.iter().any(|p| p.path == **f && p.parts.iter().any(|k| k.agents.iter().any(|a| a == agent)));
+            files.iter().filter(names_it).cloned().collect()
+        };
+        let agents = table().agents.iter().filter(|a| only.is_none_or(|o| o == a.id)).map(|a| {
+            let said = &a.items[&entry.id];
+            Reader { agent: a.id.clone(), name: a.name.clone(), code: said.code.clone(), detail: said.detail.clone(), own: own(&a.id) }
+        });
+        let agents = agents.collect();
+        (!files.is_empty()).then(|| Item { item: entry.id.clone(), files, agents })
+    });
+    Portability { source: format!("question 004 table of {} (gal-run/gal)", table().documentation_read), items: items.collect() }
+}
+
+/// What the item is, as the study asks about it.
+fn about(item: &str) -> &'static str {
+    match item {
+        "agents-md" => "AGENTS.md",
+        "claude-md" => "CLAUDE.md or .claude/rules",
+        "other-instruction-files" => "another agent's rule file",
+        "foreign-skill-paths" => "skills in another agent's or a shared folder",
+        "mcp-config" => "tool servers written for another agent",
+        "plugin-format" => "Claude Code or Agent Plugins packages",
+        "hook-format" => "hooks written for Claude Code",
+        "command-agent-files" => "another agent's commands or subagents",
+        _ => "this item",
+    }
+}
+
+fn answer(code: &str) -> &'static str {
+    match code {
+        "reads" => "reads as written",
+        "reads-with-limits" => "reads with a limit",
+        "imports" => "imports or converts",
+        "same-shape" => "uses the same shape, so an entry can be copied",
+        "other-shape" => "uses its own shape, so an entry must be rewritten",
+        "own-format" => "documents its own files only",
+        "none" => "has no such mechanism",
+        _ => "not mentioned in the documentation read",
+    }
+}
+
+fn shown(files: &[String]) -> String {
+    let named: Vec<String> = files.iter().take(3).map(|f| f.escape_debug().to_string()).collect();
+    if files.len() > 3 { format!("{} and {} more", named.join(", "), files.len() - 3) } else { named.join(", ") }
+}
+
+/// The lines of the report, or none when no item is here. With one agent asked for, what it does with each item; otherwise how many do what.
+pub fn render(view: &Portability, only: Option<&str>) -> Vec<String> {
+    if view.items.is_empty() {
+        return Vec::new();
+    }
+    let who = only.map_or("another agent", |_| view.items[0].agents[0].name.as_str());
+    let mut out = vec![format!("What does {who} do with these files? (question 004: what the documentation says; nothing was run)")];
+    for item in &view.items {
+        let files = shown(&item.files);
+        out.push(if files == about(&item.item) { format!("  {files}") } else { format!("  {}: {files}", about(&item.item)) });
+        if only.is_some() {
+            let reader = &item.agents[0];
+            if !reader.own.is_empty() && item.item != "agents-md" {
+                out.push(format!("    its own documentation names {}", shown(&reader.own)));
+            }
+            if reader.own.len() < item.files.len() || item.item == "agents-md" {
+                out.push(format!("    {}{}", answer(&reader.code), reader.detail.as_ref().map(|d| format!(": {d}")).unwrap_or_default()));
+            }
+            continue;
+        }
+        let count = |code: &str| item.agents.iter().filter(|a| a.code == code).count();
+        // as section 3.2 counts: without the agents that have no such thing, and without the one whose format it is
+        let owner = if item.item == "command-agent-files" { 0 } else { count("own-format") };
+        let codes = [("reads", "read as written by"), ("reads-with-limits", "with a limit by"), ("same-shape", "the same shape in"), ("other-shape", "another shape in"), ("imports", "imported or converted by"), ("own-format", "only their own by"), ("not-documented", "not mentioned by")];
+        let counts: Vec<String> = codes.iter().filter(|(code, _)| count(code) > 0 && !(*code == "own-format" && owner > 0)).map(|(code, says)| format!("{says} {}", count(code))).collect();
+        out.push(format!("    of the {} {}agents that have such files: {}", item.agents.len() - count("none") - owner, if owner > 0 { "other " } else { "" }, counts.join(", ")));
+        if item.item == "hook-format" {
+            // section 2.6: the text of a hook can move while the rule that made its block hold stays behind
+            let run: Vec<&Reader> = item.agents.iter().filter(|a| a.code.starts_with("reads")).collect();
+            let keep: Vec<&str> = run.iter().filter(|a| compose::a_block_holds(&a.agent)).map(|a| a.name.as_str()).collect();
+            out.push(format!("    of the {} that run them, {} document that any block wins: {}", run.len(), keep.len(), keep.join(", ")));
+        }
+    }
+    if only.is_none() {
+        out.push("  Which files, and which limit, differ by agent: gal scan --for AGENT, for example --for openai-codex".into());
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::parts::parts_view;
+    use sha2::{Digest, Sha256};
+
+    fn view(paths: &[&str], only: Option<&str>) -> Portability {
+        let walked: Vec<Walked> = paths.iter().map(|p| Walked { path: p.to_string(), bytes: 1 }).collect();
+        portability_view(&walked, &parts_view(&walked), only)
+    }
+
+    #[test]
+    fn the_embedded_table_is_the_pinned_one() {
+        let hex: String = Sha256::digest(RAW.as_bytes()).iter().map(|b| format!("{b:02x}")).collect();
+        assert_eq!(hex, PORTABLE_SHA256);
+    }
+
+    #[test]
+    fn it_holds_what_the_study_counted() {
+        let count = |item: &str, code: &str| table().agents.iter().filter(|a| a.items[item].code == code).count();
+        assert_eq!((table().agents.len(), table().items.len()), (27, 10));
+        assert_eq!((count("agents-md", "reads"), count("agents-md", "reads-with-limits")), (21, 5));
+        assert_eq!((count("claude-md", "reads"), count("claude-md", "reads-with-limits"), count("claude-md", "imports")), (7, 8, 4));
+        assert_eq!((count("hook-format", "reads"), count("hook-format", "reads-with-limits"), count("hook-format", "imports")), (3, 4, 2));
+        assert_eq!((count("mcp-config", "same-shape"), count("mcp-config", "other-shape")), (9, 3));
+    }
+
+    #[test]
+    fn every_limit_says_what_it_is() {
+        for agent in &table().agents {
+            assert!(agent.items.values().all(|s| s.code != "reads-with-limits" || s.detail.is_some()), "{}", agent.id);
+        }
+    }
+
+    #[test]
+    fn each_file_is_under_the_item_the_study_asks_about() {
+        let found = view(&["AGENTS.md", "src/CLAUDE.md", ".claude/rules/a.md", "GEMINI.md", ".agents/skills/x/SKILL.md", ".mcp.json", ".claude/settings.json", ".claude/agents/r.md", "notes.md", ".claude/rules"], None);
+        let items: Vec<(&str, Vec<&str>)> = found.items.iter().map(|i| (i.item.as_str(), i.files.iter().map(String::as_str).collect())).collect();
+        assert_eq!(items, [
+            ("agents-md", vec!["AGENTS.md"]),
+            ("claude-md", vec![".claude/rules/a.md", "src/CLAUDE.md"]),
+            ("other-instruction-files", vec!["GEMINI.md"]),
+            ("foreign-skill-paths", vec![".agents/skills/x/SKILL.md"]),
+            ("mcp-config", vec![".mcp.json"]),
+            ("hook-format", vec![".claude/settings.json"]),
+            ("command-agent-files", vec![".claude/agents/r.md"]),
+        ]);
+        assert!(view(&["README.md"], None).items.is_empty() && render(&view(&["README.md"], None), None).is_empty());
+    }
+
+    #[test]
+    fn the_guarantee_of_a_hook_moves_to_two_agents_only() {
+        let text = render(&view(&[".claude/settings.json"], None), None).join("\n");
+        assert!(text.contains("of the 24 other agents that have such files: read as written by 3, with a limit by 4, imported or converted by 2, not mentioned by 15"), "{text}");
+        assert!(text.contains("of the 7 that run them, 2 document that any block wins: Factory, ZCode"), "{text}");
+    }
+
+    #[test]
+    fn one_agent_gets_its_answer_with_the_limit() {
+        let ask = |paths: &[&str], id: &str| render(&view(paths, Some(id)), Some(id)).join("\n");
+        let zed = ask(&["AGENTS.md"], "zed");
+        assert!(zed.starts_with("What does Zed do with these files?") && zed.contains("reads with a limit: "), "{zed}");
+        assert!(ask(&[".claude/settings.json"], "openhands").contains("reads as written: hooks/hooks.json in a Claude Code plugin; its own tool names"), "a bare yes would mislead");
+        assert!(ask(&["CLAUDE.md"], "kiro").contains("not mentioned in the documentation read"));
+        assert!(!ask(&["CLAUDE.md"], "kiro").contains("another agent"));
+    }
+
+    #[test]
+    fn an_agents_own_file_is_not_called_foreign() {
+        let ask = |paths: &[&str], id: &str| render(&view(paths, Some(id)), Some(id)).join("\n");
+        let gemini = ask(&["GEMINI.md"], "gemini-cli");
+        assert!(gemini.contains("its own documentation names GEMINI.md") && !gemini.contains("not mentioned"), "{gemini}");
+        let claude = ask(&[".claude/skills/a/SKILL.md", ".claude/rules/a.md", "GEMINI.md"], "claude-code");
+        assert!(claude.contains("its own documentation names .claude/rules/a.md"), "{claude}");
+        assert!(claude.contains("its own documentation names .claude/skills/a/SKILL.md"), "{claude}");
+        assert!(claude.contains("imports or converts: /init folds"), "{claude}");
+    }
+
+    #[test]
+    fn an_agent_is_found_by_id_or_name_and_paths_are_escaped() {
+        assert_eq!((agent_id("OpenAI Codex"), agent_id("CLAUDE-CODE"), agent_id("nobody")), (Some("openai-codex"), Some("claude-code"), None));
+        let text = render(&view(&["a\x1b[31m/AGENTS.md"], None), None).join("\n");
+        assert!(!text.contains('\x1b') && text.contains("a\\u{1b}[31m/AGENTS.md"), "{text}");
+    }
+}

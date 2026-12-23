@@ -1,0 +1,1362 @@
+{
+ "question": "004",
+ "documentation_read": "2026-12-14",
+ "source": "data/portability-coded-20261214.tsv",
+ "source_sha256": "480bf14f23ff8a0e450627a83fcaade67406d55299249963b0e4e8096d79ed35",
+ "note": "What agents document, not what they do: nothing was run. Written by scripts/portable.py; never edited by hand.",
+ "items": [
+  {
+   "id": "agents-md",
+   "name": "AGENTS.md",
+   "kinds": [
+    "instruction-file"
+   ],
+   "paths": [
+    "AGENTS.md"
+   ]
+  },
+  {
+   "id": "claude-md",
+   "name": "CLAUDE.md",
+   "kinds": [
+    "instruction-file"
+   ],
+   "paths": [
+    "CLAUDE.md",
+    ".claude/rules/"
+   ]
+  },
+  {
+   "id": "other-instruction-files",
+   "name": "Other rule files",
+   "kinds": [
+    "instruction-file"
+   ],
+   "paths": [
+    ".cursorrules",
+    ".cursor/rules/",
+    "GEMINI.md",
+    ".windsurfrules",
+    ".clinerules",
+    ".clinerules/",
+    ".github/copilot-instructions.md"
+   ]
+  },
+  {
+   "id": "skill-format",
+   "name": "Skill format",
+   "kinds": [
+    "skill"
+   ],
+   "paths": []
+  },
+  {
+   "id": "foreign-skill-paths",
+   "name": "Skill folders",
+   "kinds": [
+    "skill"
+   ],
+   "paths": [
+    ".claude/skills/",
+    ".agents/skills/",
+    ".codex/skills/"
+   ]
+  },
+  {
+   "id": "mcp-config",
+   "name": "MCP",
+   "kinds": [
+    "mcp-server"
+   ],
+   "paths": [
+    ".mcp.json"
+   ]
+  },
+  {
+   "id": "plugin-format",
+   "name": "Plugins",
+   "kinds": [
+    "plugin"
+   ],
+   "paths": [
+    ".claude-plugin/plugin.json"
+   ]
+  },
+  {
+   "id": "hook-format",
+   "name": "Hooks",
+   "kinds": [
+    "hook"
+   ],
+   "paths": [
+    ".claude/settings.json"
+   ]
+  },
+  {
+   "id": "command-agent-files",
+   "name": "Commands, agents",
+   "kinds": [
+    "command",
+    "subagent"
+   ],
+   "paths": [
+    ".claude/commands/",
+    ".claude/agents/",
+    ".github/prompts/",
+    ".cursor/commands/"
+   ]
+  },
+  {
+   "id": "import-tool",
+   "name": "Import",
+   "kinds": [
+    "settings-file"
+   ],
+   "paths": []
+  }
+ ],
+ "agents": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "items": {
+    "agents-md": {
+     "code": "reads-with-limits",
+     "detail": "in place of CLAUDE.md; a CLAUDE.local.md stops it"
+    },
+    "claude-md": {
+     "code": "own-format",
+     "detail": "Claude Code's own file"
+    },
+    "other-instruction-files": {
+     "code": "imports",
+     "detail": "/init folds .cursor/rules, .cursorrules, copilot-instructions (and with a flag .devin/rules, .windsurf/rules, .clinerules) into CLAUDE.md"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with name and description front matter"
+    },
+    "foreign-skill-paths": {
+     "code": "imports",
+     "detail": "only .claude/skills read; /import carries over another agent's skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "own .mcp.json is the mcpServers shape; /import carries another agent's servers over"
+    },
+    "plugin-format": {
+     "code": "own-format",
+     "detail": ".claude-plugin/plugin.json, marketplace.json"
+    },
+    "hook-format": {
+     "code": "own-format",
+     "detail": "Claude Code's hook events and JSON"
+    },
+    "command-agent-files": {
+     "code": "imports",
+     "detail": "own .claude/commands and .claude/agents; /import carries another agent's commands and subagents over"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "/import from a supported coding agent (instructions, MCP, commands, subagents, skills); /init folds other rule files in"
+    }
+   }
+  },
+  {
+   "id": "openai-codex",
+   "name": "OpenAI Codex",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "global and project, layered"
+    },
+    "claude-md": {
+     "code": "imports",
+     "detail": "migration from Claude Code: CLAUDE.md to AGENTS.md"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "directory with SKILL.md; name and description required"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills (repository, user); migration copies ~/.claude/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "TOML [mcp_servers] tables; the migration imports MCP server config"
+    },
+    "plugin-format": {
+     "code": "imports",
+     "detail": "plugins detected from .claude/settings.json (enabledPlugins, extraKnownMarketplaces)"
+    },
+    "hook-format": {
+     "code": "imports",
+     "detail": "external-agent migration item type hooks"
+    },
+    "command-agent-files": {
+     "code": "imports",
+     "detail": "migration item types commands and subagents"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "externalAgentConfig migration from Claude Code (config, skills, AGENTS.md, plugins, MCP, subagents, hooks, commands, sessions)"
+    }
+   }
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "items": {
+    "agents-md": {
+     "code": "reads-with-limits",
+     "detail": "repository-wide; not all Copilot features"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "Copilot code review reads it; not all features"
+    },
+    "other-instruction-files": {
+     "code": "reads-with-limits",
+     "detail": "GEMINI.md; code review, not all features"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "folder with SKILL.md; name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".claude/skills, .agents/skills (project); ~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "Claude Desktop's configuration, in VS Code"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Agent Plugins 1.0 and its legacy CLI format"
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": ".github/agents"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "MCP configuration from Claude Desktop"
+    }
+   }
+  },
+  {
+   "id": "vs-code",
+   "name": "VS Code",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "workspace instructions file; multi-folder sessions: default folder only"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "the instructions file of the Claude harness"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "Agent Skills, SKILL.md YAML front matter"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills, ~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": ".mcp.json beside its own .vscode/mcp.json"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Agent Plugins from marketplaces"
+    },
+    "hook-format": {
+     "code": "reads-with-limits",
+     "detail": "hooks follow the session's harness: Claude hooks under the Claude harness only"
+    },
+    "command-agent-files": {
+     "code": "reads-with-limits",
+     "detail": ".claude/agents under the Claude harness"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "migration guide for customizations across harnesses"
+    }
+   }
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "items": {
+    "agents-md": {
+     "code": "reads-with-limits",
+     "detail": "only when listed in context.fileName (default GEMINI.md)"
+    },
+    "claude-md": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "Agent Skills standard"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills alias"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers in settings.json"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": ".gemini/commands (TOML), agents"
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "as steering; no inclusion modes"
+    },
+    "claude-md": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "Agent Skills standard"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills, ~/.agents/skills (CLI 3.7.1 or later)"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Agent Plugins"
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": ".kiro/agents"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "memories from Claude Code, Codex, Kiro Crew"
+    }
+   }
+  },
+  {
+   "id": "devin-desktop",
+   "name": "Devin Desktop",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "project root or anywhere"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": "rules loaded with AGENTS.md; also in the import table"
+    },
+    "other-instruction-files": {
+     "code": "reads",
+     "detail": ".cursor/rules, .windsurf/rules"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with a name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents, .github, .claude, .windsurf, .cursor skill folders"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "opencode.json, .zed/settings.json MCP servers"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Claude plugins install as-is; .claude-plugin/plugin.json fallback"
+    },
+    "hook-format": {
+     "code": "reads",
+     "detail": ".claude/ directory hooks"
+    },
+    "command-agent-files": {
+     "code": "reads",
+     "detail": ".claude/ commands and subagents"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "migration prompt; Devin CLI reads rules, commands, subagents, hooks, skills, MCP from other tools"
+    }
+   }
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "project root; ~/.agents/AGENTS.md globally"
+    },
+    "claude-md": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "reads",
+     "detail": ".cursorrules, .windsurfrules, toggled individually"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "name and description from YAML front matter"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills, ~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "amp",
+   "name": "Amp",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "the agent's instruction file"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "fallback when a directory has no AGENTS.md"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md; name must match the directory"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "Claude-compatible locations and global .agents skills; each can be switched off"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers (settings, skill front matter or mcp.json)"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "zed",
+   "name": "Zed",
+   "items": {
+    "agents-md": {
+     "code": "reads-with-limits",
+     "detail": "personal file always; project: the first matching file of a list, after .rules, .cursorrules, .windsurfrules, .clinerules, copilot-instructions, AGENT.md"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "first matching file of a list, after AGENTS.md"
+    },
+    "other-instruction-files": {
+     "code": "reads-with-limits",
+     "detail": "first matching of .cursorrules, .windsurfrules, .clinerules, copilot-instructions, GEMINI.md"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md in a direct child of the skills root"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "~/.agents/skills and <worktree>/.agents/skills only"
+    },
+    "mcp-config": {
+     "code": "other-shape",
+     "detail": "context_servers in settings.json"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "none",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "goose",
+   "name": "goose",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "with .goosehints or custom filenames"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "only when named in CONTEXT_FILE_NAMES"
+    },
+    "other-instruction-files": {
+     "code": "reads-with-limits",
+     "detail": ".cursorrules when named in CONTEXT_FILE_NAMES"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "compatible with Agent Skills agents"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".claude/skills, ~/.claude/skills; .agents/skills recommended"
+    },
+    "mcp-config": {
+     "code": "other-shape",
+     "detail": "extensions in config.yaml"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "discovered AGENTS.md; CLAUDE.md as fallback"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "fallback where a directory has no AGENTS.md; can be disabled"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": ".opencode/skills/<id>/SKILL.md with name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "~/.claude/skills, ~/.agents/skills, .claude/skills, .agents/skills"
+    },
+    "mcp-config": {
+     "code": "other-shape",
+     "detail": "mcp: {\"servers\": ...} with a command array"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": ".opencode/agents, commands"
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "factory",
+   "name": "Factory",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "repository instructions"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": "a compatible filename"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills, .agent/skills"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers in mcp.json"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Claude Code plugin layouts, paths renamed on copy"
+    },
+    "hook-format": {
+     "code": "reads-with-limits",
+     "detail": "Claude Code's exit-code and JSON rules; Droid tool names (Execute, ApplyPatch)"
+    },
+    "command-agent-files": {
+     "code": "imports",
+     "detail": "agents from .claude/agents and ~/.claude/agents via /droids"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "subagents from .claude/agents via /droids"
+    }
+   }
+  },
+  {
+   "id": "antigravity-cli",
+   "name": "Antigravity CLI",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "rules, with GEMINI.md"
+    },
+    "claude-md": {
+     "code": "imports",
+     "detail": "Claude Code migration plugin"
+    },
+    "other-instruction-files": {
+     "code": "imports",
+     "detail": ".cursor/rules/*.mdc via the Migrate from Cursor plugin"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "open standard; also skills/<package>/<version>/SKILL.md"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills by default"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "Claude Code and Cursor MCP servers via migration plugins"
+    },
+    "plugin-format": {
+     "code": "imports",
+     "detail": "Claude Code plugins via the migration plugin"
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "imports",
+     "detail": "Claude Code slash commands and subagents via the migration plugin"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "migration plugins from Claude Code, Cursor, Codex"
+    }
+   }
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok Build",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "read by both surfaces"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": ".claude/rules/*.md, for compatibility"
+    },
+    "other-instruction-files": {
+     "code": "reads-with-limits",
+     "detail": ".cursor/rules: .mdc in the Agents Window, *.md in the terminal"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills, .cursor/skills, ~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers in mcp.json (Agents Window); TOML in the terminal"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Agent Plugins alongside its own format"
+    },
+    "hook-format": {
+     "code": "reads",
+     "detail": "hooks from third-party tools such as Claude Code"
+    },
+    "command-agent-files": {
+     "code": "reads",
+     "detail": ".claude/agents (project), .cursor/agents, .cursor/commands"
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "muse-code",
+   "name": "Muse Code",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "first of AGENTS.md, CLAUDE.md, .agents/AGENTS.md, .claude/CLAUDE.md per level"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "only where no AGENTS.md exists at that level"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md folders, .agents/skills"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "~/.agents/skills, ~/.claude/skills, $CODEX_HOME/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "/migrate brings other agents' MCP servers; own shape mcp_servers with transport"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "/migrate memory notes and MCP servers; muse skills import"
+    }
+   }
+  },
+  {
+   "id": "deepseek-harness",
+   "name": "DeepSeek Harness",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "root by a section provider; subdirectories on touch"
+    },
+    "claude-md": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads-with-limits",
+     "detail": "<name>/SKILL.md and flat <name>.md; no nested discovery"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "project and user .agents sources"
+    },
+    "mcp-config": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "reads-with-limits",
+     "detail": "an experimental plugin runs Claude Code hooks.json or settings hooks"
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "mistral-vibe",
+   "name": "Mistral Vibe",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "user and project levels"
+    },
+    "claude-md": {
+     "code": "imports",
+     "detail": "/vibe:import from Claude Code"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "TOML mcp_servers; /vibe:import brings MCP servers over"
+    },
+    "plugin-format": {
+     "code": "reads-with-limits",
+     "detail": "Agent Plugins 1.0; without its extension only skills and mcp.json load"
+    },
+    "hook-format": {
+     "code": "imports",
+     "detail": "/vibe:import of hooks; Claude Code plugin hooks do not run"
+    },
+    "command-agent-files": {
+     "code": "imports",
+     "detail": "/vibe:import of subagents"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "/vibe:import from Claude Code, Codex, OpenCode"
+    }
+   }
+  },
+  {
+   "id": "pi",
+   "name": "Pi",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "agent directory and discovered files"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": "context file, with AGENTS.md"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads-with-limits",
+     "detail": "implements the spec; allowed-tools parsed but ignored; name may differ from the directory"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "~/.agents/skills, .agents/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "copy from Claude Desktop, Claude Code or Cursor (same shape); conversions for others"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "MCP entries from other clients, by documented conversions"
+    }
+   }
+  },
+  {
+   "id": "zcode",
+   "name": "ZCode",
+   "items": {
+    "agents-md": {
+     "code": "reads-with-limits",
+     "detail": "~/.zcode/AGENTS.md and the workspace root only; not subdirectories"
+    },
+    "claude-md": {
+     "code": "imports",
+     "detail": "copied into AGENTS.md once on migration, not read afterwards"
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "import window: Claude Code, Codex CLI, OpenCode"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": ".claude-plugin/plugin.json as a fallback manifest"
+    },
+    "hook-format": {
+     "code": "reads-with-limits",
+     "detail": "plugin hooks/hooks.json in Claude Code's shape, ${CLAUDE_PLUGIN_ROOT}"
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": "commands/*.md and agents/*.md in its own and Claude-compatible plugin layouts"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "import window for MCP servers from Claude Code, Codex CLI, OpenCode"
+    }
+   }
+  },
+  {
+   "id": "kimi-code-cli",
+   "name": "Kimi Code CLI",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "merged from the project root down to the working directory"
+    },
+    "claude-md": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "Agent Skills; name and description optional"
+    },
+    "foreign-skill-paths": {
+     "code": "reads-with-limits",
+     "detail": ".claude/skills or .codex/skills (one brand folder) and .agents/skills"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "an existing AGENTS.md, besides QWEN.md"
+    },
+    "claude-md": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with YAML front matter name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".agents/skills, ~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers in settings.json"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": ".qwen/commands, .qwen/agents"
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "mini-swe-agent",
+   "name": "mini-swe-agent",
+   "items": {
+    "agents-md": {
+     "code": "none",
+     "detail": null
+    },
+    "claude-md": {
+     "code": "none",
+     "detail": null
+    },
+    "other-instruction-files": {
+     "code": "none",
+     "detail": null
+    },
+    "skill-format": {
+     "code": "none",
+     "detail": null
+    },
+    "foreign-skill-paths": {
+     "code": "none",
+     "detail": null
+    },
+    "mcp-config": {
+     "code": "none",
+     "detail": null
+    },
+    "plugin-format": {
+     "code": "none",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "none",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "none",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "hermes-agent",
+   "name": "Hermes Agent",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "recursive directory walk, injected into the system prompt"
+    },
+    "claude-md": {
+     "code": "reads-with-limits",
+     "detail": "working directory only"
+    },
+    "other-instruction-files": {
+     "code": "reads-with-limits",
+     "detail": ".cursorrules, .cursor/rules/*.mdc; working directory only"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md with name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads-with-limits",
+     "detail": "external_dirs such as ~/.agents/skills, when configured"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "hermes import-agent claude-code migrates mcpServers to YAML mcp_servers"
+    },
+    "plugin-format": {
+     "code": "reads-with-limits",
+     "detail": "Agent Plugins v1: a supported subset (Agent Skills, stdio MCP)"
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "hermes import-agent from Claude Code, Codex, Cursor, with --sync"
+    }
+   }
+  },
+  {
+   "id": "kilo-code",
+   "name": "Kilo Code",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "primary filename"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": "supported for compatibility; ~/.claude/CLAUDE.md until migration"
+    },
+    "other-instruction-files": {
+     "code": "imports",
+     "detail": ".cursor/rules/*.mdc and .cursorrules, by documented manual steps"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md, name matching the id, non-empty description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": ".claude/skills, .agents/skills; can be switched off"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": "mcpServers; Claude Code Migration imports top-level MCP servers from ~/.claude.json"
+    },
+    "plugin-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "own-format",
+     "detail": ".kilo/agents, commands"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "Claude Code Migration; a Cursor rules migration guide"
+    }
+   }
+  },
+  {
+   "id": "oh-my-pi",
+   "name": "Oh My Pi",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "context file, loaded every session"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": "root and ancestors, .claude/CLAUDE.md, @path imports"
+    },
+    "other-instruction-files": {
+     "code": "imports",
+     "detail": "rules from Cursor, Windsurf, Copilot home folders, by the first-launch migration offer"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "SKILL.md; name and description"
+    },
+    "foreign-skill-paths": {
+     "code": "reads-with-limits",
+     "detail": "project .claude/skills, .codex/skills, .agents/skills; not home folders"
+    },
+    "mcp-config": {
+     "code": "imports",
+     "detail": ".mcp.json, .claude/mcp.json, .codex/config.toml mcp_servers"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Claude-format .claude-plugin packages via its marketplace or --plugin-dir"
+    },
+    "hook-format": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "command-agent-files": {
+     "code": "reads",
+     "detail": ".claude/commands/*.md"
+    },
+    "import-tool": {
+     "code": "imports",
+     "detail": "first-launch detection of what was inherited from Claude Code, Codex, OpenCode, Cursor, Windsurf, Copilot"
+    }
+   }
+  },
+  {
+   "id": "openhands",
+   "name": "OpenHands",
+   "items": {
+    "agents-md": {
+     "code": "reads",
+     "detail": "repository root"
+    },
+    "claude-md": {
+     "code": "reads",
+     "detail": "model-specific repository context"
+    },
+    "other-instruction-files": {
+     "code": "reads",
+     "detail": ".cursorrules; GEMINI.md"
+    },
+    "skill-format": {
+     "code": "reads",
+     "detail": "folders of SKILL.md; AgentSkills locations"
+    },
+    "foreign-skill-paths": {
+     "code": "reads",
+     "detail": "~/.agents/skills"
+    },
+    "mcp-config": {
+     "code": "same-shape",
+     "detail": "mcpServers in a plugin's .mcp.json"
+    },
+    "plugin-format": {
+     "code": "reads",
+     "detail": "Claude Code plugin format"
+    },
+    "hook-format": {
+     "code": "reads",
+     "detail": "hooks/hooks.json in a Claude Code plugin; its own tool names"
+    },
+    "command-agent-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "import-tool": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  }
+ ]
+}

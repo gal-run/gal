@@ -1,4 +1,4 @@
-GAL agent configuration — the view of questions 001 to 003 of <folder>
+GAL agent configuration — the view of questions 001 to 004 of <folder>
 
 Agent configuration (question 001's two halves, from its registry)
   guidance: 4 files, controls: 2 files
@@ -42,3 +42,17 @@ Does a deny hold when someone else adds a rule? (question 003: what the document
     an allow and a deny rule both match: their order decides, so an added rule can undo a deny (highest-priority matching rule; tiers admin > user > workspace/extension > default)
     a list is set at several scopes: the lists are combined, so a deny in one stays (objects merged; arrays concatenated across scopes)
     several hooks match one event: all run; how their results combine is not stated (group runs sequential or parallel)
+
+What does another agent do with these files? (question 004: what the documentation says; nothing was run)
+  AGENTS.md
+    of the 26 agents that have such files: read as written by 21, with a limit by 5
+  CLAUDE.md or .claude/rules: CLAUDE.md
+    of the 25 other agents that have such files: read as written by 7, with a limit by 8, imported or converted by 4, not mentioned by 6
+  another agent's rule file: .cursor/rules/style.mdc, .github/copilot-instructions.md, GEMINI.md
+    of the 26 agents that have such files: read as written by 3, with a limit by 5, imported or converted by 4, not mentioned by 14
+  tool servers written for another agent: .mcp.json
+    of the 26 agents that have such files: the same shape in 9, another shape in 3, imported or converted by 13, not mentioned by 1
+  hooks written for Claude Code: .claude/settings.json
+    of the 24 other agents that have such files: read as written by 3, with a limit by 4, imported or converted by 2, not mentioned by 15
+    of the 7 that run them, 2 document that any block wins: Factory, ZCode
+  Which files, and which limit, differ by agent: gal scan --for AGENT, for example --for openai-codex

@@ -40,13 +40,16 @@ type Agent struct {
 	// Rules are question 003's: how the documentation says items that apply together combine, and the dimensions it says nothing about.
 	Rules              []Rule   `json:"rules"`
 	RulesNotDocumented []string `json:"rules_not_documented"`
+	// Takes is question 004's: what the documentation says the agent does with configuration written for another.
+	Takes []Taken `json:"takes"`
 }
 
-// Agents is the study's registry, with its counts. The three questions read the documentation on different days.
+// Agents is the study's registry, with its counts. The four questions read the documentation on different days.
 type Agents struct {
 	DocumentationRead string  `json:"documentation_read"`
 	PartsRead         string  `json:"parts_read"`
 	RulesRead         string  `json:"rules_read"`
+	TakesRead         string  `json:"takes_read"`
 	Files             int     `json:"files"`
 	Guidance          int     `json:"guidance"`
 	Controls          int     `json:"controls"`

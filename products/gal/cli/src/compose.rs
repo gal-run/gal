@@ -115,6 +115,11 @@ pub fn combinations_view(parts: &Parts) -> Combinations {
     Combinations { source: format!("question 003 table of {} (gal-run/gal)", table().documentation_read), agents: agents.collect() }
 }
 
+/// Whether an agent's documentation says a hook's block holds whatever other hooks return.
+pub(crate) fn a_block_holds(agent: &str) -> bool {
+    table().agents.iter().any(|a| a.id == agent && rule(a, "hook-combination").holds.as_deref() == Some("yes"))
+}
+
 fn answer(code: &str) -> &'static str {
     match code {
         "deny-wins" => "the strictest wins, so a deny holds",

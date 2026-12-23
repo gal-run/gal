@@ -75,12 +75,12 @@ fn fits(pattern: &[&str], path: &[&str]) -> bool {
     }
 }
 
-/// Whether an entry names the file at `path`, at any depth. A folder entry names the files inside it, never the folder itself.
-fn names(entry: &Entry, path: &[&str]) -> bool {
-    let pattern: Vec<&str> = entry.path.split('/').collect();
+/// Whether `pattern` names the file at `path`, at any depth. A folder names the files inside it, never the folder itself.
+pub(crate) fn names(pattern: &str, folder: bool, path: &[&str]) -> bool {
+    let pattern: Vec<&str> = pattern.split('/').collect();
     (0..path.len()).any(|start| {
         let rest = &path[start..];
-        if entry.folder { rest.len() > pattern.len() && fits(&pattern, &rest[..pattern.len()]) } else { fits(&pattern, rest) }
+        if folder { rest.len() > pattern.len() && fits(&pattern, &rest[..pattern.len()]) } else { fits(&pattern, rest) }
     })
 }
 
@@ -93,7 +93,7 @@ fn closeness(entry: &Entry) -> usize {
 /// that folder says it is, not what another agent makes of the bare name.
 pub fn classify(path: &str) -> Vec<Part> {
     let segments: Vec<&str> = path.split('/').collect();
-    let found: Vec<&Entry> = table().files.iter().filter(|e| names(e, &segments)).collect();
+    let found: Vec<&Entry> = table().files.iter().filter(|e| names(&e.path, e.folder, &segments)).collect();
     let closest = found.iter().map(|e| closeness(e)).max().unwrap_or(0);
     let found: Vec<&Entry> = found.into_iter().filter(|e| closeness(e) == closest).collect();
     table()

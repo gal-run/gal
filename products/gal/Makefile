@@ -1,4 +1,4 @@
-# GAL, the product part of questions 001 to 003. Needs Rust 1.80, Go 1.26 and Node 24.
+# GAL, the product part of questions 001 to 004. Needs Rust 1.80, Go 1.26 and Node 24.
 .DEFAULT_GOAL := help
 .PHONY: help build test run
 

@@ -279,6 +279,7 @@ python3 scripts/code_composition.py agree 003-how-do-the-parts-compose/data/comp
 For question 004, one measurement (M8), its coding, and a formal model:
 
 ```sh
+python3 scripts/portable.py check                                    # 004 as one file: what each agent does with ten items written for another
 python3 scripts/portability.py --out /tmp/m8.json --keep-text /tmp/m8-text   # M8: 10 items of portability, 27 agents
 python3 scripts/code_portability.py sheet /tmp/m8.json 002-what-are-the-parts/data/mechanisms-coded-20261213.tsv > /tmp/m8-sheet.jsonl
 python3 scripts/code_portability.py code /tmp/m8-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m8-coder-b.tsv   # needs `claude` signed in

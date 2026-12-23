@@ -7,11 +7,13 @@ export interface AgentFile { path: string; half: Half; base: 'project' | 'home';
 export interface Part { kind: string; name: string; effects: string[]; trigger: string }
 /** How the documentation says items that apply together combine (question 003). holds: whether a control survives what someone else adds; null is not said. */
 export interface Rule { dimension: string; code: string; law: string | null; holds: 'yes' | 'no' | 'top scope' | null; detail: string | null; stated: string | null }
+/** What the documentation says the agent does with an item written for another agent (question 004). detail: which files, and under which limit. */
+export interface Taken { item: string; name: string; code: string; detail: string | null }
 export interface Agent {
   id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[]
-  rules: Rule[]; rules_not_documented: string[]
+  rules: Rule[]; rules_not_documented: string[]; takes: Taken[]
 }
-export interface Agents { documentation_read: string; parts_read: string; rules_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
+export interface Agents { documentation_read: string; parts_read: string; rules_read: string; takes_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
 
 export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[] }
 export interface Group { half: Half | 'neither'; title: string; meaning: string; sections: Section[] }

@@ -9,6 +9,7 @@ export const dynamic = 'force-dynamic'
 const REGISTRY = 'https://github.com/gal-run/gal/blob/main/research/agent-configuration/001-what-is-it-called/registry.md'
 const PARTS = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/002-what-are-the-parts'
 const COMPOSE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/003-how-do-the-parts-compose'
+const PORTABLE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/004-what-is-portable'
 const HALF = { guidance: 'Guidance', controls: 'Controls' }
 
 const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -28,6 +29,12 @@ const TOGETHER: Record<string, { when: string; says: Record<string, string> }> =
 }
 const HOLDS = { yes: 'yes', no: 'no', 'top scope': 'only at the top scope' }
 
+/** Question 004's codes: what the agent does with an item written for another agent. */
+const TAKES: Record<string, string> = {
+  reads: 'reads as written', 'reads-with-limits': 'reads with a limit', imports: 'imports or converts', 'same-shape': 'uses the same shape',
+  'other-shape': 'uses its own shape', 'own-format': 'documents its own only', 'not-documented': 'not found in the documentation read', none: 'has no such mechanism',
+}
+
 /** What the study adds to a rule: that the documentation states it for one part only, or else the documentation's own detail. */
 const narrow = (rule: Rule) => (rule.stated ? `stated ${rule.stated}` : rule.detail)
 
@@ -46,7 +53,8 @@ export default async function Agents() {
     <p>
       What you can configure in each coding agent, under the agent&apos;s own names. <a href={PARTS}>Research question 002</a> sorts it into{' '}
       {registry.kinds} kinds of part, and proposes that each has an effect (what it does to the agent) and a trigger (when it reaches the agent).{' '}
-      <a href={COMPOSE}>Question 003</a> asks what happens when several apply at once, and whether a deny rule holds when someone else adds a rule.
+      <a href={COMPOSE}>Question 003</a> asks what happens when several apply at once, and whether a deny rule holds when someone else adds a rule.{' '}
+      <a href={PORTABLE}>Question 004</a> asks what each does with files written for another agent.
     </p>
     <p className="muted">
       <strong>{registry.agents.length} agents</strong> · {registry.kinds} kinds of part · {registry.files} files: {registry.guidance} guidance, {registry.controls} controls
@@ -86,6 +94,16 @@ export default async function Agents() {
           </tbody>
         </table>
       </div>
+      <div className="table" role="region" aria-label={`${agent.name}: from other agents`} tabIndex={0}>
+        <table>
+          <thead><tr>{['Written for another agent', 'What this agent does with it', 'Which, and under which limit'].map((title) => <th key={title} scope="col">{title}</th>)}</tr></thead>
+          <tbody>
+            {agent.takes.map((taken) => <tr key={taken.item} data-takes={taken.code}>
+              <th scope="row">{taken.name}</th><td>{TAKES[taken.code]}</td><td>{taken.detail ?? '—'}</td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
       <div className="table" role="region" aria-label={`${agent.name}: files`} tabIndex={0}>
         <table>
           <thead><tr>{['File', 'Half', 'Where', 'Mentions'].map((title) => <th key={title} scope="col">{title}</th>)}</tr></thead>
@@ -102,7 +120,8 @@ export default async function Agents() {
       </div>
     </details>)}
     <p className="note">
-      Parts were read in each agent&apos;s documentation on {longDate(registry.parts_read)}, how they combine on {longDate(registry.rules_read)}, and files on{' '}
+      Parts were read in each agent&apos;s documentation on {longDate(registry.parts_read)}, how they combine on {longDate(registry.rules_read)}, what they take from
+      other agents on {longDate(registry.takes_read)}, and files on{' '}
       {longDate(registry.documentation_read)} for the{' '}
       <a href={REGISTRY}>registry of question 001</a>. What a part does and when it arrives belong to the kind: they were not checked agent by agent, and
       some agents start the same file in more than one way. Nothing was run: this is what the documentation says, not

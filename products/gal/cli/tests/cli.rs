@@ -124,10 +124,28 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
 }
 
 #[test]
+fn for_one_agent_says_what_that_agent_does_with_each_file() {
+    let dir = tree(&DEMO);
+    let folder = dir.path().to_str().unwrap();
+    let text = out(&run(&[folder, "--for", "Gemini CLI"]));
+    assert!(text.contains("What does Gemini CLI do with these files?") && text.contains("its own documentation names GEMINI.md"), "{text}");
+    assert!(!text.contains("agents that have such files"), "{text}");
+    let v: Value = serde_json::from_str(&out(&run(&[folder, "--json", "--for", "gemini-cli"]))).unwrap();
+    let items = v["portability"]["items"].as_array().unwrap();
+    assert_eq!(v["portability"]["source"], "question 004 table of 2026-12-14 (gal-run/gal)");
+    assert!(items.len() == 5 && items.iter().all(|i| i["agents"].as_array().unwrap().len() == 1 && i["agents"][0]["agent"] == "gemini-cli"), "{items:?}");
+    for args in [vec![folder, "--for", "nobody"], vec![folder, "--for"]] {
+        let o = run(&args);
+        assert_eq!((o.status.code(), out(&o).as_str()), (Some(2), ""), "{args:?}");
+        assert!(err(&o).contains("--for needs one of: claude-code, openai-codex"), "{args:?}");
+    }
+}
+
+#[test]
 fn halves_only_leaves_the_parts_out_of_the_json_too() {
     let dir = tree(&DEMO);
     let v: Value = serde_json::from_str(&out(&run(&["--json", "--halves-only", dir.path().to_str().unwrap()]))).unwrap();
-    assert!(v.get("parts").is_none() && v.get("combinations").is_none() && v.get("configuration").is_some());
+    assert!(v.get("parts").is_none() && v.get("combinations").is_none() && v.get("portability").is_none() && v.get("configuration").is_some());
 }
 
 #[test]

@@ -13,6 +13,7 @@
 
 pub mod compose;
 pub mod parts;
+pub mod portable;
 pub mod recognize;
 pub mod registry;
 pub mod scan;

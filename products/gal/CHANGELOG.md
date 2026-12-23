@@ -6,11 +6,15 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 What [question 003](../../research/agent-configuration/003-how-do-the-parts-compose/README.md) changed in the product. The study asks what happens when several parts of agent configuration apply at once. It finds two laws. Under a join, an added item can only make the outcome stricter, so a control holds. Under a rank or an order, an added item can undo it.
 
+What [question 004](../../research/agent-configuration/004-what-is-portable/README.md) changed: the study asks what each agent does with files written for another. What the model reads moves almost everywhere. What the harness runs mostly does not, and where a hook moves, the rule that made its block hold can stay behind.
+
 ### Added
 
 - **Command line**: for each agent whose settings, permission or hook file is in the folder, `gal scan` says whether its documentation lets a deny hold when someone else adds a rule. `--json` carries the same under `combinations`.
+- **Command line**: for each file another agent might read, `gal scan` says how many agents read it as written, read it with a limit, convert it or do not mention it. `--for AGENT` says what one agent does, always with the study's own list of which files and which limit. `--json` carries the same under `portability`.
 - **Registry service**: `/v1/compose` serves the study's table: eight questions, the ways of combining found for each, and the answers of 27 agents. Each agent of `/v1/agents` carries its `rules`, and `rules_not_documented`.
-- **Web app**: the Agents screen says, for each agent, which rule decides when an allow and a deny both match. Each agent opens to what happens when several items apply.
+- **Registry service**: `/v1/portable` serves the study's table: ten items, the project paths that hold each, and the answers of 27 agents. Each agent of `/v1/agents` carries its `takes`.
+- **Web app**: the Agents screen says, for each agent, which rule decides when an allow and a deny both match. Each agent opens to what happens when several items apply, and to what it does with files written for another agent.
 
 ### Changed
 
@@ -22,7 +26,8 @@ What [question 003](../../research/agent-configuration/003-how-do-the-parts-comp
 - 48 of the 216 answers were not found in the documentation. The product says so and does not guess.
 - Seven rules are stated for one part only: VS Code's and Amp's rule for allow against deny covers MCP servers only. The report and the screen say so beside the rule.
 - The laws are the study's own construction. Two coders agreed moderately on whether a rule is documented (Cohen's kappa 0.589).
-- `gal scan` opens no file, so it does not know whether you have a rule to undo.
+- `gal scan` opens no file, so it does not know whether you have a rule to undo, or whether a settings file holds a hook.
+- An answer from question 004 is about a family of files, such as "another agent's rule file". Agents differ in which of them they read, so the answer for one agent always lists them. Two coders agreed on 206 of the 270 answers (Cohen's kappa 0.695).
 
 ## [0.2.0](https://github.com/gal-run/gal/releases/tag/v0.2.0) - 2026-12-22
 

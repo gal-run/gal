@@ -86,7 +86,7 @@ test('Agents lists each agent\'s parts under its own names, with what each does 
 test('Agents says what happens when several items apply, and whether a control holds', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
   const html = await page(`${app}/agents`)
-  const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)(?:<br\/?><small>([^<]+)<\/small>)?<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
+  const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)(?:<br\/?><small>([^<]+)<\/small>)?<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
   assert.equal(rows.length, 153)
   assert.deepEqual(rows.map(([, , , holds]) => holds),
     registry.agents.flatMap((a) => a.rules.map((r) => ({ yes: 'yes', no: 'no', 'top scope': 'only at the top scope' })[r.holds] ?? (r.law === 'text' ? 'text is not a control' : 'not said'))))
@@ -101,6 +101,19 @@ test('Agents says what happens when several items apply, and whether a control h
   assert.equal(said.filter((s) => s === 'the strictest rule wins, stated for MCP servers only').length, 1)
   assert.deepEqual([count('the strictest rule wins'), count('the order of rules decides'), count('allow against deny: not documented'), count('no allow or deny rules')], [12, 5, 7, 3])
   assert.match(html, /Nothing was run/)
+})
+
+test('Agents says what each does with files written for another agent, always with the limit', async () => {
+  const registry = await (await fetch(`${service}/v1/agents`)).json()
+  const html = await page(`${app}/agents`)
+  const rows = [...html.matchAll(/<tr data-takes="([a-z-]+)"><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
+  assert.equal(rows.length, 270)
+  assert.deepEqual(rows.map(([code, name]) => [code, name]), registry.agents.flatMap((a) => a.takes.map((t) => [t.code, t.name])))
+  assert.equal(rows.filter(([, , says]) => says === 'undefined').length, 0)
+  assert.equal(rows.filter(([code, , , which]) => code === 'reads-with-limits' && which === '—').length, 0)
+  // a bare "reads" would mislead: OpenHands runs hooks from a Claude Code plugin, not from Claude Code's settings
+  const hooks = registry.agents.findIndex((a) => a.id === 'openhands') * 10 + registry.agents[0].takes.findIndex((t) => t.item === 'hook-format')
+  assert.deepEqual(rows[hooks], ['reads', 'Hooks', 'reads as written', 'hooks/hooks.json in a Claude Code plugin; its own tool names'])
 })
 
 test('the first page is Configurations, and pages carry a content policy', async () => {

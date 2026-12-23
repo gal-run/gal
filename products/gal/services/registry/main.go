@@ -1,5 +1,5 @@
-// Command registry serves the results of questions 001 to 003 over HTTP: the study's registry of agents, the table of the parts of agent
-// configuration, how each agent combines them, and a configuration grouped into the two halves with each part's effect and trigger.
+// Command registry serves the results of questions 001 to 004 over HTTP: the study's registry of agents, the table of the parts of agent
+// configuration, how each agent combines them, what each does with another agent's files, and a configuration grouped into the two halves with each part's effect and trigger.
 // It has no database, no accounts and no outgoing requests: everything it serves is compiled in.
 package main
 
@@ -35,7 +35,15 @@ func newHandler() (http.Handler, error) {
 	if err := addRules(agents.Agents, compose); err != nil {
 		return nil, err
 	}
+	portable, err := loadPortable(portableJSON)
+	if err != nil {
+		return nil, err
+	}
+	if err := addPortable(agents.Agents, portable); err != nil {
+		return nil, err
+	}
 	agents.PartsRead, agents.RulesRead, agents.Kinds = parts.DocumentationRead, compose.DocumentationRead, len(parts.Kinds)
+	agents.TakesRead = portable.DocumentationRead
 	var sample Configuration
 	if err := json.Unmarshal(sampleJSON, &sample); err != nil {
 		return nil, err
@@ -50,6 +58,7 @@ func newHandler() (http.Handler, error) {
 		"/v1/agents":                agents,
 		"/v1/parts":                 parts,
 		"/v1/compose":               compose,
+		"/v1/portable":              portable,
 		"/v1/configurations/sample": grouped,
 	} {
 		body, err := json.Marshal(value)
