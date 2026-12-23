@@ -178,8 +178,8 @@ fn cut(paths: Vec<String>, files: &Files, limit: Option<u64>) -> Vec<Read> {
     read.collect()
 }
 
-/// Build the view: names and sizes in, no file opened. `only` is `--for`: one agent.
-pub fn loading_view(walked: &[Walked], only: Option<&str>) -> Loading {
+/// Build the view: names and sizes in, no file opened. `only` is `--for`: one agent. `limit` takes the place of the agents' own limit, when settings say so.
+pub fn loading_view(walked: &[Walked], only: Option<&str>, limit: Option<u64>) -> Loading {
     let clients: Vec<&Client> = table().clients.iter().filter(|c| only.is_none_or(|id| c.agent == id)).collect();
     let names: BTreeSet<&str> = clients.iter().flat_map(|c| c.files.iter().map(String::as_str)).collect();
     let files: Files = walked.iter().filter(|f| names.contains(split(&f.path).1)).map(|f| (f.path.clone(), f.bytes)).collect();
@@ -191,7 +191,7 @@ pub fn loading_view(walked: &[Walked], only: Option<&str>) -> Loading {
     for start in starts {
         let mut readings: Vec<Reading> = Vec::new();
         for client in &clients {
-            let read = cut(client.reads(&files, start), &files, client.bytes);
+            let read = cut(client.reads(&files, start), &files, limit.or(client.bytes));
             let bytes = read.iter().map(|r| r.bytes).sum();
             if let Some(seen_at) = client.cut_seen_at.filter(|seen_at| bytes >= *seen_at) {
                 may_cut.push(MayCut { client: named(client), folder: start.to_string(), bytes, seen_at });
@@ -280,7 +280,7 @@ mod tests {
     }
 
     fn view(files: &[(&str, u64)]) -> Loading {
-        loading_view(&files.iter().map(|(path, bytes)| Walked { path: path.to_string(), bytes: *bytes }).collect::<Vec<_>>(), None)
+        loading_view(&files.iter().map(|(path, bytes)| Walked { path: path.to_string(), bytes: *bytes }).collect::<Vec<_>>(), None, None)
     }
 
     #[test]
@@ -336,8 +336,8 @@ mod tests {
         assert_eq!(view(&[("AGENTS.md", 60)]).followed, None);
         assert_eq!(view(&[("AGENTS.md", 60), ("CLAUDE.md", 60), ("AGENTS.override.md", 60)]).followed, None);
         let walked: Vec<Walked> = two.iter().map(|(path, bytes)| Walked { path: path.to_string(), bytes: *bytes }).collect();
-        assert_eq!(loading_view(&walked, Some("pi")).followed, None);
-        assert!(loading_view(&walked, Some("openai-codex")).followed.is_some());
+        assert_eq!(loading_view(&walked, Some("pi"), None).followed, None);
+        assert!(loading_view(&walked, Some("openai-codex"), None).followed.is_some());
         // the client of question 010 is the version question 008 started
         let followed: Followed = serde_json::from_str(FOLLOWED).unwrap();
         assert!(table().clients.iter().any(|c| named(c) == followed.client));
@@ -400,7 +400,7 @@ mod tests {
     #[test]
     fn one_agent_can_be_asked_for() {
         let files = [Walked { path: "AGENTS.md".into(), bytes: 60 }];
-        assert_eq!(loading_view(&files, Some("pi")).clients.keys().collect::<Vec<_>>(), ["Pi 1.10.0"]);
-        assert!(render(&loading_view(&files, Some("claude-code"))).is_empty());
+        assert_eq!(loading_view(&files, Some("pi"), None).clients.keys().collect::<Vec<_>>(), ["Pi 1.10.0"]);
+        assert!(render(&loading_view(&files, Some("claude-code"), None)).is_empty());
     }
 }

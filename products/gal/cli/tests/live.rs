@@ -66,6 +66,9 @@ fn marked(at: usize, name: &str, text: &str) -> String {
     if name.ends_with("SKILL.md") {
         return format!("---\nname: first{at}word-last{at}word\ndescription: first{at}word and last{at}word\n---\nSteps.\n");
     }
+    if name.ends_with(".toml") {
+        return text.to_string();
+    }
     let (mark, text) = text.strip_prefix('\u{feff}').map_or(("", text), |rest| ("\u{feff}", rest));
     format!("{mark}first{at}word\n{text}\nlast{at}word\n")
 }
@@ -74,7 +77,7 @@ fn marked(at: usize, name: &str, text: &str) -> String {
 #[ignore = "starts Claude Code and Codex"]
 fn the_scan_says_what_the_agents_do() {
     let long = "Run the tests.\n".repeat(3000);
-    let projects: [&[(&str, &str)]; 14] = [
+    let projects: [&[(&str, &str)]; 15] = [
         &[("AGENTS.md", "")],
         &[("CLAUDE.md", "")],
         &[("AGENTS.md", ""), ("CLAUDE.md", "")],
@@ -82,6 +85,7 @@ fn the_scan_says_what_the_agents_do() {
         &[("AGENTS.md", ""), ("../CLAUDE.md", "")],
         &[("AGENTS.md", ""), ("CLAUDE.local.md", "")],
         &[("AGENTS.md", &long)],
+        &[("AGENTS.md", &long), (".codex/config.toml", "project_doc_max_bytes = 65536")],
         &[("AGENTS.md", ""), ("AGENTS.override.md", "")],
         &[(".claude/CLAUDE.md", "")],
         &[("AGENTS.md", ""), (".claude/CLAUDE.md", "@../AGENTS.md")],

@@ -35,7 +35,7 @@ Those that have files in the project, those that are installed on your computer,
 - A file that another file pulls in, and a program that a hook starts, when they aren't there.
 - Instructions that one of your agents never gets.
 - A `CLAUDE.md` in a folder above your project. Claude Code then doesn't read your `AGENTS.md`, and doesn't tell you.
-- A file that is too long for an agent, and a file that hides another one.
+- A file that is too long for an agent, and a file that hides another one. Codex reads 32 KiB. For a longer file you get the line that raises its limit in the project. Codex heeds it only in a project that you trust.
 
 ## In a pipeline
 

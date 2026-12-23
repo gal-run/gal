@@ -413,8 +413,10 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     broken_files(&folder, &agents, &mut fixes);
     let mut gaps = Vec::new();
     missing(&folder, &rows, &agents, &mut gaps);
+    cut_or_hidden(&folder, &agents, &mut rows, &mut gaps);
+    // What a command settles comes first.
+    gaps.sort_by_key(|f| !f.is_command);
     fixes.extend(gaps);
-    cut_or_hidden(files, &agents, &mut rows, &mut fixes);
     Report {
         schema: 2,
         project,
@@ -507,22 +509,42 @@ fn missing(folder: &Folder, rows: &[(portable::Found, Row)], agents: &[Agent], f
     }
     let same = same.into_iter().map(|(_, names, fix)| Fix { what: format!("{} {} {}", and(&names), if names.len() == 1 { "doesn't" } else { "don't" }, fix.what), ..fix });
     fixes.splice(0..0, same);
-    // What a command settles comes first.
-    fixes.sort_by_key(|f| !f.is_command);
+}
+
+/// The project's settings for Codex, and the key in them that says how many bytes of instructions it reads. Codex heeds it once the person trusts the project.
+const SETTINGS: &str = ".codex/config.toml";
+const LIMIT: &str = "project_doc_max_bytes";
+
+/// The way to let Codex read `bytes`, with room to grow. Of 28 public projects that it cut, 27 fit in the largest size here; more than that is a file to shorten.
+fn raise(folder: &Folder, bytes: u64) -> Option<Fix> {
+    let size = [1 << 16, 1 << 17].into_iter().find(|size| bytes <= *size)?;
+    // The command writes a new file, so the folder itself is asked: the walk may have stopped before it saw the settings.
+    Some(if !folder.root.join(SETTINGS).exists() {
+        run(String::new(), format!("mkdir -p .codex && echo '{LIMIT} = {size}' > {SETTINGS}"))
+    } else if folder.text(SETTINGS).is_some_and(|text| text.contains(LIMIT)) {
+        say(String::new(), format!("Set {LIMIT} to {size} in {SETTINGS}."))
+    } else {
+        say(String::new(), format!("Put {LIMIT} = {size} at the top of {SETTINGS}."))
+    })
 }
 
 /// What question 008 saw on the agents it started: a limit that cuts a long file, and a file that another one hides.
-fn cut_or_hidden(files: &[Walked], agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
+fn cut_or_hidden(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
+    let settings = folder.text(SETTINGS).and_then(|t| t.parse::<toml::Table>().ok()).unwrap_or_default();
+    let raised = settings.get(LIMIT).and_then(toml::Value::as_integer).and_then(|n| u64::try_from(n).ok());
     for agent in agents {
-        let view = loading_view(files, Some(&agent.id));
+        // Codex is the only one here with a limit that we know, and with a way to raise it.
+        let view = loading_view(folder.files, Some(&agent.id), raised.filter(|_| agent.id == CODEX));
         let mut mark = |path: &str, found: Cell| {
             let row = rows.iter_mut().find(|(f, r)| r.files == 1 && f.files.iter().any(|p| p == path));
             row.and_then(|(_, r)| r.agents.get_mut(&agent.id)).filter(|c| c.answer > found.answer).into_iter().for_each(|c| *c = found.clone());
         };
-        let cut = view.folders.iter().flat_map(|f| &f.readings).flat_map(|r| &r.files).find(|r| r.bytes_read < r.bytes);
-        if let Some(cut) = cut {
+        let readings = || view.folders.iter().flat_map(|f| &f.readings);
+        if let Some(cut) = readings().flat_map(|r| &r.files).find(|r| r.bytes_read < r.bytes) {
             mark(&cut.path, cell(Answer::Partly, "it is too long, and the end is cut".to_string()));
-            fixes.push(say(format!("{} is too long for {}: the end never arrives.", cut.path, agent.name), "Shorten it, or move parts into the folders they are about.".into()));
+            let most = readings().map(|r| r.files.iter().map(|f| f.bytes).sum()).max().unwrap_or_default();
+            let fix = raise(folder, most).unwrap_or(say(String::new(), "Shorten it, or move parts into the folders they are about.".into()));
+            fixes.push(Fix { what: format!("{} is too long for {}: the end never arrives.", cut.path, agent.name), ..fix });
         }
         for hidden in view.hidden.iter().filter(|h| !h.path.ends_with("CLAUDE.md")) {
             mark(&hidden.path, cell(Answer::No, "another file hides it".to_string()));

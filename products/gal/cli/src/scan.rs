@@ -123,7 +123,7 @@ pub fn run(args: Vec<String>) -> i32 {
     let portability = parts.as_ref().map(|parts| portability_view(&found.files, parts, only));
     let reach = combinations.as_ref().map(reach_view);
     let standards = parts.as_ref().map(standards_view);
-    let loading = parts.as_ref().map(|_| loading_view(&found.files, only));
+    let loading = parts.as_ref().map(|_| loading_view(&found.files, only, None));
     if json {
         let report = JsonReport { schema: 1, configuration: &view, parts: parts.as_ref(), combinations: combinations.as_ref(), portability: portability.as_ref(), standards: standards.as_ref(), reach: reach.as_ref(), loading: loading.as_ref(), truncated: found.stopped };
         println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());

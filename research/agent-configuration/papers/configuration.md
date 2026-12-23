@@ -179,7 +179,7 @@ By Proposition 2, a check needs to know the agent. We built one from the documen
 
 ## 9. Discussion
 
-**For people who write these files.** Write only what you decided and nobody could work out: everything else adds no bits and takes space. Keep one text and connect the others to it. If a `CLAUDE.md` is needed beside `AGENTS.md`, import the file with a line that says `@AGENTS.md`, or make one a link to the other. A sentence that mentions the file isn't enough. Keep the shared file well below 32 KiB and put the rules that matter first.
+**For people who write these files.** Write only what you decided and nobody could work out: everything else adds no bits and takes space. Keep one text and connect the others to it. If a `CLAUDE.md` is needed beside `AGENTS.md`, import the file with a line that says `@AGENTS.md`, or make one a link to the other. A sentence that mentions the file isn't enough. Keep the shared file below 32 KiB, or raise Codex's limit in the project's settings. That one line brought the whole file in all 27 projects where we tried it. Codex heeds it only in a project that its user trusts, so put the rules that matter first.
 
 **For makers of agents.** The remedy is a receipt: a command that lists, without asking a model, each instruction file that was found, whether it was sent whole, and what took the place of what. By Proposition 3 this settles the question for every version, and it needs no agreement between makers. Codex shows the way: it warns when it cuts a file, and prints its input with a debugging command. A warning when one instruction file hides another would address the most frequent loss that we saw in Claude Code.
 
@@ -195,7 +195,7 @@ By Proposition 2, a check needs to know the agent. We built one from the documen
 
 **Whether a loss is a fault.** Some projects support one agent on purpose. Our 24.3% therefore describes what a team with both agents would meet, and doesn't count mistakes. We don't know how many teams use both.
 
-**Samples.** Both samples come from public projects on GitHub with at least 100 stars. Private projects may differ. The numbers hold for two agents, in one version each, on Linux with default settings, and versions change every few days. A project can also raise Codex's limit in its settings, which we didn't copy. Some of the 28 projects may have done so.
+**Samples.** Both samples come from public projects on GitHub with at least 100 stars. Private projects may differ. The numbers hold for two agents, in one version each, on Linux with default settings, and versions change every few days. We copied no settings, and a project can raise Codex's limit there. None of the 28 projects does.
 
 **The limit.** Our test used decisions that were made up so that the bits could be counted. We haven't counted the bits of a real instruction file, or how many of them a model already knows. In real work an agent can be far below the limit, because it misreads, forgets or ignores what it received.
 

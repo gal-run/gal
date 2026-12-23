@@ -170,8 +170,24 @@ fn a_file_that_ends_after_an_agents_limit_is_told() {
     let long = "x".repeat(40_000);
     let dir = tree(&[("AGENTS.md", &long)]);
     let text = out(&gal(dir.path(), programs(&[]).path(), &["scan"]));
-    assert!(text.contains("AGENTS.md is too long for Codex: the end never arrives."), "{text}");
+    assert!(text.contains("AGENTS.md is too long for Codex: the end never arrives.\n    mkdir -p .codex && echo 'project_doc_max_bytes = 65536' > .codex/config.toml\n"), "{text}");
     assert!(text.contains("AGENTS.md                       yes            partly\n"), "{text}");
+
+    let scan = |settings: &str| {
+        put(dir.path(), ".codex/config.toml", settings);
+        out(&gal(dir.path(), programs(&[]).path(), &["scan", "--for", "claude"]))
+    };
+    assert!(scan("project_doc_max_bytes = 65536\n").contains("Nothing to fix."));
+    // A line below a table would belong to the table, and a second line with the same name breaks the file.
+    for (settings, todo) in [("[features]\nhooks = true\n", "Put project_doc_max_bytes = 65536 at the top of"), ("project_doc_max_bytes = 35000\n", "Set project_doc_max_bytes to 65536 in")] {
+        let text = scan(settings);
+        assert!(text.contains(&format!("the end never arrives.\n    {todo} .codex/config.toml.\n")), "{settings}: {text}");
+    }
+    // Settings that can't be read as text are still somebody's: no command that writes over them.
+    fs::write(dir.path().join(".codex/config.toml"), [0xff, 0xfe]).unwrap();
+    assert!(!out(&gal(dir.path(), programs(&[]).path(), &["scan"])).contains("> .codex/config.toml"));
+    put(dir.path(), "AGENTS.md", &"x".repeat(140_000));
+    assert!(scan("").contains("the end never arrives.\n    Shorten it, or move parts"));
 }
 
 #[test]

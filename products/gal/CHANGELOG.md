@@ -11,6 +11,7 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 ### Added
 
 - **`gal send`** shows the report to your team in the web app. It sends names and answers, never the text of a file.
+- **A longer `AGENTS.md` for Codex.** Codex cuts it after 32 KiB. The scan gives you the line that raises the limit in your project, and knows when it is there. With it, Codex sent the whole file in 27 of 27 public projects that it had cut.
 - **`gal scan --for AGENT`** adds an agent that you may move to, and `--check` ends with exit code 1 when there is something to fix.
 - **Configurations API**: keeps one report for each project (`/v1/projects`). It asks for a token as soon as others can reach it.
 - **Web app**: a page for your projects, one for each project, a table of 27 agents, one page for each agent, and the documentation.
