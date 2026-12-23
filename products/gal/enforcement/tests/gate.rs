@@ -586,17 +586,21 @@ fn a_path_with_a_second_name_is_refused_at_the_setup() {
     assert!(files.problems().iter().any(|p| p.contains("can't decide this kind of object")), "{:?}", files.problems());
 }
 
+fn git(folder: &std::path::Path, args: &str) {
+    let who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"];
+    let done = Command::new("git").args(who).args(args.split(' ')).current_dir(folder).output().unwrap();
+    assert!(done.status.success(), "{args}: {}", String::from_utf8_lossy(&done.stderr));
+}
+
 #[test]
 fn a_file_that_git_has_is_refused_at_the_setup() {
     let work = private(NOTES);
-    let git = |args: &str| {
-        let who = ["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"];
-        let done = Command::new("git").args(who).args(args.split(' ')).current_dir(work.0.path()).output().unwrap();
-        assert!(done.status.success(), "{args}: {}", String::from_utf8_lossy(&done.stderr));
-    };
+    let git = |args: &str| git(work.0.path(), args);
     git("init -q .");
     assert!(set_up(&work).is_ok(), "a new repository has no copy");
     git("add notes");
+    // The text has changed since, so only the path tells that git has it.
+    fs::write(work.path("notes/today.txt"), "a newer text").unwrap();
     assert!(set_up(&work).unwrap_err().contains("git has a copy of notes"), "staged");
     git("commit -qm x");
     git("rm -rq --cached notes");
@@ -606,6 +610,53 @@ fn a_file_that_git_has_is_refused_at_the_setup() {
     // Its text is no secret when the rule is about changing it.
     fs::write(work.path("rules.toml"), NOTES.replace("\"read\"", "\"write\"")).unwrap();
     assert!(set_up(&work).is_ok());
+}
+
+#[test]
+fn a_file_that_git_has_under_another_name_is_refused_too() {
+    let work = private(NOTES);
+    let project = work.0.path();
+    git(project, "init -q .");
+    // Two empty files are the same text to git, and tell nothing.
+    fs::write(work.path("notes/empty"), "").unwrap();
+    fs::write(work.path("src/empty"), "").unwrap();
+    fs::create_dir(work.path("notes/more")).unwrap();
+    // The last of many, so all of git's answer is read.
+    for n in 0..40 {
+        fs::write(work.path(&format!("notes/more/{n}.txt")), format!("a line of its own: {n}\n")).unwrap();
+    }
+    git(project, "add src");
+    assert!(set_up(&work).is_ok(), "nothing in notes is known to git");
+    for n in [0, 20, 39] {
+        fs::copy(work.path(&format!("notes/more/{n}.txt")), work.path("src/old name.txt")).unwrap();
+        git(project, "add src");
+        assert!(set_up(&work).unwrap_err().contains("git has a copy of notes"), "{n}");
+        fs::remove_dir_all(work.path(".git")).unwrap();
+        git(project, "init -q .");
+    }
+}
+
+#[test]
+fn a_repository_between_the_project_and_the_file_is_asked_too() {
+    let work = Work::new(&NOTES.replace("path = \"notes\"", "path = \"src/lib/key\""));
+    fs::create_dir(work.path("src/lib")).unwrap();
+    fs::write(work.path("src/lib/key"), "a key\n").unwrap();
+    git(&work.path("src/lib"), "init -q .");
+    assert!(set_up(&work).is_ok(), "the repository doesn't have it yet");
+    git(&work.path("src/lib"), "add key");
+    assert!(set_up(&work).unwrap_err().contains("git has a copy of src/lib/key"));
+}
+
+#[test]
+fn a_repository_that_is_kept_outside_the_folder_is_refused() {
+    let work = private(NOTES);
+    // As in a worktree or a submodule: the history is somewhere else.
+    fs::write(work.path("notes/.git"), "gitdir: ../elsewhere\n").unwrap();
+    assert!(set_up(&work).unwrap_err().contains("kept in another folder"));
+    fs::remove_file(work.path("notes/.git")).unwrap();
+    git(&work.path("notes"), "init -q .");
+    git(&work.path("notes"), "add today.txt");
+    assert!(set_up(&work).is_ok(), "this history is inside the folder, so the rule covers it");
 }
 
 #[test]

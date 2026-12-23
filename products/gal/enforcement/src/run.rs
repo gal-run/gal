@@ -9,6 +9,8 @@ use std::time::{Duration, Instant};
 pub struct Finished {
     pub ok: bool,
     pub code: String,
+    /// All of its standard output.
+    pub out: String,
     /// The last 500 characters of what the program printed.
     pub said: String,
 }
@@ -45,8 +47,8 @@ pub fn run(argv: &[String], root: &Path, input: &str, limit: Duration) -> Result
         return Err("could not run: left a process behind".into());
     };
     let code = status.code().map_or("a signal".into(), |c| c.to_string());
-    let text = if out.trim().is_empty() { err } else { out };
-    Ok(Finished { ok: status.success(), code, said: tail(text.trim()) })
+    let said = tail(if out.trim().is_empty() { err.trim() } else { out.trim() });
+    Ok(Finished { ok: status.success(), code, out, said })
 }
 
 fn reader(pipe: Option<impl Read + Send + 'static>) -> std::sync::mpsc::Receiver<String> {

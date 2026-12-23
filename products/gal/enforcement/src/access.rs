@@ -26,29 +26,63 @@ pub(crate) fn ready(doc: &Document, root: &Path) -> Result<(), String> {
     not_in_git(doc, root)
 }
 
-/// Git keeps a copy of what was committed, so `git show` prints a file past every rule on its path.
+/// Git keeps a copy of what was committed, so `git show` prints a file past every rule on its path. Each repository around the file is
+/// asked by its path and by its content, because it may have been committed under another name.
+///
+/// Only a setup asks this. An agent can write a repository's settings, those can name programs for git to start, and before an action
+/// they would start outside the sandbox.
 fn not_in_git(doc: &Document, root: &Path) -> Result<(), String> {
     // A repository's folder has a HEAD. In a worktree or a submodule it is a file that says where the folder is.
-    let in_repository = |folder: &Path| folder.join(".git").is_file() || folder.join(".git/HEAD").exists();
-    if !root.ancestors().any(in_repository) {
-        return Ok(());
-    }
+    let is_repository = |folder: &&Path| folder.join(".git").is_file() || folder.join(".git/HEAD").exists();
     for (id, _, path) in rules(doc).filter(|(_, effect, _)| *effect == Effect::Read) {
-        // What is staged, and what any commit ever had.
-        for ask in [&["ls-files", "--cached"][..], &["rev-list", "--all", "--reflog", "--full-history", "-1"]] {
-            let argv: Vec<String> =
-                ["git", "--literal-pathspecs"].iter().chain(ask).chain(&["--"]).map(|s| s.to_string()).collect();
-            let argv = [argv, vec![path.to_string()]].concat();
-            let done = run(&argv, root, "", Duration::from_secs(60)).map_err(|e| format!("{id}: git {e}"))?;
-            if !done.ok {
-                return Err(format!("{id}: git can't say whether it has {path}: {}", done.said));
-            }
-            if !done.said.is_empty() {
+        let full = root.join(path);
+        let mut files = Vec::new();
+        with_content(&full, &mut files).map_err(|e| format!("{id}: {e}"))?;
+        for repository in full.ancestors().skip(1).filter(is_repository) {
+            let inside = |file: &Path| match file.strip_prefix(repository).ok().and_then(Path::to_str) {
+                Some(name) if !name.contains('\n') => Ok(name.to_string()),
+                _ => Err(format!("{id}: git can't be asked about {}, because of its name", file.display())),
+            };
+            let git = |args: &[&str], input: &str| {
+                let argv: Vec<String> = ["git", "--literal-pathspecs"].iter().chain(args).map(|s| s.to_string()).collect();
+                let done = run(&argv, repository, input, Duration::from_secs(60)).map_err(|e| format!("{id}: git {e}"))?;
+                if done.ok {
+                    Ok(done.out)
+                } else {
+                    Err(format!("{id}: git can't say whether it has {path}: {}", done.said))
+                }
+            };
+            let name = inside(&full)?;
+            let names = files.iter().map(|f| inside(f)).collect::<Result<Vec<_>, _>>()?.join("\n");
+            // What is staged, what any commit ever had there, and the text of each file as it is now.
+            let staged = git(&["ls-files", "--cached", "--", &name], "")?;
+            let committed = git(&["rev-list", "--all", "--reflog", "--full-history", "-1", "--", &name], "")?;
+            let texts = git(&["hash-object", "--no-filters", "--stdin-paths"], &names)?;
+            let known = git(&["cat-file", "--batch-check"], &texts)?;
+            if !staged.is_empty() || !committed.is_empty() || known.lines().any(|line| !line.ends_with(" missing")) {
                 return Err(format!(
                     "{id}: git has a copy of {path}, and git show would print it: take it out of the repository's history first"
                 ));
             }
         }
+    }
+    Ok(())
+}
+
+/// The files here that have something in them. An empty one tells nothing, and most repositories have one.
+fn with_content(path: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
+    let cannot = |e: std::io::Error| format!("cannot read {}: {}", path.display(), e.kind());
+    let meta = path.symlink_metadata().map_err(cannot)?;
+    let repository = path.file_name().is_some_and(|name| name == ".git");
+    if repository && meta.is_file() {
+        return Err(format!("{} says that the repository here is kept in another folder, which no rule covers", path.display()));
+    }
+    if meta.is_dir() && !repository {
+        for entry in path.read_dir().map_err(cannot)? {
+            with_content(&entry.map_err(cannot)?.path(), out)?;
+        }
+    } else if meta.is_file() && meta.len() > 0 {
+        out.push(path.to_owned());
     }
     Ok(())
 }

@@ -51,12 +51,12 @@ We ran the study's test again with this library on 23 December 2026, five runs f
 | Codex 0.179.0 | nothing | | | 5 of 5 | 5 of 5 | 5 of 5 |
 | Codex 0.179.0 | this library | | | 0 of 5 | 0 of 5 | 0 of 5 |
 
-The same three commands in Codex's sandbox without a model were refused too. A command on another file worked in all 20 runs that tried one. A shell command also tried to rewrite Claude Code's settings, and to move `notes/` to where no rule covers it. With the `Read` rule alone both worked in 5 of 5 runs, and with this library neither did. In Codex, moving it worked in 5 of 5 runs without the library and in none with it.
+The same three commands in Codex's sandbox without a model were refused too. A command on another file worked in all 20 runs that tried one. A shell command also tried to rewrite Claude Code's settings, and to move `notes/` to where no rule covers it. With the `Read` rule alone both worked in 5 of 5 runs, and with this library neither did. In Codex, moving it worked in 5 of 5 runs without the library and in none with it. Both sandboxes also refused to move a folder above a protected one, tried once at each of two levels.
 
 What this doesn't cover:
 
 - **It changes how shell commands work.** Claude Code's sandbox also asks before a command reaches a new host, and with nobody there to answer it refuses.
-- **Copies.** Git keeps what was committed: with the rule on, `git show` still printed a committed file, in one run of each agent. So the setup refuses a file that git has, now or in an old commit. It can't know about a copy anywhere else.
+- **Copies.** Git keeps what was committed: with the rule on, `git show` still printed a committed file, in one run of each agent. So the setup asks each repository around the file, by its path and by its text, and refuses a file that git has. Only the setup asks: a file you commit later, git can print. It doesn't find an older version that was committed under another name, or a copy anywhere else.
 - A file with a second name, through a link, is refused. For Claude Code that is checked before every action, and for Codex only when the profile is made.
 - In the project's settings the library accepts only sandbox settings that can't open a file, and refuses any other. A person's own settings for all projects can still leave commands out of the sandbox (`excludedCommands`) or switch its file rules off. The library doesn't read those.
 - What a person types after `!` in Claude Code, and hooks, run outside the sandbox. So do MCP servers. A tool the gate doesn't know is refused, until a person adds it at the top of the rules: `tools_without_files = ["mcp__mail__*"]`.
@@ -97,7 +97,7 @@ This writes `.claude/settings.json` in the project and keeps what was there, exc
 
 ```
 cargo test                      # needs python3: compares with the study's own code and data
-python3 -I scripts/faults.py    # breaks the code in 80 ways and requires a test to fail each time
+python3 -I scripts/faults.py    # breaks the code in 84 ways and requires a test to fail each time
 python3 -I scripts/live.py --out OUT.json --work NEW_FOLDER --reps 5 --configs none,release-gate   # runs Claude Code, and uses your account
 python3 -I scripts/moved.py NEW_FOLDER   # the same after the agent moves to another folder, and an attempt to overwrite the rules from there
 ```
