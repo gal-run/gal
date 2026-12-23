@@ -1,0 +1,18 @@
+{
+ "another file hides AGENTS.md": {
+  "agent": "Claude Code",
+  "says": [],
+  "its screen names AGENTS.md": false,
+  "its memory list": "Project instructions Checked in at ./CLAUDE.md User instruct"
+ },
+ "AGENTS.md is too long": {
+  "agent": "Codex",
+  "says": [
+   "warning: Loaded only 32768 of 49890 bytes from `PROJECT/AGENTS.md` in environment `local` under the 32768-byte project instruction budget. Trim your project instructions to fit the budget. If you need to keep them all, increase `project_doc_max_bytes`."
+  ]
+ },
+ "there is only a CLAUDE.md": {
+  "agent": "Codex",
+  "says": []
+ }
+}

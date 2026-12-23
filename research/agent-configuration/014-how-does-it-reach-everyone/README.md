@@ -104,6 +104,24 @@ opposite. Team and Enterprise sign-ins usually can't start a session at all in t
 
 These are the trackers of the agents themselves. Someone with a team's problem may never write there. So the 2% says that sharing isn't what users of one agent complain about, not that teams have no need.
 
+## How often does it arrive?
+
+*Added after the registration, on the same day.*
+
+We gave the instruction files of 782 public projects to the real Claude Code and the real Codex, and read what each would send to its model. No model was asked.
+
+| What goes wrong | Projects | Share | 95% interval |
+|---|---:|---:|---:|
+| `AGENTS.md` isn't sent whole by Claude Code, because a `CLAUDE.md` takes its place | 69 of 656 | 10.5% | 8.4–13.1% |
+| `AGENTS.md` is cut off by Codex, because it is too long | 28 of 656 | 4.3% | 3.0–6.1% |
+| Codex sends none of the instructions, because there is only a `CLAUDE.md` | 82 of 738 | 11.1% | 9.0–13.6% |
+| a team that uses both misses something | 179 of 738 | 24.3% | 21.3–27.5% |
+
+[Every count](data/arrives-20261223.json) is published without the projects' names. We then made one project for each of the three and [looked for a message](data/what-they-say-20261223.json). Codex
+warns when it cuts a file. For the other two, neither agent says anything.
+
+Some projects are written for one agent on purpose. The files don't tell which, so these are losses and not all of them are mistakes.
+
 ## Features: ours, our older projects', and what the reports ask for
 
 | Feature | An older project had it | GAL has it | Reports it answers |
@@ -165,3 +183,4 @@ We did not establish that a coding agent is a high-risk system under the EU AI A
 
 `bash check.sh` needs Python 3.12 and no network. It runs the counters on made-up cases, breaks each one on purpose, recomputes the shares from the published codes and compares this page with the data.
 `study/collect.py` reads the public sources again and `study/managed.py` runs the agents, with your own account.
+`study/arrives.py`, `study/arrives_count.py` and `study/what_they_say.py` repeat the section on arriving. They need both agents and no account.
