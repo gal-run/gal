@@ -56,8 +56,8 @@ fn join(folder: &str, name: &str) -> String {
 }
 
 /// A start folder, as the report names it.
-fn place(folder: &str) -> &str {
-    if folder.is_empty() { "the root folder" } else { folder }
+fn place(folder: &str) -> String {
+    if folder.is_empty() { "the root folder".to_string() } else { folder.escape_debug().to_string() }
 }
 
 impl Client {
@@ -211,7 +211,7 @@ fn hidden(clients: &[&Client], files: &Files) -> Vec<Hidden> {
     found
 }
 
-/// The lines of the report, or none when no such file is here.
+/// The lines of the report, or none when no such file is here. Paths come from the scanned folder, so they are printed escaped.
 pub fn render(view: &Loading) -> Vec<String> {
     if view.folders.is_empty() {
         return Vec::new();
@@ -220,10 +220,10 @@ pub fn render(view: &Loading) -> Vec<String> {
     for started in view.folders.iter().take(MAX_SHOWN) {
         out.push(format!("  started in {}", place(&started.folder)));
         for reading in &started.readings {
-            let files = reading.files.iter().map(|r| match r.bytes_read {
-                0 if r.bytes > 0 => format!("{} (left out: over the client's limit)", r.path),
-                read if read < r.bytes => format!("{} (only the first {read} of {} bytes)", r.path, r.bytes),
-                _ => r.path.clone(),
+            let files = reading.files.iter().map(|r| match (r.path.escape_debug(), r.bytes_read) {
+                (path, 0) if r.bytes > 0 => format!("{path} (left out: over the client's limit)"),
+                (path, read) if read < r.bytes => format!("{path} (only the first {read} of {} bytes)", r.bytes),
+                (path, _) => path.to_string(),
             });
             let files = files.collect::<Vec<_>>().join(", then ");
             out.push(format!("    {}: {}", reading.clients.join(", "), if files.is_empty() { "none" } else { &files }));
@@ -234,7 +234,7 @@ pub fn render(view: &Loading) -> Vec<String> {
     }
     out.extend(view.clients.iter().filter_map(|(name, only_if)| only_if.as_ref().map(|only_if| format!("  {name} reads them only if {only_if}"))));
     out.extend(view.may_cut.iter().map(|c| format!("  {} may cut the {} bytes it reads from {}: the study saw a cut at {} and did not measure where it starts", c.client, c.bytes, place(&c.folder), c.seen_at)));
-    out.extend(view.hidden.iter().map(|h| format!("  {} is not read by {} while {} is there, and is read again without it (question 012)", h.path, h.clients.join(", "), h.behind.join(" or "))));
+    out.extend(view.hidden.iter().map(|h| format!("  {} is not read by {} while {} is there, and is read again without it (question 012)", h.path.escape_debug(), h.clients.join(", "), h.behind.join(" or ").escape_debug())));
     out
 }
 
@@ -333,6 +333,21 @@ mod tests {
         assert!(text.contains("Kimi CLI 1.52.0 may cut the 40000 bytes it reads from the root folder"), "{text}");
         assert!(text.contains("Gemini CLI 0.73.0 reads them only if its settings name AGENTS.md; by default it read none of these files"), "{text}");
         assert!(render(&view(&[("README.md", 60)])).is_empty());
+    }
+
+    #[test]
+    fn a_name_from_the_folder_cannot_write_to_the_terminal() {
+        let folder = "a\x1b[31m\n  Codex CLI";
+        let named = |name: &str| format!("{folder}/{name}");
+        // the long files make each place that prints a name do so: a start folder, a whole, a cut and a left-out file, a warning, a hidden file
+        let files = [("AGENTS.md".to_string(), 60), (named("AGENTS.md"), 40000), (named("AGENTS.override.md"), 40000), (named("b/AGENTS.md"), 60)];
+        let lines = render(&view(&files.iter().map(|(path, bytes)| (path.as_str(), *bytes)).collect::<Vec<_>>()));
+        let text = lines.join("\n");
+        for said in ["started in a", "AGENTS.override.md (only the first", "b/AGENTS.md (left out", "may cut the", "AGENTS.md is not read by"] {
+            let line = lines.iter().find(|l| l.contains(said)).unwrap_or_else(|| panic!("{said}: {text}"));
+            assert!(line.contains("a\\u{1b}[31m\\n  Codex CLI"), "{line}");
+        }
+        assert!(lines.iter().all(|l| !l.contains(char::is_control)), "{text}");
     }
 
     #[test]
