@@ -29,7 +29,7 @@ def one(job):
         last = [flat(l) for l in text.splitlines() if len(flat(l)) > 12][-1]
         def whole(trusted): return last in flat("\n".join(words(json.loads(start("codex", *(["-c", f'projects={{"{root}"={{trust_level="trusted"}}}}'] if trusted else []), "debug", "prompt-input", "hello")))))
         before, told = whole(True), LINE.search(scan())
-        got = {"already raised": bool(re.search(r"^\s*project_doc_max_bytes", project.get("codex config") or "", re.M)), "whole before": before, "a line to type": bool(told)}
+        got = {"AGENTS.md names the setting": "project_doc_max_bytes" in text, "already raised": bool(re.search(r"^\s*project_doc_max_bytes", project.get("codex config") or "", re.M)), "whole before": before, "a line to type": bool(told)}
         if told:
             subprocess.run(["sh", "-c", told[1]], cwd=root, check=True)
             got |= {"whole after": whole(True), "whole after, in a project the person hasn't trusted": whole(False), "gal scan has nothing to add": "too long" not in scan()}

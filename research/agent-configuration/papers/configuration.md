@@ -114,7 +114,7 @@ Made-up projects show what can happen. To see what does happen, we started Claud
 
 **Hidden by another file.** In 69 of 656 projects (10.5%), `AGENTS.md` doesn't fully reach Claude Code: 65 times not at all, and four times in part. A `CLAUDE.md` takes its place. In 41 of the 69, that `CLAUDE.md` mentions `AGENTS.md` in a sentence. The writer knew about the other file. A sentence, unlike an import, only gives the model a name. The model may open the file later, but at the start its text isn't there.
 
-**Cut off.** In 28 of 656 projects (4.3%), Codex drops the end of `AGENTS.md` because of its limit. Long files grow at the end, so the newest rules can be the first to go.
+**Cut off.** In 28 of 656 projects (4.3%), Codex drops the end of `AGENTS.md` because of its limit. Long files grow at the end, so the newest rules can be the first to go. Three of these projects watch the size: two say in the file that they raised the limit on their own computers, and one fails its build above 40,000 characters. All three files are cut. The two have even outgrown the raised limits.
 
 **Never looked for.** 82 of 738 projects (11.1%) have only a `CLAUDE.md`. Codex receives none of it. In the other direction we found no such case: Claude Code received at least part of the instructions in all 738 projects.
 

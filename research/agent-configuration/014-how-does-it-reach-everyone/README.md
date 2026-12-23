@@ -124,6 +124,9 @@ The cut can be undone with one line in the project's settings for Codex, `projec
 [Codex then sent the whole file in 27](data/raise-limit-20261223.json). It does so only after the person has said that they trust the project: before that, in none. The 28th file has 511 KB, and `gal scan` says to
 shorten it.
 
+Three of the 28 watch the size on purpose. Two write in the file that they raised the limit on their own computers, to 48 and 64 KiB. Both files have since outgrown that too. The third fails its build when the file passes
+40,000 characters, which is counted as Claude Code counts. Its check passes, and Codex drops 17% of the file. (Found by reading the files, not by a count.)
+
 Some projects are written for one agent on purpose. The files don't tell which, so these are losses and not all of them are mistakes.
 
 ## Features: ours, our older projects', and what the reports ask for
