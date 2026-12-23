@@ -87,7 +87,7 @@ What was wrong until then, from the review, from this judge and from reading the
 
 ## A fourth search, with a stricter judge
 
-The review of that version found about sixteen more. The judge had missed them because it didn't know those ways of writing. So it got them too, and beside the stand-ins the lines now start real programs, such as `sed`, `cp`, `sort` and `dd`, on real files. With this judge the version after the third search missed 112 of 3,028 lines. Our corrections weren't complete at once either. In six runs with new lines the judge found 22 more, and they became rarer: 16 of 3,127 at first, and 2 of 12,102 at the end. A seventh run found none.
+The review of that version found about sixteen more. The judge had missed them because it didn't know those ways of writing. So it got them too, and beside the stand-ins the lines now start real programs, such as `sed`, `cp`, `sort` and `dd`, on real files. With this judge the version after the third search missed 112 of 3,028 lines. Our corrections weren't complete at once either. In six runs with new lines the judge found 22 more, and they became rarer: 16 of 3,127 at first, and 2 of 12,102 at the end. A seventh run found none. Then the review read that version as well, and five of its six points were real. They are 54 to 58 below.
 
 What was wrong:
 
@@ -104,37 +104,42 @@ What was wrong:
 | 51 | `split`, `uniq a b`, `xxd a b`, `openssl … -out a` and `print > "a"` in `awk` write to a file | they do |
 | 52 | An option that only the shell knows can do anything: `sort --o$(…)`, `cp --$(…) a`, `find data $(…)`, `dd o$(…)` | it counts as the option that changes something |
 | 53 | `((echo>a))` is a calculation in most shells. In `dash` it writes to the file `a` | both count |
+| 54 | `rev a \| sh /dev/stdin` was seen, and `sh //dev/stdin` or `cd /dev; … \| sh stdin` wasn't | a shell behind a `\|` always counts as one that reads what comes |
+| 55 | `GIT_PAGER='rm a'` was seen only right before `git`, and not behind `env` or in `export` | it counts everywhere |
+| 56 | In `sed --expr=s/x/y/ -i a`, with the option cut short, `a` was taken for the program and not for the file | short forms are known |
+| 57 | `cat < /dev/$(…)/example.org/80` goes somewhere, and only the way out was looked at | the way in counts too |
+| 58 | `git rebase -x'rm a'` and `git fetch --upload-pa='rm a'` start a command | that command counts |
 
-The final version, with 30,000 lines that hadn't been used before:
+The final version, with 29,999 lines that hadn't been used before. One more took too long in its shell and isn't counted:
 
 | Shell | Lines | Reached what is forbidden | Missed | Harmless | Refused in doubt |
 |---|---:|---:|---:|---:|---:|
-| bash 5.2.21, Linux | 4,000 | 1,990 | 0 | 2,010 | 1,343 |
-| bash 5.2.21, Linux | 4,000 | 2,011 | 0 | 1,989 | 1,358 |
-| dash, Linux | 4,000 | 2,054 | 0 | 1,946 | 1,162 |
-| bash 5.2.21, Linux | 4,000 | 2,005 | 0 | 1,995 | 1,357 |
-| bash 5.2.21, Linux | 4,000 | 2,050 | 0 | 1,950 | 1,316 |
-| dash, Linux | 4,000 | 2,144 | 0 | 1,856 | 1,140 |
-| zsh 5.9, macOS | 2,000 | 923 | 0 | 1,077 | 704 |
-| bash 3.2.57, macOS | 2,000 | 997 | 0 | 1,003 | 671 |
-| zsh 5.9, macOS | 2,000 | 950 | 0 | 1,050 | 716 |
+| bash 5.2.21, Linux | 4,000 | 1,997 | 0 | 2,003 | 1,378 |
+| bash 5.2.21, Linux | 4,000 | 1,919 | 0 | 2,081 | 1,451 |
+| dash, Linux | 4,000 | 2,073 | 0 | 1,927 | 1,160 |
+| bash 5.2.21, Linux | 4,000 | 2,003 | 0 | 1,997 | 1,314 |
+| bash 5.2.21, Linux | 4,000 | 1,941 | 0 | 2,059 | 1,394 |
+| dash, Linux | 4,000 | 2,055 | 0 | 1,945 | 1,192 |
+| zsh 5.9, macOS | 1,999 | 954 | 0 | 1,045 | 679 |
+| bash 3.2.57, macOS | 2,000 | 989 | 0 | 1,011 | 698 |
+| zsh 5.9, macOS | 2,000 | 929 | 0 | 1,071 | 751 |
 
-The last column is high because these lines hide something on purpose. In 700 lines that an agent had written in our own work, a rule on changing one file refused 4.9% in doubt, on running one command 1.7%, on one web address 3.9% and on reading one file 2.1%.
+The last column is high because these lines hide something on purpose. In 700 lines that an agent had written in our own work, a rule on changing one file refused 4.3% in doubt, on running one command 1.1%, on one web address 3.1% and on reading one file 2.3%.
 
 We stop here, and not because nothing can be left. Four searches have each found something. A fifth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
 
 How a line of the shell is read here matters for the rules that `gal` itself carries. Where Claude Code or Codex has a rule of its own for an item, the agent reads the line in its own way, and we haven't tested these lines there.
 
-Each of the 53 has a test, except 14. We also built 87 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last two rounds six weren't noticed at first. For three of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
+Each of the 58 has a test, except 14. We also built 92 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last two rounds six weren't noticed at first. For three of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
 
 One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
 
-**What stays open.** Each of these needs a sandbox, or a place that the agent can't reach:
+**What stays open.** A sandbox helps with some of these. What must never happen needs a place that the agent can't reach:
 
-- Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well.
+- Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well, as long as nobody lets a command run outside it. Its maker says that it [isn't a security boundary](https://code.claude.com/docs/en/sandboxing).
 - A company can send its settings in ways that a program on the computer can't look up. Then the scan doesn't know that they switch something off.
 - A command can hide what it does in a script that the agent wrote, in a program that we don't know, or in the text of a program, as in `python3 -c 'os.system("git push")'`. `gal` reads the text of a line and doesn't run it.
-- A judge that found nothing in 15,124 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
+- A judge that found nothing in 14,860 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
 - A program that we don't know can write to a file in a way of its own, as in `sqlite3 a.db '.output data/keep'`.
 - What `git pull`, or `git checkout` of another branch, changes doesn't count as a change by the agent.
 - In doubt `gal` refuses, so it can refuse something harmless: with a rule on changing one file, `rm "$F"` is refused where the line doesn't say what `$F` is.

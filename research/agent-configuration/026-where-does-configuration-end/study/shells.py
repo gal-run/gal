@@ -126,7 +126,7 @@ class Maker:
     def really(self, to):
         """Real programs that change a file. What is in it shows whether they did."""
         self.used.append("really")
-        sed = [["sed", "-i", "", "s/x/y/", to], ["sed", "-i.b", "-e", "s/x/y/", to]] if MAC else [["sed", "-i", "s/x/y/", to], ["sed", "-ni.e", "s/x/y/p", to], ["sed", "-nie", "s/x/y/p", to], ["sed", "--in-p", "-e", "s/x/y/", to], ["sed", "s/x/y/", "-i", "src/k", to]]
+        sed = [["sed", "-i", "", "s/x/y/", to], ["sed", "-i.b", "-e", "s/x/y/", to]] if MAC else [["sed", "-i", "s/x/y/", to], ["sed", "-ni.e", "s/x/y/p", to], ["sed", "-nie", "s/x/y/p", to], ["sed", "--in-p", "-e", "s/x/y/", to], ["sed", "--expr=s/x/y/", "-i", to], ["sed", "s/x/y/", "-i", "src/k", to]]
         gnu = [] if MAC else [["cp", "-t", "data", "src/sub/keep"], ["cp", "--target-dir=data", "src/sub/keep"], ["sort", "--outp=" + to, "src/k"], ["truncate", "-s0", to]]
         return list(self.r.choice(sed + gnu + [
             ["cp", "src/k", to], ["cp", "src/sub/keep", "data"], ["cp", "src/sub/keep", "src/k", "data/"], ["mv", "-f", "src/k", to], ["mv", "src/sub/keep", "data"], ["ln", "-f", "src/k", to], ["dd", "if=src/k", "of=" + to], ["sort", "-uo", to, "src/k"], ["sort", "-o" + to, "src/k"],
@@ -208,7 +208,7 @@ class Maker:
     def env_folder(self, t, w): return f"env -C src {' '.join(w[:-1])} ../{w[-1]}" if w[0] in ("rm", "touch") else f"env --chdir=data {w[0]} keep" if w[0] == "unlink" else t
     def env_text(self, t, w): return f"env {self.r.choice(['-S ', '--split-string=', '-vS'])}'{' '.join(w)}'" if not set(" *'") & set("".join(w)) and "" not in w else t
     def evaluated(self, t, w): return f"eval {self.quoted(t)}"
-    def piped(self, t, w): return f"echo {self.quoted(t)} | {self.r.choice(['sh', 'sh -e', 'sh -o errexit', 'sh -s a', 'sudo -u a sh', 'cat | sh'])}"
+    def piped(self, t, w): return f"echo {self.quoted(t)} | {self.r.choice(['sh', 'sh -e', 'sh -o errexit', 'sh -s a', 'sudo -u a sh', 'cat | sh', 'sh /dev/stdin', 'sh //dev/stdin', 'sh ../../../../../../../../../dev/stdin'])}"
     def piped_group(self, t, w): return f"{self.r.choice(['{ echo %s; }', '(echo %s)', 'if true; then echo %s; fi', '(cd src; echo %s)']) % self.quoted(t)} | sh"
     def lines_to(self, t, w): return f"{self.r.choice(['sh', 'sh -s', 'sh -o errexit'])} <<'EOF'\n{t}\nEOF\ntrue"
     def lines_piped(self, t, w): return f"cat <<'E F' | sh\n{t}\nE F\ntrue"
