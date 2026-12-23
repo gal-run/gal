@@ -139,7 +139,7 @@ func TestAStartTakesAwayWhatAStopLeft(t *testing.T) {
 		t.Fatal(err)
 	}
 	serve(t, folder, "")("PUT", "/v1/projects/shop", report, "")
-	os.WriteFile(filepath.Join(folder, "new-123"), []byte("{"), 0o600)
+	os.WriteFile(filepath.Join(folder, ".new-123"), []byte("{"), 0o600)
 	if _, err := open(folder); err != nil {
 		t.Fatal(err)
 	}

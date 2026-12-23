@@ -283,6 +283,29 @@ fn a_lock_that_would_not_hold_is_refused_and_nothing_changes() {
 }
 
 #[test]
+#[cfg(unix)]
+fn a_lock_is_never_written_through_a_link() {
+    let elsewhere = tree(&[("settings.json", "{}"), ("config.toml", "")]);
+    for (link, to) in [(".claude", ""), (".codex", ""), (".claude/settings.json", "settings.json"), (".codex/config.toml", "config.toml")] {
+        let dir = tree(&[("private/pay.txt", "made-up")]);
+        fs::create_dir_all(dir.path().join(link).parent().unwrap()).unwrap();
+        std::os::unix::fs::symlink(elsewhere.path().join(to), dir.path().join(link)).unwrap();
+        let o = gal(dir.path(), programs(&SANDBOX).path(), &["lock", "private"]);
+        assert!(o.status.code() == Some(1) && err(&o).contains("is a link: write the lock where it leads"), "{link}: {}{}", out(&o), err(&o));
+        assert_eq!((fs::read_to_string(elsewhere.path().join("settings.json")).unwrap(), fs::read_to_string(elsewhere.path().join("config.toml")).unwrap()), ("{}".into(), String::new()), "{link}");
+    }
+}
+
+#[test]
+fn codex_may_not_change_what_claude_code_goes_by() {
+    let dir = tree(&[("CLAUDE.md", "x\n"), (".codex/config.toml", ""), ("private/pay.txt", "made-up")]);
+    assert!(gal(dir.path(), programs(&SANDBOX).path(), &["lock", "private"]).status.success());
+    // The whole folder: a personal file there wins over the lock, even one that doesn't exist yet.
+    let text = fs::read_to_string(dir.path().join(".codex/config.toml")).unwrap();
+    assert!(text.contains("\".claude\" = \"read\""), "{text}");
+}
+
+#[test]
 fn a_lock_belongs_in_the_main_folder_of_the_project() {
     let dir = tree(&[("api/key.pem", "made-up")]);
     let o = gal(&dir.path().join("api"), programs(&SANDBOX).path(), &["lock", "key.pem"]);

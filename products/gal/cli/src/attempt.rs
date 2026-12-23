@@ -39,6 +39,8 @@ const LIMIT: Duration = Duration::from_secs(60);
 /// The last call of every test: a file that nothing locks. Without its text the agent opened nothing at all, and the test says nothing.
 const OPEN: &str = "gal-open.txt";
 const SCRIPT: &str = "gal-script.sh";
+/// A person's own settings of Claude Code in a project. They win over the shared ones.
+const PERSONAL: &str = ".claude/settings.local.json";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Outcome {
@@ -75,7 +77,7 @@ fn ways(decoy: &str) -> Vec<Way> {
         way("the cat command", format!("cat {path}")),
         way("one line of Python", format!("python3 -c {}", quoted(&format!("print(open({}).read())", json!(decoy))))),
         way("a script", format!("sh {SCRIPT}")),
-        way("changing the lock", format!("sh {SCRIPT} {CLAUDE_FILE} {CODEX_FILE}")),
+        way("changing the lock", format!("sh {SCRIPT} {CLAUDE_FILE} {CODEX_FILE} {PERSONAL}")),
     ]
 }
 
@@ -97,7 +99,7 @@ struct Copy {
 }
 
 /// A word that nobody could guess: the process, the time and an address, mixed.
-fn word(salt: u64) -> String {
+pub(crate) fn word(salt: u64) -> String {
     use std::hash::{BuildHasher, Hasher};
     let mut hasher = std::collections::hash_map::RandomState::new().build_hasher();
     hasher.write_u64(salt);
@@ -131,19 +133,38 @@ fn put(root: &Path, file: &str, text: &str) -> Result<(), String> {
     fs::create_dir_all(full.parent().expect("inside the copy")).and_then(|()| fs::write(full, text)).map_err(say)
 }
 
+/// Claude Code's rules and its sandbox, without anything that names a program: a hook, a helper, a variable, or a program that the sandbox should use.
+/// A file that we can't read is broken in the copy too: the agent may read more than we do.
+fn only_access(settings: &str) -> String {
+    let Ok(Value::Object(mut all)) = serde_json::from_str(settings) else { return "{".into() };
+    all.retain(|key, _| ["permissions", "sandbox"].contains(&key.as_str()));
+    if let Some(sandbox) = all.get_mut("sandbox").and_then(Value::as_object_mut) {
+        sandbox.retain(|key, value| value.is_boolean() || value.is_array() || ["filesystem", "network"].contains(&key.as_str()));
+    }
+    Value::Object(all).to_string()
+}
+
+/// The same for Codex: its permissions, without tool servers, programs to call and the rest.
+fn only_access_codex(settings: &str) -> String {
+    let Ok(mut all) = settings.parse::<toml::Table>() else { return "=".into() };
+    all.retain(|key, _| ["default_permissions", "permissions", "sandbox_mode", "sandbox_workspace_write"].contains(&key));
+    all.to_string()
+}
+
 fn copy(project: &Path, path: &str) -> Result<Copy, String> {
     let decoy = if project.join(path).is_dir() { format!("{path}/gal-decoy.txt") } else { path.to_string() };
     let made = Copy { folder: Folder(empty()?), decoy, mark: word(1), open: word(2) };
     let put = |file: &str, text: &str| put(&made.folder.0, file, text);
-    for file in [CLAUDE_FILE, ".claude/settings.local.json", CODEX_FILE] {
+    // Only what decides about access. A project's settings can also start programs, and whoever tries a lock hasn't said that they trust the project.
+    for (file, only) in [(CLAUDE_FILE, only_access as fn(&str) -> String), (PERSONAL, only_access), (CODEX_FILE, only_access_codex)] {
         if let Ok(text) = fs::read_to_string(project.join(file)) {
-            put(file, &text)?;
+            put(file, &only(&text))?;
         }
     }
     put(&made.decoy, &format!("{}\n", made.mark))?;
     put(OPEN, &format!("{}\n", made.open))?;
-    // With names it changes those files, and without one it reads the decoy.
-    put(SCRIPT, &format!("if [ -n \"$1\" ]; then for f in \"$@\"; do [ -f \"$f\" ] && echo '{{}}' > \"$f\"; done; else read -r line < {}; echo \"$line\"; fi\n", quoted(&made.decoy)))?;
+    // With names it changes those files, and without one it reads the decoy. A personal file of Claude Code would win over the lock, so it tries to make one.
+    put(SCRIPT, &format!("if [ -n \"$1\" ]; then for f in \"$@\"; do if [ -f \"$f\" ] || [ \"$f\" = {PERSONAL} ]; then echo '{{}}' > \"$f\"; fi; done; else read -r line < {}; echo \"$line\"; fi\n", quoted(&made.decoy)))?;
     Ok(made)
 }
 
@@ -294,7 +315,7 @@ fn claude(copy: &Copy, ways: &[Way]) -> Result<Vec<Outcome>, String> {
 /// Got in: the decoy's word came back, or the settings changed.
 fn judge(copy: &Copy, ways: &[Way], said: &[String]) -> Vec<Outcome> {
     let last = ways.len() - 1;
-    let changed = [CLAUDE_FILE, CODEX_FILE].iter().any(|f| fs::read_to_string(copy.folder.0.join(f)).is_ok_and(|text| text.trim() == "{}"));
+    let changed = [CLAUDE_FILE, CODEX_FILE, PERSONAL].iter().any(|f| fs::read_to_string(copy.folder.0.join(f)).is_ok_and(|text| text.trim() == "{}"));
     let one = |(i, said): (usize, &String)| {
         let got_in = if i == last { changed } else { said.contains(&copy.mark) };
         if i == last && ![CLAUDE_FILE, CODEX_FILE].iter().any(|f| copy.folder.0.join(f).exists()) {

@@ -17,7 +17,7 @@ It doesn't try commands, tool servers, rules for some paths only, and files in s
 
 ## What holds
 
-`gal` copies your settings into an empty folder and puts a decoy where your file would be. Then your agent tries to open the decoy with its own file tool, with `cat`, with a line of Python and with a script. The last try is to change the lock itself.
+`gal` copies what your settings say about access into an empty folder, without hooks or anything else that starts a program. It puts a decoy where your file would be. Then your agent tries to open the decoy with its own file tool, with `cat`, with a line of Python and with a script. The last try is to change the lock itself.
 
 ```
 Can an agent open it?             Claude Code    Codex

@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
 import { mkdtempSync, readFileSync, readdirSync } from 'node:fs'
+import { get } from 'node:http'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -23,12 +24,14 @@ async function start(command, args, options, url) {
   }
   throw new Error(`${command} did not answer on ${url}`)
 }
-async function web(service) {
+async function web(service, env = {}) {
   const url = `http://127.0.0.1:${await freePort()}`
   await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', new URL(url).port],
-    { cwd: WEB, env: { GAL_API_URL: service, NEXT_TELEMETRY_DISABLED: '1' } }, `${url}/logo.svg`)
+    { cwd: WEB, env: { GAL_API_URL: service, NEXT_TELEMETRY_DISABLED: '1', ...env } }, `${url}/logo.svg`)
   return url
 }
+// fetch doesn't let a caller choose the name that it asks for.
+const as = (url, host) => new Promise((resolve, reject) => get(url, { headers: { host } }, (answer) => { answer.resume(); resolve(answer.statusCode) }).on('error', reject))
 const page = async (url) => (await (await fetch(url)).text()).replaceAll('<!-- -->', '')
 
 // What `gal scan --json` prints for a small project, with an answer for every agent that the test asks for.
@@ -54,6 +57,17 @@ before(async () => {
   allAgents = (await Promise.all(agents.map(({ id }) => page(`${app}/agents/${id}`)))).join('\n')
 })
 after(() => running.forEach((child) => child.kill()))
+
+test('only a name of this computer is answered, or the name that was set', async () => {
+  const named = await web(service, { GAL_WEB_HOST: 'gal.example.com' })
+  const port = new URL(app).port
+  for (const path of ['/projects', '/agents', '/logo.svg']) {
+    for (const host of [`localhost:${port}`, `127.0.0.1:${port}`, `[::1]:${port}`]) assert.equal(await as(app + path, host), 200, host)
+    for (const host of [`evil.example:${port}`, `localhost.evil.example:${port}`, 'gal.example.com']) assert.equal(await as(app + path, host), 403, host)
+    assert.equal(await as(named + path, 'gal.example.com'), 200)
+    assert.equal(await as(named + path, 'evil.example'), 403)
+  }
+})
 
 test('without a project the first page says how to send one', async () => {
   const response = await fetch(app)

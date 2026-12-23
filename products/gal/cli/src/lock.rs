@@ -1,9 +1,11 @@
 //! `gal lock PATH`: closes a file or a folder to your agents, with one small settings file for each. [`gal_enforcement::lock`] says how and why.
 
+use crate::attempt::word;
 use crate::report::{self, quoted, CLAUDE, CODEX};
 use crate::walk::{walk, Limits};
 use gal_enforcement::lock;
 use std::fs;
+use std::io::Write;
 use std::path::{Component, Path, PathBuf};
 
 const USAGE: &str = "usage: gal lock PATH [--for AGENT] [--remove]
@@ -56,13 +58,18 @@ fn read(path: &Path) -> Result<String, String> {
 /// Writes the whole file or nothing: a settings file that is cut short locks nothing.
 fn write(path: &Path, text: &str) -> Result<(), String> {
     let say = |e: std::io::Error| format!("can't write {}: {}", path.display(), e.kind());
-    if path.is_symlink() {
-        return Err(format!("{} is a link: write the lock where it leads", path.display()));
+    let folder = path.parent().expect("a file in a folder");
+    if let Some(link) = [folder, path].into_iter().find(|p| p.is_symlink()) {
+        return Err(format!("{} is a link: write the lock where it leads", link.display()));
     }
-    fs::create_dir_all(path.parent().expect("a file in a folder")).map_err(say)?;
-    let new = path.with_extension("gal-new");
-    fs::write(&new, text).map_err(say)?;
-    fs::rename(&new, path).map_err(say)
+    fs::create_dir_all(folder).map_err(say)?;
+    // A name that nobody can put there first, and `create_new` follows no link.
+    let new = folder.join(format!(".gal-{}", word(0)));
+    let written = fs::File::options().write(true).create_new(true).open(&new).and_then(|mut file| file.write_all(text.as_bytes())).and_then(|()| fs::rename(&new, path));
+    written.map_err(|e| {
+        let _ = fs::remove_file(&new);
+        say(e)
+    })
 }
 
 fn claude(root: &Path, path: &str, remove: bool) -> Result<String, String> {
@@ -89,8 +96,8 @@ fn codex(root: &Path, path: &str, remove: bool, locks_claude: bool) -> Result<St
     if !remove {
         paths.push(path.to_string());
     }
-    // Codex may not open Claude Code's lock either.
-    let others: Vec<&str> = [lock::CLAUDE].into_iter().filter(|f| locks_claude || root.join(f).is_file()).collect();
+    // Codex may not open Claude Code's lock either: not in its settings, and not with a personal file that wins over them.
+    let others: Vec<&str> = [".claude"].into_iter().filter(|f| locks_claude || root.join(f).is_dir()).collect();
     lock::codex(&old, &paths, &others)
 }
 

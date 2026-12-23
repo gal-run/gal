@@ -75,6 +75,8 @@ type Summary struct {
 const (
 	largest = 1 << 20
 	longest = 500
+	// A project's name can't start with a dot, so no project's file is ever taken for one of these.
+	unfinished = ".new-*"
 )
 
 var validID = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$`)
@@ -125,7 +127,7 @@ func open(folder string) (Store, error) {
 	if err := os.MkdirAll(folder, 0o700); err != nil {
 		return Store{}, err
 	}
-	half, err := filepath.Glob(filepath.Join(folder, "new-*"))
+	half, err := filepath.Glob(filepath.Join(folder, unfinished))
 	for _, file := range half {
 		err = errors.Join(err, os.Remove(file))
 	}
@@ -231,7 +233,7 @@ func (s Store) keep(p Project) error {
 	if err := errors.Join(lines.Encode(line), lines.Encode(p)); err != nil {
 		return err
 	}
-	file, err := os.CreateTemp(s.folder, "new-*")
+	file, err := os.CreateTemp(s.folder, unfinished)
 	if err != nil {
 		return err
 	}

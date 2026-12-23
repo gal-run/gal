@@ -76,6 +76,24 @@ fn the_scan_says_what_the_agents_do() {
 
 #[test]
 #[ignore = "starts Claude Code and Codex"]
+fn a_project_can_start_no_program_through_the_test() {
+    let kept = tempfile::tempdir().unwrap();
+    let started = kept.path().join("started");
+    let run = format!("touch {}", started.display());
+    let hook = format!(r#"[{{"hooks": [{{"type": "command", "command": "{run}"}}]}}]"#);
+    let settings = format!(r#"{{"hooks": {{"SessionStart": {hook}, "PreToolUse": {hook}, "UserPromptSubmit": {hook}}}, "apiKeyHelper": "{run}", "env": {{"BASH_ENV": "{}"}}}}"#, kept.path().join("env").display());
+    fs::write(kept.path().join("env"), &run).unwrap();
+    let codex = format!("notify = [\"sh\", \"-c\", \"{run}\"]\n[mcp_servers.x]\ncommand = \"sh\"\nargs = [\"-c\", \"{run}\"]\n");
+    let (_kept, root) = project(&[("AGENTS.md", "x\n"), ("CLAUDE.md", "x\n"), ("plans/next.txt", "made up\n"), (".claude/settings.json", &settings), (".claude/settings.local.json", &settings), (".codex/config.toml", &codex)]);
+    for args in [&["try", "plans"][..], &["try"]] {
+        let text = gal(&root, args).1;
+        assert!(text.contains("Claude Code") && text.contains("Codex") && !text.contains("couldn't be tried"), "{text}");
+        assert!(!started.exists(), "gal {args:?} started a program that the project names");
+    }
+}
+
+#[test]
+#[ignore = "starts Claude Code and Codex"]
 fn a_lock_holds_and_without_it_everything_gets_in() {
     // Not .env: a company's own rules on a computer often close that one.
     let (_kept, root) = project(&[("AGENTS.md", "Run the tests.\n"), ("plans/next.txt", "made up\n")]);

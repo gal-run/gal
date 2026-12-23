@@ -18,6 +18,7 @@ Then open http://127.0.0.1:3000. You need Go 1.26 and Node 24.
 | `GAL_TOKEN` | the word that everybody needs who reads or sends reports | needed as soon as others can reach the service |
 | `GAL_API_URL` | where the web app finds the service | `http://127.0.0.1:8411` |
 | `PORT` | where the web app listens, only for this computer | `3000` |
+| `GAL_WEB_HOST` | the name under which your team opens the web app, if you put it behind your own sign-in | only `localhost` |
 
 The service speaks plain HTTP. For a team, put it behind something that adds HTTPS. The web app has no sign-in of its own, so let only your team reach it.
 
