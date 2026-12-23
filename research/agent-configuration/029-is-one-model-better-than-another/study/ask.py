@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Gives the same file of written decisions to two models. The rules are in PROTOCOL.md.
 
-    python3 study/ask.py FOUND.json REAL.json LINES.json OUT.json     FOUND is from study 022, REAL from 023, LINES from 028. All name projects: keep them private. Needs Claude Code, signed in."""
+    python3 study/ask.py FOUND.json REAL.json LINES.json OUT.json     FOUND is from study 022, REAL from 023, LINES from 028. All name projects: keep them private. Needs Claude Code, signed in.
+    python3 study/ask.py --last FOUND.json OUT.json LAST.json         test 4, with the files in OUT"""
 import concurrent.futures as cf, importlib.util, json, pathlib, random, re, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 spec = importlib.util.spec_from_file_location("line", HERE.parent.parent / "028-a-better-model-more-agents-or-one-line/study/ask.py"); line = importlib.util.module_from_spec(spec); spec.loader.exec_module(line)
@@ -42,4 +43,10 @@ def main(found, real, lines, out):
     pairs = [(f, m) for f, (_, who) in FILES.items() for m in who]; done["with"] = {f"{f} {m}": rows(a) for (f, m), a in zip(pairs, whole(found, [(m, files[f]) for f, m in pairs]))}; save(); print("used", used())
 
 
-if __name__ == "__main__": main(*sys.argv[1:])
+def last(found, out, new):
+    found, files = json.loads(pathlib.Path(found).read_text()), json.loads(pathlib.Path(out).read_text())["files"]; cases = [(f, m) for f in "HV" for m in ("haiku", "old") for _ in range(2)]; got = {}
+    for (f, m), a in zip(cases, whole(found, [(m, {tuple(d) for d in files[f]}) for f, m in cases])): got.setdefault(f"{f} {m}", []).append([[*k, v] for k, v in sorted(a.items())])
+    pathlib.Path(new).write_text(json.dumps(got, indent=0) + "\n"); print("used", used())
+
+
+if __name__ == "__main__": last(*sys.argv[2:]) if sys.argv[1] == "--last" else main(*sys.argv[1:])

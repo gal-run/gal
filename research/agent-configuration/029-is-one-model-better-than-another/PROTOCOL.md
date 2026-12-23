@@ -80,3 +80,18 @@ So we count x, the cases where the lower model is right twice and the better one
 - **3b.** In the 500 programming tasks, for the five models that ran twice, 10 pairs: p is below 0.005 (0.05 divided by 10) in at least one pair. We are less sure of this one. The help that a project's own habits give is missing there, because the tasks were chosen so that the text says what is wanted.
 
 The lower model of a pair is the one with fewer right answers in its two runs together.
+
+## Added after the first three tests: one last test
+
+**1a and 1c weren't shown.** With the same file for both, Haiku got 682 right and Opus 5.6 got 686 (p = 0.48), and Opus 4.5 got 678 and Opus 5.6 got 684 (p = 0.26). The file took nearly the whole lead away, 73 and 93 decisions, and didn't reverse it. 1b and 1d held, and 3a held. 3b failed: in none of the 10 pairs of programming tasks.
+
+Two numbers explain the failure. The lower model knew only 8 and 10 decisions that Opus 5.6 didn't. And the lines disturbed it: it got 11 and 16 decisions wrong that it had got right in every round alone. The theorem assumes that a line disturbs nothing. So a reversal can only be seen if what the lower model knows alone is clearly more than what the lines disturb.
+
+In our answers there is one such pair, an older large model and a newer small one. Without a file Haiku 5.5 got 566 right and Opus 4.5 got 546. Haiku alone was right in 55 decisions and Opus 4.5 alone in 35, and test 3 gives p = 0.0002 for this pair. We chose the pair because of these numbers.
+
+**Test 4.** Haiku 5.5 and Opus 4.5 both get file H, and both get file V, the same files as before. All four cases are asked anew, in two rounds. For each decision we count how often each model was right, and an exact two-sided sign test runs over the decisions in which one was right more often. The rule A ∪ S predicts 694 against 659 with H, and 671 against 694 with V, less what the lines disturb.
+
+- **4a.** With file H, Haiku 5.5 gets more right than Opus 4.5, with p below 0.05.
+- **4b.** With file V, Opus 4.5 gets more right than Haiku 5.5, with p below 0.05.
+
+If both hold, which of the two is better depends on the file that both of them read. If one fails, we say that the reversal wasn't shown with real models. This is the last test of this study, whatever comes out. It takes 144 more requests, and the stop at 95% of the weekly limit stays.

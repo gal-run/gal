@@ -1,6 +1,9 @@
 import Mathlib.Data.Fintype.Card
 import Mathlib.Data.Finset.Card
 import Mathlib.Data.Finset.SDiff
+import Mathlib.Algebra.Order.Ring.Rat
+import Mathlib.Tactic.Linarith
+import Mathlib.Tactic.Ring
 
 /-! What can be said about one model without its configuration, and when one model is better than another.
 The step of an agent is that of study 023: `c h (model (g h))`. -/
@@ -107,6 +110,15 @@ theorem worth_of_a_line (A : Finset D) (d : D) : (told A {d}).card = A.card + if
 
 end Order
 
+/-- Test 3. If the lower model has the smaller chance in a case, "it is right twice and the better one never" is no more likely than any pattern in which both are right once. -/
+theorem no_more_often_than_a_mixed_pattern (p q : ℚ) (h0 : 0 ≤ p) (h : p ≤ q) (h1 : q ≤ 1) :
+    p ^ 2 * (1 - q) ^ 2 ≤ p * (1 - p) * (q * (1 - q)) := by
+  have a : p * (1 - q) ≤ q * (1 - p) := by linarith
+  have b : 0 ≤ p * (1 - q) := mul_nonneg h0 (by linarith)
+  calc p ^ 2 * (1 - q) ^ 2 = p * (1 - q) * (p * (1 - q)) := by ring
+    _ ≤ p * (1 - q) * (q * (1 - p)) := mul_le_mul_of_nonneg_left a b
+    _ = p * (1 - p) * (q * (1 - q)) := by ring
+
 end Relative
 
 #print axioms Relative.another_model_can_do_the_same
@@ -120,3 +132,4 @@ end Relative
 #print axioms Relative.absolute_iff
 #print axioms Relative.each_can_be_first
 #print axioms Relative.worth_of_a_line
+#print axioms Relative.no_more_often_than_a_mixed_pattern
