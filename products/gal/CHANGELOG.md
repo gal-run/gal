@@ -12,6 +12,7 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 
 - **`gal send`** shows the report to your team in the web app. It sends names and answers, never the text of a file.
 - **A longer `AGENTS.md` for Codex.** Codex cuts it after 32 KiB. The scan gives you the line that raises the limit in your project, and knows when it is there. With it, Codex sent the whole file in 27 of 27 public projects that it had cut.
+- **Skills that Codex knows by name only.** Since version 0.176, Codex doesn't tell its model what a skill is for. The scan says so and gives you the line that changes it. With a name that didn't say the task, Codex used a skill in 2 of 8 tries without its description, and in 8 of 8 with it ([question 024](../../research/agent-configuration/024-one-form-for-every-file/README.md)).
 - **`gal scan --for AGENT`** adds an agent that you may move to, and `--check` ends with exit code 1 when there is something to fix.
 - **Configurations API**: keeps one report for each project (`/v1/projects`). It asks for a token as soon as others can reach it.
 - **Web app**: a page for your projects, one for each project, a table of 27 agents, one page for each agent, and the documentation.

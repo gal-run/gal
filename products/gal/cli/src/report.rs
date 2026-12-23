@@ -13,7 +13,7 @@ use serde::Serialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 
 /// The two agents that stand in when a folder names none.
 const CLAUDE: &str = "claude-code";
@@ -414,6 +414,7 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     let mut gaps = Vec::new();
     missing(&folder, &rows, &agents, &mut gaps);
     cut_or_hidden(&folder, &agents, &mut rows, &mut gaps);
+    only_names(&folder, &agents, &mut rows, &mut gaps);
     // What a command settles comes first.
     gaps.sort_by_key(|f| !f.is_command);
     fixes.extend(gaps);
@@ -515,12 +516,52 @@ fn missing(folder: &Folder, rows: &[(portable::Found, Row)], agents: &[Agent], f
 const SETTINGS: &str = ".codex/config.toml";
 const LIMIT: &str = "project_doc_max_bytes";
 
+/// The command that starts the settings with a line. It adds to the file, so that two such commands one after the other keep both lines.
+fn write(line: &str) -> String {
+    format!("mkdir -p .codex && echo '{line}' >> {SETTINGS}")
+}
+
+/// Since version 0.176, Codex tells its model the names of the skills and not what they are for, unless this is false. Its documentation says so, and we read it in what
+/// Codex sends. It matters: with a name that didn't say the task, Codex used a skill in 2 of 8 tries without the description and in 8 of 8 with it (question 024).
+const OMIT: &str = "omit_skill_descriptions";
+
+/// Do the settings of the project or of the person ask for the descriptions?
+fn described(folder: &Folder) -> bool {
+    let home = std::env::var_os("CODEX_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".codex")));
+    let own = home.and_then(|h| fs::read_to_string(h.join("config.toml")).ok());
+    // The project's word counts before the person's.
+    let asked = [folder.text(SETTINGS), own].into_iter().flatten().find_map(|t| t.parse::<toml::Table>().ok()?.get("features")?.get(OMIT)?.as_bool());
+    asked == Some(false)
+}
+
+/// Codex has only the names of the skills to choose by.
+fn only_names(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
+    let skills = rows.iter_mut().filter(|(f, _)| f.family.ends_with("skills/")).filter_map(|(_, row)| row.agents.get_mut(CODEX));
+    let read: Vec<&mut Cell> = skills.filter(|c| c.answer == Answer::Yes).collect();
+    if read.is_empty() || described(folder) {
+        return;
+    }
+    for found in read {
+        *found = cell(Answer::Partly, "their names only, and not what they are for".to_string());
+    }
+    if agents.iter().any(|a| a.id == CODEX) {
+        let what = "Codex gets the names of your skills, and not what they are for.".to_string();
+        let text = folder.text(SETTINGS).unwrap_or_default();
+        fixes.push(match () {
+            _ if !folder.root.join(SETTINGS).exists() => run(what, write(&format!("features.{OMIT} = false"))),
+            _ if text.contains(OMIT) => say(what, format!("Set {OMIT} to false in {SETTINGS}.")),
+            _ if text.contains("[features]") => say(what, format!("Add {OMIT} = false to [features] in {SETTINGS}.")),
+            _ => say(what, format!("Start {SETTINGS} with features.{OMIT} = false.")),
+        });
+    }
+}
+
 /// The way to let Codex read `bytes`, with room to grow. Of 28 public projects that it cut, 27 fit in the largest size here; more than that is a file to shorten.
 fn raise(folder: &Folder, bytes: u64) -> Option<Fix> {
     let size = [1 << 16, 1 << 17].into_iter().find(|size| bytes <= *size)?;
     // The command writes a new file, so the folder itself is asked: the walk may have stopped before it saw the settings.
     Some(if !folder.root.join(SETTINGS).exists() {
-        run(String::new(), format!("mkdir -p .codex && echo '{LIMIT} = {size}' > {SETTINGS}"))
+        run(String::new(), write(&format!("{LIMIT} = {size}")))
     } else if folder.text(SETTINGS).is_some_and(|text| text.contains(LIMIT)) {
         say(String::new(), format!("Set {LIMIT} to {size} in {SETTINGS}."))
     } else {

@@ -61,10 +61,11 @@ fn project(files: &[(&str, String)]) -> (tempfile::TempDir, PathBuf) {
     (dir, root)
 }
 
-/// The text with a word before it and one after it, to see how much of it was sent. Of a skill, Claude Code sends the description and Codex the name.
+/// The text with a word before it and one after it, to see how much of it was sent.
 fn marked(at: usize, name: &str, text: &str) -> String {
     if name.ends_with("SKILL.md") {
-        return format!("---\nname: first{at}word-last{at}word\ndescription: first{at}word and last{at}word\n---\nSteps.\n");
+        // The first word is the name and the last one the description: Claude Code sends both, and Codex the name only.
+        return format!("---\nname: first{at}word\ndescription: last{at}word\n---\nSteps.\n");
     }
     if name.ends_with(".toml") {
         return text.to_string();
@@ -77,7 +78,7 @@ fn marked(at: usize, name: &str, text: &str) -> String {
 #[ignore = "starts Claude Code and Codex"]
 fn the_scan_says_what_the_agents_do() {
     let long = "Run the tests.\n".repeat(3000);
-    let projects: [&[(&str, &str)]; 15] = [
+    let projects: [&[(&str, &str)]; 17] = [
         &[("AGENTS.md", "")],
         &[("CLAUDE.md", "")],
         &[("AGENTS.md", ""), ("CLAUDE.md", "")],
@@ -93,6 +94,8 @@ fn the_scan_says_what_the_agents_do() {
         &[("AGENTS.md", ""), ("docs/rules.md", "@../AGENTS.md"), ("CLAUDE.md", "@docs/rules.md")],
         &[("CLAUDE.local.md", ""), ("AGENTS.override.md", "")],
         &[(".claude/skills/deploy/SKILL.md", ""), (".codex/skills/ship/SKILL.md", "")],
+        &[("AGENTS.md", ""), (".agents/skills/ship/SKILL.md", "")],
+        &[("AGENTS.md", ""), (".agents/skills/ship/SKILL.md", ""), (".codex/config.toml", "[features]\nomit_skill_descriptions = false\n")],
     ];
     let server = TcpListener::bind("127.0.0.1:0").unwrap();
     let address = format!("http://{}", server.local_addr().unwrap());

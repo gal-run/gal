@@ -145,7 +145,7 @@ fn what_is_no_fault_is_not_told() {
     // The same skill in both folders reaches both agents. Another text under the same name doesn't.
     let skill = |last: &str| format!("---\nname: deploy\ndescription: how we deploy\n---\n{last}\n");
     for (second, wanted) in [("Steps.", true), ("Other steps.", false)] {
-        let files = tree(&[("AGENTS.md", text), ("CLAUDE.md", "@AGENTS.md\n"), (".claude/skills/deploy/SKILL.md", &skill("Steps.")), (".agents/skills/deploy/SKILL.md", &skill(second))]);
+        let files = tree(&[("AGENTS.md", text), ("CLAUDE.md", "@AGENTS.md\n"), (".claude/skills/deploy/SKILL.md", &skill("Steps.")), (".agents/skills/deploy/SKILL.md", &skill(second)), (".codex/config.toml", "features.omit_skill_descriptions = false\n")]);
         let seen = out(&gal(files.path(), none.path(), &["scan", "--all", "--for", "claude", "--for", "codex"]));
         assert_eq!(seen.contains("Nothing to fix."), wanted, "{seen}");
     }
@@ -170,7 +170,7 @@ fn a_file_that_ends_after_an_agents_limit_is_told() {
     let long = "x".repeat(40_000);
     let dir = tree(&[("AGENTS.md", &long)]);
     let text = out(&gal(dir.path(), programs(&[]).path(), &["scan"]));
-    assert!(text.contains("AGENTS.md is too long for Codex: the end never arrives.\n    mkdir -p .codex && echo 'project_doc_max_bytes = 65536' > .codex/config.toml\n"), "{text}");
+    assert!(text.contains("AGENTS.md is too long for Codex: the end never arrives.\n    mkdir -p .codex && echo 'project_doc_max_bytes = 65536' >> .codex/config.toml\n"), "{text}");
     assert!(text.contains("AGENTS.md                       yes            partly\n"), "{text}");
 
     let scan = |settings: &str| {
@@ -188,6 +188,40 @@ fn a_file_that_ends_after_an_agents_limit_is_told() {
     assert!(!out(&gal(dir.path(), programs(&[]).path(), &["scan"])).contains("> .codex/config.toml"));
     put(dir.path(), "AGENTS.md", &"x".repeat(140_000));
     assert!(scan("").contains("the end never arrives.\n    Shorten it, or move parts"));
+}
+
+#[test]
+fn codex_gets_the_names_of_skills_only() {
+    let skill = (".agents/skills/ship/SKILL.md", "---\nname: ship\ndescription: How to release\n---\nTag it.\n");
+    let told = "Codex gets the names of your skills, and not what they are for.\n    ";
+    let scan = |files: &[(&str, &str)], home: &[(&str, &str)]| {
+        let (none, dir, home) = (programs(&[]), tree(files), tree(home));
+        let run = |home: &Path| out(&Command::new(BIN).env_clear().env("PATH", none.path()).env("HOME", home).current_dir(dir.path()).args(["scan", "--for", "codex"]).output().unwrap());
+        run(home.path())
+    };
+    let seen = scan(&[skill], &[]);
+    assert!(seen.contains(&format!("{told}mkdir -p .codex && echo 'features.omit_skill_descriptions = false' >> .codex/config.toml\n")), "{seen}");
+    assert!(seen.contains(".agents/skills                  partly"), "{seen}");
+    for (settings, todo) in [
+        ("[features]\nhooks = true\n", "Add omit_skill_descriptions = false to [features] in .codex/config.toml."),
+        ("model = \"x\"\n", "Start .codex/config.toml with features.omit_skill_descriptions = false."),
+        ("features.omit_skill_descriptions = true\n", "Set omit_skill_descriptions to false in .codex/config.toml."),
+    ] {
+        let seen = scan(&[skill, (".codex/config.toml", settings)], &[]);
+        assert!(seen.contains(&format!("{told}{todo}\n")), "{settings}: {seen}");
+    }
+    // Asked for in the project, in either way of writing it, or by the person. The project's word counts first.
+    let (yes, no) = ("features.omit_skill_descriptions = false\n", "[features]\nomit_skill_descriptions = true\n");
+    assert!(!scan(&[skill, (".codex/config.toml", yes)], &[]).contains(told));
+    assert!(!scan(&[skill], &[(".codex/config.toml", yes)]).contains(told));
+    assert!(scan(&[skill, (".codex/config.toml", no)], &[(".codex/config.toml", yes)]).contains(told));
+    // Without skills there is nothing to say, nor while Codex doesn't read them at all.
+    assert!(!scan(&[("AGENTS.md", "Run the tests.\n")], &[]).contains(told));
+    assert!(!scan(&[(".claude/skills/ship/SKILL.md", skill.1)], &[]).contains(told));
+    // Both commands of a project that needs both can be run one after the other.
+    let long = "x".repeat(40_000);
+    let both = scan(&[skill, ("AGENTS.md", &long)], &[]);
+    assert_eq!(both.matches(">> .codex/config.toml").count(), 2, "{both}");
 }
 
 #[test]
@@ -249,7 +283,7 @@ fn what_codex_reads_beside_its_documentation_is_told() {
     let dir = tree(&[(".codex/skills/deploy/SKILL.md", SKILL), ("GEMINI.md", "x\n")]);
     let report: Value = serde_json::from_str(&out(&gal(dir.path(), programs(&[]).path(), &["scan", "--json"]))).unwrap();
     let answer = |file: &str| report["arrives"].as_array().unwrap().iter().find(|r| r["name"] == file).unwrap()["agents"]["openai-codex"]["answer"].clone();
-    assert_eq!((answer(".codex/skills"), answer("GEMINI.md")), ("yes".into(), "no".into()));
+    assert_eq!((answer(".codex/skills"), answer("GEMINI.md")), ("partly".into(), "no".into()));
 }
 
 #[test]

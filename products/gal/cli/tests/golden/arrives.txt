@@ -54,7 +54,7 @@ GEMINI.md
   no        
   not known amp antigravity-cli claude-code cline deepseek-harness devin-desktop factory gemini-cli github-copilot goose grok-build hermes-agent kilo-code kimi-code-cli mini-swe-agent mistral-vibe muse-code oh-my-pi openai-codex opencode openhands pi qwen-code vs-code zcode zed
 .agents/skills
-  yes       antigravity-cli cline deepseek-harness devin-desktop factory gemini-cli github-copilot goose grok-build kilo-code kiro openai-codex opencode pi qwen-code vs-code zcode zed
-  partly    kimi-code-cli oh-my-pi
+  yes       antigravity-cli cline deepseek-harness devin-desktop factory gemini-cli github-copilot goose grok-build kilo-code kiro opencode pi qwen-code vs-code zcode zed
+  partly    kimi-code-cli oh-my-pi openai-codex
   no        claude-code mini-swe-agent
   not known amp hermes-agent mistral-vibe muse-code openhands
