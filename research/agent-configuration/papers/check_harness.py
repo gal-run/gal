@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Compares the numbers in harness.md, or in another paper with the same text, with the studies' data. Fails if one of them isn't there word for word.     python3 papers/check_harness.py [PAPER.md]"""
+"""Compares the numbers about the loop, the form and its age in agent-configuration.md with the studies' data. Fails if one of them isn't there word for word.     python3 papers/check_harness.py"""
 import json, pathlib, re, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; FORM = HERE.parent / "024-one-form-for-every-file"; sys.path.insert(0, str(FORM / "form")); from form import left_out; from folder import items
-load = lambda p: json.loads((HERE.parent / p).read_text()); raw = (HERE / (sys.argv[1] if len(sys.argv) > 1 else "harness.md")).read_text(); text = re.sub(r"\s+", " ", raw); n = 0
+load = lambda p: json.loads((HERE.parent / p).read_text()); raw = (HERE / "agent-configuration.md").read_text(); text = re.sub(r"\s+", " ", raw); n = 0
 
 
 def says(*parts):
@@ -11,9 +11,8 @@ def says(*parts):
 
 
 a, b = load("024-one-form-for-every-file/data/summary.json"), load("024-one-form-for-every-file/data/codex/summary.json"); A, B = (({**dict(s["change"]), "all": s["fields"]}, dict(s["words"])) for s in (a, b)); both = A[0]["all"] + B[0]["all"]; run = A[0]["run"] + B[0]["run"]
-if len(sys.argv) == 1: says(f"Claude Code documents {A[0]['all']} such files and fields, and Codex {B[0]['all']}", f"{run} of the {both:,} fields change what an agent does")  # only its own introduction says it like this
 says(f"All {B[0]['run']} of its fields that change the agent fit, and no part or word was added", f"hold all {run} documented fields", f"Of the {A[0]['run']} fields of Claude Code that change the agent, {sum(k for _, k in a['missing in the first form'])} couldn't")
-says(f"names {A[0]['all']} kinds of files and fields" if len(sys.argv) == 1 else f"among the {both:,} files and fields that two makers document")
+says(f"among the {both:,} files and fields that two makers document")
 row = lambda name, x, y: says(f"| {name} | {x} | {y} | {x + y:,} |"); row("**All**", A[0]["all"], B[0]["all"]); row("**What the agent does**", A[0]["run"], B[0]["run"]); row("A name, a comment, or nothing any more", *(s[0]["label"] + s[0]["gone"] for s in (A, B)))
 for name, k in (("Which files count, and in which rank", "layers"), ("How the program runs, signs in or is paid", "runner"), ("Only what a person sees", "person")): row(name, A[0][k], B[0][k])
 for w in ("decide", "perform", "say", "set", "replace"): row(f"said with `{w}`", A[1][w], B[1][w])
@@ -30,5 +29,5 @@ says("in 8 of 8 tries with and without the description", f"in 8 of 8 tries with 
 form = (FORM / "form/form.py").read_text(); says(f"of {len(form.splitlines())} lines", f"{len(re.findall('def test_', (FORM / 'form/test_form.py').read_text()))} tests")
 with tempfile.NamedTemporaryFile("w", suffix=".toml") as f: f.write(raw.split("```toml\n")[1].split("```")[0]); f.flush(); example = items(pathlib.Path(f.name))
 assert len(example) == 5 and not list(left_out([example]))
-lean = "".join(f.read_text() for f in HERE.parent.glob("0*/formal/*.lean")); names = re.findall(r"`([a-z_]+_[a-z_]+)`", raw.split("## Appendix A" if len(sys.argv) == 1 else "## Appendix B")[1]); assert len(names) >= 15 and all(f"theorem {x} " in lean for x in names), len(names)
+lean = "".join(f.read_text() for f in HERE.parent.glob("0*/formal/*.lean")); names = re.findall(r"`([a-z_]+_[a-z_]+)`", raw.split("## Appendix B")[1]); assert len(names) >= 15 and all(f"theorem {x} " in lean for x in names), len(names)
 print(f"{n} statements of the paper agree with the data, and {len(names)} theorems exist")

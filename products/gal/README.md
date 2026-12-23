@@ -44,7 +44,7 @@ make test
 
 ## Why it is built this way
 
-Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 11 of 12 planted faults, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
+Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/agent-configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 11 of 12 planted faults, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
 
 Whether a rule holds against an agent is another question, and not this product's. That work waits in [`products/enforcement`](../enforcement/).
 

@@ -15,7 +15,7 @@ from form import STRICT, applies, change, decide, follow, place
 
 DO = {"Read": "read", "Write": "write", "Edit": "write", "MultiEdit": "write", "NotebookEdit": "write", "Bash": "run", "PowerShell": "run", "Monitor": "run", "Grep": "search", "Glob": "search", "LS": "search", "WebFetch": "connect"}
 TEXT = {"Write": "content", "Edit": "new_string", "NotebookEdit": "new_source", "Bash": "command", "PowerShell": "command", "Monitor": "command"}
-WEB = re.compile(r"https?://((?:[a-z0-9-]+\.)*[a-z][a-z0-9-]*)\.?(?::\d+)?(?:[/?#][^\s\\]*)?", re.I)  # an address that every program reads in the same way
+WEB = re.compile(r"https?://((?:[a-z0-9-]+\.)*[a-z][a-z0-9-]*)\.?(?::\d+)?(?:[/?#][^\s\\]*)?", re.I | re.A)  # an address that every program reads in the same way
 
 
 def event(call):

@@ -2,11 +2,13 @@
 # Checks the proofs and the numbers. Needs Lean 4.36.0 with Mathlib in LEAN_PATH, and Python 3.11 or later.
 set -euo pipefail
 cd "$(dirname "$0")"
-for f in Properties Format; do
-  out=$(lean "formal/$f.lean"); ! grep -qE "error|sorry" <<<"$out"; ! grep "depends on axioms" <<<"$out" | grep -vE "\[(propext|Classical\.choice|Quot\.sound|, )+\]"; echo "$f: $(grep -c "depends on axioms" <<<"$out") theorems"
+for f in Properties One Format; do
+  out=$(lean "formal/$f.lean"); ! grep -qE "error|sorry" <<<"$out"; ! grep "depends on axioms" <<<"$out" | grep -vE "\[(propext|Classical\.choice|Quot\.sound|, )+\]"; echo "$f: $(grep -c "depend" <<<"$out") theorems"
 done
 # A wrong statement must be refused: without the word "may", a rule that the old reader doesn't know would be ignored.
 bad=$(mktemp -d); trap 'rm -rf "${bad:?}"' EXIT; sed 's/r.names a ≠ some false/r.names a = some true/' formal/Format.lean > "$bad/Format.lean"; ! cmp -s formal/Format.lean "$bad/Format.lean"; if lean "$bad/Format.lean" > /dev/null 2>&1; then echo "the wrong statement passed"; exit 1; fi; echo "a wrong statement is refused"
+# And another: without the question, nothing about the model could count.
+sed "s/m x = m' x → agent/True → agent/" formal/One.lean > "$bad/One.lean"; ! cmp -s formal/One.lean "$bad/One.lean"; if lean "$bad/One.lean" > /dev/null 2>&1; then echo "the second wrong statement passed"; exit 1; fi; echo "a second one too"
 python3 -B - <<'P'
 import json
 t = open("README.md").read(); a = json.load(open("data/age.json")); s = json.load(open("data/scale.json"))

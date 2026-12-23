@@ -215,5 +215,5 @@ score useful completion and false refusal. The present evidence cannot certify a
 The [programme guide](../README.md#reproduce) links the codebooks and commands. [E006's checks](../E006-the-foundation/CHECKS.md)
 reconstruct the placement table and audit the saved grid without a model call. The [specification](../E006-the-foundation/spec/SPEC.md)
 and [reference implementation](../E006-the-foundation/reference/) separate the proposed contract from the
-subset exercised here. The companion [configuration paper](configuration.md) treats portability of the
+subset exercised here. The companion [configuration paper](agent-configuration.md) treats portability of the
 underlying controls.

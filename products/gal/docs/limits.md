@@ -9,4 +9,4 @@
 
 ## Why we built it this way
 
-Each part comes from a study with its own protocol, data and limits. The [main paper](https://github.com/gal-run/gal/blob/main/research/agent-configuration/papers/configuration.md) puts them together.
+Each part comes from a study with its own protocol, data and limits. The [main paper](https://github.com/gal-run/gal/blob/main/research/agent-configuration/papers/agent-configuration.md) puts them together.

@@ -4,7 +4,7 @@
 
 ## In short
 
-1. **A configuration has exactly two properties: what goes into the model, and what comes of its answer.** Nothing else about it can be observed, whatever the model. The names, the formats and the places of its files are only ways of writing it down.
+1. **A configuration has exactly two properties: what goes into the model, and what comes of its answer.** Nothing else about it can be observed, whatever the model. The names, the formats and the places of its files are only ways of writing it down. Both are the ends of one thing, a question to the model.
 2. **Every harness is one loop with two functions.** Guidance is the first function, and controls are the second. This holds for every program around a model, also for those that nobody has written yet.
 3. **An item with three parts can say what every finite agent does: when, on what, then what.** No format can say everything, but one can be built so that new words never make an old agent looser.
 4. **The better the model, the less there is to tell it, and a missing decision still costs the same.** Over five versions of Claude Opus, the share of real project decisions that the model guesses right rose at every step, from 80.0% to 92.2%. On made-up decisions with two bits missing, all five stayed at the limit of 25%.
@@ -26,6 +26,21 @@ theory, and what we add is its use for configurations.
 | `same_configuration_iff` | both together: where every answer matters, a configuration *is* these two functions |
 | `every_harness_is_this_one` | any program with any state around a model equals the loop with the right two functions |
 | `what_fits` | a text of N tokens out of V settles at most N log2 V free yes-or-no decisions |
+
+**Is there something more fundamental than these two?** This was asked on the evening of 23 December, after the results above. Yes: the question to the model. [One.lean](formal/One.lean) doesn't start from guidance and controls. An agent is anything there that makes
+behaviour out of a model, and the only assumption is that at each moment nothing about the model counts but its answer to one input.
+
+| Theorem | In words |
+|---|---|
+| `one_question_has_two_ends` | an agent asks one question at each moment exactly when it is a pair of guidance and controls |
+| `the_controls_are_determined`, `the_guidance_is_determined` | the question fixes both: the controls completely, and the guidance wherever the answer matters |
+| `two_questions_are_not_one` | an agent that needs two answers at once isn't one step. It is two |
+| `one_choice_at_each_moment` | a configuration is one function, which gives each moment a question with all its consequences. There are (X · S^O)^T of them |
+| `guidance_can_be_left_by_the_step_before`, `the_first_input_is_needed` | everything but the first input can be moved into the controls: each step leaves what goes in next |
+| `no_guidance_removes_an_outcome` | controls can't be moved into the guidance |
+
+So guidance is what is asked, and controls are what follows from each answer. This doesn't give anybody a third thing to set. The shape itself is known: a command with what follows from each response is an [interactive program](https://doi.org/10.1007/3-540-44622-2_21), and
+[polynomial functors](https://arxiv.org/abs/2312.00990) are its general theory. They have been used for [the abilities of agents](https://arxiv.org/abs/2607.04240) and for [harnesses](https://arxiv.org/abs/2605.12239). What we add is that guidance and controls follow from it.
 
 ## B. The simplest harness, and one form for every item
 

@@ -5,7 +5,7 @@
   <img src="logo/logo.svg" alt="Agent Configuration Research logo: a page with a folded corner whose upper lines are written text and whose lowest line is a switch" width="260">
 </picture>
 
-# The Physical Properties of Agent Configuration
+# The Physical Properties of Agentic Configurations
 
 **Measures what shapes an AI coding agent besides its model, and what that layer should be called.**
 
@@ -196,14 +196,11 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-**Everything in one:** [Guidance and control are all there is: the physical properties of agent configuration](papers/agent-configuration.md). [Its PDF](papers/agent-configuration.pdf) also prints
-all studies, the rules that were written down before each, and every proof. It holds the first two of these papers and what 025–027 found:
-
-1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) starts from 001 and 002 and covers 004, 008–010, 014, 015 and 018–022.
-   A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and [a shorter one](papers/simulation/line-lab/) the difference between advice and locks.
-2. [Every harness is one loop: the physical properties of agent configuration](papers/harness.md) ([PDF](papers/harness.pdf)) covers 023 and 024.
-3. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
-4. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
+1. [Guidance and controls are all there is: the physical properties of agentic configurations](papers/agent-configuration.md) covers 001–027. [Its PDF](papers/agent-configuration.pdf) also prints
+   every study, the rules that were written down before each, and every proof. A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and
+   [a shorter one](papers/simulation/line-lab/) the difference between advice and locks. [How we write a paper](papers/HOW-WE-WRITE.md) says why it looks as it does.
+2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
+3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).
 
 The joint study E008 extends the earlier reports with the [identification of exception rules](E008-preserving-the-requested-change/IDENTIFICATION.md)
@@ -447,7 +444,7 @@ primary sources or a measurement that anyone can rerun.
 | [020](020-what-is-a-configuration-worth/) | What is a configuration worth? P = 2^(-m), proved and tested on three models | proved and measured, 23 Dec 2026 |
 | [021](021-which-forces-act/) | Which forces act on an agent? What it knows, what it can do and what it may do | proved and measured, 23 Dec 2026 |
 | [022](022-how-many-bits-does-an-instruction-hold/) | How many bits does a real instruction hold? About 0.1 to 0.2 when the choice is closed | measured, 23 Dec 2026 |
-| [023](023-physical-properties/) | What are the physical properties of agent configuration? Two: what goes in, and what comes of the answer. Every harness is one loop | proved and measured, 23 Dec 2026 |
+| [023](023-physical-properties/) | What are the physical properties of agent configuration? Two: what goes in, and what comes of the answer. They are the ends of one question to the model, and every harness is one loop | proved and measured, 23 Dec 2026 |
 | [024](024-one-form-for-every-file/) | Can one form replace every kind of configuration file? Three parts and five words cover all 549 fields of Claude Code and Codex that change the agent | measured, 23 Dec 2026 |
 | [025](025-which-file-holds-the-form/) | Which file should hold the form, and is a new format needed? No. TOML does it with two halves, guidance and controls, and a last line `[end]` | proved and measured, 23 Dec 2026 |
 | [026](026-where-does-configuration-end/) | Where does configuration end, and where does context begin? Context is what the configuration makes of the history at each step | proved and measured, 23 Dec 2026 |

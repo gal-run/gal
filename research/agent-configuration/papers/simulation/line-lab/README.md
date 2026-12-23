@@ -1,6 +1,6 @@
 # Line lab
 
-A 34-second video, with music, of an idea in [the first paper](../../configuration.md) and [the second](../../enforcement.md): what you write for an AI agent is made of advice and locks, and only the advice
+A 34-second video, with music, of an idea in [the configuration paper](../../agent-configuration.md) and [the one on enforcement](../../enforcement.md): what you write for an AI agent is made of advice and locks, and only the advice
 moves easily to another agent.
 
 An agent floats in space. You write a page for it: *Keep answers short. Write tests first. Never open passwords.* The first two lines are advice, and some of the light goes past the
