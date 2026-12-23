@@ -47,3 +47,15 @@ limit that doesn't describe them.
 ## What this can't show
 
 How many bits a real instruction file holds, or how much of them a model already knows. The modules are made up so that the count is exact.
+
+## Repetition, registered after the first result and before the second
+
+*23 December 2026.* In the first run, two of the 12 intervals for m = 1 to 4 missed the limit, and I had allowed for one: Haiku at m = 2 with 33.6% (26.0 to 42.1) against 25%, and Opus at m = 3 with
+5.5% (2.7 to 10.9) against 12.5%. By chance alone, two or more would miss in about one run of nine. The first of them lies above the limit, where no agent can be, so it is either chance or a mistake.
+
+We repeat m = 1 to 4 with new random codenames, six requests for each condition and model: 384 answers each, 72 requests. Only the new answers decide:
+
+- All 12 intervals include the limit, at a level that allows for 12 comparisons (99.58% each).
+- For each m, the 95% interval of the three models together includes the limit.
+
+If Haiku is above the limit again, the experiment has a leak, and nothing here is published before it is found.
