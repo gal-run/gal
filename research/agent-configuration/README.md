@@ -433,6 +433,7 @@ primary sources or a measurement that anyone can rerun.
 | [010](010-configuration-effectiveness/) | Does a configuration help deliver working changes? | measured, 15 Dec 2026 |
 | [011](011-configuration-evolution/) | What survives edits to a real instruction file? | measured, 15 Dec 2026 |
 | [012](012-minimal-configuration/) | Which files suffice now and after a move or deletion? | measured and proved within the model, 15 Dec 2026 |
+| 013 | What should the command be called? | registered 22 Dec 2026 and not run: 015 and 017 answer it |
 | [014](014-how-does-it-reach-everyone/) | What do people need from configuration, and how should it reach them? | answered, 23 Dec 2026 |
 | [015](015-how-should-a-person-meet-it/) | How should a person meet their configuration? Four commands, tested with the real agents | answered, 23 Dec 2026 |
 | [016](016-what-should-it-be-built-with/) | What should it be built with? The form, the language, the service and the web app, measured | answered, 23 Dec 2026 |
