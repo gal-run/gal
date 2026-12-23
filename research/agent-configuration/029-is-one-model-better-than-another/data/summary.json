@@ -1,0 +1,278 @@
+{
+ "decisions": {
+  "decisions": 694,
+  "alone": {
+   "haiku": [
+    563,
+    574,
+    566
+   ],
+   "old": [
+    555,
+    546
+   ],
+   "opus": [
+    640,
+    639
+   ]
+  },
+  "files": {
+   "H": {
+    "written for": "haiku",
+    "lines": 163,
+    "right": {
+     "haiku": 682,
+     "opus": 686
+    },
+    "union rule": {
+     "haiku": 694,
+     "opus": 684
+    },
+    "lines followed": {
+     "haiku": 162,
+     "opus": 163
+    },
+    "disturbed": {
+     "haiku": 11,
+     "opus": 0
+    },
+    "only the one it was written for": 7,
+    "only the other": 11,
+    "p": 0.48068
+   },
+   "O": {
+    "written for": "opus",
+    "lines": 59,
+    "right": {
+     "opus": 694,
+     "haiku": 612
+    },
+    "union rule": {
+     "opus": 694,
+     "haiku": 604
+    },
+    "lines followed": {
+     "opus": 59,
+     "haiku": 59
+    },
+    "disturbed": {
+     "opus": 0,
+     "haiku": 10
+    },
+    "only the one it was written for": 82,
+    "only the other": 0,
+    "p": 0.0
+   },
+   "V": {
+    "written for": "old",
+    "lines": 170,
+    "right": {
+     "old": 678,
+     "opus": 684
+    },
+    "union rule": {
+     "old": 694,
+     "opus": 682
+    },
+    "lines followed": {
+     "old": 170,
+     "opus": 170
+    },
+    "disturbed": {
+     "old": 16,
+     "opus": 0
+    },
+    "only the one it was written for": 7,
+    "only the other": 13,
+    "p": 0.26318
+   }
+  },
+  "knows": {
+   "haiku and opus": {
+    "lower is the first": true,
+    "only the lower, twice": 8,
+    "only the better, twice": 56,
+    "mixed": 2,
+    "p": 7.8e-05
+   },
+   "old and opus": {
+    "lower is the first": true,
+    "only the lower, twice": 10,
+    "only the better, twice": 78,
+    "mixed": 0,
+    "p": 0.0
+   }
+  }
+ },
+ "last": {
+  "H": {
+   "right": {
+    "haiku": [
+     680,
+     681
+    ],
+    "old": [
+     659,
+     657
+    ]
+   },
+   "haiku more often": 38,
+   "old more often": 12,
+   "p": 0.00031
+  },
+  "V": {
+   "right": {
+    "haiku": [
+     666,
+     673
+    ],
+    "old": [
+     679,
+     679
+    ]
+   },
+   "haiku more often": 14,
+   "old more often": 25,
+   "p": 0.10813
+  }
+ },
+ "tasks": {
+  "models": {
+   "claude-4-5-opus-high": 384,
+   "gemini-3-flash-high": 379,
+   "minimax-2-5-high": 379,
+   "claude-4-6-opus": 378,
+   "glm-5-high": 364,
+   "gpt-5-2-high": 364,
+   "claude-4-5-sonnet-high": 357,
+   "kimi-k2-5-high": 354,
+   "deepseek-3-2-high": 350,
+   "claude-4-5-haiku-high": 333,
+   "gpt-5-mini": 281
+  },
+  "pairs": 55,
+  "absolute": 0,
+  "only the lower: least, middle, most": [
+   11,
+   21,
+   32
+  ],
+  "at least 10": 55,
+  "chance": {
+   "claude-4-5-opus-high": {
+    "runs": [
+     372,
+     384
+    ],
+    "only the lower": 19
+   },
+   "claude-4-5-sonnet-high": {
+    "runs": [
+     353,
+     357
+    ],
+    "only the lower": 30
+   },
+   "gpt-5-2-high": {
+    "runs": [
+     359,
+     364
+    ],
+    "only the lower": 28
+   },
+   "gpt-5-mini": {
+    "runs": [
+     281,
+     299
+    ],
+    "only the lower": 33
+   },
+   "deepseek-3-2-high": {
+    "runs": [
+     300,
+     350
+    ],
+    "only the lower": 25
+   }
+  },
+  "above chance": 0,
+  "above chance, by lead of at least 25 tasks": [
+   0,
+   24
+  ],
+  "can be first": 11,
+  "shortest help: middle": 23,
+  "knows": {
+   "claude-4-5-opus-high and claude-4-5-sonnet-high": {
+    "lower is the first": false,
+    "only the lower, twice": 1,
+    "only the better, twice": 11,
+    "mixed": 23,
+    "p": 0.995278
+   },
+   "claude-4-5-opus-high and deepseek-3-2-high": {
+    "lower is the first": false,
+    "only the lower, twice": 2,
+    "only the better, twice": 16,
+    "mixed": 17,
+    "p": 0.917134
+   },
+   "claude-4-5-opus-high and gpt-5-2-high": {
+    "lower is the first": false,
+    "only the lower, twice": 5,
+    "only the better, twice": 10,
+    "mixed": 16,
+    "p": 0.413992
+   },
+   "claude-4-5-opus-high and gpt-5-mini": {
+    "lower is the first": false,
+    "only the lower, twice": 3,
+    "only the better, twice": 51,
+    "mixed": 11,
+    "p": 0.551949
+   },
+   "claude-4-5-sonnet-high and deepseek-3-2-high": {
+    "lower is the first": false,
+    "only the lower, twice": 4,
+    "only the better, twice": 10,
+    "mixed": 26,
+    "p": 0.877289
+   },
+   "claude-4-5-sonnet-high and gpt-5-2-high": {
+    "lower is the first": true,
+    "only the lower, twice": 3,
+    "only the better, twice": 10,
+    "mixed": 18,
+    "p": 0.821297
+   },
+   "claude-4-5-sonnet-high and gpt-5-mini": {
+    "lower is the first": false,
+    "only the lower, twice": 4,
+    "only the better, twice": 36,
+    "mixed": 15,
+    "p": 0.544911
+   },
+   "deepseek-3-2-high and gpt-5-2-high": {
+    "lower is the first": true,
+    "only the lower, twice": 2,
+    "only the better, twice": 17,
+    "mixed": 26,
+    "p": 0.984526
+   },
+   "deepseek-3-2-high and gpt-5-mini": {
+    "lower is the first": false,
+    "only the lower, twice": 9,
+    "only the better, twice": 26,
+    "mixed": 26,
+    "p": 0.254988
+   },
+   "gpt-5-2-high and gpt-5-mini": {
+    "lower is the first": false,
+    "only the lower, twice": 5,
+    "only the better, twice": 45,
+    "mixed": 14,
+    "p": 0.326712
+   }
+  }
+ }
+}

@@ -24,7 +24,7 @@ def decisions(path):
     for f, pair in FILES.items():
         lines = {tuple(x) for x in d["files"][f]}; got = {m: right(d["with"][f"{f} {m}"]) for m in pair}; a, b = (got[m] for m in pair)
         out["files"][f] = {"written for": pair[0], "lines": len(lines), "right": {m: len(g) for m, g in got.items()}, "union rule": {m: len(right(d["rounds"][m][-1]) | lines) for m in pair}, "lines followed": {m: len(g & lines) for m, g in got.items()},
-                           "only the one it was written for": len(a - b), "only the other": len(b - a), "p": round(mcnemar(len(a - b), len(b - a)), 5)}
+                           "disturbed": {m: len(set.intersection(*map(right, d["rounds"][m])) - g) for m, g in got.items()}, "only the one it was written for": len(a - b), "only the other": len(b - a), "p": round(mcnemar(len(a - b), len(b - a)), 5)}
     out["knows"] = {f"{m} and opus": knows(*([right(r) for r in d["rounds"][n][-2:]] for n in (m, "opus"))) for m in ("haiku", "old")}
     return out
 

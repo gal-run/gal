@@ -52,27 +52,27 @@ theorem one_choice_at_each_moment [Fintype Past] [Fintype Input] [Fintype Output
 
 /-! ## The primitive
 
-What lies below a property? In computer science it is a primitive, an operation that isn't built from others. Ours is `ask`. It takes a question and what follows from each answer, and nothing else is needed. -/
+What lies below a property? In computer science it is a primitive, an operation that isn't built from others. Ours is `query`. It takes a question and what follows from each answer, and nothing else is needed. -/
 
-/-- What can be written with `ask` alone: a question, what happens after each answer, and how it goes on. `stop` ends it. -/
+/-- What can be written with `query` alone: a question, what happens after each answer, and how it goes on. `stop` ends it. -/
 inductive Program (Input Output Event : Type*)
   | stop : Program Input Output Event
-  | ask (question : Input) (happens : Output → Event) (next : Output → Program Input Output Event) : Program Input Output Event
+  | query (question : Input) (happens : Output → Event) (next : Output → Program Input Output Event) : Program Input Output Event
 
 /-- Everything that happens, in order, when step k is the first one. -/
 def Program.run (model : ℕ → Input → Output) : ℕ → Program Input Output Event → List Event
   | _, .stop => []
-  | k, .ask x happens next => happens (model k x) :: (next (model k x)).run model (k + 1)
+  | k, .query x happens next => happens (model k x) :: (next (model k x)).run model (k + 1)
 
 /-- The loop. The latest event comes first. -/
 def go (input : List Event → Input) (effect : List Event → Output → Event) (model : ℕ → Input → Output) : ℕ → List Event
   | 0 => []
   | n + 1 => effect (go input effect model n) (model n (input (go input effect model n))) :: go input effect model n
 
-/-- The first n steps of an agent after this past, written with `ask`. The question is the guidance, and what follows is the controls. -/
+/-- The first n steps of an agent after this past, written with `query`. The question is the guidance, and what follows is the controls. -/
 def write (input : List Event → Input) (effect : List Event → Output → Event) : ℕ → List Event → Program Input Output Event
   | 0, _ => .stop
-  | n + 1, past => .ask (input past) (effect past) fun o => write input effect n (effect past o :: past)
+  | n + 1, past => .query (input past) (effect past) fun o => write input effect n (effect past o :: past)
 
 theorem write_goes_on (input : List Event → Input) (effect : List Event → Output → Event) (model : ℕ → Input → Output) (n k : ℕ) :
     (go input effect model (k + n)).reverse = (go input effect model k).reverse ++ (write input effect n (go input effect model k)).run model k := by
@@ -83,13 +83,13 @@ theorem write_goes_on (input : List Event → Input) (effect : List Event → Ou
     rw [e, ih (k + 1)]
     simp [write, Program.run, go]
 
-/-- One operation is enough: for every agent and every number of steps there is a program made of `ask` alone with the same run, with every model. -/
-theorem ask_is_enough (input : List Event → Input) (effect : List Event → Output → Event) (n : ℕ) :
+/-- One operation is enough: for every agent and every number of steps there is a program made of `query` alone with the same run, with every model. -/
+theorem query_is_enough (input : List Event → Input) (effect : List Event → Output → Event) (n : ℕ) :
     ∃ program : Program Input Output Event, ∀ model, program.run model 0 = (go input effect model n).reverse :=
   ⟨write input effect n [], fun model => by have := write_goes_on input effect model n 0; simp only [Nat.zero_add] at this; simp [this, go]⟩
 
 /-- And it can't be left out: without a question, no model makes any difference. -/
-theorem without_ask_no_model_counts (model model' : ℕ → Input → Output) (k k' : ℕ) : (Program.stop : Program Input Output Event).run model k = Program.stop.run model' k' := rfl
+theorem without_query_no_model_counts (model model' : ℕ → Input → Output) (k k' : ℕ) : (Program.stop : Program Input Output Event).run model k = Program.stop.run model' k' := rfl
 
 /-! ## Is one of the two ends enough? -/
 
@@ -124,8 +124,8 @@ theorem no_guidance_removes_an_outcome (input : Past → Input) (effect : Past �
 #print axioms the_guidance_is_determined
 #print axioms two_questions_are_not_one
 #print axioms one_choice_at_each_moment
-#print axioms ask_is_enough
-#print axioms without_ask_no_model_counts
+#print axioms query_is_enough
+#print axioms without_query_no_model_counts
 #print axioms guidance_can_be_left_by_the_step_before
 #print axioms the_first_input_is_needed
 #print axioms no_guidance_removes_an_outcome
