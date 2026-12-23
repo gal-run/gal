@@ -23,8 +23,9 @@ def decisions(path):
 
 
 def tasks(root):
-    base = pathlib.Path(root) / "evaluation/verified"; solved = lambda name: set(json.loads((base / name / "results/results.json").read_text())["resolved"]); runs = {p.name.split("mini-v2.0.0_")[1]: solved(p.name) for p in sorted(base.glob("*_mini-v2.0.0_*")) if (p / "results/results.json").exists()}
-    low = lambda a, b: sorted((a, b), key=len); chance = {m: (lambda x, y: {"runs": [len(x), len(y)], "only the lower": len(x - y)})(*low(runs[m], solved(old))) for m, old in TWICE.items() if (base / old / "results/results.json").exists()}
+    base = pathlib.Path(root) / "evaluation/verified"; solved = lambda name: {t for t, r in json.loads((base / name / "per_instance_details.json").read_text()).items() if r["resolved"]}
+    runs = {p.parent.name.split("mini-v2.0.0_")[1]: solved(p.parent.name) for p in base.glob("*_mini-v2.0.0_*/per_instance_details.json")}
+    low = lambda a, b: sorted((a, b), key=len); chance = {m: (lambda x, y: {"runs": [len(x), len(y)], "only the lower": len(x - y)})(*low(runs[m], solved(old))) for m, old in TWICE.items()}
     pairs = [(m, n, *low(runs[m], runs[n])) for m, n in itertools.combinations(sorted(runs), 2)]; only = [len(x - y) for *_, x, y in pairs]; limit = max(c["only the lower"] for c in chance.values())
     return {"models": {m: len(s) for m, s in sorted(runs.items(), key=lambda r: -len(r[1]))}, "pairs": len(pairs), "absolute": sum(o == 0 for o in only), "only the lower: least, middle, most": [min(only), statistics.median(only), max(only)], "at least 10": sum(o >= 10 for o in only), "chance": chance, "above chance": sum(o > limit for o in only),
             "above chance, by lead of at least 25 tasks": [sum(o > limit and len(y) - len(x) >= 25 for o, (*_, x, y) in zip(only, pairs)), sum(len(y) - len(x) >= 25 for *_, x, y in pairs)], "can be first": sum(not any(s <= t for n, t in runs.items() if n != m) for m, s in runs.items()), "shortest help: middle": statistics.median(len(y) - len(x) + 1 for *_, x, y in pairs)}

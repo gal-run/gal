@@ -63,3 +63,20 @@ If 1a and 1c fail, the order of two models is firmer in practice than the theore
 ## Rules
 
 One request for each batch, repeated once if the answer can't be read or a command was run. A missing answer counts as wrong. No tool is allowed. The names of the projects stay private: only counts are published. At most 200 requests. We stop if the account's weekly limit reaches 95%, and then report what is there.
+
+## Added on the same day, after the first count of test 2
+
+The records gave less than planned. One of the 13 models has no record for each task, and one has a record that says 0 solved tasks, although its description says 69.6%. We leave both out. So there are 11 models and 55 pairs.
+
+2a and 2b held, but the measure of chance was as large as anything we saw: the lower model alone solved at most 32 tasks, and the lower of two runs of *the same model* alone solved up to 33. So these records can't tell a difference between two models from chance. We need a sharper test. We wrote it down here before counting anything with it, and before looking at any answer of test 1.
+
+**Test 3. Does the lower model know something that the better one doesn't?** Take two models with two runs each, and the cases that two of the four runs got right. If the lower model has a smaller or equal chance in *every* case, which is what an absolute order means, then "both runs of the lower one, and none of the better one" can't be more frequent than any of the four mixed patterns, in which each model is right once:
+
+p²(1 - q)² ≤ p(1 - p) q(1 - q) if p ≤ q.
+
+So we count x, the cases where the lower model is right twice and the better one never, and y, the cases of the four mixed patterns. If the order is absolute, x is at most a fifth of x + y on average. A one-sided exact binomial test with 1/5 says whether it is more.
+
+- **3a.** In the 694 real decisions, for Haiku 5.5 and Opus 5.6, and for Opus 4.5 and Opus 5.6 (the last two rounds without a file): p is below 0.05 in both. Then the order of these models is relative.
+- **3b.** In the 500 programming tasks, for the five models that ran twice, 10 pairs: p is below 0.005 (0.05 divided by 10) in at least one pair. We are less sure of this one. The help that a project's own habits give is missing there, because the tasks were chosen so that the text says what is wanted.
+
+The lower model of a pair is the one with fewer right answers in its two runs together.
