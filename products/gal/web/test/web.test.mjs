@@ -101,7 +101,7 @@ test('another agent is one more column', async () => {
 })
 
 test('no page speaks in the words of the studies before somebody asks for them', async () => {
-  for (const path of ['/projects', '/projects/shop', '/agents', '/docs', '/docs/scan', '/docs/send', '/docs/service', '/docs/limits']) {
+  for (const path of ['/projects', '/projects/shop', '/agents', '/agents/openai-codex', '/docs', '/docs/scan', '/docs/send', '/docs/service', '/docs/limits']) {
     const text = (await page(app + path)).replaceAll('DeepSeek Harness', '').replaceAll(/<(script|style)[\s\S]*?<\/\1>/g, '').replaceAll(/<[^>]+>/g, ' ')
     assert.doesNotMatch(text, /\b(harness|trigger|precedence|question 0\d\d|0\d\d)\b/i, path)
   }
@@ -121,10 +121,10 @@ test('Agents compares all 27 in one table', async () => {
   const html = await page(`${app}/agents`)
   const row = (id) => [...html.match(new RegExp(`<a href="/agents/${id}">.*?</tr>`))[0].matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1])
   assert.equal([...html.matchAll(/<a href="\/agents\/[a-z0-9-]+">/g)].length, 27)
-  assert.deepEqual(row('openai-codex'), ['yes', 'no'])
-  assert.deepEqual(row('claude-code'), ['partly', 'yes'])
-  assert.deepEqual(row('kiro'), ['yes', 'not known'])
-  assert.deepEqual(row('mini-swe-agent'), ['no', 'no'])
+  assert.deepEqual(row('openai-codex'), ['yes', 'no', 'yes'])
+  assert.deepEqual(row('claude-code'), ['partly', 'yes', 'yes'])
+  assert.deepEqual(row('kiro'), ['yes', 'not known', 'yes'])
+  assert.deepEqual(row('mini-swe-agent'), ['no', 'no', 'no'])
 })
 
 test('Agents lists every file the service serves, with its half', async () => {
@@ -132,40 +132,8 @@ test('Agents lists every file the service serves, with its half', async () => {
   const html = allAgents
   const rows = [...html.matchAll(/<td><code>([^<]+)<\/code>.*?<td data-half="(\w+)">/g)].map(([, path, half]) => [path, half])
   assert.deepEqual(rows, registry.agents.flatMap((a) => a.files.map((f) => [f.path, f.half])))
-  assert.match(html, /files on 10 December 2026/)
-})
-
-test('Agents lists each agent\'s parts under its own names, with what each does and when', async () => {
-  const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = allAgents
-  const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
-  assert.equal(rows.length, 393)
-  assert.deepEqual(rows.map(([, , does, when]) => [does, when]),
-    registry.agents.flatMap((a) => a.parts.map((p) => [p.effects.join(' or '), p.trigger || 'not stated'])))
-  assert.deepEqual(rows[0], ['instruction file', 'CLAUDE.md', 'text for the model', 'always'])
-  assert.deepEqual(rows.find(([kind]) => kind === 'permission'), ['permission', 'permission rules; permission modes', 'a decision on an action', 'not stated'])
-  assert.match(html, /Not found in the documentation read: ignore file\./)
-  assert.match(html, /were not checked agent by agent/)
-})
-
-test('Agents says what happens when several items apply, and whether a control holds', async () => {
-  const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = allAgents
-  const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)(?:<br\/?><small>([^<]+)<\/small>)?<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
-  assert.equal(rows.length, 153)
-  assert.deepEqual(rows.map(([, , , holds]) => holds),
-    registry.agents.flatMap((a) => a.rules.map((r) => ({ yes: 'yes', no: 'no', 'top scope': 'only at the top scope' })[r.holds] ?? (r.law === 'text' ? 'text is not a control' : 'not said'))))
-  assert.equal([...html.matchAll(/<td colSpan="2">Not found in the documentation read<\/td>/g)].length, 48)
-  assert.deepEqual(rows.find(([when]) => when.startsWith('An allow')), ['An allow and a deny rule both match', 'the strictest wins', 'deny, then ask, then allow', 'yes'])
-  // a rule that the documentation states for one part only must not read as the agent's rule for everything
-  const narrow = registry.agents.flatMap((a) => a.rules.filter((r) => r.stated).map((r) => `stated ${r.stated}`))
-  assert.deepEqual(rows.map(([, , note]) => note).filter((note) => note?.startsWith('stated ')), narrow)
-  assert.equal(narrow.length, 7)
-  const said = [...html.matchAll(/<span class="part">([^<]+)<\/span>/g)].map((m) => m[1])
-  const count = (text) => said.filter((s) => s.startsWith(text)).length
-  assert.equal(said.filter((s) => s === 'the strictest rule wins, stated for MCP servers only').length, 1)
-  assert.deepEqual([count('the strictest rule wins'), count('the order of rules decides'), count('allow against deny: not documented'), count('no allow or deny rules')], [12, 5, 7, 3])
-  assert.match(html, /Nothing was run/)
+  assert.match(html, /documentation of 10 December 2026/)
+  assert.match(html, /Its documentation names no instruction file/)
 })
 
 test('Agents says what each does with files written for another agent, always with the limit', async () => {
@@ -181,37 +149,13 @@ test('Agents says what each does with files written for another agent, always wi
   assert.deepEqual(rows[hooks], ['reads', 'Hooks', 'reads as written', 'hooks/hooks.json in a Claude Code plugin; its own tool names'])
 })
 
-test('Agents says how far a rule reaches, and never more than the study does', async () => {
-  const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = allAgents
-  const rows = [...html.matchAll(/<tr data-reach="([a-z-]+)"><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
-  assert.equal(rows.length, 27 * 4)
-  const said = (code, asks) => rows.filter((row) => row[0] === code && row[1].startsWith(asks)).map((row) => row[2])
-  assert.deepEqual(new Set(said('some', 'A rule about a file')), new Set(['holds for some commands only']))
-  assert.equal(said('some', 'A rule about a file').length, 7)
-  assert.deepEqual([said('default', 'A sandbox around the files').length, said('available', 'A sandbox around the files').length], [4, 17])
-  assert.equal(rows.filter(([code, , says]) => code === 'not-documented' && says !== 'not found in the documentation read').length, 0)
-  assert.equal(registry.reach_read, registry.takes_read, 'the page gives one date for both')
-})
-
 test('Agents says which instruction files reach the six clients the study started, and of no other', async () => {
   const html = allAgents
-  const said = Object.fromEntries([...html.matchAll(/<p data-loads="([a-z0-9-]+)"><b>[^<]+<\/b>: ([^<]+)<\/p>/g)].map((m) => m.slice(1)))
-  assert.equal(Object.keys(said).length, 27)
-  assert.equal(Object.values(said).filter((s) => s === 'the study did not start this agent.').length, 21)
-  assert.equal(said['claude-code'], 'the study did not start this agent.')
+  const said = Object.fromEntries([...html.matchAll(/<p data-loads="([a-z0-9-]+)">([^<]+)<\/p>/g)].map((m) => m.slice(1)))
+  assert.equal(Object.keys(said).length, 6)
   assert.match(said['openai-codex'], /read the first of AGENTS\.override\.md, AGENTS\.md, .* 32,768 bytes in total/)
   assert.match(said['kimi-code-cli'], /where the cut starts was not measured/)
   assert.match(said['gemini-cli'], /Only if its settings name AGENTS\.md; by default it read none/)
-})
-
-test('only Codex says which of two files it followed, with the study’s counts', async () => {
-  const html = allAgents
-  const said = [...html.matchAll(/<p data-followed="([a-z0-9-]+)"><b>[^<]+<\/b>: ([^<]+)<a/g)].map((m) => m.slice(1))
-  assert.deepEqual(said.map(([id]) => id), ['openai-codex'])
-  assert.match(said[0][1], /followed the closer one in 171 of 171 replies; the closer one was also the later one/)
-  assert.match(said[0][1], /kept in 86 of 86 replies, against 40 of 86 without it/)
-  assert.match(said[0][1], /kept in 13 of 31, the same as without the skill \(13 of 31\)/)
 })
 
 test('a name is shown as it is written', () => {

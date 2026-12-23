@@ -26,6 +26,7 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 ### Removed
 
 - The invented configuration that the web app showed, and `/v1/configurations/sample`. The app shows your own projects now.
+- The web app's tables about an agent's parts, how they combine and whether a control holds. A page about an agent now says what it reads. The studies keep the rest, and the service still serves it.
 
 ### Known limits
 
