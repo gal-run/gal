@@ -16,7 +16,7 @@ We claim no new physics and no new mathematics. That two machines are the same w
 
 ## A. Which properties define it, and what is the simplest harness?
 
-Proved in [formal/Properties.lean](formal/Properties.lean) and tried in [harness/](harness/). Not a measurement.
+Proved in [formal/Properties.lean](formal/Properties.lean) and tried in a small harness. Not a measurement. *(Added later the same day: the harness went into [study 024](../024-one-form-for-every-file/form/).)*
 
 ## B. What can it contain?
 

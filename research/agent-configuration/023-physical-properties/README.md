@@ -29,8 +29,9 @@ theory, and what we add is its use for configurations.
 
 ## B. The simplest harness, and one form for every item
 
-[harness/one.py](harness/one.py) is the loop and its two functions, with Python's standard library only. A configuration is a list of layers, and a layer is a list of items: `when`, `on`, `then`. The nine effects of [study 002](../002-what-are-the-parts/) all run in it, each as a test:
-instructions, path rules, skills, tools, MCP servers, permissions, hooks, sandboxes, settings, subagents and plugins are the same kind of item.
+We wrote the loop and its two functions, with Python's standard library only. A configuration is a list of layers, and a layer is a list of items: `when`, `on`, `then`. The nine effects of [study 002](../002-what-are-the-parts/) all ran in it, each as a test:
+instructions, path rules, skills, tools, MCP servers, permissions, hooks, sandboxes, settings, subagents and plugins are the same kind of item. [Study 024](../024-one-form-for-every-file/) then tried that first version with all 407 fields of a real agent, found three
+things that it couldn't say, and repaired it. The repaired one is in [024/form](../024-one-form-for-every-file/form/), and the first one is in the history of this repository.
 
 [Format.lean](formal/Format.lean) proves what such a form can and can't do:
 
@@ -44,7 +45,7 @@ instructions, path rules, skills, tools, MCP servers, permissions, hooks, sandbo
 | `the_new_is_refused` | an action that nobody has thought of is refused until the highest layer names it |
 | `order_is_no_matter` | the order of the items doesn't change what is allowed |
 
-The proofs are about the rules, not about the Python text. The tests connect the two. While we built it, an automated review and our own tests found ways around the rules, such as a refused request that released its text all the same. Each has a test.
+The proofs are about the rules, not about the Python text. The tests of 024 connect the two.
 
 ## C. What it can contain
 
@@ -93,4 +94,4 @@ that every harness equals one loop with two functions, or who measures how the v
 - Five versions of one maker's model aren't thirty years, and trends of the past needn't go on.
 - A newer model may be right because it has seen more of these public projects. That is one way of knowing more, and we can't tell it from the others.
 - The compressed size is an upper limit for the content of a file, not its value.
-- That items *can* say everything a finite agent does doesn't mean that such a list is short or pleasant to write. Study [024](../024-one-form-for-every-file/) tries it with every file type of a real agent.
+- That items *can* say everything a finite agent does doesn't mean that such a list is short or pleasant to write.

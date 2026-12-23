@@ -1,0 +1,322 @@
+{
+ "fields": 407,
+ "by kind": {
+  "file": 19,
+  "settings.json": 265,
+  "skills": 20,
+  "agents": 19,
+  "output-styles": 4,
+  "rules": 1,
+  "hook event": 35,
+  "mcp server": 9,
+  "plugin": 17,
+  "language server": 14,
+  "monitor": 4
+ },
+ "change": [
+  [
+   "run",
+   221
+  ],
+  [
+   "person",
+   64
+  ],
+  [
+   "layers",
+   51
+  ],
+  [
+   "runner",
+   49
+  ],
+  [
+   "label",
+   13
+  ],
+  [
+   "gone",
+   9
+  ]
+ ],
+ "words": [
+  [
+   "decide",
+   95
+  ],
+  [
+   "perform",
+   63
+  ],
+  [
+   "say",
+   34
+  ],
+  [
+   "set",
+   13
+  ],
+  [
+   "replace",
+   11
+  ],
+  [
+   "when",
+   5
+  ]
+ ],
+ "missing in the first form": [
+  [
+   "somebody other than the model",
+   21
+  ],
+  [
+   "start by itself",
+   15
+  ],
+  [
+   "change what goes in",
+   7
+  ]
+ ],
+ "run, by kind": {
+  "file": 15,
+  "settings.json": 112,
+  "skills": 16,
+  "agents": 16,
+  "output-styles": 1,
+  "rules": 1,
+  "hook event": 33,
+  "mcp server": 9,
+  "plugin": 2,
+  "language server": 14,
+  "monitor": 2
+ },
+ "run against the rest": {
+  "agree": 91.2,
+  "kappa": 0.821
+ },
+ "all six classes": {
+  "agree": 89.4,
+  "kappa": 0.834
+ },
+ "run for the second coder": 233,
+ "differ on run": [
+  [
+   "file",
+   "settings.local.json",
+   "run",
+   "layers"
+  ],
+  [
+   "settings.json",
+   "advisorModel",
+   "run",
+   "gone"
+  ],
+  [
+   "settings.json",
+   "skipDangerousModePermissionPrompt",
+   "person",
+   "run"
+  ],
+  [
+   "settings.json",
+   "sandbox.failIfUnavailable",
+   "run",
+   "runner"
+  ],
+  [
+   "settings.json",
+   "sandbox.ignoreViolations",
+   "person",
+   "run"
+  ],
+  [
+   "settings.json",
+   "sandbox.network.httpProxyPort",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "sandbox.network.socksProxyPort",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "sandbox.network.tlsTerminate",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "autoMemoryDirectory",
+   "run",
+   "runner"
+  ],
+  [
+   "settings.json",
+   "fileCheckpointingEnabled",
+   "person",
+   "run"
+  ],
+  [
+   "settings.json",
+   "precomputeCompactionEnabled",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "showClearContextOnPlanAccept",
+   "person",
+   "run"
+  ],
+  [
+   "settings.json",
+   "allowedHttpHookUrls",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "disableAllHooks",
+   "layers",
+   "run"
+  ],
+  [
+   "settings.json",
+   "httpHookAllowedEnvVars",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "disableBundledSkills",
+   "layers",
+   "run"
+  ],
+  [
+   "settings.json",
+   "disableSkillShellExecution",
+   "runner",
+   "run"
+  ],
+  [
+   "settings.json",
+   "skillOverrides",
+   "layers",
+   "run"
+  ],
+  [
+   "settings.json",
+   "allowedChannelPlugins",
+   "run",
+   "layers"
+  ],
+  [
+   "settings.json",
+   "disableDirectMcpSkills",
+   "layers",
+   "run"
+  ],
+  [
+   "settings.json",
+   "agent",
+   "layers",
+   "run"
+  ],
+  [
+   "settings.json",
+   "worktree.location",
+   "run",
+   "runner"
+  ],
+  [
+   "settings.json",
+   "disableRemoteControl",
+   "run",
+   "runner"
+  ],
+  [
+   "settings.json",
+   "disableRemotePreviewScripts",
+   "person",
+   "run"
+  ],
+  [
+   "settings.json",
+   "disableWindowsBashCommandSplit",
+   "run",
+   "runner"
+  ],
+  [
+   "agents",
+   "omitClaudeMd",
+   "layers",
+   "run"
+  ],
+  [
+   "output-styles",
+   "force-for-plugin",
+   "layers",
+   "run"
+  ],
+  [
+   "hook event",
+   "Notification",
+   "person",
+   "run"
+  ],
+  [
+   "mcp server",
+   "headers",
+   "run",
+   "runner"
+  ],
+  [
+   "mcp server",
+   "oauth",
+   "run",
+   "runner"
+  ],
+  [
+   "plugin",
+   "network",
+   "run",
+   "label"
+  ],
+  [
+   "plugin",
+   "skills",
+   "layers",
+   "run"
+  ],
+  [
+   "plugin",
+   "agents",
+   "layers",
+   "run"
+  ],
+  [
+   "plugin",
+   "outputStyles",
+   "layers",
+   "run"
+  ],
+  [
+   "plugin",
+   "workflows",
+   "layers",
+   "run"
+  ],
+  [
+   "language server",
+   "shutdownTimeout",
+   "run",
+   "runner"
+  ]
+ ]
+}

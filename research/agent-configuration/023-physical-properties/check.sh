@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Checks the proofs, the harness and the numbers. Needs Lean 4.36.0 with Mathlib in LEAN_PATH, and Python 3.11 or later.
+# Checks the proofs and the numbers. Needs Lean 4.36.0 with Mathlib in LEAN_PATH, and Python 3.11 or later.
 set -euo pipefail
 cd "$(dirname "$0")"
 for f in Properties Format; do
@@ -7,7 +7,6 @@ for f in Properties Format; do
 done
 # A wrong statement must be refused: without the word "may", a rule that the old reader doesn't know would be ignored.
 bad=$(mktemp -d); trap 'rm -rf "${bad:?}"' EXIT; sed 's/r.names a ≠ some false/r.names a = some true/' formal/Format.lean > "$bad/Format.lean"; ! cmp -s formal/Format.lean "$bad/Format.lean"; if lean "$bad/Format.lean" > /dev/null 2>&1; then echo "the wrong statement passed"; exit 1; fi; echo "a wrong statement is refused"
-(cd harness && python3 -B -m unittest 2>&1 | tail -1)
 python3 -B - <<'P'
 import json
 t = open("README.md").read(); a = json.load(open("data/age.json")); s = json.load(open("data/scale.json"))

@@ -1,0 +1,2851 @@
+[
+{
+"kind": "file",
+"name": "CLAUDE.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "rules/*.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "settings.json",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "file",
+"name": "settings.local.json",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "file",
+"name": ".mcp.json",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "file",
+"name": ".worktreeinclude",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "file",
+"name": "skills/<name>/SKILL.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "commands/*.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "output-styles/*.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "agents/*.md",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "file",
+"name": "workflows/*.js",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "file",
+"name": "agent-memory/<name>/",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "~/.claude.json",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "file",
+"name": "projects/<project>/memory/",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "keybindings.json",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "file",
+"name": "themes/*.json",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "file",
+"name": "managed-settings.json",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "file",
+"name": "CLAUDE.local.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "file",
+"name": "AGENTS.md",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "advisorModel",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "alwaysThinkingEnabled",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "availableModels",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "availableModelsMatch",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "deniedModels",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "effortLevel",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enforceAvailableModels",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "fallbackModel",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "fastMode",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "fastModePerSessionOptIn",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "language",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "maxEffortLevel",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "model",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "modelOverrides",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "modelPicker",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "modelPricing",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "modelSettings",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "outputStyle",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "promptCacheTtl",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "showThinkingSummaries",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "subagentPromptCacheTtl",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "switchModelsOnFlag",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "ultracode",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowManagedPermissionRulesOnly",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoMode",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoMode.classifyAllShell",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableAutoMode",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "permissions",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "useAutoModeDuringPlan",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.allow",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.ask",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.deny",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.additionalDirectories",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.blockReadsOutsideWorkingDirectories",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.blockWritesOutsideWorkingDirectories",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.defaultMode",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.denyInsteadOfPrompting",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissions.disableBypassPermissionsMode",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "skipAutoPermissionPrompt",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "skipDangerousModePermissionPrompt",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.enabled",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.failIfUnavailable",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.autoAllowBashIfSandboxed",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.excludedCommands",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowUnsandboxedCommands",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.allowWrite",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.denyWrite",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.denyRead",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.allowRead",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.ask",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.allowManagedReadPathsOnly",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.disabled",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.ignoreViolations",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.enableWeakerNestedSandbox",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.enableWeakerNetworkIsolation",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowAppleEvents",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowNestedUserNamespaces",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowNewRepositories",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.ripgrep",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.bwrapPath",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.socatPath",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.preset",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.files",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.envVars",
+"change": "run",
+"word": "replace",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.allowPlaintextInject",
+"change": "run",
+"word": "replace",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.awsPairs",
+"change": "run",
+"word": "replace",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.sigv4",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowUnixSockets",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowAllUnixSockets",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowLocalBinding",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowMachLookup",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowedDomains",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.deniedDomains",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.strictAllowlist",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowManagedDomainsOnly",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.httpProxyPort",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.socksProxyPort",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.tlsTerminate",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoCompactEnabled",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "settings.json",
+"name": "autoCompactWindow",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "settings.json",
+"name": "autoMemoryDirectory",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoMemoryEnabled",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "bashOutputMaxChars",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "settings.json",
+"name": "claudeMd",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "claudeMdExcludes",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "env",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "fileCheckpointingEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "idleCompaction",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "settings.json",
+"name": "plansDirectory",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "precomputeCompactionEnabled",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "skillListingBudgetFraction",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "settings.json",
+"name": "skillListingMaxDescChars",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "settings.json",
+"name": "taskOutputMaxChars",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "askUserQuestionTimeout",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoContinueAtUsageLimit",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "settings.json",
+"name": "autoScrollEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "axScreenReader",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "bashEditDiffEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "companyAnnouncements",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "defaultShell",
+"change": "run",
+"word": "perform",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "dialogExpiry",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "editorMode",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "emojiCompletionEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "fileSuggestion",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "footerLinksRegexes",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "keybindingFlavor",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "maxProseWidth",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "prefersReducedMotion",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "promptSuggestionEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "respectGitignore",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "respondToBashCommands",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "showClearContextOnPlanAccept",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "showTurnDuration",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "spellcheck",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "spinnerTipsEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "spinnerTipsOverride",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "spinnerVerbs",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "statusLine",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "syntaxHighlightingDisabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "terminalProgressBarEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "terminalTitleFromRename",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "theme",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "timeFormat",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "timeZone",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "tui",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "verbose",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "viewMode",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "vimInsertModeRemaps",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "voice",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "voiceEnabled",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "wheelScrollAccelerationEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "attribution",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "includeCoAuthoredBy",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "includeGitInstructions",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "prUrlTemplate",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "attribution.commit",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "attribution.pr",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "attribution.sessionUrl",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowedHttpHookUrls",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowManagedHooksOnly",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableAllHooks",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableWorkflows",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enableWorkflows",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "hooks",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "httpHookAllowedEnvVars",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "workflowKeywordTriggerEnabled",
+"change": "run",
+"word": "when",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "workflowSizeGuideline",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableBundledSkills",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableSkillShellExecution",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "skillOverrides",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "syncClaudeAiSkills",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "syncClaudeAiPlugins",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowedChannelPlugins",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "blockedMarketplaces",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "channelsEnabled",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "disableCommandPluginSources",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "pluginSuggestionMarketplaces",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "pluginTrustMessage",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "strictKnownMarketplaces",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.skills",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.agents",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.hooks",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.mcp",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enabledPlugins",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "extraKnownMarketplaces",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "pluginConfigs",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "prependPlugins",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "appendPlugins",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowAllClaudeAiMcps",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowClaudeInChromeWithManagedMcp",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowedMcpServers",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowManagedMcpServersOnly",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "deniedMcpServers",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "desktopMcpServersListScope",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableDirectMcpSkills",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableClaudeAiConnectors",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disabledMcpjsonServers",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enableAllProjectMcpServers",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enabledMcpjsonServers",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "managedMcpServers",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "agent",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "crossSessionInbound",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "disableAgentView",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "isolatePeerMachines",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "processWrapper",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "teammateMode",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "worktree",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "worktree.baseRef",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "worktree.symlinkDirectories",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "worktree.sparsePaths",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "worktree.bgIsolation",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "worktree.location",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "agentPushNotifEnabled",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "awaySummaryEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableArtifact",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableDeepLinkRegistration",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableDesktopLocalSessions",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableRemoteControl",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "settings.json",
+"name": "disableRemotePreviewScripts",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enableArtifact",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "inputNeededNotifEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "preferredNotifChannel",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "remote.defaultEnvironmentId",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "remoteControlAtStartup",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sshConfigs",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sshHostAllowlist",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "sshHostCommands",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowedAdminConsoleOrgUUIDs",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowedProviders",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowNestedModelAccessUnderForceLogin",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "apiKeyHelper",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "awsAuthRefresh",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "awsCredentialExport",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "customHeadersHelper",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "enforceAnthropicSignIn",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "forceLoginMethod",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "forceLoginGatewayUrl",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "forceLoginOrgUUID",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "gatewayInternalNetworks",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "gcpAuthRefresh",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "inferenceIdpOidc",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "otelHeadersHelper",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoUpdatesChannel",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "minimumVersion",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "requiredMaximumVersion",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "requiredMinimumVersion",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "allowMobileSimulatorToolsOutsideSandbox",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "browserExternalPageTools",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableBrowserExternalNavigation",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableMobileSimulatorTools",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "attributionProject",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "attributionProjectPolicy",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "cleanupPeriodDays",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "desktopSessionCleanupPeriodDays",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "feedbackDrafts",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "feedbackSurveyRate",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "skipWebFetchPreflight",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableSideloadFlags",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "disableWindowsBashCommandSplit",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "forceRemoteSettingsRefresh",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "managedSourcesBehavior",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "parentSettingsBehavior",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "policyHelper",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "policyHelper.path",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "policyHelper.timeoutMs",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "policyHelper.refreshIntervalMs",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "wslInheritsWindowsSettings",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoConnectIde",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "autoInstallIdeExtension",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "claudeInChromeDefaultEnabled",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "copyFullResponse",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "copyOnSelect",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "defaultToAgentsView",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "diffTool",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "externalEditorContext",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "leftArrowOpensAgents",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "permissionExplainerEnabled",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "prStatusFooterEnabled",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "showNotificationPreviews",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "settings.json",
+"name": "teammateDefaultModel",
+"change": "gone",
+"word": null,
+"missing": null
+},
+{
+"kind": "skills",
+"name": "name",
+"change": "run",
+"word": "when",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "description",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "when_to_use",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "argument-hint",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "skills",
+"name": "arguments",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "disable-model-invocation",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "user-invocable",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "skills",
+"name": "allowed-tools",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "disallowed-tools",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "model",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "effort",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "context",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "agent",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "background",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "hooks",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "paths",
+"change": "run",
+"word": "when",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "shell",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "skills",
+"name": "metadata",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "skills",
+"name": "license",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "skills",
+"name": "compatibility",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "agents",
+"name": "name",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "description",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "tools",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "disallowedTools",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "model",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "permissionMode",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "maxTurns",
+"change": "run",
+"word": "stop",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "autoCompactWindow",
+"change": "run",
+"word": "replace",
+"missing": "change what goes in"
+},
+{
+"kind": "agents",
+"name": "skills",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "mcpServers",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "hooks",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "memory",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "background",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "effort",
+"change": "run",
+"word": "set",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "isolation",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "color",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "agents",
+"name": "initialPrompt",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "agents",
+"name": "omitClaudeMd",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "agents",
+"name": "experimental",
+"change": "runner",
+"word": null,
+"missing": null
+},
+{
+"kind": "output-styles",
+"name": "name",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "output-styles",
+"name": "description",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "output-styles",
+"name": "keep-coding-instructions",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "output-styles",
+"name": "force-for-plugin",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "rules",
+"name": "paths",
+"change": "run",
+"word": "when",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "SessionStart",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "Setup",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "InstructionsLoaded",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "UserPromptSubmit",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "hook event",
+"name": "UserPromptExpansion",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "hook event",
+"name": "PreSkillShellCommand",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "MessageDisplay",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "PreToolUse",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "PermissionRequest",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "PostToolUse",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "PostToolUseFailure",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "PostToolBatch",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "PermissionDenied",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "Notification",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "SubagentStart",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "SubagentStop",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "TaskCreated",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "TaskCompleted",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "Stop",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "StopFailure",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "Interrupt",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "TeammateIdle",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "ConfigChange",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "hook event",
+"name": "CwdChanged",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "DirectoryAdded",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "FileChanged",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "WorktreeCreate",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "WorktreeRemove",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "PreCompact",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "PostCompact",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "PreModelSwitch",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "hook event",
+"name": "PostModelSwitch",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "hook event",
+"name": "SessionEnd",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "hook event",
+"name": "Elicitation",
+"change": "run",
+"word": "decide",
+"missing": "somebody other than the model"
+},
+{
+"kind": "hook event",
+"name": "ElicitationResult",
+"change": "run",
+"word": "replace",
+"missing": "somebody other than the model"
+},
+{
+"kind": "mcp server",
+"name": "type",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "command",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "args",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "env",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "url",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "headers",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "headersHelper",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "oauth",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "mcp server",
+"name": "alwaysLoad",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "$schema",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "description",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "author",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "homepage",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "repository",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "license",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "keywords",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "engines",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "network",
+"change": "run",
+"word": "decide",
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "types",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "skills",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "agents",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "outputStyles",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "workflows",
+"change": "layers",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "experimental",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "plugin",
+"name": "experimental.themes",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "plugin",
+"name": "experimental.evals",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "language server",
+"name": "command",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "extensionToLanguage",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "args",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "transport",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "env",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "initializationOptions",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "settings",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "workspaceFolder",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "startupTimeout",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "shutdownTimeout",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "requestTimeout",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "restartOnCrash",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "maxRestarts",
+"change": "run",
+"word": "perform",
+"missing": null
+},
+{
+"kind": "language server",
+"name": "diagnostics",
+"change": "run",
+"word": "say",
+"missing": null
+},
+{
+"kind": "monitor",
+"name": "name",
+"change": "label",
+"word": null,
+"missing": null
+},
+{
+"kind": "monitor",
+"name": "command",
+"change": "run",
+"word": "perform",
+"missing": "start by itself"
+},
+{
+"kind": "monitor",
+"name": "description",
+"change": "person",
+"word": null,
+"missing": null
+},
+{
+"kind": "monitor",
+"name": "when",
+"change": "run",
+"word": "when",
+"missing": null
+}
+]

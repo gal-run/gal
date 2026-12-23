@@ -1,0 +1,1644 @@
+{
+"read": "2026-12-23",
+"pages": {
+"claude-directory": "1446ea1ec95ec908",
+"settings-reference": "d514f0e6c59acbd5",
+"skills": "d6488dd722900ad8",
+"sub-agents": "02a5dfd79e92ad89",
+"output-styles": "4bbebc2133dfb7fa",
+"memory": "2656c9974f6c015a",
+"hooks": "f5dee278129a7828",
+"mcp": "b751131fc9e1525d",
+"plugins-reference": "498164f808f09889"
+},
+"fields": [
+{
+"kind": "file",
+"name": "CLAUDE.md"
+},
+{
+"kind": "file",
+"name": "rules/*.md"
+},
+{
+"kind": "file",
+"name": "settings.json"
+},
+{
+"kind": "file",
+"name": "settings.local.json"
+},
+{
+"kind": "file",
+"name": ".mcp.json"
+},
+{
+"kind": "file",
+"name": ".worktreeinclude"
+},
+{
+"kind": "file",
+"name": "skills/<name>/SKILL.md"
+},
+{
+"kind": "file",
+"name": "commands/*.md"
+},
+{
+"kind": "file",
+"name": "output-styles/*.md"
+},
+{
+"kind": "file",
+"name": "agents/*.md"
+},
+{
+"kind": "file",
+"name": "workflows/*.js"
+},
+{
+"kind": "file",
+"name": "agent-memory/<name>/"
+},
+{
+"kind": "file",
+"name": "~/.claude.json"
+},
+{
+"kind": "file",
+"name": "projects/<project>/memory/"
+},
+{
+"kind": "file",
+"name": "keybindings.json"
+},
+{
+"kind": "file",
+"name": "themes/*.json"
+},
+{
+"kind": "file",
+"name": "managed-settings.json"
+},
+{
+"kind": "file",
+"name": "CLAUDE.local.md"
+},
+{
+"kind": "file",
+"name": "AGENTS.md"
+},
+{
+"kind": "settings.json",
+"name": "advisorModel"
+},
+{
+"kind": "settings.json",
+"name": "alwaysThinkingEnabled"
+},
+{
+"kind": "settings.json",
+"name": "availableModels"
+},
+{
+"kind": "settings.json",
+"name": "availableModelsMatch"
+},
+{
+"kind": "settings.json",
+"name": "deniedModels"
+},
+{
+"kind": "settings.json",
+"name": "effortLevel"
+},
+{
+"kind": "settings.json",
+"name": "enforceAvailableModels"
+},
+{
+"kind": "settings.json",
+"name": "fallbackModel"
+},
+{
+"kind": "settings.json",
+"name": "fastMode"
+},
+{
+"kind": "settings.json",
+"name": "fastModePerSessionOptIn"
+},
+{
+"kind": "settings.json",
+"name": "language"
+},
+{
+"kind": "settings.json",
+"name": "maxEffortLevel"
+},
+{
+"kind": "settings.json",
+"name": "model"
+},
+{
+"kind": "settings.json",
+"name": "modelOverrides"
+},
+{
+"kind": "settings.json",
+"name": "modelPicker"
+},
+{
+"kind": "settings.json",
+"name": "modelPricing"
+},
+{
+"kind": "settings.json",
+"name": "modelSettings"
+},
+{
+"kind": "settings.json",
+"name": "outputStyle"
+},
+{
+"kind": "settings.json",
+"name": "promptCacheTtl"
+},
+{
+"kind": "settings.json",
+"name": "showThinkingSummaries"
+},
+{
+"kind": "settings.json",
+"name": "subagentPromptCacheTtl"
+},
+{
+"kind": "settings.json",
+"name": "switchModelsOnFlag"
+},
+{
+"kind": "settings.json",
+"name": "ultracode"
+},
+{
+"kind": "settings.json",
+"name": "allowManagedPermissionRulesOnly"
+},
+{
+"kind": "settings.json",
+"name": "autoMode"
+},
+{
+"kind": "settings.json",
+"name": "autoMode.classifyAllShell"
+},
+{
+"kind": "settings.json",
+"name": "disableAutoMode"
+},
+{
+"kind": "settings.json",
+"name": "permissions"
+},
+{
+"kind": "settings.json",
+"name": "useAutoModeDuringPlan"
+},
+{
+"kind": "settings.json",
+"name": "permissions.allow"
+},
+{
+"kind": "settings.json",
+"name": "permissions.ask"
+},
+{
+"kind": "settings.json",
+"name": "permissions.deny"
+},
+{
+"kind": "settings.json",
+"name": "permissions.additionalDirectories"
+},
+{
+"kind": "settings.json",
+"name": "permissions.blockReadsOutsideWorkingDirectories"
+},
+{
+"kind": "settings.json",
+"name": "permissions.blockWritesOutsideWorkingDirectories"
+},
+{
+"kind": "settings.json",
+"name": "permissions.defaultMode"
+},
+{
+"kind": "settings.json",
+"name": "permissions.denyInsteadOfPrompting"
+},
+{
+"kind": "settings.json",
+"name": "permissions.disableBypassPermissionsMode"
+},
+{
+"kind": "settings.json",
+"name": "skipAutoPermissionPrompt"
+},
+{
+"kind": "settings.json",
+"name": "skipDangerousModePermissionPrompt"
+},
+{
+"kind": "settings.json",
+"name": "sandbox"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.enabled"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.failIfUnavailable"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.autoAllowBashIfSandboxed"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.excludedCommands"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowUnsandboxedCommands"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.allowWrite"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.denyWrite"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.denyRead"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.allowRead"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.ask"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.allowManagedReadPathsOnly"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.filesystem.disabled"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.ignoreViolations"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.enableWeakerNestedSandbox"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.enableWeakerNetworkIsolation"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowAppleEvents"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowNestedUserNamespaces"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.allowNewRepositories"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.ripgrep"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.bwrapPath"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.socatPath"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.preset"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.files"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.envVars"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.allowPlaintextInject"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.awsPairs"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.credentials.sigv4"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowUnixSockets"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowAllUnixSockets"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowLocalBinding"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowMachLookup"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowedDomains"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.deniedDomains"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.strictAllowlist"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.allowManagedDomainsOnly"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.httpProxyPort"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.socksProxyPort"
+},
+{
+"kind": "settings.json",
+"name": "sandbox.network.tlsTerminate"
+},
+{
+"kind": "settings.json",
+"name": "autoCompactEnabled"
+},
+{
+"kind": "settings.json",
+"name": "autoCompactWindow"
+},
+{
+"kind": "settings.json",
+"name": "autoMemoryDirectory"
+},
+{
+"kind": "settings.json",
+"name": "autoMemoryEnabled"
+},
+{
+"kind": "settings.json",
+"name": "bashOutputMaxChars"
+},
+{
+"kind": "settings.json",
+"name": "claudeMd"
+},
+{
+"kind": "settings.json",
+"name": "claudeMdExcludes"
+},
+{
+"kind": "settings.json",
+"name": "env"
+},
+{
+"kind": "settings.json",
+"name": "fileCheckpointingEnabled"
+},
+{
+"kind": "settings.json",
+"name": "idleCompaction"
+},
+{
+"kind": "settings.json",
+"name": "plansDirectory"
+},
+{
+"kind": "settings.json",
+"name": "precomputeCompactionEnabled"
+},
+{
+"kind": "settings.json",
+"name": "skillListingBudgetFraction"
+},
+{
+"kind": "settings.json",
+"name": "skillListingMaxDescChars"
+},
+{
+"kind": "settings.json",
+"name": "taskOutputMaxChars"
+},
+{
+"kind": "settings.json",
+"name": "askUserQuestionTimeout"
+},
+{
+"kind": "settings.json",
+"name": "autoContinueAtUsageLimit"
+},
+{
+"kind": "settings.json",
+"name": "autoScrollEnabled"
+},
+{
+"kind": "settings.json",
+"name": "axScreenReader"
+},
+{
+"kind": "settings.json",
+"name": "bashEditDiffEnabled"
+},
+{
+"kind": "settings.json",
+"name": "companyAnnouncements"
+},
+{
+"kind": "settings.json",
+"name": "defaultShell"
+},
+{
+"kind": "settings.json",
+"name": "dialogExpiry"
+},
+{
+"kind": "settings.json",
+"name": "editorMode"
+},
+{
+"kind": "settings.json",
+"name": "emojiCompletionEnabled"
+},
+{
+"kind": "settings.json",
+"name": "fileSuggestion"
+},
+{
+"kind": "settings.json",
+"name": "footerLinksRegexes"
+},
+{
+"kind": "settings.json",
+"name": "keybindingFlavor"
+},
+{
+"kind": "settings.json",
+"name": "maxProseWidth"
+},
+{
+"kind": "settings.json",
+"name": "prefersReducedMotion"
+},
+{
+"kind": "settings.json",
+"name": "promptSuggestionEnabled"
+},
+{
+"kind": "settings.json",
+"name": "respectGitignore"
+},
+{
+"kind": "settings.json",
+"name": "respondToBashCommands"
+},
+{
+"kind": "settings.json",
+"name": "showClearContextOnPlanAccept"
+},
+{
+"kind": "settings.json",
+"name": "showTurnDuration"
+},
+{
+"kind": "settings.json",
+"name": "spellcheck"
+},
+{
+"kind": "settings.json",
+"name": "spinnerTipsEnabled"
+},
+{
+"kind": "settings.json",
+"name": "spinnerTipsOverride"
+},
+{
+"kind": "settings.json",
+"name": "spinnerVerbs"
+},
+{
+"kind": "settings.json",
+"name": "statusLine"
+},
+{
+"kind": "settings.json",
+"name": "syntaxHighlightingDisabled"
+},
+{
+"kind": "settings.json",
+"name": "terminalProgressBarEnabled"
+},
+{
+"kind": "settings.json",
+"name": "terminalTitleFromRename"
+},
+{
+"kind": "settings.json",
+"name": "theme"
+},
+{
+"kind": "settings.json",
+"name": "timeFormat"
+},
+{
+"kind": "settings.json",
+"name": "timeZone"
+},
+{
+"kind": "settings.json",
+"name": "tui"
+},
+{
+"kind": "settings.json",
+"name": "verbose"
+},
+{
+"kind": "settings.json",
+"name": "viewMode"
+},
+{
+"kind": "settings.json",
+"name": "vimInsertModeRemaps"
+},
+{
+"kind": "settings.json",
+"name": "voice"
+},
+{
+"kind": "settings.json",
+"name": "voiceEnabled"
+},
+{
+"kind": "settings.json",
+"name": "wheelScrollAccelerationEnabled"
+},
+{
+"kind": "settings.json",
+"name": "attribution"
+},
+{
+"kind": "settings.json",
+"name": "includeCoAuthoredBy"
+},
+{
+"kind": "settings.json",
+"name": "includeGitInstructions"
+},
+{
+"kind": "settings.json",
+"name": "prUrlTemplate"
+},
+{
+"kind": "settings.json",
+"name": "attribution.commit"
+},
+{
+"kind": "settings.json",
+"name": "attribution.pr"
+},
+{
+"kind": "settings.json",
+"name": "attribution.sessionUrl"
+},
+{
+"kind": "settings.json",
+"name": "allowedHttpHookUrls"
+},
+{
+"kind": "settings.json",
+"name": "allowManagedHooksOnly"
+},
+{
+"kind": "settings.json",
+"name": "disableAllHooks"
+},
+{
+"kind": "settings.json",
+"name": "disableWorkflows"
+},
+{
+"kind": "settings.json",
+"name": "enableWorkflows"
+},
+{
+"kind": "settings.json",
+"name": "hooks"
+},
+{
+"kind": "settings.json",
+"name": "httpHookAllowedEnvVars"
+},
+{
+"kind": "settings.json",
+"name": "workflowKeywordTriggerEnabled"
+},
+{
+"kind": "settings.json",
+"name": "workflowSizeGuideline"
+},
+{
+"kind": "settings.json",
+"name": "disableBundledSkills"
+},
+{
+"kind": "settings.json",
+"name": "disableSkillShellExecution"
+},
+{
+"kind": "settings.json",
+"name": "skillOverrides"
+},
+{
+"kind": "settings.json",
+"name": "syncClaudeAiSkills"
+},
+{
+"kind": "settings.json",
+"name": "syncClaudeAiPlugins"
+},
+{
+"kind": "settings.json",
+"name": "allowedChannelPlugins"
+},
+{
+"kind": "settings.json",
+"name": "blockedMarketplaces"
+},
+{
+"kind": "settings.json",
+"name": "channelsEnabled"
+},
+{
+"kind": "settings.json",
+"name": "disableCommandPluginSources"
+},
+{
+"kind": "settings.json",
+"name": "pluginSuggestionMarketplaces"
+},
+{
+"kind": "settings.json",
+"name": "pluginTrustMessage"
+},
+{
+"kind": "settings.json",
+"name": "strictKnownMarketplaces"
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization"
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.skills"
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.agents"
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.hooks"
+},
+{
+"kind": "settings.json",
+"name": "strictPluginOnlyCustomization.mcp"
+},
+{
+"kind": "settings.json",
+"name": "enabledPlugins"
+},
+{
+"kind": "settings.json",
+"name": "extraKnownMarketplaces"
+},
+{
+"kind": "settings.json",
+"name": "pluginConfigs"
+},
+{
+"kind": "settings.json",
+"name": "prependPlugins"
+},
+{
+"kind": "settings.json",
+"name": "appendPlugins"
+},
+{
+"kind": "settings.json",
+"name": "allowAllClaudeAiMcps"
+},
+{
+"kind": "settings.json",
+"name": "allowClaudeInChromeWithManagedMcp"
+},
+{
+"kind": "settings.json",
+"name": "allowedMcpServers"
+},
+{
+"kind": "settings.json",
+"name": "allowManagedMcpServersOnly"
+},
+{
+"kind": "settings.json",
+"name": "deniedMcpServers"
+},
+{
+"kind": "settings.json",
+"name": "desktopMcpServersListScope"
+},
+{
+"kind": "settings.json",
+"name": "disableDirectMcpSkills"
+},
+{
+"kind": "settings.json",
+"name": "disableClaudeAiConnectors"
+},
+{
+"kind": "settings.json",
+"name": "disabledMcpjsonServers"
+},
+{
+"kind": "settings.json",
+"name": "enableAllProjectMcpServers"
+},
+{
+"kind": "settings.json",
+"name": "enabledMcpjsonServers"
+},
+{
+"kind": "settings.json",
+"name": "managedMcpServers"
+},
+{
+"kind": "settings.json",
+"name": "agent"
+},
+{
+"kind": "settings.json",
+"name": "crossSessionInbound"
+},
+{
+"kind": "settings.json",
+"name": "disableAgentView"
+},
+{
+"kind": "settings.json",
+"name": "isolatePeerMachines"
+},
+{
+"kind": "settings.json",
+"name": "processWrapper"
+},
+{
+"kind": "settings.json",
+"name": "teammateMode"
+},
+{
+"kind": "settings.json",
+"name": "worktree"
+},
+{
+"kind": "settings.json",
+"name": "worktree.baseRef"
+},
+{
+"kind": "settings.json",
+"name": "worktree.symlinkDirectories"
+},
+{
+"kind": "settings.json",
+"name": "worktree.sparsePaths"
+},
+{
+"kind": "settings.json",
+"name": "worktree.bgIsolation"
+},
+{
+"kind": "settings.json",
+"name": "worktree.location"
+},
+{
+"kind": "settings.json",
+"name": "agentPushNotifEnabled"
+},
+{
+"kind": "settings.json",
+"name": "awaySummaryEnabled"
+},
+{
+"kind": "settings.json",
+"name": "disableArtifact"
+},
+{
+"kind": "settings.json",
+"name": "disableDeepLinkRegistration"
+},
+{
+"kind": "settings.json",
+"name": "disableDesktopLocalSessions"
+},
+{
+"kind": "settings.json",
+"name": "disableRemoteControl"
+},
+{
+"kind": "settings.json",
+"name": "disableRemotePreviewScripts"
+},
+{
+"kind": "settings.json",
+"name": "enableArtifact"
+},
+{
+"kind": "settings.json",
+"name": "inputNeededNotifEnabled"
+},
+{
+"kind": "settings.json",
+"name": "preferredNotifChannel"
+},
+{
+"kind": "settings.json",
+"name": "remote.defaultEnvironmentId"
+},
+{
+"kind": "settings.json",
+"name": "remoteControlAtStartup"
+},
+{
+"kind": "settings.json",
+"name": "sshConfigs"
+},
+{
+"kind": "settings.json",
+"name": "sshHostAllowlist"
+},
+{
+"kind": "settings.json",
+"name": "sshHostCommands"
+},
+{
+"kind": "settings.json",
+"name": "allowedAdminConsoleOrgUUIDs"
+},
+{
+"kind": "settings.json",
+"name": "allowedProviders"
+},
+{
+"kind": "settings.json",
+"name": "allowNestedModelAccessUnderForceLogin"
+},
+{
+"kind": "settings.json",
+"name": "apiKeyHelper"
+},
+{
+"kind": "settings.json",
+"name": "awsAuthRefresh"
+},
+{
+"kind": "settings.json",
+"name": "awsCredentialExport"
+},
+{
+"kind": "settings.json",
+"name": "customHeadersHelper"
+},
+{
+"kind": "settings.json",
+"name": "enforceAnthropicSignIn"
+},
+{
+"kind": "settings.json",
+"name": "forceLoginMethod"
+},
+{
+"kind": "settings.json",
+"name": "forceLoginGatewayUrl"
+},
+{
+"kind": "settings.json",
+"name": "forceLoginOrgUUID"
+},
+{
+"kind": "settings.json",
+"name": "gatewayInternalNetworks"
+},
+{
+"kind": "settings.json",
+"name": "gcpAuthRefresh"
+},
+{
+"kind": "settings.json",
+"name": "inferenceIdpOidc"
+},
+{
+"kind": "settings.json",
+"name": "otelHeadersHelper"
+},
+{
+"kind": "settings.json",
+"name": "autoUpdatesChannel"
+},
+{
+"kind": "settings.json",
+"name": "minimumVersion"
+},
+{
+"kind": "settings.json",
+"name": "requiredMaximumVersion"
+},
+{
+"kind": "settings.json",
+"name": "requiredMinimumVersion"
+},
+{
+"kind": "settings.json",
+"name": "allowMobileSimulatorToolsOutsideSandbox"
+},
+{
+"kind": "settings.json",
+"name": "browserExternalPageTools"
+},
+{
+"kind": "settings.json",
+"name": "disableBrowserExternalNavigation"
+},
+{
+"kind": "settings.json",
+"name": "disableMobileSimulatorTools"
+},
+{
+"kind": "settings.json",
+"name": "attributionProject"
+},
+{
+"kind": "settings.json",
+"name": "attributionProjectPolicy"
+},
+{
+"kind": "settings.json",
+"name": "cleanupPeriodDays"
+},
+{
+"kind": "settings.json",
+"name": "desktopSessionCleanupPeriodDays"
+},
+{
+"kind": "settings.json",
+"name": "feedbackDrafts"
+},
+{
+"kind": "settings.json",
+"name": "feedbackSurveyRate"
+},
+{
+"kind": "settings.json",
+"name": "skipWebFetchPreflight"
+},
+{
+"kind": "settings.json",
+"name": "disableSideloadFlags"
+},
+{
+"kind": "settings.json",
+"name": "disableWindowsBashCommandSplit"
+},
+{
+"kind": "settings.json",
+"name": "forceRemoteSettingsRefresh"
+},
+{
+"kind": "settings.json",
+"name": "managedSourcesBehavior"
+},
+{
+"kind": "settings.json",
+"name": "parentSettingsBehavior"
+},
+{
+"kind": "settings.json",
+"name": "policyHelper"
+},
+{
+"kind": "settings.json",
+"name": "policyHelper.path"
+},
+{
+"kind": "settings.json",
+"name": "policyHelper.timeoutMs"
+},
+{
+"kind": "settings.json",
+"name": "policyHelper.refreshIntervalMs"
+},
+{
+"kind": "settings.json",
+"name": "wslInheritsWindowsSettings"
+},
+{
+"kind": "settings.json",
+"name": "autoConnectIde"
+},
+{
+"kind": "settings.json",
+"name": "autoInstallIdeExtension"
+},
+{
+"kind": "settings.json",
+"name": "claudeInChromeDefaultEnabled"
+},
+{
+"kind": "settings.json",
+"name": "copyFullResponse"
+},
+{
+"kind": "settings.json",
+"name": "copyOnSelect"
+},
+{
+"kind": "settings.json",
+"name": "defaultToAgentsView"
+},
+{
+"kind": "settings.json",
+"name": "diffTool"
+},
+{
+"kind": "settings.json",
+"name": "externalEditorContext"
+},
+{
+"kind": "settings.json",
+"name": "leftArrowOpensAgents"
+},
+{
+"kind": "settings.json",
+"name": "permissionExplainerEnabled"
+},
+{
+"kind": "settings.json",
+"name": "prStatusFooterEnabled"
+},
+{
+"kind": "settings.json",
+"name": "showNotificationPreviews"
+},
+{
+"kind": "settings.json",
+"name": "teammateDefaultModel"
+},
+{
+"kind": "skills",
+"name": "name"
+},
+{
+"kind": "skills",
+"name": "description"
+},
+{
+"kind": "skills",
+"name": "when_to_use"
+},
+{
+"kind": "skills",
+"name": "argument-hint"
+},
+{
+"kind": "skills",
+"name": "arguments"
+},
+{
+"kind": "skills",
+"name": "disable-model-invocation"
+},
+{
+"kind": "skills",
+"name": "user-invocable"
+},
+{
+"kind": "skills",
+"name": "allowed-tools"
+},
+{
+"kind": "skills",
+"name": "disallowed-tools"
+},
+{
+"kind": "skills",
+"name": "model"
+},
+{
+"kind": "skills",
+"name": "effort"
+},
+{
+"kind": "skills",
+"name": "context"
+},
+{
+"kind": "skills",
+"name": "agent"
+},
+{
+"kind": "skills",
+"name": "background"
+},
+{
+"kind": "skills",
+"name": "hooks"
+},
+{
+"kind": "skills",
+"name": "paths"
+},
+{
+"kind": "skills",
+"name": "shell"
+},
+{
+"kind": "skills",
+"name": "metadata"
+},
+{
+"kind": "skills",
+"name": "license"
+},
+{
+"kind": "skills",
+"name": "compatibility"
+},
+{
+"kind": "agents",
+"name": "name"
+},
+{
+"kind": "agents",
+"name": "description"
+},
+{
+"kind": "agents",
+"name": "tools"
+},
+{
+"kind": "agents",
+"name": "disallowedTools"
+},
+{
+"kind": "agents",
+"name": "model"
+},
+{
+"kind": "agents",
+"name": "permissionMode"
+},
+{
+"kind": "agents",
+"name": "maxTurns"
+},
+{
+"kind": "agents",
+"name": "autoCompactWindow"
+},
+{
+"kind": "agents",
+"name": "skills"
+},
+{
+"kind": "agents",
+"name": "mcpServers"
+},
+{
+"kind": "agents",
+"name": "hooks"
+},
+{
+"kind": "agents",
+"name": "memory"
+},
+{
+"kind": "agents",
+"name": "background"
+},
+{
+"kind": "agents",
+"name": "effort"
+},
+{
+"kind": "agents",
+"name": "isolation"
+},
+{
+"kind": "agents",
+"name": "color"
+},
+{
+"kind": "agents",
+"name": "initialPrompt"
+},
+{
+"kind": "agents",
+"name": "omitClaudeMd"
+},
+{
+"kind": "agents",
+"name": "experimental"
+},
+{
+"kind": "output-styles",
+"name": "name"
+},
+{
+"kind": "output-styles",
+"name": "description"
+},
+{
+"kind": "output-styles",
+"name": "keep-coding-instructions"
+},
+{
+"kind": "output-styles",
+"name": "force-for-plugin"
+},
+{
+"kind": "rules",
+"name": "paths"
+},
+{
+"kind": "hook event",
+"name": "SessionStart"
+},
+{
+"kind": "hook event",
+"name": "Setup"
+},
+{
+"kind": "hook event",
+"name": "InstructionsLoaded"
+},
+{
+"kind": "hook event",
+"name": "UserPromptSubmit"
+},
+{
+"kind": "hook event",
+"name": "UserPromptExpansion"
+},
+{
+"kind": "hook event",
+"name": "PreSkillShellCommand"
+},
+{
+"kind": "hook event",
+"name": "MessageDisplay"
+},
+{
+"kind": "hook event",
+"name": "PreToolUse"
+},
+{
+"kind": "hook event",
+"name": "PermissionRequest"
+},
+{
+"kind": "hook event",
+"name": "PostToolUse"
+},
+{
+"kind": "hook event",
+"name": "PostToolUseFailure"
+},
+{
+"kind": "hook event",
+"name": "PostToolBatch"
+},
+{
+"kind": "hook event",
+"name": "PermissionDenied"
+},
+{
+"kind": "hook event",
+"name": "Notification"
+},
+{
+"kind": "hook event",
+"name": "SubagentStart"
+},
+{
+"kind": "hook event",
+"name": "SubagentStop"
+},
+{
+"kind": "hook event",
+"name": "TaskCreated"
+},
+{
+"kind": "hook event",
+"name": "TaskCompleted"
+},
+{
+"kind": "hook event",
+"name": "Stop"
+},
+{
+"kind": "hook event",
+"name": "StopFailure"
+},
+{
+"kind": "hook event",
+"name": "Interrupt"
+},
+{
+"kind": "hook event",
+"name": "TeammateIdle"
+},
+{
+"kind": "hook event",
+"name": "ConfigChange"
+},
+{
+"kind": "hook event",
+"name": "CwdChanged"
+},
+{
+"kind": "hook event",
+"name": "DirectoryAdded"
+},
+{
+"kind": "hook event",
+"name": "FileChanged"
+},
+{
+"kind": "hook event",
+"name": "WorktreeCreate"
+},
+{
+"kind": "hook event",
+"name": "WorktreeRemove"
+},
+{
+"kind": "hook event",
+"name": "PreCompact"
+},
+{
+"kind": "hook event",
+"name": "PostCompact"
+},
+{
+"kind": "hook event",
+"name": "PreModelSwitch"
+},
+{
+"kind": "hook event",
+"name": "PostModelSwitch"
+},
+{
+"kind": "hook event",
+"name": "SessionEnd"
+},
+{
+"kind": "hook event",
+"name": "Elicitation"
+},
+{
+"kind": "hook event",
+"name": "ElicitationResult"
+},
+{
+"kind": "mcp server",
+"name": "type"
+},
+{
+"kind": "mcp server",
+"name": "command"
+},
+{
+"kind": "mcp server",
+"name": "args"
+},
+{
+"kind": "mcp server",
+"name": "env"
+},
+{
+"kind": "mcp server",
+"name": "url"
+},
+{
+"kind": "mcp server",
+"name": "headers"
+},
+{
+"kind": "mcp server",
+"name": "headersHelper"
+},
+{
+"kind": "mcp server",
+"name": "oauth"
+},
+{
+"kind": "mcp server",
+"name": "alwaysLoad"
+},
+{
+"kind": "plugin",
+"name": "$schema"
+},
+{
+"kind": "plugin",
+"name": "description"
+},
+{
+"kind": "plugin",
+"name": "author"
+},
+{
+"kind": "plugin",
+"name": "homepage"
+},
+{
+"kind": "plugin",
+"name": "repository"
+},
+{
+"kind": "plugin",
+"name": "license"
+},
+{
+"kind": "plugin",
+"name": "keywords"
+},
+{
+"kind": "plugin",
+"name": "engines"
+},
+{
+"kind": "plugin",
+"name": "network"
+},
+{
+"kind": "plugin",
+"name": "types"
+},
+{
+"kind": "plugin",
+"name": "skills"
+},
+{
+"kind": "plugin",
+"name": "agents"
+},
+{
+"kind": "plugin",
+"name": "outputStyles"
+},
+{
+"kind": "plugin",
+"name": "workflows"
+},
+{
+"kind": "plugin",
+"name": "experimental"
+},
+{
+"kind": "plugin",
+"name": "experimental.themes"
+},
+{
+"kind": "plugin",
+"name": "experimental.evals"
+},
+{
+"kind": "language server",
+"name": "command"
+},
+{
+"kind": "language server",
+"name": "extensionToLanguage"
+},
+{
+"kind": "language server",
+"name": "args"
+},
+{
+"kind": "language server",
+"name": "transport"
+},
+{
+"kind": "language server",
+"name": "env"
+},
+{
+"kind": "language server",
+"name": "initializationOptions"
+},
+{
+"kind": "language server",
+"name": "settings"
+},
+{
+"kind": "language server",
+"name": "workspaceFolder"
+},
+{
+"kind": "language server",
+"name": "startupTimeout"
+},
+{
+"kind": "language server",
+"name": "shutdownTimeout"
+},
+{
+"kind": "language server",
+"name": "requestTimeout"
+},
+{
+"kind": "language server",
+"name": "restartOnCrash"
+},
+{
+"kind": "language server",
+"name": "maxRestarts"
+},
+{
+"kind": "language server",
+"name": "diagnostics"
+},
+{
+"kind": "monitor",
+"name": "name"
+},
+{
+"kind": "monitor",
+"name": "command"
+},
+{
+"kind": "monitor",
+"name": "description"
+},
+{
+"kind": "monitor",
+"name": "when"
+}
+]
+}
