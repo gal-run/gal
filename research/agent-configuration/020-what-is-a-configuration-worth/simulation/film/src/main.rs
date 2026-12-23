@@ -135,8 +135,8 @@ impl Scene {
         let law = ease((t - c.law + 0.2) / 2.0);
         let yaw = mix(-0.42 + 0.030 * t, 0.0, flat);
         let lift = mix(0.16 + 0.03 * (t * 0.25).sin(), 0.0, flat);
-        let far = mix(mix(mix(12.4, 11.0, ease(t / 6.0)), if self.wide { 6.9 } else { 9.6 }, near), 11.2, flat);
-        let at = goal.turn(V(0.0, 1.0, 0.0), self.turn(t)) * (0.85 * near);
+        let far = mix(mix(mix(12.4, 11.0, ease(t / 6.0)), if self.wide { 6.9 } else { 11.6 }, near), 11.2, flat);
+        let at = goal.turn(V(0.0, 1.0, 0.0), self.turn(t)) * (if self.wide { 0.85 } else { 0.5 } * near);
         let eye = at + V(yaw.sin() * lift.cos(), lift.sin(), yaw.cos() * lift.cos()) * far;
         let (unit, from, to) = if self.wide { (138.0, (0.330, 0.5), (0.5, 0.43)) } else { (128.0, (0.5, 0.345), (0.5, 0.40)) };
         let middle = (mix(from.0, to.0, law), mix(from.1, to.1, law));
