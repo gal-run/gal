@@ -53,7 +53,7 @@ internally: one tree, one history, every project a folder.
 
 | | Project | What it is | Status |
 |---|---|---|---|
-| <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [Agent Configuration Research](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | question 001 answered, 10 Dec 2026; 002 next |
+| <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Fundamental Properties of Agent Configuration](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | question 001 answered, 10 Dec 2026; 002 next |
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 003 answered, 19 Dec 2026 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | A reproduction of a running-vacuum cosmology calculation, compared with public DESI summary statistics, with its independent verification records | published here 19 Dec 2026; large inputs, films and pages held back |
 

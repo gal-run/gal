@@ -5,7 +5,7 @@
   <img src="logo/logo.svg" alt="Agent Configuration Research logo: a page with a folded corner whose upper lines are written text and whose lowest line is a switch" width="260">
 </picture>
 
-# Agent Configuration Research
+# The Fundamental Properties of Agent Configuration
 
 **Measures what shapes an AI coding agent besides its model, and what that layer should be called.**
 
@@ -16,7 +16,7 @@
 
 </div>
 
-## What is Agent Configuration Research?
+## What is this research?
 
 Every AI coding agent can be shaped by files and settings that people write: instruction files, skills, subagents,
 commands, hooks, MCP servers, permissions, plugins. Every vendor defines them its own way, so moving from one agent to
@@ -43,7 +43,7 @@ the proposed revision. A harness can learn how to respond to the next failed che
 
 ## Contents
 
-- [What is Agent Configuration Research?](#what-is-agent-configuration-research)
+- [What is this research?](#what-is-this-research)
 - [Status](#status)
 - [Papers](#papers)
 - [Reproduce](#reproduce)
