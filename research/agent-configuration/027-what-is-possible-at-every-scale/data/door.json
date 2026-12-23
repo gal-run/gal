@@ -1,0 +1,46 @@
+{
+ "reading, microseconds": {
+  "a first file": {
+   "text": 32.97,
+   "binary": 5.9
+  },
+  "permissions": {
+   "text": 40.0,
+   "binary": 5.93
+  },
+  "rules that look back": {
+   "text": 48.12,
+   "binary": 6.21
+  },
+  "tools and hooks": {
+   "text": 37.1,
+   "binary": 6.09
+  },
+  "settings": {
+   "text": 44.44,
+   "binary": 6.13
+  },
+  "a long text": {
+   "text": 37.18,
+   "binary": 5.99
+  },
+  "limits": {
+   "text": 35.43,
+   "binary": 5.97
+  },
+  "a sandbox": {
+   "text": 46.88,
+   "binary": 6.17
+  },
+  "a thousand items": {
+   "text": 5916.68,
+   "binary": 187.58
+  }
+ },
+ "one action, microseconds": {
+  "a new Python process, as the hook": 24408.51,
+  "a new compiled process": 427.54,
+  "a function in Python": 4.08,
+  "a function in machine code": 0.0046
+ }
+}

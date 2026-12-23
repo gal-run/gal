@@ -1,6 +1,6 @@
 # 027. How far can agent configuration be scaled, and what are its limits?
 
-*Answered 23 December 2026. The rules and expectations were written down first: [PROTOCOL.md](PROTOCOL.md) and the amendments [1](AMENDMENT-1.md), [2](AMENDMENT-2.md) and [3](AMENDMENT-3.md). Check everything with [check.sh](check.sh).*
+*Answered 23 December 2026. The rules and expectations were written down first: [PROTOCOL.md](PROTOCOL.md) and the amendments [1](AMENDMENT-1.md), [2](AMENDMENT-2.md), [3](AMENDMENT-3.md) and [4](AMENDMENT-4.md). Check everything with [check.sh](check.sh).*
 
 ## In short
 
@@ -114,6 +114,28 @@ It fails two of the four conditions that we had registered. `sub: delete` loses 
 
 **Speed isn't a limit.** To read a file with five items takes 40 microseconds, with a thousand items 6 milliseconds, in Python. A decision among five rules takes 5 nanoseconds as machine code, and among a thousand 1 microsecond. A model needs seconds for an answer.
 
+**Would a format of our own, close to the machine, be better?** We measured what the best possible one could save. We loaded the same items from a binary copy, which needs no reading of text.
+
+| | TOML file | Binary copy | Saved |
+|---|---:|---:|---:|
+| the eight files of study 025 | 33 to 48 microseconds | 6 microseconds | at most 42 microseconds |
+| a thousand items | 5.9 milliseconds | 0.2 milliseconds | 5.7 milliseconds |
+
+That is once for each reading of the file. A model that answers in one second needs over 23,000 times as long as the most that a small file could save. So there is almost nothing to win in the file. And a binary file can't be read by people, compared or repaired, which is what the file is for.
+
+The time is lost somewhere else, at the *door* between the agent and the rule. We let the same five rules decide about one action in four ways:
+
+| The rule is | One action |
+|---|---:|
+| a new Python process, as with our hook of study 026 | 24 milliseconds |
+| a new process of a compiled program | 0.4 milliseconds |
+| a function in a Python program that runs already | 4 microseconds |
+| a function in machine code | 5 nanoseconds |
+
+So the direct connection to the machine is worth having, and it doesn't need a format. It needs an agent that reads the file itself, or a hook that is a small compiled program.
+
+**And below the query?** Under the text that a model receives lie the numbers into which it turns the text. Instructions have been [compressed](https://arxiv.org/abs/2304.08467) into such numbers, up to 26 times shorter. This needs access to the inside of a model, belongs to that one model, and can't be read by people. It can be made from the file, as a compiled program is made from its source. It can't take the place of the file.
+
 **Two words would be enough, and five are better.** A program for the guidance and a program for the controls can say everything. But nobody can tell in general what a program does without running it. `say`, `set`, `replace` and `decide` with a plain value can be read, compared and checked. So a program is the way out for what the other words can't say, and not the usual way.
 
 | What we want of a file | What the limit allows | Where it stands |
@@ -147,6 +169,9 @@ It fails two of the four conditions that we had registered. `sub: delete` loses 
 - **B1, brute force agrees with the formula:** yes, in six of six cases.
 - **E2, more than half of our characters aren't content:** yes, 77%.
 - **The short pattern:** no. It is 21% shorter and fails on slips and on models.
+- **F1, a binary copy loads at least ten times as fast:** no for the eight small files, 5.6 to 7.7 times. Yes for a thousand items, 32 times.
+- **F2, it saves less than a thousandth of a one-second answer:** yes, at most 42 microseconds.
+- **F3, the start of a process costs more than a thousand times the decision:** yes, more than 90,000 times for a compiled program, and more than five million times for Python.
 - **The comparison with the project:** it failed first, with 410 of 463 (88.6%) where 90% was registered. We had forgotten to tell the reader who can act. The second version passed on the same files and on four that it had never seen.
 
 **What did the theory change?** One thing in the reader, the comparison. It also ended the search for a shorter form, and it says that a fleet of agents needs no form of its own.

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 118" role="img" aria-label="The lead of the best model over two others with no file, and with files written for one of the two." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="504" height="118" fill="#ffffff"/>
+<text x="0.00" y="15.00" font-size="7.6" fill="#191919" text-anchor="start" font-weight="600">over Haiku 5.5</text>
+<text x="190.00" y="15.00" font-size="7.4" fill="#191919" text-anchor="end">no file</text>
+<rect x="198.00" y="6.00" width="189.80" height="13.00" rx="0" fill="#a9c3e4"/>
+<text x="392.80" y="15.50" font-size="7.8" fill="#191919" text-anchor="start" font-weight="600">73</text>
+<text x="190.00" y="35.00" font-size="7.4" fill="#191919" text-anchor="end">a file written for Haiku 5.5</text>
+<rect x="198.00" y="26.00" width="10.40" height="13.00" rx="0" fill="#2a5d9f"/>
+<text x="213.40" y="35.50" font-size="7.8" fill="#191919" text-anchor="start" font-weight="600">4</text>
+<text x="190.00" y="55.00" font-size="7.4" fill="#191919" text-anchor="end">a file written for Opus 5.6</text>
+<rect x="198.00" y="46.00" width="213.20" height="13.00" rx="0" fill="#2a5d9f"/>
+<text x="416.20" y="55.50" font-size="7.8" fill="#191919" text-anchor="start" font-weight="600">82</text>
+<text x="0.00" y="84.00" font-size="7.6" fill="#191919" text-anchor="start" font-weight="600">over Opus 4.5</text>
+<text x="190.00" y="84.00" font-size="7.4" fill="#191919" text-anchor="end">no file</text>
+<rect x="198.00" y="75.00" width="241.80" height="13.00" rx="0" fill="#a9c3e4"/>
+<text x="444.80" y="84.50" font-size="7.8" fill="#191919" text-anchor="start" font-weight="600">93</text>
+<text x="190.00" y="104.00" font-size="7.4" fill="#191919" text-anchor="end">a file written for Opus 4.5</text>
+<rect x="198.00" y="95.00" width="15.60" height="13.00" rx="0" fill="#2a5d9f"/>
+<text x="218.60" y="104.50" font-size="7.8" fill="#191919" text-anchor="start" font-weight="600">6</text>
+</svg>

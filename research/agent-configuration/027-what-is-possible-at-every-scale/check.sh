@@ -19,6 +19,7 @@ wrong 'run (fun h => (next h, g (next h) h))' 'run (fun h => (next [], g (next h
 echo "3 wrong statements refused"
 python3 -B study/count.py "$tmp/count.json" > /dev/null; cmp data/count.json "$tmp/count.json"; python3 -B study/scale_up.py "$tmp/up.json" > /dev/null; cmp data/scale-up.json "$tmp/up.json"
 ${CC:-cc} -O2 -static -o "$tmp/rule" study/rule.c && "$tmp/rule" > "$tmp/machine.json"
+${CC:-cc} -O2 -static -o "$tmp/door" study/door.c; "$tmp/door" model read src/main.c; if "$tmp/door" model read secrets/key; then echo "a secret was open"; exit 1; fi
 wait "$slow"; wait "$short"; cmp data/compare.json "$tmp/compare.json"; python3 -c "import json, sys; a, b = (json.load(open(f)) for f in sys.argv[1:]); assert a == b" data/short-slips.json "$tmp/short.json"; echo "configurations and slips counted again"
 python3 -B - "$tmp/machine.json" <<'P'
 import json, re, sys
@@ -38,6 +39,8 @@ w = d("short-write"); a, b = sum(x["right"] for x in w), sum(x["items"] for x in
 g = d("compare"); k = "words, looser"; x, y = g["the eight"][k], g["four others"][k]; f = d("compare-first")[k]; assert x["slips"] == old["all"][k]
 says(f"| {x['slips']} | {x['warned']} ({100 * x['warned'] / x['slips']:.1f}%) |", f"| {y['slips']} | {y['warned']} ({100 * y['warned'] / y['slips']:.0f}%) |", f"{f['warned']} of {f['slips']} ({100 * f['warned'] / f['slips']:.1f}%)", f"Of the {x['slips'] - x['warned']} that stay hidden")
 v = d("speed"); says(f"takes {v['five items']['microseconds']} microseconds", f"with a thousand items {v['a thousand items']['microseconds'] / 1000:.0f} milliseconds")
+o = d("door"); r = o["reading, microseconds"]; big = r.pop("a thousand items"); save = [x["text"] - x["binary"] for x in r.values()]; times = [x["text"] / x["binary"] for x in r.values()]; py, co, fn, mc = o["one action, microseconds"].values(); assert len(r) == 8 and max(save) < 1000 < co / mc and py / mc > 5e6
+says(f"{min(x['text'] for x in r.values()):.0f} to {max(x['text'] for x in r.values()):.0f} microseconds | {min(x['binary'] for x in r.values()):.0f} microseconds | at most {max(save):.0f} microseconds", f"| {big['text'] / 1000:.1f} milliseconds | {big['binary'] / 1000:.1f} milliseconds | {(big['text'] - big['binary']) / 1000:.1f} milliseconds |", f"study 026 | {py / 1000:.0f} milliseconds |", f"compiled program | {co / 1000:.1f} milliseconds |", f"runs already | {fn:.0f} microseconds |", f"in machine code | {mc * 1000:.0f} nanoseconds |", f"{min(times):.1f} to {max(times):.1f} times. Yes for a thousand items, {big['text'] / big['binary']:.0f} times")
 lean = open("formal/Limits.lean").read(); names = re.findall(r"`([a-z_]+_[a-z_]+)`", t.split("## What is proved")[1].split("## The expectations")[0]); assert len(names) == lean.count("\ntheorem ") and all(f"theorem {x} " in lean for x in names), names
 print(f"{n} statements of the README agree with the data, and {len(names)} theorems exist")
 P

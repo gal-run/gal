@@ -196,7 +196,7 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-1. [Guidance and controls are all there is: the physical properties of agentic configurations](papers/agent-configuration.md) covers 001–028. [Its PDF](papers/agent-configuration.pdf) also prints
+1. [Guidance and controls are all there is: the physical properties of agentic configurations](papers/guidance-and-controls.md) covers 001–029. [Its supplement](papers/agent-configuration.md) has all figures, tables and questions. [Its PDF](papers/agent-configuration.pdf) also prints
    every study, the rules that were written down before each, and every proof. A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and
    [a shorter one](papers/simulation/line-lab/) the difference between advice and locks. [How we write a paper](papers/HOW-WE-WRITE.md) says why it looks as it does.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
@@ -450,6 +450,7 @@ primary sources or a measurement that anyone can rerun.
 | [026](026-where-does-configuration-end/) | Where does configuration end, and where does context begin? Context is what the configuration makes of the history at each step | proved and measured, 23 Dec 2026 |
 | [027](027-what-is-possible-at-every-scale/) | How far can configuration be scaled, and what are its limits? From one bit up to any number of agents it is the same two functions | proved and measured, 23 Dec 2026 |
 | [028](028-a-better-model-more-agents-or-one-line/) | What replaces one written line: a better model, or more agents? Neither did, on 694 real decisions | measured, 23 Dec 2026 |
+| [029](029-is-one-model-better-than-another/) | Is one model better than another? How far it is ahead depends on the file that both of them read. A clear reversal wasn't shown | measured, 23 Dec 2026 |
 
 ## After configuration: enforcement
 

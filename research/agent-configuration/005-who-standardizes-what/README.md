@@ -286,3 +286,13 @@ Reading the specifications corrected two earlier statements. Both are changed in
 - The stewards are from each repository's own governance files and from 001's sources. `AGENTS.md`'s repository has
   no governance file; its steward is from 001 (S1, S5).
 - The 27 agents are question 001's sample, with the limits stated there.
+
+## Found later
+
+On 23 December 2026 a new search found formats that the list above doesn't have. The numbers above are left as they were.
+
+- **[Agent Context Interchange Protocol](https://www.ietf.org/archive/id/draft-agarwal-acip-00.html)** (ACIP), an Internet-Draft by one author, 12 October 2026. A YAML file with three classes of rules: *directive* and *preference* are texts for the model, and *constraint* is enforced by the program around it. It says that a text isn't enforcement. Its first list of controls has two, to deny an operation and to ask for approval. This is the closest that we know to the two halves of [study 024](../024-one-form-for-every-file/). It has no word for hooks, tools, settings of the model or conditions on the past, and gives no proof that two halves are enough.
+- **[Autonomous Agent Interchange Format](https://www.ietf.org/archive/id/draft-schemacommons-aaif-00.html)**, an Internet-Draft of June 2026: a whole agent in JSON, with an optional binary form (CBOR) that has to mean the same.
+- **[Bouncer](https://bouncer-md.github.io/bouncer-md/SPEC.html)** 0.7: guardrails in a Markdown file. It excludes instructions on purpose.
+- **[Agent Control Specification](https://github.com/microsoft/agent-governance-toolkit/blob/main/policy-engine/spec/SPECIFICATION.md)** in Microsoft's governance toolkit: a program that decides at named points of the loop. Verdicts only, and no guidance.
+- **[agent-rules](https://docs.rs/crate/agent-rules/0.1.0/source/SPEC.md)** 0.1.0: recommended sections for instruction files.

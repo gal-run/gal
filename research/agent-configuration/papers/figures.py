@@ -217,5 +217,15 @@ def line():
     d.rect(290, 141, 7, 7, PALE); d.rect(299, 141, 7, 7, BLUE); d.text(310, 147, "mistakes found", 7.2, SOFT); d.rect(376, 141, 7, 7, AMBER); d.text(387, 147, "right answers rejected", 7.2, SOFT); d.text(26, 147, "right answers, of 694 decisions", 7.2, SOFT); d.save()
 
 
+
+def order():
+    """How far the best model is ahead when both read the same file."""
+    d = load("029-is-one-model-better-than-another/data/summary.json")["decisions"]; alone = {m: r[-1] for m, r in d["alone"].items()}; lead = lambda f, m: d["files"][f]["right"]["opus"] - d["files"][f]["right"][m]; D = Drawing("order-wide", PAGE, 118, "The lead of the best model over two others with no file, and with files written for one of the two."); y = 4
+    for name, rows in (("over Haiku 5.5", (("no file", alone["opus"] - alone["haiku"]), ("a file written for Haiku 5.5", lead("H", "haiku")), ("a file written for Opus 5.6", lead("O", "haiku")))), ("over Opus 4.5", (("no file", alone["opus"] - alone["old"]), ("a file written for Opus 4.5", lead("V", "old"))))):
+        D.text(0, y + 11, name, 7.6, INK, "start", True)
+        for i, (words, n) in enumerate(rows): D.text(190, y + 11, words, 7.4, INK, "end"); D.rect(198, y + 2, 2.6 * n, 13, BLUE if i else PALE); D.text(198 + 2.6 * n + 5, y + 11.5, str(n), 7.8, INK, "start", True); y += 20
+        y += 9
+    D.save()
+
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); scales(); line(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
+    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); scales(); line(); order(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

@@ -24,7 +24,7 @@ The words were counted by a program from the text of the pages. Formulas and fig
 ## What we take from Einstein
 
 1. **Begin with something that doesn't fit.** His first paragraph takes a magnet and a wire. The theory of the time told two different stories about them, and one could see only one effect. It takes no special knowledge to see that something is wrong.
-2. **Say what you assume, in one sentence each, and assume as little as possible.** He has two assumptions, and everything else follows. Our first paper has one.
+2. **Say what you assume, in one sentence each, and assume as little as possible.** He has two assumptions, and everything else follows. Our first paper has one. Its primitive isn't our word either: Turing described the query to an oracle in 1939.
 3. **Say what a word means by how one would observe it.** "That train arrives here at 7 o'clock" means that the hand of a watch and the train come together.
 4. **Derive in the open.** Each step is a sentence that a reader can check. A formula stands where it is needed, and the text says what it means.
 5. **Say what becomes superfluous.** He needed no ether. A good theory removes things.
@@ -41,19 +41,20 @@ This compares our paper on configurations with the one on moving bodies.
 |---|---|---|
 | Order of thought | puzzle, assumptions, meaning of words, derivation, tests | the same |
 | Assumptions | two | one |
-| Words, without tables, references and appendix | about 7,200 | about 11,400 |
-| Figures, tables and references | none | 11, 9 and 54 |
+| Words, without formulas and notes | about 7,200 | about 4,400 |
+| Figures, tables, list of references | none | none |
+| Sources | in the text and in notes at the foot of the page | in 15 notes at the foot of the page |
 | The mathematics | partly known before him | known before us |
 | What was new | what time and length mean | what a configuration is, how to measure its worth, and the measurements |
 | What it did to the old view | overturned it | tidies it up |
-| Predictions | things that nobody had expected | three, and most people would expect them |
+| Predictions | things that nobody had expected | four, and most people would expect at least three of them |
 | Checked by others | for more than a century | by nobody yet |
 
-We are close in form. In what counts most we aren't: his theory said that the world is different from what everybody thought. Ours says that a field with many names has one simple structure. It can become more than that only if it predicts something that people don't expect, and if others find that it is so. After writing this table we looked for such a thing and found a small one: on real decisions, [131 short lines were worth more than a better model](../028-a-better-model-more-agents-or-one-line/).
+We are close in form. In what counts most we aren't: his theory said that the world is different from what everybody thought. Ours says that a field with many names has one simple structure. It can become more than that only if it predicts something that people don't expect, and if others find that it is so. After writing the first version of this table we looked for such a thing, twice. On real decisions, [131 short lines were worth more than a better model](../028-a-better-model-more-agents-or-one-line/). And how far one model is ahead of another [depends on the file that both of them read](../029-is-one-model-better-than-another/). The larger claim, that one file clearly turns the order of two models round, is proved under an assumption, and with real models our test didn't show it.
 
 ## What we take from today
 
-1. A summary at the top, because people decide there whether to read on.
+1. A supplement behind the paper. The paper itself looks like one of 1905: an old typeface, one column, the sources at the foot of the page, and no summary, figure or table. The supplement has all of these, and every study and proof.
 2. The mark of the firm, the date, and the names of the people who answer for the paper. A machine isn't an author. We say what it did.
 3. References for what others found, with links.
 4. Data, scripts and proofs that anybody can run. Einstein asked his reader to follow the argument. We can also let a machine check it.
