@@ -24,7 +24,7 @@ eight that were missing. We ran two agents 125 times, read 320 problem reports, 
 | Q2 | Do managed settings conflict with distribution? | They can. When an administrator says that only managed rules count, a rule sent to the project is ignored: 5 of 5 reads. Put in the managed place, the same kind of rule holds. | Deliver to both places, and warn when one switches off the other. |
 | Q3 | Our own managed settings, or only distribution? | Neither. The makers have the place and the power to enforce. We write into it, for each agent. | No system of our own for managed settings. |
 | Q12 | Does it help with only one agent? | Yes, with the rule: the maker's rule alone left Python open, ours closed it. For sending files around, one maker's own settings are enough. | Offer the check and the rule to people with one agent too. |
-| Q1 | Do we need our own Git hosting, or Gitea? | No. The same commit gives the same report from GitHub, from Gitea's copy, from a plain folder and without a network. How many projects on GitLab have agent files is still open. | Read files. Connect to GitHub first, then to GitLab. |
+| Q1 | Do we need our own Git hosting, or Gitea? | No. The same commit gives the same report from GitHub, from Gitea's copy, from a plain folder and without a network. On GitLab, 64 of the 297 most popular projects that we could read have an agent file (22%). | Read files. Connect to GitHub first, then to GitLab. |
 | Q14 | A plugin in the makers' marketplaces? | Yes, but it can't carry the rule: a plugin that denies a file had no effect, 5 of 5 and 5 of 5. | A plugin with the skill and the command. The command writes the rule. |
 | Q13 | Skills for it? | One. Of 27 agents, 24 read the format as written and two with limits. | One short skill: run the scan, explain it, propose a fix. |
 | Q18 | Does a rule hold everywhere? | In a subagent, yes, as in the main agent. Not in the maker's cloud: files on the computer don't reach it. | Say where a rule doesn't reach. |
@@ -54,7 +54,7 @@ eight that were missing. We ran two agents 125 times, read 320 problem reports, 
 
 | | Expected | Found | |
 |---|---|---|---|
-| A | at least 14% of GitLab's popular projects have an agent file | not counted yet | open |
+| A | at least 14% of GitLab's popular projects have an agent file | 64 of 297 (22%) | supported |
 | B | one report from GitHub, Gitea and a folder | the same report; the same commit on both hosts | supported |
 | C | nine cells, 80 reads | all as expected | supported |
 | D | 40% of organisations with two such projects share a block | 10 of 42 (24%) | **not supported** |
@@ -173,7 +173,7 @@ We did not establish that a coding agent is a high-risk system under the EU AI A
 
 ## Changes from the registration
 
-- GitLab limits how fast one may read, and stopped us on 23 December. The count there is still open. Codeberg refused our search, so we left it alone.
+- GitLab limits how fast one may read. It took hours, and three of the 300 projects couldn't be read. They are the most popular ones there, with 79 to 7,179 stars, and GitHub's 28% is of ordinary projects, so the two numbers don't compare the hosts. Codeberg refused our search, so we left it alone.
 - The copy on Gitea was compared by its commit, not cloned again.
 - Three empty instruction files left 779 projects, not 782.
 - The words of the report forms were removed before reading, so that the first 400 characters hold the report.

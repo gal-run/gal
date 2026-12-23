@@ -30,6 +30,14 @@
    "largest": 127442
   }
  },
+ "gitlab": {
+  "read": 297,
+  "with_agent_files": 64,
+  "stars_from_to": [
+   79,
+   7179
+  ]
+ },
  "organisations": {
   "drawn": 60,
   "two_or_more_projects_with_files": 42,
