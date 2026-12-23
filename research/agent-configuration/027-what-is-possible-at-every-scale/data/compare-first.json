@@ -1,0 +1,47 @@
+{
+ "changed": {
+  "slips": 51,
+  "warned": 0
+ },
+ "words": {
+  "slips": 1603,
+  "warned": 316
+ },
+ "words, looser": {
+  "slips": 463,
+  "warned": 410
+ },
+ "loosened and not warned": {
+  "{\"effect\": \"write\", \"target\": \"src/*\"}": 14,
+  "{\"effect\": \"publish\"}": 9,
+  "{\"when\": {\"events\": 5000}, \"then\": {\"decide\": \"deny\"}}": 2,
+  "{\"when\": {\"events\": 5500}, \"then\": {\"decide\": \"deny\"}}": 1,
+  "{\"by\": \" sub\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"ub\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"ssub\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"sb\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"suub\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"usb\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"su\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"subb\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \"sbu\", \"effect\": \"connect\"}": 1,
+  "{\"by\": \" person\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"erson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"pperson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"prson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"peerson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"eprson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"peson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"perrson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"preson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"peron\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"persson\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"pesron\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"persn\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"persoon\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"perosn\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"perso\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"personn\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1,
+  "{\"by\": \"persno\", \"effect\": \"delete\", \"target\": \"work/*\"}": 1
+ }
+}
