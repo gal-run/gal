@@ -1,0 +1,8 @@
+{
+  "name": "file-lab",
+  "private": true,
+  "license": "Apache-2.0",
+  "dependencies": {
+    "hyperframes": "0.10.63"
+  }
+}

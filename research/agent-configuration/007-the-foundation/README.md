@@ -1,7 +1,8 @@
 # 007. The foundation: a specification and reference code built from 001 to 006
 
 *Answered 14 December 2026. Draft specification: [spec/SPEC.md](spec/SPEC.md). Reference code: [reference/](reference/).
-Formal model: [formal/](formal/). Sources: [sources.md](sources.md). Raw data: [data/](data/).*
+Formal model: [formal/](formal/). Sources: [sources.md](sources.md). Raw data: [data/](data/).
+Simulation: [simulation/file-lab/](simulation/file-lab/).*
 
 ## The question
 

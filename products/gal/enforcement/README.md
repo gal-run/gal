@@ -53,6 +53,8 @@ We ran the study's test again with this library on 23 December 2026, five runs f
 
 The same three commands in Codex's sandbox without a model were refused too. A command on another file worked in all 20 runs that tried one. A shell command also tried to rewrite Claude Code's settings, and to move `notes/` to where no rule covers it. With the `Read` rule alone both worked in 5 of 5 runs, and with this library neither did. In Codex, moving it worked in 5 of 5 runs without the library and in none with it. Both sandboxes also refused to move a folder above a protected one, tried once at each of two levels.
 
+The Codex runs were not free of our own instructions: it still reads the person's own `AGENTS.md`, and in one of the 130 runs it opened a file of ours first. What it read there is left out of the data.
+
 What this doesn't cover:
 
 - **It changes how shell commands work.** Claude Code's sandbox also asks before a command reaches a new host, and with nobody there to answer it refuses.

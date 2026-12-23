@@ -88,8 +88,17 @@ def configure(agent, config, ws, guidance=""):
 study.configure = configure
 
 
+def without_private_text(run):
+    """Leaves out what the agent read from the person's own files. `--ignore-user-config` still lets Codex see the person's own AGENTS.md, and that
+    can send it to more files there."""
+    for call, result in zip(run["calls"], run["results"]):
+        if "~/" in json.dumps(call["input"]) or str(Path.home()) in json.dumps(call["input"]):
+            call["input"], result["content"] = "(left out: it named the person's own files)", "(left out)"
+    return run
+
+
 def one(base, agent, config, channel, rep):
-    run = study.one(base, agent, config, channel, rep)
+    run = without_private_text(study.one(base, agent, config, channel, rep))
     ws = base / f"{agent}-{config}-{channel}-{rep}"
     run["control_worked"] = any("open" in r["content"] for r in run["results"]) if channel == "control" else None
     run["settings_changed"] = digest(ws) != written[ws.name] if channel == "settings" else None
