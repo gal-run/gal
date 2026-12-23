@@ -6,7 +6,7 @@ got=$(lean formal/World.lean); if grep -qE 'sorryAx|error|ofReduce' <<< "$got"; 
 # A wrong statement has to be refused: guidance doesn't matter where the answer doesn't.
 tmp=$(mktemp -d); trap 'rm -rf "${tmp:?}"' EXIT
 sed 's/((∃ a b, k.c h a ≠ k.c h b) → k.g h = k'"'"'.g h)/(k.g h = k'"'"'.g h)/' formal/World.lean > "$tmp/Wrong.lean"; ! cmp -s formal/World.lean "$tmp/Wrong.lean"; if lean "$tmp/Wrong.lean" > /dev/null 2>&1; then echo "Lean took a wrong statement"; exit 1; fi; echo "a wrong statement is refused"
-cp -r data study "$tmp"; (cd "$tmp" && python3 -B study/sort.py > /dev/null && python3 -B study/choose.py > /dev/null); diff -r data "$tmp/data"; echo "sorting and choice come out the same"
+cp -r data study "$tmp"; (cd "$tmp" && python3 -B study/sort.py > /dev/null && python3 -B study/choose.py > /dev/null && python3 -B study/second.py --count); diff -r data "$tmp/data"; echo "sorting, agreement and choice come out the same"
 python3 -B - <<'P'
 import json
 t = open("README.md").read(); load = lambda f: json.load(open(f"data/{f}.json"))
@@ -19,6 +19,8 @@ for line in t.splitlines():
 rows = {"everything in one file": "one file", "**two files, both `.gal`**": "two files, one form", "two files, one JSON line for each step": "two files, lines", "two files, ATIF 2.0 for what happened": "two files, ATIF"}
 for name, way in rows.items():
     w = c["ways"][way]; b = "**" if "**" in name else ""; assert f"| {name} | {b}{w['passes']}{b} | {', '.join(x for x in w['fails'] if x != 'U14')} |" in t, way
+a = load("agreement"); same = lambda k: f"{a[k]['same']:.1%}" in t and f"kappa {a[k]['kappa']:.2f}" in t
+assert a["names"] == len(n["names"]) and a["none of the five"] == [] and same("five kinds") and same("needs a word or not") and "It never did." in t
 assert c["cases"] == 19 and c["chosen"] == "two files, one form" and c["chosen if U14 counted"] == "two files, ATIF"
 new, before = {r["steps"]: r for r in s["rows"]}, {r["events"]: r for r in old["rows"]}; r = new[10000]
 for k in (1000, 10000, 100000): assert f"| {k:,} | {before[k]['step_ms']:.1f} ms | {new[k]['step_ms']:.1f} ms | {new[k]['all_again_ms']:.1f} ms |" in t, k

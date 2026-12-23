@@ -26,6 +26,27 @@ fn variable(value: &str) -> Option<&str> {
     name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_').then_some(name)
 }
 
+/// An address can hold a key too: `https://me:key@a.org` and `?token=key`.
+fn address(url: &str) -> Result<(), String> {
+    let (before, asked) = url.split_once('?').unwrap_or((url, ""));
+    let place = before.split("://").nth(1).unwrap_or_default().split('/').next().unwrap_or_default();
+    if place.contains('@') { no_key("the password in its address", "") } else { asked.split('&').filter_map(|p| p.split_once('=')).try_for_each(|(name, _)| no_key(name, "")) }
+}
+
+/// Does a value with this name have to stay secret?
+fn secret(name: &str) -> bool {
+    let name = name.trim().to_ascii_lowercase();
+    let short = ["key", "pat", "pwd", "auth", "pass"];
+    ["token", "secret", "password", "passwd", "apikey", "credential", "cookie", "authorization", "bearer"].iter().any(|w| name.contains(w)) || name.split(|c: char| !c.is_ascii_alphanumeric()).any(|part| short.contains(&part))
+}
+
+/// A key belongs into no second file.
+fn no_key(name: &str, value: &str) -> Result<(), String> {
+    let why = format!("{name} looks like a key that stands in {FILE}, and gal doesn't copy a key. Write ${{NAME}} there, with the key in a variable of this name");
+    if value.contains("://") { address(value)? }
+    if secret(name) { Err(why) } else { Ok(()) }
+}
+
 fn codex(name: &str, server: &Value) -> Result<Value, String> {
     if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
         return Err("Codex allows only letters, digits, - and _ in the name of a server".into());
@@ -38,6 +59,13 @@ fn codex(name: &str, server: &Value) -> Result<Value, String> {
         "stdio" if server["command"].is_string() => {
             out.insert("command".into(), plain(&server["command"])?);
             if let Some(args) = server.get("args") {
+                // `--token x`, `--token=x`, `-e TOKEN=x` and `--header "Authorization: x"`
+                let mut before = "";
+                for arg in args.as_array().into_iter().flatten().filter_map(Value::as_str) {
+                    let (name, value) = arg.split_once(['=', ':']).unwrap_or((if arg.starts_with('-') { "" } else { before }, arg));
+                    no_key(name, if value.starts_with("//") { arg } else { value })?;
+                    before = arg;
+                }
                 out.insert("args".into(), plain(args)?);
             }
             let (from, fixed): (Vec<_>, Vec<_>) = object("env").partition(|(k, v)| variable(v) == Some(k.as_str()));
@@ -45,10 +73,12 @@ fn codex(name: &str, server: &Value) -> Result<Value, String> {
                 out.insert("env_vars".into(), from.iter().map(|(k, _)| json!(k)).collect());
             }
             if !fixed.is_empty() {
+                fixed.iter().filter(|(_, v)| !v.contains("${")).try_for_each(|(k, v)| no_key(k, v))?;
                 out.insert("env".into(), plain(&fixed.into_iter().map(|(k, v)| (k.clone(), json!(v))).collect())?);
             }
         }
         "http" | "streamable-http" if server["url"].is_string() => {
+            no_key("", server["url"].as_str().unwrap_or_default())?;
             out.insert("url".into(), plain(&server["url"])?);
             let (mut fixed, mut from) = (Map::new(), Map::new());
             for (key, value) in object("headers") {
@@ -57,9 +87,8 @@ fn codex(name: &str, server: &Value) -> Result<Value, String> {
                     out.insert("bearer_token_env_var".into(), json!(name));
                 } else if let Some(name) = variable(value) {
                     from.insert(key.clone(), json!(name));
-                } else if key.eq_ignore_ascii_case("authorization") {
-                    return Err(format!("its key stands in {FILE}, and gal doesn't copy a key. Write ${{NAME}} there, with the key in a variable of this name"));
                 } else {
+                    no_key(key, value)?;
                     fixed.insert(key.clone(), plain(&json!(value))?);
                 }
             }
@@ -69,7 +98,7 @@ fn codex(name: &str, server: &Value) -> Result<Value, String> {
                 }
             }
         }
-        kind => return Err(format!("Codex has no servers of the type {kind}")),
+        kind => return Err(format!("Codex has no servers of the type {}", kind)),
     }
     Ok(out.into())
 }

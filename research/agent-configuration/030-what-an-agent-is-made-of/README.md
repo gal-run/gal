@@ -22,7 +22,9 @@ We took every field name from ten published schemas: 2,152 fields with 1,021 dif
 | worked out | 116 | `state`, `memory`, `total_cost_usd`, `tokens_after` | nowhere. It can be computed again |
 | label | 232 | `session_id`, `title`, `icon_url` | nowhere, or beside the rest. It decides nothing |
 
-No name needed a sixth kind. One person sorted, with the patterns in [study/sort.py](study/sort.py), and somebody else can disagree about single names. All of them are in [data/fields.json](data/fields.json).
+No name needed a sixth kind. An AI agent, Claude Opus 5.6, sorted them with the patterns in [study/sort.py](study/sort.py), and no person has checked every name. All of them are in [data/fields.json](data/fields.json).
+
+**A second sorter found no name outside the five kinds, and often chose another one of them.** GPT-6.3 Astra sorted all names again without knowing our answer, and could say "none of these" ([amendment 2](AMENDMENT-2.md)). It never did. It gave 64.5% of the names the same kind (Cohen's kappa 0.55). On whether a name needs a word in the form at all, it agreed in 74.2% (kappa 0.49). We had expected at least 0.6 for both. So the five kinds are enough, and the numbers in the table are one sorter's opinion. The most frequent difference is in 59 names such as `success`, `cost` or `input_tokens`: we said that they tell what happened, and the second sorter that they can be computed. The answers are in [data/second.json](data/second.json).
 
 The founder's seven words fit in as well: guidance and controls are rules, a query is an event, the transcript is all events together, and context, session and memory are worked out. What the seven left out is the world.
 
@@ -55,7 +57,7 @@ Four ways were put through the same use cases, with real files, real git and pro
 
 **One file is out.** An editor that saves an old copy drops steps (U4). The file that the agent writes its notes into would hold its own rules (U5). A password in a command gets into git (U8).
 
-**ATIF is a good format for another purpose.** The Agent Trajectory Interchange Format of Harbor and Google is made for "benchmark evaluation, debugging, visualization, Supervised Fine-Tuning (SFT), and Reinforcement Learning (RL)". It can hold everything that our rules ask for, which we hadn't expected: all 4,000 histories came back the same from its own fields. But a rule in GAL knows none of its words, so a person needs a table between what happened and what they write (E4). For 10,000 steps its file is 4.3 times as large and takes 2.6 times as long to read.
+**ATIF is a good format for another purpose.** The Agent Trajectory Interchange Format of Harbor and Google is made for "benchmark evaluation, debugging, visualization, Supervised Fine-Tuning (SFT), and Reinforcement Learning (RL)". It can hold everything that our rules ask for, which we hadn't expected: all 4,000 histories came back the same from its own fields. But a rule in GAL knows none of its words, so a person needs a table between what happened and what they write (E4). For 10,000 steps its file is 4.3 times as large and takes 2.5 times as long to read.
 
 **Three ways are equal at 18, and the rule for that case decides:** the one with fewer forms to read. With `.gal` the rules and what happened are one form:
 
@@ -79,16 +81,16 @@ Reading everything again at each step gets slower with every step. It isn't need
 
 | Steps so far | One step, before | One step, now | Everything again, after a rule changed |
 |---|---|---|---|
-| 1,000 | 2.0 ms | 1.8 ms | 2.5 ms |
-| 10,000 | 6.5 ms | 1.8 ms | 9.1 ms |
-| 100,000 | 51.2 ms | 1.9 ms | 76.1 ms |
+| 1,000 | 2.0 ms | 1.8 ms | 2.6 ms |
+| 10,000 | 6.5 ms | 1.9 ms | 9.2 ms |
+| 100,000 | 51.2 ms | 1.9 ms | 77.1 ms |
 
-Starting any program on this computer takes 0.5 ms of that. Only reading 10,000 steps takes:
+Starting any program on this computer takes 0.6 ms of that. Only reading 10,000 steps takes:
 
 | Form | Reader | Time | Size |
 |---|---|---|---|
 | `.gal` | small, for steps only | 1.6 ms | 0.90 MB |
-| `.gal` | for all of TOML | 13.6 ms | 0.90 MB |
+| `.gal` | for all of TOML | 13.2 ms | 0.90 MB |
 | JSON lines | JSON | 1.2 ms | 0.81 MB |
 | ATIF 2.0 | JSON, only the fields that we need | 4.1 ms | 3.84 MB |
 
@@ -115,7 +117,7 @@ The small reader knows only what GAL writes itself, one word on each line. The f
 
 ## What this doesn't show
 
-- One person sorted the names, and the ten systems are the ones that publish a schema.
+- Two language models sorted the names, and they often chose different kinds. Only the names were compared, without their documentation. The ten systems are the ones that publish a schema.
 - The list isn't the whole conversation. It holds what rules can ask for. The agent keeps the rest itself.
 - The proofs are about the theory. The product is compared with them in 4,000 cases, and isn't proved itself.
 - An agent that may run any command can also change the files in its person's home folder. A sandbox is the wall against that.

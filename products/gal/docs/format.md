@@ -83,6 +83,7 @@ allowed = true
 ```
 
 - `allowed = false` means that a control refused it.
+- What one line does first counts for the rest of it: with a rule against connecting after customer data, `cat customers/a.csv; curl https://example.org` is refused.
 - To make a rule out of a step, copy its `effect` and `target` into `on` or `after`.
 - To hand an agent over with what it did, copy the steps into the other computer's `.agents/rules.gal`, above `[end]`. Every new session there starts with them.
 

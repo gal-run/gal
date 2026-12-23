@@ -1000,7 +1000,7 @@ fn told(name: &str, items: &[Item], plans: &[Plan], changed: &[&Change], dry: bo
     if !rows.is_empty() {
         out += &(table::table("Written once", &rows, &agents, usize::MAX, colour) + "\n");
     }
-    let whys: Vec<String> = rows.iter().flat_map(|row| agents.iter().filter_map(|a| Some(format!("  {}, {}: {}\n", a.name, table::clean(&row.name), row.agents[&a.id].why.as_ref()?)))).collect();
+    let whys: Vec<String> = rows.iter().flat_map(|row| agents.iter().filter_map(|a| Some(format!("  {}, {}: {}\n", a.name, table::clean(&row.name), table::clean(row.agents[&a.id].why.as_ref()?))))).collect();
     if !whys.is_empty() {
         out += &format!("What doesn't arrive, or not fully\n{}\n", whys.concat());
     }

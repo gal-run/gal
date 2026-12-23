@@ -1,0 +1,41 @@
+{
+ "names": 1021,
+ "five kinds": {
+  "same": 0.6454,
+  "kappa": 0.546
+ },
+ "needs a word or not": {
+  "same": 0.7424,
+  "kappa": 0.489
+ },
+ "second sorter": {
+  "rule": 295,
+  "label": 259,
+  "event": 179,
+  "worked out": 157,
+  "given": 131
+ },
+ "none of the five": [],
+ "differ": {
+  "event here, worked out there": 59,
+  "event here, label there": 41,
+  "rule here, given there": 39,
+  "label here, rule there": 25,
+  "label here, event there": 21,
+  "event here, rule there": 20,
+  "rule here, label there": 20,
+  "event here, given there": 19,
+  "given here, label there": 16,
+  "worked out here, label there": 15,
+  "label here, worked out there": 12,
+  "given here, rule there": 11,
+  "rule here, event there": 11,
+  "worked out here, event there": 10,
+  "worked out here, given there": 9,
+  "given here, worked out there": 9,
+  "worked out here, rule there": 8,
+  "label here, given there": 7,
+  "given here, event there": 7,
+  "rule here, worked out there": 3
+ }
+}

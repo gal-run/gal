@@ -22,6 +22,10 @@ use std::time::{Duration, Instant, SystemTime};
 pub const PROGRAMS: &str = ".agents/programs";
 /// A text that the agent itself keeps up. `say = { program = "memory" }` brings it into every session. Codex can't write in `.agents`, so it lies beside AGENTS.md.
 pub const MEMORY: &str = "MEMORY.md";
+/// In more folders than this no line is followed.
+const MANY: usize = 32;
+/// If a `*` stands for more files than this, the whole folder counts.
+const FILES: usize = 1_000;
 /// Claude Code cuts what a program adds after 10,000 characters.
 const MOST: usize = 9_000;
 
@@ -169,7 +173,16 @@ impl<'a> Moment<'a> {
             }
         };
         ask(&self.known(false, &self.states), None);
-        events.iter().flat_map(seen_as).for_each(|e| ask(&on, Some(&e)));
+        // The parts of an action come one after the other, and `cat customers/a; curl https://a.org` reads before it connects. For
+        // `just`, the last action is the one before all of this, so what was known then counts as well.
+        let mut states = self.states.clone();
+        for event in &events {
+            for e in seen_as(event) {
+                ask(&on, Some(&e));
+                ask(&self.known(true, &states), Some(&e));
+            }
+            states = form::go_on(&self.items, &states, [&Event { allowed: true, ..event.clone() }]);
+        }
         if decision > Decision::Allow {
             let mut why = vec![format!("A rule of this project decides this ({}): {rule}", form::FILE)];
             why.extend(self.texts_on(&events));
@@ -276,16 +289,12 @@ impl<'a> Moment<'a> {
         // What belongs to an action comes before it.
         let parts = match tool {
             _ if effect == "run" => self.in_line(text("command").unwrap_or_default()),
-            "Grep" => self.searched(Path::new(path.unwrap_or_default())).into_iter().map(|f| ("read", f)).collect(),
+            "Grep" => self.below(Path::new(path.unwrap_or_default()), "read").into_iter().map(|f| ("read", f)).collect(),
             _ => Vec::new(),
         };
-        let mut all: Vec<Event> = Vec::new();
-        for (effect, target) in parts {
-            let part = Event { part: true, ..event(effect, target) };
-            if !all.contains(&part) {
-                all.push(part);
-            }
-        }
+        let mut seen = BTreeSet::new();
+        let new = parts.into_iter().filter(|part| seen.insert(part.clone()));
+        let mut all: Vec<Event> = new.map(|(effect, target)| Event { part: true, ..event(effect, target) }).collect();
         // Without a place that is certain, the event has none, and then each restriction that names one counts.
         let target = match (path, text("url"), text("skill")) {
             _ if effect == "run" => text("command").map(|c| c.trim().into()),
@@ -297,39 +306,74 @@ impl<'a> Moment<'a> {
         Ok(all)
     }
 
-    /// The single commands in a line, and before them the files and addresses that they read, change and open.
+    /// The single commands in a line, each after the files and addresses that it reads, changes and opens.
     fn in_line(&self, line: &str) -> Vec<(&'static str, Option<String>)> {
+        let read = shell::read(line);
+        let folders = read.folders(real(&self.at("")), |from, word| self.files(from, word).unwrap_or_default().iter().map(|f| real(f)).filter(|f| f.is_dir()).collect());
+        let every: BTreeSet<&PathBuf> = folders.iter().flatten().collect();
         // The whole line first, because a text in it can be a program that opens a file.
-        let mut all: Vec<_> = self.named(line, Path::new(""), false).into_iter().map(|f| ("read", Some(f))).collect();
-        let (commands, mut folder) = (shell::commands(line), PathBuf::new());
-        for one in &commands {
-            folder.extend(one.goes_to());
-            all.extend(self.named(&one.text(), &folder, false).into_iter().map(|f| ("read", Some(f))));
-            if one.searches() {
-                let mut places: Vec<PathBuf> = one.words.iter().skip(1).map(|w| folder.join(w)).filter(|f| self.at(f).exists()).collect();
-                places.extend(places.is_empty().then(|| folder.clone()));
-                all.extend(places.iter().flat_map(|f| self.searched(f)).map(|f| ("read", f)));
-            }
-            all.extend(self.named(&one.changes().join(" "), &folder, true).into_iter().map(|f| ("write", Some(f))));
-            all.extend(one.addresses().into_iter().map(|a| ("connect", host(a))));
+        let signs = |c: char| c.is_whitespace() || ";|&<>()'\"`=,@:".contains(c);
+        let words = line.split_whitespace().chain(read.commands.iter().flat_map(|one| one.words.iter().map(String::as_str)));
+        let words: BTreeSet<&str> = words.flat_map(|w| std::iter::once(w).chain(w.split(signs))).filter(|w| !w.is_empty() && !w.starts_with('-')).collect();
+        let (mut named, mut wide) = (Vec::new(), Vec::new());
+        for (folder, word) in every.iter().take(MANY).flat_map(|f| words.iter().map(move |w| (f, w))) {
+            self.files(folder, word).map_or_else(|f| wide.push(f), |f| named.extend(f));
         }
-        let texts = commands.iter().map(shell::Single::text).filter(|t| !t.is_empty() && t != line.trim());
-        all.extend(texts.map(|t| ("run", Some(t))));
+        let wide = wide.iter().flat_map(|f| self.below(f, "read"));
+        let mut all: Vec<_> = self.named(named, false).into_iter().map(Some).chain(wide).map(|f| ("read", f)).collect();
+        for (one, folders) in read.commands.iter().zip(&folders) {
+            let of = |words: &[&str]| -> Vec<PathBuf> { folders.iter().take(MANY).flat_map(|f| words.iter().flat_map(|w| self.files(f, w).unwrap_or_else(|f| vec![f]))).collect() };
+            all.extend(of(&one.searches()).iter().filter(|f| f.exists()).flat_map(|f| self.below(f, "read")).map(|f| ("read", f)));
+            let changes = one.changes();
+            let files = of(&changes.iter().map(String::as_str).collect::<Vec<_>>());
+            all.extend(files.iter().filter(|f| f.is_dir()).flat_map(|f| self.below(f, "write")).map(|f| ("write", f)));
+            all.extend(self.named(files, true).into_iter().map(|f| ("write", Some(f))));
+            all.extend(changes.iter().any(|w| self.hides(w)).then_some(("write", None)));
+            all.extend(one.addresses().iter().map(|a| ("connect", host(a))));
+            all.extend(one.texts().into_iter().filter(|t| !t.is_empty() && t != line.trim()).map(|t| ("run", Some(t))));
+        }
+        // What isn't understood can be anything.
+        all.extend(["read", "write", "connect", "run"].into_iter().filter(|_| read.lost || every.len() > MANY).map(|effect| (effect, None)));
         all
+    }
+
+    /// What a word of a command can name in this folder. The shell fills in `~`, `{a,b}` and `*`. If that is too much, the folder with all of it.
+    fn files(&self, folder: &Path, word: &str) -> Result<Vec<PathBuf>, PathBuf> {
+        let signs = ['*', '?', '[', '{'];
+        let whole = || self.at(folder.join(filled(word))).components().take_while(|c| !c.as_os_str().to_string_lossy().contains(signs)).collect::<PathBuf>();
+        // A long text in quotes can look like `{a,b}` and is none.
+        let all = if word.contains(['"', ':', ' ']) { vec![word.to_string()] } else { shell::braces(word).ok_or_else(whole)? };
+        let mut out = Vec::new();
+        for path in all.iter().map(|w| self.at(folder.join(filled(w)))) {
+            if word.contains(signs) {
+                out.extend(expanded(&path));
+            }
+            out.push(path);
+        }
+        if out.len() > FILES { Err(whole()) } else { Ok(out) }
+    }
+
+    /// Does a variable hide which file of the project this word names?
+    fn hides(&self, word: &str) -> bool {
+        let word = filled(word);
+        let Some((before, _)) = word.split_once('$') else { return false };
+        let known = real(&self.at(&before[..before.rfind('/').map_or(0, |n| n + 1)]));
+        word.contains("..") || self.root.starts_with(&known) || known.starts_with(&self.root)
     }
 
     fn at(&self, path: impl AsRef<Path>) -> PathBuf {
         Path::new(self.call["cwd"].as_str().unwrap_or_default()).join(path)
     }
 
-    /// What a search reads: the file, or the folder with every place in it that an item names. Nobody knows which files it will show.
-    fn searched(&self, path: &Path) -> Vec<Option<String>> {
+    /// What an action reaches that is about a whole folder, such as a search: the file, or the folder with every place in it that an item names for this effect.
+    /// Nobody knows which files it will open.
+    fn below(&self, path: &Path, effect: &str) -> Vec<Option<String>> {
         let found = real(&self.at(path));
         if found.is_file() {
             return vec![Some(self.seen(path))];
         }
         let folder = if self.root.starts_with(&found) { String::new() } else { self.seen(path) + "/" };
-        let named = self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == "read")).filter_map(|(_, p)| p.get("target")?.as_str());
+        let named = self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
         let meets = |p: &String| p.starts_with(&folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]));
         let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));
         inside.chain((!folder.is_empty()).then(|| Some(format!("{folder}*")))).collect()
@@ -344,26 +388,22 @@ impl<'a> Moment<'a> {
         }
     }
 
-    /// The files and folders of the project that a command in this folder names, with those that it would make if `new`. Codex opens files with commands, and
-    /// any agent can. A command can also open a file without naming it.
-    fn named(&self, command: &str, folder: &Path, new: bool) -> Vec<String> {
-        let words = command.split(|c: char| c.is_whitespace() || ";|&<>()'\"`=,".contains(c)).filter(|w| !w.is_empty() && !w.starts_with('-'));
-        let home = std::env::var("HOME").unwrap_or_default();
-        let at_home = |w: &str| ["~/", "$HOME/", "${HOME}/"].iter().find_map(|h| w.strip_prefix(h)).map_or(w.to_string(), |rest| format!("{home}/{rest}"));
-        let mut out = Vec::new();
-        for word in &words.map(at_home).collect::<BTreeSet<String>>() {
-            let path = self.at(folder.join(word));
+    /// Those of the paths that are files and folders of the project, with those that aren't there yet if `new`. Codex opens files with commands, and any agent
+    /// can. A command can also open a file without naming it.
+    fn named(&self, paths: Vec<PathBuf>, new: bool) -> Vec<String> {
+        let mut out = BTreeSet::new();
+        for path in paths {
             let found = match path.metadata() {
                 Ok(m) if m.is_dir() => format!("{}/*", self.seen(&path)),
                 Ok(_) => self.seen(&path),
-                Err(_) if (new || word.contains(['*', '?'])) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
+                Err(_) if (new || path.to_string_lossy().contains(['*', '?'])) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
                 Err(_) => continue,
             };
-            if !found.starts_with("../") && !found.starts_with("/*") && !out.contains(&found) {
-                out.push(found);
+            if !found.starts_with("../") && !found.starts_with("/*") {
+                out.insert(found);
             }
         }
-        out
+        out.into_iter().collect()
     }
 
     /// The action with its text changed.
@@ -494,6 +534,29 @@ fn end_of(text: &str) -> String {
 fn patched(patch: &str) -> Vec<String> {
     let heads = ["*** Add File: ", "*** Update File: ", "*** Delete File: ", "*** Move to: "];
     patch.lines().filter_map(|l| heads.iter().find_map(|h| l.trim_start().strip_prefix(h))).map(|f| f.trim().to_string()).collect()
+}
+
+/// A word of a command with the two folders that everybody knows.
+fn filled(word: &str) -> String {
+    let home = std::env::var("HOME").unwrap_or_default();
+    let known = [("~/", home.as_str()), ("$HOME/", &home), ("${HOME}/", &home), ("$PWD/", "."), ("${PWD}/", ".")];
+    known.iter().find_map(|(name, folder)| Some(format!("{folder}/{}", word.strip_prefix(name)?))).unwrap_or(word.into())
+}
+
+/// The files that are there for a path with `*`. As in the shell, a name with a dot at its start has to be written with it.
+fn expanded(path: &Path) -> Vec<PathBuf> {
+    let mut all = vec![PathBuf::new()];
+    for part in path.components() {
+        let name = part.as_os_str().to_string_lossy();
+        if name.contains(['*', '?', '[']) {
+            let inside = all.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path());
+            let fit = inside.filter(|f| f.file_name().map(|n| n.to_string_lossy()).is_some_and(|n| (name.starts_with('.') || !n.starts_with('.')) && form::fits(&name, &n)));
+            all = fit.take(FILES + 1).collect();
+        } else {
+            all.iter_mut().for_each(|f| f.push(part));
+        }
+    }
+    all
 }
 
 /// The name in an address that every program reads in the same way, or none.

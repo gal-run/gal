@@ -44,7 +44,7 @@ Then three things are different:
 `gal apply` also takes over two things that need no `rules.gal`:
 
 - **Your skills** in `.agents/skills` arrive at Claude Code, and Codex shows its model what they are for.
-- **Your tool servers** in `.mcp.json` arrive at Codex. Write a key there as `${NAME}`: each computer then takes it from its own variables, and `gal` never copies one. Codex starts these servers as soon as you trust the project, without asking about each.
+- **Your tool servers** in `.mcp.json` arrive at Codex. Write a key there as `${NAME}`: each computer then takes it from its own variables, and `gal` never copies one. A server with a key in the file itself doesn't go to Codex, and `gal apply` says what to write. Codex starts these servers as soon as you trust the project, without asking about each.
 
 ## What doesn't arrive
 
