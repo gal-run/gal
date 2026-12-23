@@ -23,11 +23,13 @@ This paper is about that step. Our claim is that **a configuration that is writt
 
 ## 2. A model of agent configuration
 
-An agent is a model inside a harness. A person who configures it changes neither the model's weights nor the harness's code, but writes files and settings that the harness reads. We call these inputs $c$ the *configuration*. For a task $t$,
+An agent is a model inside a harness. We build on two earlier studies. The [first](../001-what-is-it-called/) asked what people write for an agent, and what to call it. *Agent configuration* is everything that a person or an organization writes, outside the model's weights and the harness's code, that changes what an agent reads, what it can do or what it may do. It has two halves. The model reads the *guidance*, such as instruction files and skills. The harness enforces the *controls*, such as permissions, hooks and a sandbox. The [second](../002-what-are-the-parts/) sorted the 19 kinds of mechanism that makers document. Each does one or more of nine things to the agent, and reaches it in one of five ways.
+
+Let $c$ be the configuration. For a task $t$,
 
 $$\mathit{result}(c,t) \;=\; \mathit{control}_{c}\bigl(\,\mathit{model}(\mathit{received}(c),\,t)\,\bigr).$$
 
-The configuration appears twice. Inside, it is the text that the model receives. Outside, it is what the harness permits, whatever the model proposes. This gives three separate questions. Does the text arrive (*received*)? Does the model act on it (*model*)? Does a rule hold against the model (*control*)? This paper answers the first. Figure 1 shows where it stands between the others.
+The configuration appears twice, once for each half. Inside is the guidance: the text that the model receives. Outside are the controls: what the harness permits, whatever the model proposes. This gives three separate questions. Does the text arrive (*received*)? Does the model act on it (*model*)? Does a rule hold against the model (*control*)? This paper answers the first. Figure 1 shows where it stands between the others.
 
 ![**Figure 1.** From a written file to an agent that acts on it. This paper measures the two steps in the middle. Percentages are of the 656 projects with an `AGENTS.md`.](figures/steps-wide.svg)
 
@@ -221,7 +223,7 @@ People now maintain instructions for coding agents as they maintain code. We fou
 
 ## Data, code and use of AI
 
-The scripts, codebooks, counts and proofs are in the [public repository](../), in the studies [004](../004-what-is-portable/) (RQ1), [008](../008-behavioral-conformance/) and [009](../009-configuration-equivalence/) (RQ2), [014](../014-how-does-it-reach-everyone/) (RQ3 and the reports), [010](../010-configuration-effectiveness/) (the software task), [020](../020-what-is-a-configuration-worth/) (the limit), [015](../015-how-should-a-person-meet-it/) and [018](../018-better-than-the-labs/) (RQ5) and [019](../019-what-is-possible/) (the propositions). `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published. AI agents from two of the makers studied here wrote the code, collected the data and drafted this text under the direction of a person, who is responsible for it.
+The scripts, codebooks, counts and proofs are in the [public repository](../), in the studies [001](../001-what-is-it-called/) and [002](../002-what-are-the-parts/) (the definition), [004](../004-what-is-portable/) (RQ1), [008](../008-behavioral-conformance/) and [009](../009-configuration-equivalence/) (RQ2), [014](../014-how-does-it-reach-everyone/) (RQ3 and the reports), [010](../010-configuration-effectiveness/) (the software task), [020](../020-what-is-a-configuration-worth/) (the limit), [015](../015-how-should-a-person-meet-it/) and [018](../018-better-than-the-labs/) (RQ5) and [019](../019-what-is-possible/) (the propositions). `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published. AI agents from two of the makers studied here wrote the code, collected the data and drafted this text under the direction of a person, who is responsible for it.
 
 ## References
 
@@ -264,14 +266,42 @@ What is wanted can be recovered from what was kept exactly when what was kept te
 
 The same law answers other questions about configuration. One project can serve all agents exactly when no two of them read the same place and should get different text. An edit can be undone from its result exactly when it never makes two projects equal, and always if the old state is kept. The [file with the proofs](../019-what-is-possible/formal/Possible.lean) has 21 theorems. The [limit](../020-what-is-a-configuration-worth/formal/Limit.lean) has six more: for a finite set of decisions, an agent is right about at most as many of them as there are different things that it can receive. Neither file has placeholders or added axioms.
 
-## Appendix B. Questions that readers asked
+## Appendix B. What configuration is, and what is possible
 
-While this work was under way we collected 25 practical questions, registered them before measuring and answered them in [study 014](../014-how-does-it-reach-everyone/). Table 4 gives the short answers. Several concern whether a rule holds, which this paper leaves to later work.
+This paper asks whether configuration arrives. The studies before it asked what it is, and one beside it asked which wishes can come true. Table 4 gives their answers. Each question links to its study.
 
-**Table 4.** Practical questions about agent configuration and what we found. *J* marks a judgement.
+**Table 4.** What agent configuration is, and which wishes about it are possible.
 
 | Question | Answer |
 |---|---|
+| **What it is** | |
+| [What should it be called?](../001-what-is-it-called/) | *Agent configuration*. Of nine names, it covers both halves, belongs to no maker and is the one that research uses. More makers say *customization*: 11 of 27, against 5. |
+| [What are its parts?](../002-what-are-the-parts/) | Nine effects on the agent and five triggers. What makers call a rule, a skill or a hook is a combination of these. |
+| [What happens when several parts apply?](../003-how-do-the-parts-compose/) | Either the strictest wins, or the highest in rank. In the first case an added item can only make a rule stricter. In the second it can weaken it. Texts are joined, and the model settles their conflicts. |
+| [What moves to another agent?](../004-what-is-portable/) | What has a standard: instruction files, skills and tool servers. Hooks and permission rules don't move. |
+| [Who sets the standards?](../005-who-standardizes-what/) | The Agentic AI Foundation keeps `AGENTS.md`, Agent Skills and MCP, and 26 of 27 agents support each. For hooks and permission rules there are only proposals. None of the 27 supports one. |
+| [Is one standard for everything needed?](../006-what-must-a-standard-guarantee/) | Not inside one agent. For a rule that is written once and holds in every agent, yes. It has to name effects, such as reading a file, and not tools. |
+| [How do the files change?](../011-configuration-evolution/) | They grow: 62 of 77 histories ended with a longer file. At the median, 79% of the first version's lines were still there. |
+| [When can a file go?](../012-minimal-configuration/) | When no agent tells the difference, now or after a change that one is prepared for. A file that nobody reads today can be the one that is needed tomorrow. |
+| **What people wish for** ([proofs](../019-what-is-possible/)) | |
+| To write once and share it with every agent | Possible exactly when no two agents read the same place and should get different text. Always, when all should get the same. |
+| To see clearly what an agent received | Never from the files alone. Always with a receipt from the agent itself. |
+| To change it, and to go back | Possible when the old state is kept. |
+| To move to another agent and lose nothing | Only when the new agent can receive everything that the old one did. No tool can repair this. It can say what is lost. |
+| To be certain that a change helped | Not before every task was tried. One can make it likely. |
+| To leave out what isn't needed | Possible, for the changes that one names first. |
+| To keep a tool simple | It has to keep three things: what was meant, what arrived and what was there before. With them it can say whether the text arrived, what to send again and what to go back to. |
+| To know what stays true for agents that don't exist yet | The law of Appendix A and the limit $P$: their proofs assume nothing about the agent. What agents read can change with every version. |
+
+## Appendix C. Practical questions
+
+While this work was under way we collected 25 practical questions, registered them before measuring and answered them in [study 014](../014-how-does-it-reach-everyone/). The last part of Table 5 says why our program is built as it is. Several answers concern whether a rule holds, which this paper leaves to later work. Questions about our own business aren't included.
+
+**Table 5.** Practical questions about agent configuration and what we found. *J* marks a judgement.
+
+| Question | Answer |
+|---|---|
+| **Who needs it, and how it reaches them** | |
 | Does configuration need its own Git hosting? | No. The same commit gave the same report from a clone, a plain folder and without a network. |
 | Do a company's managed settings conflict with files in the project? | They can. One setting switches the project's rules off. They can also carry the same rule. |
 | Is distribution needed with one provider? | Hardly. Its own settings and plugins do it. |
@@ -279,6 +309,7 @@ While this work was under way we collected 25 practical questions, registered th
 | Should a tool have managed settings of its own? | No. It should write into those of each maker. |
 | Is there more to it than one company's need? | *J.* Copying files is easy to imitate. Tested answers per agent and version take continued work. |
 | What problem do people have? | Not loaded, then not enforced (Figure 6). |
+| Who has it most? | Teams with several agents. In 24.3% of projects, two agents together lose something. |
 | Do people prefer to run it themselves? | Both sell. At five listed companies the hosted version earns 31 to 72% of revenue. |
 | What do compliance rules ask? | A written baseline, approved changes, a check of what is set, and records. None that we read names coding agents. |
 | Which features are missing? | A check that files, hooks and skills load. |
@@ -297,3 +328,12 @@ While this work was under way we collected 25 practical questions, registered th
 | What does it cost? | The largest instruction file takes about 1,800 tokens at the median and 6,000 at the 90th percentile. |
 | Does it age when the model changes? | We haven't measured it. |
 | What if the service that delivers it is down, or a customer leaves? | A file in the project stays. A hosted service must also hand over the history. |
+| **Why our program is built as it is** | |
+| [Which commands does it need?](../015-how-should-a-person-meet-it/) | Two. `gal scan` shows what arrives and how to fix the rest. `gal send` shows it to a team. No result asks for a third. |
+| [Why these names?](../017-which-words-and-colours/) | The 27 agents share no word for either. No single typing slip turns one command into another, which is proved. |
+| [Why a command?](../016-what-should-it-be-built-with/) | *J.* It reads the files where they are, runs in a pipeline and serves every agent. A web page can't read them, and an extension serves one editor. |
+| [Why Rust?](../016-what-should-it-be-built-with/) | One file of 0.6 MB reads 5,000 files in 9.4 ms. Go takes 12.3 ms, and JavaScript 37.8 ms with a file of 126 MB. Both would do. |
+| [Does the service need a database?](../016-what-should-it-be-built-with/) | Not for a team. With files, the list of 1,000 projects takes 41 ms while 16 people ask at once, and 200 hard stops lost no report. |
+| [Why Next.js for the web app?](../016-what-should-it-be-built-with/) | It meets the needs. A Go template shows the same page with a twentieth of the memory, so this part would be the first to rebuild. |
+| [Why these colours?](../017-which-words-and-colours/) | Coloured words were hard to read in 8 of 8 terminals, so only a dot is coloured. In the web app, *yes*, *partly* and *no* were too alike for people with a colour blindness, and two of them changed. |
+| [Is it better than the makers' programs?](../018-better-than-the-labs/) | At finding text that never arrives (Section 8). We looked at eight other jobs. None passed our test for building it. |

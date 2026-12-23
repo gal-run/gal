@@ -91,7 +91,10 @@ def table(lines: list[str], caption: str) -> str:
     wide = max(sum(map(len, row)) for row in seen) > 90
     # a column of numbers or short words takes the width it needs; the others share the line
     longest = [max(len(row[i]) for row in seen) for i in range(len(numbers))]
-    columns = "".join("r" if n else "l" if size < (30 if wide else 17) else r">{\raggedright\arraybackslash}X" for n, size in zip(numbers, longest))
+    free = [size for n, size in zip(numbers, longest) if not n and size >= (30 if wide else 17)]
+    # two columns that share the line do it by what they hold
+    share = lambda size: min(max(2 * size / sum(free), .7), 1.3) if len(free) == 2 else 1
+    columns = "".join("r" if n else "l" if size < (30 if wide else 17) else rf">{{\hsize={share(size):.2f}\hsize\raggedright\arraybackslash}}X" for n, size in zip(numbers, longest))
     env = ("tabularx", r"{\linewidth}") if "X" in columns else ("tabular", "")
     body = [" & ".join(map(inline, row)) + r" \\" for row in (rows[0], *rows[2:])]
     star = "*" if wide else ""
