@@ -18,5 +18,7 @@ for v, r in a["real"].items():
 p = [r["percent"] for r in a["real"].values()]; assert p == sorted(p) and a["left out"] == 0
 x = a["4.5 against 5.6"]; assert f"{x['only 5.6 right']} were right only with 5.6 and {x['only 4.5 right']} only with 4.5 (exact McNemar test, p = {x['exact McNemar p']})" in t
 for w in (f"{s['median characters']:,.0f} characters", f"{s['median bits compressed']:,.0f} bits, {100 * s['median bits compressed'] / s['median bits as written']:.0f}% of its size", f"{s['smallest energy to erase a full context, J']} J", f"{s['prompt over full context']} times", f"{s['years to the limit, doubling every 2.29 and 2.6 years'][0]} to {s['years to the limit, doubling every 2.29 and 2.6 years'][1]}"): assert w in t, w
+import sys; sys.path.insert(0, "study"); import predict
+p, low, high = predict.next_one(list(a["real"].values())); assert f"gets {p}% of the same 694 real decisions right (95% interval {low}% to {high}%)" in t and json.load(open("data/next.json"))["from"] == low
 print("numbers checked")
 P

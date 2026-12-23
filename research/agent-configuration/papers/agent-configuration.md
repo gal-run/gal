@@ -4,7 +4,7 @@ Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026
 
 ## Abstract
 
-The makers of coding agents let people write down how an agent should work: in rules, skills, hooks, permissions, tool servers and settings. They treat each of these as a different thing. We show that the difference isn't in the thing. We assume only that a model knows nothing but what it receives, and that its answer does nothing by itself. Then every configuration is two functions: *guidance*, which makes what goes into the model, and *controls*, which decide what comes of its answer. They are the two ends of one question to the model, and no observation can show a third. This holds for a single bit, for any number of agents and for models that nobody has built. It follows that an agent from which $m$ bits of a decision are missing gets it right at most with the chance $P = 2^{-m}$, and three models that we measured sit on this limit. One form with two halves and five words holds all 549 documented fields with which two makers let people change an agent. In 24.3% of the public projects with instructions, a team that uses both agents loses some of them, mostly without a message. All 164 theorems are checked by machine, and every study behind this paper is printed in it.
+The makers of coding agents let people write down how an agent should work: in rules, skills, hooks, permissions, tool servers and settings. They treat each of these as a different thing. We show that the difference isn't in the thing. We assume only that at each moment an agent asks its model one question. Then every configuration is two functions: *guidance*, which makes the question, and *controls*, which decide what follows from the answer. No observation can show a third. This holds for a single bit, for any number of agents and for models that nobody has built. It follows that an agent from which $m$ bits of a decision are missing gets it right at most with the chance $P = 2^{-m}$, and three models that we measured sit on this limit. One form with two halves and five words holds all 549 documented fields with which two makers let people change an agent. In 24.3% of the public projects with instructions, a team that uses both agents loses some of them, mostly without a message. All 164 theorems are checked by machine, and every study behind this paper is printed in it.
 
 ## Introduction
 
@@ -12,12 +12,13 @@ The configuration of coding agents, as their makers describe it today, draws dis
 
 Now take a prohibition: *Never read the folder `secrets`.* A person can write it as a sentence into `AGENTS.md`, or as a permission into a settings file. Here the usual view sees hardly any difference. Both are called rules. In one agent a *rule* is even a text that the model reads, and in another it is a limit on commands ([study 002](../002-what-are-the-parts/)). Of 779 public projects, 279 wrote a prohibition as a text, and only 20 of these also had a control in a shared settings file ([study 014](../014-how-does-it-reach-everyone/)). Yet what one can observe is not the same at all. The sentence is something that the model may follow or not. With the permission, it doesn't matter what the model wants.
 
-So the usual view sees five things where there is one, and one thing where there are two. Examples of this kind, and our failure to find a single exception among the 1,016 files and fields that two makers document [1, 2], suggest that the kind of a file isn't a property of configuration at all. They suggest that only two things count: what the model receives, and what becomes of its answer. We raise this conjecture to two assumptions.
+So the usual view sees five things where there is one, and one thing where there are two. Examples of this kind, and our failure to find a single exception among the 1,016 files and fields that two makers document [1, 2], suggest that the kind of a file isn't a property of configuration at all. They suggest that only one thing counts, and that is what passes between an agent and its model. We raise this conjecture to an assumption.
 
-1. *A model knows only what it receives.* What is written elsewhere has no influence on its answer.
-2. *An answer does nothing by itself.* What comes of it is decided outside the model.
+> *At each moment an agent asks its model one question, and nothing else about the model has any influence on what the agent does.*
 
-Both are nearly obvious. Together they are enough for a simple theory of agent configuration, which holds for every model, also for one that nobody has built. The many kinds of files will turn out to be superfluous in it, because nothing in the theory needs them and no observation could show them.
+By the question we mean everything that the model receives at this moment, and by the answer everything that it gives back. The assumption is nearly obvious. A model knows only what it receives, and its answer does nothing by itself. But a question has two ends: somebody has to choose what is asked, and somebody has to decide what follows from the answer. We will find that a configuration is these two ends and nothing else.
+
+This is enough for a simple theory of agent configuration, which holds for every model, also for one that nobody has built. The many kinds of files will turn out to be superfluous in it, because nothing in the theory needs them and no observation could show them.
 
 The first part develops the theory. It arrives at a limit that no agent can pass, however clever it is, and at what can be promised and what can't. The second part looks for the simplest form in which a person can write all of this down. The third compares the theory with experience, and asks whether what is written reaches the agent at all. The fourth says what follows. The mathematics is elementary, and its ingredients are known. What we claim is its use.
 
@@ -37,37 +38,37 @@ A *model* is whatever answers. We assume nothing else about it. It can be better
 
 Physics has decided such questions in this way before. It gave up the idea of absolute rest, because no experiment could show it [3].
 
-## 2. The loop and its two functions
+## 2. The question and its two ends
 
-Let $h$ be what happened so far. By the first assumption, the model's answer depends only on what it receives. So something has to make this out of what happened so far. We call it $g$, and the answer $o$:
+Let an agent be anything that turns a model into behaviour. Let $h$ be what happened so far, and let $F(\mathit{model})(h)$ be what the agent does next. We assume no files, no rules and no loop. Our assumption says that for every $h$ there is one input such that two models which answer it in the same way lead to the same behaviour. We call this input $g(h)$.
 
-$$o = \mathit{model}\bigl(\,g(h)\,\bigr).$$
+Now imagine the simplest model that there can be. It gives the same answer $o$ to everything. What the agent does with this model after $h$ we call $c(h, o)$.
 
-By the second assumption, the answer does nothing by itself. So something has to decide what comes of it. We call this $c$. What comes of an answer is one more event, and the list grows by it:
+Let a real model take its place. It is asked $g(h)$, and it gives some answer $o$. To this one question the simple model gives the same answer. So the agent does the same with both, and this is $c(h, o)$. We have found
 
-$$h' = h + c(h,\,o).$$
+$$F(\mathit{model})(h) \;=\; c\bigl(h,\ \mathit{model}(g(h))\bigr).$$
 
-Then the same step begins again with $h'$, and so on until the work is done (Figure 1). What the model receives is its text and its settings, and the choice between several models is such a setting. We call $g$ the *guidance* and $c$ the *controls*.
+The model stands in the middle. On one side of it is $g$, which makes the question out of what happened so far. On the other side is $c$, which says what follows from each answer. We call $g$ the *guidance* and $c$ the *controls*. We didn't put them into the theory. They came out of it.
+
+**Theorem 1 (one question).** An agent asks its model one question at each moment exactly when it is a pair of guidance and controls. The controls are then determined completely, and the guidance wherever the answer matters.
+
+What the agent does is one more event, and what happened grows by it:
+
+$$h' = h + F(\mathit{model})(h).$$
+
+Then the same step begins again with $h'$, and so on until the work is done (Figure 1). What the model receives is its text and its settings, and the choice between several models is such a setting. An agent that asks several questions takes several steps.
 
 ![**Figure 1.** Every harness is this loop. A person can configure the two blue boxes and nothing else. The words below them are what makers call the parts today.](figures/loop-wide.svg)
 
-**Theorem 1 (nothing else can be observed).** Two configurations with the same $g$ and the same $c$, wherever a run can come, give the same run with every model. The other way round, if no model can tell two configurations apart, then every answer has the same consequence in both, and the same goes in wherever the answer matters.
+**Theorem 2 (nothing else can be observed).** Two configurations with the same $g$ and the same $c$, wherever a run can come, give the same run with every model. The other way round, if no model can tell two configurations apart, then every answer has the same consequence in both, and the same goes in wherever the answer matters.
 
 One might object that a real program around a model, a *harness* [4], has more than this: files, a memory, tools, helpers, a state that no list shows. But a state is only a summary of the past. If every answer and what came of it are written down, the state can be worked out from them. This leads to the next theorem.
 
-**Theorem 2 (one loop is enough).** Take any program around a model. It may have a state of any kind, such as files, a memory, tools, subagents and the outside world, and any rule for moving on. Then there are two functions $g$ and $c$ with which the loop gives the same run, with every model.
+**Theorem 3 (one loop is enough).** Take any program around a model. It may have a state of any kind, such as files, a memory, tools, subagents and the outside world, and any rule for moving on. Then there are two functions $g$ and $c$ with which the loop gives the same run, with every model.
 
-That a machine is known by its behaviour is an old insight about automata [5]. We checked both theorems, and all others in this paper, with the proof assistant Lean 4 [6]. Appendix B lists them.
+That a machine is known by its behaviour is an old insight about automata [5]. We checked all theorems of this paper with the proof assistant Lean 4 [6]. Appendix B lists them.
 
-**Is there one thing under the two?** Our two assumptions can be put into one: *at each moment, an agent asks its model one question.* Let an agent now be anything that turns a model into behaviour, and let $F(\mathit{model})(h)$ be what it does after $h$. We assume no guidance, no controls and no loop. We only assume that at each moment there is one input so that nothing about the model counts but its answer to it. Call this input $g(h)$. And let $c(h, o)$ be what the agent does with a model that answers $o$ to everything. Then
-
-$$F(\mathit{model})(h) = c\bigl(h,\ \mathit{model}(g(h))\bigr),$$
-
-because at $h$ the two models give the same answer to the only question. Both functions have come out of the question itself.
-
-**Theorem 3 (one question).** An agent asks its model one question at each moment exactly when it is a pair of guidance and controls. The controls are then determined completely, and the guidance wherever the answer matters.
-
-So something does lie deeper than guidance and controls, and it is the question to the model. Guidance is what is asked, and controls are what follows from each answer. A configuration can be written as one function, which gives every moment its question with all its consequences. This gives nobody a third thing to set: who wants to change the question has to change one of its two ends. An agent that asks several questions takes several steps.
+So the question lies deeper than guidance and controls, and a configuration can be written as one function, which gives every moment its question with all its consequences. This gives nobody a third thing to set. Who wants to change the question has to change one of its two ends.
 
 **Would one end be enough?** Nearly. What goes in at a step can be left there by the step before, and then the guidance only hands it on. The very first input remains, since no step came before it.
 
@@ -79,7 +80,7 @@ The two examples of the introduction are now easy to understand. The five ways t
 
 Our first study asked what people write for an agent and what to call it ([study 001](../001-what-is-it-called/)). *Agent configuration*, or *agentic configuration* as in our title, is everything that a person or an organization writes, outside the model's weights and the harness's code, that changes what an agent reads, what it can do or what it may do. The [second study](../002-what-are-the-parts/) sorted the 19 kinds of mechanism that makers document. Each does one or more of nine things to the agent, and reaches it in one of five ways. The loop shows why all of them fit into two boxes.
 
-> **Result 1.** *A configuration is two functions: what goes into the model, and what comes of its answer. Every harness, also one that nobody has written yet, is the same loop around them. The two are the ends of one thing, a question to the model.*
+> **Result 1.** *A configuration is the two ends of a question to the model: what goes in, and what comes of the answer. Every harness, also one that nobody has written yet, is the same loop around them.*
 
 ## 3. Where configuration ends, and where context begins
 
@@ -119,7 +120,7 @@ This gives the subjects that come after this paper their ground. *Context engine
 
 We now ask what it is worth to have something written down. Imagine a person who chooses left or right by tossing a coin, and tells nobody. The cleverest agent there can be is right half of the time. With two coins, it is right a quarter of the time. Its ability doesn't matter, because the answer isn't there. Many decisions in a project are of this kind: a naming convention, a choice of library, a folder that must stay untouched.
 
-Let such a decision have $2^k$ options that are equally likely, given the task and everything that the model knows. Each option asks for a different result. Let what the agent receives sort them into $2^r$ groups that it can tell apart. Inside a group it receives the same for every option. By the first assumption, it then acts in the same way for all of them, and this can be right for one of them at most. So of the $2^k$ cases at most $2^r$ come out right:
+Let such a decision have $2^k$ options that are equally likely, given the task and everything that the model knows. Each option asks for a different result. Let what the agent receives sort them into $2^r$ groups that it can tell apart. Inside a group it receives the same for every option. By our assumption, it then acts in the same way for all of them, and this can be right for one of them at most. So of the $2^k$ cases at most $2^r$ come out right:
 
 $$P \;=\; \frac{2^r}{2^k} \;=\; 2^{-(k-r)}.$$
 
@@ -580,7 +581,7 @@ So guidance has two kinds of content. The first is what a good engineer would do
 
 ## 20. Related work
 
-De Macedo defines a harness by conditions that are necessary and sufficient, in words [4]. Barbaste and others read the source code of eleven harnesses, find seven parts that all share, and give a minimal one of 90 lines [40]. Our Theorem 2 says why such a small one can exist. Jia and others describe the context of agents formally, to compare designs [41]. Tirmazi and others prove what is lost when a context is shortened [42], which is one word of our form, `replace`. The loop of thinking and acting goes back to ReAct [43].
+De Macedo defines a harness by conditions that are necessary and sufficient, in words [4]. Barbaste and others read the source code of eleven harnesses, find seven parts that all share, and give a minimal one of 90 lines [40]. Our Theorem 3 says why such a small one can exist. Jia and others describe the context of agents formally, to compare designs [41]. Tirmazi and others prove what is lost when a context is shortened [42], which is one word of our form, `replace`. The loop of thinking and acting goes back to ReAct [43].
 
 The controls have an older theory. Schneider showed which security rules a monitor can enforce by watching what a program did so far [19]. Ligatti and others added monitors that can also suppress and insert actions [44]. Our `decide`, `replace` and `perform` do this to a model's actions, and `when` is the past that such a monitor keeps.
 
@@ -602,11 +603,19 @@ We searched for a proof that all harnesses are one loop with two functions, and 
 
 ## 21. Conclusion
 
-We began with two assumptions: a model knows only what it receives, and its answer does nothing by itself. Together they say that an agent asks its model one question at a time. It followed that a configuration is two functions and nothing else, for one bit and for any number of agents. The many kinds of files, which seemed to belong to the thing, have dropped out of its description. Makers will go on inventing names. The loop won't change, because there is no other place to act.
+We began with one assumption: at each moment an agent asks its model one question. It followed that a configuration is two functions and nothing else, guidance and controls, for one bit and for any number of agents. The many kinds of files, which seemed to belong to the thing, have dropped out of its description. Makers will go on inventing names. The loop won't change, because there is no other place to act.
 
 For people who write configuration, this means less work. Leave out what a good engineer would guess. Write down what only you know, because every missing bit halves the chance of getting what you wanted, and no better model makes up for it. Put what must never happen into a control, where it doesn't depend on the model. And before asking whether an agent obeys, ask what it received: in about one of four public projects, a team with two common agents works with less than what was written.
 
-Anybody can put the theory to the test, and there are two ways in which it can fail. Make up a decision, count its bits, tell an agent some of them, and ask. If an agent is right more often than $2^{-m}$ allows, beyond what chance explains, then one of our two assumptions is wrong. Or take any agent, and look for a documented field that changes what it does and that none of the five words can say. One such field is enough to show that our form is too small. The first hasn't happened to us. The second did, with the first version of the form (§ 8), and not since.
+Anybody can put the theory to the test, and there are two ways in which it can fail. Make up a decision, count its bits, tell an agent some of them, and ask. If an agent is right more often than $2^{-m}$ allows, beyond what chance explains, then our assumption is wrong. Or take any agent, and look for a documented field that changes what it does and that none of the five words can say. One such field is enough to show that our form is too small. The first hasn't happened to us. The second did, with the first version of the form (§ 8), and not since.
+
+A theory should also say what will be seen before anybody has seen it. We write down three things on 23 December 2026.
+
+1. The next version of Claude Opus after 5.6 will guess more of what people write down. Of our 694 real decisions it will get 93.4% right, or at least a share between 90.8% and 95.3% ([study 023](../023-physical-properties/)).
+2. On made-up decisions of which two bits are missing, the same model will stay at the limit of 25%, as the five before it did.
+3. Whatever Claude Code and Codex add to their documentation in 2027, every new field that changes the agent can be said with the same five words.
+
+If the first is wrong, our account of what gets old is wrong. If the second is wrong, the theory is. If the third is wrong, the form is too small.
 
 ## People, data and use of AI
 
@@ -849,10 +858,10 @@ Part VII prints every proof. They use the standard axioms of Lean, and nothing i
 
 | Here | In Lean | Study | What it assumes |
 |---|---|---|---|
-| Theorem 1, first part | `nothing_else_can_be_seen` | 023 | nothing about the model |
-| Theorem 1, second part | `effects_can_be_seen`, `inputs_can_be_seen`, `same_configuration_iff` | 023 | for the input: two answers with different consequences exist at that point |
-| Theorem 2 | `every_harness_is_this_one` | 023 | the history keeps each answer and what came of it. Chance and the outside world are in the program's state |
-| Theorem 3 | `one_question_has_two_ends`, `the_controls_are_determined`, `the_guidance_is_determined`, `two_questions_are_not_one` | 023 | at each moment, one input so that only the answer to it counts |
+| Theorem 1 | `one_question_has_two_ends`, `the_controls_are_determined`, `the_guidance_is_determined`, `two_questions_are_not_one` | 023 | at each moment, one input so that only the answer to it counts |
+| Theorem 2, first part | `nothing_else_can_be_seen` | 023 | nothing about the model |
+| Theorem 2, second part | `effects_can_be_seen`, `inputs_can_be_seen`, `same_configuration_iff` | 023 | for the input: two answers with different consequences exist at that point |
+| Theorem 3 | `every_harness_is_this_one` | 023 | the history keeps each answer and what came of it. Chance and the outside world are in the program's state |
 | Theorem 4 | `guidance_can_be_left_by_the_step_before`, `the_first_input_is_needed`, `no_guidance_removes_an_outcome` | 023 | nothing |
 | Theorem 5 | `guidance_acts_through_context`, `enforced_iff`, `guidance_enforces_nothing`, `guidance_can_help` | 026 | nothing about the model |
 | Theorem 6 | `Limit.lean`, all | 020 | a finite set of equally likely options, and a version for unequal ones |

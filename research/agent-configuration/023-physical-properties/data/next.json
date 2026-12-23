@@ -1,0 +1,8 @@
+{
+ "written down": "2026-12-23",
+ "for": "the first version of Claude Opus after 5.6",
+ "real decisions guessed right, percent": 93.4,
+ "from": 90.8,
+ "to": 95.3,
+ "made-up decisions with two bits missing, at most, percent": 25.0
+}

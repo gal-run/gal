@@ -27,7 +27,7 @@ HEAD = r"""\documentclass[10pt,openany]{article}
 \setlength{\LTpre}{0.7em}\setlength{\LTpost}{0.7em}\setlength{\emergencystretch}{3em}
 \AtBeginEnvironment{longtable}{\footnotesize\RaggedRight\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\setlength{\parskip}{0pt}}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small,breaksymbolleft={},frame=leftline,framerule=1.2pt,rulecolor=\color{ink!25},framesep=8pt}
-\renewenvironment{quote}{\par\needspace{6\baselineskip}\vspace{0.7em}\begin{list}{}{\leftmargin2.2em\rightmargin2.2em\parsep0pt}\item[]}{\end{list}\vspace{0.3em}}
+\renewenvironment{quote}{\par\needspace{4\baselineskip}\vspace{0.7em}\begin{list}{}{\leftmargin2.2em\rightmargin2.2em\parsep0pt}\item[]}{\end{list}\vspace{0.3em}}
 \setlist{leftmargin=1.5em,itemsep=0.15em,topsep=0.2em,parsep=0.1em}
 \providecommand{\tightlist}{}\providecommand{\pandocbounded}[1]{#1}\newcounter{none}
 \titleformat{\part}[display]{\centering\Huge\bfseries}{}{0pt}{}

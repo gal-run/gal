@@ -98,6 +98,15 @@ On the same decisions, 101 were right only with 5.6 and 16 only with 4.5 (exact 
 
 **So guidance has two kinds of content, and they age differently.** What a good engineer would guess loses its value with every version. What only you can know keeps it: which of two names is yours, what you decided, what may never happen. No model of the future can guess that better than chance.
 
+## E. What we expect next
+
+Written down on 23 December 2026, before anybody could see it. [predict.py](study/predict.py) draws a straight line through the five versions, on the scale of log odds and with one step for each version.
+
+- The first version of Claude Opus after 5.6 gets 93.4% of the same 694 real decisions right (95% interval 90.8% to 95.3%).
+- On made-up decisions with two bits missing, it stays at the limit of 25%.
+
+If its share is below the interval, what one writes down doesn't get old as we say. If it is above the limit on made-up decisions, beyond chance, the theory is wrong. Five points are few, and nobody knows how large the next step will be.
+
 ## Has somebody shown this before?
 
 We searched on 23 December and read the nearest papers. De Macedo defines a harness by [four necessary and sufficient conditions](https://arxiv.org/abs/2606.10106), in words. [A study of eleven systems](https://arxiv.org/abs/2609.00006) gives a minimal harness of 90 lines,

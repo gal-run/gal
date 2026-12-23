@@ -24,13 +24,32 @@ The words were counted by a program from the text of the pages. Formulas and fig
 ## What we take from Einstein
 
 1. **Begin with something that doesn't fit.** His first paragraph takes a magnet and a wire. The theory of the time told two different stories about them, and one could see only one effect. It takes no special knowledge to see that something is wrong.
-2. **Say what you assume, in one sentence each.** He has two assumptions. Everything else follows.
+2. **Say what you assume, in one sentence each, and assume as little as possible.** He has two assumptions, and everything else follows. Our first paper has one.
 3. **Say what a word means by how one would observe it.** "That train arrives here at 7 o'clock" means that the hand of a watch and the train come together.
 4. **Derive in the open.** Each step is a sentence that a reader can check. A formula stands where it is needed, and the text says what it means.
 5. **Say what becomes superfluous.** He needed no ether. A good theory removes things.
 6. **State the result in one sentence, in italics.** Then say how far it goes.
 7. **End with how the theory could fail.** His paper on energy ends with radium, on which one might test it.
-8. **Thank those who helped.** He thanks one friend by name.
+8. **Say what will be seen before anybody has seen it.** He said that a moving clock runs slow. We write our predictions down with a date and an interval, and say what is wrong if they fail.
+9. **Thank those who helped.** He thanks one friend by name.
+
+## How close we are
+
+This compares our paper on configurations with the one on moving bodies.
+
+| | Einstein, 1905 | Ours, 2026 |
+|---|---|---|
+| Order of thought | puzzle, assumptions, meaning of words, derivation, tests | the same |
+| Assumptions | two | one |
+| Words, without tables, references and appendix | about 7,200 | about 10,900 |
+| Figures, tables and references | none | 10, 9 and 53 |
+| The mathematics | partly known before him | known before us |
+| What was new | what time and length mean | what a configuration is, how to measure its worth, and the measurements |
+| What it did to the old view | overturned it | tidies it up |
+| Predictions | things that nobody had expected | three, and most people would expect them |
+| Checked by others | for more than a century | by nobody yet |
+
+We are close in form. In what counts most we aren't: his theory said that the world is different from what everybody thought. Ours says that a field with many names has one simple structure. It can become more than that only if it predicts something that people don't expect, and if others find that it is so.
 
 ## What we take from today
 
