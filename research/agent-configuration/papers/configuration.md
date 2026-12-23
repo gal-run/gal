@@ -6,15 +6,16 @@ GAL Research · 15 December 2026, revised 23 December 2026 · Research paper 1
 
 ## Abstract
 
-A team can move a hook between two coding agents, observe it run in both, and still lose the property it was meant
-to protect. We investigate where this loss occurs. We compare documentation for 27 agents, examine 17 specifications,
-model configuration in Lean and test one control on two agents. Of 24 other agents with hooks, seven document some
-ability to run Claude Code hooks. Only two of those seven document the combination rule needed to preserve a blocking
-decision against other hooks. In a separate experiment, a file rule caught direct reads but allowed the marked
-contents through both tested Python routes in every trial. Compiling a single effect into the relevant decision
-boundaries yielded no observed disclosure in 40 trials. Later versions of both agents gave the same counts. We propose that portable configuration describe the effect,
-trigger, combination rule and evidence of execution. The evidence required for text ends at delivery. The evidence
-required for a control extends to every route to its effect.
+A team can move a hook between two coding agents, observe it run in both, and still lose the property it was
+meant to protect. We investigate where this loss occurs. We compare documentation for 27 agents, examine 17
+specifications, model configuration in Lean and test one control on two agents. Of 24 other agents with hooks,
+seven document some ability to run Claude Code hooks. Only two of those seven document the combination rule
+needed to preserve a blocking decision against other hooks. In a separate experiment, a file rule caught
+direct reads but allowed the marked contents through both tested Python routes in every trial. Compiling a
+single effect into the relevant decision boundaries yielded no observed disclosure in 40 trials. Later
+versions of both agents gave the same counts. We propose that portable configuration describe the effect,
+trigger, combination rule and evidence of execution. The evidence required for text ends at delivery. The
+evidence required for a control extends to every route to its effect.
 
 We now observe six client profiles directly. One layout separates four patterns of instruction
 selection. Copying files preserves all observed readings in 1,352 of 3,840 directional cases.
