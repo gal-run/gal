@@ -1,8 +1,11 @@
-//! The `gal` command: two things to do, one line each (question 015).
+//! The `gal` command: three things to do, one line each (question 015).
+
+#![forbid(unsafe_code)]
 
 const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
 
   gal scan          see what arrives and what to fix
+  gal apply         write once, and every agent gets it
   gal send          show the report to your team, in the web app
 
 Start in your project's folder with: gal scan
@@ -14,7 +17,10 @@ fn main() {
     let rest = args.collect();
     let code = match command.as_deref() {
         Some("scan") => gal_cli::scan::run(rest),
+        Some("apply") => gal_cli::apply::run(rest),
         Some("send") => gal_cli::send::run(rest),
+        // Agents start this one. It isn't in the help, because a person never types it.
+        Some("follow") => gal_cli::follow::run(rest),
         None | Some("-h" | "--help" | "help") => {
             println!("{USAGE}");
             0

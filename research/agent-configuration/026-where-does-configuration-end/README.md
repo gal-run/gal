@@ -24,7 +24,7 @@
 | **context** | *x*, all that the model gets at this step | at every step |
 | **priming** | *x* at the first step | it is one value |
 | **history** | *h* | grows |
-| **memory** | history that a later run gets | between runs |
+| **memory** | what is kept of the history for a later run | between runs |
 | **prompt, task** | an event in *h*, made by a person | |
 
 So the answer to "is it a variable?" is yes: context is a variable, and configuration is the rule that computes it.
@@ -122,6 +122,59 @@ A compiler turns something that has to be computed first into something that can
 
 So the form needs three things: a **reader** that checks the file, something that **follows** it, and, only where an agent has no place for such a program, a **translator** that also returns what it couldn't translate. By proposition 4 of the first paper no translator can do more than the agent allows.
 
+## Context, transcript, session and memory in one form
+
+*Added on 23 December 2026 with [amendment 2](AMENDMENT-2.md), while the form went into the product.*
+
+**What each of them is.** None of the four is a property of a configuration. They are *states*: what one run has at one moment.
+
+| Word | What it is | Worked out from |
+|---|---|---|
+| transcript | everything that happened so far, in order | nothing else |
+| context | what the model receives at this step | the transcript, by the guidance |
+| session | a piece of the transcript, from a start to an end that somebody sets | the transcript |
+| memory | what is kept of the transcript for the next session | the transcript, by a rule |
+
+| Theorem | In words |
+|---|---|
+| `a_transcript_is_a_state`, `a_context_is_a_state` | with one configuration, two models can give two of them |
+| `what_a_memory_drops_is_lost` | if two pasts leave the same memory, the next session is the same after both, with every model |
+| `a_memory_is_enough`, `or_some_model_shows_it` | if guidance and controls do the same with the memory as with the transcript, whatever comes after, nobody can tell that there was a break. Otherwise a model can show it |
+
+**Can they go into the form?** Yes, and they have its words. An event and a pattern are written alike: a rule is an event with some parts left open. An item can look back at the transcript with `after`, `just` and `events`, and a memory is an item that says what is in a file.
+Rules and transcript stay in separate files. The rules are shared, and a transcript is private. The agent may write its notes, and with everything in one file it could write its own rules. [Study 030](../030-what-an-agent-is-made-of/) tested this and 18 more use cases.
+
+**Does a program for both agents follow all of it?** The product's `gal follow` does, with the real Claude Code 2.1.357 and Codex 0.179.0 and a script in the place of the model. Every kind of item worked, and in both agents the second session knew what the first had written into `MEMORY.md`. Claude Code and Codex keep a transcript of their own.
+They let a program add to the context and not rewrite it.
+
+**Is it fast?** One step of the program, and reading the history in two formats, as the median of 40 runs on a Linux computer:
+
+| Events so far | One step | History as JSON lines | History as TOML |
+|---:|---:|---:|---:|
+| 0 | 1.4 ms | 0.0 ms | 0.0 ms |
+| 1,000 | 2.0 ms | 0.1 ms | 1.6 ms |
+| 10,000 | 6.5 ms | 1.3 ms | 19.5 ms |
+| 100,000 | 51.2 ms | 12.7 ms | 230.9 ms |
+
+With 10,000 events the reader for TOML takes 15 times as long as one for JSON lines, so the history was stored as lines at first. These are the times of that program. [Study 030](../030-what-an-agent-is-made-of/) then found a better way: a small reader for the form itself is as fast as JSON lines, and the four facts below are kept, so a step takes 1.8 ms at every length.
+
+**How much of the past does a session carry?** Little. What an item says next can be worked out from four small facts about it: whether its `after` was met, whether its `just` is met now, whether the last action still goes on, and how many steps there were. An item that asks a program is the exception. So the file is the rule book of a state machine: the file stays the same, and the state changes.
+
+**Is the program what was proved?** [Follow.lean](formal/Follow.lean) is the rules written a second time, as a program in Lean, and these theorems are about that program:
+
+| Theorem | In words |
+|---|---|
+| `the_next_state`, `the_state_is_enough` | the small state is enough, and the next one depends only on it and the new event |
+| `one_refusal_is_enough` | one refusal is enough, whatever the other items say |
+| `another_item_never_loosens`, `order_is_no_matter` | another item never makes anything looser, and the order doesn't matter |
+| `a_strange_word_never_loosens` | a word that the reader doesn't know never makes anything looser |
+
+It gives the same answers as `form.py` in the 3,000 cases of study 024, and the same as the product in 1,000 further cases with actions of several parts. We also built twelve faults into copies of the product, and its tests noticed all twelve ([study/broken.py](study/broken.py)). A review of every line then found eight more things that were wrong, and [Amendment 3](AMENDMENT-3.md) names each one with its correction.
+
+**What this doesn't show.** The product's source, in Rust, isn't proved. It is compared with a proved program, case by case. How a pattern is matched to a name isn't proved either. Our part has no unsafe code, and this doesn't say it for the libraries that it uses.
+
+**Is a new language needed?** No. The form is a small language already: three parts and five words. [Study 027](../027-what-is-possible-at-every-scale/) followed one rule of it down to machine code.
+
 ## The ground for what comes next
 
 | | Configuration | Context engineering | Enforcement |
@@ -146,4 +199,4 @@ So the form needs three things: a **reader** that checks the file, something tha
 - The definitions are ours. A proof shows that they fit together, and not that others use the words like this. Some people call the `/prime` command itself priming.
 - The table of things is a judgement, by one AI. Others may put a thing elsewhere, and then the four questions say where we disagree.
 - The hook was tried with one agent, one model and one small project. It can't `set` anything and can't perform a tool's work. Starting it takes time at every action. A command or a search can touch any place, and the hook can't see which. So when a configuration restricts something, it asks the person about each of them. Our first version let them through, and a review of the code found that. Whether it holds against a model that looks for a way around it is a question for enforcement.
-- Codex has hooks too. We didn't test them.
+- The first tests were with Claude Code only. Codex's hooks came with amendment 2.

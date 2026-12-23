@@ -13,6 +13,27 @@ gal scan
 
 The table shows what arrives at each of your agents. Below it is what to fix, most often with a command to type. Run it again after a fix.
 
+## Write it once
+
+Each agent has its own files for the same things. With `.agents/rules.gal` you write them once:
+
+```toml
+[[guidance]]
+say = "Use pnpm, not npm."
+
+[[control]]
+on = { effect = "read", target = "secrets/*" }
+decide = "deny"
+
+[end]
+```
+
+```
+gal apply
+```
+
+Now both agents know the first, and neither can read the folder `secrets` with its own tools. [What else you can write](format.md), and [what happens to your files](apply.md).
+
 ## What to write
 
 Write what you decided and nobody could work out: a naming rule, a choice of library, a folder to leave alone. What an agent finds in the code by itself doesn't need a line. [Here is why](https://github.com/gal-run/gal/blob/main/research/agent-configuration/020-what-is-a-configuration-worth/README.md).
@@ -26,4 +47,4 @@ cd products/gal/cli
 cargo install --locked --path .
 ```
 
-`gal` changes nothing in your project. You decide which of its commands you type. It sends nothing anywhere until you run `gal send`.
+`gal scan` changes nothing in your project. `gal apply` writes, and shows you first what it would write with `--dry-run`. Nothing is sent anywhere until you run `gal send`.

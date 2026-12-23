@@ -51,6 +51,19 @@ That a model is only known by its answers is our axiom now. It is weaker than th
 | `without_a_query_no_model_counts`, `a_query_is_not_built_from_others` | it can't be left out, and it can't be made of operations that don't ask |
 | `the_second_place_is_determined`, `the_first_place_is_determined` | it has two places: the question, wherever the answer matters, and what follows from each answer |
 
+**What is a property, and what is a primitive?** Asked on the same evening, when the paper got its title. Until then we used *property* for whatever makes a difference to a run, and a primitive does that too. Now the two are kept apart, and a third kind beside them ([Primitives.lean](formal/Primitives.lean)):
+
+- A **property** is what a configuration has: whatever all equal configurations have in common. Two configurations are equal if they give the same run with every model.
+- A **primitive** is what is done, and can't be built from other operations.
+- A **state** is what one run has at one moment. [Study 026](../026-where-does-configuration-end/) shows that transcript, context, session and memory are states.
+
+| Theorem | In words |
+|---|---|
+| `every_property_follows_from_the_two`, `neither_follows_from_the_other` | there are two independent properties, guidance and controls. All others follow from them |
+| `how_it_is_written_is_no_property` | the name, the format and the place of a file aren't properties, as soon as another file gives an equal configuration |
+| `the_two_changes_are_enough`, `finitely_many_changes_for_work_that_ends` | whoever configures has two primitives, to write one question and to write one consequence. They are enough |
+| `questions_change_no_consequence`, `consequences_change_no_question` | neither of the two can be built from the other |
+
 Guidance stands in the first place, and controls in the second. This doesn't give anybody a third thing to set. That a program which asks is a tree of questions is known, and so is the shape, an [interactive program](https://doi.org/10.1007/3-540-44622-2_21) with
 [polynomial functors](https://arxiv.org/abs/2312.00990) as its general theory. They have been used for [the abilities of agents](https://arxiv.org/abs/2607.04240) and for [harnesses](https://arxiv.org/abs/2605.12239). What we add is that guidance and controls are the two places.
 

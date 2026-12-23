@@ -1,6 +1,6 @@
 # GAL
 
-You write things down for your coding agents: instructions, skills, settings. `gal` tells you whether they arrive, and what to do when they don't.
+You write things down for your coding agents: instructions, rules, skills, settings. `gal` tells you whether they arrive. And with one file that you write once, they arrive at Claude Code and Codex alike.
 
 An agent may not read the file at all, and most agents don't say so. We gave the files of 738 public projects to the real Claude Code and the real Codex. In 179 of them, a team that uses both loses some of what it wrote ([study 014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)).
 
@@ -22,9 +22,10 @@ Does it arrive?                   Claude Code    Codex
 | Command | What it does |
 |---|---|
 | `gal scan` | shows what arrives and what to fix |
+| `gal apply` | gives both agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
 | `gal send` | shows the report to your team in the web app |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
 
 ## The parts
 
@@ -44,9 +45,9 @@ make test
 
 ## Why it is built this way
 
-Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/agent-configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 11 of 12 planted faults, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
+Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/agent-configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 12 of 12 planted faults, the last one after we had seen that it missed it, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
 
-Whether a rule holds against an agent is another question, and not this product's. That work waits in [`products/enforcement`](../enforcement/).
+`gal apply` carries your rules to the agents. Whether a rule holds against an agent that looks for a way around it is another question, and not this product's. That work waits in [`products/enforcement`](../enforcement/).
 
 What changed in each version: [`CHANGELOG.md`](CHANGELOG.md). Tested on Linux (x86_64) and on a Mac with Apple silicon.
 

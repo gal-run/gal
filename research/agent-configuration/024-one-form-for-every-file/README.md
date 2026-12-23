@@ -156,7 +156,7 @@ Four things in Codex looked like they could need something new: a second model t
 | `read secrets/*` is refused | yes, by its tool for reading files | not translated, and it reads the file |
 
 - **As it comes, Codex gives its model the name of a skill and not its description.** That has been so since version 0.176, and its documentation says why: a shorter prompt, and fewer skills that start when they shouldn't. We read it in what Codex sends, with 1 to 150 skills. `features.omit_skill_descriptions = false` in `.codex/config.toml` brings the descriptions back, once the person trusts the project.
-- Other items, such as `replace`, a condition on the past or `perform`, have no translation yet. `today` returns them, so that nobody believes that they work.
+- Other items, such as `replace`, a condition on the past or `perform`, have no translation in `today`. It returns them, so that nobody believes that they work. The product, [`gal apply`](../../../products/gal/docs/apply.md), carries them with a small program that the agents start at each step ([study 026](../026-where-does-configuration-end/)). It is compared with [form.py](form/form.py) on 3,000 cases that [form/cases.py](form/cases.py) makes.
 - Whether a rule holds against an agent that looks for another way is a question for enforcement and not for this study.
 
 ### Does a missing description matter?

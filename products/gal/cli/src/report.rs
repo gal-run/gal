@@ -5,9 +5,13 @@
 //!
 //! This is the one part of the scan that opens files: the agents' own, to see that they can be read at all. No text of a file is put into the report.
 
+use crate::apply;
+use crate::form;
 use crate::loading::loading_view;
 use crate::portable;
+use crate::record::Record;
 use crate::registry;
+use crate::spelling;
 use crate::walk::Walked;
 use serde::Serialize;
 use serde_json::Value;
@@ -112,7 +116,7 @@ const PROGRAMS: [(&str, &str); 8] = [
 ];
 
 /// Your agents: those with files of their own here, those installed, and those asked for.
-fn yours(files: &[Walked], path: Option<&std::ffi::OsStr>, asked: &[&str]) -> BTreeSet<String> {
+pub(crate) fn yours(files: &[Walked], path: Option<&std::ffi::OsStr>, asked: &[&str]) -> BTreeSet<String> {
     let mut out: BTreeSet<String> = asked.iter().map(|a| a.to_string()).collect();
     for file in files {
         // Many agents read AGENTS.md, so it names none of them.
@@ -344,7 +348,7 @@ fn json(text: &str) -> Result<Value, String> {
 fn codex(text: &str) -> Result<Value, String> {
     let all: toml::Table = text.parse().map_err(|e: toml::de::Error| format!("it isn't TOML: {}", e.message().lines().next().unwrap_or_default()))?;
     let open = all.contains_key("permissions") && !all.contains_key("default_permissions");
-    if open { Err("it has permission profiles and default_permissions chooses none, so Codex doesn't start here".into()) } else { Ok(Value::Null) }
+    if open { Err("it has permission profiles and default_permissions chooses none, so Codex doesn't start here".into()) } else { serde_json::to_value(all).map_err(|e| e.to_string()) }
 }
 
 /// The project's own programs that a hook starts, as paths from its folder.
@@ -385,6 +389,8 @@ fn and(names: &[&str]) -> String {
 
 /// `asked` is `--for`: agents to add. `path` is the computer's list of folders with programs.
 pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], path: Option<&std::ffi::OsStr>) -> Report {
+    // What gal apply wrote is no text of a person, and has its own row.
+    let files = &apply::without_ours(root, files)[..];
     let folder = Folder { root, files };
     let mut mine = yours(files, path, asked);
     let agents_found = !mine.is_empty();
@@ -415,6 +421,7 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     missing(&folder, &rows, &agents, &mut gaps);
     cut_or_hidden(&folder, &agents, &mut rows, &mut gaps);
     only_names(&folder, &agents, &mut rows, &mut gaps);
+    let once = written_once(root, &all, &agents, &mut fixes, &mut gaps);
     // What a command settles comes first.
     gaps.sort_by_key(|f| !f.is_command);
     fixes.extend(gaps);
@@ -423,10 +430,40 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
         project,
         agents,
         agents_found,
-        arrives: rows.into_iter().map(|(_, row)| row).collect(),
+        arrives: once.into_iter().chain(rows.into_iter().map(|(_, row)| row)).collect(),
         fixes,
         documentation_read: portable::documentation_read().to_string(),
     }
+}
+
+/// What the project says once for all agents, in its `.gal` file (question 024). Two agents can follow it today.
+fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fix>, gaps: &mut Vec<Fix>) -> Option<Row> {
+    let mine = |a: &apply::Agent| agents.iter().any(|m| m.id == a.id());
+    let Some(found) = apply::items(root) else {
+        let rules = apply::rules_of_claude(root).into_iter().filter(|(.., found)| !found.is_empty()).count();
+        if rules > 0 && mine(&apply::Agent::Codex) {
+            gaps.push(run(format!("Codex doesn't get the {rules} rules in .claude/settings.json."), "gal apply --import".into()));
+        }
+        return None;
+    };
+    let plans = found.and_then(|(_, items)| {
+        let record = Record::read(root)?;
+        apply::Agent::ALL.into_iter().map(|a| apply::Plan::new(root, &items, a, &record)).collect::<Result<Vec<_>, _>>()
+    });
+    let plans = plans.unwrap_or_else(|why| {
+        fixes.insert(0, say(format!("{} can't be given to your agents.", form::FILE), format!("Mend it: {why}.")));
+        Vec::new()
+    });
+    if plans.iter().any(|p| mine(&p.agent) && !p.is_done()) {
+        gaps.push(run(format!("Your agents don't have what {} says now.", form::FILE), "gal apply".into()));
+    }
+    let answer = |agent: &Agent| match plans.iter().find(|p| p.agent.id() == agent.id) {
+        Some(plan) if plan.is_done() => plan.cell(),
+        Some(_) => cell(Answer::No, "gal apply wasn't run since the last change".to_string()),
+        None if apply::Agent::ALL.iter().any(|a| a.id() == agent.id) => cell(Answer::No, "the file can't be read".to_string()),
+        None => cell(Answer::No, "gal can't write it for this agent yet".to_string()),
+    };
+    Some(Row { name: form::FILE.into(), files: 1, agents: all.iter().map(|a| (a.id.clone(), answer(a))).collect() })
 }
 
 /// What can't be read at all comes first: nothing after it counts.
@@ -434,7 +471,13 @@ fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
     let mut gone = BTreeSet::new();
     for (path, read) in [(".claude/settings.json", json as fn(&str) -> _), (".claude/settings.local.json", json), (".mcp.json", json), (".codex/config.toml", codex)] {
         match folder.text(path).map(|text| read(&text)) {
-            Some(Ok(settings)) => gone.extend(programs(&settings).into_iter().filter(|p| !folder.root.join(p).exists())),
+            Some(Ok(settings)) => {
+                gone.extend(programs(&settings).into_iter().filter(|p| !folder.root.join(p).exists()));
+                // In `.mcp.json` a person chooses the names.
+                for (name, meant) in if path == ".mcp.json" { Vec::new() } else { spelling::slips(&settings, path.starts_with(".codex")) } {
+                    fixes.push(say(format!("{path} has {name}, which its documentation doesn't name."), format!("Is it {meant}? Correct the name, or take it out.")));
+                }
+            }
             Some(Err(why)) => fixes.push(say(format!("{path} can't be read, so nothing in it counts."), format!("Mend it: {why}."))),
             None => {}
         }

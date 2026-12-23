@@ -1,7 +1,7 @@
 """N1, N3 and N4: is there a shared word, is each name far from the others, and does each name mean one thing? Prints what README.md says."""
 import collections, csv, itertools, pathlib, re
 HERE = pathlib.Path(__file__).resolve().parent.parent; GAL = HERE.parent.parent.parent / "products/gal"
-NAMES = ("scan", "lock", "try", "send"); AGENTS = 27
+NAMES = ("scan", "apply", "send", "follow"); AGENTS = 27
 
 def shared():
     """Study 013's rule: 14 of 27 agents have such a command, more than half of them use the word, under the broad and the strict rule."""

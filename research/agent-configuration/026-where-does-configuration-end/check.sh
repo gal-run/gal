@@ -2,7 +2,9 @@
 # Checks the proofs, the hook and the numbers. Python 3.11 or later, and Lean 4. No model is asked.
 set -euo pipefail
 cd "$(dirname "$0")"
-got=$(lean formal/Context.lean); test "$(grep -c 'depend' <<< "$got")" = 15; if grep -qE 'sorryAx|error|ofReduce' <<< "$got"; then echo "$got"; exit 1; fi; echo "15 theorems checked"
+got=$(lean formal/Context.lean); test "$(grep -c 'depend' <<< "$got")" = 20; if grep -qE 'sorryAx|error|ofReduce' <<< "$got"; then echo "$got"; exit 1; fi; echo "20 theorems checked"
+got=$(lean formal/Follow.lean); if grep -qE 'sorryAx|error|ofReduce' <<< "$got"; then echo "$got"; exit 1; fi; echo "the proved program: $(grep -c depend <<< "$got") theorems"
+python3 -B study/three.py
 tmp=$(mktemp -d); trap 'rm -rf "${tmp:?}"' EXIT
 sed 's/∃ g. : List Event → Input, g. s = g s ∧ g. x ≠ g x/∃ g'"'"' : List Event → Input, g'"'"' s = g s ∧ g'"'"' x = g x ∧ g'"'"' x ≠ g x/' formal/Context.lean > "$tmp/Wrong.lean"; ! cmp -s formal/Context.lean "$tmp/Wrong.lean"; if lean "$tmp/Wrong.lean" > /dev/null 2>&1; then echo "Lean took a wrong statement"; exit 1; fi; echo "a wrong statement is refused"
 python3 -B study/test_hook.py 2>&1 | tail -1
@@ -16,5 +18,8 @@ assert [[sum(x[k] for x in r if x["kind"] == w) for k in five] for w in ("with",
 count = lambda p: {w: n + (1 if w == "decide" and "codex" not in p else 0) * 0 for w, n in json.load(open(p))["words"]}
 c, x = count("../024-one-form-for-every-file/data/summary.json"), count("../024-one-form-for-every-file/data/codex/summary.json"); W = ("say", "set", "replace", "perform", "decide")
 assert "| Claude Code | " + " | ".join(str(c[w]) for w in W) + " |" in t and "| Codex | " + " | ".join(str(x[w]) for w in W) + " |" in t
+s = json.load(open("data/speed.json")); by = {r["events"]: r for r in s["rows"]}; ms = lambda x: f"{x:.1f}"
+for n in (0, 1000, 10000, 100000): assert f"| {n:,} | {ms(by[n]['step_ms'])} ms | {ms(by[n]['json_ms'])} ms | {ms(by[n]['toml_ms'])} ms |" in t, n
+assert f"{by[10000]['toml_ms'] / by[10000]['json_ms']:.0f} times" in t
 print("numbers checked")
 P

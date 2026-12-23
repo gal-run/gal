@@ -32,7 +32,7 @@ Twelve projects with one planted fault each, and two without any:
 | `gal scan` | 11 of 12 |
 
 - The two programs of the labs find files that can't be read. They say nothing when a good file never arrives.
-- **`codex doctor` found a misspelled setting that `gal scan` missed.**
+- **`codex doctor` found a misspelled setting that `gal scan` missed.** It finds such a name since then, and all 12 ([amendment 1](AMENDMENT-1.md)). We built that after we had seen the fault, so 11 of 12 stays the honest comparison.
 - **`gal scan` raised one false alarm**, in one of the two projects without a fault: the same skill was in both folders, and it told people to copy it. We fixed that after the count
   ([before](data/head-to-head-before.json), [after](data/head-to-head.json)). The labs' programs raised none about the project.
 
@@ -50,6 +50,7 @@ What is left is smaller than we thought: one project whose team uses several age
 
 - **`gal scan` stays**, because it finds what the makers' programs leave out.
 - **Nothing new is built** for the eight jobs until more people ask, or until we can show with a number that ours is better.
+- **One exception was decided afterwards.** `gal apply` writes one file into the settings of both agents, which is job J3. The founder decided it on 23 December, on the ground of studies 024 to 027 and not of this count. Whether people want it, the first users will show.
 - Whether a rule holds, and whether a model follows a text, are other subjects. 25 of the 87 reports are about them, more than about any job here.
 
 ## What we expected

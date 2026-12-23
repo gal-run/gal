@@ -39,7 +39,7 @@ theorem slip_is_near {a b : List Char} (h : Slip a b) :
     refine Or.inr (Or.inr ⟨by simp, ?_⟩)
     rw [places_after]; simp only [places, places_same]; split <;> split <;> omega
 
-def commands : List (List Char) := ["scan".toList, "lock".toList, "try".toList, "send".toList]
+def commands : List (List Char) := ["scan".toList, "apply".toList, "send".toList, "follow".toList]
 
 /-- No slip in the name of one command gives the name of another one. -/
 theorem no_slip_runs_another_command : ∀ a ∈ commands, ∀ b ∈ commands, a ≠ b → ¬ Slip a b := by

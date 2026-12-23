@@ -1,8 +1,8 @@
 # 017. Which words and which colours?
 
-*Asked and answered 23 December 2026. [Registration](PROTOCOL.md), [data](data/), [proof](formal/Slips.lean). It takes the place of question 013 and of P004.*
+*Asked and answered 23 December 2026. [Registration](PROTOCOL.md), [amendment](AMENDMENT-1.md), [data](data/), [proof](formal/Slips.lean). It takes the place of question 013 and of P004.*
 
-The product has four commands (`scan`, `lock`, `try`, `send`) and a few colours. Both came from habit. This study gives each a reason, or changes it.
+The product had four commands (`scan`, `lock`, `try`, `send`) and a few colours. Both came from habit. This study gives each a reason, or changes it.
 
 ## Answer
 
@@ -35,6 +35,8 @@ Two words come near, and both would mislead. `list` always lists one kind of thi
 writes a conversation to a file on your computer. Ours sends a report to your team.
 
 **We found no command that closes a file.** Agents do it with a settings file or a menu. "Not found" means in the pages we read.
+
+**After the integration.** `lock` and `try` left the product on the same day, and `apply` came: it gives Claude Code and Codex what one file says. The agents start a fourth command, `follow`, by themselves. N3 and N4 hold for the new names too, and the proof is about these four now. For `apply` we never counted a shared word, so that name is a choice ([amendment 1](AMENDMENT-1.md)).
 
 ## The colours
 

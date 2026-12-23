@@ -2,7 +2,7 @@
 # Checks the proofs and the numbers. Needs Lean 4.36.0 with Mathlib in LEAN_PATH, and Python 3.11 or later.
 set -euo pipefail
 cd "$(dirname "$0")"
-for f in Properties One Query Format; do
+for f in Properties One Query Primitives Format; do
   out=$(lean "formal/$f.lean"); ! grep -qE "error|sorry" <<<"$out"; ! grep "depends on axioms" <<<"$out" | grep -vE "\[(propext|Classical\.choice|Quot\.sound|, )+\]"; echo "$f: $(grep -c "depend" <<<"$out") theorems"
 done
 # A wrong statement must be refused: without the word "may", a rule that the old reader doesn't know would be ignored.

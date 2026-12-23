@@ -1,0 +1,47 @@
+{
+ "computer": "Linux x86_64, 16 cores",
+ "runs_each": 40,
+ "nothing_ms": 0.575,
+ "rows": [
+  {
+   "events": 0,
+   "step_ms": 1.438,
+   "json_bytes": 0,
+   "toml_bytes": 0,
+   "json_ms": 0.0,
+   "toml_ms": 0.0
+  },
+  {
+   "events": 100,
+   "step_ms": 1.629,
+   "json_bytes": 7880,
+   "toml_bytes": 8780,
+   "json_ms": 0.013,
+   "toml_ms": 0.149
+  },
+  {
+   "events": 1000,
+   "step_ms": 2.011,
+   "json_bytes": 79816,
+   "toml_bytes": 88816,
+   "json_ms": 0.132,
+   "toml_ms": 1.621
+  },
+  {
+   "events": 10000,
+   "step_ms": 6.458,
+   "json_bytes": 808196,
+   "toml_bytes": 898196,
+   "json_ms": 1.322,
+   "toml_ms": 19.54
+  },
+  {
+   "events": 100000,
+   "step_ms": 51.237,
+   "json_bytes": 8182016,
+   "toml_bytes": 9082016,
+   "json_ms": 12.691,
+   "toml_ms": 230.922
+  }
+ ]
+}

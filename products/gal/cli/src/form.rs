@@ -1,0 +1,469 @@
+//! GAL, the format of the governing agentic layer: guidance and controls for every agent (question 024), written in TOML (question 025).
+//!
+//! An item says when it applies, on which action, and what happens then, with one of five words: say, set, replace, perform, decide. Guidance is what the
+//! model gets before it answers. A control is what the program around the model carries out. The last line is `[end]`, so that a file that was cut is an error.
+//!
+//! The rules are those of the study's `form.py`, whose properties are proved there. `tests/form.rs` compares the two on cases that the study's program made.
+//! Two of them matter most: the strictest decision wins, and what this reader doesn't know never makes anything looser.
+
+use regex::Regex;
+use serde::{Deserialize, Serialize};
+use serde_json::{Map, Value};
+use std::cell::RefCell;
+use std::collections::HashMap;
+use std::thread::LocalKey;
+
+/// Where a project keeps it: beside the skills that every agent shares.
+pub const FILE: &str = ".agents/rules.gal";
+const END: &str = "[end]";
+const WHEN: [&str; 4] = ["after", "just", "events", "program"];
+const PATTERN: [&str; 4] = ["by", "effect", "target", "result"];
+const STEP: [&str; 6] = ["by", "effect", "target", "result", "part", "allowed"];
+const WORDS: [&str; 5] = ["say", "set", "replace", "perform", "decide"];
+
+/// Something that happened, or is about to happen.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Event {
+    pub by: String,
+    /// The study's program calls it `do`. Here an event has the words of a pattern, so that a rule is an event with some of its parts left open.
+    #[serde(alias = "do", default, skip_serializing_if = "Option::is_none")]
+    pub effect: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub target: Option<String>,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub result: Option<String>,
+    #[serde(default)]
+    pub allowed: bool,
+    /// It belongs to the action that comes after it: a file that a command names, or one of several files in a patch. A limit on the steps doesn't count it.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    pub part: bool,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Decision {
+    Allow,
+    Ask,
+    Deny,
+}
+
+impl Decision {
+    pub fn read(word: &str) -> Option<Self> {
+        [("allow", Self::Allow), ("ask", Self::Ask), ("deny", Self::Deny)].into_iter().find(|(w, _)| *w == word).map(|(_, d)| d)
+    }
+}
+
+/// One item, with its three parts. A part that was left out is empty, except `on`: without it, the item acts before the model answers.
+#[derive(Debug, Clone, PartialEq)]
+pub struct Item {
+    pub when: Map<String, Value>,
+    pub on: Option<Map<String, Value>>,
+    pub then: Map<String, Value>,
+}
+
+impl Item {
+    /// The one word of the item with its value, or none if there isn't exactly one that is known.
+    pub fn word(&self) -> Option<(&str, &Value)> {
+        let (word, value) = self.then.iter().next().filter(|_| self.then.len() == 1)?;
+        WORDS.contains(&word.as_str()).then_some((word, value))
+    }
+
+    fn is(&self, word: &str) -> bool {
+        self.word().is_some_and(|(w, _)| w == word)
+    }
+
+    /// Does it matter for this item what happened before?
+    pub fn looks_back(&self) -> bool {
+        !self.when.is_empty() || self.word().is_some_and(|(_, value)| names_a_program(value))
+    }
+
+    pub fn is_control(&self) -> bool {
+        self.on.is_some() || !self.then.keys().all(|w| ["say", "set", "replace"].contains(&w.as_str()))
+    }
+
+    /// The patterns in the item, with the part that each stands in.
+    pub fn patterns(&self) -> impl Iterator<Item = (&str, &Map<String, Value>)> {
+        let when = self.when.iter().filter(|(k, _)| *k == "after" || *k == "just").filter_map(|(k, v)| Some((k.as_str(), v.as_object()?)));
+        when.chain(self.on.iter().map(|on| ("on", on)))
+    }
+
+    /// What this reader can't follow, or none.
+    pub fn unknown(&self) -> Option<String> {
+        let mut words: Vec<&str> = self.when.keys().map(String::as_str).filter(|k| !WHEN.contains(k)).collect();
+        words.extend(self.then.keys().map(String::as_str).filter(|k| !WORDS.contains(k)));
+        words.extend(self.on.iter().flat_map(|on| on.keys()).map(String::as_str).filter(|k| !PATTERN[..3].contains(k)));
+        words.extend(self.patterns().filter(|(part, _)| *part != "on").flat_map(|(_, p)| p.keys()).map(String::as_str).filter(|k| !PATTERN.contains(k)));
+        if !words.is_empty() {
+            return Some(format!("it doesn't know {}", words.join(", ")));
+        }
+        (self.then.len() != 1).then(|| "it needs exactly one of say, set, replace, perform and decide".into())
+    }
+}
+
+/// All that an item has to know about the past. Study 026 proves that this is enough, and that the next one follows from this one and the new event alone.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct State {
+    after: Option<bool>,
+    just: Option<bool>,
+    /// The last event was only a part of an action.
+    goes_on: bool,
+    steps: u64,
+}
+
+impl Item {
+    fn past(&self, word: &str) -> Option<&Map<String, Value>> {
+        self.when.get(word)?.as_object()
+    }
+
+    /// The state before anything happened but the start itself.
+    pub fn at_start(&self) -> State {
+        let start = Event { by: "harness".into(), effect: Some("start".into()), result: Some(String::new()), allowed: true, ..Event::default() };
+        State { after: self.past("after").map(|_| false), just: self.past("just").and_then(|p| like(p, None, &start)), goes_on: false, steps: 0 }
+    }
+
+    pub fn next(&self, old: &State, event: &Event) -> State {
+        let steps = old.steps + u64::from(!event.part);
+        if !event.allowed {
+            return State { steps, ..old.clone() };
+        }
+        // What the harness does belongs to the action before it.
+        let harness = event.by == "harness";
+        let before = if harness || old.goes_on { old.just } else { Some(false) };
+        State {
+            after: self.past("after").and_then(|p| either(like(p, None, event), old.after)),
+            just: self.past("just").and_then(|p| either(like(p, None, event), before)),
+            goes_on: if harness { old.goes_on } else { event.part },
+            steps,
+        }
+    }
+}
+
+/// The states of some items after some more events.
+pub fn go_on<'a>(items: &[Item], states: &[State], events: impl IntoIterator<Item = &'a Event>) -> Vec<State> {
+    let mut states = states.to_vec();
+    for event in events {
+        states = items.iter().zip(&states).map(|(item, state)| item.next(state, event)).collect();
+    }
+    states
+}
+
+/// One step as the format writes it: one word on each line, and `allowed` as its last one. It is TOML.
+pub fn step(event: &Event) -> String {
+    let words = serde_json::to_value(event).unwrap_or_default();
+    // A text in TOML is the same as in JSON, but for the delete sign.
+    let line = |word: &&str| words.get(*word).map(|v| format!("{word} = {}\n", v.to_string().replace('\u{7f}', "\\u007f")));
+    format!("[[query]]\n{}\n", STEP.iter().filter_map(line).collect::<String>())
+}
+
+/// The steps in a text that `step` wrote, and how much of the text they take up. The rest is a step that isn't finished. This is much faster than a reader for all
+/// of TOML, and a rule can wait for a long session to be read.
+pub fn steps(text: &str) -> Result<(Vec<Event>, usize), String> {
+    let (mut out, mut open, mut done, mut at) = (Vec::new(), None::<Event>, 0, 0);
+    for line in text.split_inclusive('\n') {
+        at += line.len();
+        let Some(line) = line.strip_suffix('\n') else { break };
+        let wrong = || format!("the list of what happened is damaged near byte {at}");
+        if line == "[[query]]" {
+            if open.replace(Event::default()).is_some() {
+                return Err(wrong());
+            }
+        } else if !line.is_empty() {
+            let ((word, value), event) = line.split_once(" = ").zip(open.as_mut()).ok_or_else(wrong)?;
+            let text = || serde_json::from_str::<String>(value).map_err(|_| wrong());
+            match word {
+                "by" => event.by = text()?,
+                "effect" => event.effect = Some(text()?),
+                "target" => event.target = Some(text()?),
+                "result" => event.result = Some(text()?),
+                "part" => event.part = value.parse().map_err(|_| wrong())?,
+                "allowed" => {
+                    event.allowed = value.parse().map_err(|_| wrong())?;
+                    out.extend(open.take());
+                }
+                _ => return Err(wrong()),
+            }
+        }
+        if open.is_none() {
+            done = at;
+        }
+    }
+    Ok((out, done))
+}
+
+/// The items of a file, in its order. An error says what is wrong with it.
+pub fn read(text: &str) -> Result<Vec<Item>, String> {
+    whole(text).map(|(items, _)| items)
+}
+
+/// The items of a file, and what happened before, if the file tells it.
+pub fn whole(text: &str) -> Result<(Vec<Item>, Vec<Event>), String> {
+    let mut lines: Vec<&str> = text.trim_end().lines().collect();
+    if lines.pop().map(str::trim) != Some(END) || lines.iter().any(|l| l.trim() == END) {
+        return Err(format!("its last line has to be {END}. Was it cut?"));
+    }
+    let halves: toml::Table = lines.join("\n").parse().map_err(|e: toml::de::Error| format!("it isn't TOML: {}", e.message().lines().next().unwrap_or_default()))?;
+    let (mut out, mut past) = (Vec::new(), Vec::new());
+    for (half, some) in halves {
+        if !["guidance", "control", "query"].contains(&half.as_str()) {
+            return Err(format!("it can have [[guidance]], [[control]] and [[query]], and not {half}"));
+        }
+        let Some(some) = some.as_array() else { return Err(format!("{half} needs two brackets: [[{half}]]")) };
+        for (n, one) in some.iter().enumerate() {
+            let which = format!("{half} {}", n + 1);
+            let Ok(Value::Object(one)) = serde_json::to_value(one) else { return Err(format!("{half} needs two brackets: [[{half}]]")) };
+            if half == "query" {
+                let known = one.keys().all(|k| STEP.contains(&k.as_str())) && one.contains_key("allowed");
+                let step = serde_json::from_value(Value::Object(one)).ok().filter(|_| known);
+                past.push(step.ok_or(format!("{which} needs by and allowed, and can have {}", STEP[1..5].join(", ")))?);
+                continue;
+            }
+            let item = split(one).map_err(|why| format!("{which}: {why}"))?;
+            if item.is_control() != (half == "control") {
+                return Err(format!("{which} isn't {}", if half == "control" { "a control. Guidance is what the model gets before it answers" } else { "guidance. Everything with on, perform or decide is a control" }));
+            }
+            if half == "control" && item.on.is_none() && item.when.is_empty() {
+                return Err(format!("{which} needs on, after, just, events or program"));
+            }
+            out.push(item);
+        }
+    }
+    Ok((out, past))
+}
+
+/// The parts of an item. The words of `when` and `then` can't be confused, so a file leaves the two names out.
+fn split(one: Map<String, Value>) -> Result<Item, String> {
+    let mut item = Item { when: Map::new(), on: None, then: Map::new() };
+    for (key, value) in one {
+        let table = |v: &Value| v.as_object().cloned().ok_or(format!("{key} needs braces, such as {{ effect = \"read\", target = \"docs/*\" }}"));
+        let fits = match key.as_str() {
+            "on" => {
+                item.on = Some(texts(table(&value)?)?);
+                continue;
+            }
+            "after" | "just" => needs(!texts(table(&value)?)?.is_empty(), "say what it is like"),
+            "events" => needs(value.is_u64(), "events needs a number"),
+            "say" => needs(value.is_string() || names_a_program(&value), "say needs a text"),
+            "perform" | "program" => needs(value.is_string(), "the name of a program is a text"),
+            "set" => needs(value.is_object(), "set needs braces, such as { effort = \"high\" }"),
+            "replace" => needs(is_pair(&value) || value.is_string() || names_a_program(&value), "replace needs two texts: [\"find\", \"with\"]"),
+            "decide" => needs(value.as_str().and_then(Decision::read).is_some() || names_a_program(&value), "decide needs allow, ask or deny"),
+            _ => Ok(()),
+        };
+        fits?;
+        let part = if WHEN.contains(&key.as_str()) { &mut item.when } else { &mut item.then };
+        part.insert(key, value);
+    }
+    Ok(item)
+}
+
+fn needs(fits: bool, why: &str) -> Result<(), String> {
+    fits.then_some(()).ok_or_else(|| why.into())
+}
+
+fn texts(pattern: Map<String, Value>) -> Result<Map<String, Value>, String> {
+    let wrong = pattern.iter().find(|(k, v)| PATTERN.contains(&k.as_str()) && !v.is_string());
+    wrong.map_or(Ok(pattern.clone()), |(k, _)| Err(format!("{k} needs a text")))
+}
+
+/// What a program of this computer makes of what happened and of the action, or none if there is no such program or if it fails. A configuration can name one and
+/// can't bring one. Whoever gives the programs also gives them what happened.
+pub type Programs<'a> = &'a dyn Fn(&str, Option<&Event>) -> Option<Value>;
+
+/// An item, with what it knows about the past.
+pub type Known<'a> = (&'a Item, &'a State);
+
+/// The value itself, or what its program makes of the facts.
+fn value(given: &Value, programs: Programs, event: Option<&Event>) -> Option<Value> {
+    if names_a_program(given) { programs(given["program"].as_str()?, event) } else { Some(given.clone()) }
+}
+
+/// `{ program = "NAME" }`: a value that a program works out.
+pub fn names_a_program(value: &Value) -> bool {
+    value.as_object().is_some_and(|v| v.len() == 1 && v.get("program").is_some_and(Value::is_string))
+}
+
+fn is_pair(value: &Value) -> bool {
+    value.as_array().is_some_and(|v| v.len() == 2 && v.iter().all(Value::is_string))
+}
+
+/// One name for each place: a, /a, ./a and b/../a are the same.
+pub fn place(target: &str) -> String {
+    let mut parts = Vec::new();
+    for part in target.split('/') {
+        match part {
+            "" | "." => {}
+            ".." => drop(parts.pop()),
+            part => parts.push(part),
+        }
+    }
+    parts.join("/")
+}
+
+/// A pattern of places as an expression: `*` is any text, also over folders, `?` one character, and `[ab]` one of them.
+fn glob(pattern: &str) -> Option<Regex> {
+    let chars: Vec<char> = pattern.chars().collect();
+    let (mut out, mut n) = (String::from(r"(?s)\A"), 0);
+    while n < chars.len() {
+        let c = chars[n];
+        n += 1;
+        match c {
+            '*' => out.push_str(".*"),
+            '?' => out.push('.'),
+            '[' => {
+                let start = n + usize::from(chars.get(n) == Some(&'!'));
+                // A bracket right after the first one is one of the characters.
+                let Some(end) = (start + 1..chars.len()).find(|i| chars[*i] == ']') else {
+                    out.push_str(r"\[");
+                    continue;
+                };
+                out.push_str(if start > n { "[^" } else { "[" });
+                chars[start..end].iter().for_each(|c| if c.is_alphanumeric() || *c == '-' { out.push(*c) } else { out.extend(['\\', *c]) });
+                out.push(']');
+                n = end + 1;
+            }
+            c => out.push_str(&regex::escape(&c.to_string())),
+        }
+    }
+    Regex::new(&(out + r"\z")).ok()
+}
+
+type Kept = RefCell<HashMap<String, Option<Regex>>>;
+thread_local! {
+    static PLACES: Kept = RefCell::default();
+    static RESULTS: Kept = RefCell::default();
+}
+
+/// Does the text fit the pattern? None if the pattern can't be read. A session can have thousands of events, so each pattern is made only once.
+fn matches(kept: &'static LocalKey<Kept>, make: fn(&str) -> Option<Regex>, pattern: &str, text: &str) -> Option<bool> {
+    kept.with_borrow_mut(|kept| {
+        if !kept.contains_key(pattern) {
+            kept.insert(pattern.into(), make(pattern));
+        }
+        kept[pattern].as_ref().map(|r| r.is_match(text))
+    })
+}
+
+fn is_at(pattern: &str, path: &str) -> Option<bool> {
+    matches(&PLACES, |p| glob(&place(p)), pattern, path)
+}
+
+/// Does the pattern of places fit this path?
+pub fn fits(pattern: &str, path: &str) -> bool {
+    is_at(pattern, path) == Some(true)
+}
+
+/// False if one part is false, not known if one can't be known, else true.
+fn all_of(parts: impl IntoIterator<Item = Option<bool>>) -> Option<bool> {
+    let parts: Vec<_> = parts.into_iter().collect();
+    if parts.contains(&Some(false)) { Some(false) } else if parts.contains(&None) { None } else { Some(true) }
+}
+
+/// Is the event like the pattern? None if that can't be known, as for a place that an action should have and doesn't name.
+fn like(pattern: &Map<String, Value>, by: Option<&str>, event: &Event) -> Option<bool> {
+    let text = |key: &str| pattern.get(key).and_then(Value::as_str);
+    let no_place = text("target").is_some() && event.target.is_none();
+    let should_have_one = event.by != "harness" && !matches!(event.effect.as_deref(), Some("say" | "prompt"));
+    let unknown = pattern.keys().any(|k| !PATTERN.contains(&k.as_str())) || (text("result").is_some() && event.result.is_none()) || (no_place && should_have_one);
+    let mut parts = if unknown { vec![None] } else { Vec::new() };
+    parts.extend(text("by").or(by).map(|by| Some(by == event.by)));
+    parts.extend(text("effect").map(|effect| Some(Some(effect) == event.effect.as_deref())));
+    if let Some(target) = text("target") {
+        match &event.target {
+            Some(path) => parts.push(is_at(target, path)),
+            None if !unknown => parts.push(Some(false)),
+            None => {}
+        }
+    }
+    if let (Some(result), Some(got)) = (text("result"), &event.result) {
+        parts.push(matches(&RESULTS, |r| Regex::new(r).ok(), result, got));
+    }
+    all_of(parts)
+}
+
+/// True if one of the two is, not known if one can't be known, else false.
+fn either(a: Option<bool>, b: Option<bool>) -> Option<bool> {
+    if a == Some(true) || b == Some(true) { Some(true) } else { a.and(b) }
+}
+
+/// What a program says to a question: yes or no, or true or false.
+fn yes(said: &Value) -> Option<bool> {
+    said.as_bool().or_else(|| match said.as_str()?.trim().to_lowercase().as_str() {
+        "yes" | "true" => Some(true),
+        "no" | "false" => Some(false),
+        _ => None,
+    })
+}
+
+/// Does the item apply here? None if that can't be known.
+pub fn applies((item, state): Known, programs: Programs, event: Option<&Event>) -> Option<bool> {
+    let mut parts = Vec::new();
+    for (key, value) in &item.when {
+        parts.push(match (key.as_str(), value) {
+            ("after", _) => state.after,
+            ("just", _) => state.just,
+            ("events", n) => n.as_u64().map(|n| state.steps >= n),
+            ("program", Value::String(name)) => programs(name, event).and_then(|said| yes(&said)),
+            _ => None,
+        });
+    }
+    if let Some(on) = &item.on {
+        parts.push(event.and_then(|e| like(on, Some("model"), e)));
+    }
+    all_of(parts)
+}
+
+/// The values of this word in the items that surely apply. None for a value that its program didn't give.
+pub fn follow(items: &[Known], word: &str, programs: Programs, event: Option<&Event>) -> Vec<Option<Value>> {
+    let here = items.iter().filter(|i| i.0.is(word) && applies(**i, programs, event) == Some(true));
+    here.map(|(i, _)| value(&i.then[word], programs, event)).collect()
+}
+
+/// The texts that go in before the model answers. Where it can't be known, the text goes in: one too many is better than one that is lost.
+pub fn said(items: &[Known], programs: Programs) -> Vec<String> {
+    let here = items.iter().filter(|i| i.0.on.is_none() && i.0.is("say") && applies(**i, programs, None) != Some(false));
+    here.filter_map(|(i, _)| Some(value(&i.then["say"], programs, None)?.as_str()?.to_string())).collect()
+}
+
+/// The strictest decision of all items that may apply, and `Allow` when none of them says anything.
+pub fn decide(items: &[Known], programs: Programs, event: Option<&Event>) -> Decision {
+    let vote = |known: &Known| {
+        let (item, sure) = (known.0, applies(*known, programs, event));
+        let silent = sure == Some(false) || item.is("say") || (sure == Some(true) && !item.is("decide") && item.word().is_some());
+        // An item that can't be followed counts as a refusal.
+        let said = || if item.is("decide") { value(&item.then["decide"], programs, event)?.as_str().and_then(Decision::read) } else { None };
+        if silent { Decision::Allow } else { said().unwrap_or(Decision::Deny) }
+    };
+    items.iter().map(vote).max().unwrap_or(Decision::Allow)
+}
+
+/// The text after a `replace`: another text, or what is found in it replaced. None if that can't be done.
+pub fn change(text: &str, new: &Value) -> Option<String> {
+    if let Some(new) = new.as_str() {
+        return Some(new.into());
+    }
+    let [find, with] = new.as_array()?.as_slice() else { return None };
+    Some(Regex::new(find.as_str()?).ok()?.replace_all(text, groups(with.as_str()?)?).into_owned())
+}
+
+/// `\1` and `\g<name>` stand for what a group found, as in the study's program. A dollar is a dollar.
+fn groups(with: &str) -> Option<String> {
+    let (mut out, mut chars) = (String::new(), with.chars());
+    while let Some(c) = chars.next() {
+        match c {
+            '$' => out.push_str("$$"),
+            '\\' => match chars.next()? {
+                d @ '1'..='9' => out.push_str(&format!("${{{d}}}")),
+                'g' => {
+                    let (name, rest) = chars.as_str().strip_prefix('<')?.split_once('>')?;
+                    out.push_str(&format!("${{{name}}}"));
+                    chars = rest.chars();
+                }
+                'n' => out.push('\n'),
+                't' => out.push('\t'),
+                '\\' => out.push('\\'),
+                _ => return None,
+            },
+            c => out.push(c),
+        }
+    }
+    Some(out)
+}

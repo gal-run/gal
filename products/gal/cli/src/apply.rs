@@ -1,0 +1,908 @@
+//! `gal apply`: gives each agent what the project says once, in `.agents/rules.gal` (questions 024 to 026).
+//!
+//! Every item goes into the agent's own settings where they can say it: that holds without this program, and the agent knows its own files best. The rest is
+//! carried by `gal follow`. What neither can do is named, so that nobody believes it works. Nothing that a person wrote is changed: what is ours is in the
+//! record, and only that is replaced or taken out.
+
+use crate::follow::{is_a_name, real, PROGRAMS};
+use crate::form::{self, names_a_program, place, Decision, Item};
+use crate::record::{Record, Wrote, RECORD};
+use crate::report::{self, Answer, Cell, Row};
+use crate::scan::project;
+use crate::table;
+use crate::walk::{walk, Limits, Walked};
+use serde::Serialize;
+use serde_json::ser::PrettyFormatter;
+use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+use toml_edit::{DocumentMut, Item as Toml};
+
+const USAGE: &str = "usage: gal apply [FOLDER] [--for AGENT] [--dry-run] [--import]
+
+Gives Claude Code and Codex what .agents/rules.gal says, each in its own
+files. Run it again after every change. What you wrote in those files yourself stays.
+
+  --for AGENT   claude or codex. Default: those that are set up here or installed
+  --dry-run     show what would arrive and which files would change, and write nothing
+  --import      start the file with what .claude/settings.json refuses or asks about already";
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+pub enum Agent {
+    Claude,
+    Codex,
+}
+
+impl Agent {
+    pub const ALL: [Agent; 2] = [Agent::Claude, Agent::Codex];
+
+    pub fn read(word: &str) -> Option<Self> {
+        Self::ALL.into_iter().find(|a| word == a.word() || word == a.id())
+    }
+
+    pub fn id(self) -> &'static str {
+        if self == Agent::Claude { "claude-code" } else { "openai-codex" }
+    }
+
+    fn word(self) -> &'static str {
+        if self == Agent::Claude { "claude" } else { "codex" }
+    }
+
+    fn name(self) -> &'static str {
+        if self == Agent::Claude { "Claude Code" } else { "Codex" }
+    }
+
+    /// The actions of the agent that can be seen, in the words of the format. Tools of a server are called by their own name.
+    fn does(self, effect: &str) -> bool {
+        let own: &[&str] = if self == Agent::Claude { &["read", "write", "run", "search", "connect", "load", "websearch", "agent"] } else { &["read", "write", "run"] };
+        own.contains(&effect) || effect.starts_with("mcp__")
+    }
+
+    /// The file with its settings, and the one with the programs that it starts.
+    fn files(self) -> (&'static str, &'static str) {
+        if self == Agent::Claude { (CLAUDE, CLAUDE) } else { (CODEX, ".codex/hooks.json") }
+    }
+}
+
+const CLAUDE: &str = ".claude/settings.json";
+const CODEX: &str = ".codex/config.toml";
+/// Our own folder for texts: Claude Code reads every file in `.claude/rules`.
+const TEXTS: &str = ".claude/rules/gal/";
+const COMMANDS: &str = ".codex/rules/gal.rules";
+const SKILLS: &str = ".agents/skills";
+/// Claude Code looks for them here, so this becomes a link to the folder above.
+const LINK: &str = ".claude/skills";
+/// Without this, Codex tells its model the names of the skills and not what they are for (question 024).
+const DESCRIPTIONS: &str = "features.omit_skill_descriptions";
+/// The agent may change its own controls only when a person says yes. That it can't do so by itself is what question 019 asks for.
+const OWN: [&str; 6] = [form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".claude/settings.local.json", ".codex/**"];
+
+/// How an item reaches an agent.
+#[derive(Debug, Clone, PartialEq)]
+enum Way {
+    /// Claude Code: a text for every session, or one that comes with some files.
+    Text { paths: Vec<String>, text: String },
+    /// Claude Code: a permission rule.
+    Rules(Decision, Vec<String>),
+    /// A setting of the agent.
+    Setting(&'static str, Value),
+    /// Codex: a file or folder that its sandbox closes, to reading or to changes.
+    Closed(String, &'static str),
+    /// Codex: a rule for commands that start with these words.
+    Command(Vec<String>, Decision),
+    /// `gal follow` carries it.
+    Follow,
+    /// A person's own rule says it already.
+    Theirs,
+}
+
+/// The way for one item, with what is only half true about it, or why there is none.
+type Found = Result<(Way, Option<String>), String>;
+
+/// What a person set in the agent's own files, which we don't touch.
+#[derive(Default)]
+struct Theirs {
+    names: Vec<String>,
+    /// Their rules in the words of the format, each with its decision.
+    rules: Vec<(Decision, Place)>,
+}
+
+impl Theirs {
+    fn has(&self, name: &str) -> bool {
+        self.names.iter().any(|n| n == name || n.starts_with(&format!("{name}.")))
+    }
+}
+
+/// A control that can't be followed as it is written isn't dropped: `gal follow` refuses what it may be about, so that nothing gets looser (question 026).
+fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
+    let refuses = |why: String| if item.is_control() && !item.then.contains_key("perform") { Ok((Way::Follow, Some(format!("it refuses, because {why}")))) } else { Err(why) };
+    if let Some(why) = item.unknown() {
+        return refuses(why);
+    }
+    let (word, value) = item.word().ok_or("it has no word")?;
+    let named = item.when.get("program").or(if word == "perform" { Some(value) } else { value.get("program").filter(|_| names_a_program(value)) });
+    if let Some(name) = named.and_then(Value::as_str).filter(|n| !(*n == "memory" && word == "say") && !starts(root, n)) {
+        return refuses(format!("there is no program {name} in {PROGRAMS} that can be started"));
+    }
+    for (part, pattern) in item.patterns() {
+        let text = |key: &str| pattern.get(key).and_then(Value::as_str);
+        match text("by") {
+            Some("harness") if part != "on" => continue,
+            None | Some("model" | "sub") => {}
+            Some(who) => return Err(format!("gal doesn't see what {who} does")),
+        }
+        if let Some(effect) = text("effect").filter(|e| !agent.does(e)) {
+            return Err(format!("no action of {} is called {effect}", agent.name()));
+        }
+        if text("result").is_some_and(|r| regex::Regex::new(r).is_err()) {
+            return refuses("its result isn't a search pattern that can be read".into());
+        }
+    }
+    let on = |key: &str| item.on.as_ref().and_then(|on| on.get(key)).and_then(Value::as_str);
+    let (always, reads) = (item.when.is_empty(), on("effect").is_none_or(|e| e == "read"));
+    let plain = value.as_str().filter(|_| !names_a_program(value));
+    let settings = agent.files().0;
+    match word {
+        "say" if item.on.is_none() && always && agent == Agent::Claude => Ok((plain.map_or(Way::Follow, |t| Way::Text { paths: Vec::new(), text: t.into() }), None)),
+        "say" if item.on.is_none() && always && !theirs.has(DEVELOPER) => Ok((plain.map_or(Way::Follow, |t| Way::Setting(DEVELOPER, json!(t))), None)),
+        "say" if item.on.is_none() && agent == Agent::Claude => {
+            let after = item.when.get("after").filter(|_| item.when.len() == 1).and_then(Value::as_object);
+            let path = after.filter(|a| a.len() == 2 && a.get("effect") == Some(&json!("read"))).and_then(|a| paths(a.get("target")?.as_str()?));
+            Ok((plain.zip(path).map_or(Way::Follow, |(t, path)| Way::Text { paths: vec![path], text: t.into() }), None))
+        }
+        "say" => Ok((Way::Follow, None)),
+        "set" if item.on.is_some() || !always => Err("a setting can't change during the work".into()),
+        "set" => {
+            let (name, value) = value.as_object().and_then(|v| v.iter().next().filter(|_| v.len() == 1)).ok_or("write one setting in each item")?;
+            let theirs_too = |key: &'static str| if theirs.has(key) { Err(format!("{settings} sets {key} already")) } else { Ok((Way::Setting(key, value.clone()), None)) };
+            let makers = |v: &Value| v.as_str().is_some_and(|v| ["claude", "opus", "sonnet", "haiku", "fable"].iter().any(|m| v.starts_with(m)));
+            match (name.as_str(), agent) {
+                ("effort", Agent::Claude) => theirs_too("effortLevel"),
+                ("effort", Agent::Codex) => theirs_too("model_reasoning_effort"),
+                ("model", _) if makers(value) != (agent == Agent::Claude) => Err(format!("{} has no model with this name", agent.name())),
+                ("model", _) => theirs_too("model"),
+                _ => Err(format!("gal doesn't know the setting {name}")),
+            }
+        }
+        "replace" if item.on.is_none() => Err("what the model gets can be added to, and not changed".into()),
+        "replace" if on("effect").is_some_and(|e| e != "write" && e != "run") => Err("only what is written or run has a text to change".into()),
+        "replace" => Ok((Way::Follow, None)),
+        "perform" if item.on.is_some() => Err("a program can't take the place of an action".into()),
+        "perform" => Ok((Way::Follow, None)),
+        _ => {
+            let decision = plain.and_then(Decision::read);
+            let there = |d: Decision| always && on("by").is_none() && theirs.rules.iter().any(|(theirs, (effect, target))| *theirs == d && on("effect") == Some(effect) && on("target") == target.as_deref());
+            if decision.is_some_and(there) {
+                return Ok((Way::Theirs, None));
+            }
+            let own = decision.filter(|_| always && matches!(on("by"), None | Some("model"))).and_then(|d| if agent == Agent::Claude { claude_rules(d, on("effect"), on("target")) } else { codex_rule(root, d, on("effect"), on("target"), theirs) });
+            match (own, decision) {
+                (Some(own), _) => Ok((own, None)),
+                (None, Some(Decision::Allow)) => Err(format!("{} decides by itself what it allows, and its settings can't say this", agent.name())),
+                (None, Some(Decision::Ask)) if agent == Agent::Codex => Ok((Way::Follow, Some("it refuses, because Codex can't ask a person here".into()))),
+                (None, _) if agent == Agent::Codex && item.on.is_some() && reads => Ok((Way::Follow, Some("it sees a file only when a command names it".into()))),
+                (None, _) => Ok((Way::Follow, None)),
+            }
+        }
+    }
+}
+
+const DEVELOPER: &str = "developer_instructions";
+
+/// Can this program of the project be started?
+fn starts(root: &Path, name: &str) -> bool {
+    let file = root.join(PROGRAMS).join(name);
+    #[cfg(unix)]
+    let may = file.metadata().is_ok_and(|m| std::os::unix::fs::PermissionsExt::mode(&m.permissions()) & 0o111 != 0);
+    #[cfg(not(unix))]
+    let may = true;
+    is_a_name(name) && file.is_file() && may
+}
+
+fn plain(text: &str) -> bool {
+    !text.is_empty() && text.chars().all(|c| c.is_alphanumeric() || "_.-".contains(c))
+}
+
+/// A pattern of the format as Claude Code writes one, or none if it can't: there `*` ends at a folder, and here it doesn't.
+fn paths(target: &str) -> Option<String> {
+    let target = place(target);
+    let (folder, last) = target.rsplit_once('/').map_or(("", target.as_str()), |(f, l)| (f, l));
+    let before = if folder.is_empty() { String::new() } else { format!("{folder}/") };
+    if !folder.split('/').all(|f| folder.is_empty() || plain(f)) {
+        return None;
+    }
+    match last.strip_prefix('*') {
+        Some("") => Some(format!("{before}**")),
+        Some(end) if plain(end) => Some(format!("{before}**/*{end}")),
+        None if plain(last) => Some(target),
+        _ => None,
+    }
+}
+
+fn claude_rules(decision: Decision, effect: Option<&str>, target: Option<&str>) -> Option<Way> {
+    let rules = match (effect, target) {
+        // The slash at the start means the project's folder. Without it, Claude Code closes every place with this name, however deep.
+        (Some("read"), Some(t)) => vec![format!("Read(/{})", paths(t)?)],
+        (Some("write"), Some(t)) => vec![format!("Edit(/{})", paths(t)?)],
+        (None, Some(t)) if decision != Decision::Allow => vec![format!("Read(/{})", paths(t)?), format!("Edit(/{})", paths(t)?)],
+        (Some("run"), None) => vec!["Bash".into()],
+        (Some("run"), Some(t)) if !t.trim().is_empty() && !t.contains(['(', ')', '[', '?', ':', '\\', '/']) => vec![format!("Bash({t})")],
+        (Some("connect"), None) => vec!["WebFetch".into()],
+        (Some("connect"), Some(t)) if plain(t) => vec![format!("WebFetch(domain:{t})")],
+        (Some("load"), Some(t)) if plain(t) => vec![format!("Skill({t})")],
+        (Some(tool), None) if tool.starts_with("mcp__") => vec![tool.into()],
+        _ => return None,
+    };
+    Some(Way::Rules(decision, rules))
+}
+
+fn codex_rule(root: &Path, decision: Decision, effect: Option<&str>, target: Option<&str>, theirs: &Theirs) -> Option<Way> {
+    let target = target?;
+    match effect? {
+        "read" | "write" if decision == Decision::Deny && !SANDBOX.iter().any(|s| theirs.has(s)) => {
+            let path = place(target.strip_suffix("/*").unwrap_or(target));
+            // Its sandbox closes what is there. A folder is closed with everything in it, so a pattern without `/*` has to be a file.
+            let there = root.join(&path).metadata().is_ok_and(|m| m.is_dir() == target.ends_with("/*"));
+            (there && !path.is_empty() && path.split('/').all(plain)).then(|| Way::Closed(path, if effect == Some("read") { "deny" } else { "read" }))
+        }
+        "run" if decision != Decision::Allow => {
+            // `git push *` is every command that starts with the two words. In `git push*` the star belongs to a word, which its rules can't say.
+            let words: Vec<String> = target.strip_suffix(" *").unwrap_or(target).split(' ').map(String::from).collect();
+            words.iter().all(|w| plain(w)).then_some(Way::Command(words, decision))
+        }
+        _ => None,
+    }
+}
+
+/// Settings with which a person already chose what Codex may do.
+const SANDBOX: [&str; 4] = ["default_permissions", "permissions", "sandbox_mode", "sandbox_workspace_write"];
+
+/// Everything that one agent should have, and what a person would want to know about it.
+pub struct Plan {
+    pub agent: Agent,
+    ways: Vec<Found>,
+    wrote: Wrote,
+    changes: Vec<Change>,
+}
+
+#[derive(Debug, PartialEq)]
+enum Change {
+    Write(&'static str, String),
+    /// A file of our own, with its new text.
+    Ours(String, String),
+    Remove(String),
+    /// `.claude/skills`, as a link to the folder that all agents share.
+    Link,
+}
+
+impl Change {
+    fn path(&self) -> &str {
+        match self {
+            Change::Write(path, _) => path,
+            Change::Ours(path, _) | Change::Remove(path) => path,
+            Change::Link => LINK,
+        }
+    }
+}
+
+fn text_of(root: &Path, path: &str) -> Result<Option<String>, String> {
+    match fs::read_to_string(root.join(path)) {
+        Ok(text) => Ok(Some(text)),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+        Err(e) => Err(format!("{path} can't be read: {}", e.kind())),
+    }
+}
+
+impl Plan {
+    /// What `items` ask for, against what is in the project now. Nothing is written.
+    pub fn new(root: &Path, items: &[Item], agent: Agent, record: &Record) -> Result<Plan, String> {
+        let before = record.wrote(agent);
+        let (settings, programs) = agent.files();
+        let mut parts = Parts::open(root, agent, &before)?;
+        let theirs = parts.theirs(root);
+        let ways: Vec<Found> = items.iter().map(|item| way(root, item, agent, &theirs)).collect();
+        let mut wrote = Wrote::default();
+        let mut files: BTreeMap<String, String> = BTreeMap::new();
+        let (mut texts, mut closed, mut commands): (Vec<String>, Vec<(String, &str)>, Vec<String>) = Default::default();
+        for (n, found) in ways.iter().enumerate() {
+            match found {
+                Ok((Way::Text { paths, text }, _)) if paths.is_empty() => texts.push(text.clone()),
+                Ok((Way::Text { paths, text }, _)) => drop(files.insert(format!("{TEXTS}{}.md", n + 1), format!("---\npaths:\n{}---\n\n{}\n", paths.iter().map(|p| format!("  - {}\n", json!(p))).collect::<String>(), text.trim()))),
+                Ok((Way::Rules(decision, rules), _)) => rules.iter().for_each(|r| wrote.rule(*decision, r.clone())),
+                Ok((Way::Setting(DEVELOPER, text), _)) => texts.extend(text.as_str().map(String::from)),
+                Ok((Way::Setting(name, value), _)) => drop(wrote.settings.insert(name.to_string(), value.clone())),
+                Ok((Way::Closed(path, word), _)) => closed.push((path.clone(), word)),
+                Ok((Way::Command(words, decision), _)) => commands.push(format!("prefix_rule(pattern = {}, decision = {:?})\n", json!(words), if *decision == Decision::Deny { "forbidden" } else { "prompt" })),
+                Ok((Way::Follow, _)) => drop(wrote.follows.insert(n)),
+                Ok((Way::Theirs, _)) | Err(_) => {}
+            }
+        }
+        let texts = texts.iter().map(|t| t.trim()).collect::<Vec<_>>().join("\n\n");
+        let skills = root.join(SKILLS).is_dir() && root.join(form::FILE).is_file();
+        match agent {
+            Agent::Claude => {
+                if !texts.is_empty() {
+                    files.insert(format!("{TEXTS}always.md"), texts + "\n");
+                }
+                if items.iter().any(Item::is_control) {
+                    OWN.iter().for_each(|path| wrote.rule(Decision::Ask, format!("Edit(/{path})")));
+                }
+            }
+            Agent::Codex => {
+                if !texts.is_empty() {
+                    wrote.settings.insert(DEVELOPER.into(), json!(texts));
+                }
+                if !closed.is_empty() {
+                    // The strictest word for a path counts.
+                    closed.sort_by_key(|(_, word)| *word != "read");
+                    let roots: Map<String, Value> = [(".".to_string(), json!("write"))].into_iter().chain(closed.into_iter().map(|(path, word)| (path, json!(word)))).collect();
+                    wrote.settings.insert("default_permissions".into(), json!("gal"));
+                    wrote.settings.insert("permissions.gal".into(), json!({ "extends": ":workspace", "filesystem": { ":workspace_roots": roots } }));
+                }
+                if skills && !theirs.has(DESCRIPTIONS) {
+                    wrote.settings.insert(DESCRIPTIONS.into(), json!(false));
+                }
+                if !commands.is_empty() {
+                    files.insert(COMMANDS.into(), commands.concat());
+                }
+            }
+        }
+        let mut changes = Vec::new();
+        // A rule that a person wrote too stays theirs.
+        for (word, rules) in &mut wrote.rules {
+            rules.retain(|r| !parts.json.get("permissions").and_then(|p| p[word.as_str()].as_array()).is_some_and(|l| l.iter().any(|theirs| theirs == r)));
+        }
+        wrote.rules.retain(|_, rules| !rules.is_empty());
+        parts.put(&wrote)?;
+        let mut write = |path: &'static str, was: &Option<String>, now: Option<String>| match now {
+            Some(now) if was.as_ref() != Some(&now) => changes.push(Change::Write(path, now)),
+            None if was.is_some() => changes.push(Change::Remove(path.into())),
+            _ => {}
+        };
+        write(settings, &parts.was.0, parts.settings());
+        if programs != settings {
+            write(programs, &parts.was.1, parts.programs());
+        }
+        wrote.files = files.keys().cloned().collect();
+        for (path, text) in files {
+            if text_of(root, &path)?.as_ref() != Some(&text) {
+                changes.push(Change::Ours(path, text));
+            }
+        }
+        if cfg!(unix) && agent == Agent::Claude && skills {
+            let there = root.join(LINK).symlink_metadata().is_ok();
+            if !there {
+                changes.push(Change::Link);
+            }
+            if !there || before.files.contains(LINK) {
+                wrote.files.insert(LINK.into());
+            }
+        }
+        // Only files with our names, whatever a record says.
+        let ours = |path: &&String| match path.as_str() {
+            LINK => root.join(LINK).is_symlink(),
+            path => (path.starts_with(TEXTS) && !path.contains("..") || path == COMMANDS) && root.join(path).is_file(),
+        };
+        changes.extend(before.files.iter().filter(ours).filter(|p| !wrote.files.contains(*p)).map(|p| Change::Remove(p.clone())));
+        Ok(Plan { agent, ways, wrote, changes })
+    }
+
+    /// What is ours in the files of this agent when only these changes were made.
+    fn half_done(&self, record: &Record, done: &[&Change]) -> Wrote {
+        let (was, settings) = (record.wrote(self.agent), self.agent.files().0);
+        let files = &was.files | &self.wrote.files;
+        let new = done.iter().any(|c| c.path() == settings) || !self.changes.iter().any(|c| c.path() == settings);
+        Wrote { files, ..if new { self.wrote.clone() } else { was } }
+    }
+
+    /// Does the agent have everything that can reach it?
+    pub fn is_done(&self) -> bool {
+        self.changes.is_empty()
+    }
+
+    /// The answer for all items together.
+    pub fn cell(&self) -> Cell {
+        let (none, half) = (self.ways.iter().filter(|w| w.is_err()).count(), self.ways.iter().filter(|w| matches!(w, Ok((_, Some(_))))).count());
+        match (none, half) {
+            (0, 0) => Cell { answer: Answer::Yes, why: None },
+            (n, _) if n == self.ways.len() => Cell { answer: Answer::No, why: Some("nothing in it can be told to this agent".into()) },
+            _ => Cell { answer: Answer::Partly, why: Some(format!("{} of {} items don't arrive, or not fully: gal apply --dry-run says which", none + half, self.ways.len())) },
+        }
+    }
+}
+
+/// The two files of an agent with our own part taken out, ready to take the new one.
+struct Parts {
+    agent: Agent,
+    was: (Option<String>, Option<String>),
+    json: Map<String, Value>,
+    toml: DocumentMut,
+}
+
+impl Parts {
+    fn open(root: &Path, agent: Agent, before: &Wrote) -> Result<Parts, String> {
+        let (settings, programs) = agent.files();
+        let was = (text_of(root, settings)?, if programs == settings { None } else { text_of(root, programs)? });
+        let (json, toml) = if agent == Agent::Claude { (&was.0, None) } else { (&was.1, was.0.as_ref()) };
+        let json: Value = json.as_ref().filter(|t| !t.trim().is_empty()).map_or(Ok(json!({})), |t| serde_json::from_str(t).map_err(|e| format!("{programs} can't be read: line {} isn't valid JSON", e.line())))?;
+        let Value::Object(json) = json else { return Err(format!("{programs} can't be read: it isn't a JSON object")) };
+        let toml: DocumentMut = toml.map_or(Ok(DocumentMut::new()), |t| t.parse()).map_err(|e: toml_edit::TomlError| format!("{CODEX} isn't TOML: {}", e.message()))?;
+        let mut parts = Parts { agent, was, json, toml };
+        parts.take(before);
+        Ok(parts)
+    }
+
+    fn take(&mut self, before: &Wrote) {
+        if let Some(Value::Object(hooks)) = self.json.get_mut("hooks") {
+            for groups in hooks.values_mut().filter_map(Value::as_array_mut) {
+                groups.retain_mut(|group| {
+                    let Some(programs) = group.get_mut("hooks").and_then(Value::as_array_mut) else { return true };
+                    let all = programs.len();
+                    programs.retain(|p| !p["command"].as_str().is_some_and(|c| c.starts_with("gal follow ")));
+                    // A person can have put a program of their own beside it.
+                    programs.len() == all || !programs.is_empty()
+                });
+            }
+            hooks.retain(|_, groups| groups.as_array().is_none_or(|g| !g.is_empty()));
+        }
+        if let Some(Value::Object(permissions)) = self.json.get_mut("permissions") {
+            for (word, rules) in &before.rules {
+                if let Some(list) = permissions.get_mut(word).and_then(Value::as_array_mut) {
+                    list.retain(|r| !r.as_str().is_some_and(|r| rules.iter().any(|ours| ours == r)));
+                }
+            }
+            permissions.retain(|word, list| !before.rules.contains_key(word) || list.as_array().is_none_or(|l| !l.is_empty()));
+        }
+        for name in ["hooks", "permissions"] {
+            if self.json.get(name).and_then(Value::as_object).is_some_and(Map::is_empty) {
+                self.json.shift_remove(name);
+            }
+        }
+        for (name, value) in &before.settings {
+            if self.agent == Agent::Claude {
+                if self.json.get(name) == Some(value) {
+                    self.json.shift_remove(name);
+                }
+            } else {
+                take(&mut self.toml, name, value);
+            }
+        }
+    }
+
+    fn theirs(&self, root: &Path) -> Theirs {
+        let mut names: Vec<String> = if self.agent == Agent::Claude { self.json.keys().cloned().collect() } else { Vec::new() };
+        for (key, item) in self.toml.iter() {
+            names.push(key.into());
+            names.extend(item.as_table_like().into_iter().flat_map(|t| t.iter()).map(|(k, _)| format!("{key}.{k}")));
+        }
+        let rules = if self.agent == Agent::Claude { rules_of(root, &Value::Object(self.json.clone())) } else { Vec::new() };
+        Theirs { names, rules: rules.into_iter().filter_map(|(word, _, places)| Some((Decision::read(word)?, places))).flat_map(|(d, places)| places.into_iter().map(move |p| (d, p))).collect() }
+    }
+
+    fn put(&mut self, wrote: &Wrote) -> Result<(), String> {
+        let wrong = |name: &str| format!("{} has {name} in a shape that isn't expected", self.agent.files().1);
+        if !wrote.rules.is_empty() {
+            let permissions = self.json.entry("permissions").or_insert(json!({})).as_object_mut().ok_or(wrong("permissions"))?;
+            for (word, rules) in &wrote.rules {
+                let list = permissions.entry(word).or_insert(json!([])).as_array_mut().ok_or(wrong(word))?;
+                list.extend(rules.iter().map(|r| json!(r)));
+            }
+        }
+        if !wrote.follows.is_empty() {
+            let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
+            // Claude Code tells about an action that failed with a word of its own.
+            let failed = (self.agent == Agent::Claude).then_some("PostToolUseFailure");
+            for moment in ["SessionStart", "PreToolUse", "PostToolUse"].into_iter().chain(failed) {
+                // Exit code 2 refuses the action, also when gal isn't installed.
+                let mut one = json!({ "type": "command", "command": format!("gal follow {} || exit 2", self.agent.word()) });
+                if self.agent == Agent::Claude && moment == "PreToolUse" {
+                    // This also refuses when no answer comes in time.
+                    one["onFailure"] = json!("block");
+                }
+                let ours = json!({ "hooks": [one] });
+                hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
+            }
+        }
+        for (name, value) in &wrote.settings {
+            if self.agent == Agent::Claude {
+                self.json.insert(name.clone(), value.clone());
+            } else {
+                put(&mut self.toml, name, value)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// The text of a JSON file: as it was when nothing in it changed, and none when nothing is left in it.
+    fn json(&self, was: &Option<String>) -> Option<String> {
+        let same = was.as_ref().filter(|t| serde_json::from_str::<Value>(t).is_ok_and(|v| v.as_object() == Some(&self.json)));
+        let new = || {
+            // With the spaces that this person uses.
+            let space = was.iter().flat_map(|t| t.lines()).map(|l| &l[..l.len() - l.trim_start().len()]).find(|s| !s.is_empty()).unwrap_or("  ");
+            let mut out = Vec::new();
+            self.json.serialize(&mut serde_json::Serializer::with_formatter(&mut out, PrettyFormatter::with_indent(space.as_bytes()))).ok()?;
+            String::from_utf8(out).ok().map(|t| t + "\n")
+        };
+        if self.json.is_empty() { None } else { same.cloned().or_else(new) }
+    }
+
+    fn settings(&self) -> Option<String> {
+        match self.agent {
+            Agent::Claude => self.json(&self.was.0),
+            Agent::Codex => Some(self.toml.to_string()).filter(|t| !t.trim().is_empty()).map(|t| if self.was.0.is_none() { t.trim_start().into() } else { t }),
+        }
+    }
+
+    fn programs(&self) -> Option<String> {
+        self.json(&self.was.1)
+    }
+}
+
+/// A value of JSON in the settings of Codex.
+fn toml(value: &Value) -> Option<Toml> {
+    let text = toml::to_string(&json!({ "is": value })).ok()?;
+    text.parse::<DocumentMut>().ok()?.remove("is")
+}
+
+/// Takes a setting out, if it still has the value that we gave it.
+fn take(doc: &mut DocumentMut, name: &str, value: &Value) {
+    let is_ours = |item: &Toml| same(item, value);
+    match name.split_once('.') {
+        None => {
+            if doc.get(name).is_some_and(is_ours) {
+                doc.remove(name);
+            }
+        }
+        Some((table, key)) => {
+            let Some(inside) = doc.get_mut(table).and_then(Toml::as_table_like_mut) else { return };
+            if inside.get(key).is_some_and(is_ours) {
+                inside.remove(key);
+            }
+            if inside.is_empty() {
+                doc.remove(table);
+            }
+        }
+    }
+}
+
+fn same(item: &Toml, value: &Value) -> bool {
+    let mut doc = DocumentMut::new();
+    doc.insert("is", item.clone());
+    doc.to_string().parse::<toml::Table>().ok().and_then(|t| serde_json::to_value(t).ok()).is_some_and(|v| &v["is"] == value)
+}
+
+fn put(doc: &mut DocumentMut, name: &str, value: &Value) -> Result<(), String> {
+    let mut item = toml(value).ok_or(format!("{name} can't be written"))?;
+    if let Some(table) = item.as_table_mut() {
+        table.decor_mut().set_prefix("\n");
+    }
+    match name.split_once('.') {
+        None => drop(doc.insert(name, item)),
+        Some((table, key)) => {
+            let mut new = toml_edit::Table::new();
+            new.set_implicit(true);
+            new.decor_mut().set_prefix("\n");
+            let inside = doc.entry(table).or_insert(Toml::Table(new)).as_table_like_mut().ok_or(format!("{CODEX} has {table} in a shape that isn't expected"))?;
+            inside.insert(key, item);
+        }
+    }
+    Ok(())
+}
+
+/// What the project says once, or none when it says nothing. `Err` says what is wrong with the file.
+pub fn items(root: &Path) -> Option<Result<(String, Vec<Item>), String>> {
+    let text = text_of(root, form::FILE).transpose()?;
+    Some(text.and_then(|text| form::read(&text).map(|items| (text, items))))
+}
+
+/// The files of the project without those that hold nothing but what we wrote.
+pub fn without_ours(root: &Path, files: &[Walked]) -> Vec<Walked> {
+    let record = Record::read(root).unwrap_or_default();
+    let empty = |agent: Agent, path: &str| {
+        let ours = |p: Parts| if agent.files().0 == path { p.settings() } else { p.programs() };
+        record.has(agent) && Parts::open(root, agent, &record.wrote(agent)).is_ok_and(|p| ours(p).is_none())
+    };
+    let ours = |path: &str| path.starts_with(TEXTS) || path == COMMANDS || Agent::ALL.into_iter().any(|a| (a.files().0 == path || a.files().1 == path) && empty(a, path));
+    files.iter().filter(|f| !ours(&f.path)).cloned().collect()
+}
+
+/// An item in a few words.
+fn label(item: &Item) -> String {
+    let one = |p: &Map<String, Value>| ["by", "effect", "target"].iter().filter_map(|k| p.get(*k).and_then(Value::as_str)).collect::<Vec<_>>().join(" ");
+    let first = item.word().map_or("?".into(), |(word, value)| match (word, value) {
+        ("decide", v) => v.as_str().map_or("decide".into(), String::from),
+        ("say", Value::String(text)) => format!("say {:?}", text.split_whitespace().collect::<Vec<_>>().join(" ")),
+        ("set", Value::Object(v)) => format!("set {}", v.iter().map(|(k, v)| format!("{k} {}", v.as_str().unwrap_or("?"))).collect::<Vec<_>>().join(", ")),
+        ("replace", Value::Array(v)) => format!("replace {}", v[0]),
+        (word, Value::String(v)) => format!("{word} {v}"),
+        (word, v) => format!("{word} {}", v["program"].as_str().unwrap_or("?")),
+    });
+    let on = item.on.as_ref().map(|on| format!(" {}", one(on))).unwrap_or_default();
+    let when = item.when.iter().map(|(k, v)| match (k.as_str(), v) {
+        ("events", n) => format!(", after {n} steps"),
+        ("program", name) => format!(", when {} says so", name.as_str().unwrap_or("?")),
+        (k, v) => format!(", {k} {}", v.as_object().map(one).unwrap_or_default()),
+    });
+    format!("{first}{on}{}", when.collect::<String>())
+}
+
+/// The agents to write for: those asked for, or those that are here, and always those that were written for before.
+fn agents(files: &[Walked], asked: &[Agent], record: &Record) -> Vec<Agent> {
+    let path = std::env::var_os("PATH");
+    let here = if asked.is_empty() { report::yours(files, path.as_deref(), &[]) } else { asked.iter().map(|a| a.id().to_string()).collect() };
+    let some: Vec<Agent> = Agent::ALL.into_iter().filter(|a| here.contains(a.id()) || record.has(*a)).collect();
+    if some.is_empty() { Agent::ALL.to_vec() } else { some }
+}
+
+pub fn run(args: Vec<String>) -> i32 {
+    let (mut folder, mut asked, mut dry, mut import) = (None, Vec::new(), false, false);
+    let mut args = args.into_iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "-h" | "--help" => {
+                println!("{USAGE}");
+                return 0;
+            }
+            "--dry-run" => dry = true,
+            "--import" => import = true,
+            "--for" => match args.next().as_deref().and_then(Agent::read) {
+                Some(agent) => asked.push(agent),
+                None => {
+                    eprintln!("gal apply: --for needs claude or codex");
+                    return 2;
+                }
+            },
+            other if other.starts_with('-') || folder.is_some() => {
+                eprintln!("gal apply: {other} isn't expected here\n{USAGE}");
+                return 2;
+            }
+            _ => folder = Some(PathBuf::from(arg)),
+        }
+    }
+    let folder = folder.unwrap_or_else(|| ".".into());
+    let started = if import { take_over(&folder, dry) } else { Ok(String::new()) };
+    match started.map_err(Wrong::from).and_then(|first| if import && dry { Ok(first) } else { Ok(first + &apply(&folder, &asked, dry)?) }) {
+        Ok(text) => {
+            print!("{text}");
+            0
+        }
+        Err(Wrong { why, half }) => {
+            eprintln!("gal apply: {why}.\n{}", if half { "Some files are changed already. Mend this, and run gal apply again." } else { "Nothing was changed." });
+            1
+        }
+    }
+}
+
+/// Why it didn't work, and whether a part of it is written.
+struct Wrong {
+    why: String,
+    half: bool,
+}
+
+impl From<String> for Wrong {
+    fn from(why: String) -> Self {
+        Wrong { why, half: false }
+    }
+}
+
+fn apply(folder: &Path, asked: &[Agent], dry: bool) -> Result<String, Wrong> {
+    let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
+    let files = walk(&root, Limits::default()).map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?.files;
+    let record = Record::read(&root)?;
+    let (text, items) = match items(&root) {
+        Some(found) => found.map_err(|why| format!("{}: {why}", form::FILE))?,
+        None if record == Record::default() => return Err(format!("there is no {} here. This is how one looks: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md", form::FILE).into()),
+        // The file was taken away, so what we wrote goes too.
+        None => Default::default(),
+    };
+    let plans = agents(&files, asked, &record).into_iter().map(|a| Plan::new(&root, &items, a, &record)).collect::<Result<Vec<_>, _>>()?;
+    let changed: Vec<&Change> = plans.iter().flat_map(|p| &p.changes).collect();
+    if !dry {
+        let new = Record::new(&text, plans.iter().map(|p| (p.agent.id().to_string(), p.wrote.clone())).collect());
+        // Everything is checked before the first file is written.
+        let all: Vec<PathBuf> = changed.iter().map(|c| c.path()).chain([RECORD]).map(|p| inside(&root, p)).collect::<Result<_, _>>()?;
+        let half = !changed.is_empty();
+        for (n, (change, path)) in changed.iter().zip(&all).enumerate() {
+            if let Err(e) = carry_out(change, path) {
+                if n > 0 {
+                    // What is written by now has to be known as ours. Without the sum of the file, `gal follow` counts every item.
+                    let new = Record::new("", plans.iter().map(|p| (p.agent.id().to_string(), p.half_done(&record, &changed[..n]))).collect());
+                    let _ = serde_json::to_string_pretty(&new).map(|text| write(&all[all.len() - 1], &(text + "\n")));
+                }
+                return Err(Wrong { why: format!("{} can't be written: {}", change.path(), e.kind()), half: n > 0 });
+            }
+        }
+        if items.is_empty() && text.is_empty() {
+            let _ = fs::remove_file(root.join(RECORD));
+        } else if new != record {
+            write(&all[all.len() - 1], &(serde_json::to_string_pretty(&new).map_err(|e| e.to_string())? + "\n")).map_err(|e| Wrong { why: format!("{RECORD} can't be written: {}", e.kind()), half })?;
+        }
+    }
+    Ok(told(&project(&root), &items, &plans, &changed, dry, &files))
+}
+
+/// An effect and a target.
+type Place = (String, Option<String>);
+
+/// The patterns that mean the same places as a path in one of Claude Code's rules that refuse or ask. None when no plain pattern says it.
+///
+/// There `secrets/**` and `key` count in every folder, `/secrets/**` and `src/lib/**` only in their place, `*` ends at a folder, and the name of a folder means
+/// all that is in it. `tests/agents.rs` asks Claude Code itself.
+fn places(root: &Path, path: &str) -> Option<Vec<String>> {
+    if path.starts_with("//") || path.starts_with(['~', '!']) || path.contains(['\\', '[', '?']) || path.split('/').any(|p| p == "..") {
+        return None;
+    }
+    let path = path.strip_prefix("./").unwrap_or(path);
+    let (deep, path) = path.strip_prefix("/**/").or(path.strip_prefix("**/")).map_or((false, path), |p| (true, p));
+    let (top, path) = path.strip_prefix('/').map_or((false, path), |p| (true, p));
+    let (only_here, path) = path.strip_suffix("/*").map_or((false, path), |p| (true, p));
+    let (folder, path) = path.strip_suffix("/**").or(path.strip_suffix('/')).map_or((only_here, path), |p| (true, p));
+    let (above, last) = path.rsplit_once('/').unwrap_or(("", path));
+    // `src/**/*.ts` is every such file in the folder. `src/*.ts` isn't, and no pattern says that.
+    let (above, all) = above.strip_suffix("/**").map_or((above, false), |a| (a, true));
+    let everywhere = deep || (!top && !only_here && above.is_empty());
+    let star = last.contains('*');
+    if last.is_empty() || above.contains('*') || last.contains("**") || if all { !last.starts_with('*') } else { star && !(everywhere && above.is_empty()) } {
+        return None;
+    }
+    let path = if above.is_empty() { last.to_string() } else { format!("{above}/{last}") };
+    let one = if folder || root.join(&path).is_dir() { format!("{path}/*") } else { path };
+    // A pattern that starts with a star is about every folder already.
+    Some(if everywhere && !one.starts_with('*') { vec![one.clone(), format!("*/{one}")] } else { vec![one] })
+}
+
+/// One of Claude Code's rules in the words of the format. None when it says something that the format has no plain pattern for.
+fn from_claude(root: &Path, rule: &str) -> Vec<Place> {
+    let Some((tool, about)) = rule.strip_suffix(')').and_then(|r| r.split_once('(')) else {
+        let effect = match rule {
+            "Bash" => "run",
+            "WebFetch" => "connect",
+            tool if tool.starts_with("mcp__") && !tool.contains('*') => tool,
+            _ => return Vec::new(),
+        };
+        return vec![(effect.into(), None)];
+    };
+    let (effect, targets) = match tool {
+        "Read" => ("read", places(root, about)),
+        // A rule on `Write` with a path is about nothing, says the documentation.
+        "Edit" => ("write", places(root, about)),
+        // `npm run test:*` is every command that starts like this.
+        "Bash" => ("run", Some(vec![about.strip_suffix(":*").map_or(about.to_string(), |start| format!("{start} *"))])),
+        "WebFetch" => ("connect", about.strip_prefix("domain:").filter(|h| plain(h)).map(|h| vec![h.to_string()])),
+        "Skill" => ("load", plain(about).then(|| vec![about.to_string()])),
+        _ => return Vec::new(),
+    };
+    targets.unwrap_or_default().into_iter().map(|t| (effect.to_string(), Some(t))).collect()
+}
+
+/// A rule of Claude Code: its decision, its own words, and the same in the words of the format, if there are any.
+type Rule = (&'static str, String, Vec<Place>);
+
+/// The rules in `.claude/settings.json` that refuse or ask.
+pub fn rules_of_claude(root: &Path) -> Vec<Rule> {
+    rules_of(root, &text_of(root, CLAUDE).ok().flatten().and_then(|t| serde_json::from_str(&t).ok()).unwrap_or_default())
+}
+
+fn rules_of(root: &Path, settings: &Value) -> Vec<Rule> {
+    let rules = |word: &'static str| settings["permissions"][word].as_array().into_iter().flatten().filter_map(Value::as_str).map(move |r| (word, r.to_string(), from_claude(root, r))).collect::<Vec<Rule>>();
+    [rules("deny"), rules("ask")].concat()
+}
+
+/// Writes the first file, so that nobody has to type again what they have. The rules stay in the settings of Claude Code as well.
+fn take_over(folder: &Path, dry: bool) -> Result<String, String> {
+    let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
+    if root.join(form::FILE).symlink_metadata().is_ok() {
+        return Err(format!("{} is there already", form::FILE));
+    }
+    let rules = rules_of_claude(&root);
+    let (mut out, mut left) = (String::from("# What every agent on this project gets. After a change: gal apply\n"), Vec::new());
+    for (word, rule, found) in &rules {
+        if found.is_empty() {
+            left.push(format!("  {word} {}\n", table::clean(rule)));
+        }
+        for (effect, target) in found {
+            let target = target.as_ref().map(|t| format!(", target = {}", json!(t))).unwrap_or_default();
+            out += &format!("\n[[control]]\non = {{ effect = {}{target} }}\ndecide = \"{word}\"\n", json!(effect));
+        }
+    }
+    if left.len() == rules.len() {
+        return Err(format!("{CLAUDE} refuses nothing and asks about nothing that could be taken over"));
+    }
+    out += "\n[end]\n";
+    form::read(&out).map_err(|why| format!("a rule in {CLAUDE} can't be taken over: {why}"))?;
+    let said = if left.is_empty() { String::new() } else { format!("These stay with Claude Code only\n{}\n", left.concat()) };
+    if dry {
+        return Ok(format!("{said}Would write {}\n\n{out}", form::FILE));
+    }
+    write(&inside(&root, form::FILE)?, &out).map_err(|e| format!("{} can't be written: {}", form::FILE, e.kind()))?;
+    Ok(format!("{said}Wrote {} with {} rules from {CLAUDE}.\n\n", form::FILE, rules.len() - left.len()))
+}
+
+/// Where a file really lies. A link that leads out of the project isn't followed.
+fn inside(root: &Path, path: &str) -> Result<PathBuf, String> {
+    let link = path == LINK;
+    let found = if link { real(&root.join(".claude")).join("skills") } else { real(&root.join(path)) };
+    if found.starts_with(root) { Ok(found) } else { Err(format!("{path} is a link that leads out of the project")) }
+}
+
+fn write(path: &Path, text: &str) -> std::io::Result<()> {
+    fs::create_dir_all(path.parent().unwrap_or(path))?;
+    // First beside it: a file that is half written would be a broken configuration.
+    let beside = path.with_extension("gal-new");
+    let done = fs::write(&beside, text).and_then(|()| path.metadata().map_or(Ok(()), |was| fs::set_permissions(&beside, was.permissions()))).and_then(|()| fs::rename(&beside, path));
+    if done.is_err() {
+        let _ = fs::remove_file(&beside);
+    }
+    done
+}
+
+fn carry_out(change: &Change, path: &Path) -> std::io::Result<()> {
+    match change {
+        Change::Write(_, text) | Change::Ours(_, text) => write(path, text),
+        Change::Remove(_) => {
+            fs::remove_file(path)?;
+            // A folder that we made and that is empty now. One that holds something stays.
+            let _ = path.parent().map(fs::remove_dir);
+            Ok(())
+        }
+        Change::Link => {
+            fs::create_dir_all(path.parent().unwrap_or(path))?;
+            #[cfg(unix)]
+            return std::os::unix::fs::symlink("../.agents/skills", path);
+            #[cfg(not(unix))]
+            Ok(())
+        }
+    }
+}
+
+/// The items that name a place or a file that isn't there. A file can be right and guard the wrong place, and only the project shows it (question 027).
+fn names_nothing(items: &[Item], files: &[Walked]) -> Vec<String> {
+    let mut out = Vec::new();
+    for item in items {
+        for (_, pattern) in item.patterns() {
+            let text = |key: &str| pattern.get(key).and_then(Value::as_str);
+            let Some(target) = text("target").filter(|_| matches!(text("effect"), None | Some("read" | "write"))) else { continue };
+            if !files.iter().any(|f| form::fits(target, &f.path)) {
+                out.push(format!("{}: nothing here is called {target}", label(item)));
+            }
+        }
+    }
+    out
+}
+
+fn told(name: &str, items: &[Item], plans: &[Plan], changed: &[&Change], dry: bool, files: &[Walked]) -> String {
+    let colour = table::colour();
+    let mut out = format!("{}\n\n", table::paint(&table::clean(name), "1", colour));
+    let cell = |found: &Found| match found {
+        Ok((_, None)) => Cell { answer: Answer::Yes, why: None },
+        Ok((_, Some(half))) => Cell { answer: Answer::Partly, why: Some(half.to_string()) },
+        Err(why) => Cell { answer: Answer::No, why: Some(why.clone()) },
+    };
+    let rows: Vec<Row> = items.iter().enumerate().map(|(n, item)| Row { name: label(item), files: 1, agents: plans.iter().map(|p| (p.agent.id().to_string(), cell(&p.ways[n]))).collect() }).collect();
+    let agents: Vec<report::Agent> = plans.iter().map(|p| report::Agent { id: p.agent.id().into(), name: p.agent.name().into() }).collect();
+    if !rows.is_empty() {
+        out += &(table::table("Written once", &rows, &agents, usize::MAX, colour) + "\n");
+    }
+    let whys: Vec<String> = rows.iter().flat_map(|row| agents.iter().filter_map(|a| Some(format!("  {}, {}: {}\n", a.name, table::clean(&row.name), row.agents[&a.id].why.as_ref()?)))).collect();
+    if !whys.is_empty() {
+        out += &format!("What doesn't arrive, or not fully\n{}\n", whys.concat());
+    }
+    let nothing = names_nothing(items, files);
+    if !nothing.is_empty() {
+        out += &format!("Is the name right?\n{}\n", nothing.iter().map(|n| format!("  {}\n", table::clean(n))).collect::<String>());
+    }
+    let paths: Vec<String> = changed.iter().map(|c| format!("  {}{}\n", c.path(), if matches!(c, Change::Remove(_)) { "  (taken away)" } else { "" })).collect();
+    out += &match (paths.is_empty(), dry) {
+        (true, _) => "Your agents have it. Nothing to change.\n".to_string(),
+        (false, true) => format!("Would change\n{}", paths.concat()),
+        (false, false) => format!("Changed\n{}", paths.concat()),
+    };
+    if plans.iter().any(|p| !p.wrote.follows.is_empty()) {
+        out += "\nPart of this is carried by gal itself, so everyone on the project needs it installed.\nWithout it their agents refuse to act.\n";
+    }
+    if plans.iter().any(|p| p.agent == Agent::Codex && !p.wrote.follows.is_empty()) {
+        out += "Codex waits until you trust it: type /hooks in Codex. Once is enough, also after a change here.\n";
+    }
+    out
+}

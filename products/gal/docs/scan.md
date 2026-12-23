@@ -31,6 +31,9 @@ Those that have files in the project, those that are installed on your computer,
 ## What it looks for
 
 - A settings file that can't be read. Then nothing in it counts, and most agents say little about it.
+- A setting whose name is close to a documented one, such as `permision`. It does nothing, and Claude Code doesn't tell you.
+- `.agents/rules.gal`, when it can't be read, or when you changed it and didn't run [`gal apply`](apply.md).
+- Rules that Claude Code has and Codex doesn't get.
 - A skill without a name or a description, which an agent can't choose.
 - Skills that Codex knows by name only. Since version 0.176 it doesn't tell its model what they are for. You get the line that changes this in the project. Or give each skill a name that says the task, such as `write-changelog-line`.
 - A file that another file pulls in, and a program that a hook starts, when they aren't there.

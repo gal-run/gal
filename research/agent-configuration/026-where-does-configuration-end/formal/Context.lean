@@ -97,6 +97,38 @@ theorem a_memory_can_be_configuration (c : Configuration Event Input Output) (mo
   | zero => rfl
   | succ n ih => simp only [history, remembering] at ih ⊢; simp only [List.cons_append, ih]
 
+/-! ## P7. Transcript, context, session and memory are states
+
+A property belongs to all runs of a configuration together. A state is what one run has at one moment. The transcript is `history`. The context is worked out from it by the guidance.
+A session is the part of it that begins with some start. A memory is what is kept of it for the next session, which then begins with `keep h` instead of `h`. -/
+
+/-- The transcript is no property: with one configuration, two models give two transcripts, as soon as an answer matters. -/
+theorem a_transcript_is_a_state (c : Configuration Event Input Output) (s : List Event) (a b : Output) (matters : c.controls s a ≠ c.controls s b) :
+    ∃ m m' : Nat → Input → Output, history c m s 1 ≠ history c m' s 1 := ⟨fun _ _ => a, fun _ _ => b, fun h => matters (List.cons.inj h).1⟩
+
+/-- A context is no property either: if the guidance looks at what the answer did, two models give two contexts. -/
+theorem a_context_is_a_state (c : Configuration Event Input Output) (s : List Event) (a b : Output) (looks : c.guidance (c.controls s a :: s) ≠ c.guidance (c.controls s b :: s)) :
+    ∃ m m' : Nat → Input → Output, context c m s 1 ≠ context c m' s 1 := ⟨fun _ _ => a, fun _ _ => b, looks⟩
+
+/-- What a memory drops is lost. If two pasts leave the same memory, the next session is the same after both, with every model. -/
+theorem what_a_memory_drops_is_lost (c : Configuration Event Input Output) (keep : List Event → List Event) (h h' : List Event) (alike : keep h = keep h') (model : Nat → Input → Output) (n : Nat) :
+    history c model (keep h) n = history c model (keep h') n := by rw [alike]
+
+/-- A memory is enough if guidance and controls do the same with it as with the whole transcript, whatever comes after. Then the next session goes on as if there had been no break, with every model. -/
+theorem a_memory_is_enough (c : Configuration Event Input Output) (keep : List Event → List Event) (h : List Event) (questions : ∀ l, c.guidance (l ++ keep h) = c.guidance (l ++ h))
+    (consequences : ∀ l o, c.controls (l ++ keep h) o = c.controls (l ++ h) o) (model : Nat → Input → Output) (n : Nat) : ∃ new, history c model (keep h) n = new ++ keep h ∧ history c model h n = new ++ h := by
+  induction n with
+  | zero => exact ⟨[], rfl, rfl⟩
+  | succ n ih =>
+    obtain ⟨new, kept, whole⟩ := ih
+    refine ⟨c.controls (new ++ h) (model n (c.guidance (new ++ h))) :: new, ?_, ?_⟩
+    · simp only [history, kept, questions, consequences, List.cons_append]
+    · simp only [history, whole, List.cons_append]
+
+/-- Otherwise a model can show it: if an answer has another consequence with the memory than with the transcript, some model gives another next event. -/
+theorem or_some_model_shows_it (c : Configuration Event Input Output) (keep : List Event → List Event) (h : List Event) (o : Output) (differ : c.controls (keep h) o ≠ c.controls h o) :
+    ∃ model : Nat → Input → Output, (history c model (keep h) 1).head? ≠ (history c model h 1).head? := ⟨fun _ _ => o, fun e => differ (Option.some.inj e)⟩
+
 /-! ## N. The ground for enforcement and for context engineering -/
 
 /-- What happens when these answers are given, whoever gives them. The latest answer comes first. -/
@@ -173,6 +205,11 @@ theorem guidance_can_help : ∃ (controls : List Bool → Bool → Bool) (model 
 #print axioms the_line_is_a_convention
 #print axioms to_go_on_is_one_run
 #print axioms a_memory_can_be_configuration
+#print axioms a_transcript_is_a_state
+#print axioms a_context_is_a_state
+#print axioms what_a_memory_drops_is_lost
+#print axioms a_memory_is_enough
+#print axioms or_some_model_shows_it
 #print axioms enforced_iff
 #print axioms enforcement_needs_only_controls
 #print axioms guidance_enforces_nothing

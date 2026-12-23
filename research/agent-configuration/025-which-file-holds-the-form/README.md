@@ -1,6 +1,6 @@
 # 025. Which file should hold the form, and is a new format needed?
 
-*Answered 23 December 2026. The rules were written down before the measurements: [PROTOCOL.md](PROTOCOL.md) and the amendments [1](AMENDMENT-1.md), [2](AMENDMENT-2.md), [3](AMENDMENT-3.md) and [4](AMENDMENT-4.md). Check everything with [check.sh](check.sh).*
+*Answered 23 December 2026. The rules were written down before the measurements: [PROTOCOL.md](PROTOCOL.md) and the amendments [1](AMENDMENT-1.md), [2](AMENDMENT-2.md), [3](AMENDMENT-3.md), [4](AMENDMENT-4.md), [5](AMENDMENT-5.md) and [6](AMENDMENT-6.md). Check everything with [check.sh](check.sh).*
 
 ## In short
 
@@ -34,6 +34,8 @@ decide = "deny"
 
 [end]
 ```
+
+The form is called GAL, and in the product it lies in `.agents/rules.gal` ([amendment 6](AMENDMENT-6.md)). Study 030 added a third word, `[[query]]`, for what happened.
 
 - **Guidance** is what the model gets: `say`, `set` and `replace` before it answers.
 - **A control** is what the program around the model carries out: everything with `on`, a program that starts by itself, and a limit.

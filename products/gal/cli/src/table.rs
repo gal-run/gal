@@ -50,11 +50,11 @@ fn shade(answer: Answer) -> &'static str {
 }
 
 /// What you wrote, one line each, and the answer of each agent.
-fn table(rows: &[Row], agents: &[Agent], most: usize, colour: bool) -> String {
+pub fn table(title: &str, rows: &[Row], agents: &[Agent], most: usize, colour: bool) -> String {
     // Room for the dot, so that the agent's name stands over the word.
     let dot = if colour { 2 } else { 0 };
     let names: String = agents.iter().map(|a| format!("{:<CELL$}", " ".repeat(dot) + &cut(&a.name, CELL - 1 - dot))).collect();
-    let mut out = format!("{}{}\n", paint(&format!("{:<NAME$}", "Does it arrive?"), "1", colour), names.trim_end());
+    let mut out = format!("{}{}\n", paint(&format!("{:<NAME$}", title), "1", colour), names.trim_end());
     for row in rows.iter().take(most) {
         let name = if row.files > 1 { format!("{} ({})", row.name, row.files) } else { row.name.clone() };
         let answers = agents.iter().map(|a| row.agents[&a.id].answer);
@@ -77,7 +77,7 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
     }
     let agents: Vec<Agent> = report.agents.iter().take(AGENTS).cloned().collect();
     if !report.arrives.is_empty() {
-        out += &(table(&report.arrives, &agents, rows, colour) + "\n");
+        out += &(table("Does it arrive?", &report.arrives, &agents, rows, colour) + "\n");
     }
     if all {
         // Why an answer isn't a plain yes or no.
@@ -126,7 +126,7 @@ mod tests {
         for answer in [Answer::Yes, Answer::No, Answer::Partly, Answer::Unknown] {
             let agents = [Agent { id: "a".into(), name: "A".into() }];
             let rows = [Row { name: "Rules".into(), files: 1, agents: [("a".to_string(), Cell { answer, why: None })].into() }];
-            let line = |colour| table(&rows, &agents, 1, colour).lines().nth(1).unwrap().to_string();
+            let line = |colour| table("", &rows, &agents, 1, colour).lines().nth(1).unwrap().to_string();
             let seen = line(true);
             let bare = ["32", "31", "33"].iter().fold(seen.clone(), |text, code| text.replace(&format!("\x1b[{code}m\u{25cf}\x1b[0m"), "\u{25cf}"));
             assert!(!bare.contains('\x1b'), "a word has a colour of its own: {seen:?}");
