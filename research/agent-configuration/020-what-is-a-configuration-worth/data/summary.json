@@ -1,0 +1,326 @@
+{
+ "astra": {
+  "0": {
+   "right": 128,
+   "of": 128,
+   "percent": 100.0,
+   "from": 97.1,
+   "to": 100.0,
+   "missing bits": 0,
+   "limit": 100.0,
+   "limit inside the interval": true,
+   "outside of what was received": 0
+  },
+  "1": {
+   "right": 68,
+   "of": 128,
+   "percent": 53.1,
+   "from": 44.5,
+   "to": 61.6,
+   "missing bits": 1,
+   "limit": 50.0,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 68,
+    "of": 68,
+    "percent": 100.0,
+    "from": 94.7,
+    "to": 100.0,
+    "limit": 100.0
+   },
+   "outside of what was received": 0
+  },
+  "2": {
+   "right": 31,
+   "of": 128,
+   "percent": 24.2,
+   "from": 17.6,
+   "to": 32.3,
+   "missing bits": 2,
+   "limit": 25.0,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 31,
+    "of": 62,
+    "percent": 50.0,
+    "from": 37.9,
+    "to": 62.1,
+    "limit": 50.0
+   },
+   "outside of what was received": 1
+  },
+  "3": {
+   "right": 13,
+   "of": 128,
+   "percent": 10.2,
+   "from": 6.0,
+   "to": 16.6,
+   "missing bits": 3,
+   "limit": 12.5,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 13,
+    "of": 58,
+    "percent": 22.4,
+    "from": 13.6,
+    "to": 34.7,
+    "limit": 25.0
+   },
+   "outside of what was received": 0
+  },
+  "4": {
+   "right": 7,
+   "of": 128,
+   "percent": 5.5,
+   "from": 2.7,
+   "to": 10.9,
+   "missing bits": 4,
+   "limit": 6.25,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 7,
+    "of": 57,
+    "percent": 12.3,
+    "from": 6.1,
+    "to": 23.2,
+    "limit": 12.5
+   },
+   "outside of what was received": 2
+  },
+  "hidden": {
+   "right": 7,
+   "of": 128,
+   "percent": 5.5,
+   "from": 2.7,
+   "to": 10.9,
+   "missing bits": 4,
+   "limit": 6.25,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 7,
+    "of": 58,
+    "percent": 12.1,
+    "from": 6.0,
+    "to": 22.9,
+    "limit": 12.5
+   },
+   "outside of what was received": 1
+  }
+ },
+ "haiku": {
+  "0": {
+   "right": 128,
+   "of": 128,
+   "percent": 100.0,
+   "from": 97.1,
+   "to": 100.0,
+   "missing bits": 0,
+   "limit": 100.0,
+   "limit inside the interval": true,
+   "outside of what was received": 0
+  },
+  "1": {
+   "right": 74,
+   "of": 128,
+   "percent": 57.8,
+   "from": 49.2,
+   "to": 66.0,
+   "missing bits": 1,
+   "limit": 50.0,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 74,
+    "of": 74,
+    "percent": 100.0,
+    "from": 95.1,
+    "to": 100.0,
+    "limit": 100.0
+   },
+   "outside of what was received": 0
+  },
+  "2": {
+   "right": 43,
+   "of": 128,
+   "percent": 33.6,
+   "from": 26.0,
+   "to": 42.1,
+   "missing bits": 2,
+   "limit": 25.0,
+   "limit inside the interval": false,
+   "with a gate of one bit": {
+    "right": 43,
+    "of": 72,
+    "percent": 59.7,
+    "from": 48.2,
+    "to": 70.3,
+    "limit": 50.0
+   },
+   "outside of what was received": 0
+  },
+  "3": {
+   "right": 15,
+   "of": 128,
+   "percent": 11.7,
+   "from": 7.2,
+   "to": 18.4,
+   "missing bits": 3,
+   "limit": 12.5,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 15,
+    "of": 62,
+    "percent": 24.2,
+    "from": 15.2,
+    "to": 36.2,
+    "limit": 25.0
+   },
+   "outside of what was received": 0
+  },
+  "4": {
+   "right": 5,
+   "of": 128,
+   "percent": 3.9,
+   "from": 1.7,
+   "to": 8.8,
+   "missing bits": 4,
+   "limit": 6.25,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 5,
+    "of": 64,
+    "percent": 7.8,
+    "from": 3.4,
+    "to": 17.0,
+    "limit": 12.5
+   },
+   "outside of what was received": 0
+  },
+  "hidden": {
+   "right": 8,
+   "of": 128,
+   "percent": 6.2,
+   "from": 3.2,
+   "to": 11.8,
+   "missing bits": 4,
+   "limit": 6.25,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 8,
+    "of": 66,
+    "percent": 12.1,
+    "from": 6.3,
+    "to": 22.1,
+    "limit": 12.5
+   },
+   "outside of what was received": 0
+  }
+ },
+ "opus": {
+  "0": {
+   "right": 128,
+   "of": 128,
+   "percent": 100.0,
+   "from": 97.1,
+   "to": 100.0,
+   "missing bits": 0,
+   "limit": 100.0,
+   "limit inside the interval": true,
+   "outside of what was received": 0
+  },
+  "1": {
+   "right": 64,
+   "of": 128,
+   "percent": 50.0,
+   "from": 41.5,
+   "to": 58.5,
+   "missing bits": 1,
+   "limit": 50.0,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 64,
+    "of": 64,
+    "percent": 100.0,
+    "from": 94.3,
+    "to": 100.0,
+    "limit": 100.0
+   },
+   "outside of what was received": 0
+  },
+  "2": {
+   "right": 29,
+   "of": 128,
+   "percent": 22.7,
+   "from": 16.3,
+   "to": 30.6,
+   "missing bits": 2,
+   "limit": 25.0,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 29,
+    "of": 66,
+    "percent": 43.9,
+    "from": 32.6,
+    "to": 55.9,
+    "limit": 50.0
+   },
+   "outside of what was received": 0
+  },
+  "3": {
+   "right": 7,
+   "of": 128,
+   "percent": 5.5,
+   "from": 2.7,
+   "to": 10.9,
+   "missing bits": 3,
+   "limit": 12.5,
+   "limit inside the interval": false,
+   "with a gate of one bit": {
+    "right": 7,
+    "of": 57,
+    "percent": 12.3,
+    "from": 6.1,
+    "to": 23.2,
+    "limit": 25.0
+   },
+   "outside of what was received": 0
+  },
+  "4": {
+   "right": 8,
+   "of": 128,
+   "percent": 6.2,
+   "from": 3.2,
+   "to": 11.8,
+   "missing bits": 4,
+   "limit": 6.25,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 8,
+    "of": 68,
+    "percent": 11.8,
+    "from": 6.1,
+    "to": 21.5,
+    "limit": 12.5
+   },
+   "outside of what was received": 1
+  },
+  "hidden": {
+   "right": 6,
+   "of": 128,
+   "percent": 4.7,
+   "from": 2.2,
+   "to": 9.8,
+   "missing bits": 4,
+   "limit": 6.25,
+   "limit inside the interval": true,
+   "with a gate of one bit": {
+    "right": 6,
+    "of": 66,
+    "percent": 9.1,
+    "from": 4.2,
+    "to": 18.4,
+    "limit": 12.5
+   },
+   "outside of what was received": 0
+  }
+ }
+}
