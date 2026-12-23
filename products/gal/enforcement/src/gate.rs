@@ -216,7 +216,7 @@ fn judge(rule: &Rule, root: &Path) -> Vec<String> {
         return vec!["nothing decides this rule".into()];
     };
     let input = json!({"rule": rule.text, "id": rule.id, "root": root}).to_string();
-    match run(&judge.argv, root, &input, Duration::from_secs(judge.timeout)) {
+    match run(&judge.argv, root, input.as_bytes(), Duration::from_secs(judge.timeout)) {
         Ok(done) if done.ok => vec![],
         Ok(done) => vec![format!("the judge refused: {}", done.said)],
         Err(_) if judge.on_error == OnError::Abstain => vec![],

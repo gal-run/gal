@@ -16,7 +16,7 @@ pub struct Finished {
 }
 
 /// Runs `argv` in `root`. `Err` when it could not start or ran out of time.
-pub fn run(argv: &[String], root: &Path, input: &str, limit: Duration) -> Result<Finished, String> {
+pub fn run(argv: &[String], root: &Path, input: &[u8], limit: Duration) -> Result<Finished, String> {
     let (program, args) = argv.split_first().ok_or("no program")?;
     let mut command = Command::new(program);
     command.args(args).current_dir(root).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped());
@@ -26,7 +26,7 @@ pub fn run(argv: &[String], root: &Path, input: &str, limit: Duration) -> Result
     let (mut stdin, stdout, stderr) = (child.stdin.take(), child.stdout.take(), child.stderr.take());
     let input = input.to_owned();
     // A program that never reads its input must not hold the gate, so the write has its own thread.
-    thread::spawn(move || stdin.as_mut().map(|s| s.write_all(input.as_bytes())));
+    thread::spawn(move || stdin.as_mut().map(|s| s.write_all(&input)));
     let (out, err) = (reader(stdout), reader(stderr));
     let start = Instant::now();
     let status = loop {

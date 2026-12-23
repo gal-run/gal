@@ -5,7 +5,7 @@
 //! processes a shell command starts. Both agents here have the two, so nothing is built: one rule is written into each agent's own settings.
 
 use std::collections::BTreeMap;
-use std::fs::Metadata;
+use std::fs::{self, Metadata};
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
@@ -29,8 +29,8 @@ pub(crate) fn ready(doc: &Document, root: &Path) -> Result<(), String> {
 /// Git keeps a copy of what was committed, so `git show` prints a file past every rule on its path. Each repository around the file is
 /// asked by its path and by its content, because it may have been committed under another name.
 ///
-/// Only a setup asks this. An agent can write a repository's settings, those can name programs for git to start, and before an action
-/// they would start outside the sandbox.
+/// An agent can write a repository's settings, and git starts programs that they name, outside the sandbox. The two that these
+/// questions reach are switched off here. Still, only a setup asks, and not every action.
 fn not_in_git(doc: &Document, root: &Path) -> Result<(), String> {
     // A repository's folder has a HEAD. In a worktree or a submodule it is a file that says where the folder is.
     let is_repository = |folder: &&Path| folder.join(".git").is_file() || folder.join(".git/HEAD").exists();
@@ -40,25 +40,43 @@ fn not_in_git(doc: &Document, root: &Path) -> Result<(), String> {
         with_content(&full, &mut files).map_err(|e| format!("{id}: {e}"))?;
         for repository in full.ancestors().skip(1).filter(is_repository) {
             let inside = |file: &Path| match file.strip_prefix(repository).ok().and_then(Path::to_str) {
-                Some(name) if !name.contains('\n') => Ok(name.to_string()),
+                // In a list of names, git reads a quote at the start and a line end as signs.
+                Some(name) if !name.starts_with('"') && !name.contains(char::is_control) => Ok(name.to_string()),
                 _ => Err(format!("{id}: git can't be asked about {}, because of its name", file.display())),
             };
-            let git = |args: &[&str], input: &str| {
-                let argv: Vec<String> = ["git", "--literal-pathspecs"].iter().chain(args).map(|s| s.to_string()).collect();
-                let done = run(&argv, repository, input, Duration::from_secs(60)).map_err(|e| format!("{id}: git {e}"))?;
+            let ask = |args: &[&str], input: &[u8]| {
+                let git = ["git", "-c", "core.fsmonitor=false", "--literal-pathspecs"];
+                let argv: Vec<String> = git.iter().chain(args).map(|s| s.to_string()).collect();
+                run(&argv, repository, input, Duration::from_secs(60)).map_err(|e| format!("{id}: git {e}"))
+            };
+            let git = |args: &[&str], input: &[u8]| {
+                let done = ask(args, input)?;
                 if done.ok {
                     Ok(done.out)
                 } else {
                     Err(format!("{id}: git can't say whether it has {path}: {}", done.said))
                 }
             };
+            // Such a repository fetches what it doesn't have, with a program that its settings can name.
+            let partial = r"^(extensions\.partialclone|remote\..*\.(promisor|partialclonefilter))$";
+            if ask(&["config", "--get-regexp", partial], b"")?.ok {
+                return Err(format!("{id}: git can't say whether it has {path}, because only a part of its history is here"));
+            }
             let name = inside(&full)?;
             let names = files.iter().map(|f| inside(f)).collect::<Result<Vec<_>, _>>()?.join("\n");
             // What is staged, what any commit ever had there, and the text of each file as it is now.
-            let staged = git(&["ls-files", "--cached", "--", &name], "")?;
-            let committed = git(&["rev-list", "--all", "--reflog", "--full-history", "-1", "--", &name], "")?;
-            let texts = git(&["hash-object", "--no-filters", "--stdin-paths"], &names)?;
-            let known = git(&["cat-file", "--batch-check"], &texts)?;
+            let staged = git(&["ls-files", "--cached", "--", &name], b"")?;
+            let committed = git(&["rev-list", "--all", "--reflog", "--full-history", "-1", "--", &name], b"")?;
+            let mut texts = git(&["hash-object", "--no-filters", "--stdin-paths"], names.as_bytes())?;
+            for file in &files {
+                let text = fs::read(file).map_err(|e| format!("{id}: cannot read {}: {}", file.display(), e.kind()))?;
+                // Git can store a Windows line end as a plain one.
+                let plain: Vec<u8> = (0..text.len()).filter(|&i| !text[i..].starts_with(b"\r\n")).map(|i| text[i]).collect();
+                if plain.len() < text.len() {
+                    texts += &git(&["hash-object", "--stdin"], &plain)?;
+                }
+            }
+            let known = git(&["cat-file", "--batch-check"], texts.as_bytes())?;
             if !staged.is_empty() || !committed.is_empty() || known.lines().any(|line| !line.ends_with(" missing")) {
                 return Err(format!(
                     "{id}: git has a copy of {path}, and git show would print it: take it out of the repository's history first"
@@ -74,8 +92,10 @@ fn with_content(path: &Path, out: &mut Vec<PathBuf>) -> Result<(), String> {
     let cannot = |e: std::io::Error| format!("cannot read {}: {}", path.display(), e.kind());
     let meta = path.symlink_metadata().map_err(cannot)?;
     let repository = path.file_name().is_some_and(|name| name == ".git");
-    if repository && meta.is_file() {
-        return Err(format!("{} says that the repository here is kept in another folder, which no rule covers", path.display()));
+    // A worktree or a submodule has a file here, and a shared clone has a list of other folders.
+    let shares = path.join("HEAD").exists() && ["commondir", "objects/info/alternates"].iter().any(|f| path.join(f).exists());
+    if repository && meta.is_file() || shares {
+        return Err(format!("the history of {} is kept in another folder, which no rule covers", path.display()));
     }
     if meta.is_dir() && !repository {
         for entry in path.read_dir().map_err(cannot)? {

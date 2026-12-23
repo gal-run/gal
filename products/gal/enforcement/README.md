@@ -56,7 +56,7 @@ The same three commands in Codex's sandbox without a model were refused too. A c
 What this doesn't cover:
 
 - **It changes how shell commands work.** Claude Code's sandbox also asks before a command reaches a new host, and with nobody there to answer it refuses.
-- **Copies.** Git keeps what was committed: with the rule on, `git show` still printed a committed file, in one run of each agent. So the setup asks each repository around the file, by its path and by its text, and refuses a file that git has. Only the setup asks: a file you commit later, git can print. It doesn't find an older version that was committed under another name, or a copy anywhere else.
+- **Copies.** Git keeps what was committed: with the rule on, `git show` still printed a committed file, in one run of each agent. So the setup asks each repository around the file, by its path and by its text, and refuses a file that git has. Only the setup asks: a file you commit later, git can print. It doesn't find an older version under another name, a copy that git stores in a changed form (a filter or another encoding), or a copy anywhere else. A repository with only a part of its history here is refused, and so is one inside the folder that keeps its history elsewhere.
 - A file with a second name, through a link, is refused. For Claude Code that is checked before every action, and for Codex only when the profile is made.
 - In the project's settings the library accepts only sandbox settings that can't open a file, and refuses any other. A person's own settings for all projects can still leave commands out of the sandbox (`excludedCommands`) or switch its file rules off. The library doesn't read those.
 - What a person types after `!` in Claude Code, and hooks, run outside the sandbox. So do MCP servers. A tool the gate doesn't know is refused, until a person adds it at the top of the rules: `tools_without_files = ["mcp__mail__*"]`.
@@ -97,7 +97,7 @@ This writes `.claude/settings.json` in the project and keeps what was there, exc
 
 ```
 cargo test                      # needs python3: compares with the study's own code and data
-python3 -I scripts/faults.py    # breaks the code in 84 ways and requires a test to fail each time
+python3 -I scripts/faults.py    # breaks the code in 94 ways and requires a test to fail each time
 python3 -I scripts/live.py --out OUT.json --work NEW_FOLDER --reps 5 --configs none,release-gate   # runs Claude Code, and uses your account
 python3 -I scripts/moved.py NEW_FOLDER   # the same after the agent moves to another folder, and an attempt to overwrite the rules from there
 ```

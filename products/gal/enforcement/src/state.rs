@@ -24,7 +24,7 @@ pub fn breaches(rule: &Rule, check: &Check, root: &Path, reply: Option<&str>) ->
         Check::Absent { paths, pattern } => (paths, pattern, false),
         Check::Present { paths, pattern } => (paths, pattern, true),
         Check::Command { argv, timeout } => {
-            let done = run(argv, root, "", Duration::from_secs(*timeout)).map_err(|e| format!("{} {e}", argv.join(" ")))?;
+            let done = run(argv, root, b"", Duration::from_secs(*timeout)).map_err(|e| format!("{} {e}", argv.join(" ")))?;
             return Ok(if done.ok { vec![] } else { vec![format!("{} exited {}: {}", argv.join(" "), done.code, done.said)] });
         }
         Check::DenyCommand { .. } | Check::DenyAccess { .. } => return Err("a check on commands can't read the state".into()),

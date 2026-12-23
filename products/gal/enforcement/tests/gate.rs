@@ -634,6 +634,47 @@ fn a_file_that_git_has_under_another_name_is_refused_too() {
         fs::remove_dir_all(work.path(".git")).unwrap();
         git(project, "init -q .");
     }
+    // The same text, with the line ends that git stores for a Windows file.
+    fs::write(work.path("notes/more/windows.txt"), "one\r\ntwo\r\n").unwrap();
+    fs::write(work.path("src/old name.txt"), "one\ntwo\n").unwrap();
+    git(project, "add src");
+    assert!(set_up(&work).unwrap_err().contains("git has a copy of notes"));
+}
+
+#[test]
+fn a_name_that_git_would_read_as_another_is_refused() {
+    let work = private(NOTES);
+    git(work.0.path(), "init -q .");
+    fs::write(work.path("notes/n\r"), "a text").unwrap();
+    assert!(set_up(&work).unwrap_err().contains("because of its name"));
+    let project = work.path("\"quoted\"");
+    fs::create_dir_all(project.join("notes")).unwrap();
+    fs::write(project.join("notes/today.txt"), "private").unwrap();
+    assert!(codex(&doc(NOTES), &project).unwrap_err().contains("because of its name"));
+}
+
+#[test]
+fn a_repository_cannot_start_a_program_at_the_setup() {
+    use std::os::unix::fs::PermissionsExt;
+    let work = private(NOTES);
+    let (program, started) = (work.path("program"), work.path("started"));
+    fs::write(&program, format!("#!/bin/sh\ntouch {}\n", started.display())).unwrap();
+    fs::set_permissions(&program, fs::Permissions::from_mode(0o755)).unwrap();
+    let git = |args: String| git(work.0.path(), &args);
+    git("init -q .".into());
+    git(format!("config core.fsmonitor {}", program.display()));
+    assert!(set_up(&work).is_ok());
+    assert!(!started.exists(), "the program that watches the files");
+    git("config protocol.ext.allow always".into());
+    git(format!("config remote.x.url ext::{}", program.display()));
+    // Either one makes git fetch what it doesn't have.
+    for (name, value) in [("remote.x.promisor", "true"), ("extensions.partialclone", "x")] {
+        git(format!("config {name} {value}"));
+        assert!(set_up(&work).unwrap_err().contains("only a part of its history"), "{name}");
+        assert!(!started.exists(), "{name}");
+        git(format!("config --unset {name}"));
+    }
+    assert!(set_up(&work).is_ok());
 }
 
 #[test]
@@ -657,6 +698,16 @@ fn a_repository_that_is_kept_outside_the_folder_is_refused() {
     git(&work.path("notes"), "init -q .");
     git(&work.path("notes"), "add today.txt");
     assert!(set_up(&work).is_ok(), "this history is inside the folder, so the rule covers it");
+    // As in a clone that shares its history, with the usual folder and without it.
+    for folder in ["notes/.git", "notes/bare"] {
+        git(work.0.path(), &format!("init -q --bare {folder}"));
+        assert!(set_up(&work).is_ok(), "{folder}");
+        for file in ["objects/info/alternates", "commondir"] {
+            fs::write(work.path(&format!("{folder}/{file}")), "/elsewhere\n").unwrap();
+            assert!(set_up(&work).unwrap_err().contains("kept in another folder"), "{folder} {file}");
+            fs::remove_file(work.path(&format!("{folder}/{file}"))).unwrap();
+        }
+    }
 }
 
 #[test]
