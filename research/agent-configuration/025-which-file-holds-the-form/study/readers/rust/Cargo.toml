@@ -1,0 +1,13 @@
+[package]
+name = "reader"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+jsonc-parser = { version = "0.34.2", features = ["serde"] }
+serde_json = "1"
+serde_yaml_ng = "0.10"
+toml = "0.9.12"
+
+[workspace]

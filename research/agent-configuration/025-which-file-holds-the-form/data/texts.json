@@ -1,0 +1,17 @@
+{
+ "texts": 1300,
+ "stand as they are": {
+  "TOML": 1297,
+  "YAML": 1297,
+  "JSON": 114,
+  "KDL": 1289,
+  "Amazon Ion": 1016
+ },
+ "with Windows line ends": 3,
+ "with three single quotes": 0,
+ "not in TOML": {
+  "Windows line ends": 3,
+  "three single quotes": 0,
+  "other": 0
+ }
+}

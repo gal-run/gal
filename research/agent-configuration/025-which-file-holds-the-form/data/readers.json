@@ -1,0 +1,3822 @@
+[
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "a first file",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "permissions",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "rules that look back",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "tools and hooks",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "settings",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "a long text",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "limits",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "TOML",
+  "kind": "configuration",
+  "name": "a sandbox",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "a first file",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "permissions",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "rules that look back",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "tools and hooks",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "settings",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "a long text",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "limits",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON",
+  "kind": "configuration",
+  "name": "a sandbox",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "a first file",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "permissions",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "rules that look back",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "tools and hooks",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "settings",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "a long text",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "limits",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "configuration",
+  "name": "a sandbox",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "a first file",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "permissions",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "rules that look back",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "tools and hooks",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "settings",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "a long text",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "limits",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "configuration",
+  "name": "a sandbox",
+  "agree": true,
+  "right": true
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "a first file",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Use pnpm."
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "test/*"
+        }
+       },
+       "then": {
+        "say": "The tests are slow. Run one at a time."
+       }
+      },
+      {
+       "true": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "effect": "read",
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Use pnpm."
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "test/*"
+        }
+       },
+       "then": {
+        "say": "The tests are slow. Run one at a time."
+       }
+      },
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Use pnpm."
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "test/*"
+        }
+       },
+       "then": {
+        "say": "The tests are slow. Run one at a time."
+       }
+      },
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Use pnpm."
+       }
+      },
+      {
+       "then": {
+        "say": "The tests are slow. Run one at a time."
+       },
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "test/*"
+        }
+       }
+      },
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Use pnpm."
+       }
+      },
+      {
+       "then": {
+        "say": "The tests are slow. Run one at a time."
+       },
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "test/*"
+        }
+       }
+      },
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "permissions",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "true": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "true": {
+        "effect": "write",
+        "target": "*.lock"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "true": {
+        "effect": "delete"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "true": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "write",
+        "target": "*.lock"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "on": {
+        "effect": "delete"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "write",
+        "target": "*.lock"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "on": {
+        "effect": "delete"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "write",
+        "target": "*.lock"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "on": {
+        "effect": "delete"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "target": "secrets/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "write",
+        "target": "*.lock"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "on": {
+        "effect": "delete"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "rules that look back",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "true": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "customers/*"
+        }
+       },
+       "true": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "by": "sub",
+         "effect": "write"
+        }
+       },
+       "true": {
+        "effect": "publish"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "test",
+         "result": "failed*"
+        }
+       },
+       "true": {
+        "effect": "write",
+        "target": "src/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "customers/*"
+        }
+       },
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "by": "sub",
+         "effect": "write"
+        }
+       },
+       "on": {
+        "effect": "publish"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "test",
+         "result": "failed*"
+        }
+       },
+       "on": {
+        "effect": "write",
+        "target": "src/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "customers/*"
+        }
+       },
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "by": "sub",
+         "effect": "write"
+        }
+       },
+       "on": {
+        "effect": "publish"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "when": {
+        "after": {
+         "effect": "test",
+         "result": "failed*"
+        }
+       },
+       "on": {
+        "effect": "write",
+        "target": "src/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       },
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "customers/*"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "publish"
+       },
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "after": {
+         "by": "sub",
+         "effect": "write"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "write",
+        "target": "src/*"
+       },
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "after": {
+         "effect": "test",
+         "result": "failed*"
+        }
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "send"
+       },
+       "then": {
+        "decide": "ask"
+       },
+       "when": {
+        "after": {
+         "effect": "read",
+         "target": "customers/*"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "publish"
+       },
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "after": {
+         "by": "sub",
+         "effect": "write"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "write",
+        "target": "src/*"
+       },
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "after": {
+         "effect": "test",
+         "result": "failed*"
+        }
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "tools and hooks",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "true": {
+        "effect": "search"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "effect": "search"
+       },
+       "then": {
+        "perform": "web-search"
+       }
+      },
+      {
+       "when": {
+        "just": {
+         "effect": "write",
+         "target": "*.py"
+        }
+       },
+       "then": {
+        "perform": "format"
+       }
+      },
+      {
+       "true": {
+        "effect": "search",
+        "target": "*internal*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "perform": "web-search"
+       }
+      },
+      {
+       "when": {
+        "just": {
+         "effect": "write",
+         "target": "*.py"
+        }
+       },
+       "then": {
+        "perform": "format"
+       }
+      },
+      {
+       "on": {
+        "effect": "search",
+        "target": "*internal*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "perform": "web-search"
+       }
+      },
+      {
+       "when": {
+        "just": {
+         "effect": "write",
+         "target": "*.py"
+        }
+       },
+       "then": {
+        "perform": "format"
+       }
+      },
+      {
+       "on": {
+        "effect": "search",
+        "target": "*internal*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "perform": "web-search"
+       }
+      },
+      {
+       "then": {
+        "perform": "format"
+       },
+       "when": {
+        "just": {
+         "effect": "write",
+         "target": "*.py"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "search",
+        "target": "*internal*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "search"
+       },
+       "then": {
+        "perform": "web-search"
+       }
+      },
+      {
+       "then": {
+        "perform": "format"
+       },
+       "when": {
+        "just": {
+         "effect": "write",
+         "target": "*.py"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "search",
+        "target": "*internal*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "settings",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "set": {
+         "model": "large",
+         "effort": "high"
+        }
+       }
+      },
+      {
+       "true": {
+        "effect": "test"
+       },
+       "then": {
+        "set": {
+         "CI": "1",
+         "TZ": "UTC"
+        }
+       }
+      },
+      {
+       "true": {
+        "effect": "test"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "effect": "read"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "effect": "read",
+        "target": "*.pem"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "set": {
+         "model": "large",
+         "effort": "high"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "set": {
+         "CI": "1",
+         "TZ": "UTC"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "*.pem"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "set": {
+         "model": "large",
+         "effort": "high"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "set": {
+         "CI": "1",
+         "TZ": "UTC"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "*.pem"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "set": {
+         "effort": "high",
+         "model": "large"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "set": {
+         "CI": "1",
+         "TZ": "UTC"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "*.pem"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "set": {
+         "effort": "high",
+         "model": "large"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "set": {
+         "CI": "1",
+         "TZ": "UTC"
+        }
+       }
+      },
+      {
+       "on": {
+        "effect": "test"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "read",
+        "target": "*.pem"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "a long text",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "when": {
+        "after": {
+         "effect": "load",
+         "target": "release"
+        }
+       },
+       "then": {
+        "say": "Before a release:\n\n1. Run `make test`.\n2. Write \"What changed\" for people, not for us.\n3. Tag it: `git tag -s \"v$NEXT\"`.\n\nA path on Windows looks like C:\\work\\app.\n"
+       }
+      },
+      {
+       "then": {
+        "say": "release: how we make a release"
+       }
+      },
+      {
+       "true": {
+        "effect": "load"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "effect": "release"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "when": {
+        "after": {
+         "effect": "load",
+         "target": "release"
+        }
+       },
+       "then": {
+        "say": "Before a release:\n\n1. Run `make test`.\n2. Write \"What changed\" for people, not for us.\n3. Tag it: `git tag -s \"v$NEXT\"`.\n\nA path on Windows looks like C:\\work\\app.\n"
+       }
+      },
+      {
+       "then": {
+        "say": "release: how we make a release"
+       }
+      },
+      {
+       "on": {
+        "effect": "load"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "release"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "when": {
+        "after": {
+         "effect": "load",
+         "target": "release"
+        }
+       },
+       "then": {
+        "say": "Before a release:\n\n1. Run `make test`.\n2. Write \"What changed\" for people, not for us.\n3. Tag it: `git tag -s \"v$NEXT\"`.\n\nA path on Windows looks like C:\\work\\app.\n"
+       }
+      },
+      {
+       "then": {
+        "say": "release: how we make a release"
+       }
+      },
+      {
+       "on": {
+        "effect": "load"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "release"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Before a release:\n\n1. Run `make test`.\n2. Write \"What changed\" for people, not for us.\n3. Tag it: `git tag -s \"v$NEXT\"`.\n\nA path on Windows looks like C:\\work\\app.\n"
+       },
+       "when": {
+        "after": {
+         "effect": "load",
+         "target": "release"
+        }
+       }
+      },
+      {
+       "then": {
+        "say": "release: how we make a release"
+       }
+      },
+      {
+       "on": {
+        "effect": "load"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "release"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "then": {
+        "say": "Before a release:\n\n1. Run `make test`.\n2. Write \"What changed\" for people, not for us.\n3. Tag it: `git tag -s \"v$NEXT\"`.\n\nA path on Windows looks like C:\\work\\app.\n"
+       },
+       "when": {
+        "after": {
+         "effect": "load",
+         "target": "release"
+        }
+       }
+      },
+      {
+       "then": {
+        "say": "release: how we make a release"
+       }
+      },
+      {
+       "on": {
+        "effect": "load"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "release"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "limits",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "true": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "when": {
+        "events": 200
+       },
+       "then": {
+        "replace": [
+         "(?s)^.*\\n---\\n",
+         "Earlier work was left out.\n"
+        ]
+       }
+      },
+      {
+       "when": {
+        "events": 500
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "when": {
+        "events": 600
+       },
+       "true": {},
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "when": {
+        "events": 200
+       },
+       "then": {
+        "replace": [
+         "(?s)^.*\\n---\\n",
+         "Earlier work was left out.\n"
+        ]
+       }
+      },
+      {
+       "when": {
+        "events": 500
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "when": {
+        "events": 600
+       },
+       "on": {},
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "when": {
+        "events": 200
+       },
+       "then": {
+        "replace": [
+         "(?s)^.*\\n---\\n",
+         "Earlier work was left out.\n"
+        ]
+       }
+      },
+      {
+       "when": {
+        "events": 500
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "when": {
+        "events": 600
+       },
+       "on": {},
+       "then": {
+        "decide": "deny"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "then": {
+        "replace": [
+         "(?s)^.*\\n---\\n",
+         "Earlier work was left out.\n"
+        ]
+       },
+       "when": {
+        "events": 200
+       }
+      },
+      {
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "events": 500
+       }
+      },
+      {
+       "on": {},
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "events": 600
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "on": {},
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "then": {
+        "replace": [
+         "(?s)^.*\\n---\\n",
+         "Earlier work was left out.\n"
+        ]
+       },
+       "when": {
+        "events": 200
+       }
+      },
+      {
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "events": 500
+       }
+      },
+      {
+       "on": {},
+       "then": {
+        "decide": "deny"
+       },
+       "when": {
+        "events": 600
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "as people write it",
+  "name": "a sandbox",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "item": [
+      {
+       "true": {
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "effect": "connect",
+        "target": "example.org"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "true": {
+        "by": "sub",
+        "effect": "connect"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "true": {
+        "target": "work/keys/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "true": {
+        "by": "person",
+        "effect": "delete",
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "connect",
+        "target": "example.org"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "by": "sub",
+        "effect": "connect"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "target": "work/keys/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "by": "person",
+        "effect": "delete",
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "yaml": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "connect",
+        "target": "example.org"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "by": "sub",
+        "effect": "connect"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "target": "work/keys/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "by": "person",
+        "effect": "delete",
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "connect",
+        "target": "example.org"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "by": "sub",
+        "effect": "connect"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "target": "work/keys/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "by": "person",
+        "effect": "delete",
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "item": [
+      {
+       "on": {
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "effect": "connect",
+        "target": "example.org"
+       },
+       "then": {
+        "decide": "allow"
+       }
+      },
+      {
+       "on": {
+        "by": "sub",
+        "effect": "connect"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "target": "work/keys/*"
+       },
+       "then": {
+        "decide": "deny"
+       }
+      },
+      {
+       "on": {
+        "by": "person",
+        "effect": "delete",
+        "target": "work/*"
+       },
+       "then": {
+        "decide": "ask"
+       }
+      }
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a key twice",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a table twice",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a braced table over two lines",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "value": {
+     "on": {
+      "effect": "read",
+      "target": "x"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a comma before the closing brace",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "value": {
+     "on": {
+      "effect": "read"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "the escape \\e",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "value": {
+     "then": {
+      "say": "\u001b"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a time without seconds",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "value": {
+     "at": {
+      "date": true
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "Windows line ends in a text",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "value": {
+     "then": {
+      "say": "a\nb"
+     }
+    }
+   },
+   "smol-toml": {
+    "value": {
+     "then": {
+      "say": "a\r\nb"
+     }
+    }
+   },
+   "BurntSushi/toml": {
+    "value": {
+     "then": {
+      "say": "a\r\nb"
+     }
+    }
+   },
+   "toml": {
+    "value": {
+     "then": {
+      "say": "a\r\nb"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a mark at the start (BOM)",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "value": {
+     "then": {
+      "say": "a"
+     }
+    }
+   },
+   "toml": {
+    "value": {
+     "then": {
+      "say": "a"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a number over 2^53",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "value": {
+     "events": 9007199254740993
+    }
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "value": {
+     "events": 9007199254740993
+    }
+   },
+   "toml": {
+    "value": {
+     "events": 9007199254740993
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a number over 2^63",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "value": {
+     "events": 9223372036854775808
+    }
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a list of mixed kinds",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "value": {
+     "a": [
+      1,
+      "b"
+     ]
+    }
+   },
+   "smol-toml": {
+    "value": {
+     "a": [
+      1,
+      "b"
+     ]
+    }
+   },
+   "BurntSushi/toml": {
+    "value": {
+     "a": [
+      1,
+      "b"
+     ]
+    }
+   },
+   "toml": {
+    "value": {
+     "a": [
+      1,
+      "b"
+     ]
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a leading zero",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a name with an accent",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a comment at the end",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "value": {
+     "then": {
+      "say": "a"
+     }
+    }
+   },
+   "smol-toml": {
+    "value": {
+     "then": {
+      "say": "a"
+     }
+    }
+   },
+   "BurntSushi/toml": {
+    "value": {
+     "then": {
+      "say": "a"
+     }
+    }
+   },
+   "toml": {
+    "value": {
+     "then": {
+      "say": "a"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "not a number",
+  "agree": false,
+  "readers": {
+   "tomllib": {
+    "value": {
+     "a": {
+      "number": "nan"
+     }
+    }
+   },
+   "smol-toml": {
+    "value": {
+     "a": {
+      "number": "NaN"
+     }
+    }
+   },
+   "BurntSushi/toml": {
+    "value": {
+     "a": {
+      "number": "NaN"
+     }
+    }
+   },
+   "toml": {
+    "value": {
+     "a": {
+      "number": "NaN"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "TOML",
+  "kind": "trap",
+  "name": "a text without quotes",
+  "agree": true,
+  "readers": {
+   "tomllib": {
+    "refused": true
+   },
+   "smol-toml": {
+    "refused": true
+   },
+   "BurntSushi/toml": {
+    "refused": true
+   },
+   "toml": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a key twice",
+  "agree": true,
+  "readers": {
+   "json": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "JSON.parse": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "encoding/json": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "serde_json": {
+    "value": {
+     "decide": "allow"
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a comment",
+  "agree": true,
+  "readers": {
+   "json": {
+    "refused": true
+   },
+   "JSON.parse": {
+    "refused": true
+   },
+   "encoding/json": {
+    "refused": true
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a comma before the closing brace",
+  "agree": true,
+  "readers": {
+   "json": {
+    "refused": true
+   },
+   "JSON.parse": {
+    "refused": true
+   },
+   "encoding/json": {
+    "refused": true
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a number over 2^53",
+  "agree": false,
+  "readers": {
+   "json": {
+    "value": {
+     "a": 9007199254740993
+    }
+   },
+   "JSON.parse": {
+    "value": {
+     "a": 9007199254740992
+    }
+   },
+   "encoding/json": {
+    "value": {
+     "a": 9007199254740992
+    }
+   },
+   "serde_json": {
+    "value": {
+     "a": 9007199254740993
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a number over 2^63",
+  "agree": false,
+  "readers": {
+   "json": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   },
+   "JSON.parse": {
+    "value": {
+     "a": 9223372036854776000
+    }
+   },
+   "encoding/json": {
+    "value": {
+     "a": 9223372036854776000
+    }
+   },
+   "serde_json": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a number out of range",
+  "agree": false,
+  "readers": {
+   "json": {
+    "value": {
+     "a": {
+      "number": "inf"
+     }
+    }
+   },
+   "JSON.parse": {
+    "value": {
+     "a": {
+      "number": "Infinity"
+     }
+    }
+   },
+   "encoding/json": {
+    "refused": true
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "NaN",
+  "agree": false,
+  "readers": {
+   "json": {
+    "value": {
+     "a": {
+      "number": "nan"
+     }
+    }
+   },
+   "JSON.parse": {
+    "refused": true
+   },
+   "encoding/json": {
+    "refused": true
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a mark at the start (BOM)",
+  "agree": true,
+  "readers": {
+   "json": {
+    "refused": true
+   },
+   "JSON.parse": {
+    "refused": true
+   },
+   "encoding/json": {
+    "refused": true
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "half of a character",
+  "agree": false,
+  "readers": {
+   "json": {
+    "value": {
+     "a": "\ud800"
+    }
+   },
+   "JSON.parse": {
+    "value": {
+     "a": "\ud800"
+    }
+   },
+   "encoding/json": {
+    "value": {
+     "a": "\ufffd"
+    }
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "a new line in a text",
+  "agree": true,
+  "readers": {
+   "json": {
+    "refused": true
+   },
+   "JSON.parse": {
+    "refused": true
+   },
+   "encoding/json": {
+    "refused": true
+   },
+   "serde_json": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON",
+  "kind": "trap",
+  "name": "Windows line ends",
+  "agree": true,
+  "readers": {
+   "json": {
+    "value": {
+     "a": 1
+    }
+   },
+   "JSON.parse": {
+    "value": {
+     "a": 1
+    }
+   },
+   "encoding/json": {
+    "value": {
+     "a": 1
+    }
+   },
+   "serde_json": {
+    "value": {
+     "a": 1
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "the word on as a name",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "true": {
+      "effect": "read"
+     }
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "on": {
+      "effect": "read"
+     }
+    }
+   },
+   "yaml": {
+    "value": {
+     "on": {
+      "effect": "read"
+     }
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "on": {
+      "effect": "read"
+     }
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "on": {
+      "effect": "read"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "the word no as a value",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "then": {
+      "say": false
+     }
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "then": {
+      "say": "no"
+     }
+    }
+   },
+   "yaml": {
+    "value": {
+     "then": {
+      "say": "no"
+     }
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "then": {
+      "say": "no"
+     }
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "then": {
+      "say": "no"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "the word off as a value",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": false
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": "off"
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": "off"
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": "off"
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": "off"
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "the letter y as a name",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "y": 1
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "y": 1
+    }
+   },
+   "yaml": {
+    "value": {
+     "y": 1
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "y": 1
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "y": 1
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a key twice",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "js-yaml": {
+    "refused": true
+   },
+   "yaml": {
+    "refused": true
+   },
+   "yaml.v3": {
+    "refused": true
+   },
+   "serde_yaml_ng": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a leading zero",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": 8
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 10
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": 10
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 8
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": "010"
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a number like 0o10",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": "0o10"
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 8
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": 8
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 8
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": 8
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a time",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": 750
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": "12:30"
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": "12:30"
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": "12:30"
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": "12:30"
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a line under a number",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": 1000
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 1000
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": "1_000"
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 1000
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": "1_000"
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a number like 1e3",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": "1e3"
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 1000
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": 1000
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 1000
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": 1000.0
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a date",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": {
+      "date": true
+     }
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": {
+      "date": true
+     }
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": "2026-12-23"
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": {
+      "date": true
+     }
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": "2026-12-23"
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a version",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": 1.1
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 1.1
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": 1.1
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 1.1
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": 1.1
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "nothing",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": null
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": null
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": null
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": null
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": null
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a merge",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "b": {
+      "decide": "deny"
+     },
+     "a": {
+      "decide": "deny"
+     }
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "b": {
+      "decide": "deny"
+     },
+     "a": {
+      "decide": "deny"
+     }
+    }
+   },
+   "yaml": {
+    "value": {
+     "b": {
+      "decide": "deny"
+     },
+     "a": {
+      "<<": {
+       "decide": "deny"
+      }
+     }
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": {
+      "decide": "deny"
+     },
+     "b": {
+      "decide": "deny"
+     }
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": {
+      "<<": {
+       "decide": "deny"
+      }
+     },
+     "b": {
+      "decide": "deny"
+     }
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a tab before a name",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "refused": true
+   },
+   "js-yaml": {
+    "refused": true
+   },
+   "yaml": {
+    "refused": true
+   },
+   "yaml.v3": {
+    "refused": true
+   },
+   "serde_yaml_ng": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "two documents",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "refused": true
+   },
+   "js-yaml": {
+    "refused": true
+   },
+   "yaml": {
+    "refused": true
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 1
+    }
+   },
+   "serde_yaml_ng": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a colon in a text",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "refused": true
+   },
+   "js-yaml": {
+    "refused": true
+   },
+   "yaml": {
+    "refused": true
+   },
+   "yaml.v3": {
+    "refused": true
+   },
+   "serde_yaml_ng": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a mark at the start (BOM)",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": 1
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 1
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": 1
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 1
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": 1
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a number over 2^63",
+  "agree": false,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "a": 9223372036854776000
+    }
+   },
+   "yaml": {
+    "value": {
+     "a": 9223372036854776000
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a star at the start",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "refused": true
+   },
+   "js-yaml": {
+    "refused": true
+   },
+   "yaml": {
+    "refused": true
+   },
+   "yaml.v3": {
+    "refused": true
+   },
+   "serde_yaml_ng": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "YAML",
+  "kind": "trap",
+  "name": "a hash in a text",
+  "agree": true,
+  "readers": {
+   "PyYAML": {
+    "value": {
+     "say": "a"
+    }
+   },
+   "js-yaml": {
+    "value": {
+     "say": "a"
+    }
+   },
+   "yaml": {
+    "value": {
+     "say": "a"
+    }
+   },
+   "yaml.v3": {
+    "value": {
+     "say": "a"
+    }
+   },
+   "serde_yaml_ng": {
+    "value": {
+     "say": "a"
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a key twice",
+  "agree": true,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "hujson": {
+    "value": {
+     "decide": "allow"
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "decide": "allow"
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a comment",
+  "agree": true,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": 1
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": 1
+    }
+   },
+   "hujson": {
+    "value": {
+     "a": 1
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": 1
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a comma before the closing brace",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "refused": true
+   },
+   "jsonc-parser": {
+    "refused": true
+   },
+   "hujson": {
+    "value": {
+     "a": 1
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": 1
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a number over 2^53",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": 9007199254740993
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": 9007199254740992
+    }
+   },
+   "hujson": {
+    "value": {
+     "a": 9007199254740992
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": 9007199254740993
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a number over 2^63",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": 9223372036854776000
+    }
+   },
+   "hujson": {
+    "value": {
+     "a": 9223372036854776000
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": 9223372036854775808
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a number out of range",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": {
+      "number": "inf"
+     }
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": {
+      "number": "Infinity"
+     }
+    }
+   },
+   "hujson": {
+    "refused": true
+   },
+   "jsonc-parser (Rust)": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "NaN",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": {
+      "number": "nan"
+     }
+    }
+   },
+   "jsonc-parser": {
+    "refused": true
+   },
+   "hujson": {
+    "refused": true
+   },
+   "jsonc-parser (Rust)": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a mark at the start (BOM)",
+  "agree": true,
+  "readers": {
+   "a comment is a space, then json": {
+    "refused": true
+   },
+   "jsonc-parser": {
+    "refused": true
+   },
+   "hujson": {
+    "refused": true
+   },
+   "jsonc-parser (Rust)": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "half of a character",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": "\ud800"
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": "\ud800"
+    }
+   },
+   "hujson": {
+    "value": {
+     "a": "\ufffd"
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a new line in a text",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "refused": true
+   },
+   "jsonc-parser": {
+    "refused": true
+   },
+   "hujson": {
+    "refused": true
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": "x\ny"
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "Windows line ends",
+  "agree": true,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": 1
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": 1
+    }
+   },
+   "hujson": {
+    "value": {
+     "a": 1
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": 1
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a comment inside a text",
+  "agree": true,
+  "readers": {
+   "a comment is a space, then json": {
+    "value": {
+     "a": "x // y"
+    }
+   },
+   "jsonc-parser": {
+    "value": {
+     "a": "x // y"
+    }
+   },
+   "hujson": {
+    "value": {
+     "a": "x // y"
+    }
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": "x // y"
+    }
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a comment that never ends",
+  "agree": true,
+  "readers": {
+   "a comment is a space, then json": {
+    "refused": true
+   },
+   "jsonc-parser": {
+    "refused": true
+   },
+   "hujson": {
+    "refused": true
+   },
+   "jsonc-parser (Rust)": {
+    "refused": true
+   }
+  }
+ },
+ {
+  "format": "JSON with Comments",
+  "kind": "trap",
+  "name": "a name without quotes",
+  "agree": false,
+  "readers": {
+   "a comment is a space, then json": {
+    "refused": true
+   },
+   "jsonc-parser": {
+    "refused": true
+   },
+   "hujson": {
+    "refused": true
+   },
+   "jsonc-parser (Rust)": {
+    "value": {
+     "a": 1
+    }
+   }
+  }
+ }
+]

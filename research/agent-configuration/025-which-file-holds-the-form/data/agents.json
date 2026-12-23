@@ -1,0 +1,88 @@
+{
+ "agents": 27,
+ "formats": {
+  "json": 16,
+  "toml": 5,
+  "yaml": 4,
+  "none documented": 0
+ },
+ "another kind": 3,
+ "by agent": {
+  "V2": [
+   "toml"
+  ],
+  "V1": [
+   "json"
+  ],
+  "V3": [
+   "json"
+  ],
+  "V4": [
+   "json"
+  ],
+  "V5": [
+   "json"
+  ],
+  "V6": [],
+  "V7": [
+   "json"
+  ],
+  "V8": [],
+  "V9": [
+   "json"
+  ],
+  "V10": [
+   "json"
+  ],
+  "V11": [
+   "yaml"
+  ],
+  "V12": [
+   "json"
+  ],
+  "V13": [
+   "json"
+  ],
+  "V14": [
+   "json"
+  ],
+  "V15": [
+   "json",
+   "toml"
+  ],
+  "V16": [
+   "json"
+  ],
+  "V17": [],
+  "V18": [
+   "toml"
+  ],
+  "V19": [
+   "json"
+  ],
+  "V20": [
+   "json"
+  ],
+  "V21": [
+   "toml"
+  ],
+  "V22": [
+   "json"
+  ],
+  "V23": [
+   "yaml"
+  ],
+  "V24": [
+   "yaml"
+  ],
+  "V25": [
+   "json"
+  ],
+  "V26": [
+   "yaml"
+  ],
+  "V27": [
+   "toml"
+  ]
+ }
+}

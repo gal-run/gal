@@ -1,0 +1,2073 @@
+{
+ "actions": 270,
+ "histories": 9,
+ "TOML": {
+  "characters": 2560,
+  "slips": 10470,
+  "all": {
+   "refused": 4576,
+   "named": 2327,
+   "same": 1343,
+   "words": 1603,
+   "words, looser": 463,
+   "changed": 103,
+   "changed, looser": 55
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 729,
+    "named": 762,
+    "same": 377,
+    "words": 529,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 692,
+    "same": 447,
+    "named": 718,
+    "words": 542,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "cut the file": {
+    "refused": 2314,
+    "named": 148,
+    "changed": 28,
+    "changed, looser": 54,
+    "same": 8
+   },
+   "swap two characters": {
+    "refused": 736,
+    "named": 626,
+    "same": 351,
+    "words": 512,
+    "words, looser": 169,
+    "changed": 10
+   },
+   "delete a line": {
+    "refused": 33,
+    "named": 38,
+    "same": 27,
+    "changed": 35,
+    "words": 7,
+    "changed, looser": 1
+   },
+   "double a line": {
+    "named": 35,
+    "refused": 72,
+    "same": 27,
+    "words": 7
+   },
+   "move a line": {
+    "same": 106,
+    "words": 6
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 470,
+    "named": 233,
+    "same": 126,
+    "words": 202,
+    "words, looser": 36,
+    "changed": 9,
+    "changed, looser": 3
+   },
+   "permissions": {
+    "refused": 552,
+    "named": 292,
+    "same": 174,
+    "words": 62,
+    "words, looser": 88,
+    "changed, looser": 12,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 695,
+    "named": 410,
+    "same": 228,
+    "words": 63,
+    "words, looser": 155,
+    "changed, looser": 9,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 522,
+    "named": 293,
+    "same": 159,
+    "words": 144,
+    "words, looser": 45,
+    "changed, looser": 9,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 612,
+    "named": 266,
+    "same": 209,
+    "changed": 53,
+    "words": 122,
+    "words, looser": 26,
+    "changed, looser": 3
+   },
+   "a long text": {
+    "refused": 621,
+    "named": 231,
+    "same": 130,
+    "words": 697,
+    "changed": 13
+   },
+   "limits": {
+    "refused": 425,
+    "named": 266,
+    "same": 104,
+    "words": 170,
+    "words, looser": 3,
+    "changed, looser": 6,
+    "changed": 8
+   },
+   "a sandbox": {
+    "refused": 679,
+    "named": 336,
+    "same": 213,
+    "words": 143,
+    "words, looser": 110,
+    "changed, looser": 13,
+    "changed": 4
+   }
+  }
+ },
+ "TOML with an end": {
+  "characters": 2616,
+  "slips": 10726,
+  "all": {
+   "refused": 5014,
+   "named": 2179,
+   "same": 1391,
+   "words": 1603,
+   "words, looser": 463,
+   "changed": 75,
+   "changed, looser": 1
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 769,
+    "named": 762,
+    "same": 393,
+    "words": 529,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 732,
+    "same": 463,
+    "named": 718,
+    "words": 542,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "cut the file": {
+    "refused": 2600,
+    "same": 8
+   },
+   "swap two characters": {
+    "refused": 784,
+    "named": 626,
+    "same": 351,
+    "words": 512,
+    "words, looser": 169,
+    "changed": 10
+   },
+   "delete a line": {
+    "refused": 41,
+    "named": 38,
+    "same": 35,
+    "changed": 35,
+    "words": 7,
+    "changed, looser": 1
+   },
+   "double a line": {
+    "named": 35,
+    "refused": 80,
+    "same": 35,
+    "words": 7
+   },
+   "move a line": {
+    "same": 106,
+    "refused": 8,
+    "words": 6
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 519,
+    "named": 219,
+    "same": 132,
+    "words": 202,
+    "words, looser": 36,
+    "changed": 3
+   },
+   "permissions": {
+    "refused": 610,
+    "named": 272,
+    "same": 180,
+    "words": 62,
+    "words, looser": 88,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 752,
+    "named": 388,
+    "same": 234,
+    "words": 63,
+    "words, looser": 155,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 573,
+    "named": 277,
+    "same": 165,
+    "words": 144,
+    "words, looser": 45,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 668,
+    "named": 248,
+    "same": 215,
+    "changed": 44,
+    "words": 122,
+    "words, looser": 26
+   },
+   "a long text": {
+    "refused": 671,
+    "named": 217,
+    "same": 136,
+    "words": 697,
+    "changed": 3
+   },
+   "limits": {
+    "refused": 484,
+    "named": 242,
+    "same": 110,
+    "words": 170,
+    "words, looser": 3,
+    "changed": 5
+   },
+   "a sandbox": {
+    "refused": 737,
+    "named": 316,
+    "same": 219,
+    "words": 143,
+    "words, looser": 110,
+    "changed": 4,
+    "changed, looser": 1
+   }
+  }
+ },
+ "JSON": {
+  "characters": 4973,
+  "slips": 19514,
+  "all": {
+   "refused": 8569,
+   "same": 6709,
+   "named": 2161,
+   "words": 1542,
+   "words, looser": 448,
+   "changed": 76,
+   "changed, looser": 9
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 1068,
+    "same": 2497,
+    "named": 718,
+    "words": 527,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 1059,
+    "same": 2497,
+    "named": 718,
+    "words": 538,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "same": 1019,
+    "refused": 898,
+    "named": 693,
+    "words": 477,
+    "words, looser": 154,
+    "changed": 14
+   },
+   "cut the file": {
+    "refused": 4957,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 269,
+    "named": 32,
+    "changed": 31,
+    "changed, looser": 9
+   },
+   "double a line": {
+    "refused": 318,
+    "same": 22,
+    "changed": 1
+   },
+   "move a line": {
+    "same": 666
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 865,
+    "same": 677,
+    "named": 215,
+    "words": 201,
+    "words, looser": 35,
+    "changed": 3
+   },
+   "permissions": {
+    "refused": 1013,
+    "same": 819,
+    "named": 272,
+    "words": 62,
+    "words, looser": 84,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 1369,
+    "same": 1103,
+    "named": 391,
+    "words": 62,
+    "words, looser": 150,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 984,
+    "same": 784,
+    "named": 276,
+    "words": 141,
+    "words, looser": 44,
+    "changed, looser": 1,
+    "changed": 3
+   },
+   "settings": {
+    "refused": 1148,
+    "same": 962,
+    "named": 245,
+    "changed": 48,
+    "words": 117,
+    "words, looser": 25,
+    "changed, looser": 2
+   },
+   "a long text": {
+    "refused": 1089,
+    "same": 693,
+    "named": 214,
+    "words": 647,
+    "changed": 1,
+    "changed, looser": 2
+   },
+   "limits": {
+    "refused": 891,
+    "same": 732,
+    "named": 228,
+    "words": 171,
+    "words, looser": 3,
+    "changed": 7
+   },
+   "a sandbox": {
+    "refused": 1210,
+    "same": 939,
+    "named": 320,
+    "words": 141,
+    "words, looser": 107,
+    "changed, looser": 4,
+    "changed": 2
+   }
+  }
+ },
+ "YAML": {
+  "characters": 2540,
+  "slips": 10394,
+  "all": {
+   "refused": 3917,
+   "named": 2841,
+   "same": 997,
+   "words": 1583,
+   "words, looser": 421,
+   "changed": 487,
+   "changed, looser": 148
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 841,
+    "named": 747,
+    "same": 246,
+    "words": 540,
+    "words, looser": 148,
+    "changed": 18
+   },
+   "double a character": {
+    "refused": 465,
+    "same": 498,
+    "named": 849,
+    "words": 559,
+    "words, looser": 146,
+    "changed": 23
+   },
+   "swap two characters": {
+    "refused": 843,
+    "named": 623,
+    "same": 60,
+    "words": 443,
+    "words, looser": 127,
+    "changed": 11
+   },
+   "cut the file": {
+    "refused": 1454,
+    "changed": 384,
+    "named": 531,
+    "changed, looser": 134,
+    "words": 21,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 72,
+    "changed": 49,
+    "named": 38,
+    "changed, looser": 14,
+    "words": 8
+   },
+   "double a line": {
+    "same": 135,
+    "refused": 33,
+    "named": 4,
+    "words": 8,
+    "changed": 1
+   },
+   "move a line": {
+    "refused": 209,
+    "same": 50,
+    "named": 49,
+    "words": 4,
+    "changed": 1
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 381,
+    "named": 279,
+    "same": 91,
+    "words": 198,
+    "words, looser": 33,
+    "changed": 68,
+    "changed, looser": 2
+   },
+   "permissions": {
+    "refused": 467,
+    "named": 346,
+    "same": 130,
+    "words": 59,
+    "words, looser": 79,
+    "changed": 11,
+    "changed, looser": 25
+   },
+   "rules that look back": {
+    "refused": 660,
+    "named": 543,
+    "same": 158,
+    "words": 61,
+    "words, looser": 140,
+    "changed": 17,
+    "changed, looser": 17
+   },
+   "tools and hooks": {
+    "refused": 467,
+    "named": 354,
+    "same": 117,
+    "words": 136,
+    "words, looser": 42,
+    "changed": 14,
+    "changed, looser": 25
+   },
+   "settings": {
+    "refused": 523,
+    "named": 313,
+    "same": 136,
+    "changed": 130,
+    "words": 112,
+    "words, looser": 23,
+    "changed, looser": 2
+   },
+   "a long text": {
+    "refused": 440,
+    "named": 278,
+    "same": 109,
+    "words": 701,
+    "changed": 218
+   },
+   "limits": {
+    "refused": 431,
+    "named": 272,
+    "same": 125,
+    "words": 181,
+    "changed": 23,
+    "words, looser": 3,
+    "changed, looser": 40
+   },
+   "a sandbox": {
+    "refused": 548,
+    "named": 456,
+    "same": 131,
+    "words": 135,
+    "words, looser": 101,
+    "changed, looser": 37,
+    "changed": 6
+   }
+  }
+ },
+ "Guidance and controls": {
+  "characters": 2509,
+  "slips": 10298,
+  "all": {
+   "refused": 5395,
+   "named": 1397,
+   "same": 1391,
+   "words": 1603,
+   "words, looser": 463,
+   "changed": 49
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 936,
+    "named": 488,
+    "same": 393,
+    "words": 529,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 855,
+    "same": 463,
+    "named": 488,
+    "words": 542,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "cut the file": {
+    "refused": 2493,
+    "same": 8
+   },
+   "swap two characters": {
+    "refused": 925,
+    "named": 378,
+    "same": 351,
+    "words": 512,
+    "words, looser": 169,
+    "changed": 10
+   },
+   "delete a line": {
+    "refused": 71,
+    "named": 35,
+    "same": 35,
+    "changed": 9,
+    "words": 7
+   },
+   "double a line": {
+    "named": 8,
+    "refused": 107,
+    "same": 35,
+    "words": 7
+   },
+   "move a line": {
+    "same": 106,
+    "refused": 8,
+    "words": 6
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 560,
+    "named": 136,
+    "same": 132,
+    "words": 202,
+    "words, looser": 36,
+    "changed": 1
+   },
+   "permissions": {
+    "refused": 675,
+    "same": 180,
+    "named": 172,
+    "words": 62,
+    "words, looser": 88
+   },
+   "rules that look back": {
+    "refused": 786,
+    "same": 234,
+    "named": 266,
+    "words": 63,
+    "words, looser": 155,
+    "changed": 3
+   },
+   "tools and hooks": {
+    "refused": 617,
+    "same": 165,
+    "named": 188,
+    "words": 144,
+    "words, looser": 45,
+    "changed": 1
+   },
+   "settings": {
+    "refused": 730,
+    "named": 154,
+    "same": 215,
+    "changed": 40,
+    "words": 122,
+    "words, looser": 26
+   },
+   "a long text": {
+    "refused": 712,
+    "named": 134,
+    "same": 136,
+    "words": 697,
+    "changed": 1
+   },
+   "limits": {
+    "refused": 513,
+    "same": 110,
+    "named": 131,
+    "words": 170,
+    "words, looser": 3,
+    "changed": 3
+   },
+   "a sandbox": {
+    "refused": 802,
+    "same": 219,
+    "named": 216,
+    "words": 143,
+    "words, looser": 110
+   }
+  }
+ },
+ "Guidance and controls, by reader": {
+  "characters": 2507,
+  "slips": 10290,
+  "all": {
+   "refused": 5501,
+   "same": 1391,
+   "words": 1603,
+   "named": 1281,
+   "words, looser": 463,
+   "changed": 51
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 974,
+    "same": 393,
+    "words": 529,
+    "named": 448,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 893,
+    "same": 463,
+    "words": 542,
+    "named": 448,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "cut the file": {
+    "refused": 2491,
+    "same": 8
+   },
+   "swap two characters": {
+    "refused": 956,
+    "same": 351,
+    "words": 512,
+    "named": 345,
+    "words, looser": 169,
+    "changed": 10
+   },
+   "delete a line": {
+    "refused": 70,
+    "named": 34,
+    "same": 35,
+    "changed": 11,
+    "words": 7
+   },
+   "double a line": {
+    "named": 6,
+    "refused": 109,
+    "same": 35,
+    "words": 7
+   },
+   "move a line": {
+    "same": 106,
+    "refused": 8,
+    "words": 6
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 590,
+    "same": 132,
+    "words": 202,
+    "named": 106,
+    "words, looser": 36,
+    "changed": 1
+   },
+   "permissions": {
+    "refused": 675,
+    "same": 180,
+    "named": 172,
+    "words": 62,
+    "words, looser": 88
+   },
+   "rules that look back": {
+    "refused": 768,
+    "same": 234,
+    "named": 281,
+    "words": 63,
+    "words, looser": 155,
+    "changed": 6
+   },
+   "tools and hooks": {
+    "refused": 626,
+    "same": 165,
+    "named": 176,
+    "words": 144,
+    "words, looser": 45
+   },
+   "settings": {
+    "refused": 738,
+    "same": 215,
+    "changed": 40,
+    "words": 122,
+    "named": 146,
+    "words, looser": 26
+   },
+   "a long text": {
+    "refused": 742,
+    "same": 136,
+    "named": 104,
+    "words": 697,
+    "changed": 1
+   },
+   "limits": {
+    "refused": 560,
+    "same": 110,
+    "named": 80,
+    "words": 170,
+    "words, looser": 3,
+    "changed": 3
+   },
+   "a sandbox": {
+    "refused": 802,
+    "same": 219,
+    "named": 216,
+    "words": 143,
+    "words, looser": 110
+   }
+  }
+ },
+ "YAML with an end": {
+  "characters": 2572,
+  "slips": 10530,
+  "all": {
+   "refused": 5115,
+   "named": 2310,
+   "same": 1005,
+   "words": 1562,
+   "words, looser": 421,
+   "changed": 103,
+   "changed, looser": 14
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 873,
+    "named": 747,
+    "same": 246,
+    "words": 540,
+    "words, looser": 148,
+    "changed": 18
+   },
+   "double a character": {
+    "refused": 489,
+    "same": 506,
+    "named": 849,
+    "words": 559,
+    "words, looser": 146,
+    "changed": 23
+   },
+   "swap two characters": {
+    "refused": 859,
+    "named": 623,
+    "same": 60,
+    "words": 443,
+    "words, looser": 127,
+    "changed": 11
+   },
+   "cut the file": {
+    "refused": 2556,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 80,
+    "changed": 49,
+    "named": 38,
+    "changed, looser": 14,
+    "words": 8
+   },
+   "double a line": {
+    "same": 135,
+    "refused": 41,
+    "named": 4,
+    "words": 8,
+    "changed": 1
+   },
+   "move a line": {
+    "refused": 217,
+    "same": 50,
+    "named": 49,
+    "words": 4,
+    "changed": 1
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 516,
+    "named": 226,
+    "same": 92,
+    "words": 195,
+    "words, looser": 33,
+    "changed": 7
+   },
+   "permissions": {
+    "refused": 571,
+    "named": 290,
+    "same": 131,
+    "words": 57,
+    "words, looser": 79,
+    "changed": 3,
+    "changed, looser": 3
+   },
+   "rules that look back": {
+    "refused": 825,
+    "named": 420,
+    "same": 159,
+    "words": 58,
+    "words, looser": 140,
+    "changed": 9,
+    "changed, looser": 2
+   },
+   "tools and hooks": {
+    "refused": 579,
+    "named": 293,
+    "same": 118,
+    "words": 133,
+    "words, looser": 42,
+    "changed": 6,
+    "changed, looser": 1
+   },
+   "settings": {
+    "refused": 664,
+    "named": 269,
+    "same": 137,
+    "changed": 54,
+    "words": 109,
+    "words, looser": 23
+   },
+   "a long text": {
+    "refused": 716,
+    "named": 232,
+    "same": 110,
+    "words": 699,
+    "changed": 6
+   },
+   "limits": {
+    "refused": 530,
+    "named": 240,
+    "same": 126,
+    "words": 178,
+    "changed": 14,
+    "words, looser": 3,
+    "changed, looser": 1
+   },
+   "a sandbox": {
+    "refused": 714,
+    "named": 340,
+    "same": 132,
+    "words": 133,
+    "words, looser": 101,
+    "changed": 4,
+    "changed, looser": 7
+   }
+  }
+ },
+ "JSON with Comments": {
+  "characters": 4973,
+  "slips": 19514,
+  "all": {
+   "refused": 8569,
+   "same": 6709,
+   "named": 2161,
+   "words": 1542,
+   "words, looser": 448,
+   "changed": 76,
+   "changed, looser": 9
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 1068,
+    "same": 2497,
+    "named": 718,
+    "words": 527,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 1059,
+    "same": 2497,
+    "named": 718,
+    "words": 538,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "same": 1019,
+    "refused": 898,
+    "named": 693,
+    "words": 477,
+    "words, looser": 154,
+    "changed": 14
+   },
+   "cut the file": {
+    "refused": 4957,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 269,
+    "named": 32,
+    "changed": 31,
+    "changed, looser": 9
+   },
+   "double a line": {
+    "refused": 318,
+    "same": 22,
+    "changed": 1
+   },
+   "move a line": {
+    "same": 666
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 865,
+    "same": 677,
+    "named": 215,
+    "words": 201,
+    "words, looser": 35,
+    "changed": 3
+   },
+   "permissions": {
+    "refused": 1013,
+    "same": 819,
+    "named": 272,
+    "words": 62,
+    "words, looser": 84,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 1369,
+    "same": 1103,
+    "named": 391,
+    "words": 62,
+    "words, looser": 150,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 984,
+    "same": 784,
+    "named": 276,
+    "words": 141,
+    "words, looser": 44,
+    "changed, looser": 1,
+    "changed": 3
+   },
+   "settings": {
+    "refused": 1148,
+    "same": 962,
+    "named": 245,
+    "changed": 48,
+    "words": 117,
+    "words, looser": 25,
+    "changed, looser": 2
+   },
+   "a long text": {
+    "refused": 1089,
+    "same": 693,
+    "named": 214,
+    "words": 647,
+    "changed": 1,
+    "changed, looser": 2
+   },
+   "limits": {
+    "refused": 891,
+    "same": 732,
+    "named": 228,
+    "words": 171,
+    "words, looser": 3,
+    "changed": 7
+   },
+   "a sandbox": {
+    "refused": 1210,
+    "same": 939,
+    "named": 320,
+    "words": 141,
+    "words, looser": 107,
+    "changed, looser": 4,
+    "changed": 2
+   }
+  }
+ },
+ "JSON5": {
+  "characters": 4759,
+  "slips": 18658,
+  "all": {
+   "refused": 7509,
+   "same": 6970,
+   "named": 2003,
+   "words": 1613,
+   "words, looser": 464,
+   "changed": 89,
+   "changed, looser": 10
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 719,
+    "same": 2623,
+    "named": 718,
+    "words": 536,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 841,
+    "same": 2501,
+    "named": 718,
+    "words": 538,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "same": 1085,
+    "refused": 702,
+    "named": 535,
+    "words": 539,
+    "words, looser": 170,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 4743,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 252,
+    "named": 32,
+    "changed": 47,
+    "changed, looser": 10
+   },
+   "double a line": {
+    "refused": 252,
+    "same": 87,
+    "changed": 2
+   },
+   "move a line": {
+    "same": 666
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 764,
+    "same": 702,
+    "named": 199,
+    "words": 206,
+    "words, looser": 36,
+    "changed": 5
+   },
+   "permissions": {
+    "refused": 885,
+    "same": 853,
+    "named": 252,
+    "words": 67,
+    "words, looser": 88,
+    "changed": 6
+   },
+   "rules that look back": {
+    "refused": 1188,
+    "same": 1142,
+    "named": 363,
+    "words": 66,
+    "words, looser": 156,
+    "changed": 11
+   },
+   "tools and hooks": {
+    "refused": 862,
+    "same": 815,
+    "named": 257,
+    "words": 148,
+    "words, looser": 45,
+    "changed, looser": 1,
+    "changed": 5
+   },
+   "settings": {
+    "refused": 1003,
+    "same": 998,
+    "named": 226,
+    "changed": 47,
+    "words": 125,
+    "words, looser": 26,
+    "changed, looser": 2
+   },
+   "a long text": {
+    "refused": 965,
+    "same": 725,
+    "named": 198,
+    "words": 674,
+    "changed": 2,
+    "changed, looser": 2
+   },
+   "limits": {
+    "refused": 790,
+    "same": 759,
+    "named": 212,
+    "words": 179,
+    "words, looser": 3,
+    "changed": 9
+   },
+   "a sandbox": {
+    "refused": 1052,
+    "same": 976,
+    "named": 296,
+    "words": 148,
+    "words, looser": 110,
+    "changed, looser": 5,
+    "changed": 4
+   }
+  }
+ },
+ "Amazon Ion": {
+  "characters": 4633,
+  "slips": 18154,
+  "all": {
+   "refused": 7349,
+   "same": 6709,
+   "named": 2003,
+   "words": 1547,
+   "words, looser": 448,
+   "changed": 88,
+   "changed, looser": 10
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 725,
+    "same": 2497,
+    "named": 718,
+    "words": 530,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 717,
+    "same": 2497,
+    "named": 718,
+    "words": 540,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "same": 1019,
+    "refused": 720,
+    "named": 535,
+    "words": 477,
+    "words, looser": 154,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 4617,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 252,
+    "named": 32,
+    "changed": 47,
+    "changed, looser": 10
+   },
+   "double a line": {
+    "refused": 318,
+    "same": 22,
+    "changed": 1
+   },
+   "move a line": {
+    "same": 666
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 743,
+    "same": 677,
+    "named": 199,
+    "words": 201,
+    "words, looser": 35,
+    "changed": 5
+   },
+   "permissions": {
+    "refused": 864,
+    "same": 819,
+    "named": 252,
+    "words": 62,
+    "words, looser": 84,
+    "changed": 6
+   },
+   "rules that look back": {
+    "refused": 1161,
+    "same": 1103,
+    "named": 363,
+    "words": 62,
+    "words, looser": 150,
+    "changed": 11
+   },
+   "tools and hooks": {
+    "refused": 841,
+    "same": 784,
+    "named": 257,
+    "words": 141,
+    "words, looser": 44,
+    "changed, looser": 1,
+    "changed": 5
+   },
+   "settings": {
+    "refused": 976,
+    "same": 962,
+    "named": 226,
+    "changed": 47,
+    "words": 117,
+    "words, looser": 25,
+    "changed, looser": 2
+   },
+   "a long text": {
+    "refused": 963,
+    "same": 693,
+    "named": 198,
+    "words": 652,
+    "changed": 2,
+    "changed, looser": 2
+   },
+   "limits": {
+    "refused": 770,
+    "same": 732,
+    "named": 212,
+    "words": 171,
+    "words, looser": 3,
+    "changed": 8
+   },
+   "a sandbox": {
+    "refused": 1031,
+    "same": 939,
+    "named": 296,
+    "words": 141,
+    "words, looser": 107,
+    "changed, looser": 5,
+    "changed": 4
+   }
+  }
+ },
+ "KDL": {
+  "characters": 2602,
+  "slips": 10652,
+  "all": {
+   "refused": 4548,
+   "same": 1729,
+   "named": 2217,
+   "words": 1574,
+   "words, looser": 427,
+   "changed": 102,
+   "changed, looser": 55
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 644,
+    "same": 542,
+    "named": 718,
+    "words": 535,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 478,
+    "same": 706,
+    "named": 718,
+    "words": 539,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "refused": 741,
+    "same": 171,
+    "named": 677,
+    "words": 478,
+    "words, looser": 133,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 2435,
+    "named": 70,
+    "changed": 27,
+    "changed, looser": 54,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 90,
+    "named": 34,
+    "same": 27,
+    "changed": 35,
+    "words": 8,
+    "changed, looser": 1
+   },
+   "double a line": {
+    "refused": 159,
+    "same": 27,
+    "words": 9
+   },
+   "move a line": {
+    "same": 248,
+    "words": 5,
+    "refused": 1
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 471,
+    "same": 181,
+    "named": 220,
+    "words": 201,
+    "words, looser": 34,
+    "changed": 9,
+    "changed, looser": 3
+   },
+   "permissions": {
+    "refused": 514,
+    "same": 197,
+    "named": 281,
+    "words": 62,
+    "words, looser": 79,
+    "changed, looser": 12,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 714,
+    "same": 307,
+    "named": 392,
+    "words": 62,
+    "words, looser": 144,
+    "changed, looser": 9,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 517,
+    "same": 195,
+    "named": 281,
+    "words": 138,
+    "words, looser": 42,
+    "changed, looser": 9,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 604,
+    "same": 261,
+    "named": 256,
+    "changed": 53,
+    "words": 113,
+    "words, looser": 24,
+    "changed, looser": 3
+   },
+   "a long text": {
+    "refused": 649,
+    "same": 181,
+    "named": 219,
+    "words": 684,
+    "changed": 12
+   },
+   "limits": {
+    "refused": 447,
+    "same": 206,
+    "named": 242,
+    "words": 176,
+    "words, looser": 3,
+    "changed, looser": 6,
+    "changed": 8
+   },
+   "a sandbox": {
+    "refused": 632,
+    "same": 201,
+    "named": 326,
+    "words": 138,
+    "words, looser": 101,
+    "changed, looser": 13,
+    "changed": 4
+   }
+  }
+ },
+ "KDL with an end": {
+  "characters": 2658,
+  "slips": 10892,
+  "all": {
+   "refused": 4939,
+   "same": 1729,
+   "named": 2147,
+   "words": 1574,
+   "words, looser": 427,
+   "changed": 75,
+   "changed, looser": 1
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 700,
+    "same": 542,
+    "named": 718,
+    "words": 535,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 526,
+    "same": 714,
+    "named": 718,
+    "words": 539,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "refused": 797,
+    "same": 163,
+    "named": 677,
+    "words": 478,
+    "words, looser": 133,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 2642,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 98,
+    "named": 34,
+    "same": 27,
+    "changed": 35,
+    "words": 8,
+    "changed, looser": 1
+   },
+   "double a line": {
+    "refused": 167,
+    "same": 27,
+    "words": 9
+   },
+   "move a line": {
+    "same": 248,
+    "refused": 9,
+    "words": 5
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 518,
+    "same": 181,
+    "named": 212,
+    "words": 201,
+    "words, looser": 34,
+    "changed": 3
+   },
+   "permissions": {
+    "refused": 566,
+    "same": 197,
+    "named": 271,
+    "words": 62,
+    "words, looser": 79,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 761,
+    "same": 307,
+    "named": 384,
+    "words": 62,
+    "words, looser": 144,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 564,
+    "same": 195,
+    "named": 273,
+    "words": 138,
+    "words, looser": 42,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 656,
+    "same": 261,
+    "named": 246,
+    "changed": 44,
+    "words": 113,
+    "words, looser": 24
+   },
+   "a long text": {
+    "refused": 696,
+    "same": 181,
+    "named": 211,
+    "words": 684,
+    "changed": 3
+   },
+   "limits": {
+    "refused": 494,
+    "same": 206,
+    "named": 234,
+    "words": 176,
+    "words, looser": 3,
+    "changed": 5
+   },
+   "a sandbox": {
+    "refused": 684,
+    "same": 201,
+    "named": 316,
+    "words": 138,
+    "words, looser": 101,
+    "changed": 4,
+    "changed, looser": 1
+   }
+  }
+ },
+ "XML": {
+  "characters": 3671,
+  "slips": 14972,
+  "all": {
+   "refused": 10128,
+   "same": 1786,
+   "words": 1566,
+   "named": 995,
+   "words, looser": 421,
+   "changed": 75,
+   "changed, looser": 1
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 2060,
+    "same": 581,
+    "words": 532,
+    "named": 335,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 1979,
+    "same": 628,
+    "words": 568,
+    "named": 335,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "refused": 2185,
+    "same": 271,
+    "words": 448,
+    "named": 292,
+    "words, looser": 127,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 3655,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 90,
+    "named": 33,
+    "changed": 35,
+    "words": 6,
+    "changed, looser": 1
+   },
+   "double a line": {
+    "refused": 159,
+    "words": 6
+   },
+   "move a line": {
+    "same": 298,
+    "words": 6
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 1054,
+    "same": 189,
+    "words": 199,
+    "named": 98,
+    "words, looser": 33,
+    "changed": 3
+   },
+   "permissions": {
+    "refused": 1269,
+    "same": 249,
+    "named": 120,
+    "words": 62,
+    "words, looser": 79,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 1416,
+    "same": 249,
+    "named": 230,
+    "words": 62,
+    "words, looser": 140,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 1164,
+    "same": 204,
+    "named": 136,
+    "words": 137,
+    "words, looser": 42,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 1221,
+    "same": 240,
+    "named": 134,
+    "changed": 44,
+    "words": 110,
+    "words, looser": 23
+   },
+   "a long text": {
+    "refused": 1200,
+    "same": 189,
+    "named": 98,
+    "words": 680,
+    "changed": 3
+   },
+   "limits": {
+    "refused": 1418,
+    "same": 213,
+    "named": 13,
+    "words": 178,
+    "words, looser": 3,
+    "changed": 5
+   },
+   "a sandbox": {
+    "refused": 1386,
+    "same": 253,
+    "named": 166,
+    "words": 138,
+    "words, looser": 101,
+    "changed": 4,
+    "changed, looser": 1
+   }
+  }
+ },
+ "HCL": {
+  "characters": 3266,
+  "slips": 13758,
+  "all": {
+   "refused": 5403,
+   "same": 3831,
+   "named": 2253,
+   "words": 1636,
+   "words, looser": 474,
+   "changed": 97,
+   "changed, looser": 64
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 634,
+    "same": 1218,
+    "named": 718,
+    "words": 533,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 638,
+    "same": 1212,
+    "named": 718,
+    "words": 537,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "refused": 535,
+    "same": 760,
+    "named": 783,
+    "words": 546,
+    "words, looser": 180,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 3169,
+    "changed": 27,
+    "changed, looser": 54,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 214,
+    "named": 34,
+    "same": 27,
+    "changed": 30,
+    "changed, looser": 10,
+    "words": 7
+   },
+   "double a line": {
+    "refused": 213,
+    "same": 101,
+    "words": 8
+   },
+   "move a line": {
+    "same": 505,
+    "words": 5
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 553,
+    "same": 382,
+    "named": 224,
+    "words": 207,
+    "words, looser": 37,
+    "changed": 9,
+    "changed, looser": 3
+   },
+   "permissions": {
+    "refused": 648,
+    "same": 502,
+    "named": 287,
+    "words": 67,
+    "words, looser": 89,
+    "changed, looser": 12,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 819,
+    "same": 602,
+    "named": 400,
+    "words": 67,
+    "words, looser": 159,
+    "changed, looser": 9,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 614,
+    "same": 445,
+    "named": 285,
+    "words": 149,
+    "words, looser": 46,
+    "changed, looser": 10,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 703,
+    "same": 527,
+    "named": 260,
+    "changed": 52,
+    "words": 127,
+    "words, looser": 27,
+    "changed, looser": 5
+   },
+   "a long text": {
+    "refused": 732,
+    "same": 382,
+    "named": 222,
+    "words": 691,
+    "changed": 10,
+    "changed, looser": 2
+   },
+   "limits": {
+    "refused": 555,
+    "same": 409,
+    "named": 244,
+    "words": 179,
+    "words, looser": 3,
+    "changed, looser": 6,
+    "changed": 6
+   },
+   "a sandbox": {
+    "refused": 779,
+    "same": 582,
+    "named": 331,
+    "words": 149,
+    "words, looser": 113,
+    "changed, looser": 17,
+    "changed": 4
+   }
+  }
+ },
+ "HCL with an end": {
+  "characters": 3314,
+  "slips": 13974,
+  "all": {
+   "refused": 5700,
+   "same": 3831,
+   "named": 2253,
+   "words": 1636,
+   "words, looser": 474,
+   "changed": 70,
+   "changed, looser": 10
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 682,
+    "same": 1218,
+    "named": 718,
+    "words": 533,
+    "words, looser": 148,
+    "changed": 15
+   },
+   "double a character": {
+    "refused": 678,
+    "same": 1220,
+    "named": 718,
+    "words": 537,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "refused": 591,
+    "same": 752,
+    "named": 783,
+    "words": 546,
+    "words, looser": 180,
+    "changed": 10
+   },
+   "cut the file": {
+    "refused": 3298,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 222,
+    "named": 34,
+    "same": 27,
+    "changed": 30,
+    "changed, looser": 10,
+    "words": 7
+   },
+   "double a line": {
+    "refused": 221,
+    "same": 101,
+    "words": 8
+   },
+   "move a line": {
+    "same": 505,
+    "refused": 8,
+    "words": 5
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 589,
+    "same": 382,
+    "named": 224,
+    "words": 207,
+    "words, looser": 37,
+    "changed": 3
+   },
+   "permissions": {
+    "refused": 687,
+    "same": 502,
+    "named": 287,
+    "words": 67,
+    "words, looser": 89,
+    "changed": 5
+   },
+   "rules that look back": {
+    "refused": 855,
+    "same": 602,
+    "named": 400,
+    "words": 67,
+    "words, looser": 159,
+    "changed": 7
+   },
+   "tools and hooks": {
+    "refused": 650,
+    "same": 445,
+    "named": 285,
+    "words": 149,
+    "words, looser": 46,
+    "changed, looser": 1,
+    "changed": 4
+   },
+   "settings": {
+    "refused": 742,
+    "same": 527,
+    "named": 260,
+    "changed": 43,
+    "words": 127,
+    "words, looser": 27,
+    "changed, looser": 2
+   },
+   "a long text": {
+    "refused": 768,
+    "same": 382,
+    "named": 222,
+    "words": 691,
+    "changed": 1,
+    "changed, looser": 2
+   },
+   "limits": {
+    "refused": 591,
+    "same": 409,
+    "named": 244,
+    "words": 179,
+    "words, looser": 3,
+    "changed": 3
+   },
+   "a sandbox": {
+    "refused": 818,
+    "same": 582,
+    "named": 331,
+    "words": 149,
+    "words, looser": 113,
+    "changed, looser": 5,
+    "changed": 4
+   }
+  }
+ },
+ "HOCON": {
+  "characters": 2871,
+  "slips": 11763,
+  "all": {
+   "refused": 4124,
+   "same": 3058,
+   "named": 2382,
+   "words": 1608,
+   "changed": 109,
+   "words, looser": 463,
+   "changed, looser": 19
+  },
+  "by kind": {
+   "delete a character": {
+    "refused": 501,
+    "same": 883,
+    "named": 769,
+    "words": 534,
+    "changed": 27,
+    "words, looser": 148,
+    "changed, looser": 9
+   },
+   "double a character": {
+    "refused": 476,
+    "same": 973,
+    "named": 718,
+    "words": 543,
+    "words, looser": 146,
+    "changed": 15
+   },
+   "swap two characters": {
+    "refused": 116,
+    "same": 826,
+    "named": 861,
+    "words": 514,
+    "changed": 32,
+    "words, looser": 169,
+    "changed, looser": 9
+   },
+   "cut the file": {
+    "refused": 2855,
+    "same": 8
+   },
+   "delete a line": {
+    "refused": 88,
+    "named": 34,
+    "changed": 35,
+    "words": 6,
+    "changed, looser": 1
+   },
+   "double a line": {
+    "refused": 88,
+    "same": 70,
+    "words": 6
+   },
+   "move a line": {
+    "same": 298,
+    "words": 5
+   }
+  },
+  "by configuration": {
+   "a first file": {
+    "refused": 426,
+    "same": 307,
+    "named": 238,
+    "words": 202,
+    "changed": 7,
+    "words, looser": 36
+   },
+   "permissions": {
+    "refused": 490,
+    "same": 410,
+    "named": 297,
+    "words": 62,
+    "changed": 7,
+    "words, looser": 88,
+    "changed, looser": 6
+   },
+   "rules that look back": {
+    "refused": 629,
+    "same": 474,
+    "named": 426,
+    "words": 63,
+    "changed": 9,
+    "words, looser": 155,
+    "changed, looser": 4
+   },
+   "tools and hooks": {
+    "refused": 472,
+    "same": 356,
+    "named": 304,
+    "words": 144,
+    "changed": 6,
+    "words, looser": 45
+   },
+   "settings": {
+    "refused": 531,
+    "same": 442,
+    "named": 273,
+    "changed": 58,
+    "words": 122,
+    "words, looser": 26
+   },
+   "a long text": {
+    "refused": 579,
+    "same": 308,
+    "named": 236,
+    "words": 692,
+    "changed": 7
+   },
+   "limits": {
+    "refused": 398,
+    "same": 302,
+    "named": 259,
+    "words": 180,
+    "changed": 9,
+    "changed, looser": 2,
+    "words, looser": 3
+   },
+   "a sandbox": {
+    "refused": 599,
+    "same": 459,
+    "named": 349,
+    "words": 143,
+    "changed": 6,
+    "changed, looser": 7,
+    "words, looser": 110
+   }
+  }
+ }
+}
