@@ -358,7 +358,7 @@ The form says what an item means. It still has to be written down. We asked whet
 
 **Why TOML.** Of 1,300 real instruction texts, 1,297 fit into TOML and YAML without a changed character, 1,289 into KDL, 1,016 into Amazon Ion and 114 into JSON. YAML has another weakness. Of our eight files, written as people write YAML, five readers agree on none. TOML was described by Tom Preston-Werner in 2013 [26], and Codex uses it for its settings.
 
-So the file is TOML 1.0, with the two halves and the last line. The texts themselves stay where they are, in Markdown. Three models wrote 121 of 123 items right in this file, after a page of explanation. An earlier benchmark had found that models write TOML badly [27]. These don't.
+So the file is TOML 1.0, with the two halves and the last line. We call the form *Guidance and Controls*, like the paper. The texts themselves stay where they are, in Markdown. Three models wrote 121 of 123 items right in this file, after a page of explanation. An earlier benchmark had found that models write TOML badly [27]. These don't.
 
 **Theorem 20 (the format is no matter).** A configuration can be moved from any format that can hold it to any other and back, and it is the same configuration. Sorting its items into two halves loses nothing either.
 
@@ -818,7 +818,7 @@ This has consequences that everybody can use. A model can't know what you decide
 | [Are you sure that we don't need one of our own, close to the machine?](../027-what-is-possible-at-every-scale/) | Yes, for the file. A perfect one could save 42 microseconds for a file of the usual size, and a model needs seconds. What had to be invented is the meaning, and that is ours. |
 | [How should it be better, then?](../027-what-is-possible-at-every-scale/) | The agent should read the file itself. Our hook starts a program for each action, which takes 24 milliseconds. Inside a running program the same decision takes 4 microseconds. |
 | [Is there a format below the query?](../027-what-is-possible-at-every-scale/) | Only inside one model. An instruction can be compressed into that model's numbers. This can be made from the file and can't take its place. |
-| What should the format be called? | *J.* Guidance and Controls, after its two halves. Another name would be one more thing to learn. |
+| What should the format be called? | *Guidance and Controls*, after its two halves. Another name would be one more thing to learn. |
 | [Has anybody else a format with both halves?](../005-who-standardizes-what/) | One draft of October 2026 comes close. It keeps texts apart from what is enforced, and has two kinds of controls. It has no hooks, tools or conditions on the past. |
 | [Are guidance and controls the architecture of the file?](../025-which-file-holds-the-form/) | Yes. Naming the two halves in the file also shows slips that nobody would see otherwise. |
 | [Does it need a compiler?](../026-where-does-configuration-end/) | No. It needs a reader, something that follows the items, and a translator where an agent offers no place. |

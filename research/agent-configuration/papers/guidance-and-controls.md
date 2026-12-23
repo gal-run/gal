@@ -152,7 +152,7 @@ By § 3, every way to configure an agent lies in $g$ or in $c$. One exception wo
 
 If a configuration is nothing but two functions, one form should be able to hold it. We wrote such a form. An item belongs to the guidance or to the controls, says when it applies, and says what happens then with one of five words: *say*, *set*, *replace*, *perform* and *decide*. Its first version failed. Of the 221 fields of Claude Code that change the agent, 43 couldn't be said in it. After the repair we left the form as it was and turned to Codex, which another firm makes. All 328 of its fields could be said, and no word had to be added.[^form]
 
-In a file the form looks like this, and it needs no new format, since the file is written in TOML:
+We call the form *Guidance and Controls*, after its two halves. In a file it looks like this, and it needs no new kind of file, since it is written in TOML:
 
 ```
 [[guidance]]
