@@ -444,7 +444,7 @@ primary sources or a measurement that anyone can rerun.
 | [021](021-which-forces-act/) | Which forces act on an agent? What it knows, what it can do and what it may do | proved and measured, 23 Dec 2026 |
 | [022](022-how-many-bits-does-an-instruction-hold/) | How many bits does a real instruction hold? About 0.1 to 0.2 when the choice is closed | measured, 23 Dec 2026 |
 | [023](023-physical-properties/) | What are the physical properties of agent configuration? Two: what goes in, and what comes of the answer. Every harness is one loop | proved and measured, 23 Dec 2026 |
-| [024](024-one-form-for-every-file/) | Can one form replace every kind of configuration file? Three parts and five words cover all 221 fields that change an agent | measured, 23 Dec 2026 |
+| [024](024-one-form-for-every-file/) | Can one form replace every kind of configuration file? Three parts and five words cover all 549 fields of Claude Code and Codex that change the agent | measured, 23 Dec 2026 |
 
 ## After configuration: enforcement
 

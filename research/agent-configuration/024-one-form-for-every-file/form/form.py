@@ -7,7 +7,8 @@ What an item says on an action stands apart under "said", so that no pattern tak
 
     when   what is true of the history. Left out: always
                after     some allowed event was like this pattern
-               just      the last allowed event of somebody other than the harness is like this pattern. Before the first one it is {"by": "harness", "do": "start"}
+               just      the last allowed event of somebody other than the harness is like this pattern, or one of the harness since then. The first of all is
+                         {"by": "harness", "do": "start"}
                events    there are at least so many events
                program   a program says yes
     on     a pattern of the action that is about to happen: by (left out: "model"), effect, target. Left out: the item acts before the model answers
@@ -60,11 +61,16 @@ def like(pattern, event):
     return all_of(parts)
 
 
+def one_like(pattern, events):
+    """Is one of the events like the pattern? None if that can't be known."""
+    found = [like(pattern, e) for e in events]; return True if True in found else None if None in found else False
+
+
 def applies(item, programs, history, event=None):
     """Does the item apply here? None if that can't be known."""
     when = item.get("when", {}); allowed = [e for e in history if e["allowed"]]; parts = [None] if item.keys() - PARTS or when.keys() - WHEN else []
-    if "after" in when: past = [like(when["after"], e) for e in allowed]; parts.append(True if True in past else None if None in past else False)
-    if "just" in when: parts.append(like(when["just"], ([START] + [e for e in allowed if e["by"] != "harness"])[-1]))
+    if "after" in when: parts.append(one_like(when["after"], allowed))
+    if "just" in when: events = [START] + allowed; last = max(n for n, e in enumerate(events) if n == 0 or e["by"] != "harness"); parts.append(one_like(when["just"], events[last:]))
     if "events" in when: parts.append(len(history) >= when["events"])
     if "program" in when: yes = value({"program": when["program"]}, programs, history, event); parts.append(yes if isinstance(yes, bool) else None)
     if "on" in item: parts.append(like({"by": "model", **item["on"]}, event))

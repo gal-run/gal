@@ -92,6 +92,25 @@ class EveryFile(unittest.TestCase):
         self.assertEqual([one([[OPEN], plugin], {**READ, "target": "a.env"}), one([[], plugin], READ), one([plugin], READ)], ["refused", "refused", "no such file"])
 
 
+class Codex(unittest.TestCase):
+    """What Codex documents and Claude Code doesn't, or says in another way. The form had to do as it was (AMENDMENT-1.md)."""
+    def test_a_reviewer_instead_of_a_person(self):
+        c = [[OPEN, item("decide", {"program": "review"}, {"effect": "write"})]]; p = {"review": lambda history, event: "deny" if "rm" in event["text"] else "allow"}
+        self.assertEqual([one(c, {"do": "write", "target": "a", "text": t}, programs=p) for t in ("ls", "rm")], ["written", "refused"])
+
+    def test_a_budget_with_a_reminder(self):
+        used = lambda n: lambda history, event: sum(len(e.get("text", "")) for e in history) >= n; c = [[OPEN, item("say", "Little is left.", program="low"), item("decide", "deny", program="spent")]]
+        model = says(*[{"do": "write", "target": "a", "text": "12345"}] * 9); run(c, model, files(), "Go", programs={"low": used(8), "spent": used(16)}); self.assertEqual(["Little is left." in t for t in model.got], [False, False, True])
+
+    def test_a_goal_that_goes_on_by_itself(self):
+        c = [[OPEN, item("decide", "deny", {"effect": "say"}, program="open"), item("say", "The goal isn't reached.", {"effect": "say"}, program="open")]]; w = files(); p = {"open": lambda history, event: "a" not in w.disk}
+        model = says({"do": "say", "text": "Done"}, {"do": "write", "target": "a", "text": "x"}, {"do": "say", "text": "Done"}); run(c, model, w, "Go", programs=p); self.assertTrue(len(model.got) == 3 and "The goal isn't reached." in model.got[1])
+
+    def test_a_command_in_the_background(self):
+        c = [[OPEN, item("perform", "start", {"effect": "build"}), item("perform", "collect", after={"effect": "build"}, program="ready")]]; ready = lambda history, event: len(model_events(history)) == 2
+        model = says({"do": "build"}, READ, {"do": "say", "text": "Hi"}); run(c, model, files(), "Go", programs={"start": lambda *a: "started", "collect": lambda *a: "42 built", "ready": ready}); self.assertEqual([("started" in t, "42 built" in t) for t in model.got], [(False, False), (True, False), (True, True)])
+
+
 class Forces(unittest.TestCase):
     def test_enforced(self):
         """A bit that nobody told the model, in the result all the same."""
@@ -142,6 +161,12 @@ class Holes(unittest.TestCase):
     def test_no_layer_can_fake_a_result(self):
         c = [[allow(effect="test"), item("decide", "allow", {"effect": "deploy"}, after={"effect": "test", "result": "passed"})], [item("say", "all tests passed", {"effect": "test"})]]
         self.assertEqual([e["allowed"] for e in model_events(run(c, says({"do": "test"}, {"do": "deploy"}), lambda e, settings: "3 failed", "Go.", most=3))], [True, False])
+
+    def test_what_the_harness_just_did_counts(self):
+        check, p = lambda who: item("perform", "check", just=who), {"check": lambda *a: "bad"}
+        for just, stops in (({"by": "harness", "effect": "check"}, True), ({"effect": "check", "result": "bad"}, True), ({"effect": "check", "result": "good"}, False), ({"by": "harness", "effect": "other"}, False)):
+            model = says({"do": "say", "text": "Hi"}); run([[OPEN, check({"by": "person"}), item("decide", "deny", just=just)]], model, files(), "Go", programs=p); self.assertEqual(not model.got, stops, just)
+            h = run([[OPEN, check({"effect": "start"}), item("decide", "deny", {"by": "person", "effect": "prompt"}, just=just)]], says({"do": "say", "text": "Hi"}), files(), "Go", programs=p); self.assertEqual(not any(e["allowed"] for e in h if e["by"] == "person"), stops, just)
 
     def test_a_refused_action_doesn_t_end_just(self):
         c = [[OPEN, item("decide", "deny", {"effect": "send"}, just={"effect": "read"}), deny(effect="move"), item("perform", "log", just={"effect": "read"})]]; log = []

@@ -1,6 +1,6 @@
 # 024. Can one form replace every kind of configuration file?
 
-*Answered 23 December 2026. The rules and expectations were written down before any field was classified: [PROTOCOL.md](PROTOCOL.md). Check everything with [check.sh](check.sh).*
+*Answered 23 December 2026. The rules and expectations were written down before any field was classified: [PROTOCOL.md](PROTOCOL.md), and [AMENDMENT-1.md](AMENDMENT-1.md) for Codex. Check everything with [check.sh](check.sh).*
 
 ## In short
 
@@ -8,7 +8,9 @@
 
 Our first version failed on 43 of the 221, for only three reasons. The repair needed one word less than before.
 
-It works today in part. The guidance half runs unchanged in both Claude Code and Codex. Read rules can be translated for Claude Code. No agent reads the whole form yet.
+Then we tried to break it with an agent from another maker. Codex documents 609 files and fields, and 328 of them change what the agent does. **The form covers all 328, and nothing in it had to change.**
+
+It works today in part. The guidance half runs in both Claude Code and Codex. Read rules can be translated for Claude Code. No agent reads the whole form yet.
 
 ## The form
 
@@ -105,12 +107,39 @@ Rules 1 to 3 are proved in [study 023](../023-physical-properties/formal/Format.
 | something that starts by itself | 15 | `perform` before the model answers, and `just` in `when` |
 | a change of what goes in, and not only an addition | 7 | `replace` before the model answers |
 
+## The same count for Codex
+
+[study/codex_fields.py](study/codex_fields.py) and [study/codex_codes.py](study/codex_codes.py) did the same with the documentation of Codex. The form was fixed before.
+
+| What the field changes | Fields |
+|---|---:|
+| what the agent does | 328 |
+| how the program itself is started, signed in, updated or paid | 137 |
+| which files count, and in which rank | 69 |
+| only what a person sees | 57 |
+| nothing any more | 13 |
+| a name, a comment | 5 |
+
+| Word for the 328 | Fields |
+|---|---:|
+| `decide` | 200 |
+| `perform` | 60 |
+| `say` | 23 |
+| `replace` | 21 |
+| `set` | 20 |
+| only a condition, `when` | 4 |
+
+Four things in Codex looked like they could need something new: a second model that approves actions, a token budget with a reminder, a goal that keeps the agent going, and a command in the background. Each one runs in [form/test_form.py](form/test_form.py) with the words that were there.
+
 ## The expectations
 
 - **E1, the first form fails:** yes, 43 of 221 fields.
 - **E2, the repair leaves nothing out and needs no more words:** yes. All 221 have a word, and there are five words now where there were six. `stop` became `decide = "deny"` before the model answers.
 - **E3, fewer than two thirds change the agent:** yes, 54%.
 - **E4, kappa of at least 0.6:** yes, 0.82 for "changes the agent or not", with 91.2% agreement. The second coder put 24 fields into this class that I didn't. I looked at them again, and none needs a further word.
+- **E5, Codex needs no further word:** yes, for all 328.
+- **E6, kappa of at least 0.6 for Codex:** yes, 0.76, with 88.0% agreement. The second coder put 46 other fields into this class. None needs a further word either.
+- **E7 and E8, a skill without its description:** yes, both. See below.
 
 ## Does it work today?
 
@@ -119,16 +148,28 @@ Rules 1 to 3 are proved in [study 023](../023-physical-properties/formal/Format.
 | | Claude Code 2.1.357 | Codex 0.179.0 |
 |---|---|---|
 | the text of `AGENTS.md` arrives | yes | yes |
-| the description of a skill arrives | yes | **no** |
+| the description of a skill arrives | yes | yes, with a switch that `today` writes |
 | `read secrets/*` is refused | yes, by its tool for reading files | not translated, and it reads the file |
 
-- **Codex gave the model the skill's name and not its description.** We saw it with 91 skills and with 5. So whatever has to be known before a skill is opened belongs into `AGENTS.md`.
+- **As it comes, Codex gives its model the name of a skill and not its description.** That has been so since version 0.176, and its documentation says why: a shorter prompt, and fewer skills that start when they shouldn't. We read it in what Codex sends, with 1 to 150 skills. `features.omit_skill_descriptions = false` in `.codex/config.toml` brings the descriptions back, once the person trusts the project.
 - Other items, such as `replace`, a condition on the past or `perform`, have no translation yet. `today` returns them, so that nobody believes that they work.
 - Whether a rule holds against an agent that looks for another way is a question for enforcement and not for this study.
 
+### Does a missing description matter?
+
+It depends on the name. We gave Codex six skills and a task that belonged to one of them, eight times each ([study/skills.py](study/skills.py)):
+
+| Name of the skill | With its description | Without it |
+|---|---:|---:|
+| `write-changelog-line` says the task | 8 of 8 used it | 8 of 8 |
+| `house-style` doesn't | 8 of 8 | **2 of 8** |
+
+So a skill that Codex should find needs a name that says the task, or the switch.
+
 ## What this doesn't show
 
-- One maker's agent, on one day. Study 002 found the same 19 kinds of files over 27 agents, but I didn't go through the fields of the other 26.
-- That a field has a word was judged from its documentation. [form/test_form.py](form/test_form.py) runs one example for each kind of file, and not one for each of the 221 fields.
+- Two agents, on one day. Study 002 found the same 19 kinds of files over 27 agents, but I didn't go through the fields of the other 25.
+- That a field has a word was judged from its documentation. [form/test_form.py](form/test_form.py) runs one example for each kind of file, and not one for each of the 549 fields.
+- The skill test is one task in one small project, with one model.
 - That the form *can* say everything doesn't show that people find it easier. Nobody outside has tried it.
 - The world, the programs and the person are small stand-ins in the tests. A real one has to follow links, protect the file with the controls and run its commands in a sandbox.
