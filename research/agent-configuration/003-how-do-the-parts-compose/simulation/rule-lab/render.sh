@@ -27,11 +27,37 @@ cp "$HERE/package.json" "$HERE/package-lock.json" "$WORK/"
 npm ci --prefix "$WORK" --no-fund --no-audit --ignore-scripts
 python3 "$HERE/music.py" "$HERE/runs-20261214.json" "$WORK/music.wav"
 
+page() { # width height
+  local width="$1" height="$2"
+  cat << HTML
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Rule lab, question 003</title>
+    <style>
+      @font-face { font-family: "JetBrains Mono"; font-weight: 400; src: url("assets/JetBrainsMono-Regular.ttf"); }
+      @font-face { font-family: "JetBrains Mono"; font-weight: 500; src: url("assets/JetBrainsMono-Medium.ttf"); }
+      html, body { margin: 0; width: ${width}px; height: ${height}px; background: #000; overflow: hidden; }
+      #stage, canvas { position: absolute; inset: 0; width: ${width}px; height: ${height}px; display: block; }
+    </style>
+  </head>
+  <body>
+    <div id="stage" data-composition-id="rule-lab" data-width="${width}" data-height="${height}" data-start="0" data-duration="34" data-fps="30">
+      <canvas id="picture"></canvas>
+      <audio id="music" data-start="0" data-duration="34" data-track-index="1" src="assets/music.wav"></audio>
+    </div>
+    <script src="data.js"></script>
+    <script src="scene.js"></script>
+  </body>
+</html>
+HTML
+}
 cut() { # name width height, then options of the renderer
   local name="$1" width="$2" height="$3" dir="$WORK/$1"
   shift 3
   mkdir -p "$dir/assets"
-  sed "s/__W__/$width/g; s/__H__/$height/g" "$HERE/index.html" > "$dir/index.html"
+  page "$width" "$height" > "$dir/index.html"
   { printf 'window.RUNS = '; cat "$HERE/runs-20261214.json"; } > "$dir/data.js"
   cp "$HERE/scene.js" "$dir/"
   cp "$WORK/music.wav" "$MONO_DIR/JetBrainsMono-Regular.ttf" "$MONO_DIR/JetBrainsMono-Medium.ttf" "$dir/assets/"

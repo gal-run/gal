@@ -1,0 +1,40 @@
+# Line lab
+
+A 34-second video, with music, of the main idea of [the first paper](../../configuration.md): what you write for an AI agent is made of advice and locks, and only the advice
+moves easily to another agent.
+
+An agent floats in space. You write a page for it: *Keep answers short. Write tests first. Never open passwords.* The first two lines are advice, and some of the light goes past the
+agent. The third is a lock, and the agent's six tries end at it. Then the agent changes: 27 of them appear. The advice reaches 26. The lock closes around 7 of the 26 others. Two
+questions are left. Does a line arrive? Does it hold?
+
+The look is the one of [Layer lab](../../../001-what-is-it-called/simulation/layer-lab/) and [Rule lab](../../../003-how-do-the-parts-compose/simulation/rule-lab/).
+
+## What is data and what is not
+
+| In the video | Source |
+|---|---|
+| the 27 agents, and which of them light up | [question 004's table](../../../004-what-is-portable/data/portability-coded-20261214.tsv), from the makers' own pages on 14 December 2026. [`lines.py`](lines.py) counts them |
+| "26 of 27 agents can read it" | agents that read `AGENTS.md`: 21 as written and 5 with limits, which are drawn fainter |
+| "7 of 26 others can use them" | agents that run a hook written for Claude Code: 3 as written and 4 with limits |
+| "some are advice", "some are locks" | [question 001](../../../001-what-is-it-called/): guidance, which the model reads and can ignore, and controls, which the program around it enforces |
+| "It can't get past a good one" | [question 007](../../../007-the-foundation/): a rule in the right places held in every one of its runs; Claude Code's own rule alone did not |
+| the three lines on the page, how much light goes past the agent, the six tries, the order of the agents and the times, the shape of the threads, the stars, the camera, the music's key, chords and drums | illustrative |
+
+Three things to know before quoting it:
+
+- **It shows what the makers write, not a test.** Nothing was run for the 27 agents.
+- **One page is a simplification.** Most agents keep advice in a text file and locks in a settings file.
+- **"Lock" means one kind, a hook.** Two more agents can convert such a hook with an import command. They aren't counted.
+
+## Reproduce
+
+```sh
+cd research/agent-configuration
+python3 papers/simulation/line-lab/lines.py check   # the numbers, against the study's table
+papers/simulation/line-lab/render.sh                # writes ~/.cache/gal-sim-line-lab/line-lab-landscape.mp4 and -portrait.mp4
+```
+
+[`render.sh`](render.sh) lists what it needs. The frames are drawn by [`scene.js`](scene.js) from the time alone, and [HyperFrames](https://github.com/heygen-com/hyperframes)
+(Apache-2.0) steps through them. [`music.py`](music.py) makes the music from the same data and clock, with the [instruments](../../../scripts/score.py) that File lab uses too.
+
+The typeface is JetBrains Mono (SIL OFL). The code is Apache-2.0 and this text, the data and the video are CC BY 4.0, as the rest of the repository is.
