@@ -1,0 +1,106 @@
+//! Tool servers for Codex. A project lists them in `.mcp.json`, which Claude Code reads and Codex doesn't (questions 004 and 024).
+
+use crate::report::json;
+use serde_json::{json, Map, Value};
+use std::path::Path;
+
+pub const FILE: &str = ".mcp.json";
+
+/// Each server with what Codex's settings say about it, or why they can't.
+pub type Servers = Vec<(String, Result<Value, String>)>;
+
+/// The servers of the project. A file that can't be read stops everything, because a server that is silently missing looks like one that was taken out.
+pub fn of(root: &Path) -> Result<Servers, String> {
+    let text = match std::fs::read_to_string(root.join(FILE)) {
+        Ok(text) => text,
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
+        Err(e) => return Err(format!("{FILE} can't be read: {}", e.kind())),
+    };
+    let all = json(&text).map_err(|why| format!("{FILE} can't be read: {why}"))?;
+    Ok(all["mcpServers"].as_object().into_iter().flatten().map(|(name, server)| (name.clone(), codex(name, server))).collect())
+}
+
+/// `${NAME}` alone: a value that the computer has to have.
+fn variable(value: &str) -> Option<&str> {
+    let name = value.strip_prefix("${")?.strip_suffix('}')?;
+    name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_').then_some(name)
+}
+
+fn codex(name: &str, server: &Value) -> Result<Value, String> {
+    if name.is_empty() || !name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') {
+        return Err("Codex allows only letters, digits, - and _ in the name of a server".into());
+    }
+    let mut out = Map::new();
+    let object = |key: &str| server[key].as_object().into_iter().flatten().filter_map(|(k, v)| Some((k, v.as_str()?)));
+    // Codex takes these as they are written, and doesn't put a variable in.
+    let plain = |value: &Value| if value.to_string().contains("${") { Err(format!("Codex doesn't fill in {value}")) } else { Ok(value.clone()) };
+    match server["type"].as_str().unwrap_or(if server["url"].is_string() { "http" } else { "stdio" }) {
+        "stdio" if server["command"].is_string() => {
+            out.insert("command".into(), plain(&server["command"])?);
+            if let Some(args) = server.get("args") {
+                out.insert("args".into(), plain(args)?);
+            }
+            let (from, fixed): (Vec<_>, Vec<_>) = object("env").partition(|(k, v)| variable(v) == Some(k.as_str()));
+            if !from.is_empty() {
+                out.insert("env_vars".into(), from.iter().map(|(k, _)| json!(k)).collect());
+            }
+            if !fixed.is_empty() {
+                out.insert("env".into(), plain(&fixed.into_iter().map(|(k, v)| (k.clone(), json!(v))).collect())?);
+            }
+        }
+        "http" | "streamable-http" if server["url"].is_string() => {
+            out.insert("url".into(), plain(&server["url"])?);
+            let (mut fixed, mut from) = (Map::new(), Map::new());
+            for (key, value) in object("headers") {
+                let bearer = value.strip_prefix("Bearer ").filter(|_| key.eq_ignore_ascii_case("authorization"));
+                if let Some(name) = bearer.and_then(variable) {
+                    out.insert("bearer_token_env_var".into(), json!(name));
+                } else if let Some(name) = variable(value) {
+                    from.insert(key.clone(), json!(name));
+                } else if key.eq_ignore_ascii_case("authorization") {
+                    return Err(format!("its key stands in {FILE}, and gal doesn't copy a key. Write ${{NAME}} there, with the key in a variable of this name"));
+                } else {
+                    fixed.insert(key.clone(), plain(&json!(value))?);
+                }
+            }
+            for (key, headers) in [("http_headers", fixed), ("env_http_headers", from)] {
+                if !headers.is_empty() {
+                    out.insert(key.into(), headers.into());
+                }
+            }
+        }
+        kind => return Err(format!("Codex has no servers of the type {kind}")),
+    }
+    Ok(out.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn question_004_a_server_means_the_same_in_codex() {
+        for (server, want) in [
+            (json!({ "command": "npx", "args": ["-y", "a"] }), json!({ "command": "npx", "args": ["-y", "a"] })),
+            (json!({ "type": "stdio", "command": "a", "env": { "A": "${A}", "B": "1" } }), json!({ "command": "a", "env_vars": ["A"], "env": { "B": "1" } })),
+            (json!({ "url": "https://a.org/mcp" }), json!({ "url": "https://a.org/mcp" })),
+            (json!({ "type": "http", "url": "https://a.org", "headers": { "Authorization": "Bearer ${T}", "X-Key": "${K}", "X-Team": "shop" } }), json!({ "url": "https://a.org", "bearer_token_env_var": "T", "http_headers": { "X-Team": "shop" }, "env_http_headers": { "X-Key": "K" } })),
+        ] {
+            assert_eq!(codex("a", &server), Ok(want), "{server}");
+        }
+    }
+
+    #[test]
+    fn question_004_what_codex_cant_do_is_named() {
+        for (name, server, why) in [
+            ("a b", json!({ "command": "a" }), "letters, digits"),
+            ("a", json!({ "command": "${HOME}/a" }), "doesn't fill in"),
+            ("a", json!({ "command": "a", "env": { "A": "${B}" } }), "doesn't fill in"),
+            ("a", json!({ "type": "sse", "url": "https://a.org" }), "type sse"),
+            ("a", json!({ "url": "https://a.org", "headers": { "authorization": "Bearer abc" } }), "doesn't copy a key"),
+            ("a", json!({}), "type stdio"),
+        ] {
+            assert!(codex(name, &server).unwrap_err().contains(why), "{server}");
+        }
+    }
+}

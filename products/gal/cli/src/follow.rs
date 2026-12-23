@@ -4,9 +4,11 @@
 //! It never says yes: the agent's own permissions decide that. It only refuses, asks, adds a text, changes a text or starts a program of the project. Whatever
 //! goes wrong here refuses the action. It carries a configuration to the agent, and is no wall against a model that looks for a way around it: that is a sandbox.
 
-use crate::apply::Agent;
+use crate::apply::{self, Agent};
 use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State};
+use crate::managed;
 use crate::record::{sum, Record};
+use crate::shell;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use std::collections::BTreeSet;
@@ -77,7 +79,9 @@ impl<'a> Moment<'a> {
         let (mut items, before) = form::whole(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
         // What the agent's own settings say already isn't said twice. After a change of the file that nobody applied, everything counts here.
         if let Some(mine) = Record::read(&root)?.followed(agent, &text) {
-            items = items.into_iter().enumerate().filter(|(n, _)| mine.contains(n)).map(|(_, item)| item).collect();
+            let ignored = managed::ignores(agent).rules;
+            items = items.into_iter().enumerate().filter(|(n, item)| mine.contains(n) || ignored && item.is_control()).map(|(_, item)| item).collect();
+            items.extend(apply::guards().filter(|_| ignored));
         }
         let session: String = call["session_id"].as_str().unwrap_or("none").chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
         let looks_back = items.iter().any(Item::looks_back);
@@ -90,19 +94,21 @@ impl<'a> Moment<'a> {
 
     /// Brings the states up to the end of the list. They follow from the list alone, so it doesn't matter which of several programs at once writes them down last.
     fn catch_up(&mut self, text: &str) -> Result<(), String> {
-        let Some(log) = self.log.clone().filter(|l| l.exists()) else { return Ok(()) };
+        let Some(log) = self.log.clone() else { return Ok(()) };
         let of = sum(&format!("{} {:?} {text}", env!("CARGO_PKG_VERSION"), self.items));
         let file = log.with_extension("state");
         let kept: Option<Kept> = fs::read(&file).ok().and_then(|t| serde_json::from_slice(&t).ok());
+        // Nothing takes a step out of the list, so a shorter one would forget what a rule has to know.
+        let size = log.metadata().map_or(0, |m| m.len());
+        if kept.as_ref().is_some_and(|k| k.upto > size) {
+            return Err("the list of what happened got shorter. Start a new session".into());
+        }
+        if size == 0 {
+            return Ok(());
+        }
         let kept = kept.filter(|k| k.of == of && k.states.len() == self.items.len());
-        let (mut from, mut states) = kept.map_or((0, self.states.clone()), |k| (k.upto, k.states));
-        let new = match steps_from(&log, from) {
-            Err(_) if from > 0 => {
-                (from, states) = (0, self.states.clone());
-                steps_from(&log, 0)
-            }
-            new => new,
-        };
+        let (from, states) = kept.map_or((0, self.states.clone()), |k| (k.upto, k.states));
+        let new = steps_from(&log, from);
         let (new, upto) = new.map_err(|why| format!("{why}. Start a new session"))?;
         (self.states, self.upto) = (form::go_on(&self.items, &states, &new), upto);
         if upto != from {
@@ -120,7 +126,7 @@ impl<'a> Moment<'a> {
         let mut whole = Map::new();
         match moment {
             "SessionStart" => {
-                forget_old();
+                forget_old(self.log.as_deref());
                 add(&mut out, self.said(&self.states, &[]));
             }
             "PreToolUse" => self.before(&mut out)?,
@@ -145,21 +151,27 @@ impl<'a> Moment<'a> {
         let programs = |n: &str, e: Option<&Event>| self.program(n, &[], e);
         let on = self.known(true, &self.states);
         let mut input = self.call["tool_input"].clone();
-        for event in self.events(&input)? {
-            // Changes come first, so that the rules decide on what will happen.
-            for item in &on {
-                if let Some(new) = seen_as(&event).iter().find_map(|e| form::follow(&[*item], "replace", &programs, Some(e)).pop()) {
-                    input = self.changed(&input, &new.ok_or("a program that changes this action gave nothing")?)?;
-                }
+        let events: Vec<Event> = self.events(&input)?.iter().flat_map(seen_as).collect();
+        // Changes come first, so that the rules decide on what will happen. Each is made once, also when it is about several parts of an action.
+        for item in &on {
+            if let Some(new) = events.iter().find_map(|e| form::follow(&[*item], "replace", &programs, Some(e)).pop()) {
+                input = self.changed(&input, &new.ok_or("a program that changes this action gave nothing")?)?;
             }
         }
         let events = self.events(&input)?;
-        let mut decision = decide(&self.known(false, &self.states), &programs, None);
-        for event in events.iter().flat_map(seen_as) {
-            decision = decision.max(decide(&on, &programs, Some(&event)));
-        }
+        let (mut decision, mut rule) = (Decision::Allow, String::new());
+        let mut ask = |all: &[Known], event: Option<&Event>| {
+            for known in all {
+                let one = decide(&[*known], &programs, event);
+                if one > decision {
+                    (decision, rule) = (one, apply::label(known.0));
+                }
+            }
+        };
+        ask(&self.known(false, &self.states), None);
+        events.iter().flat_map(seen_as).for_each(|e| ask(&on, Some(&e)));
         if decision > Decision::Allow {
-            let mut why = vec!["The configuration of this project decides this.".to_string()];
+            let mut why = vec![format!("A rule of this project decides this ({}): {rule}", form::FILE)];
             why.extend(self.texts_on(&events));
             // Codex goes on when it is told to ask.
             let word = if decision == Decision::Ask && self.agent == Agent::Claude { "ask" } else { "deny" };
@@ -189,13 +201,19 @@ impl<'a> Moment<'a> {
         let response = self.call.get("tool_response").or(self.call.get("error")).unwrap_or(&Value::Null);
         let result = asked.then(|| response.as_str().map_or_else(|| response.to_string(), String::from));
         let events = self.events(&self.call["tool_input"])?;
+        let in_line = events.last().is_some_and(|e| e.effect.as_deref() == Some("run"));
         let mut now = Vec::new();
         for (n, event) in events.iter().enumerate() {
-            let event = Event { allowed: true, result: result.clone(), ..event.clone() };
-            // A program for what just happened starts for each file of a patch. Any other one starts once for each action.
-            let alone = [Event { part: false, ..event.clone() }];
+            let happened = |e: &Event| Event { allowed: true, result: result.clone(), ..e.clone() };
+            let (event, last) = (happened(event), n + 1 == events.len());
+            // A program for what just happened starts for each file that is there now, and once for all commands of a line.
+            if !last && in_line && !event.target.as_ref().is_some_and(|t| event.effect.as_deref() != Some("run") && self.root.join(t).is_file()) {
+                now.push(event);
+                continue;
+            }
+            let commands = events.iter().filter(|e| last && e.part && e.effect.as_deref() == Some("run")).map(happened);
+            let alone: Vec<Event> = commands.chain([Event { part: false, ..event.clone() }]).collect();
             let states = form::go_on(&self.items, &self.states, &alone);
-            let last = n + 1 == events.len();
             let here: Vec<Known> = self.known(false, &states).into_iter().filter(|(i, _)| last || i.when.contains_key("just")).collect();
             let names = form::follow(&here, "perform", &|n, e| self.program(n, &alone, e), None);
             let target: Vec<&str> = event.target.as_deref().into_iter().collect();
@@ -254,44 +272,91 @@ impl<'a> Moment<'a> {
             "Skill" => "load",
             _ => &lower,
         };
-        if effect == "run" {
-            let command = text("command").unwrap_or_default();
-            let mut all: Vec<Event> = self.named(command).into_iter().map(|f| Event { part: true, ..event("read", Some(f)) }).collect();
-            all.push(event("run", text("command").map(place)));
-            return Ok(all);
+        let path = text("file_path").or(text("notebook_path")).or(text("path"));
+        // What belongs to an action comes before it.
+        let parts = match tool {
+            _ if effect == "run" => self.in_line(text("command").unwrap_or_default()),
+            "Grep" => self.searched(Path::new(path.unwrap_or_default())).into_iter().map(|f| ("read", f)).collect(),
+            _ => Vec::new(),
+        };
+        let mut all: Vec<Event> = Vec::new();
+        for (effect, target) in parts {
+            let part = Event { part: true, ..event(effect, target) };
+            if !all.contains(&part) {
+                all.push(part);
+            }
         }
         // Without a place that is certain, the event has none, and then each restriction that names one counts.
-        let path = text("file_path").or(text("notebook_path")).or(text("path"));
         let target = match (path, text("url"), text("skill")) {
+            _ if effect == "run" => text("command").map(|c| c.trim().into()),
             (Some(path), ..) => (!path.starts_with('~')).then(|| self.seen(path)),
             (_, Some(url), _) => host(url),
             (.., skill) => skill.map(place),
         };
-        Ok(vec![event(effect, target)])
+        all.push(event(effect, target));
+        Ok(all)
+    }
+
+    /// The single commands in a line, and before them the files and addresses that they read, change and open.
+    fn in_line(&self, line: &str) -> Vec<(&'static str, Option<String>)> {
+        // The whole line first, because a text in it can be a program that opens a file.
+        let mut all: Vec<_> = self.named(line, Path::new(""), false).into_iter().map(|f| ("read", Some(f))).collect();
+        let (commands, mut folder) = (shell::commands(line), PathBuf::new());
+        for one in &commands {
+            folder.extend(one.goes_to());
+            all.extend(self.named(&one.text(), &folder, false).into_iter().map(|f| ("read", Some(f))));
+            if one.searches() {
+                let mut places: Vec<PathBuf> = one.words.iter().skip(1).map(|w| folder.join(w)).filter(|f| self.at(f).exists()).collect();
+                places.extend(places.is_empty().then(|| folder.clone()));
+                all.extend(places.iter().flat_map(|f| self.searched(f)).map(|f| ("read", f)));
+            }
+            all.extend(self.named(&one.changes().join(" "), &folder, true).into_iter().map(|f| ("write", Some(f))));
+            all.extend(one.addresses().into_iter().map(|a| ("connect", host(a))));
+        }
+        let texts = commands.iter().map(shell::Single::text).filter(|t| !t.is_empty() && t != line.trim());
+        all.extend(texts.map(|t| ("run", Some(t))));
+        all
+    }
+
+    fn at(&self, path: impl AsRef<Path>) -> PathBuf {
+        Path::new(self.call["cwd"].as_str().unwrap_or_default()).join(path)
+    }
+
+    /// What a search reads: the file, or the folder with every place in it that an item names. Nobody knows which files it will show.
+    fn searched(&self, path: &Path) -> Vec<Option<String>> {
+        let found = real(&self.at(path));
+        if found.is_file() {
+            return vec![Some(self.seen(path))];
+        }
+        let folder = if self.root.starts_with(&found) { String::new() } else { self.seen(path) + "/" };
+        let named = self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == "read")).filter_map(|(_, p)| p.get("target")?.as_str());
+        let meets = |p: &String| p.starts_with(&folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]));
+        let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));
+        inside.chain((!folder.is_empty()).then(|| Some(format!("{folder}*")))).collect()
     }
 
     /// The same name for every way to write a place, seen from the project's folder.
-    fn seen(&self, path: &str) -> String {
-        let cwd = self.call["cwd"].as_str().unwrap_or_default();
-        let path = real(&Path::new(cwd).join(path));
+    fn seen(&self, path: impl AsRef<Path>) -> String {
+        let path = real(&self.at(path));
         match path.strip_prefix(&self.root) {
             Ok(inside) => place(&inside.to_string_lossy()),
             Err(_) => format!("../{}", place(&path.to_string_lossy())),
         }
     }
 
-    /// The files and folders of the project that a command names. Codex opens files with commands, and any agent can. A command can also open a file without naming it.
-    fn named(&self, command: &str) -> Vec<String> {
+    /// The files and folders of the project that a command in this folder names, with those that it would make if `new`. Codex opens files with commands, and
+    /// any agent can. A command can also open a file without naming it.
+    fn named(&self, command: &str, folder: &Path, new: bool) -> Vec<String> {
         let words = command.split(|c: char| c.is_whitespace() || ";|&<>()'\"`=,".contains(c)).filter(|w| !w.is_empty() && !w.starts_with('-'));
         let home = std::env::var("HOME").unwrap_or_default();
         let at_home = |w: &str| ["~/", "$HOME/", "${HOME}/"].iter().find_map(|h| w.strip_prefix(h)).map_or(w.to_string(), |rest| format!("{home}/{rest}"));
         let mut out = Vec::new();
         for word in &words.map(at_home).collect::<BTreeSet<String>>() {
-            let path = Path::new(self.call["cwd"].as_str().unwrap_or_default()).join(word);
+            let path = self.at(folder.join(word));
             let found = match path.metadata() {
-                Ok(m) if m.is_dir() => format!("{}/*", self.seen(word)),
-                Ok(_) => self.seen(word),
-                Err(_) if word.contains(['*', '?']) && path.parent().is_some_and(Path::is_dir) => self.seen(word),
+                Ok(m) if m.is_dir() => format!("{}/*", self.seen(&path)),
+                Ok(_) => self.seen(&path),
+                Err(_) if (new || word.contains(['*', '?'])) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
                 Err(_) => continue,
             };
             if !found.starts_with("../") && !found.starts_with("/*") && !out.contains(&found) {
@@ -484,10 +549,14 @@ fn histories() -> Option<PathBuf> {
     Some(state.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/state")))?.join("gal/history"))
 }
 
-/// A list that nobody added to for thirty days goes.
-fn forget_old() {
-    let old = |f: &fs::DirEntry| f.metadata().and_then(|m| m.modified()).is_ok_and(|t| SystemTime::now().duration_since(t).is_ok_and(|age| age.as_secs() > 30 * 24 * 3600));
-    for file in histories().and_then(|f| fs::read_dir(f).ok()).into_iter().flatten().flatten().filter(old) {
-        let _ = fs::remove_file(file.path());
+/// A list that nobody added to for thirty days goes, with what was known from it. The one of this session stays.
+fn forget_old(mine: Option<&Path>) {
+    let old = |f: &Path| f.metadata().and_then(|m| m.modified()).is_ok_and(|t| SystemTime::now().duration_since(t).is_ok_and(|age| age.as_secs() > 30 * 24 * 3600));
+    let all = histories().and_then(|f| fs::read_dir(f).ok()).into_iter().flatten().flatten().map(|f| f.path());
+    for file in all.filter(|f| f.with_extension("") != mine.map(|m| m.with_extension("")).unwrap_or_default()) {
+        let list = file.with_extension("gal");
+        if old(if list.exists() { &list } else { &file }) {
+            let _ = fs::remove_file(file.with_extension("state")).and(fs::remove_file(file));
+        }
     }
 }

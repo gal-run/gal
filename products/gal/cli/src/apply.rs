@@ -6,9 +6,11 @@
 
 use crate::follow::{is_a_name, real, PROGRAMS};
 use crate::form::{self, names_a_program, place, Decision, Item};
+use crate::managed;
 use crate::record::{Record, Wrote, RECORD};
 use crate::report::{self, Answer, Cell, Row};
 use crate::scan::project;
+use crate::servers::{self, Servers};
 use crate::table;
 use crate::walk::{walk, Limits, Walked};
 use serde::Serialize;
@@ -16,6 +18,7 @@ use serde_json::ser::PrettyFormatter;
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
 use std::fs;
+use std::io::Write;
 use std::path::{Path, PathBuf};
 use toml_edit::{DocumentMut, Item as Toml};
 
@@ -55,7 +58,7 @@ impl Agent {
 
     /// The actions of the agent that can be seen, in the words of the format. Tools of a server are called by their own name.
     fn does(self, effect: &str) -> bool {
-        let own: &[&str] = if self == Agent::Claude { &["read", "write", "run", "search", "connect", "load", "websearch", "agent"] } else { &["read", "write", "run"] };
+        let own: &[&str] = if self == Agent::Claude { &["read", "write", "run", "search", "connect", "load", "websearch", "agent"] } else { &["read", "write", "run", "connect"] };
         own.contains(&effect) || effect.starts_with("mcp__")
     }
 
@@ -83,11 +86,11 @@ const OWN: [&str; 6] = [form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".cla
 enum Way {
     /// Claude Code: a text for every session, or one that comes with some files.
     Text { paths: Vec<String>, text: String },
-    /// Claude Code: a permission rule.
-    Rules(Decision, Vec<String>),
+    /// Claude Code: permission rules. The last part says whether `gal follow` has to carry the item too, because they don't cover all of it.
+    Rules(Decision, Vec<String>, bool),
     /// A setting of the agent.
     Setting(&'static str, Value),
-    /// Codex: a file or folder that its sandbox closes, to reading or to changes.
+    /// Codex: a file, a folder or a pattern of files that its sandbox closes, to reading or to changes.
     Closed(String, &'static str),
     /// Codex: a rule for commands that start with these words.
     Command(Vec<String>, Decision),
@@ -97,6 +100,12 @@ enum Way {
     Theirs,
 }
 
+/// Who can change these files can change every rule. Claude Code's own rules guard them, and `gal follow` does it where a company switched those off.
+pub fn guards() -> impl Iterator<Item = Item> {
+    let map = |v: Value| v.as_object().cloned().unwrap_or_default();
+    OWN.iter().map(move |path| Item { when: Map::new(), on: Some(map(json!({ "effect": "write", "target": path.replace("/**", "/*") }))), then: map(json!({ "decide": "ask" })) })
+}
+
 /// The way for one item, with what is only half true about it, or why there is none.
 type Found = Result<(Way, Option<String>), String>;
 
@@ -104,6 +113,8 @@ type Found = Result<(Way, Option<String>), String>;
 #[derive(Default)]
 struct Theirs {
     names: Vec<String>,
+    /// What we closed the last time in Codex. Not everybody has every folder, and the files of a project should be the same for all.
+    closed: Vec<String>,
     /// Their rules in the words of the format, each with its decision.
     rules: Vec<(Decision, Place)>,
 }
@@ -181,7 +192,12 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
                 (Some(own), _) => Ok((own, None)),
                 (None, Some(Decision::Allow)) => Err(format!("{} decides by itself what it allows, and its settings can't say this", agent.name())),
                 (None, Some(Decision::Ask)) if agent == Agent::Codex => Ok((Way::Follow, Some("it refuses, because Codex can't ask a person here".into()))),
+                (None, Some(Decision::Deny)) if agent == Agent::Codex && on("effect") == Some("read") && on("target").is_some_and(|t| has_many(root, t)) => {
+                    Ok((Way::Follow, Some(format!("it is slow when it closes more than {MANY} files, so it sees one only when a command names it"))))
+                }
                 (None, _) if agent == Agent::Codex && item.on.is_some() && reads => Ok((Way::Follow, Some("it sees a file only when a command names it".into()))),
+                (None, _) if agent == Agent::Codex && on("effect") == Some("connect") => Ok((Way::Follow, Some("it sees an address only when a command names it".into()))),
+                (None, _) if agent == Agent::Codex && on("effect") == Some("write") => Ok((Way::Follow, Some("it sees a change only in a patch, or when a command names the file".into()))),
                 (None, _) => Ok((Way::Follow, None)),
             }
         }
@@ -234,7 +250,8 @@ fn claude_rules(decision: Decision, effect: Option<&str>, target: Option<&str>) 
         (Some(tool), None) if tool.starts_with("mcp__") => vec![tool.into()],
         _ => return None,
     };
-    Some(Way::Rules(decision, rules))
+    // Without an effect the item is about every action, and not only about the files that these two rules guard. A command can open an address too.
+    Some(Way::Rules(decision, rules, effect.is_none_or(|e| e == "connect")))
 }
 
 fn codex_rule(root: &Path, decision: Decision, effect: Option<&str>, target: Option<&str>, theirs: &Theirs) -> Option<Way> {
@@ -242,9 +259,14 @@ fn codex_rule(root: &Path, decision: Decision, effect: Option<&str>, target: Opt
     match effect? {
         "read" | "write" if decision == Decision::Deny && !SANDBOX.iter().any(|s| theirs.has(s)) => {
             let path = place(target.strip_suffix("/*").unwrap_or(target));
-            // Its sandbox closes what is there. A folder is closed with everything in it, so a pattern without `/*` has to be a file.
-            let there = root.join(&path).metadata().is_ok_and(|m| m.is_dir() == target.ends_with("/*"));
-            (there && !path.is_empty() && path.split('/').all(plain)).then(|| Way::Closed(path, if effect == Some("read") { "deny" } else { "read" }))
+            // A folder is closed with everything in it. A path that isn't there would show up as an empty file in its sandbox.
+            let there = theirs.closed.contains(&path) || root.join(&path).metadata().is_ok_and(|m| m.is_dir() == target.ends_with("/*"));
+            let exact = there && !path.is_empty() && path.split('/').all(plain);
+            match effect {
+                Some("read") if exact && target.ends_with("/*") => Some(Way::Closed(path, "deny")),
+                Some("read") => codex_glob(&place(target)).filter(|_| !has_many(root, target)).map(|glob| Way::Closed(glob, "deny")),
+                _ => exact.then_some(Way::Closed(path, "read")),
+            }
         }
         "run" if decision != Decision::Allow => {
             // `git push *` is every command that starts with the two words. In `git push*` the star belongs to a word, which its rules can't say.
@@ -253,6 +275,39 @@ fn codex_rule(root: &Path, decision: Decision, effect: Option<&str>, target: Opt
         }
         _ => None,
     }
+}
+
+/// A pattern of the format as Codex's sandbox writes one: there `*` ends at a folder, and `**/` is any number of folders. One name is a pattern too, `.en[v]` for
+/// `.env`: it closes the file as soon as it is there, and shows nothing before.
+fn codex_glob(target: &str) -> Option<String> {
+    let parts: Vec<String> = target.split('/').map(|part| match part.strip_prefix('*') {
+        Some(rest) if rest.is_empty() || plain(rest) => Some(format!("**/{part}")),
+        None if plain(part) => Some(part.into()),
+        _ => None,
+    }).collect::<Option<_>>()?;
+    let glob = parts.join("/");
+    let (last, before) = (glob.chars().last()?, &glob[..glob.len() - 1]);
+    Some(if target.contains('*') || !last.is_ascii_alphanumeric() { glob.clone() } else { format!("{before}[{last}]") })
+}
+
+/// Codex starts a sandbox for each command, and that takes 2.5 ms for each file that a pattern closes. With 4,000 it can't start any command (question 026).
+const MANY: usize = 100;
+
+fn has_many(root: &Path, target: &str) -> bool {
+    let (mut open, mut found) = (vec![(root.to_path_buf(), String::new())], 0);
+    while let Some((folder, name)) = open.pop() {
+        for one in fs::read_dir(folder).into_iter().flatten().flatten() {
+            let path = format!("{name}{}", one.file_name().to_string_lossy());
+            match one.file_type() {
+                Ok(kind) if kind.is_dir() => open.push((one.path(), path + "/")),
+                _ => found += usize::from(form::fits(target, &path)),
+            }
+        }
+        if found > MANY {
+            return true;
+        }
+    }
+    false
 }
 
 /// Settings with which a person already chose what Codex may do.
@@ -264,6 +319,10 @@ pub struct Plan {
     ways: Vec<Found>,
     wrote: Wrote,
     changes: Vec<Change>,
+    /// The tool servers of the project, and why this agent can't have one.
+    servers: Servers,
+    /// Does the record say what it should say? `gal follow` relies on it.
+    recorded: bool,
 }
 
 #[derive(Debug, PartialEq)]
@@ -294,14 +353,23 @@ fn text_of(root: &Path, path: &str) -> Result<Option<String>, String> {
     }
 }
 
+const ON_THIS_COMPUTER: &str = "your company's settings on this computer switch off";
+
 impl Plan {
     /// What `items` ask for, against what is in the project now. Nothing is written.
     pub fn new(root: &Path, items: &[Item], agent: Agent, record: &Record) -> Result<Plan, String> {
         let before = record.wrote(agent);
         let (settings, programs) = agent.files();
         let mut parts = Parts::open(root, agent, &before)?;
-        let theirs = parts.theirs(root);
-        let ways: Vec<Found> = items.iter().map(|item| way(root, item, agent, &theirs)).collect();
+        let mut theirs = parts.theirs(root);
+        let was = before.settings.get("permissions.gal").and_then(|p| p["filesystem"][":workspace_roots"].as_object());
+        theirs.closed = was.into_iter().flat_map(Map::keys).cloned().collect();
+        let mut ways: Vec<Found> = items.iter().map(|item| way(root, item, agent, &theirs)).collect();
+        let mut servers = servers::of(root)?;
+        if agent == Agent::Claude {
+            // It reads the list itself.
+            servers.iter_mut().for_each(|(_, server)| *server = Ok(Value::Null));
+        }
         let mut wrote = Wrote::default();
         let mut files: BTreeMap<String, String> = BTreeMap::new();
         let (mut texts, mut closed, mut commands): (Vec<String>, Vec<(String, &str)>, Vec<String>) = Default::default();
@@ -309,7 +377,10 @@ impl Plan {
             match found {
                 Ok((Way::Text { paths, text }, _)) if paths.is_empty() => texts.push(text.clone()),
                 Ok((Way::Text { paths, text }, _)) => drop(files.insert(format!("{TEXTS}{}.md", n + 1), format!("---\npaths:\n{}---\n\n{}\n", paths.iter().map(|p| format!("  - {}\n", json!(p))).collect::<String>(), text.trim()))),
-                Ok((Way::Rules(decision, rules), _)) => rules.iter().for_each(|r| wrote.rule(*decision, r.clone())),
+                Ok((Way::Rules(decision, rules, more), _)) => {
+                    rules.iter().for_each(|r| wrote.rule(*decision, r.clone()));
+                    wrote.follows.extend(more.then_some(n));
+                }
                 Ok((Way::Setting(DEVELOPER, text), _)) => texts.extend(text.as_str().map(String::from)),
                 Ok((Way::Setting(name, value), _)) => drop(wrote.settings.insert(name.to_string(), value.clone())),
                 Ok((Way::Closed(path, word), _)) => closed.push((path.clone(), word)),
@@ -325,7 +396,8 @@ impl Plan {
                 if !texts.is_empty() {
                     files.insert(format!("{TEXTS}always.md"), texts + "\n");
                 }
-                if items.iter().any(Item::is_control) {
+                // Who can change a program that gal starts can do what it can do.
+                if items.iter().any(Item::is_control) || !wrote.follows.is_empty() {
                     OWN.iter().for_each(|path| wrote.rule(Decision::Ask, format!("Edit(/{path})")));
                 }
             }
@@ -342,6 +414,12 @@ impl Plan {
                 }
                 if skills && !theirs.has(DESCRIPTIONS) {
                     wrote.settings.insert(DESCRIPTIONS.into(), json!(false));
+                }
+                for (name, server) in &servers {
+                    let key = format!("mcp_servers.{name}");
+                    if let Some(server) = server.as_ref().ok().filter(|_| !theirs.has(&key)) {
+                        wrote.settings.insert(key, server.clone());
+                    }
                 }
                 if !commands.is_empty() {
                     files.insert(COMMANDS.into(), commands.concat());
@@ -385,7 +463,18 @@ impl Plan {
             path => (path.starts_with(TEXTS) && !path.contains("..") || path == COMMANDS) && root.join(path).is_file(),
         };
         changes.extend(before.files.iter().filter(ours).filter(|p| !wrote.files.contains(*p)).map(|p| Change::Remove(p.clone())));
-        Ok(Plan { agent, ways, wrote, changes })
+        let recorded = before == wrote;
+        // What a company switched off on this computer doesn't arrive here. The files stay the same, because the others in the project get them too.
+        let ignores = managed::ignores(agent);
+        let carried = !wrote.follows.is_empty() && !ignores.hooks;
+        for way in &mut ways {
+            match way {
+                Ok((Way::Rules(..) | Way::Theirs, _)) if ignores.rules && !carried => *way = Err(format!("{ON_THIS_COMPUTER} a project's permission rules")),
+                Ok((Way::Follow, _)) if ignores.hooks => *way = Err(format!("{ON_THIS_COMPUTER} the programs that a project starts")),
+                _ => {}
+            }
+        }
+        Ok(Plan { agent, ways, wrote, changes, servers, recorded })
     }
 
     /// What is ours in the files of this agent when only these changes were made.
@@ -398,7 +487,7 @@ impl Plan {
 
     /// Does the agent have everything that can reach it?
     pub fn is_done(&self) -> bool {
-        self.changes.is_empty()
+        self.changes.is_empty() && self.recorded
     }
 
     /// The answer for all items together.
@@ -477,7 +566,7 @@ impl Parts {
             names.extend(item.as_table_like().into_iter().flat_map(|t| t.iter()).map(|(k, _)| format!("{key}.{k}")));
         }
         let rules = if self.agent == Agent::Claude { rules_of(root, &Value::Object(self.json.clone())) } else { Vec::new() };
-        Theirs { names, rules: rules.into_iter().filter_map(|(word, _, places)| Some((Decision::read(word)?, places))).flat_map(|(d, places)| places.into_iter().map(move |p| (d, p))).collect() }
+        Theirs { names, closed: Vec::new(), rules: rules.into_iter().filter_map(|(word, _, places)| Some((Decision::read(word)?, places))).flat_map(|(d, places)| places.into_iter().map(move |p| (d, p))).collect() }
     }
 
     fn put(&mut self, wrote: &Wrote) -> Result<(), String> {
@@ -608,7 +697,7 @@ pub fn without_ours(root: &Path, files: &[Walked]) -> Vec<Walked> {
 }
 
 /// An item in a few words.
-fn label(item: &Item) -> String {
+pub(crate) fn label(item: &Item) -> String {
     let one = |p: &Map<String, Value>| ["by", "effect", "target"].iter().filter_map(|k| p.get(*k).and_then(Value::as_str)).collect::<Vec<_>>().join(" ");
     let first = item.word().map_or("?".into(), |(word, value)| match (word, value) {
         ("decide", v) => v.as_str().map_or("decide".into(), String::from),
@@ -692,7 +781,8 @@ fn apply(folder: &Path, asked: &[Agent], dry: bool) -> Result<String, Wrong> {
     let record = Record::read(&root)?;
     let (text, items) = match items(&root) {
         Some(found) => found.map_err(|why| format!("{}: {why}", form::FILE))?,
-        None if record == Record::default() => return Err(format!("there is no {} here. This is how one looks: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md", form::FILE).into()),
+        // The tool servers can go to Codex without it.
+        None if record == Record::default() && servers::of(&root)?.is_empty() => return Err(format!("there is no {} here. This is how one looks:\n\n{EXAMPLE}\nAll that it can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md", form::FILE).into()),
         // The file was taken away, so what we wrote goes too.
         None => Default::default(),
     };
@@ -713,7 +803,7 @@ fn apply(folder: &Path, asked: &[Agent], dry: bool) -> Result<String, Wrong> {
                 return Err(Wrong { why: format!("{} can't be written: {}", change.path(), e.kind()), half: n > 0 });
             }
         }
-        if items.is_empty() && text.is_empty() {
+        if plans.iter().all(|p| p.wrote == Wrote::default()) && text.is_empty() {
             let _ = fs::remove_file(root.join(RECORD));
         } else if new != record {
             write(&all[all.len() - 1], &(serde_json::to_string_pretty(&new).map_err(|e| e.to_string())? + "\n")).map_err(|e| Wrong { why: format!("{RECORD} can't be written: {}", e.kind()), half })?;
@@ -750,6 +840,21 @@ fn places(root: &Path, path: &str) -> Option<Vec<String>> {
     let one = if folder || root.join(&path).is_dir() { format!("{path}/*") } else { path };
     // A pattern that starts with a star is about every folder already.
     Some(if everywhere && !one.starts_with('*') { vec![one.clone(), format!("*/{one}")] } else { vec![one] })
+}
+
+const EXAMPLE: &str = r#"  [[guidance]]
+  say = "Use pnpm, not npm."
+
+  [[control]]
+  on = { effect = "read", target = "secrets/*" }
+  decide = "deny"
+
+  [end]
+"#;
+
+/// `1 rule`, `2 rules`.
+pub fn count(n: usize, what: &str) -> String {
+    format!("{n} {what}{}", if n == 1 { "" } else { "s" })
 }
 
 /// One of Claude Code's rules in the words of the format. None when it says something that the format has no plain pattern for.
@@ -816,7 +921,7 @@ fn take_over(folder: &Path, dry: bool) -> Result<String, String> {
         return Ok(format!("{said}Would write {}\n\n{out}", form::FILE));
     }
     write(&inside(&root, form::FILE)?, &out).map_err(|e| format!("{} can't be written: {}", form::FILE, e.kind()))?;
-    Ok(format!("{said}Wrote {} with {} rules from {CLAUDE}.\n\n", form::FILE, rules.len() - left.len()))
+    Ok(format!("{said}Wrote {} with {} from {CLAUDE}.\n\n", form::FILE, count(rules.len() - left.len(), "rule")))
 }
 
 /// Where a file really lies. A link that leads out of the project isn't followed.
@@ -830,7 +935,9 @@ fn write(path: &Path, text: &str) -> std::io::Result<()> {
     fs::create_dir_all(path.parent().unwrap_or(path))?;
     // First beside it: a file that is half written would be a broken configuration.
     let beside = path.with_extension("gal-new");
-    let done = fs::write(&beside, text).and_then(|()| path.metadata().map_or(Ok(()), |was| fs::set_permissions(&beside, was.permissions()))).and_then(|()| fs::rename(&beside, path));
+    // What is there already was left over, or it is a trap: a link that leads the text to another place.
+    let _ = fs::remove_file(&beside);
+    let done = fs::File::create_new(&beside).and_then(|mut file| file.write_all(text.as_bytes())).and_then(|()| path.metadata().map_or(Ok(()), |was| fs::set_permissions(&beside, was.permissions()))).and_then(|()| fs::rename(&beside, path));
     if done.is_err() {
         let _ = fs::remove_file(&beside);
     }
@@ -879,7 +986,16 @@ fn told(name: &str, items: &[Item], plans: &[Plan], changed: &[&Change], dry: bo
         Ok((_, Some(half))) => Cell { answer: Answer::Partly, why: Some(half.to_string()) },
         Err(why) => Cell { answer: Answer::No, why: Some(why.clone()) },
     };
-    let rows: Vec<Row> = items.iter().enumerate().map(|(n, item)| Row { name: label(item), files: 1, agents: plans.iter().map(|p| (p.agent.id().to_string(), cell(&p.ways[n]))).collect() }).collect();
+    // Guidance first, as in the form.
+    let (controls, guidance): (Vec<_>, Vec<_>) = items.iter().enumerate().partition(|(_, item)| item.is_control());
+    let rows: Vec<Row> = guidance.into_iter().chain(controls).map(|(n, item)| Row { name: label(item), files: 1, agents: plans.iter().map(|p| (p.agent.id().to_string(), cell(&p.ways[n]))).collect() }).collect();
+    let server = |n: usize, p: &Plan| match &p.servers[n].1 {
+        Ok(_) => Cell { answer: Answer::Yes, why: None },
+        Err(why) => Cell { answer: Answer::No, why: Some(why.clone()) },
+    };
+    let names = plans.first().into_iter().flat_map(|p| &p.servers).enumerate();
+    let servers = names.map(|(n, (name, _))| Row { name: format!("tool server {name}"), files: 1, agents: plans.iter().map(|p| (p.agent.id().to_string(), server(n, p))).collect() });
+    let rows: Vec<Row> = rows.into_iter().chain(servers).collect();
     let agents: Vec<report::Agent> = plans.iter().map(|p| report::Agent { id: p.agent.id().into(), name: p.agent.name().into() }).collect();
     if !rows.is_empty() {
         out += &(table::table("Written once", &rows, &agents, usize::MAX, colour) + "\n");

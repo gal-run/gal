@@ -90,10 +90,6 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
     // The rest of the window belongs to what to do.
     if report.fixes.is_empty() {
         out += &format!("{}\n", mark("Nothing to fix.", "32", colour));
-        // A limit that nobody can change here still has a reason.
-        if !all && report.arrives.iter().any(|row| agents.iter().any(|a| row.agents[&a.id].answer == Answer::Partly)) {
-            out += "Why partly: gal scan --all\n";
-        }
     } else {
         out += &format!("{}\n", paint(&format!("{} to fix", report.fixes.len()), "1", colour));
         for fix in report.fixes.iter().take(fixes) {
@@ -104,6 +100,10 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
         if report.fixes.len() > fixes {
             out += &format!("  and {} more: gal scan --all\n", report.fixes.len() - fixes);
         }
+    }
+    // A limit that nobody can change here still has a reason.
+    if !all && report.arrives.iter().any(|row| agents.iter().any(|a| row.agents[&a.id].answer == Answer::Partly)) {
+        out += "Why partly: gal scan --all\n";
     }
     if report.agents.len() > AGENTS {
         let rest: Vec<&str> = report.agents[AGENTS..].iter().map(|a| a.name.as_str()).collect();

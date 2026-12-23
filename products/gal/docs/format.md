@@ -57,7 +57,7 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 
 `{ effect = "read", target = "docs/*" }`. Both parts can be left out.
 
-- **`effect`** is `read`, `write` or `run`. Claude Code also shows `search`, `connect` (a web address), `load` (a skill), and the tools of a server by their own name.
+- **`effect`** is `read`, `write` or `run`. `connect` is a web address, also in a command such as `curl`. Claude Code also shows `search`, `load` (a skill), and the tools of a server by their own name.
 - **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders.
 - **`by = "sub"`** is an action of a helper that the agent started. A rule without `by` is about the agent and its helpers.
 - **`result = "failed"`**, in `after` and `just`, looks for this text in what came back. It can be a [regular expression](https://docs.rs/regex/latest/regex/#syntax).

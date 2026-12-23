@@ -1,0 +1,44 @@
+# Amendment 4. What a search for ways around a rule found
+
+*Written on 23 December 2026, after amendment 3 and study 030.*
+
+Amendment 3 asked whether the program does what the paper says. This time the question was: *how would somebody get around a rule, or use the program against its owner?* An automatic security review read each change, and we checked each of its findings against the code. These nine were real, or real in part.
+
+| | What was wrong | Now |
+|---|---|---|
+| 1 | `gal apply` wrote to a name that anybody could guess before it moved the file to its place. A project from a stranger could hold a link with that name, and the text went to where the link led | what lies there is removed, and the file has to be a new one |
+| 2 | The program shortened a command like a path. `rm -rf a/..` became an empty word, and a rule on `rm *` didn't see it | a command counts as it is written too |
+| 3 | A rule on `git push *` didn't see `cd app && git push` in `gal follow` | each command in a line counts, also inside `$( )`, `bash -c` and after `sudo` |
+| 4 | When the list of a session was deleted or shortened, the program started again with an empty one, and forgot what had been read | it refuses until a new session starts |
+| 5 | `Grep` shows the text of files, but counted only as a search. A rule on reading `secrets/*` didn't see it | it reads the places that it looks through. The same holds for `rg`, `grep -r` and `git grep` |
+| 6 | A control on a place without an effect closed only the reading and changing of files in Claude Code | `gal follow` carries it too, for every action |
+| 7 | The programs that `gal` starts were guarded against changes only when there was a control. A program that only says something wasn't | they are guarded whenever `gal` starts one |
+| 8 | A command that changes a file (`>`, `rm`, `sed -i`, `cp`) counted only as reading it | it counts as writing too, also when the file is new |
+| 9 | Somebody could take an item out of `gal`'s own record, and `gal follow` left it out while `gal scan` said that all was well | the scan says no, and `gal apply` repairs it |
+
+## What a stranger would have met
+
+Then we took a made-up project and used the program as somebody would who has never seen it. Six things came out that no test had asked about.
+
+| | What we saw | Now |
+|---|---|---|
+| 10 | A rule on `.env` was carried to Codex only in part: a script that opened the file wasn't seen. Codex's own sandbox can close files by a pattern, and we hadn't used it | the sandbox closes them, also for a script and also when the file comes later. With more than 100 such files `gal` carries the rule as before |
+| 11 | On one of our two computers, Claude Code opened every file that a rule had closed. The company's settings there have `allowManagedPermissionRulesOnly`, which switches off the rules of all projects, and Claude Code doesn't say so. `gal scan` said "yes" | the scan says "no" and why. Where `gal` is started for another item, it carries these rules too, and guards its own files |
+| 12 | A rule on a web address didn't see `curl` | a command that names an address counts, in both agents |
+| 13 | The form can say what a tool server is ([024](../024-one-form-for-every-file/)), and `gal apply` left the servers of a project in `.mcp.json`, where Codex doesn't look | it writes them into Codex's settings, and names those that Codex can't have |
+| 14 | The README asked for Rust 1.80. The program needs 1.88 | corrected, and built with 1.88 |
+| 15 | An agent that was refused read only that the configuration had decided it. The real Claude Code told its user no more than that | the refusal names the rule and the file it is in |
+
+For 10 we measured what a pattern costs (Codex 0.179.0, Linux). In a project with 40,000 files, a pattern adds 12 milliseconds to each command. What costs is the number of files that it closes: about 2.5 milliseconds each, so one second at 400. At 4,000, Codex can't start any command.
+
+Each of the 15 has a test, except 14, and 19 of the 31 faults in [study/broken.py](study/broken.py) are new.
+
+One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
+
+**What stays open.** Each of these needs a sandbox, or a place that the agent can't reach:
+
+- Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well.
+- A company can send its settings in ways that a program on the computer can't look up. Then the scan doesn't know that they switch something off.
+- A command can hide its name or its files: in a variable, in a script that the agent wrote, or in a program that we don't know. `gal` reads the text of a line and doesn't run it.
+- An agent with a shell can delete the list of its session together with what `gal` noted about it. Then the session looks new. Deleting only one of them is noticed.
+- A person or an agent that can write to `.agents` can change the rules. `gal` asks the agent's own settings to ask first, and that covers the agent's tools and not every command.

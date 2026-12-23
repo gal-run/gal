@@ -329,6 +329,7 @@ fn glob(pattern: &str) -> Option<Regex> {
 type Kept = RefCell<HashMap<String, Option<Regex>>>;
 thread_local! {
     static PLACES: Kept = RefCell::default();
+    static COMMANDS: Kept = RefCell::default();
     static RESULTS: Kept = RefCell::default();
 }
 
@@ -368,6 +369,8 @@ fn like(pattern: &Map<String, Value>, by: Option<&str>, event: &Event) -> Option
     parts.extend(text("effect").map(|effect| Some(Some(effect) == event.effect.as_deref())));
     if let Some(target) = text("target") {
         match &event.target {
+            // A command isn't a place, so it also counts as it is written: `rm -rf a/..` is like `rm *`.
+            Some(command) if event.effect.as_deref() == Some("run") => parts.push(is_at(target, command).map(|is| is || matches(&COMMANDS, glob, target, command) == Some(true))),
             Some(path) => parts.push(is_at(target, path)),
             None if !unknown => parts.push(Some(false)),
             None => {}

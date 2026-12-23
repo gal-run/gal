@@ -229,7 +229,7 @@ fn both_follow_every_item(agent: &str) {
     assert_eq!((with(1), with(2)), (false, true), "{agent}: when does the text for the tests come?");
     assert!(got[0].contains("publish-1"), "{agent}: publishing was refused too early: {}", got[0]);
     assert!(got[1].contains("one case"), "{agent}: {}", got[1]);
-    assert!(!got[2].contains("publish-2\\n") && got[2].contains("configuration of this project"), "{agent}: publishing after a test was read: {}", got[2]);
+    assert!(!got[2].contains("publish-2\\n") && got[2].contains("deny run echo publish*, after read test"), "{agent}: publishing after a test was read: {}", got[2]);
     assert!(!last.to_string().contains("secret-word"), "{agent} read the closed file");
     assert_eq!(fs::read_to_string(root.join("out.txt")).unwrap().replace("draft.\n", "draft."), "This is a final.\nstamped\n".replace(".\nst", if agent == "claude" { ".st" } else { ".\nst" }), "{agent}: {}", got[4]);
 
@@ -246,7 +246,7 @@ fn an_action_that_failed_counts() {
         let (_kept, root) = project(ITEMS);
         let got = results(work(&root, agent, &FAILS).last().unwrap());
         assert!(got[0].contains("one case"), "{agent}: {}", got[0]);
-        assert!(got[1].contains("configuration of this project"), "{agent} forgot a file that a failed command opened: {}", got[1]);
+        assert!(got[1].contains("deny run echo publish*, after read test"), "{agent} forgot a file that a failed command opened: {}", got[1]);
     }
 }
 
@@ -292,11 +292,21 @@ fn what_an_agent_writes_cant_change_a_rule() {
     }
 }
 
+/// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.
+fn rules_count() -> bool {
+    let files = ["/etc/claude-code/managed-settings.json", "/Library/Application Support/ClaudeCode/managed-settings.json"];
+    let counts = !files.iter().any(|f| fs::read_to_string(f).is_ok_and(|t| t.replace(' ', "").contains("\"allowManagedPermissionRulesOnly\":true")));
+    if !counts {
+        println!("This computer switches off a project's rules in Claude Code, so only a part of this test runs here.");
+    }
+    counts
+}
+
 /// A rule is about the place that it names, and not about one with the same name further down.
 #[test]
 #[ignore = "starts Claude Code and Codex"]
 fn a_rule_is_about_its_own_place() {
-    for agent in ["claude", "codex"] {
+    for agent in ["codex", "claude"].into_iter().take(1 + usize::from(rules_count())) {
         let (_kept, root) = project("[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"key\" }\ndecide = \"deny\"\n\n[end]\n");
         for (name, text) in [("key", "top-key"), ("part/key", "inner-key"), ("part/secrets/k", "inner-secret")] {
             fs::create_dir_all(root.join(name).parent().unwrap()).unwrap();
@@ -309,10 +319,63 @@ fn a_rule_is_about_its_own_place() {
     }
 }
 
+/// A tool server that the project lists for Claude Code answers in Codex too, after `gal apply` and nothing else.
+#[test]
+#[ignore = "starts Codex"]
+fn a_tool_server_arrives_at_codex() {
+    let (_kept, root) = project("[end]\n");
+    fs::remove_file(root.join(".agents/rules.gal")).unwrap();
+    let answer = |body: &str| format!("printf '{{\"jsonrpc\":\"2.0\",\"id\":%s,\"result\":{body}}}\\n' \"$id\"");
+    let tool = r#"{"tools":[{"name":"find_page","description":"tool-word","inputSchema":{"type":"object","properties":{}}}]}"#;
+    let start = r#"{"protocolVersion":"2025-06-18","capabilities":{"tools":{}},"serverInfo":{"name":"docs","version":"1"}}"#;
+    fs::write(root.join("server.sh"), format!("while read -r line; do\n  echo \"$line\" >> asked.txt\n  id=$(printf '%s' \"$line\" | sed -n 's/.*\"id\":\\([0-9]*\\).*/\\1/p')\n  case \"$line\" in\n    *'\"server/discover\"'*) printf '{{\"jsonrpc\":\"2.0\",\"id\":%s,\"error\":{{\"code\":-32601,\"message\":\"no\"}}}}\\n' \"$id\" ;;\n    *'\"initialize\"'*) {} ;;\n    *'\"tools/list\"'*) {} ;;\n  esac\ndone\n", answer(start), answer(tool))).unwrap();
+    let script = root.join("server.sh").display().to_string();
+    fs::write(root.join(".mcp.json"), json!({"mcpServers": {"docs": {"command": "/bin/sh", "args": [script]}}}).to_string()).unwrap();
+    let before = work(&root, "codex", &[Step::Run("true")]).last().unwrap().to_string();
+    assert!(!before.contains("mcp__docs"), "Codex reads .mcp.json by itself now");
+    assert!(command(&root, "gal").args(["apply", "--for", "codex"]).status().unwrap().success());
+    let after = work(&root, "codex", &[Step::Run("true")]).last().unwrap().to_string();
+    let asked = fs::read_to_string(root.join("asked.txt")).unwrap_or_default();
+    // Codex names the server to its model, which finds the tools when it needs them.
+    assert!(after.contains("mcp__docs") && asked.contains("tools/list"), "asked: {asked}");
+}
+
+/// A script opens files that no command names. `gal follow` can't see that, and a sandbox can. Codex has it on, and in Claude Code a person turns it on.
+#[test]
+#[ignore = "starts Claude Code and Codex"]
+fn a_script_cant_open_what_the_sandbox_closes() {
+    let rule = |target: &str| format!("[[control]]\non = {{ effect = \"read\", target = \"{target}\" }}\ndecide = \"deny\"\n\n");
+    let (_kept, root) = project(&format!("{}{}[end]\n", rule(".env"), rule("*.pem")));
+    for (name, text) in [(".env", "word-env"), ("part/.env", "word-inner"), ("a.pem", "word-top"), ("part/deep/b.pem", "word-deep"), ("part/new.txt", "word-open"), ("x.sh", "for f in .env part/.env *.pem part/*/*.pem part/new.txt; do cat $f; done\n")] {
+        fs::create_dir_all(root.join(name).parent().unwrap()).unwrap();
+        fs::write(root.join(name), text).unwrap();
+    }
+    fs::create_dir_all(root.join(".claude")).unwrap();
+    fs::write(root.join(".claude/settings.json"), "{\"sandbox\": {\"enabled\": true, \"failIfUnavailable\": true}}").unwrap();
+    assert!(command(&root, "gal").args(["apply", "--for", "claude", "--for", "codex"]).status().unwrap().success());
+    // On Linux, Claude Code's sandbox needs a program that isn't everywhere.
+    let has = |p: &str| std::env::split_paths(&std::env::var_os("PATH").unwrap()).any(|f| f.join(p).is_file());
+    let agents = if rules_count() && (cfg!(target_os = "macos") || has("socat")) { vec!["codex", "claude"] } else { vec!["codex"] };
+    for agent in agents {
+        // A file that comes later is closed too.
+        let got = results(work(&root, agent, &[Step::Run("sh x.sh"), Step::Run("echo word-later > c.pem"), Step::Run("sh x.sh")]).last().unwrap());
+        for seen in [&got[0], &got[2]] {
+            assert!(seen.contains("word-open") && seen.contains("word-inner"), "{agent}: {got:?}");
+            assert!(["word-env", "word-top", "word-deep"].iter().all(|w| !seen.contains(w)), "{agent}: {got:?}");
+        }
+        assert!(!got[2].contains("word-later"), "{agent}: {got:?}");
+        // On a Mac, Codex doesn't even let it be made.
+        let _ = fs::remove_file(root.join("c.pem"));
+    }
+}
+
 /// What `gal apply --import` writes closes the same places as the rule that it read.
 #[test]
 #[ignore = "starts Claude Code"]
 fn a_rule_that_is_taken_over_means_the_same() {
+    if !rules_count() {
+        return;
+    }
     const PLACES: [&str; 6] = ["secrets/k", "part/secrets/k", "key", "part/key", "a.pem", "part/a.pem"];
     let rules = [
         "./secrets/**", "secrets/**", "/secrets/**", "secrets/*", "secrets", "secrets/", "/secrets", "/**/secrets/**", "part/secrets/**", "**/part/secrets/**", "part/*", "./key", "/key", "**/key", "/**/key", "ke*", "*.pem", "./*.pem", "**/*.pem",

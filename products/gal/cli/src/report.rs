@@ -11,6 +11,7 @@ use crate::loading::loading_view;
 use crate::portable;
 use crate::record::Record;
 use crate::registry;
+use crate::servers;
 use crate::spelling;
 use crate::walk::Walked;
 use serde::Serialize;
@@ -144,6 +145,11 @@ impl Folder<'_> {
     fn text(&self, path: &str) -> Option<String> {
         self.files.iter().find(|f| f.path == path && f.bytes <= 1 << 20)?;
         fs::read_to_string(self.root.join(path)).ok()
+    }
+
+    /// The project's settings for Codex, also when gal wrote all of them. Then they aren't in the list.
+    fn settings(&self) -> Option<String> {
+        fs::read_to_string(self.root.join(SETTINGS)).ok()
     }
 
     /// Are the two one file or folder, one of them a link to the other?
@@ -336,7 +342,7 @@ fn gemini_names(folder: &Folder, file: &str) -> bool {
 }
 
 /// Settings in JSON. An empty file says nothing, and is no fault.
-fn json(text: &str) -> Result<Value, String> {
+pub fn json(text: &str) -> Result<Value, String> {
     if text.trim().is_empty() {
         return Ok(Value::default());
     }
@@ -418,10 +424,15 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
 
     broken_files(&folder, &agents, &mut fixes);
     let mut gaps = Vec::new();
+    let mut tools = Vec::new();
+    servers(&folder, &agents, &mut rows, &mut tools);
     missing(&folder, &rows, &agents, &mut gaps);
     cut_or_hidden(&folder, &agents, &mut rows, &mut gaps);
     only_names(&folder, &agents, &mut rows, &mut gaps);
     let once = written_once(root, &all, &agents, &mut fixes, &mut gaps);
+    // One command for all that it does.
+    tools.retain(|f| f.todo != APPLY || !gaps.iter().any(|g| g.todo == APPLY));
+    gaps.extend(tools);
     // What a command settles comes first.
     gaps.sort_by_key(|f| !f.is_command);
     fixes.extend(gaps);
@@ -442,7 +453,7 @@ fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fi
     let Some(found) = apply::items(root) else {
         let rules = apply::rules_of_claude(root).into_iter().filter(|(.., found)| !found.is_empty()).count();
         if rules > 0 && mine(&apply::Agent::Codex) {
-            gaps.push(run(format!("Codex doesn't get the {rules} rules in .claude/settings.json."), "gal apply --import".into()));
+            gaps.push(run(format!("Codex doesn't get the {} in .claude/settings.json.", apply::count(rules, "rule")), "gal apply --import".into()));
         }
         return None;
     };
@@ -455,7 +466,7 @@ fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fi
         Vec::new()
     });
     if plans.iter().any(|p| mine(&p.agent) && !p.is_done()) {
-        gaps.push(run(format!("Your agents don't have what {} says now.", form::FILE), "gal apply".into()));
+        gaps.push(run("Your agents don't have your last change yet.".into(), APPLY.into()));
     }
     let answer = |agent: &Agent| match plans.iter().find(|p| p.agent.id() == agent.id) {
         Some(plan) if plan.is_done() => plan.cell(),
@@ -573,7 +584,7 @@ fn described(folder: &Folder) -> bool {
     let home = std::env::var_os("CODEX_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".codex")));
     let own = home.and_then(|h| fs::read_to_string(h.join("config.toml")).ok());
     // The project's word counts before the person's.
-    let asked = [folder.text(SETTINGS), own].into_iter().flatten().find_map(|t| t.parse::<toml::Table>().ok()?.get("features")?.get(OMIT)?.as_bool());
+    let asked = [folder.settings(), own].into_iter().flatten().find_map(|t| t.parse::<toml::Table>().ok()?.get("features")?.get(OMIT)?.as_bool());
     asked == Some(false)
 }
 
@@ -589,7 +600,7 @@ fn only_names(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, R
     }
     if agents.iter().any(|a| a.id == CODEX) {
         let what = "Codex gets the names of your skills, and not what they are for.".to_string();
-        let text = folder.text(SETTINGS).unwrap_or_default();
+        let text = folder.settings().unwrap_or_default();
         fixes.push(match () {
             _ if !folder.root.join(SETTINGS).exists() => run(what, write(&format!("features.{OMIT} = false"))),
             _ if text.contains(OMIT) => say(what, format!("Set {OMIT} to false in {SETTINGS}.")),
@@ -599,13 +610,38 @@ fn only_names(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, R
     }
 }
 
+const APPLY: &str = "gal apply";
+
+/// Codex keeps its tool servers in its settings, and `gal apply` writes them there.
+fn servers(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
+    let row = rows.iter_mut().find(|(f, _)| f.files.iter().any(|p| p == servers::FILE)).and_then(|(_, row)| row.agents.get_mut(CODEX));
+    let all = servers::of(&folder.root).unwrap_or_default();
+    let Some(row) = row.filter(|_| !all.is_empty()) else { return };
+    let settings = folder.settings().and_then(|t| t.parse::<toml::Table>().ok()).unwrap_or_default();
+    let gone: Vec<_> = all.iter().filter(|(name, _)| settings.get("mcp_servers").and_then(|s| s.get(name)).is_none()).collect();
+    *row = match gone.len() {
+        0 => cell(Answer::Yes, String::new()),
+        n if n == all.len() => cell(Answer::No, format!("its servers aren't in {SETTINGS}")),
+        n => cell(Answer::Partly, format!("{n} of its {} aren't in {SETTINGS}", apply::count(all.len(), "server"))),
+    };
+    if !agents.iter().any(|a| a.id == CODEX) {
+        return;
+    }
+    if gone.iter().any(|(_, s)| s.is_ok()) {
+        fixes.push(run(format!("Codex doesn't get the tool servers in {}.", servers::FILE), APPLY.into()));
+    }
+    for (name, why) in gone.iter().filter_map(|(name, s)| Some((name, s.as_ref().err()?))) {
+        fixes.push(say(format!("Codex can't get the tool server {name}."), format!("{}{}.", why[..1].to_uppercase(), &why[1..])));
+    }
+}
+
 /// The way to let Codex read `bytes`, with room to grow. Of 28 public projects that it cut, 27 fit in the largest size here; more than that is a file to shorten.
 fn raise(folder: &Folder, bytes: u64) -> Option<Fix> {
     let size = [1 << 16, 1 << 17].into_iter().find(|size| bytes <= *size)?;
     // The command writes a new file, so the folder itself is asked: the walk may have stopped before it saw the settings.
     Some(if !folder.root.join(SETTINGS).exists() {
         run(String::new(), write(&format!("{LIMIT} = {size}")))
-    } else if folder.text(SETTINGS).is_some_and(|text| text.contains(LIMIT)) {
+    } else if folder.settings().is_some_and(|text| text.contains(LIMIT)) {
         say(String::new(), format!("Set {LIMIT} to {size} in {SETTINGS}."))
     } else {
         say(String::new(), format!("Put {LIMIT} = {size} at the top of {SETTINGS}."))
@@ -614,7 +650,7 @@ fn raise(folder: &Folder, bytes: u64) -> Option<Fix> {
 
 /// What question 008 saw on the agents it started: a limit that cuts a long file, and a file that another one hides.
 fn cut_or_hidden(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
-    let settings = folder.text(SETTINGS).and_then(|t| t.parse::<toml::Table>().ok()).unwrap_or_default();
+    let settings = folder.settings().and_then(|t| t.parse::<toml::Table>().ok()).unwrap_or_default();
     let raised = settings.get(LIMIT).and_then(toml::Value::as_integer).and_then(|n| u64::try_from(n).ok());
     for agent in agents {
         // Codex is the only one here with a limit that we know, and with a way to raise it.

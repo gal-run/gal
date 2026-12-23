@@ -27,26 +27,32 @@ Run it again after a change. `gal scan` tells you when you forgot.
 |---|---|---|
 | `say`, always | a file in `.claude/rules` | `developer_instructions` |
 | `say`, after some files were read | a rule file for these files | `gal` |
-| `deny` for a file or folder | a permission rule | its sandbox |
+| `deny` for reading a file, a folder or a pattern such as `*.env` | a permission rule | its sandbox, also for scripts |
+| `deny` for changing a file or folder | a permission rule | its sandbox, also for scripts |
 | `deny` or `ask` for a command | a permission rule | a command rule |
 | `set` | a setting | a setting |
 | everything else | `gal` | `gal` |
 
-Where the table says `gal`, the agent starts `gal` before and after each action. One start takes about 1.5 milliseconds, and 6.5 after 10,000 actions in a session.
+Where the table says `gal`, the agent starts `gal` before and after each action. One start takes about 2 milliseconds, however long the session is.
 
-Then two things are different:
+Then three things are different:
 
 - **Everybody on the project needs `gal`.** Without it, their agents refuse to act. That is on purpose: a rule that is silently missing is worse.
 - **Codex asks you to trust it.** Type `/hooks` in Codex. Once is enough, also when the items change.
+- **A refusal names its rule**, such as `deny connect, after read customers/*`, and the agent can tell you.
 
-`gal apply` also makes your skills in `.agents/skills` arrive at Claude Code, and tells Codex to show its model what they are for.
+`gal apply` also takes over two things that need no `rules.gal`:
+
+- **Your skills** in `.agents/skills` arrive at Claude Code, and Codex shows its model what they are for.
+- **Your tool servers** in `.mcp.json` arrive at Codex. Write a key there as `${NAME}`: each computer then takes it from its own variables, and `gal` never copies one. Codex starts these servers as soon as you trust the project, without asking about each.
 
 ## What doesn't arrive
 
 `gal apply` names each item that an agent can't follow, and why. The most common:
 
 - **Codex can't ask a person here.** An `ask` that its own rules can't say becomes a refusal.
-- **Codex sees a file only when a command names it**, because it opens files with commands.
+- **Codex sees a file only when a command names it**, where its sandbox can't close it: with `ask`, with more than 100 files, and in a rule that looks back. The same holds for web addresses.
+- **A company can switch off a project's rules** in Claude Code (`allowManagedPermissionRulesOnly`). Claude Code doesn't say so. `gal scan` does.
 - **`allow` in Codex.** It decides by itself what it allows.
 - **A control whose program isn't there** refuses until the program is there.
 

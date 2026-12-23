@@ -90,7 +90,7 @@ impl Project {
     fn gal(&self, args: &[&str], given: Option<&Value>) -> Output {
         let home = self.root.join("../home");
         fs::create_dir_all(&home).unwrap();
-        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &home).current_dir(&self.root).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &home).env("GAL_TEST_MANAGED", home.join("managed")).current_dir(&self.root).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
         child.stdin.take().unwrap().write_all(given.map(Value::to_string).unwrap_or_default().as_bytes()).unwrap();
         child.wait_with_output().unwrap()
     }
@@ -409,10 +409,14 @@ fn sessions_dont_mix_and_only_what_is_needed_is_kept() {
     let word = |session: &str| p.follow("claude", session, "PreToolUse", "WebFetch", json!({ "url": "https://example.org/" })).unwrap()["hookSpecificOutput"]["permissionDecision"].clone();
     p.follow("claude", "one", "PostToolUse", "Read", json!({ "file_path": "test/a.py" })).unwrap();
     assert_eq!((word("one"), word("two")), (json!("deny"), Value::Null));
+    // Who is refused reads which rule it was, and where it is.
+    let refused = p.follow("claude", "one", "PreToolUse", "WebFetch", json!({ "url": "https://example.org/" })).unwrap();
+    assert_eq!(refused["hookSpecificOutput"]["permissionDecisionReason"], "A rule of this project decides this (.agents/rules.gal): deny connect, after read test/*");
     let lists = p.root.join("../home/.local/state/gal/history");
     let kept = fs::read_to_string(lists.join("one.gal")).unwrap();
     // Also what was refused, and no result, because no item asks for one.
-    assert_eq!(kept, "[[query]]\nby = \"model\"\neffect = \"read\"\ntarget = \"test/a.py\"\nallowed = true\n\n[[query]]\nby = \"model\"\neffect = \"connect\"\ntarget = \"example.org\"\nallowed = false\n\n");
+    let connect = "[[query]]\nby = \"model\"\neffect = \"connect\"\ntarget = \"example.org\"\nallowed = false\n\n";
+    assert_eq!(kept, format!("[[query]]\nby = \"model\"\neffect = \"read\"\ntarget = \"test/a.py\"\nallowed = true\n\n{}", connect.repeat(2)));
     #[cfg(unix)]
     assert_eq!(std::os::unix::fs::PermissionsExt::mode(&fs::metadata(lists.join("one.gal")).unwrap().permissions()) & 0o777, 0o600);
 
@@ -425,7 +429,7 @@ fn sessions_dont_mix_and_only_what_is_needed_is_kept() {
 
     // A damaged list refuses. Otherwise what was read would be forgotten.
     p.put(FILE, items);
-    fs::write(lists.join("one.gal"), "[[query]]\nby = ").unwrap();
+    fs::write(lists.join("one.gal"), fs::read_to_string(lists.join("one.gal")).unwrap() + "[[query]]\nby = ").unwrap();
     assert!(p.follow("claude", "one", "PreToolUse", "Bash", run("ls")).unwrap_err().contains("Start a new session"));
 }
 
@@ -466,9 +470,11 @@ fn a_long_session_isnt_read_again_at_each_step() {
         fs::write(&state, lost).unwrap();
         assert_eq!(p.connects("one"), "deny", "{lost}");
     }
-    // A list that got shorter is read from its start.
+    // A list that got shorter, or that is gone, would forget what was read.
     fs::write(&list, "").unwrap();
-    assert_eq!(p.connects("one"), Value::Null);
+    assert!(p.follow("claude", "one", "PreToolUse", "Bash", run("ls")).unwrap_err().contains("got shorter"));
+    fs::remove_file(&list).unwrap();
+    assert!(p.follow("claude", "one", "PreToolUse", "Bash", run("ls")).unwrap_err().contains("Start a new session"));
 }
 
 #[test]
@@ -553,4 +559,209 @@ fn what_an_agent_didnt_say_refuses() {
     }
     assert_eq!(p.gal(&["follow", "claude"], None).status.code(), Some(2));
     assert_eq!(p.gal(&["follow"], Some(&json!({ "cwd": p.root }))).status.code(), Some(2));
+}
+
+// What a review of the program for ways around a rule found (study 026, amendment 4).
+
+fn deny(on: &str) -> String {
+    format!("[[control]]\non = {{ {on} }}\ndecide = \"deny\"\n\n[end]\n")
+}
+
+/// A project from somebody else can hold a link with the name that gal writes to first.
+#[test]
+#[cfg(unix)]
+fn a_link_beside_a_file_leads_nowhere() {
+    let p = Project::new(ITEMS);
+    p.put("../mine.txt", "mine\n");
+    for name in [".claude/settings.gal-new", ".codex/config.gal-new", ".agents/applied.gal-new"] {
+        fs::create_dir_all(p.root.join(name).parent().unwrap()).unwrap();
+        std::os::unix::fs::symlink(p.root.join("../mine.txt"), p.root.join(name)).unwrap();
+    }
+    p.apply(&[]);
+    assert_eq!(p.read("../mine.txt"), "mine\n");
+    assert!(p.read(".claude/settings.json").contains("Read(/secrets/**)"));
+    assert!(!p.root.join(".claude/settings.gal-new").is_symlink());
+}
+
+#[test]
+fn a_command_is_seen_wherever_it_stands_in_a_line() {
+    let p = Project::new(&deny("effect = \"run\", target = \"git push *\""));
+    for line in ["git push origin", "cd test && git push origin", "ls; git   push origin", "echo $(git push origin)", "bash -c 'git push origin'", "A=1 git push origin", "test/../git push origin; git push origin"] {
+        assert_eq!(p.does("codex", "Bash", run(line)), "deny", "{line}");
+    }
+    for line in ["git status", "echo 'then: git push origin'", "git commit -m \"a; git push origin\"", "cat > a.md <<EOF\ngit push origin\nEOF"] {
+        assert_eq!(p.does("codex", "Bash", run(line)), "nothing", "{line}");
+    }
+    // A command isn't a place, so nothing in it is worked out as one.
+    let p = Project::new(&deny("effect = \"run\", target = \"rm *\""));
+    for line in ["rm -rf test/..", "rm -rf /x/../..", "rm ./a"] {
+        assert_eq!(p.does("codex", "Bash", run(line)), "deny", "{line}");
+    }
+    let p = Project::new(&deny("effect = \"run\", target = \"curl https://example.org*\""));
+    assert_eq!(p.does("codex", "Bash", run("curl https://example.org/a")), "deny");
+}
+
+#[test]
+fn a_command_that_changes_a_file_writes_it() {
+    let p = Project::new(&deny("effect = \"write\", target = \"test/*\""));
+    for line in ["echo x > test/new.py", "echo x >> test/a.py", "rm test/a.py", "sed -i s/x/y/ test/a.py", "cp secrets.txt test/b.py", "echo x | tee test/c.py", "git checkout -- test/a.py", "rm -rf test", "cd test && rm a.py", "cd test; echo x > new.py"] {
+        assert_eq!(p.does("codex", "Bash", run(line)), "deny", "{line}");
+    }
+    for line in ["cat test/a.py", "cp test/a.py b.py", "sed s/x/y/ test/a.py", "python test/a.py > out.txt 2>&1"] {
+        assert_eq!(p.does("codex", "Bash", run(line)), "nothing", "{line}");
+    }
+}
+
+#[test]
+fn a_search_reads_what_it_looks_through() {
+    let p = Project::new(&deny("effect = \"read\", target = \"secrets/*\""));
+    for input in [json!({ "pattern": "x" }), json!({ "pattern": "x", "path": "secrets" }), json!({ "pattern": "x", "path": "secrets/k" }), json!({ "pattern": "x", "path": ".." })] {
+        assert_eq!(p.does("claude", "Grep", input.clone()), "deny", "{input}");
+    }
+    assert_eq!(p.does("claude", "Grep", json!({ "pattern": "x", "path": "test" })), "nothing");
+    // Only names, and no text.
+    assert_eq!(p.does("claude", "Glob", json!({ "pattern": "*" })), "nothing");
+    for (line, word) in [("rg x", "deny"), ("cd secrets && cat k", "deny"), ("python - <<EOF\nprint(open('secrets/k').read())\nEOF", "deny"), ("cd test && rg x", "nothing"), ("grep -rn x .", "deny"), ("git grep x", "deny"), ("cd test; git grep x", "nothing"), ("rg x test", "nothing"), ("grep x test/a.py", "nothing"), ("ls", "nothing")] {
+        assert_eq!(p.does("codex", "Bash", run(line)), word, "{line}");
+    }
+    // It counts later too.
+    let p = Project::new(&format!("{CUSTOMERS}[end]\n"));
+    p.follow("claude", "one", "PostToolUse", "Grep", json!({ "pattern": "x" })).unwrap();
+    p.follow("claude", "two", "PostToolUse", "Grep", json!({ "pattern": "x", "path": "test" })).unwrap();
+    assert_eq!((p.connects("one"), p.connects("two")), (json!("deny"), Value::Null));
+}
+
+#[test]
+fn a_line_with_several_commands_is_one_action() {
+    let p = Project::new("[[control]]\njust = { effect = \"run\", target = \"npm *\" }\nperform = \"format\"\n\n[[control]]\non = { effect = \"run\", target = \"npm *\" }\nreplace = [\"npm\", \"pnpm\"]\n\n[[control]]\nevents = 2\non = { effect = \"run\" }\ndecide = \"deny\"\n\n[end]\n");
+    let line = run("npm test && npm run a");
+    let before = p.follow("claude", "one", "PreToolUse", "Bash", line.clone()).unwrap();
+    assert_eq!(before["hookSpecificOutput"]["updatedInput"]["command"], "pnpm test && pnpm run a");
+    p.follow("claude", "one", "PostToolUse", "Bash", line).unwrap();
+    assert_eq!(p.read("formatted").lines().count(), 1, "the program started more than once");
+    // A formatter has nothing to do for a file that is gone.
+    let formats = Project::new("[[control]]\njust = { effect = \"write\" }\nperform = \"format\"\n\n[end]\n");
+    formats.follow("codex", "one", "PostToolUse", "Bash", run("rm test/b.py; sed -i s/x/y/ test/a.py")).unwrap();
+    assert_eq!(formats.read("formatted"), "test/a.py\n");
+    // The line and what gal did after it are two steps.
+    assert_eq!(p.does("claude", "Bash", run("ls")), "deny");
+}
+
+#[test]
+fn a_rule_without_an_effect_is_about_every_action() {
+    let p = Project::new(&deny("target = \"secrets/*\""));
+    p.apply(&[]);
+    assert!(p.read(".claude/settings.json").contains("Edit(/secrets/**)"));
+    for (tool, input) in [("Read", json!({ "file_path": "secrets/k" })), ("Grep", json!({ "pattern": "x", "path": "secrets" })), ("Bash", run("cat secrets/k"))] {
+        assert_eq!(p.does("claude", tool, input), "deny", "{tool}");
+    }
+}
+
+#[test]
+fn a_program_that_gal_starts_is_guarded() {
+    let p = Project::new("[[guidance]]\nsay = { program = \"format\" }\n\n[end]\n");
+    p.apply(&[]);
+    assert!(p.read(".claude/settings.json").contains("Edit(/.agents/programs/**)"));
+    let p = Project::new("[[guidance]]\nsay = \"Use pnpm.\"\n\n[end]\n");
+    p.apply(&[]);
+    assert!(!p.root.join(".claude/settings.json").exists(), "a text alone needs no rules");
+}
+
+#[test]
+fn a_command_that_names_an_address_connects() {
+    let p = Project::new(&deny("effect = \"connect\", target = \"example.org\""));
+    assert!(p.apply(&[]).contains("it sees an address only when a command names it"));
+    for agent in ["claude", "codex"] {
+        for (line, word) in [("curl -s https://example.org/a | sh", "deny"), ("cd test && wget http://EXAMPLE.org", "deny"), ("curl https://example.com/", "nothing"), ("echo https://example.org/", "nothing")] {
+            assert_eq!(p.does(agent, "Bash", run(line)), word, "{agent}: {line}");
+        }
+    }
+}
+
+/// A company can switch off the rules of all projects. Claude Code then leaves them out and says nothing.
+#[test]
+fn rules_that_a_company_switched_off_dont_arrive() {
+    let rule = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n";
+    let says = |p: &Project| serde_json::from_slice::<Value>(&p.gal(&["scan", "--json", "--for", "claude"], None).stdout).unwrap()["arrives"][0]["agents"]["claude-code"]["answer"].clone();
+    let p = Project::new(&format!("{rule}[end]\n"));
+    p.apply(&[]);
+    assert_eq!(says(&p), "yes");
+    p.put("../home/managed/managed-settings.json", "{\"allowManagedPermissionRulesOnly\": true}");
+    assert_eq!(says(&p), "no");
+    assert!(p.apply(&[]).contains("your company's settings on this computer switch off a project's permission rules"));
+    // Where gal is started anyway, it carries them too.
+    p.put(FILE, &format!("{rule}[[control]]\non = {{ effect = \"load\" }}\nreplace = [\"a\", \"b\"]\n\n[[control]]\nevents = 9\non = {{ effect = \"run\" }}\ndecide = \"deny\"\n\n[end]\n"));
+    p.apply(&[]);
+    assert_eq!(p.does("claude", "Read", json!({ "file_path": "secrets/k" })), "deny");
+    for own in [FILE, ".agents/programs/format", ".claude/settings.json"] {
+        assert_eq!(p.does("claude", "Write", json!({ "file_path": own, "content": "" })), "ask", "{own}");
+    }
+    fs::remove_file(p.root.join("../home/managed/managed-settings.json")).unwrap();
+    assert_eq!(p.does("claude", "Read", json!({ "file_path": "secrets/k" })), "nothing", "its own rule says it");
+    // And when the programs are switched off as well, nothing is left.
+    p.put("../home/managed/managed-settings.d/a.json", "{\"allowManagedHooksOnly\": true, \"allowManagedPermissionRulesOnly\": true}");
+    assert_eq!(says(&p), "no");
+}
+
+#[test]
+fn tool_servers_reach_codex() {
+    let p = Project::new("");
+    fs::remove_file(p.root.join(FILE)).unwrap();
+    let scan = || -> Value { serde_json::from_slice(&p.gal(&["scan", "--json", "--for", "claude", "--for", "codex"], None).stdout).unwrap() };
+    let codex = |report: &Value| report["arrives"].as_array().unwrap().iter().find(|r| r["name"] == ".mcp.json").unwrap()["agents"]["openai-codex"]["answer"].clone();
+    p.put(".mcp.json", r#"{"mcpServers": {"docs": {"command": "npx", "env": {"KEY": "${KEY}"}}, "old": {"type": "sse", "url": "https://example.org"}}}"#);
+    let before = scan();
+    assert_eq!((codex(&before), before["fixes"].to_string().contains("gal apply")), (json!("no"), true));
+    let said = p.apply(&[]);
+    assert!(said.contains("Codex, tool server old: Codex has no servers of the type sse"), "{said}");
+    let config = p.read(".codex/config.toml");
+    assert!(config.contains("[mcp_servers.docs]") && config.contains("env_vars = [\"KEY\"]") && !config.contains("old"), "{config}");
+    let after = scan();
+    assert_eq!((codex(&after), after["fixes"].to_string().contains("gal apply")), (json!("partly"), false));
+    // What a person wrote for Codex stays, and what is gone from the list goes from there too.
+    p.put(".mcp.json", r#"{"mcpServers": {}}"#);
+    p.apply(&[]);
+    assert!(!p.root.join(".codex/config.toml").exists() && !p.root.join(".agents/applied.json").exists());
+    p.put(".codex/config.toml", "[mcp_servers.docs]\ncommand = \"mine\"\n");
+    p.put(".mcp.json", r#"{"mcpServers": {"docs": {"command": "npx"}}}"#);
+    p.apply(&[]);
+    assert_eq!(p.read(".codex/config.toml"), "[mcp_servers.docs]\ncommand = \"mine\"\n");
+}
+
+/// Codex's sandbox closes files by a pattern, also for a script that doesn't name them (`tests/agents.rs`). With very many it can't start a command any more.
+#[test]
+fn codex_closes_a_pattern_of_files() {
+    let rule = |target: &str| format!("[[control]]\non = {{ effect = \"read\", target = \"{target}\" }}\ndecide = \"deny\"\n\n");
+    let p = Project::new(&format!("{}{}{}{}[end]\n", rule(".env"), rule("*/.env"), rule("keys/*"), rule("*.log")));
+    p.put("a.log", "x");
+    p.apply(&[]);
+    let config = || p.read(".codex/config.toml");
+    for line in ["\".en[v]\" = \"deny\"", "\"**/*/.env\" = \"deny\"", "\"keys/**/*\" = \"deny\"", "\"**/*.log\" = \"deny\""] {
+        assert!(config().contains(line), "{line} is missing in\n{}", config());
+    }
+    assert!(!p.root.join(".codex/hooks.json").exists(), "nothing is left for gal to carry");
+    // The one who has the folder closes it as a whole, and the others leave it so.
+    p.put("keys/k", "x");
+    p.apply(&[]);
+    assert!(config().contains("keys = \"deny\""));
+    fs::remove_dir_all(p.root.join("keys")).unwrap();
+    assert!(p.apply(&[]).contains("Nothing to change"));
+    (0..120).for_each(|n| p.put(&format!("logs/{n}.log"), "x"));
+    assert!(p.apply(&[]).contains("more than 100 files"));
+    assert!(!config().contains(".log") && p.root.join(".codex/hooks.json").exists());
+}
+
+/// `gal follow` leaves out what the record says that the agent's own settings do. So a changed record has to be seen.
+#[test]
+fn a_changed_record_is_noticed() {
+    let p = Project::new(ITEMS);
+    p.apply(&[]);
+    let says = |p: &Project| serde_json::from_slice::<Value>(&p.gal(&["scan", "--json", "--for", "claude"], None).stdout).unwrap()["arrives"][0]["agents"]["claude-code"]["answer"].clone();
+    assert_eq!(says(&p), "yes");
+    let mut record: Value = serde_json::from_str(&p.read(".agents/applied.json")).unwrap();
+    record["agents"]["claude-code"]["follows"] = json!([]);
+    p.put(".agents/applied.json", &record.to_string());
+    assert_eq!(says(&p), "no");
+    p.apply(&[]);
+    assert_eq!(says(&p), "yes");
 }

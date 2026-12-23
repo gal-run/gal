@@ -55,7 +55,7 @@ Four ways were put through the same use cases, with real files, real git and pro
 
 **One file is out.** An editor that saves an old copy drops steps (U4). The file that the agent writes its notes into would hold its own rules (U5). A password in a command gets into git (U8).
 
-**ATIF is a good format for another purpose.** The Agent Trajectory Interchange Format of Harbor and Google is made for "benchmark evaluation, debugging, visualization, Supervised Fine-Tuning (SFT), and Reinforcement Learning (RL)". It can hold everything that our rules ask for, which we hadn't expected: all 4,000 histories came back the same from its own fields. But a rule in GAL knows none of its words, so a person needs a table between what happened and what they write (E4). For 10,000 steps its file is 4.3 times as large and takes 2.9 times as long to read.
+**ATIF is a good format for another purpose.** The Agent Trajectory Interchange Format of Harbor and Google is made for "benchmark evaluation, debugging, visualization, Supervised Fine-Tuning (SFT), and Reinforcement Learning (RL)". It can hold everything that our rules ask for, which we hadn't expected: all 4,000 histories came back the same from its own fields. But a rule in GAL knows none of its words, so a person needs a table between what happened and what they write (E4). For 10,000 steps its file is 4.3 times as large and takes 2.6 times as long to read.
 
 **Three ways are equal at 18, and the rule for that case decides:** the one with fewer forms to read. With `.gal` the rules and what happened are one form:
 
@@ -75,22 +75,22 @@ Copy `effect` and `target` into a rule, and it is a rule about this step.
 
 ## Is it fast enough?
 
-Reading everything again at each step gets slower with every step. It isn't needed: [study 026](../026-where-does-configuration-end/) proved that four small facts for each rule are enough. `gal follow` now keeps them, and reads only what is new.
+Reading everything again at each step gets slower with every step. It isn't needed: [study 026](../026-where-does-configuration-end/) proved that four small facts for each rule are enough. `gal follow` now keeps them, and reads only what is new. These are the times of the program after the review in [study 026](../026-where-does-configuration-end/AMENDMENT-4.md), which made it look at more in each step.
 
 | Steps so far | One step, before | One step, now | Everything again, after a rule changed |
 |---|---|---|---|
-| 1,000 | 2.0 ms | 1.9 ms | 2.4 ms |
-| 10,000 | 6.5 ms | 1.8 ms | 8.5 ms |
-| 100,000 | 51.2 ms | 1.8 ms | 70.1 ms |
+| 1,000 | 2.0 ms | 1.8 ms | 2.5 ms |
+| 10,000 | 6.5 ms | 1.8 ms | 9.1 ms |
+| 100,000 | 51.2 ms | 1.9 ms | 76.1 ms |
 
-Starting any program on this computer takes 0.6 ms of that. Only reading 10,000 steps takes:
+Starting any program on this computer takes 0.5 ms of that. Only reading 10,000 steps takes:
 
 | Form | Reader | Time | Size |
 |---|---|---|---|
-| `.gal` | small, for steps only | 1.5 ms | 0.90 MB |
-| `.gal` | for all of TOML | 13.3 ms | 0.90 MB |
-| JSON lines | JSON | 1.3 ms | 0.81 MB |
-| ATIF 2.0 | JSON, only the fields that we need | 4.3 ms | 3.84 MB |
+| `.gal` | small, for steps only | 1.6 ms | 0.90 MB |
+| `.gal` | for all of TOML | 13.6 ms | 0.90 MB |
+| JSON lines | JSON | 1.2 ms | 0.81 MB |
+| ATIF 2.0 | JSON, only the fields that we need | 4.1 ms | 3.84 MB |
 
 The small reader knows only what GAL writes itself, one word on each line. The file stays TOML, and both readers gave the same 2,000 strange texts back.
 

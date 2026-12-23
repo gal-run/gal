@@ -36,7 +36,7 @@ Does it arrive?                   Claude Code    Codex
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
 | [`docs/`](docs/) | how to use all of it |
 
-With Rust 1.80, Go 1.26 and Node 24:
+With Rust 1.88, Go 1.26 and Node 24:
 
 ```
 make run      # then open http://127.0.0.1:3000

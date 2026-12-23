@@ -1,4 +1,4 @@
-# GAL: the command, the service and the web app. Needs Rust 1.80, Go 1.26 and Node 24.
+# GAL: the command, the service and the web app. Needs Rust 1.88, Go 1.26 and Node 24.
 .DEFAULT_GOAL := help
 .PHONY: help build test run
 
