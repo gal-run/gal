@@ -1,0 +1,29 @@
+job	tracker	issue	the problem in a few words
+J1	microsoft/vscode	342595	unclear which instructions are loaded, and how
+J1	mistralai/mistral-vibe	1472	no list of skills, and one can hide another
+J1	cline/cline	15610	the tools of a server cannot be listed
+J2	anthropics/claude-code	13343	skills past the 30th are not shown to the model
+J2	openai/codex	54755	an empty override file hides the instructions
+J2	cline/cline	15791	a hook file with capital letters is ignored
+J2	anomalyco/opencode	66970	a skill that cannot be read is dropped without a word
+J2	NousResearch/hermes-agent	5214	changing a locked or broken settings file crashes
+J2	NousResearch/hermes-agent	125182	a valid setting gives a false warning
+J2	mistralai/mistral-vibe	1270	one wrong character in the settings stops the program
+J3	anthropics/claude-code	112116	a review checks CLAUDE.md but not AGENTS.md
+J3	google-gemini/gemini-cli	28227	AGENTS.md is not read by default
+J3	MoonshotAI/kimi-cli	1356	tool servers and skills of other agents must be entered again
+J3	MoonshotAI/kimi-cli	1894	skills in subfolders load in another agent but not here
+J3	badlogic/pi-mono	6291	imports work in CLAUDE.md but not in AGENTS.md
+J3	badlogic/pi-mono	11250	comments that another agent skips are sent to the model
+J3	mistralai/mistral-vibe	1651	CLAUDE.md is not read
+J4	cline/cline	13596	tool servers cannot be set up for a team in the project
+J4	anomalyco/opencode	6159	plugins are never updated
+J4	anthropics/claude-code	112409	the same skill cannot be kept equal in two of the maker's products
+J6	microsoft/vscode	348118	tools cannot be switched off for one session
+J6	microsoft/vscode	288703	instructions cannot be tied to a text pattern
+J6	block/goose	9777	skills cannot be switched off for one project
+J6	anomalyco/opencode	65414	tool servers cannot be switched on for one project
+J6	OpenHands/OpenHands	18656	the cloud ignores the tools set in a profile
+J7	anthropics/claude-code	108628	every subagent pays again for the same instructions
+J7	NousResearch/hermes-agent	4379	73% of each request is fixed text
+J8	MoonshotAI/kimi-cli	786	asks how ready a project is for agents
