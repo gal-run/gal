@@ -196,8 +196,8 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-1. [What survives a change of coding agent?](papers/configuration.md) ([PDF](papers/configuration.pdf)) covers 001–012, 014 and the configuration evidence from E007.
-   A [34-second simulation](papers/simulation/line-lab/) shows the main idea.
+1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) covers 004, 008–010, 014, 015 and 018–020.
+   A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and [a shorter one](papers/simulation/line-lab/) the difference between advice and locks.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).
@@ -436,6 +436,10 @@ primary sources or a measurement that anyone can rerun.
 | [014](014-how-does-it-reach-everyone/) | What do people need from configuration, and how should it reach them? | answered, 23 Dec 2026 |
 | [015](015-how-should-a-person-meet-it/) | How should a person meet their configuration? Four commands, tested with the real agents | answered, 23 Dec 2026 |
 | [016](016-what-should-it-be-built-with/) | What should it be built with? The form, the language, the service and the web app, measured | answered, 23 Dec 2026 |
+| [017](017-which-words-and-colours/) | Which words and which colours? The four names and the colours, calculated and proved | answered, 23 Dec 2026 |
+| [018](018-better-than-the-labs/) | Where can configurations be better than what the labs already give? | answered, 23 Dec 2026 |
+| [019](019-what-is-possible/) | What is possible at all? One law for every agent, also for one that doesn't exist yet | proved, 23 Dec 2026 |
+| [020](020-what-is-a-configuration-worth/) | What is a configuration worth? P = 2^(-m), proved and tested on three models | proved and measured, 23 Dec 2026 |
 
 ## After configuration: enforcement
 
