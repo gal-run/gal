@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 242 150" role="img" aria-label="Over 5 versions the share of real decisions guessed right rises from 80.0 to 92.2 percent. On made-up decisions it stays near 25 percent." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="242" height="150" fill="#ffffff"/>
+<line x1="28.00" y1="122.00" x2="242.00" y2="122.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="23.00" y="124.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">0%</text>
+<line x1="28.00" y1="64.00" x2="242.00" y2="64.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="23.00" y="66.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">50%</text>
+<line x1="28.00" y1="6.00" x2="242.00" y2="6.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="23.00" y="8.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">100%</text>
+<line x1="28.00" y1="93.00" x2="242.00" y2="93.00" stroke="#5f5f5f" stroke-width="1"/>
+<text x="23.00" y="95.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">25%</text>
+<line x1="48.00" y1="29.20" x2="91.50" y2="26.07" stroke="#2a5d9f" stroke-width="1.2"/>
+<line x1="91.50" y1="26.07" x2="135.00" y2="21.89" stroke="#2a5d9f" stroke-width="1.2"/>
+<line x1="135.00" y1="21.89" x2="178.50" y2="19.34" stroke="#2a5d9f" stroke-width="1.2"/>
+<line x1="178.50" y1="19.34" x2="222.00" y2="15.05" stroke="#2a5d9f" stroke-width="1.2"/>
+<line x1="48.00" y1="32.91" x2="48.00" y2="25.95" stroke="#2a5d9f" stroke-width="1.1"/>
+<circle cx="48.00" cy="29.20" r="2.6" fill="#2a5d9f"/>
+<line x1="91.50" y1="29.55" x2="91.50" y2="23.05" stroke="#2a5d9f" stroke-width="1.1"/>
+<circle cx="91.50" cy="26.07" r="2.6" fill="#2a5d9f"/>
+<line x1="135.00" y1="25.02" x2="135.00" y2="19.11" stroke="#2a5d9f" stroke-width="1.1"/>
+<circle cx="135.00" cy="21.89" r="2.6" fill="#2a5d9f"/>
+<line x1="178.50" y1="22.36" x2="178.50" y2="16.90" stroke="#2a5d9f" stroke-width="1.1"/>
+<circle cx="178.50" cy="19.34" r="2.6" fill="#2a5d9f"/>
+<line x1="222.00" y1="17.60" x2="222.00" y2="12.96" stroke="#2a5d9f" stroke-width="1.1"/>
+<circle cx="222.00" cy="15.05" r="2.6" fill="#2a5d9f"/>
+<text x="48.00" y="41.91" font-size="7" fill="#191919" text-anchor="middle">80.0%</text>
+<text x="222.00" y="26.60" font-size="7" fill="#191919" text-anchor="middle">92.2%</text>
+<line x1="48.00" y1="86.39" x2="91.50" y2="89.98" stroke="#e69f00" stroke-width="1.2"/>
+<line x1="91.50" y1="89.98" x2="135.00" y2="88.82" stroke="#e69f00" stroke-width="1.2"/>
+<line x1="135.00" y1="88.82" x2="178.50" y2="89.40" stroke="#e69f00" stroke-width="1.2"/>
+<line x1="178.50" y1="89.40" x2="222.00" y2="93.00" stroke="#e69f00" stroke-width="1.2"/>
+<line x1="48.00" y1="95.44" x2="48.00" y2="75.83" stroke="#e69f00" stroke-width="1.1"/>
+<circle cx="48.00" cy="86.39" r="2.6" fill="#e69f00"/>
+<line x1="91.50" y1="98.68" x2="91.50" y2="79.54" stroke="#e69f00" stroke-width="1.1"/>
+<circle cx="91.50" cy="89.98" r="2.6" fill="#e69f00"/>
+<line x1="135.00" y1="97.52" x2="135.00" y2="78.27" stroke="#e69f00" stroke-width="1.1"/>
+<circle cx="135.00" cy="88.82" r="2.6" fill="#e69f00"/>
+<line x1="178.50" y1="98.10" x2="178.50" y2="78.96" stroke="#e69f00" stroke-width="1.1"/>
+<circle cx="178.50" cy="89.40" r="2.6" fill="#e69f00"/>
+<line x1="222.00" y1="99.03" x2="222.00" y2="85.92" stroke="#e69f00" stroke-width="1.1"/>
+<circle cx="222.00" cy="93.00" r="2.6" fill="#e69f00"/>
+<text x="48.00" y="71.83" font-size="7" fill="#191919" text-anchor="middle">30.7%</text>
+<text x="222.00" y="81.92" font-size="7" fill="#191919" text-anchor="middle">25.0%</text>
+<text x="135.00" y="47.76" font-size="7.3" fill="#2a5d9f" text-anchor="middle" font-weight="600">real decisions of public projects</text>
+<text x="135.00" y="112.72" font-size="7.3" fill="#191919" text-anchor="middle" font-weight="600">decisions that nobody told it</text>
+<text x="48.00" y="134.00" font-size="7" fill="#5f5f5f" text-anchor="middle">Opus 4.5</text>
+<text x="91.50" y="134.00" font-size="7" fill="#5f5f5f" text-anchor="middle">Opus 4.8</text>
+<text x="135.00" y="134.00" font-size="7" fill="#5f5f5f" text-anchor="middle">Opus 5</text>
+<text x="178.50" y="134.00" font-size="7" fill="#5f5f5f" text-anchor="middle">Opus 5.5</text>
+<text x="222.00" y="134.00" font-size="7" fill="#5f5f5f" text-anchor="middle">Opus 5.6</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 119" role="img" aria-label="What happened so far goes through the guidance into the model, its answer goes through the controls, and what comes of it is added to what happened so far." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="504" height="119" fill="#ffffff"/>
+<rect x="1.00" y="20.00" width="118.00" height="58.00" rx="3" fill="#ffffff" stroke="#c9c9c9" stroke-width="0.9"/>
+<text x="60.00" y="39.00" font-size="8.4" fill="#191919" text-anchor="middle" font-weight="600">What happened so far</text>
+<text x="60.00" y="54.00" font-size="7.4" fill="#5f5f5f" text-anchor="middle">every event since the start,</text>
+<text x="60.00" y="64.50" font-size="7.4" fill="#5f5f5f" text-anchor="middle">in order</text>
+<rect x="139.67" y="20.00" width="124.00" height="58.00" rx="3" fill="#eef3fa" stroke="#2a5d9f" stroke-width="1.1"/>
+<text x="201.67" y="39.00" font-size="8.4" fill="#2a5d9f" text-anchor="middle" font-weight="600">Guidance: what goes in</text>
+<text x="201.67" y="54.00" font-size="7.4" fill="#5f5f5f" text-anchor="middle">instructions, rules, skills,</text>
+<text x="201.67" y="64.50" font-size="7.4" fill="#5f5f5f" text-anchor="middle">memory, a shorter history</text>
+<rect x="284.33" y="20.00" width="62.00" height="58.00" rx="3" fill="#ffffff" stroke="#c9c9c9" stroke-width="0.9"/>
+<text x="315.33" y="39.00" font-size="8.4" fill="#191919" text-anchor="middle" font-weight="600">The model</text>
+<text x="315.33" y="54.00" font-size="7.4" fill="#5f5f5f" text-anchor="middle">whatever</text>
+<text x="315.33" y="64.50" font-size="7.4" fill="#5f5f5f" text-anchor="middle">answers</text>
+<rect x="367.00" y="20.00" width="136.00" height="58.00" rx="3" fill="#eef3fa" stroke="#2a5d9f" stroke-width="1.1"/>
+<text x="435.00" y="39.00" font-size="8.4" fill="#2a5d9f" text-anchor="middle" font-weight="600">Controls: what comes of it</text>
+<text x="435.00" y="54.00" font-size="7.4" fill="#5f5f5f" text-anchor="middle">permissions, hooks, a sandbox,</text>
+<text x="435.00" y="64.50" font-size="7.4" fill="#5f5f5f" text-anchor="middle">tools, subagents</text>
+<line x1="121.00" y1="49.00" x2="134.67" y2="49.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="133.67,46.00 138.67,49.00 133.67,52.00" fill="#191919"/>
+<line x1="265.67" y1="49.00" x2="279.33" y2="49.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="278.33,46.00 283.33,49.00 278.33,52.00" fill="#191919"/>
+<line x1="348.33" y1="49.00" x2="362.00" y2="49.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="361.00,46.00 366.00,49.00 361.00,52.00" fill="#191919"/>
+<line x1="435.00" y1="79.00" x2="435.00" y2="104.00" stroke="#191919" stroke-width="0.9"/>
+<line x1="435.00" y1="104.00" x2="60.00" y2="104.00" stroke="#191919" stroke-width="0.9"/>
+<line x1="60.00" y1="104.00" x2="60.00" y2="84.00" stroke="#191919" stroke-width="0.9"/>
+<polygon points="57.00,85.00 60.00,80.00 63.00,85.00" fill="#191919"/>
+<text x="247.50" y="116.00" font-size="7.8" fill="#191919" text-anchor="middle">one more event, and again from the start</text>
+</svg>

@@ -4,8 +4,8 @@
   python3 papers/build.py configuration        writes papers/configuration.pdf
   python3 papers/build.py configuration --tex  prints the LaTeX instead
 
-Reads the Markdown that these papers use: headings, paragraphs, lists, tables, figures, bold, italics, code, formulas, links and numbered references. It stops at
-anything else. A figure is the drawing of figures.py under the same name, for LaTeX. A table or figure is as wide as the page when a row is long or its name ends
+Reads the Markdown that these papers use: headings, paragraphs, lists, tables, figures, bold, italics, code, code blocks, formulas, links and numbered references. It
+stops at anything else. A figure is the drawing of figures.py under the same name, for LaTeX. A table or figure is as wide as the page when a row is long or its name ends
 in -wide. Relative links become links to the published files on GitHub. Needs tectonic (https://tectonic-typesetting.github.io) for the PDF; TECTONIC names the program if it is not on PATH.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ HEAD = r"""\documentclass[10pt,twocolumn]{article}
 \usepackage{newtxtext,newtxmath}
 \usepackage{fontspec}
 \setsansfont{texgyreheros}[Extension=.otf,UprightFont=*-regular,BoldFont=*-bold,Scale=0.9]
-\setmonofont{Inconsolatazi4}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.93]
+\setmonofont{Inconsolatazi4}[Extension=.otf,UprightFont=*-Regular,BoldFont=*-Bold,Scale=0.93,Ligatures=TeXOff]
 \usepackage{booktabs,tabularx,array,microtype,tikz,caption,titlesec,enumitem,needspace}
 \usepackage{hyperref}
 \hypersetup{colorlinks=true,linkcolor=ink,urlcolor=ink,citecolor=ink}
@@ -108,7 +108,8 @@ def figure(name: str, caption: str) -> str:
 
 
 def latex(markdown: str) -> str:
-    title, byline, *blocks = [b.strip("\n") for b in re.split(r"\n\s*\n", markdown.strip())]
+    whole = re.sub(r"(?ms)^```.*?^```$", lambda m: m[0].replace("\n\n", "\n\0\n"), markdown.strip())  # an empty line in a code block doesn't end it
+    title, byline, *blocks = [b.strip("\n") for b in re.split(r"\n\s*\n", whole)]
     assert title.startswith("# ") and blocks[0] == "## Abstract"
     name, _, sub = title[2:].partition(": ")
     head = rf"\begin{{center}}{{\LARGE\bfseries {inline(name + (':' if sub else ''))}\par}}" + (rf"\vspace{{0.15em}}{{\Large\bfseries {inline(sub)}\par}}" if sub else "") + rf"\vspace{{0.9em}}{{\large {inline(byline)}\par}}\end{{center}}\vspace{{0.8em}}"
@@ -142,8 +143,12 @@ def latex(markdown: str) -> str:
             out.append(figure(m[2], numbered("Figure", m[1])))
         elif first.startswith("> "):
             out.append(rf"\finding{{{inline(' '.join(line[2:] for line in lines))}}}")
-        elif text.startswith("$$"):
-            out.append(rf"\[{text.strip('$')}\]")
+        elif text.startswith("$$"):  # in one paragraph with the text before it, or LaTeX leaves a gap
+            out[-1] = out[-1].removesuffix(r"\par") + f"\n\\[{text.strip('$')}\\]"
+        elif first.startswith("```"):
+            assert lines[-1] == "```", f"an open code block: {first}"
+            for part in "\n".join(lines[1:-1]).split("\n\0\n"):  # each part stays in one column
+                out.append("\\vspace{5pt}\\noindent\\begin{minipage}{\\columnwidth}\\footnotesize\\begin{verbatim}\n" + part + "\n\\end{verbatim}\\end{minipage}\\par\\vspace{3pt}")
         elif re.match(r"\[1\]: ", first) or re.match(r"1\. ", first) and out[-1] == r"\section*{References}":
             items = [re.sub(r"^\d+\. ", "", re.sub(r"\s+", " ", i)) for i in re.split(r"\n(?=\d+\. )", block)]
             out.append("{\\footnotesize\\raggedright\\begin{enumerate}[label={[\\arabic*]},leftmargin=2.2em]\n" + "\n".join(rf"\item \hypertarget{{ref{n}}}{{}}{inline(i)}" for n, i in enumerate(items, 1)) + "\n\\end{enumerate}}")
@@ -153,7 +158,7 @@ def latex(markdown: str) -> str:
             out.append(rf"\begin{{{kind}}}" + "\n" + "\n".join(rf"\item {inline(i)}" for i in items) + "\n" + rf"\end{{{kind}}}")
         else:
             assert not re.match(r"[*]\s|#|```|    ", first), f"not read: {first[:80]}"
-            out.append((r"\noindent " if out[-1].startswith(r"\[") else "") + inline(text) + r"\par")
+            out.append((r"\noindent " if out[-1].endswith(r"\]") else "") + inline(text) + r"\par")
     cited = {int(n) for m in re.finditer(r"\[(\d+(?:, \d+)*)\](?!\()", markdown) for n in m[1].split(", ")}
     listed = len(re.findall(r"(?m)^\d+\. ", markdown.split("## References")[1].split("\n## ")[0]))
     assert cited == set(range(1, listed + 1)), f"cited and listed references differ: {sorted(cited ^ set(range(1, listed + 1)))}"

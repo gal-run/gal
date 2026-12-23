@@ -344,7 +344,7 @@ While this work was under way we collected 25 practical questions, registered th
 | Who may change it? | Usually nobody in particular. Of 243 projects with an owners file, 28 name an owner for an agent file. |
 | How is a change tested first? | By comparing two scans. Its effect on work takes many tasks, 86 pairs in Table 3. |
 | What does it cost? | The largest instruction file takes about 1,800 tokens at the median and 6,000 at the 90th percentile. |
-| Does it age when the model changes? | We haven't measured it. |
+| Does it age when the model changes? | In part. Over five versions of a model, what it could guess by itself rose from 80.0% to 92.2%. What only you know didn't get easier to guess ([our second paper](harness.md)). |
 | What if the service that delivers it is down, or a customer leaves? | A file in the project stays. A hosted service must also hand over the history. |
 | **Why our program is built as it is** | |
 | [Which commands does it need?](../015-how-should-a-person-meet-it/) | Two. `gal scan` shows what arrives and how to fix the rest. `gal send` shows it to a team. No result asks for a third. |

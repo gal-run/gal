@@ -198,8 +198,9 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) starts from 001 and 002 and covers 004, 008–010, 014, 015 and 018–022.
    A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and [a shorter one](papers/simulation/line-lab/) the difference between advice and locks.
-2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
-3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
+2. [Every harness is one loop: the physical properties of agent configuration](papers/harness.md) ([PDF](papers/harness.pdf)) covers 023 and 024.
+3. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
+4. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).
 
 The joint study E008 extends the earlier reports with the [identification of exception rules](E008-preserving-the-requested-change/IDENTIFICATION.md)

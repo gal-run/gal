@@ -159,5 +159,37 @@ def faults():
     y = top + 12 * step + 7; mark(d, 0, y, 6.8, "yes"); d.text(10, y + 5.8, "found", 6.8, SOFT); mark(d, 40, y, 6.8, "no"); d.text(50, y + 5.8, "not found", 6.8, SOFT); d.text(92, y + 5.8, "empty: does not affect that agent", 6.8, SOFT); d.save()
 
 
+def loop():
+    """The second paper: every harness is this loop."""
+    d = Drawing("loop-wide", PAGE, 119, "What happened so far goes through the guidance into the model, its answer goes through the controls, and what comes of it is added to what happened so far.")
+    boxes = [("What happened so far", ["every event since the start,", "in order"], 118, False), ("Guidance: what goes in", ["instructions, rules, skills,", "memory, a shorter history"], 124, True), ("The model", ["whatever", "answers"], 62, False), ("Controls: what comes of it", ["permissions, hooks, a sandbox,", "tools, subagents"], 136, True)]
+    gap = (PAGE - 2 - sum(b[2] for b in boxes)) / 3; x, top, high, ends = 1, 20, 58, []
+    for title, words, w, ours in boxes:
+        d.rect(x, top, w, high, "#eef3fa" if ours else "#ffffff", BLUE if ours else RULE, 3, 1.1 if ours else .9); d.text(x + w / 2, top + 19, title, 8.4, BLUE if ours else INK, "middle", True)
+        for k, l in enumerate(words): d.text(x + w / 2, top + 34 + 10.5 * k, l, 7.4, SOFT, "middle")
+        ends.append((x, x + w)); x += w + gap
+    middle = top + high / 2
+    for (_, a), (b, _) in zip(ends, ends[1:]): d.line(a + 2, middle, b - 5, middle, INK, .9); d.shape([(b - 6, middle - 3), (b - 1, middle), (b - 6, middle + 3)], INK)
+    a, b, low = (ends[3][0] + ends[3][1]) / 2, (ends[0][0] + ends[0][1]) / 2, top + high + 26
+    d.line(a, top + high + 1, a, low, INK, .9); d.line(a, low, b, low, INK, .9); d.line(b, low, b, top + high + 6, INK, .9); d.shape([(b - 3, top + high + 7), (b, top + high + 2), (b + 3, top + high + 7)], INK)
+    d.text((a + b) / 2, low + 12, "one more event, and again from the start", 7.8, INK, "middle"); d.save()
+
+
+def ages():
+    """The second paper: what a better model knows by itself, and what it can't know."""
+    data = load("023-physical-properties/data/age.json"); names = list(data["real"]); first, last = (data["real"][n]["percent"] for n in (names[0], names[-1])); left, top, wide, high = 28, 6, COLUMN - 28, 116
+    d = Drawing("ages", COLUMN, 150, f"Over {len(names)} versions the share of real decisions guessed right rises from {first} to {last} percent. On made-up decisions it stays near 25 percent."); x = lambda i: left + 20 + (wide - 40) * i / (len(names) - 1); y = lambda p: top + high * (100 - p) / 100
+    for p in (0, 50, 100): d.line(left, y(p), left + wide, y(p), RULE, .4); d.text(left - 5, y(p) + 2.5, f"{p}%", 6.9, SOFT, "end")
+    d.line(left, y(25), left + wide, y(25), SOFT, 1); d.text(left - 5, y(25) + 2.5, "25%", 6.9, SOFT, "end")
+    for key, colour in (("real", BLUE), ("made up", AMBER)):
+        rows = [data[key][n] for n in names]
+        for i, (a, b) in enumerate(zip(rows, rows[1:])): d.line(x(i), y(a["percent"]), x(i + 1), y(b["percent"]), colour, 1.2)
+        for i, r in enumerate(rows): d.line(x(i), y(r["from"]), x(i), y(r["to"]), colour, 1.1); d.dot(x(i), y(r["percent"]), 2.6, colour)
+        for i in (0, len(rows) - 1): d.text(x(i), y(rows[i]["to"]) - 4 if key == "made up" else y(rows[i]["from"]) + 9, f"{rows[i]['percent']}%", 7, INK, "middle")
+    d.text(left + wide / 2, y(64), "real decisions of public projects", 7.3, BLUE, "middle", True); d.text(left + wide / 2, y(8), "decisions that nobody told it", 7.3, INK, "middle", True)
+    for i, n in enumerate(names): d.text(x(i), top + high + 12, n.replace("opus", "Opus"), 7, SOFT, "middle")
+    d.save()
+
+
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
+    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

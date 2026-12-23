@@ -8,7 +8,7 @@
 
 Our first version failed on 43 of the 221, for only three reasons. The repair needed one word less than before.
 
-Then we tried to break it with an agent from another maker. Codex documents 609 files and fields, and 328 of them change what the agent does. **The form covers all 328, and nothing in it had to change.**
+Then we tried to break it with an agent from another maker. Codex documents 609 files and fields, and 328 of them change what the agent does. **The form covers all 328 with the same three parts and five words.**
 
 It works today in part. The guidance half runs in both Claude Code and Codex. Read rules can be translated for Claude Code. No agent reads the whole form yet.
 
@@ -109,7 +109,7 @@ Rules 1 to 3 are proved in [study 023](../023-physical-properties/formal/Format.
 
 ## The same count for Codex
 
-[study/codex_fields.py](study/codex_fields.py) and [study/codex_codes.py](study/codex_codes.py) did the same with the documentation of Codex. The form was fixed before.
+[study/codex_fields.py](study/codex_fields.py) and [study/codex_codes.py](study/codex_codes.py) did the same with the documentation of Codex. The parts and the words were fixed before. One condition was corrected in that time: `just` had missed what the harness itself does, so a restriction with it could fail to apply. A review of the code found it, and no field of Codex had asked for it.
 
 | What the field changes | Fields |
 |---|---:|

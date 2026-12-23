@@ -85,7 +85,7 @@ On the same decisions, 101 were right only with 5.6 and 16 only with 4.5 (exact 
 
 ## Has somebody shown this before?
 
-We searched on 23 December and read the nearest papers. De Macedo defines a harness by [four necessary and sufficient conditions](https://arxiv.org/abs/2606.10106), in words. [A study of eleven systems](https://arxiv.org/abs/2609.00006) shows that a harness of about 100 lines works,
+We searched on 23 December and read the nearest papers. De Macedo defines a harness by [four necessary and sufficient conditions](https://arxiv.org/abs/2606.10106), in words. [A study of eleven systems](https://arxiv.org/abs/2609.00006) gives a minimal harness of 90 lines,
 as an example. [Structural context modeling](https://arxiv.org/abs/2602.08276) describes the inputs and outputs of agents formally, for comparing designs. [Context Compaction Theory](https://arxiv.org/abs/2608.01326) proves limits for shortening a context. We found nobody who proves
 that every harness equals one loop with two functions, or who measures how the value of instructions changes from version to version. A search can miss things.
 
