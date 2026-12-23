@@ -1,6 +1,6 @@
 # Line lab
 
-A 34-second video, with music, of the main idea of [the first paper](../../configuration.md): what you write for an AI agent is made of advice and locks, and only the advice
+A 34-second video, with music, of an idea in [the first paper](../../configuration.md) and [the second](../../enforcement.md): what you write for an AI agent is made of advice and locks, and only the advice
 moves easily to another agent.
 
 An agent floats in space. You write a page for it: *Keep answers short. Write tests first. Never open passwords.* The first two lines are advice, and some of the light goes past the
@@ -34,7 +34,7 @@ same picture. [`words.py`](words.py) turns the words into points.
 
 ## How the music is made
 
-[`music.py`](music.py) plays it with recordings of real instruments: a grand piano, a harp, violins, violas, cellos, a double bass, a glockenspiel and drums. The piece is ours. Some of
+[`music.py`](music.py) is the score, and [`orchestra.py`](orchestra.py) plays it with recordings of real instruments: a grand piano, a harp, violins, violas, cellos, a double bass, a glockenspiel and drums. The piece is ours. Some of
 its notes are data:
 
 - One note of the piano and the harp for each agent that the advice reaches, at the moment it lights up. It is softer for the five that read it with limits. One agent stays silent.

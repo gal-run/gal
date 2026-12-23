@@ -61,6 +61,7 @@ pub fn mix(a: f32, b: f32, k: f32) -> f32 {
     a + (b - a) * k
 }
 /// Up over `soft` seconds from `from`, down over `soft` seconds before `to`.
+#[allow(dead_code)] // Bit lab, which shares this file, does without it
 pub fn within(t: f32, from: f32, to: f32, soft: f32) -> f32 {
     ease((t - from) / soft) * (1.0 - ease((t - to + soft) / soft))
 }
