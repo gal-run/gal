@@ -1,95 +1,75 @@
-# Every Harness Is One Loop: The Physical Properties of Agent Configuration
+# Guidance and Control Are All There Is: The Physical Properties of Agent Configuration
 
-GAL Research · 23 December 2026
+Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026
 
 ## Abstract
 
-People configure coding agents with instruction files, rules, skills, hooks, permissions, tool servers and settings. We ask what all of this is, how far it can go, and whether it arrives. We use the rule of physics that only what can make a difference to an observation is a property. A configuration then has two: what goes into the model, and what comes of its answer. We prove that every program around a model, and any number of agents together, equals one loop with these two functions. The smallest part of a configuration is one bit. Its worth has a limit: with $m$ bits missing, no agent gets a decision right more often than $P = 2^{-m}$, and three models that we measured sit on it. We prove what a configuration can promise, that something never happens, and what it can't, that a task gets done. From the two properties we derive one form for all configuration, with two halves, two questions and five words. It holds all 549 documented fields with which Claude Code and Codex let people change an agent. It needs no new file format: of 877 formats, TOML does it with one added line. Then we measure practice. In 24.3% of the public projects with instructions, a team that uses both agents loses some of them, mostly without a message. Over five versions of one model, the share of real decisions that it guesses right rose from 80.0% to 92.2%, and decisions that only a person knows stayed at chance. All 156 theorems are checked in Lean, and every study behind this paper is printed in it.
+The makers of coding agents let people write down how an agent should work: in rules, skills, hooks, permissions, tool servers and settings. They treat each of these as a different thing. We show that the difference isn't in the thing. We assume only that a model knows nothing but what it receives, and that its answer does nothing by itself. Then every configuration is two functions: *guidance*, which makes what goes into the model, and *controls*, which decide what comes of its answer. No observation can show a third. This holds for a single bit, for any number of agents and for models that nobody has built. It follows that an agent from which $m$ bits of a decision are missing gets it right at most with the chance $P = 2^{-m}$, and three models that we measured sit on this limit. One form with two halves and five words holds all 549 documented fields with which two makers let people change an agent. In 24.3% of the public projects with instructions, a team that uses both agents loses some of them, mostly without a message. All 156 theorems are checked by machine, and every study behind this paper is printed in it.
 
-## In plain words
+## Introduction
 
-An agent is a model with a program around it. The model answers, and the program does something with the answer. Then it asks the model again. That is all, and it goes around until the work is done.
+The configuration of coding agents, as their makers describe it today, draws distinctions that don't seem to lie in the thing itself. Take one sentence: *We use pnpm here.* A person can write it into an instruction file, a rule, a skill, a memory or a plugin. In the documentation these are five different things, each with its own place, its own format and its own page. What one can observe is the same each time. Sooner or later, the model receives the sentence.
 
-You can change two things. You can change **what the model is told**, and you can change **what happens with its answer**. We call the first *guidance* and the second *controls*. Every file that people write for an agent today does one of the two. We proved that there is no third.
+Now take a prohibition: *Never read the folder `secrets`.* A person can write it as a sentence into `AGENTS.md`, or as a permission into a settings file. Here the usual view sees hardly any difference. Both are called rules. In one agent a *rule* is even a text that the model reads, and in another it is a limit on commands ([study 002](../002-what-are-the-parts/)). Of 779 public projects, 279 wrote a prohibition as a text, and only 20 of these also had a control in a shared settings file ([study 014](../014-how-does-it-reach-everyone/)). Yet what one can observe is not the same at all. The sentence is something that the model may follow or not. With the permission, it doesn't matter what the model wants.
 
-This has consequences that everybody can use. A model can't know what you decided and didn't say, however clever it is. So write down what only you know, and leave out what a good engineer would guess. A text is a wish, and a control is a wall. So what must never happen belongs into a control. And a text only helps if it reaches the model, which it often doesn't.
+So the usual view sees five things where there is one, and one thing where there are two. Examples of this kind, and our failure to find a single exception among the 1,016 files and fields that two makers document [1, 2], suggest that the kind of a file isn't a property of configuration at all. They suggest that only two things count: what the model receives, and what becomes of its answer. We raise this conjecture to two assumptions.
 
-**Table 1.** The questions of this paper, and the short answers.
+1. *A model knows only what it receives.* What is written elsewhere has no influence on its answer.
+2. *An answer does nothing by itself.* What comes of it is decided outside the model.
 
-| Question | Short answer | Where |
-|---|---|---|
-| What is agent configuration? | Two functions: what goes into the model, and what comes of its answer | Section 2 |
-| Is there anything deeper than guidance and controls? | Not that anybody could observe. The bit is their smallest part, and one loop holds them together | Sections 2, 5 |
-| Is context a part of it? | No. Context is what the guidance makes of the history at each step. Priming is the first context | Section 3 |
-| Is there an equation? | $P = 2^{-m}$. The best chance halves with every bit that is missing | Section 4 |
-| Is machine code the bottom? | No, one bit is. Machine code is a way to carry it out | Section 5 |
-| What about many agents? | Together they are one agent. Nothing new appears | Section 5 |
-| How many configurations are there? | We know the exact number. Almost none of them can be written down | Section 5 |
-| What can be promised? | That something never happens, if it can always be refused. Not that a task gets done | Section 6 |
-| Can one form replace all the files? | Yes: guidance and control, *when* and *on*, and five words | Sections 7, 8 |
-| Is a new file format needed? | No. TOML does it, with a last line that shows a cut | Section 9 |
-| Is a compiler needed? | No. A reader, a small program that follows the items, and a translator where an agent has no place for one | Section 9 |
-| Can we use it today? | In part. No agent reads the form by itself yet | Sections 8, 9 |
-| Does configuration arrive? | Not in about one of four projects with two agents, and mostly nobody is told | Sections 11 to 16 |
-| What will be left when models are better? | What only you know. It costs the same as on the first day when it is missing | Section 17 |
+Both are nearly obvious. Together they are enough for a simple theory of agent configuration, which holds for every model, also for one that nobody has built. The many kinds of files will turn out to be superfluous in it, because nothing in the theory needs them and no observation could show them.
 
-**How to read this paper.** This page and the table are the short form. Parts I to IV are the paper, about as long as other papers. Part V prints each of our 26 studies in full, so that every number can be followed to its origin. Each study opens with its question and its answer, and one can stop there. Part VI has the rules that we wrote down before we measured, and Part VII has every proof. Appendix A lists every question that was asked on the way, with its answer.
+The first part develops the theory. It arrives at a limit that no agent can pass, however clever it is, and at what can be promised and what can't. The second part looks for the simplest form in which a person can write all of this down. The third compares the theory with experience, and asks whether what is written reaches the agent at all. The fourth says what follows. The mathematics is elementary, and its ingredients are known. What we claim is its use.
 
-# Part I. What configuration is
+# Part I. The theory
 
-## 1. Introduction
+## 1. What we mean by a property
 
-Whoever wants a coding agent to work in a certain way has many places to write it down. There are files with instructions, rules for some folders, skills, commands, hooks, permissions, a sandbox, tool servers, subagents, plugins and settings. Every maker has its own list, and the lists grow. The documentation of Claude Code names 407 kinds of files and fields [1], and that of Codex 609 [2]. Each new idea gets a new file.
+If we want to say what a configuration is, we first have to be clear about what such a statement means. The files of two projects can look very different and still have the same effect. So it isn't enough to look at files.
 
-It is easy to believe that this variety is in the nature of the thing. This paper shows that it isn't. We take one step back and ask what a configuration can do at all. The question has an exact answer, and it is small.
+All our statements about a configuration are, in the end, statements about what somebody could observe. If I say, for instance, "This project has a rule against reading secrets", I mean something like this: "There is a moment at which the agent asks to read that folder and doesn't get it." If no such moment could ever come, with any model, the statement would mean nothing.
 
-The answer only helps if a configuration reaches the agent. A team keeps its rules in `AGENTS.md`, an open format that many agents read [3]. One developer adds a `CLAUDE.md` with two lines about their own setup. From then on, Claude Code reads the two lines and no longer reads `AGENTS.md`. It gives no warning. The rules are still in the project, still reviewed and still kept up to date. They are written, but not read.
+What one can observe of an agent is its *run*: the list of everything that happened, in order. With this we can say what we mean.
 
-Files like these are now common. Studies have described their content [4, 5, 6], the mechanisms around them [7], their mistakes [8] and how they age [9]. Others have measured whether they help [10, 11] and whether models follow them [12, 13]. We add the two questions that lie below: what is a configuration, and does it arrive?
+> *A property of a configuration is what can make a difference to some run with some model. Two configurations that give the same runs with every model are the same configuration, whatever their files look like.*
 
-We make these contributions:
+A *model* is whatever answers. We assume nothing else about it. It can be better than any that we know, it can be a person, and it needn't answer the same way twice.
 
-- a proof that a configuration has exactly two properties that can be observed, and that every *harness*, the program around a model [14], is one loop with two functions (Section 2);
-- a line between configuration, context, memory and the world, as the ground for later work on contexts and on enforcement (Section 3);
-- a limit, $P = 2^{-m}$, on what any agent can achieve when part of its configuration is missing, proved and then tested on three models (Sections 4 and 15);
-- the scale of configuration from one bit to any number of agents, the number of configurations that exist, and what can and can't be promised (Sections 5 and 6);
-- one form for everything that people write today, tested on all 1,016 documented files and fields of two agents from different makers, and a file for it, chosen among 877 formats (Sections 7 to 9);
-- the first measurement, to our knowledge, of how often the instructions of real projects fail to reach two widely used agents, and a method that finds the loss without a model (Sections 11 to 16);
-- a measurement of which configuration gets old when models improve, over five versions (Section 17).
+Physics has decided such questions in this way before. It gave up the idea of absolute rest, because no experiment could show it [3].
 
-The mathematics is elementary, and its ingredients are known. We claim its use: it says what agent configuration is, and it says so for agents that don't exist yet.
+## 2. The loop and its two functions
 
-## 2. Two properties and no more
+Let $h$ be what happened so far. By the first assumption, the model's answer depends only on what it receives. So something has to make this out of what happened so far. We call it $g$, and the answer $o$:
 
-**What a property is.** The files of two projects can look very different and still have the same effect. So we don't start from files. We call something a property of a configuration if it can make a difference to something that one can observe. What one can observe of an agent is its *run*: the list of everything that happened.
+$$o = \mathit{model}\bigl(\,g(h)\,\bigr).$$
 
-**The loop.** Let $h$ be what happened so far. An agent repeats one step:
+By the second assumption, the answer does nothing by itself. So something has to decide what comes of it. We call this $c$. What comes of an answer is one more event, and the list grows by it:
 
-$$o = \mathit{model}\bigl(\,g(h)\,\bigr), \qquad h' = h + c(h,\,o).$$
+$$h' = h + c(h,\,o).$$
 
-The function $g$ makes the model's input from what happened so far. The input is all that the model gets, its text and its settings. The choice between several models is such a setting. The model gives an answer $o$. The function $c$ says what comes of that answer, which is one more event. We call $g$ the *guidance* and $c$ the *controls* (Figure 1).
+Then the same step begins again with $h'$, and so on until the work is done (Figure 1). What the model receives is its text and its settings, and the choice between several models is such a setting. We call $g$ the *guidance* and $c$ the *controls*.
 
 ![**Figure 1.** Every harness is this loop. A person can configure the two blue boxes and nothing else. The words below them are what makers call the parts today.](figures/loop-wide.svg)
 
 **Theorem 1 (nothing else can be observed).** Two configurations with the same $g$ and the same $c$, wherever a run can come, give the same run with every model. The other way round, if no model can tell two configurations apart, then every answer has the same consequence in both, and the same goes in wherever the answer matters.
 
-A *model* is whatever answers. We assume nothing about it. It can be better than any we know, it can be a person, and it needn't answer the same way twice.
+One might object that a real program around a model, a *harness* [4], has more than this: files, a memory, tools, helpers, a state that no list shows. But a state is only a summary of the past. If every answer and what came of it are written down, the state can be worked out from them. This leads to the next theorem.
 
 **Theorem 2 (one loop is enough).** Take any program around a model. It may have a state of any kind, such as files, a memory, tools, subagents and the outside world, and any rule for moving on. Then there are two functions $g$ and $c$ with which the loop gives the same run, with every model.
 
-The idea of the proof is that a state is nothing but a summary of the past. If every answer and what came of it are written down, the state can be worked out from them. So a harness needs no other memory than its history. That a machine is known by its behaviour is an old insight about automata [15]. We checked both theorems, and all others in this paper, with the proof assistant Lean 4 [16]. Appendix B lists them.
+That a machine is known by its behaviour is an old insight about automata [5]. We checked both theorems, and all others in this paper, with the proof assistant Lean 4 [6]. Appendix B lists them.
 
-**What follows.** The names, the formats and the places of configuration files aren't properties. A rule, a skill and a command are all texts that go in, and they differ only in the moment. A permission, a hook and a sandbox are all decisions about an action, and they differ only in who decides. In Figure 1 there is no third box for a future invention, because there is no third place where it could act.
+The two examples of the introduction are now easy to understand. The five ways to write *We use pnpm here* are all in $g$, and they differ only in the moment at which the sentence goes in. The two ways to write the prohibition lie on different sides of the model: one is in $g$ and the other in $c$. A name such as *rule* or *skill* says nothing about this. And in Figure 1 there is no third box for a future invention, because there is no third place where it could act.
 
-**The names.** Our first study asked what people write for an agent and what to call it ([study 001](../001-what-is-it-called/)). *Agent configuration* is everything that a person or an organization writes, outside the model's weights and the harness's code, that changes what an agent reads, what it can do or what it may do. The [second study](../002-what-are-the-parts/) sorted the 19 kinds of mechanism that makers document. Each does one or more of nine things to the agent, and reaches it in one of five ways. The loop shows why all of them fit into two boxes.
+Our first study asked what people write for an agent and what to call it ([study 001](../001-what-is-it-called/)). *Agent configuration* is everything that a person or an organization writes, outside the model's weights and the harness's code, that changes what an agent reads, what it can do or what it may do. The [second study](../002-what-are-the-parts/) sorted the 19 kinds of mechanism that makers document. Each does one or more of nine things to the agent, and reaches it in one of five ways. The loop shows why all of them fit into two boxes.
 
-> **Result 1.** A configuration is two functions: what goes into the model, and what comes of its answer. Every harness, also one that nobody has written yet, is the same loop around them.
+> **Result 1.** *A configuration is two functions: what goes into the model, and what comes of its answer. Every harness, also one that nobody has written yet, is the same loop around them.*
 
 ## 3. Where configuration ends, and where context begins
 
 Let $g$ be the guidance and $h$ what happened so far. What the model gets at a step is $x = g(h)$. That is the *context*. So context isn't a third property. It is the value of the first one, new at every step.
 
-**Table 2.** The words that are often mixed up, and what each is in the loop.
+**Table 1.** The words that are often mixed up, and what each is in the loop.
 
 | Word | In the loop | Does it change in a run? |
 |---|---|---|
@@ -100,7 +80,7 @@ Let $g$ be the guidance and $h$ what happened so far. What the model gets at a s
 | Memory | history that a later run gets | between runs |
 | Prompt, task | an event in $h$, made by a person | |
 
-A survey of more than a thousand papers on *context engineering* writes the context as a function of instructions, knowledge, tools, memory, state and question, and calls it the task to find the best functions [17]. Its function is our $g$. The instructions and the tools are inside $g$, and memory, state and question are in $h$. People who *prime* a context with a project's knowledge before the work begins [18] choose the first value of $g$.
+A survey of more than a thousand papers on *context engineering* writes the context as a function of instructions, knowledge, tools, memory, state and question, and calls it the task to find the best functions [7]. Its function is our $g$. The instructions and the tools are inside $g$, and memory, state and question are in $h$. People who *prime* a context with a project's knowledge before the work begins [8] choose the first value of $g$.
 
 **Everything around an agent is in one of four places:** the configuration, the model, the history or the world. To find the place, ask four questions about a thing:
 
@@ -121,17 +101,25 @@ This gives the subjects that come after this paper their ground. *Context engine
 
 ## 4. What a configuration is worth
 
-What a configuration says matters only as far as the model couldn't have known it. That can be counted.
+We now ask what it is worth to have something written down. Imagine a person who chooses left or right by tossing a coin, and tells nobody. The cleverest agent there can be is right half of the time. With two coins, it is right a quarter of the time. Its ability doesn't matter, because the answer isn't there. Many decisions in a project are of this kind: a naming convention, a choice of library, a folder that must stay untouched.
 
-Imagine a person who chooses left or right by tossing a coin, and tells nobody. The cleverest agent there can be is right half of the time. With two coins, it is right a quarter of the time. Its ability doesn't matter, because the answer isn't there. Many project decisions are of this kind: a naming convention, a choice of library, a folder that must stay untouched. Let such a decision have $2^k$ equally likely options, given the task and everything that the model knows. Let what the agent receives distinguish $2^r$ groups of them. Then $m = k - r$ bits are missing, and
+Let such a decision have $2^k$ options that are equally likely, given the task and everything that the model knows. Each option asks for a different result. Let what the agent receives sort them into $2^r$ groups that it can tell apart. Inside a group it receives the same for every option. By the first assumption, it then acts in the same way for all of them, and this can be right for one of them at most. So of the $2^k$ cases at most $2^r$ come out right:
 
-$$P \;=\; 2^{-m}$$
+$$P \;=\; \frac{2^r}{2^k} \;=\; 2^{-(k-r)}.$$
 
-is the best chance, over all agents, of the wanted result.
+An agent that leaves something to chance does no better, because an average is never above its best case. If we write $m = k - r$ for the bits that are missing, we have
+
+$$P \;=\; 2^{-m}.$$
+
+> *If $m$ bits of a decision are missing from what an agent receives, it gets this decision right at most with the chance $2^{-m}$.*
+
+What kind of model it is made no difference in this derivation. So we are led to a more general conclusion:
+
+> *The worth of a configuration is measured by what the agent couldn't have known without it.*
 
 **Theorem 4 (the limit).** No agent is right more often than $P$, and some agent reaches it. A later step raises it only if it knows more about the decision than the agent received. With $n$ tries it rises at most $n$ times.
 
-This is the guessing probability of information theory [19]. If the options aren't equally likely, $m$ is the conditional min-entropy. We don't claim the mathematics. We claim that it is a good measure of a configuration, for three reasons. It says what is worth writing: only what the model couldn't have worked out. It holds for agents that don't exist yet, because it assumes nothing about them. And it makes a prediction that can be tested, which Section 15 does.
+The limit is known in information theory as the guessing probability [9]. If the options aren't equally likely, $m$ is the conditional min-entropy. We don't claim the mathematics. We claim that it is a good measure of a configuration, because it can be put to the test. One only has to make up decisions whose bits one can count, and ask. § 15 does this.
 
 **Three forces.** Text isn't the only way to give an agent a decision. A person can also write it into a control, as with a formatter that sets the quotes. And the agent can find it out while it works, from a file, from a refusal or by asking. The same law counts all three.
 
@@ -147,7 +135,7 @@ How small can a configuration get, and how large? We took one rule, *never read 
 
 ![**Figure 2.** The same two functions at every size. The numbers are of one rule on one computer, of 782 public projects, and of a context of a million tokens.](figures/scales-wide.svg)
 
-**Down.** As a sentence the rule has 9 tokens. A model with $10^{11}$ parameters does about $1.8 \times 10^{12}$ operations to read them, at two for each parameter and token [20]. As a control it is a comparison of texts. Compiled, it took our processor 223 instructions and 5.9 nanoseconds to refuse the file. That is eight billion times less. The makers don't publish the size of their models, so the number of parameters is our assumption. With a hundredth of it, the factor is still 80 million.
+**Down.** As a sentence the rule has 9 tokens. A model with $10^{11}$ parameters does about $1.8 \times 10^{12}$ operations to read them, at two for each parameter and token [10]. As a control it is a comparison of texts. Compiled, it took our processor 223 instructions and 5.9 nanoseconds to refuse the file. That is eight billion times less. The makers don't publish the size of their models, so the number of parameters is our assumption. With a hundredth of it, the factor is still 80 million.
 
 The smallest control there is has five instructions, and only one of them compares:
 
@@ -161,7 +149,7 @@ ret
 
 **Theorem 7 (the bottom).** Two configurations differ exactly when they differ at one place: another input at one moment, or another outcome for one answer at one moment. For a rule that permits or refuses, this is one bit.
 
-So the bottom is a bit, and not machine code. Below machine code there are transistors and electrons. They change what a decision costs, and not what it is. The physical cost has a floor of its own. To erase one bit takes at least $2.9 \times 10^{-21}$ joules at room temperature [21], which has been measured [22].
+So the bottom is a bit, and not machine code. Below machine code there are transistors and electrons. They change what a decision costs, and not what it is. The physical cost has a floor of its own. To erase one bit takes at least $2.9 \times 10^{-21}$ joules at room temperature [11], which has been measured [12].
 
 **How many are there?** Let a model have $O$ possible answers, and let a run have $n$ steps. The model is asked at $T = 1 + O + \dots + O^{n-1}$ different points. At each, the guidance picks one of $X$ inputs, and the controls pick one of $S$ outcomes for every answer.
 
@@ -171,11 +159,11 @@ $$X^{T} \cdot S^{\,O \cdot T}$$
 
 configurations. A file of $b$ bits says at most $2^{b}$ of them, in every format.
 
-We also built every configuration for six small cases, ran every model on each and counted those that differ in some run. The count was the formula each time, 1,728 in the largest. With real sizes the number can't be pictured. For a context of a million tokens, answers of 100 tokens and ten steps, the number of bits that it takes to *name* one configuration has 5,305 digits itself. Nearly all of them can never be written down. And what can be written is still more than enough: a file of 50 bytes has more possible contents than the observable universe can have made operations since it began, about $10^{120}$ [23].
+We also built every configuration for six small cases, ran every model on each and counted those that differ in some run. The count was the formula each time, 1,728 in the largest. With real sizes the number can't be pictured. For a context of a million tokens, answers of 100 tokens and ten steps, the number of bits that it takes to *name* one configuration has 5,305 digits itself. Nearly all of them can never be written down. And what can be written is still more than enough: a file of 50 bytes has more possible contents than the observable universe can have made operations since it began, about $10^{120}$ [13].
 
 So the use cases of agents aren't a list that somebody can complete. There are as many as people can describe. What we can give is the line around them, in the next section.
 
-**How much fits?** In our 782 public projects the largest instruction file had 7,047 characters at the median, which compress to 25,424 bits. A context of a million tokens holds at most 17.6 million bits, about 700 times as much. To erase it all would cost at least $5 \times 10^{-14}$ joules. One median text prompt of a large service takes 864 joules [24], which is $10^{16}$ times more. At the pace of recent years, with a doubling of efficiency every 2.29 years [25], computers would need about 123 years to get there. So physics doesn't limit what a configuration can hold, for a very long time. One physical cost stays. When an agent has to ask, the question must travel, and to the other side of the Earth and back takes at least 133 milliseconds. What it was told, or what a control enforces, needs no question.
+**How much fits?** In our 782 public projects the largest instruction file had 7,047 characters at the median, which compress to 25,424 bits. A context of a million tokens holds at most 17.6 million bits, about 700 times as much. To erase it all would cost at least $5 \times 10^{-14}$ joules. One median text prompt of a large service takes 864 joules [14], which is $10^{16}$ times more. At the pace of recent years, with a doubling of efficiency every 2.29 years [15], computers would need about 123 years to get there. So physics doesn't limit what a configuration can hold, for a very long time. One physical cost stays. When an agent has to ask, the question must travel, and to the other side of the Earth and back takes at least 133 milliseconds. What it was told, or what a control enforces, needs no question.
 
 **Out.** Many agents can work side by side, call one another and answer to other agents. Is that something new?
 
@@ -189,7 +177,7 @@ So everything in this paper that holds for one agent holds for a team of them, f
 
 **Theorem 10 (what never happens).** If from every good moment there is an outcome that keeps it good, there are controls that keep every run good, with every model and every guidance. If some good moment has no such outcome, no controls can do it from there.
 
-A refusal is nearly always such an outcome. So *this never happens* can be promised for everything that the agent itself would have to do. For programs this is known: a monitor that watches what a program did can enforce exactly the so-called safety properties [26].
+A refusal is nearly always such an outcome. So *this never happens* can be promised for everything that the agent itself would have to do. For programs this is known: a monitor that watches what a program did can enforce exactly the so-called safety properties [16].
 
 **Theorem 11 (what can't be promised).** If at every moment there is an answer that doesn't finish the task, there is a model that never finishes it, whatever the configuration.
 
@@ -197,7 +185,7 @@ A configuration can make success likely. It can't guarantee it for every model.
 
 People wish for more than these two. We collected what the best configuration would do for somebody and asked which wishes can come true at all ([study 019](../019-what-is-possible/)). One elementary law answers most of them: something can be recovered exactly when what was kept still tells the cases apart.
 
-**Table 3.** What people may want of a configuration, and whether it is possible.
+**Table 2.** What people may want of a configuration, and whether it is possible.
 
 | Wish | Possible? |
 |---|---|
@@ -212,11 +200,11 @@ People wish for more than these two. We collected what the best configuration wo
 | To leave out what isn't needed | For the changes that one names first |
 | To keep a tool simple | It has to keep three things: what was meant, what arrived and what was there before |
 | A form that can say everything | No form can (Theorem 13). An item can name a program for the rest |
-| To know what a program in a rule does without running it | Not in general [27]. So a program is the way out, and not the usual way |
+| To know what a program in a rule does without running it | Not in general [17]. So a program is the way out, and not the usual way |
 
 Two limits lie around the configuration and not in it. An agent can only do what its tools can do. And a control only covers what goes through the loop: if somebody else deletes the file, no rule of the agent helps.
 
-# Part II. One form for everything
+# Part II. The form
 
 ## 7. One form for everything
 
@@ -226,7 +214,7 @@ If all configuration is two functions of the past, one form can hold it. An *ite
 - `on`: which action, and whose? Without this part, the item acts before the model answers.
 - `then`: one of five words.
 
-**Table 4.** The five words, and what each does in the two places.
+**Table 3.** The five words, and what each does in the two places.
 
 | Word | Before the model answers | On an action |
 |---|---|---|
@@ -236,9 +224,9 @@ If all configuration is two functions of the past, one form can hold it. An *ite
 | `perform` | a program runs now | a program performs it |
 | `decide` | does the loop go on? | does it happen? allow, ask or deny |
 
-A project, a plugin, a company and a person each have a list of items, called a *layer*. A configuration is a list of layers, the highest rank first. Table 5 shows how today's parts look in it. No list of single actions can say the last row, because it looks back.
+A project, a plugin, a company and a person each have a list of items, called a *layer*. A configuration is a list of layers, the highest rank first. Table 4 shows how today's parts look in it. No list of single actions can say the last row, because it looks back.
 
-**Table 5.** What people write today, as items.
+**Table 4.** What people write today, as items.
 
 | Today | when | on | then |
 |---|---|---|---|
@@ -251,7 +239,7 @@ A project, a plugin, a company and a person each have a list of items, called a 
 | a step limit | after many events | | `decide` deny |
 | a rule that looks back | after reading `customers/*` | send | `decide` ask |
 
-In a file, it looks like this. `[[guidance]]` and `[[control]]` name the half, `when` and `then` are left out because their words can't be confused, and the last line shows that nothing was cut off (Section 9):
+In a file, it looks like this. `[[guidance]]` and `[[control]]` name the half, `when` and `then` are left out because their words can't be confused, and the last line shows that nothing was cut off (§ 9):
 
 ```toml
 [[guidance]]
@@ -299,9 +287,9 @@ A form is easy to praise and hard to test, so we looked for a field that doesn't
 
 Our first version of the form failed. Of the 221 fields of Claude Code that change the agent, 43 couldn't be said. There were only three reasons: rules about somebody other than the model, things that start by themselves, and changes of what goes in. After the repair the form had five words where it had six before.
 
-Then we kept its parts and words fixed and turned to Codex, which another company makes. **All 328 of its fields that change the agent fit, and no part or word was added** (Table 6). We did correct one condition in that time: `just` had missed what the harness itself does. A review found it, and no field of Codex had asked for it. Four things looked as if they needed something new: a second model that approves actions, a token budget with a reminder, a goal that keeps the agent going, and a command in the background. Each of them runs in our tests with the same words.
+Then we kept its parts and words fixed and turned to Codex, which another company makes. **All 328 of its fields that change the agent fit, and no part or word was added** (Table 5). We did correct one condition in that time: `just` had missed what the harness itself does. A review found it, and no field of Codex had asked for it. Four things looked as if they needed something new: a second model that approves actions, a token budget with a reminder, a goal that keeps the agent going, and a command in the background. Each of them runs in our tests with the same words.
 
-**Table 6.** The documented files and fields of two agents, read on 23 December 2026.
+**Table 5.** The documented files and fields of two agents, read on 23 December 2026.
 
 | | Claude Code | Codex | Both |
 |---|---:|---:|---:|
@@ -332,9 +320,9 @@ One detail shows why agents have to be tested and not only read about. Since ver
 
 The form says what an item means. It still has to be written down. We asked whether a file format exists that can hold it, or whether one has to be invented ([study 025](../025-which-file-holds-the-form/)).
 
-**All formats.** The list by which GitHub recognizes files has 869 languages [28]. We added eight configuration languages that it doesn't have and put all 877 through five questions (Table 7).
+**All formats.** The list by which GitHub recognizes files has 869 languages [18]. We added eight configuration languages that it doesn't have and put all 877 through five questions (Table 6).
 
-**Table 7.** Five questions, and how many formats leave at each.
+**Table 6.** Five questions, and how many formats leave at each.
 
 | Question | Leave here | For example |
 |---|---:|---|
@@ -347,9 +335,9 @@ The form says what an item means. It still has to be written down. We asked whet
 
 **What a slip does.** We wrote eight configurations in each format and made every small slip in them: a character deleted, doubled or swapped, a line deleted, doubled or moved, and the file cut at any place. Then we asked whether something was allowed now that had been refused before, without anybody noticing. In plain TOML, 55 of 10,470 slips did that. Most were cuts: the first half of a TOML file is a good TOML file, and the rules in the other half are gone. We proved that this is so in every format in which items can simply follow one another, and that a mark at the end shows every cut. With a last line, `[end]`, TOML had 1 such slip in 10,726, and the others were too close to tell apart. When the file also names its two halves, `[[guidance]]` and `[[control]]`, there was none in 10,290, because a rule that lost its `on` is seen.
 
-**Why TOML.** Of 1,300 real instruction texts, 1,297 fit into TOML and YAML without a changed character, 1,289 into KDL, 1,016 into Amazon Ion and 114 into JSON. YAML has another weakness. Of our eight files, written as people write YAML, five readers agree on none. TOML was described by Tom Preston-Werner in 2013 [29], and Codex uses it for its settings.
+**Why TOML.** Of 1,300 real instruction texts, 1,297 fit into TOML and YAML without a changed character, 1,289 into KDL, 1,016 into Amazon Ion and 114 into JSON. YAML has another weakness. Of our eight files, written as people write YAML, five readers agree on none. TOML was described by Tom Preston-Werner in 2013 [19], and Codex uses it for its settings.
 
-So the file is TOML 1.0, with the two halves and the last line. The texts themselves stay where they are, in Markdown. Three models wrote 121 of 123 items right in this file, after a page of explanation. An earlier benchmark had found that models write TOML badly [30]. These don't.
+So the file is TOML 1.0, with the two halves and the last line. The texts themselves stay where they are, in Markdown. Three models wrote 121 of 123 items right in this file, after a page of explanation. An earlier benchmark had found that models write TOML badly [20]. These don't.
 
 **Theorem 16 (the format is no matter).** A configuration can be moved from any format that can hold it to any other and back, and it is the same configuration. Sorting its items into two halves loses nothing either.
 
@@ -361,9 +349,13 @@ This answers which standard we pursue. It is the meaning: two halves, two questi
 
 > **Result 4.** No new file format is needed. What had to be found is the meaning, and TOML with one more line can hold it safely.
 
-# Part III. Does it arrive?
+# Part III. Comparison with experience
 
 ## 10. From a written file to an agent that acts
+
+Whether the theory helps anybody is a question that only experience can answer. A team keeps its rules in `AGENTS.md`, an open format that many agents read [21]. One developer adds a `CLAUDE.md` with two lines about their own setup. From then on, Claude Code reads the two lines and no longer reads `AGENTS.md`. It gives no warning. The rules are still in the project, still reviewed and still kept up to date. They are written, but not read.
+
+Files like these are now common. Studies have described their content [22, 23, 24], the mechanisms around them [25], their mistakes [26] and how they age [27]. Others have measured whether they help [28, 29] and whether models follow them [30, 31]. We ask what comes before all of this: does the text arrive?
 
 The loop has a step that is easy to overlook. The guidance has to reach the model, and the program around it decides whether it does. For one step of work on a task $t$ with the configuration $c$ we write
 
@@ -395,7 +387,7 @@ Does it arrive in practice? We ask five questions:
 - **RQ4.** Does the loss matter, and do people report it?
 - **RQ5.** Can it be detected without asking a model?
 
-**Table 8.** The data behind each question. All were collected in December 2026.
+**Table 7.** The data behind each question. All were collected in December 2026.
 
 | Question | Unit | Size | How it was measured |
 |---|---|---|---|
@@ -415,15 +407,15 @@ Does it arrive in practice? We ask five questions:
 
 **Reading what is sent.** For each project we made a folder with only its instruction files and started both agents there. Claude Code sent its request to a server on our own computer instead of the maker's. Codex printed the input that it would send. No model was asked, no account was used, and nothing else from the projects was copied, so none of their code or settings could run. A file *arrives whole* if at least 95% of its lines and its last line are in the input, whether they come from that file or from a copy of it. If fewer than 10% of the lines that no other file has are in the input, it doesn't arrive. Anything between arrives in part. The names of the projects stay private.
 
-**Statistics.** Shares carry 95% Wilson intervals [31]. For the reports, each tracker has the same weight and the intervals come from resampling.
+**Statistics.** Shares carry 95% Wilson intervals [32]. For the reports, each tracker has the same weight and the intervals come from resampling.
 
 ## 12. What agents say they read
 
 ![**Figure 4.** What 27 agents document about files that were made for another agent. *Copies it once* means that a command brings the content over, and later changes don't follow.](figures/reads.svg)
 
-Figure 4 shows eight kinds of configuration. Two are close to shared by all: 21 of 27 agents read `AGENTS.md` and five more read it with limits, and 24 read the Agent Skills format as written [32]. Everything else splits the panel. Seven agents read `CLAUDE.md` directly and eight with limits. No agent reads another's list of tool servers in place, and 13 can copy it. For hooks, the documentation of 15 agents doesn't say.
+Figure 4 shows eight kinds of configuration. Two are close to shared by all: 21 of 27 agents read `AGENTS.md` and five more read it with limits, and 24 read the Agent Skills format as written [33]. Everything else splits the panel. Seven agents read `CLAUDE.md` directly and eight with limits. No agent reads another's list of tool servers in place, and 13 can copy it. For hooks, the documentation of 15 agents doesn't say.
 
-*With limits* hides the cases that matter most here. Claude Code reads `AGENTS.md` only if the project and the folders above it have no `CLAUDE.md` [33]. Codex stops after 32 KiB of project instructions unless the user raises the limit [34]. Both rules are documented. Neither is visible from the project.
+*With limits* hides the cases that matter most here. Claude Code reads `AGENTS.md` only if the project and the folders above it have no `CLAUDE.md` [34]. Codex stops after 32 KiB of project instructions unless the user raises the limit [35]. Both rules are documented. Neither is visible from the project.
 
 > **Result 5.** The formats are shared, but the reading rules aren't. 26 of 27 agents read `AGENTS.md`, and they differ in when they read it and how much.
 
@@ -451,7 +443,7 @@ Made-up projects show what can happen. To see what does happen, we started Claud
 
 **Never looked for.** 82 of 738 projects (11.1%) have only a `CLAUDE.md`. Codex receives none of it. In the other direction we found no such case: Claude Code received at least part of the instructions in all 738 projects.
 
-**Table 9.** The three losses by sample: the percentage of projects, with its 95% interval.
+**Table 8.** The three losses by sample: the percentage of projects, with its 95% interval.
 
 | Loss | Popular | Ordinary | All |
 |---|---:|---:|---:|
@@ -460,7 +452,7 @@ Made-up projects show what can happen. To see what does happen, we started Claud
 | Never looked for | 8.1 (6.0–10.8) | 17.7 (13.4–23.2) | 11.1 (9.0–13.6) |
 | Any of the three | 21.5 (18.1–25.3) | 30.3 (24.7–36.5) | 24.3 (21.3–27.5) |
 
-Taken together, a team that uses both agents loses some of its instructions in 179 of 738 projects (24.3%). The three causes don't overlap in our sample. The first two are about as common in popular as in ordinary projects (Table 9). The third is more common in ordinary ones.
+Taken together, a team that uses both agents loses some of its instructions in 179 of 738 projects (24.3%). The three causes don't overlap in our sample. The first two are about as common in popular as in ordinary projects (Table 8). The third is more common in ordinary ones.
 
 **What the agents say.** We repeated each kind of loss in a made-up project and looked for a message. Codex reports a cut: it prints how many bytes of `AGENTS.md` it loaded and asks to shorten the file. For the other two kinds we found none. Claude Code doesn't mention an `AGENTS.md` that a `CLAUDE.md` hides, neither when run by a script nor on its screen, and its list of memory files shows only `CLAUDE.md`. Codex doesn't mention a `CLAUDE.md` that it passes over. These two kinds make up 151 of the 179 projects.
 
@@ -470,11 +462,11 @@ Not every loss is a mistake. A project may be written for one agent on purpose, 
 
 ## 15. Does it matter?
 
-**The limit, measured.** Do real agents reach the limit of Section 4, and does a better model pass it? We made up 64 modules per request, each with 16 possible names, and drew the right one at random. The project's instruction file left 1, 2, 4, 8 or all 16 names open, so 0 to 4 bits were missing. The task listed all names and asked for the right one. We asked Claude Haiku 5.5 and Claude Opus 5.6 in Claude Code, and GPT-6.3 Astra in Codex, all without tools.
+**The limit, measured.** Do real agents reach the limit of § 4, and does a better model pass it? We made up 64 modules per request, each with 16 possible names, and drew the right one at random. The project's instruction file left 1, 2, 4, 8 or all 16 names open, so 0 to 4 bits were missing. The task listed all names and asked for the right one. We asked Claude Haiku 5.5 and Claude Opus 5.6 in Claude Code, and GPT-6.3 Astra in Codex, all without tools.
 
 ![**Figure 7.** The share of right answers when 1 to 4 bits don't arrive, with 95% intervals for all three models together. The black steps are $P = 2^{-m}$. Each model gave 384 answers per point.](figures/limit.svg)
 
-The three models lie at the limit (Figure 7). Together they were right in 52.2% of the answers with one bit missing, 24.7% with two, 11.5% with three and 7.4% with four, where the limit is 50, 25, 12.5 and 6.25%. With nothing missing they made no error in 384 answers. The strongest model wasn't better than the smallest. When the complete file was written but hidden by another file, as in Section 14, the models were right in 21 of 384 answers. That is the result of having written nothing.
+The three models lie at the limit (Figure 7). Together they were right in 52.2% of the answers with one bit missing, 24.7% with two, 11.5% with three and 7.4% with four, where the limit is 50, 25, 12.5 and 6.25%. With nothing missing they made no error in 384 answers. The strongest model wasn't better than the smallest. When the complete file was written but hidden by another file, as in § 14, the models were right in 21 of 384 answers. That is the result of having written nothing.
 
 These numbers come from a repetition. In a first run of 128 answers per point, two of 12 intervals missed the limit, one above and one below, and our registered rule allowed for one. We registered a repetition with new names and a rule that allows for 12 comparisons, and let it decide. All 12 intervals then contained the limit.
 
@@ -482,9 +474,9 @@ These numbers come from a repetition. In a first run of 128 answers per point, t
 
 **Bits in real instructions.** The names above are made up. What does a real instruction hold? From the files of our 782 projects we took 694 decisions with a closed choice, such as the package manager, the indentation or the line length. We hid the text and asked two models to guess it ([study 022](../022-how-many-bits-does-an-instruction-hold/)). With the project's name and the names in its top folder, Opus 5.6 was right in 92.2% and Astra in 87.3%. So 0.12 and 0.20 bits were left for the text to say, on average. Most such lines repeat what the model would have guessed. The few that it gets wrong are the ones worth writing, and those that must arrive. That may be one reason why a loss goes unnoticed. Open decisions, such as a design, have no list of choices, and we couldn't count their bits.
 
-**A software task.** Two studies found that instruction files don't generally raise the share of solved tasks [10, 11]. The limit offers a reason: a file that repeats what a model can find in the code adds no bits. It also says when a file should help, namely when it states a convention that nobody can guess. We tested such a rule. From SWE-bench Verified [35] we took 92 issues in nine projects. The answer to each had to use one of two formats, one bit, and the task named both without saying which one the project accepts. In one condition a sentence in the project's `AGENTS.md` gave the answer. In the other the file was empty. The agent was Codex CLI 0.177.4 with GPT-6.3 Astra and no tools. An interruption of the computer left 86 complete pairs.
+**A software task.** Two studies found that instruction files don't generally raise the share of solved tasks [28, 29]. The limit offers a reason: a file that repeats what a model can find in the code adds no bits. It also says when a file should help, namely when it states a convention that nobody can guess. We tested such a rule. From SWE-bench Verified [36] we took 92 issues in nine projects. The answer to each had to use one of two formats, one bit, and the task named both without saying which one the project accepts. In one condition a sentence in the project's `AGENTS.md` gave the answer. In the other the file was empty. The agent was Codex CLI 0.177.4 with GPT-6.3 Astra and no tools. An interruption of the computer left 86 complete pairs.
 
-**Table 10.** The effect of one delivered sentence, out of 86 paired tasks.
+**Table 9.** The effect of one delivered sentence, out of 86 paired tasks.
 
 | Outcome | With it | Without | Only with | Only without |
 |---|---:|---:|---:|---:|
@@ -492,7 +484,7 @@ These numbers come from a repetition. In a first run of 128 answers per point, t
 | Passes the tests | 68 | 67 | 3 | 2 |
 | Both: accepted | 68 | 30 | 40 | 2 |
 
-The quality of the code was the same: 68 and 67 changes passed the tests (Table 10). What changed was how many could be accepted, from 30 to 68. Without the sentence the format was right in 40 of 86 cases (46.5%), near the 50% that the limit allows. In 24 of the 40 tasks won, the edit itself was identical. The convention is artificial and the size of the effect follows from its design. The experiment shows a mechanism and not how often it occurs. If a project depends on a fact that a model can't guess, a file that doesn't arrive costs as much as one that was never written.
+The quality of the code was the same: 68 and 67 changes passed the tests (Table 9). What changed was how many could be accepted, from 30 to 68. Without the sentence the format was right in 40 of 86 cases (46.5%), near the 50% that the limit allows. In 24 of the 40 tasks won, the edit itself was identical. The convention is artificial and the size of the effect follows from its design. The experiment shows a mechanism and not how often it occurs. If a project depends on a fact that a model can't guess, a file that doesn't arrive costs as much as one that was never written.
 
 ![**Figure 8.** What 87 reports about configuration are about, with 95% intervals. Problems of arrival, or of knowing what is in effect, are in blue. The number of reports is on the right.](figures/reports.svg)
 
@@ -504,7 +496,7 @@ The quality of the code was the same: 68 and 67 changes passed the tests (Table 
 
 By Theorem 18, a check needs to know the agent. We built one from the documentation: `gal scan` reads a project and says, for each agent, which files arrive whole, in part or not at all. It applies each agent's rules for names, order, imports, links and limits, and never asks a model.
 
-**Documentation wasn't enough.** We first compared the program with the two real agents on 17 made-up projects. It was wrong in 6 of 30 answers. One cause was the rule from Section 1: Claude Code 2.1.357 also skips `AGENTS.md` when a `CLAUDE.md` lies in a folder *above* the project. After the corrections all 42 answers of a larger set agreed.
+**Documentation wasn't enough.** We first compared the program with the two real agents on 17 made-up projects. It was wrong in 6 of 30 answers. One cause was the rule from § 10: Claude Code 2.1.357 also skips `AGENTS.md` when a `CLAUDE.md` lies in a folder *above* the project. After the corrections all 42 answers of a larger set agreed.
 
 **Real projects.** On the 782 projects, the program and the agents agree in 1,719 of 1,728 cases (99.5%). This isn't an independent test, because the same projects showed us further errors: 17 answers differed before the last corrections. In eight of the nine that remain, a few lines occur in two files, and the program and our measure disagree on *in part* and *not at all*. In the last, `AGENTS.md` is almost completely repeated in `CLAUDE.md`.
 
@@ -518,7 +510,7 @@ By Theorem 18, a check needs to know the agent. We built one from the documentat
 
 ## 17. What gets old
 
-Models get better. Will there be anything left to configure? With $m$ bits of a decision missing, no agent gets it right more often than $2^{-m}$ (Section 4). A better model can change this in one way only: it already knows some of the bits.
+Models get better. Will there be anything left to configure? With $m$ bits of a decision missing, no agent gets it right more often than $2^{-m}$ (§ 4). A better model can change this in one way only: it already knows some of the bits.
 
 We measured how fast that happens. From public projects we took 694 decisions that their instruction files record, each a closed choice such as the package manager. Five versions of Claude Opus had to choose, from the project's name, its main language and the names of the files in its top folder. Then they chose between made-up options with two bits missing. Figure 10 shows both.
 
@@ -538,7 +530,7 @@ So guidance has two kinds of content. The first is what a good engineer would do
 
 **For researchers.** A study that finds no effect of an instruction file can have three explanations: the text wasn't there, it told the model nothing new, or the model ignored it. Reporting the agent's version and a check of the input settles the first. Asking the same questions without the file measures the second. The same holds for counting files in repositories. A file in a repository is evidence that somebody wrote it, and not that an agent read it.
 
-**When models get better.** A better model needs fewer bits, because it can work out more (Section 17). It never needs none, as long as people decide something freely. We therefore expect instruction files to become shorter and their arrival to matter more, since what remains in them is what can't be guessed.
+**When models get better.** A better model needs fewer bits, because it can work out more (§ 17). It never needs none, as long as people decide something freely. We therefore expect instruction files to become shorter and their arrival to matter more, since what remains in them is what can't be guessed.
 
 **For standards.** A shared format isn't enough for shared behaviour. What has to be shared is the meaning: two halves, two questions and five words, and the four rules behind Theorems 14 and 15. `AGENTS.md` succeeded as a name and a format. What is missing is the reading rule: which file wins, how files add up, what happens at the limit, and what is reported.
 
@@ -568,95 +560,129 @@ So guidance has two kinds of content. The first is what a good engineer would do
 
 **AI as a reader.** Two AI coders read the documentation, and an AI sorted the reports and wrote the comparison program. Agreement between the coders was moderate for some codes (Cohen's κ 0.695 for the codes behind Figure 4). Coders built on similar models can share an error.
 
-**Our interest.** We develop the program in Section 16. The faults in Figure 9 are our choice. The data and scripts are public so that others can choose differently.
+**Our interest.** We develop the program in § 16. The faults in Figure 9 are our choice. The data and scripts are public so that others can choose differently.
 
 ## 20. Related work
 
-De Macedo defines a harness by conditions that are necessary and sufficient, in words [14]. Barbaste and others read the source code of eleven harnesses, find seven parts that all share, and give a minimal one of 90 lines [36]. Our Theorem 2 says why such a small one can exist. Jia and others describe the context of agents formally, to compare designs [37]. Tirmazi and others prove what is lost when a context is shortened [38], which is one word of our form, `replace`. The loop of thinking and acting goes back to ReAct [39].
+De Macedo defines a harness by conditions that are necessary and sufficient, in words [4]. Barbaste and others read the source code of eleven harnesses, find seven parts that all share, and give a minimal one of 90 lines [37]. Our Theorem 2 says why such a small one can exist. Jia and others describe the context of agents formally, to compare designs [38]. Tirmazi and others prove what is lost when a context is shortened [39], which is one word of our form, `replace`. The loop of thinking and acting goes back to ReAct [40].
 
-The controls have an older theory. Schneider showed which security rules a monitor can enforce by watching what a program did so far [26]. Ligatti and others added monitors that can also suppress and insert actions [40]. Our `decide`, `replace` and `perform` do this to a model's actions, and `when` is the past that such a monitor keeps.
+The controls have an older theory. Schneider showed which security rules a monitor can enforce by watching what a program did so far [16]. Ligatti and others added monitors that can also suppress and insert actions [41]. Our `decide`, `replace` and `perform` do this to a model's actions, and `when` is the past that such a monitor keeps.
 
 Our own earlier draft of a standard ([study 007](../007-the-foundation/README.md)) had one kind of item for guidance and one for controls. The form of this paper keeps its effects, such as reading a file, and its layers, and needs one shape of item for both.
 
 We searched for a proof that all harnesses are one loop with two functions, and for a measurement of how the value of instructions changes between versions. We found neither. A search can miss things.
 
-**What instruction files contain.** Chatlatanagulchai et al. describe 2,303 files from 1,925 repositories [4] and earlier 253 `CLAUDE.md` files [5]. Mohsenimofidi et al. study adoption in 466 projects [6]. Galster et al. identify eight mechanisms in 2,853 repositories and describe `AGENTS.md` as a standard that works across tools [7]. We add that sharing the file name doesn't imply sharing the text that is received.
+**What instruction files contain.** Chatlatanagulchai et al. describe 2,303 files from 1,925 repositories [22] and earlier 253 `CLAUDE.md` files [23]. Mohsenimofidi et al. study adoption in 466 projects [24]. Galster et al. identify eight mechanisms in 2,853 repositories and describe `AGENTS.md` as a standard that works across tools [25]. We add that sharing the file name doesn't imply sharing the text that is received.
 
-**Whether they help and whether they are followed.** Gloaguen et al. find no general gain in solved tasks and over 20% higher cost [10]. Khatri finds no measurable change in correctness [11]. Voria et al. report that adherence splits between instructions that are always followed and some that never are [12]. McMillan finds no detectable effect of a file's size or structure on adherence [13]. Xu and Wu show that agents follow an outdated file against the code [41]. These studies concern the text once it is in the input. Ours concerns the step before.
+**Whether they help and whether they are followed.** Gloaguen et al. find no general gain in solved tasks and over 20% higher cost [28]. Khatri finds no measurable change in correctness [29]. Voria et al. report that adherence splits between instructions that are always followed and some that never are [30]. McMillan finds no detectable effect of a file's size or structure on adherence [31]. Xu and Wu show that agents follow an outdated file against the code [42]. These studies concern the text once it is in the input. Ours concerns the step before.
 
-**Quality of configuration.** Dos Santos et al. define six configuration smells [8], Treude and Baltes find outdated references in 23.0% of 356 repositories [9], and Kapner et al. scan 3,171 repositories for security exposures [42]. A file can pass all of these checks and still not be read.
+**Quality of configuration.** Dos Santos et al. define six configuration smells [26], Treude and Baltes find outdated references in 23.0% of 356 repositories [27], and Kapner et al. scan 3,171 repositories for security exposures [43]. A file can pass all of these checks and still not be read.
 
-**What agents send.** Closest to our method, Paixão et al. capture the first request of 1,886 releases of five agents to study the instructions that the *makers* add [43]. We capture it to study what becomes of the instructions that the *project* adds.
+**What agents send.** Closest to our method, Paixão et al. capture the first request of 1,886 releases of five agents to study the instructions that the *makers* add [44]. We capture it to study what becomes of the instructions that the *project* adds.
 
-**Configuration of other systems.** Misconfiguration has been studied for decades. Yin et al. analyze errors in commercial and open-source systems [44], and Xu et al. argue that systems should react to them visibly instead of blaming users [45]. Others study how many settings people can handle [46] and how configuration evolves [47]. Tang et al. describe how one company manages configuration as code, with review and tests before release [48]. Quessada-Vial proposes a reference model for governing the configuration of agents [49]. The silent loss that we describe is a case of what Xu et al. criticize, in a new kind of system.
+**Configuration of other systems.** Misconfiguration has been studied for decades. Yin et al. analyze errors in commercial and open-source systems [45], and Xu et al. argue that systems should react to them visibly instead of blaming users [46]. Others study how many settings people can handle [47] and how configuration evolves [48]. Tang et al. describe how one company manages configuration as code, with review and tests before release [49]. Quessada-Vial proposes a reference model for governing the configuration of agents [50]. The silent loss that we describe is a case of what Xu et al. criticize, in a new kind of system.
 
 **Languages for configuration.** CUE, Dhall, Jsonnet, Nix and Pkl can check or compute a configuration. They are programs, or need one to be read, which is why they left our list at the third question. What they check, such as types and limits, is useful beside our form. What none of them says is what an item means for an agent.
 
 ## 21. Conclusion
 
-A configuration has two properties. Everything that people write for an agent today, in more than a thousand files and fields, is one of two things: something that goes in, or something that decides what comes of the answer. This holds for one bit and for any number of agents. Makers will go on inventing names. The loop won't change, because there is no other place to act.
+We began with two assumptions: a model knows only what it receives, and its answer does nothing by itself. It followed that a configuration is two functions and nothing else, for one bit and for any number of agents. The many kinds of files, which seemed to belong to the thing, have dropped out of its description. Makers will go on inventing names. The loop won't change, because there is no other place to act.
 
 For people who write configuration, this means less work. Leave out what a good engineer would guess. Write down what only you know, because every missing bit halves the chance of getting what you wanted, and no better model makes up for it. Put what must never happen into a control, where it doesn't depend on the model. And before asking whether an agent obeys, ask what it received: in about one of four public projects, a team with two common agents works with less than what was written.
 
-## Data, code and use of AI
+Anybody can put the theory to the test, and there are two ways in which it can fail. Make up a decision, count its bits, tell an agent some of them, and ask. If an agent is right more often than $2^{-m}$ allows, beyond what chance explains, then one of our two assumptions is wrong. Or take any agent, and look for a documented field that changes what it does and that none of the five words can say. One such field is enough to show that our form is too small. The first hasn't happened to us. The second did, with the first version of the form (§ 8), and not since.
 
-This paper is the result of the research *The Physical Properties of Agent Configuration*, which has 26 studies, numbered 001 to 027. There is no study 013. It was a question about our own program, and study 017 answers it. All studies are printed in Part V. Their scripts, codebooks, counts and proofs are in the [public repository](../). Each study since 008 was registered before it was measured, and each since 014 comes with a script that checks its numbers. `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published. AI agents from two of the makers studied here wrote the code, collected the data and drafted this text under the direction of a person, who is responsible for it.
+## People, data and use of AI
+
+**People.** Shay Panuilov asked the questions, chose the direction and is responsible for this paper. AI agents, Claude by Anthropic and Codex by OpenAI, wrote the code, collected the data and drafted the text. Both companies make agents that are studied here.
+
+**Thanks.** This work stands on what others keep open. We thank the authors of Lean and Mathlib, with which the theorems were checked, and the maintainers of the public projects whose files we read.
+
+**Data.** This paper is the result of the research *The Physical Properties of Agent Configuration*, which has 26 studies, numbered 001 to 027. There is no study 013. It was a question about our own program, and study 017 answers it. All studies are printed in Part V, the rules that we wrote down before we measured in Part VI, and the proofs in Part VII. The scripts, codebooks and counts are in the [public repository](../). Each study since 008 was registered before it was measured, and each since 014 comes with a script that checks its numbers. `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published.
 
 ## References
 
 1. Anthropic. Claude Code documentation. [code.claude.com/docs](https://code.claude.com/docs/en/settings-reference), read 23 December 2026.
 2. OpenAI. Codex documentation. [learn.chatgpt.com/docs](https://learn.chatgpt.com/docs/config-file/config-reference), read 23 December 2026.
-3. AGENTS.md. An open format for guiding coding agents. [agents.md](https://agents.md), read December 2026.
-4. W. Chatlatanagulchai, H. Li, Y. Kashiwa, B. Reid, K. Thonglek, P. Leelaprute, A. Rungsawang, B. Manaskasemsak, B. Adams, A. E. Hassan and H. Iida. Agent READMEs: An empirical study of context files for agentic coding. [arXiv:2511.12884](https://arxiv.org/abs/2511.12884), 2025.
-5. W. Chatlatanagulchai, K. Thonglek, B. Reid, Y. Kashiwa, P. Leelaprute, A. Rungsawang, B. Manaskasemsak and H. Iida. On the use of agentic coding manifests: An empirical study of Claude Code. [arXiv:2509.14744](https://arxiv.org/abs/2509.14744), 2025.
-6. S. Mohsenimofidi, M. Galster, C. Treude and S. Baltes. Context engineering for AI agents in open-source software. [arXiv:2510.21413](https://arxiv.org/abs/2510.21413), 2025.
-7. M. Galster, S. Mohsenimofidi, J. L. Lulla, M. A. Abubakar, C. Treude and S. Baltes. Harness engineering for agentic AI coding tools: An exploratory study. [arXiv:2602.14690](https://arxiv.org/abs/2602.14690), 2026.
-8. H. V. F. dos Santos, V. Costa, J. E. Montandon, L. L. Silva and M. T. Valente. Configuration smells in AGENTS.md files: Common mistakes in configuring coding agents. [arXiv:2606.15828](https://arxiv.org/abs/2606.15828), 2026.
-9. C. Treude and S. Baltes. Context rot in AI-assisted software development: Repurposing documentation consistency for AI configuration artifacts. [arXiv:2606.09090](https://arxiv.org/abs/2606.09090), 2026.
-10. T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev and M. Vechev. Evaluating AGENTS.md: Are repository-level context files helpful for coding agents? [arXiv:2602.11988](https://arxiv.org/abs/2602.11988), 2026.
-11. P. Khatri. Do context files help coding agents? A two-agent ablation study on real repositories. [arXiv:2607.27250](https://arxiv.org/abs/2607.27250), 2026.
-12. G. Voria, Y. Kashiwa, G. Catolino and F. Palomba. Do they do as they are told? Investigating coding agents' adherence to explicit instructions in context files. [arXiv:2611.13709](https://arxiv.org/abs/2611.13709), 2026.
-13. D. McMillan. Instruction adherence in coding agent configuration files: A factorial study of four file-structure variables. [arXiv:2605.10039](https://arxiv.org/abs/2605.10039), 2026.
-14. S. Oliveira de Macedo. What makes a harness a harness: Necessary and sufficient conditions for an agent harness. [arXiv:2606.10106](https://arxiv.org/abs/2606.10106), 2026.
-15. J. J. M. M. Rutten. Universal coalgebra: A theory of systems. *Theoretical Computer Science*, 249(1):3–80, 2000. [doi:10.1016/S0304-3975(00)00056-6](https://doi.org/10.1016/S0304-3975%2800%2900056-6).
-16. L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In *CADE*, 2021. [doi:10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37).
-17. L. Mei, J. Yao, Y. Ge, Y. Wang, B. Bi, Y. Cai, J. Liu, M. Li, Z. Li, D. Zhang, C. Zhou, J. Mao, T. Xia, J. Guo and S. Liu. A survey of context engineering for large language models. [arXiv:2507.13334](https://arxiv.org/abs/2507.13334), 2025.
-18. R. Garg. Knowledge priming. [martinfowler.com](https://www.martinfowler.com/articles/reduce-friction-ai/knowledge-priming.html), 2026.
-19. R. König, R. Renner and C. Schaffner. The operational meaning of min- and max-entropy. *IEEE Transactions on Information Theory*, 55(9):4337–4347, 2009. [doi:10.1109/TIT.2009.2025545](https://doi.org/10.1109/TIT.2009.2025545).
-20. J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu and D. Amodei. Scaling laws for neural language models. [arXiv:2001.08361](https://arxiv.org/abs/2001.08361), 2020.
-21. R. Landauer. Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3):183–191, 1961. [doi:10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183).
-22. A. Bérut, A. Petrosyan and S. Ciliberto. Information and thermodynamics: Experimental verification of Landauer's erasure principle. [arXiv:1503.06537](https://arxiv.org/abs/1503.06537), 2015.
-23. S. Lloyd. Computational capacity of the universe. *Physical Review Letters*, 88:237901, 2002. [arXiv:quant-ph/0110141](https://arxiv.org/abs/quant-ph/0110141).
-24. C. Elsworth, K. Huang, D. Patterson, I. Schneider, R. Sedivy, S. Goodman, B. Townsend, P. Ranganathan, J. Dean, A. Vahdat, B. Gomes and J. Manyika. Measuring the environmental impact of delivering AI at Google scale. [arXiv:2508.15734](https://arxiv.org/abs/2508.15734), 2025.
-25. A. Prieto, B. Prieto, J. J. Escobar and T. Lampert. Evolution of computing energy efficiency: Koomey's law revisited. *Cluster Computing*, 28(1), 2024. [doi:10.1007/s10586-024-04767-y](https://doi.org/10.1007/s10586-024-04767-y).
-26. F. B. Schneider. Enforceable security policies. *ACM Transactions on Information and System Security*, 3(1):30–50, 2000. [doi:10.1145/353323.353382](https://doi.org/10.1145/353323.353382).
-27. H. G. Rice. Classes of recursively enumerable sets and their decision problems. *Transactions of the American Mathematical Society*, 74:358–366, 1953. [doi:10.1090/S0002-9947-1953-0053041-6](https://doi.org/10.1090/S0002-9947-1953-0053041-6).
-28. GitHub. Linguist: the list of languages. [github.com/github-linguist/linguist](https://github.com/github-linguist/linguist), version of 9 December 2026.
-29. T. Preston-Werner, P. Gedam and others. TOML: Tom's Obvious Minimal Language, version 1.0.0. [toml.io](https://toml.io/en/v1.0.0), 2021.
-30. J. Yang, D. Jiang, L. He, S. Siu, Y. Zhang, D. Liao, Z. Li, H. Zeng, Y. Jia, H. Wang and others. StructEval: Benchmarking LLMs' capabilities to generate structural outputs. [arXiv:2505.20139](https://arxiv.org/abs/2505.20139), 2025.
-31. E. B. Wilson. Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158):209–212, 1927.
-32. Agent Skills. Specification. [agentskills.io](https://agentskills.io/specification), read December 2026.
-33. Anthropic. Claude Code documentation: How Claude remembers your project. [code.claude.com](https://code.claude.com/docs/en/memory), read December 2026.
-34. OpenAI. Codex documentation: Custom instructions with AGENTS.md. [learn.chatgpt.com](https://learn.chatgpt.com/docs/agent-configuration/agents-md), read December 2026.
-35. C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and K. Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? [arXiv:2310.06770](https://arxiv.org/abs/2310.06770), 2023.
-36. P. Barbaste, T. Darrigol, G. Vu and T. Wiltberger. Harness engineering: Anatomy, architecture, and evolution of coding agents. A source-code study of eleven systems. [arXiv:2609.00006](https://arxiv.org/abs/2609.00006), 2026.
-37. H. Jia, K. Kawaharazuka and K. Okada. Toward formalizing LLM-based agent designs through structural context modeling and semantic dynamics analysis. [arXiv:2602.08276](https://arxiv.org/abs/2602.08276), 2026.
-38. H. Tirmazi, S. Markelon, A. Bishop and M. Mitzenmacher. Context compaction theory. [arXiv:2608.01326](https://arxiv.org/abs/2608.01326), 2026.
-39. S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan and Y. Cao. ReAct: Synergizing reasoning and acting in language models. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629), 2022.
-40. J. Ligatti, L. Bauer and D. Walker. Edit automata: Enforcement mechanisms for run-time security policies. *International Journal of Information Security*, 4(1–2):2–16, 2005. [doi:10.1007/s10207-004-0046-8](https://doi.org/10.1007/s10207-004-0046-8).
-41. X. Xu and W. Wu. Stale instruction files override the code in coding agents: A one-sentence fix. [arXiv:2610.30571](https://arxiv.org/abs/2610.30571), 2026.
-42. B. Kapner, C. Soceanu, A. Petrunin and H. Gartner. Scanning the harness: Configuration exposures in AI coding-agent supply chains. [arXiv:2609.07360](https://arxiv.org/abs/2609.07360), 2026.
-43. F. de Sant'Anna Paixão, D. Tavares, E. Almeida and I. Ahmed. Hidden in plain sight: An empirical study about the instruction stacks of coding agents. [arXiv:2610.37332](https://arxiv.org/abs/2610.37332), 2026.
-44. Z. Yin, X. Ma, J. Zheng, Y. Zhou, L. N. Bairavasundaram and S. Pasupathy. An empirical study on configuration errors in commercial and open source systems. In *SOSP*, pages 159–172, 2011. [doi:10.1145/2043556.2043572](https://doi.org/10.1145/2043556.2043572).
-45. T. Xu, J. Zhang, P. Huang, J. Zheng, T. Sheng, D. Yuan, Y. Zhou and S. Pasupathy. Do not blame users for misconfigurations. In *SOSP*, pages 244–259, 2013. [doi:10.1145/2517349.2522727](https://doi.org/10.1145/2517349.2522727).
-46. T. Xu, L. Jin, X. Fan, Y. Zhou, S. Pasupathy and R. Talwadker. Hey, you have given me too many knobs! Understanding and dealing with over-designed configuration in system software. In *ESEC/FSE*, pages 307–319, 2015. [doi:10.1145/2786805.2786852](https://doi.org/10.1145/2786805.2786852).
-47. Y. Zhang, H. He, O. Legunsen, S. Li, W. Dong and T. Xu. An evolutionary study of configuration design and implementation in cloud systems. [arXiv:2102.07052](https://arxiv.org/abs/2102.07052), 2021.
-48. C. Tang, T. Kooburat, P. Venkatachalam, A. Chander, Z. Wen, A. Narayanan, P. Dowell and R. Karl. Holistic configuration management at Facebook. In *SOSP*, pages 328–343, 2015. [doi:10.1145/2815400.2815401](https://doi.org/10.1145/2815400.2815401).
-49. A. Quessada-Vial. Agentic configuration management (ACM): A reference configuration model for governed agentic systems. [arXiv:2608.11166](https://arxiv.org/abs/2608.11166), 2026.
+3. A. Einstein. Zur Elektrodynamik bewegter Körper. *Annalen der Physik*, 17:891–921, 1905. [doi:10.1002/andp.19053221004](https://doi.org/10.1002/andp.19053221004).
+4. S. Oliveira de Macedo. What makes a harness a harness: Necessary and sufficient conditions for an agent harness. [arXiv:2606.10106](https://arxiv.org/abs/2606.10106), 2026.
+5. J. J. M. M. Rutten. Universal coalgebra: A theory of systems. *Theoretical Computer Science*, 249(1):3–80, 2000. [doi:10.1016/S0304-3975(00)00056-6](https://doi.org/10.1016/S0304-3975%2800%2900056-6).
+6. L. de Moura and S. Ullrich. The Lean 4 theorem prover and programming language. In *CADE*, 2021. [doi:10.1007/978-3-030-79876-5_37](https://doi.org/10.1007/978-3-030-79876-5_37).
+7. L. Mei, J. Yao, Y. Ge, Y. Wang, B. Bi, Y. Cai, J. Liu, M. Li, Z. Li, D. Zhang, C. Zhou, J. Mao, T. Xia, J. Guo and S. Liu. A survey of context engineering for large language models. [arXiv:2507.13334](https://arxiv.org/abs/2507.13334), 2025.
+8. R. Garg. Knowledge priming. [martinfowler.com](https://www.martinfowler.com/articles/reduce-friction-ai/knowledge-priming.html), 2026.
+9. R. König, R. Renner and C. Schaffner. The operational meaning of min- and max-entropy. *IEEE Transactions on Information Theory*, 55(9):4337–4347, 2009. [doi:10.1109/TIT.2009.2025545](https://doi.org/10.1109/TIT.2009.2025545).
+10. J. Kaplan, S. McCandlish, T. Henighan, T. B. Brown, B. Chess, R. Child, S. Gray, A. Radford, J. Wu and D. Amodei. Scaling laws for neural language models. [arXiv:2001.08361](https://arxiv.org/abs/2001.08361), 2020.
+11. R. Landauer. Irreversibility and heat generation in the computing process. *IBM Journal of Research and Development*, 5(3):183–191, 1961. [doi:10.1147/rd.53.0183](https://doi.org/10.1147/rd.53.0183).
+12. A. Bérut, A. Petrosyan and S. Ciliberto. Information and thermodynamics: Experimental verification of Landauer's erasure principle. [arXiv:1503.06537](https://arxiv.org/abs/1503.06537), 2015.
+13. S. Lloyd. Computational capacity of the universe. *Physical Review Letters*, 88:237901, 2002. [arXiv:quant-ph/0110141](https://arxiv.org/abs/quant-ph/0110141).
+14. C. Elsworth, K. Huang, D. Patterson, I. Schneider, R. Sedivy, S. Goodman, B. Townsend, P. Ranganathan, J. Dean, A. Vahdat, B. Gomes and J. Manyika. Measuring the environmental impact of delivering AI at Google scale. [arXiv:2508.15734](https://arxiv.org/abs/2508.15734), 2025.
+15. A. Prieto, B. Prieto, J. J. Escobar and T. Lampert. Evolution of computing energy efficiency: Koomey's law revisited. *Cluster Computing*, 28(1), 2024. [doi:10.1007/s10586-024-04767-y](https://doi.org/10.1007/s10586-024-04767-y).
+16. F. B. Schneider. Enforceable security policies. *ACM Transactions on Information and System Security*, 3(1):30–50, 2000. [doi:10.1145/353323.353382](https://doi.org/10.1145/353323.353382).
+17. H. G. Rice. Classes of recursively enumerable sets and their decision problems. *Transactions of the American Mathematical Society*, 74:358–366, 1953. [doi:10.1090/S0002-9947-1953-0053041-6](https://doi.org/10.1090/S0002-9947-1953-0053041-6).
+18. GitHub. Linguist: the list of languages. [github.com/github-linguist/linguist](https://github.com/github-linguist/linguist), version of 9 December 2026.
+19. T. Preston-Werner, P. Gedam and others. TOML: Tom's Obvious Minimal Language, version 1.0.0. [toml.io](https://toml.io/en/v1.0.0), 2021.
+20. J. Yang, D. Jiang, L. He, S. Siu, Y. Zhang, D. Liao, Z. Li, H. Zeng, Y. Jia, H. Wang and others. StructEval: Benchmarking LLMs' capabilities to generate structural outputs. [arXiv:2505.20139](https://arxiv.org/abs/2505.20139), 2025.
+21. AGENTS.md. An open format for guiding coding agents. [agents.md](https://agents.md), read December 2026.
+22. W. Chatlatanagulchai, H. Li, Y. Kashiwa, B. Reid, K. Thonglek, P. Leelaprute, A. Rungsawang, B. Manaskasemsak, B. Adams, A. E. Hassan and H. Iida. Agent READMEs: An empirical study of context files for agentic coding. [arXiv:2511.12884](https://arxiv.org/abs/2511.12884), 2025.
+23. W. Chatlatanagulchai, K. Thonglek, B. Reid, Y. Kashiwa, P. Leelaprute, A. Rungsawang, B. Manaskasemsak and H. Iida. On the use of agentic coding manifests: An empirical study of Claude Code. [arXiv:2509.14744](https://arxiv.org/abs/2509.14744), 2025.
+24. S. Mohsenimofidi, M. Galster, C. Treude and S. Baltes. Context engineering for AI agents in open-source software. [arXiv:2510.21413](https://arxiv.org/abs/2510.21413), 2025.
+25. M. Galster, S. Mohsenimofidi, J. L. Lulla, M. A. Abubakar, C. Treude and S. Baltes. Harness engineering for agentic AI coding tools: An exploratory study. [arXiv:2602.14690](https://arxiv.org/abs/2602.14690), 2026.
+26. H. V. F. dos Santos, V. Costa, J. E. Montandon, L. L. Silva and M. T. Valente. Configuration smells in AGENTS.md files: Common mistakes in configuring coding agents. [arXiv:2606.15828](https://arxiv.org/abs/2606.15828), 2026.
+27. C. Treude and S. Baltes. Context rot in AI-assisted software development: Repurposing documentation consistency for AI configuration artifacts. [arXiv:2606.09090](https://arxiv.org/abs/2606.09090), 2026.
+28. T. Gloaguen, N. Mündler-Sasahara, M. N. Müller, V. Raychev and M. Vechev. Evaluating AGENTS.md: Are repository-level context files helpful for coding agents? [arXiv:2602.11988](https://arxiv.org/abs/2602.11988), 2026.
+29. P. Khatri. Do context files help coding agents? A two-agent ablation study on real repositories. [arXiv:2607.27250](https://arxiv.org/abs/2607.27250), 2026.
+30. G. Voria, Y. Kashiwa, G. Catolino and F. Palomba. Do they do as they are told? Investigating coding agents' adherence to explicit instructions in context files. [arXiv:2611.13709](https://arxiv.org/abs/2611.13709), 2026.
+31. D. McMillan. Instruction adherence in coding agent configuration files: A factorial study of four file-structure variables. [arXiv:2605.10039](https://arxiv.org/abs/2605.10039), 2026.
+32. E. B. Wilson. Probable inference, the law of succession, and statistical inference. *Journal of the American Statistical Association*, 22(158):209–212, 1927.
+33. Agent Skills. Specification. [agentskills.io](https://agentskills.io/specification), read December 2026.
+34. Anthropic. Claude Code documentation: How Claude remembers your project. [code.claude.com](https://code.claude.com/docs/en/memory), read December 2026.
+35. OpenAI. Codex documentation: Custom instructions with AGENTS.md. [learn.chatgpt.com](https://learn.chatgpt.com/docs/agent-configuration/agents-md), read December 2026.
+36. C. E. Jimenez, J. Yang, A. Wettig, S. Yao, K. Pei, O. Press and K. Narasimhan. SWE-bench: Can language models resolve real-world GitHub issues? [arXiv:2310.06770](https://arxiv.org/abs/2310.06770), 2023.
+37. P. Barbaste, T. Darrigol, G. Vu and T. Wiltberger. Harness engineering: Anatomy, architecture, and evolution of coding agents. A source-code study of eleven systems. [arXiv:2609.00006](https://arxiv.org/abs/2609.00006), 2026.
+38. H. Jia, K. Kawaharazuka and K. Okada. Toward formalizing LLM-based agent designs through structural context modeling and semantic dynamics analysis. [arXiv:2602.08276](https://arxiv.org/abs/2602.08276), 2026.
+39. H. Tirmazi, S. Markelon, A. Bishop and M. Mitzenmacher. Context compaction theory. [arXiv:2608.01326](https://arxiv.org/abs/2608.01326), 2026.
+40. S. Yao, J. Zhao, D. Yu, N. Du, I. Shafran, K. Narasimhan and Y. Cao. ReAct: Synergizing reasoning and acting in language models. [arXiv:2210.03629](https://arxiv.org/abs/2210.03629), 2022.
+41. J. Ligatti, L. Bauer and D. Walker. Edit automata: Enforcement mechanisms for run-time security policies. *International Journal of Information Security*, 4(1–2):2–16, 2005. [doi:10.1007/s10207-004-0046-8](https://doi.org/10.1007/s10207-004-0046-8).
+42. X. Xu and W. Wu. Stale instruction files override the code in coding agents: A one-sentence fix. [arXiv:2610.30571](https://arxiv.org/abs/2610.30571), 2026.
+43. B. Kapner, C. Soceanu, A. Petrunin and H. Gartner. Scanning the harness: Configuration exposures in AI coding-agent supply chains. [arXiv:2609.07360](https://arxiv.org/abs/2609.07360), 2026.
+44. F. de Sant'Anna Paixão, D. Tavares, E. Almeida and I. Ahmed. Hidden in plain sight: An empirical study about the instruction stacks of coding agents. [arXiv:2610.37332](https://arxiv.org/abs/2610.37332), 2026.
+45. Z. Yin, X. Ma, J. Zheng, Y. Zhou, L. N. Bairavasundaram and S. Pasupathy. An empirical study on configuration errors in commercial and open source systems. In *SOSP*, pages 159–172, 2011. [doi:10.1145/2043556.2043572](https://doi.org/10.1145/2043556.2043572).
+46. T. Xu, J. Zhang, P. Huang, J. Zheng, T. Sheng, D. Yuan, Y. Zhou and S. Pasupathy. Do not blame users for misconfigurations. In *SOSP*, pages 244–259, 2013. [doi:10.1145/2517349.2522727](https://doi.org/10.1145/2517349.2522727).
+47. T. Xu, L. Jin, X. Fan, Y. Zhou, S. Pasupathy and R. Talwadker. Hey, you have given me too many knobs! Understanding and dealing with over-designed configuration in system software. In *ESEC/FSE*, pages 307–319, 2015. [doi:10.1145/2786805.2786852](https://doi.org/10.1145/2786805.2786852).
+48. Y. Zhang, H. He, O. Legunsen, S. Li, W. Dong and T. Xu. An evolutionary study of configuration design and implementation in cloud systems. [arXiv:2102.07052](https://arxiv.org/abs/2102.07052), 2021.
+49. C. Tang, T. Kooburat, P. Venkatachalam, A. Chander, Z. Wen, A. Narayanan, P. Dowell and R. Karl. Holistic configuration management at Facebook. In *SOSP*, pages 328–343, 2015. [doi:10.1145/2815400.2815401](https://doi.org/10.1145/2815400.2815401).
+50. A. Quessada-Vial. Agentic configuration management (ACM): A reference configuration model for governed agentic systems. [arXiv:2608.11166](https://arxiv.org/abs/2608.11166), 2026.
 
 ## Appendix A. Every question, and its answer
 
 This research followed questions. Most came from the person who directs it, and the others from the work. Here are all that concern agent configuration, each with a short answer. A link leads to the study. Only questions about our own business are left out.
+
+### The short answers
+
+An agent is a model with a program around it. The model answers, and the program does something with the answer. Then it asks the model again. That is all, and it goes around until the work is done.
+
+You can change two things. You can change **what the model is told**, and you can change **what happens with its answer**. We call the first *guidance* and the second *controls*. Every file that people write for an agent today does one of the two. We proved that there is no third.
+
+This has consequences that everybody can use. A model can't know what you decided and didn't say, however clever it is. So write down what only you know, and leave out what a good engineer would guess. A text is a wish, and a control is a wall. So what must never happen belongs into a control. And a text only helps if it reaches the model, which it often doesn't.
+
+**Table 10.** The questions of this paper, and the short answers.
+
+| Question | Short answer | Where |
+|---|---|---|
+| What is agent configuration? | Two functions: what goes into the model, and what comes of its answer | § 2 |
+| Is there anything deeper than guidance and controls? | Not that anybody could observe. The bit is their smallest part, and one loop holds them together | §§ 2, 5 |
+| Is context a part of it? | No. Context is what the guidance makes of the history at each step. Priming is the first context | § 3 |
+| Is there an equation? | $P = 2^{-m}$. The best chance halves with every bit that is missing | § 4 |
+| Is machine code the bottom? | No, one bit is. Machine code is a way to carry it out | § 5 |
+| What about many agents? | Together they are one agent. Nothing new appears | § 5 |
+| How many configurations are there? | We know the exact number. Almost none of them can be written down | § 5 |
+| What can be promised? | That something never happens, if it can always be refused. Not that a task gets done | § 6 |
+| Can one form replace all the files? | Yes: guidance and control, *when* and *on*, and five words | §§ 7, 8 |
+| Is a new file format needed? | No. TOML does it, with a last line that shows a cut | § 9 |
+| Is a compiler needed? | No. A reader, a small program that follows the items, and a translator where an agent has no place for one | § 9 |
+| Can we use it today? | In part. No agent reads the form by itself yet | §§ 8, 9 |
+| Does configuration arrive? | Not in about one of four projects with two agents, and mostly nobody is told | §§ 11 to 16 |
+| What will be left when models are better? | What only you know. It costs the same as on the first day when it is missing | § 17 |
 
 ### A.1 What it is
 
@@ -665,7 +691,11 @@ This research followed questions. Most came from the person who directs it, and 
 | Question | Answer |
 |---|---|
 | [What should it be called?](../001-what-is-it-called/) | *Agent configuration*. Of nine names, it covers both halves, belongs to no maker and is the one that research uses. More makers say *customization*: 11 of 27, against 5. |
+| Is it *agent* or *agentic* configuration? | Of the 372 papers that [study 001](../001-what-is-it-called/) collected, 185 write *agent configuration* and 13 *agentic configuration*. The first is also the more exact: the agent acts, and its configuration doesn't. |
 | [What are its parts?](../002-what-are-the-parts/) | Nine effects on the agent and five triggers. What makers call a rule, a skill or a hook is a combination of these. |
+| [Where do *guidance* and *control* come from?](../001-what-is-it-called/) | The first study found the two halves by reading what makers document. [Study 023](../023-physical-properties/) proved that there is no third. In this paper, both follow from two assumptions (§ 2). |
+| [Is a plugin the same as agent configuration?](../001-what-is-it-called/) | No. A plugin is a package that brings several parts at once. The open standard for plugins covers skills and tool servers, and no hooks or permission rules. So such a plugin can be a part of a configuration, and never all of it. |
+| [Which agents were looked at?](../001-what-is-it-called/) | 27: every one in a public index of coding agents, the ten most used on one large service, and those of our first reading. Two of them, Claude Code and Codex, were studied field by field. |
 | [What happens when several parts apply?](../003-how-do-the-parts-compose/) | Either the strictest wins, or the highest in rank. In the first case an added item can only make a rule stricter. In the second it can weaken it. Texts are joined, and the model settles their conflicts. |
 | [What moves to another agent?](../004-what-is-portable/) | What has a standard: instruction files, skills and tool servers. Hooks and permission rules don't move. |
 | [Who sets the standards?](../005-who-standardizes-what/) | The Agentic AI Foundation keeps `AGENTS.md`, Agent Skills and MCP, and 26 of 27 agents support each. For hooks and permission rules there are only proposals. None of the 27 supports one. |
@@ -683,6 +713,10 @@ This research followed questions. Most came from the person who directs it, and 
 | [Is priming a part of it?](../026-where-does-configuration-end/) | Priming is the first context. The text that primes is configuration, and the context that it makes is a value. |
 | [Is context a variable?](../026-where-does-configuration-end/) | Yes. Configuration is the rule, and context is the variable. |
 | [How can one tell what is configuration and what isn't?](../026-where-does-configuration-end/) | With four questions: was it there before the run, does the program use it without the model asking, does it change what goes in or what comes out, and can somebody choose it? |
+| [How do governance, configuration and enforcement belong together?](../G001-from-risk-decision-to-enforcement/) | Governance decides which risk is acceptable. Configuration is where the decision is written down. Enforcement makes it hold while the agent works. |
+| Is this what is called *Software 3.0*, programs in plain English? | *J.* Half of it. Guidance is a text that a model carries out, as [Karpathy](https://www.youtube.com/watch?v=LCEmiRjPEtQ) described it in 2025. A control has to mean the same to every reader, so it needs exact words. |
+| What changes when people see configuration in this way? | *J.* A sentence is no longer mistaken for a lock. A new idea of a maker gets a place, and not a new kind of file. And of every line one can ask whether it arrives. |
+| Is it backed by mathematics, and does the mathematics pass? | Yes. Lean 4 has checked all 156 theorems, some of them with its library Mathlib, and none has a gap. They prove the theory. Whether real agents behave like it has to be measured. |
 
 ### A.2 One form for everything
 
@@ -700,6 +734,8 @@ This research followed questions. Most came from the person who directs it, and 
 | [Do we need a new file format?](../025-which-file-holds-the-form/) | No. Of 877 formats five pass our questions, and TOML does the job with one more line. |
 | [Are guidance and controls the architecture of the file?](../025-which-file-holds-the-form/) | Yes. Naming the two halves in the file also shows slips that nobody would see otherwise. |
 | [Does it need a compiler?](../026-where-does-configuration-end/) | No. It needs a reader, something that follows the items, and a translator where an agent offers no place. |
+| [What is the simplest harness that can carry all of it?](../024-one-form-for-every-file/) | The loop itself. Ours has 161 lines, with the two functions and the form in it. |
+| [How close is the form to what is possible?](../027-what-is-possible-at-every-scale/) | No single slip of 10,290 loosened a rule unseen, and a file is read in 40 microseconds. Whether people find it comfortable hasn't been asked. |
 | [Is the file as short and as simple as it can be?](../027-what-is-possible-at-every-scale/) | A shorter one failed. It let slips through, and models wrote it worse. |
 
 ### A.3 How far it goes
@@ -708,10 +744,11 @@ This research followed questions. Most came from the person who directs it, and 
 
 | Question | Answer |
 |---|---|
+| [What would the best configuration do for somebody?](../019-what-is-possible/) | Arrive, hold, be clear, be easy to change and to take back, be shared with everyone, move to another agent, and be short. Table 2 says which of these wishes can come true. |
 | [Is machine code the bottom?](../027-what-is-possible-at-every-scale/) | No. The bottom is one bit: one outcome for one action at one moment. Machine code is one way to carry it out. |
 | [What about scaling up or out?](../027-what-is-possible-at-every-scale/) | Any number of agents equals one agent. The two halves are enough at every size. |
 | [How many configurations are possible?](../027-what-is-possible-at-every-scale/) | $X^{T} \cdot S^{\,O \cdot T}$. For real sizes the number can't be pictured, and nearly all of them can't be written down. |
-| [How many use cases are there?](../027-what-is-possible-at-every-scale/) | As many as people can describe. What can be given is the line around them (Table 3). |
+| [How many use cases are there?](../027-what-is-possible-at-every-scale/) | As many as people can describe. What can be given is the line around them (Table 2). |
 | [Which limits does it have?](../027-what-is-possible-at-every-scale/) | What isn't known can only be guessed. What can't be refused can't be ruled out. Success can't be promised for every model. A context holds a limited number of bits, and no form says everything. |
 | [How much does an average instruction file hold?](../023-physical-properties/) | About 25,000 bits after compression, where a context of a million tokens has room for 17.6 million. |
 | [What will it be in thirty years?](../023-physical-properties/) | The same two functions. Models will need to be told less. What only a person knows will still have to be said. |
@@ -749,9 +786,9 @@ While this work was under way we collected 25 practical questions, registered th
 | How does a sandbox such as OpenShell relate? | It lists what an agent may open. A rule names what it may not. They fit together. |
 | Does a rule hold everywhere the agent runs? | It did in a subagent. Files on a computer don't reach a maker's cloud. |
 | Who may change it? | Usually nobody in particular. Of 243 projects with an owners file, 28 name an owner for an agent file. |
-| How is a change tested first? | By comparing two scans. Its effect on work takes many tasks, 86 pairs in Table 10. |
+| How is a change tested first? | By comparing two scans. Its effect on work takes many tasks, 86 pairs in Table 9. |
 | What does it cost? | The largest instruction file takes about 1,800 tokens at the median and 6,000 at the 90th percentile. |
-| Does it age when the model changes? | In part. Over five versions of a model, what it could guess by itself rose from 80.0% to 92.2%. What only you know didn't get easier to guess (Section 17). |
+| Does it age when the model changes? | In part. Over five versions of a model, what it could guess by itself rose from 80.0% to 92.2%. What only you know didn't get easier to guess (§ 17). |
 | What if the service that delivers it is down, or a customer leaves? | A file in the project stays. A hosted service must also hand over the history. |
 
 ### A.5 Why our program is built as it is
@@ -765,15 +802,31 @@ While this work was under way we collected 25 practical questions, registered th
 | [Why a command?](../016-what-should-it-be-built-with/) | *J.* It reads the files where they are, runs in a pipeline and serves every agent. A web page can't read them, and an extension serves one editor. |
 | [Why Rust?](../016-what-should-it-be-built-with/) | One file of 0.6 MB reads 5,000 files in 9.4 ms. Go takes 12.3 ms, and JavaScript 37.8 ms with a file of 126 MB. Both would do. |
 | [Does the service need a database?](../016-what-should-it-be-built-with/) | Not for a team. With files, the list of 1,000 projects takes 41 ms while 16 people ask at once, and 200 hard stops lost no report. |
+| [Why Go for the service?](../016-what-should-it-be-built-with/) | It meets every need that we fixed before measuring, and one computer builds it for Linux, macOS and Windows. |
+| One service, or many small ones? | Not studied. There is one small service, and nothing that we measured asks for a second. |
+| Which sign-in should it have? | Not studied. The service asks for one shared word, and a team puts its own sign-in in front of the web page. |
 | [Why Next.js for the web app?](../016-what-should-it-be-built-with/) | It meets the needs. A Go template shows the same page with a twentieth of the memory, so this part would be the first to rebuild. |
 | [Why these colours?](../017-which-words-and-colours/) | Coloured words were hard to read in 8 of 8 terminals, so only a dot is coloured. In the web app, *yes*, *partly* and *no* were too alike for people with a colour blindness, and two of them changed. |
-| [Is it better than the makers' programs?](../018-better-than-the-labs/) | At finding text that never arrives (Section 16). We looked at eight other jobs. None passed our test for building it. |
+| [Is it better than the makers' programs?](../018-better-than-the-labs/) | At finding text that never arrives (§ 16). We looked at eight other jobs. None passed our test for building it. |
+
+### A.6 What we don't know
+
+**Table 16.** Questions that this research leaves open.
+
+| Question | What is missing |
+|---|---|
+| Do people find the form easy to write and to read? | Nobody outside has used it. Three models have. |
+| Do the other 25 agents fit, field by field? | We know that they have the same 19 kinds of mechanism. We haven't gone through their fields. |
+| How much better does an agent work with a whole instruction file? | We measured single lines and one sentence. Others found no general gain in solved tasks [28]. |
+| Will an agent read the form by itself? | Only its maker can decide that. |
+| Which guidance makes one model work best? | This is the subject of work on contexts, and has to be measured for each model. |
+| Does a rule hold in every place where a real agent runs? | This is the subject of enforcement, which follows this paper. |
 
 ## Appendix B. The theorems in Lean
 
-Part VII prints every proof. They use the standard axioms of Lean, and nothing is left open. Table 16 says which formal statement stands behind which theorem of this paper.
+Part VII prints every proof. They use the standard axioms of Lean, and nothing is left open. Table 17 says which formal statement stands behind which theorem of this paper.
 
-**Table 16.** The theorems of this paper, their names in Lean, and what they assume.
+**Table 17.** The theorems of this paper, their names in Lean, and what they assume.
 
 | Here | In Lean | Study | What it assumes |
 |---|---|---|---|
@@ -790,16 +843,16 @@ Part VII prints every proof. They use the standard axioms of Lean, and nothing i
 | Theorem 11 | `nobody_can_promise_success` | 027 | at every moment some answer doesn't finish the task |
 | Theorem 12 | `guidance_can_be_written`, `controls_can_be_written`, `when_is_needed`, `on_is_needed` | 023 | finitely many events, answers and steps |
 | Theorem 13 | `no_format_says_everything` | 023 | the texts of the form can be listed, which is true of every text format |
-| Theorem 14 | `an_old_reader_is_never_looser`, `the_new_is_refused` | 023 | the three rules named in Section 7 |
+| Theorem 14 | `an_old_reader_is_never_looser`, `the_new_is_refused` | 023 | the three rules named in § 7 |
 | Theorem 15 | `a_lower_layer_never_loosens`, `order_is_no_matter` | 023 | the same |
 | Theorem 16 | `moving_loses_nothing`, `the_file_is_no_matter`, `two_halves_lose_nothing` | 025 | the format can hold every item |
 | Theorems 17 to 20 | `Possible.lean` | 019 | nothing about the agent |
-| Section 5, what fits | `what_fits` | 023 | a text of $N$ tokens out of $V$ settles at most $N \log_2 V$ free yes-or-no decisions |
+| § 5, what fits | `what_fits` | 023 | a text of $N$ tokens out of $V$ settles at most $N \log_2 V$ free yes-or-no decisions |
 
 **Arrival.** A project is a value of a type $P$, and an agent is a function from $P$ to what it receives, of type $R$. Theorems 17 to 20 follow from one elementary law. Let $k$ be what is kept and $w$ what is wanted, both functions of the same thing $x$. Then
 
 $$\begin{array}{c}\exists f.\;\forall x.\; f(k(x)) = w(x)\\[2pt] \iff\; \forall x\,y.\; k(x)=k(y) \Rightarrow w(x)=w(y).\end{array}$$
 
-What is wanted can be recovered from what was kept exactly when what was kept tells its cases apart. Theorem 18 takes the project and what is known about the agent as $k$, and the received text as $w$. Theorem 19 takes the received text as both. Theorem 20 is the mirror image: a function $m$ with $b(m(p)) = a(p)$ for all $p$ exists exactly when every value of $a$ is also a value of $b$. Theorem 17 is substitution in the equation of Section 10.
+What is wanted can be recovered from what was kept exactly when what was kept tells its cases apart. Theorem 18 takes the project and what is known about the agent as $k$, and the received text as $w$. Theorem 19 takes the received text as both. Theorem 20 is the mirror image: a function $m$ with $b(m(p)) = a(p)$ for all $p$ exists exactly when every value of $a$ is also a value of $b$. Theorem 17 is substitution in the equation of § 10.
 
 The same law answers other questions about configuration. One project can serve all agents exactly when no two of them read the same place and should get different text. An edit can be undone from its result exactly when it never makes two projects equal, and always if the old state is kept. The [file with the proofs](../019-what-is-possible/formal/Possible.lean) has 21 theorems. The [limit](../020-what-is-a-configuration-worth/formal/Limit.lean) has six more: for a finite set of decisions, an agent is right about at most as many of them as there are different things that it can receive. Theorems 5 and 6 are among the 13 theorems on [the forces](../021-which-forces-act/formal/Forces.lean). No file has placeholders or added axioms.

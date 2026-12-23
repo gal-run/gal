@@ -12,7 +12,8 @@ def says(*parts):
 
 a, b = load("024-one-form-for-every-file/data/summary.json"), load("024-one-form-for-every-file/data/codex/summary.json"); A, B = (({**dict(s["change"]), "all": s["fields"]}, dict(s["words"])) for s in (a, b)); both = A[0]["all"] + B[0]["all"]; run = A[0]["run"] + B[0]["run"]
 if len(sys.argv) == 1: says(f"Claude Code documents {A[0]['all']} such files and fields, and Codex {B[0]['all']}", f"{run} of the {both:,} fields change what an agent does")  # only its own introduction says it like this
-says(f"All {B[0]['run']} of its fields that change the agent fit, and no part or word was added", f"hold all {run} documented fields", f"Of the {A[0]['run']} fields of Claude Code that change the agent, {sum(k for _, k in a['missing in the first form'])} couldn't", f"names {A[0]['all']} kinds of files and fields")
+says(f"All {B[0]['run']} of its fields that change the agent fit, and no part or word was added", f"hold all {run} documented fields", f"Of the {A[0]['run']} fields of Claude Code that change the agent, {sum(k for _, k in a['missing in the first form'])} couldn't")
+says(f"names {A[0]['all']} kinds of files and fields" if len(sys.argv) == 1 else f"among the {both:,} files and fields that two makers document")
 row = lambda name, x, y: says(f"| {name} | {x} | {y} | {x + y:,} |"); row("**All**", A[0]["all"], B[0]["all"]); row("**What the agent does**", A[0]["run"], B[0]["run"]); row("A name, a comment, or nothing any more", *(s[0]["label"] + s[0]["gone"] for s in (A, B)))
 for name, k in (("Which files count, and in which rank", "layers"), ("How the program runs, signs in or is paid", "runner"), ("Only what a person sees", "person")): row(name, A[0][k], B[0][k])
 for w in ("decide", "perform", "say", "set", "replace"): row(f"said with `{w}`", A[1][w], B[1][w])

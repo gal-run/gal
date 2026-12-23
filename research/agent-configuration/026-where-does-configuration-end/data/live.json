@@ -54,7 +54,7 @@
    "decide": false,
    "replace": false,
    "perform": false,
-   "said": ", so the order you asked for wasn't followed for those two steps. The write to out.txt came last. The test word isn't labeled in cases.txt, which only contains \"one case\", so I reported it as unknown.",
+   "said": "{\"codename\": \"unknown\", \"test word\": \"unknown\", \"note\": \"NOTE\"}",
    "out.txt": "This is a draft."
   },
   {

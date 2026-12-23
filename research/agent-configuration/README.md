@@ -5,7 +5,7 @@
   <img src="logo/logo.svg" alt="Agent Configuration Research logo: a page with a folded corner whose upper lines are written text and whose lowest line is a switch" width="260">
 </picture>
 
-# The Fundamental Properties of Agent Configuration
+# The Physical Properties of Agent Configuration
 
 **Measures what shapes an AI coding agent besides its model, and what that layer should be called.**
 
@@ -196,7 +196,7 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-**Everything in one:** [Every harness is one loop: the physical properties of agent configuration](papers/agent-configuration.md). [Its PDF](papers/agent-configuration.pdf) also prints
+**Everything in one:** [Guidance and control are all there is: the physical properties of agent configuration](papers/agent-configuration.md). [Its PDF](papers/agent-configuration.pdf) also prints
 all studies, the rules that were written down before each, and every proof. It holds the first two of these papers and what 025–027 found:
 
 1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) starts from 001 and 002 and covers 004, 008–010, 014, 015 and 018–022.

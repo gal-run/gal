@@ -8,28 +8,32 @@ to find out whether items can be followed. It is no protection against a model t
 """
 import os, sys
 sys.excepthook = lambda kind, x, trace: (print(f"The configuration can't be followed: {x!r}", file=sys.stderr, flush=True), os._exit(2))  # 2 refuses the action
-import json, pathlib, subprocess, urllib.parse
+import json, pathlib, re, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[2] / "024-one-form-for-every-file/form"))
 from folder import items
 from form import STRICT, applies, change, decide, follow, place
 
-DO = {"Read": "read", "Write": "write", "Edit": "write", "NotebookEdit": "write", "Bash": "run", "Grep": "search", "Glob": "search", "WebFetch": "connect"}; TEXT = {"Write": "content", "Edit": "new_string", "NotebookEdit": "new_source", "Bash": "command"}
+DO = {"Read": "read", "Write": "write", "Edit": "write", "MultiEdit": "write", "NotebookEdit": "write", "Bash": "run", "PowerShell": "run", "Monitor": "run", "Grep": "search", "Glob": "search", "LS": "search", "WebFetch": "connect"}
+TEXT = {"Write": "content", "Edit": "new_string", "NotebookEdit": "new_source", "Bash": "command", "PowerShell": "command", "Monitor": "command"}
+WEB = re.compile(r"https?://((?:[a-z0-9-]+\.)*[a-z][a-z0-9-]*)\.?(?::\d+)?(?:[/?#][^\s\\]*)?", re.I)  # an address that every program reads in the same way
 
 
 def event(call):
     """What the agent is about to do, or did, in the words of the form. If the tool names no place, neither does the event, and then every restriction that names one counts."""
     tool, given = call["tool_name"], call["tool_input"]; e = {"by": "sub" if call.get("agent_id") else "model", "do": DO.get(tool, tool.lower()), "text": given.get(TEXT.get(tool), "")}; path = given.get("file_path") or given.get("notebook_path") or given.get("path")
+    if path and path.startswith("~"): return e  # a home folder or a file with this name: one can't tell
     if path:  # the same place for every way to write it, seen from the project's folder and not from where the agent happens to be
         path = os.path.relpath(os.path.realpath(os.path.join(call["cwd"], path)), os.path.realpath(os.environ["CLAUDE_PROJECT_DIR"])); e["target"] = path if path.startswith("..") else place(path)
-    elif given.get("url"): e["target"] = place(urllib.parse.urlsplit(given["url"]).hostname or "")
+    elif given.get("url"):
+        if web := WEB.fullmatch(given["url"]): e["target"] = place(web[1].lower())
     elif given.get("command"): e["target"] = place(given["command"])
     return e
 
 
 def decision(before, ranked, history, e):
-    """Does the action happen? A command and a search can touch any place, and one can't see which. So each restriction counts for them too, at least as a question to the person."""
+    """Does the action happen? A command, a search and a tool that isn't in the list can touch any place, and one can't see which. So each restriction counts for them too, at least as a question to the person."""
     votes = [decide(ranked, {}, history, e, False), decide([(0, i) for i in before], {}, history, None, True)]
-    if e["do"] in ("run", "search") and any(decide(ranked, {}, history, {"by": e["by"], "do": d}, True) != "allow" for d in {"read"} | {i["on"].get("effect", "read") for _, i in ranked}): votes.append("ask")
+    if e["do"] not in ("read", "write", "connect") and any(decide(ranked, {}, history, {"by": e["by"], "do": d}, True) != "allow" for d in {"read"} | {i["on"].get("effect", "read") for _, i in ranked}): votes.append("ask")
     return max(votes, key=STRICT.index)
 
 
@@ -43,7 +47,7 @@ def answer(call, layer, programs, log):
     e = event(call)
     if moment == "PreToolUse":
         for _, i in ranked:
-            for new in follow([i], "replace", {}, history, e): e["text"] = change(e["text"], new)
+            for new in follow([i], "replace", {}, history, e): assert call["tool_name"] in TEXT, "nothing to replace here"; e["text"] = change(e["text"], new)
         out["permissionDecision"] = decision(before, ranked, history, e); out["permissionDecisionReason"] = "\n".join(["The configuration of this project decides this."] + follow([i for _, i in ranked], "say", {}, history, e))
         if out["permissionDecision"] == "deny": log.open("a").write(json.dumps({**e, "allowed": False, "result": "refused"}) + "\n")
         field = TEXT.get(call["tool_name"])
