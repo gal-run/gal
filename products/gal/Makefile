@@ -11,7 +11,6 @@ build: ## the gal command, the configurations API and the web app
 	cd web && npm ci --no-fund --no-audit && npm run build
 
 test: build ## all tests; those of the web app run against the real service
-	cd enforcement && cargo test --locked
 	cd cli && cargo test --locked
 	cd services/configurations-api && go vet ./... && go test ./...
 	cd web && npm test

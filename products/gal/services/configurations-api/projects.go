@@ -25,7 +25,6 @@ type Report struct {
 	Agents            []AgentName `json:"agents"`
 	AgentsFound       bool        `json:"agents_found"`
 	Arrives           []Row       `json:"arrives"`
-	Holds             []Row       `json:"holds"`
 	Fixes             []Fix       `json:"fixes"`
 	DocumentationRead string      `json:"documentation_read"`
 }
@@ -86,14 +85,14 @@ func (r Report) check() error {
 	if r.Schema != 2 {
 		return errors.New("this service reads schema 2: bring gal and the service to the same version")
 	}
-	if len(r.Agents) == 0 || len(r.Agents) > 50 || len(r.Arrives)+len(r.Holds) > 1000 || len(r.Fixes) > 1000 {
+	if len(r.Agents) == 0 || len(r.Agents) > 50 || len(r.Arrives) > 1000 || len(r.Fixes) > 1000 {
 		return errors.New("a report has 1 to 50 agents and at most 1000 lines")
 	}
 	texts := []string{r.Project, r.DocumentationRead}
 	for _, agent := range r.Agents {
 		texts = append(texts, agent.ID, agent.Name)
 	}
-	for _, row := range slices.Concat(r.Arrives, r.Holds) {
+	for _, row := range r.Arrives {
 		texts = append(texts, row.Name)
 		for _, agent := range r.Agents {
 			if _, ok := row.Agents[agent.ID]; !ok {

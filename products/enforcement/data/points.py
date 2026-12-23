@@ -8,7 +8,7 @@ import json
 import sys
 from pathlib import Path
 
-STUDY = Path(__file__).resolve().parents[4] / "research" / "agent-configuration"
+STUDY = Path(__file__).resolve().parents[3] / "research" / "agent-configuration"
 sys.path.insert(0, str(STUDY / "scripts"))
 import code_points  # noqa: E402
 import place_rules  # noqa: E402

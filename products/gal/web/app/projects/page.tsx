@@ -11,7 +11,7 @@ export default async function Projects() {
   const projects = await getProjects()
   return <>
     <h1>Projects</h1>
-    <p className="muted">What you wrote for your coding agents. Does it arrive? Does it hold?</p>
+    <p className="muted">What you wrote for your coding agents. Does it arrive?</p>
     {!projects ? <Unavailable /> : projects.length === 0 ? <section className="card">
       <h2>Send your first project</h2>
       <p>In your project&apos;s folder, look at it first and then send it here.</p>

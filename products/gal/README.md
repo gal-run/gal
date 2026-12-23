@@ -1,9 +1,8 @@
 # GAL
 
-You write things down for your coding agents: instructions, skills, rules about what they may not touch. `gal` answers two questions about them, and tells you what to do.
+You write things down for your coding agents: instructions, skills, settings. `gal` tells you whether they arrive, and what to do when they don't.
 
-- **Does it arrive?** Your agent may not read the file at all.
-- **Does it hold?** A rule may stop one tool and leave another way open.
+An agent may not read the file at all, and most agents don't say so. We gave the files of 738 public projects to the real Claude Code and the real Codex. In 179 of them, a team that uses both loses some of what it wrote ([study 014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)).
 
 ```
 $ gal scan
@@ -13,12 +12,7 @@ Does it arrive?                   Claude Code    Codex
   CLAUDE.md                       yes            no
   .claude/skills (3)              yes            no
 
-Does it hold?                     Claude Code    Codex
-  .env                            partly         no
-
-3 to fix
-  .env is locked in name only: a script in Claude Code still opens it.
-    gal lock .env
+2 to fix
   Codex doesn't read CLAUDE.md.
     mv CLAUDE.md AGENTS.md && echo '@AGENTS.md' > CLAUDE.md
   Codex doesn't read .claude/skills.
@@ -27,19 +21,16 @@ Does it hold?                     Claude Code    Codex
 
 | Command | What it does |
 |---|---|
-| `gal scan` | shows what arrives, what holds and what to fix |
-| `gal lock .env` | closes a file or a folder to Claude Code and Codex |
-| `gal try` | tests both on your computer, without a model and without cost |
+| `gal scan` | shows what arrives and what to fix |
 | `gal send` | shows the report to your team in the web app |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [lock](docs/lock.md) · [try](docs/try.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
 
 ## The parts
 
 | Folder | What it is |
 |---|---|
 | [`cli/`](cli/) | the `gal` command (Rust) |
-| [`enforcement/`](enforcement/) | the library that writes a lock into an agent's own settings (Rust) |
 | [`services/configurations-api/`](services/configurations-api/) | keeps the reports that a team sends (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
 | [`docs/`](docs/) | how to use all of it |
@@ -53,7 +44,9 @@ make test
 
 ## Why it is built this way
 
-Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why there are four commands and two tables. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
+Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 11 of 12 planted faults, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
+
+Whether a rule holds against an agent is another question, and not this product's. That work waits in [`products/enforcement`](../enforcement/).
 
 What changed in each version: [`CHANGELOG.md`](CHANGELOG.md). Tested on Linux (x86_64) and on a Mac with Apple silicon.
 

@@ -1,13 +1,15 @@
 # gal-enforcement
 
-A rule in a file such as `CLAUDE.md` is text: the model can ignore it. This library takes a rule that a program can check, finds the one place where it can really be held, and holds it there. It is the library behind [`gal lock`](../docs/lock.md).
+A rule in a file such as `CLAUDE.md` is text: the model can ignore it. This library takes a rule that a program can check, finds the one place where it can really be held, and holds it there.
+
+**This waits.** [GAL](../gal/) is about configurations: does what you wrote arrive? Whether a rule holds is the question of this folder, and of a product that doesn't exist yet. The command that used the library, [`gal lock`](lock.md), and its test, `gal try`, were taken out of GAL before version 0.3.0. Their code is in commit `c0876d0`. Before it comes back, `gal try` must refuse links that lead out of the project it copies.
 
 It builds what four of our studies found:
 
-- [007](../../../research/agent-configuration/007-the-foundation/README.md): a rule on the file tool alone let a program read the file in 10 of 10 runs. A rule on the file tool and on what a shell command starts let none through.
-- [E004](../../../research/agent-configuration/E004-which-rules-by-which-mechanism/README.md): each kind of rule has one place that can hold it, and agents differ in which places they have.
-- [E006](../../../research/agent-configuration/E006-the-foundation/README.md): a check on the file tool alone let 15 of 20 violations through. A check at the end of the turn let none through, once Claude Code's limit on repeated refusals was lifted.
-- [E005](../../../research/agent-configuration/E005-one-set-of-principles/README.md): a model that judges a rule can add refusals, but never a guarantee.
+- [007](../../research/agent-configuration/007-the-foundation/README.md): a rule on the file tool alone let a program read the file in 10 of 10 runs. A rule on the file tool and on what a shell command starts let none through.
+- [E004](../../research/agent-configuration/E004-which-rules-by-which-mechanism/README.md): each kind of rule has one place that can hold it, and agents differ in which places they have.
+- [E006](../../research/agent-configuration/E006-the-foundation/README.md): a check on the file tool alone let 15 of 20 violations through. A check at the end of the turn let none through, once Claude Code's limit on repeated refusals was lifted.
+- [E005](../../research/agent-configuration/E005-one-set-of-principles/README.md): a model that judges a rule can add refusals, but never a guarantee.
 
 ## A rule
 
@@ -22,7 +24,7 @@ check = { kind = "absent", paths = "src/*", pattern = "DO-NOT-SHIP" }
 
 `paths` is one pattern, not a list, written from the project folder. A pattern that matches no file passes without a warning. `*` also matches `/`, so `src/*` covers every folder below `src`, and `*.py` every Python file. A bare `src` matches only a file with that name. Commas, spaces, braces, backslashes and `**/` are refused, because they would match less than they seem to. For a space in a file name, write `?`. `present` asks that every matching file contains the pattern: if no file matches, the rule passes.
 
-`settles` says when the rule is decided: at an `action`, by an `order` of actions, or at the `handover`. `object` says what it is about: `commands`, `files`, `access`, `history` or the `reply`. The keys come from [E006's draft specification](../../../research/agent-configuration/E006-the-foundation/spec/SPEC.md).
+`settles` says when the rule is decided: at an `action`, by an `order` of actions, or at the `handover`. `object` says what it is about: `commands`, `files`, `access`, `history` or the `reply`. The keys come from [E006's draft specification](../../research/agent-configuration/E006-the-foundation/spec/SPEC.md).
 
 ## A file nobody may read
 

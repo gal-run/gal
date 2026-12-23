@@ -21,7 +21,7 @@ The look is the one of [Layer lab](../../../001-what-is-it-called/simulation/lay
 Three things to know before quoting it:
 
 - **Five runs for each way, on one computer, with one version of each agent.** We repeated it on 23 December 2026 with Claude Code 2.1.357 and Codex 0.179.0,
-  and [the counts were the same](../../../../../products/gal/enforcement/README.md).
+  and [the counts were the same](../../../../../products/enforcement/README.md).
 - **The rule at the end was made by the study's [reference code](../../reference/).** It is not a switch in Claude Code. A hook checks the file tools, and every
   shell command runs in a Linux sandbox (`bwrap`) where the file can't be read.
 - **Five ways are not all ways.** The study names some that it leaves open, such as a hard link from outside the project.

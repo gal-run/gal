@@ -7,6 +7,9 @@
 **With two questions about their own project: does it arrive, and does it hold? Four commands answer and fix them: `gal scan`, `gal lock`, `gal try` and `gal send`.** The web app shows the
 same report, in the same words.
 
+**Changed on the same day.** The founder decided that whether a rule holds belongs to a product of its own. So `gal` now asks only the first question, and `gal lock` and `gal try` are
+not part of it. What this study measured about them stands, and their code is in commit `c0876d0`. [The library behind them](../../../products/enforcement/README.md) waits.
+
 Testing the answers with the real agents was worth it. The scan, which reads documentation, was wrong in 6 of 30 cases. Without the test we would have shipped those six.
 
 ## What we built, and why
@@ -72,7 +75,7 @@ to do, no word of our studies stands in the first answer, the command and the we
 
 - **Whether people find it simple.** Nobody outside has used it yet.
 - The counts are from one Linux computer with Claude Code 2.1.357 and Codex 0.179.0. On the Mac only the product's own tests ran. A new version can change every answer here, which is why
-  `gal try` is part of the product.
+  the product keeps a test that starts both agents.
 - A lock for the two agents only. For the other 25 the scan says *not known*.
 - The stand-in shows what an agent lets a model do. It doesn't show what a model would try.
 - Files that load later aren't tried: rules for some paths, files in subfolders, and tool servers.

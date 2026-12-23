@@ -6,7 +6,7 @@ rust-version = "1.80"
 description = "Decides where a rule for a coding agent can be enforced, and enforces it there (questions E004 to E006)"
 license = "Apache-2.0"
 repository = "https://github.com/gal-run/gal"
-homepage = "https://github.com/gal-run/gal/tree/main/products/gal/enforcement"
+homepage = "https://github.com/gal-run/gal/tree/main/products/enforcement"
 # Not published to crates.io. The version is the product's, set when a release is cut.
 publish = false
 

@@ -1,35 +1,21 @@
 # Start here
 
-You write things down for your coding agents: instructions, skills, rules about what they may not touch. Two questions decide whether that works.
+You write things down for your coding agents: instructions, skills, settings. That works only when it arrives. Claude Code reads `CLAUDE.md`, and Codex reads `AGENTS.md`. When both files are there, Claude Code skips `AGENTS.md` and says nothing.
 
-- **Does it arrive?** Your agent may not read the file at all. Claude Code reads `CLAUDE.md`, and Codex reads `AGENTS.md`.
-- **Does it hold?** A rule may stop one tool and leave another way open. The usual rule on a file still lets a script read it.
+`gal` shows what arrives, and tells you what to do.
 
-`gal` answers both, and tells you what to do.
-
-## Three steps
+## Look at your project
 
 ```
 cd your-project
 gal scan
 ```
 
-The first table shows what arrives at each of your agents, the second what holds. Below them is what to fix, most often with a command to type.
+The table shows what arrives at each of your agents. Below it is what to fix, most often with a command to type. Run it again after a fix.
 
-```
-gal lock .env
-gal try .env
-```
+## What to write
 
-The first command closes a file to your agents. The second one tests it, with a decoy in place of your file.
-
-## Two words
-
-**Advice** is text that an agent reads, such as `AGENTS.md` or a skill. It can follow it or not.
-
-**A lock** is a setting that the agent's program keeps, whatever the model decides.
-
-Write advice for how you want the work done. Use a lock for what must never happen.
+Write what you decided and nobody could work out: a naming rule, a choice of library, a folder to leave alone. What an agent finds in the code by itself doesn't need a line. [Here is why](https://github.com/gal-run/gal/blob/main/research/agent-configuration/020-what-is-a-configuration-worth/README.md).
 
 ## Install
 
@@ -40,4 +26,4 @@ cd products/gal/cli
 cargo install --locked --path .
 ```
 
-`gal` changes nothing in your project until you run `gal lock` or type a command that it suggests. It sends nothing anywhere until you run `gal send`.
+`gal` changes nothing in your project. You decide which of its commands you type. It sends nothing anywhere until you run `gal send`.

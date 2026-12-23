@@ -12,7 +12,7 @@ import tempfile
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parents[1]
-REPO = HERE.parents[2]
+REPO = HERE.parents[1]
 WORKERS = 4
 FAULTS = [  # file, what it says, what the fault says, the guarantee it breaks
     ("gate.rs", "code: 2 }", "code: 0 }", "an error refuses"),
@@ -132,7 +132,7 @@ def attempt(crate, fault):
 def share(faults):
     """One copy of the crate for each worker, so its dependencies are built once."""
     with tempfile.TemporaryDirectory(dir=REPO.parent) as temp:
-        crate = Path(temp) / "products/gal/enforcement"
+        crate = Path(temp) / "products/enforcement"
         shutil.copytree(HERE, crate, ignore=shutil.ignore_patterns("target"))
         (Path(temp) / "research").symlink_to(REPO / "research")
         return [attempt(crate, fault) for fault in faults]

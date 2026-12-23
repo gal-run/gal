@@ -12,9 +12,8 @@ import (
 )
 
 const report = `{"schema":2,"project":"shop","agents":[{"id":"claude-code","name":"Claude Code"}],"agents_found":true,
-"arrives":[{"name":"CLAUDE.md","files":1,"agents":{"claude-code":{"answer":"yes"}}}],
-"holds":[{"name":".env","files":1,"agents":{"claude-code":{"answer":"partly","why":"a script gets in"}}}],
-"fixes":[{"what":".env is locked in name only.","do":"gal lock .env","is_command":true}],"documentation_read":"2026-12-14"}`
+"arrives":[{"name":"CLAUDE.md","files":1,"agents":{"claude-code":{"answer":"yes"}}},{"name":"AGENTS.md","files":1,"agents":{"claude-code":{"answer":"partly","why":"CLAUDE.md names it"}}}],
+"fixes":[{"what":"Claude Code doesn't read AGENTS.md.","do":"echo '@AGENTS.md' >> CLAUDE.md","is_command":true}],"documentation_read":"2026-12-14"}`
 
 func serve(t *testing.T, folder, token string) func(method, path, body, auth string) *httptest.ResponseRecorder {
 	t.Helper()
@@ -43,7 +42,7 @@ func TestAReportThatIsSentIsListedAndShown(t *testing.T) {
 	if w := call("PUT", "/v1/projects/shop", report, ""); w.Code != http.StatusNoContent {
 		t.Fatalf("%d %s", w.Code, w.Body)
 	}
-	call("PUT", "/v1/projects/tidy", strings.Replace(report, `[{"what":".env is locked in name only.","do":"gal lock .env","is_command":true}]`, "[]", 1), "")
+	call("PUT", "/v1/projects/tidy", strings.Replace(report, `[{"what":"Claude Code doesn't read AGENTS.md.","do":"echo '@AGENTS.md' >> CLAUDE.md","is_command":true}]`, "[]", 1), "")
 	var all []Summary
 	// Another process that uses the same folder sees the same: nothing is held in memory.
 	if err := json.Unmarshal(serve(t, folder, "")("GET", "/v1/projects", "", "").Body.Bytes(), &all); err != nil {
@@ -56,7 +55,7 @@ func TestAReportThatIsSentIsListedAndShown(t *testing.T) {
 	if err := json.Unmarshal(call("GET", "/v1/projects/shop", "", "").Body.Bytes(), &one); err != nil {
 		t.Fatal(err)
 	}
-	if one.Report.Holds[0].Agents["claude-code"] != (Cell{"partly", "a script gets in"}) || one.Report.Fixes[0].Do != "gal lock .env" {
+	if one.Report.Arrives[1].Agents["claude-code"] != (Cell{"partly", "CLAUDE.md names it"}) || one.Report.Fixes[0].Do != "echo '@AGENTS.md' >> CLAUDE.md" {
 		t.Fatalf("%+v", one)
 	}
 }

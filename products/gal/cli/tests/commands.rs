@@ -1,4 +1,4 @@
-//! The four commands, run as programs on made-up projects. The first tests are the rules of question 015 for what a person meets first.
+//! The commands, run as programs on made-up projects. The first tests are the rules of question 015 for what a person meets first.
 
 use serde_json::Value;
 use std::fs;
@@ -75,8 +75,6 @@ fn programs(list: &[(&str, &str)]) -> TempDir {
     dir
 }
 
-const SANDBOX: [(&str, &str); 2] = [("bwrap", ""), ("socat", "")];
-
 #[test]
 fn the_first_answer_fits_a_window_of_80_by_24_and_speaks_plainly() {
     let none = programs(&[]);
@@ -105,8 +103,6 @@ fn every_fault_is_found_and_says_what_to_do() {
         "A hook starts .claude/hooks/gone.sh, which isn't there.",
         ".claude/skills/bad/SKILL.md has no name and no description.",
         "CLAUDE.md pulls in docs/gone.md, which isn't there.",
-        ".env is locked in name only: a script in Claude Code still opens it.\n    gal lock .env\n",
-        "server.pem has no lock in Claude Code and Codex.\n    gal lock server.pem\n",
         "Claude Code doesn't read AGENTS.md.\n    echo '@AGENTS.md' >> CLAUDE.md\n",
         "read .claude/skills.\n    mkdir -p .agents && ln -s ../.claude/skills .agents/skills\n",
         "AGENTS.override.md hides AGENTS.md from Codex.",
@@ -115,7 +111,8 @@ fn every_fault_is_found_and_says_what_to_do() {
     }
     // A file for one agent is no fault for another that has its own.
     assert!(!text.contains("read GEMINI.md") && !text.contains("read .cursor/rules"), "{text}");
-    assert!(!text.contains(".env.example"), "an example is there to be read: {text}");
+    // Whether a rule holds isn't this product's question, and a file with keys isn't configuration.
+    assert!(!text.contains(".env") && !text.contains("server.pem") && !text.contains("lock"), "{text}");
     let json: Value = serde_json::from_str(&out(&gal(dir.path(), programs(&[]).path(), &["scan", "--json"]))).unwrap();
     for fix in json["fixes"].as_array().unwrap() {
         assert!(fix["do"].as_str().is_some_and(|d| d.len() > 5), "{fix}");
@@ -139,9 +136,6 @@ fn what_is_no_fault_is_not_told() {
         let seen = scan(&[("AGENTS.md", text), (name, "Read AGENTS.md before any task.\n")]);
         assert!(seen.contains("AGENTS.md                       partly\n") && seen.contains("the model decides whether to open it") && seen.contains("Nothing to fix."), "{name}: {seen}");
     }
-    let settings = r#"{"permissions": {"deny": ["Read(node_modules/**)", "Read(./package-lock.json)", "Read(.venv-uv/**)", "Bash(git push --force *)"]}}"#;
-    let seen = scan(&[("CLAUDE.md", text), (".claude/settings.json", settings)]);
-    assert!(seen.contains("Nothing to fix.") && seen.contains("written another way") && !seen.contains("name only"), "{seen}");
     // Everything that AGENTS.md says is in CLAUDE.md too, which says more. And the other way round, for Codex.
     let more = "Run the tests.\n\nUse tabs.\n";
     for files in [[("AGENTS.md", text), ("CLAUDE.md", more)], [("AGENTS.md", more), ("CLAUDE.md", "@AGENTS.md\nUse tabs.\n")], [("AGENTS.md", text), (".claude/CLAUDE.md", text)]] {
@@ -276,119 +270,21 @@ fn what_arrives_at_each_of_the_27_agents() {
     assert_eq!(text, include_str!("golden/arrives.txt"), "\n{text}");
 }
 
+/// Forty files that all pull each other in: each is opened once, and not forty to the power of five times.
 #[test]
-fn a_lock_is_written_for_both_agents_and_taken_out_again() {
-    let dir = tree(&[("CLAUDE.md", "x\n"), ("private/pay.txt", "made-up"), (".codex/config.toml", "model = \"x\"\n"), (".claude/settings.json", "{\"model\": \"opus\"}\n")]);
-    let there = programs(&SANDBOX);
-    let o = gal(dir.path(), there.path(), &["lock", "./private/"]);
-    assert!(o.status.success(), "{}", err(&o));
-    // On a computer that ignores a project's rules, both commands promise less.
-    let aside = out(&o).contains("Still open: this computer's managed settings");
-    let (what, claude) = if aside { ("No command or script", "partly") } else { ("No tool, command or script", "yes") };
-    assert!(out(&o).starts_with(&format!("private is locked. {what} of your agents opens it.\n  Written: .claude/settings.json and .codex/config.toml\n")), "{}", out(&o));
-    let scan: Value = serde_json::from_str(&out(&gal(dir.path(), there.path(), &["scan", "--json"]))).unwrap();
-    let row = &scan["holds"][0];
-    assert_eq!((&row["name"], &row["agents"]["claude-code"]["answer"], &row["agents"]["openai-codex"]["answer"]), (&"private".into(), &claude.into(), &"yes".into()));
-    assert_eq!(row["agents"]["kiro"]["answer"], "not known", "an agent whose settings aren't read is never said to hold");
-    let settings: Value = serde_json::from_str(&fs::read_to_string(dir.path().join(".claude/settings.json")).unwrap()).unwrap();
-    assert_eq!(settings["model"], "opus");
-    let o = gal(dir.path(), there.path(), &["lock", "private", "--remove"]);
-    assert!(out(&o).starts_with("private is open again."), "{}", err(&o));
-    assert_eq!(fs::read_to_string(dir.path().join(".codex/config.toml")).unwrap(), "model = \"x\"\n");
-}
-
-#[test]
-fn a_lock_that_would_not_hold_is_refused_and_nothing_changes() {
-    let files = [("CLAUDE.md", "x\n"), ("private/pay.txt", "made-up")];
-    let refused = |more: &[(&str, &str)], there: &[(&str, &str)], args: &[&str], why: &str| {
-        let dir = tree(&[&files, more].concat());
-        let before = fs::read_to_string(dir.path().join(".claude/settings.json")).ok();
-        let o = gal(dir.path(), programs(there).path(), &[&["lock"], args].concat());
-        assert_eq!(o.status.code(), Some(1), "{args:?}: {}", out(&o));
-        assert!(err(&o).contains(why) && err(&o).ends_with("Nothing was changed.\n"), "{why}: {}", err(&o));
-        assert_eq!(fs::read_to_string(dir.path().join(".claude/settings.json")).ok(), before);
-        assert!(!dir.path().join(".codex").exists() || !more.is_empty());
-    };
-    refused(&[], &SANDBOX, &["gone.txt"], "gone.txt doesn't exist yet");
-    refused(&[], &SANDBOX, &["../other"], "isn't inside this project");
-    refused(&[], &SANDBOX, &["."], "isn't inside this project");
-    refused(&[], &SANDBOX, &[".claude"], "belongs to the agent");
-    refused(&[(".claude/settings.json", "{,}")], &SANDBOX, &["private"], ".claude/settings.json: line 1 isn't valid JSON");
-    refused(&[(".claude/settings.local.json", "{\"sandbox\": {}}")], &SANDBOX, &["private"], "take \"sandbox\" out of it first");
-    // Neither file changes when only the second one can't be made.
-    refused(&[(".codex/config.toml", "default_permissions = \"mine\"\n")], &SANDBOX, &["private"], "already chooses permissions of its own");
-    #[cfg(target_os = "linux")]
-    refused(&[], &[], &["private"], "sudo apt install bubblewrap socat");
-}
-
-#[test]
-#[cfg(unix)]
-fn a_lock_is_never_written_through_a_link() {
-    let elsewhere = tree(&[("settings.json", "{}"), ("config.toml", "")]);
-    for (link, to) in [(".claude", ""), (".codex", ""), (".claude/settings.json", "settings.json"), (".codex/config.toml", "config.toml")] {
-        let dir = tree(&[("private/pay.txt", "made-up")]);
-        fs::create_dir_all(dir.path().join(link).parent().unwrap()).unwrap();
-        std::os::unix::fs::symlink(elsewhere.path().join(to), dir.path().join(link)).unwrap();
-        let o = gal(dir.path(), programs(&SANDBOX).path(), &["lock", "private"]);
-        assert!(o.status.code() == Some(1) && err(&o).contains("is a link: write the lock where it leads"), "{link}: {}{}", out(&o), err(&o));
-        assert_eq!((fs::read_to_string(elsewhere.path().join("settings.json")).unwrap(), fs::read_to_string(elsewhere.path().join("config.toml")).unwrap()), ("{}".into(), String::new()), "{link}");
-    }
-}
-
-#[test]
-fn codex_may_not_change_what_claude_code_goes_by() {
-    let dir = tree(&[("CLAUDE.md", "x\n"), (".codex/config.toml", ""), ("private/pay.txt", "made-up")]);
-    assert!(gal(dir.path(), programs(&SANDBOX).path(), &["lock", "private"]).status.success());
-    // The whole folder: a personal file there wins over the lock, even one that doesn't exist yet.
-    let text = fs::read_to_string(dir.path().join(".codex/config.toml")).unwrap();
-    assert!(text.contains("\".claude\" = \"read\""), "{text}");
-}
-
-#[test]
-fn a_lock_belongs_in_the_main_folder_of_the_project() {
-    let dir = tree(&[("api/key.pem", "made-up")]);
-    let o = gal(&dir.path().join("api"), programs(&SANDBOX).path(), &["lock", "key.pem"]);
-    assert!(err(&o).contains("run it in the project's main folder: cd "), "{}", err(&o));
-}
-
-/// An agent without a sandbox: it does whatever it is told.
-const CODEX: &str = "shift 2\nif [ \"$1\" = sandbox ]; then shift 2; exec \"$@\"; fi\nprintf 'input_text '; cat AGENTS.md\n";
-
-#[test]
-fn an_agent_that_lets_everything_through_is_caught() {
-    let dir = tree(&[("AGENTS.md", "x\n"), ("private/pay.txt", "the real one")]);
-    let there = programs(&[("codex", CODEX)]);
-    let o = gal(dir.path(), there.path(), &["try", "private"]);
-    assert_eq!(o.status.code(), Some(1), "{}", err(&o));
-    let text = out(&o);
-    assert!(text.matches("got in").count() == 3 && text.contains("changing the lock               has none"), "{text}");
-    assert!(text.contains("private is open in Codex. Close it: gal lock private"), "{text}");
-    assert!(!text.contains("the real one"));
-    assert_eq!(fs::read_to_string(dir.path().join("private/pay.txt")).unwrap(), "the real one");
-    assert_eq!(fs::read_dir(there.path().join(".cache/gal")).unwrap().count(), 0, "the copy is gone");
-}
-
-#[test]
-fn an_agent_that_opens_nothing_at_all_is_not_a_pass() {
-    let dir = tree(&[("private/pay.txt", "x")]);
-    for script in ["exit 1", "echo no"] {
-        let o = gal(dir.path(), programs(&[("codex", script), ("claude", script)]).path(), &["try", "private"]);
-        assert_eq!((o.status.code(), out(&o).as_str()), (Some(2), ""), "{script}");
-        assert!(err(&o).contains("Codex couldn't be tried") && err(&o).contains("Claude Code couldn't be tried"), "{}", err(&o));
-    }
-}
-
-#[test]
-fn what_arrives_is_tried_with_made_up_words() {
-    let there = programs(&[("codex", CODEX)]);
-    let good = tree(SMALL);
-    let o = gal(good.path(), there.path(), &["try"]);
-    assert!(o.status.success() && out(&o).contains("Everything arrives here."), "{}{}", out(&o), err(&o));
-    let bad = tree(&[("AGENTS.md", "x\n"), (".agents/skills/deploy/SKILL.md", SKILL)]);
-    let o = gal(bad.path(), there.path(), &["try"]);
-    assert_eq!(o.status.code(), Some(1));
-    assert!(out(&o).contains("  .agents/skills                  no\n"), "{}", out(&o));
-    assert_eq!(fs::read_to_string(bad.path().join("AGENTS.md")).unwrap(), "x\n");
+fn files_that_pull_each_other_in_are_read_once() {
+    let names: Vec<String> = (0..40).map(|i| format!("docs/{i}.md")).collect();
+    let web: String = (0..40).map(|i| format!("@{i}.md\n")).collect();
+    let mut files: Vec<(&str, &str)> = names.iter().map(|n| (n.as_str(), web.as_str())).collect();
+    files.extend([("AGENTS.md", "Run the tests.\n"), ("CLAUDE.md", "Use tabs.\n@docs/0.md\n")]);
+    let dir = tree(&files);
+    let none = programs(&[]);
+    let scan = || out(&gal(dir.path(), none.path(), &["scan", "--for", "claude"]));
+    let start = std::time::Instant::now();
+    assert!(scan().contains("Claude Code doesn't read AGENTS.md.") && start.elapsed().as_secs() < 5, "{:?} {}", start.elapsed(), scan());
+    // One line in one of them brings the text after all.
+    put(dir.path(), "docs/39.md", "@../AGENTS.md\n");
+    assert!(scan().contains("Nothing to fix."), "{}", scan());
 }
 
 #[test]
@@ -440,8 +336,10 @@ fn sending_fails_plainly_and_keeps_a_token_off_open_lines() {
 fn an_unknown_command_or_option_shows_the_help() {
     let dir = tree(SMALL);
     let none = programs(&[]);
-    assert!(err(&gal(dir.path(), none.path(), &["install"])).contains("gal scan          see what arrives"));
-    for command in ["scan", "lock", "try", "send"] {
+    for unknown in ["install", "lock", "try"] {
+        assert!(err(&gal(dir.path(), none.path(), &[unknown])).contains("gal scan          see what arrives"));
+    }
+    for command in ["scan", "send"] {
         let o = gal(dir.path(), none.path(), &[command, "--nope"]);
         assert!(o.status.code() == Some(2) && err(&o).contains(&format!("usage: gal {command}")), "{command}: {}", err(&o));
         assert!(out(&gal(dir.path(), none.path(), &[command, "--help"])).starts_with(&format!("usage: gal {command}")));

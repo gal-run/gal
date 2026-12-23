@@ -14,7 +14,7 @@ fn here() -> PathBuf {
 }
 
 fn study() -> PathBuf {
-    here().join("../../../research/agent-configuration")
+    here().join("../../research/agent-configuration")
 }
 
 fn points_py(args: &[&str]) -> String {

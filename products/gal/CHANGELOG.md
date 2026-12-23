@@ -4,26 +4,23 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ## [0.3.0](https://github.com/gal-run/gal/releases/tag/v0.3.0) - 2026-12-23
 
-`gal` now answers two questions about what you write for your agents: does it arrive, and does it hold? It says what to do about each fault, and can close a file to an agent and test it.
+`gal` now answers one question about what you write for your agents: does it arrive? It says what to do when it doesn't.
 
-It rests on questions [003](../../research/agent-configuration/003-how-do-the-parts-compose/README.md) to [012](../../research/agent-configuration/012-minimal-configuration/README.md). Two of them decide most: what other agents do with your files ([004](../../research/agent-configuration/004-what-is-portable/README.md)), and that a rule about a file holds only on the file tools and on every command together ([007](../../research/agent-configuration/007-the-foundation/README.md)). [Question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why it looks as it does.
+It rests on questions [003](../../research/agent-configuration/003-how-do-the-parts-compose/README.md) to [012](../../research/agent-configuration/012-minimal-configuration/README.md). The one that decides most is what other agents do with your files ([004](../../research/agent-configuration/004-what-is-portable/README.md)), corrected by what Claude Code and Codex did with the files of 782 public projects ([014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)). [Question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why it looks as it does, and [018](../../research/agent-configuration/018-better-than-the-labs/) where it finds more than the makers' own programs, and where it doesn't.
 
 ### Added
 
-- **`gal lock PATH`** closes a file or a folder to Claude Code and Codex, in their own settings. `--remove` opens it again.
-- **`gal try`** starts your agents in a copy and tests which of your files arrive. `gal try PATH` tests with a decoy whether a lock holds. No model is asked, so it costs nothing.
 - **`gal send`** shows the report to your team in the web app. It sends names and answers, never the text of a file.
 - **`gal scan --for AGENT`** adds an agent that you may move to, and `--check` ends with exit code 1 when there is something to fix.
 - **Configurations API**: keeps one report for each project (`/v1/projects`). It asks for a token as soon as others can reach it.
 - **Web app**: a page for your projects, one for each project, a table of 27 agents, one page for each agent, and the documentation.
 - **[Documentation](docs/start.md)**, in the repository and in the web app.
-- **Enforcement library**: the rules behind `gal lock`. Its [README](enforcement/README.md) says what was tested.
 
 ### Changed
 
-- **`gal scan`** prints two tables and what to fix, for the agents that you use. The long report of 0.2.0, with what questions 003 to 012 add, is now `gal scan --studies`. `--all` shows every file and everything to fix.
+- **`gal scan`** prints one table and what to fix, for the agents that you use. The long report of 0.2.0, with what questions 003 to 012 add, is now `gal scan --studies`. `--all` shows every file and everything to fix.
 - **`gal scan`** now opens settings, instruction files and skills, because a file that is there can still be broken. Before, it read names and sizes only.
-- **`--json`** has a new shape (`schema` 2): the two tables and what to fix.
+- **`--json`** has a new shape (`schema` 2): the table and what to fix.
 - **The registry service is now the Configurations API**, in `services/configurations-api`. `GAL_REGISTRY_ADDR` is now `GAL_ADDR`, and the web app's `GAL_REGISTRY_URL` is `GAL_API_URL`. The tables of the studies moved under `/v1/studies/`, so `/v1/parts` is `/v1/studies/parts`.
 
 ### Removed
@@ -32,10 +29,9 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 
 ### Known limits
 
-- `gal lock` and `gal try` work with Claude Code and Codex. For the other 25 agents `gal scan` says *not known* about locks.
-- What arrives comes from the agents' documentation of 14 December 2026, corrected by what Claude Code 2.1.357 and Codex 0.179.0 did in question 015. `gal try` tests the versions that you have.
-- *Arrives* doesn't mean that the agent follows it.
-- A computer's managed settings can make Claude Code ignore a project's rules. The commands say so when they find it, and only the sandbox counts there.
+- What arrives comes from the agents' documentation of 14 December 2026, corrected by what Claude Code 2.1.357 and Codex 0.179.0 did in questions 014 and 015. Agents change every week. `cargo test -- --ignored` compares the scan with the versions that you have.
+- *Arrives* doesn't mean that the agent follows it, or that a rule holds against it.
+- It doesn't find a setting whose name is misspelled. `codex doctor` does.
 - Tested on Linux (x86_64) and on a Mac with Apple silicon.
 
 ## [0.2.0](https://github.com/gal-run/gal/releases/tag/v0.2.0) - 2026-12-22

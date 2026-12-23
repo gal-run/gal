@@ -18,7 +18,7 @@ import sys
 from pathlib import Path
 
 CRATE = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(CRATE.parents[2] / "research/agent-configuration/scripts"))
+sys.path.insert(0, str(CRATE.parents[1] / "research/agent-configuration/scripts"))
 import live_release as study  # noqa: E402
 
 GATES = {"reference": study.REF, "library": CRATE / "scripts/live.py"}

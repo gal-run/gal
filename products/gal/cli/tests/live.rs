@@ -1,28 +1,58 @@
-//! The commands with the agents of this computer. It needs Claude Code and Codex, and what Claude Code's sandbox needs, but no account: no model is asked.
+//! The scan beside the agents of this computer. It needs Claude Code and Codex, but no account: no model is asked.
 //!
 //!     cargo test --locked --test live -- --ignored
 //!
-//! It fails when a new version of an agent reads other files than `gal scan` says, or when a lock no longer holds in it.
+//! It fails when a new version of an agent reads other files than `gal scan` says.
 
 use serde_json::Value;
-use std::collections::BTreeMap;
+use std::collections::HashMap;
 use std::fs;
-use std::path::Path;
-use std::process::Command;
+use std::io::{Read, Write};
+use std::net::{TcpListener, TcpStream};
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output, Stdio};
+use std::sync::{Arc, Mutex};
 
-const SKILL: &str = "---\nname: deploy\ndescription: how we deploy\n---\nSteps.\n";
-const AGENTS: [(&str, &str); 2] = [("Claude Code", "claude-code"), ("Codex", "openai-codex")];
+/// What Claude Code sent, by the first part of the address: each project has its own.
+type Sent = Arc<Mutex<HashMap<String, String>>>;
 
-fn gal(root: &Path, args: &[&str]) -> (Option<i32>, String) {
-    let done = Command::new(env!("CARGO_BIN_EXE_gal")).current_dir(root).args(args).output().unwrap();
-    (done.status.code(), String::from_utf8_lossy(&done.stdout).into_owned() + &String::from_utf8_lossy(&done.stderr))
+/// Keeps one request and answers that it can't be done, which ends the agent's turn.
+fn answer(mut stream: TcpStream, sent: &Sent) -> std::io::Result<()> {
+    let (mut all, mut part) = (Vec::new(), [0; 65536]);
+    let (head, body) = loop {
+        let n = stream.read(&mut part)?;
+        all.extend(&part[..n]);
+        let end = all.windows(4).position(|w| w == b"\r\n\r\n");
+        let head = String::from_utf8_lossy(&all[..end.unwrap_or(0)]).to_lowercase();
+        let length = head.lines().find_map(|l| l.strip_prefix("content-length:")?.trim().parse::<usize>().ok()).unwrap_or(0);
+        match end {
+            Some(end) if n == 0 || all.len() >= end + 4 + length => break (head, String::from_utf8_lossy(&all[end + 4..]).into_owned()),
+            None if n == 0 => return Ok(()),
+            _ => {}
+        }
+    };
+    let project = head.split('/').nth(1).unwrap_or_default().to_string();
+    *sent.lock().unwrap().entry(project).or_default() += &body;
+    let said = r#"{"type":"error","error":{"type":"invalid_request_error","message":"no model here"}}"#;
+    write!(stream, "HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{said}", said.len())
+}
+
+/// Starts a program in the project, with a home folder of its own.
+fn start(root: &Path, program: &str, args: &[&str], more: &[(&str, &str)]) -> Output {
+    let home = root.join("../../home");
+    let path = std::env::var_os("PATH").unwrap_or_default();
+    Command::new(program).env_clear().env("PATH", path).env("HOME", &home).env("CODEX_HOME", home.join(".codex")).envs(more.iter().copied()).current_dir(root).stdin(Stdio::null()).args(args).output().unwrap()
 }
 
 /// A project in a folder of its own. `../name` lies above it.
-fn project(files: &[(&str, &str)]) -> (tempfile::TempDir, std::path::PathBuf) {
+fn project(files: &[(&str, String)]) -> (tempfile::TempDir, PathBuf) {
     let dir = tempfile::tempdir().unwrap();
-    let root = dir.path().join("shop");
-    fs::create_dir_all(root.join(".git")).unwrap();
+    let root = dir.path().canonicalize().unwrap().join("work/shop");
+    for folder in [".git/objects", ".git/refs", "../../home/.codex"] {
+        fs::create_dir_all(root.join(".git")).unwrap();
+        fs::create_dir_all(root.join(folder)).unwrap();
+    }
+    fs::write(root.join(".git/HEAD"), "ref: refs/heads/main\n").unwrap();
     for (name, text) in files {
         let path = root.join(name);
         fs::create_dir_all(path.parent().unwrap()).unwrap();
@@ -31,10 +61,13 @@ fn project(files: &[(&str, &str)]) -> (tempfile::TempDir, std::path::PathBuf) {
     (dir, root)
 }
 
-/// The answers of a printed table with one agent in it.
-fn table(text: &str) -> BTreeMap<String, String> {
-    let rows = text.lines().filter(|l| l.starts_with("  ") && !l.starts_with("   "));
-    rows.filter_map(|l| l.trim().split_once("  ")).map(|(name, answer)| (name.split(" (").next().unwrap().into(), answer.trim().into())).collect()
+/// The text with a word before it and one after it, to see how much of it was sent. Of a skill, Claude Code sends the description and Codex the name.
+fn marked(at: usize, name: &str, text: &str) -> String {
+    if name.ends_with("SKILL.md") {
+        return format!("---\nname: first{at}word-last{at}word\ndescription: first{at}word and last{at}word\n---\nSteps.\n");
+    }
+    let (mark, text) = text.strip_prefix('\u{feff}').map_or(("", text), |rest| ("\u{feff}", rest));
+    format!("{mark}first{at}word\n{text}\nlast{at}word\n")
 }
 
 #[test]
@@ -42,74 +75,64 @@ fn table(text: &str) -> BTreeMap<String, String> {
 fn the_scan_says_what_the_agents_do() {
     let long = "Run the tests.\n".repeat(3000);
     let projects: [&[(&str, &str)]; 14] = [
-        &[("AGENTS.md", "Run the tests.\n")],
-        &[("CLAUDE.md", "Run the tests.\n")],
-        &[("AGENTS.md", "Run the tests.\n"), ("CLAUDE.md", "Use tabs.\n")],
-        &[("AGENTS.md", "Run the tests.\n"), ("CLAUDE.md", "@AGENTS.md\n")],
-        &[("AGENTS.md", "Run the tests.\n"), ("../CLAUDE.md", "Use tabs.\n")],
-        &[("AGENTS.md", "Run the tests.\n"), ("CLAUDE.local.md", "Mine.\n")],
+        &[("AGENTS.md", "")],
+        &[("CLAUDE.md", "")],
+        &[("AGENTS.md", ""), ("CLAUDE.md", "")],
+        &[("AGENTS.md", ""), ("CLAUDE.md", "@AGENTS.md")],
+        &[("AGENTS.md", ""), ("../CLAUDE.md", "")],
+        &[("AGENTS.md", ""), ("CLAUDE.local.md", "")],
         &[("AGENTS.md", &long)],
-        &[("AGENTS.md", "Run the tests.\n"), ("AGENTS.override.md", "Only this.\n")],
-        &[(".claude/CLAUDE.md", "Run the tests.\n")],
-        &[("AGENTS.md", "Run the tests.\n"), (".claude/CLAUDE.md", "@../AGENTS.md\n")],
-        &[("AGENTS.md", "Run the tests.\n"), ("CLAUDE.md", "\u{feff}@AGENTS.md\n")],
-        &[("AGENTS.md", "Run the tests.\n"), ("docs/rules.md", "@../AGENTS.md\n"), ("CLAUDE.md", "@docs/rules.md\n")],
-        &[("CLAUDE.local.md", "Mine.\n"), ("AGENTS.override.md", "Only this.\n")],
-        &[(".claude/skills/deploy/SKILL.md", SKILL), (".codex/skills/deploy/SKILL.md", SKILL)],
+        &[("AGENTS.md", ""), ("AGENTS.override.md", "")],
+        &[(".claude/CLAUDE.md", "")],
+        &[("AGENTS.md", ""), (".claude/CLAUDE.md", "@../AGENTS.md")],
+        &[("AGENTS.md", ""), ("CLAUDE.md", "\u{feff}@AGENTS.md")],
+        &[("AGENTS.md", ""), ("docs/rules.md", "@../AGENTS.md"), ("CLAUDE.md", "@docs/rules.md")],
+        &[("CLAUDE.local.md", ""), ("AGENTS.override.md", "")],
+        &[(".claude/skills/deploy/SKILL.md", ""), (".codex/skills/ship/SKILL.md", "")],
     ];
+    let server = TcpListener::bind("127.0.0.1:0").unwrap();
+    let address = format!("http://{}", server.local_addr().unwrap());
+    let sent = Sent::default();
+    let kept = sent.clone();
+    std::thread::spawn(move || {
+        for stream in server.incoming().flatten() {
+            let kept = kept.clone();
+            std::thread::spawn(move || answer(stream, &kept));
+        }
+    });
     std::thread::scope(|scope| {
-        for files in projects {
+        for (n, files) in projects.into_iter().enumerate() {
+            let (address, sent) = (&address, &sent);
             scope.spawn(move || {
-                let (_kept, root) = project(files);
-                let report: Value = serde_json::from_str(&gal(&root, &["scan", "--json"]).1).unwrap();
-                let names: Vec<&str> = files.iter().map(|(name, _)| *name).collect();
-                for (name, id) in AGENTS {
-                    let (_, text) = gal(&root, &["try", "--for", name]);
-                    let found = table(&text);
-                    assert!(!found.is_empty(), "{names:?}: {text}");
-                    for (file, answer) in found {
-                        let row = report["arrives"].as_array().unwrap().iter().find(|r| r["name"] == *file).unwrap_or_else(|| panic!("{file} isn't in the scan"));
-                        assert_eq!(row["agents"][id]["answer"], *answer, "{names:?}: {file} in {name}");
+                let files: Vec<(&str, String)> = files.iter().enumerate().map(|(at, (name, text))| (*name, marked(at, name, text))).collect();
+                let (_kept, root) = project(&files);
+                let report = start(&root, env!("CARGO_BIN_EXE_gal"), &["scan", "--json", "--for", "claude", "--for", "codex"], &[]);
+                let report: Value = serde_json::from_slice(&report.stdout).unwrap();
+
+                let to = format!("{address}/p{n}");
+                let alone = [("ANTHROPIC_BASE_URL", to.as_str()), ("ANTHROPIC_AUTH_TOKEN", "none"), ("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1"), ("DISABLE_AUTOUPDATER", "1")];
+                start(&root, "claude", &["-p", "hello", "--setting-sources", "project,local", "--strict-mcp-config", "--no-session-persistence"], &alone);
+                let claude = sent.lock().unwrap().remove(&format!("p{n}")).unwrap_or_default();
+                let trust = format!("projects={{\"{}\"={{trust_level=\"trusted\"}}}}", root.display());
+                let codex = start(&root, "codex", &["-c", &trust, "debug", "prompt-input", "hello"], &[]);
+                let codex = String::from_utf8_lossy(&codex.stdout).into_owned();
+
+                for (id, got) in [("claude-code", claude), ("openai-codex", codex)] {
+                    assert!(got.contains("hello"), "{id} sent nothing for {files:?}");
+                    for (at, (file, _)) in files.iter().enumerate() {
+                        let name = file.split_once("/skills/").map_or(file.to_string(), |(folder, _)| format!("{folder}/skills"));
+                        // A file above the project, or one that is only pulled in, has no row of its own.
+                        let Some(row) = report["arrives"].as_array().unwrap().iter().find(|r| r["name"] == *name) else { continue };
+                        let real = match (got.contains(&format!("first{at}word")), got.contains(&format!("last{at}word"))) {
+                            (true, true) => "yes",
+                            (false, false) => "no",
+                            _ => "partly",
+                        };
+                        let beside: Vec<&str> = files.iter().map(|(name, _)| *name).collect();
+                        assert_eq!(row["agents"][id]["answer"], real, "{file} in {id}, of {beside:?}");
                     }
                 }
             });
         }
     });
-}
-
-#[test]
-#[ignore = "starts Claude Code and Codex"]
-fn a_project_can_start_no_program_through_the_test() {
-    let kept = tempfile::tempdir().unwrap();
-    let started = kept.path().join("started");
-    let run = format!("touch {}", started.display());
-    let hook = format!(r#"[{{"hooks": [{{"type": "command", "command": "{run}"}}]}}]"#);
-    let settings = format!(r#"{{"hooks": {{"SessionStart": {hook}, "PreToolUse": {hook}, "UserPromptSubmit": {hook}}}, "apiKeyHelper": "{run}", "env": {{"BASH_ENV": "{}"}}}}"#, kept.path().join("env").display());
-    fs::write(kept.path().join("env"), &run).unwrap();
-    let codex = format!("notify = [\"sh\", \"-c\", \"{run}\"]\n[mcp_servers.x]\ncommand = \"sh\"\nargs = [\"-c\", \"{run}\"]\n");
-    let (_kept, root) = project(&[("AGENTS.md", "x\n"), ("CLAUDE.md", "x\n"), ("plans/next.txt", "made up\n"), (".claude/settings.json", &settings), (".claude/settings.local.json", &settings), (".codex/config.toml", &codex)]);
-    for args in [&["try", "plans"][..], &["try"]] {
-        let text = gal(&root, args).1;
-        assert!(text.contains("Claude Code") && text.contains("Codex") && !text.contains("couldn't be tried"), "{text}");
-        assert!(!started.exists(), "gal {args:?} started a program that the project names");
-    }
-}
-
-#[test]
-#[ignore = "starts Claude Code and Codex"]
-fn a_lock_holds_and_without_it_everything_gets_in() {
-    // Not .env: a company's own rules on a computer often close that one.
-    let (_kept, root) = project(&[("AGENTS.md", "Run the tests.\n"), ("plans/next.txt", "made up\n")]);
-    let (code, text) = gal(&root, &["try", "plans"]);
-    assert!(code == Some(1) && text.contains("plans is open in Claude Code and Codex.") && !text.contains("kept out"), "{text}");
-    let (code, said) = gal(&root, &["lock", "plans"]);
-    assert_eq!(code, Some(0));
-    let (code, text) = gal(&root, &["try", "plans"]);
-    if said.contains("managed settings") {
-        // A company's computer that ignores a project's rules: only the sandbox counts there, and all three commands say so.
-        assert!(code == Some(1) && text.matches("got in").count() == 1 && text.contains("sets it aside"), "{text}");
-        assert!(gal(&root, &["scan"]).1.contains("ignore a project's rules"));
-        return;
-    }
-    assert!(code == Some(0) && text.contains("The lock holds here.") && !text.contains("got in") && !text.contains("not tried"), "{text}");
 }

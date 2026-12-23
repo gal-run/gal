@@ -37,7 +37,6 @@ export default async function OneProject({ params, searchParams }: { params: Pro
     </section>
 
     {report.arrives.length > 0 && <Answers title="Does it arrive?" rows={report.arrives} agents={agents} />}
-    {report.holds.length > 0 && <Answers title="Does it hold?" rows={report.holds} agents={agents} />}
 
     {others.length > added.length && <form className="add" action={`/projects/${encodeURIComponent(project.id)}`}>
       {added.map((agent) => <input key={agent.id} type="hidden" name="with" value={agent.id} />)}
@@ -49,7 +48,7 @@ export default async function OneProject({ params, searchParams }: { params: Pro
       <button type="submit">Show it here</button>
     </form>}
     <p className="note">
-      Read from the settings and from the agents&apos; documentation of {day(report.documentation_read)}, not tried. <code>gal try</code> tests it on your computer.{' '}
+      Read from the settings and from the agents&apos; documentation of {day(report.documentation_read)}, not tried.{' '}
       <Link href="/docs/scan">What the answers mean</Link>
     </p>
   </>

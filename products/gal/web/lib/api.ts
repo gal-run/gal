@@ -25,7 +25,7 @@ export interface Count { kept: number; of: number }
 export type Answer = 'yes' | 'partly' | 'no' | 'not known'
 export interface Row { name: string; files: number; agents: Record<string, { answer: Answer; why?: string }> }
 export interface Fix { what: string; do: string; is_command: boolean }
-export interface Report { project: string; agents: { id: string; name: string }[]; agents_found: boolean; arrives: Row[]; holds: Row[]; fixes: Fix[]; documentation_read: string }
+export interface Report { project: string; agents: { id: string; name: string }[]; agents_found: boolean; arrives: Row[]; fixes: Fix[]; documentation_read: string }
 export interface Project { id: string; sent_at: string; report: Report }
 export interface Summary { id: string; name: string; sent_at: string; agents: string[]; to_fix: number }
 

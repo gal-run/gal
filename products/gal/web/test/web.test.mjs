@@ -39,9 +39,9 @@ const cells = (words) => Object.fromEntries(['claude-code', 'openai-codex', 'kir
 const REPORT = {
   schema: 2, project: 'shop <b>', agents: [{ id: 'claude-code', name: 'Claude Code' }, { id: 'openai-codex', name: 'Codex' }], agents_found: true,
   arrives: [{ name: 'CLAUDE.md', files: 1, agents: cells([{ answer: 'yes' }, { answer: 'no', why: 'it has an import that copies this over once' }, { answer: 'not known' }]) },
+    { name: 'AGENTS.md', files: 1, agents: cells([{ answer: 'partly', why: 'CLAUDE.md names it' }, { answer: 'yes' }, { answer: 'yes' }]) },
     { name: '.claude/skills', files: 3, agents: cells([{ answer: 'yes' }, { answer: 'no' }, { answer: 'no' }]) }],
-  holds: [{ name: '.env', files: 1, agents: cells([{ answer: 'partly', why: 'a script gets in' }, { answer: 'no' }, { answer: 'not known' }]) }],
-  fixes: [{ what: '.env is locked in name only: a script in Claude Code still opens it.', do: 'gal lock .env', is_command: true }, { what: 'Codex doesn’t read .mcp.json.', do: 'It can copy that over once, with its own import.', is_command: false }],
+  fixes: [{ what: 'Codex doesn’t read CLAUDE.md.', do: 'mv CLAUDE.md AGENTS.md', is_command: true }, { what: 'Codex doesn’t read .mcp.json.', do: 'It can copy that over once, with its own import.', is_command: false }],
   documentation_read: '2026-12-14',
 }
 const put = (id, report) => fetch(`${service}/v1/projects/${id}`, { method: 'PUT', body: JSON.stringify(report) }).then((r) => assert.equal(r.status, 204))
@@ -78,7 +78,7 @@ test('without a project the first page says how to send one', async () => {
   assert.match(html, /<code>gal send<\/code>/)
 })
 
-test('a project shows the words of the command: what arrives, what holds and what to do', async () => {
+test('a project shows the words of the command: what arrives and what to do', async () => {
   await put('shop', REPORT)
   await put('tidy', { ...REPORT, project: 'tidy', fixes: [] })
   const listed = await page(`${app}/projects`)
@@ -86,22 +86,22 @@ test('a project shows the words of the command: what arrives, what holds and wha
   assert.match(listed, /shop &lt;b&gt;/)
   const html = await page(`${app}/projects/shop`)
   assert.match(html, /<h2>2 to fix<\/h2>/)
-  assert.match(html, /<code>gal lock \.env<\/code>/)
+  assert.match(html, /<code>mv CLAUDE\.md AGENTS\.md<\/code>/)
   const rows = [...html.matchAll(/<tr><th scope="row"><code>([^<]+)<\/code>.*?<\/tr>/g)].map(([row, name]) => [name, ...[...row.matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1])])
-  assert.deepEqual(rows, [['CLAUDE.md', 'yes', 'no'], ['.claude/skills', 'yes', 'no'], ['.env', 'partly', 'no']])
-  assert.match(html, /a script gets in/)
+  assert.deepEqual(rows, [['CLAUDE.md', 'yes', 'no'], ['AGENTS.md', 'partly', 'yes'], ['.claude/skills', 'yes', 'no']])
+  assert.match(html, /CLAUDE\.md names it/)
   assert.match(await page(`${app}/projects/tidy`), /<h2>Nothing to fix<\/h2>/)
   assert.equal((await fetch(`${app}/projects/gone`)).status, 404)
 })
 
 test('another agent is one more column', async () => {
   const html = await page(`${app}/projects/shop?with=kiro&with=nobody`)
-  assert.equal([...html.matchAll(/<th scope="col">Kiro<\/th>/g)].length, 2)
+  assert.equal([...html.matchAll(/<th scope="col">Kiro<\/th>/g)].length, 1)
   assert.doesNotMatch(html, /nobody<\/th>/)
 })
 
 test('no page speaks in the words of the studies before somebody asks for them', async () => {
-  for (const path of ['/projects', '/projects/shop', '/agents', '/docs', '/docs/scan', '/docs/lock', '/docs/try', '/docs/send']) {
+  for (const path of ['/projects', '/projects/shop', '/agents', '/docs', '/docs/scan', '/docs/send', '/docs/service', '/docs/limits']) {
     const text = (await page(app + path)).replaceAll('DeepSeek Harness', '').replaceAll(/<(script|style)[\s\S]*?<\/\1>/g, '').replaceAll(/<[^>]+>/g, ' ')
     assert.doesNotMatch(text, /\b(harness|trigger|precedence|question 0\d\d|0\d\d)\b/i, path)
   }

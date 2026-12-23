@@ -1,5 +1,7 @@
 # gal lock
 
+*Not part of GAL now. This says what the command did, for whoever takes it up again.*
+
 Closes a file or a folder to your agents.
 
 ```

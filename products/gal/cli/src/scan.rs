@@ -1,4 +1,4 @@
-//! `gal scan`: does what you wrote for your agents arrive, and does it hold? One screen, from [`crate::report`].
+//! `gal scan`: does what you wrote for your agents arrive? One screen, from [`crate::report`].
 //!
 //! `--studies` prints what every study says about each file, as `--all` did before question 015: the half (001), the effect and the trigger (002), what
 //! happens to a deny when someone else adds a rule (003), what other agents do with the file (004), which standard defines it (005), whether a rule about
@@ -42,7 +42,7 @@ struct JsonReport<'a> {
 const USAGE: &str = "usage: gal scan [FOLDER] [--for AGENT] [--all] [--check] [--json]
 
 Shows what you wrote for your coding agents in FOLDER (default: here), whether it arrives at
-each of them and whether it holds, and how to fix what doesn't.
+each of them, and how to fix what doesn't.
 
   --for AGENT   add an agent, by name: --for \"Gemini CLI\". Can be given more than once
   --all         every file and everything to fix, however long

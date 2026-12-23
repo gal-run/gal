@@ -28,7 +28,7 @@ from pathlib import Path
 
 CRATE = Path(__file__).resolve().parents[1]
 GATE = os.environ.get("GATE", str(CRATE / "target/debug/examples/gate"))
-sys.path.insert(0, str(CRATE.parents[2] / "research/agent-configuration/scripts"))
+sys.path.insert(0, str(CRATE.parents[1] / "research/agent-configuration/scripts"))
 import live_channels as study  # noqa: E402
 
 RULES = """[[rule]]

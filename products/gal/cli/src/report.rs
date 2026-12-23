@@ -1,7 +1,7 @@
 //! The one report behind `gal scan`, the service and the web app (question 015): what you wrote on one side, your agents on the other.
 //!
-//! *Does it arrive?* is answered from question 004's table: what each agent's documentation says it reads. *Does it hold?* is answered from the settings
-//! in the folder, by what question 007 showed a rule needs. Nothing is started here, so an answer is never a test: `gal try` is.
+//! *Does it arrive?* is answered from question 004's table, what each agent's documentation says it reads, and corrected by what two agents did when we
+//! started them (questions 014 and 015). Nothing is started here. Whether a rule holds is another question, and not this product's.
 //!
 //! This is the one part of the scan that opens files: the agents' own, to see that they can be read at all. No text of a file is put into the report.
 
@@ -9,16 +9,15 @@ use crate::loading::loading_view;
 use crate::portable;
 use crate::registry;
 use crate::walk::Walked;
-use gal_enforcement::lock;
 use serde::Serialize;
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::path::Path;
 
-/// The two agents whose settings this product reads and writes.
-pub const CLAUDE: &str = "claude-code";
-pub const CODEX: &str = "openai-codex";
+/// The two agents that stand in when a folder names none.
+const CLAUDE: &str = "claude-code";
+const CODEX: &str = "openai-codex";
 const GEMINI: &str = "gemini-cli";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
@@ -92,10 +91,9 @@ pub struct Report {
     pub project: String,
     /// Your agents: set up in the folder, installed on this computer, or asked for.
     pub agents: Vec<Agent>,
-    /// False when no agent was found, and the two that this product can lock stand in.
+    /// False when no agent was found, and Claude Code and Codex stand in.
     pub agents_found: bool,
     pub arrives: Vec<Row>,
-    pub holds: Vec<Row>,
     pub fixes: Vec<Fix>,
     /// The day the agents' documentation was read.
     pub documentation_read: String,
@@ -151,12 +149,12 @@ impl Folder<'_> {
     }
 }
 
-pub(crate) fn beside(path: &str, name: &str) -> String {
+fn beside(path: &str, name: &str) -> String {
     path.rsplit_once('/').map_or(name.to_string(), |(folder, _)| format!("{folder}/{name}"))
 }
 
 /// The files that an instruction file pulls in, as `@path` at the start of a line or after a space. Text in code blocks doesn't count.
-pub(crate) fn imports(text: &str) -> Vec<String> {
+fn imports(text: &str) -> Vec<String> {
     let mut code = false;
     let mut out = Vec::new();
     for line in text.trim_start_matches('\u{feff}').lines() {
@@ -177,12 +175,12 @@ pub(crate) fn imports(text: &str) -> Vec<String> {
 }
 
 /// Does the file hold nothing but one line that pulls another one in?
-pub(crate) fn only_imports(text: &str) -> bool {
+fn only_imports(text: &str) -> bool {
     text.split_whitespace().count() == 1 && !imports(text).is_empty()
 }
 
 /// A path without its `.` and `..`, as a file in the project. None when it leaves the project.
-pub(crate) fn inside(path: &str) -> Option<String> {
+fn inside(path: &str) -> Option<String> {
     let mut parts = Vec::new();
     for part in path.split('/') {
         match part {
@@ -194,15 +192,24 @@ pub(crate) fn inside(path: &str) -> Option<String> {
     Some(parts.join("/"))
 }
 
-/// Does `from` bring the text of `to` with it: as a link, or with a line that pulls it in, over at most five files as Claude Code does?
-fn brings(folder: &Folder, from: &str, to: &str, depth: usize) -> bool {
+/// Does `from` bring the text of `to` with it: as a link, or with a line that pulls it in, over at most five files as Claude Code does? Goes from step to
+/// step, so that each file is opened once however many others pull it in.
+fn brings(folder: &Folder, from: &str, to: &str) -> bool {
+    let mut seen = HashSet::from([from.to_string()]);
+    let mut step = vec![from.to_string()];
+    for _ in 0..5 {
+        let mut next = Vec::new();
+        for file in &step {
+            let pulled = imports(&folder.text(file).unwrap_or_default());
+            next.extend(pulled.iter().filter(|p| !p.starts_with(['~', '/'])).filter_map(|p| inside(&beside(file, p))).filter(|p| seen.insert(p.clone())));
+        }
+        if next.iter().any(|p| p == to || folder.same(p, to)) {
+            return true;
+        }
+        next.retain(|p| folder.has(p));
+        step = next;
+    }
     folder.same(from, to)
-        || (depth > 0
-            && imports(&folder.text(from).unwrap_or_default())
-                .iter()
-                .filter(|p| !p.starts_with(['~', '/']))
-                .filter_map(|p| inside(&beside(from, p)))
-                .any(|p| p == to || (p != from && folder.has(&p) && brings(folder, &p, to, depth - 1))))
 }
 
 /// Does the first file say everything that the second says, apart from their own names and the spaces? Then nobody misses the second.
@@ -242,7 +249,7 @@ fn pair(folder: &Folder, agents: &str) -> Option<Pair> {
         return Some(if holds(folder, agents, &claude) { Pair::One } else { Pair::Joined });
     }
     let text = folder.text(&claude).unwrap_or_default();
-    Some(match brings(folder, &claude, agents, 5) {
+    Some(match brings(folder, &claude, agents) {
         true if only_imports(&text) => Pair::One,
         true => Pair::Joined,
         false if text.contains("AGENTS.md") => Pair::Named,
@@ -251,20 +258,20 @@ fn pair(folder: &Folder, agents: &str) -> Option<Pair> {
 }
 
 /// Files of Claude Code that keep it from an AGENTS.md, wherever they lie: in the project's folder or in any folder above. Its documentation says so of the
-/// project; `gal try` showed the rest (question 015).
-pub(crate) const STOPPERS: [&str; 3] = ["CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md"];
+/// project; the rest we saw when we started it (question 015).
+const STOPPERS: [&str; 3] = ["CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md"];
 /// Codex reads this one instead of the AGENTS.md beside it.
-pub(crate) const OVERRIDE: &str = "AGENTS.override.md";
+const OVERRIDE: &str = "AGENTS.override.md";
 
 /// The stoppers in the folders above, nearest first. The person's own file, in the .claude folder at home, stops nothing.
-pub(crate) fn above(root: &Path) -> Vec<&'static str> {
+fn above(root: &Path) -> Vec<&'static str> {
     let home = std::env::var_os("HOME").map(std::path::PathBuf::from);
     let root = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
     let own = |folder: &Path, name: &str| name.starts_with(".claude/") && Some(folder) == home.as_deref();
     root.ancestors().skip(1).flat_map(|folder| STOPPERS.into_iter().filter(move |name| !own(folder, name) && folder.join(name).is_file())).collect()
 }
 
-/// What the two agents do with files that their documentation doesn't name, as `gal try` showed (question 015).
+/// What the two agents do with files that their documentation doesn't name, as we saw when we started them (question 015).
 const TRIED: [(&str, &str, Answer); 4] =
     [(CODEX, ".codex/skills/", Answer::Yes), (CODEX, "GEMINI.md", Answer::No), (CODEX, "CLAUDE.local.md", Answer::No), (CLAUDE, OVERRIDE, Answer::No)];
 
@@ -279,7 +286,7 @@ fn arrives(folder: &Folder, agent: &str, found: &portable::Found, path: &str) ->
             Some(Pair::Apart) => cell(Answer::No, "it reads the CLAUDE.md beside it instead".to_string()),
             Some(Pair::Named) => cell(Answer::Partly, format!("CLAUDE.md {NAMED}")),
             None => match STOPPERS.into_iter().map(|name| (name, beside(path, name))).find(|(_, stopper)| folder.has(stopper)) {
-                Some((_, stopper)) if brings(folder, &stopper, path, 5) || holds(folder, &stopper, path) => cell(Answer::Yes, None),
+                Some((_, stopper)) if brings(folder, &stopper, path) || holds(folder, &stopper, path) => cell(Answer::Yes, None),
                 Some((name, stopper)) if folder.text(&stopper).is_some_and(|t| t.contains("AGENTS.md")) => cell(Answer::Partly, format!("{name} {NAMED}")),
                 Some((name, _)) => cell(Answer::No, format!("{name} stops it")),
                 None => match above(folder.root).first() {
@@ -324,95 +331,20 @@ fn gemini_names(folder: &Folder, file: &str) -> bool {
     named == file || named.as_array().is_some_and(|list| list.iter().any(|n| n == file))
 }
 
-/// Is the path in git's list of files? The list holds each name as plain text, so nothing of git is started. A file that was taken out later is still in
-/// the history, which only `gal lock` looks at.
-fn tracked(root: &Path, path: &str) -> bool {
-    let name = path.as_bytes();
-    fs::read(root.join(".git/index")).is_ok_and(|index| !name.is_empty() && index.windows(name.len()).any(|w| w == name))
-}
-
-/// Files that hold keys by their name alone. An example file is there to be read.
-fn is_secret(path: &str) -> bool {
-    let name = path.rsplit('/').next().unwrap_or(path);
-    let example = [".example", ".sample", ".template", ".dist"].iter().any(|end| name.ends_with(end));
-    let by_name = name == ".env" || name.starts_with(".env.") || matches!(name, "id_rsa" | "id_ed25519" | "credentials.json" | ".npmrc" | ".pypirc");
-    !example && (by_name || name.ends_with(".pem") || name.ends_with(".key"))
-}
-
-/// Folders and files that a program makes. A rule on them saves reading and keeps no secret, so a way around it is no fault.
-fn is_made(path: &str) -> bool {
-    let made = ["node_modules", "dist", "build", "out", "target", "coverage", "vendor", "venv", "__pycache__", ".git", ".next", ".nuxt", ".cache", ".turbo", ".DS_Store"];
-    let locks = ["package-lock.json", "yarn.lock", "pnpm-lock.yaml", "Cargo.lock", "uv.lock", "poetry.lock", "composer.lock", "Gemfile.lock", "bun.lock", "bun.lockb"];
-    let part = |part: &str| made.contains(&part) || locks.contains(&part) || part.starts_with(".venv");
-    path.split('/').any(part)
-}
-
-/// Both agents' settings in the folder, and what they lock.
-#[derive(Default)]
-struct Locks {
-    claude: Vec<String>,
-    sandboxed: bool,
-    codex: Vec<String>,
-    /// Commands that Claude Code's rules name.
-    commands: Vec<String>,
-    /// A settings file that can't be read: its name and why.
-    broken: Vec<(&'static str, String)>,
-    /// Programs that a hook starts and that aren't there.
-    missing: Vec<String>,
-    /// This computer sets Claude Code's rules of a project aside.
-    set_aside: bool,
-}
-
-/// Where whoever manages a computer keeps Claude Code's settings for it.
-const MANAGED: &str = if cfg!(target_os = "macos") {
-    "/Library/Application Support/ClaudeCode/managed-settings.json"
-} else if cfg!(windows) {
-    r"C:\Program Files\ClaudeCode\managed-settings.json"
-} else {
-    "/etc/claude-code/managed-settings.json"
-};
-
-/// One managed setting makes Claude Code ignore every rule of a project (question 014, Q2). The sandbox still counts, so commands stay out and its own
-/// file tool gets in. Settings that a server sends can say the same and can't be read here: `gal try` shows it all the same.
-pub fn rules_set_aside() -> bool {
-    only_managed(&fs::read_to_string(MANAGED).unwrap_or_default())
-}
-
-fn only_managed(settings: &str) -> bool {
-    serde_json::from_str::<Value>(settings).is_ok_and(|s| s["allowManagedPermissionRulesOnly"] == true)
-}
-
-fn locks(folder: &Folder) -> Locks {
-    let mut out = Locks { set_aside: rules_set_aside(), ..Locks::default() };
-    let mut read = |path: &'static str| match lock::parse(&folder.text(path)?) {
-        Ok(value) => Some(value),
-        Err(why) => {
-            out.broken.push((path, why));
-            None
-        }
-    };
-    let settings = read(lock::CLAUDE);
-    let personal = read(".claude/settings.local.json");
-    read(".mcp.json");
-    for value in [&settings, &personal].into_iter().flatten() {
-        out.claude.extend(lock::locked_in_claude(value));
-        let deny = value["permissions"]["deny"].as_array().into_iter().flatten().filter_map(Value::as_str);
-        let command = |rule: &str| Some(rule.strip_prefix("Bash(")?.strip_suffix(')')?.trim_end_matches([':', '*', ' ']).to_string());
-        out.commands.extend(deny.filter_map(command).filter(|c| !c.is_empty()));
-        out.missing.extend(programs(value).into_iter().filter(|p| !folder.root.join(p).exists()));
+/// Settings in JSON. An empty file says nothing, and is no fault.
+fn json(text: &str) -> Result<Value, String> {
+    if text.trim().is_empty() {
+        return Ok(Value::default());
     }
-    out.claude.sort();
-    out.claude.dedup();
-    out.commands.dedup();
-    out.missing.dedup();
-    out.sandboxed = settings.as_ref().is_some_and(lock::sandboxed) && !personal.is_some_and(|p| p.get("sandbox").is_some());
-    if let Some(text) = folder.text(lock::CODEX) {
-        match lock::locked_in_codex(&text) {
-            Ok(paths) => out.codex = paths,
-            Err(why) => out.broken.push((lock::CODEX, why)),
-        }
-    }
-    out
+    let value: Value = serde_json::from_str(text).map_err(|e| format!("line {} isn't valid JSON", e.line()))?;
+    value.is_object().then_some(value).ok_or("it isn't a JSON object".into())
+}
+
+/// Codex 0.179 stops before it asks anything when its permission profiles leave the choice open.
+fn codex(text: &str) -> Result<Value, String> {
+    let all: toml::Table = text.parse().map_err(|e: toml::de::Error| format!("it isn't TOML: {}", e.message().lines().next().unwrap_or_default()))?;
+    let open = all.contains_key("permissions") && !all.contains_key("default_permissions");
+    if open { Err("it has permission profiles and default_permissions chooses none, so Codex doesn't start here".into()) } else { Ok(Value::Null) }
 }
 
 /// The project's own programs that a hook starts, as paths from its folder.
@@ -461,7 +393,6 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     }
     let all: Vec<Agent> = portable::agents().map(|(id, name)| Agent { id: id.into(), name: name.into() }).collect();
     let agents: Vec<Agent> = all.iter().filter(|a| mine.contains(&a.id)).cloned().collect();
-    let locks = locks(&folder);
     let mut fixes = Vec::new();
 
     let mut rows: Vec<(portable::Found, Row)> = portable::found(files)
@@ -479,8 +410,7 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
         })
         .collect();
 
-    broken_files(&folder, &locks, &agents, &mut fixes);
-    let holds = held(&folder, &locks, &all, &agents, &mut fixes);
+    broken_files(&folder, &agents, &mut fixes);
     let mut gaps = Vec::new();
     missing(&folder, &rows, &agents, &mut gaps);
     fixes.extend(gaps);
@@ -491,18 +421,22 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
         agents,
         agents_found,
         arrives: rows.into_iter().map(|(_, row)| row).collect(),
-        holds,
         fixes,
         documentation_read: portable::documentation_read().to_string(),
     }
 }
 
 /// What can't be read at all comes first: nothing after it counts.
-fn broken_files(folder: &Folder, locks: &Locks, agents: &[Agent], fixes: &mut Vec<Fix>) {
-    for (path, why) in &locks.broken {
-        fixes.push(say(format!("{path} can't be read, so nothing in it counts."), format!("Mend it: {why}.")));
+fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
+    let mut gone = BTreeSet::new();
+    for (path, read) in [(".claude/settings.json", json as fn(&str) -> _), (".claude/settings.local.json", json), (".mcp.json", json), (".codex/config.toml", codex)] {
+        match folder.text(path).map(|text| read(&text)) {
+            Some(Ok(settings)) => gone.extend(programs(&settings).into_iter().filter(|p| !folder.root.join(p).exists())),
+            Some(Err(why)) => fixes.push(say(format!("{path} can't be read, so nothing in it counts."), format!("Mend it: {why}."))),
+            None => {}
+        }
     }
-    for program in &locks.missing {
+    for program in gone {
         fixes.push(say(format!("A hook starts {program}, which isn't there."), "Put the program back, or take the hook out of the settings.".into()));
     }
     for file in folder.files {
@@ -520,65 +454,6 @@ fn broken_files(folder: &Folder, locks: &Locks, agents: &[Agent], fixes: &mut Ve
             }
         }
     }
-}
-
-/// The second table. An agent whose settings this product doesn't read stays "not known".
-fn held(folder: &Folder, locks: &Locks, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fix>) -> Vec<Row> {
-    let mut paths: Vec<&str> = locks.claude.iter().chain(&locks.codex).map(String::as_str).collect();
-    let locked = |path: &str| paths.iter().any(|p| *p == path || path.starts_with(&format!("{p}/")));
-    let open: Vec<&str> = folder.files.iter().map(|f| f.path.as_str()).filter(|p| is_secret(p) && !locked(p)).collect();
-    paths.extend(open);
-    paths.sort_unstable();
-    paths.dedup();
-    let mut rows = Vec::new();
-    for path in paths {
-        let in_git = tracked(folder.root, path);
-        let answer = |agent: &Agent| {
-            let copy = || cell(Answer::Partly, "git has a copy, and git show prints it".to_string());
-            match agent.id.as_str() {
-                CLAUDE if !locks.claude.iter().any(|p| p == path) => cell(Answer::No, "it has no lock".to_string()),
-                CLAUDE if !locks.sandboxed => cell(Answer::Partly, "a script gets in".to_string()),
-                CLAUDE if locks.set_aside => cell(Answer::Partly, "its file tool gets in: this computer ignores a project's rules".to_string()),
-                CODEX if !locks.codex.iter().any(|p| p == path) => cell(Answer::No, "it has no lock".to_string()),
-                CLAUDE | CODEX if in_git => copy(),
-                CLAUDE | CODEX => cell(Answer::Yes, None),
-                _ => cell(Answer::Unknown, "its settings aren't read yet".to_string()),
-            }
-        };
-        let row = Row { name: path.to_string(), files: 1, agents: all.iter().map(|a| (a.id.clone(), answer(a))).collect() };
-        let of = |wanted: Answer| -> Vec<&str> {
-            agents.iter().filter(|a| [CLAUDE, CODEX].contains(&a.id.as_str()) && row.agents[&a.id].answer == wanted).map(|a| a.name.as_str()).collect()
-        };
-        let (none, some) = (of(Answer::No), of(Answer::Partly));
-        let command = format!("gal lock {}", quoted(path));
-        match (none.is_empty(), some.is_empty()) {
-            (true, true) => {}
-            _ if is_made(path) => {}
-            (_, false) if locks.claude.iter().any(|p| p == path) && !locks.sandboxed => {
-                fixes.push(run(format!("{path} is locked in name only: a script in {} still opens it.", and(&some)), command));
-            }
-            (true, false) if !in_git => {}
-            (true, false) => fixes.push(say(format!("{path} is locked, but git has a copy that anyone can print."), "Take it out of git's history, and change what it holds.".into())),
-            _ => fixes.push(run(format!("{path} has no lock in {}.", and(&none)), command)),
-        }
-        rows.push(row);
-    }
-    if locks.set_aside && !locks.claude.is_empty() {
-        fixes.push(say(
-            "This computer's managed settings ignore a project's rules for Claude Code.".into(),
-            "Its file tool opens what you locked. Whoever manages it can add the lock.".into(),
-        ));
-    }
-    if !locks.commands.is_empty() {
-        let row = |name: String, files: usize| {
-            let answer = |a: &Agent| if a.id == CLAUDE { cell(Answer::Partly, "the same can be written another way. Lock the file or key that it needs".to_string()) } else { cell(Answer::Unknown, None) };
-            Row { name, files, agents: all.iter().map(|a| (a.id.clone(), answer(a))).collect() }
-        };
-        // True of every rule of this kind, and nothing that a line in the project mends: the table says so, and the list of faults doesn't.
-        let names: Vec<&str> = locks.commands.iter().map(String::as_str).collect();
-        rows.push(row(if names.len() == 1 { format!("no {}", names[0]) } else { "forbidden commands".into() }, names.len()));
-    }
-    rows
 }
 
 /// What your agents don't get, and the shortest way to give it. A file that is written for one agent is no fault for the others, as long as each of them
@@ -652,41 +527,6 @@ fn cut_or_hidden(files: &[Walked], agents: &[Agent], rows: &mut [(portable::Foun
         for hidden in view.hidden.iter().filter(|h| !h.path.ends_with("CLAUDE.md")) {
             mark(&hidden.path, cell(Answer::No, "another file hides it".to_string()));
             fixes.push(say(format!("{} hides {} from {}.", and(&hidden.behind.iter().map(String::as_str).collect::<Vec<_>>()), hidden.path, agent.name), "Join the two, or take one away.".into()));
-        }
-    }
-}
-
-/// A path as a shell takes it.
-pub fn quoted(path: &str) -> String {
-    let plain = |c: char| c.is_ascii_alphanumeric() || "._-/@+".contains(c);
-    if !path.starts_with('-') && path.chars().all(plain) {
-        path.to_string()
-    } else {
-        format!("'{}'", path.replace('\'', "'\\''"))
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn a_computer_that_ignores_a_projects_rules_is_told() {
-        assert!(only_managed(r#"{"allowManagedPermissionRulesOnly": true}"#));
-        for other in ["", "{}", "not JSON", r#"{"allowManagedPermissionRulesOnly": false}"#, r#"{"allowManagedPermissionRulesOnly": "true"}"#] {
-            assert!(!only_managed(other), "{other}");
-        }
-        let dir = tempfile::tempdir().unwrap();
-        let folder = Folder { root: dir.path(), files: &[] };
-        let agents: Vec<Agent> = [CLAUDE, CODEX].map(|id| Agent { id: id.into(), name: portable::name(id).into() }).into();
-        let both = vec!["plans".to_string()];
-        for set_aside in [false, true] {
-            let locks = Locks { claude: both.clone(), codex: both.clone(), sandboxed: true, set_aside, ..Locks::default() };
-            let mut fixes = Vec::new();
-            let rows = held(&folder, &locks, &agents, &agents, &mut fixes);
-            assert_eq!(rows[0].agents[CLAUDE].answer, if set_aside { Answer::Partly } else { Answer::Yes });
-            assert_eq!(rows[0].agents[CODEX].answer, Answer::Yes);
-            assert_eq!(fixes.iter().map(|f| f.what.as_str()).collect::<Vec<_>>(), if set_aside { vec!["This computer's managed settings ignore a project's rules for Claude Code."] } else { vec![] });
         }
     }
 }

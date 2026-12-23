@@ -12,7 +12,7 @@ import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, ti
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
-sys.path[:0] = [str(ROOT / "research/agent-configuration/scripts"), str(ROOT / "products/gal/enforcement/scripts")]
+sys.path[:0] = [str(ROOT / "research/agent-configuration/scripts"), str(ROOT / "products/enforcement/scripts")]
 import access  # noqa: E402  the library's own rerun of the study
 import live_channels as study  # noqa: E402
 
