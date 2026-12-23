@@ -145,5 +145,5 @@ So the form needs three things: a **reader** that checks the file, something tha
 
 - The definitions are ours. A proof shows that they fit together, and not that others use the words like this. Some people call the `/prime` command itself priming.
 - The table of things is a judgement, by one AI. Others may put a thing elsewhere, and then the four questions say where we disagree.
-- The hook was tried with one agent, one model and one small project. It can't `set` anything and can't perform a tool's work. Starting it takes time at every action. Whether it holds against a model that looks for a way around it is a question for enforcement.
+- The hook was tried with one agent, one model and one small project. It can't `set` anything and can't perform a tool's work. Starting it takes time at every action. A command or a search can touch any place, and the hook can't see which. So when a configuration restricts something, it asks the person about each of them. Our first version let them through, and a review of the code found that. Whether it holds against a model that looks for a way around it is a question for enforcement.
 - Codex has hooks too. We didn't test them.
