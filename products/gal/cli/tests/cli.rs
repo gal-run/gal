@@ -1,4 +1,4 @@
-//! `gal scan`, run as a program on synthetic folders. The demo folder is the one question 001's demo used; its expected output is the golden file.
+//! `gal scan`, run as a program on synthetic folders, and above all `--studies`: what each study says. The demo folder is the one question 001's demo used; its expected output is the golden file.
 
 use serde_json::Value;
 use std::collections::BTreeMap;
@@ -63,10 +63,11 @@ fn snapshot(root: &Path) -> BTreeMap<String, Vec<u8>> {
 fn the_demo_folder_prints_exactly_the_golden_report() {
     let dir = tree(&DEMO);
     let folder = dir.path().to_str().unwrap();
-    for (args, golden) in [(vec![folder, "--all"], include_str!("golden/acme-service-parts.txt")), (vec![folder], include_str!("golden/acme-service-short.txt"))] {
+    for (args, golden) in [(vec![folder, "--studies"], include_str!("golden/acme-service-parts.txt")), (vec![folder, "--all"], include_str!("golden/acme-service-report.txt"))] {
         let o = run(&args);
         assert!(o.status.success(), "{}", err(&o));
-        assert_eq!(out(&o).replace(folder, "<folder>"), golden, "{args:?}");
+        let name = dir.path().file_name().unwrap().to_str().unwrap();
+        assert_eq!(out(&o).replace(folder, "<folder>").replace(name, "acme-service"), golden, "{args:?}");
     }
 }
 
@@ -79,18 +80,9 @@ fn the_command_in_question_001s_demo_video_still_prints_what_the_video_shows() {
 }
 
 #[test]
-fn anything_but_scan_is_refused_with_the_usage() {
-    for args in [vec![], vec!["."], vec!["--json"], vec!["install"]] {
-        let o = Command::new(BIN).env_clear().args(&args).output().unwrap();
-        assert_eq!((o.status.code(), out(&o).as_str()), (Some(2), ""), "{args:?}");
-        assert!(err(&o).starts_with("usage: gal scan"), "{args:?}");
-    }
-}
-
-#[test]
 fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
     let dir = tree(&DEMO);
-    let o = run(&["--json", dir.path().to_str().unwrap()]);
+    let o = run(&["--studies", "--json", dir.path().to_str().unwrap()]);
     let v: Value = serde_json::from_str(&out(&o)).unwrap();
     assert_eq!((v["schema"].as_i64(), v["truncated"].as_bool()), (Some(1), Some(false)));
     let c = &v["configuration"];
@@ -129,16 +121,10 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
 fn for_one_agent_says_what_that_agent_does_with_each_file() {
     let dir = tree(&DEMO);
     let folder = dir.path().to_str().unwrap();
-    let text = out(&run(&[folder, "--for", "Gemini CLI", "--all"]));
+    let text = out(&run(&[folder, "--for", "Gemini CLI", "--studies"]));
     assert!(text.contains("What does Gemini CLI do with these files?") && text.contains("its own documentation names GEMINI.md"), "{text}");
     assert!(!text.contains("agents that have such files"), "{text}");
-    let short = out(&run(&[folder, "--for", "Gemini CLI"]));
-    for says in ["What does Gemini CLI do with them?", "  tool servers           uses the same shape, so an entry can be copied\n", "  Gemini CLI 0.73.0  only if its settings name AGENTS.md", "  Gemini CLI  their order decides, so an added rule can undo a deny\n"] {
-        assert!(short.contains(says), "{says}: {short}");
-    }
-    assert!(!short.contains("Claude Code  the strictest"), "only the agent that was asked for: {short}");
-    assert!(out(&run(&[folder, "--for", "claude-code"])).contains("  CLAUDE.md              its own file\n"));
-    let v: Value = serde_json::from_str(&out(&run(&[folder, "--json", "--for", "gemini-cli"]))).unwrap();
+    let v: Value = serde_json::from_str(&out(&run(&[folder, "--studies", "--json", "--for", "gemini-cli"]))).unwrap();
     let items = v["portability"]["items"].as_array().unwrap();
     assert_eq!(v["portability"]["source"], "question 004 table of 2026-12-14 (gal-run/gal)");
     assert!(items.len() == 5 && items.iter().all(|i| i["agents"].as_array().unwrap().len() == 1 && i["agents"][0]["agent"] == "gemini-cli"), "{items:?}");
@@ -147,19 +133,6 @@ fn for_one_agent_says_what_that_agent_does_with_each_file() {
         assert_eq!((o.status.code(), out(&o).as_str()), (Some(2), ""), "{args:?}");
         assert!(err(&o).contains("--for needs one of: claude-code, openai-codex"), "{args:?}");
     }
-}
-
-#[test]
-fn the_short_report_says_when_a_client_reads_only_the_first_part_of_a_file() {
-    let small = tree(&[("AGENTS.md", "x\n")]);
-    let large = tree(&[("AGENTS.md", &"x".repeat(200_000))]);
-    let row = |dir: &TempDir, args: &[&str]| {
-        let args = [&[dir.path().to_str().unwrap()], args].concat();
-        out(&run(&args)).lines().find_map(|l| l.strip_prefix("  AGENTS.md ")).unwrap().trim().to_string()
-    };
-    assert_eq!((row(&small, &[]).as_str(), row(&large, &[]).as_str()), ("5 of 6", "5 of 6 (1 only the first part)"));
-    assert_eq!((row(&small, &["--for", "openai-codex"]).as_str(), row(&large, &["--for", "openai-codex"]).as_str()), ("yes", "only the first part"));
-    assert_eq!(row(&large, &["--for", "gemini-cli"]), "no", "Gemini CLI reads it only under a setting");
 }
 
 #[test]
@@ -173,8 +146,7 @@ fn halves_only_leaves_the_parts_out_of_the_json_too() {
 fn a_file_only_question_002_names_is_found() {
     let dir = tree(&[(".github/prompts/release.prompt.md", "Release.\n")]);
     let folder = dir.path().to_str().unwrap();
-    assert!(out(&run(&[folder])).contains("Files: 1. Guidance: 0, controls: 0, not sorted by the study: 1"));
-    let text = out(&run(&[folder, "--all"]));
+    let text = out(&run(&[folder, "--studies"]));
     assert!(text.contains("  .github/prompts/release.prompt.md\n    command: text for the model; by the user"), "{text}");
     assert!(!text.contains("No agent configuration file found."));
 }
@@ -183,15 +155,7 @@ fn a_file_only_question_002_names_is_found() {
 fn with_no_folder_given_it_reads_the_current_folder() {
     let dir = tree(&DEMO);
     let o = Command::new(BIN).env_clear().current_dir(dir.path()).arg("scan").output().unwrap();
-    assert!(out(&o).contains("Files: 9. Guidance: 4, controls: 2"), "{}", out(&o));
-}
-
-#[test]
-fn a_folder_with_no_agent_configuration_says_so() {
-    let dir = tree(&[("README.md", "hello\n"), ("src/main.rs", "fn main() {}\n")]);
-    let o = run(&[dir.path().to_str().unwrap()]);
-    assert!(out(&o).contains("No agent configuration file found."));
-    assert!(!out(&o).contains("guidance:"));
+    assert!(out(&o).contains("\n  GEMINI.md "), "{}", out(&o));
 }
 
 #[test]
@@ -229,6 +193,7 @@ fn it_changes_no_file() {
     let before = snapshot(dir.path());
     run(&[dir.path().to_str().unwrap()]);
     run(&["--json", dir.path().to_str().unwrap()]);
+    run(&["--studies", dir.path().to_str().unwrap()]);
     assert_eq!(before, snapshot(dir.path()));
 }
 
@@ -236,10 +201,10 @@ fn it_changes_no_file() {
 fn a_file_name_cannot_write_to_the_terminal() {
     let dir = tree(&[(".cursor/rules/\u{1b}[31mred.mdc", "x\n"), (".cursor/rules/ok.mdc", "x\n")]);
     let folder = dir.path().to_str().unwrap();
-    for args in [vec![folder], vec![folder, "--all"]] {
+    for args in [vec![folder], vec![folder, "--studies"]] {
         assert!(!run(&args).stdout.contains(&0x1b), "an escape character in a file name reached the output: {args:?}");
     }
-    assert!(out(&run(&[folder, "--all"])).contains("Found, not coded in 001 (no half): 2 files"));
+    assert!(out(&run(&[folder, "--studies"])).contains("Found, not coded in 001 (no half): 2 files"));
 }
 
 #[test]
@@ -250,8 +215,8 @@ fn a_folder_with_more_files_than_the_limit_says_the_list_may_be_incomplete() {
         fs::write(dir.path().join(format!("f{i:05}.txt")), "").unwrap();
     }
     let o = run(&[dir.path().to_str().unwrap()]);
-    assert!(out(&o).contains("the scan stopped there, so the list above may be incomplete."));
-    let v: Value = serde_json::from_str(&out(&run(&["--json", dir.path().to_str().unwrap()]))).unwrap();
+    assert!(out(&o).contains("The folder holds more than 5000 files. The scan stopped there."));
+    let v: Value = serde_json::from_str(&out(&run(&["--studies", "--json", dir.path().to_str().unwrap()]))).unwrap();
     assert_eq!(v["truncated"], true);
     assert_eq!(v["configuration"]["files"][0]["path"], "CLAUDE.md", "the files found before the limit are still reported");
 }

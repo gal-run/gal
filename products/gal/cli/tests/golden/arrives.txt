@@ -1,0 +1,60 @@
+CLAUDE.md
+  yes       amp claude-code devin-desktop factory kilo-code muse-code oh-my-pi opencode openhands pi zed
+  partly    github-copilot goose hermes-agent vs-code
+  no        antigravity-cli mini-swe-agent mistral-vibe openai-codex zcode
+  not known cline deepseek-harness gemini-cli grok-build kimi-code-cli kiro qwen-code
+AGENTS.md
+  yes       amp antigravity-cli claude-code cline deepseek-harness devin-desktop factory goose grok-build hermes-agent kilo-code kimi-code-cli kiro mistral-vibe muse-code oh-my-pi openai-codex opencode openhands pi qwen-code vs-code
+  partly    gemini-cli github-copilot zcode zed
+  no        mini-swe-agent
+  not known 
+.claude/rules
+  yes       amp claude-code grok-build
+  partly    
+  no        antigravity-cli mini-swe-agent mistral-vibe openai-codex zcode
+  not known cline deepseek-harness devin-desktop factory gemini-cli github-copilot goose hermes-agent kilo-code kimi-code-cli kiro muse-code oh-my-pi opencode openhands pi qwen-code vs-code zed
+.cursor/rules
+  yes       devin-desktop grok-build
+  partly    hermes-agent
+  no        antigravity-cli claude-code kilo-code mini-swe-agent oh-my-pi
+  not known amp cline deepseek-harness factory gemini-cli github-copilot goose kimi-code-cli kiro mistral-vibe muse-code openai-codex opencode openhands pi qwen-code vs-code zcode zed
+GEMINI.md
+  yes       gemini-cli openhands
+  partly    github-copilot zed
+  no        antigravity-cli claude-code kilo-code mini-swe-agent oh-my-pi openai-codex
+  not known amp cline deepseek-harness devin-desktop factory goose grok-build hermes-agent kimi-code-cli kiro mistral-vibe muse-code opencode pi qwen-code vs-code zcode
+.github/copilot-instructions.md
+  yes       github-copilot vs-code
+  partly    zed
+  no        antigravity-cli claude-code kilo-code mini-swe-agent oh-my-pi
+  not known amp cline deepseek-harness devin-desktop factory gemini-cli goose grok-build hermes-agent kimi-code-cli kiro mistral-vibe muse-code openai-codex opencode openhands pi qwen-code zcode
+.claude/skills
+  yes       claude-code devin-desktop github-copilot goose kilo-code opencode
+  partly    kimi-code-cli oh-my-pi
+  no        antigravity-cli cline deepseek-harness factory gemini-cli grok-build kiro mini-swe-agent openai-codex pi qwen-code vs-code zcode zed
+  not known amp hermes-agent mistral-vibe muse-code openhands
+.mcp.json
+  yes       claude-code openhands
+  partly    
+  no        amp antigravity-cli cline devin-desktop factory gemini-cli github-copilot goose grok-build hermes-agent kilo-code kimi-code-cli kiro mini-swe-agent mistral-vibe muse-code openai-codex opencode pi qwen-code zcode zed
+  not known deepseek-harness oh-my-pi vs-code
+.claude/commands
+  yes       claude-code oh-my-pi
+  partly    
+  no        antigravity-cli factory gemini-cli github-copilot kilo-code kiro mini-swe-agent mistral-vibe openai-codex opencode qwen-code zcode
+  not known amp cline deepseek-harness devin-desktop goose grok-build hermes-agent kimi-code-cli muse-code openhands pi vs-code zed
+.claude/agents
+  yes       claude-code grok-build
+  partly    vs-code
+  no        antigravity-cli factory gemini-cli github-copilot kilo-code kiro mini-swe-agent mistral-vibe openai-codex opencode qwen-code zcode
+  not known amp cline deepseek-harness devin-desktop goose hermes-agent kimi-code-cli muse-code oh-my-pi openhands pi zed
+.kiro/steering
+  yes       kiro
+  partly    
+  no        
+  not known amp antigravity-cli claude-code cline deepseek-harness devin-desktop factory gemini-cli github-copilot goose grok-build hermes-agent kilo-code kimi-code-cli mini-swe-agent mistral-vibe muse-code oh-my-pi openai-codex opencode openhands pi qwen-code vs-code zcode zed
+.agents/skills
+  yes       antigravity-cli cline deepseek-harness devin-desktop factory gemini-cli github-copilot goose grok-build kilo-code kiro openai-codex opencode pi qwen-code vs-code zcode zed
+  partly    kimi-code-cli oh-my-pi
+  no        claude-code mini-swe-agent
+  not known amp hermes-agent mistral-vibe muse-code openhands

@@ -1,7 +1,7 @@
 import type { NextConfig } from 'next'
 
 // The page needs nothing from another origin; Next's own inline scripts and React's inline styles are why 'unsafe-inline' is there.
-const policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'none'"
+const policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"
 
 const config: NextConfig = {
   poweredByHeader: false,

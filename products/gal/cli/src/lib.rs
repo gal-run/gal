@@ -11,14 +11,18 @@
 //! A half comes only from the registry. A file the registry does not name has no half and is reported as "not coded in 001". A file listed here
 //! is a file an agent's documentation names; it does not show that the agent loaded or followed it, and no rule reads it.
 
-pub mod brief;
+pub mod attempt;
 pub mod compose;
 pub mod loading;
+pub mod lock;
 pub mod parts;
 pub mod portable;
 pub mod reach;
 pub mod recognize;
 pub mod registry;
+pub mod report;
 pub mod scan;
+pub mod send;
 pub mod standards;
+pub mod table;
 pub mod walk;

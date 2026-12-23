@@ -8,6 +8,8 @@
 
 use crate::compose;
 use crate::parts::{self, Parts};
+use crate::registry;
+use crate::report::Answer;
 use crate::walk::Walked;
 use serde::{Deserialize, Serialize};
 use std::collections::BTreeMap;
@@ -79,11 +81,140 @@ pub struct Portability {
 
 /// The id of an agent given by id or by name, in any case.
 pub fn agent_id(given: &str) -> Option<&'static str> {
-    table().agents.iter().find(|a| a.id.eq_ignore_ascii_case(given) || a.name.eq_ignore_ascii_case(given)).map(|a| a.id.as_str())
+    table().agents.iter().find(|a| a.id.eq_ignore_ascii_case(given) || a.name.eq_ignore_ascii_case(given)).map(|a| a.id.as_str()).or_else(|| {
+        // The names a person types.
+        [("claude", "claude-code"), ("codex", "openai-codex"), ("copilot", "github-copilot"), ("gemini", "gemini-cli")].iter().find(|(short, _)| given.eq_ignore_ascii_case(short)).map(|(_, id)| *id)
+    })
 }
 
 pub fn agent_ids() -> Vec<&'static str> {
     table().agents.iter().map(|a| a.id.as_str()).collect()
+}
+
+pub fn agents() -> impl Iterator<Item = (&'static str, &'static str)> {
+    // A person says "Codex", and the study "OpenAI Codex".
+    table().agents.iter().map(|a| (a.id.as_str(), if a.id == "openai-codex" { "Codex" } else { a.name.as_str() }))
+}
+
+pub fn documentation_read() -> &'static str {
+    &table().documentation_read
+}
+
+/// One file or folder that is here and that some agent reads, as the simple report lists it.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct Found {
+    /// As a person sees it: `CLAUDE.md` or `.claude/skills`.
+    pub name: String,
+    /// As the study names it. A folder ends with `/`.
+    pub family: String,
+    pub files: Vec<String>,
+    /// The study's item. `None` for a file that only the registry of question 001 knows: other agents weren't asked about it.
+    item: Option<&'static str>,
+}
+
+/// What is here, in the study's order. A skill is a folder with a `SKILL.md`, and counts once.
+pub fn found(walked: &[Walked]) -> Vec<Found> {
+    let mut out: Vec<Found> = Vec::new();
+    let families = || table().items.iter().flat_map(|i| i.paths.iter().map(move |p| (p.as_str(), i.id.as_str())));
+    let mut others: BTreeMap<String, Vec<String>> = BTreeMap::new();
+    for file in walked {
+        let segments: Vec<&str> = file.path.split('/').collect();
+        let known = families().any(|(p, _)| parts::names(p.trim_end_matches('/'), p.ends_with('/'), &segments));
+        let own = || SEEN.iter().find(|(name, _)| file.path == *name).map(|(name, _)| name.to_string());
+        if let Some(family) = registry::instructions(&file.path).or_else(own).filter(|_| !known) {
+            others.entry(family).or_default().push(file.path.clone());
+        }
+    }
+    let listed = families().filter(|(_, item)| !matches!(*item, "hook-format" | "plugin-format")).map(|(family, item)| {
+        let holds = |path: &str| parts::names(family.trim_end_matches('/'), family.ends_with('/'), &path.split('/').collect::<Vec<_>>());
+        let skill = |path: &str| item != "foreign-skill-paths" || path.ends_with("/SKILL.md");
+        (family.to_string(), Some(item), walked.iter().map(|w| w.path.clone()).filter(|p| holds(p) && skill(p)).collect::<Vec<_>>())
+    });
+    for (family, item, files) in listed.chain(others.into_iter().map(|(family, files)| (family, None, files))) {
+        if !files.is_empty() {
+            // One file alone goes by its own path: it may lie in a folder.
+            let name = if files.len() == 1 && !family.ends_with('/') { files[0].clone() } else { family.trim_end_matches('/').to_string() };
+            out.push(Found { name, family, files, item });
+        }
+    }
+    out
+}
+
+/// Files of one agent that the studies' tables don't name, and whose they are: question 008 saw the second one, and question 015 both.
+const SEEN: [(&str, &str); 2] = [("CLAUDE.local.md", "claude-code"), ("AGENTS.override.md", "openai-codex")];
+
+/// Why some agents don't read a file, in the words of the report.
+pub(crate) const IMPORT: &str = "it has an import that copies this over once";
+pub(crate) const OWN_FILE: &str = "it keeps this in a file of its own";
+
+pub fn name(id: &str) -> &'static str {
+    agents().find(|(other, _)| *other == id).map_or("an agent", |(_, name)| name)
+}
+
+impl Found {
+    /// A file that tells an agent how to work, whoever it is written for.
+    pub fn is_instructions(&self) -> bool {
+        matches!(self.item, None | Some("agents-md" | "other-instruction-files")) || self.family == "CLAUDE.md"
+    }
+
+    /// Tool servers, commands, subagents and rules for some paths.
+    pub fn is_other(&self) -> bool {
+        !self.is_instructions() && self.item != Some("foreign-skill-paths")
+    }
+
+    /// What the documentation of `agent` says about the file, and why it isn't a plain yes.
+    pub fn answer(&self, agent: &str, path: &str) -> (Answer, Option<String>) {
+        let Some(item) = self.item else {
+            let own = registry::owner(path) == Some(agent) || SEEN.contains(&(path, agent));
+            return (if own { Answer::Yes } else { Answer::Unknown }, None);
+        };
+        let said = &table().agents.iter().find(|a| a.id == agent).expect("an id of the table").items[item];
+        let detail = said.detail.clone().unwrap_or_default();
+        let own = item != "agents-md" && parts::classify(path).iter().any(|k| k.agents.iter().any(|a| a == agent));
+        // Another agent's folder that is only carried over is no folder that is read.
+        let kept: String = detail.split(';').filter(|c| !["migration", "/import", "global"].iter().any(|w| c.contains(w))).collect::<Vec<_>>().join(";");
+        match said.code.as_str() {
+            _ if own => (Answer::Yes, None),
+            "reads" | "reads-with-limits" => match self.named(item, &kept, path) {
+                Some(true) if said.code == "reads" => (Answer::Yes, None),
+                Some(true) => (Answer::Partly, Some(detail)),
+                // The documentation lists every folder that skills are read from. Of the other files it lists some, and says nothing about the rest.
+                Some(false) if item == "foreign-skill-paths" => (Answer::No, Some("it reads skills from another folder".into())),
+                _ => (Answer::Unknown, None),
+            },
+            // The documentation names the file for some of these agents, beside a way to carry it over: that isn't a plain no.
+            "imports" if item == "mcp-config" && detail.contains(".mcp.json") => (Answer::Unknown, None),
+            "imports" => (Answer::No, Some(IMPORT.into())),
+            "own-format" | "same-shape" | "other-shape" => (Answer::No, Some(OWN_FILE.into())),
+            "none" => (Answer::No, Some("it has nothing like it".into())),
+            _ => (Answer::Unknown, None),
+        }
+    }
+
+    /// Does what the documentation says cover this file? An item is a family of files, and agents differ in which of them they read. `None` when the
+    /// words name none of them in a project, or only one in the person's home folder.
+    fn named(&self, item: &str, said: &str, path: &str) -> Option<bool> {
+        let entry = table().items.iter().find(|i| i.id == item)?;
+        let word = |family: &str| match item {
+            "foreign-skill-paths" => family.split('/').next().unwrap_or(family).to_string(),
+            _ => family.trim_end_matches('/').trim_end_matches(".md").trim_start_matches(".github/").to_string(),
+        };
+        let mentions = |word: &str| {
+            said.match_indices(word).any(|(at, _)| {
+                let (before, after) = (&said[..at], &said[at + word.len()..]);
+                !before.ends_with("~/") && !after.starts_with(|c: char| c.is_ascii_alphanumeric())
+            })
+        };
+        let here = |family: &str| parts::names(family.trim_end_matches('/'), family.ends_with('/'), &path.split('/').collect::<Vec<_>>());
+        let named: Vec<&String> = entry.paths.iter().filter(|f| mentions(&word(f))).collect();
+        match named.iter().any(|f| here(f)) {
+            true => Some(true),
+            // One file and no name for it in the words: they are about that file.
+            false if named.is_empty() && !entry.paths[0].ends_with('/') && here(&entry.paths[0]) && !said.contains("~/") => Some(true),
+            false if named.is_empty() => None,
+            false => Some(false),
+        }
+    }
 }
 
 /// Build the view: every item with a file here and, for each agent (or the one asked for), what it does with it.
@@ -150,20 +281,6 @@ fn others(item: &Item) -> usize {
 fn shown(files: &[String]) -> String {
     let named: Vec<String> = files.iter().take(3).map(|f| f.escape_debug().to_string()).collect();
     if files.len() > 3 { format!("{} and {} more", named.join(", "), files.len() - 3) } else { named.join(", ") }
-}
-
-/// The short answer for one item: what the one agent does with it, or how many of the others take it as it is.
-pub(crate) fn short(item: &Item, only: Option<&str>) -> String {
-    if only.is_some() {
-        let reader = &item.agents[0];
-        let its_own = item.item != "agents-md" && reader.own.len() >= item.files.len();
-        return if its_own { "its own file".into() } else { answer(&reader.code).into() };
-    }
-    let count = |codes: &[&str]| item.agents.iter().filter(|a| codes.contains(&a.code.as_str())).count();
-    let taken = count(&["reads", "same-shape", "reads-with-limits"]);
-    let but = [(count(&["reads-with-limits"]), "with a limit"), (count(&["same-shape"]), "once the entry is copied")];
-    let but: Vec<String> = but.iter().filter(|(n, _)| *n > 0).map(|(n, says)| format!("{n} {says}")).collect();
-    format!("{taken} of {}{}", others(item), if but.is_empty() { String::new() } else { format!(" ({})", but.join(", ")) })
 }
 
 /// The lines of the report, or none when no item is here. With one agent asked for, what it does with each item; otherwise how many do what.

@@ -1,0 +1,26 @@
+acme-service
+
+Does it arrive?                   Claude Code    Codex          GitHub Copilot
+  AGENTS.md                       no             yes            partly
+  CLAUDE.md                       yes            no             partly
+  .cursor/rules                   no             not known      not known
+  GEMINI.md                       no             no             partly
+  .github/copilot-instructions.md no             not known      yes
+  .mcp.json                       yes            no             no
+
+Why partly
+  GitHub Copilot, AGENTS.md: repository-wide; not all Copilot features
+  Gemini CLI, AGENTS.md: only when listed in context.fileName (default GEMINI.md)
+  GitHub Copilot, CLAUDE.md: Copilot code review reads it; not all features
+  GitHub Copilot, GEMINI.md: GEMINI.md; code review, not all features
+
+4 to fix
+  Claude Code doesn't read AGENTS.md.
+    echo '@AGENTS.md' >> CLAUDE.md
+  Codex doesn't read .mcp.json.
+    It can copy that over once, with its own import.
+  GitHub Copilot doesn't read .mcp.json.
+    It can copy that over once, with its own import.
+  Gemini CLI doesn't read .mcp.json.
+    It keeps that in files of its own. Write it there too.
+Also here: Gemini CLI

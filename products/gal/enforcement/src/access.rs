@@ -31,7 +31,7 @@ pub(crate) fn ready(doc: &Document, root: &Path) -> Result<(), String> {
 ///
 /// An agent can write a repository's settings, and git starts programs that they name, outside the sandbox. The two that these
 /// questions reach are switched off here. Still, only a setup asks, and not every action.
-fn not_in_git(doc: &Document, root: &Path) -> Result<(), String> {
+pub(crate) fn not_in_git(doc: &Document, root: &Path) -> Result<(), String> {
     // A repository's folder has a HEAD. In a worktree or a submodule it is a file that says where the folder is.
     let is_repository = |folder: &&Path| folder.join(".git").is_file() || folder.join(".git/HEAD").exists();
     for (id, _, path) in rules(doc).filter(|(_, effect, _)| *effect == Effect::Read) {

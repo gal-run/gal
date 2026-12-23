@@ -1,6 +1,6 @@
 # gal-enforcement
 
-A rule in a file such as `CLAUDE.md` is text: the model can ignore it. This library takes a rule that a program can check, finds the one place where it can really be held, and holds it there. It is a library for the `gal` command, not a command of its own yet.
+A rule in a file such as `CLAUDE.md` is text: the model can ignore it. This library takes a rule that a program can check, finds the one place where it can really be held, and holds it there. It is the library behind [`gal lock`](../docs/lock.md).
 
 It builds what four of our studies found:
 

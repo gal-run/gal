@@ -121,6 +121,25 @@ pub fn classify(path: &str) -> Option<Coded> {
     loaded().entries.iter().find(|e| matches(e, &segments)).map(|e| Coded { agent: &e.agent, name: &e.name, kind: &e.kind, half: &e.half })
 }
 
+/// The agent whose own file or folder this is, and the pattern that names it. A name that any project may use for something else, and one that several
+/// agents share, say nothing.
+fn own(path: &str) -> Option<&'static Entry> {
+    let segments: Vec<&str> = path.split('/').collect();
+    let sure = |e: &&Entry| e.segments[0].starts_with('.') || ["CLAUDE.md", "GEMINI.md", "QWEN.md", "opencode.json"].contains(&e.segments[0].as_str());
+    loaded().entries.iter().filter(sure).find(|e| matches(e, &segments))
+}
+
+/// The id of the agent whose own file this is.
+pub fn owner(path: &str) -> Option<&'static str> {
+    crate::portable::agent_id(&own(path)?.name)
+}
+
+/// The file or folder of instructions that the path belongs to, when it is one agent's own.
+pub(crate) fn instructions(path: &str) -> Option<String> {
+    let entry = own(path).filter(|e| e.half == "guidance")?;
+    Some(entry.segments.join("/") + if entry.dir { "/" } else { "" })
+}
+
 /// A file the registry codes, with its half. `name` is set only for a file the scanner does not itself recognise: it is listed because the registry
 /// names it, and no rule reads it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize)]

@@ -41,31 +41,6 @@ type Standards struct {
 	Items              []Standardized  `json:"items"`
 }
 
-// Standard is a specification that defines a kind or a part of it, by name.
-type Standard struct {
-	Name    string `json:"name"`
-	Agents  int    `json:"agents"`
-	Defines string `json:"defines"`
-}
-
-// of gives the specifications that define a kind, in the table's order: the most supported first.
-func (s Standards) of(kind string) []Standard {
-	found := []Standard{}
-	for _, item := range s.Items {
-		if item.ID != kind {
-			continue
-		}
-		for _, d := range item.DefinedBy {
-			for _, spec := range s.Specifications {
-				if spec.ID == d.ID {
-					found = append(found, Standard{Name: spec.Name, Agents: d.Agents, Defines: d.Detail})
-				}
-			}
-		}
-	}
-	return found
-}
-
 func loadStandards(raw []byte) (Standards, error) {
 	return decodeStudyFile[Standards]("standards.json", raw, standardsSHA256)
 }

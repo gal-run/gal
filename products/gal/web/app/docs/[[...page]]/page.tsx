@@ -1,0 +1,33 @@
+import { readFile } from 'node:fs/promises'
+import { join } from 'node:path'
+import { marked } from 'marked'
+import type { Metadata } from 'next'
+import Link from 'next/link'
+
+/** The user documentation in products/gal/docs, turned into pages when the app is built. */
+const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['lock', 'gal lock'], ['try', 'gal try'], ['send', 'gal send'], ['service', 'For your team'], ['limits', 'What it can’t do']]
+
+export const dynamicParams = false
+export const generateStaticParams = () => [{ page: [] as string[] }, ...PAGES.slice(1).map(([page]) => ({ page: [page] }))]
+
+type Props = { params: Promise<{ page?: string[] }> }
+const name = async ({ params }: Props) => (await params).page?.[0] ?? 'start'
+
+export async function generateMetadata(props: Props): Promise<Metadata> {
+  const page = await name(props)
+  return { title: PAGES.find(([id]) => id === page)?.[1] }
+}
+
+export default async function Docs(props: Props) {
+  const page = await name(props)
+  const text = await readFile(join(process.cwd(), '..', 'docs', `${page}.md`), 'utf8')
+  // Links between the files work in the repository and here.
+  const html = (await marked.parse(text)).replaceAll(/href="([a-z]+)(\.md)?"/g, 'href="/docs/$1"').replaceAll('<table>', '<div class="table"><table>').replaceAll('</table>', '</table></div>')
+  return <div className="docs">
+    <nav aria-label="Docs">
+      {PAGES.map(([id, title]) => <Link key={id} href={id === 'start' ? '/docs' : `/docs/${id}`} aria-current={id === page ? 'page' : undefined}>{title}</Link>)}
+    </nav>
+    {/* Our own files, not something that a person sends. */}
+    <article dangerouslySetInnerHTML={{ __html: html }} />
+  </div>
+}

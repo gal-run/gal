@@ -12,7 +12,7 @@ import (
 
 func get(t *testing.T, method, path string, into any) int {
 	t.Helper()
-	h, err := newHandler()
+	h, err := newHandler(Store{t.TempDir()}, "")
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -51,29 +51,8 @@ func TestPartsIsTheStudysOwnTable(t *testing.T) {
 		t.Fatal("a changed table was accepted")
 	}
 	var p Parts
-	if code := get(t, "GET", "/v1/parts", &p); code != http.StatusOK || len(p.Kinds) != 19 || len(p.Files) != 77 {
+	if code := get(t, "GET", "/v1/studies/parts", &p); code != http.StatusOK || len(p.Kinds) != 19 || len(p.Files) != 77 {
 		t.Fatalf("%d: %d kinds, %d files", code, len(p.Kinds), len(p.Files))
-	}
-}
-
-func TestEachSectionCarriesItsEffectAndTrigger(t *testing.T) {
-	var g Grouped
-	get(t, "GET", "/v1/configurations/sample", &g)
-	got := map[string][]string{}
-	for _, group := range g.Groups {
-		for _, s := range group.Sections {
-			got[s.Kind] = append(append([]string{}, s.Effects...), s.Trigger)
-		}
-	}
-	want := map[string][]string{
-		"instructions": {"text for the model", "always"},
-		"commands":     {"text for the model", "by the user"},
-		"hooks":        {"text for the model", "a decision on an action", "at an event"},
-		"settings":     {"a value with precedence", "always"},
-		"subagents":    {"a further loop", "by the model"},
-	}
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("got %v, want %v", got, want)
 	}
 }
 
@@ -135,7 +114,7 @@ func TestComposeIsTheStudysOwnTable(t *testing.T) {
 		t.Fatal("a changed table was accepted")
 	}
 	var c Compose
-	if code := get(t, "GET", "/v1/compose", &c); code != http.StatusOK || len(c.Dimensions) != 8 || len(c.Agents) != 27 {
+	if code := get(t, "GET", "/v1/studies/compose", &c); code != http.StatusOK || len(c.Dimensions) != 8 || len(c.Agents) != 27 {
 		t.Fatalf("%d: %d dimensions, %d agents", code, len(c.Dimensions), len(c.Agents))
 	}
 }
@@ -186,7 +165,7 @@ func TestPortableIsTheStudysOwnTable(t *testing.T) {
 		t.Fatal("a changed table was accepted")
 	}
 	var p Portable
-	if code := get(t, "GET", "/v1/portable", &p); code != http.StatusOK || len(p.Items) != 10 || len(p.Agents) != 27 {
+	if code := get(t, "GET", "/v1/studies/portable", &p); code != http.StatusOK || len(p.Items) != 10 || len(p.Agents) != 27 {
 		t.Fatalf("%d: %d items, %d agents", code, len(p.Items), len(p.Agents))
 	}
 }
@@ -280,7 +259,7 @@ func TestOnlyTheMeasuredAgentSaysWhichFileItFollowed(t *testing.T) {
 		}
 	}
 	var f Followed
-	get(t, "GET", "/v1/followed", &f)
+	get(t, "GET", "/v1/studies/followed", &f)
 	// M44, M45 and M46 of the study.
 	want := [5]Count{{171, 171}, {86, 86}, {40, 86}, {13, 31}, {13, 31}}
 	if got := [5]Count{f.CloserFile, f.WrittenDown, f.NotWritten, f.InASkillDescription, f.WithoutThatSkill}; got != want || f.Client != "Codex CLI 0.177.4" {
@@ -293,7 +272,7 @@ func TestOnlyTheMeasuredAgentSaysWhichFileItFollowed(t *testing.T) {
 
 func TestADraftIsNotServedAsSupported(t *testing.T) {
 	var s Standards
-	if code := get(t, "GET", "/v1/standards", &s); code != http.StatusOK || len(s.Specifications) != 17 || len(s.Items) != 23 {
+	if code := get(t, "GET", "/v1/studies/standards", &s); code != http.StatusOK || len(s.Specifications) != 17 || len(s.Items) != 23 {
 		t.Fatalf("%d: %d specifications, %d items", code, len(s.Specifications), len(s.Items))
 	}
 	most := map[string]int{}
@@ -310,24 +289,6 @@ func TestADraftIsNotServedAsSupported(t *testing.T) {
 		if most[kind] != n {
 			t.Errorf("%s: %d agents, the study says %d", kind, most[kind], n)
 		}
-	}
-}
-
-func TestEachSectionSaysWhichStandardDefinesIt(t *testing.T) {
-	var g Grouped
-	get(t, "GET", "/v1/configurations/sample", &g)
-	got := map[string]int{}
-	for _, group := range g.Groups {
-		for _, s := range group.Sections {
-			got[s.Kind] = -1
-			for _, standard := range s.Standards {
-				got[s.Kind] = max(got[s.Kind], standard.Agents)
-			}
-		}
-	}
-	want := map[string]int{"instructions": 26, "commands": 26, "hooks": 0, "settings": 0, "subagents": 19}
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("got %v, want %v", got, want)
 	}
 }
 
@@ -349,42 +310,5 @@ func TestAgentsSayHowFarARuleReaches(t *testing.T) {
 	}
 	if a.ReachRead != "2026-12-14" || addReach([]Agent{{ID: "other"}}, Reaches{}) == nil {
 		t.Fatal("no reading date, or an agent missing from question 006's table was accepted")
-	}
-}
-
-func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
-	var g Grouped
-	if code := get(t, "GET", "/v1/configurations/sample", &g); code != http.StatusOK {
-		t.Fatal(code)
-	}
-	got := map[string][]string{}
-	for _, group := range g.Groups {
-		for _, s := range group.Sections {
-			got[group.Title] = append(got[group.Title], s.Kind)
-		}
-	}
-	want := map[string][]string{"Guidance": {"instructions", "commands"}, "Controls": {"hooks", "settings"}, "Neither half": {"subagents"}}
-	if !reflect.DeepEqual(got, want) {
-		t.Fatalf("got %v, want %v", got, want)
-	}
-}
-
-func TestAKindTheStudyDoesNotCodeIsRefused(t *testing.T) {
-	if _, err := group(Configuration{Sections: []Section{{Kind: "plugins"}}}, Parts{}, Standards{}); err == nil {
-		t.Fatal("plugins got a half")
-	}
-	if _, err := group(Configuration{Sections: []Section{{Kind: "hooks"}}}, Parts{}, Standards{}); err == nil {
-		t.Fatal("a kind missing from question 002's table was accepted")
-	}
-}
-
-func TestOnlyReadsAreServed(t *testing.T) {
-	for _, c := range []struct {
-		method, path string
-		code         int
-	}{{"GET", "/healthz", 200}, {"POST", "/v1/agents", 405}, {"DELETE", "/v1/configurations/sample", 405}, {"GET", "/v1/configurations/other", 404}, {"GET", "/", 404}} {
-		if code := get(t, c.method, c.path, nil); code != c.code {
-			t.Errorf("%s %s = %d, want %d", c.method, c.path, code, c.code)
-		}
 	}
 }

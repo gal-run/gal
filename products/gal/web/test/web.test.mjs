@@ -1,7 +1,10 @@
-// The built web app against the real registry service: run `npm run build` first. `make test` in products/gal does both.
+// The built web app against the real service: run `npm run build` first. `make test` in products/gal does both.
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
+import { mkdtempSync, readFileSync, readdirSync } from 'node:fs'
 import { createServer } from 'node:net'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
@@ -23,66 +26,104 @@ async function start(command, args, options, url) {
 async function web(service) {
   const url = `http://127.0.0.1:${await freePort()}`
   await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', new URL(url).port],
-    { cwd: WEB, env: { GAL_REGISTRY_URL: service, NEXT_TELEMETRY_DISABLED: '1' } }, `${url}/logo.svg`)
+    { cwd: WEB, env: { GAL_API_URL: service, NEXT_TELEMETRY_DISABLED: '1' } }, `${url}/logo.svg`)
   return url
 }
 const page = async (url) => (await (await fetch(url)).text()).replaceAll('<!-- -->', '')
 
-let service, app
+// What `gal scan --json` prints for a small project, with an answer for every agent that the test asks for.
+const cells = (words) => Object.fromEntries(['claude-code', 'openai-codex', 'kiro'].map((id, i) => [id, words[i]]))
+const REPORT = {
+  schema: 2, project: 'shop <b>', agents: [{ id: 'claude-code', name: 'Claude Code' }, { id: 'openai-codex', name: 'Codex' }], agents_found: true,
+  arrives: [{ name: 'CLAUDE.md', files: 1, agents: cells([{ answer: 'yes' }, { answer: 'no', why: 'it has an import that copies this over once' }, { answer: 'not known' }]) },
+    { name: '.claude/skills', files: 3, agents: cells([{ answer: 'yes' }, { answer: 'no' }, { answer: 'no' }]) }],
+  holds: [{ name: '.env', files: 1, agents: cells([{ answer: 'partly', why: 'a script gets in' }, { answer: 'no' }, { answer: 'not known' }]) }],
+  fixes: [{ what: '.env is locked in name only: a script in Claude Code still opens it.', do: 'gal lock .env', is_command: true }, { what: 'Codex doesn’t read .mcp.json.', do: 'It can copy that over once, with its own import.', is_command: false }],
+  documentation_read: '2026-12-14',
+}
+const put = (id, report) => fetch(`${service}/v1/projects/${id}`, { method: 'PUT', body: JSON.stringify(report) }).then((r) => assert.equal(r.status, 204))
+
+let service, app, allAgents
 before(async () => {
   const address = `127.0.0.1:${await freePort()}`
   service = `http://${address}`
-  await start(process.env.REGISTRY_BIN ?? `${WEB}../services/registry/registry`, [], { env: { GAL_REGISTRY_ADDR: address } }, `${service}/healthz`)
+  await start(process.env.API_BIN ?? `${WEB}../services/configurations-api/configurations-api`, [], { env: { GAL_ADDR: address, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')) } }, `${service}/healthz`)
   app = await web(service)
+  const { agents } = await (await fetch(`${service}/v1/agents`)).json()
+  // The pages of all agents, one after the other.
+  allAgents = (await Promise.all(agents.map(({ id }) => page(`${app}/agents/${id}`)))).join('\n')
 })
 after(() => running.forEach((child) => child.kill()))
 
-test('Configurations puts each section under the half the study gives it', async () => {
-  const html = await page(`${app}/configurations`)
-  const found = {}
-  let half
-  for (const [, title, label] of html.matchAll(/<h3><b>([^<]+)<\/b>|<\/svg> ([^<]+) <span class="count">/g)) {
-    if (title) half = title
-    else found[label] = half
+test('without a project the first page says how to send one', async () => {
+  const response = await fetch(app)
+  assert.equal(new URL(response.url).pathname, '/projects')
+  assert.match(response.headers.get('content-security-policy'), /default-src 'self'/)
+  const html = (await response.text()).replaceAll('<!-- -->', '')
+  assert.match(html, /<code>gal scan<\/code>/)
+  assert.match(html, /<code>gal send<\/code>/)
+})
+
+test('a project shows the words of the command: what arrives, what holds and what to do', async () => {
+  await put('shop', REPORT)
+  await put('tidy', { ...REPORT, project: 'tidy', fixes: [] })
+  const listed = await page(`${app}/projects`)
+  assert.ok(listed.indexOf('/projects/shop') < listed.indexOf('/projects/tidy'), 'what needs somebody comes first')
+  assert.match(listed, /shop &lt;b&gt;/)
+  const html = await page(`${app}/projects/shop`)
+  assert.match(html, /<h2>2 to fix<\/h2>/)
+  assert.match(html, /<code>gal lock \.env<\/code>/)
+  const rows = [...html.matchAll(/<tr><th scope="row"><code>([^<]+)<\/code>.*?<\/tr>/g)].map(([row, name]) => [name, ...[...row.matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1])])
+  assert.deepEqual(rows, [['CLAUDE.md', 'yes', 'no'], ['.claude/skills', 'yes', 'no'], ['.env', 'partly', 'no']])
+  assert.match(html, /a script gets in/)
+  assert.match(await page(`${app}/projects/tidy`), /<h2>Nothing to fix<\/h2>/)
+  assert.equal((await fetch(`${app}/projects/gone`)).status, 404)
+})
+
+test('another agent is one more column', async () => {
+  const html = await page(`${app}/projects/shop?with=kiro&with=nobody`)
+  assert.equal([...html.matchAll(/<th scope="col">Kiro<\/th>/g)].length, 2)
+  assert.doesNotMatch(html, /nobody<\/th>/)
+})
+
+test('no page speaks in the words of the studies before somebody asks for them', async () => {
+  for (const path of ['/projects', '/projects/shop', '/agents', '/docs', '/docs/scan', '/docs/lock', '/docs/try', '/docs/send']) {
+    const text = (await page(app + path)).replaceAll('DeepSeek Harness', '').replaceAll(/<(script|style)[\s\S]*?<\/\1>/g, '').replaceAll(/<[^>]+>/g, ' ')
+    assert.doesNotMatch(text, /\b(harness|trigger|precedence|question 0\d\d|0\d\d)\b/i, path)
   }
-  assert.deepEqual(found, { 'AGENTS.md': 'Guidance', Commands: 'Guidance', Hooks: 'Controls', Settings: 'Controls', Subagents: 'Neither half' })
-  assert.match(html, /Sample data/)
 })
 
-test('Configurations says what each part does and when it reaches the agent', async () => {
-  const html = await page(`${app}/configurations`)
-  const found = Object.fromEntries([...html.matchAll(/<\/svg> ([^<]+) <span class="count">\d+<\/span> <span class="part">([^<]+)<\/span>/g)].map(([, label, part]) => [label, part]))
-  assert.deepEqual(found, {
-    'AGENTS.md': 'text for the model · always',
-    Commands: 'text for the model · by the user',
-    Hooks: 'text for the model or a decision on an action · at an event',
-    Settings: 'a value with precedence · always',
-    Subagents: 'a further loop · by the model',
-  })
+test('every file of the documentation is a page, and its links lead somewhere', async () => {
+  for (const file of readdirSync(join(WEB, '..', 'docs'))) {
+    const name = file.replace('.md', '')
+    const html = await page(`${app}/docs/${name === 'start' ? '' : name}`)
+    const title = readFileSync(join(WEB, '..', 'docs', file), 'utf8').split('\n')[0].slice(2).replaceAll("'", '&#39;')
+    assert.ok(html.includes(`<h1>${title}</h1>`), file)
+    for (const [, link] of html.matchAll(/href="(\/docs[^"]*)"/g)) assert.equal((await fetch(app + link)).status, 200, `${file}: ${link}`)
+  }
 })
 
-test('Configurations says which standard defines each part, and that hooks and settings have proposals only', async () => {
-  const html = await page(`${app}/configurations`)
-  const said = [...html.matchAll(/005-who-standardizes-what">Standard<\/a>: ([^<]+)<\/p>/g)].map((m) => m[1])
-  assert.equal(said.length, 5)
-  assert.deepEqual(said.map((s) => s.split('. ')[0]), [
-    'AGENTS.md, supported by 26 of 27 agents', 'Model Context Protocol, supported by 26 of 27 agents',
-    'none that an agent supports', 'none that an agent supports', 'Agent Client Protocol, supported by 19 of 27 agents'])
-  assert.equal(said.filter((s) => s.endsWith('Proposals: 6.')).length, 1)
+test('Agents compares all 27 in one table', async () => {
+  const html = await page(`${app}/agents`)
+  const row = (id) => [...html.match(new RegExp(`<a href="/agents/${id}">.*?</tr>`))[0].matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1])
+  assert.equal([...html.matchAll(/<a href="\/agents\/[a-z0-9-]+">/g)].length, 27)
+  assert.deepEqual(row('openai-codex'), ['yes', 'no'])
+  assert.deepEqual(row('claude-code'), ['partly', 'yes'])
+  assert.deepEqual(row('kiro'), ['yes', 'not known'])
+  assert.deepEqual(row('mini-swe-agent'), ['no', 'no'])
 })
 
 test('Agents lists every file the service serves, with its half', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const rows = [...html.matchAll(/<td><code>([^<]+)<\/code>.*?<td data-half="(\w+)">/g)].map(([, path, half]) => [path, half])
   assert.deepEqual(rows, registry.agents.flatMap((a) => a.files.map((f) => [f.path, f.half])))
-  assert.match(html, /<strong>27 agents<\/strong> · 19 kinds of part · 54 files: 28 guidance, 26 controls/)
   assert.match(html, /files on 10 December 2026/)
 })
 
 test('Agents lists each agent\'s parts under its own names, with what each does and when', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const rows = [...html.matchAll(/<th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
   assert.equal(rows.length, 393)
   assert.deepEqual(rows.map(([, , does, when]) => [does, when]),
@@ -95,7 +136,7 @@ test('Agents lists each agent\'s parts under its own names, with what each does 
 
 test('Agents says what happens when several items apply, and whether a control holds', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const rows = [...html.matchAll(/<tr><th scope="row">([^<]+)<\/th><td>([^<]+)(?:<br\/?><small>([^<]+)<\/small>)?<\/td><td>([^<]+)<\/td><\/tr>/g)].map((m) => m.slice(1))
   assert.equal(rows.length, 153)
   assert.deepEqual(rows.map(([, , , holds]) => holds),
@@ -115,7 +156,7 @@ test('Agents says what happens when several items apply, and whether a control h
 
 test('Agents says what each does with files written for another agent, always with the limit', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const rows = [...html.matchAll(/<tr data-takes="([a-z-]+)"><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
   assert.equal(rows.length, 270)
   assert.deepEqual(rows.map(([code, name]) => [code, name]), registry.agents.flatMap((a) => a.takes.map((t) => [t.code, t.name])))
@@ -128,7 +169,7 @@ test('Agents says what each does with files written for another agent, always wi
 
 test('Agents says how far a rule reaches, and never more than the study does', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const rows = [...html.matchAll(/<tr data-reach="([a-z-]+)"><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
   assert.equal(rows.length, 27 * 4)
   const said = (code, asks) => rows.filter((row) => row[0] === code && row[1].startsWith(asks)).map((row) => row[2])
@@ -140,7 +181,7 @@ test('Agents says how far a rule reaches, and never more than the study does', a
 })
 
 test('Agents says which instruction files reach the six clients the study started, and of no other', async () => {
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const said = Object.fromEntries([...html.matchAll(/<p data-loads="([a-z0-9-]+)"><b>[^<]+<\/b>: ([^<]+)<\/p>/g)].map((m) => m.slice(1)))
   assert.equal(Object.keys(said).length, 27)
   assert.equal(Object.values(said).filter((s) => s === 'the study did not start this agent.').length, 21)
@@ -151,7 +192,7 @@ test('Agents says which instruction files reach the six clients the study starte
 })
 
 test('only Codex says which of two files it followed, with the study’s counts', async () => {
-  const html = await page(`${app}/agents`)
+  const html = allAgents
   const said = [...html.matchAll(/<p data-followed="([a-z0-9-]+)"><b>[^<]+<\/b>: ([^<]+)<a/g)].map((m) => m.slice(1))
   assert.deepEqual(said.map(([id]) => id), ['openai-codex'])
   assert.match(said[0][1], /followed the closer one in 171 of 171 replies; the closer one was also the later one/)
@@ -159,17 +200,15 @@ test('only Codex says which of two files it followed, with the study’s counts'
   assert.match(said[0][1], /kept in 13 of 31, the same as without the skill \(13 of 31\)/)
 })
 
-test('the first page is Configurations, and pages carry a content policy', async () => {
-  const response = await fetch(app)
-  assert.equal(new URL(response.url).pathname, '/configurations')
-  assert.match(response.headers.get('content-security-policy'), /default-src 'self'/)
+test('a name is shown as it is written', () => {
+  assert.doesNotMatch(readFileSync(join(WEB, 'app/globals.css'), 'utf8'), /text-transform/)
 })
 
-test('without the service both pages say so instead of showing an empty result', async () => {
+test('without the service every page says so instead of showing an empty result', async () => {
   const alone = await web(`http://127.0.0.1:${await freePort()}`)
-  for (const path of ['/configurations', '/agents']) {
+  for (const path of ['/projects', '/projects/shop', '/agents', '/agents/kiro']) {
     const html = await page(alone + path)
-    assert.match(html, /The registry service is not answering/)
-    assert.doesNotMatch(html, /27 agents|Guidance<\/b>/)
+    assert.match(html, /The service isn&#x27;t answering/, path)
+    assert.doesNotMatch(html, /Send your first project|data-answer/, path)
   }
 })

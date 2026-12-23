@@ -13,9 +13,6 @@ import (
 //go:embed registry.json
 var registryJSON []byte
 
-//go:embed sample.json
-var sampleJSON []byte
-
 const registrySHA256 = "d586fd46fc40e5d9e81358e71dc9d08c755994c4ac824a6f5a4d725262f740f5"
 
 // File is one file an agent's documentation names, with the half question 001 gives it.
@@ -94,88 +91,4 @@ func loadAgents(raw []byte) (Agents, error) {
 		}
 	}
 	return a, nil
-}
-
-// Item is one entry of a configuration, such as one command.
-type Item struct {
-	Name    string `json:"name"`
-	Content string `json:"content"`
-}
-
-// Section is every item of one kind.
-type Section struct {
-	Kind  string `json:"kind"`
-	Label string `json:"label"`
-	Items []Item `json:"items"`
-	// Effects and Trigger are question 002's: what the kind does to the agent, and when it reaches it. An empty trigger is one the study does not state.
-	Effects []string `json:"effects"`
-	Trigger string   `json:"trigger"`
-	// Standards are question 005's: the specifications that define the kind or a part of it, most supported first.
-	Standards []Standard `json:"standards"`
-}
-
-// Configuration is what an organization approved, before it is grouped.
-type Configuration struct {
-	Name         string    `json:"name"`
-	Organization string    `json:"organization"`
-	Sections     []Section `json:"sections"`
-}
-
-// Group is the sections of one half, or of neither.
-type Group struct {
-	Half     string    `json:"half"`
-	Title    string    `json:"title"`
-	Meaning  string    `json:"meaning"`
-	Sections []Section `json:"sections"`
-}
-
-// Grouped is a configuration in question 001's two halves.
-type Grouped struct {
-	Name         string  `json:"name"`
-	Organization string  `json:"organization"`
-	Groups       []Group `json:"groups"`
-}
-
-// halfOf is the table in section 1.2 of question 001: text put into the model's context is guidance, what the harness executes or enforces
-// itself is controls, and subagents start further loops, so they are in neither half.
-var halfOf = map[string]string{
-	"instructions": "guidance",
-	"commands":     "guidance",
-	"hooks":        "controls",
-	"settings":     "controls",
-	"subagents":    "neither",
-}
-
-// kindOf is question 002's name for each kind of section.
-var kindOf = map[string]string{
-	"instructions": "instruction-file",
-	"commands":     "command",
-	"hooks":        "hook",
-	"settings":     "settings-file",
-	"subagents":    "subagent",
-}
-
-func group(c Configuration, parts Parts, standards Standards) (Grouped, error) {
-	g := Grouped{Name: c.Name, Organization: c.Organization, Groups: []Group{
-		{Half: "guidance", Title: "Guidance", Meaning: "text the model reads and may or may not follow", Sections: []Section{}},
-		{Half: "controls", Title: "Controls", Meaning: "values the harness enforces", Sections: []Section{}},
-		{Half: "neither", Title: "Neither half", Meaning: "subagents shape the work: further loops with their own context and tools", Sections: []Section{}},
-	}}
-	for _, s := range c.Sections {
-		half, ok := halfOf[s.Kind]
-		if !ok {
-			return Grouped{}, fmt.Errorf("question 001 gives no half to %q", s.Kind)
-		}
-		kind, ok := parts.kind(kindOf[s.Kind])
-		if !ok {
-			return Grouped{}, fmt.Errorf("question 002 has no kind for %q", s.Kind)
-		}
-		s.Effects, s.Trigger, s.Standards = kind.effects(), kind.Trigger, standards.of(kind.ID)
-		for i := range g.Groups {
-			if g.Groups[i].Half == half {
-				g.Groups[i].Sections = append(g.Groups[i].Sections, s)
-			}
-		}
-	}
-	return g, nil
 }

@@ -135,6 +135,11 @@ fn hold_access(doc: &Document, settings: &mut Map<String, Value>, workspace: &Pa
         deny(permissions, tool, &workspace.join(path))?;
         deny(permissions, tool, &workspace.join(path).join("**"))?;
     }
+    sandbox(settings)
+}
+
+/// Turns the sandbox on for every command, and refuses settings that open a way around it.
+pub(crate) fn sandbox(settings: &mut Map<String, Value>) -> Result<(), String> {
     let sandbox = object(settings, "sandbox")?;
     for (key, value) in [("enabled", true), ("failIfUnavailable", true), ("allowUnsandboxedCommands", false)] {
         sandbox.insert(key.into(), json!(value));
@@ -197,12 +202,12 @@ pub(crate) fn seconds(doc: &Document) -> u64 {
     60 + doc.rules.iter().map(one).sum::<u64>()
 }
 
-fn object<'a>(map: &'a mut Map<String, Value>, key: &str) -> Result<&'a mut Map<String, Value>, String> {
+pub(crate) fn object<'a>(map: &'a mut Map<String, Value>, key: &str) -> Result<&'a mut Map<String, Value>, String> {
     let value = map.entry(key).or_insert_with(|| json!({}));
     value.as_object_mut().ok_or(format!("\"{key}\" in the settings isn't an object"))
 }
 
-fn add(map: &mut Map<String, Value>, key: &str, item: Value) -> Result<(), String> {
+pub(crate) fn add(map: &mut Map<String, Value>, key: &str, item: Value) -> Result<(), String> {
     let list = map.entry(key).or_insert_with(|| json!([]));
     let list = list.as_array_mut().ok_or(format!("\"{key}\" in the settings isn't a list"))?;
     if !list.contains(&item) {
