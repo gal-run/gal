@@ -110,7 +110,7 @@ pub fn portability_view(walked: &[Walked], parts: &Parts, only: Option<&str>) ->
 }
 
 /// What the item is, as the study asks about it.
-fn about(item: &str) -> &'static str {
+pub(crate) fn about(item: &str) -> &'static str {
     match item {
         "agents-md" => "AGENTS.md",
         "claude-md" => "CLAUDE.md or .claude/rules",
@@ -137,9 +137,33 @@ fn answer(code: &str) -> &'static str {
     }
 }
 
+/// How many agents this format belongs to, so that they aren't counted as other agents.
+fn owners(item: &Item) -> usize {
+    if item.item == "command-agent-files" { 0 } else { item.agents.iter().filter(|a| a.code == "own-format").count() }
+}
+
+/// As section 3.2 counts: without the agents that have no such thing, and without the one whose format it is.
+fn others(item: &Item) -> usize {
+    item.agents.iter().filter(|a| a.code != "none").count() - owners(item)
+}
+
 fn shown(files: &[String]) -> String {
     let named: Vec<String> = files.iter().take(3).map(|f| f.escape_debug().to_string()).collect();
     if files.len() > 3 { format!("{} and {} more", named.join(", "), files.len() - 3) } else { named.join(", ") }
+}
+
+/// The short answer for one item: what the one agent does with it, or how many of the others take it as it is.
+pub(crate) fn short(item: &Item, only: Option<&str>) -> String {
+    if only.is_some() {
+        let reader = &item.agents[0];
+        let its_own = item.item != "agents-md" && reader.own.len() >= item.files.len();
+        return if its_own { "its own file".into() } else { answer(&reader.code).into() };
+    }
+    let count = |codes: &[&str]| item.agents.iter().filter(|a| codes.contains(&a.code.as_str())).count();
+    let taken = count(&["reads", "same-shape", "reads-with-limits"]);
+    let but = [(count(&["reads-with-limits"]), "with a limit"), (count(&["same-shape"]), "once the entry is copied")];
+    let but: Vec<String> = but.iter().filter(|(n, _)| *n > 0).map(|(n, says)| format!("{n} {says}")).collect();
+    format!("{taken} of {}{}", others(item), if but.is_empty() { String::new() } else { format!(" ({})", but.join(", ")) })
 }
 
 /// The lines of the report, or none when no item is here. With one agent asked for, what it does with each item; otherwise how many do what.
@@ -163,11 +187,10 @@ pub fn render(view: &Portability, only: Option<&str>) -> Vec<String> {
             continue;
         }
         let count = |code: &str| item.agents.iter().filter(|a| a.code == code).count();
-        // as section 3.2 counts: without the agents that have no such thing, and without the one whose format it is
-        let owner = if item.item == "command-agent-files" { 0 } else { count("own-format") };
+        let owner = owners(item);
         let codes = [("reads", "read as written by"), ("reads-with-limits", "with a limit by"), ("same-shape", "the same shape in"), ("other-shape", "another shape in"), ("imports", "imported or converted by"), ("own-format", "only their own by"), ("not-documented", "not mentioned by")];
         let counts: Vec<String> = codes.iter().filter(|(code, _)| count(code) > 0 && !(*code == "own-format" && owner > 0)).map(|(code, says)| format!("{says} {}", count(code))).collect();
-        out.push(format!("    of the {} {}agents that have such files: {}", item.agents.len() - count("none") - owner, if owner > 0 { "other " } else { "" }, counts.join(", ")));
+        out.push(format!("    of the {} {}agents that have such files: {}", others(item), if owner > 0 { "other " } else { "" }, counts.join(", ")));
         if item.item == "hook-format" {
             // section 2.6: the text of a hook can move while the rule that made its block hold stays behind
             let run: Vec<&Reader> = item.agents.iter().filter(|a| a.code.starts_with("reads")).collect();

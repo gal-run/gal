@@ -63,7 +63,7 @@ pub fn reach_view(combinations: &Combinations) -> Reaches {
     Reaches { source: format!("question 006 table of {} (gal-run/gal)", table().documentation_read), agents: agents.collect() }
 }
 
-fn rules(code: &str) -> &'static str {
+pub(crate) fn rules(code: &str) -> &'static str {
     match code {
         "some" => "some commands only",
         _ => "not found in the documentation read",

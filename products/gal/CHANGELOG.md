@@ -19,7 +19,7 @@ What [question 007](../../research/agent-configuration/007-the-foundation/README
 ### Added
 
 - **Command line**: for each agent whose settings, permission or hook file is in the folder, `gal scan` says whether its documentation lets a deny hold when someone else adds a rule. `--json` carries the same under `combinations`.
-- **Command line**: for each file another agent might read, `gal scan` says how many agents read it as written, read it with a limit, convert it or do not mention it. `--for AGENT` says what one agent does, always with the study's own list of which files and which limit. `--json` carries the same under `portability`.
+- **Command line**: for each file another agent might read, `gal scan` says how many agents read it as written, read it with a limit, convert it or do not mention it. `--for AGENT` says what one agent does, and with `--all` the study's own list of which files and which limit. `--json` carries the same under `portability`.
 - **Command line**: for each agent whose rules are in the folder, whether a rule about a file also holds when a shell command opens the file; and for each kind of file, which published specification defines it and how many agents support that. `--json` carries the same under `reach` and `standards`.
 - **Command line**: which instruction files reach six clients from each folder, and which clients see the same; where a client's limit cuts a chain of files; and which file is hidden, by what, and from whom. `--json` carries the same under `loading`.
 - **Command line**: where Codex reads more than one of those files, which one it followed when two disagreed.
@@ -33,24 +33,26 @@ What [question 007](../../research/agent-configuration/007-the-foundation/README
 
 ### Changed
 
+- **Command line**: `gal scan` now prints a short report, with one short answer to each question. `--all` prints the full one, which is what 0.2.0 printed and the sections above. `--json` always carries everything.
 - **Web app**: an agent's file paths moved from its closed row into the table inside.
 
 ### Known limits
 
 - This is what each agent's documentation said on 14 December 2026. Nothing was run: an agent can document one rule and follow another.
 - 48 of the 216 answers were not found in the documentation. The product says so and does not guess.
-- Seven rules are stated for one part only: VS Code's and Amp's rule for allow against deny covers MCP servers only. The report and the screen say so beside the rule.
+- Seven rules are stated for one part only: VS Code's and Amp's rule for allow against deny covers MCP servers only. The full report and the screen say so beside the rule, and the short report does for allow against deny.
 - The laws are the study's own construction. Two coders agreed moderately on whether a rule is documented (Cohen's kappa 0.589).
 - `gal scan` opens no file, so it does not know whether you have a rule to undo, or whether a settings file holds a hook.
-- A specification often defines a part of a kind only, so the product always says which part. Of the 11 agents counted for Agent Plugins, 2 are on the standard's own list and not in their own documentation.
+- A specification often defines a part of a kind only, so the full report and the web app always say which part. Of the 11 agents counted for Agent Plugins, 2 are on the standard's own list and not in their own documentation.
 - The six clients are one version each, observed on 15 December 2026 on Linux with folders two levels deep. Claude Code was not one of them. The command applies the same rule to deeper folders, which the study did not observe.
 - The command takes the scanned folder as the project's root, and looks only at `AGENTS.md`, `AGENTS.override.md` and `CLAUDE.md`. It doesn't open them, so it cannot see an empty line or an import.
 - Question 009 also looked for new file names that make two clients agree. The command does not suggest them.
 - Question 010 measured one version of Codex with one model and one kind of convention. The closer file was also the later one in the request, so it can't tell which of the two decided.
 - The enforcement library is not a `gal` command yet. A rule about access was tested for reading only, on Linux.
 - "Some commands" does not say which: for that, read the agent's documentation. Nothing was run.
+- What the short report leaves out is an assumption: no study asked how much a report should print.
 - The name and the form of `--for AGENT` are an assumption: no study chose them yet, as none chose the command's own name.
-- An answer from question 004 is about a family of files, such as "another agent's rule file". Agents differ in which of them they read, so the answer for one agent always lists them. Two coders agreed on 206 of the 270 answers (Cohen's kappa 0.695).
+- An answer from question 004 is about a family of files, such as "another agent's rule file". Agents differ in which of them they read, so with `--all` the answer for one agent lists them. Two coders agreed on 206 of the 270 answers (Cohen's kappa 0.695).
 
 ## [0.2.0](https://github.com/gal-run/gal/releases/tag/v0.2.0) - 2026-12-22
 

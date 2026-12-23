@@ -120,7 +120,7 @@ pub(crate) fn a_block_holds(agent: &str) -> bool {
     table().agents.iter().any(|a| a.id == agent && rule(a, "hook-combination").holds.as_deref() == Some("yes"))
 }
 
-fn answer(code: &str) -> &'static str {
+pub(crate) fn answer(code: &str) -> &'static str {
     match code {
         "deny-wins" => "the strictest wins, so a deny holds",
         "ordered-match" => "their order decides, so an added rule can undo a deny",

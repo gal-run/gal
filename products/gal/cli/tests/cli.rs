@@ -63,9 +63,11 @@ fn snapshot(root: &Path) -> BTreeMap<String, Vec<u8>> {
 fn the_demo_folder_prints_exactly_the_golden_report() {
     let dir = tree(&DEMO);
     let folder = dir.path().to_str().unwrap();
-    let o = run(&[folder]);
-    assert!(o.status.success(), "{}", err(&o));
-    assert_eq!(out(&o).replace(folder, "<folder>"), include_str!("golden/acme-service-parts.txt"));
+    for (args, golden) in [(vec![folder, "--all"], include_str!("golden/acme-service-parts.txt")), (vec![folder], include_str!("golden/acme-service-short.txt"))] {
+        let o = run(&args);
+        assert!(o.status.success(), "{}", err(&o));
+        assert_eq!(out(&o).replace(folder, "<folder>"), golden, "{args:?}");
+    }
 }
 
 #[test]
@@ -127,9 +129,15 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
 fn for_one_agent_says_what_that_agent_does_with_each_file() {
     let dir = tree(&DEMO);
     let folder = dir.path().to_str().unwrap();
-    let text = out(&run(&[folder, "--for", "Gemini CLI"]));
+    let text = out(&run(&[folder, "--for", "Gemini CLI", "--all"]));
     assert!(text.contains("What does Gemini CLI do with these files?") && text.contains("its own documentation names GEMINI.md"), "{text}");
     assert!(!text.contains("agents that have such files"), "{text}");
+    let short = out(&run(&[folder, "--for", "Gemini CLI"]));
+    for says in ["What does Gemini CLI do with them?", "  tool servers           uses the same shape, so an entry can be copied\n", "  Gemini CLI 0.73.0  only if its settings name AGENTS.md", "  Gemini CLI  their order decides, so an added rule can undo a deny\n"] {
+        assert!(short.contains(says), "{says}: {short}");
+    }
+    assert!(!short.contains("Claude Code  the strictest"), "only the agent that was asked for: {short}");
+    assert!(out(&run(&[folder, "--for", "claude-code"])).contains("  CLAUDE.md              its own file\n"));
     let v: Value = serde_json::from_str(&out(&run(&[folder, "--json", "--for", "gemini-cli"]))).unwrap();
     let items = v["portability"]["items"].as_array().unwrap();
     assert_eq!(v["portability"]["source"], "question 004 table of 2026-12-14 (gal-run/gal)");
@@ -142,6 +150,19 @@ fn for_one_agent_says_what_that_agent_does_with_each_file() {
 }
 
 #[test]
+fn the_short_report_says_when_a_client_reads_only_the_first_part_of_a_file() {
+    let small = tree(&[("AGENTS.md", "x\n")]);
+    let large = tree(&[("AGENTS.md", &"x".repeat(200_000))]);
+    let row = |dir: &TempDir, args: &[&str]| {
+        let args = [&[dir.path().to_str().unwrap()], args].concat();
+        out(&run(&args)).lines().find_map(|l| l.strip_prefix("  AGENTS.md ")).unwrap().trim().to_string()
+    };
+    assert_eq!((row(&small, &[]).as_str(), row(&large, &[]).as_str()), ("5 of 6", "5 of 6 (1 only the first part)"));
+    assert_eq!((row(&small, &["--for", "openai-codex"]).as_str(), row(&large, &["--for", "openai-codex"]).as_str()), ("yes", "only the first part"));
+    assert_eq!(row(&large, &["--for", "gemini-cli"]), "no", "Gemini CLI reads it only under a setting");
+}
+
+#[test]
 fn halves_only_leaves_the_parts_out_of_the_json_too() {
     let dir = tree(&DEMO);
     let v: Value = serde_json::from_str(&out(&run(&["--json", "--halves-only", dir.path().to_str().unwrap()]))).unwrap();
@@ -151,7 +172,9 @@ fn halves_only_leaves_the_parts_out_of_the_json_too() {
 #[test]
 fn a_file_only_question_002_names_is_found() {
     let dir = tree(&[(".github/prompts/release.prompt.md", "Release.\n")]);
-    let text = out(&run(&[dir.path().to_str().unwrap()]));
+    let folder = dir.path().to_str().unwrap();
+    assert!(out(&run(&[folder])).contains("Files: 1. Guidance: 0, controls: 0, not sorted by the study: 1"));
+    let text = out(&run(&[folder, "--all"]));
     assert!(text.contains("  .github/prompts/release.prompt.md\n    command: text for the model; by the user"), "{text}");
     assert!(!text.contains("No agent configuration file found."));
 }
@@ -160,7 +183,7 @@ fn a_file_only_question_002_names_is_found() {
 fn with_no_folder_given_it_reads_the_current_folder() {
     let dir = tree(&DEMO);
     let o = Command::new(BIN).env_clear().current_dir(dir.path()).arg("scan").output().unwrap();
-    assert!(out(&o).contains("guidance: 4 files, controls: 2 files"), "{}", out(&o));
+    assert!(out(&o).contains("Files: 9. Guidance: 4, controls: 2"), "{}", out(&o));
 }
 
 #[test]
@@ -212,9 +235,11 @@ fn it_changes_no_file() {
 #[test]
 fn a_file_name_cannot_write_to_the_terminal() {
     let dir = tree(&[(".cursor/rules/\u{1b}[31mred.mdc", "x\n"), (".cursor/rules/ok.mdc", "x\n")]);
-    let o = run(&[dir.path().to_str().unwrap()]);
-    assert!(!o.stdout.contains(&0x1b), "an escape character in a file name reached the output");
-    assert!(out(&o).contains("Found, not coded in 001 (no half): 2 files"));
+    let folder = dir.path().to_str().unwrap();
+    for args in [vec![folder], vec![folder, "--all"]] {
+        assert!(!run(&args).stdout.contains(&0x1b), "an escape character in a file name reached the output: {args:?}");
+    }
+    assert!(out(&run(&[folder, "--all"])).contains("Found, not coded in 001 (no half): 2 files"));
 }
 
 #[test]

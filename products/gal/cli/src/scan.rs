@@ -4,6 +4,7 @@
 //! that file, and which instruction files question 008 saw reach six clients.
 //! Read-only: it reads names and sizes and opens no file. No network, nothing written.
 
+use crate::brief;
 use crate::compose::{self, combinations_view, Combinations};
 use crate::loading::{self, loading_view, Loading};
 use crate::parts::{self, parts_view, Parts};
@@ -35,9 +36,11 @@ struct JsonReport<'a> {
     truncated: bool,
 }
 
-pub const USAGE: &str = "usage: gal scan [FOLDER] [--for AGENT] [--json]
+pub const USAGE: &str = "usage: gal scan [FOLDER] [--for AGENT] [--all] [--json]
 
-Lists the agent configuration files in FOLDER (default: the current folder) and, for each, the half question 001 gives it:
+Says in a few lines what the agent configuration in FOLDER does. With --all, it answers in full:
+
+It lists the agent configuration files in FOLDER (default: the current folder) and, for each, the half question 001 gives it:
 guidance (the model reads it and can ignore it) or controls (the harness enforces it). The half comes only from the study's
 public registry; a file the registry does not name is listed as not coded in 001.
 
@@ -58,6 +61,7 @@ For AGENTS.md, AGENTS.override.md and CLAUDE.md, it also says which of them reac
 cuts a chain of files (011) and which file is hidden behind another (012). Those clients were started and observed; Claude Code was not one of them.
 
   --for AGENT    one agent, by id or name: openai-codex, \"Gemini CLI\"
+  --all          the full report: every file, every limit and the standards
   --json         print the result as JSON (schema 1)
   --halves-only  question 001's two halves and nothing else
   -h, --help     show this text";
@@ -66,6 +70,7 @@ cuts a chain of files (011) and which file is hidden behind another (012). Those
 pub fn run(args: Vec<String>) -> i32 {
     let mut folder: Option<String> = None;
     let mut json = false;
+    let mut all = false;
     let mut halves_only = false;
     let mut only: Option<&'static str> = None;
     let mut args = args.iter();
@@ -79,6 +84,7 @@ pub fn run(args: Vec<String>) -> i32 {
                 }
             }
             "--json" => json = true,
+            "--all" => all = true,
             "--halves-only" => halves_only = true,
             "-h" | "--help" => {
                 println!("{USAGE}");
@@ -116,9 +122,13 @@ pub fn run(args: Vec<String>) -> i32 {
         println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         return 0;
     }
-    let title = if halves_only { "question 001's view" } else { "the view of questions 001 to 006 and 008 to 012" };
-    println!("GAL agent configuration \u{2014} {title} of {}", folder.display().to_string().escape_debug());
-    let sections = [
+    let title = if halves_only { " \u{2014} question 001's view" } else if all { " \u{2014} the view of questions 001 to 006 and 008 to 012" } else { "" };
+    println!("GAL agent configuration{title} of {}", folder.display().to_string().escape_debug());
+    let short = match (&parts, &loading, &combinations, &reach, &portability) {
+        (Some(parts), Some(loading), Some(combinations), Some(reach), Some(portability)) if !all => Some(brief::render(&view, parts, loading, combinations, reach, portability, only)),
+        _ => None,
+    };
+    let sections = short.map(|short| vec![short]).unwrap_or_else(|| vec![
         registry::render(&view),
         parts.as_ref().map(parts::render).unwrap_or_default(),
         loading.as_ref().map(loading::render).unwrap_or_default(),
@@ -126,7 +136,7 @@ pub fn run(args: Vec<String>) -> i32 {
         reach.as_ref().map(reach::render).unwrap_or_default(),
         portability.as_ref().map(|p| portable::render(p, only)).unwrap_or_default(),
         standards.as_ref().map(standards::render).unwrap_or_default(),
-    ];
+    ]);
     if sections.iter().all(Vec::is_empty) {
         println!("\nNo agent configuration file found.");
     }

@@ -1,0 +1,27 @@
+GAL agent configuration of <folder>
+
+Files: 9. Guidance: 4, controls: 2, not sorted by the study: 3
+
+Which files reach an agent started here? (six agents that the study ran; Claude Code wasn't one)
+  AGENTS.md          5 of 6
+  CLAUDE.md          1 of 6
+  Gemini CLI 0.73.0  only if its settings name AGENTS.md; by default it read none of these files
+
+How many other agents use them as they are? (their documentation)
+  AGENTS.md              26 of 26 (5 with a limit)
+  CLAUDE.md              15 of 25 (8 with a limit)
+  another agent's rules  8 of 26 (5 with a limit)
+  tool servers           9 of 26 (9 once the entry is copied)
+  hooks for Claude Code  7 of 24 (4 with a limit)
+
+Does a deny hold when someone adds an allow? (as each one documents it)
+  Claude Code   the strictest wins, so a deny holds
+  OpenAI Codex  the strictest wins, so a deny holds
+  Gemini CLI    their order decides, so an added rule can undo a deny
+
+Does a rule about a file hold when a shell command opens it? (as each one documents it)
+  Claude Code   some commands only
+  OpenAI Codex  some commands only
+  Gemini CLI    not found in the documentation read
+
+Every file, its limits and its standards: gal scan --all

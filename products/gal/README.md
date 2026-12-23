@@ -4,7 +4,7 @@ What questions [001](../../research/agent-configuration/001-what-is-it-called/RE
 
 | Part | What it does |
 |---|---|
-| [`cli/`](cli/) (Rust) | `gal scan` finds the agent configuration files in a folder and says how many are guidance and how many are controls, then what each file does and when it reaches the agent, whether a deny holds when someone else adds a rule, what other agents do with the same files, which instruction files reach six clients, whether a rule about a file also holds in the shell, and which standard defines each kind |
+| [`cli/`](cli/) (Rust) | `gal scan` finds the agent configuration files in a folder and says how many are guidance and how many are controls, then what each file does and when it reaches the agent, whether a deny holds when someone else adds a rule, what other agents do with the same files, which instruction files reach six clients, whether a rule about a file also holds in the shell, and which standard defines each kind. It prints a short report; `--all` prints everything |
 | [`services/registry/`](services/registry/) (Go) | serves question 001's registry of 27 agents, question 002's table of parts, question 003's table of how they combine, question 004's table of what each agent takes from another, question 005's of the standards, question 006's of how far a rule reaches, question 008's of which files reach a client and question 010's of which one it follows, and groups a configuration into the two halves |
 | [`web/`](web/) (Next.js) | the dashboard's Configurations and Agents screens, reading from the service |
 
