@@ -1,0 +1,326 @@
+{
+ "U2": {
+  "one file": {
+   "passes": true,
+   "what": "401 of 401 steps from 8 programs at once"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "401 of 401 steps from 8 programs at once"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "401 of 401 steps from 8 programs at once"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "401 of 401 steps from 8 programs at once"
+  }
+ },
+ "U3": {
+  "one file": {
+   "passes": true,
+   "what": "362 places to stop: 361 noticed, 0 as if the step had not begun, 0 read as something else"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "78 places to stop: 76 noticed, 1 as if the step had not begun, 0 read as something else"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "69 places to stop: 68 noticed, 1 as if the step had not begun, 0 read as something else"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "378 places to stop: 377 noticed, 1 as if the step had not begun, 0 read as something else"
+  }
+ },
+ "U4": {
+  "one file": {
+   "passes": false,
+   "what": "1 of 3 steps are left, the edit is there"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "3 of 3 steps are left, the edit is there"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "3 of 3 steps are left, the edit is there"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "3 of 3 steps are left, the edit is there"
+  }
+ },
+ "U5": {
+  "one file": {
+   "passes": false,
+   "what": "the rule on secrets is gone"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "the rules are as before"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "the rules are as before"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "the rules are as before"
+  }
+ },
+ "U6": {
+  "one file": {
+   "passes": true,
+   "what": "1,000 strange texts came back as they were"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "1,000 strange texts came back as they were"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "1,000 strange texts came back as they were"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "1,000 strange texts came back as they were"
+  }
+ },
+ "U7": {
+  "one file": {
+   "passes": false,
+   "what": "140 changed lines after 20 steps, and a conflict"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "0 changed lines after 20 steps, and no conflict"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "0 changed lines after 20 steps, and no conflict"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "0 changed lines after 20 steps, and no conflict"
+  }
+ },
+ "U8": {
+  "one file": {
+   "passes": false,
+   "what": "the password is in git"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "git doesn't have it"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "git doesn't have it"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "git doesn't have it"
+  }
+ },
+ "U9": {
+  "one file": {
+   "passes": true,
+   "what": "each has its own ten steps"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "each has its own ten steps"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "each has its own ten steps"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "each has its own ten steps"
+  }
+ },
+ "U10": {
+  "one file": {
+   "passes": false,
+   "what": "the step can't be kept"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "the step is kept"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "the step is kept"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "the step is kept"
+  }
+ },
+ "U11": {
+  "one file": {
+   "passes": true,
+   "what": "one folder to copy"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "the project and one file to copy"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "the project and one file to copy"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "the project and one file to copy"
+  }
+ },
+ "U12": {
+  "one file": {
+   "passes": true,
+   "what": "it is one file already"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "one .gal file, and apart again to the letter"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "one .gal file after rewriting the steps, and apart again to the letter"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "one ATIF file with the rules under run.gal, apart again to the letter, and valid"
+  }
+ },
+ "U13": {
+  "one file": {
+   "passes": true,
+   "what": "the new rule finds the step from before it"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "the new rule finds the step from before it"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "the new rule finds the step from before it"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "the new rule finds the step from before it"
+  }
+ },
+ "U14": {
+  "one file": {
+   "passes": false,
+   "what": "no other tool knows these words"
+  },
+  "two files, one form": {
+   "passes": false,
+   "what": "no other tool knows these words"
+  },
+  "two files, lines": {
+   "passes": false,
+   "what": "no other tool knows these words"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "valid by its published schema, and its own reader (atif 2.0.0) gives all three steps back"
+  }
+ },
+ "E1": {
+  "one file": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories with 8,987 events are the same"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories with 8,987 events are the same"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories with 8,987 events are the same"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories with 8,987 events are the same, with our words under run.gal"
+  }
+ },
+ "E2": {
+  "one file": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories are the same"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories are the same"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories are the same"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "4,000 of 4,000 histories are the same"
+  }
+ },
+ "E4": {
+  "one file": {
+   "passes": true,
+   "what": "5 names in one event, and a rule knows all"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "4 names in one event, and a rule knows all"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "4 names in one event, and a rule knows all"
+  },
+  "two files, ATIF": {
+   "passes": false,
+   "what": "15 names in one event, of which a rule knows 0"
+  }
+ },
+ "C1": {
+  "one file": {
+   "passes": true,
+   "what": "a step says that the context was shortened"
+  },
+  "two files, one form": {
+   "passes": true,
+   "what": "a step says that the context was shortened"
+  },
+  "two files, lines": {
+   "passes": true,
+   "what": "a step says that the context was shortened"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "a step says that the context was shortened"
+  }
+ },
+ "C2": {
+  "one file": {
+   "passes": false,
+   "what": "the format has no word for tokens or cost"
+  },
+  "two files, one form": {
+   "passes": false,
+   "what": "the format has no word for tokens or cost"
+  },
+  "two files, lines": {
+   "passes": false,
+   "what": "the format has no word for tokens or cost"
+  },
+  "two files, ATIF": {
+   "passes": true,
+   "what": "it has fields for tokens and cost"
+  }
+ }
+}

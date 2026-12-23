@@ -1,0 +1,191 @@
+[
+ {
+  "file": "a2a.proto",
+  "repository": "a2aproject/A2A",
+  "commit": "bdd9c9edfaeb11c33714fee059bd73c65ddda4d9",
+  "path": "specification/a2a.proto",
+  "blob": "2814f0f9a8a3db0fa1976dd4aece8ce38700a0bf"
+ },
+ {
+  "file": "acp.json",
+  "repository": "agentclientprotocol/agent-client-protocol",
+  "commit": "a354936e95c718de247ba3140c57b22433d54351",
+  "path": "schema/v2/schema.json",
+  "blob": "e21e750b0e4ab6ae7c2a61123457f9822ba053b7"
+ },
+ {
+  "file": "adk-base_agent.py",
+  "repository": "google/adk-python",
+  "commit": "3cd1696fea4e88784780f22ae6ce5bac94703ee2",
+  "path": "src/google/adk/agents/base_agent.py",
+  "blob": "4ee297e59cfd158ce142dcf2f2c2efd811ccb1f0"
+ },
+ {
+  "file": "adk-event.py",
+  "repository": "google/adk-python",
+  "commit": "3cd1696fea4e88784780f22ae6ce5bac94703ee2",
+  "path": "src/google/adk/events/event.py",
+  "blob": "2b44af2ecb751e1d27b300d00b87c0f3724def62"
+ },
+ {
+  "file": "adk-event_actions.py",
+  "repository": "google/adk-python",
+  "commit": "3cd1696fea4e88784780f22ae6ce5bac94703ee2",
+  "path": "src/google/adk/events/event_actions.py",
+  "blob": "e352aad3c9155ea3d6b6310d11f3d37e1e208a61"
+ },
+ {
+  "file": "adk-llm_agent.py",
+  "repository": "google/adk-python",
+  "commit": "3cd1696fea4e88784780f22ae6ce5bac94703ee2",
+  "path": "src/google/adk/agents/llm_agent.py",
+  "blob": "6d1fb4f18ab023e3327b7213ef5f7f48a1e2db29"
+ },
+ {
+  "file": "adk-run_config.py",
+  "repository": "google/adk-python",
+  "commit": "3cd1696fea4e88784780f22ae6ce5bac94703ee2",
+  "path": "src/google/adk/agents/run_config.py",
+  "blob": "0f90803f1cce97ce2019b35441edaacb23000832"
+ },
+ {
+  "file": "adk-session.py",
+  "repository": "google/adk-python",
+  "commit": "3cd1696fea4e88784780f22ae6ce5bac94703ee2",
+  "path": "src/google/adk/sessions/session.py",
+  "blob": "3a4619a53a0ca77b73d6234d5a6c169961c49583"
+ },
+ {
+  "file": "atif2-actions.json",
+  "repository": "harbor-framework/atif",
+  "commit": "8fae085020bd737a3fc712cfbcae032cb8433c49",
+  "path": "docs-mintlify/schema/v2.0/canonical-actions.schema.json",
+  "blob": "b037412a74efffca7078f0550697fd3a0bdf977a"
+ },
+ {
+  "file": "atif2-common.json",
+  "repository": "harbor-framework/atif",
+  "commit": "8fae085020bd737a3fc712cfbcae032cb8433c49",
+  "path": "docs-mintlify/schema/v2.0/common-defs.schema.json",
+  "blob": "d46f592f8c82942ea4925b4cc08b6ba635dad1a6"
+ },
+ {
+  "file": "atif2-rfc.md",
+  "repository": "harbor-framework/harbor",
+  "commit": "40e942491c849dadf9316b6e8ea66e7735ab33ad",
+  "path": "rfcs/0004-trajectory-format-v2.md",
+  "blob": "7716446f088e4027a49a32ba999fae3cc59f6377"
+ },
+ {
+  "file": "atif2.json",
+  "repository": "harbor-framework/atif",
+  "commit": "8fae085020bd737a3fc712cfbcae032cb8433c49",
+  "path": "docs-mintlify/schema/v2.0/atif-record.schema.json",
+  "blob": "025d4c797b0b448bacd9c013a452060be5678f05"
+ },
+ {
+  "file": "codex-protocol.rs",
+  "repository": "openai/codex",
+  "commit": "09f14cb3afabf1c3920d0351ac1cad13a3709d3d",
+  "path": "codex-rs/protocol/src/protocol.rs",
+  "blob": "74cae4c66d37480f4940e6d7e18073e6b7593a91"
+ },
+ {
+  "file": "letta-agent.py",
+  "repository": "letta-ai/letta",
+  "commit": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+  "path": "letta/schemas/agent.py",
+  "blob": "666aaf6051a121647dd2305d24a7599010174b46"
+ },
+ {
+  "file": "letta-agent_file.py",
+  "repository": "letta-ai/letta",
+  "commit": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+  "path": "letta/schemas/agent_file.py",
+  "blob": "129b12f1a93246ca8f73ec5514e0e130222fdcbb"
+ },
+ {
+  "file": "letta-block.py",
+  "repository": "letta-ai/letta",
+  "commit": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+  "path": "letta/schemas/block.py",
+  "blob": "45f584b52efd7f2dc6c09d33c76bc3926d8480a1"
+ },
+ {
+  "file": "letta-message.py",
+  "repository": "letta-ai/letta",
+  "commit": "56ba9c25552605eec89de8ed3dc6394b625c1993",
+  "path": "letta/schemas/message.py",
+  "blob": "80a92f61aa76ade779752b1348dc13a4933ab2cb"
+ },
+ {
+  "file": "lg-checkpoint.py",
+  "repository": "langchain-ai/langgraph",
+  "commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "path": "libs/checkpoint/langgraph/checkpoint/base/__init__.py",
+  "blob": "dafa1a657785339c49f260b75685f335493d0eb3"
+ },
+ {
+  "file": "lg-types.py",
+  "repository": "langchain-ai/langgraph",
+  "commit": "2d0dc8c66c5b11e74e58dbe7fa01a09b28158d26",
+  "path": "libs/langgraph/langgraph/types.py",
+  "blob": "17cb5dcf8cb3b23235d9cd05bffccc3a112e02a0"
+ },
+ {
+  "file": "mcp.json",
+  "repository": "modelcontextprotocol/modelcontextprotocol",
+  "commit": "fb2bcf7ed6be7c262d60b4323690b08d08b8c1ad",
+  "path": "schema/2026-07-28/schema.json",
+  "blob": "347f549a42ae859bd2c2d86f625a892a96e86012"
+ },
+ {
+  "file": "oai-agent.py",
+  "repository": "openai/openai-agents-python",
+  "commit": "f0a2af8585223d350a2d730e19042a24aac8c94c",
+  "path": "src/agents/agent.py",
+  "blob": "1e0e5c2b0a5be60b9b09b59fcb71f0b3db5411b4"
+ },
+ {
+  "file": "oai-items.py",
+  "repository": "openai/openai-agents-python",
+  "commit": "f0a2af8585223d350a2d730e19042a24aac8c94c",
+  "path": "src/agents/items.py",
+  "blob": "d9a9c95d05f9d0cb6987271dba773a847de37fae"
+ },
+ {
+  "file": "oai-model_settings.py",
+  "repository": "openai/openai-agents-python",
+  "commit": "f0a2af8585223d350a2d730e19042a24aac8c94c",
+  "path": "src/agents/model_settings.py",
+  "blob": "9b3b79e56e950b575c1a1527d3cd03b37a2c6f48"
+ },
+ {
+  "file": "oai-run_config.py",
+  "repository": "openai/openai-agents-python",
+  "commit": "f0a2af8585223d350a2d730e19042a24aac8c94c",
+  "path": "src/agents/run_config.py",
+  "blob": "98b17deb4d84f4899916faef8abfd63fdfb97125"
+ },
+ {
+  "file": "oai-run_state.py",
+  "repository": "openai/openai-agents-python",
+  "commit": "f0a2af8585223d350a2d730e19042a24aac8c94c",
+  "path": "src/agents/run_state.py",
+  "blob": "bd04887146c264b655e67c1b216bfe8dba6eec4d"
+ },
+ {
+  "file": "oai-usage.py",
+  "repository": "openai/openai-agents-python",
+  "commit": "f0a2af8585223d350a2d730e19042a24aac8c94c",
+  "path": "src/agents/usage.py",
+  "blob": "87bd8ab63c803fcf7374f296d0808b2725e924ec"
+ },
+ {
+  "file": "otel-genai.yaml",
+  "repository": "open-telemetry/semantic-conventions-genai",
+  "commit": "e451ac9658dd9a5b3c14f52a865f904db2d7ba22",
+  "path": "model/gen-ai/registry.yaml",
+  "blob": "e47ecd762b93e6c11fe2b568a6f59ed33ffc0da6"
+ }
+]

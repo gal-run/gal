@@ -1,0 +1,51 @@
+{
+ "cases": 19,
+ "ways": {
+  "one file": {
+   "passes": 13,
+   "fails": [
+    "U4",
+    "U5",
+    "U7",
+    "U8",
+    "U10",
+    "U14",
+    "C2"
+   ],
+   "forms to read": 1,
+   "out because of": [
+    "U4",
+    "U5",
+    "U8"
+   ]
+  },
+  "two files, one form": {
+   "passes": 18,
+   "fails": [
+    "U14",
+    "C2"
+   ],
+   "forms to read": 1,
+   "out because of": []
+  },
+  "two files, lines": {
+   "passes": 18,
+   "fails": [
+    "U14",
+    "C2"
+   ],
+   "forms to read": 2,
+   "out because of": []
+  },
+  "two files, ATIF": {
+   "passes": 18,
+   "fails": [
+    "E4"
+   ],
+   "forms to read": 2,
+   "out because of": []
+  }
+ },
+ "chosen": "two files, one form",
+ "chosen if U14 counted": "two files, ATIF"
+}

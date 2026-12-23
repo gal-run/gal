@@ -1,0 +1,6321 @@
+{
+"count": {
+"event": 269,
+"given": 100,
+"label": 232,
+"rule": 304,
+"worked out": 116
+},
+"names": {
+"$schema": {
+"kind": "label",
+"systems": [
+"MCP"
+]
+},
+"DEFAULT_LIVE_MODEL": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"DEFAULT_MODEL": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"PARENT": {
+"kind": "label",
+"systems": [
+"LangGraph"
+]
+},
+"_accepted_tool_result_digests": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_agent_ref": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_agent_tool_state_scope_id": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_allow_bare_name_alias": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_auto_previous_response_id": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_configuration_updates": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_constructed_mode_tools": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"_context": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_conversation_id": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_current_agent": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_current_step": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_current_turn": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_current_turn_persisted_item_count": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_default_live_model": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"_default_model": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"_generated_items": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_generated_items_last_processed_marker": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_generated_prompt_cache_key": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_handoff_guardrails_pending": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_input_guardrail_results": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_last_processed_response": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_max_turns": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_mcp_request_id": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_meta": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"MCP"
+]
+},
+"_model_cache": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"_model_responses": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_nested_history_owned_session_item_refs": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_omitted_mcp_arguments": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_original_input": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_output_guardrail_results": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_pending_input": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_pending_session_write": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_previous_response_id": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_reasoning_item_id_policy": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_requires_handoff_input_guardrails": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_resolved_tool_name": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_sandbox": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_schema_version": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_session_items": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_session_write_in_progress": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_source_agent_ref": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_starting_agent": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_storage_update_marker": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"_stored_event_ids": {
+"kind": "worked out",
+"systems": [
+"Google ADK"
+]
+},
+"_target_agent_ref": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_terminal_unrecoverable": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_tool_input_guardrail_results": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_tool_output_guardrail_results": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_tool_use_tracker_snapshot": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_trace_state": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"_unstored_event_count": {
+"kind": "worked out",
+"systems": [
+"Google ADK"
+]
+},
+"_updated_effort": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"absolute_file_path": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"accepted_output_modes": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"account_scoped": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"action": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"MCP"
+]
+},
+"action_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"action_name": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"actions": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Google ADK"
+]
+},
+"active_permission_profile": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"active_transcript": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"additionalDirectories": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"additional_details": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"after_agent_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"after_event_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"after_model_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"after_tool_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"agent": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"OpenAI Agents SDK"
+]
+},
+"agent.description": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"agent.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"agent.invocation.root": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"agent.name": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"agent.version": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"agent_id": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"agent_ids": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"agent_name": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"agent_nickname": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"agent_path": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"agent_role": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"agent_state": {
+"kind": "worked out",
+"systems": [
+"Google ADK"
+]
+},
+"agent_statuses": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"agent_thread_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"agent_type": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"agents": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"aggregated_output": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"allowed_tools": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"ancestor_trajectory_ids": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"annotations": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"MCP"
+]
+},
+"app_name": {
+"kind": "given",
+"systems": [
+"Codex",
+"Google ADK"
+]
+},
+"append": {
+"kind": "event",
+"systems": [
+"A2A"
+]
+},
+"approval": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"approval_mode": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"approval_policy": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"approval_request_id": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"approvals": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"approvals_reviewer": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"approve": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"arch": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"arg": {
+"kind": "event",
+"systems": [
+"LangGraph"
+]
+},
+"args": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"arguments": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"MCP"
+]
+},
+"artifact": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"artifact_delta": {
+"kind": "given",
+"systems": [
+"Google ADK"
+]
+},
+"artifact_id": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"artifact_update": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"artifacts": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"assistant_record_bytes": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"attached_thread": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"attest_realtime_origin": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"audience": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"audio": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"audio_order": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"audio_references": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"author": {
+"kind": "event",
+"systems": [
+"Codex",
+"Google ADK"
+]
+},
+"authority": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"auto_approved": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"availableCommands": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"avatar_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"backend_reasoning_status": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"backoff_factor": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"balance": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"base_instructions": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"base_template_id": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"batch_item_id": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"before_agent_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"before_model_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"before_tool_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"blob": {
+"kind": "given",
+"systems": [
+"ACP 2",
+"ATIF 2.0"
+]
+},
+"block_ids": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"blocks": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"body": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"boundary": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"branch": {
+"kind": "given",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"Google ADK"
+]
+},
+"brand_color": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"builtin": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"cache_read_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"cache_write_input_tokens": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"cache_write_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"cached_input_tokens": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"call_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"call_model_input_filter": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"cancel": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"cancelled": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"canonical": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"capabilities": {
+"kind": "given",
+"systems": [
+"A2A",
+"ACP 2"
+]
+},
+"category": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"changes": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"channel_values": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"channel_versions": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"checkpoint": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"checkpoint_reason": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"child_trajectory_ids": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"chunk": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"citations": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"cited_text": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"cli_version": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"client_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"client_managed_handoffs": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"client_turn_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"code": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"code_executor": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"code_location": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"codex_error_info": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"codex_response_handoff_channel_prefixes": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"codex_response_handoff_mode": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"codex_response_item_prefix": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"codex_responses_as_items": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"codex_rollout_budget_units": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"collaboration_mode": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"collaboration_mode_kind": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"command": {
+"kind": "rule",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"Codex"
+]
+},
+"commit": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"commit_hash": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"comp_hash": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"compacted_content": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"compaction": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Google ADK"
+]
+},
+"compaction_settings": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"compaction_trajectory_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"complete": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"completed_at": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"completed_at_ms": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"completion_token_ids": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"confidence_score": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"config": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"configId": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"configOptions": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"config_type": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"connector_id": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"content": {
+"kind": "event",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"Codex",
+"Letta .af",
+"MCP"
+]
+},
+"content_format": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"content_index": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"content_items": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"content_token_count": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"context_id": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"context_management": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"context_window": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"context_window_compression": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"context_window_tokens": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"conversation.compacted": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"conversation.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"conversation_id": {
+"kind": "label",
+"systems": [
+"Codex",
+"Letta .af"
+]
+},
+"convert_schemas_to_strict": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"cost": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"cost_source": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"cost_usd": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"count": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"counters_since_delta_snapshot": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"create_time": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"created_at": {
+"kind": "event",
+"systems": [
+"Codex",
+"LangGraph",
+"Letta .af"
+]
+},
+"created_by_id": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"creator_account_id": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"creator_user_id": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"credentials": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"credits": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"currentValue": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"cursor": {
+"kind": "worked out",
+"systems": [
+"ACP 2"
+]
+},
+"custom_data": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"custom_metadata": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"cwd": {
+"kind": "given",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"Codex"
+]
+},
+"cyber_access_program": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"data": {
+"kind": "label",
+"systems": [
+"A2A",
+"ACP 2",
+"ATIF 2.0",
+"Codex"
+]
+},
+"data_source.id": {
+"kind": "given",
+"systems": [
+"OpenTelemetry"
+]
+},
+"decision": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"decision_time": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"default_input_modes": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"default_output_modes": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"default_prompt": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"default_v1": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"default_v2": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"delegation_ack_filler": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"deleted_lines": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"delivery": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"delta": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"denial_reason": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"dependencies": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"deployment_id": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"description": {
+"kind": "label",
+"systems": [
+"A2A",
+"ACP 2",
+"ATIF 2.0",
+"Codex",
+"Google ADK",
+"Letta .af",
+"MCP",
+"OpenAI Agents SDK"
+]
+},
+"destructiveHint": {
+"kind": "given",
+"systems": [
+"MCP"
+]
+},
+"detailed_explanation": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"details": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"diff": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"digest": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"direct_only_tool_namespaces": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"dirty": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"disabled_plugin_ids": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"disallow_transfer_to_parent": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"disallow_transfer_to_peers": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"display": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"display_name": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"display_order": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"document_type": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"documentation_url": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"duration": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"duration_ms": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"duration_sec": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"dynamic_tools": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"effort": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"embedding": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"embedding_config": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"embeddings.dimension.count": {
+"kind": "worked out",
+"systems": [
+"OpenTelemetry"
+]
+},
+"enable_affective_dialog": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"enable_live_context_updates": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"enable_sleeptime": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"enabled": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"encrypted_content": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"end": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"end_byte_offset": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"end_of_agent": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"end_ordinal_exclusive": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"end_time": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"end_timestamp": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"end_turn": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"engine_service_sampling_ms": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"engine_service_ttft_ms": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"entity_id": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"entries": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"Codex"
+]
+},
+"environment_cwd": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"environment_id": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"environment_name": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"environments": {
+"kind": "given",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"error": {
+"kind": "event",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"Codex",
+"LangGraph"
+]
+},
+"error_type": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"errored": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"escalate": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"evaluation.explanation": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"evaluation.name": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"evaluation.score.label": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"evaluation.score.value": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"event": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"event_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"event_id_end": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"event_id_start": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"event_ids": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"event_name": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"events": {
+"kind": "worked out",
+"systems": [
+"Google ADK"
+]
+},
+"examples": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"execution_mode": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"executor": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"existing_call_auth": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"exit_code": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"explicit_vad_signal": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"extended_agent_card": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"extension": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"extensions": {
+"kind": "label",
+"systems": [
+"A2A",
+"ATIF 2.0"
+]
+},
+"extra_args": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"extra_body": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"extra_headers": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"extra_query": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"failed": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"failure": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"failure_error_function": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"faster_model": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"file_environment": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"file_id_details": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"file_ids": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"filename": {
+"kind": "label",
+"systems": [
+"A2A",
+"ATIF 2.0"
+]
+},
+"files": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"files_agents": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"filesystem_restricted": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"final_metrics": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"findings": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"first_step_id": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"flush_transcript_tail_on_session_end": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"folder_ids": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"forked_from_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"forked_from_ordinal_exclusive": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"frame": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"frequency_penalty": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"from_model": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"full": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"generate_content_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"generation_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"get_session_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"git": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"global_instruction": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"goal": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"goto": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"granular": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"graph": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"groupId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"group_id": {
+"kind": "label",
+"systems": [
+"Letta .af",
+"OpenAI Agents SDK"
+]
+},
+"group_ids": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"groups": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"guardian": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"guardian_retention": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"handler_type": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"handoff_description": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"handoff_history_mapper": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"handoff_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"handoff_input_filter": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"handoffs": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"has_credits": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"header": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"hidden": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"history": {
+"kind": "worked out",
+"systems": [
+"A2A"
+]
+},
+"history_base": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"history_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"history_length": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"history_mode": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"hooks": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"http_addr": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"http_options": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"icon_large": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"icon_small": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"icon_url": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"icons": {
+"kind": "label",
+"systems": [
+"MCP"
+]
+},
+"id": {
+"kind": "label",
+"systems": [
+"A2A",
+"ACP 2",
+"Codex",
+"Google ADK",
+"LangGraph",
+"Letta .af",
+"MCP"
+]
+},
+"idempotencyKey": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"idempotentHint": {
+"kind": "given",
+"systems": [
+"MCP"
+]
+},
+"identifier": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"identities": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"identity_ids": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"image": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"image_details": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"image_metadata": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"image_order": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"images": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"in_context_message_ids": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"include_contents": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"include_server_in_tool_names": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"include_startup_context": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"include_thoughts_from_other_agents": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"include_usage": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"incoming": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"incomplete_error": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"individual_limit": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"info": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"inherited_service_tier": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"initial_interval": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"initial_items": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"input": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"input.messages": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"input.messages_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"inputResponses": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"inputSchema": {
+"kind": "rule",
+"systems": [
+"MCP"
+]
+},
+"input_audio_transcription": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"input_guardrail_input_format": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"input_guardrails": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"input_id": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"input_images": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"input_modes": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"input_queue": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"input_schema": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Google ADK"
+]
+},
+"input_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"input_tokens_details": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"input_transcript": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"inserted_lines": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"instruction": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"instructions": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"interaction_input": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"interface": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"internal_chat_message_metadata_passthrough": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"interrupts": {
+"kind": "event",
+"systems": [
+"LangGraph"
+]
+},
+"invocation": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"invocation_id": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"isError": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"is_err": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"is_template": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"isolation_scope": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"item": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"item_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"jitter": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"jsonrpc": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"MCP"
+]
+},
+"key_func": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"kind": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"Codex"
+]
+},
+"label": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"labels": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"lastModified": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"last_agent_message": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"last_chunk": {
+"kind": "worked out",
+"systems": [
+"A2A"
+]
+},
+"last_run_completion": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"last_run_duration_ms": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"last_stop_reason": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"last_token_usage": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"last_update_time": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"last_updated_by_id": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"last_usage_includes_reasoning": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"limit": {
+"kind": "rule",
+"systems": [
+"Codex",
+"Letta .af"
+]
+},
+"limit_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"limit_name": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"line": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"line_range": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"link_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"llm_config": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"local_audio": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"local_image_details": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"local_images": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"locations": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"logprobs": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"long_running_tool_ids": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"main_agent.description": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"main_agent.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"main_agent.name": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"managed_group": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"manager_agent_id": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"manager_config": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"manager_type": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"manifest": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"max_attempts": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"max_files_open": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"max_interval": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"max_llm_calls": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"max_message_buffer_length": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"max_parallel_workers": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"max_tokens": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"max_turns": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"mcpServers": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"mcp_app_resource_uri": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"mcp_app_ui": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"mcp_config": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"mcp_elicitations": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"mcp_server": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"mcp_servers": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Letta .af",
+"OpenAI Agents SDK"
+]
+},
+"media_type": {
+"kind": "label",
+"systems": [
+"A2A",
+"ATIF 2.0"
+]
+},
+"memory": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"memory.query.text": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory.query.text_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory.record.count": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory.record.id": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory.records": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory.records_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory.store.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"memory_citation": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"memory_mode": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"message": {
+"kind": "event",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Codex",
+"MCP"
+]
+},
+"messageId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"message_buffer_autoclear": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"message_id": {
+"kind": "event",
+"systems": [
+"A2A"
+]
+},
+"message_ids": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"messages": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"meta": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"metadata": {
+"kind": "label",
+"systems": [
+"A2A",
+"Codex",
+"LangGraph",
+"Letta .af",
+"OpenAI Agents SDK"
+]
+},
+"metadata_": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"method": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"MCP"
+]
+},
+"methodId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"metrics": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"mimeType": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"MCP"
+]
+},
+"min_message_buffer_length": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"misalignment": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"modality": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"mode": {
+"kind": "rule",
+"systems": [
+"ACP 2",
+"Google ADK",
+"MCP"
+]
+},
+"model": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"Google ADK",
+"Letta .af",
+"OpenAI Agents SDK"
+]
+},
+"model_context_window": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"model_input_context": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"model_name": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"model_provider": {
+"kind": "rule",
+"systems": [
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"model_provider_id": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"model_settings": {
+"kind": "rule",
+"systems": [
+"Letta .af",
+"OpenAI Agents SDK"
+]
+},
+"moderated": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"moderation": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"modified_fields": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"msg": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"multi_agent_group": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"multi_agent_version": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"name": {
+"kind": "label",
+"systems": [
+"A2A",
+"ACP 2",
+"ATIF 2.0",
+"Codex",
+"Google ADK",
+"LangGraph",
+"Letta .af",
+"MCP",
+"OpenAI Agents SDK"
+]
+},
+"namespace": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"nest_handoff_history": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"network_proxy": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"network_restricted": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"new_agent_nickname": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"new_agent_role": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"new_thread_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"next": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"nextCursor": {
+"kind": "worked out",
+"systems": [
+"ACP 2"
+]
+},
+"node": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"node_info": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"normal_model_slug": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"notes": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"num_channels": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"num_engine_calls": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"num_turns": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"objective": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"occurred_at_ms": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"on_model_error_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"on_tool_error_callback": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"openWorldHint": {
+"kind": "given",
+"systems": [
+"MCP"
+]
+},
+"operation.name": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"optionId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"options": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"organization": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"orig_index": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"original_bytes": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"original_trajectory_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"original_trajectory_reason": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"originator": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"os": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"os_version": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"other_recipients": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"otid": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"outcome": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"outgoing": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"output": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Google ADK",
+"OpenAI Agents SDK"
+]
+},
+"output.messages": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"output.messages_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"output.type": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"outputSchema": {
+"kind": "rule",
+"systems": [
+"MCP"
+]
+},
+"output_audio_transcription": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"output_guardrail_blocked_message": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"output_guardrails": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"output_key": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"output_modality": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"output_modes": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"output_schema": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Google ADK"
+]
+},
+"output_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"output_tokens_details": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"output_type": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"overall_confidence_score": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"overall_correctness": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"overall_explanation": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"parallel_tool_calls": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"parallel_worker": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"parameters": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"params": {
+"kind": "label",
+"systems": [
+"A2A",
+"ACP 2",
+"MCP"
+]
+},
+"parent_action_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"parent_agent": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"parent_config": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"parent_event_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"parent_reason": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"parent_step_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"parent_steps_excluded": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"parent_thread_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"parent_trajectory_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"parent_turn_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"parents": {
+"kind": "label",
+"systems": [
+"LangGraph"
+]
+},
+"parsed_cmd": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"parts": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"path": {
+"kind": "event",
+"systems": [
+"ACP 2",
+"Codex",
+"LangGraph"
+]
+},
+"payload": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"pending_approval": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"pending_writes": {
+"kind": "event",
+"systems": [
+"LangGraph"
+]
+},
+"per_file_view_window_char_limit": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"permission_profile": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"personality": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"phase": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"plan": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"planId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"plan_type": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"planner": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"plugin_id": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"presence_penalty": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"preserve_on_migration": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"preserve_raw_usage": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"primary": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"principal": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"priority": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"Codex",
+"MCP"
+]
+},
+"proactivity": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"process_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"profile_workspace_roots": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"progress": {
+"kind": "worked out",
+"systems": [
+"MCP"
+]
+},
+"progressToken": {
+"kind": "label",
+"systems": [
+"MCP"
+]
+},
+"project_id": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"prompt": {
+"kind": "event",
+"systems": [
+"ACP 2",
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"prompt.name": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"prompt.variables": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"prompt.variables_ref": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"prompt.version": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"prompt_cache_options": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"prompt_cache_retention": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"prompt_token_ids": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"prompt_wellbeing_results": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"properties": {
+"kind": "rule",
+"systems": [
+"MCP"
+]
+},
+"protected": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"protected_entries": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"protected_metadata_names": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"protocol_binding": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"protocol_version": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"provider": {
+"kind": "rule",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Codex"
+]
+},
+"provider.name": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"push_notifications": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"query": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"questions": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"rate_limit_reached_type": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"rate_limits": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"raw": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"rawInput": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"rawOutput": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"raw_item": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"raw_usage": {
+"kind": "worked out",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"readOnlyHint": {
+"kind": "given",
+"systems": [
+"MCP"
+]
+},
+"read_only": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"read_only_hint": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"read_only_subpaths": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"ready": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"realtime_active": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"realtime_end_instructions": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"realtime_input_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"realtime_session.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"realtime_session_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"realtime_start_instructions": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"reason": {
+"kind": "event",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"reasoning": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"OpenAI Agents SDK"
+]
+},
+"reasoning_budget": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"reasoning_effort": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"reasoning_item_id_policy": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"reasoning_output_tokens": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"reasoning_summary": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"reasoning_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"reasons": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"receiver_agent_nickname": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"receiver_agent_role": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"receiver_agents": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"receiver_thread_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"receiver_thread_ids": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"recipient": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"recipientMessageId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"recipientSessionId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"redactions": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"reference_task_ids": {
+"kind": "label",
+"systems": [
+"A2A"
+]
+},
+"rejected": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"remaining_percent": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"render_ui_widgets": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"replayFrom": {
+"kind": "worked out",
+"systems": [
+"ACP 2"
+]
+},
+"repo_uri": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"repository_url": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"request.choice.count": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.encoding_formats": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.frequency_penalty": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.max_tokens": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.model": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.presence_penalty": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.previous_response.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.reasoning.level": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.seed": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.service_tier": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.stop_sequences": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.stream": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.stream_cursor": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.temperature": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.top_k": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"request.top_p": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"requestState": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"request_country": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"request_id": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"request_permissions": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"request_usage_entries": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"requestedSchema": {
+"kind": "rule",
+"systems": [
+"MCP"
+]
+},
+"requested_approvals_reviewer": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"requested_auth_configs": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"requested_tool_confirmations": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"requests": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"required": {
+"kind": "rule",
+"systems": [
+"A2A",
+"MCP"
+]
+},
+"reset_tool_choice": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"resets_at": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"response.cached": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response.finish_reasons": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response.id": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response.model": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response.service_tier": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response.status": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response.time_to_first_chunk": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"response_format": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"response_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"response_include": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"response_modalities": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"response_schema": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"result": {
+"kind": "event",
+"systems": [
+"ACP 2",
+"Codex",
+"LangGraph",
+"MCP"
+]
+},
+"resultType": {
+"kind": "label",
+"systems": [
+"MCP"
+]
+},
+"results": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"resume": {
+"kind": "event",
+"systems": [
+"LangGraph"
+]
+},
+"retrieval.documents": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"retrieval.documents_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"retrieval.query.text": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"retrieval.query.text_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"retrieval.top_k": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"retry": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"retry_count": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"retry_on": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"return_immediately": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"review_output": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"review_target": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"reviewer": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"revised_prompt": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"rewind_before_invocation_id": {
+"kind": "label",
+"systems": [
+"Google ADK"
+]
+},
+"role": {
+"kind": "event",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Codex",
+"Letta .af",
+"MCP"
+]
+},
+"rollout_path": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"root": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"root_dir": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"root_turn_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"route": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"rules": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"run": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"run_handoff_input_guardrails": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"run_id": {
+"kind": "label",
+"systems": [
+"LangGraph",
+"Letta .af"
+]
+},
+"runtime_workspace_roots": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"sample_rate": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"samples_per_channel": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"sandbox": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"OpenAI Agents SDK"
+]
+},
+"sandbox_approval": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"sandbox_policy": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"save_input_blobs_as_artifacts": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"save_live_audio": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"save_live_blob": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"saved_path": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"saved_path_uri": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"schema_version": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"scheme": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"scope": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"script_path": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"sdp": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"secondary": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"secrets": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"security_requirements": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"security_schemes": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"selected_capability_roots": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"senderMessageId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"senderSessionId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"sender_id": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"sender_thread_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"seq": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"serde": {
+"kind": "label",
+"systems": [
+"LangGraph"
+]
+},
+"server": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"server_name": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"server_type": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"server_url": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"service_tier": {
+"kind": "rule",
+"systems": [
+"Codex",
+"Google ADK"
+]
+},
+"session": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"sessionId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"sessionUpdate": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"session_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"session_input_callback": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"session_resumption": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"session_settings": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"sessions": {
+"kind": "event",
+"systems": [
+"ACP 2",
+"ATIF 2.0"
+]
+},
+"set_model_response": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"shared_block_ids": {
+"kind": "worked out",
+"systems": [
+"Letta .af"
+]
+},
+"shell": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"short_description": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"show_buffering_ui": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"signature": {
+"kind": "event",
+"systems": [
+"A2A",
+"ATIF 2.0"
+]
+},
+"signatures": {
+"kind": "event",
+"systems": [
+"A2A"
+]
+},
+"size": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"MCP"
+]
+},
+"size_bytes": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"skill.description": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"skill.name": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"skill.resource.name": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"skill.source.uri": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"skill_approval": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"skills": {
+"kind": "rule",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Letta .af"
+]
+},
+"skip_summarization": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"sleeptime_agent_frequency": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"socks_addr": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"source": {
+"kind": "given",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"LangGraph"
+]
+},
+"source_agent": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"source_ids": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"source_path": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"source_url": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"sources": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"spawn_environment_ids": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"spawn_service_tier_override": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"speech_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"spend_control_reached": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"start": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"start_before": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"start_time": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"start_timestamp": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"started_at": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"started_at_ms": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"state": {
+"kind": "worked out",
+"systems": [
+"A2A",
+"Codex",
+"Google ADK",
+"LangGraph"
+]
+},
+"state_delta": {
+"kind": "worked out",
+"systems": [
+"Google ADK"
+]
+},
+"static_instruction": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"status": {
+"kind": "worked out",
+"systems": [
+"A2A",
+"ACP 2",
+"ATIF 2.0",
+"Codex"
+]
+},
+"status_message": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"status_update": {
+"kind": "worked out",
+"systems": [
+"A2A"
+]
+},
+"statuses": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"stderr": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"stdin": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"stdio_config": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"stdout": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"steer": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"step": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0",
+"LangGraph"
+]
+},
+"step_count": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"step_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0",
+"Letta .af"
+]
+},
+"step_id_end": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"step_id_start": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"stop_reason": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"store": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"strategy": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"stream": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"streaming": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"streaming_mode": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"structuredContent": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"sub_agents": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"subagent_history_start_ordinal": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"subagents": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+},
+"subject": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"success": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"summarized": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"summary": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"summary_index": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"support_cfc": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"supported_interfaces": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"supported_modalities": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"system": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Letta .af"
+]
+},
+"systemPrompt": {
+"kind": "rule",
+"systems": [
+"ACP 2"
+]
+},
+"system_instructions": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"OpenTelemetry"
+]
+},
+"system_instructions_ref": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tags": {
+"kind": "label",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Letta .af"
+]
+},
+"target": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"target_agent": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"task": {
+"kind": "worked out",
+"systems": [
+"A2A"
+]
+},
+"task_detached": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"task_id": {
+"kind": "label",
+"systems": [
+"A2A",
+"ATIF 2.0"
+]
+},
+"task_push_notification_config": {
+"kind": "rule",
+"systems": [
+"A2A"
+]
+},
+"tasks": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"telemetry": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"temperature": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"template_id": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"template_name": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"tenant": {
+"kind": "given",
+"systems": [
+"A2A"
+]
+},
+"terminalId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"termination_token": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"text": {
+"kind": "event",
+"systems": [
+"A2A",
+"ACP 2",
+"ATIF 2.0",
+"Codex"
+]
+},
+"text_elements": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"thread_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"thread_name": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"thread_settings": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"thread_source": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"thread_token_usage": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"time_to_first_token_ms": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"time_used_seconds": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"timeout": {
+"kind": "rule",
+"systems": [
+"LangGraph",
+"OpenAI Agents SDK"
+]
+},
+"timestamp": {
+"kind": "event",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Codex",
+"Google ADK"
+]
+},
+"timezone": {
+"kind": "given",
+"systems": [
+"Letta .af"
+]
+},
+"title": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"Codex",
+"MCP",
+"OpenAI Agents SDK"
+]
+},
+"to_model": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"token.modality": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"token_budget": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"token_usage": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"tokens_after": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"tokens_before": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"tokens_used": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"tool": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"tool.call.arguments": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.call.arguments_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.call.id": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.call.result": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.call.result_ref": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.definitions": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.definitions_ref": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.description": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.name": {
+"kind": "rule",
+"systems": [
+"OpenTelemetry"
+]
+},
+"tool.type": {
+"kind": "label",
+"systems": [
+"OpenTelemetry"
+]
+},
+"toolCall": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"toolCallId": {
+"kind": "label",
+"systems": [
+"ACP 2"
+]
+},
+"toolUseId": {
+"kind": "label",
+"systems": [
+"MCP"
+]
+},
+"tool_call": {
+"kind": "event",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_call_id": {
+"kind": "label",
+"systems": [
+"Letta .af"
+]
+},
+"tool_calls": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"tool_choice": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_error_formatter": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_exec_environment_variables": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"tool_execution": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_ids": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"tool_lookup_key": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_name": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_name_collision_policy": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_namespace": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_needs_approval": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_not_found_behavior": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_origin": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tool_returns": {
+"kind": "event",
+"systems": [
+"Letta .af"
+]
+},
+"tool_rules": {
+"kind": "rule",
+"systems": [
+"Letta .af"
+]
+},
+"tool_thread_pool_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"tool_use_behavior": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tools": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"Codex",
+"Google ADK",
+"Letta .af",
+"OpenAI Agents SDK"
+]
+},
+"top_logprobs": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"top_p": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"total": {
+"kind": "worked out",
+"systems": [
+"MCP"
+]
+},
+"total_cache_read_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_cache_write_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_cost_usd": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_duration_ms": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_input_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_llm_calls": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_output_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_reasoning_tokens": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_steps": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"total_token_usage": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"total_tokens": {
+"kind": "event",
+"systems": [
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"trace_id": {
+"kind": "label",
+"systems": [
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"trace_include_sensitive_data": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"trace_metadata": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"traceparent": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"tracestate": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"tracing": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"tracing_disabled": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"trajectories": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"trajectory": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"trajectory_depth": {
+"kind": "worked out",
+"systems": [
+"ATIF 2.0"
+]
+},
+"trajectory_id": {
+"kind": "label",
+"systems": [
+"ATIF 2.0"
+]
+},
+"transfer.mode": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"transfer.target.name": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"transfer_reason": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"transfer_to_agent": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"translation_config": {
+"kind": "rule",
+"systems": [
+"Google ADK"
+]
+},
+"transparent_background": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"transport": {
+"kind": "given",
+"systems": [
+"ATIF 2.0",
+"Codex"
+]
+},
+"trigger": {
+"kind": "event",
+"systems": [
+"ATIF 2.0"
+]
+},
+"trigger_turn": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"truncation": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0",
+"OpenAI Agents SDK"
+]
+},
+"ts": {
+"kind": "event",
+"systems": [
+"LangGraph"
+]
+},
+"ttl": {
+"kind": "rule",
+"systems": [
+"LangGraph"
+]
+},
+"turn_attribution": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"turn_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"turn_token_usage": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"type": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"ATIF 2.0",
+"Codex",
+"MCP",
+"OpenAI Agents SDK"
+]
+},
+"unified_diff": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"unit": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"unlimited": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"update": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"LangGraph"
+]
+},
+"updatedAt": {
+"kind": "event",
+"systems": [
+"ACP 2"
+]
+},
+"updated_at": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"updated_channels": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"uri": {
+"kind": "event",
+"systems": [
+"A2A",
+"ACP 2",
+"ATIF 2.0",
+"MCP"
+]
+},
+"uriTemplate": {
+"kind": "event",
+"systems": [
+"MCP"
+]
+},
+"url": {
+"kind": "event",
+"systems": [
+"A2A",
+"Codex",
+"MCP"
+]
+},
+"usage": {
+"kind": "worked out",
+"systems": [
+"Codex",
+"OpenAI Agents SDK"
+]
+},
+"usage.audio.cache_read.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.audio.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.audio.output_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.cache_read.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.cache_write.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.image.cache_read.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.image.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.image.output_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.output_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.reasoning.output_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.text.cache_read.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.text.input_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage.text.output_tokens": {
+"kind": "event",
+"systems": [
+"OpenTelemetry"
+]
+},
+"usage_metadata": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"use_cases": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"used": {
+"kind": "worked out",
+"systems": [
+"ACP 2",
+"Codex"
+]
+},
+"used_percent": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"user_facing_hint": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"user_id": {
+"kind": "event",
+"systems": [
+"Google ADK"
+]
+},
+"user_record_bytes": {
+"kind": "worked out",
+"systems": [
+"Codex"
+]
+},
+"v": {
+"kind": "label",
+"systems": [
+"LangGraph"
+]
+},
+"v1": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"v2": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"v3": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"value": {
+"kind": "label",
+"systems": [
+"ACP 2",
+"Codex",
+"LangGraph",
+"Letta .af"
+]
+},
+"values": {
+"kind": "label",
+"systems": [
+"LangGraph"
+]
+},
+"vcs": {
+"kind": "given",
+"systems": [
+"ATIF 2.0"
+]
+},
+"verbosity": {
+"kind": "rule",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"verifications": {
+"kind": "event",
+"systems": [
+"Codex"
+]
+},
+"version": {
+"kind": "label",
+"systems": [
+"A2A",
+"ATIF 2.0",
+"Codex",
+"MCP"
+]
+},
+"versions_seen": {
+"kind": "worked out",
+"systems": [
+"LangGraph"
+]
+},
+"voice_session_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"voices": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"websiteUrl": {
+"kind": "label",
+"systems": [
+"MCP"
+]
+},
+"window_id": {
+"kind": "label",
+"systems": [
+"Codex"
+]
+},
+"window_minutes": {
+"kind": "given",
+"systems": [
+"Codex"
+]
+},
+"windows_sandbox_level": {
+"kind": "rule",
+"systems": [
+"Codex"
+]
+},
+"workflow_name": {
+"kind": "label",
+"systems": [
+"OpenAI Agents SDK"
+]
+},
+"writable_roots": {
+"kind": "rule",
+"systems": [
+"ATIF 2.0"
+]
+}
+}
+}
