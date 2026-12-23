@@ -38,8 +38,10 @@ behaviour out of a model, and the only assumption is that at each moment nothing
 | `one_choice_at_each_moment` | a configuration is one function, which gives each moment a question with all its consequences. There are (X · S^O)^T of them |
 | `guidance_can_be_left_by_the_step_before`, `the_first_input_is_needed` | everything but the first input can be moved into the controls: each step leaves what goes in next |
 | `no_guidance_removes_an_outcome` | controls can't be moved into the guidance |
+| `ask_is_enough`, `without_ask_no_model_counts` | every agent can be written, for any number of steps, with one operation: *ask* a question, with what follows from each answer |
 
-So guidance is what is asked, and controls are what follows from each answer. This doesn't give anybody a third thing to set. The shape itself is known: a command with what follows from each response is an [interactive program](https://doi.org/10.1007/3-540-44622-2_21), and
+**What lies below a property?** In mathematics an axiom, and in computer science a primitive: an operation that isn't built from others. Our axiom is that an agent asks its model one question at each moment. Our primitive is `ask(question, what follows)`.
+Guidance stands in the first place, and controls in the second. This doesn't give anybody a third thing to set. The shape itself is known: a command with what follows from each response is an [interactive program](https://doi.org/10.1007/3-540-44622-2_21), and
 [polynomial functors](https://arxiv.org/abs/2312.00990) are its general theory. They have been used for [the abilities of agents](https://arxiv.org/abs/2607.04240) and for [harnesses](https://arxiv.org/abs/2605.12239). What we add is that guidance and controls follow from it.
 
 ## B. The simplest harness, and one form for every item

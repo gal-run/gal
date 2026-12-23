@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 150" role="img" aria-label="The smallest model with 131 lines beats the best model without them, and one agent with the line finds more mistakes than four without it." font-family="Inter, Helvetica, Arial, sans-serif">
+<rect width="504" height="150" fill="#ffffff"/>
+<line x1="26.00" y1="112.00" x2="226.00" y2="112.00" stroke="#191919" stroke-width="0.4"/>
+<text x="21.00" y="114.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">0%</text>
+<line x1="26.00" y1="66.00" x2="226.00" y2="66.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="21.00" y="68.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">50%</text>
+<line x1="26.00" y1="20.00" x2="226.00" y2="20.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="21.00" y="22.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">100%</text>
+<line x1="290.00" y1="112.00" x2="504.00" y2="112.00" stroke="#191919" stroke-width="0.4"/>
+<text x="285.00" y="114.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">0%</text>
+<line x1="290.00" y1="66.00" x2="504.00" y2="66.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="285.00" y="68.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">50%</text>
+<line x1="290.00" y1="20.00" x2="504.00" y2="20.00" stroke="#c9c9c9" stroke-width="0.4"/>
+<text x="285.00" y="22.50" font-size="6.9" fill="#5f5f5f" text-anchor="end">100%</text>
+<rect x="43.00" y="37.39" width="34.00" height="74.61" rx="0" fill="#a9c3e4"/>
+<line x1="60.00" y1="40.24" x2="60.00" y2="34.81" stroke="#191919" stroke-width="0.9"/>
+<text x="60.00" y="30.81" font-size="7.4" fill="#191919" text-anchor="middle" font-weight="600">81.1%</text>
+<text x="60.00" y="123.00" font-size="7.2" fill="#191919" text-anchor="middle">Haiku 5.5,</text>
+<text x="60.00" y="132.00" font-size="7.2" fill="#5f5f5f" text-anchor="middle">the smallest</text>
+<rect x="109.00" y="27.18" width="34.00" height="84.82" rx="0" fill="#a9c3e4"/>
+<line x1="126.00" y1="29.20" x2="126.00" y2="25.52" stroke="#191919" stroke-width="0.9"/>
+<text x="126.00" y="21.52" font-size="7.4" fill="#191919" text-anchor="middle" font-weight="600">92.2%</text>
+<text x="126.00" y="123.00" font-size="7.2" fill="#191919" text-anchor="middle">Opus 5.6,</text>
+<text x="126.00" y="132.00" font-size="7.2" fill="#5f5f5f" text-anchor="middle">the best alone</text>
+<rect x="175.00" y="23.68" width="34.00" height="88.32" rx="0" fill="#2a5d9f"/>
+<line x1="192.00" y1="25.34" x2="192.00" y2="22.58" stroke="#191919" stroke-width="0.9"/>
+<text x="192.00" y="18.58" font-size="7.4" fill="#191919" text-anchor="middle" font-weight="600">96.0%</text>
+<text x="192.00" y="123.00" font-size="7.2" fill="#191919" text-anchor="middle">Haiku 5.5</text>
+<text x="192.00" y="132.00" font-size="7.2" fill="#5f5f5f" text-anchor="middle">with 131 lines</text>
+<rect x="304.00" y="84.77" width="21.00" height="27.23" rx="0" fill="#a9c3e4"/>
+<rect x="327.00" y="103.44" width="21.00" height="8.56" rx="0" fill="#e69f00"/>
+<text x="314.50" y="80.77" font-size="7.2" fill="#191919" text-anchor="middle" font-weight="600">29.6%</text>
+<text x="337.50" y="99.44" font-size="7.2" fill="#191919" text-anchor="middle">9.3%</text>
+<text x="326.00" y="123.00" font-size="7.2" fill="#191919" text-anchor="middle">one reviewer</text>
+<text x="326.00" y="132.00" font-size="7.2" fill="#5f5f5f" text-anchor="middle">without the line</text>
+<rect x="375.00" y="59.19" width="21.00" height="52.81" rx="0" fill="#a9c3e4"/>
+<rect x="398.00" y="88.17" width="21.00" height="23.83" rx="0" fill="#e69f00"/>
+<text x="385.50" y="55.19" font-size="7.2" fill="#191919" text-anchor="middle" font-weight="600">57.4%</text>
+<text x="408.50" y="84.17" font-size="7.2" fill="#191919" text-anchor="middle">25.9%</text>
+<text x="397.00" y="123.00" font-size="7.2" fill="#191919" text-anchor="middle">four reviewers</text>
+<text x="397.00" y="132.00" font-size="7.2" fill="#5f5f5f" text-anchor="middle">without the line</text>
+<rect x="446.00" y="21.75" width="21.00" height="90.25" rx="0" fill="#2a5d9f"/>
+<rect x="469.00" y="112.00" width="21.00" height="0.10" rx="0" fill="#e69f00"/>
+<text x="456.50" y="17.75" font-size="7.2" fill="#191919" text-anchor="middle" font-weight="600">98.1%</text>
+<text x="479.50" y="108.00" font-size="7.2" fill="#191919" text-anchor="middle">0%</text>
+<text x="468.00" y="123.00" font-size="7.2" fill="#191919" text-anchor="middle">one reviewer</text>
+<text x="468.00" y="132.00" font-size="7.2" fill="#5f5f5f" text-anchor="middle">with the line</text>
+<rect x="290.00" y="141.00" width="7.00" height="7.00" rx="0" fill="#a9c3e4"/>
+<rect x="299.00" y="141.00" width="7.00" height="7.00" rx="0" fill="#2a5d9f"/>
+<text x="310.00" y="147.00" font-size="7.2" fill="#5f5f5f" text-anchor="start">mistakes found</text>
+<rect x="376.00" y="141.00" width="7.00" height="7.00" rx="0" fill="#e69f00"/>
+<text x="387.00" y="147.00" font-size="7.2" fill="#5f5f5f" text-anchor="start">right answers rejected</text>
+<text x="26.00" y="147.00" font-size="7.2" fill="#5f5f5f" text-anchor="start">right answers, of 694 decisions</text>
+</svg>

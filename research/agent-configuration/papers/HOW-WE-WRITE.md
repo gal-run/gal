@@ -41,15 +41,15 @@ This compares our paper on configurations with the one on moving bodies.
 |---|---|---|
 | Order of thought | puzzle, assumptions, meaning of words, derivation, tests | the same |
 | Assumptions | two | one |
-| Words, without tables, references and appendix | about 7,200 | about 10,900 |
-| Figures, tables and references | none | 10, 9 and 53 |
+| Words, without tables, references and appendix | about 7,200 | about 11,400 |
+| Figures, tables and references | none | 11, 9 and 54 |
 | The mathematics | partly known before him | known before us |
 | What was new | what time and length mean | what a configuration is, how to measure its worth, and the measurements |
 | What it did to the old view | overturned it | tidies it up |
 | Predictions | things that nobody had expected | three, and most people would expect them |
 | Checked by others | for more than a century | by nobody yet |
 
-We are close in form. In what counts most we aren't: his theory said that the world is different from what everybody thought. Ours says that a field with many names has one simple structure. It can become more than that only if it predicts something that people don't expect, and if others find that it is so.
+We are close in form. In what counts most we aren't: his theory said that the world is different from what everybody thought. Ours says that a field with many names has one simple structure. It can become more than that only if it predicts something that people don't expect, and if others find that it is so. After writing this table we looked for such a thing and found a small one: on real decisions, [131 short lines were worth more than a better model](../028-a-better-model-more-agents-or-one-line/).
 
 ## What we take from today
 

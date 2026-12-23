@@ -204,5 +204,18 @@ def scales():
     d.rect(PAGE / 2 - 128, 142, 7, 7, BLUE); d.text(PAGE / 2 - 117, 148, "guidance: what goes in", 7.2, SOFT); d.rect(PAGE / 2 + 12, 142, 7, 7, AMBER); d.text(PAGE / 2 + 23, 148, "controls: what comes of an answer", 7.2, SOFT); d.save()
 
 
+def line():
+    """What replaces one written line: the share of right answers, and the mistakes that a review finds."""
+    s = load("028-a-better-model-more-agents-or-one-line/data/summary.json"); a, b = s["a better model or a line"], s["more agents or a line"]; one = b["one objection is enough"]; told = b["each"]["haiku with the line"]
+    d = Drawing("line-wide", PAGE, 150, "The smallest model with 131 lines beats the best model without them, and one agent with the line finds more mistakes than four without it."); high = 92; foot = 112; y = lambda p: foot - high * p / 100
+    for left, wide in ((26, 200), (290, PAGE - 290)):
+        for p in (0, 50, 100): d.line(left, y(p), left + wide, y(p), RULE if p else INK, .4); d.text(left - 5, y(p) + 2.5, f"{p}%", 6.9, SOFT, "end")
+    for i, (key, first, second, c) in enumerate((("alone", "Haiku 5.5,", "the smallest", PALE), ("Opus 5.6 alone", "Opus 5.6,", "the best alone", PALE), ("with lines", "Haiku 5.5", f"with {a['lines']} lines", BLUE))):
+        x, r = 26 + 66 * i + 34, a[key]; d.rect(x - 17, y(r["percent"]), 34, foot - y(r["percent"]), c); d.line(x, y(r["from"]), x, y(r["to"]), INK, .9); d.text(x, y(r["to"]) - 4, f"{r['percent']}%", 7.4, INK, "middle", True); d.text(x, foot + 11, first, 7.2, INK, "middle"); d.text(x, foot + 20, second, 7.2, SOFT, "middle")
+    for i, (found, lost, first, second, c) in enumerate(((one["1"]["wrong ones found, percent"], one["1"]["right ones rejected, percent"], "one reviewer", "without the line", PALE), (one["4"]["wrong ones found, percent"], one["4"]["right ones rejected, percent"], "four reviewers", "without the line", PALE), (told["wrong ones rejected"]["percent"], told["right ones rejected"]["percent"], "one reviewer", "with the line", BLUE))):
+        x = 290 + 71 * i + 36; d.rect(x - 22, y(found), 21, foot - y(found), c); d.rect(x + 1, y(lost), 21, max(foot - y(lost), .1), AMBER); d.text(x - 11.5, y(found) - 4, f"{found}%", 7.2, INK, "middle", True); d.text(x + 11.5, y(lost) - 4, f"{lost:g}%", 7.2, INK, "middle"); d.text(x, foot + 11, first, 7.2, INK, "middle"); d.text(x, foot + 20, second, 7.2, SOFT, "middle")
+    d.rect(290, 141, 7, 7, PALE); d.rect(299, 141, 7, 7, BLUE); d.text(310, 147, "mistakes found", 7.2, SOFT); d.rect(376, 141, 7, 7, AMBER); d.text(387, 147, "right answers rejected", 7.2, SOFT); d.text(26, 147, "right answers, of 694 decisions", 7.2, SOFT); d.save()
+
+
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); scales(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
+    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); scales(); line(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

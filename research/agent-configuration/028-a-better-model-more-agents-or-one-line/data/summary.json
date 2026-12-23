@@ -1,0 +1,198 @@
+{
+ "a better model or a line": {
+  "alone": {
+   "count": 563,
+   "of": 694,
+   "percent": 81.1,
+   "from": 78.0,
+   "to": 83.9
+  },
+  "lines": 131,
+  "projects": 423,
+  "with lines": {
+   "count": 666,
+   "of": 694,
+   "percent": 96.0,
+   "from": 94.2,
+   "to": 97.2
+  },
+  "stayed right": {
+   "count": 536,
+   "of": 563,
+   "percent": 95.2,
+   "from": 93.1,
+   "to": 96.7
+  },
+  "Opus 5.6 alone": {
+   "count": 640,
+   "of": 694,
+   "percent": 92.2,
+   "from": 90.0,
+   "to": 94.0
+  },
+  "kinds": {
+   "JavaScript package manager": {
+    "decisions": 284,
+    "alone": 264,
+    "with lines": 278
+   },
+   "Python tool": {
+    "decisions": 94,
+    "alone": 79,
+    "with lines": 93
+   },
+   "JavaScript test runner": {
+    "decisions": 169,
+    "alone": 130,
+    "with lines": 163
+   },
+   "Indentation": {
+    "decisions": 65,
+    "alone": 46,
+    "with lines": 64
+   },
+   "Quotes": {
+    "decisions": 41,
+    "alone": 27,
+    "with lines": 37
+   },
+   "Line length": {
+    "decisions": 41,
+    "alone": 17,
+    "with lines": 31
+   }
+  },
+  "characters of the lines": 632,
+  "lines between Opus 4.5 and 5.6": 101
+ },
+ "more agents or a line": {
+  "each": {
+   "haiku": {
+    "wrong ones rejected": {
+     "count": 20,
+     "of": 54,
+     "percent": 37.0,
+     "from": 25.4,
+     "to": 50.4
+    },
+    "right ones rejected": {
+     "count": 23,
+     "of": 108,
+     "percent": 21.3,
+     "from": 14.6,
+     "to": 29.9
+    },
+    "points apart": 15.7
+   },
+   "sonnet": {
+    "wrong ones rejected": {
+     "count": 11,
+     "of": 54,
+     "percent": 20.4,
+     "from": 11.8,
+     "to": 32.9
+    },
+    "right ones rejected": {
+     "count": 2,
+     "of": 108,
+     "percent": 1.9,
+     "from": 0.5,
+     "to": 6.5
+    },
+    "points apart": 18.5
+   },
+   "opus": {
+    "wrong ones rejected": {
+     "count": 18,
+     "of": 54,
+     "percent": 33.3,
+     "from": 22.2,
+     "to": 46.6
+    },
+    "right ones rejected": {
+     "count": 3,
+     "of": 108,
+     "percent": 2.8,
+     "from": 0.9,
+     "to": 7.9
+    },
+    "points apart": 30.5
+   },
+   "astra": {
+    "wrong ones rejected": {
+     "count": 15,
+     "of": 54,
+     "percent": 27.8,
+     "from": 17.6,
+     "to": 40.9
+    },
+    "right ones rejected": {
+     "count": 12,
+     "of": 108,
+     "percent": 11.1,
+     "from": 6.5,
+     "to": 18.4
+    },
+    "points apart": 16.7
+   },
+   "haiku with the line": {
+    "wrong ones rejected": {
+     "count": 53,
+     "of": 54,
+     "percent": 98.1,
+     "from": 90.2,
+     "to": 99.7
+    },
+    "right ones rejected": {
+     "count": 0,
+     "of": 108,
+     "percent": 0.0,
+     "from": 0.0,
+     "to": 3.4
+    },
+    "points apart": 98.1
+   }
+  },
+  "together": {
+   "wrong ones accepted by at least half": {
+    "count": 46,
+    "of": 54,
+    "percent": 85.2,
+    "from": 73.4,
+    "to": 92.3
+   },
+   "wrong ones accepted by all": {
+    "count": 23,
+    "of": 54,
+    "percent": 42.6,
+    "from": 30.3,
+    "to": 55.8
+   },
+   "right ones accepted by at least half": {
+    "count": 106,
+    "of": 108,
+    "percent": 98.1,
+    "from": 93.5,
+    "to": 99.5
+   }
+  },
+  "one objection is enough": {
+   "1": {
+    "wrong ones found, percent": 29.6,
+    "right ones rejected, percent": 9.3
+   },
+   "2": {
+    "wrong ones found, percent": 43.5,
+    "right ones rejected, percent": 16.0
+   },
+   "3": {
+    "wrong ones found, percent": 52.3,
+    "right ones rejected, percent": 21.5
+   },
+   "4": {
+    "wrong ones found, percent": 57.4,
+    "right ones rejected, percent": 25.9
+   }
+  }
+ }
+}

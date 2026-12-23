@@ -27,7 +27,7 @@ HEAD = r"""\documentclass[10pt,openany]{article}
 \setlength{\LTpre}{0.7em}\setlength{\LTpost}{0.7em}\setlength{\emergencystretch}{3em}
 \AtBeginEnvironment{longtable}{\footnotesize\RaggedRight\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.12}\setlength{\parskip}{0pt}}
 \DefineVerbatimEnvironment{verbatim}{Verbatim}{breaklines,breakanywhere,fontsize=\small,breaksymbolleft={},frame=leftline,framerule=1.2pt,rulecolor=\color{ink!25},framesep=8pt}
-\renewenvironment{quote}{\par\needspace{4\baselineskip}\vspace{0.7em}\begin{list}{}{\leftmargin2.2em\rightmargin2.2em\parsep0pt}\item[]}{\end{list}\vspace{0.3em}}
+\renewenvironment{quote}{\par\needspace{3\baselineskip}\vspace{0.7em}\begin{list}{}{\leftmargin2.2em\rightmargin2.2em\parsep0pt}\item[]}{\end{list}\vspace{0.3em}}
 \setlist{leftmargin=1.5em,itemsep=0.15em,topsep=0.2em,parsep=0.1em}
 \providecommand{\tightlist}{}\providecommand{\pandocbounded}[1]{#1}\newcounter{none}
 \titleformat{\part}[display]{\centering\Huge\bfseries}{}{0pt}{}
@@ -83,11 +83,17 @@ def links(text, folder):
     return re.sub(r"\]\((<?)([^)\s>]+)>?\)", one, text)
 
 
+def short(m):
+    """A short table of the paper as one block. A longtable beside a figure at the top of a page can run off its bottom."""
+    return rf"{m[1]}\par\vspace{{0.7em}}{{\footnotesize\setlength{{\tabcolsep}}{{4pt}}\renewcommand{{\arraystretch}}{{1.12}}\setlength{{\parindent}}{{0pt}}\captionof{{table}}{{{m[3]}}}\centering\begin{{tabular}}{m[2]}" + "\n" + m[4] + m[5] + r"\bottomrule\end{tabular}\par}\vspace{0.7em}"
+
+
 def latex(markdown, math):
     """Pandoc's LaTeX of a text whose links are done. The studies are read as GitHub reads them, and the paper with formulas and captions."""
     kinds = "markdown-auto_identifiers-smart-citations-raw_tex-yaml_metadata_block-example_lists-fancy_lists" if math else "gfm-tex_math_dollars-gfm_auto_identifiers"
     line = {**os.environ, "LINE": "96" if math else "104"}  # letters of a table that fit beside each other
     made = subprocess.run([os.environ.get("PANDOC", "pandoc"), "-f", kinds, "-t", "latex", "--wrap=none", "--syntax-highlighting=none", "--lua-filter", str(HERE / "full.lua")], input=markdown, env=line, capture_output=True, text=True, check=True).stdout
+    if math: made = re.sub(r"(\\Needspace\{\d+\\baselineskip\})\n\n\\begin\{longtable\}\[\](.*?)\n\\caption\{(.*?)\}\\tabularnewline\n(.*?)\\endfirsthead\n.*?\\endlastfoot\n(.*?)\\end\{longtable\}", short, made, flags=re.S)
     return made.replace("\\bottomrule\\noalign{}\n\\endlastfoot", "\\bottomrule\\noalign{}\n\\endfoot\n\\bottomrule\\noalign{}\n\\endlastfoot")  # a table that goes on ends with a line on every page
 
 
@@ -113,14 +119,14 @@ def main_text():
         head, _, words = piece.partition("\n"); made = latex(links(quotes(words), "papers"), True)
         if m := re.match(r"# (Part \w+)\. (.+)", head): out.append(rf"\onepart{{{m[1]}}}{{{m[2]}}}")
         elif m := re.match(r"## (\d+)\. (.+)", head): numbered("section", m[1]); out.append(rf"\section{{{m[2].replace(chr(39), '’')}}}\markboth{{{m[1]}. {m[2]}}}{{}}")
-        elif head == "## Abstract": out.append(r"\begin{list}{}{\leftmargin2.2em\rightmargin2.2em}\item[]\fontsize{9.5}{12.2}\selectfont{}" + made + r"\par\vspace{0.6em}{\itshape The contents of the whole document, with every study and every proof, are on page \pageref{contents}.}\end{list}\vspace{1.4em}"); continue
+        elif head == "## Abstract": out.append(r"\begin{list}{}{\leftmargin2.2em\rightmargin2.2em}\item[]\fontsize{9.5}{12.2}\selectfont{}" + made + r"\par\vspace{0.6em}{\itshape The contents of the whole document, with every study and every proof, are on page \pageref{contents}.}\end{list}\vspace{0.9em}"); continue
         elif head == "## Introduction": out.append(r"\phantomsection\addcontentsline{toc}{section}{Introduction}")
         else: name = head[3:]; out.append((r"\clearpage" if name.startswith("Appendix A") else "") + rf"\section*{{{name}}}\piece{{{name}}}{{{name}}}")
         if head == "## References": made = r"{\fontsize{9.5}{11.8}\selectfont " + made + r"\par}"
         out.append(re.sub(r"(?m)^(?=\\textbf\{Theorem \d)", lambda m: r"\smallskip ", re.sub(r"(\\\]\n\n)(?=[A-Za-z])", r"\1\\noindent ", made)))
     name, _, sub = title[2:].partition(": "); person, house, mail, day = byline.split(" · ")
-    top = rf"\noindent {mark()}\hspace{{8pt}}\raisebox{{8pt}}{{\sffamily\bfseries\Large {house}}}\hfill\raisebox{{8pt}}{{\small\itshape {day}}}\par\vspace{{-2pt}}\noindent\rule{{\linewidth}}{{.4pt}}\par\vspace{{2.4em}}"
-    first = rf"{{\centering{{\fontsize{{23}}{{27}}\selectfont\bfseries {name}\par}}\vspace{{0.5em}}{{\Large\itshape {sub}\par}}\vspace{{1.5em}}{{\large By {person}\par}}\vspace{{0.3em}}{{\small {house} · \href{{mailto:{mail}}}{{{mail}}}\par}}}}\vspace{{1.6em}}"
+    top = rf"\noindent {mark()}\hspace{{8pt}}\raisebox{{8pt}}{{\sffamily\bfseries\Large {house}}}\hfill\raisebox{{8pt}}{{\small\itshape {day}}}\par\vspace{{-2pt}}\noindent\rule{{\linewidth}}{{.4pt}}\par\vspace{{1.5em}}"
+    first = rf"{{\centering{{\fontsize{{23}}{{27}}\selectfont\bfseries {name}\par}}\vspace{{0.5em}}{{\Large\itshape {sub}\par}}\vspace{{1.1em}}{{\large By {person}\par}}\vspace{{0.3em}}{{\small {house} · \href{{mailto:{mail}}}{{{mail}}}\par}}}}\vspace{{1.1em}}"
     return rf"\hypersetup{{pdftitle={{{title[2:]}}},pdfauthor={{{person}}}}}\paperpage\thispagestyle{{empty}}\fancyhead[L]{{\small {person[0]}. {person.split()[-1]}}}\fancyhead[C]{{\small\itshape {name}}}" + top + first + "\n" + "\n\n".join(out) + r"\studypage\label{contents}\tableofcontents"
 
 
