@@ -45,7 +45,7 @@ FAULTS = [  # file, what it says, what the fault says, the guarantee it breaks
     ("gate.rs", "    claude::holds_access(doc, &root)?;\n", "", "settings that no longer hold the rule refuse"),
     ("claude.rs", "(\"failIfUnavailable\", true)", "(\"failIfUnavailable\", false)", "without a sandbox Claude Code doesn't start"),
     ("claude.rs", "(\"allowUnsandboxedCommands\", false)", "(\"allowUnsandboxedCommands\", true)", "no command runs outside the sandbox"),
-    ("claude.rs", "        deny(permissions, tools, &workspace.join(path).join(\"**\"))?;\n", "", "what is in the folder is protected"),
+    ("claude.rs", "        deny(permissions, tool, &workspace.join(path).join(\"**\"))?;\n", "", "what is in the folder is protected"),
     ("claude.rs", "\"filesystem.denyRead\"", "\"filesystem.allowRead\"", "a setting that opens the path again is noticed"),
     ("claude.rs", "!HARMLESS.contains(&key.as_str()) &&", "false &&", "a setting that could open the sandbox is noticed"),
     ("claude.rs", "    access::holdable(doc, workspace)\n", "    Ok(())\n", "a path that changes after the setup is noticed"),

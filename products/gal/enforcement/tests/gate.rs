@@ -398,9 +398,13 @@ fn settings_keep_what_was_there_and_protect_themselves() {
     assert_eq!(once["hooks"]["Stop"][0]["hooks"][0]["command"], "gal hook 60 || exit 2");
     let deny: Vec<&str> = once["permissions"]["deny"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
     // Two slashes: a full path, not one that starts at the project.
-    for wanted in ["Read(./notes/**)", "Edit(//w/.claude/**)", "Write(//w/.enforce/**)", "Write(//w/rules.toml)"] {
+    for wanted in ["Read(./notes/**)", "Edit(//w/.claude/**)", "Edit(//w/.enforce/**)", "Edit(//w/rules.toml)"] {
         assert!(deny.contains(&wanted), "{wanted}");
     }
+    assert!(
+        !deny.iter().any(|rule| rule.starts_with("Write(")),
+        "Claude Code ignores a path there, and says so at each start: {deny:?}"
+    );
     let again = settings(&doc(MARKER), &once, "gal hook", Path::new("/w")).unwrap();
     assert_eq!(again, once, "a second run changes nothing");
     assert!(settings(&doc(MARKER), &json!([]), "gal hook", Path::new("/w")).is_err());
@@ -526,7 +530,7 @@ fn a_rule_about_access_is_held_by_the_file_tools_and_by_the_sandbox() {
         NOTES.replace("private-notes", "keys").replace("\"read\"", "\"write\"").replace("\"notes\"", "\"keys/server.pem\"");
     let out = settings(&doc(&format!("{NOTES}{write}")), &json!({}), "gal hook", Path::new("/w")).unwrap();
     let deny: Vec<&str> = out["permissions"]["deny"].as_array().unwrap().iter().map(|v| v.as_str().unwrap()).collect();
-    for wanted in ["Read(//w/notes)", "Read(//w/notes/**)", "Edit(//w/keys/server.pem)", "Write(//w/keys/server.pem)"] {
+    for wanted in ["Read(//w/notes)", "Read(//w/notes/**)", "Edit(//w/keys/server.pem)", "Edit(//w/keys/server.pem/**)"] {
         assert!(deny.contains(&wanted), "{wanted}: {deny:?}");
     }
     assert!(!deny.contains(&"Read(//w/keys/server.pem)"), "it may still be read");

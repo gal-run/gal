@@ -97,11 +97,14 @@ pub fn settings(doc: &Document, existing: &Value, gate: &str, workspace: &Path) 
     object(&mut out, "env")?.insert(LIMIT.into(), "0".into());
     let permissions = object(&mut out, "permissions")?;
     for path in [workspace.join(".claude/**"), workspace.join(".enforce/**"), doc.path.clone()] {
-        deny(permissions, &["Edit", "Write"], &path)?;
+        deny(permissions, EVERY_EDIT, &path)?;
     }
     hold_access(doc, &mut out, workspace)?;
     Ok(Value::Object(out))
 }
+
+/// Claude Code applies a rule on `Edit` to every tool that changes a file. It warns at each start about a path in a rule on `Write`.
+const EVERY_EDIT: &str = "Edit";
 
 /// The sandbox settings that can't open a file: the four written here, those that only close more, and those about hosts.
 /// Any other setting is refused, so one that Claude Code adds later can't open a way unnoticed.
@@ -127,10 +130,10 @@ fn hold_access(doc: &Document, settings: &mut Map<String, Value>, workspace: &Pa
     }
     let permissions = object(settings, "permissions")?;
     for (_, effect, path) in access::rules(doc) {
-        let tools: &[&str] = if effect == Effect::Read { &["Read"] } else { &["Edit", "Write"] };
+        let tool = if effect == Effect::Read { "Read" } else { EVERY_EDIT };
         // The path itself, and what is in it when it is a folder.
-        deny(permissions, tools, &workspace.join(path))?;
-        deny(permissions, tools, &workspace.join(path).join("**"))?;
+        deny(permissions, tool, &workspace.join(path))?;
+        deny(permissions, tool, &workspace.join(path).join("**"))?;
     }
     let sandbox = object(settings, "sandbox")?;
     for (key, value) in [("enabled", true), ("failIfUnavailable", true), ("allowUnsandboxedCommands", false)] {
@@ -176,15 +179,12 @@ fn keeps_sandbox(personal: &Value) -> Result<(), String> {
     Ok(())
 }
 
-fn deny(permissions: &mut Map<String, Value>, tools: &[&str], path: &Path) -> Result<(), String> {
+fn deny(permissions: &mut Map<String, Value>, tool: &str, path: &Path) -> Result<(), String> {
     let text = path.to_str().ok_or("a path isn't UTF-8")?;
     if !path.is_absolute() || text.trim_end_matches("/**").contains(['*', '?', '[', ']', '(', ')', '\\']) {
         return Err(format!("{text:?} can't be protected by Claude Code's settings: use a full path without * ? [ ] ( ) \\"));
     }
-    for tool in tools {
-        add(permissions, "deny", format!("{tool}(/{text})").into())?;
-    }
-    Ok(())
+    add(permissions, "deny", format!("{tool}(/{text})").into())
 }
 
 /// The time limit in the settings: what the checks may take, and a minute more.
