@@ -1,0 +1,24 @@
+{
+ "projects": 782,
+ "median characters": 7047.0,
+ "median bits as written": 58332.0,
+ "median bits compressed": 25424.0,
+ "bits for each character, one file alone, median": 3.61,
+ "bits for each character, all files together": 2.44,
+ "bits that a context can hold": 17609640,
+ "smallest energy to erase one bit, J": 2.87e-21,
+ "smallest energy to erase a full context, J": 5.06e-14,
+ "energy of one median prompt, J": 864.0,
+ "prompt over full context": 1.7e+16,
+ "powers of ten to the limit": 16.2,
+ "doublings to the limit": 53.9,
+ "years to the limit, doubling every 2.29 and 2.6 years": [
+  123,
+  140
+ ],
+ "times better in 30 years, doubling every 2.6 and 2.29 years": [
+  3000.0,
+  8800.0
+ ],
+ "shortest time for one question to the other side of the Earth and back, ms": 133
+}
