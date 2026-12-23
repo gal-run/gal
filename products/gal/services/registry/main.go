@@ -1,4 +1,4 @@
-// Command registry serves the results of questions 001 to 006 over HTTP: the study's registry of agents, the table of the parts of agent
+// Command registry serves the results of questions 001 to 006 and 008 over HTTP: the study's registry of agents, the table of the parts of agent
 // configuration, how each agent combines them, what each does with another agent's files, which specification
 // defines each kind, how far a rule reaches, and a configuration grouped into the two halves with each part's effect and trigger.
 // It has no database, no accounts and no outgoing requests: everything it serves is compiled in.
@@ -42,11 +42,16 @@ func newHandler() (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
+	loading, err := loadLoading(loadingJSON)
+	if err != nil {
+		return nil, err
+	}
 	for _, err := range []error{
 		addParts(agents.Agents, parts),
 		addRules(agents.Agents, compose),
 		addPortable(agents.Agents, portable),
 		addReach(agents.Agents, reach),
+		addLoading(agents.Agents, loading),
 	} {
 		if err != nil {
 			return nil, err
@@ -55,6 +60,7 @@ func newHandler() (http.Handler, error) {
 	agents.Kinds = len(parts.Kinds)
 	agents.PartsRead, agents.RulesRead = parts.DocumentationRead, compose.DocumentationRead
 	agents.TakesRead, agents.ReachRead = portable.DocumentationRead, reach.DocumentationRead
+	agents.LoadsObserved = loading.ObservedOn
 	var sample Configuration
 	if err := json.Unmarshal(sampleJSON, &sample); err != nil {
 		return nil, err
@@ -72,6 +78,7 @@ func newHandler() (http.Handler, error) {
 		"/v1/portable":              portable,
 		"/v1/standards":             standards,
 		"/v1/reach":                 reach,
+		"/v1/loading":               loading,
 		"/v1/configurations/sample": grouped,
 	} {
 		body, err := json.Marshal(value)

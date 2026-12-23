@@ -12,6 +12,7 @@
 //! is a file an agent's documentation names; it does not show that the agent loaded or followed it, and no rule reads it.
 
 pub mod compose;
+pub mod loading;
 pub mod parts;
 pub mod portable;
 pub mod reach;

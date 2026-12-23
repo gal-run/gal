@@ -233,6 +233,7 @@ func TestStandardsAndReachAreTheStudiesOwnTables(t *testing.T) {
 	}{
 		"005-who-standardizes-what/data/standard-table-20261214.json": {standardsJSON, func(b []byte) error { _, err := loadStandards(b); return err }},
 		"006-what-must-a-standard-guarantee/data/reach-20261214.json": {reachJSON, func(b []byte) error { _, err := loadReach(b); return err }},
+		"008-behavioral-conformance/data/loading-20261215.json":       {loadingJSON, func(b []byte) error { _, err := loadLoading(b); return err }},
 	} {
 		study, err := os.ReadFile("../../../../research/agent-configuration/" + file)
 		if err != nil {
@@ -244,6 +245,28 @@ func TestStandardsAndReachAreTheStudiesOwnTables(t *testing.T) {
 		if c.load(append(bytes.Clone(study), ' ')) == nil {
 			t.Errorf("a changed %s was accepted", file)
 		}
+	}
+}
+
+func TestOnlyTheClientsTheStudyStartedSayWhatReachesThem(t *testing.T) {
+	var a Agents
+	get(t, "GET", "/v1/agents", &a)
+	started := map[string][]string{}
+	for _, agent := range a.Agents {
+		if agent.Loads != nil {
+			started[agent.ID] = agent.Loads.Files
+		}
+	}
+	// Section M40 of the study: six clients, and Claude Code was not one of them.
+	want := map[string][]string{
+		"openai-codex": {"AGENTS.override.md", "AGENTS.md"}, "pi": {"AGENTS.override.md", "AGENTS.md", "CLAUDE.md"}, "openhands": {"AGENTS.md", "CLAUDE.md"},
+		"kimi-code-cli": {"AGENTS.md"}, "mistral-vibe": {"AGENTS.md"}, "gemini-cli": {"AGENTS.md"},
+	}
+	if !reflect.DeepEqual(started, want) || a.LoadsObserved != "2026-12-15" {
+		t.Fatalf("got %v on %s, want %v", started, a.LoadsObserved, want)
+	}
+	if addLoading([]Agent{{ID: "other"}}, Loading{Clients: []Loads{{Agent: "codex"}}}) == nil {
+		t.Fatal("a client question 001 does not list was accepted")
 	}
 }
 

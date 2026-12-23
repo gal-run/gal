@@ -139,6 +139,17 @@ test('Agents says how far a rule reaches, and never more than the study does', a
   assert.equal(registry.reach_read, registry.takes_read, 'the page gives one date for both')
 })
 
+test('Agents says which instruction files reach the six clients the study started, and of no other', async () => {
+  const html = await page(`${app}/agents`)
+  const said = Object.fromEntries([...html.matchAll(/<p data-loads="([a-z0-9-]+)"><b>[^<]+<\/b>: ([^<]+)<\/p>/g)].map((m) => m.slice(1)))
+  assert.equal(Object.keys(said).length, 27)
+  assert.equal(Object.values(said).filter((s) => s === 'the study did not start this agent.').length, 21)
+  assert.equal(said['claude-code'], 'the study did not start this agent.')
+  assert.match(said['openai-codex'], /read the first of AGENTS\.override\.md, AGENTS\.md, .* 32,768 bytes in total/)
+  assert.match(said['kimi-code-cli'], /where the cut starts was not measured/)
+  assert.match(said['gemini-cli'], /Only if its settings name AGENTS\.md; by default it read none/)
+})
+
 test('the first page is Configurations, and pages carry a content policy', async () => {
   const response = await fetch(app)
   assert.equal(new URL(response.url).pathname, '/configurations')

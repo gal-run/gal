@@ -1,9 +1,11 @@
 //! `gal scan [FOLDER] [--json]`: the agent configuration files a folder holds, each with the half question 001 gives it and the effect and trigger
 //! question 002 gives its kind, what question 003 says happens to a deny when someone else adds a rule, what question 004 says
-//! other agents do with it, what question 005 says defines it, and what question 006 says of a rule about a file once a shell command opens that file.
+//! other agents do with it, what question 005 says defines it, and what question 006 says of a rule about a file once a shell command opens
+//! that file, and which instruction files question 008 saw reach six clients.
 //! Read-only: it reads names and sizes and opens no file. No network, nothing written.
 
 use crate::compose::{self, combinations_view, Combinations};
+use crate::loading::{self, loading_view, Loading};
 use crate::parts::{self, parts_view, Parts};
 use crate::portable::{self, portability_view, Portability};
 use crate::reach::{self, reach_view, Reaches};
@@ -28,6 +30,8 @@ struct JsonReport<'a> {
     standards: Option<&'a Standards>,
     #[serde(skip_serializing_if = "Option::is_none")]
     reach: Option<&'a Reaches>,
+    #[serde(skip_serializing_if = "Option::is_none")]
+    loading: Option<&'a Loading>,
     truncated: bool,
 }
 
@@ -48,6 +52,10 @@ Then, for each file another agent might read, how many of 27 agents read it, con
 
 Then, for each agent whose rules are here, whether a rule about a file also holds when a shell command opens the file
 (question 006), and for each kind of file, which published standard defines it (question 005).
+
+For AGENTS.md, AGENTS.override.md and CLAUDE.md, it also says which of them reach six clients from each folder (question
+008), which clients see the same (009), where a client's limit cuts a chain of files (011) and which file is hidden behind
+another (012). Those clients were started and observed; Claude Code was not one of them.
 
   --for AGENT    one agent, by id or name: openai-codex, \"Gemini CLI\"
   --json         print the result as JSON (schema 1)
@@ -102,16 +110,18 @@ pub fn run(args: Vec<String>) -> i32 {
     let portability = parts.as_ref().map(|parts| portability_view(&found.files, parts, only));
     let reach = combinations.as_ref().map(reach_view);
     let standards = parts.as_ref().map(standards_view);
+    let loading = parts.as_ref().map(|_| loading_view(&found.files, only));
     if json {
-        let report = JsonReport { schema: 1, configuration: &view, parts: parts.as_ref(), combinations: combinations.as_ref(), portability: portability.as_ref(), standards: standards.as_ref(), reach: reach.as_ref(), truncated: found.stopped };
+        let report = JsonReport { schema: 1, configuration: &view, parts: parts.as_ref(), combinations: combinations.as_ref(), portability: portability.as_ref(), standards: standards.as_ref(), reach: reach.as_ref(), loading: loading.as_ref(), truncated: found.stopped };
         println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         return 0;
     }
-    let title = if halves_only { "question 001's view" } else { "the view of questions 001 to 006" };
+    let title = if halves_only { "question 001's view" } else { "the view of questions 001 to 006, 008, 009, 011 and 012" };
     println!("GAL agent configuration \u{2014} {title} of {}", folder.display().to_string().escape_debug());
     let sections = [
         registry::render(&view),
         parts.as_ref().map(parts::render).unwrap_or_default(),
+        loading.as_ref().map(loading::render).unwrap_or_default(),
         combinations.as_ref().map(compose::render).unwrap_or_default(),
         reach.as_ref().map(reach::render).unwrap_or_default(),
         portability.as_ref().map(|p| portable::render(p, only)).unwrap_or_default(),

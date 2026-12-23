@@ -1,4 +1,4 @@
-GAL agent configuration — the view of questions 001 to 006 of <folder>
+GAL agent configuration — the view of questions 001 to 006, 008, 009, 011 and 012 of <folder>
 
 Agent configuration (question 001's two halves, from its registry)
   guidance: 4 files, controls: 2 files
@@ -28,6 +28,13 @@ What each file does (question 002's proposal: an effect and a trigger)
     instruction-file: text for the model; always
   GEMINI.md
     instruction-file or memory: text for the model; always, or a trigger 002 does not state
+
+Which instruction files reach the agent? (question 008: six clients were started and observed; Claude Code was not one of them)
+  started in the root folder
+    Codex CLI 0.177.4, Pi 1.10.0, Kimi CLI 1.52.0, Mistral Vibe 3.2.3, Gemini CLI 0.73.0: AGENTS.md
+    OpenHands SDK 1.71.1: AGENTS.md, then CLAUDE.md
+  Gemini CLI 0.73.0 reads them only if its settings name AGENTS.md; by default it read none of these files
+  CLAUDE.md is not read by Pi 1.10.0 while AGENTS.md is there, and is read again without it (question 012)
 
 Does a deny hold when someone else adds a rule? (question 003: what the documentation says; nothing was run)
   Claude Code: .claude/settings.json

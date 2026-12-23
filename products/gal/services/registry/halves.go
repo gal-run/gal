@@ -44,6 +44,8 @@ type Agent struct {
 	Takes []Taken `json:"takes"`
 	// Reach is question 006's: whether a rule about a file or a host also holds in the shell.
 	Reach map[string]Said `json:"reach"`
+	// Loads is question 008's: which instruction files reached the agent, or nil when the study did not start it.
+	Loads *Loads `json:"loads"`
 }
 
 // Agents is the study's registry, with its counts. The questions read the documentation on different days.
@@ -53,6 +55,7 @@ type Agents struct {
 	RulesRead         string  `json:"rules_read"`
 	TakesRead         string  `json:"takes_read"`
 	ReachRead         string  `json:"reach_read"`
+	LoadsObserved     string  `json:"loads_observed"`
 	Files             int     `json:"files"`
 	Guidance          int     `json:"guidance"`
 	Controls          int     `json:"controls"`

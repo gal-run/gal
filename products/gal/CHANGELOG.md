@@ -10,14 +10,18 @@ What [question 004](../../research/agent-configuration/004-what-is-portable/READ
 
 What [question 005](../../research/agent-configuration/005-who-standardizes-what/README.md) and [question 006](../../research/agent-configuration/006-what-must-a-standard-guarantee/README.md) changed: what the model reads has standards that nearly every agent supports, and the rules of a control have proposals only. A rule about a file holds only where the harness asks before every action that opens the file, and a shell command is the usual way around it.
 
+What [question 008](../../research/agent-configuration/008-behavioral-conformance/README.md) and three studies of the same observations changed: an instruction file in the folder may never reach the agent. Two clients given the same files often read different ones: in 1,352 of 3,840 cases they read the same ([009](../../research/agent-configuration/009-configuration-equivalence/README.md)), a chain of short files can be longer than a client reads ([011](../../research/agent-configuration/011-configuration-evolution/README.md)), and a file that a client skips today is read again once the file that hides it is deleted ([012](../../research/agent-configuration/012-minimal-configuration/README.md)).
+
 ### Added
 
 - **Command line**: for each agent whose settings, permission or hook file is in the folder, `gal scan` says whether its documentation lets a deny hold when someone else adds a rule. `--json` carries the same under `combinations`.
 - **Command line**: for each file another agent might read, `gal scan` says how many agents read it as written, read it with a limit, convert it or do not mention it. `--for AGENT` says what one agent does, always with the study's own list of which files and which limit. `--json` carries the same under `portability`.
 - **Command line**: for each agent whose rules are in the folder, whether a rule about a file also holds when a shell command opens the file; and for each kind of file, which published specification defines it and how many agents support that. `--json` carries the same under `reach` and `standards`.
+- **Command line**: which instruction files reach six clients from each folder, and which clients see the same; where a client's limit cuts a chain of files; and which file is hidden, by what, and from whom. `--json` carries the same under `loading`.
 - **Registry service**: `/v1/compose` serves the study's table: eight questions, the ways of combining found for each, and the answers of 27 agents. Each agent of `/v1/agents` carries its `rules`, and `rules_not_documented`.
 - **Registry service**: `/v1/portable` serves the study's table: ten items, the project paths that hold each, and the answers of 27 agents. Each agent of `/v1/agents` carries its `takes`.
 - **Registry service**: `/v1/standards` serves 17 specifications and what each defines, and `/v1/reach` how far a rule reaches in 27 agents. Each agent carries its `reach`, and each section of `/v1/configurations/sample` its `standards`.
+- **Registry service**: `/v1/loading` serves question 008's rule for six clients, and each of those agents carries its `loads`. The Agents screen says it in words.
 - **Web app**: the Agents screen says, for each agent, which rule decides when an allow and a deny both match. Each agent opens to what happens when several items apply, to how far a rule about a file reaches, and to what it does with files written for another agent. The Configurations screen says which standard defines each part.
 
 ### Changed
@@ -32,6 +36,9 @@ What [question 005](../../research/agent-configuration/005-who-standardizes-what
 - The laws are the study's own construction. Two coders agreed moderately on whether a rule is documented (Cohen's kappa 0.589).
 - `gal scan` opens no file, so it does not know whether you have a rule to undo, or whether a settings file holds a hook.
 - A specification often defines a part of a kind only, so the product always says which part. Of the 11 agents counted for Agent Plugins, 2 are on the standard's own list and not in their own documentation.
+- The six clients are one version each, observed on 15 December 2026 on Linux with folders two levels deep. Claude Code was not one of them. The command applies the same rule to deeper folders, which the study did not observe.
+- The command takes the scanned folder as the project's root, and looks only at `AGENTS.md`, `AGENTS.override.md` and `CLAUDE.md`. It doesn't open them, so it cannot see an empty line or an import.
+- Question 009 also looked for new file names that make two clients agree. The command does not suggest them.
 - "Some commands" does not say which: for that, read the agent's documentation. Nothing was run.
 - The name and the form of `--for AGENT` are an assumption: no study chose them yet, as none chose the command's own name.
 - An answer from question 004 is about a family of files, such as "another agent's rule file". Agents differ in which of them they read, so the answer for one agent always lists them. Two coders agreed on 206 of the 270 answers (Cohen's kappa 0.695).

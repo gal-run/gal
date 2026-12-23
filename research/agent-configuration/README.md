@@ -328,6 +328,13 @@ python3 scripts/live_channels.py --out /tmp/m12.json --work /tmp/m12-work --reps
 python3 scripts/live_channels.py summary /tmp/m12.json                              # section 3's tables
 ```
 
+For question 008, one rule per client that gives every observation, as a file a program can apply. The script also checks what
+009 and 012 count from the same observations, and the chain 011 found that is only too long in total:
+
+```sh
+python3 scripts/loading.py check                                     # 008 as one file: which instruction files reach six clients
+```
+
 For question E001, the sources and one measurement (M9) with its coding:
 
 ```sh

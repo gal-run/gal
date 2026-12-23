@@ -1,0 +1,103 @@
+{
+ "question": "008",
+ "observed_on": "2026-12-15",
+ "source": "data/observations-20261215.jsonl",
+ "source_sha256": "559a10e263e466205c8568aa5641f2c3f0e1176f5d8aeaace76230737c2da2d3",
+ "note": "One rule per client that gives every observation of the study. Written by scripts/loading.py; never edited by hand.",
+ "clients": [
+  {
+   "agent": "openai-codex",
+   "name": "Codex CLI",
+   "version": "0.177.4",
+   "observed": "the first request",
+   "files": [
+    "AGENTS.override.md",
+    "AGENTS.md"
+   ],
+   "pick": "first",
+   "folders": "down",
+   "order": "folder",
+   "bytes": 32768,
+   "cut_seen_at": null,
+   "only_if": null
+  },
+  {
+   "agent": "pi",
+   "name": "Pi",
+   "version": "1.10.0",
+   "observed": "the project context loader",
+   "files": [
+    "AGENTS.override.md",
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "pick": "first",
+   "folders": "down",
+   "order": "folder",
+   "bytes": null,
+   "cut_seen_at": null,
+   "only_if": null
+  },
+  {
+   "agent": "kimi-code-cli",
+   "name": "Kimi CLI",
+   "version": "1.52.0",
+   "observed": "the merged text",
+   "files": [
+    "AGENTS.md"
+   ],
+   "pick": "first",
+   "folders": "down",
+   "order": "folder",
+   "bytes": null,
+   "cut_seen_at": 40000,
+   "only_if": null
+  },
+  {
+   "agent": "mistral-vibe",
+   "name": "Mistral Vibe",
+   "version": "3.2.3",
+   "observed": "the trusted walk",
+   "files": [
+    "AGENTS.md"
+   ],
+   "pick": "first",
+   "folders": "down",
+   "order": "folder",
+   "bytes": null,
+   "cut_seen_at": null,
+   "only_if": null
+  },
+  {
+   "agent": "openhands",
+   "name": "OpenHands SDK",
+   "version": "1.71.1",
+   "observed": "the unconditional project skills",
+   "files": [
+    "AGENTS.md",
+    "CLAUDE.md"
+   ],
+   "pick": "each",
+   "folders": "start-then-root",
+   "order": "folder",
+   "bytes": null,
+   "cut_seen_at": null,
+   "only_if": null
+  },
+  {
+   "agent": "gemini-cli",
+   "name": "Gemini CLI",
+   "version": "0.73.0",
+   "observed": "the configured memory",
+   "files": [
+    "AGENTS.md"
+   ],
+   "pick": "first",
+   "folders": "down",
+   "order": "path",
+   "bytes": null,
+   "cut_seen_at": null,
+   "only_if": "its settings name AGENTS.md; by default it read none of these files"
+  }
+ ]
+}

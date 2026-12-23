@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { ChevronRight } from 'lucide-react'
 import { Unavailable } from '@/components/Unavailable'
-import { getAgents, type Agent, type Rule } from '@/lib/registry'
+import { getAgents, type Agent, type Rule, type Loads } from '@/lib/registry'
 
 export const metadata: Metadata = { title: 'Agents' }
 export const dynamic = 'force-dynamic'
@@ -11,6 +11,7 @@ const PARTS = 'https://github.com/gal-run/gal/tree/main/research/agent-configura
 const COMPOSE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/003-how-do-the-parts-compose'
 const PORTABLE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/004-what-is-portable'
 const REACH = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/006-what-must-a-standard-guarantee'
+const LOADING = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/008-behavioral-conformance'
 const HALF = { guidance: 'Guidance', controls: 'Controls' }
 
 const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -44,6 +45,14 @@ const REACHES: Record<string, { asks: string; says: Record<string, string> }> = 
   'outside-named': { asks: 'What the documentation says is left out', says: { names: 'it names something' } },
 }
 
+/** Question 008's rule for a client, in words. */
+function loads({ version, files, pick, folders, bytes, cut_seen_at, only_if }: Loads) {
+  const which = files.length === 1 ? files[0] : pick === 'first' ? `the first of ${files.join(', ')}` : files.join(' and ')
+  const where = folders === 'down' ? 'in each folder from the project’s root down to where it was started' : 'from the folder it was started in, or else from the project’s root'
+  const limit = bytes ? ` It reads ${bytes.toLocaleString('en')} bytes in total and cuts the rest.` : cut_seen_at ? ` It cut a file of ${cut_seen_at.toLocaleString('en')} bytes; where the cut starts was not measured.` : ''
+  return `Version ${version} read ${which}, ${where}.${limit}${only_if ? ` Only if ${only_if}.` : ''}`
+}
+
 /** What the study adds to a rule: that the documentation states it for one part only, or else the documentation's own detail. */
 const narrow = (rule: Rule) => (rule.stated ? `stated ${rule.stated}` : rule.detail)
 
@@ -64,7 +73,8 @@ export default async function Agents() {
       {registry.kinds} kinds of part, and proposes that each has an effect (what it does to the agent) and a trigger (when it reaches the agent).{' '}
       <a href={COMPOSE}>Question 003</a> asks what happens when several apply at once, and whether a deny rule holds when someone else adds a rule.{' '}
       <a href={PORTABLE}>Question 004</a> asks what each does with files written for another agent.{' '}
-      <a href={REACH}>Question 006</a> asks whether a rule about a file still holds when a shell command opens the file.
+      <a href={REACH}>Question 006</a> asks whether a rule about a file still holds when a shell command opens the file.{' '}
+      <a href={LOADING}>Question 008</a> started six of the agents and recorded which instruction files reached them.
     </p>
     <p className="muted">
       <strong>{registry.agents.length} agents</strong> · {registry.kinds} kinds of part · {registry.files} files: {registry.guidance} guidance, {registry.controls} controls
@@ -104,6 +114,7 @@ export default async function Agents() {
           </tbody>
         </table>
       </div>
+      <p data-loads={agent.id}><b>Instruction files that reach it</b>: {agent.loads ? loads(agent.loads) : 'the study did not start this agent.'}</p>
       <div className="table" role="region" aria-label={`${agent.name}: how far a rule reaches`} tabIndex={0}>
         <table>
           <thead><tr>{['How far a rule reaches', 'What the documentation says', 'Detail'].map((title) => <th key={title} scope="col">{title}</th>)}</tr></thead>
