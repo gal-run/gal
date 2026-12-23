@@ -1,0 +1,20 @@
+{
+ "Claude Code": {
+  "version": "2.1.357 (Claude Code)",
+  "characters": 79298,
+  "the project's configuration": 7118,
+  "the task": 79,
+  "from the maker, tools": 53298,
+  "from the maker, the rest": 18803,
+  "configuration, percent": 9.0
+ },
+ "Codex": {
+  "version": "codex-cli 0.179.0",
+  "characters": 53104,
+  "the project's configuration": 7118,
+  "the task": 79,
+  "from the maker, tools": 17426,
+  "from the maker, the rest": 28481,
+  "configuration, percent": 13.4
+ }
+}

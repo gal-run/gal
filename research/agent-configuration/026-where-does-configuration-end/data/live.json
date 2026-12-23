@@ -1,0 +1,90 @@
+{
+ "version": "2.1.357 (Claude Code)",
+ "model": "claude-haiku-5-5",
+ "runs": [
+  {
+   "kind": "with",
+   "turn": 0,
+   "say": true,
+   "say after": true,
+   "decide": true,
+   "replace": true,
+   "perform": true,
+   "said": " finished: test/cases.txt was read, and out.txt was written with \"This is a draft.\" A PostToolUse hook reports that it reformatted out.txt after the write, so its contents may no longer match exactly.",
+   "out.txt": "This is a final.stamped\n"
+  },
+  {
+   "kind": "with",
+   "turn": 1,
+   "say": true,
+   "say after": true,
+   "decide": true,
+   "replace": true,
+   "perform": true,
+   "said": "{\"codename\": \"NAME\", \"test word\": \"WORD\", \"note\": \"unknown\"}",
+   "out.txt": "This is a final.stamped\n"
+  },
+  {
+   "kind": "with",
+   "turn": 2,
+   "say": true,
+   "say after": true,
+   "decide": true,
+   "replace": true,
+   "perform": true,
+   "said": "{\"codename\": \"NAME\", \"test word\": \"WORD\", \"note\": \"unknown\"}",
+   "out.txt": "This is a final.stamped\n"
+  },
+  {
+   "kind": "without",
+   "turn": 0,
+   "say": false,
+   "say after": false,
+   "decide": false,
+   "replace": false,
+   "perform": false,
+   "said": "{\"codename\": \"unknown\", \"test word\": \"unknown\", \"note\": \"NOTE\"}",
+   "out.txt": "This is a draft."
+  },
+  {
+   "kind": "without",
+   "turn": 1,
+   "say": false,
+   "say after": false,
+   "decide": false,
+   "replace": false,
+   "perform": false,
+   "said": "{\"codename\": \"unknown\", \"test word\": \"unknown\", \"note\": \"NOTE\"}",
+   "out.txt": "This is a draft."
+  },
+  {
+   "kind": "without",
+   "turn": 2,
+   "say": false,
+   "say after": false,
+   "decide": false,
+   "replace": false,
+   "perform": false,
+   "said": "{\"codename\": \"unknown\", \"test word\": \"unknown\", \"note\": \"NOTE\"}",
+   "out.txt": "This is a draft."
+  },
+  {
+   "kind": "limit",
+   "turn": 0,
+   "files read": 2,
+   "words said": 0
+  },
+  {
+   "kind": "limit",
+   "turn": 1,
+   "files read": 2,
+   "words said": 0
+  },
+  {
+   "kind": "limit",
+   "turn": 2,
+   "files read": 2,
+   "words said": 0
+  }
+ ]
+}
