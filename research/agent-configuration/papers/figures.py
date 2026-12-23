@@ -13,7 +13,7 @@ COLUMN, PAGE = 242, 504  # points
 class Drawing:
     """The same shapes twice, once as SVG and once for LaTeX. y grows downwards."""
     def __init__(self, name, width, height, about):
-        self.name, self.w, self.h, self.about, self.svg, self.tex = name, width, height, about, [], []
+        self.name, self.w, self.h, self.about, self.svg, self.tex, self.face = name, width, height, about, [], [], r"\sffamily"
 
     def _tex(self, options, path): self.tex.append(rf"\path[{options}] {path};")
     @staticmethod
@@ -37,11 +37,11 @@ class Drawing:
         plain = words.replace("&", "&amp;").replace("<", "&lt;")
         self.svg.append(f'<text x="{x:.2f}" y="{y:.2f}" font-size="{size}" fill="{colour}" text-anchor="{at}"' + (' font-weight="600"' if bold else "") + (' font-family="ui-monospace, Menlo, Consolas, monospace"' if code else "") + (f' transform="rotate({-turn} {x:.2f} {y:.2f})"' if turn else "") + f">{plain}</text>")
         for a, b in (("&", r"\&"), ("%", r"\%"), ("_", r"\_"), ("#", r"\#"), ("−", "$-$")): words = words.replace(a, b)
-        anchor = {"start": "base west", "middle": "base", "end": "base east"}[at]; font = rf"\fontsize{{{size}}}{{{size + 1}}}\selectfont" + (r"\bfseries" if bold else "") + (r"\ttfamily" if code else r"\sffamily")
+        anchor = {"start": "base west", "middle": "base", "end": "base east"}[at]; font = rf"\fontsize{{{size}}}{{{size + 1}}}\selectfont" + (r"\bfseries" if bold else "") + (r"\ttfamily" if code else self.face)
         self.tex.append(rf"\node[anchor={anchor},inner sep=0pt,text={self._colour(colour)}{f',rotate={turn}' if turn else ''}] at ({x:.2f},{-y:.2f}) {{{font} {words}}};")
 
     def save(self):
-        (OUT / f"{self.name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.about}" font-family="Inter, Helvetica, Arial, sans-serif">\n<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>\n' + "\n".join(self.svg) + "\n</svg>\n")
+        (OUT / f"{self.name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.about}" font-family="{"Inter, Helvetica, Arial, sans-serif" if self.face else "Georgia, serif"}">\n<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>\n' + "\n".join(self.svg) + "\n</svg>\n")
         (OUT / f"{self.name}.tex").write_text("\\begin{tikzpicture}[x=1pt,y=1pt]\n" + rf"\useasboundingbox (0,0) rectangle ({self.w},{-self.h});" + "\n" + "\n".join(self.tex) + "\n\\end{tikzpicture}\n")
 
 
@@ -160,19 +160,22 @@ def faults():
 
 
 def loop():
-    """The second paper: every harness is this loop."""
-    d = Drawing("loop-wide", PAGE, 119, "What happened so far goes through the guidance into the model, its answer goes through the controls, and what comes of it is added to what happened so far.")
-    boxes = [("What happened so far", ["every event since the start,", "in order"], 118, False), ("Guidance: what goes in", ["instructions, rules, skills,", "memory, a shorter history"], 124, True), ("The model", ["whatever", "answers"], 62, False), ("Controls: what comes of it", ["permissions, hooks, a sandbox,", "tools, subagents"], 136, True)]
-    gap = (PAGE - 2 - sum(b[2] for b in boxes)) / 3; x, top, high, ends = 1, 20, 58, []
-    for title, words, w, ours in boxes:
-        d.rect(x, top, w, high, "#eef3fa" if ours else "#ffffff", BLUE if ours else RULE, 3, 1.1 if ours else .9); d.text(x + w / 2, top + 19, title, 8.4, BLUE if ours else INK, "middle", True)
-        for k, l in enumerate(words): d.text(x + w / 2, top + 34 + 10.5 * k, l, 7.4, SOFT, "middle")
+    """Every harness is this loop: the agent asks the model and the world, and a person writes the two questions."""
+    d = Drawing("loop-wide", PAGE, 137, "What happened so far goes through the guidance to the model. The model's answer goes through the controls to the world. What was asked and what came back is added to what happened so far.")
+    boxes = [("What happened", ["every query so far,", "in order"], 92, None, "[[query]]"), ("Guidance", ["instructions, rules, skills,", "memory"], 106, "asks the model", "[[guidance]]"), ("The model", ["whatever", "answers"], 60, None, ""),
+             ("Controls", ["permissions, hooks, limits,", "which tools there are"], 108, "ask the world", "[[control]]"), ("The world", ["files, the web, time,", "people, other agents"], 84, None, "")]
+    gap = (PAGE - 2 - sum(b[2] for b in boxes)) / 4; x, top, high, ends = 1, 18, 72, []
+    for title, words, w, asks, code in boxes:
+        d.rect(x, top, w, high, "#eef3fa" if asks else "#ffffff", BLUE if asks else RULE, 3, 1.1 if asks else .9); d.text(x + w / 2, top + 18, title, 8.6, BLUE if asks else INK, "middle", True)
+        for k, l in enumerate(words): d.text(x + w / 2, top + 32 + 10.5 * k, l, 7.3, SOFT, "middle")
+        if asks: d.text(x + w / 2, top - 6, asks, 7.8, BLUE, "middle", True)
+        if code: d.text(x + w / 2, top + 61, code, 7, BLUE if asks else INK, "middle", code=True)
         ends.append((x, x + w)); x += w + gap
     middle = top + high / 2
-    for (_, a), (b, _) in zip(ends, ends[1:]): d.line(a + 2, middle, b - 5, middle, INK, .9); d.shape([(b - 6, middle - 3), (b - 1, middle), (b - 6, middle + 3)], INK)
-    a, b, low = (ends[3][0] + ends[3][1]) / 2, (ends[0][0] + ends[0][1]) / 2, top + high + 26
+    for (_, a), (b, _) in zip(ends, ends[1:]): d.line(a + 1.5, middle, b - 5, middle, INK, .9); d.shape([(b - 6, middle - 3), (b - 1, middle), (b - 6, middle + 3)], INK)
+    a, b, low = (ends[4][0] + ends[4][1]) / 2, (ends[0][0] + ends[0][1]) / 2, top + high + 24
     d.line(a, top + high + 1, a, low, INK, .9); d.line(a, low, b, low, INK, .9); d.line(b, low, b, top + high + 6, INK, .9); d.shape([(b - 3, top + high + 7), (b, top + high + 2), (b + 3, top + high + 7)], INK)
-    d.text((a + b) / 2, low + 12, "one more event, and again from the start", 7.8, INK, "middle"); d.save()
+    d.text((a + b) / 2, low + 12, "what was asked and what came back, and again from the start", 7.8, INK, "middle"); d.save()
 
 
 def ages():
@@ -189,6 +192,21 @@ def ages():
     d.text(left + wide / 2, y(64), "real decisions of public projects", 7.3, BLUE, "middle", True); d.text(left + wide / 2, y(8), "decisions that nobody told it", 7.3, INK, "middle", True)
     for i, n in enumerate(names): d.text(x(i), top + high + 12, n.replace("opus", "Opus"), 7, SOFT, "middle")
     d.save()
+
+
+def wave():
+    """The paper: three steps of an agent. Each goes to the model, then to the world, and the list of what happened grows by one."""
+    d = Drawing("wave", 372, 172, "Three steps of an agent. From the list of what happened, each step goes through the guidance to the model, through the controls to the world, and back to the list, which has grown by one."); d.face = ""
+    d.rect(0, 0, 372, 19, "#f1f1f1", RULE, 2); d.text(186, 13, "the model", 9.5, INK, "middle"); d.rect(0, 146, 372, 19, "#f1f1f1", RULE, 2); d.text(186, 159, "the world", 9.5, INK, "middle")
+    def arrow(x1, y1, x2, y2):
+        long = math.hypot(x2 - x1, y2 - y1); a, b = (x2 - x1) / long, (y2 - y1) / long; d.line(x1, y1, x2 - 4 * a, y2 - 4 * b, INK, .8); d.shape([(x2, y2), (x2 - 6 * a - 2.6 * b, y2 - 6 * b + 2.6 * a), (x2 - 6 * a + 2.6 * b, y2 - 6 * b - 2.6 * a)], INK)
+    for k in range(4):
+        x, tall = 25 + 107 * k, 10 * (k + 1)
+        for i in range(k + 1): d.rect(x - 4, 82 - tall / 2 + 10 * i, 8, 8, INK if i == k and k else "#8a8a8a", None, 1)
+        if k == 3: continue
+        arrow(x + 7, 78, x + 38, 21); arrow(x + 42, 21, x + 74, 144); arrow(x + 78, 144, x + 101, 88)
+        for word, at, y in (("guidance", x + 20, 49), ("controls", x + 58, 82)): d.rect(at - 22, y - 7.5, 44, 15, "#eef3fa", BLUE, 2, .9); d.text(at, y + 2.8, word, 8.4, BLUE, "middle")
+    d.text(25, 101, "what", 8.2, SOFT, "middle"); d.text(25, 110.5, "happened", 8.2, SOFT, "middle"); d.save()
 
 
 def scales():
@@ -228,4 +246,4 @@ def order():
     D.save()
 
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); scales(); line(); order(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
+    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); wave(); ages(); scales(); line(); order(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

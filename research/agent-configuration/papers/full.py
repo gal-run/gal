@@ -129,20 +129,21 @@ def main_text():
         out.append(re.sub(r"(?m)^(?=\\textbf\{Theorem \d)", lambda m: r"\smallskip ", re.sub(r"(\\\]\n\n)(?=[A-Za-z])", r"\1\\noindent ", made)))
     person = byline.split(" · ")[0]
     return (r"\clearpage\studypage\thispagestyle{empty}{\centering{\LARGE\bfseries Supplement\par}\vspace{.4em}{\large\itshape Everything behind the paper\par}}\vspace{1.2em}\tableofcontents\clearpage" +
-            rf"\paperpage\fancyhead{{}}\fancyhead[L]{{\small {person[0]}. {person.split()[-1]}}}\fancyhead[C]{{\small\itshape Supplement}}\fancyhead[R]{{\small\thepage}}\renewcommand{{\headrulewidth}}{{.3pt}}\phantomsection\addcontentsline{{toc}}{{part}}{{The supplement}}\addcontentsline{{toc}}{{section}}{{Introduction}}" + "\n" + "\n\n".join(out) + r"\studypage")
+            rf"\paperpage\fancyhead{{}}\fancyhead[L]{{\small {person[0]}. {person.split()[-1]}}}\fancyhead[C]{{\small\itshape Supplement}}\fancyhead[R]{{\small\thepage}}\renewcommand{{\headrulewidth}}{{.3pt}}\phantomsection\addcontentsline{{toc}}{{part}}{{The supplement}}" + "\n" + "\n\n".join(out) + r"\studypage")
 
 
 def paper():
-    """The paper itself. It has no figures and no tables. They are in the supplement."""
+    """The paper itself. It has one picture, without a number. The other figures and all tables are in the supplement."""
     title, byline, text = (HERE / f"{PAPER}.md").read_text().split("\n\n", 2); name, _, sub = title[2:].partition(": "); person, house, mail, day = byline.split(" · "); out, n = [], 0
-    notes = dict(re.findall(r"(?m)^\[\^(\w+)\]: (.+)$", text)); text = re.sub(r"(?m)^\[\^\w+\]: .+\n?", "", text)
+    notes = dict(re.findall(r"(?m)^\[\^(\w+)\]: (.+)$", text)); text = re.sub(r"(?m)^\[\^\w+\]: .+\n?", "", text); text = re.sub(r"(?m)^!\[.+\]\(figures/([\w-]+)\.svg\)$", r"PICTURE\1.", text)
     for piece in re.split(r"(?m)^(?=#{1,2} )", text):
         head, words = re.match(r"(?:(#+ [^\n]+)\n)?(.*)", piece, re.S).groups(); used = {k: notes[k] for k in re.findall(r"\[\^(\w+)\]", words)}; made = latex(links(quotes(words + "".join(f"\n[^{k}]: {v}\n" for k, v in used.items())), "papers"), True)
         if m := re.match(r"## § (\d+)\. (.+)", head or ""): n += 1; assert int(m[1]) == n, head; out.append(rf"\oldsection{{{n}}}{{{quotes(m[2])}}}")
         elif head: out.append(rf"\oldpart{{{head[2:]}.}}")
-        out.append(re.sub(r"(\\\]\n\n)(?=[a-z])", r"\1\\noindent ", made))
+        out.append(re.sub(r"PICTURE([\w-]+)\.", r"\\begin{center}\\input{\1.tex}\\end{center}", re.sub(r"(\\\]\n\n)(?=[a-z])", r"\1\\noindent ", made)))
+    second = rf"{{\fontsize{{14}}{{18}}\selectfont\bfseries {sub};\par}}\vspace{{.35em}}" if sub else ""
     short = name[0] + name[1:].lower(); top = (rf"{{\centering{{\Large\addfontfeature{{LetterSpace=14}}GAL RUNTIME\par}}\vspace{{.7em}}{mark()}\par\vspace{{.55em}}{{\small\addfontfeature{{LetterSpace=6}}RESEARCH. {day.upper()}.\par}}}}\vspace{{.7em}}\noindent\rule{{\linewidth}}{{1.1pt}}\par\vspace{{-9.5pt}}\noindent\rule{{\linewidth}}{{.3pt}}\par\vspace{{1.9em}}"
-           rf"{{\centering{{\fontsize{{19}}{{24}}\selectfont\bfseries {name}:\par}}\vspace{{.35em}}{{\fontsize{{14}}{{18}}\selectfont\bfseries {sub};\par}}\vspace{{.35em}}{{\fontsize{{14}}{{18}}\selectfont\bfseries by {person}.\par}}\vspace{{1em}}\rule{{4em}}{{.4pt}}\par}}\vspace{{1.1em}}")
+           rf"{{\centering{{\fontsize{{19}}{{24}}\selectfont\bfseries {name}{':' if sub else ';'}\par}}\vspace{{.35em}}{second}{{\fontsize{{14}}{{18}}\selectfont\bfseries by {person}.\par}}\vspace{{1em}}\rule{{4em}}{{.4pt}}\par}}\vspace{{1.1em}}")
     end = rf"\par\vspace{{1.1em}}\noindent\hspace*{{1.5em}}{house}, {day.split(' ', 1)[1]}.\hfill\href{{mailto:{mail}}}{{{mail}}}\par\vspace{{1.6em}}{{\centering\rule{{6em}}{{.4pt}}\par}}"
     return rf"\hypersetup{{pdftitle={{{title[2:]}}},pdfauthor={{{person}}}}}\begingroup\oldpage\phantomsection\addcontentsline{{toc}}{{part}}{{The paper}}\thispagestyle{{empty}}\fancyhead{{}}\fancyhead[C]{{\ifodd\value{{page}}{{\itshape {short}.}}\else{{\itshape {person[0]}. {person.split()[-1]}.}}\fi}}\fancyhead[R]{{\ifodd\value{{page}}\thepage\fi}}\fancyhead[L]{{\ifodd\value{{page}}\else\thepage\fi}}" + top + "\n" + "\n\n".join(out) + end + r"\clearpage\endgroup\restoregeometry\setcounter{footnote}{0}"
 

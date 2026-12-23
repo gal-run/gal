@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 372 172" role="img" aria-label="Three steps of an agent. From the list of what happened, each step goes through the guidance to the model, through the controls to the world, and back to the list, which has grown by one." font-family="Georgia, serif">
+<rect width="372" height="172" fill="#ffffff"/>
+<rect x="0.00" y="0.00" width="372.00" height="19.00" rx="2" fill="#f1f1f1" stroke="#c9c9c9" stroke-width="0.6"/>
+<text x="186.00" y="13.00" font-size="9.5" fill="#191919" text-anchor="middle">the model</text>
+<rect x="0.00" y="146.00" width="372.00" height="19.00" rx="2" fill="#f1f1f1" stroke="#c9c9c9" stroke-width="0.6"/>
+<text x="186.00" y="159.00" font-size="9.5" fill="#191919" text-anchor="middle">the world</text>
+<rect x="21.00" y="77.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<line x1="32.00" y1="78.00" x2="61.09" y2="24.51" stroke="#191919" stroke-width="0.8"/>
+<polygon points="63.00,21.00 62.42,27.51 57.85,25.03" fill="#191919"/>
+<line x1="67.00" y1="21.00" x2="97.99" y2="140.13" stroke="#191919" stroke-width="0.8"/>
+<polygon points="99.00,144.00 94.97,138.85 100.01,137.54" fill="#191919"/>
+<line x1="103.00" y1="144.00" x2="124.48" y2="91.70" stroke="#191919" stroke-width="0.8"/>
+<polygon points="126.00,88.00 126.13,94.54 121.32,92.56" fill="#191919"/>
+<rect x="23.00" y="41.50" width="44.00" height="15.00" rx="2" fill="#eef3fa" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="45.00" y="51.80" font-size="8.4" fill="#2a5d9f" text-anchor="middle">guidance</text>
+<rect x="61.00" y="74.50" width="44.00" height="15.00" rx="2" fill="#eef3fa" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="83.00" y="84.80" font-size="8.4" fill="#2a5d9f" text-anchor="middle">controls</text>
+<rect x="128.00" y="72.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<rect x="128.00" y="82.00" width="8.00" height="8.00" rx="1" fill="#191919"/>
+<line x1="139.00" y1="78.00" x2="168.09" y2="24.51" stroke="#191919" stroke-width="0.8"/>
+<polygon points="170.00,21.00 169.42,27.51 164.85,25.03" fill="#191919"/>
+<line x1="174.00" y1="21.00" x2="204.99" y2="140.13" stroke="#191919" stroke-width="0.8"/>
+<polygon points="206.00,144.00 201.97,138.85 207.01,137.54" fill="#191919"/>
+<line x1="210.00" y1="144.00" x2="231.48" y2="91.70" stroke="#191919" stroke-width="0.8"/>
+<polygon points="233.00,88.00 233.13,94.54 228.32,92.56" fill="#191919"/>
+<rect x="130.00" y="41.50" width="44.00" height="15.00" rx="2" fill="#eef3fa" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="152.00" y="51.80" font-size="8.4" fill="#2a5d9f" text-anchor="middle">guidance</text>
+<rect x="168.00" y="74.50" width="44.00" height="15.00" rx="2" fill="#eef3fa" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="190.00" y="84.80" font-size="8.4" fill="#2a5d9f" text-anchor="middle">controls</text>
+<rect x="235.00" y="67.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<rect x="235.00" y="77.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<rect x="235.00" y="87.00" width="8.00" height="8.00" rx="1" fill="#191919"/>
+<line x1="246.00" y1="78.00" x2="275.09" y2="24.51" stroke="#191919" stroke-width="0.8"/>
+<polygon points="277.00,21.00 276.42,27.51 271.85,25.03" fill="#191919"/>
+<line x1="281.00" y1="21.00" x2="311.99" y2="140.13" stroke="#191919" stroke-width="0.8"/>
+<polygon points="313.00,144.00 308.97,138.85 314.01,137.54" fill="#191919"/>
+<line x1="317.00" y1="144.00" x2="338.48" y2="91.70" stroke="#191919" stroke-width="0.8"/>
+<polygon points="340.00,88.00 340.13,94.54 335.32,92.56" fill="#191919"/>
+<rect x="237.00" y="41.50" width="44.00" height="15.00" rx="2" fill="#eef3fa" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="259.00" y="51.80" font-size="8.4" fill="#2a5d9f" text-anchor="middle">guidance</text>
+<rect x="275.00" y="74.50" width="44.00" height="15.00" rx="2" fill="#eef3fa" stroke="#2a5d9f" stroke-width="0.9"/>
+<text x="297.00" y="84.80" font-size="8.4" fill="#2a5d9f" text-anchor="middle">controls</text>
+<rect x="342.00" y="62.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<rect x="342.00" y="72.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<rect x="342.00" y="82.00" width="8.00" height="8.00" rx="1" fill="#8a8a8a"/>
+<rect x="342.00" y="92.00" width="8.00" height="8.00" rx="1" fill="#191919"/>
+<text x="25.00" y="101.00" font-size="8.2" fill="#5f5f5f" text-anchor="middle">what</text>
+<text x="25.00" y="110.50" font-size="8.2" fill="#5f5f5f" text-anchor="middle">happened</text>
+</svg>

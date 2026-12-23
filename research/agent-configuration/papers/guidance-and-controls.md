@@ -1,4 +1,4 @@
-# Guidance and Controls Are All There Is: The Physical Properties of Agentic Configurations
+# The Physical Properties and Primitives of Agentic Configurations
 
 Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026
 
@@ -11,6 +11,8 @@ Examples of this kind, and our failure to find a single exception among the 1,01
 > *An agent learns nothing of its model but its answers.*
 
 This one assumption is enough for a simple theory of configuration. The many kinds of files will prove to be superfluous in it, because two things suffice, and both of them follow from the assumption. The theory also says when one model is better than another, and its answer isn't the usual one.
+
+Three kinds of things are easily confused here, and we shall keep them apart: what a configuration *has*, what is *done*, and what is there *at one moment*. We call them properties, primitives and states.
 
 Like every theory of this sort, ours speaks of what can be observed. Where we say that something is proved, a machine has checked the proof.[^lean] The figures, the tables, all measurements and all proofs are in the supplement, which follows this paper.
 
@@ -26,6 +28,10 @@ By a *model* we understand whatever answers. We assume nothing else about it. It
 
 > *Two configurations are equal if they give the same run with every model, whatever their files look like.*
 
+With this we can say what a *property* is. It is whatever all equal configurations have in common. That an agent never gets to read a certain folder is a property. That this stands in a file with a certain name is none, because another file can give the same runs. We call such properties *physical*, because they show in what happens and not in how something is written.
+
+A *state*, on the other hand, is what one run has at one moment. The configuration can stay the same, and the state is a different one as soon as the model answers differently. A property belongs to all runs of a configuration together, and a state only to one of them.
+
 ## § 2. On the Query
 
 How can an agent come to know anything of its model? By our assumption it learns nothing but answers. So it has to put something to the model and wait for what comes back.
@@ -36,7 +42,7 @@ $$\mathit{query}(x,\ k) \;=\; k(\mathit{model}(x)).$$
 
 The query has two places. In the first stands a question $x$. In the second stands $k$, which says what follows from each answer.
 
-In mathematics, a statement that one doesn't derive from others is an axiom. In computer science, an operation that one doesn't build from others is a *primitive*. We maintain that the query is the primitive of everything that can be done with a model. This needs three proofs.
+In mathematics, a statement that one doesn't derive from others is an axiom. In computer science, an operation that one doesn't build from others is a *primitive*. So a primitive isn't something that a thing has, as a property is. It is something that is done. We maintain that the query is the primitive of everything that can be done with a model. This needs three proofs.
 
 First, the query is enough. Let somebody do with a model whatever they like, by any method, as long as they look at finitely many of its answers. If they look at none, the result is fixed, and no query is needed. If they look at one or more, we ask for the first of them. Once this answer is known, what remains to be done looks at one answer less. So if everything that looks at $n$ answers can be done with queries, then everything that looks at $n + 1$ can be done with them, too.
 
@@ -58,11 +64,17 @@ $$F(\mathit{model})(h) \;=\; c\bigl(h,\ \mathit{model}(g(h))\bigr).$$
 
 We call $g$ the *guidance* and $c$ the *controls*. We didn't put them into the theory beside each other. They are the two places of the query.
 
-What the agent does is one more event, and what happened grows by it:
+What comes of an answer is nearly always an act. The agent opens a file, runs a command or writes to a person. Then something answers once more, and it isn't the model. We call it the *world*. Files, the web, a clock, chance, people and other agents all belong to it, for of each of them the agent learns only what comes back. Let $d$ be the act, and $w(d)$ what comes back, which may depend on everything that was done before. What happened grows by both:
 
-$$h' = h + F(\mathit{model})(h).$$
+$$d \;=\; F(\mathit{model})(h), \qquad h' \;=\; h + (d,\ w(d)).$$
 
-Then the same step begins again with $h'$, until the work is done.
+Then the same step begins again with $h'$, until the work is done. Three such steps look like this. Each dark square is what the last step has added.
+
+![Three steps of an agent. From the list of what happened, each step goes through the guidance to the model, through the controls to the world, and back to the list, which has grown by one.](figures/wave.svg)
+
+> *An agent asks two things, the model and the world. The guidance decides what the model is asked, and the controls decide what the world is asked.*
+
+So the two halves are alike. Controls are to the world what guidance is to the model. The world adds no third half: if two configurations do the same in one world, at every moment and with every model, they do the same in all. Four things decide a run, two that somebody writes and two that are given, and none of the four can be left out.
 
 One might object that a real program around a model, a *harness*, has more than this: files, a memory, tools, helpers, a state that no list shows. But a state is only a summary of the past. If every answer and what came of it are written down, the state can be worked out from them. So for every such program there are two functions $g$ and $c$ with which our loop gives the same run, with every model. This can be proved, and also the reverse: if no model can tell two configurations apart, then their controls are the same, and so is their guidance wherever the answer matters.
 
@@ -70,11 +82,31 @@ One might object that a real program around a model, a *harness*, has more than 
 
 The two examples with which we began are now easy to understand. The five ways to write *We use pnpm here* all lie in $g$, and differ only in the moment at which the sentence goes in. The two ways to write the prohibition lie on different sides of the model. The names *rule*, *skill*, *hook* and *plugin* say nothing about this. Whoever invents a new kind of file tomorrow will have found a new place to write down $g$ or $c$.
 
-## § 4. On Context
+We can now say which properties there are, and which primitives.
 
-What the model receives at one step is $x = g(h)$. This is the *context*. It isn't a third thing beside guidance and controls. It is the value of the first, and it is new at every step, while the configuration stays the same.
+Two configurations with the same $g$ and the same $c$ are equal, so they have every property in common. Every property of a configuration therefore follows from these two. Neither of them follows from the other. One restriction has to be made: where every answer has the same consequence, the question leaves no trace in any run, and there it isn't a property.
 
-From this there results a clear division of work. To look for the guidance that makes one model's runs best is *context engineering*. It depends on the model and can only be measured. To ask what holds with every model is *enforcement*. A rule holds with every model exactly when no sequence of answers leads out of it, and in this condition $g$ doesn't appear. So a sentence can never guarantee anything, and a control never has to persuade.
+The agent has one primitive, the query. It puts it to the model and to the world in turn. Whoever configures the agent has two. The first is to write *one question*: what is asked at one moment. The second is to write *one consequence*: what follows from one answer at one moment. For all work that ends, and as long as the possible answers are finite in number, finitely many such steps are enough to make one configuration do what any other does. With the first alone no consequence ever changes, and with the second alone no question does. So neither can be built from the other.
+
+> *A configuration has two independent properties, its guidance and its controls. An agent has one primitive, the query, and whoever configures it has two, one for each place of the query.*
+
+## § 4. On Transcript, Context, Session and Memory
+
+Four more words are in use wherever one speaks of agents. All four name states.
+
+The *transcript* is what we called $h$: everything that happened so far, in order, each query with what came back. It is all that the work needs to go on. Whoever stops at any moment, keeps only the transcript and begins again with it, gets the same run as if nobody had stopped.
+
+The *context* is what the model receives at one step, $x = g(h)$. It isn't a third thing beside guidance and controls. It is the value of the first, and it is new at every step, while the configuration stays the same.
+
+A *session* is a piece of the transcript, from a start to an end that somebody sets. If the next session begins with the whole transcript of the one before, the two are a single run, and nothing in it shows that there was a break.
+
+As a rule the next session begins with less. A *memory* is what is kept of the transcript for it. We write it $s(h)$, and the session begins with $s(h)$ in the place of $h$. What the memory drops is lost: if two pasts leave the same memory, everything that comes after is the same for both, with every model. The memory is enough if guidance and controls do the same with it, whatever comes after, as with the whole transcript. Then the work goes on as if there had been no break.
+
+Of the four, only the transcript stands by itself. The other three are worked out from it. The rule $s$ isn't a third function beside $g$ and $c$, either. A program that keeps something and drops the rest is a program with a state, and by § 3 its two functions already contain the rule.
+
+> *Everything that we need stands in the equations of § 3: the model and the world, which answer, the query, with which they are asked, two properties, $g$ and $c$, and one state, $h$.*
+
+From these definitions there results a clear division of work. To look for the guidance that makes one model's runs best is *context engineering*. It depends on the model and can only be measured. To ask what holds with every model is *enforcement*. A rule holds with every model exactly when no sequence of answers leads out of it, and in this condition $g$ doesn't appear. So a sentence can never guarantee anything, and a control never has to persuade.
 
 ## § 5. On the Worth of a Line
 
@@ -152,7 +184,9 @@ By § 3, every way to configure an agent lies in $g$ or in $c$. One exception wo
 
 If a configuration is nothing but two functions, one form should be able to hold it. We wrote such a form. An item belongs to the guidance or to the controls, says when it applies, and says what happens then with one of five words: *say*, *set*, *replace*, *perform* and *decide*. Its first version failed. Of the 221 fields of Claude Code that change the agent, 43 couldn't be said in it. After the repair we left the form as it was and turned to Codex, which another firm makes. All 328 of its fields could be said, and no word had to be added.[^form]
 
-We call the form *Guidance and Controls*, after its two halves. In a file it looks like this, and it needs no new kind of file, since it is written in TOML:
+But are these all the words? The makers of agents use many more. We took every field name from ten published schemas, 1,021 different names, and asked of each what it is.[^words] We found 304 rules, which somebody writes before the run. 269 names say what happened. 100 belong to the model or to the world, and 116 can be worked out from the others. The remaining 232 are labels, such as a number or a title. If all of them were exchanged, the agent would do the same. No name was left over. So a form for agents needs three words: one for guidance, one for controls, and one for a query that was made.
+
+We call this form *GAL*, for *governing agentic layer*. It needs no new kind of file, since it is written in TOML:
 
 ```
 [[guidance]]
@@ -162,8 +196,20 @@ say = "Use pnpm."
 on = { effect = "read", target = "secrets/*" }
 decide = "deny"
 
+[[query]]
+by = "model"
+effect = "read"
+target = "docs/start.md"
+allowed = true
+
 [end]
 ```
+
+The first two hold what somebody wrote, and the third holds what happened. A rule is a query of which some parts were left open.
+
+The three have one form, and they shouldn't lie in one place. We put four ways to keep them through 19 cases of daily use. In some of them several programs write at once, the computer stops in the middle of a word, or a command holds a password. With everything in one file, an agent that may keep notes can rewrite its own rules, and the password goes to everybody who shares the project. So the rules belong to the project, and what happened belongs to the person. Then a step costs the agent 1.8 milliseconds, however long the work has lasted.
+
+The choice of the form for what happened was a close one. ATIF, a format in which runs are kept for evaluation and training,[^atif] held up as well as ours in these cases. But its words aren't the words of a rule. Whoever wants other tools to read what happened will prefer it.
 
 ## § 11. Whether What Is Written Arrives
 
@@ -220,6 +266,8 @@ In conclusion it has to be said how this work was made. The author asked the que
 [^einstein]: A. Einstein, Ann. d. Phys. 17, p. 891, 1905. The two cases were made explicit later: H. Minkowski, Phys. Zeitschr. 10, p. 104, 1909.
 [^blackwell]: D. Blackwell, Ann. Math. Statist. 24, p. 265, 1953.
 [^form]: Study 024. A second model sorted the fields again and agreed in 91% and 88% of the cases on whether a field changes the agent. That texts and enforced limits should stand apart in one file is also proposed by S. Agarwal, *Agent Context Interchange Protocol*, Internet-Draft, October 2026.
+[^words]: Study 030. One person sorted them, by patterns that are published with every name and its kind.
+[^atif]: M. Bleigh, *Agent Trajectory Interchange Format v2.0*, RFC 0004 of the project Harbor, a draft of November 2026. Study 030 says how we counted. In our first count ATIF was ahead, because other tools can read it.
 [^arrival]: Study 014. The 95% interval is 21.3% to 27.5%.
 [^limit]: Study 020. GPT-6.3 Astra of OpenAI was the third model. The numbers come from a repetition with new names.
 [^ages]: Study 023. In study 022 GPT-6.3 Astra got 87.3%.
