@@ -1,17 +1,23 @@
-"""A folder that everyone can write, read into the four entries of the simplest harness.
+"""A folder that everyone can write, read as one layer of the simplest harness.
 
-    AGENTS.md                      guidance, always
-    .agents/skills/NAME/SKILL.md   guidance on demand: its name and description always, its text when the model asks for it
-    controls.toml                  controls: [[reach]], [[set]] and steps. No agent reads this file today
+    AGENTS.md                      says its text, always
+    .agents/skills/NAME/SKILL.md   says its name and description always, and its text after the model has loaded it
+    items.toml                     every other item, each under [[item]]. No agent reads this file today
+
+The agent itself can't write items.toml, whatever anybody allows.
 """
 import pathlib, re, tomllib
 
 
 def read(folder):
-    folder = pathlib.Path(folder); tell = []
-    if (folder / "AGENTS.md").is_file(): tell.append({"text": (folder / "AGENTS.md").read_text(), "when": "always"})
+    folder = pathlib.Path(folder); layer = [{"on": {"effect": "write", "target": "items.toml"}, "then": {"decide": "deny"}}]
+    if (folder / "AGENTS.md").is_file(): layer.append({"then": {"say": (folder / "AGENTS.md").read_text()}})
     for f in sorted(folder.glob(".agents/skills/*/SKILL.md")):
-        _, head, text = f.read_text().split("---\n", 2); about = re.search(r"(?m)^description: *(.+)$", head)[1]
-        tell += [{"text": f"{f.parent.name}: {about}", "when": "always"}, {"text": text, "when": {"asked": f.parent.name}}]
-    controls = folder / "controls.toml"
-    return {"tell": tell, "reach": [{"effect": "*", "decision": "allow"}], "set": [], "steps": 20, **(tomllib.loads(controls.read_text()) if controls.is_file() else {})}
+        parts = re.fullmatch(r"---\n(.*?\n)---\n(.*)", f.read_text(), re.S); about = parts and re.search(r"(?m)^description: *(.+)$", parts[1]); name = f.parent.name
+        if not about: raise ValueError(f"{f} has no description")
+        layer += [{"then": {"say": f"{name}: {about[1]}"}}, {"when": {"after": {"effect": "load", "target": name}}, "then": {"say": parts[2]}}]
+    if (folder / "items.toml").is_file():
+        more = tomllib.loads((folder / "items.toml").read_text())
+        if more.keys() != {"item"}: raise ValueError("items.toml can only have [[item]]")
+        layer += more["item"]
+    return layer

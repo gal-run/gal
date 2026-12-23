@@ -1,0 +1,92 @@
+{
+ "real": {
+  "opus 4.5": {
+   "right": 555,
+   "of": 694,
+   "percent": 80.0,
+   "from": 76.8,
+   "to": 82.8,
+   "bits left": 0.32
+  },
+  "opus 4.8": {
+   "right": 574,
+   "of": 694,
+   "percent": 82.7,
+   "from": 79.7,
+   "to": 85.3,
+   "bits left": 0.27
+  },
+  "opus 5": {
+   "right": 599,
+   "of": 694,
+   "percent": 86.3,
+   "from": 83.6,
+   "to": 88.7,
+   "bits left": 0.21
+  },
+  "opus 5.5": {
+   "right": 614,
+   "of": 694,
+   "percent": 88.5,
+   "from": 85.9,
+   "to": 90.6,
+   "bits left": 0.18
+  },
+  "opus 5.6": {
+   "right": 640,
+   "of": 694,
+   "percent": 92.2,
+   "from": 90.0,
+   "to": 94.0,
+   "bits left": 0.12
+  }
+ },
+ "made up": {
+  "opus 4.5": {
+   "right": 59,
+   "of": 192,
+   "percent": 30.7,
+   "from": 22.9,
+   "to": 39.8,
+   "above the limit": false
+  },
+  "opus 4.8": {
+   "right": 53,
+   "of": 192,
+   "percent": 27.6,
+   "from": 20.1,
+   "to": 36.6,
+   "above the limit": false
+  },
+  "opus 5": {
+   "right": 55,
+   "of": 192,
+   "percent": 28.6,
+   "from": 21.1,
+   "to": 37.7,
+   "above the limit": false
+  },
+  "opus 5.5": {
+   "right": 54,
+   "of": 192,
+   "percent": 28.1,
+   "from": 20.6,
+   "to": 37.1,
+   "above the limit": false
+  },
+  "opus 5.6": {
+   "right": 96,
+   "of": 384,
+   "percent": 25.0,
+   "from": 19.8,
+   "to": 31.1,
+   "above the limit": false
+  }
+ },
+ "left out": 0,
+ "4.5 against 5.6": {
+  "only 5.6 right": 101,
+  "only 4.5 right": 16,
+  "exact McNemar p": 2.9e-16
+ }
+}
