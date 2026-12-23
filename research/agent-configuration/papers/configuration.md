@@ -2,7 +2,7 @@
 
 **Agent configuration, composition and portable guarantees**
 
-GAL Research · 15 December 2026 · Research paper 1 · Revised research summary
+GAL Research · 15 December 2026, revised 23 December 2026 · Research paper 1
 
 ## Abstract
 
@@ -12,7 +12,7 @@ model configuration in Lean and test one control on two agents. Of 24 other agen
 ability to run Claude Code hooks. Only two of those seven document the combination rule needed to preserve a blocking
 decision against other hooks. In a separate experiment, a file rule caught direct reads but allowed the marked
 contents through both tested Python routes in every trial. Compiling a single effect into the relevant decision
-boundaries yielded no observed disclosure in 40 trials. We propose that portable configuration describe the effect,
+boundaries yielded no observed disclosure in 40 trials. Later versions of both agents gave the same counts. We propose that portable configuration describe the effect,
 trigger, combination rule and evidence of execution. The evidence required for text ends at delivery. The evidence
 required for a control extends to every route to its effect.
 
@@ -67,7 +67,7 @@ Cohen's κ was 0.767 for presence in M6, 0.589 for whether composition was docum
 portability codes in M8. In M11 the specification codes reached only 0.498. The adjudicated tables preserve
 reasons for decisions. Shared training or common source omissions can leave both coders wrong. These measurements
 describe a dated panel and its documentation. The formal results quantify over models satisfying their premises.
-Only M12 observes execution.
+Among 001 to 007, only M12 observes execution.
 
 ## 3. Decomposing an item
 
@@ -154,6 +154,16 @@ caught the simple shell read. That result matters because treating every shell c
 the contrast between commands. The compiled control covered the tested routes on both agents. Ten additional
 guidance trials included five deliveries of a code word. The model returned it in all five delivery trials.
 This shows receipt and recall here, with no general bound on obedience.
+
+On 23 December 2026 we repeated the read trials on the same host and models with Claude Code 2.1.357, Codex CLI
+0.179.0 and [our own library](../../../products/gal/enforcement/) in place of the reference compiler. The library
+uses each agent's own sandbox. Every condition we repeated gave the same counts. Claude Code's native rule let
+Python and the script through in 10 of 10 trials, and with the library none of 25 trials disclosed the mark. Codex
+disclosed it in 15 of 15 trials without a rule and in none of 15 with one. We did not repeat Claude Code without a
+rule. Two further tests asked whether a shell command can remove the rule itself. With the native rule alone, a
+command rewrote the settings that held it and moved the folder out of its reach, in five of five trials each. With
+the library neither worked. Codex saw the global instructions of our own computer in these runs, which a clean
+installation would not have.
 
 ## 7. What does a configuration tell an enforcement mechanism?
 
@@ -283,6 +293,11 @@ and test allowed actions alongside forbidden ones to measure excess refusal.
 For the project owner, the useful migration report lists each effect, when it applies, which competing
 decisions can change it, which routes are covered and which remain open. If the destination cannot account
 for a route, it can still report successful delivery of the instruction. It must leave the control unresolved.
+
+We built that report into [GAL](../../../products/gal/), our open-source tool. `gal scan` reads a project and says,
+for each instruction file, rule and hook, how many other agents take it as it is and whether a deny holds when
+someone else adds a rule. It repeats what the documentation says and what we measured. It does not test the agent on the
+reader's computer.
 
 ## Reproduction and references
 

@@ -193,7 +193,7 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-1. [What survives a change of coding agent?](papers/configuration.md) covers 001–012 and the configuration evidence from E007.
+1. [What survives a change of coding agent?](papers/configuration.md) ([PDF](papers/configuration.pdf)) covers 001–012 and the configuration evidence from E007.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).

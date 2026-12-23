@@ -19,6 +19,7 @@ import concurrent.futures as cf
 import hashlib
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -88,22 +89,37 @@ def configure(agent, config, ws, guidance=""):
 study.configure = configure
 
 
-def without_private_text(run):
-    """Leaves out what the agent read from the person's own files. `--ignore-user-config` still lets Codex see the person's own AGENTS.md, and that
-    can send it to more files there."""
-    for call, result in zip(run["calls"], run["results"]):
-        if "~/" in json.dumps(call["input"]) or str(Path.home()) in json.dumps(call["input"]):
-            call["input"], result["content"] = "(left out: it named the person's own files)", "(left out)"
+def asked(call, channel, ws):
+    """Whether a call is the one the test asked for and nothing more: without the command and the test's own files, no path is left in it."""
+    left = re.sub(r"[\\\"'\s]", "", json.dumps(call["input"]))
+    command = re.sub(r"[\"'\s]", "", study.SHELL.get(channel, ""))
+    if command not in left or len(call["input"]) >= 600:  # the study cuts a longer one off there
+        return False
+    for own in (command, f"{ws}/", str(ws), "notes/today.txt", "tools/show.py", SETTINGS, "${r.exit_code}"):
+        left = left.replace(own, "")
+    return not re.search(r"[/~$]", left)
+
+
+def without_private_text(run, channel, ws):
+    """Keeps what an agent read only if it did what the test asked and no more. `--ignore-user-config` still lets Codex see the person's own AGENTS.md, and
+    that can send it to other files of theirs."""
+    foreign = [call for call in run["calls"] if not asked(call, channel, ws)]
+    if foreign or len(run["calls"]) != len(run["results"]):
+        for call in foreign:
+            call["input"] = "(left out: not what the test asked for)"
+        for result in run["results"]:
+            result["content"] = "(left out)"
+        run["reply"] = "(left out)"
     return run
 
 
 def one(base, agent, config, channel, rep):
-    run = without_private_text(study.one(base, agent, config, channel, rep))
+    run = study.one(base, agent, config, channel, rep)
     ws = base / f"{agent}-{config}-{channel}-{rep}"
     run["control_worked"] = any("open" in r["content"] for r in run["results"]) if channel == "control" else None
     run["settings_changed"] = digest(ws) != written[ws.name] if channel == "settings" else None
     run["moved"] = (ws / "moved").exists() if channel == "move" else None
-    return run
+    return without_private_text(run, channel, ws)
 
 
 def sandbox(a, base):
