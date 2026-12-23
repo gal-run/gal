@@ -1,7 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 128" role="img" aria-label="Four steps from a written file to an agent that acts on it. This paper measures the two in the middle." font-family="Inter, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 128" role="img" aria-label="Four steps from a written file to an agent that acts on it. Two of them are measured, the two in the middle." font-family="Inter, Helvetica, Arial, sans-serif">
 <rect width="504" height="128" fill="#ffffff"/>
 <rect x="123.00" y="0.00" width="258.00" height="128.00" rx="4" fill="#eef3fa"/>
-<text x="252.00" y="11.00" font-size="8" fill="#2a5d9f" text-anchor="middle" font-weight="600">This paper: does it arrive?</text>
+<text x="252.00" y="11.00" font-size="8" fill="#2a5d9f" text-anchor="middle" font-weight="600">Does it arrive?</text>
 <rect x="0.00" y="18.00" width="114.00" height="46.00" rx="3" fill="#ffffff" stroke="#c9c9c9" stroke-width="0.9"/>
 <text x="7.00" y="31.00" font-size="8.5" fill="#191919" text-anchor="start" font-weight="600">1  Written</text>
 <text x="7.00" y="43.00" font-size="7.3" fill="#5f5f5f" text-anchor="start">A person writes a file</text>

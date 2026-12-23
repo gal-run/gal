@@ -196,6 +196,9 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
+**Everything in one:** [Every harness is one loop: the physical properties of agent configuration](papers/agent-configuration.md). [Its PDF](papers/agent-configuration.pdf) also prints
+all studies, the rules that were written down before each, and every proof. It holds the first two of these papers and what 025–027 found:
+
 1. [Written but not read: how project configuration gets lost in coding agents](papers/configuration.md) ([PDF](papers/configuration.pdf)) starts from 001 and 002 and covers 004, 008–010, 014, 015 and 018–022.
    A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and [a shorter one](papers/simulation/line-lab/) the difference between advice and locks.
 2. [Every harness is one loop: the physical properties of agent configuration](papers/harness.md) ([PDF](papers/harness.pdf)) covers 023 and 024.

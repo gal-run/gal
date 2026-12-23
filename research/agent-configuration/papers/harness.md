@@ -81,25 +81,27 @@ A project, a plugin, a company and a person each have a list of items, called a 
 In a file, it looks like this:
 
 ```toml
-[[item]]
-then.say = "Use pnpm."
+[[guidance]]
+say = "Use pnpm."
 
-[[item]]
-when.after = { effect = "read", target = "test/*" }
-then.say = "The tests are slow. Run one at a time."
+[[guidance]]
+after = { effect = "read", target = "test/*" }
+say = "The tests are slow. Run one at a time."
 
-[[item]]
+[[control]]
 on = { effect = "read", target = "secrets/*" }
-then.decide = "deny"
+decide = "deny"
 
-[[item]]
-when.after = { effect = "read", target = "customers/*" }
+[[control]]
+after = { effect = "read", target = "customers/*" }
 on = { effect = "send" }
-then.decide = "ask"
+decide = "ask"
 
-[[item]]
+[[control]]
 on = { effect = "search" }
-then.perform = "web-search"
+perform = "web-search"
+
+[end]
 ```
 
 Nobody has to rewrite an `AGENTS.md` or a skill for this. Each is already an item: a text, and when to say it.
@@ -116,7 +118,7 @@ What can such a form do, for good? Four more statements are proved.
 
 Theorems 5 and 6 hold under rules that a harness has to keep: the strictest decision wins, only the highest layer can allow, and what a reader doesn't understand counts as a no. They answer how a form can last. It can't foresee every property, but it can stay safe when one appears.
 
-We wrote the loop, its two functions and the form in Python, in [one file](../024-one-form-for-every-file/form/form.py) of 161 lines with the standard library only. 41 tests run one example of each kind of file through it, and attack it.
+We wrote the loop, its two functions and the form in Python, in [one file](../024-one-form-for-every-file/form/form.py) of 161 lines with the standard library only. 43 tests run one example of each kind of file through it, and attack it.
 
 ## 4. Two real agents
 

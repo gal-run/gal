@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the figures of configuration.md from the studies' data: figures/NAME.svg for the page, figures/NAME.tex for the PDF. Python only.
+"""Draws the figures of the papers from the studies' data: figures/NAME.svg for the page, figures/NAME.tex for the PDF. Python only.
 
     python3 papers/figures.py
 """
@@ -46,11 +46,11 @@ class Drawing:
 
 
 def steps(real):
-    d = Drawing("steps-wide", PAGE, 128, "Four steps from a written file to an agent that acts on it. This paper measures the two in the middle.")
+    d = Drawing("steps-wide", PAGE, 128, "Four steps from a written file to an agent that acts on it. Two of them are measured, the two in the middle.")
     lost, cut = real["AGENTS.md doesn't reach Claude Code whole"]["percent"], real["AGENTS.md doesn't reach Codex whole"]["percent"]
     boxes = [("1  Written", ["A person writes a file", "for the agent."], ["The text is stale, too long", "or contradicts itself."], "earlier work"), ("2  Found", ["The agent looks for names", "it knows, in its own order."], ["Another file hides it:", f"{lost}% in Claude Code."], None),
              ("3  Sent", ["The text goes to the model,", "up to a limit."], ["The end is cut off:", f"{cut}% in Codex."], None), ("4  Acted on", ["The model follows it, or a", "control enforces it."], ["The model ignores it, or a", "command gets around it."], "other work")]
-    w, gap = 114, 16; d.rect(w + gap - 7, 0, 2 * w + gap + 14, 128, "#eef3fa", None, 4); d.text(2 * w + 1.5 * gap, 11, "This paper: does it arrive?", 8, BLUE, "middle", True)
+    w, gap = 114, 16; d.rect(w + gap - 7, 0, 2 * w + gap + 14, 128, "#eef3fa", None, 4); d.text(2 * w + 1.5 * gap, 11, "Does it arrive?", 8, BLUE, "middle", True)
     for i, (title, does, wrong, whose) in enumerate(boxes):
         x = i * (w + gap); ours = whose is None; d.rect(x, 18, w, 46, "#ffffff", BLUE if ours else RULE, 3, .9); d.text(x + 7, 31, title, 8.5, BLUE if ours else INK, bold=True)
         for k, l in enumerate(does): d.text(x + 7, 43 + 10 * k, l, 7.3, SOFT)
@@ -191,5 +191,18 @@ def ages():
     d.save()
 
 
+def scales():
+    """The full paper: the same two halves from one bit to many agents."""
+    c, r = load("027-what-is-possible-at-every-scale/data/scales.json"), load("023-physical-properties/data/scale.json"); w, foot = PAGE / 6, 92
+    d = Drawing("scales-wide", PAGE, 150, "Six squares of growing size, each half guidance and half controls: one bit, one rule, one file, one context, one agent, many agents.")
+    steps = [("One bit", ["one outcome for one", "action at one moment"], 5), ("One rule", [f"{c['instructions of the compiled rule']} instructions, or a", f"sentence of {c['tokens']} tokens"], 13), ("One file", [f"{r['median bits compressed']:,.0f} bits, for", "the largest of a project"], 26), ("One context", [f"{r['bits that a context can hold'] / 1e6:.1f} million bits", "at most"], 42), ("One agent", ["one loop", ""], 60), ("Many agents", ["one loop. Whose turn it is", "belongs to the context"], 76)]
+    for i, (title, words, size) in enumerate(steps):
+        x = w * i + w / 2; d.rect(x - size / 2, foot - size, size / 2, size, BLUE); d.rect(x, foot - size, size / 2, size, AMBER)
+        if i == 5: [d.line(x - size / 2, foot - size + size * k / 3, x + size / 2, foot - size + size * k / 3, "#ffffff", .8) for k in (1, 2)]; [d.line(x - size / 2 + size * k / 3, foot - size, x - size / 2 + size * k / 3, foot, "#ffffff", .8) for k in (1, 2)]
+        d.text(x, foot + 14, title, 8.4, INK, "middle", True)
+        for k, l in enumerate(words): d.text(x, foot + 25 + 9.5 * k, l, 6.7, SOFT, "middle")
+    d.rect(PAGE / 2 - 128, 142, 7, 7, BLUE); d.text(PAGE / 2 - 117, 148, "guidance: what goes in", 7.2, SOFT); d.rect(PAGE / 2 + 12, 142, 7, 7, AMBER); d.text(PAGE / 2 + 23, 148, "controls: what comes of an answer", 7.2, SOFT); d.save()
+
+
 if __name__ == "__main__":
-    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))
+    OUT.mkdir(exist_ok=True); real = load("014-how-does-it-reach-everyone/data/arrives-20261223.json")["all"]; steps(real); reads(); clients(); projects(real); reports(); limit(); faults(); loop(); ages(); scales(); print("drew", ", ".join(sorted(p.name for p in OUT.glob("*.svg"))))

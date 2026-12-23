@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Compares the numbers in configuration.md with the studies' data. Fails if one of them isn't there word for word.     python3 papers/check.py"""
-import collections, json, pathlib, re
-HERE = pathlib.Path(__file__).resolve().parent; load = lambda p: json.loads((HERE.parent / p).read_text()); text = re.sub(r"\s+", " ", (HERE / "configuration.md").read_text()); n = 0
+"""Compares the numbers in configuration.md, or in another paper with the same text, with the studies' data. Fails if one of them isn't there word for word.     python3 papers/check.py [PAPER.md]"""
+import collections, json, pathlib, re, sys
+HERE = pathlib.Path(__file__).resolve().parent; load = lambda p: json.loads((HERE.parent / p).read_text()); text = re.sub(r"\s+", " ", (HERE / (sys.argv[1] if len(sys.argv) > 1 else "configuration.md")).read_text()); n = 0
 
 def says(*parts):
     global n
@@ -9,8 +9,8 @@ def says(*parts):
 
 R = load("014-how-does-it-reach-everyone/data/arrives-20261223.json"); A = R["all"]; hid, cut, none, team = (A[k] for k in ("AGENTS.md doesn't reach Claude Code whole", "AGENTS.md doesn't reach Codex whole", "Codex gets none of the three files", "a team with both agents misses something"))
 line = lambda s: f"{s['percent']}% ({s['from']}–{s['to']})"
-says(f"{A['projects']} public projects", f"{team['percent']}% of the projects that have such files (95% interval {team['from']} to {team['to']})", f"in {hid['percent']}% of the projects that have it, Codex cuts it off in {cut['percent']}%, and in {none['percent']}% of the projects",
-     f"In {hid['projects']} of {hid['of']} projects ({hid['percent']}%)", f"In {A['of those, CLAUDE.md names the file']} of the {hid['projects']}", f"In {cut['projects']} of {cut['of']} projects ({cut['percent']}%)", f"{none['projects']} of {none['of']} projects ({none['percent']}%)",
+if len(sys.argv) == 1: says(f"{team['percent']}% of the projects that have such files (95% interval {team['from']} to {team['to']})", f"in {hid['percent']}% of the projects that have it, Codex cuts it off in {cut['percent']}%, and in {none['percent']}% of the projects")  # only its own abstract says it like this
+says(f"{A['projects']} public projects", f"In {hid['projects']} of {hid['of']} projects ({hid['percent']}%)", f"In {A['of those, CLAUDE.md names the file']} of the {hid['projects']}", f"In {cut['projects']} of {cut['of']} projects ({cut['percent']}%)", f"{none['projects']} of {none['of']} projects ({none['percent']}%)",
      f"in {team['projects']} of {team['of']} projects ({team['percent']}%)", f"{hid['projects'] + none['projects']} of the {team['projects']} projects", f"({R['popular']['projects']} popular, {R['ordinary']['projects']} ordinary)")
 assert hid["projects"] + cut["projects"] + none["projects"] == team["projects"] and A["Claude Code gets none of the three files"]["projects"] == 0
 for title, key in (("Hidden", "AGENTS.md doesn't reach Claude Code whole"), ("Cut off", "AGENTS.md doesn't reach Codex whole"), ("Never looked for", "Codex gets none of the three files"), ("Any of the three", "a team with both agents misses something")): says(f"| {title} | " + " | ".join(line(R[s][key]).replace("%", "") for s in ("popular", "ordinary", "all")) + " |")
