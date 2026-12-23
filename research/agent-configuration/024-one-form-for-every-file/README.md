@@ -47,26 +47,30 @@ What people call by many names today is the same thing in it:
 An example, and nothing in it depends on one maker's agent:
 
 ```toml
-[[item]]
-then.say = "Use pnpm."
+[[guidance]]
+say = "Use pnpm."
 
-[[item]]                                   # a path rule
-when.after = { effect = "read", target = "test/*" }
-then.say = "The tests are slow. Run one file at a time."
+[[guidance]]                               # a path rule
+after = { effect = "read", target = "test/*" }
+say = "The tests are slow. Run one file at a time."
 
-[[item]]                                   # a permission
+[[control]]                                # a permission
 on = { effect = "read", target = "secrets/*" }
-then.decide = "deny"
+decide = "deny"
 
-[[item]]                                   # no list of single actions can say this one
-when.after = { effect = "read", target = "customers/*" }
+[[control]]                                # no list of single actions can say this one
+after = { effect = "read", target = "customers/*" }
 on = { effect = "send" }
-then.decide = "ask"
+decide = "ask"
 
-[[item]]                                   # an MCP server
+[[control]]                                # an MCP server
 on = { effect = "search" }
-then.perform = "web-search"
+perform = "web-search"
+
+[end]
 ```
+
+The file names its two halves, guidance and controls, and its end. `when` and `then` are left out, because their words can't be confused with others. [Study 025](../025-which-file-holds-the-form/) says why it is written like this. An earlier version of this page had `[[item]]` for both halves.
 
 [form/form.py](form/form.py) runs it, and [form/folder.py](form/folder.py) reads it from a folder. `AGENTS.md` and `SKILL.md` stay as they are, because each already is an item: a text, and when to say it. Nobody has to rewrite them.
 

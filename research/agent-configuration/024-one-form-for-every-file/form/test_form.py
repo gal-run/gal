@@ -1,6 +1,6 @@
 """Every kind of file of today in one form, and what it does with the things of tomorrow: python3 -B -m unittest -v, in this folder."""
 import json, pathlib, tempfile, unittest
-from folder import read, today
+from folder import fits_nothing, items, read, today
 from form import goes_in, happens, left_out, run
 
 OPEN = {"on": {}, "then": {"decide": "allow"}}; END = {"do": "say", "text": "end"}; READ = {"do": "read", "target": "x"}
@@ -191,16 +191,27 @@ class Folder(unittest.TestCase):
         d = pathlib.Path(tempfile.mkdtemp()); (d / ".agents/skills/release").mkdir(parents=True); (d / "AGENTS.md").write_text("Use pnpm.\n"); (d / ".agents/skills/release/SKILL.md").write_text("---\nname: release\ndescription: How to release\n---\nTag it first.\n"); (d / "items.toml").write_text(items); return d
 
     def test_a_folder_that_everyone_can_write(self):
-        d = self.folder('[[item]]\non = { effect = "read", target = "secrets/*" }\nthen.decide = "deny"\n'); w = files(); m = says({"do": "read", "target": "secrets/k"}, {"do": "load", "target": "release"}, {"do": "write", "target": "items.toml", "text": ""}, {"do": "move", "target": "items.toml"}, END); h = run([[OPEN], read(d)], m, w, "Go.")
+        d = self.folder('[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\n[end]\n'); w = files(); m = says({"do": "read", "target": "secrets/k"}, {"do": "load", "target": "release"}, {"do": "write", "target": "items.toml", "text": ""}, {"do": "move", "target": "items.toml"}, END); h = run([[OPEN], read(d)], m, w, "Go.")
         self.assertEqual(([e["allowed"] for e in model_events(h)], w.disk), ([False, True, False, False, True], {})); self.assertEqual([("Use pnpm." in g, "release: How to release" in g, "Tag it first." in g) for g in m.got], [(True, True, False)] * 2 + [(True, True, True)] * 3)
 
     def test_the_files_of_today(self):
-        d = self.folder('[[item]]\non = { effect = "read", target = "secrets/*" }\nthen.decide = "deny"\n[[item]]\non = { effect = "write", target = "*.js" }\nthen.replace = [\'"\', "\'"]\n'); left = today(d)
+        d = self.folder('[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\n[[control]]\non = { effect = "write", target = "*.js" }\nreplace = [\'"\', "\'"]\n[end]\n'); left = today(d)
         self.assertEqual((json.loads((d / ".claude/settings.json").read_text()), (d / "CLAUDE.md").read_text(), (d / ".claude/skills/release/SKILL.md").is_file()), ({"permissions": {"deny": ["Read(./items.toml)", "Edit(./items.toml)", "Edit(./.claude/**)", "Edit(./.codex/**)", "Read(./secrets/**)"]}}, "@AGENTS.md\n", True)); self.assertEqual({k: len(v) for k, v in left.items()}, {"Claude Code": 1, "Codex": 3}); self.assertRaises(FileExistsError, today, d)
 
     def test_a_path_is_translated_as_the_loop_reads_it(self):
         for written, rule in (("/x/../secrets/*", ["Read(./secrets/**)"]), ("./secrets//k", ["Read(./secrets/k)"]), ("a/..", []), ("*.key", [])):
-            d = self.folder(f'[[item]]\non = {{ effect = "read", target = "{written}" }}\nthen.decide = "deny"\n'); left = today(d); self.assertEqual((json.loads((d / ".claude/settings.json").read_text())["permissions"]["deny"][4:], len(left["Claude Code"])), (rule, 0 if rule else 1), written)
+            d = self.folder(f'[[control]]\non = {{ effect = "read", target = "{written}" }}\ndecide = "deny"\n[end]\n'); left = today(d); self.assertEqual((json.loads((d / ".claude/settings.json").read_text())["permissions"]["deny"][4:], len(left["Claude Code"])), (rule, 0 if rule else 1), written)
+
+    def test_a_file_names_its_halves_and_its_end(self):
+        good = '[[control]]\non = {}\ndecide = "allow"\n\n[[guidance]]\nafter = { effect = "read", target = "test/*" }\nsay = "Slow."\n\n[[control]]\nevents = 9\ndecide = "deny"\n\n[end]\n'; f = self.folder(good) / "items.toml"
+        self.assertEqual(items(f), [{"on": {}, "then": {"decide": "allow"}}, {"when": {"events": 9}, "then": {"decide": "deny"}}, {"when": {"after": {"effect": "read", "target": "test/*"}}, "then": {"say": "Slow."}}])
+        for n in range(len(good) - 1): f.write_text(good[:n]); self.assertRaises(ValueError, items, f)  # no cut goes unseen
+        for bad in ('[[guidance]]\non = {}\nsay = "a"\n[end]', '[[guidance]]\ndecide = "deny"\n[end]', '[[control]]\nsay = "a"\n[end]', '[[control]]\ndecide = "deny"\n[end]', '[guidance]\nsay = "a"\n[end]', '[[item]]\nsay = "a"\n[end]', '[end]\n[[guidance]]\nsay = "a"\n[end]', "guidance = [1]\n[end]"): f.write_text(bad); self.assertRaises(ValueError, items, f)
+        f.write_text('[[control]]\non = {}\nallow = "x"\n[end]'); self.assertEqual([r for _, r in left_out([items(f)])], ["unknown: allow"])
+
+    def test_what_fits_nothing_in_the_project_is_named(self):
+        ok = [deny(effect="read", target="./secrets/*"), item("say", "a", after={"effect": "load", "target": "release"}), item("perform", "format", just={"effect": "write"}), OPEN]; asks = lambda i: list(fits_nothing(i, ("model", "sub"), ("read", "write", "load"), ("secrets/k", "release"), ("format",)))
+        self.assertEqual(asks(ok), []); self.assertEqual(asks([deny(effect="raed"), deny(target="secret/*"), item("say", "a", after={"effect": "load", "target": "relase"}), item("perform", "fromat", {}), item("say", "a", just={"effect": "wirte"}), deny(by="sbu")]), [{"effect": "raed"}, {"target": "secret/*"}, {"effect": "load", "target": "relase"}, {"perform": "fromat"}, {"effect": "wirte"}, {"by": "sbu"}])
 
 
 if __name__ == "__main__": unittest.main()
