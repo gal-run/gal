@@ -26,15 +26,32 @@ Three things to know before quoting it:
 - **One page is a simplification.** Most agents keep advice in a text file and locks in a settings file.
 - **"Lock" means one kind, a hook.** Two more agents can convert such a hook with an import command. They aren't counted.
 
+## How the picture is made
+
+Every frame is a sum of light. [`film/`](film/) is a small renderer in Rust without other packages: an agent is 2,600 threads and 9,000 points in space, a camera with a lens looks at them,
+what isn't in focus becomes a soft disc, and bright places glow. The video has 60 frames a second at 3840 by 2160. Each frame depends on its time alone, so the same second always gives the
+same picture. [`words.py`](words.py) turns the words into points.
+
+## How the music is made
+
+[`music.py`](music.py) plays it with recordings of real instruments: a grand piano, a harp, violins, violas, cellos, a double bass, a glockenspiel and drums. The piece is ours. Some of
+its notes are data:
+
+- One note of the piano and the harp for each agent that the advice reaches, at the moment it lights up. It is softer for the five that read it with limits. One agent stays silent.
+- One note of the glockenspiel and the piano for each of the seven agents around which the lock closes, and a dull short one for each of the others.
+- The drum sounds at each of the six tries.
+
+The recordings are from [VSCO 2 Community Edition](https://github.com/sgossner/VSCO-2-CE) and [VCSL](https://github.com/sgossner/VCSL) by Versilian Studios, both CC0. [`samples.tsv`](samples.tsv)
+lists the 111 files with their Git hashes, and [`samples.py`](samples.py) downloads and checks them. They aren't stored here.
+
 ## Reproduce
 
 ```sh
 cd research/agent-configuration
 python3 papers/simulation/line-lab/lines.py check   # the numbers, against the study's table
-papers/simulation/line-lab/render.sh                # writes ~/.cache/gal-sim-line-lab/line-lab-landscape.mp4 and -portrait.mp4
+papers/simulation/line-lab/render.sh                # writes the videos to ~/.cache/gal-sim-line-lab
 ```
 
-[`render.sh`](render.sh) lists what it needs. The frames are drawn by [`scene.js`](scene.js) from the time alone, and [HyperFrames](https://github.com/heygen-com/hyperframes)
-(Apache-2.0) steps through them. [`music.py`](music.py) makes the music from the same data and clock, with the [instruments](../../../scripts/score.py) that File lab uses too.
+[`render.sh`](render.sh) lists what it needs. On 16 processor cores it takes about seven minutes, and it needs no graphics card.
 
 The typeface is JetBrains Mono (SIL OFL). The code is Apache-2.0 and this text, the data and the video are CC BY 4.0, as the rest of the repository is.
