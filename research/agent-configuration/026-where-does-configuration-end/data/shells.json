@@ -1,0 +1,74 @@
+[
+ {
+  "shell": "bash 5.2.21, Linux",
+  "seed": 101,
+  "lines": 2000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 17,
+  "forbidden": 996,
+  "missed": 0,
+  "harmless": 1004,
+  "refused_in_doubt": 645
+ },
+ {
+  "shell": "bash 5.2.21, Linux",
+  "seed": 102,
+  "lines": 2000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 14,
+  "forbidden": 1031,
+  "missed": 0,
+  "harmless": 969,
+  "refused_in_doubt": 636
+ },
+ {
+  "shell": "dash, Linux",
+  "seed": 103,
+  "lines": 2000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 3,
+  "forbidden": 1048,
+  "missed": 0,
+  "harmless": 952,
+  "refused_in_doubt": 552
+ },
+ {
+  "shell": "zsh 5.9, macOS",
+  "seed": 201,
+  "lines": 2000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 27,
+  "forbidden": 1015,
+  "missed": 0,
+  "harmless": 985,
+  "refused_in_doubt": 615
+ },
+ {
+  "shell": "bash 3.2.57, macOS",
+  "seed": 202,
+  "lines": 2000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 13,
+  "forbidden": 981,
+  "missed": 0,
+  "harmless": 1019,
+  "refused_in_doubt": 627
+ },
+ {
+  "shell": "zsh 5.9, macOS",
+  "seed": 203,
+  "lines": 2000,
+  "too_slow": 0,
+  "crashed": 0,
+  "wrong_syntax": 34,
+  "forbidden": 1005,
+  "missed": 0,
+  "harmless": 995,
+  "refused_in_doubt": 623
+ }
+]

@@ -156,7 +156,7 @@ They let a program add to the context and not rewrite it.
 | 10,000 | 6.5 ms | 1.3 ms | 19.5 ms |
 | 100,000 | 51.2 ms | 12.7 ms | 230.9 ms |
 
-With 10,000 events the reader for TOML takes 15 times as long as one for JSON lines, so the history was stored as lines at first. These are the times of that program. [Study 030](../030-what-an-agent-is-made-of/) then found a better way: a small reader for the form itself is as fast as JSON lines, and the four facts below are kept, so a step takes 1.8 ms at every length.
+With 10,000 events the reader for TOML takes 15 times as long as one for JSON lines, so the history was stored as lines at first. These are the times of that program. [Study 030](../030-what-an-agent-is-made-of/) then found a better way: a small reader for the form itself is as fast as JSON lines, and the four facts below are kept, so a step takes 1.9 ms at every length up to 100,000 steps.
 
 **How much of the past does a session carry?** Little. What an item says next can be worked out from four small facts about it: whether its `after` was met, whether its `just` is met now, whether the last action still goes on, and how many steps there were. An item that asks a program is the exception. So the file is the rule book of a state machine: the file stays the same, and the state changes.
 
@@ -169,7 +169,7 @@ With 10,000 events the reader for TOML takes 15 times as long as one for JSON li
 | `another_item_never_loosens`, `order_is_no_matter` | another item never makes anything looser, and the order doesn't matter |
 | `a_strange_word_never_loosens` | a word that the reader doesn't know never makes anything looser |
 
-It gives the same answers as `form.py` in the 3,000 cases of study 024, and the same as the product in 1,000 further cases with actions of several parts. We also built 45 faults into copies of the product, and its tests noticed all of them ([study/broken.py](study/broken.py)). A review of every line then found eight more things that were wrong, and [Amendment 3](AMENDMENT-3.md) names each one with its correction. Two searches for ways around a rule, and a first use as a stranger would make it, found twenty-six more things ([Amendment 4](AMENDMENT-4.md)).
+It gives the same answers as `form.py` in the 3,000 cases of study 024, and the same as the product in 1,000 further cases with actions of several parts. We also built 67 faults into copies of the product, and its tests noticed all of them ([study/broken.py](study/broken.py)). A review of every line then found eight more things that were wrong, and [Amendment 3](AMENDMENT-3.md) names each one with its correction. Three searches for ways around a rule, and a first use as a stranger would make it, found forty-two more things ([Amendment 4](AMENDMENT-4.md)). Since then a real shell judges how the product reads a line: of 6,076 random lines that did what a rule forbids, it let none through ([study/shells.py](study/shells.py)).
 
 **What this doesn't show.** The product's source, in Rust, isn't proved. It is compared with a proved program, case by case. How a pattern is matched to a name isn't proved either. Our part has no unsafe code, and this doesn't say it for the libraries that it uses.
 

@@ -21,5 +21,8 @@ assert "| Claude Code | " + " | ".join(str(c[w]) for w in W) + " |" in t and "| 
 s = json.load(open("data/speed.json")); by = {r["events"]: r for r in s["rows"]}; ms = lambda x: f"{x:.1f}"
 for n in (0, 1000, 10000, 100000): assert f"| {n:,} | {ms(by[n]['step_ms'])} ms | {ms(by[n]['json_ms'])} ms | {ms(by[n]['toml_ms'])} ms |" in t, n
 assert f"{by[10000]['toml_ms'] / by[10000]['json_ms']:.0f} times" in t
+s = json.load(open("data/shells.json")); a = open("AMENDMENT-4.md").read(); assert {r["shell"].split()[0].strip(",") for r in s} >= {"bash", "dash", "zsh"} and not any(r["missed"] for r in s)
+for r in s: assert f"| {r['shell']} | {r['lines']:,} | {r['forbidden']:,} | {r['missed']} | {r['harmless']:,} | {r['refused_in_doubt']:,} |" in a
+assert f"of {sum(r['forbidden'] for r in s):,} random lines" in t
 print("numbers checked")
 P

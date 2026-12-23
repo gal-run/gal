@@ -42,9 +42,12 @@ fn secret(name: &str) -> bool {
 
 /// A key belongs into no second file.
 fn no_key(name: &str, value: &str) -> Result<(), String> {
-    let why = format!("{name} looks like a key that stands in {FILE}, and gal doesn't copy a key. Write ${{NAME}} there, with the key in a variable of this name");
+    let why = format!("{} looks like a key that stands in {FILE}, and gal doesn't copy a key. Write ${{NAME}} there, with the key in a variable of this name", if name.is_empty() { "a word" } else { name });
     if value.contains("://") { address(value)? }
-    if secret(name) { Err(why) } else { Ok(()) }
+    // Some keys say what they are.
+    let known = ["sk-", "sk_", "ghp_", "gho_", "ghs_", "github_pat_", "glpat-", "xoxb-", "xoxp-", "AKIA", "AIza", "npm_", "hf_", "eyJ"];
+    let is_key = value.split(['=', ':', ' ', '/', '@']).any(|part| part.len() >= 20 && known.iter().any(|k| part.starts_with(k)));
+    if secret(name) || is_key { Err(why) } else { Ok(()) }
 }
 
 fn codex(name: &str, server: &Value) -> Result<Value, String> {
@@ -61,9 +64,10 @@ fn codex(name: &str, server: &Value) -> Result<Value, String> {
             if let Some(args) = server.get("args") {
                 // `--token x`, `--token=x`, `-e TOKEN=x` and `--header "Authorization: x"`
                 let mut before = "";
-                for arg in args.as_array().into_iter().flatten().filter_map(Value::as_str) {
-                    let (name, value) = arg.split_once(['=', ':']).unwrap_or((if arg.starts_with('-') { "" } else { before }, arg));
-                    no_key(name, if value.starts_with("//") { arg } else { value })?;
+                for arg in args.as_array().into_iter().flatten().filter_map(Value::as_str).flat_map(str::split_whitespace) {
+                    if !arg.starts_with('-') { no_key(before, arg)? }
+                    if let Some((name, _)) = arg.split_once(['=', ':']) { no_key(name, arg)? }
+                    no_key("", arg)?;
                     before = arg;
                 }
                 out.insert("args".into(), plain(args)?);
@@ -131,5 +135,13 @@ mod tests {
         ] {
             assert!(codex(name, &server).unwrap_err().contains(why), "{server}");
         }
+        // It says itself that it is a key.
+        for start in ["sk-", "ghp_", "AKIA", "eyJ"] {
+            let key = start.to_string() + &"a1".repeat(12);
+            for word in [key.clone(), format!("--x={key}"), format!("X: {key}")] {
+                assert!(codex("a", &json!({ "command": "a", "args": ["-y", word] })).unwrap_err().contains("doesn't copy a key"), "{word}");
+            }
+        }
+        assert!(codex("a", &json!({ "command": "a", "args": ["sk-learn", "npm_modules/a", "hf_a"] })).is_ok());
     }
 }

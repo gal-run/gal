@@ -11,7 +11,7 @@ use crate::record::{sum, Record};
 use crate::shell;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{Read, Seek, SeekFrom, Write};
 use std::path::{Component, Path, PathBuf};
@@ -26,6 +26,8 @@ pub const MEMORY: &str = "MEMORY.md";
 const MANY: usize = 32;
 /// If a `*` stands for more files than this, the whole folder counts.
 const FILES: usize = 1_000;
+/// With these a word of the shell can stand for several files.
+const SIGNS: [char; 3] = ['*', '?', '['];
 /// Claude Code cuts what a program adds after 10,000 characters.
 const MOST: usize = 9_000;
 
@@ -292,8 +294,13 @@ impl<'a> Moment<'a> {
             "Grep" => self.below(Path::new(path.unwrap_or_default()), "read").into_iter().map(|f| ("read", f)).collect(),
             _ => Vec::new(),
         };
-        let mut seen = BTreeSet::new();
-        let new = parts.into_iter().filter(|part| seen.insert(part.clone()));
+        // What comes once more says something new only after something else.
+        let (mut seen, mut pairs, mut last) = (BTreeSet::new(), BTreeMap::new(), None);
+        let new = parts.into_iter().filter(|part| {
+            seen.insert(part.clone());
+            let before = last.replace(part.clone());
+            pairs.insert((before, part.clone()), seen.len()) != Some(seen.len())
+        });
         let mut all: Vec<Event> = new.map(|(effect, target)| Event { part: true, ..event(effect, target) }).collect();
         // Without a place that is certain, the event has none, and then each restriction that names one counts.
         let target = match (path, text("url"), text("skill")) {
@@ -310,47 +317,66 @@ impl<'a> Moment<'a> {
     fn in_line(&self, line: &str) -> Vec<(&'static str, Option<String>)> {
         let read = shell::read(line);
         let folders = read.folders(real(&self.at("")), |from, word| self.files(from, word).unwrap_or_default().iter().map(|f| real(f)).filter(|f| f.is_dir()).collect());
-        let every: BTreeSet<&PathBuf> = folders.iter().flatten().collect();
+        let every: BTreeSet<&PathBuf> = folders.iter().flat_map(|(f, _)| f).collect();
         // The whole line first, because a text in it can be a program that opens a file.
         let signs = |c: char| c.is_whitespace() || ";|&<>()'\"`=,@:".contains(c);
-        let words = line.split_whitespace().chain(read.commands.iter().flat_map(|one| one.words.iter().map(String::as_str)));
-        let words: BTreeSet<&str> = words.flat_map(|w| std::iter::once(w).chain(w.split(signs))).filter(|w| !w.is_empty() && !w.starts_with('-')).collect();
+        let own: BTreeSet<&str> = read.commands.iter().flat_map(|one| one.words.iter().map(String::as_str)).collect();
+        // In such a text, not every `*` stands for files.
+        let is_file = |w: &&str| !w.contains(SIGNS) || (w.contains(['/', '.']) && w.contains(char::is_alphanumeric));
+        let words: BTreeSet<&str> = line.split_whitespace().chain(own.iter().copied()).flat_map(|w| std::iter::once(w).chain(w.split(signs))).filter(is_file).chain(own.iter().copied()).filter(|w| !w.is_empty() && !w.starts_with('-')).collect();
         let (mut named, mut wide) = (Vec::new(), Vec::new());
         for (folder, word) in every.iter().take(MANY).flat_map(|f| words.iter().map(move |w| (f, w))) {
-            self.files(folder, word).map_or_else(|f| wide.push(f), |f| named.extend(f));
+            match self.files(folder, word) {
+                Ok(files) => named.extend(files),
+                Err(all) if own.contains(word) || all != **folder => wide.push(all),
+                Err(_) => {}
+            }
         }
         let wide = wide.iter().flat_map(|f| self.below(f, "read"));
         let mut all: Vec<_> = self.named(named, false).into_iter().map(Some).chain(wide).map(|f| ("read", f)).collect();
-        for (one, folders) in read.commands.iter().zip(&folders) {
+        // What the rules say about running and connecting
+        let targets = |effect: &str| -> BTreeSet<&str> { self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str()).collect() };
+        let (runs, hosts) = (targets("run"), targets("connect"));
+        let hosts: BTreeSet<&str> = hosts.into_iter().map(|t| t.trim_start_matches("*.")).filter(|t| !t.is_empty() && !t.contains(SIGNS)).collect();
+        // `echo a > /dev/tcp/example.org/80`
+        for name in ["/dev/tcp/", "/dev/udp/"].iter().flat_map(|d| line.split(d).skip(1)) {
+            all.push(("connect", host(&format!("http://{}", name.split(|c: char| c == '/' || c.is_whitespace()).next().unwrap_or_default()))));
+        }
+        for (one, (folders, unknown)) in read.commands.iter().zip(&folders) {
             let of = |words: &[&str]| -> Vec<PathBuf> { folders.iter().take(MANY).flat_map(|f| words.iter().flat_map(|w| self.files(f, w).unwrap_or_else(|f| vec![f]))).collect() };
+            // After `cd "$A"` nobody knows where a file lies that isn't written with its whole path.
+            let lies = |w: &&str| *unknown && !Path::new(&filled(w)).is_absolute();
+            all.extend(one.searches().iter().any(|w| lies(w)).then_some(("read", None)));
             all.extend(of(&one.searches()).iter().filter(|f| f.exists()).flat_map(|f| self.below(f, "read")).map(|f| ("read", f)));
             let changes = one.changes();
             let files = of(&changes.iter().map(String::as_str).collect::<Vec<_>>());
             all.extend(files.iter().filter(|f| f.is_dir()).flat_map(|f| self.below(f, "write")).map(|f| ("write", f)));
-            all.extend(self.named(files, true).into_iter().map(|f| ("write", Some(f))));
-            all.extend(changes.iter().any(|w| self.hides(w)).then_some(("write", None)));
+            let written: Vec<&str> = one.writes.iter().flat_map(|part| part.split(signs)).filter(|w| w.contains(['/', '.']) && !w.contains(SIGNS)).collect();
+            all.extend(self.named([files, of(&written)].concat(), true).into_iter().map(|f| ("write", Some(f))));
+            all.extend(changes.iter().any(|w| self.hides(w) || lies(&w.as_str())).then_some(("write", None)));
             all.extend(one.addresses().iter().map(|a| ("connect", host(a))));
-            all.extend(one.texts().into_iter().filter(|t| !t.is_empty() && t != line.trim()).map(|t| ("run", Some(t))));
+            all.extend(hosts.iter().flat_map(|h| one.mentions(h)).map(|name| ("connect", Some(name))));
+            all.extend(one.inside().iter().chain(&one.texts()).map(|t| shell::plain(t)).filter(|t| t != line.trim()).map(|t| ("run", Some(t))));
+            all.extend(runs.iter().any(|p| one.may_be(p)).then_some(("run", None)));
         }
+        // In a loop, the last command comes before the first one.
+        all.extend(if read.again { all.clone() } else { Vec::new() });
         // What isn't understood can be anything.
         all.extend(["read", "write", "connect", "run"].into_iter().filter(|_| read.lost || every.len() > MANY).map(|effect| (effect, None)));
         all
     }
 
-    /// What a word of a command can name in this folder. The shell fills in `~`, `{a,b}` and `*`. If that is too much, the folder with all of it.
+    /// What a word of a command can name in this folder. The shell fills in `~` and `*`. If that is too much, the folder with all of it.
     fn files(&self, folder: &Path, word: &str) -> Result<Vec<PathBuf>, PathBuf> {
-        let signs = ['*', '?', '[', '{'];
-        let whole = || self.at(folder.join(filled(word))).components().take_while(|c| !c.as_os_str().to_string_lossy().contains(signs)).collect::<PathBuf>();
-        // A long text in quotes can look like `{a,b}` and is none.
-        let all = if word.contains(['"', ':', ' ']) { vec![word.to_string()] } else { shell::braces(word).ok_or_else(whole)? };
-        let mut out = Vec::new();
-        for path in all.iter().map(|w| self.at(folder.join(filled(w)))) {
-            if word.contains(signs) {
-                out.extend(expanded(&path));
-            }
-            out.push(path);
+        let path = self.at(folder.join(shell::plain(&filled(word))));
+        if !word.contains(SIGNS) {
+            return Ok(vec![path]);
         }
-        if out.len() > FILES { Err(whole()) } else { Ok(out) }
+        let whole: PathBuf = path.components().take_while(|c| !c.as_os_str().to_string_lossy().contains(SIGNS)).collect();
+        match expanded(&path) {
+            None if whole.is_dir() => Err(whole),
+            found => Ok(found.into_iter().flatten().chain([path]).collect()),
+        }
     }
 
     /// Does a variable hide which file of the project this word names?
@@ -396,7 +422,7 @@ impl<'a> Moment<'a> {
             let found = match path.metadata() {
                 Ok(m) if m.is_dir() => format!("{}/*", self.seen(&path)),
                 Ok(_) => self.seen(&path),
-                Err(_) if (new || path.to_string_lossy().contains(['*', '?'])) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
+                Err(_) if (new || path.to_string_lossy().contains(SIGNS)) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
                 Err(_) => continue,
             };
             if !found.starts_with("../") && !found.starts_with("/*") {
@@ -539,24 +565,33 @@ fn patched(patch: &str) -> Vec<String> {
 /// A word of a command with the two folders that everybody knows.
 fn filled(word: &str) -> String {
     let home = std::env::var("HOME").unwrap_or_default();
-    let known = [("~/", home.as_str()), ("$HOME/", &home), ("${HOME}/", &home), ("$PWD/", "."), ("${PWD}/", ".")];
-    known.iter().find_map(|(name, folder)| Some(format!("{folder}/{}", word.strip_prefix(name)?))).unwrap_or(word.into())
+    let known = [("~", home.as_str()), ("$HOME", &home), ("${HOME}", &home), ("$PWD", "."), ("${PWD}", ".")];
+    known.iter().find_map(|(name, folder)| word.strip_prefix(name).filter(|rest| rest.is_empty() || rest.starts_with('/')).map(|rest| format!("{folder}{rest}"))).unwrap_or(word.into())
 }
 
-/// The files that are there for a path with `*`. As in the shell, a name with a dot at its start has to be written with it.
-fn expanded(path: &Path) -> Vec<PathBuf> {
+/// The files that are there for a path with `*`, or none if there are too many. As in the shell, a name with a dot at its start has to be written with it.
+fn expanded(path: &Path) -> Option<Vec<PathBuf>> {
     let mut all = vec![PathBuf::new()];
     for part in path.components() {
         let name = part.as_os_str().to_string_lossy();
-        if name.contains(['*', '?', '[']) {
+        // In some shells it goes through all folders.
+        if name.contains("**") {
+            return None;
+        }
+        if name.contains(SIGNS) {
+            // Each shell reads `[^a]` and `[[:alpha:]]` in its own way, so it counts as `*`.
+            let name = name.split_once('[').map_or(name.to_string(), |(before, _)| format!("{before}*"));
             let inside = all.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path());
             let fit = inside.filter(|f| f.file_name().map(|n| n.to_string_lossy()).is_some_and(|n| (name.starts_with('.') || !n.starts_with('.')) && form::fits(&name, &n)));
             all = fit.take(FILES + 1).collect();
         } else {
             all.iter_mut().for_each(|f| f.push(part));
         }
+        if all.len() > FILES {
+            return None;
+        }
     }
-    all
+    Some(all)
 }
 
 /// The name in an address that every program reads in the same way, or none.
