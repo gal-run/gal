@@ -374,6 +374,18 @@ Three of our expectations failed, one held in part, and one is still open: how m
 against 40%. Fewer projects write a ban as text, and slightly more name an owner. The first of these weakens the case for distribution.
 The reports strengthen the case for checking.
 
+### What testing the answers taught us
+
+[015](../015-how-should-a-person-meet-it/) turned the two most frequent problems into a tool and then tested the tool with the real agents. No model is asked.
+A small server on the same computer stands in for it, so every way into a file is tried in every run.
+
+The answers from documentation were wrong in 6 of 30 cases. The most surprising one: Claude Code 2.1.357 doesn't read a project's `AGENTS.md` when a
+`CLAUDE.md` or `CLAUDE.local.md` lies in any folder above the project, and says nothing about it. After the corrections the reading and the test agree in
+all 42 answers. A file closed in both places that [007](../007-the-foundation/) asks for was opened in 0 of 90 tries, and without the lock in 70 of 70.
+
+So a table like ours in section 4 is a start. It has to be tested against the version that somebody has. [016](../016-what-should-it-be-built-with/) gives
+the reason for each technical choice of the tool, with the measurements behind it.
+
 ## 12. Limits and implications
 
 The strongest challenge comes from outside the table. [Review of 007](../007-the-foundation/) identified
@@ -386,10 +398,9 @@ For the project owner, the useful migration report lists each effect, when it ap
 decisions can change it, which routes are covered and which remain open. If the destination cannot account
 for a route, it can still report successful delivery of the instruction. It must leave the control unresolved.
 
-We built that report into [GAL](../../../products/gal/), our open-source tool. `gal scan` reads a project and says,
-for each instruction file, rule and hook, how many other agents take it as it is and whether a deny holds when
-someone else adds a rule. It repeats what the documentation says and what we measured. It does not test the agent on the
-reader's computer.
+We built that report into [GAL](../../../products/gal/), our open-source tool. `gal scan` reads a project and answers two
+questions for each agent: does it arrive, and does it hold? `gal lock` closes a file, and `gal try` tests both on the
+reader's computer, with the agents that are there.
 
 ## Reproduction and references
 

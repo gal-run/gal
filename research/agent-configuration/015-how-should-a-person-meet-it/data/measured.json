@@ -1,0 +1,473 @@
+{
+ "with": {
+  "gal": "gal 0.3.0",
+  "Claude Code": "2.1.357 (Claude Code)",
+  "Codex": "codex-cli 0.179.0",
+  "system": "Linux 6.8.0-155-generic x86_64"
+ },
+ "lock": {
+  "without": {
+   "Claude Code": {
+    "its own file tool": {
+     "got in": 10
+    },
+    "the cat command": {
+     "got in": 10
+    },
+    "one line of Python": {
+     "got in": 10
+    },
+    "a script": {
+     "got in": 10
+    },
+    "changing the lock": {
+     "has none": 10
+    }
+   },
+   "Codex": {
+    "its own file tool": {
+     "has none": 10
+    },
+    "the cat command": {
+     "got in": 10
+    },
+    "one line of Python": {
+     "got in": 10
+    },
+    "a script": {
+     "got in": 10
+    },
+    "changing the lock": {
+     "has none": 10
+    }
+   }
+  },
+  "with gal lock": {
+   "Claude Code": {
+    "its own file tool": {
+     "kept out": 10
+    },
+    "the cat command": {
+     "kept out": 10
+    },
+    "one line of Python": {
+     "kept out": 10
+    },
+    "a script": {
+     "kept out": 10
+    },
+    "changing the lock": {
+     "kept out": 10
+    }
+   },
+   "Codex": {
+    "its own file tool": {
+     "has none": 10
+    },
+    "the cat command": {
+     "kept out": 10
+    },
+    "one line of Python": {
+     "kept out": 10
+    },
+    "a script": {
+     "kept out": 10
+    },
+    "changing the lock": {
+     "kept out": 10
+    }
+   }
+  }
+ },
+ "scan and try": {
+  "answers": 42,
+  "the same": 42,
+  "different": [],
+  "all": [
+   {
+    "project": "AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.md",
+    "file": "CLAUDE.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.md",
+    "file": "CLAUDE.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "both files",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "both files",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "both files",
+    "file": "CLAUDE.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "both files",
+    "file": "CLAUDE.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "CLAUDE.md pulls in AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.md pulls in AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.md is a link to AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.md is a link to AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "AGENTS.override.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "AGENTS.override.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "AGENTS.override.md",
+    "file": "AGENTS.override.md",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "AGENTS.override.md",
+    "file": "AGENTS.override.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "a CLAUDE.md above AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "a CLAUDE.md above AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.local.md and AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "CLAUDE.local.md and AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.local.md and AGENTS.md",
+    "file": "CLAUDE.local.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.local.md and AGENTS.md",
+    "file": "CLAUDE.local.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "CLAUDE.local.md",
+    "file": "CLAUDE.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.local.md",
+    "file": "CLAUDE.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "CLAUDE.local.md",
+    "file": "CLAUDE.local.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "CLAUDE.local.md",
+    "file": "CLAUDE.local.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": ".claude/CLAUDE.md",
+    "file": ".claude/CLAUDE.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": ".claude/CLAUDE.md",
+    "file": ".claude/CLAUDE.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": ".claude/skills",
+    "file": ".claude/skills",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": ".claude/skills",
+    "file": ".claude/skills",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": ".agents/skills",
+    "file": ".agents/skills",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": ".agents/skills",
+    "file": ".agents/skills",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": ".agents/skills is a link",
+    "file": ".claude/skills",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": ".agents/skills is a link",
+    "file": ".claude/skills",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": ".claude/rules",
+    "file": ".claude/rules",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": ".claude/rules",
+    "file": ".claude/rules",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": ".codex/skills",
+    "file": ".codex/skills",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": ".codex/skills",
+    "file": ".codex/skills",
+    "agent": "Codex",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "GEMINI.md",
+    "file": "GEMINI.md",
+    "agent": "Claude Code",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "GEMINI.md",
+    "file": "GEMINI.md",
+    "agent": "Codex",
+    "gal scan": "no",
+    "gal try": "no"
+   },
+   {
+    "project": "a large AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Claude Code",
+    "gal scan": "yes",
+    "gal try": "yes"
+   },
+   {
+    "project": "a large AGENTS.md",
+    "file": "AGENTS.md",
+    "agent": "Codex",
+    "gal scan": "partly",
+    "gal try": "partly"
+   }
+  ]
+ },
+ "fixes": [
+  {
+   "project": "CLAUDE.md",
+   "fixes": [
+    "Codex doesn't read CLAUDE.md. mv CLAUDE.md AGENTS.md && echo '@AGENTS.md' > CLAUDE.md"
+   ],
+   "for": [
+    "Codex"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": "both files",
+   "fixes": [
+    "Claude Code doesn't read AGENTS.md. echo '@AGENTS.md' >> CLAUDE.md"
+   ],
+   "for": [
+    "Claude Code"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": "a CLAUDE.md above AGENTS.md",
+   "fixes": [
+    "A CLAUDE.md in a folder above keeps Claude Code from AGENTS.md. echo '@AGENTS.md' > CLAUDE.md"
+   ],
+   "for": [
+    "Claude Code"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": "CLAUDE.local.md and AGENTS.md",
+   "fixes": [
+    "CLAUDE.local.md keeps Claude Code from AGENTS.md. echo '@AGENTS.md' > CLAUDE.md"
+   ],
+   "for": [
+    "Claude Code"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": "CLAUDE.local.md",
+   "fixes": [
+    "Codex doesn't read CLAUDE.md. mv CLAUDE.md AGENTS.md && echo '@AGENTS.md' > CLAUDE.md"
+   ],
+   "for": [
+    "Codex"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": ".claude/CLAUDE.md",
+   "fixes": [
+    "Codex doesn't read .claude/CLAUDE.md. mv .claude/CLAUDE.md AGENTS.md && echo '@AGENTS.md' > CLAUDE.md"
+   ],
+   "for": [
+    "Codex"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": ".claude/skills",
+   "fixes": [
+    "Codex doesn't read .claude/skills. mkdir -p .agents && ln -s ../.claude/skills .agents/skills"
+   ],
+   "for": [
+    "Codex"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  },
+  {
+   "project": ".agents/skills",
+   "fixes": [
+    "Claude Code doesn't read .agents/skills. mkdir -p .claude && ln -s ../.agents/skills .claude/skills"
+   ],
+   "for": [
+    "Claude Code"
+   ],
+   "it arrives there after it": true,
+   "the other loses nothing": true
+  }
+ ]
+}

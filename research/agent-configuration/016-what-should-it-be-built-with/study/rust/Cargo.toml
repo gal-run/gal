@@ -1,0 +1,15 @@
+[package]
+name = "small"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+# The two readers that the gal command uses, in the same versions.
+[dependencies]
+serde_json = "1"
+toml = { version = "0.9", default-features = false, features = ["parse", "serde"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true

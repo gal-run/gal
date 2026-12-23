@@ -1,0 +1,22 @@
+{
+ "Rust": {
+  "x86_64-unknown-linux-musl": "built",
+  "aarch64-unknown-linux-musl": "built",
+  "x86_64-apple-darwin": "not built",
+  "aarch64-apple-darwin": "not built",
+  "x86_64-pc-windows-gnu": "not built"
+ },
+ "Go": {
+  "linux/amd64": "built",
+  "linux/arm64": "built",
+  "darwin/amd64": "built",
+  "darwin/arm64": "built",
+  "windows/amd64": "built"
+ },
+ "Python": {
+  "this-system": "built"
+ },
+ "JavaScript": {
+  "this-system": "built"
+ }
+}

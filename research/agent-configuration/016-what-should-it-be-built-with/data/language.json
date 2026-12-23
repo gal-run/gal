@@ -1,0 +1,121 @@
+{
+ "runs": 100,
+ "files": {
+  "5,000 files": 5002,
+  "10 files": 12
+ },
+ "milliseconds": {
+  "Rust": {
+   "5,000 files": {
+    "half": 6.9,
+    "95 of 100": 8.7
+   },
+   "10 files": {
+    "half": 0.9,
+    "95 of 100": 1.2
+   }
+  },
+  "Go": {
+   "5,000 files": {
+    "half": 10.1,
+    "95 of 100": 12.1
+   },
+   "10 files": {
+    "half": 1.7,
+    "95 of 100": 2.3
+   }
+  },
+  "Python": {
+   "5,000 files": {
+    "half": 30.8,
+    "95 of 100": 35.9
+   },
+   "10 files": {
+    "half": 20.0,
+    "95 of 100": 22.5
+   }
+  },
+  "JavaScript": {
+   "5,000 files": {
+    "half": 38.2,
+    "95 of 100": 42.9
+   },
+   "10 files": {
+    "half": 24.5,
+    "95 of 100": 27.7
+   }
+  },
+  "the gal command (Rust)": {
+   "5,000 files": {
+    "half": 25.9,
+    "95 of 100": 28.5
+   },
+   "10 files": {
+    "half": 1.9,
+    "95 of 100": 2.3
+   }
+  }
+ },
+ "damaged settings files": {
+  "json": 1000,
+  "toml": 1000,
+  "really broken": 1346,
+  "Rust": {
+   "answers": 2000,
+   "said fine and it isn't": 0,
+   "said broken and it is fine": 0
+  },
+  "Go": {
+   "answers": 2000,
+   "said fine and it isn't": 0,
+   "said broken and it is fine": 0
+  },
+  "Python": {
+   "answers": 2000,
+   "said fine and it isn't": 0,
+   "said broken and it is fine": 1
+  },
+  "JavaScript": {
+   "answers": 2000,
+   "said fine and it isn't": 0,
+   "said broken and it is fine": 1
+  },
+  "the gal command (Rust)": {
+   "crashes": 0,
+   "said fine and it isn't": 0,
+   "said broken and it is fine": 0
+  }
+ },
+ "examples": {
+  "Rust": {
+   "said fine and it isn't": [],
+   "said broken and it is fine": []
+  },
+  "Go": {
+   "said fine and it isn't": [],
+   "said broken and it is fine": []
+  },
+  "Python": {
+   "said fine and it isn't": [],
+   "said broken and it is fine": [
+    "p1449/c.toml"
+   ]
+  },
+  "JavaScript": {
+   "said fine and it isn't": [],
+   "said broken and it is fine": [
+    "p1449/c.toml"
+   ]
+  },
+  "the gal command (Rust)": {
+   "said fine and it isn't": [],
+   "said broken and it is fine": []
+  }
+ },
+ "lines": {
+  "Rust": 57,
+  "Go": 84,
+  "Python": 44,
+  "JavaScript": 34
+ }
+}

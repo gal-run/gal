@@ -1,0 +1,35 @@
+{
+ "the service keeps a report with a script in its names": 204,
+ "the web app (Next.js)": {
+  "bytes as sent": {
+   "the page": 7280,
+   "scripts": 109309,
+   "style": 1625,
+   "pictures and fonts": 549
+  },
+  "kB in all": 118.8,
+  "200 requests, milliseconds": {
+   "half": 7.1,
+   "95 of 100": 11.5
+  },
+  "memory at most, MB": 368,
+  "title of the page with a script in its names": "Project | GAL",
+  "the script is shown as text": true,
+  "packages by others": 16
+ },
+ "a template (Go)": {
+  "bytes as sent": {
+   "the page": 4824,
+   "style": 5613
+  },
+  "kB in all": 10.4,
+  "200 requests, milliseconds": {
+   "half": 2.2,
+   "95 of 100": 2.8
+  },
+  "memory at most, MB": 17,
+  "title of the page with a script in its names": "Project | GAL",
+  "the script is shown as text": true,
+  "packages by others": 0
+ }
+}

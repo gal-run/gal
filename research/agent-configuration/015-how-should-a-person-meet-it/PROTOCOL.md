@@ -49,6 +49,15 @@ Each is checked by a test, on three made-up projects: a small one, one with a fa
 five runs of `gal try` for each agent, on one Linux computer, nothing gets in with the lock, and Python and a script get in without it. A run in which the agent doesn't try a way counts
 as not tried, not as a pass.
 
+## Amendments, before anything was measured (23 December 2026)
+
+1. **No model is asked.** `gal try` runs Claude Code as it is, with a small server on the same computer in the model's place, which asks for one tool call after the other. For Codex
+it uses Codex's own `sandbox` command. A first look had shown why: asked to open the decoy, a model declined, and that hides whether the lock holds. So every way is tried in every run.
+2. **`gal try` without a path tests what arrives.** `gal scan` answers from the agents' documentation. Loading is the most frequent problem in 014, so it deserves a test and not only a
+reading: in a copy, every file gets a made-up word, and the test looks for the words in what the agent would send to its model. *Expected:* on one Linux computer, the answers of
+`gal scan` and `gal try` agree for Claude Code and Codex on every file that both cover. Every difference is reported and the scan is corrected.
+3. **Every fix that `gal scan` suggests is applied once in a test**, and the same test then finds the word in both agents.
+
 ## What this can't show
 
 Whether people find it simple. The rules can be passed by a bad design. The founder judges it first, then people who haven't seen it.

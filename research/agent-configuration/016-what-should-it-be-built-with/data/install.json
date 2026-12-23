@@ -1,0 +1,71 @@
+{
+ "Rust": {
+  "MB": 0.6,
+  "runs alone": true,
+  "5,000 files": {
+   "half": 6.3,
+   "95 of 100": 9.4
+  },
+  "10 files": {
+   "half": 0.8,
+   "95 of 100": 1.0
+  },
+  "packages by others": 11,
+  "lines of code": 56
+ },
+ "Go": {
+  "MB": 2.4,
+  "runs alone": true,
+  "5,000 files": {
+   "half": 10.0,
+   "95 of 100": 12.3
+  },
+  "10 files": {
+   "half": 1.5,
+   "95 of 100": 1.9
+  },
+  "packages by others": 1,
+  "lines of code": 83
+ },
+ "Python": {
+  "MB": 12.1,
+  "runs alone": true,
+  "5,000 files": {
+   "half": 153.0,
+   "95 of 100": 163.6
+  },
+  "10 files": {
+   "half": 139.3,
+   "95 of 100": 146.0
+  },
+  "packages by others": 0,
+  "lines of code": 43
+ },
+ "JavaScript": {
+  "MB": 126.1,
+  "runs alone": true,
+  "5,000 files": {
+   "half": 31.7,
+   "95 of 100": 37.8
+  },
+  "10 files": {
+   "half": 18.1,
+   "95 of 100": 22.4
+  },
+  "packages by others": 1,
+  "lines of code": 33
+ },
+ "the gal command (Rust)": {
+  "MB": 5.4,
+  "runs alone": true,
+  "5,000 files": {
+   "half": 25.1,
+   "95 of 100": 30.0
+  },
+  "10 files": {
+   "half": 1.4,
+   "95 of 100": 1.8
+  },
+  "packages by others": 73
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "report": "12039 bytes, as gal scan writes it for a made-up project",
+ "requests of each kind": 200,
+ "1,000 projects": {
+  "milliseconds": {
+   "the list": {
+    "one after the other": {
+     "half": 78.0,
+     "95 of 100": 89.9
+    },
+    "16 at once": {
+     "half": 295.5,
+     "95 of 100": 372.7
+    }
+   },
+   "one project": {
+    "one after the other": {
+     "half": 0.4,
+     "95 of 100": 0.5
+    },
+    "16 at once": {
+     "half": 3.5,
+     "95 of 100": 8.3
+    }
+   },
+   "a new report": {
+    "one after the other": {
+     "half": 0.6,
+     "95 of 100": 0.8
+    },
+    "16 at once": {
+     "half": 4.5,
+     "95 of 100": 8.2
+    }
+   }
+  },
+  "the first list after a start": 82.9,
+  "memory at most, MB": 61
+ },
+ "10,000 projects": {
+  "milliseconds": {
+   "the list": {
+    "one after the other": {
+     "half": 823.9,
+     "95 of 100": 962.2
+    },
+    "16 at once": {
+     "half": 1760.4,
+     "95 of 100": 2120.4
+    }
+   },
+   "one project": {
+    "one after the other": {
+     "half": 0.4,
+     "95 of 100": 0.7
+    },
+    "16 at once": {
+     "half": 3.9,
+     "95 of 100": 8.5
+    }
+   },
+   "a new report": {
+    "one after the other": {
+     "half": 0.6,
+     "95 of 100": 0.8
+    },
+    "16 at once": {
+     "half": 5.2,
+     "95 of 100": 10.4
+    }
+   }
+  },
+  "the first list after a start": 1016.3,
+  "memory at most, MB": 157
+ },
+ "hard stops": {
+  "stops": 200,
+  "reports answered with 'kept'": 16100,
+  "projects that can be read": 8,
+  "projects that can't": 0,
+  "the list works after it": true,
+  "files left over": 41
+ }
+}
