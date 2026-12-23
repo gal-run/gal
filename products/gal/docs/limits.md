@@ -6,6 +6,7 @@
 - **A lock keeps an agent out of a file.** It doesn't keep out a person, a program that you start yourself, or a copy of the file somewhere else.
 - **A rule on a command's words can be walked around.** The same thing can be written in another way. Lock the file or the key that the command needs.
 - **Whoever manages your computer can set your rules aside.** One managed setting of Claude Code makes it ignore the rules of every project. The sandbox still keeps commands out, and the agent's own file tool gets in. `gal lock` and `gal scan` say so when they find that setting on the computer. `gal try` also sees it when a server sends it.
+- **An agent in its maker's cloud doesn't see what lies only on your computer.** A lock is a file in the project, so commit it. We haven't tested whether it holds there.
 - **Tested on Linux (x86_64) and on a Mac with Apple silicon.** Not on Windows.
 
 ## Why we built it this way
