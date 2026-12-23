@@ -1,0 +1,75 @@
+{
+ "what": "the web app's colours before this study",
+ "web": {
+  "light": {
+   "contrast": {
+    "ink on paper": 17.31,
+    "ink on raised": 16.14,
+    "muted on paper": 6.07,
+    "muted on raised": 5.67,
+    "link on paper": 5.32,
+    "link on raised": 4.96,
+    "yes on paper": 5.22,
+    "yes on raised": 4.87,
+    "partly on paper": 5.06,
+    "partly on raised": 4.72,
+    "no on paper": 5.09,
+    "no on raised": 4.75,
+    "on-accent on accent": 6.3
+   },
+   "apart": {
+    "normal": [
+     30.0,
+     "partly and no"
+    ],
+    "protanopia": [
+     9.5,
+     "yes and no"
+    ],
+    "deuteranopia": [
+     4.1,
+     "partly and no"
+    ],
+    "tritanopia": [
+     13.6,
+     "partly and no"
+    ]
+   }
+  },
+  "dark": {
+   "contrast": {
+    "ink on paper": 16.34,
+    "ink on raised": 15.04,
+    "muted on paper": 7.04,
+    "muted on raised": 6.48,
+    "link on paper": 10.74,
+    "link on raised": 9.89,
+    "yes on paper": 8.7,
+    "yes on raised": 8.01,
+    "partly on paper": 9.03,
+    "partly on raised": 8.32,
+    "no on paper": 8.23,
+    "no on raised": 7.58,
+    "on-accent on accent": 7.38
+   },
+   "apart": {
+    "normal": [
+     34.6,
+     "partly and no"
+    ],
+    "protanopia": [
+     11.7,
+     "yes and no"
+    ],
+    "deuteranopia": [
+     5.3,
+     "yes and no"
+    ],
+    "tritanopia": [
+     6.7,
+     "partly and no"
+    ]
+   }
+  }
+ }
+}

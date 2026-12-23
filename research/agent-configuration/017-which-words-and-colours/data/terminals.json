@@ -1,0 +1,14 @@
+{
+ "read": "2026-12-23",
+ "note": "The colours a terminal has when nobody changed them. bg and fg, then the plain and the bright red, green, yellow and cyan.",
+ "terminals": [
+  {"name": "Windows Terminal", "from": "https://raw.githubusercontent.com/microsoft/terminal/main/src/cascadia/TerminalSettingsModel/defaults.json", "bg": "#0c0c0c", "fg": "#cccccc", "plain": ["#c50f1f", "#13a10e", "#c19c00", "#3a96dd"], "bright": ["#e74856", "#16c60c", "#f9f1a5", "#61d6d6"]},
+  {"name": "VS Code, dark", "from": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts", "bg": "#181818", "fg": "#cccccc", "plain": ["#cd3131", "#0dbc79", "#e5e510", "#11a8cd"], "bright": ["#f14c4c", "#23d18b", "#f5f543", "#29b8db"]},
+  {"name": "VS Code, light", "from": "https://raw.githubusercontent.com/microsoft/vscode/main/src/vs/workbench/contrib/terminal/common/terminalColorRegistry.ts", "bg": "#f8f8f8", "fg": "#3b3b3b", "plain": ["#cd3131", "#107c10", "#949800", "#0598bc"], "bright": ["#f14c4c", "#14ce14", "#b5ba00", "#29b8db"]},
+  {"name": "GNOME Terminal", "from": "https://raw.githubusercontent.com/GNOME/gnome-terminal/master/src/org.gnome.Terminal.gschema.xml", "bg": "#ffffff", "fg": "#1e1e1e", "plain": ["#c01c28", "#26a269", "#a2734c", "#2aa1b3"], "bright": ["#f66151", "#33d17a", "#e9ad0c", "#33c7de"]},
+  {"name": "xterm, black on white", "from": "https://raw.githubusercontent.com/ThomasDickey/xterm-snapshots/master/XTerm-col.ad", "bg": "#ffffff", "fg": "#000000", "plain": ["#cd0000", "#00cd00", "#cdcd00", "#00cdcd"], "bright": ["#ff0000", "#00ff00", "#ffff00", "#00ffff"]},
+  {"name": "iTerm2, dark", "from": "https://raw.githubusercontent.com/gnachman/iTerm2/master/plists/DefaultBookmark.plist", "bg": "#15191f", "fg": "#dcdcdc", "plain": ["#b43c2a", "#00c200", "#c7c400", "#00c5c7"], "bright": ["#dd7975", "#58e790", "#ece100", "#60fdff"]},
+  {"name": "iTerm2, light", "from": "https://raw.githubusercontent.com/gnachman/iTerm2/master/plists/DefaultBookmark.plist", "bg": "#fafafa", "fg": "#101010", "plain": ["#b43c2a", "#00c200", "#c7c400", "#00c5c7"], "bright": ["#dd7975", "#58e790", "#ece100", "#60fdff"]},
+  {"name": "Terminal on macOS 26.5, dark", "from": "the pixels of our own recording: its default colours are not in a file that we can read", "bg": "#1d1d1d", "fg": "#ffffff", "plain": ["#d5482e", "#41c531", "#b7b52e", "#42c3d2"], "bright": null}
+ ]
+}

@@ -1,0 +1,685 @@
+agent	address	status	read	sha256
+V1 Claude Code	https://code.claude.com/docs/llms-full.txt	200	2026-12-23T14:41:23Z	87a35dc88cf5cbcc774cf7b85d4579de608bd5554b29bf46fd401b337d4632d1
+V2 OpenAI Codex	https://developers.openai.com/codex/llms-full.txt	200	2026-12-23T14:41:24Z	66504fcae054d433ae5a6b21f78c834ac153364243d177d15785f1bffab67aac
+V3 GitHub Copilot	https://docs.github.com/llms.txt	200	2026-12-23T14:41:23Z	c10af0cdb5576f81fd29373cf56ac65608d24c3e4c935c7993d2bba27d56af4e
+V3 GitHub Copilot	https://docs.github.com/en/copilot/reference/customization-cheat-sheet	200	2026-12-23T14:41:24Z	63a5abc7e4b5db1c2a7a7979d4bc03c1f231bd231adc382a8466bb2a61523136
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/extend-copilot-chat-with-mcp	200	2026-12-23T14:41:24Z	edfae522854c3c5241b31e2f51820e2742f73e12bf4008849e217992363cfe95
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/copilot-in-your-ide/copilot-for-common-tasks/use-the-github-mcp-server	200	2026-12-23T14:41:40Z	d1f9f7bb83f1fb11854595e2bf040eeee35a88b5d12844e1150a571128a7e3d4
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/provide-context/use-mcp-in-your-ide/set-up-the-github-mcp-server	200	2026-12-23T14:41:33Z	a8900a8f2fa0c419580c112328b43e6d153e76880fc9c3dc4d4a3767e76a8a76
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/use-copilot-agents/cloud-agent/create-custom-agents-in-your-ide	200	2026-12-23T14:41:33Z	abd43aec52bf3c9c0bf103dc1b2491a3d5e005ca6172f75bee0eedbe8956df88
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/models/auto-model-selection	200	2026-12-23T14:41:33Z	1d73c3c8545fbc9fd8dc509181a226ab3909ce0c7371e2d9aa5e2768486618ae
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/manage-your-account/manage-policies	200	2026-12-23T14:41:33Z	3aad7cb3994702bdbe0184e979e4ac82933f2014295472f226b2894d456d1251
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/set-up/install-copilot-extension	200	2026-12-23T14:41:34Z	8f0889845490ec2d388a6f119347bc34510e41f50b3ab71e122c8481088cf25c
+V3 GitHub Copilot	https://docs.github.com/en/copilot/how-tos/use-copilot-agents/request-a-code-review/use-code-review	200	2026-12-23T14:41:34Z	7da432508d228ea38e1e6851c6520e14e9426fe6199b69b7ea1379d5166bac68
+V3 GitHub Copilot	https://docs.github.com/en/copilot/reference/ai-models/supported-models	200	2026-12-23T14:41:34Z	cc7497f094a92de9f783bc8200fdced8ad5969d395eea12c9ddaf20dd2a79960
+V3 GitHub Copilot	https://docs.github.com/en/copilot/reference/copilot-billing/models-and-pricing	200	2026-12-23T14:41:34Z	16da3bead082a55bd4727c3cf6c7761f2529f2d0e9578fd51993b8666e5cf970
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-github-copilot-agents	200	2026-12-23T14:41:35Z	23f3007424b2fb7c658a1997b0f6fa69175c053131b9c513ededf40f158ff08f
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/about-third-party-coding-agents	200	2026-12-23T14:41:35Z	2a5e3c5b53178f6ce4fc6bceec5359a57ea1895b618aa83c1bc37877340a5464
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/about-agents/agent-apps	200	2026-12-23T14:41:35Z	89fd5574ea283b9aa56700168e0828ee0863e285a1cba48c33c5c8c59c40860d
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/ai-tools	200	2026-12-23T14:41:35Z	279b9bb175d7640e755b1f9f7b43b6cb9e5a667d7b6819b8b4306fec3e018e2e
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/agent-management	200	2026-12-23T14:41:35Z	48f12c1d97b6ccb26556c13cc2e84e7f9a1d90dbf52377dcae6286e4b4a2d5fa
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/about-copilot-integrations	200	2026-12-23T14:41:36Z	1cb18051204f2d12c4703f3fe862c284d925a98cc19e7e957f85b1ba91a59931
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/delegating-and-parallelizing-work-with-agents	200	2026-12-23T14:41:36Z	e5c63317005f40a6fd7300c9c510e892eeeff4e4fc4e745ded46cc46f6e7ecd6
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/getting-a-second-opinion	200	2026-12-23T14:41:36Z	71212c8b87007ed1dff701b412ef94b9e905a93e1df173289e181059e84020fe
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/choosing-and-delegating-agent-work/researching-with-agents	200	2026-12-23T14:41:36Z	15677d7191cc907e6f4253ac87b4d75ae7494a7188231021be99c929d186577a
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/code-review	200	2026-12-23T14:41:37Z	c1cfaf5b689eeca4ffa89893702a91de0e42b18675f584be378533ca55dda58f
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automations	200	2026-12-23T14:41:37Z	876bfcfb4aad1f56750c1a7a5fa1f306e29ace569ce25a4b2bd75646fa24c7ff
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-automation-rationale-and-approvals	200	2026-12-23T14:41:37Z	a2433a1a47ba4680b6fcb915bb8cc4393b7647fc1b827f8d3644a3da8c4bd533
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/dynamic-workflows	200	2026-12-23T14:41:38Z	14f066013f85d7a5d2a33bd97376e60773a58d3cc202e56d7dec9ccd101ea6f5
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-github-agentic-workflows	200	2026-12-23T14:41:38Z	c963e065362976c879bbec9f486e4bb18937f002aa6248828e4daea705ea079b
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/copilot-cli-in-github-actions	200	2026-12-23T14:41:38Z	e98456bba1eff9fefc0e05157ccd874a0f88ede5a74f0913c9e4d5f66383f4c9
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/about-remote-control	200	2026-12-23T14:41:38Z	e1c0a16f6244634d29eea165c8f875d6c778a79b1db698be89fe91f394980ecc
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/autopilot	200	2026-12-23T14:41:38Z	854ccf7692374a2b9f1834968d5e2a012dc8df411dfb84d1e1190ba738903a6d
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/tool-search	200	2026-12-23T14:41:39Z	1fa0c54f8b77ebd37ab7ea86679f98a4b0d11a21c415ae546d87a4f5febd3854
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/browser-use	200	2026-12-23T14:41:24Z	8ac1f81e8366c2de54b66f039943e75c0da24726ba5e1d482665ab610dde835b
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/computer-use	200	2026-12-23T14:41:39Z	7c4bca0142d6b998fa6880bafa071175a72c02f47735288333e8fb07253cea5b
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/agent-capabilities/agent-powered-workflows-and-operations/image-generation	200	2026-12-23T14:41:39Z	fc4edc5c504c4e617ffae03e23f9203a5ad956a7a8a5ef992bec6491f65d25ae
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-engineering	200	2026-12-23T14:41:25Z	b5477f5b244d692b1ac360eac3b1a10e269968eb3a405f4e9b86a9a6b812055f
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/context-management	200	2026-12-23T14:41:25Z	d1815d63f45df8f2d1767f9b37dd29e3cc2cd4d459cec14fe35c895b0655f2a3
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/custom-instructions	200	2026-12-23T14:41:25Z	0ff789b4bb6a0a380abae8ff793620d6a546a517cb6ffa02cc9fe75991011f71
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-memory	200	2026-12-23T14:41:26Z	3a73376b381980fd7002a90f8d9cfbb3a51b6ed9fe47168a2689c854e682264f
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/copilot-dreaming	200	2026-12-23T14:41:26Z	a4ed94f6b58ddeb10db7f54fc51f9af68a083953592883e51d49e19429aa0f7a
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/prompt-files	200	2026-12-23T14:41:26Z	b9f3fa980fe69c8dcffc4deeb671a358163b2da51f6f95a98a824dfda12b97ce
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/programmatic-tool-calling	200	2026-12-23T14:41:27Z	546479740423fd910993c6089b040f556d3110a5e7e01a381f5c5568b9238a79
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/repository-indexing	200	2026-12-23T14:41:27Z	f16e8c6bc04328be8c89b9dfc3363a11bb701d357c1442a99de62e65c34cbe83
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/prompting-and-context/spaces	200	2026-12-23T14:41:27Z	fb2851774bdfe928f2522f39af936fc022ea7aaa8c0c30593f01b4741eb73f53
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/comparing-customizations	200	2026-12-23T14:41:28Z	65fbd221a4abfe0862e519535bdb98cdfc8397a8e72e5c65c4db9196d9d1d46c
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/agent-skills	200	2026-12-23T14:41:27Z	a2ad8e8b1a29c4c55a67c2b627548d77f06c43ee85943fdd67f2480baf25d623
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/allowing-safe-commands	200	2026-12-23T14:41:28Z	d7ffe73466ea0cab07bb599dd7251d18ca9840471fe3a702db1813ac37da460a
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/custom-agents	200	2026-12-23T14:41:28Z	a4801085e456e09ddaaa0b88997d960814eae3a107cac2e22b50d843cbc94b9f
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/mcp	200	2026-12-23T14:41:28Z	78d54dd72b82047b998a5615f7572bfdebb98c6abc9c6c58cf89b3494141c09b
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/copilot-connectors	200	2026-12-23T14:41:29Z	f0d37e1c1403170e9aa7d63656ef7737382b51ea4884a8adff80e8c81938487d
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/hooks	200	2026-12-23T14:41:29Z	120204d6eb835a7ea3a170a0f76b502744e0553e288e8410c9a28ffab739f04b
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/extensions	200	2026-12-23T14:41:29Z	f3e9dcd8be987380954036a172fc2ac7e7ca0fc553fe86bf87d235dabef2cfdf
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/plugins	200	2026-12-23T14:41:29Z	04f6b73e04ce3488700187a08e3531640d82a77824c3914e78d1b57dd4696eea
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/customizations/lsp-servers	200	2026-12-23T14:41:29Z	34dad01cabbda42bf0d57cb3a62a01dd7515024d7e06b2b0beb097d8b0ea5a58
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/models/overview	200	2026-12-23T14:41:29Z	00471fab86e0a383865324e862c8ee4f6c818ddd48a46d232ab7cd5eaecd1e79
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/models/copilot-fusion	200	2026-12-23T14:41:30Z	7c2727fc39249b9260ab064c6c0f87caa493aa56730a2b1f365e36d3ca32d432
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/models/bring-your-own-key	200	2026-12-23T14:41:30Z	dfa4a403b2815afe45ea05b0d24a0ce0ad6dd7a1d9f080c95f9432af94f6a517
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/models/utility-models	200	2026-12-23T14:41:30Z	3fd3aed08410d99877db17b998de4c86844ed123f85973ec5f661e3e03e764ad
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/models/fallback-and-lts-models	200	2026-12-23T14:41:31Z	2e5385de10b5546f10226594e208cd23e6a1356e69a513715b2b35d2c169e607
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/content-exclusion	200	2026-12-23T14:41:31Z	b31ac78bd5bd90f2918dc29f3f5adda1ce4c2586c859e5389d0d6d20a271f021
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/session-data	200	2026-12-23T14:41:31Z	ada84342cfdb71417a398e2a63828105e716aa935be0eff38f3a20de6aab67f7
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-and-local-sandboxes	200	2026-12-23T14:41:32Z	ee9b12160d38237f5e5c93a6c90d32ad3dd335771ea8ec75d3f855c23df78713
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/understanding-local-sandboxing	200	2026-12-23T14:41:32Z	a9153de42a7b4a98b9a821f94fd30675d3cfdc959944f4b558b6fbedb850751e
+V3 GitHub Copilot	https://docs.github.com/en/copilot/concepts/security-governance-and-network-settings/about-cloud-sandboxes	200	2026-12-23T14:41:32Z	7b0c5472cd283f0e9908bd013e3b015de7cb63424ee4eb744d6cf93a5850ee01
+V4 VS Code	https://code.visualstudio.com/llms.txt	200	2026-12-23T14:41:32Z	f9d23b5936a448f09d0dd766addec9d1235b4e0644d632de681e13b4cf279dfb
+V4 VS Code	https://code.visualstudio.com/docs/agents/quickstart.md	200	2026-12-23T14:41:32Z	0e12fd5801c503bc8a9219941d692055cac8921d3662206d002dbd385bb8906b
+V4 VS Code	https://code.visualstudio.com/docs/agents/overview.md	200	2026-12-23T14:41:32Z	6d24883757378bd3cf7786c7c066ed4462b6ea4c4c04a6884e52622f598c1c58
+V4 VS Code	https://code.visualstudio.com/docs/agents/agents-tutorial.md	200	2026-12-23T14:41:32Z	7f2e791543261c52e8e62979c6e071cf7d0823f9d58f118c50b4ae981e33a6ab
+V4 VS Code	https://code.visualstudio.com/docs/agents/best-practices.md	200	2026-12-23T14:41:32Z	536de0323051aa4ce0499d4af7c3f3d77d7f655dcd3b27432e1dde0e36ef5f86
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/overview.md	200	2026-12-23T14:41:35Z	7141bc901e9a3f4e28b3da7bdb46b32013e0420b33082d33a1686cbf863a5461
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/prompt-examples.md	200	2026-12-23T14:41:33Z	ecd90e9b0fdaf342b6fa920710481c2c8478b10ffa08acaa6b733b4566f05e0b
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/explore-a-codebase.md	200	2026-12-23T14:41:33Z	6c0c7e380097ef94abd51a9723a2cf91a0d059b309e1ba89b40ee79a6a818549
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/fix-a-bug-with-agents.md	200	2026-12-23T14:41:34Z	499f1c0c6f326bc57dde82574e599b93f30b5ab9943c243ddacd323a4065e4ea
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/add-a-feature.md	200	2026-12-23T14:41:52Z	dd4947b94b6ff2ba4841530a2c56d3a9f8979f9ff9c3527a777a9d63d315262a
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/refactor-safely.md	200	2026-12-23T14:41:33Z	17ba992608704f3e7762aeacf6172694b1694811e5794ef1ccecadbe8ac5216f
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/review-pull-request.md	200	2026-12-23T14:41:54Z	484636fb9bf4cf834a02c7915d3e8e07d6c65be9c17b583f7915a302a537a2f0
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/notebooks-with-ai.md	200	2026-12-23T14:41:52Z	fbfa6f47f1e65d4d1fe5e52f11eca37c7f42c71a11ed7d73c8af2b3ac0c08e0a
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/test-code-with-ai.md	200	2026-12-23T14:41:33Z	53ad2e7f538c5a5dbae273c8b7ee65dee4e82f81b7854323cf843d5119b69352
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/test-driven-development-guide.md	200	2026-12-23T14:41:53Z	04d9df262f0b485ff4fa08c6a42ea0d8dad85537122379b489b3b65dadf5ae52
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/browser-agent-testing-guide.md	200	2026-12-23T14:41:34Z	0c3081643d8258fbadb7d811df5af5aef9b47a28d7e490449bffa1681cbf1958
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/customize-copilot-guide.md	200	2026-12-23T14:41:45Z	4d1cf245a0c8c69938ea4cdbb5d498afcf35531542611ff5035fe70a1690df4c
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/context-engineering-guide.md	200	2026-12-23T14:41:45Z	b48bb4b0b9ff074a10d6843a6a89778b4443ac52aa8353338e86faa38d502b02
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/delegate-two-tasks.md	HTTP Error 404: Not Found		
+V4 VS Code	https://code.visualstudio.com/docs/agents/cloud-continuity-tutorial.md	200	2026-12-23T14:41:46Z	fcd9d63cf46aa30913b7712cfa693fe18749a14c380e3604d4a71b8c920ad689
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/choose-a-model.md	200	2026-12-23T14:41:36Z	500f0dfd08c2eadd6325aa7a5604c030f12eb98550987cb1618ced97007df8b2
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/get-agent-back-on-track.md	200	2026-12-23T14:41:36Z	b6156992b3b2423f1995858463ee22c9a27ba4dc48a0f19b76f309fa7259bdb2
+V4 VS Code	https://code.visualstudio.com/docs/agents/guides/optimize-usage.md	200	2026-12-23T14:41:52Z	79d4ce691f84ebbf2ba66cb42964a3512a37d0995537e289da5e941e197bbb52
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/chat-view.md	200	2026-12-23T14:41:53Z	a6b7407731cf432bc1fbf3a34e81c89893fe61010da5a6ad9029722adaefcba2
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/agents-window.md	200	2026-12-23T14:41:52Z	afe8673b4b260f3766801850367c1fdd254976a33faf84c3c41948696cdcb28a
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/agents-window-configuration.md	200	2026-12-23T14:41:36Z	62e21ce8c53727fedfcf024b521e0f3eebd2486f53d829ef12d7a04d874f0131
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/review-code-edits.md	200	2026-12-23T14:41:53Z	06462f6619aa2ed153db414b26eb3409abf23ed7924e44b188881dc4bbd29cc9
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/worktrees.md	200	2026-12-23T14:41:53Z	81d369544a416996e554e520a8624455cceb71cab73a615b1b6ef016abd86eaa
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/dev-containers.md	200	2026-12-23T14:41:53Z	17ee4e7aacad87f7cb9b1271de8fc105da644d8231f464ea501ae29325ed8914
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/canvases.md	200	2026-12-23T14:41:53Z	ee22c5a47ca23f7e46708a32f63de0051bdf55b731ef21b74f75364c218899aa
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/planning.md	200	2026-12-23T14:41:54Z	68ce4dab267f1e7248d6a9d53134270fe6d0056790653a26eeb4f1ef63f35a9d
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/tools.md	200	2026-12-23T14:41:36Z	d42bdf035c10e9589250dff9a2193d1a79e688400d1773c438e3448acb2a426f
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/browser-tools.md	200	2026-12-23T14:41:41Z	02cf6e3c8e8b8eabfd401e159922c5fdfa63c75f0774eed54b4bffa6913abbdd
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/subagents.md	200	2026-12-23T14:41:41Z	123cc44c27ac986129fac0f778fd14984077d338390c7617aaffb9303dfee245
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/automations.md	200	2026-12-23T14:41:47Z	bb5eaf89c8a34f3c74416eff1bb14845fe4edb751f27376a33540231db892a7b
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/sessions/manage-sessions.md	200	2026-12-23T14:41:37Z	96f21f3e2b12dc2713cf685f1951234a23d601da99ba772128d91e3d23cba015
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/sessions/organize-sessions.md	200	2026-12-23T14:41:41Z	9b79f936db0bd0b6573d0af9af5f6b5d78e970e9558eaaee037a8decda37af29
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/sessions/session-history.md	200	2026-12-23T14:41:47Z	2899a9636f4762e5f961811541198f5256a9d14f0c5ef616f410b826c0320e72
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/memory.md	200	2026-12-23T14:41:47Z	23c28b230f75b1de6a8f378573da07a56e0c64c4158dd7d4bc266bbd9813e70f
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/artifacts.md	200	2026-12-23T14:41:48Z	f4478c6eb47352e2ab0888ed73ab714d801bf0783a9ade16b8712b04507982b9
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/approvals.md	200	2026-12-23T14:41:47Z	5b94dd42e0c99cd9039e68797b45522b2d658b86ad1d7cd11f96111f6afcfcfa
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/agent-sandboxing.md	200	2026-12-23T14:41:48Z	d3ec0fa32de05e10cf6df0bf4ba44faf26319f38067e7b7cc6c2b4cef2343763
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/security.md	200	2026-12-23T14:41:50Z	52c8c351020bb5f40fc28cbc268768b0c0aeaf53fc87ca6233bec9d7927c3475
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/language-models.md	200	2026-12-23T14:41:49Z	2d2f02a1fd3a41b3ed65b2da6af63a2b67801266b36875a17e53d0a3dee6d864
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/automatic-model-selection.md	200	2026-12-23T14:41:49Z	0aa6658243e04b17e29e9d47335ae97d96a6f93fc4e702dfd8472300c944cea6
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/model-providers.md	200	2026-12-23T14:41:49Z	ec1e9aab2b26d1a9cc4c2b8d3aa5b78e16d7753492169a8ddde3cb01b69d72fa
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/compare-models.md	200	2026-12-23T14:41:49Z	9418ce8818a8d0b93f00f1e48e45a8266c13c4289f78732e48e1cb6505e3ac4d
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/agent-harnesses.md	200	2026-12-23T14:41:50Z	2a3b1d3a2f31f58b66fc16ca117a2ccdb70fb0257afa43654e20eabda35bb7c8
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/move-to-copilot.md	200	2026-12-23T14:41:52Z	4fbd5397972111d2ffd9dda251c3f36767256b595c5f5a4702d97016b9345484
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/overview.md	200	2026-12-23T14:41:42Z	8a59bbbd280bd84b595d131bb846772cbd456100b9c2ba8bb02925075d665439
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/agent-plugins.md	200	2026-12-23T14:41:41Z	b0e5985b9c2140132f703fd74565c5af92e004bc4a13367387d9a21fa708f1f8
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/custom-instructions.md	200	2026-12-23T14:41:44Z	196a9deab0c6cc8d321b588fe8970a5cf4efd446e626531a15c48263f25cc95b
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/agent-skills.md	200	2026-12-23T14:41:42Z	fe83939a835524ad7eea8a86adf0933148740611755d79a2891333acdb53d68f
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/custom-agents.md	200	2026-12-23T14:41:43Z	c79c02f7d5bf3cc0dc737b9858ab3ba9b8c58b6de15892aa916b4eb7efe0c575
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/hooks.md	200	2026-12-23T14:41:43Z	70269ace1b839ce1c1fa4627ad2f29ce72ba8efebce29787adfdb7a06a128634
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/copilot-connectors.md	200	2026-12-23T14:41:44Z	e8d1dc771b456d9ec36a9ab43eb5fd0eee1e6b52566a5f71dc46da05f8781220
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/mcp-servers.md	200	2026-12-23T14:41:43Z	ed1d3af0f4f73c0fc8925fe499ca5214e9d204da27eb24c30faea235d412be27
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/manage-mcp-servers.md	200	2026-12-23T14:41:43Z	a9963eb0660fbf6c05fc31c479e516f5cee2a00471209b249859d89bdca7ce0e
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/migrate-customizations.md	200	2026-12-23T14:41:45Z	2a60db4bea705c45d34d8bb78595b9628ba78de3a1990d01cbf22878e8fa8648
+V4 VS Code	https://code.visualstudio.com/docs/agent-customization/prompt-files.md	200	2026-12-23T14:41:45Z	f04e3a0685efa81f44560b93f6552ae05f6846f235cb2cc76060d49eb1201d0d
+V4 VS Code	https://code.visualstudio.com/docs/agents/run/remote-agent-sessions.md	200	2026-12-23T14:41:45Z	751e7d8651f4490885a41b64ac8f135857e7423b371045bcba0bf705203b93d4
+V5 Gemini CLI	https://geminicli.com/llms.txt	200	2026-12-23T14:41:46Z	ae09c92921450132e4a9a043c0d2429e756b3efc44957702e36c764f33f114fa
+V5 Gemini CLI	https://geminicli.com/docs/cli/skills/	200	2026-12-23T14:41:46Z	70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54
+V5 Gemini CLI	https://geminicli.com/docs/reference/policy-engine	200	2026-12-23T14:41:46Z	ad90ba28049d8822ff6ab1c4f5e651225827ffd58897a06fa8bab559bb97851c
+V5 Gemini CLI	https://geminicli.com/extensions	200	2026-12-23T14:41:54Z	b2fef9044d6416073cdec10309f47579cf84deb6e5b0e9187c1ac3e1e7a3b968
+V5 Gemini CLI	https://geminicli.com/docs/cli/tutorials/skills-getting-started	200	2026-12-23T14:41:52Z	3e17cb9efc4e6261ded23454810149acf7b193bf657e88712c94edf32341ad1b
+V5 Gemini CLI	https://geminicli.com/docs/cli/tutorials/memory-management	200	2026-12-23T14:41:46Z	16e83d15d2628e4433146827c77f7a4f83385a10cffa3d55fc108e1d17886dac
+V5 Gemini CLI	https://geminicli.com/docs/cli/tutorials/shell-commands	200	2026-12-23T14:41:53Z	024f88c1983f0708e9116bc5d3f38619736903870d62dac9e10b0de3863d14bb
+V5 Gemini CLI	https://geminicli.com/docs/cli/tutorials/web-tools	200	2026-12-23T14:41:46Z	217c74061a6c888179d8fd926b983ddc564255283cc2729b1ff76ed62176f9b4
+V5 Gemini CLI	https://geminicli.com/docs/cli/tutorials/mcp-setup	200	2026-12-23T14:41:47Z	f155c7af2221eb329bffca50d26b7799adfdd710c1103cd9c7253c8f7ebec3f7
+V5 Gemini CLI	https://geminicli.com/docs/extensions	200	2026-12-23T14:41:47Z	4a74c771be1d604e52cc0ccaf7c26c19e14e275d0a1a3719ef6241eeda9e374b
+V5 Gemini CLI	https://geminicli.com/docs/cli/skills	200	2026-12-23T14:41:47Z	70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54
+V5 Gemini CLI	https://geminicli.com/docs/cli/headless	200	2026-12-23T14:41:47Z	2b5019f6cc71df1a3cfaa517b0723d6cdfe5af8c5a4f80c88d133ef1cf5c4b7a
+V5 Gemini CLI	https://geminicli.com/docs/hooks	200	2026-12-23T14:41:53Z	cef47d6f030b3a4e81542e9f7d04f14fa2f271285de014679a330693969ec1f5
+V5 Gemini CLI	https://geminicli.com/docs/tools/mcp-server	200	2026-12-23T14:41:47Z	14817996010f9e0fee87fb5e2efb787aa2d3750ba0d1cba5128ddf22c7d941fa
+V5 Gemini CLI	https://geminicli.com/docs/cli/model-routing	200	2026-12-23T14:41:51Z	26f7346e6e142067a0ca1df88aa87f152dd19b8c501474ab77fb1d418e70b6d1
+V5 Gemini CLI	https://geminicli.com/docs/cli/model	200	2026-12-23T14:41:51Z	092dec26201afd9d7b0da8c6deea5f99d69307822bf289792fa0fcb5c595d52a
+V5 Gemini CLI	https://geminicli.com/docs/cli/plan-mode	200	2026-12-23T14:41:47Z	beedd857991f9d17a8d4c3b99769d52c7f00979561f20c310557eac6f0f09cbe
+V5 Gemini CLI	https://geminicli.com/docs/core/subagents	200	2026-12-23T14:41:48Z	06f5c87c84f01201c3779c13560d32fb5898b322261ea570117ce4eaaa865500
+V5 Gemini CLI	https://geminicli.com/docs/core/remote-agents	200	2026-12-23T14:41:52Z	163925cd66e65c128b603b00318b4d0c61c1475902160be951c9d9faf8cacc02
+V5 Gemini CLI	https://geminicli.com/docs/cli/sandbox	200	2026-12-23T14:41:48Z	faf7666195d3eee0cb1eb8c5ca569adeac90ef81f601aa7486442f10c6c17ecc
+V5 Gemini CLI	https://geminicli.com/docs/cli/settings	200	2026-12-23T14:41:48Z	abad2e0519c10d7fe3cf88f62cb712c13abb551c0c83f2dde64fe2b6d69a0362
+V5 Gemini CLI	https://geminicli.com/docs/cli/custom-commands	200	2026-12-23T14:41:48Z	97077c434b0daf4211e8a2b76b373c5b5a5e082d7e7d34147cfab11a8a39e0eb
+V5 Gemini CLI	https://geminicli.com/docs/cli/enterprise	200	2026-12-23T14:41:51Z	2f3d36148f647baba355e1f3f16d7acfc77f751a451363305b94ee7ec04dfae4
+V5 Gemini CLI	https://geminicli.com/docs/cli/gemini-ignore	200	2026-12-23T14:41:51Z	aec257ae9c7b2f706c9b03d52134d99e554893fbe04d59669af15b655c3c7319
+V5 Gemini CLI	https://geminicli.com/docs/cli/generation-settings	200	2026-12-23T14:41:48Z	c69eba0ecc227ef4c149d70b75e335836a6ca63ca3553ed60b5d13326aa4435a
+V5 Gemini CLI	https://geminicli.com/docs/cli/gemini-md	200	2026-12-23T14:41:48Z	1922c0f14b43c02903909bab0742dbb3120c3e931004e18d4f8f84eca091272b
+V5 Gemini CLI	https://geminicli.com/docs/cli/system-prompt	200	2026-12-23T14:41:52Z	ca83b6981db04bca4849c13dc69b57cadb30934fe5b027cf18cbadafab507cb6
+V5 Gemini CLI	https://geminicli.com/docs/reference/commands	200	2026-12-23T14:41:49Z	d88bead2942d4c7d9e5006fe0af23a13354a5ad525a5c8ec0456b4bce69f179c
+V5 Gemini CLI	https://geminicli.com/docs/reference/configuration	200	2026-12-23T14:41:49Z	a32405557052e53eb36ff319d4c07329cc3d11c19c1ac430844976f897f606e0
+V5 Gemini CLI	https://geminicli.com/docs/reference/memport	200	2026-12-23T14:41:49Z	e65f402cc6b0f2b7c94cd2fd7093b950faea3ef238bc6a534a64bb649c6bff78
+V5 Gemini CLI	https://geminicli.com/docs/reference/tools	200	2026-12-23T14:41:49Z	5a120c235c068e916bf5f58b268478f81929b46762e6e886bb448cdebe2684b1
+V5 Gemini CLI	https://geminicli.com/#extensions-management	200	2026-12-23T14:41:53Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/#mcp-server-management	200	2026-12-23T14:41:53Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/#model-selection	200	2026-12-23T14:41:49Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/docs/cli/skills#skill-discovery-tiers	200	2026-12-23T14:41:49Z	70cf8bcfba5c47b4630e9f456e30e2d7b628ac9902f85b583f37b0672de1ed54
+V5 Gemini CLI	https://geminicli.com/docs/cli/settings#experimental	200	2026-12-23T14:41:50Z	abad2e0519c10d7fe3cf88f62cb712c13abb551c0c83f2dde64fe2b6d69a0362
+V5 Gemini CLI	https://geminicli.com/docs/tools/memory	200	2026-12-23T14:41:50Z	0a94255a9a434c025c3cce4967a8a4437746bc25076d37a5abaa043d0fa1cc5a
+V5 Gemini CLI	https://geminicli.com/docs/extensions/writing-extensions	200	2026-12-23T14:41:52Z	a956b2ab0b524a768dd9d0cf176ce94f3f33b8c5e46f836ce581ad3e91d586e8
+V5 Gemini CLI	https://geminicli.com/docs/cli/skills-best-practices	200	2026-12-23T14:41:52Z	5f530dc5ccaedc5aee5e2be6a722b2e878a6ec773951507e3e717ee954f8cc22
+V5 Gemini CLI	https://geminicli.com/#development-setup-and-workflow	200	2026-12-23T14:41:49Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/#sandboxing	200	2026-12-23T14:41:50Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/#1-context-aware-injection-with-args	200	2026-12-23T14:41:52Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/docs/core/gemma-setup	200	2026-12-23T14:41:50Z	0b009ade8a13d5fa814ddd6601e143546baf216cacf46bcd0b5135fec1ddfb77
+V5 Gemini CLI	https://geminicli.com/docs/tools/planning#1-enter_plan_mode-enterplanmode	200	2026-12-23T14:41:50Z	757fe3ce2e76298bcdf779336fb27bf24f7f6269164d18b73f0e32f13dcc4983
+V5 Gemini CLI	https://geminicli.com/docs/reference/configuration#command-line-arguments	200	2026-12-23T14:41:50Z	a32405557052e53eb36ff319d4c07329cc3d11c19c1ac430844976f897f606e0
+V5 Gemini CLI	https://geminicli.com/docs/tools/ask-user	200	2026-12-23T14:41:53Z	18cca2d022e54700c4f6a5de8ad81a913e2d246e4a559ea2364a1a89f549fba3
+V5 Gemini CLI	https://geminicli.com/#custom-planning-with-skills	200	2026-12-23T14:41:50Z	146be322fa17e9067370c96a5196e7c45eebe9c5905b0dcf64f9a9e525ace68b
+V5 Gemini CLI	https://geminicli.com/docs/tools/file-system#2-read_file-readfile	200	2026-12-23T14:41:51Z	bd96ac5ffb27023681a326488a720ec51c5109e4fb846411749666e8dff9e788
+V5 Gemini CLI	https://geminicli.com/docs/tools/file-system#1-list_directory-readfolder	200	2026-12-23T14:41:51Z	bd96ac5ffb27023681a326488a720ec51c5109e4fb846411749666e8dff9e788
+V6 Kiro	https://kiro.dev/llms.txt	200	2026-12-23T14:41:51Z	e553dd717f0b13009ec18e71b7f5d761f846e7af3d0d9bb993b97ad76356c6e4
+V6 Kiro	https://kiro.dev/docs/steering.md	200	2026-12-23T14:41:51Z	237049a428f27d9e48e4416c516d3a744125e59ef105d17acc293bb71a7a4e0b
+V6 Kiro	https://kiro.dev/docs/hooks.md	200	2026-12-23T14:41:51Z	553c5712edd3eaeb52573d352193ac065c8a214bd07b7c895621df1e7c72a72a
+V6 Kiro	https://kiro.dev/docs/mcp.md	200	2026-12-23T14:41:54Z	5d0d0d7fd295f30fb5861088a74c2331aa67a53422ce9df50c7c2d047f01cdff
+V6 Kiro	https://kiro.dev/docs/models.md	200	2026-12-23T14:41:51Z	a9dc69cf85cfc62476508b9a169c10612375ee8371975fc6f67f9921f5d61859
+V6 Kiro	https://kiro.dev/docs/models/available-models.md	200	2026-12-23T14:41:51Z	cb9c549259373b7f3d49fc36f08c7b9eb48a60f590961d9a5a6e0b360e1635ab
+V6 Kiro	https://kiro.dev/docs/models/effort.md	200	2026-12-23T14:41:51Z	2b5b91f2ef582e18d5ab642d3fccb8344ca543cb72cea192a27b068b12d8c70d
+V6 Kiro	https://kiro.dev/docs/models/govcloud.md	200	2026-12-23T14:41:51Z	7f1d5d0ee3d6ce565a08551961fd1a2bf4aab3acd7c093709b0855590b50d668
+V6 Kiro	https://kiro.dev/docs/sandbox.md	200	2026-12-23T14:41:51Z	29094c48983bd6dd71a0143723b80647c6040f121b7a1522a9b82a8a0a171452
+V6 Kiro	https://kiro.dev/docs/acp.md	200	2026-12-23T14:41:51Z	b11d16d6bd57d46a3f73bb86cca94ad47d64e6a1a61cd4bab22e2320ed8eb6e7
+V6 Kiro	https://kiro.dev/docs/specs/feature-specs/requirements-first.md	200	2026-12-23T14:41:51Z	589e4e4d40d60744691cf4ff869e81fd31f335e04c925a901b868f935d232ee6
+V6 Kiro	https://kiro.dev/docs/specs/feature-specs/tech-design-first.md	200	2026-12-23T14:41:54Z	50f26990148260f317eaec6eb137ede71e31a1b8c5eed73838aad8f236c17a78
+V6 Kiro	https://kiro.dev/docs/specs/plan.md	200	2026-12-23T14:41:54Z	cdf3de467740d698c191bb1e84c195f9fb7f947bcb6c8a59f2f6b2d47699a58f
+V6 Kiro	https://kiro.dev/docs/hooks/types.md	200	2026-12-23T14:41:54Z	95afb1a6e4804d5a9e47d6f97b096b3bfb3047cb5d3b6e63d360b154b81d5d18
+V6 Kiro	https://kiro.dev/docs/hooks/actions.md	200	2026-12-23T14:41:52Z	ca21fba0f9f467c10f8ccf30f48fa46deaf3296dd359bcceca4ad29ca48bc129
+V6 Kiro	https://kiro.dev/docs/hooks/examples.md	200	2026-12-23T14:41:52Z	203821cd4fb5d3940a2557e99dbcc6adc7dd11a268810ba9b603fead9eb823f2
+V6 Kiro	https://kiro.dev/docs/hooks/management.md	200	2026-12-23T14:41:52Z	d0e1a942c12cda923aa7dea74b68fb63ba7c6de3016283a82e570ca4a2f82d8a
+V6 Kiro	https://kiro.dev/docs/hooks/best-practices.md	200	2026-12-23T14:41:52Z	c6b3299584f48359016004dd920fe5e83626a5b273e779fd79d185e265fcf5f3
+V6 Kiro	https://kiro.dev/docs/mcp/configuration.md	200	2026-12-23T14:41:52Z	b07fde5ff56c6982cd9bc3f5a38d168779db7783db6eb9a2db2bc9b1b49adbed
+V6 Kiro	https://kiro.dev/docs/mcp/usage.md	200	2026-12-23T14:41:52Z	77a1a42e4b7f09e57771592f4d0ae9538d1d9d6e5edccb0dcd014bae88325311
+V6 Kiro	https://kiro.dev/docs/mcp/tool-search.md	200	2026-12-23T14:41:54Z	59e272f96eac88c63b734108decf04e0d26e7d55e759594911f8f80b2c90b68f
+V6 Kiro	https://kiro.dev/docs/mcp/examples.md	200	2026-12-23T14:41:54Z	e8b3070067e58eae196e8e7918af703b375c3ac47539cee7132319ce6fcaffb7
+V6 Kiro	https://kiro.dev/docs/mcp/security.md	200	2026-12-23T14:41:55Z	48082ca107e15b148d303c89f4c357ab43e81df41c2a9c74a60e297171aecd64
+V6 Kiro	https://kiro.dev/docs/mcp/registry.md	200	2026-12-23T14:41:52Z	59db40921b3c385c230307a7a2ef9e5b87b714f55deba36d969aea2b55798dd6
+V6 Kiro	https://kiro.dev/docs/mcp/share.md	200	2026-12-23T14:41:54Z	1d6e0049125b98b559ede7d6d8269a3328fca6295208901eacc92d6be793b234
+V6 Kiro	https://kiro.dev/docs/permissions.md	200	2026-12-23T14:41:54Z	215823705b3edae3bb15725e153f3903cf403f76406b5e020ab86519fb66776f
+V6 Kiro	https://kiro.dev/docs/custom-agents.md	200	2026-12-23T14:41:52Z	04140506aebfc1eb7578de30be67a3edef3e03e1b25ed987efe06186eb90a96b
+V6 Kiro	https://kiro.dev/docs/custom-agents/built-in.md	200	2026-12-23T14:41:54Z	faa0e63f761310a46eb00c0ecd17a5093b6cf62b88d14ce5a824de797a459be7
+V6 Kiro	https://kiro.dev/docs/custom-agents/creating.md	200	2026-12-23T14:41:52Z	57a0a41bb9b2581c6e18ea56874aaf585cf3e29490edbca5f3885317d7cce249
+V6 Kiro	https://kiro.dev/docs/custom-agents/configuration-reference.md	200	2026-12-23T14:41:52Z	904897de0758a22d8e5ce4d4eaeb1e59abb95bf77a65fd80a7c29f40de310aa8
+V6 Kiro	https://kiro.dev/docs/custom-agents/subagents.md	200	2026-12-23T14:41:54Z	f7440c5183080aac41d16f49a74ed9ee582f947b3060f628175e281d7fddaa26
+V6 Kiro	https://kiro.dev/docs/custom-agents/examples.md	200	2026-12-23T14:41:52Z	1d1c23e9f5b41392f2b2e0a225429462216bf8fe1928f6033a7a754ea60dc51a
+V6 Kiro	https://kiro.dev/docs/workflows.md	200	2026-12-23T14:41:52Z	1dd4999a60ee6dad51aa1c91a3de5d8d7c53353c13d8a6556dbbb191ef158d6a
+V6 Kiro	https://kiro.dev/docs/workflows/authoring.md	200	2026-12-23T14:41:55Z	ac832054f93557dfc61ffd54a6c44b49983d4a5f260b7634f592d7ad4d29033c
+V6 Kiro	https://kiro.dev/docs/workflows/patterns.md	200	2026-12-23T14:41:55Z	3b277690aabe94c33f295cbbfb98930ba0635766d73f5a6e3e30a562321c5a92
+V6 Kiro	https://kiro.dev/docs/workflows/manage.md	200	2026-12-23T14:41:52Z	a880d5ac4ad2f1925a155307dd375e68539380353f3585207c1988580a435abf
+V6 Kiro	https://kiro.dev/docs/skills.md	200	2026-12-23T14:41:53Z	f0c702b7a7bbc2683566a09d35a92403b6e18f030eea82940cf7fd8f3a24fd1f
+V6 Kiro	https://kiro.dev/docs/memory.md	200	2026-12-23T14:41:53Z	329831671eaf4e3fc7fa0f6ef65b9cb1b22895bdcd9ea78956123aacd62d1672
+V6 Kiro	https://kiro.dev/docs/kiroignore.md	200	2026-12-23T14:41:54Z	e70a943d41414c931418119afb7874c96fac2284fd8bd0564e11b16854e5c832
+V6 Kiro	https://kiro.dev/docs/tools.md	200	2026-12-23T14:41:54Z	9d0fc4c2e70c5a5c1963e0ef1ff9a82bab6e659b38ee92a3c65f594ff65991b1
+V6 Kiro	https://kiro.dev/docs/tools/web.md	200	2026-12-23T14:41:53Z	45fa8dd775654495ae632444c98450d42cbd15731aaebe123227ba918ece34a8
+V6 Kiro	https://kiro.dev/docs/tools/code-intelligence.md	200	2026-12-23T14:41:53Z	24153e7557a13631572814dd850ea3f98d2021b9759f41c79b05bb93d26bdcaa
+V6 Kiro	https://kiro.dev/docs/configuration.md	200	2026-12-23T14:41:53Z	a5f99a480398a0053238fd46bef22f9706d4be499eef2d14022bfb4f47b1ec11
+V6 Kiro	https://kiro.dev/docs/ide/whats-new-v1/permissions.md	200	2026-12-23T14:41:54Z	61bc87642ee41b0ddb5c9a90af739422c146098bcde83fa74cf30768dde4b103
+V6 Kiro	https://kiro.dev/docs/ide/whats-new-v1/hooks.md	200	2026-12-23T14:41:53Z	5a039ce04456aff9b42180c84a593aa2e2f4e54ae6949e02eae4aed83ef64a7f
+V6 Kiro	https://kiro.dev/docs/ide/whats-new-v1/agent-config.md	200	2026-12-23T14:41:53Z	9f823e39b2be04b607cd9ad07f5404b1106f9730079f3602a41f27f41dd1615c
+V6 Kiro	https://kiro.dev/docs/ide/editor/extension-registry.md	200	2026-12-23T14:41:53Z	6da4fdb18d614962bc373220b07be798d0a6a00625a63aa7389186859a75304d
+V6 Kiro	https://kiro.dev/docs/ide/chat/autopilot.md	200	2026-12-23T14:41:53Z	71d90c34befcacceb4e089e1b5532b4823d3d313fc469f2a6aba83dbe9b1a8ac
+V6 Kiro	https://kiro.dev/docs/ide/chat/artifacts.md	200	2026-12-23T14:41:54Z	22c875b20dfc9db1b6ace78f15ff97c00c086fd00545af2eac256ab2e25b5577
+V6 Kiro	https://kiro.dev/docs/ide/chat/slash-commands.md	200	2026-12-23T14:41:53Z	50f49726848b3c7bbb31063ef4790edd2442a9ce34d1be94a6add2a21fa608fc
+V6 Kiro	https://kiro.dev/docs/ide/chat/notifications.md	200	2026-12-23T14:41:55Z	ee428cfbd2202dc854e78b18e1a49363797870e9498cfcac0634d26f0e761ae6
+V6 Kiro	https://kiro.dev/docs/ide/experimental/focus-mode.md	200	2026-12-23T14:41:53Z	73c420a4c35b7a6eb4d4f1262c828c7cb292b8481d28b8f8399e18bb8a7d9d4a
+V6 Kiro	https://kiro.dev/docs/extensions.md	200	2026-12-23T14:41:55Z	ec8d2d76094322062c1e3f0d3a3712b7d6102e33edae2d1874aefc4384110436
+V6 Kiro	https://kiro.dev/docs/extensions/vscode.md	200	2026-12-23T14:41:53Z	d8b46dbf2f89565bda9fa1f8b6a34c9d526dc1a53a91f6739b87d6b7a1e68c94
+V6 Kiro	https://kiro.dev/docs/extensions/vscode/setup.md	200	2026-12-23T14:41:55Z	4e7f4225e14a3548dcea5660efbae4d66076256be8b24fe4b4041054f92ec250
+V6 Kiro	https://kiro.dev/docs/extensions/vscode/using-kiro.md	200	2026-12-23T14:41:55Z	1ba107590345c482eaacdaf891f99be2c3b2024369d2edefda5807ff0449c145
+V6 Kiro	https://kiro.dev/docs/extensions/vscode/settings.md	200	2026-12-23T14:41:55Z	0887b12608553158324109ba95b96f4145c472187cfaefb3a354b0cbaabd6321
+V6 Kiro	https://kiro.dev/docs/cli/agent-harness.md	200	2026-12-23T14:41:53Z	0b718d92b006c66404f601337404709405af29b2f2fa01e0b41a1a8272c4730a
+V6 Kiro	https://kiro.dev/docs/cli/chat/queue-steering.md	200	2026-12-23T14:41:55Z	0ea09739cb417b202b2ec5c65e4e5319db0a3ec3210ab45a484cae11fce56e75
+V6 Kiro	https://kiro.dev/docs/cli/chat/settings.md	200	2026-12-23T14:41:55Z	2ba5aaa8c830a207da0a5c4be0d6a9b648704d8de5235921318f7ec825e50f5c
+V6 Kiro	https://kiro.dev/docs/cli/chat/manage-prompts.md	200	2026-12-23T14:41:55Z	e4342305bc172edc6a98aaa0b49c483b4116810e1761ce4c2f0dbf23cef5188d
+V7 Devin Desktop	https://docs.devin.ai/llms-full.txt	200	2026-12-23T14:41:54Z	84d0aaf90fec11d2ad9c6aba03cee4d55cfc3f60d0174b629aa58defd9fcfdc9
+V8 Cline	https://docs.cline.bot/llms-full.txt	200	2026-12-23T14:41:54Z	1b27be09fb48f0f1c75d99445a551c7003899e86f4694b1860b989a62e56416f
+V9 Amp	https://ampcode.com/llms.txt	200	2026-12-23T14:41:54Z	8401fc3786eeb09319f3fdff514dfca9826268d1c3e4dd2f789da946ab450eb9
+V9 Amp	https://ampcode.com/models	200	2026-12-23T14:41:55Z	9804079e4c1db1ff8b28bb9664e4d810c6f6e32e632a45f96a2de8f4721fda46
+V9 Amp	https://ampcode.com/docs/markdown/model-selector	200	2026-12-23T14:41:54Z	ff46bfbd3ea61278dfec86038146991cc44aba40b965b5bb0e5944f202390a59
+V9 Amp	https://ampcode.com/docs/markdown/models-and-subagents	200	2026-12-23T14:41:55Z	4bc905620ffc6ca57774480be50c255b7aabdcf1335e6aa722cfeb43a6a94de1
+V9 Amp	https://ampcode.com/docs/markdown/prompting	200	2026-12-23T14:41:55Z	b7df597cee2d01d76875ba19586b8b05de79fa8a30135f548dd20d15dae49cbc
+V9 Amp	https://ampcode.com/docs/markdown/designing-ui	200	2026-12-23T14:41:55Z	874ac03147e284ab00cf11a336abb5476693a8db7e1662aa63d53febee23dbf1
+V9 Amp	https://ampcode.com/docs/markdown/tools	200	2026-12-23T14:41:56Z	b5e3fc9fb47c0d7d82953a219839f526326b085d12b082dd6254bcfeddcaed43
+V9 Amp	https://ampcode.com/docs/markdown/orbs/customizing	200	2026-12-23T14:41:56Z	e2d167c5b10e6c87eb58f419f1989ccc445e60b094af405331bc254be5060982
+V9 Amp	https://ampcode.com/docs/markdown/orbs/agent-to-agent	200	2026-12-23T14:41:55Z	c2a986f1803f1c667333f36bc624d9e6df3bfefae459a4a0d0f3b71642f922c4
+V9 Amp	https://ampcode.com/docs/markdown/orbs/automations	200	2026-12-23T14:41:55Z	9fae1c9dc3cb0233feb7d4b768173bfd856a06aa8f45765de6ac034c8c29c333
+V9 Amp	https://ampcode.com/docs/markdown/customize/plugins	200	2026-12-23T14:41:55Z	0be092705aacfa543aaa82975cd411c909228b86fa1161605568a5d53171c95e
+V9 Amp	https://ampcode.com/docs/markdown/customize/decision-models	200	2026-12-23T14:41:55Z	43bc9c27de283edb1bed4ba32f39191c9b4cd1fd372ebd94fbe99a381aa7e077
+V9 Amp	https://ampcode.com/docs/markdown/customize/global-plugins-and-skills	200	2026-12-23T14:41:55Z	8bb0958b1ad8e6b70f5df2bb3ac2782f2a099a612a538ace047439335c6b6f00
+V9 Amp	https://ampcode.com/docs/markdown/customize/skills	200	2026-12-23T14:41:54Z	7905f429e6839207b9555c031b1c29c684be400c4ad873b4867fe196100f9a40
+V9 Amp	https://ampcode.com/docs/markdown/customize/mcp	200	2026-12-23T14:41:55Z	f2965ed29da1eeffd8650c06820b6444458c773725c9ac8ea03fde0df9ec935d
+V9 Amp	https://ampcode.com/docs/markdown/customize/agents-md	200	2026-12-23T14:41:54Z	535148a32cded91bbbf9d04214be617c579b187ae862df263226d989563871d1
+V9 Amp	https://ampcode.com/docs/markdown/customize/model-routing	200	2026-12-23T14:41:55Z	0751369f9f790512c2b0c24dc0022ae3d5bc50563bcad5c5fcc1c54af191ded1
+V9 Amp	https://ampcode.com/docs/markdown/cli/execute-mode	200	2026-12-23T14:41:55Z	b2bdfc01db0f5208dbf59fa4a8235aef52395ea90fb444e5352ea26ed8fb46dc
+V9 Amp	https://ampcode.com/docs/markdown/cli/spawning-orbs	200	2026-12-23T14:41:55Z	f827f791d9ce4ebada41595bb99ff8e5ea1e52992452ce24dd3becfbaf226a22
+V9 Amp	https://ampcode.com/docs/markdown/cli/streaming-json	200	2026-12-23T14:41:54Z	3da1757b641b117d02d46c756952f36d1443e7609855beba95f1c5da7d7c5f3a
+V9 Amp	https://ampcode.com/docs/markdown/cli/settings	200	2026-12-23T14:41:54Z	7baee3e91ee79be6a7d762fc747a28536f31b8463425a37105fee7d28a720e72
+V9 Amp	https://ampcode.com/docs/markdown/plugin-api	200	2026-12-23T14:41:56Z	9319e3137d939f3560235f7a5e5d194f8e630668f3b3b3eba4505f7793929aaa
+V9 Amp	https://ampcode.com/docs/markdown/enterprise/mcp-registry-allowlist	200	2026-12-23T14:41:56Z	a683f15cff144e6c83d76367c333fe3901e9bd537d522c4dcff2ca3990128c55
+V9 Amp	https://ampcode.com/docs/markdown/enterprise/allowed-models	200	2026-12-23T14:41:55Z	68279153d4f487a5c7ce6a82c7e9c31f4a9d46668c6a042731afc325468cfff7
+V10 Zed	https://zed.dev/docs/llms.txt	200	2026-12-23T14:41:55Z	52b8d7536efdf855648e6e8afa33c5332e5a6a62efd1e36e1e9cd40db7e3e589
+V10 Zed	https://zed.dev/docs/command-palette.md	200	2026-12-23T14:41:55Z	0d693ff6cb912e43baa176a32d12f824f268dc8db437f06ff2082be61f68f8c9
+V10 Zed	https://zed.dev/docs/modelines.md	200	2026-12-23T14:41:55Z	820ceb7d083adf7a57c77b05303efcfd43f2592e834c228ff39b473fc32b487f
+V10 Zed	https://zed.dev/docs/ai/agents.md	200	2026-12-23T14:41:56Z	f8804bb470f2eebd270bec567e3c297f1ef3d9d7c97d5047cd2ef932151b2cc8
+V10 Zed	https://zed.dev/docs/ai/zed-agent.md	200	2026-12-23T14:41:56Z	929471a06d2ff86579f840cb30d7ce0abbfce482e495603c2e83e5d230dc2cca
+V10 Zed	https://zed.dev/docs/ai/external-agents.md	200	2026-12-23T14:41:55Z	d59d281d89533ef8542e5e2f11be345fda6cd6c50a1c92dba15599d6611accc0
+V10 Zed	https://zed.dev/docs/ai/agent-panel.md	200	2026-12-23T14:41:56Z	5ff5366a4f254015f4ea10f9fd84f688f00f176de4bd7e75cf007f534fe5705f
+V10 Zed	https://zed.dev/docs/ai/agent-settings.md	200	2026-12-23T14:41:55Z	a5b96c7ea901d66e189894f04811691e4f9cfc4a26daf92c506ebbe4cb62de90
+V10 Zed	https://zed.dev/docs/ai/agent-profiles.md	200	2026-12-23T14:41:55Z	d1e7b22e9c4220ab4b1cb8befe06cb6143fdd607c8dc6e36f39b2ebbfce8b98a
+V10 Zed	https://zed.dev/docs/ai/tools.md	200	2026-12-23T14:41:55Z	7a1e8705e6605c20f02809e784514ccff47feb9344c8dc4c8c251ef01305d362
+V10 Zed	https://zed.dev/docs/ai/tool-permissions.md	200	2026-12-23T14:41:56Z	c27fe015ce56aff723892b75234677a529db3b3061d7bff8789285c39227b2f3
+V10 Zed	https://zed.dev/docs/ai/sandboxing.md	200	2026-12-23T14:41:56Z	0fa0834e9c8b8d8b118c5a7f1516d891aca1953eb3c0a0307963a8307b3a52f1
+V10 Zed	https://zed.dev/docs/ai/mcp.md	200	2026-12-23T14:41:55Z	4b63e4863aff99eac69af64220581c36f8becd856cb3d11fb811f038881615bf
+V10 Zed	https://zed.dev/docs/ai/skills.md	200	2026-12-23T14:41:55Z	7da0574013036d7ee20ca599db82608c4b9b5c6382a18235b46002f0d322fbf2
+V10 Zed	https://zed.dev/docs/ai/instructions.md	200	2026-12-23T14:41:56Z	7c63efe035bf063809fb9815d4ed4ce6bdde6adb718e56ecd245e025f8244ab9
+V10 Zed	https://zed.dev/docs/ai/parallel-agents.md	200	2026-12-23T14:41:55Z	86ce3f4330b0771d39cc6028964ec2b00b4c1845284c8d35bef63a18beef6884
+V10 Zed	https://zed.dev/docs/ai/use-a-local-model.md	200	2026-12-23T14:41:55Z	f6045bc52ae2d417e103465270e31b0df0bfc31d0f14e5274be0f7987abd3ed3
+V10 Zed	https://zed.dev/docs/ai/privacy-and-security.md	200	2026-12-23T14:41:56Z	a11f48cef47f748df87a74dac1a6d2a9b6c664af85939b35fa6f948aff3a46aa
+V10 Zed	https://zed.dev/docs/account/zed-hosted-models.md	200	2026-12-23T14:41:56Z	72b890f46ad5ef94ace67f31eb0412bbc7f894a978bf9373581ccbd48cf2568c
+V10 Zed	https://zed.dev/docs/roles.md	200	2026-12-23T14:41:55Z	8bc0f673c9fd533aefd8bd208bde84e318a9ba1fe2606c88aa43edca75e30e4a
+V10 Zed	https://zed.dev/docs/visual-customization.md	200	2026-12-23T14:41:56Z	1297f889967f640953d742ca3040f7baa120a2f250fdcbfc53d0e19c3474ba96
+V10 Zed	https://zed.dev/docs/vim.md	200	2026-12-23T14:41:55Z	57ff10f23619ba37616c3672b1f747a96eea2a5ae4dab800edc5cfb5caef040b
+V10 Zed	https://zed.dev/docs/helix.md	200	2026-12-23T14:41:55Z	bc52d6880ffe6abd7d06a54dc12678711e88f6c194c3cbf8da549244f33639fe
+V10 Zed	https://zed.dev/docs/configuring-languages.md	200	2026-12-23T14:41:55Z	d04af8198fa8cdf00824448a7b3682bea1617e9773d5f36ebb2cf9a7f829b569
+V10 Zed	https://zed.dev/docs/toolchains.md	200	2026-12-23T14:41:55Z	24f2cbd03588816023f00dcef2015035edbb61ce8d5e282fff7279c0c824f644
+V10 Zed	https://zed.dev/docs/extensions.md	200	2026-12-23T14:41:56Z	8900b112aed02ecd9de91b63b83f0ba75c796918b73a200ab3621f1c0d75fb6f
+V10 Zed	https://zed.dev/docs/extensions/installing-extensions.md	200	2026-12-23T14:41:55Z	99b9f07fd814dfe23746ff5cc698e438fc9e30d9f305da9f0125fea3c0a2109c
+V10 Zed	https://zed.dev/docs/extensions/developing-extensions.md	200	2026-12-23T14:41:56Z	b73ea3ccd7a4fdc3fa2f728f287afba35cd6394c29e3c303441a722cb228b620
+V10 Zed	https://zed.dev/docs/extensions/publishing/overview.md	200	2026-12-23T14:41:55Z	735b552b30739f473deeb5005fff8dd5b005cdca5351a090b14b05bea0959081
+V10 Zed	https://zed.dev/docs/extensions/publishing/license-requirements.md	200	2026-12-23T14:41:55Z	202c9f31d8bd2d957a1239892e6d16a4c50281a45a510ddbf1eee15edfa5edff
+V10 Zed	https://zed.dev/docs/extensions/publishing/prerequisites.md	200	2026-12-23T14:41:56Z	d7757473cfb48f8ba48c75e7c964b660da3f2e8fe3359979450b3201023e9fa4
+V10 Zed	https://zed.dev/docs/extensions/publishing/publishing-guide.md	200	2026-12-23T14:41:56Z	69560b164b5f849baa1664ee812300bcaa4a75a2200b527376c6b4f8bb9d77c2
+V10 Zed	https://zed.dev/docs/extensions/publishing/updating-and-maintenance.md	200	2026-12-23T14:41:55Z	3d356adc765b55fdf32f1b682620265b37785263c068b366c3ffcea50452a1c5
+V10 Zed	https://zed.dev/docs/extensions/publishing/faq.md	200	2026-12-23T14:41:56Z	7b33e4b4a502a147087e34ae0d54e30c1863aaa04fe62d5d32f3b7ce29a502c1
+V10 Zed	https://zed.dev/docs/extensions/capabilities.md	200	2026-12-23T14:41:55Z	76fb1cf9e1c26cd2377f74a35acf21f796a5ea8275ad9a490ad2113219160fc4
+V10 Zed	https://zed.dev/docs/extensions/languages.md	200	2026-12-23T14:41:55Z	35f20391ad5be8ce074c54cab3a1bf86fbd6b33dcc0eccc29a87660c47403167
+V10 Zed	https://zed.dev/docs/extensions/debugger-extensions.md	200	2026-12-23T14:41:56Z	6bb9340d5c0584a5356a0061ce287c8547a3cd72fab8ade59924157ccc9d4e4c
+V10 Zed	https://zed.dev/docs/extensions/themes.md	200	2026-12-23T14:41:56Z	4f4285b46d3b7b1116ed38e5b695fdaa56aed10ba97ab176b864e9ab464d909a
+V10 Zed	https://zed.dev/docs/extensions/icon-themes.md	200	2026-12-23T14:41:55Z	6676128fdc63fe69e3c2fcd8f08c4b87c4c42ec6036bce390a63aa10cbbf1ba2
+V10 Zed	https://zed.dev/docs/extensions/snippets.md	200	2026-12-23T14:41:55Z	20cdb720fa64a0088bc5733922ed759d82d659f7aa92f55d0b9da4f7919e25b0
+V10 Zed	https://zed.dev/docs/extensions/mcp-extensions.md	200	2026-12-23T14:41:56Z	61dc13aaf0b331a79a3580b04e137b5b9e335a804a18297fffdc51ec9503c104
+V10 Zed	https://zed.dev/docs/extensions/agent-servers.md	200	2026-12-23T14:41:55Z	e88b65717cbfd57a97ae718ca9cc2db923e4aebe6a9e6d6e3c51b8bf7b37d04e
+V10 Zed	https://zed.dev/docs/reference/all-settings.md	200	2026-12-23T14:41:56Z	6fa6b877778e98a20b5da3149679a6a53afb0527ce7bbf85a771e9c409d9f185
+V11 goose	https://goose-docs.ai/llms.txt	200	2026-12-23T14:41:56Z	fef67e9d2e2e15b93efa10df35e957675867759cd32d969946c5ef0a9bc1dcb9
+V11 goose	https://goose-docs.ai/docs/getting-started/providers.md	200	2026-12-23T14:41:56Z	facaa190e4ace102a7245f5d7c5cc73cd34f962f7400b24f3bfcec30b6808384
+V11 goose	https://goose-docs.ai/docs/guides/config-files.md	200	2026-12-23T14:41:56Z	191bcb25e659eb02c2f16b6fcca7d3ab700c228fbc0a3638f485e36b54cd4765
+V11 goose	https://goose-docs.ai/docs/getting-started/using-extensions.md	200	2026-12-23T14:41:56Z	7bc0c8f18436134db29a2b67ec809c3049c3b9305a631bf6869851d98421beb6
+V11 goose	https://goose-docs.ai/docs/guides/managing-tools/goose-permissions.md	200	2026-12-23T14:41:56Z	f70612c2a95d84c4803baeaab34ddc681af0964c20511cf9419e6aaae8444878
+V11 goose	https://goose-docs.ai/docs/guides/goose-cli-commands.md	200	2026-12-23T14:41:56Z	c2ccd2b63c70e0392aed1adca44c128c42e33c55b1e4797ed9dfc16c6b65a026
+V11 goose	https://goose-docs.ai/docs/guides/context-engineering/using-goosehints.md	200	2026-12-23T14:41:56Z	9b76d4f528e0dd0c09f835656d1e9d6b34fd014ee1bc673d8474e31cbf416bb8
+V11 goose	https://goose-docs.ai/docs/guides/context-engineering/using-skills.md	200	2026-12-23T14:41:56Z	3b8080f76ae8cd01a002a490b1a2bc04ece29bbf304a51f9b141b03b7b9b4b5d
+V11 goose	https://goose-docs.ai/docs/oi-kit/acp/reference.md	200	2026-12-23T14:41:56Z	fa998026c6caf776f874d71ef55f510eda12b9c83cab61a824ea5d5e10861017
+V12 OpenCode	https://opencode.ai/docs/llms.txt	200	2026-12-23T14:41:56Z	b89a4a0ca94fc263b1e7a07ba2389a48b6a5d7c287ae0e4462df5728e3007762
+V12 OpenCode	https://opencode.ai/docs/config/	200	2026-12-23T14:41:56Z	6c66b30e2af5eed6aae80d85ecb924c388f26fbc44b1382dd95f5b50f3a38b32
+V12 OpenCode	https://opencode.ai/docs/agents/	200	2026-12-23T14:41:56Z	fd86d11090bc738b08ddd9c4c8ec98404c32546c552ccb4e3a0a0ec41777067e
+V12 OpenCode	https://opencode.ai/docs/models/	200	2026-12-23T14:41:56Z	02e01887d6717e49bde24d6c2420198f0844c639505045a55576560669ec1d11
+V12 OpenCode	https://opencode.ai/docs/skills/	200	2026-12-23T14:41:56Z	51b94ee7ea84880d1b15234f5702a4a902c8c1f56b9277e1d074166f0eb3203a
+V12 OpenCode	https://opencode.ai/docs/commands/	200	2026-12-23T14:41:56Z	990efb2ed1164931db6669d7b2607cc91ed1beca073a6d45240d0bb42156b499
+V12 OpenCode	https://opencode.ai/docs/plugins/	200	2026-12-23T14:41:56Z	5317086c8459ab024551bf657c5355aa70e2a82b78ce8a15e71217f8683d66fc
+V12 OpenCode	https://opencode.ai/docs/tools/	200	2026-12-23T14:41:56Z	cd9e049085338b97db2d3cb0beb350f5b19ebb40f7dd32188b20d3cc6d8e4c83
+V12 OpenCode	https://opencode.ai/docs/mcp-servers/	200	2026-12-23T14:41:56Z	56caad527db29ba627f0a3a49599e6622d71b54fd3cbbdf5f94b010552545466
+V12 OpenCode	https://opencode.ai/docs/permissions/	200	2026-12-23T14:41:56Z	9303f891bfcaa2fac89f592ebd1fd244530b9975547060e0f7f564fa52352c98
+V12 OpenCode	https://opencode.ai/docs/policies/	200	2026-12-23T14:41:56Z	30344f3d83bee413bbbed1108ba276d3d35898792ac7df2d18ff478522408bff
+V12 OpenCode	https://opencode.ai/docs/instructions/	200	2026-12-23T14:41:56Z	2d21d3e5b8aefa11c9087d7f565d8e063a95535e37e39991092f5a2fa4cedca8
+V12 OpenCode	https://opencode.ai/docs/cli/config/	200	2026-12-23T14:41:56Z	357461c1e30048144115374ed57eb92004a8cccb4814b6cb1811b9a7e247a4c7
+V12 OpenCode	https://opencode.ai/docs/cli/commands/	200	2026-12-23T14:41:56Z	2b1e7d70e93f526cfa78020ffb619205a99bf99470bf53db9183e9a75158e783
+V12 OpenCode	https://opencode.ai/docs/cli/plugins/	200	2026-12-23T14:41:56Z	382665048ea481fdf32dcba20512eee8e5fa7f5590636a88823e3e02dcb4137a
+V12 OpenCode	https://opencode.ai/docs/build/plugins/	200	2026-12-23T14:41:56Z	8dceb37a90239e90d11e956ce943573d03772d097be6a2df3389e5a5ff274b87
+V12 OpenCode	https://opencode.ai/docs/build/plugins/server/	200	2026-12-23T14:41:56Z	8eae36941b17b8ee903a1c4be6475ab5fafba5b3fa51e119d4b764f209b9927f
+V12 OpenCode	https://opencode.ai/docs/build/plugins/cli/	200	2026-12-23T14:41:56Z	3ae0aec06cf9e0433fb06c5cfbd1709fd09256dedaf36d8d53b33f24a701da75
+V12 OpenCode	https://opencode.ai/docs/build/plugins/gui/	200	2026-12-23T14:41:56Z	9a16f9f81da65db0f9f14c99c4180f3e526d3c14dc07cffe5dfa3b50044426e6
+V12 OpenCode	https://opencode.ai/docs/build/plugins/rpc/	200	2026-12-23T14:41:56Z	68c57a992b3369ded247e262caae064b7820c4890c43cc54c2aca7e29981e5cb
+V12 OpenCode	https://opencode.ai/docs/build/plugins/migrate-v1/	200	2026-12-23T14:41:56Z	ad8a1b3f7237763d2ac11b8eade5a4603d0d1c8417d3586ebde9b0f8c6ccd7bd
+V12 OpenCode	https://opencode.ai/docs/build/plugins/effect/	200	2026-12-23T14:41:56Z	d180f86d714560722cd999798cad986f646b376c3ffe4886eac336306bd87fb7
+V12 OpenCode	https://opencode.ai/docs/build/plugins/effect/rpc/	200	2026-12-23T14:41:56Z	8a92a52354dd419906989a29a1d600f1e4d92d3cee810dd3c04ecca4422e7d10
+V12 OpenCode	https://opencode.ai/docs/console/models/	200	2026-12-23T14:41:56Z	3b8916ca396f8b39e99156e64ef56a55d32b9d162d35b8af14e8b1c7adcb3d3f
+V12 OpenCode	https://opencode.ai/docs/console/api/models/	200	2026-12-23T14:41:56Z	885c30c2f99db6a72b49939dbbb4ef14cdc991329d624340905cbfdf81900f97
+V12 OpenCode	https://opencode.ai/docs/console/api/budget-policies/	200	2026-12-23T14:41:56Z	d04a5d81e44d0d9a375d9e3e12c04606537958146ce5fee11b91aab5aa8e4155
+V13 Factory	https://docs.factory.com/llms-full.txt	200	2026-12-23T14:41:57Z	192bd7ee891f885c8a3f60b659e6d1230619425f9be215974b0aad58845d760e
+V14 Antigravity CLI	https://antigravity.google/llms.txt	200	2026-12-23T14:41:56Z	0bc762c06e609cfeee7bbfc6522e1092db972bf6ba633e7e690857c99ab3f2af
+V14 Antigravity CLI	https://antigravity.google/docs/ide/extensions/	200	2026-12-23T14:41:56Z	05ab3135029a34565a8d809da2d9ec56c93713128197e82dc0c80d928c4dfaf7
+V14 Antigravity CLI	https://antigravity.google/docs/models/	200	2026-12-23T14:41:56Z	7b887c0056715638a78322fff44e41e602a3512016c68ecd761df7eda1e8041c
+V14 Antigravity CLI	https://antigravity.google/docs/cheatsheet/	200	2026-12-23T14:42:02Z	9bf5b764445432e222ed6815c08d59d5edb5ead73740d40ab63237ce7d867163
+V14 Antigravity CLI	https://antigravity.google/docs/voice-mode/	200	2026-12-23T14:42:05Z	98fa6c484d46830f6ed828ed32f743ae1ee69c734fae6f8900d7e5b454efdcda
+V14 Antigravity CLI	https://antigravity.google/docs/search/	200	2026-12-23T14:42:05Z	f943e366269fcf51ce64596fa0581309380ea84f211262201fed79f495997f8d
+V14 Antigravity CLI	https://antigravity.google/docs/remote-agents/	200	2026-12-23T14:42:01Z	7102581eb9908abfc644a928be9f27efa7a67354acfc94e24e063087465856ba
+V14 Antigravity CLI	https://antigravity.google/docs/settings/	200	2026-12-23T14:42:01Z	a154ff93f392d939c802b80d634165809ec2f3b760f8f1b47d4d6584841c7bb3
+V14 Antigravity CLI	https://antigravity.google/docs/agent-settings/	200	2026-12-23T14:42:02Z	1ed4aaec44e5dacb933cf2477164b59b224ab29e0e7fb741e88e0484563ecdfa
+V14 Antigravity CLI	https://antigravity.google/docs/customization-discovery/	200	2026-12-23T14:42:02Z	71bcb86d16f7e99eb87bf4c51336742ad6829e30738529ee30f03d87b6ae8a98
+V14 Antigravity CLI	https://antigravity.google/docs/mcp/	200	2026-12-23T14:42:02Z	3029b545f7f43e11e0f9cbcaec1c2616214f5007a25648fadaa8af364cfabfc1
+V14 Antigravity CLI	https://antigravity.google/docs/mcp-apps/	200	2026-12-23T14:42:02Z	1a2bd47c6df5da9228dc39b561c2a7e61ca2bdb8bf11485a0962322b033cf985
+V14 Antigravity CLI	https://antigravity.google/docs/skills/	200	2026-12-23T14:42:02Z	a5dfeb3742fe9739e51191c53e4a225b77078d28a6ab050256036a48226d65af
+V14 Antigravity CLI	https://antigravity.google/docs/rules/	200	2026-12-23T14:42:02Z	9ba78272c2c07f1cb1587c87c15bb1e6ef1f1cfa5e1598cd6d532d66c7966637
+V14 Antigravity CLI	https://antigravity.google/docs/slash-commands/	200	2026-12-23T14:42:03Z	e9989536c4bed27fb43afdf15a09f5f4e224f6cdd99187eaed54c510c04e058d
+V14 Antigravity CLI	https://antigravity.google/docs/plugins/	200	2026-12-23T14:42:03Z	9bf9ca887cef5c1f03092cdcec95df0948e0702a71d6d56d917425f99406a4d4
+V14 Antigravity CLI	https://antigravity.google/docs/hooks/	200	2026-12-23T14:41:56Z	2217f0dc13a110ed76320e190da09a1a8ceb24a7209867c50b485fed976446dd
+V14 Antigravity CLI	https://antigravity.google/docs/permissions/	200	2026-12-23T14:42:03Z	d2a838d5fe82d2545b159f4c20e52a5b4f5743522402e4d06e590fc1c33a675f
+V14 Antigravity CLI	https://antigravity.google/docs/sandbox/	200	2026-12-23T14:42:03Z	c922ea563a73c965d2967df4734090905489c1f0bb967cb66d6310d2be04eb48
+V14 Antigravity CLI	https://antigravity.google/docs/subagents/	200	2026-12-23T14:42:03Z	c081aa9955c311d244c7e05640b2c35f1d5cd1fe30b3d71b6df4b475501582d6
+V14 Antigravity CLI	https://antigravity.google/docs/commands/agy-customizations/	200	2026-12-23T14:42:03Z	923d32496108fb3217620894d739838aeae3b36b129290970e9984be01fa37f7
+V14 Antigravity CLI	https://antigravity.google/docs/commands/antigravity-guide/	200	2026-12-23T14:42:03Z	f14e1a1c64ed2a463c030086f4f2af1db4d416ab6833f54bff9373c9db91bc8c
+V14 Antigravity CLI	https://antigravity.google/docs/commands/automation/	200	2026-12-23T14:42:04Z	3ad3f8f5c63ec8522a1bc6825ac377402f0371050234cb9fc2ba511846c94df1
+V14 Antigravity CLI	https://antigravity.google/docs/commands/browser/	200	2026-12-23T14:42:04Z	89b719e17b4d80987e658e8e7ac1ca6cbaf5931546c55cbba346b77cdb3e31c2
+V14 Antigravity CLI	https://antigravity.google/docs/commands/btw/	200	2026-12-23T14:42:04Z	cea4012e20468c70baac52acf732f8d1e2677c0e4fd976973a758507146563a3
+V14 Antigravity CLI	https://antigravity.google/docs/commands/compact/	200	2026-12-23T14:42:04Z	3c7e84a30e336ff9bfe7aabf97e7e42a36314d9f1f98e91e2f141772fb8124de
+V14 Antigravity CLI	https://antigravity.google/docs/commands/generative-ui/	200	2026-12-23T14:42:04Z	6a94eec5138390801f50c0e29e94dc2f9e382cd508a8ca32b2e41ae5ec04b965
+V14 Antigravity CLI	https://antigravity.google/docs/commands/goal/	200	2026-12-23T14:41:57Z	a2aa6ad127966e7abf8eaf2096d967992cef6a3585632c9782e4d648c77c7842
+V14 Antigravity CLI	https://antigravity.google/docs/commands/grill-me/	200	2026-12-23T14:42:04Z	aa6c3d38b90b4c1952c8554bce27f1b8e797afe2b732a0755a573e3e7f4d60d9
+V14 Antigravity CLI	https://antigravity.google/docs/commands/learn/	200	2026-12-23T14:42:05Z	e5e98db37e09c669ff11734a526321388fb06fc062218ac8c690d94a2d7c370e
+V14 Antigravity CLI	https://antigravity.google/docs/commands/mcp-app-development/	200	2026-12-23T14:41:57Z	dd6aa879022949acd0b0c57945919a4f9bb464c8c4f603d2079ec9fbf17135f3
+V14 Antigravity CLI	https://antigravity.google/docs/dynamic-workflows/	200	2026-12-23T14:42:05Z	b1e2c5706f5ac7a4b32f144301a592b08a9b458260bf5406c68e9ce13cbb155d
+V14 Antigravity CLI	https://antigravity.google/docs/commands/schedule/	200	2026-12-23T14:42:01Z	2a66a3afd60164e39e81c174c50db5e62e6e7b05dab329c8887018a287765b7a
+V14 Antigravity CLI	https://antigravity.google/docs/teamwork/	200	2026-12-23T14:41:57Z	5f36c8f8ad9ef3ef21acedd27136426a9259ffc2fc07aee7064ac75a96678075
+V14 Antigravity CLI	https://antigravity.google/docs/build-plugins/	200	2026-12-23T14:42:01Z	c48a84ba28510c2b8eef5bba51d5cdc46e697d97fec458dff7f8d9f5dbd42a14
+V14 Antigravity CLI	https://antigravity.google/docs/cli/using/	200	2026-12-23T14:41:57Z	8b487ccdcc31c73fbf598dfcd1e33a3a8dc68aa6c847b6a318f4f1082e890041
+V14 Antigravity CLI	https://antigravity.google/docs/cli/prompting/	200	2026-12-23T14:42:01Z	50eb5e489408a61e9a545b28d1527046cdf13c8cb5b2743cb0a6fba911bd5e08
+V14 Antigravity CLI	https://antigravity.google/docs/cli/headless/	200	2026-12-23T14:41:57Z	1c0555cf84b23320f032af758de565b02a43597e95c3149fa68f0c104d9a0146
+V14 Antigravity CLI	https://antigravity.google/docs/cli/modes/	200	2026-12-23T14:41:57Z	2122e2798698538a8d5c041671858aae610e1deb6a70ae8b00a7d926dfdfc8e6
+V14 Antigravity CLI	https://antigravity.google/docs/cli/vim-editor-mode/	200	2026-12-23T14:41:58Z	2170ec8af529d1c54dd738d8b72d54a7eeee1b178f0bc5adf0c428b6ceff5d89
+V14 Antigravity CLI	https://antigravity.google/docs/cli/statusline/	200	2026-12-23T14:41:58Z	1d7eeb094afd79f10a884695496b8603dc8f723fe90c2a73d760a5449d2de98f
+V14 Antigravity CLI	https://antigravity.google/docs/cli/title/	200	2026-12-23T14:41:58Z	41e620e96a00912fd705231101562cff3ba0cc4765f4f8597c55c6f37de5c1e8
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/agents/	200	2026-12-23T14:41:58Z	7a019f025748371a3b0084541f12e48af73fdb9ca28421c1ac11aa71beb587f0
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/changelog/	200	2026-12-23T14:41:58Z	c619a993550b65cc3e657e829b91ca1b4f8abd3740e31f74b4737b08cefeb0b6
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/codesearch/	200	2026-12-23T14:41:58Z	2d907d707a20e1aa1304c13bba6aee45d0429896e5dbbad328e51ce8fd4f2aee
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/context/	200	2026-12-23T14:41:59Z	fab46cda10baa55516d180a5cf55ec9b3dc4d399a0b69102deb3c325a58b1e6a
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/credits/	200	2026-12-23T14:41:59Z	74c740e7fa8467fded0460d3713173a1fcc3c329acdf0b340ba5a88ec688a70d
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/diff/	200	2026-12-23T14:41:59Z	de67207b691a4e5223e69d30920c87410fcc0883203483a958fd61d2699b7beb
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/effort/	200	2026-12-23T14:41:59Z	d2a5d121f0b875cd0bc387693d6785fc6ff9d62b10569eb6e51fbb834986463a
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/permissions/	200	2026-12-23T14:41:59Z	b8674eb516ddc1e1671e867b933b31ff25aeba546200c8ba39d17fec81c98ea5
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/resume/	200	2026-12-23T14:41:59Z	eda0b2054434a01daf8ff1cfda5a9b487daabeaa22471ad7129956d01e12ee8c
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/statusline/	200	2026-12-23T14:42:00Z	fdaeac73f534ab823841768f24611d5f34c6f70b58eac18363fc86f34c0b89c7
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/title/	200	2026-12-23T14:42:00Z	1f46419f05ad27d3499c818b9665334b6121279451db4c6f09a37086d618158b
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/usage/	200	2026-12-23T14:42:00Z	720bfb4a371371a6b6b6909a7377b725ad06b1e558125602d5a4ba8fba57eeaf
+V14 Antigravity CLI	https://antigravity.google/docs/cli/commands/voice/	200	2026-12-23T14:42:00Z	ccbf48afa2ad4be01da8b44e28418fd7d8192254722049499c80004a2d9f966d
+V14 Antigravity CLI	https://antigravity.google/docs/cli/reference/	200	2026-12-23T14:42:00Z	76d98332e22cc7f5a86e5c51f30bbc5045ff3765dffeecdd61bbcdd1c0d148a3
+V14 Antigravity CLI	https://antigravity.google/docs/learn/prompting/	200	2026-12-23T14:42:00Z	2a8d4afdb67df76f0e2f4ce331805be380f588e7957e67469a76411c05600815
+V14 Antigravity CLI	https://antigravity.google/docs/learn/context-and-tokens/	200	2026-12-23T14:42:00Z	667b55dcc2bda07f05f43769d58eb681a4bf97c0957dee669ea763eb5e73752a
+V14 Antigravity CLI	https://antigravity.google/docs/learn/how-agents-work/	200	2026-12-23T14:42:01Z	acacb572004f6a5822c9ed1f8ed7a8f73098ddac49826f2a7ab050b7058ecf93
+V14 Antigravity CLI	https://antigravity.google/docs/learn/choosing-an-agent-pattern/	200	2026-12-23T14:42:00Z	9dc324bea7f1d09dbdfc78d554694f26369517cca389c1c66b73a9d038f5c019
+V14 Antigravity CLI	https://antigravity.google/docs/learn/permissions-and-unattended-runs/	200	2026-12-23T14:42:01Z	4fc88b6650919987876fb255f7c01fec026b610f37f402d415661c672126f225
+V15 Grok Build	https://docs.grok.com/llms.txt	200	2026-12-23T14:42:01Z	d93eaadacd5ba9427b34b317f411b65b039b403d99c32641e1dbc4cbda8fb564
+V15 Grok Build	https://docs.grok.com/build/agents-window/get-started/quickstart.md	200	2026-12-23T14:42:01Z	e9b13de691cf8a8f635adfa75ef9149584a5e4d00e764463fc09bf6468d36aa4
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/getting-started/install.md	200	2026-12-23T14:42:01Z	7bf05f846adca329c752938a31a76490b4483211344b956c022d6bf3e0b809df
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/getting-started/first-project.md	200	2026-12-23T14:42:16Z	4c633c2f7d21d3f9f6f11f81d9595e76dbc46371cc3be96b2a4627e6c68d56af
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/getting-started/build-ai-coding-agent.md	200	2026-12-23T14:42:11Z	d9a3f7851e895b3583129438b177835047f5507f8ed9ac9b4fc7b31eb9e1625e
+V15 Grok Build	https://docs.grok.com/build/agents-window/configuration/migrations/vscode.md	200	2026-12-23T14:42:01Z	34a0e6e2b5f4a098ea0836599ca473e6a175a06451ae6487145e244e1d56eebf
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/getting-started/migrate-vscode.md	200	2026-12-23T14:42:17Z	fdbda7aed78a48c1ceb468291963f3936a67fd3c989c941f6316d33a99e78d28
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/getting-started/migrate-jetbrains.md	200	2026-12-23T14:42:02Z	915bfdc6c5744826ada006296854d8acc6f7b8bd3e9a6dd98a0768501bc5a154
+V15 Grok Build	https://docs.grok.com/build/agents-window/help.md	200	2026-12-23T14:42:02Z	aa2119cc43ea724a6f6332012c9db41479310e47fc5403d9477e22a59134c530
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn.md	200	2026-12-23T14:42:02Z	d7a0cdcb1414f7cc79ee897095dc77691ae20e3087133400e7fa8cd13aa2adb1
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/how-ai-models-work.md	200	2026-12-23T14:42:08Z	4f9bf2dc1c88ba2afa66ef0a54ed73f8bc5a27fcb93747723de8533f0271323f
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/hallucination-limitations.md	200	2026-12-23T14:42:07Z	278ae0f6fefbdf91f3aba25d6557633c516901445f49a47081ea217c4aee1d48
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/tokens-pricing.md	200	2026-12-23T14:42:09Z	7846f644f0731c35383e7f76132ab1a4c80c44af17871f171832faf951019161
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/context.md	200	2026-12-23T14:42:02Z	f1ef7e00668515aca58bf326145a187566e1046a4564ae830cfeffdbb7eadf8a
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/tool-calling.md	200	2026-12-23T14:42:02Z	377f84bf8a051a6e701244105f66d257b54e55793b7d5b68442396b4dca23486
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/agents.md	200	2026-12-23T14:42:03Z	edc02832b28efd3c3000dd6e4e7285bc52a4fa2c4431583edf9ffd42da5b15af
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/working-with-agents.md	200	2026-12-23T14:42:07Z	c2624923dd21c3bc44246503e1a02813da104e86b354f83bce18bd505a2d2f67
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/understanding-your-codebase.md	200	2026-12-23T14:42:02Z	94074bdca937524d3cb3ea090c340ffd768887c7dbd008e1077e8eb528497408
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/creating-features.md	200	2026-12-23T14:42:03Z	1cfe8ddc5d693b233d92bd33863e36bb11cbaaa3ae548348e4489422b551cd01
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/finding-fixing-bugs.md	200	2026-12-23T14:42:08Z	fd9963047c4d86a609f20722cb2738a212c4076b99893583567f09c9845c514f
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/reviewing-testing.md	200	2026-12-23T14:42:08Z	09f11241d8b4841f147ea78c0d6efd6955e05e442acd52bf1c95e31f9dc3cac9
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/customizing-agents.md	200	2026-12-23T14:42:08Z	cc1edbac2acdfe738d9ba129dc9fac0cc01cf464ea080c52b4000891ca99feef
+V15 Grok Build	https://docs.grok.com/build/agents-window/learn/putting-it-together.md	200	2026-12-23T14:42:08Z	4fbaffe91a48c824d251c2b1e76eacd6323c0abbeb1837eebfef7e9c6ba970af
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/coding-agents.md	200	2026-12-23T14:42:03Z	71aadd27f80a273595078291ad77356b76b155f10a3d94eeae521e460b2d5483
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/agentic-coding.md	200	2026-12-23T14:42:10Z	79f46c9890ad910c5a4c1e24a8610b55468bf9aae8edf4dd8a45b6fdf917efd6
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/ai-pair-programming.md	200	2026-12-23T14:42:03Z	409f6a14b349f02fe5a582b5c9f4a83b7e983b184113cc213951d63087be305d
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/multi-agent.md	200	2026-12-23T14:42:16Z	165d9a8e840d5003c95c92eb54172d905ea47af16243d53fca39e4809a434ff1
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/background-agents.md	200	2026-12-23T14:42:07Z	d402aef6e8336ceda3e57bea31eb2a9c2e88fee3b6a309c7b4c11105f133f69a
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/vibe-coding.md	200	2026-12-23T14:42:16Z	dccfb92581404b1525d9baccf1477e6454a0817866a422cf947d2614142d6195
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/overview.md	200	2026-12-23T14:42:03Z	62b2d88f68194b9e7141d5a1a56e82bf40a1e1b3d4c059478cea85d26d31dd54
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/agents-window.md	200	2026-12-23T14:42:17Z	d1c771634764b222fcb3847ea84a0b5ed6f81a743d287c8fbca17c53363051f0
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/projects.md	200	2026-12-23T14:42:17Z	40a81def59483e846879830a27245f42bc7a956846298c3d34e07c95624b97e6
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/projects.md	200	2026-12-23T14:42:03Z	5b8dfbff621a4bd6e910f782e3b866f7977c7988bdd40ac2fc3508cec556636f
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/agent-review.md	200	2026-12-23T14:42:03Z	c967ecd76bdc530f92319c3958f4da0777e9ad4457d522f82c96d029a3c4a29b
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/plan-mode.md	200	2026-12-23T14:42:07Z	d70807026b9a1df93456a59abffebb380038bc59c2f46a7c45eb09f2d63945fa
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/plan-mode.md	200	2026-12-23T14:42:07Z	fe38425c92c322a9b82ee6b796cc681ba899f98a6a3a9654787ceed321c8ee58
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/prompting.md	200	2026-12-23T14:42:04Z	51140f6dad30e1ffad34ce984792d5bb0c11df736f3c05fa6ae330521a507566
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/voice-chat.md	200	2026-12-23T14:42:07Z	5610b318016827249b58c13cadb21d2a593357e33ff363d5d85d98f802455629
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/debug-mode.md	200	2026-12-23T14:42:04Z	bfa3323ef63ce83ae36c6f5da2107e401dcc78b7b23bcbd2cc1aacdfd6d898b0
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/debug-mode.md	200	2026-12-23T14:42:09Z	f5d8ab1866c82583897cbef9895b64306c0f14e66f647fe54f3fdcac51613e44
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/design-mode.md	200	2026-12-23T14:42:04Z	3859fbef795b467a673d5797b2e176bd1607a4f784dbf3eb2e2106840cb720ae
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/security.md	200	2026-12-23T14:42:08Z	9fa517198c83f6e015f1fc005254c34bdab0f23c0d41a45562c495e378ccfe04
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/security/run-modes.md	200	2026-12-23T14:42:04Z	0abf3b98d88fc0ff6c08be1205af5da38c8fb16b71c30c3a5e54d14af6391fd7
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/agent.md	200	2026-12-23T14:42:08Z	6c7fc170b505e17b72027f6c8e034058e6afb56fb07560b6b52c2f971224f707
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/ask-mode.md	200	2026-12-23T14:42:50Z	8f2b60be7a7b023f270f265040ad57451ebd41e2e66375fd4aa209e3c04fc9c8
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/max-mode.md	200	2026-12-23T14:42:04Z	1f4bb864affa214dc70353127e67be0b9a750ce038043c56471a97b35bbb1c9b
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/tools/terminal.md	200	2026-12-23T14:42:50Z	fb1935b8067ec59a896ff1500fc1d897707db33d709704360dc9d648ae0e997b
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/terminal.md	200	2026-12-23T14:42:04Z	cba7f81bbdb82c4d1c99f1a3c75632292b72234653ab716a43968002a00d13eb
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/tools/browser.md	200	2026-12-23T14:42:11Z	99e6ccf7d8d6e5972daca0921370d6bef14121adebb3d04cb11f181ac592d779
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/browser.md	200	2026-12-23T14:42:05Z	7a97759e946dcfeffe05dd896870e9a6b1fb7ac1851acdbfadace51355b70608
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/tools/search.md	200	2026-12-23T14:42:12Z	467b2b5e1f1c7b843769499283dc384098e21401294e721685219ee7d26abc50
+V15 Grok Build	https://docs.grok.com/build/agents-window/agent/tools/canvas.md	200	2026-12-23T14:42:12Z	65dd60e6dc464e4d13f6ff8fa708cfd48b1d547a8ef017268be988c6979495a1
+V15 Grok Build	https://docs.grok.com/build/agents-window/configuration/worktrees.md	200	2026-12-23T14:42:12Z	2b58a491aec2debe4246a86aa37a8c67f215e1fb0abd043429727318d8291194
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/tab.md	200	2026-12-23T14:42:14Z	d6fcbdfeffd5d29f952cca8cf21de4c47995b1532c15d7bad9ced6dc81173c9a
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/side-chats.md	200	2026-12-23T14:42:14Z	39322797100fad9622c617a40d556b358010d056e370a0823702d04ec0e1bd93
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/conversation-search.md	200	2026-12-23T14:42:05Z	795672fa0779c99da24583a96c0bc2d6831efc5f7005c39dc0154c373fc2b74a
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/ai-features/shared-transcripts.md	200	2026-12-23T14:42:06Z	85f24de95901036e630ead4936694870ecb7b97b4de5e6c719ce96d29f22171a
+V15 Grok Build	https://docs.grok.com/build/agents-window/customize-cursor.md	200	2026-12-23T14:42:06Z	ed364305ce2307b8732ec252c2d7d5b816d55c3fd22eec7cebe9695420849587
+V15 Grok Build	https://docs.grok.com/build/agents-window/plugins.md	200	2026-12-23T14:42:06Z	d1d971e3e8117ab0a0d3c535718acd1f1181fc2a1390c5d0970d9e26fe8c96ae
+V15 Grok Build	https://docs.grok.com/build/agents-window/help/customization/plugins.md	200	2026-12-23T14:42:06Z	af46f3d716653e03815bff73868de0c6a30f58ef877ae7e1d460973d3ab6f6bd
+V15 Grok Build	https://docs.grok.com/build/agents-window/rules.md	200	2026-12-23T14:42:06Z	34d9898b1fff02dc7ca6d74b96449f9642454ffd9b3dce5a38a7b1ba56aefcbd
+V16 Muse Code	https://dev.meta.ai/llms.txt	200	2026-12-23T14:42:07Z	be75589e66d437a4cd26207aefcadee6b55d5724868733419e0d52e902f3cca8
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/extending.md	200	2026-12-23T14:42:07Z	a8b88d3a4fa06dc1c594e62c10fef5f387008886ed0811c4cce34918bbb79e73
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/agents.md	200	2026-12-23T14:42:07Z	f09b9ce40648b7edcf2e5c4564a616cd3e690fbd7301617443ffb079aa16f642
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/cloud-providers.md	200	2026-12-23T14:42:07Z	ff9dcac2928c32f05f008688e113568ad9005b4452d2ecb26647f3c68303d5c1
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/configuration.md	200	2026-12-23T14:42:07Z	4629f5464fa7bae778d143079d58c80fc0fedc90f190c206c980b45129867b41
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/interactive.md	200	2026-12-23T14:42:07Z	7cbc26082be86df937877e8a7324042cc06f892b0298f5b8c5e9a89d47a5a3dd
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/permissions.md	200	2026-12-23T14:42:07Z	6bbe60a32612f9471847f4d585136e2ff999ed121765afbb13bb6fb5f4167a49
+V16 Muse Code	https://dev.meta.ai/docs/muse-code/workflows.md	200	2026-12-23T14:42:08Z	24a1f2e776b1386adfb46cff4e1a393237203d3547e2edd1c69f7059986c7e3d
+V17 DeepSeek Harness	https://api.github.com/repos/deepseek-ai/deepseek-harness/git/trees/master?recursive=1	HTTP Error 403: rate limit exceeded		
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/README.md	200	2026-12-23T14:42:08Z	0f5516be2acde776f05572cbc8c3093c90549afe04ce118e11157d073d5d15f4
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/AGENTS.md	200	2026-12-23T14:42:08Z	9ef46f6415996e9331318826971df89b64ef9e2724449a220465979a662a4e51
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/agent-lifecycle.md	200	2026-12-23T14:42:08Z	445f35864d4432677e7ea0a28816d97fd3dc2b51a90dc8fe8cb10fd283df2f95
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/config-catalog.md	200	2026-12-23T14:42:16Z	fd60334b780233d4238fa0163e4e9a0150ee09e49336abe794ec82036c7fc377
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/cookbook/adding-a-plugin-preview.md	200	2026-12-23T14:42:16Z	6b5958e8a01de65546a73ea9feb9e69ac2c4ffd360b42ca4ce268ea43cda6e1b
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/cookbook/adding-a-settings-card.md	200	2026-12-23T14:42:16Z	16aafccc2a7c5d6ae1e359d208ecbdf44f4324c7cf8d0de01c6c5a0f0844ea40
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/cookbook/extension-cookbook.md	200	2026-12-23T14:42:08Z	4b02a495f63e369a6d9644c07733bc1c407660a71fa1925ad2210e739c86ef67
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/cordis-api/context.md	200	2026-12-23T14:42:08Z	6c6053bea3d8016b461d06f68d072e642a374b5ea1806abc5915429cf61f0105
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/cordis-tutorial/01-first-plugin.md	200	2026-12-23T14:42:08Z	d9e7fb1f2b1f14fa721c11fa390a3c852026ca5587fcde583baeb2e8896c6271
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/cordis-tutorial/05-config.md	200	2026-12-23T14:42:16Z	fc1a8f5342609e98b2c1c58cd88fa6b513f62dd8d1655ed4a09a2a0942fe8528
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/deepseek-llm-api-wire-extensions.md	200	2026-12-23T14:42:15Z	0375f8aca22177a6ccdc1b92e7bcfa509e3cd2de7a3baadcffe76a3114243abd
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/i18n/translation-rules.md	200	2026-12-23T14:42:15Z	4ce7dfea77c4a4bbab5f466820e3d8e471029ff024e22a90892eb451f8e01f48
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/persistence-changes/2026-09-19-external-subagent-catalog.md	200	2026-12-23T14:42:08Z	a4024f4f10e925def9ed73b1c349eb67d39682c1b166722b38fdb49d43c511a8
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/persistence-changes/2026-10-19-plugin-reference-source.md	200	2026-12-23T14:42:08Z	0e1f1ca02f2adc5dfae9acb9b83ae13a45e100bc9ae2abcc8a1e4d783bd8047f
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/persistence-changes/2026-10-25-skill-catalog-incomplete.md	200	2026-12-23T14:42:08Z	d272ef0a255a7d8c9d59e149bfa3823c72eb2576432ae2f3c075accf1cd33e97
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/persistence-changes/2026-10-27-subagent-settlement-attribution.md	200	2026-12-23T14:42:10Z	9dbcd1b842516147cf9c3c528dae519b3263cfc0dbf82e3845f9949aae93a574
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/persistence-changes/2026-11-02-subagent-catalog-names.md	200	2026-12-23T14:42:11Z	516489f2e0434a8e34174faa0a1152d4e825b06a3a893e8bc8e0e3aa02e18314
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/persistence-changes/2026-11-18-cua-activity-context.md	200	2026-12-23T14:42:09Z	4b001ce29f4a6ac4e1d371a83ece5d3c55666ea0b36fe885d84c46e87e08b082
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/postmortem/0003-web-agent-gui-feedback-loop.md	200	2026-12-23T14:42:17Z	b3127e3b387e95dc167a85edb5a2c97f73a3b1029fb81f3dfad16709d5586b0a
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/subsystems/agent-team.md	200	2026-12-23T14:42:09Z	f4112a43fd571bf69186704629b60263157b65f3d50d1b27178b10603d8d2a3a
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/subsystems/extensions.md	200	2026-12-23T14:42:09Z	875263fe5a363c9bfc44b61e39c77ae9c0485390c70e8158ed3244b63a95baaa
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/subsystems/mcp.md	200	2026-12-23T14:42:15Z	2fdc3e12e326dbdce3b18ac56f4f8c86464fde1e6d072b9a79e579f25aaba443
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/subsystems/settings.md	200	2026-12-23T14:42:09Z	f928e56c58691c887eacb5aeff066edac574a01bf0d49c471e01017b591c1b7c
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/subsystems/skills.md	200	2026-12-23T14:42:16Z	24926d6acef4867192778b23879648e84b3ec4130987654e6b96db2d2e662f78
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/subsystems/subagent.md	200	2026-12-23T14:42:09Z	51b1ecbd3fe4a45b457c69f1f7ac6a2e4747398797f5b0a9e998fa7dcfef23a7
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.0-rc.2/subpath-plugin-display-manifest/guide.md	200	2026-12-23T14:42:09Z	e3eaadd5fd8cf8e0880a8a71c1d6c8ed241d8f0ea5f4f864de805f93480b16c0
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/instruction-home-override/guide.md	200	2026-12-23T14:42:09Z	d50fe44ee6d107ea1021fb39e550cc729eded3f969dbb6f16be36f17652d1e17
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/jsonl-persistence-plugin/guide.md	200	2026-12-23T14:42:09Z	9b1f3ab2d0192e7f76bf6cc7c3f16a9068257f5a4485b1f3f8e34bcf35667d3e
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/native-subagent-bundle-tools/guide.md	200	2026-12-23T14:42:09Z	010e09fa7040fe28c1144735d78fa98a26cec1903a67aa1e3b3f254e43aca678
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/plugin-option-placement/guide.md	200	2026-12-23T14:42:16Z	3943ae43c7fe0bf89a7aea9033d76a4b1875f6a3cab0a1f5a12a2de1b89b9830
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/subagent-activations/guide.md	200	2026-12-23T14:42:10Z	13fc26e88b3bd9c335650c04fd1ea3999d9d89cfbc2edaa9d89b817a731bd073
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/subagent-preset-composition/guide.md	200	2026-12-23T14:42:10Z	8437158be04d4d3ee2bbf2fd48160bae283cf5febeb1dde334898e1181313174
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.1/web-listener-trust-config/guide.md	200	2026-12-23T14:42:15Z	71c1a0da684ee79b16843632640feea0059da63a24055828b4b95de69286c8d3
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.2/plugin-install-over-installed/guide.md	200	2026-12-23T14:42:10Z	a4c08fb64fd941d32bb9d9f81a95683205d3e503619a13dcbe0d1a5496d37c2f
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.2/plugin-manager-view-fields/guide.md	200	2026-12-23T14:42:15Z	c196fa984dfd78b1fe62db1295abf7d5c815e3461dac7a8f27a8f76393d31404
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-alpha.3/plugin-engines-dsh/guide.md	200	2026-12-23T14:42:10Z	06ffee38697f1ac0663f980b80cc316874146666d60b650b046d37499c0293cb
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-rc.1/agent-instructions-chain-budgets/guide.md	200	2026-12-23T14:42:10Z	2ca7efabcd86f05155891f0bb384c445b904cd3ee276e0fb8f938ba608a30660
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-rc.1/subagent-control-tools/guide.md	200	2026-12-23T14:42:10Z	9e3335f775cb5c2f644dafa82903323e81e8a3bedb281f0b427971e578b3bd78
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-rc.2/agent-runtime-owner/guide.md	200	2026-12-23T14:42:10Z	1a0f30187268644fa6e270bb33860976ffe6a8b06804ca0f92d64f270a6664c3
+V17 DeepSeek Harness	https://raw.githubusercontent.com/deepseek-ai/deepseek-harness/master/docs/upgrade-guide/v0.2.1-rc.2/agent-team-subagents/guide.md	200	2026-12-23T14:42:10Z	b66dda51ee5d184cafbb1f82ac215bd4b6cfa9e409b7bb9179047e03d5845481
+V18 Mistral Vibe	https://docs.mistral.ai/llms/vibe/code/llms-full.txt	200	2026-12-23T14:42:13Z	8709e1c57357653bd558722d8dc1874fc208f1b9d0c099b94168070bb0ddbf58
+V19 Pi	https://api.github.com/repos/earendil-works/pi/git/trees/main?recursive=1	HTTP Error 403: rate limit exceeded		
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/README.md	200	2026-12-23T14:42:11Z	6ed49faf3c8c67540adf2e841a50c7d094849ab3ff101255a47ee2e30a98587b
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/cli-integration.md	200	2026-12-23T14:42:11Z	edf8e723a70b4c3c40275db0391219e55d30597936212a9cfdef33963dd37f93
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/cli.md	200	2026-12-23T14:42:11Z	e5fdf380a7de0e2ff8e46c2b5704c02d1357f69665df3bfb871594244cf41f14
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/codemode.md	200	2026-12-23T14:42:11Z	ffd8b93467de58c3910fa7f72876ccce2216e3d909efb8e4c3d34fb4b022d1a1
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/compaction.md	200	2026-12-23T14:42:11Z	b5b23d10bb86d8ab32b67f80a7e57febd953222c6da6fd422ae91d232ef28faf
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/configuration.md	200	2026-12-23T14:42:11Z	fc48d1ce7d885c5253222415fb7a4b46d75f80e6431eb924174657ff775099eb
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/containerization.md	200	2026-12-23T14:42:11Z	e309fcb9a0a7592c0dba000ef8ee90f2d7ef1e01e6a1ac2f0cd9760dd63dee0c
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/custom-provider.md	200	2026-12-23T14:42:15Z	d946cd85c5ae6bfeee981ef4f9342201a60bf6e2954f093cde286397ddae7abe
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/environment-variables.md	200	2026-12-23T14:42:11Z	f31a9c291a16894350eafb8e9fc963d3361d18adf91ae15593031f060ed94de0
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/extensions.md	200	2026-12-23T14:42:12Z	611331e6c7f5adb5844d9962d9ba25d5e0aad7dac3208954b661a085c189cda9
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/how-pi-works.md	200	2026-12-23T14:42:12Z	7d43ab8e2b886cd1047dcee503588a1c828b92333dd4f177526b89e6db8aaa8b
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/index.md	200	2026-12-23T14:42:16Z	c107426e88eac570e9ecbea325cb45c2a6b778a324fd6e424bd032380a65614d
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/json.md	200	2026-12-23T14:42:12Z	f103191816fdcf3627dfc98b89acad8a28eee737697130ddaeb2581131213543
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/keybindings.md	200	2026-12-23T14:42:16Z	36cdf6bd70b027cd3333fe8254c6ebfb35d81684c7ddfc7d5435ebc16aeb45d2
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/llama-cpp.md	200	2026-12-23T14:42:12Z	4f963e7257cb324cd22728052e7c4f36d812e31d6b254b9c3119516f7ede053d
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/mcp.md	200	2026-12-23T14:42:16Z	5c5c8b16c86712d7da73734e01b2c3de545ccda50424d4b860134c3f97eca748
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/message-types.md	200	2026-12-23T14:42:12Z	4dc1befb84d59716cfa561a52c3208cd7b9805409258ae296ecf507c3128e7c6
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/models-configuration.md	200	2026-12-23T14:42:12Z	200bf848967829ed8a2e46ece5ba8b50b7f87968ecdf0eaf94ba0dea7fa67b35
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/models.md	200	2026-12-23T14:42:17Z	84b8829bd58194001298fe349b4339ae7564c391c2a7a55ef788e85e3988daa1
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/nvidia-rtx-llama-cpp.md	200	2026-12-23T14:42:13Z	ebb5e1c1441aa27295447f09d566f9a5266be1ac78f3afd4eafc4da96c249843
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/packages.md	200	2026-12-23T14:42:13Z	f03ce96224985c1b0daac643cb6edc97a58701c492243c8eda16a7d1633e9dac
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/prompt-templates.md	200	2026-12-23T14:42:13Z	3ca3033678cd7f762d8bf4fff40e52e6c7fce3e5c6f24716105fa7fcbca60267
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/providers.md	200	2026-12-23T14:42:15Z	30da58ca5f770bbbfce8b9444f6fa7c456d39f5a89d43a0da37cc8dc4ae12970
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/quickstart.md	200	2026-12-23T14:42:13Z	d3d2ca438dc2fff747bae69deccf2bb512027825fe1c9b3a7b7f478f3c889850
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/rpc-commands.md	200	2026-12-23T14:42:15Z	a9b930a96292138e3f06dc9d1346294814eb481b83d77ac705e5047ff7abc2b9
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/rpc-extension-ui.md	200	2026-12-23T14:42:13Z	3c6f2c6edfc8b1ace6642343727aef97a7e9234c85509850921b52d6ff09a48e
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/rpc.md	200	2026-12-23T14:42:13Z	54e29df00e080c962df4fbb516dc441a9ce6805287bea61d45f3c99f92078446
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/sdk.md	200	2026-12-23T14:42:13Z	0e769c26d20450e19e6f1f8eb24c86a6cf850dd72428e4684afb958b43e52471
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/security.md	200	2026-12-23T14:42:13Z	3b1e40a8d28b17c9eb7e496a7ba88fbe04665e3e6ae02873a58b943e325ad504
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/session-format.md	200	2026-12-23T14:42:13Z	c2e26cb0da0d72eab1f875ba19ac29d6c958314bc42302c0921d7c8afe4f8a0a
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/sessions.md	200	2026-12-23T14:42:14Z	9c2f3e11ec9ef40c404686f407aea4d7c60eb22848c3fa3ef26d6f79b2ee62cd
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/settings.md	200	2026-12-23T14:42:14Z	4f207f2af61f6d905cf8e29d5e8b5225a54ff9fd40e9e839f2bef6491cd7d971
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/shell-aliases.md	200	2026-12-23T14:42:14Z	1c848606206e42fdc603d0d3f0bbba19919bd88b2ed5df4242b3c2ff562882e6
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/skills.md	200	2026-12-23T14:42:14Z	33ec6c9d030d08e738d94a5273bf0f2f0bee3f6d7cfb776b356a14c0dd04d89f
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/slash-commands.md	200	2026-12-23T14:42:14Z	8d44fc21253e7f0cdd468d0484e6a6ed50cc90f3e2b639d9e804a00f1ea93080
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/subscriptions.md	200	2026-12-23T14:42:14Z	0fc1f50de9ba13a382ae4a71c0c475f13beeaf420f576f5c2d4bbc715cfc5e40
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/terminal-setup.md	200	2026-12-23T14:42:14Z	0fd10e0260b49e0c04b508d4b0eb4e9e0b8982311a0e5129927402d510614e3a
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/termux.md	200	2026-12-23T14:42:14Z	1b0687157f2384385d07800ec23e6c225ef28fbf6648f55453cc7ce62f4c64ea
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/themes.md	200	2026-12-23T14:42:17Z	6f11eb43ca6dad4c71bcfa2fc72ac13c013e3cb9383688b88923e0139b2d097c
+V19 Pi	https://raw.githubusercontent.com/earendil-works/pi/main/packages/coding-agent/docs/tmux.md	200	2026-12-23T14:42:14Z	cba8048064e0f3322d5b693b5e7b50a0d17c2e0af2aabc59285eb6024775b7d4
+V20 ZCode	https://zcode.z.ai/llms.txt	200	2026-12-23T14:42:16Z	28ac547cff7b0b8af5d72fa0326ed26c53c171729ac57de7a8f0a3b949d822b6
+V20 ZCode	https://zcode.z.ai/en/docs	200	2026-12-23T14:42:16Z	8214934c70c6d2576a451e280355586434ed01c5e6297650599f6ffbab4a0a53
+V20 ZCode	https://zcode.z.ai/en/docs/configuration	200	2026-12-23T14:42:16Z	cf9d6ef10ec9e9a4525c32914873f30b8c5a5a4a18f145239a2380385da6a36b
+V20 ZCode	https://zcode.z.ai/en/docs/agents	200	2026-12-23T14:42:17Z	0040246e430ba6769f0b21051be94348feb891f4439f677cf0ac6a479f40e854
+V20 ZCode	https://zcode.z.ai/en/docs/subagents	200	2026-12-23T14:42:17Z	9767284b28e982977980710a3a33100e3b410de413a6122496842cdda8139c88
+V20 ZCode	https://zcode.z.ai/en/docs/workflow	200	2026-12-23T14:42:17Z	5d38c0e4b57d600142be773e4a9040adebf9fc2f5156c002f9d99e7754ada7e9
+V20 ZCode	https://zcode.z.ai/en/docs/memory	200	2026-12-23T14:42:18Z	d2a591d8bdc79913b8991dffa5dc265e25d551f1248cea50b97e78706b81f077
+V20 ZCode	https://zcode.z.ai/en/docs/plugin	200	2026-12-23T14:42:18Z	27c02304d8587a64c067477a16518ababc472db45437acc894826fab7cd9ec2e
+V20 ZCode	https://zcode.z.ai/en/docs/skill	200	2026-12-23T14:42:18Z	bf0c4803dc5f7da101a77f33dc3605841bb239805c14c81f0c2131044f38a667
+V20 ZCode	https://zcode.z.ai/en/docs/mcp-services	200	2026-12-23T14:42:19Z	3afb540de653920f581a9da30a376af26ccc2fe664f78204d72e9ffb46509d8a
+V20 ZCode	https://zcode.z.ai/en/docs/commands	200	2026-12-23T14:42:19Z	e20a1d158c90b4d7d13992cba6d0e02d91ad20d07504ffeca09fb8a9f5337691
+V20 ZCode	https://zcode.z.ai/en/docs/hooks	200	2026-12-23T14:42:52Z	8c4a13ef6d604daa12641f2e4211d0e8f79eefea86104b4e7d8b5f556d422207
+V20 ZCode	https://zcode.z.ai/en/docs/ADE-tools	200	2026-12-23T14:42:52Z	3beb6c1ba6625866632cae51650a5dcb2a9bb5b2b5f4fe9588fc142d3818c327
+V21 Kimi Code CLI	https://moonshotai.github.io/kimi-cli/llms-full.txt	200	2026-12-23T14:42:16Z	a0b74267eebc267c7e9b47bccf5e77e4c12774aa45934198b2f2275c5a0d51d6
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/llms.txt	200	2026-12-23T14:42:16Z	9b0c0895d8549e04fd9bed85d3cc00b8c99e8dc2267342739c4ef89d8e1e722a
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/common-workflow/	200	2026-12-23T14:42:16Z	f66fde439e77c23465cb704fcf0031012951a1a5467c39cf334d6ce1c6d400f2
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/mcp/	200	2026-12-23T14:42:16Z	3ffc5b97f350a0de7d4946db2f12064079218f328e02b8899744ca27ce35f79b
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/memory/	200	2026-12-23T14:42:19Z	ae5944d22ffbe0628de6b2a09e8b9ed9d16d2b47a682af9a94e546f679e48590
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/skills/	200	2026-12-23T14:42:17Z	ab7a4f256b82656eb1a5239d688f24540d71a063674d447cbeed00033726b6d8
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/sub-agents/	200	2026-12-23T14:42:19Z	65839fc849956dc7aca8fd39df8b185ca8ca0130344b6af98d6fe71dfc68072f
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/sandbox/	200	2026-12-23T14:42:17Z	79e169be864a9169e00f0dfc33a785e282506c24043cd55eee6fcc48db0f262a
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/headless/	200	2026-12-23T14:42:17Z	677388b85ee6bf5581462936ef008341dc6596d05149093b810054e2aa6bff2c
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/approval-mode/	200	2026-12-23T14:42:17Z	45eb9ed97e4743559a0fb70ea644c3d426e5b1a322085cb5cd636538debe087f
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/features/commands/	200	2026-12-23T14:42:18Z	8b9e009a7af5c938e62afd865670cb44d5a8e18672150cd5e97e655d007d7b86
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/configuration/model-providers/	200	2026-12-23T14:42:18Z	81db8366fb235334f2e7ea4a3d48596064dc8dae97facc6e4c2176fcc60f4c96
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/configuration/auth/	200	2026-12-23T14:42:18Z	4be87b501c890552e0564d9b6cf0dc0dedda3d182e6b0162ff245b6efa816d24
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/configuration/settings/	200	2026-12-23T14:42:18Z	bb43861c5194806b7ca204d5a6f87a9d24abc0e0b618eeafb95c876fb77ef161
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/configuration/themes/	200	2026-12-23T14:42:18Z	b1578ed6c5720424084f8cdb57bc653d1710882073549d1a336c8c6c40b55a4b
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/users/configuration/qwen-ignore/	200	2026-12-23T14:42:17Z	f95b1e0a13b7f4888acba92dc250e0ec082b3ac64aa9975088eeba2ad78c027c
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/developers/tools/introduction/	200	2026-12-23T14:42:19Z	db5373f684c39cd24aa2d0dc0d96b06b30e618610f8fdccb18d8a3a6f3ae82e2
+V22 Qwen Code	https://qwenlm.github.io/qwen-code-docs/en/developers/extensions/extension/	200	2026-12-23T14:42:17Z	8a87a5b27488bafdfde75e180ad89ee9205d1cef1badbbfec09ee268b639e6b0
+V23 mini-swe-agent	https://api.github.com/repos/SWE-agent/mini-swe-agent/git/trees/main?recursive=1	HTTP Error 403: rate limit exceeded		
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/README.md	200	2026-12-23T14:42:19Z	deaa918d2abbcce15925faab8c70ed6d631b1df681d8b75737e06a6b33710ddd
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/advanced/global_configuration.md	200	2026-12-23T14:42:17Z	a6451b7dfb8a5df12259eb37fc06fee161e3ec51375593654ff941d9d0f8c69f
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/advanced/yaml_configuration.md	200	2026-12-23T14:42:17Z	d7b36c1f606f766d106cdaf66cc53d0510dc91084bb6f5b638a38b6606c616f2
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/agents/default.md	200	2026-12-23T14:42:17Z	c8b07f99d6eb5a32086fc80245c1e6e1427cafd064f29f4c416d48afdeb8f282
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/agents/interactive.md	200	2026-12-23T14:42:51Z	6dd8db73ddde1f40251b6fd05ed1207e29e59e106bd7b0caaafb20a6333e5ac0
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/run/config.md	200	2026-12-23T14:42:50Z	dccf3e3581b0381b498bc719c6308e19deda2ae0223687fef7e54768f354e7d7
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/usage/config.md	200	2026-12-23T14:42:51Z	4a508c3ff0cca740c75434a4a2a82401fd8f48f5aba0011d99eeb22f49b70a33
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/SECURITY.md	200	2026-12-23T14:42:50Z	bfa2995a6ba4bc47300a878ba8fcd6f21bb529cf9c58d40e62c904bb55aa4793
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/_footer.md	200	2026-12-23T14:42:17Z	7ebae4f061dcf385e17e76d3ed87f8ba827836ba6ccf3b137fa6e77c20a8281f
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/advanced/control_flow.md	200	2026-12-23T14:42:17Z	2cf5237fef966dbb2ca957d7e3f9cb8b8f02c759bc4a1b74fea08e6d71ac0e7d
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/advanced/cookbook.md	200	2026-12-23T14:42:50Z	9661e193d3f7c5b82bda3875532cc5453fafb083607d77c66a0c02a60cd46442
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/advanced/environments.md	200	2026-12-23T14:42:51Z	748797bc1a9fc2e637ba0878bbc4b2207a0a12ae15a68836b1b15bba5f78be9d
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/advanced/v2_migration.md	200	2026-12-23T14:42:17Z	d4b79e59d2aa8b883a0c4cc37b015d77391ea79299cad8c8704dd886c0d5aaaa
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/contributing.md	200	2026-12-23T14:42:51Z	01d55a63adbe8cc699a22420ef7b5c290b814826b403a3754d05ae0591ed3112
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/faq.md	200	2026-12-23T14:42:51Z	7de384d15077dd1b98a88db09020f3ff1103c33f919493e64c63b18c06b27b5e
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/index.md	200	2026-12-23T14:42:18Z	acb8d114947ed6648e17c1cc0e3f04d9ec7e09f2892ac5350e5fefb1d8b12628
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/models/local_models.md	200	2026-12-23T14:42:18Z	1271bb117abdc471e8b7fdbd974ed4588fd735d2fe4aa811c7a3ae3031acb119
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/models/quickstart.md	200	2026-12-23T14:42:51Z	b049877ced7397b598a7a9d0156b7caba726fa58106cd278356f7429e9052b10
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/models/troubleshooting.md	200	2026-12-23T14:42:51Z	73728f15581743e2a2ffc9e19ab99fec1a3b32adecb4dafc5fa964f0d9b81dcd
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/quickstart.md	200	2026-12-23T14:42:18Z	f6cc3418758aa50d427fe8eac348654868e9b3c9e27bf6969bc543ea753f3a5a
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/bubblewrap.md	200	2026-12-23T14:42:51Z	c214e3d06072a4a1763ed7ac5e091b65efeb73139a23a8066b7b8ebe8adb32ea
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/contree.md	200	2026-12-23T14:42:18Z	fe295bf6188527b91dd9db9625cb7015dc62485b1fc6acf7e8aefe02aec86202
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/docker.md	200	2026-12-23T14:42:18Z	e8fce578a6ba7ba37103ee08b244ae479afb75d5301a7394acdd4f9fd5327fa1
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/local.md	200	2026-12-23T14:42:18Z	4272cbc2926379d3ceb5ae09f065a5c744f12d4498c646a1b03ef790d61c2c48
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/singularity.md	200	2026-12-23T14:42:52Z	b810b6950335122c69dd7d83d574f263610999180b329b3121b8363a802e9cf2
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/swerex_docker.md	200	2026-12-23T14:42:51Z	e0be7119fd67052fcab41a2bbe5b4917dd96bbb39b5b0121ee37ecc321292b2e
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/environments/swerex_modal.md	200	2026-12-23T14:42:18Z	fbcaacb9e3ef288ac5973743fa6ef1c0f6c253e733585bca7e7dfb9df60ebd88
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/index.md	200	2026-12-23T14:42:18Z	4d0dee01e895ee0fed57b55d66a9d4fdbaac03b32ecb252396851a33df739022
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/extra.md	200	2026-12-23T14:42:19Z	2d2a827b6cfe5b67192fe46c0e9d7ae14dabd1d40648a458e5be7cde1309c06a
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/litellm.md	200	2026-12-23T14:42:51Z	d41daf59c22f754c4e148fcd79fb8209618c0f30a7348a2ec87924b0b7c74e90
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/litellm_response_toolcall.md	200	2026-12-23T14:42:52Z	23d7713a0bb3e2085d03d3f85254d3e6de9b5f3921b9152a08561edcdfdc509b
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/openrouter.md	200	2026-12-23T14:42:52Z	31f02a607619da32bc8e66ddeb26b0162a5e97dde0571ec9f022113a82d7a86a
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/overview.md	200	2026-12-23T14:42:52Z	0b3d212aa78a656578fd0c4a9a6cc7b8257f41914d15f2e1a89dcd77bc3ec9f2
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/portkey.md	200	2026-12-23T14:42:19Z	cd93098acd361fac57c029d4936f7fe3c0b8370965bc2443d0ff7e6b1674fd0b
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/portkey_response.md	200	2026-12-23T14:42:19Z	7ef2028b8e5134286bc5bad99bca4eae57e86a591a4509ea5de2f4ca98f5ac60
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/requesty.md	200	2026-12-23T14:42:52Z	e2a4001a97de938cb92eb65343e7946b1a16712547412f39442683272c1ee914
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/test_models.md	200	2026-12-23T14:42:19Z	70d64c8ddcc7d6db56aad3a78ba88e2f8a9a903d03520a5212a6136a9a3e92d0
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/models/utils.md	200	2026-12-23T14:42:52Z	cd087646ea0810d369f6c7a513bf569d3e3d3e0bcc4714908efdd5f040d421dc
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/run/hello_world.md	200	2026-12-23T14:42:52Z	849e0087ff1cafbf1f0eef570e373e22aa7ac838fd50a60734b8e728d5715948
+V23 mini-swe-agent	https://raw.githubusercontent.com/SWE-agent/mini-swe-agent/main/docs/reference/run/inspector.md	200	2026-12-23T14:42:19Z	22d55560d9077c154ed7e0596d5f6ff1aaa1875a36838db28dfd4b7f0d8d73b1
+V24 Hermes Agent	https://hermesagent.com/docs/llms-full.txt	200	2026-12-23T14:42:52Z	c9ec6e9b389100135830582198fbd3db89e2a639d046bcaf91f9cbe50b54c89c
+V25 Kilo Code	https://kilo.ai/docs/llms.txt	200	2026-12-23T14:42:53Z	c2391c5e1e24839d6c52264c657923458e9bca82dd6fc0f9be1430eb24d09164
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/agents/custom-models	200	2026-12-23T14:42:53Z	6620aa2c471b456afa4e2fc5ce7413c9e54043579212252b014f042ffd8e2171
+V25 Kilo Code	https://kilo.ai/docs/automate/extending/local-models	200	2026-12-23T14:42:53Z	72579666df8dad574a4626b7bd1497d831ac6cabaf5bb0f9a2129b3edcdbbcd1
+V25 Kilo Code	https://kilo.ai/docs/customize/context/codebase-indexing	200	2026-12-23T14:42:53Z	d27c8b68f4766d08826d57d05217869ed23271b17ab607c62ebd63b3d8fff26d
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/agents/model-selection	200	2026-12-23T14:42:53Z	f24e172915238ef59a3757aba686bc4ca205c97af48e1fd759386ada24784ea1
+V25 Kilo Code	https://kilo.ai/docs/gateway/models-and-providers	200	2026-12-23T14:42:53Z	64a57ec86bbe977c057f051ef40b28ccef1ef796132eb7b9a0367e545137a976
+V25 Kilo Code	https://kilo.ai/docs/getting-started/setup-authentication	200	2026-12-23T14:42:53Z	f5277cbbf468787add3fb25e612be8b7621b2d84fb70f15295b93b5a95b7c4f8
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/platforms/vscode	200	2026-12-23T14:42:57Z	263e0e7f996a37277fed08ac8f12efc9dde10f84f355139b6b52c78fb82c030c
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/platforms/jetbrains	200	2026-12-23T14:42:54Z	56267701e4b23ba9165c491edd5a48578cf7bc0d3d7fd6af5180f9eb8fabb8ca
+V25 Kilo Code	https://kilo.ai/docs/collaborate/enterprise/model-access-controls	200	2026-12-23T14:42:58Z	e19d431798218f8594eac8f656c72e91698c838eaac52e0d7a978afe0c6a2069
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/platforms/cloud-agent#cost	200	2026-12-23T14:42:54Z	062c2dbf070177b8a96e894935ad8ca41c27efdb16102bb4ac3d0afef2263d3f
+V25 Kilo Code	https://kilo.ai/docs/ai-providers/openai	200	2026-12-23T14:42:54Z	c568e928d8acaf5a8c4d201d6b7750e41fb3a96b999a7882442a4edf66d05561
+V25 Kilo Code	https://kilo.ai/docs/img/custom-models/custom-provider-button.png	200	2026-12-23T14:42:54Z	8d7462726b036142056df2b0900dfcbc510e223efd6113d9821924f3eb781cd3
+V25 Kilo Code	https://kilo.ai/docs/img/custom-models/custom-provider-details.png	200	2026-12-23T14:42:54Z	63aadf487777f230936d187187c31c975aa3a7186dd8ed79dec83fae544c2533
+V25 Kilo Code	https://kilo.ai/docs/#automatic-model-detection	200	2026-12-23T14:42:54Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/ai-providers/openai-chatgpt-plus-pro#troubleshooting	200	2026-12-23T14:42:54Z	ccfe3bd5c8449df12bbbec6016a7b8322aa53f57ed34fb4998045c7b13786632
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager	200	2026-12-23T14:42:55Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager#reviewing-a-pull-request	200	2026-12-23T14:42:55Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager#push-pull-request-fixes	200	2026-12-23T14:42:55Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager#update-from-the-base-branch	200	2026-12-23T14:42:55Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager-workflows	200	2026-12-23T14:42:55Z	2a61dc81a5301646f08d8322930f46e18e880e827c4d34c6d0590d4ff4e3366b
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/agents/orchestrator-mode	200	2026-12-23T14:42:59Z	b1c67f589ef57000dbe6ca2a0aab1c8f5fafb82259ba038de10ed8ea29d80c31
+V25 Kilo Code	https://kilo.ai/docs/getting-started/settings#kilo-swarm	200	2026-12-23T14:43:00Z	12b449d7f923160efad9e09c8fe9ad8b93a08f4fa0311516151e55bd38dbe5ea
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager-projects	200	2026-12-23T14:42:56Z	e6357503fcaa1d0d2ab0c251032a03214964edb4577d32a3425b2b633538e921
+V25 Kilo Code	https://kilo.ai/docs/#update-from-the-base-branch	200	2026-12-23T14:42:56Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/#push-pull-request-fixes	200	2026-12-23T14:42:56Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/customize/custom-subagents#inspecting-delegated-sessions-in-vs-code	200	2026-12-23T14:42:56Z	1cb9f4cbd3d4dd80942618d077ca3b6233bc7cd287edd6a0614e5658cd488fc4
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager-workflows#merging-worktree-and-parent-branch	200	2026-12-23T14:42:56Z	2a61dc81a5301646f08d8322930f46e18e880e827c4d34c6d0590d4ff4e3366b
+V25 Kilo Code	https://kilo.ai/docs/getting-started/settings/keep-awake	200	2026-12-23T14:42:56Z	19e2b2621b2c8108130c3bc480f41d199e9cc4480088b1d1b022b55f58a66117
+V25 Kilo Code	https://kilo.ai/docs/getting-started/settings/auto-approving-actions	200	2026-12-23T14:42:56Z	bbc890f5ecb7d630c6cd3bf93d85c8e174f4cf1bb23b6f38a0e8f650b665c4d5
+V25 Kilo Code	https://kilo.ai/docs/#configuration-reference	200	2026-12-23T14:42:56Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/ai-providers/ollama	200	2026-12-23T14:42:57Z	6e0246a4626c97f3a74816fe8ea0b2e1ed5540be47f9457a266c1fef384eaaa0
+V25 Kilo Code	https://kilo.ai/docs/ai-providers/lmstudio	200	2026-12-23T14:42:57Z	d54254eea046b59b31069a3fd5e25932fc8dfea030b5f56dd6687173723b8de8
+V25 Kilo Code	https://kilo.ai/docs/ai-providers/atomic-chat	200	2026-12-23T14:42:57Z	9e58d37d7ebacf43d9e0f4e92dd691b44cc748884ee62ad2c7040168032d0d41
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/platforms/cli#configuration	200	2026-12-23T14:42:57Z	134c81033b3db9b50c0a6eb93cbdae6fec0ecb4cf0a85d5469c3226ebfd0e9c5
+V25 Kilo Code	https://kilo.ai/docs/#hooks-reference	200	2026-12-23T14:42:54Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/#tui-plugins	200	2026-12-23T14:42:57Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/agents/goals	200	2026-12-23T14:42:54Z	d415255535cce97b952bbd3258b21cbb38da32f9aa460e06d12a1dc4d92512f6
+V25 Kilo Code	https://kilo.ai/docs/#custom-tools	200	2026-12-23T14:42:58Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/platforms/cli-reference#kilo-plugin	200	2026-12-23T14:42:58Z	8c18ab5124130727681e985119a064046eb34b3d540d03ca1a0e2d5906fb8780
+V25 Kilo Code	https://kilo.ai/docs/#the-bash-tool	200	2026-12-23T14:42:58Z	29714867f46d675e8910f5b1cea94d50f2856237cff297de8505906aff68faea
+V25 Kilo Code	https://kilo.ai/docs/automate/tools	200	2026-12-23T14:42:58Z	17ffdb742131c4679469e3b8d86a1d26c213ac656198ab0a8f716d8f8cfb1575
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/overview	200	2026-12-23T14:42:58Z	8bd8ec60f7572033d3d734b38bae93e4fe7843d23e852fedc664f1279d7631b0
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/what-is-mcp	200	2026-12-23T14:42:58Z	1928790babbb5b8dbcfc9b9e367b2ea87d940a7e8d8903268028a7dd39989a7d
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/using-in-kilo-code	200	2026-12-23T14:42:58Z	abe7487d9a342604e9969ff83a470866bb9f222fd9b89968e76d50c7aca45380
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/server-transports	200	2026-12-23T14:42:58Z	932f1faa298a9ae8217063b2bcbcab3883df5de590e43f35906b38ed075e7012
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/mcp-vs-api	200	2026-12-23T14:42:59Z	ac8e0ae805652ead2ef16f9f286437602220d50fe7091d9c497d9c2e754bf2fc
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/platforms/cloud-agent	200	2026-12-23T14:42:59Z	062c2dbf070177b8a96e894935ad8ca41c27efdb16102bb4ac3d0afef2263d3f
+V25 Kilo Code	https://kilo.ai/docs/customize/marketplace	200	2026-12-23T14:42:59Z	25a9cbf94ddacd528836a8c516e93a39c262d4cd8e68d442c0113510fcee975f
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/using-in-kilo-code#auto-approve-tools	200	2026-12-23T14:42:59Z	abe7487d9a342604e9969ff83a470866bb9f222fd9b89968e76d50c7aca45380
+V25 Kilo Code	https://kilo.ai/docs/automate/mcp/using-in-kilo-code#server-instructions-and-resources	200	2026-12-23T14:42:55Z	abe7487d9a342604e9969ff83a470866bb9f222fd9b89968e76d50c7aca45380
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager#browser-previews	200	2026-12-23T14:42:56Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager#kilo-swarm-communication	200	2026-12-23T14:42:59Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/automate/agent-manager#starting-and-orchestrating-sessions-from-chat	200	2026-12-23T14:42:59Z	6dae7cf9ba03a4d2ee32d424899e76e679597c24af15ccdfc563b0509faadf55
+V25 Kilo Code	https://kilo.ai/docs/gateway/models-and-providers#kilo-autofrontier	200	2026-12-23T14:43:00Z	64a57ec86bbe977c057f051ef40b28ccef1ef796132eb7b9a0367e545137a976
+V25 Kilo Code	https://kilo.ai/docs/code-with-ai/agents/using-agents	200	2026-12-23T14:43:00Z	eb514c5bc98c353656bc3d6aab16fe716778c65f2ee0a8515858b1f03be1b4fa
+V26 Oh My Pi	https://omp.sh/llms-full.txt	200	2026-12-23T14:42:56Z	62aa7e3e2fb2a2aa70a6bc76e3d26ac18813dea8781a2564d8653b8594b912af
+V27 OpenHands	https://docs.openhands.dev/llms-full.txt	200	2026-12-23T14:43:01Z	277247832028d899fc0bb1864f869b07ca4a4feaa8f8454f6a175f359f620134

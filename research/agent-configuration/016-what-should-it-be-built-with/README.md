@@ -100,7 +100,8 @@ most of the work.
 | a command, and a web page for teams | this one, A | reasoning |
 | Rust, Go, files instead of a database | this one, B and C | measured |
 | Next.js | this one, D | measured. It passes, and a simpler one passes too |
-| the names `scan`, `lock`, `try` and `send` | none yet | a working choice |
+| the names `scan`, `lock`, `try` and `send` | [017](../017-which-words-and-colours/) | no shared word exists. That no slip runs another command is proved |
+| the colours | [017](../017-which-words-and-colours/) | calculated for the web app and eight terminals, and changed |
 
 ## What this doesn't show
 

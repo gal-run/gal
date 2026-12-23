@@ -1,0 +1,525 @@
+{
+ "web": {
+  "light": {
+   "contrast": {
+    "ink on paper": 17.31,
+    "ink on raised": 16.14,
+    "muted on paper": 6.07,
+    "muted on raised": 5.67,
+    "link on paper": 5.32,
+    "link on raised": 4.96,
+    "yes on paper": 5.74,
+    "yes on raised": 5.35,
+    "partly on paper": 5.06,
+    "partly on raised": 4.72,
+    "no on paper": 5.13,
+    "no on raised": 4.78,
+    "on-accent on accent": 6.3
+   },
+   "apart": {
+    "normal": [
+     33.4,
+     "yes and partly"
+    ],
+    "protanopia": [
+     14.0,
+     "yes and partly"
+    ],
+    "deuteranopia": [
+     10.7,
+     "yes and no"
+    ],
+    "tritanopia": [
+     12.6,
+     "partly and no"
+    ]
+   }
+  },
+  "dark": {
+   "contrast": {
+    "ink on paper": 16.34,
+    "ink on raised": 15.04,
+    "muted on paper": 7.04,
+    "muted on raised": 6.48,
+    "link on paper": 10.74,
+    "link on raised": 9.89,
+    "yes on paper": 8.73,
+    "yes on raised": 8.04,
+    "partly on paper": 9.03,
+    "partly on raised": 8.32,
+    "no on paper": 7.02,
+    "no on raised": 6.46,
+    "on-accent on accent": 7.38
+   },
+   "apart": {
+    "normal": [
+     33.4,
+     "partly and no"
+    ],
+    "protanopia": [
+     14.0,
+     "yes and no"
+    ],
+    "deuteranopia": [
+     11.9,
+     "partly and no"
+    ],
+    "tritanopia": [
+     11.3,
+     "partly and no"
+    ]
+   }
+  }
+ },
+ "terminals": [
+  {
+   "name": "Windows Terminal",
+   "plain": {
+    "contrast": {
+     "yes": 5.71,
+     "partly": 7.47,
+     "no": 3.23,
+     "command": 6.14
+    },
+    "apart": {
+     "normal": [
+      30.6,
+      "yes and partly"
+     ],
+     "protanopia": [
+      3.1,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      9.2,
+      "yes and no"
+     ],
+     "tritanopia": [
+      24.7,
+      "partly and no"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 8.49,
+     "partly": 16.91,
+     "no": 5.09,
+     "command": 11.27
+    },
+    "apart": {
+     "normal": [
+      27.7,
+      "yes and partly"
+     ],
+     "protanopia": [
+      17.1,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      11.4,
+      "yes and no"
+     ],
+     "tritanopia": [
+      37.3,
+      "yes and partly"
+     ]
+    }
+   },
+   "foreground": 12.18
+  },
+  {
+   "name": "VS Code, dark",
+   "plain": {
+    "contrast": {
+     "yes": 7.18,
+     "partly": 13.15,
+     "no": 3.45,
+     "command": 6.35
+    },
+    "apart": {
+     "normal": [
+      31.8,
+      "yes and partly"
+     ],
+     "protanopia": [
+      19.5,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      16.7,
+      "yes and no"
+     ],
+     "tritanopia": [
+      37.4,
+      "yes and partly"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 8.93,
+     "partly": 15.24,
+     "no": 4.97,
+     "command": 7.59
+    },
+    "apart": {
+     "normal": [
+      30.5,
+      "yes and partly"
+     ],
+     "protanopia": [
+      18.2,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      13.4,
+      "yes and no"
+     ],
+     "tritanopia": [
+      34.7,
+      "yes and partly"
+     ]
+    }
+   },
+   "foreground": 11.06
+  },
+  {
+   "name": "VS Code, light",
+   "plain": {
+    "contrast": {
+     "yes": 5.05,
+     "partly": 2.93,
+     "no": 4.85,
+     "command": 3.18
+    },
+    "apart": {
+     "normal": [
+      23.3,
+      "yes and partly"
+     ],
+     "protanopia": [
+      13.0,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      7.1,
+      "yes and no"
+     ],
+     "tritanopia": [
+      29.4,
+      "partly and no"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 2.0,
+     "partly": 1.98,
+     "no": 3.36,
+     "command": 2.2
+    },
+    "apart": {
+     "normal": [
+      20.1,
+      "yes and partly"
+     ],
+     "protanopia": [
+      2.3,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      3.0,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      31.6,
+      "partly and no"
+     ]
+    }
+   },
+   "foreground": 10.55
+  },
+  {
+   "name": "GNOME Terminal",
+   "plain": {
+    "contrast": {
+     "yes": 3.25,
+     "partly": 4.12,
+     "no": 6.11,
+     "command": 3.07
+    },
+    "apart": {
+     "normal": [
+      24.0,
+      "partly and no"
+     ],
+     "protanopia": [
+      11.0,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      7.3,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      17.4,
+      "partly and no"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 1.99,
+     "partly": 2.01,
+     "no": 3.11,
+     "command": 2.03
+    },
+    "apart": {
+     "normal": [
+      36.6,
+      "partly and no"
+     ],
+     "protanopia": [
+      10.5,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      8.7,
+      "yes and no"
+     ],
+     "tritanopia": [
+      16.8,
+      "partly and no"
+     ]
+    }
+   },
+   "foreground": 16.67
+  },
+  {
+   "name": "xterm, black on white",
+   "plain": {
+    "contrast": {
+     "yes": 2.16,
+     "partly": 1.7,
+     "no": 5.84,
+     "command": 1.98
+    },
+    "apart": {
+     "normal": [
+      22.1,
+      "yes and partly"
+     ],
+     "protanopia": [
+      3.1,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      8.3,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      35.2,
+      "yes and partly"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 1.37,
+     "partly": 1.07,
+     "no": 4.0,
+     "command": 1.25
+    },
+    "apart": {
+     "normal": [
+      23.4,
+      "yes and partly"
+     ],
+     "protanopia": [
+      4.1,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      8.7,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      30.7,
+      "yes and partly"
+     ]
+    }
+   },
+   "foreground": 21.0
+  },
+  {
+   "name": "iTerm2, dark",
+   "plain": {
+    "contrast": {
+     "yes": 7.32,
+     "partly": 9.51,
+     "no": 3.04,
+     "command": 8.24
+    },
+    "apart": {
+     "normal": [
+      22.6,
+      "yes and partly"
+     ],
+     "protanopia": [
+      3.7,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      9.0,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      36.2,
+      "yes and partly"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 11.13,
+     "partly": 12.88,
+     "no": 5.93,
+     "command": 14.27
+    },
+    "apart": {
+     "normal": [
+      28.5,
+      "yes and partly"
+     ],
+     "protanopia": [
+      12.3,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      11.9,
+      "yes and no"
+     ],
+     "tritanopia": [
+      25.3,
+      "partly and no"
+     ]
+    }
+   },
+   "foreground": 12.86
+  },
+  {
+   "name": "iTerm2, light",
+   "plain": {
+    "contrast": {
+     "yes": 2.31,
+     "partly": 1.78,
+     "no": 5.56,
+     "command": 2.05
+    },
+    "apart": {
+     "normal": [
+      22.6,
+      "yes and partly"
+     ],
+     "protanopia": [
+      3.7,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      9.0,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      36.2,
+      "yes and partly"
+     ]
+    }
+   },
+   "bright": {
+    "contrast": {
+     "yes": 1.52,
+     "partly": 1.31,
+     "no": 2.85,
+     "command": 1.18
+    },
+    "apart": {
+     "normal": [
+      28.5,
+      "yes and partly"
+     ],
+     "protanopia": [
+      12.3,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      11.9,
+      "yes and no"
+     ],
+     "tritanopia": [
+      25.3,
+      "partly and no"
+     ]
+    }
+   },
+   "foreground": 18.23
+  },
+  {
+   "name": "Terminal on macOS 26.5, dark",
+   "plain": {
+    "contrast": {
+     "yes": 7.43,
+     "partly": 7.76,
+     "no": 3.85,
+     "command": 8.0
+    },
+    "apart": {
+     "normal": [
+      19.9,
+      "yes and partly"
+     ],
+     "protanopia": [
+      1.5,
+      "yes and partly"
+     ],
+     "deuteranopia": [
+      3.5,
+      "yes and partly"
+     ],
+     "tritanopia": [
+      30.3,
+      "partly and no"
+     ]
+    }
+   },
+   "foreground": 16.86
+  }
+ ],
+ "choices": {
+  "terminals": 8,
+  "words in the plain colours": [],
+  "words in the bright colours": [
+   "Windows Terminal",
+   "VS Code, dark",
+   "iTerm2, dark"
+  ],
+  "words in the terminal's own text colour": [
+   "Windows Terminal",
+   "VS Code, dark",
+   "VS Code, light",
+   "GNOME Terminal",
+   "xterm, black on white",
+   "iTerm2, dark",
+   "iTerm2, light",
+   "Terminal on macOS 26.5, dark"
+  ],
+  "dots in the plain colours that can be seen": [
+   "Windows Terminal",
+   "VS Code, dark",
+   "GNOME Terminal",
+   "iTerm2, dark",
+   "Terminal on macOS 26.5, dark"
+  ]
+ },
+ "white against the darkest window": 16.86
+}

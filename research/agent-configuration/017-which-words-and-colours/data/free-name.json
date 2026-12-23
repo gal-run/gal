@@ -1,0 +1,29 @@
+{
+ "read": "2026-12-23",
+ "program": "gal",
+ "lists": [
+  {
+   "name": "Debian stable, main, programs for amd64",
+   "address": "http://ftp.debian.org/debian/dists/stable/main/Contents-amd64.gz",
+   "sha256": "3fb7f46705dee87d0721df64b7bc461a862edb4933c358973d55954e1fb0db48",
+   "found": 0
+  },
+  {
+   "name": "Debian stable, main, programs for every computer",
+   "address": "http://ftp.debian.org/debian/dists/stable/main/Contents-all.gz",
+   "sha256": "6e22294506feb918d3cd53c3296512911c2fb7ce6bb695d8ee6020a452b39094",
+   "found": 0
+  },
+  {
+   "name": "Homebrew, the programs of 8,696 packages",
+   "address": "https://formulae.brew.sh/api/internal/executables.txt",
+   "sha256": "71b791cd61270e55bfaa1981c11e8718eb5f909275495a434b38871eabf12a70",
+   "found": 0
+  }
+ ],
+ "names of packages in Homebrew": {
+  "address": "https://formulae.brew.sh/api/formula.json",
+  "sha256": "51c1ac7b6e1ea3060c79e065476b3fd86f236b74117f1cda6efb650f3c55265f",
+  "called gal": []
+ }
+}
