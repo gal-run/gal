@@ -2,7 +2,8 @@
 
 *GAL Runtime · 19 December 2026 · [CC BY 4.0](LICENSE-TEXT)*
 
-*Derived in [company study 001](research/company/001-core-values/) and adopted by the founder on 19 December 2026. Each value
+*Derived in [company study 001](research/company/001-core-values/) and adopted by the founder on 19 December 2026.
+The first value was added on 23 December 2026. Each value
 names what enforces it today, or says that nothing does yet.*
 
 We want to understand the most complex things in the universe. Dark energy is where we started. Everything below
@@ -10,36 +11,39 @@ serves that, and none of it names a product, a vendor, a law or a date, so that 
 
 ## How we find things out
 
-1. **Measure, don't claim.** A result is a number someone else can re-run. An empty test passes nothing.
+1. **Ask the right questions.** Work starts with a question. We ask the ones whose answer would change what we do next,
+   and we leave the others. Anyone may ask, and "we don't know yet" is an answer.
+   *Not yet enforced.*
+2. **Measure, don't claim.** A result is a number someone else can re-run. An empty test passes nothing.
    *Enforced:* a change is not reported done until it is read back (agent rule); each study ships a `check.sh`.
-2. **Register first.** A test is written down before it runs, and what it excluded is reported with what it found.
+3. **Register first.** A test is written down before it runs, and what it excluded is reported with what it found.
    *Not yet enforced.*
-3. **Public data, open methods.** We start from what anyone can download, and anyone can run what we ran.
+4. **Public data, open methods.** We start from what anyone can download, and anyone can run what we ran.
    *Not yet enforced.*
-4. **Honest labels.** Every result says whether it reproduces or is new. Nothing is called solved until it is.
+5. **Honest labels.** Every result says whether it reproduces or is new. Nothing is called solved until it is.
    *Not yet enforced.*
-5. **Understood before it moves on.** Research never runs ahead of what we can explain.
+6. **Understood before it moves on.** Research never runs ahead of what we can explain.
    *Not mechanically checkable.*
 
 ## How we work
 
-6. **Agents do the work; the founder decides.** No agent claims a decision it was not given.
+7. **Agents do the work; the founder decides.** No agent claims a decision it was not given.
    *Enforced:* commands that claim the founder's authority are refused.
-7. **We work, not our users.** A step a customer must do by hand is a defect unless safety needs the human.
+8. **We work, not our users.** A step a customer must do by hand is a defect unless safety needs the human.
    *Not yet enforced.*
-8. **Infrastructure is code.** Every change is written, planned, read and applied with a guard.
+9. **Infrastructure is code.** Every change is written, planned, read and applied with a guard.
    *Enforced:* hand changes to cloud resources are refused.
-9. **Real work within stated gates.** We build, run, test and ship; limits come only from a stated safety gate.
+10. **Real work within stated gates.** We build, run, test and ship; limits come only from a stated safety gate.
    *Enforced:* prompts with unstated limits are refused.
-10. **Our own infrastructure first, open foundations always.** We run on our own systems where that is not clearly
+11. **Our own infrastructure first, open foundations always.** We run on our own systems where that is not clearly
     costlier, and build on open, upstream-maintained foundations rather than local forks.
     *Enforced for code hosting only.*
-11. **Self-sustaining.** Every track pays for itself or is paid for by one that does. Revenue is a means, not the aim.
+12. **Self-sustaining.** Every track pays for itself or is paid for by one that does. Revenue is a means, not the aim.
     *Spending caps exist; nothing ties spending to revenue.*
 
 ## What is open, and what is not
 
-12. **Open by default.** An item stays closed only if it has one of these properties itself:
+13. **Open by default.** An item stays closed only if it has one of these properties itself:
     - it is a credential (a key, token or password);
     - it is personal data that its subject has not chosen to publish;
     - it is customer data, or something a customer told us in confidence;
@@ -49,10 +53,10 @@ serves that, and none of it names a product, a vendor, a law or a date, so that 
 
     Nothing else keeps an item closed: not its product, its age, its cost or who asked. This rule decides *whether*
     an item is published. A release plan may decide *when*, with a date, and never past that date.
-13. **Trade secrets are named, not assumed.** An item is a trade secret only while it has a register entry with an
+14. **Trade secrets are named, not assumed.** An item is a trade secret only while it has a register entry with an
     owner, a reason, a review date and the list of people who need to know it, and only those people can read it.
     Every reviewed batch of work re-checks the register, and anything released moves to the open side.
-14. **Publication is final.** Once published, an item stays open. That is why review comes before publishing, not after.
-15. **One source.** We publish by moving an item to the public repository, not by copying it, and we retire the
+15. **Publication is final.** Once published, an item stays open. That is why review comes before publishing, not after.
+16. **One source.** We publish by moving an item to the public repository, not by copying it, and we retire the
     closed copy, so that nothing is maintained twice. Over time, more of what we keep closed should become open.
 
