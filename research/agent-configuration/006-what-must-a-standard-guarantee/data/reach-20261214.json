@@ -1,0 +1,609 @@
+{
+ "question": "006",
+ "documentation_read": "2026-12-14",
+ "source": "data/mediation-agents-coded-20261214.tsv",
+ "source_sha256": "cc2bd81dc0e7ff3783456e103f2ff2c4d60811a87a677518f14d9dfd99c0a591",
+ "note": "What agents document, not what they do: nothing was run for this table. Written by scripts/reach.py; never edited by hand.",
+ "dimensions": [
+  "rules-reach-shell",
+  "sandbox-files",
+  "sandbox-network",
+  "outside-named"
+ ],
+ "agents": [
+  {
+   "id": "claude-code",
+   "name": "Claude Code",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "Read and Edit deny rules apply to Bash file commands it recognizes; not to a script that opens the file"
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "OS-level sandbox for Bash; turned on by the user (enable the sandbox)"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "the same sandbox limits network"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "a WebFetch deny rule does not stop curl; scripts that open files"
+    }
+   }
+  },
+  {
+   "id": "openai-codex",
+   "name": "OpenAI Codex",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "destination (host) rules apply to all subprocesses through the network proxy, when the proxy is on"
+    },
+    "sandbox-files": {
+     "code": "default",
+     "detail": "sandbox modes read-only and workspace-write; workspace-write the default policy"
+    },
+    "sandbox-network": {
+     "code": "default",
+     "detail": "network off in the default sandbox mode"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "the proxy does not filter web search, connectors, MCP connections"
+    }
+   }
+  },
+  {
+   "id": "github-copilot",
+   "name": "GitHub Copilot",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "local sandboxing for Copilot CLI and the app; off by default"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "local sandbox covers network resources"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "remote MCP servers outside the sandbox; bubblewrap cannot limit local network for spawned processes"
+    }
+   }
+  },
+  {
+   "id": "vs-code",
+   "name": "VS Code",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "sandbox for terminal commands; turned on per session or host"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "network destinations, configured separately"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "tools that start no process are outside the sandbox"
+    }
+   }
+  },
+  {
+   "id": "gemini-cli",
+   "name": "Gemini CLI",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "container or Seatbelt sandbox, flag --sandbox default false"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "Seatbelt proxied profiles restrict outbound traffic"
+    },
+    "outside-named": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "kiro",
+   "name": "Kiro",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "host allow/deny and fs_read/fs_write rules shape what sandboxed shell commands reach"
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "local command sandbox; set enabled to true"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "network modes of the local command sandbox"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "the harness and remote MCP servers stay outside"
+    }
+   }
+  },
+  {
+   "id": "devin-desktop",
+   "name": "Devin Desktop",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "Seatbelt or bwrap+seccomp sandbox for exec-tool processes, --sandbox optional by default"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "with domain filtering, a proxy carries all child traffic"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "local commands and the browser reach what a profile does not allow"
+    }
+   }
+  },
+  {
+   "id": "cline",
+   "name": "Cline",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "search and file-listing results are not filtered"
+    }
+   }
+  },
+  {
+   "id": "amp",
+   "name": "Amp",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "orbs: cloud machines, one per thread; no local sandbox described"
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "routing through a runner does not cover the clone or setup scripts"
+    }
+   }
+  },
+  {
+   "id": "zed",
+   "name": "Zed",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "bwrap / Seatbelt / Windows sandbox for terminal tool calls, where the platform supports it"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "terminal sandbox network grants"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "language servers, git client, the regular terminal; the fetch tool"
+    }
+   }
+  },
+  {
+   "id": "goose",
+   "name": "goose",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "opencode",
+   "name": "OpenCode",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "external_directory and permission rules apply to extracted subcommands and cd targets"
+    },
+    "sandbox-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "commands that cannot be analyzed"
+    }
+   }
+  },
+  {
+   "id": "factory",
+   "name": "Factory",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "OS sandbox per command or whole process; sandbox.enabled turns it on"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "the same sandbox isolates network"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "the main Droid process is not isolated in per-command mode"
+    }
+   }
+  },
+  {
+   "id": "antigravity-cli",
+   "name": "Antigravity CLI",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "default",
+     "detail": "terminal sandbox (preview); disabled by default, on in auto mode"
+    },
+    "sandbox-network": {
+     "code": "default",
+     "detail": "sandbox restricts network access"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "commands run outside the sandbox with approval"
+    }
+   }
+  },
+  {
+   "id": "grok-build",
+   "name": "Grok Build",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "Seatbelt / Landlock+seccomp; Allowlist mode with sandboxing enabled"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "the same profile limits network"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "allowlisted shell, Fetch and MCP calls run outside the sandbox"
+    }
+   }
+  },
+  {
+   "id": "muse-code",
+   "name": "Muse Code",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "default",
+     "detail": "every shell command in an OS-enforced sandbox, on by default"
+    },
+    "sandbox-network": {
+     "code": "default",
+     "detail": "proxy-only network mode is the default"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "MCP tools and hooks run outside the sandbox"
+    }
+   }
+  },
+  {
+   "id": "deepseek-harness",
+   "name": "DeepSeek Harness",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "bash-sandbox package with a bwrap runner (generated configuration catalog)"
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "mistral-vibe",
+   "name": "Mistral Vibe",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "shell tools check the files a command reads against sensitive_file_patterns"
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "cloud sessions in an isolated cloud sandbox; local sessions use the local tree"
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "commands whose files it cannot tell"
+    }
+   }
+  },
+  {
+   "id": "pi",
+   "name": "Pi",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "containers, Docker Sandboxes, OpenShell, documented as options"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "Pi and other extensions outside a narrower boundary"
+    }
+   }
+  },
+  {
+   "id": "zcode",
+   "name": "ZCode",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "hooks can run outside the sandbox"
+    }
+   }
+  },
+  {
+   "id": "kimi-code-cli",
+   "name": "Kimi Code CLI",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "qwen-code",
+   "name": "Qwen Code",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "Read, Edit and WebFetch rules enforced on equivalent shell commands it recognizes"
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "Docker/Podman or Seatbelt sandbox; disabled by default"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "network option of the execution sandbox; proxying for all sandbox methods"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "unknown commands are not affected by file or network rules"
+    }
+   }
+  },
+  {
+   "id": "mini-swe-agent",
+   "name": "mini-swe-agent",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "not-documented",
+     "detail": null
+    }
+   }
+  },
+  {
+   "id": "hermes-agent",
+   "name": "Hermes Agent",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "Docker, Modal and other backends; the local backend is the default"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "deny rules are not a complete shell interpreter or an OS sandbox"
+    }
+   }
+  },
+  {
+   "id": "kilo-code",
+   "name": "Kilo Code",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "available",
+     "detail": "OS boundary around agent tools; disabled by default"
+    },
+    "sandbox-network": {
+     "code": "available",
+     "detail": "the same sandbox can block outbound network"
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "plugin hooks and MCP clients outside the boundary"
+    }
+   }
+  },
+  {
+   "id": "oh-my-pi",
+   "name": "Oh My Pi",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "some",
+     "detail": "restricted folders cover commands running in the folder"
+    },
+    "sandbox-files": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "isolation is not a sandbox; bash.patterns governs only the bash tool"
+    }
+   }
+  },
+  {
+   "id": "openhands",
+   "name": "OpenHands",
+   "reach": {
+    "rules-reach-shell": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "sandbox-files": {
+     "code": "default",
+     "detail": "a sandbox runtime (container) for the agent server; local workspaces have host access"
+    },
+    "sandbox-network": {
+     "code": "not-documented",
+     "detail": null
+    },
+    "outside-named": {
+     "code": "names",
+     "detail": "the security analyzer does not parse shell fully"
+    }
+   }
+  }
+ ]
+}

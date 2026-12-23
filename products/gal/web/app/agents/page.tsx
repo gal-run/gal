@@ -10,6 +10,7 @@ const REGISTRY = 'https://github.com/gal-run/gal/blob/main/research/agent-config
 const PARTS = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/002-what-are-the-parts'
 const COMPOSE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/003-how-do-the-parts-compose'
 const PORTABLE = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/004-what-is-portable'
+const REACH = 'https://github.com/gal-run/gal/tree/main/research/agent-configuration/006-what-must-a-standard-guarantee'
 const HALF = { guidance: 'Guidance', controls: 'Controls' }
 
 const longDate = (iso: string) => new Date(`${iso}T00:00:00Z`).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })
@@ -35,6 +36,14 @@ const TAKES: Record<string, string> = {
   'other-shape': 'uses its own shape', 'own-format': 'documents its own only', 'not-documented': 'not found in the documentation read', none: 'has no such mechanism',
 }
 
+/** Question 006: where a rule about a file or a host can stop holding. "Some" never means all, and "available" never means on. */
+const REACHES: Record<string, { asks: string; says: Record<string, string> }> = {
+  'rules-reach-shell': { asks: 'A rule about a file, when a shell command opens it', says: { some: 'holds for some commands only' } },
+  'sandbox-files': { asks: 'A sandbox around the files a command opens', says: { default: 'on unless turned off', available: 'available, not documented as on by default' } },
+  'sandbox-network': { asks: 'A sandbox around the network', says: { default: 'on unless turned off', available: 'available, not documented as on by default' } },
+  'outside-named': { asks: 'What the documentation says is left out', says: { names: 'it names something' } },
+}
+
 /** What the study adds to a rule: that the documentation states it for one part only, or else the documentation's own detail. */
 const narrow = (rule: Rule) => (rule.stated ? `stated ${rule.stated}` : rule.detail)
 
@@ -54,7 +63,8 @@ export default async function Agents() {
       What you can configure in each coding agent, under the agent&apos;s own names. <a href={PARTS}>Research question 002</a> sorts it into{' '}
       {registry.kinds} kinds of part, and proposes that each has an effect (what it does to the agent) and a trigger (when it reaches the agent).{' '}
       <a href={COMPOSE}>Question 003</a> asks what happens when several apply at once, and whether a deny rule holds when someone else adds a rule.{' '}
-      <a href={PORTABLE}>Question 004</a> asks what each does with files written for another agent.
+      <a href={PORTABLE}>Question 004</a> asks what each does with files written for another agent.{' '}
+      <a href={REACH}>Question 006</a> asks whether a rule about a file still holds when a shell command opens the file.
     </p>
     <p className="muted">
       <strong>{registry.agents.length} agents</strong> · {registry.kinds} kinds of part · {registry.files} files: {registry.guidance} guidance, {registry.controls} controls
@@ -94,6 +104,16 @@ export default async function Agents() {
           </tbody>
         </table>
       </div>
+      <div className="table" role="region" aria-label={`${agent.name}: how far a rule reaches`} tabIndex={0}>
+        <table>
+          <thead><tr>{['How far a rule reaches', 'What the documentation says', 'Detail'].map((title) => <th key={title} scope="col">{title}</th>)}</tr></thead>
+          <tbody>
+            {Object.entries(REACHES).map(([dimension, { asks, says }]) => <tr key={dimension} data-reach={agent.reach[dimension].code}>
+              <th scope="row">{asks}</th><td>{says[agent.reach[dimension].code] ?? 'not found in the documentation read'}</td><td>{agent.reach[dimension].detail ?? '—'}</td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
       <div className="table" role="region" aria-label={`${agent.name}: from other agents`} tabIndex={0}>
         <table>
           <thead><tr>{['Written for another agent', 'What this agent does with it', 'Which, and under which limit'].map((title) => <th key={title} scope="col">{title}</th>)}</tr></thead>
@@ -121,7 +141,7 @@ export default async function Agents() {
     </details>)}
     <p className="note">
       Parts were read in each agent&apos;s documentation on {longDate(registry.parts_read)}, how they combine on {longDate(registry.rules_read)}, what they take from
-      other agents on {longDate(registry.takes_read)}, and files on{' '}
+      other agents and how far a rule reaches on {longDate(registry.takes_read)}, and files on{' '}
       {longDate(registry.documentation_read)} for the{' '}
       <a href={REGISTRY}>registry of question 001</a>. What a part does and when it arrives belong to the kind: they were not checked agent by agent, and
       some agents start the same file in more than one way. Nothing was run: this is what the documentation says, not

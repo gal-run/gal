@@ -52,9 +52,7 @@ type Taken struct {
 }
 
 func loadPortable(raw []byte) (Portable, error) {
-	var p Portable
-	err := decodeStudyFile("portable.json", raw, portableSHA256, &p)
-	return p, err
+	return decodeStudyFile[Portable]("portable.json", raw, portableSHA256)
 }
 
 // addPortable puts question 004's answers on question 001's agents, in the study's order of items.

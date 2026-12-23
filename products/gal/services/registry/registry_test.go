@@ -226,6 +226,88 @@ func TestAgentsCarryWhatTheyTakeFromOthers(t *testing.T) {
 	}
 }
 
+func TestStandardsAndReachAreTheStudiesOwnTables(t *testing.T) {
+	for file, c := range map[string]struct {
+		embedded []byte
+		load     func([]byte) error
+	}{
+		"005-who-standardizes-what/data/standard-table-20261214.json": {standardsJSON, func(b []byte) error { _, err := loadStandards(b); return err }},
+		"006-what-must-a-standard-guarantee/data/reach-20261214.json": {reachJSON, func(b []byte) error { _, err := loadReach(b); return err }},
+	} {
+		study, err := os.ReadFile("../../../../research/agent-configuration/" + file)
+		if err != nil {
+			t.Fatal(err)
+		}
+		if !bytes.Equal(study, c.embedded) {
+			t.Errorf("the copy of %s differs from the study's table", file)
+		}
+		if c.load(append(bytes.Clone(study), ' ')) == nil {
+			t.Errorf("a changed %s was accepted", file)
+		}
+	}
+}
+
+func TestADraftIsNotServedAsSupported(t *testing.T) {
+	var s Standards
+	if code := get(t, "GET", "/v1/standards", &s); code != http.StatusOK || len(s.Specifications) != 17 || len(s.Items) != 23 {
+		t.Fatalf("%d: %d specifications, %d items", code, len(s.Specifications), len(s.Items))
+	}
+	most := map[string]int{}
+	for _, item := range s.Items {
+		for _, d := range item.DefinedBy {
+			most[item.ID] = max(most[item.ID], d.Agents)
+			if d.DraftOnly && d.Agents != 0 {
+				t.Errorf("%s: %s is a draft and has %d agents", item.ID, d.ID, d.Agents)
+			}
+		}
+	}
+	// Section 3.2 of the study: what the model reads is standardized and adopted, the rules of a control are only proposed.
+	for kind, n := range map[string]int{"instruction-file": 26, "skill": 26, "mcp-server": 26, "hook": 0, "settings-file": 0, "managed-policy": 0} {
+		if most[kind] != n {
+			t.Errorf("%s: %d agents, the study says %d", kind, most[kind], n)
+		}
+	}
+}
+
+func TestEachSectionSaysWhichStandardDefinesIt(t *testing.T) {
+	var g Grouped
+	get(t, "GET", "/v1/configurations/sample", &g)
+	got := map[string]int{}
+	for _, group := range g.Groups {
+		for _, s := range group.Sections {
+			got[s.Kind] = -1
+			for _, standard := range s.Standards {
+				got[s.Kind] = max(got[s.Kind], standard.Agents)
+			}
+		}
+	}
+	want := map[string]int{"instructions": 26, "commands": 26, "hooks": 0, "settings": 0, "subagents": 19}
+	if !reflect.DeepEqual(got, want) {
+		t.Fatalf("got %v, want %v", got, want)
+	}
+}
+
+func TestAgentsSayHowFarARuleReaches(t *testing.T) {
+	var a Agents
+	get(t, "GET", "/v1/agents", &a)
+	count := map[string]int{}
+	for _, agent := range a.Agents {
+		for dimension, said := range agent.Reach {
+			count[dimension+" "+said.Code]++
+		}
+	}
+	// Section 3.1 of the study: 7 agents' rules reach some shell commands; 21 document a sandbox for files, on by default in 4.
+	want := map[string]int{"rules-reach-shell some": 7, "sandbox-files default": 4, "sandbox-files available": 17, "sandbox-network default": 3, "sandbox-network available": 13, "outside-named names": 22}
+	for key, n := range want {
+		if count[key] != n {
+			t.Errorf("%s: %d agents, the study says %d", key, count[key], n)
+		}
+	}
+	if a.ReachRead != "2026-12-14" || addReach([]Agent{{ID: "other"}}, Reaches{}) == nil {
+		t.Fatal("no reading date, or an agent missing from question 006's table was accepted")
+	}
+}
+
 func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
 	var g Grouped
 	if code := get(t, "GET", "/v1/configurations/sample", &g); code != http.StatusOK {
@@ -244,10 +326,10 @@ func TestEachKindIsUnderTheHalfTheStudyGivesIt(t *testing.T) {
 }
 
 func TestAKindTheStudyDoesNotCodeIsRefused(t *testing.T) {
-	if _, err := group(Configuration{Sections: []Section{{Kind: "plugins"}}}, Parts{}); err == nil {
+	if _, err := group(Configuration{Sections: []Section{{Kind: "plugins"}}}, Parts{}, Standards{}); err == nil {
 		t.Fatal("plugins got a half")
 	}
-	if _, err := group(Configuration{Sections: []Section{{Kind: "hooks"}}}, Parts{}); err == nil {
+	if _, err := group(Configuration{Sections: []Section{{Kind: "hooks"}}}, Parts{}, Standards{}); err == nil {
 		t.Fatal("a kind missing from question 002's table was accepted")
 	}
 }

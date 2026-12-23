@@ -1,4 +1,4 @@
-GAL agent configuration — the view of questions 001 to 004 of <folder>
+GAL agent configuration — the view of questions 001 to 006 of <folder>
 
 Agent configuration (question 001's two halves, from its registry)
   guidance: 4 files, controls: 2 files
@@ -43,6 +43,22 @@ Does a deny hold when someone else adds a rule? (question 003: what the document
     a list is set at several scopes: the lists are combined, so a deny in one stays (objects merged; arrays concatenated across scopes)
     several hooks match one event: all run; how their results combine is not stated (group runs sequential or parallel)
 
+Does a rule about a file also hold in the shell? (question 006: what the documentation says; nothing was run)
+  Claude Code
+    the rule reaches shell commands: some commands only (Read and Edit deny rules apply to Bash file commands it recognizes; not to a script that opens the file)
+    a sandbox limits the files they open: available; not documented as on by default (OS-level sandbox for Bash; turned on by the user (enable the sandbox))
+    a sandbox limits the network: available; not documented as on by default (the same sandbox limits network)
+    its documentation names what is left out: a WebFetch deny rule does not stop curl; scripts that open files
+  OpenAI Codex
+    the rule reaches shell commands: some commands only (destination (host) rules apply to all subprocesses through the network proxy, when the proxy is on)
+    a sandbox limits the files they open: on unless turned off (sandbox modes read-only and workspace-write; workspace-write the default policy)
+    a sandbox limits the network: on unless turned off (network off in the default sandbox mode)
+    its documentation names what is left out: the proxy does not filter web search, connectors, MCP connections
+  Gemini CLI
+    the rule reaches shell commands: not found in the documentation read
+    a sandbox limits the files they open: available; not documented as on by default (container or Seatbelt sandbox, flag --sandbox default false)
+    a sandbox limits the network: available; not documented as on by default (Seatbelt proxied profiles restrict outbound traffic)
+
 What does another agent do with these files? (question 004: what the documentation says; nothing was run)
   AGENTS.md
     of the 26 agents that have such files: read as written by 21, with a limit by 5
@@ -56,3 +72,14 @@ What does another agent do with these files? (question 004: what the documentati
     of the 24 other agents that have such files: read as written by 3, with a limit by 4, imported or converted by 2, not mentioned by 15
     of the 7 that run them, 2 document that any block wins: Factory, ZCode
   Which files, and which limit, differ by agent: gal scan --for AGENT, for example --for openai-codex
+
+Is there a standard for it? (question 005: 17 specifications, and how many of 27 agents support each)
+  instruction-file:
+    AGENTS.md (26 agents) defines: AGENTS.md, plain Markdown with no required fields, at the repository root; nested files in subprojects
+  scoped-rule: none found
+  memory: none that an agent supports; proposed in 2: Agent Control Standard, Portable Memory
+  mcp-server:
+    Model Context Protocol (26 agents) defines: the protocol between hosts and servers (tools, prompts, resources, transports); not the configuration that lists servers
+    Agent Client Protocol (19 agents) defines: the client gives the agent the MCP servers to connect to at session setup (name, command, args, env or URL)
+    Agent Plugins (11 agents) defines: mcp.json with an mcpServers object; each server a closed variant by transport type
+  settings-file: none that an agent supports; proposed in 1: agent-perms

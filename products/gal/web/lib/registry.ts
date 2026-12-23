@@ -11,11 +11,13 @@ export interface Rule { dimension: string; code: string; law: string | null; hol
 export interface Taken { item: string; name: string; code: string; detail: string | null }
 export interface Agent {
   id: string; name: string; files: AgentFile[]; no_file_of_kind: string[]; parts: Part[]; built_in: string[]; not_found: string[]
-  rules: Rule[]; rules_not_documented: string[]; takes: Taken[]
+  rules: Rule[]; rules_not_documented: string[]; takes: Taken[]; reach: Record<string, { code: string; detail: string | null }>
 }
-export interface Agents { documentation_read: string; parts_read: string; rules_read: string; takes_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
+export interface Agents { documentation_read: string; parts_read: string; rules_read: string; takes_read: string; reach_read: string; files: number; guidance: number; controls: number; kinds: number; agents: Agent[] }
 
-export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[] }
+/** A specification that defines a kind or a part of it (question 005). agents: how many of 27 support it, 0 for what only a draft defines. */
+export interface Standard { name: string; agents: number; defines: string }
+export interface Section { kind: string; label: string; effects: string[]; trigger: string; items: { name: string; content: string }[]; standards: Standard[] }
 export interface Group { half: Half | 'neither'; title: string; meaning: string; sections: Section[] }
 export interface Configuration { name: string; organization: string; groups: Group[] }
 

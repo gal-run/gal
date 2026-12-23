@@ -1,5 +1,6 @@
-// Command registry serves the results of questions 001 to 004 over HTTP: the study's registry of agents, the table of the parts of agent
-// configuration, how each agent combines them, what each does with another agent's files, and a configuration grouped into the two halves with each part's effect and trigger.
+// Command registry serves the results of questions 001 to 006 over HTTP: the study's registry of agents, the table of the parts of agent
+// configuration, how each agent combines them, what each does with another agent's files, which specification
+// defines each kind, how far a rule reaches, and a configuration grouped into the two halves with each part's effect and trigger.
 // It has no database, no accounts and no outgoing requests: everything it serves is compiled in.
 package main
 
@@ -25,30 +26,40 @@ func newHandler() (http.Handler, error) {
 	if err != nil {
 		return nil, err
 	}
-	if err := addParts(agents.Agents, parts); err != nil {
-		return nil, err
-	}
 	compose, err := loadCompose(composeJSON)
 	if err != nil {
-		return nil, err
-	}
-	if err := addRules(agents.Agents, compose); err != nil {
 		return nil, err
 	}
 	portable, err := loadPortable(portableJSON)
 	if err != nil {
 		return nil, err
 	}
-	if err := addPortable(agents.Agents, portable); err != nil {
+	standards, err := loadStandards(standardsJSON)
+	if err != nil {
 		return nil, err
 	}
-	agents.PartsRead, agents.RulesRead, agents.Kinds = parts.DocumentationRead, compose.DocumentationRead, len(parts.Kinds)
-	agents.TakesRead = portable.DocumentationRead
+	reach, err := loadReach(reachJSON)
+	if err != nil {
+		return nil, err
+	}
+	for _, err := range []error{
+		addParts(agents.Agents, parts),
+		addRules(agents.Agents, compose),
+		addPortable(agents.Agents, portable),
+		addReach(agents.Agents, reach),
+	} {
+		if err != nil {
+			return nil, err
+		}
+	}
+	agents.Kinds = len(parts.Kinds)
+	agents.PartsRead, agents.RulesRead = parts.DocumentationRead, compose.DocumentationRead
+	agents.TakesRead, agents.ReachRead = portable.DocumentationRead, reach.DocumentationRead
 	var sample Configuration
 	if err := json.Unmarshal(sampleJSON, &sample); err != nil {
 		return nil, err
 	}
-	grouped, err := group(sample, parts)
+	grouped, err := group(sample, parts, standards)
 	if err != nil {
 		return nil, err
 	}
@@ -59,6 +70,8 @@ func newHandler() (http.Handler, error) {
 		"/v1/parts":                 parts,
 		"/v1/compose":               compose,
 		"/v1/portable":              portable,
+		"/v1/standards":             standards,
+		"/v1/reach":                 reach,
 		"/v1/configurations/sample": grouped,
 	} {
 		body, err := json.Marshal(value)

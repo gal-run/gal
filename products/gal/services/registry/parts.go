@@ -100,7 +100,5 @@ func addParts(agents []Agent, parts Parts) error {
 }
 
 func loadParts(raw []byte) (Parts, error) {
-	var p Parts
-	err := decodeStudyFile("parts.json", raw, partsSHA256, &p)
-	return p, err
+	return decodeStudyFile[Parts]("parts.json", raw, partsSHA256)
 }

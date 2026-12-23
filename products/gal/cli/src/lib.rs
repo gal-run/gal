@@ -14,7 +14,9 @@
 pub mod compose;
 pub mod parts;
 pub mod portable;
+pub mod reach;
 pub mod recognize;
 pub mod registry;
 pub mod scan;
+pub mod standards;
 pub mod walk;

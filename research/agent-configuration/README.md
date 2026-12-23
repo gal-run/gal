@@ -292,6 +292,7 @@ For question 005, one measurement (M10, a census of 17 specifications) and its c
 find which agents name each candidate:
 
 ```sh
+python3 scripts/standard_table.py check                              # 005 as one file: 17 specifications, what each defines and how many agents support it
 python3 scripts/standards.py --out /tmp/m10.json --agents-text /tmp/m8-text --keep-text /tmp/m10-text   # M10
 python3 scripts/code_standards.py sheet /tmp/m10.json > /tmp/m10-sheet.jsonl
 python3 scripts/code_standards.py code /tmp/m10-sheet.jsonl --model claude-sonnet-5-5 > /tmp/m10-coder-b.tsv   # needs `claude` signed in
@@ -305,6 +306,7 @@ python3 scripts/code_standards.py adopt-agree 005-who-standardizes-what/data/ado
 For question 006, one measurement (M11) that codes M8's and M10's kept text, and a formal model:
 
 ```sh
+python3 scripts/reach.py check                                       # 006 as one file: whether a rule about a file or a host also holds in the shell
 python3 scripts/code_mediation.py sheet agents /tmp/m8-text > /tmp/m11-agents.jsonl          # M11: 4 dimensions, 27 agents
 python3 scripts/code_mediation.py sheet proposals /tmp/m10-text > /tmp/m11-proposals.jsonl   # M11: 2 dimensions, 17 specifications
 python3 scripts/code_mediation.py code /tmp/m11-agents.jsonl --model claude-sonnet-5-5 > /tmp/m11-agents-coder-b.tsv   # needs `claude` signed in

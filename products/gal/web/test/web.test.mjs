@@ -61,6 +61,16 @@ test('Configurations says what each part does and when it reaches the agent', as
   })
 })
 
+test('Configurations says which standard defines each part, and that hooks and settings have proposals only', async () => {
+  const html = await page(`${app}/configurations`)
+  const said = [...html.matchAll(/005-who-standardizes-what">Standard<\/a>: ([^<]+)<\/p>/g)].map((m) => m[1])
+  assert.equal(said.length, 5)
+  assert.deepEqual(said.map((s) => s.split('. ')[0]), [
+    'AGENTS.md, supported by 26 of 27 agents', 'Model Context Protocol, supported by 26 of 27 agents',
+    'none that an agent supports', 'none that an agent supports', 'Agent Client Protocol, supported by 19 of 27 agents'])
+  assert.equal(said.filter((s) => s.endsWith('Proposals: 6.')).length, 1)
+})
+
 test('Agents lists every file the service serves, with its half', async () => {
   const registry = await (await fetch(`${service}/v1/agents`)).json()
   const html = await page(`${app}/agents`)
@@ -114,6 +124,19 @@ test('Agents says what each does with files written for another agent, always wi
   // a bare "reads" would mislead: OpenHands runs hooks from a Claude Code plugin, not from Claude Code's settings
   const hooks = registry.agents.findIndex((a) => a.id === 'openhands') * 10 + registry.agents[0].takes.findIndex((t) => t.item === 'hook-format')
   assert.deepEqual(rows[hooks], ['reads', 'Hooks', 'reads as written', 'hooks/hooks.json in a Claude Code plugin; its own tool names'])
+})
+
+test('Agents says how far a rule reaches, and never more than the study does', async () => {
+  const registry = await (await fetch(`${service}/v1/agents`)).json()
+  const html = await page(`${app}/agents`)
+  const rows = [...html.matchAll(/<tr data-reach="([a-z-]+)"><th scope="row">([^<]+)<\/th><td>([^<]+)<\/td><td>([^<]+)<\/td>/g)].map((m) => m.slice(1))
+  assert.equal(rows.length, 27 * 4)
+  const said = (code, asks) => rows.filter((row) => row[0] === code && row[1].startsWith(asks)).map((row) => row[2])
+  assert.deepEqual(new Set(said('some', 'A rule about a file')), new Set(['holds for some commands only']))
+  assert.equal(said('some', 'A rule about a file').length, 7)
+  assert.deepEqual([said('default', 'A sandbox around the files').length, said('available', 'A sandbox around the files').length], [4, 17])
+  assert.equal(rows.filter(([code, , says]) => code === 'not-documented' && says !== 'not found in the documentation read').length, 0)
+  assert.equal(registry.reach_read, registry.takes_read, 'the page gives one date for both')
 })
 
 test('the first page is Configurations, and pages carry a content policy', async () => {

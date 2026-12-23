@@ -59,9 +59,7 @@ type Rule struct {
 }
 
 func loadCompose(raw []byte) (Compose, error) {
-	var c Compose
-	err := decodeStudyFile("compose.json", raw, composeSHA256, &c)
-	return c, err
+	return decodeStudyFile[Compose]("compose.json", raw, composeSHA256)
 }
 
 // addRules puts question 003's rules on question 001's agents, in the study's order of dimensions.

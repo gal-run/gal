@@ -42,14 +42,17 @@ type Agent struct {
 	RulesNotDocumented []string `json:"rules_not_documented"`
 	// Takes is question 004's: what the documentation says the agent does with configuration written for another.
 	Takes []Taken `json:"takes"`
+	// Reach is question 006's: whether a rule about a file or a host also holds in the shell.
+	Reach map[string]Said `json:"reach"`
 }
 
-// Agents is the study's registry, with its counts. The four questions read the documentation on different days.
+// Agents is the study's registry, with its counts. The questions read the documentation on different days.
 type Agents struct {
 	DocumentationRead string  `json:"documentation_read"`
 	PartsRead         string  `json:"parts_read"`
 	RulesRead         string  `json:"rules_read"`
 	TakesRead         string  `json:"takes_read"`
+	ReachRead         string  `json:"reach_read"`
 	Files             int     `json:"files"`
 	Guidance          int     `json:"guidance"`
 	Controls          int     `json:"controls"`
@@ -57,18 +60,19 @@ type Agents struct {
 	Agents            []Agent `json:"agents"`
 }
 
-// decodeStudyFile reads a study's file into v, and refuses one whose bytes are not the pinned ones.
-func decodeStudyFile(name string, raw []byte, want string, v any) error {
+// decodeStudyFile reads a study's file, and refuses one whose bytes are not the pinned ones.
+func decodeStudyFile[T any](name string, raw []byte, want string) (v T, err error) {
 	sum := sha256.Sum256(raw)
 	if got := hex.EncodeToString(sum[:]); got != want {
-		return fmt.Errorf("%s is not the study's file: sha256 %s", name, got)
+		return v, fmt.Errorf("%s is not the study's file: sha256 %s", name, got)
 	}
-	return json.Unmarshal(raw, v)
+	err = json.Unmarshal(raw, &v)
+	return v, err
 }
 
 func loadAgents(raw []byte) (Agents, error) {
-	var a Agents
-	if err := decodeStudyFile("registry.json", raw, registrySHA256, &a); err != nil {
+	a, err := decodeStudyFile[Agents]("registry.json", raw, registrySHA256)
+	if err != nil {
 		return Agents{}, err
 	}
 	for _, agent := range a.Agents {
@@ -101,6 +105,8 @@ type Section struct {
 	// Effects and Trigger are question 002's: what the kind does to the agent, and when it reaches it. An empty trigger is one the study does not state.
 	Effects []string `json:"effects"`
 	Trigger string   `json:"trigger"`
+	// Standards are question 005's: the specifications that define the kind or a part of it, most supported first.
+	Standards []Standard `json:"standards"`
 }
 
 // Configuration is what an organization approved, before it is grouped.
@@ -144,7 +150,7 @@ var kindOf = map[string]string{
 	"subagents":    "subagent",
 }
 
-func group(c Configuration, parts Parts) (Grouped, error) {
+func group(c Configuration, parts Parts, standards Standards) (Grouped, error) {
 	g := Grouped{Name: c.Name, Organization: c.Organization, Groups: []Group{
 		{Half: "guidance", Title: "Guidance", Meaning: "text the model reads and may or may not follow", Sections: []Section{}},
 		{Half: "controls", Title: "Controls", Meaning: "values the harness enforces", Sections: []Section{}},
@@ -159,7 +165,7 @@ func group(c Configuration, parts Parts) (Grouped, error) {
 		if !ok {
 			return Grouped{}, fmt.Errorf("question 002 has no kind for %q", s.Kind)
 		}
-		s.Effects, s.Trigger = kind.effects(), kind.Trigger
+		s.Effects, s.Trigger, s.Standards = kind.effects(), kind.Trigger, standards.of(kind.ID)
 		for i := range g.Groups {
 			if g.Groups[i].Half == half {
 				g.Groups[i].Sections = append(g.Groups[i].Sections, s)

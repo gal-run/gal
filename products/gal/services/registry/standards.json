@@ -1,0 +1,745 @@
+{
+ "question": "005",
+ "specifications_read": "2026-12-14",
+ "source": "data/standards-coded-20261214.tsv",
+ "source_sha256": "4f5a9ad0357f2fae4fb56694c7affc11303ecf2ff35d3e76475bf9a79ea2be73",
+ "note": "What the specifications say and how many of 27 agents support each: by their own documentation, and for Agent Plugins 2 of the 11 by the standard's own list (question 001). Written by scripts/standard_table.py; never edited by hand.",
+ "specifications": [
+  {
+   "id": "C1",
+   "name": "AGENTS.md",
+   "steward": "Agentic AI Foundation",
+   "status": "no version",
+   "agents": 26
+  },
+  {
+   "id": "C2",
+   "name": "Agent Skills",
+   "steward": "Agentic AI Foundation",
+   "status": "specification page",
+   "agents": 26
+  },
+  {
+   "id": "C3",
+   "name": "Model Context Protocol",
+   "steward": "Agentic AI Foundation",
+   "status": "2026-07-28",
+   "agents": 26
+  },
+  {
+   "id": "C4",
+   "name": "Agent Plugins",
+   "steward": "a project with a steering committee of five companies",
+   "status": "1.0.0 released; 1.1.0 a working draft",
+   "agents": 11
+  },
+  {
+   "id": "C5",
+   "name": "Agent Client Protocol",
+   "steward": "maintainers at Zed and JetBrains",
+   "status": "v1",
+   "agents": 19
+  },
+  {
+   "id": "C6",
+   "name": "Language Server Protocol",
+   "steward": "Microsoft",
+   "status": "3.18",
+   "agents": 11
+  },
+  {
+   "id": "C7",
+   "name": "Development Containers",
+   "steward": "Dev Containers organization",
+   "status": "reference",
+   "agents": 7
+  },
+  {
+   "id": "C8",
+   "name": "Agent Hooks Protocol",
+   "steward": "an independent project",
+   "status": "draft",
+   "agents": 0
+  },
+  {
+   "id": "C9",
+   "name": "AGENT-HOOKS-0.1",
+   "steward": "editors: Responsible AI / Agent Governance Toolkit",
+   "status": "0.1, released 22 Oct 2026",
+   "agents": 0
+  },
+  {
+   "id": "C10",
+   "name": "Agent Control Standard",
+   "steward": "OWASP",
+   "status": "v0.1.0",
+   "agents": 0
+  },
+  {
+   "id": "C11",
+   "name": "AgentHook",
+   "steward": "Agentic Thinking Limited",
+   "status": "0.2, draft",
+   "agents": 0
+  },
+  {
+   "id": "C12",
+   "name": "Open Agent Specification",
+   "steward": "Oracle",
+   "status": "26.3.1",
+   "agents": 0
+  },
+  {
+   "id": "C13",
+   "name": "Standard Agent Specification",
+   "steward": "Standard Agents",
+   "status": "0.2.0",
+   "agents": 0
+  },
+  {
+   "id": "C14",
+   "name": "agent-perms",
+   "steward": "one maintainer",
+   "status": "releases on npm",
+   "agents": 0
+  },
+  {
+   "id": "C15",
+   "name": "Portable Memory",
+   "steward": "MacPaw",
+   "status": "v1.2",
+   "agents": 0
+  },
+  {
+   "id": "C16",
+   "name": "policy-mcp",
+   "steward": "Microsoft",
+   "status": "1.0",
+   "agents": 0
+  },
+  {
+   "id": "C17",
+   "name": "Agent Identity Protocol",
+   "steward": "an independent project",
+   "status": "v1alpha3",
+   "agents": 0
+  }
+ ],
+ "items": [
+  {
+   "id": "instruction-file",
+   "defined_by": [
+    {
+     "id": "C1",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "AGENTS.md, plain Markdown with no required fields, at the repository root; nested files in subprojects"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "scoped-rule",
+   "defined_by": [],
+   "left_open_by": []
+  },
+  {
+   "id": "skill",
+   "defined_by": [
+    {
+     "id": "C2",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "a skill is a folder with SKILL.md: name and description in front matter, Markdown body, optional scripts/, references/, assets/; progressive disclosure"
+    },
+    {
+     "id": "C4",
+     "agents": 11,
+     "draft_only": false,
+     "detail": "discovery of skills in skills/, by reference to the Agent Skills specification for the format"
+    },
+    {
+     "id": "C10",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "skill components in the AgBOM (with a definition reference) and skill lifecycle hooks"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a per-principal skills library, by reference to the Agent Skills format"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "command",
+   "defined_by": [
+    {
+     "id": "C3",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "server prompts: templates a user invokes, typically as slash commands; the interface is left to implementors"
+    },
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "advertising and invoking the agent's slash commands; not how they are written"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "memory",
+   "defined_by": [
+    {
+     "id": "C10",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "memory stores as AgBOM inventory records; memoryStore and memoryContextRetrieval hooks"
+    },
+    {
+     "id": "C15",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a .mem bundle: data model, export, import and merge, deletion and redaction propagation, conformance levels"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "system-prompt",
+   "defined_by": [
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "the client may pass system-level instructions at session setup, to append to or override the agent's own"
+    },
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "Agent.system_prompt, in a serialized agent definition (JSON or YAML)"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "prompt definitions: system instructions, model reference, tools"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "mcp-server",
+   "defined_by": [
+    {
+     "id": "C3",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "the protocol between hosts and servers (tools, prompts, resources, transports); not the configuration that lists servers"
+    },
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "the client gives the agent the MCP servers to connect to at session setup (name, command, args, env or URL)"
+    },
+    {
+     "id": "C4",
+     "agents": 11,
+     "draft_only": false,
+     "detail": "mcp.json with an mcpServers object; each server a closed variant by transport type"
+    },
+    {
+     "id": "C10",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "an inventory record (AgBOM) of the MCP servers the agent uses, not their configuration"
+    },
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "MCPTool and MCPToolBox with a client transport to an MCP server"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "tool-selection",
+   "defined_by": [
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "the agent's tools and toolboxes; an MCP toolbox's tool_filter"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "the tools a prompt makes available"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "lsp-server",
+   "defined_by": [
+    {
+     "id": "C6",
+     "agents": 11,
+     "draft_only": false,
+     "detail": "the protocol between an editor or agent and a language server (version 3.18); not which servers an agent starts"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "settings-file",
+   "defined_by": [
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a team file .agents/permissions.json and a personal .agents/permissions.local.json, merged at load"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "permission",
+   "defined_by": [
+    {
+     "id": "C2",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "allowed-tools: tools pre-approved to run, experimental; support may vary between implementations"
+    },
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "session/request_permission: the agent asks the client to approve a tool call, with options allow_once, allow_always, reject_once, reject_always; advisory"
+    },
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a per-tool and per-toolbox requires_confirmation flag; human_in_the_loop per agent"
+    },
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": ".agents/permissions.json: rules of tool, pattern and tier (allow, deny, ask), with conditions and profiles; codecs convert to each agent's native format"
+    },
+    {
+     "id": "C16",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a YAML policy for an MCP server: storage (read, write by URI), network (hosts, CIDR), environment variables, IPC; allow and deny lists"
+    },
+    {
+     "id": "C17",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "AgentPolicy YAML: allowed_tools, tool_rules (allow, block, ask, argument patterns, rate limits), protected_paths, allowed and denied methods, DLP; default deny"
+    }
+   ],
+   "left_open_by": [
+    "C3",
+    "C4",
+    "C8",
+    "C9",
+    "C10"
+   ]
+  },
+  {
+   "id": "sandbox",
+   "defined_by": [
+    {
+     "id": "C7",
+     "agents": 7,
+     "draft_only": false,
+     "detail": "the container the development tools run in: image, mounts, capabilities (capAdd, privileged, securityOpt), users, environment; not a policy of what an agent may do"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "code execution in an isolated JS/TS sandbox via runCode, with a memory cap"
+    },
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "sandbox mode (readonly, workspace-write, full-access), writable roots, network access and domains"
+    },
+    {
+     "id": "C16",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "the runtime contract for the server process, including Docker privilege and Linux capabilities"
+    }
+   ],
+   "left_open_by": [
+    "C4",
+    "C5",
+    "C8",
+    "C9",
+    "C17"
+   ]
+  },
+  {
+   "id": "hook",
+   "defined_by": [
+    {
+     "id": "C4",
+     "agents": 0,
+     "draft_only": true,
+     "detail": "hooks.json; handlers are commands that read one JSON object on standard input and write a result"
+    },
+    {
+     "id": "C8",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "interceptors: external backends called with hooks/intercept over JSON-RPC (stdio or HTTP), registered in an ordered hooks array"
+    },
+    {
+     "id": "C9",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "interceptors: a callable intercept(context) -> Verdict the host must call at each interception point; remote computation allowed"
+    },
+    {
+     "id": "C10",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "the Observed Agent sends each hook to a Guardian over JSON-RPC (handshake, envelope, signatures) and honours its decision"
+    },
+    {
+     "id": "C11",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a runtime (publisher) emits lifecycle events to subscribers that record, gate and audit; any transport"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "thread hooks around context assembly, messages and tool execution; they observe, filter or transform, and their failures do not end the turn"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "ignore-file",
+   "defined_by": [],
+   "left_open_by": []
+  },
+  {
+   "id": "managed-policy",
+   "defined_by": [],
+   "left_open_by": []
+  },
+  {
+   "id": "subagent",
+   "defined_by": [
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "exposing the agent's subagents to the client as child sessions"
+    },
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "multi-agent components: Swarm, ManagerWorkers, RemoteAgent, SpecializedAgent; flows"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "subagents as child agents in isolated threads, declared on the agent"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "mode",
+   "defined_by": [
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "session modes the agent offers and the client selects; being replaced by session config options"
+    },
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "defaultMode and named profiles; Claude Code's modes accepted"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "model-choice",
+   "defined_by": [
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "session config options, including a model selector"
+    },
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "LlmConfig: model_id, provider, API type, URL, generation parameters"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "model definitions: provider, model identifier, fallbacks"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "plugin",
+   "defined_by": [
+    {
+     "id": "C4",
+     "agents": 11,
+     "draft_only": false,
+     "detail": "a plugin package: plugin.json manifest, fixed component locations, extensions keyed by namespace; 1.1.0 is a working draft (1.0.0 released)"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "event-set",
+   "defined_by": [
+    {
+     "id": "C4",
+     "agents": 0,
+     "draft_only": true,
+     "detail": "five events: SessionStart, UserPromptSubmit, PreToolUse, PostToolUse, Stop"
+    },
+    {
+     "id": "C8",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "session.start/end, turn.*, model.request.before, model.response.after, model.switch.*, tool.before/after, tool.permission.request/resolved, tool.progress, tool.batch.after, context.compact.*"
+    },
+    {
+     "id": "C9",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "eight closed interception points: agent_startup, input, pre_model_call, post_model_call, pre_tool_call, post_tool_call, output, agent_shutdown"
+    },
+    {
+     "id": "C10",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "minimum hooks sessionStart, userMessage or agentTrigger, toolCallRequest, toolCallResult, agentResponse, sessionEnd, subagentStart; more (memory, skill, compact) SHOULD"
+    },
+    {
+     "id": "C11",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "ten core events: PreToolUse, PostToolUse, UserPromptSubmit, PreLLMCall, PostLLMCall, ModelResponse, SessionStart, SessionEnd, AgentHandoff, ErrorOccurred"
+    },
+    {
+     "id": "C13",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "named hooks: after_system_message, filter_messages, prefilter_llm_history, before/after_create_message, before/after_update_message, tool_call_started, tool_call_done, after_tool_call_success/failure, before_store_tool_result"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "action-vocabulary",
+   "defined_by": [
+    {
+     "id": "C3",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "for MCP tool calls only: server-defined tool names, input schemas and annotations (readOnlyHint, destructiveHint), annotations untrusted"
+    },
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "ToolKind: read, edit, delete, move, search, execute, think, fetch, switch_mode, other; for display"
+    },
+    {
+     "id": "C4",
+     "agents": 0,
+     "draft_only": true,
+     "detail": "tool_profile: six portable profiles (mcp, shell, file.read, file.modify, web.fetch, web.search); tool_name and tool_input stay client-native"
+    },
+    {
+     "id": "C8",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "tool: verbatim name, parsed input, origin native or mcp (with an MCP descriptor); an optional coarse behavioural kind (e.g. shell)"
+    },
+    {
+     "id": "C11",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "recommended normalized action and resource fields (read, write, edit, delete, execute, query, search, open, send, publish, approve, handoff; resource kinds) beside the native tool_name"
+    },
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "Claude Code's tool names and Tool(pattern) syntax as the canonical form; codecs map them to each agent"
+    },
+    {
+     "id": "C16",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "resource shapes: storage access read or write on fs:// URIs, network hosts, environment variable names, IPC URIs"
+    },
+    {
+     "id": "C17",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "MCP tool names as the server reports them, and JSON-RPC method names"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "decision-protocol",
+   "defined_by": [
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "the permission request and its outcome: the option the user selected, or cancelled"
+    },
+    {
+     "id": "C4",
+     "agents": 0,
+     "draft_only": true,
+     "detail": "PreToolUse returns decision allow or deny with a reason, or no opinion (no output)"
+    },
+    {
+     "id": "C8",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "an ordered effects array; deny, flow stop; unknown effects reject the whole response"
+    },
+    {
+     "id": "C9",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "Verdict: allow, deny or transform, with reason; a liftable deny may go to an approval resolver (approve, reject, unresolved)"
+    },
+    {
+     "id": "C10",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "dispositions ALLOW, DENY, MODIFY, ASK, DEFER; four MUST-support"
+    },
+    {
+     "id": "C11",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a synchronous subscriber answers a Pre event with decision allow, deny or ask; fail-open or fail-closed on timeout"
+    },
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a rule's tier: allow, deny or ask; the host blocks, asks or allows"
+    },
+    {
+     "id": "C17",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a tool rule's action allow, block or ask; enforce or monitor mode"
+    }
+   ],
+   "left_open_by": []
+  },
+  {
+   "id": "combination-law",
+   "defined_by": [
+    {
+     "id": "C1",
+     "agents": 26,
+     "draft_only": false,
+     "detail": "for instruction text: the nearest AGENTS.md in the directory tree takes precedence; the user's chat prompt overrides everything"
+    },
+    {
+     "id": "C5",
+     "agents": 19,
+     "draft_only": false,
+     "detail": "for instruction text: the system prompt's mode appends to or overrides the agent's own instructions"
+    },
+    {
+     "id": "C7",
+     "agents": 7,
+     "draft_only": false,
+     "detail": "merging of container metadata from image, Features and devcontainer.json: per property, collected lists or the last source wins; tool customizations left to the tools"
+    },
+    {
+     "id": "C4",
+     "agents": 0,
+     "draft_only": true,
+     "detail": "any deny denies; otherwise an allow satisfies discretionary permission but overrides no other denial or restriction"
+    },
+    {
+     "id": "C8",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "interceptors run serially in registration order; a deny or flow stop ends decision-making; fail-open or fail-closed per interceptor"
+    },
+    {
+     "id": "C9",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "a closed set of four composition profiles: sequential/first_deny, sequential/run_all, parallel/strictest, parallel/unanimous; fail-closed defaults"
+    },
+    {
+     "id": "C12",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "for the confirmation flag: a tool asks if it or its toolbox says so"
+    },
+    {
+     "id": "C14",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "deny, then ask, then allow, then the default mode; deny from any source short-circuits; files merged"
+    },
+    {
+     "id": "C15",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "for memory: tombstones first so deletion and redaction win, then items merged by key"
+    },
+    {
+     "id": "C17",
+     "agents": 0,
+     "draft_only": false,
+     "detail": "default deny; denied methods take precedence over allowed methods"
+    }
+   ],
+   "left_open_by": []
+  }
+ ]
+}
