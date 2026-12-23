@@ -1,7 +1,7 @@
 /* The colours of gal.run, light and dark. */
-:root { color-scheme: light dark; --paper: #fbfbfa; --raised: #f3f3f2; --ink: #16171a; --muted: #5d6068; --line: #e3e4e6; --link: #00709e; --accent: #7a3fc4; --on-accent: #fff; --yes: #18794e; --partly: #946200; --no: #cd2b31 }
+:root { color-scheme: light dark; --paper: #fbfbfa; --raised: #f3f3f2; --ink: #16171a; --muted: #5d6068; --line: #e3e4e6; --link: #00709e; --accent: #7a3fc4; --on-accent: #fff; --yes: #346f50; --partly: #946200; --no: #ca2858 }
 @media (prefers-color-scheme: dark) {
-  :root { --paper: #0e0e11; --raised: #17181c; --ink: #ececee; --muted: #9a9ca5; --line: #26272c; --link: #33d1ff; --accent: #b98af7; --on-accent: #0e0e11; --yes: #4cc38a; --partly: #f1a10d; --no: #ff8589 }
+  :root { --paper: #0e0e11; --raised: #17181c; --ink: #ececee; --muted: #9a9ca5; --line: #26272c; --link: #33d1ff; --accent: #b98af7; --on-accent: #0e0e11; --yes: #3ec492; --partly: #f1a10d; --no: #ff6d69 }
 }
 * { box-sizing: border-box }
 body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); min-height: 100vh; margin: 0; background: var(--paper); color: var(--ink); font: 16px/1.55 Inter, system-ui, sans-serif }

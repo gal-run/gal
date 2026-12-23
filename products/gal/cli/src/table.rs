@@ -20,6 +20,21 @@ pub fn paint(text: &str, code: &str, colour: bool) -> String {
     if colour { format!("\x1b[{code}m{text}\x1b[0m") } else { text.to_string() }
 }
 
+/// An answer, with a dot in its colour before it. The words keep the colour that the terminal's own text has: the plain colours of eight terminals are too
+/// light or too dark to read in all eight of them (study 017).
+pub fn mark(answer: &str, shade: &str, colour: bool) -> String {
+    match (colour, shade) {
+        (false, _) => answer.to_string(),
+        (true, "") => format!("  {answer}"),
+        (true, _) => format!("{} {answer}", paint("\u{25cf}", shade, true)),
+    }
+}
+
+/// A command to type.
+pub fn command(text: &str, colour: bool) -> String {
+    paint(text, "1", colour)
+}
+
 /// Text from the folder, without what could steer the terminal.
 pub fn clean(text: &str) -> String {
     text.chars().flat_map(|c| if c.is_control() || ('\u{202a}'..='\u{202e}').contains(&c) || ('\u{2066}'..='\u{2069}').contains(&c) { c.escape_unicode().collect() } else { vec![c] }).collect()
@@ -36,19 +51,20 @@ fn shade(answer: Answer) -> &'static str {
         Answer::Yes => "32",
         Answer::No => "31",
         Answer::Partly => "33",
-        Answer::Unknown => "2",
+        Answer::Unknown => "",
     }
 }
 
 /// The first line of a table: the question, and the agents.
 pub fn head(title: &str, agents: &[&str], colour: bool) -> String {
-    let names: String = agents.iter().map(|a| format!("{:<CELL$}", cut(a, CELL - 1))).collect();
+    let start = if colour { "  " } else { "" };
+    let names: String = agents.iter().map(|a| format!("{:<CELL$}", format!("{start}{}", cut(a, CELL - 1 - start.len())))).collect();
     format!("{}{}\n", paint(&format!("{title:<NAME$}"), "1", colour), names.trim_end())
 }
 
-/// One line of a table: a name, and a word with its colour for each agent.
+/// One line of a table: a name, and a word with the colour of its dot for each agent.
 pub fn row(name: &str, cells: impl Iterator<Item = (String, &'static str)>, colour: bool) -> String {
-    let cells: String = cells.map(|(word, shade)| paint(&word, shade, colour) + &" ".repeat(CELL.saturating_sub(word.len()))).collect();
+    let cells: String = cells.map(|(word, shade)| mark(&word, shade, colour) + &" ".repeat(CELL.saturating_sub(word.len() + if colour { 2 } else { 0 }))).collect();
     format!("  {:<width$}{}\n", cut(name, NAME - 3), cells.trim_end(), width = NAME - 2)
 }
 
@@ -92,7 +108,7 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
     }
     // The rest of the window belongs to what to do.
     if report.fixes.is_empty() {
-        out += &format!("{}\n", paint("Nothing to fix.", "32", colour));
+        out += &format!("{}\n", mark("Nothing to fix.", "32", colour));
         // A limit that nobody can change here still has a reason.
         if !all && report.arrives.iter().any(|row| agents.iter().any(|a| row.agents[&a.id].answer == Answer::Partly)) {
             out += "Why partly: gal scan --all\n";
@@ -101,7 +117,7 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
         out += &format!("{}\n", paint(&format!("{} to fix", report.fixes.len()), "1", colour));
         for fix in report.fixes.iter().take(fixes) {
             // A command that is cut can't be typed.
-            let todo = if fix.is_command { paint(&clean(&fix.todo), "36", colour) } else { cut(&fix.todo, width - 2) };
+            let todo = if fix.is_command { command(&clean(&fix.todo), colour) } else { cut(&fix.todo, width - 2) };
             out += &format!("  {}\n    {todo}\n", cut(&fix.what, width));
         }
         if report.fixes.len() > fixes {
@@ -116,4 +132,23 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
         out += "No agent was found here, so these are the two that gal can lock.\n";
     }
     out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// Study 017, needs C1 and C2: a colour is only ever on a dot, and without colours the same words are there.
+    #[test]
+    fn words_keep_the_colour_of_the_terminal() {
+        for (word, answer) in [("yes", Answer::Yes), ("no", Answer::No), ("partly", Answer::Partly), ("unknown", Answer::Unknown)] {
+            let cell = |colour| row("Rules", [(word.to_string(), shade(answer))].into_iter(), colour);
+            let seen = cell(true);
+            let dots = ["32", "31", "33"].map(|code| format!("\x1b[{code}m\u{25cf}\x1b[0m"));
+            let bare = dots.iter().fold(seen.clone(), |text, dot| text.replace(dot.as_str(), "\u{25cf}"));
+            assert!(!bare.contains('\x1b'), "a word has a colour of its own: {seen:?}");
+            assert!(cell(false).contains(word) && seen.contains(word), "{word} is missing without its colour");
+        }
+        assert_eq!(command("gal scan", true), "\x1b[1mgal scan\x1b[0m");
+    }
 }

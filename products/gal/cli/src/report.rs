@@ -12,7 +12,7 @@ use crate::walk::Walked;
 use gal_enforcement::lock;
 use serde::Serialize;
 use serde_json::Value;
-use std::collections::{BTreeMap, BTreeSet};
+use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
 use std::path::Path;
 
@@ -159,7 +159,7 @@ pub(crate) fn beside(path: &str, name: &str) -> String {
 pub(crate) fn imports(text: &str) -> Vec<String> {
     let mut code = false;
     let mut out = Vec::new();
-    for line in text.lines() {
+    for line in text.trim_start_matches('\u{feff}').lines() {
         code ^= line.trim_start().starts_with("```");
         if code || line.contains('`') {
             continue;
@@ -181,29 +181,73 @@ pub(crate) fn only_imports(text: &str) -> bool {
     text.split_whitespace().count() == 1 && !imports(text).is_empty()
 }
 
+/// A path without its `.` and `..`, as a file in the project. None when it leaves the project.
+pub(crate) fn inside(path: &str) -> Option<String> {
+    let mut parts = Vec::new();
+    for part in path.split('/') {
+        match part {
+            "" | "." => {}
+            ".." => drop(parts.pop()?),
+            part => parts.push(part),
+        }
+    }
+    Some(parts.join("/"))
+}
+
+/// Does `from` bring the text of `to` with it: as a link, or with a line that pulls it in, over at most five files as Claude Code does?
+fn brings(folder: &Folder, from: &str, to: &str, depth: usize) -> bool {
+    folder.same(from, to)
+        || (depth > 0
+            && imports(&folder.text(from).unwrap_or_default())
+                .iter()
+                .filter(|p| !p.starts_with(['~', '/']))
+                .filter_map(|p| inside(&beside(from, p)))
+                .any(|p| p == to || (p != from && folder.has(&p) && brings(folder, &p, to, depth - 1))))
+}
+
+/// Does the first file say everything that the second says, apart from their own names and the spaces? Then nobody misses the second.
+fn holds(folder: &Folder, whole: &str, part: &str) -> bool {
+    if folder.same(whole, part) {
+        return true;
+    }
+    let (Some(whole), Some(part)) = (folder.text(whole), folder.text(part)) else { return false };
+    let lines = |text: &str| -> HashSet<String> {
+        text.lines().map(|l| l.split_whitespace().collect::<Vec<_>>().join(" ").replace("CLAUDE.md", "AGENTS.md")).filter(|l| !l.is_empty()).collect()
+    };
+    let same_words = || whole.split_whitespace().eq(part.split_whitespace());
+    !part.trim().is_empty() && (lines(&part).is_subset(&lines(&whole)) || same_words())
+}
+
 /// A pair of AGENTS.md and CLAUDE.md in one folder.
 #[derive(PartialEq)]
 enum Pair {
-    /// CLAUDE.md is a link to the other one or holds nothing but the line that pulls it in.
+    /// CLAUDE.md is a link to the other one, holds nothing but the line that pulls it in, or says the same.
     One,
-    /// CLAUDE.md pulls the other one in and says more.
+    /// CLAUDE.md pulls the other one in, or repeats it, and says more.
     Joined,
+    /// CLAUDE.md speaks of the other one. The model can open it, or not.
+    Named,
     Apart,
 }
+
+/// Why an AGENTS.md that is only spoken of arrives partly.
+const NAMED: &str = "names it, so the model decides whether to open it. The line @AGENTS.md always brings it";
 
 fn pair(folder: &Folder, agents: &str) -> Option<Pair> {
     let claude = beside(agents, "CLAUDE.md");
     if !folder.has(&claude) || !folder.has(agents) {
         return None;
     }
-    if folder.same(&claude, agents) {
-        return Some(Pair::One);
+    if holds(folder, &claude, agents) {
+        return Some(if holds(folder, agents, &claude) { Pair::One } else { Pair::Joined });
     }
     let text = folder.text(&claude).unwrap_or_default();
-    if !imports(&text).iter().any(|p| p.trim_start_matches("./") == "AGENTS.md") {
-        return Some(Pair::Apart);
-    }
-    Some(if only_imports(&text) { Pair::One } else { Pair::Joined })
+    Some(match brings(folder, &claude, agents, 5) {
+        true if only_imports(&text) => Pair::One,
+        true => Pair::Joined,
+        false if text.contains("AGENTS.md") => Pair::Named,
+        false => Pair::Apart,
+    })
 }
 
 /// Files of Claude Code that keep it from an AGENTS.md, wherever they lie: in the project's folder or in any folder above. Its documentation says so of the
@@ -233,8 +277,11 @@ fn arrives(folder: &Folder, agent: &str, found: &portable::Found, path: &str) ->
     if agent == CLAUDE && name == "AGENTS.md" {
         return match pair(folder, path) {
             Some(Pair::Apart) => cell(Answer::No, "it reads the CLAUDE.md beside it instead".to_string()),
-            None => match STOPPERS.into_iter().find(|name| folder.has(&beside(path, name))) {
-                Some(name) => cell(Answer::No, format!("{name} stops it")),
+            Some(Pair::Named) => cell(Answer::Partly, format!("CLAUDE.md {NAMED}")),
+            None => match STOPPERS.into_iter().map(|name| (name, beside(path, name))).find(|(_, stopper)| folder.has(stopper)) {
+                Some((_, stopper)) if brings(folder, &stopper, path, 5) || holds(folder, &stopper, path) => cell(Answer::Yes, None),
+                Some((name, stopper)) if folder.text(&stopper).is_some_and(|t| t.contains("AGENTS.md")) => cell(Answer::Partly, format!("{name} {NAMED}")),
+                Some((name, _)) => cell(Answer::No, format!("{name} stops it")),
                 None => match above(folder.root).first() {
                     Some(name) => cell(Answer::No, format!("a {name} in a folder above stops it")),
                     None => cell(Answer::Yes, None),
@@ -253,14 +300,21 @@ fn arrives(folder: &Folder, agent: &str, found: &portable::Found, path: &str) ->
         let beside = folder.has(&beside(path, "AGENTS.md"));
         return if beside { cell(Answer::No, "it reads the AGENTS.md beside it instead".to_string()) } else { cell(Answer::Yes, None) };
     }
-    if path.contains(".claude/skills/") && folder.same(".agents/skills", ".claude/skills") {
-        let linked = found.answer(agent, ".agents/skills/");
-        if linked.0 == Answer::Yes {
+    // One folder is a link to the other, or the same skill is in both: what the agent reads there, it has.
+    for (here, there) in [(".claude/skills", ".agents/skills"), (".agents/skills", ".claude/skills")] {
+        let twin = path.replacen(here, there, 1);
+        if twin != path && found.answer(agent, &format!("{there}/")).0 == Answer::Yes && (folder.same(here, there) || holds(folder, &twin, path)) {
             return cell(Answer::Yes, None);
         }
     }
     let (answer, why) = found.answer(agent, path);
-    cell(answer, why)
+    // What the agent reads in AGENTS.md, it doesn't miss in a CLAUDE.md that says no more.
+    let agents = beside(path.trim_start_matches(".claude/"), "AGENTS.md");
+    let same = || portable::found(folder.files).into_iter().find(|f| f.files.contains(&agents) && holds(folder, &agents, path));
+    match (name, answer) {
+        ("CLAUDE.md", Answer::No) => same().map_or(cell(answer, why), |found| arrives(folder, agent, &found, &agents)),
+        _ => cell(answer, why),
+    }
 }
 
 /// Gemini CLI reads the files that `context.fileName` names, one or a list. Without it, GEMINI.md only.
@@ -283,6 +337,14 @@ fn is_secret(path: &str) -> bool {
     let example = [".example", ".sample", ".template", ".dist"].iter().any(|end| name.ends_with(end));
     let by_name = name == ".env" || name.starts_with(".env.") || matches!(name, "id_rsa" | "id_ed25519" | "credentials.json" | ".npmrc" | ".pypirc");
     !example && (by_name || name.ends_with(".pem") || name.ends_with(".key"))
+}
+
+/// Folders and files that a program makes. A rule on them saves reading and keeps no secret, so a way around it is no fault.
+fn is_made(path: &str) -> bool {
+    let made = ["node_modules", "dist", "build", "out", "target", "coverage", "vendor", "venv", "__pycache__", ".git", ".next", ".nuxt", ".cache", ".turbo", ".DS_Store"];
+    let locks = ["package-lock.json", "yarn.lock", "pnpm-lock.yaml", "Cargo.lock", "uv.lock", "poetry.lock", "composer.lock", "Gemfile.lock", "bun.lock", "bun.lockb"];
+    let part = |part: &str| made.contains(&part) || locks.contains(&part) || part.starts_with(".venv");
+    path.split('/').any(part)
 }
 
 /// Both agents' settings in the folder, and what they lock.
@@ -491,6 +553,7 @@ fn held(folder: &Folder, locks: &Locks, all: &[Agent], agents: &[Agent], fixes: 
         let command = format!("gal lock {}", quoted(path));
         match (none.is_empty(), some.is_empty()) {
             (true, true) => {}
+            _ if is_made(path) => {}
             (_, false) if locks.claude.iter().any(|p| p == path) && !locks.sandboxed => {
                 fixes.push(run(format!("{path} is locked in name only: a script in {} still opens it.", and(&some)), command));
             }
@@ -508,15 +571,12 @@ fn held(folder: &Folder, locks: &Locks, all: &[Agent], agents: &[Agent], fixes: 
     }
     if !locks.commands.is_empty() {
         let row = |name: String, files: usize| {
-            let answer = |a: &Agent| if a.id == CLAUDE { cell(Answer::Partly, "the same can be written another way".to_string()) } else { cell(Answer::Unknown, None) };
+            let answer = |a: &Agent| if a.id == CLAUDE { cell(Answer::Partly, "the same can be written another way. Lock the file or key that it needs".to_string()) } else { cell(Answer::Unknown, None) };
             Row { name, files, agents: all.iter().map(|a| (a.id.clone(), answer(a))).collect() }
         };
+        // True of every rule of this kind, and nothing that a line in the project mends: the table says so, and the list of faults doesn't.
         let names: Vec<&str> = locks.commands.iter().map(String::as_str).collect();
         rows.push(row(if names.len() == 1 { format!("no {}", names[0]) } else { "forbidden commands".into() }, names.len()));
-        fixes.push(say(
-            format!("A rule against {} goes by the words, and the same can be written another way.", and(&names[..names.len().min(3)])),
-            "Lock the file or key that the command needs.".into(),
-        ));
     }
     rows
 }

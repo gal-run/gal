@@ -107,7 +107,6 @@ fn every_fault_is_found_and_says_what_to_do() {
         "CLAUDE.md pulls in docs/gone.md, which isn't there.",
         ".env is locked in name only: a script in Claude Code still opens it.\n    gal lock .env\n",
         "server.pem has no lock in Claude Code and Codex.\n    gal lock server.pem\n",
-        "A rule against git push goes by the words",
         "Claude Code doesn't read AGENTS.md.\n    echo '@AGENTS.md' >> CLAUDE.md\n",
         "read .claude/skills.\n    mkdir -p .agents && ln -s ../.claude/skills .agents/skills\n",
         "AGENTS.override.md hides AGENTS.md from Codex.",
@@ -120,6 +119,46 @@ fn every_fault_is_found_and_says_what_to_do() {
     let json: Value = serde_json::from_str(&out(&gal(dir.path(), programs(&[]).path(), &["scan", "--json"]))).unwrap();
     for fix in json["fixes"].as_array().unwrap() {
         assert!(fix["do"].as_str().is_some_and(|d| d.len() > 5), "{fix}");
+    }
+}
+
+/// What 782 public projects taught us: a false alarm costs more than a fault that isn't told.
+#[test]
+fn what_is_no_fault_is_not_told() {
+    let none = programs(&[]);
+    let scan = |files: &[(&str, &str)]| out(&gal(tree(files).path(), none.path(), &["scan", "--all", "--for", "claude"]));
+    let text = "Run the tests.\n";
+    for (name, claude) in [
+        ("CLAUDE.md", "@./AGENTS.md\n"), ("CLAUDE.md", "\u{feff}@AGENTS.md\n"), ("CLAUDE.md", "@docs/rules.md\n"), ("CLAUDE.md", "Run  the tests."),
+        (".claude/CLAUDE.md", "@../AGENTS.md\n"), (".claude/CLAUDE.md", "@../AGENTS.md\n\nMore.\n"), (".claude/CLAUDE.md", text),
+    ] {
+        let seen = scan(&[("AGENTS.md", text), ("docs/rules.md", "@../AGENTS.md\n"), (name, claude)]);
+        assert!(seen.contains("AGENTS.md                       yes\n") && seen.contains("Nothing to fix."), "{name} {claude:?}: {seen}");
+    }
+    for name in ["CLAUDE.md", ".claude/CLAUDE.md"] {
+        let seen = scan(&[("AGENTS.md", text), (name, "Read AGENTS.md before any task.\n")]);
+        assert!(seen.contains("AGENTS.md                       partly\n") && seen.contains("the model decides whether to open it") && seen.contains("Nothing to fix."), "{name}: {seen}");
+    }
+    let settings = r#"{"permissions": {"deny": ["Read(node_modules/**)", "Read(./package-lock.json)", "Read(.venv-uv/**)", "Bash(git push --force *)"]}}"#;
+    let seen = scan(&[("CLAUDE.md", text), (".claude/settings.json", settings)]);
+    assert!(seen.contains("Nothing to fix.") && seen.contains("written another way") && !seen.contains("name only"), "{seen}");
+    // Everything that AGENTS.md says is in CLAUDE.md too, which says more. And the other way round, for Codex.
+    let more = "Run the tests.\n\nUse tabs.\n";
+    for files in [[("AGENTS.md", text), ("CLAUDE.md", more)], [("AGENTS.md", more), ("CLAUDE.md", "@AGENTS.md\nUse tabs.\n")], [("AGENTS.md", text), (".claude/CLAUDE.md", text)]] {
+        let seen = out(&gal(tree(&files).path(), none.path(), &["scan", "--all", "--for", "claude", "--for", "codex"]));
+        assert!(!seen.contains("read AGENTS.md") && !seen.contains("AGENTS.md                       no"), "{files:?}: {seen}");
+    }
+    // The same skill in both folders reaches both agents. Another text under the same name doesn't.
+    let skill = |last: &str| format!("---\nname: deploy\ndescription: how we deploy\n---\n{last}\n");
+    for (second, wanted) in [("Steps.", true), ("Other steps.", false)] {
+        let files = tree(&[("AGENTS.md", text), ("CLAUDE.md", "@AGENTS.md\n"), (".claude/skills/deploy/SKILL.md", &skill("Steps.")), (".agents/skills/deploy/SKILL.md", &skill(second))]);
+        let seen = out(&gal(files.path(), none.path(), &["scan", "--all", "--for", "claude", "--for", "codex"]));
+        assert_eq!(seen.contains("Nothing to fix."), wanted, "{seen}");
+    }
+    // The real faults beside them are still told.
+    for (name, claude, wanted) in [("CLAUDE.md", "Mine.\n", "Claude Code doesn't read AGENTS.md."), (".claude/CLAUDE.md", "@AGENTS.md\n", ".claude/CLAUDE.md pulls in AGENTS.md, which isn't there."), ("CLAUDE.md", "@../../AGENTS.md\n", "pulls in ../../AGENTS.md, which isn't there.")] {
+        let seen = scan(&[("AGENTS.md", text), (name, claude)]);
+        assert!(seen.contains(wanted), "{wanted}: {seen}");
     }
 }
 
@@ -177,7 +216,7 @@ fn a_limit_is_only_something_to_fix_when_you_can() {
 #[test]
 fn a_personal_file_that_stops_agents_md_is_told() {
     for name in ["CLAUDE.local.md", ".claude/CLAUDE.md"] {
-        let dir = tree(&[("AGENTS.md", "x\n"), (name, "x\n")]);
+        let dir = tree(&[("AGENTS.md", "x\n"), (name, "Mine.\n")]);
         let text = out(&gal(dir.path(), programs(&[]).path(), &["scan"]));
         assert!(text.contains(&format!("{name} keeps Claude Code from AGENTS.md.\n    echo '@AGENTS.md' > CLAUDE.md\n")), "{text}");
     }

@@ -72,7 +72,7 @@ fn write(path: &Path, text: &str) -> Result<(), String> {
     })
 }
 
-fn claude(root: &Path, path: &str, remove: bool) -> Result<String, String> {
+pub(crate) fn claude(root: &Path, path: &str, remove: bool) -> Result<String, String> {
     let named = |why: String| format!("{}: {why}", lock::CLAUDE);
     let old = lock::parse(&read(&root.join(lock::CLAUDE))?).map_err(named)?;
     if remove {
@@ -89,7 +89,7 @@ fn pretty(value: serde_json::Value) -> String {
     serde_json::to_string_pretty(&value).unwrap_or_default() + "\n"
 }
 
-fn codex(root: &Path, path: &str, remove: bool, locks_claude: bool) -> Result<String, String> {
+pub(crate) fn codex(root: &Path, path: &str, remove: bool, locks_claude: bool) -> Result<String, String> {
     let old = read(&root.join(lock::CODEX))?;
     let mut paths = lock::locked_in_codex(&old).map_err(|why| format!("{}: {why}", lock::CODEX))?;
     paths.retain(|p| p != path);

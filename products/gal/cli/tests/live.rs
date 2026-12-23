@@ -41,7 +41,7 @@ fn table(text: &str) -> BTreeMap<String, String> {
 #[ignore = "starts Claude Code and Codex"]
 fn the_scan_says_what_the_agents_do() {
     let long = "Run the tests.\n".repeat(3000);
-    let projects: [&[(&str, &str)]; 11] = [
+    let projects: [&[(&str, &str)]; 14] = [
         &[("AGENTS.md", "Run the tests.\n")],
         &[("CLAUDE.md", "Run the tests.\n")],
         &[("AGENTS.md", "Run the tests.\n"), ("CLAUDE.md", "Use tabs.\n")],
@@ -51,6 +51,9 @@ fn the_scan_says_what_the_agents_do() {
         &[("AGENTS.md", &long)],
         &[("AGENTS.md", "Run the tests.\n"), ("AGENTS.override.md", "Only this.\n")],
         &[(".claude/CLAUDE.md", "Run the tests.\n")],
+        &[("AGENTS.md", "Run the tests.\n"), (".claude/CLAUDE.md", "@../AGENTS.md\n")],
+        &[("AGENTS.md", "Run the tests.\n"), ("CLAUDE.md", "\u{feff}@AGENTS.md\n")],
+        &[("AGENTS.md", "Run the tests.\n"), ("docs/rules.md", "@../AGENTS.md\n"), ("CLAUDE.md", "@docs/rules.md\n")],
         &[("CLAUDE.local.md", "Mine.\n"), ("AGENTS.override.md", "Only this.\n")],
         &[(".claude/skills/deploy/SKILL.md", SKILL), (".codex/skills/deploy/SKILL.md", SKILL)],
     ];
