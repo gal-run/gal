@@ -250,6 +250,10 @@ func TestASignInCountsOnlyInTheBrowserThatBeganIt(t *testing.T) {
 	first := h.ask("GET", "/auth/github", "")
 	other := h.ask("GET", "/auth/github", "")
 	way := h.yes(first)
+	connected := h.ask("GET", "/auth/github/callback?code=c1&installation_id=5&setup_action=install", "")
+	if connected.Header().Get("Location") != webApp+"/projects" || strings.Contains(strings.Join(connected.Header()["Set-Cookie"], " "), signedIn+"=") {
+		t.Errorf("after connecting repositories: %d %v", connected.Code, connected.Header())
+	}
 	for name, w := range map[string]*httptest.ResponseRecorder{
 		"without a cookie":     h.ask("GET", way, ""),
 		"another browser":      h.ask("GET", way, "", other.Result().Cookies()),

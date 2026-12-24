@@ -42,6 +42,7 @@ Then nobody has to send anything. On the Projects page, an owner of the organiza
 It lists the names of the files in a repository, and opens only those that `gal scan` opens: the instructions, skills and settings of your agents. [`gal scan --needs`](scan.md#which-files-it-opens) prints that list for a folder. What it says about them is the same as if you had run `gal send` there.
 
 1. Give your GitHub App two more permissions, for repositories: *Contents: read-only* and *Metadata: read-only*. Let it be installed on other accounts if they aren't all yours.
+   If the app asks for an authorization during the installation, that is fine: whoever has installed it comes back to the Projects page.
 2. On the page of the app, generate a private key. Put the file where only this service can read it.
 3. Start the repositories API beside the others. `make run` does it when it has the name of that file.
 

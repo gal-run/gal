@@ -13,6 +13,7 @@ import (
 	"encoding/hex"
 	"encoding/json"
 	"encoding/pem"
+	"errors"
 	"fmt"
 	"io"
 	"net/http"
@@ -55,6 +56,8 @@ type hub struct {
 	asked  []string
 	// slow lets the lists of so many repositories through. Then GitHub doesn't answer any more. Below zero it always does.
 	slow atomic.Int64
+	// seen is told each question before it is answered.
+	seen func(path string)
 }
 
 func sumOf(text string) string { sum := sha1.Sum([]byte(text)); return hex.EncodeToString(sum[:]) }
@@ -89,6 +92,9 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 		h.slow.Store(0)
 		<-r.Context().Done()
 		return
+	}
+	if h.seen != nil {
+		h.seen(r.URL.Path)
 	}
 	h.mu.Lock()
 	defer h.mu.Unlock()
@@ -547,6 +553,10 @@ func TestNoLinkLeadsOut(t *testing.T) {
 		"a/f": "x", "x/y/outside.md": "x", "x/y/z/f": "x", "@up": "../outside.md", "@far": "../../../../../../../../../../etc/hostname", "@top": "/etc/hostname", "@s": "nowhere",
 		// The folder a stands one step from the top, x/y/z/s three: .. through that link leads further out than it looks.
 		"@x/y/z/s": "../../../a", "@through": "x/y/z/s/../../outside.md", "@good": "a/f", "@folder": "x/y",
+		// The folder at the start of this path is a link itself.
+		"@over": "folder/outside.md",
+		// To a link, and to a place on this computer that has the name of a file here.
+		"@twice": "good", "@x/place": "/y/z/f",
 	}}}
 	folder := filepath.Join(h.l.work, "r")
 	if err := os.Mkdir(folder, 0o700); err != nil {
@@ -579,6 +589,89 @@ func TestNoLinkLeadsOut(t *testing.T) {
 		return err
 	})
 	same(t, "links", links, "folder -> x/y", "good -> a/f", "through -> x/y/outside.md", "x/y/z/s -> a")
+}
+
+func TestFilesComeInTheOrderOfTheScan(t *testing.T) {
+	want := []string{"A.md", "a", "a/B", "a/b", "a/b/c", "a b", "a-b/c", "a.md", "ab", "é", "\u4e00", "\U0001f600", "\U0001f600/a", "\ue000", "\uffee"}
+	got := slices.Clone(want)
+	slices.Reverse(got)
+	slices.SortFunc(got, inOrder)
+	if !slices.Equal(got, want) {
+		t.Errorf("%q", got)
+	}
+}
+
+func TestALargeRepositorySaysTheSameAsItsFolder(t *testing.T) {
+	h := start(t)
+	files := map[string]string{"AGENTS.md": "Use tabs.\n", "@CLAUDE.md": "z/last.md", "z/last.md": "Use spaces.\n", "z/GEMINI.md": "too late\n", ".claude/rules/a.md": "---\npaths: d/x9*\n---\nx\n"}
+	// Names that sort in another way by their bytes than by their folders, or than in JavaScript.
+	for _, name := range []string{"d.md", "d-e/f", "d/a", "d/é", "d/\uffee", "d/\U0001f600"} {
+		files[name] = "x"
+	}
+	for n := range mostFiles + 300 {
+		files[fmt.Sprintf("d/x%d/f", n)] = "x"
+	}
+	h.hub.repos = []*repo{{id: 1, name: "large", pushed: "1", files: files}}
+	most := 0
+	h.hub.seen = func(path string) {
+		if strings.Contains(path, "/git/blobs/") {
+			n := 0
+			filepath.WalkDir(h.l.work, func(_ string, entry os.DirEntry, _ error) error {
+				if entry != nil && entry.Type().IsRegular() {
+					n++
+				}
+				return nil
+			})
+			most = max(most, n)
+		}
+	}
+	h.must()
+	if most < mostFiles || most > mostFiles+2 {
+		t.Errorf("%d files were made", most)
+	}
+	whole := filepath.Join(t.TempDir(), "large")
+	for name, text := range files {
+		name, isLink := strings.CutPrefix(name, "@")
+		at := filepath.Join(whole, name)
+		err := os.MkdirAll(filepath.Dir(at), 0o700)
+		if isLink {
+			err = errors.Join(err, os.Symlink(text, at))
+		} else {
+			err = errors.Join(err, os.WriteFile(at, []byte(text), 0o600))
+		}
+		if err != nil {
+			t.Fatal(err)
+		}
+	}
+	if err := os.Mkdir(filepath.Join(whole, ".git"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	raw, err := h.l.gal(context.Background(), "send", "--show", whole)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var want Said
+	if err := json.NewDecoder(strings.NewReader(string(raw))).Decode(&want); err != nil {
+		t.Fatal(err)
+	}
+	got := h.reports.kept[want.Path]
+	if plain(t, got) != plain(t, string(want.Body)) {
+		t.Errorf("read from GitHub:\n%s\nread from the folder:\n%s", got, want.Body)
+	}
+	if !strings.Contains(got, `"name":"CLAUDE.md"`) || strings.Contains(got, `"name":"GEMINI.md"`) {
+		t.Error(got)
+	}
+}
+
+// plain is the same report without the time in it.
+func plain(t *testing.T, raw string) string {
+	var all map[string]any
+	if err := json.Unmarshal([]byte(raw), &all); err != nil {
+		t.Fatal(err, raw)
+	}
+	delete(all, "at")
+	out, _ := json.Marshal(all)
+	return string(out)
 }
 
 func TestWhatFailsIsTriedAgain(t *testing.T) {

@@ -123,6 +123,10 @@ func (a accounts) finish(w http.ResponseWriter, r *http.Request) {
 		log.Printf("GitHub didn't sign somebody in: %.80q", code)
 		a.wrong(w, r, "authentication_failed", "")
 		return
+	case q.Get("state") == "" && q.Get("installation_id") != "":
+		// Not a sign-in: somebody has connected repositories, and the app at GitHub asks for an authorization with that. Its code isn't used.
+		http.Redirect(w, r, a.web+"/projects", http.StatusFound)
+		return
 	case q.Get("state") == "":
 		a.wrong(w, r, "missing_state", "")
 		return

@@ -10,7 +10,6 @@ import (
 	"io"
 	"io/fs"
 	"log"
-	"maps"
 	"net/http"
 	"net/url"
 	"os"
@@ -33,6 +32,8 @@ const (
 	largest = 1 << 20
 	// The scan doesn't go deeper, and not into these folders.
 	deepest = 9
+	// Nor does it look at more files than this. Making the others would fill a small server for nothing, because the kernel remembers each.
+	mostFiles = 5000
 	// mostTexts is for how many files of one repository GitHub is asked, so that one can't use up the whole turn of its team.
 	mostTexts = 500
 	mostLinks = 200
@@ -350,7 +351,7 @@ func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree,
 	if err := root.Mkdir(".git", 0o700); err != nil {
 		return nil, err
 	}
-	sums, err := l.layOut(ctx, token, r, root, tree.Files)
+	links, err := l.layOut(ctx, token, r, root, tree.Files)
 	if err != nil {
 		return nil, err
 	}
@@ -368,10 +369,16 @@ func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree,
 		if len(had)+len(needs) > mostTexts {
 			return nil, errTexts
 		}
+		wanted := map[string]bool{}
 		for _, name := range needs {
 			had[name] = true
-			file, ok := sums[name]
-			if !ok {
+			if to, ok := links[name]; ok {
+				name = to
+			}
+			wanted[name] = true
+		}
+		for _, file := range tree.Files {
+			if !wanted[file.Path] {
 				continue
 			}
 			text, err := l.app.text(ctx, token, r, file.Sum)
@@ -413,63 +420,100 @@ func counts(file File) bool {
 		!slices.ContainsFunc(parts[:len(parts)-1], func(p string) bool { return slices.Contains(closed, p) })
 }
 
-// layOut makes each file with its size and without its text. It gives the file that each name stands for, which for a link is another one.
-func (l Looker) layOut(ctx context.Context, token string, r Repository, root *os.Root, files []File) (map[string]File, error) {
-	sums, folders := map[string]File{}, map[string]bool{}
+// inOrder is how gal scan goes through a folder: name by name, as JavaScript sorts them. A folder comes with all that is in it, before a longer name with the same start.
+func inOrder(a, b string) int {
+	n := 0
+	for n < len(a) && n < len(b) && a[n] == b[n] {
+		n++
+	}
+	at := func(s string) int {
+		switch {
+		case n == len(s):
+			return -2
+		case s[n] == '/':
+			return -1
+		case s[n] == 0xEE || s[n] == 0xEF:
+			// JavaScript has these letters after those that take four bytes.
+			return 0x100 + int(s[n])
+		}
+		return int(s[n])
+	}
+	return cmp.Compare(at(a), at(b))
+}
+
+// layOut makes the files that gal scan looks at, each with its size and without its text. It gives the file that each link leads to.
+func (l Looker) layOut(ctx context.Context, token string, r Repository, root *os.Root, files []File) (map[string]string, error) {
+	folders := map[string]bool{}
+	folder := func(name string) error {
+		if folders[name] {
+			return nil
+		}
+		err := root.MkdirAll(name, 0o700)
+		for ; err == nil && !folders[name]; name = path.Dir(name) {
+			folders[name] = true
+		}
+		return err
+	}
+	lay := func(file File) error {
+		if err := folder(path.Dir(file.Path)); err != nil {
+			return err
+		}
+		made, err := root.Create(file.Path)
+		if err != nil {
+			return err
+		}
+		// A larger one isn't opened, so how large it is doesn't matter.
+		return errors.Join(made.Truncate(min(max(file.Size, 0), 2*largest)), made.Close())
+	}
+	slices.SortFunc(files, func(a, b File) int { return inOrder(a.Path, b.Path) })
 	var links []File
+	laid := 0
 	for _, file := range files {
-		if !counts(file) {
-			continue
-		}
-		folder := path.Dir(file.Path)
-		if !folders[folder] {
-			if err := root.MkdirAll(folder, 0o700); err != nil {
-				return nil, err
-			}
-			for ; !folders[folder]; folder = path.Dir(folder) {
-				folders[folder] = true
-			}
-		}
-		if file.Mode == "120000" {
+		if file.link() {
 			// Later, when all folders are there: so none of them is made through a link.
 			links = append(links, file)
 			continue
 		}
-		made, err := root.Create(file.Path)
-		if err != nil {
+		if err := lay(file); err != nil {
 			return nil, err
 		}
-		// A larger one isn't opened, so how large it is doesn't matter.
-		if err := errors.Join(made.Truncate(min(max(file.Size, 0), 2*largest)), made.Close()); err != nil {
-			return nil, err
+		// One more than it looks at, so that it knows that there are more.
+		if laid++; laid > mostFiles {
+			break
 		}
-		sums[file.Path] = file
 	}
-	made := map[string]File{}
-	for _, link := range links[:min(len(links), mostLinks)] {
+	links = links[:min(len(links), mostLinks)]
+	for _, link := range links {
+		if err := folder(path.Dir(link.Path)); err != nil {
+			return nil, err
+		}
+	}
+	made := map[string]string{}
+	for _, link := range links {
 		text, err := l.app.text(ctx, token, r, link.Sum)
 		if err != nil {
 			return nil, err
 		}
 		// Only to a file or a folder of the same repository, and by its real path: a path through another link can lead out, even if it doesn't look so.
 		to := path.Join(path.Dir(link.Path), string(text))
-		file, isFile := sums[to]
+		at, isFile := slices.BinarySearchFunc(files, to, func(file File, name string) int { return inOrder(file.Path, name) })
+		isFile = isFile && !files[at].link()
 		if path.IsAbs(string(text)) || !isFile && !folders[to] {
 			continue
 		}
 		straight, err := filepath.Rel(path.Dir(link.Path), to)
+		if err == nil && isFile {
+			// It may be one of those that aren't there yet.
+			made[link.Path], err = to, lay(files[at])
+		}
 		if err == nil {
 			err = root.Symlink(straight, link.Path)
 		}
 		if err != nil && !errors.Is(err, fs.ErrExist) {
 			return nil, err
 		}
-		if isFile {
-			made[link.Path] = file
-		}
 	}
-	maps.Copy(sums, made)
-	return sums, nil
+	return made, nil
 }
 
 // gal starts the command with nothing of this computer: no home, no settings, no agents.

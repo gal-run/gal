@@ -16,6 +16,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"slices"
 	"strconv"
 	"time"
 
@@ -67,11 +68,15 @@ func (a App) asApp(ctx context.Context, method, path string, body, into any) err
 	if err != nil {
 		return err
 	}
-	raw, err := json.Marshal(body)
-	if err != nil {
-		return err
+	var sent io.Reader
+	if body != nil {
+		raw, err := json.Marshal(body)
+		if err != nil {
+			return err
+		}
+		sent = bytes.NewReader(raw)
 	}
-	return a.Ask(ctx, method, a.API()+path, word, bytes.NewReader(raw), into)
+	return a.Ask(ctx, method, a.API()+path, word, sent, into)
 }
 
 // connect is the page where somebody installs the app, or changes which repositories it sees.
@@ -179,7 +184,9 @@ type File struct {
 	Size int64  `json:"size"`
 }
 
-// Tree is the list of all files, and one sum for all of it.
+func (f File) link() bool { return f.Mode == "120000" }
+
+// Tree is the list of the files that count, and one sum for all files.
 type Tree struct {
 	Sum       string `json:"sha"`
 	Files     []File `json:"tree"`
@@ -195,6 +202,7 @@ func (a App) tree(ctx context.Context, token string, r Repository) (tree Tree, e
 		// Nobody has put anything into it yet.
 		return Tree{}, nil
 	}
+	tree.Files = slices.DeleteFunc(tree.Files, func(file File) bool { return !counts(file) })
 	return tree, err
 }
 

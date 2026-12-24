@@ -350,6 +350,11 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
     assert.match(html, /Sign in with GitHub/)
     assert.match(html, /By signing in, you agree to our <a href="https:\/\/gal\.run\/terms">Terms of Service<\/a>/)
   }
+  // The older app's addresses lead to what does the same here, and what came with them stays.
+  for (const [old, now] of [['/github/setup?installation_id=5', '/projects?installation_id=5'], ['/devices', '/computers'], ['/welcome', '/'], ['/signup', '/login']]) {
+    const answer = await fetch(web_ + old, { redirect: 'manual' })
+    assert.deepEqual([answer.status, answer.headers.get('location')], [307, now])
+  }
   assert.equal((await visitor.go(`${web_}/docs`)).status, 200)
   assert.match((await visitor.go(`${web_}/agents`)).html, /Claude Code/)
 
