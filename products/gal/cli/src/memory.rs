@@ -6,7 +6,6 @@
 
 use crate::follow::{histories, real};
 use crate::form;
-use crate::record::sum;
 use crate::table::clean;
 use std::fs;
 use std::io::{Read, Write};
@@ -192,7 +191,8 @@ impl Kept {
         if !is_address(address) {
             return Err(format!("{} isn't the address of a repository. It begins with https://, ssh:// or git@, and holds no password", clean(address)));
         }
-        let folder = histories().ok_or("there is no home folder to keep the notes in")?.with_file_name("memory").join(sum(address));
+        // Whoever may read one group's notes mustn't come upon another group's, so nobody can find two addresses with one folder.
+        let folder = histories().ok_or("there is no home folder to keep the notes in")?.with_file_name("memory").join(crate::second::name(address));
         Ok(Kept { address: address.into(), folder })
     }
 
