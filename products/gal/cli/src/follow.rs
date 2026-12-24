@@ -85,7 +85,7 @@ struct Moment<'a> {
     call: &'a Value,
     root: PathBuf,
     items: Vec<Item>,
-    /// What keeps the agent from changing its own rules. Nobody wrote these, so they count only where an action names such a file, and never where it might be one.
+    /// What keeps the agent from changing its own rules. Nobody wrote these, so they count only where an action names such a file, or speaks of one and hides what it does.
     guards: Vec<Item>,
     /// What each item knows about everything up to now.
     states: Vec<State>,
@@ -213,7 +213,7 @@ impl<'a> Moment<'a> {
         for event in &events {
             for e in seen_as(event) {
                 // A part without a target is a file that a command doesn't name.
-                if e.target.is_some() || !e.part {
+                if e.target.is_some() || !e.part || self.speaks_of_own() {
                     ask(&guards, Some(&e));
                 }
                 ask(&on, Some(&e));
@@ -484,6 +484,12 @@ impl<'a> Moment<'a> {
         }
     }
 
+    /// Does the command speak of gal's own files at all? Then what isn't clear in it can be one of them.
+    fn speaks_of_own(&self) -> bool {
+        let line = self.call["tool_input"]["command"].as_str().unwrap_or_default();
+        apply::OWN.iter().flat_map(|own| own.split('/')).any(|part| part.contains('.') && line.contains(part))
+    }
+
     /// Does a variable hide which file of the project this word names?
     fn hides(&self, word: &str) -> bool {
         let word = filled(word);
@@ -504,7 +510,7 @@ impl<'a> Moment<'a> {
             return vec![Some(self.seen(path))];
         }
         let folder = if self.root.starts_with(&found) { String::new() } else { self.seen(path) + "/" };
-        let guards = self.guards.iter().filter(|_| !folder.is_empty());
+        let guards = self.guards.iter().filter(|_| !folder.is_empty() || self.speaks_of_own());
         let named = self.items.iter().chain(guards).flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
         let meets = |p: &String| p.starts_with(&folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]));
         let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));

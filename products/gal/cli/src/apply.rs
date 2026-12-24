@@ -501,6 +501,11 @@ impl Plan {
         for way in &mut ways {
             match way {
                 Ok((Way::Rules(..) | Way::Theirs, _)) if ignores.rules && !carried => *way = Err(format!("{ON_THIS_COMPUTER} a project's permission rules")),
+                // The agent's own rules carry it, and not what gal adds to them.
+                Ok((Way::Rules(decision, _, true), why)) if ignores.hooks => {
+                    let half = if *decision == Decision::Allow { "it doesn't end on its date" } else { "it holds only for the agent's own tools" };
+                    *why = Some(format!("{half}, because {ON_THIS_COMPUTER} the programs that a project starts"));
+                }
                 Ok((Way::Follow, _)) if ignores.hooks => *way = Err(format!("{ON_THIS_COMPUTER} the programs that a project starts")),
                 _ => {}
             }

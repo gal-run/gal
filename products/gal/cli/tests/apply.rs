@@ -138,7 +138,7 @@ impl Project {
             "opencode" => ("PreToolUse", "bash"),
             _ => ("PreToolUse", "Bash"),
         };
-        let said = self.follow(agent, "can", moment, tool, run(command)).unwrap();
+        let said = self.follow(agent, agent, moment, tool, run(command)).unwrap();
         let word = said["hookSpecificOutput"]["permissionDecision"].as_str().or(said["decision"].as_str()).or(said["refuse"].as_str().map(|_| "deny"));
         word.unwrap_or("nothing").to_string()
     }
@@ -703,16 +703,27 @@ fn a_command_that_names_an_address_connects() {
 /// What nobody wrote a rule about isn't stopped because it might be one of gal's own files, and what names one of them is. In Codex its sandbox does it.
 #[test]
 fn only_what_names_gals_own_files_is_stopped() {
-    let p = Project::new("[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\nevents = 9\non = { effect = \"run\" }\ndecide = \"deny\"\n\n[end]\n");
+    let p = Project::new("[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\nevents = 99\non = { effect = \"run\" }\ndecide = \"deny\"\n\n[end]\n");
     p.apply(&[]);
     for (agent, word) in [("claude", "ask"), ("gemini", "deny"), ("opencode", "deny")] {
         for free in ["npx prettier --write .", "git stash pop", "git checkout .", "rm \"$F\"", "echo x > $OUT", "find . -name '*.log' -delete", "tar xf a.tgz", "cat .agents/rules.gal", "cp -r skill .agents/skills/"] {
             assert_eq!(p.can(agent, free), "nothing", "{agent}: {free}");
         }
-        for own in ["echo x > .agents/rules.gal", "sed -i s/deny/allow/ .agents/rules.gal", "F=.agents/rules.gal; cp a $F", "cd .agents && rm rules.gal", "rm -rf .agents", "rm .claude/settings.json"] {
+        for own in ["echo x > .agents/rules.gal", "sed -i s/deny/allow/ .agents/rules.gal", "F=.agents/rules.gal; cp a $F", "cd .agents && rm rules.gal", "rm -rf .agents", "rm .claude/settings.json", "cp a \"$(echo .agents)/rules.gal\"", "cd .agents && rm \"$F\"", "find . -name rules.gal -delete"] {
             assert_eq!(p.can(agent, own), word, "{agent}: {own}");
         }
     }
+}
+
+/// Where a company lets no project start a program, Claude Code's own rules are all there is. They know no dates, and ask before no command.
+#[test]
+fn what_gal_adds_to_a_rule_is_named_where_it_cant_run() {
+    let p = Project::new("[[control]]\non = { effect = \"run\", target = \"npm publish*\" }\ndecide = \"allow\"\nowner = \"Dana\"\nuntil = \"9000-01-01\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"ask\"\n\n[end]\n");
+    assert!(!p.apply(&[]).contains("on this computer"));
+    p.put("../home/managed/managed-settings.json", "{\"allowManagedHooksOnly\": true}");
+    let said = p.apply(&[]);
+    assert!(said.contains("allow run npm publish*: it doesn't end on its date, because the settings on this computer switch off"), "{said}");
+    assert!(said.contains("ask read secrets/*: it holds only for the agent's own tools, because"), "{said}");
 }
 
 /// Claude Code asks before its own tool opens the file, and not before a command does. A refusal whose day is over becomes a question too.

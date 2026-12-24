@@ -111,25 +111,34 @@ func TestEveryChangeIsWrittenDownAndSealed(t *testing.T) {
 
 // Theorem 11: what only makes it stricter needs nobody's yes, so the record says which changes don't.
 func TestAChangeThatLetsMoreThroughIsMarked(t *testing.T) {
-	d := func(verdict, until string) *Decision { return &Decision{Rule: "a", Verdict: verdict, Until: until} }
+	d := func(verdict, until string) *Decision {
+		return &Decision{Rule: "a", Verdict: verdict, Owner: "Dana", Until: until}
+	}
+	nobodys := &Decision{Rule: "a", Verdict: "allow", Until: "2027-06-01"}
 	for name, c := range map[string]struct {
 		before, after *Decision
 		looser        bool
 	}{
-		"a new refusal":             {nil, d("deny", ""), false},
-		"a new permission":          {nil, d("allow", "2027-06-01"), true},
-		"a refusal goes":            {d("deny", ""), nil, true},
-		"a question goes":           {d("ask", ""), nil, true},
-		"a permission goes":         {d("allow", "2027-06-01"), nil, false},
-		"deny to ask":               {d("deny", ""), d("ask", ""), true},
-		"allow to ask":              {d("allow", "2027-06-01"), d("ask", ""), false},
-		"a program decides instead": {d("deny", ""), d("program", ""), true},
-		"a permission lasts longer": {d("allow", "2027-06-01"), d("allow", "2027-07-01"), true},
-		"a permission ends sooner":  {d("allow", "2027-06-01"), d("allow", "2027-05-01"), false},
-		"a refusal gets an end":     {d("deny", ""), d("deny", "2027-06-01"), true},
-		"a refusal lasts longer":    {d("deny", "2027-06-01"), d("deny", ""), false},
-		"a question gets an end":    {d("ask", ""), d("ask", "2027-06-01"), false},
-		"only another owner":        {&Decision{Verdict: "deny", Owner: "Dana"}, &Decision{Verdict: "deny", Owner: "Noa"}, false},
+		"a new refusal":                  {nil, d("deny", ""), false},
+		"a new permission":               {nil, d("allow", "2027-06-01"), true},
+		"a refusal goes":                 {d("deny", ""), nil, true},
+		"a question goes":                {d("ask", ""), nil, true},
+		"a permission goes":              {d("allow", "2027-06-01"), nil, false},
+		"deny to ask":                    {d("deny", ""), d("ask", ""), true},
+		"allow to ask":                   {d("allow", "2027-06-01"), d("ask", ""), false},
+		"a program decides instead":      {d("deny", ""), d("program", ""), true},
+		"a permission lasts longer":      {d("allow", "2027-06-01"), d("allow", "2027-07-01"), true},
+		"a permission ends sooner":       {d("allow", "2027-06-01"), d("allow", "2027-05-01"), false},
+		"a refusal gets an end":          {d("deny", ""), d("deny", "2027-06-01"), true},
+		"a refusal lasts longer":         {d("deny", "2027-06-01"), d("deny", ""), false},
+		"a question gets an end":         {d("ask", ""), d("ask", "2027-06-01"), false},
+		"a permission without an owner":  {nil, nobodys, false},
+		"a permission gets an owner":     {nobodys, d("allow", "2027-06-01"), true},
+		"a permission gets a date":       {d("allow", ""), d("allow", "2027-06-01"), true},
+		"a permission loses its owner":   {d("allow", "2027-06-01"), nobodys, false},
+		"a refusal becomes nobody's yes": {d("deny", ""), nobodys, true},
+		"one that never counted goes":    {nobodys, nil, false},
+		"only another owner":             {&Decision{Verdict: "deny", Owner: "Dana"}, &Decision{Verdict: "deny", Owner: "Noa"}, false},
 	} {
 		if got := looser(c.before, c.after); got != c.looser {
 			t.Errorf("%s: %v", name, got)

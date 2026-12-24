@@ -128,13 +128,22 @@ type Change struct {
 	Looser bool `json:"looser"`
 }
 
+// counts is the decision if it counts at all: a permission without an owner or a date lets nothing through (Theorem 10).
+func counts(d *Decision) *Decision {
+	if d != nil && d.Verdict == "allow" && (d.Owner == "" || d.Until == "") {
+		return nil
+	}
+	return d
+}
+
 func looser(before, after *Decision) bool {
+	before, after = counts(before), counts(after)
 	how := func(verdict string) int { return slices.Index([]string{"deny", "ask", "program", "allow"}, verdict) }
 	// A decision without a date never ends.
 	end := func(d *Decision) string { return cmp.Or(d.Until, "9999-99-99") }
 	switch {
 	case before == nil:
-		return after.Verdict == "allow"
+		return after != nil && after.Verdict == "allow"
 	case after == nil:
 		return before.Verdict != "allow"
 	case how(after.Verdict) != how(before.Verdict):
