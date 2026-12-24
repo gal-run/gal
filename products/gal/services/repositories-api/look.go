@@ -221,9 +221,8 @@ func (l Looker) readAll(ctx context.Context, with reading, store Store, state St
 				if bad == nil && taken(state.All, id, known.Project) {
 					known.Project, known.Problem, said = "", errTaken.Error(), nil
 				} else if bad == nil && known.Project != before.Project {
-					// From here on no other one takes this name, also when the sending fails.
-					before.Name, before.Project = r.Name, known.Project
-					state.All[id] = before
+					// From here on no other one takes this name, also when the sending fails. It counts as not read yet, so the next look sends it then.
+					state.All[id] = Known{Name: r.Name, Project: known.Project}
 					bad = store.write(state)
 				}
 				one.Unlock()

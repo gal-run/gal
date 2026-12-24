@@ -133,6 +133,8 @@ pub(crate) fn yours(files: &[Walked], path: Option<&std::ffi::OsStr>, asked: &[&
 
 /// A larger file is no configuration.
 const MOST: u64 = 1 << 20;
+/// Links that lead on to links.
+const MOST_LINKS: usize = 40;
 
 /// The files that `build` may open, without what it doesn't: whoever has only these, and the names and sizes of all others, gets the same report. A file can pull
 /// in another one, so who fetches them asks again until nothing is new.
@@ -173,7 +175,7 @@ impl Folder<'_> {
     fn wrong(&self, path: &str) -> Option<(&'static str, &'static str)> {
         let root = self.root.canonicalize().ok()?;
         let top = root.ancestors().find(|f| f.join(".git").exists()).unwrap_or(&root);
-        match inside(&format!("{}/{path}", root.strip_prefix(top).ok()?.display())) {
+        match leads(top, &format!("{}/{path}", root.strip_prefix(top).ok()?.display())) {
             None => Some(("lies outside the project", "into the project")),
             Some(p) => (!top.join(p).exists()).then_some(("isn't there", "back")),
         }
@@ -232,6 +234,29 @@ fn inside(path: &str) -> Option<String> {
         }
     }
     Some(parts.join("/"))
+}
+
+/// Where a path in this folder leads, link by link. None if it leads out, whether or not something is there. A link that begins at the top of the computer leads
+/// out too: on another one it leads somewhere else.
+fn leads(top: &Path, path: &str) -> Option<String> {
+    let parts = |path: &str| path.split('/').rev().map(String::from).collect::<Vec<_>>();
+    let (mut todo, mut at, mut links) = (parts(path), Vec::new(), 0);
+    while let Some(part) = todo.pop() {
+        match part.as_str() {
+            "" | "." => {}
+            ".." => drop(at.pop()?),
+            _ => {
+                at.push(part);
+                if let Ok(to) = fs::read_link(top.join(at.join("/"))) {
+                    links += 1;
+                    let to = to.to_str().filter(|to| !to.starts_with('/') && links <= MOST_LINKS)?;
+                    at.pop();
+                    todo.extend(parts(to));
+                }
+            }
+        }
+    }
+    Some(at.join("/"))
 }
 
 /// Does `from` bring the text of `to` with it: as a link, or with a line that pulls it in, over at most five files as Claude Code does? Goes from step to

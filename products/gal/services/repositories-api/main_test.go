@@ -179,6 +179,8 @@ type service struct {
 	got  []string
 	kept map[string]string
 	down bool
+	// full takes no new report, and still takes one away.
+	full bool
 	// takes is how long an answer takes.
 	takes time.Duration
 }
@@ -198,7 +200,7 @@ func behind(t *testing.T) *service {
 		time.Sleep(s.takes)
 		s.mu.Lock()
 		defer s.mu.Unlock()
-		if r.Header.Get("Authorization") != "Bearer between us" || r.Header.Get(api.From) != api.AtGitHub || s.down {
+		if r.Header.Get("Authorization") != "Bearer between us" || r.Header.Get(api.From) != api.AtGitHub || s.down || s.full && r.Method == "PUT" {
 			w.WriteHeader(http.StatusInternalServerError)
 			return
 		}
@@ -472,6 +474,18 @@ func TestANameBelongsToOneRepository(t *testing.T) {
 	h.must()
 	if known := h.state().All["3"]; known.Project != "c" || h.reports.kept["/v1/projects/a"] != "" {
 		t.Errorf("%+v", known)
+	}
+	// It has left its old name, and its report doesn't arrive under the new one. The next look sends it, though nobody has pushed since.
+	h.hub.repos[0].name = "d"
+	h.reports.full = true
+	h.must()
+	if h.state().Waiting != 1 {
+		t.Error("a report that didn't arrive counts")
+	}
+	h.reports.full = false
+	h.must()
+	if h.reports.kept["/v1/projects/c"] != "" || h.reports.kept["/v1/projects/d"] == "" || h.state().Waiting != 0 {
+		t.Error("nobody sent its report again")
 	}
 }
 

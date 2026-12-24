@@ -110,6 +110,21 @@ fn nothing_outside_the_project_is_looked_for() {
     let there = said("there.md");
     assert!(there.contains("pulls in ../there.md, which lies outside the project.") && there.contains("A hook starts ../there.md, which lies outside the project.\n    Put the program into the project,"), "{there}");
     assert_eq!(there.replace("there.md", "gone.md"), said("gone.md"));
+    // A link says no more than a path does.
+    let link = |to: &str| {
+        let _ = fs::remove_file(project.join("link.md"));
+        std::os::unix::fs::symlink(to, project.join("link.md")).unwrap();
+        fs::write(project.join("CLAUDE.md"), "@link.md\n@link.md/x.md\n").unwrap();
+        out(&gal(&project, programs(&[]).path(), &["scan", "--all"]))
+    };
+    let above_it = above.path().display();
+    let out_of_it = link("../there.md");
+    assert!(out_of_it.contains("pulls in link.md, which lies outside the project.") && out_of_it.contains("pulls in link.md/x.md, which lies outside"), "{out_of_it}");
+    for to in ["../gone.md".into(), format!("{above_it}/there.md"), format!("{above_it}/gone.md"), "docs/../../there.md".into(), "link.md".into()] {
+        assert_eq!(link(&to), out_of_it, "{to}");
+    }
+    assert!(!link("CLAUDE.md").contains("pulls in link.md,"));
+    assert!(link("gone.md").contains("pulls in link.md, which isn't there."));
     // A part of a repository may use what stands above it, up to the top.
     fs::create_dir(project.join("part")).unwrap();
     fs::write(project.join("part/CLAUDE.md"), "@../there.md\n@../CLAUDE.md\n@../../there.md\n").unwrap();

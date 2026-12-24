@@ -130,7 +130,7 @@ const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shr
 const CHANGE_LAST: &[&str] = &["cp", "install", "rsync"];
 const GIT_CHANGES: &[&str] = &["checkout", "restore", "rm", "mv", "clean"];
 const GIT_FOLDERS: &[&str] = &["clone", "worktree", "submodule", "subtree"];
-const GH_FOLDERS: &[[&str; 2]] = &[["repo", "fork"], ["repo", "create"], ["release", "download"], ["run", "download"]];
+const GH_FOLDERS: &[(&[&str], &[&str])] = &[(&["repo", "gist"], &["clone", "fork", "create", "new"]), (&["release", "run"], &["download"]), (&["codespace", "cs"], &["cp"]), (&["skill", "skills"], &["install", "update"])];
 const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--attr-source", "--super-prefix", "--shallow-file"];
 const GIT_FLAGS: &[&str] = &[
     "-p", "-P", "--paginate", "--no-pager", "--bare", "--no-replace-objects", "--no-optional-locks", "--no-lazy-fetch", "--no-advice", "--literal-pathspecs", "--glob-pathspecs", "--noglob-pathspecs", "--icase-pathspecs", "-h", "--help", "-v", "--version",
@@ -198,6 +198,15 @@ fn sets(word: &str) -> bool {
 
 fn is_option(word: &str) -> bool {
     word.len() > 1 && word.starts_with('-')
+}
+
+/// What can be joined to short options. In `-qPa` it is `a` when `P` takes a word, and `Pa` when `q` does.
+fn joined(short: &str) -> Vec<&str> {
+    let letters = short.bytes().take_while(u8::is_ascii_alphanumeric).count();
+    if letters > MANY {
+        return vec![UNKNOWN];
+    }
+    (1..=letters).map(|n| short[n..].strip_prefix('=').unwrap_or(&short[n..])).collect()
 }
 
 /// Of `-xo` the letter that takes a value, and what stands after it.
@@ -406,6 +415,12 @@ impl Single {
         self.git().map_or("", |n| &self.words[n])
     }
 
+    /// Does it make a folder, or put files into one? `gh` takes options anywhere, also between its words, as in `gh release -R a/b download`.
+    fn gh_makes(&self) -> bool {
+        let from = |all: &[&str], start: usize| self.words[start..].iter().position(|w| all.contains(&w.as_str())).map(|n| start + n);
+        self.head() == "gh" && GH_FOLDERS.iter().any(|(group, does)| from(group, 1).is_some_and(|n| from(does, n).is_some()))
+    }
+
     /// Does it throw away what was changed in any file?
     fn git_drops(&self) -> bool {
         let force = self.flag(&['f'], &["force", "hard", "discard-changes"]);
@@ -460,10 +475,12 @@ impl Single {
                 out.extend((self.git_does() == "clean" || self.git_drops()).then(|| ".".into()));
             }
             // They make a folder with files in it, called as somebody says or as the repository. Any word may be the one, also one that is joined to its option,
-            // as in `--prefix=a`, `--pref=a` and `-Pa`: which options there are, git knows.
-            _ if GIT_FOLDERS.contains(&self.git_does()) || (self.head() == "gh" && self.words.windows(2).any(|w| w[1] == "clone" || GH_FOLDERS.contains(&[w[0].as_str(), w[1].as_str()]))) => {
-                for word in &self.words[1..] {
-                    let word = if word.starts_with("--") { word.split_once('=').map_or("", |(_, name)| name) } else if word.starts_with('-') { word.get(2..).unwrap_or_default() } else { word };
+            // as in `--prefix=a`, `--pref=a`, `-Pa` and `-qP=a`: which options there are, and which of them take a word, git and gh know.
+            _ if GIT_FOLDERS.contains(&self.git_does()) || self.gh_makes() => {
+                for word in self.words[1..].iter().flat_map(|w| match w.strip_prefix("--") {
+                    Some(long) => long.split_once('=').map(|(_, name)| name).into_iter().collect(),
+                    None => w.strip_prefix('-').map_or(vec![w.as_str()], joined),
+                }) {
                     let from = word.trim_end_matches('/').trim_end_matches("/.git");
                     out.extend([word.to_string(), from.rsplit(['/', ':']).next().unwrap_or(from).trim_end_matches(".git").to_string()]);
                 }
