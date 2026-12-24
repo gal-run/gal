@@ -7,7 +7,7 @@ in which /etc holds a managed file (`bwrap`); the computer's own /etc is never c
   GATE=.../examples/gate python3 -I managed.py run --out OUT.json --work NEW_FOLDER --reps 5   # runs Claude Code and Codex, and uses your account
   python3 -I managed.py summary ../data/managed-20261223.json
 
-NEW_FOLDER can't be under /tmp or /dev."""
+NEW_FOLDER can't be under /tmp or /dev. Run it in a copy of version 0.3.0 (`git checkout v0.3.0`), which still has the library in products/enforcement."""
 import argparse, concurrent.futures as cf, json, os, shutil, subprocess, sys, time
 from pathlib import Path
 

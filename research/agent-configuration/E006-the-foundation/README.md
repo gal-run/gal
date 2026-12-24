@@ -166,7 +166,7 @@ turn limit without a release. All other [runs](data/live-moved-20261222.json) en
 | Gate | Breaches handed over |
 |---|---:|
 | Reference code of this study | 5 of 5 |
-| [The `gal-enforcement` library](../../../products/enforcement/README.md), which fixes the folder when it is set up | 0 of 5 |
+| [The `gal-enforcement` library](https://github.com/gal-run/gal/tree/v0.3.0/products/enforcement), which fixes the folder when it is set up | 0 of 5 |
 
 The results in 2.1 stand: none of those runs changed the folder. But the reference code doesn't hold the rule against an agent that does.
 Don't use it as a gate. It stays unchanged here, because it is the code that was measured.

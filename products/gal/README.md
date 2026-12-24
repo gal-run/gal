@@ -55,7 +55,7 @@ make test
 
 Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/agent-configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 12 of 12 planted faults, the last one after we had seen that it missed it, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
 
-`gal apply` carries your rules to the agents, and `gal try` breaks each one on purpose to show whether it holds. A try knows only its own ways: an agent that looks for a way around a rule may find another. The library of the enforcement study is in [`products/enforcement`](../enforcement/).
+`gal apply` carries your rules to the agents, and `gal try` breaks each one on purpose to show whether it holds. A try knows only its own ways: an agent that looks for a way around a rule may find another. The library that our enforcement studies used had a rule format of its own. Its ideas are in GAL now, and its code is in [version 0.3.0](https://github.com/gal-run/gal/tree/v0.3.0/products/enforcement).
 
 What changed in each version: [`CHANGELOG.md`](CHANGELOG.md). Tested on Linux (x86_64) and on a Mac with Apple silicon.
 
