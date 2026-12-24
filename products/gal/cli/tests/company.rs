@@ -453,6 +453,11 @@ fn a_question_holds_nothing_that_a_company_closed() {
     assert!(shown.contains("open-word") && !shown.contains("secret-word"), "{shown}");
     let after = asks("2027-03-02");
     assert!(!after.contains("open-word") && !after.contains("secret-word"), "{after}");
+    // The rule names the files from the top of the project, wherever somebody asks.
+    for (folder, file, holds) in [("secrets", "k", false), ("src", "a.js", true)] {
+        let shown = text(&it.gal(&it.shop.join(folder), &["ask", "--show", &format!("Explain {file}")], DAY, ""));
+        assert_eq!(shown.contains("-word"), holds, "{shown}");
+    }
 }
 
 /// What an administrator gives holds for each person, who has done nothing, and a person can't take it out.
@@ -522,10 +527,12 @@ fn a_person_can_only_get_newer_ones_than_the_administrators() {
     let mut kept: Value = serde_json::from_str(&fs::read_to_string(&pin).unwrap()).unwrap();
     (kept["from"], kept["looked"]) = (json!(address), json!(0));
     put(&pin, &kept.to_string());
+    let own = |file: &str| it.home.join(".agents").join(file);
+    // Somebody says that gal has looked already, far in the future. It looks all the same.
+    put(&own("everyone.json"), &json!({ "key": key, "number": 1, "looked": u64::MAX }).to_string());
     it.follow("claude", DAY, "SessionStart", "", json!({}));
     server.join().unwrap();
     assert_eq!((it.can("claude", DAY, "npm publish").as_str(), it.can("claude", DAY, "cat secrets/k").as_str()), ("deny", "nothing"));
-    let own = |file: &str| it.home.join(".agents").join(file);
     assert_eq!(fs::read_to_string(own("everyone.gal")).unwrap(), second);
     // The first one again, a forged one, and none at all: the number was there, so a person is asked.
     for text in [Some(first), Some(second.replace("npm", "nqm")), None] {

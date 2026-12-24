@@ -119,7 +119,7 @@ pub fn program() -> Result<String, String> {
 }
 
 /// Can only an administrator change this file, or put another one in its place?
-fn is_safe(path: &Path) -> bool {
+pub fn is_safe(path: &Path) -> bool {
     #[cfg(unix)]
     {
         use std::os::unix::fs::MetadataExt;

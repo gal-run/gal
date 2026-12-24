@@ -2,6 +2,7 @@
 //! Everything else in gal is the same for all of them, so this is where a new one comes in.
 
 use crate::form::{Decision, FINISH};
+use crate::managed;
 use serde_json::{json, Map, Value};
 use std::path::Path;
 
@@ -21,9 +22,13 @@ pub const OPENCODE: &str = ".opencode/opencode.json";
 pub const PLUGIN: &str = ".opencode/plugins/gal.js";
 pub const PLUGIN_TEXT: &str = include_str!("opencode.js");
 
-/// Whether an agent asks `gal follow` with this command, also where an administrator wrote down which gal it is.
+/// Whether an agent asks `gal follow` with this command and does nothing else, also where an administrator wrote down which gal it is.
 pub fn is_ours(command: &str) -> bool {
-    command.split_once(" follow ").is_some_and(|(program, _)| program.trim_matches('\'').rsplit(['/', '\\']).next() == Some("gal"))
+    let Some((program, rest)) = command.split_once(" follow ") else { return false };
+    let path = Path::new(program.strip_prefix('\'').and_then(|p| p.strip_suffix('\'')).unwrap_or(program));
+    // Another program can have this name too.
+    let is_gal = program == "gal" || path.file_stem().is_some_and(|n| n == "gal") && (std::env::current_exe().is_ok_and(|p| p == path) || managed::is_safe(path));
+    is_gal && Agent::ALL.iter().any(|a| ["", " company"].iter().any(|whose| a.starts("", whose)["command"].as_str().and_then(|c| c.strip_prefix("gal follow ")) == Some(rest)))
 }
 
 /// So many seconds an agent waits for gal at the end.
@@ -307,4 +312,25 @@ fn opencode(mut call: Value) -> Value {
         input.extend(named.into_iter().chain(skill));
     }
     call
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_what_gal_writes_itself_counts_as_its_own() {
+        let me = std::env::current_exe().unwrap();
+        for agent in Agent::ALL {
+            for whose in ["", " company"] {
+                let command = agent.starts("", whose)["command"].as_str().unwrap().to_string();
+                assert!(is_ours(&command), "{command}");
+                for other in [format!("check; {command}"), format!("{command}; rest"), command.replacen("gal", "/tmp/gal", 1), command.replacen("gal", "'/tmp/x y/gal'", 1), command.replacen("follow", "send", 1)] {
+                    assert!(!is_ours(&other), "{other}");
+                }
+            }
+        }
+        // The name of this test isn't gal, so even its own path doesn't count.
+        assert!(!is_ours(&format!("{} follow claude || exit 2", me.display())));
+    }
 }

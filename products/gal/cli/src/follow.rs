@@ -276,7 +276,7 @@ impl<'a> Moment<'a> {
     /// The same for a company's rules. They stand beside the project's own, which are asked by another program, and know nothing of them.
     fn of_a_company(agent: Agent, call: &'a Value, set: company::Set) -> Result<Self, String> {
         let start = real(&started(agent, call)?);
-        let root = start.ancestors().find(|f| f.join(form::FILE).is_file() || f.join(".git").exists()).unwrap_or(&start).to_path_buf();
+        let root = company::root_of(&start);
         let (text, of) = (format!("{} {}", set.name, set.number), (set.name, format!("number {}", set.number)));
         let it = Moment { of, home: Some(company::home()?), ..Moment::of(agent, call, root, form::in_force(set.items)) };
         // The files themselves, also where a link in the home folder leads to them.

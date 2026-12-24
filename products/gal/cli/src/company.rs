@@ -94,7 +94,7 @@ struct Pin {
     number: u64,
     #[serde(skip_serializing_if = "Option::is_none")]
     from: Option<String>,
-    /// When gal last looked for new ones.
+    /// When gal last looked for new ones. A time that hasn't come yet doesn't count, or somebody could write one and never get newer rules.
     #[serde(default)]
     looked: u64,
     /// The files for administrators that gal wrote, each with its sum. What somebody else wrote there, gal leaves alone.
@@ -276,7 +276,7 @@ pub fn look() {
     let Ok(home) = home() else { return };
     for (pin, place) in [(Pin::read(&Place::own(&home)), Place::own(&home)), (Pin::of_everyone(&home), Place::newer(&home))] {
         let Some(mut pin) = pin.ok().flatten() else { continue };
-        let Some(from) = pin.from.clone().filter(|_| now().saturating_sub(pin.looked) > HOUR) else { continue };
+        let Some(from) = pin.from.clone().filter(|_| now().abs_diff(pin.looked) > HOUR) else { continue };
         pin.looked = now();
         // First of all, so that a server that doesn't answer keeps nobody waiting twice.
         if pin.write(&place).is_ok() {
@@ -285,11 +285,17 @@ pub fn look() {
     }
 }
 
-/// What a company's rules can call this place of a project: a project in the home folder has two names for it.
-pub fn names_of(root: &Path, place: &str) -> Vec<String> {
-    let path = root.join(place);
+/// The folder from which a company's rules name the files of a project, wherever in it the agent was started.
+pub fn root_of(start: &Path) -> PathBuf {
+    start.ancestors().find(|f| f.join(form::FILE).is_file() || f.join(".git").exists()).unwrap_or(start).to_path_buf()
+}
+
+/// What a company's rules can call this place below the folder where somebody works: a project in the home folder has two names for it.
+pub fn names_of(here: &Path, place: &str) -> Vec<String> {
+    let path = here.join(place);
+    let place = path.strip_prefix(root_of(here)).map_or(place.into(), |p| p.to_string_lossy().into_owned());
     let from_home = home().ok().and_then(|h| Some(format!("~/{}", path.strip_prefix(h).ok()?.display())));
-    from_home.into_iter().chain([place.into()]).collect()
+    from_home.into_iter().chain([place]).collect()
 }
 
 fn is_address(from: &str) -> bool {
