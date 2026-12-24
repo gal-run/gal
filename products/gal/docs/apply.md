@@ -1,13 +1,15 @@
 # gal apply
 
-Gives Claude Code and Codex what [`.agents/rules.gal`](format.md) says, each in its own files.
+Gives Claude Code, Codex, Gemini CLI and OpenCode what [`.agents/rules.gal`](format.md) says, each in its own files.
 
 ```
 gal apply                 write it
 gal apply --dry-run       only show what would arrive and what would change
 gal apply --import        start the file with the rules that Claude Code already has
-gal apply --for codex     for one agent
+gal apply --for codex     for one agent: claude, codex, gemini or opencode
 ```
+
+Without `--for`, it writes for the agents that are set up in the project or installed on your computer.
 
 Run it again after a change. `gal scan` tells you when you forgot.
 
@@ -23,22 +25,23 @@ Run it again after a change. `gal scan` tells you when you forgot.
 
 `gal` uses the agent's own settings where they can say the item. That works for everybody, without `gal`.
 
-| Item | Claude Code | Codex |
-|---|---|---|
-| `say`, always | a file in `.claude/rules` | `developer_instructions` |
-| `say`, after some files were read | a rule file for these files | `gal` |
-| `deny` for reading a file, a folder or a pattern such as `*.env` | a permission rule | its sandbox, also for scripts |
-| `deny` for changing a file or folder | a permission rule | its sandbox, also for scripts |
-| `deny` or `ask` for a command | a permission rule | a command rule |
-| `set` | a setting | a setting |
-| everything else | `gal` | `gal` |
+| Item | Claude Code | Codex | Gemini CLI | OpenCode |
+|---|---|---|---|---|
+| `say`, always | a file in `.claude/rules` | `developer_instructions` | `.gemini/gal.md` | `gal` |
+| `say`, after some files were read | a rule file for these files | `gal` | `gal` | `gal` |
+| `deny` for reading a file, a folder or a pattern such as `*.env` | a permission rule | its sandbox, also for scripts | `gal` | `gal` |
+| `deny` for changing a file or folder | a permission rule | its sandbox, also for scripts | `gal` | `gal` |
+| `deny` or `ask` for a command | a permission rule | a command rule | `gal` | `gal` |
+| `set` | a setting | a setting | a setting, for the model only | a setting, for the model only |
+| everything else | `gal` | `gal` | `gal` | `gal` |
 
 Where the table says `gal`, the agent starts `gal` before and after each action. One start takes about 2 milliseconds, however long the session is.
 
 Then three things are different:
 
 - **Everybody on the project needs `gal`.** Without it, their agents refuse to act. That is on purpose: a rule that is silently missing is worse.
-- **Codex asks you to trust it.** Type `/hooks` in Codex. Once is enough, also when the items change.
+- **Codex and Gemini CLI ask you to trust it.** Type `/hooks` in Codex. Gemini CLI asks whether you trust the folder. Once is enough, also when the items change.
+- **OpenCode gets a small plugin**, `.opencode/plugins/gal.js`, that asks `gal`. At its first start with one, OpenCode loads some packages. That took two minutes here.
 - **A refusal names its rule**, such as `deny connect, after read customers/*`, and the agent can tell you.
 
 `gal apply` also takes over two things that need no `rules.gal`:
@@ -50,7 +53,7 @@ Then three things are different:
 
 `gal apply` names each item that an agent can't follow, and why. The most common:
 
-- **Codex can't ask a person here.** An `ask` that its own rules can't say becomes a refusal.
+- **Only Claude Code asks a person here.** An `ask` that Codex's own rules can't say becomes a refusal, and so does every `ask` in Gemini CLI and OpenCode. Gemini CLI could ask. But when it runs by itself, as in `gemini -p`, it waits for an answer for ever, and it doesn't tell `gal` which of the two it is.
 - **Codex sees a file only when a command names it**, where its sandbox can't close it: with `ask`, with more than 100 files, and in a rule that looks back. The same holds for web addresses.
 - **A company can switch off a project's rules** in Claude Code (`allowManagedPermissionRulesOnly`). Claude Code doesn't say so. `gal scan` does.
 - **`allow` in Codex.** It decides by itself what it allows.

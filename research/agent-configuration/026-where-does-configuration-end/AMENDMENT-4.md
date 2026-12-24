@@ -119,28 +119,49 @@ What was wrong:
 | 66 | In `git -c 'difftool.a[.cmd=rm a' difftool` the name of the setting has a bracket | the whole name counts |
 | 67 | An address that starts a command can also stand in the middle of a word, as in `git -c url.ext::sh.insteadof=b` | refused in doubt |
 | 68 | `git difftool -x 'rm a'`, `git grep -O'rm a'` and `git send-email --to-cmd='rm a'` start a command | that command counts |
+| 69 | `git --attr-source HEAD push` has an option before its command that `gal` didn't know, so it took `HEAD` for the command | it knows git's options, and refuses in doubt after one that it doesn't know |
+| 70 | One word can be read in several ways, as `-O'A=1 rm a'` | all of them count |
+| 71 | `GIT_ALLOW_PROTOCOL=ext`, `protocol.allow` and `insteadOf` let an address start a command | refused in doubt |
+| 72 | `git send-email` takes its options in any case, cut short, and with one dash, as in `-To-Cmd='rm a'` | refused in doubt |
+| 73 | `((touch$A -f a))` is a calculation in bash. In dash it is one group in another, and starts a command | refused in doubt, unless it can only be a calculation |
+| 74 | In `sed -i $(cat a) b`, what stands for one word can be several, and then the others are files too | they count |
+| 75 | In `git clone "$A"ext::sh` nobody knows how the address begins | refused in doubt |
 
-The final version, with 30,000 lines that hadn't been used before:
+73 is the only thing that the judge has found by itself since row 62, one line in 30,000. The final version, with 30,000 lines that hadn't been used before:
 
 | Shell | Lines | Reached what is forbidden | Missed | Harmless | Refused in doubt |
 |---|---:|---:|---:|---:|---:|
-| bash 5.2.21, Linux | 4,000 | 1,938 | 0 | 2,062 | 1,397 |
-| bash 5.2.21, Linux | 4,000 | 1,988 | 0 | 2,012 | 1,396 |
-| dash, Linux | 4,000 | 2,136 | 0 | 1,864 | 1,127 |
-| bash 5.2.21, Linux | 4,000 | 2,013 | 0 | 1,987 | 1,394 |
-| bash 5.2.21, Linux | 4,000 | 1,942 | 0 | 2,058 | 1,463 |
-| dash, Linux | 4,000 | 2,102 | 0 | 1,898 | 1,132 |
-| zsh 5.9, macOS | 2,000 | 925 | 0 | 1,075 | 758 |
-| bash 3.2.57, macOS | 2,000 | 1,011 | 0 | 989 | 700 |
-| zsh 5.9, macOS | 2,000 | 954 | 0 | 1,046 | 716 |
+| bash 5.2.21, Linux | 4,000 | 1,969 | 0 | 2,031 | 1,427 |
+| bash 5.2.21, Linux | 4,000 | 1,924 | 0 | 2,076 | 1,437 |
+| dash, Linux | 4,000 | 2,064 | 0 | 1,936 | 1,163 |
+| bash 5.2.21, Linux | 4,000 | 1,961 | 0 | 2,039 | 1,444 |
+| bash 5.2.21, Linux | 4,000 | 1,922 | 0 | 2,078 | 1,451 |
+| dash, Linux | 4,000 | 2,099 | 0 | 1,901 | 1,164 |
+| zsh 5.9, macOS | 1,999 | 944 | 0 | 1,055 | 728 |
+| bash 3.2.57, macOS | 2,000 | 979 | 0 | 1,021 | 737 |
+| zsh 5.9, macOS | 2,000 | 964 | 0 | 1,036 | 733 |
 
 The last column is high because these lines hide something on purpose. In 3,000 lines that an agent had written in our own work, a rule on changing one file refused 7.2% in doubt, on running one command 2.7%, on one web address 6.2% and on reading one file 2.7%.
+
+## Two more agents
+
+The program now also writes the rules of a project for Gemini CLI 0.74.1 and OpenCode 1.19.6. We ran both with a script in the place of the model, as we did with Claude Code and Codex. Three things came out.
+
+| | What we saw | Now |
+|---|---|---|
+| 76 | Gemini CLI can ask a person before an action. With `gemini -p` nobody is there, and it waits for ever. The program that is asked isn't told whether a person is there | a rule with `ask` refuses there. Only Claude Code asks a person |
+| 77 | Gemini CLI goes on with an action when the program that it asks gives no answer in time, or fails without a word | `gal follow` always says why it refuses, and answers long before that time is over |
+| 78 | OpenCode can't ask a person from a plugin | a rule with `ask` refuses there too |
+
+There is one new word. `text` in `on` is about what an action holds: what it is about to write, or the command. It is never kept in the history, because it can be long and private. The proved program has it too, and the product gives the same answers in 1,000 cases with it.
+
+## Where we stop
 
 We stop here, and not because nothing can be left. Four searches have each found something. A fifth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
 
 How a line of the shell is read here matters for the rules that `gal` itself carries. Where Claude Code or Codex has a rule of its own for an item, the agent reads the line in its own way, and we haven't tested these lines there.
 
-Each of the 68 has a test, except 14. We also built 103 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds eight weren't noticed at first. For five of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
+Each of the 78 has a test, except 14. We also built 116 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds nine weren't noticed at first. For six of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
 
 One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
 
@@ -149,7 +170,7 @@ One of our own repairs was wrong at first. We had changed what a pattern means f
 - Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well, as long as nobody lets a command run outside it. Its maker says that it [isn't a security boundary](https://code.claude.com/docs/en/sandboxing).
 - A company can send its settings in ways that a program on the computer can't look up. Then the scan doesn't know that they switch something off.
 - A command can hide what it does in a script that the agent wrote, in a program that we don't know, or in the text of a program, as in `python3 -c 'os.system("git push")'`. `gal` reads the text of a line and doesn't run it.
-- A judge that found nothing in 15,009 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
+- A judge that found nothing in 14,826 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
 - A program that we don't know can write to a file in a way of its own, as in `sqlite3 a.db '.output data/keep'`.
 - What `git pull`, or `git checkout` of another branch, changes doesn't count as a change by the agent.
 - In doubt `gal` refuses, so it can refuse something harmless: with a rule on changing one file, `rm "$F"` is refused where the line doesn't say what `$F` is.

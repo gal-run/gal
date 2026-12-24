@@ -11,7 +11,10 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 ### Added
 
 - **GAL**, a format for governing agents: one file, `.agents/rules.gal`, for what every agent on a project should know and may do ([the format](docs/format.md)). Its three parts and five words cover all 549 documented settings of Claude Code and Codex that change what the agent does ([question 024](../../research/agent-configuration/024-one-form-for-every-file/README.md)). Why it is written in TOML: [025](../../research/agent-configuration/025-which-file-holds-the-form/README.md).
-- **`gal apply`** gives Claude Code and Codex what that file says, in their own settings where they can say it, and with a small program that they start where they can't. It keeps what you wrote, takes back what it wrote, and names what an agent can't follow. In Codex, its sandbox closes the files, so a script can't open them either. It also brings the tool servers in `.mcp.json` to Codex. `--import` starts the file with the rules that Claude Code already has.
+- **`gal apply`** gives Claude Code, Codex, Gemini CLI and OpenCode what that file says, in their own settings where they can say it, and with a small program that they start where they can't. It keeps what you wrote, takes back what it wrote, and names what an agent can't follow. In Codex, its sandbox closes the files, so a script can't open them either. It also brings the tool servers in `.mcp.json` to Codex. `--import` starts the file with the rules that Claude Code already has.
+- **Rules that look at the text.** A control can look into what is about to be written, or into a command, and say what you want instead (`text` and `say` in [the format](docs/format.md)).
+- **`gal ask`** asks Claude Code for one thing, with a question that holds what this needs: the rules for the files it is about, those files, and your last requests ([how](docs/ask.md)). It rests on [031](../../research/agent-configuration/031-an-agent-made-of-queries/).
+- **`gal scan --gal`** prints everything that decides what Claude Code does in a project as one text in the form of GAL: instructions, rules, skills, helpers, settings, permissions, hooks, tool servers, and what happened ([how](docs/scan.md)).
 - **Rules that look back**, such as "ask before every command once customer data was read", and a **memory** that both agents share. No list of permissions can say the first ([026](../../research/agent-configuration/026-where-does-configuration-end/README.md)). What happened is kept in the same format, as `[[query]]`, outside your project. A step takes about 2 ms, however long the session is, and an agent can be handed over with what it did ([030](../../research/agent-configuration/030-what-an-agent-is-made-of/README.md)).
 - **A misspelled setting** is found when its name is close to a documented one. In the settings of 105 public projects this told one name, and it was one that Claude Code's documentation doesn't have.
 - **`gal send`** shows the report to your team in the web app. It sends names and answers, never the text of a file.
@@ -38,7 +41,7 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 
 - What arrives comes from the agents' documentation of 14 December 2026, corrected by what Claude Code 2.1.357 and Codex 0.179.0 did in questions 014 and 015. Agents change every week. `cargo test -- --ignored` compares the scan with the versions that you have.
 - *Arrives* doesn't mean that the agent follows it, or that a rule holds against it. A command can open a file without naming it. What must never happen needs a sandbox.
-- `gal apply` writes for Claude Code 2.1.357 and Codex 0.179.0, with which it was tested. The other 25 agents get `AGENTS.md` and your skills.
+- `gal apply` writes for Claude Code 2.1.357, Codex 0.179.0, Gemini CLI 0.74.1 and OpenCode 1.19.6, with which it was tested. The other 23 agents get `AGENTS.md` and your skills.
 - Whether people find the format easier, nobody outside has said yet.
 - Tested on Linux (x86_64) and on a Mac with Apple silicon.
 

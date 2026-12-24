@@ -5,7 +5,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 
 /** The user documentation in products/gal/docs, turned into pages when the app is built. */
-const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['format', 'Write once'], ['apply', 'gal apply'], ['send', 'gal send'], ['service', 'For your team'], ['limits', 'What it can’t do']]
+const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['format', 'Write once'], ['apply', 'gal apply'], ['ask', 'gal ask'], ['send', 'gal send'], ['service', 'For your team'], ['limits', 'What it can’t do']]
 
 export const dynamicParams = false
 export const generateStaticParams = () => [{ page: [] as string[] }, ...PAGES.slice(1).map(([page]) => ({ page: [page] }))]

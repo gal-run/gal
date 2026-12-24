@@ -5,6 +5,7 @@
 //!
 //! This is the one part of the scan that opens files: the agents' own, to see that they can be read at all. No text of a file is put into the report.
 
+use crate::agent;
 use crate::apply;
 use crate::form;
 use crate::loading::loading_view;
@@ -159,12 +160,12 @@ impl Folder<'_> {
     }
 }
 
-fn beside(path: &str, name: &str) -> String {
+pub(crate) fn beside(path: &str, name: &str) -> String {
     path.rsplit_once('/').map_or(name.to_string(), |(folder, _)| format!("{folder}/{name}"))
 }
 
 /// The files that an instruction file pulls in, as `@path` at the start of a line or after a space. Text in code blocks doesn't count.
-fn imports(text: &str) -> Vec<String> {
+pub(crate) fn imports(text: &str) -> Vec<String> {
     let mut code = false;
     let mut out = Vec::new();
     for line in text.trim_start_matches('\u{feff}').lines() {
@@ -447,19 +448,19 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     }
 }
 
-/// What the project says once for all agents, in its `.gal` file (question 024). Two agents can follow it today.
+/// What the project says once for all agents, in its `.gal` file (question 024). Four agents can follow it today.
 fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fix>, gaps: &mut Vec<Fix>) -> Option<Row> {
-    let mine = |a: &apply::Agent| agents.iter().any(|m| m.id == a.id());
+    let mine = |a: &agent::Agent| agents.iter().any(|m| m.id == a.id());
     let Some(found) = apply::items(root) else {
         let rules = apply::rules_of_claude(root).into_iter().filter(|(.., found)| !found.is_empty()).count();
-        if rules > 0 && mine(&apply::Agent::Codex) {
+        if rules > 0 && mine(&agent::Agent::Codex) {
             gaps.push(run(format!("Codex doesn't get the {} in .claude/settings.json.", apply::count(rules, "rule")), "gal apply --import".into()));
         }
         return None;
     };
     let plans = found.and_then(|(_, items)| {
         let record = Record::read(root)?;
-        apply::Agent::ALL.into_iter().map(|a| apply::Plan::new(root, &items, a, &record)).collect::<Result<Vec<_>, _>>()
+        agent::Agent::ALL.into_iter().map(|a| apply::Plan::new(root, &items, a, &record)).collect::<Result<Vec<_>, _>>()
     });
     let plans = plans.unwrap_or_else(|why| {
         fixes.insert(0, say(format!("{} can't be given to your agents.", form::FILE), format!("Mend it: {why}.")));
@@ -471,7 +472,7 @@ fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fi
     let answer = |agent: &Agent| match plans.iter().find(|p| p.agent.id() == agent.id) {
         Some(plan) if plan.is_done() => plan.cell(),
         Some(_) => cell(Answer::No, "gal apply wasn't run since the last change".to_string()),
-        None if apply::Agent::ALL.iter().any(|a| a.id() == agent.id) => cell(Answer::No, "the file can't be read".to_string()),
+        None if agent::Agent::ALL.iter().any(|a| a.id() == agent.id) => cell(Answer::No, "the file can't be read".to_string()),
         None => cell(Answer::No, "gal can't write it for this agent yet".to_string()),
     };
     Some(Row { name: form::FILE.into(), files: 1, agents: all.iter().map(|a| (a.id.clone(), answer(a))).collect() })
@@ -615,7 +616,7 @@ const APPLY: &str = "gal apply";
 /// Codex keeps its tool servers in its settings, and `gal apply` writes them there.
 fn servers(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
     let row = rows.iter_mut().find(|(f, _)| f.files.iter().any(|p| p == servers::FILE)).and_then(|(_, row)| row.agents.get_mut(CODEX));
-    let all = servers::of(&folder.root).unwrap_or_default();
+    let all = servers::of(&folder.root, agent::Agent::Codex).unwrap_or_default();
     let Some(row) = row.filter(|_| !all.is_empty()) else { return };
     let settings = folder.settings().and_then(|t| t.parse::<toml::Table>().ok()).unwrap_or_default();
     let gone: Vec<_> = all.iter().filter(|(name, _)| settings.get("mcp_servers").and_then(|s| s.get(name)).is_none()).collect();

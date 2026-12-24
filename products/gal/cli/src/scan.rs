@@ -39,7 +39,7 @@ struct JsonReport<'a> {
     truncated: bool,
 }
 
-const USAGE: &str = "usage: gal scan [FOLDER] [--for AGENT] [--all] [--check] [--json]
+const USAGE: &str = "usage: gal scan [FOLDER] [--for AGENT] [--all] [--check] [--json] [--gal]
 
 Shows what you wrote for your coding agents in FOLDER (default: here), whether it arrives at
 each of them, and how to fix what doesn't.
@@ -48,6 +48,7 @@ each of them, and how to fix what doesn't.
   --all         every file and everything to fix, however long
   --check       end with exit code 1 when there is something to fix, for a pipeline
   --json        print the report as JSON
+  --gal         print everything that decides what Claude Code does here as one .gal text
   --studies     print what each of our studies says about these files. Very long";
 
 /// The project's name: the folder's.
@@ -64,6 +65,7 @@ pub fn run(args: Vec<String>) -> i32 {
     let mut studies = false;
     let mut halves_only = false;
     let mut check = false;
+    let mut gal = false;
     let mut asked: Vec<&'static str> = Vec::new();
     let mut args = args.iter();
     while let Some(arg) = args.next() {
@@ -77,6 +79,7 @@ pub fn run(args: Vec<String>) -> i32 {
             }
             "--json" => json = true,
             "--check" => check = true,
+            "--gal" => gal = true,
             "--all" => all = true,
             "--studies" => studies = true,
             "--halves-only" => halves_only = true,
@@ -97,6 +100,10 @@ pub fn run(args: Vec<String>) -> i32 {
         }
     }
     let folder = PathBuf::from(folder.unwrap_or_else(|| ".".to_string()));
+    if gal {
+        print!("{}", crate::everything::text(&folder, all));
+        return 0;
+    }
     let found = match walk(&folder, Limits::default()) {
         Ok(found) => found,
         Err(e) => {

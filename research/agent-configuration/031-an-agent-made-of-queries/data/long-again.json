@@ -1,0 +1,6 @@
+[{"way":"A","model":"claude-haiku-5-5","files":24,"right":24,"told":24,"questions":17,"stretches":1,"read":502761,"stored":34980,"from the cache":467747,"wrote":8078,"dollars":0.01572,"seconds":42,"ended":0,"run":1},
+{"way":"G","model":"claude-haiku-5-5","files":24,"right":24,"told":24,"questions":11,"stretches":1,"read":171216,"stored":27742,"from the cache":143452,"wrote":10491,"dollars":0.01223,"seconds":54,"ended":0,"run":1},
+{"way":"A","model":"claude-haiku-5-5","files":24,"right":24,"told":24,"questions":12,"stretches":1,"read":360942,"stored":29802,"from the cache":331116,"wrote":9822,"dollars":0.01418,"seconds":51,"ended":0,"run":2},
+{"way":"G","model":"claude-haiku-5-5","files":24,"right":24,"told":24,"questions":10,"stretches":1,"read":179366,"stored":30402,"from the cache":148944,"wrote":8236,"dollars":0.01169,"seconds":39,"ended":0,"run":2},
+{"way":"A","model":"claude-haiku-5-5","files":24,"right":24,"told":24,"questions":13,"stretches":1,"read":370914,"stored":28275,"from the cache":342613,"wrote":9243,"dollars":0.01371,"seconds":51,"ended":0,"run":3},
+{"way":"G","model":"claude-haiku-5-5","files":24,"right":24,"told":23,"questions":12,"stretches":1,"read":185171,"stored":29487,"from the cache":155660,"wrote":8818,"dollars":0.01187,"seconds":42,"ended":0,"run":3}]

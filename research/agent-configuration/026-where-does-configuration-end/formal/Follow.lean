@@ -26,6 +26,8 @@ structure Event where
   effect : Option String := none
   target : Option String := none
   result : Option String := none
+  /-- What the action itself holds: the text that it writes, or the command. -/
+  text : Option String := none
   allowed : Bool := true
   /-- It belongs to the action that comes after it. -/
   part : Bool := false
@@ -36,6 +38,7 @@ structure Pattern where
   effect : Option String := none
   target : Option String := none
   result : Option String := none
+  text : Option String := none
   strange : Bool := false
 
 structure Reader where
@@ -54,6 +57,7 @@ def answers (r : Reader) (p : Pattern) (e : Event) (unknown : Bool) : List Know 
     ++ (match p.result, e.result with
       | some t, some got => [some (r.finds t got)]
       | _, _ => [])
+    ++ (p.text.map fun t => some (e.text.any (r.finds t))).toList
 
 /-- Something that the pattern asks for can't be seen in the event, though it should be there. -/
 def unseen (p : Pattern) (e : Event) : Bool :=
@@ -258,10 +262,11 @@ theorem a_strange_word_tells_less (r : Reader) (p : Pattern) (e : Event) : Less 
     intro k hk
     apply List.mem_append_right
     simp only [answers, List.mem_append] at hk ⊢
-    rcases hk with ((h | h) | h) | h
-    · exact .inl (.inl (.inl h))
-    · exact .inl (.inl (.inr h))
-    · left; right; revert h; cases p.target <;> cases e.target <;> simp
+    rcases hk with (((h | h) | h) | h) | h
+    · exact .inl (.inl (.inl (.inl h)))
+    · exact .inl (.inl (.inl (.inr h)))
+    · left; left; right; revert h; cases p.target <;> cases e.target <;> simp
+    · exact .inl (.inr h)
     · exact .inr h
   simpa [like, answers, unseen] using fewer_answers_know_less key
 
@@ -340,10 +345,10 @@ def yes (j : Json) (k : String) (d : Bool) : Bool := ((get j k).bind (·.getBool
 def list (j : Json) (k : String) : List Json := ((get j k).bind (·.getArr?.toOption)).map (·.toList) |>.getD []
 
 def eventOf (j : Json) : Event :=
-  { who := (text j "by").getD "", effect := text j "do", target := text j "target", result := text j "result", allowed := yes j "allowed" true, part := yes j "part" false }
+  { who := (text j "by").getD "", effect := text j "do", target := text j "target", result := text j "result", text := text j "text", allowed := yes j "allowed" true, part := yes j "part" false }
 
 def patternOf (j : Json) : Pattern :=
-  { who := text j "by", effect := text j "effect", target := text j "target", result := text j "result", strange := (keys j).any (!["by", "effect", "target", "result"].contains ·) }
+  { who := text j "by", effect := text j "effect", target := text j "target", result := text j "result", text := text j "text", strange := (keys j).any (!["by", "effect", "target", "result", "text"].contains ·) }
 
 def wordOf (j : Json) : Then :=
   match keys j with

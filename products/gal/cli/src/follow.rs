@@ -1,16 +1,17 @@
 //! `gal follow`: the small program that an agent starts by itself before and after its actions, so that it follows the items its own settings can't say.
-//! `gal apply` puts it there. It is the program of question 026, for Claude Code and for Codex.
+//! `gal apply` puts it there. It is the program of question 026. What differs between the agents is in agent.rs.
 //!
 //! It never says yes: the agent's own permissions decide that. It only refuses, asks, adds a text, changes a text or starts a program of the project. Whatever
 //! goes wrong here refuses the action. It carries a configuration to the agent, and is no wall against a model that looks for a way around it: that is a sandbox.
 
-use crate::apply::{self, Agent};
+use crate::agent::{Agent, Reply};
+use crate::apply;
 use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State};
 use crate::managed;
 use crate::record::{sum, Record};
 use crate::shell;
 use serde::{Deserialize, Serialize};
-use serde_json::{json, Map, Value};
+use serde_json::{json, Value};
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{Read, Seek, SeekFrom, Write};
@@ -30,13 +31,20 @@ const FILES: usize = 1_000;
 const SIGNS: [char; 3] = ['*', '?', '['];
 /// Claude Code cuts what a program adds after 10,000 characters.
 const MOST: usize = 9_000;
+/// Gemini CLI waits for two minutes, as `gal apply` told it.
+const LATE: Duration = Duration::from_secs(100);
 
 pub fn run(args: Vec<String>) -> i32 {
     let mut given = String::new();
     let answer = std::io::stdin().read_to_string(&mut given).map_err(|e| e.to_string()).and_then(|_| {
-        let agent = args.first().and_then(|a| Agent::read(a)).ok_or("gal follow needs claude or codex. The agent starts it by itself")?;
+        let agent = args.first().and_then(|a| Agent::read(a)).ok_or("gal follow needs the name of an agent. The agent starts it by itself")?;
         let call: Value = serde_json::from_str(&given).map_err(|_| "gal follow is started by an agent, and got nothing from one")?;
-        Moment::new(agent, &call)?.answer()
+        let moment = call["hook_event_name"].as_str().unwrap_or_default().to_string();
+        let call = agent.heard(call);
+        if call["hook_event_name"] == "PreToolUse" {
+            std::thread::spawn(give_up);
+        }
+        Ok(agent.told(&moment, Moment::new(agent, &call)?.answer()?))
     });
     match answer {
         Ok(answer) => {
@@ -49,6 +57,13 @@ pub fn run(args: Vec<String>) -> i32 {
             2
         }
     }
+}
+
+/// Some agents go on when a program is late. So this one is never late: it refuses before that.
+fn give_up() {
+    std::thread::sleep(LATE);
+    eprintln!("The configuration of this project can't be followed, so this is refused: it took too long.");
+    std::process::exit(2);
 }
 
 /// One call of the agent, with everything that is needed to answer it.
@@ -78,17 +93,17 @@ struct Kept {
 
 impl<'a> Moment<'a> {
     fn new(agent: Agent, call: &'a Value) -> Result<Self, String> {
-        let cwd = PathBuf::from(call["cwd"].as_str().ok_or("the agent didn't say where it works")?);
+        let cwd = PathBuf::from(call["project"].as_str().or(call["cwd"].as_str()).ok_or("the agent didn't say where it works")?);
         let start = std::env::var_os("CLAUDE_PROJECT_DIR").filter(|_| agent == Agent::Claude).map_or(cwd, PathBuf::from);
         let root = real(&start).ancestors().find(|f| f.join(form::FILE).is_file()).ok_or(format!("{} isn't there. Take the program out of the agent's settings, or put the file back", form::FILE))?.to_path_buf();
         let text = fs::read_to_string(root.join(form::FILE)).map_err(|e| format!("{}: {}", form::FILE, e.kind()))?;
         let (mut items, before) = form::whole(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
         // What the agent's own settings say already isn't said twice. After a change of the file that nobody applied, everything counts here.
+        let ignored = managed::ignores(agent).rules;
         if let Some(mine) = Record::read(&root)?.followed(agent, &text) {
-            let ignored = managed::ignores(agent).rules;
             items = items.into_iter().enumerate().filter(|(n, item)| mine.contains(n) || ignored && item.is_control()).map(|(_, item)| item).collect();
-            items.extend(apply::guards().filter(|_| ignored));
         }
+        items.extend(apply::guards().filter(|_| ignored || !agent.guards_itself()));
         let session: String = call["session_id"].as_str().unwrap_or("none").chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
         let looks_back = items.iter().any(Item::looks_back);
         let log = looks_back.then(|| histories().map(|f| f.join(format!("{session}.gal"))).ok_or("there is no home folder for the list of what happened")).transpose()?;
@@ -126,21 +141,16 @@ impl<'a> Moment<'a> {
         Ok(())
     }
 
-    fn answer(&self) -> Result<Value, String> {
-        let moment = self.call["hook_event_name"].as_str().unwrap_or_default();
-        let mut out = Map::from_iter([("hookEventName".to_string(), json!(moment))]);
-        let mut whole = Map::new();
-        match moment {
+    fn answer(&self) -> Result<Reply, String> {
+        match self.call["hook_event_name"].as_str().unwrap_or_default() {
             "SessionStart" => {
                 forget_old(self.log.as_deref());
-                add(&mut out, self.said(&self.states, &[]));
+                Ok(Reply { text: joined(self.said(&self.states, &[])), ..Reply::default() })
             }
-            "PreToolUse" => self.before(&mut out)?,
-            "PostToolUse" | "PostToolUseFailure" => self.after(&mut out, &mut whole)?,
-            _ => {}
+            "PreToolUse" => self.before(),
+            "PostToolUse" | "PostToolUseFailure" => self.after(),
+            _ => Ok(Reply::default()),
         }
-        whole.insert("hookSpecificOutput".into(), out.into());
-        Ok(whole.into())
     }
 
     /// The items about an action, or those about what comes before the next answer, with what they know.
@@ -153,7 +163,8 @@ impl<'a> Moment<'a> {
         said(&self.known(false, states), &|n, e| self.program(n, new, e))
     }
 
-    fn before(&self, out: &mut Map<String, Value>) -> Result<(), String> {
+    fn before(&self) -> Result<Reply, String> {
+        let mut reply = Reply::default();
         let programs = |n: &str, e: Option<&Event>| self.program(n, &[], e);
         let on = self.known(true, &self.states);
         let mut input = self.call["tool_input"].clone();
@@ -165,12 +176,12 @@ impl<'a> Moment<'a> {
             }
         }
         let events = self.events(&input)?;
-        let (mut decision, mut rule) = (Decision::Allow, String::new());
+        let mut against: Vec<(Decision, Item)> = Vec::new();
         let mut ask = |all: &[Known], event: Option<&Event>| {
-            for known in all {
-                let one = decide(&[*known], &programs, event);
-                if one > decision {
-                    (decision, rule) = (one, apply::label(known.0));
+            for (item, state) in all {
+                let one = decide(&[(item, state)], &programs, event);
+                if one > Decision::Allow && !against.iter().any(|(d, i)| (*d, i) == (one, *item)) {
+                    against.push((one, (*item).clone()));
                 }
             }
         };
@@ -185,30 +196,29 @@ impl<'a> Moment<'a> {
             }
             states = form::go_on(&self.items, &states, [&Event { allowed: true, ..event.clone() }]);
         }
-        if decision > Decision::Allow {
-            let mut why = vec![format!("A rule of this project decides this ({}): {rule}", form::FILE)];
+        if let Some(mut decision) = against.iter().map(|(d, _)| *d).max() {
+            let deciding: Vec<&Item> = against.iter().filter(|(d, _)| *d == decision).map(|(_, i)| i).collect();
+            let mut why = vec![self.why(decision, &deciding)];
             why.extend(self.texts_on(&events));
-            // Codex goes on when it is told to ask.
-            let word = if decision == Decision::Ask && self.agent == Agent::Claude { "ask" } else { "deny" };
-            if decision == Decision::Ask && word == "deny" {
+            // Who hears only what is wrong also changes what was right (question 031). All rules were asked, so gal knows that the rest is.
+            if decision == Decision::Deny && deciding.iter().all(|i| i.on.as_ref().is_some_and(|on| on.contains_key("text"))) {
+                why.push("Change only this. Nothing else in it is against a rule.".into());
+            }
+            if decision == Decision::Ask && !self.agent.asks() {
+                decision = Decision::Deny;
                 why.push("A person has to do this, or change the configuration.".into());
             }
-            out.insert("permissionDecision".into(), json!(word));
-            out.insert("permissionDecisionReason".into(), json!(why.join("\n")));
-            if word == "deny" {
-                return self.keep(events.into_iter().filter(|e| !e.part).map(|e| Event { allowed: false, ..e }));
+            reply.decision = Some((decision, why.join("\n")));
+            if decision == Decision::Deny {
+                self.keep(events.into_iter().filter(|e| !e.part).map(|e| Event { allowed: false, ..e }))?;
+                return Ok(reply);
             }
         }
-        if input != self.call["tool_input"] {
-            if self.agent == Agent::Codex {
-                out.insert("permissionDecision".into(), json!("allow"));
-            }
-            out.insert("updatedInput".into(), input);
-        }
-        Ok(())
+        reply.input = Some(input).filter(|i| *i != self.call["tool_input"]);
+        Ok(reply)
     }
 
-    fn after(&self, out: &mut Map<String, Value>, whole: &mut Map<String, Value>) -> Result<(), String> {
+    fn after(&self) -> Result<Reply, String> {
         let old = self.said(&self.states, &[]);
         // A result can be long and private. It is kept only when an item asks for it.
         let asked = self.items.iter().flat_map(Item::patterns).any(|(_, p)| p.contains_key("result"));
@@ -245,13 +255,20 @@ impl<'a> Moment<'a> {
         let states = form::go_on(&self.items, &self.states, &now);
         let mut texts = self.texts_on(&events);
         texts.extend(self.said(&states, &now).into_iter().filter(|t| !old.contains(t)));
-        add(out, texts);
-        // Codex can't be stopped here. It is refused at its next action.
-        if self.agent == Agent::Claude && decide(&self.known(false, &states), &|n, e| self.program(n, &now, e), None) > Decision::Allow {
-            whole.insert("continue".into(), json!(false));
-            whole.insert("stopReason".into(), json!("The configuration of this project ends the work here."));
+        // Codex and OpenCode can't be stopped here. They are refused at their next action.
+        let ends = self.agent.stops() && decide(&self.known(false, &states), &|n, e| self.program(n, &now, e), None) > Decision::Allow;
+        Ok(Reply { text: joined(texts), stop: ends.then(|| "The configuration of this project ends the work here.".into()), ..Reply::default() })
+    }
+
+    /// Which rules decide. One that says what is wanted instead is told in its own words, by `texts_on`.
+    fn why(&self, decision: Decision, deciding: &[&Item]) -> String {
+        let says = |item: &Item| self.items.iter().any(|i| i.on == item.on && i.when == item.when && i.word().is_some_and(|(word, _)| word == "say"));
+        let names: Vec<String> = deciding.iter().filter(|i| decision == Decision::Ask || !says(i)).map(|i| apply::label(i)).collect();
+        match names.as_slice() {
+            [] => format!("This is against the rules of this project ({}):", form::FILE),
+            [one] => format!("A rule of this project decides this ({}): {one}", form::FILE),
+            more => format!("Rules of this project decide this ({}): {}", form::FILE, more.join("; ")),
         }
-        Ok(())
     }
 
     /// What the items say about this action.
@@ -271,28 +288,24 @@ impl<'a> Moment<'a> {
         let text = |key: &str| input[key].as_str().filter(|t| !t.is_empty());
         let by = if self.call["agent_id"].is_string() { "sub" } else { "model" };
         let event = |effect: &str, target: Option<String>| Event { by: by.into(), effect: Some(effect.into()), target, ..Event::default() };
-        if self.agent == Agent::Codex && tool == "apply_patch" {
-            let files = patched(text("command").unwrap_or_default());
+        if tool == "apply_patch" {
+            let patch = text("command").unwrap_or_default();
+            let files = patched(patch);
             let last = files.len().saturating_sub(1);
-            let each = files.iter().enumerate().map(|(n, f)| Event { part: n < last, ..event("write", Some(self.seen(f))) });
-            return Ok(if files.is_empty() { vec![event("write", None)] } else { each.collect() });
+            let each = files.iter().enumerate().map(|(n, (f, added))| Event { part: n < last, text: Some(added.clone()), ..event("write", Some(self.seen(f))) });
+            return Ok(if files.is_empty() { vec![Event { text: Some(patch.into()), ..event("write", None) }] } else { each.collect() });
         }
         let lower = tool.to_lowercase();
-        let effect = match tool {
-            "Read" => "read",
-            "Write" | "Edit" | "MultiEdit" | "NotebookEdit" => "write",
-            "Bash" | "PowerShell" | "Monitor" => "run",
-            "Grep" | "Glob" | "LS" => "search",
-            "WebFetch" => "connect",
-            "Skill" => "load",
-            _ => &lower,
-        };
+        let named = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).find(|e| self.agent.means(tool, e));
+        let effect = effect_of(tool).or(named).unwrap_or(&lower);
         let path = text("file_path").or(text("notebook_path")).or(text("path"));
+        let urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
         // What belongs to an action comes before it.
         let parts = match tool {
             _ if effect == "run" => self.in_line(text("command").unwrap_or_default()),
             "Grep" => self.below(Path::new(path.unwrap_or_default()), "read").into_iter().map(|f| ("read", f)).collect(),
-            _ => Vec::new(),
+            // The last one is the action itself.
+            _ => urls.iter().rev().skip(1).rev().map(|u| ("connect", host(u))).collect(),
         };
         // What comes once more says something new only after something else.
         let (mut seen, mut pairs, mut last) = (BTreeSet::new(), BTreeMap::new(), None);
@@ -303,13 +316,19 @@ impl<'a> Moment<'a> {
         });
         let mut all: Vec<Event> = new.map(|(effect, target)| Event { part: true, ..event(effect, target) }).collect();
         // Without a place that is certain, the event has none, and then each restriction that names one counts.
-        let target = match (path, text("url"), text("skill")) {
+        let target = match (path, text("url").or(urls.last().copied()), text("skill")) {
             _ if effect == "run" => text("command").map(|c| c.trim().into()),
             (Some(path), ..) => (!path.starts_with('~')).then(|| self.seen(path)),
             (_, Some(url), _) => host(url),
             (.., skill) => skill.map(place),
         };
         all.push(event(effect, target));
+        // What a command writes stands in the command, if it stands anywhere.
+        let parts = input["edits"].as_array().into_iter().flatten().filter_map(|e| e["new_string"].as_str()).collect::<Vec<_>>().join("\n");
+        let held = if effect == "run" { text("command") } else { text("content").or(text("new_string")).or(text("new_source")).or(Some(parts.as_str())) };
+        for e in all.iter_mut().filter(|e| matches!(e.effect.as_deref(), Some("write" | "run"))) {
+            e.text = held.map(String::from);
+        }
         Ok(all)
     }
 
@@ -457,13 +476,7 @@ impl<'a> Moment<'a> {
     fn keep(&self, events: impl Iterator<Item = Event>) -> Result<(), String> {
         let Some(log) = &self.log else { return Ok(()) };
         // In one write, so that what several programs add at once doesn't mix.
-        let lines: String = events.map(|e| form::step(&e)).collect();
-        let wrong = |e: std::io::Error| format!("{}: {}", log.display(), e.kind());
-        fs::create_dir_all(log.parent().unwrap_or(Path::new("/"))).map_err(wrong)?;
-        let mut open = fs::OpenOptions::new();
-        #[cfg(unix)]
-        std::os::unix::fs::OpenOptionsExt::mode(&mut open, 0o600);
-        open.create(true).append(true).open(log).and_then(|mut f| f.write_all(lines.as_bytes())).map_err(wrong)
+        add_to(log, &events.map(|e| form::step(&e)).collect::<String>())
     }
 
     /// What a program of the project says. It gets what happened as JSON. `memory` is ours, unless the project has its own.
@@ -477,7 +490,12 @@ impl<'a> Moment<'a> {
             history.extend(form::steps(fs::read_to_string(log).ok()?.get(..self.upto as usize)?).ok()?.0);
         }
         history.extend_from_slice(new);
-        let facts = json!({ "history": history, "event": event }).to_string();
+        // The text of the action itself is only here, and not in the history.
+        let mut now = json!(event);
+        if let Some(text) = event.and_then(|e| e.text.as_ref()) {
+            now["text"] = json!(text);
+        }
+        let facts = json!({ "history": history, "event": now }).to_string();
         self.start(name, &[], Some(facts), Duration::from_secs(10)).map(|text| json!(text.trim()))
     }
 
@@ -535,11 +553,8 @@ pub fn is_a_name(name: &str) -> bool {
     !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '-' || c == '_')
 }
 
-fn add(out: &mut Map<String, Value>, texts: Vec<String>) {
-    let text = texts.into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join("\n\n");
-    if !text.is_empty() {
-        out.insert("additionalContext".into(), json!(text));
-    }
+fn joined(texts: Vec<String>) -> Option<String> {
+    Some(texts.into_iter().filter(|t| !t.is_empty()).collect::<Vec<_>>().join("\n\n")).filter(|t| !t.is_empty())
 }
 
 /// The last part of a long text, from the start of a line. The newest notes stand at the end.
@@ -552,10 +567,19 @@ fn end_of(text: &str) -> String {
     }
 }
 
-/// The files that a patch of Codex touches.
-fn patched(patch: &str) -> Vec<String> {
+/// The files that a patch touches, as Codex writes one, each with what is added to it.
+fn patched(patch: &str) -> Vec<(String, String)> {
     let heads = ["*** Add File: ", "*** Update File: ", "*** Delete File: ", "*** Move to: "];
-    patch.lines().filter_map(|l| heads.iter().find_map(|h| l.trim_start().strip_prefix(h))).map(|f| f.trim().to_string()).collect()
+    let mut files: Vec<(String, String)> = Vec::new();
+    for line in patch.lines() {
+        if let Some(file) = heads.iter().find_map(|h| line.trim_start().strip_prefix(h)) {
+            files.push((file.trim().into(), String::new()));
+        } else if let (Some((_, text)), Some(added)) = (files.last_mut(), line.strip_prefix('+')) {
+            text.push_str(added);
+            text.push('\n');
+        }
+    }
+    files
 }
 
 /// A word of a command with the two folders that everybody knows.
@@ -638,9 +662,32 @@ fn steps_from(log: &Path, from: u64) -> Result<(Vec<Event>, u64), String> {
 }
 
 /// Where the lists of what happened lie: names of files and commands, readable for this person only.
-fn histories() -> Option<PathBuf> {
+pub(crate) fn histories() -> Option<PathBuf> {
     let state = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from).filter(|p| p.is_absolute());
     Some(state.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/state")))?.join("gal/history"))
+}
+
+/// What a tool of Claude Code does, in the words of the format. None for one that has no such word.
+pub(crate) fn effect_of(tool: &str) -> Option<&'static str> {
+    Some(match tool {
+        "Read" => "read",
+        "Write" | "Edit" | "MultiEdit" | "NotebookEdit" => "write",
+        "Bash" | "PowerShell" | "Monitor" => "run",
+        "Grep" | "Glob" | "LS" => "search",
+        "WebFetch" => "connect",
+        "Skill" => "load",
+        _ => return None,
+    })
+}
+
+/// Adds to a list that only this computer's own user can read.
+pub(crate) fn add_to(list: &Path, lines: &str) -> Result<(), String> {
+    let wrong = |e: std::io::Error| format!("{}: {}", list.display(), e.kind());
+    fs::create_dir_all(list.parent().unwrap_or(Path::new("/"))).map_err(wrong)?;
+    let mut open = fs::OpenOptions::new();
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut open, 0o600);
+    open.create(true).append(true).open(list).and_then(|mut f| f.write_all(lines.as_bytes())).map_err(wrong)
 }
 
 /// A list that nobody added to for thirty days goes, with what was known from it. The one of this session stays.

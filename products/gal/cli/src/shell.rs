@@ -123,13 +123,17 @@ const CHANGING: &[&str] = &[
     "PATH", "path", "status", "argv", "match", "MATCH", "pipestatus", "options", "functions", "aliases", "commands",
 ];
 /// What stands in a value with such a name is a command: `GIT_PAGER='rm a' git log`, and `git -c core.sshCommand=…`.
-const STARTS: &[&str] = &["command", "pager", "editor", "visual", "askpass", "helper", "fsmonitor", "textconv", "program", "driver", "external", "_diff", "git_ssh", "browser", "prompt_command", "bash_env", "ps0", "ps1", "ps4", "lessopen", "lessclose", "uploadpack", "receivepack", "filter", "gitproxy", "hook", ".update", ".cmd", ".clean", ".smudge", ".process"];
+const STARTS: &[&str] = &["command", "pager", "editor", "visual", "askpass", "helper", "fsmonitor", "textconv", "program", "driver", "external", "_diff", "git_ssh", "browser", "prompt_command", "bash_env", "ps0", "ps1", "ps4", "lessopen", "lessclose", "uploadpack", "receivepack", "filter", "gitproxy", "hook", ".update", "tocmd", "cccmd", "headercmd", "sendmailcmd", "smtpserver", ".cmd", ".clean", ".smudge", ".process"];
 /// These change every file that they name.
 const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shred", "unlink", "rmdir", "mkdir", "chmod", "chown", "chgrp", "trash", "sponge", "ex", "ed", "black", "isort", "rustfmt", "dos2unix", "gzip", "gunzip", "xz", "unxz", "bzip2", "bunzip2"];
 /// These change the last one.
 const CHANGE_LAST: &[&str] = &["cp", "install", "rsync"];
 const GIT_CHANGES: &[&str] = &["checkout", "restore", "rm", "mv", "clean"];
-const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path"];
+const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--attr-source", "--super-prefix", "--shallow-file"];
+const GIT_FLAGS: &[&str] = &[
+    "-p", "-P", "--paginate", "--no-pager", "--bare", "--no-replace-objects", "--no-optional-locks", "--no-lazy-fetch", "--no-advice", "--literal-pathspecs", "--glob-pathspecs", "--noglob-pathspecs", "--icase-pathspecs", "-h", "--help", "-v", "--version",
+    "--html-path", "--man-path", "--info-path", "--list-cmds",
+];
 const CURL_VALUES: &[&str] = &[
     "header", "data", "data-raw", "data-binary", "data-ascii", "data-urlencode", "json", "form", "form-string", "output", "output-dir", "user", "request", "cookie", "cookie-jar", "referer", "max-time", "connect-timeout", "retry", "retry-delay",
     "retry-max-time", "write-out", "upload-file", "cacert", "cert", "key", "range", "limit-rate", "user-agent", "max-redirs", "dump-header", "url", "oauth2-bearer", "ciphers", "interface", "stderr", "trace", "trace-ascii",
@@ -214,10 +218,12 @@ fn places_of(line: &str, name: &str) -> usize {
 /// In one shell `((a b))` calculates, and in another one it starts `a`. Only in a calculation, a sign stands between two words.
 fn is_sum(text: &str) -> bool {
     let part = |c: Option<char>| c.is_some_and(|c| c.is_alphanumeric() || "_$)(".contains(c));
+    // `-f` and `../a` begin a new word of a command. A calculation has `- 1`, and hardly ever `a -f`.
+    let begins = |w: &str| part(w.chars().next()) || w.starts_with('.') || w.starts_with(['-', '/']) && w[1..].starts_with(char::is_alphabetic);
     let words: Vec<&str> = text.split_whitespace().collect();
     // In `((A=1 && $B))`, nobody knows whether `$B` is a number or a command.
     let alone = text.split([';', '&', '|', ',', '\n']).map(|p| p.trim_matches([' ', '"', '\'', '!', '(', ')'])).any(|p| p.starts_with('$') && p[1..].chars().all(|c| part(Some(c)) || "{}".contains(c)));
-    !alone && !words.windows(2).any(|w| part(w[0].chars().last()) && part(w[1].chars().next())) && text.contains(|c: char| "+-*/%<>=!&|^~?:".contains(c))
+    !alone && !words.windows(2).any(|w| part(w[0].chars().last()) && begins(w[1])) && text.contains(|c: char| "+-*/%<>=!&|^~?:".contains(c))
 }
 
 /// The parts of a program that name a file which it may change: all if it changes any, but not those that only read.
@@ -242,7 +248,7 @@ fn started(setting: &str) -> Option<String> {
     let more = name.ends_with('+');
     let name = name.trim_end_matches('+').to_ascii_lowercase();
     // With `+=`, nobody knows what stands before it. `GIT_CONFIG_VALUE_0` is the value of any setting.
-    if name.starts_with("git_config_") && ["parameters", "key_", "value_"].iter().any(|s| name["git_config_".len()..].starts_with(s)) {
+    if name == "git_allow_protocol" || name.starts_with("git_config_") && ["parameters", "key_", "value_"].iter().any(|s| name["git_config_".len()..].starts_with(s)) {
         return Some(UNKNOWN.into());
     }
     // `A[2]` is a place in `A`, but in `difftool.a[.cmd` the sign is a part of the name.
@@ -380,6 +386,20 @@ impl Single {
         (self.head() == "git" && n < self.words.len()).then_some(n)
     }
 
+    /// Where it has an option before its command that we don't know. Then nobody knows which word its command is.
+    fn git_odd(&self) -> Option<usize> {
+        let own = self.words.get(1..self.git().unwrap_or(self.words.len())).filter(|_| self.head() == "git")?;
+        let mut value = false;
+        own.iter().position(|w| {
+            if std::mem::take(&mut value) {
+                return false;
+            }
+            value = GIT_VALUES.contains(&w.as_str());
+            let name = w.split('=').next().unwrap_or_default();
+            !value && !GIT_FLAGS.contains(&name) && !(w.starts_with("--") && GIT_VALUES.contains(&name))
+        }).map(|n| n + 1)
+    }
+
     fn git_does(&self) -> &str {
         self.git().map_or("", |n| &self.words[n])
     }
@@ -410,7 +430,11 @@ impl Single {
         };
         let given = self.words.iter().any(|w| script(w).is_some());
         let files = self.words.windows(2).filter(|w| !w[1].is_empty() && !is_option(&w[1]) && script(&w[0]) != Some(true)).map(|w| w[1].clone());
-        files.skip(usize::from(!given)).collect()
+        let mut files: Vec<String> = files.collect();
+        // In `sed -i $A a`, the first word can be several, and then the others are files.
+        let first = (!given && !files.is_empty()).then(|| files.remove(0));
+        files.extend(first.filter(|w| w.starts_with('$')).map(|_| UNKNOWN.into()));
+        files
     }
 
     /// The words that can name a file or a folder which this command changes.
@@ -1255,7 +1279,8 @@ impl Line {
             }
         }
         // Behind a program that nobody knows, only the name of one that we know shows that a command starts there.
-        if starts.len() == 1 && !one.is_quiet() && !is_known(one.head()) {
+        let guessed = starts.len() == 1 && !one.is_quiet() && !is_known(one.head());
+        if guessed {
             starts.extend((1..one.words.len().saturating_sub(1)).find(|n| is_known(name(&one.words[*n]))));
             // `tmux new -d 'git push'`, but not `--title "it's done"`
             let command = |w: &str| Some(read(w)).is_some_and(|l| !l.lost || l.commands.iter().any(|o| is_known(o.head())));
@@ -1265,6 +1290,10 @@ impl Line {
             let mut this = one.clone();
             if at > 0 {
                 this = Single { words: one.words[at..].to_vec(), into: Vec::new(), values: Vec::new(), folders: folders.clone(), ..this };
+                // `gitleaks git --staged` isn't git, and git has no such option.
+                while let Some(odd) = this.git_odd().filter(|_| guessed) {
+                    this.words.remove(odd);
+                }
                 if this.words[0].contains(|c: char| c.is_ascii_uppercase()) {
                     self.start(this, deep + 1);
                     continue;
@@ -1356,9 +1385,14 @@ impl Line {
                 }
             }
             // `git -c alias.p=push p`, and `git clone 'ext::sh -c a'`, but not `git log -S Context::new`
-            "git" if words.iter().map(|w| w.to_lowercase()).any(|w| w.contains("alias.") || w.starts_with("protocol.") || w.match_indices("ext::").any(|(at, _)| !w[..at].ends_with(|c: char| c.is_alphanumeric() || c == '_'))) => self.lost = true,
+            "git" if one.git_odd().is_some() || words.iter().map(|w| w.to_lowercase()).any(|w| w.contains("alias.") || (w.contains("protocol.") && w.contains("allow")) || w.contains("insteadof") || w.match_indices("ext::").any(|(at, _)| !w[..at].ends_with(|c: char| c.is_alphanumeric() || c == '_') || w[..at].rsplit(' ').next().is_some_and(|p| p.contains('$')))) => self.lost = true,
             // `git -c core.pager='rm a' log`, `--upload-pack='rm a'` and `git config core.editor`
             "git" if ["config", "bisect", "filter-branch"].contains(&one.git_does()) && words.iter().any(|w| STARTS.iter().any(|s| w.to_lowercase().ends_with(s)) || w == "run" || w.contains("filter")) => self.lost = true,
+            // It takes its options in any case, cut short, and with one dash.
+            "git" if one.git_does() == "send-email" && words.iter().filter(|w| w.starts_with('-')).any(|w| {
+                let name = w.trim_start_matches('-').split('=').next().unwrap_or_default().to_lowercase();
+                name.len() > 2 && ["to-cmd", "cc-cmd", "header-cmd", "sendmail-cmd", "smtp-server"].iter().any(|n| n.starts_with(&name))
+            }) => self.lost = true,
             "git" if one.git_does() == "submodule" => {
                 let text = words.iter().skip_while(|w| *w != "foreach").skip(1).filter(|w| !is_option(w)).cloned().collect::<Vec<_>>().join(" ");
                 self.read(&text, deep + 1, one.scope, None);
@@ -1371,8 +1405,9 @@ impl Line {
                     "grep" => "O",
                     _ => "",
                 };
-                let starts = |w: &str| w.len() > 2 && ["--upload-pack", "--receive-pack", "--exec", "--extcmd", "--open-files-in-pager", "--sendmail-cmd", "--to-cmd", "--cc-cmd", "--header-cmd"].iter().any(|n| n.starts_with(w)) || short != "O" && value(w, short).is_some_and(|(_, rest)| rest.is_empty());
-                let joined = words.iter().filter_map(|w| started(w).or_else(|| value(w, short).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.to_string())).or_else(|| w.split_once('=').filter(|(n, _)| starts(n)).map(|(_, v)| v.into())));
+                let starts = |w: &str| w.len() > 2 && ["--upload-pack", "--receive-pack", "--exec", "--extcmd", "--open-files-in-pager"].iter().any(|n| n.starts_with(w)) || short != "O" && value(w, short).is_some_and(|(_, rest)| rest.is_empty());
+                // One word can be read in several ways, as `-O'A=1 rm a'`. All of them count.
+                let joined = words.iter().flat_map(|w| [started(w), value(w, short).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.to_string()), w.split_once('=').filter(|(n, _)| starts(n)).map(|(_, v)| v.into())]).flatten();
                 let all: Vec<String> = joined.chain(one.after(starts).into_iter().map(String::from)).collect();
                 let inner = self.scope(one.scope);
                 all.iter().for_each(|w| self.read(w, deep + 1, inner, None));
@@ -1508,27 +1543,27 @@ mod tests {
     fn question_026_a_command_behind_others_is_seen() {
         for line in [
             "timeout 5 git push", "env -i C=2 git push", "A=1 sudo -n git push", "sudo -u root git push", "/usr/bin/sudo git push", "sudo env -u X nice -n 10 git push", "flock /tmp/a git push", "env -S 'git push'", "su me -c 'ls; git push'",
-            "git -C app push", "git -c a=b -c c=d -C app --no-pager push", "cat <<EOF\n$(git push)\nEOF", "cat <<EOF | sh\ngit push\nEOF", "sudo bash <<'EOF'\ngit push\nEOF", "bash <<< 'git push'", "echo 'git push' | sh",
+            "git -C app push", "launch git --new push", "launch git --attr-source HEAD push", "git --attr-source HEAD push", "git --attr-source=HEAD push", "git --namespace a -c b=c push", "git --no-optional-locks -P push", "git -c a=b -c c=d -C app --no-pager push", "cat <<EOF\n$(git push)\nEOF", "cat <<EOF | sh\ngit push\nEOF", "sudo bash <<'EOF'\ngit push\nEOF", "bash <<< 'git push'", "echo 'git push' | sh",
             "echo $((1<<2))\ngit push\n2\n", "((1<<2))\ngit push\n2\n", "echo $(( (1)<<2 ))\ngit push\n2\n", "cat <<\"E F\"\nE F\ngit push\nE\n", "cat <<EOF\n EOF\nEOF\ngit push", "cat <<EOF\na \\\nEOF\nEOF\ngit push", "cat <<-EOF\n\tEOF\ngit push",
             "echo $'\\''; git push; echo $'\\''", "time -p git push", "sudo -n -u a -g b -p c -h d git push", "timeout -s KILL 5 git push", "{ echo git push; } | sh", "echo git push | sh -o errexit", "xargs git <<EOF\npush\nEOF", "echo a; echo push | xargs git", "trap 'git push' EXIT",
             "function f { git push; }; f", "echo \"echo git push\" | sh | sh", "/usr/bin/git push", "echo `echo \\`git push\\``", "diff <(git push) a", "git submodule foreach 'git push'", "find . -name a -exec git push \\;", "echo push | xargs git",
         ] {
             assert!(read(line).commands.iter().flat_map(Single::texts).any(|t| t.starts_with("git push")), "{line}: {:?}", texts(line));
         }
-        for line in ["echo 'rm a' | { true; sh \"$A\"; }", "sh b <<< 'rm a'", "echo 'rm a' | . b", "env GIT_PAGER='rm a' git log", "export GIT_EXTERNAL_DIFF='rm a'; git diff", "GIT_SSH='rm a' git fetch", "git rebase -x'rm a' b", "git rebase -ix 'rm a' b", "git rebase --exe 'rm a' b", "git fetch --upload-pa='rm a' b", "git rebase --e 'rm a' b", "git clone -u 'rm a' b", "git clone -u'rm a' b", "git difftool -x 'rm a' b", "git difftool --extcmd='rm a' b", "git difftool --extc 'rm a'", "git grep -O'rm a' b", "git grep --open='rm a' b", "git send-email --to-cmd='rm a' b", "git -c 'difftool.a[.cmd=rm a' difftool", "A[1]=2 GIT_PAGER='rm a' git log", "PS4='$(rm a)' sh -x b", "LESSOPEN='|rm a' less b", "git -c core.gitProxy='rm a' fetch b"] {
+        for line in ["echo 'rm a' | { true; sh \"$A\"; }", "sh b <<< 'rm a'", "echo 'rm a' | . b", "env GIT_PAGER='rm a' git log", "export GIT_EXTERNAL_DIFF='rm a'; git diff", "GIT_SSH='rm a' git fetch", "git rebase -x'rm a' b", "git rebase -ix 'rm a' b", "git rebase --exe 'rm a' b", "git fetch --upload-pa='rm a' b", "git rebase --e 'rm a' b", "git clone -u 'rm a' b", "git clone -u'rm a' b", "git difftool -x 'rm a' b", "git difftool --extcmd='rm a' b", "git difftool --extc 'rm a'", "git grep -O'rm a' b", "git grep --open='rm a' b", "git grep -O'rm a; PAGER=x' b", "git difftool -x'rm a; EDITOR=x' b", "git rebase -x'rm a; PAGER=x' b", "git -c sendemail.toCmd='rm a' send-email b", "git -c 'difftool.a[.cmd=rm a' difftool", "A[1]=2 GIT_PAGER='rm a' git log", "PS4='$(rm a)' sh -x b", "LESSOPEN='|rm a' less b", "git -c core.gitProxy='rm a' fetch b"] {
             assert!(texts(line).iter().any(|t| t == "rm a"), "{line}: {:?}", texts(line));
         }
         // What isn't understood is no command that nobody noticed.
         for line in [
             &("$(".repeat(20) + "git push"), &"sudo ".repeat(100), &"{a,b}".repeat(9), "$A push", "`echo git` push", "gi? push", "$'g\\x69t' push", "echo 'a", "echo $(a", "cat <<EOF\ngit push", "alias a='git push'\na", "echo $[1<<2]", "A[1<<2]=3\nls\n2]=3", "ls a(b|c)", "ls (a|b)",
             "printf 'git %s' push | sh", "echo 'g\\0151t push' | sh", "printf '\\147it push' | sh -s", "CDPATH=a; cd b", "CDPATH=a cd b && c", "git -c alias.a=push a", "git config Alias.a push; git a",
-            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "base64 -d a | sh //dev/stdin", "cd /dev; rev a | sh stdin", "rev a | sh /proc/self/fd/0", "rev a | sh \"$A\"", "rev a | sh b", "rev a | . b", "GIT_PAGER+='rm a' git log", "GIT_CONFIG_VALUE_0='rm a' git log", "git clone 'ext::sh -c a'", "git -c url.ext::sh.insteadof=a fetch a", "git remote add a 'EXT::sh -c b'", "git submodule add 'ext::sh -c b'", "git -c protocol.ext.allow=always submodule update", ". ./b; $A push; sh c", "`echo git` push; . ./b", "sh \"$A\"; echo 'a", "crontab a; echo b | sh \"$A\"", "echo b; . c; crontab a", "git config uploadpack.packObjectsHook a", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
+            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "base64 -d a | sh //dev/stdin", "cd /dev; rev a | sh stdin", "rev a | sh /proc/self/fd/0", "rev a | sh \"$A\"", "rev a | sh b", "rev a | . b", "GIT_PAGER+='rm a' git log", "GIT_CONFIG_VALUE_0='rm a' git log", "git clone 'ext::sh -c a'", "git -c url.ext::sh.insteadof=a fetch a", "git remote add a 'EXT::sh -c b'", "git submodule add 'ext::sh -c b'", "git -c protocol.ext.allow=always submodule update", ". ./b; $A push; sh c", "git --config-env=core.pager=A log", "git --config-env alias.p=A p", "git --new-option push", "git --new-option a push", "GIT_ALLOW_PROTOCOL=ext git fetch a", "export GIT_ALLOW_PROTOCOL=ext; git fetch a", "git -c url.a.insteadOf=b fetch b", "git send-email --to-cmd='rm a' b", "git send-email -To-Cmd='rm a' b", "git send-email --smtp-serv /bin/a b", "git config sendemail.toCmd a", "`echo git` push; . ./b", "sh \"$A\"; echo 'a", "crontab a; echo b | sh \"$A\"", "echo b; . c; crontab a", "git config uploadpack.packObjectsHook a", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
             "while true { git push; break }", "coproc A { git push; }", "at now <<< 'git push'", "crontab a", "parallel git ::: push",
-            "((a); b)", "((git push))", "((git -f push))", "((deploy))", "echo \"${A:-it's}\"", "eval \"$A\"", "sh -c \"$A\"", "declare $A=b", "HOME=a; ls ~", "echo \u{F8F0}", "{ echo -n 'git '; echo push; } | sh",
+            "((a); b)", "git push --repo=ext::a", "git clone \"$A\"ext::sh", "((git push))", "((git -f push))", "((deploy))", "((to$(b) -f ../a))", "((to$(b) -f /a))", "echo \"${A:-it's}\"", "eval \"$A\"", "sh -c \"$A\"", "declare $A=b", "HOME=a; ls ~", "echo \u{F8F0}", "{ echo -n 'git '; echo push; } | sh",
         ] {
             assert!(read(line).lost, "{line}: {:?}", texts(line));
         }
-        for line in ["echo \"it's\"; sh \"$A\"", "git log -S Context::new", "git commit -m 'Text::a in b'", "git grep -O a", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
+        for line in ["echo \"it's\"; sh \"$A\"", "git log -S Context::new", "gitleaks git --staged --no-banner .", "git add a/PROTOCOL.md", "git send-email --to a@b.c d", "git --no-pager log", "git --git-dir=a --work-tree=b status", "git commit -m 'Text::a in b'", "git grep -O a", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
             assert!(!read(line).lost, "{line}");
         }
     }
@@ -1613,6 +1648,9 @@ mod tests {
             ("sed -i s/x/y/ a", vec!["a"]),
             ("sed -i '' 's/$A/y/' a", vec!["a"]),
             ("sed -i -e s/x/y/ -e s/y/z/ a", vec!["a"]),
+            ("sed -i $(b) a", vec!["a", "$_"]),
+            ("perl -pi $A a", vec!["a", "$_"]),
+            ("sed -i \"s/$A/y/\" a", vec!["a"]),
             ("sed --in-place s/x/y/ a", vec!["a"]),
             ("perl -pi -e s/x/y/ a", vec!["a"]),
             ("sed -n 1,2p $A", vec![]),

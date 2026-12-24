@@ -1,6 +1,6 @@
-//! What a company switched off on this computer. Then the agent leaves out a project's rules or programs, and says nothing about it (question 026).
+//! What a company, or in Gemini CLI a person, switched off on this computer. Then the agent leaves out a project's rules or programs, and says nothing about it (question 026).
 
-use crate::apply::Agent;
+use crate::agent::{Agent, GEMINI};
 use serde_json::Value;
 use std::fs;
 use std::path::PathBuf;
@@ -24,7 +24,19 @@ fn folder(agent: Agent) -> PathBuf {
         Agent::Claude if cfg!(target_os = "macos") => "/Library/Application Support/ClaudeCode",
         Agent::Claude if cfg!(windows) => r"C:\Program Files\ClaudeCode",
         Agent::Claude => "/etc/claude-code",
+        Agent::Gemini if cfg!(target_os = "macos") => "/Library/Application Support/GeminiCli",
+        Agent::Gemini if cfg!(windows) => r"C:\ProgramData\gemini-cli",
+        Agent::Gemini => "/etc/gemini-cli",
+        // It has no such switch for a project's plugins.
+        Agent::OpenCode => "",
     })
+}
+
+/// The files with a company's settings for Claude Code, which may not be there.
+pub fn files() -> Vec<PathBuf> {
+    let folder = folder(Agent::Claude);
+    let more = fs::read_dir(folder.join("managed-settings.d")).into_iter().flatten().flatten().map(|f| f.path());
+    more.chain([folder.join("managed-settings.json")]).collect()
 }
 
 pub fn ignores(agent: Agent) -> Ignores {
@@ -33,8 +45,15 @@ pub fn ignores(agent: Agent) -> Ignores {
         let on = fs::read_to_string(folder.join("requirements.toml")).ok().and_then(|t| t.parse::<toml_edit::DocumentMut>().ok());
         return Ignores { rules: false, hooks: on.is_some_and(|t| t.get("allow_managed_hooks_only").and_then(|v| v.as_bool()) == Some(true)) };
     }
-    let more = fs::read_dir(folder.join("managed-settings.d")).into_iter().flatten().flatten().map(|f| f.path());
-    let all: Vec<Value> = more.chain([folder.join("managed-settings.json")]).filter_map(|f| serde_json::from_str(&fs::read_to_string(f).ok()?).ok()).collect();
+    if agent == Agent::Gemini {
+        let own = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(GEMINI));
+        let off = |f: PathBuf| fs::read_to_string(f).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).is_some_and(|v| v["hooksConfig"]["enabled"] == false || v["hooksConfig"]["disabled"].to_string().contains("gal follow"));
+        return Ignores { rules: false, hooks: [Some(folder.join("settings.json")), own].into_iter().flatten().any(off) };
+    }
+    if agent == Agent::OpenCode {
+        return Ignores::default();
+    }
+    let all: Vec<Value> = files().into_iter().filter_map(|f| serde_json::from_str(&fs::read_to_string(f).ok()?).ok()).collect();
     let on = |key: &str| all.iter().any(|v| v[key] == true);
     Ignores { rules: on("allowManagedPermissionRulesOnly"), hooks: on("allowManagedHooksOnly") || on("disableAllHooks") }
 }

@@ -70,15 +70,19 @@ fn it_says_what_the_study_says() {
 }
 
 /// The same rules as a program in Lean, about which it is proved that one refusal is enough, that no item loosens another, that their order doesn't matter, and that
-/// an unknown word never loosens anything (question 026). These cases have actions of several parts, and Lean worked the answers out.
+/// an unknown word never loosens anything (question 026). Lean worked the answers out. Half of these cases have actions of several parts, and half have rules
+/// about the text of an action.
 #[test]
 fn it_says_what_the_proved_program_says() {
-    let all: Value = serde_json::from_str(include_str!("data/form-parts.json")).unwrap();
-    assert_eq!(list(&all["cases"]).len(), 1000);
-    for (n, case) in list(&all["cases"]).iter().enumerate() {
+    let read = |file: &str| list(&serde_json::from_str::<Value>(file).unwrap()["cases"]).clone();
+    let all = [read(include_str!("data/form-parts.json")), read(include_str!("data/form-text.json"))].concat();
+    assert_eq!(all.len(), 2000);
+    for (n, case) in all.iter().enumerate() {
         let items: Vec<Item> = list(&case["items"]).iter().map(item).collect();
         let history: Vec<Event> = list(&case["history"]).iter().map(event).collect();
-        let now = event(&case["event"]);
+        let mut now = event(&case["event"]);
+        // It isn't kept in the history, so it isn't read from there either.
+        now.text = case["event"]["text"].as_str().map(String::from);
         let (states, programs) = (states(&items, &history), programs(&history));
         let (on, before) = halves(&items, &states);
         for (known, wanted) in items.iter().zip(&states).zip(list(&case["applies"])) {
@@ -126,7 +130,7 @@ fn it_changes_texts_and_names_places_alike() {
 }
 
 fn some_step(target: &str) -> Event {
-    Event { by: "model".into(), effect: Some("run".into()), target: Some(target.into()), result: Some(target.into()), allowed: true, part: false }
+    Event { by: "model".into(), effect: Some("run".into()), target: Some(target.into()), result: Some(target.into()), allowed: true, text: None, part: false }
 }
 
 /// Whatever a command holds, it stays a text: for the small reader of steps, and for the one of the whole format.

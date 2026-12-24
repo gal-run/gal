@@ -32,7 +32,7 @@ decide = "deny"
 gal apply
 ```
 
-Now both agents know the first, and neither can read the folder `secrets` with its own tools. [What else you can write](format.md), and [what happens to your files](apply.md).
+Now your agents know the first, and none of them can read the folder `secrets` with its own tools. [What else you can write](format.md), and [what happens to your files](apply.md).
 
 ## What to write
 

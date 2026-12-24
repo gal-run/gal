@@ -1,23 +1,97 @@
-//! Tool servers for Codex. A project lists them in `.mcp.json`, which Claude Code reads and Codex doesn't (questions 004 and 024).
+//! Tool servers for the agents that don't read `.mcp.json`, where a project lists them and Claude Code finds them (questions 004 and 024).
 
+use crate::agent::Agent;
 use crate::report::json;
 use serde_json::{json, Map, Value};
 use std::path::Path;
 
 pub const FILE: &str = ".mcp.json";
 
-/// Each server with what Codex's settings say about it, or why they can't.
+/// Each server with what the agent's settings say about it, or why they can't.
 pub type Servers = Vec<(String, Result<Value, String>)>;
 
 /// The servers of the project. A file that can't be read stops everything, because a server that is silently missing looks like one that was taken out.
-pub fn of(root: &Path) -> Result<Servers, String> {
+pub fn of(root: &Path, agent: Agent) -> Result<Servers, String> {
     let text = match std::fs::read_to_string(root.join(FILE)) {
         Ok(text) => text,
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => return Ok(Vec::new()),
         Err(e) => return Err(format!("{FILE} can't be read: {}", e.kind())),
     };
     let all = json(&text).map_err(|why| format!("{FILE} can't be read: {why}"))?;
-    Ok(all["mcpServers"].as_object().into_iter().flatten().map(|(name, server)| (name.clone(), codex(name, server))).collect())
+    Ok(all["mcpServers"].as_object().into_iter().flatten().map(|(name, server)| (name.clone(), given(agent, name, server))).collect())
+}
+
+fn given(agent: Agent, name: &str, server: &Value) -> Result<Value, String> {
+    match agent {
+        // It reads the list itself.
+        Agent::Claude => Ok(Value::Null),
+        Agent::Codex => codex(name, server),
+        Agent::Gemini | Agent::OpenCode => filled(agent, server),
+    }
+}
+
+/// For the two agents that put variables in themselves, each in its own way.
+fn filled(agent: Agent, server: &Value) -> Result<Value, String> {
+    let open = agent == Agent::OpenCode;
+    let word = |text: &str| -> Result<Value, String> {
+        let mut out = String::new();
+        let mut rest = text;
+        while let Some((before, after)) = rest.split_once('$') {
+            let name = after.strip_prefix('{').and_then(|a| a.split_once('}')).filter(|(name, _)| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'));
+            let (name, after) = name.ok_or(format!("{} would read {} in another way than Claude Code", agent.name(), json!(text)))?;
+            out += &if open { format!("{before}{{env:{name}}}") } else { format!("{before}${{{name}}}") };
+            rest = after;
+        }
+        Ok(json!(out + rest))
+    };
+    let words = |value: &Value| value.as_array().into_iter().flatten().filter_map(Value::as_str).map(word).collect::<Result<Vec<_>, _>>();
+    let named = |key: &str| -> Result<Map<String, Value>, String> {
+        let all = server[key].as_object().into_iter().flatten().filter_map(|(k, v)| Some((k, v.as_str()?)));
+        all.map(|(k, v)| {
+            // What comes from a variable is no key that stands in the file.
+            let fixed = v.split("${").enumerate().map(|(n, part)| if n == 0 { part } else { part.split_once('}').map_or("", |(_, after)| after) }).collect::<String>();
+            if v.contains("${") { no_key("", &fixed)? } else { no_key(k, v)? }
+            Ok((k.clone(), word(v)?))
+        }).collect()
+    };
+    let kind = server["type"].as_str().unwrap_or(if server["url"].is_string() { "http" } else { "stdio" });
+    let mut out = Map::new();
+    match (kind, server["command"].as_str(), server["url"].as_str()) {
+        ("stdio", Some(command), _) => {
+            keys_in(&server["args"])?;
+            let (command, args, env) = (word(command)?, words(&server["args"])?, named("env")?);
+            if open {
+                out.extend([("type".into(), json!("local")), ("command".into(), [command].into_iter().chain(args).collect())]);
+            } else {
+                out.insert("command".into(), command);
+                out.extend((!args.is_empty()).then(|| ("args".into(), json!(args))));
+            }
+            out.extend((!env.is_empty()).then(|| (if open { "environment" } else { "env" }.into(), env.into())));
+        }
+        ("http" | "streamable-http" | "sse", _, Some(url)) => {
+            no_key("", url)?;
+            let (url, headers) = (word(url)?, named("headers")?);
+            if open {
+                out.insert("type".into(), json!("remote"));
+            }
+            out.insert(if open || kind == "sse" { "url" } else { "httpUrl" }.into(), url);
+            out.extend((!headers.is_empty()).then(|| ("headers".into(), headers.into())));
+        }
+        _ => return Err(format!("{} has no servers of the type {kind}", agent.name())),
+    }
+    Ok(out.into())
+}
+
+/// Does a word of a command hold a key: `--token x`, `--token=x`, `-e TOKEN=x`, `--header "Authorization: x"`?
+fn keys_in(args: &Value) -> Result<(), String> {
+    let mut before = "";
+    for arg in args.as_array().into_iter().flatten().filter_map(Value::as_str).flat_map(str::split_whitespace) {
+        if !arg.starts_with('-') { no_key(before, arg)? }
+        if let Some((name, _)) = arg.split_once(['=', ':']) { no_key(name, arg)? }
+        no_key("", arg)?;
+        before = arg;
+    }
+    Ok(())
 }
 
 /// `${NAME}` alone: a value that the computer has to have.
@@ -41,7 +115,7 @@ fn secret(name: &str) -> bool {
 }
 
 /// A key belongs into no second file.
-fn no_key(name: &str, value: &str) -> Result<(), String> {
+pub(crate) fn no_key(name: &str, value: &str) -> Result<(), String> {
     let why = format!("{} looks like a key that stands in {FILE}, and gal doesn't copy a key. Write ${{NAME}} there, with the key in a variable of this name", if name.is_empty() { "a word" } else { name });
     if value.contains("://") { address(value)? }
     // Some keys say what they are.
@@ -62,14 +136,7 @@ fn codex(name: &str, server: &Value) -> Result<Value, String> {
         "stdio" if server["command"].is_string() => {
             out.insert("command".into(), plain(&server["command"])?);
             if let Some(args) = server.get("args") {
-                // `--token x`, `--token=x`, `-e TOKEN=x` and `--header "Authorization: x"`
-                let mut before = "";
-                for arg in args.as_array().into_iter().flatten().filter_map(Value::as_str).flat_map(str::split_whitespace) {
-                    if !arg.starts_with('-') { no_key(before, arg)? }
-                    if let Some((name, _)) = arg.split_once(['=', ':']) { no_key(name, arg)? }
-                    no_key("", arg)?;
-                    before = arg;
-                }
+                keys_in(args)?;
                 out.insert("args".into(), plain(args)?);
             }
             let (from, fixed): (Vec<_>, Vec<_>) = object("env").partition(|(k, v)| variable(v) == Some(k.as_str()));

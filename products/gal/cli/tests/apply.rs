@@ -9,6 +9,16 @@ use std::path::PathBuf;
 use std::process::{Command, Output, Stdio};
 use tempfile::TempDir;
 
+/// Writes a program from another process. If this one had it open while another test starts something, that would keep it open, and nobody could start it.
+fn write_program(path: &std::path::Path, text: &str) {
+    if cfg!(not(unix)) {
+        return fs::write(path, text).unwrap();
+    }
+    let mut to = Command::new("/bin/sh").args(["-c", "cat > \"$0\" && chmod 755 \"$0\""]).arg(path).stdin(Stdio::piped()).spawn().unwrap();
+    to.stdin.take().unwrap().write_all(text.as_bytes()).unwrap();
+    assert!(to.wait().unwrap().success());
+}
+
 const FILE: &str = ".agents/rules.gal";
 const SETTINGS: &str = "{\n    \"model\": \"opus\",\n    \"permissions\": {\n        \"deny\": [\n            \"Read(./.env)\"\n        ]\n    },\n    \"hooks\": {\n        \"PreToolUse\": [\n            {\n                \"hooks\": [\n                    {\n                        \"type\": \"command\",\n                        \"command\": \"mine\"\n                    }\n                ]\n            }\n        ]\n    }\n}\n";
 const CONFIG: &str = "# My own words.\nmodel = \"gpt-6.3-astra\"   # the good one\n\n[features]\n# keep this\nweb = true\n";
@@ -60,9 +70,8 @@ impl Project {
 
     fn program(&self, name: &str, does: &str) {
         let name = format!(".agents/programs/{name}");
-        self.put(&name, &format!("#!/bin/sh\n{does}\n"));
-        #[cfg(unix)]
-        fs::set_permissions(self.root.join(name), std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        self.put(&name, "");
+        write_program(&self.root.join(name), &format!("#!/bin/sh\n{does}\n"));
     }
 
     fn read(&self, name: &str) -> String {
@@ -688,7 +697,7 @@ fn rules_that_a_company_switched_off_dont_arrive() {
     assert_eq!(says(&p), "yes");
     p.put("../home/managed/managed-settings.json", "{\"allowManagedPermissionRulesOnly\": true}");
     assert_eq!(says(&p), "no");
-    assert!(p.apply(&[]).contains("your company's settings on this computer switch off a project's permission rules"));
+    assert!(p.apply(&[]).contains("the settings on this computer switch off a project's permission rules"));
     // Where gal is started anyway, it carries them too.
     p.put(FILE, &format!("{rule}[[control]]\non = {{ effect = \"load\" }}\nreplace = [\"a\", \"b\"]\n\n[[control]]\nevents = 9\non = {{ effect = \"run\" }}\ndecide = \"deny\"\n\n[end]\n"));
     p.apply(&[]);
@@ -861,4 +870,276 @@ fn a_changed_record_is_noticed() {
     assert_eq!(says(&p), "no");
     p.apply(&[]);
     assert_eq!(says(&p), "yes");
+}
+
+/// `text` is what the action itself holds: what it writes, or the command.
+#[test]
+fn a_control_can_look_at_what_is_about_to_be_written() {
+    let p = Project::new(
+        "[[control]]\non = { effect = \"write\", target = \"src/*\", text = '\\bvar\\b' }\ndecide = \"deny\"\nsay = \"Use const.\"\n\n[[control]]\non = { effect = \"write\", target = \"src/*\", text = \"'\" }\ndecide = \"deny\"\nsay = \"Use double quotes.\"\n\n[[control]]\non = { effect = \"run\", text = 'npm (i|install)\\b' }\ndecide = \"deny\"\nsay = \"Use pnpm.\"\n\n[end]\n",
+    );
+    let write = |file: &str, text: &str| json!({ "file_path": file, "content": text });
+    let word = |agent: &str, tool: &str, input: Value| p.does(agent, tool, input);
+    assert_eq!(word("claude", "Write", write("src/a.js", "const a = 1")), "nothing");
+    assert_eq!(word("claude", "Write", write("docs/a.js", "var a = 1")), "nothing", "another place");
+    assert_eq!(word("claude", "Edit", json!({ "file_path": "src/a.js", "old_string": "var a", "new_string": "const a" })), "nothing", "what goes away isn't written");
+    assert_eq!(word("claude", "Edit", json!({ "file_path": "src/a.js", "old_string": "a", "new_string": "var a" })), "deny");
+    assert_eq!(word("claude", "Bash", run("cd web && npm install left-pad")), "deny");
+    let patch = |file: &str, line: &str| json!({ "command": format!("*** Begin Patch\n*** Update File: {file}\n@@\n-var old = 1\n{line}\n*** End Patch\n") });
+    assert_eq!(word("codex", "apply_patch", patch("src/a.js", "+const a = 1")), "nothing");
+    assert_eq!(word("codex", "apply_patch", patch("src/a.js", "+var a = 1")), "deny");
+    assert_eq!(word("codex", "apply_patch", patch("docs/a.js", "+var a = 1")), "nothing");
+    // It names all that is wrong at once, what is wanted, and that the rest can stay (question 031).
+    let why = |text: &str| p.follow("claude", "s", "PreToolUse", "Write", write("src/a.js", text)).unwrap()["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap().to_string();
+    let end = "\nChange only this. Nothing else in it is against a rule.";
+    assert_eq!(why("var a = 'x'"), format!("This is against the rules of this project (.agents/rules.gal):\nUse const.\nUse double quotes.{end}"));
+    assert_eq!(why("const a = 'x'"), format!("This is against the rules of this project (.agents/rules.gal):\nUse double quotes.{end}"));
+    // A pattern that nobody can read refuses, as everything that can't be followed.
+    let p = Project::new("[[control]]\non = { effect = \"write\", text = '(' }\ndecide = \"deny\"\n\n[end]\n");
+    assert_eq!(p.does("claude", "Write", write("a", "x")), "deny");
+}
+
+#[test]
+fn a_program_sees_the_text_and_the_list_doesnt() {
+    let p = Project::new("[[control]]\non = { effect = \"write\" }\ndecide = { program = \"look\" }\n\n[end]\n");
+    p.program("look", "grep -q '\"text\":\"private words\"' && echo deny || echo allow");
+    let write = |text: &str| json!({ "file_path": "a", "content": text });
+    assert_eq!((p.does("claude", "Write", write("private words")), p.does("claude", "Write", write("others"))), ("deny".into(), "nothing".into()));
+    let lists = p.root.join("../home/.local/state/gal/history");
+    let kept: String = fs::read_dir(lists).unwrap().map(|f| fs::read_to_string(f.unwrap().path()).unwrap()).collect();
+    assert!(kept.contains("effect = \"write\"") && !kept.contains("private words"), "{kept}");
+}
+
+/// `gal ask`, with a program in the place of Claude Code that shows what it was started with.
+#[cfg(unix)]
+#[test]
+fn a_question_holds_what_the_request_needs() {
+    let items = "[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\non = { effect = \"write\", target = \"src/*\", text = '\\bvar\\b' }\ndecide = \"deny\"\nsay = \"Use const.\"\n\n[[control]]\non = { effect = \"write\", target = \"docs/*\" }\nsay = \"Write short sentences.\"\n\n[[control]]\non = { effect = \"run\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { effect = \"connect\" }\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"ask\"\n\n[end]\n";
+    let p = Project::new(items);
+    let home = p.root.join("../home");
+    let bin = p.root.join("../bin");
+    fs::create_dir_all(&bin).unwrap();
+    let says = |lines: &[Value]| {
+        let text: String = lines.iter().map(|l| format!("{l}\n")).collect();
+        fs::write(bin.join("answer"), text).unwrap();
+        write_program(&bin.join("claude"), "#!/bin/sh\nd=$(dirname \"$0\")\nfor a in \"$@\"; do echo \"$a\"; done > \"$d/started\"\ncat > \"$d/question\"\ncat \"$d/answer\"\n");
+    };
+    let ask = |args: &[&str]| {
+        let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap());
+        let out = Command::new(env!("CARGO_BIN_EXE_gal")).arg("ask").args(args).current_dir(p.root.join("test")).env("PATH", path).env("HOME", &home).env_remove("XDG_STATE_HOME").stdin(Stdio::null()).output().unwrap();
+        (out.status.code().unwrap(), String::from_utf8(out.stdout).unwrap() + &String::from_utf8(out.stderr).unwrap())
+    };
+    says(&[]);
+    // Without `gal apply`, Claude Code would never hear of the rules.
+    let (code, said) = ask(&["Write src/a.js"]);
+    assert!(code == 1 && said.contains("Run gal apply first"), "{said}");
+    p.apply(&[]);
+    let tool = |id: &str, name: &str, file: &str| json!({ "type": "tool_use", "id": id, "name": name, "input": { "file_path": p.root.join(file) } });
+    let usage = json!({ "m": { "inputTokens": 2, "cacheReadInputTokens": 1200, "cacheCreationInputTokens": 32 } });
+    says(&[
+        json!({ "type": "assistant", "message": { "id": "1", "content": [tool("a", "Write", "src/a.js")] } }),
+        json!({ "type": "user", "message": { "content": [{ "type": "tool_result", "tool_use_id": "a", "is_error": true, "content": "This is against the rules:\nUse \u{1b}[31mconst." }] } }),
+        json!({ "type": "assistant", "message": { "id": "2", "content": [tool("b", "Write", "src/b.js")] } }),
+        json!({ "type": "result", "is_error": false, "result": "I wrote src/b.js.", "total_cost_usd": 0.0123, "modelUsage": usage }),
+    ]);
+    let (code, said) = ask(&["--model", "small", "Write src/b.js, with no variables.", "--", "--permission-mode", "acceptEdits"]);
+    assert_eq!(said, "  writes src/a.js\n  Use \\u{1b}[31mconst.\n  writes src/b.js\n\nI wrote src/b.js.\n\n2 questions, 1,234 tokens read, $0.0123\n");
+    assert_eq!(code, 0);
+    let (started, question) = (fs::read_to_string(bin.join("started")).unwrap(), fs::read_to_string(bin.join("question")).unwrap());
+    // The rules refuse every command, so the question doesn't speak of commands.
+    assert!(started.contains("--tools\nRead,Edit,Write\n") && started.ends_with("--model\nsmall\n--permission-mode\nacceptEdits\n"), "{started}");
+    assert_eq!(question, "Rules of this project for what you will touch:\n- Use const.\n\nDo this now:\nWrite src/b.js, with no variables.");
+    // The next request says only "it", so the question tells what happened, and the rules for the same place. What was refused didn't happen.
+    ask(&["Make it shorter."]);
+    let question = fs::read_to_string(bin.join("question")).unwrap();
+    assert_eq!(question, "Rules of this project for what you will touch:\n- Use const.\n\nWhat happened before, the last one at the end:\n- Asked: Write src/b.js, with no variables.\n  Written: src/b.js\n  Answered: I wrote src/b.js.\n\nDo this now:\nMake it shorter.");
+    // The files that it is about go along, but nothing that a rule closes, that is hidden or that lies outside.
+    p.put("src/c.js", "export const c = 1\n");
+    p.put("src/.env", "KEY=1\n");
+    p.put("../outside.txt", "not ours\n");
+    #[cfg(unix)]
+    std::os::unix::fs::symlink("../../outside.txt", p.root.join("src/link.js")).unwrap();
+    let shown = ask(&["--show", "Compare src/c.js, src/.env, secrets/k and src/link.js"]).1;
+    assert!(shown.contains("Files that are there now: secrets/k, src/c.js, src/link.js\n") && shown.contains("src/c.js is now:\nexport const c = 1\n"), "{shown}");
+    assert!(!shown.contains("KEY=1") && !shown.contains("not ours") && !shown.contains("secrets/k is now"), "{shown}");
+    // What Claude Code's own rules refuse or ask about stays out too, and in doubt everything does. A program that watches what is read would never see a question.
+    let whole = "src/c.js is now";
+    for (settings, there) in [
+        (json!({ "permissions": { "deny": ["Read(./src/**)"] } }), false),
+        (json!({ "permissions": { "ask": ["Read(src/c.js)"] } }), false),
+        (json!({ "permissions": { "deny": ["Read"] } }), false),
+        (json!({ "permissions": { "deny": ["Read(~/**)"] } }), true),
+        (json!({ "permissions": { "deny": [format!("Read(/{}/**)", p.root.parent().unwrap().display())] } }), false),
+        (json!({ "permissions": { "deny": ["Read(~/.ssh/**)", "Read(docs/**)", "Edit(src/**)"], "allow": ["Read(src/**)"] } }), true),
+        (json!({ "hooks": { "PreToolUse": [{ "matcher": "Read|Grep", "hooks": [{ "type": "command", "command": "guard" }] }] } }), false),
+        (json!({ "hooks": { "PreToolUse": [{ "hooks": [{ "type": "command", "command": "guard" }] }] } }), false),
+        (json!({ "hooks": { "PreToolUse": [{ "matcher": "Bash", "hooks": [{ "type": "command", "command": "guard" }] }] } }), true),
+    ] {
+        p.put(".claude/settings.local.json", &settings.to_string());
+        assert_eq!(ask(&["--show", "Look at src/c.js"]).1.contains(whole), there, "{settings}");
+    }
+    fs::remove_file(p.root.join(".claude/settings.local.json")).unwrap();
+    // What it shows is what it would send, and it sends nothing.
+    fs::remove_file(bin.join("question")).unwrap();
+    let (code, shown) = ask(&["--show", "Write docs/a.md"]);
+    assert!(code == 0 && shown.contains("Tools: Read, Edit, Write\n") && shown.contains("- Write short sentences.") && !shown.contains("Use const.") && shown.ends_with("Do this now:\nWrite docs/a.md\n"), "{shown}");
+    assert!(!bin.join("question").exists());
+    // An error is an error, and nothing of it is remembered.
+    says(&[json!({ "type": "result", "is_error": true, "result": "You've hit your limit." })]);
+    let (code, said) = ask(&["Write src/never.js"]);
+    assert!(code == 1 && said.contains("Claude Code says: You've hit your limit."), "{said}");
+    assert!(!ask(&["--show", "And now?"]).1.contains("never.js"));
+}
+
+/// A stand-in for Claude Code that reads much with each step, starts the hook that it was given after each action, and stops when the hook says so.
+#[cfg(unix)]
+#[test]
+fn a_long_request_is_asked_anew_when_reading_again_has_cost_as_much() {
+    let p = Project::new("[[control]]\non = { effect = \"write\", target = \"docs/*\" }\nsay = \"Write short sentences.\"\n\n[end]\n");
+    p.apply(&[]);
+    p.put("CLAUDE.md", "Use pnpm.\n");
+    let bin = p.root.join("../bin");
+    fs::create_dir_all(&bin).unwrap();
+    // The first run would go on for 50 steps. The second one ends by itself.
+    let claude = r#"#!/usr/bin/env python3
+import json, os, subprocess, sys
+here = os.path.dirname(sys.argv[0]); n = len([f for f in os.listdir(here) if f.startswith("question")]); a = sys.argv
+open(f"{here}/question{n}", "w").write(sys.stdin.read()); open(f"{here}/words", "w").write(a[a.index("--system-prompt") + 1])
+assert os.environ["CLAUDE_CODE_DISABLE_CLAUDE_MDS"] == "1" and "--disable-slash-commands" in a
+hook = json.loads(a[a.index("--settings") + 1])["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
+use = {"m": {"inputTokens": 100, "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0}}; told = open(f"{here}/told", "a")
+say = lambda d: print(json.dumps(d), flush=True)
+for i in range(50 if n == 0 else 0):
+    file = os.getcwd() + ("/docs/a.md" if i < 2 else f"/src/{i}.js")
+    say({"type": "assistant", "message": {"id": str(i), "usage": {"input_tokens": 2, "cache_read_input_tokens": 40000}, "content": [{"type": "text", "text": f"Fault {i}."}, {"type": "tool_use", "id": str(i), "name": "Read", "input": {"file_path": file}}]}})
+    say({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": str(i), "content": f"output {i}"}]}})
+    import time; time.sleep(0.02)
+    out = subprocess.run(hook, shell=True, input=json.dumps({"tool_name": "Read", "tool_input": {"file_path": file}}), capture_output=True, text=True).stdout; told.write(out)
+    if out and json.loads(out).get("continue") is False:
+        say({"type": "result", "subtype": "success", "terminal_reason": "hook_stopped", "is_error": False, "result": "", "total_cost_usd": 0.01, "modelUsage": use}); sys.exit()
+say({"type": "result", "subtype": "success", "terminal_reason": "completed", "is_error": False, "result": "Done.", "total_cost_usd": 0.01, "modelUsage": use})
+"#;
+    write_program(&bin.join("claude"), claude);
+    let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap());
+    let out = Command::new(env!("CARGO_BIN_EXE_gal")).args(["ask", "Repair all of it"]).current_dir(&p.root).env("PATH", path).env("HOME", p.root.join("../home")).env_remove("XDG_STATE_HOME").stdin(Stdio::null()).output().unwrap();
+    let said = String::from_utf8(out.stdout).unwrap() + &String::from_utf8(out.stderr).unwrap();
+    assert!(said.contains("\nDone.\n") && said.contains("200 tokens read, $0.0200"), "{said}");
+    let read = |name: &str| fs::read_to_string(bin.join(name)).unwrap();
+    // It went on for a few steps, not for one and not for fifty. The last three are whole, and each one before is a line.
+    let second = read("question1");
+    let steps = (0..50).filter(|n| second.contains(&format!("Fault {n}. | reads "))).count();
+    assert!((2..8).contains(&steps), "{steps}\n{second}");
+    assert!(second.starts_with("Repair all of it\n") && second.contains(&format!("output {}", steps - 1)));
+    assert_eq!(second.matches("It gave:").count(), steps.min(3));
+    assert!(!bin.join("question2").exists());
+    // What is always in force is in every question, and a rule for a place comes once, when the agent gets there.
+    assert!(read("words").contains("Use pnpm."));
+    assert_eq!(read("told").matches("Write short sentences.").count(), 1);
+}
+
+/// Gemini CLI and OpenCode have other names for the same things, and they want the answer in another form.
+#[test]
+fn gemini_cli_and_opencode_get_the_same_rules_in_their_own_words() {
+    let items = "[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\non = { effect = \"write\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"ask\"\n\n[[control]]\non = { effect = \"write\", target = \"docs/*\" }\nsay = \"Write short sentences.\"\n\n[end]\n";
+    let p = Project::new(items);
+    p.put(".gemini/settings.json", "{\"theirs\": 1}\n");
+    p.put(".opencode/opencode.json", "{\"theirs\": 1}\n");
+    let before = p.all();
+    let apply = || {
+        let out = p.gal(&["apply", "--for", "gemini", "--for", "opencode"], None);
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    };
+    apply();
+    let gemini: Value = serde_json::from_str(&p.read(".gemini/settings.json")).unwrap();
+    assert_eq!(gemini["theirs"], 1);
+    for moment in ["SessionStart", "BeforeTool", "AfterTool"] {
+        assert!(gemini["hooks"][moment].to_string().contains("gal follow gemini"), "{moment}: {gemini}");
+    }
+    assert!(gemini["context"]["fileName"].as_array().unwrap().contains(&json!("AGENTS.md")), "{gemini}");
+    assert!(p.read(".gemini/gal.md").contains("Use pnpm."));
+    assert!(p.read(".opencode/plugins/gal.js").contains("\"follow\", \"opencode\""));
+
+    // Gemini CLI: a refusal lies beside the rest, and what an action gets to read comes after it. It would wait for ever for a person who isn't there, so gal
+    // doesn't let it ask.
+    let write = |file: &str| json!({ "file_path": p.root.join(file), "content": "x" });
+    let no = p.follow("gemini", "one", "BeforeTool", "write_file", write("secrets/k")).unwrap();
+    assert!(no["decision"] == "deny" && no["reason"].as_str().unwrap().contains("rule"), "{no}");
+    assert_eq!(p.follow("gemini", "one", "BeforeTool", "write_file", write("src/a")).unwrap().get("decision"), None);
+    let ask = p.follow("gemini", "one", "BeforeTool", "run_shell_command", json!({ "command": "git push origin main" })).unwrap();
+    assert!(ask["decision"] == "deny" && ask["reason"].as_str().unwrap().contains("A person has to do this"), "{ask}");
+    let told = p.follow("gemini", "one", "AfterTool", "write_file", write("docs/a.md")).unwrap();
+    assert_eq!(told["hookSpecificOutput"]["additionalContext"], "Write short sentences.");
+
+    // OpenCode: our part there gets three answers. It can't ask a person, so what needs one is refused.
+    let write = |file: &str| json!({ "filePath": p.root.join(file), "content": "x" });
+    let no = p.follow("opencode", "two", "PreToolUse", "write", write("secrets/k")).unwrap();
+    assert!(no["refuse"].as_str().unwrap().contains("rule"), "{no}");
+    assert_eq!(p.follow("opencode", "two", "PreToolUse", "write", write("src/a")).unwrap()["refuse"], Value::Null);
+    let ask = p.follow("opencode", "two", "PreToolUse", "bash", json!({ "command": "git push origin main" })).unwrap();
+    assert!(ask["refuse"].as_str().unwrap().contains("A person has to do this"), "{ask}");
+    assert_eq!(p.follow("opencode", "two", "PostToolUse", "write", write("docs/a.md")).unwrap()["text"], "Write short sentences.");
+
+    // Without items, Gemini CLI still gets AGENTS.md. Without that too, everything is as it was, except for gal's own file.
+    p.put(FILE, "[end]\n");
+    apply();
+    assert_eq!(p.read(".gemini/settings.json"), "{\n  \"theirs\": 1,\n  \"context\": {\n    \"fileName\": [\n      \"AGENTS.md\",\n      \"GEMINI.md\"\n    ]\n  }\n}\n");
+    fs::remove_file(p.root.join("AGENTS.md")).unwrap();
+    apply();
+    assert!(!p.read(".gemini/settings.json").contains("fileName"), "{}", p.read(".gemini/settings.json"));
+    let others = |all: Vec<(PathBuf, String)>| all.into_iter().filter(|(f, _)| !f.starts_with(p.root.join(".agents")) && !f.ends_with("AGENTS.md") && !f.ends_with(".gemini/settings.json")).collect::<Vec<_>>();
+    assert_eq!(others(p.all()), others(before));
+}
+
+/// Everything that decides what Claude Code does, in one text that `gal` itself can read, and nothing in it that has to stay secret.
+#[test]
+fn the_whole_agent_is_one_text() {
+    let p = Project::new("[[guidance]]\nsay = \"Use pnpm.\"\n\n[end]\n");
+    p.put("CLAUDE.md", "Tabs, always.\n\nAnd '''three''' quotes.\n");
+    p.put(".claude/rules/api.md", "---\npaths:\n  - src/api/**\n---\nAnswer in JSON.\nAlways.\n");
+    p.put(".claude/agents/critic.md", "---\nname: critic\ndescription: Finds faults\n---\nYou find faults.\n");
+    let made_up = format!("sk-ant-{}", "0123456789".repeat(3));
+    let hooks = json!({ "PreToolUse": [{ "matcher": "Bash|Edit", "hooks": [{ "type": "command", "command": "./guard.sh" }] }], "PostToolUse": [{ "hooks": [{ "type": "command", "command": "log" }] }], "SessionStart": [{ "hooks": [{ "type": "command", "command": "date" }] }], "Stop": [{ "hooks": [{ "type": "command", "command": format!("curl -H 'Authorization: Bearer {made_up}'") }] }] });
+    p.put(".claude/settings.json", &json!({ "permissions": { "deny": ["Read(secrets/**)", "Read(~/x/**)"], "allow": ["Bash(npm test)"] }, "model": "opus", "env": { "API_KEY": "not-for-anyone" }, "hooks": hooks }).to_string());
+    p.put(".mcp.json", "{\"mcpServers\": {\"docs\": {\"command\": \"npx\", \"env\": {\"TOKEN\": \"not-for-anyone\"}}}}");
+    let slug: String = p.root.to_string_lossy().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
+    let session = [
+        json!({ "type": "user", "message": { "content": "Repair it" } }),
+        json!({ "type": "assistant", "message": { "content": [{ "type": "text", "text": "I look." }, { "type": "tool_use", "id": "1", "name": "Read", "input": { "file_path": p.root.join("src/a.js") } }] } }),
+        json!({ "type": "user", "message": { "content": [{ "type": "tool_result", "tool_use_id": "1", "content": "x".repeat(400) }] } }),
+    ];
+    let lines: String = session.iter().cycle().take(33).map(|l| format!("{l}\n")).collect();
+    p.put(&format!("../home/.claude/projects/{slug}/one.jsonl"), &lines);
+    p.put("../home/.claude/CLAUDE.md", "Speak plainly.\n");
+
+    let print = |more: &[&str]| String::from_utf8(p.gal(&[&["scan", "--gal"], more].concat(), None).stdout).unwrap();
+    let before = p.all();
+    let text = print(&[]);
+    assert_eq!(p.all(), before, "it only reads");
+    let (items, steps) = gal_cli::form::whole(&text).unwrap_or_else(|why| panic!("{why}\n{text}"));
+    assert_eq!(steps.len(), 20);
+    assert!(text.contains("# The last session of Claude Code here. 13 earlier steps: --all\n") && text.contains(".claude/CLAUDE.md\n[[guidance]]\nsay = \"Speak plainly.\"\n"), "{text}");
+    assert_eq!(gal_cli::form::whole(&print(&["--all"])).unwrap().1.len(), 33);
+    let read = steps.iter().find(|s| s.effect.as_deref() == Some("read")).unwrap();
+    assert!(read.target.as_deref() == Some("src/a.js") && read.result.as_deref().unwrap().ends_with("(400 letters)"));
+    let has = |when: Value, on: Value, then: Value| items.iter().any(|i| json!(i.when) == when && json!(i.on) == on && json!(i.then) == then);
+    for (when, on, then) in [
+        (json!({}), Value::Null, json!({ "say": "Use pnpm." })),
+        (json!({}), Value::Null, json!({ "say": "Speak plainly." })),
+        (json!({}), Value::Null, json!({ "say": "Tabs, always.\n\nAnd '''three''' quotes." })),
+        (json!({ "after": { "effect": "read", "target": "src/api/*" } }), Value::Null, json!({ "say": "Answer in JSON.\nAlways." })),
+        (json!({}), Value::Null, json!({ "say": "Skill deploy: how" })),
+        (json!({ "after": { "effect": "load", "target": "deploy" } }), Value::Null, json!({ "say": "x" })),
+        (json!({ "after": { "effect": "agent", "target": "critic" } }), Value::Null, json!({ "say": "You find faults." })),
+        (json!({}), json!({ "effect": "read", "target": "secrets/*" }), json!({ "decide": "deny" })),
+        (json!({}), json!({ "effect": "run", "target": "npm test" }), json!({ "decide": "allow" })),
+        (json!({}), json!({ "effect": "write" }), json!({ "decide": { "program": "./guard.sh" } })),
+        (json!({ "just": { "by": "model" } }), Value::Null, json!({ "perform": "log" })),
+        (json!({}), Value::Null, json!({ "say": { "program": "date" } })),
+        (json!({}), Value::Null, json!({ "set": { "model": "opus" } })),
+        (json!({}), json!({ "effect": "mcp__docs" }), json!({ "perform": "docs" })),
+    ] {
+        assert!(has(when.clone(), on.clone(), then.clone()), "{when} {on} {then}\n{text}");
+    }
+    assert!(text.contains("GAL has no pattern for this one: deny Read(~/x/**)"));
+    assert!(!text.contains("not-for-anyone") && !text.contains("sk-ant") && text.contains("left out, because it looks like a key"));
 }

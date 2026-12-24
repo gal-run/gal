@@ -1,7 +1,7 @@
 //! What `gal apply` put into the files of each agent. With it, the next run takes out what is ours and leaves everything else as it was, and the scan can say
 //! whether the agents have what the project says now (question 019: whoever keeps what was meant and what was there before can answer both).
 
-use crate::apply::Agent;
+use crate::agent::Agent;
 use crate::form::Decision;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;

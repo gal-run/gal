@@ -452,6 +452,7 @@ primary sources or a measurement that anyone can rerun.
 | [028](028-a-better-model-more-agents-or-one-line/) | What replaces one written line: a better model, or more agents? Neither did, on 694 real decisions | measured, 23 Dec 2026 |
 | [029](029-is-one-model-better-than-another/) | Is one model better than another? How far it is ahead depends on the file that both of them read. A clear reversal wasn't shown | measured, 23 Dec 2026 |
 | [030](030-what-an-agent-is-made-of/) | What is an agent made of, and where does each part belong? It asks the model and the world. Three words are enough, guidance, control and query, in one form and two places | proved and measured, 23 Dec 2026 |
+| [031](031-an-agent-made-of-queries/) | What does an agent gain when it is made of queries? In a session of 40 requests the same Claude Code read 9.1 times less and cost a third, with the same results. In one short job it gained less | proved and measured, 24 Dec 2026 |
 
 ## After configuration: enforcement
 

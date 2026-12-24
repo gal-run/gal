@@ -9,6 +9,7 @@ gal scan --for "Gemini CLI"   add an agent that you may move to
 gal scan --all                every file and everything to fix
 gal scan --check              for a pipeline: exit code 1 when there is something to fix
 gal scan --json               for a program
+gal scan --gal                everything that decides what Claude Code does here, as one text
 ```
 
 ## What the answers mean
@@ -40,6 +41,43 @@ Those that have files in the project, those that are installed on your computer,
 - Instructions that one of your agents never gets.
 - A `CLAUDE.md` in a folder above your project. Claude Code then doesn't read your `AGENTS.md`, and doesn't tell you.
 - A file that is too long for an agent, and a file that hides another one. Codex reads 32 KiB. For a longer file you get the line that raises its limit in the project. Codex heeds it only in a project that you trust.
+
+## The whole agent in one text
+
+What decides an agent's next step is spread over many files: instructions, rules, skills, helpers, settings, permissions, hooks, tool servers, and the session itself. `gal scan --gal` prints all of it for Claude Code in [one form](format.md), with the file that each part comes from:
+
+```toml
+# CLAUDE.md
+[[guidance]]
+say = "Use pnpm."
+
+# .claude/skills/deploy/SKILL.md
+[[guidance]]
+say = "Skill deploy: how we put a version online"
+
+[[guidance]]
+after = { effect = "load", target = "deploy" }
+say = "Run the tests first."
+
+# .claude/settings.json
+[[control]]
+on = { effect = "run" }
+decide = { program = "./guard.sh" }
+
+# The last session of Claude Code here
+[[query]]
+by = "model"
+effect = "read"
+target = "src/price.js"
+allowed = true
+```
+
+Guidance is what the model gets, controls are what happens to its answers, and queries are what happened. It is a text to read. Claude Code goes on using its own files, and nothing is changed.
+
+- You see the last 20 steps, and with `--all` every one. A long result is cut.
+- It also holds what you wrote for all your projects, in `~/.claude`, and your company's settings, if they are in a file.
+- Values of variables stay out, and so does a text that looks like a key. A session can hold other private things. Look at it before you give it to anyone.
+- What the model gets next is worked out from all of this. `gal ask --show "…"` prints it for a request.
 
 ## In a pipeline
 

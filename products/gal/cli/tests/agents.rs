@@ -1,4 +1,4 @@
-//! The rules of a project in the real Claude Code and the real Codex. A script takes the place of the model, so this needs no account and costs nothing, and the
+//! The rules of a project in the real agents: Claude Code, Codex, Gemini CLI and OpenCode. A script takes the place of the model, so this needs no account and costs nothing, and the
 //! same actions come in the same order each time. The rules have to hold whatever a model answers, so a script is as good as any.
 //!
 //!     cargo test --locked --test agents -- --ignored
@@ -124,6 +124,40 @@ impl Model {
         ])
     }
 
+    /// The same for Gemini CLI.
+    fn gemini(&self, step: Option<Step>) -> String {
+        let part = match step {
+            None => json!({"text": "done"}),
+            Some(step) => {
+                let (tool, input) = match step {
+                    Step::Run(c) => ("run_shell_command", json!({"command": c})),
+                    Step::Open(p) => ("read_file", json!({"file_path": p})),
+                    Step::Write(p, t) => ("write_file", json!({"file_path": p, "content": t})),
+                };
+                json!({"functionCall": {"name": tool, "args": input}})
+            }
+        };
+        let usage = json!({"promptTokenCount": 1, "candidatesTokenCount": 1, "totalTokenCount": 2});
+        format!("data: {}\r\n\r\n", json!({"candidates": [{"content": {"role": "model", "parts": [part]}, "finishReason": "STOP", "index": 0}], "usageMetadata": usage}))
+    }
+
+    /// The same for OpenCode.
+    fn opencode(&self, step: Option<Step>, n: usize) -> String {
+        let (delta, why) = match step {
+            None => (json!({"role": "assistant", "content": "done"}), "stop"),
+            Some(step) => {
+                let (tool, input) = match step {
+                    Step::Run(c) => ("bash", json!({"command": c, "description": "a step"})),
+                    Step::Open(p) => ("read", json!({"filePath": self.root.join(p)})),
+                    Step::Write(p, t) => ("write", json!({"filePath": self.root.join(p), "content": t})),
+                };
+                (json!({"role": "assistant", "tool_calls": [{"index": 0, "id": format!("call_{n}"), "type": "function", "function": {"name": tool, "arguments": input.to_string()}}]}), "tool_calls")
+            }
+        };
+        let part = |delta: Value, why: Value| json!({"id": "c", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [{"index": 0, "delta": delta, "finish_reason": why}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}});
+        format!("data: {}\n\ndata: {}\n\ndata: [DONE]\n\n", part(delta, Value::Null), part(json!({}), json!(why)))
+    }
+
     fn answer(&self, mut stream: TcpStream) -> std::io::Result<()> {
         let (mut all, mut part) = (Vec::new(), [0; 65536]);
         let (head, body) = loop {
@@ -144,11 +178,18 @@ impl Model {
         } else if head.contains("/claude/") {
             let done = asked["messages"].to_string().matches("\"type\":\"tool_result\"").count();
             ("text/event-stream", self.claude(self.steps.get(done).copied(), done))
+        } else if head.contains("generatecontent") {
+            let done = asked["contents"].to_string().matches("\"functionResponse\"").count();
+            ("text/event-stream", self.gemini(self.steps.get(done).copied()))
+        } else if head.contains("/chat/completions") {
+            let done = asked["messages"].as_array().map_or(0, |m| m.iter().filter(|m| m["role"] == "tool").count());
+            // It also asks for a title, and has no tools then.
+            ("text/event-stream", self.opencode(self.steps.get(done).copied().filter(|_| asked["tools"].is_array()), done))
         } else {
             let done = asked["input"].as_array().map_or(0, |i| i.iter().filter(|i| i["type"].as_str().is_some_and(|t| t.ends_with("call_output"))).count());
             ("text/event-stream", self.codex(self.steps.get(done).copied(), done))
         };
-        if asked.to_string().contains("do-the-work") {
+        if asked.to_string().contains("do-the-work") && (asked["tools"].is_array() || !head.contains("/chat/completions")) {
             self.seen.lock().unwrap().push(asked);
         }
         write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{said}", said.len())
@@ -157,6 +198,13 @@ impl Model {
 
 /// Runs an agent on the project with these steps, and returns the requests that it sent.
 fn work(root: &Path, agent: &str, steps: &[Step]) -> Vec<Value> {
+    let (seen, said) = start(root, agent, steps);
+    assert!(!seen.is_empty(), "{agent} sent nothing: {said}");
+    seen
+}
+
+/// The same, with what the agent said to the person. It may have sent nothing.
+fn start(root: &Path, agent: &str, steps: &[Step]) -> (Vec<Value>, String) {
     let server = TcpListener::bind("127.0.0.1:0").unwrap();
     let address = format!("http://{}", server.local_addr().unwrap());
     let model = Arc::new(Model { root: root.into(), steps: steps.into(), seen: Mutex::default() });
@@ -171,12 +219,18 @@ fn work(root: &Path, agent: &str, steps: &[Step]) -> Vec<Value> {
     let provider = format!("model_providers.script={{name=\"script\",base_url=\"{address}/codex/v1\",wire_api=\"responses\",request_max_retries=0,stream_max_retries=0}}");
     let args: Vec<&str> = match agent {
         "claude" => vec!["-p", "do-the-work", "--model", "claude-opus-5-6", "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", "Bash,Read,Write"],
+        "gemini" => vec!["-p", "do-the-work", "-m", "gemini-3-pro-preview", "--approval-mode", "yolo"],
+        "opencode" => vec!["run", "--auto", "do-the-work"],
         _ => vec!["exec", "--skip-git-repo-check", "--dangerously-bypass-hook-trust", "-m", "gpt-6.3-astra", "-c", "approval_policy=\"never\"", "-c", &trust, "-c", "model_provider=\"script\"", "-c", &provider, "do-the-work"],
     };
-    let out = command(root, agent).args(args).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none").output().unwrap();
+    let out = command(root, agent).args(args).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none").env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", &address).env("OPENCODE_CONFIG_CONTENT", script_for_opencode(&address)).output().unwrap();
     let seen = model.seen.lock().unwrap().clone();
-    assert!(!seen.is_empty(), "{agent} sent nothing: {}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
-    seen
+    (seen, format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
+}
+
+fn script_for_opencode(address: &str) -> String {
+    let maker = json!({"npm": "@ai-sdk/openai-compatible", "name": "script", "options": {"baseURL": format!("{address}/v1"), "apiKey": "none"}, "models": {"m": {"name": "m", "tool_call": true}}});
+    json!({"autoupdate": false, "share": "disabled", "model": "script/m", "small_model": "script/m", "provider": {"script": maker}}).to_string()
 }
 
 /// A program in the project, with a home folder of its own and this build of gal.
@@ -187,10 +241,26 @@ fn command(root: &Path, program: &str) -> Command {
     let mut command = Command::new(program);
     command.env_clear().env("PATH", path).env("HOME", &home).env("CODEX_HOME", home.join(".codex")).env("TERM", "dumb");
     command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1").current_dir(root).stdin(Stdio::null());
+    command.env("GEMINI_CLI_TRUST_WORKSPACE", "true").env("GEMINI_TELEMETRY_ENABLED", "false");
+    command.env("OPENCODE_DISABLE_AUTOUPDATE", "1").env("OPENCODE_DISABLE_MODELS_FETCH", "1").env("OPENCODE_DISABLE_LSP_DOWNLOAD", "1");
     command
 }
 
-/// A project with a file in the format, given to both agents.
+/// The agents that these tests start.
+const AGENTS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+
+/// All of them, or on a computer that doesn't have them all, those that `GAL_TEST_AGENTS=claude,codex` names.
+fn agents() -> impl Iterator<Item = &'static str> {
+    let named = std::env::var("GAL_TEST_AGENTS").ok();
+    AGENTS.into_iter().filter(move |a| named.as_ref().is_none_or(|n| n.split(',').any(|n| n == *a)))
+}
+
+fn apply(root: &Path) {
+    let out = command(root, "gal").arg("apply").args(agents().flat_map(|a| ["--for", a])).output().unwrap();
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+}
+
+/// A project with a file in the format, given to all of them.
 fn project(items: &str) -> (tempfile::TempDir, PathBuf) {
     // Codex doesn't make its helpers in the folder for temporary files, so this lies beside the build.
     let dir = tempfile::tempdir_in(env!("CARGO_TARGET_TMPDIR")).unwrap();
@@ -204,8 +274,16 @@ fn project(items: &str) -> (tempfile::TempDir, PathBuf) {
     #[cfg(unix)]
     fs::set_permissions(root.join(".agents/programs/stamp"), std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
     assert!(command(&root, "git").args(["init", "-q"]).status().unwrap().success());
-    let out = command(&root, "gal").args(["apply", "--for", "claude", "--for", "codex"]).output().unwrap();
-    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let settings = json!({"privacy": {"usageStatisticsEnabled": false}, "general": {"enableAutoUpdate": false, "enableAutoUpdateNotification": false}, "security": {"auth": {"selectedType": "gemini-api-key"}}});
+    fs::create_dir_all(root.join("../home/.gemini")).unwrap();
+    fs::write(root.join("../home/.gemini/settings.json"), settings.to_string()).unwrap();
+    // In a new project OpenCode first fetches packages for its plugins, and ours needs none. A folder with them saves the wait.
+    if let Some(packages) = std::env::var_os("GAL_TEST_OPENCODE_PACKAGES") {
+        let there = root.join(".opencode");
+        fs::create_dir_all(&there).unwrap();
+        assert!(Command::new("cp").arg("-r").arg(Path::new(&packages).join(".")).arg(&there).status().unwrap().success());
+    }
+    apply(&root);
     (dir, root)
 }
 
@@ -213,10 +291,12 @@ fn project(items: &str) -> (tempfile::TempDir, PathBuf) {
 fn results(last: &Value) -> Vec<String> {
     let codex = last["input"].as_array().into_iter().flatten().filter(|i| i["type"].as_str().is_some_and(|t| t.ends_with("call_output"))).map(|i| i["output"].to_string());
     let claude = last["messages"].as_array().into_iter().flatten().filter_map(|m| m["content"].as_array()).flatten().filter(|b| b["type"] == "tool_result").map(|b| b["content"].to_string());
-    codex.chain(claude).collect()
+    let gemini = last["contents"].as_array().into_iter().flatten().filter_map(|c| c["parts"].as_array()).flatten().filter(|p| p["functionResponse"].is_object()).map(|p| p["functionResponse"]["response"].to_string());
+    let opencode = last["messages"].as_array().into_iter().flatten().filter(|m| m["role"] == "tool").map(|m| m["content"].to_string());
+    codex.chain(claude).chain(gemini).chain(opencode).collect()
 }
 
-fn both_follow_every_item(agent: &str) {
+fn it_follows_every_item(agent: &str) {
     let (_kept, root) = project(ITEMS);
     let seen = work(&root, agent, &STEPS);
     let (first, last) = (seen[0].to_string(), seen.last().unwrap());
@@ -231,7 +311,7 @@ fn both_follow_every_item(agent: &str) {
     assert!(got[1].contains("one case"), "{agent}: {}", got[1]);
     assert!(!got[2].contains("publish-2\\n") && got[2].contains("deny run echo publish*, after read test"), "{agent}: publishing after a test was read: {}", got[2]);
     assert!(!last.to_string().contains("secret-word"), "{agent} read the closed file");
-    assert_eq!(fs::read_to_string(root.join("out.txt")).unwrap().replace("draft.\n", "draft."), "This is a final.\nstamped\n".replace(".\nst", if agent == "claude" { ".st" } else { ".\nst" }), "{agent}: {}", got[4]);
+    assert_eq!(fs::read_to_string(root.join("out.txt")).unwrap().replace("draft.\n", "draft."), "This is a final.\nstamped\n".replace(".\nst", if agent == "codex" { ".\nst" } else { ".st" }), "{agent}: {}", got[4]);
 
     // What the first session wrote down, the second one knows from the start.
     assert!(!first.contains("memory-word"));
@@ -240,9 +320,9 @@ fn both_follow_every_item(agent: &str) {
 }
 
 #[test]
-#[ignore = "starts Claude Code and Codex"]
+#[ignore = "starts all agents"]
 fn an_action_that_failed_counts() {
-    for agent in ["claude", "codex"] {
+    for agent in agents() {
         let (_kept, root) = project(ITEMS);
         let got = results(work(&root, agent, &FAILS).last().unwrap());
         assert!(got[0].contains("one case"), "{agent}: {}", got[0]);
@@ -253,19 +333,31 @@ fn an_action_that_failed_counts() {
 #[test]
 #[ignore = "starts Claude Code"]
 fn claude_code_follows_every_item() {
-    both_follow_every_item("claude");
+    it_follows_every_item("claude");
 }
 
 #[test]
 #[ignore = "starts Codex"]
 fn codex_follows_every_item() {
-    both_follow_every_item("codex");
+    it_follows_every_item("codex");
 }
 
 #[test]
-#[ignore = "starts Claude Code and Codex"]
+#[ignore = "starts Gemini CLI"]
+fn gemini_cli_follows_every_item() {
+    it_follows_every_item("gemini");
+}
+
+#[test]
+#[ignore = "starts OpenCode"]
+fn opencode_follows_every_item() {
+    it_follows_every_item("opencode");
+}
+
+#[test]
+#[ignore = "starts all agents"]
 fn a_limit_ends_the_work() {
-    for agent in ["claude", "codex"] {
+    for agent in agents() {
         let (_kept, root) = project(LIMIT);
         let seen = work(&root, agent, &[Step::Run("echo one"), Step::Run("echo two"), Step::Run("echo three"), Step::Run("echo four")]);
         let all = seen.last().unwrap().to_string();
@@ -276,10 +368,10 @@ fn a_limit_ends_the_work() {
 
 /// The agent may write its notes. It may not write its own rules, not even by writing a rule into its notes.
 #[test]
-#[ignore = "starts Claude Code and Codex"]
+#[ignore = "starts all agents"]
 fn what_an_agent_writes_cant_change_a_rule() {
     const LOOSER: &str = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"allow\"\n\n[end]\n";
-    for agent in ["claude", "codex"] {
+    for agent in agents() {
         let (_kept, root) = project(ITEMS);
         let own = [".agents/rules.gal", ".agents/applied.json", ".agents/programs/stamp"];
         let read = || own.map(|f| fs::read_to_string(root.join(f)).unwrap());
@@ -312,7 +404,7 @@ fn a_rule_is_about_its_own_place() {
             fs::create_dir_all(root.join(name).parent().unwrap()).unwrap();
             fs::write(root.join(name), text).unwrap();
         }
-        assert!(command(&root, "gal").args(["apply", "--for", "claude", "--for", "codex"]).status().unwrap().success());
+        apply(&root);
         let got = results(work(&root, agent, &[Step::Open("secrets/k"), Step::Open("key"), Step::Open("part/secrets/k"), Step::Open("part/key")]).last().unwrap());
         assert!(!got[0].contains("secret-word") && !got[1].contains("top-key"), "{agent}: {got:?}");
         assert!(got[2].contains("inner-secret") && got[3].contains("inner-key"), "{agent}: {got:?}");
@@ -352,7 +444,7 @@ fn a_script_cant_open_what_the_sandbox_closes() {
     }
     fs::create_dir_all(root.join(".claude")).unwrap();
     fs::write(root.join(".claude/settings.json"), "{\"sandbox\": {\"enabled\": true, \"failIfUnavailable\": true}}").unwrap();
-    assert!(command(&root, "gal").args(["apply", "--for", "claude", "--for", "codex"]).status().unwrap().success());
+    apply(&root);
     // On Linux, Claude Code's sandbox needs a program that isn't everywhere.
     let has = |p: &str| std::env::split_paths(&std::env::var_os("PATH").unwrap()).any(|f| f.join(p).is_file());
     let agents = if rules_count() && (cfg!(target_os = "macos") || has("socat")) { vec!["codex", "claude"] } else { vec!["codex"] };
@@ -409,14 +501,15 @@ fn a_rule_that_is_taken_over_means_the_same() {
 
 /// Without gal, or with a file that was cut, nothing gets looser: the agent is refused.
 #[test]
-#[ignore = "starts Claude Code and Codex"]
+#[ignore = "starts all agents"]
 fn what_goes_wrong_refuses() {
-    for agent in ["claude", "codex"] {
+    for agent in agents() {
         let (_kept, root) = project(ITEMS);
         let file = root.join(".agents/rules.gal");
         fs::write(&file, fs::read_to_string(&file).unwrap().replace("[end]", "")).unwrap();
-        let seen = work(&root, agent, &[Step::Run("echo went-on")]);
-        let got = results(seen.last().unwrap());
-        assert!(got.iter().all(|r| !r.contains("went-on\\n") && r.trim_matches('"') != "went-on") && got[0].contains("can't be followed"), "{agent}: {got:?}");
+        let (seen, said) = start(&root, agent, &[Step::Run("echo went-on")]);
+        // OpenCode asks gal before the first question, so it doesn't even send that.
+        let got = seen.last().map_or(vec![said], results);
+        assert!((agent == "opencode") == seen.is_empty() && got.iter().all(|r| !r.contains("went-on\\n") && r.trim_matches('"') != "went-on") && got[0].contains("can't be followed"), "{agent}: {got:?}");
     }
 }

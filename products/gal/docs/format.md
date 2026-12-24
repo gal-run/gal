@@ -1,6 +1,6 @@
 # GAL
 
-GAL stands for *governing agentic layer*. It is one file for what your agents should know and what they may do. You write it once, and [`gal apply`](apply.md) gives it to Claude Code and Codex.
+GAL stands for *governing agentic layer*. It is one file for what your agents should know and what they may do. You write it once, and [`gal apply`](apply.md) gives it to Claude Code, Codex, Gemini CLI and OpenCode.
 
 It lies in `.agents/rules.gal`:
 
@@ -20,6 +20,11 @@ decide = "deny"
 after = { effect = "read", target = "customers/*" }
 on = { effect = "run" }
 decide = "ask"
+
+[[control]]
+on = { effect = "write", target = "src/*", text = '\bvar\b' }
+decide = "deny"
+say = "Use const, never var."
 
 [[control]]
 just = { effect = "write", target = "*.py" }
@@ -59,8 +64,21 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 
 - **`effect`** is `read`, `write` or `run`. `connect` is a web address, also in a command such as `curl`. Claude Code also shows `search`, `load` (a skill), and the tools of a server by their own name.
 - **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders.
+- **`text`**, in `on`, looks into what is about to be written, or into the command. It is a [regular expression](https://docs.rs/regex/latest/regex/#syntax). In single quotes, a backslash stays as it is.
 - **`by = "sub"`** is an action of a helper that the agent started. A rule without `by` is about the agent and its helpers.
 - **`result = "failed"`**, in `after` and `just`, looks for this text in what came back. It can be a [regular expression](https://docs.rs/regex/latest/regex/#syntax).
+
+## Say what you want instead
+
+A control can have `say` beside `decide`. Then the agent hears what is wrong and what is wanted, and `gal` adds that the rest is right:
+
+```
+This is against the rules of this project (.agents/rules.gal):
+Use const, never var.
+Change only this. Nothing else in it is against a rule.
+```
+
+This matters more than it seems. We gave Claude Code up to five decisions that nobody had written down. After a bare "no" it got 7 of 40 right and gave up on the others. With `say` it got 40 of 40, mostly at the second try. [The study](https://github.com/gal-run/gal/blob/main/research/agent-configuration/031-an-agent-made-of-queries/).
 
 ## Rules that always hold
 
@@ -110,6 +128,6 @@ Memory is guidance, and a model can write it. So it can never change a control.
 A program is a file in `.agents/programs/` that can be started. Its name has only letters, digits, `-` and `_`.
 
 - After `perform`, it gets the file that was written as its argument.
-- In `program = "…"`, `say`, `replace` or `decide`, it gets what happened so far as JSON, and prints its answer. It has 10 seconds.
+- In `program = "…"`, `say`, `replace` or `decide`, it gets what happened so far as JSON, and what is about to happen with its text, and prints its answer. It has 10 seconds.
 
 If it isn't there, fails or takes too long, a control refuses.

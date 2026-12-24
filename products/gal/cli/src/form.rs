@@ -18,6 +18,8 @@ pub const FILE: &str = ".agents/rules.gal";
 const END: &str = "[end]";
 const WHEN: [&str; 4] = ["after", "just", "events", "program"];
 const PATTERN: [&str; 4] = ["by", "effect", "target", "result"];
+/// An action that hasn't happened has no result, but it holds a text: what it is about to write or run.
+const ACTION: [&str; 4] = ["by", "effect", "target", "text"];
 const STEP: [&str; 6] = ["by", "effect", "target", "result", "part", "allowed"];
 const WORDS: [&str; 5] = ["say", "set", "replace", "perform", "decide"];
 
@@ -32,6 +34,9 @@ pub struct Event {
     pub target: Option<String>,
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<String>,
+    /// What the action itself holds: the text that it writes, or the command. It can be long and private, so it is never kept.
+    #[serde(skip)]
+    pub text: Option<String>,
     #[serde(default)]
     pub allowed: bool,
     /// It belongs to the action that comes after it: a file that a command names, or one of several files in a patch. A limit on the steps doesn't count it.
@@ -90,7 +95,7 @@ impl Item {
     pub fn unknown(&self) -> Option<String> {
         let mut words: Vec<&str> = self.when.keys().map(String::as_str).filter(|k| !WHEN.contains(k)).collect();
         words.extend(self.then.keys().map(String::as_str).filter(|k| !WORDS.contains(k)));
-        words.extend(self.on.iter().flat_map(|on| on.keys()).map(String::as_str).filter(|k| !PATTERN[..3].contains(k)));
+        words.extend(self.on.iter().flat_map(|on| on.keys()).map(String::as_str).filter(|k| !ACTION.contains(k)));
         words.extend(self.patterns().filter(|(part, _)| *part != "on").flat_map(|(_, p)| p.keys()).map(String::as_str).filter(|k| !PATTERN.contains(k)));
         if !words.is_empty() {
             return Some(format!("it doesn't know {}", words.join(", ")));
@@ -209,19 +214,25 @@ pub fn whole(text: &str) -> Result<(Vec<Item>, Vec<Event>), String> {
         let Some(some) = some.as_array() else { return Err(format!("{half} needs two brackets: [[{half}]]")) };
         for (n, one) in some.iter().enumerate() {
             let which = format!("{half} {}", n + 1);
-            let Ok(Value::Object(one)) = serde_json::to_value(one) else { return Err(format!("{half} needs two brackets: [[{half}]]")) };
+            let Ok(Value::Object(mut one)) = serde_json::to_value(one) else { return Err(format!("{half} needs two brackets: [[{half}]]")) };
             if half == "query" {
                 let known = one.keys().all(|k| STEP.contains(&k.as_str())) && one.contains_key("allowed");
                 let step = serde_json::from_value(Value::Object(one)).ok().filter(|_| known);
                 past.push(step.ok_or(format!("{which} needs by and allowed, and can have {}", STEP[1..5].join(", ")))?);
                 continue;
             }
+            // `decide` and `say` in one item: the consequence, and what is wanted instead. It means the same as two items.
+            let also = (half == "control" && one.contains_key("on") && one.contains_key("decide")).then(|| one.shift_remove("say")).flatten();
             let item = split(one).map_err(|why| format!("{which}: {why}"))?;
             if item.is_control() != (half == "control") {
                 return Err(format!("{which} isn't {}", if half == "control" { "a control. Guidance is what the model gets before it answers" } else { "guidance. Everything with on, perform or decide is a control" }));
             }
             if half == "control" && item.on.is_none() && item.when.is_empty() {
                 return Err(format!("{which} needs on, after, just, events or program"));
+            }
+            if let Some(say) = also {
+                needs(say.is_string() || names_a_program(&say), "say needs a text").map_err(|why| format!("{which}: {why}"))?;
+                out.push(Item { then: Map::from_iter([("say".to_string(), say)]), ..item.clone() });
             }
             out.push(item);
         }
@@ -260,7 +271,7 @@ fn needs(fits: bool, why: &str) -> Result<(), String> {
 }
 
 fn texts(pattern: Map<String, Value>) -> Result<Map<String, Value>, String> {
-    let wrong = pattern.iter().find(|(k, v)| PATTERN.contains(&k.as_str()) && !v.is_string());
+    let wrong = pattern.iter().find(|(k, v)| (PATTERN.contains(&k.as_str()) || *k == "text") && !v.is_string());
     wrong.map_or(Ok(pattern.clone()), |(k, _)| Err(format!("{k} needs a text")))
 }
 
@@ -363,7 +374,7 @@ fn like(pattern: &Map<String, Value>, by: Option<&str>, event: &Event) -> Option
     let text = |key: &str| pattern.get(key).and_then(Value::as_str);
     let no_place = text("target").is_some() && event.target.is_none();
     let should_have_one = event.by != "harness" && !matches!(event.effect.as_deref(), Some("say" | "prompt"));
-    let unknown = pattern.keys().any(|k| !PATTERN.contains(&k.as_str())) || (text("result").is_some() && event.result.is_none()) || (no_place && should_have_one);
+    let unknown = pattern.keys().any(|k| !PATTERN.contains(&k.as_str()) && k != "text") || (text("result").is_some() && event.result.is_none()) || (no_place && should_have_one);
     let mut parts = if unknown { vec![None] } else { Vec::new() };
     parts.extend(text("by").or(by).map(|by| Some(by == event.by)));
     parts.extend(text("effect").map(|effect| Some(Some(effect) == event.effect.as_deref())));
@@ -375,6 +386,10 @@ fn like(pattern: &Map<String, Value>, by: Option<&str>, event: &Event) -> Option
             None if !unknown => parts.push(Some(false)),
             None => {}
         }
+    }
+    if let Some(find) = text("text") {
+        // Only what writes or runs has one.
+        parts.push(event.text.as_ref().map_or(Some(false), |got| matches(&RESULTS, |r| Regex::new(r).ok(), find, got)));
     }
     if let (Some(result), Some(got)) = (text("result"), &event.result) {
         parts.push(matches(&RESULTS, |r| Regex::new(r).ok(), result, got));

@@ -101,7 +101,7 @@ test('another agent is one more column', async () => {
 })
 
 test('no page speaks in the words of the studies before somebody asks for them', async () => {
-  for (const path of ['/projects', '/projects/shop', '/agents', '/agents/openai-codex', '/docs', '/docs/scan', '/docs/send', '/docs/service', '/docs/limits']) {
+  for (const path of ['/projects', '/projects/shop', '/agents', '/agents/openai-codex', '/docs', '/docs/scan', '/docs/send', '/docs/service', '/docs/limits', '/docs/ask']) {
     const text = (await page(app + path)).replaceAll('DeepSeek Harness', '').replaceAll(/<(script|style)[\s\S]*?<\/\1>/g, '').replaceAll(/<[^>]+>/g, ' ')
     assert.doesNotMatch(text, /\b(harness|trigger|precedence|question 0\d\d|0\d\d)\b/i, path)
   }

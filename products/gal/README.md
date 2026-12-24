@@ -1,6 +1,6 @@
 # GAL
 
-You write things down for your coding agents: instructions, rules, skills, settings. `gal` tells you whether they arrive. And with one file that you write once, they arrive at Claude Code and Codex alike.
+You write things down for your coding agents: instructions, rules, skills, settings. `gal` tells you whether they arrive. And with one file that you write once, they arrive at Claude Code, Codex, Gemini CLI and OpenCode alike.
 
 An agent may not read the file at all, and most agents don't say so. We gave the files of 738 public projects to the real Claude Code and the real Codex. In 179 of them, a team that uses both loses some of what it wrote ([study 014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)).
 
@@ -22,10 +22,11 @@ Does it arrive?                   Claude Code    Codex
 | Command | What it does |
 |---|---|
 | `gal scan` | shows what arrives and what to fix |
-| `gal apply` | gives both agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
+| `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
+| `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal send` | shows the report to your team in the web app |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
 
 ## The parts
 
