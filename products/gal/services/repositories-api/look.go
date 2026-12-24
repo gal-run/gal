@@ -45,6 +45,7 @@ var closed = []string{"node_modules", ".git", "dist", "target"}
 var (
 	errTooMany = errors.New("it has more files than GitHub lists at once")
 	errTexts   = fmt.Errorf("it has more than %d files for agents", mostTexts)
+	errTaken   = errors.New("another repository already has its name here")
 )
 
 // Looker reads the repositories and sends what it finds to the other services, as gal send does.
@@ -68,10 +69,8 @@ type Known struct {
 	Tree   string `json:"tree"`
 	// Gal is the version that read it: a newer one may say something else.
 	Gal string `json:"gal"`
-	// Project is its name in the other services. It is empty when it has no files for agents.
+	// Project is its name in the other services. It is empty when it never had files for agents. No two repositories have the same one.
 	Project string `json:"project"`
-	// Decided says that it had rules that somebody decided.
-	Decided bool   `json:"decided"`
 	Problem string `json:"problem"`
 }
 
@@ -169,11 +168,20 @@ func (l Looker) look(ctx context.Context, one Installation, version string) erro
 	for _, r := range list {
 		id := strconv.FormatInt(r.ID, 10)
 		known, before := was[id]
+		there[id] = true
+		if before && known.Name != r.Name {
+			// It leaves its old name before anything is read: another one may have that name now.
+			if err := l.forget(ctx, team, known.Project); err != nil {
+				state.All[id] = known
+				log.Print(err)
+				continue
+			}
+			known.Project = ""
+		}
 		if before {
 			state.All[id] = known
 		}
-		there[id] = true
-		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version {
+		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || known.Problem == errTaken.Error() {
 			todo = append(todo, r)
 		}
 	}
@@ -208,7 +216,20 @@ func (l Looker) readAll(ctx context.Context, with reading, store Store, state St
 				one.Lock()
 				before := state.All[id]
 				one.Unlock()
-				known, bad := l.read(ctx, with, r, before)
+				known, said, bad := l.read(ctx, with, r, before)
+				one.Lock()
+				if bad == nil && taken(state.All, id, known.Project) {
+					known.Project, known.Problem, said = "", errTaken.Error(), nil
+				} else if bad == nil && known.Project != before.Project {
+					// From here on no other one takes this name, also when the sending fails.
+					before.Name, before.Project = r.Name, known.Project
+					state.All[id] = before
+					bad = store.write(state)
+				}
+				one.Unlock()
+				if bad == nil && len(said) > 0 {
+					bad = l.bring(ctx, with.team, known.Project, said)
+				}
 				one.Lock()
 				if bad != nil {
 					// It stays as it was, and the next look reads it. When GitHub wants no more questions, the others wait too.
@@ -239,50 +260,59 @@ func (l Looker) readAll(ctx context.Context, with reading, store Store, state St
 	return errors.Join(context.Cause(ctx), err, store.write(state))
 }
 
-// read is one repository: which files it has, what gal says about them, and that said to the other services.
-func (l Looker) read(ctx context.Context, with reading, r Repository, before Known) (Known, error) {
-	known := Known{Name: r.Name, Pushed: r.Pushed, Branch: r.Branch, Gal: with.version}
+// taken says whether another repository has this name in the other services. GitHub tells `.github` and `_github` apart, and they don't.
+func taken(all map[string]Known, id, project string) bool {
+	for other, known := range all {
+		if other != id && project != "" && known.Project == project {
+			return true
+		}
+	}
+	return false
+}
+
+// read is one repository: which files it has, and what gal says about them. What was sent for it stays until something else is known, so that nobody can make
+// it go with a push.
+func (l Looker) read(ctx context.Context, with reading, r Repository, before Known) (Known, []Said, error) {
+	known := Known{Name: r.Name, Pushed: r.Pushed, Branch: r.Branch, Gal: with.version, Project: before.Project}
 	tree, err := l.app.tree(ctx, with.token, r)
 	if err != nil {
-		return known, err
+		return known, nil, err
 	}
 	if tree.Sum != "" && tree.Sum == before.Tree && before.Name == r.Name && before.Gal == with.version && before.Problem == "" {
 		// The push was to another branch.
-		known.Tree, known.Project, known.Decided = before.Tree, before.Project, before.Decided
-		return known, nil
+		known.Tree = before.Tree
+		return known, nil, nil
 	}
 	known.Tree = tree.Sum
-	said, err := l.says(ctx, with.token, r, tree)
+	said, err := l.says(ctx, with.token, r, tree, before.Project != "")
 	if errors.Is(err, errTooMany) || errors.Is(err, errTexts) {
-		known.Problem = err.Error()
-	} else if err != nil {
-		return known, err
+		known.Problem, err = err.Error(), nil
 	}
 	for _, one := range said {
 		if id, ok := strings.CutPrefix(one.Path, "/v1/projects/"); ok {
 			known.Project = id
 		}
 	}
-	if before.Project != "" && before.Project != known.Project {
-		if err := l.forget(ctx, with.team, before.Project); err != nil {
-			return known, err
-		}
-	}
+	return known, said, err
+}
+
+// bring gives the other services what gal says about a project.
+func (l Looker) bring(ctx context.Context, team, project string, said []Said) error {
+	decided := false
 	for _, one := range said {
 		to := l.configurations
 		if strings.HasPrefix(one.Path, "/v1/decisions/") {
-			to, known.Decided = l.governance, true
+			to, decided = l.governance, true
 		}
-		if err := l.send(ctx, "PUT", to, one.Path, with.team, one.Body); err != nil {
-			return known, err
+		if err := l.send(ctx, "PUT", to, one.Path, team, one.Body); err != nil {
+			return err
 		}
 	}
-	if before.Decided && !known.Decided && before.Project == known.Project {
-		// The record says that its rules are gone. Without this nobody would see it.
-		none, err := json.Marshal(map[string]any{"schema": 1, "project": known.Name, "computer": "GitHub", "decisions": []string{}})
-		return known, cmp.Or(err, l.send(ctx, "PUT", l.governance, "/v1/decisions/"+known.Project, with.team, none))
+	if decided {
+		return nil
 	}
-	return known, nil
+	// If it had rules, the record says that they are gone. Without this nobody would see it.
+	return l.send(ctx, "DELETE", l.governance, "/v1/decisions/"+project, team, nil)
 }
 
 // Said is one line of gal send --show.
@@ -294,7 +324,8 @@ type Said struct {
 var aReport = regexp.MustCompile(`^/v1/(projects|decisions)/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$`)
 
 // says lays the names and sizes of the files out in a folder, fetches the text of those that gal opens, and gives what gal says. No other file is fetched.
-func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree) ([]Said, error) {
+// About a repository without files for agents it says something only if there were some before.
+func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree, before bool) ([]Said, error) {
 	if tree.Truncated {
 		return nil, errTooMany
 	}
@@ -316,6 +347,10 @@ func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree)
 		return nil, err
 	}
 	defer root.Close()
+	// So gal knows that this is the top, and looks for nothing above it.
+	if err := root.Mkdir(".git", 0o700); err != nil {
+		return nil, err
+	}
 	sums, err := l.layOut(ctx, token, r, root, tree.Files)
 	if err != nil {
 		return nil, err
@@ -349,7 +384,7 @@ func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree)
 			}
 		}
 	}
-	if len(had) == 0 {
+	if len(had) == 0 && !before {
 		return nil, nil
 	}
 	raw, err := l.gal(ctx, "send", "--show", folder)
@@ -456,7 +491,7 @@ func (l Looker) gal(ctx context.Context, args ...string) ([]byte, error) {
 	return out, nil
 }
 
-// forget takes away what came from a repository. A report that a computer has sent since then stays.
+// forget takes away what came from a repository. The record of its decisions stays, and a report that a computer has sent since then stays too.
 func (l Looker) forget(ctx context.Context, team, project string) error {
 	if project == "" {
 		return nil

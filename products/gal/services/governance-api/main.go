@@ -338,20 +338,26 @@ func (s service) put(w http.ResponseWriter, r *http.Request) {
 		api.Fail(w, err)
 		return
 	}
-	k := kept{SentAt: s.now().UTC().Truncate(time.Second), From: api.Source(r), Report: report}
-	k.Record = changes(before.Record, before.Report.Decisions, report.Decisions, report.Computer, k.SentAt)
-	raw, err := json.Marshal(k)
-	if err == nil {
-		err = s.folder.Write(s.folder.Path(id+".json"), raw)
-	}
-	if err != nil {
+	if err := s.keep(id, before, report, api.Source(r)); err != nil {
 		api.Fail(w, err)
 		return
 	}
 	w.WriteHeader(http.StatusNoContent)
 }
 
-// remove takes away what was read at GitHub, with its record, when the repository isn't to be seen any more. What a computer has sent stays.
+// keep writes the new decisions down, and in the record what is different now.
+func (s service) keep(id string, before kept, report Report, from string) error {
+	k := kept{SentAt: s.now().UTC().Truncate(time.Second), From: from, Report: report}
+	k.Record = changes(before.Record, before.Report.Decisions, report.Decisions, report.Computer, k.SentAt)
+	raw, err := json.Marshal(k)
+	if err != nil {
+		return err
+	}
+	return s.folder.Write(s.folder.Path(id+".json"), raw)
+}
+
+// remove is for decisions that were read at GitHub and aren't there any more. The record says that they went, and it stays: whoever can change a repository
+// can't take its history away. What a computer has sent stays too.
 func (s service) remove(w http.ResponseWriter, r *http.Request) {
 	id := r.PathValue("id")
 	if api.Source(r) == "" {
@@ -365,8 +371,10 @@ func (s service) remove(w http.ResponseWriter, r *http.Request) {
 	s.writing.Lock()
 	defer s.writing.Unlock()
 	k, err := s.read(id)
-	if err == nil && k.From == api.Source(r) {
-		err = os.Remove(s.folder.Path(id + ".json"))
+	if err == nil && k.From == api.Source(r) && len(k.Report.Decisions) > 0 {
+		none := k.Report
+		none.Decisions = []Decision{}
+		err = s.keep(id, k, none, k.From)
 	}
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		api.Fail(w, err)

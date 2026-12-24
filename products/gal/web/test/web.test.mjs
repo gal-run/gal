@@ -123,6 +123,14 @@ test('a project says whether each rule holds, who decided, and what changed', as
   // One rule holds only partly, and one decision has ended.
   assert.match(listed.match(/<a href="\/projects\/shop">.*?<\/tr>/)[0], /data-answer="no">1<\/span><\/td><td><span class="answer" data-answer="no">1</)
   assert.match(listed.match(/<a href="\/projects\/tidy">.*?<\/tr>/)[0], /not tried/)
+  assert.doesNotMatch(listed, /Not here any more/)
+
+  // A project that is gone keeps its record, and there is still a way to it.
+  for (const list of [[{ rule: 'deny read keys/*', verdict: 'deny', owner: 'Noa' }], []]) await send(`${governance}/v1/decisions/closed`, { schema: 1, project: 'Closed', computer: 'GitHub', decisions: list })
+  assert.match(await page(`${app}/projects`), /Not here any more, but with a record of who decided: <span><a href="\/projects\/closed">Closed<\/a><\/span>/)
+  const closed = await page(`${app}/projects/closed`)
+  assert.match(closed, /<h1>Closed<\/h1>.*isn&#x27;t here any more.*<code>deny read keys\/\*<\/code> removed \(it was: deny, by Noa\)<strong> Looser/)
+  assert.doesNotMatch(closed, /<h2>Who decided/)
 })
 
 test('what gal send brings is what the pages show', async () => {

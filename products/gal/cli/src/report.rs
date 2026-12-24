@@ -168,6 +168,17 @@ impl Folder<'_> {
         fs::read_to_string(self.root.join(path)).ok()
     }
 
+    /// What is wrong with a file that the project names, if anything, and where to put it. Nobody else gets what lies above the repository. So we say that it lies there, and not
+    /// whether this computer has it: the project may be somebody else's.
+    fn wrong(&self, path: &str) -> Option<(&'static str, &'static str)> {
+        let root = self.root.canonicalize().ok()?;
+        let top = root.ancestors().find(|f| f.join(".git").exists()).unwrap_or(&root);
+        match inside(&format!("{}/{path}", root.strip_prefix(top).ok()?.display())) {
+            None => Some(("lies outside the project", "into the project")),
+            Some(p) => (!top.join(p).exists()).then_some(("isn't there", "back")),
+        }
+    }
+
     /// The project's settings for Codex, also when gal wrote all of them. Then they aren't in the list.
     fn settings(&self) -> Option<String> {
         fs::read_to_string(self.root.join(SETTINGS)).ok()
@@ -500,11 +511,11 @@ fn written_once(root: &Path, all: &[Agent], agents: &[Agent], fixes: &mut Vec<Fi
 
 /// What can't be read at all comes first: nothing after it counts.
 fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
-    let mut gone = BTreeSet::new();
+    let mut gone = BTreeMap::new();
     for (path, read) in [(".claude/settings.json", json as fn(&str) -> _), (".claude/settings.local.json", json), (".mcp.json", json), (".codex/config.toml", codex)] {
         match folder.text(path).map(|text| read(&text)) {
             Some(Ok(settings)) => {
-                gone.extend(programs(&settings).into_iter().filter(|p| !folder.root.join(p).exists()));
+                gone.extend(programs(&settings).into_iter().filter_map(|p| folder.wrong(&p).map(|why| (p, why))));
                 // In `.mcp.json` a person chooses the names.
                 for (name, meant) in if path == ".mcp.json" { Vec::new() } else { spelling::slips(&settings, path.starts_with(".codex")) } {
                     fixes.push(say(format!("{path} has {name}, which its documentation doesn't name."), format!("Is it {meant}? Correct the name, or take it out.")));
@@ -514,8 +525,8 @@ fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
             None => {}
         }
     }
-    for program in gone {
-        fixes.push(say(format!("A hook starts {program}, which isn't there."), "Put the program back, or take the hook out of the settings.".into()));
+    for (program, (why, to)) in gone {
+        fixes.push(say(format!("A hook starts {program}, which {why}."), format!("Put the program {to}, or take the hook out of the settings.")));
     }
     for file in folder.files {
         let path = &file.path;
@@ -526,8 +537,8 @@ fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
         }
         if agents.iter().any(|a| a.id == CLAUDE) && path.rsplit('/').next() == Some("CLAUDE.md") {
             for import in imports(&folder.text(path).unwrap_or_default()) {
-                if !import.starts_with(['~', '/']) && !folder.root.join(beside(path, &import)).exists() {
-                    fixes.push(say(format!("{path} pulls in {import}, which isn't there."), format!("Put the file back, or take @{import} out.")));
+                if let Some((why, to)) = folder.wrong(&beside(path, &import)).filter(|_| !import.starts_with(['~', '/'])) {
+                    fixes.push(say(format!("{path} pulls in {import}, which {why}."), format!("Put the file {to}, or take @{import} out.")));
                 }
             }
         }

@@ -59,8 +59,8 @@ make run
 
 - **What holds isn't known from here,** because no agent runs in this service. [`gal try`](try.md) says that on a computer.
 - **The newest report counts.** If somebody sends a project of the same name from a computer, it takes the place of the one from GitHub until the next push.
-- **What you take away at GitHub goes here too:** a repository, or the whole app, and with it the record of who decided. A project that a computer has sent since then stays. A renamed repository counts as a new one, so its record starts again.
-- **Some aren't read:** archived repositories, those with more files than GitHub lists at once (100,000, or 7 MB of names), and those with more than 500 files for agents. The Projects page names the last two kinds.
+- **What you take away at GitHub goes here too:** a repository, or the whole app. Only the record of who decided stays, and says that the rules are gone: nobody can make it go with a push. A project that a computer has sent since then stays too. A renamed repository counts as a new one, so its record starts again.
+- **Some aren't read:** archived repositories, those with more files than GitHub lists at once (100,000, or 7 MB of names), and those with more than 500 files for agents. A name that another repository already has here, such as `_github` beside `.github`, waits until that one is gone. The Projects page names all but the archived ones.
 
 ## Send for a team
 

@@ -94,6 +94,29 @@ fn the_first_answer_fits_a_window_of_80_by_24_and_speaks_plainly() {
     }
 }
 
+/// Who reads projects of other people with gal must not tell them what else is on the computer.
+#[test]
+fn nothing_outside_the_project_is_looked_for() {
+    let above = tree(&[("there.md", "x"), ("shop/.claude/settings.json", "")]);
+    let project = above.path().join("shop");
+    fs::create_dir(project.join(".git")).unwrap();
+    let said = |name: &str| {
+        let hook = |command: String| format!(r#"{{"hooks":[{{"type":"command","command":"{command}"}}]}}"#);
+        let hooks = ["./", "$CLAUDE_PROJECT_DIR/", ".claude/../"].map(|start| hook(format!("{start}../{name}"))).join(",");
+        fs::write(project.join(".claude/settings.json"), format!(r#"{{"hooks":{{"Stop":[{hooks}]}}}}"#)).unwrap();
+        fs::write(project.join("CLAUDE.md"), format!("Use pnpm.\n@../{name}\n@docs/../../{name}\n@{}/{name}\n", above.path().display())).unwrap();
+        out(&gal(&project, programs(&[]).path(), &["scan", "--all"]))
+    };
+    let there = said("there.md");
+    assert!(there.contains("pulls in ../there.md, which lies outside the project.") && there.contains("A hook starts ../there.md, which lies outside the project.\n    Put the program into the project,"), "{there}");
+    assert_eq!(there.replace("there.md", "gone.md"), said("gone.md"));
+    // A part of a repository may use what stands above it, up to the top.
+    fs::create_dir(project.join("part")).unwrap();
+    fs::write(project.join("part/CLAUDE.md"), "@../there.md\n@../CLAUDE.md\n@../../there.md\n").unwrap();
+    let part = out(&gal(&project.join("part"), programs(&[]).path(), &["scan", "--all"]));
+    assert!(part.contains("pulls in ../there.md, which isn't there.") && !part.contains("../CLAUDE.md") && part.contains("../../there.md, which lies outside"), "{part}");
+}
+
 #[test]
 fn every_fault_is_found_and_says_what_to_do() {
     let dir = tree(FAULTS);
@@ -151,7 +174,7 @@ fn what_is_no_fault_is_not_told() {
         assert_eq!(seen.contains("Nothing to fix."), wanted, "{seen}");
     }
     // The real faults beside them are still told.
-    for (name, claude, wanted) in [("CLAUDE.md", "Mine.\n", "Claude Code doesn't read AGENTS.md."), (".claude/CLAUDE.md", "@AGENTS.md\n", ".claude/CLAUDE.md pulls in AGENTS.md, which isn't there."), ("CLAUDE.md", "@../../AGENTS.md\n", "pulls in ../../AGENTS.md, which isn't there.")] {
+    for (name, claude, wanted) in [("CLAUDE.md", "Mine.\n", "Claude Code doesn't read AGENTS.md."), (".claude/CLAUDE.md", "@AGENTS.md\n", ".claude/CLAUDE.md pulls in AGENTS.md, which isn't there."), ("CLAUDE.md", "@../../AGENTS.md\n", "pulls in ../../AGENTS.md, which lies outside the project.")] {
         let seen = scan(&[("AGENTS.md", text), (name, claude)]);
         assert!(seen.contains(wanted), "{wanted}: {seen}");
     }

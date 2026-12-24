@@ -18,6 +18,7 @@ export default async function Projects() {
   // What holds and who decided stand beside each project, as far as those two services answer.
   const holds = new Map(proofs?.map((line) => [line.id, line]))
   const decided = new Map(decisions?.map((line) => [line.id, line]))
+  const gone = projects ? (decisions ?? []).filter((line) => !projects.some((project) => project.id === line.id)) : []
   return <>
     <h1>Projects</h1>
     <p className="muted">What you wrote for your coding agents. Does it arrive, does it hold, and who decided?</p>
@@ -44,5 +45,6 @@ export default async function Projects() {
         </tbody>
       </table>
     </div>}
+    {gone.length > 0 && <p className="note">Not here any more, but with a record of who decided: {gone.map((line, n) => <span key={line.id}>{n > 0 && ', '}<Link href={`/projects/${encodeURIComponent(line.id)}`}>{line.name}</Link></span>)}</p>}
   </>
 }

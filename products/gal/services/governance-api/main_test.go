@@ -217,24 +217,32 @@ func TestAnotherSiteCannotWriteThroughABrowserHere(t *testing.T) {
 
 func TestOnlyWhatWasReadAtGitHubIsTakenAway(t *testing.T) {
 	s := open(t)
-	ask := func(method, from string) int {
-		r := httptest.NewRequest(method, "http://127.0.0.1/v1/decisions/shop", strings.NewReader(`{"schema":1,"project":"shop","computer":"GitHub","decisions":[]}`))
+	ask := func(method, from, computer string) (int, Project) {
+		r := httptest.NewRequest(method, "http://127.0.0.1/v1/decisions/shop", strings.NewReader(`{"schema":1,"project":"shop","computer":"`+computer+`","decisions":[{"rule":"secrets/*","verdict":"deny","owner":"Dana"}]}`))
 		if from != "" {
 			r.Header.Set(api.From, from)
 		}
 		w := httptest.NewRecorder()
 		s.h.ServeHTTP(w, r)
-		return w.Code
+		var p Project
+		json.Unmarshal(w.Body.Bytes(), &p)
+		return w.Code, p
 	}
-	for _, step := range []struct {
-		method, from string
-		want         int
+	// After each step: how many rules there are, and how many lines the record has. It never gets shorter (formal/Reports.lean of repositories-api).
+	for n, step := range []struct {
+		method, from         string
+		want, rules, changes int
 	}{
-		{"PUT", "github", 204}, {"DELETE", "", 405}, {"GET", "", 200}, {"DELETE", "github", 204}, {"GET", "", 404}, {"DELETE", "github", 204},
-		{"PUT", "github", 204}, {"PUT", "", 204}, {"DELETE", "github", 204}, {"GET", "", 200},
+		{"DELETE", "github", 204, 0, 0},
+		{"PUT", "github", 204, 1, 1}, {"DELETE", "", 405, 1, 1}, {"DELETE", "github", 204, 0, 2}, {"DELETE", "github", 204, 0, 2},
+		{"PUT", "github", 204, 1, 3}, {"PUT", "", 204, 1, 3}, {"DELETE", "github", 204, 1, 3},
 	} {
-		if got := ask(step.method, step.from); got != step.want {
-			t.Errorf("%s from %q = %d, want %d", step.method, step.from, got, step.want)
+		if got, _ := ask(step.method, step.from, "GitHub"); got != step.want {
+			t.Errorf("%d: %s from %q = %d, want %d", n, step.method, step.from, got, step.want)
+		}
+		code, p := ask("GET", "", "")
+		if there := n > 0; (code == 200) != there || len(p.Decisions) != step.rules || len(p.Record) != step.changes || p.Sealed != there {
+			t.Errorf("%d: after %s from %q: %d %+v", n, step.method, step.from, code, p)
 		}
 	}
 }

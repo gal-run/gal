@@ -179,6 +179,8 @@ type service struct {
 	got  []string
 	kept map[string]string
 	down bool
+	// takes is how long an answer takes.
+	takes time.Duration
 }
 
 func (s *service) take() []string {
@@ -193,6 +195,7 @@ func (s *service) take() []string {
 func behind(t *testing.T) *service {
 	s := &service{kept: map[string]string{}}
 	s.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		time.Sleep(s.takes)
 		s.mu.Lock()
 		defer s.mu.Unlock()
 		if r.Header.Get("Authorization") != "Bearer between us" || r.Header.Get(api.From) != api.AtGitHub || s.down {
@@ -297,7 +300,7 @@ func TestEachRepositoryIsAProjectOfItsTeam(t *testing.T) {
 	}
 	h.must()
 	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/_github", "PUT o42 /v1/projects/shop")
-	same(t, "decisions", h.decisions.take(), "PUT o42 /v1/decisions/shop")
+	same(t, "decisions", h.decisions.take(), "DELETE o42 /v1/decisions/_github", "PUT o42 /v1/decisions/shop")
 	if got := h.decisions.kept["/v1/decisions/shop"]; !strings.Contains(got, `"owner":"Dana"`) || !strings.Contains(got, `"computer":"GitHub"`) {
 		t.Error(got)
 	}
@@ -358,20 +361,135 @@ func TestEachRepositoryIsAProjectOfItsTeam(t *testing.T) {
 	h.hub.repos[0].pushed = "3"
 	delete(h.hub.repos[0].files, ".agents/rules.gal")
 	h.must()
-	same(t, "decisions", h.decisions.take(), "PUT o42 /v1/decisions/shop")
-	if got := h.decisions.kept["/v1/decisions/shop"]; !strings.Contains(got, `"decisions":[]`) {
-		t.Error(got)
-	}
+	same(t, "decisions", h.decisions.take(), "DELETE o42 /v1/decisions/shop")
 	h.reports.take()
 
-	// Another name, no files for agents any more, and out of sight.
-	h.hub.repos[0].name, h.hub.repos[0].pushed = "store", "4"
-	h.hub.repos[4].pushed, h.hub.repos[4].files = "2", map[string]string{"x": "y"}
+	// Another name, and out of sight.
+	h.hub.repos[0].name = "store"
 	h.must()
-	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/_github", "DELETE o42 /v1/projects/shop", "PUT o42 /v1/projects/store")
+	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/shop", "PUT o42 /v1/projects/store")
 	h.hub.repos = h.hub.repos[1:]
 	h.must()
 	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/store")
+}
+
+// Whoever may push to a repository can't make its project go: not without the files, and not with too many.
+func TestAProjectStaysAsLongAsItsRepository(t *testing.T) {
+	h := start(t)
+	shop := &repo{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n", ".agents/rules.gal": rules}}
+	h.hub.repos = []*repo{shop}
+	h.must()
+	first := h.reports.kept["/v1/projects/shop"]
+	h.reports.take()
+	h.decisions.take()
+
+	files := shop.files
+	shop.pushed, shop.truncated, shop.files = "2", true, map[string]string{"x": "y"}
+	h.must()
+	if known := h.state().All["1"]; known.Project != "shop" || known.Problem != errTooMany.Error() || len(h.reports.take())+len(h.decisions.take()) > 0 {
+		t.Errorf("%+v", known)
+	}
+	shop.pushed, shop.truncated = "3", false
+	h.must()
+	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/shop")
+	same(t, "decisions", h.decisions.take(), "DELETE o42 /v1/decisions/shop")
+	if now := h.reports.kept["/v1/projects/shop"]; strings.Contains(now, "AGENTS.md\"") || !strings.Contains(first, "AGENTS.md\"") {
+		t.Error(now)
+	}
+	shop.pushed, shop.files = "4", files
+	h.must()
+	same(t, "decisions", h.decisions.take(), "PUT o42 /v1/decisions/shop")
+	if h.reports.kept["/v1/projects/shop"] != first {
+		t.Error("it isn't as it was")
+	}
+}
+
+// Two repositories never share a project (one_holder in formal/Reports.lean).
+func TestANameBelongsToOneRepository(t *testing.T) {
+	h := start(t)
+	one := func(id int, name, text string) *repo {
+		return &repo{id: id, name: name, pushed: "1", files: map[string]string{text: "x\n"}}
+	}
+	h.hub.repos = []*repo{one(1, ".github", "AGENTS.md")}
+	h.must()
+	first := h.reports.kept["/v1/projects/_github"]
+	h.reports.take()
+
+	// Somebody makes another one, whose name is the same in the other services.
+	h.hub.repos = append(h.hub.repos, one(2, "_github", "GEMINI.md"))
+	h.must()
+	if state := h.state(); state.All["2"].Problem != errTaken.Error() || state.All["2"].Project != "" || h.reports.kept["/v1/projects/_github"] != first || len(h.reports.take()) > 0 {
+		t.Errorf("%+v", state)
+	}
+	// It doesn't take the first one along when it goes, and gets the name when the first one goes.
+	second := h.hub.repos[1]
+	h.hub.repos = h.hub.repos[:1]
+	h.must()
+	if len(h.reports.take()) > 0 {
+		t.Error("the project of another repository was taken away")
+	}
+	h.hub.repos = append(h.hub.repos, second)
+	h.must()
+	if h.state().All["2"].Problem != errTaken.Error() {
+		t.Error("it has the name of another one")
+	}
+	h.hub.repos = []*repo{second}
+	h.must()
+	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/_github", "PUT o42 /v1/projects/_github")
+	if state := h.state(); state.All["2"].Problem != "" || state.All["2"].Project != "_github" {
+		t.Errorf("%+v", state)
+	}
+
+	// Both are new, and are read at the same time.
+	both := start(t)
+	both.hub.repos = []*repo{one(1, ".github", "AGENTS.md"), one(2, "_github", "GEMINI.md")}
+	both.reports.takes = 200 * time.Millisecond
+	both.must()
+	same(t, "reports", both.reports.take(), "PUT o42 /v1/projects/_github")
+
+	// Two change their names with each other.
+	h.hub.repos = []*repo{one(3, "a", "AGENTS.md"), one(4, "b", "GEMINI.md")}
+	h.must()
+	a, b := h.reports.kept["/v1/projects/a"], h.reports.kept["/v1/projects/b"]
+	for range 20 {
+		h.hub.repos[0].name, h.hub.repos[1].name = h.hub.repos[1].name, h.hub.repos[0].name
+		h.must()
+		if state := h.state(); state.All["3"].Project != h.hub.repos[0].name || state.All["4"].Project != h.hub.repos[1].name || h.reports.kept["/v1/projects/a"] == "" || h.reports.kept["/v1/projects/b"] == "" {
+			t.Fatalf("%+v", state)
+		}
+	}
+	if h.reports.kept["/v1/projects/a"] != a || h.reports.kept["/v1/projects/b"] != b {
+		t.Error("a report stands under the wrong name")
+	}
+	// The old name can't be taken away yet: nothing is mixed up, and the next look tries it again.
+	h.hub.repos[0].name = "c"
+	h.reports.down = true
+	h.must()
+	if known := h.state().All["3"]; known.Name != "a" || known.Project != "a" {
+		t.Errorf("%+v", known)
+	}
+	h.reports.down = false
+	h.must()
+	if known := h.state().All["3"]; known.Project != "c" || h.reports.kept["/v1/projects/a"] != "" {
+		t.Errorf("%+v", known)
+	}
+}
+
+// A repository can't ask what else is on the computer that reads it.
+func TestARepositoryLearnsNothingAboutThisComputer(t *testing.T) {
+	h := start(t)
+	if err := os.WriteFile(filepath.Join(h.l.work, "there.md"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	for n, name := range []string{"there.md", "gone.md"} {
+		hook := `{"hooks":{"Stop":[{"hooks":[{"type":"command","command":"./../../` + name + `"}]}]}}`
+		h.hub.repos = append(h.hub.repos, &repo{id: n + 1, name: name, pushed: "1", files: map[string]string{"CLAUDE.md": "Use pnpm.\n@../../" + name + "\n", ".claude/settings.json": hook}})
+	}
+	h.must()
+	there, gone := h.reports.kept["/v1/projects/there.md"], h.reports.kept["/v1/projects/gone.md"]
+	if strings.Count(there, "lies outside the project") != 2 || strings.ReplaceAll(there, "there.md", "gone.md") != gone {
+		t.Errorf("%s\n%s", there, gone)
+	}
 }
 
 func TestOnlyWhatIsInTheRepositoryCounts(t *testing.T) {

@@ -130,6 +130,7 @@ const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shr
 const CHANGE_LAST: &[&str] = &["cp", "install", "rsync"];
 const GIT_CHANGES: &[&str] = &["checkout", "restore", "rm", "mv", "clean"];
 const GIT_FOLDERS: &[&str] = &["clone", "worktree", "submodule", "subtree"];
+const GH_FOLDERS: &[[&str; 2]] = &[["repo", "fork"], ["repo", "create"], ["release", "download"], ["run", "download"]];
 const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--attr-source", "--super-prefix", "--shallow-file"];
 const GIT_FLAGS: &[&str] = &[
     "-p", "-P", "--paginate", "--no-pager", "--bare", "--no-replace-objects", "--no-optional-locks", "--no-lazy-fetch", "--no-advice", "--literal-pathspecs", "--glob-pathspecs", "--noglob-pathspecs", "--icase-pathspecs", "-h", "--help", "-v", "--version",
@@ -458,9 +459,11 @@ impl Single {
                 out.extend(self.words[self.git().unwrap_or_default() + 1..].iter().filter(|w| !w.starts_with('-')).cloned());
                 out.extend((self.git_does() == "clean" || self.git_drops()).then(|| ".".into()));
             }
-            // They make a folder with files in it, called as somebody says or as the repository. Any word may be the one: which belong to an option, git knows.
-            _ if GIT_FOLDERS.contains(&self.git_does()) || (self.head() == "gh" && self.words.iter().any(|w| w == "clone")) => {
-                for word in self.words[1..].iter().map(|w| w.strip_prefix("--prefix=").unwrap_or(w)).filter(|w| !w.starts_with('-')) {
+            // They make a folder with files in it, called as somebody says or as the repository. Any word may be the one, also one that is joined to its option,
+            // as in `--prefix=a`, `--pref=a` and `-Pa`: which options there are, git knows.
+            _ if GIT_FOLDERS.contains(&self.git_does()) || (self.head() == "gh" && self.words.windows(2).any(|w| w[1] == "clone" || GH_FOLDERS.contains(&[w[0].as_str(), w[1].as_str()]))) => {
+                for word in &self.words[1..] {
+                    let word = if word.starts_with("--") { word.split_once('=').map_or("", |(_, name)| name) } else if word.starts_with('-') { word.get(2..).unwrap_or_default() } else { word };
                     let from = word.trim_end_matches('/').trim_end_matches("/.git");
                     out.extend([word.to_string(), from.rsplit(['/', ':']).next().unwrap_or(from).trim_end_matches(".git").to_string()]);
                 }

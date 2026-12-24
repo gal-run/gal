@@ -16,7 +16,15 @@ export default async function OneProject({ params, searchParams }: { params: Pro
   const { id } = await params
   const name = decodeURIComponent(id)
   const [project, registry, search, proofs, decisions] = await Promise.all([getProject(name), getAgents(), searchParams, getProofs(name), getDecisions(name)])
-  if (project === 'missing') notFound()
+  if (project === 'missing') {
+    if (!decisions || decisions === 'missing') notFound()
+    return <>
+      <p className="muted"><Link href="/projects">Projects</Link></p>
+      <h1>{decisions.name}</h1>
+      <p className="muted">This project isn&apos;t here any more. The record of its decisions stays.</p>
+      <Decided decisions={decisions} />
+    </>
+  }
   if (!project) return <><h1>Project</h1><Unavailable /></>
   const { report } = project
   const mine = new Set(report.agents.map((agent) => agent.id))

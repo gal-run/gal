@@ -19,7 +19,7 @@ export function Decided({ decisions }: { decisions: Decisions | 'missing' | null
     <p className="muted">No decision was sent for this project. A rule that refuses, asks or allows is one, and <code>owner</code> and <code>until</code> say who made it and until when.</p>
   </section>
   return <>
-    <section>
+    {decisions.decisions.length > 0 && <section>
       <h2>Who decided?</h2>
       <div className="table" role="region" aria-label="Who decided?" tabIndex={0}>
         <table className="decided">
@@ -36,7 +36,7 @@ export function Decided({ decisions }: { decisions: Decisions | 'missing' | null
         </table>
       </div>
       <p className="note">When the date of a decision is over, the agent asks a person until somebody decides again.</p>
-    </section>
+    </section>}
     <section>
       <h2>What changed</h2>
       {!decisions.sealed && <p className="note" role="alert">Lines of this record were changed or taken out after they were written.</p>}
