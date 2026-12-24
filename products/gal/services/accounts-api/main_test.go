@@ -165,6 +165,16 @@ func (h here) enter(who account, orgs ...map[string]any) ([]*http.Cookie, string
 	return last.Result().Cookies(), last.Header().Get("Location")
 }
 
+// plain gives the sign-in under the name that services use between them.
+func plain(cookies []*http.Cookie) (out []*http.Cookie) {
+	for _, c := range cookies {
+		if c.Name == "__Host-"+signedIn {
+			out = append(out, &http.Cookie{Name: signedIn, Value: c.Value})
+		}
+	}
+	return out
+}
+
 func (h here) status(cookies []*http.Cookie) (user struct {
 	User *struct {
 		ID    string
@@ -195,8 +205,16 @@ func TestAPersonSignsInAndIsInTheirOrganizations(t *testing.T) {
 	if user == nil || user.Login != "Dana" || len(user.Teams) != 3 || user.Team != (Team{"o42", "Acme", "admin"}) || user.Teams[1] != (Team{"o43", "Shop", "member"}) || user.Teams[2] != (Team{"u7", "Dana", "admin"}) {
 		t.Errorf("%+v", user)
 	}
-	// Another service of ours asks with the cookie who somebody is. This number stays the same.
-	if me := h.ask("GET", "/auth/me", "", cookies); me.Code != 200 || strings.TrimSpace(me.Body.String()) != `{"user":{"id":"github:7","login":"Dana"}}` || h.ask("GET", "/auth/me", "", nil).Code != 401 {
+	// Another app of the company has a cookie of the same name for all its addresses, and a browser sends that one first. It changes nothing here.
+	old := []*http.Cookie{{Name: signedIn, Value: "old"}}
+	if both := h.status(append(old, cookies...)).User; both == nil || both.ID != user.ID {
+		t.Errorf("with the cookie of another app: %+v", both)
+	}
+	if one := h.status(plain(cookies)).User; one != nil {
+		t.Errorf("a cookie that any address of the company can set signs somebody in: %+v", one)
+	}
+	// Another service asks who somebody is. This number stays the same.
+	if me := h.ask("GET", "/auth/me", "", plain(cookies)); me.Code != 200 || strings.TrimSpace(me.Body.String()) != `{"user":{"id":"github:7","login":"Dana"}}` || h.ask("GET", "/auth/me", "", nil).Code != 401 {
 		t.Errorf("%d %s", me.Code, me.Body)
 	}
 	// Dana takes another name at GitHub, and is still the same person.
@@ -208,7 +226,7 @@ func TestAPersonSignsInAndIsInTheirOrganizations(t *testing.T) {
 		t.Error("the token of GitHub still counts")
 	}
 	for _, c := range cookies {
-		if !c.HttpOnly || !c.Secure || c.SameSite != http.SameSiteLaxMode || c.Domain != "" {
+		if !strings.HasPrefix(c.Name, "__Host-") || c.Path != "/" || !c.HttpOnly || !c.Secure || c.SameSite != http.SameSiteLaxMode || c.Domain != "" {
 			t.Errorf("%s: %+v", c.Name, c)
 		}
 	}

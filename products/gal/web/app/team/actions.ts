@@ -3,7 +3,7 @@
 import { cookies } from 'next/headers'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
-import { ask, SESSION } from '@/lib/account'
+import { ask, session } from '@/lib/account'
 
 const send = (path: string, body: object) => ask(path, { method: 'POST', body: JSON.stringify(body) })
 
@@ -11,8 +11,9 @@ export async function signOut() {
   const answer = await ask('/auth/logout', { method: 'POST' })
   // Only when the sign-in really ended: otherwise the person must see that it didn't.
   if (!answer?.ok) redirect('/team?error=sign-out')
-  const all = await cookies()
-  all.delete(SESSION)
+  const kept = await session()
+  // A browser takes a cookie away only if it is told with the marks that its name asks for.
+  if (kept) (await cookies()).set(kept.name, '', { path: '/', maxAge: 0, httpOnly: true, sameSite: 'lax', secure: kept.name.startsWith('__Host-') })
   redirect('/login')
 }
 

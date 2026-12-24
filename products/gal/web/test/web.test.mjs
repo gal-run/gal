@@ -281,16 +281,19 @@ async function gitHub(people, connected = {}) {
   return { url: `http://127.0.0.1:${server.address().port}`, is: (name) => { next = name } }
 }
 
-/** One browser: it keeps the cookies of each host apart and follows every way, also to GitHub and back. */
-function browser() {
+/** One browser: it keeps the cookies of each host apart and follows every way, also to GitHub and back. `https` is an address that `at` answers here. */
+function browser(https, at) {
   const jars = { '127.0.0.1': {} }
   const go = async (url, init = {}) => {
     for (let i = 0; i < 12; i++) {
+      if (https && url.startsWith(https)) url = at + url.slice(https.length)
       if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) return { url, outside: true }
       const jar = jars[new URL(url).hostname] ??= {}
       const answer = await fetch(url, { ...init, redirect: 'manual', headers: { ...init.headers, cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ') } })
       for (const line of answer.headers.getSetCookie()) {
         const [, name, value] = line.match(/^([^=]+)=([^;]*)/)
+        // As browsers do: such a name counts only with these marks, also when the cookie is taken away.
+        if (name.startsWith('__Host-') && !(/; Secure/i.test(line) && /; Path=\/(;|$)/i.test(line) && !/; Domain=/i.test(line))) continue
         if (!value || /Max-Age=0|Expires=Thu, 01 Jan 1970/i.test(line)) delete jar[name]; else jar[name] = value
       }
       const to = answer.headers.get('location')
@@ -301,8 +304,9 @@ function browser() {
     throw new Error('it goes round in circles')
   }
   /** Sends the form with this button, as a browser without scripts does. */
-  const press = async (url, button, fields = {}) => {
+  const press = async (url, button, fields = {}, between = () => {}) => {
     const { html } = await go(url)
+    between()
     const form = [...html.matchAll(/<form[^>]*>.*?<\/form>/gs)].map(([text]) => text).find((text) => text.includes(button))
     assert.ok(form, `no form with ${button}`)
     const body = new FormData()
@@ -427,6 +431,37 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   assert.equal(new URL((await noa.go(`${web_}/projects?a=1`)).url).pathname, '/projects')
   // With the wrong way back it leads home and nowhere else.
   assert.equal(new URL((await noa.go(`${web_}/auth/github?redirect=//evil.example/x`)).url).origin, web_)
+})
+
+test('behind HTTPS, the cookie of another app of the company changes nothing', async () => {
+  const github = await gitHub({ dana: { user: { id: 7, login: 'dana' }, teams: [] } })
+  const [port, webPort, name] = [await freePort(), await freePort(), 'https://gal.example']
+  const [accounts, web_] = [`http://127.0.0.1:${port}`, `http://127.0.0.1:${webPort}`]
+  await start(`${WEB}../services/bin/accounts-api`, [], { env: { GAL_ADDR: `127.0.0.1:${port}`, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), GAL_TOKEN: 'x', GAL_WEB: name, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app', GITHUB_CLIENT_SECRET: 's', GAL_SIGNIN_OPEN: 'true' } }, `${accounts}/healthz`)
+  await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(webPort)], { cwd: WEB, env: { GAL_ACCOUNTS_URL: accounts, NEXT_TELEMETRY_DISABLED: '1' } }, `${web_}/logo.svg`)
+  github.is('dana')
+  const dana = browser(name, web_)
+  // The other app set it for all addresses of the company, so it comes first, and nobody here can take it away.
+  dana.jar.gal_session = 'old'
+  const first = await dana.go(`${web_}/projects`)
+  assert.equal(new URL(first.url).pathname, '/projects')
+  assert.match(first.html, /Sign out/)
+  // Another service gets the new one, under the plain name, and is told at the same address who that is.
+  const word = dana.jar['__Host-gal_session']
+  const { user } = await (await fetch(`${web_}/auth/me`, { headers: { cookie: `gal_session=${word}` } })).json()
+  assert.equal((await fetch(`${web_}/auth/me`, { headers: { cookie: 'gal_session=old' } })).status, 401)
+  assert.deepEqual(user, { id: 'github:7', login: 'dana' })
+  // Somebody else's sign-in under the plain name opens nothing.
+  for (const [cookie, to] of [[`gal_session=${word}`, '/auth/github']]) {
+    const no = await fetch(`${web_}/projects`, { headers: { cookie }, redirect: 'manual' })
+    assert.ok(no.headers.get('location')?.startsWith(`${to}?redirect=`), `${cookie}: ${no.status} ${no.headers.get('location')}`)
+  }
+  const lost = await dana.press(`${web_}/team`, 'Make it', { name: 'one' }, () => { delete dana.jar['__Host-gal_session'] })
+  assert.equal(new URL(lost.url).pathname, '/login')
+  await dana.go(`${web_}/projects`)
+  // Signed out is signed out, and the browser forgets it.
+  assert.equal(new URL((await dana.press(`${web_}/team`, 'Sign out')).url).pathname, '/login')
+  assert.deepEqual(Object.keys(dana.jar), ['gal_session'])
 })
 
 test('without a sign-in there is no trace of one', async () => {

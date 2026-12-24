@@ -56,8 +56,18 @@ type accounts struct {
 	token string
 }
 
+// named is the name of a cookie in the browser. With HTTPS it says that only this address may set it, so a cookie of the same name from another address of the
+// same company can't take its place.
+func (a accounts) named(name string) string {
+	if strings.HasPrefix(a.web, "https:") {
+		return "__Host-" + name
+	}
+	return name
+}
+
 func (a accounts) cookie(name, value string, most time.Duration) *http.Cookie {
-	c := &http.Cookie{Name: name, Value: value, Path: "/", HttpOnly: true, Secure: strings.HasPrefix(a.web, "https:"), SameSite: http.SameSiteLaxMode, MaxAge: int(most.Seconds())}
+	named := a.named(name)
+	c := &http.Cookie{Name: named, Value: value, Path: "/", HttpOnly: true, Secure: named != name, SameSite: http.SameSiteLaxMode, MaxAge: int(most.Seconds())}
 	if value == "" {
 		c.MaxAge = -1
 	}
@@ -120,7 +130,7 @@ func (a accounts) finish(w http.ResponseWriter, r *http.Request) {
 		a.wrong(w, r, "missing_code", "")
 		return
 	}
-	kept, err := r.Cookie(signingIn)
+	kept, err := r.Cookie(a.named(signingIn))
 	if err != nil {
 		a.wrong(w, r, "invalid_state", "")
 		return
@@ -156,7 +166,11 @@ func (a accounts) finish(w http.ResponseWriter, r *http.Request) {
 
 // signed is the person whose browser asks, with the teams that are still invited.
 func (a accounts) signed(r *http.Request) (word string, session Session, ok bool) {
-	c, err := r.Cookie(signedIn)
+	return a.holds(r, a.named(signedIn))
+}
+
+func (a accounts) holds(r *http.Request, cookie string) (word string, session Session, ok bool) {
+	c, err := r.Cookie(cookie)
 	if err != nil {
 		return "", Session{}, false
 	}
@@ -202,13 +216,18 @@ func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 	api.Send(w, http.StatusOK, out)
 }
 
-// me says to another service of ours who the person is whose cookie it was given.
-func (a accounts) me(w http.ResponseWriter, _ *http.Request, _ string, session Session) {
+// me says to another service who the person is whose sign-in it was given. A service always calls it by its plain name.
+func (a accounts) me(w http.ResponseWriter, r *http.Request) {
+	_, session, ok := a.holds(r, signedIn)
+	if !ok {
+		api.Send(w, http.StatusUnauthorized, api.Problem{Error: "sign in first"})
+		return
+	}
 	api.Send(w, http.StatusOK, map[string]any{"user": map[string]string{"id": session.ID, "login": session.Login}})
 }
 
 func (a accounts) logout(w http.ResponseWriter, r *http.Request) {
-	if c, err := r.Cookie(signedIn); err == nil {
+	if c, err := r.Cookie(a.named(signedIn)); err == nil {
 		if err := a.people.End(c.Value); err != nil {
 			log.Print(err)
 			api.Send(w, http.StatusServiceUnavailable, api.Problem{Error: "the sign-in couldn't be ended: try again"})
@@ -340,7 +359,7 @@ func newHandler(a accounts) (http.Handler, error) {
 	mux.HandleFunc("GET /auth/github", a.begin)
 	mux.HandleFunc("GET /auth/github/callback", a.finish)
 	mux.HandleFunc("GET /auth/status", a.status)
-	mux.HandleFunc("GET /auth/me", a.person(a.me))
+	mux.HandleFunc("GET /auth/me", a.me)
 	mux.HandleFunc("POST /auth/logout", a.logout)
 	mux.HandleFunc("POST /auth/team", a.person(a.look))
 	mux.HandleFunc("GET /auth/keys", a.person(a.keys))

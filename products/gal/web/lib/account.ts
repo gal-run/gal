@@ -12,11 +12,17 @@ interface Status { signInMode: 'open' | 'allowlist' | 'closed'; web: string; use
 export const SESSION = 'gal_session'
 export const accounts = () => process.env.GAL_ACCOUNTS_URL
 
+/** The cookie of the sign-in. With HTTPS the accounts API puts `__Host-` before its name. A cookie of the plain name can then come from another app of the company, and the service doesn't take it. */
+export async function session() {
+  const all = await cookies()
+  return all.get(`__Host-${SESSION}`) ?? all.get(SESSION)
+}
+
 /** Asks the accounts API as the person whose browser asked. null when it doesn't answer. */
 export async function ask(path: string, init: RequestInit = {}) {
-  const session = (await cookies()).get(SESSION)?.value
+  const kept = await session()
   try {
-    return await fetch(accounts() + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(5000), headers: session ? { Cookie: `${SESSION}=${session}` } : {} })
+    return await fetch(accounts() + path, { ...init, cache: 'no-store', signal: AbortSignal.timeout(5000), headers: kept ? { Cookie: `${kept.name}=${kept.value}` } : {} })
   } catch (error) {
     console.error(`accounts API: ${path}: ${error}`)
     return null
@@ -32,7 +38,7 @@ export const getStatus = cache(async () => {
 
 /** Sends somebody to the sign-in, and then back to this page. Whose sign-in is over comes back from GitHub without a click. The way has no host in it: Next takes its own for `localhost`. */
 export async function signIn(): Promise<never> {
-  const to = (await cookies()).has(SESSION) ? '/auth/github' : '/login'
+  const to = await session() ? '/auth/github' : '/login'
   redirect(`${to}?redirect=${encodeURIComponent((await headers()).get('x-gal-path') ?? '/')}`)
 }
 
