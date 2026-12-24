@@ -129,16 +129,49 @@ const LEFT_OUT: &str = "(left out, because it looks like a key)";
 
 /// The text without the lines that seem to hold a key.
 fn without_key(text: &str) -> String {
-    text.split('\n').map(|line| if holds_key(line) { LEFT_OUT } else { line }).collect::<Vec<_>>().join("\n")
+    let lines: Vec<&str> = text.split('\n').collect();
+    let mut inside = 0;
+    let open = lines.iter().enumerate().map(|(n, &line)| {
+        if line.contains("-----BEGIN") && line.contains("PRIVATE KEY") {
+            // Such a key has many lines. Without its last one, everything counts that isn't a sentence.
+            let part = |l: &&&str| l.split_whitespace().count() < 2 || l.split_whitespace().any(|w| w.len() >= 40);
+            let end = lines[n..].iter().position(|l| l.contains("-----END")).unwrap_or_else(|| lines[n + 1..].iter().take_while(part).count());
+            inside = inside.max(n + end + 1);
+        }
+        if n < inside || holds_key(line) { LEFT_OUT } else { line }
+    });
+    open.collect::<Vec<_>>().join("\n")
 }
 
 /// Does a line hold a key: one that says itself what it is, or a value beside a name such as `API_KEY`? What only names a variable is none.
 fn holds_key(line: &str) -> bool {
-    static VALUE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"([\w.-]+)["']?\s*[=:]\s*["']?(?:(?i:bearer|basic|token)\s+)?([^\s"',;$<{()\[*][^\s"',;()]{7,})"#).unwrap());
+    static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"([\w.-]+)[\\"']*\s*[=:]\s*"#).unwrap());
+    static KIND: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?i:bearer|basic|token)\s+").unwrap());
     let signs = |c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-';
-    line.contains("PRIVATE KEY-----") || line.split(signs).any(|word| no_key("", word).is_err()) || line.split_whitespace().any(|word| no_key("", word).is_err())
-        // `token = readToken(file)` is a call.
-        || VALUE.captures_iter(line).any(|found| no_key(&found[1], "").is_err() && !line[found.get(0).unwrap().end()..].starts_with('('))
+    let quotes = |c: char| c == '\\' || c == '"' || c == '\'';
+    let secret = |name: &str| no_key(name, "").is_err();
+    // `--password x`, also as a list of words.
+    let words: Vec<&str> = line.split(|c: char| c.is_whitespace() || quotes(c) || ",[]".contains(c)).filter(|w| !w.is_empty()).collect();
+    line.split(signs).chain(line.split_whitespace()).any(|word| no_key("", word).is_err())
+        || words.windows(2).any(|w| w[0].starts_with('-') && !w[0].contains(['=', ':']) && secret(w[0]) && !w[1].starts_with('-') && is_value(w[1]))
+        // The names are looked for one by one, because one can stand in what looks like the value of another: `x=API_KEY=…`.
+        || NAME.captures_iter(line).filter(|found| secret(&found[1])).any(|found| {
+            let rest = &line[found.get(0).unwrap().end()..];
+            let bare = rest.trim_start_matches(quotes);
+            let bare = &bare[KIND.find(bare).map_or(0, |k| k.end())..];
+            let (value, after) = bare.split_at(bare.find(|c: char| c.is_whitespace() || quotes(c) || ",;()".contains(c)).unwrap_or(bare.len()));
+            // Behind a colon there can be a sentence: `The key: ask Dana`. And `token = readToken(file)` is a call.
+            let sure = found[0].ends_with('=') || rest.starts_with(quotes) || value.len() >= 8 || !after.contains(|c: char| c.is_alphanumeric());
+            let count = found[1].to_ascii_lowercase().ends_with("tokens") && value.chars().all(|c| c.is_ascii_digit());
+            sure && !count && is_value(value) && !after.starts_with('(')
+        })
+}
+
+/// Is this a value, and not a variable, a kind of value, or a word that stands for one?
+fn is_value(word: &str) -> bool {
+    const NONE: [&str; 22] = ["string", "str", "number", "boolean", "bool", "true", "false", "null", "none", "undefined", "any", "required", "optional", "to", "is", "for", "and", "or", "as", "with", "in", "from"];
+    let stands_for = word.chars().all(|c| c.is_ascii_uppercase() || c == '_') && ["KEY", "TOKEN", "SECRET", "PASSWORD", "NAME", "VALUE"].iter().any(|w| word.contains(w));
+    !word.is_empty() && !word.starts_with(['$', '<', '{', '(', '[', '*', '|']) && !stands_for && !NONE.contains(&word.to_ascii_lowercase().as_str())
 }
 
 fn effect(tool: &str) -> &str {
@@ -217,12 +250,29 @@ mod tests {
             format!("DB_PASSWORD: '{made_up}'"),
             "git clone https://me:hunter2@a.org/b".into(),
             "-----BEGIN PRIVATE KEY-----".into(),
+            "DB_PASSWORD=abc".into(),
+            "x=API_KEY=hunter2 npm test".into(),
+            "a?b=1&password=hunter2".into(),
+            "{\\\"password\\\": \\\"hunter2\\\"}".into(),
+            "password: hunter2".into(),
+            "mysql --password hunter2 shop".into(),
+            "\"args\": [\"--token\",\"hunter2\"]".into(),
         ] {
-            assert_eq!(without_key(&format!("before\n{line}\nafter")), format!("before\n{LEFT_OUT}\nafter"), "{line}");
+            assert_eq!(without_key(&format!("before\n{line}\nand after")), format!("before\n{LEFT_OUT}\nand after"), "{line}");
         }
-        for line in ["Never print a password.", "const token = readToken(file)", "API_KEY=$API_KEY npm test", "Authorization: Bearer ${TOKEN}", "The key: ask Dana", "tests: 12 passed", "sk-learn", "https://a.org/b?page=2"] {
+        for line in ["Never print a password.", "const token = readToken(file)", "API_KEY=$API_KEY npm test", "Authorization: Bearer ${TOKEN}", "The key: ask Dana", "tests: 12 passed", "sk-learn", "https://a.org/b?page=2",
+            "function login(password: string)", "maxTokens: 4096", "Use --token to sign in", "gh auth --token TOKEN", "a --key \"$KEY\"", "API_KEY=YOUR_KEY"] {
             assert_eq!(without_key(line), line);
         }
+        // A key of many lines, whole, cut off, and in a quote. A sentence that names one takes nothing else away.
+        let body = "MIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQC7".to_string();
+        for kind in ["PRIVATE KEY-----", "RSA PRIVATE KEY-----", "OPENSSH PRIVATE KEY-----", "PGP PRIVATE KEY BLOCK-----"] {
+            for (open, last) in [("", format!("{body}\nQ7==\n-----END {kind}\n")), ("", format!("{body}\nQ7==\n\n")), ("> ", format!("> {body}\n"))] {
+                let clean = without_key(&format!("before\n{open}-----BEGIN {kind}\n{open}{body}\n{last}And after it."));
+                assert!(clean.starts_with("before\n") && clean.ends_with("\nAnd after it.") && !clean.contains("MII") && !clean.contains("Q7"), "{clean}");
+            }
+        }
+        assert!(without_key("Look for -----BEGIN PRIVATE KEY----- in files.\nThen run the tests.").ends_with("\nThen run the tests."));
         // In an item, wherever it stands.
         let one = item("a", "control", &[("on", json!({ "effect": "run", "target": format!("a --key={made_up}") })), ("set", json!({ "password": "x", "effort": "low" })), ("say", json!(["a", { "program": format!("TOKEN={made_up} a") }]))]);
         assert!(one.matches(LEFT_OUT).count() == 3 && !one.contains(&made_up) && !one.contains("\"x\"") && one.contains("low"), "{one}");

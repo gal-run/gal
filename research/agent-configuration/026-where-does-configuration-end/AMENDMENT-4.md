@@ -167,14 +167,18 @@ The review read these changes too, and found eight more. The first two are the w
 | 84 | `CLAUDE.md`, a skill or a helper of a project can be a mere name that leads to a private file elsewhere. `gal ask` and `gal scan --gal` read it | it is left out, with a note in its place |
 | 85 | In `gal scan --gal`, a key was noticed in some texts and not in others: not in rules, nor in what was asked before | every text goes through the same check |
 | 86 | A key in quotes, in brackets or beside its name, as in `"password": "…"`, wasn't noticed inside a longer text | the line that holds it is left out |
+| 87 | A key of many lines, as in a private key file, lost only its first line | all its lines are left out, also when the last one is missing |
+| 88 | A short key, one after another name (`x=API_KEY=…`), and one after an option (`--password …`) weren't noticed | they are left out. A count, a kind of value such as `string`, and a sentence stay |
+| 89 | `{${A}file:…}` in a server's settings becomes `{file:…}` as soon as OpenCode has filled in an empty `A` | such a server isn't written for OpenCode |
+| 90 | OpenCode fills in its whole settings file, so also the names of servers, variables and headers | a name that it would change isn't written |
 
 ## Where we stop
 
-We stop here, and not because nothing can be left. Five searches have each found something. A sixth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
+We stop here, and not because nothing can be left. Six searches have each found something. A seventh would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
 
 How a line of the shell is read here matters for the rules that `gal` itself carries. Where Claude Code or Codex has a rule of its own for an item, the agent reads the line in its own way, and we haven't tested these lines there.
 
-Each of the 86 has a test, except 14. We also built 126 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds nine weren't noticed at first. For six of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
+Each of the 90 has a test, except 14. We also built 131 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds nine weren't noticed at first. For six of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
 
 One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
 

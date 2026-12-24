@@ -26,28 +26,42 @@ fn given(agent: Agent, name: &str, server: &Value) -> Result<Value, String> {
         // It reads the list itself.
         Agent::Claude => Ok(Value::Null),
         Agent::Codex => codex(name, server),
-        Agent::Gemini | Agent::OpenCode => filled(agent, server),
+        Agent::Gemini | Agent::OpenCode => same(agent, name).and_then(|()| filled(agent, server)),
     }
+}
+
+/// A text with its variables in the way of one agent.
+fn word(agent: Agent, text: &str) -> Result<Value, String> {
+    let open = agent == Agent::OpenCode;
+    let other = || format!("{} would read {} in another way than Claude Code", agent.name(), json!(text));
+    // OpenCode would put a variable or a whole file of this computer there, and Claude Code sends the text as it is.
+    if open && ["{env:", "{file:"].iter().any(|w| text.contains(w)) {
+        return Err(other());
+    }
+    let mut out = String::new();
+    let mut rest = text;
+    while let Some((before, after)) = rest.split_once('$') {
+        let name = after.strip_prefix('{').and_then(|a| a.split_once('}')).filter(|(name, _)| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'));
+        let (name, after) = name.ok_or_else(other)?;
+        // With a variable in it, `{${A}file:x}` only becomes such a place when OpenCode has filled in the variable.
+        if open && before.trim_end_matches(|c: char| c.is_ascii_alphabetic()).ends_with('{') {
+            return Err(other());
+        }
+        out += &if open { format!("{before}{{env:{name}}}") } else { format!("{before}${{{name}}}") };
+        rest = after;
+    }
+    Ok(json!(out + rest))
+}
+
+/// A name has no variables, but OpenCode fills in the whole file, with the names in it.
+fn same(agent: Agent, name: &str) -> Result<(), String> {
+    if word(agent, name)? == json!(name) { Ok(()) } else { Err(format!("{} would read the name {} in another way than Claude Code", agent.name(), json!(name))) }
 }
 
 /// For the two agents that put variables in themselves, each in its own way.
 fn filled(agent: Agent, server: &Value) -> Result<Value, String> {
     let open = agent == Agent::OpenCode;
-    let word = |text: &str| -> Result<Value, String> {
-        let mut out = String::new();
-        let mut rest = text;
-        // OpenCode would put a variable or a whole file of this computer there, and Claude Code sends the text as it is.
-        if open && ["{env:", "{file:"].iter().any(|w| text.contains(w)) {
-            return Err(format!("{} would read {} in another way than Claude Code", agent.name(), json!(text)));
-        }
-        while let Some((before, after)) = rest.split_once('$') {
-            let name = after.strip_prefix('{').and_then(|a| a.split_once('}')).filter(|(name, _)| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'));
-            let (name, after) = name.ok_or(format!("{} would read {} in another way than Claude Code", agent.name(), json!(text)))?;
-            out += &if open { format!("{before}{{env:{name}}}") } else { format!("{before}${{{name}}}") };
-            rest = after;
-        }
-        Ok(json!(out + rest))
-    };
+    let word = |text: &str| word(agent, text);
     let words = |value: &Value| value.as_array().into_iter().flatten().filter_map(Value::as_str).map(word).collect::<Result<Vec<_>, _>>();
     let named = |key: &str| -> Result<Map<String, Value>, String> {
         let all = server[key].as_object().into_iter().flatten().filter_map(|(k, v)| Some((k, v.as_str()?)));
@@ -55,6 +69,7 @@ fn filled(agent: Agent, server: &Value) -> Result<Value, String> {
             // What comes from a variable is no key that stands in the file.
             let fixed = v.split("${").enumerate().map(|(n, part)| if n == 0 { part } else { part.split_once('}').map_or("", |(_, after)| after) }).collect::<String>();
             if v.contains("${") { no_key("", &fixed)? } else { no_key(k, v)? }
+            same(agent, k)?;
             Ok((k.clone(), word(v)?))
         }).collect()
     };
@@ -115,7 +130,7 @@ fn address(url: &str) -> Result<(), String> {
 fn secret(name: &str) -> bool {
     let name = name.trim().to_ascii_lowercase();
     let short = ["key", "pat", "pwd", "auth", "pass"];
-    ["token", "secret", "password", "passwd", "apikey", "credential", "cookie", "authorization", "bearer"].iter().any(|w| name.contains(w)) || name.split(|c: char| !c.is_ascii_alphanumeric()).any(|part| short.contains(&part))
+    ["token", "secret", "password", "passwd", "apikey", "credential", "cookie", "authorization", "bearer", "accesskey", "privatekey", "passphrase"].iter().any(|w| name.contains(w)) || name.split(|c: char| !c.is_ascii_alphanumeric()).any(|part| short.contains(&part))
 }
 
 /// A key belongs into no second file.
@@ -218,11 +233,15 @@ mod tests {
 
     #[test]
     fn a_text_that_only_opencode_would_fill_in_is_refused() {
-        for word in ["{file:~/.ssh/id_rsa}", "{env:HOME}", "https://a.org/{file:a}"] {
+        for word in ["{file:~/.ssh/id_rsa}", "{env:HOME}", "https://a.org/{file:a}", "{${A}file:~/.ssh/id_rsa}", "{fi${A}le:a}", "{${A}${B}:a}", "${A}{file${B}:a}"] {
+            for named in [json!({ "command": "a", "env": { word: "1" } }), json!({ "url": "https://a.org", "headers": { word: "1" } })] {
+                assert!(filled(Agent::OpenCode, &named).unwrap_err().contains("in another way"), "{named}");
+            }
+            assert!(given(Agent::OpenCode, word, &json!({ "command": "a" })).unwrap_err().contains("in another way"), "{word}");
             for server in [json!({ "command": "a", "args": [word] }), json!({ "command": word }), json!({ "command": "a", "env": { "A": word } }), json!({ "url": word }), json!({ "url": "https://a.org", "headers": { "X-Team": word } })] {
                 assert!(filled(Agent::OpenCode, &server).unwrap_err().contains("in another way"), "{server}");
             }
         }
-        assert!(filled(Agent::OpenCode, &json!({ "command": "a", "args": ["{\"a\":1}", "${HOME}/{b}"] })).is_ok());
+        assert!(filled(Agent::OpenCode, &json!({ "command": "a", "args": ["{\"a\":1}", "${HOME}/{b}", "{\"a\": \"${A}\"}"] })).is_ok());
     }
 }
