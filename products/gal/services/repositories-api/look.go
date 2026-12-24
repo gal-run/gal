@@ -633,7 +633,7 @@ func (d *laid) follow(ctx context.Context, link File, find bool) error {
 
 // gal starts the command with nothing of this computer: no home, no settings, no agents.
 func (l Looker) gal(ctx context.Context, args ...string) ([]byte, error) {
-	ctx, cancel := context.WithTimeout(ctx, time.Minute)
+	ctx, cancel := context.WithTimeout(ctx, l.long)
 	defer cancel()
 	run := exec.CommandContext(ctx, l.program, args...)
 	run.Dir = l.work

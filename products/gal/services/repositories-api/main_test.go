@@ -899,6 +899,20 @@ func TestNoRepositoryTakesTheTurnOfTheOthers(t *testing.T) {
 	}
 }
 
+func TestAGalThatHangsIsGivenUp(t *testing.T) {
+	h := start(t)
+	h.l.program = filepath.Join(t.TempDir(), "gal")
+	if err := os.WriteFile(h.l.program, []byte("#!/bin/sh\n[ \"$1\" = --version ] && echo gal || exec /bin/sleep 60\n"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	h.hub.repos = []*repo{{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}
+	h.l.long = time.Second
+	h.must()
+	if state := h.state(); state.Waiting != 0 || state.All["1"].Problem != errSlow.Error() {
+		t.Errorf("%+v", state)
+	}
+}
+
 func TestAProblemOfAnOlderVersionIsTriedAgain(t *testing.T) {
 	h := start(t)
 	h.hub.repos = []*repo{{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}

@@ -143,7 +143,7 @@ func settings(env func(string) string) (l Looker, address, folder string, err er
 		return l, "", "", errors.New("GAL_GOVERNANCE_URL: " + err.Error())
 	}
 	l.app = App{github.Site{Address: site.String(), Client: &http.Client{Timeout: 30 * time.Second}}, env("GITHUB_CLIENT_ID"), key, time.Now}
-	l.program, l.token, l.client, l.turn, l.long = cmp.Or(env("GAL_BIN"), "gal"), token, &http.Client{Timeout: 10 * time.Second}, 2*time.Minute, 90*time.Second
+	l.program, l.token, l.client, l.turn, l.long = cmp.Or(env("GAL_BIN"), "gal"), token, &http.Client{Timeout: 10 * time.Second}, 3*time.Minute, 2*time.Minute
 	// Its own sum is its version: nobody has to remember to count one up.
 	self, err := os.Executable()
 	if err != nil {
