@@ -1,6 +1,6 @@
 # Changelog
 
-What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the service and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
+What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
 ## [0.3.0](https://github.com/gal-run/gal/releases/tag/v0.3.0) - 2026-12-23
 
@@ -19,12 +19,15 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 - **`gal scan --gal`** prints everything that decides what Claude Code does in a project as one text in the form of GAL: instructions, rules, skills, helpers, settings, permissions, hooks, tool servers, and what happened ([how](docs/scan.md)).
 - **Rules that look back**, such as "ask before every command once customer data was read", and a **memory** that both agents share. No list of permissions can say the first ([026](../../research/agent-configuration/026-where-does-configuration-end/README.md)). What happened is kept in the same format, as `[[query]]`, outside your project. A step takes about 2 ms, however long the session is, and an agent can be handed over with what it did ([030](../../research/agent-configuration/030-what-an-agent-is-made-of/README.md)).
 - **A misspelled setting** is found when its name is close to a documented one. In the settings of 105 public projects this told one name, and it was one that Claude Code's documentation doesn't have.
-- **`gal send`** shows the report to your team in the web app. It sends names and answers, never the text of a file.
+- **An owner and a date for each rule.** `owner` and `until` say who decided a rule and until when. When the day is over, the agent asks a person until somebody decides again. A permission needs both, and it ends by itself ([the format](docs/format.md#who-decided-and-until-when)). It rests on the paper on governance, Theorems 6 and 10.
+- **`gal send`** shows your team what arrives, which rules held when they were last tried on each computer, and who decided them ([what is sent](docs/send.md)).
 - **A longer `AGENTS.md` for Codex.** Codex cuts it after 32 KiB. The scan gives you the line that raises the limit in your project, and knows when it is there. With it, Codex sent the whole file in 27 of 27 public projects that it had cut.
 - **Skills that Codex knows by name only.** Since version 0.176, Codex doesn't tell its model what a skill is for. The scan says so and gives you the line that changes it. With a name that didn't say the task, Codex used a skill in 2 of 8 tries without its description, and in 8 of 8 with it ([question 024](../../research/agent-configuration/024-one-form-for-every-file/README.md)).
 - **`gal scan --for AGENT`** adds an agent that you may move to, and `--check` ends with exit code 1 when there is something to fix.
 - **Configurations API**: keeps one report for each project (`/v1/projects`). It asks for a token as soon as others can reach it.
-- **Web app**: a page for your projects, one for each project, a table of 27 agents, one page for each agent, and the documentation.
+- **Enforcements API**: says for each rule, computer and agent whether it was seen to hold (`/v1/proofs`). A try counts for seven days, and only for the rules as they are now. Everything else is not known.
+- **Governance API**: says who decided each rule, until when, and what it answers today (`/v1/decisions`). It writes down every change, and each line seals the ones before it.
+- **Web app**: a page for your projects, one for each project with what arrives, what holds, who decided and what changed, a table of 27 agents, one page for each agent, and the documentation.
 - **[Documentation](docs/start.md)**, in the repository and in the web app.
 
 ### Changed

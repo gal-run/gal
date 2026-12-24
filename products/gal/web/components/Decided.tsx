@@ -1,0 +1,48 @@
+import { Unavailable } from '@/components/Unavailable'
+import { day, type Change, type Decision, type Decisions } from '@/lib/api'
+
+const STATE = { 'in force': 'yes', 'ends soon': 'partly', ended: 'no', 'no owner': 'not known' } as const
+
+const words = (d: Decision) => [d.verdict, d.owner && `by ${d.owner}`, d.until && `until ${day(d.until)}`].filter(Boolean).join(', ')
+
+function changed({ before, after }: Change) {
+  if (!before) return `added: ${words(after!)}`
+  if (!after) return `removed (it was: ${words(before)})`
+  return `${words(before)} → ${words(after)}`
+}
+
+/** Who decided each rule, until when, and what changed since. */
+export function Decided({ decisions }: { decisions: Decisions | 'missing' | null }) {
+  if (decisions === null) return <section><h2>Who decided?</h2><Unavailable /></section>
+  if (decisions === 'missing' || (decisions.decisions.length === 0 && decisions.record.length === 0)) return <section>
+    <h2>Who decided?</h2>
+    <p className="muted">No decision was sent for this project. A rule that refuses, asks or allows is one, and <code>owner</code> and <code>until</code> say who made it and until when.</p>
+  </section>
+  return <>
+    <section>
+      <h2>Who decided?</h2>
+      <div className="table" role="region" aria-label="Who decided?" tabIndex={0}>
+        <table className="decided">
+          <thead><tr><th scope="col">Rule</th><th scope="col">Today</th><th scope="col">Owner</th><th scope="col">Until</th><th scope="col">State</th></tr></thead>
+          <tbody>
+            {decisions.decisions.map((d) => <tr key={d.rule}>
+              <th scope="row"><code>{d.rule}</code></th>
+              <td>{d.today}{d.today !== d.verdict && <small>it said {d.verdict}</small>}</td>
+              <td>{d.owner ?? '—'}</td>
+              <td>{d.until ? day(d.until) : '—'}</td>
+              <td><span className="answer" data-answer={STATE[d.state]}>{d.state}</span></td>
+            </tr>)}
+          </tbody>
+        </table>
+      </div>
+      <p className="note">When the date of a decision is over, the agent asks a person until somebody decides again.</p>
+    </section>
+    <section>
+      <h2>What changed</h2>
+      {!decisions.sealed && <p className="note" role="alert">Lines of this record were changed or taken out after they were written.</p>}
+      <ol className="record">
+        {decisions.record.slice(0, 50).map((c, n) => <li key={n}><time dateTime={c.at}>{day(c.at)}</time> <span className="muted">{c.from}</span> <code>{c.rule}</code> {changed(c)}{c.looser && <strong> Looser than before.</strong>}</li>)}
+      </ol>
+    </section>
+  </>
+}

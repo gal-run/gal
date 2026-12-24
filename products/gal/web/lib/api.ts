@@ -1,4 +1,4 @@
-// The configurations API (../services/configurations-api), read on the server: the browser never calls it and never sees the token.
+// The three services (../services), read on the server: the browser never calls them and never sees the token.
 
 export interface AgentFile { path: string; half: 'guidance' | 'controls'; base: 'project' | 'home' }
 /** What the documentation says the agent does with an item written for another agent (question 004). detail: which files, and under which limit. */
@@ -17,9 +17,27 @@ export interface Report { project: string; agents: { id: string; name: string }[
 export interface Project { id: string; sent_at: string; report: Report }
 export interface Summary { id: string; name: string; sent_at: string; agents: string[]; to_fix: number }
 
+/** What the enforcements API says: whether each rule was seen to hold. */
+export type State = 'holds' | 'partly' | "doesn't hold" | 'not known'
+export interface Held { computer: string; agent: string; state: State; why?: string; tried_at: string }
+export interface Proofs { days: number; rules: { name: string; states: Held[] }[] }
+export interface ProofLine { id: string; holds: number; open: number; unknown: number }
+
+/** What the governance API says: who decided, until when, and what changed. */
+export interface Decision { rule: string; verdict: 'deny' | 'ask' | 'allow' | 'program'; owner?: string; until?: string }
+export interface Standing extends Decision { state: 'in force' | 'ends soon' | 'ended' | 'no owner'; today: Decision['verdict'] }
+export interface Change { at: string; from: string; rule: string; before: Decision | null; after: Decision | null; looser: boolean }
+export interface Decisions { decisions: Standing[]; record: Change[]; sealed: boolean }
+export interface DecisionLine { id: string; no_owner: number; ended: number; ends_soon: number }
+
+const SERVICES = { configurations: ['GAL_API_URL', 8411], enforcements: ['GAL_ENFORCEMENTS_URL', 8412], governance: ['GAL_GOVERNANCE_URL', 8413] } as const
+type Service = keyof typeof SERVICES
+
 /** What the service answers, 'missing' when it has no such thing, or null when it doesn't answer. */
-async function read<T>(path: string): Promise<T | 'missing' | null> {
-  const base = process.env.GAL_API_URL ?? 'http://127.0.0.1:8411'
+async function read<T>(path: string, of: Service = 'configurations'): Promise<T | 'missing' | null> {
+  const [variable, port] = SERVICES[of]
+  // One address in GAL_API_URL serves all three, when something there leads each path to its service.
+  const base = process.env[variable] ?? process.env.GAL_API_URL ?? `http://127.0.0.1:${port}`
   const token = process.env.GAL_TOKEN
   try {
     const response = await fetch(base + path, { cache: 'no-store', signal: AbortSignal.timeout(5000), headers: token ? { Authorization: `Bearer ${token}` } : {} })
@@ -27,7 +45,7 @@ async function read<T>(path: string): Promise<T | 'missing' | null> {
     if (!response.ok) throw new Error(`HTTP ${response.status}`)
     return await response.json() as T
   } catch (error) {
-    console.error(`configurations API: ${path}: ${error}`)
+    console.error(`${of} API: ${path}: ${error}`)
     return null
   }
 }
@@ -36,5 +54,9 @@ const list = <T,>(answer: T | 'missing' | null) => (answer === 'missing' ? null 
 export const getAgents = async () => list(await read<Agents>('/v1/agents'))
 export const getProjects = async () => list(await read<Summary[]>('/v1/projects'))
 export const getProject = (id: string) => read<Project>(`/v1/projects/${encodeURIComponent(id)}`)
+export const getProofs = (id: string) => read<Proofs>(`/v1/proofs/${encodeURIComponent(id)}`, 'enforcements')
+export const getProofLines = async () => list(await read<ProofLine[]>('/v1/proofs', 'enforcements'))
+export const getDecisions = (id: string) => read<Decisions>(`/v1/decisions/${encodeURIComponent(id)}`, 'governance')
+export const getDecisionLines = async () => list(await read<DecisionLine[]>('/v1/decisions', 'governance'))
 
 export const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

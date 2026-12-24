@@ -3,8 +3,10 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Answers } from '@/components/Answers'
 import { Command } from '@/components/Command'
+import { Decided } from '@/components/Decided'
+import { Holds } from '@/components/Holds'
 import { Unavailable } from '@/components/Unavailable'
-import { day, getAgents, getProject } from '@/lib/api'
+import { day, getAgents, getDecisions, getProject, getProofs } from '@/lib/api'
 
 export const metadata: Metadata = { title: 'Project' }
 export const dynamic = 'force-dynamic'
@@ -12,7 +14,8 @@ export const dynamic = 'force-dynamic'
 /** The report of one project. `with` adds agents that somebody may move to: the report has an answer for each of the 27. */
 export default async function OneProject({ params, searchParams }: { params: Promise<{ id: string }>; searchParams: Promise<{ with?: string | string[] }> }) {
   const { id } = await params
-  const [project, registry, search] = await Promise.all([getProject(decodeURIComponent(id)), getAgents(), searchParams])
+  const name = decodeURIComponent(id)
+  const [project, registry, search, proofs, decisions] = await Promise.all([getProject(name), getAgents(), searchParams, getProofs(name), getDecisions(name)])
   if (project === 'missing') notFound()
   if (!project) return <><h1>Project</h1><Unavailable /></>
   const { report } = project
@@ -51,5 +54,8 @@ export default async function OneProject({ params, searchParams }: { params: Pro
       Read from the settings and from the agents&apos; documentation of {day(report.documentation_read)}, not tried.{' '}
       <Link href="/docs/scan">What the answers mean</Link>
     </p>
+
+    <Holds proofs={proofs} />
+    <Decided decisions={decisions} />
   </>
 }

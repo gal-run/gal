@@ -25,7 +25,7 @@ Does it arrive?                   Claude Code    Codex
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
 | `gal try` | breaks each rule on purpose, and shows which ones hold |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
-| `gal send` | shows the report to your team in the web app |
+| `gal send` | shows your team what arrives, what holds and who decided, in the web app |
 
 **[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
 
@@ -34,7 +34,9 @@ Does it arrive?                   Claude Code    Codex
 | Folder | What it is |
 |---|---|
 | [`cli/`](cli/) | the `gal` command (Rust) |
-| [`services/configurations-api/`](services/configurations-api/) | keeps the reports that a team sends (Go) |
+| [`services/configurations-api/`](services/configurations-api/) | what arrives, in every project of a team (Go) |
+| [`services/enforcements-api/`](services/enforcements-api/) | which rules hold, on every computer (Go) |
+| [`services/governance-api/`](services/governance-api/) | who decided each rule, until when, and what changed (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
 | [`docs/`](docs/) | how to use all of it |
 

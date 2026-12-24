@@ -1,7 +1,7 @@
-// The built web app against the real service: run `npm run build` first. `make test` in products/gal does both.
+// The built web app against the real command and services: run `npm run build` first. `make test` in products/gal does both.
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync } from 'node:fs'
+import { execFileSync, spawn } from 'node:child_process'
+import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
 import { get } from 'node:http'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -46,12 +46,17 @@ const REPORT = {
 }
 const put = (id, report) => fetch(`${service}/v1/projects/${id}`, { method: 'PUT', body: JSON.stringify(report) }).then((r) => assert.equal(r.status, 204))
 
-let service, app, allAgents
-before(async () => {
+/** One of the three services, with a new folder for what it keeps. */
+async function api(name) {
   const address = `127.0.0.1:${await freePort()}`
-  service = `http://${address}`
-  await start(process.env.API_BIN ?? `${WEB}../services/configurations-api/configurations-api`, [], { env: { GAL_ADDR: address, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')) } }, `${service}/healthz`)
-  app = await web(service)
+  await start(`${WEB}../services/bin/${name}`, [], { env: { GAL_ADDR: address, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')) } }, `http://${address}/healthz`)
+  return `http://${address}`
+}
+
+let service, enforcements, governance, app, allAgents
+before(async () => {
+  [service, enforcements, governance] = await Promise.all(['configurations-api', 'enforcements-api', 'governance-api'].map(api))
+  app = await web(service, { GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance })
   const { agents } = await (await fetch(`${service}/v1/agents`)).json()
   // The pages of all agents, one after the other.
   allAgents = (await Promise.all(agents.map(({ id }) => page(`${app}/agents/${id}`)))).join('\n')
@@ -92,6 +97,52 @@ test('a project shows the words of the command: what arrives and what to do', as
   assert.match(html, /CLAUDE\.md names it/)
   assert.match(await page(`${app}/projects/tidy`), /<h2>Nothing to fix<\/h2>/)
   assert.equal((await fetch(`${app}/projects/gone`)).status, 404)
+})
+
+test('a project says whether each rule holds, who decided, and what changed', async () => {
+  assert.match(await page(`${app}/projects/shop`), /Nobody has tried the rules of this project yet/)
+  const send = (url, body) => fetch(url, { method: 'PUT', body: JSON.stringify(body) }).then((r) => assert.equal(r.status, 204))
+  const row = (name, answer, why) => ({ name, files: 1, agents: { 'claude-code': { answer, why } } })
+  await send(`${enforcements}/v1/proofs/shop/a1`, { schema: 1, project: 'shop', computer: 'laptop', rules: 'r1', tried: 'r1',
+    agents: [{ id: 'claude-code', name: 'Claude Code', at: Math.floor(Date.now() / 1000) }], rows: [row('deny run git push*', 'yes'), row('deny read .env', 'partly', 'a script still gets through')] })
+  const decisions = (list) => send(`${governance}/v1/decisions/shop`, { schema: 1, project: 'shop', computer: 'laptop', decisions: list })
+  await decisions([{ rule: 'deny read .env', verdict: 'deny' }])
+  await decisions([{ rule: 'deny read .env', verdict: 'deny', owner: 'Dana', until: '2020-01-31' }, { rule: 'deny run git push*', verdict: 'deny', owner: 'Noa', until: '2999-01-31' }])
+  const html = await page(`${app}/projects/shop`)
+  assert.match(html, /data-answer="yes">.*?holds/)
+  assert.match(html, /a script still gets through/)
+  assert.match(html, /<td>ask<small>it said deny<\/small><\/td><td>Dana<\/td><td>31 January 2020<\/td>/)
+  assert.match(html, /<td>deny<\/td><td>Noa<\/td><td>31 January 2999<\/td>/)
+  assert.match(html, /deny → deny, by Dana, until 31 January 2020<strong> Looser than before\.<\/strong>/)
+  assert.match(html, /added: deny, by Noa, until 31 January 2999<\/li>/)
+  assert.doesNotMatch(html, /were changed or taken out/)
+  const listed = await page(`${app}/projects`)
+  assert.match(listed, /Don&#x27;t hold<\/th><th scope="col">To decide/)
+  // One rule holds only partly, and one decision has ended.
+  assert.match(listed.match(/<a href="\/projects\/shop">.*?<\/tr>/)[0], /data-answer="no">1<\/span><\/td><td><span class="answer" data-answer="no">1</)
+  assert.match(listed.match(/<a href="\/projects\/tidy">.*?<\/tr>/)[0], /not tried/)
+})
+
+test('what gal send brings is what the pages show', async () => {
+  const [home, folder] = [mkdtempSync(join(tmpdir(), 'gal-home-')), join(mkdtempSync(join(tmpdir(), 'gal-shop-')), 'sent')]
+  mkdirSync(join(folder, '.agents'), { recursive: true })
+  const rules = '[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\nowner = "Dana"\nuntil = "2999-01-31"\n\n[end]\n'
+  writeFileSync(join(folder, '.agents/rules.gal'), rules)
+  const gal = () => execFileSync(process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`, ['send'], { cwd: folder, encoding: 'utf8',
+    env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: 'tower', GAL_URL: service, GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance } })
+  assert.match(gal(), /Nobody has tried these rules here yet/)
+  let html = await page(`${app}/projects/sent`)
+  assert.match(html, /<code>read secrets\/\*<\/code><\/th><td>deny<\/td><td>Dana<\/td><td>31 January 2999<\/td>/)
+  assert.match(html, /<span class="muted">tower<\/span>/)
+  assert.match(html, /Nobody has tried the rules of this project yet/)
+  // A try leaves this behind. No such agent is on this computer now, so nobody knows any more.
+  const sum = (text) => [...Buffer.from(text)].reduce((all, byte) => BigInt.asUintN(64, (all ^ BigInt(byte)) * 0x100000001b3n), 0xcbf29ce484222325n).toString(16).padStart(16, '0')
+  mkdirSync(join(home, '.local/state/gal/tried'), { recursive: true })
+  const found = { when: Math.floor(Date.now() / 1000), program: 'gone', held: 1, failed: 0, unknown: 0, rules: { 'deny read secrets/*': { answer: 'yes' } } }
+  writeFileSync(join(home, `.local/state/gal/tried/${sum(realpathSync(folder))}.json`), JSON.stringify({ of: sum(rules), agents: { 'claude-code': found } }))
+  assert.match(gal(), /Sent what the last try saw on tower/)
+  html = await page(`${app}/projects/sent`)
+  assert.match(html, /<span class="answer" data-answer="not known">.*?there is another Claude Code since it was tried<\/small><\/td><td>Claude Code<\/td><td>tower<\/td>/)
 })
 
 test('another agent is one more column', async () => {
