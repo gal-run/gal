@@ -415,13 +415,37 @@ impl Single {
         self.git().map_or("", |n| &self.words[n])
     }
 
-    /// Does it make a folder, or put files into one? `gh` takes options anywhere, also between its words, as in `gh release -R a/b download`.
+    /// Does it make a folder, or put files into one? Two words say what `gh` does, and options can stand before each, as in `gh release -D a download`. Which of
+    /// them take a word isn't known here. So a word after an option can be its value and can be one of the two, and any reading counts.
     fn gh_makes(&self) -> bool {
-        // The two words that say what it does. When the shell puts one there, nobody knows it here.
-        let mut does = self.words.windows(2).filter(|w| !is_option(&w[1]) && !["-R", "--repo"].contains(&w[0].as_str())).map(|w| w[1].as_str());
-        let (first, second) = (does.next().unwrap_or_default(), does.next().unwrap_or_default());
-        let after = |group: &[&str]| self.words.iter().skip_while(|w| !group.contains(&w.as_str())).map(String::as_str).collect::<Vec<_>>();
-        self.head() == "gh" && (first.contains('$') || GH_FOLDERS.iter().any(|(group, makes)| (group.contains(&first) && second.contains('$')) || after(group).iter().any(|w| makes.contains(w))))
+        if self.head() != "gh" {
+            return false;
+        }
+        // Can the next word be the first of the two? Can it be the second, and what makes a folder then? And did the shell put words behind `-R`?
+        let (mut first, mut makes, mut hidden) = (true, Vec::new(), false);
+        for two in self.words.windows(2) {
+            let (before, word) = (two[0].as_str(), two[1].as_str());
+            let unknown = word.contains('$');
+            if ["-R", "--repo"].contains(&before) {
+                hidden |= unknown;
+                continue;
+            }
+            if is_option(word) {
+                continue;
+            }
+            if (first && unknown) || makes.iter().any(|m: &&[&str]| unknown || m.contains(&word)) {
+                return true;
+            }
+            let sure = !is_option(before) || before.contains('=');
+            if sure {
+                makes.clear();
+            }
+            if first {
+                makes.extend(GH_FOLDERS.iter().filter(|(group, _)| group.contains(&word)).map(|(_, m)| *m));
+            }
+            first &= !sure;
+        }
+        hidden && (first || !makes.is_empty())
     }
 
     /// Does it throw away what was changed in any file?
