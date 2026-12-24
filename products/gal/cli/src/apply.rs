@@ -8,6 +8,7 @@ use crate::agent::{Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
 use crate::follow::{is_a_name, real, PROGRAMS};
 use crate::form::{self, names_a_program, place, Decision, Item, FINISH};
 use crate::managed;
+use crate::memory;
 use crate::record::{Record, Wrote, RECORD};
 use crate::report::{self, Answer, Cell, Row};
 use crate::scan::project;
@@ -97,6 +98,9 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
         return refuses(why);
     }
     let (word, value) = item.word().ok_or("it has no word")?;
+    if let Some(address) = form::remembered(value).filter(|a| !memory::is_address(a)) {
+        return refuses(format!("{address} isn't the address of a repository that begins with https://, ssh:// or git@, without a password"));
+    }
     let named = item.when.get("program").or(if word == "perform" { Some(value) } else { value.get("program").filter(|_| names_a_program(value)) });
     if let Some(name) = named.and_then(Value::as_str).filter(|n| !(*n == "memory" && word == "say") && !starts(root, n)) {
         return refuses(format!("there is no program {name} in {PROGRAMS} that can be started"));
@@ -789,6 +793,7 @@ pub(crate) fn label(item: &Item) -> String {
     let first = item.word().map_or("?".into(), |(word, value)| match (word, value) {
         ("decide", v) => v.as_str().unwrap_or(if form::judged(v).is_some() { "judge" } else { "decide" }).into(),
         ("say", Value::String(text)) => format!("say {:?}", text.split_whitespace().collect::<Vec<_>>().join(" ")),
+        ("say", v) if form::remembered(v).is_some() => format!("say what {} remembers", form::remembered(v).map_or("?", memory::called)),
         ("set", Value::Object(v)) => format!("set {}", v.iter().map(|(k, v)| format!("{k} {}", v.as_str().unwrap_or("?"))).collect::<Vec<_>>().join(", ")),
         ("replace", Value::Array(v)) => format!("replace {}", v[0]),
         (word, Value::String(v)) => format!("{word} {v}"),

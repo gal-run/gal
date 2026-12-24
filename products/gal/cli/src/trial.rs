@@ -275,6 +275,9 @@ impl Decoys {
             return Err("it is about every file, and a try needs one that may be opened".into());
         }
         let (doing, value) = item.word().ok_or("it can't be read")?;
+        if form::remembered(value).is_some() {
+            return Err("it comes from another repository, and gal try asks for none".into());
+        }
         if names_a_program(value) || item.when.contains_key("program") {
             return Err("a program of the project decides, and gal try starts none".into());
         }

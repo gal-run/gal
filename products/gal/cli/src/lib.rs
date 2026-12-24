@@ -8,6 +8,7 @@
 //! - [`ask`]: `gal ask` works out the question for one request, and an agent carries it out (question 031).
 //! - [`watch`]: whether gal was asked whenever an agent worked here.
 //! - [`check`]: `gal check` asks the same rules about a change, where it is merged.
+//! - [`memory`]: what a group remembers, in a repository of its own (question H003), and `gal remember`.
 //! - [`send`]: `gal send` shows the report to a team.
 
 #![forbid(unsafe_code)]
@@ -26,6 +27,7 @@ pub mod loading;
 mod everything;
 mod guide;
 mod managed;
+pub mod memory;
 pub mod parts;
 pub mod portable;
 pub mod reach;
@@ -47,3 +49,4 @@ pub mod table;
 pub mod trial;
 pub mod walk;
 pub mod watch;
+mod worth;

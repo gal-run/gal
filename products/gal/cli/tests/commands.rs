@@ -2,7 +2,7 @@
 
 mod common;
 
-use common::takes;
+use common::{says, takes};
 use serde_json::Value;
 use std::fs;
 use std::path::Path;
@@ -559,6 +559,25 @@ fn sending_fails_plainly_and_keeps_a_token_off_open_lines() {
     for local in ["http://127.0.0.1:9", "http://localhost:9", "http://[::1]:9"] {
         let o = Command::new(BIN).env_clear().env("GAL_TOKEN", "made-up").current_dir(dir.path()).args(["send", "--to", local]).output().unwrap();
         assert!(err(&o).contains("no service answers at"), "{local}: {}", err(&o));
+    }
+}
+
+#[test]
+fn a_refusal_comes_with_the_words_of_the_service() {
+    let dir = tree(SMALL);
+    let answer = |kind: &str, body: &str| format!("HTTP/1.1 403 Forbidden\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{body}", body.len());
+    let long = "a".repeat(3000);
+    for (kind, body, shown) in [
+        ("application/json", "{\"error\":\"this team is closed\"}", " answered 403: this team is closed."),
+        ("text/plain; charset=utf-8", "not \u{1b}[31mhere\n", " answered 403: not \\u{1b}[31mhere."),
+        // A page of somebody on the way, and an answer that isn't JSON.
+        ("text/html", "<html>blocked</html>", " answered 403."),
+        ("application/json", "{\"error\"", " answered 403."),
+        ("text/plain", &long, &format!(" answered 403: {}.", "a".repeat(300))),
+    ] {
+        let (to, _) = says(1, answer(kind, body));
+        let o = gal(dir.path(), programs(&[]).path(), &["send", "--to", &to]);
+        assert!(o.status.code() == Some(1) && err(&o).contains(&format!("{to}{shown}")), "{shown}: {}", err(&o));
     }
 }
 

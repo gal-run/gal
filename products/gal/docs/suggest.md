@@ -5,6 +5,7 @@ Turns the lines that you wrote for your agents into rules that hold.
 ```
 gal suggest                              # reads AGENTS.md, CLAUDE.md, GEMINI.md, .claude/rules
 gal suggest --take 1,3 --owner Dana      # puts two of them into .agents/rules.gal
+gal suggest --worth                      # shows which lines an agent wouldn't follow by itself
 gal apply                                # gives them to your agents
 ```
 
@@ -51,6 +52,32 @@ A proposal can refuse, ask a person or tell something. It can never allow anythi
 ## From your risk register
 
 `gal suggest --from risks.csv` does the same with the decisions of [your risk register](register.md). Each rule then keeps the number, the owner and the last day of its decision.
+
+## Which lines an agent needs
+
+```
+$ gal suggest --worth
+acme-shop
+14 lines for your agents. 10 choices in them were asked 5 times of a model that didn't see them.
+
+An agent needs these
+    AGENTS.md:12  Dates in the API are days since 1 March 2000.
+        the same 0 of 5. Without the line: ISO 8601 strings (5 of 5)
+…
+It chooses the same without these
+    AGENTS.md:8  Indent with 2 spaces.
+        the same 5 of 5
+```
+
+Every session starts with all of your lines, so each one should tell the agent something that it doesn't choose by itself. Nobody can see that from the line. In [our study](https://github.com/gal-run/gal/blob/main/research/agent-configuration/022-how-many-bits-does-an-instruction-hold/README.md), two models guessed about nine of ten such choices in public projects from the names of the files.
+
+So `gal` asks. A model that reads your lines makes a question of each choice. Then the same model, which sees your files' names and how the project is built but none of the lines, answers it five times, with the options in another order each time. `gal` throws a question out if the answer shows in it, and counts.
+
+- **It is about choices**: a tool, a name, a format, a style. For what an agent mustn't do, its answer isn't what it does. A rule holds that, and [`gal try`](try.md) shows it.
+- **Five of five isn't a promise.** Take a line out, and watch for a while.
+- **Another model can need other lines.** `--with codex` and `--model NAME` ask that one.
+
+For our test project with 14 lines, it took 11 seconds and cost $0.13 at list prices.
 
 ## What it sends, and where
 

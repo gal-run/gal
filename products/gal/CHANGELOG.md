@@ -8,6 +8,8 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 - **Ready programs** for Linux and for a Mac, and [one line that installs them](docs/start.md#install). The script knows the sum of each. Whoever builds them from the same code gets the same bytes.
 - **`gal suggest`** reads the lines that you wrote for your agents and proposes rules for those that can hold. Each proposal is tried before you see it, on actions that it must refuse and on some that are fine. Nothing changes until you take one ([how](docs/suggest.md)). It rests on [E007](../../research/agent-configuration/E007-from-configuration-to-enforcement/README.md) and [H001](../../research/agent-configuration/H001-recursive-harness-improvement/README.md).
+- **`gal suggest --worth`** shows which of your lines an agent needs, and which it would follow without them ([how](docs/suggest.md#which-lines-an-agent-needs)). It rests on questions [020](../../research/agent-configuration/020-what-is-a-configuration-worth/README.md) and [022](../../research/agent-configuration/022-how-many-bits-does-an-instruction-hold/README.md).
+- **A memory for each group:** `say = { memory = "ADDRESS" }` starts a session with the notes of a group, and `gal remember` adds one. They lie in a repository of their own, so exactly the people who can read it get them ([how](docs/memory.md)). It rests on [H003](../../research/agent-configuration/H003-where-memory-lives/README.md).
 - **`gal check`** asks the same rules about a change, before it is merged, whoever made it ([how](docs/check.md)). It rests on the paper on enforcement, Theorem 4.
 - **`judge`**: another agent looks at the work, for what no pattern can say ([the format](docs/format.md#when-no-pattern-can-say-it)). It can only refuse more. It rests on the paper on enforcement, Theorems 16 to 18.
 - **At the end, an agent also hears what holds already**, beside everything that is still wrong.
@@ -22,6 +24,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Fixed
 
+- **`gal send` shows why a service refused**, and not only a number.
 - **`gal ask` puts no file into its question that a company's rule closes.** Before, it looked only at the rules of the project and at Claude Code's own. If the company's rules don't count any more, or if you give Claude Code options of your own that could close a file, no file goes along.
 - **Rules about the end also hold where git leaves the project out**, for example in a home folder that is itself kept in git. Before, `gal` found no file there and let everything pass.
 

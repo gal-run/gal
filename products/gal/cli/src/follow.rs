@@ -10,6 +10,7 @@ use crate::company;
 use crate::finish;
 use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State, FINISH};
 use crate::managed;
+use crate::memory;
 use crate::record::{sum, Record};
 use crate::second::{self, Asked};
 use crate::send;
@@ -827,6 +828,9 @@ impl<'a> Moment<'a> {
     fn program(&self, name: &str, new: &[Event], event: Option<&Event>) -> Option<Value> {
         if let Some(what) = name.strip_prefix(form::JUDGE) {
             return self.judge(what, event?, Duration::from_secs(80));
+        }
+        if let Some(address) = name.strip_prefix(form::REMEMBERS) {
+            return Some(json!(memory::told(address)));
         }
         if name == "memory" && !self.root.join(PROGRAMS).join(name).is_file() {
             return Some(json!(end_of(&fs::read_to_string(self.root.join(MEMORY)).unwrap_or_default())));

@@ -337,7 +337,7 @@ fn split(one: Map<String, Value>) -> Result<Item, String> {
             }
             "after" | "just" => needs(!texts(table(&value)?)?.is_empty(), "say what it is like"),
             "events" => needs(value.is_u64(), "events needs a number"),
-            "say" => needs(value.is_string() || names_a_program(&value), "say needs a text"),
+            "say" => needs(value.is_string() || names_a_program(&value) || remembered(&value).is_some(), "say needs a text"),
             "perform" | "program" => needs(value.is_string(), "the name of a program is a text"),
             "set" => needs(value.is_object(), "set needs braces, such as { effort = \"high\" }"),
             "replace" => needs(is_pair(&value) || value.is_string() || names_a_program(&value), "replace needs two texts: [\"find\", \"with\"]"),
@@ -369,10 +369,11 @@ pub type Known<'a> = (&'a Item, &'a State);
 
 /// The value itself, or what its program makes of the facts.
 fn value(given: &Value, programs: Programs, event: Option<&Event>) -> Option<Value> {
-    match judged(given) {
-        Some(what) => programs(&format!("{JUDGE}{what}"), event),
-        None if names_a_program(given) => programs(given["program"].as_str()?, event),
-        None => Some(given.clone()),
+    match (judged(given), remembered(given)) {
+        (Some(what), _) => programs(&format!("{JUDGE}{what}"), event),
+        (_, Some(address)) => programs(&format!("{REMEMBERS}{address}"), event),
+        _ if names_a_program(given) => programs(given["program"].as_str()?, event),
+        _ => Some(given.clone()),
     }
 }
 
@@ -381,6 +382,13 @@ pub const JUDGE: &str = "judge: ";
 
 pub fn judged(value: &Value) -> Option<&str> {
     value.as_object().filter(|v| v.len() == 1)?.get("judge")?.as_str().filter(|what| !what.trim().is_empty())
+}
+
+/// `{ memory = "ADDRESS" }`: what a group remembers, from a repository of its own. It stands for a program in the same way.
+pub const REMEMBERS: &str = "memory: ";
+
+pub fn remembered(value: &Value) -> Option<&str> {
+    value.as_object().filter(|v| v.len() == 1)?.get("memory")?.as_str().filter(|address| !address.trim().is_empty())
 }
 
 /// `{ program = "NAME" }`: a value that a program works out.

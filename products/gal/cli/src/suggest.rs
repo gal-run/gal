@@ -13,6 +13,7 @@ use crate::register::{self, Decided};
 use crate::second::{self, Asked};
 use crate::table::{clean, colour, paint};
 use crate::walk::{walk, Limits};
+use crate::worth;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
 use std::collections::BTreeMap;
@@ -23,6 +24,7 @@ use std::time::Duration;
 const USAGE: &str = "usage: gal suggest [FOLDER] [--with AGENT] [--model NAME]
        gal suggest [FOLDER] --from REGISTER
        gal suggest [FOLDER] --take 1,3 [--owner NAME] [--until DAY]
+       gal suggest [FOLDER] --worth
 
 Reads what you wrote for your agents and suggests rules for the lines that can hold by themselves.
 With --from it reads the decisions of your risk register instead, and each rule keeps their number,
@@ -36,6 +38,7 @@ your agents.
   --take 1,3    put these into .agents/rules.gal, or --take all
   --owner NAME  who decided it
   --until DAY   until when it counts, such as 2027-03-01
+  --worth       asks a model that doesn't see your lines what it would choose, and shows which of them it needs
 
 It sends these files to the agent's model, as the agent does itself, with the names of your files
 and the commands of your project.";
@@ -45,7 +48,7 @@ const FILES: [&str; 5] = ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md", "GEMINI
 /// So many letters go into one question. A longer text goes into several, which are asked at the same time.
 const LETTERS: usize = 24_000;
 const NAMES: usize = 200;
-const LATE: Duration = Duration::from_secs(300);
+pub(crate) const LATE: Duration = Duration::from_secs(300);
 
 const WORDS: &str = r#"People wrote lines for coding agents. You turn each line that asks something of an agent into the lightest rule that a program can hold. You only propose. A program tries your rule, and a person decides.
 
@@ -73,7 +76,7 @@ For each rule give "breaks", two or three actions that it must refuse, and "keep
 
 /// A line of a file, as the person wrote it.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq)]
-struct Line {
+pub(crate) struct Line {
     file: String,
     number: usize,
     text: String,
@@ -159,7 +162,7 @@ struct Found {
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut with, mut model, mut from, mut take, mut owner, mut until) = (None, None, None, None, None, None, None);
+    let (mut folder, mut with, mut model, mut from, mut take, mut owner, mut until, mut worth) = (None, None, None, None, None, None, None, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -179,6 +182,7 @@ pub fn run(args: Vec<String>) -> i32 {
             "--take" => take = args.next(),
             "--owner" => owner = args.next(),
             "--until" => until = args.next(),
+            "--worth" => worth = true,
             other if other.starts_with('-') || folder.is_some() => {
                 eprintln!("gal suggest: {other} isn't expected here\n{USAGE}");
                 return 2;
@@ -187,7 +191,12 @@ pub fn run(args: Vec<String>) -> i32 {
         }
     }
     let root = real(&folder.map_or_else(|| std::env::current_dir().unwrap_or_default(), |f: PathBuf| std::env::current_dir().unwrap_or_default().join(f)));
+    if worth && (take.is_some() || from.is_some()) {
+        eprintln!("gal suggest: --worth is about the lines that you wrote, so it goes without --take and --from");
+        return 2;
+    }
     let done = match take {
+        _ if worth => weigh(&root, with, model.as_deref()),
         Some(which) => put(&root, &which, owner, until),
         None => suggest(&root, with, model.as_deref(), from.as_deref()),
     };
@@ -203,6 +212,13 @@ pub fn run(args: Vec<String>) -> i32 {
     )
 }
 
+/// Which of the lines an agent needs.
+fn weigh(root: &Path, with: Option<Agent>, model: Option<&str>) -> Result<String, String> {
+    let project = Project::read(root)?;
+    let agent = project.reader(with, None)?;
+    worth::weigh(&project, agent, model, &crate::scan::project(root), colour())
+}
+
 /// Asks for proposals, tries them, and shows what is left.
 fn suggest(root: &Path, with: Option<Agent>, model: Option<&str>, from: Option<&str>) -> Result<String, String> {
     let mut project = Project::read(root)?;
@@ -215,11 +231,7 @@ fn suggest(root: &Path, with: Option<Agent>, model: Option<&str>, from: Option<&
         project.lines = entries.into_iter().map(|e| Line { file: name.clone(), number: e.number, text: format!("{}: {}", e.decided.r#ref, e.text), decided: Some(e.decided) }).collect();
         place = Some(name);
     }
-    if project.lines.is_empty() {
-        return Err(format!("there is nothing for agents in {}. It looks for {} and .claude/rules", root.display(), FILES.join(", ")));
-    }
-    let agent = with.or_else(|| second::installed(Agent::Claude)).ok_or("it needs Claude Code or Codex to read your lines, and neither is installed here")?;
-    eprintln!("{} reads {}\u{2026}", agent.name(), what(project.lines.len(), place.as_deref()));
+    let agent = project.reader(with, place.as_deref())?;
     let shape = shape();
     let asked = Asked { words: WORDS, shape: &shape, model, most: LATE };
     let ask = |question: &str| -> Result<(Vec<Said>, Option<f64>), String> {
@@ -254,12 +266,14 @@ fn without_null(value: Value) -> Value {
     }
 }
 
+/// An object with all of these parts.
+pub(crate) fn all(parts: Value) -> Value {
+    let names: Vec<String> = parts.as_object().map(|p| p.keys().cloned().collect()).unwrap_or_default();
+    json!({ "type": "object", "properties": parts, "required": names, "additionalProperties": false })
+}
+
 /// What the answer has to look like. Codex wants every part named as needed, so what can be left out can be null.
 fn shape() -> Value {
-    let all = |parts: Value| {
-        let names: Vec<String> = parts.as_object().map(|p| p.keys().cloned().collect()).unwrap_or_default();
-        json!({ "type": "object", "properties": parts, "required": names, "additionalProperties": false })
-    };
     let open = |mut one: Value| {
         one["type"] = json!([one["type"], "null"]);
         one
@@ -283,9 +297,9 @@ fn shape() -> Value {
 }
 
 /// What a question can tell about a project.
-struct Project {
+pub(crate) struct Project {
     root: PathBuf,
-    lines: Vec<Line>,
+    pub(crate) lines: Vec<Line>,
     files: Vec<String>,
     /// The commands with which the project checks itself, by a short name.
     commands: BTreeMap<String, String>,
@@ -296,7 +310,7 @@ struct Project {
 }
 
 /// Asks a model, and gives what it said about the lines, and what that cost.
-type Ask<'a> = &'a (dyn Fn(&str) -> Result<(Vec<Said>, Option<f64>), String> + Sync);
+type Ask<'a, T> = &'a (dyn Fn(&str) -> Result<(Vec<T>, Option<f64>), String> + Sync);
 
 impl Project {
     fn read(root: &Path) -> Result<Self, String> {
@@ -327,8 +341,18 @@ impl Project {
         Ok(Project { root: root.into(), commands: commands(&says, &files), lines, files, says, items })
     }
 
+    /// Who reads the lines, if there are any.
+    fn reader(&self, with: Option<Agent>, register: Option<&str>) -> Result<Agent, String> {
+        if self.lines.is_empty() {
+            return Err(format!("there is nothing for agents in {}. It looks for {} and .claude/rules", self.root.display(), FILES.join(", ")));
+        }
+        let agent = with.or_else(|| second::installed(Agent::Claude)).ok_or("it needs Claude Code or Codex to read your lines, and neither is installed here")?;
+        eprintln!("{} reads {}\u{2026}", agent.name(), what(self.lines.len(), register));
+        Ok(agent)
+    }
+
     /// Every line goes to one of the lists.
-    fn sort(&self, ask: Ask) -> Result<(Found, Option<f64>), String> {
+    fn sort(&self, ask: Ask<Said>) -> Result<(Found, Option<f64>), String> {
         let mut found = Found { lines: self.lines.len(), ..Found::default() };
         let (said, mut cost) = self.all_at_once(ask)?;
         let mut wrong = Vec::new();
@@ -374,7 +398,7 @@ impl Project {
     }
 
     /// The questions about all lines, asked at the same time.
-    fn all_at_once(&self, ask: Ask) -> Result<(Vec<Said>, Option<f64>), String> {
+    pub(crate) fn all_at_once<T: Send>(&self, ask: Ask<T>) -> Result<(Vec<T>, Option<f64>), String> {
         let mut parts: Vec<(usize, Vec<&Line>)> = vec![(0, Vec::new())];
         for line in &self.lines {
             let long = line.text.len() + 8;
@@ -411,18 +435,23 @@ impl Project {
         format!("{}\nThe lines, each with its number:\n{out}", self.about())
     }
 
-    /// What a rule for this project can name.
-    fn about(&self) -> String {
+    /// What an agent sees of the project before it opens anything.
+    pub(crate) fn seen(&self) -> String {
         let mut names: Vec<&str> = self.files.iter().take(NAMES).map(String::as_str).collect();
         let more = format!("and {} more", self.files.len().saturating_sub(NAMES));
         if self.files.len() > NAMES {
             names.push(&more);
         }
-        let commands: String = self.commands.iter().map(|(name, command)| format!("- {name}: {command}\n")).collect();
         let says: String = self.says.iter().map(|(name, text)| format!("{name} says:\n{}\n\n", text.trim())).collect();
+        format!("Files of the project: {}\n\n{says}", names.join(", "))
+    }
+
+    /// What a rule for this project can name.
+    fn about(&self) -> String {
+        let commands: String = self.commands.iter().map(|(name, command)| format!("- {name}: {command}\n")).collect();
         let held: String = self.items.iter().filter(|i| i.is_control()).map(|i| format!("- {}\n", apply::label(i))).collect();
         let held = if held.is_empty() { held } else { format!("These rules are there already, so leave out lines that they hold:\n{held}\n") };
-        format!("Commands for \"program\":\n{}\nFiles of the project: {}\n\n{says}{held}", if commands.is_empty() { "none\n".into() } else { commands }, names.join(", "))
+        format!("Commands for \"program\":\n{}\n{}{held}", if commands.is_empty() { "none\n".into() } else { commands }, self.seen())
     }
 
     fn again(&self, wrong: &[(Said, String)], right: &[Said]) -> String {
@@ -435,7 +464,11 @@ impl Project {
 
     /// The line that is meant, as it stands in the file, whatever the model made of it.
     fn line(&self, said: &Said) -> Option<&Line> {
-        self.lines.iter().find(|l| l.number == said.line && l.file == said.file)
+        self.line_at(&said.file, said.line)
+    }
+
+    pub(crate) fn line_at(&self, file: &str, number: usize) -> Option<&Line> {
+        self.lines.iter().find(|l| l.number == number && l.file == file)
     }
 
     /// Puts one proposal where it belongs, or says what is wrong with it.
@@ -671,9 +704,13 @@ fn shown(action: &Action) -> String {
     clean(&if cut.len() < line.len() { cut + "\u{2026}" } else { cut })
 }
 
+/// Where a line stands, and what it says.
+pub(crate) fn place(line: &Line) -> String {
+    clean(&format!("{}:{}  {}", line.file, line.number, line.text.trim_start_matches(['-', '*', ' '])))
+}
+
 fn show(name: &str, found: &Found, colour: bool) -> String {
     let bold = |t: &str| paint(t, "1", colour);
-    let place = |l: &Line| clean(&format!("{}:{}  {}", l.file, l.number, l.text.trim_start_matches(['-', '*', ' '])));
     let mut out = format!("{}\n", bold(&clean(name)));
     let (told, held): (Vec<&Suggestion>, Vec<&Suggestion>) = found.holds.iter().partition(|s| s.is_told());
     let moments = if told.is_empty() { String::new() } else { format!(", and {} can come only when needed", told.len()) };
@@ -701,7 +738,7 @@ fn show(name: &str, found: &Found, colour: bool) -> String {
     };
     part("Say one thing more, and these can hold too", found.missing.iter().map(|(l, ask)| format!("{}\n        {}", place(l), clean(ask))).collect());
     part("Your project says this already, so an agent finds it without the line", found.known.iter().map(|(l, seen)| format!("{}\n        {}", place(l), clean(seen))).collect());
-    part("Stays a sentence, because nothing that an agent does shows whether it was followed", found.advice.iter().map(&place).collect());
+    part("Stays a sentence, because nothing that an agent does shows whether it was followed", found.advice.iter().map(place).collect());
     part("A rule for this didn't pass our trial", found.failed.iter().map(|(l, why)| format!("{}\n        {}", place(l), clean(&why.chars().take(160).collect::<String>()))).collect());
     if !found.holds.is_empty() {
         out.push_str("\nRead each one: a model wrote it, and only you know what you meant. Take some:\n    gal suggest --take 1,2 --owner YOUR-NAME\n");

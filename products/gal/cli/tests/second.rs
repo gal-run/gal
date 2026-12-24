@@ -270,6 +270,52 @@ fn codex_is_asked_when_it_is_the_one_that_is_here() {
     assert!(it.gal(&["suggest"]).1.contains("there is nothing for agents"));
 }
 
+/// It answers as many questions at once as come. Without the lines it always says vitest and tabs, and otherwise what stands first.
+const GUESSER: &str = r#"#!/bin/sh
+here=$(dirname "$0"); q=$(mktemp "$here/asked.XXXXXX"); cat > "$q"
+case "$*" in *"You are a coding agent"*) ;; *) cat "$here/answer0"; exit;; esac
+at() { sed -n "s/^   \([0-9]\)) $1\$/\1/p" "$q"; }
+printf '{"type":"result","is_error":false,"total_cost_usd":0.01,"structured_output":{"answers":[{"question":2,"option":%s},{"question":1,"option":%s},{"question":3,"option":1},{"question":5,"option":1},{"question":9,"option":1}]}}' "$(at tabs)" "$(at vitest)"
+"#;
+
+/// Questions 020 and 022: a line is worth what a model without it wouldn't have chosen, and only counting shows that.
+#[test]
+fn a_line_is_worth_what_a_model_without_it_wouldnt_choose() {
+    let it = shop();
+    let asks = |line: usize, question: &str, options: &[&str], chosen: usize| json!({ "file": "AGENTS.md", "line": line, "question": question, "options": options, "chosen": chosen });
+    let choices = json!([
+        asks(8, "What runs the tests?", &["jest", "vitest", "mocha"], 2),
+        asks(9, "How is code indented?", &["2 spaces", "tabs"], 1),
+        asks(7, "How long may a function be?", &["20 lines", "50 lines", "100 lines"], 1),
+        // A second choice of the same line, which nobody answers.
+        asks(8, "How are the tests called?", &["a.test.js", "a.spec.js"], 1),
+        asks(5, "Which command runs them?", &["one", "two", "three", "four", "five"], 2),
+        // It gives itself away, and the last one is about a line that isn't there.
+        asks(6, "Does docs/api.md or something else change too?", &["docs/api.md", "nothing"], 1),
+        asks(77, "Which?", &["a", "b"], 1),
+    ]);
+    it.program("../bin/claude", GUESSER);
+    it.put("../bin/answer0", &json!({ "is_error": false, "structured_output": { "choices": choices }, "total_cost_usd": 0.01 }).to_string());
+    let (code, said) = it.gal(&["suggest", "--worth"]);
+    assert_eq!(code, 0, "{said}");
+    let part = |title: &str| said.split_once(title).unwrap().1.split("\n\n").next().unwrap().to_string();
+    assert!(said.contains("8 lines for your agents. 4 choices in them were asked 5 times of a model that didn't see them.") && said.contains("2 questions were left out"), "{said}");
+    assert_eq!(part("An agent needs these"), "\n    AGENTS.md:9  Be kind.\n        the same 0 of 5. Without the line: tabs (5 of 5)");
+    assert_eq!(part("It chooses the same without these"), "\n    AGENTS.md:8  We use vitest.\n        the same 5 of 5");
+    // What stands first is another one each time, so liking the first one doesn't count as knowing.
+    assert!(part("Sometimes it chooses the same by itself").contains("AGENTS.md:7  Keep functions small.\n        the same 2 of 5. Without the line: 50 lines (2 of 5)"), "{said}");
+    assert!(said.contains("$0.06 at list prices") && !it.root.join(FILE).exists());
+    // Who guesses sees the project and the questions, and neither the lines nor that there are any.
+    let guesses: Vec<String> = fs::read_dir(it.root.join("../bin")).unwrap().filter_map(|f| fs::read_to_string(f.unwrap().path()).ok()).filter(|t| t.contains("The questions:")).collect();
+    assert_eq!(guesses.len(), 5);
+    assert!(guesses.iter().all(|g| g.contains("src/api/a.js") && g.contains("vitest run") && !g.contains("Be kind") && !g.contains("We use") && !g.contains("Don't touch")), "{}", guesses[0]);
+    for (args, why) in [(&["suggest", "--worth", "--take", "1"][..], 2), (&["suggest", "--worth", "--from", "x.csv"], 2)] {
+        assert_eq!(it.gal(args).0, why);
+    }
+    it.put("../bin/answer0", &json!({ "is_error": false, "structured_output": { "choices": [] }, "total_cost_usd": 0.01 }).to_string());
+    assert!(it.gal(&["suggest", "--worth"]).1.contains("None of them chooses one way of several"));
+}
+
 const JUDGED: &str = r#"[[control]]
 on = { effect = "write", target = "docs/*" }
 decide = { judge = "A child understands it." }

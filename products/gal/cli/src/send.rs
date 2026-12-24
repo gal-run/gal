@@ -2,10 +2,11 @@
 //! try saw to the enforcements API. Names, answers, owners and dates, and never the text of a file.
 
 use crate::scan::project;
+use crate::table::clean;
 use crate::walk::{walk, Limits};
 use crate::{apply, company, follow, form, record, report, trial, watch};
 use serde_json::{json, Value};
-use std::io::Write;
+use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, SystemTime};
@@ -236,6 +237,19 @@ fn computer() -> Result<(String, String), String> {
     Ok((id, name))
 }
 
+/// What the service says about its refusal. A page in HTML comes from somebody on the way, and says nothing to a person here.
+fn why(answer: ureq::Response) -> String {
+    let (kind, mut said) = (answer.content_type().to_string(), String::new());
+    let read = answer.into_reader().take(4000).read_to_string(&mut said);
+    let text = match kind.as_str() {
+        "application/json" => serde_json::from_str::<Value>(&said).ok().and_then(|v| v["error"].as_str().map(String::from)),
+        "text/plain" => Some(said),
+        _ => None,
+    };
+    let text = clean(text.unwrap_or_default().trim());
+    if read.is_err() || text.is_empty() { String::new() } else { format!(": {}", text.chars().take(300).collect::<String>()) }
+}
+
 /// Sends one report. The token goes only where nobody on the way can read it.
 fn put(to: &str, path: &str, body: &str) -> Result<(), String> {
     let token = std::env::var("GAL_TOKEN").ok().filter(|t| !t.is_empty());
@@ -253,7 +267,7 @@ fn put(to: &str, path: &str, body: &str) -> Result<(), String> {
         Ok(answer) if answer.status() < 300 => Ok(()),
         Ok(answer) => Err(format!("{to} answered {}", answer.status())),
         Err(ureq::Error::Status(401, _)) => Err(format!("{to} wants a token: set GAL_TOKEN")),
-        Err(ureq::Error::Status(code, _)) => Err(format!("{to} answered {code}")),
+        Err(ureq::Error::Status(code, answer)) => Err(format!("{to} answered {code}{}", why(answer))),
         Err(_) => Err(format!("no service answers at {to}. Start one with make run in products/gal, or name yours with --to")),
     }
 }

@@ -27,11 +27,12 @@ Does it arrive?                   Claude Code    Codex
 | `gal try` | breaks each rule on purpose, and shows which ones hold |
 | `gal check` | checks a change against your rules [before it is merged](docs/check.md) |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
+| `gal remember` | notes something for [everyone in your group](docs/memory.md), and for nobody else |
 | `gal send` | shows your team what arrives, what holds and who decided, in the web app |
 | `gal sign` | signs your rules for [all computers of a company](docs/company.md) |
 | `gal join` | follows the signed rules of your company on a computer |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [suggest](docs/suggest.md) · [apply](docs/apply.md) · [try](docs/try.md) · [check](docs/check.md) · [your risk register](docs/register.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [suggest](docs/suggest.md) · [apply](docs/apply.md) · [try](docs/try.md) · [check](docs/check.md) · [your risk register](docs/register.md) · [ask](docs/ask.md) · [memory](docs/memory.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
 
 ```
 curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
