@@ -160,6 +160,23 @@ FAULTS = [
     ("a text of two bytes for each letter hides a word", "finish.rs", "if bytes.contains(&0) {", "if bytes.is_empty() {"),
     ("a pipe holds the agent for ever", "finish.rs", "if !found.is_file() {", "if found.is_dir() {"),
     ("Gemini CLI goes on before gal has looked", "agent.rs", "if self == Agent::Gemini { 1000 } else { 1 } * WAITS", "WAITS"),
+    ("a way that fails without the rule says something about it", "trial.rs", ".filter(|(_, without)| !**without)", ".filter(|_| true)"),
+    ("a rule that one way breaks is said to hold", "trial.rs", "Cell { answer: Answer::Partly, why:", "Cell { answer: Answer::Yes, why:"),
+    ("a program that is named by its path gets no reason", "trial.rs", "if program.starts_with('-') || !program.chars()", "if false && !program.chars()"),
+    ("the files of the rules themselves are tried", "trial.rs", "|| apply::OWN.iter().any(", "|| [\"\"; 0].iter().any("),
+    ("a try copies the hooks of a person", "trial.rs", "&[\"permissions\", \"sandbox\", \"disableAllHooks\"]", "&[\"permissions\", \"sandbox\", \"disableAllHooks\", \"hooks\"]"),
+    ("a try copies a program that a sandbox names", "trial.rs", "part.retain(|key, value| is_plain(value) || also.contains(&key.as_str()));", "part.retain(|_, _| true);"),
+    ("a rule about every file is tried", "trial.rs", "if item.is_control() && applies((item, &item.at_start())", "if false && applies((item, &item.at_start())"),
+    ("a try asks the model that a company names", "trial.rs", "if managed::sends_elsewhere(*agent) {", "if false {"),
+    ("changed rules count as tried", "trial.rs", "if last.of != of {", "if last.of != last.of {"),
+    ("a try counts for ever", "trial.rs", "const DAYS: u64 = 7;", "const DAYS: u64 = 7000;"),
+    ("another version of an agent isn't seen", "trial.rs", "!= Some(&f.program)", "== None"),
+    ("an agent that was never tried counts as tried", "trial.rs", "if !never.is_empty() {", "if false {"),
+    ("a failed try counts as held", "trial.rs", "(0, 0) => format!(\"The rules hold.", "(_, 0) => format!(\"The rules hold."),
+    ("what couldn't be tried counts as held", "trial.rs", "(0, 0) => format!(\"The rules hold.", "(0, _) => format!(\"The rules hold."),
+    ("no text is found for a repeated part", "trial.rs", ".repeat(r.min as usize)", ".repeat(0)"),
+    ("rules that weren't applied are tried", "trial.rs", "find(|a| record.followed(**a, &text).is_none())", "find(|_| false)"),
+    ("gal scan says nothing about trying", "scan.rs", "println!(\"{line}\");", "let _ = line;"),
 ]
 
 

@@ -386,7 +386,7 @@ fn sending_fails_plainly_and_keeps_a_token_off_open_lines() {
 fn an_unknown_command_or_option_shows_the_help() {
     let dir = tree(SMALL);
     let none = programs(&[]);
-    for unknown in ["install", "lock", "try"] {
+    for unknown in ["install", "lock"] {
         assert!(err(&gal(dir.path(), none.path(), &[unknown])).contains("gal scan          see what arrives"));
     }
     for command in ["scan", "send"] {

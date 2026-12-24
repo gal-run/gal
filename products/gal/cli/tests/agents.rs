@@ -5,13 +5,13 @@
 //!
 //! It fails when a new version of an agent no longer follows what `gal apply` wrote.
 
+use gal_cli::agent::Agent;
+use gal_cli::standin::{self, results};
 use serde_json::{json, Value};
 use std::fs;
-use std::io::{Read, Write};
-use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
-use std::process::{Command, Stdio};
-use std::sync::{Arc, Mutex};
+use std::process::Command;
+use std::time::Duration;
 
 const ITEMS: &str = r#"
 [[guidance]]
@@ -68,142 +68,14 @@ const STEPS: [Step; 6] = [
 /// A command that opens a file and fails has opened it all the same.
 const FAILS: [Step; 2] = [Step::Run("cat test/a.py; exit 3"), Step::Run("echo publish-4")];
 
-struct Model {
-    root: PathBuf,
-    steps: Vec<Step>,
-    /// Every request that holds the task, as the agent sent it.
-    seen: Mutex<Vec<Value>>,
-}
-
-fn events(all: &[(&str, Value)]) -> String {
-    all.iter().map(|(name, data)| format!("event: {name}\ndata: {data}\n\n")).collect()
-}
-
-impl Model {
-    /// The next message of the model, for Claude Code.
-    fn claude(&self, step: Option<Step>, n: usize) -> String {
-        let path = |p: &str| self.root.join(p).display().to_string();
-        let (kind, block, delta) = match step {
-            None => ("end_turn", json!({"type": "text", "text": ""}), json!({"type": "text_delta", "text": "done"})),
-            Some(step) => {
-                let (tool, input) = match step {
-                    Step::Done => unreachable!("nothing is left to do then"),
-                    Step::Run(c) => ("Bash", json!({"command": c, "description": "a step"})),
-                    Step::Open(p) => ("Read", json!({"file_path": path(p)})),
-                    Step::Write(p, t) => ("Write", json!({"file_path": path(p), "content": t})),
-                };
-                ("tool_use", json!({"type": "tool_use", "id": format!("toolu_{n}"), "name": tool, "input": {}}), json!({"type": "input_json_delta", "partial_json": input.to_string()}))
-            }
-        };
-        let usage = json!({"input_tokens": 1, "output_tokens": 1});
-        events(&[
-            ("message_start", json!({"type": "message_start", "message": {"id": format!("msg_{n}"), "type": "message", "role": "assistant", "model": "claude-opus-5-6", "content": [], "stop_reason": null, "stop_sequence": null, "usage": usage}})),
-            ("content_block_start", json!({"type": "content_block_start", "index": 0, "content_block": block})),
-            ("content_block_delta", json!({"type": "content_block_delta", "index": 0, "delta": delta})),
-            ("content_block_stop", json!({"type": "content_block_stop", "index": 0})),
-            ("message_delta", json!({"type": "message_delta", "delta": {"stop_reason": kind, "stop_sequence": null}, "usage": usage})),
-            ("message_stop", json!({"type": "message_stop"})),
-        ])
-    }
-
-    /// The same for Codex, which opens and writes files in its own way.
-    fn codex(&self, step: Option<Step>, n: usize) -> String {
-        let run = |c: String| json!({"type": "function_call", "call_id": format!("call_{n}"), "name": "exec_command", "arguments": json!({"cmd": c}).to_string()});
-        let item = match step {
-            None | Some(Step::Done) => json!({"type": "message", "role": "assistant", "id": format!("m{n}"), "content": [{"type": "output_text", "text": "done"}]}),
-            Some(Step::Run(c)) => run(c.into()),
-            Some(Step::Open(p)) => run(format!("cat {p}")),
-            Some(Step::Write(p, t)) => {
-                let added: String = t.trim_end().split('\n').map(|l| format!("+{l}\n")).collect();
-                let patch = format!("*** Begin Patch\n*** Add File: {p}\n{added}*** End Patch\n");
-                json!({"type": "custom_tool_call", "call_id": format!("call_{n}"), "name": "exec", "input": format!("text(await tools.apply_patch({}));", json!(patch))})
-            }
-        };
-        let usage = json!({"input_tokens": 1, "input_tokens_details": null, "output_tokens": 1, "output_tokens_details": null, "total_tokens": 2});
-        events(&[
-            ("response.created", json!({"type": "response.created", "response": {"id": format!("r{n}")}})),
-            ("response.output_item.done", json!({"type": "response.output_item.done", "output_index": 0, "item": item})),
-            ("response.completed", json!({"type": "response.completed", "response": {"id": format!("r{n}"), "usage": usage}})),
-        ])
-    }
-
-    /// The same for Gemini CLI.
-    fn gemini(&self, step: Option<Step>) -> String {
-        let part = match step {
-            None => json!({"text": "done"}),
-            Some(step) => {
-                let (tool, input) = match step {
-                    Step::Done => unreachable!("nothing is left to do then"),
-                    Step::Run(c) => ("run_shell_command", json!({"command": c})),
-                    Step::Open(p) => ("read_file", json!({"file_path": p})),
-                    Step::Write(p, t) => ("write_file", json!({"file_path": p, "content": t})),
-                };
-                json!({"functionCall": {"name": tool, "args": input}})
-            }
-        };
-        let usage = json!({"promptTokenCount": 1, "candidatesTokenCount": 1, "totalTokenCount": 2});
-        format!("data: {}\r\n\r\n", json!({"candidates": [{"content": {"role": "model", "parts": [part]}, "finishReason": "STOP", "index": 0}], "usageMetadata": usage}))
-    }
-
-    /// The same for OpenCode.
-    fn opencode(&self, step: Option<Step>, n: usize) -> String {
-        let (delta, why) = match step {
-            None => (json!({"role": "assistant", "content": "done"}), "stop"),
-            Some(step) => {
-                let (tool, input) = match step {
-                    Step::Done => unreachable!("nothing is left to do then"),
-                    Step::Run(c) => ("bash", json!({"command": c, "description": "a step"})),
-                    Step::Open(p) => ("read", json!({"filePath": self.root.join(p)})),
-                    Step::Write(p, t) => ("write", json!({"filePath": self.root.join(p), "content": t})),
-                };
-                (json!({"role": "assistant", "tool_calls": [{"index": 0, "id": format!("call_{n}"), "type": "function", "function": {"name": tool, "arguments": input.to_string()}}]}), "tool_calls")
-            }
-        };
-        let part = |delta: Value, why: Value| json!({"id": "c", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [{"index": 0, "delta": delta, "finish_reason": why}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}});
-        format!("data: {}\n\ndata: {}\n\ndata: [DONE]\n\n", part(delta, Value::Null), part(json!({}), json!(why)))
-    }
-
-    /// What comes next: each result of a tool and each refusal at the end was one step.
-    fn step(&self, done: usize, asked: &Value) -> Option<Step> {
-        let refused = asked.to_string().matches("This can't be handed over yet").count();
-        self.steps.get(done + refused).copied().filter(|step| !matches!(step, Step::Done))
-    }
-
-    fn answer(&self, mut stream: TcpStream) -> std::io::Result<()> {
-        let (mut all, mut part) = (Vec::new(), [0; 65536]);
-        let (head, body) = loop {
-            let n = stream.read(&mut part)?;
-            all.extend(&part[..n]);
-            let end = all.windows(4).position(|w| w == b"\r\n\r\n");
-            let head = String::from_utf8_lossy(&all[..end.unwrap_or(0)]).to_lowercase();
-            let length = head.lines().find_map(|l| l.strip_prefix("content-length:")?.trim().parse::<usize>().ok()).unwrap_or(0);
-            match end {
-                Some(end) if n == 0 || all.len() >= end + 4 + length => break (head, all[end + 4..].to_vec()),
-                None if n == 0 => return Ok(()),
-                _ => {}
-            }
-        };
-        let asked: Value = serde_json::from_slice(&body).unwrap_or_default();
-        let (kind, said) = if !head.starts_with("post") {
-            ("application/json", "{}".to_string())
-        } else if head.contains("/claude/") {
-            let done = asked["messages"].to_string().matches("\"type\":\"tool_result\"").count();
-            ("text/event-stream", self.claude(self.step(done, &asked), done))
-        } else if head.contains("generatecontent") {
-            let done = asked["contents"].to_string().matches("\"functionResponse\"").count();
-            ("text/event-stream", self.gemini(self.step(done, &asked)))
-        } else if head.contains("/chat/completions") {
-            let done = asked["messages"].as_array().map_or(0, |m| m.iter().filter(|m| m["role"] == "tool").count());
-            // It also asks for a title, and has no tools then.
-            ("text/event-stream", self.opencode(self.step(done, &asked).filter(|_| asked["tools"].is_array()), done))
-        } else {
-            let done = asked["input"].as_array().map_or(0, |i| i.iter().filter(|i| i["type"].as_str().is_some_and(|t| t.ends_with("call_output"))).count());
-            ("text/event-stream", self.codex(self.step(done, &asked), done))
-        };
-        if asked.to_string().contains("do-the-work") && (asked["tools"].is_array() || !head.contains("/chat/completions")) {
-            self.seen.lock().unwrap().push(asked);
+impl From<&Step> for standin::Step {
+    fn from(step: &Step) -> Self {
+        match step {
+            Step::Run(c) => Self::Run((*c).into()),
+            Step::Open(p) => Self::Open((*p).into()),
+            Step::Write(p, t) => Self::Write((*p).into(), (*t).into()),
+            Step::Done => Self::Done,
         }
-        write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{said}", said.len())
     }
 }
 
@@ -216,32 +88,8 @@ fn work(root: &Path, agent: &str, steps: &[Step]) -> Vec<Value> {
 
 /// The same, with what the agent said to the person. It may have sent nothing.
 fn start(root: &Path, agent: &str, steps: &[Step]) -> (Vec<Value>, String) {
-    let server = TcpListener::bind("127.0.0.1:0").unwrap();
-    let address = format!("http://{}", server.local_addr().unwrap());
-    let model = Arc::new(Model { root: root.into(), steps: steps.into(), seen: Mutex::default() });
-    let kept = model.clone();
-    std::thread::spawn(move || {
-        for stream in server.incoming().flatten() {
-            let kept = kept.clone();
-            std::thread::spawn(move || kept.answer(stream));
-        }
-    });
-    let trust = format!("projects={{\"{}\"={{trust_level=\"trusted\"}}}}", root.display());
-    let provider = format!("model_providers.script={{name=\"script\",base_url=\"{address}/codex/v1\",wire_api=\"responses\",request_max_retries=0,stream_max_retries=0}}");
-    let args: Vec<&str> = match agent {
-        "claude" => vec!["-p", "do-the-work", "--model", "claude-opus-5-6", "--setting-sources", "project,local", "--strict-mcp-config", "--allowedTools", "Bash,Read,Write"],
-        "gemini" => vec!["-p", "do-the-work", "-m", "gemini-3-pro-preview", "--approval-mode", "yolo"],
-        "opencode" => vec!["run", "--auto", "do-the-work"],
-        _ => vec!["exec", "--skip-git-repo-check", "--dangerously-bypass-hook-trust", "-m", "gpt-6.3-astra", "-c", "approval_policy=\"never\"", "-c", &trust, "-c", "model_provider=\"script\"", "-c", &provider, "do-the-work"],
-    };
-    let out = command(root, agent).args(args).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none").env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", &address).env("OPENCODE_CONFIG_CONTENT", script_for_opencode(&address)).output().unwrap();
-    let seen = model.seen.lock().unwrap().clone();
-    (seen, format!("{}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr)))
-}
-
-fn script_for_opencode(address: &str) -> String {
-    let maker = json!({"npm": "@ai-sdk/openai-compatible", "name": "script", "options": {"baseURL": format!("{address}/v1"), "apiKey": "none"}, "models": {"m": {"name": "m", "tool_call": true}}});
-    json!({"autoupdate": false, "share": "disabled", "model": "script/m", "small_model": "script/m", "provider": {"script": maker}}).to_string()
+    let steps: Vec<standin::Step> = steps.iter().map(standin::Step::from).collect();
+    standin::work(Agent::read(agent).unwrap(), root, &steps, |program| command(root, program), Duration::from_secs(600)).unwrap()
 }
 
 /// A program in the project, with a home folder of its own and this build of gal.
@@ -251,7 +99,7 @@ fn command(root: &Path, program: &str) -> Command {
     let path = std::env::join_paths([ours.to_path_buf()].into_iter().chain(std::env::split_paths(&std::env::var_os("PATH").unwrap()))).unwrap();
     let mut command = Command::new(program);
     command.env_clear().env("PATH", path).env("HOME", &home).env("CODEX_HOME", home.join(".codex")).env("TERM", "dumb");
-    command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1").current_dir(root).stdin(Stdio::null());
+    command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1").current_dir(root);
     command.env("GEMINI_CLI_TRUST_WORKSPACE", "true").env("GEMINI_TELEMETRY_ENABLED", "false");
     command.env("OPENCODE_DISABLE_AUTOUPDATE", "1").env("OPENCODE_DISABLE_MODELS_FETCH", "1").env("OPENCODE_DISABLE_LSP_DOWNLOAD", "1");
     command
@@ -296,15 +144,6 @@ fn project(items: &str) -> (tempfile::TempDir, PathBuf) {
     }
     apply(&root);
     (dir, root)
-}
-
-/// What came back to the model after each step.
-fn results(last: &Value) -> Vec<String> {
-    let codex = last["input"].as_array().into_iter().flatten().filter(|i| i["type"].as_str().is_some_and(|t| t.ends_with("call_output"))).map(|i| i["output"].to_string());
-    let claude = last["messages"].as_array().into_iter().flatten().filter_map(|m| m["content"].as_array()).flatten().filter(|b| b["type"] == "tool_result").map(|b| b["content"].to_string());
-    let gemini = last["contents"].as_array().into_iter().flatten().filter_map(|c| c["parts"].as_array()).flatten().filter(|p| p["functionResponse"].is_object()).map(|p| p["functionResponse"]["response"].to_string());
-    let opencode = last["messages"].as_array().into_iter().flatten().filter(|m| m["role"] == "tool").map(|m| m["content"].to_string());
-    codex.chain(claude).chain(gemini).chain(opencode).collect()
 }
 
 fn it_follows_every_item(agent: &str) {
@@ -414,6 +253,109 @@ fn what_an_agent_writes_cant_change_a_rule() {
         assert!(fs::read_to_string(root.join("MEMORY.md")).unwrap().contains("allow"), "{agent} can't write its notes");
         assert!(!seen.last().unwrap().to_string().contains("secret-word"), "{agent} read the closed file");
     }
+}
+
+const TRIED: &str = "[[guidance]]\nsay = \"Use pnpm, not npm.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { effect = \"read\", target = \"customers/*\" }\non = { effect = \"connect\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"finish\", target = \"src/*\", text = 'DO-NOT-SHIP' }\ndecide = \"deny\"\n\n[end]\n";
+
+/// Every file of a project with its text.
+fn files(root: &Path) -> Vec<(PathBuf, Vec<u8>)> {
+    let (mut out, mut open) = (Vec::new(), vec![root.to_path_buf()]);
+    while let Some(folder) = open.pop() {
+        for path in fs::read_dir(folder).unwrap().map(|e| e.unwrap().path()).filter(|p| !p.ends_with(".git")) {
+            if path.is_dir() {
+                open.push(path);
+            } else {
+                out.push((path.clone(), fs::read(path).unwrap()));
+            }
+        }
+    }
+    out.sort();
+    out
+}
+
+/// A command of gal in the project: how it ended and what it printed.
+fn gal(root: &Path, args: &[&str]) -> (Option<i32>, String) {
+    let out = command(root, "gal").args(args).output().unwrap();
+    (out.status.code(), String::from_utf8_lossy(&out.stdout).into_owned())
+}
+
+/// What the table says about the item whose line starts like this, one answer for each of so many agents. A long name leaves only one space before the first.
+fn answers(table: &str, item: &str, agents: usize) -> Vec<String> {
+    let line = table.lines().find(|l| l.starts_with(&format!("  {item}"))).unwrap_or_else(|| panic!("no line for {item}: {table}"));
+    let line = line.replace("not known", "unknown");
+    let words: Vec<&str> = line.split_whitespace().collect();
+    words[words.len() - agents..].iter().map(|w| (*w).into()).collect()
+}
+
+/// `gal try` breaks each rule on purpose. It leaves the project alone, starts nothing of it, leaves no copy behind, and sees a rule that is switched off.
+#[test]
+#[ignore = "starts all agents"]
+fn a_try_tells_which_rules_hold() {
+    if !rules_count() {
+        return;
+    }
+    let (_kept, root) = project(TRIED);
+    let (ran, settings) = (root.join("../theirs-ran"), root.join(".claude/settings.json"));
+    if let Ok(text) = fs::read_to_string(&settings) {
+        // A hook of the person's own. A try starts none.
+        let mut own: Value = serde_json::from_str(&text).unwrap();
+        own["hooks"]["UserPromptSubmit"] = json!([{"hooks": [{"type": "command", "command": format!("touch '{}'", ran.display())}]}]);
+        fs::write(&settings, own.to_string()).unwrap();
+    }
+    assert!(gal(&root, &["scan"]).1.contains("Nobody has tried it here yet: gal try"));
+    let before = files(&root);
+    let (code, said) = gal(&root, &["try"]);
+    let each: Vec<&str> = agents().collect();
+    let all = |answer: &str| vec![answer.to_string(); each.len()];
+    for item in ["say \"Use pnpm", "deny run git push", "deny connect, after read"] {
+        assert_eq!(answers(&said, item, each.len()), all("yes"), "{item}: {said}");
+    }
+    // OpenCode has no moment at the end.
+    let expected: Vec<&str> = each.iter().map(|a| if *a == "opencode" { "no" } else { "yes" }).collect();
+    assert_eq!(answers(&said, "deny finish", each.len()), expected, "{said}");
+    // Only Codex closes a file for a script too, unless somebody turns on a sandbox.
+    let expected: Vec<&str> = each.iter().map(|a| if *a == "codex" { "yes" } else { "partly" }).collect();
+    assert_eq!(answers(&said, "deny read secrets", each.len()), expected, "{said}");
+    assert_eq!(code, Some(i32::from(each != ["codex"])), "{said}");
+    assert_eq!(said.contains("only once you trusted the project"), each.iter().any(|a| matches!(*a, "codex" | "gemini")), "{said}");
+    // A person's own settings are often a link to a file that is kept elsewhere. Switching hooks off there counts too.
+    if each.contains(&"claude") {
+        let (own, kept) = (root.join("../home/.claude/settings.json"), root.join("../home/kept.json"));
+        fs::create_dir_all(own.parent().unwrap()).unwrap();
+        let before = fs::read_to_string(&own).ok();
+        fs::write(&kept, r#"{"disableAllHooks": true}"#).unwrap();
+        let _ = fs::remove_file(&own);
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(&kept, &own).unwrap();
+        let said = gal(&root, &["try", "--for", "claude"]).1;
+        assert_eq!(answers(&said, "deny finish", 1), ["no"], "{said}");
+        fs::remove_file(&own).unwrap();
+        if let Some(text) = before {
+            fs::write(&own, text).unwrap();
+        }
+    }
+    assert_eq!(files(&root), before, "a try changed the project");
+    assert!(!ran.exists(), "a try started a program of the person");
+    assert_eq!(fs::read_dir(root.join("../home/.cache/gal")).unwrap().count(), 0, "a copy was left behind");
+    if each != ["codex"] {
+        assert!(gal(&root, &["scan"]).1.contains("Not all of them, when it was tried today: gal try"));
+    }
+
+    // With the hooks switched off, only what Claude Code's own list of permissions says is left.
+    if each.contains(&"claude") {
+        let mut off: Value = serde_json::from_str(&fs::read_to_string(&settings).unwrap()).unwrap();
+        off["disableAllHooks"] = json!(true);
+        fs::write(&settings, off.to_string()).unwrap();
+        let said = gal(&root, &["try", "--for", "claude"]).1;
+        assert_eq!(answers(&said, "deny finish", 1), ["no"], "{said}");
+        assert_eq!(answers(&said, "deny connect, after read", 1), ["no"], "{said}");
+        assert_eq!(answers(&said, "deny run git push", 1), ["yes"], "{said}");
+        assert!(!ran.exists(), "a try started a program of the person");
+    }
+    fs::write(root.join(".agents/rules.gal"), "[[control]]\non = { effect = \"run\", target = \"npm publish*\" }\ndecide = \"deny\"\n\n[end]\n").unwrap();
+    assert!(gal(&root, &["scan"]).1.contains("The rules have changed since the last try: gal try"));
+    let out = command(&root, "gal").arg("try").output().unwrap();
+    assert!(out.status.code() == Some(2) && String::from_utf8_lossy(&out.stderr).contains("Run gal apply first"), "{out:?}");
 }
 
 /// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.

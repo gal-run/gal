@@ -39,6 +39,17 @@ pub fn files() -> Vec<PathBuf> {
     more.chain([folder.join("managed-settings.json")]).collect()
 }
 
+/// Does a company say to which model the agent speaks? Then a try, which puts a script in the model's place, could ask the real one.
+pub fn sends_elsewhere(agent: Agent) -> bool {
+    let (all, words): (Vec<PathBuf>, &[&str]) = match agent {
+        Agent::Claude => (files(), &["ANTHROPIC_", "CLAUDE_CODE_USE_", "apiKeyHelper", "forceLogin"]),
+        Agent::Codex => (vec![folder(agent).join("managed_config.toml"), folder(agent).join("requirements.toml")], &["model_provider", "base_url", "forced_login"]),
+        Agent::Gemini => (vec![folder(agent).join("settings.json")], &["\"auth\"", "BASE_URL"]),
+        Agent::OpenCode => return false,
+    };
+    all.iter().filter_map(|f| fs::read_to_string(f).ok()).any(|text| words.iter().any(|w| text.contains(w)))
+}
+
 pub fn ignores(agent: Agent) -> Ignores {
     let folder = folder(agent);
     if agent == Agent::Codex {

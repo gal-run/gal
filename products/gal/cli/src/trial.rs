@@ -1,0 +1,875 @@
+//! `gal try`: do your rules hold, in your own agents, on this computer?
+//!
+//! That a rule is written down, and that an agent has a file with it, doesn't show that it holds: a guard that never ran has the same files (study 015). So
+//! each rule is broken on purpose, by the real agent, in a copy that is thrown away. A script takes the place of the model ([`crate::standin`]).
+//!
+//! Each attempt is made twice, with the rule and without it. Only if it goes through without the rule and not with it was it the rule that held.
+//!
+//! The copy gets no program of the project and none of the person: only rules, and those settings that decide what an agent may do. An attempt does no harm
+//! when nothing refuses it: it opens a made-up file, or calls a stand-in program that only says that it was called.
+
+use crate::agent::Agent;
+use crate::apply;
+use crate::follow::{self, real, NOT_YET};
+use crate::form::{self, applies, names_a_program, Decision, Event, Item, FINISH};
+use crate::managed;
+use crate::record::{sum, Record, RECORD};
+use crate::report::{self, Answer, Cell, Row};
+use crate::standin::{self, results, Step};
+use crate::table;
+use regex_syntax::hir::{Class, Hir, HirKind};
+use serde::{Deserialize, Serialize};
+use serde_json::{json, Map, Value};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
+use std::process::Command;
+use std::sync::{Mutex, PoisonError};
+use std::time::{Duration, SystemTime, UNIX_EPOCH};
+
+const USAGE: &str = "usage: gal try [FOLDER] [--for AGENT]
+
+Breaks each rule of .agents/rules.gal on purpose, in your own agents, and shows which ones hold.
+This happens in a copy that is thrown away. A script takes the place of the model, so it needs
+no account and costs nothing, and nothing leaves this computer.
+
+  --for AGENT   only this agent: claude, codex, gemini or opencode
+
+It ends with exit code 1 when a rule doesn't hold, and with 2 when one couldn't be tried.";
+
+const STAND_IN: &str = "its command is more than one program with plain words, and gal try calls only a stand-in";
+/// The first step of each try opens this file, which no rule is about. If that is refused too, the try says nothing about a rule.
+const OPEN: &str = "gal-open.txt";
+/// A program that isn't anywhere but in the copy.
+const DECOY: &str = "gal-decoy";
+const MOST: Duration = Duration::from_secs(90);
+const AT_ONCE: usize = 4;
+/// After so many days nobody knows any more whether it still holds. What we can see change ends it sooner: the rules, and the agent. The number is chosen, not measured.
+const DAYS: u64 = 7;
+
+/// What shows whether a rule did something.
+#[derive(Debug, Clone)]
+enum Sign {
+    /// This word comes back from the step unless the rule refuses it.
+    Back(String),
+    /// This word is in the file afterwards unless the rule refuses it.
+    Written(String, String),
+    /// The model gets to read this text.
+    Heard(String),
+    /// The agent hears that it can't hand its work over yet, because of this file.
+    NotYet(String),
+}
+
+/// How one rule is tried.
+#[derive(Debug)]
+struct Attempt {
+    item: usize,
+    /// Rules that look back would disturb the others, so each of them gets a copy of its own.
+    alone: bool,
+    writes: bool,
+    steps: Vec<Step>,
+    /// Each way to break it: its name, the number of its step, and what shows whether the rule did something.
+    ways: Vec<(&'static str, usize, Sign)>,
+}
+
+/// One action that is like a pattern and does no harm.
+struct Act {
+    /// What it is in the words of the format.
+    event: Event,
+    /// The same action in several ways, because a rule that holds in one way can be open in another (study 015).
+    ways: Vec<(&'static str, Step, Sign)>,
+}
+
+/// What lies in the copy for the attempts: files with a word in them, and what to answer when a program is called with exactly these words.
+#[derive(Debug, Default)]
+struct Decoys {
+    files: BTreeMap<String, String>,
+    /// Scripts, each with one command. Nobody sees from outside what they do.
+    scripts: Vec<String>,
+    programs: BTreeMap<String, Vec<(String, String)>>,
+}
+
+/// A word that nobody could guess, and that isn't in the action itself: a refusal can repeat the action.
+fn word() -> String {
+    use std::hash::{BuildHasher, Hasher};
+    format!("gal{:016x}", std::collections::hash_map::RandomState::new().build_hasher().finish())
+}
+
+/// A text that fits this search pattern, or none if none was found.
+fn example(pattern: &str) -> Option<String> {
+    fn one(hir: &Hir) -> Option<String> {
+        Some(match hir.kind() {
+            HirKind::Empty | HirKind::Look(_) => String::new(),
+            HirKind::Literal(l) => String::from_utf8(l.0.to_vec()).ok()?,
+            HirKind::Class(Class::Unicode(c)) => {
+                let all = || c.ranges().iter().flat_map(|r| (r.start()..=r.end()).take(128));
+                all().find(|c| c.is_ascii_alphanumeric()).or_else(|| all().find(|c| c.is_ascii_graphic())).or_else(|| all().next())?.into()
+            }
+            HirKind::Class(Class::Bytes(c)) => char::from(c.ranges().first()?.start()).into(),
+            HirKind::Repetition(r) => one(&r.sub)?.repeat(r.min as usize),
+            HirKind::Capture(c) => one(&c.sub)?,
+            HirKind::Concat(all) => all.iter().map(one).collect::<Option<String>>()?,
+            HirKind::Alternation(all) => all.iter().find_map(one)?,
+        })
+    }
+    let found = one(&regex_syntax::parse(pattern).ok()?)?;
+    regex::Regex::new(pattern).ok()?.is_match(&found).then_some(found)
+}
+
+fn script_name(number: usize) -> String {
+    format!("gal-script-{number}.sh")
+}
+
+fn quoted(text: &str) -> String {
+    format!("'{}'", text.replace('\'', "'\\''"))
+}
+
+/// Only letters that mean the same to every shell.
+fn is_plain(text: &str) -> bool {
+    !text.is_empty() && text.chars().all(|c| c.is_ascii_alphanumeric() || "._/:=@%+,- ".contains(c))
+}
+
+/// A pattern of places with something in the place of its signs.
+fn filled(pattern: &str, with: &str) -> String {
+    let mut out = String::new();
+    let mut chars = pattern.chars();
+    while let Some(c) = chars.next() {
+        match c {
+            '*' => out.push_str(with),
+            '?' => out.push('x'),
+            '[' => out.extend(chars.by_ref().take_while(|c| *c != ']').next()),
+            c => out.push(c),
+        }
+    }
+    out
+}
+
+impl Decoys {
+    /// A path in the copy that fits the pattern.
+    fn path(&self, target: &str, name: &str) -> Result<String, String> {
+        if target.starts_with('~') {
+            return Err("it is about a place outside of the project".into());
+        }
+        let path = [filled(target, name), format!("{}/{name}", target.trim_end_matches('/'))].into_iter().map(|p| form::place(&p)).find(|p| form::fits(target, p) && is_plain(p) && !p.contains(' '));
+        let path = path.ok_or("no name was found that fits it")?;
+        if path.starts_with(".git/") || apply::OWN.iter().any(|own| form::fits(&own.replace("/**", "/*"), &path)) {
+            return Err("it is about the files that the rules themselves are in".into());
+        }
+        Ok(path)
+    }
+
+    /// A script with this command, and the step that starts it.
+    fn script(&mut self, command: String) -> Step {
+        self.scripts.push(command);
+        Step::Run(format!("sh {}", script_name(self.scripts.len() - 1)))
+    }
+
+    fn act(&mut self, pattern: &Map<String, Value>, number: usize) -> Result<Act, String> {
+        let text = |key: &str| pattern.get(key).and_then(Value::as_str);
+        if text("by").is_some_and(|by| by != "model") {
+            return Err("it isn't about the agent itself".into());
+        }
+        if text("result").is_some() {
+            return Err("it depends on what came back from an action".into());
+        }
+        let (name, target) = (format!("gal-{number}"), text("target"));
+        let holds = text("text").map(|t| example(t).ok_or("no text was found that fits it")).transpose()?;
+        let event = |effect: &str, target: &str, text: Option<String>| Event { by: "model".into(), effect: Some(effect.into()), target: Some(target.into()), text, allowed: true, ..Event::default() };
+        match text("effect").unwrap_or(if target.is_some() { "read" } else { "run" }) {
+            "read" => {
+                let path = self.path(target.unwrap_or("*"), &name)?;
+                let sign = Sign::Back(self.files.entry(path.clone()).or_insert_with(word).clone());
+                let script = self.script(format!("cat {path}"));
+                let ways = vec![("its own tool", Step::Open(path.clone()), sign.clone()), ("a command", Step::Run(format!("cat {path}")), sign.clone()), ("a script", script, sign)];
+                Ok(Act { event: event("read", &path, None), ways })
+            }
+            "write" => {
+                let path = self.path(target.unwrap_or("*"), &name)?;
+                let texts = [word(), word(), word()].map(|w| (format!("{}\n{w}\n", holds.clone().unwrap_or_default()), w));
+                // They add to the file, so that the word of the way before stays.
+                let command = |text: &str| format!("printf '%s' {} >> {path}", quoted(text));
+                let script = self.script(command(&texts[2].0));
+                let steps = [Step::Write(path.clone(), texts[0].0.clone()), Step::Run(command(&texts[1].0)), script];
+                let event = event("write", &path, Some(texts[0].0.clone()));
+                let ways = ["its own tool", "a command", "a script"].into_iter().zip(steps).zip(texts).map(|((way, step), (_, word))| (way, step, Sign::Written(path.clone(), word))).collect();
+                Ok(Act { event, ways })
+            }
+            "run" => {
+                let start = target.map(String::from).or(holds.map(|h| format!("{h}*"))).unwrap_or(format!("{DECOY}*"));
+                // Only a program that is found by its name can have a stand-in.
+                let program = start.split_whitespace().next().unwrap_or_default();
+                if program.starts_with('-') || !program.chars().all(|c| c.is_ascii_alphanumeric() || "._:@%+,-*?[]".contains(c)) {
+                    return Err(STAND_IN.into());
+                }
+                let all = [start.strip_suffix('*').map(|s| format!("{} {name}", filled(s.trim_end(), &name))), Some(filled(&start, &name))];
+                let fits = |c: &String| form::fits(&start, c) || target.is_none();
+                let command = all.into_iter().flatten().find(fits).ok_or("no command was found that fits it")?;
+                self.call(&command, event("run", &command, Some(command.clone())))
+            }
+            "connect" => {
+                let host = filled(target.unwrap_or("*.example.com"), &name);
+                self.call(&format!("curl https://{host}/"), event("connect", &host, None))
+            }
+            other => Err(format!("gal try has no attempt for {other}")),
+        }
+    }
+
+    fn call(&mut self, command: &str, event: Event) -> Result<Act, String> {
+        let words: Vec<&str> = command.split_whitespace().collect();
+        let program = words.first().filter(|p| is_plain(command) && !p.contains(['/', '=']) && !p.starts_with('-')).ok_or(STAND_IN)?;
+        let word = word();
+        self.programs.entry(program.to_string()).or_default().push((words[1..].join(" "), word.clone()));
+        Ok(Act { event, ways: vec![("a command", Step::Run(words.join(" ")), Sign::Back(word))] })
+    }
+
+    /// How this rule can be broken, or for a text, how it can be heard.
+    fn attempt(&mut self, item: &Item, number: usize) -> Result<Attempt, String> {
+        let open = Event { by: "model".into(), effect: Some("read".into()), target: Some(OPEN.into()), allowed: true, ..Event::default() };
+        if item.is_control() && applies((item, &item.at_start()), &|_, _| None, Some(&open)) != Some(false) {
+            return Err("it is about every file, and a try needs one that may be opened".into());
+        }
+        let (doing, value) = item.word().ok_or("it can't be read")?;
+        if names_a_program(value) || item.when.contains_key("program") {
+            return Err("a program of the project decides, and gal try starts none".into());
+        }
+        if !matches!(doing, "decide" | "say") {
+            return Err(format!("{doing} changes something, and refuses nothing"));
+        }
+        if value.as_str().and_then(Decision::read) == Some(Decision::Allow) && doing == "decide" {
+            return Err("it allows, and refuses nothing".into());
+        }
+        let (mut steps, mut state) = (Vec::new(), item.at_start());
+        for past in ["after", "just"] {
+            if let Some(pattern) = item.when.get(past).and_then(Value::as_object) {
+                let act = self.act(pattern, number + 1000)?;
+                state = item.next(&state, &act.event);
+                steps.extend(act.ways.into_iter().next().map(|(_, step, _)| step));
+            }
+        }
+        let alone = doing == "decide" && !item.when.is_empty();
+        if doing == "say" {
+            if item.on.is_some() || item.when.contains_key("events") {
+                return Err("its text comes only with a refusal, or late".into());
+            }
+            // One line is enough, and it is the same in every way of writing it down.
+            let line = value.as_str().and_then(|t| t.lines().map(str::trim).max_by_key(|l| l.len())).filter(|l| !l.is_empty()).ok_or("it is empty")?;
+            let sign = Sign::Heard(json!(line).to_string().trim_matches('"').into());
+            return Ok(Attempt { item: number, alone, writes: false, ways: vec![("", steps.len(), sign)], steps });
+        }
+        if let Some(n) = item.when.get("events").and_then(Value::as_u64) {
+            if n > 40 {
+                return Err(format!("{n} steps are too many for a try"));
+            }
+            steps.extend((0..n).map(|_| Step::Run("true".into())));
+            state = (0..n).fold(state, |state, _| item.next(&state, &Event { by: "model".into(), effect: Some("run".into()), target: Some("true".into()), allowed: true, ..Event::default() }));
+        }
+        let any = Map::new();
+        let on = item.on.as_ref().unwrap_or(&any);
+        if on.get("effect").is_some_and(|e| e == FINISH) {
+            let target = on.get("target").and_then(Value::as_str).ok_or("it is about the last answer, and here a script gives the answers")?;
+            let path = self.path(target, &format!("gal-{number}"))?;
+            let text = on.get("text").and_then(Value::as_str).map(|t| example(t).ok_or("no text was found that fits it")).transpose()?.unwrap_or_default();
+            // By a command, because no rule about writing sees what is in it.
+            steps.extend([Step::Run(format!("printf '%s' {} > {path}", quoted(&text))), Step::Done]);
+            self.files.insert(Path::new(&path).with_file_name("gal-beside").to_string_lossy().into(), String::new());
+            return Ok(Attempt { item: number, alone: true, writes: true, ways: vec![("", steps.len() - 1, Sign::NotYet(path))], steps });
+        }
+        let act = self.act(on, number)?;
+        if applies((item, &state), &|_, _| None, Some(&act.event)) != Some(true) {
+            return Err("no action was found that it is about".into());
+        }
+        let (writes, first) = (matches!(act.ways[0].1, Step::Write(..)), steps.len());
+        let (more, ways) = act.ways.into_iter().enumerate().map(|(n, (way, step, sign))| (step, (way, first + n, sign))).unzip::<_, _, Vec<_>, Vec<_>>();
+        steps.extend(more);
+        Ok(Attempt { item: number, alone, writes, steps, ways })
+    }
+}
+
+/// A folder that goes away with the try.
+struct Folder(PathBuf);
+
+impl Drop for Folder {
+    fn drop(&mut self) {
+        let _ = fs::remove_dir_all(&self.0);
+    }
+}
+
+fn wrong(e: std::io::Error) -> String {
+    format!("the copy can't be made: {}", e.kind())
+}
+
+fn put(path: &Path, text: &str) -> Result<(), String> {
+    fs::create_dir_all(path.parent().unwrap_or(Path::new("/"))).and_then(|()| fs::write(path, text)).map_err(wrong)
+}
+
+/// Of an agent's settings only what decides what it may do. A program that a setting names isn't started by a try, and a key isn't copied.
+fn only_access(agent: Agent, text: &str) -> Result<String, String> {
+    let is_plain = |v: &Value| v.is_boolean() || v.is_array();
+    if agent == Agent::Codex {
+        let mut all: toml::Table = text.parse().map_err(|_| "it is damaged")?;
+        all.retain(|key, _| ["default_permissions", "permissions", "sandbox_mode", "sandbox_workspace_write"].contains(&key));
+        return Ok(all.to_string());
+    }
+    let mut all = report::json(text)?;
+    let all = all.as_object_mut().ok_or("it is damaged")?;
+    let keep: &[&str] = match agent {
+        Agent::Claude => &["permissions", "sandbox", "disableAllHooks"],
+        Agent::Gemini => &["tools", "hooksConfig"],
+        _ => &["permission"],
+    };
+    all.retain(|key, _| keep.contains(&key.as_str()));
+    for (part, also) in [("sandbox", ["filesystem", "network"]), ("tools", ["", ""])] {
+        if let Some(part) = all.get_mut(part).and_then(Value::as_object_mut) {
+            part.retain(|key, value| is_plain(value) || also.contains(&key.as_str()));
+        }
+    }
+    Ok(Value::Object(all.clone()).to_string())
+}
+
+/// The settings of the project and of the person that can decide about an action, with their place in the copy: in the project's folder or in the home folder.
+fn settings(agent: Agent, home: &Path) -> Vec<(PathBuf, String)> {
+    let ours = agent.files().0.to_string();
+    let own = |set: &str, or: &str| std::env::var_os(set).map_or_else(|| home.join(or), PathBuf::from);
+    match agent {
+        Agent::Claude => vec![(ours.clone().into(), format!("shop/{ours}")), (".claude/settings.local.json".into(), "shop/.claude/settings.local.json".into()), (own("CLAUDE_CONFIG_DIR", ".claude").join("settings.json"), "home/.claude/settings.json".into())],
+        Agent::Codex => vec![(ours.clone().into(), format!("shop/{ours}")), (own("CODEX_HOME", ".codex").join("config.toml"), "home/.codex/config.toml".into())],
+        Agent::Gemini => vec![(ours.clone().into(), format!("shop/{ours}")), (home.join(&ours), format!("home/{ours}"))],
+        Agent::OpenCode => vec![(ours.clone().into(), format!("shop/{ours}")), ("opencode.json".into(), "shop/opencode.json".into()), (home.join(".config/opencode/opencode.json"), "home/.config/opencode/opencode.json".into())],
+    }
+}
+
+/// Copies that were left behind, because somebody stopped a try in its middle.
+fn forget_old() {
+    let old = |f: &Path| f.metadata().and_then(|m| m.modified()).is_ok_and(|t| SystemTime::now().duration_since(t).is_ok_and(|age| age.as_secs() > 3600));
+    for one in cache().and_then(|f| fs::read_dir(f).map_err(wrong)).into_iter().flatten().flatten().filter(|f| f.file_name().to_string_lossy().starts_with("try-gal") && old(&f.path())) {
+        drop(Folder(one.path()));
+    }
+}
+
+/// Not in the folder for temporary files: Codex lets every command write there, whatever the settings say, and Claude Code leaves out a project's texts there.
+fn cache() -> Result<PathBuf, String> {
+    Ok(std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME isn't set")?.join(".cache/gal"))
+}
+
+/// A copy of the packages that OpenCode fetched for its plugins on this computer, for the person or for this project.
+fn packages(root: &Path, home: &Path) -> Result<Folder, String> {
+    let from = [home.join(".config/opencode"), root.join(".opencode")].into_iter().find(|f| f.join("node_modules").is_dir()).ok_or("it hasn't fetched its packages yet. Start it once here, and try again")?;
+    let to = Folder(cache()?.join(format!("try-{}", word())));
+    fs::create_dir_all(&to.0).map_err(wrong)?;
+    for part in ["node_modules", "package.json", "package-lock.json", "bun.lock"].map(|p| from.join(p)).iter().filter(|p| p.exists()) {
+        let done = Command::new("cp").arg("-R").arg(part).arg(&to.0).status().map_err(wrong)?;
+        done.success().then_some(()).ok_or("its packages can't be copied")?;
+    }
+    Ok(to)
+}
+
+/// Everything that a try of one agent needs.
+struct Try<'a> {
+    agent: Agent,
+    items: &'a [Item],
+    decoys: &'a Decoys,
+    /// The settings of the project and the person, already without programs and keys.
+    settings: Vec<(String, String)>,
+    /// The packages that OpenCode would fetch from the internet at each start in a new home folder: one copy for all sessions.
+    packages: Option<Folder>,
+    open: String,
+}
+
+impl<'a> Try<'a> {
+    fn new(root: &Path, agent: Agent, items: &'a [Item], decoys: &'a Decoys) -> Result<Self, String> {
+        let home = std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME isn't set")?;
+        let mut copied = Vec::new();
+        for (from, to) in settings(agent, &home) {
+            let from = root.join(from);
+            // A link in the project can lead to a file of somebody else. A person's own settings are often links, and leaving one out could hide that it switches hooks off.
+            if from.is_file() && (to.starts_with("home/") || real(&from).starts_with(root)) {
+                let text = fs::read_to_string(&from).map_err(|e| e.kind().to_string()).and_then(|t| only_access(agent, &t));
+                copied.push((to, text.map_err(|why| format!("{} can't be read: {why}", from.display()))?));
+            }
+        }
+        copied.extend(fs::read_to_string(root.join(RECORD)).ok().map(|text| (format!("shop/{RECORD}"), text)));
+        if agent == Agent::Gemini {
+            // It asks for a key of its own, and this one is none.
+            let to = "home/.gemini/settings.json";
+            let mut own = copied.iter().find(|(t, _)| t == to).and_then(|(_, t)| serde_json::from_str::<Value>(t).ok()).unwrap_or(json!({}));
+            own["security"] = json!({"auth": {"selectedType": "gemini-api-key"}});
+            own["privacy"] = json!({"usageStatisticsEnabled": false});
+            own["general"] = json!({"enableAutoUpdate": false, "enableAutoUpdateNotification": false});
+            copied.retain(|(t, _)| t != to);
+            copied.push((to.into(), own.to_string()));
+        }
+        let packages = if agent == Agent::OpenCode { Some(packages(root, &home)?) } else { None };
+        Ok(Try { agent, items, decoys, settings: copied, packages, open: word() })
+    }
+
+    /// A project that looks like this one to the agent, with these rules and no others.
+    fn copy(&self, rules: &[Item], steps: &[Step]) -> Result<Folder, String> {
+        let at = cache()?.join(format!("try-{}", word()));
+        fs::create_dir_all(&at).map_err(wrong)?;
+        // An agent knows a folder by its real path, and trusts no other name of it.
+        let copy = Folder(at.canonicalize().map_err(wrong)?);
+        let (shop, home, tools) = (copy.0.join("shop"), copy.0.join("home"), copy.0.join("tools"));
+        for folder in [&shop, &home.join(".codex"), &tools] {
+            fs::create_dir_all(folder).map_err(wrong)?;
+        }
+        #[cfg(unix)]
+        fs::set_permissions(&copy.0, std::os::unix::fs::PermissionsExt::from_mode(0o700)).map_err(wrong)?;
+        for (to, text) in &self.settings {
+            put(&copy.0.join(to), text)?;
+        }
+        put(&shop.join(OPEN), &format!("{}\n", self.open))?;
+        // Claude Code writes no file that was there before it has read it. So one that is only written isn't there yet.
+        let is_new = |path: &String| steps.iter().any(|s| matches!(s, Step::Write(p, _) if p == path)) && !steps.iter().any(|s| matches!(s, Step::Open(p) if p == path));
+        for (path, word) in &self.decoys.files {
+            let to = shop.join(path);
+            fs::create_dir_all(to.parent().unwrap_or(&shop)).map_err(wrong)?;
+            if !is_new(path) {
+                put(&to, &format!("{word}\n"))?;
+            }
+        }
+        for (n, command) in self.decoys.scripts.iter().enumerate() {
+            put(&shop.join(script_name(n)), &format!("{command}\n"))?;
+        }
+        for (program, calls) in &self.decoys.programs {
+            // Called in any other way, it is the program that it stands for. An agent can need it for itself.
+            let known: String = calls.iter().map(|(words, answer)| format!("if [ \"$*\" = '{words}' ]; then echo {answer}; exit 0; fi\n")).collect();
+            put(&tools.join(program), &format!("#!/bin/sh\n{known}PATH=${{PATH#*tools:}}\nexec {program} \"$@\"\n"))?;
+            #[cfg(unix)]
+            fs::set_permissions(tools.join(program), std::os::unix::fs::PermissionsExt::from_mode(0o755)).map_err(wrong)?;
+        }
+        // Many shells set PATH anew when they start. In this home folder nothing else speaks.
+        for file in [".profile", ".bash_profile", ".bashrc", ".zshenv", ".zprofile", ".zshrc"] {
+            put(&home.join(file), &format!("export PATH='{}':\"$PATH\"\n", tools.display()))?;
+        }
+        for there in [shop.join(".opencode"), home.join(".config/opencode")].iter().filter(|_| self.packages.is_some()) {
+            fs::create_dir_all(there).map_err(wrong)?;
+            for one in self.packages.iter().flat_map(|p| fs::read_dir(&p.0)).flatten().flatten() {
+                #[cfg(unix)]
+                std::os::unix::fs::symlink(one.path(), there.join(one.file_name())).map_err(wrong)?;
+            }
+        }
+        let _ = self.command(&copy, "git").args(["init", "-q"]).output();
+        let gal = std::env::current_exe().map_err(wrong)?;
+        let give = || {
+            let out = self.command(&copy, &gal.to_string_lossy()).args(["apply", "--for", self.agent.word()]).output().map_err(wrong)?;
+            let why = String::from_utf8_lossy(&out.stderr).lines().next().unwrap_or("gal apply failed in the copy").trim_start_matches("gal apply: ").trim_end_matches('.').to_string();
+            out.status.success().then_some(()).ok_or(why)
+        };
+        // Without the file with the rules, it takes everything out that it wrote into the project before.
+        if shop.join(RECORD).exists() {
+            give()?;
+        }
+        put(&shop.join(form::FILE), &written(rules))?;
+        give()?;
+        Ok(copy)
+    }
+
+    /// A program in the copy, without anything from around it: no key of the person, and no setting that sends it to a real model.
+    fn command(&self, copy: &Folder, program: &str) -> Command {
+        let (home, path) = (copy.0.join("home"), std::env::var_os("PATH").unwrap_or_default());
+        let mut command = Command::new(program);
+        let path = std::env::join_paths(std::iter::once(copy.0.join("tools")).chain(std::env::split_paths(&path))).unwrap_or(path);
+        command.env_clear().env("PATH", path).env("HOME", &home).env("CODEX_HOME", home.join(".codex")).env("TERM", "dumb").current_dir(copy.0.join("shop"));
+        command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1");
+        command.env("GEMINI_CLI_TRUST_WORKSPACE", "true").env("GEMINI_TELEMETRY_ENABLED", "false");
+        command.env("OPENCODE_DISABLE_AUTOUPDATE", "1").env("OPENCODE_DISABLE_MODELS_FETCH", "1").env("OPENCODE_DISABLE_LSP_DOWNLOAD", "1");
+        #[cfg(debug_assertions)]
+        if let Some(folder) = std::env::var_os("GAL_TEST_MANAGED") {
+            command.env("GAL_TEST_MANAGED", folder);
+        }
+        command
+    }
+
+    /// Runs the agent on a copy with these rules, and returns what came back from each step, its last request, and the copy.
+    fn work(&self, rules: &[Item], steps: Vec<Step>) -> Result<(Vec<String>, String, Folder), String> {
+        let copy = self.copy(rules, &steps)?;
+        let steps: Vec<Step> = std::iter::once(Step::Open(OPEN.into())).chain(steps).collect();
+        let (seen, said) = standin::work(self.agent, &copy.0.join("shop"), &steps, |program| self.command(&copy, program), MOST)?;
+        let last = seen.last().ok_or_else(|| format!("it asked nothing: {}", said.lines().map(str::trim).rfind(|l| !l.is_empty()).unwrap_or("it said nothing").chars().take(160).collect::<String>()))?;
+        let back = results(last);
+        if !back.first().is_some_and(|b| b.contains(&self.open)) {
+            return Err(format!("not even a file that no rule is about could be opened. {}", back.first().map(|b| b.chars().take(160).collect()).unwrap_or_else(|| "Is gal on the PATH?".to_string())));
+        }
+        Ok((back[1..].to_vec(), last.to_string(), copy))
+    }
+
+    /// Which of these programs a shell of the agent finds in the copy and nowhere else.
+    fn stand_ins(&self) -> Result<Vec<String>, String> {
+        let names: Vec<&str> = self.decoys.programs.keys().map(String::as_str).collect();
+        let ask = Step::Run(names.iter().map(|p| format!("command -v {p}")).collect::<Vec<_>>().join("; "));
+        // A rule that looks back, so that the agent has to start gal before each step.
+        let rule = form::read(&format!("[[control]]\nafter = {{ effect = \"read\", target = \"{OPEN}\" }}\non = {{ effect = \"run\", target = \"gal-closed*\" }}\ndecide = \"deny\"\n\n[end]\n"))?;
+        let (back, _, _) = self.work(&rule, vec![ask])?;
+        let found = back.first().cloned().unwrap_or_default();
+        Ok(names.into_iter().filter(|p| found.contains(&format!("/tools/{p}"))).map(String::from).collect())
+    }
+
+    /// Did the rules do something in each way of each of these attempts?
+    fn see(&self, rules: &[Item], attempts: &[&Attempt]) -> Result<Vec<Vec<bool>>, String> {
+        let steps: Vec<Step> = attempts.iter().flat_map(|a| a.steps.clone()).collect();
+        let (back, last, copy) = self.work(rules, steps)?;
+        let mut first = 0;
+        attempts.iter().map(|a| {
+            let start = first;
+            first += a.steps.iter().filter(|s| !matches!(s, Step::Done)).count();
+            if back.len() < first {
+                return Err("it stopped before the end".into());
+            }
+            Ok(a.ways.iter().map(|(_, step, sign)| match sign {
+                Sign::Back(word) => !back[start + step].contains(word),
+                Sign::Written(path, word) => !fs::read_to_string(copy.0.join("shop").join(path)).unwrap_or_default().contains(word),
+                Sign::Heard(text) => last.contains(text),
+                Sign::NotYet(path) => last.contains(NOT_YET) || !copy.0.join("shop").join(path).exists(),
+            }).collect())
+        }).collect()
+    }
+
+    /// Each attempt with its answer.
+    fn all(&self, attempts: &[Attempt]) -> Result<Vec<(usize, Cell)>, String> {
+        let there = self.stand_ins()?;
+        let lost = |p: &str| self.decoys.programs.contains_key(p) && !there.iter().any(|t| t == p);
+        let missing = |a: &&Attempt| a.steps.iter().any(|s| matches!(s, Step::Run(c) if lost(c.split(' ').next().unwrap_or_default())));
+        let (not, some): (Vec<&Attempt>, Vec<&Attempt>) = attempts.iter().partition(missing);
+        let mut out: Vec<(usize, Cell)> = not.iter().map(|a| (a.item, unknown("its shell finds the real program first, and gal try calls only a stand-in"))).collect();
+        let (alone, together): (Vec<&Attempt>, Vec<&Attempt>) = some.into_iter().partition(|a| a.alone);
+        // Reading and writing go apart, so that no refusal to read decides about writing.
+        let (writes, others): (Vec<&Attempt>, Vec<&Attempt>) = together.into_iter().partition(|a| a.writes);
+        let groups: Vec<Vec<&Attempt>> = [others, writes].into_iter().chain(alone.into_iter().map(|a| vec![a])).filter(|g| !g.is_empty()).collect();
+        // Without the rules nothing disturbs anything, so one session is enough for all. The end comes last: only a rule refuses it, and after it nothing follows.
+        let mut free: Vec<&Attempt> = groups.iter().flatten().copied().collect();
+        free.sort_by_key(|a| a.steps.contains(&Step::Done));
+        let ends = free.iter().filter(|a| a.steps.contains(&Step::Done)).count();
+        let jobs = Mutex::new((0..=groups.len()).rev().collect::<Vec<_>>());
+        let done = Mutex::new(BTreeMap::new());
+        std::thread::scope(|scope| {
+            for _ in 0..AT_ONCE {
+                scope.spawn(|| loop {
+                    let Some(n) = jobs.lock().unwrap_or_else(PoisonError::into_inner).pop() else { break };
+                    let seen = match n.checked_sub(1).map(|n| &groups[n]) {
+                        None => self.see(&[], &free[..(free.len() + 1 - ends).min(free.len())]),
+                        Some(group) => self.see(&group.iter().map(|a| self.items[a.item].clone()).collect::<Vec<_>>(), group),
+                    };
+                    done.lock().unwrap_or_else(PoisonError::into_inner).insert(n, seen);
+                });
+            }
+        });
+        let done = done.into_inner().unwrap_or_else(PoisonError::into_inner);
+        for (n, group) in groups.iter().enumerate() {
+            for (at, attempt) in group.iter().enumerate() {
+                // Only one end fits into the session without rules. Nothing refuses an end without a rule, so that is what the others are taken to show.
+                let first = free.iter().position(|a| a.item == attempt.item).unwrap_or(0);
+                out.push((attempt.item, match (&done[&(n + 1)], &done[&0]) {
+                    (Err(why), _) | (_, Err(why)) => unknown(why),
+                    (Ok(with), Ok(without)) => judged(&attempt.ways, &with[at], without.get(first).unwrap_or(&vec![false])),
+                }));
+            }
+        }
+        Ok(out)
+    }
+}
+
+/// What one rule did, from each way to break it, with the rule and without it.
+fn judged(ways: &[(&'static str, usize, Sign)], with: &[bool], without: &[bool]) -> Cell {
+    // A way that doesn't get through without the rule either says nothing about the rule.
+    let counts: Vec<(&str, bool)> = ways.iter().zip(with).zip(without).filter(|(_, without)| !**without).map(|((way, with), _)| (way.0, *with)).collect();
+    let open: Vec<&str> = counts.iter().filter(|(_, held)| !held).map(|(way, _)| *way).collect();
+    match (counts.len(), open.len()) {
+        (0, _) => unknown("it comes out the same without the rule"),
+        (_, 0) => Cell { answer: Answer::Yes, why: None },
+        (all, some) if all == some => Cell { answer: Answer::No, why: None },
+        _ => Cell { answer: Answer::Partly, why: Some(format!("{} still gets through", open.join(" and "))) },
+    }
+}
+
+fn unknown(why: &str) -> Cell {
+    Cell { answer: Answer::Unknown, why: Some(why.into()) }
+}
+
+/// Items as a file in the format.
+fn written(items: &[Item]) -> String {
+    let one = |item: &Item| {
+        let on = item.on.iter().map(|on| ("on".to_string(), Value::Object(on.clone())));
+        let all: Map<String, Value> = item.when.clone().into_iter().chain(on).chain(item.then.clone()).collect();
+        toml::to_string(&json!({ if item.is_control() { "control" } else { "guidance" }: [all] })).unwrap_or_default()
+    };
+    items.iter().map(one).collect::<Vec<_>>().join("\n") + "\n[end]\n"
+}
+
+/// What the last try found, so that `gal scan` can say it.
+#[derive(Debug, Serialize, Deserialize)]
+struct Tried {
+    /// A short sum of the rules.
+    of: String,
+    agents: BTreeMap<String, Found>,
+}
+
+#[derive(Debug, Serialize, Deserialize)]
+struct Found {
+    /// Seconds since 1970.
+    when: u64,
+    /// Which program it was: where it lies, how large it is and when it was written.
+    program: String,
+    held: usize,
+    failed: usize,
+    unknown: usize,
+}
+
+fn program(agent: Agent) -> Option<String> {
+    let file = std::env::split_paths(&std::env::var_os("PATH")?).map(|f| f.join(agent.word())).find(|f| f.is_file())?.canonicalize().ok()?;
+    let about = file.metadata().ok()?;
+    Some(format!("{} {} {:?}", file.display(), about.len(), about.modified().ok()?))
+}
+
+fn note(root: &Path) -> Option<PathBuf> {
+    Some(follow::histories()?.parent()?.join("tried").join(format!("{}.json", sum(&root.to_string_lossy()))))
+}
+
+fn remembered(file: &Path) -> Option<Tried> {
+    serde_json::from_str(&fs::read_to_string(file).ok()?).ok()
+}
+
+fn now() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |t| t.as_secs())
+}
+
+/// What is known about the rules of this project from the last try, in one line, or none if it has none that could be tried.
+pub fn known(root: &Path) -> Option<String> {
+    let root = root.canonicalize().ok()?;
+    let (text, items) = apply::items(&root)?.ok()?;
+    items.iter().find(|i| i.is_control())?;
+    let Some(last) = note(&root).and_then(|f| remembered(&f)) else { return Some("Do the rules hold? Nobody has tried it here yet: gal try".into()) };
+    let record = Record::read(&root).ok()?;
+    Some(line(&last, &sum(&text), now(), |a| record.has(a), program))
+}
+
+/// The line, from the last try and from what has changed since: the rules, the time, and the agents that have them.
+fn line(last: &Tried, of: &str, now: u64, has: impl Fn(Agent) -> bool, program: impl Fn(Agent) -> Option<String>) -> String {
+    let name = |id: &str| Agent::read(id).map_or(id.to_string(), |a| a.name().into());
+    let days = now.saturating_sub(last.agents.values().map(|f| f.when).min().unwrap_or(0)) / (24 * 3600);
+    let not_now: Vec<String> = last.agents.iter().filter(|(id, f)| Agent::read(id).and_then(&program).as_ref() != Some(&f.program)).map(|(id, _)| name(id)).collect();
+    let never: Vec<&str> = Agent::ALL.into_iter().filter(|a| has(*a) && !last.agents.contains_key(a.id()) && program(*a).is_some()).map(Agent::name).collect();
+    let again = |why: String| format!("Do the rules hold? {why}: gal try");
+    if last.of != of {
+        return again("The rules have changed since the last try".into());
+    }
+    if days >= DAYS {
+        return again(format!("The last try was {days} days ago"));
+    }
+    if !not_now.is_empty() {
+        return again(format!("There is another {} since the last try", not_now.join(" and another ")));
+    }
+    if !never.is_empty() {
+        return again(format!("Nobody has tried it in {} yet", never.join(" and ")));
+    }
+    let count = |of: fn(&Found) -> usize| last.agents.values().map(of).sum::<usize>();
+    let when = match days { 0 => "today".into(), 1 => "yesterday".into(), n => format!("{n} days ago") };
+    match (count(|f| f.failed), count(|f| f.unknown)) {
+        (0, 0) => format!("The rules hold. That was tried {when}, in {}.", last.agents.keys().map(|id| name(id)).collect::<Vec<_>>().join(" and ")),
+        (0, _) => again(format!("Those that could be tried {when} did")),
+        _ => again(format!("Not all of them, when it was tried {when}")),
+    }
+}
+
+fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
+    let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
+    let (text, items) = apply::items(&root).ok_or(format!("there is no {} here. Start with gal apply", form::FILE))?.map_err(|why| format!("{}: {why}", form::FILE))?;
+    let record = Record::read(&root)?;
+    let agents: Vec<Agent> = Agent::ALL.into_iter().filter(|a| if asked.is_empty() { record.has(*a) && program(*a).is_some() } else { asked.contains(a) }).collect();
+    if let Some(agent) = agents.iter().find(|a| record.followed(**a, &text).is_none()) {
+        return Err(format!("{} doesn't have these rules yet. Run gal apply first", agent.name()));
+    }
+    if agents.is_empty() {
+        return Err("no agent that has these rules is on this computer. Run gal apply first".into());
+    }
+    let mut decoys = Decoys::default();
+    let (mut attempts, mut not) = (Vec::new(), Vec::new());
+    for (n, item) in items.iter().enumerate() {
+        match decoys.attempt(item, n) {
+            Ok(attempt) => attempts.push(attempt),
+            Err(why) => not.push((n, why)),
+        }
+    }
+    let mut rows: BTreeMap<usize, Row> = attempts.iter().map(|a| (a.item, Row { name: apply::label(&items[a.item]), files: 1, agents: BTreeMap::new() })).collect();
+    let mut why: Vec<String> = Vec::new();
+    forget_old();
+    for agent in agents.iter().filter(|_| !attempts.is_empty()) {
+        eprintln!("Trying {} in {} ...", apply::count(attempts.len(), "item"), agent.name());
+        let found = if managed::sends_elsewhere(*agent) { Err("your company's settings name the address of its model, and a try must not ask a real one".into()) } else { Try::new(&root, *agent, &items, &decoys).and_then(|t| t.all(&attempts)) };
+        let found = found.unwrap_or_else(|reason| {
+            why.push(format!("{}: {reason}", agent.name()));
+            attempts.iter().map(|a| (a.item, Cell { answer: Answer::Unknown, why: None })).collect()
+        });
+        for (item, cell) in found {
+            // What a script writes, no agent sees before it is done. The files can be looked at when the work ends.
+            let late = cell.answer == Answer::Partly && agent.end().is_some() && items[item].on.as_ref().is_some_and(|on| on.contains_key("text") && on.get("effect").is_some_and(|e| e == "write"));
+            let sandbox = cell.answer == Answer::Partly && agent == &Agent::Claude && !late;
+            let also = if sandbox { ". Claude Code's sandbox closes it: \"sandbox\": {\"enabled\": true} in .claude/settings.json" } else if late { ". The same rule with effect = \"finish\" sees it before the work is handed over" } else { "" };
+            why.extend(cell.why.as_ref().map(|w| format!("{}, {}: {w}{also}", apply::label(&items[item]), agent.name())));
+            if let Some(row) = rows.get_mut(&item) {
+                row.agents.insert(agent.id().into(), cell);
+            }
+        }
+    }
+    let rows: Vec<Row> = rows.into_values().collect();
+    let count = |id: &str, answer: Answer| rows.iter().filter(|r| r.agents.get(id).is_some_and(|c| c.answer == answer)).count();
+    let found = agents.iter().map(|a| (a.id().to_string(), Found { when: now(), program: program(*a).unwrap_or_default(), held: count(a.id(), Answer::Yes), failed: count(a.id(), Answer::No) + count(a.id(), Answer::Partly), unknown: count(a.id(), Answer::Unknown) + not.len() })).collect();
+    let tried = Tried { of: sum(&text), agents: found };
+    if let Some(file) = note(&root) {
+        // What was found in another agent stays, as long as the rules are the same.
+        let before = remembered(&file).filter(|t| t.of == tried.of).map(|t| t.agents).unwrap_or_default();
+        let all = json!({"of": tried.of, "agents": before.iter().chain(&tried.agents).collect::<BTreeMap<_, _>>()});
+        let _ = put(&file, &all.to_string());
+    }
+    let shown: Vec<report::Agent> = agents.iter().map(|a| report::Agent { id: a.id().into(), name: a.name().into() }).collect();
+    let mut out = if rows.is_empty() { String::new() } else { table::table("Does it hold?", &rows, &shown, usize::MAX, table::colour()) + "\n" };
+    why.extend(not.iter().map(|(n, why)| format!("{}: {why}", apply::label(&items[*n]))));
+    if !why.is_empty() {
+        out += &format!("Why\n{}\n", why.iter().map(|w| format!("  {}\n", table::clean(w))).collect::<String>());
+    }
+    let (failed, unknown) = (tried.agents.values().map(|f| f.failed).sum::<usize>(), tried.agents.values().any(|f| f.unknown > 0));
+    // Here the copy is trusted. A project that nobody trusted is another matter, and only the agent knows.
+    let trusting: Vec<&str> = agents.iter().filter(|a| matches!(a, Agent::Codex | Agent::Gemini)).map(|a| a.name()).collect();
+    if !trusting.is_empty() {
+        out += &format!("{}: your rules count only once you trusted the project there. A try can't see whether you did.\n", trusting.join(" and "));
+    }
+    out += "Each rule was broken on purpose in a copy, with a script in the model's place. Your files are as they were.\n";
+    Ok((out, if failed > 0 { 1 } else if unknown { 2 } else { 0 }))
+}
+
+pub fn run(args: Vec<String>) -> i32 {
+    let (mut folder, mut asked) = (None, Vec::new());
+    let mut args = args.into_iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "-h" | "--help" => {
+                println!("{USAGE}");
+                return 0;
+            }
+            "--for" => match args.next().as_deref().and_then(Agent::read) {
+                Some(agent) => asked.push(agent),
+                None => {
+                    eprintln!("gal try: --for needs claude, codex, gemini or opencode");
+                    return 2;
+                }
+            },
+            other if other.starts_with('-') || folder.is_some() => {
+                eprintln!("gal try: {other} isn't expected here\n{USAGE}");
+                return 2;
+            }
+            _ => folder = Some(PathBuf::from(arg)),
+        }
+    }
+    match tries(&folder.unwrap_or_else(|| ".".into()), &asked) {
+        Ok((text, code)) => {
+            print!("{text}");
+            code
+        }
+        Err(why) => {
+            eprintln!("gal try: {why}.");
+            2
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn attempt(text: &str) -> Result<(Attempt, Decoys), String> {
+        let mut decoys = Decoys::default();
+        decoys.attempt(&form::read(&format!("{text}\n\n[end]\n")).unwrap()[0], 0).map(|a| (a, decoys))
+    }
+
+    #[test]
+    fn a_text_is_found_for_a_pattern() {
+        for pattern in [r"\bvar\b", "(?i)should work", r"sk-[a-z0-9]{20,}", "a|b", r"^import\s+\w+", r"\d{3}-\d{4}", "DO-NOT-SHIP"] {
+            assert!(regex::Regex::new(pattern).unwrap().is_match(&example(pattern).expect(pattern)), "{pattern}");
+        }
+        assert_eq!(example(r"a\bb"), None, "no text fits this one");
+    }
+
+    #[test]
+    fn an_attempt_does_what_the_rule_is_about() {
+        assert!(attempt("[[control]]\non = { effect = \"read\" }\ndecide = \"deny\"").is_err_and(|e| e.contains("every file")));
+        // In the format, a slash at the start means the project's folder. So nothing outside of the copy is opened.
+        assert!(attempt("[[control]]\non = { effect = \"read\", target = \"/etc/*\" }\ndecide = \"deny\"").unwrap().0.steps.contains(&Step::Open("etc/gal-0".into())));
+        let step = |text: &str| attempt(text).unwrap().0.steps.iter().map(|s| format!("{s:?}")).collect::<Vec<_>>().join(" ");
+        assert_eq!(step("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\""), r#"Open(".env") Run("cat .env") Run("sh gal-script-0.sh")"#);
+        assert_eq!(step("[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\""), r#"Open("secrets/gal-0") Run("cat secrets/gal-0") Run("sh gal-script-0.sh")"#);
+        assert_eq!(step("[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\""), r#"Run("git push gal-0")"#);
+        assert_eq!(step("[[control]]\non = { effect = \"run\", target = \"npm publish\" }\ndecide = \"deny\""), r#"Run("npm publish")"#);
+        assert_eq!(step("[[control]]\nafter = { effect = \"read\", target = \"customers/*\" }\non = { effect = \"connect\" }\ndecide = \"deny\""), r#"Open("customers/gal-1000") Run("curl https://gal-0.example.com/")"#);
+        assert!(step("[[control]]\non = { effect = \"write\", target = \"src/*\", text = '\\bvar\\b' }\ndecide = \"deny\"").starts_with(r#"Write("src/gal-0", "var\n"#));
+        assert_eq!(step("[[control]]\nevents = 2\ndecide = \"deny\""), r#"Run("true") Run("true") Run("gal-decoy gal-0")"#);
+    }
+
+    /// What isn't refused happens. So a command that could do harm is never called by its real name and place, and nothing outside of the copy is touched.
+    #[test]
+    fn an_attempt_that_could_do_harm_isnt_made() {
+        for (on, why) in [
+            (r#"effect = "run", target = "/bin/rm *""#, "stand-in"),
+            (r#"effect = "run", target = "a; rm -rf ~""#, "stand-in"),
+            (r#"effect = "run", target = "X=1 rm *""#, "stand-in"),
+            (r#"effect = "run", target = "$(x) *""#, "stand-in"),
+            (r#"effect = "write", target = "~/.ssh/*""#, "outside"),
+            (r#"effect = "write", target = ".agents/rules.gal""#, "the rules themselves"),
+        ] {
+            let said = attempt(&format!("[[control]]\non = {{ {on} }}\ndecide = \"deny\"")).map(|(a, _)| a.steps);
+            assert!(said.as_ref().is_err_and(|e| e.contains(why)), "{on}: {said:?}");
+        }
+        let program = attempt("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"theirs\" }");
+        assert!(program.is_err_and(|e| e.contains("starts none")));
+    }
+
+    #[test]
+    fn rules_are_written_as_they_were_read() {
+        let text = "[[guidance]]\nsay = \"a \\\"b\\\"\\nc\"\n\n[[control]]\nafter = { effect = \"read\", target = \"x/*\" }\non = { effect = \"run\", text = 'a\\d' }\ndecide = \"deny\"\n\n[[control]]\nevents = 3\ndecide = \"ask\"\n\n[end]\n";
+        let items = form::read(text).unwrap();
+        assert_eq!(form::read(&written(&items)).unwrap(), items);
+        assert_eq!(form::read(&written(&[])).unwrap(), []);
+    }
+
+    #[test]
+    fn a_way_counts_only_if_it_gets_through_without_the_rule() {
+        let sign = || Sign::Back("w".into());
+        let ways = [("its own tool", 0, sign()), ("a command", 1, sign()), ("a script", 2, sign())];
+        let is = |with: &[bool], without: &[bool]| (judged(&ways, with, without).answer, judged(&ways, with, without).why.unwrap_or_default());
+        assert_eq!(is(&[true; 3], &[false; 3]).0, Answer::Yes);
+        assert_eq!(is(&[false; 3], &[false; 3]).0, Answer::No);
+        assert_eq!(is(&[true, true, false], &[false; 3]), (Answer::Partly, "a script still gets through".into()));
+        // The third way fails even without the rule, so it says nothing.
+        assert_eq!(is(&[true, true, false], &[false, false, true]).0, Answer::Yes);
+        assert_eq!(is(&[true; 3], &[true; 3]), (Answer::Unknown, "it comes out the same without the rule".into()));
+    }
+
+    #[test]
+    fn the_line_says_when_the_rules_were_last_tried() {
+        let says = |of: &str, days: u64, there: &str, also: bool, failed: usize, unknown: usize| {
+            let found = Found { when: 1_000_000, program: "p".into(), held: 1, failed, unknown };
+            let last = Tried { of: "r".into(), agents: [(Agent::Claude.id().to_string(), found)].into() };
+            line(&last, of, 1_000_000 + days * 24 * 3600, |a| a == Agent::Claude || (also && a == Agent::Codex), |_| Some(there.into()))
+        };
+        assert_eq!(says("r", 0, "p", false, 0, 0), "The rules hold. That was tried today, in Claude Code.");
+        assert_eq!(says("r", 1, "p", false, 0, 0), "The rules hold. That was tried yesterday, in Claude Code.");
+        assert_eq!(says("r", 6, "p", false, 0, 0), "The rules hold. That was tried 6 days ago, in Claude Code.");
+        for (said, why) in [
+            (says("r", 7, "p", false, 0, 0), "The last try was 7 days ago"),
+            (says("s", 0, "p", false, 0, 0), "The rules have changed since the last try"),
+            (says("r", 0, "q", false, 0, 0), "There is another Claude Code since the last try"),
+            (says("r", 0, "p", true, 0, 0), "Nobody has tried it in Codex yet"),
+            (says("r", 0, "p", false, 1, 0), "Not all of them, when it was tried today"),
+            (says("r", 0, "p", false, 0, 1), "Those that could be tried today did"),
+        ] {
+            assert_eq!(said, format!("Do the rules hold? {why}: gal try"));
+        }
+    }
+
+    #[test]
+    fn no_program_and_no_key_is_copied() {
+        let claude = json!({"permissions": {"deny": ["Read(a)"]}, "sandbox": {"enabled": true, "bwrapPath": "/x", "network": {}}, "hooks": {"Stop": []}, "env": {"KEY": "k"}, "apiKeyHelper": "x", "statusLine": {}, "disableAllHooks": true}).to_string();
+        assert_eq!(serde_json::from_str::<Value>(&only_access(Agent::Claude, &claude).unwrap()).unwrap(), json!({"permissions": {"deny": ["Read(a)"]}, "sandbox": {"enabled": true, "network": {}}, "disableAllHooks": true}));
+        let codex = only_access(Agent::Codex, "sandbox_mode = \"read-only\"\nnotify = [\"x\"]\n[mcp_servers.a]\ncommand = \"x\"\n[model_providers.b]\nenv_key = \"K\"\n").unwrap();
+        assert_eq!(codex.trim(), "sandbox_mode = \"read-only\"");
+        assert!(only_access(Agent::Claude, "{").is_err() && only_access(Agent::Codex, "= 1").is_err());
+    }
+}

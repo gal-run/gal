@@ -33,5 +33,7 @@ mod servers;
 mod shell;
 pub mod spelling;
 pub mod standards;
+pub mod standin;
 pub mod table;
+pub mod trial;
 pub mod walk;

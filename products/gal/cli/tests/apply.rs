@@ -1392,3 +1392,33 @@ fn a_refusal_names_every_rule_once_and_only_some_of_the_files() {
     fs::remove_file(p.root.join("a.pem")).unwrap();
     assert!(!p.ends("claude", "Done.").unwrap().contains("a.pem"));
 }
+
+#[test]
+fn a_try_needs_rules_that_were_given() {
+    let p = Project::new(ITEMS);
+    let says = |args: &[&str]| {
+        let out = p.gal(args, None);
+        assert_eq!(out.status.code(), Some(2), "{args:?}");
+        String::from_utf8(out.stderr).unwrap()
+    };
+    assert!(says(&["try", "--for", "claude"]).contains("Claude Code doesn't have these rules yet. Run gal apply first"));
+    p.apply(&[]);
+    // Here no agent is installed.
+    let scan = String::from_utf8(p.gal(&["scan"], None).stdout).unwrap();
+    assert!(scan.contains("Do the rules hold? Nobody has tried it here yet: gal try"), "{scan}");
+    assert!(says(&["try"]).contains("no agent that has these rules is on this computer"));
+    assert!(says(&["try", "--for", "vim"]).contains("--for needs claude"));
+    assert!(says(&["try", "--all"]).contains("--all isn't expected"));
+    fs::remove_file(p.root.join(FILE)).unwrap();
+    assert!(says(&["try"]).contains("there is no .agents/rules.gal here"));
+}
+
+#[test]
+fn a_try_asks_no_model_that_a_company_names() {
+    let p = Project::new(ITEMS);
+    p.apply(&[]);
+    p.put("../home/managed/managed-settings.json", r#"{"env": {"ANTHROPIC_BASE_URL": "https://models.example.com"}}"#);
+    let out = p.gal(&["try", "--for", "claude"], None);
+    let said = String::from_utf8_lossy(&out.stdout);
+    assert!(out.status.code() == Some(2) && said.contains("name the address of its model") && !said.contains(" yes"), "{said}");
+}

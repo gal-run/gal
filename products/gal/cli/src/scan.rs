@@ -15,6 +15,7 @@ use crate::registry::{self, configuration_view, Configuration};
 use crate::report;
 use crate::standards::{self, standards_view, Standards};
 use crate::table;
+use crate::trial;
 use crate::walk::{walk, Limits, MAX_FILES};
 use serde::Serialize;
 use std::path::{Path, PathBuf};
@@ -117,6 +118,9 @@ pub fn run(args: Vec<String>) -> i32 {
             println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         } else {
             print!("{}", table::render(&report, all, table::colour()));
+            if let Some(line) = trial::known(&folder) {
+                println!("{line}");
+            }
             if found.stopped {
                 println!("The folder holds more than {MAX_FILES} files. The scan stopped there.");
             }

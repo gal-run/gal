@@ -37,6 +37,8 @@ const MOST: usize = 9_000;
 const LATE: Duration = Duration::from_secs(100);
 /// At the end a program of the project may run the tests, so there is more time. But no agent refuses the end by itself when gal is late.
 const LATE_AT_THE_END: Duration = Duration::from_secs(WAITS - 60);
+/// How each refusal at the end begins.
+pub const NOT_YET: &str = "This can't be handed over yet";
 /// So many files are named for one rule, and so much of what a program said.
 const NAMED: usize = 8;
 const SAID: usize = 1_500;
@@ -310,7 +312,7 @@ impl<'a> Moment<'a> {
             return Ok(Reply::default());
         }
         self.keep(std::iter::once(Event { allowed: false, ..the_end(None, None) }))?;
-        let why = format!("This can't be handed over yet. It is against the rules of this project ({}):\n{}\nRepair this, and then finish. Nothing else is against them.", form::FILE, why.join("\n"));
+        let why = format!("{NOT_YET}. It is against the rules of this project ({}):\n{}\nRepair this, and then finish. Nothing else is against them.", form::FILE, why.join("\n"));
         Ok(Reply { decision: Some((Decision::Deny, why)), ..Reply::default() })
     }
 

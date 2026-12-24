@@ -23,10 +23,11 @@ Does it arrive?                   Claude Code    Codex
 |---|---|
 | `gal scan` | shows what arrives and what to fix |
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
+| `gal try` | breaks each rule on purpose, and shows which ones hold |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal send` | shows the report to your team in the web app |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
 
 ## The parts
 
@@ -48,7 +49,7 @@ make test
 
 Every part comes from a study with its own protocol, data and limits. The [main paper](../../research/agent-configuration/papers/agent-configuration.md) puts them together, and [question 015](../../research/agent-configuration/015-how-should-a-person-meet-it/) says why the report looks as it does. [Question 018](../../research/agent-configuration/018-better-than-the-labs/) compares it with the makers' own programs: `gal scan` finds 12 of 12 planted faults, the last one after we had seen that it missed it, `claude doctor` 2 of the 8 that hurt Claude Code, and `codex doctor` 2 of the 6 that hurt Codex. [Question 016](../../research/agent-configuration/016-what-should-it-be-built-with/) says why it is a command in Rust, a service in Go and a web app in Next.js, and where other choices would do as well.
 
-`gal apply` carries your rules to the agents. Whether a rule holds against an agent that looks for a way around it is another question, and not this product's. That work waits in [`products/enforcement`](../enforcement/).
+`gal apply` carries your rules to the agents, and `gal try` breaks each one on purpose to show whether it holds. A try knows only its own ways: an agent that looks for a way around a rule may find another. The library of the enforcement study is in [`products/enforcement`](../enforcement/).
 
 What changed in each version: [`CHANGELOG.md`](CHANGELOG.md). Tested on Linux (x86_64) and on a Mac with Apple silicon.
 
