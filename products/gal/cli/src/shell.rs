@@ -417,8 +417,11 @@ impl Single {
 
     /// Does it make a folder, or put files into one? `gh` takes options anywhere, also between its words, as in `gh release -R a/b download`.
     fn gh_makes(&self) -> bool {
-        let from = |all: &[&str], start: usize| self.words[start..].iter().position(|w| all.contains(&w.as_str())).map(|n| start + n);
-        self.head() == "gh" && GH_FOLDERS.iter().any(|(group, does)| from(group, 1).is_some_and(|n| from(does, n).is_some()))
+        // The two words that say what it does. When the shell puts one there, nobody knows it here.
+        let mut does = self.words.windows(2).filter(|w| !is_option(&w[1]) && !["-R", "--repo"].contains(&w[0].as_str())).map(|w| w[1].as_str());
+        let (first, second) = (does.next().unwrap_or_default(), does.next().unwrap_or_default());
+        let after = |group: &[&str]| self.words.iter().skip_while(|w| !group.contains(&w.as_str())).map(String::as_str).collect::<Vec<_>>();
+        self.head() == "gh" && (first.contains('$') || GH_FOLDERS.iter().any(|(group, makes)| (group.contains(&first) && second.contains('$')) || after(group).iter().any(|w| makes.contains(w))))
     }
 
     /// Does it throw away what was changed in any file?
