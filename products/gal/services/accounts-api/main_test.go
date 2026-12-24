@@ -113,7 +113,7 @@ func start(t *testing.T, invited api.Invited) here {
 	a := accounts{
 		github:  GitHub{github.Site{Address: site.URL, Client: site.Client()}, "app", "the secret", webApp + "/auth/github/callback"},
 		people:  People{api.Folder(folder.Path("sessions")), api.Folder(folder.Path("keys")), 8 * time.Hour, func() time.Time { return now }, &sync.Mutex{}},
-		invited: invited, web: webApp, token: "between us",
+		invited: invited, web: webApp, token: "between us", hasRepositories: true, lanes: &lanes{},
 	}
 	a.configurations, a.enforcements, a.governance, a.compliance, a.repositories = behind(t), behind(t), behind(t), behind(t), behind(t)
 	handler, err := newHandler(a)
@@ -181,6 +181,8 @@ func (h here) status(cookies []*http.Cookie) (user struct {
 		Login string
 		Team  Team
 		Teams []Team
+		// Waiting is said to the web app.
+		Waiting bool
 	}
 }) {
 	if err := json.Unmarshal(h.ask("GET", "/auth/status", "", cookies).Body.Bytes(), &user); err != nil {
@@ -213,8 +215,8 @@ func TestAPersonSignsInAndIsInTheirOrganizations(t *testing.T) {
 	if one := h.status(plain(cookies)).User; one != nil {
 		t.Errorf("a cookie that any address of the company can set signs somebody in: %+v", one)
 	}
-	// Another service asks who somebody is. This number stays the same.
-	if me := h.ask("GET", "/auth/me", "", plain(cookies)); me.Code != 200 || strings.TrimSpace(me.Body.String()) != `{"user":{"id":"github:7","login":"Dana"}}` || h.ask("GET", "/auth/me", "", nil).Code != 401 {
+	// Another service asks who somebody is, and for which team. These numbers stay the same.
+	if me := h.ask("GET", "/auth/me", "", plain(cookies)); me.Code != 200 || strings.TrimSpace(me.Body.String()) != `{"team":{"id":"o42","name":"Acme","role":"admin"},"user":{"id":"github:7","login":"Dana"}}` || h.ask("GET", "/auth/me", "", nil).Code != 401 {
 		t.Errorf("%d %s", me.Code, me.Body)
 	}
 	// Dana takes another name at GitHub, and is still the same person.
@@ -524,6 +526,171 @@ func TestWhatIsMissingIsNamed(t *testing.T) {
 		})
 		if (err == nil) != (c[2] == "") || err != nil && !strings.Contains(err.Error(), c[2]) {
 			t.Errorf("%v: %v", c, err)
+		}
+	}
+}
+
+// Teams.lean: read_only_own, send_only_with_its_key and closed_is_closed, with a list that another program keeps.
+func TestOnlyATeamThatIsLetInUsesAnything(t *testing.T) {
+	list := filepath.Join(t.TempDir(), "teams")
+	h := start(t, api.Invited{List: []string{"noa"}, File: list})
+	let := func(text string) {
+		t.Helper()
+		if err := os.WriteFile(list, []byte(text), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	let("o42\n")
+	cookies, _ := h.enter(dana, acme, in(43, "Shop", "admin", "active"))
+	var key struct{ Key string }
+	json.Unmarshal(h.ask("POST", "/auth/keys", `{"name":"x"}`, cookies).Body.Bytes(), &key)
+	uses := func(cookies []*http.Cookie) [3]int {
+		return [3]int{h.ask("GET", "/v1/projects", "", cookies).Code, h.ask("GET", "/v1/proofs/shop", "", cookies).Code, h.ask("PUT", "/v1/projects/shop", "{}", [2]string{"Authorization", "Bearer " + key.Key}).Code}
+	}
+	in, out := [3]int{200, 200, 200}, [3]int{403, 403, 403}
+	// Each change counts at once. A number is a whole one, a name isn't a number, and without the file nobody of it is in.
+	for text, want := range map[string][3]int{"o42": in, "o7\r\no42\r\n": in, "": out, "o420\no4\n": out, "Acme": out, "O42": out, "o42,o43": out} {
+		let(text)
+		if got := uses(cookies); got != want || h.status(cookies).User.Waiting != (want == out) {
+			t.Errorf("%q: %v", text, got)
+		}
+	}
+	if err := os.Remove(list); err != nil || uses(cookies) != out {
+		t.Error("without the file somebody is in", err)
+	}
+	let("o42\n")
+	// Another team of the same person isn't in with it, and can't get a key.
+	h.ask("POST", "/auth/team", `{"team":"o43"}`, cookies)
+	if h.ask("GET", "/v1/projects", "", cookies).Code != 403 || h.ask("POST", "/auth/keys", `{"name":"x"}`, cookies).Code != 403 || !h.status(cookies).User.Waiting {
+		t.Error("Shop came in with Acme")
+	}
+	// What the studies know is for everybody, and who is on the list is in without the file.
+	noa, _ := h.enter(account{8, "Noa"})
+	if h.ask("GET", "/v1/agents", "", cookies).Code != 200 || h.ask("GET", "/v1/projects", "", noa).Code != 200 || h.status(noa).User.Waiting {
+		t.Error("Noa is on the list")
+	}
+}
+
+func TestATeamTakesEverythingAlongAndLeaves(t *testing.T) {
+	list := filepath.Join(t.TempDir(), "teams")
+	h := start(t, api.Invited{File: list})
+	os.WriteFile(list, []byte("o42"), 0o600)
+	// Each service remembers who asked what, and can be slow or down.
+	var mu sync.Mutex
+	var asked []string
+	down, wait, came := "", make(chan struct{}), make(chan struct{}, 1)
+	service := func(name string) *url.URL {
+		s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+			if r.Method == "PUT" {
+				came <- struct{}{}
+				<-wait
+			}
+			mu.Lock()
+			defer mu.Unlock()
+			asked = append(asked, r.Method+" "+name+" "+r.Header.Get(api.Team)+" "+r.Header.Get("Authorization"))
+			if down == name {
+				w.WriteHeader(500)
+				return
+			}
+			io.WriteString(w, `{"a":"`+name+`"}`)
+		}))
+		t.Cleanup(s.Close)
+		at, _ := url.Parse(s.URL)
+		return at
+	}
+	h.a.repositories, h.a.configurations, h.a.enforcements, h.a.governance = service("repositories"), service("configurations"), service("enforcements"), service("governance")
+	h.handler, _ = newHandler(h.a)
+	take := func() (out []string) {
+		mu.Lock()
+		defer mu.Unlock()
+		out, asked = asked, nil
+		return out
+	}
+	cookies, _ := h.enter(dana, acme, in(43, "Shop", "member", "active"))
+	var key struct{ ID, Key string }
+	json.Unmarshal(h.ask("POST", "/auth/keys", `{"name":"Laptop"}`, cookies).Body.Bytes(), &key)
+	// It stays theirs when the team is no longer let in.
+	os.WriteFile(list, nil, 0o600)
+	w := h.ask("GET", "/auth/everything", "", cookies)
+	var all map[string]json.RawMessage
+	if err := json.Unmarshal(w.Body.Bytes(), &all); err != nil || w.Code != 200 || string(all["governance"]) != `{"a":"governance"}` || len(all) != 7 || !strings.Contains(string(all["keys"]), "Laptop") || strings.Contains(w.Body.String(), key.Key) {
+		t.Errorf("%v %d %s", err, w.Code, w.Body)
+	}
+	if got := take(); len(got) != 4 || got[0] != "GET repositories o42 Bearer between us" {
+		t.Errorf("%q", got)
+	}
+	// A file that isn't whole doesn't come at all.
+	down = "governance"
+	if w := h.ask("GET", "/auth/everything", "", cookies); w.Code != 502 || strings.Contains(w.Body.String(), "configurations") {
+		t.Errorf("%d %s", w.Code, w.Body)
+	}
+	take()
+	// Only an owner deletes, and only with the name of the team.
+	for _, body := range []string{"", "{}", `{"name":"acme"}`, `{"name":"Shop"}`} {
+		if w := h.ask("DELETE", "/auth/everything", body, cookies); w.Code != 400 {
+			t.Errorf("%q: %d", body, w.Code)
+		}
+	}
+	h.ask("POST", "/auth/team", `{"team":"o43"}`, cookies)
+	if w := h.ask("DELETE", "/auth/everything", `{"name":"Shop"}`, cookies); w.Code != 403 || len(take()) != 0 {
+		t.Errorf("a member: %d", w.Code)
+	}
+	h.ask("POST", "/auth/team", `{"team":"o42"}`, cookies)
+	// If one doesn't answer, nobody hears that all is gone.
+	if w := h.ask("DELETE", "/auth/everything", `{"name":"Acme"}`, cookies); w.Code != 502 {
+		t.Error(w.Code)
+	}
+	down = ""
+	os.WriteFile(list, []byte("o42"), 0o600)
+	json.Unmarshal(h.ask("POST", "/auth/keys", `{"name":"Laptop"}`, cookies).Body.Bytes(), &key)
+	take()
+	// What is on its way arrives before the rest is deleted, and after that the key is worth nothing. (Leaving.lean: nothing_comes_back)
+	with := [2]string{"Authorization", "Bearer " + key.Key}
+	first, last := make(chan int, 1), make(chan int, 1)
+	go func() { first <- h.ask("PUT", "/v1/projects/shop", "{}", with).Code }()
+	<-came
+	go func() { last <- h.ask("DELETE", "/auth/everything", `{"name":"Acme"}`, cookies).Code }()
+	select {
+	case code := <-last:
+		t.Errorf("it didn't wait: %d", code)
+		last <- code
+	case <-time.After(100 * time.Millisecond):
+	}
+	close(wait)
+	if a, b := <-first, <-last; a != 200 || b != 204 {
+		t.Errorf("%d %d", a, b)
+	}
+	got := take()
+	if want := "PUT configurations|DELETE repositories|DELETE configurations|DELETE enforcements|DELETE governance"; strings.ReplaceAll(strings.Join(got, "|"), " o42 Bearer between us", "") != want {
+		t.Errorf("%q", got)
+	}
+	if w := h.ask("PUT", "/v1/projects/shop", "{}", with); w.Code != 401 {
+		t.Errorf("the key still counts: %d", w.Code)
+	}
+	// A report that has shown its key and waits while everything is deleted finds that the key is gone.
+	json.Unmarshal(h.ask("POST", "/auth/keys", `{"name":"Laptop"}`, cookies).Body.Bytes(), &key)
+	lane := h.a.lanes.of("o42")
+	lane.Lock()
+	go func() {
+		first <- h.ask("PUT", "/v1/projects/shop", "{}", [2]string{"Authorization", "Bearer " + key.Key}).Code
+	}()
+	time.Sleep(100 * time.Millisecond)
+	if err := h.a.people.ForgetAll("o42"); err != nil {
+		t.Fatal(err)
+	}
+	lane.Unlock()
+	if code := <-first; code != 401 {
+		t.Errorf("it came in with a key that was gone: %d", code)
+	}
+	// Without the service that reads at GitHub, there is nothing of it to delete. A service that should be there and isn't stops it.
+	gone := httptest.NewServer(nil)
+	h.a.repositories, _ = url.Parse(gone.URL)
+	gone.Close()
+	for has, want := range map[bool]int{true: 502, false: 204} {
+		h.a.hasRepositories = has
+		h.handler, _ = newHandler(h.a)
+		if w := h.ask("DELETE", "/auth/everything", `{"name":"Acme"}`, cookies); w.Code != want {
+			t.Errorf("%v: %d", has, w.Code)
 		}
 	}
 }

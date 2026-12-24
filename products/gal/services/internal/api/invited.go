@@ -2,7 +2,9 @@ package api
 
 import (
 	"errors"
+	"log"
 	"net/url"
+	"os"
 	"slices"
 	"strings"
 )
@@ -12,6 +14,9 @@ import (
 type Invited struct {
 	List []string
 	Open bool
+	// File has the numbers of teams, one in each line, and another program may change it at any time. With it everybody may sign in, and only these teams and
+	// those of the list may use anything.
+	File string
 }
 
 // Guests reads the list.
@@ -21,13 +26,15 @@ func Guests(env func(string) string) (i Invited) {
 			i.List = append(i.List, name)
 		}
 	}
-	i.Open = env("GAL_SIGNIN_OPEN") == "true"
+	i.Open, i.File = env("GAL_SIGNIN_OPEN") == "true", env("GAL_TEAMS_FILE")
 	return i
 }
 
 // Mode is allowlist, open or closed.
 func (i Invited) Mode() string {
 	switch {
+	case i.File != "":
+		return "open"
 	case len(i.List) > 0:
 		return "allowlist"
 	case i.Open:
@@ -39,6 +46,18 @@ func (i Invited) Mode() string {
 // Has says whether this person or organization may come in.
 func (i Invited) Has(name string) bool {
 	return i.Mode() == "open" || slices.Contains(i.List, strings.ToLower(name))
+}
+
+// Uses says whether this team may use what lies behind the sign-in. If the file can't be read, only the list counts.
+func (i Invited) Uses(team, name string) bool {
+	if i.File == "" || slices.Contains(i.List, strings.ToLower(name)) {
+		return i.Has(name)
+	}
+	raw, err := os.ReadFile(i.File)
+	if err != nil {
+		log.Printf("GAL_TEAMS_FILE: %v", err)
+	}
+	return ValidTeam.MatchString(team) && slices.Contains(strings.Fields(string(raw)), team)
 }
 
 // Origin is an address without a path.

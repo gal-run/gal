@@ -380,6 +380,7 @@ func newHandler(s service, token string) http.Handler {
 	mux.Handle("GET /v1/proofs", api.Allowed(token, s, service.list))
 	mux.Handle("GET /v1/proofs/{id}", api.Allowed(token, s, service.get))
 	mux.Handle("PUT /v1/proofs/{id}/{computer}", api.Allowed(token, s, service.put))
+	api.Everything(mux, token, api.Shelves{"proofs": s.folder}, api.AtOnce)
 	return mux
 }
 

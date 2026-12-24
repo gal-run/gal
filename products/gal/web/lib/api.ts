@@ -1,3 +1,4 @@
+import { redirect } from 'next/navigation'
 import { accounts, ask, signIn } from './account'
 
 // The services (../services), read on the server: the browser never calls them and never sees the token.
@@ -65,6 +66,8 @@ async function read<T>(path: string, of: Service = 'configurations'): Promise<T 
 async function signedIn<T>(path: string): Promise<T | 'missing' | null> {
   const answer = await ask(path)
   if (answer?.status === 401) await signIn()
+  // Nobody has let this team in yet. The Team page says so.
+  if (answer?.status === 403) redirect('/team')
   if (answer?.status === 404) return 'missing'
   if (!answer?.ok) return null
   return await answer.json() as T

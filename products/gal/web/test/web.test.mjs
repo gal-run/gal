@@ -487,6 +487,64 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   assert.equal(new URL((await noa.go(`${web_}/auth/github?redirect=//evil.example/x`)).url).origin, web_)
 })
 
+test('a team that nobody has let in sees why, takes its own along, and can delete it', async () => {
+  const org = (id, login, role) => ({ state: 'active', role, organization: { id, login } })
+  const github = await gitHub({
+    dana: { user: { id: 7, login: 'dana' }, teams: [org(42, 'Nordwind', 'admin')] },
+    noa: { user: { id: 8, login: 'noa' }, teams: [org(42, 'Nordwind', 'member')] },
+  })
+  const [word, port, webPort] = ['between-us', await freePort(), await freePort()]
+  const [accounts, web_, list] = [`http://127.0.0.1:${port}`, `http://127.0.0.1:${webPort}`, join(mkdtempSync(join(tmpdir(), 'gal-list-')), 'teams')]
+  const [c, e, g] = await Promise.all(['configurations-api', 'enforcements-api', 'governance-api'].map((name) => api(name, { GAL_TOKEN: word })))
+  writeFileSync(list, '')
+  await Promise.all([
+    start(`${WEB}../services/bin/accounts-api`, [], { env: { GAL_ADDR: `127.0.0.1:${port}`, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), GAL_TOKEN: word, GAL_WEB: web_, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app',
+      GITHUB_CLIENT_SECRET: 's', GAL_TEAMS_FILE: list, GAL_CONFIGURATIONS_URL: c, GAL_ENFORCEMENTS_URL: e, GAL_GOVERNANCE_URL: g } }, `${accounts}/healthz`),
+    start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(webPort)], { cwd: WEB, env: { GAL_ACCOUNTS_URL: accounts, NEXT_TELEMETRY_DISABLED: '1' } }, `${web_}/login`),
+  ])
+  github.is('dana')
+  const dana = browser()
+  // Every page with something of a team leads to the one that says why.
+  const first = await dana.go(`${web_}/auth/github?redirect=/projects`)
+  assert.equal(new URL(first.url).pathname, '/team')
+  assert.match(first.html, /<h2>Nordwind can&#x27;t use this yet<\/h2>/)
+  assert.doesNotMatch(first.html, /Make it/)
+  assert.equal(new URL((await dana.go(`${web_}/computers`)).url).pathname, '/team')
+
+  writeFileSync(list, 'o42\n')
+  assert.equal(new URL((await dana.go(`${web_}/projects`)).url).pathname, '/projects')
+  const key = (await dana.press(`${web_}/team`, 'Make it', { name: 'nightly' })).html.match(/gal_o42_[A-Za-z0-9_-]{43}/)[0]
+  const [home, folder] = [mkdtempSync(join(tmpdir(), 'gal-home-')), join(mkdtempSync(join(tmpdir(), 'gal-shop-')), 'corner-shop')]
+  mkdirSync(join(folder, '.agents'), { recursive: true })
+  writeFileSync(join(folder, '.agents/rules.gal'), '[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\nowner = "Dana"\n\n[end]\n')
+  const send = () => execFileSync(GAL, ['send', '--to', web_], { cwd: folder, encoding: 'utf8', stdio: 'pipe', env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: 'tower', GAL_TOKEN: key } })
+  send()
+
+  // It is theirs, also when they can't use this any more.
+  writeFileSync(list, 'o43\n')
+  assert.throws(send)
+  const cookie = Object.entries(dana.jar).map(([name, value]) => `${name}=${value}`).join('; ')
+  const file = await fetch(`${web_}/auth/everything`, { headers: { cookie } })
+  assert.match(file.headers.get('content-disposition'), /attachment; filename="gal-everything.json"/)
+  const all = await file.json()
+  assert.deepEqual([all.team, all.keys.map((one) => one.name)], [{ id: 'o42', name: 'Nordwind' }, ['nightly']])
+  assert.equal(all.configurations['projects/corner-shop.json'].report.project, 'corner-shop')
+  assert.equal(all.governance['decisions/corner-shop.json'].report.decisions[0].owner, 'Dana')
+  assert.ok(!JSON.stringify(all).includes(key))
+  assert.equal((await fetch(`${web_}/auth/everything`)).status, 401)
+
+  // Who only works there can take it along. An owner can delete it, with the name of the team.
+  github.is('noa')
+  const noa = browser()
+  assert.match((await noa.go(`${web_}/auth/github?redirect=/team`)).html, /Only an owner of Nordwind can delete it/)
+  assert.match((await dana.press(`${web_}/team`, 'Delete everything', { name: 'nordwind' })).html, /write the name of the team, Nordwind, to delete/)
+  assert.match((await dana.press(`${web_}/team`, 'Delete everything', { name: 'Nordwind' })).html, /Everything that Nordwind had here is deleted\./)
+  writeFileSync(list, 'o42\n')
+  assert.doesNotMatch((await dana.go(`${web_}/projects`)).html, /corner-shop/)
+  assert.doesNotMatch((await dana.go(`${web_}/team`)).html, /nightly/)
+  assert.throws(send, undefined, 'the key is gone')
+})
+
 test('behind HTTPS, the cookie of another app of the company changes nothing', async () => {
   const github = await gitHub({ dana: { user: { id: 7, login: 'dana' }, teams: [] } })
   const [port, webPort, name] = [await freePort(), await freePort(), 'https://gal.example']

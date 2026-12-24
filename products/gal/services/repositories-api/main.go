@@ -86,7 +86,8 @@ type Answer struct {
 	Problems  []Problem `json:"problems"`
 }
 
-func newHandler(token string, store Store, connect *atomic.Value) http.Handler {
+func newHandler(l Looker, connect *atomic.Value) http.Handler {
+	token, store := l.token, l.store
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		api.Send(w, http.StatusOK, map[string]string{"status": "ok"})
@@ -110,6 +111,12 @@ func newHandler(token string, store Store, connect *atomic.Value) http.Handler {
 		slices.SortFunc(out.Problems, func(a, b Problem) int { return strings.Compare(a.Name, b.Name) })
 		api.Send(w, http.StatusOK, out)
 	}))
+	api.Everything(mux, token, api.Shelves{"repositories": store.folder}, func(r *http.Request, clear func() error) error {
+		if err := l.goes(r.Context(), r.Header.Get(api.Team)); err != nil {
+			return err
+		}
+		return clear()
+	})
 	return mux
 }
 
@@ -160,7 +167,7 @@ func settings(env func(string) string) (l Looker, address, folder string, err er
 		return l, "", "", err
 	}
 	kept, err := api.Open(folder)
-	l.store = Store{kept}
+	l.store, l.now = Store{kept}, &atomic.Pointer[reads]{}
 	return l, address, folder, err
 }
 
@@ -188,7 +195,7 @@ func main() {
 			}
 		}
 	}()
-	if err := api.Serve("repositories API", address, folder, newHandler(l.token, l.store, &connect)); err != nil {
+	if err := api.Serve("repositories API", address, folder, newHandler(l, &connect)); err != nil {
 		log.Fatal(err)
 	}
 }

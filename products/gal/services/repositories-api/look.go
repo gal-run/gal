@@ -21,6 +21,7 @@ import (
 	"strconv"
 	"strings"
 	"sync"
+	"sync/atomic"
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
@@ -88,6 +89,15 @@ type Looker struct {
 	store                      Store
 	// turn is for how long one team is read before the next one is, and long for how long one repository is.
 	turn, long time.Duration
+	// now is the team that is being read.
+	now *atomic.Pointer[reads]
+}
+
+// reads is the reading of one team, while it goes on.
+type reads struct {
+	team string
+	stop func()
+	over chan struct{}
 }
 
 // Known is what is known of one repository.
@@ -135,17 +145,21 @@ func (l Looker) round(ctx context.Context, invited api.Invited, next map[string]
 	}
 	for _, one := range all {
 		team, now := one.team(), l.app.now()
-		if team == "" || one.Suspended != nil || !invited.Has(one.Account.Login) || now.Before(next[team]) {
+		if team == "" || one.Suspended != nil || !invited.Uses(team, one.Account.Login) || now.Before(next[team]) {
 			continue
 		}
 		next[team] = now.Add(5 * time.Minute)
 		// A large team goes on in the next round, so that the others don't wait for it.
-		turn, done := context.WithTimeout(ctx, l.turn)
-		err := l.look(turn, one, string(version))
-		if turn.Err() != nil {
+		its, done := context.WithTimeout(ctx, l.turn)
+		over := make(chan struct{})
+		l.now.Store(&reads{team, done, over})
+		err := l.look(its, one, string(version))
+		if its.Err() != nil {
 			next[team], err = now, nil
 		}
 		done()
+		l.now.Store(nil)
+		close(over)
 		if err != nil {
 			log.Printf("%s: %v", team, err)
 			var no github.Refused
@@ -177,6 +191,31 @@ func (l Looker) leave(ctx context.Context, here map[string]bool) error {
 		err = errors.Join(err, left)
 	}
 	return err
+}
+
+// goes takes the app away at GitHub for a team that leaves, and ends what is being read there now. After that this service brings nothing for it any more.
+func (l Looker) goes(ctx context.Context, team string) error {
+	all, err := l.app.installations(ctx)
+	if err != nil {
+		return err
+	}
+	for _, one := range all {
+		if one.team() == team {
+			if err := l.app.leave(ctx, one.ID); err != nil {
+				return err
+			}
+		}
+	}
+	// A reading that begins now gets nothing from GitHub any more. One that has begun ends here, so that it brings nothing back.
+	if it := l.now.Load(); it != nil && it.team == team {
+		it.stop()
+		select {
+		case <-it.over:
+		case <-ctx.Done():
+			return ctx.Err()
+		}
+	}
+	return nil
 }
 
 // look brings what is known of one team's repositories up to date.

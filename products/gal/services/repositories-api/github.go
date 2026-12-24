@@ -142,6 +142,16 @@ func (a App) installations(ctx context.Context) (all []Installation, err error) 
 	return nil, errEndless
 }
 
+// leave takes the app away from an account, as somebody there could do it too.
+func (a App) leave(ctx context.Context, installation int64) error {
+	err := a.asApp(ctx, "DELETE", fmt.Sprintf("/app/installations/%d", installation), nil, nil)
+	var no github.Refused
+	if errors.As(err, &no) && no.Code == http.StatusNotFound {
+		return nil
+	}
+	return err
+}
+
 // token may only read, and only for an hour.
 func (a App) token(ctx context.Context, installation int64) (string, error) {
 	var got struct {

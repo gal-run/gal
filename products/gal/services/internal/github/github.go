@@ -75,12 +75,15 @@ func wait(answer *http.Response) time.Duration {
 	return 0
 }
 
-// Ask reads the answer into a value.
+// Ask reads the answer into a value, if there is one.
 func (s Site) Ask(ctx context.Context, method, address, token string, body io.Reader, into any, headers ...[2]string) error {
 	answer, err := s.Request(ctx, method, address, token, body, headers...)
 	if err != nil {
 		return err
 	}
 	defer answer.Body.Close()
+	if into == nil {
+		return nil
+	}
 	return json.NewDecoder(io.LimitReader(answer.Body, 32<<20)).Decode(into)
 }

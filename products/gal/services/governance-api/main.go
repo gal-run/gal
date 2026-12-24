@@ -394,6 +394,11 @@ func newHandler(s service, token string) http.Handler {
 	mux.Handle("GET /v1/decisions/{id}", api.Allowed(token, s, service.get))
 	mux.Handle("PUT /v1/decisions/{id}", api.Allowed(token, s, service.put))
 	mux.Handle("DELETE /v1/decisions/{id}", api.Allowed(token, s, service.remove))
+	api.Everything(mux, token, api.Shelves{"decisions": s.folder}, func(_ *http.Request, clear func() error) error {
+		s.writing.Lock()
+		defer s.writing.Unlock()
+		return clear()
+	})
 	return mux
 }
 

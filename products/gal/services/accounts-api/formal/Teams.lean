@@ -15,7 +15,7 @@ structure Kept where
   signIn : Word → Option (Nat × List Team × Team)
   /-- The team that a key belongs to. -/
   key : Word → Option Team
-  /-- Who may come in now. The list can change while a sign-in lives. -/
+  /-- Which teams may use this now: the list of guests, or the file that another program keeps. Both can change while a sign-in lives. -/
   invited : Team → Bool
 
 inductive Does | read | send

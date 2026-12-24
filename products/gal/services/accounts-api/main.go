@@ -45,15 +45,26 @@ func only(i api.Invited, teams []Team) []Team {
 	return slices.DeleteFunc(slices.Clone(teams), func(t Team) bool { return !i.Has(t.Name) })
 }
 
+// lanes has a lock for each team: what is on its way has to arrive before all of it is deleted.
+type lanes struct{ sync.Map }
+
+func (l *lanes) of(team string) *sync.RWMutex {
+	one, _ := l.LoadOrStore(team, &sync.RWMutex{})
+	return one.(*sync.RWMutex)
+}
+
 type accounts struct {
 	github  GitHub
 	people  People
 	invited api.Invited
 	// web is the address of the web app, and services are those of the other three.
-	web                                                    string
+	web                                                                string
 	configurations, enforcements, governance, compliance, repositories *url.URL
 	// token is the word between this service and the other three.
 	token string
+	// hasRepositories is false if nobody has said where the repositories service is. Then it may not be there at all.
+	hasRepositories bool
+	lanes           *lanes
 }
 
 // named is the name of a cookie in the browser. With HTTPS it says that only this address may set it, so a cookie of the same name from another address of the
@@ -206,6 +217,8 @@ func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 		Login string `json:"login"`
 		Team  Team   `json:"team"`
 		Teams []Team `json:"teams"`
+		// Waiting is true while nobody has let the team in.
+		Waiting bool `json:"waiting"`
 	}
 	out := struct {
 		Mode string `json:"signInMode"`
@@ -214,20 +227,21 @@ func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 		User *user  `json:"user"`
 	}{a.invited.Mode(), a.web, nil}
 	if _, session, ok := a.signed(r); ok {
-		out.User = &user{session.ID, session.Login, session.team(), session.Teams}
+		team := session.team()
+		out.User = &user{session.ID, session.Login, team, session.Teams, !a.invited.Uses(team.ID, team.Name)}
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
 	api.Send(w, http.StatusOK, out)
 }
 
-// me says to another service who the person is whose sign-in it was given. A service always calls it by its plain name.
+// me says to another service who the person is whose sign-in it was given, and for which team they are here. A service always calls it by its plain name.
 func (a accounts) me(w http.ResponseWriter, r *http.Request) {
 	_, session, ok := a.holds(r, signedIn)
 	if !ok {
 		api.Send(w, http.StatusUnauthorized, api.Problem{Error: "sign in first"})
 		return
 	}
-	api.Send(w, http.StatusOK, map[string]any{"user": map[string]string{"id": session.ID, "login": session.Login}})
+	api.Send(w, http.StatusOK, map[string]any{"user": map[string]string{"id": session.ID, "login": session.Login}, "team": session.team()})
 }
 
 func (a accounts) logout(w http.ResponseWriter, r *http.Request) {
@@ -293,6 +307,9 @@ func (a accounts) newKey(w http.ResponseWriter, r *http.Request, _ string, sessi
 		api.Send(w, http.StatusBadRequest, api.Problem{Error: "a key has a name of at most 100 letters, such as the computer that will use it"})
 		return
 	}
+	if !a.uses(w, session.team()) {
+		return
+	}
 	if all, err := a.people.Keys(session.Team); err != nil || len(all) >= mostKeys {
 		api.Send(w, http.StatusConflict, api.Problem{Error: "a team has at most 100 keys: take one away first"})
 		return
@@ -336,9 +353,20 @@ func (a accounts) lead(to *url.URL, team string) *httputil.ReverseProxy {
 	}
 }
 
+// uses refuses a team that nobody has let in yet.
+func (a accounts) uses(w http.ResponseWriter, team Team) bool {
+	if a.invited.Uses(team.ID, team.Name) {
+		return true
+	}
+	api.Send(w, http.StatusForbidden, api.Problem{Error: team.Name + " can't use this yet: see the Team page"})
+	return false
+}
+
 func (a accounts) reads(to *url.URL) http.HandlerFunc {
 	return a.person(func(w http.ResponseWriter, r *http.Request, _ string, session Session) {
-		a.lead(to, session.Team).ServeHTTP(w, r)
+		if a.uses(w, session.team()) {
+			a.lead(to, session.Team).ServeHTTP(w, r)
+		}
 	})
 }
 
@@ -347,11 +375,20 @@ func (a accounts) sends(to *url.URL) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		word, _ := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 		team, ok := a.people.TeamOf(word)
+		if ok {
+			lane := a.lanes.of(team.ID)
+			lane.RLock()
+			defer lane.RUnlock()
+			// Again, because the key can have gone while this waited.
+			team, ok = a.people.TeamOf(word)
+		}
 		if !ok || !a.invited.Has(team.Name) {
 			api.Send(w, http.StatusUnauthorized, api.Problem{Error: "a key of your team is needed: make one on the Team page"})
 			return
 		}
-		a.lead(to, team.ID).ServeHTTP(w, r)
+		if a.uses(w, team) {
+			a.lead(to, team.ID).ServeHTTP(w, r)
+		}
 	}
 }
 
@@ -369,6 +406,8 @@ func newHandler(a accounts) (http.Handler, error) {
 	mux.HandleFunc("GET /auth/keys", a.person(a.keys))
 	mux.HandleFunc("POST /auth/keys", a.person(a.newKey))
 	mux.HandleFunc("DELETE /auth/keys/{id}", a.person(a.forget))
+	mux.HandleFunc("GET /auth/everything", a.person(a.everything))
+	mux.HandleFunc("DELETE /auth/everything", a.person(a.remove))
 	// What the studies know is for everybody.
 	mux.Handle("GET /v1/agents", a.lead(a.configurations, ""))
 	mux.Handle("GET /v1/studies/{table}", a.lead(a.configurations, ""))
@@ -415,7 +454,7 @@ func settings(env func(string) string) (a accounts, address, folder string, err 
 	if err != nil {
 		return a, "", "", errors.New("GITHUB_URL: " + err.Error())
 	}
-	a.web, a.token = web.String(), token
+	a.web, a.token, a.hasRepositories, a.lanes = web.String(), token, env("GAL_REPOSITORIES_URL") != "", &lanes{}
 	a.github = GitHub{github.Site{Address: site.String(), Client: &http.Client{Timeout: 5 * time.Second}}, env("GITHUB_CLIENT_ID"), env("GITHUB_CLIENT_SECRET"), a.web + "/auth/github/callback"}
 	a.invited = api.Guests(env)
 	sessions, err := api.Open(api.Folder(folder).Path("sessions"))

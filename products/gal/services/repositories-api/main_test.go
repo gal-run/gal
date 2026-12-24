@@ -185,6 +185,13 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 			fmt.Fprint(w, `{"html_url":"https://github.com/apps/gal"}`)
 		case path == "/app/installations":
 			json.NewEncoder(w).Encode(h.teams)
+		case r.Method == "DELETE":
+			h.teams = slices.DeleteFunc(h.teams, func(one map[string]any) bool { return path == fmt.Sprintf("/app/installations/%v", one["id"]) })
+			w.WriteHeader(http.StatusNoContent)
+		case !slices.ContainsFunc(h.teams, func(one map[string]any) bool {
+			return strings.HasPrefix(path, fmt.Sprintf("/app/installations/%v/", one["id"]))
+		}):
+			w.WriteHeader(http.StatusNotFound)
 		default:
 			var may struct{ Permissions map[string]string }
 			json.NewDecoder(r.Body).Decode(&may)
@@ -326,7 +333,7 @@ func start(t *testing.T) here {
 	}
 	l := Looker{
 		app:     App{github.Site{Address: h.URL, Client: h.Client()}, "app", key, func() time.Time { return now }},
-		program: program, work: work, token: "between us", by: "this", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute, long: time.Minute,
+		program: program, work: work, token: "between us", by: "this", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute, long: time.Minute, now: &atomic.Pointer[reads]{},
 	}
 	l.configurations, _ = url.Parse(reports.URL)
 	l.governance, _ = url.Parse(decisions.URL)
@@ -1152,7 +1159,7 @@ func TestATeamSeesOnlyItsOwn(t *testing.T) {
 	}
 	var connect atomic.Value
 	connect.Store(page)
-	handler := newHandler("between us", h.l.store, &connect)
+	handler := newHandler(h.l, &connect)
 	ask := func(team, word string) (Answer, int) {
 		r := httptest.NewRequest("GET", "/v1/repositories", nil)
 		r.Header.Set("Authorization", "Bearer "+word)
@@ -1206,5 +1213,58 @@ func TestTheKeyIsRead(t *testing.T) {
 	}
 	if l, address, _, err := settings(func(name string) string { return all[name] }); err != nil || address != "127.0.0.1:8415" || l.app.Address != "https://github.com" || l.program != "gal" {
 		t.Errorf("%s %v", address, err)
+	}
+}
+
+// Whoever leaves in the middle of a reading isn't brought back by the end of it.
+func TestATeamThatLeavesStaysGone(t *testing.T) {
+	h := start(t)
+	for i := range 20 {
+		h.hub.repos = append(h.hub.repos, &repo{id: 10 + i, name: fmt.Sprintf("r%d", i), pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}})
+	}
+	begun := make(chan struct{})
+	var once sync.Once
+	h.hub.seen = func(path string) {
+		if strings.Contains(path, "/r5/") {
+			once.Do(func() { close(begun) })
+		}
+	}
+	handler := newHandler(h.l, &atomic.Value{})
+	leave := func() int {
+		r := httptest.NewRequest("DELETE", "/v1/everything", nil)
+		r.Header.Set("Authorization", "Bearer between us")
+		r.Header.Set(api.Team, "o42")
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, r)
+		return w.Code
+	}
+	// GitHub refuses: then nothing is said to be gone.
+	h.hub.mu.Lock()
+	h.hub.broken["/app/installations/5"] = 500
+	h.hub.mu.Unlock()
+	if code := leave(); code != 500 {
+		t.Error(code)
+	}
+	h.hub.mu.Lock()
+	clear(h.hub.broken)
+	h.hub.mu.Unlock()
+	h.reports.takes = 20 * time.Millisecond
+	over := make(chan error)
+	go func() { over <- h.later() }()
+	<-begun
+	if code := leave(); code != 204 {
+		t.Error(code)
+	}
+	h.reports.take()
+	if err := <-over; err != nil {
+		t.Error(err)
+	}
+	h.must()
+	if left := h.reports.take(); len(left) > 0 || h.state().App != "" || len(h.hub.teams) > 0 {
+		t.Errorf("it came back: %q, %q, %v", left, h.state().App, h.hub.teams)
+	}
+	// Once more, and for a team that never was here, it is the same.
+	if code := leave(); code != 204 {
+		t.Error(code)
 	}
 }

@@ -87,6 +87,7 @@ func newHandler(store Store, computers Computers, token string) (http.Handler, e
 	mux.Handle("DELETE /v1/projects/{id}", api.Allowed(token, store, Store.remove))
 	mux.Handle("GET /v1/computers", api.Allowed(token, computers, Computers.list))
 	mux.Handle("PUT /v1/computers/{id}", api.Allowed(token, computers, Computers.put))
+	api.Everything(mux, token, api.Shelves{"projects": store.folder, "computers": computers.folder}, api.AtOnce)
 	// A page of another site can't use somebody's browser to write here.
 	return mux, nil
 }

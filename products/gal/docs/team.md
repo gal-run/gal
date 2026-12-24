@@ -26,6 +26,7 @@ make run
 | `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | your app at GitHub | needed |
 | `GAL_SIGNIN_ALLOWLIST` | the organizations and people that may come in, with commas between them | nobody can sign in |
 | `GAL_SIGNIN_OPEN` | `true` lets in everybody who has an account at GitHub, each to their own teams | only the list counts |
+| `GAL_TEAMS_FILE` | a file that says which teams may use this, see [below](#let-another-program-decide) | whoever may sign in may use it |
 | `GAL_WEB` | the address of your web app, such as `https://gal.example.com`. Then set `GAL_WEB_HOST` to `gal.example.com` too | needed. `make run` takes `http://127.0.0.1:3000` |
 | `GAL_TOKEN` | the word between the services. Nobody else needs it now | needed. `make run` makes one up |
 | `GAL_ACCOUNTS_URL` | where the web app finds the accounts API. This switches the sign-in on | no sign-in |
@@ -34,6 +35,16 @@ make run
 | `GAL_TERMS_URL`, `GAL_PRIVACY_URL` | your terms, shown below the button if both are there | not shown |
 
 Only the web app has to be reached from outside. The services can stay where nobody else gets to them.
+
+### Let another program decide
+
+If another program of yours knows which teams may use this, let it write a file, and name that file in `GAL_TEAMS_FILE` for the accounts and the repositories API. It has the number of a team in each line, as GitHub counts it: `o42` for an organization, `u7` for a person.
+
+- Everybody with an account at GitHub can sign in. Whoever isn't in the file sees on the Team page that their team can't use this yet.
+- A change counts at once. Write a new file and move it over the old one, so that nobody reads half of it.
+- The teams in `GAL_SIGNIN_ALLOWLIST` are always in. If the file is missing, only they are.
+
+Such a program can ask who somebody is: `GET /auth/me` with their cookie says the person, the team and whether they own it.
 
 ## Connect your repositories
 
@@ -54,7 +65,7 @@ make run
 | Name | For | Without it |
 |---|---|---|
 | `GITHUB_PRIVATE_KEY_FILE` | the private key of your GitHub App | needed |
-| `GITHUB_CLIENT_ID`, `GITHUB_URL`, `GAL_TOKEN`, `GAL_SIGNIN_ALLOWLIST`, `GAL_SIGNIN_OPEN`, `GAL_CONFIGURATIONS_URL`, `GAL_GOVERNANCE_URL` | the same as for the accounts API | the same |
+| `GITHUB_CLIENT_ID`, `GITHUB_URL`, `GAL_TOKEN`, `GAL_SIGNIN_ALLOWLIST`, `GAL_SIGNIN_OPEN`, `GAL_TEAMS_FILE`, `GAL_CONFIGURATIONS_URL`, `GAL_GOVERNANCE_URL` | the same as for the accounts API | the same |
 | `GAL_BIN` | where the `gal` command is | `gal`, found on the `PATH` |
 | `GAL_REPOSITORIES_URL` | where the accounts API finds this service | port 8415 of this computer |
 
@@ -74,6 +85,12 @@ gal send --to https://gal.example.com
 ```
 
 If somebody else could have the key, take it away on the same page. It stops at once. A key belongs to the team, so it goes on when the person who made it leaves.
+
+## Take everything along, or delete it
+
+On the Team page, everybody in a team can download all that it has here, as one file. An owner can delete it all: they write the name of the team, and then projects, computers, rules, the record of who decided and the keys are gone. Your GitHub App is taken away from that organization too, so nothing comes back.
+
+Both also work for a team that can't use this any more. Copies that you make of the folder yourself keep what was in them.
 
 ## What it asks, and what it keeps
 

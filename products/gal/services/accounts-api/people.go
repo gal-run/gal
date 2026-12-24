@@ -188,6 +188,14 @@ func (p People) Forget(team, id string) error {
 	return os.Remove(p.keys.For(team).Path(id + ".json"))
 }
 
+// ForgetAll takes all keys of this team away.
+func (p People) ForgetAll(team string) error {
+	if !api.ValidTeam.MatchString(team) {
+		return fs.ErrNotExist
+	}
+	return os.RemoveAll(string(p.keys.For(team)))
+}
+
 // TeamOf says which team a key is of. The name of the team in the key only says where to look.
 func (p People) TeamOf(word string) (Team, bool) {
 	rest, ok := strings.CutPrefix(word, "gal_")
