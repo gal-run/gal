@@ -42,6 +42,8 @@ const (
 	mostLists = 300
 	// mostHeld is how many names are remembered, so that GitHub is asked less often. One list has at most 100,000.
 	mostHeld = 100_000
+	// mostLooks is how many names of one repository are looked at on the way to those files.
+	mostLooks = 150_000
 	// atOnce is how many repositories are read at once. Each list of GitHub can have 100,000 names, and all of them must fit into a small server.
 	atOnce = 2
 )
@@ -60,20 +62,24 @@ var (
 	errSlow  = errors.New("reading it takes too long, so it is tried again in an hour")
 )
 
-// settled says whether asking again is of no use now. Another version of this service may have had other problems.
-func (k Known) settled(now time.Time) bool {
-	switch k.Problem {
-	case "", errTooMany.Error(), errTexts.Error():
+// settled says whether asking again is of no use now. Another version of this service may be able to read what this one couldn't.
+func (l Looker) settled(k Known) bool {
+	switch {
+	case k.Problem == "":
 		return true
-	case errSlow.Error():
-		return now.Before(k.Again)
+	case k.By != l.by || k.Problem == errTaken.Error():
+		return false
+	case k.Problem == errSlow.Error():
+		return l.app.now().Before(k.Again)
 	}
-	return false
+	return true
 }
 
 // Looker reads the repositories and sends what it finds to the other services, as gal send does.
 type Looker struct {
 	app App
+	// by is the version of this service.
+	by string
 	// program is gal, and work the folder in which it finds the names of the files.
 	program, work              string
 	configurations, governance *url.URL
@@ -95,6 +101,8 @@ type Known struct {
 	// Project is its name in the other services. It is empty when it never had files for agents. No two repositories have the same one.
 	Project string `json:"project"`
 	Problem string `json:"problem"`
+	// By is the version of this service that had the problem.
+	By string `json:"by,omitempty"`
 	// Again is when one that took too long is read again.
 	Again time.Time `json:"again,omitzero"`
 }
@@ -206,7 +214,7 @@ func (l Looker) look(ctx context.Context, one Installation, version string) erro
 		if before {
 			state.All[id] = known
 		}
-		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || !known.settled(l.app.now()) {
+		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || !l.settled(known) {
 			todo = append(todo, r)
 		}
 	}
@@ -263,6 +271,9 @@ func (l Looker) readAll(ctx context.Context, with reading, store Store, state St
 						stop(bad)
 					}
 				} else {
+					if known.Problem != "" {
+						known.By = l.by
+					}
 					state.All[id] = known
 					state.Waiting--
 					err = errors.Join(err, store.write(state))

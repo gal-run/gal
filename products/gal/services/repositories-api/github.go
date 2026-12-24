@@ -262,7 +262,7 @@ func (a App) tree(ctx context.Context, token string, r Repository) (Tree, error)
 		return tree, err
 	}
 	if tree.Truncated {
-		tree.rest = &part{app: a, token: token, r: r, sum: tree.Sum, asks: mostLists}
+		tree.rest = &part{app: a, token: token, r: r, sum: tree.Sum, asks: mostLists, looks: mostLooks}
 		tree.rest.keep(tree, tree.Sum)
 		var top []File
 		if top, err = tree.rest.only(ctx, tree.Sum); err == nil {
@@ -282,8 +282,8 @@ type part struct {
 	sum   string
 	files []File
 	links int
-	// asks is how often GitHub may still be asked for a list.
-	asks int
+	// asks is how often GitHub may still be asked for a list, and looks is how many names may still be looked at.
+	asks, looks int
 	// known is what is directly in a folder, by the sum of the folder: what has the same sum is the same. held is how many names there are in it.
 	known map[string][]File
 	held  int
@@ -321,15 +321,21 @@ func (p *part) only(ctx context.Context, sum string) ([]File, error) {
 	if here.Truncated {
 		return nil, errTooMany
 	}
+	p.room(len(here.Files))
 	p.known[sum] = here.Files
 	return here.Files, nil
 }
 
+// room forgets what is known, if there would be too much of it with so many names more.
+func (p *part) room(names int) {
+	if p.held += names; p.known == nil || p.held > mostHeld {
+		p.known, p.held = map[string][]File{}, names
+	}
+}
+
 // keep takes the folders of a list that are complete. GitHub cuts a long one off, and doesn't say where. But the sum of a folder proves that no name is missing.
 func (p *part) keep(tree Tree, sum string) {
-	if p.held += len(tree.Files); p.known == nil || p.held > mostHeld {
-		p.known, p.held = map[string][]File{}, len(tree.Files)
-	}
+	p.room(len(tree.Files))
 	sums := map[string]string{"": sum}
 	for _, file := range tree.Files {
 		if file.Type == "tree" {
@@ -350,7 +356,8 @@ func (p *part) keep(tree Tree, sum string) {
 			n++
 		}
 		if sum, ok := sums[folder]; ok && (sumOfFolder(rest[:n]) == sum || folder == "" && !tree.Truncated) {
-			p.known[sum] = rest[:n:n]
+			// A copy, so that a small folder doesn't hold the whole list.
+			p.known[sum] = slices.Clone(rest[:n])
 		}
 		rest = rest[n:]
 	}
@@ -370,8 +377,12 @@ func sumOfFolder(here []File) string {
 	return hex.EncodeToString(sum[:])
 }
 
-// walk goes through a folder as gal scan does.
+// walk goes through a folder as gal scan does. Somebody can put the same folder a hundred times into a folder, and that one a hundred times into the next: then
+// a few names stand for more folders than anybody can visit. So it has an end.
 func (p *part) walk(ctx context.Context, here []File, under string) error {
+	if p.looks -= len(here); p.looks < 0 {
+		return errTooMany
+	}
 	for _, one := range inScan(here) {
 		if p.full() {
 			return nil

@@ -326,7 +326,7 @@ func start(t *testing.T) here {
 	}
 	l := Looker{
 		app:     App{github.Site{Address: h.URL, Client: h.Client()}, "app", key, func() time.Time { return now }},
-		program: program, work: work, token: "between us", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute, long: time.Minute,
+		program: program, work: work, token: "between us", by: "this", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute, long: time.Minute,
 	}
 	l.configurations, _ = url.Parse(reports.URL)
 	l.governance, _ = url.Parse(decisions.URL)
@@ -906,7 +906,7 @@ func TestAProblemOfAnOlderVersionIsTriedAgain(t *testing.T) {
 	store := h.l.store.For("o42")
 	state, err := store.read()
 	one := state.All["1"]
-	one.Problem, one.Tree, one.Project = "it has more files than GitHub lists at once", "", ""
+	one.Problem, one.By, one.Tree, one.Project = errTooMany.Error(), "an older one", "", ""
 	state.All["1"] = one
 	if err := errors.Join(err, store.write(state)); err != nil {
 		t.Fatal(err)
@@ -917,20 +917,54 @@ func TestAProblemOfAnOlderVersionIsTriedAgain(t *testing.T) {
 	}
 }
 
-func TestWhatIsRememberedHasAnEnd(t *testing.T) {
-	var p part
-	for list := range 5 {
-		tree := Tree{}
-		for n := range mostHeld / 2 {
-			tree.Files = append(tree.Files, File{Path: fmt.Sprint(n), Type: "blob", Mode: "100644", Sum: sumOf("x")})
+// Somebody can make this with a few hundred bytes: a folder in it stands for more folders than anybody can visit.
+func TestAFolderInItselfHasAnEnd(t *testing.T) {
+	var in []File
+	sums := map[string][]File{}
+	for level := range deepest {
+		in = nil
+		for n := range 100 {
+			in = append(in, File{Path: fmt.Sprintf("%02d", n), Type: "tree", Mode: "040000", Sum: strconv.Itoa(level)})
 		}
-		p.keep(tree, fmt.Sprint(list))
+		sums[strconv.Itoa(level+1)] = in
+	}
+	sums["0"] = nil
+	p := part{known: sums, looks: mostLooks}
+	done := make(chan error)
+	go func() { done <- p.walk(context.Background(), in, "") }()
+	select {
+	case err := <-done:
+		if !errors.Is(err, errTooMany) {
+			t.Error(err)
+		}
+	case <-time.After(10 * time.Second):
+		t.Fatal("it doesn't end")
+	}
+}
+
+func TestWhatIsRememberedHasAnEnd(t *testing.T) {
+	tree := Tree{Sum: "x"}
+	for n := range mostHeld / 2 {
+		tree.Files = append(tree.Files, File{Path: fmt.Sprint(n), Type: "blob", Mode: "100644", Sum: sumOf("x")})
+	}
+	raw, _ := json.Marshal(tree)
+	all := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) { w.Write(raw) }))
+	defer all.Close()
+	p := part{app: App{Site: github.Site{Address: all.URL, Client: all.Client()}}, asks: 100}
+	for list := range 6 {
+		sum := fmt.Sprint(list)
+		var err error
+		if list%2 == 0 {
+			_, err = p.only(context.Background(), sum)
+		} else {
+			_, err = p.names(context.Background(), sum)
+		}
 		held := 0
 		for _, files := range p.known {
 			held += len(files)
 		}
-		if held == 0 || held > mostHeld || p.known[fmt.Sprint(list)] == nil {
-			t.Fatalf("after %d lists there are %d names", list+1, held)
+		if err != nil || held > mostHeld || len(p.known[sum]) != mostHeld/2 {
+			t.Fatalf("after %d lists there are %d names: %v", list+1, held, err)
 		}
 	}
 }
