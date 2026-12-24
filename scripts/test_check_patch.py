@@ -81,6 +81,9 @@ class CheckPatch(unittest.TestCase):
         found = {f.code: f.level for f in cp.check(patch(body="x " * 50 + "\n\nSigned-off-by: Ann <ann@example.org>\nWidget-by: Z\n"))}
         self.assertEqual((found.get("line-width"), found.get("unknown-trailer")), ("warn", "warn"))
 
+    def test_naming_the_issue_a_patch_closes_is_a_known_trailer(self):
+        self.assertNotIn("unknown-trailer", codes(patch(body="Why.\n\nCloses: git-bug 0b42f16\nSigned-off-by: Ann <ann@example.org>\n")))
+
     def test_html_mail_is_refused(self):
         self.assertIn("plain-text", codes(patch(body="<html><body>Hello</body></html>\n\nSigned-off-by: Ann <ann@example.org>\n")))
 

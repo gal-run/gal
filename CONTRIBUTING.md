@@ -26,7 +26,8 @@ the design notes under `research/company/004-how-agents-collaborate/design/`.
 
 1. Read [`docs/process/submitting-patches.md`](docs/process/submitting-patches.md): what a patch is, what it must say, and the
    sign-off every outside patch carries.
-2. Pick something to do from [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md), or bring your own.
+2. Pick something to do from [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) or from the open issues, or bring your own. The issues
+   live in git: `git bug pull` fetches them, and [`docs/process/issues.md`](docs/process/issues.md) says how to read them and how to report a bug.
 3. Follow [`docs/process/first-patch.md`](docs/process/first-patch.md), a worked example from a clone to a sent series.
 4. Check it with `python3 -I scripts/check_patch.py` before you send it ([`docs/process/checklist.md`](docs/process/checklist.md)).
 5. Send it as plain text ([`docs/process/sending-a-patch.md`](docs/process/sending-a-patch.md)). Find who looks after the files you

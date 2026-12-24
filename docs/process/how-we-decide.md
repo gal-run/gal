@@ -1,8 +1,9 @@
 # How we decide
 
-Nobody keeps a backlog and hands out work. People bring changes; the people who look after an area decide whether they stay. This is the
-kernel's way too: the kernel's own management guide says the name of the game is to avoid making big decisions, and to turn the ones you
-must make into small, reversible ones, decided by whoever knows the details best.
+Nobody hands out work: the [issues](issues.md) say what is broken or missing, and whoever wants one takes it. People bring changes; the
+people who look after an area decide whether they stay. This is the kernel's way too: the kernel's own management guide says the name of the
+game is to avoid making big decisions, and to turn the ones you must make into small, reversible ones, decided by whoever knows the details
+best.
 
 ## Who decides what
 

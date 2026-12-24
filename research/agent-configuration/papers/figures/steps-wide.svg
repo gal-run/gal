@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 128" role="img" aria-label="Four steps from a written file to an agent that acts on it. Two of them are measured, the two in the middle." font-family="Inter, Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 504 128" width="504" height="128" role="img" aria-label="Four steps from a written file to an agent that acts on it. Two of them are measured, the two in the middle." font-family="Inter, Helvetica, Arial, sans-serif">
 <rect width="504" height="128" fill="#ffffff"/>
 <rect x="123.00" y="0.00" width="258.00" height="128.00" rx="4" fill="#eef3fa"/>
 <text x="252.00" y="11.00" font-size="8" fill="#2a5d9f" text-anchor="middle" font-weight="600">Does it arrive?</text>

@@ -11,14 +11,17 @@ as "run any shell command without asking", is enough for an agent to delete a fo
 
 ## What GAL does about it
 
-1. **It shows you.** A scanner reads a repository's agent files and reports which agent reads each one, whether the file is *guidance*
-   (what the model reads) or a *control* (what the program around the model enforces), and which settings are risky. On a demonstration
-   repository: one with files for 8 agents, 14 files in all, is scored 57 out of 100, with three
-   findings: an allow rule `Bash(*)` that permits every shell command, Codex set to never ask while unsandboxed, and a tool server that runs an
-   unpinned package.
-2. **It lets an organization set one approved configuration.** The `gal` command line publishes an approved set of configuration files as a
-   signed release, installs it on a developer's machine (`gal install`), checks a machine's configuration (`gal status`) and puts it back
-   (`gal restore`). That is the first product of GAL Runtime.
+`gal` is a command you run in a project.
+
+1. **It shows you what arrives.** `gal scan` lists what you wrote for your agents, says which agent reads each file and which does not, and gives
+   the command that fixes it.
+2. **It carries your rules to the agents.** You write them once, in `.agents/rules.gal`, and `gal apply` gives them to Claude Code, Codex, Gemini
+   CLI and OpenCode, each in its own settings.
+3. **It tries whether they hold.** `gal try` breaks each rule on purpose, in a copy of your project, and shows which ones held.
+4. **It does the same for a team.** `gal send` shows your team what arrives, what holds and who decided it, in a web app you run yourself.
+   `gal sign` and `gal join` give one signed set of rules to every computer of a company.
+
+What it can't do is written down too, in [`limits.md`](../products/gal/docs/limits.md).
 
 ## Who needs it
 
@@ -28,21 +31,17 @@ as "run any shell command without asking", is enough for an agent to delete a fo
 
 ## What is in this repository
 
-This repository holds the **open research** behind that work and the **first open part of the product**. The research is questions answered from primary sources, the data, and
-the code that makes every number: what the layer of agent files is and what to call it ([001](../research/agent-configuration/001-what-is-it-called/)),
-what its parts are ([002](../research/agent-configuration/002-what-are-the-parts/)), and later studies that measure how agents behave. The product part is
-[`products/gal`](../products/gal/): a study's result goes in there once the study is done. The signed releases described above (`gal install`,
-`gal status`, `gal restore`) are not in this repository.
+This repository holds the **open research** behind that work and the **product**. The research is questions answered from primary sources, the
+data, and the code that makes every number: what the layer of agent files is and what to call it
+([001](../research/agent-configuration/001-what-is-it-called/)), what its parts are ([002](../research/agent-configuration/002-what-are-the-parts/)), and later
+studies that measure how agents behave ([all of them](../research/agent-configuration/)). The product is [`products/gal`](../products/gal/), and each part of it comes from
+a study.
 
 ## What you can run today
 
+- `gal` itself: [`start.md`](../products/gal/docs/start.md) says how to install it and what to try first.
 - Any study's `check.sh`, which reruns its checks and compares them with the recorded results ([`first-patch.md`](process/first-patch.md)).
-- The checks in `scripts/`: `check_patch.py` and `get_maintainer.py`.
-
-- `gal scan`, which lists the agent configuration files in a folder and says which are guidance and which are controls
-  ([`products/gal`](../products/gal/) says how to build it). It reads names and sizes only and never opens a file.
-
-The scoring and the risk findings described above belong to a separate scanner that is not in this repository.
+- `make check`, which runs the checks of this repository.
 
 ## Why a company does this
 

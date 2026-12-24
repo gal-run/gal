@@ -33,7 +33,7 @@ patch-check: ## what scripts/check_patch.py finds in the commits since BASE (def
 check-study: ## run one study's check, e.g. make check-study STUDY=012-minimal-configuration
 	@[ -n "$(STUDY)" ] || { echo "say which: make check-study STUDY=<folder name>"; exit 2; }; c=$$(ls research/*/"$(STUDY)"/check.sh 2>/dev/null | head -1); [ -n "$$c" ] || { echo "no check.sh for $(STUDY)"; exit 2; }; cd "$$(dirname "$$c")" && bash check.sh
 
-check-studies: ## every study's check.sh, then the list of those that failed (012, E007, E008, H001 and H002 need Lean 4, which the image does not carry)
+check-studies: ## every study's check.sh, then the list of those that failed (those with a proof need Lean 4, which the image does not carry)
 	@fail=""; for c in research/*/*/check.sh; do echo "== $$c"; (cd "$$(dirname "$$c")" && bash check.sh) || fail="$$fail $$(basename "$$(dirname "$$c")")"; done; if [ -n "$$fail" ]; then echo "FAILED:$$fail"; exit 1; fi
 
 container-image: ## build the pinned image with Docker or Podman

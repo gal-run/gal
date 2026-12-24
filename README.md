@@ -53,8 +53,8 @@ internally: one tree, one history, every project a folder.
 
 | | Project | What it is | Status |
 |---|---|---|---|
-| <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Physical Properties of Agentic Configurations](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | question 001 answered, 10 Dec 2026; 002 next |
-| <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 003 answered, 19 Dec 2026 |
+| <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Physical Properties of Agentic Configurations](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | questions 001 to 031 answered or measured, except 013, 10 to 24 Dec 2026 |
+| <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 005 and 007 answered, 19 to 22 Dec 2026 |
 | <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | A reproduction of a running-vacuum cosmology calculation, compared with public DESI summary statistics, with its independent verification records | published here 19 Dec 2026; large inputs, films and pages held back |
 
 ### Product
@@ -100,7 +100,8 @@ Maintained by [GAL Runtime](https://gal.run). Who looks after which files is in 
 Corrections, counter-evidence, reproductions and new measurements are welcome; a counter-example to a claim is the most useful
 contribution. Send a change as a plain-text patch series to the patch list, `patches@lists.gal.run`: GitHub holds a read-only copy, and its
 issues, discussions and pull requests are switched off. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, [`docs/process/`](docs/process/)
-gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. A change to a
+gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. Bugs and open work are kept in git itself:
+[`docs/process/issues.md`](docs/process/issues.md) says how to read them and how to report one. A change to a
 measurement changes its script and its dated data file together, and keeps every number in the text traceable to one of them. Each
 project's README says how to rerun it.
 

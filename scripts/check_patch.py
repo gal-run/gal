@@ -19,7 +19,7 @@ import subprocess
 import sys
 import unicodedata
 
-TRAILERS = {"signed-off-by", "co-developed-by", "reviewed-by", "acked-by", "tested-by", "reported-by", "suggested-by", "fixes",
+TRAILERS = {"signed-off-by", "co-developed-by", "reviewed-by", "acked-by", "tested-by", "reported-by", "suggested-by", "fixes", "closes",
             "link", "cc", "co-authored-by"}
 # Files that set instructions or settings for an agent: a patch that adds or changes one is code to review, never to load
 # (AGENTS.md of this repository). The root AGENTS.md and GEMINI.md are the only ones that may exist.

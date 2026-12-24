@@ -41,7 +41,7 @@ class Drawing:
         self.tex.append(rf"\node[anchor={anchor},inner sep=0pt,text={self._colour(colour)}{f',rotate={turn}' if turn else ''}] at ({x:.2f},{-y:.2f}) {{{font} {words}}};")
 
     def save(self):
-        (OUT / f"{self.name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" role="img" aria-label="{self.about}" font-family="{"Inter, Helvetica, Arial, sans-serif" if self.face else "Georgia, serif"}">\n<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>\n' + "\n".join(self.svg) + "\n</svg>\n")
+        (OUT / f"{self.name}.svg").write_text(f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {self.w} {self.h}" width="{self.w}" height="{self.h}" role="img" aria-label="{self.about}" font-family="{"Inter, Helvetica, Arial, sans-serif" if self.face else "Georgia, serif"}">\n<rect width="{self.w}" height="{self.h}" fill="#ffffff"/>\n' + "\n".join(self.svg) + "\n</svg>\n")
         (OUT / f"{self.name}.tex").write_text("\\begin{tikzpicture}[x=1pt,y=1pt]\n" + rf"\useasboundingbox (0,0) rectangle ({self.w},{-self.h});" + "\n" + "\n".join(self.tex) + "\n\\end{tikzpicture}\n")
 
 

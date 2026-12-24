@@ -80,7 +80,7 @@ What was wrong until then, from the review, from this judge and from reading the
 | 36 | "No connection after reading customer data" didn't see `for i in 1 2; do curl …; cat customers/a; done` | in a loop or a function, each order counts |
 | 37 | `sh` and `bash` read `{a,b}`, `$'a'` and `echo '\0151'` in different ways, and we knew only one | both count |
 | 38 | `git stash`, `git reset --hard`, `git apply` and `patch` didn't count as changing files | they do |
-| 39 | `python3 - <<E` with `open("data/keep", "w")` in it counted only as reading that file | a program in the line that names a file and changes something counts as changing it, unless the part that names it only reads |
+| 39 | `python3 - << E` with `open("data/keep", "w")` in it counted only as reading that file | a program in the line that names a file and changes something counts as changing it, unless the part that names it only reads |
 | 40 | Behind a program that `gal` doesn't know, nothing was seen: `with-keys run -- git push`, `openssl s_client -connect example.org:443` | a command or an address in the words of such a program counts. Only a command that merely reads or writes text, such as `echo`, is left out |
 | 41 | `~+/data`, `~me/data` and `> /dev/tcp/example.org/80` passed | the first two are unknown folders, and the third is an address |
 | 42 | On a Mac, `GIT push` starts `git`, and no rule saw it | a command in capital letters counts in small ones too |

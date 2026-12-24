@@ -13,6 +13,7 @@ A trailer is a line of the form `Key: value` in the last paragraph of a commit m
 | `Reviewed-by:` | who read it with a reviewer's care and has no objection | the reviewer, by replying to the patch |
 | `Acked-by:` | the maintainer of an area it touches agrees; less than a review | the maintainer, by replying |
 | `Fixes:` | the commit this one fixes: `Fixes: 12 hex digits ("the subject")` | you |
+| `Closes:` | the issue this patch settles: `Closes: git-bug 7 hex digits` ([issues.md](issues.md)) | you |
 | `Link:` | where to read more: the archive thread of the series, a source | a maintainer adds the archive address on applying |
 | `Cc:` | who should see it | you |
 | `Co-Authored-By:` | an AI agent helped write this change, named | the agent, or you for it; see [agents-and-ai.md](agents-and-ai.md) |
