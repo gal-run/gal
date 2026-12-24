@@ -26,6 +26,11 @@ data, and checks of every step. Most of it is still done by hand, slowly, one id
 and so am I; I don't know yet what shape the tools for that mathematics will take. So I started at the foundation: the
 agents themselves, and what in them is deterministic, so that what we build stands on the truth from the beginning.
 
+I look at software the way a physicist looks at nature: what is it made of, what can never happen in it, and what stays
+the same when everything around it changes. And I look at physics the way an engineer looks at software: what are its
+states, and what may follow from what. I think there is a deep relationship between the two. I can't prove it yet, but
+it is how we do research here.
+
 ## Keeping us in the loop
 
 Progress has to keep us in the loop. Without that there is no joy of discovery, and that joy matters: it is part of the
