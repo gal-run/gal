@@ -129,13 +129,20 @@ const LEFT_OUT: &str = "(left out, because it looks like a key)";
 
 /// The text without the lines that seem to hold a key.
 fn without_key(text: &str) -> String {
+    static HEAD: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[> ]*[A-Za-z][A-Za-z-]*: \S").unwrap());
     let lines: Vec<&str> = text.split('\n').collect();
     let mut inside = 0;
     let open = lines.iter().enumerate().map(|(n, &line)| {
         if line.contains("-----BEGIN") && line.contains("PRIVATE KEY") {
-            // Such a key has many lines. Without its last one, everything counts that isn't a sentence.
-            let part = |l: &&&str| l.split_whitespace().count() < 2 || l.split_whitespace().any(|w| w.len() >= 40);
-            let end = lines[n..].iter().position(|l| l.contains("-----END")).unwrap_or_else(|| lines[n + 1..].iter().take_while(part).count());
+            // Such a key has many lines. Without its last one, everything counts that isn't a sentence. Lines such as `Version: 2` can stand before them.
+            let part = |l: &&&str| {
+                let words = l.trim_start_matches(['>', ' ']).split_whitespace();
+                words.clone().count() < 2 || words.clone().any(|w| w.len() >= 40)
+            };
+            let end = lines[n..].iter().position(|l| l.contains("-----END")).unwrap_or_else(|| {
+                let heads = lines[n + 1..].iter().take_while(|l| HEAD.is_match(l)).count();
+                heads + lines[n + 1 + heads..].iter().take_while(part).count()
+            });
             inside = inside.max(n + end + 1);
         }
         if n < inside || holds_key(line) { LEFT_OUT } else { line }
@@ -145,7 +152,9 @@ fn without_key(text: &str) -> String {
 
 /// Does a line hold a key: one that says itself what it is, or a value beside a name such as `API_KEY`? What only names a variable is none.
 fn holds_key(line: &str) -> bool {
-    static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"([\w.-]+)[\\"']*\s*[=:]\s*"#).unwrap());
+    static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"([\w.-]+)[\\"']*\s*(:=|=>|=+|:)\s*"#).unwrap());
+    // `password: string = "…"`: the value stands behind the kind.
+    static TYPED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[\w.<>\[\]|?&' ]*=\s*([^=>\s].*)$").unwrap());
     static KIND: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?i:bearer|basic|token)\s+").unwrap());
     let signs = |c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-';
     let quotes = |c: char| c == '\\' || c == '"' || c == '\'';
@@ -157,11 +166,15 @@ fn holds_key(line: &str) -> bool {
         // The names are looked for one by one, because one can stand in what looks like the value of another: `x=API_KEY=…`.
         || NAME.captures_iter(line).filter(|found| secret(&found[1])).any(|found| {
             let rest = &line[found.get(0).unwrap().end()..];
+            let typed = TYPED.captures(rest).filter(|_| &found[2] == ":").map(|c| c.get(1).unwrap().as_str());
+            let given = typed.is_some() || found[2].contains('=');
+            let rest = typed.unwrap_or(rest);
             let bare = rest.trim_start_matches(quotes);
             let bare = &bare[KIND.find(bare).map_or(0, |k| k.end())..];
             let (value, after) = bare.split_at(bare.find(|c: char| c.is_whitespace() || quotes(c) || ",;()".contains(c)).unwrap_or(bare.len()));
             // Behind a colon there can be a sentence: `The key: ask Dana`. And `token = readToken(file)` is a call.
-            let sure = found[0].ends_with('=') || rest.starts_with(quotes) || value.len() >= 8 || !after.contains(|c: char| c.is_alphanumeric());
+            let sentence = value.chars().all(char::is_alphabetic) && value.len() < 8 && after.trim_start().starts_with(char::is_alphanumeric);
+            let sure = given || rest.starts_with(quotes) || !sentence;
             let count = found[1].to_ascii_lowercase().ends_with("tokens") && value.chars().all(|c| c.is_ascii_digit());
             sure && !count && is_value(value) && !after.starts_with('(')
         })
@@ -257,10 +270,20 @@ mod tests {
             "password: hunter2".into(),
             "mysql --password hunter2 shop".into(),
             "\"args\": [\"--token\",\"hunter2\"]".into(),
+            "password = hunter2 # prod".into(),
+            "password = abc # prod".into(),
+            "password: hunter2 # prod".into(),
+            "password: hunter2 is the old one".into(),
+            "curl -H 'X-Api-Key: abc123' https://a.org".into(),
+            "const password: string = \"hunter2\"".into(),
+            "password: str = \"hunter2\"".into(),
+            "let token: Option<&str> = \"hunter2\";".into(),
+            "password := \"hunter2\"".into(),
+            "{ :password => 'hunter2' }".into(),
         ] {
             assert_eq!(without_key(&format!("before\n{line}\nand after")), format!("before\n{LEFT_OUT}\nand after"), "{line}");
         }
-        for line in ["Never print a password.", "const token = readToken(file)", "API_KEY=$API_KEY npm test", "Authorization: Bearer ${TOKEN}", "The key: ask Dana", "tests: 12 passed", "sk-learn", "https://a.org/b?page=2",
+        for line in ["Never print a password.", "const token = readToken(file)", "API_KEY=$API_KEY npm test", "Authorization: Bearer ${TOKEN}", "The key: ask Dana", "(password: string) => check(password)", "let token: String = read(file);", "if token == null", "tests: 12 passed", "sk-learn", "https://a.org/b?page=2",
             "function login(password: string)", "maxTokens: 4096", "Use --token to sign in", "gh auth --token TOKEN", "a --key \"$KEY\"", "API_KEY=YOUR_KEY"] {
             assert_eq!(without_key(line), line);
         }
@@ -270,6 +293,13 @@ mod tests {
             for (open, last) in [("", format!("{body}\nQ7==\n-----END {kind}\n")), ("", format!("{body}\nQ7==\n\n")), ("> ", format!("> {body}\n"))] {
                 let clean = without_key(&format!("before\n{open}-----BEGIN {kind}\n{open}{body}\n{last}And after it."));
                 assert!(clean.starts_with("before\n") && clean.ends_with("\nAnd after it.") && !clean.contains("MII") && !clean.contains("Q7"), "{clean}");
+            }
+        }
+        // With lines before the key itself, and cut off.
+        for heads in ["Proc-Type: 4,ENCRYPTED\nDEK-Info: AES-128-CBC,AB12\n\n", "Version: GnuPG v2\n\n", "Version: 2\nComment: one key of many\n"] {
+            for open in ["", "> "] {
+                let clean = without_key(&format!("before\n-----BEGIN RSA PRIVATE KEY-----\n{heads}{body}\nQ7==\n\nAnd after it.").replace('\n', &format!("\n{open}")));
+                assert!(clean.starts_with("before\n") && clean.ends_with("And after it.") && !clean.contains("MII") && !clean.contains("Q7"), "{clean}");
             }
         }
         assert!(without_key("Look for -----BEGIN PRIVATE KEY----- in files.\nThen run the tests.").ends_with("\nThen run the tests."));
