@@ -15,7 +15,9 @@ export const accounts = () => process.env.GAL_ACCOUNTS_URL
 /** The cookie of the sign-in. With HTTPS the accounts API puts `__Host-` before its name. A cookie of the plain name can then come from another app of the company, and the service doesn't take it. */
 export async function session() {
   const all = await cookies()
-  return all.get(`__Host-${SESSION}`) ?? all.get(SESSION)
+  // Next gives the value decoded, and it goes into a header again. So with a `;` in it, it could bring a cookie of its own.
+  const real = (name: string) => { const kept = all.get(name); return kept && /^[\w-]+$/.test(kept.value) ? kept : undefined }
+  return real(`__Host-${SESSION}`) ?? real(SESSION)
 }
 
 /** Asks the accounts API as the person whose browser asked. null when it doesn't answer. */

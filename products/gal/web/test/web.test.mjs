@@ -452,7 +452,7 @@ test('behind HTTPS, the cookie of another app of the company changes nothing', a
   assert.equal((await fetch(`${web_}/auth/me`, { headers: { cookie: 'gal_session=old' } })).status, 401)
   assert.deepEqual(user, { id: 'github:7', login: 'dana' })
   // Somebody else's sign-in under the plain name opens nothing.
-  for (const [cookie, to] of [[`gal_session=${word}`, '/auth/github']]) {
+  for (const [cookie, to] of [[`gal_session=${word}`, '/auth/github'], [`gal_session=${encodeURIComponent(`${word}; __Host-gal_session=${word}`)}`, '/login']]) {
     const no = await fetch(`${web_}/projects`, { headers: { cookie }, redirect: 'manual' })
     assert.ok(no.headers.get('location')?.startsWith(`${to}?redirect=`), `${cookie}: ${no.status} ${no.headers.get('location')}`)
   }
