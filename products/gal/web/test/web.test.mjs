@@ -387,7 +387,7 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   }
   assert.match(projects, /<strong>3 repositories<\/strong> of Nordwind at GitHub, 1 with files for agents\. Read/)
   assert.match(projects, /<a href="https:\/\/github\.example\/apps\/gal\/installations\/new">Choose repositories<\/a>/)
-  assert.match(projects, /<strong>huge<\/strong>: it has too many files in too many folders/)
+  assert.match(projects, /<strong>huge<\/strong>: it has too many files, folders or links/)
   assert.match((await dana.go(`${web_}/projects/from-github`)).html, /AGENTS\.md/)
 
   // `gal send` needs only the address of the web app and the key.

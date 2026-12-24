@@ -24,6 +24,7 @@ import (
 	"os/exec"
 	"path/filepath"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"sync/atomic"
@@ -111,6 +112,8 @@ func (r *repo) part(under string, all bool) map[string]any {
 		}
 		list = append(list, map[string]any{"path": rest, "mode": mode, "type": "blob", "sha": sumOf(text), "size": len(text)})
 	}
+	// Nobody promises an order.
+	slices.Reverse(list)
 	cut := r.truncated || len(list) > r.most
 	return map[string]any{"sha": "in-" + hex.EncodeToString([]byte(under)), "tree": list[:min(len(list), r.most)], "truncated": cut}
 }
@@ -586,11 +589,16 @@ func TestOnlyWhatIsInTheRepositoryCounts(t *testing.T) {
 }
 
 func TestNoLinkLeadsOut(t *testing.T) {
+	t.Run("in one list", func(t *testing.T) { noLinkLeadsOut(t, 0) })
+	t.Run("in many lists", func(t *testing.T) { noLinkLeadsOut(t, 12) })
+}
+
+func noLinkLeadsOut(t *testing.T, inOneList int) {
 	h := start(t)
 	if err := os.WriteFile(filepath.Join(h.l.work, "outside.md"), []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	h.hub.repos = []*repo{{id: 1, name: "r", files: map[string]string{
+	h.hub.repos = []*repo{{id: 1, name: "r", most: inOneList, files: map[string]string{
 		"a/f": "x", "x/y/outside.md": "x", "x/y/z/f": "x", "@up": "../outside.md", "@far": "../../../../../../../../../../etc/hostname", "@top": "/etc/hostname", "@s": "nowhere",
 		// The folder a stands one step from the top, x/y/z/s three: .. through that link leads further out than it looks.
 		"@x/y/z/s": "../../../a", "@through": "x/y/z/s/../../outside.md", "@good": "a/f", "@folder": "x/y",
@@ -609,12 +617,24 @@ func TestNoLinkLeadsOut(t *testing.T) {
 	}
 	defer root.Close()
 	one := Repository{ID: 1, Name: "r", Full: "acme/r", Branch: "main"}
-	tree, err := h.l.app.tree(context.Background(), "an hour", one)
+	tree, err := h.l.app.tree(context.Background(), "an hour", one, time.Minute)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, err := h.l.layOut(context.Background(), "an hour", one, root, tree.Files); err != nil {
+	laid, err := h.l.layOut(context.Background(), "an hour", one, root, tree)
+	if err != nil {
 		t.Fatal(err)
+	}
+	if tree.Truncated != (inOneList > 0) || len(laid.later) > 0 != tree.Truncated {
+		t.Errorf("%d links wait", len(laid.later))
+	}
+	for _, name := range slices.Sorted(maps.Keys(laid.later)) {
+		if name == "up" || name == "far" || name == "top" {
+			t.Errorf("GitHub would be asked where %s leads", name)
+		}
+		if err := laid.now(context.Background(), name); err != nil {
+			t.Fatal(err)
+		}
 	}
 	var links []string
 	filepath.WalkDir(folder, func(path string, entry os.DirEntry, err error) error {
@@ -643,20 +663,23 @@ func TestFilesComeInTheOrderOfTheScan(t *testing.T) {
 }
 
 func TestALargeRepositorySaysTheSameAsItsFolder(t *testing.T) {
-	t.Run("in one list", func(t *testing.T) { sameAsItsFolder(t, 0, "z/last.md") })
-	// Then a link leads only to what is in the lists that were asked for.
-	t.Run("in many lists", func(t *testing.T) { sameAsItsFolder(t, 1000, "b/early.md") })
+	t.Run("in one list", func(t *testing.T) { sameAsItsFolder(t, 0) })
+	t.Run("in many lists", func(t *testing.T) { sameAsItsFolder(t, 1000) })
+	t.Run("in a long list of one folder", func(t *testing.T) { sameAsItsFolder(t, mostFiles+500) })
 }
 
-func sameAsItsFolder(t *testing.T, inOneList int, behind string) {
+func sameAsItsFolder(t *testing.T, inOneList int) {
 	h := start(t)
-	files := map[string]string{"AGENTS.md": "Use tabs.\n", "@CLAUDE.md": behind, behind: "Use spaces.\n", "d/node_modules/m/CLAUDE.md": "no\n", "z/GEMINI.md": "too late\n", ".claude/rules/a.md": "---\npaths: d/x9*\n---\nx\n"}
+	files := map[string]string{"AGENTS.md": "Use tabs.\n", "@CLAUDE.md": "z/far/last.md", "z/far/last.md": "Use spaces.\n", "d/node_modules/m/CLAUDE.md": "no\n", "z/GEMINI.md": "too late\n", ".claude/rules/a.md": "---\npaths: d/x9*\n---\nx\n"}
 	// Names that sort in another way by their bytes than by their folders, or than in JavaScript.
 	for _, name := range []string{"d.md", "d-e/f", "d/a", "d/é", "d/\uffee", "d/\U0001f600"} {
 		files[name] = "x"
 	}
 	for n := range mostFiles + 300 {
 		files[fmt.Sprintf("d/x%d/f%d", n%60, n)] = "x"
+	}
+	for n := range 300 {
+		files[fmt.Sprintf("z/more/%d", n)] = "x"
 	}
 	h.hub.repos = []*repo{{id: 1, name: "large", pushed: "1", files: files, most: inOneList}}
 	most := 0
@@ -680,7 +703,7 @@ func sameAsItsFolder(t *testing.T, inOneList int, behind string) {
 	if lists := strings.Count(asked, "/git/trees/"); inOneList == 0 && lists != 1 || lists > 80 || strings.Contains(asked, hex.EncodeToString([]byte("node_modules/"))) {
 		t.Errorf("GitHub was asked for %d lists", lists)
 	}
-	tree, err := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/large", Branch: "main"})
+	tree, err := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/large", Branch: "main"}, time.Minute)
 	for _, file := range tree.Files {
 		if files[file.Path]+files["@"+file.Path] == "" {
 			t.Fatalf("there is no %s in it", file.Path)
@@ -688,6 +711,22 @@ func sameAsItsFolder(t *testing.T, inOneList int, behind string) {
 	}
 	if err != nil {
 		t.Fatal(err)
+	}
+	// It holds the files that the scan comes to first, and one more.
+	var first, kept []string
+	for name := range files {
+		if name[0] != '@' && counts(File{Type: "blob", Path: name}) {
+			first = append(first, name)
+		}
+	}
+	slices.SortFunc(first, inOrder)
+	for _, file := range inScan(tree.Files) {
+		if !file.link() {
+			kept = append(kept, file.Path)
+		}
+	}
+	if inOneList > 0 && len(kept) != mostFiles+1 || !slices.Equal(kept[:mostFiles+1], first[:mostFiles+1]) {
+		t.Errorf("%d files are kept, or not the first", len(kept))
 	}
 	whole := filepath.Join(t.TempDir(), "large")
 	for name, text := range files {
@@ -732,6 +771,81 @@ func plain(t *testing.T, raw string) string {
 	delete(all, "at")
 	out, _ := json.Marshal(all)
 	return string(out)
+}
+
+func TestALinkIsFollowedWhenItIsNeeded(t *testing.T) {
+	for _, most := range []int{0, mostLinks} {
+		h := start(t)
+		files := map[string]string{"@CLAUDE.md": "z/last.md", "z/last.md": "Use spaces.\n", "@GEMINI.md": "z/nothing.md", "@AGENTS.md": "z"}
+		for n := range mostLinks + 50 {
+			files[fmt.Sprintf("@.a%d/l", n%7)+strconv.Itoa(n)] = "../z/n" + strconv.Itoa(n)
+		}
+		h.hub.repos = []*repo{{id: 1, name: "links", pushed: "1", files: files, most: most}}
+		h.must()
+		got := h.reports.kept["/v1/projects/links"]
+		if !strings.Contains(got, `"name":"CLAUDE.md"`) || strings.Contains(got, `"name":"GEMINI.md"`) || strings.Contains(got, `"name":"AGENTS.md"`) {
+			t.Errorf("%d in one list: %s %+v", most, got, h.state().All)
+		}
+		if lists := strings.Count(strings.Join(h.hub.take(), "\n"), "/git/trees/"); lists > 20 {
+			t.Errorf("GitHub was asked for %d lists", lists)
+		}
+	}
+}
+
+func TestLinksWithoutEndArentKept(t *testing.T) {
+	for _, most := range []int{0, 1000} {
+		h := start(t)
+		files := map[string]string{"AGENTS.md": "x\n"}
+		for n := range mostFiles + 10 {
+			files[fmt.Sprintf("@d%d/%d", n%50, n)] = "../AGENTS.md"
+		}
+		h.hub.repos = []*repo{{id: 1, name: "links", pushed: "1", files: files, most: most}}
+		h.must()
+		if problem := h.state().All["1"].Problem; problem != errTooMany.Error() {
+			t.Errorf("%d in one list: %q", most, problem)
+		}
+		if tree, _ := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/links", Branch: "main"}, time.Minute); most > 0 && len(tree.Files) > mostFiles+1 {
+			t.Errorf("%d links are kept", len(tree.Files))
+		}
+	}
+}
+
+func TestNoRepositoryTakesTheTurnOfTheOthers(t *testing.T) {
+	h := start(t)
+	files := map[string]string{}
+	for n := range 200 {
+		files[fmt.Sprintf("d%d/a", n)], files[fmt.Sprintf("d%d/b", n)] = "x", "x"
+	}
+	h.hub.repos = []*repo{{id: 1, name: "slow", pushed: "1", files: files, most: 250}, {id: 2, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}
+	h.hub.seen = func(path string) {
+		if strings.Contains(path, "/slow/git/trees/") {
+			time.Sleep(50 * time.Millisecond)
+		}
+	}
+	h.l.turn = 4 * time.Second
+	h.must()
+	state := h.state()
+	if state.Waiting != 0 || state.All["1"].Problem != errTooMany.Error() || state.All["2"].Project != "shop" {
+		t.Errorf("%+v", state)
+	}
+}
+
+func TestAProblemOfAnOlderVersionIsTriedAgain(t *testing.T) {
+	h := start(t)
+	h.hub.repos = []*repo{{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}
+	h.must()
+	store := h.l.store.For("o42")
+	state, err := store.read()
+	one := state.All["1"]
+	one.Problem, one.Tree, one.Project = "it has more files than GitHub lists at once", "", ""
+	state.All["1"] = one
+	if err := errors.Join(err, store.write(state)); err != nil {
+		t.Fatal(err)
+	}
+	h.must()
+	if one := h.state().All["1"]; one.Problem != "" || one.Project != "shop" {
+		t.Errorf("%+v", one)
+	}
 }
 
 func TestNoRepositoryUsesUpTheQuestions(t *testing.T) {

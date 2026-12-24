@@ -36,6 +36,7 @@ const (
 	mostFiles = 5000
 	// mostTexts is for how many files of one repository GitHub is asked, so that one can't use up the whole turn of its team.
 	mostTexts = 500
+	// mostLinks is how many links are followed before gal asks for them.
 	mostLinks = 200
 	// mostLists is for how many folders of one repository GitHub is asked. It allows 5,000 questions an hour.
 	mostLists = 300
@@ -46,10 +47,15 @@ var closed = []string{"node_modules", ".git", "dist", "target"}
 
 // A problem of a repository itself: asking again before somebody changes it doesn't help.
 var (
-	errTooMany = errors.New("it has too many files in too many folders")
+	errTooMany = errors.New("it has too many files, folders or links")
 	errTexts   = fmt.Errorf("it has more than %d files for agents", mostTexts)
 	errTaken   = errors.New("another repository already has its name here")
 )
+
+// settled says whether asking again is of no use. Another version of this service may have had other problems.
+func settled(problem string) bool {
+	return problem == "" || problem == errTooMany.Error() || problem == errTexts.Error()
+}
 
 // Looker reads the repositories and sends what it finds to the other services, as gal send does.
 type Looker struct {
@@ -184,7 +190,7 @@ func (l Looker) look(ctx context.Context, one Installation, version string) erro
 		if before {
 			state.All[id] = known
 		}
-		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || known.Problem == errTaken.Error() {
+		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || !settled(known.Problem) {
 			todo = append(todo, r)
 		}
 	}
@@ -276,7 +282,7 @@ func taken(all map[string]Known, id, project string) bool {
 // it go with a push.
 func (l Looker) read(ctx context.Context, with reading, r Repository, before Known) (Known, []Said, error) {
 	known := Known{Name: r.Name, Pushed: r.Pushed, Branch: r.Branch, Gal: with.version, Project: before.Project}
-	tree, err := l.app.tree(ctx, with.token, r)
+	tree, err := l.app.tree(ctx, with.token, r, l.turn/2)
 	if errors.Is(err, errTooMany) {
 		known.Tree, known.Problem = tree.Sum, err.Error()
 		return known, nil, nil
@@ -291,7 +297,7 @@ func (l Looker) read(ctx context.Context, with reading, r Repository, before Kno
 	}
 	known.Tree = tree.Sum
 	said, err := l.says(ctx, with.token, r, tree, before.Project != "")
-	if errors.Is(err, errTexts) {
+	if errors.Is(err, errTexts) || errors.Is(err, errTooMany) {
 		known.Problem, err = err.Error(), nil
 	}
 	for _, one := range said {
@@ -354,7 +360,7 @@ func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree,
 	if err := root.Mkdir(".git", 0o700); err != nil {
 		return nil, err
 	}
-	links, err := l.layOut(ctx, token, r, root, tree.Files)
+	laid, err := l.layOut(ctx, token, r, root, tree)
 	if err != nil {
 		return nil, err
 	}
@@ -375,13 +381,16 @@ func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree,
 		wanted := map[string]bool{}
 		for _, name := range needs {
 			had[name] = true
-			if to, ok := links[name]; ok {
+			if err := laid.now(ctx, name); err != nil {
+				return nil, err
+			}
+			if to, ok := laid.links[name]; ok {
 				name = to
 			}
 			wanted[name] = true
 		}
-		for _, file := range tree.Files {
-			if !wanted[file.Path] {
+		for _, file := range laid.tree.Files {
+			if !wanted[file.Path] || file.link() {
 				continue
 			}
 			text, err := l.app.text(ctx, token, r, file.Sum)
@@ -423,6 +432,12 @@ func counts(file File) bool {
 		!slices.ContainsFunc(parts[:len(parts)-1], func(p string) bool { return slices.Contains(closed, p) })
 }
 
+// inScan puts the names of a folder into the order of the scan.
+func inScan(files []File) []File {
+	slices.SortFunc(files, func(a, b File) int { return inOrder(a.Path, b.Path) })
+	return files
+}
+
 // inOrder is how gal scan goes through a folder: name by name, as JavaScript sorts them. A folder comes with all that is in it, before a longer name with the same start.
 func inOrder(a, b string) int {
 	n := 0
@@ -444,79 +459,137 @@ func inOrder(a, b string) int {
 	return cmp.Compare(at(a), at(b))
 }
 
-// layOut makes the files that gal scan looks at, each with its size and without its text. It gives the file that each link leads to.
-func (l Looker) layOut(ctx context.Context, token string, r Repository, root *os.Root, files []File) (map[string]string, error) {
-	folders := map[string]bool{}
-	folder := func(name string) error {
-		if folders[name] {
-			return nil
-		}
-		err := root.MkdirAll(name, 0o700)
-		for ; err == nil && !folders[name]; name = path.Dir(name) {
-			folders[name] = true
-		}
-		return err
-	}
-	lay := func(file File) error {
-		if err := folder(path.Dir(file.Path)); err != nil {
-			return err
-		}
-		made, err := root.Create(file.Path)
-		if err != nil {
-			return err
-		}
-		// A larger one isn't opened, so how large it is doesn't matter.
-		return errors.Join(made.Truncate(min(max(file.Size, 0), 2*largest)), made.Close())
-	}
-	slices.SortFunc(files, func(a, b File) int { return inOrder(a.Path, b.Path) })
+// laid is a folder with the files of a repository that gal scan looks at, each with its size and without its text.
+type laid struct {
+	app     App
+	token   string
+	r       Repository
+	root    *os.Root
+	tree    Tree
+	folders map[string]bool
+	// links is the file that each link leads to.
+	links map[string]string
+	// later are links that nobody has followed yet. In their place is an empty file, so gal says if it needs one.
+	later map[string]File
+}
+
+func (l Looker) layOut(ctx context.Context, token string, r Repository, root *os.Root, tree Tree) (*laid, error) {
+	d := &laid{l.app, token, r, root, tree, map[string]bool{}, map[string]string{}, map[string]File{}}
 	var links []File
-	laid := 0
-	for _, file := range files {
+	files := 0
+	for _, file := range inScan(tree.Files) {
 		if file.link() {
 			// Later, when all folders are there: so none of them is made through a link.
-			links = append(links, file)
+			if links = append(links, file); len(links) > mostFiles {
+				return nil, errTooMany
+			}
 			continue
 		}
-		if err := lay(file); err != nil {
+		if err := d.lay(file); err != nil {
 			return nil, err
 		}
 		// One more than it looks at, so that it knows that there are more.
-		if laid++; laid > mostFiles {
+		if files++; files > mostFiles {
 			break
 		}
 	}
-	links = links[:min(len(links), mostLinks)]
 	for _, link := range links {
-		if err := folder(path.Dir(link.Path)); err != nil {
+		if err := d.folder(path.Dir(link.Path)); err != nil {
 			return nil, err
 		}
 	}
-	made := map[string]string{}
-	for _, link := range links {
-		text, err := l.app.text(ctx, token, r, link.Sum)
+	for i, link := range links {
+		var err error
+		if i < mostLinks {
+			err = d.follow(ctx, link, false)
+		} else {
+			err = d.wait(link)
+		}
 		if err != nil {
 			return nil, err
 		}
-		// Only to a file or a folder of the same repository, and by its real path: a path through another link can lead out, even if it doesn't look so.
-		to := path.Join(path.Dir(link.Path), string(text))
-		at, isFile := slices.BinarySearchFunc(files, to, func(file File, name string) int { return inOrder(file.Path, name) })
-		isFile = isFile && !files[at].link()
-		if path.IsAbs(string(text)) || !isFile && !folders[to] {
-			continue
+	}
+	return d, nil
+}
+
+func (d *laid) folder(name string) error {
+	if d.folders[name] {
+		return nil
+	}
+	err := d.root.MkdirAll(name, 0o700)
+	for ; err == nil && !d.folders[name]; name = path.Dir(name) {
+		d.folders[name] = true
+	}
+	return err
+}
+
+func (d *laid) lay(file File) error {
+	if err := d.folder(path.Dir(file.Path)); err != nil {
+		return err
+	}
+	made, err := d.root.Create(file.Path)
+	if err != nil {
+		return err
+	}
+	// A larger one isn't opened, so how large it is doesn't matter.
+	return errors.Join(made.Truncate(min(max(file.Size, 0), 2*largest)), made.Close())
+}
+
+func (d *laid) wait(link File) error {
+	d.later[link.Path] = link
+	return d.lay(File{Path: link.Path})
+}
+
+// now follows a link that has waited, because gal needs what is behind it.
+func (d *laid) now(ctx context.Context, name string) error {
+	link, ok := d.later[name]
+	if !ok {
+		return nil
+	}
+	delete(d.later, name)
+	return errors.Join(d.root.Remove(name), d.follow(ctx, link, true))
+}
+
+// follow makes a link, if it leads to a file or a folder of the same repository, and by its real path: a path through another link can lead out, even if it
+// doesn't look so. If only a part of the files is known, find says whether GitHub is asked for this one, or whether it waits.
+func (d *laid) follow(ctx context.Context, link File, find bool) error {
+	text, err := d.app.text(ctx, d.token, d.r, link.Sum)
+	if err != nil {
+		return err
+	}
+	to := path.Join(path.Dir(link.Path), string(text))
+	if path.IsAbs(string(text)) || !filepath.IsLocal(to) {
+		return nil
+	}
+	at, isFile := slices.BinarySearchFunc(d.tree.Files, to, func(file File, name string) int { return inOrder(file.Path, name) })
+	if !isFile && !d.folders[to] && d.tree.rest != nil {
+		if !find {
+			return d.wait(link)
 		}
-		straight, err := filepath.Rel(path.Dir(link.Path), to)
-		if err == nil && isFile {
-			// It may be one of those that aren't there yet.
-			made[link.Path], err = to, lay(files[at])
+		file, err := d.tree.rest.find(ctx, to)
+		if err != nil {
+			return err
 		}
-		if err == nil {
-			err = root.Symlink(straight, link.Path)
-		}
-		if err != nil && !errors.Is(err, fs.ErrExist) {
-			return nil, err
+		if isFile = counts(file); isFile {
+			d.tree.Files = slices.Insert(d.tree.Files, at, file)
 		}
 	}
-	return made, nil
+	isFile = isFile && !d.tree.Files[at].link()
+	if !isFile && !d.folders[to] {
+		return nil
+	}
+	straight, err := filepath.Rel(path.Dir(link.Path), to)
+	if err == nil && isFile {
+		// It may be one of those that aren't there yet.
+		d.links[link.Path], err = to, d.lay(d.tree.Files[at])
+	}
+	if err == nil {
+		err = d.root.Symlink(straight, link.Path)
+	}
+	if errors.Is(err, fs.ErrExist) {
+		return nil
+	}
+	return err
 }
 
 // gal starts the command with nothing of this computer: no home, no settings, no agents.

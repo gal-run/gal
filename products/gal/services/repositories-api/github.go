@@ -19,6 +19,7 @@ import (
 	"path"
 	"slices"
 	"strconv"
+	"strings"
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/github"
@@ -192,6 +193,8 @@ type Tree struct {
 	Sum       string `json:"sha"`
 	Files     []File `json:"tree"`
 	Truncated bool   `json:"truncated"`
+	// rest finds what isn't among the files, if GitHub didn't give all of them.
+	rest *part
 }
 
 func (a App) address(r Repository, rest string) string { return a.API() + "/repos/" + r.Full + rest }
@@ -200,8 +203,8 @@ func (a App) list(ctx context.Context, token string, r Repository, what, how str
 	return tree, a.Ask(ctx, "GET", a.address(r, "/git/trees/"+url.PathEscape(what)+how), token, nil, &tree)
 }
 
-// tree is the list of a repository. If GitHub doesn't give all of it at once, it holds at least as many files as gal scan looks at.
-func (a App) tree(ctx context.Context, token string, r Repository) (Tree, error) {
+// tree is the list of a repository. If GitHub doesn't give all of it at once, it holds as many files as gal scan looks at, and asking for them may take so long.
+func (a App) tree(ctx context.Context, token string, r Repository, long time.Duration) (Tree, error) {
 	tree, err := a.list(ctx, token, r, r.Branch, "?recursive=1")
 	var no github.Refused
 	if errors.As(err, &no) && (no.Code == http.StatusNotFound || no.Code == http.StatusConflict) {
@@ -212,9 +215,9 @@ func (a App) tree(ctx context.Context, token string, r Repository) (Tree, error)
 		return tree, err
 	}
 	if tree.Truncated {
-		found := part{app: a, token: token, r: r, asks: mostLists}
-		err = found.add(ctx, tree.Sum, "")
-		tree.Files = found.files
+		tree.rest = &part{app: a, token: token, r: r, sum: tree.Sum, asks: mostLists, long: long}
+		err = tree.rest.add(ctx, tree.Sum, "")
+		tree.Files = tree.rest.files
 	}
 	tree.Files = slices.DeleteFunc(tree.Files, func(file File) bool { return !counts(file) })
 	return tree, err
@@ -225,63 +228,118 @@ type part struct {
 	app   App
 	token string
 	r     Repository
+	sum   string
 	files []File
-	// enough counts the files without the links, and asks how often GitHub may still be asked.
-	enough, asks int
+	links int
+	// So often, and for so long, GitHub may still be asked for this repository.
+	asks int
+	long time.Duration
 }
 
 func (p *part) list(ctx context.Context, sum, how string) (Tree, error) {
 	if p.asks--; p.asks < 0 {
 		return Tree{}, errTooMany
 	}
-	return p.app.list(ctx, p.token, p.r, sum, how)
+	began := time.Now()
+	short, done := context.WithTimeout(ctx, p.long)
+	defer done()
+	tree, err := p.app.list(short, p.token, p.r, sum, how)
+	p.long -= time.Since(began)
+	if err != nil && short.Err() != nil && ctx.Err() == nil {
+		err = errTooMany
+	}
+	return tree, err
+}
+
+// names are those directly in a folder.
+func (p *part) names(ctx context.Context, sum string) ([]File, error) {
+	here, err := p.list(ctx, sum, "")
+	if err == nil && here.Truncated {
+		err = errTooMany
+	}
+	return here.Files, err
 }
 
 // add takes a folder that is too large for one list: name by name, and each folder in it at once if GitHub can.
 func (p *part) add(ctx context.Context, sum, under string) error {
-	here, err := p.list(ctx, sum, "")
+	here, err := p.names(ctx, sum)
 	if err != nil {
 		return err
 	}
-	if here.Truncated {
-		return errTooMany
-	}
-	slices.SortFunc(here.Files, func(a, b File) int { return inOrder(a.Path, b.Path) })
-	for _, one := range here.Files {
-		if p.enough > mostFiles {
+	for _, one := range inScan(here) {
+		if p.full() {
 			return nil
 		}
 		one.Path = path.Join(under, one.Path)
 		if one.Type != "tree" {
-			p.take(one)
+			if err := p.take(one); err != nil {
+				return err
+			}
 			continue
 		}
 		if !counts(File{Type: "blob", Path: one.Path + "/x"}) {
 			continue
 		}
 		all, err := p.list(ctx, one.Sum, "?recursive=1")
-		if err == nil && all.Truncated {
-			err = p.add(ctx, one.Sum, one.Path)
-		} else {
-			for _, file := range all.Files {
-				file.Path = path.Join(one.Path, file.Path)
-				p.take(file)
-			}
-		}
 		if err != nil {
 			return err
+		}
+		if all.Truncated {
+			if err := p.add(ctx, one.Sum, one.Path); err != nil {
+				return err
+			}
+			continue
+		}
+		for _, file := range inScan(all.Files) {
+			file.Path = path.Join(one.Path, file.Path)
+			if err := p.take(file); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
 }
 
-func (p *part) take(file File) {
-	if counts(file) {
-		p.files = append(p.files, file)
-		if !file.link() {
-			p.enough++
-		}
+// full says whether there are more files than gal scan looks at. A link may lead nowhere, so it doesn't count.
+func (p *part) full() bool { return len(p.files)-p.links > mostFiles }
+
+// take keeps a file, as long as gal scan would come to it.
+func (p *part) take(file File) error {
+	if p.full() || !counts(file) {
+		return nil
 	}
+	if file.link() {
+		p.links++
+	}
+	if p.links > mostFiles {
+		return errTooMany
+	}
+	p.files = append(p.files, file)
+	return nil
+}
+
+// find is one file by its name, wherever it is. If there is none, what it gives has no name.
+func (p *part) find(ctx context.Context, name string) (File, error) {
+	sum, folders := p.sum, strings.Split(name, "/")
+	for i, one := range folders {
+		here, err := p.names(ctx, sum)
+		if err != nil {
+			return File{}, err
+		}
+		at := slices.IndexFunc(here, func(file File) bool { return file.Path == one })
+		if at < 0 {
+			break
+		}
+		if i == len(folders)-1 {
+			here[at].Path = name
+			return here[at], nil
+		}
+		if here[at].Type != "tree" {
+			break
+		}
+		sum = here[at].Sum
+	}
+	return File{}, nil
 }
 
 // text is one file. Larger ones aren't asked for.
