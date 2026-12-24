@@ -13,6 +13,7 @@ pub mod agent;
 pub mod apply;
 pub mod ask;
 pub mod compose;
+pub mod finish;
 pub mod follow;
 pub mod form;
 pub mod loading;

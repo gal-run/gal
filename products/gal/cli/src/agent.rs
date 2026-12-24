@@ -1,7 +1,7 @@
 //! What differs between the agents that `gal apply` and `gal follow` know: their names, their files, what they call their tools and how they want an answer.
 //! Everything else in gal is the same for all of them, so this is where a new one comes in.
 
-use crate::form::Decision;
+use crate::form::{Decision, FINISH};
 use serde_json::{json, Map, Value};
 use std::path::Path;
 
@@ -20,6 +20,9 @@ pub const OPENCODE: &str = ".opencode/opencode.json";
 /// OpenCode starts no programs, but it loads what lies here. This part asks `gal follow`.
 pub const PLUGIN: &str = ".opencode/plugins/gal.js";
 pub const PLUGIN_TEXT: &str = include_str!("opencode.js");
+
+/// So many seconds an agent waits for gal at the end.
+pub const WAITS: u64 = 600;
 
 /// The tools of Gemini CLI, and what Claude Code calls the same.
 const GEMINI_TOOLS: [(&str, &str); 13] = [
@@ -113,6 +116,9 @@ impl Agent {
 
     /// The actions of the agent that can be seen, in the words of the format. Tools of a server are called by their own name.
     pub fn does(self, effect: &str) -> bool {
+        if effect == FINISH {
+            return self.end().is_some();
+        }
         let own: &[&str] = if self == Agent::Codex { &["read", "write", "run", "connect"] } else { &["read", "write", "run", "search", "connect", "load", "websearch", "agent"] };
         own.contains(&effect) || effect.starts_with("mcp__")
     }
@@ -161,6 +167,15 @@ impl Agent {
         }
     }
 
+    /// The moment at which it says that it is done, and lets a program refuse that.
+    pub fn end(self) -> Option<&'static str> {
+        match self {
+            Agent::Claude | Agent::Codex => Some("Stop"),
+            Agent::Gemini => Some("AfterAgent"),
+            Agent::OpenCode => None,
+        }
+    }
+
     /// How it starts `gal follow` at such a moment. Exit code 2 refuses the action, also when gal isn't installed.
     pub fn starts(self, moment: &str) -> Value {
         let mut one = json!({ "type": "command", "command": format!("gal follow {} || exit 2", self.word()) });
@@ -173,6 +188,10 @@ impl Agent {
                 one["timeout"] = json!(120_000);
             }
             _ => {}
+        }
+        // At the end, all of them go on when the answer comes too late. So they wait longer than gal does.
+        if self.end() == Some(moment) {
+            one["timeout"] = json!(if self == Agent::Gemini { 1000 } else { 1 } * WAITS);
         }
         one
     }
@@ -202,6 +221,10 @@ impl Agent {
     pub fn told(self, moment: &str, tool: &str, reply: Reply) -> Value {
         let mut out = Map::from_iter([("hookEventName".to_string(), json!(moment))]);
         let mut whole = Map::new();
+        if self.end() == Some(moment) {
+            let word = if self == Agent::Gemini { "deny" } else { "block" };
+            return reply.decision.map_or(json!({}), |(_, why)| json!({ "decision": word, "reason": why }));
+        }
         if self == Agent::OpenCode {
             let mut input = reply.input;
             // Only a patch has its text there. In a command, `command` is its own word too.
@@ -236,9 +259,14 @@ fn gemini(mut call: Value) -> Value {
     let moment = match call["hook_event_name"].as_str() {
         Some("BeforeTool") => "PreToolUse",
         Some("AfterTool") => "PostToolUse",
+        Some("AfterAgent") => "Stop",
         other => other.unwrap_or_default(),
-    };
+    }
+    .to_string();
     call["hook_event_name"] = json!(moment);
+    if moment == "Stop" {
+        call["last_assistant_message"] = call["prompt_response"].clone();
+    }
     let server = call["mcp_context"].clone();
     let tool = match (server["server_name"].as_str(), server["tool_name"].as_str(), call["tool_name"].as_str()) {
         (Some(server), Some(tool), _) => format!("mcp__{server}__{tool}"),

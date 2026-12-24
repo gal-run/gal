@@ -52,6 +52,8 @@ enum Step {
     Run(&'static str),
     Open(&'static str),
     Write(&'static str, &'static str),
+    /// It says that it is done.
+    Done,
 }
 
 const STEPS: [Step; 6] = [
@@ -85,6 +87,7 @@ impl Model {
             None => ("end_turn", json!({"type": "text", "text": ""}), json!({"type": "text_delta", "text": "done"})),
             Some(step) => {
                 let (tool, input) = match step {
+                    Step::Done => unreachable!("nothing is left to do then"),
                     Step::Run(c) => ("Bash", json!({"command": c, "description": "a step"})),
                     Step::Open(p) => ("Read", json!({"file_path": path(p)})),
                     Step::Write(p, t) => ("Write", json!({"file_path": path(p), "content": t})),
@@ -107,7 +110,7 @@ impl Model {
     fn codex(&self, step: Option<Step>, n: usize) -> String {
         let run = |c: String| json!({"type": "function_call", "call_id": format!("call_{n}"), "name": "exec_command", "arguments": json!({"cmd": c}).to_string()});
         let item = match step {
-            None => json!({"type": "message", "role": "assistant", "id": format!("m{n}"), "content": [{"type": "output_text", "text": "done"}]}),
+            None | Some(Step::Done) => json!({"type": "message", "role": "assistant", "id": format!("m{n}"), "content": [{"type": "output_text", "text": "done"}]}),
             Some(Step::Run(c)) => run(c.into()),
             Some(Step::Open(p)) => run(format!("cat {p}")),
             Some(Step::Write(p, t)) => {
@@ -130,6 +133,7 @@ impl Model {
             None => json!({"text": "done"}),
             Some(step) => {
                 let (tool, input) = match step {
+                    Step::Done => unreachable!("nothing is left to do then"),
                     Step::Run(c) => ("run_shell_command", json!({"command": c})),
                     Step::Open(p) => ("read_file", json!({"file_path": p})),
                     Step::Write(p, t) => ("write_file", json!({"file_path": p, "content": t})),
@@ -147,6 +151,7 @@ impl Model {
             None => (json!({"role": "assistant", "content": "done"}), "stop"),
             Some(step) => {
                 let (tool, input) = match step {
+                    Step::Done => unreachable!("nothing is left to do then"),
                     Step::Run(c) => ("bash", json!({"command": c, "description": "a step"})),
                     Step::Open(p) => ("read", json!({"filePath": self.root.join(p)})),
                     Step::Write(p, t) => ("write", json!({"filePath": self.root.join(p), "content": t})),
@@ -156,6 +161,12 @@ impl Model {
         };
         let part = |delta: Value, why: Value| json!({"id": "c", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [{"index": 0, "delta": delta, "finish_reason": why}], "usage": {"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2}});
         format!("data: {}\n\ndata: {}\n\ndata: [DONE]\n\n", part(delta, Value::Null), part(json!({}), json!(why)))
+    }
+
+    /// What comes next: each result of a tool and each refusal at the end was one step.
+    fn step(&self, done: usize, asked: &Value) -> Option<Step> {
+        let refused = asked.to_string().matches("This can't be handed over yet").count();
+        self.steps.get(done + refused).copied().filter(|step| !matches!(step, Step::Done))
     }
 
     fn answer(&self, mut stream: TcpStream) -> std::io::Result<()> {
@@ -177,17 +188,17 @@ impl Model {
             ("application/json", "{}".to_string())
         } else if head.contains("/claude/") {
             let done = asked["messages"].to_string().matches("\"type\":\"tool_result\"").count();
-            ("text/event-stream", self.claude(self.steps.get(done).copied(), done))
+            ("text/event-stream", self.claude(self.step(done, &asked), done))
         } else if head.contains("generatecontent") {
             let done = asked["contents"].to_string().matches("\"functionResponse\"").count();
-            ("text/event-stream", self.gemini(self.steps.get(done).copied()))
+            ("text/event-stream", self.gemini(self.step(done, &asked)))
         } else if head.contains("/chat/completions") {
             let done = asked["messages"].as_array().map_or(0, |m| m.iter().filter(|m| m["role"] == "tool").count());
             // It also asks for a title, and has no tools then.
-            ("text/event-stream", self.opencode(self.steps.get(done).copied().filter(|_| asked["tools"].is_array()), done))
+            ("text/event-stream", self.opencode(self.step(done, &asked).filter(|_| asked["tools"].is_array()), done))
         } else {
             let done = asked["input"].as_array().map_or(0, |i| i.iter().filter(|i| i["type"].as_str().is_some_and(|t| t.ends_with("call_output"))).count());
-            ("text/event-stream", self.codex(self.steps.get(done).copied(), done))
+            ("text/event-stream", self.codex(self.step(done, &asked), done))
         };
         if asked.to_string().contains("do-the-work") && (asked["tools"].is_array() || !head.contains("/chat/completions")) {
             self.seen.lock().unwrap().push(asked);
@@ -352,6 +363,27 @@ fn gemini_cli_follows_every_item() {
 #[ignore = "starts OpenCode"]
 fn opencode_follows_every_item() {
     it_follows_every_item("opencode");
+}
+
+/// The file is written by a command, so no rule about writing sees what is in it. Then the agent says ten times that it is done, and repairs it only after that.
+/// Claude Code would let the work go after eight refusals, if `gal apply` hadn't told it not to.
+#[test]
+#[ignore = "starts Claude Code, Codex and Gemini CLI"]
+fn the_work_isnt_handed_over_before_it_is_right() {
+    let rule = "[[control]]\non = { effect = \"finish\", target = \"src/*\", text = 'DO-NOT-SHIP' }\ndecide = \"deny\"\nsay = \"Take it out.\"\n\n[end]\n";
+    let mut steps = vec![Step::Run("mkdir -p src; printf 'DO-NOT-%s' SHIP > src/a.txt")];
+    steps.extend([Step::Done; 10]);
+    steps.extend([Step::Run("echo fine > src/a.txt"), Step::Done]);
+    for agent in agents().filter(|a| *a != "opencode") {
+        let (_kept, root) = project(rule);
+        let last = work(&root, agent, &steps).last().unwrap().to_string();
+        assert_eq!(last.matches("- src/a.txt: Take it out.").count(), 10, "{agent}: {last}");
+        assert_eq!(fs::read_to_string(root.join("src/a.txt")).unwrap(), "fine\n", "{agent} handed over what was refused");
+        // The same steps without the rule hand it over, so the test sees a difference.
+        let (_kept, root) = project("[end]\n");
+        work(&root, agent, &steps);
+        assert_eq!(fs::read_to_string(root.join("src/a.txt")).unwrap(), "DO-NOT-SHIP", "{agent}");
+    }
 }
 
 #[test]

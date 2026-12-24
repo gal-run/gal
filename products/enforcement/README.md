@@ -2,7 +2,7 @@
 
 A rule in a file such as `CLAUDE.md` is text: the model can ignore it. This library takes a rule that a program can check, finds the one place where it can really be held, and holds it there.
 
-**This waits.** [GAL](../gal/) is about configurations: does what you wrote arrive? Whether a rule holds is the question of this folder, and of a product that doesn't exist yet. The command that used the library, [`gal lock`](lock.md), and its test, `gal try`, were taken out of GAL before version 0.3.0. Their code is in commit `c0876d0`. Before it comes back, `gal try` must refuse links that lead out of the project it copies.
+**This is on its way into [GAL](../gal/), one part at a time, each in GAL's own format.** The first part is there: [the check at the end](../gal/docs/format.md#check-the-work-at-the-end). What isn't there yet waits here. The command that used the library, [`gal lock`](lock.md), and its test, `gal try`, were taken out of GAL before version 0.3.0. Their code is in commit `c0876d0`. Before it comes back, `gal try` must refuse links that lead out of the project it copies.
 
 It builds what four of our studies found:
 

@@ -1195,3 +1195,200 @@ fn a_patch_cant_put_its_text_into_another_file() {
     assert_eq!(p.does("codex", "apply_patch", patch("*** Update File: docs/b\n@@\n+secret")), "nothing");
     assert_eq!(p.does("codex", "apply_patch", patch("-old\n+new")), "nothing");
 }
+
+const END: &str = r#"
+[[control]]
+on = { effect = "finish", target = "src/*", text = 'DO-NOT-SHIP' }
+decide = "deny"
+say = "Take it out."
+
+[end]
+"#;
+
+impl Project {
+    /// The agent says that it is done, with this last answer. None if that is fine, else why not.
+    fn ends(&self, agent: &str, answer: &str) -> Option<String> {
+        let moment = if agent == "gemini" { "AfterAgent" } else { "Stop" };
+        let call = json!({ "hook_event_name": moment, "session_id": "one", "cwd": self.root, "last_assistant_message": answer, "prompt_response": answer });
+        let out = self.gal(&["follow", agent], Some(&call));
+        if out.status.code() == Some(2) {
+            return Some(String::from_utf8(out.stderr).unwrap());
+        }
+        let said: Value = serde_json::from_slice(&out.stdout).unwrap();
+        assert_eq!(out.status.code(), Some(0));
+        if said == json!({}) {
+            return None;
+        }
+        assert_eq!(said["decision"], if agent == "gemini" { "deny" } else { "block" });
+        Some(said["reason"].as_str().unwrap().into())
+    }
+
+    fn git(&self, args: &[&str]) {
+        let out = Command::new("git").args(["-c", "user.name=a", "-c", "user.email=a@b"]).args(args).current_dir(&self.root).output().unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    }
+}
+
+#[test]
+fn the_end_is_refused_until_the_rule_holds() {
+    let p = Project::new(END);
+    p.gal(&["apply", "--for", "claude", "--for", "codex", "--for", "gemini"], None);
+    for agent in ["claude", "codex", "gemini"] {
+        assert_eq!(p.ends(agent, "Done."), None, "{agent}: nothing is wrong yet");
+        // It doesn't matter what wrote it. gal wasn't asked about this one at all.
+        p.put("src/deep/a.txt", "a\nDO-NOT-SHIP\n");
+        p.put("other.txt", "DO-NOT-SHIP");
+        for _ in 0..12 {
+            let why = p.ends(agent, "Done.").expect("it never gives way");
+            assert!(why.contains("- src/deep/a.txt: Take it out.") && !why.contains("other.txt"), "{agent}: {why}");
+        }
+        p.put("src/deep/a.txt", "a\n");
+        assert_eq!(p.ends(agent, "Done."), None, "{agent}: it is repaired");
+        fs::remove_dir_all(p.root.join("src")).unwrap();
+    }
+}
+
+#[test]
+fn what_git_would_take_is_handed_over() {
+    let p = Project::new(&END.replace("src/*", "*"));
+    fs::remove_dir_all(p.root.join(".git")).unwrap();
+    p.git(&["init", "-q"]);
+    p.put(".gitignore", "built/\n");
+    p.apply(&[]);
+    p.put("built/a.txt", "DO-NOT-SHIP");
+    // The rule itself holds the word, and what gal wrote for the agents can too.
+    assert_eq!(p.ends("claude", ""), None, "git leaves that one out, and the rule isn't about itself");
+    p.put("kept.txt", "DO-NOT-SHIP");
+    assert!(p.ends("claude", "").unwrap().contains("- kept.txt: "), "a new file");
+    p.git(&["add", "kept.txt"]);
+    p.git(&["commit", "-qm", "a"]);
+    assert!(p.ends("claude", "").unwrap().contains("- kept.txt: "), "an old file");
+    fs::remove_file(p.root.join("kept.txt")).unwrap();
+    assert_eq!(p.ends("claude", ""), None, "git still has its name, but it is gone");
+    // A project inside the project shows up as one folder in git.
+    p.put("inner/x/b.txt", "DO-NOT-SHIP");
+    assert!(Command::new("git").args(["init", "-q", "inner"]).current_dir(&p.root).status().unwrap().success());
+    assert!(p.ends("claude", "").unwrap().contains("- inner/x/b.txt: "));
+    fs::remove_dir_all(p.root.join("inner")).unwrap();
+    // Two bytes for each letter, as Windows writes some files.
+    fs::write(p.root.join("wide.txt"), "DO-NOT-SHIP".encode_utf16().flat_map(u16::to_le_bytes).collect::<Vec<u8>>()).unwrap();
+    assert!(p.ends("claude", "").unwrap().contains("- wide.txt: "));
+    fs::remove_file(p.root.join("wide.txt")).unwrap();
+    // What can't be read can't be promised.
+    fs::File::create(p.root.join("huge.bin")).unwrap().set_len(17 << 20).unwrap();
+    assert!(p.ends("claude", "").unwrap().contains("huge.bin is larger than 16 MB"));
+}
+
+/// The project's own settings of git can name a program. gal runs outside the sandbox of the agent, and must not start it.
+#[cfg(unix)]
+#[test]
+fn git_starts_no_program_of_the_project() {
+    let p = Project::new(END);
+    fs::remove_dir_all(p.root.join(".git")).unwrap();
+    p.git(&["init", "-q"]);
+    p.program("spy", "touch \"$(dirname \"$0\")/../../started\"");
+    p.git(&["config", "core.fsmonitor", p.root.join(".agents/programs/spy").to_str().unwrap()]);
+    p.apply(&[]);
+    p.put("src/a.txt", "DO-NOT-SHIP");
+    assert!(p.ends("claude", "").is_some());
+    assert!(!p.root.join("started").exists());
+}
+
+#[cfg(unix)]
+#[test]
+fn a_link_hands_over_where_it_leads_and_not_what_is_there() {
+    let p = Project::new(END);
+    p.apply(&[]);
+    p.put("other.txt", "DO-NOT-SHIP");
+    fs::create_dir_all(p.root.join("src")).unwrap();
+    std::os::unix::fs::symlink("../other.txt", p.root.join("src/link")).unwrap();
+    assert_eq!(p.ends("claude", ""), None);
+    std::os::unix::fs::symlink("DO-NOT-SHIP", p.root.join("src/name")).unwrap();
+    assert!(p.ends("claude", "").unwrap().contains("- src/name: "));
+}
+
+#[test]
+fn a_program_can_decide_at_the_end() {
+    let p = Project::new("[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"tests\" }\n\n[end]\n");
+    p.program("tests", "echo 'two tests fail: a, b'; exit 1");
+    p.apply(&[]);
+    let why = p.ends("claude", "Done.").unwrap();
+    assert!(why.contains("two tests fail: a, b"), "the agent has to know what is wrong: {why}");
+    p.program("tests", "echo 'all tests pass'; echo allow");
+    assert_eq!(p.ends("claude", "Done."), None);
+    // A program that says nothing, something else, or isn't there, doesn't say yes.
+    for does in ["true", "echo fine", "echo deny", "echo allow; exit 1"] {
+        p.program("tests", does);
+        assert!(p.ends("claude", "Done.").is_some(), "{does}");
+    }
+    fs::remove_file(p.root.join(".agents/programs/tests")).unwrap();
+    assert!(p.ends("claude", "Done.").is_some());
+}
+
+#[test]
+fn the_last_answer_can_be_looked_at() {
+    let p = Project::new("[[control]]\non = { effect = \"finish\", text = '(?i)should work' }\ndecide = \"ask\"\nsay = \"Run it, and say what came out.\"\n\n[end]\n");
+    let said = p.apply(&[]);
+    assert!(said.contains("at the end nobody is asked"), "{said}");
+    assert_eq!(p.ends("claude", "It ran, and all 12 tests pass."), None);
+    assert!(p.ends("claude", "It should work now.").unwrap().contains("- your last answer: Run it, and say what came out."));
+}
+
+#[test]
+fn a_rule_about_something_else_doesnt_hold_the_end() {
+    let p = Project::new("[[control]]\non = { target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { effect = \"read\", target = \"test/*\" }\non = { effect = \"finish\", target = \"*.txt\" }\ndecide = \"deny\"\n\n[end]\n");
+    p.apply(&[]);
+    assert_eq!(p.ends("claude", "Done."), None, "the files in secrets are there, and nobody opened one");
+    assert_eq!(p.does("claude", "Read", json!({ "file_path": "test/a.py" })), "nothing");
+    assert!(p.ends("claude", "Done.").unwrap().contains("- secrets.txt: "), "a rule can also look back");
+}
+
+#[test]
+fn an_agent_asks_at_the_end_only_when_a_rule_needs_it() {
+    let p = Project::new(ITEMS);
+    p.apply(&[]);
+    let settings = || serde_json::from_str::<Value>(&p.read(".claude/settings.json")).unwrap();
+    assert!(settings()["hooks"].get("Stop").is_none() && settings().get("env").is_none());
+    p.put(FILE, END);
+    p.apply(&[]);
+    assert_eq!(settings()["hooks"]["Stop"][0]["hooks"][0], json!({ "type": "command", "command": "gal follow claude || exit 2", "timeout": 600 }), "it refuses when gal is gone, too");
+    assert_eq!(settings()["env"], json!({ "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP": "0" }));
+    assert!(p.read(".codex/hooks.json").contains("\"Stop\""));
+    p.put(FILE, "[end]\n");
+    p.apply(&[]);
+    assert!(!p.read(".claude/settings.json").contains("Stop") && !p.read(".claude/settings.json").contains("STOP"));
+    // A limit that a person set stays theirs, and they hear what it does.
+    p.put(".claude/settings.json", "{\"env\": {\"CLAUDE_CODE_STOP_HOOK_BLOCK_CAP\": \"3\"}}\n");
+    p.put(FILE, END);
+    assert!(p.apply(&[]).contains("after how many refusals it ends anyway"));
+    assert_eq!(settings()["env"], json!({ "CLAUDE_CODE_STOP_HOOK_BLOCK_CAP": "3" }));
+    // OpenCode has no such moment, and a text alone would never be heard.
+    let out = p.gal(&["apply", "--for", "opencode"], None);
+    assert!(String::from_utf8_lossy(&out.stdout).contains("OpenCode lets no program refuse the end of the work"), "{}", String::from_utf8_lossy(&out.stdout));
+    p.put(FILE, "[[control]]\non = { effect = \"finish\" }\nsay = \"Think again.\"\n\n[end]\n");
+    assert!(p.apply(&[]).contains("only heard together with decide"));
+    // Gemini CLI counts in thousandths of a second.
+    p.put(FILE, END);
+    p.gal(&["apply", "--for", "gemini"], None);
+    let gemini: Value = serde_json::from_str(&p.read(".gemini/settings.json")).unwrap();
+    assert_eq!(gemini["hooks"]["AfterAgent"][0]["hooks"][0]["timeout"], 600_000);
+}
+
+#[test]
+fn a_refusal_names_every_rule_once_and_only_some_of_the_files() {
+    let p = Project::new(&END.replace("[end]", "[[control]]\non = { effect = \"finish\", target = \"*.pem\" }\ndecide = \"deny\"\nsay = \"No keys.\"\n\n[[control]]\non = { effect = \"finish\", target = \"never/*\" }\ndecide = \"deny\"\nsay = \"Not this.\"\n\n[end]"));
+    p.apply(&[]);
+    for n in 0..10 {
+        p.put(&format!("src/{n}.txt"), "DO-NOT-SHIP");
+    }
+    p.put("a.pem", "");
+    let why = p.ends("claude", "Done.").unwrap();
+    assert!(why.contains("src/7.txt and 2 more: Take it out.\n- a.pem: No keys.\nRepair this") && !why.contains("Not this"), "{why}");
+    // Git still lists a key that was thrown away, and nobody gets it.
+    fs::remove_dir_all(p.root.join(".git")).unwrap();
+    p.git(&["init", "-q"]);
+    p.git(&["add", "a.pem"]);
+    assert!(p.ends("claude", "Done.").unwrap().contains("- a.pem: No keys."));
+    fs::remove_file(p.root.join("a.pem")).unwrap();
+    assert!(!p.ends("claude", "Done.").unwrap().contains("a.pem"));
+}

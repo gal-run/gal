@@ -62,7 +62,7 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 
 `{ effect = "read", target = "docs/*" }`. Both parts can be left out.
 
-- **`effect`** is `read`, `write` or `run`. `connect` is a web address, also in a command such as `curl`. Claude Code also shows `search`, `load` (a skill), and the tools of a server by their own name, such as `mcp__shop__read`. `mcp__shop` means all tools of this server.
+- **`effect`** is `read`, `write`, `run` or [`finish`](#check-the-work-at-the-end). `connect` is a web address, also in a command such as `curl`. Claude Code also shows `search`, `load` (a skill), and the tools of a server by their own name, such as `mcp__shop__read`. `mcp__shop` means all tools of this server.
 - **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders.
 - **`text`**, in `on`, looks into what is about to be written, or into the command. It is a [regular expression](https://docs.rs/regex/latest/regex/#syntax). In single quotes, a backslash stays as it is.
 - **`by = "sub"`** is an action of a helper that the agent started. A rule without `by` is about the agent and its helpers.
@@ -79,6 +79,29 @@ Change only this. Nothing else in it is against a rule.
 ```
 
 This matters more than it seems. We gave Claude Code up to five decisions that nobody had written down. After a bare "no" it got 7 of 40 right and gave up on the others. With `say` it got 40 of 40, mostly at the second try. [The study](https://github.com/gal-run/gal/blob/main/research/agent-configuration/031-an-agent-made-of-queries/).
+
+## Check the work at the end
+
+There are many ways to write a file. An agent can use its own tool, a script, or a program that you have never heard of, and a rule about `write` sees only some of them. But there is one moment at which the agent says that it is done. `finish` is about that moment:
+
+```toml
+[[control]]
+on = { effect = "finish", target = "src/*", text = 'DO-NOT-SHIP' }
+decide = "deny"
+say = "Take it out."
+
+[[control]]
+on = { effect = "finish" }
+decide = { program = "tests" }
+```
+
+- **With a `target`**, the rule looks at the files as they are now, whatever wrote them. In a project with git, these are the files that git would take. What `.gitignore` names is left out. With a `text`, a file larger than 16 MB is refused, because it isn't read. So name the folders that you mean, and not all of them.
+- **Without one**, it looks at the agent's last answer, or a program of yours decides. The program's last line has to be `allow`. The agent reads what the program wrote, so let your tests speak: `npm test 2>&1 && echo allow`. It has nine minutes.
+- **The agent can't finish until the rule holds.** It hears what is wrong and goes on working. `gal` never gives way, because a guard that gives way after some tries holds nothing. If the agent can't repair it, stop it yourself. For an agent that works alone, set a limit on its turns or its money.
+
+In [our test](https://github.com/gal-run/gal/blob/main/research/agent-configuration/E006-the-foundation/README.md), Claude Code worked under a rule that no file may hold a certain word. Without a check, it handed the word over in 20 of 20 runs. With a check on its file tool alone, it did in 15. With one at the end that never gives way, it did in none.
+
+Claude Code, Codex and Gemini CLI have such a moment. OpenCode doesn't, and `gal apply` tells you.
 
 ## Rules that always hold
 

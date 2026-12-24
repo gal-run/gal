@@ -6,7 +6,7 @@
 
 use crate::agent::{Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
 use crate::follow::{is_a_name, real, PROGRAMS};
-use crate::form::{self, names_a_program, place, Decision, Item};
+use crate::form::{self, names_a_program, place, Decision, Item, FINISH};
 use crate::managed;
 use crate::record::{Record, Wrote, RECORD};
 use crate::report::{self, Answer, Cell, Row};
@@ -44,7 +44,7 @@ const LINK: &str = ".claude/skills";
 /// Without this, Codex tells its model the names of the skills and not what they are for (question 024).
 const DESCRIPTIONS: &str = "features.omit_skill_descriptions";
 /// The agent may change its own controls only when a person says yes. That it can't do so by itself is what question 019 asks for.
-const OWN: [&str; 8] = [form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".claude/settings.local.json", ".codex/**", ".gemini/**", ".opencode/**"];
+pub const OWN: [&str; 8] = [form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".claude/settings.local.json", ".codex/**", ".gemini/**", ".opencode/**"];
 
 /// How an item reaches an agent.
 #[derive(Debug, Clone, PartialEq)]
@@ -110,6 +110,9 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
             Some(who) => return Err(format!("gal doesn't see what {who} does")),
         }
         if let Some(effect) = text("effect").filter(|e| !agent.does(e)) {
+            if effect == FINISH {
+                return Err(format!("{} lets no program refuse the end of the work", agent.name()));
+            }
             return Err(format!("no action of {} is called {effect}", agent.name()));
         }
         if let Some(key) = ["result", "text"].into_iter().find(|k| text(k).is_some_and(|r| regex::Regex::new(r).is_err())) {
@@ -117,6 +120,17 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
         }
     }
     let on = |key: &str| item.on.as_ref().and_then(|on| on.get(key)).and_then(Value::as_str);
+    if on("effect") == Some(FINISH) {
+        return match (word, value.as_str().and_then(Decision::read)) {
+            ("decide", Some(Decision::Ask)) => Ok((Way::Follow, Some("it refuses, because at the end nobody is asked".into()))),
+            ("decide", Some(Decision::Allow)) => Err("the end is allowed unless a rule refuses it".into()),
+            ("decide" | "say", _) => Ok((Way::Follow, None)),
+            _ => Err(format!("at the end nothing can follow {word}")),
+        };
+    }
+    if item.patterns().any(|(_, p)| p.get("effect").is_some_and(|e| e == FINISH)) {
+        return refuses(format!("only `on` can have {FINISH}"));
+    }
     let (always, reads) = (item.when.is_empty(), on("effect").is_none_or(|e| e == "read"));
     let plain = value.as_str().filter(|_| !names_a_program(value));
     let settings = agent.files().0;
@@ -178,6 +192,8 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
 }
 
 const DEVELOPER: &str = "developer_instructions";
+/// So many refusals in a row Claude Code takes at the end, and then it ends anyway. With 0 it never does.
+const GIVES_WAY: &str = "env.CLAUDE_CODE_STOP_HOOK_BLOCK_CAP";
 
 /// Can this program of the project be started?
 fn starts(root: &Path, name: &str) -> bool {
@@ -338,6 +354,11 @@ impl Plan {
         let was = before.settings.get("permissions.gal").and_then(|p| p["filesystem"][":workspace_roots"].as_object());
         theirs.closed = was.into_iter().flat_map(Map::keys).cloned().collect();
         let mut ways: Vec<Found> = items.iter().map(|item| way(root, item, agent, &theirs)).collect();
+        for (item, found) in items.iter().zip(&mut ways).filter(|(i, f)| f.is_ok() && i.is_at_the_end() && i.then.contains_key("say")) {
+            if !items.iter().any(|i| i.on == item.on && i.when == item.when && i.then.contains_key("decide")) {
+                *found = Err("at the end a text is only heard together with decide".into());
+            }
+        }
         let servers = servers::of(root, agent)?;
         let mut wrote = Wrote::default();
         let mut files: BTreeMap<String, String> = BTreeMap::new();
@@ -358,6 +379,7 @@ impl Plan {
                 Ok((Way::Theirs, _)) | Err(_) => {}
             }
         }
+        wrote.ends = wrote.follows.iter().any(|n| items[*n].is_at_the_end());
         let texts = texts.iter().map(|t| t.trim()).collect::<Vec<_>>().join("\n\n");
         let skills = root.join(SKILLS).is_dir() && root.join(form::FILE).is_file();
         let tools = match agent {
@@ -374,6 +396,16 @@ impl Plan {
         }
         match agent {
             Agent::Claude => {
+                // Otherwise it hands over what was refused eight times in a row.
+                if wrote.ends {
+                    if theirs.has(GIVES_WAY) {
+                        for found in items.iter().zip(&mut ways).filter(|(i, _)| i.is_at_the_end()).filter_map(|(_, f)| f.as_mut().ok()) {
+                            found.1 = Some(format!("your setting {GIVES_WAY} says after how many refusals it ends anyway"));
+                        }
+                    } else {
+                        wrote.settings.insert(GIVES_WAY.into(), json!("0"));
+                    }
+                }
                 if !texts.is_empty() {
                     files.insert(format!("{TEXTS}always.md"), texts + "\n");
                 }
@@ -585,7 +617,7 @@ impl Parts {
         }
         if !wrote.follows.is_empty() && !self.agent.moments().is_empty() {
             let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
-            for moment in self.agent.moments().iter().copied() {
+            for moment in self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)) {
                 let one = self.agent.starts(moment);
                 let ours = json!({ "hooks": [one] });
                 hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);

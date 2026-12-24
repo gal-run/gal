@@ -144,6 +144,22 @@ FAULTS = [
     ("OpenCode reads a file of the computer into a server", "servers.rs", "if open && [", "if open && text.is_empty() && ["),
     ("the word after an unknown option of git is always its command", "shell.rs", "readings.push((at, other));", "drop(other);"),
     ("a key beside its name in a longer text stays", "everything.rs", "|| NAME.captures_iter(line).filter(", "|| NAME.captures_iter(line).take(0).filter("),
+    ("Claude Code gives way after eight refusals at the end", "apply.rs", "wrote.settings.insert(GIVES_WAY.into(), json!(\"0\"));", "wrote.settings.insert(GIVES_WAY.into(), json!(\"8\"));"),
+    ("nobody asks at the end", "apply.rs", ".chain(self.agent.end().filter(|_| wrote.ends))", ""),
+    ("the agent asks at the end though no rule needs it", "apply.rs", ".filter(|_| wrote.ends)", ""),
+    ("a text alone counts as a check at the end", "apply.rs", "i.on == item.on && i.when == item.when && i.then.contains_key(\"decide\")", "i.on == item.on"),
+    ("a program that fails can let the work go", "follow.rs", "good.then(|| json!(text.trim().lines()", "Some(json!(text.trim().lines()"),
+    ("the agent doesn't hear what the program said", "follow.rs", "told.replace(text.trim().into());", "told.replace(String::new());"),
+    ("gal's own files break the rules about a word", "follow.rs", "if apply::OWN.iter().any(|own| form::fits(&own.replace(\"/**\", \"/*\"), name)) {", "if false {"),
+    ("a file that is gone is still handed over", "follow.rs", "} else if self.root.join(name).symlink_metadata().is_ok() {", "} else {"),
+    ("a project inside the project isn't looked at", "finish.rs", "if root.join(&name).symlink_metadata().is_ok_and(|m| m.is_dir()) { below(root, &name, &mut out)? } else", "if false { below(root, &name, &mut out)? } else"),
+    ("new files are left out at the end", "finish.rs", "\"--others\", \"--exclude-standard\"", "\"--exclude-standard\""),
+    ("git starts a program of the project", "finish.rs", "\"core.fsmonitor=false\"", "\"core.pager=cat\""),
+    ("a link hands over what is there", "finish.rs", "if found.is_symlink() {", "if found.is_symlink() && fs::read(&file).is_err() {"),
+    ("a file that is too large is let go", "finish.rs", "if bytes.len() as u64 > LARGEST {", "if bytes.is_empty() && bytes.len() as u64 > LARGEST {"),
+    ("a text of two bytes for each letter hides a word", "finish.rs", "if bytes.contains(&0) {", "if bytes.is_empty() {"),
+    ("a pipe holds the agent for ever", "finish.rs", "if !found.is_file() {", "if found.is_dir() {"),
+    ("Gemini CLI goes on before gal has looked", "agent.rs", "if self == Agent::Gemini { 1000 } else { 1 } * WAITS", "WAITS"),
 ]
 
 

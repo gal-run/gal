@@ -33,9 +33,10 @@ Run it again after a change. `gal scan` tells you when you forgot.
 | `deny` for changing a file or folder | a permission rule | its sandbox, also for scripts | `gal` | `gal` |
 | `deny` or `ask` for a command | a permission rule | a command rule | `gal` | `gal` |
 | `set` | a setting | a setting | a setting, for the model only | a setting, for the model only |
+| `deny` for [handing over](format.md#check-the-work-at-the-end) what breaks a rule | `gal` | `gal` | `gal` | – |
 | everything else | `gal` | `gal` | `gal` | `gal` |
 
-Where the table says `gal`, the agent starts `gal` before and after each action. One start takes about 2 milliseconds, however long the session is.
+Where the table says `gal`, the agent starts `gal` before and after each action, and when it is done if a rule is about that. One start takes about 2 milliseconds, however long the session is.
 
 Then three things are different:
 
@@ -57,6 +58,7 @@ Then three things are different:
 - **Codex sees a file only when a command names it**, where its sandbox can't close it: with `ask`, with more than 100 files, and in a rule that looks back. The same holds for web addresses.
 - **A company can switch off a project's rules** in Claude Code (`allowManagedPermissionRulesOnly`). Claude Code doesn't say so. `gal scan` does.
 - **`allow` in Codex.** It decides by itself what it allows.
+- **A check at the end in OpenCode.** It has no moment at which a program can refuse that.
 - **A control whose program isn't there** refuses until the program is there.
 
 ## What it keeps

@@ -4,14 +4,16 @@
 //! It never says yes: the agent's own permissions decide that. It only refuses, asks, adds a text, changes a text or starts a program of the project. Whatever
 //! goes wrong here refuses the action. It carries a configuration to the agent, and is no wall against a model that looks for a way around it: that is a sandbox.
 
-use crate::agent::{Agent, Reply};
+use crate::agent::{Agent, Reply, WAITS};
 use crate::apply;
-use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State};
+use crate::finish;
+use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State, FINISH};
 use crate::managed;
 use crate::record::{sum, Record};
 use crate::shell;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
+use std::cell::RefCell;
 use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{Read, Seek, SeekFrom, Write};
@@ -33,6 +35,11 @@ const SIGNS: [char; 3] = ['*', '?', '['];
 const MOST: usize = 9_000;
 /// Gemini CLI waits for two minutes, as `gal apply` told it.
 const LATE: Duration = Duration::from_secs(100);
+/// At the end a program of the project may run the tests, so there is more time. But no agent refuses the end by itself when gal is late.
+const LATE_AT_THE_END: Duration = Duration::from_secs(WAITS - 60);
+/// So many files are named for one rule, and so much of what a program said.
+const NAMED: usize = 8;
+const SAID: usize = 1_500;
 
 pub fn run(args: Vec<String>) -> i32 {
     let mut given = String::new();
@@ -41,8 +48,12 @@ pub fn run(args: Vec<String>) -> i32 {
         let call: Value = serde_json::from_str(&given).map_err(|_| "gal follow is started by an agent, and got nothing from one")?;
         let moment = call["hook_event_name"].as_str().unwrap_or_default().to_string();
         let call = agent.heard(call);
-        if call["hook_event_name"] == "PreToolUse" {
-            std::thread::spawn(give_up);
+        if let Some(most) = match call["hook_event_name"].as_str() {
+            Some("PreToolUse") => Some(LATE),
+            Some("Stop") => Some(LATE_AT_THE_END),
+            _ => None,
+        } {
+            std::thread::spawn(move || give_up(most));
         }
         Ok(agent.told(&moment, call["tool_name"].as_str().unwrap_or_default(), Moment::new(agent, &call)?.answer()?))
     });
@@ -60,8 +71,8 @@ pub fn run(args: Vec<String>) -> i32 {
 }
 
 /// Some agents go on when a program is late. So this one is never late: it refuses before that.
-fn give_up() {
-    std::thread::sleep(LATE);
+fn give_up(most: Duration) {
+    std::thread::sleep(most);
     eprintln!("The configuration of this project can't be followed, so this is refused: it took too long.");
     std::process::exit(2);
 }
@@ -149,6 +160,7 @@ impl<'a> Moment<'a> {
             }
             "PreToolUse" => self.before(),
             "PostToolUse" | "PostToolUseFailure" => self.after(),
+            "Stop" => self.at_the_end(),
             _ => Ok(Reply::default()),
         }
     }
@@ -258,6 +270,69 @@ impl<'a> Moment<'a> {
         // Codex and OpenCode can't be stopped here. They are refused at their next action.
         let ends = self.agent.stops() && decide(&self.known(false, &states), &|n, e| self.program(n, &now, e), None) > Decision::Allow;
         Ok(Reply { text: joined(texts), stop: ends.then(|| "The configuration of this project ends the work here.".into()), ..Reply::default() })
+    }
+
+    /// The agent says that it is done. A rule about `finish` looks at what is there now: at the files that its `target` names, or, without one, at the last answer.
+    /// It refuses each time until the rule holds, because a guard that gives way after some tries holds nothing (study E006 of the research).
+    fn at_the_end(&self) -> Result<Reply, String> {
+        let on: Vec<Known> = self.known(true, &self.states).into_iter().filter(|(i, _)| i.is_at_the_end()).collect();
+        let files = if on.iter().any(|(i, _)| i.on.iter().any(|on| on.contains_key("target"))) { finish::files(&self.root)? } else { Vec::new() };
+        let mut why = Vec::new();
+        for (item, state) in on.iter().filter(|(i, _)| i.then.contains_key("decide")) {
+            let told = RefCell::new(String::new());
+            let programs = |name: &str, e: Option<&Event>| {
+                let (good, text) = self.run(name, &[], Some(self.facts(&[], e)?), LATE_AT_THE_END)?;
+                told.replace(text.trim().into());
+                // Its last line decides, so that what it runs may speak too.
+                good.then(|| json!(text.trim().lines().last().unwrap_or_default().trim()))
+            };
+            let against: Vec<Event> = self.handed_over(item, &files)?.into_iter().filter(|e| decide(&[(*item, *state)], &programs, Some(e)) > Decision::Allow).collect();
+            let Some(first) = against.first() else { continue };
+            let same: Vec<Known> = on.iter().filter(|(i, _)| i.on == item.on && i.when == item.when && i.then.contains_key("say")).copied().collect();
+            let says: Vec<String> = form::follow(&same, "say", &|n, e| self.program(n, &[], e), Some(first)).into_iter().flatten().filter_map(|t| t.as_str().map(String::from)).collect();
+            let mut names: Vec<String> = against.iter().filter_map(|e| e.target.clone()).collect();
+            if names.len() > NAMED {
+                let more = names.split_off(NAMED).len();
+                names.push(format!("{more} more"));
+            }
+            let place = match names.split_last() {
+                None if item.is_by_a_program() => String::new(),
+                None => "your last answer: ".into(),
+                Some((one, [])) => format!("{one}: "),
+                Some((last, all)) => format!("{} and {last}: ", all.join(", ")),
+            };
+            why.push(format!("- {place}{}", if says.is_empty() { apply::label(item) } else { says.join(" ") }));
+            if !told.borrow().is_empty() {
+                why.push(format!("  It said:\n{}", the_last(&told.borrow(), SAID)));
+            }
+        }
+        if why.is_empty() {
+            return Ok(Reply::default());
+        }
+        self.keep(std::iter::once(Event { allowed: false, ..the_end(None, None) }))?;
+        let why = format!("This can't be handed over yet. It is against the rules of this project ({}):\n{}\nRepair this, and then finish. Nothing else is against them.", form::FILE, why.join("\n"));
+        Ok(Reply { decision: Some((Decision::Deny, why)), ..Reply::default() })
+    }
+
+    /// What a rule about the end looks at: each file that its `target` names, as it is now, or without one the last answer.
+    fn handed_over(&self, item: &Item, files: &[String]) -> Result<Vec<Event>, String> {
+        let on = |word: &str| item.on.as_ref().and_then(|on| on.get(word)).and_then(Value::as_str);
+        let Some(target) = on("target") else {
+            return Ok(vec![the_end(None, self.call["last_assistant_message"].as_str())]);
+        };
+        let mut all = Vec::new();
+        for name in files.iter().filter(|f| form::fits(target, f)) {
+            // gal's own files hold the words of the rules, so they would break each rule about a word.
+            if apply::OWN.iter().any(|own| form::fits(&own.replace("/**", "/*"), name)) {
+                continue;
+            }
+            if on("text").is_some() {
+                all.extend(finish::text(&self.root, name)?.map(|text| the_end(Some(name), Some(&text))));
+            } else if self.root.join(name).symlink_metadata().is_ok() {
+                all.push(the_end(Some(name), None));
+            }
+        }
+        Ok(all)
     }
 
     /// Which rules decide. One that says what is wanted instead is told in its own words, by `texts_on`.
@@ -486,7 +561,11 @@ impl<'a> Moment<'a> {
         if name == "memory" && !self.root.join(PROGRAMS).join(name).is_file() {
             return Some(json!(end_of(&fs::read_to_string(self.root.join(MEMORY)).unwrap_or_default())));
         }
-        // Only a program gets everything that happened. For all other items their state is enough.
+        self.start(name, &[], Some(self.facts(new, event)?), Duration::from_secs(10)).map(|text| json!(text.trim()))
+    }
+
+    /// Only a program gets everything that happened. For all other items their state is enough.
+    fn facts(&self, new: &[Event], event: Option<&Event>) -> Option<String> {
         let mut history = self.before.clone();
         if let Some(log) = self.log.as_ref().filter(|_| self.upto > 0) {
             history.extend(form::steps(fs::read_to_string(log).ok()?.get(..self.upto as usize)?).ok()?.0);
@@ -497,12 +576,16 @@ impl<'a> Moment<'a> {
         if let Some(text) = event.and_then(|e| e.text.as_ref()) {
             now["text"] = json!(text);
         }
-        let facts = json!({ "history": history, "event": now }).to_string();
-        self.start(name, &[], Some(facts), Duration::from_secs(10)).map(|text| json!(text.trim()))
+        Some(json!({ "history": history, "event": now }).to_string())
     }
 
-    /// Starts a program of the project and returns what it wrote, or none if it isn't there, fails or takes too long.
+    /// What a program of the project wrote, or none if it isn't there, fails or takes too long.
     fn start(&self, name: &str, args: &[&str], facts: Option<String>, most: Duration) -> Option<String> {
+        self.run(name, args, facts, most).filter(|(good, _)| *good).map(|(_, text)| text)
+    }
+
+    /// Starts a program of the project: did it end well, and what did it write? None if it isn't there or takes too long.
+    fn run(&self, name: &str, args: &[&str], facts: Option<String>, most: Duration) -> Option<(bool, String)> {
         let file = self.root.join(PROGRAMS).join(name);
         if !is_a_name(name) || !file.is_file() {
             return None;
@@ -524,15 +607,14 @@ impl<'a> Moment<'a> {
         let start = Instant::now();
         loop {
             match child.try_wait().ok()? {
-                Some(status) if status.success() => {
+                Some(status) => {
                     // Something that it left running can keep the answer open. All that the program itself wrote is there by now, so a second without more is its end.
                     let mut all = Vec::new();
                     while let Ok(more) = text.recv_timeout(Duration::from_secs(1).min(most.saturating_sub(start.elapsed()))) {
                         all.extend(more);
                     }
-                    return String::from_utf8(all).ok();
+                    return Some((status.success(), if status.success() { String::from_utf8(all).ok()? } else { String::from_utf8_lossy(&all).into_owned() }));
                 }
-                Some(_) => return None,
                 None if start.elapsed() > most => {
                     let _ = child.kill();
                     let _ = child.wait();
@@ -561,12 +643,20 @@ fn joined(texts: Vec<String>) -> Option<String> {
 
 /// The last part of a long text, from the start of a line. The newest notes stand at the end.
 fn end_of(text: &str) -> String {
-    let text = text.trim();
-    let from = text.char_indices().rev().nth(MOST - 1).map_or(0, |(at, _)| at);
-    match text[from..].split_once('\n').filter(|_| from > 0) {
+    let (text, end) = (text.trim(), the_last(text.trim(), MOST));
+    match end.split_once('\n').filter(|_| end.len() < text.len()) {
         Some((_, rest)) => format!("(The older part of {MEMORY} is left out here.)\n{rest}"),
-        None => text[from..].to_string(),
+        None => end.to_string(),
     }
+}
+
+fn the_end(target: Option<&str>, text: Option<&str>) -> Event {
+    Event { by: "model".into(), effect: Some(FINISH.into()), target: target.map(String::from), text: Some(text.unwrap_or_default().into()), ..Event::default() }
+}
+
+/// The last characters of a text.
+fn the_last(text: &str, most: usize) -> &str {
+    &text[text.char_indices().rev().nth(most - 1).map_or(0, |(at, _)| at)..]
 }
 
 /// The files that a patch touches, as Codex writes one, each with what is added to it.

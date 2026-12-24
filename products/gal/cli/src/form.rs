@@ -15,6 +15,8 @@ use std::thread::LocalKey;
 
 /// Where a project keeps it: beside the skills that every agent shares.
 pub const FILE: &str = ".agents/rules.gal";
+/// The action with which an agent hands its work over.
+pub const FINISH: &str = "finish";
 const END: &str = "[end]";
 const WHEN: [&str; 4] = ["after", "just", "events", "program"];
 const PATTERN: [&str; 4] = ["by", "effect", "target", "result"];
@@ -79,6 +81,16 @@ impl Item {
     /// Does it matter for this item what happened before?
     pub fn looks_back(&self) -> bool {
         !self.when.is_empty() || self.word().is_some_and(|(_, value)| names_a_program(value))
+    }
+
+    /// Is it about the moment at which the agent hands its work over?
+    pub fn is_at_the_end(&self) -> bool {
+        self.on.as_ref().is_some_and(|on| on.get("effect").is_some_and(|e| e == FINISH))
+    }
+
+    /// Does a program decide?
+    pub fn is_by_a_program(&self) -> bool {
+        self.is("decide") && self.word().is_some_and(|(_, value)| names_a_program(value))
     }
 
     pub fn is_control(&self) -> bool {

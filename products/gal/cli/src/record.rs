@@ -24,6 +24,9 @@ pub struct Wrote {
     /// The items that `gal follow` carries, counted from 0 in the order of the file.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
     pub follows: BTreeSet<usize>,
+    /// One of them is about the end of the work, so the agent has to ask then too.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub ends: bool,
     /// Permission rules, under allow, ask and deny.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub rules: BTreeMap<String, Vec<String>>,
