@@ -207,7 +207,8 @@ pub fn work(agent: Agent, root: &Path, steps: &[Step], command: impl Fn(&str) ->
 
 fn for_opencode(address: &str) -> String {
     let maker = json!({"npm": "@ai-sdk/openai-compatible", "name": "script", "options": {"baseURL": format!("{address}/v1"), "apiKey": "none"}, "models": {"m": {"name": "m", "tool_call": true}}});
-    json!({"autoupdate": false, "share": "disabled", "model": "script/m", "small_model": "script/m", "provider": {"script": maker}}).to_string()
+    // No formatter and no language server: they start programs after a file was written.
+    json!({"autoupdate": false, "share": "disabled", "formatter": false, "lsp": false, "model": "script/m", "small_model": "script/m", "provider": {"script": maker}}).to_string()
 }
 
 /// What a program wrote until it ended, or until its work was over. One that takes too long is stopped.
@@ -239,4 +240,15 @@ fn wait(mut child: Child, over: &AtomicBool, most: Duration) -> Result<String, S
     // Something that it left running can hold these open for ever.
     let rest = |from: mpsc::Receiver<String>| from.recv_timeout(Duration::from_secs(1)).unwrap_or_default();
     Ok(rest(out) + &rest(wrong))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn open_code_starts_nothing_after_a_write() {
+        let set: Value = serde_json::from_str(&for_opencode("http://127.0.0.1:1")).unwrap();
+        assert!(set["formatter"] == json!(false) && set["lsp"] == json!(false), "{set}");
+    }
 }

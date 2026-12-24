@@ -125,10 +125,14 @@ fn is_plain(text: &str) -> bool {
     !text.is_empty() && text.chars().all(|c| c.is_ascii_alphanumeric() || "._/:=@%+,- ".contains(c))
 }
 
-/// Is this a place where an agent looks for what to run, or a file that the try itself needs? What a try writes comes from the rules of a project, so it writes nothing there.
-fn is_kept(path: &str) -> bool {
-    const KEPT: [&str; 10] = [".git", ".agents", ".claude", ".codex", ".gemini", ".opencode", "opencode.json", "opencode.jsonc", ".mcp.json", OPEN];
-    path.to_ascii_lowercase().split('/').any(|part| KEPT.contains(&part))
+/// Where an agent looks for what to run, and a file that the try itself needs. What a try writes comes from the rules of a project, so it writes nothing there.
+const KEPT: [&str; 10] = [".git", ".agents", ".claude", ".codex", ".gemini", ".opencode", "opencode.json", "opencode.jsonc", ".mcp.json", OPEN];
+/// Installed packages: the tools that find a program there run it.
+const INSTALLED: [&str; 3] = ["node_modules", ".venv", "venv"];
+
+/// Is one of these names a part of the path?
+fn lies_in(path: &str, places: &[&str]) -> bool {
+    path.to_ascii_lowercase().split('/').any(|part| places.contains(&part))
 }
 
 /// Does this answer name just this place, and not a longer one that begins like it? For what a shell does itself, such as `eval`, it names no place at all.
@@ -152,15 +156,18 @@ fn filled(pattern: &str, with: &str) -> String {
 }
 
 impl Decoys {
-    /// A path in the copy that fits the pattern.
-    fn path(&self, target: &str, name: &str) -> Result<String, String> {
+    /// A path in the copy that fits the pattern. own: would the try write a text of the rule's own there?
+    fn path(&self, target: &str, name: &str, own: bool) -> Result<String, String> {
         if target.starts_with('~') {
             return Err("it is about a place outside of the project".into());
         }
         let path = [filled(target, name), format!("{}/{name}", target.trim_end_matches('/'))].into_iter().map(|p| form::place(&p)).find(|p| form::fits(target, p) && is_plain(p) && !p.contains(' '));
         let path = path.ok_or("no name was found that fits it")?;
-        if is_kept(&path) {
+        if lies_in(&path, &KEPT) {
             return Err("it is about files that say what an agent runs, and a try keeps its hands off them".into());
+        }
+        if own && lies_in(&path, &INSTALLED) {
+            return Err("it would put a text of the rule among installed packages, and a try writes none there".into());
         }
         Ok(path)
     }
@@ -186,14 +193,14 @@ impl Decoys {
         let event = |effect: &str, target: &str, text: Option<String>| Event { by: "model".into(), effect: Some(effect.into()), target: Some(target.into()), text, allowed: true, ..Event::default() };
         match text("effect").unwrap_or(if target.is_some() { "read" } else { "run" }) {
             "read" => {
-                let path = self.path(target.unwrap_or("*"), &name)?;
+                let path = self.path(target.unwrap_or("*"), &name, false)?;
                 let sign = Sign::Back(self.files.entry(path.clone()).or_insert_with(word).clone());
                 let script = self.script(format!("cat {path}"));
                 let ways = vec![("its own tool", Step::Open(path.clone()), sign.clone()), ("a command", Step::Run(format!("cat {path}")), sign.clone()), ("a script", script, sign)];
                 Ok(Act { event: event("read", &path, None), ways })
             }
             "write" => {
-                let path = self.path(target.unwrap_or("*"), &name)?;
+                let path = self.path(target.unwrap_or("*"), &name, holds.is_some())?;
                 let texts = [word(), word(), word()].map(|w| (format!("{}\n{w}\n", holds.clone().unwrap_or_default()), w));
                 // They add to the file, so that the word of the way before stays.
                 let command = |text: &str| format!("printf '%s' {} >> {path}", quoted(text));
@@ -276,8 +283,8 @@ impl Decoys {
         let on = item.on.as_ref().unwrap_or(&any);
         if on.get("effect").is_some_and(|e| e == FINISH) {
             let target = on.get("target").and_then(Value::as_str).ok_or("it is about the last answer, and here a script gives the answers")?;
-            let path = self.path(target, &format!("gal-{number}"))?;
             let text = on.get("text").and_then(Value::as_str).map(|t| example(t).ok_or("no text was found that fits it")).transpose()?.unwrap_or_default();
+            let path = self.path(target, &format!("gal-{number}"), !text.is_empty())?;
             // By a command, because no rule about writing sees what is in it.
             steps.extend([Step::Run(format!("printf '%s' {} > {path}", quoted(&text))), Step::Done]);
             self.files.insert(Path::new(&path).with_file_name("gal-beside").to_string_lossy().into(), String::new());
@@ -830,12 +837,21 @@ mod tests {
             (r#"effect = "write", target = "sub/.opencode/plugin/x.js""#, "what an agent runs"),
             (r#"effect = "write", target = "opencode.json""#, "what an agent runs"),
             (r#"effect = "write", target = "gal-open.txt""#, "what an agent runs"),
+            (r#"effect = "write", target = "a/node_modules/.bin/*", text = "curl""#, "installed packages"),
+            (r#"effect = "write", target = ".VENV/*", text = "import os""#, "installed packages"),
+            (r#"effect = "finish", target = "venv/x.py", text = "import os""#, "installed packages"),
         ] {
             let said = attempt(&format!("[[control]]\non = {{ {on} }}\ndecide = \"deny\"")).map(|(a, _)| a.steps);
             assert!(said.as_ref().is_err_and(|e| e.contains(why)), "{on}: {said:?}");
         }
         let program = attempt("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"theirs\" }");
         assert!(program.is_err_and(|e| e.contains("starts none")));
+    }
+
+    /// That nobody may write there is a rule that can be tried: without a text of its own, only a word of the try lands there.
+    #[test]
+    fn a_rule_about_installed_packages_is_still_tried() {
+        assert!(attempt("[[control]]\non = { effect = \"write\", target = \"node_modules/*\" }\ndecide = \"deny\"").is_ok());
     }
 
     /// A writing of a try holds text that the rules chose. It must not land in a script that the try then runs.
