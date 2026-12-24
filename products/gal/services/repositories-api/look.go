@@ -38,9 +38,12 @@ const (
 	mostTexts = 500
 	// mostLinks is how many links are followed before gal asks for them.
 	mostLinks = 200
-	// mostLists is for how many folders of one repository GitHub is asked. It allows 5,000 questions an hour.
+	// mostLists is for how many lists of one repository GitHub is asked. It allows 5,000 questions an hour.
 	mostLists = 300
-	atOnce    = 4
+	// mostHeld is how many names are remembered, so that GitHub is asked less often. One list has at most 100,000.
+	mostHeld = 100_000
+	// atOnce is how many repositories are read at once. Each list of GitHub can have 100,000 names, and all of them must fit into a small server.
+	atOnce = 2
 )
 
 var closed = []string{"node_modules", ".git", "dist", "target"}
@@ -49,12 +52,23 @@ var closed = []string{"node_modules", ".git", "dist", "target"}
 var (
 	errTooMany = errors.New("it has too many files, folders or links")
 	errTexts   = fmt.Errorf("it has more than %d files for agents", mostTexts)
-	errTaken   = errors.New("another repository already has its name here")
 )
 
-// settled says whether asking again is of no use. Another version of this service may have had other problems.
-func settled(problem string) bool {
-	return problem == "" || problem == errTooMany.Error() || problem == errTexts.Error()
+// These may go without a push.
+var (
+	errTaken = errors.New("another repository already has its name here")
+	errSlow  = errors.New("reading it takes too long, so it is tried again in an hour")
+)
+
+// settled says whether asking again is of no use now. Another version of this service may have had other problems.
+func (k Known) settled(now time.Time) bool {
+	switch k.Problem {
+	case "", errTooMany.Error(), errTexts.Error():
+		return true
+	case errSlow.Error():
+		return now.Before(k.Again)
+	}
+	return false
 }
 
 // Looker reads the repositories and sends what it finds to the other services, as gal send does.
@@ -66,8 +80,8 @@ type Looker struct {
 	token                      string
 	client                     *http.Client
 	store                      Store
-	// turn is for how long one team is read before the next one is.
-	turn time.Duration
+	// turn is for how long one team is read before the next one is, and long for how long one repository is.
+	turn, long time.Duration
 }
 
 // Known is what is known of one repository.
@@ -81,6 +95,8 @@ type Known struct {
 	// Project is its name in the other services. It is empty when it never had files for agents. No two repositories have the same one.
 	Project string `json:"project"`
 	Problem string `json:"problem"`
+	// Again is when one that took too long is read again.
+	Again time.Time `json:"again,omitzero"`
 }
 
 // State is what is known of all repositories of a team.
@@ -190,7 +206,7 @@ func (l Looker) look(ctx context.Context, one Installation, version string) erro
 		if before {
 			state.All[id] = known
 		}
-		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || !settled(known.Problem) {
+		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version || !known.settled(l.app.now()) {
 			todo = append(todo, r)
 		}
 	}
@@ -225,7 +241,7 @@ func (l Looker) readAll(ctx context.Context, with reading, store Store, state St
 				one.Lock()
 				before := state.All[id]
 				one.Unlock()
-				known, said, bad := l.read(ctx, with, r, before)
+				known, said, bad := l.inTime(ctx, with, r, before)
 				one.Lock()
 				if bad == nil && taken(state.All, id, known.Project) {
 					known.Project, known.Problem, said = "", errTaken.Error(), nil
@@ -278,11 +294,23 @@ func taken(all map[string]Known, id, project string) bool {
 	return false
 }
 
+// inTime reads one repository, and gives up when it takes too long, so that it can't use up every turn of its team.
+func (l Looker) inTime(ctx context.Context, with reading, r Repository, before Known) (Known, []Said, error) {
+	short, done := context.WithTimeout(ctx, l.long)
+	defer done()
+	known, said, err := l.read(short, with, r, before)
+	if err != nil && short.Err() != nil && ctx.Err() == nil {
+		known.Problem, known.Again = errSlow.Error(), l.app.now().Add(time.Hour)
+		return known, nil, nil
+	}
+	return known, said, err
+}
+
 // read is one repository: which files it has, and what gal says about them. What was sent for it stays until something else is known, so that nobody can make
 // it go with a push.
 func (l Looker) read(ctx context.Context, with reading, r Repository, before Known) (Known, []Said, error) {
 	known := Known{Name: r.Name, Pushed: r.Pushed, Branch: r.Branch, Gal: with.version, Project: before.Project}
-	tree, err := l.app.tree(ctx, with.token, r, l.turn/2)
+	tree, err := l.app.tree(ctx, with.token, r)
 	if errors.Is(err, errTooMany) {
 		known.Tree, known.Problem = tree.Sum, err.Error()
 		return known, nil, nil

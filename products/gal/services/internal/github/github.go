@@ -82,6 +82,5 @@ func (s Site) Ask(ctx context.Context, method, address, token string, body io.Re
 		return err
 	}
 	defer answer.Body.Close()
-	// The list of all files of a repository is the longest: 7 MB, as GitHub says.
 	return json.NewDecoder(io.LimitReader(answer.Body, 32<<20)).Decode(into)
 }

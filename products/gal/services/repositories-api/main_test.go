@@ -22,6 +22,7 @@ import (
 	"net/url"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"slices"
 	"strconv"
@@ -91,31 +92,65 @@ func (h *hub) isApp(word string) bool {
 	return rsa.VerifyPKCS1v15(h.key, crypto.SHA256, sum[:], signed) == nil && claims.Iss == "app" && claims.Exp-claims.Iat <= 600
 }
 
-// part is one folder of a repository: only what lies directly in it, or all, as far as one list holds it.
-func (r *repo) part(under string, all bool) map[string]any {
-	list, there := []map[string]any{}, map[string]bool{}
-	for _, name := range slices.Sorted(maps.Keys(r.files)) {
-		text, mode := r.files[name], "100644"
+// folders are all folders of a repository with their sums, as git makes them. The first one is called "".
+func (r *repo) folders() map[string]string {
+	in := map[string]map[string]string{"": {}}
+	for name, text := range r.files {
+		mode := "100644"
 		if link, isLink := strings.CutPrefix(name, "@"); isLink {
 			name, mode = link, "120000"
 		}
-		rest, ok := strings.CutPrefix(name, under)
-		if !ok {
-			continue
+		folder, last := path.Split(name)
+		for at := folder; in[at] == nil; at, _ = path.Split(strings.TrimSuffix(at, "/")) {
+			in[at] = map[string]string{}
 		}
-		if first, _, deeper := strings.Cut(rest, "/"); deeper && !all {
-			if !there[first] {
-				list = append(list, map[string]any{"path": first, "mode": "040000", "type": "tree", "sha": "in-" + hex.EncodeToString([]byte(under+first+"/"))})
-			}
-			there[first] = true
-			continue
+		in[folder][last] = mode + " " + last + "\x00" + sumOf(text)
+	}
+	sums := map[string]string{}
+	// The longest first: what is in a folder comes before it.
+	for _, folder := range slices.SortedFunc(maps.Keys(in), func(a, b string) int { return len(b) - len(a) }) {
+		var all strings.Builder
+		for _, key := range slices.Sorted(maps.Keys(in[folder])) {
+			line := in[folder][key]
+			sum, _ := hex.DecodeString(line[len(line)-40:])
+			all.WriteString(line[:len(line)-40] + string(sum))
 		}
-		list = append(list, map[string]any{"path": rest, "mode": mode, "type": "blob", "sha": sumOf(text), "size": len(text)})
+		sums[folder] = sumOf(fmt.Sprintf("tree %d\x00%s", all.Len(), all.String()))
+		if folder != "" {
+			before, last := path.Split(strings.TrimSuffix(folder, "/"))
+			in[before][last+"/"] = "40000 " + last + "\x00" + sums[folder]
+		}
+	}
+	return sums
+}
+
+// list is one folder of a repository: only what lies directly in it, or all, as far as one list holds it.
+func (r *repo) list(under string, folders map[string]string, all bool) map[string]any {
+	list := []map[string]any{}
+	add := func(name string, more map[string]any) {
+		if rest, ok := strings.CutPrefix(name, under); ok && rest != "" && (all || !strings.Contains(rest, "/")) {
+			more["path"] = rest
+			list = append(list, more)
+		}
+	}
+	for folder, sum := range folders {
+		add(strings.TrimSuffix(folder, "/"), map[string]any{"mode": "040000", "type": "tree", "sha": sum})
+	}
+	for name, text := range r.files {
+		mode := "100644"
+		if link, isLink := strings.CutPrefix(name, "@"); isLink {
+			name, mode = link, "120000"
+		}
+		add(name, map[string]any{"mode": mode, "type": "blob", "sha": sumOf(text), "size": len(text), "url": "https://api.github.com/"})
+	}
+	slices.SortFunc(list, func(a, b map[string]any) int { return strings.Compare(a["path"].(string), b["path"].(string)) })
+	cut := r.truncated || r.most > 0 && len(list) > r.most
+	if cut {
+		list = list[:min(len(list), r.most)]
 	}
 	// Nobody promises an order.
 	slices.Reverse(list)
-	cut := r.truncated || len(list) > r.most
-	return map[string]any{"sha": "in-" + hex.EncodeToString([]byte(under)), "tree": list[:min(len(list), r.most)], "truncated": cut}
+	return map[string]any{"sha": folders[under], "url": "https://api.github.com/", "tree": list, "truncated": cut}
 }
 
 func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
@@ -179,38 +214,24 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 		if !ok {
 			continue
 		}
-		if folder, ok := strings.CutPrefix(rest, "trees/in-"); ok && one.files != nil {
-			under, err := hex.DecodeString(folder)
-			if err != nil {
-				w.WriteHeader(http.StatusNotFound)
-				return
-			}
-			json.NewEncoder(w).Encode(one.part(string(under), r.URL.RawQuery != ""))
-			return
-		}
-		if rest == "trees/"+cmp.Or(one.branch, "main") {
+		if what, ok := strings.CutPrefix(rest, "trees/"); ok {
 			if one.files == nil {
 				w.WriteHeader(http.StatusConflict)
 				return
 			}
-			files, all := []map[string]any{}, ""
-			for name, text := range one.files {
-				mode := "100644"
-				if link, isLink := strings.CutPrefix(name, "@"); isLink {
-					name, mode = link, "120000"
+			folders := one.folders()
+			// As GitHub does, the list of a branch has the sum of its commit, and that also leads to the list.
+			commit := sumOf("commit " + folders[""])
+			for folder, sum := range folders {
+				if what == sum || folder == "" && (what == commit || what == cmp.Or(one.branch, "main")) {
+					list := one.list(folder, folders, r.URL.RawQuery != "")
+					if what != sum {
+						list["sha"] = commit
+					}
+					json.NewEncoder(w).Encode(list)
+					return
 				}
-				files = append(files, map[string]any{"path": name, "mode": mode, "type": "blob", "sha": sumOf(text), "size": len(text)})
 			}
-			slices.SortFunc(files, func(a, b map[string]any) int { return strings.Compare(a["path"].(string), b["path"].(string)) })
-			for _, file := range files {
-				all += fmt.Sprint(file)
-			}
-			sum, cut := sumOf(all), one.truncated || one.most > 0 && len(files) > one.most
-			if cut {
-				sum, files = "in-", files[:min(len(files), one.most)]
-			}
-			json.NewEncoder(w).Encode(map[string]any{"sha": sum, "tree": files, "truncated": cut})
-			return
 		}
 		for _, text := range one.files {
 			if rest == "blobs/"+sumOf(text) && strings.Contains(r.Header.Get("Accept"), "raw") {
@@ -305,7 +326,7 @@ func start(t *testing.T) here {
 	}
 	l := Looker{
 		app:     App{github.Site{Address: h.URL, Client: h.Client()}, "app", key, func() time.Time { return now }},
-		program: program, work: work, token: "between us", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute,
+		program: program, work: work, token: "between us", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute, long: time.Minute,
 	}
 	l.configurations, _ = url.Parse(reports.URL)
 	l.governance, _ = url.Parse(decisions.URL)
@@ -617,7 +638,7 @@ func noLinkLeadsOut(t *testing.T, inOneList int) {
 	}
 	defer root.Close()
 	one := Repository{ID: 1, Name: "r", Full: "acme/r", Branch: "main"}
-	tree, err := h.l.app.tree(context.Background(), "an hour", one, time.Minute)
+	tree, err := h.l.app.tree(context.Background(), "an hour", one)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -700,10 +721,10 @@ func sameAsItsFolder(t *testing.T, inOneList int) {
 		t.Errorf("%d files were made", most)
 	}
 	asked := strings.Join(h.hub.take(), "\n")
-	if lists := strings.Count(asked, "/git/trees/"); inOneList == 0 && lists != 1 || lists > 80 || strings.Contains(asked, hex.EncodeToString([]byte("node_modules/"))) {
+	if lists := strings.Count(asked, "/git/trees/"); inOneList == 0 && lists != 1 || lists > 60 || strings.Contains(asked, h.hub.repos[0].folders()["d/node_modules/"]) {
 		t.Errorf("GitHub was asked for %d lists", lists)
 	}
-	tree, err := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/large", Branch: "main"}, time.Minute)
+	tree, err := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/large", Branch: "main"})
 	for _, file := range tree.Files {
 		if files[file.Path]+files["@"+file.Path] == "" {
 			t.Fatalf("there is no %s in it", file.Path)
@@ -727,6 +748,17 @@ func sameAsItsFolder(t *testing.T, inOneList int) {
 	}
 	if inOneList > 0 && len(kept) != mostFiles+1 || !slices.Equal(kept[:mostFiles+1], first[:mostFiles+1]) {
 		t.Errorf("%d files are kept, or not the first", len(kept))
+	}
+	for range 2 {
+		if inOneList == 0 {
+			break
+		}
+		if file, err := tree.rest.find(context.Background(), "z/far/last.md"); err != nil || file.Path != "z/far/last.md" || file.Sum != sumOf("Use spaces.\n") {
+			t.Errorf("found %+v: %v", file, err)
+		}
+		if file, err := tree.rest.find(context.Background(), "z/far/nothing"); err != nil || file.Path != "" {
+			t.Errorf("found %+v: %v", file, err)
+		}
 	}
 	whole := filepath.Join(t.TempDir(), "large")
 	for name, text := range files {
@@ -773,6 +805,23 @@ func plain(t *testing.T, raw string) string {
 	return string(out)
 }
 
+func TestALargeRepositoryNeedsFewQuestions(t *testing.T) {
+	h := start(t)
+	files := map[string]string{"AGENTS.md": "x\n"}
+	for n := range 3000 {
+		files[fmt.Sprintf("d%d/a", n)], files[fmt.Sprintf("d%d/b", n)] = "x", fmt.Sprint(n)
+	}
+	// Git has these in another order than their names alone.
+	for _, name := range []string{"q.md", "q/r", "q-s"} {
+		files["d10/"+name] = "x"
+	}
+	h.hub.repos = []*repo{{id: 1, name: "large", pushed: "1", files: files, most: 8000}}
+	h.must()
+	if lists := strings.Count(strings.Join(h.hub.take(), "\n"), "/git/trees/"); lists != 2 || h.state().All["1"].Project != "large" {
+		t.Errorf("GitHub was asked for %d lists: %+v", lists, h.state())
+	}
+}
+
 func TestALinkIsFollowedWhenItIsNeeded(t *testing.T) {
 	for _, most := range []int{0, mostLinks} {
 		h := start(t)
@@ -804,29 +853,49 @@ func TestLinksWithoutEndArentKept(t *testing.T) {
 		if problem := h.state().All["1"].Problem; problem != errTooMany.Error() {
 			t.Errorf("%d in one list: %q", most, problem)
 		}
-		if tree, _ := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/links", Branch: "main"}, time.Minute); most > 0 && len(tree.Files) > mostFiles+1 {
+		if tree, _ := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/links", Branch: "main"}); most > 0 && len(tree.Files) > mostFiles+1 {
 			t.Errorf("%d links are kept", len(tree.Files))
 		}
 	}
 }
 
 func TestNoRepositoryTakesTheTurnOfTheOthers(t *testing.T) {
-	h := start(t)
-	files := map[string]string{}
+	wide, wordy := map[string]string{}, map[string]string{}
 	for n := range 200 {
-		files[fmt.Sprintf("d%d/a", n)], files[fmt.Sprintf("d%d/b", n)] = "x", "x"
+		wide[fmt.Sprintf("d%d/a", n)], wide[fmt.Sprintf("d%d/b", n)] = "x", fmt.Sprint(n)
+		wordy[fmt.Sprintf("d%d/CLAUDE.md", n)] = fmt.Sprintf("Rule %d.\n", n)
 	}
-	h.hub.repos = []*repo{{id: 1, name: "slow", pushed: "1", files: files, most: 250}, {id: 2, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}
-	h.hub.seen = func(path string) {
-		if strings.Contains(path, "/slow/git/trees/") {
-			time.Sleep(50 * time.Millisecond)
+	for what, slow := range map[string]*repo{"/git/trees/": {files: wide, most: 250}, "/git/blobs/": {files: wordy}} {
+		h := start(t)
+		slow.id, slow.name, slow.pushed = 1, "slow", "1"
+		h.hub.repos = []*repo{slow, {id: 2, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}
+		var takes atomic.Int64
+		takes.Store(int64(50 * time.Millisecond))
+		h.hub.seen = func(path string) {
+			if strings.Contains(path, "/slow"+what) {
+				time.Sleep(time.Duration(takes.Load()))
+			}
 		}
-	}
-	h.l.turn = 4 * time.Second
-	h.must()
-	state := h.state()
-	if state.Waiting != 0 || state.All["1"].Problem != errTooMany.Error() || state.All["2"].Project != "shop" {
-		t.Errorf("%+v", state)
+		h.l.long = 2 * time.Second
+		h.must()
+		if state := h.state(); state.Waiting != 0 || state.All["1"].Problem != errSlow.Error() || state.All["2"].Project != "shop" {
+			t.Errorf("%s %+v", what, state)
+		}
+		// The last question may still be on its way.
+		time.Sleep(4 * time.Duration(takes.Load()))
+		h.hub.take()
+		*h.now = h.now.Add(-30 * time.Minute)
+		h.must()
+		if asked := strings.Join(h.hub.take(), "\n"); strings.Contains(asked, "/slow/") {
+			t.Errorf("%s: it is tried again after half an hour", what)
+		}
+		// GitHub is fast again, and nobody has pushed.
+		takes.Store(0)
+		h.l.long = time.Minute
+		h.must()
+		if one := h.state().All["1"]; one.Problem != "" || !one.Again.IsZero() {
+			t.Errorf("%s %+v", what, one)
+		}
 	}
 }
 
@@ -848,13 +917,31 @@ func TestAProblemOfAnOlderVersionIsTriedAgain(t *testing.T) {
 	}
 }
 
+func TestWhatIsRememberedHasAnEnd(t *testing.T) {
+	var p part
+	for list := range 5 {
+		tree := Tree{}
+		for n := range mostHeld / 2 {
+			tree.Files = append(tree.Files, File{Path: fmt.Sprint(n), Type: "blob", Mode: "100644", Sum: sumOf("x")})
+		}
+		p.keep(tree, fmt.Sprint(list))
+		held := 0
+		for _, files := range p.known {
+			held += len(files)
+		}
+		if held == 0 || held > mostHeld || p.known[fmt.Sprint(list)] == nil {
+			t.Fatalf("after %d lists there are %d names", list+1, held)
+		}
+	}
+}
+
 func TestNoRepositoryUsesUpTheQuestions(t *testing.T) {
 	h := start(t)
 	files := map[string]string{}
-	for n := range mostLists + 50 {
-		files[fmt.Sprintf("d%d/a", n)], files[fmt.Sprintf("d%d/b", n)] = "x", "x"
+	for n := range 2 * mostLists {
+		files[fmt.Sprintf("d%d/a", n)], files[fmt.Sprintf("d%d/b", n)] = "x", fmt.Sprint(n)
 	}
-	h.hub.repos = []*repo{{id: 1, name: "wide", pushed: "1", files: files, most: mostLists + 100}}
+	h.hub.repos = []*repo{{id: 1, name: "wide", pushed: "1", files: files, most: 2 * mostLists}}
 	h.must()
 	if problem := h.state().All["1"].Problem; problem != errTooMany.Error() {
 		t.Errorf("%q", problem)

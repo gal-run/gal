@@ -2,13 +2,16 @@ package main
 
 import (
 	"bytes"
+	"cmp"
 	"context"
 	"crypto"
 	"crypto/rand"
 	"crypto/rsa"
+	"crypto/sha1"
 	"crypto/sha256"
 	"crypto/x509"
 	"encoding/base64"
+	"encoding/hex"
 	"encoding/json"
 	"encoding/pem"
 	"errors"
@@ -188,6 +191,15 @@ type File struct {
 
 func (f File) link() bool { return f.Mode == "120000" }
 
+// place is its folder, and its name as git sorts it: a folder as if its name had a / at the end.
+func (f File) place() (folder, name string) {
+	folder, name = path.Split(f.Path)
+	if f.Type == "tree" {
+		name += "/"
+	}
+	return folder, name
+}
+
 // Tree is the list of the files that count, and one sum for all files.
 type Tree struct {
 	Sum       string `json:"sha"`
@@ -200,11 +212,46 @@ type Tree struct {
 func (a App) address(r Repository, rest string) string { return a.API() + "/repos/" + r.Full + rest }
 
 func (a App) list(ctx context.Context, token string, r Repository, what, how string) (tree Tree, err error) {
-	return tree, a.Ask(ctx, "GET", a.address(r, "/git/trees/"+url.PathEscape(what)+how), token, nil, &tree)
+	answer, err := a.Request(ctx, "GET", a.address(r, "/git/trees/"+url.PathEscape(what)+how), token, nil)
+	if err != nil {
+		return tree, err
+	}
+	defer answer.Body.Close()
+	// Up to 100,000 names, one after the other: together they can have more than 30 MB, and a small server has no room for that.
+	in := json.NewDecoder(io.LimitReader(answer.Body, 64<<20))
+	_, err = in.Token()
+	for err == nil && in.More() {
+		var key json.Token
+		if key, err = in.Token(); err != nil {
+			break
+		}
+		switch key {
+		case "sha":
+			err = in.Decode(&tree.Sum)
+		case "truncated":
+			err = in.Decode(&tree.Truncated)
+		case "tree":
+			_, err = in.Token()
+			for err == nil && in.More() {
+				var file File
+				err = in.Decode(&file)
+				tree.Files = append(tree.Files, file)
+			}
+			if err == nil {
+				_, err = in.Token()
+			}
+		default:
+			err = in.Decode(new(json.RawMessage))
+		}
+	}
+	if err == nil {
+		_, err = in.Token()
+	}
+	return tree, err
 }
 
-// tree is the list of a repository. If GitHub doesn't give all of it at once, it holds as many files as gal scan looks at, and asking for them may take so long.
-func (a App) tree(ctx context.Context, token string, r Repository, long time.Duration) (Tree, error) {
+// tree is the list of a repository. If GitHub doesn't give all of it at once, it holds as many files as gal scan looks at.
+func (a App) tree(ctx context.Context, token string, r Repository) (Tree, error) {
 	tree, err := a.list(ctx, token, r, r.Branch, "?recursive=1")
 	var no github.Refused
 	if errors.As(err, &no) && (no.Code == http.StatusNotFound || no.Code == http.StatusConflict) {
@@ -215,8 +262,12 @@ func (a App) tree(ctx context.Context, token string, r Repository, long time.Dur
 		return tree, err
 	}
 	if tree.Truncated {
-		tree.rest = &part{app: a, token: token, r: r, sum: tree.Sum, asks: mostLists, long: long}
-		err = tree.rest.add(ctx, tree.Sum, "")
+		tree.rest = &part{app: a, token: token, r: r, sum: tree.Sum, asks: mostLists}
+		tree.rest.keep(tree, tree.Sum)
+		var top []File
+		if top, err = tree.rest.only(ctx, tree.Sum); err == nil {
+			err = tree.rest.walk(ctx, top, "")
+		}
 		tree.Files = tree.rest.files
 	}
 	tree.Files = slices.DeleteFunc(tree.Files, func(file File) bool { return !counts(file) })
@@ -231,41 +282,96 @@ type part struct {
 	sum   string
 	files []File
 	links int
-	// So often, and for so long, GitHub may still be asked for this repository.
+	// asks is how often GitHub may still be asked for a list.
 	asks int
-	long time.Duration
+	// known is what is directly in a folder, by the sum of the folder: what has the same sum is the same. held is how many names there are in it.
+	known map[string][]File
+	held  int
 }
 
 func (p *part) list(ctx context.Context, sum, how string) (Tree, error) {
 	if p.asks--; p.asks < 0 {
 		return Tree{}, errTooMany
 	}
-	began := time.Now()
-	short, done := context.WithTimeout(ctx, p.long)
-	defer done()
-	tree, err := p.app.list(short, p.token, p.r, sum, how)
-	p.long -= time.Since(began)
-	if err != nil && short.Err() != nil && ctx.Err() == nil {
-		err = errTooMany
-	}
-	return tree, err
+	return p.app.list(ctx, p.token, p.r, sum, how)
 }
 
-// names are those directly in a folder.
+// names are those directly in a folder. GitHub is asked for all that is under it at once, because most folders are small.
 func (p *part) names(ctx context.Context, sum string) ([]File, error) {
-	here, err := p.list(ctx, sum, "")
-	if err == nil && here.Truncated {
-		err = errTooMany
+	if here, ok := p.known[sum]; ok {
+		return here, nil
 	}
-	return here.Files, err
+	all, err := p.list(ctx, sum, "?recursive=1")
+	if err != nil {
+		return nil, err
+	}
+	p.keep(all, sum)
+	if here, ok := p.known[sum]; ok {
+		return here, nil
+	}
+	return p.only(ctx, sum)
 }
 
-// add takes a folder that is too large for one list: name by name, and each folder in it at once if GitHub can.
-func (p *part) add(ctx context.Context, sum, under string) error {
-	here, err := p.names(ctx, sum)
+// only asks for nothing but the names directly in a folder.
+func (p *part) only(ctx context.Context, sum string) ([]File, error) {
+	here, err := p.list(ctx, sum, "")
 	if err != nil {
-		return err
+		return nil, err
 	}
+	if here.Truncated {
+		return nil, errTooMany
+	}
+	p.known[sum] = here.Files
+	return here.Files, nil
+}
+
+// keep takes the folders of a list that are complete. GitHub cuts a long one off, and doesn't say where. But the sum of a folder proves that no name is missing.
+func (p *part) keep(tree Tree, sum string) {
+	if p.held += len(tree.Files); p.known == nil || p.held > mostHeld {
+		p.known, p.held = map[string][]File{}, len(tree.Files)
+	}
+	sums := map[string]string{"": sum}
+	for _, file := range tree.Files {
+		if file.Type == "tree" {
+			sums[file.Path+"/"] = file.Sum
+		}
+	}
+	// Then what is in one folder stands together, in the order in which git makes its sum.
+	slices.SortFunc(tree.Files, func(a, b File) int {
+		inA, nameA := a.place()
+		inB, nameB := b.place()
+		return cmp.Or(strings.Compare(inA, inB), strings.Compare(nameA, nameB))
+	})
+	for rest := tree.Files; len(rest) > 0; {
+		folder, _ := path.Split(rest[0].Path)
+		n := 0
+		for n < len(rest) && strings.HasPrefix(rest[n].Path, folder) && !strings.Contains(rest[n].Path[len(folder):], "/") {
+			rest[n].Path = rest[n].Path[len(folder):]
+			n++
+		}
+		if sum, ok := sums[folder]; ok && (sumOfFolder(rest[:n]) == sum || folder == "" && !tree.Truncated) {
+			p.known[sum] = rest[:n:n]
+		}
+		rest = rest[n:]
+	}
+}
+
+// sumOfFolder is the name that git gives to a folder: the SHA-1 of all names in it with their sums.
+func sumOfFolder(here []File) string {
+	var all []byte
+	for _, file := range here {
+		sum, err := hex.DecodeString(file.Sum)
+		if err != nil {
+			return ""
+		}
+		all = append(fmt.Appendf(all, "%s %s\x00", strings.TrimLeft(file.Mode, "0"), file.Path), sum...)
+	}
+	sum := sha1.Sum(append(fmt.Appendf(nil, "tree %d\x00", len(all)), all...))
+	return hex.EncodeToString(sum[:])
+}
+
+// walk goes through a folder as gal scan does.
+func (p *part) walk(ctx context.Context, here []File, under string) error {
 	for _, one := range inScan(here) {
 		if p.full() {
 			return nil
@@ -280,21 +386,12 @@ func (p *part) add(ctx context.Context, sum, under string) error {
 		if !counts(File{Type: "blob", Path: one.Path + "/x"}) {
 			continue
 		}
-		all, err := p.list(ctx, one.Sum, "?recursive=1")
+		in, err := p.names(ctx, one.Sum)
+		if err == nil {
+			err = p.walk(ctx, in, one.Path)
+		}
 		if err != nil {
 			return err
-		}
-		if all.Truncated {
-			if err := p.add(ctx, one.Sum, one.Path); err != nil {
-				return err
-			}
-			continue
-		}
-		for _, file := range inScan(all.Files) {
-			file.Path = path.Join(one.Path, file.Path)
-			if err := p.take(file); err != nil {
-				return err
-			}
 		}
 	}
 	return nil
@@ -305,7 +402,7 @@ func (p *part) full() bool { return len(p.files)-p.links > mostFiles }
 
 // take keeps a file, as long as gal scan would come to it.
 func (p *part) take(file File) error {
-	if p.full() || !counts(file) {
+	if !counts(file) {
 		return nil
 	}
 	if file.link() {
@@ -331,8 +428,9 @@ func (p *part) find(ctx context.Context, name string) (File, error) {
 			break
 		}
 		if i == len(folders)-1 {
-			here[at].Path = name
-			return here[at], nil
+			found := here[at]
+			found.Path = name
+			return found, nil
 		}
 		if here[at].Type != "tree" {
 			break
