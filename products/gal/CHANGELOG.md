@@ -2,7 +2,7 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
-## [0.3.0](https://github.com/gal-run/gal/releases/tag/v0.3.0) - 2026-12-23
+## [0.3.0](https://github.com/gal-run/gal/releases/tag/v0.3.0) - 2026-12-24
 
 `gal` now answers one question about what you write for your agents: does it arrive? It says what to do when it doesn't.
 
@@ -24,6 +24,7 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 - **Rules for a whole company.** `gal sign` makes one signed file with a number and a last day, and `gal join` takes it on a computer ([how](docs/company.md)). Its rules count in every project beside the project's own. They can refuse and ask, and never allow. When the signature, the day or the number is wrong, a person is asked about everything. The web app shows on which computers the newest ones count (`/v1/computers`). It rests on question [014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md) and on the paper on governance, Theorems 11 and 12.
 - **A longer `AGENTS.md` for Codex.** Codex cuts it after 32 KiB. The scan gives you the line that raises the limit in your project, and knows when it is there. With it, Codex sent the whole file in 27 of 27 public projects that it had cut.
 - **Skills that Codex knows by name only.** Since version 0.176, Codex doesn't tell its model what a skill is for. The scan says so and gives you the line that changes it. With a name that didn't say the task, Codex used a skill in 2 of 8 tries without its description, and in 8 of 8 with it ([question 024](../../research/agent-configuration/024-one-form-for-every-file/README.md)).
+- **Cursor and Windsurf** are known by their folders. Their makers call them Grok Build and Devin Desktop now, and `--for cursor` works as well as `--for grok-build`.
 - **`gal scan --for AGENT`** adds an agent that you may move to, and `--check` ends with exit code 1 when there is something to fix.
 - **Configurations API**: keeps one report for each project (`/v1/projects`). It asks for a token as soon as others can reach it.
 - **Enforcements API**: says for each rule, computer and agent whether it was seen to hold (`/v1/proofs`). A try counts for seven days, and only for the rules as they are now. Everything else is not known.
