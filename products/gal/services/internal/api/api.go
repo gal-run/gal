@@ -1,5 +1,5 @@
 // Package api is what the services of GAL share: who may ask, how they are answered, and the folder that things are kept in. No service has a database,
-// and none makes requests of its own.
+// and those that keep what is sent make no requests of their own.
 package api
 
 import (
@@ -39,6 +39,21 @@ var ValidID = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$`)
 
 // Team is the header in which the accounts API says whose request this is. Only who has the token can set it.
 const Team = "X-Gal-Team"
+
+// From is the header in which the repositories API says that it has read a report at GitHub. Only its own reports can be taken away again, so a report that a
+// computer has sent stays. The accounts API lets nobody else set it.
+const From = "X-Gal-From"
+
+// AtGitHub is what stands in From. Without it a computer has sent the report.
+const AtGitHub = "github"
+
+// Source reads From.
+func Source(r *http.Request) string {
+	if r.Header.Get(From) == AtGitHub {
+		return AtGitHub
+	}
+	return ""
+}
 
 // ValidTeam is an organization or a person of GitHub, by number: names can change, and somebody else can take an old one.
 var ValidTeam = regexp.MustCompile(`^[ou][0-9]{1,20}$`)

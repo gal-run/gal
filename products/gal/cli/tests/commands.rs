@@ -352,6 +352,89 @@ fn only_names_and_answers_are_sent() {
     assert!(!request.contains(dir.path().to_str().unwrap()), "the folder's place on the computer was sent");
 }
 
+/// A service that has only the names and sizes of a repository's files, and then the text of those that the scan asks for, says the same as a computer that has all.
+#[test]
+fn names_and_what_is_needed_give_the_same_report() {
+    let rules = "[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nowner = \"Dana\"\n\n[end]\n";
+    let pulls: &[(&str, &str)] = &[
+        ("CLAUDE.md", "@docs/a.md\n"),
+        ("docs/a.md", "@deep/b.md\n@gone.md\n"),
+        ("docs/deep/b.md", "@../../AGENTS.md\n"),
+        ("AGENTS.md", "Run the tests.\n"),
+        ("docs/other.md", "secret plans\n"),
+        ("src/main.rs", "fn main() {}\n"),
+        (".claude/skills/a/SKILL.md", SKILL),
+        (".claude/skills/a/run.py", "x = 1\n"),
+    ];
+    let ruled: &[(&str, &str)] = &[
+        ("AGENTS.md", "x\n"),
+        (".agents/rules.gal", rules),
+        (".mcp.json", "{\"mcpServers\": {\"a\": {\"command\": \"x\"}}}"),
+        (".codex/config.toml", "[features]\nomit_skill_descriptions = false\n"),
+    ];
+    let home = programs(&[]);
+    for (n, files) in [FAULTS, SMALL, pulls, ruled, ruled].into_iter().enumerate() {
+        let (all, bare) = (tree(&[]), tree(&[]));
+        let (all, bare) = (all.path().join("shop"), bare.path().join("shop"));
+        files.iter().for_each(|(name, text)| put(&all, name, text));
+        if n == 4 {
+            assert!(gal(&all, home.path(), &["apply"]).status.success());
+        }
+        let mut names: Vec<String> = Vec::new();
+        for file in gal_cli::walk::walk(&all, Default::default()).unwrap().files {
+            put(&bare, &file.path, &"\0".repeat(file.bytes as usize));
+            names.push(file.path);
+        }
+        let mut had: Vec<String> = Vec::new();
+        loop {
+            let needs: Vec<String> = serde_json::from_str(&out(&gal(&bare, home.path(), &["scan", "--needs"]))).unwrap();
+            let new: Vec<String> = needs.into_iter().filter(|p| !had.contains(p)).collect();
+            if new.is_empty() {
+                break;
+            }
+            new.iter().for_each(|p| put(&bare, p, &fs::read_to_string(all.join(p)).unwrap()));
+            had.extend(new);
+        }
+        for args in [&["scan", "--json"][..], &["send", "--show"]] {
+            let (one, other) = (gal(&all, home.path(), args), gal(&bare, home.path(), args));
+            assert!(out(&one).starts_with('{') && out(&one) == out(&other), "{n} {args:?}: {}\n{}", out(&one), out(&other));
+        }
+        // What isn't asked for is no agent's.
+        assert!(["docs/other.md", "src/main.rs", ".claude/skills/a/run.py", ".env", "server.pem", "README.md"].iter().all(|p| !had.contains(&p.to_string())), "{had:?}");
+        assert!(n != 2 || had.contains(&"docs/deep/b.md".to_string()), "{had:?}");
+    }
+    // Not one more than those: of a skill only its first page, and no file that is too large to be opened.
+    let shop = tree(pulls);
+    put(shop.path(), ".agents/skills/b/SKILL.md", SKILL);
+    put(shop.path(), ".agents/skills/b/run.py", "x = 1\n");
+    put(shop.path(), "docs/deep/b.md", &"x".repeat((1 << 20) + 1));
+    let needs: Vec<String> = serde_json::from_str(&out(&gal(shop.path(), home.path(), &["scan", "--needs"]))).unwrap();
+    assert_eq!(needs, [".agents/skills/b/SKILL.md", ".claude/skills/a/SKILL.md", "AGENTS.md", "CLAUDE.md", "docs/a.md"]);
+}
+
+/// With --show a person sees what would go out, and nothing does.
+#[test]
+fn what_would_be_sent_can_be_seen_first() {
+    let rules = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nowner = \"Dana\"\n\n[end]\n";
+    let dir = tree(&[("AGENTS.md", "x\n"), (".agents/rules.gal", rules)]);
+    let home = programs(&[]);
+    // Nothing listens there, so sending would fail.
+    let shown = gal(dir.path(), home.path(), &["send", "--show", "--to", "http://127.0.0.1:9"]);
+    assert!(shown.status.success() && err(&shown).is_empty(), "{}", err(&shown));
+    let lines: Vec<Value> = out(&shown).lines().map(|l| serde_json::from_str(l).unwrap()).collect();
+    let (to, got) = takes(2);
+    assert!(gal(dir.path(), home.path(), &["send", "--to", &to]).status.success());
+    assert_eq!(lines.len(), 2);
+    for (line, sent) in lines.iter().zip(got.join().unwrap()) {
+        assert!(sent.starts_with(&format!("PUT {} ", line["path"].as_str().unwrap())), "{sent}");
+        assert_eq!(line["body"], serde_json::from_str::<Value>(sent.split_once("\r\n\r\n").unwrap().1).unwrap());
+    }
+    // `.github` is a project too, but no service keeps something under a name with a dot in front.
+    put(dir.path(), ".github/AGENTS.md", "x\n");
+    let shown = out(&gal(&dir.path().join(".github"), home.path(), &["send", "--show"]));
+    assert!(shown.contains("\"path\":\"/v1/projects/_github\""), "{shown}");
+}
+
 /// Who decided goes to the governance API: each rule by what it is about, with its owner and its date as they are written.
 #[test]
 fn who_decided_is_sent_with_the_rules() {

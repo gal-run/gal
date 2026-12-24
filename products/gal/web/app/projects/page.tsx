@@ -1,8 +1,10 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Command } from '@/components/Command'
+import { Repositories } from '@/components/Repositories'
 import { Unavailable } from '@/components/Unavailable'
-import { day, getDecisionLines, getProjects, getProofLines } from '@/lib/api'
+import { getStatus } from '@/lib/account'
+import { day, getDecisionLines, getProjects, getProofLines, getRepositories } from '@/lib/api'
 
 export const metadata: Metadata = { title: 'Projects' }
 export const dynamic = 'force-dynamic'
@@ -12,18 +14,20 @@ function Count({ n, none = 'nothing' }: { n: number; none?: string }) {
 }
 
 export default async function Projects() {
-  const [projects, proofs, decisions] = await Promise.all([getProjects(), getProofLines(), getDecisionLines()])
+  const [projects, proofs, decisions, repositories, status] = await Promise.all([getProjects(), getProofLines(), getDecisionLines(), getRepositories(), getStatus()])
   // What holds and who decided stand beside each project, as far as those two services answer.
   const holds = new Map(proofs?.map((line) => [line.id, line]))
   const decided = new Map(decisions?.map((line) => [line.id, line]))
   return <>
     <h1>Projects</h1>
     <p className="muted">What you wrote for your coding agents. Does it arrive, does it hold, and who decided?</p>
+    {repositories && <Repositories found={repositories} team={status?.user?.team.name} sends={!!projects?.length} />}
     {!projects ? <Unavailable /> : projects.length === 0 ? <section className="card">
       <h2>Send your first project</h2>
       <p>In your project&apos;s folder, look at it first and then send it here.</p>
       <Command>gal scan</Command>
-      <Command>gal send</Command>
+      <Command>{status ? `gal send --to ${status.web}` : 'gal send'}</Command>
+      {status && <p>It needs <Link href="/team">a key of your team</Link> in <code>GAL_TOKEN</code>.</p>}
       <p className="muted">Only the names of files and the answers are sent. <Link href="/docs">How to start</Link></p>
     </section> : <div className="table">
       <table className="projects">

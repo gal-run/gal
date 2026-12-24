@@ -20,7 +20,7 @@ const report = `{"schema":2,"project":"shop","agents":[{"id":"claude-code","name
 
 func serve(t *testing.T, folder, token string) func(method, path, body, auth string) *httptest.ResponseRecorder {
 	t.Helper()
-	h, err := newHandler(Store{api.Folder(folder)}, Computers{api.Folder(filepath.Join(folder, "computers")), 7, time.Now}, token)
+	h, err := newHandler(Store{api.Folder(folder), &sync.Mutex{}}, Computers{api.Folder(filepath.Join(folder, "computers")), 7, time.Now}, token)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,7 +108,7 @@ func TestATokenIsAskedForEverywhereAProjectIsShown(t *testing.T) {
 }
 
 func TestAnotherSiteCannotUseABrowserHere(t *testing.T) {
-	h, _ := newHandler(Store{api.Folder(t.TempDir())}, Computers{}, "")
+	h, _ := newHandler(Store{api.Folder(t.TempDir()), &sync.Mutex{}}, Computers{}, "")
 	r := httptest.NewRequest("PUT", "http://127.0.0.1:8411/v1/projects/shop", strings.NewReader(report))
 	r.Header.Set("Sec-Fetch-Site", "cross-site")
 	w := httptest.NewRecorder()
@@ -190,5 +190,40 @@ func TestOnlyWhatIsListedIsServed(t *testing.T) {
 		if w := call(c.method, c.path, "", ""); w.Code != c.code {
 			t.Errorf("%s %s = %d, want %d", c.method, c.path, w.Code, c.code)
 		}
+	}
+}
+
+func TestOnlyWhatWasReadAtGitHubIsTakenAway(t *testing.T) {
+	h, err := newHandler(Store{api.Folder(t.TempDir()), &sync.Mutex{}}, Computers{}, "")
+	if err != nil {
+		t.Fatal(err)
+	}
+	ask := func(method, path, from string) int {
+		body := ""
+		if method == "PUT" {
+			body = report
+		}
+		r := httptest.NewRequest(method, "http://127.0.0.1"+path, strings.NewReader(body))
+		if from != "" {
+			r.Header.Set(api.From, from)
+		}
+		w := httptest.NewRecorder()
+		h.ServeHTTP(w, r)
+		return w.Code
+	}
+	for _, step := range []struct {
+		method, from string
+		want         int
+	}{
+		{"PUT", "github", 204}, {"DELETE", "", 405}, {"DELETE", "somebody", 405}, {"GET", "", 200}, {"DELETE", "github", 204}, {"GET", "", 404}, {"DELETE", "github", 204},
+		// A computer has sent it since then.
+		{"PUT", "github", 204}, {"PUT", "", 204}, {"DELETE", "github", 204}, {"GET", "", 200},
+	} {
+		if got := ask(step.method, "/v1/projects/shop", step.from); got != step.want {
+			t.Errorf("%s from %q = %d, want %d", step.method, step.from, got, step.want)
+		}
+	}
+	if got := ask("DELETE", "/v1/projects/@o42", "github"); got != 404 {
+		t.Errorf("a whole team = %d", got)
 	}
 }

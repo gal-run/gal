@@ -1,0 +1,656 @@
+package main
+
+import (
+	"cmp"
+	"context"
+	"crypto"
+	"crypto/rand"
+	"crypto/rsa"
+	"crypto/sha1"
+	"crypto/sha256"
+	"crypto/x509"
+	"encoding/base64"
+	"encoding/hex"
+	"encoding/json"
+	"encoding/pem"
+	"fmt"
+	"io"
+	"net/http"
+	"net/http/httptest"
+	"net/url"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"slices"
+	"strings"
+	"sync"
+	"sync/atomic"
+	"testing"
+	"time"
+
+	"github.com/gal-run/gal/products/gal/services/internal/api"
+	"github.com/gal-run/gal/products/gal/services/internal/github"
+)
+
+// repo is a repository of the stand-in for GitHub. A name that starts with @ is a link to its text.
+type repo struct {
+	id        int
+	name      string
+	pushed    string
+	branch    string // main, if it doesn't say another
+	archived  bool
+	truncated bool
+	files     map[string]string
+}
+
+// hub stands in for GitHub: one team with some repositories.
+type hub struct {
+	*httptest.Server
+	mu    sync.Mutex
+	key   *rsa.PublicKey
+	teams []map[string]any
+	repos []*repo
+	// broken is what a path that holds this text answers.
+	broken map[string]int
+	asked  []string
+	// slow lets the lists of so many repositories through. Then GitHub doesn't answer any more. Below zero it always does.
+	slow atomic.Int64
+}
+
+func sumOf(text string) string { sum := sha1.Sum([]byte(text)); return hex.EncodeToString(sum[:]) }
+
+func (h *hub) take() []string {
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	out := h.asked
+	h.asked = nil
+	return out
+}
+
+// isApp checks the word of the app as GitHub does.
+func (h *hub) isApp(word string) bool {
+	parts := strings.Split(strings.TrimPrefix(word, "Bearer "), ".")
+	if len(parts) != 3 {
+		return false
+	}
+	sum := sha256.Sum256([]byte(parts[0] + "." + parts[1]))
+	signed, _ := base64.RawURLEncoding.DecodeString(parts[2])
+	raw, _ := base64.RawURLEncoding.DecodeString(parts[1])
+	var claims struct {
+		Iat, Exp int64
+		Iss      string
+	}
+	json.Unmarshal(raw, &claims)
+	return rsa.VerifyPKCS1v15(h.key, crypto.SHA256, sum[:], signed) == nil && claims.Iss == "app" && claims.Exp-claims.Iat <= 600
+}
+
+func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
+	if strings.Contains(r.URL.Path, "/git/trees/") && h.slow.Add(-1) == -1 {
+		h.slow.Store(0)
+		<-r.Context().Done()
+		return
+	}
+	h.mu.Lock()
+	defer h.mu.Unlock()
+	path := strings.TrimPrefix(r.URL.Path, "/api/v3")
+	h.asked = append(h.asked, r.Method+" "+path)
+	for part, code := range h.broken {
+		if strings.Contains(path, part) {
+			if code == 429 {
+				w.Header().Set("Retry-After", "1200")
+			}
+			w.WriteHeader(code)
+			return
+		}
+	}
+	if strings.HasPrefix(path, "/app") {
+		if !h.isApp(r.Header.Get("Authorization")) {
+			w.WriteHeader(http.StatusUnauthorized)
+			return
+		}
+		switch {
+		case path == "/app":
+			fmt.Fprint(w, `{"html_url":"https://github.com/apps/gal"}`)
+		case path == "/app/installations":
+			json.NewEncoder(w).Encode(h.teams)
+		default:
+			var may struct{ Permissions map[string]string }
+			json.NewDecoder(r.Body).Decode(&may)
+			if len(may.Permissions) != 2 || may.Permissions["contents"] != "read" || may.Permissions["metadata"] != "read" {
+				w.WriteHeader(http.StatusUnprocessableEntity)
+				return
+			}
+			w.WriteHeader(http.StatusCreated)
+			fmt.Fprint(w, `{"token":"an hour"}`)
+		}
+		return
+	}
+	if r.Header.Get("Authorization") != "Bearer an hour" {
+		w.WriteHeader(http.StatusUnauthorized)
+		return
+	}
+	if path == "/installation/repositories" {
+		all := []map[string]any{}
+		for _, one := range h.repos {
+			all = append(all, map[string]any{"id": one.id, "name": one.name, "full_name": "acme/" + one.name, "default_branch": cmp.Or(one.branch, "main"), "pushed_at": one.pushed, "archived": one.archived})
+		}
+		json.NewEncoder(w).Encode(map[string]any{"total_count": len(all), "repositories": all})
+		return
+	}
+	for _, one := range h.repos {
+		rest, ok := strings.CutPrefix(path, "/repos/acme/"+one.name+"/git/")
+		if !ok {
+			continue
+		}
+		if rest == "trees/"+cmp.Or(one.branch, "main") {
+			if one.files == nil {
+				w.WriteHeader(http.StatusConflict)
+				return
+			}
+			files, all := []map[string]any{}, ""
+			for name, text := range one.files {
+				mode := "100644"
+				if link, isLink := strings.CutPrefix(name, "@"); isLink {
+					name, mode = link, "120000"
+				}
+				files = append(files, map[string]any{"path": name, "mode": mode, "type": "blob", "sha": sumOf(text), "size": len(text)})
+			}
+			slices.SortFunc(files, func(a, b map[string]any) int { return strings.Compare(a["path"].(string), b["path"].(string)) })
+			for _, file := range files {
+				all += fmt.Sprint(file)
+			}
+			json.NewEncoder(w).Encode(map[string]any{"sha": sumOf(all), "tree": files, "truncated": one.truncated})
+			return
+		}
+		for _, text := range one.files {
+			if rest == "blobs/"+sumOf(text) && strings.Contains(r.Header.Get("Accept"), "raw") {
+				io.WriteString(w, text)
+				return
+			}
+		}
+	}
+	w.WriteHeader(http.StatusNotFound)
+}
+
+// service is one of the other services: it remembers what it got.
+type service struct {
+	*httptest.Server
+	mu   sync.Mutex
+	got  []string
+	kept map[string]string
+	down bool
+}
+
+func (s *service) take() []string {
+	s.mu.Lock()
+	defer s.mu.Unlock()
+	out := s.got
+	s.got = nil
+	slices.Sort(out)
+	return out
+}
+
+func behind(t *testing.T) *service {
+	s := &service{kept: map[string]string{}}
+	s.Server = httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		s.mu.Lock()
+		defer s.mu.Unlock()
+		if r.Header.Get("Authorization") != "Bearer between us" || r.Header.Get(api.From) != api.AtGitHub || s.down {
+			w.WriteHeader(http.StatusInternalServerError)
+			return
+		}
+		body, _ := io.ReadAll(r.Body)
+		s.got = append(s.got, r.Method+" "+r.Header.Get(api.Team)+" "+r.URL.Path)
+		if s.kept[r.URL.Path] = string(body); r.Method == "DELETE" {
+			delete(s.kept, r.URL.Path)
+		}
+		w.WriteHeader(http.StatusNoContent)
+	}))
+	t.Cleanup(s.Close)
+	return s
+}
+
+type here struct {
+	t          *testing.T
+	hub        *hub
+	l          Looker
+	reports    *service
+	decisions  *service
+	now        *time.Time
+	next       map[string]time.Time
+	theInvited api.Invited
+}
+
+const rules = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nowner = \"Dana\"\n\n[end]\n"
+
+func start(t *testing.T) here {
+	program := os.Getenv("GAL_BIN")
+	if program == "" {
+		var err error
+		if program, err = filepath.Abs("../../cli/target/release/gal"); err != nil {
+			t.Fatal(err)
+		}
+	}
+	if _, err := exec.LookPath(program); err != nil {
+		t.Skip("gal isn't built: make build, or name it in GAL_BIN")
+	}
+	key, err := rsa.GenerateKey(rand.Reader, 2048)
+	if err != nil {
+		t.Fatal(err)
+	}
+	h := &hub{key: &key.PublicKey, broken: map[string]int{}, teams: []map[string]any{{"id": 5, "account": map[string]any{"id": 42, "login": "Acme", "type": "Organization"}}}}
+	h.Server = httptest.NewServer(http.HandlerFunc(h.serve))
+	t.Cleanup(h.Close)
+	h.slow.Store(-1)
+	now := time.Date(2026, 12, 24, 12, 0, 0, 0, time.UTC)
+	reports, decisions := behind(t), behind(t)
+	work := t.TempDir()
+	if err := os.Mkdir(filepath.Join(work, "home"), 0o700); err != nil {
+		t.Fatal(err)
+	}
+	l := Looker{
+		app:     App{github.Site{Address: h.URL, Client: h.Client()}, "app", key, func() time.Time { return now }},
+		program: program, work: work, token: "between us", client: http.DefaultClient, store: Store{api.Folder(t.TempDir())}, turn: time.Minute,
+	}
+	l.configurations, _ = url.Parse(reports.URL)
+	l.governance, _ = url.Parse(decisions.URL)
+	return here{t, h, l, reports, decisions, &now, map[string]time.Time{}, api.Invited{List: []string{"acme"}}}
+}
+
+// later is the next look that is due.
+func (h here) later() error {
+	*h.now = h.now.Add(time.Hour)
+	return h.l.round(context.Background(), h.theInvited, h.next)
+}
+
+func (h here) must() {
+	h.t.Helper()
+	if err := h.later(); err != nil {
+		h.t.Fatal(err)
+	}
+}
+
+func (h here) state() State {
+	h.t.Helper()
+	state, err := h.l.store.For("o42").read()
+	if err != nil {
+		h.t.Fatal(err)
+	}
+	return state
+}
+
+func same(t *testing.T, what string, got []string, want ...string) {
+	t.Helper()
+	if !slices.Equal(got, want) {
+		t.Errorf("%s:\n got %q\nwant %q", what, got, want)
+	}
+}
+
+func TestEachRepositoryIsAProjectOfItsTeam(t *testing.T) {
+	h := start(t)
+	h.hub.repos = []*repo{
+		{id: 1, name: "shop", pushed: "1", files: map[string]string{"CLAUDE.md": "Use pnpm.\n@docs/a.md\n", "docs/a.md": "x\n", "docs/plans.md": "our secret plans", "src/main.rs": "fn main() {}", ".agents/rules.gal": rules}},
+		{id: 2, name: "site", pushed: "1", files: map[string]string{"index.html": "x"}},
+		{id: 3, name: "new", pushed: "1"},
+		{id: 4, name: "old", pushed: "1", archived: true, files: map[string]string{"AGENTS.md": "x"}},
+		{id: 5, name: ".github", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}},
+	}
+	h.must()
+	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/_github", "PUT o42 /v1/projects/shop")
+	same(t, "decisions", h.decisions.take(), "PUT o42 /v1/decisions/shop")
+	if got := h.decisions.kept["/v1/decisions/shop"]; !strings.Contains(got, `"owner":"Dana"`) || !strings.Contains(got, `"computer":"GitHub"`) {
+		t.Error(got)
+	}
+	// Only the texts that gal needs were fetched, and none of them left.
+	asked := strings.Join(h.hub.take(), "\n")
+	for text, want := range map[string]bool{"our secret plans": false, "fn main() {}": false, "Use pnpm.\n@docs/a.md\n": true, "x\n": true, rules: true} {
+		if strings.Contains(asked, sumOf(text)) != want {
+			t.Errorf("fetched %q: %v", text, !want)
+		}
+	}
+	for _, body := range h.reports.kept {
+		if strings.Contains(body, "pnpm") || strings.Contains(body, h.l.work) {
+			t.Error(body)
+		}
+	}
+	// It is what gal says on a computer that has all files.
+	folder := filepath.Join(t.TempDir(), "shop")
+	for name, text := range h.hub.repos[0].files {
+		os.MkdirAll(filepath.Dir(filepath.Join(folder, name)), 0o700)
+		os.WriteFile(filepath.Join(folder, name), []byte(text), 0o600)
+	}
+	raw, err := h.l.gal(context.Background(), "send", "--show", folder)
+	line, _, _ := strings.Cut(string(raw), "\n")
+	if err != nil || !strings.Contains(line, h.reports.kept["/v1/projects/shop"]) {
+		t.Errorf("%v\n%s\n%s", err, line, h.reports.kept["/v1/projects/shop"])
+	}
+	if left, _ := os.ReadDir(h.l.work); len(left) != 1 {
+		t.Errorf("%d things are left in the work folder", len(left))
+	}
+
+	// Nothing has changed, so nothing is read or sent again.
+	h.must()
+	if asked := h.hub.take(); slices.ContainsFunc(asked, func(a string) bool { return strings.Contains(a, "/git/") }) || len(h.reports.take())+len(h.decisions.take()) > 0 {
+		t.Errorf("%q", asked)
+	}
+	// A push to another branch: the files are the same.
+	h.hub.repos[0].pushed = "2"
+	h.must()
+	if asked := strings.Join(h.hub.take(), "\n"); strings.Count(asked, "/git/trees/") != 1 || strings.Contains(asked, "/blobs/") || len(h.reports.take()) > 0 {
+		t.Error(asked)
+	}
+	// Another main branch, and another version of gal. Neither is a push.
+	h.hub.repos[0].branch = "next"
+	h.must()
+	if asked := strings.Join(h.hub.take(), "\n"); !strings.Contains(asked, "/git/trees/next") {
+		t.Error(asked)
+	}
+	state := h.state()
+	for id, known := range state.All {
+		known.Gal = "gal 0.1.0"
+		state.All[id] = known
+	}
+	h.l.store.For("o42").write(state)
+	h.must()
+	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/_github", "PUT o42 /v1/projects/shop")
+	h.decisions.take()
+	// Its rules are gone: the record must show that.
+	h.hub.repos[0].pushed = "3"
+	delete(h.hub.repos[0].files, ".agents/rules.gal")
+	h.must()
+	same(t, "decisions", h.decisions.take(), "PUT o42 /v1/decisions/shop")
+	if got := h.decisions.kept["/v1/decisions/shop"]; !strings.Contains(got, `"decisions":[]`) {
+		t.Error(got)
+	}
+	h.reports.take()
+
+	// Another name, no files for agents any more, and out of sight.
+	h.hub.repos[0].name, h.hub.repos[0].pushed = "store", "4"
+	h.hub.repos[4].pushed, h.hub.repos[4].files = "2", map[string]string{"x": "y"}
+	h.must()
+	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/_github", "DELETE o42 /v1/projects/shop", "PUT o42 /v1/projects/store")
+	h.hub.repos = h.hub.repos[1:]
+	h.must()
+	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/store")
+}
+
+func TestOnlyWhatIsInTheRepositoryCounts(t *testing.T) {
+	h := start(t)
+	// Beside the folder in which a repository is laid out: ../../outside.md.
+	outside := filepath.Join(h.l.work, "outside.md")
+	if err := os.WriteFile(outside, []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	h.hub.repos = []*repo{
+		{id: 1, name: "links", pushed: "1", files: map[string]string{"AGENTS.md": "Run the tests.\n", "@CLAUDE.md": "AGENTS.md", "skills/a/SKILL.md": "x", "@.claude/skills": "../skills", "@GEMINI.md": "docs/real.md", "docs/real.md": "real\n"}},
+		{id: 2, name: "bad", pushed: "1", files: map[string]string{"AGENTS.md": "x\n", "@CLAUDE.md": outside, "@GEMINI.md": "../../outside.md", "../up.md": "x", "/etc/top.md": "x", "node_modules/a/CLAUDE.md": "x\n", "a/b/c/d/e/f/g/h/i/CLAUDE.md": "x\n"}},
+	}
+	// As text it stays inside, but the folder that it goes through is a link, from which .. leads out.
+	h.hub.repos = append(h.hub.repos, &repo{id: 3, name: "through", pushed: "1", files: map[string]string{"AGENTS.md": "x\n", "a/f": "x", "@x/y/z/s": "../../../a", "x/y/CLAUDE.md": "inside\n", "@CLAUDE.md": "x/y/z/s/../../CLAUDE.md"}})
+	h.must()
+	if got := h.reports.kept["/v1/projects/through"]; !strings.Contains(got, `"name":"CLAUDE.md"`) {
+		t.Error("the link doesn't stand for the file that is in the repository", got)
+	}
+	// One file with two names is one: Claude Code gets it.
+	if got := h.reports.kept["/v1/projects/links"]; strings.Contains(got, "Claude Code doesn't get") || !strings.Contains(got, "GEMINI.md") {
+		t.Error(got)
+	}
+	if !strings.Contains(strings.Join(h.hub.take(), "\n"), sumOf("real\n")) {
+		t.Error("the file behind a link wasn't fetched")
+	}
+	if got := h.reports.kept["/v1/projects/bad"]; strings.Contains(got, `"name":"GEMINI.md"`) || strings.Contains(got, "CLAUDE.md\"") || !strings.Contains(got, `"name":"AGENTS.md"`) {
+		t.Error(got)
+	}
+	if _, err := os.Stat(filepath.Join(h.l.work, "up.md")); err == nil {
+		t.Error("a file was made outside")
+	}
+}
+
+func TestNoLinkLeadsOut(t *testing.T) {
+	h := start(t)
+	if err := os.WriteFile(filepath.Join(h.l.work, "outside.md"), []byte("x"), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	h.hub.repos = []*repo{{id: 1, name: "r", files: map[string]string{
+		"a/f": "x", "x/y/outside.md": "x", "x/y/z/f": "x", "@up": "../outside.md", "@far": "../../../../../../../../../../etc/hostname", "@top": "/etc/hostname", "@s": "nowhere",
+		// The folder a stands one step from the top, x/y/z/s three: .. through that link leads further out than it looks.
+		"@x/y/z/s": "../../../a", "@through": "x/y/z/s/../../outside.md", "@good": "a/f", "@folder": "x/y",
+	}}}
+	folder := filepath.Join(h.l.work, "r")
+	if err := os.Mkdir(folder, 0o700); err != nil {
+		t.Fatal(err)
+	}
+	root, err := os.OpenRoot(folder)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer root.Close()
+	one := Repository{ID: 1, Name: "r", Full: "acme/r", Branch: "main"}
+	tree, err := h.l.app.tree(context.Background(), "an hour", one)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, err := h.l.layOut(context.Background(), "an hour", one, root, tree.Files); err != nil {
+		t.Fatal(err)
+	}
+	var links []string
+	filepath.WalkDir(folder, func(path string, entry os.DirEntry, err error) error {
+		if err == nil && entry.Type()&os.ModeSymlink != 0 {
+			name, _ := filepath.Rel(folder, path)
+			real, err := filepath.EvalSymlinks(path)
+			to, _ := filepath.Rel(folder, real)
+			if err != nil || !filepath.IsLocal(to) {
+				t.Errorf("%s leads to %s: %v", name, real, err)
+			}
+			links = append(links, name+" -> "+to)
+		}
+		return err
+	})
+	same(t, "links", links, "folder -> x/y", "good -> a/f", "through -> x/y/outside.md", "x/y/z/s -> a")
+}
+
+func TestWhatFailsIsTriedAgain(t *testing.T) {
+	h := start(t)
+	files := map[string]string{"AGENTS.md": "x\n"}
+	h.hub.repos = []*repo{{id: 1, name: "a", pushed: "1", files: files}, {id: 2, name: "b", pushed: "1", files: files}, {id: 3, name: "large", pushed: "1", files: files, truncated: true}}
+	h.hub.broken["/repos/acme/b/"] = 500
+	h.must()
+	if state := h.state(); state.Waiting != 1 || len(state.All) != 2 || state.All["3"].Problem != errTooMany.Error() {
+		t.Errorf("%+v", state)
+	}
+	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/a")
+	clear(h.hub.broken)
+	h.reports.down = true
+	h.must()
+	if state := h.state(); state.Waiting != 1 {
+		t.Errorf("a report that didn't arrive counts: %+v", state)
+	}
+	h.reports.down = false
+	h.hub.take()
+	h.must()
+	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/b")
+	if asked := strings.Join(h.hub.take(), "\n"); strings.Contains(asked, "/large/") {
+		t.Error("what can't be read was asked for again, and nobody has changed it")
+	}
+
+	// GitHub wants no more questions: the others wait too, as long as it says.
+	for i := range 40 {
+		h.hub.repos = append(h.hub.repos, &repo{id: 10 + i, name: fmt.Sprintf("r%d", i), pushed: "1", files: files})
+	}
+	h.hub.broken["/git/trees/"] = 429
+	h.must()
+	if n := strings.Count(strings.Join(h.hub.take(), "\n"), "/git/trees/"); n > 3*atOnce {
+		t.Errorf("asked %d times", n)
+	}
+	if wait := h.next["o42"].Sub(*h.now); wait != 20*time.Minute {
+		t.Errorf("waits %v", wait)
+	}
+	clear(h.hub.broken)
+	*h.now = h.now.Add(19 * time.Minute)
+	h.l.round(context.Background(), h.theInvited, h.next)
+	if slices.ContainsFunc(h.hub.take(), func(a string) bool { return strings.Contains(a, "/repos/") }) {
+		t.Error("it didn't wait")
+	}
+	h.must()
+	if state := h.state(); state.Waiting != 0 || len(state.All) != 43 {
+		t.Errorf("%d waiting, %d known", state.Waiting, len(state.All))
+	}
+}
+
+func TestALargeTeamDoesntKeepTheOthersWaiting(t *testing.T) {
+	h := start(t)
+	for i := range 30 {
+		h.hub.repos = append(h.hub.repos, &repo{id: 10 + i, name: fmt.Sprintf("r%d", i), pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}})
+	}
+	h.l.turn = time.Second
+	h.hub.slow.Store(10)
+	h.must()
+	if state := h.state(); state.Waiting != 30-len(state.All) || len(state.All) == 0 || state.Waiting == 0 || h.next["o42"].After(*h.now) {
+		t.Fatalf("%d waiting, %d known, next look in %v", state.Waiting, len(state.All), h.next["o42"].Sub(*h.now))
+	}
+	// What was read stays, and the rest comes after it.
+	h.l.turn = time.Minute
+	h.hub.slow.Store(-1)
+	h.must()
+	if state := h.state(); state.Waiting != 0 || len(state.All) != 30 {
+		t.Errorf("%d waiting, %d known", state.Waiting, len(state.All))
+	}
+}
+
+func TestATeamThatTakesTheAppAwayIsForgotten(t *testing.T) {
+	h := start(t)
+	h.hub.repos = []*repo{{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n", ".agents/rules.gal": rules}}}
+	h.must()
+	h.reports.take()
+	h.decisions.take()
+	teams := h.hub.teams
+
+	// An error isn't an empty list, and another app knows nothing about it.
+	h.hub.broken["/app/installations"] = 500
+	if h.later() == nil || len(h.reports.take()) > 0 {
+		t.Error("an error took a team away")
+	}
+	clear(h.hub.broken)
+	h.hub.teams = []map[string]any{}
+	kept := h.l.app.ID
+	state := h.state()
+	state.App = "another"
+	h.l.store.For("o42").write(state)
+	h.must()
+	if len(h.reports.take()) > 0 {
+		t.Error("another app took a team away")
+	}
+	state.App = kept
+	h.l.store.For("o42").write(state)
+
+	// Who stops the app for a while keeps what is there, and nothing new is read.
+	h.hub.teams = []map[string]any{{"id": 5, "suspended_at": "2026-12-24T12:00:00Z", "account": teams[0]["account"]}}
+	h.hub.take()
+	h.must()
+	if asked := h.hub.take(); len(asked) != 1 || len(h.reports.take()) > 0 {
+		t.Errorf("%q", asked)
+	}
+	h.hub.teams = []map[string]any{}
+	h.reports.down = true
+	h.must()
+	if len(h.state().All) != 1 {
+		t.Error("it was forgotten before its reports were gone")
+	}
+	h.reports.down = false
+	h.decisions.take()
+	h.must()
+	same(t, "reports", h.reports.take(), "DELETE o42 /v1/projects/shop")
+	same(t, "decisions", h.decisions.take(), "DELETE o42 /v1/decisions/shop")
+	if h.state().App != "" {
+		t.Error("something is left")
+	}
+}
+
+func TestOnlyInvitedTeamsAreRead(t *testing.T) {
+	h := start(t)
+	h.hub.repos = []*repo{{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}}
+	for _, invited := range []api.Invited{{}, {List: []string{"other"}, Open: true}} {
+		h.theInvited = invited
+		h.must()
+	}
+	if asked := h.hub.take(); slices.ContainsFunc(asked, func(a string) bool { return strings.Contains(a, "access_tokens") }) || len(h.reports.take()) > 0 {
+		t.Errorf("%q", asked)
+	}
+	h.theInvited = api.Invited{Open: true}
+	h.must()
+	same(t, "reports", h.reports.take(), "PUT o42 /v1/projects/shop")
+	for kind, team := range map[string]string{"Organization": "o7", "User": "u7", "Enterprise": ""} {
+		var one Installation
+		one.Account.ID, one.Account.Type = 7, kind
+		if one.team() != team {
+			t.Errorf("%s: %s", kind, one.team())
+		}
+	}
+}
+
+func TestATeamSeesOnlyItsOwn(t *testing.T) {
+	h := start(t)
+	h.hub.repos = []*repo{{id: 1, name: "shop", pushed: "1", files: map[string]string{"AGENTS.md": "x\n"}}, {id: 2, name: "site", pushed: "1", files: map[string]string{"x": "y"}}, {id: 3, name: "large", pushed: "1", truncated: true, files: map[string]string{"x": "y"}}}
+	h.must()
+	page, err := h.l.app.connect(context.Background())
+	if err != nil || page != "https://github.com/apps/gal/installations/new" {
+		t.Errorf("%s %v", page, err)
+	}
+	var connect atomic.Value
+	connect.Store(page)
+	handler := newHandler("between us", h.l.store, &connect)
+	ask := func(team, word string) (Answer, int) {
+		r := httptest.NewRequest("GET", "/v1/repositories", nil)
+		r.Header.Set("Authorization", "Bearer "+word)
+		r.Header.Set(api.Team, team)
+		w := httptest.NewRecorder()
+		handler.ServeHTTP(w, r)
+		var a Answer
+		json.Unmarshal(w.Body.Bytes(), &a)
+		return a, w.Code
+	}
+	if a, code := ask("o42", "between us"); code != 200 || !a.Connected || a.Account != "Acme" || a.Found != 3 || a.WithFiles != 1 || a.Waiting != 0 || a.ReadAt.IsZero() || len(a.Problems) != 1 || a.Problems[0].Name != "large" || a.Connect != page {
+		t.Errorf("%d %+v", code, a)
+	}
+	if a, code := ask("o43", "between us"); code != 200 || a.Connected || a.Account != "" || a.Found != 0 || len(a.Problems) != 0 {
+		t.Errorf("%d %+v", code, a)
+	}
+	if _, code := ask("o42", "x"); code != 401 {
+		t.Error(code)
+	}
+}
+
+func TestTheKeyIsRead(t *testing.T) {
+	key, _ := rsa.GenerateKey(rand.Reader, 2048)
+	second, _ := x509.MarshalPKCS8PrivateKey(key)
+	for kind, raw := range map[string][]byte{"RSA PRIVATE KEY": x509.MarshalPKCS1PrivateKey(key), "PRIVATE KEY": second} {
+		if got, err := readKey(pem.EncodeToMemory(&pem.Block{Type: kind, Bytes: raw})); err != nil || !got.Equal(key) {
+			t.Errorf("%s: %v", kind, err)
+		}
+	}
+	for _, bad := range []string{"", "x", string(pem.EncodeToMemory(&pem.Block{Type: "RSA PRIVATE KEY", Bytes: []byte("x")}))} {
+		if _, err := readKey([]byte(bad)); err == nil {
+			t.Errorf("%q is a key", bad)
+		}
+	}
+	file := filepath.Join(t.TempDir(), "key.pem")
+	os.WriteFile(file, pem.EncodeToMemory(&pem.Block{Type: "PRIVATE KEY", Bytes: second}), 0o600)
+	all := map[string]string{"GITHUB_CLIENT_ID": "app", "GITHUB_PRIVATE_KEY_FILE": file, "GAL_TOKEN": "x", "GAL_DATA": t.TempDir()}
+	for without := range all {
+		_, _, _, err := settings(func(name string) string {
+			if name == without {
+				return ""
+			}
+			return all[name]
+		})
+		if without == "GAL_DATA" {
+			continue
+		}
+		if err == nil || !strings.Contains(err.Error(), without) {
+			t.Errorf("without %s: %v", without, err)
+		}
+	}
+	if l, address, _, err := settings(func(name string) string { return all[name] }); err != nil || address != "127.0.0.1:8415" || l.app.Address != "https://github.com" || l.program != "gal" {
+		t.Errorf("%s %v", address, err)
+	}
+}

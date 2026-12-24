@@ -11,6 +11,7 @@ import (
 	"os"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
@@ -47,7 +48,9 @@ type Fix struct {
 type Project struct {
 	ID     string    `json:"id"`
 	SentAt time.Time `json:"sent_at"`
-	Report Report    `json:"report"`
+	// From is github when the repositories API has read it there, and empty when a computer has sent it.
+	From   string `json:"from"`
+	Report Report `json:"report"`
 }
 
 // Summary is one line of the list.
@@ -80,16 +83,20 @@ func (r Report) check() error {
 
 // Store keeps one file for each project. Its first line is the project's line in the list, and the second the whole project, so the list reads only a few
 // hundred bytes of each file. Question 016 measured why: with whole files, 16 people who opened the list of 1,000 projects at once waited 373 ms.
-type Store struct{ folder api.Folder }
+type Store struct {
+	folder api.Folder
+	// writing lets one change wait for another, so that a report which has just come isn't taken for the one before.
+	writing *sync.Mutex
+}
 
 // open makes the folder, and takes away what a stop in the middle of a write left there.
 func open(folder string) (Store, error) {
 	kept, err := api.Open(folder)
-	return Store{kept}, err
+	return Store{kept, &sync.Mutex{}}, err
 }
 
 // For is what one team keeps.
-func (s Store) For(team string) Store { return Store{s.folder.For(team)} }
+func (s Store) For(team string) Store { return Store{s.folder.For(team), s.writing} }
 
 func (s Store) path(id string) string { return s.folder.Path(id + ".json") }
 
@@ -161,7 +168,7 @@ func (s Store) put(w http.ResponseWriter, r *http.Request) {
 		api.Send(w, http.StatusBadRequest, api.Problem{Error: "a project's name has letters, digits, - _ and ."})
 		return
 	}
-	p := Project{ID: id, SentAt: time.Now().UTC().Truncate(time.Second)}
+	p := Project{ID: id, SentAt: time.Now().UTC().Truncate(time.Second), From: api.Source(r)}
 	if err := api.Read(w, r, &p.Report); err != nil {
 		api.Send(w, http.StatusBadRequest, api.Problem{Error: "this isn't a report of gal scan: " + err.Error()})
 		return
@@ -170,7 +177,34 @@ func (s Store) put(w http.ResponseWriter, r *http.Request) {
 		api.Send(w, http.StatusBadRequest, api.Problem{Error: err.Error()})
 		return
 	}
+	s.writing.Lock()
+	defer s.writing.Unlock()
 	if err := s.keep(p); err != nil {
+		api.Fail(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// remove takes a report away that was read at GitHub. One that a computer has sent since then stays.
+func (s Store) remove(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	if api.Source(r) == "" {
+		http.Error(w, "only what was read at GitHub can be taken away, by the service that read it", http.StatusMethodNotAllowed)
+		return
+	}
+	if !api.ValidID.MatchString(id) {
+		http.NotFound(w, r)
+		return
+	}
+	s.writing.Lock()
+	defer s.writing.Unlock()
+	var p Project
+	err := s.line(id, true, &p)
+	if err == nil && p.From == api.Source(r) {
+		err = os.Remove(s.path(id))
+	}
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		api.Fail(w, err)
 		return
 	}

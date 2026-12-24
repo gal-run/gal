@@ -79,6 +79,14 @@ Guidance is what the model gets, controls are what happens to its answers, and q
 - Values of variables stay out, and so does a text that looks like a key. A session can hold other private things. Look at it before you give it to anyone.
 - What the model gets next is worked out from all of this. `gal ask --show "…"` prints it for a request.
 
+## Which files it opens
+
+```
+gal scan --needs
+```
+
+It prints their names as JSON. Whoever has only these files, and the names and sizes of all others, gets the same report. So a service can look at a repository [without fetching its code](team.md#connect-your-repositories). A file can pull in another one, as `@docs/style.md` does in `CLAUDE.md`. Fetch what is named, and ask again until nothing is new.
+
 ## In a pipeline
 
 ```

@@ -40,6 +40,7 @@ Does it arrive?                   Claude Code    Codex
 | [`services/enforcements-api/`](services/enforcements-api/) | which rules hold, on every computer (Go) |
 | [`services/governance-api/`](services/governance-api/) | who decided each rule, until when, and what changed (Go) |
 | [`services/accounts-api/`](services/accounts-api/) | signs people in with GitHub, and gives each team only its own (Go) |
+| [`services/repositories-api/`](services/repositories-api/) | reads the files for agents in the repositories that a team connects at GitHub (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
 | [`docs/`](docs/) | how to use all of it |
 

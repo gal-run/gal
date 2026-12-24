@@ -51,6 +51,7 @@ type Entry struct {
 
 type kept struct {
 	SentAt time.Time `json:"sent_at"`
+	From   string    `json:"from"`
 	Report Report    `json:"report"`
 	Record []Entry   `json:"record"`
 }
@@ -337,13 +338,37 @@ func (s service) put(w http.ResponseWriter, r *http.Request) {
 		api.Fail(w, err)
 		return
 	}
-	k := kept{SentAt: s.now().UTC().Truncate(time.Second), Report: report}
+	k := kept{SentAt: s.now().UTC().Truncate(time.Second), From: api.Source(r), Report: report}
 	k.Record = changes(before.Record, before.Report.Decisions, report.Decisions, report.Computer, k.SentAt)
 	raw, err := json.Marshal(k)
 	if err == nil {
 		err = s.folder.Write(s.folder.Path(id+".json"), raw)
 	}
 	if err != nil {
+		api.Fail(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+// remove takes away what was read at GitHub, with its record, when the repository isn't to be seen any more. What a computer has sent stays.
+func (s service) remove(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	if api.Source(r) == "" {
+		http.Error(w, "only what was read at GitHub can be taken away, by the service that read it", http.StatusMethodNotAllowed)
+		return
+	}
+	if !api.ValidID.MatchString(id) {
+		http.NotFound(w, r)
+		return
+	}
+	s.writing.Lock()
+	defer s.writing.Unlock()
+	k, err := s.read(id)
+	if err == nil && k.From == api.Source(r) {
+		err = os.Remove(s.folder.Path(id + ".json"))
+	}
+	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		api.Fail(w, err)
 		return
 	}
@@ -358,6 +383,7 @@ func newHandler(s service, token string) http.Handler {
 	mux.Handle("GET /v1/decisions", api.Allowed(token, s, service.list))
 	mux.Handle("GET /v1/decisions/{id}", api.Allowed(token, s, service.get))
 	mux.Handle("PUT /v1/decisions/{id}", api.Allowed(token, s, service.put))
+	mux.Handle("DELETE /v1/decisions/{id}", api.Allowed(token, s, service.remove))
 	return mux
 }
 

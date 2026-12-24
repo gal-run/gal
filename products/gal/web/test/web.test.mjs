@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
+import { createHash, generateKeyPairSync } from 'node:crypto'
 import { createServer as createHttp, get } from 'node:http'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
@@ -11,6 +11,7 @@ import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const WEB = fileURLToPath(new URL('..', import.meta.url))
+const GAL = process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`
 const [running, servers] = [[], []]
 
 const freePort = () => new Promise((resolve) => {
@@ -129,7 +130,7 @@ test('what gal send brings is what the pages show', async () => {
   mkdirSync(join(folder, '.agents'), { recursive: true })
   const rules = '[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\nowner = "Dana"\nuntil = "2999-01-31"\n\n[end]\n'
   writeFileSync(join(folder, '.agents/rules.gal'), rules)
-  const gal = () => execFileSync(process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`, ['send'], { cwd: folder, encoding: 'utf8',
+  const gal = () => execFileSync(GAL, ['send'], { cwd: folder, encoding: 'utf8',
     env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: 'tower', GAL_URL: service, GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance } })
   assert.match(gal(), /Nobody has tried these rules here yet/)
   let html = await page(`${app}/projects/sent`)
@@ -150,7 +151,7 @@ test('a computer says which number of the company\'s rules it has', async () => 
   assert.match(await page(`${app}/computers`), /<code>gal join ADDRESS --key KEY<\/code>/)
   const [home, desk] = [mkdtempSync(join(tmpdir(), 'gal-home-')), mkdtempSync(join(tmpdir(), 'gal-desk-'))]
   mkdirSync(join(home, '.claude'))
-  const gal = (computer, ...args) => execFileSync(process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`, args, { cwd: desk, encoding: 'utf8',
+  const gal = (computer, ...args) => execFileSync(GAL, args, { cwd: desk, encoding: 'utf8',
     env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: computer, GAL_URL: service, GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance } })
   const rules = (word) => writeFileSync(join(desk, 'rules.gal'), `[[control]]\non = { effect = "read", target = "${word}/*" }\ndecide = "deny"\n\n[end]\n`)
   rules('secrets')
@@ -239,8 +240,8 @@ test('a name is shown as it is written', () => {
   assert.doesNotMatch(readFileSync(join(WEB, 'app/globals.css'), 'utf8'), /text-transform/)
 })
 
-/** What stands in for GitHub: who says yes next, and in which organizations they are. */
-async function gitHub(people) {
+/** What stands in for GitHub: who says yes next, in which organizations they are, and what each path of the app answers. */
+async function gitHub(people, connected = {}) {
   let next, sums = {}
   const says = (response, body, code = 200) => { response.writeHead(code, { 'Content-Type': 'application/json' }); response.end(JSON.stringify(body)) }
   const server = createHttp((request, response) => {
@@ -263,7 +264,9 @@ async function gitHub(people) {
     if (request.method === 'DELETE') { response.writeHead(204); return response.end() }
     if (at.pathname === '/api/v3/user') return says(response, who.user)
     if (at.pathname === '/api/v3/user/memberships/orgs') return says(response, who.teams)
-    says(response, {}, 404)
+    const path = at.pathname.replace('/api/v3', '')
+    if (path.includes('/git/blobs/')) return response.end(connected[path])
+    says(response, connected[path] ?? {}, path in connected ? 200 : 404)
   })
   await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
   servers.push(server)
@@ -307,12 +310,20 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
     dana: { user: { id: 7, login: 'dana' }, teams: [org(42, 'Nordwind', 'admin'), org(43, 'Shop', 'member')] },
     noa: { user: { id: 8, login: 'noa' }, teams: [org(43, 'Shop', 'admin')] },
     eve: { user: { id: 9, login: 'eve' }, teams: [] },
+  }, {
+    '/app': { html_url: 'https://github.example/apps/gal' },
+    '/app/installations': [{ id: 5, account: { id: 42, login: 'Nordwind', type: 'Organization' } }],
+    '/app/installations/5/access_tokens': { token: 'an hour' },
+    '/installation/repositories': { repositories: ['from-github', 'empty', 'huge'].map((name, i) => ({ id: i + 1, name, full_name: `Nordwind/${name}`, default_branch: 'main', pushed_at: '2026-12-24T12:00:00Z', archived: false })) },
+    '/repos/Nordwind/from-github/git/trees/main': { sha: 'a', tree: [{ path: 'AGENTS.md', mode: '100644', type: 'blob', sha: 'b', size: 14 }, { path: 'src/plans.md', mode: '100644', type: 'blob', sha: 'c', size: 9 }], truncated: false },
+    '/repos/Nordwind/from-github/git/blobs/b': 'Use the tests\n',
+    '/repos/Nordwind/huge/git/trees/main': { sha: 'd', tree: [], truncated: true },
   })
-  const [word, port, webPort] = ['between-us', await freePort(), await freePort()]
+  const [word, port, webPort, found] = ['between-us', await freePort(), await freePort(), await freePort()]
   const [accounts, web_] = [`http://127.0.0.1:${port}`, `http://127.0.0.1:${webPort}`]
   const [c, e, g] = await Promise.all(['configurations-api', 'enforcements-api', 'governance-api'].map((name) => api(name, { GAL_TOKEN: word })))
   await start(`${WEB}../services/bin/accounts-api`, [], { env: { GAL_ADDR: `127.0.0.1:${port}`, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), GAL_TOKEN: word, GAL_WEB: web_, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app',
-    GITHUB_CLIENT_SECRET: 's', GAL_SIGNIN_ALLOWLIST: 'nordwind, shop', GAL_CONFIGURATIONS_URL: c, GAL_ENFORCEMENTS_URL: e, GAL_GOVERNANCE_URL: g } }, `${accounts}/healthz`)
+    GITHUB_CLIENT_SECRET: 's', GAL_SIGNIN_ALLOWLIST: 'nordwind, shop', GAL_CONFIGURATIONS_URL: c, GAL_ENFORCEMENTS_URL: e, GAL_GOVERNANCE_URL: g, GAL_REPOSITORIES_URL: `http://127.0.0.1:${found}` } }, `${accounts}/healthz`)
   // The word between the services must not help a visitor, even if the web app has it.
   await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(webPort)],
     { cwd: WEB, env: { GAL_ACCOUNTS_URL: accounts, GAL_API_URL: c, GAL_TOKEN: word, NEXT_TELEMETRY_DISABLED: '1', GAL_TERMS_URL: 'https://gal.run/terms', GAL_PRIVACY_URL: 'https://gal.run/privacy' } }, `${web_}/logo.svg`)
@@ -345,11 +356,27 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   assert.match(made.html, /nightly &lt;1&gt;/)
   assert.ok(!(await dana.go(`${web_}/team`)).html.includes(key), 'the key is shown once')
 
+  // Without the repositories API nothing is said about GitHub. With it, what the team has connected is there, and nobody sent anything.
+  assert.doesNotMatch((await dana.go(`${web_}/projects`)).html, /at GitHub|Connect GitHub/)
+  const app_ = join(mkdtempSync(join(tmpdir(), 'gal-key-')), 'app.pem')
+  writeFileSync(app_, generateKeyPairSync('rsa', { modulusLength: 2048 }).privateKey.export({ type: 'pkcs1', format: 'pem' }))
+  await start(`${WEB}../services/bin/repositories-api`, [], { env: { GAL_ADDR: `127.0.0.1:${found}`, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), GAL_TOKEN: word, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app', GITHUB_PRIVATE_KEY_FILE: app_,
+    GAL_SIGNIN_ALLOWLIST: 'nordwind, shop', GAL_CONFIGURATIONS_URL: c, GAL_GOVERNANCE_URL: g, GAL_BIN: GAL } }, `http://127.0.0.1:${found}/healthz`)
+  let projects = ''
+  for (let i = 0; i < 100 && !/Read (just now|\d)/.test(projects); i++) {
+    await new Promise((resolve) => setTimeout(resolve, 100))
+    projects = (await dana.go(`${web_}/projects`)).html
+  }
+  assert.match(projects, /<strong>3 repositories<\/strong> of Nordwind at GitHub, 1 with files for agents\. Read/)
+  assert.match(projects, /<a href="https:\/\/github\.example\/apps\/gal\/installations\/new">Choose repositories<\/a>/)
+  assert.match(projects, /<strong>huge<\/strong>: it has more files than GitHub lists at once/)
+  assert.match((await dana.go(`${web_}/projects/from-github`)).html, /AGENTS\.md/)
+
   // `gal send` needs only the address of the web app and the key.
   const [home, folder] = [mkdtempSync(join(tmpdir(), 'gal-home-')), join(mkdtempSync(join(tmpdir(), 'gal-shop-')), 'secret-shop')]
   mkdirSync(join(folder, '.agents'), { recursive: true })
   writeFileSync(join(folder, '.agents/rules.gal'), '[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\nowner = "Dana"\nuntil = "2999-01-31"\n\n[end]\n')
-  const gal = (token) => execFileSync(process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`, ['send', '--to', web_], { cwd: folder, encoding: 'utf8', stdio: 'pipe', env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: 'tower', GAL_TOKEN: token } })
+  const gal = (token) => execFileSync(GAL, ['send', '--to', web_], { cwd: folder, encoding: 'utf8', stdio: 'pipe', env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: 'tower', GAL_TOKEN: token } })
   gal(key)
   for (const token of ['', word, `${key}x`, key.replace('o42', 'o43')]) assert.throws(() => gal(token), undefined, token)
   assert.match((await dana.go(`${web_}/projects`)).html, /secret-shop/)
@@ -359,7 +386,9 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   github.is('noa')
   const noa = browser()
   assert.match((await noa.go(`${web_}/auth/github`)).html, /<strong>Shop<\/strong>/)
-  for (const path of ['/projects', '/computers', '/team']) assert.doesNotMatch((await noa.go(web_ + path)).html, /secret-shop|nightly|Nordwind/)
+  for (const path of ['/projects', '/computers', '/team']) assert.doesNotMatch((await noa.go(web_ + path)).html, /secret-shop|nightly|Nordwind|from-github/)
+  assert.ok((await noa.go(`${web_}/projects`)).html.includes(`gal send --to ${web_}<`))
+  assert.match((await noa.go(`${web_}/projects`)).html, /Connect GitHub<\/h2><p>Choose the repositories of <strong>Shop<\/strong>.*href="https:\/\/github\.example\/apps\/gal\/installations\/new".*Install GitHub App/)
   assert.equal((await noa.go(`${web_}/projects/secret-shop`)).status, 404)
   // Dana is in Shop too, but owns nothing there.
   const shop = await dana.press(`${web_}/team`, 'Go</button>', { team: 'o43' })
@@ -367,6 +396,11 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   const team = (await dana.go(`${web_}/team`)).html
   assert.match(team, /Only an owner of Shop can make a key/)
   assert.doesNotMatch(team, /Make it/)
+
+  // A team that sends its projects gets only a line about GitHub.
+  const second = await noa.press(`${web_}/team`, 'Make it', { name: 'one' })
+  gal(second.html.match(/gal_o43_[A-Za-z0-9_-]{43}/)[0])
+  assert.match((await noa.go(`${web_}/projects`)).html, /installations\/new">Connect GitHub<\/a>, and each repository.*secret-shop/s)
 
   // Eve isn't invited, and the page says so.
   github.is('eve')

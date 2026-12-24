@@ -129,6 +129,7 @@ const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shr
 /// These change the last one.
 const CHANGE_LAST: &[&str] = &["cp", "install", "rsync"];
 const GIT_CHANGES: &[&str] = &["checkout", "restore", "rm", "mv", "clean"];
+const GIT_FOLDERS: &[&str] = &["clone", "worktree", "submodule", "subtree"];
 const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--attr-source", "--super-prefix", "--shallow-file"];
 const GIT_FLAGS: &[&str] = &[
     "-p", "-P", "--paginate", "--no-pager", "--bare", "--no-replace-objects", "--no-optional-locks", "--no-lazy-fetch", "--no-advice", "--literal-pathspecs", "--glob-pathspecs", "--noglob-pathspecs", "--icase-pathspecs", "-h", "--help", "-v", "--version",
@@ -447,6 +448,7 @@ impl Single {
         let mut out = self.into.clone();
         let free: Vec<String> = self.free().map(String::from).collect();
         let last = CHANGE_LAST.contains(&self.head());
+        let into = last || ["mv", "ln"].contains(&self.head());
         let to_folder = last && self.flag(&['t'], &["target-directory"]);
         match self.head() {
             // What stands in a patch, nobody reads here.
@@ -456,11 +458,12 @@ impl Single {
                 out.extend(self.words[self.git().unwrap_or_default() + 1..].iter().filter(|w| !w.starts_with('-')).cloned());
                 out.extend((self.git_does() == "clean" || self.git_drops()).then(|| ".".into()));
             }
-            // Both make a folder with files in it. `git clone` names it after the repository if nobody says how.
-            _ if ["clone", "worktree"].contains(&self.git_does()) => {
-                let named: Vec<&String> = self.words[self.git().unwrap_or_default() + 1..].iter().filter(|w| !w.starts_with('-')).collect();
-                out.extend(named.iter().skip(1).map(|w| w.to_string()));
-                out.extend(named.first().filter(|_| self.git_does() == "clone").and_then(|from| from.trim_end_matches('/').rsplit(['/', ':']).next()).map(|name| name.trim_end_matches(".git").into()));
+            // They make a folder with files in it, called as somebody says or as the repository. Any word may be the one: which belong to an option, git knows.
+            _ if GIT_FOLDERS.contains(&self.git_does()) || (self.head() == "gh" && self.words.iter().any(|w| w == "clone")) => {
+                for word in self.words[1..].iter().map(|w| w.strip_prefix("--prefix=").unwrap_or(w)).filter(|w| !w.starts_with('-')) {
+                    let from = word.trim_end_matches('/').trim_end_matches("/.git");
+                    out.extend([word.to_string(), from.rsplit(['/', ':']).next().unwrap_or(from).trim_end_matches(".git").to_string()]);
+                }
             }
             "dd" => out.extend(free.iter().filter_map(|w| w.strip_prefix("of=").or(w.split('=').next().filter(|n| n.contains('$')).map(|_| UNKNOWN))).map(String::from)),
             "uniq" | "xxd" if free.len() > 1 => out.extend(free.last().cloned()),
@@ -481,9 +484,9 @@ impl Single {
             _ if last => out.extend(free.last().cloned()),
             _ => {}
         }
-        // `cp -tFOLDER a`
-        out.extend(self.words.iter().filter(|_| last).filter_map(|w| value(w, "t")).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.into()));
-        if last || ["mv", "ln"].contains(&self.head()) {
+        if into {
+            // `cp -tFOLDER a`
+            out.extend(self.words.iter().filter_map(|w| value(w, "t")).map(|(_, rest)| rest).filter(|w| !w.is_empty()).map(String::from));
             // Into a folder, each file keeps its name.
             let folders = self.words.iter().filter_map(|w| w.split_once('=')).filter(|(n, _)| n.len() > 3 && "--target-directory".starts_with(n)).map(|(_, to)| to).chain(if to_folder { free.first() } else { None }.map(String::as_str)).chain(free.last().map(String::as_str));
             let any = free.iter().filter(|_| self.may_have_option()).map(String::as_str);

@@ -35,6 +35,9 @@ export interface Decision { rule: string; verdict: 'deny' | 'ask' | 'allow' | 'p
 export interface Standing extends Decision { state: 'in force' | 'ends soon' | 'ended' | 'no owner'; today: Decision['verdict'] }
 export interface Change { at: string; from: string; rule: string; before: Decision | null; after: Decision | null; looser: boolean }
 export interface Decisions { decisions: Standing[]; record: Change[]; sealed: boolean }
+/** What a team has connected at GitHub. `connect` is the page there where somebody does it, or chooses the repositories again. */
+export interface Repositories { connect: string; connected: boolean; account: string; found: number; with_files: number; waiting: number; read_at: string; problems: { name: string; why: string }[] }
+
 export interface DecisionLine { id: string; no_owner: number; ended: number; ends_soon: number }
 
 const SERVICES = { configurations: ['GAL_API_URL', 8411], enforcements: ['GAL_ENFORCEMENTS_URL', 8412], governance: ['GAL_GOVERNANCE_URL', 8413] } as const
@@ -80,5 +83,8 @@ export const getProofs = (id: string) => read<Proofs>(`/v1/proofs/${encodeURICom
 export const getProofLines = async () => list(await read<ProofLine[]>('/v1/proofs', 'enforcements'))
 export const getDecisions = (id: string) => read<Decisions>(`/v1/decisions/${encodeURIComponent(id)}`, 'governance')
 export const getDecisionLines = async () => list(await read<DecisionLine[]>('/v1/decisions', 'governance'))
+
+/** What was found at GitHub. Only a team can have connected something, so without a sign-in there is nothing to ask for. */
+export const getRepositories = async () => (accounts() ? list(await signedIn<Repositories>('/v1/repositories')) : null)
 
 export const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

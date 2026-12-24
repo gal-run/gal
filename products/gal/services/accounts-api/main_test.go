@@ -4,7 +4,9 @@ import (
 	"crypto/sha256"
 	"encoding/base64"
 	"encoding/json"
+	"errors"
 	"io"
+	"io/fs"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -16,6 +18,7 @@ import (
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
+	"github.com/gal-run/gal/products/gal/services/internal/github"
 )
 
 const webApp = "https://gal.example.com"
@@ -104,20 +107,20 @@ type here struct {
 	now     *time.Time
 }
 
-func start(t *testing.T, invited Invited) here {
-	github, now := gitHub(t), time.Date(2026, 12, 24, 12, 0, 0, 0, time.UTC)
+func start(t *testing.T, invited api.Invited) here {
+	site, now := gitHub(t), time.Date(2026, 12, 24, 12, 0, 0, 0, time.UTC)
 	folder := api.Folder(t.TempDir())
 	a := accounts{
-		github:  GitHub{"app", "the secret", github.URL, webApp + "/auth/github/callback", github.Client()},
-		people:  People{api.Folder(folder.Path("sessions")), api.Folder(folder.Path("keys")), 8 * time.Hour, func() time.Time { return now }},
+		github:  GitHub{github.Site{Address: site.URL, Client: site.Client()}, "app", "the secret", webApp + "/auth/github/callback"},
+		people:  People{api.Folder(folder.Path("sessions")), api.Folder(folder.Path("keys")), 8 * time.Hour, func() time.Time { return now }, &sync.Mutex{}},
 		invited: invited, web: webApp, token: "between us",
 	}
-	a.configurations, a.enforcements, a.governance = behind(t), behind(t), behind(t)
+	a.configurations, a.enforcements, a.governance, a.repositories = behind(t), behind(t), behind(t), behind(t)
 	handler, err := newHandler(a)
 	if err != nil {
 		t.Fatal(err)
 	}
-	return here{t, a, github, handler, &now}
+	return here{t, a, site, handler, &now}
 }
 
 // ask is one request of a browser. with is its cookies, headers, or both.
@@ -176,7 +179,7 @@ func (h here) status(cookies []*http.Cookie) (user struct {
 }
 
 var (
-	open = Invited{open: true}
+	open = api.Invited{Open: true}
 	dana = account{7, "Dana"}
 	acme = in(42, "Acme", "admin", "active")
 )
@@ -272,8 +275,8 @@ func TestOnlyWhoIsInvitedComesIn(t *testing.T) {
 			t.Fatal(err)
 		}
 		h := start(t, a.invited)
-		if h.a.invited.mode() != c.mode {
-			t.Errorf("%v: %s", c.env, h.a.invited.mode())
+		if h.a.invited.Mode() != c.mode {
+			t.Errorf("%v: %s", c.env, h.a.invited.Mode())
 		}
 		if c.mode == "closed" {
 			if w := h.ask("GET", "/auth/github", ""); w.Header().Get("Location") != webApp+"/auth/error?error=closed" {
@@ -296,7 +299,7 @@ func TestOnlyWhoIsInvitedComesIn(t *testing.T) {
 			t.Errorf("%v: %v", c.env, names)
 		}
 		// Who is taken off the list is out at once, also with a sign-in from before.
-		h.a.invited = Invited{list: []string{"noa"}}
+		h.a.invited = api.Invited{List: []string{"noa"}}
 		h.handler, _ = newHandler(h.a)
 		if h.status(cookies).User != nil || h.ask("GET", "/v1/projects", "", cookies).Code != 401 {
 			t.Errorf("%v: still in", c.env)
@@ -321,6 +324,14 @@ func TestASignInEnds(t *testing.T) {
 	}
 	if w := h.ask("POST", "/auth/logout", "", again); w.Code != 204 || h.status(again).User != nil {
 		t.Errorf("signed out: %d", w.Code)
+	}
+	// Who changes the team just while somebody signs out doesn't bring the sign-in back.
+	word, session := "gone", Session{Login: "Dana", Team: "o42", Teams: []Team{{"o42", "Acme", admin}}, Until: h.now.Add(time.Hour)}
+	if err := h.a.people.Look(word, session, "o42"); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("a sign-in that is over was written: %v", err)
+	}
+	if _, ok := h.a.people.Who(word); ok {
+		t.Error("it counts again")
 	}
 	// A page of another site can't sign anybody out, or make a key.
 	again, _ = h.enter(dana, acme)
@@ -353,7 +364,7 @@ func TestEachTeamHasItsOwn(t *testing.T) {
 		return g
 	}
 	// Whatever a browser says about the team, only the sign-in counts.
-	for _, path := range []string{"/v1/projects", "/v1/projects/shop", "/v1/computers", "/v1/proofs/shop", "/v1/decisions"} {
+	for _, path := range []string{"/v1/projects", "/v1/projects/shop", "/v1/computers", "/v1/proofs/shop", "/v1/decisions", "/v1/repositories"} {
 		g := see(h.ask("GET", path+"?team=o43", "", cookies, [2]string{api.Team, "o43"}, [2]string{"Authorization", "Bearer x"}))
 		if g.Asked != "GET "+path || strings.Join(g.Team, " ") != "o42" || g.Word != "Bearer between us" || g.Cookie != "" {
 			t.Errorf("%s: %+v", path, g)
@@ -375,7 +386,7 @@ func TestEachTeamHasItsOwn(t *testing.T) {
 	if g := see(h.ask("GET", "/v1/agents", "")); g.Word != "" || g.Team != nil {
 		t.Errorf("%+v", g)
 	}
-	for _, path := range []string{"/v1/projects", "/v1/proofs/shop", "/auth/keys"} {
+	for _, path := range []string{"/v1/projects", "/v1/proofs/shop", "/v1/repositories", "/auth/keys"} {
 		if w := h.ask("GET", path, ""); w.Code != 401 {
 			t.Errorf("%s without a sign-in: %d", path, w.Code)
 		}
@@ -406,7 +417,7 @@ func TestAComputerSendsWithAKeyOfItsTeam(t *testing.T) {
 		}
 	}
 	// When its team is no longer invited, it stops. (Teams.lean: send_only_with_its_key)
-	for name, invited := range map[string]Invited{"another team": {list: []string{"shop"}}, "nobody": {}} {
+	for name, invited := range map[string]api.Invited{"another team": {List: []string{"shop"}}, "nobody": {}} {
 		now := h
 		now.a.invited = invited
 		now.handler, _ = newHandler(now.a)

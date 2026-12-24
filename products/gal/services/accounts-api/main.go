@@ -20,9 +20,11 @@ import (
 	"slices"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
+	"github.com/gal-run/gal/products/gal/services/internal/github"
 )
 
 const (
@@ -38,38 +40,18 @@ func alone(who account) Team {
 	return Team{"u" + strconv.FormatInt(who.ID, 10), who.Login, admin}
 }
 
-// Invited says who may sign in. Without a list and without open nobody can, so a setting that was forgotten never lets everybody in.
-type Invited struct {
-	list []string
-	open bool
-}
-
-func (i Invited) mode() string {
-	switch {
-	case len(i.list) > 0:
-		return "allowlist"
-	case i.open:
-		return "open"
-	}
-	return "closed"
-}
-
-func (i Invited) has(name string) bool {
-	return i.mode() == "open" || slices.Contains(i.list, strings.ToLower(name))
-}
-
 // only gives the teams that are invited.
-func (i Invited) only(teams []Team) []Team {
-	return slices.DeleteFunc(slices.Clone(teams), func(t Team) bool { return !i.has(t.Name) })
+func only(i api.Invited, teams []Team) []Team {
+	return slices.DeleteFunc(slices.Clone(teams), func(t Team) bool { return !i.Has(t.Name) })
 }
 
 type accounts struct {
 	github  GitHub
 	people  People
-	invited Invited
+	invited api.Invited
 	// web is the address of the web app, and services are those of the other three.
-	web                                      string
-	configurations, enforcements, governance *url.URL
+	web                                                    string
+	configurations, enforcements, governance, repositories *url.URL
 	// token is the word between this service and the other three.
 	token string
 }
@@ -102,7 +84,7 @@ func challenge(verifier string) string {
 
 // begin sends a person to GitHub. What it has to know afterwards stays in their browser, so nobody can finish the sign-in of somebody else.
 func (a accounts) begin(w http.ResponseWriter, r *http.Request) {
-	if a.invited.mode() == "closed" {
+	if a.invited.Mode() == "closed" {
 		a.wrong(w, r, "closed", "")
 		return
 	}
@@ -156,7 +138,7 @@ func (a accounts) finish(w http.ResponseWriter, r *http.Request) {
 		a.wrong(w, r, "authentication_failed", "")
 		return
 	}
-	teams := a.invited.only(append(in, alone(who)))
+	teams := only(a.invited, append(in, alone(who)))
 	if len(teams) == 0 {
 		a.wrong(w, r, "invite_only", who.Login)
 		return
@@ -179,7 +161,7 @@ func (a accounts) signed(r *http.Request) (word string, session Session, ok bool
 		return "", Session{}, false
 	}
 	session, ok = a.people.Who(c.Value)
-	if session.Teams = a.invited.only(session.Teams); !ok || len(session.Teams) == 0 {
+	if session.Teams = only(a.invited, session.Teams); !ok || len(session.Teams) == 0 {
 		return "", Session{}, false
 	}
 	if session.team().ID == "" {
@@ -211,7 +193,7 @@ func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 		// Web is also where computers send to.
 		Web  string `json:"web"`
 		User *user  `json:"user"`
-	}{a.invited.mode(), a.web, nil}
+	}{a.invited.Mode(), a.web, nil}
 	if _, session, ok := a.signed(r); ok {
 		out.User = &user{session.Login, session.team(), session.Teams}
 	}
@@ -336,7 +318,7 @@ func (a accounts) sends(to *url.URL) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {
 		word, _ := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 		team, ok := a.people.TeamOf(word)
-		if !ok || !a.invited.has(team.Name) {
+		if !ok || !a.invited.Has(team.Name) {
 			api.Send(w, http.StatusUnauthorized, api.Problem{Error: "a key of your team is needed: make one on the Team page"})
 			return
 		}
@@ -366,6 +348,7 @@ func newHandler(a accounts) (http.Handler, error) {
 		mux.HandleFunc("PUT /v1/"+path+"/{id}", a.sends(to))
 	}
 	mux.HandleFunc("PUT /v1/proofs/{id}/{computer}", a.sends(a.enforcements))
+	mux.HandleFunc("GET /v1/repositories", a.reads(a.repositories))
 	// A page of another site can't use somebody's browser here.
 	own := http.NewCrossOriginProtection()
 	return own.Handler(mux), own.AddTrustedOrigin(a.web)
@@ -385,46 +368,32 @@ func settings(env func(string) string) (a accounts, address, folder string, err 
 	for name, to := range map[string]struct {
 		into  **url.URL
 		usual string
-	}{"GAL_CONFIGURATIONS_URL": {&a.configurations, "http://127.0.0.1:8411"}, "GAL_ENFORCEMENTS_URL": {&a.enforcements, "http://127.0.0.1:8412"}, "GAL_GOVERNANCE_URL": {&a.governance, "http://127.0.0.1:8413"}} {
-		if *to.into, err = origin(cmp.Or(env(name), to.usual)); err != nil {
+	}{"GAL_CONFIGURATIONS_URL": {&a.configurations, "http://127.0.0.1:8411"}, "GAL_ENFORCEMENTS_URL": {&a.enforcements, "http://127.0.0.1:8412"}, "GAL_GOVERNANCE_URL": {&a.governance, "http://127.0.0.1:8413"}, "GAL_REPOSITORIES_URL": {&a.repositories, "http://127.0.0.1:8415"}} {
+		if *to.into, err = api.Origin(cmp.Or(env(name), to.usual)); err != nil {
 			return a, "", "", errors.New(name + ": " + err.Error())
 		}
 	}
-	web, err := origin(env("GAL_WEB"))
+	web, err := api.Origin(env("GAL_WEB"))
 	if err != nil {
 		return a, "", "", errors.New("GAL_WEB: " + err.Error())
 	}
 	if host := web.Hostname(); web.Scheme != "https" && host != "localhost" && host != "127.0.0.1" {
 		return a, "", "", errors.New("GAL_WEB starts with https, so that nobody on the way can take a sign-in")
 	}
-	site, err := origin(cmp.Or(env("GITHUB_URL"), "https://github.com"))
+	site, err := api.Origin(cmp.Or(env("GITHUB_URL"), "https://github.com"))
 	if err != nil {
 		return a, "", "", errors.New("GITHUB_URL: " + err.Error())
 	}
 	a.web, a.token = web.String(), token
-	a.github = GitHub{env("GITHUB_CLIENT_ID"), env("GITHUB_CLIENT_SECRET"), site.String(), a.web + "/auth/github/callback", &http.Client{Timeout: 5 * time.Second}}
-	for name := range strings.SplitSeq(env("GAL_SIGNIN_ALLOWLIST"), ",") {
-		if name = strings.ToLower(strings.TrimSpace(name)); name != "" {
-			a.invited.list = append(a.invited.list, name)
-		}
-	}
-	a.invited.open = env("GAL_SIGNIN_OPEN") == "true"
+	a.github = GitHub{github.Site{Address: site.String(), Client: &http.Client{Timeout: 5 * time.Second}}, env("GITHUB_CLIENT_ID"), env("GITHUB_CLIENT_SECRET"), a.web + "/auth/github/callback"}
+	a.invited = api.Guests(env)
 	sessions, err := api.Open(api.Folder(folder).Path("sessions"))
 	if err != nil {
 		return a, "", "", err
 	}
 	keys, err := api.Open(api.Folder(folder).Path("keys"))
-	a.people = People{sessions, keys, 8 * time.Hour, time.Now}
+	a.people = People{sessions, keys, 8 * time.Hour, time.Now, &sync.Mutex{}}
 	return a, address, folder, err
-}
-
-// origin is an address without a path.
-func origin(raw string) (*url.URL, error) {
-	at, err := url.Parse(strings.TrimSuffix(raw, "/"))
-	if err != nil || at.Scheme != "http" && at.Scheme != "https" || at.Host == "" || at.Path != "" || at.RawQuery != "" || at.User != nil {
-		return nil, errors.New("this is no address such as https://gal.example.com")
-	}
-	return at, nil
 }
 
 func main() {
@@ -436,7 +405,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if a.invited.mode() == "closed" {
+	if a.invited.Mode() == "closed" {
 		log.Print("nobody can sign in yet: name people or organizations in GAL_SIGNIN_ALLOWLIST, or set GAL_SIGNIN_OPEN to true")
 	}
 	if err := api.Serve("accounts API", address, folder, handler); err != nil {

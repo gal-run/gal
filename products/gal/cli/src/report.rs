@@ -131,6 +131,26 @@ pub(crate) fn yours(files: &[Walked], path: Option<&std::ffi::OsStr>, asked: &[&
     out
 }
 
+/// A larger file is no configuration.
+const MOST: u64 = 1 << 20;
+
+/// The files that `build` may open, without what it doesn't: whoever has only these, and the names and sizes of all others, gets the same report. A file can pull
+/// in another one, so who fetches them asks again until nothing is new.
+pub fn needs(root: &Path, files: &[Walked]) -> BTreeSet<String> {
+    let folder = Folder { root, files };
+    let settings = agent::Agent::ALL.into_iter().flat_map(|a| [a.files().0, a.files().1]).chain([".claude/settings.local.json", servers::FILE]);
+    let known = portable::found(files).into_iter().flat_map(|f| f.files).chain(settings.map(String::from)).chain(files.iter().map(|f| f.path.clone()).filter(|p| p.starts_with(".agents/")));
+    // Of a skill only its first page is read.
+    let mut out: BTreeSet<String> = known.filter(|p| !p.contains("skills/") || p.ends_with("/SKILL.md")).collect();
+    let mut step: Vec<String> = out.iter().cloned().collect();
+    while !step.is_empty() {
+        let pulled = step.iter().flat_map(|file| imports(&folder.text(file).unwrap_or_default()).into_iter().filter_map(|p| inside(&beside(file, &p))).collect::<Vec<_>>());
+        step = pulled.filter(|p| folder.has(p)).collect::<BTreeSet<_>>().into_iter().filter(|p| out.insert(p.clone())).collect();
+    }
+    out.retain(|p| files.iter().any(|f| f.path == *p && f.bytes <= MOST));
+    out
+}
+
 /// The files of a scanned folder, opened when a check needs one.
 struct Folder<'a> {
     root: &'a Path,
@@ -144,7 +164,7 @@ impl Folder<'_> {
 
     /// A file's text. A very large one is no configuration, and isn't opened.
     fn text(&self, path: &str) -> Option<String> {
-        self.files.iter().find(|f| f.path == path && f.bytes <= 1 << 20)?;
+        self.files.iter().find(|f| f.path == path && f.bytes <= MOST)?;
         fs::read_to_string(self.root.join(path)).ok()
     }
 

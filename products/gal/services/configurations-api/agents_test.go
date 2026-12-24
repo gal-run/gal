@@ -7,6 +7,7 @@ import (
 	"net/http/httptest"
 	"os"
 	"reflect"
+	"sync"
 	"testing"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
@@ -14,7 +15,7 @@ import (
 
 func get(t *testing.T, method, path string, into any) int {
 	t.Helper()
-	h, err := newHandler(Store{api.Folder(t.TempDir())}, Computers{}, "")
+	h, err := newHandler(Store{api.Folder(t.TempDir()), &sync.Mutex{}}, Computers{}, "")
 	if err != nil {
 		t.Fatal(err)
 	}

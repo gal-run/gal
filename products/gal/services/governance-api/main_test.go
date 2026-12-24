@@ -214,3 +214,27 @@ func TestAnotherSiteCannotWriteThroughABrowserHere(t *testing.T) {
 		t.Fatal(w.Code, w.Body)
 	}
 }
+
+func TestOnlyWhatWasReadAtGitHubIsTakenAway(t *testing.T) {
+	s := open(t)
+	ask := func(method, from string) int {
+		r := httptest.NewRequest(method, "http://127.0.0.1/v1/decisions/shop", strings.NewReader(`{"schema":1,"project":"shop","computer":"GitHub","decisions":[]}`))
+		if from != "" {
+			r.Header.Set(api.From, from)
+		}
+		w := httptest.NewRecorder()
+		s.h.ServeHTTP(w, r)
+		return w.Code
+	}
+	for _, step := range []struct {
+		method, from string
+		want         int
+	}{
+		{"PUT", "github", 204}, {"DELETE", "", 405}, {"GET", "", 200}, {"DELETE", "github", 204}, {"GET", "", 404}, {"DELETE", "github", 204},
+		{"PUT", "github", 204}, {"PUT", "", 204}, {"DELETE", "github", 204}, {"GET", "", 200},
+	} {
+		if got := ask(step.method, step.from); got != step.want {
+			t.Errorf("%s from %q = %d, want %d", step.method, step.from, got, step.want)
+		}
+	}
+}

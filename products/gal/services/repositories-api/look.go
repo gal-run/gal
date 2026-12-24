@@ -1,0 +1,486 @@
+package main
+
+import (
+	"bytes"
+	"cmp"
+	"context"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"io/fs"
+	"log"
+	"maps"
+	"net/http"
+	"net/url"
+	"os"
+	"os/exec"
+	"path"
+	"path/filepath"
+	"regexp"
+	"slices"
+	"strconv"
+	"strings"
+	"sync"
+	"time"
+
+	"github.com/gal-run/gal/products/gal/services/internal/api"
+	"github.com/gal-run/gal/products/gal/services/internal/github"
+)
+
+const (
+	// largest is the largest file that gal scan opens.
+	largest = 1 << 20
+	// The scan doesn't go deeper, and not into these folders.
+	deepest = 9
+	// mostTexts is for how many files of one repository GitHub is asked, so that one can't use up the whole turn of its team.
+	mostTexts = 500
+	mostLinks = 200
+	atOnce    = 4
+)
+
+var closed = []string{"node_modules", ".git", "dist", "target"}
+
+// A problem of a repository itself: asking again before somebody changes it doesn't help.
+var (
+	errTooMany = errors.New("it has more files than GitHub lists at once")
+	errTexts   = fmt.Errorf("it has more than %d files for agents", mostTexts)
+)
+
+// Looker reads the repositories and sends what it finds to the other services, as gal send does.
+type Looker struct {
+	app App
+	// program is gal, and work the folder in which it finds the names of the files.
+	program, work              string
+	configurations, governance *url.URL
+	token                      string
+	client                     *http.Client
+	store                      Store
+	// turn is for how long one team is read before the next one is.
+	turn time.Duration
+}
+
+// Known is what is known of one repository.
+type Known struct {
+	Name   string `json:"name"`
+	Pushed string `json:"pushed"`
+	Branch string `json:"branch"`
+	Tree   string `json:"tree"`
+	// Gal is the version that read it: a newer one may say something else.
+	Gal string `json:"gal"`
+	// Project is its name in the other services. It is empty when it has no files for agents.
+	Project string `json:"project"`
+	// Decided says that it had rules that somebody decided.
+	Decided bool   `json:"decided"`
+	Problem string `json:"problem"`
+}
+
+// State is what is known of all repositories of a team.
+type State struct {
+	App     string           `json:"app"`
+	Account string           `json:"account"`
+	At      time.Time        `json:"at"`
+	Waiting int              `json:"waiting"`
+	All     map[string]Known `json:"all"`
+}
+
+// round looks at every team once that is due, and forgets those that took the app away. next says when each is due.
+func (l Looker) round(ctx context.Context, invited api.Invited, next map[string]time.Time) error {
+	all, err := l.app.installations(ctx)
+	if err != nil {
+		return err
+	}
+	here := map[string]bool{}
+	for _, one := range all {
+		here[one.team()] = true
+	}
+	if err := l.leave(ctx, here); err != nil {
+		log.Print(err)
+	}
+	version, err := l.gal(ctx, "--version")
+	if err != nil {
+		return err
+	}
+	for _, one := range all {
+		team, now := one.team(), l.app.now()
+		if team == "" || one.Suspended != nil || !invited.Has(one.Account.Login) || now.Before(next[team]) {
+			continue
+		}
+		next[team] = now.Add(5 * time.Minute)
+		// A large team goes on in the next round, so that the others don't wait for it.
+		turn, done := context.WithTimeout(ctx, l.turn)
+		err := l.look(turn, one, string(version))
+		if turn.Err() != nil {
+			next[team], err = now, nil
+		}
+		done()
+		if err != nil {
+			log.Printf("%s: %v", team, err)
+			var no github.Refused
+			if errors.As(err, &no) {
+				next[team] = now.Add(max(no.Wait, 5*time.Minute))
+			}
+		}
+	}
+	return ctx.Err()
+}
+
+// leave forgets the teams that aren't here any more, with everything that came from their repositories.
+func (l Looker) leave(ctx context.Context, here map[string]bool) error {
+	teams, err := l.store.teams()
+	for _, team := range teams {
+		state, bad := l.store.For(team).read()
+		// Another app than the one that found them can't say that they are gone.
+		if bad != nil || here[team] || state.App != l.app.ID {
+			err = errors.Join(err, bad)
+			continue
+		}
+		var left error
+		for _, known := range state.All {
+			left = errors.Join(left, l.forget(ctx, team, known.Project))
+		}
+		if left == nil {
+			left = l.store.For(team).remove()
+		}
+		err = errors.Join(err, left)
+	}
+	return err
+}
+
+// look brings what is known of one team's repositories up to date.
+func (l Looker) look(ctx context.Context, one Installation, version string) error {
+	team, store := one.team(), l.store.For(one.team())
+	state, err := store.read()
+	if err != nil {
+		return err
+	}
+	token, err := l.app.token(ctx, one.ID)
+	if err != nil {
+		return err
+	}
+	list, err := l.app.repositories(ctx, token)
+	if err != nil {
+		return err
+	}
+	list = slices.DeleteFunc(list, func(r Repository) bool { return r.Archived })
+	was, there := state.All, map[string]bool{}
+	state = State{App: l.app.ID, Account: one.Account.Login, At: state.At, All: map[string]Known{}}
+	var todo []Repository
+	for _, r := range list {
+		id := strconv.FormatInt(r.ID, 10)
+		known, before := was[id]
+		if before {
+			state.All[id] = known
+		}
+		there[id] = true
+		if !before || known.Pushed != r.Pushed || known.Branch != r.Branch || known.Name != r.Name || known.Gal != version {
+			todo = append(todo, r)
+		}
+	}
+	for id, known := range was {
+		if !there[id] {
+			if err := l.forget(ctx, team, known.Project); err != nil {
+				// It stays known, so that the next look tries it again.
+				state.All[id] = known
+				log.Print(err)
+			}
+		}
+	}
+	return l.readAll(ctx, reading{team, token, version}, store, state, todo)
+}
+
+// reading is what each repository of one look is read with.
+type reading struct{ team, token, version string }
+
+// readAll reads some repositories at once, and keeps after each what is known, so that a stop loses nothing.
+func (l Looker) readAll(ctx context.Context, with reading, store Store, state State, todo []Repository) error {
+	ctx, stop := context.WithCancelCause(ctx)
+	defer stop(nil)
+	state.Waiting = len(todo)
+	err := store.write(state)
+	var one sync.Mutex
+	var all sync.WaitGroup
+	next := make(chan Repository)
+	for range atOnce {
+		all.Go(func() {
+			for r := range next {
+				id := strconv.FormatInt(r.ID, 10)
+				one.Lock()
+				before := state.All[id]
+				one.Unlock()
+				known, bad := l.read(ctx, with, r, before)
+				one.Lock()
+				if bad != nil {
+					// It stays as it was, and the next look reads it. When GitHub wants no more questions, the others wait too.
+					err = errors.Join(err, fmt.Errorf("repository %s: %w", id, bad))
+					var no github.Refused
+					if errors.As(bad, &no) && no.Wait > 0 {
+						stop(bad)
+					}
+				} else {
+					state.All[id] = known
+					state.Waiting--
+					err = errors.Join(err, store.write(state))
+				}
+				one.Unlock()
+			}
+		})
+	}
+	for _, r := range todo {
+		if ctx.Err() != nil {
+			break
+		}
+		next <- r
+	}
+	close(next)
+	all.Wait()
+	state.At = l.app.now().UTC().Truncate(time.Second)
+	// The cause stands first: it says for how long GitHub wants no more questions.
+	return errors.Join(context.Cause(ctx), err, store.write(state))
+}
+
+// read is one repository: which files it has, what gal says about them, and that said to the other services.
+func (l Looker) read(ctx context.Context, with reading, r Repository, before Known) (Known, error) {
+	known := Known{Name: r.Name, Pushed: r.Pushed, Branch: r.Branch, Gal: with.version}
+	tree, err := l.app.tree(ctx, with.token, r)
+	if err != nil {
+		return known, err
+	}
+	if tree.Sum != "" && tree.Sum == before.Tree && before.Name == r.Name && before.Gal == with.version && before.Problem == "" {
+		// The push was to another branch.
+		known.Tree, known.Project, known.Decided = before.Tree, before.Project, before.Decided
+		return known, nil
+	}
+	known.Tree = tree.Sum
+	said, err := l.says(ctx, with.token, r, tree)
+	if errors.Is(err, errTooMany) || errors.Is(err, errTexts) {
+		known.Problem = err.Error()
+	} else if err != nil {
+		return known, err
+	}
+	for _, one := range said {
+		if id, ok := strings.CutPrefix(one.Path, "/v1/projects/"); ok {
+			known.Project = id
+		}
+	}
+	if before.Project != "" && before.Project != known.Project {
+		if err := l.forget(ctx, with.team, before.Project); err != nil {
+			return known, err
+		}
+	}
+	for _, one := range said {
+		to := l.configurations
+		if strings.HasPrefix(one.Path, "/v1/decisions/") {
+			to, known.Decided = l.governance, true
+		}
+		if err := l.send(ctx, "PUT", to, one.Path, with.team, one.Body); err != nil {
+			return known, err
+		}
+	}
+	if before.Decided && !known.Decided && before.Project == known.Project {
+		// The record says that its rules are gone. Without this nobody would see it.
+		none, err := json.Marshal(map[string]any{"schema": 1, "project": known.Name, "computer": "GitHub", "decisions": []string{}})
+		return known, cmp.Or(err, l.send(ctx, "PUT", l.governance, "/v1/decisions/"+known.Project, with.team, none))
+	}
+	return known, nil
+}
+
+// Said is one line of gal send --show.
+type Said struct {
+	Path string          `json:"path"`
+	Body json.RawMessage `json:"body"`
+}
+
+var aReport = regexp.MustCompile(`^/v1/(projects|decisions)/[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$`)
+
+// says lays the names and sizes of the files out in a folder, fetches the text of those that gal opens, and gives what gal says. No other file is fetched.
+func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree) ([]Said, error) {
+	if tree.Truncated {
+		return nil, errTooMany
+	}
+	if !filepath.IsLocal(r.Name) || strings.Contains(r.Name, "/") {
+		return nil, errors.New("a repository can't be called that")
+	}
+	work, err := os.MkdirTemp(l.work, "one-")
+	if err != nil {
+		return nil, err
+	}
+	defer os.RemoveAll(work)
+	folder := filepath.Join(work, r.Name)
+	if err := os.Mkdir(folder, 0o700); err != nil {
+		return nil, err
+	}
+	// Nothing in it can lead out of it.
+	root, err := os.OpenRoot(folder)
+	if err != nil {
+		return nil, err
+	}
+	defer root.Close()
+	sums, err := l.layOut(ctx, token, r, root, tree.Files)
+	if err != nil {
+		return nil, err
+	}
+	had := map[string]bool{}
+	for {
+		raw, err := l.gal(ctx, "scan", "--needs", folder)
+		var needs []string
+		if err = cmp.Or(err, json.Unmarshal(raw, &needs)); err != nil {
+			return nil, err
+		}
+		needs = slices.DeleteFunc(needs, func(p string) bool { return had[p] })
+		if len(needs) == 0 {
+			break
+		}
+		if len(had)+len(needs) > mostTexts {
+			return nil, errTexts
+		}
+		for _, name := range needs {
+			had[name] = true
+			file, ok := sums[name]
+			if !ok {
+				continue
+			}
+			text, err := l.app.text(ctx, token, r, file.Sum)
+			if err == nil {
+				err = root.WriteFile(file.Path, text, 0o600)
+			}
+			if err != nil {
+				return nil, err
+			}
+		}
+	}
+	if len(had) == 0 {
+		return nil, nil
+	}
+	raw, err := l.gal(ctx, "send", "--show", folder)
+	if err != nil {
+		return nil, err
+	}
+	var all []Said
+	for lines := json.NewDecoder(bytes.NewReader(raw)); ; {
+		var one Said
+		if err := lines.Decode(&one); errors.Is(err, io.EOF) {
+			return all, nil
+		} else if err != nil {
+			return nil, err
+		}
+		if !aReport.MatchString(one.Path) {
+			return nil, fmt.Errorf("gal wants to send something else: %.80q", one.Path)
+		}
+		all = append(all, one)
+	}
+}
+
+// counts says whether gal scan would come to this file, and whether a folder here can hold its name.
+func counts(file File) bool {
+	parts := strings.Split(file.Path, "/")
+	return file.Type == "blob" && len(parts) <= deepest && filepath.IsLocal(file.Path) && !strings.ContainsRune(file.Path, 0) &&
+		!slices.ContainsFunc(parts, func(p string) bool { return len(p) > 255 }) &&
+		!slices.ContainsFunc(parts[:len(parts)-1], func(p string) bool { return slices.Contains(closed, p) })
+}
+
+// layOut makes each file with its size and without its text. It gives the file that each name stands for, which for a link is another one.
+func (l Looker) layOut(ctx context.Context, token string, r Repository, root *os.Root, files []File) (map[string]File, error) {
+	sums, folders := map[string]File{}, map[string]bool{}
+	var links []File
+	for _, file := range files {
+		if !counts(file) {
+			continue
+		}
+		folder := path.Dir(file.Path)
+		if !folders[folder] {
+			if err := root.MkdirAll(folder, 0o700); err != nil {
+				return nil, err
+			}
+			for ; !folders[folder]; folder = path.Dir(folder) {
+				folders[folder] = true
+			}
+		}
+		if file.Mode == "120000" {
+			// Later, when all folders are there: so none of them is made through a link.
+			links = append(links, file)
+			continue
+		}
+		made, err := root.Create(file.Path)
+		if err != nil {
+			return nil, err
+		}
+		// A larger one isn't opened, so how large it is doesn't matter.
+		if err := errors.Join(made.Truncate(min(max(file.Size, 0), 2*largest)), made.Close()); err != nil {
+			return nil, err
+		}
+		sums[file.Path] = file
+	}
+	made := map[string]File{}
+	for _, link := range links[:min(len(links), mostLinks)] {
+		text, err := l.app.text(ctx, token, r, link.Sum)
+		if err != nil {
+			return nil, err
+		}
+		// Only to a file or a folder of the same repository, and by its real path: a path through another link can lead out, even if it doesn't look so.
+		to := path.Join(path.Dir(link.Path), string(text))
+		file, isFile := sums[to]
+		if path.IsAbs(string(text)) || !isFile && !folders[to] {
+			continue
+		}
+		straight, err := filepath.Rel(path.Dir(link.Path), to)
+		if err == nil {
+			err = root.Symlink(straight, link.Path)
+		}
+		if err != nil && !errors.Is(err, fs.ErrExist) {
+			return nil, err
+		}
+		if isFile {
+			made[link.Path] = file
+		}
+	}
+	maps.Copy(sums, made)
+	return sums, nil
+}
+
+// gal starts the command with nothing of this computer: no home, no settings, no agents.
+func (l Looker) gal(ctx context.Context, args ...string) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(ctx, time.Minute)
+	defer cancel()
+	run := exec.CommandContext(ctx, l.program, args...)
+	run.Dir = l.work
+	run.Env = []string{"HOME=" + filepath.Join(l.work, "home"), "PATH=", "GAL_COMPUTER=GitHub"}
+	out, err := run.Output()
+	if err != nil {
+		var said *exec.ExitError
+		if errors.As(err, &said) {
+			err = fmt.Errorf("gal %s: %w: %.300q", args[0], err, said.Stderr)
+		}
+		return nil, err
+	}
+	return out, nil
+}
+
+// forget takes away what came from a repository. A report that a computer has sent since then stays.
+func (l Looker) forget(ctx context.Context, team, project string) error {
+	if project == "" {
+		return nil
+	}
+	return errors.Join(l.send(ctx, "DELETE", l.configurations, "/v1/projects/"+project, team, nil), l.send(ctx, "DELETE", l.governance, "/v1/decisions/"+project, team, nil))
+}
+
+func (l Looker) send(ctx context.Context, method string, to *url.URL, path, team string, body []byte) error {
+	request, err := http.NewRequestWithContext(ctx, method, to.JoinPath(path).String(), bytes.NewReader(body))
+	if err != nil {
+		return err
+	}
+	request.Header.Set("Content-Type", "application/json")
+	request.Header.Set("Authorization", "Bearer "+l.token)
+	request.Header.Set(api.Team, team)
+	request.Header.Set(api.From, api.AtGitHub)
+	answer, err := l.client.Do(request)
+	if err != nil {
+		return err
+	}
+	defer answer.Body.Close()
+	if answer.StatusCode >= 300 {
+		why, _ := io.ReadAll(io.LimitReader(answer.Body, 300))
+		return fmt.Errorf("%s %s: %d %q", method, path, answer.StatusCode, why)
+	}
+	return nil
+}

@@ -10,7 +10,7 @@ Each person also has a place of their own, for what they send without a team.
 
 ## Set it up
 
-1. Register an app at GitHub, in the settings of your organization under *Developer settings*. A **GitHub App** with the organization permission *Members: read-only* is enough, and it needs no access to code. An OAuth app works too. As its callback address, give the address of your web app with `/auth/github/callback` behind it.
+1. Register an app at GitHub, in the settings of your organization under *Developer settings*. A **GitHub App** with the organization permission *Members: read-only* is enough, and it needs no access to code. An OAuth app works too, but can't [connect repositories](#connect-your-repositories). As its callback address, give the address of your web app with `/auth/github/callback` behind it.
 2. Say who may come in. Without this nobody can.
 3. Start the accounts API beside the other three services, and tell the web app where it is.
 
@@ -33,7 +33,34 @@ make run
 | `GITHUB_URL` | your own GitHub Enterprise Server | `https://github.com` |
 | `GAL_TERMS_URL`, `GAL_PRIVACY_URL` | your terms, shown below the button if both are there | not shown |
 
-Only the web app has to be reached from outside. The four services can stay where nobody else gets to them.
+Only the web app has to be reached from outside. The services can stay where nobody else gets to them.
+
+## Connect your repositories
+
+Then nobody has to send anything. On the Projects page, an owner of the organization installs your GitHub App and chooses the repositories. Each one with files for agents becomes a project, and is read again a few minutes after a push.
+
+It lists the names of the files in a repository, and opens only those that `gal scan` opens: the instructions, skills and settings of your agents. [`gal scan --needs`](scan.md#which-files-it-opens) prints that list for a folder. What it says about them is the same as if you had run `gal send` there.
+
+1. Give your GitHub App two more permissions, for repositories: *Contents: read-only* and *Metadata: read-only*. Let it be installed on other accounts if they aren't all yours.
+2. On the page of the app, generate a private key. Put the file where only this service can read it.
+3. Start the repositories API beside the others. `make run` does it when it has the name of that file.
+
+```
+export GITHUB_PRIVATE_KEY_FILE=/path/to/your-app.private-key.pem
+make run
+```
+
+| Name | For | Without it |
+|---|---|---|
+| `GITHUB_PRIVATE_KEY_FILE` | the private key of your GitHub App | needed |
+| `GITHUB_CLIENT_ID`, `GITHUB_URL`, `GAL_TOKEN`, `GAL_SIGNIN_ALLOWLIST`, `GAL_SIGNIN_OPEN`, `GAL_CONFIGURATIONS_URL`, `GAL_GOVERNANCE_URL` | the same as for the accounts API | the same |
+| `GAL_BIN` | where the `gal` command is | `gal`, found on the `PATH` |
+| `GAL_REPOSITORIES_URL` | where the accounts API finds this service | port 8415 of this computer |
+
+- **What holds isn't known from here,** because no agent runs in this service. [`gal try`](try.md) says that on a computer.
+- **The newest report counts.** If somebody sends a project of the same name from a computer, it takes the place of the one from GitHub until the next push.
+- **What you take away at GitHub goes here too:** a repository, or the whole app, and with it the record of who decided. A project that a computer has sent since then stays. A renamed repository counts as a new one, so its record starts again.
+- **Some aren't read:** archived repositories, those with more files than GitHub lists at once (100,000, or 7 MB of names), and those with more than 500 files for agents. The Projects page names the last two kinds.
 
 ## Send for a team
 
@@ -48,9 +75,11 @@ If somebody else could have the key, take it away on the same page. It stops at 
 
 ## What it asks, and what it keeps
 
-GitHub says who you are and which organizations you are in. `gal` doesn't ask for your code. It gives GitHub's token back as soon as it has the answer, and keeps no copy.
+GitHub says who you are and which organizations you are in. The sign-in doesn't ask for your code. It gives GitHub's token back as soon as it has the answer, and keeps no copy.
 
 It keeps your login, your teams and the end of your sign-in for eight hours, and the name of each key with who made it. Of a sign-in and of a key it keeps only a sum, from which nobody can make them again. All of it is files in one folder.
+
+If you connect repositories, it keeps the name of each, the time of its last push and one sum of its list of files. While it reads one, the files for your agents and the names of all others lie in a folder of the service. Then they are deleted. GitHub's token for that can only read, and ends after an hour.
 
 After eight hours GitHub is asked again. Mostly you won't notice, because GitHub sends you straight back.
 

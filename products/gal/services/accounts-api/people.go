@@ -13,6 +13,7 @@ import (
 	"regexp"
 	"slices"
 	"strings"
+	"sync"
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
@@ -65,6 +66,8 @@ type People struct {
 	// For is how long a sign-in counts.
 	For time.Duration
 	now func() time.Time
+	// one lets a change of a sign-in wait for its end, so that what is over isn't written again.
+	one *sync.Mutex
 }
 
 func secret() string {
@@ -129,8 +132,11 @@ func (p People) Who(word string) (Session, bool) {
 
 // Look changes the team that the person looks at. It can only be one that they are in.
 func (p People) Look(word string, session Session, team string) error {
+	p.one.Lock()
+	defer p.one.Unlock()
+	_, still := p.Who(word)
 	session.Team = team
-	if session.team().ID == "" {
+	if !still || session.team().ID == "" {
 		return fs.ErrNotExist
 	}
 	return write(p.sessions, sum(word), session)
@@ -138,6 +144,8 @@ func (p People) Look(word string, session Session, team string) error {
 
 // End ends a sign-in at once.
 func (p People) End(word string) error {
+	p.one.Lock()
+	defer p.one.Unlock()
 	if err := os.Remove(p.sessions.Path(sum(word) + ".json")); !errors.Is(err, fs.ErrNotExist) {
 		return err
 	}

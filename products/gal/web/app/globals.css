@@ -74,6 +74,10 @@ body:has(.sign-in) aside { display: none }
 .sign-in .card p:last-child { margin-bottom: 0 }
 .button { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; padding: 0 1.5rem; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none }
 .card .button { display: flex; margin-bottom: 1rem }
+.connect .button { display: inline-flex }
+.connect p:last-child { margin-bottom: 0 }
+.found { margin: 1rem 0 }
+.found summary { cursor: pointer }
 .docs { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem }
 .docs nav { align-content: start }
 .docs nav a { min-height: 36px; font-size: .9375rem }

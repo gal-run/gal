@@ -9,7 +9,7 @@ use std::path::{Path, PathBuf};
 use std::process::Command;
 use std::time::Duration;
 
-const USAGE: &str = "usage: gal send [FOLDER] [--to ADDRESS]
+const USAGE: &str = "usage: gal send [FOLDER] [--to ADDRESS] [--show]
 
 Sends to your team's services, so that the web app can show it: the report of gal scan, who
 decided each rule and until when, and what the last gal try saw. Those are names, answers,
@@ -20,11 +20,12 @@ sent.
   --to ADDRESS  one address for all three services. Without it GAL_URL names one for all,
                 GAL_GOVERNANCE_URL and GAL_ENFORCEMENTS_URL name those two on their own, and
                 otherwise the services on this computer are meant: ports 8411, 8413 and 8412.
+  --show        print what it would send, one JSON object to a line, and send nothing
 
 A service that asks for a token takes it from GAL_TOKEN.";
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut to) = (None, None);
+    let (mut folder, mut to, mut show) = (None, None, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -33,6 +34,7 @@ pub fn run(args: Vec<String>) -> i32 {
                 return 0;
             }
             "--to" => to = args.next(),
+            "--show" => show = true,
             other if other.starts_with('-') || folder.is_some() => {
                 eprintln!("gal send: {other} isn't expected here\n{USAGE}");
                 return 2;
@@ -41,7 +43,7 @@ pub fn run(args: Vec<String>) -> i32 {
         }
     }
     let mut missing = Vec::new();
-    if let Err(why) = send(&folder.unwrap_or_else(|| ".".into()), to.as_deref(), &mut missing) {
+    if let Err(why) = send(&folder.unwrap_or_else(|| ".".into()), to.as_deref(), show, &mut missing) {
         missing.push(why);
     }
     for why in &missing {
@@ -51,22 +53,26 @@ pub fn run(args: Vec<String>) -> i32 {
 }
 
 /// Sends what there is. What one service doesn't take doesn't hold back what goes to the others.
-fn send(folder: &Path, to: Option<&str>, missing: &mut Vec<String>) -> Result<(), String> {
+fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) -> Result<(), String> {
+    let put = |to: &str, path: &str, body: &Value| if show { say(&json!({"path": path, "body": body}).to_string()) } else { put(to, path, &body.to_string()) };
+    let told = |text: &str| if show { Ok(()) } else { say(text) };
     let cant = |e: std::io::Error| format!("can't read {}: {}", folder.display(), e.kind());
     let found = walk(folder, Limits::default()).map_err(cant)?;
     let name = project(folder);
     let scan = report::build(folder, name.clone(), &found.files, &[], std::env::var_os("PATH").as_deref());
     // A project's name is the last part of the address, so it may hold only what an address takes as it is.
     let id: String = name.chars().map(|c| if c.is_ascii_alphanumeric() || "-_.".contains(c) { c } else { '-' }).collect();
+    // `.github` is a project like any other, but a name with a dot in front is a hidden file.
+    let id = id.strip_prefix('.').map_or(id.clone(), |rest| format!("_{rest}"));
     let configurations = address(to, "GAL_URL", 8411);
-    put(&configurations, &format!("/v1/projects/{id}"), &serde_json::to_string(&scan).map_err(|e| e.to_string())?)?;
-    println!("Sent {name}: {} to fix.\nThe names of files and the answers went to {configurations}, and no text of a file.", scan.fixes.len());
+    put(&configurations, &format!("/v1/projects/{id}"), &json!(scan))?;
+    told(&format!("Sent {name}: {} to fix.\nThe names of files and the answers went to {configurations}, and no text of a file.", scan.fixes.len()))?;
 
     let (computer, called) = computer()?;
     if let Some(set) = company::told(&called) {
-        match put(&configurations, &format!("/v1/computers/{computer}"), &set.to_string()) {
-            Ok(()) if set["problem"] == "" => println!("Sent whose rules {called} follows: {}, number {}.", set["name"].as_str().unwrap_or_default(), set["number"]),
-            Ok(()) => println!("Sent that your company's rules don't count on {called} now. What to do: gal join"),
+        match put(&configurations, &format!("/v1/computers/{computer}"), &set) {
+            Ok(()) if set["problem"] == "" => told(&format!("Sent whose rules {called} follows: {}, number {}.", set["name"].as_str().unwrap_or_default(), set["number"]))?,
+            Ok(()) => told(&format!("Sent that your company's rules don't count on {called} now. What to do: gal join"))?,
             Err(why) => missing.push(format!("whose rules this computer follows wasn't sent: {why}")),
         }
     }
@@ -85,18 +91,22 @@ fn send(folder: &Path, to: Option<&str>, missing: &mut Vec<String>) -> Result<()
     let rules = apply::unique(decided.iter().map(|(item, _)| about(item)));
     let decisions: Vec<Value> = decided.iter().zip(rules).map(|((item, verdict), rule)| json!({"rule": rule, "verdict": verdict.as_str().unwrap_or("program"), "owner": item.owner, "until": item.until})).collect();
     let body = json!({"schema": 1, "project": name, "computer": called, "decisions": decisions});
-    match put(&address(to, "GAL_GOVERNANCE_URL", 8413), &format!("/v1/decisions/{id}"), &body.to_string()) {
-        Ok(()) => println!("Sent who decided: {}, with owners and dates, from {called}.", apply::count(decisions.len(), "rule")),
+    match put(&address(to, "GAL_GOVERNANCE_URL", 8413), &format!("/v1/decisions/{id}"), &body) {
+        Ok(()) => told(&format!("Sent who decided: {}, with owners and dates, from {called}.", apply::count(decisions.len(), "rule")))?,
         Err(why) => missing.push(format!("who decided wasn't sent: {why}")),
     }
     let Some(proof) = trial::proof(&root, &record::sum(&text), &name, &called) else {
-        println!("Nobody has tried these rules here yet, so nothing about what holds was sent: gal try.");
-        return Ok(());
+        return told("Nobody has tried these rules here yet, so nothing about what holds was sent: gal try.");
     };
-    match put(&address(to, "GAL_ENFORCEMENTS_URL", 8412), &format!("/v1/proofs/{id}/{computer}"), &proof.to_string()) {
-        Ok(()) => println!("Sent what the last try saw on {called}."),
+    match put(&address(to, "GAL_ENFORCEMENTS_URL", 8412), &format!("/v1/proofs/{id}/{computer}"), &proof) {
+        Ok(()) => told(&format!("Sent what the last try saw on {called}."))?,
         Err(why) => missing.push(format!("what holds wasn't sent: {why}")),
     }
+    Ok(())
+}
+
+fn say(text: &str) -> Result<(), String> {
+    println!("{text}");
     Ok(())
 }
 
