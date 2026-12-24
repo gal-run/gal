@@ -16,6 +16,7 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"net/url"
@@ -41,7 +42,9 @@ type repo struct {
 	branch    string // main, if it doesn't say another
 	archived  bool
 	truncated bool
-	files     map[string]string
+	// most is how many names one list of it holds. Zero is all.
+	most  int
+	files map[string]string
 }
 
 // hub stands in for GitHub: one team with some repositories.
@@ -85,6 +88,31 @@ func (h *hub) isApp(word string) bool {
 	}
 	json.Unmarshal(raw, &claims)
 	return rsa.VerifyPKCS1v15(h.key, crypto.SHA256, sum[:], signed) == nil && claims.Iss == "app" && claims.Exp-claims.Iat <= 600
+}
+
+// part is one folder of a repository: only what lies directly in it, or all, as far as one list holds it.
+func (r *repo) part(under string, all bool) map[string]any {
+	list, there := []map[string]any{}, map[string]bool{}
+	for _, name := range slices.Sorted(maps.Keys(r.files)) {
+		text, mode := r.files[name], "100644"
+		if link, isLink := strings.CutPrefix(name, "@"); isLink {
+			name, mode = link, "120000"
+		}
+		rest, ok := strings.CutPrefix(name, under)
+		if !ok {
+			continue
+		}
+		if first, _, deeper := strings.Cut(rest, "/"); deeper && !all {
+			if !there[first] {
+				list = append(list, map[string]any{"path": first, "mode": "040000", "type": "tree", "sha": "in-" + hex.EncodeToString([]byte(under+first+"/"))})
+			}
+			there[first] = true
+			continue
+		}
+		list = append(list, map[string]any{"path": rest, "mode": mode, "type": "blob", "sha": sumOf(text), "size": len(text)})
+	}
+	cut := r.truncated || len(list) > r.most
+	return map[string]any{"sha": "in-" + hex.EncodeToString([]byte(under)), "tree": list[:min(len(list), r.most)], "truncated": cut}
 }
 
 func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
@@ -148,6 +176,15 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 		if !ok {
 			continue
 		}
+		if folder, ok := strings.CutPrefix(rest, "trees/in-"); ok && one.files != nil {
+			under, err := hex.DecodeString(folder)
+			if err != nil {
+				w.WriteHeader(http.StatusNotFound)
+				return
+			}
+			json.NewEncoder(w).Encode(one.part(string(under), r.URL.RawQuery != ""))
+			return
+		}
 		if rest == "trees/"+cmp.Or(one.branch, "main") {
 			if one.files == nil {
 				w.WriteHeader(http.StatusConflict)
@@ -165,7 +202,11 @@ func (h *hub) serve(w http.ResponseWriter, r *http.Request) {
 			for _, file := range files {
 				all += fmt.Sprint(file)
 			}
-			json.NewEncoder(w).Encode(map[string]any{"sha": sumOf(all), "tree": files, "truncated": one.truncated})
+			sum, cut := sumOf(all), one.truncated || one.most > 0 && len(files) > one.most
+			if cut {
+				sum, files = "in-", files[:min(len(files), one.most)]
+			}
+			json.NewEncoder(w).Encode(map[string]any{"sha": sum, "tree": files, "truncated": cut})
 			return
 		}
 		for _, text := range one.files {
@@ -602,16 +643,22 @@ func TestFilesComeInTheOrderOfTheScan(t *testing.T) {
 }
 
 func TestALargeRepositorySaysTheSameAsItsFolder(t *testing.T) {
+	t.Run("in one list", func(t *testing.T) { sameAsItsFolder(t, 0, "z/last.md") })
+	// Then a link leads only to what is in the lists that were asked for.
+	t.Run("in many lists", func(t *testing.T) { sameAsItsFolder(t, 1000, "b/early.md") })
+}
+
+func sameAsItsFolder(t *testing.T, inOneList int, behind string) {
 	h := start(t)
-	files := map[string]string{"AGENTS.md": "Use tabs.\n", "@CLAUDE.md": "z/last.md", "z/last.md": "Use spaces.\n", "z/GEMINI.md": "too late\n", ".claude/rules/a.md": "---\npaths: d/x9*\n---\nx\n"}
+	files := map[string]string{"AGENTS.md": "Use tabs.\n", "@CLAUDE.md": behind, behind: "Use spaces.\n", "d/node_modules/m/CLAUDE.md": "no\n", "z/GEMINI.md": "too late\n", ".claude/rules/a.md": "---\npaths: d/x9*\n---\nx\n"}
 	// Names that sort in another way by their bytes than by their folders, or than in JavaScript.
 	for _, name := range []string{"d.md", "d-e/f", "d/a", "d/é", "d/\uffee", "d/\U0001f600"} {
 		files[name] = "x"
 	}
 	for n := range mostFiles + 300 {
-		files[fmt.Sprintf("d/x%d/f", n)] = "x"
+		files[fmt.Sprintf("d/x%d/f%d", n%60, n)] = "x"
 	}
-	h.hub.repos = []*repo{{id: 1, name: "large", pushed: "1", files: files}}
+	h.hub.repos = []*repo{{id: 1, name: "large", pushed: "1", files: files, most: inOneList}}
 	most := 0
 	h.hub.seen = func(path string) {
 		if strings.Contains(path, "/git/blobs/") {
@@ -628,6 +675,19 @@ func TestALargeRepositorySaysTheSameAsItsFolder(t *testing.T) {
 	h.must()
 	if most < mostFiles || most > mostFiles+2 {
 		t.Errorf("%d files were made", most)
+	}
+	asked := strings.Join(h.hub.take(), "\n")
+	if lists := strings.Count(asked, "/git/trees/"); inOneList == 0 && lists != 1 || lists > 80 || strings.Contains(asked, hex.EncodeToString([]byte("node_modules/"))) {
+		t.Errorf("GitHub was asked for %d lists", lists)
+	}
+	tree, err := h.l.app.tree(context.Background(), "an hour", Repository{Full: "acme/large", Branch: "main"})
+	for _, file := range tree.Files {
+		if files[file.Path]+files["@"+file.Path] == "" {
+			t.Fatalf("there is no %s in it", file.Path)
+		}
+	}
+	if err != nil {
+		t.Fatal(err)
 	}
 	whole := filepath.Join(t.TempDir(), "large")
 	for name, text := range files {
@@ -672,6 +732,26 @@ func plain(t *testing.T, raw string) string {
 	delete(all, "at")
 	out, _ := json.Marshal(all)
 	return string(out)
+}
+
+func TestNoRepositoryUsesUpTheQuestions(t *testing.T) {
+	h := start(t)
+	files := map[string]string{}
+	for n := range mostLists + 50 {
+		files[fmt.Sprintf("d%d/a", n)], files[fmt.Sprintf("d%d/b", n)] = "x", "x"
+	}
+	h.hub.repos = []*repo{{id: 1, name: "wide", pushed: "1", files: files, most: mostLists + 100}}
+	h.must()
+	if problem := h.state().All["1"].Problem; problem != errTooMany.Error() {
+		t.Errorf("%q", problem)
+	}
+	if n := strings.Count(strings.Join(h.hub.take(), "\n"), "/git/trees/"); n != mostLists+1 {
+		t.Errorf("GitHub was asked %d times", n)
+	}
+	h.must()
+	if asked := strings.Join(h.hub.take(), "\n"); strings.Contains(asked, "/git/trees/") {
+		t.Error("it is asked again, and nobody has changed anything")
+	}
 }
 
 func TestWhatFailsIsTriedAgain(t *testing.T) {

@@ -330,7 +330,7 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
     '/installation/repositories': { repositories: ['from-github', 'empty', 'huge'].map((name, i) => ({ id: i + 1, name, full_name: `Nordwind/${name}`, default_branch: 'main', pushed_at: '2026-12-24T12:00:00Z', archived: false })) },
     '/repos/Nordwind/from-github/git/trees/main': { sha: 'a', tree: [{ path: 'AGENTS.md', mode: '100644', type: 'blob', sha: 'b', size: 14 }, { path: 'src/plans.md', mode: '100644', type: 'blob', sha: 'c', size: 9 }], truncated: false },
     '/repos/Nordwind/from-github/git/blobs/b': 'Use the tests\n',
-    '/repos/Nordwind/huge/git/trees/main': { sha: 'd', tree: [], truncated: true },
+    '/repos/Nordwind/huge/git/trees/main': { sha: 'd', tree: [], truncated: true }, '/repos/Nordwind/huge/git/trees/d': { sha: 'd', tree: [], truncated: true },
   })
   const [word, port, webPort, found] = ['between-us', await freePort(), await freePort(), await freePort()]
   const [accounts, web_] = [`http://127.0.0.1:${port}`, `http://127.0.0.1:${webPort}`]
@@ -387,7 +387,7 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   }
   assert.match(projects, /<strong>3 repositories<\/strong> of Nordwind at GitHub, 1 with files for agents\. Read/)
   assert.match(projects, /<a href="https:\/\/github\.example\/apps\/gal\/installations\/new">Choose repositories<\/a>/)
-  assert.match(projects, /<strong>huge<\/strong>: it has more files than GitHub lists at once/)
+  assert.match(projects, /<strong>huge<\/strong>: it has too many files in too many folders/)
   assert.match((await dana.go(`${web_}/projects/from-github`)).html, /AGENTS\.md/)
 
   // `gal send` needs only the address of the web app and the key.

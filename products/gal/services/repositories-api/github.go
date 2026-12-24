@@ -16,6 +16,7 @@ import (
 	"io"
 	"net/http"
 	"net/url"
+	"path"
 	"slices"
 	"strconv"
 	"time"
@@ -193,17 +194,94 @@ type Tree struct {
 	Truncated bool   `json:"truncated"`
 }
 
-func (a App) address(r Repository, path string) string { return a.API() + "/repos/" + r.Full + path }
+func (a App) address(r Repository, rest string) string { return a.API() + "/repos/" + r.Full + rest }
 
-func (a App) tree(ctx context.Context, token string, r Repository) (tree Tree, err error) {
-	err = a.Ask(ctx, "GET", a.address(r, "/git/trees/"+url.PathEscape(r.Branch)+"?recursive=1"), token, nil, &tree)
+func (a App) list(ctx context.Context, token string, r Repository, what, how string) (tree Tree, err error) {
+	return tree, a.Ask(ctx, "GET", a.address(r, "/git/trees/"+url.PathEscape(what)+how), token, nil, &tree)
+}
+
+// tree is the list of a repository. If GitHub doesn't give all of it at once, it holds at least as many files as gal scan looks at.
+func (a App) tree(ctx context.Context, token string, r Repository) (Tree, error) {
+	tree, err := a.list(ctx, token, r, r.Branch, "?recursive=1")
 	var no github.Refused
 	if errors.As(err, &no) && (no.Code == http.StatusNotFound || no.Code == http.StatusConflict) {
 		// Nobody has put anything into it yet.
 		return Tree{}, nil
 	}
+	if err != nil {
+		return tree, err
+	}
+	if tree.Truncated {
+		found := part{app: a, token: token, r: r, asks: mostLists}
+		err = found.add(ctx, tree.Sum, "")
+		tree.Files = found.files
+	}
 	tree.Files = slices.DeleteFunc(tree.Files, func(file File) bool { return !counts(file) })
 	return tree, err
+}
+
+// part is the first files of a large repository, in the order in which gal scan comes to them.
+type part struct {
+	app   App
+	token string
+	r     Repository
+	files []File
+	// enough counts the files without the links, and asks how often GitHub may still be asked.
+	enough, asks int
+}
+
+func (p *part) list(ctx context.Context, sum, how string) (Tree, error) {
+	if p.asks--; p.asks < 0 {
+		return Tree{}, errTooMany
+	}
+	return p.app.list(ctx, p.token, p.r, sum, how)
+}
+
+// add takes a folder that is too large for one list: name by name, and each folder in it at once if GitHub can.
+func (p *part) add(ctx context.Context, sum, under string) error {
+	here, err := p.list(ctx, sum, "")
+	if err != nil {
+		return err
+	}
+	if here.Truncated {
+		return errTooMany
+	}
+	slices.SortFunc(here.Files, func(a, b File) int { return inOrder(a.Path, b.Path) })
+	for _, one := range here.Files {
+		if p.enough > mostFiles {
+			return nil
+		}
+		one.Path = path.Join(under, one.Path)
+		if one.Type != "tree" {
+			p.take(one)
+			continue
+		}
+		if !counts(File{Type: "blob", Path: one.Path + "/x"}) {
+			continue
+		}
+		all, err := p.list(ctx, one.Sum, "?recursive=1")
+		if err == nil && all.Truncated {
+			err = p.add(ctx, one.Sum, one.Path)
+		} else {
+			for _, file := range all.Files {
+				file.Path = path.Join(one.Path, file.Path)
+				p.take(file)
+			}
+		}
+		if err != nil {
+			return err
+		}
+	}
+	return nil
+}
+
+func (p *part) take(file File) {
+	if counts(file) {
+		p.files = append(p.files, file)
+		if !file.link() {
+			p.enough++
+		}
+	}
 }
 
 // text is one file. Larger ones aren't asked for.

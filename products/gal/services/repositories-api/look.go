@@ -37,6 +37,8 @@ const (
 	// mostTexts is for how many files of one repository GitHub is asked, so that one can't use up the whole turn of its team.
 	mostTexts = 500
 	mostLinks = 200
+	// mostLists is for how many folders of one repository GitHub is asked. It allows 5,000 questions an hour.
+	mostLists = 300
 	atOnce    = 4
 )
 
@@ -44,7 +46,7 @@ var closed = []string{"node_modules", ".git", "dist", "target"}
 
 // A problem of a repository itself: asking again before somebody changes it doesn't help.
 var (
-	errTooMany = errors.New("it has more files than GitHub lists at once")
+	errTooMany = errors.New("it has too many files in too many folders")
 	errTexts   = fmt.Errorf("it has more than %d files for agents", mostTexts)
 	errTaken   = errors.New("another repository already has its name here")
 )
@@ -275,6 +277,10 @@ func taken(all map[string]Known, id, project string) bool {
 func (l Looker) read(ctx context.Context, with reading, r Repository, before Known) (Known, []Said, error) {
 	known := Known{Name: r.Name, Pushed: r.Pushed, Branch: r.Branch, Gal: with.version, Project: before.Project}
 	tree, err := l.app.tree(ctx, with.token, r)
+	if errors.Is(err, errTooMany) {
+		known.Tree, known.Problem = tree.Sum, err.Error()
+		return known, nil, nil
+	}
 	if err != nil {
 		return known, nil, err
 	}
@@ -285,7 +291,7 @@ func (l Looker) read(ctx context.Context, with reading, r Repository, before Kno
 	}
 	known.Tree = tree.Sum
 	said, err := l.says(ctx, with.token, r, tree, before.Project != "")
-	if errors.Is(err, errTooMany) || errors.Is(err, errTexts) {
+	if errors.Is(err, errTexts) {
 		known.Problem, err = err.Error(), nil
 	}
 	for _, one := range said {
@@ -326,9 +332,6 @@ var aReport = regexp.MustCompile(`^/v1/(projects|decisions)/[A-Za-z0-9_-][A-Za-z
 // says lays the names and sizes of the files out in a folder, fetches the text of those that gal opens, and gives what gal says. No other file is fetched.
 // About a repository without files for agents it says something only if there were some before.
 func (l Looker) says(ctx context.Context, token string, r Repository, tree Tree, before bool) ([]Said, error) {
-	if tree.Truncated {
-		return nil, errTooMany
-	}
 	if !filepath.IsLocal(r.Name) || strings.Contains(r.Name, "/") {
 		return nil, errors.New("a repository can't be called that")
 	}
