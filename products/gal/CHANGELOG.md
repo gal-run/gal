@@ -2,17 +2,23 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
-## [0.3.1](https://github.com/gal-run/gal/releases/tag/v0.3.1) - 2026-12-24
+## [0.3.2](https://github.com/gal-run/gal/releases/tag/v0.3.2) - 2026-12-24
+
+### Changed
+
+- 0.3.0 and 0.3.1 were taken back on the day they came out, so there is no tag for them. The web app had pages in them that belong to a service of ours and not to GAL. Everything else of both is here.
+
+## 0.3.1 - 2026-12-24
 
 ### Removed
 
-- The library of the enforcement studies, which was beside GAL in `products/enforcement` and had a rule format of its own. GAL checks the same things in one format: commands, files when the work is done, the last answer, and what a program of yours decides. One thing it leaves to you: the library turned on Claude Code's sandbox, and `gal try` gives you the line for it. [Its code is in 0.3.0](https://github.com/gal-run/gal/tree/v0.3.0/products/enforcement).
+- The library of the enforcement studies, which was beside GAL in `products/enforcement` and had a rule format of its own. GAL checks the same things in one format: commands, files when the work is done, the last answer, and what a program of yours decides. One thing it leaves to you: the library turned on Claude Code's sandbox, and `gal try` gives you the line for it. [Its code is in 0.3.0](https://github.com/gal-run/gal/tree/cc446669b445e3f5bf71564ba357581ee3d9d129/products/enforcement).
 
 ### Added
 
 - One more line about [what GAL can't do](docs/limits.md): git still prints a file that was committed, also when a rule closes it.
 
-## [0.3.0](https://github.com/gal-run/gal/releases/tag/v0.3.0) - 2026-12-24
+## 0.3.0 - 2026-12-24
 
 `gal` now answers one question about what you write for your agents: does it arrive? It says what to do when it doesn't.
 
