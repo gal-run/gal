@@ -30,6 +30,7 @@ It rests on questions [003](../../research/agent-configuration/003-how-do-the-pa
 - **Governance API**: says who decided each rule, until when, and what it answers today (`/v1/decisions`). It writes down every change, and each line seals the ones before it.
 - **Sign in with GitHub** ([how](docs/team.md)). A team is an organization at GitHub, so nobody adds people by hand. Each team sees only its own projects, and computers send with a key that can't read. Behind it is one more service, the **accounts API**. Without it, everything works as before.
 - **Connect your repositories** ([how](docs/team.md#connect-your-repositories)). A team installs your GitHub App, and each repository with files for agents becomes a project. The **repositories API** reads it again after a push. It opens only the files that the scan opens: `gal scan --needs` names them.
+- **On a server, with Docker** ([how](docs/server.md)). One image holds the command, the services and the web app. There is no shell in it, and nothing runs as root.
 - **`gal send --show`** prints what would be sent, and sends nothing.
 - **Web app**: a page for your projects, one for each project with what arrives, what holds, who decided and what changed, a table of 27 agents, one page for each agent, and the documentation.
 - **[Documentation](docs/start.md)**, in the repository and in the web app.

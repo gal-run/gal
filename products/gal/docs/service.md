@@ -7,7 +7,7 @@ cd products/gal
 make run
 ```
 
-Then open http://127.0.0.1:3000. You need Rust 1.88, Go 1.26 and Node 24.
+Then open http://127.0.0.1:3000. You need Rust 1.88, Go 1.26 and Node 24. For a team, [Docker is enough](server.md).
 
 | Service | It answers |
 |---|---|

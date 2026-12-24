@@ -5,6 +5,10 @@ const policy = "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src
 
 const config: NextConfig = {
   poweredByHeader: false,
+  // No page needs Next's service that fetches and resizes pictures, so it is off.
+  images: { unoptimized: true },
+  // For the image: one folder with only what the app needs (../Dockerfile).
+  output: process.env.GAL_IMAGE ? 'standalone' : undefined,
   outputFileTracingRoot: __dirname,
   headers: async () => process.env.NODE_ENV === 'production'
     ? [{ source: '/:path*', headers: [{ key: 'Content-Security-Policy', value: policy }, { key: 'X-Content-Type-Options', value: 'nosniff' }, { key: 'Referrer-Policy', value: 'no-referrer' }] }]

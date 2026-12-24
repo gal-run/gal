@@ -1,0 +1,87 @@
+# GAL for a team on one server: docs/server.md says how. Only the web app can be reached, and only from the server itself, so that something with HTTPS stands before it.
+name: gal
+
+x-gal: &gal
+  image: gal
+  restart: unless-stopped
+  read_only: true
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  networks: [inside]
+  volumes: ["data:/data"]
+
+x-settings: &settings
+  GAL_TOKEN: ${GAL_TOKEN:?the word between the services, see docs/server.md}
+  GAL_DAYS: ${GAL_DAYS:-7}
+  GAL_CONFIGURATIONS_URL: http://configurations:8411
+  GAL_ENFORCEMENTS_URL: http://enforcements:8412
+  GAL_GOVERNANCE_URL: http://governance:8413
+  GAL_REPOSITORIES_URL: http://repositories:8415
+
+x-github: &github
+  <<: *settings
+  GITHUB_URL: ${GITHUB_URL:-https://github.com}
+  GITHUB_CLIENT_ID: ${GITHUB_CLIENT_ID:?your app at GitHub, see docs/team.md}
+  GAL_SIGNIN_ALLOWLIST: ${GAL_SIGNIN_ALLOWLIST:-}
+  GAL_SIGNIN_OPEN: ${GAL_SIGNIN_OPEN:-}
+
+services:
+  web:
+    <<: *gal
+    build: { context: ../.., dockerfile: products/gal/Dockerfile }
+    ports: ["127.0.0.1:3000:3000"]
+    networks: [inside, outside]
+    volumes: []
+    tmpfs: ["/app/web/.next/cache"]
+    environment:
+      GAL_WEB_HOST: ${GAL_WEB_HOST:?the name of your web app, such as gal.example.com}
+      GAL_ACCOUNTS_URL: http://accounts:8414
+      GAL_API_URL: http://configurations:8411
+      GAL_ENFORCEMENTS_URL: http://enforcements:8412
+      GAL_GOVERNANCE_URL: http://governance:8413
+      GAL_TERMS_URL: ${GAL_TERMS_URL:-}
+      GAL_PRIVACY_URL: ${GAL_PRIVACY_URL:-}
+
+  accounts:
+    <<: *gal
+    entrypoint: [/app/bin/accounts-api]
+    networks: [inside, outside]
+    environment:
+      <<: *github
+      GAL_ADDR: 0.0.0.0:8414
+      GAL_WEB: https://${GAL_WEB_HOST}
+      GITHUB_CLIENT_SECRET: ${GITHUB_CLIENT_SECRET:?the secret of your app at GitHub}
+
+  configurations:
+    <<: *gal
+    entrypoint: [/app/bin/configurations-api]
+    environment: { <<: *settings, GAL_ADDR: "0.0.0.0:8411" }
+
+  enforcements:
+    <<: *gal
+    entrypoint: [/app/bin/enforcements-api]
+    environment: { <<: *settings, GAL_ADDR: "0.0.0.0:8412" }
+
+  governance:
+    <<: *gal
+    entrypoint: [/app/bin/governance-api]
+    environment: { <<: *settings, GAL_ADDR: "0.0.0.0:8413" }
+
+  # Only with `docker compose --profile repositories up`: it needs the private key of your GitHub App.
+  repositories:
+    <<: *gal
+    profiles: [repositories]
+    entrypoint: [/app/bin/repositories-api]
+    networks: [inside, outside]
+    volumes: ["data:/data", "${GITHUB_PRIVATE_KEY_FILE:-./github-app.pem}:/run/github-app.pem:ro"]
+    environment:
+      <<: *github
+      GAL_ADDR: 0.0.0.0:8415
+      GITHUB_PRIVATE_KEY_FILE: /run/github-app.pem
+
+networks:
+  inside: { internal: true }
+  outside: {}
+
+volumes:
+  data: {}

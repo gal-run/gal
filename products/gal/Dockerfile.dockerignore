@@ -1,0 +1,11 @@
+# Only what the image is made of.
+*
+!products/gal/cli
+!products/gal/services
+!products/gal/web
+!products/gal/docs
+!research/agent-configuration/*/data
+products/gal/cli/target
+products/gal/services/bin
+products/gal/web/node_modules
+products/gal/web/.next
