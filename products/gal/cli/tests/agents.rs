@@ -138,9 +138,11 @@ fn project(items: &str) -> (tempfile::TempDir, PathBuf) {
     fs::write(root.join("../home/.gemini/settings.json"), settings.to_string()).unwrap();
     // In a new project OpenCode first fetches packages for its plugins, and ours needs none. A folder with them saves the wait.
     if let Some(packages) = std::env::var_os("GAL_TEST_OPENCODE_PACKAGES") {
-        let there = root.join(".opencode");
-        fs::create_dir_all(&there).unwrap();
-        assert!(Command::new("cp").arg("-r").arg(Path::new(&packages).join(".")).arg(&there).status().unwrap().success());
+        // In the project, and in the home folder, which is where a try takes them from.
+        for there in [root.join(".opencode"), root.join("../home/.config/opencode")] {
+            fs::create_dir_all(&there).unwrap();
+            assert!(Command::new("cp").arg("-r").arg(Path::new(&packages).join(".")).arg(&there).status().unwrap().success());
+        }
     }
     apply(&root);
     (dir, root)

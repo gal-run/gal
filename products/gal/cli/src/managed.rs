@@ -27,8 +27,9 @@ fn folder(agent: Agent) -> PathBuf {
         Agent::Gemini if cfg!(target_os = "macos") => "/Library/Application Support/GeminiCli",
         Agent::Gemini if cfg!(windows) => r"C:\ProgramData\gemini-cli",
         Agent::Gemini => "/etc/gemini-cli",
-        // It has no such switch for a project's plugins.
-        Agent::OpenCode => "",
+        Agent::OpenCode if cfg!(target_os = "macos") => "/Library/Application Support/opencode",
+        Agent::OpenCode if cfg!(windows) => r"C:\ProgramData\opencode",
+        Agent::OpenCode => "/etc/opencode",
     })
 }
 
@@ -45,7 +46,15 @@ pub fn sends_elsewhere(agent: Agent) -> bool {
         Agent::Claude => (files(), &["ANTHROPIC_", "CLAUDE_CODE_USE_", "apiKeyHelper", "forceLogin"]),
         Agent::Codex => (vec![folder(agent).join("managed_config.toml"), folder(agent).join("requirements.toml")], &["model_provider", "base_url", "forced_login"]),
         Agent::Gemini => (vec![folder(agent).join("settings.json")], &["\"auth\"", "BASE_URL"]),
-        Agent::OpenCode => return false,
+        Agent::OpenCode => {
+            // On a Mac a company can also send them as a profile of the device. We can't read one, so it counts.
+            let profiles = PathBuf::from("/Library/Managed Preferences");
+            let own = profiles.join(std::env::var_os("USER").unwrap_or_default());
+            if [profiles, own].iter().any(|f| f.join("ai.opencode.managed.plist").exists()) {
+                return true;
+            }
+            (vec![folder(agent).join("opencode.json"), folder(agent).join("opencode.jsonc")], &["\"model\"", "\"small_model\"", "\"provider\"", "\"enabled_providers\"", "\"disabled_providers\"", "baseURL"])
+        }
     };
     all.iter().filter_map(|f| fs::read_to_string(f).ok()).any(|text| words.iter().any(|w| text.contains(w)))
 }

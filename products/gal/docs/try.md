@@ -44,6 +44,7 @@ For a text that you `say`, *yes* means that it reached the model. It doesn't mea
 - What a rule changes or does: `replace`, `perform`, `set`, and rules about tool servers, searches and loading.
 - A command that is more than a program and plain words, or that names the program by its path. A try calls only a stand-in.
 - A rule about the last answer, or about every file.
+- A rule about the files that say what an agent runs, such as `.claude/`, `.codex/`, `.agents/` or `opencode.json`. What a try writes comes from your rules, so it writes nothing there.
 - Your company's managed settings are read where they lie on this computer. If they name the address of the model, no try is made: it could ask a real one.
 
 In the copy the project is trusted. Codex and Gemini CLI run your rules only once you trusted the project there, and a try can't see whether you did: type `/hooks` in Codex, and `/permissions` in Gemini CLI.

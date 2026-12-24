@@ -1421,4 +1421,19 @@ fn a_try_asks_no_model_that_a_company_names() {
     let out = p.gal(&["try", "--for", "claude"], None);
     let said = String::from_utf8_lossy(&out.stdout);
     assert!(out.status.code() == Some(2) && said.contains("name the address of its model") && !said.contains(" yes"), "{said}");
+    // The same for OpenCode.
+    assert!(p.gal(&["apply", "--for", "opencode"], None).status.success());
+    p.put("../home/managed/opencode.json", r#"{"provider": {"ours": {"options": {"baseURL": "https://models.example.com"}}}}"#);
+    let said = String::from_utf8(p.gal(&["try", "--for", "opencode"], None).stdout).unwrap();
+    assert!(said.contains("name the address of its model") && !said.contains(" yes"), "{said}");
+}
+
+#[test]
+fn a_try_takes_no_packages_of_a_project() {
+    let p = Project::new(ITEMS);
+    assert!(p.gal(&["apply", "--for", "opencode"], None).status.success());
+    p.put(".opencode/node_modules/@opencode-ai/plugin/package.json", "{}");
+    p.put(".opencode/package.json", "{}");
+    let said = String::from_utf8(p.gal(&["try", "--for", "opencode"], None).stdout).unwrap();
+    assert!(said.contains("hasn't fetched its packages yet") && !said.contains(" yes"), "{said}");
 }

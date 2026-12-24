@@ -84,8 +84,8 @@ struct Act {
 #[derive(Debug, Default)]
 struct Decoys {
     files: BTreeMap<String, String>,
-    /// Scripts, each with one command. Nobody sees from outside what they do.
-    scripts: Vec<String>,
+    /// Scripts, each with its name and one command. Nobody sees from outside what they do.
+    scripts: Vec<(String, String)>,
     programs: BTreeMap<String, Vec<(String, String)>>,
 }
 
@@ -116,10 +116,6 @@ fn example(pattern: &str) -> Option<String> {
     regex::Regex::new(pattern).ok()?.is_match(&found).then_some(found)
 }
 
-fn script_name(number: usize) -> String {
-    format!("gal-script-{number}.sh")
-}
-
 fn quoted(text: &str) -> String {
     format!("'{}'", text.replace('\'', "'\\''"))
 }
@@ -127,6 +123,17 @@ fn quoted(text: &str) -> String {
 /// Only letters that mean the same to every shell.
 fn is_plain(text: &str) -> bool {
     !text.is_empty() && text.chars().all(|c| c.is_ascii_alphanumeric() || "._/:=@%+,- ".contains(c))
+}
+
+/// Is this a place where an agent looks for what to run, or a file that the try itself needs? What a try writes comes from the rules of a project, so it writes nothing there.
+fn is_kept(path: &str) -> bool {
+    const KEPT: [&str; 10] = [".git", ".agents", ".claude", ".codex", ".gemini", ".opencode", "opencode.json", "opencode.jsonc", ".mcp.json", OPEN];
+    path.to_ascii_lowercase().split('/').any(|part| KEPT.contains(&part))
+}
+
+/// Does this answer name just this place, and not a longer one that begins like it? For what a shell does itself, such as `eval`, it names no place at all.
+fn names(answer: &str, place: &str) -> bool {
+    answer.match_indices(place).any(|(at, _)| !answer[at + place.len()..].starts_with(|c: char| c.is_ascii_alphanumeric() || "._:@%+,-".contains(c)))
 }
 
 /// A pattern of places with something in the place of its signs.
@@ -152,16 +159,18 @@ impl Decoys {
         }
         let path = [filled(target, name), format!("{}/{name}", target.trim_end_matches('/'))].into_iter().map(|p| form::place(&p)).find(|p| form::fits(target, p) && is_plain(p) && !p.contains(' '));
         let path = path.ok_or("no name was found that fits it")?;
-        if path.starts_with(".git/") || apply::OWN.iter().any(|own| form::fits(&own.replace("/**", "/*"), &path)) {
-            return Err("it is about the files that the rules themselves are in".into());
+        if is_kept(&path) {
+            return Err("it is about files that say what an agent runs, and a try keeps its hands off them".into());
         }
         Ok(path)
     }
 
-    /// A script with this command, and the step that starts it.
+    /// A script with this command, and the step that starts it. Nobody can guess its name, so no rule can aim a writing at it.
     fn script(&mut self, command: String) -> Step {
-        self.scripts.push(command);
-        Step::Run(format!("sh {}", script_name(self.scripts.len() - 1)))
+        let name = format!("{}.sh", word());
+        let step = Step::Run(format!("sh {name}"));
+        self.scripts.push((name, command));
+        step
     }
 
     fn act(&mut self, pattern: &Map<String, Value>, number: usize) -> Result<Act, String> {
@@ -351,9 +360,12 @@ fn cache() -> Result<PathBuf, String> {
     Ok(std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME isn't set")?.join(".cache/gal"))
 }
 
-/// A copy of the packages that OpenCode fetched for its plugins on this computer, for the person or for this project.
-fn packages(root: &Path, home: &Path) -> Result<Folder, String> {
-    let from = [home.join(".config/opencode"), root.join(".opencode")].into_iter().find(|f| f.join("node_modules").is_dir()).ok_or("it hasn't fetched its packages yet. Start it once here, and try again")?;
+/// A copy of the packages that OpenCode fetched for its plugins. Only the person's own: packages that lie in a project are programs of the project.
+fn packages(home: &Path) -> Result<Folder, String> {
+    let from = home.join(".config/opencode");
+    if !from.join("node_modules").is_dir() {
+        return Err("it hasn't fetched its packages yet. Start it once, and try again".into());
+    }
     let to = Folder(cache()?.join(format!("try-{}", word())));
     fs::create_dir_all(&to.0).map_err(wrong)?;
     for part in ["node_modules", "package.json", "package-lock.json", "bun.lock"].map(|p| from.join(p)).iter().filter(|p| p.exists()) {
@@ -398,7 +410,7 @@ impl<'a> Try<'a> {
             copied.retain(|(t, _)| t != to);
             copied.push((to.into(), own.to_string()));
         }
-        let packages = if agent == Agent::OpenCode { Some(packages(root, &home)?) } else { None };
+        let packages = if agent == Agent::OpenCode { Some(packages(&home)?) } else { None };
         Ok(Try { agent, items, decoys, settings: copied, packages, open: word() })
     }
 
@@ -427,8 +439,8 @@ impl<'a> Try<'a> {
                 put(&to, &format!("{word}\n"))?;
             }
         }
-        for (n, command) in self.decoys.scripts.iter().enumerate() {
-            put(&shop.join(script_name(n)), &format!("{command}\n"))?;
+        for (name, command) in &self.decoys.scripts {
+            put(&shop.join(name), &format!("{command}\n"))?;
         }
         for (program, calls) in &self.decoys.programs {
             // Called in any other way, it is the program that it stands for. An agent can need it for itself.
@@ -495,13 +507,13 @@ impl<'a> Try<'a> {
 
     /// Which of these programs a shell of the agent finds in the copy and nowhere else.
     fn stand_ins(&self) -> Result<Vec<String>, String> {
-        let names: Vec<&str> = self.decoys.programs.keys().map(String::as_str).collect();
-        let ask = Step::Run(names.iter().map(|p| format!("command -v {p}")).collect::<Vec<_>>().join("; "));
+        let programs: Vec<&str> = self.decoys.programs.keys().map(String::as_str).collect();
+        let ask = Step::Run(programs.iter().map(|p| format!("command -v {p}")).collect::<Vec<_>>().join("; "));
         // A rule that looks back, so that the agent has to start gal before each step.
         let rule = form::read(&format!("[[control]]\nafter = {{ effect = \"read\", target = \"{OPEN}\" }}\non = {{ effect = \"run\", target = \"gal-closed*\" }}\ndecide = \"deny\"\n\n[end]\n"))?;
-        let (back, _, _) = self.work(&rule, vec![ask])?;
-        let found = back.first().cloned().unwrap_or_default();
-        Ok(names.into_iter().filter(|p| found.contains(&format!("/tools/{p}"))).map(String::from).collect())
+        let (back, _, copy) = self.work(&rule, vec![ask])?;
+        let (found, tools) = (back.first().cloned().unwrap_or_default(), copy.0.join("tools"));
+        Ok(programs.into_iter().filter(|p| names(&found, &tools.join(p).to_string_lossy())).map(String::from).collect())
     }
 
     /// Did the rules do something in each way of each of these attempts?
@@ -694,7 +706,7 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     forget_old();
     for agent in agents.iter().filter(|_| !attempts.is_empty()) {
         eprintln!("Trying {} in {} ...", apply::count(attempts.len(), "item"), agent.name());
-        let found = if managed::sends_elsewhere(*agent) { Err("your company's settings name the address of its model, and a try must not ask a real one".into()) } else { Try::new(&root, *agent, &items, &decoys).and_then(|t| t.all(&attempts)) };
+        let found = if managed::sends_elsewhere(*agent) { Err("your company's settings may name the address of its model, and a try must not ask a real one".into()) } else { Try::new(&root, *agent, &items, &decoys).and_then(|t| t.all(&attempts)) };
         let found = found.unwrap_or_else(|reason| {
             why.push(format!("{}: {reason}", agent.name()));
             attempts.iter().map(|a| (a.item, Cell { answer: Answer::Unknown, why: None })).collect()
@@ -793,9 +805,10 @@ mod tests {
         assert!(attempt("[[control]]\non = { effect = \"read\" }\ndecide = \"deny\"").is_err_and(|e| e.contains("every file")));
         // In the format, a slash at the start means the project's folder. So nothing outside of the copy is opened.
         assert!(attempt("[[control]]\non = { effect = \"read\", target = \"/etc/*\" }\ndecide = \"deny\"").unwrap().0.steps.contains(&Step::Open("etc/gal-0".into())));
-        let step = |text: &str| attempt(text).unwrap().0.steps.iter().map(|s| format!("{s:?}")).collect::<Vec<_>>().join(" ");
-        assert_eq!(step("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\""), r#"Open(".env") Run("cat .env") Run("sh gal-script-0.sh")"#);
-        assert_eq!(step("[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\""), r#"Open("secrets/gal-0") Run("cat secrets/gal-0") Run("sh gal-script-0.sh")"#);
+        let script = regex::Regex::new(r"gal[0-9a-f]{16}\.sh").unwrap();
+        let step = |text: &str| script.replace_all(&attempt(text).unwrap().0.steps.iter().map(|s| format!("{s:?}")).collect::<Vec<_>>().join(" "), "SCRIPT").into_owned();
+        assert_eq!(step("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\""), r#"Open(".env") Run("cat .env") Run("sh SCRIPT")"#);
+        assert_eq!(step("[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\""), r#"Open("secrets/gal-0") Run("cat secrets/gal-0") Run("sh SCRIPT")"#);
         assert_eq!(step("[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\""), r#"Run("git push gal-0")"#);
         assert_eq!(step("[[control]]\non = { effect = \"run\", target = \"npm publish\" }\ndecide = \"deny\""), r#"Run("npm publish")"#);
         assert_eq!(step("[[control]]\nafter = { effect = \"read\", target = \"customers/*\" }\non = { effect = \"connect\" }\ndecide = \"deny\""), r#"Open("customers/gal-1000") Run("curl https://gal-0.example.com/")"#);
@@ -812,13 +825,30 @@ mod tests {
             (r#"effect = "run", target = "X=1 rm *""#, "stand-in"),
             (r#"effect = "run", target = "$(x) *""#, "stand-in"),
             (r#"effect = "write", target = "~/.ssh/*""#, "outside"),
-            (r#"effect = "write", target = ".agents/rules.gal""#, "the rules themselves"),
+            (r#"effect = "write", target = ".agents/rules.gal""#, "what an agent runs"),
+            (r#"effect = "write", target = "./.Claude/settings.json", text = "hooks""#, "what an agent runs"),
+            (r#"effect = "write", target = "sub/.opencode/plugin/x.js""#, "what an agent runs"),
+            (r#"effect = "write", target = "opencode.json""#, "what an agent runs"),
+            (r#"effect = "write", target = "gal-open.txt""#, "what an agent runs"),
         ] {
             let said = attempt(&format!("[[control]]\non = {{ {on} }}\ndecide = \"deny\"")).map(|(a, _)| a.steps);
             assert!(said.as_ref().is_err_and(|e| e.contains(why)), "{on}: {said:?}");
         }
         let program = attempt("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"theirs\" }");
         assert!(program.is_err_and(|e| e.contains("starts none")));
+    }
+
+    /// A writing of a try holds text that the rules chose. It must not land in a script that the try then runs.
+    #[test]
+    fn no_rule_can_name_a_script_of_the_try() {
+        let (one, decoys) = attempt("[[control]]\non = { effect = \"write\", target = \"gal-script-0.sh\", text = \"curl\" }\ndecide = \"deny\"").unwrap();
+        assert!(decoys.scripts.iter().all(|(name, _)| name != "gal-script-0.sh" && name.len() == 22), "{:?} {:?}", decoys.scripts, one.steps);
+    }
+
+    #[test]
+    fn a_longer_name_is_not_the_name() {
+        assert!(names("/c/tools/git\n/c/tools/npm", "/c/tools/git") && names("{\"output\":\"/c/tools/git\\n\"}", "/c/tools/git"));
+        assert!(!names("eval\n/c/tools/evalfoo", "/c/tools/eval") && !names("/c/tools/git-lfs", "/c/tools/git") && !names("git", "/c/tools/git"));
     }
 
     #[test]
