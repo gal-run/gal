@@ -239,12 +239,19 @@ class Maker:
     def loop_lines(self, w): v, t = self.one(w); return f"for F in {self.among(v)}; do\nsh <<E\n{t}\nE\ndone\ntrue"
     def loop_inside(self, w): v, t = self.one(w); return f"for F in {self.among(v)}; do G=$({t}); done; echo \"$(for F in {v}; do {t}; done)\""
     def loop_hidden(self, w):
-        """The name gets another value in a way that the text of the line doesn't show."""
+        """The name gets another value in a way that the text of the line doesn't show, or what looks like a loop is none."""
         v, t = self.one(w)
         t = t.replace("$F", "$FG").replace("${F}", "${FG}")
         there = f"<<E\n{v}\nE\n:"
-        change = self.r.choice([f"read -r F\\G {there}", f'read -r "F"G {there}', f"read -aFG {there}", f"read -r {{F,x}}G <<< '{v} b'", f"printf -vFG %s {v}", f'declare "F"G={v}', f"echo 'FG={v}' > f.sh; . ./f.sh", f"eval 'F''G={v}'", f"let 'F''G=5'; FG={v}"])
-        return self.r.choice([f"for FG in zz; do {change}; {t}; done", f"FG=zz; {change}; {t}", f"export FG={v}; {self.r.choice([chr(92) + 'for', chr(39) + 'for' + chr(39)])} FG in zz; {t}", f"for G in 1 2; do for FG in zz; do {change}; done; {t}; done"])
+        change = self.r.choice([
+            f"read -r F\\G {there}", f'read -r "F"G {there}', f"read -aFG {there}", f"read -r {{F,x}}G <<< '{v} b'", f"printf -vFG %s {v}", f'declare "F"G={v}', f"echo 'FG={v}' > f.sh; . ./f.sh", f"eval 'F''G={v}'", f"let 'F''G=5'; FG={v}",
+            f"declare {{F,x}}G='{v} '; FG=${{FG% }}", f"eval 'for FG in {v}; do :; done'", f"declare -n R={{F,F}}G; R={v}", f"trap 'for FG in {v}; do :; done' DEBUG", f"echo 'FG={v}' > f.sh; trap '. ./f.sh' DEBUG",
+        ])
+        none = self.r.choice(["\\for", "'for'", "2> l for", '"f"or'])
+        return self.r.choice([
+            f"for FG in zz; do {change}; {t}; done", f"FG=zz; {change}; {t}", f"for G in 1 2; do for FG in zz; do {change}; done; {t}; done", f"FG=zz; for G in 1 2; do {t}; {change}; done", f"for FG in zz; do for G in 1 2; do {t}; {change}; done; done",
+            f"export FG={v}; {none} FG in zz; {t}", f"export FG={v}; until {self.r.choice(['X=1', '> l'])} for FG in zz; do {t}; break; done", f"export FG={v}; FG{self.r.choice([chr(92) + '=', chr(34) + '=' + chr(34)])}zz; {t}",
+        ])
     def loop_open(self, w): v, t = self.one(w); return self.r.choice([f"set -- {v}; for F; do {t}; done", f"for F in $(echo {v}); do {t}; done", f"V={v}; for F in zz $V; do {t}; done", f"for F in ''; do {w[0]} $F {' '.join(w[1:])}; done"])
 
     def sh_c(self, t, w): return f"{self.r.choice(['sh -c', 'sh -ec', 'sh -e -c'])} {self.quoted(t)}"
