@@ -53,7 +53,7 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 | Word | What it does |
 |---|---|
 | `say = "…"` | tells the model something |
-| `decide = "deny"` | refuses it. `"ask"` asks a person first, and `"allow"` lets it through |
+| `decide = "deny"` | refuses it. `"ask"` asks a person first, and `"allow"` lets it through [for a time](#who-decided-and-until-when) |
 | `replace = ["find", "with"]` | changes the text that is about to be written or run |
 | `perform = "NAME"` | starts a program of yours |
 | `set = { effort = "high" }` | sets the model or its effort |
@@ -102,6 +102,23 @@ decide = { program = "tests" }
 In [our test](https://github.com/gal-run/gal/blob/main/research/agent-configuration/E006-the-foundation/README.md), Claude Code worked under a rule that no file may hold a certain word. Without a check, it handed the word over in 20 of 20 runs. With a check on its file tool alone, it did in 15. With one at the end that never gives way, it did in none.
 
 Claude Code, Codex and Gemini CLI have such a moment. OpenCode doesn't, and `gal apply` tells you.
+
+## Who decided, and until when
+
+A rule that refuses, asks or allows is somebody's decision. Write down whose it is, and when it ends:
+
+```toml
+[[control]]
+on = { effect = "run", target = "npm publish*" }
+decide = "allow"
+owner = "Dana"
+until = "2027-03-01"
+```
+
+- **`until`** is a day, in quotes. The decision counts until the end of that day in Greenwich. After it, the agent asks a person, until somebody decides again. An agent that can't ask, and a check at the end, refuse instead. A refusal that is over asks too, at the latest from your next `gal apply` on.
+- **`owner`** is a name. `gal send` shows it to your team, so take one that they know.
+- **`allow` needs both.** Without an owner and a date, `gal apply` leaves a permission out and tells you.
+- A refusal without them counts as before. Your team's page shows that it has no owner.
 
 ## Rules that always hold
 

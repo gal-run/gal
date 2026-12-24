@@ -1,9 +1,10 @@
 //! The commands, run as programs on made-up projects. The first tests are the rules of question 015 for what a person meets first.
 
+mod common;
+
+use common::takes;
 use serde_json::Value;
 use std::fs;
-use std::io::{Read, Write};
-use std::net::TcpListener;
 use std::path::Path;
 use std::process::{Command, Output, Stdio};
 use tempfile::TempDir;
@@ -340,30 +341,58 @@ fn files_that_pull_each_other_in_are_read_once() {
 #[test]
 fn only_names_and_answers_are_sent() {
     let dir = tree(FAULTS);
-    let server = TcpListener::bind("127.0.0.1:0").unwrap();
-    let to = format!("http://{}", server.local_addr().unwrap());
-    let request = std::thread::spawn(move || {
-        let (mut stream, _) = server.accept().unwrap();
-        let (mut all, mut part) = (Vec::new(), [0; 4096]);
-        loop {
-            let n = stream.read(&mut part).unwrap();
-            all.extend(&part[..n]);
-            let text = String::from_utf8_lossy(&all).into_owned();
-            let length = text.lines().find_map(|l| l.to_lowercase().strip_prefix("content-length: ").and_then(|n| n.parse::<usize>().ok()));
-            if text.split_once("\r\n\r\n").is_some_and(|(_, body)| body.len() >= length.unwrap_or(0)) {
-                stream.write_all(b"HTTP/1.1 204 No Content\r\n\r\n").unwrap();
-                return text;
-            }
-        }
-    });
+    let (to, got) = takes(1);
     let o = gal(dir.path(), programs(&[]).path(), &["send", "--to", &to]);
     assert!(o.status.success(), "{}", err(&o));
-    let request = request.join().unwrap();
+    let request = got.join().unwrap().remove(0);
     assert!(request.starts_with("PUT /v1/projects/"), "{request}");
     for (path, text) in FAULTS.iter().filter(|(_, text)| text.trim().len() > 4) {
         assert!(!request.contains(text.trim()), "the text of {path} was sent");
     }
     assert!(!request.contains(dir.path().to_str().unwrap()), "the folder's place on the computer was sent");
+}
+
+/// Who decided goes to the governance API: each rule by what it is about, with its owner and its date as they are written.
+#[test]
+fn who_decided_is_sent_with_the_rules() {
+    let rules = "[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nsay = \"Ask Dana for them.\"\nowner = \"Dana\"\nuntil = \"2000-01-31\"\n\n[[control]]\non = { effect = \"run\" }\ndecide = \"ask\"\n\n[[control]]\non = { effect = \"run\" }\ndecide = \"deny\"\n\n[[control]]\nevents = 9\ndecide = \"ask\"\n\n[end]\n";
+    let dir = tree(&[("AGENTS.md", "x\n"), (".agents/rules.gal", rules)]);
+    let (home, (to, got)) = (programs(&[]), takes(2));
+    let o = gal(dir.path(), home.path(), &["send", "--to", &to]);
+    assert!(o.status.success(), "{}", err(&o));
+    assert!(out(&o).contains("Nobody has tried these rules here yet"), "{}", out(&o));
+    let sent = got.join().unwrap().remove(1);
+    assert!(sent.starts_with("PUT /v1/decisions/"), "{sent}");
+    let body: Value = serde_json::from_str(sent.split_once("\r\n\r\n").unwrap().1).unwrap();
+    let none = Value::Null;
+    let expected: Vec<Value> = [("read secrets/*", "deny", "Dana", "2000-01-31"), ("run", "ask", "", ""), ("run (2)", "deny", "", ""), ("after 9 steps", "ask", "", "")].iter().map(|(rule, verdict, owner, until)| {
+        let or_none = |t: &str| if t.is_empty() { none.clone() } else { t.into() };
+        serde_json::json!({"rule": rule, "verdict": verdict, "owner": or_none(owner), "until": or_none(until)})
+    }).collect();
+    assert_eq!(body["decisions"], Value::Array(expected));
+    assert!(!sent.contains("Use pnpm") && !sent.contains("Ask Dana for them"), "a text of the rules was sent: {sent}");
+    // Its name is made up, because here no program tells it, and it stays the same.
+    let computer = body["computer"].as_str().unwrap().to_string();
+    assert_eq!(fs::read_to_string(home.path().join(".local/state/gal/computer")).unwrap(), computer);
+}
+
+/// What was tried with another version of an agent says nothing about this one.
+#[test]
+fn a_try_with_another_agent_is_sent_as_not_known() {
+    let rules = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    let dir = tree(&[("AGENTS.md", "x\n"), (".agents/rules.gal", rules)]);
+    let (home, (to, got)) = (programs(&[("claude", "exit 0")]), takes(3));
+    let of = gal_cli::record::sum(&dir.path().canonicalize().unwrap().to_string_lossy());
+    let tried = serde_json::json!({"of": "older", "agents": {"claude-code": {"when": 1_000_000, "program": "another", "held": 1, "failed": 0, "unknown": 0, "rules": {"deny read secrets/*": {"answer": "yes"}}}}});
+    put(home.path(), &format!(".local/state/gal/tried/{of}.json"), &tried.to_string());
+    let o = gal(dir.path(), home.path(), &["send", "--to", &to]);
+    assert!(o.status.success(), "{}", err(&o));
+    let sent = got.join().unwrap().remove(2);
+    let proof: Value = serde_json::from_str(sent.split_once("\r\n\r\n").unwrap().1).unwrap();
+    assert_eq!(proof["agents"], serde_json::json!([{"id": "claude-code", "name": "Claude Code", "at": 1_000_000}]));
+    assert_eq!(proof["rows"][0]["agents"]["claude-code"], serde_json::json!({"answer": "not known", "why": "there is another Claude Code since it was tried"}));
+    // The service sees by these two that the rules have changed since.
+    assert!(proof["tried"] == "older" && proof["rules"] == gal_cli::record::sum(rules).as_str(), "{proof}");
 }
 
 #[test]

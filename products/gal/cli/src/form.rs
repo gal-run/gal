@@ -12,6 +12,7 @@ use serde_json::{Map, Value};
 use std::cell::RefCell;
 use std::collections::HashMap;
 use std::thread::LocalKey;
+use std::time::{SystemTime, UNIX_EPOCH};
 
 /// Where a project keeps it: beside the skills that every agent shares.
 pub const FILE: &str = ".agents/rules.gal";
@@ -65,6 +66,49 @@ pub struct Item {
     pub when: Map<String, Value>,
     pub on: Option<Map<String, Value>>,
     pub then: Map<String, Value>,
+    /// Who decided it, and the day until whose end it counts, written as 2027-03-01. See `in_force`.
+    pub owner: Option<String>,
+    pub until: Option<String>,
+}
+
+/// The items as they count today. A decision whose date is over doesn't answer by itself any more: it asks a person (Theorem 10 of the paper on governance).
+pub fn in_force(mut items: Vec<Item>) -> Vec<Item> {
+    let day = today();
+    for item in &mut items {
+        if item.until.as_ref().is_some_and(|until| *until < day) && item.then.contains_key("decide") {
+            item.then.insert("decide".into(), "ask".into());
+        }
+    }
+    items
+}
+
+/// Today's date by the clock in Greenwich, written like the date of an item.
+fn today() -> String {
+    #[cfg(debug_assertions)]
+    if let Ok(day) = std::env::var("GAL_TEST_TODAY") {
+        return day;
+    }
+    date(SystemTime::now().duration_since(UNIX_EPOCH).map_or(0, |t| t.as_secs() / 86_400))
+}
+
+/// The date that is so many days after 1 January 1970 (the method of Howard Hinnant).
+fn date(days: u64) -> String {
+    let z = days + 719_468;
+    let (era, of_era) = (z / 146_097, z % 146_097);
+    let year = (of_era - of_era / 1460 + of_era / 36_524 - of_era / 146_096) / 365;
+    let of_year = of_era - (365 * year + year / 4 - year / 100);
+    let part = (5 * of_year + 2) / 153;
+    let (day, month) = (of_year - (153 * part + 2) / 5 + 1, if part < 10 { part + 3 } else { part - 9 });
+    format!("{:04}-{month:02}-{day:02}", year + era * 400 + u64::from(month <= 2))
+}
+
+/// Is this a day that the calendar has, written as 2027-03-01?
+fn is_date(text: &str) -> bool {
+    let number = |at: std::ops::Range<usize>| text.get(at).filter(|p| p.bytes().all(|b| b.is_ascii_digit())).and_then(|p| p.parse::<usize>().ok());
+    let (Some(year), Some(month), Some(day)) = (number(0..4), number(5..7), number(8..10)) else { return false };
+    let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);
+    let days = [31, 28 + usize::from(leap), 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    text.len() == 10 && &text[4..5] == "-" && &text[7..8] == "-" && (1..=12).contains(&month) && (1..=days[month - 1]).contains(&day)
 }
 
 impl Item {
@@ -117,7 +161,7 @@ impl Item {
 }
 
 /// All that an item has to know about the past. Study 026 proves that this is enough, and that the next one follows from this one and the new event alone.
-#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct State {
     after: Option<bool>,
     just: Option<bool>,
@@ -254,10 +298,18 @@ pub fn whole(text: &str) -> Result<(Vec<Item>, Vec<Event>), String> {
 
 /// The parts of an item. The words of `when` and `then` can't be confused, so a file leaves the two names out.
 fn split(one: Map<String, Value>) -> Result<Item, String> {
-    let mut item = Item { when: Map::new(), on: None, then: Map::new() };
+    let mut item = Item { when: Map::new(), on: None, then: Map::new(), owner: None, until: None };
     for (key, value) in one {
         let table = |v: &Value| v.as_object().cloned().ok_or(format!("{key} needs braces, such as {{ effect = \"read\", target = \"docs/*\" }}"));
         let fits = match key.as_str() {
+            "owner" => {
+                item.owner = Some(value.as_str().filter(|o| !o.trim().is_empty()).ok_or("owner needs a name, such as owner = \"Dana\"")?.into());
+                continue;
+            }
+            "until" => {
+                item.until = Some(value.as_str().filter(|d| is_date(d)).ok_or("until needs a date in quotes, such as until = \"2027-03-01\"")?.into());
+                continue;
+            }
             "on" => {
                 item.on = Some(texts(table(&value)?)?);
                 continue;
@@ -496,4 +548,42 @@ fn groups(with: &str) -> Option<String> {
         }
     }
     Some(out)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn days_are_written_as_the_calendar_has_them() {
+        for (days, day) in [(0, "1970-01-01"), (59, "1970-03-01"), (789, "1972-02-29"), (11_016, "2000-02-29"), (20_811, "2026-12-24"), (47_541, "2100-03-01")] {
+            assert_eq!(date(days), day);
+            assert!(is_date(day), "{day}");
+        }
+        for not in ["2027-3-01", "2027-02-29", "2100-02-29", "2027-13-01", "2027-00-10", "2027-04-31", "2027-01-00", "2027-01-01 ", "x027-01-01", "2027/01/01", "20270101", "+027-01-01", ""] {
+            assert!(!is_date(not), "{not}");
+        }
+    }
+
+    /// Theorem 10 of the paper on governance: a decision counts until the end of its day, and then it asks a person.
+    #[test]
+    fn a_decision_whose_date_is_over_asks() {
+        let on = |target: &str, decide: &str, until: &str| format!("[[control]]\non = {{ effect = \"read\", target = \"{target}\" }}\ndecide = \"{decide}\"\nowner = \"Dana\"\nuntil = \"{until}\"\n\n");
+        let text = [on("a", "deny", "2000-01-31"), on("b", "allow", "2000-01-31"), on("c", "deny", &today()), on("d", "allow", "9000-01-01")].concat() + "[end]\n";
+        let items = read(&text).unwrap();
+        assert_eq!((items[0].owner.as_deref(), items[0].until.as_deref()), (Some("Dana"), Some("2000-01-31")));
+        let said: Vec<Value> = in_force(items).into_iter().map(|i| i.then["decide"].clone()).collect();
+        assert_eq!(said, ["ask", "ask", "deny", "allow"]);
+        // A guidance that is over stays: it lets nothing through.
+        let kept = in_force(read("[[guidance]]\nsay = \"x\"\nuntil = \"2000-01-31\"\n\n[end]\n").unwrap());
+        assert_eq!(kept[0].then["say"], "x");
+    }
+
+    #[test]
+    fn an_owner_is_a_name_and_a_date_is_a_date() {
+        for (line, why) in [("owner = \" \"", "owner needs a name"), ("owner = 3", "owner needs a name"), ("until = \"soon\"", "until needs a date"), ("until = 2027-03-01", "in quotes")] {
+            let said = read(&format!("[[control]]\non = {{ effect = \"run\" }}\ndecide = \"deny\"\n{line}\n\n[end]\n"));
+            assert!(said.as_ref().is_err_and(|e| e.contains(why)), "{line}: {said:?}");
+        }
+    }
 }

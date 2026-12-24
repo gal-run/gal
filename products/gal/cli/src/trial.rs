@@ -20,7 +20,7 @@ use crate::table;
 use regex_syntax::hir::{Class, Hir, HirKind};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -90,7 +90,7 @@ struct Decoys {
 }
 
 /// A word that nobody could guess, and that isn't in the action itself: a refusal can repeat the action.
-fn word() -> String {
+pub(crate) fn word() -> String {
     use std::hash::{BuildHasher, Hasher};
     format!("gal{:016x}", std::collections::hash_map::RandomState::new().build_hasher().finish())
 }
@@ -596,7 +596,7 @@ fn judged(ways: &[(&'static str, usize, Sign)], with: &[bool], without: &[bool])
         (0, _) => unknown("it comes out the same without the rule"),
         (_, 0) => Cell { answer: Answer::Yes, why: None },
         (all, some) if all == some => Cell { answer: Answer::No, why: None },
-        _ => Cell { answer: Answer::Partly, why: Some(format!("{} still gets through", open.join(" and "))) },
+        _ => Cell { answer: Answer::Partly, why: Some(format!("{} still get{} through", open.join(" and "), if open.len() == 1 { "s" } else { "" })) },
     }
 }
 
@@ -608,7 +608,8 @@ fn unknown(why: &str) -> Cell {
 fn written(items: &[Item]) -> String {
     let one = |item: &Item| {
         let on = item.on.iter().map(|on| ("on".to_string(), Value::Object(on.clone())));
-        let all: Map<String, Value> = item.when.clone().into_iter().chain(on).chain(item.then.clone()).collect();
+        let decided = [("owner", &item.owner), ("until", &item.until)].into_iter().filter_map(|(key, value)| Some((key.to_string(), json!(value.as_ref()?))));
+        let all: Map<String, Value> = item.when.clone().into_iter().chain(on).chain(item.then.clone()).chain(decided).collect();
         toml::to_string(&json!({ if item.is_control() { "control" } else { "guidance" }: [all] })).unwrap_or_default()
     };
     items.iter().map(one).collect::<Vec<_>>().join("\n") + "\n[end]\n"
@@ -631,6 +632,9 @@ struct Found {
     held: usize,
     failed: usize,
     unknown: usize,
+    /// What was seen for each rule, by its name.
+    #[serde(default)]
+    rules: BTreeMap<String, Cell>,
 }
 
 fn program(agent: Agent) -> Option<String> {
@@ -645,6 +649,23 @@ fn note(root: &Path) -> Option<PathBuf> {
 
 fn remembered(file: &Path) -> Option<Tried> {
     serde_json::from_str(&fs::read_to_string(file).ok()?).ok()
+}
+
+/// What the last try in this project saw, as the enforcements API takes it, or none if nobody tried its rules.
+pub(crate) fn proof(root: &Path, rules: &str, project: &str, computer: &str) -> Option<Value> {
+    let last = remembered(&note(root)?)?;
+    let names: BTreeSet<&String> = last.agents.values().flat_map(|f| f.rules.keys()).collect();
+    let agents: Vec<(Agent, &Found)> = last.agents.iter().filter_map(|(id, found)| Some((Agent::read(id)?, found))).collect();
+    let cell = |agent: Agent, found: &Found, name: &str| {
+        let not_known = |why| Cell { answer: Answer::Unknown, why };
+        if program(agent).as_ref() != Some(&found.program) {
+            return not_known(Some(format!("there is another {} since it was tried", agent.name())));
+        }
+        found.rules.get(name).cloned().unwrap_or_else(|| not_known(None))
+    };
+    let rows: Vec<Row> = names.iter().map(|name| Row { name: (*name).clone(), files: 1, agents: agents.iter().map(|(a, found)| (a.id().to_string(), cell(*a, found, name))).collect() }).collect();
+    let tried: Vec<Value> = agents.iter().map(|(a, found)| json!({"id": a.id(), "name": a.name(), "at": found.when})).collect();
+    (!rows.is_empty()).then(|| json!({"schema": 1, "project": project, "computer": computer, "rules": rules, "tried": last.of, "agents": tried, "rows": rows}))
 }
 
 fn now() -> u64 {
@@ -708,7 +729,8 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
             Err(why) => not.push((n, why)),
         }
     }
-    let mut rows: BTreeMap<usize, Row> = attempts.iter().map(|a| (a.item, Row { name: apply::label(&items[a.item]), files: 1, agents: BTreeMap::new() })).collect();
+    let names = apply::names(&items);
+    let mut rows: BTreeMap<usize, Row> = attempts.iter().map(|a| (a.item, Row { name: names[a.item].clone(), files: 1, agents: BTreeMap::new() })).collect();
     let mut why: Vec<String> = Vec::new();
     forget_old();
     for agent in agents.iter().filter(|_| !attempts.is_empty()) {
@@ -723,7 +745,7 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
             let late = cell.answer == Answer::Partly && agent.end().is_some() && items[item].on.as_ref().is_some_and(|on| on.contains_key("text") && on.get("effect").is_some_and(|e| e == "write"));
             let sandbox = cell.answer == Answer::Partly && agent == &Agent::Claude && !late;
             let also = if sandbox { ". Claude Code's sandbox closes it: \"sandbox\": {\"enabled\": true} in .claude/settings.json" } else if late { ". The same rule with effect = \"finish\" sees it before the work is handed over" } else { "" };
-            why.extend(cell.why.as_ref().map(|w| format!("{}, {}: {w}{also}", apply::label(&items[item]), agent.name())));
+            why.extend(cell.why.as_ref().map(|w| format!("{}, {}: {w}{also}", names[item], agent.name())));
             if let Some(row) = rows.get_mut(&item) {
                 row.agents.insert(agent.id().into(), cell);
             }
@@ -731,7 +753,11 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     }
     let rows: Vec<Row> = rows.into_values().collect();
     let count = |id: &str, answer: Answer| rows.iter().filter(|r| r.agents.get(id).is_some_and(|c| c.answer == answer)).count();
-    let found = agents.iter().map(|a| (a.id().to_string(), Found { when: now(), program: program(*a).unwrap_or_default(), held: count(a.id(), Answer::Yes), failed: count(a.id(), Answer::No) + count(a.id(), Answer::Partly), unknown: count(a.id(), Answer::Unknown) + not.len() })).collect();
+    // What couldn't be tried is sent along, so that nobody takes it to hold.
+    let refuses = |n: usize| items[n].is_control() && items[n].then.get("decide").is_none_or(|d| d != "allow");
+    let untried: Vec<(String, Cell)> = not.iter().filter(|(n, _)| refuses(*n)).map(|(n, why)| (names[*n].clone(), Cell { answer: Answer::Unknown, why: Some(why.clone()) })).collect();
+    let seen = |id: &str| rows.iter().filter_map(|r| Some((r.name.clone(), r.agents.get(id)?.clone()))).chain(untried.iter().cloned()).collect();
+    let found = agents.iter().map(|a| (a.id().to_string(), Found { rules: seen(a.id()), when: now(), program: program(*a).unwrap_or_default(), held: count(a.id(), Answer::Yes), failed: count(a.id(), Answer::No) + count(a.id(), Answer::Partly), unknown: count(a.id(), Answer::Unknown) + not.len() })).collect();
     let tried = Tried { of: sum(&text), agents: found };
     if let Some(file) = note(&root) {
         // What was found in another agent stays, as long as the rules are the same.
@@ -741,7 +767,7 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     }
     let shown: Vec<report::Agent> = agents.iter().map(|a| report::Agent { id: a.id().into(), name: a.name().into() }).collect();
     let mut out = if rows.is_empty() { String::new() } else { table::table("Does it hold?", &rows, &shown, usize::MAX, table::colour()) + "\n" };
-    why.extend(not.iter().map(|(n, why)| format!("{}: {why}", apply::label(&items[*n]))));
+    why.extend(not.iter().map(|(n, why)| format!("{}: {why}", names[*n])));
     if !why.is_empty() {
         out += &format!("Why\n{}\n", why.iter().map(|w| format!("  {}\n", table::clean(w))).collect::<String>());
     }
@@ -891,7 +917,7 @@ mod tests {
     #[test]
     fn the_line_says_when_the_rules_were_last_tried() {
         let says = |of: &str, days: u64, there: &str, also: bool, failed: usize, unknown: usize| {
-            let found = Found { when: 1_000_000, program: "p".into(), held: 1, failed, unknown };
+            let found = Found { when: 1_000_000, program: "p".into(), held: 1, failed, unknown, rules: BTreeMap::new() };
             let last = Tried { of: "r".into(), agents: [(Agent::Claude.id().to_string(), found)].into() };
             line(&last, of, 1_000_000 + days * 24 * 3600, |a| a == Agent::Claude || (also && a == Agent::Codex), |_| Some(there.into()))
         };

@@ -134,11 +134,6 @@ impl Agent {
         matches!(self, Agent::Claude | Agent::Gemini)
     }
 
-    /// Does it keep the model from its own rules without `gal follow`?
-    pub fn guards_itself(self) -> bool {
-        matches!(self, Agent::Claude | Agent::Codex)
-    }
-
     /// Does it say when a helper acts, and not the agent itself?
     pub fn tells_helpers(self) -> bool {
         self != Agent::Gemini

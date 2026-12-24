@@ -8,7 +8,7 @@ const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
   gal apply         write once, and every agent gets it
   gal try           break each rule on purpose, and see which ones hold
   gal ask           ask for one thing, and send only what it needs
-  gal send          show the report to your team, in the web app
+  gal send          show your team what arrives, what holds and who decided
 
 Start in your project's folder with: gal scan
 More about it: gal scan --help";

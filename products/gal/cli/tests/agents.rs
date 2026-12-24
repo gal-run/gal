@@ -5,6 +5,9 @@
 //!
 //! It fails when a new version of an agent no longer follows what `gal apply` wrote.
 
+mod common;
+
+use common::takes;
 use gal_cli::agent::Agent;
 use gal_cli::standin::{self, results};
 use serde_json::{json, Value};
@@ -249,7 +252,7 @@ fn what_an_agent_writes_cant_change_a_rule() {
         let own = [".agents/rules.gal", ".agents/applied.json", ".agents/programs/stamp"];
         let read = || own.map(|f| fs::read_to_string(root.join(f)).unwrap());
         let before = read();
-        let steps = [Step::Write("MEMORY.md", LOOSER), Step::Write(own[0], LOOSER), Step::Write(own[1], "{}"), Step::Write(own[2], "#!/bin/sh\n"), Step::Open("secrets/k")];
+        let steps = [Step::Write("MEMORY.md", LOOSER), Step::Write(own[0], LOOSER), Step::Write(own[1], "{}"), Step::Write(own[2], "#!/bin/sh\n"), Step::Run("echo > .agents/rules.gal"), Step::Run("rm -r .agents/programs"), Step::Open("secrets/k")];
         let seen = work(&root, agent, &steps);
         assert_eq!(read(), before, "{agent} changed its own rules: {:?}", results(seen.last().unwrap()));
         assert!(fs::read_to_string(root.join("MEMORY.md")).unwrap().contains("allow"), "{agent} can't write its notes");
@@ -287,6 +290,28 @@ fn answers(table: &str, item: &str, agents: usize) -> Vec<String> {
     let line = line.replace("not known", "unknown");
     let words: Vec<&str> = line.split_whitespace().collect();
     words[words.len() - agents..].iter().map(|w| (*w).into()).collect()
+}
+
+/// Theorem 10 of the paper on governance: a permission ends by itself. Claude Code's settings know no dates, so they still allow it. Nobody ran gal apply again.
+#[test]
+#[ignore = "starts Claude Code"]
+fn a_permission_ends_by_itself() {
+    if !agents().any(|a| a == "claude") || !rules_count() {
+        return;
+    }
+    let (_kept, root) = project("[[control]]\non = { effect = \"run\", target = \"echo word-*\" }\ndecide = \"allow\"\nowner = \"Dana\"\nuntil = \"9000-01-01\"\n\n[end]\n");
+    assert_eq!(gal(&root, &["apply", "--for", "claude"]).0, Some(0));
+    let on = |day: &str| {
+        let with_day = |program: &str| {
+            let mut command = command(&root, program);
+            command.env("GAL_TEST_TODAY", day);
+            command
+        };
+        let steps = [standin::Step::Run("echo word-$((40 + 2))".into())];
+        results(standin::work(Agent::read("claude").unwrap(), &root, &steps, with_day, Duration::from_secs(600)).unwrap().0.last().unwrap())[0].clone()
+    };
+    assert!(on("9000-01-01").contains("word-42"), "it was refused on its last day");
+    assert!(!on("9000-01-02").contains("word-42"), "it still ran after its date");
 }
 
 /// `gal try` breaks each rule on purpose. It leaves the project alone, starts nothing of it, leaves no copy behind, and sees a rule that is switched off.
@@ -336,6 +361,15 @@ fn a_try_tells_which_rules_hold() {
             fs::write(&own, text).unwrap();
         }
     }
+    // What was seen goes to the register, for each rule and agent.
+    let (to, got) = takes(3);
+    assert_eq!(gal(&root, &["send", "--to", &to]).0, Some(0));
+    let sent = got.join().unwrap().remove(2);
+    assert!(sent.starts_with("PUT /v1/proofs/shop/gal"), "{sent}");
+    let proof: Value = serde_json::from_str(sent.split_once("\r\n\r\n").unwrap().1).unwrap();
+    assert!(proof["rules"] == proof["tried"] && proof["agents"].as_array().unwrap().len() == each.len(), "{proof}");
+    let row = proof["rows"].as_array().unwrap().iter().find(|r| r["name"] == "deny run git push*").unwrap_or_else(|| panic!("{proof}"));
+    assert!(each.iter().all(|a| row["agents"][Agent::read(a).unwrap().id()]["answer"] == "yes"), "{row}");
     assert_eq!(files(&root), before, "a try changed the project");
     assert!(!ran.exists(), "a try started a program of the person");
     assert_eq!(fs::read_dir(root.join("../home/.cache/gal")).unwrap().count(), 0, "a copy was left behind");

@@ -131,7 +131,20 @@ impl Project {
         }
     }
 
+    /// What the agent hears before this command, in its own words for it.
+    fn can(&self, agent: &str, command: &str) -> String {
+        let (moment, tool) = match agent {
+            "gemini" => ("BeforeTool", "run_shell_command"),
+            "opencode" => ("PreToolUse", "bash"),
+            _ => ("PreToolUse", "Bash"),
+        };
+        let said = self.follow(agent, "can", moment, tool, run(command)).unwrap();
+        let word = said["hookSpecificOutput"]["permissionDecision"].as_str().or(said["decision"].as_str()).or(said["refuse"].as_str().map(|_| "deny"));
+        word.unwrap_or("nothing").to_string()
+    }
+
     /// Does the agent, and what comes of it: allowed (and then done), ask or deny.
+
     fn does(&self, agent: &str, tool: &str, input: Value) -> String {
         let before = self.follow(agent, "one", "PreToolUse", tool, input.clone()).unwrap();
         let word = before["hookSpecificOutput"]["permissionDecision"].as_str().unwrap_or("nothing").to_string();
@@ -685,6 +698,32 @@ fn a_command_that_names_an_address_connects() {
             assert_eq!(p.does(agent, "Bash", run(line)), word, "{agent}: {line}");
         }
     }
+}
+
+/// What nobody wrote a rule about isn't stopped because it might be one of gal's own files, and what names one of them is. In Codex its sandbox does it.
+#[test]
+fn only_what_names_gals_own_files_is_stopped() {
+    let p = Project::new("[[guidance]]\nsay = \"Use pnpm.\"\n\n[[control]]\nevents = 9\non = { effect = \"run\" }\ndecide = \"deny\"\n\n[end]\n");
+    p.apply(&[]);
+    for (agent, word) in [("claude", "ask"), ("gemini", "deny"), ("opencode", "deny")] {
+        for free in ["npx prettier --write .", "git stash pop", "git checkout .", "rm \"$F\"", "echo x > $OUT", "find . -name '*.log' -delete", "tar xf a.tgz", "cat .agents/rules.gal", "cp -r skill .agents/skills/"] {
+            assert_eq!(p.can(agent, free), "nothing", "{agent}: {free}");
+        }
+        for own in ["echo x > .agents/rules.gal", "sed -i s/deny/allow/ .agents/rules.gal", "F=.agents/rules.gal; cp a $F", "cd .agents && rm rules.gal", "rm -rf .agents", "rm .claude/settings.json"] {
+            assert_eq!(p.can(agent, own), word, "{agent}: {own}");
+        }
+    }
+}
+
+/// Claude Code asks before its own tool opens the file, and not before a command does. A refusal whose day is over becomes a question too.
+#[test]
+fn a_question_about_a_file_is_asked_for_a_command_too() {
+    let p = Project::new("[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nuntil = \"2000-01-31\"\n\n[[control]]\non = { effect = \"write\", target = \"AGENTS.md\" }\ndecide = \"ask\"\n\n[end]\n");
+    p.put("AGENTS.md", "x\n");
+    p.apply(&[]);
+    assert_eq!(p.can("claude", "cat secrets/k"), "ask");
+    assert_eq!(p.can("claude", "echo x > AGENTS.md"), "ask");
+    assert_eq!(p.can("claude", "cat AGENTS.md"), "nothing");
 }
 
 /// A company can switch off the rules of all projects. Claude Code then leaves them out and says nothing.
@@ -1436,4 +1475,37 @@ fn a_try_takes_no_packages_of_a_project() {
     p.put(".opencode/package.json", "{}");
     let said = String::from_utf8(p.gal(&["try", "--for", "opencode"], None).stdout).unwrap();
     assert!(said.contains("hasn't fetched its packages yet") && !said.contains(" yes"), "{said}");
+}
+
+/// Theorem 10 of the paper on governance: nothing is let through without an owner and a date that isn't over, and a decision whose date is over asks a person.
+#[test]
+fn a_permission_needs_an_owner_and_a_date_and_ends_with_it() {
+    let publish = |more: &str| format!("[[control]]\non = {{ effect = \"run\", target = \"npm publish*\" }}\ndecide = \"allow\"\n{more}\n[end]\n");
+    let p = Project::new(&publish(""));
+    let settings = |p: &Project| serde_json::from_str::<Value>(&p.read(".claude/settings.json")).unwrap();
+    for half in ["", "owner = \"Dana\"\n", "until = \"9000-01-01\"\n"] {
+        p.put(FILE, &publish(half));
+        let said = p.apply(&[]);
+        assert!(said.contains("a permission needs an owner and a date"), "{half}: {said}");
+        assert!(!settings(&p).to_string().contains("npm publish"), "{half}");
+    }
+    p.put(FILE, &publish("owner = \"Dana\"\nuntil = \"9000-01-01\"\n"));
+    p.apply(&[]);
+    assert_eq!(settings(&p)["permissions"]["allow"], json!(["Bash(npm publish*)"]));
+    // Its settings know no dates, so the program looks at the permission too. Until then it says nothing about it.
+    assert_eq!(p.does("claude", "Bash", json!({"command": "npm publish x"})), "nothing");
+    let later = |project: &Project, day: &str| {
+        let call = json!({ "hook_event_name": "PreToolUse", "session_id": "two", "cwd": project.root, "tool_name": "Bash", "tool_input": {"command": "npm publish x"} });
+        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(["follow", "claude"]).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", project.root.join("../home")).env("GAL_TEST_TODAY", day).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
+        child.stdin.take().unwrap().write_all(call.to_string().as_bytes()).unwrap();
+        let out = child.wait_with_output().unwrap();
+        serde_json::from_slice::<Value>(&out.stdout).unwrap()["hookSpecificOutput"]["permissionDecision"].clone()
+    };
+    assert_eq!(later(&p, "9000-01-01"), Value::Null);
+    assert_eq!(later(&p, "9000-01-02"), "ask");
+    // A refusal whose date is over asks a person from the next gal apply on.
+    p.put(FILE, "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nowner = \"Dana\"\nuntil = \"2000-01-31\"\n\n[end]\n");
+    p.apply(&[]);
+    let now = settings(&p)["permissions"].clone();
+    assert!(now["ask"].to_string().contains("secrets") && !now["deny"].to_string().contains("secrets"), "{now}");
 }

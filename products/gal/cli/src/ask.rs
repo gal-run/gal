@@ -125,7 +125,7 @@ impl Asker {
             Some(file) => {
                 let root = here.ancestors().find(|f| f.join(form::FILE).is_file()).unwrap_or(&here).to_path_buf();
                 let text = std::fs::read_to_string(file).map_err(|e| format!("{}: {}", form::FILE, e.kind()))?;
-                let items = form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
+                let items = form::in_force(form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?);
                 // Without this, the agent would never hear of the rules.
                 if !Record::read(&root)?.has(Agent::Claude) {
                     return Err("Claude Code doesn't follow the rules of this project yet. Run gal apply first".into());

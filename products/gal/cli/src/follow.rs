@@ -85,6 +85,8 @@ struct Moment<'a> {
     call: &'a Value,
     root: PathBuf,
     items: Vec<Item>,
+    /// What keeps the agent from changing its own rules. Nobody wrote these, so they count only where an action names such a file, and never where it might be one.
+    guards: Vec<Item>,
     /// What each item knows about everything up to now.
     states: Vec<State>,
     /// What happened before the session, if the file tells it.
@@ -110,18 +112,20 @@ impl<'a> Moment<'a> {
         let start = std::env::var_os("CLAUDE_PROJECT_DIR").filter(|_| agent == Agent::Claude).map_or(cwd, PathBuf::from);
         let root = real(&start).ancestors().find(|f| f.join(form::FILE).is_file()).ok_or(format!("{} isn't there. Take the program out of the agent's settings, or put the file back", form::FILE))?.to_path_buf();
         let text = fs::read_to_string(root.join(form::FILE)).map_err(|e| format!("{}: {}", form::FILE, e.kind()))?;
-        let (mut items, before) = form::whole(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
+        let (items, before) = form::whole(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
+        let mut items = form::in_force(items);
         // What the agent's own settings say already isn't said twice. After a change of the file that nobody applied, everything counts here.
         let ignored = managed::ignores(agent).rules;
         if let Some(mine) = Record::read(&root)?.followed(agent, &text) {
             items = items.into_iter().enumerate().filter(|(n, item)| mine.contains(n) || ignored && item.is_control()).map(|(_, item)| item).collect();
         }
-        items.extend(apply::guards().filter(|_| ignored || !agent.guards_itself()));
+        // Codex's sandbox keeps commands out too. Claude Code's own rules ask only about its file tools.
+        let guards = apply::guards().filter(|_| agent != Agent::Codex).collect();
         let session: String = call["session_id"].as_str().unwrap_or("none").chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
         let looks_back = items.iter().any(Item::looks_back);
         let log = looks_back.then(|| histories().map(|f| f.join(format!("{session}.gal"))).ok_or("there is no home folder for the list of what happened")).transpose()?;
         let start = form::go_on(&items, &items.iter().map(Item::at_start).collect::<Vec<_>>(), &before);
-        let mut it = Moment { agent, call, root, items, states: start, before, log, upto: 0 };
+        let mut it = Moment { agent, call, root, items, guards, states: start, before, log, upto: 0 };
         it.catch_up(&text)?;
         Ok(it)
     }
@@ -203,8 +207,15 @@ impl<'a> Moment<'a> {
         // The parts of an action come one after the other, and `cat customers/a; curl https://a.org` reads before it connects. For
         // `just`, the last action is the one before all of this, so what was known then counts as well.
         let mut states = self.states.clone();
+        // They look at nothing that came before.
+        let start = State::default();
+        let guards: Vec<Known> = self.guards.iter().map(|item| (item, &start)).collect();
         for event in &events {
             for e in seen_as(event) {
+                // A part without a target is a file that a command doesn't name.
+                if e.target.is_some() || !e.part {
+                    ask(&guards, Some(&e));
+                }
                 ask(&on, Some(&e));
                 ask(&self.known(true, &states), Some(&e));
             }
@@ -493,7 +504,8 @@ impl<'a> Moment<'a> {
             return vec![Some(self.seen(path))];
         }
         let folder = if self.root.starts_with(&found) { String::new() } else { self.seen(path) + "/" };
-        let named = self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
+        let guards = self.guards.iter().filter(|_| !folder.is_empty());
+        let named = self.items.iter().chain(guards).flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
         let meets = |p: &String| p.starts_with(&folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]));
         let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));
         inside.chain((!folder.is_empty()).then(|| Some(format!("{folder}*")))).collect()

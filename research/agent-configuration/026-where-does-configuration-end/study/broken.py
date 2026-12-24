@@ -33,7 +33,6 @@ FAULTS = [
     ("the pattern of a command is shortened like a path", "form.rs", ".map(|is| is || matches(&COMMANDS, glob, target, command) == Some(true))", ""),
     ("what a company switched off arrives", "apply.rs", "if ignores.rules && !carried", "if false"),
     ("gal doesn't carry the rules that a company switched off", "follow.rs", " || ignored && item.is_control()", ""),
-    ("where a company switched off the rules, nobody guards gal's own files", "follow.rs", "items.extend(apply::guards().filter(|_| ignored || !agent.guards_itself()));", ""),
     ("a command that isn't understood is allowed", "follow.rs", ".filter(|_| read.lost || every.len() > MANY)", ".filter(|_| false)"),
     ("only the first word after sudo is a command", "shell.rs", "k += usize::from(rest.is_empty());", "k += 0;"),
     ("a calculation hides the lines after it", "shell.rs", "let sum = chars.next_if_eq(&'(').is_some();", "let sum = false;"),
@@ -56,7 +55,7 @@ FAULTS = [
     ("a link beside a file is followed", "apply.rs", "let _ = fs::remove_file(&beside);\n    let done = fs::File::create_new(&beside)", "let done = fs::File::create(&beside)"),
     ("a changed record isn't noticed", "apply.rs", "self.changes.is_empty() && self.recorded", "self.changes.is_empty()"),
     ("a program that gal starts isn't guarded", "apply.rs", "items.iter().any(Item::is_control) || !wrote.follows.is_empty()", "items.iter().any(Item::is_control)"),
-    ("a rule without an effect is only about files", "apply.rs", "Some(Way::Rules(decision, rules, effect.is_none_or(|e| e == \"connect\")))", "Some(Way::Rules(decision, rules, false))"),
+    ("a rule without an effect is only about files", "apply.rs", "effect.is_none_or(|e| e == \"connect\") || file", "file"),
     ("a program that a person put beside ours goes too", "apply.rs", "programs.len() == all || !programs.is_empty()", "programs.len() == all"),
     ("what the shell fills in disappears from the word", "shell.rs", "self.word.get_or_insert_default().push_str(UNKNOWN);", "self.word.get_or_insert_default();"),
     ("a program that nobody knows starts unseen", "shell.rs", "head if head.contains(['$', '*', '?'])", "head if head.contains(['*', '?'])"),
@@ -184,6 +183,21 @@ FAULTS = [
     ("no text is found for a repeated part", "trial.rs", ".repeat(r.min as usize)", ".repeat(0)"),
     ("rules that weren't applied are tried", "trial.rs", "find(|a| record.followed(**a, &text).is_none())", "find(|_| false)"),
     ("gal scan says nothing about trying", "scan.rs", "println!(\"{line}\");", "let _ = line;"),
+    ("a decision ends a day early", "form.rs", "is_some_and(|until| *until < day)", "is_some_and(|until| *until <= day)"),
+    ("a decision never ends", "form.rs", 'item.then.insert("decide".into(), "ask".into());', ""),
+    ("a date that the calendar doesn't have counts", "form.rs", "(1..=days[month - 1]).contains(&day)", "(1..=31).contains(&day)"),
+    ("a permission needs no owner and no date", "apply.rs", "decision == Some(Decision::Allow) && (item.owner.is_none() || item.until.is_none())", "false"),
+    ("a permission ends only with the next gal apply", "apply.rs", "Ok((Way::Rules(Decision::Allow, rules, true), None))", "Ok((Way::Rules(Decision::Allow, rules, false), None))"),
+    ("the program that an agent starts knows no dates", "follow.rs", "let mut items = form::in_force(items);", "let mut items = items;"),
+    ("two rules have one name", "apply.rs", 'if *n > 1 { format!("{name} ({n})") } else { name }', "name"),
+    ("a try with another agent counts", "trial.rs", "if program(agent).as_ref() != Some(&found.program) {\n            return not_known", "if false {\n            return not_known"),
+    ("the service gets the sum of the tried rules for that of the rules", "trial.rs", '"rules": rules, "tried": last.of', '"rules": last.of, "tried": last.of'),
+    ("in Claude Code, a command can change the rules", "follow.rs", "filter(|_| agent != Agent::Codex)", "filter(|_| !matches!(agent, Agent::Codex | Agent::Claude))"),
+    ("a command that might touch gal's own files is stopped", "follow.rs", "if e.target.is_some() || !e.part {", "if true {"),
+    ("a command about the whole project is one about gal's own files", "follow.rs", "self.guards.iter().filter(|_| !folder.is_empty())", "self.guards.iter()"),
+    ("in Claude Code, a command opens a file without the question", "apply.rs", " || file && decision == Decision::Ask", ""),
+    ("a refusal that becomes a question is another rule", "send.rs", "map_or(\"everything\".into(), |(_, about)| about.trim_start().to_string())", "map_or(\"everything\".into(), |_| apply::label(item))"),
+    ("a decision is sent as it counts today", "send.rs", 'let items = form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?;', 'let items = form::in_force(form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?);'),
 ]
 
 
@@ -192,7 +206,8 @@ PARTS = 5
 
 def some(faults, build):
     """Plants these faults one after the other, in a copy and a build folder of its own."""
-    env = {**os.environ, "CARGO_TARGET_DIR": str(build), "CARGO_BUILD_JOBS": "3"}
+    # What a debugger would need takes most of the time to write, and no test reads it.
+    env = {**os.environ, "CARGO_TARGET_DIR": str(build), "CARGO_BUILD_JOBS": "3", "CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}
     missed = []
     with tempfile.TemporaryDirectory() as folder:
         top = pathlib.Path(folder)
@@ -201,7 +216,7 @@ def some(faults, build):
             # With the dates of today. With the old ones cargo takes a program that an earlier run broke for the right one.
             shutil.copytree(part, top / part.relative_to(TOP), ignore=shutil.ignore_patterns("target"), copy_function=shutil.copy)
         cli = top / "products/gal/cli"
-        test = lambda: subprocess.run(["cargo", "test", "--quiet", "--lib", "--test", "form", "--test", "apply"], cwd=cli, env=env, capture_output=True, text=True)
+        test = lambda: subprocess.run(["cargo", "test", "--quiet", "--lib", "--test", "form", "--test", "apply", "--test", "commands"], cwd=cli, env=env, capture_output=True, text=True)
         first = test()
         assert first.returncode == 0, first.stdout + first.stderr
         for name, file, right, wrong in faults:

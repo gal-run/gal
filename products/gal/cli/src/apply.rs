@@ -65,10 +65,10 @@ enum Way {
     Theirs,
 }
 
-/// Who can change these files can change every rule. Claude Code's own rules and Codex's sandbox guard them. Everywhere else `gal follow` does it.
+/// Who can change these files can change every rule. Codex's sandbox guards them. Claude Code's own rules do it for its file tools, and `gal follow` for the rest.
 pub fn guards() -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    OWN.iter().map(move |path| Item { when: Map::new(), on: Some(map(json!({ "effect": "write", "target": path.replace("/**", "/*") }))), then: map(json!({ "decide": "ask" })) })
+    OWN.iter().map(move |path| Item { when: Map::new(), on: Some(map(json!({ "effect": "write", "target": path.replace("/**", "/*") }))), then: map(json!({ "decide": "ask" })), owner: None, until: None })
 }
 
 /// The way for one item, with what is only half true about it, or why there is none.
@@ -170,12 +170,18 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
             if decision.is_some_and(there) {
                 return Ok((Way::Theirs, None));
             }
+            // Nothing is let through without somebody who gave the permission and a day when it ends (Theorem 10 of the paper on governance).
+            if decision == Some(Decision::Allow) && (item.owner.is_none() || item.until.is_none()) {
+                return Err("a permission needs an owner and a date when it ends: add owner = \"a name\" and until = \"2027-03-01\"".into());
+            }
             let own = decision.filter(|_| always && on("text").is_none() && matches!(on("by"), None | Some("model"))).and_then(|d| match agent {
                 Agent::Claude => claude_rules(d, on("effect"), on("target")),
                 Agent::Codex => codex_rule(root, d, on("effect"), on("target"), theirs),
                 _ => None,
             });
             match (own, decision) {
+                // The agent's settings know no dates, so the program carries a permission too: after its date it asks, also before anybody ran gal apply again.
+                (Some(Way::Rules(Decision::Allow, rules, _)), _) => Ok((Way::Rules(Decision::Allow, rules, true), None)),
                 (Some(own), _) => Ok((own, None)),
                 (None, Some(Decision::Allow)) => Err(format!("{} decides by itself what it allows, and its settings can't say this", agent.name())),
                 (None, Some(Decision::Ask)) if !agent.asks() => Ok((Way::Follow, Some(format!("it refuses, because {} can't ask a person here", agent.name())))),
@@ -240,7 +246,9 @@ fn claude_rules(decision: Decision, effect: Option<&str>, target: Option<&str>) 
         _ => return None,
     };
     // Without an effect the item is about every action, and not only about the files that these two rules guard. A command can open an address too.
-    Some(Way::Rules(decision, rules, effect.is_none_or(|e| e == "connect")))
+    // And what Claude Code refuses for a file it also refuses for a command that names the file, but it doesn't ask there.
+    let file = matches!(effect, Some("read" | "write"));
+    Some(Way::Rules(decision, rules, effect.is_none_or(|e| e == "connect") || file && decision == Decision::Ask))
 }
 
 fn codex_rule(root: &Path, decision: Decision, effect: Option<&str>, target: Option<&str>, theirs: &Theirs) -> Option<Way> {
@@ -712,7 +720,7 @@ fn put(doc: &mut DocumentMut, name: &str, value: &Value) -> Result<(), String> {
 /// What the project says once, or none when it says nothing. `Err` says what is wrong with the file.
 pub fn items(root: &Path) -> Option<Result<(String, Vec<Item>), String>> {
     let text = text_of(root, form::FILE).transpose()?;
-    Some(text.and_then(|text| form::read(&text).map(|items| (text, items))))
+    Some(text.and_then(|text| form::read(&text).map(|items| (text, form::in_force(items)))))
 }
 
 /// The files of the project without those that hold nothing but what we wrote.
@@ -724,6 +732,27 @@ pub fn without_ours(root: &Path, files: &[Walked]) -> Vec<Walked> {
     };
     let ours = |path: &str| path.starts_with(TEXTS) || [COMMANDS, GEMINI_TEXT, PLUGIN].contains(&path) || Agent::ALL.into_iter().any(|a| (a.files().0 == path || a.files().1 == path) && empty(a, path));
     files.iter().filter(|f| !ours(&f.path)).cloned().collect()
+}
+
+
+/// What each item is called where others see it.
+pub(crate) fn names(items: &[Item]) -> Vec<String> {
+    unique(items.iter().map(label))
+}
+
+/// Names that are short enough to send, and no two alike.
+pub(crate) fn unique(names: impl Iterator<Item = String>) -> Vec<String> {
+    let mut seen: BTreeMap<String, usize> = BTreeMap::new();
+    let one = |mut name: String| {
+        // The services take no line that is longer than 500 bytes.
+        while name.len() > 300 {
+            name.pop();
+        }
+        let n = seen.entry(name.clone()).or_default();
+        *n += 1;
+        if *n > 1 { format!("{name} ({n})") } else { name }
+    };
+    names.map(one).collect()
 }
 
 /// An item in a few words.

@@ -15,7 +15,7 @@ use crate::registry;
 use crate::servers;
 use crate::spelling;
 use crate::walk::Walked;
-use serde::Serialize;
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
 use std::fs;
@@ -26,7 +26,7 @@ const CLAUDE: &str = "claude-code";
 const CODEX: &str = "openai-codex";
 const GEMINI: &str = "gemini-cli";
 
-#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 pub enum Answer {
     #[serde(rename = "no")]
     No,
@@ -49,7 +49,7 @@ impl Answer {
     }
 }
 
-#[derive(Debug, Clone, PartialEq, Eq, Serialize)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Cell {
     pub answer: Answer,
     #[serde(skip_serializing_if = "Option::is_none")]
