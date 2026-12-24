@@ -135,8 +135,10 @@ dependencies = [
 name = "gal-cli"
 version = "0.3.0"
 dependencies = [
+ "base64",
  "regex",
  "regex-syntax",
+ "ring",
  "serde",
  "serde_json",
  "sha2",

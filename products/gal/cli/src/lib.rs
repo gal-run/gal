@@ -12,6 +12,7 @@
 pub mod agent;
 pub mod apply;
 pub mod ask;
+pub mod company;
 pub mod compose;
 pub mod finish;
 pub mod follow;

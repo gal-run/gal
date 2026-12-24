@@ -83,7 +83,7 @@ pub fn in_force(mut items: Vec<Item>) -> Vec<Item> {
 }
 
 /// Today's date by the clock in Greenwich, written like the date of an item.
-fn today() -> String {
+pub fn today() -> String {
     #[cfg(debug_assertions)]
     if let Ok(day) = std::env::var("GAL_TEST_TODAY") {
         return day;
@@ -103,7 +103,7 @@ fn date(days: u64) -> String {
 }
 
 /// Is this a day that the calendar has, written as 2027-03-01?
-fn is_date(text: &str) -> bool {
+pub fn is_date(text: &str) -> bool {
     let number = |at: std::ops::Range<usize>| text.get(at).filter(|p| p.bytes().all(|b| b.is_ascii_digit())).and_then(|p| p.parse::<usize>().ok());
     let (Some(year), Some(month), Some(day)) = (number(0..4), number(5..7), number(8..10)) else { return false };
     let leap = year % 4 == 0 && (year % 100 != 0 || year % 400 == 0);

@@ -145,6 +145,31 @@ test('what gal send brings is what the pages show', async () => {
   assert.match(html, /<span class="answer" data-answer="not known">.*?there is another Claude Code since it was tried<\/small><\/td><td>Claude Code<\/td><td>tower<\/td>/)
 })
 
+test('a computer says which number of the company\'s rules it has', async () => {
+  assert.match(await page(`${app}/computers`), /<code>gal join ADDRESS --key KEY<\/code>/)
+  const [home, desk] = [mkdtempSync(join(tmpdir(), 'gal-home-')), mkdtempSync(join(tmpdir(), 'gal-desk-'))]
+  mkdirSync(join(home, '.claude'))
+  const gal = (computer, ...args) => execFileSync(process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`, args, { cwd: desk, encoding: 'utf8',
+    env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: computer, GAL_URL: service, GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance } })
+  const rules = (word) => writeFileSync(join(desk, 'rules.gal'), `[[control]]\non = { effect = "read", target = "${word}/*" }\ndecide = "deny"\n\n[end]\n`)
+  rules('secrets')
+  const key = gal('tower', 'sign', 'rules.gal', '--as', 'Acme', '--until', '2999-01-31').split('--key ')[1].trim()
+  gal('tower', 'join', 'company.gal', '--key', key)
+  assert.match(gal('tower', 'send'), /Sent whose rules tower follows: Acme, number 1\./)
+  assert.match(await page(`${app}/computers`), /<th scope="row">tower<\/th><td><span class="answer" data-answer="yes">yes<\/span><\/td><td>Acme, number 1<\/td><td>31 January 2999<\/td><td>Claude Code<\/td>/)
+  // Another computer has the next one, so this one is behind.
+  const other = { schema: 1, computer: 'attic', name: 'Acme', number: 2, until: '2999-01-31', agents: ['Codex'], without: [] }
+  assert.equal((await fetch(`${service}/v1/computers/x1`, { method: 'PUT', body: JSON.stringify(other) })).status, 204)
+  assert.match(await page(`${app}/computers`), /tower<\/th><td><span class="answer" data-answer="no">no<\/span><small>number 2 is out<\/small>/)
+  // Somebody changes the file, and nothing goes through by it any more.
+  const file = join(home, '.agents/company.gal')
+  writeFileSync(file, readFileSync(file, 'utf8').replace('deny', 'ask'))
+  gal('tower', 'send')
+  const html = await page(`${app}/computers`)
+  assert.match(html, /every action waits for a person: the signature isn&#x27;t good/)
+  assert.doesNotMatch(html, /secrets/)
+})
+
 test('another agent is one more column', async () => {
   const html = await page(`${app}/projects/shop?with=kiro&with=nobody`)
   assert.equal([...html.matchAll(/<th scope="col">Kiro<\/th>/g)].length, 1)

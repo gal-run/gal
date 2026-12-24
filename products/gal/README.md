@@ -26,8 +26,10 @@ Does it arrive?                   Claude Code    Codex
 | `gal try` | breaks each rule on purpose, and shows which ones hold |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal send` | shows your team what arrives, what holds and who decided, in the web app |
+| `gal sign` | signs your rules for [all computers of a company](docs/company.md) |
+| `gal join` | follows the signed rules of your company on a computer |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
 
 ## The parts
 

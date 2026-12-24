@@ -7,12 +7,13 @@ import (
 	"log"
 	"net/http"
 	"os"
+	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
 )
 
-// newHandler serves the store. With a token, only those who have it can read or change projects.
-func newHandler(store Store, token string) (http.Handler, error) {
+// newHandler serves both stores. With a token, only those who have it can read or change what is in them.
+func newHandler(store Store, computers Computers, token string) (http.Handler, error) {
 	agents, err := loadAgents(registryJSON)
 	if err != nil {
 		return nil, err
@@ -83,6 +84,8 @@ func newHandler(store Store, token string) (http.Handler, error) {
 	mux.Handle("GET /v1/projects", api.Allowed(token, store.list))
 	mux.Handle("GET /v1/projects/{id}", api.Allowed(token, store.get))
 	mux.Handle("PUT /v1/projects/{id}", api.Allowed(token, store.put))
+	mux.Handle("GET /v1/computers", api.Allowed(token, computers.list))
+	mux.Handle("PUT /v1/computers/{id}", api.Allowed(token, computers.put))
 	// A page of another site can't use somebody's browser to write here.
 	return mux, nil
 }
@@ -97,7 +100,19 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	handler, err := newHandler(store, token)
+	_, beside, _, err := api.Settings(os.Getenv, address, "computers")
+	if err != nil {
+		log.Fatal(err)
+	}
+	kept, err := api.Open(beside)
+	if err != nil {
+		log.Fatal(err)
+	}
+	days, err := api.Days(os.Getenv)
+	if err != nil {
+		log.Fatal(err)
+	}
+	handler, err := newHandler(store, Computers{kept, days, time.Now}, token)
 	if err != nil {
 		log.Fatal(err)
 	}

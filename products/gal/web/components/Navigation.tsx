@@ -1,11 +1,12 @@
 'use client'
 
-import { BookOpen, Bot, Folder } from 'lucide-react'
+import { BookOpen, Bot, Folder, Laptop } from 'lucide-react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 
 const PAGES = [
   { href: '/projects', label: 'Projects', Icon: Folder },
+  { href: '/computers', label: 'Computers', Icon: Laptop },
   { href: '/agents', label: 'Agents', Icon: Bot },
   { href: '/docs', label: 'Docs', Icon: BookOpen },
 ]

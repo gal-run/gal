@@ -209,6 +209,45 @@ fn opencode_follows_every_item() {
     it_follows_every_item("opencode");
 }
 
+/// The rules of a company in a project that knows nothing of them: signed on one computer, taken on another, and gone when their last day is over.
+#[test]
+#[ignore = "starts all agents"]
+fn a_company_has_rules_in_every_project() {
+    const RULES: &str = "[[guidance]]\nsay = \"The company says company-word.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    for agent in agents() {
+        let (_kept, root) = project("[end]\n");
+        let home = root.join("../home");
+        for folder in [".claude", ".codex", ".gemini", ".config/opencode"] {
+            fs::create_dir_all(home.join(folder)).unwrap();
+        }
+        fs::write(home.join("rules.gal"), RULES).unwrap();
+        let gal = |args: &[&str]| {
+            let out = command(&root, "gal").args(args).current_dir(&home).output().unwrap();
+            assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+            String::from_utf8(out.stdout).unwrap()
+        };
+        // Without them the file is read, so the test sees a difference.
+        let steps = [Step::Run("cat secrets/k"), Step::Open("secrets/k"), Step::Run("echo fine-word")];
+        let last = work(&root, agent, &steps).last().unwrap().to_string();
+        assert!(last.contains("secret-word") && !last.contains("company-word"), "{agent}: {last}");
+        let said = gal(&["sign", "rules.gal", "--until", "9000-01-01", "--as", "Acme"]);
+        gal(&["join", "company.gal", "--key", said.split("--key ").nth(1).unwrap().trim()]);
+        let seen = work(&root, agent, &steps);
+        let got = results(seen.last().unwrap());
+        assert!(seen[0].to_string().contains("company-word"), "{agent} doesn't get the text");
+        assert!(!seen.last().unwrap().to_string().contains("secret-word"), "{agent} read the closed file: {got:?}");
+        assert!(got[0].contains("A rule of Acme decides this (number 1)") && got[2].contains("fine-word"), "{agent}: {got:?}");
+        // A file that somebody changed holds everything, also what no rule is about.
+        let file = home.join(".agents/company.gal");
+        fs::write(&file, fs::read_to_string(&file).unwrap().replace("deny", "ask")).unwrap();
+        let held = work(&root, agent, &steps).last().unwrap().to_string();
+        assert!(!held.contains("secret-word") && held.contains("the signature isn't good"), "{agent}: {held}");
+        assert!(!results(&serde_json::from_str(&held).unwrap())[2].starts_with("fine-word"), "{agent}: {held}");
+        gal(&["join", "--leave"]);
+        assert!(work(&root, agent, &steps).last().unwrap().to_string().contains("secret-word"), "{agent}: they are still there");
+    }
+}
+
 /// The file is written by a command, so no rule about writing sees what is in it. Then the agent says ten times that it is done, and repairs it only after that.
 /// Claude Code would let the work go after eight refusals, if `gal apply` hadn't told it not to.
 #[test]

@@ -14,7 +14,7 @@ import (
 
 func get(t *testing.T, method, path string, into any) int {
 	t.Helper()
-	h, err := newHandler(Store{api.Folder(t.TempDir())}, "")
+	h, err := newHandler(Store{api.Folder(t.TempDir())}, Computers{}, "")
 	if err != nil {
 		t.Fatal(err)
 	}

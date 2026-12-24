@@ -18,6 +18,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"syscall"
 	"time"
@@ -158,6 +159,19 @@ func Settings(env func(string) string, usual, part string) (address, folder, tok
 	}
 	folder = filepath.Join(cmp.Or(env("GAL_DATA"), filepath.Join(env("HOME"), ".local", "share", "gal")), part)
 	return address, folder, token, nil
+}
+
+// Days is for how many days something that a computer said counts. After that nobody knows.
+func Days(env func(string) string) (int, error) {
+	set := env("GAL_DAYS")
+	if set == "" {
+		return 7, nil
+	}
+	days, err := strconv.Atoi(set)
+	if err != nil || days < 1 {
+		return 0, errors.New("GAL_DAYS is a number of days, 1 or more")
+	}
+	return days, nil
 }
 
 // Serve answers until somebody stops it, and lets what has begun end.

@@ -19,6 +19,9 @@ name = "gal"
 path = "src/main.rs"
 
 [dependencies]
+# Both came with ureq already. They check who signed the rules of a company.
+base64 = "0.22"
+ring = "0.17"
 regex = "1"
 regex-syntax = "0.8"
 serde = { version = "1", features = ["derive"] }

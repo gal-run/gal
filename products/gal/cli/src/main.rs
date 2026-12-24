@@ -9,6 +9,8 @@ const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
   gal try           break each rule on purpose, and see which ones hold
   gal ask           ask for one thing, and send only what it needs
   gal send          show your team what arrives, what holds and who decided
+  gal sign          sign your rules for all computers of your company
+  gal join          follow the signed rules of your company here
 
 Start in your project's folder with: gal scan
 More about it: gal scan --help";
@@ -23,6 +25,8 @@ fn main() {
         Some("try") => gal_cli::trial::run(rest),
         Some("ask") => gal_cli::ask::run(rest),
         Some("send") => gal_cli::send::run(rest),
+        Some("sign") => gal_cli::company::run_sign(rest),
+        Some("join") => gal_cli::company::run_join(rest),
         // Agents start this one. It isn't in the help, because a person never types it.
         Some("follow") => gal_cli::follow::run(rest),
         None | Some("-h" | "--help" | "help") => {

@@ -6,6 +6,7 @@
 
 use crate::agent::{Agent, Reply, WAITS};
 use crate::apply;
+use crate::company;
 use crate::finish;
 use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State, FINISH};
 use crate::managed;
@@ -45,6 +46,8 @@ const SAID: usize = 1_500;
 
 pub fn run(args: Vec<String>) -> i32 {
     let mut given = String::new();
+    // The second word says whose rules it is about.
+    let company = args.get(1).is_some_and(|a| a == "company");
     let answer = std::io::stdin().read_to_string(&mut given).map_err(|e| e.to_string()).and_then(|_| {
         let agent = args.first().and_then(|a| Agent::read(a)).ok_or("gal follow needs the name of an agent. The agent starts it by itself")?;
         let call: Value = serde_json::from_str(&given).map_err(|_| "gal follow is started by an agent, and got nothing from one")?;
@@ -55,9 +58,9 @@ pub fn run(args: Vec<String>) -> i32 {
             Some("Stop") => Some(LATE_AT_THE_END),
             _ => None,
         } {
-            std::thread::spawn(move || give_up(most));
+            std::thread::spawn(move || give_up(most, company));
         }
-        Ok(agent.told(&moment, call["tool_name"].as_str().unwrap_or_default(), Moment::new(agent, &call)?.answer()?))
+        Ok(agent.told(&moment, call["tool_name"].as_str().unwrap_or_default(), reply(agent, &call, company)?))
     });
     match answer {
         Ok(answer) => {
@@ -66,16 +69,40 @@ pub fn run(args: Vec<String>) -> i32 {
         }
         // 2 refuses the action in both agents.
         Err(why) => {
-            eprintln!("The configuration of this project can't be followed, so this is refused: {why}.");
+            eprintln!("{} can't be followed, so this is refused: {why}.", what(company));
             2
         }
     }
 }
 
+fn what(company: bool) -> &'static str {
+    if company { "Your company's rules" } else { "The configuration of this project" }
+}
+
+fn reply(agent: Agent, call: &Value, company: bool) -> Result<Reply, String> {
+    if !company {
+        return Moment::new(agent, call)?.answer();
+    }
+    let moment = call["hook_event_name"].as_str().unwrap_or_default();
+    if moment == "SessionStart" {
+        company::look();
+    }
+    let why = match company::here() {
+        Ok(set) => return Moment::of_a_company(agent, call, set)?.answer(),
+        Err(why) => format!("{} don't count now, so a person has to decide this: {why}. New ones come with gal join", what(true)),
+    };
+    // Nothing is known about any rule, so every action is held (Theorem 12).
+    Ok(match moment {
+        "PreToolUse" => Reply { decision: Some((if agent.asks() { Decision::Ask } else { Decision::Deny }, why)), ..Reply::default() },
+        "SessionStart" => Reply { text: Some(why), ..Reply::default() },
+        _ => Reply::default(),
+    })
+}
+
 /// Some agents go on when a program is late. So this one is never late: it refuses before that.
-fn give_up(most: Duration) {
+fn give_up(most: Duration, company: bool) {
     std::thread::sleep(most);
-    eprintln!("The configuration of this project can't be followed, so this is refused: it took too long.");
+    eprintln!("{} can't be followed, so this is refused: it took too long.", what(company));
     std::process::exit(2);
 }
 
@@ -84,6 +111,10 @@ struct Moment<'a> {
     agent: Agent,
     call: &'a Value,
     root: PathBuf,
+    /// Whose rules these are, and where they stand.
+    of: (String, String),
+    /// Only for a company's rules, which hold in the home folder too. What lies there is called `~/`.
+    home: Option<PathBuf>,
     items: Vec<Item>,
     /// What keeps the agent from changing its own rules. Nobody wrote these, so they count only where an action names such a file, or speaks of one and hides what it does.
     guards: Vec<Item>,
@@ -97,6 +128,12 @@ struct Moment<'a> {
     upto: u64,
 }
 
+/// The folder in which the agent was started.
+fn started(agent: Agent, call: &Value) -> Result<PathBuf, String> {
+    let cwd = PathBuf::from(call["project"].as_str().or(call["cwd"].as_str()).ok_or("the agent didn't say where it works")?);
+    Ok(std::env::var_os("CLAUDE_PROJECT_DIR").filter(|_| agent == Agent::Claude).map_or(cwd, PathBuf::from))
+}
+
 /// What the items knew after a part of the list, so that a step in a long session doesn't have to read all of it again. It can be deleted at any time.
 #[derive(Serialize, Deserialize)]
 struct Kept {
@@ -108,9 +145,7 @@ struct Kept {
 
 impl<'a> Moment<'a> {
     fn new(agent: Agent, call: &'a Value) -> Result<Self, String> {
-        let cwd = PathBuf::from(call["project"].as_str().or(call["cwd"].as_str()).ok_or("the agent didn't say where it works")?);
-        let start = std::env::var_os("CLAUDE_PROJECT_DIR").filter(|_| agent == Agent::Claude).map_or(cwd, PathBuf::from);
-        let root = real(&start).ancestors().find(|f| f.join(form::FILE).is_file()).ok_or(format!("{} isn't there. Take the program out of the agent's settings, or put the file back", form::FILE))?.to_path_buf();
+        let root = real(&started(agent, call)?).ancestors().find(|f| f.join(form::FILE).is_file()).ok_or(format!("{} isn't there. Take the program out of the agent's settings, or put the file back", form::FILE))?.to_path_buf();
         let text = fs::read_to_string(root.join(form::FILE)).map_err(|e| format!("{}: {}", form::FILE, e.kind()))?;
         let (items, before) = form::whole(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
         let mut items = form::in_force(items);
@@ -121,13 +156,30 @@ impl<'a> Moment<'a> {
         }
         // Codex's sandbox keeps commands out too. Claude Code's own rules ask only about its file tools.
         let guards = apply::guards().filter(|_| agent != Agent::Codex).collect();
+        let it = Moment { agent, call, root, of: ("this project".into(), form::FILE.into()), home: None, items, guards, states: Vec::new(), before, log: None, upto: 0 };
+        it.ready(&text, "")
+    }
+
+    /// The same for a company's rules. They stand beside the project's own, which are asked by another program, and know nothing of them.
+    fn of_a_company(agent: Agent, call: &'a Value, set: company::Set) -> Result<Self, String> {
+        let start = real(&started(agent, call)?);
+        let root = start.ancestors().find(|f| f.join(form::FILE).is_file() || f.join(".git").exists()).unwrap_or(&start).to_path_buf();
+        let guards = company::guards().filter(|_| agent != Agent::Codex).collect();
+        let (text, of) = (format!("{} {}", set.name, set.number), (set.name, format!("number {}", set.number)));
+        let it = Moment { agent, call, root, of, home: Some(company::home()?), items: form::in_force(set.items), guards, states: Vec::new(), before: Vec::new(), log: None, upto: 0 };
+        it.ready(&text, "-company")
+    }
+
+    /// Reads what happened before, if a rule looks back.
+    fn ready(mut self, text: &str, whose: &str) -> Result<Self, String> {
+        let (items, call, before) = (&self.items, self.call, &self.before);
         let session: String = call["session_id"].as_str().unwrap_or("none").chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
         let looks_back = items.iter().any(Item::looks_back);
-        let log = looks_back.then(|| histories().map(|f| f.join(format!("{session}.gal"))).ok_or("there is no home folder for the list of what happened")).transpose()?;
-        let start = form::go_on(&items, &items.iter().map(Item::at_start).collect::<Vec<_>>(), &before);
-        let mut it = Moment { agent, call, root, items, guards, states: start, before, log, upto: 0 };
-        it.catch_up(&text)?;
-        Ok(it)
+        let log = looks_back.then(|| histories().map(|f| f.join(format!("{session}{whose}.gal"))).ok_or("there is no home folder for the list of what happened")).transpose()?;
+        let start = form::go_on(items, &items.iter().map(Item::at_start).collect::<Vec<_>>(), before);
+        (self.states, self.log) = (start, log);
+        self.catch_up(text)?;
+        Ok(self)
     }
 
     /// Brings the states up to the end of the list. They follow from the list alone, so it doesn't matter which of several programs at once writes them down last.
@@ -282,7 +334,7 @@ impl<'a> Moment<'a> {
         texts.extend(self.said(&states, &now).into_iter().filter(|t| !old.contains(t)));
         // Codex and OpenCode can't be stopped here. They are refused at their next action.
         let ends = self.agent.stops() && decide(&self.known(false, &states), &|n, e| self.program(n, &now, e), None) > Decision::Allow;
-        Ok(Reply { text: joined(texts), stop: ends.then(|| "The configuration of this project ends the work here.".into()), ..Reply::default() })
+        Ok(Reply { text: joined(texts), stop: ends.then(|| format!("A rule of {} ends the work here ({}).", self.of.0, self.of.1)), ..Reply::default() })
     }
 
     /// The agent says that it is done. A rule about `finish` looks at what is there now: at the files that its `target` names, or, without one, at the last answer.
@@ -323,7 +375,7 @@ impl<'a> Moment<'a> {
             return Ok(Reply::default());
         }
         self.keep(std::iter::once(Event { allowed: false, ..the_end(None, None) }))?;
-        let why = format!("{NOT_YET}. It is against the rules of this project ({}):\n{}\nRepair this, and then finish. Nothing else is against them.", form::FILE, why.join("\n"));
+        let why = format!("{NOT_YET}. It is against the rules of {} ({}):\n{}\nRepair this, and then finish. Nothing else is against them.", self.of.0, self.of.1, why.join("\n"));
         Ok(Reply { decision: Some((Decision::Deny, why)), ..Reply::default() })
     }
 
@@ -352,10 +404,11 @@ impl<'a> Moment<'a> {
     fn why(&self, decision: Decision, deciding: &[&Item]) -> String {
         let says = |item: &Item| self.items.iter().any(|i| i.on == item.on && i.when == item.when && i.word().is_some_and(|(word, _)| word == "say"));
         let names: Vec<String> = deciding.iter().filter(|i| decision == Decision::Ask || !says(i)).map(|i| apply::label(i)).collect();
+        let (whose, place) = &self.of;
         match names.as_slice() {
-            [] => format!("This is against the rules of this project ({}):", form::FILE),
-            [one] => format!("A rule of this project decides this ({}): {one}", form::FILE),
-            more => format!("Rules of this project decide this ({}): {}", form::FILE, more.join("; ")),
+            [] => format!("This is against the rules of {whose} ({place}):"),
+            [one] => format!("A rule of {whose} decides this ({place}): {one}"),
+            more => format!("Rules of {whose} decide this ({place}): {}", more.join("; ")),
         }
     }
 
@@ -487,7 +540,7 @@ impl<'a> Moment<'a> {
     /// Does the command speak of gal's own files at all? Then what isn't clear in it can be one of them.
     fn speaks_of_own(&self) -> bool {
         let line = self.call["tool_input"]["command"].as_str().unwrap_or_default();
-        apply::OWN.iter().flat_map(|own| own.split('/')).any(|part| part.contains('.') && line.contains(part))
+        apply::OWN.iter().chain(&company::OWN).flat_map(|own| own.split('/')).any(|part| part.contains('.') && part != ".config" && line.contains(part))
     }
 
     /// Does a variable hide which file of the project this word names?
@@ -510,7 +563,7 @@ impl<'a> Moment<'a> {
             return vec![Some(self.seen(path))];
         }
         let folder = if self.root.starts_with(&found) { String::new() } else { self.seen(path) + "/" };
-        let guards = self.guards.iter().filter(|_| !folder.is_empty() || self.speaks_of_own());
+        let guards = self.guards.iter().filter(|_| !folder.is_empty() || self.speaks_of_own() || self.home.as_ref().is_some_and(|h| h.starts_with(&found)));
         let named = self.items.iter().chain(guards).flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
         let meets = |p: &String| p.starts_with(&folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]));
         let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));
@@ -522,7 +575,10 @@ impl<'a> Moment<'a> {
         let path = real(&self.at(path));
         match path.strip_prefix(&self.root) {
             Ok(inside) => place(&inside.to_string_lossy()),
-            Err(_) => format!("../{}", place(&path.to_string_lossy())),
+            Err(_) => match self.home.as_ref().and_then(|home| path.strip_prefix(home).ok()) {
+                Some(inside) => place(&format!("~/{}", inside.display())),
+                None => format!("../{}", place(&path.to_string_lossy())),
+            },
         }
     }
 

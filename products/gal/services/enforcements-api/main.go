@@ -14,7 +14,6 @@ import (
 	"net/http"
 	"os"
 	"slices"
-	"strconv"
 	"strings"
 	"time"
 
@@ -295,11 +294,9 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	days := 7
-	if set := os.Getenv("GAL_DAYS"); set != "" {
-		if days, err = strconv.Atoi(set); err != nil || days < 1 {
-			log.Fatal("GAL_DAYS is the number of days that a try counts, 1 or more")
-		}
+	days, err := api.Days(os.Getenv)
+	if err != nil {
+		log.Fatal(err)
 	}
 	kept, err := api.Open(folder)
 	if err != nil {

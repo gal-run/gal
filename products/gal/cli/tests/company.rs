@@ -1,0 +1,373 @@
+//! `gal sign`, `gal join` and the second `gal follow`: the rules of a company on a made-up computer. What the real agents do with them is in `tests/agents.rs`.
+//!
+//! The promise is Theorem 12 of the paper on governance: nothing goes through by rules that are missing, forged, old or replaced.
+
+mod common;
+
+use common::takes;
+use serde_json::{json, Value};
+use std::fs;
+use std::io::{Read, Write};
+use std::net::TcpListener;
+use std::path::{Path, PathBuf};
+use std::process::{Command, Output, Stdio};
+use tempfile::TempDir;
+
+const RULES: &str = "# Ours.\n[[guidance]]\nsay = \"Never send a customer's name.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\nowner = \"Dana\"\n\n[[control]]\non = { effect = \"read\", target = \"~/.ssh/*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { effect = \"read\", target = \"customers/*\" }\non = { effect = \"connect\" }\ndecide = \"ask\"\n\n[end]\n";
+const LAST: &str = "2027-03-01";
+
+/// A computer with a home folder, a project in it that has no rules of its own, and the desk of somebody who signs.
+struct Computer {
+    _kept: TempDir,
+    home: PathBuf,
+    shop: PathBuf,
+    desk: PathBuf,
+}
+
+fn text(out: &Output) -> String {
+    String::from_utf8_lossy(&out.stdout).into_owned() + &String::from_utf8_lossy(&out.stderr)
+}
+
+impl Computer {
+    fn new() -> Self {
+        let kept = tempfile::tempdir().unwrap();
+        let home = kept.path().canonicalize().unwrap().join("home");
+        let it = Computer { shop: home.join("work/shop"), desk: home.join("../desk"), home, _kept: kept };
+        for (path, text) in [(".claude/settings.json", "{\n    \"model\": \"opus\"\n}\n"), (".gemini/settings.json", "{\n  \"ui\": {}\n}\n"), (".codex/config.toml", "model = \"gpt-6.3-astra\"\n"), (".config/opencode/opencode.json", "{}\n"), (".ssh/id", "x\n"), ("work/shop/.git/HEAD", ""), ("work/shop/secrets/k", "x\n"), ("work/shop/customers/a", "x\n"), ("work/shop/src/a.py", "x\n")] {
+            put(&it.home.join(path), text);
+        }
+        put(&it.desk.join("rules.gal"), RULES);
+        it
+    }
+
+    fn gal(&self, at: &Path, args: &[&str], day: &str, given: &str) -> Output {
+        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &self.home).env("GAL_TEST_TODAY", day).env("GAL_TEST_MANAGED", self.home.join("managed")).current_dir(at).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+        let _ = child.stdin.take().unwrap().write_all(given.as_bytes());
+        child.wait_with_output().unwrap()
+    }
+
+    /// Signs the rules on the desk, and gives back the key that computers need.
+    fn sign(&self, more: &[&str]) -> String {
+        let out = self.gal(&self.desk, &[&["sign", "rules.gal", "--until", LAST, "--key", "signing.key"], more].concat(), "2026-12-24", "");
+        assert!(out.status.success(), "{}", text(&out));
+        text(&out).split("--key ").nth(1).unwrap_or_default().trim().into()
+    }
+
+    fn join(&self, args: &[&str]) -> Result<String, String> {
+        let out = self.gal(&self.shop, &[&["join"], args].concat(), "2026-12-24", "");
+        if out.status.success() { Ok(text(&out)) } else { Err(text(&out)) }
+    }
+
+    fn signed(&self) -> String {
+        self.desk.join("company.gal").display().to_string()
+    }
+
+    /// A computer that follows the first set.
+    fn joined() -> (Self, String) {
+        let it = Computer::new();
+        let key = it.sign(&["--as", "Acme"]);
+        it.join(&[&it.signed(), "--key", &key]).unwrap();
+        (it, key)
+    }
+
+    fn follow(&self, agent: &str, day: &str, moment: &str, tool: &str, input: Value) -> Value {
+        let call = json!({ "hook_event_name": moment, "session_id": agent, "cwd": self.shop, "tool_name": tool, "tool_input": input, "tool_response": "ok" });
+        let out = self.gal(&self.shop, &["follow", agent, "company"], day, &call.to_string());
+        assert!(out.status.success(), "{}", text(&out));
+        serde_json::from_slice(&out.stdout).unwrap()
+    }
+
+    /// What an agent hears before a command: nothing, or its word for a refusal or a question.
+    fn can(&self, agent: &str, day: &str, command: &str) -> String {
+        let (moment, tool) = match agent {
+            "gemini" => ("BeforeTool", "run_shell_command"),
+            "opencode" => ("PreToolUse", "bash"),
+            _ => ("PreToolUse", "Bash"),
+        };
+        let said = self.follow(agent, day, moment, tool, json!({ "command": command }));
+        let word = [&said["hookSpecificOutput"]["permissionDecision"], &said["decision"]].into_iter().find_map(Value::as_str).map(String::from);
+        word.or(said["refuse"].as_str().map(|_| "deny".into())).unwrap_or("nothing".into())
+    }
+}
+
+fn put(path: &Path, text: &str) {
+    fs::create_dir_all(path.parent().unwrap()).unwrap();
+    fs::write(path, text).unwrap();
+}
+
+const AGENTS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+const DAY: &str = "2026-12-24";
+
+#[test]
+fn a_company_has_one_file_and_it_counts_in_every_project() {
+    let (it, _) = Computer::joined();
+    for agent in AGENTS {
+        let can = |command| it.can(agent, DAY, command);
+        assert_eq!(can("ls src"), "nothing", "{agent}");
+        assert_eq!(can("cat secrets/k"), "deny", "{agent}");
+        assert_eq!(can("cat ~/.ssh/id"), "deny", "{agent}: a place in the home folder");
+        assert_eq!(can("curl https://a.example"), "nothing", "{agent}");
+    }
+    let said = it.follow("claude", DAY, "PreToolUse", "Read", json!({ "file_path": it.shop.join("secrets/k") }));
+    assert_eq!(said["hookSpecificOutput"]["permissionDecisionReason"], "A rule of Acme decides this (number 1): deny read secrets/*");
+    let said = it.follow("claude", DAY, "SessionStart", "", json!({}));
+    assert_eq!(said["hookSpecificOutput"]["additionalContext"], "Never send a customer's name.");
+    // What happened before counts for them too, and in a list of their own.
+    it.follow("claude", DAY, "PostToolUse", "Read", json!({ "file_path": it.shop.join("customers/a") }));
+    assert_eq!(it.can("claude", DAY, "curl https://a.example"), "ask");
+    assert!(it.home.join(".local/state/gal/history/claude-company.gal").is_file());
+}
+
+/// The signature, then the last day, then the number.
+#[test]
+fn nothing_goes_through_by_a_set_that_doesnt_count() {
+    let (it, key) = Computer::joined();
+    let (file, pin) = (it.home.join(".agents/company.gal"), it.home.join(".agents/company.json"));
+    let (good, kept) = (fs::read_to_string(&file).unwrap(), fs::read_to_string(&pin).unwrap());
+    let held = |why: &str, day: &str| {
+        for agent in AGENTS {
+            assert_eq!(it.can(agent, day, "ls src"), if agent == "claude" { "ask" } else { "deny" }, "{agent}: {why}");
+        }
+        let said = it.follow("claude", day, "PreToolUse", "Bash", json!({ "command": "ls" })).to_string();
+        assert!(said.contains(why), "{said}");
+    };
+    assert_eq!(it.can("claude", LAST, "ls src"), "nothing", "the last day counts");
+    held("number 1 was good until 2027-03-01", "2027-03-02");
+    for forged in [good.replace("deny", "ask"), good.replace("until 2027", "until 2099"), good.replace("set 1", "set 9"), good.clone() + "\n"] {
+        fs::write(&file, forged).unwrap();
+        held("the signature isn't good", DAY);
+    }
+    fs::write(&file, RULES).unwrap();
+    held("this isn't a file that gal sign made", DAY);
+    fs::remove_file(&file).unwrap();
+    held("company.gal isn't there", DAY);
+    // An older set has a good signature, and it was replaced.
+    put(&it.desk.join("rules.gal"), &RULES.replace("Never", "Do not"));
+    assert_eq!(it.sign(&[]), key);
+    it.join(&[&it.signed()]).unwrap();
+    assert_eq!(it.can("claude", DAY, "ls src"), "nothing");
+    fs::write(&file, &good).unwrap();
+    held("number 1 was replaced: this computer has had number 2", DAY);
+    // Without the key nobody knows whose signature is good.
+    fs::remove_file(&pin).unwrap();
+    held("company.json isn't there", DAY);
+    fs::write(&pin, kept).unwrap();
+    assert_eq!(it.can("claude", DAY, "ls src"), "nothing");
+}
+
+#[test]
+fn only_a_good_set_is_taken() {
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    let first = fs::read_to_string(it.desk.join("company.gal")).unwrap();
+    let refused = |args: &[&str], why: &str| {
+        let before = [".claude/settings.json", ".agents/company.gal", ".agents/company.json"].map(|f| fs::read_to_string(it.home.join(f)).ok());
+        let said = it.join(args).unwrap_err();
+        assert!(said.contains(why), "{said}");
+        assert_eq!([".claude/settings.json", ".agents/company.gal", ".agents/company.json"].map(|f| fs::read_to_string(it.home.join(f)).ok()), before, "{why}: something was changed");
+    };
+    let signed = it.signed();
+    refused(&[&signed], "whose signature is good?");
+    let other = Computer::new();
+    refused(&[&signed, "--key", &other.sign(&["--as", "Acme"])], "the signature isn't good");
+    refused(&["nothing.gal", "--key", &key], "there is no nothing.gal");
+    it.join(&[&signed, "--key", &key]).unwrap();
+    refused(&[&signed, "--key", "abc"], "gal join --leave");
+    refused(&[&other.signed()], "the signature isn't good");
+    // Somebody signed again without the file, so this is a number 1 too.
+    fs::remove_file(&signed).unwrap();
+    put(&it.desk.join("rules.gal"), &RULES.replace("Never", "Do not"));
+    it.sign(&["--as", "Acme"]);
+    refused(&[&signed], "there are two different sets with number 1");
+    // The next number, and then the first one again.
+    it.sign(&["--as", "Acme & Sons"]);
+    assert!(it.join(&[&signed]).unwrap().contains("the rules of Acme & Sons: number 2"));
+    fs::write(&signed, first).unwrap();
+    refused(&[&signed], "number 1 was replaced: this computer has had number 2");
+}
+
+/// The person's own settings stay as they are, and come back to the letter.
+#[test]
+fn it_can_be_taken_out_again() {
+    let it = Computer::new();
+    let files = [".claude/settings.json", ".gemini/settings.json", ".codex/config.toml", ".codex/hooks.json", ".config/opencode/opencode.json", ".config/opencode/plugins/gal-company.js", ".agents/company.gal", ".agents/company.json"];
+    let all = || files.map(|f| fs::read_to_string(it.home.join(f)).ok());
+    let before = all();
+    let key = it.sign(&["--as", "Acme"]);
+    assert!(it.join(&[]).unwrap().contains("follows no company's rules"));
+    let said = it.join(&[&it.signed(), "--key", &key]).unwrap();
+    assert!(said.contains("Claude Code, Codex, Gemini CLI and OpenCode") && said.contains("deny read secrets/*"), "{said}");
+    let settings: Value = serde_json::from_str(&all()[0].clone().unwrap()).unwrap();
+    assert_eq!(settings["model"], "opus");
+    assert_eq!(settings["hooks"]["PreToolUse"][0]["hooks"][0]["command"], "gal follow claude company || exit 2");
+    let after = all();
+    it.join(&[&it.signed()]).unwrap();
+    assert_eq!(all()[..6], after[..6], "a second time changes nothing");
+    assert!(it.join(&[]).unwrap().contains("number 1, until 2027-03-01, in Claude Code, Codex, Gemini CLI and OpenCode."));
+    it.join(&["--leave"]).unwrap();
+    assert_eq!(all(), before);
+    assert!(it.join(&["--leave"]).is_err());
+}
+
+#[test]
+fn it_goes_into_the_file_behind_a_link() {
+    let it = Computer::new();
+    let (link, file) = (it.home.join(".claude/settings.json"), it.home.join("dotfiles/claude.json"));
+    fs::create_dir_all(file.parent().unwrap()).unwrap();
+    fs::rename(&link, &file).unwrap();
+    #[cfg(unix)]
+    std::os::unix::fs::symlink(&file, &link).unwrap();
+    let key = it.sign(&["--as", "Acme"]);
+    it.join(&[&it.signed(), "--key", &key]).unwrap();
+    assert!(link.is_symlink() && fs::read_to_string(&file).unwrap().contains("gal follow claude company"));
+}
+
+/// Its number and what is wrong with it, and not one word of the rules.
+#[test]
+fn a_team_sees_which_number_a_computer_has() {
+    let (it, key) = Computer::joined();
+    let send = || {
+        let (to, sent) = takes(2);
+        let out = it.gal(&it.shop, &["send", "--to", &to], DAY, "");
+        assert!(out.status.success(), "{}", text(&out));
+        let got = sent.join().unwrap().pop().unwrap();
+        assert!(got.starts_with("PUT /v1/computers/") && !got.contains("secrets") && !got.contains("Dana") && !got.contains(&key), "{got}");
+        (serde_json::from_str::<Value>(got.split_once("\r\n\r\n").unwrap().1).unwrap(), text(&out))
+    };
+    let (body, said) = send();
+    assert_eq!((&body["name"], &body["number"], &body["until"], &body["problem"]), (&json!("Acme"), &json!(1), &json!(LAST), &json!("")));
+    assert_eq!((&body["agents"], &body["without"]), (&json!(["Claude Code", "Codex", "Gemini CLI", "OpenCode"]), &json!([])));
+    assert!(said.contains("Acme, number 1"), "{said}");
+    fs::write(it.home.join(".claude/settings.json"), "{}").unwrap();
+    let file = it.home.join(".agents/company.gal");
+    fs::write(&file, fs::read_to_string(&file).unwrap() + "\n").unwrap();
+    let (body, said) = send();
+    assert_eq!((&body["name"], &body["number"], &body["without"]), (&json!(""), &json!(0), &json!(["Claude Code"])));
+    assert!(body["problem"].as_str().unwrap().contains("signature") && said.contains("don't count on"), "{body} {said}");
+}
+
+/// These rules stand beside a project's, and both are asked. Neither takes the other out.
+#[test]
+fn a_project_keeps_its_own_rules() {
+    let (it, _) = Computer::joined();
+    put(&it.shop.join(".agents/rules.gal"), "[[control]]\non = { effect = \"read\", target = \"src/*\" }\ndecide = \"deny\"\n\n[end]\n");
+    let home = fs::read_to_string(it.home.join(".claude/settings.json")).unwrap();
+    let out = it.gal(&it.shop, &["apply", "--for", "claude", "--for", "opencode"], DAY, "");
+    assert!(out.status.success(), "{}", text(&out));
+    assert_eq!(fs::read_to_string(it.home.join(".claude/settings.json")).unwrap(), home);
+    // Somebody can also have rules for the home folder itself. Then both stand in the same file.
+    put(&it.home.join(".agents/rules.gal"), "[[control]]\nafter = { effect = \"read\" }\non = { effect = \"connect\" }\ndecide = \"deny\"\n\n[end]\n");
+    let programs = || fs::read_to_string(it.home.join(".claude/settings.json")).unwrap();
+    assert!(it.gal(&it.home, &["apply", "--for", "claude"], DAY, "").status.success());
+    assert!(programs().contains("gal follow claude company ||") && programs().contains("gal follow claude ||"));
+    fs::remove_file(it.home.join(".agents/rules.gal")).unwrap();
+    assert!(it.gal(&it.home, &["apply", "--for", "claude"], DAY, "").status.success());
+    assert_eq!(programs(), home);
+    assert_eq!(it.can("claude", DAY, "cat src/a.py"), "nothing", "that is the project's own rule");
+    assert_eq!(it.can("claude", DAY, "cat secrets/k"), "deny");
+}
+
+/// Whoever can change these files can take the company's rules away.
+#[test]
+fn an_agent_asks_before_it_changes_them() {
+    let (it, _) = Computer::joined();
+    for agent in ["claude", "gemini", "opencode"] {
+        let asks = if agent == "claude" { "ask" } else { "deny" };
+        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js"] {
+            assert_eq!(it.can(agent, DAY, command), asks, "{agent}: {command}");
+        }
+        for command in ["cat ~/.claude/settings.json", "npx prettier --write .", "rm -rf dist", "echo x > ~/notes.txt", "gal join", "gal scan", "rm \"$F\""] {
+            assert_eq!(it.can(agent, DAY, command), "nothing", "{agent}: {command}");
+        }
+    }
+}
+
+#[test]
+fn what_cant_travel_isnt_signed() {
+    let it = Computer::new();
+    for (item, why) in [
+        ("[[control]]\non = { effect = \"run\", target = \"npm test\" }\ndecide = \"allow\"", "can only refuse and ask"),
+        ("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"check\" }", "it names a program"),
+        ("[[control]]\njust = { effect = \"write\" }\nperform = \"format\"", "it names a program"),
+        ("[[guidance]]\nset = { effort = \"high\" }", "a setting belongs in the project's own rules"),
+        ("[[control]]\ndecide = \"deny\"", "needs on"),
+    ] {
+        put(&it.desk.join("rules.gal"), &format!("{item}\n\n[end]\n"));
+        let out = it.gal(&it.desk, &["sign", "rules.gal", "--until", LAST, "--as", "Acme"], DAY, "");
+        assert!(!out.status.success() && text(&out).contains(why), "{item}: {}", text(&out));
+        assert!(!it.desk.join("company.gal").exists());
+    }
+}
+
+#[test]
+fn a_number_is_given_once() {
+    let it = Computer::new();
+    let sign = |args: &[&str], day: &str| text(&it.gal(&it.desk, &[&["sign", "rules.gal"], args].concat(), day, ""));
+    assert!(sign(&["--until", LAST], DAY).contains("--as NAME"));
+    assert!(!it.home.join(".config/gal").exists(), "a key that nobody was told about");
+    assert!(sign(&["--until", "2026-12-23", "--as", "Acme"], DAY).contains("needs a day that isn't over"));
+    let said = sign(&["--until", LAST, "--as", "Acme"], DAY);
+    assert!(said.contains("number 1 of Acme: 4 items") && said.contains("Your key is new"), "{said}");
+    let key = it.home.join(".config/gal/signing.key");
+    #[cfg(unix)]
+    assert_eq!(std::os::unix::fs::PermissionsExt::mode(&fs::metadata(&key).unwrap().permissions()) & 0o777, 0o600);
+    let first = fs::read_to_string(it.desk.join("company.gal")).unwrap();
+    assert!(first.ends_with(RULES), "the rules stay as somebody wrote them");
+    assert!(sign(&["--until", LAST], DAY).contains("Nothing changed"));
+    // The signed file can be the one that somebody goes on writing in.
+    put(&it.desk.join("company.gal"), &first.replace("Never", "Do not"));
+    assert!(sign(&["--until", LAST], DAY).contains("the signature isn't good"));
+    put(&it.desk.join("company.gal"), &first);
+    assert!(sign(&["--until", "2027-04-01"], DAY).contains("number 2 of Acme"));
+    // With a new key, every computer would have to be told.
+    fs::remove_file(&key).unwrap();
+    assert!(sign(&["--until", "2027-05-01"], DAY).contains("has to be signed with the same key"));
+}
+
+/// A server that gives the file so many times, and then no more.
+fn gives(texts: Vec<String>) -> (String, std::thread::JoinHandle<()>) {
+    let server = TcpListener::bind("127.0.0.1:0").unwrap();
+    let to = format!("http://{}/company.gal", server.local_addr().unwrap());
+    let run = move || {
+        for text in texts {
+            let (mut stream, _) = server.accept().unwrap();
+            let _ = stream.read(&mut [0; 4096]).unwrap();
+            stream.write_all(format!("HTTP/1.1 200 OK\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{text}", text.len()).as_bytes()).unwrap();
+        }
+    };
+    (to, std::thread::spawn(run))
+}
+
+#[test]
+fn a_session_begins_with_the_newest_ones() {
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    let first = fs::read_to_string(it.signed()).unwrap();
+    put(&it.desk.join("rules.gal"), &RULES.replace("secrets/*", "src/*"));
+    it.sign(&[]);
+    let second = fs::read_to_string(it.signed()).unwrap();
+    let (from, server) = gives(vec![first.clone(), second.replace("deny", "ask"), second]);
+    it.join(&[&from, "--key", &key]).unwrap();
+    let begin = || it.follow("claude", DAY, "SessionStart", "", json!({}));
+    let pin = it.home.join(".agents/company.json");
+    let an_hour_later = || {
+        let mut kept: Value = serde_json::from_str(&fs::read_to_string(&pin).unwrap()).unwrap();
+        kept["looked"] = json!(1);
+        fs::write(&pin, kept.to_string()).unwrap();
+    };
+    // Within the hour it doesn't ask again: the server would have given the next one.
+    begin();
+    assert_eq!(it.can("claude", DAY, "cat src/a.py"), "nothing");
+    // A forged one changes nothing.
+    an_hour_later();
+    begin();
+    assert_eq!(fs::read_to_string(it.home.join(".agents/company.gal")).unwrap(), first);
+    an_hour_later();
+    begin();
+    assert_eq!((it.can("claude", DAY, "cat src/a.py"), it.can("claude", DAY, "cat secrets/k")), ("deny".into(), "nothing".into()));
+    server.join().unwrap();
+    // Nobody answers any more, and what is here goes on.
+    an_hour_later();
+    begin();
+    assert_eq!(it.can("claude", DAY, "cat src/a.py"), "deny");
+}

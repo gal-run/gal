@@ -192,14 +192,34 @@ FAULTS = [
     ("two rules have one name", "apply.rs", 'if *n > 1 { format!("{name} ({n})") } else { name }', "name"),
     ("a try with another agent counts", "trial.rs", "if program(agent).as_ref() != Some(&found.program) {\n            return not_known", "if false {\n            return not_known"),
     ("the service gets the sum of the tried rules for that of the rules", "trial.rs", '"rules": rules, "tried": last.of', '"rules": last.of, "tried": last.of'),
-    ("in Claude Code, a command can change the rules", "follow.rs", "filter(|_| agent != Agent::Codex)", "filter(|_| !matches!(agent, Agent::Codex | Agent::Claude))"),
+    ("in Claude Code, a command can change the rules", "follow.rs", "apply::guards().filter(|_| agent != Agent::Codex)", "apply::guards().filter(|_| !matches!(agent, Agent::Codex | Agent::Claude))"),
     ("a command that might touch gal's own files is stopped", "follow.rs", "if e.target.is_some() || !e.part || self.speaks_of_own() {", "if true {"),
-    ("a command about the whole project is one about gal's own files", "follow.rs", "self.guards.iter().filter(|_| !folder.is_empty() || self.speaks_of_own())", "self.guards.iter()"),
-    ("a command that hides which of gal's own files it changes isn't stopped", "follow.rs", "part.contains('.') && line.contains(part)", "false && line.contains(part)"),
+    ("a command about the whole project is one about gal's own files", "follow.rs", "self.guards.iter().filter(|_| !folder.is_empty() || self.speaks_of_own() || self.home", "self.guards.iter().filter(|_| true || self.home"),
+    ("a command that hides which of gal's own files it changes isn't stopped", "follow.rs", "!= \".config\" && line.contains(part)", "!= \".config\" && false && line.contains(part)"),
     ("nobody says where a permission doesn't end by itself", "apply.rs", "Ok((Way::Rules(decision, _, true), why)) if ignores.hooks =>", "Ok((Way::Rules(decision, _, true), why)) if false && ignores.hooks =>"),
     ("in Claude Code, a command opens a file without the question", "apply.rs", " || file && decision == Decision::Ask", ""),
     ("a refusal that becomes a question is another rule", "send.rs", "map_or(\"everything\".into(), |(_, about)| about.trim_start().to_string())", "map_or(\"everything\".into(), |_| apply::label(item))"),
     ("a decision is sent as it counts today", "send.rs", 'let items = form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?;', 'let items = form::in_force(form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?);'),
+    ("a forged set of a company counts", "company.rs", "if !good {", "if false {"),
+    ("the first line of a set isn't signed", "company.rs", 'format!("{head}\\n{rules}").into_bytes()', 'format!("{}{rules}", &head[..0]).into_bytes()'),
+    ("the last day of a set is never over", "company.rs", "if self.until < today() {", "if false {"),
+    ("a set that was replaced counts again", "company.rs", "if self.number < newest {", "if false {"),
+    ("two sets have the same number", "company.rs", "if set.number == self.number &&", "if false &&"),
+    ("a company's set allows something", "company.rs", 'Some(("decide", v)) if v == "allow"', 'Some(("decide", v)) if v == "never"'),
+    ("a company's set starts a program", "company.rs", "_ if has_program =>", "_ if false && has_program =>"),
+    ("without a good set the work goes on", "follow.rs", '"PreToolUse" => Reply { decision: Some((if agent.asks()', '"Never" => Reply { decision: Some((if agent.asks()'),
+    ("a company's rule doesn't see the home folder", "follow.rs", "path.strip_prefix(home).ok())", "path.strip_prefix(home).ok().filter(|_| false))"),
+    ("an agent takes the company's rules away", "company.rs", "OWN.iter().map(|path| json!", "OWN.iter().take(0).map(|path| json!"),
+    ("an agent leaves the company by itself", "company.rs", '"target": "*gal join *"', '"target": "*gal leave *"'),
+    ("deleting the home folder deletes no rules", "follow.rs", "is_some_and(|h| h.starts_with(&found))", "is_some_and(|_| false)"),
+    ("a second key takes the place of the first", "company.rs", "if pin.key != key =>", "if false && pin.key != key =>"),
+    ("the next set is signed with a new key", "company.rs", "    if !first {", "    if false {"),
+    ("gal looks for new rules at every session", "company.rs", "saturating_sub(pin.looked) > HOUR", "saturating_sub(pin.looked) < u64::MAX"),
+    ("gal apply takes the company's programs out", "apply.rs", "is_some_and(|c| c.starts_with(&ours))", 'is_some_and(|c| c.starts_with("gal follow "))'),
+    ("both guards write in one list", "follow.rs", 'it.ready(&text, "-company")', 'it.ready(&text, "")'),
+    ("a team doesn't hear that a set is broken", "company.rs", "here().err().unwrap_or_default()", "String::new()"),
+    ("a team doesn't hear which agents are left out", "company.rs", '"without": names(&off)', '"without": names(&[])'),
+    ("a link in the home folder becomes a file", "company.rs", "let to = real(&home.join(&path));", "let to = home.join(&path);"),
 ]
 
 
@@ -218,7 +238,7 @@ def some(faults, build):
             # With the dates of today. With the old ones cargo takes a program that an earlier run broke for the right one.
             shutil.copytree(part, top / part.relative_to(TOP), ignore=shutil.ignore_patterns("target"), copy_function=shutil.copy)
         cli = top / "products/gal/cli"
-        test = lambda: subprocess.run(["cargo", "test", "--quiet", "--lib", "--test", "form", "--test", "apply", "--test", "commands"], cwd=cli, env=env, capture_output=True, text=True)
+        test = lambda: subprocess.run(["cargo", "test", "--quiet", "--lib", "--test", "form", "--test", "apply", "--test", "commands", "--test", "company"], cwd=cli, env=env, capture_output=True, text=True)
         first = test()
         assert first.returncode == 0, first.stdout + first.stderr
         for name, file, right, wrong in faults:

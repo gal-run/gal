@@ -171,15 +171,15 @@ impl Agent {
         }
     }
 
-    /// How it starts `gal follow` at such a moment. Exit code 2 refuses the action, also when gal isn't installed.
-    pub fn starts(self, moment: &str) -> Value {
-        let mut one = json!({ "type": "command", "command": format!("gal follow {} || exit 2", self.word()) });
+    /// How it starts `gal follow` at such a moment, for the rules of the project or those of a company. Exit code 2 refuses the action, also when gal isn't installed.
+    pub fn starts(self, moment: &str, whose: &str) -> Value {
+        let mut one = json!({ "type": "command", "command": format!("gal follow {}{whose} || exit 2", self.word()) });
         match self {
             // This also refuses when no answer comes in time.
             Agent::Claude if moment == "PreToolUse" => one["onFailure"] = json!("block"),
             // Here the code counts only with a text, and who comes too late isn't asked. gal gives up before that, and refuses.
             Agent::Gemini => {
-                one["command"] = json!("gal follow gemini || { echo 'gal gave no answer, so this is refused.' >&2; exit 2; }");
+                one["command"] = json!(format!("gal follow gemini{whose} || {{ echo 'gal gave no answer, so this is refused.' >&2; exit 2; }}"));
                 one["timeout"] = json!(120_000);
             }
             _ => {}

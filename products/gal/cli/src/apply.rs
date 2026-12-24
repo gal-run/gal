@@ -17,7 +17,7 @@ use crate::walk::{walk, Limits, Walked};
 use serde::Serialize;
 use serde_json::ser::PrettyFormatter;
 use serde_json::{json, Map, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
@@ -540,6 +540,8 @@ impl Plan {
 /// The two files of an agent with our own part taken out, ready to take the new one. For all but Codex it is one file, in JSON.
 struct Parts {
     agent: Agent,
+    /// Behind the name of the agent in each of our commands: nothing for the project's rules, ` company` for those of a company.
+    whose: &'static str,
     was: (Option<String>, Option<String>),
     json: Map<String, Value>,
     toml: DocumentMut,
@@ -547,24 +549,29 @@ struct Parts {
 
 impl Parts {
     fn open(root: &Path, agent: Agent, before: &Wrote) -> Result<Parts, String> {
+        Parts::of(root, agent, before, "")
+    }
+
+    fn of(root: &Path, agent: Agent, before: &Wrote, whose: &'static str) -> Result<Parts, String> {
         let (settings, programs) = agent.files();
         let was = (text_of(root, settings)?, if programs == settings { None } else { text_of(root, programs)? });
         let (json, toml) = if agent == Agent::Codex { (&was.1, was.0.as_ref()) } else { (&was.0, None) };
         let json: Value = json.as_ref().filter(|t| !t.trim().is_empty()).map_or(Ok(json!({})), |t| serde_json::from_str(t).map_err(|e| format!("{programs} can't be read: line {} isn't valid JSON", e.line())))?;
         let Value::Object(json) = json else { return Err(format!("{programs} can't be read: it isn't a JSON object")) };
         let toml: DocumentMut = toml.map_or(Ok(DocumentMut::new()), |t| t.parse()).map_err(|e: toml_edit::TomlError| format!("{CODEX} isn't TOML: {}", e.message()))?;
-        let mut parts = Parts { agent, was, json, toml };
+        let mut parts = Parts { agent, whose, was, json, toml };
         parts.take(before);
         Ok(parts)
     }
 
     fn take(&mut self, before: &Wrote) {
+        let ours = format!("gal follow {}{} |", self.agent.word(), self.whose);
         if let Some(Value::Object(hooks)) = self.json.get_mut("hooks") {
             for groups in hooks.values_mut().filter_map(Value::as_array_mut) {
                 groups.retain_mut(|group| {
                     let Some(programs) = group.get_mut("hooks").and_then(Value::as_array_mut) else { return true };
                     let all = programs.len();
-                    programs.retain(|p| !p["command"].as_str().is_some_and(|c| c.starts_with("gal follow ")));
+                    programs.retain(|p| !p["command"].as_str().is_some_and(|c| c.starts_with(&ours)));
                     // A person can have put a program of their own beside it.
                     programs.len() == all || !programs.is_empty()
                 });
@@ -631,7 +638,7 @@ impl Parts {
         if !wrote.follows.is_empty() && !self.agent.moments().is_empty() {
             let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
             for moment in self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)) {
-                let one = self.agent.starts(moment);
+                let one = self.agent.starts(moment, self.whose);
                 let ours = json!({ "hooks": [one] });
                 hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
             }
@@ -720,6 +727,18 @@ fn put(doc: &mut DocumentMut, name: &str, value: &Value) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// The settings that an agent takes from the home folder, with the programs in them that ask for a company's rules, or without them. None if they are so already.
+pub fn at_home(home: &Path, agent: Agent, on: bool) -> Result<Option<(String, Option<String>)>, String> {
+    let mut parts = Parts::of(home, agent, &Wrote::default(), " company").map_err(|why| format!("~/{why}"))?;
+    if on {
+        // Which of the rules are in a set can change at any time, so it is asked at every moment.
+        parts.put(&Wrote { follows: BTreeSet::from([0]), ends: true, ..Wrote::default() })?;
+    }
+    let path = agent.files().1;
+    let (was, new) = if agent == Agent::Codex { (&parts.was.1, parts.programs()) } else { (&parts.was.0, parts.settings()) };
+    Ok(if *was == new { None } else { Some((path.into(), new)) })
 }
 
 /// What the project says once, or none when it says nothing. `Err` says what is wrong with the file.
@@ -1001,7 +1020,7 @@ fn inside(root: &Path, path: &str) -> Result<PathBuf, String> {
     if found.starts_with(root) { Ok(found) } else { Err(format!("{path} is a link that leads out of the project")) }
 }
 
-fn write(path: &Path, text: &str) -> std::io::Result<()> {
+pub(crate) fn write(path: &Path, text: &str) -> std::io::Result<()> {
     fs::create_dir_all(path.parent().unwrap_or(path))?;
     // First beside it: a file that is half written would be a broken configuration.
     let beside = path.with_extension("gal-new");

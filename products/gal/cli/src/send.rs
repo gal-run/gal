@@ -3,7 +3,7 @@
 
 use crate::scan::project;
 use crate::walk::{walk, Limits};
-use crate::{apply, follow, form, record, report, trial};
+use crate::{apply, company, follow, form, record, report, trial};
 use serde_json::{json, Value};
 use std::path::{Path, PathBuf};
 use std::process::Command;
@@ -13,8 +13,9 @@ const USAGE: &str = "usage: gal send [FOLDER] [--to ADDRESS]
 
 Sends to your team's services, so that the web app can show it: the report of gal scan, who
 decided each rule and until when, and what the last gal try saw. Those are names, answers,
-owners, dates, your rules as gal try names them, and what this computer calls itself. No
-other text of a file is sent.
+owners, dates, your rules as gal try names them, and what this computer calls itself. If it
+follows the rules of a company, their number and last day go too. No other text of a file is
+sent.
 
   --to ADDRESS  one address for all three services. Without it GAL_URL names one for all,
                 GAL_GOVERNANCE_URL and GAL_ENFORCEMENTS_URL name those two on their own, and
@@ -61,6 +62,15 @@ fn send(folder: &Path, to: Option<&str>, missing: &mut Vec<String>) -> Result<()
     put(&configurations, &format!("/v1/projects/{id}"), &serde_json::to_string(&scan).map_err(|e| e.to_string())?)?;
     println!("Sent {name}: {} to fix.\nThe names of files and the answers went to {configurations}, and no text of a file.", scan.fixes.len());
 
+    let (computer, called) = computer()?;
+    if let Some(set) = company::told(&called) {
+        match put(&configurations, &format!("/v1/computers/{computer}"), &set.to_string()) {
+            Ok(()) if set["problem"] == "" => println!("Sent whose rules {called} follows: {}, number {}.", set["name"].as_str().unwrap_or_default(), set["number"]),
+            Ok(()) => println!("Sent that your company's rules don't count on {called} now. What to do: gal join"),
+            Err(why) => missing.push(format!("whose rules this computer follows wasn't sent: {why}")),
+        }
+    }
+
     let root = folder.canonicalize().map_err(cant)?;
     let text = match std::fs::read_to_string(root.join(form::FILE)) {
         Ok(text) => text,
@@ -69,7 +79,6 @@ fn send(folder: &Path, to: Option<&str>, missing: &mut Vec<String>) -> Result<()
     };
     // As they are written: whether a date is over is for the governance API to say.
     let items = form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
-    let (computer, called) = computer()?;
     let decided: Vec<(&form::Item, &Value)> = items.iter().filter_map(|item| Some((item, item.then.get("decide")?))).collect();
     // Named by what it is about, without the answer: a refusal that becomes a question is one change of one rule.
     let about = |item| apply::label(item).split_once([' ', ',']).map_or("everything".into(), |(_, about)| about.trim_start().to_string());

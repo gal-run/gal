@@ -7,13 +7,14 @@ gal send
 gal send --to https://gal.example.com
 ```
 
-It sends three things:
+It sends:
 
 - **What arrives:** the names of your files and the answers, as `gal scan --json` prints them.
 - **Who decided:** each rule that refuses, asks or allows, with its [owner and its date](format.md#who-decided-and-until-when).
 - **What holds:** what the last [`gal try`](try.md) saw on this computer, for each rule and agent. If nobody has tried the rules here, it says so and sends nothing about them.
+- **Whose rules:** if this computer follows [the rules of a company](company.md), their number, their last day, and what is wrong with them.
 
-The last two go only if your project has a `.agents/rules.gal`. What holds is named as `gal try` shows it, so a `say` that was tried is in it. Both hold what your computer calls itself. Set `GAL_COMPUTER` to give it another name. No other text of a file is sent. Names can say something too, so look at `gal scan --json` and `gal try` first if that matters to you.
+The middle two go only if your project has a `.agents/rules.gal`. What holds is named as `gal try` shows it, so a `say` that was tried is in it. Both hold what your computer calls itself. Set `GAL_COMPUTER` to give it another name. No other text of a file is sent. Names can say something too, so look at `gal scan --json` and `gal try` first if that matters to you.
 
 ## Where to
 

@@ -22,7 +22,7 @@ Then open http://127.0.0.1:3000. You need Rust 1.88, Go 1.26 and Node 24.
 | `GAL_ADDR` | where a service listens | `127.0.0.1` with port 8411, 8412 or 8413, only for this computer |
 | `GAL_DATA` | the folder for what they keep | `~/.local/share/gal` |
 | `GAL_TOKEN` | the word that everybody needs who reads or sends reports | needed as soon as others can reach a service |
-| `GAL_DAYS` | for how many days a try counts, for the Enforcements API | 7 |
+| `GAL_DAYS` | for how many days a try counts, and what a computer said about your company's rules | 7 |
 | `GAL_API_URL` | where the web app finds the services, if they have one address | `http://127.0.0.1:8411` for the first |
 | `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL` | where it finds the other two | `GAL_API_URL`, or ports 8412 and 8413 of this computer |
 | `PORT` | where the web app listens, only for this computer | `3000` |
@@ -37,6 +37,8 @@ The services speak plain HTTP. For a team, put them behind something that adds H
 | `GET /v1/projects` | every project, those with most to fix first |
 | `GET /v1/projects/{name}` | one report |
 | `PUT /v1/projects/{name}` | stores a report, as `gal scan --json` prints it |
+| `GET /v1/computers` | every computer with [your company's rules](company.md): which number it has, and whether the newest ones count there |
+| `PUT /v1/computers/{computer}` | stores what a computer says about them |
 | `GET /v1/agents` | what the documentation of 27 agents says |
 | `GET /v1/studies/{table}` | the tables of our studies: `parts`, `compose`, `portable`, `standards`, `reach`, `loading`, `followed` |
 

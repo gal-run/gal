@@ -17,6 +17,9 @@ export interface Report { project: string; agents: { id: string; name: string }[
 export interface Project { id: string; sent_at: string; report: Report }
 export interface Summary { id: string; name: string; sent_at: string; agents: string[]; to_fix: number }
 
+/** Does the newest set of a company's rules count on this computer? */
+export interface Computer { id: string; sent_at: string; computer: string; name: string; number: number; until: string; agents: string[]; answer: Answer; why?: string }
+
 /** What the enforcements API says: whether each rule was seen to hold. */
 export type State = 'holds' | 'partly' | "doesn't hold" | 'not known'
 export interface Held { computer: string; agent: string; state: State; why?: string; tried_at: string }
@@ -54,6 +57,7 @@ const list = <T,>(answer: T | 'missing' | null) => (answer === 'missing' ? null 
 export const getAgents = async () => list(await read<Agents>('/v1/agents'))
 export const getProjects = async () => list(await read<Summary[]>('/v1/projects'))
 export const getProject = (id: string) => read<Project>(`/v1/projects/${encodeURIComponent(id)}`)
+export const getComputers = async () => list(await read<Computer[]>('/v1/computers'))
 export const getProofs = (id: string) => read<Proofs>(`/v1/proofs/${encodeURIComponent(id)}`, 'enforcements')
 export const getProofLines = async () => list(await read<ProofLine[]>('/v1/proofs', 'enforcements'))
 export const getDecisions = (id: string) => read<Decisions>(`/v1/decisions/${encodeURIComponent(id)}`, 'governance')

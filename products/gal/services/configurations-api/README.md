@@ -1,6 +1,6 @@
 # Configurations API
 
-Keeps the reports that `gal send` brings, one for each project, and answers what our studies know about 27 coding agents. The [web app](../../web/) shows both.
+Keeps the reports that `gal send` brings, one for each project, and which number of a company's rules each computer has, and answers what our studies know about 27 coding agents. The [web app](../../web/) shows both.
 
 How to run it, its settings and its requests: [For your team](../../docs/service.md).
 
