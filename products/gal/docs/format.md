@@ -64,6 +64,7 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 
 - **`effect`** is `read`, `write`, `run` or [`finish`](#check-the-work-at-the-end). `connect` is a web address, also in a command such as `curl`. Claude Code also shows `search`, `load` (a skill), and the tools of a server by their own name, such as `mcp__shop__read`. `mcp__shop` means all tools of this server.
 - **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders.
+  A command can hold something that nobody knows before it runs, such as `$F`. If it could then be what the rule is about, it is refused, and the agent hears what to write out. So begin with the name of the command: `git push*` leaves `ls "$F"` alone, and `*--force*` stops it.
 - **`text`**, in `on`, looks into what is about to be written, or into the command. It is a [regular expression](https://docs.rs/regex/latest/regex/#syntax). In single quotes, a backslash stays as it is.
 - **`by = "sub"`** is an action of a helper that the agent started. A rule without `by` is about the agent and its helpers.
 - **`result = "failed"`**, in `after` and `just`, looks for this text in what came back. It can be a [regular expression](https://docs.rs/regex/latest/regex/#syntax).

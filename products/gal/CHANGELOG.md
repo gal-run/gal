@@ -22,8 +22,15 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **`gal send --keep`** keeps your team's page up to date while your agents work.
 - **`gal suggest --from`** reads the decisions of [your risk register](docs/register.md) and turns them into rules that keep their number, owner and last day. A new service, the **compliance API**, says for each number whether it holds, as assessment results in OSCAL, and can bring that to CISO Assistant. It rests on the paper on governance, chapters 13 to 16.
 
+### Changed
+
+- **When `gal` can't tell whether a command is against a rule, it says so**, with the rule, the part that nobody knows, and how to go on: `Nobody knows what $F is before it runs. Write out what it stands for`. Before, the agent read only that the action was against the rules.
+- **Fewer commands are refused in doubt.** `gal` knows the names in `for F in a b`, takes the options after a script for the script's own, as in `bash deploy.sh --dry-run`, and takes `$HOME/bin/x` for a file and not for any command. A rule on `run` that begins with `*` still stops every command with something unknown in it, and `gal apply` says so.
+
 ### Fixed
 
+- **A rule on a folder also holds before the folder is there.** `mkdir new && echo x > new/a` got past a rule on `new/*`.
+- **A rule sees two more ways to change a file.** `(echo -i; echo s/x/y/ a) | xargs sed` got past a rule on `a`, and so did `sed $A`.
 - **`gal send` shows why a service refused**, and not only a number.
 - **`gal ask` puts no file into its question that a company's rule closes.** Before, it looked only at the rules of the project and at Claude Code's own. If the company's rules don't count any more, or if you give Claude Code options of your own that could close a file, no file goes along.
 - **Rules about the end also hold where git leaves the project out**, for example in a home folder that is itself kept in git. Before, `gal` found no file there and let everything pass.

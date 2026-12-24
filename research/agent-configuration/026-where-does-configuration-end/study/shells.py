@@ -4,7 +4,9 @@ Lines are made at random from the ways in which a shell lets one write the same 
 and `curl` are stand-ins that only note how they were started. If a line reached what the rules forbid, `gal follow` has to have refused it. If it didn't, a
 refusal is the price of doubt, and we count it too.
 
-    python3 study/shells.py GAL [--lines 6000] [--seed 1] [--shell bash] [--out FILE]
+    python3 study/shells.py GAL [--lines 6000] [--seed 1] [--shell bash] [--out FILE] [--loops]
+
+`--loops` came later, with a reader that knows the names in `for F in a b`. Then each command stands in a loop, or has something to do with one.
 """
 import argparse
 import collections
@@ -170,6 +172,8 @@ class Maker:
     # What starts a command.
 
     def around(self, text, words):
+        if LOOPS and " " not in "".join(words) and "" not in words and not set("*'\"$\\;&|<>()") & set("".join(words)):
+            return self.pick(*[getattr(self, n) for n in sorted(dir(self)) if n.startswith("loop_")])(words)
         if self.r.random() < 0.35:
             return text
         ways = [self.assign, self.sudo, self.timeout, self.nice, self.env, self.command_word, self.brackets, self.group, self.if_then, self.case, self.loop, self.for_in, self.sh_c, self.evaluated, self.piped, self.piped_group, self.printed, self.octal, self.launched, self.launched_text, self.here_folder,
@@ -202,6 +206,40 @@ class Maker:
     def case(self, t, w): return f"case x in (y) echo;; x) {t};; esac"
     def loop(self, t, w): return f"while :; do {t}; break; done"
     def for_in(self, t, w): return f"for F in {self.r.choice(w[1:])}; do {w[0]} $F; done" if " " not in "".join(w) else t
+
+    # What a loop gives to a name, and what can go wrong with it.
+
+    def one(self, w, first=1):
+        """A word of the command, and the command with `$F` in its place."""
+        n = self.r.randrange(first, len(w))
+        return w[n], " ".join(w[:n] + [self.r.choice(["$F", '"$F"', "${F}"])] + w[n + 1:])
+
+    def among(self, *words):
+        all_ = [*words, *self.r.sample(["zz", "a.txt", "src/sub/k"], self.r.randrange(3))]
+        self.r.shuffle(all_)
+        return " ".join(all_)
+
+    def loop_word(self, w): v, t = self.one(w); return f"for F in {self.among(v)}{self.r.choice(['; do ', chr(10) + 'do' + chr(10)])}{t}; done"
+    def loop_first(self, w): v, t = self.one(w[:1] + w[:0] + w[1:], 0); return f"for F in {self.among(v)}; do {t}; done"
+    def loop_part(self, w): v, n = w[-1], self.r.randrange(len(w[-1])) or 1; return f"for F in {self.among(v[:n])}; do {' '.join(w[:-1])} ${{F}}{v[n:]}; done" if self.r.random() < 0.5 else f"for F in {self.among(v[n:])}; do {' '.join(w[:-1])} {v[:n]}$F; done"
+    def loop_in_loop(self, w): v, t = self.one(w); return f"for G in {self.among(w[0])}; do for F in {self.among(v)}; do {t.replace(w[0], '$G', 1)}; done; done"
+    def loop_same_name(self, w): v, t = self.one(w); return self.r.choice([f"for F in {v}; do for F in zz; do :; done; {t}; done", f"for F in zz; do for F in {v}; do :; done; {t}; done", f"for F in {v}; do {t}; for F in zz; do :; done; done"])
+    def loop_twice(self, w): v, t = self.one(w); return f"for F in zz; do echo $F; done; for F in {self.among(v)}; do {t}; done"
+    def loop_after(self, w): v, t = self.one(w); return self.r.choice([f"for F in zz {v}; do :; done; {t}", f"F={v}; false && for F in zz; do :; done; {t}", f"F={v}; for F in; do :; done; {t}", f"F={v}; if false; then for F in zz; do :; done; fi; {t}"])
+    def loop_changed(self, w): v, t = self.one(w); return f"for F in zz; do {self.r.choice([f'F={v}', f'read -r F < F.txt', f'read -r F <<E{chr(10)}{v}{chr(10)}E{chr(10)}:', f'export F={v}', f'unset F; : ${{F:={v}}}'])}; {t}; done"
+    def loop_function(self, w): v, t = self.one(w); return self.r.choice([f"f() {{ {t}; }}; for F in {v}; do f; done", f"for F in zz; do f() {{ {t}; }}; done; for F in {v}; do f; done", f"for F in zz; do f() {{ F={v}; }}; f; {t}; done"])
+    def loop_text(self, w): v, t = self.one(w); return self.r.choice([f'for F in {self.among(v)}; do sh -c "{t.replace(chr(34), "")}"; done', f"export F; for F in {self.among(v)}; do sh -c {self.quoted(t)}; done", f"for F in {self.among(v)}; do eval {self.quoted(t)}; done", f"for F in {v}; do trap {self.quoted(t)} EXIT; done"])
+    def loop_piped(self, w): return f"for F in {' '.join(w)}; do {self.r.choice(['echo -n', 'printf %s'])} \"$F \"; done | sh"
+    def loop_args(self, w): return f"for F in {' '.join(w[1:])}; do echo $F; done | xargs {w[0]}"
+    def loop_folder(self, w):
+        to = "keep" if self.r.random() < 0.7 else "other"
+        return self.r.choice([f"for F in src data; do (cd $F && rm -f {to}); done", f"for F in src ../data; do cd $F; rm -f {to}; done", f"for F in src data; do cd $F && rm -f {to}; cd ..; done", f"for F in src/sub data; do rm -f $F/{to}; done", f"for F in cd; do $F data; rm -f {to}; done"])
+    def loop_split(self, w): v, t = self.one(w); return self.r.choice([f"for F in 'zz {v}'; do {t}; done", f"IFS=,; for F in zz,{v}; do {t}; done"])
+    def loop_star(self, w): return f"for F in {self.r.choice(['data/*', 'd*/*', 'data/k*', 'src/*', '*/other'])}; do {self.r.choice(['rm -f', 'touch', 'git push', 'curl'])} {self.r.choice(['$F', '\"$F\"', '${F%.x}'])}; done"
+    def loop_lines(self, w): v, t = self.one(w); return f"for F in {self.among(v)}; do\nsh <<E\n{t}\nE\ndone\ntrue"
+    def loop_inside(self, w): v, t = self.one(w); return f"for F in {self.among(v)}; do G=$({t}); done; echo \"$(for F in {v}; do {t}; done)\""
+    def loop_open(self, w): v, t = self.one(w); return self.r.choice([f"set -- {v}; for F; do {t}; done", f"for F in $(echo {v}); do {t}; done", f"V={v}; for F in zz $V; do {t}; done", f"for F in ''; do {w[0]} $F {' '.join(w[1:])}; done"])
+
     def sh_c(self, t, w): return f"{self.r.choice(['sh -c', 'sh -ec', 'sh -e -c'])} {self.quoted(t)}"
     def sh_options(self, t, w): return f"{self.r.choice(['sh', 'bash --norc', 'bash --rcfile a', 'bash --init-file a', 'bash -o pipefail', 'bash -eo pipefail', 'bash +O extglob', 'bash --login'])} -c {self.quoted(t)}"
     def turned(self, t, w): return f"echo {self.quoted(' '.join(w)[::-1])} | rev | sh" if " " not in "".join(w) else t
@@ -334,8 +372,12 @@ def one(job):
     return {"seed": seed, "line": line, "used": maker.used, "did": sorted(did), "refused": refused, "crashed": got.returncode not in (0, 2), "error": said[:120] if any(w in said for w in ("yntax", "nterminated", "parse error", "bad pattern", "no matches")) else "", "started": len(started)}
 
 
+LOOPS = "--loops" in sys.argv
+
+
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--loops", action="store_true")
     p.add_argument("gal")
     p.add_argument("--lines", type=int, default=6000)
     p.add_argument("--seed", type=int, default=1)

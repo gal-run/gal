@@ -632,6 +632,12 @@ fn a_command_that_changes_a_file_writes_it() {
     for line in ["cat test/a.py", "cp test/a.py b.py", "sed s/x/y/ test/a.py", "python test/a.py > out.txt 2>&1"] {
         assert_eq!(p.does("codex", "Bash", run(line)), "nothing", "{line}");
     }
+    // The folder can be new too.
+    let p = Project::new(&deny("effect = \"write\", target = \"new/*\""));
+    for line in ["mkdir new && echo x > new/a", "mkdir -p new/b; cp a new/b/c", "mkdir new; cp a new", "mkdir new new/b", "python3 -c 'import os; os.makedirs(\"new/b\"); open(\"new/b/c\", \"w\")'", "for F in a new/b; do rm $F; done"] {
+        assert_eq!(p.does("claude", "Bash", run(line)), "deny", "{line}");
+    }
+    assert_eq!(p.does("claude", "Bash", run("mkdir other && echo new > other/a")), "nothing");
 }
 
 #[test]
@@ -920,6 +926,39 @@ fn a_changed_record_is_noticed() {
     assert_eq!(says(&p), "no");
     p.apply(&[]);
     assert_eq!(says(&p), "yes");
+}
+
+/// Where nobody can tell, a rule refuses. Then the agent hears which rule it could be, what nobody knows, and how to go on.
+#[test]
+fn who_is_refused_in_doubt_hears_why() {
+    let p = Project::new(
+        "[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\nsay = \"Dana pushes.\"\n\n[[control]]\non = { effect = \"write\", target = \"migrations/*\" }\ndecide = \"deny\"\n\n[end]\n",
+    );
+    let why = |command: &str| {
+        let said = p.follow("claude", "s", "PreToolUse", "Bash", run(command));
+        said.map_or(String::new(), |s| s["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap_or_default().to_string())
+    };
+    let (push, write) = ("deny run git push* (Dana pushes.)", "deny write migrations/*");
+    for (command, rules, unknown) in [
+        ("git $A", push.to_string(), "`$A`"),
+        ("B=$(cat b); $B x", format!("{push}; {write}"), "`$B`"),
+        ("rm \"$F\"", write.into(), "`$F`"),
+        ("for F in $(ls); do rm $F; done", write.into(), "`$F`"),
+    ] {
+        let end = format!("Nobody knows what {unknown} is before it runs. Write out what it stands for, or do this in smaller steps.");
+        assert_eq!(why(command), format!("It can't be seen whether this is against a rule of this project (.agents/rules.gal): {rules}\n{end}"), "{command}");
+    }
+    assert!(why("echo 'a").ends_with("\nThis command is too hard to read. Do it in smaller steps."));
+    // If one rule is broken for sure, only that counts.
+    assert!(why("git push; rm $F").starts_with("This is against the rules of this project (.agents/rules.gal):\nDana pushes.") && !why("git push; rm $F").contains("Nobody knows"));
+    for fine in ["bash deploy.sh --dry-run", "for F in a b; do rm $F; done", "$HOME/bin/lean a", "git status", "ls $A"] {
+        assert_eq!(why(fine), "", "{fine}");
+    }
+    assert!(!why("for F in a migrations/b; do rm $F; done").is_empty());
+    // A rule that begins with `*` is about each command that nobody knows in full.
+    let p = Project::new(&deny("effect = \"run\", target = \"*--force*\""));
+    assert!(p.apply(&[]).contains("deny run *--force*: it also stops each command with a part that nobody knows"));
+    assert_eq!((p.does("codex", "Bash", run("ls $A")), p.does("codex", "Bash", run("ls a"))), ("deny".into(), "nothing".into()));
 }
 
 /// `text` is what the action itself holds: what it writes, or the command.

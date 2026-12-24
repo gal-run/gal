@@ -371,12 +371,17 @@ impl<'a> Moment<'a> {
             }
         }
         let events = self.events(&input)?;
-        let mut against: Vec<(Decision, Item)> = Vec::new();
+        // With the decision of each rule, whether the action is what it is about. If not, nobody can tell, because the action names no place.
+        let mut against: Vec<(Decision, Item, bool)> = Vec::new();
         let mut ask = |all: &[Known], event: Option<&Event>| {
             for (item, state) in all {
                 let one = decide(&[(item, state)], &programs, event);
-                if one > Decision::Allow && !against.iter().any(|(d, i)| (*d, i) == (one, *item)) {
-                    against.push((one, (*item).clone()));
+                if one > Decision::Allow {
+                    let sure = event.is_none_or(|e| e.target.is_some()) || item.on.as_ref().is_none_or(|on| !on.contains_key("target"));
+                    match against.iter_mut().find(|(d, i, _)| (*d, &*i) == (one, *item)) {
+                        Some(known) => known.2 |= sure,
+                        None => against.push((one, (*item).clone(), sure)),
+                    }
                 }
             }
         };
@@ -399,9 +404,11 @@ impl<'a> Moment<'a> {
             }
             states = form::go_on(&self.items, &states, [&Event { allowed: true, ..event.clone() }]);
         }
-        if let Some(mut decision) = against.iter().map(|(d, _)| *d).max() {
-            let deciding: Vec<&Item> = against.iter().filter(|(d, _)| *d == decision).map(|(_, i)| i).collect();
-            let mut why = vec![self.why(decision, &deciding)];
+        if let Some(mut decision) = against.iter().map(|(d, ..)| *d).max() {
+            let these = |sure: bool| against.iter().filter(move |(d, _, s)| *d == decision && *s == sure).map(|(_, i, _)| i).collect::<Vec<&Item>>();
+            let (mut deciding, sure) = (these(true), !these(true).is_empty());
+            let mut why = vec![if sure { self.why(decision, &deciding) } else { self.cant_tell(&these(false)) }];
+            deciding.extend(these(false));
             why.extend(self.texts_on(&events));
             why.append(&mut self.against.borrow_mut());
             // Who hears only what is wrong also changes what was right (question 031). All rules were asked, so gal knows that the rest is.
@@ -566,6 +573,25 @@ impl<'a> Moment<'a> {
         }
     }
 
+    /// Nobody can see whether an action is against these rules. That is a refusal too, and the agent hears how to do it so that it can be seen.
+    fn cant_tell(&self, rules: &[&Item]) -> String {
+        let wants = |item: &Item| self.items.iter().filter(|i| i.on == item.on && i.when == item.when).find_map(|i| i.then.get("say")?.as_str());
+        // Codex gives a patch the name of a command too.
+        let runs = self.call["tool_name"].as_str().and_then(effect_of) == Some("run");
+        let line = self.call["tool_input"]["command"].as_str().filter(|_| runs);
+        let about = |i: &&&Item| line.zip(i.on.as_ref()).is_none_or(|(line, on)| on.get("effect").is_none_or(|e| e != "run") || on.get("target").and_then(Value::as_str).is_none_or(|t| shell::stumbles(line, t)));
+        let (these, others): (Vec<&Item>, Vec<&Item>) = rules.iter().partition(|i| about(&i));
+        let rules: Vec<String> = if these.is_empty() { others } else { these }.into_iter().map(|i| apply::label(i) + &wants(i).map_or(String::new(), |say| format!(" ({say})"))).collect();
+        let named: Vec<&str> = rules.iter().map(String::as_str).take(NAMED).collect();
+        let (whose, place) = &self.of;
+        let how = match line.map(|line| shell::unknown(line, &rules_about(&self.items, "run"))) {
+            Some(Some(word)) => format!("Nobody knows what {word} is before it runs. Write out what it stands for, or do this in smaller steps."),
+            Some(None) => "This command is too hard to read. Do it in smaller steps.".into(),
+            None => "It doesn't say which place it is about. Name the place in full.".into(),
+        };
+        format!("It can't be seen whether this is against a rule of {whose} ({place}): {}\n{how}", named.join("; "))
+    }
+
     /// What the items say about this action.
     fn texts_on(&self, events: &[Event]) -> Vec<String> {
         let mut texts: Vec<String> = Vec::new();
@@ -666,17 +692,21 @@ impl<'a> Moment<'a> {
         let wide = wide.iter().flat_map(|f| self.below(f, "read"));
         let mut all: Vec<_> = self.named(named, false).into_iter().map(Some).chain(wide).map(|f| ("read", f)).collect();
         // What the rules say about running and connecting
-        let targets = |effect: &str| -> BTreeSet<&str> { self.items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str()).collect() };
-        let (runs, hosts) = (targets("run"), targets("connect"));
+        let (runs, hosts) = (rules_about(&self.items, "run"), rules_about(&self.items, "connect"));
         let hosts: BTreeSet<&str> = hosts.into_iter().map(|t| t.trim_start_matches("*.")).filter(|t| !t.is_empty() && !t.contains(SIGNS)).collect();
-        for (one, (folders, unknown)) in read.commands.iter().zip(&folders) {
-            let of = |words: &[&str]| -> Vec<PathBuf> { folders.iter().take(MANY).flat_map(|f| words.iter().flat_map(|w| self.files(f, w).unwrap_or_else(|f| vec![f]))).collect() };
+        let of = |folders: &BTreeSet<PathBuf>, words: &[String]| -> Vec<PathBuf> { folders.iter().take(MANY).flat_map(|f| words.iter().flat_map(|w| self.files(f, w).unwrap_or_else(|f| vec![f]))).collect() };
+        let changed: Vec<Vec<PathBuf>> = read.commands.iter().zip(&folders).map(|(one, (folders, _))| of(folders, &one.changes())).collect();
+        for (n, (one, (folders, unknown))) in read.commands.iter().zip(&folders).enumerate() {
+            let of = |words: &[&str]| of(folders, &words.iter().map(|w| w.to_string()).collect::<Vec<_>>());
             // After `cd "$A"` nobody knows where a file lies that isn't written with its whole path.
             let lies = |w: &&str| *unknown && !Path::new(&filled(w)).is_absolute();
-            all.extend(one.searches().iter().any(|w| lies(w)).then_some(("read", None)));
+            all.extend(one.searches().iter().any(&lies).then_some(("read", None)));
             all.extend(of(&one.searches()).iter().filter(|f| f.exists()).flat_map(|f| self.below(f, "read")).map(|f| ("read", f)));
             let changes = one.changes();
-            let files = of(&changes.iter().map(String::as_str).collect::<Vec<_>>());
+            // `cp a b` writes `b/a` if `b` is a folder. If nothing is there, only another command of the line can have made one.
+            let itself = of(&one.words.iter().map(String::as_str).collect::<Vec<_>>());
+            let is_folder = |b: &Path| b.is_dir() || !changed[n].iter().any(|f| f == b) || changed.iter().enumerate().any(|(m, all)| m != n && all.iter().any(|f| f == b));
+            let files: Vec<PathBuf> = changed[n].iter().filter(|f| itself.contains(f) || f.parent().is_none_or(is_folder)).cloned().collect();
             all.extend(files.iter().filter(|f| f.is_dir()).flat_map(|f| self.below(f, "write")).map(|f| ("write", f)));
             // Who puts a folder where an agent has its own puts settings there too.
             for place in files.iter().filter(|_| one.puts()).map(|f| self.seen(f)) {
@@ -779,9 +809,8 @@ impl<'a> Moment<'a> {
             let found = match path.metadata() {
                 Ok(m) if m.is_dir() => format!("{}/*", self.seen(&path)),
                 Ok(_) => self.seen(&path),
-                Err(_) if (new || path.to_string_lossy().contains(SIGNS)) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
                 // The same line can make the folder first.
-                Err(_) if new && self.own().any(|own| form::fits(own, &self.seen(&path).to_lowercase())) => self.seen(&path),
+                Err(_) if new || (path.to_string_lossy().contains(SIGNS) && path.parent().is_some_and(Path::is_dir)) => self.seen(&path),
                 Err(_) => continue,
             };
             // A project's rules are about the project.
@@ -1091,6 +1120,11 @@ fn steps_from(log: &Path, from: u64) -> Result<(Vec<Event>, u64), String> {
 pub(crate) fn histories() -> Option<PathBuf> {
     let state = std::env::var_os("XDG_STATE_HOME").map(PathBuf::from).filter(|p| p.is_absolute());
     Some(state.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".local/state")))?.join("gal/history"))
+}
+
+/// The places that the items name for this effect.
+fn rules_about<'i>(items: &'i [Item], effect: &str) -> BTreeSet<&'i str> {
+    items.iter().flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str()).collect()
 }
 
 /// What a tool of Claude Code does, in the words of the format. None for one that has no such word.

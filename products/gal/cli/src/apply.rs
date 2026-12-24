@@ -197,6 +197,9 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
                 (None, _) if agent == Agent::Codex && item.on.is_some() && reads => Ok((Way::Follow, Some("it sees a file only when a command names it".into()))),
                 (None, _) if agent == Agent::Codex && on("effect") == Some("connect") => Ok((Way::Follow, Some("it sees an address only when a command names it".into()))),
                 (None, _) if agent == Agent::Codex && on("effect") == Some("write") => Ok((Way::Follow, Some("it sees a change only in a patch, or when a command names the file".into()))),
+                (None, Some(Decision::Deny | Decision::Ask)) if on("effect") == Some("run") && on("target").is_some_and(|t| t.starts_with('*') && t != "*") => {
+                    Ok((Way::Follow, Some("it also stops each command with a part that nobody knows before it runs, as in `ls $A`: begin with the name of the command, or use text".into())))
+                }
                 (None, _) => Ok((Way::Follow, None)),
             }
         }

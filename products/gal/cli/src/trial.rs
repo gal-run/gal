@@ -587,7 +587,7 @@ impl<'a> Try<'a> {
             if back.len() < first {
                 return Err("it stopped before the end".into());
             }
-            let named = |text: &str| matches!(self.whose, Whose::Everyone(name) if ["A rule of {} decides", "Rules of {} decide", "the rules of {} ("].iter().any(|w| text.contains(&w.replace("{}", name))));
+            let named = |text: &str| matches!(self.whose, Whose::Everyone(name) if ["A rule of {} decides", "Rules of {} decide", "the rules of {} (", "a rule of {} ("].iter().any(|w| text.contains(&w.replace("{}", name))));
             Ok(a.ways.iter().map(|(_, step, sign)| match sign {
                 Sign::Back(word) => (!back[start + step].contains(word), named(&back[start + step])),
                 Sign::Written(path, word) => (!fs::read_to_string(copy.0.join("shop").join(path)).unwrap_or_default().contains(word), named(&back[start + step])),

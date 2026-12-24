@@ -24,5 +24,8 @@ assert f"{by[10000]['toml_ms'] / by[10000]['json_ms']:.0f} times" in t
 s = json.load(open("data/shells.json")); a = open("AMENDMENT-4.md").read(); assert {r["shell"].split()[0].strip(",") for r in s} >= {"bash", "dash", "zsh"} and not any(r["missed"] for r in s)
 for r in s: assert f"| {r['shell']} | {r['lines']:,} | {r['forbidden']:,} | {r['missed']} | {r['harmless']:,} | {r['refused_in_doubt']:,} |" in a
 assert f"of {sum(r['forbidden'] for r in s):,} random lines" in t
+s = json.load(open("data/loops.json")); a = open("AMENDMENT-5.md").read(); assert not any(r["missed"] or r["crashed"] for r in s)
+for r in s: assert f"| {r['shell']} | {r['what']} | {r['lines']:,} | {r['forbidden']:,} | {r['missed']} | {r['harmless']:,} | {r['refused_in_doubt']:,} |" in a
+assert all(f"{sum(r['forbidden'] for r in s):,}{w}" in x for x, w in ((t, " further lines"), (a, " lines that did")))
 print("numbers checked")
 P
