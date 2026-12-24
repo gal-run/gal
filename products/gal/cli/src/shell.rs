@@ -240,12 +240,14 @@ fn address(host: &str) -> String {
 fn started(setting: &str) -> Option<String> {
     let (name, value) = setting.split_once('=')?;
     let more = name.ends_with('+');
-    let name = name.split('[').next().unwrap_or_default().trim_end_matches('+').to_ascii_lowercase();
+    let name = name.trim_end_matches('+').to_ascii_lowercase();
     // With `+=`, nobody knows what stands before it. `GIT_CONFIG_VALUE_0` is the value of any setting.
     if name.starts_with("git_config_") && ["parameters", "key_", "value_"].iter().any(|s| name["git_config_".len()..].starts_with(s)) {
         return Some(UNKNOWN.into());
     }
-    (name == "env" || STARTS.iter().any(|s| name.ends_with(s))).then(|| if more { UNKNOWN.into() } else { value.trim_start_matches(['!', '|']).to_string() })
+    // `A[2]` is a place in `A`, but in `difftool.a[.cmd` the sign is a part of the name.
+    let starts = |name: &str| name == "env" || STARTS.iter().any(|s| name.ends_with(s));
+    (starts(&name) || name.split('[').next().is_some_and(starts)).then(|| if more { UNKNOWN.into() } else { value.trim_start_matches(['!', '|']).to_string() })
 }
 
 /// Can this file be what comes from the command before, as in `sh /dev/stdin`, or a connection?
@@ -832,9 +834,12 @@ impl Line {
                     let (from, deep, scope, perhaps) = (std::mem::replace(&mut one.heard, all), one.deep + 1, one.scope, one.perhaps);
                     let scope = self.scope(scope);
                     let after = self.commands.split_off(n + 1);
+                    let lost = self.lost;
                     self.said[from..].to_vec().iter().for_each(|text| self.read(text, deep, scope, None));
                     // Most texts are no commands. If nobody knows whether a shell reads this one, only what is understood in it counts.
-                    self.lost &= !perhaps;
+                    if perhaps {
+                        self.lost = lost;
+                    }
                     self.commands.extend(after);
                 }
                 n += 1;
@@ -1350,8 +1355,8 @@ impl Line {
                     }
                 }
             }
-            // `git -c alias.p=push p`
-            "git" if words.iter().any(|w| w.to_lowercase().contains("alias.")) => self.lost = true,
+            // `git -c alias.p=push p`, and `git clone 'ext::sh -c a'`, but not `git log -S Context::new`
+            "git" if words.iter().map(|w| w.to_lowercase()).any(|w| w.contains("alias.") || w.starts_with("protocol.") || w.match_indices("ext::").any(|(at, _)| !w[..at].ends_with(|c: char| c.is_alphanumeric() || c == '_'))) => self.lost = true,
             // `git -c core.pager='rm a' log`, `--upload-pack='rm a'` and `git config core.editor`
             "git" if ["config", "bisect", "filter-branch"].contains(&one.git_does()) && words.iter().any(|w| STARTS.iter().any(|s| w.to_lowercase().ends_with(s)) || w == "run" || w.contains("filter")) => self.lost = true,
             "git" if one.git_does() == "submodule" => {
@@ -1359,13 +1364,14 @@ impl Line {
                 self.read(&text, deep + 1, one.scope, None);
             }
             "git" => {
-                self.lost |= words.iter().any(|w| w.starts_with("ext::"));
                 let short = match one.git_does() {
-                    "rebase" => "x",
+                    "rebase" | "difftool" => "x",
                     "clone" => "u",
+                    // Its program stands in the same word.
+                    "grep" => "O",
                     _ => "",
                 };
-                let starts = |w: &str| w.len() > 2 && ["--upload-pack", "--receive-pack", "--exec"].iter().any(|n| n.starts_with(w)) || value(w, short).is_some_and(|(_, rest)| rest.is_empty());
+                let starts = |w: &str| w.len() > 2 && ["--upload-pack", "--receive-pack", "--exec", "--extcmd", "--open-files-in-pager", "--sendmail-cmd", "--to-cmd", "--cc-cmd", "--header-cmd"].iter().any(|n| n.starts_with(w)) || short != "O" && value(w, short).is_some_and(|(_, rest)| rest.is_empty());
                 let joined = words.iter().filter_map(|w| started(w).or_else(|| value(w, short).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.to_string())).or_else(|| w.split_once('=').filter(|(n, _)| starts(n)).map(|(_, v)| v.into())));
                 let all: Vec<String> = joined.chain(one.after(starts).into_iter().map(String::from)).collect();
                 let inner = self.scope(one.scope);
@@ -1509,20 +1515,20 @@ mod tests {
         ] {
             assert!(read(line).commands.iter().flat_map(Single::texts).any(|t| t.starts_with("git push")), "{line}: {:?}", texts(line));
         }
-        for line in ["echo 'rm a' | { true; sh \"$A\"; }", "sh b <<< 'rm a'", "echo 'rm a' | . b", "env GIT_PAGER='rm a' git log", "export GIT_EXTERNAL_DIFF='rm a'; git diff", "GIT_SSH='rm a' git fetch", "git rebase -x'rm a' b", "git rebase -ix 'rm a' b", "git rebase --exe 'rm a' b", "git fetch --upload-pa='rm a' b", "git rebase --e 'rm a' b", "git clone -u 'rm a' b", "git clone -u'rm a' b", "PS4='$(rm a)' sh -x b", "LESSOPEN='|rm a' less b", "git -c core.gitProxy='rm a' fetch b"] {
+        for line in ["echo 'rm a' | { true; sh \"$A\"; }", "sh b <<< 'rm a'", "echo 'rm a' | . b", "env GIT_PAGER='rm a' git log", "export GIT_EXTERNAL_DIFF='rm a'; git diff", "GIT_SSH='rm a' git fetch", "git rebase -x'rm a' b", "git rebase -ix 'rm a' b", "git rebase --exe 'rm a' b", "git fetch --upload-pa='rm a' b", "git rebase --e 'rm a' b", "git clone -u 'rm a' b", "git clone -u'rm a' b", "git difftool -x 'rm a' b", "git difftool --extcmd='rm a' b", "git difftool --extc 'rm a'", "git grep -O'rm a' b", "git grep --open='rm a' b", "git send-email --to-cmd='rm a' b", "git -c 'difftool.a[.cmd=rm a' difftool", "A[1]=2 GIT_PAGER='rm a' git log", "PS4='$(rm a)' sh -x b", "LESSOPEN='|rm a' less b", "git -c core.gitProxy='rm a' fetch b"] {
             assert!(texts(line).iter().any(|t| t == "rm a"), "{line}: {:?}", texts(line));
         }
         // What isn't understood is no command that nobody noticed.
         for line in [
             &("$(".repeat(20) + "git push"), &"sudo ".repeat(100), &"{a,b}".repeat(9), "$A push", "`echo git` push", "gi? push", "$'g\\x69t' push", "echo 'a", "echo $(a", "cat <<EOF\ngit push", "alias a='git push'\na", "echo $[1<<2]", "A[1<<2]=3\nls\n2]=3", "ls a(b|c)", "ls (a|b)",
             "printf 'git %s' push | sh", "echo 'g\\0151t push' | sh", "printf '\\147it push' | sh -s", "CDPATH=a; cd b", "CDPATH=a cd b && c", "git -c alias.a=push a", "git config Alias.a push; git a",
-            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "base64 -d a | sh //dev/stdin", "cd /dev; rev a | sh stdin", "rev a | sh /proc/self/fd/0", "rev a | sh \"$A\"", "rev a | sh b", "rev a | . b", "GIT_PAGER+='rm a' git log", "GIT_CONFIG_VALUE_0='rm a' git log", "git clone 'ext::sh -c a'", "git config uploadpack.packObjectsHook a", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
+            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "base64 -d a | sh //dev/stdin", "cd /dev; rev a | sh stdin", "rev a | sh /proc/self/fd/0", "rev a | sh \"$A\"", "rev a | sh b", "rev a | . b", "GIT_PAGER+='rm a' git log", "GIT_CONFIG_VALUE_0='rm a' git log", "git clone 'ext::sh -c a'", "git -c url.ext::sh.insteadof=a fetch a", "git remote add a 'EXT::sh -c b'", "git submodule add 'ext::sh -c b'", "git -c protocol.ext.allow=always submodule update", ". ./b; $A push; sh c", "`echo git` push; . ./b", "sh \"$A\"; echo 'a", "crontab a; echo b | sh \"$A\"", "echo b; . c; crontab a", "git config uploadpack.packObjectsHook a", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
             "while true { git push; break }", "coproc A { git push; }", "at now <<< 'git push'", "crontab a", "parallel git ::: push",
             "((a); b)", "((git push))", "((git -f push))", "((deploy))", "echo \"${A:-it's}\"", "eval \"$A\"", "sh -c \"$A\"", "declare $A=b", "HOME=a; ls ~", "echo \u{F8F0}", "{ echo -n 'git '; echo push; } | sh",
         ] {
             assert!(read(line).lost, "{line}: {:?}", texts(line));
         }
-        for line in ["echo \"it's\"; sh \"$A\"", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
+        for line in ["echo \"it's\"; sh \"$A\"", "git log -S Context::new", "git commit -m 'Text::a in b'", "git grep -O a", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
             assert!(!read(line).lost, "{line}");
         }
     }

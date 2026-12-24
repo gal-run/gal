@@ -1,4 +1,4 @@
-# The Physical Properties and Primitives of Agentic Configurations
+# A Query Is All You Need: The Physical Properties and Primitives of Agentic Configurations
 
 Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026
 

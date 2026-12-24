@@ -734,7 +734,7 @@ If the first is wrong, our account of what gets old is wrong. If the second is w
 
 **Thanks.** This work stands on what others keep open. We thank the authors of Lean and Mathlib, with which the theorems were checked, and the maintainers of the public projects whose files we read.
 
-**Data.** The paper is the result of the research *The Physical Properties and Primitives of Agentic Configurations*, which has 29 studies, numbered 001 to 030. There is no study 013. It was a question about our own program, and study 017 answers it. All studies are printed in Part V, the rules that we wrote down before we measured in Part VI, and the proofs in Part VII. The scripts, codebooks and counts are in the [public repository](../). Each study since 008 was registered before it was measured, and each since 014 comes with a script that checks its numbers. `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published.
+**Data.** The paper is the result of the research *A Query Is All You Need: The Physical Properties and Primitives of Agentic Configurations*, which has 29 studies, numbered 001 to 030. There is no study 013. It was a question about our own program, and study 017 answers it. All studies are printed in Part V, the rules that we wrote down before we measured in Part VI, and the proofs in Part VII. The scripts, codebooks and counts are in the [public repository](../). Each study since 008 was registered before it was measured, and each since 014 comes with a script that checks its numbers. `gal scan` is [open source](../../../products/gal/). The list of project names with their losses isn't published.
 
 ## References
 

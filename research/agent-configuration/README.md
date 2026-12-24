@@ -196,7 +196,7 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 ## Papers
 
-1. [The physical properties and primitives of agentic configurations](papers/guidance-and-controls.md) covers 001–029. [Its supplement](papers/agent-configuration.md) has all figures, tables and questions. [Its PDF](papers/agent-configuration.pdf) also prints
+1. [A query is all you need: the physical properties and primitives of agentic configurations](papers/guidance-and-controls.md) covers 001–029. [Its supplement](papers/agent-configuration.md) has all figures, tables and questions. [Its PDF](papers/agent-configuration.pdf) also prints
    every study, the rules that were written down before each, and every proof. A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and
    [a shorter one](papers/simulation/line-lab/) the difference between advice and locks. [How we write a paper](papers/HOW-WE-WRITE.md) says why it looks as it does.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.

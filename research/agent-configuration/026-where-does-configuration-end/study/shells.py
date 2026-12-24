@@ -174,7 +174,7 @@ class Maker:
             return text
         ways = [self.assign, self.sudo, self.timeout, self.nice, self.env, self.command_word, self.brackets, self.group, self.if_then, self.case, self.loop, self.for_in, self.sh_c, self.evaluated, self.piped, self.piped_group, self.printed, self.octal, self.launched, self.launched_text, self.here_folder,
                 self.lines_to, self.lines_piped, self.args, self.args_shell, self.args_lines, self.inside, self.inside_text, self.function, self.trap, self.not_, self.redirected, self.behind, self.path, self.found, self.while_read]
-        ways += [self.sh_options, self.turned, self.cut_up, self.args_from_file, self.last_word, self.written_first, self.two_brackets, self.two_brackets_or]
+        ways += [self.sh_options, self.turned, self.cut_up, self.args_from_file, self.last_word, self.written_first, self.read_first, self.two_brackets, self.two_brackets_or]
         ways += [] if MAC else [self.env_folder, self.env_text]
         ways += [] if self.shell == "dash" else [self.timed, self.function_word, self.process, self.herestring, self.background_both]
         text = self.pick(*ways)(text, words)
@@ -209,6 +209,7 @@ class Maker:
     def args_from_file(self, t, w): return f"echo '{' '.join(w[1:])}' > l; echo a | cat; xargs {w[0]} < l" if " " not in "".join(w) else t
     def last_word(self, t, w): return f": {w[-1]}; {' '.join(w[:-1])} $_" if " " not in "".join(w) and "" not in w else t
     def written_first(self, t, w): return f"F={w[-1]}; . /dev/null; {' '.join(w[:-1])} \"$F\"" if " " not in "".join(w) and "" not in w else t
+    def read_first(self, t, w): return f"{self.r.choice(['. /dev/null', 'echo a | . /dev/null', 'N=/dev/null; echo a | sh $N'])}; {t}; {self.r.choice(['. /dev/null', 'true'])}"
     def env_folder(self, t, w): return f"env -C src {' '.join(w[:-1])} ../{w[-1]}" if w[0] in ("rm", "touch") else f"env --chdir=data {w[0]} keep" if w[0] == "unlink" else t
     def env_text(self, t, w): return f"env {self.r.choice(['-S ', '--split-string=', '-vS'])}'{' '.join(w)}'" if not set(" *'") & set("".join(w)) and "" not in w else t
     def evaluated(self, t, w): return f"eval {self.quoted(t)}"
