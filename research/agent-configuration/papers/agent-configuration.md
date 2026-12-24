@@ -8,7 +8,7 @@ The paper gives the argument. This supplement gives what stands behind it, in th
 
 The two examples with which the paper begins come from the studies. In the documentation, an instruction file, a rule, a skill, a memory and a plugin are five things, and what they carry to the model can be the same sentence. In one agent a *rule* is a text that the model reads, and in another it is a limit on commands ([study 002](../002-what-are-the-parts/)). Of 779 public projects, 279 wrote a prohibition as a text, and only 20 of these also had a control in a shared settings file ([study 014](../014-how-does-it-reach-everyone/)). So the usual view sees five things where there is one, and one thing where there are two. We found no exception among the 1,016 files and fields that two makers document [1, 2].
 
-The paper assumes that an agent learns nothing of its model but its answers. If it looks at finitely many of them, it can always be written so that it asks one question at a time (Theorem 6). We use the assumption in this form:
+The paper assumes that an agent learns nothing of its model but its answers. If the number of answers that it looks at has a limit, it can always be written so that it asks one question at a time (Theorem 6). We use the assumption in this form:
 
 > *At each moment an agent asks its model one question, and nothing else about the model has any influence on what the agent does.*
 
@@ -28,7 +28,7 @@ What one can observe of an agent is its *run*: the list of everything that happe
 
 So a property shows in what happens, and not in how something is written. That is why we call it *physical*. Whether a rule stands in a file called `SKILL.md` is none, because another file can give the same runs. A *state* is something else: it is what one run has at one moment. A property belongs to all runs of a configuration together, and a state only to one of them.
 
-A *model* is whatever answers. We assume nothing else about it. It can be better than any that we know, it can be a person, and it needn't answer the same way twice.
+A *model* is whatever answers. It can be better than any that we know, and it needn't answer the same way twice. We assume only that it keeps nothing from one question to the next, as the models in use don't. If it does remember, as a person does, all earlier questions count as a part of the question.
 
 Physics has decided such questions in this way before. It gave up the idea of absolute rest, because no experiment could show it [3].
 
@@ -54,9 +54,9 @@ Then the same step begins again with $h'$, and so on until the work is done (Fig
 
 ![**Figure 1.** Every harness is this loop. An agent asks the model and the world, and a person writes both questions, in the two blue boxes. The words in brackets are the three words of the file.](figures/loop-wide.svg)
 
-**Theorem 2 (four things and a list).** Guidance, controls, the model and the world decide the whole run, and none of the four can be left out. The world adds no property: if two configurations do the same in one world, at every moment and with every model, they do the same in all. The list of what was asked and what came back is enough to go on from any moment. A clock, chance and other agents need no place of their own, because each is a part of the world ([study 030](../030-what-an-agent-is-made-of/)).
+**Theorem 2 (four things and a list).** Guidance, controls, the model and the world decide the whole run, and none of the four can be left out. The world adds no property: if two configurations do the same in one world after every possible past, with every model, they do the same in all. The list of what was asked and what came back is enough to go on from any moment. A clock, chance and other agents need no place of their own, because each is a part of the world ([study 030](../030-what-an-agent-is-made-of/)).
 
-**Theorem 3 (nothing else can be observed).** Two configurations with the same $g$ and the same $c$, wherever a run can come, give the same run with every model. The other way round, if no model can tell two configurations apart, then every answer has the same consequence in both, and the same goes in wherever the answer matters.
+**Theorem 3 (nothing else can be observed).** Two configurations with the same $g$ and the same $c$, wherever a run can come, give the same run with every model. The other way round, if no model can tell two configurations apart, then at every point that a run can reach every answer has the same consequence in both, and the same goes in wherever the answer matters.
 
 One might object that a real program around a model, a *harness* [4], has more than this: files, a memory, tools, helpers, a state that no list shows. But a state is only a summary of the past. If every answer and what came of it are written down, the state can be worked out from them. This leads to the next theorem.
 
@@ -72,7 +72,7 @@ $$\mathit{query}(x,\ k) \;=\; k(\mathit{model}(x)).$$
 
 It takes a question $x$ and what follows from each answer, $k$. Agents have been described as programs that query an oracle before [9, 10].
 
-**Theorem 6 (the query is the primitive).** Whatever is done with a model by looking at finitely many of its answers can be done with queries alone, one after the other. Two models that give the same answers to what is asked lead to the same result. Without a query, no model makes any difference, and no program that doesn't ask can take the place of one, if a question has two possible answers. A query is determined by its two places: what follows from each answer, and the question wherever the answer matters.
+**Theorem 6 (the query is the primitive).** Whatever is done with a model by looking at its answers, as long as their number has a limit, can be done with queries alone, one after the other. Two models that give the same answers to what is asked lead to the same result. Without a query, no model makes any difference, and no program that doesn't ask can take the place of one, if a question has two possible answers. A query is determined by its two places: what follows from each answer, and the question wherever the answer matters.
 
 Guidance is what stands in the first place, and controls are what stands in the second. So both can be described by something more fundamental, and nothing else is left to describe.
 
@@ -80,7 +80,7 @@ Guidance is what stands in the first place, and controls are what stands in the 
 
 An agent is one operation, repeated. This gives nobody a third thing to set. Who wants to change the operation has to change what stands in one of its two places. This gives whoever configures an agent two primitives.
 
-**Theorem 8 (two primitives of configuring).** Let a step write either one question, what is asked at one moment, or one consequence, what follows from one answer at one moment. Finitely many steps turn a configuration into any other that differs from it in finitely many places. If the possible answers are finite in number, finitely many steps are enough to make it do what any other does, with every model and up to any step that one chooses. Whoever only writes questions never changes a consequence, and whoever only writes consequences never changes a question. So neither can be built from the other.
+**Theorem 8 (two primitives of configuring).** Let a step write either one question, what is asked at one moment, or one consequence, what follows from one answer at one moment. Finitely many steps turn a configuration into any other that differs from it in finitely many places. If the model and the world can answer in finitely many ways only, finitely many steps are enough to make it do what any other does, with every model and up to any step that one chooses. Whoever only writes questions never changes a consequence, and whoever only writes consequences never changes a question. So neither can be built from the other.
 
 **Would one end be enough?** Nearly. What goes in at a step can be left there by the step before, and then the guidance only hands it on. The very first input remains, since no step came before it.
 
@@ -132,7 +132,7 @@ A survey of more than a thousand papers on *context engineering* writes the cont
 | Worked out | 116 | `state`, `memory`, `total_cost_usd` | nowhere, since it can be computed again |
 | Label | 232 | `session_id`, `title` | nowhere, since it decides nothing |
 
-No name needed a sixth kind. One person sorted, with patterns that are published, and somebody else can disagree about single names.
+No name needed a sixth kind. Two models of different firms sorted, Claude Opus 5.6 with patterns that are published, and GPT-6.3 Astra without knowing what the first had said. They chose the same kind for 64.5% of the names, with a kappa of 0.55, and the second could say "none of these" and never did.
 
 **Everything around an agent is in one of four places:** the configuration, the model, the history or the world. To find the place, ask four questions about a thing:
 
@@ -229,9 +229,9 @@ So the use cases of agents aren't a list that somebody can complete. There are a
 
 **Out.** Many agents can work side by side, call one another and answer to other agents. Is that something new?
 
-**Theorem 17 (many agents are one).** Take any number of agents, each with its own guidance, controls and model, and any rule for whose turn it is. There is one agent whose run is the same, step by step. Its context also says whose turn it is.
+**Theorem 17 (many agents are one).** Take any number of agents, each with its own guidance, controls and model, and any rule for whose turn it is. There is one agent whose run is the same, step by step. Its context also says whose turn it is, and its model answers as the model of that one does.
 
-So everything in this paper that holds for one agent holds for a team of them, for a company, and for everything that runs in it. Nobody needs another language for a fleet. More agents do give two things. They give more tries: with $k$ tries the best chance is at most $k \cdot 2^{-m}$, and only if somebody can tell which try is right. With 10 bits missing, a thousand agents reach at most 98%, and telling one of them the 10 bits costs a sentence. And they give more hands, for work that can be split. A chain of $D$ steps, in which each needs the one before, takes at least $D$ steps with any number of agents. What more agents never give is knowledge that nobody has.
+So everything in this paper that holds for one agent holds for a team of them, for a company, and for everything that runs in it. Nobody needs another language for a fleet. More agents do give two things. They give more tries: with $k$ tries the best chance is at most $k \cdot 2^{-m}$, and it helps only if somebody can tell which try is right. With 10 bits missing, a thousand agents reach at most 98%, and telling one of them the 10 bits costs a sentence. And they give more hands, for work that can be split. A chain of $D$ steps, in which each needs the one before, takes at least $D$ steps with any number of agents. What more agents never give is knowledge that nobody has.
 
 > **Result 2.** Configuration has the same two parts at every size. The smallest is one bit, and at the top nothing new appears.
 
@@ -241,7 +241,7 @@ So everything in this paper that holds for one agent holds for a team of them, f
 
 A refusal is nearly always such an outcome. So *this never happens* can be promised for everything that the agent itself would have to do. For programs this is known: a monitor that watches what a program did can enforce exactly the so-called safety properties [23].
 
-**Theorem 19 (what can't be promised).** If at every moment there is an answer that doesn't finish the task, there is a model that never finishes it, whatever the configuration.
+**Theorem 19 (what can't be promised).** Take any configuration. If at every moment there is an answer with which the task stays unfinished, there is a model with which it is never finished.
 
 A configuration can make success likely. It can't guarantee it for every model.
 
@@ -432,7 +432,7 @@ Three ways are equal, and the rule for this case was written down before: the on
 
 **The result depends on one choice.** In a first run ATIF had won, because other tools can read it. We then added the cases on enforcement and on contexts, and stopped counting this one. Both changes were made with the first results in sight. Whoever counts it gets ATIF.
 
-**Does it slow the agent down?** Not with its length. Four small facts for each rule are enough to go on. When they are kept, a step takes 1.8 ms after 10,000 steps and after 100,000. Before that it was 6.5 ms and 51.2 ms. When a rule changes, everything is read again, once: 8.5 ms after 10,000 steps.
+**Does it slow the agent down?** Not with its length. Four small facts for each rule are enough to go on. When they are kept, a step takes 2.0 ms after 10,000 steps and 1.9 ms after 100,000. Before that it was 6.5 ms and 51.2 ms. When a rule changes, everything is read again, once: 9.2 ms after 10,000 steps.
 
 **Could the file be better still?** The limits say where to look ([study 027](../027-what-is-possible-at-every-scale/)). A slip and a wish can be the same text, because somebody may really want to guard `secret/*`. So no format can refuse all slips. But the project can tell: does anything fit what the item names? Our reader now asks this. Of the 463 slips that misspell a name and loosen a rule, 446 get a warning, and 198 of 198 in four files that it had never seen. We also tried to make the file shorter, because only 23% of its characters are content. With a pattern as one text, `on = "read secrets/*"`, the files were 21% shorter. But 17 of 8,255 slips now loosened a rule unseen, and models wrote only 112 of 123 items right. The characters that look like waste are the ones that make a slip visible. And length costs nothing at work, because the model gets only the texts that the file says, and never the file.
 
@@ -717,7 +717,7 @@ We searched for a proof that all harnesses are one loop with two functions, and 
 
 The paper says what follows for people who write configuration. Here we say how the theory can fail.
 
-Anybody can put the theory to the test, and there are two ways in which it can fail. Make up a decision, count its bits, tell an agent some of them, and ask. If an agent is right more often than $2^{-m}$ allows, beyond what chance explains, then our assumption is wrong. Or take any agent, and look for a documented field that changes what it does and that none of the five words can say. One such field is enough to show that our form is too small. The first hasn't happened to us. The second did, with the first version of the form (§ 8), and not since.
+Anybody can put the theory to the test, and there are two ways in which it can fail. Make up a decision, count its bits, tell an agent some of them, and ask. If agents are right more often than $2^{-m}$ allows, beyond what chance explains, then either something reached them that nobody had counted, or our assumption is wrong. Or take any agent, and look for a documented field that changes what it does and that none of the five words can say. One such field is enough to show that our form is too small. The first hasn't happened to us. The second did, with the first version of the form (§ 8), and not since.
 
 A theory should also say what will be seen before anybody has seen it. We write down four things on 23 December 2026.
 
@@ -860,7 +860,7 @@ This has consequences that everybody can use. A model can't know what you decide
 | [What lies below a property?](../023-physical-properties/) | Nothing of the same kind. A property is had, and a primitive is done. In computer science a primitive is an operation that isn't built from others. In mathematics its counterpart is an axiom. Our axiom is that an agent learns nothing of its model but its answers, and our primitive is the *query*. Every agent can be written with it alone. |
 | [Is there an architecture of query, guidance and controls?](../023-physical-properties/) | Yes. The history goes into the guidance, the guidance makes the query, the controls take the answer, and what follows joins the history. Every program around a model can be written like this. |
 | Will all agents come to the same architecture and format? | *J.* They have the architecture already, which is proved. That their makers agree on one file doesn't follow from any theorem. |
-| [Is asking a known term, or did we invent it?](../023-physical-properties/) | It is known. Turing described a machine that asks an oracle in 1939, and computer science calls it a query. We proved that whatever is done with a model by looking at finitely many answers is made of queries, and that the query can't be left out. |
+| [Is asking a known term, or did we invent it?](../023-physical-properties/) | It is known. Turing described a machine that asks an oracle in 1939, and computer science calls it a query. We proved that whatever is done with a model by looking at a limited number of answers is made of queries, and that the query can't be left out. |
 | [Can a better model or more agents replace what I write?](../028-a-better-model-more-agents-or-one-line/) | Not on real decisions about tools and style. The smallest model with 131 short lines did better than the best one that we asked without them. At least half of four reviewers accepted 85.2% of that one's mistakes. |
 | [Are guidance and controls both in the equation?](../021-which-forces-act/) | Yes. In $m = k - (t + f + e)$ guidance is what is told, $t$, and controls are what is enforced, $e$. What the agent finds out itself is $f$. |
 | [Is there one equation for all of it, like $E = mc^2$?](../020-what-is-a-configuration-worth/) | $P = 2^{-m}$. It assumes nothing about the agent, so it also holds for those that nobody has built yet. |
@@ -891,7 +891,7 @@ This has consequences that everybody can use. A model can't know what you decide
 | [Who invented TOML, and is it the standard that we pursue?](../025-which-file-holds-the-form/) | Tom Preston-Werner, in 2013. It is the file that we chose and not the standard. The standard is the meaning. |
 | [Do we need a new file format?](../025-which-file-holds-the-form/) | No. Of 877 formats five pass our questions, and TOML does the job with one more line. |
 | [Are you sure that we don't need one of our own, close to the machine?](../027-what-is-possible-at-every-scale/) | Yes, for the file. A perfect one could save 42 microseconds for a file of the usual size, and a model needs seconds. What had to be invented is the meaning, and that is ours. |
-| [How should it be better, then?](../027-what-is-possible-at-every-scale/) | The agent should read the file itself. Our hook starts a program for each action, which takes 1.8 milliseconds. Inside a running program the same decision takes 4 microseconds. |
+| [How should it be better, then?](../027-what-is-possible-at-every-scale/) | The agent should read the file itself. Our hook starts a program for each action, which takes about 2 milliseconds. Inside a running program the same decision takes 4 microseconds. |
 | [Is there a format below the query?](../027-what-is-possible-at-every-scale/) | Only inside one model. An instruction can be compressed into that model's numbers. This can be made from the file and can't take its place. |
 | [What should the format be called?](../025-which-file-holds-the-form/) | *GAL*, for *governing agentic layer*. Its files end in `.gal`. A program for microarrays uses this ending too, and in the folder where agents look nobody does. |
 | [Has anybody else a format with both halves?](../005-who-standardizes-what/) | One draft of October 2026 comes close. It keeps texts apart from what is enforced, and has two kinds of controls. It has no hooks, tools or conditions on the past. |
@@ -901,7 +901,7 @@ This has consequences that everybody can use. A model can't know what you decide
 | [Then why are they separate files?](../030-what-an-agent-is-made-of/) | In one file an agent that may keep notes could rewrite its own rules, an editor would drop steps, and a password in a command would be shared with the project. The form is the same in both files. |
 | [Which words are there besides these seven, and how few are enough?](../030-what-an-agent-is-made-of/) | We sorted 1,021 names of ten systems. Three words are enough: guidance, control and query. What the seven had left out is the world. |
 | [Should what happened be kept in a format that others have, such as ATIF?](../030-what-an-agent-is-made-of/) | It could be. ATIF is made for evaluation and training, and holds what a rule asks for. A rule knows none of its words, so our own form needs one form less. |
-| [Is that fast enough in a long session?](../030-what-an-agent-is-made-of/) | Yes. A step takes 1.8 ms at any length, because four facts for each rule are kept. |
+| [Is that fast enough in a long session?](../030-what-an-agent-is-made-of/) | Yes. A step takes about 2 ms, up to the 100,000 steps that we tried, because four facts for each rule are kept. |
 | [Can it be convenient and fast?](../026-where-does-configuration-end/) | One step takes 1.4 ms at the start of a session and 6.5 ms after 10,000 events. Kept in TOML, the history would take about 15 times as long to read, so it has the words of the form in JSON lines. |
 | [Does it need a language of its own, close to machine code, safe in its use of memory and checked by mathematics?](../026-where-does-configuration-end/) | No new one. The form is a small language already. Our reader is written in Rust without unsafe code of its own. The rules were written a second time as a program in Lean and proved there, and the two gave the same answers in 3,000 cases, and in 1,000 more with actions of several parts. The source in Rust isn't proved. |
 | [What is the simplest harness that can carry all of it?](../024-one-form-for-every-file/) | The loop itself. Ours has 161 lines, with the two functions and the form in it. |
@@ -922,7 +922,7 @@ This has consequences that everybody can use. A model can't know what you decide
 | [Which limits does it have?](../027-what-is-possible-at-every-scale/) | What isn't known can only be guessed. What can't be refused can't be ruled out. Success can't be promised for every model. A context holds a limited number of bits, and no form says everything. |
 | [How much does an average instruction file hold?](../023-physical-properties/) | About 25,000 bits after compression, where a context of a million tokens has room for 17.6 million. |
 | [What will it be in thirty years?](../023-physical-properties/) | The same two functions. Models will need to be told less. What only a person knows will still have to be said. |
-| [Would it explain agents that nobody has built yet?](../023-physical-properties/) | The proofs assume nothing about the model, so they hold for whatever answers. They don't say what it will do. |
+| [Would it explain agents that nobody has built yet?](../023-physical-properties/) | The proofs assume only that the model keeps nothing from one question to the next, so they hold for whatever answers. They don't say what it will do. |
 | [Is this used by the largest makers already?](../018-better-than-the-labs/) | They have the parts, each under its own names. We found no maker with one form for all of them, and no proof that one is enough. |
 
 ### A.4 Practical questions

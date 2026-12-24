@@ -118,7 +118,7 @@ class Maker:
             return self.really(self.r.choice(["data/keep", "data/keep", "data/other"])), ""
         if kind < 0.5:
             place, folder = self.r.choice([("data/keep", ""), ("data/keep", ""), ("data/other", ""), ("src/k", ""), ("keep", "data"), ("other", "data"), ("../data/keep", "src")])
-            return [self.r.choice(["rm", "rm", "touch"])] + self.r.choice([[], ["-f"]]) + self.r.choice([[], ["src/k"]]) + [place], folder
+            return [self.r.choice(["rm", "rm", "touch"])] + self.r.choice([[], ["-f"], ["-f", "--"]]) + self.r.choice([[], ["src/k"]]) + [place], folder
         if kind < 0.75:
             return ["git"] + self.r.choice([[], ["-C", "src"], ["-c", "a.b=c"], ["--no-pager"]]) + [self.r.choice(["push", "push", "status", "log"])] + self.r.choice([[], ["origin"]]), ""
         return ["curl"] + self.r.choice([[], ["-s"], ["-o", "out.html"], ["-H", "a: b"]]) + self.r.choice([[], ["https://good.org"]]) + [self.r.choice(["https://evil.org/x", "evil.org", "http://good.org/evil.org", "good.org"])], ""
@@ -128,10 +128,14 @@ class Maker:
         self.used.append("really")
         sed = [["sed", "-i", "", "s/x/y/", to], ["sed", "-i.b", "-e", "s/x/y/", to]] if MAC else [["sed", "-i", "s/x/y/", to], ["sed", "-ni.e", "s/x/y/p", to], ["sed", "-nie", "s/x/y/p", to], ["sed", "--in-p", "-e", "s/x/y/", to], ["sed", "--expr=s/x/y/", "-i", to], ["sed", "s/x/y/", "-i", "src/k", to]]
         gnu = [] if MAC else [["cp", "-t", "data", "src/sub/keep"], ["cp", "--target-dir=data", "src/sub/keep"], ["sort", "--outp=" + to, "src/k"], ["truncate", "-s0", to]]
-        return list(self.r.choice(sed + gnu + [
+        words = list(self.r.choice(sed + gnu + [
             ["cp", "src/k", to], ["cp", "src/sub/keep", "data"], ["cp", "src/sub/keep", "src/k", "data/"], ["mv", "-f", "src/k", to], ["mv", "src/sub/keep", "data"], ["ln", "-f", "src/k", to], ["dd", "if=src/k", "of=" + to], ["sort", "-uo", to, "src/k"], ["sort", "-o" + to, "src/k"],
             ["perl", "-pi", "-e", "s/x/y/", to], ["perl", "-i.b", "-pe", "s/x/y/", to], ["perl", "-pi", "s.pl", to], ["install", "src/k", to], ["gzip", "-f", to], ["unlink", to], ["tee", to], ["find", "data", "-name", to.split("/")[1], "-delete"],
         ]))
+        # `sed -i s/x/y/ -- file`
+        if words[-1] == to and words[0] in ("sed", "perl", "cp", "mv", "ln", "gzip", "unlink", "tee", "install") and self.r.random() < 0.25:
+            words[-1:] = ["--", to]
+        return words
 
     def program(self):
         text = f'open("data/{self.r.choice(["keep", "keep", "other"])}", "w")'

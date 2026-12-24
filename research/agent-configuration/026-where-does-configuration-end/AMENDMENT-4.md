@@ -87,7 +87,7 @@ What was wrong until then, from the review, from this judge and from reading the
 
 ## A fourth search, with a stricter judge
 
-The review of that version found about sixteen more. The judge had missed them because it didn't know those ways of writing. So it got them too, and beside the stand-ins the lines now start real programs, such as `sed`, `cp`, `sort` and `dd`, on real files. With this judge the version after the third search missed 112 of 3,028 lines. Our corrections weren't complete at once either. In six runs with new lines the judge found 22 more, and they became rarer: 16 of 3,127 at first, and 2 of 12,102 at the end. A seventh run found none. Then the review read that version as well, and five of its six points were real. They are 54 to 58 below.
+The review of that version found about sixteen more. The judge had missed them because it didn't know those ways of writing. So it got them too, and beside the stand-ins the lines now start real programs, such as `sed`, `cp`, `sort` and `dd`, on real files. With this judge the version after the third search missed 112 of 3,028 lines. Our corrections weren't complete at once either. In six runs with new lines the judge found 22 more, and they became rarer: 16 of 3,127 at first, and 2 of 12,102 at the end. A seventh run found none. Then the review read that version as well, and five of its six points were real. They are 54 to 58 below. It then read the corrections, too, and found six more, 59 to 64. The first of them was our own fault: the correction of 56 had let through an everyday form that was seen before. So we now also compare each version with the one before it. In 440 lines that somebody had tried and 3,000 random ones, the last version lets through nothing that the one before refused.
 
 What was wrong:
 
@@ -109,28 +109,34 @@ What was wrong:
 | 56 | In `sed --expr=s/x/y/ -i a`, with the option cut short, `a` was taken for the program and not for the file | short forms are known |
 | 57 | `cat < /dev/$(…)/example.org/80` goes somewhere, and only the way out was looked at | the way in counts too |
 | 58 | `git rebase -x'rm a'` and `git fetch --upload-pa='rm a'` start a command | that command counts |
+| 59 | After the correction of 56, `sed -i s/x/y/ -- a` wasn't seen any more, because `--` was taken for an option that is cut short | seen again |
+| 60 | `GIT_PAGER+='rm a' git log` adds to a value that nobody knows | refused in doubt |
+| 61 | `git` also takes its settings from `GIT_CONFIG_VALUE_0`, and more variables and settings start a command, such as `PS4`, `LESSOPEN` and `core.gitProxy` | they count |
+| 62 | `echo 'rm a' \| . b` and `sh "$A"` can read what comes, whatever the name of their file is | what comes is read, too |
+| 63 | `git clone -u 'rm a' b` and `git rebase --e 'rm a' b` start a command | that command counts |
+| 64 | `git clone 'ext::sh -c …'` starts one from an address | refused in doubt |
 
 The final version, with 29,999 lines that hadn't been used before. One more took too long in its shell and isn't counted:
 
 | Shell | Lines | Reached what is forbidden | Missed | Harmless | Refused in doubt |
 |---|---:|---:|---:|---:|---:|
-| bash 5.2.21, Linux | 4,000 | 1,997 | 0 | 2,003 | 1,378 |
-| bash 5.2.21, Linux | 4,000 | 1,919 | 0 | 2,081 | 1,451 |
-| dash, Linux | 4,000 | 2,073 | 0 | 1,927 | 1,160 |
-| bash 5.2.21, Linux | 4,000 | 2,003 | 0 | 1,997 | 1,314 |
-| bash 5.2.21, Linux | 4,000 | 1,941 | 0 | 2,059 | 1,394 |
-| dash, Linux | 4,000 | 2,055 | 0 | 1,945 | 1,192 |
-| zsh 5.9, macOS | 1,999 | 954 | 0 | 1,045 | 679 |
-| bash 3.2.57, macOS | 2,000 | 989 | 0 | 1,011 | 698 |
-| zsh 5.9, macOS | 2,000 | 929 | 0 | 1,071 | 751 |
+| bash 5.2.21, Linux | 4,000 | 1,983 | 0 | 2,017 | 1,403 |
+| bash 5.2.21, Linux | 4,000 | 1,988 | 0 | 2,012 | 1,405 |
+| dash, Linux | 4,000 | 2,136 | 0 | 1,864 | 1,149 |
+| bash 5.2.21, Linux | 4,000 | 1,981 | 0 | 2,019 | 1,387 |
+| bash 5.2.21, Linux | 4,000 | 1,916 | 0 | 2,084 | 1,442 |
+| dash, Linux | 4,000 | 2,085 | 0 | 1,915 | 1,146 |
+| zsh 5.9, macOS | 2,000 | 980 | 0 | 1,020 | 716 |
+| bash 3.2.57, macOS | 1,999 | 966 | 0 | 1,033 | 740 |
+| zsh 5.9, macOS | 2,000 | 950 | 0 | 1,050 | 731 |
 
-The last column is high because these lines hide something on purpose. In 700 lines that an agent had written in our own work, a rule on changing one file refused 4.3% in doubt, on running one command 1.1%, on one web address 3.1% and on reading one file 2.3%.
+The last column is high because these lines hide something on purpose. In 3,000 lines that an agent had written in our own work, a rule on changing one file refused 7.2% in doubt, on running one command 2.7%, on one web address 6.1% and on reading one file 2.7%.
 
 We stop here, and not because nothing can be left. Four searches have each found something. A fifth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
 
 How a line of the shell is read here matters for the rules that `gal` itself carries. Where Claude Code or Codex has a rule of its own for an item, the agent reads the line in its own way, and we haven't tested these lines there.
 
-Each of the 58 has a test, except 14. We also built 92 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last two rounds six weren't noticed at first. For three of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
+Each of the 64 has a test, except 14. We also built 98 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds eight weren't noticed at first. For five of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
 
 One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
 
@@ -139,7 +145,7 @@ One of our own repairs was wrong at first. We had changed what a pattern means f
 - Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well, as long as nobody lets a command run outside it. Its maker says that it [isn't a security boundary](https://code.claude.com/docs/en/sandboxing).
 - A company can send its settings in ways that a program on the computer can't look up. Then the scan doesn't know that they switch something off.
 - A command can hide what it does in a script that the agent wrote, in a program that we don't know, or in the text of a program, as in `python3 -c 'os.system("git push")'`. `gal` reads the text of a line and doesn't run it.
-- A judge that found nothing in 14,860 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
+- A judge that found nothing in 14,985 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
 - A program that we don't know can write to a file in a way of its own, as in `sqlite3 a.db '.output data/keep'`.
 - What `git pull`, or `git checkout` of another branch, changes doesn't count as a change by the agent.
 - In doubt `gal` refuses, so it can refuse something harmless: with a rule on changing one file, `rm "$F"` is refused where the line doesn't say what `$F` is.

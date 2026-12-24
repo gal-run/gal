@@ -35,6 +35,8 @@ pub struct Single {
     fed: bool,
     /// A shell that can get its commands from another one, how many texts it has got, and how deep it stands.
     listens: bool,
+    /// Nobody knows whether it does, because nobody knows the name of its file, as in `sh "$A"`.
+    perhaps: bool,
     heard: usize,
     deep: usize,
     /// How it follows the command before it, and whether it may not run at all, as after `then`.
@@ -121,7 +123,7 @@ const CHANGING: &[&str] = &[
     "PATH", "path", "status", "argv", "match", "MATCH", "pipestatus", "options", "functions", "aliases", "commands",
 ];
 /// What stands in a value with such a name is a command: `GIT_PAGER='rm a' git log`, and `git -c core.sshCommand=…`.
-const STARTS: &[&str] = &["command", "pager", "editor", "visual", "askpass", "helper", "fsmonitor", "textconv", "program", "driver", "external", "_diff", "git_ssh", "browser", "prompt_command", "bash_env", ".cmd", ".clean", ".smudge", ".process"];
+const STARTS: &[&str] = &["command", "pager", "editor", "visual", "askpass", "helper", "fsmonitor", "textconv", "program", "driver", "external", "_diff", "git_ssh", "browser", "prompt_command", "bash_env", "ps0", "ps1", "ps4", "lessopen", "lessclose", "uploadpack", "receivepack", "filter", "gitproxy", "hook", ".update", ".cmd", ".clean", ".smudge", ".process"];
 /// These change every file that they name.
 const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shred", "unlink", "rmdir", "mkdir", "chmod", "chown", "chgrp", "trash", "sponge", "ex", "ed", "black", "isort", "rustfmt", "dos2unix", "gzip", "gunzip", "xz", "unxz", "bzip2", "bunzip2"];
 /// These change the last one.
@@ -237,13 +239,18 @@ fn address(host: &str) -> String {
 /// Of `GIT_PAGER=less` and `core.pager=less` the command.
 fn started(setting: &str) -> Option<String> {
     let (name, value) = setting.split_once('=')?;
-    let name = name.to_ascii_lowercase();
-    STARTS.iter().any(|s| name.ends_with(s)).then(|| value.trim_start_matches('!').to_string())
+    let more = name.ends_with('+');
+    let name = name.split('[').next().unwrap_or_default().trim_end_matches('+').to_ascii_lowercase();
+    // With `+=`, nobody knows what stands before it. `GIT_CONFIG_VALUE_0` is the value of any setting.
+    if name.starts_with("git_config_") && ["parameters", "key_", "value_"].iter().any(|s| name["git_config_".len()..].starts_with(s)) {
+        return Some(UNKNOWN.into());
+    }
+    (name == "env" || STARTS.iter().any(|s| name.ends_with(s))).then(|| if more { UNKNOWN.into() } else { value.trim_start_matches(['!', '|']).to_string() })
 }
 
 /// Can this file be what comes from the command before, as in `sh /dev/stdin`, or a connection?
 fn is_device(file: &str) -> bool {
-    file.contains("dev/") || file.contains("proc/") || ["stdin", "0"].contains(&name(file))
+    ["dev/", "proc/", "fd/"].iter().any(|d| file.contains(d)) || name(file) == "stdin" || name(file).chars().all(|c| c.is_ascii_digit())
 }
 
 /// Is this a command whose name we know, and that can do something a rule is about?
@@ -396,7 +403,7 @@ impl Single {
         // What stands after the `i` in `-i.bak` belongs to it.
         let (ends, stops) = if self.head() == "perl" { ("eE", "iFIMm") } else { ("ef", "i") };
         let script = |w: &str| match w.strip_prefix("--") {
-            Some(long) => long.split('=').next().filter(|l| ["expression", "file"].iter().any(|n| n.starts_with(l))).map(|l| l.len() == long.len()),
+            Some(long) => long.split('=').next().filter(|l| !l.is_empty() && ["expression", "file"].iter().any(|n| n.starts_with(l))).map(|l| l.len() == long.len()),
             None => value(w, &format!("{ends}{stops}")).filter(|(c, _)| ends.contains(*c)).map(|(_, rest)| rest.is_empty()),
         };
         let given = self.words.iter().any(|w| script(w).is_some());
@@ -822,10 +829,12 @@ impl Line {
             while n < self.commands.len() {
                 let (one, all) = (&mut self.commands[n], self.said.len());
                 if one.listens && one.heard < all {
-                    let (from, deep, scope) = (std::mem::replace(&mut one.heard, all), one.deep + 1, one.scope);
+                    let (from, deep, scope, perhaps) = (std::mem::replace(&mut one.heard, all), one.deep + 1, one.scope, one.perhaps);
                     let scope = self.scope(scope);
                     let after = self.commands.split_off(n + 1);
                     self.said[from..].to_vec().iter().for_each(|text| self.read(text, deep, scope, None));
+                    // Most texts are no commands. If nobody knows whether a shell reads this one, only what is understood in it counts.
+                    self.lost &= !perhaps;
                     self.commands.extend(after);
                 }
                 n += 1;
@@ -838,7 +847,7 @@ impl Line {
             let says = |o: &Single| ["echo", "printf"].contains(&o.head()) || (o.head() == "cat" && o.words.len() == 1 && o.from.is_empty());
             let all_say = self.commands.iter().filter(|o| o.feeds).all(says);
             // Several texts can be one command: `{ echo -n 'rm '; echo a; } | sh`. And in `echo 'a mr' | rev | sh` it is another one.
-            self.lost |= (!all_say || self.unsure || self.together && self.said.len() > 1) && self.commands.iter().any(|o| o.listens);
+            self.lost |= (!all_say || self.unsure || self.together && self.said.len() > 1) && self.commands.iter().any(|o| o.listens && !o.perhaps);
             let fed = self.commands.iter().filter(|o| o.fed).count();
             if fed == 0 {
                 // Of several that got their words, one can miss what another one said later.
@@ -1276,6 +1285,8 @@ impl Line {
         if [".", "source", "eval"].contains(&one.head()) {
             self.named.clear();
         }
+        // Something comes in here, and a shell can read it whatever the name of its file is.
+        let fed = one.join == Join::Pipe || !one.texts.is_empty() || !one.from.is_empty();
         std::mem::take(&mut one.texts).into_iter().for_each(|t| self.say(t));
         let head = one.head().to_string();
         match head.as_str() {
@@ -1301,7 +1312,10 @@ impl Line {
             }
             "echo" => self.say(words.iter().skip_while(|w| is_option(w) && w.chars().skip(1).all(|c| "neE".contains(c))).cloned().collect::<Vec<_>>().join(" ")),
             "printf" => self.say(words.join(" ")),
-            "." | "source" => one.listens = words.iter().any(|w| is_device(w)),
+            "." | "source" => {
+                one.listens = true;
+                one.perhaps = !fed && !words.iter().any(|w| is_device(w));
+            }
             head if SHELLS.contains(&head) => {
                 // `-o` takes the next word, or the rest of its own.
                 let takes = |w: &str| w.starts_with(['-', '+']) && !w.starts_with("--") && w.contains(['o', 'O']);
@@ -1309,7 +1323,8 @@ impl Line {
                 let given = words.iter().any(|w| value(w, "c").is_some());
                 self.lost |= words.iter().any(|w| w.starts_with("--") && w.len() > 2 && !SHELL_FLAGS.contains(&w.as_str()));
                 self.lost |= given && words.iter().any(|w| takes(w) && !w.ends_with(['o', 'O', 'c']));
-                one.listens = !given && (own.as_ref().is_none_or(|w| is_device(w) || one.join == Join::Pipe) || one.flag(&['s'], &[]));
+                one.perhaps = !fed && own.as_ref().is_some_and(|w| !is_device(w) && w.contains(['$', '*', '?', '['])) && !one.flag(&['s'], &[]);
+                one.listens = !given && (fed || one.perhaps || own.as_ref().is_none_or(|w| is_device(w)) || one.flag(&['s'], &[]));
                 let inner = self.scope(one.scope);
                 own.iter().filter(|_| given).for_each(|w| self.read(w, deep + 1, inner, None));
             }
@@ -1344,9 +1359,14 @@ impl Line {
                 self.read(&text, deep + 1, one.scope, None);
             }
             "git" => {
-                let starts = |w: &str| w.len() > 3 && ["--upload-pack", "--receive-pack", "--exec"].iter().any(|n| n.starts_with(w)) || (one.git_does() == "rebase" && value(w, "x").is_some_and(|(_, rest)| rest.is_empty()));
-                let short = |w: &str| value(w, "x").filter(|(_, rest)| one.git_does() == "rebase" && !rest.is_empty()).map(|(_, rest)| rest.to_string());
-                let joined = words.iter().filter_map(|w| started(w).or_else(|| short(w)).or_else(|| w.split_once('=').filter(|(n, _)| starts(n)).map(|(_, v)| v.into())));
+                self.lost |= words.iter().any(|w| w.starts_with("ext::"));
+                let short = match one.git_does() {
+                    "rebase" => "x",
+                    "clone" => "u",
+                    _ => "",
+                };
+                let starts = |w: &str| w.len() > 2 && ["--upload-pack", "--receive-pack", "--exec"].iter().any(|n| n.starts_with(w)) || value(w, short).is_some_and(|(_, rest)| rest.is_empty());
+                let joined = words.iter().filter_map(|w| started(w).or_else(|| value(w, short).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.to_string())).or_else(|| w.split_once('=').filter(|(n, _)| starts(n)).map(|(_, v)| v.into())));
                 let all: Vec<String> = joined.chain(one.after(starts).into_iter().map(String::from)).collect();
                 let inner = self.scope(one.scope);
                 all.iter().for_each(|w| self.read(w, deep + 1, inner, None));
@@ -1489,20 +1509,20 @@ mod tests {
         ] {
             assert!(read(line).commands.iter().flat_map(Single::texts).any(|t| t.starts_with("git push")), "{line}: {:?}", texts(line));
         }
-        for line in ["env GIT_PAGER='rm a' git log", "export GIT_EXTERNAL_DIFF='rm a'; git diff", "GIT_SSH='rm a' git fetch", "git rebase -x'rm a' b", "git rebase -ix 'rm a' b", "git rebase --exe 'rm a' b", "git fetch --upload-pa='rm a' b"] {
+        for line in ["echo 'rm a' | { true; sh \"$A\"; }", "sh b <<< 'rm a'", "echo 'rm a' | . b", "env GIT_PAGER='rm a' git log", "export GIT_EXTERNAL_DIFF='rm a'; git diff", "GIT_SSH='rm a' git fetch", "git rebase -x'rm a' b", "git rebase -ix 'rm a' b", "git rebase --exe 'rm a' b", "git fetch --upload-pa='rm a' b", "git rebase --e 'rm a' b", "git clone -u 'rm a' b", "git clone -u'rm a' b", "PS4='$(rm a)' sh -x b", "LESSOPEN='|rm a' less b", "git -c core.gitProxy='rm a' fetch b"] {
             assert!(texts(line).iter().any(|t| t == "rm a"), "{line}: {:?}", texts(line));
         }
         // What isn't understood is no command that nobody noticed.
         for line in [
             &("$(".repeat(20) + "git push"), &"sudo ".repeat(100), &"{a,b}".repeat(9), "$A push", "`echo git` push", "gi? push", "$'g\\x69t' push", "echo 'a", "echo $(a", "cat <<EOF\ngit push", "alias a='git push'\na", "echo $[1<<2]", "A[1<<2]=3\nls\n2]=3", "ls a(b|c)", "ls (a|b)",
             "printf 'git %s' push | sh", "echo 'g\\0151t push' | sh", "printf '\\147it push' | sh -s", "CDPATH=a; cd b", "CDPATH=a cd b && c", "git -c alias.a=push a", "git config Alias.a push; git a",
-            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "base64 -d a | sh //dev/stdin", "cd /dev; rev a | sh stdin", "rev a | sh /proc/self/fd/0", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
+            "find a -$(b) git push \\;", "find a -name b $(c)", "cat < a | sh", "base64 -d a | sh //dev/stdin", "cd /dev; rev a | sh stdin", "rev a | sh /proc/self/fd/0", "rev a | sh \"$A\"", "rev a | sh b", "rev a | . b", "GIT_PAGER+='rm a' git log", "GIT_CONFIG_VALUE_0='rm a' git log", "git clone 'ext::sh -c a'", "git config uploadpack.packObjectsHook a", "((A=1 && $B))", "((IFS=,; $A))", "bash --rcfile a -c 'git push'", "bash --init-file a -c 'git push'", "zsh -opipefail -c 'git push'", "echo 'hsup tig' | rev | sh", "curl a | bash", "fd a -xrm", "fd a --exec=rm", "env -C a -S 'rm b'", "git config core.editor 'rm a'", "tmux new -d \"git push; echo 'a\"",
             "while true { git push; break }", "coproc A { git push; }", "at now <<< 'git push'", "crontab a", "parallel git ::: push",
             "((a); b)", "((git push))", "((git -f push))", "((deploy))", "echo \"${A:-it's}\"", "eval \"$A\"", "sh -c \"$A\"", "declare $A=b", "HOME=a; ls ~", "echo \u{F8F0}", "{ echo -n 'git '; echo push; } | sh",
         ] {
             assert!(read(line).lost, "{line}: {:?}", texts(line));
         }
-        for line in ["A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
+        for line in ["echo \"it's\"; sh \"$A\"", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
             assert!(!read(line).lost, "{line}");
         }
     }
@@ -1614,6 +1634,9 @@ mod tests {
             ("prettier $(b) a", vec!["$_", "a"]),
             ("sed -e s/x/y/ -i.e a", vec!["a"]),
             ("sed --expr=s/x/y/ -i a", vec!["a"]),
+            ("sed -i s/x/y/ -- a", vec!["a"]),
+            ("sed -i -e s/x/y/ -- a", vec!["a"]),
+            ("perl -pi -e s/x/y/ -- a", vec!["a"]),
             ("sed -i --fil b a", vec!["a"]),
             ("echo a | cat; xargs rm < b", vec!["a", "$_"]),
             ("echo a | xargs rm -a b", vec!["b", "a", "$_"]),
