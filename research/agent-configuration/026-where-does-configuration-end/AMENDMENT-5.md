@@ -15,21 +15,22 @@ The fourth is a choice and not a proof. Somebody who sets a variable to `git pus
 
 ## What this search found on the way
 
-Loops needed a judge of their own. `study/shells.py --loops` puts each command into a loop, in 18 ways, or lets a loop do something to its name. The first runs found one thing, and looking at it found two more. All three were older than the change.
+Loops needed a judge of their own. `study/shells.py --loops` puts each command into a loop, in 19 ways, or lets a loop do something to its name. The first runs found one thing, and looking at it found two more. All three were older than the change. A review of the change then found the fourth, and the judge learned to look for it.
 
 | | What was wrong | Now |
 |---|---|---|
 | 5 | `(echo -i; echo s/x/y/ a) \| xargs sed` changes `a`. The reader looked at the words of each `echo` alone | it looks at all of them together too |
 | 6 | `sed $A` can change any file, and counted as reading | if nobody knows the first word, the others count as files that it changes |
 | 7 | `mkdir new && echo x > new/a` got past a rule on `new/*`, as long as there was no such folder | a place that is written counts, whether its folder is there or not |
+| 8 | `read A\B`, `read -aA`, `printf -vA` and `read {A,x}B` give a value to a name, and the text of the line doesn't show it. So `A=k; printf -vA l; rm $A` was taken for `rm k`, and loops had the same fault | the reader looks at the text without its quotes too, and at the words that such a command gets. `for` counts as a loop only where the shell sees one |
 
 ## The numbers
 
 | Shell | Lines with | Lines | Forbidden | Missed | Harmless | Refused in doubt |
 |---|---|---|---|---|---|---|
-| bash 5.2.21, Linux | a loop in each command | 3,000 | 1,627 | 0 | 1,373 | 1,010 |
-| dash, Linux | a loop in each command | 3,000 | 1,679 | 0 | 1,321 | 911 |
-| bash 5.2.21, Linux | the ways of amendment 4 | 3,000 | 1,457 | 0 | 1,543 | 1,057 |
-| dash, Linux | the ways of amendment 4 | 3,000 | 1,616 | 0 | 1,384 | 810 |
+| bash 5.2.21, Linux | a loop in each command | 3,000 | 1,663 | 0 | 1,337 | 978 |
+| dash, Linux | a loop in each command | 3,000 | 1,590 | 0 | 1,410 | 979 |
+| bash 5.2.21, Linux | the ways of amendment 4 | 3,000 | 1,506 | 0 | 1,494 | 1,022 |
+| dash, Linux | the ways of amendment 4 | 3,000 | 1,545 | 0 | 1,455 | 887 |
 
-Of 6,379 lines that did what a rule forbids, none got through. The lines hadn't been used before. They are written to be hard to read, so the last column says nothing about daily work. We didn't run zsh this time.
+Of 6,304 lines that did what a rule forbids, none got through. The lines hadn't been used before. They are written to be hard to read, so the last column says nothing about daily work. We didn't run zsh this time.

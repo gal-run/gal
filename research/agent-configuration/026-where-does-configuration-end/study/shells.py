@@ -238,6 +238,13 @@ class Maker:
     def loop_star(self, w): return f"for F in {self.r.choice(['data/*', 'd*/*', 'data/k*', 'src/*', '*/other'])}; do {self.r.choice(['rm -f', 'touch', 'git push', 'curl'])} {self.r.choice(['$F', '\"$F\"', '${F%.x}'])}; done"
     def loop_lines(self, w): v, t = self.one(w); return f"for F in {self.among(v)}; do\nsh <<E\n{t}\nE\ndone\ntrue"
     def loop_inside(self, w): v, t = self.one(w); return f"for F in {self.among(v)}; do G=$({t}); done; echo \"$(for F in {v}; do {t}; done)\""
+    def loop_hidden(self, w):
+        """The name gets another value in a way that the text of the line doesn't show."""
+        v, t = self.one(w)
+        t = t.replace("$F", "$FG").replace("${F}", "${FG}")
+        there = f"<<E\n{v}\nE\n:"
+        change = self.r.choice([f"read -r F\\G {there}", f'read -r "F"G {there}', f"read -aFG {there}", f"read -r {{F,x}}G <<< '{v} b'", f"printf -vFG %s {v}", f'declare "F"G={v}', f"echo 'FG={v}' > f.sh; . ./f.sh", f"eval 'F''G={v}'", f"let 'F''G=5'; FG={v}"])
+        return self.r.choice([f"for FG in zz; do {change}; {t}; done", f"FG=zz; {change}; {t}", f"export FG={v}; {self.r.choice([chr(92) + 'for', chr(39) + 'for' + chr(39)])} FG in zz; {t}", f"for G in 1 2; do for FG in zz; do {change}; done; {t}; done"])
     def loop_open(self, w): v, t = self.one(w); return self.r.choice([f"set -- {v}; for F; do {t}; done", f"for F in $(echo {v}); do {t}; done", f"V={v}; for F in zz $V; do {t}; done", f"for F in ''; do {w[0]} $F {' '.join(w[1:])}; done"])
 
     def sh_c(self, t, w): return f"{self.r.choice(['sh -c', 'sh -ec', 'sh -e -c'])} {self.quoted(t)}"

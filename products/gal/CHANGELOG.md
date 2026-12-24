@@ -31,6 +31,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 - **A rule on a folder also holds before the folder is there.** `mkdir new && echo x > new/a` got past a rule on `new/*`.
 - **A rule sees two more ways to change a file.** `(echo -i; echo s/x/y/ a) | xargs sed` got past a rule on `a`, and so did `sed $A`.
+- **`gal` sees when a line changes a name without showing it.** It took `A=k; printf -vA l; rm $A` for `rm k`.
 - **`gal send` shows why a service refused**, and not only a number.
 - **`gal ask` puts no file into its question that a company's rule closes.** Before, it looked only at the rules of the project and at Claude Code's own. If the company's rules don't count any more, or if you give Claude Code options of your own that could close a file, no file goes along.
 - **Rules about the end also hold where git leaves the project out**, for example in a home folder that is itself kept in git. Before, `gal` found no file there and let everything pass.

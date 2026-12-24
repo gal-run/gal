@@ -222,9 +222,14 @@ fn value<'a>(option: &'a str, letters: &str) -> Option<(char, &'a str)> {
     Some((c, &option[n + c.len_utf8()..]))
 }
 
+/// Can it stand in a name?
+fn is_letter(c: char) -> bool {
+    c.is_ascii_alphanumeric() || c == '_'
+}
+
 /// In how many places can this name get a value? Everywhere else it has to stand as `$A` or `${A}`.
 fn places_of(line: &str, name: &str) -> usize {
-    let part = |c: Option<char>| c.is_some_and(|c| c.is_ascii_alphanumeric() || c == '_');
+    let part = |c: Option<char>| c.is_some_and(is_letter);
     let places = line.match_indices(name).filter(|(n, _)| {
         let (before, after) = (&line[..*n], line[n + name.len()..].chars().next());
         let used = before.ends_with('$') || (before.ends_with("${") && !matches!(after, Some(':' | '=')));
@@ -233,11 +238,22 @@ fn places_of(line: &str, name: &str) -> usize {
     places.count()
 }
 
-/// Does nothing in the line give this name a value but `for A in`? In `[ -f "$f" ]` the first `f` is an option.
-fn only_loops_give(line: &str, name: &str) -> bool {
+/// How often `for A in k; do` stands in the line. In quotes, or without its `do`, it is no loop, and `$A` has the value from outside.
+fn loops_of(line: &str, name: &str) -> usize {
+    let line = line.replace("\\\n", " ");
+    let head = format!("for {name} in");
+    let is_loop = |n: usize| {
+        let first = line[..n].chars().next_back().is_none_or(|c| c.is_whitespace() || ";({&|!".contains(c));
+        let list = line[n + head.len()..].split_once([';', '\n']).filter(|(list, _)| list.starts_with(char::is_whitespace));
+        first && list.and_then(|(_, rest)| rest.trim_start().strip_prefix("do")).is_some_and(|rest| rest.starts_with(char::is_whitespace))
+    };
+    line.match_indices(&head).filter(|(n, _)| is_loop(*n)).count()
+}
+
+/// How often `-A` stands in the line as an option, as in `[ -f "$f" ]`.
+fn options_of(line: &str, name: &str) -> usize {
     let option = format!(" -{name}");
-    let options = line.match_indices(&option).filter(|(n, _)| line[n + option.len()..].chars().next().is_none_or(char::is_whitespace)).count();
-    places_of(line, name) == options + line.matches(&format!("for {name} in")).count()
+    line.match_indices(&option).filter(|(n, _)| line[n + option.len()..].chars().next().is_none_or(char::is_whitespace)).count()
 }
 
 /// In one shell `((a b))` calculates, and in another one it starts `a`. Only in a calculation, a sign stands between two words.
@@ -293,7 +309,7 @@ fn is_known(name: &str) -> bool {
 
 /// What nobody knows in a line before it runs, as it is written there: the word that a rule about one of these commands stumbles on, or else the first one.
 pub fn unknown(line: &str, patterns: &BTreeSet<&str>) -> Option<String> {
-    let read = read(line);
+    let mut read = read(line);
     let open = |one: &Single| one.words.iter().chain(&one.into).find(|w| w.contains('$')).cloned();
     let stumbles = read.commands.iter().filter(|one| one.head().contains('$') || patterns.iter().any(|p| one.may_be(p)));
     let word = stumbles.chain(&read.commands).find_map(open)?;
@@ -301,8 +317,8 @@ pub fn unknown(line: &str, patterns: &BTreeSet<&str>) -> Option<String> {
         return Some(format!("`{}`", plain(&word)));
     }
     // The reader forgets the name of what the line itself fills in, so the first such name is taken from the line.
-    let names = line.match_indices('$').map(|(n, _)| line[n + 1..].trim_start_matches('{')).map(|rest| rest.split(|c: char| !c.is_ascii_alphanumeric() && c != '_').next().unwrap_or_default());
-    let name = names.filter(|n| n.starts_with(|c: char| c.is_ascii_alphabetic() || c == '_')).find(|n| places_of(line, n) > 0 && read.value(n, 0, true).is_none());
+    let names = line.match_indices('$').map(|(n, _)| line[n + 1..].trim_start_matches('{')).map(|rest| rest.split(|c| !is_letter(c)).next().unwrap_or_default());
+    let name = names.filter(|n| n.starts_with(|c: char| is_letter(c) && !c.is_ascii_digit())).find(|n| read.places_of(n) > 0 && read.value(n, 0, true).is_none());
     Some(name.map_or("a part of it".into(), |n| format!("`${n}`")))
 }
 
@@ -749,7 +765,12 @@ pub struct Line {
     blocks: usize,
     functions: bool,
     loops: Vec<Loop>,
+    /// The names whose value was taken from the line, and those that got another one in a way that its text doesn't show, as in `read -aA`.
+    used: BTreeSet<String>,
+    hidden: BTreeSet<String>,
     text: String,
+    /// The same without quotes: `read "A"B` gives a value to `AB`.
+    bare: String,
 }
 
 /// A loop such as `for A in k l`, as long as it is open: the sign that stands for `$A` in its commands, and how many blocks were open with it.
@@ -759,7 +780,6 @@ struct Loop {
     values: Vec<String>,
     sign: char,
     blocks: usize,
-    fresh: bool,
 }
 
 /// Where the commands in one pair of brackets run: now, if the last `cd` didn't work, and if it didn't run. If `unknown`, maybe somewhere else.
@@ -867,7 +887,8 @@ impl Open {
 
 /// All commands of a line.
 pub fn read(line: &str) -> Line {
-    let mut out = Line { text: line.into(), ..Line::default() };
+    let bare = line.replace("\\\n", "").replace(['\'', '"', '\\'], "");
+    let mut out = Line { text: line.into(), bare, ..Line::default() };
     if line.contains(|c| [DOLLAR, OPEN, COMMA, CLOSE, LINES].contains(&c) || LOOPS.contains(&c)) {
         out.lost = true;
         return out;
@@ -883,6 +904,8 @@ pub fn read(line: &str) -> Line {
         let calls = texts.iter().filter(|p| CALLS.iter().any(|w| p.contains(w))).map(|p| p.to_string()).collect();
         (one.writes, one.calls) = (writes, calls);
     }
+    let given = |n: &String| out.used.contains(n) || out.commands.iter().flat_map(|o| &o.words).any(|w| w.split(&format!("${n}")).skip(1).any(|rest| !rest.starts_with(is_letter)));
+    out.lost |= out.hidden.iter().any(given) || (out.hidden.contains(UNKNOWN) && !out.used.is_empty());
     // The two that everybody knows, unless the line gives them another meaning.
     let words = || out.commands.iter().flat_map(|o| o.words.iter().chain(&o.values));
     out.lost |= words().any(|w| ["CDPATH=", "cdpath="].iter().any(|n| w.starts_with(n)));
@@ -938,16 +961,39 @@ impl Line {
 
     /// How `$A` stands in a word if nobody knows it. A name from outside, as in `$HOME/a`, is taken for a folder.
     fn unknown(&self, name: &str) -> String {
-        if places_of(&self.text, name) > 0 { UNKNOWN.into() } else { format!("${name}") }
+        if self.places_of(name) > 0 { UNKNOWN.into() } else { format!("${name}") }
+    }
+
+    fn places_of(&self, name: &str) -> usize {
+        places_of(&self.text, name).max(places_of(&self.bare, name))
     }
 
     /// What `$A` is here, if the line says so. If it isn't in quotes, a shell can make several words of it.
-    fn value(&self, name: &str, deep: usize, quoted: bool) -> Option<String> {
-        if let Some(sign) = self.in_loop(name, deep, quoted) {
-            return Some(sign);
-        }
+    fn value(&mut self, name: &str, deep: usize, quoted: bool) -> Option<String> {
+        let value = self.in_loop(name, deep, quoted).or_else(|| self.given(name, deep, quoted))?;
+        self.used.insert(name.into());
+        Some(value)
+    }
+
+    fn given(&self, name: &str, deep: usize, quoted: bool) -> Option<String> {
         let (value, _) = self.named.get(name).filter(|_| deep == 0)?;
         (quoted || !(value.contains([' ', '\t', '\n', '*', '?', '[']) || self.text.contains("IFS"))).then(|| value.clone())
+    }
+
+    /// Notes the names that a command gives a value to. The text of the line doesn't show all of them: `read {A,B}C`, `read -aA` and `printf -vA`.
+    fn hides_names(&mut self, words: &[String]) {
+        for word in words.iter().filter(|w| !w.contains(char::is_whitespace)) {
+            if let Some(option) = word.strip_prefix('-') {
+                self.hidden.extend(option.char_indices().skip(1).map(|(n, _)| option[n..].into()));
+            } else if word.contains(['*', '?']) || word.split('=').next().is_some_and(|n| n.contains('[') && !n.ends_with(']')) {
+                self.hidden.insert(UNKNOWN.into());
+            }
+            // What `export A=k` gives is known already.
+            if word.split_once('=').is_none_or(|(name, value)| self.named.get(name).is_none_or(|(known, _)| known != value)) {
+                let before = word.split(',').filter_map(|w| w.split('=').next());
+                self.hidden.extend(before.flat_map(|w| w.split(|c| !is_letter(c))).filter(|n| !n.is_empty()).map(String::from));
+            }
+        }
     }
 
     /// The sign for `$A` in a loop that gives it values. A function can run later, when it has another one.
@@ -962,9 +1008,9 @@ impl Line {
         let others = other.get(3..).unwrap_or_default();
         self.loops.retain(|l| l.name != *name);
         let sign = LOOPS.into_iter().find(|s| self.loops.iter().all(|l| l.sign != *s));
-        if let Some(sign) = sign.filter(|_| one.words[2] == "in" && !CHANGING.contains(&name.as_str()) && only_loops_give(&self.text, name)) {
+        if let Some(sign) = sign.filter(|_| one.words[2] == "in" && !CHANGING.contains(&name.as_str()) && self.places_of(name) == loops_of(&self.text, name) + options_of(&self.text, name)) {
             let values = values.iter().chain(others).map(|v| if v.is_empty() { UNKNOWN.into() } else { v.clone() }).collect();
-            self.loops.push(Loop { name: name.clone(), values, sign, blocks: self.blocks, fresh: true });
+            self.loops.push(Loop { name: name.clone(), values, sign, blocks: self.blocks });
         }
     }
 
@@ -1315,7 +1361,6 @@ impl Line {
             one.values.append(&mut one.words);
         }
         let mut maybe = [Join::And, Join::Or].contains(&join);
-        let bracket = one.words.first().is_some_and(|w| w == "{");
         while let Some(first) = one.words.first() {
             if first == "function" {
                 (self.again, self.functions) = (true, true);
@@ -1338,9 +1383,7 @@ impl Line {
             "fi" | "done" => self.blocks = self.blocks.saturating_sub(1),
             _ => {}
         }
-        // `for A in k; { b; }` has no `done`.
-        self.loops.retain(|l| l.blocks <= self.blocks && !(l.fresh && bracket));
-        self.loops.iter_mut().for_each(|l| l.fresh = false);
+        self.loops.retain(|l| l.blocks <= self.blocks);
         if one.head() == "for" {
             self.opens(&one, &other);
         }
@@ -1349,7 +1392,7 @@ impl Line {
         let given = if one.words.is_empty() && one.into.is_empty() { &one.values[..] } else if ["export", "readonly"].contains(&one.head()) { &one.words[1..] } else { &[] };
         let given = if other.is_empty() { given } else { &[] };
         for (name, value) in given.iter().filter(|_| sure).filter_map(|w| w.split_once('=')) {
-            if !value.contains(['$', DOLLAR]) && !CHANGING.contains(&name) && places_of(&self.text, name) == 1 {
+            if !value.contains(['$', DOLLAR]) && !CHANGING.contains(&name) && self.places_of(name) == 1 {
                 self.named.insert(name.into(), (value.into(), join == Join::And));
             }
         }
@@ -1481,7 +1524,10 @@ impl Line {
     fn known(&mut self, mut one: Single, deep: usize) {
         let words = one.words.get(1..).unwrap_or_default().to_vec();
         if [".", "source", "eval"].contains(&one.head()) {
+            // In a loop inside another one, it comes before what stands above it too.
+            self.lost |= self.loops.len() > 1;
             self.named.clear();
+            self.loops.clear();
         }
         // Something comes in here, and a shell can read it whatever the name of its file is.
         let fed = one.join == Join::Pipe || !one.texts.is_empty() || !one.from.is_empty();
@@ -1496,13 +1542,21 @@ impl Line {
             "parallel" => self.lost |= words.iter().any(|w| w.starts_with(":::")),
             "hash" => self.lost |= one.flag(&['p'], &[]),
             // These give a value to a name that nobody knows.
-            "read" | "mapfile" | "readarray" | "declare" | "typeset" | "local" | "export" | "readonly" | "unset" | "let" => self.lost |= words.iter().any(|w| w.split('=').next().is_some_and(|n| n.contains('$'))),
+            "read" | "mapfile" | "readarray" | "declare" | "typeset" | "local" | "export" | "readonly" | "unset" | "let" | "getopts" => {
+                // `declare -n A=B` makes `A` another name of `B`, and `mapfile -C a` starts `a`.
+                let other = |w: &String| w.contains('$') && one.flag(&['n'], &[]) && ["declare", "typeset", "local"].contains(&head.as_str());
+                self.lost |= words.iter().any(|w| other(w) || w.split('=').next().is_some_and(|n| n.contains('$'))) || (["mapfile", "readarray"].contains(&head.as_str()) && one.flag(&['C'], &[]));
+                self.hides_names(&words);
+            }
+            "wait" => self.hides_names(&words),
             "eval" => self.read(&words.join(" "), deep + 1, one.scope, None),
             "trap" => {
                 self.again = true;
                 let inner = self.scope(one.scope);
                 words.iter().find(|w| !is_option(w)).into_iter().for_each(|w| self.read(w, deep + 1, inner, None));
             }
+            // `printf -v A b` says nothing.
+            "printf" if words.first().is_some_and(|w| w.starts_with("-v")) => self.hides_names(&words[..words.len().min(2)]),
             // Some shells change `\0151` here, and `printf` does.
             "echo" | "printf" if words.iter().any(|w| w.contains('\\') || (head == "printf" && w.contains('%'))) => {
                 self.unsure = true;
@@ -1764,10 +1818,21 @@ mod tests {
         for line in [
             "for A in k; do :; done; rm $A", "for A in k; do A=l; rm $A; done", "f() { rm $A; }; for A in k; do f; done", "for A in k; do f() { rm $A; }; done; for A in l; do f; done", "for A in k; do sh -c 'rm $A'; done", "for A in 'k l'; do rm $A; done",
             "for A in $(b); do rm $A; done", "for A in k $B; do rm $A; done", "for A; do rm $A; done", "for A in k; do read A; rm $A; done", "select A in k; do rm $A; done", "for A in k; { b; }; rm $A", "for A in k; do for A in l; do b; done; rm $A; done",
-            "for A in k; do ((A++)); rm $A; done", "IFS=,; for A in k,l; do rm $A; done", "for A in ~/k; do rm x$A; done", "for A in ''; do rm k $A; done", "for path in k; do rm $path; done",
+            "for A in k; do . b; rm $A; done", "for AB in k; do read A\\B; rm $AB; done", "for AB in k; do read \"A\"B; rm $AB; done", "\\for A in k; rm $A", "'for' A in k; rm $A", "\\for A in k\n\"do\"; rm $A", "for A in k; do ((A++)); rm $A; done", "IFS=,; for A in k,l; do rm $A; done", "for A in ~/k; do rm x$A; done", "for A in ''; do rm k $A; done", "for path in k; do rm $path; done",
         ] {
             assert!(all(line, Single::changes).iter().any(|w| w.contains('$')), "{line}");
         }
+        // These change a name, and the text doesn't show it.
+        for change in ["read -aA < b", "printf -vA %s b", "read {A,b}C < b", "read AC{,b} < b", "b && export {A,b}C=l", "read A? < b", "wait -pA", "declare -n b=$B", "mapfile -C b c", "command printf -vA b", "eval \"$b\""] {
+            for line in [format!("for A in k; do for AC in k; do {change}; rm $A $AC; done; done"), format!("A=k; AC=k; {change}; rm $A $AC")] {
+                let got = read(&line);
+                assert!(got.lost || got.commands.iter().any(|o| o.changes().iter().any(|w| w.contains('$'))), "{line}");
+            }
+        }
+        for line in ["for A in k; do read -r b; rm $A; done", "for A in k; do read -p 'Sure? ' b; rm $A; done", "export B=$HOME/b; rm $HOME/c", "for A in k; do printf -v b %s c; rm $A; done", ". ./b; for A in k; do rm $A; done", "for A in k; do . b; done; for B in k; do rm $B; done"] {
+            assert!(!read(line).lost && !all(line, Single::changes).iter().any(|w| w.starts_with(UNKNOWN)), "{line}");
+        }
+        assert!(read("for A in k; do for B in l; do rm $A; . ./b; done; done").lost && read("printf -vA push; git-$A; $A/b").lost);
         assert!(texts("for A in push log; do git $A; done").contains(&"git push".to_string()));
         for line in ["for A in git push; do printf \"$A \"; done | sh", "for A in git push; do echo -n \"$A \"; done | sh"] {
             assert!(read(line).lost, "{line}: {:?}", texts(line));

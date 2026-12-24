@@ -378,7 +378,7 @@ impl<'a> Moment<'a> {
                 let one = decide(&[(item, state)], &programs, event);
                 if one > Decision::Allow {
                     let sure = event.is_none_or(|e| e.target.is_some()) || item.on.as_ref().is_none_or(|on| !on.contains_key("target"));
-                    match against.iter_mut().find(|(d, i, _)| (*d, &*i) == (one, *item)) {
+                    match against.iter_mut().find(|(d, i, _)| (*d, i) == (one, *item)) {
                         Some(known) => known.2 |= sure,
                         None => against.push((one, (*item).clone(), sure)),
                     }
@@ -580,7 +580,7 @@ impl<'a> Moment<'a> {
         let runs = self.call["tool_name"].as_str().and_then(effect_of) == Some("run");
         let line = self.call["tool_input"]["command"].as_str().filter(|_| runs);
         let about = |i: &&&Item| line.zip(i.on.as_ref()).is_none_or(|(line, on)| on.get("effect").is_none_or(|e| e != "run") || on.get("target").and_then(Value::as_str).is_none_or(|t| shell::stumbles(line, t)));
-        let (these, others): (Vec<&Item>, Vec<&Item>) = rules.iter().partition(|i| about(&i));
+        let (these, others): (Vec<&Item>, Vec<&Item>) = rules.iter().partition(|i| about(i));
         let rules: Vec<String> = if these.is_empty() { others } else { these }.into_iter().map(|i| apply::label(i) + &wants(i).map_or(String::new(), |say| format!(" ({say})"))).collect();
         let named: Vec<&str> = rules.iter().map(String::as_str).take(NAMED).collect();
         let (whose, place) = &self.of;
