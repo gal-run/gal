@@ -14,7 +14,7 @@ Why partly
   GitHub Copilot, CLAUDE.md: Copilot code review reads it; not all features
   GitHub Copilot, GEMINI.md: GEMINI.md; code review, not all features
 
-4 to fix
+5 to fix
   Claude Code doesn't read AGENTS.md.
     echo '@AGENTS.md' >> CLAUDE.md
   Codex doesn't read .mcp.json.
@@ -23,4 +23,6 @@ Why partly
     It can copy that over once, with its own import.
   Gemini CLI doesn't read .mcp.json.
     It keeps that in files of its own. Write it there too.
-Also here: Gemini CLI
+  Cursor doesn't read .mcp.json.
+    It keeps that in files of its own. Write it there too.
+Also here: Gemini CLI, Cursor

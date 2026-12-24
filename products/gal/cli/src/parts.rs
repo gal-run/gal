@@ -181,6 +181,14 @@ mod tests {
     }
 
     #[test]
+    fn a_folder_that_names_an_agent_is_that_agents_in_the_study() {
+        for (folder, id) in crate::report::FOLDERS.into_iter().filter(|(folder, _)| !folder.ends_with("rules")) {
+            let (its, others): (Vec<&Entry>, Vec<&Entry>) = table().files.iter().filter(|e| e.path.split('/').next() == Some(folder)).partition(|e| e.agents.iter().any(|a| a == id));
+            assert!(its.len() > others.len() || crate::registry::owner(&format!("{folder}/rules/a.md")) == Some(id), "{folder}: {} times {id}, {} times another", its.len(), others.len());
+        }
+    }
+
+    #[test]
     fn it_holds_what_the_study_answered() {
         let t = table();
         assert_eq!(t.kinds.len(), 19);

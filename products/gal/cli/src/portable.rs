@@ -79,11 +79,15 @@ pub struct Portability {
     pub items: Vec<Item>,
 }
 
+/// Two agents have a new name, and their documentation moved with it (question 001, V15 and V7): the old name as it is typed and as it is written, and the id.
+pub const ONCE: [(&str, &str, &str); 2] = [("cursor", "Cursor", "grok-build"), ("windsurf", "Windsurf", "devin-desktop")];
+
 /// The id of an agent given by id or by name, in any case.
 pub fn agent_id(given: &str) -> Option<&'static str> {
     table().agents.iter().find(|a| a.id.eq_ignore_ascii_case(given) || a.name.eq_ignore_ascii_case(given)).map(|a| a.id.as_str()).or_else(|| {
         // The names a person types.
-        [("claude", "claude-code"), ("codex", "openai-codex"), ("copilot", "github-copilot"), ("gemini", "gemini-cli")].iter().find(|(short, _)| given.eq_ignore_ascii_case(short)).map(|(_, id)| *id)
+        let short = [("claude", "claude-code"), ("codex", "openai-codex"), ("copilot", "github-copilot"), ("gemini", "gemini-cli")];
+        short.into_iter().chain(ONCE.map(|(old, _, now)| (old, now))).find(|(short, _)| given.eq_ignore_ascii_case(short)).map(|(_, id)| id)
     })
 }
 
@@ -146,10 +150,6 @@ const SEEN: [(&str, &str); 2] = [("CLAUDE.local.md", "claude-code"), ("AGENTS.ov
 /// Why some agents don't read a file, in the words of the report.
 pub(crate) const IMPORT: &str = "it has an import that copies this over once";
 pub(crate) const OWN_FILE: &str = "it keeps this in a file of its own";
-
-pub fn name(id: &str) -> &'static str {
-    agents().find(|(other, _)| *other == id).map_or("an agent", |(_, name)| name)
-}
 
 impl Found {
     /// A file that tells an agent how to work, whoever it is written for.

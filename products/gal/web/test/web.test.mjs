@@ -101,17 +101,32 @@ test('a project shows the words of the command: what arrives and what to do', as
   assert.equal((await fetch(`${app}/projects/gone`)).status, 404)
 })
 
+test('a cell of a table stays a cell', () => {
+  // Another display on it, and the browser puts all answers of a line under each other.
+  const style = readFileSync(join(WEB, 'app/globals.css'), 'utf8')
+  for (const [, names, rules] of style.matchAll(/([^{}]+)\{([^{}]*)\}/g)) if (/(^|[;\s])display:/.test(rules)) for (const name of names.split(',')) assert.doesNotMatch(name.trim(), /(^|[\s>])(t[hdr]|tbody|thead|table)(\[[^\]]*\])?$/)
+})
+
 test('a project says whether each rule holds, who decided, and what changed', async () => {
   assert.match(await page(`${app}/projects/shop`), /Nobody has tried the rules of this project yet/)
   const send = (url, body) => fetch(url, { method: 'PUT', body: JSON.stringify(body) }).then((r) => assert.equal(r.status, 204))
   const row = (name, answer, why) => ({ name, files: 1, agents: { 'claude-code': { answer, why } } })
   await send(`${enforcements}/v1/proofs/shop/a1`, { schema: 1, project: 'shop', computer: 'laptop', rules: 'r1', tried: 'r1',
     agents: [{ id: 'claude-code', name: 'Claude Code', at: Math.floor(Date.now() / 1000) }], rows: [row('deny run git push*', 'yes'), row('deny read .env', 'partly', 'a script still gets through')] })
+  // Another computer has another agent, and tried only one of the rules.
+  await send(`${enforcements}/v1/proofs/shop/a2`, { schema: 1, project: 'shop', computer: 'build', rules: 'r1', tried: 'r1',
+    agents: [{ id: 'openai-codex', name: 'Codex', at: Math.floor(Date.now() / 1000) }], rows: [{ name: 'deny run git push*', files: 1, agents: { 'openai-codex': { answer: 'yes' } } }] })
   const decisions = (list) => send(`${governance}/v1/decisions/shop`, { schema: 1, project: 'shop', computer: 'laptop', decisions: list })
   await decisions([{ rule: 'deny read .env', verdict: 'deny' }])
   await decisions([{ rule: 'deny read .env', verdict: 'deny', owner: 'Dana', until: '2020-01-31' }, { rule: 'deny run git push*', verdict: 'deny', owner: 'Noa', until: '2999-01-31' }])
   const html = await page(`${app}/projects/shop`)
-  assert.match(html, /data-answer="yes">.*?holds/)
+  const holds = html.match(/<table class="holds">.*?<\/table>/)[0]
+  assert.match(holds, /<tr><th scope="col">Rule<\/th><th scope="col">Claude Code<\/th><th scope="col">Codex<\/th><th scope="col">Computer</)
+  const said = (rule) => [...holds.match(new RegExp(`<tbody><tr><th[^>]*><code>${rule}.*?</tbody>`))[0].matchAll(/<tr>.*?<\/tr>/g)].map(([line]) => line.replace(/<th.*?<\/th>/, '').replace(/<[^>]+>/g, '|').split('|').map((x) => x.trim()).filter(Boolean).slice(0, 3).join(' '))
+  assert.deepEqual(said('deny run git push').sort(), ['yes — laptop', '— yes build'])
+  assert.deepEqual(said('deny read .env').sort(), ['partly a script still gets through —', '— not known not tried'])
+  // What needs somebody comes first.
+  assert.ok(holds.indexOf('deny read .env') < holds.indexOf('deny run git push'))
   assert.match(html, /a script still gets through/)
   assert.match(html, /<td>ask<small>it said deny<\/small><\/td><td>Dana<\/td><td>31 January 2020<\/td>/)
   assert.match(html, /<td>deny<\/td><td>Noa<\/td><td>31 January 2999<\/td>/)
@@ -123,7 +138,13 @@ test('a project says whether each rule holds, who decided, and what changed', as
   // One rule holds only partly, and one decision has ended.
   assert.match(listed.match(/<a href="\/projects\/shop">.*?<\/tr>/)[0], /data-answer="no">1<\/span><\/td><td><span class="answer" data-answer="no">1</)
   assert.match(listed.match(/<a href="\/projects\/tidy">.*?<\/tr>/)[0], /not tried/)
+  assert.ok(listed.indexOf('href="/projects/shop"') < listed.indexOf('href="/projects/tidy"'), 'the one with most to do comes first')
   assert.doesNotMatch(listed, /Not here any more/)
+
+  // Two computers with one name: the answer of neither may hide the other's.
+  for (const [id, answer] of [['b1', 'yes'], ['b2', 'no']]) await send(`${enforcements}/v1/proofs/tidy/${id}`, { schema: 1, project: 'tidy', computer: 'laptop', rules: 'r1', tried: 'r1',
+    agents: [{ id: 'claude-code', name: 'Claude Code', at: Math.floor(Date.now() / 1000) }], rows: [row('deny read .env', answer)] })
+  assert.deepEqual([...(await page(`${app}/projects/tidy`)).match(/<table class="holds">.*?<\/table>/)[0].matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1]).sort(), ['no', 'yes'])
 
   // A project that is gone keeps its record, and there is still a way to it.
   for (const list of [[{ rule: 'deny read keys/*', verdict: 'deny', owner: 'Noa' }], []]) await send(`${governance}/v1/decisions/closed`, { schema: 1, project: 'Closed', computer: 'GitHub', decisions: list })
@@ -152,7 +173,7 @@ test('what gal send brings is what the pages show', async () => {
   writeFileSync(join(home, `.local/state/gal/tried/${sum(realpathSync(folder))}.json`), JSON.stringify({ of: sum(rules), agents: { 'claude-code': found } }))
   assert.match(gal(), /Sent what the last try saw on tower/)
   html = await page(`${app}/projects/sent`)
-  assert.match(html, /<span class="answer" data-answer="not known">.*?there is another Claude Code since it was tried<\/small><\/td><td>Claude Code<\/td><td>tower<\/td>/)
+  assert.match(html, /<span class="answer" data-answer="not known">.*?there is another Claude Code since it was tried<\/small><\/div><\/td><td>tower<\/td>/)
 })
 
 test('a computer says which number of the company\'s rules it has', async () => {
@@ -207,6 +228,7 @@ test('Agents compares all 27 in one table', async () => {
   const html = await page(`${app}/agents`)
   const row = (id) => [...html.match(new RegExp(`<a href="/agents/${id}">.*?</tr>`))[0].matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1])
   assert.equal([...html.matchAll(/<a href="\/agents\/[a-z0-9-]+">/g)].length, 27)
+  assert.match(html, />Grok Build<\/a><span class="muted"> once (<!-- -->)?Cursor</)
   assert.deepEqual(row('openai-codex'), ['yes', 'no', 'yes'])
   assert.deepEqual(row('claude-code'), ['partly', 'yes', 'yes'])
   assert.deepEqual(row('kiro'), ['yes', 'not known', 'yes'])

@@ -77,6 +77,36 @@ fn programs(list: &[(&str, &str)]) -> TempDir {
 }
 
 #[test]
+fn an_agent_is_known_by_its_folder_and_has_the_name_that_its_people_use() {
+    let nobody = tree(&[]);
+    let names = |files: &[(&str, &str)], more: &[&str]| {
+        let project = tree(files);
+        let report: Value = serde_json::from_slice(&gal(project.path(), nobody.path(), &[&["scan", "--json"], more].concat()).stdout).unwrap();
+        let names: Vec<String> = report["agents"].as_array().unwrap().iter().map(|a| a["name"].as_str().unwrap().to_string()).collect();
+        (report["agents_found"].as_bool().unwrap(), names.join(", "))
+    };
+    for (file, name) in [
+        (".cursor/rules/style.mdc", "Cursor"),
+        (".cursor/mcp.json", "Cursor"),
+        (".cursorrules", "Cursor"),
+        (".grok/rules/style.md", "Grok Build"),
+        (".windsurf/rules/style.md", "Windsurf"),
+        (".windsurfrules", "Windsurf"),
+        (".devin/rules/style.md", "Devin Desktop"),
+        (".opencode/agent/ship.md", "OpenCode"),
+        (".factory/droids/ship.md", "Factory"),
+        (".qwen/settings.json", "Qwen Code"),
+    ] {
+        assert_eq!(names(&[(file, "{}\n"), ("AGENTS.md", "x\n")], &[]), (true, name.to_string()), "{file}");
+    }
+    // A name that only looks like one, and a file that many agents read.
+    assert_eq!(names(&[("cursor/rules/style.mdc", "x\n"), ("AGENTS.md", "x\n")], &[]), (false, "Claude Code, Codex".to_string()));
+    // Who asks for one agent may use the old name too.
+    assert_eq!(names(SMALL, &["--for", "cursor"]).1, "Grok Build");
+    assert_eq!(names(SMALL, &["--for", "Windsurf"]).1, "Devin Desktop");
+}
+
+#[test]
 fn the_first_answer_fits_a_window_of_80_by_24_and_speaks_plainly() {
     let none = programs(&[]);
     for files in [SMALL, FAULTS, &[("README.md", "x\n")]] {

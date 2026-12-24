@@ -117,14 +117,43 @@ const PROGRAMS: [(&str, &str); 8] = [
     ("qwen", "qwen-code"),
 ];
 
+/// The folders and files that belong to one agent, whatever lies in them (question 002).
+pub(crate) const FOLDERS: [(&str, &str); 19] = [
+    (".claude", CLAUDE),
+    (".codex", CODEX),
+    (".gemini", GEMINI),
+    (".opencode", "opencode"),
+    (".cursor", "grok-build"),
+    (".cursorrules", "grok-build"),
+    (".grok", "grok-build"),
+    (".windsurf", "devin-desktop"),
+    (".windsurfrules", "devin-desktop"),
+    (".devin", "devin-desktop"),
+    (".cline", "cline"),
+    (".factory", "factory"),
+    (".kilo", "kilo-code"),
+    (".kimi", "kimi-code-cli"),
+    (".kiro", "kiro"),
+    (".omp", "oh-my-pi"),
+    (".pi", "pi"),
+    (".qwen", "qwen-code"),
+    (".zcode", "zcode"),
+];
+
+/// The name of an agent, as the files here call it: whoever has a `.cursor` says Cursor, not Grok Build.
+fn name(id: &str, name: &str, files: &[Walked]) -> String {
+    let has = |folder: &str| files.iter().any(|file| file.path.split('/').any(|part| part.starts_with(folder)));
+    let old = portable::ONCE.iter().find(|(old, _, now)| id == *now && has(&format!(".{old}")));
+    old.map_or(name, |(_, old, _)| old).to_string()
+}
+
 /// Your agents: those with files of their own here, those installed, and those asked for.
 pub(crate) fn yours(files: &[Walked], path: Option<&std::ffi::OsStr>, asked: &[&str]) -> BTreeSet<String> {
     let mut out: BTreeSet<String> = asked.iter().map(|a| a.to_string()).collect();
     for file in files {
         // Many agents read AGENTS.md, so it names none of them.
         out.extend(registry::owner(&file.path).filter(|_| !file.path.ends_with("AGENTS.md")).map(String::from));
-        out.extend(file.path.split('/').any(|part| part == ".claude").then(|| CLAUDE.to_string()));
-        out.extend(file.path.split('/').any(|part| part == ".codex").then(|| CODEX.to_string()));
+        out.extend(FOLDERS.iter().filter(|(folder, _)| file.path.split('/').any(|part| part == *folder)).map(|(_, id)| id.to_string()));
     }
     let folders: Vec<_> = path.map(|p| std::env::split_paths(p).collect()).unwrap_or_default();
     out.extend(PROGRAMS.iter().filter(|(program, _)| folders.iter().any(|f| f.join(program).is_file())).map(|(_, id)| id.to_string()));
@@ -460,7 +489,7 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     if !agents_found {
         mine.extend([CLAUDE.to_string(), CODEX.to_string()]);
     }
-    let all: Vec<Agent> = portable::agents().map(|(id, name)| Agent { id: id.into(), name: name.into() }).collect();
+    let all: Vec<Agent> = portable::agents().map(|(id, now)| Agent { id: id.into(), name: name(id, now, files) }).collect();
     let agents: Vec<Agent> = all.iter().filter(|a| mine.contains(&a.id)).cloned().collect();
     let mut fixes = Vec::new();
 
@@ -578,13 +607,13 @@ fn missing(folder: &Folder, rows: &[(portable::Found, Row)], agents: &[Agent], f
     let answer = |row: &Row, agent: &Agent| row.agents[&agent.id].answer;
     // One sentence for all agents that need the same thing.
     let mut same: Vec<(String, Vec<&str>, Fix)> = Vec::new();
-    let mut need = |key: &str, agent: &'static str, what: String, fix: Fix| match same.iter_mut().find(|(k, ..)| k == key) {
+    let mut need = |key: &str, agent, what: String, fix: Fix| match same.iter_mut().find(|(k, ..)| k == key) {
         Some((_, names, _)) => names.push(agent),
         None => same.push((key.into(), vec![agent], Fix { what, ..fix })),
     };
     let instructions: Vec<&Row> = rows.iter().filter(|(f, _)| f.is_instructions()).map(|(_, row)| row).collect();
     for agent in agents {
-        let name = portable::name(&agent.id);
+        let name = agent.name.as_str();
         let got = instructions.iter().any(|r| answer(r, agent) == Answer::Yes);
         let all_no = !instructions.is_empty() && instructions.iter().all(|r| answer(r, agent) == Answer::No);
         if agent.id == CLAUDE && is("AGENTS.md") && pair(folder, "AGENTS.md") == Some(Pair::Apart) {

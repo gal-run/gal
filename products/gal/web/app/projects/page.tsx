@@ -18,6 +18,9 @@ export default async function Projects() {
   // What holds and who decided stand beside each project, as far as those two services answer.
   const holds = new Map(proofs?.map((line) => [line.id, line]))
   const decided = new Map(decisions?.map((line) => [line.id, line]))
+  const open = (id: string) => (holds.get(id)?.open ?? 0) + (decided.get(id)?.ended ?? 0) + (decided.get(id)?.no_owner ?? 0)
+  // The one with most to do comes first.
+  projects?.sort((a, b) => b.to_fix + open(b.id) - a.to_fix - open(a.id))
   const gone = projects ? (decisions ?? []).filter((line) => !projects.some((project) => project.id === line.id)) : []
   return <>
     <h1>Projects</h1>

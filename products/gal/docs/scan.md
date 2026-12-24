@@ -27,7 +27,7 @@ The answers come from your files and from each agent's documentation. For Claude
 
 ## Which agents are yours
 
-Those that have files in the project, those that are installed on your computer, and those you name with `--for`. It knows 27 agents.
+Those that have files in the project, those that are installed on your computer, and those you name with `--for`. It knows 27 agents. Two of them have a new name since then, and it knows the old one too: Cursor is Grok Build now, and Windsurf is Devin Desktop.
 
 ## What it looks for
 
