@@ -153,7 +153,7 @@ fn without_key(text: &str) -> String {
 /// Does a line hold a key: one that says itself what it is, or a value beside a name such as `API_KEY`? What only names a variable is none.
 fn holds_key(line: &str) -> bool {
     static NAME: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"([\w.-]+)[\\"']*\s*(:=|=>|=+|:)\s*"#).unwrap());
-    // `password: string = "…"`: the value stands behind the kind.
+    // `password: string = "…"`: a value can also stand behind the kind.
     static TYPED: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^[\w.<>\[\]|?&' ]*=\s*([^=>\s].*)$").unwrap());
     static KIND: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"^(?i:bearer|basic|token)\s+").unwrap());
     let signs = |c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-';
@@ -165,18 +165,17 @@ fn holds_key(line: &str) -> bool {
         || words.windows(2).any(|w| w[0].starts_with('-') && !w[0].contains(['=', ':']) && secret(w[0]) && !w[1].starts_with('-') && is_value(w[1]))
         // The names are looked for one by one, because one can stand in what looks like the value of another: `x=API_KEY=…`.
         || NAME.captures_iter(line).filter(|found| secret(&found[1])).any(|found| {
+            let given = |rest: &str, sure: bool| {
+                let bare = rest.trim_start_matches(quotes);
+                let bare = &bare[KIND.find(bare).map_or(0, |k| k.end())..];
+                let (value, after) = bare.split_at(bare.find(|c: char| c.is_whitespace() || quotes(c) || ",;()".contains(c)).unwrap_or(bare.len()));
+                // Behind a colon there can be a sentence: `The key: ask Dana`. And `token = readToken(file)` is a call.
+                let sentence = value.chars().all(char::is_alphabetic) && value.len() < 8 && after.trim_start().starts_with(char::is_alphanumeric);
+                let count = found[1].to_ascii_lowercase().ends_with("tokens") && value.chars().all(|c| c.is_ascii_digit());
+                (sure || rest.starts_with(quotes) || !sentence) && !count && is_value(value) && !after.starts_with('(')
+            };
             let rest = &line[found.get(0).unwrap().end()..];
-            let typed = TYPED.captures(rest).filter(|_| &found[2] == ":").map(|c| c.get(1).unwrap().as_str());
-            let given = typed.is_some() || found[2].contains('=');
-            let rest = typed.unwrap_or(rest);
-            let bare = rest.trim_start_matches(quotes);
-            let bare = &bare[KIND.find(bare).map_or(0, |k| k.end())..];
-            let (value, after) = bare.split_at(bare.find(|c: char| c.is_whitespace() || quotes(c) || ",;()".contains(c)).unwrap_or(bare.len()));
-            // Behind a colon there can be a sentence: `The key: ask Dana`. And `token = readToken(file)` is a call.
-            let sentence = value.chars().all(char::is_alphabetic) && value.len() < 8 && after.trim_start().starts_with(char::is_alphanumeric);
-            let sure = given || rest.starts_with(quotes) || !sentence;
-            let count = found[1].to_ascii_lowercase().ends_with("tokens") && value.chars().all(|c| c.is_ascii_digit());
-            sure && !count && is_value(value) && !after.starts_with('(')
+            given(rest, found[2].contains('=')) || TYPED.captures(rest).is_some_and(|c| given(c.get(1).unwrap().as_str(), true))
         })
 }
 
@@ -280,6 +279,8 @@ mod tests {
             "let token: Option<&str> = \"hunter2\";".into(),
             "password := \"hunter2\"".into(),
             "{ :password => 'hunter2' }".into(),
+            "password: hunter2hunter2 host=$HOST".into(),
+            "password: 'hunter2' debug=true".into(),
         ] {
             assert_eq!(without_key(&format!("before\n{line}\nand after")), format!("before\n{LEFT_OUT}\nand after"), "{line}");
         }
