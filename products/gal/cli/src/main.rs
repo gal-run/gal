@@ -5,8 +5,10 @@
 const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
 
   gal scan          see what arrives and what to fix
+  gal suggest       turn your lines into rules that hold
   gal apply         write once, and every agent gets it
   gal try           break each rule on purpose, and see which ones hold
+  gal check         check a change against your rules, before it is merged
   gal ask           ask for one thing, and send only what it needs
   gal send          show your team what arrives, what holds and who decided
   gal sign          sign your rules for all computers of your company
@@ -21,8 +23,10 @@ fn main() {
     let rest = args.collect();
     let code = match command.as_deref() {
         Some("scan") => gal_cli::scan::run(rest),
+        Some("suggest") => gal_cli::suggest::run(rest),
         Some("apply") => gal_cli::apply::run(rest),
         Some("try") => gal_cli::trial::run(rest),
+        Some("check") => gal_cli::check::run(rest),
         Some("ask") => gal_cli::ask::run(rest),
         Some("send") => gal_cli::send::run(rest),
         Some("sign") => gal_cli::company::run_sign(rest),

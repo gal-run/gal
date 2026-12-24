@@ -7,7 +7,10 @@
 - **Git keeps what was committed.** A rule that closes `.env` closes the file, and not what git has of it. In [our test](https://github.com/gal-run/gal/tree/cc446669b445e3f5bf71564ba357581ee3d9d129/products/enforcement), `git show` still printed a committed file in Claude Code and in Codex. So take a secret out of the history, and change it.
 - **An agent with a shell can delete what `gal` remembers.** A rule with `after` needs the list of the session. If the list alone is gone or shorter, `gal` refuses everything until a new session. If somebody deletes all that `gal` noted about the session, it looks new.
 - **`gal apply` writes for Claude Code, Codex, Gemini CLI and OpenCode.** The other agents get `AGENTS.md` and your skills.
-- **A try breaks a rule in the ways that it knows.** `gal try` opens a file with the agent's own tool, a command and a script, and calls a stand-in program. A rule that held can still be broken in another way. It doesn't try what a program of the project decides, or what a rule changes.
+- **A try breaks a rule in the ways that it knows.** `gal try` opens a file with the agent's own tool, a command and a script, and calls a stand-in program. A rule that held can still be broken in another way. It doesn't try what a program of the project or another agent decides, or what a rule changes.
+- **Another agent can miss something.** With `judge`, a model looks at the work, and the agent that did the work wrote what it reads. It can be wrong in both directions. A rule that it decides adds to your other rules, and takes the place of none.
+- **`gal suggest` shows that a rule does what it says, and not that it says what you meant.** It tries each proposal on some actions, and there are more.
+- **`gal check` sees files, and not how they came about.** What an agent read, ran or sent isn't in a change.
 - **An owner is a name in a file.** `gal` doesn't check that this person decided it. Whoever reviews a change of `.agents/rules.gal` does.
 - **`gal try` knows the project's rules, and not those of a company.** What `gal join` puts into an agent we tested with the four agents ourselves.
 - **Codex sometimes doesn't start when a rule closes a pattern such as `*.pem`.** Its own sandbox then says `failed to enumerate unreadable glob paths`. We saw it once in 18 runs of the same test, with Codex 0.179.0. Starting it again helps.
@@ -17,7 +20,7 @@
 - **It reads your company's settings only where they lie as files on your computer.** Some companies send them in other ways.
 - **It reads the project, not your own settings.** If you raised Codex's limit for yourself, the scan still says that a long file is cut. It is, for everybody else.
 - **It looks at the start of a session, in the project's main folder.** Some agents read more files later, when they work in a subfolder.
-- **Tested on Linux (x86_64) and on a Mac with Apple silicon.** Not on Windows.
+- **Tested on Linux (x86_64) and on a Mac with Apple silicon.** On Windows it runs inside WSL, and it sees the agents that run there.
 
 ## Why we built it this way
 

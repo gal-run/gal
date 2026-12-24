@@ -124,6 +124,7 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
         return match (word, value.as_str().and_then(Decision::read)) {
             ("decide", Some(Decision::Ask)) => Ok((Way::Follow, Some("it refuses, because at the end nobody is asked".into()))),
             ("decide", Some(Decision::Allow)) => Err("the end is allowed unless a rule refuses it".into()),
+            ("decide", _) if item.is_judged().is_some() => Ok((Way::Follow, Some(MISSES.into()))),
             ("decide" | "say", _) => Ok((Way::Follow, None)),
             _ => Err(format!("at the end nothing can follow {word}")),
         };
@@ -183,6 +184,7 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
                 // The agent's settings know no dates, so the program carries a permission too: after its date it asks, also before anybody ran gal apply again.
                 (Some(Way::Rules(Decision::Allow, rules, _)), _) => Ok((Way::Rules(Decision::Allow, rules, true), None)),
                 (Some(own), _) => Ok((own, None)),
+                (None, None) if item.is_judged().is_some() => Ok((Way::Follow, Some(MISSES.into()))),
                 (None, Some(Decision::Allow)) => Err(format!("{} decides by itself what it allows, and its settings can't say this", agent.name())),
                 (None, Some(Decision::Ask)) if !agent.asks() => Ok((Way::Follow, Some(format!("it refuses, because {} can't ask a person here", agent.name())))),
                 (None, Some(Decision::Deny)) if agent == Agent::Codex && on("effect") == Some("read") && on("target").is_some_and(|t| has_many(root, t)) => {
@@ -197,6 +199,8 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
     }
 }
 
+/// What is said about each rule that another agent decides (Theorem 17: whoever judges by chance is passed in the end).
+const MISSES: &str = "another agent looks at it, and it can miss something";
 const DEVELOPER: &str = "developer_instructions";
 /// So many refusals in a row Claude Code takes at the end, and then it ends anyway. With 0 it never does.
 const GIVES_WAY: &str = "env.CLAUDE_CODE_STOP_HOOK_BLOCK_CAP";
@@ -783,7 +787,7 @@ pub(crate) fn unique(names: impl Iterator<Item = String>) -> Vec<String> {
 pub(crate) fn label(item: &Item) -> String {
     let one = |p: &Map<String, Value>| ["by", "effect", "target", "text"].iter().filter_map(|k| p.get(*k).and_then(Value::as_str)).collect::<Vec<_>>().join(" ");
     let first = item.word().map_or("?".into(), |(word, value)| match (word, value) {
-        ("decide", v) => v.as_str().map_or("decide".into(), String::from),
+        ("decide", v) => v.as_str().unwrap_or(if form::judged(v).is_some() { "judge" } else { "decide" }).into(),
         ("say", Value::String(text)) => format!("say {:?}", text.split_whitespace().collect::<Vec<_>>().join(" ")),
         ("set", Value::Object(v)) => format!("set {}", v.iter().map(|(k, v)| format!("{k} {}", v.as_str().unwrap_or("?"))).collect::<Vec<_>>().join(", ")),
         ("replace", Value::Array(v)) => format!("replace {}", v[0]),

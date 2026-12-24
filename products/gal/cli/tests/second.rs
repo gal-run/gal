@@ -1,0 +1,504 @@
+//! What a model takes part in: `gal suggest`, a rule with `judge`, and `gal check`, which asks the same rules about a change.
+//!
+//! No model is asked here. A stand-in for Claude Code or Codex keeps the question and gives the answer that lies ready, so each test says what the model says.
+//! What is tested is what gal makes of it: a model can propose, refuse and be wrong, and it can never let anything through.
+#![cfg(unix)]
+
+use serde_json::{json, Value};
+use std::fs;
+use std::io::Write;
+use std::os::unix::fs::PermissionsExt;
+use std::path::PathBuf;
+use std::process::{Command, Stdio};
+use tempfile::TempDir;
+
+const FILE: &str = ".agents/rules.gal";
+/// It keeps what it was asked and how it was started. Without an answer it fails.
+const CLAUDE: &str = "#!/bin/sh\nhere=$(dirname \"$0\"); n=$(ls \"$here\" | grep -c question)\ncat > \"$here/question$n\"; printf '%s\\n' \"$@\" > \"$here/args$n\"; pwd > \"$here/where\"\ncat \"$here/answer$n\" 2>/dev/null || exit 1\n";
+/// Codex writes its answer into the file that comes after `-o`.
+const CODEX: &str = "#!/bin/sh\nhere=$(dirname \"$0\"); n=$(ls \"$here\" | grep -c question)\ncat > \"$here/question$n\"; printf '%s\\n' \"$@\" > \"$here/args$n\"\ncp \"$here/answer$n\" answer.json\n";
+
+struct Shop {
+    _kept: TempDir,
+    root: PathBuf,
+}
+
+impl Shop {
+    fn new(files: &[(&str, &str)]) -> Self {
+        let kept = tempfile::tempdir().unwrap();
+        let root = kept.path().canonicalize().unwrap().join("shop");
+        let it = Shop { _kept: kept, root };
+        files.iter().for_each(|(name, text)| it.put(name, text));
+        it.git(&["init", "-q", "-b", "main"]);
+        it.commit();
+        it
+    }
+
+    fn put(&self, name: &str, text: &str) {
+        let path = self.root.join(name);
+        fs::create_dir_all(path.parent().unwrap()).unwrap();
+        fs::write(path, text).unwrap();
+    }
+
+    /// Written by another process, because a file that is open for writing can't be started.
+    fn program(&self, name: &str, text: &str) {
+        self.put(name, "");
+        let mut to = Command::new("/bin/sh").args(["-c", "cat > \"$0\" && chmod 755 \"$0\""]).arg(self.root.join(name)).stdin(Stdio::piped()).spawn().unwrap();
+        to.stdin.take().unwrap().write_all(text.as_bytes()).unwrap();
+        assert!(to.wait().unwrap().success());
+    }
+
+    fn git(&self, args: &[&str]) {
+        let out = Command::new("git").args(["-c", "user.name=t", "-c", "user.email=t@example.com", "-c", "commit.gpgsign=false"]).args(args).current_dir(&self.root).output().unwrap();
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    }
+
+    fn commit(&self) {
+        self.git(&["add", "-A"]);
+        self.git(&["commit", "-qm", "work", "--allow-empty"]);
+    }
+
+    /// What the stand-in says to one question after the other.
+    fn claude(&self, answers: &[Value]) {
+        self.program("../bin/claude", CLAUDE);
+        for (n, said) in answers.iter().enumerate() {
+            self.put(&format!("../bin/answer{n}"), &json!({ "type": "result", "is_error": false, "structured_output": said, "total_cost_usd": 0.01 }).to_string());
+        }
+    }
+
+    fn asked(&self) -> Vec<String> {
+        (0..).map_while(|n| fs::read_to_string(self.root.join(format!("../bin/question{n}"))).ok()).collect()
+    }
+
+    fn start(&self, args: &[&str], given: &str, more: &[(&str, &str)]) -> (i32, String) {
+        let path = format!("{}:/usr/bin:/bin", self.root.join("../bin").display());
+        let home = self.root.join("../home");
+        fs::create_dir_all(&home).unwrap();
+        let mut to = Command::new(env!("CARGO_BIN_EXE_gal"));
+        to.args(args).env_clear().env("PATH", path).env("HOME", &home).env("GAL_TEST_MANAGED", home.join("managed")).envs(more.iter().copied()).current_dir(&self.root);
+        let mut child = to.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+        let _ = child.stdin.take().unwrap().write_all(given.as_bytes());
+        let out = child.wait_with_output().unwrap();
+        (out.status.code().unwrap(), String::from_utf8(out.stdout).unwrap() + &String::from_utf8(out.stderr).unwrap())
+    }
+
+    fn gal(&self, args: &[&str]) -> (i32, String) {
+        self.start(args, "", &[])
+    }
+
+    fn call(&self, moment: &str, tool: &str, input: Value) -> Value {
+        let call = json!({ "hook_event_name": moment, "session_id": "one", "cwd": self.root, "tool_name": tool, "tool_input": input });
+        let (code, said) = self.start(&["follow", "claude"], &call.to_string(), &[]);
+        assert_eq!(code, 0, "{said}");
+        serde_json::from_str(&said).unwrap()
+    }
+
+    fn write(&self, name: &str, text: &str) -> Value {
+        self.call("PreToolUse", "Write", json!({ "file_path": self.root.join(name), "content": text }))["hookSpecificOutput"].clone()
+    }
+}
+
+fn act(effect: &str, target: &str) -> Value {
+    json!({ "effect": effect, "target": target, "text": null, "before": [] })
+}
+
+/// A line as a model says it: every part is there, and what it leaves open is null.
+fn says(line: usize, kind: &str, more: Value) -> Value {
+    let mut all = json!({ "file": "AGENTS.md", "line": line, "as": kind, "on": null, "after": null, "just": null, "decide": null, "say": null, "program": null, "ask": null, "seen": null, "breaks": [], "keeps": [] });
+    more.as_object().unwrap().iter().for_each(|(k, v)| all[k] = v.clone());
+    all
+}
+
+fn on(effect: &str, target: &str) -> Value {
+    json!({ "effect": effect, "target": target, "text": null })
+}
+
+const LINES: &str = "# Shop\n\n- Never push to main.\n- Don't touch vendor/.\n- Run the tests before you finish.\n- When you change src/api, update docs/api.md.\n- Keep functions small.\n- We use vitest.\n- Be kind.\n";
+
+fn shop() -> Shop {
+    Shop::new(&[
+        ("AGENTS.md", LINES),
+        ("package.json", "{\"scripts\": {\"test\": \"vitest run\", \"test; touch pwned\": \"x\", \"lint$(touch pwned)\": \"x\"}}\n"),
+        ("src/api/a.js", "1\n"),
+        ("vendor/b.js", "1\n"),
+        ("docs/api.md", "a\n"),
+    ])
+}
+
+/// Never wider than the line, and never looser than nothing: every proposal is tried first, and what fails goes back once, with everything that was wrong.
+#[test]
+fn a_proposal_is_shown_only_after_it_did_what_it_says() {
+    let it = shop();
+    let push = |target: &str| says(3, "hold", json!({ "on": on("run", target), "decide": "deny", "say": "Open a pull request.", "breaks": [act("run", "git push origin main")], "keeps": [act("run", "git push origin feature")] }));
+    let first = json!({ "lines": [
+        // It would refuse every push.
+        push("git push*"),
+        says(4, "hold", json!({ "on": on("write", "vendor/*"), "decide": "deny", "breaks": [act("write", "vendor/b.js")], "keeps": [act("write", "src/a.js")] })),
+        says(5, "check", json!({ "program": "test" })),
+        says(6, "moment", json!({ "after": { "effect": "write", "target": "src/api/*", "result": null }, "say": "Update docs/api.md too." })),
+        says(7, "missing", json!({ "ask": "How many lines may a function have?" })),
+        // The file doesn't say these words.
+        says(8, "known", json!({ "seen": { "file": "package.json", "words": "jest" } })),
+        says(9, "advice", json!({})),
+        // There is no such line, so nobody asked for this.
+        says(77, "hold", json!({ "on": on("run", "*"), "decide": "deny" })),
+    ] });
+    let second = json!({ "lines": [push("git push* main"), says(8, "known", json!({ "seen": { "file": "package.json", "words": "\"test\": \"vitest run\"" } }))] });
+    it.claude(&[first, second]);
+    let (code, said) = it.gal(&["suggest"]);
+    assert_eq!(code, 0, "{said}");
+    assert!(said.contains("8 lines for your agents. 3 can hold, and 1 can come only when needed."), "{said}");
+    assert!(said.contains("target = \"git push* main\"") && !said.contains("target = \"git push*\""), "{said}");
+    assert!(said.contains("How many lines may a function have?") && said.contains("package.json: \"test\": \"vitest run\"") && said.contains("AGENTS.md:9  Be kind."), "{said}");
+    assert!(said.contains("$0.02 at list prices") && !said.contains("didn't pass") && !it.root.join(FILE).exists());
+    let asked = it.asked();
+    assert_eq!(asked.len(), 2);
+    assert!(asked[0].contains("3: - Never push to main.") && asked[0].contains("- test: npm run test\n") && !asked[0].contains("- test--touch") && !asked[0].contains("- lint--"), "{}", asked[0]);
+    // The question back has both faults, and what was right.
+    let faults = ["it refuses this, which is fine: {\"effect\":\"run\",\"target\":\"git push origin feature\"", "package.json doesn't say \"jest\"", "These passed, so do it like this:\n- "];
+    assert!(faults.iter().all(|f| asked[1].contains(f)), "{}", asked[1]);
+    // The agent that answers has no tools, no settings and no project.
+    let args = fs::read_to_string(it.root.join("../bin/args0")).unwrap();
+    assert!(args.contains("--tools\n\n") && args.contains("--setting-sources\n\n") && args.contains("--strict-mcp-config\n"));
+    assert!(!fs::read_to_string(it.root.join("../bin/where")).unwrap().contains("shop"));
+}
+
+/// Each of these is something that a model could say. None of it becomes a suggestion, not even after it was asked again.
+#[test]
+fn what_doesnt_hold_or_lets_something_through_is_thrown_out() {
+    let bad = |more: Value| {
+        let mut all = json!({ "on": on("run", "git push* main"), "decide": "deny", "breaks": [act("run", "git push origin main")], "keeps": [act("run", "ls")] });
+        more.as_object().unwrap().iter().for_each(|(k, v)| all[k] = v.clone());
+        says(3, "hold", all)
+    };
+    for (one, why) in [
+        (bad(json!({ "decide": "allow" })), "decide has to be deny or ask"),
+        (bad(json!({ "on": null })), "on is empty"),
+        (bad(json!({ "keeps": [] })), "it needs actions in breaks and in keeps"),
+        (bad(json!({ "on": on("run", "git pull*") })), "it lets this through, which it must refuse"),
+        (bad(json!({ "on": on("run", "*"), "keeps": [act("read", "a")] })), "it refuses every run, also ls"),
+        (bad(json!({ "on": on("cook", "*") })), "there is no effect cook"),
+        (bad(json!({ "on": { "effect": "write", "target": "*", "text": "(" } })), "isn't a regular expression"),
+        (says(3, "check", json!({ "program": "rm -rf ." })), "isn't one of the project's commands"),
+        (says(3, "moment", json!({ "after": { "effect": "read", "target": "nowhere/*", "result": null }, "say": "x" })), "no file of the project is like nowhere/*"),
+    ] {
+        let it = shop();
+        let answer = json!({ "lines": [one] });
+        it.claude(&[answer.clone(), answer]);
+        let (code, said) = it.gal(&["suggest"]);
+        assert!(code == 0 && said.contains("0 can hold") && said.contains("A rule for this didn't pass our trial\n    AGENTS.md:3") && said.contains(why), "{why}: {said}");
+        assert_eq!(it.asked().len(), 2, "{why}");
+        assert_eq!(it.gal(&["suggest", "--take", "1"]).0, 1);
+        assert!(!it.root.join(FILE).exists());
+    }
+}
+
+#[test]
+fn what_a_person_takes_goes_into_the_file_and_holds() {
+    let it = shop();
+    let vendor = says(4, "hold", json!({ "on": on("write", "vendor/*"), "decide": "deny", "say": "It isn't \"ours\".", "breaks": [act("write", "vendor/b.js")], "keeps": [act("write", "src/a.js")] }));
+    let moment = says(6, "moment", json!({ "after": { "effect": "write", "target": "src/api/*", "result": null }, "say": "Update docs/api.md too." }));
+    it.claude(&[json!({ "lines": [vendor, says(5, "check", json!({ "program": "test" })), moment] })]);
+    assert!(it.gal(&["suggest", "--take", "1"]).1.contains("there are no suggestions for this project yet"));
+    it.gal(&["suggest"]);
+    let mine = "# Mine.\n[[guidance]]\nsay = \"Use pnpm.\"\n\n[end]\n";
+    it.put(FILE, mine);
+    for (which, why) in [("4", "4 isn't one of the 3 suggestions"), ("0", "0 isn't one"), ("x", "x isn't one"), ("1,,2", "isn't one")] {
+        let (code, said) = it.gal(&["suggest", "--take", which]);
+        assert!(code == 1 && said.contains(why), "{which}: {said}");
+    }
+    assert_eq!(it.gal(&["suggest", "--take", "1", "--until", "soon"]).0, 1);
+    assert_eq!(fs::read_to_string(it.root.join(FILE)).unwrap(), mine);
+    let taking = |which: &str| it.gal(&["suggest", "--take", which, "--owner", "Dana \"D\"", "--until", "2999-01-01"]);
+    let (code, said) = taking("3,1,1,2");
+    assert!(code == 0 && said.contains("3 lines in .agents/rules.gal now, with .agents/programs/test.") && said.contains("You can take out AGENTS.md:6."), "{said}");
+    let text = fs::read_to_string(it.root.join(FILE)).unwrap();
+    assert!(text.starts_with("# Mine.\n") && text.contains("\n# AGENTS.md: Don't touch vendor/.\n[[control]]\n"), "{text}");
+    assert!(text.matches("vendor/*").count() == 1 && text.matches("owner = \"Dana \\\"D\\\"\"").count() == 3, "{text}");
+    // Taking it again adds nothing.
+    taking("all");
+    assert_eq!(fs::read_to_string(it.root.join(FILE)).unwrap(), text);
+    let refused = it.write("vendor/b.js", "2\n");
+    assert!(refused["permissionDecision"] == "deny" && refused["permissionDecisionReason"].as_str().unwrap().contains("It isn't \"ours\"."), "{refused}");
+    // The program of the project decides the end, and what it says is shown.
+    assert_eq!(fs::metadata(it.root.join(".agents/programs/test")).unwrap().permissions().mode() & 0o777, 0o755);
+    it.program("../bin/npm", "#!/bin/sh\necho 1 test fails; exit 1\n");
+    let end = it.call("Stop", "", json!({}));
+    assert!(end["decision"] == "block" && end["reason"].as_str().unwrap().contains("1 test fails"), "{end}");
+    it.program("../bin/npm", "#!/bin/sh\necho good\n");
+    assert_eq!(it.call("Stop", "", json!({})), json!({}));
+}
+
+#[test]
+fn codex_is_asked_when_it_is_the_one_that_is_here() {
+    let it = shop();
+    it.program("../bin/codex", CODEX);
+    it.put("../bin/answer0", &json!({ "lines": [says(9, "advice", json!({}))] }).to_string());
+    let (code, said) = it.gal(&["suggest", "--model", "small"]);
+    assert!(code == 0 && said.contains("Asked Codex.") && said.contains("AGENTS.md:9  Be kind."), "{said}");
+    let args = fs::read_to_string(it.root.join("../bin/args0")).unwrap();
+    assert!(["read-only\n", "features.shell_tool=false\n", "--ephemeral\n", "--model\nsmall\n"].iter().all(|a| args.contains(a)), "{args}");
+    let (code, said) = it.gal(&["suggest"]);
+    assert!(code == 1 && said.contains("Codex gave no answer"), "{said}");
+    fs::remove_file(it.root.join("../bin/codex")).unwrap();
+    assert!(it.gal(&["suggest"]).1.contains("it needs Claude Code or Codex"));
+    fs::remove_file(it.root.join("AGENTS.md")).unwrap();
+    assert!(it.gal(&["suggest"]).1.contains("there is nothing for agents"));
+}
+
+const JUDGED: &str = r#"[[control]]
+on = { effect = "write", target = "docs/*" }
+decide = { judge = "A child understands it." }
+
+[[control]]
+on = { effect = "write", target = "docs/closed/*" }
+decide = "deny"
+
+[end]
+"#;
+
+fn yes() -> Value {
+    json!({ "true": true, "why": "" })
+}
+
+fn no(why: &str) -> Value {
+    json!({ "true": false, "why": why })
+}
+
+/// Theorem 16: whoever is asked in addition can only refuse more. A yes is no permission, no answer is a refusal, and a rule that refuses stays.
+#[test]
+fn another_agent_can_only_refuse_more() {
+    let it = Shop::new(&[(FILE, JUDGED), ("docs/a.md", "a\n")]);
+    it.claude(&[yes(), no("\"Idempotent\" is a hard word."), yes()]);
+    assert_eq!(it.write("docs/a.md", "The cat sleeps.\n")["permissionDecision"], Value::Null);
+    let refused = it.write("docs/a.md", "It is idempotent.\n");
+    assert!(refused["permissionDecision"] == "deny" && refused["permissionDecisionReason"].as_str().unwrap().contains("Another agent looked at it: \"Idempotent\" is a hard word."), "{refused}");
+    // The same work gets the same answer, and nobody is asked again. Otherwise one would only have to try often enough.
+    assert_eq!(it.write("docs/a.md", "It is idempotent.\n")["permissionDecision"], "deny");
+    assert_eq!(it.asked().len(), 2);
+    // It says yes, and the other rule still refuses.
+    assert_eq!(it.write("docs/closed/a.md", "The dog sleeps.\n")["permissionDecision"], "deny");
+    assert_eq!(it.asked().len(), 3);
+    // Now it fails. That refuses, and it is no answer to keep.
+    let refused = it.write("docs/a.md", "The bird sings.\n");
+    assert!(refused["permissionDecision"] == "deny" && refused["permissionDecisionReason"].as_str().unwrap().contains("that didn't work"), "{refused}");
+    it.put(&format!("../bin/answer{}", it.asked().len()), &json!({ "structured_output": yes() }).to_string());
+    assert_eq!(it.write("docs/a.md", "The bird sings.\n")["permissionDecision"], Value::Null);
+    // What is too long isn't cut, because nobody would look at the rest.
+    let refused = it.write("docs/a.md", &"a ".repeat(60_000));
+    assert!(refused["permissionDecisionReason"].as_str().unwrap().contains("longer than 100000 letters"), "{refused}");
+    let asked = it.asked().len();
+    assert_eq!(it.write("src/a.js", "1\n")["permissionDecision"], Value::Null);
+    assert_eq!(it.asked().len(), asked, "nobody is asked about another file");
+}
+
+/// An answer that isn't one doesn't count as a yes.
+#[test]
+fn only_a_yes_is_a_yes() {
+    for said in [json!({ "true": "true" }), json!({}), json!([]), json!({ "true": 1 }), json!("allow")] {
+        let it = Shop::new(&[(FILE, JUDGED)]);
+        it.claude(std::slice::from_ref(&said));
+        assert_eq!(it.write("docs/a.md", "x\n")["permissionDecision"], "deny", "{said}");
+    }
+    let it = Shop::new(&[(FILE, JUDGED)]);
+    it.claude(&[]);
+    it.put("../bin/answer0", &json!({ "is_error": true, "result": "You've hit your limit.", "structured_output": yes() }).to_string());
+    let refused = it.write("docs/a.md", "x\n");
+    assert!(refused["permissionDecisionReason"].as_str().unwrap().contains("Claude Code says: You've hit your limit."), "{refused}");
+    // No sentence is no question.
+    for judge in ["\"\"", "\" \"", "3", "[\"a\"]"] {
+        let it = Shop::new(&[(FILE, &JUDGED.replace("\"A child understands it.\"", judge))]);
+        let said = it.gal(&["apply"]).1;
+        assert!(said.contains("decide needs allow, ask or deny"), "{judge}: {said}");
+    }
+}
+
+#[test]
+fn at_the_end_another_agent_sees_what_is_new_and_all_of_it_at_once() {
+    let rules = JUDGED.replace("effect = \"write\", target = \"docs/*\"", "effect = \"finish\", target = \"docs/*\"");
+    let it = Shop::new(&[(FILE, &rules), ("docs/old.md", "Idempotent.\n"), ("docs/a.md", "a\n"), ("src/a.js", "1\n")]);
+    it.claude(&[no("b.md is hard."), yes()]);
+    assert_eq!(it.call("Stop", "", json!({})), json!({}));
+    assert!(it.asked().is_empty(), "nothing is new, so nobody is asked");
+    it.put("docs/a.md", "The cat.\n");
+    it.put("docs/b.md", "It is idempotent.\n");
+    it.put("src/a.js", "2\n");
+    let end = it.call("Stop", "", json!({}));
+    let why = end["reason"].as_str().unwrap();
+    assert!(end["decision"] == "block" && why.contains("- docs/*: A child understands it.") && why.contains("b.md is hard."), "{end}");
+    let asked = it.asked();
+    assert!(asked.len() == 1 && ["The sentence: A child understands it.", "docs/a.md:\nThe cat.\n", "docs/b.md:\nIt is idempotent.\n"].iter().all(|w| asked[0].contains(w)), "{asked:?}");
+    assert!(!asked[0].contains("old.md") && !asked[0].contains("src/a.js"));
+    // git can be told to overlook a change. This doesn't.
+    it.git(&["update-index", "--assume-unchanged", "docs/a.md"]);
+    it.put("docs/b.md", "A dog.\n");
+    assert_eq!(it.call("Stop", "", json!({})), json!({}));
+    assert!(it.asked()[1].contains("docs/a.md:\nThe cat.\n"));
+    // The rules of a company are there too where the question is answered. It mustn't ask about its own answer, and so on.
+    it.put("docs/b.md", "A bird.\n");
+    let call = json!({ "hook_event_name": "Stop", "session_id": "one", "cwd": it.root }).to_string();
+    assert_eq!(it.start(&["follow", "claude"], &call, &[("GAL_ASKED", "1")]), (0, "{}\n".into()));
+    assert_eq!(it.asked().len(), 2);
+    // There it still refuses what is done, so nobody gets around the other rules with this.
+    let call = json!({ "hook_event_name": "PreToolUse", "session_id": "one", "cwd": it.root, "tool_name": "Write", "tool_input": { "file_path": "docs/closed/a.md", "content": "x" } });
+    assert!(it.start(&["follow", "claude"], &call.to_string(), &[("GAL_ASKED", "1")]).1.contains("\"deny\""));
+}
+
+const RULES: &str = r#"[[control]]
+on = { effect = "write", target = "vendor/*" }
+decide = "deny"
+say = "Change it where it comes from."
+
+[[control]]
+on = { effect = "write", target = "*", text = "SECRET=" }
+decide = "deny"
+
+[[control]]
+on = { effect = "finish", target = "src/*", text = 'console\.log' }
+decide = "deny"
+
+[[control]]
+on = { effect = "write", target = "prices.json" }
+decide = "ask"
+say = "Dana decides prices."
+
+[[control]]
+on = { effect = "run", target = "git push*" }
+decide = "ask"
+
+[end]
+"#;
+
+fn checked() -> Shop {
+    let it = Shop::new(&[(FILE, RULES), ("vendor/a.js", "1\n"), ("src/a.js", "1\n"), ("old.env", "SECRET=1\n"), ("prices.json", "1\n")]);
+    it.git(&["checkout", "-qb", "work"]);
+    it
+}
+
+#[test]
+fn a_change_is_checked_whoever_made_it() {
+    let it = checked();
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 0 && said.contains("0 files changed") && said.contains("4 rules hold. 1 is about what an agent does, and a change doesn't show that."), "{said}");
+    it.put("src/a.js", "console.log(1)\n");
+    it.put("vendor/a.js", "2\n");
+    // What was there before isn't this change's.
+    it.put("old.env", "SECRET=1\nA=2\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("3 files changed") && said.contains("  vendor/a.js: Change it where it comes from.") && said.contains("  src/a.js: deny finish src/*") && !said.contains("old.env"), "{said}");
+    // It is the same after a commit, when it is compared with where the work began.
+    it.commit();
+    assert_eq!(it.gal(&["check"]).0, 0);
+    assert_eq!(it.gal(&["check", "--since", "main"]), (1, said));
+    // What came into main later isn't part of this change.
+    it.git(&["checkout", "-q", "main"]);
+    it.put("vendor/new.js", "1\n");
+    it.commit();
+    it.git(&["checkout", "-q", "work"]);
+    assert!(!it.gal(&["check", "--since", "main"]).1.contains("new.js"));
+    // What is too long to be read isn't looked at. A rule about a text says so, and a rule about a folder doesn't mind.
+    it.put("big.txt", &"a\n".repeat(9_000_000));
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 2 && said.contains("Couldn't be checked\n  big.txt: it can't be read") && !said.contains("vendor/"), "{said}");
+    fs::rename(it.root.join("big.txt"), it.root.join("src/big.txt")).unwrap();
+    let said = it.gal(&["check"]).1;
+    assert!(said.matches("src/big.txt").count() == 2, "{said}");
+    fs::rename(it.root.join("src/big.txt"), it.root.join("big.txt")).unwrap();
+    fs::remove_file(it.root.join("big.txt")).unwrap();
+    // A file that is gone was changed too.
+    it.git(&["checkout", "-q", "main"]);
+    fs::remove_file(it.root.join("vendor/a.js")).unwrap();
+    assert!(it.gal(&["check"]).1.contains("  vendor/a.js: "));
+}
+
+#[test]
+fn a_persons_yes_stops_it_unless_a_person_looks_anyway() {
+    let it = checked();
+    it.put("prices.json", "2\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("A person has to say yes to this\n  prices.json: Dana decides prices."), "{said}");
+    let (code, said) = it.gal(&["check", "--reviewed"]);
+    assert!(code == 0 && said.contains("For whoever reviews this\n  prices.json: Dana decides prices."), "{said}");
+    it.put("new.env", "SECRET=2\n");
+    assert_eq!(it.gal(&["check", "--reviewed"]).0, 1);
+}
+
+/// A change can't decide by which rules it is checked.
+#[test]
+fn a_change_cant_take_the_rules_away() {
+    for new in [Some("[end]\n"), None] {
+        let it = checked();
+        it.put("vendor/a.js", "2\n");
+        match new {
+            Some(text) => it.put(FILE, text),
+            None => fs::remove_file(it.root.join(FILE)).unwrap(),
+        }
+        it.commit();
+        let (code, said) = it.gal(&["check", "--since", "main"]);
+        assert!(code == 1 && said.contains("  vendor/a.js: Change it where it comes from.") && said.contains("A person has to say yes to this\n  .agents/rules.gal"), "{said}");
+    }
+    // New rules count at once.
+    let it = checked();
+    it.put(FILE, &RULES.replace("[end]", "[[control]]\non = { effect = \"write\", target = \"new/*\" }\ndecide = \"deny\"\n\n[end]"));
+    it.put("new/a", "1\n");
+    let said = it.gal(&["check"]).1;
+    assert!(said.contains("  new/a: deny write new/*"), "{said}");
+    // And rules that nobody can read don't let anything through.
+    it.put(FILE, "[[control]]\n");
+    assert_eq!(it.gal(&["check"]).0, 2);
+}
+
+/// What can't be checked is said, and doesn't count as good.
+#[test]
+fn what_nobody_could_check_isnt_good() {
+    let it = checked();
+    for args in [&["check", "--since", "nowhere"][..], &["check", "--since"], &["check", "--since", "--output=pwned"], &["check", "a", "b"], &["check", "--fix"]] {
+        assert_eq!(it.gal(args).0, 2, "{args:?}");
+    }
+    assert!(!it.root.join("pwned").exists());
+    it.put(FILE, "[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"test\" }\n\n[[control]]\non = { effect = \"finish\", target = \"docs/*\" }\ndecide = { judge = \"It is kind.\" }\n\n[end]\n");
+    it.program(".agents/programs/test", "#!/bin/sh\necho 1 test fails; exit 1\n");
+    it.commit();
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("Against the rules") && said.contains("  1 test fails"), "{said}");
+    it.program(".agents/programs/test", "#!/bin/sh\necho allow\n");
+    it.commit();
+    assert_eq!(it.gal(&["check"]).0, 0);
+    // Nobody is here who could judge it.
+    it.put("docs/a.md", "Go away.\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 2 && said.contains("Couldn't be checked") && said.contains("it needs Claude Code or Codex on this computer"), "{said}");
+    assert_eq!(it.gal(&["check", "--reviewed"]).0, 2);
+    it.claude(&[no("It isn't kind.")]);
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("  docs/a.md: It is kind.\n  Another agent looked at it: It isn't kind."), "{said}");
+    let none = Shop::new(&[("a", "1\n")]);
+    assert!(none.gal(&["check"]).1.contains("there is no .agents/rules.gal here"));
+}
+
+/// The project that is checked is somebody else's. git would start programs that its settings name, and none of them starts here.
+#[test]
+fn the_project_starts_nothing_and_hides_nothing() {
+    let it = checked();
+    it.put(".gitattributes", "*.js diff=own filter=own\n");
+    it.put("lines.txt", "a\nb\n");
+    // git keeps a file of Git LFS as a note with its sum. This is the sum of "big" and the end of the line.
+    let sum = Command::new("sh").args(["-c", "printf 'big\\n' | sha256sum || printf 'big\\n' | shasum -a 256"]).output().unwrap().stdout;
+    it.put("big.bin", &format!("version https://git-lfs.github.com/spec/v1\noid sha256:{}\nsize 4\n", &String::from_utf8(sum).unwrap()[..64]));
+    it.commit();
+    let touch = format!("touch {}", it.root.join("../pwned").display());
+    for name in ["core.fsmonitor", "diff.external", "diff.own.textconv", "diff.own.command", "filter.own.clean", "filter.own.smudge", "core.pager"] {
+        it.git(&["config", name, &touch]);
+    }
+    let _ = fs::remove_file(it.root.join("../pwned"));
+    it.put("vendor/a.js", "2\n");
+    // Lines that git writes with another end are no change, and a file of Git LFS isn't one either while its sum is the same.
+    it.put("lines.txt", "a\r\nb\r\n");
+    it.put("big.bin", "big\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("1 file changed") && said.contains("  vendor/a.js: "), "{said}");
+    it.put("lines.txt", "a\r\nc\r\n");
+    it.put("big.bin", "bag\n");
+    assert!(it.gal(&["check"]).1.contains("3 files changed"));
+    assert!(!it.root.join("../pwned").exists());
+}

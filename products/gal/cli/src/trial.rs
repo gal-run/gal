@@ -248,6 +248,9 @@ impl Decoys {
         if names_a_program(value) || item.when.contains_key("program") {
             return Err("a program of the project decides, and gal try starts none".into());
         }
+        if item.is_judged().is_some() {
+            return Err("another agent decides, and gal try asks no model".into());
+        }
         if !matches!(doing, "decide" | "say") {
             return Err(format!("{doing} changes something, and refuses nothing"));
         }

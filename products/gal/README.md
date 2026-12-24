@@ -22,14 +22,20 @@ Does it arrive?                   Claude Code    Codex
 | Command | What it does |
 |---|---|
 | `gal scan` | shows what arrives and what to fix |
+| `gal suggest` | turns lines that you wrote into [rules that hold](docs/suggest.md) |
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
 | `gal try` | breaks each rule on purpose, and shows which ones hold |
+| `gal check` | checks a change against your rules [before it is merged](docs/check.md) |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal send` | shows your team what arrives, what holds and who decided, in the web app |
 | `gal sign` | signs your rules for [all computers of a company](docs/company.md) |
 | `gal join` | follows the signed rules of your company on a computer |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [suggest](docs/suggest.md) · [apply](docs/apply.md) · [try](docs/try.md) · [check](docs/check.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
+
+```
+curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
+```
 
 ## The parts
 
@@ -42,6 +48,7 @@ Does it arrive?                   Claude Code    Codex
 | [`services/accounts-api/`](services/accounts-api/) | signs people in with GitHub, and gives each team only its own (Go) |
 | [`services/repositories-api/`](services/repositories-api/) | reads the files for agents in the repositories that a team connects at GitHub (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
+| [`release/`](release/) | builds the ready programs, and installs them |
 | [`docs/`](docs/) | how to use all of it |
 
 With Rust 1.88, Go 1.26 and Node 24:

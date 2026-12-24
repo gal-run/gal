@@ -3,6 +3,7 @@
 //! There are many ways to write a file, and a script can hide all of them from a rule about writing. At the end there is only one state, and whoever looks at
 //! that needs to know none of the ways (studies E004 and E006 of the research).
 
+use std::collections::BTreeMap;
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -28,15 +29,70 @@ pub fn files(root: &Path) -> Result<Vec<String>, String> {
     out.into_iter().map(|p| p.into_os_string().into_string().map_err(|p| format!("the name of {} can't be read", p.to_string_lossy()))).collect()
 }
 
+/// Which of the files that are asked about are new, different or gone since this state of the project, each with git's name for its old text. None if git can't
+/// say it. The files are read and compared here: git may start a program that the project names, and it can be told to overlook a change.
+pub fn changed(root: &Path, since: &str, about: &dyn Fn(&str) -> bool) -> Option<BTreeMap<String, Option<String>>> {
+    let tree = String::from_utf8(git(root, &["rev-parse", "--verify", "--quiet", "--end-of-options", &format!("{since}^{{tree}}")])?).ok()?;
+    let list = String::from_utf8(git(root, &["ls-tree", "-r", "-z", tree.trim()])?).ok()?;
+    let mut old: BTreeMap<String, String> = list.split('\0').filter_map(|line| line.split_once('\t')).filter_map(|(about, name)| Some((name.into(), about.split(' ').nth(2)?.into()))).collect();
+    old.retain(|name, _| about(name));
+    let new: Vec<String> = files(root).ok()?.into_iter().filter(|name| about(name) && !old.contains_key(name)).collect();
+    let mut out: BTreeMap<String, Option<String>> = old.into_iter().filter(|(name, id)| !same(root, name, id)).map(|(name, id)| (name, Some(id))).collect();
+    out.extend(new.into_iter().map(|name| (name, None)));
+    Some(out)
+}
+
+/// Is this file still what git kept under this name?
+fn same(root: &Path, name: &str, id: &str) -> bool {
+    let path = root.join(name);
+    let bytes = match path.symlink_metadata() {
+        Ok(m) if m.is_symlink() => fs::read_link(&path).ok().map(|to| to.to_string_lossy().into_owned().into_bytes()),
+        Ok(m) if m.is_file() => fs::read(&path).ok(),
+        // A project in the project has no text of its own.
+        Ok(_) => return true,
+        Err(_) => None,
+    };
+    let Some(bytes) = bytes else { return false };
+    let hex = |algorithm, parts: &[&[u8]]| -> String { ring::digest::digest(algorithm, &parts.concat()).as_ref().iter().map(|b| format!("{b:02x}")).collect() };
+    let of = |b: &[u8]| hex(if id.len() == 64 { &ring::digest::SHA256 } else { &ring::digest::SHA1_FOR_LEGACY_USE_ONLY }, &[format!("blob {}\0", b.len()).as_bytes(), b]) == id;
+    // git may write lines with another end than it keeps, and it keeps a file of Git LFS as a note with the file's sum.
+    let lines = || bytes.windows(2).any(|two| two == b"\r\n") && of(&String::from_utf8_lossy(&bytes).replace("\r\n", "\n").into_bytes());
+    let note = || before(root, id).is_some_and(|note| note.starts_with("version https://git-lfs") && note.contains(&format!("oid sha256:{}\n", hex(&ring::digest::SHA256, &[&bytes]))));
+    of(&bytes) || lines() || note()
+}
+
+/// Where this state of the project and the one that is here went apart. What came in there later isn't part of the change here.
+pub fn apart(root: &Path, since: &str) -> Option<String> {
+    let whole = |state: &str| Some(String::from_utf8(git(root, &["rev-parse", "--verify", "--quiet", "--end-of-options", &format!("{state}^{{commit}}")])?).ok()?.trim().to_string());
+    Some(String::from_utf8(git(root, &["merge-base", &whole(since)?, &whole("HEAD")?])?).ok()?.trim().to_string())
+}
+
+/// What a file with this name held in that state of the project.
+pub fn held(root: &Path, state: &str, name: &str) -> Option<String> {
+    git(root, &["show", "--no-textconv", &format!("{state}:./{name}")]).map(|b| String::from_utf8_lossy(&b).into_owned())
+}
+
+/// What a file held in that state of the project.
+pub fn before(root: &Path, id: &str) -> Option<String> {
+    git(root, &["cat-file", "blob", id]).map(|b| readings(&b))
+}
+
 /// The project's own settings of git can name a program that git starts. gal runs outside the agent's sandbox, so it doesn't let git start one.
-fn by_git(root: &Path) -> Option<Vec<PathBuf>> {
+fn git(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
     let mut git = Command::new("git");
-    git.args(["-c", "core.fsmonitor=false", "ls-files", "-z", "--cached", "--others", "--exclude-standard"]).current_dir(root).stdin(Stdio::null()).stderr(Stdio::null());
+    git.args(["-c", "core.fsmonitor=false"]).args(args).current_dir(root).stdin(Stdio::null()).stderr(Stdio::null());
     for (name, _) in std::env::vars_os().filter(|(name, _)| name.to_string_lossy().starts_with("GIT_")) {
         git.env_remove(name);
     }
-    let out = git.output().ok().filter(|o| o.status.success())?;
-    Some(out.stdout.split(|b| *b == 0).filter(|name| !name.is_empty()).map(path).collect())
+    git.output().ok().filter(|o| o.status.success()).map(|o| o.stdout)
+}
+
+fn names(root: &Path, args: &[&str]) -> Option<Vec<PathBuf>> {
+    Some(git(root, args)?.split(|b| *b == 0).filter(|name| !name.is_empty()).map(path).collect())
+}
+
+fn by_git(root: &Path) -> Option<Vec<PathBuf>> {
+    names(root, &["ls-files", "-z", "--cached", "--others", "--exclude-standard"])
 }
 
 #[cfg(unix)]

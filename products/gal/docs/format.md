@@ -103,6 +103,23 @@ In [our test](https://github.com/gal-run/gal/blob/main/research/agent-configurat
 
 Claude Code, Codex and Gemini CLI have such a moment. OpenCode doesn't, and `gal apply` tells you.
 
+## When no pattern can say it
+
+Some things that you want no program can see: whether a text is easy to read, whether a comment says why. Then let another agent look:
+
+```toml
+[[control]]
+on = { effect = "finish", target = "docs/*" }
+decide = { judge = "Somebody who has never programmed can understand it." }
+```
+
+Write a sentence that is true of good work. Claude Code or Codex, whichever you work with, looks at the work with your own sign-in, and without tools. At the end it sees only the files that are new or changed since the last commit, all of them at once. If the sentence isn't true, your agent hears where and why, and goes on.
+
+- **It can only refuse.** Its yes is no permission, and every other rule still counts. When it can't be asked, or the work is longer than 100,000 letters, that is a refusal too.
+- **The same work gets the same answer**, so an agent can't ask again until it hears yes.
+- **It can miss something.** The agent that is judged writes what the judge reads. So where a pattern or a program can say it, use that: it is faster, it costs nothing, and nobody can talk it round.
+- **It takes some seconds and costs a little each time.** Prefer `finish` to `write`, where it would look at each single change.
+
 ## Who decided, and until when
 
 A rule that refuses, asks or allows is somebody's decision. Write down whose it is, and when it ends:

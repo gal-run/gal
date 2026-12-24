@@ -132,6 +132,11 @@ impl Item {
         self.on.as_ref().is_some_and(|on| on.get("effect").is_some_and(|e| e == FINISH))
     }
 
+    /// The sentence that another agent looks at, if one decides here.
+    pub fn is_judged(&self) -> Option<&str> {
+        judged(self.then.get("decide")?)
+    }
+
     /// Does a program decide?
     pub fn is_by_a_program(&self) -> bool {
         self.is("decide") && self.word().is_some_and(|(_, value)| names_a_program(value))
@@ -320,7 +325,7 @@ fn split(one: Map<String, Value>) -> Result<Item, String> {
             "perform" | "program" => needs(value.is_string(), "the name of a program is a text"),
             "set" => needs(value.is_object(), "set needs braces, such as { effort = \"high\" }"),
             "replace" => needs(is_pair(&value) || value.is_string() || names_a_program(&value), "replace needs two texts: [\"find\", \"with\"]"),
-            "decide" => needs(value.as_str().and_then(Decision::read).is_some() || names_a_program(&value), "decide needs allow, ask or deny"),
+            "decide" => needs(value.as_str().and_then(Decision::read).is_some() || names_a_program(&value) || judged(&value).is_some(), "decide needs allow, ask or deny"),
             _ => Ok(()),
         };
         fits?;
@@ -348,7 +353,18 @@ pub type Known<'a> = (&'a Item, &'a State);
 
 /// The value itself, or what its program makes of the facts.
 fn value(given: &Value, programs: Programs, event: Option<&Event>) -> Option<Value> {
-    if names_a_program(given) { programs(given["program"].as_str()?, event) } else { Some(given.clone()) }
+    match judged(given) {
+        Some(what) => programs(&format!("{JUDGE}{what}"), event),
+        None if names_a_program(given) => programs(given["program"].as_str()?, event),
+        None => Some(given.clone()),
+    }
+}
+
+/// `{ judge = "SENTENCE" }`: another agent says whether the sentence is true of the action. It stands for a program with this name, which no program can have.
+pub const JUDGE: &str = "judge: ";
+
+pub fn judged(value: &Value) -> Option<&str> {
+    value.as_object().filter(|v| v.len() == 1)?.get("judge")?.as_str().filter(|what| !what.trim().is_empty())
 }
 
 /// `{ program = "NAME" }`: a value that a program works out.

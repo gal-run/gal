@@ -2,6 +2,16 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## Unreleased
+
+### Added
+
+- **Ready programs** for Linux and for a Mac, and [one line that installs them](docs/start.md#install). The script knows the sum of each. Whoever builds them from the same code gets the same bytes.
+- **`gal suggest`** reads the lines that you wrote for your agents and proposes rules for those that can hold. Each proposal is tried before you see it, on actions that it must refuse and on some that are fine. Nothing changes until you take one ([how](docs/suggest.md)). It rests on [E007](../../research/agent-configuration/E007-from-configuration-to-enforcement/README.md) and [H001](../../research/agent-configuration/H001-recursive-harness-improvement/README.md).
+- **`gal check`** asks the same rules about a change, before it is merged, whoever made it ([how](docs/check.md)). It rests on the paper on enforcement, Theorem 4.
+- **`judge`**: another agent looks at the work, for what no pattern can say ([the format](docs/format.md#when-no-pattern-can-say-it)). It can only refuse more. It rests on the paper on enforcement, Theorems 16 to 18.
+- **At the end, an agent also hears what holds already**, beside everything that is still wrong.
+
 ## [0.3.2](https://github.com/gal-run/gal/releases/tag/v0.3.2) - 2026-12-24
 
 ### Changed
