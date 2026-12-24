@@ -6,9 +6,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"log"
 	"net/http"
 	"net/url"
+	"os"
 	"syscall"
 	"time"
 
@@ -26,7 +28,8 @@ func (a accounts) keepers() []keeper {
 	return []keeper{{"repositories", a.repositories}, {"configurations", a.configurations}, {"enforcements", a.enforcements}, {"governance", a.governance}}
 }
 
-// all asks one of them for everything of a team, or to delete it. There is no answer if the service isn't part of this installation.
+// all asks one of them for everything of a team, or to delete it. There is no answer if the service isn't part of this installation: nobody has said where it is,
+// nothing listens where it usually does, and it has never kept anything beside this service. If it is only down now, that is a failure.
 func (a accounts) all(ctx context.Context, method string, of keeper, team string) (io.ReadCloser, error) {
 	r, err := http.NewRequestWithContext(ctx, method, of.at.JoinPath("/v1/everything").String(), nil)
 	if err != nil {
@@ -35,8 +38,10 @@ func (a accounts) all(ctx context.Context, method string, of keeper, team string
 	r.Header.Set("Authorization", "Bearer "+a.token)
 	r.Header.Set(api.Team, team)
 	answer, err := http.DefaultClient.Do(r)
-	if of.name == "repositories" && !a.hasRepositories && errors.Is(err, syscall.ECONNREFUSED) {
-		return nil, nil
+	if of.name == "repositories" && a.mayLack != "" && errors.Is(err, syscall.ECONNREFUSED) {
+		if _, never := os.Stat(a.mayLack); errors.Is(never, fs.ErrNotExist) {
+			return nil, nil
+		}
 	}
 	if err != nil {
 		return nil, err
@@ -48,9 +53,12 @@ func (a accounts) all(ctx context.Context, method string, of keeper, team string
 	return answer.Body, nil
 }
 
-// everything is all that is kept for the team, in one file. Whoever is in the team sees it on the pages anyway. It doesn't matter whether the team may use
-// anything now: what is theirs stays theirs.
+// everything is all that is kept for the team, in one file. It is for an owner: the list of its repositories has names that the pages show to nobody. It doesn't
+// matter whether the team may use anything now: what is theirs stays theirs.
 func (a accounts) everything(w http.ResponseWriter, r *http.Request, _ string, session Session) {
+	if !owns(w, session) {
+		return
+	}
 	ctx, stop := context.WithTimeout(r.Context(), time.Minute)
 	defer stop()
 	keys, err := a.people.Keys(session.Team)

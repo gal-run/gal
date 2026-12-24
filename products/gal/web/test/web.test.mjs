@@ -533,10 +533,11 @@ test('a team that nobody has let in sees why, takes its own along, and can delet
   assert.ok(!JSON.stringify(all).includes(key))
   assert.equal((await fetch(`${web_}/auth/everything`)).status, 401)
 
-  // Who only works there can take it along. An owner can delete it, with the name of the team.
+  // Who only works there can do neither. An owner deletes it with the name of the team.
   github.is('noa')
   const noa = browser()
-  assert.match((await noa.go(`${web_}/auth/github?redirect=/team`)).html, /Only an owner of Nordwind can delete it/)
+  assert.match((await noa.go(`${web_}/auth/github?redirect=/team`)).html, /Only an owner of Nordwind can take everything along or delete it/)
+  assert.equal((await fetch(`${web_}/auth/everything`, { headers: { cookie: Object.entries(noa.jar).map(([name, value]) => `${name}=${value}`).join('; ') } })).status, 403)
   assert.match((await dana.press(`${web_}/team`, 'Delete everything', { name: 'nordwind' })).html, /write the name of the team, Nordwind, to delete/)
   assert.match((await dana.press(`${web_}/team`, 'Delete everything', { name: 'Nordwind' })).html, /Everything that Nordwind had here is deleted\./)
   writeFileSync(list, 'o42\n')

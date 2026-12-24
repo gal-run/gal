@@ -17,6 +17,7 @@ import (
 	"net/http/httputil"
 	"net/url"
 	"os"
+	"path/filepath"
 	"slices"
 	"strconv"
 	"strings"
@@ -62,9 +63,9 @@ type accounts struct {
 	configurations, enforcements, governance, compliance, repositories *url.URL
 	// token is the word between this service and the other three.
 	token string
-	// hasRepositories is false if nobody has said where the repositories service is. Then it may not be there at all.
-	hasRepositories bool
-	lanes           *lanes
+	// mayLack is the folder of the repositories service, if nobody has said where that service is. Then it may not be there at all.
+	mayLack string
+	lanes   *lanes
 }
 
 // named is the name of a cookie in the browser. With HTTPS it says that only this address may set it, so a cookie of the same name from another address of the
@@ -454,7 +455,10 @@ func settings(env func(string) string) (a accounts, address, folder string, err 
 	if err != nil {
 		return a, "", "", errors.New("GITHUB_URL: " + err.Error())
 	}
-	a.web, a.token, a.hasRepositories, a.lanes = web.String(), token, env("GAL_REPOSITORIES_URL") != "", &lanes{}
+	a.web, a.token, a.lanes = web.String(), token, &lanes{}
+	if env("GAL_REPOSITORIES_URL") == "" {
+		a.mayLack = filepath.Join(filepath.Dir(folder), "repositories")
+	}
 	a.github = GitHub{github.Site{Address: site.String(), Client: &http.Client{Timeout: 5 * time.Second}}, env("GITHUB_CLIENT_ID"), env("GITHUB_CLIENT_SECRET"), a.web + "/auth/github/callback"}
 	a.invited = api.Guests(env)
 	sessions, err := api.Open(api.Folder(folder).Path("sessions"))

@@ -88,7 +88,7 @@ If somebody else could have the key, take it away on the same page. It stops at 
 
 ## Take everything along, or delete it
 
-On the Team page, everybody in a team can download all that it has here, as one file. An owner can delete it all: they write the name of the team, and then projects, computers, rules, the record of who decided and the keys are gone. Your GitHub App is taken away from that organization too, so nothing comes back.
+On the Team page, an owner can download all that the team has here, as one file, and can delete it all: they write the name of the team, and then projects, computers, rules, the record of who decided and the keys are gone. Your GitHub App is taken away from that organization too, so nothing comes back.
 
 Both also work for a team that can't use this any more. Copies that you make of the folder yourself keep what was in them.
 

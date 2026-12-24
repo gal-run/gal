@@ -113,7 +113,7 @@ func start(t *testing.T, invited api.Invited) here {
 	a := accounts{
 		github:  GitHub{github.Site{Address: site.URL, Client: site.Client()}, "app", "the secret", webApp + "/auth/github/callback"},
 		people:  People{api.Folder(folder.Path("sessions")), api.Folder(folder.Path("keys")), 8 * time.Hour, func() time.Time { return now }, &sync.Mutex{}},
-		invited: invited, web: webApp, token: "between us", hasRepositories: true, lanes: &lanes{},
+		invited: invited, web: webApp, token: "between us", lanes: &lanes{},
 	}
 	a.configurations, a.enforcements, a.governance, a.compliance, a.repositories = behind(t), behind(t), behind(t), behind(t), behind(t)
 	handler, err := newHandler(a)
@@ -625,15 +625,17 @@ func TestATeamTakesEverythingAlongAndLeaves(t *testing.T) {
 		t.Errorf("%d %s", w.Code, w.Body)
 	}
 	take()
-	// Only an owner deletes, and only with the name of the team.
+	// Only an owner takes it along or deletes it, and only with the name of the team.
 	for _, body := range []string{"", "{}", `{"name":"acme"}`, `{"name":"Shop"}`} {
 		if w := h.ask("DELETE", "/auth/everything", body, cookies); w.Code != 400 {
 			t.Errorf("%q: %d", body, w.Code)
 		}
 	}
 	h.ask("POST", "/auth/team", `{"team":"o43"}`, cookies)
-	if w := h.ask("DELETE", "/auth/everything", `{"name":"Shop"}`, cookies); w.Code != 403 || len(take()) != 0 {
-		t.Errorf("a member: %d", w.Code)
+	for _, method := range []string{"GET", "DELETE"} {
+		if w := h.ask(method, "/auth/everything", `{"name":"Shop"}`, cookies); w.Code != 403 || len(take()) != 0 {
+			t.Errorf("a member: %s %d", method, w.Code)
+		}
 	}
 	h.ask("POST", "/auth/team", `{"team":"o42"}`, cookies)
 	// If one doesn't answer, nobody hears that all is gone.
@@ -682,15 +684,16 @@ func TestATeamTakesEverythingAlongAndLeaves(t *testing.T) {
 	if code := <-first; code != 401 {
 		t.Errorf("it came in with a key that was gone: %d", code)
 	}
-	// Without the service that reads at GitHub, there is nothing of it to delete. A service that should be there and isn't stops it.
+	// Without the service that reads at GitHub, there is nothing of it to delete. If it should be there, or was there once, that it doesn't answer stops it.
 	gone := httptest.NewServer(nil)
 	h.a.repositories, _ = url.Parse(gone.URL)
 	gone.Close()
-	for has, want := range map[bool]int{true: 502, false: 204} {
-		h.a.hasRepositories = has
+	was := t.TempDir()
+	for folder, want := range map[string]int{"": 502, was: 502, filepath.Join(was, "never"): 204} {
+		h.a.mayLack = folder
 		h.handler, _ = newHandler(h.a)
 		if w := h.ask("DELETE", "/auth/everything", `{"name":"Acme"}`, cookies); w.Code != want {
-			t.Errorf("%v: %d", has, w.Code)
+			t.Errorf("%q: %d", folder, w.Code)
 		}
 	}
 }

@@ -47,11 +47,11 @@ export default async function TeamPage({ searchParams }: { searchParams: Promise
     </section>}
     <section>
       <h2>Take everything along</h2>
-      <p>One file with all that {team.name} has here: projects, rules, who decided what, and the names of the keys. <a href="/auth/everything" download>Download it</a></p>
       {owner ? <>
+        <p>One file with all that {team.name} has here: projects, rules, who decided what, and the names of the keys. <a href="/auth/everything" download>Download it</a></p>
         <p>Deleting takes the same away, for everybody in {team.name}. The keys stop at once, and the app at GitHub no longer sees your repositories. Nothing on your own computers changes.</p>
         <Leave name={team.name} />
-      </> : <p className="muted">Only an owner of {team.name} can delete it.</p>}
+      </> : <p className="muted">Only an owner of {team.name} can take everything along or delete it.</p>}
     </section>
   </>
 }

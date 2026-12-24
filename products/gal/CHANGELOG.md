@@ -15,7 +15,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **`gal ask` asks only when there is something new to hear.** The agent answers with all steps at once and is asked again when one of them goes wrong. If you name no file, the parts of your project that you are likely to mean go along ([how](docs/ask.md#when-it-asks-again)). It rests on parts 8 to 10 of question 031.
 - **`gal join --everyone`**: an administrator gives a company's rules to everyone on a computer, in the place that each agent's maker has for that ([how](docs/company.md#for-everyone-on-a-computer)). It rests on question 014.
 - **`gal try --company`** breaks the rules of a company on purpose too, also those about the home folder.
-- **Take everything along, or delete it:** on the Team page, a team downloads all that it has as one file, and an owner deletes it all ([how](docs/team.md#take-everything-along-or-delete-it)).
+- **Take everything along, or delete it:** on the Team page, an owner downloads all that the team has as one file, or deletes it all ([how](docs/team.md#take-everything-along-or-delete-it)).
 - **`GAL_TEAMS_FILE`** lets another program of yours decide which teams may use the web app.
 - **`gal send --keep`** keeps your team's page up to date while your agents work.
 - **`gal suggest --from`** reads the decisions of [your risk register](docs/register.md) and turns them into rules that keep their number, owner and last day. A new service, the **compliance API**, says for each number whether it holds, as assessment results in OSCAL, and can bring that to CISO Assistant. It rests on the paper on governance, chapters 13 to 16.
