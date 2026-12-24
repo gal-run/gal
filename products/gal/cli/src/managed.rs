@@ -1,9 +1,9 @@
-//! What a company, or in Gemini CLI a person, switched off on this computer. Then the agent leaves out a project's rules or programs, and says nothing about it (question 026).
+//! What a company, a person or the project itself switched off for an agent on this computer. Then the agent leaves out a project's rules or programs, and says nothing about it (question 026).
 
-use crate::agent::{Agent, GEMINI};
+use crate::agent::{Agent, CLAUDE, GEMINI};
 use serde_json::Value;
 use std::fs;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 
 /// What an agent leaves out of a project's own settings.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
@@ -59,21 +59,37 @@ pub fn sends_elsewhere(agent: Agent) -> bool {
     all.iter().filter_map(|f| fs::read_to_string(f).ok()).any(|text| words.iter().any(|w| text.contains(w)))
 }
 
-pub fn ignores(agent: Agent) -> Ignores {
+/// Where an agent reads whether its programs are switched off, in the home folder and in a project. Whoever writes one of these takes away what `gal follow` does.
+pub fn switches(agent: Agent) -> &'static [&'static str] {
+    match agent {
+        Agent::Claude => &[CLAUDE, ".claude/settings.local.json"],
+        Agent::Codex => &[".codex/config.toml"],
+        Agent::Gemini => &[GEMINI],
+        Agent::OpenCode => &[],
+    }
+}
+
+/// What the agent leaves out when it starts in this folder.
+pub fn ignores(agent: Agent, root: &Path) -> Ignores {
     let folder = folder(agent);
-    if agent == Agent::Codex {
-        let on = fs::read_to_string(folder.join("requirements.toml")).ok().and_then(|t| t.parse::<toml_edit::DocumentMut>().ok());
-        return Ignores { rules: false, hooks: on.is_some_and(|t| t.get("allow_managed_hooks_only").and_then(|v| v.as_bool()) == Some(true)) };
+    let theirs = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([root.into()]).flat_map(|f| switches(agent).iter().map(move |s| f.join(s)));
+    let json = |all: Vec<PathBuf>| -> Vec<Value> { all.into_iter().filter_map(|f| serde_json::from_str(&fs::read_to_string(f).ok()?).ok()).collect() };
+    let toml = |f: PathBuf| fs::read_to_string(f).ok()?.parse::<toml::Table>().ok();
+    match agent {
+        Agent::OpenCode => Ignores::default(),
+        Agent::Codex => {
+            let only_theirs = toml(folder.join("requirements.toml")).is_some_and(|t| t.get("allow_managed_hooks_only").and_then(|v| v.as_bool()) == Some(true));
+            let off = |t: toml::Table| t.get("features").and_then(|f| f.get("hooks")).and_then(|v| v.as_bool()) == Some(false);
+            Ignores { rules: false, hooks: only_theirs || theirs.filter_map(toml).any(off) }
+        }
+        Agent::Gemini => {
+            let off = |v: &Value| v["hooksConfig"]["enabled"] == false || v["hooksConfig"]["disabled"].to_string().contains("gal follow");
+            Ignores { rules: false, hooks: json(theirs.chain([folder.join("settings.json")]).collect()).iter().any(off) }
+        }
+        Agent::Claude => {
+            let (company, theirs) = (json(files()), json(theirs.collect()));
+            let on = |key: &str| company.iter().any(|v| v[key] == true);
+            Ignores { rules: on("allowManagedPermissionRulesOnly"), hooks: on("allowManagedHooksOnly") || company.iter().chain(&theirs).any(|v| v["disableAllHooks"] == true) }
+        }
     }
-    if agent == Agent::Gemini {
-        let own = std::env::var_os("HOME").map(|home| PathBuf::from(home).join(GEMINI));
-        let off = |f: PathBuf| fs::read_to_string(f).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()).is_some_and(|v| v["hooksConfig"]["enabled"] == false || v["hooksConfig"]["disabled"].to_string().contains("gal follow"));
-        return Ignores { rules: false, hooks: [Some(folder.join("settings.json")), own].into_iter().flatten().any(off) };
-    }
-    if agent == Agent::OpenCode {
-        return Ignores::default();
-    }
-    let all: Vec<Value> = files().into_iter().filter_map(|f| serde_json::from_str(&fs::read_to_string(f).ok()?).ok()).collect();
-    let on = |key: &str| all.iter().any(|v| v[key] == true);
-    Ignores { rules: on("allowManagedPermissionRulesOnly"), hooks: on("allowManagedHooksOnly") || on("disableAllHooks") }
 }

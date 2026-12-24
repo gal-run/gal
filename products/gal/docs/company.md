@@ -32,7 +32,7 @@ Put it where your computers can read it: on a web server, or in a repository. It
 
 ## What such rules can say
 
-They can **refuse, ask and tell** ([`deny`, `ask` and `say`](format.md)), also with `after`, with `events` and [at the end of the work](format.md#check-the-work-at-the-end). `~/` is the person's home folder, and every other place is one in the project.
+They can **refuse, ask and tell** ([`deny`, `ask` and `say`](format.md)), also with `after`, with `events` and [at the end of the work](format.md#check-the-work-at-the-end). `~/` is the person's home folder, and every other place is one in the project. A project in the home folder has both names, and a rule holds for both.
 
 They can't allow anything. So joining never makes a project looser, and nobody has to check that first. They also can't name a program or change a setting, because only the rules are sent. `gal sign` says so when one of them does.
 
@@ -58,6 +58,6 @@ In Codex, type `/hooks` once and trust it.
 
 If your server doesn't answer, nothing changes: the rules on the computer count until their last day.
 
-Before a command of an agent changes these files, `gal` asks. [A script can hide such a change](limits.md), as with every rule. A person can take the rules out: they lie in their own home folder, and the web app shows it when a computer stops sending. What nobody on a computer should be able to change needs the settings that the agents' makers have for administrators.
+Before an agent changes these files, `gal` asks, also where a link leads to them. It asks too before an agent writes a file that can switch programs off, such as the project's `.claude/settings.json`, because then nobody asks for the rules. `gal join` and `gal send` say when somebody did that. [A script can hide such a change](limits.md), as with every rule. A person can take the rules out: they lie in their own home folder, and the web app shows it when a computer stops sending. What nobody on a computer should be able to change needs the settings that the agents' makers have for administrators.
 
 It rests on question [014](https://github.com/gal-run/gal/blob/main/research/agent-configuration/014-how-does-it-reach-everyone/README.md) and on Theorems 11 and 12 of the paper on governance.

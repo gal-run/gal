@@ -495,8 +495,8 @@ impl Plan {
         };
         changes.extend(before.files.iter().filter(ours).filter(|p| !wrote.files.contains(*p)).map(|p| Change::Remove(p.clone())));
         let recorded = before == wrote;
-        // What a company switched off on this computer doesn't arrive here. The files stay the same, because the others in the project get them too.
-        let ignores = managed::ignores(agent);
+        // What somebody switched off on this computer doesn't arrive here. The files stay the same, because the others in the project get them too.
+        let ignores = managed::ignores(agent, root);
         let carried = !wrote.follows.is_empty() && !ignores.hooks;
         for way in &mut ways {
             match way {

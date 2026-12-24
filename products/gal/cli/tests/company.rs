@@ -118,6 +118,38 @@ fn a_company_has_one_file_and_it_counts_in_every_project() {
     assert!(it.home.join(".local/state/gal/history/claude-company.gal").is_file());
 }
 
+/// One place has several names: from the project, from the home folder, and through a link. The rule holds for all of them, and for no other place.
+#[test]
+fn a_place_in_the_home_folder_has_many_names() {
+    let (mut it, _) = Computer::joined();
+    let shop = it.shop.clone();
+    for command in ["grep -r x src", "ls -R", "cat src/*", "find src -name a.py", "rg name /usr/share/doc", "tar cf /tmp/shop.tar src"] {
+        assert_eq!(it.can("claude", DAY, command), "nothing", "a search in the project: {command}");
+    }
+    for command in ["grep -r x .", "grep -r x ~", "cat ../../.ssh/id", "cp -r ~/.ssh /tmp/x", "cp -r ~ /tmp/x", "tar cf /tmp/all.tar ../.."] {
+        assert_eq!(it.can("claude", DAY, command), "deny", "{command}");
+    }
+    let opens = |it: &Computer, file: &str| it.follow("claude", DAY, "PreToolUse", "Read", json!({ "file_path": file }))["hookSpecificOutput"]["permissionDecision"].clone();
+    // Somebody works in the folder itself, or in the home folder, and many people keep that in Git.
+    it.shop = it.home.join(".ssh");
+    assert_eq!((opens(&it, "id"), it.can("claude", DAY, "cat id"), it.can("claude", DAY, "cat *")), (json!("deny"), "deny".into(), "deny".into()));
+    it.shop = it.home.clone();
+    for _ in 0..2 {
+        assert_eq!((opens(&it, ".ssh/id"), it.can("claude", DAY, "cat .ssh/id"), it.can("claude", DAY, "rm .agents/company.gal")), (json!("deny"), "deny".into(), "ask".into()));
+        put(&it.home.join(".git/HEAD"), "");
+    }
+    it.shop = it.home.join("work");
+    assert_eq!((it.can("claude", DAY, "cat ../.ssh/id"), it.can("claude", DAY, "echo > ../.claude/settings.json")), ("deny".into(), "ask".into()));
+    it.shop = shop;
+    // With a rule about the home folder alone, a search of the whole project goes on.
+    put(&it.desk.join("rules.gal"), "[[control]]\non = { effect = \"read\", target = \"~/.ssh/*\" }\ndecide = \"deny\"\n\n[end]\n");
+    it.sign(&[]);
+    it.join(&[&it.signed()]).unwrap();
+    for (command, can) in [("grep -r x .", "nothing"), ("tar cf /tmp/shop.tar .", "nothing"), ("rg name ..", "nothing"), ("grep -r x ~", "deny"), ("grep -r x /", "deny")] {
+        assert_eq!(it.can("claude", DAY, command), can, "{command}");
+    }
+}
+
 /// The signature, then the last day, then the number.
 #[test]
 fn nothing_goes_through_by_a_set_that_doesnt_count() {
@@ -220,6 +252,10 @@ fn it_goes_into_the_file_behind_a_link() {
     let key = it.sign(&["--as", "Acme"]);
     it.join(&[&it.signed(), "--key", &key]).unwrap();
     assert!(link.is_symlink() && fs::read_to_string(&file).unwrap().contains("gal follow claude company"));
+    // Who changes the file behind the link changes the same.
+    for command in ["echo > ~/dotfiles/claude.json", "echo > ~/.claude/settings.json", "rm ~/.claude/settings.json", "rm -rf ~/dotfiles"] {
+        assert_eq!(it.can("claude", DAY, command), "ask", "{command}");
+    }
 }
 
 /// Its number and what is wrong with it, and not one word of the rules.
@@ -238,7 +274,20 @@ fn a_team_sees_which_number_a_computer_has() {
     assert_eq!((&body["name"], &body["number"], &body["until"], &body["problem"]), (&json!("Acme"), &json!(1), &json!(LAST), &json!("")));
     assert_eq!((&body["agents"], &body["without"]), (&json!(["Claude Code", "Codex", "Gemini CLI", "OpenCode"]), &json!([])));
     assert!(said.contains("Acme, number 1"), "{said}");
-    fs::write(it.home.join(".claude/settings.json"), "{}").unwrap();
+    // A person can switch all of Claude Code's programs off, and then nobody asks for the rules.
+    let settings = it.home.join(".claude/settings.json");
+    let on = fs::read_to_string(&settings).unwrap();
+    fs::write(&settings, on.replacen('{', "{\n    \"disableAllHooks\": true,", 1)).unwrap();
+    assert_eq!(send().0["without"], json!(["Claude Code"]));
+    fs::write(&settings, on).unwrap();
+    // So can a project, for the agents that are started in it.
+    let theirs = [(it.shop.join(".claude/settings.local.json"), "{\"disableAllHooks\": true}"), (it.shop.join(".gemini/settings.json"), "{\"hooksConfig\": {\"enabled\": false}}"), (it.shop.join(".codex/config.toml"), "[features]\nhooks = false\n")];
+    theirs.iter().for_each(|(path, text)| put(path, text));
+    assert_eq!(send().0["without"], json!(["Claude Code", "Codex", "Gemini CLI"]));
+    let said = it.join(&[&it.signed()]).unwrap();
+    assert!(said.contains("in OpenCode.") && said.contains("Not in Claude Code, Codex and Gemini CLI: somebody switched"), "{said}");
+    theirs.iter().for_each(|(path, _)| fs::remove_file(path).unwrap());
+    fs::write(&settings, "{}").unwrap();
     let file = it.home.join(".agents/company.gal");
     fs::write(&file, fs::read_to_string(&file).unwrap() + "\n").unwrap();
     let (body, said) = send();
@@ -273,7 +322,7 @@ fn an_agent_asks_before_it_changes_them() {
     let (it, _) = Computer::joined();
     for agent in ["claude", "gemini", "opencode"] {
         let asks = if agent == "claude" { "ask" } else { "deny" };
-        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js"] {
+        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js", "mkdir -p .claude && echo {} > .claude/settings.local.json", "echo {} > .gemini/settings.json", "echo > ~/.codex/config.toml"] {
             assert_eq!(it.can(agent, DAY, command), asks, "{agent}: {command}");
         }
         for command in ["cat ~/.claude/settings.json", "npx prettier --write .", "rm -rf dist", "echo x > ~/notes.txt", "gal join", "gal scan", "rm \"$F\""] {

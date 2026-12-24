@@ -10,11 +10,13 @@ use crate::agent::{Agent, CLAUDE, GEMINI, PLUGIN_TEXT};
 use crate::apply::{self, count};
 use crate::follow::real;
 use crate::form::{self, is_date, names_a_program, today, Item};
+use crate::managed;
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
 use ring::rand::SystemRandom;
 use ring::signature::{Ed25519KeyPair, KeyPair, UnparsedPublicKey, ED25519};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
+use std::collections::BTreeSet;
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -47,7 +49,7 @@ const FILE: &str = ".agents/company.gal";
 const PIN: &str = ".agents/company.json";
 const OURS_IN_OPENCODE: &str = ".config/opencode/plugins/gal-company.js";
 /// Whoever changes these takes the rules off this computer.
-pub const OWN: [&str; 6] = [FILE, PIN, CLAUDE, ".codex/hooks.json", GEMINI, OURS_IN_OPENCODE];
+const OWN: [&str; 6] = [FILE, PIN, CLAUDE, ".codex/hooks.json", GEMINI, OURS_IN_OPENCODE];
 const HEAD: &str = "# gal set ";
 const SEAL: &str = "# signed ";
 /// No set of rules is as long as this.
@@ -210,10 +212,17 @@ fn fetch(from: &str, most: Duration) -> Result<String, String> {
     Ok(text)
 }
 
+/// The files that carry these rules, and those in which somebody can switch off the programs of an agent: for the person, and for a project.
+pub fn own(home: &Path, projects: &[&Path]) -> BTreeSet<PathBuf> {
+    let switches = || Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().copied());
+    let theirs = projects.iter().chain([&home]).flat_map(|f| switches().map(|path| f.join(path)));
+    OWN.iter().map(|path| home.join(path)).chain(theirs).collect()
+}
+
 /// The agent takes these rules off this computer only when a person says yes.
-pub fn guards() -> impl Iterator<Item = Item> {
+pub fn guards(files: BTreeSet<String>) -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    let files = OWN.iter().map(|path| json!({ "effect": "write", "target": format!("~/{path}") }));
+    let files = files.into_iter().map(|path| json!({ "effect": "write", "target": path }));
     files.chain([json!({ "effect": "run", "target": "*gal join *" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, until: None })
 }
 
@@ -361,7 +370,11 @@ fn join(home: &Path, from: &str, key: Option<String>) -> Result<String, String> 
     for item in &set.items {
         out += &format!("  {}\n", apply::label(item));
     }
-    out += &format!("\nThey count in every project, in {}.\n", names(&agents));
+    let (on, off) = asked(home);
+    out += &format!("\nThey count in every project, in {}.\n", names(&on));
+    if !off.is_empty() {
+        out += &format!("Not in {}: somebody switched its programs off in its settings, with disableAllHooks, hooksConfig or features.hooks.\n", names(&off));
+    }
     if agents.contains(&Agent::Codex) {
         out += "Codex waits until you trust it: type /hooks in Codex. Once is enough, also when the rules change.\n";
     }
@@ -390,7 +403,8 @@ fn leave(home: &Path) -> Result<String, String> {
 
 /// The agents here that ask for the company's rules before each action, and those that don't.
 fn asked(home: &Path) -> (Vec<Agent>, Vec<Agent>) {
-    let on: Vec<Agent> = Agent::ALL.into_iter().filter(|a| settings(home, *a, true).is_ok_and(|c| c.is_none())).collect();
+    let here = std::env::current_dir().unwrap_or_default();
+    let on: Vec<Agent> = Agent::ALL.into_iter().filter(|a| settings(home, *a, true).is_ok_and(|c| c.is_none()) && !managed::ignores(*a, &here).hooks).collect();
     let off = agents(home).into_iter().filter(|a| !on.contains(a)).collect();
     (on, off)
 }
@@ -414,7 +428,7 @@ fn status(home: &Path) -> Result<String, String> {
     let (on, off) = asked(home);
     let mut out = format!("This computer follows the rules of {}: number {}, until {}, in {}.\n", set.name, set.number, set.until, names(&on));
     if !off.is_empty() {
-        out += &format!("Not in {}. Run gal join again.\n", names(&off));
+        out += &format!("Not in {}. Run gal join ADDRESS again. It says so if somebody switched its programs off.\n", names(&off));
     }
     Ok(out)
 }

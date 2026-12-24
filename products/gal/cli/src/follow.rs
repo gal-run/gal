@@ -150,7 +150,7 @@ impl<'a> Moment<'a> {
         let (items, before) = form::whole(&text).map_err(|why| format!("{}: {why}", form::FILE))?;
         let mut items = form::in_force(items);
         // What the agent's own settings say already isn't said twice. After a change of the file that nobody applied, everything counts here.
-        let ignored = managed::ignores(agent).rules;
+        let ignored = managed::ignores(agent, &root).rules;
         if let Some(mine) = Record::read(&root)?.followed(agent, &text) {
             items = items.into_iter().enumerate().filter(|(n, item)| mine.contains(n) || ignored && item.is_control()).map(|(_, item)| item).collect();
         }
@@ -164,10 +164,12 @@ impl<'a> Moment<'a> {
     fn of_a_company(agent: Agent, call: &'a Value, set: company::Set) -> Result<Self, String> {
         let start = real(&started(agent, call)?);
         let root = start.ancestors().find(|f| f.join(form::FILE).is_file() || f.join(".git").exists()).unwrap_or(&start).to_path_buf();
-        let guards = company::guards().filter(|_| agent != Agent::Codex).collect();
         let (text, of) = (format!("{} {}", set.name, set.number), (set.name, format!("number {}", set.number)));
-        let it = Moment { agent, call, root, of, home: Some(company::home()?), items: form::in_force(set.items), guards, states: Vec::new(), before: Vec::new(), log: None, upto: 0 };
-        it.ready(&text, "-company")
+        let it = Moment { agent, call, root, of, home: Some(company::home()?), items: form::in_force(set.items), guards: Vec::new(), states: Vec::new(), before: Vec::new(), log: None, upto: 0 };
+        // The files themselves, also where a link in the home folder leads to them.
+        let own = company::own(it.home.as_deref().unwrap_or(&start), &[&start, &it.root]).iter().map(|path| it.seen(path)).collect();
+        let guards = company::guards(own).filter(|_| agent != Agent::Codex).collect();
+        Moment { guards, ..it }.ready(&text, "-company")
     }
 
     /// Reads what happened before, if a rule looks back.
@@ -472,7 +474,15 @@ impl<'a> Moment<'a> {
         for e in all.iter_mut().filter(|e| matches!(e.effect.as_deref(), Some("write" | "run"))) {
             e.text = held.map(String::from);
         }
-        Ok(all)
+        Ok(all.into_iter().flat_map(|e| self.from_home(&e).into_iter().chain([e])).collect())
+    }
+
+    /// A company's rule can name a place from the project or from the home folder. So a place in both has two names, and the one from the project comes last.
+    fn from_home(&self, event: &Event) -> Option<Event> {
+        let place = event.target.as_ref().filter(|t| !t.starts_with("~/") && !t.starts_with("../"))?;
+        let path = self.root.join(place);
+        let inside = path.strip_prefix(self.home.as_ref()?).ok().filter(|_| !matches!(event.effect.as_deref(), Some("run" | "connect")))?;
+        Some(Event { target: Some(format!("~/{}", inside.display())), part: true, ..event.clone() })
     }
 
     /// The single commands in a line, each after the files and addresses that it reads, changes and opens.
@@ -537,10 +547,15 @@ impl<'a> Moment<'a> {
         }
     }
 
+    /// The places that the guards are about.
+    fn own(&self) -> impl Iterator<Item = &str> {
+        self.guards.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("target")?.as_str())
+    }
+
     /// Does the command speak of gal's own files at all? Then what isn't clear in it can be one of them.
     fn speaks_of_own(&self) -> bool {
         let line = self.call["tool_input"]["command"].as_str().unwrap_or_default();
-        apply::OWN.iter().chain(&company::OWN).flat_map(|own| own.split('/')).any(|part| part.contains('.') && part != ".config" && line.contains(part))
+        self.own().flat_map(|own| own.split('/')).any(|part| part.contains('.') && part != ".config" && line.contains(part))
     }
 
     /// Does a variable hide which file of the project this word names?
@@ -562,10 +577,18 @@ impl<'a> Moment<'a> {
         if found.is_file() {
             return vec![Some(self.seen(path))];
         }
-        let folder = if self.root.starts_with(&found) { String::new() } else { self.seen(path) + "/" };
-        let guards = self.guards.iter().filter(|_| !folder.is_empty() || self.speaks_of_own() || self.home.as_ref().is_some_and(|h| h.starts_with(&found)));
+        // From here on a pattern goes on: none of it, if the folder holds all that such a pattern can name.
+        let from = |base: &Path, name: &str| if base.starts_with(&found) { Some(name.to_string()) } else { found.strip_prefix(base).ok().map(|f| format!("{name}{}/", f.display())) };
+        let folder = from(&self.root, "").unwrap_or_else(|| self.seen(path) + "/");
+        let at_home = self.home.as_ref().map_or(folder.clone(), |home| from(home, "~/").unwrap_or("../".into()));
+        // A command about the whole project, such as a formatter, isn't one about gal's own files in it.
+        let close = !folder.is_empty() || self.speaks_of_own() || self.home.as_ref().is_some_and(|home| found != self.root || home.starts_with(&found));
+        let guards = self.guards.iter().filter(|_| close);
         let named = self.items.iter().chain(guards).flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
-        let meets = |p: &String| p.starts_with(&folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]));
+        let meets = |p: &String| {
+            let folder = if p.starts_with("~/") { &at_home } else { &folder };
+            p.starts_with(folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]))
+        };
         let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));
         inside.chain((!folder.is_empty()).then(|| Some(format!("{folder}*")))).collect()
     }
@@ -591,9 +614,12 @@ impl<'a> Moment<'a> {
                 Ok(m) if m.is_dir() => format!("{}/*", self.seen(&path)),
                 Ok(_) => self.seen(&path),
                 Err(_) if (new || path.to_string_lossy().contains(SIGNS)) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
+                // The same line can make the folder first.
+                Err(_) if new && self.own().any(|own| own == self.seen(&path)) => self.seen(&path),
                 Err(_) => continue,
             };
-            if !found.starts_with("../") && !found.starts_with("/*") {
+            // A project's rules are about the project.
+            if (self.home.is_some() || !found.starts_with("../")) && !found.starts_with("/*") {
                 out.insert(found);
             }
         }
