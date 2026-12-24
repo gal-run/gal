@@ -130,7 +130,12 @@ const CHANGE_ALL: &[&str] = &["rm", "mv", "ln", "tee", "touch", "truncate", "shr
 const CHANGE_LAST: &[&str] = &["cp", "install", "rsync"];
 const GIT_CHANGES: &[&str] = &["checkout", "restore", "rm", "mv", "clean"];
 const GIT_FOLDERS: &[&str] = &["clone", "worktree", "submodule", "subtree"];
-const GH_FOLDERS: &[(&[&str], &[&str])] = &[(&["repo", "gist"], &["clone", "fork", "create", "new"]), (&["release", "run"], &["download"]), (&["codespace", "cs"], &["cp"]), (&["skill", "skills"], &["install", "update"])];
+/// What `gh` does without making a folder or putting files into one. Everything else counts as if it did, also words that aren't known here.
+const GH_PLAIN: &[(&str, &[&str])] = &[
+    ("api", &[]), ("auth", &[]), ("browse", &[]), ("cache", &[]), ("discussion", &[]), ("issue", &[]), ("label", &[]), ("org", &[]), ("pr", &[]), ("project", &[]), ("ruleset", &[]), ("search", &[]), ("secret", &[]), ("status", &[]),
+    ("variable", &[]), ("workflow", &[]), ("gist", &["create", "delete", "edit", "list", "rename", "view"]), ("release", &["create", "delete", "edit", "list", "upload", "view"]), ("repo", &["archive", "delete", "edit", "list", "rename", "view"]),
+    ("run", &["cancel", "delete", "list", "rerun", "view", "watch"]), ("skill", &["list", "preview", "publish", "search"]),
+];
 const GIT_VALUES: &[&str] = &["-C", "-c", "--git-dir", "--work-tree", "--namespace", "--exec-path", "--attr-source", "--super-prefix", "--shallow-file"];
 const GIT_FLAGS: &[&str] = &[
     "-p", "-P", "--paginate", "--no-pager", "--bare", "--no-replace-objects", "--no-optional-locks", "--no-lazy-fetch", "--no-advice", "--literal-pathspecs", "--glob-pathspecs", "--noglob-pathspecs", "--icase-pathspecs", "-h", "--help", "-v", "--version",
@@ -415,37 +420,10 @@ impl Single {
         self.git().map_or("", |n| &self.words[n])
     }
 
-    /// Does it make a folder, or put files into one? Two words say what `gh` does, and options can stand before each, as in `gh release -D a download`. Which of
-    /// them take a word isn't known here. So a word after an option can be its value and can be one of the two, and any reading counts.
+    /// Can it make a folder, or put files into one? Only when it is written out that it does something else, it can't.
     fn gh_makes(&self) -> bool {
-        if self.head() != "gh" {
-            return false;
-        }
-        // Can the next word be the first of the two? Can it be the second, and what makes a folder then? And did the shell put words behind `-R`?
-        let (mut first, mut makes, mut hidden) = (true, Vec::new(), false);
-        for two in self.words.windows(2) {
-            let (before, word) = (two[0].as_str(), two[1].as_str());
-            let unknown = word.contains('$');
-            if ["-R", "--repo"].contains(&before) {
-                hidden |= unknown;
-                continue;
-            }
-            if is_option(word) {
-                continue;
-            }
-            if (first && unknown) || makes.iter().any(|m: &&[&str]| unknown || m.contains(&word)) {
-                return true;
-            }
-            let sure = !is_option(before) || before.contains('=');
-            if sure {
-                makes.clear();
-            }
-            if first {
-                makes.extend(GH_FOLDERS.iter().filter(|(group, _)| group.contains(&word)).map(|(_, m)| *m));
-            }
-            first &= !sure;
-        }
-        hidden && (first || !makes.is_empty())
+        let word = |n: usize| self.words.get(n).map_or("", String::as_str);
+        self.head() == "gh" && !GH_PLAIN.iter().any(|(first, then)| word(1) == *first && (then.is_empty() || then.contains(&word(2))))
     }
 
     /// Does it throw away what was changed in any file?
