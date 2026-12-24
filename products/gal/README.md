@@ -29,7 +29,7 @@ Does it arrive?                   Claude Code    Codex
 | `gal sign` | signs your rules for [all computers of a company](docs/company.md) |
 | `gal join` | follows the signed rules of your company on a computer |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [apply](docs/apply.md) · [try](docs/try.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [what it can't do](docs/limits.md)
 
 ## The parts
 
@@ -39,6 +39,7 @@ Does it arrive?                   Claude Code    Codex
 | [`services/configurations-api/`](services/configurations-api/) | what arrives, in every project of a team (Go) |
 | [`services/enforcements-api/`](services/enforcements-api/) | which rules hold, on every computer (Go) |
 | [`services/governance-api/`](services/governance-api/) | who decided each rule, until when, and what changed (Go) |
+| [`services/accounts-api/`](services/accounts-api/) | signs people in with GitHub, and gives each team only its own (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
 | [`docs/`](docs/) | how to use all of it |
 

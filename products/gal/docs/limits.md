@@ -9,6 +9,7 @@
 - **A try breaks a rule in the ways that it knows.** `gal try` opens a file with the agent's own tool, a command and a script, and calls a stand-in program. A rule that held can still be broken in another way. It doesn't try what a program of the project decides, or what a rule changes.
 - **An owner is a name in a file.** `gal` doesn't check that this person decided it. Whoever reviews a change of `.agents/rules.gal` does.
 - **`gal try` knows the project's rules, and not those of a company.** What `gal join` puts into an agent we tested with the four agents ourselves.
+- **Codex sometimes doesn't start when a rule closes a pattern such as `*.pem`.** Its own sandbox then says `failed to enumerate unreadable glob paths`. We saw it once in 18 runs of the same test, with Codex 0.179.0. Starting it again helps.
 - **`gal join` writes into the home folder.** If you told an agent to keep its settings elsewhere, with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, it doesn't see them.
 - **`gal scan` starts nothing.** It knows the agents' documentation of 14 December 2026, and what we saw in Claude Code 2.1.357, Codex 0.179.0, Gemini CLI 0.74.1 and OpenCode 1.19.6. Agents change every week.
 - **It finds a misspelled setting only when the name is close to a documented one.** `codex doctor` finds all of them for Codex.

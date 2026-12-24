@@ -59,6 +59,21 @@ td small { display: block; margin-top: .125rem; font-size: .8125rem }
 .add select, .add button { min-height: 44px; padding: 0 .875rem; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); color: var(--ink); font: inherit }
 .add button { cursor: pointer }
 .add button:hover { border-color: var(--accent) }
+.add input { flex: 1 1 14rem; max-width: 24rem; min-height: 44px; padding: 0 .875rem; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ink); font: inherit }
+.quiet { min-height: 32px; padding: 0; border: 0; background: none; color: var(--link); font: inherit; font-size: .875rem; text-decoration: underline; text-underline-offset: 3px; cursor: pointer }
+.account { display: flex; align-items: center; justify-content: space-between; gap: .75rem; margin-top: 1rem; padding: 1rem .75rem 0; border-top: 1px solid var(--line) }
+.account span { overflow-wrap: anywhere; min-width: 0 }
+.account small { display: block }
+.account button { flex: none }
+/* Signing in is a page of its own, without the others beside it. */
+body:has(.sign-in) { display: block }
+body:has(.sign-in) aside { display: none }
+.sign-in { display: grid; justify-items: center; align-content: center; min-height: calc(100vh - 5rem); max-width: 26rem; margin: 0 auto; text-align: center }
+.sign-in h1 { margin-top: 1rem }
+.sign-in .card { width: 100% }
+.sign-in .card p:last-child { margin-bottom: 0 }
+.button { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; padding: 0 1.5rem; border-radius: 8px; background: var(--ink); color: var(--paper); font-weight: 600; text-decoration: none }
+.card .button { display: flex; margin-bottom: 1rem }
 .docs { display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: 2.5rem }
 .docs nav { align-content: start }
 .docs nav a { min-height: 36px; font-size: .9375rem }

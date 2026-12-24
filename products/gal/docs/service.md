@@ -26,9 +26,9 @@ Then open http://127.0.0.1:3000. You need Rust 1.88, Go 1.26 and Node 24.
 | `GAL_API_URL` | where the web app finds the services, if they have one address | `http://127.0.0.1:8411` for the first |
 | `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL` | where it finds the other two | `GAL_API_URL`, or ports 8412 and 8413 of this computer |
 | `PORT` | where the web app listens, only for this computer | `3000` |
-| `GAL_WEB_HOST` | the name under which your team opens the web app, if you put it behind your own sign-in | only `localhost` |
+| `GAL_WEB_HOST` | the name under which your team opens the web app | only `localhost` |
 
-The services speak plain HTTP. For a team, put them behind something that adds HTTPS. Their paths differ, so one address can lead to all three. The web app has no sign-in of its own, so let only your team reach it.
+The services speak plain HTTP. For a team, put them behind something that adds HTTPS. Their paths differ, so one address can lead to all three. Without more, everybody who reaches the web app sees everything in it. So let only your team reach it, or let people [sign in with GitHub](team.md).
 
 ## Configurations API
 

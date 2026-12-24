@@ -86,8 +86,11 @@ type Computers struct {
 	now    func() time.Time
 }
 
+// For is what one team keeps.
+func (c Computers) For(team string) Computers { return Computers{c.folder.For(team), c.days, c.now} }
+
 func (c Computers) list(w http.ResponseWriter, _ *http.Request) {
-	files, err := os.ReadDir(c.folder.Path())
+	files, err := c.folder.Entries()
 	if err != nil {
 		api.Fail(w, err)
 		return

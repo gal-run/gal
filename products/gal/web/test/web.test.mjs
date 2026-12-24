@@ -2,7 +2,8 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
 import { mkdirSync, mkdtempSync, readFileSync, readdirSync, realpathSync, writeFileSync } from 'node:fs'
-import { get } from 'node:http'
+import { createHash } from 'node:crypto'
+import { createServer as createHttp, get } from 'node:http'
 import { createServer } from 'node:net'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
@@ -10,7 +11,7 @@ import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 const WEB = fileURLToPath(new URL('..', import.meta.url))
-const running = []
+const [running, servers] = [[], []]
 
 const freePort = () => new Promise((resolve) => {
   const server = createServer().listen(0, '127.0.0.1', () => { const { port } = server.address(); server.close(() => resolve(port)) })
@@ -47,9 +48,9 @@ const REPORT = {
 const put = (id, report) => fetch(`${service}/v1/projects/${id}`, { method: 'PUT', body: JSON.stringify(report) }).then((r) => assert.equal(r.status, 204))
 
 /** One of the three services, with a new folder for what it keeps. */
-async function api(name) {
+async function api(name, env = {}) {
   const address = `127.0.0.1:${await freePort()}`
-  await start(`${WEB}../services/bin/${name}`, [], { env: { GAL_ADDR: address, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')) } }, `http://${address}/healthz`)
+  await start(`${WEB}../services/bin/${name}`, [], { env: { GAL_ADDR: address, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), ...env } }, `http://${address}/healthz`)
   return `http://${address}`
 }
 
@@ -61,7 +62,7 @@ before(async () => {
   // The pages of all agents, one after the other.
   allAgents = (await Promise.all(agents.map(({ id }) => page(`${app}/agents/${id}`)))).join('\n')
 })
-after(() => running.forEach((child) => child.kill()))
+after(() => { running.forEach((child) => child.kill()); servers.forEach((server) => server.close()) })
 
 test('only a name of this computer is answered, or the name that was set', async () => {
   const named = await web(service, { GAL_WEB_HOST: 'gal.example.com' })
@@ -236,6 +237,159 @@ test('Agents says which instruction files reach the six clients the study starte
 
 test('a name is shown as it is written', () => {
   assert.doesNotMatch(readFileSync(join(WEB, 'app/globals.css'), 'utf8'), /text-transform/)
+})
+
+/** What stands in for GitHub: who says yes next, and in which organizations they are. */
+async function gitHub(people) {
+  let next, sums = {}
+  const says = (response, body, code = 200) => { response.writeHead(code, { 'Content-Type': 'application/json' }); response.end(JSON.stringify(body)) }
+  const server = createHttp((request, response) => {
+    const at = new URL(request.url, 'http://github')
+    if (at.pathname === '/login/oauth/authorize') {
+      sums[next] = at.searchParams.get('code_challenge')
+      response.writeHead(302, { Location: `${at.searchParams.get('redirect_uri')}?code=${next}&state=${at.searchParams.get('state')}` })
+      return response.end()
+    }
+    if (at.pathname === '/login/oauth/access_token') {
+      let body = ''
+      request.on('data', (part) => { body += part }).on('end', () => {
+        const form = new URLSearchParams(body)
+        const good = createHash('sha256').update(form.get('code_verifier')).digest('base64url') === sums[form.get('code')]
+        says(response, good ? { access_token: form.get('code') } : { error: 'bad_verification_code' })
+      })
+      return
+    }
+    const who = people[(request.headers.authorization ?? '').replace('Bearer ', '')]
+    if (request.method === 'DELETE') { response.writeHead(204); return response.end() }
+    if (at.pathname === '/api/v3/user') return says(response, who.user)
+    if (at.pathname === '/api/v3/user/memberships/orgs') return says(response, who.teams)
+    says(response, {}, 404)
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  servers.push(server)
+  return { url: `http://127.0.0.1:${server.address().port}`, is: (name) => { next = name } }
+}
+
+/** One browser: it keeps the cookies of each host apart and follows every way, also to GitHub and back. */
+function browser() {
+  const jars = { '127.0.0.1': {} }
+  const go = async (url, init = {}) => {
+    for (let i = 0; i < 12; i++) {
+      const jar = jars[new URL(url).hostname] ??= {}
+      const answer = await fetch(url, { ...init, redirect: 'manual', headers: { ...init.headers, cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ') } })
+      for (const line of answer.headers.getSetCookie()) {
+        const [, name, value] = line.match(/^([^=]+)=([^;]*)/)
+        if (!value || /Max-Age=0|Expires=Thu, 01 Jan 1970/i.test(line)) delete jar[name]; else jar[name] = value
+      }
+      const to = answer.headers.get('location')
+      if (!to || answer.status < 300 || answer.status > 399) return { url, status: answer.status, html: (await answer.text()).replaceAll('<!-- -->', '') }
+      url = new URL(to, url).href
+      init = {}
+    }
+    throw new Error('it goes round in circles')
+  }
+  /** Sends the form with this button, as a browser without scripts does. */
+  const press = async (url, button, fields = {}) => {
+    const { html } = await go(url)
+    const form = [...html.matchAll(/<form[^>]*>.*?<\/form>/gs)].map(([text]) => text).find((text) => text.includes(button))
+    assert.ok(form, `no form with ${button}`)
+    const body = new FormData()
+    for (const [input] of form.matchAll(/<input type="hidden"[^>]*>/g)) body.append(input.match(/name="([^"]*)"/)[1], (input.match(/value="([^"]*)"/)?.[1] ?? '').replaceAll('&quot;', '"').replaceAll('&amp;', '&'))
+    for (const [name, value] of Object.entries(fields)) body.append(name, value)
+    return go(url, { method: 'POST', body, headers: { origin: new URL(url).origin } })
+  }
+  return { jar: jars['127.0.0.1'], go, press }
+}
+
+test('with a sign-in, each team sees only what its own computers sent', async () => {
+  const org = (id, login, role) => ({ state: 'active', role, organization: { id, login } })
+  const github = await gitHub({
+    dana: { user: { id: 7, login: 'dana' }, teams: [org(42, 'Nordwind', 'admin'), org(43, 'Shop', 'member')] },
+    noa: { user: { id: 8, login: 'noa' }, teams: [org(43, 'Shop', 'admin')] },
+    eve: { user: { id: 9, login: 'eve' }, teams: [] },
+  })
+  const [word, port, webPort] = ['between-us', await freePort(), await freePort()]
+  const [accounts, web_] = [`http://127.0.0.1:${port}`, `http://127.0.0.1:${webPort}`]
+  const [c, e, g] = await Promise.all(['configurations-api', 'enforcements-api', 'governance-api'].map((name) => api(name, { GAL_TOKEN: word })))
+  await start(`${WEB}../services/bin/accounts-api`, [], { env: { GAL_ADDR: `127.0.0.1:${port}`, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), GAL_TOKEN: word, GAL_WEB: web_, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app',
+    GITHUB_CLIENT_SECRET: 's', GAL_SIGNIN_ALLOWLIST: 'nordwind, shop', GAL_CONFIGURATIONS_URL: c, GAL_ENFORCEMENTS_URL: e, GAL_GOVERNANCE_URL: g } }, `${accounts}/healthz`)
+  // The word between the services must not help a visitor, even if the web app has it.
+  await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(webPort)],
+    { cwd: WEB, env: { GAL_ACCOUNTS_URL: accounts, GAL_API_URL: c, GAL_TOKEN: word, NEXT_TELEMETRY_DISABLED: '1', GAL_TERMS_URL: 'https://gal.run/terms', GAL_PRIVACY_URL: 'https://gal.run/privacy' } }, `${web_}/logo.svg`)
+
+  // Without a sign-in: the page as people know it, and no data anywhere.
+  const visitor = browser()
+  for (const path of ['/', '/projects', '/projects/shop', '/computers', '/team']) {
+    const { url, html } = await visitor.go(web_ + path)
+    assert.equal(url, `${web_}/login${path === '/' ? '?redirect=%2Fprojects' : `?redirect=${encodeURIComponent(path)}`}`)
+    assert.match(html, /Sign in to manage your AI agent configurations/)
+    assert.match(html, /Sign in with GitHub/)
+    assert.match(html, /By signing in, you agree to our <a href="https:\/\/gal\.run\/terms">Terms of Service<\/a>/)
+  }
+  assert.equal((await visitor.go(`${web_}/docs`)).status, 200)
+  assert.match((await visitor.go(`${web_}/agents`)).html, /Claude Code/)
+
+  // Dana comes back to the page that was asked for, and makes a key for a pipeline.
+  github.is('dana')
+  const dana = browser()
+  const first = await dana.go(`${web_}/auth/github?redirect=/computers`)
+  assert.equal(new URL(first.url).pathname, '/computers')
+  assert.match(first.html, /<strong>Nordwind<\/strong>/)
+  // Under another name of this computer the button still leads to the address that GitHub knows.
+  const other = await browser().go(`${web_.replace('127.0.0.1', 'localhost')}/projects`)
+  const button = other.html.match(/<a class="button" href="([^"]*)"/)[1].replaceAll('&amp;', '&')
+  assert.ok(button.startsWith(`${web_}/auth/github?`), button)
+  assert.equal((await browser().go(button)).url, `${web_}/projects`)
+  const made = await dana.press(`${web_}/team`, 'Make it', { name: 'nightly <1>' })
+  const key = made.html.match(/gal_o42_[A-Za-z0-9_-]{43}/)[0]
+  assert.match(made.html, /nightly &lt;1&gt;/)
+  assert.ok(!(await dana.go(`${web_}/team`)).html.includes(key), 'the key is shown once')
+
+  // `gal send` needs only the address of the web app and the key.
+  const [home, folder] = [mkdtempSync(join(tmpdir(), 'gal-home-')), join(mkdtempSync(join(tmpdir(), 'gal-shop-')), 'secret-shop')]
+  mkdirSync(join(folder, '.agents'), { recursive: true })
+  writeFileSync(join(folder, '.agents/rules.gal'), '[[control]]\non = { effect = "read", target = "secrets/*" }\ndecide = "deny"\nowner = "Dana"\nuntil = "2999-01-31"\n\n[end]\n')
+  const gal = (token) => execFileSync(process.env.GAL_BIN ?? `${WEB}../cli/target/release/gal`, ['send', '--to', web_], { cwd: folder, encoding: 'utf8', stdio: 'pipe', env: { HOME: home, PATH: '/usr/bin:/bin', GAL_COMPUTER: 'tower', GAL_TOKEN: token } })
+  gal(key)
+  for (const token of ['', word, `${key}x`, key.replace('o42', 'o43')]) assert.throws(() => gal(token), undefined, token)
+  assert.match((await dana.go(`${web_}/projects`)).html, /secret-shop/)
+  assert.match((await dana.go(`${web_}/projects/secret-shop`)).html, /<td>Dana<\/td><td>31 January 2999<\/td>/)
+
+  // Noa is in Shop. Nothing of Nordwind is there: no line, no page, no key.
+  github.is('noa')
+  const noa = browser()
+  assert.match((await noa.go(`${web_}/auth/github`)).html, /<strong>Shop<\/strong>/)
+  for (const path of ['/projects', '/computers', '/team']) assert.doesNotMatch((await noa.go(web_ + path)).html, /secret-shop|nightly|Nordwind/)
+  assert.equal((await noa.go(`${web_}/projects/secret-shop`)).status, 404)
+  // Dana is in Shop too, but owns nothing there.
+  const shop = await dana.press(`${web_}/team`, 'Go</button>', { team: 'o43' })
+  assert.doesNotMatch(shop.html, /secret-shop/)
+  const team = (await dana.go(`${web_}/team`)).html
+  assert.match(team, /Only an owner of Shop can make a key/)
+  assert.doesNotMatch(team, /Make it/)
+
+  // Eve isn't invited, and the page says so.
+  github.is('eve')
+  const eve = await browser().go(`${web_}/auth/github`)
+  assert.match(eve.html, /Access is by invitation/)
+  assert.match(eve.html, /<strong>@eve<\/strong> is not on the invitation list/)
+
+  // Signed out is signed out, also for somebody who kept the cookie.
+  const kept = noa.jar.gal_session
+  assert.equal(new URL((await noa.press(`${web_}/projects`, 'Sign out')).url).pathname, '/login')
+  assert.equal((await fetch(`${accounts}/v1/projects`, { headers: { cookie: `gal_session=${kept}` } })).status, 401)
+  // A sign-in that is over goes to GitHub and back, without a click.
+  github.is('noa')
+  noa.jar.gal_session = kept
+  assert.equal(new URL((await noa.go(`${web_}/projects?a=1`)).url).pathname, '/projects')
+  // With the wrong way back it leads home and nowhere else.
+  assert.equal(new URL((await noa.go(`${web_}/auth/github?redirect=//evil.example/x`)).url).origin, web_)
+})
+
+test('without a sign-in there is no trace of one', async () => {
+  const html = await page(`${app}/projects`)
+  assert.doesNotMatch(html, /Sign out|href="\/team"/)
+  for (const path of ['/login', '/team', '/auth/github', '/v1/projects/shop']) assert.equal((await fetch(app + path, { method: path.startsWith('/v1') ? 'PUT' : 'GET' })).status, 404, path)
 })
 
 test('without the service every page says so instead of showing an empty result', async () => {

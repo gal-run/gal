@@ -10,6 +10,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"log"
 	"net"
 	"net/http"
@@ -35,6 +36,12 @@ const (
 
 // ValidID is what a project or a computer may be called in an address and as a file.
 var ValidID = regexp.MustCompile(`^[A-Za-z0-9_-][A-Za-z0-9._-]{0,99}$`)
+
+// Team is the header in which the accounts API says whose request this is. Only who has the token can set it.
+const Team = "X-Gal-Team"
+
+// ValidTeam is an organization or a person of GitHub, by number: names can change, and somebody else can take an old one.
+var ValidTeam = regexp.MustCompile(`^[ou][0-9]{1,20}$`)
 
 // AgentName is an agent, by the id of the studies and by its name.
 type AgentName struct {
@@ -120,9 +127,13 @@ func Read(w http.ResponseWriter, r *http.Request, into any) error {
 	return reader.Decode(into)
 }
 
+// Kept is what a service keeps. For gives the part of one team, and all of it without a team.
+type Kept[K any] interface{ For(team string) K }
+
 // Allowed asks for the token when there is one. Without one the service is only for this computer, and a page that gives this computer another name is
-// refused too. A page of another site can't write through somebody's browser.
-func Allowed(token string, next http.HandlerFunc) http.Handler {
+// refused too. A page of another site can't write through somebody's browser. next gets only what belongs to the team of the request, so it can't show
+// anything of another one.
+func Allowed[K Kept[K]](token string, all K, next func(K, http.ResponseWriter, *http.Request)) http.Handler {
 	want := sha256.Sum256([]byte("Bearer " + token))
 	return http.NewCrossOriginProtection().Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		got := sha256.Sum256([]byte(r.Header.Get("Authorization")))
@@ -134,7 +145,12 @@ func Allowed(token string, next http.HandlerFunc) http.Handler {
 			Send(w, http.StatusForbidden, Problem{"without a token this service answers only as localhost"})
 			return
 		}
-		next(w, r)
+		team := r.Header.Get(Team)
+		if _, named := r.Header[Team]; named && !ValidTeam.MatchString(team) {
+			Send(w, http.StatusBadRequest, Problem{"this isn't a team"})
+			return
+		}
+		next(all.For(team), w, r)
 	}))
 }
 
@@ -223,6 +239,23 @@ func Open(folder string) (Folder, error) {
 		err = errors.Join(err, os.Remove(file))
 	}
 	return Folder(folder), err
+}
+
+// For is the folder of one team, or the whole folder without one. No project can have such a name, see ValidID.
+func (f Folder) For(team string) Folder {
+	if team == "" {
+		return f
+	}
+	return Folder(f.Path("@" + team))
+}
+
+// Entries are what lies in the folder: nothing, if nobody has sent anything yet.
+func (f Folder) Entries() ([]os.DirEntry, error) {
+	all, err := os.ReadDir(string(f))
+	if errors.Is(err, fs.ErrNotExist) {
+		return nil, nil
+	}
+	return all, err
 }
 
 // Path is where a file lies. The parts have passed ValidID.

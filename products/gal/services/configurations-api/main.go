@@ -81,11 +81,11 @@ func newHandler(store Store, computers Computers, token string) (http.Handler, e
 		}
 		mux.HandleFunc("GET "+path, func(w http.ResponseWriter, _ *http.Request) { api.Send(w, http.StatusOK, json.RawMessage(body)) })
 	}
-	mux.Handle("GET /v1/projects", api.Allowed(token, store.list))
-	mux.Handle("GET /v1/projects/{id}", api.Allowed(token, store.get))
-	mux.Handle("PUT /v1/projects/{id}", api.Allowed(token, store.put))
-	mux.Handle("GET /v1/computers", api.Allowed(token, computers.list))
-	mux.Handle("PUT /v1/computers/{id}", api.Allowed(token, computers.put))
+	mux.Handle("GET /v1/projects", api.Allowed(token, store, Store.list))
+	mux.Handle("GET /v1/projects/{id}", api.Allowed(token, store, Store.get))
+	mux.Handle("PUT /v1/projects/{id}", api.Allowed(token, store, Store.put))
+	mux.Handle("GET /v1/computers", api.Allowed(token, computers, Computers.list))
+	mux.Handle("PUT /v1/computers/{id}", api.Allowed(token, computers, Computers.put))
 	// A page of another site can't use somebody's browser to write here.
 	return mux, nil
 }

@@ -437,9 +437,9 @@ impl Single {
         files
     }
 
-    /// Does it put something from elsewhere into a place?
+    /// Can it put something into a place? All that change files can, except those that only make empty folders, take away, or say who may open them.
     pub fn puts(&self) -> bool {
-        ["mv", "ln"].contains(&self.head()) || CHANGE_LAST.contains(&self.head())
+        !["mkdir", "rm", "rmdir", "unlink", "shred", "trash", "touch", "chmod", "chown", "chgrp"].contains(&self.head())
     }
 
     /// The words that can name a file or a folder which this command changes.
@@ -455,6 +455,12 @@ impl Single {
             _ if GIT_CHANGES.contains(&self.git_does()) || self.git_drops() => {
                 out.extend(self.words[self.git().unwrap_or_default() + 1..].iter().filter(|w| !w.starts_with('-')).cloned());
                 out.extend((self.git_does() == "clean" || self.git_drops()).then(|| ".".into()));
+            }
+            // Both make a folder with files in it. `git clone` names it after the repository if nobody says how.
+            _ if ["clone", "worktree"].contains(&self.git_does()) => {
+                let named: Vec<&String> = self.words[self.git().unwrap_or_default() + 1..].iter().filter(|w| !w.starts_with('-')).collect();
+                out.extend(named.iter().skip(1).map(|w| w.to_string()));
+                out.extend(named.first().filter(|_| self.git_does() == "clone").and_then(|from| from.trim_end_matches('/').rsplit(['/', ':']).next()).map(|name| name.trim_end_matches(".git").into()));
             }
             "dd" => out.extend(free.iter().filter_map(|w| w.strip_prefix("of=").or(w.split('=').next().filter(|n| n.contains('$')).map(|_| UNKNOWN))).map(String::from)),
             "uniq" | "xxd" if free.len() > 1 => out.extend(free.last().cloned()),
@@ -475,6 +481,8 @@ impl Single {
             _ if last => out.extend(free.last().cloned()),
             _ => {}
         }
+        // `cp -tFOLDER a`
+        out.extend(self.words.iter().filter(|_| last).filter_map(|w| value(w, "t")).filter(|(_, rest)| !rest.is_empty()).map(|(_, rest)| rest.into()));
         if last || ["mv", "ln"].contains(&self.head()) {
             // Into a folder, each file keeps its name.
             let folders = self.words.iter().filter_map(|w| w.split_once('=')).filter(|(n, _)| n.len() > 3 && "--target-directory".starts_with(n)).map(|(_, to)| to).chain(if to_folder { free.first() } else { None }.map(String::as_str)).chain(free.last().map(String::as_str));

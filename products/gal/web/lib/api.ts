@@ -1,3 +1,7 @@
+import { cookies, headers } from 'next/headers'
+import { redirect } from 'next/navigation'
+import { accounts, ask, SESSION } from './account'
+
 // The three services (../services), read on the server: the browser never calls them and never sees the token.
 
 export interface AgentFile { path: string; half: 'guidance' | 'controls'; base: 'project' | 'home' }
@@ -38,6 +42,7 @@ type Service = keyof typeof SERVICES
 
 /** What the service answers, 'missing' when it has no such thing, or null when it doesn't answer. */
 async function read<T>(path: string, of: Service = 'configurations'): Promise<T | 'missing' | null> {
+  if (accounts()) return signedIn(path)
   const [variable, port] = SERVICES[of]
   // One address in GAL_API_URL serves all three, when something there leads each path to its service.
   const base = process.env[variable] ?? process.env.GAL_API_URL ?? `http://127.0.0.1:${port}`
@@ -51,6 +56,19 @@ async function read<T>(path: string, of: Service = 'configurations'): Promise<T 
     console.error(`${of} API: ${path}: ${error}`)
     return null
   }
+}
+
+/** With a sign-in, all goes through the accounts API. It gives only what belongs to the team of the person, and GAL_TOKEN has no use here. */
+async function signedIn<T>(path: string): Promise<T | 'missing' | null> {
+  const answer = await ask(path)
+  if (answer?.status === 401) {
+    // Whose sign-in is over comes back here from GitHub without a click. The way has no host in it: Next takes its own for `localhost`.
+    const to = (await cookies()).has(SESSION) ? '/auth/github' : '/login'
+    redirect(`${to}?redirect=${encodeURIComponent((await headers()).get('x-gal-path') ?? '/')}`)
+  }
+  if (answer?.status === 404) return 'missing'
+  if (!answer?.ok) return null
+  return await answer.json() as T
 }
 
 const list = <T,>(answer: T | 'missing' | null) => (answer === 'missing' ? null : answer)

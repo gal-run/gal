@@ -1,0 +1,57 @@
+# Sign in with GitHub
+
+Without this, everybody who reaches your web app sees everything in it. That is fine on one computer. For a team, let people sign in with GitHub.
+
+- **A team is an organization at GitHub.** You add nobody here. Whoever is in the organization is in the team, and whoever leaves it is out within eight hours.
+- **Each team sees only its own.** That holds for projects, rules, decisions and computers.
+- **Computers send with a key.** An owner of the organization makes it on the Team page. A key can only send. It can't read anything.
+
+Each person also has a place of their own, for what they send without a team.
+
+## Set it up
+
+1. Register an app at GitHub, in the settings of your organization under *Developer settings*. A **GitHub App** with the organization permission *Members: read-only* is enough, and it needs no access to code. An OAuth app works too. As its callback address, give the address of your web app with `/auth/github/callback` behind it.
+2. Say who may come in. Without this nobody can.
+3. Start the accounts API beside the other three services, and tell the web app where it is.
+
+```
+export GITHUB_CLIENT_ID=... GITHUB_CLIENT_SECRET=...
+export GAL_SIGNIN_ALLOWLIST=your-organization
+cd products/gal
+make run
+```
+
+| Name | For | Without it |
+|---|---|---|
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | your app at GitHub | needed |
+| `GAL_SIGNIN_ALLOWLIST` | the organizations and people that may come in, with commas between them | nobody can sign in |
+| `GAL_SIGNIN_OPEN` | `true` lets in everybody who has an account at GitHub, each to their own teams | only the list counts |
+| `GAL_WEB` | the address of your web app, such as `https://gal.example.com`. Then set `GAL_WEB_HOST` to `gal.example.com` too | needed. `make run` takes `http://127.0.0.1:3000` |
+| `GAL_TOKEN` | the word between the services. Nobody else needs it now | needed. `make run` makes one up |
+| `GAL_ACCOUNTS_URL` | where the web app finds the accounts API. This switches the sign-in on | no sign-in |
+| `GAL_CONFIGURATIONS_URL`, `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL` | where the accounts API finds the other three | ports 8411, 8412 and 8413 of this computer |
+| `GITHUB_URL` | your own GitHub Enterprise Server | `https://github.com` |
+| `GAL_TERMS_URL`, `GAL_PRIVACY_URL` | your terms, shown below the button if both are there | not shown |
+
+Only the web app has to be reached from outside. The four services can stay where nobody else gets to them.
+
+## Send for a team
+
+Make a key on the Team page. You see it once. On the computer or in the pipeline that sends:
+
+```
+export GAL_TOKEN=gal_...
+gal send --to https://gal.example.com
+```
+
+If somebody else could have the key, take it away on the same page. It stops at once. A key belongs to the team, so it goes on when the person who made it leaves.
+
+## What it asks, and what it keeps
+
+GitHub says who you are and which organizations you are in. `gal` doesn't ask for your code. It gives GitHub's token back as soon as it has the answer, and keeps no copy.
+
+It keeps your login, your teams and the end of your sign-in for eight hours, and the name of each key with who made it. Of a sign-in and of a key it keeps only a sum, from which nobody can make them again. All of it is files in one folder.
+
+After eight hours GitHub is asked again. Mostly you won't notice, because GitHub sends you straight back.
+
+No study of ours compares ways to sign in. We took GitHub because the teams are already there.

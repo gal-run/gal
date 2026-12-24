@@ -164,6 +164,12 @@ type service struct {
 	now    func() time.Time
 }
 
+// For is what one team keeps.
+func (s service) For(team string) service {
+	s.folder = s.folder.For(team)
+	return s
+}
+
 // reports reads what every computer sent for one project.
 func (s service) reports(id string) ([]kept, error) {
 	files, err := os.ReadDir(s.folder.Path(id))
@@ -193,7 +199,7 @@ func (s service) reports(id string) ([]kept, error) {
 }
 
 func (s service) list(w http.ResponseWriter, _ *http.Request) {
-	folders, err := os.ReadDir(s.folder.Path())
+	folders, err := s.folder.Entries()
 	if err != nil {
 		api.Fail(w, err)
 		return
@@ -283,9 +289,9 @@ func newHandler(s service, token string) http.Handler {
 	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
 		api.Send(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
-	mux.Handle("GET /v1/proofs", api.Allowed(token, s.list))
-	mux.Handle("GET /v1/proofs/{id}", api.Allowed(token, s.get))
-	mux.Handle("PUT /v1/proofs/{id}/{computer}", api.Allowed(token, s.put))
+	mux.Handle("GET /v1/proofs", api.Allowed(token, s, service.list))
+	mux.Handle("GET /v1/proofs/{id}", api.Allowed(token, s, service.get))
+	mux.Handle("PUT /v1/proofs/{id}/{computer}", api.Allowed(token, s, service.put))
 	return mux
 }
 

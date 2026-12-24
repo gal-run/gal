@@ -88,6 +88,9 @@ func open(folder string) (Store, error) {
 	return Store{kept}, err
 }
 
+// For is what one team keeps.
+func (s Store) For(team string) Store { return Store{s.folder.For(team)} }
+
 func (s Store) path(id string) string { return s.folder.Path(id + ".json") }
 
 // line reads one line of a project's file, the first or the second, into v.
@@ -109,7 +112,7 @@ func (s Store) line(id string, second bool, v any) error {
 }
 
 func (s Store) list(w http.ResponseWriter, _ *http.Request) {
-	files, err := os.ReadDir(s.folder.Path())
+	files, err := s.folder.Entries()
 	if err != nil {
 		api.Fail(w, err)
 		return

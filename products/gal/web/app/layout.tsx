@@ -1,11 +1,16 @@
 import type { Metadata } from 'next'
 import type { ReactNode } from 'react'
+import { connection } from 'next/server'
+import { Account } from '@/components/Account'
 import { Navigation } from '@/components/Navigation'
+import { accounts } from '@/lib/account'
 import './globals.css'
 
 export const metadata: Metadata = { title: { default: 'GAL', template: '%s | GAL' }, icons: '/logo.svg' }
 
-export default function Layout({ children }: { children: ReactNode }) {
+export default async function Layout({ children }: { children: ReactNode }) {
+  // Whether there is a sign-in is a setting of the running app, not of its build.
+  await connection()
   return <html lang="en">
     <body>
       <aside>
@@ -16,7 +21,8 @@ export default function Layout({ children }: { children: ReactNode }) {
           </picture>
           gal.run
         </div>
-        <Navigation />
+        <Navigation team={!!accounts()} />
+        <Account />
       </aside>
       <main>{children}</main>
     </body>

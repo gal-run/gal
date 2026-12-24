@@ -25,6 +25,6 @@ The middle two go only if your project has a `.agents/rules.gal`. What holds is 
 | `GAL_URL` | all three, if they have one address | this computer |
 | `GAL_ENFORCEMENTS_URL` | what holds | `GAL_URL`, or `http://127.0.0.1:8412` |
 | `GAL_GOVERNANCE_URL` | who decided | `GAL_URL`, or `http://127.0.0.1:8413` |
-| `GAL_TOKEN` | the word that a service asks for | none is sent |
+| `GAL_TOKEN` | the word that a service asks for, or [the key of your team](team.md#send-for-a-team) | none is sent |
 
 Send it again after a change, or let your pipeline do it: the newest report takes the place of the one before. What one service doesn't take doesn't hold back the others, and `gal send` ends with exit code 1.

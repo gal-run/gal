@@ -8,4 +8,4 @@ Three pages:
 
 Next.js. The pages are made on the server from the three [services](../services/), so a browser talks only to this app and never sees the token. [Run it for your team](../docs/service.md) has the settings.
 
-The app has no sign-in of its own. Let only your team reach it. It answers as `localhost`, and as the name in `GAL_WEB_HOST` if you set one.
+People can [sign in with GitHub](../docs/team.md), and then each team sees only its own. Without that, let only your team reach the app. It answers as `localhost`, and as the name in `GAL_WEB_HOST` if you set one.
