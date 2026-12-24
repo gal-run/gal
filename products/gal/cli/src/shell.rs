@@ -437,6 +437,11 @@ impl Single {
         files
     }
 
+    /// Does it put something from elsewhere into a place?
+    pub fn puts(&self) -> bool {
+        ["mv", "ln"].contains(&self.head()) || CHANGE_LAST.contains(&self.head())
+    }
+
     /// The words that can name a file or a folder which this command changes.
     pub fn changes(&self) -> Vec<String> {
         let mut out = self.into.clone();

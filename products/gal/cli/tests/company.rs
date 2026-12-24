@@ -338,10 +338,10 @@ fn an_agent_asks_before_it_changes_them() {
     let (it, _) = Computer::joined();
     for agent in ["claude", "gemini", "opencode"] {
         let asks = if agent == "claude" { "ask" } else { "deny" };
-        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js", "mkdir -p .claude && echo {} > .claude/settings.local.json", "echo {} > .gemini/settings.json", "echo > ~/.codex/config.toml", "mkdir -p x/.claude && cd x/.claude && echo {} > settings.json", "echo {} > ../other/.claude/settings.json", "echo {} > .Claude/settings.json"] {
+        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js", "mkdir -p .claude && echo {} > .claude/settings.local.json", "echo {} > .gemini/settings.json", "echo > ~/.codex/config.toml", "mkdir -p x/.claude && cd x/.claude && echo {} > settings.json", "echo {} > ../other/.claude/settings.json", "echo {} > .Claude/settings.json", "mv cfg ../other/.claude", "cp -r cfg ../other/.claude", "ln -s /tmp/cfg ../other/.gemini", "mkdir -p '[x]/.claude' && cd '[x]/.claude' && echo {} > settings.json"] {
             assert_eq!(it.can(agent, DAY, command), asks, "{agent}: {command}");
         }
-        for command in ["cat ~/.claude/settings.json", "npx prettier --write .", "rm -rf dist", "echo x > ~/notes.txt", "gal join", "gal scan", "rm \"$F\""] {
+        for command in ["cat ~/.claude/settings.json", "npx prettier --write .", "rm -rf dist", "mkdir -p ../other/.claude", "mv dist ../other/dist", "echo x > ~/notes.txt", "gal join", "gal scan", "rm \"$F\""] {
             assert_eq!(it.can(agent, DAY, command), "nothing", "{agent}: {command}");
         }
     }

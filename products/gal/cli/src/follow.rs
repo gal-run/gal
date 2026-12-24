@@ -492,7 +492,7 @@ impl<'a> Moment<'a> {
         let folders = read.folders(real(&self.at("")), |from, word| {
             let all: Vec<PathBuf> = self.files(from, word).unwrap_or_default().iter().map(|f| real(f)).collect();
             // What isn't there yet, the same line can make. If it doesn't, the shell stays where it was.
-            let new = all.iter().filter(|f| !word.contains(SIGNS) && !f.exists()).flat_map(|f| [f.clone(), from.into()]);
+            let new = all.iter().filter(|f| !f.exists()).flat_map(|f| [f.clone(), from.into()]);
             all.iter().filter(|f| f.is_dir()).cloned().chain(new).collect()
         });
         let every: BTreeSet<&PathBuf> = folders.iter().flat_map(|(f, _)| f).collect();
@@ -525,6 +525,11 @@ impl<'a> Moment<'a> {
             let changes = one.changes();
             let files = of(&changes.iter().map(String::as_str).collect::<Vec<_>>());
             all.extend(files.iter().filter(|f| f.is_dir()).flat_map(|f| self.below(f, "write")).map(|f| ("write", f)));
+            // Who puts a folder where an agent has its own puts settings there too.
+            for place in files.iter().filter(|_| one.puts()).map(|f| self.seen(f)) {
+                let here = self.own().filter_map(|own| own.rsplit_once('/')).filter(|(folder, _)| form::fits(folder, &place.to_lowercase()));
+                all.extend(here.map(|(_, name)| ("write", Some(format!("{place}/{name}")))));
+            }
             let written: Vec<&str> = one.writes.iter().flat_map(|part| part.split(signs)).filter(|w| w.contains(['/', '.']) && !w.contains(SIGNS)).collect();
             all.extend(self.named([files, of(&written)].concat(), true).into_iter().map(|f| ("write", Some(f))));
             all.extend(changes.iter().any(|w| self.hides(w) || lies(&w.as_str())).then_some(("write", None)));

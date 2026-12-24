@@ -231,8 +231,10 @@ FAULTS = [
     ("the name of a folder is a pattern", "company.rs", "[exactly(path), exactly(&path.to_lowercase())]", "[path.clone(), path.to_lowercase()]"),
     ("nobody sees that the folder above a name with brackets goes", "follow.rs", "let (name, open) = form::name_of(&p);", "let (name, open) = (p.clone(), form::name_of(&p).1);"),
     ("a name with brackets is in every folder", "form.rs", "if one.is_none() && ", "if "),
+    ("a folder in the place of an agent's is any folder", "follow.rs", "filter(|_| one.puts())", "filter(|_| false)"),
+    ("a quoted name with brackets is no folder", "follow.rs", "all.iter().filter(|f| !f.exists())", "all.iter().filter(|f| !word.contains(SIGNS) && !f.exists())"),
     ("capital letters are another folder on a Mac", "follow.rs", "e.target.as_ref().map(|t| t.to_lowercase())", "e.target.clone()"),
-    ("nobody goes into a folder that the same line makes", "follow.rs", "filter(|f| !word.contains(SIGNS) && !f.exists())", "filter(|_| false)"),
+    ("nobody goes into a folder that the same line makes", "follow.rs", "all.iter().filter(|f| !f.exists())", "all.iter().filter(|_| false)"),
     ("a switch in a file with comments is none", "managed.rs", "|| speaks(v, \"hooksConfig\")", ""),
 ]
 
