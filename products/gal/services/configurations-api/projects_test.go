@@ -9,6 +9,8 @@ import (
 	"strings"
 	"sync"
 	"testing"
+
+	"github.com/gal-run/gal/products/gal/services/internal/api"
 )
 
 const report = `{"schema":2,"project":"shop","agents":[{"id":"claude-code","name":"Claude Code"}],"agents_found":true,
@@ -17,7 +19,7 @@ const report = `{"schema":2,"project":"shop","agents":[{"id":"claude-code","name
 
 func serve(t *testing.T, folder, token string) func(method, path, body, auth string) *httptest.ResponseRecorder {
 	t.Helper()
-	h, err := newHandler(Store{folder}, token)
+	h, err := newHandler(Store{api.Folder(folder)}, token)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -55,7 +57,7 @@ func TestAReportThatIsSentIsListedAndShown(t *testing.T) {
 	if err := json.Unmarshal(call("GET", "/v1/projects/shop", "", "").Body.Bytes(), &one); err != nil {
 		t.Fatal(err)
 	}
-	if one.Report.Arrives[1].Agents["claude-code"] != (Cell{"partly", "CLAUDE.md names it"}) || one.Report.Fixes[0].Do != "echo '@AGENTS.md' >> CLAUDE.md" {
+	if one.Report.Arrives[1].Agents["claude-code"] != (Cell{Answer: "partly", Why: "CLAUDE.md names it"}) || one.Report.Fixes[0].Do != "echo '@AGENTS.md' >> CLAUDE.md" {
 		t.Fatalf("%+v", one)
 	}
 }
@@ -73,7 +75,7 @@ func TestOnlyAReportIsKept(t *testing.T) {
 		"an unknown answer":    {"/v1/projects/a", strings.Replace(report, `"yes"`, `"maybe"`, 1), 400},
 		"an agent without one": {"/v1/projects/a", strings.Replace(report, `{"claude-code":{"answer":"yes"}}`, `{}`, 1), 400},
 		"no JSON":              {"/v1/projects/a", "hello", 400},
-		"too much":             {"/v1/projects/a", `{"project":"` + strings.Repeat("x", largest) + `"}`, 400},
+		"too much":             {"/v1/projects/a", `{"project":"` + strings.Repeat("x", api.Largest) + `"}`, 400},
 		"a way out":            {"/v1/projects/..%2F..%2Fa", report, 400},
 		"a hidden file":        {"/v1/projects/.a", report, 400},
 	} {
@@ -105,7 +107,7 @@ func TestATokenIsAskedForEverywhereAProjectIsShown(t *testing.T) {
 }
 
 func TestAnotherSiteCannotUseABrowserHere(t *testing.T) {
-	h, _ := newHandler(Store{t.TempDir()}, "")
+	h, _ := newHandler(Store{api.Folder(t.TempDir())}, "")
 	r := httptest.NewRequest("PUT", "http://127.0.0.1:8411/v1/projects/shop", strings.NewReader(report))
 	r.Header.Set("Sec-Fetch-Site", "cross-site")
 	w := httptest.NewRecorder()
@@ -172,7 +174,7 @@ func TestTheServiceIsForThisComputerUnlessItHasAToken(t *testing.T) {
 		ok             bool
 	}{{"", "", true}, {"localhost:1", "", true}, {"[::1]:1", "", true}, {"0.0.0.0:1", "", false}, {":1", "", false}, {"10.0.0.1:1", "", false}, {"0.0.0.0:1", "x", true}, {"no port", "x", false}} {
 		env := map[string]string{"GAL_ADDR": c.address, "GAL_TOKEN": c.token, "HOME": "/home/x"}
-		if _, _, _, err := settings(func(k string) string { return env[k] }); (err == nil) != c.ok {
+		if _, _, _, err := api.Settings(func(k string) string { return env[k] }, "127.0.0.1:8411", "projects"); (err == nil) != c.ok {
 			t.Errorf("%q with token %q: %v", c.address, c.token, err)
 		}
 	}

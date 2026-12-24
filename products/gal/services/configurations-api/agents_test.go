@@ -8,11 +8,13 @@ import (
 	"os"
 	"reflect"
 	"testing"
+
+	"github.com/gal-run/gal/products/gal/services/internal/api"
 )
 
 func get(t *testing.T, method, path string, into any) int {
 	t.Helper()
-	h, err := newHandler(Store{t.TempDir()}, "")
+	h, err := newHandler(Store{api.Folder(t.TempDir())}, "")
 	if err != nil {
 		t.Fatal(err)
 	}

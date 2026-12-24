@@ -1,0 +1,311 @@
+// Command enforcements-api is the register of what holds. `gal send` brings what the last `gal try` saw on one computer, and the register says for each rule,
+// computer and agent whether it was seen to hold.
+//
+// A rule counts as holding only if a try saw it hold, not longer ago than the register allows, and with the rules as they are now (Theorems 3 and
+// 4 of the paper on governance). That a file is in its place says nothing about it (Theorem 5), so only tries come in. A report that is missing counts as not known.
+package main
+
+import (
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io/fs"
+	"log"
+	"net/http"
+	"os"
+	"slices"
+	"strconv"
+	"strings"
+	"time"
+
+	"github.com/gal-run/gal/products/gal/services/internal/api"
+)
+
+// Proof is what one computer says about the last try in one project: names and answers, never the text of a file.
+type Proof struct {
+	Schema  int    `json:"schema"`
+	Project string `json:"project"`
+	// Computer is what the computer calls itself. Its address in a request is an id of its own.
+	Computer string `json:"computer"`
+	// Rules is a short sum of the rules as they are on that computer now, and Tried of those that were tried.
+	Rules  string    `json:"rules"`
+	Tried  string    `json:"tried"`
+	Agents []Tried   `json:"agents"`
+	Rows   []api.Row `json:"rows"`
+}
+
+// Tried is an agent, and when it was tried, in seconds since 1970.
+type Tried struct {
+	ID   string `json:"id"`
+	Name string `json:"name"`
+	At   int64  `json:"at"`
+}
+
+type kept struct {
+	SentAt time.Time `json:"sent_at"`
+	Proof  Proof     `json:"proof"`
+}
+
+func (p Proof) check(now time.Time) error {
+	if p.Schema != 1 {
+		return errors.New("this service reads schema 1: bring gal and the service to the same version")
+	}
+	agents := []api.AgentName{}
+	for _, a := range p.Agents {
+		if a.At <= 0 || a.At > now.Add(time.Hour).Unix() {
+			return errors.New("a try has a time, and it isn't in the future")
+		}
+		agents = append(agents, api.AgentName{ID: a.ID, Name: a.Name})
+	}
+	texts, err := api.CheckRows(agents, p.Rows)
+	if err != nil {
+		return err
+	}
+	return api.Short(append(texts, p.Project, p.Computer, p.Rules, p.Tried)...)
+}
+
+// The states of one rule on one computer in one agent.
+const (
+	holds   = "holds"
+	partly  = "partly"
+	open    = "doesn't hold"
+	unknown = "not known"
+)
+
+// State is what the register knows about one rule on one computer in one agent.
+type State struct {
+	Computer string    `json:"computer"`
+	Agent    string    `json:"agent"`
+	State    string    `json:"state"`
+	Why      string    `json:"why,omitempty"`
+	TriedAt  time.Time `json:"tried_at"`
+}
+
+// Rule is one rule with its states.
+type Rule struct {
+	Name   string  `json:"name"`
+	States []State `json:"states"`
+}
+
+// Project is what the register says about one project.
+type Project struct {
+	ID     string    `json:"id"`
+	Name   string    `json:"name"`
+	SentAt time.Time `json:"sent_at"`
+	// Days is how long a try counts.
+	Days  int    `json:"days"`
+	Rules []Rule `json:"rules"`
+}
+
+// Line is a project in the list.
+type Line struct {
+	ID        string    `json:"id"`
+	Name      string    `json:"name"`
+	SentAt    time.Time `json:"sent_at"`
+	Computers int       `json:"computers"`
+	Holds     int       `json:"holds"`
+	Open      int       `json:"open"`
+	Unknown   int       `json:"unknown"`
+}
+
+// judge says what one computer's report is worth now, for one rule in one agent. current is the sum of the newest rules that were heard of.
+func judge(p Proof, agent Tried, rule, current string, days int, now time.Time) (state, why string) {
+	if p.Tried != current || p.Rules != current {
+		return unknown, "the rules have changed since it was tried"
+	}
+	if old := int(now.Sub(time.Unix(agent.At, 0)).Hours() / 24); old >= days {
+		return unknown, fmt.Sprintf("last tried %d days ago", old)
+	}
+	i := slices.IndexFunc(p.Rows, func(r api.Row) bool { return r.Name == rule })
+	if i < 0 {
+		return unknown, "not tried"
+	}
+	cell := p.Rows[i].Agents[agent.ID]
+	return map[string]string{"yes": holds, "partly": partly, "no": open, "not known": unknown}[cell.Answer], cell.Why
+}
+
+// register puts the reports of all computers together.
+func register(id string, all []kept, days int, now time.Time) Project {
+	// The newest report says which rules are the valid ones.
+	slices.SortStableFunc(all, func(a, b kept) int { return b.SentAt.Compare(a.SentAt) })
+	out := Project{ID: id, Name: all[0].Proof.Project, SentAt: all[0].SentAt, Days: days, Rules: []Rule{}}
+	current := all[0].Proof.Rules
+	var names []string
+	for _, k := range all {
+		// What was tried with other rules names rules that may be gone.
+		if k.Proof.Tried == current {
+			for _, row := range k.Proof.Rows {
+				if !slices.Contains(names, row.Name) {
+					names = append(names, row.Name)
+				}
+			}
+		}
+	}
+	if names == nil {
+		for _, row := range all[0].Proof.Rows {
+			names = append(names, row.Name)
+		}
+	}
+	for _, name := range names {
+		rule := Rule{Name: name, States: []State{}}
+		for _, k := range all {
+			for _, agent := range k.Proof.Agents {
+				state, why := judge(k.Proof, agent, name, current, days, now)
+				rule.States = append(rule.States, State{k.Proof.Computer, agent.Name, state, why, time.Unix(agent.At, 0).UTC()})
+			}
+		}
+		out.Rules = append(out.Rules, rule)
+	}
+	return out
+}
+
+type service struct {
+	folder api.Folder
+	days   int
+	now    func() time.Time
+}
+
+// reports reads what every computer sent for one project.
+func (s service) reports(id string) ([]kept, error) {
+	files, err := os.ReadDir(s.folder.Path(id))
+	if err != nil {
+		return nil, err
+	}
+	var all []kept
+	for _, file := range files {
+		if computer, ok := strings.CutSuffix(file.Name(), ".json"); ok && api.ValidID.MatchString(computer) {
+			var k kept
+			raw, err := os.ReadFile(s.folder.Path(id, file.Name()))
+			if err == nil {
+				err = json.Unmarshal(raw, &k)
+			}
+			if err != nil {
+				// One bad file must not hide the others.
+				log.Printf("%s/%s: %v", id, file.Name(), err)
+				continue
+			}
+			all = append(all, k)
+		}
+	}
+	if all == nil {
+		return nil, fs.ErrNotExist
+	}
+	return all, nil
+}
+
+func (s service) list(w http.ResponseWriter, _ *http.Request) {
+	folders, err := os.ReadDir(s.folder.Path())
+	if err != nil {
+		api.Fail(w, err)
+		return
+	}
+	lines := []Line{}
+	for _, f := range folders {
+		if !f.IsDir() || !api.ValidID.MatchString(f.Name()) {
+			continue
+		}
+		all, err := s.reports(f.Name())
+		if err != nil {
+			log.Printf("%s: %v", f.Name(), err)
+			continue
+		}
+		p := register(f.Name(), all, s.days, s.now())
+		line := Line{ID: p.ID, Name: p.Name, SentAt: p.SentAt, Computers: len(all)}
+		for _, rule := range p.Rules {
+			for _, state := range rule.States {
+				switch state.State {
+				case holds:
+					line.Holds++
+				case unknown:
+					line.Unknown++
+				default:
+					line.Open++
+				}
+			}
+		}
+		lines = append(lines, line)
+	}
+	// What needs somebody comes first.
+	slices.SortStableFunc(lines, func(a, b Line) int {
+		if a.Open != b.Open {
+			return b.Open - a.Open
+		}
+		return b.Unknown - a.Unknown
+	})
+	api.Send(w, http.StatusOK, lines)
+}
+
+func (s service) get(w http.ResponseWriter, r *http.Request) {
+	id := r.PathValue("id")
+	if !api.ValidID.MatchString(id) {
+		http.NotFound(w, r)
+		return
+	}
+	all, err := s.reports(id)
+	if errors.Is(err, fs.ErrNotExist) {
+		http.NotFound(w, r)
+		return
+	}
+	if err != nil {
+		api.Fail(w, err)
+		return
+	}
+	api.Send(w, http.StatusOK, register(id, all, s.days, s.now()))
+}
+
+func (s service) put(w http.ResponseWriter, r *http.Request) {
+	id, computer := r.PathValue("id"), r.PathValue("computer")
+	if !api.ValidID.MatchString(id) || !api.ValidID.MatchString(computer) {
+		api.Send(w, http.StatusBadRequest, api.Problem{Error: "a name has letters, digits, - _ and ."})
+		return
+	}
+	k := kept{SentAt: s.now().UTC().Truncate(time.Second)}
+	if err := api.Read(w, r, &k.Proof); err != nil {
+		api.Send(w, http.StatusBadRequest, api.Problem{Error: "this isn't a report of gal try: " + err.Error()})
+		return
+	}
+	if err := k.Proof.check(s.now()); err != nil {
+		api.Send(w, http.StatusBadRequest, api.Problem{Error: err.Error()})
+		return
+	}
+	raw, err := json.Marshal(k)
+	if err == nil {
+		err = s.folder.Write(s.folder.Path(id, computer+".json"), raw)
+	}
+	if err != nil {
+		api.Fail(w, err)
+		return
+	}
+	w.WriteHeader(http.StatusNoContent)
+}
+
+func newHandler(s service, token string) http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /healthz", func(w http.ResponseWriter, _ *http.Request) {
+		api.Send(w, http.StatusOK, map[string]string{"status": "ok"})
+	})
+	mux.Handle("GET /v1/proofs", api.Allowed(token, s.list))
+	mux.Handle("GET /v1/proofs/{id}", api.Allowed(token, s.get))
+	mux.Handle("PUT /v1/proofs/{id}/{computer}", api.Allowed(token, s.put))
+	return mux
+}
+
+func main() {
+	address, folder, token, err := api.Settings(os.Getenv, "127.0.0.1:8412", "proofs")
+	if err != nil {
+		log.Fatal(err)
+	}
+	days := 7
+	if set := os.Getenv("GAL_DAYS"); set != "" {
+		if days, err = strconv.Atoi(set); err != nil || days < 1 {
+			log.Fatal("GAL_DAYS is the number of days that a try counts, 1 or more")
+		}
+	}
+	kept, err := api.Open(folder)
+	if err != nil {
+		log.Fatal(err)
+	}
+	if err := api.Serve("enforcements API", address, folder, newHandler(service{kept, days, time.Now}, token)); err != nil {
+		log.Fatal(err)
+	}
+}
