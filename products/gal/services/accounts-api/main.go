@@ -143,7 +143,7 @@ func (a accounts) finish(w http.ResponseWriter, r *http.Request) {
 		a.wrong(w, r, "invite_only", who.Login)
 		return
 	}
-	word, err := a.people.Begin(who.Login, teams)
+	word, err := a.people.Begin(who, teams)
 	if err != nil {
 		log.Print(err)
 		a.wrong(w, r, "authentication_failed", "")
@@ -184,6 +184,7 @@ func (a accounts) person(next func(w http.ResponseWriter, r *http.Request, word 
 
 func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 	type user struct {
+		ID    string `json:"id"`
 		Login string `json:"login"`
 		Team  Team   `json:"team"`
 		Teams []Team `json:"teams"`
@@ -195,7 +196,7 @@ func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 		User *user  `json:"user"`
 	}{a.invited.Mode(), a.web, nil}
 	if _, session, ok := a.signed(r); ok {
-		out.User = &user{session.Login, session.team(), session.Teams}
+		out.User = &user{session.ID, session.Login, session.team(), session.Teams}
 	}
 	w.Header().Set("Cache-Control", "private, no-store")
 	api.Send(w, http.StatusOK, out)

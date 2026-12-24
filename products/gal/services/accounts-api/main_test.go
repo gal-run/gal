@@ -167,6 +167,7 @@ func (h here) enter(who account, orgs ...map[string]any) ([]*http.Cookie, string
 
 func (h here) status(cookies []*http.Cookie) (user struct {
 	User *struct {
+		ID    string
 		Login string
 		Team  Team
 		Teams []Team
@@ -193,6 +194,11 @@ func TestAPersonSignsInAndIsInTheirOrganizations(t *testing.T) {
 	user := h.status(cookies).User
 	if user == nil || user.Login != "Dana" || len(user.Teams) != 3 || user.Team != (Team{"o42", "Acme", "admin"}) || user.Teams[1] != (Team{"o43", "Shop", "member"}) || user.Teams[2] != (Team{"u7", "Dana", "admin"}) {
 		t.Errorf("%+v", user)
+	}
+	// Dana takes another name at GitHub, and is still the same person.
+	again, _ := h.enter(account{7, "Dana-Lee"}, acme)
+	if now := h.status(again).User; user.ID != "github:7" || now.ID != user.ID || now.Login != "Dana-Lee" {
+		t.Errorf("%+v is now %+v", user, now)
 	}
 	if len(h.github.tokens) != 0 {
 		t.Error("the token of GitHub still counts")

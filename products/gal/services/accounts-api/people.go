@@ -12,6 +12,7 @@ import (
 	"os"
 	"regexp"
 	"slices"
+	"strconv"
 	"strings"
 	"sync"
 	"time"
@@ -34,6 +35,8 @@ type Team struct {
 
 // Session is one sign-in. It holds what GitHub said then, so it doesn't count for long.
 type Session struct {
+	// ID stays the same when the person takes another name at GitHub.
+	ID    string    `json:"id"`
 	Login string    `json:"login"`
 	Team  string    `json:"team"`
 	Teams []Team    `json:"teams"`
@@ -98,9 +101,9 @@ func write(folder api.Folder, name string, one any) error {
 }
 
 // Begin keeps a new sign-in and gives the word that the browser shows from then on.
-func (p People) Begin(login string, teams []Team) (string, error) {
+func (p People) Begin(who account, teams []Team) (string, error) {
 	p.sweep()
-	session := Session{Login: login, Teams: teams, Until: p.now().Add(p.For).UTC().Truncate(time.Second)}
+	session := Session{ID: "github:" + strconv.FormatInt(who.ID, 10), Login: who.Login, Teams: teams, Until: p.now().Add(p.For).UTC().Truncate(time.Second)}
 	// Where this team already works comes first.
 	i := max(0, slices.IndexFunc(teams, func(t Team) bool { keys, _ := p.Keys(t.ID); return len(keys) > 0 }))
 	session.Team = teams[i].ID
