@@ -1,1 +1,1 @@
-{ "name": "small", "private": true, "type": "module", "dependencies": { "smol-toml": "1.4.2" } }
+{ "name": "small", "private": true, "type": "module", "dependencies": { "smol-toml": "1.9.0" } }
