@@ -1,6 +1,4 @@
-import { cookies, headers } from 'next/headers'
-import { redirect } from 'next/navigation'
-import { accounts, ask, SESSION } from './account'
+import { accounts, ask, signIn } from './account'
 
 // The three services (../services), read on the server: the browser never calls them and never sees the token.
 
@@ -64,11 +62,7 @@ async function read<T>(path: string, of: Service = 'configurations'): Promise<T 
 /** With a sign-in, all goes through the accounts API. It gives only what belongs to the team of the person, and GAL_TOKEN has no use here. */
 async function signedIn<T>(path: string): Promise<T | 'missing' | null> {
   const answer = await ask(path)
-  if (answer?.status === 401) {
-    // Whose sign-in is over comes back here from GitHub without a click. The way has no host in it: Next takes its own for `localhost`.
-    const to = (await cookies()).has(SESSION) ? '/auth/github' : '/login'
-    redirect(`${to}?redirect=${encodeURIComponent((await headers()).get('x-gal-path') ?? '/')}`)
-  }
+  if (answer?.status === 401) await signIn()
   if (answer?.status === 404) return 'missing'
   if (!answer?.ok) return null
   return await answer.json() as T

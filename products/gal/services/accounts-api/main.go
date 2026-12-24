@@ -202,6 +202,11 @@ func (a accounts) status(w http.ResponseWriter, r *http.Request) {
 	api.Send(w, http.StatusOK, out)
 }
 
+// me says to another service of ours who the person is whose cookie it was given.
+func (a accounts) me(w http.ResponseWriter, _ *http.Request, _ string, session Session) {
+	api.Send(w, http.StatusOK, map[string]any{"user": map[string]string{"id": session.ID, "login": session.Login}})
+}
+
 func (a accounts) logout(w http.ResponseWriter, r *http.Request) {
 	if c, err := r.Cookie(signedIn); err == nil {
 		if err := a.people.End(c.Value); err != nil {
@@ -335,6 +340,7 @@ func newHandler(a accounts) (http.Handler, error) {
 	mux.HandleFunc("GET /auth/github", a.begin)
 	mux.HandleFunc("GET /auth/github/callback", a.finish)
 	mux.HandleFunc("GET /auth/status", a.status)
+	mux.HandleFunc("GET /auth/me", a.person(a.me))
 	mux.HandleFunc("POST /auth/logout", a.logout)
 	mux.HandleFunc("POST /auth/team", a.person(a.look))
 	mux.HandleFunc("GET /auth/keys", a.person(a.keys))

@@ -1,4 +1,5 @@
-import { cookies } from 'next/headers'
+import { cookies, headers } from 'next/headers'
+import { redirect } from 'next/navigation'
 import { cache } from 'react'
 
 // The accounts API (../services/accounts-api), if this app has a sign-in. The browser never calls it itself: this app passes on the few requests that it may.
@@ -29,15 +30,21 @@ export const getStatus = cache(async () => {
   return answer?.ok ? await answer.json() as Status : null
 })
 
+/** Sends somebody to the sign-in, and then back to this page. Whose sign-in is over comes back from GitHub without a click. The way has no host in it: Next takes its own for `localhost`. */
+export async function signIn(): Promise<never> {
+  const to = (await cookies()).has(SESSION) ? '/auth/github' : '/login'
+  redirect(`${to}?redirect=${encodeURIComponent((await headers()).get('x-gal-path') ?? '/')}`)
+}
+
 /** Passes a request of a browser or of `gal send` on, with only the headers that are named. */
 export async function pass(request: Request, names: string[]) {
   const to = accounts()
   if (!to) return new Response('This app has no sign-in.\n', { status: 404 })
   const { pathname, search } = new URL(request.url)
-  const headers = new Headers()
-  for (const name of names) if (request.headers.has(name)) headers.set(name, request.headers.get(name)!)
+  const named = new Headers()
+  for (const name of names) if (request.headers.has(name)) named.set(name, request.headers.get(name)!)
   try {
-    const init = { method: request.method, headers, body: request.body, redirect: 'manual', cache: 'no-store', duplex: 'half', signal: AbortSignal.timeout(15000) }
+    const init = { method: request.method, headers: named, body: request.body, redirect: 'manual', cache: 'no-store', duplex: 'half', signal: AbortSignal.timeout(15000) }
     const answer = await fetch(to + pathname + search, init as RequestInit)
     const back = new Headers({ 'Cache-Control': 'no-store' })
     for (const name of ['content-type', 'location']) if (answer.headers.has(name)) back.set(name, answer.headers.get(name)!)

@@ -286,6 +286,7 @@ function browser() {
   const jars = { '127.0.0.1': {} }
   const go = async (url, init = {}) => {
     for (let i = 0; i < 12; i++) {
+      if (!['127.0.0.1', 'localhost'].includes(new URL(url).hostname)) return { url, outside: true }
       const jar = jars[new URL(url).hostname] ??= {}
       const answer = await fetch(url, { ...init, redirect: 'manual', headers: { ...init.headers, cookie: Object.entries(jar).map(([k, v]) => `${k}=${v}`).join('; ') } })
       for (const line of answer.headers.getSetCookie()) {
@@ -306,7 +307,7 @@ function browser() {
     assert.ok(form, `no form with ${button}`)
     const body = new FormData()
     for (const [input] of form.matchAll(/<input type="hidden"[^>]*>/g)) body.append(input.match(/name="([^"]*)"/)[1], (input.match(/value="([^"]*)"/)?.[1] ?? '').replaceAll('&quot;', '"').replaceAll('&amp;', '&'))
-    for (const [name, value] of Object.entries(fields)) body.append(name, value)
+    for (const [name, value] of Object.entries(fields)) body.set(name, value)
     return go(url, { method: 'POST', body, headers: { origin: new URL(url).origin } })
   }
   return { jar: jars['127.0.0.1'], go, press }

@@ -195,6 +195,10 @@ func TestAPersonSignsInAndIsInTheirOrganizations(t *testing.T) {
 	if user == nil || user.Login != "Dana" || len(user.Teams) != 3 || user.Team != (Team{"o42", "Acme", "admin"}) || user.Teams[1] != (Team{"o43", "Shop", "member"}) || user.Teams[2] != (Team{"u7", "Dana", "admin"}) {
 		t.Errorf("%+v", user)
 	}
+	// Another service of ours asks with the cookie who somebody is. This number stays the same.
+	if me := h.ask("GET", "/auth/me", "", cookies); me.Code != 200 || strings.TrimSpace(me.Body.String()) != `{"user":{"id":"github:7","login":"Dana"}}` || h.ask("GET", "/auth/me", "", nil).Code != 401 {
+		t.Errorf("%d %s", me.Code, me.Body)
+	}
 	// Dana takes another name at GitHub, and is still the same person.
 	again, _ := h.enter(account{7, "Dana-Lee"}, acme)
 	if now := h.status(again).User; user.ID != "github:7" || now.ID != user.ID || now.Login != "Dana-Lee" {

@@ -86,6 +86,8 @@ body:has(.sign-in) aside { display: none }
 .docs li { margin-bottom: .25rem }
 .docs .table { margin: 1rem 0 }
 .docs pre { padding: 1rem; font-size: .875rem }
+.table + p, form + p, .command + p, form + .table { margin-top: .75rem }
+.add button:disabled { opacity: .5; cursor: default }
 @media (max-width: 700px) {
   .docs { display: block }
   .docs nav { flex-wrap: wrap; margin-bottom: 1.5rem }
