@@ -12,8 +12,13 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **`judge`**: another agent looks at the work, for what no pattern can say ([the format](docs/format.md#when-no-pattern-can-say-it)). It can only refuse more. It rests on the paper on enforcement, Theorems 16 to 18.
 - **At the end, an agent also hears what holds already**, beside everything that is still wrong.
 - **`gal scan` and your team's page say when an agent works without asking `gal`**, for example because somebody took it out of the agent's settings ([how](docs/send.md#does-the-agent-ask-at-all)). What that agent was seen to follow then isn't known any more. It rests on the paper on governance, Theorems 2, 3 and 5.
+- **`gal ask` asks only when there is something new to hear.** The agent answers with all steps at once and is asked again when one of them goes wrong. If you name no file, the parts of your project that you are likely to mean go along ([how](docs/ask.md#when-it-asks-again)). It rests on parts 8 to 10 of question 031.
 - **`gal send --keep`** keeps your team's page up to date while your agents work.
 - **`gal suggest --from`** reads the decisions of [your risk register](docs/register.md) and turns them into rules that keep their number, owner and last day. A new service, the **compliance API**, says for each number whether it holds, as assessment results in OSCAL, and can bring that to CISO Assistant. It rests on the paper on governance, chapters 13 to 16.
+
+### Fixed
+
+- **Rules about the end also hold where git leaves the project out**, for example in a home folder that is itself kept in git. Before, `gal` found no file there and let everything pass.
 
 ## [0.3.2](https://github.com/gal-run/gal/releases/tag/v0.3.2) - 2026-12-24
 

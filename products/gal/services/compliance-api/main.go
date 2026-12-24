@@ -154,6 +154,22 @@ func gather(id, name string, days int, decisions []Decision, rules []Seen, guard
 			}
 		}
 	}
+	// An agent that works on a computer without a try there says nothing about this rule. One that doesn't ask holds nothing, whatever a try saw before.
+	for _, g := range guards {
+		for i := range out.Findings {
+			f := &out.Findings[i]
+			for _, rule := range f.Seen {
+				at := slices.IndexFunc(rule.States, func(s State) bool { return s.Computer == g.Computer && s.Agent == g.Agent })
+				where := rule.Rule + " in " + g.Agent + " on " + g.Computer + ": "
+				switch {
+				case g.Asks != unknown && at < 0:
+					f.is(unknown, where+"it works there, and nobody has tried the rule")
+				case g.Asks == "no" && rule.States[at].State == holds:
+					f.is(unknown, where+"it worked without asking gal")
+				}
+			}
+		}
+	}
 	slices.SortStableFunc(out.Findings, func(a, b Finding) int { return strings.Compare(a.Ref, b.Ref) })
 	for _, rule := range rules {
 		if !taken[rule.Rule] {

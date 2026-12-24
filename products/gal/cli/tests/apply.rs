@@ -1060,15 +1060,16 @@ import json, os, subprocess, sys
 here = os.path.dirname(sys.argv[0]); n = len([f for f in os.listdir(here) if f.startswith("question")]); a = sys.argv
 open(f"{here}/question{n}", "w").write(sys.stdin.read()); open(f"{here}/words", "w").write(a[a.index("--system-prompt") + 1])
 assert os.environ["CLAUDE_CODE_DISABLE_CLAUDE_MDS"] == "1" and "--disable-slash-commands" in a
-hook = json.loads(a[a.index("--settings") + 1])["hooks"]["PostToolUse"][0]["hooks"][0]["command"]
+hooks = json.loads(a[a.index("--settings") + 1])["hooks"]
+hook = lambda moment, **call: subprocess.run(hooks[moment][0]["hooks"][0]["command"], shell=True, input=json.dumps({"hook_event_name": moment, **call}), capture_output=True, text=True).stdout
 use = {"m": {"inputTokens": 100, "cacheReadInputTokens": 0, "cacheCreationInputTokens": 0}}; told = open(f"{here}/told", "a")
 say = lambda d: print(json.dumps(d), flush=True)
 for i in range(50 if n == 0 else 0):
     file = os.getcwd() + ("/docs/a.md" if i < 2 else f"/src/{i}.js")
-    say({"type": "assistant", "message": {"id": str(i), "usage": {"input_tokens": 2, "cache_read_input_tokens": 40000}, "content": [{"type": "text", "text": f"Fault {i}."}, {"type": "tool_use", "id": str(i), "name": "Read", "input": {"file_path": file}}]}})
+    say({"type": "assistant", "message": {"id": str(i), "usage": {"input_tokens": 2, "cache_read_input_tokens": 20000}, "content": [{"type": "text", "text": f"Fault {i}."}, {"type": "tool_use", "id": str(i), "name": "Read", "input": {"file_path": file}}]}})
     say({"type": "user", "message": {"content": [{"type": "tool_result", "tool_use_id": str(i), "content": f"output {i}"}]}})
     import time; time.sleep(0.02)
-    out = subprocess.run(hook, shell=True, input=json.dumps({"tool_name": "Read", "tool_input": {"file_path": file}}), capture_output=True, text=True).stdout; told.write(out)
+    told.write(hook("PostToolUse", tool_name="Read", tool_use_id=str(i), tool_input={"file_path": file})); out = hook("PostToolBatch", tool_calls=[{"tool_use_id": str(i)}])
     if out and json.loads(out).get("continue") is False:
         say({"type": "result", "subtype": "success", "terminal_reason": "hook_stopped", "is_error": False, "result": "", "total_cost_usd": 0.01, "modelUsage": use}); sys.exit()
 say({"type": "result", "subtype": "success", "terminal_reason": "completed", "is_error": False, "result": "Done.", "total_cost_usd": 0.01, "modelUsage": use})
@@ -1327,6 +1328,28 @@ fn what_git_would_take_is_handed_over() {
     // What can't be read can't be promised.
     fs::File::create(p.root.join("huge.bin")).unwrap().set_len(17 << 20).unwrap();
     assert!(p.ends("claude", "").unwrap().contains("huge.bin is larger than 16 MB"));
+}
+
+/// Somebody keeps the home folder in git and leaves out what isn't named there. Then git knows nothing of the project, and "nothing is there" would be wrong.
+#[test]
+fn a_project_that_git_leaves_out_is_looked_into() {
+    let p = Project::new(END);
+    fs::remove_dir_all(p.root.join(".git")).unwrap();
+    p.put("../.gitignore", "*\n");
+    p.git(&["init", "-q", ".."]);
+    p.apply(&[]);
+    p.put("src/a.txt", "DO-NOT-SHIP");
+    assert!(p.ends("claude", "").unwrap().contains("- src/a.txt: "));
+    // Also if git keeps one of its files.
+    p.git(&["add", "-f", "AGENTS.md"]);
+    assert!(p.ends("claude", "").unwrap().contains("- src/a.txt: "));
+    // A project of its own may leave out nearly everything, and says itself what counts.
+    p.git(&["init", "-q"]);
+    p.put(".gitignore", "*\n!kept.txt\n");
+    assert_eq!(p.ends("claude", ""), None);
+    p.put("src/kept.txt", "DO-NOT-SHIP");
+    p.git(&["add", "-f", "src/kept.txt"]);
+    assert!(p.ends("claude", "").unwrap().contains("- src/kept.txt: "));
 }
 
 /// The project's own settings of git can name a program. gal runs outside the sandbox of the agent, and must not start it.

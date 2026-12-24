@@ -4,14 +4,22 @@
 //! reads more with every step. Here gal works the question out anew for each request, from the project's items and the list of what happened: the rules for the
 //! places that the request names, the last requests in a few lines, and the tools that the rules leave. The agent carries it out, and `gal follow` decides what
 //! follows from each action, as always.
+//!
+//! It asks only when it is surprised (parts 8 to 10). What a program can find out isn't asked: which part of the project a request is about. The model answers with
+//! every step at once, and is asked again only if one of them went wrong. It thinks little, and more only when that wasn't enough.
 
 use crate::agent::Agent;
+use crate::apply::count;
+use crate::find::{self, Part};
+use crate::finish;
 use crate::follow::{histories, real};
 use crate::form::{self, Decision, Event, Item};
 use crate::guide;
 use crate::record::{sum, Record};
 use crate::table::{clean, colour, paint};
+use crate::walk::{walk, Limits};
 use serde_json::{json, Value};
+use std::collections::{HashMap, HashSet};
 use std::io::{BufRead, BufReader, IsTerminal, Write};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
@@ -30,7 +38,11 @@ It doesn't send tool servers.
 What Claude Code may do stays with its own permissions and your rules.";
 
 /// What the agent is told about its work. The rest of the question comes from the project.
-const WORDS: &str = "You are a coding agent. You work with your tools in the project's folder, which is where you are now. Do what is asked, and no more. Don't look around first, and don't run checks that nobody asked for: this project has its own. If you need to know more about the project than what is here, look into its files. What a tool gives you is kept for a few steps only: if you will need something from it later, say it in one short sentence. When everything is done, say in one or two sentences what you did.";
+const WORDS: &str = "You are a coding agent. You work with your tools in the project's folder, which is where you are now. Do what is asked, and no more. Don't look around first, and don't run checks that nobody asked for: this project has its own.
+
+Answer with every step at once: all calls of tools that the work needs, in the order in which they have to happen. They run one after another. A file that is shown here can be changed without reading it first. You are asked again only if a call goes wrong or if you want to see what it gives. So if your calls finish the work when they go well, begin the answer with `Done:` and one or two sentences for the person who asked, as if they had gone well. If you have to see something first, ask for all of it at once, and leave `Done:` out. If you aren't sure, don't think about it for long: try the likeliest, and run what shows whether it was right.
+
+What a tool gives you is kept for a few steps only: if you will need something from it later, say it in one short sentence.";
 /// The tools of a question, and what each of them does. A tool that the rules always refuse stays out.
 const TOOLS: [(&str, &str); 4] = [("Read", "read"), ("Edit", "write"), ("Write", "write"), ("Bash", "run")];
 /// The last requests take up so many letters at most, however long the list is. So a question doesn't grow.
@@ -40,9 +52,9 @@ const ONE_BEFORE: usize = 300;
 const FILES: usize = 6000;
 const NAMES: usize = 60;
 /// A long request is asked in stretches. The next one gets the last steps whole and one line for each step before.
-/// A new question has to be stored by the maker, and an old one is read again with every step. At list prices the first costs twice a token's price and the
-/// second a tenth. A stretch ends when reading again has cost as much as a new question does: so this costs at most twice what it would if the end were known.
-const STORE: f64 = 2.0;
+/// A new question has to be stored by the maker, and an old one is read again with every step. At list prices the first costs 1.25 times a token's price and
+/// the second a tenth. A stretch ends when reading again has cost as much as a new question does: so this costs at most twice what it would if the end were known.
+const STORE: f64 = 1.25;
 const AGAIN: f64 = 0.1;
 /// Tokens for a letter, and for the tools that Claude Code describes in every question.
 const LETTER: f64 = 0.3;
@@ -54,8 +66,27 @@ const SAID: usize = 460;
 const LINES: usize = 16_000;
 /// More stretches than this for one request means that it doesn't come to an end.
 const MOST: usize = 100;
+/// For a request that names no file: so many letters of the likeliest parts of the project, from the first so many, and the names of some others.
+const LIKELY: usize = 14_000;
+const FIRST: usize = 10;
+const OTHERS: usize = 40;
+/// A part goes whole if it weighs at least so much of what the likeliest one does.
+const NEAR: f64 = 0.5;
+/// A file up to this length goes whole.
+const SHORT: usize = 4_000;
+/// A longer file isn't looked into, and neither is more than this of a project.
+const LONGEST: u64 = 400_000;
+const ALL: u64 = 12_000_000;
+/// How much it thinks. The next one comes when so many questions didn't bring it to an end and the last one went wrong too.
+const THINKS: [&str; 3] = ["low", "medium", "high"];
+const ENOUGH: usize = 5;
+/// With this the agent says that its calls finish the work if they go well.
+const DONE: &str = "Done:";
 /// Claude Code's documented settings for leaving out the guidance that `guide` puts into the question. Every control stays on.
 const OFF: [(&str, &str); 2] = [("CLAUDE_CODE_DISABLE_CLAUDE_MDS", "1"), ("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "1")];
+
+/// How long the maker stores a question, also documented. Whoever has set one of these has decided.
+const KEEPS: [&str; 3] = ["FORCE_PROMPT_CACHING_5M", "ENABLE_PROMPT_CACHING_1H", "CLAUDE_CODE_PROMPT_CACHE_TTL"];
 
 struct Asker {
     root: PathBuf,
@@ -140,12 +171,15 @@ impl Asker {
     /// The question for one request: the rules for the places that it names, what happened before, and the request.
     fn question(&self, request: &str, steps: &[Step]) -> Result<String, String> {
         let (mut parts, happened, mut places) = (Vec::new(), self.happened()?, places(request));
-        // "Make it faster" is about what the last request touched.
+        let (mut likely, mut others) = (Vec::new(), Vec::new());
+        // "Make it faster" is about what the last request touched, and "Prices are rounded in the wrong way" about the part that does it.
         if places.is_empty() {
             let last = happened.iter().rposition(|e| e.effect.as_deref() == Some("prompt")).unwrap_or(0);
             places.extend(happened[last..].iter().filter(|e| e.allowed).filter_map(|e| e.target.clone()));
+            (likely, others) = self.likely(request, &places);
         }
-        let rules = self.guidance(&places);
+        let about: Vec<String> = places.iter().chain(likely.iter().map(|p| &p.file)).cloned().collect();
+        let rules = self.guidance(&about);
         if !rules.is_empty() {
             parts.push(format!("Rules of this project for what you will touch:\n{}", rules.iter().map(|r| format!("- {r}\n")).collect::<String>()));
         }
@@ -154,6 +188,20 @@ impl Asker {
             parts.push(format!("Files that are there now: {}\n", beside.join(", ")));
         }
         parts.extend(self.files(&places));
+        if !likely.is_empty() {
+            let shown: String = likely.iter().map(|p| format!("{}{}{}\n```\n{}\n```\n", p.file, if p.name.is_empty() { "" } else { ": " }, p.name, p.text)).collect();
+            parts.push(format!("Parts of the project that this may be about, the likeliest first:\n{shown}"));
+        }
+        if !others.is_empty() {
+            let mut files: Vec<(&str, Vec<&str>)> = Vec::new();
+            for part in &others {
+                match files.iter_mut().find(|(f, _)| *f == part.file) {
+                    Some((_, names)) => names.push(&part.name),
+                    None => files.push((&part.file, vec![&part.name])),
+                }
+            }
+            parts.push(format!("Parts that are less likely, by file:\n{}", files.iter().map(|(f, names)| format!("{f}: {}\n", names.join("; ")).replace(": \n", "\n")).collect::<String>()));
+        }
         let before = before(&happened);
         if !before.is_empty() {
             parts.push(format!("What happened before, the last one at the end:\n{before}"));
@@ -234,6 +282,69 @@ impl Asker {
         out
     }
 
+    /// The parts of the project that a request without a place is likely to be about, and the next ones. Not from the files that go along anyway.
+    fn likely(&self, request: &str, places: &[String]) -> (Vec<Part>, Vec<Part>) {
+        let (settings, mut left) = (guide::settings(&self.root, self.with_user()), ALL);
+        // What git leaves out was built from the rest or is nobody else's business.
+        let named: Option<HashSet<PathBuf>> = finish::named(&self.root).map(|all| all.into_iter().collect());
+        let files = walk(&self.root, Limits::default()).map(|w| w.files).unwrap_or_default();
+        let made = |f: &str| f.ends_with(".lock") || f.contains(".min.") || f.contains("-lock.") || f.ends_with(".map");
+        let (mut all, mut texts) = (Vec::new(), HashMap::new());
+        for file in files.into_iter().filter(|f| named.as_ref().is_none_or(|n| n.contains(Path::new(&f.path))) && f.bytes <= LONGEST && !hidden(&f.path) && !made(&f.path) && !places.contains(&f.path)) {
+            let path = self.root.join(&file.path);
+            // A link leads to a file that is here under its own name too.
+            if file.bytes > left || path.is_symlink() || !self.may_be_read(&file.path) || !guide::reads_freely(&self.root, &settings, &file.path) {
+                continue;
+            }
+            // What isn't text can't be read as such.
+            let Ok(text) = std::fs::read_to_string(path) else { continue };
+            left -= file.bytes;
+            all.extend(find::parts(&file.path, &text));
+            texts.insert(file.path, text);
+        }
+        let ranked = find::ranked(all, request);
+        let best = ranked.first().map_or(0.0, |(weight, _)| *weight);
+        let (mut whole, mut others, mut room): (Vec<Part>, Vec<Part>, usize) = (Vec::new(), Vec::new(), LIKELY);
+        for (n, (weight, part)) in ranked.into_iter().enumerate() {
+            if whole.iter().any(|w| w.file == part.file && w.name.is_empty()) {
+                continue;
+            }
+            // Of a short file, all of it says more than its parts.
+            let all = texts.get(&part.file).filter(|t| t.len() <= SHORT).map(|t| Part { file: part.file.clone(), name: String::new(), text: t.trim_end().into() });
+            let part = all.unwrap_or(part);
+            if n < FIRST && weight >= best * NEAR && part.text.len() <= room {
+                room -= part.text.len();
+                whole.push(part);
+            } else if others.len() < OTHERS && weight >= best * NEAR / 2.0 && !others.contains(&part) {
+                others.push(part);
+            }
+        }
+        (whole, others)
+    }
+
+    /// Whether the work can end with its last action. Not if somebody wants a word with the agent after an action or at the end: a program of anybody, a plugin
+    /// or a rule. Then Claude Code asks once more, as it does by itself.
+    fn nobody_waits(&self) -> bool {
+        let waits = |item: &Item| {
+            let effect = item.on.as_ref().and_then(|on| on.get("effect")).and_then(Value::as_str);
+            let told_later = !item.when.is_empty() || !matches!(effect, None | Some("read" | "write"));
+            effect == Some("finish") || told_later && item.word().is_some_and(|(word, _)| word != "decide")
+        };
+        let more = self.more.iter().any(|m| m.starts_with("--settings") || m.starts_with("--plugin"));
+        !more && !self.items.iter().any(waits) && !guide::settings(&self.root, self.with_user()).iter().any(|(_, one)| guide::waits(one))
+    }
+
+    /// Whether somebody has said how much the agent should think.
+    fn thinks_as_told(&self) -> bool {
+        let set = |item: &Item| item.word().is_some_and(|(word, v)| word == "set" && v.get("effort").is_some());
+        self.more.iter().any(|m| m.starts_with("--effort")) || std::env::var_os("CLAUDE_CODE_EFFORT_LEVEL").is_some() || self.items.iter().any(set) || self.in_settings(&["effortLevel", "modelSettings"])
+    }
+
+    /// Whether Claude Code's settings name one of these.
+    fn in_settings(&self, keys: &[&str]) -> bool {
+        guide::settings(&self.root, self.with_user()).iter().any(|(_, one)| keys.iter().any(|k| one.get(k).is_some()))
+    }
+
     /// A file goes into a question only if no rule has anything against reading it, also a rule that waits for something to happen.
     fn may_be_read(&self, place: &str) -> bool {
         let event = Event { by: "model".into(), effect: Some("read".into()), target: Some(place.into()), allowed: true, ..Event::default() };
@@ -278,34 +389,42 @@ impl Asker {
 
     fn ask(&self, request: &str) -> Result<(), String> {
         let person = |effect: &str, result: &str| Event { by: "person".into(), effect: Some(effect.into()), result: Some(result.into()), allowed: true, ..Event::default() };
-        let (mut events, mut used, mut steps) = (vec![person("prompt", request)], Used::default(), Vec::new());
+        let (mut events, mut used, mut steps, mut thinks) = (vec![person("prompt", request)], Used::default(), Vec::new(), 0);
         let mut answer = None;
         for _ in 0..MOST {
-            answer = self.stretch(&self.question(request, &steps)?, &mut steps, &mut events, &mut used)?;
+            answer = self.stretch(&self.question(request, &steps)?, &mut steps, &mut events, &mut used, &mut thinks)?;
             if answer.is_some() {
                 break;
             }
         }
         let text = answer.ok_or(format!("{} steps, and it isn't done. Ask for a smaller part of it", steps.len()))?;
         println!("\n{}\n", text.lines().map(clean).collect::<Vec<_>>().join("\n"));
-        println!("{}", paint(&format!("{} questions, {} tokens read, ${:.4}", used.questions, thousands(used.read), used.dollars), "2", colour()));
+        println!("{}", paint(&format!("{}, {} tokens read, ${:.4}", count(used.questions, "question"), thousands(used.read), used.dollars), "2", colour()));
         events.push(Event { by: "model".into(), ..person("say", &text) });
         self.keep(events)
     }
 
     /// Asks once and lets the agent work for a few steps. Gives its answer, or nothing if it isn't done yet.
-    fn stretch(&self, question: &str, steps: &mut Vec<Step>, events: &mut Vec<Event>, used: &mut Used) -> Result<Option<String>, String> {
-        // What was told already, so that a rule for a place comes once, when the agent gets there. Beside it, `touched` finds that the stretch ends.
+    fn stretch(&self, question: &str, steps: &mut Vec<Step>, events: &mut Vec<Event>, used: &mut Used, thinks: &mut usize) -> Result<Option<String>, String> {
+        // What was told already, so that a rule for a place comes once, when the agent gets there. Beside it are the marks for `touched`.
         let told = histories().map(|f| f.join(format!("asked-{}.told", std::process::id())));
         let mut claude = Command::new("claude");
         claude.current_dir(&self.root).envs(OFF).args(["-p", "--output-format", "stream-json", "--verbose", "--strict-mcp-config", "--disable-slash-commands"]);
+        // What a question holds is stored for five minutes and not for an hour, which costs less. Nobody asks for it later than that.
+        if !KEEPS.iter().any(|name| std::env::var_os(name).is_some()) && !self.in_settings(&["promptCacheTtl"]) {
+            claude.env(KEEPS[0], "1");
+        }
         claude.args(["--system-prompt", &self.words(), "--tools", &self.tools().join(",")]);
         if let (Some(told), Ok(gal)) = (&told, std::env::current_exe()) {
             let _ = std::fs::remove_file(told);
-            let _ = std::fs::remove_file(told.with_extension(END));
+            let _ = std::fs::remove_file(told.with_extension(MARKS));
             crate::follow::add_to(told, question)?;
             let command = format!("'{}' ask --touched", gal.to_string_lossy().replace('\'', "'\\''"));
-            claude.env(TOLD, told).args(["--settings", &json!({"hooks": {"PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": command}]}]}}).to_string()]);
+            let hook = json!([{"hooks": [{"type": "command", "command": command}]}]);
+            claude.env(TOLD, told).args(["--settings", &json!({"hooks": {"PostToolUse": hook, "PostToolBatch": hook}}).to_string()]);
+        }
+        if !self.thinks_as_told() {
+            claude.args(["--effort", THINKS[*thinks]]);
         }
         claude.args(self.model.iter().flat_map(|m| ["--model", m])).args(&self.more).stdin(Stdio::piped()).stdout(Stdio::piped());
         let mut started = claude.spawn().map_err(|e| format!("Claude Code didn't start: {}", e.kind()))?;
@@ -313,7 +432,9 @@ impl Asker {
         started.stdin.take().ok_or("Claude Code has no input")?.write_all(question.as_bytes()).map_err(|e| format!("Claude Code doesn't listen: {}", e.kind()))?;
         let words = self.words();
         let new = |steps: &[Step]| DESCRIBED + LETTER * (words.len() + question.len() + begun(steps).map_or(0, |b| b.len())) as f64;
-        let (mut answer, mut seen, mut again, mut ends) = (None, String::new(), 0.0, false);
+        let mark = |word: &str| told.as_ref().map_or(Ok(()), |t| crate::follow::add_to(&t.with_extension(MARKS), &format!("{word}\n")));
+        let (mut answer, mut seen, mut again, mut ends, mut asked, mut harder) = (None, String::new(), 0.0, false, 0, false);
+        let free = self.nobody_waits();
         for line in BufReader::new(started.stdout.take().ok_or("Claude Code has no output")?).lines() {
             let Ok(said) = serde_json::from_str::<Value>(&line.map_err(|e| e.to_string())?) else { continue };
             let parts = said["message"]["content"].as_array().map_or(&[][..], Vec::as_slice);
@@ -321,12 +442,12 @@ impl Asker {
                 Some("assistant") => {
                     let id = said["message"]["id"].as_str().unwrap_or_default();
                     if id != seen {
-                        (used.questions, seen) = (used.questions + 1, id.into());
+                        (used.questions, asked, seen) = (used.questions + 1, asked + 1, id.into());
                         let read: f64 = ["input_tokens", "cache_read_input_tokens", "cache_creation_input_tokens"].iter().filter_map(|k| said["message"]["usage"][k].as_f64()).sum();
                         let fresh = new(steps);
                         again += AGAIN * (read - fresh).max(0.0);
-                        if let Some(told) = told.as_ref().filter(|_| !ends && again >= STORE * fresh) {
-                            crate::follow::add_to(&told.with_extension(END), "")?;
+                        if !ends && again >= STORE * fresh {
+                            mark(ENDS)?;
                             ends = true;
                         }
                         steps.push(Step::default());
@@ -336,6 +457,9 @@ impl Asker {
                         if let Some(text) = part["text"].as_str() {
                             step.said.push_str(text);
                         } else if part["type"] == "tool_use" {
+                            if let Some(id) = part["id"].as_str().filter(|_| free && step.said.trim_start().starts_with(DONE)) {
+                                mark(&format!("{LAST} {id}"))?;
+                            }
                             step.did.push_str(&format!("{}; ", self.show_action(part, events)));
                         }
                     }
@@ -349,6 +473,11 @@ impl Asker {
                         if back["is_error"] != true {
                             continue;
                         }
+                        // Little thought wasn't enough. What was tried goes along into the next question.
+                        if asked >= ENOUGH && !ends && *thinks + 1 < THINKS.len() && !self.thinks_as_told() {
+                            mark(ENDS)?;
+                            (ends, harder) = (true, true);
+                        }
                         // The action didn't happen, so it isn't in the list of what was written.
                         if let Some(e) = events.iter_mut().find(|e| e.target.is_some() && e.result.as_deref() == back["tool_use_id"].as_str()) {
                             e.allowed = false;
@@ -361,17 +490,22 @@ impl Asker {
             }
         }
         let ended = started.wait().map_err(|e| e.to_string())?;
-        let _ = told.map(|t| std::fs::remove_file(t.with_extension(END)).and(std::fs::remove_file(t)));
+        let marks = told.map(|t| (std::fs::read_to_string(t.with_extension(MARKS)).unwrap_or_default(), std::fs::remove_file(t.with_extension(MARKS)), std::fs::remove_file(t)).0).unwrap_or_default();
         let answer = answer.ok_or(format!("Claude Code stopped before it answered ({ended})"))?;
         let number = |m: &Value| ["inputTokens", "cacheReadInputTokens", "cacheCreationInputTokens"].iter().filter_map(|k| m[k].as_u64()).sum::<u64>();
         used.read += answer["modelUsage"].as_object().map_or(0, |all| all.values().map(number).sum());
         used.dollars += answer["total_cost_usd"].as_f64().unwrap_or_default();
         let text = answer["result"].as_str().unwrap_or_default();
+        let said = |text: &str| Ok(Some(text.trim_start().strip_prefix(DONE).unwrap_or(text).trim().into()));
         match answer["terminal_reason"].as_str() {
             // Somebody else's hook can end the work too. Then it has ended.
-            Some("hook_stopped") if ends => Ok(None),
+            Some("hook_stopped") if marked(&marks, OVER) => said(steps.last().map_or("", |s| s.said.as_str())),
+            Some("hook_stopped") if marked(&marks, ANEW) => {
+                *thinks += usize::from(harder);
+                Ok(None)
+            }
             _ if answer["is_error"] == true => Err(format!("Claude Code says: {}", clean(&short(text, 300)))),
-            _ => Ok(Some(text.into())),
+            _ => said(text),
         }
     }
 
@@ -404,24 +538,51 @@ impl Asker {
     }
 }
 
-/// Where `touched` finds what the agent was told already.
+/// Where `touched` finds what the agent was told already, and beside it one mark in a line.
 const TOLD: &str = "GAL_ASK_TOLD";
-const END: &str = "end";
+const MARKS: &str = "marks";
+/// `stretch` marks each call that the agent called its last, and that a new question is cheaper from here.
+const LAST: &str = "last";
+const ENDS: &str = "ends";
+/// `touched` marks each call that went well, and how it ended the work.
+const WENT: &str = "went";
+const OVER: &str = "over";
+const ANEW: &str = "anew";
 
-/// After each action: ends the stretch if it is time. And the rules for a place that the request didn't name come when the agent gets there, each one once.
+fn marked(marks: &str, word: &str) -> bool {
+    marks.lines().any(|l| l == word)
+}
+
+/// Claude Code starts this after each action that went well, and once after all actions of one answer.
 fn touched() -> i32 {
     let told = std::env::var_os(TOLD).map(PathBuf::from);
-    let call: Option<Value> = serde_json::from_reader(std::io::stdin().lock()).ok();
-    if told.as_ref().is_some_and(|t| t.with_extension(END).exists()) {
-        println!("{}", json!({"continue": false, "stopReason": "gal asks anew from here."}));
+    let (Some(told), Ok(call)) = (told, serde_json::from_reader::<_, Value>(std::io::stdin().lock())) else { return 0 };
+    let file = told.with_extension(MARKS);
+    let mark = |word: &str| crate::follow::add_to(&file, &format!("{word}\n")).is_ok();
+    if call["hook_event_name"] == "PostToolBatch" {
+        let marks = std::fs::read_to_string(&file).unwrap_or_default();
+        let ids: Vec<&str> = call["tool_calls"].as_array().into_iter().flatten().map(|c| c["tool_use_id"].as_str().unwrap_or_default()).collect();
+        let all = |word: &str| !ids.is_empty() && ids.iter().all(|id| marked(&marks, &format!("{word} {id}")));
+        let end = if all(LAST) && all(WENT) { OVER } else { ANEW };
+        if (end == OVER || marked(&marks, ENDS)) && mark(end) {
+            println!("{}", json!({"continue": false, "stopReason": if end == OVER { "It is done." } else { "gal asks anew from here." }}));
+        }
         return 0;
     }
-    let (Some(told), Some(call), Ok(asker)) = (told, call, Asker::new(None, Vec::new())) else { return 0 };
-    let Some(place) = call["tool_input"]["file_path"].as_str().and_then(|p| real(Path::new(p)).strip_prefix(&asker.root).ok().map(|p| p.to_string_lossy().into_owned())) else { return 0 };
-    let known = std::fs::read_to_string(&told).unwrap_or_default();
-    let new: String = asker.guidance(&[place]).into_iter().filter(|t| !known.contains(t.as_str())).map(|t| format!("- {t}\n")).collect();
-    if !new.is_empty() && crate::follow::add_to(&told, &new).is_ok() {
-        println!("{}", json!({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": format!("Rules of this project for this place:\n{new}")}}));
+    // The rules for a place that the request didn't name come when the agent gets there, each one once. Then it hasn't heard everything yet, so this isn't its last call.
+    let new = Asker::new(None, Vec::new()).map(|asker| {
+        let place = call["tool_input"]["file_path"].as_str().and_then(|p| real(Path::new(p)).strip_prefix(&asker.root).ok().map(|p| p.to_string_lossy().into_owned()));
+        let known = std::fs::read_to_string(&told).unwrap_or_default();
+        place.map_or(String::new(), |p| asker.guidance(&[p]).into_iter().filter(|t| !known.contains(t.as_str())).map(|t| format!("- {t}\n")).collect())
+    });
+    match new {
+        Ok(new) if new.is_empty() => {
+            mark(&format!("{WENT} {}", call["tool_use_id"].as_str().unwrap_or_default()));
+        }
+        Ok(new) if crate::follow::add_to(&told, &new).is_ok() => {
+            println!("{}", json!({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": format!("Rules of this project for this place:\n{new}")}}));
+        }
+        _ => {}
     }
     0
 }

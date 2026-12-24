@@ -43,7 +43,7 @@ If your register needs a key to be read, put it into `GAL_REGISTER_TOKEN`. It go
 |---|---|
 | it holds | every rule with this number was seen to hold, on every computer that sent something |
 | it doesn't hold | a rule was seen not to hold, or only partly, or the decision's last day is over |
-| not known | nobody has tried it, the try is too old, the rules have changed since, or an agent worked without asking `gal` |
+| not known | nobody has tried it in every agent that works with these rules, the try is too old, the rules have changed since, or an agent worked without asking `gal` |
 
 "Not known" is never shown as "it holds". That is the point of it: a file with a rule in it is no evidence.
 

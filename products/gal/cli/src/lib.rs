@@ -18,6 +18,7 @@ pub mod ask;
 pub mod check;
 pub mod company;
 pub mod compose;
+pub mod find;
 pub mod finish;
 pub mod follow;
 pub mod form;

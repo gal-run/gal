@@ -34,9 +34,8 @@ pub struct Entry {
 /// Reads a file or an address. Returns the short name of the register, the entries that count today, and how many are over.
 pub fn read(from: &str) -> Result<(String, Vec<Entry>, usize), String> {
     let (name, all) = if from.contains("://") {
-        let host = from.split("://").nth(1).and_then(|r| r.split(['/', '?', '#']).next()).unwrap_or(from);
         let key = std::env::var("GAL_REGISTER_TOKEN").ok().filter(|t| !t.is_empty());
-        (host.to_string(), pages(from, key.as_deref())?)
+        pages(from, key.as_deref())?
     } else {
         let mut text = String::new();
         let wrong = |e: std::io::Error| format!("{from}: {}", e.kind());
@@ -121,15 +120,19 @@ fn words(value: &Value) -> Option<String> {
     (!text.is_empty()).then_some(text)
 }
 
-/// All pages of an address, with the key that the register wants.
-fn pages(from: &str, key: Option<&str>) -> Result<Vec<Map<String, Value>>, String> {
+/// The name of an address and all its pages, with the key that the register wants.
+fn pages(from: &str, key: Option<&str>) -> Result<(String, Vec<Map<String, Value>>), String> {
     let agent = ureq::AgentBuilder::new().timeout(Duration::from_secs(20)).redirects(0).build();
-    let start = agent.get(from).request_url().map_err(|_| format!("{from} isn't an address"))?;
+    // What is wrong with it isn't repeated, because a key can stand in it.
+    let start = agent.get(from).request_url().map_err(|_| "the register needs an address such as https://risks.example.com/decisions")?;
+    if start.as_url().username() != "" || start.as_url().password().is_some() {
+        return Err("a key has no place in the address, where others can see it. Put it into GAL_REGISTER_TOKEN".into());
+    }
     let (mut next, mut all) = (Some(from.to_string()), Vec::new());
     for _ in 0..PAGES {
-        let Some(page) = next.take() else { return Ok(all) };
+        let Some(page) = next.take() else { return Ok((start.host().into(), all)) };
         let mut request = agent.get(&page).set("Accept", "application/json");
-        let at = request.request_url().map_err(|_| format!("{page} isn't an address"))?;
+        let at = request.request_url().map_err(|_| "the register names a next page that isn't an address")?;
         // The key goes nowhere else, whatever a page names as the next one.
         if (at.scheme(), at.host(), at.port()) != (start.scheme(), start.host(), start.port()) {
             return Err(format!("the register goes on at another address, {}", at.host()));
@@ -201,7 +204,8 @@ mod tests {
     fn all_pages_are_read_and_the_key_goes_nowhere_else() {
         let page = |id: u8, next: &str| (200, format!(r#"{{"results": [{{"ref_id": "R-{id}", "name": "n"}}], "next": {next}}}"#));
         let (at, asked) = serve(vec![page(1, "\"HERE/api?offset=1\""), page(2, "null")]);
-        assert_eq!(pages(&format!("{at}/api"), Some("Token abc")).unwrap().len(), 2);
+        let (name, all) = pages(&format!("{at}/api"), Some("Token abc")).unwrap();
+        assert_eq!((name.as_str(), all.len()), ("127.0.0.1", 2));
         let asked = asked.join().unwrap();
         assert!(asked[1].starts_with("GET /api?offset=1 ") && asked.iter().all(|a| a.contains("Authorization: Token abc")), "{asked:?}");
         let (at, asked) = serve(vec![page(1, "\"http://127.0.0.1:1/x\"")]);
@@ -211,5 +215,8 @@ mod tests {
             assert!(pages(&serve(vec![(code, String::new())]).0, Some("abc")).unwrap_err().contains(why));
         }
         assert!(pages("http://risks.example.com/", Some("abc")).unwrap_err().contains("use an https address"));
+        // A key in the address would stand in the project's file later.
+        let said = pages("https://dana:secret@risks.example.com/", None).unwrap_err();
+        assert!(said.contains("GAL_REGISTER_TOKEN") && !said.contains("secret"), "{said}");
     }
 }

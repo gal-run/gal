@@ -841,6 +841,8 @@ impl<'a> Moment<'a> {
         let (effect, text) = (event.effect.as_deref().unwrap_or_default(), event.text.as_ref());
         let work = match effect {
             FINISH => text.cloned().unwrap_or_default(),
+            // Taking something out can be against a sentence too.
+            _ if effect == "write" && text.is_some_and(|t| t.trim().is_empty()) => part("What it does", Some(&"it takes text out, and puts nothing in its place".into())) + &part("Where", event.target.as_ref()),
             _ => part("What it does", event.effect.as_ref()) + &part("Where", event.target.as_ref()) + &part("The text", text.filter(|t| Some(*t) != event.target.as_ref())),
         };
         let against = |why: String| {
@@ -855,8 +857,8 @@ impl<'a> Moment<'a> {
                     against("It can't be seen what is written there, so nobody looked at it. Write it with your own tool.".into());
                     return None;
                 }
-                // Nothing is left that could be against the sentence.
-                Some(text) if text.trim().is_empty() => return Some(json!("allow")),
+                // No file is new or changed, so there is nothing to look at.
+                Some(text) if effect == FINISH && text.trim().is_empty() => return Some(json!("allow")),
                 _ => {}
             }
         }

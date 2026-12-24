@@ -311,6 +311,10 @@ fn another_agent_can_only_refuse_more() {
     // What is too long isn't cut, because nobody would look at the rest.
     let refused = it.write("docs/a.md", &"a ".repeat(60_000));
     assert!(refused["permissionDecisionReason"].as_str().unwrap().contains("longer than 100000 letters"), "{refused}");
+    // Taking everything out can be against the sentence too, so somebody has to look.
+    let n = it.asked().len();
+    assert_eq!(it.write("docs/a.md", "")["permissionDecision"], "deny");
+    assert!(it.asked().len() == n + 1 && it.asked()[n].contains("it takes text out"));
     let asked = it.asked().len();
     assert_eq!(it.write("src/a.js", "1\n")["permissionDecision"], Value::Null);
     assert_eq!(it.asked().len(), asked, "nobody is asked about another file");
@@ -582,6 +586,12 @@ fn a_project_in_the_project_is_looked_into() {
     fs::create_dir(it.root.join("libs/lib")).unwrap();
     let (code, said) = it.gal(&["check", "--since", "main"]);
     assert!(code == 1 && said.contains("  libs/lib/: deny write libs/lib/*"), "{said}");
+    // Files that somebody puts there without git are new, whatever the number says.
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 0 && said.contains("0 files changed"), "{said}");
+    it.put("libs/lib/theirs.js", "1\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("  libs/lib/theirs.js: deny write libs/lib/*"), "{said}");
 }
 
 /// In a clone without the texts of old files, git fetches one when it needs it, and the project's settings say with which program.

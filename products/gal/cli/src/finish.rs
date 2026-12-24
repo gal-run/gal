@@ -15,7 +15,7 @@ const LARGEST: u64 = 16 << 20;
 /// The names of the files that are handed over, seen from the project's folder: those that git would take, or all of them if git can't say it.
 pub fn files(root: &Path) -> Result<Vec<String>, String> {
     let mut out = Vec::new();
-    match root.ancestors().any(|f| f.join(".git").exists()).then(|| by_git(root)).flatten() {
+    match named(root) {
         Some(names) => {
             for name in names {
                 // What git shows as one folder is a project of its own. It lies here too, so it is looked into.
@@ -27,6 +27,17 @@ pub fn files(root: &Path) -> Result<Vec<String>, String> {
     out.sort();
     out.dedup();
     out.into_iter().map(|p| p.into_os_string().into_string().map_err(|p| format!("the name of {} can't be read", p.to_string_lossy()))).collect()
+}
+
+/// The names that git would take. None if it can't say it.
+pub fn named(root: &Path) -> Option<Vec<PathBuf>> {
+    let asked = root.ancestors().any(|f| f.join(".git").exists()) && !is_left_out(root);
+    asked.then(|| names(root, &["ls-files", "-z", "--cached", "--others", "--exclude-standard"])).flatten()
+}
+
+/// Whether the project lies in a folder that git keeps without it, such as a home folder with a list of what to keep. Then git names no file of it.
+fn is_left_out(root: &Path) -> bool {
+    !root.join(".git").exists() && git(root, &["check-ignore", "--quiet", "--no-index", "."]).is_some()
 }
 
 /// What git kept of a file: in which project, and under which name of its own.
@@ -45,6 +56,9 @@ impl Kept {
 /// Which of the files that are asked about are new, different or gone since this state of the project, each with what git kept of it. None if git can't say it. The
 /// files are read and compared here: git may start a program that the project names, and it can be told to overlook a change.
 pub fn changed(root: &Path, since: &str, about: &dyn Fn(&str) -> bool) -> Option<BTreeMap<String, Option<Kept>>> {
+    if is_left_out(root) {
+        return None;
+    }
     let mut out = BTreeMap::new();
     compare(root, "", since, about, &mut out)?;
     Some(out)
@@ -73,14 +87,21 @@ fn compare(project: &Path, under: &str, since: &str, about: &dyn Fn(&str) -> boo
             if about(&whole) && before.as_ref().is_none_or(|id| !same(project, &name, id)) {
                 out.insert(whole, before.map(|id| Kept { project: project.into(), id }));
             }
-        } else if !path.join(".git").exists() {
+            continue;
+        }
+        let fetched = path.join(".git").exists();
+        if !fetched {
             // A project in the project that wasn't fetched. Only its number can be compared, and nobody sees what is in it.
             let there = format!("{whole}/");
             if before.as_ref() != Some(&id) && (about(&whole) || about(&there)) {
                 out.insert(there, None);
             }
-        } else if before.is_none_or(|id| compare(&path, &format!("{whole}/"), &id, about, out).is_none()) {
-            // It is new here, or git doesn't know its old state any more. So all of it counts.
+            if fs::read_dir(&path).ok()?.next().is_none() {
+                continue;
+            }
+        }
+        if !fetched || before.is_none_or(|id| compare(&path, &format!("{whole}/"), &id, about, out).is_none()) {
+            // It is new here, git doesn't know its old state any more, or files lie there that git knows nothing of. So all of it counts.
             let mut all = Vec::new();
             below(project, Path::new(&name), &mut all).ok()?;
             for file in all {
@@ -140,16 +161,13 @@ fn git(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
     for (name, _) in std::env::vars_os().filter(|(name, _)| name.to_string_lossy().starts_with("GIT_")) {
         git.env_remove(name);
     }
-    git.env("GIT_NO_LAZY_FETCH", "1").env("GIT_OPTIONAL_LOCKS", "0");
+    // An empty list allows no way to another place, whatever the project's settings say about a single one.
+    git.env("GIT_ALLOW_PROTOCOL", "").env("GIT_NO_LAZY_FETCH", "1").env("GIT_OPTIONAL_LOCKS", "0");
     git.output().ok().filter(|o| o.status.success()).map(|o| o.stdout)
 }
 
 fn names(root: &Path, args: &[&str]) -> Option<Vec<PathBuf>> {
     Some(git(root, args)?.split(|b| *b == 0).filter(|name| !name.is_empty()).map(path).collect())
-}
-
-fn by_git(root: &Path) -> Option<Vec<PathBuf>> {
-    names(root, &["ls-files", "-z", "--cached", "--others", "--exclude-standard"])
 }
 
 #[cfg(unix)]

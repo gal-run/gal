@@ -62,6 +62,21 @@ func TestADecisionHoldsOnlyIfEveryRuleOfItWasSeenToHold(t *testing.T) {
 	}
 }
 
+// An agent that works somewhere else, or that doesn't ask, can't be left out of the answer.
+func TestAnAgentThatWasntTriedOrDoesntAskIsntCovered(t *testing.T) {
+	decisions, rules := []Decision{{Rule: "run git push", Ref: "R-1"}}, []Seen{{"deny run git push", []State{at("laptop", holds, "")}}}
+	for _, c := range []struct {
+		computer, agent, asks, want string
+	}{
+		{"laptop", "Claude Code", "yes", holds}, {"laptop", "Claude Code", unknown, holds}, {"laptop", "Claude Code", "no", unknown},
+		{"laptop", "Codex", "yes", unknown}, {"server", "Claude Code", "no", unknown}, {"server", "Claude Code", unknown, holds},
+	} {
+		if e := gather("shop", "shop", 30, decisions, rules, []Guard{{Computer: c.computer, Agent: c.agent, Asks: c.asks}}); e.Findings[0].State != c.want {
+			t.Errorf("%+v: %+v", c, e.Findings[0])
+		}
+	}
+}
+
 // whole is a project with one of each.
 func whole() Evidence {
 	asked := day.Add(-time.Hour)
@@ -74,7 +89,7 @@ func whole() Evidence {
 		{"deny read keys/**", []State{at("laptop", holds, ""), at("server", holds, "")}},
 		{"deny run git push", []State{at("laptop", "open", "it ran\n  anyway")}},
 		{"say \"Use pnpm.\"", []State{at("laptop", unknown, "it didn't come to it")}},
-	}, []Guard{{Computer: "laptop", Agent: "Claude Code", Asks: "yes", AskedAt: &asked, Refusals: 3, SentAt: day}, {Computer: "server", Agent: "Codex", Asks: "no", Why: "it worked at 10:00", SentAt: day}})
+	}, []Guard{{Computer: "laptop", Agent: "Claude Code", Asks: "yes", AskedAt: &asked, Refusals: 3, SentAt: day}, {Computer: "server", Agent: "Codex", Asks: unknown, Why: "it hasn't asked in the last days", SentAt: day}})
 }
 
 func TestTheDocumentSaysWhatIsKnownAndNoMore(t *testing.T) {

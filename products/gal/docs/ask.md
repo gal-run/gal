@@ -21,18 +21,38 @@ In a session of 40 requests, Claude Code with the same small model read 9.1 time
 
 1. A few sentences that say what an agent is.
 2. What is always in force: the items in `.agents/rules.gal` without a place, `CLAUDE.md` with the files of the project that it pulls in (a file from elsewhere is left out, and the question says so), your own `~/.claude/CLAUDE.md`, and one line for each skill of the project. If there is no `CLAUDE.md`, it takes `AGENTS.md`.
-3. The rules for the places that you name, from `.agents/rules.gal` and from `.claude/rules`. If you name none, as in "make it faster", it takes the places that the last request changed. When the agent gets to another place, the rules for that place come then.
+3. The rules for the places that you name, from `.agents/rules.gal` and from `.claude/rules`. If you name none, as in "make it faster", it takes the places that the last request changed, and [the parts of your project](#a-request-that-names-no-file) that the words of your request lead to. When the agent gets to another place, the rules for that place come then.
 4. The names of the files beside them, and the text of the files that you name if they are short.
 5. Your last requests, with what was written and answered, in 1,500 letters at most.
 6. Your request.
+
+### A request that names no file
+
+"Prices are rounded in the wrong way" names no file, and an agent would begin to search. `gal ask` does that without asking a model. It takes your files apart where a function or a section begins, and compares the words of each part with those of your request, as search engines do. The likeliest parts go along whole, in 14 KB at most, with the names of some more. When 245 faults in GAL's own program were told in a few words each, the right part went along for 137 of them, and its name for 64 more. For the others the agent has to search, as before. It looks only into files that `git` would take.
+
+### What stays out
 
 It leaves out files whose name starts with a dot, files outside the project, and every file that a rule may refuse: yours in `.agents/rules.gal` and Claude Code's own `Read` rules. If a hook of yours checks what is read, no file is put in, because the hook would never see it. (gal doesn't see the hooks of plugins.) If the agent needs more, it looks for it with its tools: Read, Edit, Write and Bash. A tool that your rules always refuse isn't offered.
 
 `--show` prints all of it. If the second part is long, give its rules a place: a rule with a place is sent only when it is needed.
 
+## When it asks again
+
+Most steps of an agent hold no surprise: it knows what it will do next before it hears how the last step went. So the agent is told to answer with all steps at once. Claude Code carries them out one after another, with its permissions and hooks for each. The next question comes only if there is something new to hear:
+
+- a step went wrong, or wasn't allowed,
+- the agent wanted to see something first, or
+- it came to a place with a rule that it hadn't heard yet.
+
+If nothing of that happens, one question is enough, and the agent's own sentence for that case is the answer that you get. In 60 small requests this took 144 questions instead of 225 and cost 22% less. All of them were right both ways, and it took a tenth longer ([what was measured](../../../research/agent-configuration/031-an-agent-made-of-queries/README.md#what-went-into-the-product)).
+
+Some things need a last word with the agent: a rule about [the end](format.md#check-the-work-at-the-end), a rule that depends on what happened before, a hook of yours after an action or at the end, a plugin. If you have one of them, there is one more question at the end, as in Claude Code itself.
+
+It also thinks little at first (`--effort low`). If five questions didn't bring it to an end and the last one went wrong too, it begins anew and thinks more, with what it has tried in the question. If you say how much it should think, with `-- --effort high`, in your rules or in Claude Code's settings (`effortLevel`), it keeps to that.
+
 ## A request that takes long
 
-Inside one request, too, Claude Code sends everything again with each step. Asking anew ends that, but a new question costs something as well: at list prices, storing it costs 20 times as much as reading it again. So `gal ask` lets Claude Code go on until reading again has cost as much as a new question would, and asks anew then: your request, one line for each step so far, and what the last three steps gave. That costs at most twice the best possible, and one step more. Short work is never interrupted.
+Inside one request, too, Claude Code sends everything again with each step. Asking anew ends that, but a new question costs something as well: at list prices, storing it costs 12 times as much as reading it again. So `gal ask` lets Claude Code go on until reading again has cost as much as a new question would, and asks anew then: your request, one line for each step so far, and what the last three steps gave. That costs at most twice the best possible, and one step more. Short work is never interrupted.
 
 The agent is told to say what it will need later. What it doesn't say and what isn't in a file is gone, and it has to look again.
 

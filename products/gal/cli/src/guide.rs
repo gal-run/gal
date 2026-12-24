@@ -91,6 +91,15 @@ fn guarded(settings: &Value) -> bool {
     })
 }
 
+/// Whether somebody else's program may have a word for the agent after an action or at its end. A plugin can bring such a program, and nobody sees it from here.
+pub fn waits(settings: &Value) -> bool {
+    let theirs = |moment: &str| {
+        let all = settings["hooks"][moment].as_array().into_iter().flatten().flat_map(|group| group["hooks"].as_array().into_iter().flatten());
+        all.into_iter().any(|h| !h["command"].as_str().unwrap_or_default().starts_with("gal follow claude ||"))
+    };
+    ["PostToolUse", "PostToolUseFailure", "PostToolBatch", "Stop"].into_iter().any(theirs) || settings["enabledPlugins"].as_object().is_some_and(|all| all.values().any(|on| on != false))
+}
+
 /// With `user`, also what the person wrote for all projects.
 pub fn texts(root: &Path, user: bool) -> Vec<Text> {
     let own = own_folder();
