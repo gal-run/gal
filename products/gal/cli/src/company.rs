@@ -219,10 +219,17 @@ pub fn own(home: &Path, projects: &[&Path]) -> BTreeSet<PathBuf> {
     OWN.iter().map(|path| home.join(path)).chain(theirs).collect()
 }
 
-/// The agent takes these rules off this computer only when a person says yes.
+/// The agent takes these rules off this computer only when a person says yes. `files` are those of `own`, where they really lie, and
+/// `follow` asks about them in small letters.
 pub fn guards(files: BTreeSet<String>) -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    let files = files.into_iter().map(|path| json!({ "effect": "write", "target": path }));
+    // A folder can be called `[id]`.
+    let exactly = |path: &str| path.chars().map(|c| if "*?[".contains(c) { format!("[{c}]") } else { c.into() }).collect::<String>();
+    // The links count too, and the switches of every other project.
+    let links = OWN.iter().map(|path| format!("~/{path}"));
+    let others = Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().map(|path| format!("*/{path}")));
+    let all: BTreeSet<String> = files.iter().flat_map(|path| [exactly(path), exactly(&path.to_lowercase())]).chain(links).chain(others).collect();
+    let files = all.into_iter().map(|path| json!({ "effect": "write", "target": path }));
     files.chain([json!({ "effect": "run", "target": "*gal join *" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, until: None })
 }
 

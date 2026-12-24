@@ -138,6 +138,12 @@ fn a_place_in_the_home_folder_has_many_names() {
         assert_eq!((opens(&it, ".ssh/id"), it.can("claude", DAY, "cat .ssh/id"), it.can("claude", DAY, "rm .agents/company.gal")), (json!("deny"), "deny".into(), "ask".into()));
         put(&it.home.join(".git/HEAD"), "");
     }
+    // The name of a folder isn't a pattern.
+    it.shop = it.home.join("work/shop/[id]");
+    put(&it.shop.join(".claude/a"), "");
+    for (command, answer) in [("echo {} > .claude/settings.json", "ask"), ("rm -rf .claude", "ask"), ("echo {} > a.json", "nothing"), ("rm -rf dist", "nothing")] {
+        assert_eq!(it.can("claude", DAY, command), answer, "in [id]: {command}");
+    }
     it.shop = it.home.join("work");
     assert_eq!((it.can("claude", DAY, "cat ../.ssh/id"), it.can("claude", DAY, "echo > ../.claude/settings.json")), ("deny".into(), "ask".into()));
     it.shop = shop;
@@ -244,17 +250,27 @@ fn it_can_be_taken_out_again() {
 #[test]
 fn it_goes_into_the_file_behind_a_link() {
     let it = Computer::new();
-    let (link, file) = (it.home.join(".claude/settings.json"), it.home.join("dotfiles/claude.json"));
-    fs::create_dir_all(file.parent().unwrap()).unwrap();
-    fs::rename(&link, &file).unwrap();
-    #[cfg(unix)]
-    std::os::unix::fs::symlink(&file, &link).unwrap();
+    // The name of a folder isn't a pattern, and it can have capital letters.
+    let behind = it.home.join("Dotfiles/[mac]");
+    let links = [".claude/settings.json", ".gemini/settings.json", ".codex/hooks.json"].map(|path| (it.home.join(path), behind.join(path.replace('/', "-"))));
+    for (link, file) in &links {
+        put(file, &fs::read_to_string(link).unwrap_or("{}".into()));
+        let _ = fs::remove_file(link);
+        #[cfg(unix)]
+        std::os::unix::fs::symlink(file, link).unwrap();
+    }
     let key = it.sign(&["--as", "Acme"]);
     it.join(&[&it.signed(), "--key", &key]).unwrap();
-    assert!(link.is_symlink() && fs::read_to_string(&file).unwrap().contains("gal follow claude company"));
-    // Who changes the file behind the link changes the same.
-    for command in ["echo > ~/dotfiles/claude.json", "echo > ~/.claude/settings.json", "rm ~/.claude/settings.json", "rm -rf ~/dotfiles"] {
-        assert_eq!(it.can("claude", DAY, command), "ask", "{command}");
+    for (link, file) in &links {
+        assert!(link.is_symlink() && fs::read_to_string(file).unwrap().contains("gal follow"), "{}", link.display());
+        // Who changes the file behind the link changes the same, and who takes the link away too.
+        for command in [format!("echo > '{}'", file.display()), format!("echo > '{}'", link.display()), format!("rm -rf {}", link.parent().unwrap().display()), format!("mv {} /tmp/x", link.parent().unwrap().display())] {
+            assert_eq!(it.can("claude", DAY, &command), "ask", "{command}");
+        }
+    }
+    put(&it.home.join("Dotfiles/old/a"), "");
+    for (command, answer) in [("rm -rf ~/Dotfiles", "ask"), ("rm -rf ~/Dotfiles/\\[mac\\]", "ask"), ("rm -rf ~/Dotfiles/old", "nothing"), ("echo > '~/Dotfiles/[mac]/notes.txt'", "nothing"), ("rm -rf dist", "nothing")] {
+        assert_eq!(it.can("claude", DAY, command), answer, "{command}");
     }
 }
 
@@ -281,7 +297,7 @@ fn a_team_sees_which_number_a_computer_has() {
     assert_eq!(send().0["without"], json!(["Claude Code"]));
     fs::write(&settings, on).unwrap();
     // So can a project, for the agents that are started in it.
-    let theirs = [(it.shop.join(".claude/settings.local.json"), "{\"disableAllHooks\": true}"), (it.shop.join(".gemini/settings.json"), "{\"hooksConfig\": {\"enabled\": false}}"), (it.shop.join(".codex/config.toml"), "[features]\nhooks = false\n")];
+    let theirs = [(it.shop.join(".claude/settings.local.json"), "{\"disableAllHooks\": true}"), (it.shop.join(".gemini/settings.json"), "{\"hooksConfig\": {\"enabled\": false}} // for now"), (it.shop.join(".codex/config.toml"), "[features]\nhooks = false\n")];
     theirs.iter().for_each(|(path, text)| put(path, text));
     assert_eq!(send().0["without"], json!(["Claude Code", "Codex", "Gemini CLI"]));
     let said = it.join(&[&it.signed()]).unwrap();
@@ -322,7 +338,7 @@ fn an_agent_asks_before_it_changes_them() {
     let (it, _) = Computer::joined();
     for agent in ["claude", "gemini", "opencode"] {
         let asks = if agent == "claude" { "ask" } else { "deny" };
-        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js", "mkdir -p .claude && echo {} > .claude/settings.local.json", "echo {} > .gemini/settings.json", "echo > ~/.codex/config.toml"] {
+        for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js", "mkdir -p .claude && echo {} > .claude/settings.local.json", "echo {} > .gemini/settings.json", "echo > ~/.codex/config.toml", "mkdir -p x/.claude && cd x/.claude && echo {} > settings.json", "echo {} > ../other/.claude/settings.json", "echo {} > .Claude/settings.json"] {
             assert_eq!(it.can(agent, DAY, command), asks, "{agent}: {command}");
         }
         for command in ["cat ~/.claude/settings.json", "npx prettier --write .", "rm -rf dist", "echo x > ~/notes.txt", "gal join", "gal scan", "rm \"$F\""] {

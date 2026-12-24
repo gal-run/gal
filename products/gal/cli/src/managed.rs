@@ -73,7 +73,9 @@ pub fn switches(agent: Agent) -> &'static [&'static str] {
 pub fn ignores(agent: Agent, root: &Path) -> Ignores {
     let folder = folder(agent);
     let theirs = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([root.into()]).flat_map(|f| switches(agent).iter().map(move |s| f.join(s)));
-    let json = |all: Vec<PathBuf>| -> Vec<Value> { all.into_iter().filter_map(|f| serde_json::from_str(&fs::read_to_string(f).ok()?).ok()).collect() };
+    let json = |all: Vec<PathBuf>| -> Vec<Value> { all.into_iter().filter_map(|f| fs::read_to_string(f).ok()).map(|text| serde_json::from_str(&text).unwrap_or(Value::String(text))).collect() };
+    // Gemini CLI also reads a file with comments, and we don't. Then the word alone counts.
+    let speaks = |v: &Value, word: &str| v.as_str().is_some_and(|text| text.contains(word));
     let toml = |f: PathBuf| fs::read_to_string(f).ok()?.parse::<toml::Table>().ok();
     match agent {
         Agent::OpenCode => Ignores::default(),
@@ -83,13 +85,13 @@ pub fn ignores(agent: Agent, root: &Path) -> Ignores {
             Ignores { rules: false, hooks: only_theirs || theirs.filter_map(toml).any(off) }
         }
         Agent::Gemini => {
-            let off = |v: &Value| v["hooksConfig"]["enabled"] == false || v["hooksConfig"]["disabled"].to_string().contains("gal follow");
+            let off = |v: &Value| v["hooksConfig"]["enabled"] == false || v["hooksConfig"]["disabled"].to_string().contains("gal follow") || speaks(v, "hooksConfig");
             Ignores { rules: false, hooks: json(theirs.chain([folder.join("settings.json")]).collect()).iter().any(off) }
         }
         Agent::Claude => {
             let (company, theirs) = (json(files()), json(theirs.collect()));
             let on = |key: &str| company.iter().any(|v| v[key] == true);
-            Ignores { rules: on("allowManagedPermissionRulesOnly"), hooks: on("allowManagedHooksOnly") || company.iter().chain(&theirs).any(|v| v["disableAllHooks"] == true) }
+            Ignores { rules: on("allowManagedPermissionRulesOnly"), hooks: on("allowManagedHooksOnly") || company.iter().chain(&theirs).any(|v| v["disableAllHooks"] == true || speaks(v, "disableAllHooks")) }
         }
     }
 }

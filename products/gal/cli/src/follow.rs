@@ -267,8 +267,9 @@ impl<'a> Moment<'a> {
         for event in &events {
             for e in seen_as(event) {
                 // A part without a target is a file that a command doesn't name.
+                // On a Mac `.Claude` is the same folder.
                 if e.target.is_some() || !e.part || self.speaks_of_own() {
-                    ask(&guards, Some(&e));
+                    ask(&guards, Some(&Event { target: e.target.as_ref().map(|t| t.to_lowercase()), ..e.clone() }));
                 }
                 ask(&on, Some(&e));
                 ask(&self.known(true, &states), Some(&e));
@@ -488,7 +489,12 @@ impl<'a> Moment<'a> {
     /// The single commands in a line, each after the files and addresses that it reads, changes and opens.
     fn in_line(&self, line: &str) -> Vec<(&'static str, Option<String>)> {
         let read = shell::read(line);
-        let folders = read.folders(real(&self.at("")), |from, word| self.files(from, word).unwrap_or_default().iter().map(|f| real(f)).filter(|f| f.is_dir()).collect());
+        let folders = read.folders(real(&self.at("")), |from, word| {
+            let all: Vec<PathBuf> = self.files(from, word).unwrap_or_default().iter().map(|f| real(f)).collect();
+            // What isn't there yet, the same line can make. If it doesn't, the shell stays where it was.
+            let new = all.iter().filter(|f| !word.contains(SIGNS) && !f.exists()).flat_map(|f| [f.clone(), from.into()]);
+            all.iter().filter(|f| f.is_dir()).cloned().chain(new).collect()
+        });
         let every: BTreeSet<&PathBuf> = folders.iter().flat_map(|(f, _)| f).collect();
         // The whole line first, because a text in it can be a program that opens a file.
         let signs = |c: char| c.is_whitespace() || ";|&<>()'\"`=,@:".contains(c);
@@ -554,7 +560,7 @@ impl<'a> Moment<'a> {
 
     /// Does the command speak of gal's own files at all? Then what isn't clear in it can be one of them.
     fn speaks_of_own(&self) -> bool {
-        let line = self.call["tool_input"]["command"].as_str().unwrap_or_default();
+        let line = self.call["tool_input"]["command"].as_str().unwrap_or_default().to_lowercase();
         self.own().flat_map(|own| own.split('/')).any(|part| part.contains('.') && part != ".config" && line.contains(part))
     }
 
@@ -583,13 +589,15 @@ impl<'a> Moment<'a> {
         let at_home = self.home.as_ref().map_or(folder.clone(), |home| from(home, "~/").unwrap_or("../".into()));
         // A command about the whole project, such as a formatter, isn't one about gal's own files in it.
         let close = !folder.is_empty() || self.speaks_of_own() || self.home.as_ref().is_some_and(|home| found != self.root || home.starts_with(&found));
-        let guards = self.guards.iter().filter(|_| close);
+        // Who changes a whole folder writes no switch into it.
+        let guards = self.guards.iter().filter(|g| close && !g.patterns().any(|(_, p)| p.get("target").and_then(Value::as_str).is_some_and(|t| t.starts_with("*/"))));
         let named = self.items.iter().chain(guards).flat_map(Item::patterns).filter(|(_, p)| p.get("effect").is_none_or(|e| e == effect)).filter_map(|(_, p)| p.get("target")?.as_str());
-        let meets = |p: &String| {
+        let inside = named.map(place).filter_map(|p| {
+            let (name, open) = form::name_of(&p);
             let folder = if p.starts_with("~/") { &at_home } else { &folder };
-            p.starts_with(folder) || p.find(['*', '?', '[']).is_some_and(|n| folder.starts_with(&p[..n]))
-        };
-        let inside = named.map(place).filter(meets).map(|p| Some(p).filter(|p| form::fits(p, p)));
+            let meets = name.starts_with(folder) || open.is_some_and(|n| folder.starts_with(&name[..n]));
+            meets.then(|| form::fits(&p, &name).then_some(name))
+        });
         inside.chain((!folder.is_empty()).then(|| Some(format!("{folder}*")))).collect()
     }
 
@@ -615,7 +623,7 @@ impl<'a> Moment<'a> {
                 Ok(_) => self.seen(&path),
                 Err(_) if (new || path.to_string_lossy().contains(SIGNS)) && path.parent().is_some_and(Path::is_dir) => self.seen(&path),
                 // The same line can make the folder first.
-                Err(_) if new && self.own().any(|own| own == self.seen(&path)) => self.seen(&path),
+                Err(_) if new && self.own().any(|own| form::fits(own, &self.seen(&path).to_lowercase())) => self.seen(&path),
                 Err(_) => continue,
             };
             // A project's rules are about the project.

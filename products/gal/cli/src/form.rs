@@ -422,6 +422,20 @@ fn is_at(pattern: &str, path: &str) -> Option<bool> {
     matches(&PLACES, |p| glob(&place(p)), pattern, path)
 }
 
+/// The name that a pattern spells, and where in it the pattern leaves something open. `[[]id]` is the name `[id]` and leaves nothing open.
+pub fn name_of(pattern: &str) -> (String, Option<usize>) {
+    let (mut name, mut open, mut rest) = (String::new(), None, pattern);
+    while let Some(c) = rest.chars().next() {
+        let one = rest.strip_prefix('[').and_then(|r| r.chars().next().filter(|c| r[c.len_utf8()..].starts_with(']')));
+        if one.is_none() && "*?[".contains(c) {
+            open = open.or(Some(name.len()));
+        }
+        name.push(one.unwrap_or(c));
+        rest = &rest[one.map_or(c.len_utf8(), |c| c.len_utf8() + 2)..];
+    }
+    (name, open)
+}
+
 /// Does the pattern of places fit this path?
 pub fn fits(pattern: &str, path: &str) -> bool {
     is_at(pattern, path) == Some(true)

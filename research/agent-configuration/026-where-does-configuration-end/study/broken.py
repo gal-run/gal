@@ -224,8 +224,16 @@ FAULTS = [
     ("a search in a project is one in the home folder", "follow.rs", "if p.starts_with(\"~/\") { &at_home } else { &folder }", "&folder"),
     ("the file behind a link is any file", "follow.rs", "company::own(it.home.as_deref().unwrap_or(&start), &[&start, &it.root]).iter().map(|path| it.seen(path))", "company::own(Path::new(\"~\"), &[]).iter().map(|path| path.display().to_string())"),
     ("a project switches the company's rules off", "company.rs", "OWN.iter().map(|path| home.join(path)).chain(theirs).collect()", "OWN.iter().map(|path| home.join(path)).chain(theirs.take(0)).collect()"),
-    ("a folder that the same line makes isn't seen", "follow.rs", "Err(_) if new && self.own().any(", "Err(_) if false && self.own().any("),
+    ("a folder that the same line makes isn't seen", "follow.rs", "Err(_) if new && self.own().any(", "Err(_) if new && self.own().take(0).any("),
     ("a team doesn't hear that an agent's programs are off", "company.rs", "&& !managed::ignores(*a, &here).hooks", ""),
+    ("who takes the link away is asked nothing", "company.rs", ".chain(links)", ""),
+    ("another project switches the company's rules off", "company.rs", ".chain(others)", ""),
+    ("the name of a folder is a pattern", "company.rs", "[exactly(path), exactly(&path.to_lowercase())]", "[path.clone(), path.to_lowercase()]"),
+    ("nobody sees that the folder above a name with brackets goes", "follow.rs", "let (name, open) = form::name_of(&p);", "let (name, open) = (p.clone(), form::name_of(&p).1);"),
+    ("a name with brackets is in every folder", "form.rs", "if one.is_none() && ", "if "),
+    ("capital letters are another folder on a Mac", "follow.rs", "e.target.as_ref().map(|t| t.to_lowercase())", "e.target.clone()"),
+    ("nobody goes into a folder that the same line makes", "follow.rs", "filter(|f| !word.contains(SIGNS) && !f.exists())", "filter(|_| false)"),
+    ("a switch in a file with comments is none", "managed.rs", "|| speaks(v, \"hooksConfig\")", ""),
 ]
 
 
