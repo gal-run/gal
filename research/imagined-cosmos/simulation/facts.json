@@ -1,0 +1,98 @@
+{
+ "star_counts": {
+  "curves": 1701,
+  "stars": 1543,
+  "fainter_far": 0.972972972972973,
+  "far": 185
+ },
+ "ruler_fit": {
+  "constant": [
+   0.29715319752858804,
+   29.522041189965286,
+   10.28327915739265
+  ],
+  "rising": [
+   0.3267381928836084,
+   31.57270490022279,
+   8.784144647694864
+  ],
+  "points": 13
+ },
+ "clumping_today": 0.8821680102016779,
+ "points": {
+  "number": 16777216,
+  "suns": 102741697802.99976,
+  "box_mly": 1134.455652173913,
+  "tests": [
+   {
+    "test": "constant: the largest waves grow from redshift 20 to 3 as linear theory says (ratio)",
+    "value": 0.995,
+    "low": 0.98,
+    "high": 1.02,
+    "ok": true
+   },
+   {
+    "test": "constant: the largest waves grow from redshift 20 to today as linear theory says (ratio)",
+    "value": 0.97083,
+    "low": 0.94,
+    "high": 1.06,
+    "ok": true
+   },
+   {
+    "test": "constant: no drift of the whole box (mean speed / typical speed)",
+    "value": 1e-05,
+    "low": 0,
+    "high": 0.001,
+    "ok": true
+   },
+   {
+    "test": "octic: the largest waves grow from redshift 20 to 3 as linear theory says (ratio)",
+    "value": 0.99503,
+    "low": 0.98,
+    "high": 1.02,
+    "ok": true
+   },
+   {
+    "test": "octic: the largest waves grow from redshift 20 to today as linear theory says (ratio)",
+    "value": 0.97297,
+    "low": 0.94,
+    "high": 1.06,
+    "ok": true
+   },
+   {
+    "test": "octic: no drift of the whole box (mean speed / typical speed)",
+    "value": 2e-05,
+    "low": 0,
+    "high": 0.001,
+    "ok": true
+   },
+   {
+    "test": "constant: clustering today against HMcode for k = 0.1 to 0.3 h/Mpc (ratio)",
+    "value": 0.99952,
+    "low": 0.85,
+    "high": 1.15,
+    "ok": true
+   },
+   {
+    "test": "constant: clustering today against HMcode for k = 0.3 to 1.0 h/Mpc (ratio)",
+    "value": 1.04167,
+    "low": 0.85,
+    "high": 1.15,
+    "ok": true
+   },
+   {
+    "test": "octic against constant: power of the largest waves today, simulation / linear theory",
+    "value": 1.00531,
+    "low": 0.98,
+    "high": 1.02,
+    "ok": true
+   }
+  ]
+ },
+ "number": {
+  "kg_per_m3": 5.835513334449543e-27,
+  "hydrogen_per_m3": 3.4869429116952726,
+  "planck_ratio_log10": 122.94613684073373
+ },
+ "growth_error_today": 15.85105903785203
+}

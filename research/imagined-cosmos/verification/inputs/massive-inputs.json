@@ -1,0 +1,22 @@
+{
+  "higgs_mass_GeV": "125.11",
+  "higgs_mass_sigma_GeV": "0.11",
+  "G_SI": "6.67430e-11",
+  "G_sigma_SI": "0.00015e-11",
+  "h_SI": "6.62607015e-34",
+  "c_SI": "299792458",
+  "joule_per_eV": "1.602176634e-19",
+  "xi": "-1",
+  "m_over_M": ["1", "0.01", "1e-10"],
+  "vacuum_fractions": ["-9", "-1", "0", "0.5", "0.9", "1", "1.5", "9"],
+  "log_grid_upper_delta": "1e5",
+  "sources": {
+    "zero_stress": "10.1016/j.physletb.2019.134912",
+    "full_stress": "10.1007/s00023-023-01315-z",
+    "state": "10.1098/rspa.1978.0060",
+    "mass": "10.1103/PhysRevLett.131.251802",
+    "constants": "10.1103/RevModPhys.97.025002",
+    "late_reference": "10.1051/0004-6361/201833910"
+  },
+  "comparison_only": "axion-calibration.json supplies a late-time density derived within flat Lambda CDM. The particle mass benchmark is tested as a free scalar surrogate."
+}

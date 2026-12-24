@@ -1,0 +1,73 @@
+{
+  "synthetic": {
+    "s": "673/2000",
+    "slope": "4/5",
+    "epsilon": [
+      "0",
+      "-9/100"
+    ],
+    "omega_m": "3/10",
+    "H0_km_s_Mpc": 70,
+    "drift_years": 20,
+    "drift_y": "1/4",
+    "scalar_mass2": [
+      1,
+      4
+    ],
+    "wave_k": 2,
+    "volume": 1.6,
+    "volume_spacing": [
+      0.08,
+      0.04,
+      0.02,
+      0.01
+    ],
+    "residual_bounce_e2": [
+      0,
+      0.04
+    ]
+  },
+  "observed": {
+    "kamland": {
+      "dm2_eV2": 0.0000758,
+      "lower_stat_eV2": 0.0000013,
+      "upper_stat_eV2": 0.0000014,
+      "systematic_eV2": 0.0000015,
+      "doi": "10.1103/PhysRevLett.100.221803"
+    },
+    "icecube": {
+      "energy_mode_TeV": 290,
+      "energy_90_TeV": [
+        183,
+        4300
+      ],
+      "assumed_spectral_index": 2.13,
+      "doi": "10.1126/science.aat1378"
+    },
+    "redshift": {
+      "z": 0.3365,
+      "sigma_z": 0.001,
+      "doi": "10.3847/2041-8213/aaad5e"
+    },
+    "chronometer": {
+      "z": 0.1791,
+      "BC03": {
+        "H": 75,
+        "sigma": 4
+      },
+      "MaStro": {
+        "H": 81,
+        "sigma": 5
+      },
+      "units": "km/s/Mpc",
+      "source": "Table 4",
+      "doi": "10.1088/1475-7516/2012/08/006"
+    }
+  },
+  "units": {
+    "c_m_s": 299792458,
+    "julian_year_s": 31557600,
+    "mpc_m": 3.085677581491367e+22,
+    "hbar_eV_s": 6.582119569509067e-16
+  }
+}

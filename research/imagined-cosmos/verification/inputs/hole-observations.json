@@ -1,0 +1,381 @@
+{
+  "driver": [
+    {
+      "agn": 0.0,
+      "cosmic_variance": 0.07,
+      "log_sfr": -1.95,
+      "poisson": 0.0,
+      "z": [
+        0.02,
+        0.08
+      ]
+    },
+    {
+      "agn": 0.01,
+      "cosmic_variance": 0.05,
+      "log_sfr": -1.82,
+      "poisson": 0.01,
+      "z": [
+        0.06,
+        0.14
+      ]
+    },
+    {
+      "agn": 0.0,
+      "cosmic_variance": 0.04,
+      "log_sfr": -1.9,
+      "poisson": 0.0,
+      "z": [
+        0.14,
+        0.2
+      ]
+    },
+    {
+      "agn": 0.0,
+      "cosmic_variance": 0.05,
+      "log_sfr": -1.77,
+      "poisson": 0.0,
+      "z": [
+        0.2,
+        0.28
+      ]
+    },
+    {
+      "agn": 0.01,
+      "cosmic_variance": 0.06,
+      "log_sfr": -1.75,
+      "poisson": 0.0,
+      "z": [
+        0.28,
+        0.36
+      ]
+    },
+    {
+      "agn": 0.01,
+      "cosmic_variance": 0.06,
+      "log_sfr": -1.79,
+      "poisson": 0.01,
+      "z": [
+        0.36,
+        0.45
+      ]
+    },
+    {
+      "agn": 0.03,
+      "cosmic_variance": 0.09,
+      "log_sfr": -1.73,
+      "poisson": 0.01,
+      "z": [
+        0.45,
+        0.56
+      ]
+    },
+    {
+      "agn": 0.02,
+      "cosmic_variance": 0.07,
+      "log_sfr": -1.56,
+      "poisson": 0.0,
+      "z": [
+        0.56,
+        0.68
+      ]
+    },
+    {
+      "agn": 0.04,
+      "cosmic_variance": 0.06,
+      "log_sfr": -1.42,
+      "poisson": 0.01,
+      "z": [
+        0.68,
+        0.82
+      ]
+    },
+    {
+      "agn": 0.01,
+      "cosmic_variance": 0.07,
+      "log_sfr": -1.29,
+      "poisson": 0.0,
+      "z": [
+        0.82,
+        1.0
+      ]
+    },
+    {
+      "agn": 0.01,
+      "cosmic_variance": 0.05,
+      "log_sfr": -1.31,
+      "poisson": 0.0,
+      "z": [
+        1.0,
+        1.2
+      ]
+    },
+    {
+      "agn": 0.02,
+      "cosmic_variance": 0.06,
+      "log_sfr": -1.27,
+      "poisson": 0.0,
+      "z": [
+        1.2,
+        1.45
+      ]
+    },
+    {
+      "agn": 0.03,
+      "cosmic_variance": 0.06,
+      "log_sfr": -1.17,
+      "poisson": 0.0,
+      "z": [
+        1.45,
+        1.75
+      ]
+    },
+    {
+      "agn": 0.06,
+      "cosmic_variance": 0.07,
+      "log_sfr": -1.3,
+      "poisson": 0.01,
+      "z": [
+        1.75,
+        2.2
+      ]
+    },
+    {
+      "agn": 0.09,
+      "cosmic_variance": 0.04,
+      "log_sfr": -1.29,
+      "poisson": 0.01,
+      "z": [
+        2.2,
+        2.6
+      ]
+    },
+    {
+      "agn": 0.11,
+      "cosmic_variance": 0.04,
+      "log_sfr": -1.28,
+      "poisson": 0.01,
+      "z": [
+        2.6,
+        3.25
+      ]
+    },
+    {
+      "agn": 0.08,
+      "cosmic_variance": 0.03,
+      "log_sfr": -1.33,
+      "poisson": 0.01,
+      "z": [
+        3.25,
+        3.75
+      ]
+    },
+    {
+      "agn": 0.02,
+      "cosmic_variance": 0.05,
+      "log_sfr": -1.42,
+      "poisson": 0.04,
+      "z": [
+        3.75,
+        4.25
+      ]
+    },
+    {
+      "agn": 0.04,
+      "cosmic_variance": 0.04,
+      "log_sfr": -1.45,
+      "poisson": 0.04,
+      "z": [
+        4.25,
+        5.0
+      ]
+    }
+  ],
+  "gaia": {
+    "Gaia BH1": {
+      "central_age_intervals_gyr": [
+        [
+          5.4,
+          9.1
+        ],
+        [
+          3.8,
+          11.4
+        ],
+        [
+          2.3,
+          12.8
+        ]
+      ],
+      "companion_age_gyr": 7.1,
+      "mass": 9.62,
+      "mass_sigma": 0.18
+    },
+    "Gaia BH2": {
+      "central_age_intervals_gyr": [
+        [
+          5.2,
+          11.1
+        ],
+        [
+          3.5,
+          12.8
+        ],
+        [
+          2.5,
+          13.5
+        ]
+      ],
+      "companion_age_gyr": 7.9,
+      "mass": 8.9,
+      "mass_sigma": 0.3
+    },
+    "Gaia BH3": {
+      "companion_mass": 0.76,
+      "mass": 32.7,
+      "mass_sigma": 0.82,
+      "period_years": 11.6,
+      "stream_age_reference_gyr": 13.0
+    }
+  },
+  "gaia_mass_below_2p2_published": {
+    "Gaia BH1": {
+      "0": 0.0,
+      "0.5": 0.0,
+      "1": 0.0126,
+      "3": 0.6996
+    },
+    "Gaia BH2": {
+      "0": 0.0,
+      "0.5": 0.0,
+      "1": 0.1086,
+      "3": 0.7692
+    }
+  },
+  "hst": [
+    {
+      "dex_high": 0.06,
+      "dex_low": 0.06,
+      "log_sfr": -1.0,
+      "z": 3.8
+    },
+    {
+      "dex_high": 0.06,
+      "dex_low": 0.06,
+      "log_sfr": -1.26,
+      "z": 4.9
+    },
+    {
+      "dex_high": 0.06,
+      "dex_low": 0.06,
+      "log_sfr": -1.55,
+      "z": 5.9
+    },
+    {
+      "dex_high": 0.06,
+      "dex_low": 0.06,
+      "log_sfr": -1.69,
+      "z": 6.8
+    },
+    {
+      "dex_high": 0.07,
+      "dex_low": 0.07,
+      "log_sfr": -2.08,
+      "z": 7.9
+    },
+    {
+      "dex_high": 0.36,
+      "dex_low": 0.45,
+      "log_sfr": -3.13,
+      "z": 10.4
+    }
+  ],
+  "jwst": [
+    {
+      "dex_high": 0.05,
+      "dex_low": 0.05,
+      "log_uv": 25.29,
+      "z": 9.0
+    },
+    {
+      "dex_high": 0.07,
+      "dex_low": 0.08,
+      "log_uv": 25.12,
+      "z": 10.0
+    },
+    {
+      "dex_high": 0.14,
+      "dex_low": 0.2,
+      "log_uv": 25.12,
+      "z": 11.0
+    },
+    {
+      "dex_high": 0.18,
+      "dex_low": 0.32,
+      "log_uv": 24.64,
+      "z": 12.5
+    },
+    {
+      "dex_high": 0.27,
+      "dex_low": 0.81,
+      "log_uv": 23.92,
+      "z": 14.5
+    }
+  ],
+  "photometry": {
+    "jwst_KUV": 1.15e-28,
+    "salpeter_to_chabrier": 1.8
+  },
+  "sources": {
+    "bh3": {
+      "bytes": 2009372,
+      "sha256": "6311676f25249e57138ae53e1c62a4adf7972b365d521c5c46347210d7cc8743",
+      "url": "https://arxiv.org/e-print/2404.10486"
+    },
+    "driver": {
+      "bytes": 10652420,
+      "sha256": "eaf197eafc55f77999541ea2960296926f321667dacac4dc23a975ae0854aec5",
+      "url": "https://arxiv.org/e-print/1710.06628"
+    },
+    "farrah": {
+      "bytes": 1610565,
+      "sha256": "09d7c294886f33864adb571ba57700da6811a7c5cbbeca179a3792c403d6126a",
+      "url": "https://arxiv.org/e-print/2302.07878"
+    },
+    "gaia": {
+      "bytes": 191265,
+      "sha256": "f913315bdb12b5f84fd0ce4f258065c70a829ae4df826e295ed902d8e0b27b3c",
+      "url": "https://arxiv.org/e-print/2305.01307"
+    },
+    "hst": {
+      "bytes": 1067309,
+      "sha256": "dd07e023505d556eba035d0593980be6420ed96c153ba96f945802540ff18c25",
+      "url": "https://arxiv.org/e-print/1403.4295"
+    },
+    "jwst": {
+      "bytes": 2272939,
+      "sha256": "b73357e81f37be96f321049ed204282855b09e0a91a048d5b2e362f2954e73f2",
+      "url": "https://arxiv.org/e-print/2403.03171"
+    },
+    "local": {
+      "bytes": 69159,
+      "sha256": "5ec68a4089e97a018d8f91f01fc39602c75d5a968f4f9809c9ad6920d5440899",
+      "url": "https://arxiv.org/e-print/2309.16444"
+    },
+    "shell": {
+      "bytes": 488733,
+      "sha256": "8617b902006d5085025a36aaa4c9bc55fa5cb60e778757683994a9bdd91ec688",
+      "url": "https://arxiv.org/e-print/0707.1636"
+    },
+    "soltan": {
+      "bytes": 320381,
+      "sha256": "a9e6c4c76fa8aae6b4afdef5629edb1fe8f4312db1bfbcc67a0337f0a10113ff",
+      "url": "https://arxiv.org/e-print/2312.12344"
+    },
+    "stream": {
+      "bytes": 843851,
+      "sha256": "8cd19d4bf6c03b1ec8e87cce7b70e603ee79cf52675c46478302b18727ce0ad6",
+      "url": "https://arxiv.org/e-print/2404.11604"
+    }
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "base_url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/",
+  "commit": "83f00ac4742c7b48563204a22d7a7d3bb597a3e1",
+  "files": {
+    "wigglez_nov11_common.dataset": {
+      "bytes": 1067,
+      "sha256": "a2a7491a519a445a9f12a4be57f8ecdbda69311bc6fa50cbab03ad9b7fee5216"
+    },
+    "wigglez_nov11_kbands.txt": {
+      "bytes": 1050,
+      "sha256": "0e75fbe9b261289da7a9b9f3b9d0007afdcf977a8daabfacb71abad726610c44"
+    },
+    "wigglez_nov11a.dataset": {
+      "bytes": 500,
+      "sha256": "8b8f1198508c6ddb337c2b051b02320d5973d2e1c12380a4efae03a3122d7b98"
+    },
+    "wigglez_nov11a_cov.txt": {
+      "bytes": 193242,
+      "sha256": "15ceb979fef4b1b64b522ef7db206b0ac89371c584cbfcb87f3849ae5cfe179c"
+    },
+    "wigglez_nov11a_measurements.txt": {
+      "bytes": 16128,
+      "sha256": "0da8f041a5415a269d06220068682aa8fdd4f57feaa45b5e5e8dc2d892f0b952"
+    },
+    "wigglez_nov11a_windows.txt": {
+      "bytes": 385798,
+      "sha256": "0cb4d5e1312274f249919cbc0e3b59f3acb640c2b1f83aced21b2630b03989dd"
+    },
+    "wigglez_nov11b.dataset": {
+      "bytes": 500,
+      "sha256": "2ca2bac841b764357b8c2ab08a1760afa758d3b026b2aec79ecf811846c33d91"
+    },
+    "wigglez_nov11b_cov.txt": {
+      "bytes": 193242,
+      "sha256": "30bde0021f17cbce35a11ab7f261ffd2f36e30dfd9f3da04eae4552ef1719249"
+    },
+    "wigglez_nov11b_measurements.txt": {
+      "bytes": 16128,
+      "sha256": "399569ebd40919fc92c47c46a31a1a238b1f492f51599622099cb5349ffc7757"
+    },
+    "wigglez_nov11b_windows.txt": {
+      "bytes": 385798,
+      "sha256": "a8d8367d3e4cf24d99e5068b4f886e84160ada590e4fb9b98e0739008c395918"
+    },
+    "wigglez_nov11c.dataset": {
+      "bytes": 501,
+      "sha256": "dca88baca7f3a041d686945f857492d03f23a49064c43c334b4cdb63eb598106"
+    },
+    "wigglez_nov11c_cov.txt": {
+      "bytes": 193242,
+      "sha256": "bcade8aa8f507310d3bf1ec4cf78bc383d4ee715fd1adf1aff9556d36d986541"
+    },
+    "wigglez_nov11c_measurements.txt": {
+      "bytes": 16128,
+      "sha256": "2715ad2b076d8a3651b7d085a03a87334fc4fb2a86692e44cf2a320386e832f5"
+    },
+    "wigglez_nov11c_windows.txt": {
+      "bytes": 385798,
+      "sha256": "90923fc54700c556dcac024985cec6171e81aec7c41d4bb4f792c58772112801"
+    },
+    "wigglez_nov11d.dataset": {
+      "bytes": 500,
+      "sha256": "3454dee768cdf18d2961ff89bc47b07892bc3523482d431ec591187ae9d30661"
+    },
+    "wigglez_nov11d_cov.txt": {
+      "bytes": 193242,
+      "sha256": "e65af705db7a254dcfc485fcbd9e5265cbaab2cf5fc2158b2790fac5da0a51fd"
+    },
+    "wigglez_nov11d_measurements.txt": {
+      "bytes": 16128,
+      "sha256": "558c85c28127a5cfec348d9a2bf2c9138d57b4c9f953006f065d066cc77d3d37"
+    },
+    "wigglez_nov11d_windows.txt": {
+      "bytes": 385798,
+      "sha256": "455c5eddd10ae595da6e323c281b402c099a10b296d271ca54bb06a3f4df216b"
+    }
+  },
+  "primary": [
+    "10.1111/j.1365-2966.2010.16747.x",
+    "10.1103/PhysRevD.86.103518"
+  ]
+}

@@ -1,0 +1,7 @@
+numpy==2.5.5
+scipy==1.18.1
+numba==0.68.1
+camb==2.0.5
+astropy==8.0.3
+astropy-healpix==2.0.1
+pillow==13.0.0

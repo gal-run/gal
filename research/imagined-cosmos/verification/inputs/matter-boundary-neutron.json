@@ -1,0 +1,11 @@
+{
+  "source": "de Haan et al., Phys. Rev. A 89, 063611 (2014), sections III and V, Eq. (6), DOI 10.1103/PhysRevA.89.063611",
+  "quantity": "coefficient C3 multiplying the cubed neutron wavelength in nm at zero inclination, in rad/nm^3",
+  "vertical_intercept": 10.619, "vertical_fit_uncertainty": 0.009, "vertical_expected": 10.618, "vertical_calibration_uncertainty": 0.024,
+  "horizontal_intercept": -0.037, "horizontal_fit_uncertainty": 0.015, "horizontal_expected": 0,
+  "horizontal_intercept_without_Sagnac_correction": -0.003, "vertical_intercept_without_Sagnac_correction": 10.592,
+  "inclination_slope_fraction_of_theory": 0.89, "overall_relative_accuracy_reported": 0.0025,
+  "gravity_m_s2": 9.8119, "separation_m": 3.85, "example_echo_um_per_nm2": 7.002, "example_echo_error": 0.018,
+  "echo_scope": "Figure 2 calibration example at minus one degree, as a separate apparatus scale check. The published final theoretical intercept uses their calibrated geometry.",
+  "uncertainty": "Fit and calibration uncertainties supplied separately. Ratio error under independent errors is descriptive, and extrema over possible correlation are also reported."
+}

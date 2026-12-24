@@ -1,0 +1,120 @@
+{
+  "archive": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_CosmoParams_fullGrid_R3.01.zip",
+  "archive_bytes": 11805855817,
+  "columns": [
+    "chain",
+    "weight",
+    "omegabh2",
+    "omegach2",
+    "omegak",
+    "H0",
+    "omegal",
+    "omegam",
+    "omegamh2",
+    "omeganuh2"
+  ],
+  "datasets": {
+    "cmb_lensing": {
+      "archive_chain_tag": "plikHM_TTTEEE_lowl_lowE_lensing",
+      "paramnames_file": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing.paramnames",
+      "paramnames_sha256": "641b1e63e0cb5874d06f23305c8661cb006410fd5d8e929a0b636d2a44543053",
+      "properties_file": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing.properties.ini",
+      "properties_sha256": "7c77e31548960c720d6e384b89688314f826576d0849d945442362422d037892",
+      "properties": {
+        "plik_foregrounds": "T",
+        "burn_removed": "T"
+      },
+      "members": [
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing_1.txt",
+          "rows": 4824,
+          "length": 7496496,
+          "crc32": "1fcb2430",
+          "sha256": "3ecb4f722b449e40bf3f872442f8f744714a827cba7c2df81a632793beaae55d"
+        },
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing_2.txt",
+          "rows": 4955,
+          "length": 7700070,
+          "crc32": "0f339b62",
+          "sha256": "6d1ae12c97344f6c47182338b29c08266426286816ca9bd9f31d1264b6f5abd5"
+        },
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing_3.txt",
+          "rows": 5062,
+          "length": 7866348,
+          "crc32": "7c0434da",
+          "sha256": "926e4dd8d0d0becf462bb4980a882bce54ad72b69dcd50fcca22e5b19c998966"
+        },
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing_4.txt",
+          "rows": 4996,
+          "length": 7763784,
+          "crc32": "02a89cb6",
+          "sha256": "bff0b53d4a20595c031b5e68020f8e3986aba7e186428e7626667a459a33e8a8"
+        }
+      ],
+      "configuration_file": "base_omegak/plikHM_TTTEEE_lowl_lowE_lensing/base_omegak_plikHM_TTTEEE_lowl_lowE_lensing.inputparams",
+      "configuration_sha256": "d8f205de198462c4e5bdecda924ec23ba125bb7fb0920ae23dc236d340ddd2b7",
+      "selected_configuration": [
+        "neutrino_hierarchy = normal",
+        "num_massive_neutrinos = 0",
+        "param[mnu] = 0.06",
+        "param[nnu] = 3.046"
+      ],
+      "selected_columns_sha256": "e9547cd25165149a035a9893007af4f4cd25a7a33a219c01300a9bc1b16739ae"
+    },
+    "cmb_lensing_bao": {
+      "archive_chain_tag": "plikHM_TTTEEE_lowl_lowE_BAO_post_lensing",
+      "paramnames_file": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing.paramnames",
+      "paramnames_sha256": "f74dec03158cc83a577cab830d35df74db48f67666fbc9d3d2de85d62304cd1e",
+      "properties_file": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing.properties.ini",
+      "properties_sha256": "064fff7d2cf5a5763f2f65ace9d657af6a877ca9edeadd088e8014b0a0a2641e",
+      "properties": {
+        "burn_removed": "T",
+        "plik_foregrounds": "T"
+      },
+      "members": [
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing_1.txt",
+          "rows": 1179,
+          "length": 1907622,
+          "crc32": "cdccc058",
+          "sha256": "dbec5a3f2a922c8181ae46a2d8657f6f7f8373e1429c4934f449b6b93d62d745"
+        },
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing_2.txt",
+          "rows": 1167,
+          "length": 1888206,
+          "crc32": "b35c9fdb",
+          "sha256": "3cbdf1d91aa9de64d7f1c0619b666957d1c9ca90265c1e237e8d1d16d709a02e"
+        },
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing_3.txt",
+          "rows": 1170,
+          "length": 1893060,
+          "crc32": "fc6ecf89",
+          "sha256": "314c53c8cc11bb9b5d4b8ab69841b8fb5a9d9feb1ce2786054b66c17283422da"
+        },
+        {
+          "name": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing_4.txt",
+          "rows": 1172,
+          "length": 1896296,
+          "crc32": "62984a37",
+          "sha256": "12f23944d5948af0e421337134d5e1135bbcc0916bdc2a8096d3a1b3795cbd1d"
+        }
+      ],
+      "configuration_file": "base_omegak/plikHM_TTTEEE_lowl_lowE_BAO/base_omegak_plikHM_TTTEEE_lowl_lowE_BAO_post_lensing.inputparams",
+      "configuration_sha256": "bbc60b3046749448bba98e84ad9cf073ac7da0c26ecf934d5c5e334777a69017",
+      "selected_configuration": [
+        "neutrino_hierarchy = normal",
+        "num_massive_neutrinos = 0",
+        "param[mnu] = 0.06",
+        "param[nnu] = 3.046"
+      ],
+      "selected_columns_sha256": "5f755424d04a76037be2fbd10d3af39e906d1b008cc2b56485afb6c9f2e7964d"
+    }
+  },
+  "bytes_read_via_verified_ranges": 18813002,
+  "http_range_requests": 19
+}

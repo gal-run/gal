@@ -1,0 +1,9 @@
+{
+  "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt",
+  "sha256": "946c6e0ab0005c77a46132c0e821131dec506370fd8896a99b2346828d7ddfa0",
+  "original": "sdss_DR16_LYAUTO_BAO_DMDHgrid.txt",
+  "doi": "10.3847/1538-4357/abb085",
+  "tracer": "Lyman alpha autocorrelation",
+  "survey": "SDSS/eBOSS DR16",
+  "zeff": 2.334
+}

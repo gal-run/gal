@@ -55,7 +55,7 @@ internally: one tree, one history, every project a folder.
 |---|---|---|---|
 | <img src="research/agent-configuration/logo/logo.svg" alt="" width="56"> | [The Physical Properties of Agentic Configurations](research/agent-configuration/) | What shapes an AI coding agent besides its model, what that layer should be called, and whether it needs a common standard | questions 001 to 031 answered or measured, except 013, 10 to 24 Dec 2026 |
 | <img src="research/company/logo/logo.svg" alt="" width="56"> | [Company Research](research/company/) | How GAL Runtime itself should work: its core values, why and how it open sources, and what it keeps as trade secrets | studies 001 to 005 and 007 answered, 19 to 22 Dec 2026 |
-| <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | A reproduction of a running-vacuum cosmology calculation, compared with public DESI summary statistics, with its independent verification records | published here 19 Dec 2026; large inputs, films and pages held back |
+| <img src="research/imagined-cosmos/logo/logo.svg" alt="" width="56"> | [Imagined Cosmos](research/imagined-cosmos/) | Does any known theory say how much energy empty space has? A paper with 48 ideas put to the question, 108 studies, machine-checked proofs and a film | published here 19 Dec 2026; complete with version 0.1.0 of the paper |
 
 ### Product
 

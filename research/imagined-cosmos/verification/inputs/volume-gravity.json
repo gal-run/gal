@@ -1,0 +1,2086 @@
+{
+  "causal_fig5": {
+    "total": [
+      [
+        39999.506374371944,
+        349.9912401666913,
+        349.2437992970415,
+        350.74028068636994
+      ],
+      [
+        79999.01274874389,
+        526.045066159554,
+        522.9848983983952,
+        529.1231400337866
+      ],
+      [
+        159998.02549748778,
+        734.1167456756613,
+        687.9664628477902,
+        783.3628895957665
+      ],
+      [
+        200000.0,
+        795.9272359706189,
+        782.072743126248,
+        810.0271624701857
+      ],
+      [
+        480003.64964483754,
+        1311.271134274132,
+        1265.1201119476393,
+        1359.105725489986
+      ],
+      [
+        720019.8344822126,
+        2006.882414084066,
+        1821.4245304417498,
+        2211.2236640312963
+      ]
+    ],
+    "blob": [
+      [
+        18990.536006639933,
+        349.9646208792887,
+        349.21836051958644,
+        350.7124759561863
+      ],
+      [
+        39850.17406508038,
+        526.03810644637,
+        522.9708626850273,
+        529.1233397076309
+      ],
+      [
+        85522.77558088706,
+        734.0906326851958,
+        687.94822153602,
+        783.3279309785026
+      ],
+      [
+        110349.24156537734,
+        795.9128176222098,
+        782.06430566095,
+        810.0065540262078
+      ],
+      [
+        283154.8474731311,
+        1311.2329654209364,
+        1265.114869476429,
+        1359.0322357985822
+      ],
+      [
+        401298.8582681751,
+        2006.9542074265878,
+        1821.5183092608006,
+        2211.2680230712876
+      ]
+    ]
+  },
+  "euclidean_tab21": [
+    {
+      "group": 2.45,
+      "N": 6000,
+      "intercept": [
+        22.5,
+        0.19,
+        1.24
+      ],
+      "nu": [
+        0.33,
+        0.02,
+        0.07
+      ],
+      "fig14": true,
+      "figure_xy": [
+        125.6017,
+        125.42646500000001
+      ],
+      "figure_volume_sqrt": 10.752895499845627,
+      "figure_nu": 0.32882737310832005
+    },
+    {
+      "group": 2.45,
+      "N": 8000,
+      "intercept": [
+        19.22,
+        0.16,
+        1.05
+      ],
+      "nu": [
+        0.21,
+        0.02,
+        0.06
+      ],
+      "fig14": true,
+      "figure_xy": [
+        160.88145,
+        94.97252
+      ],
+      "figure_volume_sqrt": 12.416373339881673,
+      "figure_nu": 0.20695127053134954
+    },
+    {
+      "group": 2.45,
+      "N": 12000,
+      "intercept": [
+        15.68,
+        0.16,
+        0.86
+      ],
+      "nu": [
+        0.05,
+        0.02,
+        0.05
+      ],
+      "fig14": false
+    },
+    {
+      "group": 2.45,
+      "N": 16000,
+      "intercept": [
+        13.9,
+        0.02,
+        0.76
+      ],
+      "nu": [
+        -0.03,
+        0.0,
+        0.05
+      ],
+      "fig14": false
+    },
+    {
+      "group": 2.45,
+      "N": 24000,
+      "intercept": [
+        11.27,
+        0.11,
+        0.62
+      ],
+      "nu": [
+        -0.11,
+        0.02,
+        0.04
+      ],
+      "fig14": false
+    },
+    {
+      "group": 2.45,
+      "N": 32000,
+      "intercept": [
+        10.14,
+        0.03,
+        0.56
+      ],
+      "nu": [
+        -0.16,
+        0.0,
+        0.04
+      ],
+      "fig14": false
+    },
+    {
+      "group": 3.0,
+      "N": 8000,
+      "intercept": [
+        10.49,
+        0.07,
+        0.38
+      ],
+      "nu": [
+        0.43,
+        0.05,
+        0.05
+      ],
+      "fig14": true,
+      "figure_xy": [
+        126.86844,
+        151.89728
+      ],
+      "figure_volume_sqrt": 10.812623641884255,
+      "figure_nu": 0.4347630659795066
+    },
+    {
+      "group": 3.0,
+      "N": 12000,
+      "intercept": [
+        8.58,
+        0.01,
+        0.31
+      ],
+      "nu": [
+        0.3,
+        0.01,
+        0.04
+      ],
+      "fig14": true,
+      "figure_xy": [
+        178.40598,
+        117.097625
+      ],
+      "figure_volume_sqrt": 13.242673620128754,
+      "figure_nu": 0.29549551550539943
+    },
+    {
+      "group": 3.0,
+      "N": 16000,
+      "intercept": [
+        7.39,
+        0.01,
+        0.27
+      ],
+      "nu": [
+        0.17,
+        0.01,
+        0.04
+      ],
+      "fig14": true,
+      "figure_xy": [
+        221.85417,
+        85.4901
+      ],
+      "figure_volume_sqrt": 15.291302118195654,
+      "figure_nu": 0.16900280793978983
+    },
+    {
+      "group": 3.0,
+      "N": 24000,
+      "intercept": [
+        6.04,
+        0.02,
+        0.21
+      ],
+      "nu": [
+        0.07,
+        0.02,
+        0.03
+      ],
+      "fig14": false
+    },
+    {
+      "group": 3.0,
+      "N": 32000,
+      "intercept": [
+        5.33,
+        0.02,
+        0.19
+      ],
+      "nu": [
+        0.01,
+        0.02,
+        0.03
+      ],
+      "fig14": false
+    },
+    {
+      "group": 3.0,
+      "N": 48000,
+      "intercept": [
+        4.35,
+        0.03,
+        0.15
+      ],
+      "nu": [
+        -0.14,
+        0.01,
+        0.03
+      ],
+      "fig14": false
+    },
+    {
+      "group": 3.4,
+      "N": 8000,
+      "intercept": [
+        5.14,
+        0.06,
+        0.15
+      ],
+      "nu": [
+        0.52,
+        0.11,
+        0.04
+      ],
+      "fig14": true,
+      "figure_xy": [
+        75.54955,
+        172.83033999999998
+      ],
+      "figure_volume_sqrt": 8.39288324434041,
+      "figure_nu": 0.5185367697741997
+    },
+    {
+      "group": 3.4,
+      "N": 12000,
+      "intercept": [
+        4.23,
+        0.04,
+        0.13
+      ],
+      "nu": [
+        0.4,
+        0.06,
+        0.04
+      ],
+      "fig14": true,
+      "figure_xy": [
+        115.55348,
+        144.09193499999998
+      ],
+      "figure_volume_sqrt": 10.279111209939746,
+      "figure_nu": 0.40352622530521476
+    },
+    {
+      "group": 3.4,
+      "N": 16000,
+      "intercept": [
+        3.64,
+        0.02,
+        0.11
+      ],
+      "nu": [
+        0.27,
+        0.06,
+        0.03
+      ],
+      "fig14": true,
+      "figure_xy": [
+        149.27864,
+        110.60737
+      ],
+      "figure_volume_sqrt": 11.86928847343141,
+      "figure_nu": 0.2695216397355871
+    },
+    {
+      "group": 3.4,
+      "N": 24000,
+      "intercept": [
+        2.96,
+        0.03,
+        0.09
+      ],
+      "nu": [
+        0.21,
+        0.07,
+        0.03
+      ],
+      "fig14": true,
+      "figure_xy": [
+        205.85347,
+        95.98767000000001
+      ],
+      "figure_volume_sqrt": 14.536852047685947,
+      "figure_nu": 0.2110138813205597
+    },
+    {
+      "group": 3.4,
+      "N": 32000,
+      "intercept": [
+        2.6,
+        0.01,
+        0.08
+      ],
+      "nu": [
+        0.14,
+        0.02,
+        0.03
+      ],
+      "fig14": true,
+      "figure_xy": [
+        253.54794,
+        77.98031
+      ],
+      "figure_volume_sqrt": 16.785697176613,
+      "figure_nu": 0.13894877269504546
+    },
+    {
+      "group": 3.4,
+      "N": 48000,
+      "intercept": [
+        2.07,
+        0.07,
+        0.06
+      ],
+      "nu": [
+        -0.01,
+        0.09,
+        0.03
+      ],
+      "fig14": false
+    },
+    {
+      "group": 3.4,
+      "N": 64000,
+      "intercept": [
+        1.82,
+        0.07,
+        0.05
+      ],
+      "nu": [
+        -0.04,
+        0.08,
+        0.02
+      ],
+      "fig14": false
+    },
+    {
+      "group": 3.8,
+      "N": 16000,
+      "intercept": [
+        1.71,
+        0.03,
+        0.1
+      ],
+      "nu": [
+        0.44,
+        0.05,
+        0.08
+      ],
+      "fig14": true,
+      "figure_xy": [
+        104.12535,
+        153.56392
+      ],
+      "figure_volume_sqrt": 9.740262691794035,
+      "figure_nu": 0.4414329272273312
+    },
+    {
+      "group": 3.8,
+      "N": 24000,
+      "intercept": [
+        1.4,
+        0.02,
+        0.08
+      ],
+      "nu": [
+        0.34,
+        0.08,
+        0.08
+      ],
+      "fig14": true,
+      "figure_xy": [
+        150.55087,
+        127.61001999999999
+      ],
+      "figure_volume_sqrt": 11.929275474825387,
+      "figure_nu": 0.33756591825123844
+    },
+    {
+      "group": 3.8,
+      "N": 32000,
+      "intercept": [
+        1.22,
+        0.0,
+        0.07
+      ],
+      "nu": [
+        0.27,
+        0.03,
+        0.07
+      ],
+      "fig14": true,
+      "figure_xy": [
+        189.69017,
+        111.40169499999999
+      ],
+      "figure_volume_sqrt": 13.774735213755589,
+      "figure_nu": 0.2727005131189682
+    },
+    {
+      "group": 3.8,
+      "N": 48000,
+      "intercept": [
+        0.99,
+        0.01,
+        0.05
+      ],
+      "nu": [
+        0.16,
+        0.06,
+        0.06
+      ],
+      "fig14": true,
+      "figure_xy": [
+        255.34752,
+        82.83082
+      ],
+      "figure_volume_sqrt": 16.870549292950898,
+      "figure_nu": 0.15836042049012164
+    },
+    {
+      "group": 3.8,
+      "N": 64000,
+      "intercept": [
+        0.87,
+        0.04,
+        0.05
+      ],
+      "nu": [
+        0.13,
+        0.09,
+        0.06
+      ],
+      "fig14": true,
+      "figure_xy": [
+        310.69954,
+        75.311695
+      ],
+      "figure_volume_sqrt": 19.480456071520248,
+      "figure_nu": 0.12826902675479232
+    },
+    {
+      "group": 3.8,
+      "N": 96000,
+      "intercept": [
+        0.7,
+        0.03,
+        0.04
+      ],
+      "nu": [
+        -0.01,
+        0.1,
+        0.05
+      ],
+      "fig14": false
+    }
+  ],
+  "bare_ensembles": [
+    {
+      "group": 2.45,
+      "beta": -0.59,
+      "N": 6000,
+      "configurations": 9172,
+      "kappa4": [
+        6.811743,
+        6.4e-05
+      ],
+      "flag": true
+    },
+    {
+      "group": 2.45,
+      "beta": -0.59,
+      "N": 8000,
+      "configurations": 24819,
+      "kappa4": [
+        6.812738,
+        3.7999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.59,
+      "N": 12000,
+      "configurations": 29801,
+      "kappa4": [
+        6.813441,
+        2.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.59,
+      "N": 16000,
+      "configurations": 14174,
+      "kappa4": [
+        6.813807,
+        4.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.59,
+      "N": 24000,
+      "configurations": 26331,
+      "kappa4": [
+        6.814285,
+        2.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.59,
+      "N": 32000,
+      "configurations": 25656,
+      "kappa4": [
+        6.814513,
+        2.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.575,
+      "N": 8000,
+      "configurations": 4232,
+      "kappa4": [
+        6.856277,
+        6.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.575,
+      "N": 12000,
+      "configurations": 38106,
+      "kappa4": [
+        6.857112,
+        1.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.575,
+      "N": 16000,
+      "configurations": 32171,
+      "kappa4": [
+        6.857477,
+        2.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.575,
+      "N": 24000,
+      "configurations": 33825,
+      "kappa4": [
+        6.857937,
+        3.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.575,
+      "N": 32000,
+      "configurations": 23531,
+      "kappa4": [
+        6.858235,
+        3.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.575,
+      "N": 48000,
+      "configurations": 28092,
+      "kappa4": [
+        6.858364,
+        4.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.555,
+      "N": 12000,
+      "configurations": 2285,
+      "kappa4": [
+        6.9155,
+        0.00011
+      ],
+      "flag": true
+    },
+    {
+      "group": 2.45,
+      "beta": -0.555,
+      "N": 16000,
+      "configurations": 32157,
+      "kappa4": [
+        6.916028,
+        2.4999999999999998e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.555,
+      "N": 24000,
+      "configurations": 39487,
+      "kappa4": [
+        6.916411,
+        2.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.555,
+      "N": 32000,
+      "configurations": 28582,
+      "kappa4": [
+        6.916691,
+        3.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.555,
+      "N": 48000,
+      "configurations": 24329,
+      "kappa4": [
+        6.916925,
+        2.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.555,
+      "N": 64000,
+      "configurations": 18123,
+      "kappa4": [
+        6.917029,
+        5.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.544,
+      "N": 16000,
+      "configurations": 2834,
+      "kappa4": [
+        6.948352,
+        6.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.544,
+      "N": 24000,
+      "configurations": 32690,
+      "kappa4": [
+        6.948718,
+        2.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.544,
+      "N": 32000,
+      "configurations": 6396,
+      "kappa4": [
+        6.94897,
+        3.2999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.544,
+      "N": 48000,
+      "configurations": 29416,
+      "kappa4": [
+        6.949227,
+        5.4999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.544,
+      "N": 64000,
+      "configurations": 28516,
+      "kappa4": [
+        6.949316,
+        3.5e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.544,
+      "N": 96000,
+      "configurations": 29005,
+      "kappa4": [
+        6.949473,
+        1.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.53,
+      "N": 24000,
+      "configurations": 3358,
+      "kappa4": [
+        6.990061,
+        7.099999999999999e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.53,
+      "N": 32000,
+      "configurations": 29743,
+      "kappa4": [
+        6.990197,
+        2.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.53,
+      "N": 48000,
+      "configurations": 33759,
+      "kappa4": [
+        6.99053,
+        3.2999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.53,
+      "N": 64000,
+      "configurations": 28766,
+      "kappa4": [
+        6.990599,
+        5.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.53,
+      "N": 96000,
+      "configurations": 27946,
+      "kappa4": [
+        6.990728,
+        4.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.52,
+      "N": 32000,
+      "configurations": 2485,
+      "kappa4": [
+        7.01976,
+        0.00013000000000000002
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.52,
+      "N": 48000,
+      "configurations": 36183,
+      "kappa4": [
+        7.02003,
+        4.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.52,
+      "N": 64000,
+      "configurations": 28996,
+      "kappa4": [
+        7.020201,
+        4.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 2.45,
+      "beta": -0.52,
+      "N": 96000,
+      "configurations": 33879,
+      "kappa4": [
+        7.020309,
+        1.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.859,
+      "N": 4000,
+      "configurations": 9168,
+      "kappa4": [
+        7.65119,
+        5.4999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.859,
+      "N": 6000,
+      "configurations": 16869,
+      "kappa4": [
+        7.652089,
+        2.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.859,
+      "N": 8000,
+      "configurations": 10397,
+      "kappa4": [
+        7.652556,
+        7.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.859,
+      "N": 12000,
+      "configurations": 8536,
+      "kappa4": [
+        7.653214,
+        9.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.859,
+      "N": 16000,
+      "configurations": 9310,
+      "kappa4": [
+        7.653603,
+        7.099999999999999e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.859,
+      "N": 24000,
+      "configurations": 8552,
+      "kappa4": [
+        7.65389,
+        0.0001
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.82,
+      "N": 6000,
+      "configurations": 1441,
+      "kappa4": [
+        7.76272,
+        0.00016
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.82,
+      "N": 8000,
+      "configurations": 18768,
+      "kappa4": [
+        7.763078,
+        3.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.82,
+      "N": 12000,
+      "configurations": 19771,
+      "kappa4": [
+        7.763601,
+        2.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.82,
+      "N": 16000,
+      "configurations": 14157,
+      "kappa4": [
+        7.763998,
+        8.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.82,
+      "N": 24000,
+      "configurations": 17632,
+      "kappa4": [
+        7.76433,
+        3.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.82,
+      "N": 32000,
+      "configurations": 12744,
+      "kappa4": [
+        7.764476,
+        3.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.8,
+      "N": 8000,
+      "configurations": 1974,
+      "kappa4": [
+        7.82031,
+        0.00011
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.8,
+      "N": 12000,
+      "configurations": 18375,
+      "kappa4": [
+        7.820737,
+        5.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.8,
+      "N": 16000,
+      "configurations": 23811,
+      "kappa4": [
+        7.821109,
+        3.7999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.8,
+      "N": 24000,
+      "configurations": 17967,
+      "kappa4": [
+        7.821482,
+        5.6999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.8,
+      "N": 32000,
+      "configurations": 12580,
+      "kappa4": [
+        7.821628,
+        4.4999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.782,
+      "N": 12000,
+      "configurations": 8548,
+      "kappa4": [
+        7.872552,
+        3.2999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.782,
+      "N": 16000,
+      "configurations": 23668,
+      "kappa4": [
+        7.872799,
+        3.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.782,
+      "N": 24000,
+      "configurations": 23683,
+      "kappa4": [
+        7.873145,
+        3.2999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.782,
+      "N": 32000,
+      "configurations": 18805,
+      "kappa4": [
+        7.873359,
+        2.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.782,
+      "N": 48000,
+      "configurations": 15664,
+      "kappa4": [
+        7.873485,
+        4.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.771,
+      "N": 16000,
+      "configurations": 11215,
+      "kappa4": [
+        7.904573,
+        2.9999999999999997e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.771,
+      "N": 24000,
+      "configurations": 22577,
+      "kappa4": [
+        7.90486,
+        0.0001
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.771,
+      "N": 32000,
+      "configurations": 19734,
+      "kappa4": [
+        7.905131,
+        2.9e-05
+      ],
+      "flag": true
+    },
+    {
+      "group": 3.0,
+      "beta": -0.771,
+      "N": 48000,
+      "configurations": 24729,
+      "kappa4": [
+        7.905222,
+        1.8999999999999998e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.771,
+      "N": 64000,
+      "configurations": 13080,
+      "kappa4": [
+        7.905327,
+        3.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.756,
+      "N": 24000,
+      "configurations": 1108,
+      "kappa4": [
+        7.94825,
+        0.00012000000000000002
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.756,
+      "N": 32000,
+      "configurations": 21101,
+      "kappa4": [
+        7.948549,
+        3.7999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.756,
+      "N": 48000,
+      "configurations": 20625,
+      "kappa4": [
+        7.948704,
+        2.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.756,
+      "N": 64000,
+      "configurations": 19182,
+      "kappa4": [
+        7.948784,
+        3.2999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.756,
+      "N": 96000,
+      "configurations": 16204,
+      "kappa4": [
+        7.948937,
+        3.7999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.0,
+      "beta": -0.756,
+      "N": 128000,
+      "configurations": 23718,
+      "kappa4": [
+        7.949014,
+        3.2999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.91,
+      "N": 8000,
+      "configurations": 6255,
+      "kappa4": [
+        8.695358,
+        6.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.91,
+      "N": 12000,
+      "configurations": 22333,
+      "kappa4": [
+        8.695751,
+        2.4999999999999998e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.91,
+      "N": 16000,
+      "configurations": 11941,
+      "kappa4": [
+        8.695982,
+        3.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.91,
+      "N": 24000,
+      "configurations": 11296,
+      "kappa4": [
+        8.69625,
+        4.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.91,
+      "N": 32000,
+      "configurations": 8596,
+      "kappa4": [
+        8.696278,
+        5.6999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.91,
+      "N": 48000,
+      "configurations": 7983,
+      "kappa4": [
+        8.696497,
+        3.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.87,
+      "N": 12000,
+      "configurations": 3100,
+      "kappa4": [
+        8.809014,
+        5.9999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.87,
+      "N": 16000,
+      "configurations": 14226,
+      "kappa4": [
+        8.809267,
+        4.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.87,
+      "N": 24000,
+      "configurations": 14977,
+      "kappa4": [
+        8.809454,
+        4.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.87,
+      "N": 32000,
+      "configurations": 10020,
+      "kappa4": [
+        8.809586,
+        5.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.87,
+      "N": 48000,
+      "configurations": 16766,
+      "kappa4": [
+        8.809738,
+        4.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.853,
+      "N": 16000,
+      "configurations": 3069,
+      "kappa4": [
+        8.857898,
+        8.599999999999999e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.853,
+      "N": 24000,
+      "configurations": 15734,
+      "kappa4": [
+        8.858044,
+        2.4999999999999998e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.853,
+      "N": 32000,
+      "configurations": 13430,
+      "kappa4": [
+        8.858196,
+        4.4999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.853,
+      "N": 48000,
+      "configurations": 20829,
+      "kappa4": [
+        8.858293,
+        1.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.853,
+      "N": 64000,
+      "configurations": 15318,
+      "kappa4": [
+        8.858406,
+        2.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.839,
+      "N": 24000,
+      "configurations": 1034,
+      "kappa4": [
+        8.89835,
+        0.00012000000000000002
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.839,
+      "N": 32000,
+      "configurations": 16171,
+      "kappa4": [
+        8.898427,
+        3.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.839,
+      "N": 48000,
+      "configurations": 18318,
+      "kappa4": [
+        8.898515,
+        5.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.839,
+      "N": 64000,
+      "configurations": 21547,
+      "kappa4": [
+        8.898674,
+        1.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.839,
+      "N": 96000,
+      "configurations": 22711,
+      "kappa4": [
+        8.898771,
+        1.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.839,
+      "N": 128000,
+      "configurations": 13941,
+      "kappa4": [
+        8.898744,
+        5.6999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.83,
+      "N": 32000,
+      "configurations": 1149,
+      "kappa4": [
+        8.92439,
+        0.00014000000000000001
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.83,
+      "N": 48000,
+      "configurations": 29601,
+      "kappa4": [
+        8.924501,
+        4.4999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.83,
+      "N": 64000,
+      "configurations": 18946,
+      "kappa4": [
+        8.924595,
+        4.4999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.83,
+      "N": 96000,
+      "configurations": 15979,
+      "kappa4": [
+        8.92464,
+        2.1e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.4,
+      "beta": -0.83,
+      "N": 128000,
+      "configurations": 13412,
+      "kappa4": [
+        8.924728,
+        3.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 12000,
+      "configurations": 3458,
+      "kappa4": [
+        9.830392,
+        6.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 16000,
+      "configurations": 12365,
+      "kappa4": [
+        9.830563,
+        5.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 20000,
+      "configurations": 9554,
+      "kappa4": [
+        9.830727,
+        4.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 24000,
+      "configurations": 6757,
+      "kappa4": [
+        9.830815,
+        6.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 28000,
+      "configurations": 5474,
+      "kappa4": [
+        9.830811,
+        5.4e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 32000,
+      "configurations": 3844,
+      "kappa4": [
+        9.830903,
+        9.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.931,
+      "N": 40000,
+      "configurations": 2621,
+      "kappa4": [
+        9.830947,
+        8.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 16000,
+      "configurations": 3087,
+      "kappa4": [
+        9.861485,
+        7.2e-05
+      ],
+      "flag": true
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 20000,
+      "configurations": 5584,
+      "kappa4": [
+        9.861684,
+        8.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 24000,
+      "configurations": 10725,
+      "kappa4": [
+        9.861881,
+        2.6e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 28000,
+      "configurations": 3794,
+      "kappa4": [
+        9.861944,
+        7.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 32000,
+      "configurations": 10429,
+      "kappa4": [
+        9.861924,
+        3.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 40000,
+      "configurations": 4765,
+      "kappa4": [
+        9.861973,
+        9.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 48000,
+      "configurations": 6715,
+      "kappa4": [
+        9.861972,
+        8.599999999999999e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 56000,
+      "configurations": 4296,
+      "kappa4": [
+        9.862041,
+        5.6999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 64000,
+      "configurations": 3696,
+      "kappa4": [
+        9.862038,
+        7.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.92,
+      "N": 80000,
+      "configurations": 2387,
+      "kappa4": [
+        9.862107,
+        7.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 24000,
+      "configurations": 1736,
+      "kappa4": [
+        9.935649,
+        9.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 28000,
+      "configurations": 10098,
+      "kappa4": [
+        9.935648,
+        3.9e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 32000,
+      "configurations": 6723,
+      "kappa4": [
+        9.935721,
+        7.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 40000,
+      "configurations": 5614,
+      "kappa4": [
+        9.935818,
+        5.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 48000,
+      "configurations": 5053,
+      "kappa4": [
+        9.935795,
+        4.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 56000,
+      "configurations": 4981,
+      "kappa4": [
+        9.935812,
+        5.9999999999999995e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 64000,
+      "configurations": 5138,
+      "kappa4": [
+        9.935879,
+        4.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.894,
+      "N": 80000,
+      "configurations": 2827,
+      "kappa4": [
+        9.936012,
+        7.099999999999999e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.87,
+      "N": 32000,
+      "configurations": 4506,
+      "kappa4": [
+        9.975799,
+        6.7e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.87,
+      "N": 40000,
+      "configurations": 5736,
+      "kappa4": [
+        9.975915,
+        4.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.87,
+      "N": 48000,
+      "configurations": 14283,
+      "kappa4": [
+        9.975926,
+        6.5e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.87,
+      "N": 56000,
+      "configurations": 5914,
+      "kappa4": [
+        9.975984,
+        7.5e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.87,
+      "N": 64000,
+      "configurations": 5395,
+      "kappa4": [
+        9.975963,
+        3.9999999999999996e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.87,
+      "N": 80000,
+      "configurations": 4146,
+      "kappa4": [
+        9.976005,
+        7.3e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.88,
+      "N": 48000,
+      "configurations": 3781,
+      "kappa4": [
+        10.004601,
+        7.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.88,
+      "N": 56000,
+      "configurations": 7773,
+      "kappa4": [
+        10.004685,
+        4.2e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.88,
+      "N": 64000,
+      "configurations": 7083,
+      "kappa4": [
+        10.004707,
+        5.8e-05
+      ],
+      "flag": false
+    },
+    {
+      "group": 3.8,
+      "beta": -0.88,
+      "N": 80000,
+      "configurations": 4236,
+      "kappa4": [
+        10.004723,
+        6.7e-05
+      ],
+      "flag": false
+    }
+  ],
+  "eta_infinite": {
+    "2.45": [
+      0.517,
+      0.044
+    ],
+    "3.0": [
+      0.627,
+      0.033
+    ],
+    "3.4": [
+      0.672,
+      0.03
+    ],
+    "3.8": [
+      0.688,
+      0.059000000000000004
+    ]
+  },
+  "newton": {
+    "2.45": {
+      "G": [
+        0.477,
+        0.027,
+        0.057
+      ],
+      "a_rel": [
+        1.125,
+        0.092
+      ]
+    },
+    "3.0": {
+      "G": [
+        0.604,
+        0.038,
+        0.035
+      ],
+      "a_rel": [
+        1.0
+      ]
+    },
+    "3.4": {
+      "G": [
+        0.805,
+        0.081,
+        0.05
+      ],
+      "a_rel": [
+        0.866,
+        0.067
+      ]
+    },
+    "3.8": {
+      "G": [
+        0.98,
+        0.23,
+        0.06
+      ],
+      "a_rel": [
+        0.78,
+        0.1
+      ]
+    }
+  },
+  "source": {
+    "original_downloads": {
+      "causal": {
+        "url": "https://arxiv.org/e-print/2408.07808",
+        "bytes": 846125,
+        "sha256": "3bdd27be3f60b13c653fa62aabdeefb94bbc376465e806081ffd9a04e7a5ff52",
+        "pdf": false,
+        "gzip": true
+      },
+      "euclidean": {
+        "url": "https://arxiv.org/e-print/2408.08963",
+        "bytes": 1874681,
+        "sha256": "c97ff8e1e1323a2e41408d3255b47438d1c1b99254c1b8e05ffff9b1c8d3ab82",
+        "pdf": false,
+        "gzip": true
+      },
+      "causalpdf": {
+        "url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevD.110.126006/fulltext",
+        "bytes": 1317310,
+        "sha256": "542d36f1c132f516104af94dec5833e104d1a4b47901625ea341efabf7a0b9b5",
+        "pdf": true,
+        "gzip": false
+      },
+      "euclideanpdf": {
+        "url": "https://harvest.aps.org/v2/journals/articles/10.1103/PhysRevD.111.034514/fulltext",
+        "bytes": 2961169,
+        "sha256": "3bf736e104236a15df0f9d779df30e67760d04fa00757c73e41372888cab4408",
+        "pdf": true,
+        "gzip": false
+      }
+    },
+    "pantheon_commit": "7eb29dc87ba223b4ec8457cd3cccba1216c36fb7",
+    "members": {
+      "Omega2GammaLogLogfit.pdf": "0469cabd78a59a0c6eb653f64e202725ba810f7052213484f5958cc93cf29e43",
+      "Omega2GammaLogLogfit2.pdf": "3d1170e22fb9bdf911f20bdfe35565b4292991d8d46cbe41ad62a7fc5b4d9fe3",
+      "nupfit.pdf": "727fa7911af7b502c192c63d20d85a0e25a22eb04099069295aaaa116f9aca89",
+      "etaex.tex": "c1e70529cc41ccd0119f6e299ff5e81db7e523f580e3c74b71e1d7fb9059468b",
+      "Gtabs.tex": "d517d4cac410bc6b124a78ff6c07a90927773aba838dcc44ae7856f6af8161c5",
+      "nupresults.tex": "edba3999c4f52cf11c927360a57c270f482be38370331e0dfea02f9b6fe8ee5c",
+      "lambdaH2.tex": "248d7173790217069a5eeac63148ce9799d39f9f024a5a5ab3222e5fac8ce23d",
+      "kappa4MF.tex": "fedc318c70d24492b55272ceebc68d134f79d58a196db5de2de39e38c541cc92",
+      "kappa4F.tex": "23b84c1455b33ecc39209fcd2bec9abc85386fc4b7c12db368a94ec226fdd98b",
+      "kappa4RF.tex": "1d74411b39c466f35e2db624cf758aa031f15eb79155c90742c6773369c09d2a",
+      "kappa4SF.tex": "7e3cd41c14e32f6b546a9596ceae8af21a5c42242e74b3cb9f002889647681bd",
+      "lcparam_DS17f.txt": "085daafcc4ae19ece72e69d69ac84fb0a4a1f52626ac4782e46571e6d679b000",
+      "sys_DS17f.txt": "642391b0a56ee4f0c3275e85376fbdb880c1c289503520fd32b3920c19f4d7d9",
+      "SOURCES.txt": "515ac71ab1af1193f2bda0ebbd20c25a53d0b00ce3990027f67841a3b1a8092c"
+    }
+  },
+  "log_fit": {
+    "A": [
+      0.146,
+      0.028,
+      0.027
+    ],
+    "B": [
+      0.138,
+      0.01,
+      0.002
+    ]
+  },
+  "primordials": {
+    "source": "https://doi.org/10.1140/epjc/s10052-020-7727-y",
+    "BBN_only_central": 0.98,
+    "halfwidth_95_4": 0.06
+  }
+}

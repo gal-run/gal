@@ -1,0 +1,20 @@
+{
+  "about": "The large files of this research. scripts/fetch_data.py downloads them and checks every file against OPENING.tsv.",
+  "archives": {
+    "data": {
+      "url": "https://github.com/gal-run/gal/releases/download/dark-energy-v0.1.0/dark-energy-data.tar",
+      "sha256": "f2b59c808ac20afb531e8300cd01677bb8c459c67da325d25f59a74373b3456d",
+      "bytes": 433684480
+    },
+    "films": {
+      "url": "https://github.com/gal-run/gal/releases/download/dark-energy-v0.1.0/dark-energy-earlier-films.tar",
+      "sha256": "9ac3174dfedfa7ce510f38b9a67ae6b1d148cec9d124dd7bd1c59d6d830d5f5a",
+      "bytes": 66590720
+    },
+    "figures": {
+      "url": "https://github.com/gal-run/gal/releases/download/dark-energy-v0.1.0/dark-energy-figures-svg.tar",
+      "sha256": "a491a24ccfda1bd8e9606d5b5c11409a1a9649167537e2702143445bea8a6839",
+      "bytes": 8550400
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "scope": "Synthetic states in dimensionless scalar-clock units. No survey inputs.",
+  "quantum_volume": "1",
+  "mass_squared": "1",
+  "rival": {"bounce_radii_squared": ["1", "2"], "initial_clock_rates": ["1", "2"], "attractive_sextic": "1/2", "stabilizing_octic": "0"},
+  "uniform_clock": {"bounce_radii_squared": ["1", "2"], "initial_clock_rates": ["1", "1"], "attractive_sextic": "1/2", "stabilizing_octic": "0"},
+  "mild_clock_contrasts": ["1/10", "1/100", "1/1000"],
+  "trajectory_proper_times": [0.01, 0.03, 0.06],
+  "random_seed": 2601128
+}

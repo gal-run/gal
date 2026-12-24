@@ -1,0 +1,23 @@
+{
+  "higgs_pole_mass_GeV": 125.11,
+  "higgs_measurement_sigma_GeV": 0.11,
+  "higgs_source": "https://pubmed.ncbi.nlm.nih.gov/38181336/",
+  "fermi_constant_GeV_minus2": 0.000011663788,
+  "fermi_sigma_GeV_minus2": 0.000000000007,
+  "fermi_source": "https://doi.org/10.1103/PhysRevLett.106.041803",
+  "reduced_Planck_mass_GeV_rounded": 2.435e18,
+  "CODATA_source": "https://doi.org/10.1103/RevModPhys.97.025002",
+  "hbar_eV_s": 6.582119569509067e-16,
+  "Mpc_km": 3.085677581491367e19,
+  "fixed_reference_H_km_s_Mpc": 55,
+  "reference_status": "Illustrative de Sitter target, not a direct measurement of the future and never used to fix an independent microphysical parameter.",
+  "GWTC3_mass_eV_90pct": 2.42e-23,
+  "GWTC3_source": "https://doi.org/10.1103/PhysRevD.112.084080",
+  "GWTC3_collaboration_version": "https://dcc.ligo.org/public/0177/P2100275/019/o3b_tgr.pdf",
+  "potential_zero": "Tree-level Higgs potential at the symmetric field value. Difference after symmetry breaking only; counterterm, loop matching and other thresholds are not inferred.",
+  "Lin_action": "https://doi.org/10.1088/1475-7516/2021/07/003",
+  "Ganz_Lin_constraints": "https://doi.org/10.1088/1361-6382/ac902e",
+  "Li_Miao_original": "https://arxiv.org/abs/1210.0966",
+  "Li_et_al_peer_reviewed_background": "https://doi.org/10.1103/PhysRevD.88.023503",
+  "material_volume_symmetry": "https://doi.org/10.1103/PhysRevD.85.085029"
+}

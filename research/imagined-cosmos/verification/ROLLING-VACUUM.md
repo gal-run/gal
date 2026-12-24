@@ -1,6 +1,6 @@
 # From a logarithmic midpoint to an observable prediction
 
-A one-metre ruler is 34.79 orders above the Planck length and 26.64 below today's particle horizon. The logarithmic midpoint is $84.0\,\mu{\rm m}$. The length inferred from the vacuum density is $88.1\,\mu{\rm m}$. Giving this numerical proximity a physical meaning leads to a test. If the ratio were constant at all epochs, a separately conserved component would decelerate the expansion. Pantheon's distance curve gives the opposite sign at $7.17\sigma$. A physical extra dimension gives a different test involving the radius, vacuum energy and scalar mass. The observed acceleration still lacks an independently predicted absolute scale. Cumulative paper (not in this repository; see README)
+A one-metre ruler is 34.79 orders above the Planck length and 26.64 below today's particle horizon. The logarithmic midpoint is $84.0\,\mu{\rm m}$. The length inferred from the vacuum density is $88.1\,\mu{\rm m}$. Giving this numerical proximity a physical meaning leads to a test. If the ratio were constant at all epochs, a separately conserved component would decelerate the expansion. Pantheon's distance curve gives the opposite sign at $7.17\sigma$. A physical extra dimension gives a different test involving the radius, vacuum energy and scalar mass. The observed acceleration still lacks an independently predicted absolute scale. [Collected paper](../whitepaper/energy-of-empty-space.pdf)
 
 ## The horizon test
 

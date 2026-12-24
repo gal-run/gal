@@ -54,6 +54,6 @@ cd verification/lean
 lake env lean CurrentCones.lean
 ~~~
 
-[Study protocol](CURRENT-CONES-PROTOCOL.md) · [Spectral protocol](CURRENT-MATCHING-PROTOCOL.md) · [Lean derivations](lean/CurrentCones.lean) · [Clean numerical replay](results/current-cones-replay.json) · Input data and provenance (not in this repository; see README) · Cumulative paper (not in this repository; see README)
+[Study protocol](CURRENT-CONES-PROTOCOL.md) · [Spectral protocol](CURRENT-MATCHING-PROTOCOL.md) · [Lean derivations](lean/CurrentCones.lean) · [Clean numerical replay](results/current-cones-replay.json) · [Input data and provenance](inputs/current-cones-photons.json) · [Collected paper](../whitepaper/energy-of-empty-space.pdf)
 
 Quantum triangulations provide a rival microscopic description. We tested whether they select an absolute vacuum scale and checked their zero-intercept expansion against supernova distances. [Can a fluctuating geometry set the vacuum scale?](VOLUME-GRAVITY.md)

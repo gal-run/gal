@@ -13,6 +13,15 @@
 
 </div>
 
+## The paper
+
+Does any known theory say how much energy empty space has? [On the Energy of Empty Space](whitepaper/energy-of-empty-space.md)
+puts this question to forty-eight ideas, our own among them. None gives the measured amount without being told it.
+[The whole paper as a PDF](whitepaper/energy-of-empty-space.pdf) also contains the supplement and all 108 studies.
+A [film](simulation/README.md) shows it in three and a half minutes, with two computed universes of 16,777,216 points each.
+
+`python3 whitepaper/check_paper.py` compares every number of the paper with its source.
+
 ## What is Imagined Cosmos?
 
 Reproduces a running-vacuum cosmology calculation and compares it with public DESI summary statistics. The project lives in `research/imagined-cosmos`.
@@ -54,6 +63,7 @@ Model (RVM) background, confronted with public DESI summary statistics.**
 
 ## Contents
 
+- [The paper](#the-paper)
 - [What is Imagined Cosmos?](#what-is-imagined-cosmos)
 - [Status](#status)
 - [Reproduce](#reproduce)
@@ -72,26 +82,26 @@ This work reproduces a published model and reports the scope of the comparison d
 
 ### What this repository holds
 
-Imagined Cosmos moved here from GAL Runtime's private repository on 19 December 2026. This copy holds the reference
-implementation, the eval harness, the tests, the Lean and Python verification code, the computed results and the
-written research. Three kinds of file stay out:
+Imagined Cosmos moved here from GAL Runtime's private repository on 19 December 2026. Since version 0.1.0 of the paper
+everything that is ours is public:
 
-- **Third-party files.** Survey data, papers and catalogues that others publish are not copied here.
-  [`THIRD-PARTY.json`](THIRD-PARTY.json) lists the ones the tests read, with source and SHA-256;
-  `python3 -I scripts/fetch_third_party.py` downloads them and refuses any whose digest differs. Numbers quoted
-  from publications stay in the code with their citations.
-- **Large and derived inputs.** The 246 files of `verification/inputs/` and `verification/assets/` (481 MiB) are not
-  published yet. Most are grids the verification code computed; some are extracts of third-party catalogues. Their
-  `*-sources.json` records are here, except `inventory-sources.json`: the secret scanner reads the SHA-256 digests it
-  lists for files named `*.xray` as JFrog tokens, and this repository's push check allows no exceptions.
-- **Films and interactive pages.** The 48 files of `public/` (438 MiB): the films, their screening archives and the
-  interactive pages. They use third-party imagery, Planck and Hubble data among it, and page scripts that this
-  repository does not carry. The texts that describe them are kept, and links to them say so.
+- **In this folder:** the paper, the 108 studies, the programs, the proofs, the results, the film's source and the small
+  data files.
+- **In three archives,** because they are large, or because this repository's check for hidden text admits no web pages:
+  90 data files (434 MB), the earlier films and pages (67 MB) and the figures as SVG (8 MB).
+  `python3 -I scripts/fetch_data.py` downloads the data, with `films` or `figures` the others.
+- **With their owners:** 55 files of other people. [`THIRD-PARTY.json`](THIRD-PARTY.json) has the address and the SHA-256
+  of each. `python3 -I scripts/fetch_third_party.py` downloads the ones the tests need, with `--inputs` also those of the
+  studies.
 
-[`MANIFEST-HELD.tsv`](MANIFEST-HELD.tsv) lists all 294 files left out, with size and git blob id (`git hash-object
-FILE` reproduces it). [`REDACTIONS.md`](REDACTIONS.md) lists every published file whose bytes differ from its original, and every other file
-left out, and why: private links became plain-text references, internal host names were removed, figures were rendered from SVG
-to PNG. The provenance records still carry the digests of the originals, which GAL Runtime keeps.
+Two kinds of file can't be here. 17 data sets of others that our programs rearranged: the program that makes each of them
+from the original is named. And 30 files stay out. 22 belong to earlier films and a page that show the sky of Planck,
+which ESA licenses for non-commercial use only. Three are pages cut from articles, and five are unused icons of a website
+template. The [new film](simulation/README.md) takes the place of the earlier ones.
+
+[`OPENING.tsv`](OPENING.tsv) says for each of these files where it is, whose it is, and its SHA-256.
+[`REDACTIONS.md`](REDACTIONS.md) lists every published file that differs from its original, and why: links into the
+private repository became plain text, and internal host names were removed.
 
 ### What this is NOT
 

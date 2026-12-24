@@ -1,6 +1,6 @@
 # One Ring, Two Histories
 
-Play the 45-second film and inspect the rails (not in this repository; see README). The longer research cut (not in this repository; see README) and interactive science edition (not in this repository; see README) accompany the same paper.
+[Play the 45-second film and inspect the rails](../public/growth-instrument.html). The longer research cut (`public/cosmic-flight-research-cut.mp4`; `scripts/fetch_data.py films`) and interactive science edition (`public/cosmic-flight.html`; `scripts/fetch_data.py films`) accompany the same paper.
 
 The camera travels toward larger redshift and therefore farther into the past. The two rail heights above the faceplate are fixed. Their lateral coordinates encode the conditional means of normalized growth on a common linear scale. The six machined stations correspond to the six redshifts in `results/growth-response.json`. Straight rail segments interpolate the values between stations. The caliper tips mark the two far-end forecasts for the β maximum of 0.5. The desk, jaws and engraved faceplate are a visual model. The circular sky aperture illustrates the same angular separation around several synthetic galaxy positions. The DESI distance card uses a reported measurement from `results/survey-prediction.json`. A distance and a growth ratio are separate observables.
 

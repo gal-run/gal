@@ -1,0 +1,14 @@
+{
+  "build_command": "make -s -j3 class OPTFLAG=-O2",
+  "bytes": 9655311,
+  "commit": "b425aef17d566429e8cf189ed47d81f5fa84594e",
+  "compiler": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "control": "pre-DESI Planck 2018 Plik-lite TT and WiggleZ November 2011; GR precision control from pinned solver base_2018_plikHM_TTTEEE_lowl_lowE_lensing.ini",
+  "primary": [
+    "10.1088/1475-7516/2017/08/019",
+    "10.1088/1475-7516/2020/02/008",
+    "10.1088/1475-7516/2014/07/050"
+  ],
+  "repository": "https://github.com/hiclass-code/hi_class_public",
+  "sha256": "1b2f6d12af9895ef5d044348f9f6e200c1ef68f9fbc3201d4f43acb2b489670d"
+}

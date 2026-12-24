@@ -1,0 +1,13 @@
+{
+  "SM_R": 0.00012352,
+  "SM_sigma": 1e-8,
+  "PIENU_R": 0.00012344,
+  "stat": 2.3e-7,
+  "syst": 1.9e-7,
+  "cut_MeV": 52,
+  "calorimeter_relative_FWHM_at_70_MeV": 0.022,
+  "detector_reference_MeV": 70,
+  "SM_doi": "10.1103/PhysRevLett.99.231801",
+  "measurement_doi": "10.1103/PhysRevLett.115.071801",
+  "detector_paper": "https://pienu.triumf.ca/publications/publications/nim_det.pdf/at_download/file"
+}

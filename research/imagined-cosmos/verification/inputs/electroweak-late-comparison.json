@@ -1,0 +1,18 @@
+{
+  "project_reference_fourth_root_meV": 2.24,
+  "pantheon_plus_shoes": {
+    "source": "https://doi.org/10.3847/1538-4357/ac8e04",
+    "scope": "Table 3, flat LambdaCDM, Pantheon+ and SH0ES, without external probes. Only used after the fixed prediction.",
+    "H0_km_per_second_per_Mpc": 73.6,
+    "H0_standard_error": 1.1,
+    "Omega_matter": 0.334,
+    "Omega_matter_standard_error": 0.018,
+    "metres_per_Mpc": 3.085677581491367e22
+  },
+  "primordial_tilt_sensitivity": {
+    "ns": 0.9649,
+    "ns_standard_error": 0.0042,
+    "source": "https://doi.org/10.1051/0004-6361/201833887",
+    "scope": "Planck TT,TE,EE+lowE+lensing marginal summary. Diagnostic use only. Shared covariance with the scalar amplitude is not evaluated."
+  }
+}

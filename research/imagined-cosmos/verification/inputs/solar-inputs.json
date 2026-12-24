@@ -1,0 +1,26 @@
+{
+  "electron_MeV": 0.51099895069,
+  "GF_MeVm2": 1.1663787e-11,
+  "hbar_MeV_s": 6.582119569e-22,
+  "c_cm_s": 29979245800,
+  "sin2_thetaW": 0.23129,
+  "solar_distance_cm": 15000000000000,
+  "active_flux_cm2_s": 5250000,
+  "flux_stat": 160000,
+  "flux_systematic_up": 110000,
+  "flux_systematic_down": 130000,
+  "fiducial_radius_cm": 302,
+  "vessel_radius_cm": 425,
+  "days": 446.2,
+  "fit_window_MeV": [
+    4.8,
+    12.8
+  ],
+  "resolution_MeV_sqrtE": 0.05,
+  "measured_neutral_current_doi": "10.1103/PhysRevC.88.025501",
+  "winter_doi": "10.1103/PhysRevC.73.025503",
+  "borexino_doi": "10.1103/PhysRevD.88.072010",
+  "three_body_doi": "10.1103/PhysRevD.104.015038",
+  "widths_doi": "10.1088/1126-6708/2009/05/030",
+  "regime": "Leading four-fermion active-sterile couplings. The weak angle defines a tree benchmark. The source flux is inferred from SNO active flavours, whose O(1e-7) depletion is negligible here. The photon and possible extra scalar transitions need separate lifetimes; accepting all parents maximizes the standard electron-pair yield for fixed visible width."
+}

@@ -1,0 +1,14 @@
+{
+  "journal_dois": [
+    "10.1126/science.aao2469",
+    "10.1093/mnras/stt1141",
+    "10.1103/PhysRevLett.119.251306",
+    "10.1111/j.1365-2966.2008.13754.x",
+    "10.1071/AS03040",
+    "10.1023/A:1026757718530",
+    "10.1134/1.567941"
+  ],
+  "e325_original_pdf": "https://www.eso.org/public/archives/releases/sciencepapers/eso1819/eso1819a.pdf",
+  "e325_sha256": "0a96efeb3f3fc4312a72e8286a9e8a3b93039fbd2443408f2f8af237408dacfe",
+  "scope": "Published lens and group only. The synthetic horizon and escape designs use no cosmological survey likelihood."
+}

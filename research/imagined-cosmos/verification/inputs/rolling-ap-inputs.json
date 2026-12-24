@@ -1,0 +1,23 @@
+{
+  "DH": 8.99,
+  "DM": 37.5,
+  "doi": "10.3847/1538-4357/abb085",
+  "readme_url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-only/README.txt",
+  "sDH": 0.19,
+  "sDM": 1.1,
+  "samples": {
+    "LYAUTO": {
+      "bytes": 190070,
+      "local": "rolling-LYAUTO.txt.gz",
+      "sha256": "946c6e0ab0005c77a46132c0e821131dec506370fd8896a99b2346828d7ddfa0",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-only/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt"
+    },
+    "LYxQSO": {
+      "bytes": 190070,
+      "local": "rolling-LYxQSO.txt.gz",
+      "sha256": "0441c8c7dac365ec915a5197d7666d60442ff271a8c2cc916a85a243819781f1",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-only/sdss_DR16_LYxQSO_BAO_DMDHgrid.txt"
+    }
+  },
+  "z": 2.33
+}

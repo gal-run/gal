@@ -1,0 +1,101 @@
+{
+  "bbn": {
+    "omega_b": 0.02233,
+    "sigma": 0.00036,
+    "N_eff": 3.045,
+    "source": "Mossa et al. Table 1, primordial D and new LUNA rate only"
+  },
+  "masers": [
+    {
+      "name": "UGC 3789",
+      "D_Mpc": 51.5,
+      "minus_Mpc": 4.0,
+      "plus_Mpc": 4.5,
+      "velocity_CMB_kms": 3319.9,
+      "sigma_v_kms": 0.8
+    },
+    {
+      "name": "NGC 6264",
+      "D_Mpc": 132.1,
+      "minus_Mpc": 17.0,
+      "plus_Mpc": 21.0,
+      "velocity_CMB_kms": 10192.6,
+      "sigma_v_kms": 0.8
+    },
+    {
+      "name": "NGC 6323",
+      "D_Mpc": 109.4,
+      "minus_Mpc": 23.0,
+      "plus_Mpc": 34.0,
+      "velocity_CMB_kms": 7801.5,
+      "sigma_v_kms": 1.5
+    },
+    {
+      "name": "NGC 5765b",
+      "D_Mpc": 112.2,
+      "minus_Mpc": 5.1,
+      "plus_Mpc": 5.4,
+      "velocity_CMB_kms": 8525.7,
+      "sigma_v_kms": 0.7
+    },
+    {
+      "name": "CGCG 074-064",
+      "D_Mpc": 87.6,
+      "minus_Mpc": 7.2,
+      "plus_Mpc": 7.9,
+      "velocity_CMB_kms": 7172.2,
+      "sigma_v_kms": 1.9
+    },
+    {
+      "name": "NGC 4258",
+      "D_Mpc": 7.58,
+      "minus_Mpc": 0.11,
+      "plus_Mpc": 0.11,
+      "velocity_CMB_kms": 679.3,
+      "sigma_v_kms": 0.4
+    }
+  ],
+  "maser_peculiar_sigma_kms": 250.0,
+  "published_maser_H0": [
+    73.9,
+    3.0
+  ],
+  "clusters": {
+    "low_z_limit": 0.16,
+    "low_z_summary": [
+      0.096,
+      0.013
+    ],
+    "K0": [
+      0.93,
+      0.11
+    ],
+    "U0_uniform": [
+      0.71,
+      0.87
+    ],
+    "slopes": [
+      0.39,
+      1.065
+    ],
+    "slope_sigma": [
+      0.024,
+      0.016
+    ],
+    "scatter_interval": [
+      0.0,
+      0.5
+    ],
+    "mass_slope_interval": [
+      -1.0,
+      1.0
+    ],
+    "evolution_uniform": [
+      -0.05,
+      0.05
+    ],
+    "catalog_galaxies": 44,
+    "helium_mass_fraction": 0.247
+  },
+  "assumptions": "Flat GR at late times, adiabatic expansion, standard BBN radiation sector; maser summary quantiles reconstructed separately from the released combined H0 check. Cluster depletion is a simulation calibration."
+}

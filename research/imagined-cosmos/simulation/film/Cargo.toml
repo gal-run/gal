@@ -1,0 +1,11 @@
+[package]
+name = "film"
+version = "0.0.0"
+edition = "2021"
+publish = false
+description = "Draws the dark energy film: every frame is the sum of the light of points and threads. No dependencies."
+
+[profile.release]
+lto = true
+codegen-units = 1
+panic = "abort"

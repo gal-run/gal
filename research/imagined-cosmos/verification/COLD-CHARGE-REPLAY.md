@@ -7,7 +7,7 @@ bash verification/run-cold-charge.sh /tmp/cosmos-cold-replay
 for source in verification/results/cold-charge-*.json; do
     cmp "$source" "/tmp/cosmos-cold-replay/$(basename "$source")"
 done
-cmp whitepaper/figures/cold-charge.png /tmp/cosmos-cold-replay/cold-charge.svg
+cmp whitepaper/figures/cold-charge.svg /tmp/cosmos-cold-replay/cold-charge.svg
 (cd verification/lean && lake env lean ColdCharge.lean)
 ```
 
@@ -23,7 +23,7 @@ The independent trace calculation propagates a symplectic $2\times2$ matrix in t
 
 ## Checks and inputs
 
-- Input benchmark (not in this repository; see README) and [previous geometry result](results/one-baryon-geometry.json). The latter uses previously inspected nonflat Planck plus legacy BAO chains. The mixing driver verifies the count and quantiles against that result. No reserved survey data enter the checkout, replay inputs or statistical calibration for this experiment.
+- [Input benchmark](inputs/cold-charge-inputs.json) and [previous geometry result](results/one-baryon-geometry.json). The latter uses previously inspected nonflat Planck plus legacy BAO chains. The mixing driver verifies the count and quantiles against that result. No reserved survey data enter the checkout, replay inputs or statistical calibration for this experiment.
 - [Collisionless analytic kernels](results/cold-charge-particles.json) include symbolic differentiation, four-point finite differences over a mixed positive distribution, shell counts and comparison of exact flat dust-plus-vacuum modes against a proper-time solver.
 - [42 coupled field histories](results/cold-charge-field.json) include 24 primary histories and 18 controls. Each reports a tangent solution, four-point action derivatives, raw-action and null-face closure and a mesh-doubling comparison. [28 short histories](results/cold-charge-window.json) compare to quadrature of the exactly soluble static reference.
 - [14 Gaussian trace checks](results/cold-charge-overlap.json) compare a separate DOP853 propagator, centered metric differences and shell quadrature with the forward tangent implementation. [14 single-branch cases](results/cold-charge-number.json) compare two number detectors and include independently integrated radial matrix elements.

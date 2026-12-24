@@ -1,0 +1,46 @@
+{
+  "solar": {
+    "d21": 0.000075,
+    "d21_sigma": 0.0000012,
+    "s12": 0.3092,
+    "s12_sigma": 0.0087,
+    "doi": "10.1038/s41586-026-10538-z",
+    "note": "Normal solar fit used for both orderings"
+  },
+  "normal": {
+    "d32": 0.00243,
+    "s23": 0.561,
+    "delta_pi": -0.87,
+    "sin2_2theta13": 0.0855,
+    "lower_octant": 0.47
+  },
+  "inverted": {
+    "d32": -0.00248,
+    "s23": 0.563,
+    "delta_pi": -0.47,
+    "sin2_2theta13": 0.0859
+  },
+  "joint_doi": "10.1038/s41586-025-09599-3",
+  "lab_note": "Benchmark combines ordering-conditional one-dimensional posterior modes, not an assertion of a joint best-fit point.",
+  "comparison_only": {
+    "reference_H0": 67.36,
+    "Omega_Lambda": 0.6847,
+    "Mbar_eV": 2.435e+27,
+    "hbar_eVs": 6.582119569e-16,
+    "Mpc_km": 30856775814913670000,
+    "doi": "10.1051/0004-6361/201833910",
+    "beta_limit_eV": 0.45,
+    "beta_CL": 0.9,
+    "beta_doi": "10.1126/science.adq9592"
+  },
+  "theory": {
+    "prototype": "10.1016/j.physletb.2005.08.075",
+    "effective_potential": "10.1103/PhysRevD.7.1888",
+    "jarlskog": "10.1103/PhysRevLett.55.1039"
+  },
+  "source_arxiv": "https://arxiv.org/src/2510.19888",
+  "degrees_of_freedom": [
+    2,
+    4
+  ]
+}

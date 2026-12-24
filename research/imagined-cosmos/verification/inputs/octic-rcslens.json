@@ -1,0 +1,20 @@
+{
+  "reference": "Blake et al., MNRAS 456 (2016), 2806–2828",
+  "doi": "https://doi.org/10.1093/mnras/stv2875",
+  "statistic": "E_G, published constant fits over 10 < R < 50 h^-1 Mpc",
+  "R0_hinv_Mpc": 1.5,
+  "observed": [
+    {
+      "z": 0.32,
+      "E_G": 0.48,
+      "sigma": 0.1
+    },
+    {
+      "z": 0.57,
+      "E_G": 0.3,
+      "sigma": 0.07
+    }
+  ],
+  "calibration": "unused by the background fit; summary-level comparison",
+  "protocol": "Exploratory follow-up after ACT; the published summary numbers were already visible. Model curves here use narrow redshifts and infinite line-of-sight projection."
+}

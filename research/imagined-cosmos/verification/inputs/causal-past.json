@@ -1,0 +1,69 @@
+{
+  "experiment": "Barrow-Shaw past-light-cone vacuum shift and absolute-scale identification",
+  "withheld_for_the_absolute_scale_test": [
+    "measured late acceleration",
+    "late Hubble constant",
+    "late-time Omega_Lambda and density used to normalize curvature",
+    "all reserved Euclid and DESI products"
+  ],
+  "gravity_and_units": {
+    "H_unit_km_per_s_per_Mpc": 100.0,
+    "megaparsec_m": 3.0856775814913673e22,
+    "newton_constant_m3_per_kg_s2": 6.67430e-11,
+    "light_speed_m_per_s": 299792458,
+    "hbar_joule_s": 1.0545718176461565e-34,
+    "electronvolt_joule": 1.602176634e-19,
+    "local_mechanism": "General relativity with constant effective vacuum density on each classical history",
+    "source": "https://physics.nist.gov/cuu/pdf/wall_2022.pdf"
+  },
+  "sources": {
+    "causal_stationarity_short": "https://doi.org/10.1103/PhysRevLett.106.101302",
+    "causal_stationarity_full": "https://doi.org/10.1103/PhysRevD.83.043518",
+    "standard_particle_gas_control": "https://doi.org/10.1103/PhysRevD.105.104005",
+    "microscopic_fluid_control": "https://doi.org/10.1103/PhysRevD.97.064018",
+    "BBN_deuterium_baryon_density": "https://doi.org/10.3847/1538-4357/aaab53",
+    "blackbody_temperature": "https://doi.org/10.1088/0004-637X/707/2/916",
+    "conditional_matter_density": "https://doi.org/10.1051/0004-6361/201833910"
+  },
+  "historical_replay_only": {
+    "Omega_Lambda0": 0.73,
+    "Omega_b0": 0.0423,
+    "Omega_r0_approximation": 0.000085,
+    "zeta_b": 0.5,
+    "published_minus_Omega_k_PRL": 0.0055,
+    "published_minus_Omega_k_PRD": 0.0056,
+    "absolute_replay_tolerance": 0.00016
+  },
+  "matched_epoch_and_background": {
+    "CMB_temperature_kelvin": 2.72548,
+    "CMB_temperature_std_kelvin": 0.00057,
+    "baryon_density_omega": 0.02166,
+    "baryon_measurement_std": 0.00015,
+    "baryon_BBN_calculation_std": 0.00011,
+    "total_pressureless_matter_omega_conditional": 0.1424,
+    "description_total_pressureless_matter": "A rounded Planck cosmological-parameter value used as a conditional exact physical density control. The mechanism is tested even if this density were known exactly independently. No Planck late fitted H0, age or curvature enters this solve.",
+    "radiation_omega_approximation": 0.0000418,
+    "description_radiation": "Photons plus massless standard relic neutrinos approximated at the measured CMB temperature. Used in the Friedmann history. The fixed-conformal-domain derivative of a^4 P_rad is zero in the leading action.",
+    "scale_factor_at_matched_epoch": 1.0,
+    "matter_omega_sensitivity": [0.12, 0.1424, 0.16],
+    "radiation_omega_sensitivity": [0.0000247, 0.0000418, 0.0000500]
+  },
+  "microscopic_controls": {
+    "author_baryon_coefficient": 0.5,
+    "author_baryon_coefficient_sensitivity": [0.35, 0.5, 0.65],
+    "author_dark_matter_coefficient": 0.0,
+    "ideal_particle_baryon_coefficient": 1.0,
+    "ideal_particle_dark_matter_coefficient": 1.0,
+    "note": "The ideal-particle controls assume the worldline contribution remains in the matched causal-domain action with no compensating matter boundary contribution. They are conditional alternative actions with the same homogeneous stress tensor, not a QCD determination of either coefficient."
+  },
+  "scale_probe": {
+    "L_values": [-0.05, 0.0, 0.04, 0.08, 0.15, 0.30, 0.45, 0.65, 1.0],
+    "same_curvature_construction_L": [0.04, 0.30],
+    "vacuum_density_offset_GeV4": "118195312.5",
+    "shift_signs": [-1, 1],
+    "relative_density_design_target": 0.1,
+    "numerical_relative_agreement_target": 0.000002,
+    "approximation_parameter_to_report": "K times squared conformal light-cone depth",
+    "reference_redshift_for_early_local_expansion": 1100.0
+  }
+}

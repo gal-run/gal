@@ -1,0 +1,53 @@
+{
+  "article": "Blake et al., MNRAS 425, 405 (2012)",
+  "covariance_times_1000": [
+    [
+      6.4,
+      2.57,
+      0
+    ],
+    [
+      2.57,
+      3.969,
+      2.54
+    ],
+    [
+      0,
+      2.54,
+      5.184
+    ]
+  ],
+  "doi": "10.1111/j.1365-2966.2012.21473.x",
+  "fsigma8": [
+    0.413,
+    0.39,
+    0.437
+  ],
+  "redshifts": [
+    0.44,
+    0.6,
+    0.73
+  ],
+  "scope": "Joint AP/BAO/growth fit, three growth coordinates marginalized over the geometry parameters; the three overlapping bins retain their covariance.",
+  "shells": [
+    [
+      0.2,
+      0.6
+    ],
+    [
+      0.4,
+      0.8
+    ],
+    [
+      0.6,
+      1
+    ]
+  ],
+  "source_archive_sha256": "718ea4b980243dadcfde9a5c04e03ac8c5240247200c6075bad9e668ccf5eb31",
+  "source_url": "https://arxiv.org/src/1204.3674v2",
+  "tables": [
+    1,
+    2
+  ],
+  "tex_file": "wigglez_hzpaper_resubmitted.tex"
+}

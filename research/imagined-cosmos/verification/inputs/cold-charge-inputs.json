@@ -1,0 +1,12 @@
+{
+  "background": {"baryons": 0.02166, "cold": 0.12074, "radiation": 0.0000418, "curvature": 0.002796110200219157, "vacua": [0.04,0.30]},
+  "primary_cut": 0.35, "cut_controls": [0.20,0.55], "mass_over_H_initial": [4,12,36,108], "amplitude_ratios": [0,0.3333333333333333,-0.3333333333333333],
+  "conditional_target": {"proton_extra_phase": 0, "direct_cold_median": -0.19211629399831012, "direct_equal_tail_95": [-0.21465682395130492,-0.17036501234019086], "retained_draws": 4688, "source": "verification/results/one-baryon-geometry.json, cmb_lensing_bao/direct/thermal_pressure_only"},
+  "literature": {
+    "causal_null_surface": "https://doi.org/10.1103/PhysRevD.83.043518",
+    "complex_field_cold_regime": "https://doi.org/10.1103/PhysRevD.89.083536",
+    "oscillating_scalar_dilution": "https://doi.org/10.1103/PhysRevD.28.1243",
+    "on_shell_particle_lagrangian": "https://doi.org/10.1103/PhysRevD.97.064018",
+    "influence_functional": "https://doi.org/10.1016/0003-4916(63)90068-X"
+  }
+}

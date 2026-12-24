@@ -1,0 +1,48 @@
+{
+  "xi": "-1",
+  "m_over_M": [
+    "1",
+    "0.01",
+    "1e-10"
+  ],
+  "critical_source_fractions": [
+    "-1",
+    "0",
+    "0.5",
+    "0.9"
+  ],
+  "local_trace_beta3": "0",
+  "finite_positive_L_poles": "Test the stationary near-critical root with t=m²/H²=12+δ, δ>0. The finite local volume and Newton terms are fixed by the previous low-curvature prescription; β₁=β₂=0 fixes the Wick-square convention. β₃ refers to the coefficient of □R in that trace convention.",
+  "spectral_control_dimensions": [
+    "0.1",
+    "0.4",
+    "0.9",
+    "1"
+  ],
+  "sphere_degrees": [
+    1,
+    2,
+    3
+  ],
+  "continuum_breakpoints": [
+    1,
+    4,
+    12,
+    32,
+    100,
+    300,
+    1000,
+    3000,
+    8192
+  ],
+  "sources": {
+    "trace": "10.1007/s00023-021-01067-8",
+    "spectrum": "10.1007/JHEP12(2023)159",
+    "full_background": "10.1007/s00023-023-01315-z",
+    "fixed_background_attractor": "10.1103/PhysRevD.62.124019",
+    "retarded": "10.1103/PhysRevD.67.024026",
+    "horizon": "10.1103/PhysRevD.80.084005",
+    "primordial": "10.1103/PhysRevD.94.084053",
+    "late_scale": "10.1051/0004-6361/201833910"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "datasets": {
+    "24x32": {
+      "bytes": 192,
+      "file": "fig10_left_nI_24x32_MS_0.dat",
+      "sha256": "2afd736f2e6ca3a87b9b3b812c1c6982a48114d1dc79669cc06f0ca0bc0bd657",
+      "url": "https://arxiv.org/src/2212.14016v2/anc/data/fig10_left_nI_24x32_MS_0.dat"
+    },
+    "32x48": {
+      "bytes": 190,
+      "file": "fig10_left_nI_32x48_MS_0.dat",
+      "sha256": "7d041820d547b0780f8976df8375a6c3111e2070039c844795b00471415774c4",
+      "url": "https://arxiv.org/src/2212.14016v2/anc/data/fig10_left_nI_32x48_MS_0.dat"
+    }
+  },
+  "doi": "10.1007/JHEP07(2023)055",
+  "figure": 10,
+  "quantity": "zero-temperature lattice isospin density, each row contains mu_I/m_pi, n_I/m_pi^3, and its quoted error; the lattice authors use mu_u=-mu_d=mu_I"
+}

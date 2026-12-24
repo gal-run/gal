@@ -1,0 +1,42 @@
+{
+  "species_degeneracy": 2,
+  "photon_T_K": 2.72548,
+  "photon_T_error_K": 0.00057,
+  "kB_eV_K": 0.00008617333262145,
+  "solar_dmsq_eV2": 0.000075,
+  "solar_error_eV2": 0.0000012,
+  "atmospheric_32_eV2": {
+    "normal": 0.002466,
+    "inverted": -0.002571
+  },
+  "atmospheric_error_eV2": 0.00006,
+  "sin2_theta12": 0.3092,
+  "sin2_2theta13": 0.0851,
+  "beta_limit_eV": 0.45,
+  "normalization": {
+    "Mbar_eV": 2.435e+27,
+    "H0_km_s_Mpc": 67.36,
+    "Omega_Lambda": 0.6847,
+    "hbar_eV_s": 6.582119569e-16,
+    "Mpc_km": 30856775814913670000
+  },
+  "lightest_grid_eV": [
+    0.0001,
+    0.001,
+    0.01,
+    0.05,
+    0.2,
+    0.44
+  ],
+  "references": {
+    "origin": "10.1088/1475-7516/2004/10/005",
+    "kinetic": "10.1103/PhysRevD.72.065024",
+    "barotropic": "10.1103/PhysRevD.80.023008",
+    "solar": "10.1038/s41586-026-10538-z",
+    "atmospheric": "10.1103/PhysRevLett.130.161802",
+    "beta": "10.1126/science.adq9592",
+    "temperature": "10.1088/0004-637X/707/2/916",
+    "CMB_baseline": "10.1051/0004-6361/201833910",
+    "supernovae": "10.1086/300499"
+  }
+}

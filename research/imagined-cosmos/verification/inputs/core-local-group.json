@@ -1,0 +1,16 @@
+{
+  "source": "Karachentsev, Kashibadze, Makarov and Tully, The Hubble flow around the Local Group, Monthly Notices of the Royal Astronomical Society 393, 1265–1274 (2009)",
+  "doi": "10.1111/j.1365-2966.2008.14300.x",
+  "journal": "https://doi.org/10.1111/j.1365-2966.2008.14300.x",
+  "authors_copy": "https://arxiv.org/abs/0811.4610",
+  "radius_Mpc": 0.96,
+  "radius_sigma_Mpc": 0.03,
+  "ngalaxies": 30,
+  "distance_range_Mpc": [
+    0.7,
+    3
+  ],
+  "sample_velocity_dispersion_km_s": 25,
+  "definition": "Zero of the fitted material radial-velocity field in the Local Group frame. Summary statistic known before the experiment.",
+  "speed_of_light_km_s": 299792.458
+}

@@ -1,0 +1,62 @@
+{
+  "background": {
+    "H0": 70,
+    "Omega_m": 0.3,
+    "H0_grid": [
+      67,
+      70,
+      74
+    ],
+    "Omega_m_grid": [
+      0.25,
+      0.3,
+      0.35
+    ]
+  },
+  "source": {
+    "name": "GW170817 / GRB 170817A",
+    "cosmological_z": 0.0098,
+    "z_error": 0.00079,
+    "heliocentric_z": 0.009783,
+    "heliocentric_z_error": 0.000023,
+    "lag_s": 1.74,
+    "lag_sigma_s": 0.05,
+    "lag_definition": "photon onset at geocenter minus gravitational coalescence time",
+    "intrinsic_s": [
+      0,
+      10
+    ],
+    "gw_geocenter_utc": "2017-08-17T12:41:04.430",
+    "fermi_to_geocenter_s": 0.003176,
+    "timing_paper": "https://doi.org/10.3847/2041-8213/aa920c",
+    "host_paper": "https://doi.org/10.3847/2041-8213/aa9110"
+  },
+  "double_pulsar": {
+    "name": "PSR J0737-3039A/B",
+    "damping_ratio": 0.999963,
+    "ratio_1sigma": 0.000063,
+    "equation": 48,
+    "doi": "https://doi.org/10.1103/PhysRevX.11.041050",
+    "radiation_law": "https://doi.org/10.1103/PhysRevLett.116.061101"
+  },
+  "future_z": [
+    0.05,
+    0.1
+  ],
+  "gft": {
+    "q2": 1.5,
+    "Ucoeff": [
+      -0.75,
+      -0.75,
+      0.075
+    ],
+    "vacuum_offset": 1.25,
+    "basis": "s=|q|^2; U = offset - .75 s - .75 s^3 + .075 s^4",
+    "test_volume": 1.6
+  },
+  "primaries": [
+    "https://doi.org/10.1088/1361-6382/ad5bb6",
+    "https://doi.org/10.1088/1361-6382/ae134e",
+    "https://doi.org/10.1016/0003-4916(70)90394-5"
+  ]
+}

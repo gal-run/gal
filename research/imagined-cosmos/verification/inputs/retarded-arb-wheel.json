@@ -1,0 +1,10 @@
+{
+  "url": "https://files.pythonhosted.org/packages/6d/33/787db4e05bbda59a5850d9d7ef9a4ba61c82cde3830ab78d067c3088012b/python_flint-0.8.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "digests": {
+    "blake2b_256": "6d33787db4e05bbda59a5850d9d7ef9a4ba61c82cde3830ab78d067c3088012b",
+    "md5": "dd0ef19009b1b07cbec2cb3ee4691d1b",
+    "sha256": "af60dbed2b0e3bedef2875ff3a2b32afec12f7152595d65fcd674713ac09a208"
+  },
+  "filename": "python_flint-0.8.0-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+  "size": 9616611
+}

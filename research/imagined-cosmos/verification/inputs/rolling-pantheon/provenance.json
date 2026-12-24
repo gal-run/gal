@@ -1,0 +1,18 @@
+{
+  "git_revision": "7eb29dc87ba223b4ec8457cd3cccba1216c36fb7",
+  "doi": "10.3847/1538-4357/aab9bb",
+  "sources": {
+    "distances": {
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/Binned_data/lcparam_DS17f.txt",
+      "sha256": "085daafcc4ae19ece72e69d69ac84fb0a4a1f52626ac4782e46571e6d679b000",
+      "bytes": 2735,
+      "filename": "lcparam_DS17f.txt.gz"
+    },
+    "systematic_covariance": {
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/Binned_data/sys_DS17f.txt",
+      "sha256": "642391b0a56ee4f0c3275e85376fbdb880c1c289503520fd32b3920c19f4d7d9",
+      "bytes": 17662,
+      "filename": "sys_DS17f.txt.gz"
+    }
+  }
+}

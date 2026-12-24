@@ -1,0 +1,697 @@
+{
+  "doi": "10.1051/0004-6361/201731645",
+  "url": "https://arxiv.org/src/1709.09420",
+  "sha256": "49f7304f8612517424b6960b0f38a3db4d125fa1cdeee9a1f258894c2187b3dd",
+  "table_sha256": {
+    "6": "f141e24c0fd9f94c60da5a8c964547b15ef800559fafccaf79d73f172aa61055",
+    "7": "c2cf9e9f5f276f74272b50e5e5791133e342f45be68354db63180ac4474d63b2"
+  },
+  "groups": {
+    "M31": {
+      "name": "M 31",
+      "D": 0.78,
+      "logM": 12.49,
+      "n": 90
+    },
+    "M81": {
+      "name": "M 81",
+      "D": 3.7,
+      "logM": 12.69,
+      "n": 22
+    },
+    "NGC5128": {
+      "name": "NGC 5128",
+      "D": 3.68,
+      "logM": 12.89,
+      "n": 28
+    },
+    "MAFFEI2": {
+      "name": "Maffei 2",
+      "D": 3.48,
+      "logM": 12.51,
+      "n": 3
+    },
+    "NGC253": {
+      "name": "NGC 253",
+      "D": 3.7,
+      "logM": 12.18,
+      "n": 7
+    },
+    "NGC4826": {
+      "name": "NGC 4826",
+      "D": 4.41,
+      "logM": 10.78,
+      "n": 4
+    },
+    "NGC4736": {
+      "name": "NGC 4736",
+      "D": 4.41,
+      "logM": 12.43,
+      "n": 16
+    },
+    "M101": {
+      "name": "M 101",
+      "D": 6.95,
+      "logM": 12.17,
+      "n": 6
+    },
+    "NGC4258": {
+      "name": "NGC 4258",
+      "D": 7.66,
+      "logM": 12.5,
+      "n": 7
+    },
+    "NGC5055": {
+      "name": "NGC 5055",
+      "D": 9.04,
+      "logM": 12.49,
+      "n": 0
+    },
+    "NGC4594": {
+      "name": "NGC 4594",
+      "D": 9.3,
+      "logM": 13.45,
+      "n": 0
+    },
+    "NGC6744": {
+      "name": "NGC 6744",
+      "D": 9.51,
+      "logM": 11.72,
+      "n": 4
+    },
+    "NGC3115": {
+      "name": "NGC 3115",
+      "D": 9.68,
+      "logM": 12.54,
+      "n": 0
+    },
+    "NGC2683": {
+      "name": "NGC 2683",
+      "D": 9.82,
+      "logM": 12.13,
+      "n": 2
+    },
+    "NGC3379": {
+      "name": "NGC 3379",
+      "D": 11.32,
+      "logM": 13.23,
+      "n": 3
+    }
+  },
+  "rows": [
+    {
+      "host": "M81",
+      "tracer": "UGC04879",
+      "R": 2.4,
+      "minor": 141.0,
+      "major": 147.0,
+      "tidal": -0.63,
+      "angle": 153.0
+    },
+    {
+      "host": "M81",
+      "tracer": "UGC06456",
+      "R": 1.26,
+      "minor": -38.0,
+      "major": -86.0,
+      "tidal": -0.31,
+      "angle": 35.0
+    },
+    {
+      "host": "M81",
+      "tracer": "NGC3738",
+      "R": 2.16,
+      "minor": 150.0,
+      "major": 170.0,
+      "tidal": -1.01,
+      "angle": 33.0
+    },
+    {
+      "host": "M81",
+      "tracer": "UGC06757",
+      "R": 1.37,
+      "minor": 51.0,
+      "major": 42.0,
+      "tidal": -0.41,
+      "angle": 40.0
+    },
+    {
+      "host": "M81",
+      "tracer": "UGC07242",
+      "R": 2.06,
+      "minor": 56.0,
+      "major": 48.0,
+      "tidal": -0.4,
+      "angle": 24.0
+    },
+    {
+      "host": "M81",
+      "tracer": "NGC4236",
+      "R": 1.13,
+      "minor": 17.0,
+      "major": -15.0,
+      "tidal": -0.16,
+      "angle": 44.0
+    },
+    {
+      "host": "M81",
+      "tracer": "NGC4605",
+      "R": 2.36,
+      "minor": 131.0,
+      "major": 138.0,
+      "tidal": -1.07,
+      "angle": 29.0
+    },
+    {
+      "host": "M81",
+      "tracer": "DDO165",
+      "R": 1.71,
+      "minor": 56.0,
+      "major": 41.0,
+      "tidal": -0.64,
+      "angle": 39.0
+    },
+    {
+      "host": "M81",
+      "tracer": "UGC08245",
+      "R": 1.54,
+      "minor": 14.0,
+      "major": -27.0,
+      "tidal": -0.58,
+      "angle": 40.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "NGC3621",
+      "R": 3.5,
+      "minor": 219.0,
+      "major": 204.0,
+      "tidal": -1.68,
+      "angle": 34.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO320-014",
+      "R": 2.66,
+      "minor": 134.0,
+      "major": 100.0,
+      "tidal": -0.68,
+      "angle": 38.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO379-007",
+      "R": 2.07,
+      "minor": 129.0,
+      "major": 111.0,
+      "tidal": -1.04,
+      "angle": 45.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO381-018",
+      "R": 1.45,
+      "minor": 81.0,
+      "major": 74.0,
+      "tidal": -0.4,
+      "angle": 29.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO381-020",
+      "R": 1.47,
+      "minor": 55.0,
+      "major": 39.0,
+      "tidal": -0.33,
+      "angle": 29.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO443-009",
+      "R": 1.97,
+      "minor": 124.0,
+      "major": 119.0,
+      "tidal": -0.53,
+      "angle": 24.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "KK182",
+      "R": 1.8,
+      "minor": 66.0,
+      "major": 62.0,
+      "tidal": -0.67,
+      "angle": 16.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO270-017",
+      "R": 2.86,
+      "minor": 282.0,
+      "major": 289.0,
+      "tidal": -1.35,
+      "angle": 15.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "HIPASS J1348-37",
+      "R": 1.45,
+      "minor": 56.0,
+      "major": 54.0,
+      "tidal": -0.21,
+      "angle": 12.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "HIPASS J1351-47",
+      "R": 1.8,
+      "minor": 20.0,
+      "major": -11.0,
+      "tidal": -0.87,
+      "angle": 29.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "NGC5408",
+      "R": 1.28,
+      "minor": 0.0,
+      "major": -25.0,
+      "tidal": -0.35,
+      "angle": 29.0
+    },
+    {
+      "host": "NGC5128",
+      "tracer": "ESO223-009",
+      "R": 2.78,
+      "minor": 142.0,
+      "major": 120.0,
+      "tidal": -1.42,
+      "angle": 33.0
+    },
+    {
+      "host": "MAFFEI2",
+      "tracer": "UGC01281",
+      "R": 3.0,
+      "minor": 215.0,
+      "major": 223.0,
+      "tidal": -1.2,
+      "angle": 37.0
+    },
+    {
+      "host": "MAFFEI2",
+      "tracer": "KK17",
+      "R": 2.97,
+      "minor": 220.0,
+      "major": 238.0,
+      "tidal": -0.96,
+      "angle": 41.0
+    },
+    {
+      "host": "MAFFEI2",
+      "tracer": "NGC0784",
+      "R": 3.25,
+      "minor": 240.0,
+      "major": 254.0,
+      "tidal": -1.3,
+      "angle": 37.0
+    },
+    {
+      "host": "MAFFEI2",
+      "tracer": "KKH18",
+      "R": 2.45,
+      "minor": 207.0,
+      "major": 243.0,
+      "tidal": -1.17,
+      "angle": 42.0
+    },
+    {
+      "host": "MAFFEI2",
+      "tracer": "KKH34",
+      "R": 1.8,
+      "minor": 110.0,
+      "major": 106.0,
+      "tidal": -0.65,
+      "angle": 39.0
+    },
+    {
+      "host": "NGC253",
+      "tracer": "WLM",
+      "R": 2.76,
+      "minor": 288.0,
+      "major": 298.0,
+      "tidal": -0.01,
+      "angle": 161.0
+    },
+    {
+      "host": "NGC253",
+      "tracer": "NGC0045",
+      "R": 3.02,
+      "minor": 259.0,
+      "major": 260.0,
+      "tidal": -1.05,
+      "angle": 10.0
+    },
+    {
+      "host": "NGC253",
+      "tracer": "PiscesA",
+      "R": 3.49,
+      "minor": 278.0,
+      "major": 292.0,
+      "tidal": -1.68,
+      "angle": 40.0
+    },
+    {
+      "host": "NGC253",
+      "tracer": "NGC0059",
+      "R": 1.35,
+      "minor": 163.0,
+      "major": 174.0,
+      "tidal": -0.37,
+      "angle": 23.0
+    },
+    {
+      "host": "NGC253",
+      "tracer": "DDO226",
+      "R": 1.24,
+      "minor": 136.0,
+      "major": 138.0,
+      "tidal": -0.27,
+      "angle": 9.0
+    },
+    {
+      "host": "NGC253",
+      "tracer": "UGCA438",
+      "R": 1.76,
+      "minor": 178.0,
+      "major": 221.0,
+      "tidal": -0.48,
+      "angle": 136.0
+    },
+    {
+      "host": "NGC4826",
+      "tracer": "AGC749241",
+      "R": 1.32,
+      "minor": 65.0,
+      "major": 59.0,
+      "tidal": -0.73,
+      "angle": 20.0
+    },
+    {
+      "host": "NGC4826",
+      "tracer": "GR8",
+      "R": 2.26,
+      "minor": 227.0,
+      "major": 230.0,
+      "tidal": -1.37,
+      "angle": 165.0
+    },
+    {
+      "host": "NGC4826",
+      "tracer": "DDO187",
+      "R": 2.34,
+      "minor": 202.0,
+      "major": 207.0,
+      "tidal": -1.44,
+      "angle": 144.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "NGC3741",
+      "R": 1.47,
+      "minor": 105.0,
+      "major": 95.0,
+      "tidal": -0.69,
+      "angle": 135.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO099",
+      "R": 1.87,
+      "minor": 99.0,
+      "major": 86.0,
+      "tidal": -0.62,
+      "angle": 153.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "UGCA281",
+      "R": 1.48,
+      "minor": 30.0,
+      "major": 12.0,
+      "tidal": -0.92,
+      "angle": 24.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO126",
+      "R": 0.76,
+      "minor": -64.0,
+      "major": -136.0,
+      "tidal": -0.02,
+      "angle": 37.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO125",
+      "R": 1.8,
+      "minor": 92.0,
+      "major": 90.0,
+      "tidal": -0.94,
+      "angle": 169.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "Arp211",
+      "R": 1.78,
+      "minor": 146.0,
+      "major": 146.0,
+      "tidal": -0.86,
+      "angle": 9.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO147",
+      "R": 1.42,
+      "minor": -4.0,
+      "major": -13.0,
+      "tidal": -0.6,
+      "angle": 164.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "NGC5023",
+      "R": 1.72,
+      "minor": 141.0,
+      "major": 141.0,
+      "tidal": -0.89,
+      "angle": 13.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "UGC08508",
+      "R": 1.94,
+      "minor": 172.0,
+      "major": 183.0,
+      "tidal": -0.8,
+      "angle": 144.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO181",
+      "R": 1.44,
+      "minor": 73.0,
+      "major": 59.0,
+      "tidal": -0.87,
+      "angle": 149.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO183",
+      "R": 1.36,
+      "minor": 107.0,
+      "major": 109.0,
+      "tidal": -0.79,
+      "angle": 136.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "KK230",
+      "R": 2.36,
+      "minor": 220.0,
+      "major": 235.0,
+      "tidal": -1.34,
+      "angle": 148.0
+    },
+    {
+      "host": "NGC4736",
+      "tracer": "DDO190",
+      "R": 1.91,
+      "minor": 116.0,
+      "major": 85.0,
+      "tidal": -1.18,
+      "angle": 135.0
+    },
+    {
+      "host": "M101",
+      "tracer": "LV J1157+5638",
+      "R": 3.0,
+      "minor": 190.0,
+      "major": 215.0,
+      "tidal": -0.8,
+      "angle": 45.0
+    },
+    {
+      "host": "M101",
+      "tracer": "NGC4068",
+      "R": 3.07,
+      "minor": 131.0,
+      "major": 98.0,
+      "tidal": -0.48,
+      "angle": 137.0
+    },
+    {
+      "host": "M101",
+      "tracer": "MCG +09-20-131",
+      "R": 2.82,
+      "minor": 161.0,
+      "major": 167.0,
+      "tidal": -0.43,
+      "angle": 137.0
+    },
+    {
+      "host": "M101",
+      "tracer": "UGC07298",
+      "R": 3.14,
+      "minor": 149.0,
+      "major": 136.0,
+      "tidal": -0.35,
+      "angle": 142.0
+    },
+    {
+      "host": "M101",
+      "tracer": "NGC4736",
+      "R": 3.07,
+      "minor": 87.0,
+      "major": 12.0,
+      "tidal": -0.13,
+      "angle": 136.0
+    },
+    {
+      "host": "M101",
+      "tracer": "NGC5204",
+      "R": 2.44,
+      "minor": 49.0,
+      "major": 40.0,
+      "tidal": -0.88,
+      "angle": 162.0
+    },
+    {
+      "host": "M101",
+      "tracer": "NGC5238",
+      "R": 2.49,
+      "minor": 43.0,
+      "major": 37.0,
+      "tidal": -0.41,
+      "angle": 166.0
+    },
+    {
+      "host": "M101",
+      "tracer": "KKH87",
+      "R": 1.97,
+      "minor": 97.0,
+      "major": 96.0,
+      "tidal": -0.81,
+      "angle": 11.0
+    },
+    {
+      "host": "M101",
+      "tracer": "DDO194",
+      "R": 1.29,
+      "minor": 15.0,
+      "major": -4.0,
+      "tidal": -0.1,
+      "angle": 150.0
+    },
+    {
+      "host": "NGC4258",
+      "tracer": "KK109",
+      "R": 3.23,
+      "minor": 270.0,
+      "major": 275.0,
+      "tidal": -0.32,
+      "angle": 164.0
+    },
+    {
+      "host": "NGC4258",
+      "tracer": "MCG +06-27-017",
+      "R": 3.05,
+      "minor": 185.0,
+      "major": 180.0,
+      "tidal": -0.22,
+      "angle": 151.0
+    },
+    {
+      "host": "NGC4258",
+      "tracer": "NGC4395",
+      "R": 3.25,
+      "minor": 222.0,
+      "major": 225.0,
+      "tidal": -0.12,
+      "angle": 146.0
+    },
+    {
+      "host": "NGC4258",
+      "tracer": "NGC4707",
+      "R": 1.38,
+      "minor": -9.0,
+      "major": -66.0,
+      "tidal": -0.45,
+      "angle": 143.0
+    },
+    {
+      "host": "NGC4258",
+      "tracer": "NGC4861",
+      "R": 3.17,
+      "minor": 371.0,
+      "major": 464.0,
+      "tidal": -0.57,
+      "angle": 37.0
+    },
+    {
+      "host": "NGC6744",
+      "tracer": "IC4710",
+      "R": 2.06,
+      "minor": 139.0,
+      "major": 137.0,
+      "tidal": -0.99,
+      "angle": 158.0
+    },
+    {
+      "host": "NGC6744",
+      "tracer": "IC4870",
+      "R": 1.0,
+      "minor": 4.0,
+      "major": -40.0,
+      "tidal": -0.22,
+      "angle": 142.0
+    },
+    {
+      "host": "NGC2683",
+      "tracer": "AGC182595",
+      "R": 1.61,
+      "minor": 27.0,
+      "major": 12.0,
+      "tidal": -0.78,
+      "angle": 144.0
+    },
+    {
+      "host": "NGC3379",
+      "tracer": "DDO088",
+      "R": 3.2,
+      "minor": 328.0,
+      "major": 329.0,
+      "tidal": -0.45,
+      "angle": 174.0
+    }
+  ]
+}

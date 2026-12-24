@@ -1,0 +1,21 @@
+{
+  "provenance": {
+    "ATLAS": {
+      "url": "https://arxiv.org/abs/2308.04775v2",
+      "doi": "10.1103/PhysRevLett.131.251802",
+      "contains_measurement": "125.11"
+    },
+    "MuLan": {
+      "url": "https://arxiv.org/abs/1211.0960",
+      "doi": "10.1103/PhysRevD.87.052003",
+      "contains_measurement": "1.1663787"
+    }
+  },
+  "mH_GeV": 125.11,
+  "mH_sigma_GeV": 0.11,
+  "GF_GeVm2": 1.1663787e-05,
+  "reduced_Planck_GeV": 2.435e+18,
+  "observed_density_eV4": 2.515946436784499e-11,
+  "comparator_sha256": "2c767c32f75208ca474e6e9f3fe58226e53b457678efeb2b2a37be364e29605b",
+  "comparator_path": "research/imagined-cosmos/verification/results/rolling-scales.json"
+}

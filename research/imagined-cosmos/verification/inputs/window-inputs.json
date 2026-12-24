@@ -1,0 +1,62 @@
+{
+  "journal": {
+    "doi": "10.1007/JHEP02(2026)156",
+    "source": "https://inspirehep.net/files/c604fffe477db915e66640565bd4ce8c",
+    "pdf_sha256": "c1f10bca2fb238b56f0792e186b3037916523108b3c5d212fad490b3dbd1a3bc",
+    "degrees_boson": 8,
+    "neutrino_dof": [
+      4,
+      4,
+      4
+    ],
+    "printed_masses_eV": [
+      0,
+      0.008678,
+      0.058044
+    ],
+    "printed_splittings_eV2": [
+      0.0000753,
+      0.002437
+    ],
+    "printed_r2_eVminus2": 107,
+    "bulk_eV5": [
+      1e-12,
+      3e-12,
+      7e-12
+    ],
+    "figure1": {
+      "min_radius_eVinverse": [
+        16.3,
+        16.8
+      ],
+      "middle_density_eV4": 3.3e-11,
+      "eq4_2_mass_eV": 3.07e-33
+    }
+  },
+  "cassini": {
+    "doi": "10.1038/nature01997",
+    "gamma_minus_one": 0.000021,
+    "one_sigma": 0.000023
+  },
+  "gravity_lab": {
+    "doi": "10.1103/PhysRevLett.124.101101",
+    "shortest_separation_um": 52,
+    "gravitational_strength_yukawa_upper_range_um": 38.6
+  },
+  "solar_window": {
+    "surface_potential": 0.00000212,
+    "AU_m": 149597870700
+  },
+  "normalization": {
+    "reduced_planck_eV": 2.435e+27,
+    "hbarc_eV_um": 0.1973269804,
+    "kg_m3_to_eV4": 4310000000000000
+  },
+  "cosmology": {
+    "density_rectangle_eV4": [
+      2e-11,
+      3.5e-11
+    ]
+  },
+  "scope": "All particle and bulk conventions for the five-dimensional benchmark are separate from the four-to-three-dimensional free-neutrino boundary experiment. r²=107 in the figure caption, a baseline number verified from the journal page image. The Yukawa range quoted at gravitational strength is a reference for instrumental reach, not a bound for arbitrary coupling."
+}

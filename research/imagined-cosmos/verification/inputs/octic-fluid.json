@@ -1,0 +1,45 @@
+{
+  "prior_commit": "4e3fee0a5c3a28f1fc80fbbfdc3a6a27143cd2e1",
+  "prior_path": "verification/results/gft-stabilized-cmb.json",
+  "prior_sha256": "0bcaa155daa34f2cc9673a0d69c1ec1be29813edaff78953a7d75b501800f4a6",
+  "calibration": {
+    "constant": {
+      "H0": 68.21609828683185,
+      "omega_b": 0.02238146365853086,
+      "omega_bc": 0.14009156184352423,
+      "octic_fraction_today": 0.0,
+      "w0": -1.0
+    },
+    "octic": {
+      "H0": 67.15408952618421,
+      "omega_b": 0.022437485987628597,
+      "omega_bc": 0.13946580791250063,
+      "octic_fraction_today": 0.09103582175639104,
+      "w0": -0.8998466342949846
+    }
+  },
+  "calibrated_neutrino_mass": 0.06,
+  "benchmark": {
+    "H0": 70.0,
+    "omega_b": 0.02237,
+    "omega_bc": 0.14699999999999996,
+    "octic_fraction_today": 0.09090909090909091,
+    "w0": -0.9
+  },
+  "benchmark_neutrino_mass": 0.0,
+  "ln_1e10_As": 3.044,
+  "n_s": 0.9649,
+  "tau": 0.0544,
+  "sound_squared": [
+    1.0,
+    0.01,
+    0.0001,
+    1e-06
+  ],
+  "early_w_offset": 1e-06,
+  "source_code_revision": "5d54308ec60acbf545fd4e46a10091cc6f8a2237",
+  "A": 1,
+  "B": 1,
+  "C": 1,
+  "D": 0.1
+}

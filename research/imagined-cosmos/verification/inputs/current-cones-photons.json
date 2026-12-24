@@ -1,0 +1,47 @@
+{
+  "fermi": [
+    {
+      "detector": "n1",
+      "url": "https://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/bursts/2017/bn170817529/current/glg_tte_n1_bn170817529_v00.fit",
+      "sha256": "a07085f5ed8d35ce6ee884456f77c134231d3544153633f389ca1eacc0631351",
+      "bytes": 2908800,
+      "trigger_MET_s": 524666471.474598,
+      "selected_events": 39066,
+      "full_events": 287786,
+      "timesys": "TT",
+      "mjdrefi": 51910,
+      "mjdreff": 0.0007428703703703703
+    },
+    {
+      "detector": "n2",
+      "url": "https://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/bursts/2017/bn170817529/current/glg_tte_n2_bn170817529_v00.fit",
+      "sha256": "583503c5d2ea432029b64a39f988bc3dccea26ae5b33ee54825669fa11336a85",
+      "bytes": 2764800,
+      "trigger_MET_s": 524666471.474598,
+      "selected_events": 37155,
+      "full_events": 273583,
+      "timesys": "TT",
+      "mjdrefi": 51910,
+      "mjdreff": 0.0007428703703703703
+    },
+    {
+      "detector": "n5",
+      "url": "https://heasarc.gsfc.nasa.gov/FTP/fermi/data/gbm/bursts/2017/bn170817529/current/glg_tte_n5_bn170817529_v00.fit",
+      "sha256": "f099e0ad9752df71f5e86390114591227c510ddf048452d94cfff592e0f67ce2",
+      "bytes": 3136320,
+      "trigger_MET_s": 524666471.474598,
+      "selected_events": 41946,
+      "full_events": 310745,
+      "timesys": "TT",
+      "mjdrefi": 51910,
+      "mjdreff": 0.0007428703703703703
+    }
+  ],
+  "gwosc": {
+    "url": "https://gwosc.org/eventapi/json/GWTC-1-confident/GW170817/v3/",
+    "sha256": "2cd7e903b895f5d3a406383362172a411b127efdcf9be65590a8234b9352ddcb",
+    "GPS": 1187008882.4,
+    "catalog": "GWTC-1-confident"
+  },
+  "selection": "All recorded photon channels, \u00b118 seconds of the spacecraft trigger, illuminated NaI detectors n1, n2 and n5."
+}

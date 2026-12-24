@@ -1,0 +1,341 @@
+{
+  "source": "https://www.physics.rutgers.edu/~saurabh/physics690.spring08/Riess-etal-1998.pdf",
+  "doi": "10.1086/300499",
+  "journal_pdf_sha256": "c74486cbef5443c6e86d9f600b4a4709c3a83a2a65ccfc9a602f5af11bef9e9b",
+  "rows": [
+    {
+      "sn": "1996E",
+      "z": 0.43,
+      "table": 5,
+      "distance_modulus": 41.74,
+      "sigma": 0.28,
+      "published_redshift_column": 0.43,
+      "page": 12
+    },
+    {
+      "sn": "1996H",
+      "z": 0.62,
+      "table": 5,
+      "distance_modulus": 42.98,
+      "sigma": 0.17,
+      "published_redshift_column": 0.62,
+      "page": 12
+    },
+    {
+      "sn": "1996I",
+      "z": 0.57,
+      "table": 5,
+      "distance_modulus": 42.76,
+      "sigma": 0.19,
+      "published_redshift_column": 0.57,
+      "page": 12
+    },
+    {
+      "sn": "1996J",
+      "z": 0.3,
+      "table": 5,
+      "distance_modulus": 41.38,
+      "sigma": 0.24,
+      "published_redshift_column": 0.3,
+      "page": 12
+    },
+    {
+      "sn": "1996K",
+      "z": 0.38,
+      "table": 5,
+      "distance_modulus": 41.63,
+      "sigma": 0.2,
+      "published_redshift_column": 0.38,
+      "page": 12
+    },
+    {
+      "sn": "1996U",
+      "z": 0.43,
+      "table": 5,
+      "distance_modulus": 42.55,
+      "sigma": 0.25,
+      "published_redshift_column": 0.43,
+      "page": 12
+    },
+    {
+      "sn": "1997ce",
+      "z": 0.44,
+      "table": 5,
+      "distance_modulus": 41.95,
+      "sigma": 0.17,
+      "published_redshift_column": 0.44,
+      "page": 12
+    },
+    {
+      "sn": "1997cj",
+      "z": 0.5,
+      "table": 5,
+      "distance_modulus": 42.4,
+      "sigma": 0.17,
+      "published_redshift_column": 0.5,
+      "page": 12
+    },
+    {
+      "sn": "1997ck",
+      "z": 0.97,
+      "table": 5,
+      "distance_modulus": 44.39,
+      "sigma": 0.3,
+      "published_redshift_column": 0.97,
+      "page": 12
+    },
+    {
+      "sn": "1995K",
+      "z": 0.48,
+      "table": 5,
+      "distance_modulus": 42.45,
+      "sigma": 0.17,
+      "published_redshift_column": 0.48,
+      "page": 12
+    },
+    {
+      "sn": "1992bo",
+      "z": 0.018079203660341044,
+      "table": 10,
+      "distance_modulus": 34.72,
+      "sigma": 0.16,
+      "published_redshift_column": 3.734,
+      "page": 27
+    },
+    {
+      "sn": "1992bc",
+      "z": 0.0200529973800501,
+      "table": 10,
+      "distance_modulus": 34.87,
+      "sigma": 0.11,
+      "published_redshift_column": 3.779,
+      "page": 27
+    },
+    {
+      "sn": "1992aq",
+      "z": 0.10096696388877485,
+      "table": 10,
+      "distance_modulus": 38.41,
+      "sigma": 0.15,
+      "published_redshift_column": 4.481,
+      "page": 27
+    },
+    {
+      "sn": "1992ae",
+      "z": 0.07467569909875245,
+      "table": 10,
+      "distance_modulus": 37.8,
+      "sigma": 0.17,
+      "published_redshift_column": 4.35,
+      "page": 27
+    },
+    {
+      "sn": "1992P",
+      "z": 0.02625302167191606,
+      "table": 10,
+      "distance_modulus": 35.76,
+      "sigma": 0.13,
+      "published_redshift_column": 3.896,
+      "page": 27
+    },
+    {
+      "sn": "1990af",
+      "z": 0.05025500228517229,
+      "table": 10,
+      "distance_modulus": 36.53,
+      "sigma": 0.15,
+      "published_redshift_column": 4.178,
+      "page": 27
+    },
+    {
+      "sn": "1994M",
+      "z": 0.0241090055575104,
+      "table": 10,
+      "distance_modulus": 35.39,
+      "sigma": 0.18,
+      "published_redshift_column": 3.859,
+      "page": 27
+    },
+    {
+      "sn": "1994S",
+      "z": 0.01615025177131372,
+      "table": 10,
+      "distance_modulus": 34.27,
+      "sigma": 0.12,
+      "published_redshift_column": 3.685,
+      "page": 27
+    },
+    {
+      "sn": "1994T",
+      "z": 0.035742036753893494,
+      "table": 10,
+      "distance_modulus": 36.19,
+      "sigma": 0.21,
+      "published_redshift_column": 4.03,
+      "page": 27
+    },
+    {
+      "sn": "1995D",
+      "z": 0.008340254382571667,
+      "table": 10,
+      "distance_modulus": 33.01,
+      "sigma": 0.13,
+      "published_redshift_column": 3.398,
+      "page": 27
+    },
+    {
+      "sn": "1995E",
+      "z": 0.011753827077347198,
+      "table": 10,
+      "distance_modulus": 33.6,
+      "sigma": 0.17,
+      "published_redshift_column": 3.547,
+      "page": 27
+    },
+    {
+      "sn": "1995ac",
+      "z": 0.04888541395380643,
+      "table": 10,
+      "distance_modulus": 36.85,
+      "sigma": 0.13,
+      "published_redshift_column": 4.166,
+      "page": 27
+    },
+    {
+      "sn": "1995ak",
+      "z": 0.0220383612188001,
+      "table": 10,
+      "distance_modulus": 35.15,
+      "sigma": 0.16,
+      "published_redshift_column": 3.82,
+      "page": 27
+    },
+    {
+      "sn": "1995bd",
+      "z": 0.015928662009825834,
+      "table": 10,
+      "distance_modulus": 34.15,
+      "sigma": 0.19,
+      "published_redshift_column": 3.679,
+      "page": 27
+    },
+    {
+      "sn": "1996C",
+      "z": 0.028001371085839572,
+      "table": 10,
+      "distance_modulus": 35.98,
+      "sigma": 0.2,
+      "published_redshift_column": 3.924,
+      "page": 27
+    },
+    {
+      "sn": "1996ab",
+      "z": 0.12450285116769705,
+      "table": 10,
+      "distance_modulus": 39.01,
+      "sigma": 0.13,
+      "published_redshift_column": 4.572,
+      "page": 27
+    },
+    {
+      "sn": "1992ag",
+      "z": 0.025952505817868312,
+      "table": 10,
+      "distance_modulus": 35.37,
+      "sigma": 0.23,
+      "published_redshift_column": 3.891,
+      "page": 27
+    },
+    {
+      "sn": "1992al",
+      "z": 0.014066281261437946,
+      "table": 10,
+      "distance_modulus": 33.92,
+      "sigma": 0.11,
+      "published_redshift_column": 3.625,
+      "page": 27
+    },
+    {
+      "sn": "1992bg",
+      "z": 0.035251637625041875,
+      "table": 10,
+      "distance_modulus": 36.26,
+      "sigma": 0.21,
+      "published_redshift_column": 4.024,
+      "page": 27
+    },
+    {
+      "sn": "1992bh",
+      "z": 0.044996558338757583,
+      "table": 10,
+      "distance_modulus": 36.91,
+      "sigma": 0.17,
+      "published_redshift_column": 4.13,
+      "page": 27
+    },
+    {
+      "sn": "1992bl",
+      "z": 0.043070438870531344,
+      "table": 10,
+      "distance_modulus": 36.26,
+      "sigma": 0.15,
+      "published_redshift_column": 4.111,
+      "page": 27
+    },
+    {
+      "sn": "1992bp",
+      "z": 0.07983242048088432,
+      "table": 10,
+      "distance_modulus": 37.65,
+      "sigma": 0.13,
+      "published_redshift_column": 4.379,
+      "page": 27
+    },
+    {
+      "sn": "1992br",
+      "z": 0.0873331846199742,
+      "table": 10,
+      "distance_modulus": 38.21,
+      "sigma": 0.19,
+      "published_redshift_column": 4.418,
+      "page": 27
+    },
+    {
+      "sn": "1992bs",
+      "z": 0.06399990024666635,
+      "table": 10,
+      "distance_modulus": 37.61,
+      "sigma": 0.14,
+      "published_redshift_column": 4.283,
+      "page": 27
+    },
+    {
+      "sn": "1993H",
+      "z": 0.024784450644742415,
+      "table": 10,
+      "distance_modulus": 35.2,
+      "sigma": 0.26,
+      "published_redshift_column": 3.871,
+      "page": 27
+    },
+    {
+      "sn": "1993O",
+      "z": 0.051544139897555866,
+      "table": 10,
+      "distance_modulus": 37.03,
+      "sigma": 0.12,
+      "published_redshift_column": 4.189,
+      "page": 27
+    },
+    {
+      "sn": "1993ag",
+      "z": 0.05013941898731892,
+      "table": 10,
+      "distance_modulus": 36.8,
+      "sigma": 0.17,
+      "published_redshift_column": 4.177,
+      "page": 27
+    }
+  ],
+  "redshift_columns": "Table 5 z (two decimal places); Table 10 log10(cz / km s^-1). All entries retained."
+}

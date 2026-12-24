@@ -1,0 +1,10 @@
+{
+  "local_H0": 73.04,
+  "sigma_H0": 1.04,
+  "SN_Omega_m": 0.334,
+  "sigma_Omega_m": 0.018,
+  "units_H0": "km/s/Mpc",
+  "local_DOI": "10.3847/2041-8213/ac5c5b",
+  "SN_DOI": "10.3847/1538-4357/ac8e04",
+  "use": "Distance-ladder Hubble rate and uncalibrated supernova shape in flat Lambda-CDM, compared only after the spectral calculation. No multiplication of correlated likelihoods."
+}

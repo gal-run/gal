@@ -1,0 +1,9 @@
+{
+  "baryon": 0.02166,
+  "matter": 0.1424,
+  "radiation": 0.0000418,
+  "curvature": 0.002796110200219157,
+  "vacua": [0.04, 0.30],
+  "cold_coefficient": 0.0,
+  "original_benchmark": "verification/results/causal-past.json, same_curvature construction; this is a conditional test, not independent curvature data"
+}

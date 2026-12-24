@@ -49,7 +49,7 @@ For fixed physical dust $D=4\epsilon H_*^2 a_t^3$ and dimensionless acoustic int
 
 ## Galaxy-level input for the next comparison
 
-The authors’ Table 1 contains 31 nearby galaxies, 30 with line-of-sight velocities. The committed numerical catalogue retains sky positions, distances, errors and velocity frames. Its source archive is hash-pinned. An exploratory projected radial law with a free velocity dispersion checks sensitivity to the assumed barycentre and a residual velocity dipole. It uses the original paper’s Local Group velocity frame throughout. The research comparison still needs a forward likelihood for distinct physical actions and the original selection and frame uncertainties. [Published study](https://doi.org/10.1111/j.1365-2966.2008.14300.x) · Extracted observations (not in this repository; see README) · [Control fits](results/core-catalog-check.json)
+The authors’ Table 1 contains 31 nearby galaxies, 30 with line-of-sight velocities. The committed numerical catalogue retains sky positions, distances, errors and velocity frames. Its source archive is hash-pinned. An exploratory projected radial law with a free velocity dispersion checks sensitivity to the assumed barycentre and a residual velocity dipole. It uses the original paper’s Local Group velocity frame throughout. The research comparison still needs a forward likelihood for distinct physical actions and the original selection and frame uncertainties. [Published study](https://doi.org/10.1111/j.1365-2966.2008.14300.x) · [Extracted observations](inputs/core-local-catalog.json) · [Control fits](results/core-catalog-check.json)
 
 ## Reproduction
 

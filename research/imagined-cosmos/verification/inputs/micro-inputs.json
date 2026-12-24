@@ -1,0 +1,11 @@
+{
+  "MZ_GeV": 91.1876,
+  "MW_GeV": 80.3692,
+  "tau_MeV": 1776.86,
+  "mass_convention": "Explicit reference pole masses for derivative weak matching. The weak constants and electron mass are inherited from solar-inputs.json. Sub-percent changes in the vector masses have no bearing on the inferred hierarchy.",
+  "interval_eV": [1.0, 10000.0],
+  "coverage_eV": [0.0001, 5000000.0],
+  "dirac_benchmark_eV": 1000,
+  "null_phases": {"neutral": 0, "singly_charged_pi_units": 1},
+  "sources": ["10.1103/PhysRevD.87.025005","10.1016/j.physletb.2020.135466","10.1103/PhysRevD.46.4140","10.1016/0003-4916(91)90237-3"]
+}

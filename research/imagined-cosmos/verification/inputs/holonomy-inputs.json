@@ -1,0 +1,13 @@
+{
+  "electron_MeV": 0.51099895069,
+  "muon_MeV": 105.6583755,
+  "pion_charged_MeV": 139.57021,
+  "pion_neutral_MeV": 134.97657,
+  "alpha_inverse": 137.035999177,
+  "reduced_planck_eV": 2.435e+27,
+  "hbarc_eV_um": 0.1973269804,
+  "maximum_inverse_length_MeV": 5,
+  "neutral_bosons": 5,
+  "normalization": "L is circumference in inverse eV, L0 = 1 inverse eV. The renormalized four-dimensional energy at the phase minimum is set to zero as in the parent calculation. Bosons are the photon, graviton and an effectively massless phase; pions are included as a dilute gas.",
+  "data": "CODATA 2022 adjustment; pion masses from Daum et al. published determination; reduced Planck energy rounded from measured G. Neutrino spectra inherited from the parent six-state benchmarks."
+}

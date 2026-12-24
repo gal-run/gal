@@ -1,0 +1,290 @@
+[
+ {
+  "number": 1,
+  "name": "Cosmological constant",
+  "group": "by hand",
+  "why": "The number is a parameter of the law."
+ },
+ {
+  "number": 2,
+  "name": "Running vacuum",
+  "group": "by hand",
+  "why": "The vacuum density today is free; the family gives every value."
+ },
+ {
+  "number": 3,
+  "name": "Quintessence, thawing",
+  "group": "sorted",
+  "why": "The scale of the potential is an input."
+ },
+ {
+  "number": 4,
+  "name": "Quintessence, tracking",
+  "group": "sorted",
+  "why": "It explains some ratios, not the scale."
+ },
+ {
+  "number": 5,
+  "name": "k-essence",
+  "group": "sorted",
+  "why": "A freely chosen function carries the scale."
+ },
+ {
+  "number": 6,
+  "name": "Phantom energy",
+  "group": "sorted",
+  "why": "The scale is an input, and stability is in doubt."
+ },
+ {
+  "number": 7,
+  "name": "Quintom",
+  "group": "sorted",
+  "why": "The scale is an input."
+ },
+ {
+  "number": 8,
+  "name": "Interacting dark energy",
+  "group": "sorted",
+  "why": "The coupling is an input."
+ },
+ {
+  "number": 9,
+  "name": "Early dark energy",
+  "group": "sorted",
+  "why": "Its scale is set to answer another question."
+ },
+ {
+  "number": 10,
+  "name": "f(R) gravity",
+  "group": "sorted",
+  "why": "The scale is an input."
+ },
+ {
+  "number": 11,
+  "name": "Horndeski and Galileon gravity",
+  "group": "sorted",
+  "why": "The scale is an input."
+ },
+ {
+  "number": 12,
+  "name": "Braneworld (DGP)",
+  "group": "sorted",
+  "why": "The crossover length is an input."
+ },
+ {
+  "number": 13,
+  "name": "Massive gravity",
+  "group": "sorted",
+  "why": "The mass of the graviton is an input."
+ },
+ {
+  "number": 14,
+  "name": "Unimodular gravity",
+  "group": "by hand",
+  "why": "The constant is an integration constant, free to choose."
+ },
+ {
+  "number": 15,
+  "name": "Sequestering",
+  "group": "fails",
+  "why": "It cancels vacuum energy exactly, and its leftover has the wrong sign. The completed version fits supernovae worse by at least 485 in chi-squared."
+ },
+ {
+  "number": 16,
+  "name": "Relaxation of the vacuum",
+  "group": "sorted",
+  "why": "It depends on the model."
+ },
+ {
+  "number": 17,
+  "name": "Decaying dark matter",
+  "group": "sorted",
+  "why": "It doesn't derive the scale."
+ },
+ {
+  "number": 18,
+  "name": "Voids and backreaction",
+  "group": "sorted",
+  "why": "It denies the acceleration, and has to pass other tests."
+ },
+ {
+  "number": 19,
+  "name": "A hidden force that becomes strong",
+  "group": "by hand",
+  "why": "A continuous input chooses the scale, and the discrete choices we tried miss it."
+ },
+ {
+  "number": 20,
+  "name": "Neutrino mass to the fourth power",
+  "group": "by hand",
+  "why": "A free coefficient, or the unknown lightest mass, sets it."
+ },
+ {
+  "number": 21,
+  "name": "q-theory",
+  "group": "by hand",
+  "why": "The leftover scale is free."
+ },
+ {
+  "number": 22,
+  "name": "Holographic dark energy",
+  "group": "by hand",
+  "why": "The chosen length sets the density."
+ },
+ {
+  "number": 23,
+  "name": "Degenerate vacua",
+  "group": "by hand",
+  "why": "The rule fixes differences and leaves the common offset free."
+ },
+ {
+  "number": 24,
+  "name": "The dark dimension",
+  "group": "by hand",
+  "why": "The size of the extra dimension sets the density."
+ },
+ {
+  "number": 25,
+  "name": "Abbott's relaxation",
+  "group": "by hand",
+  "why": "The leftover scale is free."
+ },
+ {
+  "number": 26,
+  "name": "Vacuum metamorphosis",
+  "group": "by hand",
+  "why": "A free mass can give any scale."
+ },
+ {
+  "number": 27,
+  "name": "Seesaw monomial",
+  "group": "by hand",
+  "why": "A free mass can give any density."
+ },
+ {
+  "number": 28,
+  "name": "Everpresent Lambda",
+  "group": "by hand",
+  "why": "A free four-volume can give any density."
+ },
+ {
+  "number": 29,
+  "name": "QCD ghost fluid",
+  "group": "fails",
+  "why": "The branch with positive density is unstable."
+ },
+ {
+  "number": 30,
+  "name": "Electroweak axion",
+  "group": "by hand",
+  "why": "A matching coefficient and a starting phase are free."
+ },
+ {
+  "number": 31,
+  "name": "Trace anomaly",
+  "group": "by hand",
+  "why": "The bare vacuum energy enters the answer."
+ },
+ {
+  "number": 32,
+  "name": "Scalar coupled to neutrinos",
+  "group": "by hand",
+  "why": "An added vacuum energy goes straight into the answer."
+ },
+ {
+  "number": 33,
+  "name": "Gluonic bubbles",
+  "group": "by hand",
+  "why": "The radius of the bubble is free."
+ },
+ {
+  "number": 34,
+  "name": "QCD vacuum with gravitons",
+  "group": "by hand",
+  "why": "The profile of a correlation is free."
+ },
+ {
+  "number": 35,
+  "name": "Compact Standard Model",
+  "group": "by hand",
+  "why": "A deformation of the action changes the answer exponentially."
+ },
+ {
+  "number": 36,
+  "name": "Pre-geometric quantization",
+  "group": "fails",
+  "why": "Its probabilities can't be normalised."
+ },
+ {
+  "number": 37,
+  "name": "Fast scrambling",
+  "group": "by hand",
+  "why": "The clock leaves its starting scale free."
+ },
+ {
+  "number": 38,
+  "name": "Our own: neutral sextic condensate",
+  "group": "by hand",
+  "why": "The strength of the six-way interaction is free."
+ },
+ {
+  "number": 39,
+  "name": "Electron formula (Beck)",
+  "group": "fails",
+  "why": "It names the number without a free input, and misses Planck's value by 9.4 standard errors."
+ },
+ {
+  "number": 40,
+  "name": "Friction on grainy space",
+  "group": "by hand",
+  "why": "The coupling is free. At its natural size, one, the full calculation gives 1,549 times too much."
+ },
+ {
+  "number": 41,
+  "name": "Varying the Planck mass (Lombriser)",
+  "group": "fails",
+  "why": "By its own action the constant has the opposite sign."
+ },
+ {
+  "number": 42,
+  "name": "Causal boundary (Gaztañaga)",
+  "group": "by hand",
+  "why": "The size of the boundary is taken from the sky."
+ },
+ {
+  "number": 43,
+  "name": "Boundary at the observer (Stenflo)",
+  "group": "fails",
+  "why": "One of six published numbers can't be reproduced, and the case is picked by comparing with observation."
+ },
+ {
+  "number": 44,
+  "name": "Varying Lambda on the past light cone (Barrow and Shaw)",
+  "group": "fails",
+  "why": "It predicts a curvature of space 3.7 standard errors from the measured one."
+ },
+ {
+  "number": 45,
+  "name": "Nonlocal gravity: growth",
+  "group": "by hand",
+  "why": "The history of the expansion is built in, and its growth can't be told from a constant's."
+ },
+ {
+  "number": 46,
+  "name": "Nonlocal gravity: light",
+  "group": "fails",
+  "why": "It bends light more than cosmic shear allows, in linear theory."
+ },
+ {
+  "number": 47,
+  "name": "Nonlocal gravity: screening",
+  "group": "fails",
+  "why": "The proposed screening never switches on in the solar system."
+ },
+ {
+  "number": 48,
+  "name": "Causal Entropic Principle",
+  "group": "typical",
+  "why": "The measured value is typical, at 40 percent of the distribution. The test is weak, and one of two published cases isn't reproduced."
+ }
+]

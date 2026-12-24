@@ -1,0 +1,56 @@
+{
+  "central_volume": 1.6,
+  "frequencies": [
+    1,
+    3
+  ],
+  "spacings": [
+    0.08,
+    0.04,
+    0.02,
+    0.01
+  ],
+  "backgrounds": [
+    {
+      "label": "octic",
+      "e2": 0,
+      "e3": 0
+    },
+    {
+      "label": "matched-0.02",
+      "e2": 0.02,
+      "e3": 0
+    },
+    {
+      "label": "matched-0.04",
+      "e2": 0.04,
+      "e3": 0
+    },
+    {
+      "label": "signed-matched-at-two",
+      "e2": -0.0141,
+      "e3": 0.0031
+    }
+  ],
+  "controls": {
+    "source_covariance": [
+      [
+        2.1,
+        0.43
+      ],
+      [
+        0.43,
+        0.8
+      ]
+    ],
+    "gains": [
+      0.63,
+      1.7,
+      0.89,
+      1.3
+    ],
+    "center": 1.6,
+    "noise_fraction": 0.0001
+  },
+  "units": "Synthetic. Bounce scale factor, comoving length calibration and proper-time unit set to one. Shared A=B=C=1, D=0.1 before matching."
+}

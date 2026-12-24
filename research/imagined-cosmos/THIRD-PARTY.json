@@ -1,5 +1,5 @@
 {
-  "about": "Third-party files the tests and checks read. They are not stored in this repository; scripts/fetch_third_party.py downloads each one and refuses it unless its SHA-256 matches.",
+  "about": "Files of others that the tests and the studies read. They are not stored in this repository. scripts/fetch_third_party.py downloads the ones the tests need, and with --inputs also those of the studies. It refuses a file unless the SHA-256 of its content matches. 'member' is a file inside a downloaded archive. 'pack' says how the content is stored afterwards.",
   "files": [
     {
       "path": "tests/fixtures/desi_gaussian_bao_ALL_GCcomb_mean.txt",
@@ -78,6 +78,336 @@
       "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_1/likelihoods/BAO-plus/sdss_MGS_FSBAO_DVfs8_covtot.txt",
       "sha256": "fd1754bf36e9e14cd5300df726a431c080a74b37c405ef14d042da1cff24e071",
       "source": "SDSS DR16 eBOSS BAO-plus likelihoods"
+    },
+    {
+      "path": "verification/inputs/BK18_r_likelihood_20210607.txt.gz",
+      "url": "https://lambda.gsfc.nasa.gov/data/suborbital/BICEPK_2021/BK18_r_likelihood_20210607.txt",
+      "sha256": "b3320d2d5b739cbf04d23c2dc2f5275e706b861cc3a5eafa7e626121d0657889",
+      "source": "BICEP/Keck 2018 likelihood (NASA LAMBDA)",
+      "pack": "gzip 6",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/causal-past-boss/BAO_consensus_covtot_dM_Hz.txt",
+      "url": "https://data.sdss.org/sas/dr12/boss/papers/clustering/ALAM_ET_AL_2016_consensus_and_individual_Gaussian_constraints.tar.gz",
+      "sha256": "05c04829c8edc117870efe809494593a23de6c35547f8b66760a5250804b65cf",
+      "source": "BOSS DR12 consensus (Alam et al. 2017)",
+      "member": "COMBINEDDR12_BAO_consensus_dM_Hz/BAO_consensus_covtot_dM_Hz.txt",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/causal-past-boss/BAO_consensus_results_dM_Hz.txt",
+      "url": "https://data.sdss.org/sas/dr12/boss/papers/clustering/ALAM_ET_AL_2016_consensus_and_individual_Gaussian_constraints.tar.gz",
+      "sha256": "30e784fa08e7eddb2fdd1ab09411424e67aa9b75df58f4bb330a889c9b9c478e",
+      "source": "BOSS DR12 consensus (Alam et al. 2017)",
+      "member": "COMBINEDDR12_BAO_consensus_dM_Hz/BAO_consensus_results_dM_Hz.txt",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/chiral-lya-grid.txt.gz",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt",
+      "sha256": "946c6e0ab0005c77a46132c0e821131dec506370fd8896a99b2346828d7ddfa0",
+      "source": "eBOSS DR16 likelihoods (SDSS)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/curved-surveys/Ancillary_G10.FITRES.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/data_fitres/Ancillary_G10.FITRES",
+      "sha256": "0a77d98038354da76074a3d72e92f1a392e39c240a745aa90cca4c73d690e9aa",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/curved-surveys/DES-SN5YR_DES_HEAD.FITS.gz",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/0_DATA/DES-SN5YR_DES/DES-SN5YR_DES_HEAD.FITS.gz",
+      "sha256": "08c1fb41dfe8b4e8a969f205144f94c9f6838a1a895a0fedc75b837fb87fd00a",
+      "source": "DES five-year supernovae",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/curved-surveys/DES-SN5YR_HD+MetaData.csv",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/4_DISTANCES_COVMAT/DES-SN5YR_HD%2BMetaData.csv",
+      "sha256": "80e081d13145a7ee66730b59826ed83e6414087fd1e26a5a206a196f650f02c5",
+      "source": "DES five-year supernovae",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/curved-surveys/DES-SN5YR_HD.csv",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/4_DISTANCES_COVMAT/DES-SN5YR_HD.csv",
+      "sha256": "95ab1e9f5460a056de37d2b4e28df73ce0c7fd471baba9fb37f1667f41b7901c",
+      "source": "DES five-year supernovae",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/curved-surveys/STAT+SYS.txt.gz",
+      "url": "https://raw.githubusercontent.com/des-science/DES-SN5YR/95cf14c8e057ef3c2d6bf72ae22cf0d5ee796e1c/4_DISTANCES_COVMAT/STAT%2BSYS.txt.gz",
+      "sha256": "20bc94a881893235a94fc5a1b1c995f4b35bfae333996c2a0ce2696cb05381f2",
+      "source": "DES five-year supernovae",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/curved-surveys/pantheon-positions.tsv",
+      "url": "https://vizier.cfa.harvard.edu/viz-bin/asu-tsv?-source=J%2FApJ%2F859%2F101%2Ffullz&-out=Name%2C_RA%2C_DE&-out.max=2000&-oc.form=d&-out.meta=hu",
+      "sha256": "160cc1fc845995674a06ac96a9e0a795c678bee391ad7dcc580c95b291ab985c",
+      "source": "Pantheon positions (CDS, VizieR J/ApJ/859/101)",
+      "pack": "positions",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/fig10_left_nI_24x32_MS_0.dat",
+      "url": "https://arxiv.org/src/2212.14016v2/anc/data/fig10_left_nI_24x32_MS_0.dat",
+      "sha256": "2afd736f2e6ca3a87b9b3b812c1c6982a48114d1dc79669cc06f0ca0bc0bd657",
+      "source": "Lattice isospin density (arXiv:2212.14016, Fig. 10)",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/fig10_left_nI_32x48_MS_0.dat",
+      "url": "https://arxiv.org/src/2212.14016v2/anc/data/fig10_left_nI_32x48_MS_0.dat",
+      "sha256": "7d041820d547b0780f8976df8375a6c3111e2070039c844795b00471415774c4",
+      "source": "Lattice isospin density (arXiv:2212.14016, Fig. 10)",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11_common.dataset.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11_common.dataset",
+      "sha256": "a2a7491a519a445a9f12a4be57f8ecdbda69311bc6fa50cbab03ad9b7fee5216",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11_kbands.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11_kbands.txt",
+      "sha256": "0e75fbe9b261289da7a9b9f3b9d0007afdcf977a8daabfacb71abad726610c44",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11a.dataset.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11a.dataset",
+      "sha256": "8b8f1198508c6ddb337c2b051b02320d5973d2e1c12380a4efae03a3122d7b98",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11a_cov.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11a_cov.txt",
+      "sha256": "15ceb979fef4b1b64b522ef7db206b0ac89371c584cbfcb87f3849ae5cfe179c",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11a_measurements.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11a_measurements.txt",
+      "sha256": "0da8f041a5415a269d06220068682aa8fdd4f57feaa45b5e5e8dc2d892f0b952",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11a_windows.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11a_windows.txt",
+      "sha256": "0cb4d5e1312274f249919cbc0e3b59f3acb640c2b1f83aced21b2630b03989dd",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11b.dataset.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11b.dataset",
+      "sha256": "2ca2bac841b764357b8c2ab08a1760afa758d3b026b2aec79ecf811846c33d91",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11b_cov.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11b_cov.txt",
+      "sha256": "30bde0021f17cbce35a11ab7f261ffd2f36e30dfd9f3da04eae4552ef1719249",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11b_measurements.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11b_measurements.txt",
+      "sha256": "399569ebd40919fc92c47c46a31a1a238b1f492f51599622099cb5349ffc7757",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11b_windows.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11b_windows.txt",
+      "sha256": "a8d8367d3e4cf24d99e5068b4f886e84160ada590e4fb9b98e0739008c395918",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11c.dataset.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11c.dataset",
+      "sha256": "dca88baca7f3a041d686945f857492d03f23a49064c43c334b4cdb63eb598106",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11c_cov.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11c_cov.txt",
+      "sha256": "bcade8aa8f507310d3bf1ec4cf78bc383d4ee715fd1adf1aff9556d36d986541",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11c_measurements.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11c_measurements.txt",
+      "sha256": "2715ad2b076d8a3651b7d085a03a87334fc4fb2a86692e44cf2a320386e832f5",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11c_windows.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11c_windows.txt",
+      "sha256": "90923fc54700c556dcac024985cec6171e81aec7c41d4bb4f792c58772112801",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11d.dataset.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11d.dataset",
+      "sha256": "3454dee768cdf18d2961ff89bc47b07892bc3523482d431ec591187ae9d30661",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11d_cov.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11d_cov.txt",
+      "sha256": "e65af705db7a254dcfc485fcbd9e5265cbaab2cf5fc2158b2790fac5da0a51fd",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11d_measurements.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11d_measurements.txt",
+      "sha256": "558c85c28127a5cfec348d9a2bf2c9138d57b4c9f953006f065d066cc77d3d37",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/finite-wigglez/wigglez_nov11d_windows.txt.gz",
+      "url": "https://raw.githubusercontent.com/cmbant/CosmoMC/83f00ac4742c7b48563204a22d7a7d3bb597a3e1/data/wigglez_nov11d_windows.txt",
+      "sha256": "455c5eddd10ae595da6e323c281b402c099a10b296d271ca54bb06a3f4df216b",
+      "source": "WiggleZ power spectra (CosmoMC data)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/laine-meyer-standardmodel.dat.gz",
+      "url": "http://www.laine.itp.unibe.ch/eos15/standardmodel.dat",
+      "sha256": "457f9beba66f4e4442d012e37eb30506ed018cfada609017e101d691243e64e3",
+      "source": "Standard Model equation of state (Laine and Meyer 2015)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/matter-boundary-eboss/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt.gz",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt",
+      "sha256": "946c6e0ab0005c77a46132c0e821131dec506370fd8896a99b2346828d7ddfa0",
+      "source": "eBOSS DR16 likelihoods (SDSS)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/matter-boundary-eboss/sdss_DR16_LYxQSO_BAO_DMDHgrid.txt.gz",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/sdss_DR16_LYxQSO_BAO_DMDHgrid.txt",
+      "sha256": "0441c8c7dac365ec915a5197d7666d60442ff271a8c2cc916a85a243819781f1",
+      "source": "eBOSS DR16 likelihoods (SDSS)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/optical-catalog/lcparam_full_long.txt.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/lcparam_full_long.txt",
+      "sha256": "9d0e3d2d2b3b460fd2d1a474f2b69a4c22c67d3e15bb2f0efdefed1607ba29a1",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/optical-catalog/sys_full_long.txt.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/sys_full_long.txt",
+      "sha256": "0ec3388b984a708f27bcedf7171c8a3e74621aca73dabb41a21246e9ae3fb53d",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/rolling-LYAUTO.txt.gz",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/sdss_DR16_LYAUTO_BAO_DMDHgrid.txt",
+      "sha256": "946c6e0ab0005c77a46132c0e821131dec506370fd8896a99b2346828d7ddfa0",
+      "source": "eBOSS DR16 likelihoods (SDSS)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/rolling-LYxQSO.txt.gz",
+      "url": "https://svn.sdss.org/public/data/eboss/DR16cosmo/tags/v1_0_0/likelihoods/BAO-only/sdss_DR16_LYxQSO_BAO_DMDHgrid.txt",
+      "sha256": "0441c8c7dac365ec915a5197d7666d60442ff271a8c2cc916a85a243819781f1",
+      "source": "eBOSS DR16 likelihoods (SDSS)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/rolling-pantheon-full/lcparam_full_long.txt.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/lcparam_full_long.txt",
+      "sha256": "9d0e3d2d2b3b460fd2d1a474f2b69a4c22c67d3e15bb2f0efdefed1607ba29a1",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/rolling-pantheon-full/sys_full_long.txt.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/sys_full_long.txt",
+      "sha256": "0ec3388b984a708f27bcedf7171c8a3e74621aca73dabb41a21246e9ae3fb53d",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/rolling-pantheon/lcparam_DS17f.txt.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/Binned_data/lcparam_DS17f.txt",
+      "sha256": "085daafcc4ae19ece72e69d69ac84fb0a4a1f52626ac4782e46571e6d679b000",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/rolling-pantheon/sys_DS17f.txt.gz",
+      "url": "https://raw.githubusercontent.com/dscolnic/Pantheon/7eb29dc87ba223b4ec8457cd3cccba1216c36fb7/Binned_data/sys_DS17f.txt",
+      "sha256": "642391b0a56ee4f0c3275e85376fbdb880c1c289503520fd32b3920c19f4d7d9",
+      "source": "Pantheon supernovae (Scolnic et al. 2018)",
+      "pack": "gzip 9",
+      "set": "inputs"
+    },
+    {
+      "path": "verification/inputs/transient-planck-tt.txt.gz",
+      "url": "https://irsa.ipac.caltech.edu/data/Planck/release_3/ancillary-data/cosmoparams/COM_PowerSpect_CMB-TT-full_R3.01.txt",
+      "sha256": "ccf3113604020536f6f13ccf51680a7316ad0f32da558eee7f625e613bdd5522",
+      "source": "Planck 2018 power spectrum (NASA/IPAC IRSA)",
+      "pack": "gzip 9",
+      "set": "inputs"
     }
   ]
 }

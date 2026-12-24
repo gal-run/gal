@@ -56,7 +56,7 @@ results/              verdicts.json, VERDICTS.md, one file per claim, logs, reta
 
 ## Design an experiment and replay the 3D paper simulation
 
-The design command ranks conditional measurements for two specified expansion histories across five public calibrations. It also measures how much a proposed fluctuation observable resolves among the paper's microscopic controls. The source and interpretation are in [Choosing experiments](EXPERIMENT-DESIGN.md). The standalone 3D simulation (not in this repository; see README) runs offline when opened in a browser and is available at /condensate-expansion-3d.html in the app.
+The design command ranks conditional measurements for two specified expansion histories across five public calibrations. It also measures how much a proposed fluctuation observable resolves among the paper's microscopic controls. The source and interpretation are in [Choosing experiments](EXPERIMENT-DESIGN.md). The standalone 3D simulation (`public/condensate-expansion-3d.html`; `scripts/fetch_data.py films`) runs offline when opened in a browser and is available at /condensate-expansion-3d.html in the app.
 
 From the Imagined Cosmos root with NumPy and SciPy available, run
 

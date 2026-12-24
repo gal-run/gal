@@ -1,0 +1,68 @@
+{
+  "planck": {
+    "Lambda_lP2": 2.846e-122,
+    "sigma_Lambda_lP2": 7.6e-124,
+    "H0_km_s_Mpc": 67.36,
+    "sigma_H0": 0.54,
+    "Omega_m": 0.3153,
+    "Omega_r_approx": 9.2e-05,
+    "model": "Planck 2018 TT,TE,EE+lowE+lensing; homogeneous flat LCDM; approximate radiation for particle-horizon quadrature"
+  },
+  "lab": {
+    "lee_min_separation_um": 52.0,
+    "lee_alpha_one_upper_range_um_95": 38.6,
+    "cassini_gamma_minus_one": 2.1000000000000002e-05,
+    "cassini_sigma": 2.3e-05
+  },
+  "constants": {
+    "lP_m": 1.616255e-35,
+    "hbar_c_eV_m": 1.973269804e-07,
+    "c_m_s": 299792458.0,
+    "eV_J": 1.602176634e-19,
+    "Mpc_m": 3.085677581491367e+22
+  },
+  "nufit": {
+    "d21_ev2": [
+      7.49e-05,
+      1.9000000000000002e-06,
+      1.9000000000000002e-06
+    ],
+    "d31_ev2": [
+      0.002513,
+      1.9e-05,
+      2.1000000000000002e-05
+    ],
+    "block": "NuFIT 6.0 normal ordering, with tabulated atmospheric likelihoods; one-sigma errors minus and plus"
+  },
+  "juno": {
+    "d21_ev2": 7.5e-05,
+    "sigma_d21_ev2": 1.2000000000000002e-06,
+    "exposure_days": 59.1
+  },
+  "published": {
+    "masses_eV": [
+      0.0,
+      0.008678,
+      0.058044
+    ],
+    "d21_ev2": 7.53e-05,
+    "d32_ev2": 0.002437,
+    "reference_r2_eVminus2": 107.0,
+    "bulk_benchmarks_eV5": [
+      1e-12,
+      3e-12,
+      7e-12
+    ],
+    "reported_radius_eVinverse": 16.8,
+    "reported_V_eV4": 3.3e-11,
+    "reported_radion_mass_eV": 3.07e-33
+  },
+  "assumptions": {
+    "m1_eV": 0.0,
+    "periodic_5D_Dirac_modes": 4,
+    "periodic_massless_boson_modes": 8,
+    "brane_tension_eV4": 0.0,
+    "Solar_compactness": 2.12e-06,
+    "Solar_radius_m": 695700000.0
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "m_pi_MeV": 134.98,
+  "f_pi_MeV": 92.2,
+  "mu_MeV": 770,
+  "lbar3": 3,
+  "lbar4": 4,
+  "h1_minus_h3_minus_l4": -0.0048,
+  "quark_ratio": 0.4529,
+  "quark_ratio_paper": 0.48,
+  "strange_over_light": 27.4,
+  "ell7_2016": 0.007,
+  "ell7_2021": 0.0025,
+  "ell7_2021_sigma": 0.0014,
+  "ell7_published": 0.00279,
+  "ell7_published_sigma": 0.00061,
+  "excluded_preprint_v1_value": 0.00198,
+  "observed_density_eV4": 2.515946436784499e-11,
+  "decision": "Reject a controlled LO forecast at a given harmonic if |NLO-LO| >= |LO|. Independence of absolute vacuum required separately.",
+  "primary_sources": {
+    "potential": "10.1007/JHEP01(2016)034",
+    "lattice2021": "10.1103/PhysRevD.104.074513",
+    "lattice2026": "10.1103/8sy5-f78d",
+    "three_flavour": "10.1007/JHEP05(2020)001",
+    "replicas": "10.1007/JHEP05(2021)184",
+    "quark_ratio": "10.1103/PhysRevD.99.034503",
+    "sequester": "10.1103/PhysRevLett.116.051302"
+  }
+}

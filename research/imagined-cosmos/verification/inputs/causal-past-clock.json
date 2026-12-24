@@ -1,0 +1,37 @@
+{
+  "globular_cluster_clock": {
+    "source": "https://doi.org/10.1088/1475-7516/2025/10/030",
+    "result": "Section 5.2 metal-poor population hierarchical stellar age",
+    "stellar_age_Gyr": 13.39,
+    "stellar_age_statistical_std_Gyr": 0.10,
+    "stellar_age_systematic_std_Gyr": 0.23,
+    "formation_redshift_center": 20,
+    "formation_redshift_sensitivity": [11, 20, 30],
+    "formation_redshift_description": "Design bracket informed by section 5.3 and calculated separately in each trial cosmology; center is an explicit assumption. No age derived from a cosmological fit is used."
+  },
+  "early_physical_density_control": {
+    "conditional_matter_sigma": 0.0011,
+    "source": "https://doi.org/10.1051/0004-6361/201833910",
+    "description": "Illustrative uncertainty around the earlier registered fixed-density control, taken from the CMB-only cosmological-parameter result. Do not use Planck's fitted age, H0, curvature or late acceleration. The split is conditional on the conventional CMB physical-density interpretation."
+  },
+  "geometry_only_comparison": {
+    "primary_paper": "https://doi.org/10.1093/MNRAS/stx721",
+    "original_release": "https://data.sdss.org/sas/dr12/boss/papers/clustering/ALAM_ET_AL_2016_consensus_and_individual_Gaussian_constraints.tar.gz",
+    "original_archive_sha256": "23c82f1b17279176167d7de62dac197be36f41c135fa38116f43abec771aac32",
+    "members": [
+      "COMBINEDDR12_BAO_consensus_dM_Hz/BAO_consensus_results_dM_Hz.txt",
+      "COMBINEDDR12_BAO_consensus_dM_Hz/BAO_consensus_covtot_dM_Hz.txt"
+    ],
+    "z": [0.38, 0.51, 0.61],
+    "observable": "Alcock-Paczynski F=DM*H/c, with the post-reconstruction BAO-only geometry and the covariance of all three redshifts. The same sound horizon rescales H and DM inversely and cancels.",
+    "target_separation_in_sigma": 3.0,
+    "other_observations_unused_in_clock_calibration": {
+      "late_density_reference_fourth_root_meV_for_design": 2.24,
+      "Pantheon_plus_SH0ES_flat_LCDM_reference_fourth_root_meV": 2.3247363984533527,
+      "source_Pantheon": "https://doi.org/10.3847/1538-4357/ac8e04",
+      "joint_Planck_BOSS_curved_LCDM_Omega_k": 0.0004,
+      "std_joint_Planck_BOSS_curved_LCDM_Omega_k": 0.0020,
+      "role": "Published summaries for scale and precision orientation after prediction freeze. No use as an independent prior or as an additional independent likelihood."
+    }
+  }
+}

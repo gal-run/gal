@@ -1,0 +1,33 @@
+{
+  "quark_ratio": 0.4529,
+  "quark_ratio_stat": 0.0048,
+  "quark_ratio_sys_minus": 0.0067,
+  "quark_ratio_sys_plus": 0.015,
+  "susceptibility_fourth_root_MeV": 75.5,
+  "susceptibility_sigma_MeV": 0.5,
+  "neutron_edm_upper_e_cm": 1.8e-26,
+  "edm_confidence": 0.9,
+  "neutron_linear_central_e_cm": 3.9e-16,
+  "theta_patch_conservative": 1e-9,
+  "reheating_benchmark_MeV": 4,
+  "relativistic_degrees": 10.75,
+  "omega_m": 0.315,
+  "omega_DE": 0.685,
+  "omega_r_test": 0.000092,
+  "H0_km_s_Mpc": 67.4,
+  "reduced_Planck_eV": 2.435e+27,
+  "observed_density_eV4": 2.515946436784499e-11,
+  "input_ancestry": "verification/inputs/flux-anchors.json",
+  "sources": {
+    "milc": "10.1103/PhysRevD.99.034503",
+    "susceptibility": "10.1007/JHEP01(2016)034",
+    "edm": "10.1103/PhysRevLett.124.081803",
+    "slope": "10.1103/PhysRevLett.115.062001",
+    "chiral_replicas": "10.1007/JHEP05(2021)184",
+    "thermal_history": "10.1088/1475-7516/2021/10/001",
+    "reheating": "10.1103/PhysRevD.92.123534",
+    "planck": "10.1051/0004-6361/201833910",
+    "microscopic": "10.1103/PhysRevD.111.086015",
+    "landscape": "10.1103/PhysRevD.93.023522"
+  }
+}

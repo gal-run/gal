@@ -1,0 +1,41 @@
+{
+  "equation_of_state": {
+    "url": "http://www.laine.itp.unibe.ch/eos15/standardmodel.dat",
+    "source": "https://doi.org/10.1088/1475-7516/2015/07/035",
+    "release": "O(g^4), December 2019 update. T in MeV in the upstream table.",
+    "sha256": "457f9beba66f4e4442d012e37eb30506ed018cfada609017e101d691243e64e3"
+  },
+  "gravity": {
+    "Newton_SI": 6.67430e-11,
+    "h_SI": 6.62607015e-34,
+    "c_SI": 299792458.0,
+    "joules_per_GeV": 1.602176634e-10,
+    "source": "https://physics.nist.gov/cuu/pdf/wall_2022.pdf"
+  },
+  "crossover": {
+    "center_GeV": 159.5,
+    "center_standard_error_GeV": 1.5,
+    "approximate_width_GeV": 5.0,
+    "source": "https://doi.org/10.1103/PhysRevD.93.025003"
+  },
+  "inflation": {
+    "ln_1e10_As": 3.044,
+    "ln_1e10_As_standard_error": 0.014,
+    "efold_sensitivity_cases": [50, 55, 60],
+    "pivot_inverse_Mpc": 0.05,
+    "source": "https://doi.org/10.1051/0004-6361/201833887",
+    "scope": "Assume single-field R-squared inflation, leading potential slow roll and an explicit reheating-sensitive N range. CMB amplitude is inferred with a cosmological background model."
+  },
+  "test_design": {
+    "windows_GeV": [[157.0, 162.0], [150.0, 170.0], [100.0, 300.0]],
+    "rate_caps_over_H_at_crossover": [1.0, 2.0, 4.0],
+    "unit_susceptibility": 1.0,
+    "initial_memory_GeV4": 0.0,
+    "vacuum_stress_test": "Add a constant equal in magnitude to the tree-level Higgs well depth for independently measured Higgs mass and electroweak vacuum expectation value.",
+    "mH_GeV_rounded": 125.0,
+    "vEW_GeV_rounded": 246.0,
+    "higgs_source": "https://doi.org/10.1103/PhysRevD.110.030001",
+    "precision_example_relative_density": 0.10
+  },
+  "late_time_cosmic_acceleration_inputs": []
+}

@@ -57,6 +57,6 @@ Among the six redshifts examined, the largest remaining absolute log difference 
 
 A separate nine-point check compares the smooth-fluid growth solver with the paper’s CAMB Boltzmann solver at $z=0.35$ and $0.10$. It spans three matter fractions and three octic amplitudes, with a 0.06 eV neutrino in CAMB. The largest relative change in the ratio is 0.037%. Numerical agreement under these assumptions leaves the uncertainty in the perturbation law intact. [Boltzmann controls](../verification/results/survey-camb-controls.json)
 
-The interactive film (not in this repository; see README) opens with the JWST/MIRI photograph of M74 and the founder’s words, follows the homogeneous model and the DESI acoustic ruler, and follows a prospective growth test through its dependence on gravity. It shows the uncertainty and source attached to each survey distance. [Opening image and credit](https://esawebb.org/images/potm2208a/)
+The interactive film (`public/cosmic-flight.html`; `scripts/fetch_data.py films`) opens with the JWST/MIRI photograph of M74 and the founder’s words, follows the homogeneous model and the DESI acoustic ruler, and follows a prospective growth test through its dependence on gravity. It shows the uncertainty and source attached to each survey distance. [Opening image and credit](https://esawebb.org/images/potm2208a/)
 
 The [proposed two-redshift analysis](GROWTH-VALIDATION-PROTOCOL.md) specifies a contrast that cancels the shared low-redshift normalization and the exact covariance it needs.

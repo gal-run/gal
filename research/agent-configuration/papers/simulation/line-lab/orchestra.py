@@ -21,8 +21,9 @@ LEVELS: dict[str, np.ndarray] = {}                                              
 
 
 def begin(samples, seconds, seed):
-    global SAMPLES, LAST, N, rng, dry, wet
+    global SAMPLES, LAST, N, SIZE, rng, dry, wet
     SAMPLES, LAST, N, rng = Path(samples), seconds, int((seconds + TAIL) * SR), np.random.default_rng(seed)
+    SIZE = 2 ** max(22, int(np.ceil(np.log2(N + 6 * SR))))                      # a fast size for the transforms: 87 seconds, or more for a longer piece
     dry, wet = np.zeros((N, 2)), np.zeros((N, 2))
 
 
@@ -205,13 +206,13 @@ def hall(seconds=4.2):
 
 
 def filtered(x, shape):
-    n, size = len(x), 2**22                                                          # 87 seconds: a fast size for the transform
+    n, size = len(x), SIZE
     return np.fft.irfft(np.fft.rfft(x, size, axis=0) * shape(np.fft.rfftfreq(size, 1 / SR))[:, None], size, axis=0)[:n]
 
 
 def followed(x, seconds):
     k = np.exp(-0.5 * (np.arange(-3, 3, 1 / (seconds * SR))) ** 2)
-    size = 2**22
+    size = SIZE
     return np.fft.irfft(np.fft.rfft(x, size) * np.fft.rfft(k / k.sum(), size), size)[len(k) // 2: len(k) // 2 + len(x)]
 
 
@@ -226,7 +227,7 @@ def limited(x, ceiling=0.84):
 
 def finish(out, line):
     room = hall()
-    size = 2**22
+    size = SIZE
     back = np.fft.irfft(np.fft.rfft(filtered(wet, lambda f: f**2 / (f**2 + 160**2)), size, axis=0) * np.fft.rfft(room, size, axis=0), size, axis=0)[:N]
     mixed = dry + back * 1.35
     # Less mud around 300 Hz, a little more air on top, nothing below 28 Hz.

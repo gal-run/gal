@@ -1,0 +1,39 @@
+{
+  "sources": {
+    "author_tex": {
+      "url": "https://arxiv.org/e-print/2307.10365v3",
+      "bytes": 1084077,
+      "sha256": "0ed6e92b655953971f70ed91d0f3a1d46caea538c064c8e35900cc5f59f6ae49"
+    },
+    "journal": {
+      "url": "https://api.crossref.org/works/10.1088/1475-7516/2023/11/032",
+      "doi": "10.1088/1475-7516/2023/11/032",
+      "title": "Axion flux monodromy discharges relax the cosmological constant",
+      "journal": "Journal of Cosmology and Astroparticle Physics",
+      "author": "Kaloper"
+    },
+    "accepted": {
+      "url": "https://www.osti.gov/servlets/purl/2578757",
+      "bytes": 1164732,
+      "sha256": "7915c782783805f753322c0f5b82b2df1bff29a1f54e42e2d5c9d55a841b1c60"
+    }
+  },
+  "inputs": {
+    "high": {
+      "J": 30,
+      "B": 100,
+      "W": "1e-8",
+      "large_W": "1",
+      "q_sqrt_over_M": "1e-2"
+    },
+    "low": {
+      "J": 12,
+      "B": 10000,
+      "W": "1e-32",
+      "large_W": "1",
+      "q_sqrt_over_M": "1e-8"
+    }
+  },
+  "precision": "1e-120",
+  "units": "Reduced Planck mass to the fourth. Chosen offset windows W=q\u00b2 and W=1 are diagnostic, independent width benchmarks. B is the rounded inclusive difference bound. Published choices are approximate."
+}

@@ -1,6 +1,6 @@
 # Can clocks and distances determine the sign of present acceleration?
 
-A smooth canonical scalar in flat general relativity can give a decelerating universe today while approaching the accelerating flat cosmological-constant distance curve to any prescribed finite precision. Restricting the expansion history to our homogeneous Octic hypothesis gives a different mathematical conclusion. Within its finite family and for a known present expansion rate, five exact rates at specified redshifts determine the sign. Neither result independently predicts the measured density of dark energy. The former is an existence proof, the latter a conditional measurement design. [Lean statements](lean/MatterClock.lean) · Primary input values (not in this repository; see README)
+A smooth canonical scalar in flat general relativity can give a decelerating universe today while approaching the accelerating flat cosmological-constant distance curve to any prescribed finite precision. Restricting the expansion history to our homogeneous Octic hypothesis gives a different mathematical conclusion. Within its finite family and for a known present expansion rate, five exact rates at specified redshifts determine the sign. Neither result independently predicts the measured density of dark energy. The former is an existence proof, the latter a conditional measurement design. [Lean statements](lean/MatterClock.lean) · [Primary input values](inputs/matter-clock.json)
 
 ## A clock that calibrates expansion
 
@@ -53,7 +53,7 @@ For differences of normalized histories let $P(v)=(1+v)\Delta E^2(1+v)$ with arg
 
 ## Reproduction
 
-In the repository's verification Lean project, run the following commands with its pinned Lean and mathlib environment. In the Python environment install NumPy, SciPy, SymPy and mpmath. The archived covariance and scalar columns directly reproduce the recorded likelihoods. To reconstruct them from the upstream collaboration release, run the supernova program with its optional input preparation directory. The upstream filenames, immutable commit, Git object IDs and SHA-256 digests are recorded with the selected data. [Manifest](inputs/matter-clock-pantheon-sources.json) · Selected data and covariance (not in this repository; see README)
+In the repository's verification Lean project, run the following commands with its pinned Lean and mathlib environment. In the Python environment install NumPy, SciPy, SymPy and mpmath. The archived covariance and scalar columns directly reproduce the recorded likelihoods. To reconstruct them from the upstream collaboration release, run the supernova program with its optional input preparation directory. The upstream filenames, immutable commit, Git object IDs and SHA-256 digests are recorded with the selected data. [Manifest](inputs/matter-clock-pantheon-sources.json) · Selected data and covariance (`verification/inputs/matter-clock-pantheon.npz`; see `OPENING.tsv`)
 
 ~~~sh
 cd research/imagined-cosmos/verification/lean
