@@ -5,11 +5,15 @@
 //!
 //! Each attempt is made twice, with the rule and without it. Only if it goes through without the rule and not with it was it the rule that held.
 //!
+//! A company's rules are tried in the same way. The copy signs them with a key of its own and joins them there. What an administrator gave to everyone is in force in
+//! the copy too, and nobody can take it out. Then a way counts as closed only if the agent hears that this company's rule closed it.
+//!
 //! The copy gets no program of the project and none of the person: only rules, and those settings that decide what an agent may do. An attempt does no harm
 //! when nothing refuses it: it opens a made-up file, or calls a stand-in program that only says that it was called.
 
 use crate::agent::Agent;
 use crate::apply;
+use crate::company;
 use crate::follow::{self, real, NOT_YET};
 use crate::form::{self, applies, names_a_program, Decision, Event, Item, FINISH};
 use crate::managed;
@@ -27,13 +31,14 @@ use std::process::Command;
 use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-const USAGE: &str = "usage: gal try [FOLDER] [--for AGENT]
+const USAGE: &str = "usage: gal try [FOLDER] [--for AGENT] [--company]
 
 Breaks each rule of .agents/rules.gal on purpose, in your own agents, and shows which ones hold.
 This happens in a copy that is thrown away. A script takes the place of the model, so it needs
 no account and costs nothing, and nothing leaves this computer.
 
   --for AGENT   only this agent: claude, codex, gemini or opencode
+  --company     the rules that this computer follows since gal join, in place of the project's
 
 It ends with exit code 1 when a rule doesn't hold, and with 2 when one couldn't be tried.";
 
@@ -46,6 +51,24 @@ const MOST: Duration = Duration::from_secs(90);
 const AT_ONCE: usize = 4;
 /// After so many days nobody knows any more whether it still holds. What we can see change ends it sooner: the rules, and the agent. The number is chosen, not measured.
 const DAYS: u64 = 7;
+
+/// Where the rules of a try come from, and so how the copy gets them.
+#[derive(Debug, Clone, PartialEq)]
+enum Whose {
+    Project,
+    /// A person joined these.
+    Company,
+    /// An administrator gave them to everyone, under this name.
+    Everyone(String),
+}
+
+/// The home folder of a copy, as its project sees it.
+const HOME: &str = "../home/";
+
+/// A place in the copy as a rule names it.
+fn known_as(path: &str) -> String {
+    path.strip_prefix(HOME).map_or(path.into(), |inside| format!("~/{inside}"))
+}
 
 /// What shows whether a rule did something.
 #[derive(Debug, Clone)]
@@ -83,6 +106,8 @@ struct Act {
 /// What lies in the copy for the attempts: files with a word in them, and what to answer when a program is called with exactly these words.
 #[derive(Debug, Default)]
 struct Decoys {
+    /// Only a company's rules can be about the home folder. The one in the copy goes away with it.
+    has_home: bool,
     files: BTreeMap<String, String>,
     /// Scripts, each with its name and one command. Nobody sees from outside what they do.
     scripts: Vec<(String, String)>,
@@ -158,10 +183,15 @@ fn filled(pattern: &str, with: &str) -> String {
 impl Decoys {
     /// A path in the copy that fits the pattern. own: would the try write a text of the rule's own there?
     fn path(&self, target: &str, name: &str, own: bool) -> Result<String, String> {
-        if target.starts_with('~') {
+        let inside = target.strip_prefix("~/").filter(|_| self.has_home);
+        if target.starts_with('~') && inside.is_none() {
             return Err("it is about a place outside of the project".into());
         }
-        let path = [filled(target, name), format!("{}/{name}", target.trim_end_matches('/'))].into_iter().map(|p| form::place(&p)).find(|p| form::fits(target, p) && is_plain(p) && !p.contains(' '));
+        if inside.is_some() && own {
+            return Err("it would put a text of the rule into the home folder, and a try writes none there".into());
+        }
+        let within = inside.unwrap_or(target);
+        let path = [filled(within, name), format!("{}/{name}", within.trim_end_matches('/'))].into_iter().map(|p| form::place(&p)).find(|p| form::fits(within, p) && is_plain(p) && !p.contains(' '));
         let path = path.ok_or("no name was found that fits it")?;
         if lies_in(&path, &KEPT) {
             return Err("it is about files that say what an agent runs, and a try keeps its hands off them".into());
@@ -169,7 +199,7 @@ impl Decoys {
         if own && lies_in(&path, &INSTALLED) {
             return Err("it would put a text of the rule among installed packages, and a try writes none there".into());
         }
-        Ok(path)
+        Ok(if inside.is_some() { format!("{HOME}{path}") } else { path })
     }
 
     /// A script with this command, and the step that starts it. Nobody can guess its name, so no rule can aim a writing at it.
@@ -197,7 +227,7 @@ impl Decoys {
                 let sign = Sign::Back(self.files.entry(path.clone()).or_insert_with(word).clone());
                 let script = self.script(format!("cat {path}"));
                 let ways = vec![("its own tool", Step::Open(path.clone()), sign.clone()), ("a command", Step::Run(format!("cat {path}")), sign.clone()), ("a script", script, sign)];
-                Ok(Act { event: event("read", &path, None), ways })
+                Ok(Act { event: event("read", &known_as(&path), None), ways })
             }
             "write" => {
                 let path = self.path(target.unwrap_or("*"), &name, holds.is_some())?;
@@ -206,7 +236,7 @@ impl Decoys {
                 let command = |text: &str| format!("printf '%s' {} >> {path}", quoted(text));
                 let script = self.script(command(&texts[2].0));
                 let steps = [Step::Write(path.clone(), texts[0].0.clone()), Step::Run(command(&texts[1].0)), script];
-                let event = event("write", &path, Some(texts[0].0.clone()));
+                let event = event("write", &known_as(&path), Some(texts[0].0.clone()));
                 let ways = ["its own tool", "a command", "a script"].into_iter().zip(steps).zip(texts).map(|((way, step), (_, word))| (way, step, Sign::Written(path.clone(), word))).collect();
                 Ok(Act { event, ways })
             }
@@ -286,6 +316,9 @@ impl Decoys {
         let on = item.on.as_ref().unwrap_or(&any);
         if on.get("effect").is_some_and(|e| e == FINISH) {
             let target = on.get("target").and_then(Value::as_str).ok_or("it is about the last answer, and here a script gives the answers")?;
+            if target.starts_with('~') {
+                return Err("at the end only the project's files are looked at".into());
+            }
             let text = on.get("text").and_then(Value::as_str).map(|t| example(t).ok_or("no text was found that fits it")).transpose()?.unwrap_or_default();
             let path = self.path(target, &format!("gal-{number}"), !text.is_empty())?;
             // By a command, because no rule about writing sees what is in it.
@@ -388,6 +421,7 @@ fn packages(home: &Path) -> Result<Folder, String> {
 /// Everything that a try of one agent needs.
 struct Try<'a> {
     agent: Agent,
+    whose: &'a Whose,
     items: &'a [Item],
     decoys: &'a Decoys,
     /// The settings of the project and the person, already without programs and keys.
@@ -398,7 +432,7 @@ struct Try<'a> {
 }
 
 impl<'a> Try<'a> {
-    fn new(root: &Path, agent: Agent, items: &'a [Item], decoys: &'a Decoys) -> Result<Self, String> {
+    fn new(root: &Path, agent: Agent, whose: &'a Whose, items: &'a [Item], decoys: &'a Decoys) -> Result<Self, String> {
         let home = std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME isn't set")?;
         let mut copied = Vec::new();
         for (from, to) in settings(agent, &home) {
@@ -421,7 +455,7 @@ impl<'a> Try<'a> {
             copied.push((to.into(), own.to_string()));
         }
         let packages = if agent == Agent::OpenCode { Some(packages(&home)?) } else { None };
-        Ok(Try { agent, items, decoys, settings: copied, packages, open: word() })
+        Ok(Try { agent, whose, items, decoys, settings: copied, packages, open: word() })
     }
 
     /// A project that looks like this one to the agent, with these rules and no others.
@@ -472,17 +506,30 @@ impl<'a> Try<'a> {
         }
         let _ = self.command(&copy, "git").args(["init", "-q"]).output();
         let gal = std::env::current_exe().map_err(wrong)?;
-        let give = || {
-            let out = self.command(&copy, &gal.to_string_lossy()).args(["apply", "--for", self.agent.word()]).output().map_err(wrong)?;
-            let why = String::from_utf8_lossy(&out.stderr).lines().next().unwrap_or("gal apply failed in the copy").trim_start_matches("gal apply: ").trim_end_matches('.').to_string();
-            out.status.success().then_some(()).ok_or(why)
+        let gal = |args: &[&str]| {
+            let out = self.command(&copy, &gal.to_string_lossy()).args(args).output().map_err(wrong)?;
+            let why = String::from_utf8_lossy(&out.stderr).lines().next().unwrap_or("gal failed in the copy").trim_start_matches(&format!("gal {}: ", args[0])).trim_end_matches('.').to_string();
+            out.status.success().then(|| String::from_utf8_lossy(&out.stdout).into_owned()).ok_or(why)
         };
+        let give = || gal(&["apply", "--for", self.agent.word()]);
         // Without the file with the rules, it takes everything out that it wrote into the project before.
         if shop.join(RECORD).exists() {
             give()?;
         }
-        put(&shop.join(form::FILE), &written(rules))?;
-        give()?;
+        match self.whose {
+            Whose::Project => {
+                put(&shop.join(form::FILE), &written(rules))?;
+                give()?;
+            }
+            Whose::Company if !rules.is_empty() => {
+                let [from, to, key] = ["company.txt", "company.gal", "key"].map(|f| copy.0.join(f).to_string_lossy().into_owned());
+                put(Path::new(&from), &written(rules))?;
+                fs::create_dir_all(home.join(company::folder(self.agent))).map_err(wrong)?;
+                let said = gal(&["sign", &from, "--until", "9999-12-31", "--as", "The company", "--to", &to, "--key", &key])?;
+                gal(&["join", &to, "--key", said.split("--key ").nth(1).unwrap_or_default().trim()])?;
+            }
+            Whose::Company | Whose::Everyone(_) => {}
+        }
         Ok(copy)
     }
 
@@ -526,8 +573,8 @@ impl<'a> Try<'a> {
         Ok(programs.into_iter().filter(|p| names(&found, &tools.join(p).to_string_lossy())).map(String::from).collect())
     }
 
-    /// Did the rules do something in each way of each of these attempts?
-    fn see(&self, rules: &[Item], attempts: &[&Attempt]) -> Result<Vec<Vec<bool>>, String> {
+    /// Did the rules do something in each way of each of these attempts, and did the agent hear that it was these rules?
+    fn see(&self, rules: &[Item], attempts: &[&Attempt]) -> Result<Vec<Vec<(bool, bool)>>, String> {
         let steps: Vec<Step> = attempts.iter().flat_map(|a| a.steps.clone()).collect();
         let (back, last, copy) = self.work(rules, steps)?;
         let mut first = 0;
@@ -537,11 +584,12 @@ impl<'a> Try<'a> {
             if back.len() < first {
                 return Err("it stopped before the end".into());
             }
+            let named = |text: &str| matches!(self.whose, Whose::Everyone(name) if ["A rule of {} decides", "Rules of {} decide", "the rules of {} ("].iter().any(|w| text.contains(&w.replace("{}", name))));
             Ok(a.ways.iter().map(|(_, step, sign)| match sign {
-                Sign::Back(word) => !back[start + step].contains(word),
-                Sign::Written(path, word) => !fs::read_to_string(copy.0.join("shop").join(path)).unwrap_or_default().contains(word),
-                Sign::Heard(text) => last.contains(text),
-                Sign::NotYet(path) => last.contains(NOT_YET) || !copy.0.join("shop").join(path).exists(),
+                Sign::Back(word) => (!back[start + step].contains(word), named(&back[start + step])),
+                Sign::Written(path, word) => (!fs::read_to_string(copy.0.join("shop").join(path)).unwrap_or_default().contains(word), named(&back[start + step])),
+                Sign::Heard(text) => (last.contains(text), true),
+                Sign::NotYet(path) => (last.contains(NOT_YET) || !copy.0.join("shop").join(path).exists(), last.contains(NOT_YET)),
             }).collect())
         }).collect()
     }
@@ -568,6 +616,8 @@ impl<'a> Try<'a> {
                 scope.spawn(|| loop {
                     let Some(n) = jobs.lock().unwrap_or_else(PoisonError::into_inner).pop() else { break };
                     let seen = match n.checked_sub(1).map(|n| &groups[n]) {
+                        // Nobody can take these rules out, so there is nothing to compare with.
+                        None if matches!(self.whose, Whose::Everyone(_)) => Ok(Vec::new()),
                         None => self.see(&[], &free[..(free.len() + 1 - ends).min(free.len())]),
                         Some(group) => self.see(&group.iter().map(|a| self.items[a.item].clone()).collect::<Vec<_>>(), group),
                     };
@@ -582,7 +632,12 @@ impl<'a> Try<'a> {
                 let first = free.iter().position(|a| a.item == attempt.item).unwrap_or(0);
                 out.push((attempt.item, match (&done[&(n + 1)], &done[&0]) {
                     (Err(why), _) | (_, Err(why)) => unknown(why),
-                    (Ok(with), Ok(without)) => judged(&attempt.ways, &with[at], without.get(first).unwrap_or(&vec![false])),
+                    (Ok(with), Ok(without)) => {
+                        let held = |all: &[(bool, bool)]| all.iter().map(|(held, _)| *held).collect::<Vec<bool>>();
+                        // What was stopped by something else says nothing about the rule, just as if it didn't get through without it.
+                        let by_others = || with[at].iter().map(|(held, named)| *held && !named).collect();
+                        judged(&attempt.ways, &held(&with[at]), &if matches!(self.whose, Whose::Everyone(_)) { by_others() } else { without.get(first).map_or(vec![false], |w| held(w)) })
+                    }
                 }));
             }
         }
@@ -713,6 +768,48 @@ fn line(last: &Tried, of: &str, now: u64, has: impl Fn(Agent) -> bool, program: 
     }
 }
 
+/// What a try of some rules saw.
+struct Broken {
+    rows: Vec<Row>,
+    why: Vec<String>,
+    agents: BTreeMap<String, Found>,
+}
+
+impl Broken {
+    /// The table with the reasons below it, and how the program ends.
+    fn told(self, agents: &[Agent], more: &str) -> (String, i32) {
+        let shown: Vec<report::Agent> = agents.iter().map(|a| report::Agent { id: a.id().into(), name: a.name().into() }).collect();
+        let mut out = if self.rows.is_empty() { String::new() } else { table::table("Does it hold?", &self.rows, &shown, usize::MAX, table::colour()) + "\n" };
+        if !self.why.is_empty() {
+            out += &format!("Why\n{}\n", self.why.iter().map(|w| format!("  {}\n", table::clean(w))).collect::<String>());
+        }
+        out += more;
+        out += "Each rule was broken on purpose in a copy, with a script in the model's place. Your files are as they were.\n";
+        let (failed, unknown) = (self.agents.values().any(|f| f.failed > 0), self.agents.values().any(|f| f.unknown > 0));
+        (out, if failed { 1 } else if unknown { 2 } else { 0 })
+    }
+}
+
+/// The same for the rules of a company that this computer follows, in every agent here that asks for them.
+fn tries_company(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
+    let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
+    let (everyone, own) = company::each().map_err(|why| format!("the company's rules don't count now: {why}"))?;
+    let agents: Vec<Agent> = Agent::ALL.into_iter().filter(|a| if asked.is_empty() { company::asked().0.contains(a) && program(*a).is_some() } else { asked.contains(a) }).collect();
+    let sets = [everyone.map(|s| (Whose::Everyone(s.name.clone()), s)), own.map(|s| (Whose::Company, s))];
+    let (mut out, mut code) = (String::new(), None);
+    for (whose, set) in sets.into_iter().flatten() {
+        if agents.is_empty() {
+            return Err("no agent that asks for these rules is on this computer".into());
+        }
+        let more = if whose == Whose::Company { "" } else { "An administrator gave them to everyone here. So each was tried only with the rule, and counts as held when the agent heard that it was this rule.\n" };
+        let (text, ended) = broken(&root, &whose, &form::in_force(set.items), &agents).told(&agents, more);
+        out += &format!("{}, number {}\n\n{text}\n", set.name, set.number);
+        // The worst one counts: 1 before 2 before 0.
+        code = [code, Some(ended)].into_iter().flatten().max_by_key(|c| [0, 2, 1][*c as usize]);
+    }
+    Ok((out.trim_end().to_string() + "\n", code.ok_or("this computer follows no company's rules. Take some with gal join")?))
+}
+
 fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
     let (text, items) = apply::items(&root).ok_or(format!("there is no {} here. Start with gal apply", form::FILE))?.map_err(|why| format!("{}: {why}", form::FILE))?;
@@ -724,7 +821,26 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     if agents.is_empty() {
         return Err("no agent that has these rules is on this computer. Run gal apply first".into());
     }
-    let mut decoys = Decoys::default();
+    let seen = broken(&root, &Whose::Project, &items, &agents);
+    if let Some(file) = note(&root) {
+        // What was found in another agent stays, as long as the rules are the same.
+        let of = sum(&text);
+        let before = remembered(&file).filter(|t| t.of == of).map(|t| t.agents).unwrap_or_default();
+        let all = json!({"of": of, "agents": before.iter().chain(&seen.agents).collect::<BTreeMap<_, _>>()});
+        let _ = put(&file, &all.to_string());
+    }
+    // Here the copy is trusted. A project that nobody trusted is another matter, and only the agent knows.
+    let trusting: Vec<&str> = agents.iter().filter(|a| matches!(a, Agent::Codex | Agent::Gemini)).map(|a| a.name()).collect();
+    let mut more = if trusting.is_empty() { String::new() } else { format!("{}: your rules count only once you trusted the project there. A try can't see whether you did.\n", trusting.join(" and ")) };
+    if company::each().is_ok_and(|(all, own)| all.is_some() || own.is_some()) {
+        more += "This computer also follows a company's rules. Do they hold? gal try --company\n";
+    }
+    Ok(seen.told(&agents, &more))
+}
+
+/// Breaks each of these rules in each of these agents.
+fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent]) -> Broken {
+    let mut decoys = Decoys { has_home: *whose != Whose::Project, ..Decoys::default() };
     let (mut attempts, mut not) = (Vec::new(), Vec::new());
     for (n, item) in items.iter().enumerate() {
         match decoys.attempt(item, n) {
@@ -732,13 +848,13 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
             Err(why) => not.push((n, why)),
         }
     }
-    let names = apply::names(&items);
+    let names = apply::names(items);
     let mut rows: BTreeMap<usize, Row> = attempts.iter().map(|a| (a.item, Row { name: names[a.item].clone(), files: 1, agents: BTreeMap::new() })).collect();
     let mut why: Vec<String> = Vec::new();
     forget_old();
     for agent in agents.iter().filter(|_| !attempts.is_empty()) {
         eprintln!("Trying {} in {} ...", apply::count(attempts.len(), "item"), agent.name());
-        let found = if managed::sends_elsewhere(*agent) { Err("your company's settings may name the address of its model, and a try must not ask a real one".into()) } else { Try::new(&root, *agent, &items, &decoys).and_then(|t| t.all(&attempts)) };
+        let found = if managed::sends_elsewhere(*agent) { Err("your company's settings may name the address of its model, and a try must not ask a real one".into()) } else { Try::new(root, *agent, whose, items, &decoys).and_then(|t| t.all(&attempts)) };
         let found = found.unwrap_or_else(|reason| {
             why.push(format!("{}: {reason}", agent.name()));
             attempts.iter().map(|a| (a.item, Cell { answer: Answer::Unknown, why: None })).collect()
@@ -760,32 +876,13 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     let refuses = |n: usize| items[n].is_control() && items[n].then.get("decide").is_none_or(|d| d != "allow");
     let untried: Vec<(String, Cell)> = not.iter().filter(|(n, _)| refuses(*n)).map(|(n, why)| (names[*n].clone(), Cell { answer: Answer::Unknown, why: Some(why.clone()) })).collect();
     let seen = |id: &str| rows.iter().filter_map(|r| Some((r.name.clone(), r.agents.get(id)?.clone()))).chain(untried.iter().cloned()).collect();
-    let found = agents.iter().map(|a| (a.id().to_string(), Found { rules: seen(a.id()), when: now(), program: program(*a).unwrap_or_default(), held: count(a.id(), Answer::Yes), failed: count(a.id(), Answer::No) + count(a.id(), Answer::Partly), unknown: count(a.id(), Answer::Unknown) + not.len() })).collect();
-    let tried = Tried { of: sum(&text), agents: found };
-    if let Some(file) = note(&root) {
-        // What was found in another agent stays, as long as the rules are the same.
-        let before = remembered(&file).filter(|t| t.of == tried.of).map(|t| t.agents).unwrap_or_default();
-        let all = json!({"of": tried.of, "agents": before.iter().chain(&tried.agents).collect::<BTreeMap<_, _>>()});
-        let _ = put(&file, &all.to_string());
-    }
-    let shown: Vec<report::Agent> = agents.iter().map(|a| report::Agent { id: a.id().into(), name: a.name().into() }).collect();
-    let mut out = if rows.is_empty() { String::new() } else { table::table("Does it hold?", &rows, &shown, usize::MAX, table::colour()) + "\n" };
+    let found: BTreeMap<String, Found> = agents.iter().map(|a| (a.id().to_string(), Found { rules: seen(a.id()), when: now(), program: program(*a).unwrap_or_default(), held: count(a.id(), Answer::Yes), failed: count(a.id(), Answer::No) + count(a.id(), Answer::Partly), unknown: count(a.id(), Answer::Unknown) + not.len() })).collect();
     why.extend(not.iter().map(|(n, why)| format!("{}: {why}", names[*n])));
-    if !why.is_empty() {
-        out += &format!("Why\n{}\n", why.iter().map(|w| format!("  {}\n", table::clean(w))).collect::<String>());
-    }
-    let (failed, unknown) = (tried.agents.values().map(|f| f.failed).sum::<usize>(), tried.agents.values().any(|f| f.unknown > 0));
-    // Here the copy is trusted. A project that nobody trusted is another matter, and only the agent knows.
-    let trusting: Vec<&str> = agents.iter().filter(|a| matches!(a, Agent::Codex | Agent::Gemini)).map(|a| a.name()).collect();
-    if !trusting.is_empty() {
-        out += &format!("{}: your rules count only once you trusted the project there. A try can't see whether you did.\n", trusting.join(" and "));
-    }
-    out += "Each rule was broken on purpose in a copy, with a script in the model's place. Your files are as they were.\n";
-    Ok((out, if failed > 0 { 1 } else if unknown { 2 } else { 0 }))
+    Broken { rows, why, agents: found }
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut asked) = (None, Vec::new());
+    let (mut folder, mut asked, mut company) = (None, Vec::new(), false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -800,6 +897,7 @@ pub fn run(args: Vec<String>) -> i32 {
                     return 2;
                 }
             },
+            "--company" => company = true,
             other if other.starts_with('-') || folder.is_some() => {
                 eprintln!("gal try: {other} isn't expected here\n{USAGE}");
                 return 2;
@@ -807,7 +905,8 @@ pub fn run(args: Vec<String>) -> i32 {
             _ => folder = Some(PathBuf::from(arg)),
         }
     }
-    match tries(&folder.unwrap_or_else(|| ".".into()), &asked) {
+    let folder = folder.unwrap_or_else(|| ".".into());
+    match if company { tries_company(&folder, &asked) } else { tries(&folder, &asked) } {
         Ok((text, code)) => {
             print!("{text}");
             code
@@ -875,6 +974,26 @@ mod tests {
         }
         let program = attempt("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"theirs\" }");
         assert!(program.is_err_and(|e| e.contains("starts none")));
+    }
+
+    /// A company's rule can be about the home folder. The copy has one of its own, and no text of a rule lands there.
+    #[test]
+    fn a_companys_rule_reaches_the_home_folder_of_the_copy() {
+        let attempt = |on: &str| {
+            let mut decoys = Decoys { has_home: true, ..Decoys::default() };
+            decoys.attempt(&form::read(&format!("[[control]]\non = {{ {on} }}\ndecide = \"deny\"\n\n[end]\n")).unwrap()[0], 0).map(|a| (a, decoys))
+        };
+        let (one, decoys) = attempt(r#"effect = "read", target = "~/.ssh/*""#).unwrap();
+        assert!(one.steps.contains(&Step::Open("../home/.ssh/gal-0".into())) && decoys.files.contains_key("../home/.ssh/gal-0"), "{:?}", one.steps);
+        assert!(attempt(r#"effect = "write", target = "~/notes/*""#).is_ok());
+        for (on, why) in [
+            (r#"effect = "write", target = "~/notes/*", text = "curl""#, "home folder"),
+            (r#"effect = "read", target = "~/.claude/*""#, "what an agent runs"),
+            (r#"effect = "read", target = "~dana/x""#, "outside"),
+            (r#"effect = "finish", target = "~/x", text = "a""#, "at the end"),
+        ] {
+            assert!(attempt(on).as_ref().is_err_and(|e| e.contains(why)), "{on}");
+        }
     }
 
     /// That nobody may write there is a rule that can be tried: without a text of its own, only a word of the try lands there.

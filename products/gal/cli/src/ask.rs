@@ -10,6 +10,7 @@
 
 use crate::agent::Agent;
 use crate::apply::count;
+use crate::company;
 use crate::find::{self, Part};
 use crate::finish;
 use crate::follow::{histories, real};
@@ -85,12 +86,17 @@ const DONE: &str = "Done:";
 /// Claude Code's documented settings for leaving out the guidance that `guide` puts into the question. Every control stays on.
 const OFF: [(&str, &str); 2] = [("CLAUDE_CODE_DISABLE_CLAUDE_MDS", "1"), ("CLAUDE_CODE_DISABLE_AUTO_MEMORY", "1")];
 
+/// What may stand behind `--` without a word on what the agent may read.
+const HARMLESS: [&str; 9] = ["--permission-mode", "--effort", "--model", "--fallback-model", "--allowedTools", "--allowed-tools", "--max-turns", "--max-budget-usd", "--append-system-prompt"];
+
 /// How long the maker stores a question, also documented. Whoever has set one of these has decided.
 const KEEPS: [&str; 3] = ["FORCE_PROMPT_CACHING_5M", "ENABLE_PROMPT_CACHING_1H", "CLAUDE_CODE_PROMPT_CACHE_TTL"];
 
 struct Asker {
     root: PathBuf,
     items: Vec<Item>,
+    /// Those of a company whose rules this computer follows. None if they don't count now, and then nothing counts as open.
+    company: Option<Vec<Item>>,
     list: Option<PathBuf>,
     model: Option<String>,
     more: Vec<String>,
@@ -165,7 +171,8 @@ impl Asker {
             }
         };
         let list = histories().map(|f| f.join(format!("asked-{}.gal", sum(&root.to_string_lossy()))));
-        Ok(Asker { root, items, list, model, more })
+        let company = company::counts().ok().map(|set| set.map(|s| form::in_force(s.items)).unwrap_or_default());
+        Ok(Asker { root, items, company, list, model, more })
     }
 
     /// The question for one request: the rules for the places that it names, what happened before, and the request.
@@ -347,11 +354,17 @@ impl Asker {
 
     /// A file goes into a question only if no rule has anything against reading it, also a rule that waits for something to happen.
     fn may_be_read(&self, place: &str) -> bool {
-        let event = Event { by: "model".into(), effect: Some("read".into()), target: Some(place.into()), allowed: true, ..Event::default() };
-        self.items.iter().filter(|i| i.on.is_some()).all(|item| {
-            let always = Item { when: Default::default(), ..item.clone() };
-            form::decide(&[(&always, &always.at_start())], &|_, _| None, Some(&event)) == Decision::Allow
-        })
+        let open = |items: &[Item], place: String| {
+            let event = Event { by: "model".into(), effect: Some("read".into()), target: Some(place), allowed: true, ..Event::default() };
+            items.iter().filter(|i| i.on.is_some()).all(|item| {
+                let always = Item { when: Default::default(), ..item.clone() };
+                form::decide(&[(&always, &always.at_start())], &|_, _| None, Some(&event)) == Decision::Allow
+            })
+        };
+        // Options for Claude Code can close a file too.
+        let told = self.more.iter().filter(|m| m.starts_with('-')).all(|m| HARMLESS.contains(&m.split('=').next().unwrap_or_default()));
+        let company = self.company.as_ref().is_some_and(|items| company::names_of(&self.root, place).into_iter().all(|name| open(items, name)));
+        told && company && open(&self.items, place.into())
     }
 
     fn tools(&self) -> Vec<&'static str> {

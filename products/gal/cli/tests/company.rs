@@ -41,9 +41,14 @@ impl Computer {
     }
 
     fn gal(&self, at: &Path, args: &[&str], day: &str, given: &str) -> Output {
-        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &self.home).env("GAL_TEST_TODAY", day).env("GAL_TEST_MANAGED", self.home.join("managed")).current_dir(at).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
+        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(args).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &self.home).env("GAL_TEST_TODAY", day).env("GAL_TEST_MANAGED", self.managed()).current_dir(at).stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().unwrap();
         let _ = child.stdin.take().unwrap().write_all(given.as_bytes());
         child.wait_with_output().unwrap()
+    }
+
+    /// Where an administrator puts what holds for everyone.
+    fn managed(&self) -> PathBuf {
+        self.home.with_file_name("etc")
     }
 
     /// Signs the rules on the desk, and gives back the key that computers need.
@@ -435,4 +440,102 @@ fn a_session_begins_with_the_newest_ones() {
     an_hour_later();
     begin();
     assert_eq!(it.can("claude", DAY, "cat src/a.py"), "deny");
+}
+
+/// `gal ask` puts files into its question before any agent asks for a rule. What a company closed stays out there too, and so does everything if its rules don't count.
+#[test]
+fn a_question_holds_nothing_that_a_company_closed() {
+    let (it, _) = Computer::joined();
+    put(&it.shop.join("secrets/k"), "secret-word\n");
+    put(&it.shop.join("src/a.js"), "open-word\n");
+    let asks = |day: &str| text(&it.gal(&it.shop, &["ask", "--show", "Compare secrets/k with src/a.js"], day, ""));
+    let shown = asks(DAY);
+    assert!(shown.contains("open-word") && !shown.contains("secret-word"), "{shown}");
+    let after = asks("2027-03-02");
+    assert!(!after.contains("open-word") && !after.contains("secret-word"), "{after}");
+}
+
+/// What an administrator gives holds for each person, who has done nothing, and a person can't take it out.
+#[test]
+fn an_administrator_gives_them_to_everyone() {
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    let said = it.join(&[&it.signed(), "--key", &key, "--everyone"]).unwrap();
+    assert!(said.contains("Everyone on this computer follows the rules of Acme: number 1") && said.contains("in Claude Code, Codex, Gemini CLI and OpenCode"), "{said}");
+    for agent in AGENTS {
+        assert_eq!((it.can(agent, DAY, "cat secrets/k").as_str(), it.can(agent, DAY, "ls src").as_str()), ("deny", "nothing"), "{agent}");
+    }
+    assert!(!it.home.join(".agents").exists() && !fs::read_to_string(it.home.join(".claude/settings.json")).unwrap().contains("gal"), "nothing changes in the home folder");
+    // Each entry starts this gal by its whole name, and each person can read it.
+    for file in ["managed-settings.d/50-gal.json", "settings.json", "requirements.toml", "company.js", "opencode.json", "company.gal", "company.json"] {
+        let path = it.managed().join(file);
+        let text = fs::read_to_string(&path).unwrap();
+        assert!(["company.gal", "company.json", "opencode.json"].contains(&file) || text.contains(env!("CARGO_BIN_EXE_gal")), "{text}");
+        assert_eq!(std::os::unix::fs::PermissionsExt::mode(&path.metadata().unwrap().permissions()) & 0o777, 0o644, "{file}");
+    }
+    assert!(it.join(&["--leave"]).unwrap_err().contains("only an administrator can take them out"));
+    assert!(it.join(&[&it.signed(), "--key", &key]).unwrap_err().contains("already, for everyone"));
+    assert!(it.join(&[]).unwrap().contains("in Claude Code, Codex, Gemini CLI and OpenCode.\nAn administrator gave them"));
+    // Whatever a person switches off, it stays on, except in Gemini CLI.
+    put(&it.home.join(".claude/settings.json"), "{\"disableAllHooks\": true}");
+    put(&it.home.join(".codex/config.toml"), "[features]\nhooks = false\n");
+    put(&it.home.join(".gemini/settings.json"), "{\"hooksConfig\": {\"enabled\": false}}");
+    let now = it.join(&[]).unwrap();
+    assert!(now.contains("in Claude Code, Codex and OpenCode.") && now.contains("Not in Gemini CLI"), "{now}");
+    let said = it.join(&["--leave", "--everyone"]).unwrap();
+    assert!(said.contains("gone for everyone") && fs::read_dir(it.managed()).unwrap().flatten().all(|f| f.path().is_dir()), "{said}");
+    assert!(it.join(&["--leave", "--everyone"]).is_err());
+}
+
+/// What an administrator wrote into the same files stays, and they hear what to add.
+#[test]
+fn what_an_administrator_wrote_stays() {
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    let theirs = "allowed_sandbox_modes = [\"read-only\"]\n";
+    put(&it.managed().join("requirements.toml"), theirs);
+    let all = [&it.signed(), "--key", &key, "--everyone"];
+    let said = it.join(&all).unwrap();
+    assert!(said.contains("in Claude Code, Gemini CLI and OpenCode.") && said.contains("requirements.toml is there already") && said.contains("[[hooks.PreToolUse.hooks]]"), "{said}");
+    let part = said.split("Add this for Codex:\n\n").nth(1).unwrap().split("\nIn Gemini CLI").next().unwrap();
+    assert_eq!(fs::read_to_string(it.managed().join("requirements.toml")).unwrap(), theirs);
+    // Once it is there, it counts. Another run changes nothing, and neither does taking them out.
+    let both = format!("{theirs}\n{part}");
+    put(&it.managed().join("requirements.toml"), &both);
+    assert!(it.join(&all).unwrap().contains("in Claude Code, Codex, Gemini CLI and OpenCode."));
+    let said = it.join(&["--leave", "--everyone"]).unwrap();
+    assert!(said.contains("requirements.toml was changed, so gal leaves it") && fs::read_to_string(it.managed().join("requirements.toml")).unwrap() == both, "{said}");
+}
+
+/// A person's sessions look for newer rules, although they can't write where the administrator does. Without them, the administrator's count, and never an older number.
+#[test]
+fn a_person_can_only_get_newer_ones_than_the_administrators() {
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    let first = fs::read_to_string(it.signed()).unwrap();
+    it.join(&[&it.signed(), "--key", &key, "--everyone"]).unwrap();
+    put(&it.desk.join("rules.gal"), "[[control]]\non = { effect = \"run\", target = \"npm publish*\" }\ndecide = \"deny\"\n\n[end]\n");
+    it.sign(&[]);
+    let second = fs::read_to_string(it.signed()).unwrap();
+    let (address, server) = gives(vec![second.clone()]);
+    let pin = it.managed().join("company.json");
+    let mut kept: Value = serde_json::from_str(&fs::read_to_string(&pin).unwrap()).unwrap();
+    (kept["from"], kept["looked"]) = (json!(address), json!(0));
+    put(&pin, &kept.to_string());
+    it.follow("claude", DAY, "SessionStart", "", json!({}));
+    server.join().unwrap();
+    assert_eq!((it.can("claude", DAY, "npm publish").as_str(), it.can("claude", DAY, "cat secrets/k").as_str()), ("deny", "nothing"));
+    let own = |file: &str| it.home.join(".agents").join(file);
+    assert_eq!(fs::read_to_string(own("everyone.gal")).unwrap(), second);
+    // The first one again, a forged one, and none at all: the number was there, so a person is asked.
+    for text in [Some(first), Some(second.replace("npm", "nqm")), None] {
+        text.map_or_else(|| fs::remove_file(own("everyone.gal")).unwrap(), |t| put(&own("everyone.gal"), &t));
+        assert_eq!(it.can("claude", DAY, "ls src"), "ask");
+    }
+    // Without the number too, what the administrator gave counts.
+    fs::remove_file(own("everyone.json")).unwrap();
+    assert_eq!(it.can("claude", DAY, "cat secrets/k"), "deny");
+    // Another key in the home folder is worth nothing here.
+    put(&own("everyone.json"), "{\"key\": \"x\", \"number\": 9}");
+    assert_eq!(it.can("claude", DAY, "cat secrets/k"), "deny");
 }

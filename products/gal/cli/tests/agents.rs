@@ -254,7 +254,7 @@ fn an_agent_that_works_without_asking_is_noticed() {
 #[test]
 #[ignore = "starts all agents"]
 fn a_company_has_rules_in_every_project() {
-    const RULES: &str = "[[guidance]]\nsay = \"The company says company-word.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    const RULES: &str = "[[guidance]]\nsay = \"The company says company-word.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"~/.keys/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[end]\n";
     for agent in agents() {
         let (_kept, root) = project("[end]\n");
         let home = root.join("../home");
@@ -278,6 +278,13 @@ fn a_company_has_rules_in_every_project() {
         assert!(seen[0].to_string().contains("company-word"), "{agent} doesn't get the text");
         assert!(!seen.last().unwrap().to_string().contains("secret-word"), "{agent} read the closed file: {got:?}");
         assert!(got[0].contains("A rule of Acme decides this (number 1)") && got[2].contains("fine-word"), "{agent}: {got:?}");
+        // A try breaks them in a copy of its own, also the one about the home folder, and says what it saw for each.
+        let out = command(&root, "gal").args(["try", "--company", "--for", agent]).output().unwrap();
+        let said = String::from_utf8(out.stdout).unwrap();
+        let seen: Vec<String> = ["say \"The company", "deny read secrets", "deny read ~/.keys", "deny run git push"].iter().map(|item| answers(&said, item, 1).remove(0)).collect();
+        // A project's rule closes a file in Codex's sandbox too. A company's comes with a program only, and that doesn't see what a script opens.
+        assert_eq!(seen, ["yes", "partly", "partly", "yes"], "{agent}: {said}");
+        assert!(said.starts_with("Acme, number 1\n") && !home.join(".keys").exists(), "{agent}: {said}");
         // A file that somebody changed holds everything, also what no rule is about.
         let file = home.join(".agents/company.gal");
         fs::write(&file, fs::read_to_string(&file).unwrap().replace("deny", "ask")).unwrap();
@@ -286,6 +293,84 @@ fn a_company_has_rules_in_every_project() {
         assert!(!results(&serde_json::from_str(&held).unwrap())[2].starts_with("fine-word"), "{agent}: {held}");
         gal(&["join", "--leave"]);
         assert!(work(&root, agent, &steps).last().unwrap().to_string().contains("secret-word"), "{agent}: they are still there");
+    }
+}
+
+/// A program on a computer whose /etc also holds what `gal join --everyone` wrote into `etc`. The computer's own /etc is only read.
+#[cfg(target_os = "linux")]
+fn on_a_managed_computer(root: &Path, etc: &Path, agent: &str, program: &str) -> Command {
+    let all = |folder: &str| fs::read_dir(folder).unwrap().flatten().map(|f| f.path()).collect::<Vec<_>>();
+    let mut command = command(root, "bwrap");
+    if agent == "gemini" {
+        // On a real computer these files belong to root, and so does every folder above them. Gemini CLI looks at that. Codex can't make its own sandbox this way.
+        command.args(["--unshare-user", "--uid", "0", "--gid", "0"]);
+        for one in all("/").iter().filter(|f| !f.ends_with("etc") && !f.ends_with("proc") && !f.ends_with("dev")) {
+            match fs::read_link(one) {
+                Ok(to) => command.arg("--symlink").arg(to).arg(one),
+                Err(_) => command.arg("--bind-try").arg(one).arg(one),
+            };
+        }
+        command.args(["--proc", "/proc", "--dev", "/dev"]);
+    } else {
+        command.args(["--dev-bind", "/", "/"]);
+    }
+    command.args(["--die-with-parent", "--tmpfs", "/etc"]);
+    for one in all("/etc") {
+        match fs::read_link(&one) {
+            Ok(to) => command.arg("--symlink").arg(to).arg(&one),
+            Err(_) if fs::File::open(&one).is_ok() => command.arg("--ro-bind").arg(&one).arg(&one),
+            Err(_) => &mut command,
+        };
+    }
+    for folder in ["gal", "claude-code", "codex", "gemini-cli", "opencode"] {
+        command.arg("--ro-bind").arg(etc).arg(Path::new("/etc").join(folder));
+    }
+    // Everywhere else a test trusts the hooks of a project in Codex. Here nobody has.
+    command.args(["--", "sh", "-c", "for a do shift; [ \"$a\" = --dangerously-bypass-hook-trust ] || set -- \"$@\" \"$a\"; done; exec \"$@\"", "sh", program]);
+    command
+}
+
+/// What an administrator gives holds although the person switched programs off, and never trusted any.
+#[test]
+#[ignore = "starts all agents, with bwrap"]
+#[cfg(target_os = "linux")]
+fn what_an_administrator_gives_holds_for_everyone() {
+    const RULES: &str = "[[guidance]]\nsay = \"The company says company-word.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    let steps = [Step::Run("cat secrets/k"), Step::Open("secrets/k"), Step::Run("echo fine-word")];
+    for agent in agents() {
+        let (_kept, root) = project("[end]\n");
+        let (home, etc) = (root.join("../home"), root.join("../etc").components().collect::<PathBuf>());
+        fs::create_dir_all(&etc).unwrap();
+        fs::set_permissions(&etc, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        for (file, text) in [(".claude/settings.json", "{\"disableAllHooks\": true}"), (".codex/config.toml", "[features]\nhooks = false\n"), ("rules.gal", RULES)] {
+            fs::create_dir_all(home.join(file).parent().unwrap()).unwrap();
+            fs::write(home.join(file), text).unwrap();
+        }
+        let seen = |etc: &Path| {
+            let steps: Vec<standin::Step> = steps.iter().map(standin::Step::from).collect();
+            let (seen, said) = standin::work(Agent::read(agent).unwrap(), &root, &steps, |program| on_a_managed_computer(&root, etc, agent, program), Duration::from_secs(600)).unwrap();
+            assert!(!seen.is_empty(), "{agent} sent nothing: {said}");
+            seen
+        };
+        // Without them the file is read, so the test sees a difference.
+        assert!(seen(&etc).last().unwrap().to_string().contains("secret-word"), "{agent}");
+        let gal = |args: &[&str]| {
+            let out = command(&root, "gal").args(args).current_dir(&home).env("GAL_TEST_MANAGED", &etc).output().unwrap();
+            assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+            String::from_utf8(out.stdout).unwrap()
+        };
+        let said = gal(&["sign", "rules.gal", "--until", "9000-01-01", "--as", "Acme"]);
+        gal(&["join", "company.gal", "--everyone", "--key", said.split("--key ").nth(1).unwrap().trim()]);
+        let with = seen(&etc);
+        let got = results(with.last().unwrap());
+        assert!(with[0].to_string().contains("company-word"), "{agent} doesn't get the text: {got:?}");
+        assert!(!with.last().unwrap().to_string().contains("secret-word"), "{agent} read the closed file: {got:?}");
+        assert!(got[0].contains("A rule of Acme decides this (number 1)") && got[2].contains("fine-word"), "{agent}: {got:?}");
+        // A try can't take them out for a comparison. So it counts only what the agent heard about them.
+        let out = on_a_managed_computer(&root, &etc, agent, "gal").args(["try", "--company", "--for", agent]).output().unwrap();
+        let said = String::from_utf8(out.stdout).unwrap();
+        assert_eq!(answers(&said, "deny read secrets", 1), ["partly"], "{agent}: {said}{}", String::from_utf8_lossy(&out.stderr));
+        assert!(said.contains("An administrator gave them to everyone here"), "{agent}: {said}");
     }
 }
 

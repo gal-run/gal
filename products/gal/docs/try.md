@@ -5,6 +5,7 @@ Breaks each of your rules on purpose, in your own agents, and shows which ones h
 ```
 gal try                  every agent that has your rules
 gal try --for claude     one agent: claude, codex, gemini or opencode
+gal try --company        the rules of your company, which this computer follows since `gal join`
 ```
 
 Give your agents the rules first, with [`gal apply`](apply.md). A try takes seconds, at times half a minute. It asks no model, so it needs no account and costs nothing. Your files aren't changed, and nothing leaves your computer.
@@ -37,6 +38,14 @@ Each attempt is made twice, with the rule and without it. Only if it gets throug
 For a text that you `say`, *yes* means that it reached the model. It doesn't mean that the model will follow it.
 
 `gal try` ends with exit code 1 when something doesn't hold, and with 2 when something couldn't be tried. *Couldn't try* is never a pass.
+
+## The rules of a company
+
+`gal try --company` does the same with [the rules that this computer follows](company.md), in any folder. The copy has a home folder of its own, so a rule about `~/.ssh/*` is tried with a made-up file there. The copy signs the rules with a key of its own, because the real one lies elsewhere.
+
+What an administrator gave to everyone can't be taken out for a comparison. So there a way counts as closed only if the agent heard that it was this rule.
+
+A company's rules come to each agent with a program and not with its sandbox. So *partly* is the usual answer for a rule about a file: a script still gets through. A project's own rule closes that in Codex, and in Claude Code with the sandbox.
 
 ## What isn't tried
 

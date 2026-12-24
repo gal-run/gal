@@ -1,7 +1,10 @@
 //! What a company, a person or the project itself switched off for an agent on this computer. Then the agent leaves out a project's rules or programs, and says nothing about it (question 026).
+//!
+//! And the entries with which `gal join --everyone` puts a company's rules into the same place, for each agent in the words of its maker (question 014).
 
-use crate::agent::{Agent, CLAUDE, GEMINI};
-use serde_json::Value;
+use crate::agent::{Agent, CLAUDE, GEMINI, PLUGIN_TEXT};
+use crate::form;
+use serde_json::{json, Map, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -31,6 +34,111 @@ fn folder(agent: Agent) -> PathBuf {
         Agent::OpenCode if cfg!(windows) => r"C:\ProgramData\opencode",
         Agent::OpenCode => "/etc/opencode",
     })
+}
+
+/// Where the rules themselves lie then, with the key that has to have signed them.
+pub fn ours() -> PathBuf {
+    #[cfg(debug_assertions)]
+    if let Some(folder) = std::env::var_os("GAL_TEST_MANAGED") {
+        return folder.into();
+    }
+    PathBuf::from(if cfg!(target_os = "macos") { "/Library/Application Support/GAL" } else if cfg!(windows) { r"C:\Program Files\GAL" } else { "/etc/gal" })
+}
+
+/// What makes one agent ask `gal follow` for the company's rules, on the whole computer.
+pub struct Entry {
+    pub agent: Agent,
+    pub path: PathBuf,
+    pub text: String,
+    /// Each command in it.
+    commands: Vec<String>,
+}
+
+impl Entry {
+    /// Did an administrator put all of it into a file of their own?
+    pub fn stands_in(&self, text: &str) -> bool {
+        !self.commands.is_empty() && self.commands.iter().all(|c| text.contains(&*json!(c).to_string()) || text.contains(c))
+    }
+}
+
+/// Of OpenCode's folder for administrators, version 1.19 reads only `opencode.json`. So the part for it lies beside the rules, and that file names it.
+pub fn for_opencode() -> PathBuf {
+    ours().join("company.js")
+}
+
+/// What shows that a file makes this agent ask for a company's rules, whichever gal it starts.
+pub fn mark(agent: Agent) -> String {
+    if agent == Agent::OpenCode { "/company.js".into() } else { format!(" follow {} company", agent.word()) }
+}
+
+/// The part for OpenCode, which starts this gal and names this file.
+pub fn plugin(program: &str, file: &str) -> String {
+    let text = PLUGIN_TEXT.replace("spawn(\"gal\", [\"follow\", \"opencode\"]", &format!("spawn({}, [\"follow\", \"opencode\", \"company\"]", json!(program)));
+    text.replace("Written by gal apply", "Written by gal join").replace(form::FILE, file)
+}
+
+/// The entry of each agent, which starts this program.
+pub fn entries(program: &str) -> Vec<Entry> {
+    let called = if program.contains(' ') { format!("'{program}'") } else { program.into() };
+    let one = |agent: Agent| {
+        let moments = agent.moments().iter().copied().chain(agent.end());
+        let hooks: Map<String, Value> = moments.map(|moment| {
+            let mut one = agent.starts(moment, " company");
+            one["command"] = json!(one["command"].as_str().unwrap_or_default().replacen("gal follow", &format!("{called} follow"), 1));
+            (moment.to_string(), json!([{ "hooks": [one] }]))
+        }).collect();
+        let mut commands: Vec<String> = hooks.values().filter_map(|h| Some(h[0]["hooks"][0]["command"].as_str()?.to_string())).collect();
+        let pretty = |v: Value| serde_json::to_string_pretty(&v).unwrap_or_default() + "\n";
+        let (file, text) = match agent {
+            Agent::Claude => ("managed-settings.d/50-gal.json", pretty(json!({ "hooks": hooks }))),
+            Agent::Gemini => ("settings.json", pretty(json!({ "hooksConfig": { "enabled": true }, "hooks": hooks }))),
+            Agent::Codex => {
+                let folder = Path::new(program).parent().unwrap_or(Path::new("/"));
+                let all: Map<String, Value> = [("managed_dir".to_string(), json!(folder))].into_iter().chain(hooks).collect();
+                ("requirements.toml", toml::to_string(&json!({ "features": { "hooks": true }, "hooks": all })).unwrap_or_default())
+            }
+            Agent::OpenCode => {
+                let file = for_opencode().to_string_lossy().replace('\\', "/").replace(' ', "%20");
+                commands.push(format!("file://{}{file}", if file.starts_with('/') { "" } else { "/" }));
+                ("opencode.json", pretty(json!({ "plugin": commands })))
+            }
+        };
+        Entry { agent, path: folder(agent).join(file), text, commands }
+    };
+    Agent::ALL.into_iter().map(one).collect()
+}
+
+/// The gal that everyone's agents would start: this one, if only an administrator can change it.
+pub fn program() -> Result<String, String> {
+    let path = std::env::current_exe().and_then(|p| p.canonicalize()).map_err(|e| format!("gal doesn't find itself: {}", e.kind()))?;
+    #[cfg(debug_assertions)]
+    if std::env::var_os("GAL_TEST_MANAGED").is_some() {
+        return Ok(path.to_string_lossy().into());
+    }
+    if is_safe(&path) { Ok(path.to_string_lossy().into()) } else { Err(format!("everyone's agents would start {}, and somebody who isn't an administrator can change it. Put gal where only an administrator can write, such as /usr/local/bin, and start it from there", path.display())) }
+}
+
+/// Can only an administrator change this file, or put another one in its place?
+fn is_safe(path: &Path) -> bool {
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::MetadataExt;
+        path.ancestors().all(|p| p.symlink_metadata().is_ok_and(|m| m.uid() == 0 && m.mode() & 0o022 == 0))
+    }
+    #[cfg(not(unix))]
+    path.starts_with(r"C:\Program Files")
+}
+
+/// Does this agent ask for the company's rules because an administrator said so? What a person or a project switches off doesn't count here, except in Gemini CLI.
+pub fn asks(agent: Agent, root: &Path) -> bool {
+    let text = |path: &Path| fs::read_to_string(path).unwrap_or_default();
+    let asks = |text: &str| text.contains(&mark(agent));
+    match agent {
+        Agent::Claude => files().iter().any(|f| asks(&text(f))) && !files().iter().any(|f| text(f).contains("disableAllHooks")),
+        Agent::Codex => asks(&text(&folder(agent).join("requirements.toml"))),
+        Agent::Gemini => asks(&text(&folder(agent).join("settings.json"))) && !ignores(agent, root).hooks,
+        Agent::OpenCode => asks(&text(&folder(agent).join("opencode.json"))),
+    }
 }
 
 /// The files with a company's settings for Claude Code, which may not be there.

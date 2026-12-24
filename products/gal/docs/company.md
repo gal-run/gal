@@ -47,10 +47,38 @@ A project's own `.agents/rules.gal` stays as it is and counts beside them. The s
 | `gal join` | whose rules this computer follows, until when and in which agents |
 | `gal join company.gal` | takes them from a file. Then `gal` can't look for new ones by itself |
 | `gal join --leave` | takes them out again |
+| `gal try --company` | [breaks each of them on purpose](try.md), and shows which ones hold in your agents |
 
 In Codex, type `/hooks` once and trust it.
 
 `gal send` tells your team which number a computer has. The web app shows it under Computers: where the newest rules count, where they are old, and which computer nobody has heard of for a week.
+
+## For everyone on a computer
+
+With `gal join`, each person follows the rules, and can take them out. An administrator can give them to everyone instead:
+
+```
+sudo gal join https://acme.example/company.gal --key KEY --everyone
+```
+
+The makers of the agents keep a folder for what administrators say, and this writes there. Nobody has to run anything in their own account, and Codex asks nobody to trust it.
+
+| Agent | On Linux | Can a person switch it off? |
+|---|---|---|
+| Claude Code | `/etc/claude-code/managed-settings.d/50-gal.json` | no, also not with `disableAllHooks` |
+| Codex | `/etc/codex/requirements.toml` | no, also not with `features.hooks` |
+| Gemini CLI | `/etc/gemini-cli/settings.json` | yes: Gemini CLI lets a person switch programs off, or read another file |
+| OpenCode | `/etc/opencode/opencode.json` | we know of no setting that does |
+
+On a Mac these folders lie in `/Library/Application Support`. The rules and your key lie in `/etc/gal`, on a Mac in `/Library/Application Support/GAL`. We tried all four agents on Linux with switched-off programs, and not yet on a Mac.
+
+- **`gal` has to lie where only an administrator can write**, such as `/usr/local/bin`. Otherwise somebody could put another program in its place, and `gal join` says so.
+- **If one of these files is there already**, `gal` changes nothing in it and shows you what to add.
+- **New rules** arrive as before. A session keeps newer ones in the person's home folder, and takes them only with the key from the administrator's folder. If a person deletes them there, the administrator's own copy counts until the next look. Run the command again from time to time, so that this copy isn't old.
+- **If the maker's server or your device management sends settings too**, Claude Code may leave these files out. `gal try --company` shows whether the rules hold.
+- `sudo gal join --leave --everyone` takes them out again.
+
+Whoever is an administrator on their own computer can undo all of this. And a rule about `~/` means the home folder that the agent was started with, so somebody who starts it with another `HOME` gets around that one. The web app shows when a computer stops sending.
 
 ## When something is wrong
 
@@ -58,6 +86,6 @@ In Codex, type `/hooks` once and trust it.
 
 If your server doesn't answer, nothing changes: the rules on the computer count until their last day.
 
-Before an agent changes these files, `gal` asks, also where a link leads to them. It asks too before an agent writes a file that can switch programs off, such as the project's `.claude/settings.json`, because then nobody asks for the rules. `gal join` and `gal send` say when somebody did that. [A script can hide such a change](limits.md), as with every rule. A person can take the rules out: they lie in their own home folder, and the web app shows it when a computer stops sending. What nobody on a computer should be able to change needs the settings that the agents' makers have for administrators.
+Before an agent changes these files, `gal` asks, also where a link leads to them. It asks too before an agent writes a file that can switch programs off, such as the project's `.claude/settings.json`, because then nobody asks for the rules. `gal join` and `gal send` say when somebody did that. [A script can hide such a change](limits.md), as with every rule. A person can take the rules out: they lie in their own home folder, and the web app shows it when a computer stops sending. What no person should be able to change, [an administrator gives to everyone](#for-everyone-on-a-computer).
 
 It rests on question [014](https://github.com/gal-run/gal/blob/main/research/agent-configuration/014-how-does-it-reach-everyone/README.md) and on Theorems 11 and 12 of the paper on governance.

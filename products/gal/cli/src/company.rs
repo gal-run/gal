@@ -4,19 +4,22 @@
 //! computer. From then on each agent asks a second `gal follow` before its actions, in every project and beside the project's own rules. It can refuse and ask, and
 //! it can't allow. So with it nothing gets looser (Theorem 11), and no project has to know of it.
 //!
+//! `gal join --everyone` is for administrators. The rules, the key and the entries for the agents then lie where a person can't change them (question 014, part 2).
+//!
 //! The signature comes first, then the last day, then the number. If one of them is wrong, the rules aren't even read, and a person is asked about every action.
 
-use crate::agent::{Agent, CLAUDE, GEMINI, PLUGIN_TEXT};
+use crate::agent::{Agent, CLAUDE, GEMINI};
 use crate::apply::{self, count};
 use crate::follow::real;
 use crate::form::{self, is_date, names_a_program, today, Item};
 use crate::managed;
+use crate::record::sum;
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
 use ring::rand::SystemRandom;
 use ring::signature::{Ed25519KeyPair, KeyPair, UnparsedPublicKey, ED25519};
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Map, Value};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{Read, Write};
 use std::path::{Path, PathBuf};
@@ -34,22 +37,27 @@ Makes one signed file of your rules, for all computers of your company.
   --key        the file with your key, ~/.config/gal/signing.key without it. The first time, one
                is made. Who has this file can give rules to all of your computers";
 
-const JOIN: &str = "usage: gal join [ADDRESS|FILE --key KEY] [--leave]
+const JOIN: &str = "usage: gal join [ADDRESS|FILE --key KEY] [--everyone] [--leave]
 
 Takes the signed rules of your company on this computer. They count in every project, for each
 agent that is installed, and beside the project's own rules: the stricter one counts. gal looks
 for new ones at the address at most once an hour, when a session starts.
 
   --key        whose signature is good here. gal sign prints it. Needed the first time only
+  --everyone   for everyone on this computer, so that only an administrator can take them out.
+               Run it as one, with sudo
   --leave      take them out again
 
 Without anything it says whose rules this computer follows.";
 
 const FILE: &str = ".agents/company.gal";
 const PIN: &str = ".agents/company.json";
+/// Newer rules than an administrator put on this computer, as a session of this person found them. They count only with the administrator's key.
+const NEWER: &str = ".agents/everyone.gal";
+const NEWER_PIN: &str = ".agents/everyone.json";
 const OURS_IN_OPENCODE: &str = ".config/opencode/plugins/gal-company.js";
 /// Whoever changes these takes the rules off this computer.
-const OWN: [&str; 6] = [FILE, PIN, CLAUDE, ".codex/hooks.json", GEMINI, OURS_IN_OPENCODE];
+const OWN: [&str; 8] = [FILE, PIN, NEWER, NEWER_PIN, CLAUDE, ".codex/hooks.json", GEMINI, OURS_IN_OPENCODE];
 const HEAD: &str = "# gal set ";
 const SEAL: &str = "# signed ";
 /// No set of rules is as long as this.
@@ -89,6 +97,43 @@ struct Pin {
     /// When gal last looked for new ones.
     #[serde(default)]
     looked: u64,
+    /// The files for administrators that gal wrote, each with its sum. What somebody else wrote there, gal leaves alone.
+    #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
+    wrote: BTreeMap<String, String>,
+}
+
+/// Where a set lies, and beside it what this computer keeps.
+struct Place {
+    set: PathBuf,
+    pin: PathBuf,
+}
+
+impl Place {
+    /// What a person joined.
+    fn own(home: &Path) -> Place {
+        Place { set: home.join(FILE), pin: home.join(PIN) }
+    }
+
+    /// What an administrator joined for everyone.
+    fn everyone() -> Place {
+        Place { set: managed::ours().join("company.gal"), pin: managed::ours().join("company.json") }
+    }
+
+    fn newer(home: &Path) -> Place {
+        Place { set: home.join(NEWER), pin: home.join(NEWER_PIN) }
+    }
+
+    fn read(&self, key: &str) -> Result<Set, String> {
+        open(&text_of(&self.set)?.ok_or(format!("{} isn't there", shown(&self.set)))?, key)
+    }
+}
+
+/// A place as a person knows it.
+fn shown(path: &Path) -> String {
+    match home().ok().as_deref().and_then(|h| path.strip_prefix(h).ok()) {
+        Some(inside) => format!("~/{}", inside.display()),
+        None => path.display().to_string(),
+    }
 }
 
 /// The first line, the signature and the rules. The rules begin where the second line ends, and are signed as they are, to the last sign.
@@ -153,48 +198,98 @@ fn text_of(path: &Path) -> Result<Option<String>, String> {
 }
 
 impl Pin {
-    fn read(home: &Path) -> Result<Option<Pin>, String> {
-        let Some(text) = text_of(&home.join(PIN))? else { return Ok(None) };
-        serde_json::from_str(&text).map(Some).map_err(|_| format!("~/{PIN} is damaged"))
+    fn read(place: &Place) -> Result<Option<Pin>, String> {
+        let Some(text) = text_of(&place.pin)? else { return Ok(None) };
+        serde_json::from_str(&text).map(Some).map_err(|_| format!("{} is damaged", shown(&place.pin)))
     }
 
-    fn write(&self, home: &Path) -> Result<(), String> {
-        let text = serde_json::to_string_pretty(self).map_err(|e| e.to_string())? + "\n";
-        apply::write(&home.join(PIN), &text).map_err(|e| format!("~/{PIN} can't be written: {}", e.kind()))
+    fn write(&self, place: &Place) -> Result<(), String> {
+        put(&place.pin, &(serde_json::to_string_pretty(self).map_err(|e| e.to_string())? + "\n"))
     }
 
     /// Takes a set, if it is good and newer than what was here.
-    fn take(&mut self, home: &Path, text: &str) -> Result<Set, String> {
+    fn take(&mut self, place: &Place, text: &str) -> Result<Set, String> {
         let set = open(text, &self.key)?.counts(self.number)?;
-        let there = text_of(&home.join(FILE))?.filter(|t| open(t, &self.key).is_ok());
+        let there = text_of(&place.set)?.filter(|t| open(t, &self.key).is_ok());
         if set.number == self.number && there.as_ref().is_some_and(|t| t != text) {
             return Err(format!("there are two different sets with number {}. Sign yours again", set.number));
         }
         if there.as_deref() != Some(text) {
-            apply::write(&home.join(FILE), text).map_err(|e| format!("~/{FILE} can't be written: {}", e.kind()))?;
+            put(&place.set, text)?;
         }
         self.number = set.number;
-        self.write(home)?;
+        self.write(place)?;
         Ok(set)
+    }
+
+    /// The administrator's pin with what this person's sessions found out since: the newest number, and when they last looked.
+    fn of_everyone(home: &Path) -> Result<Option<Pin>, String> {
+        let Some(pin) = Pin::read(&Place::everyone())? else { return Ok(None) };
+        let since = Pin::read(&Place::newer(home)).ok().flatten().filter(|p| p.key == pin.key).unwrap_or_default();
+        Ok(Some(Pin { number: pin.number.max(since.number), looked: pin.looked.max(since.looked), wrote: BTreeMap::new(), ..pin }))
     }
 }
 
-/// The set that counts on this computer now. An error says why there is none that does.
-pub fn here() -> Result<Set, String> {
+/// Writes one of the files. What lies outside of the home folder is for everyone, so everyone has to be able to read it, whatever the administrator's shell says.
+fn put(path: &Path, text: &str) -> Result<(), String> {
+    let cant = |e: std::io::Error| format!("{} can't be written: {}{}", shown(path), e.kind(), if e.kind() == std::io::ErrorKind::PermissionDenied && !shown(path).starts_with('~') { ". Run this as an administrator, with sudo" } else { "" });
+    let new: Vec<&Path> = path.ancestors().skip(1).take_while(|f| !f.exists()).collect();
+    apply::write(path, text).map_err(cant)?;
+    #[cfg(unix)]
+    if !shown(path).starts_with('~') {
+        use std::os::unix::fs::PermissionsExt;
+        fs::set_permissions(path, PermissionsExt::from_mode(0o644)).map_err(cant)?;
+        new.iter().try_for_each(|f| fs::set_permissions(f, PermissionsExt::from_mode(0o755))).map_err(cant)?;
+    }
+    Ok(())
+}
+
+/// The set that counts on this computer now, or none if it follows no company's. An error says why the one that it follows doesn't count.
+pub fn counts() -> Result<Option<Set>, String> {
+    Ok(match each()? {
+        (Some(all), Some(own)) => Some(Set { items: [all.items, own.items].concat(), ..all }),
+        (all, own) => all.or(own),
+    })
+}
+
+/// What an administrator gave to everyone, and what this person joined.
+pub fn each() -> Result<(Option<Set>, Option<Set>), String> {
     let home = home()?;
-    let pin = Pin::read(&home)?.ok_or(format!("~/{PIN} isn't there"))?;
-    open(&text_of(&home.join(FILE))?.ok_or(format!("~/{FILE} isn't there"))?, &pin.key)?.counts(pin.number)
+    let theirs = Pin::of_everyone(&home)?;
+    let everyone = theirs.as_ref().map(|pin| {
+        let (first, newer) = (Place::everyone().read(&pin.key), Place::newer(&home).read(&pin.key).ok());
+        newer.filter(|n| first.as_ref().map_or(true, |f| n.number > f.number)).map_or(first, Ok)?.counts(pin.number)
+    }).transpose()?;
+    // Whoever joined the same company by hand before follows it once.
+    let own = Pin::read(&Place::own(&home))?.filter(|pin| theirs.as_ref().is_none_or(|t| t.key != pin.key));
+    let own = own.map(|pin| Place::own(&home).read(&pin.key)?.counts(pin.number)).transpose()?;
+    Ok((everyone, own))
+}
+
+/// The same for an agent that asks for a company's rules. Then there have to be some.
+pub fn here() -> Result<Set, String> {
+    counts()?.ok_or(format!("~/{PIN} isn't there"))
 }
 
 /// Looks for a newer set, at most once an hour. If there is none or nobody answers, what is here counts until its last day.
 pub fn look() {
-    let Some((home, mut pin)) = home().ok().and_then(|home| Some((home.clone(), Pin::read(&home).ok()??))) else { return };
-    let Some(from) = pin.from.clone().filter(|_| now().saturating_sub(pin.looked) > HOUR) else { return };
-    pin.looked = now();
-    // First of all, so that a server that doesn't answer keeps nobody waiting twice.
-    if pin.write(&home).is_ok() {
-        let _ = fetch(&from, Duration::from_secs(3)).and_then(|text| pin.take(&home, &text));
+    let Ok(home) = home() else { return };
+    for (pin, place) in [(Pin::read(&Place::own(&home)), Place::own(&home)), (Pin::of_everyone(&home), Place::newer(&home))] {
+        let Some(mut pin) = pin.ok().flatten() else { continue };
+        let Some(from) = pin.from.clone().filter(|_| now().saturating_sub(pin.looked) > HOUR) else { continue };
+        pin.looked = now();
+        // First of all, so that a server that doesn't answer keeps nobody waiting twice.
+        if pin.write(&place).is_ok() {
+            let _ = fetch(&from, Duration::from_secs(3)).and_then(|text| pin.take(&place, &text));
+        }
     }
+}
+
+/// What a company's rules can call this place of a project: a project in the home folder has two names for it.
+pub fn names_of(root: &Path, place: &str) -> Vec<String> {
+    let path = root.join(place);
+    let from_home = home().ok().and_then(|h| Some(format!("~/{}", path.strip_prefix(h).ok()?.display())));
+    from_home.into_iter().chain([place.into()]).collect()
 }
 
 fn is_address(from: &str) -> bool {
@@ -216,7 +311,9 @@ fn fetch(from: &str, most: Duration) -> Result<String, String> {
 pub fn own(home: &Path, projects: &[&Path]) -> BTreeSet<PathBuf> {
     let switches = || Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().copied());
     let theirs = projects.iter().chain([&home]).flat_map(|f| switches().map(|path| f.join(path)));
-    OWN.iter().map(|path| home.join(path)).chain(theirs).collect()
+    let everyone = Place::everyone();
+    let entries = managed::entries("gal").into_iter().map(|e| e.path);
+    OWN.iter().map(|path| home.join(path)).chain(theirs).chain([everyone.set, everyone.pin, managed::for_opencode()]).chain(entries).collect()
 }
 
 /// The agent takes these rules off this computer only when a person says yes. `files` are those of `own`, where they really lie, and
@@ -343,42 +440,108 @@ pub fn run_join(args: Vec<String>) -> i32 {
         Err(code) => return code,
     };
     let [key] = after.try_into().unwrap_or_default();
-    let leaves = alone.iter().any(|a| a == "--leave");
-    alone.retain(|a| a != "--leave");
-    if alone.len() > 1 || alone.iter().any(|a| a.starts_with('-')) || leaves && (!alone.is_empty() || key.is_some()) || alone.is_empty() && key.is_some() {
+    let [leaves, everyone] = ["--leave", "--everyone"].map(|word| alone.iter().any(|a| a == word));
+    alone.retain(|a| a != "--leave" && a != "--everyone");
+    if alone.len() > 1 || alone.iter().any(|a| a.starts_with('-')) || leaves && (!alone.is_empty() || key.is_some()) || alone.is_empty() && (key.is_some() || everyone && !leaves) {
         return wrong(JOIN);
     }
     let done = home().and_then(|home| match alone.pop() {
+        _ if leaves && everyone => leave_for_everyone(),
         _ if leaves => leave(&home),
+        Some(from) if everyone => join_for_everyone(&from, key),
         Some(from) => join(&home, &from, key),
-        None => status(&home),
+        None => status(),
     });
     said("gal join", done)
 }
 
-fn join(home: &Path, from: &str, key: Option<String>) -> Result<String, String> {
-    let before = Pin::read(home)?;
-    let mut pin = match (before.clone(), key) {
-        (Some(pin), Some(key)) if pin.key != key => return Err("this computer follows rules with another key. Take them out first: gal join --leave".into()),
+/// The pin for a set from here, and the text of that set.
+fn wanted(place: &Place, from: &str, key: Option<String>) -> Result<(Pin, String), String> {
+    let mut pin = match (Pin::read(place)?, key) {
+        (Some(pin), Some(key)) if pin.key != key => return Err(format!("{} names another key. Take those rules out first: gal join --leave", shown(&place.pin))),
         (Some(pin), _) => pin,
         (None, Some(key)) => Pin { key, ..Pin::default() },
         (None, None) => return Err("whose signature is good? Add --key and the key that your company gave you".into()),
     };
     let text = if is_address(from) { fetch(from, Duration::from_secs(20))? } else { text_of(Path::new(from))?.ok_or(format!("there is no {from}"))? };
     open(&text, &pin.key)?;
+    pin.from = Some(from.to_string()).filter(|f| is_address(f));
+    pin.looked = now();
+    Ok((pin, text))
+}
+
+fn follows(whose: &str, set: &Set) -> String {
+    let items: String = set.items.iter().map(|item| format!("  {}\n", apply::label(item))).collect();
+    format!("{whose} the rules of {}: number {}, until {}.\n\n{items}\n", set.name, set.number, set.until)
+}
+
+/// Puts the rules where the makers of the agents look for what administrators say. A person can neither change them nor switch them off, except in Gemini CLI.
+fn join_for_everyone(from: &str, key: Option<String>) -> Result<String, String> {
+    let program = managed::program()?;
+    let place = Place::everyone();
+    let (mut pin, text) = wanted(&place, from, key)?;
+    let set = pin.take(&place, &text)?;
+    let (mut on, mut out) = (Vec::new(), follows("Everyone on this computer follows", &set));
+    let mut by_hand = String::new();
+    put(&managed::for_opencode(), &managed::plugin(&program, &place.set.to_string_lossy()))?;
+    for one in managed::entries(&program) {
+        let there = text_of(&one.path)?;
+        let name = one.path.display().to_string();
+        let is_ours = there.as_ref().is_none_or(|t| pin.wrote.get(&name) == Some(&sum(t)));
+        if !is_ours && !one.stands_in(there.as_deref().unwrap_or_default()) {
+            by_hand += &format!("\n{name} is there already, and gal changes nothing in it. Add this for {}:\n\n{}\n", one.agent.name(), one.text.trim_end());
+            continue;
+        }
+        if is_ours {
+            put(&one.path, &one.text)?;
+            pin.wrote.insert(name, sum(&one.text));
+            // After each file, so that all of them can be taken out again if one can't be written.
+            pin.write(&place)?;
+        }
+        on.push(one.agent);
+    }
+    out += &format!("They count in every project, in {}. Only an administrator can take them out: gal join --leave --everyone\n{by_hand}", names(&on));
+    if on.contains(&Agent::Gemini) {
+        out += "In Gemini CLI a person can still switch programs off. Your team's page shows it.\n";
+    }
+    if pin.from.is_none() {
+        out += "They came from a file, so gal can't look for new ones. Run this again when there are some.\n";
+    }
+    Ok(out + "Do they hold? gal try --company\n")
+}
+
+fn leave_for_everyone() -> Result<String, String> {
+    let place = Place::everyone();
+    let pin = Pin::read(&place)?.ok_or("no administrator gave this computer a company's rules")?;
+    let gone = |path: &Path| fs::remove_file(path).or_else(|e| if e.kind() == std::io::ErrorKind::NotFound { Ok(()) } else { Err(e) }).map_err(|e| format!("{} can't be taken away: {}. Run this as an administrator, with sudo", path.display(), e.kind()));
+    let mut left = String::new();
+    // The entries go first: an agent that asks for rules that are gone does nothing any more.
+    for one in managed::entries("gal") {
+        let Some(there) = text_of(&one.path)? else { continue };
+        if pin.wrote.get(&one.path.display().to_string()) == Some(&sum(&there)) {
+            gone(&one.path)?;
+        } else if there.contains(&managed::mark(one.agent)) {
+            left += &format!("{} was changed, so gal leaves it. Take the part with gal follow out of it, or {} refuses every action.\n", one.path.display(), one.agent.name());
+        }
+    }
+    [managed::for_opencode(), place.set, place.pin].iter().try_for_each(|f| gone(f))?;
+    Ok(format!("The company's rules are gone for everyone on this computer.\n{left}"))
+}
+
+fn join(home: &Path, from: &str, key: Option<String>) -> Result<String, String> {
+    let place = Place::own(home);
+    let (mut pin, text) = wanted(&place, from, key)?;
+    if Pin::read(&Place::everyone())?.is_some_and(|p| p.key == pin.key) {
+        return Err("an administrator gave this computer the rules of this company already, for everyone".into());
+    }
     // Everything that has to change is read before the first file is written.
     let agents = agents(home);
     let changes = agents.iter().map(|a| settings(home, *a, true)).collect::<Result<Vec<_>, _>>()?;
-    pin.from = Some(from.to_string()).filter(|f| is_address(f));
-    pin.looked = now();
-    let set = pin.take(home, &text)?;
+    let set = pin.take(&place, &text)?;
     changes.into_iter().try_for_each(|c| carry_out(home, c))?;
-    let mut out = format!("This computer follows the rules of {}: number {}, until {}.\n\n", set.name, set.number, set.until);
-    for item in &set.items {
-        out += &format!("  {}\n", apply::label(item));
-    }
-    let (on, off) = asked(home);
-    out += &format!("\nThey count in every project, in {}.\n", names(&on));
+    let mut out = follows("This computer follows", &set);
+    let (on, off) = asked();
+    out += &format!("They count in every project, in {}.\n", names(&on));
     if !off.is_empty() {
         out += &format!("Not in {}: somebody switched its programs off in its settings, with disableAllHooks, hooksConfig or features.hooks.\n", names(&off));
     }
@@ -391,12 +554,13 @@ fn join(home: &Path, from: &str, key: Option<String>) -> Result<String, String> 
     if pin.from.is_none() {
         out += "They came from a file, so gal can't look for new ones. Run this again when there are some.\n";
     }
-    Ok(out)
+    Ok(out + "Do they hold? gal try --company\n")
 }
 
 fn leave(home: &Path) -> Result<String, String> {
-    if Pin::read(home).is_ok_and(|p| p.is_none()) && !home.join(FILE).exists() {
-        return Err("this computer follows no company's rules".into());
+    if Pin::read(&Place::own(home)).is_ok_and(|p| p.is_none()) && !home.join(FILE).exists() {
+        let everyone = Place::everyone().pin.exists();
+        return Err(if everyone { "an administrator gave this computer its company's rules, and only an administrator can take them out: gal join --leave --everyone" } else { "this computer follows no company's rules" }.into());
     }
     let changes = Agent::ALL.iter().map(|a| settings(home, *a, false)).collect::<Result<Vec<_>, _>>()?;
     changes.into_iter().try_for_each(|c| carry_out(home, c))?;
@@ -409,9 +573,11 @@ fn leave(home: &Path) -> Result<String, String> {
 }
 
 /// The agents here that ask for the company's rules before each action, and those that don't.
-fn asked(home: &Path) -> (Vec<Agent>, Vec<Agent>) {
+pub fn asked() -> (Vec<Agent>, Vec<Agent>) {
+    let Ok(home) = &home() else { return Default::default() };
     let here = std::env::current_dir().unwrap_or_default();
-    let on: Vec<Agent> = Agent::ALL.into_iter().filter(|a| settings(home, *a, true).is_ok_and(|c| c.is_none()) && !managed::ignores(*a, &here).hooks).collect();
+    let at_home = |a: Agent| settings(home, a, true).is_ok_and(|c| c.is_none()) && !managed::ignores(a, &here).hooks;
+    let on: Vec<Agent> = Agent::ALL.into_iter().filter(|a| managed::asks(*a, &here) || at_home(*a)).collect();
     let off = agents(home).into_iter().filter(|a| !on.contains(a)).collect();
     (on, off)
 }
@@ -419,21 +585,29 @@ fn asked(home: &Path) -> (Vec<Agent>, Vec<Agent>) {
 /// What a team may know about these rules on this computer: whose they are, their number and last day, and what is wrong with them. None if it follows no company's.
 pub fn told(computer: &str) -> Option<Value> {
     let home = home().ok()?;
-    let pin = Pin::read(&home).map_or(Some(Pin::default()), |pin| pin)?;
-    let set = text_of(&home.join(FILE)).ok().flatten().and_then(|t| open(&t, &pin.key).ok());
+    let (place, pin) = [Place::everyone(), Place::own(&home)].into_iter().find_map(|place| match Pin::read(&place) {
+        Ok(pin) => Some((place, pin?)),
+        Err(_) => Some((place, Pin::default())),
+    })?;
+    // Your team sees which set it is, also when it doesn't count.
+    let (set, problem) = match counts() {
+        Ok(set) => (set, String::new()),
+        Err(why) => (place.read(&pin.key).ok(), why),
+    };
     let (name, number, until) = set.map(|s| (s.name, s.number, s.until)).unwrap_or_default();
-    let (on, off) = asked(&home);
+    let (on, off) = asked();
     let names = |all: &[Agent]| all.iter().map(|a| a.name()).collect::<Vec<_>>();
-    Some(json!({ "schema": 1, "computer": computer, "name": name, "number": number, "until": until, "problem": here().err().unwrap_or_default(), "agents": names(&on), "without": names(&off) }))
+    Some(json!({ "schema": 1, "computer": computer, "name": name, "number": number, "until": until, "problem": problem, "agents": names(&on), "without": names(&off) }))
 }
 
-fn status(home: &Path) -> Result<String, String> {
-    if Pin::read(home)?.is_none() {
-        return Ok("This computer follows no company's rules. Take some: gal join ADDRESS --key KEY\n".into());
-    }
-    let set = here().map_err(|why| format!("no action goes through by itself here, because {why}. Take the new rules: gal join ADDRESS"))?;
-    let (on, off) = asked(home);
+fn status() -> Result<String, String> {
+    let set = counts().map_err(|why| format!("no action goes through by itself here, because {why}. Take the new rules: gal join ADDRESS"))?;
+    let Some(set) = set else { return Ok("This computer follows no company's rules. Take some: gal join ADDRESS --key KEY\n".into()) };
+    let (on, off) = asked();
     let mut out = format!("This computer follows the rules of {}: number {}, until {}, in {}.\n", set.name, set.number, set.until, names(&on));
+    if Place::everyone().pin.exists() {
+        out += "An administrator gave them to everyone on this computer.\n";
+    }
     if !off.is_empty() {
         out += &format!("Not in {}. Run gal join ADDRESS again. It says so if somebody switched its programs off.\n", names(&off));
     }
@@ -451,8 +625,12 @@ fn names(agents: &[Agent]) -> String {
 
 /// The agents that a person has on this computer: those that keep something in the home folder.
 fn agents(home: &Path) -> Vec<Agent> {
-    let folder = |a: &Agent| if *a == Agent::OpenCode { ".config/opencode" } else { a.files().1.split('/').next().unwrap_or_default() };
-    Agent::ALL.into_iter().filter(|a| home.join(folder(a)).is_dir()).collect()
+    Agent::ALL.into_iter().filter(|a| home.join(folder(*a)).is_dir()).collect()
+}
+
+/// Where an agent keeps something in the home folder.
+pub fn folder(agent: Agent) -> &'static str {
+    if agent == Agent::OpenCode { ".config/opencode" } else { agent.files().1.split('/').next().unwrap_or_default() }
 }
 
 /// A file of the home folder with its new text, or without one if it goes.
@@ -463,7 +641,7 @@ fn settings(home: &Path, agent: Agent, on: bool) -> Result<Change, String> {
     if agent != Agent::OpenCode {
         return apply::at_home(home, agent, on);
     }
-    let new = on.then(|| PLUGIN_TEXT.replace("\"opencode\"]", "\"opencode\", \"company\"]").replace("Written by gal apply", "Written by gal join").replace(form::FILE, &format!("~/{FILE}")));
+    let new = on.then(|| managed::plugin("gal", &format!("~/{FILE}")));
     Ok(Some((OURS_IN_OPENCODE.into(), new.clone())).filter(|_| !text_of(&home.join(OURS_IN_OPENCODE)).is_ok_and(|was| was == new)))
 }
 

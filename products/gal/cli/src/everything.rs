@@ -8,7 +8,7 @@ use crate::follow::{effect_of, histories};
 use crate::form::{self, Event};
 use crate::record::sum;
 use crate::servers::no_key;
-use crate::guide;
+use crate::{agent, guide};
 use regex::Regex;
 use serde_json::{json, Map, Value};
 use std::fs;
@@ -101,7 +101,7 @@ fn controls(root: &Path, file: &str, settings: &Value) -> String {
             for hook in group["hooks"].as_array().into_iter().flatten() {
                 let program = hook["command"].as_str().or(hook["prompt"].as_str()).or(hook["url"].as_str()).unwrap_or("a program");
                 // gal's own part says nothing that isn't in its file.
-                if program.starts_with("gal follow ") {
+                if agent::is_ours(program) {
                     continue;
                 }
                 match moment.as_str() {

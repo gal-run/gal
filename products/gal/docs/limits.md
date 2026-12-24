@@ -13,7 +13,7 @@
 - **`gal check` sees files, and not how they came about.** What an agent read, ran or sent isn't in a change.
 - **Whether an agent asks is seen from this computer only.** `gal scan` and `gal send` find work without asking in the lists that Claude Code and Codex keep of their sessions. If an agent was told to keep none, if somebody deletes them, or if nobody runs `gal` there any more, nobody sees it. After some days your team's page then says "not known", and not "yes".
 - **An owner is a name in a file.** `gal` doesn't check that this person decided it. Whoever reviews a change of `.agents/rules.gal` does.
-- **`gal try` knows the project's rules, and not those of a company.** What `gal join` puts into an agent we tested with the four agents ourselves.
+- **A company's rules don't reach an agent's sandbox.** They come with a program, so a script still opens a file that they close. `gal try --company` shows where.
 - **Codex sometimes doesn't start when a rule closes a pattern such as `*.pem`.** Its own sandbox then says `failed to enumerate unreadable glob paths`. We saw it once in 18 runs of the same test, with Codex 0.179.0. Starting it again helps.
 - **`gal join` writes into the home folder.** If you told an agent to keep its settings elsewhere, with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, it doesn't see them.
 - **`gal scan` starts nothing.** It knows the agents' documentation of 14 December 2026, and what we saw in Claude Code 2.1.357, Codex 0.179.0, Gemini CLI 0.74.1 and OpenCode 1.19.6. Agents change every week.

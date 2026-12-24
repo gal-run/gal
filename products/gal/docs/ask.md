@@ -32,7 +32,7 @@ In a session of 40 requests, Claude Code with the same small model read 9.1 time
 
 ### What stays out
 
-It leaves out files whose name starts with a dot, files outside the project, and every file that a rule may refuse: yours in `.agents/rules.gal` and Claude Code's own `Read` rules. If a hook of yours checks what is read, no file is put in, because the hook would never see it. (gal doesn't see the hooks of plugins.) If the agent needs more, it looks for it with its tools: Read, Edit, Write and Bash. A tool that your rules always refuse isn't offered.
+It leaves out files whose name starts with a dot, files outside the project, and every file that a rule may refuse: yours in `.agents/rules.gal`, [your company's](company.md) and Claude Code's own `Read` rules. If a hook of yours checks what is read, no file is put in, because the hook would never see it. The same goes for options behind `--` that gal doesn't know. (It doesn't see the hooks of plugins.) If the agent needs more, it looks for it with its tools: Read, Edit, Write and Bash. A tool that your rules always refuse isn't offered.
 
 `--show` prints all of it. If the second part is long, give its rules a place: a rule with a place is sent only when it is needed.
 

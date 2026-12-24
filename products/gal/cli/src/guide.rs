@@ -87,7 +87,7 @@ fn guarded(settings: &Value) -> bool {
     settings["hooks"]["PreToolUse"].as_array().into_iter().flatten().any(|group| {
         let tools = group["matcher"].as_str().unwrap_or_default();
         let reads = matches!(tools, "" | "*") || regex::Regex::new(&format!("^(?:{tools})$")).map_or(true, |r| r.is_match("Read"));
-        reads && group["hooks"].as_array().into_iter().flatten().any(|h| !h["command"].as_str().unwrap_or_default().starts_with("gal follow "))
+        reads && group["hooks"].as_array().into_iter().flatten().any(|h| !agent::is_ours(h["command"].as_str().unwrap_or_default()))
     })
 }
 

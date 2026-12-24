@@ -13,11 +13,14 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **At the end, an agent also hears what holds already**, beside everything that is still wrong.
 - **`gal scan` and your team's page say when an agent works without asking `gal`**, for example because somebody took it out of the agent's settings ([how](docs/send.md#does-the-agent-ask-at-all)). What that agent was seen to follow then isn't known any more. It rests on the paper on governance, Theorems 2, 3 and 5.
 - **`gal ask` asks only when there is something new to hear.** The agent answers with all steps at once and is asked again when one of them goes wrong. If you name no file, the parts of your project that you are likely to mean go along ([how](docs/ask.md#when-it-asks-again)). It rests on parts 8 to 10 of question 031.
+- **`gal join --everyone`**: an administrator gives a company's rules to everyone on a computer, in the place that each agent's maker has for that ([how](docs/company.md#for-everyone-on-a-computer)). It rests on question 014.
+- **`gal try --company`** breaks the rules of a company on purpose too, also those about the home folder.
 - **`gal send --keep`** keeps your team's page up to date while your agents work.
 - **`gal suggest --from`** reads the decisions of [your risk register](docs/register.md) and turns them into rules that keep their number, owner and last day. A new service, the **compliance API**, says for each number whether it holds, as assessment results in OSCAL, and can bring that to CISO Assistant. It rests on the paper on governance, chapters 13 to 16.
 
 ### Fixed
 
+- **`gal ask` puts no file into its question that a company's rule closes.** Before, it looked only at the rules of the project and at Claude Code's own. If the company's rules don't count any more, or if you give Claude Code options of your own that could close a file, no file goes along.
 - **Rules about the end also hold where git leaves the project out**, for example in a home folder that is itself kept in git. Before, `gal` found no file there and let everything pass.
 
 ## [0.3.2](https://github.com/gal-run/gal/releases/tag/v0.3.2) - 2026-12-24

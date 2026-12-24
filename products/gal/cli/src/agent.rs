@@ -21,6 +21,11 @@ pub const OPENCODE: &str = ".opencode/opencode.json";
 pub const PLUGIN: &str = ".opencode/plugins/gal.js";
 pub const PLUGIN_TEXT: &str = include_str!("opencode.js");
 
+/// Whether an agent asks `gal follow` with this command, also where an administrator wrote down which gal it is.
+pub fn is_ours(command: &str) -> bool {
+    command.split_once(" follow ").is_some_and(|(program, _)| program.trim_matches('\'').rsplit(['/', '\\']).next() == Some("gal"))
+}
+
 /// So many seconds an agent waits for gal at the end.
 pub const WAITS: u64 = 600;
 
