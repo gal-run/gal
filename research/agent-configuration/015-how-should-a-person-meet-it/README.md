@@ -8,7 +8,7 @@
 same report, in the same words.
 
 **Changed on the same day.** The founder decided that whether a rule holds belongs to a product of its own. So `gal` now asks only the first question, and `gal lock` and `gal try` are
-not part of it. What this study measured about them stands, and their code is in commit `c0876d0`. [The library behind them](../../../products/enforcement/README.md) waits.
+not part of it. What this study measured about them stands, and their code is in commit `c0876d0`. [The library behind them](https://github.com/gal-run/gal/tree/v0.3.0/products/enforcement) is in version 0.3.0. On 24 December `gal try` came back into GAL.
 
 Testing the answers with the real agents was worth it. The scan, which reads documentation, was wrong in 6 of 30 cases. Without the test we would have shipped those six.
 

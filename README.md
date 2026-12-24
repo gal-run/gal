@@ -61,8 +61,7 @@ internally: one tree, one history, every project a folder.
 
 | Project | What it is | Status |
 |---|---|---|
-| [GAL](products/gal/) | Shows whether what you wrote for your coding agents arrives at them, and what to do when it doesn't: the `gal` command (Rust), a service (Go) and a web app | runs on your machine; not deployed |
-| [Enforcement](products/enforcement/) | A library that holds a rule against Claude Code and Codex, whatever the model decides (Rust) | waits |
+| [GAL](products/gal/) | You write a rule for your coding agents once. It arrives at each of them, you see whether it holds, and your team sees who decided: the `gal` command (Rust), five small services (Go) and a web app | runs on your computer or your own server |
 
 ## Conventions
 
