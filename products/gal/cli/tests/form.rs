@@ -10,7 +10,7 @@ fn cases() -> Value {
 
 fn item(v: &Value) -> Item {
     let part = |k: &str| v.get(k).and_then(Value::as_object).cloned();
-    Item { when: part("when").unwrap_or_else(Map::new), on: part("on"), then: part("then").unwrap(), owner: None, until: None }
+    Item { when: part("when").unwrap_or_else(Map::new), on: part("on"), then: part("then").unwrap(), owner: None, until: None, r#ref: None }
 }
 
 fn event(v: &Value) -> Event {

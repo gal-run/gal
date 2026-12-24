@@ -68,7 +68,7 @@ enum Way {
 /// Who can change these files can change every rule. Codex's sandbox guards them. Claude Code's own rules do it for its file tools, and `gal follow` for the rest.
 pub fn guards() -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    OWN.iter().map(move |path| Item { when: Map::new(), on: Some(map(json!({ "effect": "write", "target": path.replace("/**", "/*") }))), then: map(json!({ "decide": "ask" })), owner: None, until: None })
+    OWN.iter().map(move |path| Item { when: Map::new(), on: Some(map(json!({ "effect": "write", "target": path.replace("/**", "/*") }))), then: map(json!({ "decide": "ask" })), owner: None, until: None, r#ref: None })
 }
 
 /// The way for one item, with what is only half true about it, or why there is none.
@@ -892,7 +892,10 @@ fn apply(folder: &Path, asked: &[Agent], dry: bool) -> Result<String, Wrong> {
         }
         if plans.iter().all(|p| p.wrote == Wrote::default()) && text.is_empty() {
             let _ = fs::remove_file(root.join(RECORD));
-        } else if new != record {
+        } else if new == record {
+            // Its time says since when the agents have the rules (`watch`).
+            let _ = fs::File::options().append(true).open(root.join(RECORD)).and_then(|f| f.set_modified(std::time::SystemTime::now()));
+        } else {
             write(&all[all.len() - 1], &(serde_json::to_string_pretty(&new).map_err(|e| e.to_string())? + "\n")).map_err(|e| Wrong { why: format!("{RECORD} can't be written: {}", e.kind()), half })?;
         }
     }

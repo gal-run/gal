@@ -3,9 +3,13 @@
 //
 // A rule counts as holding only if a try saw it hold, not longer ago than the register allows, and with the rules as they are now (Theorems 3 and
 // 4 of the paper on governance). That a file is in its place says nothing about it (Theorem 5), so only tries come in. A report that is missing counts as not known.
+//
+// A guard that is switched off can't say so (Theorem 2). So a report also has when each agent last asked gal, and when it worked without asking, which gal reads
+// from the agent's own list. What an agent that doesn't ask was seen to follow isn't known any more.
 package main
 
 import (
+	"cmp"
 	"encoding/json"
 	"errors"
 	"fmt"
@@ -31,6 +35,18 @@ type Proof struct {
 	Tried  string    `json:"tried"`
 	Agents []Tried   `json:"agents"`
 	Rows   []api.Row `json:"rows"`
+	Watch  []Watched `json:"watch,omitempty"`
+}
+
+// Watched is when an agent last asked gal, was refused something, and worked without asking, in seconds since 1970.
+type Watched struct {
+	ID    string `json:"id"`
+	Name  string `json:"name"`
+	Asked *int64 `json:"asked"`
+	// Refusals is how often gal refused something in the last days, and Refused when it last did.
+	Refused  *int64 `json:"refused"`
+	Refusals int    `json:"refusals"`
+	Alone    *int64 `json:"alone"`
 }
 
 // Tried is an agent, and when it was tried, in seconds since 1970.
@@ -56,9 +72,27 @@ func (p Proof) check(now time.Time) error {
 		}
 		agents = append(agents, api.AgentName{ID: a.ID, Name: a.Name})
 	}
-	texts, err := api.CheckRows(agents, p.Rows)
-	if err != nil {
-		return err
+	var texts []string
+	// Before the first try there is nothing about the rules yet, but the agents may have asked.
+	if len(p.Watch) == 0 || len(agents) > 0 || len(p.Rows) > 0 {
+		var err error
+		if texts, err = api.CheckRows(agents, p.Rows); err != nil {
+			return err
+		}
+	}
+	if len(p.Watch) > 50 {
+		return errors.New("a report has at most 50 agents")
+	}
+	for _, w := range p.Watch {
+		for _, at := range []*int64{w.Asked, w.Refused, w.Alone} {
+			if at != nil && (*at <= 0 || *at > now.Add(time.Hour).Unix()) {
+				return errors.New("a time isn't in the future")
+			}
+		}
+		if w.Refusals < 0 {
+			return errors.New("a number of refusals isn't below 0")
+		}
+		texts = append(texts, w.ID, w.Name)
 	}
 	return api.Short(append(texts, p.Project, p.Computer, p.Rules, p.Tried)...)
 }
@@ -86,14 +120,28 @@ type Rule struct {
 	States []State `json:"states"`
 }
 
+// Guard says whether an agent on one computer asks gal before it does something: yes, no or not known.
+type Guard struct {
+	Computer string `json:"computer"`
+	Agent    string `json:"agent"`
+	Asks     string `json:"asks"`
+	Why      string `json:"why,omitempty"`
+	// The times are missing where it never did.
+	AskedAt   *time.Time `json:"asked_at,omitempty"`
+	RefusedAt *time.Time `json:"refused_at,omitempty"`
+	Refusals  int        `json:"refusals"`
+	SentAt    time.Time  `json:"sent_at"`
+}
+
 // Project is what the register says about one project.
 type Project struct {
 	ID     string    `json:"id"`
 	Name   string    `json:"name"`
 	SentAt time.Time `json:"sent_at"`
 	// Days is how long a try counts.
-	Days  int    `json:"days"`
-	Rules []Rule `json:"rules"`
+	Days   int     `json:"days"`
+	Rules  []Rule  `json:"rules"`
+	Guards []Guard `json:"guards"`
 }
 
 // Line is a project in the list.
@@ -105,6 +153,36 @@ type Line struct {
 	Holds     int       `json:"holds"`
 	Open      int       `json:"open"`
 	Unknown   int       `json:"unknown"`
+	// Quiet is how many agents worked without asking gal.
+	Quiet int `json:"quiet"`
+}
+
+func ago(now, then time.Time) int {
+	return int(now.Sub(then).Hours() / 24)
+}
+
+func moment(at *int64) *time.Time {
+	if at == nil {
+		return nil
+	}
+	t := time.Unix(*at, 0).UTC()
+	return &t
+}
+
+// guard says what one computer's report is worth now about one agent.
+func guard(k kept, w Watched, days int, now time.Time) Guard {
+	g := Guard{k.Proof.Computer, w.Name, "yes", "", moment(w.Asked), moment(w.Refused), w.Refusals, k.SentAt}
+	switch {
+	case ago(now, k.SentAt) >= days:
+		g.Asks, g.Why = unknown, fmt.Sprintf("last heard of %d days ago", ago(now, k.SentAt))
+	case w.Alone != nil:
+		g.Asks, g.Why = "no", "it worked without asking on "+moment(w.Alone).Format("2 January at 15:04 UTC")
+	case w.Asked == nil:
+		g.Asks, g.Why = unknown, "it hasn't asked yet"
+	case ago(now, *g.AskedAt) >= days:
+		g.Asks, g.Why = unknown, fmt.Sprintf("last asked %d days ago", ago(now, *g.AskedAt))
+	}
+	return g
 }
 
 // judge says what one computer's report is worth now, for one rule in one agent. current is the sum of the newest rules that were heard of.
@@ -112,7 +190,10 @@ func judge(p Proof, agent Tried, rule, current string, days int, now time.Time) 
 	if p.Tried != current || p.Rules != current {
 		return unknown, "the rules have changed since it was tried"
 	}
-	if old := int(now.Sub(time.Unix(agent.At, 0)).Hours() / 24); old >= days {
+	if slices.ContainsFunc(p.Watch, func(w Watched) bool { return w.ID == agent.ID && w.Alone != nil }) {
+		return unknown, "it worked without asking gal"
+	}
+	if old := ago(now, time.Unix(agent.At, 0)); old >= days {
 		return unknown, fmt.Sprintf("last tried %d days ago", old)
 	}
 	i := slices.IndexFunc(p.Rows, func(r api.Row) bool { return r.Name == rule })
@@ -127,7 +208,12 @@ func judge(p Proof, agent Tried, rule, current string, days int, now time.Time) 
 func register(id string, all []kept, days int, now time.Time) Project {
 	// The newest report says which rules are the valid ones.
 	slices.SortStableFunc(all, func(a, b kept) int { return b.SentAt.Compare(a.SentAt) })
-	out := Project{ID: id, Name: all[0].Proof.Project, SentAt: all[0].SentAt, Days: days, Rules: []Rule{}}
+	out := Project{ID: id, Name: all[0].Proof.Project, SentAt: all[0].SentAt, Days: days, Rules: []Rule{}, Guards: []Guard{}}
+	for _, k := range all {
+		for _, w := range k.Proof.Watch {
+			out.Guards = append(out.Guards, guard(k, w, days, now))
+		}
+	}
 	current := all[0].Proof.Rules
 	var names []string
 	for _, k := range all {
@@ -216,6 +302,11 @@ func (s service) list(w http.ResponseWriter, _ *http.Request) {
 		}
 		p := register(f.Name(), all, s.days, s.now())
 		line := Line{ID: p.ID, Name: p.Name, SentAt: p.SentAt, Computers: len(all)}
+		for _, g := range p.Guards {
+			if g.Asks == "no" {
+				line.Quiet++
+			}
+		}
 		for _, rule := range p.Rules {
 			for _, state := range rule.States {
 				switch state.State {
@@ -232,10 +323,7 @@ func (s service) list(w http.ResponseWriter, _ *http.Request) {
 	}
 	// What needs somebody comes first.
 	slices.SortStableFunc(lines, func(a, b Line) int {
-		if a.Open != b.Open {
-			return b.Open - a.Open
-		}
-		return b.Unknown - a.Unknown
+		return cmp.Or(b.Quiet-a.Quiet, b.Open-a.Open, b.Unknown-a.Unknown)
 	})
 	api.Send(w, http.StatusOK, lines)
 }

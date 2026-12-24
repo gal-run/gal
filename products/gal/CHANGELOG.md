@@ -11,6 +11,9 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **`gal check`** asks the same rules about a change, before it is merged, whoever made it ([how](docs/check.md)). It rests on the paper on enforcement, Theorem 4.
 - **`judge`**: another agent looks at the work, for what no pattern can say ([the format](docs/format.md#when-no-pattern-can-say-it)). It can only refuse more. It rests on the paper on enforcement, Theorems 16 to 18.
 - **At the end, an agent also hears what holds already**, beside everything that is still wrong.
+- **`gal scan` and your team's page say when an agent works without asking `gal`**, for example because somebody took it out of the agent's settings ([how](docs/send.md#does-the-agent-ask-at-all)). What that agent was seen to follow then isn't known any more. It rests on the paper on governance, Theorems 2, 3 and 5.
+- **`gal send --keep`** keeps your team's page up to date while your agents work.
+- **`gal suggest --from`** reads the decisions of [your risk register](docs/register.md) and turns them into rules that keep their number, owner and last day. A new service, the **compliance API**, says for each number whether it holds, as assessment results in OSCAL, and can bring that to CISO Assistant. It rests on the paper on governance, chapters 13 to 16.
 
 ## [0.3.2](https://github.com/gal-run/gal/releases/tag/v0.3.2) - 2026-12-24
 

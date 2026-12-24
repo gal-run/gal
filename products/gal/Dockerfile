@@ -9,7 +9,7 @@ RUN cd products/gal/cli && cargo build --release --locked
 FROM golang:1.26-trixie@sha256:b2c8c53becd3d01a624909c470eb30447fd04bbdd6785b24dfc6ec9842f73045 AS services
 WORKDIR /src
 COPY products/gal/services .
-RUN mkdir /out /data && CGO_ENABLED=0 go build -trimpath -ldflags=-s -o /out/ ./accounts-api ./configurations-api ./enforcements-api ./governance-api ./repositories-api
+RUN mkdir /out /data && CGO_ENABLED=0 go build -trimpath -ldflags=-s -o /out/ ./accounts-api ./compliance-api ./configurations-api ./enforcements-api ./governance-api ./repositories-api
 
 FROM node:24-trixie-slim@sha256:fc3d17e5f2086c620cceb5410af6a7b1e44e6e3079865fbd991101784c896fe6 AS web
 WORKDIR /src/web

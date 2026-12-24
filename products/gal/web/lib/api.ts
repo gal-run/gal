@@ -1,6 +1,6 @@
 import { accounts, ask, signIn } from './account'
 
-// The three services (../services), read on the server: the browser never calls them and never sees the token.
+// The services (../services), read on the server: the browser never calls them and never sees the token.
 
 export interface AgentFile { path: string; half: 'guidance' | 'controls'; base: 'project' | 'home' }
 /** What the documentation says the agent does with an item written for another agent (question 004). detail: which files, and under which limit. */
@@ -25,11 +25,13 @@ export interface Computer { id: string; sent_at: string; computer: string; name:
 /** What the enforcements API says: whether each rule was seen to hold. */
 export type State = 'holds' | 'partly' | "doesn't hold" | 'not known'
 export interface Held { computer: string; agent: string; state: State; why?: string; tried_at: string }
-export interface Proofs { days: number; rules: { name: string; states: Held[] }[] }
-export interface ProofLine { id: string; holds: number; open: number; unknown: number }
+/** Does an agent on one computer ask gal before it does something? A service that is older than this app doesn't say. */
+export interface Guard { computer: string; agent: string; asks: 'yes' | 'no' | 'not known'; why?: string; asked_at?: string; refused_at?: string; refusals: number; sent_at: string }
+export interface Proofs { days: number; rules: { name: string; states: Held[] }[]; guards?: Guard[] }
+export interface ProofLine { id: string; holds: number; open: number; unknown: number; quiet?: number }
 
 /** What the governance API says: who decided, until when, and what changed. */
-export interface Decision { rule: string; verdict: 'deny' | 'ask' | 'allow' | 'program'; owner?: string; until?: string }
+export interface Decision { rule: string; verdict: 'deny' | 'ask' | 'allow' | 'program'; owner?: string; until?: string; ref?: string }
 export interface Standing extends Decision { state: 'in force' | 'ends soon' | 'ended' | 'no owner'; today: Decision['verdict'] }
 export interface Change { at: string; from: string; rule: string; before: Decision | null; after: Decision | null; looser: boolean }
 export interface Decisions { name: string; decisions: Standing[]; record: Change[]; sealed: boolean }
@@ -38,14 +40,14 @@ export interface Repositories { connect: string; connected: boolean; account: st
 
 export interface DecisionLine { id: string; name: string; no_owner: number; ended: number; ends_soon: number }
 
-const SERVICES = { configurations: ['GAL_API_URL', 8411], enforcements: ['GAL_ENFORCEMENTS_URL', 8412], governance: ['GAL_GOVERNANCE_URL', 8413] } as const
+const SERVICES = { configurations: ['GAL_API_URL', 8411], enforcements: ['GAL_ENFORCEMENTS_URL', 8412], governance: ['GAL_GOVERNANCE_URL', 8413], compliance: ['GAL_COMPLIANCE_URL', 8416] } as const
 type Service = keyof typeof SERVICES
 
 /** What the service answers, 'missing' when it has no such thing, or null when it doesn't answer. */
 async function read<T>(path: string, of: Service = 'configurations'): Promise<T | 'missing' | null> {
   if (accounts()) return signedIn(path)
   const [variable, port] = SERVICES[of]
-  // One address in GAL_API_URL serves all three, when something there leads each path to its service.
+  // One address in GAL_API_URL serves all of them, when something there leads each path to its service.
   const base = process.env[variable] ?? process.env.GAL_API_URL ?? `http://127.0.0.1:${port}`
   const token = process.env.GAL_TOKEN
   try {
@@ -76,9 +78,12 @@ export const getComputers = async () => list(await read<Computer[]>('/v1/compute
 export const getProofs = (id: string) => read<Proofs>(`/v1/proofs/${encodeURIComponent(id)}`, 'enforcements')
 export const getProofLines = async () => list(await read<ProofLine[]>('/v1/proofs', 'enforcements'))
 export const getDecisions = (id: string) => read<Decisions>(`/v1/decisions/${encodeURIComponent(id)}`, 'governance')
+/** What holds of the decisions that carry the number of a register, as assessment results of OSCAL. */
+export const getEvidence = (id: string) => read<object>(`/v1/evidence/${encodeURIComponent(id)}`, 'compliance')
 export const getDecisionLines = async () => list(await read<DecisionLine[]>('/v1/decisions', 'governance'))
 
 /** What was found at GitHub. Only a team can have connected something, so without a sign-in there is nothing to ask for. */
 export const getRepositories = async () => (accounts() ? list(await signedIn<Repositories>('/v1/repositories')) : null)
 
+export const time = (iso: string) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit', timeZone: 'UTC' })
 export const day = (iso: string) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' })

@@ -6,6 +6,7 @@
 //! - [`apply`], [`follow`], [`record`]: `gal apply` gives the agents what that file says, each in its own way.
 //! - [`suggest`]: `gal suggest` turns lines that people wrote into rules that hold (question E007).
 //! - [`ask`]: `gal ask` works out the question for one request, and an agent carries it out (question 031).
+//! - [`watch`]: whether gal was asked whenever an agent worked here.
 //! - [`check`]: `gal check` asks the same rules about a change, where it is merged.
 //! - [`send`]: `gal send` shows the report to a team.
 
@@ -29,6 +30,7 @@ pub mod portable;
 pub mod reach;
 pub mod recognize;
 pub mod record;
+pub mod register;
 pub mod registry;
 pub mod report;
 pub mod scan;
@@ -43,3 +45,4 @@ pub mod suggest;
 pub mod table;
 pub mod trial;
 pub mod walk;
+pub mod watch;

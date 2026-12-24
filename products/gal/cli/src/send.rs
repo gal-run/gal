@@ -3,29 +3,32 @@
 
 use crate::scan::project;
 use crate::walk::{walk, Limits};
-use crate::{apply, company, follow, form, record, report, trial};
+use crate::{apply, company, follow, form, record, report, trial, watch};
 use serde_json::{json, Value};
+use std::io::Write;
 use std::path::{Path, PathBuf};
-use std::process::Command;
-use std::time::Duration;
+use std::process::{Command, Stdio};
+use std::time::{Duration, SystemTime};
 
-const USAGE: &str = "usage: gal send [FOLDER] [--to ADDRESS] [--show]
+const USAGE: &str = "usage: gal send [FOLDER] [--to ADDRESS] [--show | --keep | --stop]
 
 Sends to your team's services, so that the web app can show it: the report of gal scan, who
-decided each rule and until when, and what the last gal try saw. Those are names, answers,
-owners, dates, your rules as gal try names them, and what this computer calls itself. If it
-follows the rules of a company, their number and last day go too. No other text of a file is
-sent.
+decided each rule and until when, what the last gal try saw, and when each agent last asked gal,
+was refused something, or worked without asking. Those are names, answers, owners, dates, times,
+your rules as gal try names them, and what this computer calls itself. If it follows the rules of
+a company, their number and last day go too. No other text of a file is sent.
 
   --to ADDRESS  one address for all three services. Without it GAL_URL names one for all,
                 GAL_GOVERNANCE_URL and GAL_ENFORCEMENTS_URL name those two on their own, and
                 otherwise the services on this computer are meant: ports 8411, 8413 and 8412.
   --show        print what it would send, one JSON object to a line, and send nothing
+  --keep        send it now, and again while your agents work here, every ten minutes at most
+  --stop        stop that
 
 A service that asks for a token takes it from GAL_TOKEN.";
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut to, mut show) = (None, None, false);
+    let (mut folder, mut to, mut show, mut keep, mut stop, mut again) = (None, None, false, false, false, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -35,6 +38,10 @@ pub fn run(args: Vec<String>) -> i32 {
             }
             "--to" => to = args.next(),
             "--show" => show = true,
+            "--keep" => keep = true,
+            "--stop" => stop = true,
+            // `again` starts it this way.
+            "--again" => again = true,
             other if other.starts_with('-') || folder.is_some() => {
                 eprintln!("gal send: {other} isn't expected here\n{USAGE}");
                 return 2;
@@ -42,14 +49,95 @@ pub fn run(args: Vec<String>) -> i32 {
             _ => folder = Some(PathBuf::from(arg)),
         }
     }
+    let folder: PathBuf = folder.unwrap_or_else(|| ".".into());
+    if u8::from(show) + u8::from(keep) + u8::from(stop) > 1 {
+        eprintln!("gal send: --show, --keep and --stop don't go together");
+        return 2;
+    }
+    // The agents name the project's folder in full, so this does too.
+    let note = std::env::current_dir().ok().and_then(|here| kept(&follow::real(&here.join(&folder))));
+    if keep || stop {
+        let done = note.clone().ok_or("there is no home folder to keep this in".into()).and_then(|file| if keep { remember(&file, to.as_deref()) } else { forget(&file) });
+        if let Err(why) = done.and_then(|text| say(text)) {
+            eprintln!("gal send: {why}.");
+            return 1;
+        }
+        if stop {
+            return 0;
+        }
+    }
     let mut missing = Vec::new();
-    if let Err(why) = send(&folder.unwrap_or_else(|| ".".into()), to.as_deref(), show, &mut missing) {
+    if let Err(why) = send(&folder, to.as_deref(), show, &mut missing) {
         missing.push(why);
+    }
+    if let Some(file) = note.filter(|_| keep || again).map(|f| f.with_extension("problem")) {
+        let _ = if missing.is_empty() { std::fs::remove_file(file) } else { std::fs::write(file, missing.join("; ")) };
     }
     for why in &missing {
         eprintln!("gal send: {why}.");
     }
     i32::from(!missing.is_empty())
+}
+
+/// What the sending needs, and nothing else of the environment.
+const NEEDS: [&str; 5] = ["GAL_URL", "GAL_GOVERNANCE_URL", "GAL_ENFORCEMENTS_URL", "GAL_TOKEN", "GAL_COMPUTER"];
+/// So long after the last time it is sent again.
+const PAUSE: Duration = Duration::from_secs(600);
+
+/// Where it stands that a project's reports go out by themselves. It can hold a key, so it lies outside the project, and only this person can read it.
+fn kept(root: &Path) -> Option<PathBuf> {
+    Some(follow::histories()?.with_file_name("keep").join(record::sum(&root.to_string_lossy())))
+}
+
+fn remember(file: &Path, to: Option<&str>) -> Result<&'static str, String> {
+    let set: Vec<(&str, String)> = NEEDS.iter().filter_map(|n| Some((*n, std::env::var(n).ok().filter(|v| !v.is_empty())?))).collect();
+    let wrong = |e: std::io::Error| format!("{}: {}", file.display(), e.kind());
+    std::fs::create_dir_all(file.parent().unwrap_or(Path::new("."))).map_err(wrong)?;
+    // A new file each time, so that nobody who had the old one open sees the key.
+    let new = file.with_extension("new");
+    let _ = std::fs::remove_file(&new);
+    let mut open = std::fs::OpenOptions::new();
+    open.write(true).create_new(true);
+    #[cfg(unix)]
+    std::os::unix::fs::OpenOptionsExt::mode(&mut open, 0o600);
+    open.open(&new).and_then(|mut f| f.write_all(json!({ "to": to, "set": set }).to_string().as_bytes())).and_then(|()| std::fs::rename(&new, file)).map_err(wrong)?;
+    Ok("From now on this goes out by itself while your agents work here, every ten minutes at most. To end it: gal send --stop\n")
+}
+
+fn forget(file: &Path) -> Result<&'static str, String> {
+    let _ = std::fs::remove_file(file.with_extension("problem"));
+    match std::fs::remove_file(file) {
+        Ok(()) => Ok("Nothing goes out by itself any more."),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok("Nothing went out by itself."),
+        Err(e) => Err(format!("{}: {}", file.display(), e.kind())),
+    }
+}
+
+/// Sends the reports of this project again, if a person asked for that and the last time is long enough ago. The agent doesn't wait for it.
+pub fn again(root: &Path) {
+    let Some(file) = kept(root).filter(|f| f.metadata().and_then(|m| m.modified()).is_ok_and(|t| t.elapsed().is_ok_and(|ago| ago > PAUSE))) else { return };
+    let Some(all) = std::fs::read_to_string(&file).ok().and_then(|t| serde_json::from_str::<Value>(&t).ok()) else { return };
+    // Whoever comes next sees the new time, and doesn't start another one.
+    if std::fs::File::options().append(true).open(&file).and_then(|f| f.set_modified(SystemTime::now())).is_err() {
+        return;
+    }
+    let Ok(gal) = std::env::current_exe() else { return };
+    let mut to = Command::new(gal);
+    to.args(["send", "--again"]).args(all["to"].as_str().iter().flat_map(|a| ["--to", a])).arg(root);
+    for name in NEEDS {
+        to.env_remove(name);
+    }
+    to.envs(all["set"].as_array().into_iter().flatten().filter_map(|one| Some((one[0].as_str()?, one[1].as_str()?))));
+    to.stdin(Stdio::null()).stdout(Stdio::null()).stderr(Stdio::null());
+    // Of its own, so that it can finish when the agent ends.
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(&mut to, 0);
+    let _ = to.spawn();
+}
+
+/// Why the last report that should have gone out by itself didn't arrive.
+pub fn problem(root: &Path) -> Option<String> {
+    std::fs::read_to_string(kept(root).filter(|f| f.exists())?.with_extension("problem")).ok()
 }
 
 /// Sends what there is. What one service doesn't take doesn't hold back what goes to the others.
@@ -89,17 +177,32 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
     // Named by what it is about, without the answer: a refusal that becomes a question is one change of one rule.
     let about = |item| apply::label(item).split_once([' ', ',']).map_or("everything".into(), |(_, about)| about.trim_start().to_string());
     let rules = apply::unique(decided.iter().map(|(item, _)| about(item)));
-    let decisions: Vec<Value> = decided.iter().zip(rules).map(|((item, verdict), rule)| json!({"rule": rule, "verdict": verdict.as_str().unwrap_or("program"), "owner": item.owner, "until": item.until})).collect();
+    let decision = |(item, verdict): &(&form::Item, &Value), rule| {
+        let mut one = json!({"rule": rule, "verdict": verdict.as_str().unwrap_or("program"), "owner": item.owner, "until": item.until});
+        if let Some(number) = &item.r#ref {
+            one["ref"] = json!(number);
+        }
+        one
+    };
+    let decisions: Vec<Value> = decided.iter().zip(rules).map(|(one, rule)| decision(one, rule)).collect();
     let body = json!({"schema": 1, "project": name, "computer": called, "decisions": decisions});
     match put(&address(to, "GAL_GOVERNANCE_URL", 8413), &format!("/v1/decisions/{id}"), &body) {
         Ok(()) => told(&format!("Sent who decided: {}, with owners and dates, from {called}.", apply::count(decisions.len(), "rule")))?,
         Err(why) => missing.push(format!("who decided wasn't sent: {why}")),
     }
-    let Some(proof) = trial::proof(&root, &record::sum(&text), &name, &called) else {
-        return told("Nobody has tried these rules here yet, so nothing about what holds was sent: gal try.");
-    };
-    match put(&address(to, "GAL_ENFORCEMENTS_URL", 8412), &format!("/v1/proofs/{id}/{computer}"), &proof) {
-        Ok(()) => told(&format!("Sent what the last try saw on {called}."))?,
+    let proof = trial::proof(&root, &record::sum(&text), &name, &called);
+    let watch: Vec<Value> = watch::watched(&root).iter().map(|w| json!({"id": w.agent.id(), "name": w.agent.name(), "asked": w.asked, "refused": w.refused, "refusals": w.refusals, "alone": w.quiet()})).collect();
+    if proof.is_none() {
+        told("Nobody has tried these rules here yet, so nobody knows whether they hold: gal try.")?;
+        if watch.is_empty() {
+            return Ok(());
+        }
+    }
+    let sent = if proof.is_some() { "what the last try saw" } else { "when the agents last asked gal" };
+    let mut body = proof.unwrap_or_else(|| json!({"schema": 1, "project": name, "computer": called, "rules": record::sum(&text), "tried": "", "agents": [], "rows": []}));
+    body["watch"] = json!(watch);
+    match put(&address(to, "GAL_ENFORCEMENTS_URL", 8412), &format!("/v1/proofs/{id}/{computer}"), &body) {
+        Ok(()) => told(&format!("Sent {sent} on {called}."))?,
         Err(why) => missing.push(format!("what holds wasn't sent: {why}")),
     }
     Ok(())

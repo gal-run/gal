@@ -39,13 +39,14 @@ The number is the user in the containers. It is the only one that has to read th
 
 ## What runs
 
-Six containers from one image. The image has no shell in it, nothing in it runs as root, and only the folder for the data can be written.
+Seven containers from one image. The image has no shell in it, nothing in it runs as root, and only the folder for the data can be written.
 
 | Container | Reached from | Reaches the internet |
 |---|---|---|
 | web app | this server, on port 3000 | it has no need to |
 | accounts | the web app | GitHub |
 | configurations, enforcements, governance | the other containers | no |
+| compliance | the web app and accounts | only [your risk register](register.md#ciso-assistant), if you name one |
 | repositories, if you start it | accounts | GitHub |
 
 All other [settings](service.md#settings) can stand in `.env` too, such as `GAL_DAYS`, `GAL_SIGNIN_OPEN` or `GITHUB_URL`.

@@ -11,6 +11,7 @@
 - **Another agent can miss something.** With `judge`, a model looks at the work, and the agent that did the work wrote what it reads. It can be wrong in both directions. A rule that it decides adds to your other rules, and takes the place of none.
 - **`gal suggest` shows that a rule does what it says, and not that it says what you meant.** It tries each proposal on some actions, and there are more.
 - **`gal check` sees files, and not how they came about.** What an agent read, ran or sent isn't in a change.
+- **Whether an agent asks is seen from this computer only.** `gal scan` and `gal send` find work without asking in the lists that Claude Code and Codex keep of their sessions. If an agent was told to keep none, if somebody deletes them, or if nobody runs `gal` there any more, nobody sees it. After some days your team's page then says "not known", and not "yes".
 - **An owner is a name in a file.** `gal` doesn't check that this person decided it. Whoever reviews a change of `.agents/rules.gal` does.
 - **`gal try` knows the project's rules, and not those of a company.** What `gal join` puts into an agent we tested with the four agents ourselves.
 - **Codex sometimes doesn't start when a rule closes a pattern such as `*.pem`.** Its own sandbox then says `failed to enumerate unreadable glob paths`. We saw it once in 18 runs of the same test, with Codex 0.179.0. Starting it again helps.

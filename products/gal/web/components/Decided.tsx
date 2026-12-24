@@ -12,21 +12,23 @@ function changed({ before, after }: Change) {
 }
 
 /** Who decided each rule, until when, and what changed since. */
-export function Decided({ decisions }: { decisions: Decisions | 'missing' | null }) {
+export function Decided({ decisions, id }: { decisions: Decisions | 'missing' | null; id: string }) {
   if (decisions === null) return <section><h2>Who decided?</h2><Unavailable /></section>
   if (decisions === 'missing' || (decisions.decisions.length === 0 && decisions.record.length === 0)) return <section>
     <h2>Who decided?</h2>
     <p className="muted">No decision was sent for this project. A rule that refuses, asks or allows is one, and <code>owner</code> and <code>until</code> say who made it and until when.</p>
   </section>
+  const numbered = decisions.decisions.some((d) => d.ref)
   return <>
     {decisions.decisions.length > 0 && <section>
       <h2>Who decided?</h2>
       <div className="table" role="region" aria-label="Who decided?" tabIndex={0}>
         <table className="decided">
-          <thead><tr><th scope="col">Rule</th><th scope="col">Today</th><th scope="col">Owner</th><th scope="col">Until</th><th scope="col">State</th></tr></thead>
+          <thead><tr><th scope="col">Rule</th>{numbered && <th scope="col">Decision</th>}<th scope="col">Today</th><th scope="col">Owner</th><th scope="col">Until</th><th scope="col">State</th></tr></thead>
           <tbody>
             {decisions.decisions.map((d) => <tr key={d.rule}>
               <th scope="row"><code>{d.rule}</code></th>
+              {numbered && <td>{d.ref ?? '—'}</td>}
               <td>{d.today}{d.today !== d.verdict && <small>it said {d.verdict}</small>}</td>
               <td>{d.owner ?? '—'}</td>
               <td>{d.until ? day(d.until) : '—'}</td>
@@ -36,6 +38,7 @@ export function Decided({ decisions }: { decisions: Decisions | 'missing' | null
         </table>
       </div>
       <p className="note">When the date of a decision is over, the agent asks a person until somebody decides again.</p>
+      {numbered && <p><a href={`/projects/${encodeURIComponent(id)}/evidence`} download>Evidence for your risk register</a></p>}
     </section>}
     <section>
       <h2>What changed</h2>

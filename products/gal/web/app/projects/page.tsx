@@ -18,7 +18,9 @@ export default async function Projects() {
   // What holds and who decided stand beside each project, as far as those two services answer.
   const holds = new Map(proofs?.map((line) => [line.id, line]))
   const decided = new Map(decisions?.map((line) => [line.id, line]))
-  const open = (id: string) => (holds.get(id)?.open ?? 0) + (decided.get(id)?.ended ?? 0) + (decided.get(id)?.no_owner ?? 0)
+  // An agent that doesn't ask gal is one that nobody can vouch for.
+  const loose = (id: string) => (holds.get(id)?.open ?? 0) + (holds.get(id)?.quiet ?? 0)
+  const open = (id: string) => loose(id) + (decided.get(id)?.ended ?? 0) + (decided.get(id)?.no_owner ?? 0)
   // The one with most to do comes first.
   projects?.sort((a, b) => b.to_fix + open(b.id) - a.to_fix - open(a.id))
   const gone = projects ? (decisions ?? []).filter((line) => !projects.some((project) => project.id === line.id)) : []
@@ -40,7 +42,7 @@ export default async function Projects() {
           {projects.map((project) => <tr key={project.id}>
             <th scope="row"><Link href={`/projects/${encodeURIComponent(project.id)}`}>{project.name}</Link></th>
             <td><Count n={project.to_fix} /></td>
-            {proofs && <td>{holds.has(project.id) ? <Count n={holds.get(project.id)!.open} none={holds.get(project.id)!.unknown ? 'some not known' : 'nothing'} /> : <span className="answer" data-answer="not known">not tried</span>}</td>}
+            {proofs && <td>{holds.has(project.id) ? <Count n={loose(project.id)} none={holds.get(project.id)!.unknown ? 'some not known' : 'nothing'} /> : <span className="answer" data-answer="not known">not tried</span>}</td>}
             {decisions && <td>{decided.has(project.id) ? <Count n={decided.get(project.id)!.ended + decided.get(project.id)!.no_owner} none="nothing" /> : <span className="muted">—</span>}</td>}
             <td>{project.agents.join(', ')}</td>
             <td>{day(project.sent_at)}</td>

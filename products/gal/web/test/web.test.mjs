@@ -55,10 +55,12 @@ async function api(name, env = {}) {
   return `http://${address}`
 }
 
-let service, enforcements, governance, app, allAgents
+let service, enforcements, governance, compliance, app, allAgents
 before(async () => {
   [service, enforcements, governance] = await Promise.all(['configurations-api', 'enforcements-api', 'governance-api'].map(api))
-  app = await web(service, { GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance })
+  const behind = { GAL_ENFORCEMENTS_URL: enforcements, GAL_GOVERNANCE_URL: governance }
+  compliance = await api('compliance-api', behind)
+  app = await web(service, { ...behind, GAL_COMPLIANCE_URL: compliance })
   const { agents } = await (await fetch(`${service}/v1/agents`)).json()
   // The pages of all agents, one after the other.
   allAgents = (await Promise.all(agents.map(({ id }) => page(`${app}/agents/${id}`)))).join('\n')
@@ -140,6 +142,31 @@ test('a project says whether each rule holds, who decided, and what changed', as
   assert.match(listed.match(/<a href="\/projects\/tidy">.*?<\/tr>/)[0], /not tried/)
   assert.ok(listed.indexOf('href="/projects/shop"') < listed.indexOf('href="/projects/tidy"'), 'the one with most to do comes first')
   assert.doesNotMatch(listed, /Not here any more/)
+
+  // An agent that worked without asking: what it was seen to follow isn't known any more.
+  const now = Math.floor(Date.now() / 1000)
+  assert.doesNotMatch(html, /Do your agents ask gal/)
+  const watched = (alone) => send(`${enforcements}/v1/proofs/shop/a1`, { schema: 1, project: 'shop', computer: 'laptop', rules: 'r1', tried: 'r1',
+    agents: [{ id: 'claude-code', name: 'Claude Code', at: now }], rows: [row('deny run git push*', 'yes')], watch: [{ id: 'claude-code', name: 'Claude Code', asked: now - 60, refused: now - 90, refusals: 4, alone }] })
+  await watched(null)
+  const asks = async () => (await page(`${app}/projects/shop`)).match(/<table class="asks">.*?<\/table>/)[0]
+  assert.match(await asks(), /<th scope="row">Claude Code<\/th><td><span class="answer" data-answer="yes">.*<td>4<small>last on /)
+  await watched(now)
+  assert.match(await asks(), /data-answer="no">.*?it worked without asking on /)
+  assert.match(await page(`${app}/projects/shop`), /On that computer, give it the rules again.*?<code>gal apply<\/code>.*?it worked without asking gal/)
+  assert.match((await page(`${app}/projects`)).match(/<a href="\/projects\/shop">.*?<\/tr>/)[0], /data-answer="no">1<\/span><\/td><td><span class="answer" data-answer="no">1</)
+
+  // Decisions with a number of the risk register: whoever keeps it gets what holds as a file.
+  assert.doesNotMatch(html, /risk register/)
+  await decisions([{ rule: 'run git push*', verdict: 'deny', owner: 'Noa', until: '2999-01-31', ref: 'R-12' }, { rule: 'read .env', verdict: 'deny' }])
+  const numbered = await page(`${app}/projects/shop`)
+  assert.match(numbered, /<code>run git push\*<\/code><\/th><td>R-12<\/td>/)
+  const file = await fetch(app + numbered.match(/<a href="([^"]*)" download="">Evidence for your risk register/)[1])
+  assert.match(file.headers.get('content-disposition'), /^attachment; filename="gal-evidence\.json"$/)
+  const { findings } = (await file.json())['assessment-results'].results[0]
+  assert.deepEqual(findings.map((f) => [f.title, f.target.status.state, f.target.status.reason]), [['R-12', 'not-satisfied', 'other']])
+  assert.match(findings[0].target.status.remarks, /it worked without asking gal/)
+  assert.equal((await fetch(`${app}/projects/nowhere/evidence`)).status, 404)
 
   // Two computers with one name: the answer of neither may hide the other's.
   for (const [id, answer] of [['b1', 'yes'], ['b2', 'no']]) await send(`${enforcements}/v1/proofs/tidy/${id}`, { schema: 1, project: 'tidy', computer: 'laptop', rules: 'r1', tried: 'r1',

@@ -12,7 +12,9 @@ use crate::form::{self, change, decide, place, said, Decision, Event, Item, Know
 use crate::managed;
 use crate::record::{sum, Record};
 use crate::second::{self, Asked};
+use crate::send;
 use crate::shell;
+use crate::watch;
 use serde::{Deserialize, Serialize};
 use serde_json::{json, Value};
 use std::cell::RefCell;
@@ -89,7 +91,11 @@ fn what(company: bool) -> &'static str {
 
 fn reply(agent: Agent, call: &Value, company: bool) -> Result<Reply, String> {
     if !company {
-        return Moment::new(agent, call)?.answer();
+        let moment = Moment::new(agent, call)?;
+        let reply = moment.answer()?;
+        watch::mark(&moment.root, agent, call["session_id"].as_str().unwrap_or("none"), matches!(reply.decision, Some((Decision::Deny, _))));
+        send::again(&moment.root);
+        return Ok(reply);
     }
     let moment = call["hook_event_name"].as_str().unwrap_or_default();
     if moment == "SessionStart" {
@@ -136,6 +142,10 @@ struct Moment<'a> {
     upto: u64,
     /// What another agent had against the work, if one was asked.
     against: RefCell<Vec<String>>,
+    /// Questions to it that didn't work, with the reason.
+    failed: RefCell<BTreeMap<PathBuf, String>>,
+    /// What the files about this session are called.
+    session: String,
 }
 
 /// What some items decide about an action after some others, when nobody does it. `gal suggest` tries its proposals with this before a person sees them.
@@ -163,15 +173,15 @@ pub(crate) struct Checked {
 }
 
 /// Asks the rules about files that were changed: each as if it was written now, and each as it will be handed over (`gal check`).
-pub(crate) fn of_a_change(root: &Path, items: Vec<Item>, changed: &BTreeMap<String, Option<String>>) -> Result<Checked, String> {
+pub(crate) fn of_a_change(root: &Path, items: Vec<Item>, changed: &BTreeMap<String, Option<finish::Kept>>) -> Result<Checked, String> {
     let call = json!({ "cwd": root });
     let states = items.iter().map(Item::at_start).collect();
     let it = Moment { states, ..Moment::of(Agent::Claude, &call, root.into(), items) };
     let there: Vec<String> = changed.keys().filter(|f| root.join(f).symlink_metadata().is_ok()).cloned().collect();
     let mut writes = Vec::new();
-    for (name, id) in changed {
+    for (name, kept) in changed {
         // Only what this change adds. What was there before is somebody else's. What can't be read has no text.
-        let old = id.as_ref().and_then(|id| finish::before(root, id)).unwrap_or_default();
+        let old = kept.as_ref().and_then(finish::Kept::text).unwrap_or_default();
         let old: BTreeSet<&str> = old.lines().collect();
         let new = |now: String| now.lines().filter(|l| !old.contains(l)).map(|l| format!("{l}\n")).collect();
         let text = finish::text(root, name).ok().map(|now| new(now.unwrap_or_default()));
@@ -181,6 +191,11 @@ pub(crate) fn of_a_change(root: &Path, items: Vec<Item>, changed: &BTreeMap<Stri
     for (item, state) in it.known(true, &it.states).into_iter().filter(|(i, _)| i.then.contains_key("decide")) {
         let on = |word: &str| item.on.as_ref().and_then(|on| on.get(word)).and_then(Value::as_str);
         let events = match on("effect") {
+            // Whether something happened before, a change doesn't show.
+            _ if !item.when.is_empty() => {
+                out.elsewhere += 1;
+                continue;
+            }
             Some(FINISH) if on("target").is_some() => match it.handed_over(item, &there) {
                 Ok(events) => events,
                 Err(why) => {
@@ -189,15 +204,15 @@ pub(crate) fn of_a_change(root: &Path, items: Vec<Item>, changed: &BTreeMap<Stri
                 }
             },
             Some(FINISH) if item.is_by_a_program() => vec![the_end(None, None)],
-            None | Some("write") if item.when.is_empty() => writes.clone(),
+            None | Some("write") => writes.clone(),
             _ => {
                 out.elsewhere += 1;
                 continue;
             }
         };
-        let unread = |e: &&Event| on("text").is_some() && e.text.is_none() && on("target").is_none_or(|t| e.target.as_ref().is_some_and(|f| form::fits(t, f)));
+        let unread = |e: &&Event| (on("text").is_some() || item.is_judged().is_some()) && e.text.is_none() && on("target").is_none_or(|t| e.target.as_ref().is_some_and(|f| form::fits(t, f)));
         if let Some(name) = events.iter().find(unread).and_then(|e| e.target.as_ref()) {
-            out.unknown.push(format!("{name}: it can't be read, so nobody looked for what {} is about", apply::label(item)));
+            out.unknown.push(format!("{name}: it can't be read, so nobody looked at it for this rule: {}", item.is_judged().map_or_else(|| apply::label(item), String::from)));
             continue;
         }
         let (told, lost) = (RefCell::new(String::new()), std::cell::Cell::new(false));
@@ -255,7 +270,7 @@ impl<'a> Moment<'a> {
 
     /// The rules of a project and one call, and nothing that happened before.
     fn of(agent: Agent, call: &'a Value, root: PathBuf, items: Vec<Item>) -> Self {
-        Moment { agent, call, root, of: ("this project".into(), form::FILE.into()), home: None, items, guards: Vec::new(), states: Vec::new(), before: Vec::new(), log: None, upto: 0, against: RefCell::default() }
+        Moment { agent, call, root, of: ("this project".into(), form::FILE.into()), home: None, items, guards: Vec::new(), states: Vec::new(), before: Vec::new(), log: None, upto: 0, against: RefCell::default(), failed: RefCell::default(), session: String::new() }
     }
 
     /// The same for a company's rules. They stand beside the project's own, which are asked by another program, and know nothing of them.
@@ -277,9 +292,18 @@ impl<'a> Moment<'a> {
         let looks_back = items.iter().any(Item::looks_back);
         let log = looks_back.then(|| histories().map(|f| f.join(format!("{session}{whose}.gal"))).ok_or("there is no home folder for the list of what happened")).transpose()?;
         let start = form::go_on(items, &items.iter().map(Item::at_start).collect::<Vec<_>>(), before);
-        (self.states, self.log) = (start, log);
+        (self.states, self.log, self.session) = (start, log, format!("{session}{whose}"));
         self.catch_up(text)?;
+        // Before the first action. If nothing can be written there, all files count as new at the end.
+        if let Some(file) = self.began().filter(|f| self.items.iter().any(|i| i.is_judged().is_some() && i.is_at_the_end()) && !f.exists()) {
+            let _ = add_to(&file, &finish::state(&self.root, "HEAD").unwrap_or_default());
+        }
         Ok(self)
+    }
+
+    /// The file with the state of the project when this session began.
+    fn began(&self) -> Option<PathBuf> {
+        Some(histories()?.join(format!("{}-{}.from", self.session, sum(&self.root.to_string_lossy()))))
     }
 
     /// Brings the states up to the end of the list. They follow from the list alone, so it doesn't matter which of several programs at once writes them down last.
@@ -448,7 +472,10 @@ impl<'a> Moment<'a> {
         for (item, state) in on.iter().filter(|(i, _)| i.then.contains_key("decide")) {
             let told = RefCell::new(String::new());
             let programs = |name: &str, e: Option<&Event>| self.program_at_the_end(name, e, &told);
-            let against: Vec<Event> = self.handed_over(item, &files)?.into_iter().filter(|e| decide(&[(*item, *state)], &programs, Some(e)) > Decision::Allow).collect();
+            // Another agent looks at what is new since the session began, also if the agent has committed it.
+            let new = item.is_judged().and_then(|_| finish::changed(&self.root, &fs::read_to_string(self.began()?).ok()?, &|f| files.binary_search(&f.into()).is_ok()));
+            let here: Vec<String> = files.iter().filter(|f| new.as_ref().is_none_or(|new| new.contains_key(*f))).cloned().collect();
+            let against: Vec<Event> = self.handed_over(item, &here)?.into_iter().filter(|e| decide(&[(*item, *state)], &programs, Some(e)) > Decision::Allow).collect();
             told.borrow_mut().push_str(&self.against.take().join("\n"));
             let Some(first) = against.first() else {
                 holds.push(apply::label(item));
@@ -506,9 +533,7 @@ impl<'a> Moment<'a> {
             return Ok(vec![the_end(None, self.call["last_assistant_message"].as_str())]);
         };
         let mut all = Vec::new();
-        // Another agent looks at what is new, and at all of it at once.
-        let new = item.is_judged().and_then(|_| finish::changed(&self.root, "HEAD", &|f| form::fits(target, f)));
-        for name in files.iter().filter(|f| form::fits(target, f) && new.as_ref().is_none_or(|new| new.contains_key(*f))) {
+        for name in files.iter().filter(|f| form::fits(target, f)) {
             // gal's own files hold the words of the rules, so they would break each rule about a word.
             if apply::OWN.iter().any(|own| form::fits(&own.replace("/**", "/*"), name)) {
                 continue;
@@ -519,9 +544,11 @@ impl<'a> Moment<'a> {
                 all.push(the_end(Some(name), None));
             }
         }
-        if item.is_judged().is_some() && all.len() > 1 {
+        if item.is_judged().is_some() {
+            // Another agent looks at all of it at once, so each of them has the whole text, and it is asked once.
             let one = |e: &Event| format!("{}:\n{}\n", e.target.as_deref().unwrap_or_default(), e.text.as_deref().unwrap_or_default());
-            return Ok(vec![the_end(Some(target), Some(&all.iter().map(one).collect::<String>()))]);
+            let whole: String = all.iter().map(one).collect();
+            all.iter_mut().for_each(|e| e.text = Some(whole.clone()));
         }
         Ok(all)
     }
@@ -593,10 +620,12 @@ impl<'a> Moment<'a> {
         all.extend(named.into_iter().map(|other| Event { part: true, ..event(other, target.clone()) }));
         all.push(event(effect, target));
         // What a command writes stands in the command, if it stands anywhere.
-        let parts = input["edits"].as_array().into_iter().flatten().filter_map(|e| e["new_string"].as_str()).collect::<Vec<_>>().join("\n");
-        let held = if effect == "run" { text("command") } else { text("content").or(text("new_string")).or(text("new_source")).or(Some(parts.as_str())) };
+        let edits = || Some(input["edits"].as_array()?.iter().filter_map(|e| e["new_string"].as_str()).collect::<Vec<_>>().join("\n"));
+        let one = ["content", "new_string", "new_source"].iter().find_map(|key| input[*key].as_str().map(String::from));
+        // A tool that gal doesn't know can call it anything, so all that it was given counts.
+        let held = if effect == "run" { text("command").map(String::from) } else { one.or_else(edits).or_else(|| Some(input.to_string())) };
         for e in all.iter_mut().filter(|e| matches!(e.effect.as_deref(), Some("write" | "run"))) {
-            e.text = held.map(String::from);
+            e.text.clone_from(&held);
         }
         Ok(all.into_iter().flat_map(|e| self.from_home(&e).into_iter().chain([e])).collect())
     }
@@ -809,13 +838,28 @@ impl<'a> Moment<'a> {
     /// asking again until it says yes doesn't help.
     fn judge(&self, what: &str, event: &Event, most: Duration) -> Option<Value> {
         let part = |name: &str, text: Option<&String>| text.filter(|t| !t.is_empty()).map_or(String::new(), |t| format!("{name}: {t}\n"));
-        let work = part("What it does", event.effect.as_ref()) + &part("Where", event.target.as_ref()) + &part("The text", event.text.as_ref().filter(|t| Some(*t) != event.target.as_ref()));
+        let (effect, text) = (event.effect.as_deref().unwrap_or_default(), event.text.as_ref());
+        let work = match effect {
+            FINISH => text.cloned().unwrap_or_default(),
+            _ => part("What it does", event.effect.as_ref()) + &part("Where", event.target.as_ref()) + &part("The text", text.filter(|t| Some(*t) != event.target.as_ref())),
+        };
         let against = |why: String| {
             let mut all = self.against.borrow_mut();
             if !all.contains(&why) {
                 all.push(why);
             }
         };
+        if matches!(effect, "write" | FINISH) {
+            match text {
+                None => {
+                    against("It can't be seen what is written there, so nobody looked at it. Write it with your own tool.".into());
+                    return None;
+                }
+                // Nothing is left that could be against the sentence.
+                Some(text) if text.trim().is_empty() => return Some(json!("allow")),
+                _ => {}
+            }
+        }
         if work.len() > JUDGED {
             against(format!("Nobody looked at it, because it is longer than {JUDGED} letters."));
             return None;
@@ -823,7 +867,9 @@ impl<'a> Moment<'a> {
         let question = format!("The sentence: {what}\n\nThe work:\n{work}");
         let kept = histories()?.with_file_name("judged").join(second::name(&question));
         let known = fs::read_to_string(&kept).ok().and_then(|t| serde_json::from_str::<Value>(t.lines().next()?).ok());
-        let said = known.map(Ok).unwrap_or_else(|| {
+        // What didn't work a moment ago isn't tried again for the next file.
+        let failed = self.failed.borrow().get(&kept).cloned();
+        let said = known.map(Ok).or(failed.map(Err)).unwrap_or_else(|| {
             let own = second::installed(self.agent).ok_or("it needs Claude Code or Codex on this computer")?;
             let shape = json!({ "type": "object", "properties": { "true": { "type": "boolean" }, "why": { "type": "string" } }, "required": ["true", "why"], "additionalProperties": false });
             let (said, _) = second::answer(own, &Asked { words: JUDGE, shape: &shape, model: None, most }, &question)?;
@@ -836,6 +882,7 @@ impl<'a> Moment<'a> {
                 Some(json!("deny"))
             }
             Err(why) => {
+                self.failed.borrow_mut().insert(kept, why.clone());
                 against(format!("Another agent has to look at it, and that didn't work: {why}."));
                 None
             }

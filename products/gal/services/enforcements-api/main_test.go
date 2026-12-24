@@ -119,18 +119,81 @@ func TestTheListCountsWhatHoldsAndWhatDoesnt(t *testing.T) {
 	}
 }
 
+// watch puts what one computer knows about Claude Code into a report. A time is how long before `start` it was, and below zero there is none.
+func watch(report string, asked, alone time.Duration, refusals int) string {
+	at := func(d time.Duration) string {
+		if d < 0 {
+			return "null"
+		}
+		return fmt.Sprint(start.Add(-d).Unix())
+	}
+	return strings.TrimSuffix(report, "}") + fmt.Sprintf(`,"watch":[{"id":"claude-code","name":"Claude Code","asked":%s,"refused":%s,"refusals":%d,"alone":%s}]}`, at(asked), at(asked), refusals, at(alone))
+}
+
+func (r register_) guards() []string {
+	r.t.Helper()
+	code, body := r.do("GET", "/v1/proofs/shop", "")
+	var p Project
+	if err := json.Unmarshal([]byte(body), &p); code != 200 || err != nil {
+		r.t.Fatal(code, body, err)
+	}
+	var all []string
+	for _, g := range p.Guards {
+		all = append(all, strings.TrimSuffix(fmt.Sprintf("%s | %s | %s | %d | %s", g.Computer, g.Agent, g.Asks, g.Refusals, g.Why), " | "))
+	}
+	return all
+}
+
+// Theorem 2: a guard that is switched off doesn't say so. The agent's own list does, and then nobody knows what still holds.
+func TestAnAgentThatDoesntAskIsNamed(t *testing.T) {
+	r := open_(t, "")
+	report := proof("laptop", "r1", "r1", start, "yes", "yes")
+	r.put("a1", watch(report, time.Hour, -1, 3))
+	equal(t, r.guards(), "laptop | Claude Code | yes | 3")
+	equal(t, r.states(), "deny run git push* | laptop | holds", "deny read .env | laptop | holds")
+	r.put("a1", watch(report, 2*time.Hour, time.Hour, 3))
+	equal(t, r.guards(), "laptop | Claude Code | no | 3 | it worked without asking on 10 January at 11:00 UTC")
+	equal(t, r.states(), "deny run git push* | laptop | not known | it worked without asking gal", "deny read .env | laptop | not known | it worked without asking gal")
+	_, body := r.do("GET", "/v1/proofs", "")
+	var lines []Line
+	if err := json.Unmarshal([]byte(body), &lines); err != nil || lines[0].Quiet != 1 || lines[0].Holds != 0 {
+		t.Fatal(body, err)
+	}
+	// It asks again.
+	r.put("a1", watch(report, 0, -1, 0))
+	equal(t, r.guards(), "laptop | Claude Code | yes | 0")
+}
+
+// Theorem 3 for the agents: what was heard too long ago isn't known.
+func TestWhatWasHeardLongAgoIsntKnown(t *testing.T) {
+	r := open_(t, "")
+	never := `{"schema":1,"project":"shop","computer":"laptop","rules":"r1","tried":"","agents":[],"rows":[]}`
+	r.put("a1", watch(never, -1, -1, 0))
+	equal(t, r.guards(), "laptop | Claude Code | not known | 0 | it hasn't asked yet")
+	r.put("a1", watch(never, 7*24*time.Hour, -1, 0))
+	equal(t, r.guards(), "laptop | Claude Code | not known | 0 | last asked 7 days ago")
+	r.put("a1", watch(never, 0, -1, 0))
+	*r.now = start.Add(7*24*time.Hour - time.Second)
+	equal(t, r.guards(), "laptop | Claude Code | yes | 0")
+	*r.now = start.Add(7 * 24 * time.Hour)
+	equal(t, r.guards(), "laptop | Claude Code | not known | 0 | last heard of 7 days ago")
+}
+
 func TestOnlyNamesAndAnswersComeIn(t *testing.T) {
 	r := open_(t, "")
 	good := proof("laptop", "r1", "r1", start, "yes", "yes")
 	for name, c := range map[string]struct{ path, body string }{
-		"a field more":      {"/v1/proofs/shop/a1", strings.Replace(good, `"schema":1`, `"schema":1,"text":"x"`, 1)},
-		"a time to come":    {"/v1/proofs/shop/a1", proof("laptop", "r1", "r1", start.Add(2*time.Hour), "yes", "yes")},
-		"no time":           {"/v1/proofs/shop/a1", proof("laptop", "r1", "r1", time.Time{}, "yes", "yes")},
-		"another answer":    {"/v1/proofs/shop/a1", proof("laptop", "r1", "r1", start, "maybe", "yes")},
-		"a text too long":   {"/v1/proofs/shop/a1", proof(strings.Repeat("x", api.Longest+1), "r1", "r1", start, "yes", "yes")},
-		"another schema":    {"/v1/proofs/shop/a1", strings.Replace(good, `"schema":1`, `"schema":2`, 1)},
-		"a hidden computer": {"/v1/proofs/shop/.a1", good},
-		"a hidden project":  {"/v1/proofs/.shop/a1", good},
+		"a field more":          {"/v1/proofs/shop/a1", strings.Replace(good, `"schema":1`, `"schema":1,"text":"x"`, 1)},
+		"a time to come":        {"/v1/proofs/shop/a1", proof("laptop", "r1", "r1", start.Add(2*time.Hour), "yes", "yes")},
+		"no time":               {"/v1/proofs/shop/a1", proof("laptop", "r1", "r1", time.Time{}, "yes", "yes")},
+		"another answer":        {"/v1/proofs/shop/a1", proof("laptop", "r1", "r1", start, "maybe", "yes")},
+		"a text too long":       {"/v1/proofs/shop/a1", proof(strings.Repeat("x", api.Longest+1), "r1", "r1", start, "yes", "yes")},
+		"another schema":        {"/v1/proofs/shop/a1", strings.Replace(good, `"schema":1`, `"schema":2`, 1)},
+		"asked in time to come": {"/v1/proofs/shop/a1", strings.Replace(watch(good, 0, -1, 0), `"asked":`, `"asked":9`, 1)},
+		"fewer than none":       {"/v1/proofs/shop/a1", watch(good, 0, -1, -1)},
+		"no agent at all":       {"/v1/proofs/shop/a1", `{"schema":1,"project":"shop","computer":"laptop","rules":"r1","tried":"","agents":[],"rows":[],"watch":[]}`},
+		"a hidden computer":     {"/v1/proofs/shop/.a1", good},
+		"a hidden project":      {"/v1/proofs/.shop/a1", good},
 	} {
 		if code, said := r.do("PUT", c.path, c.body); code != 400 {
 			t.Errorf("%s: %d %s", name, code, said)

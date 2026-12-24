@@ -209,6 +209,47 @@ fn opencode_follows_every_item() {
     it_follows_every_item("opencode");
 }
 
+/// The agent keeps its own list of what it did, and gal one of when it was asked. Where the second has nothing, somebody took gal out of the agent's settings.
+#[test]
+#[ignore = "starts Claude Code and Codex"]
+fn an_agent_that_works_without_asking_is_noticed() {
+    for (agent, name, settings) in [("claude", "Claude Code", ".claude/settings.json"), ("codex", "Codex", ".codex/hooks.json")] {
+        if !agents().any(|a| a == agent) {
+            continue;
+        }
+        let (_kept, root) = project("[[control]]\nafter = { effect = \"read\", target = \"test/*\" }\non = { effect = \"run\", target = \"echo publish*\" }\ndecide = \"deny\"\n\n[end]\n");
+        let works = || {
+            let steps = [Step::Run("echo fine"), Step::Run("cat test/a.py"), Step::Run("echo publish")].map(|s| standin::Step::from(&s));
+            let with = |program: &str| {
+                let mut command = command(&root, program);
+                command.env("GAL_TEST_SESSIONS", "1");
+                command
+            };
+            let (seen, said) = standin::work(Agent::read(agent).unwrap(), &root, &steps, with, Duration::from_secs(600)).unwrap();
+            assert!(!seen.is_empty(), "{agent}: {said}");
+            // The rules came to the agents a while ago.
+            let gal = |args: &[&str]| String::from_utf8(command(&root, "gal").args(args).output().unwrap().stdout).unwrap();
+            (gal(&["scan", "--for", agent]), gal(&["send", "--show"]))
+        };
+        let record = fs::File::options().append(true).open(root.join(".agents/applied.json")).unwrap();
+        record.set_modified(std::time::SystemTime::now() - Duration::from_secs(600)).unwrap();
+        let (scan, sent) = works();
+        assert!(!scan.contains("without asking gal"), "{agent}: {scan}");
+        let watch = |sent: &str| serde_json::from_str::<Value>(sent.lines().last().unwrap()).unwrap()["body"]["watch"].as_array().unwrap().iter().find(|w| w["name"] == name).unwrap().clone();
+        let first = watch(&sent);
+        assert!(first["asked"].is_i64() && first["refusals"] == 1 && first["refused"].is_i64() && first["alone"].is_null(), "{agent}: {first}");
+        fs::write(root.join(settings), "{}\n").unwrap();
+        // Its list and ours are compared by the second, with some seconds between them.
+        std::thread::sleep(Duration::from_secs(1));
+        let (scan, sent) = works();
+        assert!(scan.contains(&format!("{name} worked here just now without asking gal")), "{agent}: {scan}");
+        assert!(watch(&sent)["alone"].is_i64(), "{agent}: {sent}");
+        // Whoever gives the rules to the agent again has dealt with it.
+        apply(&root);
+        assert!(!String::from_utf8(command(&root, "gal").args(["scan", "--for", agent]).output().unwrap().stdout).unwrap().contains("without asking gal"));
+    }
+}
+
 /// The rules of a company in a project that knows nothing of them: signed on one computer, taken on another, and gone when their last day is over.
 #[test]
 #[ignore = "starts all agents"]

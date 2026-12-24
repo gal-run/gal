@@ -31,7 +31,7 @@ Does it arrive?                   Claude Code    Codex
 | `gal sign` | signs your rules for [all computers of a company](docs/company.md) |
 | `gal join` | follows the signed rules of your company on a computer |
 
-**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [suggest](docs/suggest.md) · [apply](docs/apply.md) · [try](docs/try.md) · [check](docs/check.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
+**[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [suggest](docs/suggest.md) · [apply](docs/apply.md) · [try](docs/try.md) · [check](docs/check.md) · [your risk register](docs/register.md) · [ask](docs/ask.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
 
 ```
 curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
@@ -45,6 +45,7 @@ curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/relea
 | [`services/configurations-api/`](services/configurations-api/) | what arrives, in every project of a team (Go) |
 | [`services/enforcements-api/`](services/enforcements-api/) | which rules hold, on every computer (Go) |
 | [`services/governance-api/`](services/governance-api/) | who decided each rule, until when, and what changed (Go) |
+| [`services/compliance-api/`](services/compliance-api/) | whether the decisions of your risk register hold, as evidence in OSCAL (Go) |
 | [`services/accounts-api/`](services/accounts-api/) | signs people in with GitHub, and gives each team only its own (Go) |
 | [`services/repositories-api/`](services/repositories-api/) | reads the files for agents in the repositories that a team connects at GitHub (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |

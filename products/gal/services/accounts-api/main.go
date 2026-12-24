@@ -51,7 +51,7 @@ type accounts struct {
 	invited api.Invited
 	// web is the address of the web app, and services are those of the other three.
 	web                                                    string
-	configurations, enforcements, governance, repositories *url.URL
+	configurations, enforcements, governance, compliance, repositories *url.URL
 	// token is the word between this service and the other three.
 	token string
 }
@@ -378,6 +378,7 @@ func newHandler(a accounts) (http.Handler, error) {
 		mux.HandleFunc("PUT /v1/"+path+"/{id}", a.sends(to))
 	}
 	mux.HandleFunc("PUT /v1/proofs/{id}/{computer}", a.sends(a.enforcements))
+	mux.HandleFunc("GET /v1/evidence/{id}", a.reads(a.compliance))
 	mux.HandleFunc("GET /v1/repositories", a.reads(a.repositories))
 	// A page of another site can't use somebody's browser here.
 	own := http.NewCrossOriginProtection()
@@ -398,7 +399,7 @@ func settings(env func(string) string) (a accounts, address, folder string, err 
 	for name, to := range map[string]struct {
 		into  **url.URL
 		usual string
-	}{"GAL_CONFIGURATIONS_URL": {&a.configurations, "http://127.0.0.1:8411"}, "GAL_ENFORCEMENTS_URL": {&a.enforcements, "http://127.0.0.1:8412"}, "GAL_GOVERNANCE_URL": {&a.governance, "http://127.0.0.1:8413"}, "GAL_REPOSITORIES_URL": {&a.repositories, "http://127.0.0.1:8415"}} {
+	}{"GAL_CONFIGURATIONS_URL": {&a.configurations, "http://127.0.0.1:8411"}, "GAL_ENFORCEMENTS_URL": {&a.enforcements, "http://127.0.0.1:8412"}, "GAL_GOVERNANCE_URL": {&a.governance, "http://127.0.0.1:8413"}, "GAL_COMPLIANCE_URL": {&a.compliance, "http://127.0.0.1:8416"}, "GAL_REPOSITORIES_URL": {&a.repositories, "http://127.0.0.1:8415"}} {
 		if *to.into, err = api.Origin(cmp.Or(env(name), to.usual)); err != nil {
 			return a, "", "", errors.New(name + ": " + err.Error())
 		}

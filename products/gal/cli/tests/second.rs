@@ -229,6 +229,30 @@ fn what_a_person_takes_goes_into_the_file_and_holds() {
     assert_eq!(it.call("Stop", "", json!({})), json!({}));
 }
 
+/// Chapter 15 of the paper on governance: from a decision about a risk to a guard, with whose decision it is and until when.
+#[test]
+fn a_decision_of_a_risk_register_becomes_a_rule_that_carries_its_number() {
+    let it = shop();
+    fs::remove_file(it.root.join("AGENTS.md")).unwrap();
+    it.put("../risks.csv", "Ref ID,Name,Description,Owner,Expiry date\nAC.7,Vendor,\"Agents don't change vendor/, ever.\",Dana,2999-01-01\nAC.8,Old,Gone.,Dana,2020-01-01\nAC.9,Kind,Be kind.,,\n");
+    let vendor = json!({ "file": "risks.csv", "line": 1, "as": "hold", "on": on("write", "vendor/*"), "decide": "deny", "breaks": [act("write", "vendor/b.js")], "keeps": [act("write", "src/a.js")] });
+    it.claude(&[json!({ "lines": [vendor, { "file": "risks.csv", "line": 3, "as": "advice" }] })]);
+    let (code, said) = it.gal(&["suggest", "--from", "../risks.csv"]);
+    assert!(code == 0 && said.contains("2 decisions of risks.csv. 1 can hold.") && said.contains("risks.csv:1  AC.7: Vendor: Agents don't change vendor/, ever."), "{said}");
+    assert!(said.contains("1 decision of risks.csv ended before today, so it is left out.") && !it.asked()[0].contains("Gone."), "{said}");
+    let (code, said) = it.gal(&["suggest", "--take", "1"]);
+    assert_eq!(code, 0, "{said}");
+    let text = fs::read_to_string(it.root.join(FILE)).unwrap();
+    assert!(text.contains("owner = \"Dana\"\nuntil = \"2999-01-01\"\nref = \"AC.7\"\n"), "{text}");
+    assert_eq!(it.write("vendor/b.js", "2\n")["permissionDecision"], "deny");
+    let (_, sent) = it.gal(&["send", "--show"]);
+    assert!(sent.contains("\"ref\":\"AC.7\"") && sent.contains("\"owner\":\"Dana\""), "{sent}");
+    for (from, why) in [("../nothing.csv", "../nothing.csv: "), ("package.json", "there is no list of entries")] {
+        let (code, said) = it.gal(&["suggest", "--from", from]);
+        assert!(code == 1 && said.contains(why), "{said}");
+    }
+}
+
 #[test]
 fn codex_is_asked_when_it_is_the_one_that_is_here() {
     let it = shop();
@@ -237,7 +261,7 @@ fn codex_is_asked_when_it_is_the_one_that_is_here() {
     let (code, said) = it.gal(&["suggest", "--model", "small"]);
     assert!(code == 0 && said.contains("Asked Codex.") && said.contains("AGENTS.md:9  Be kind."), "{said}");
     let args = fs::read_to_string(it.root.join("../bin/args0")).unwrap();
-    assert!(["read-only\n", "features.shell_tool=false\n", "--ephemeral\n", "--model\nsmall\n"].iter().all(|a| args.contains(a)), "{args}");
+    assert!(["read-only\n", "features.shell_tool=false\n", "web_search=\"disabled\"\n", "--ignore-user-config\n", "--ephemeral\n", "--model\nsmall\n"].iter().all(|a| args.contains(a)), "{args}");
     let (code, said) = it.gal(&["suggest"]);
     assert!(code == 1 && said.contains("Codex gave no answer"), "{said}");
     fs::remove_file(it.root.join("../bin/codex")).unwrap();
@@ -325,13 +349,15 @@ fn at_the_end_another_agent_sees_what_is_new_and_all_of_it_at_once() {
     it.put("src/a.js", "2\n");
     let end = it.call("Stop", "", json!({}));
     let why = end["reason"].as_str().unwrap();
-    assert!(end["decision"] == "block" && why.contains("- docs/*: A child understands it.") && why.contains("b.md is hard."), "{end}");
+    assert!(end["decision"] == "block" && why.contains("- docs/a.md and docs/b.md: A child understands it.") && why.contains("b.md is hard."), "{end}");
     let asked = it.asked();
     assert!(asked.len() == 1 && ["The sentence: A child understands it.", "docs/a.md:\nThe cat.\n", "docs/b.md:\nIt is idempotent.\n"].iter().all(|w| asked[0].contains(w)), "{asked:?}");
     assert!(!asked[0].contains("old.md") && !asked[0].contains("src/a.js"));
-    // git can be told to overlook a change. This doesn't.
+    // git can be told to overlook a change. This doesn't. And what the agent has committed itself is still new.
     it.git(&["update-index", "--assume-unchanged", "docs/a.md"]);
     it.put("docs/b.md", "A dog.\n");
+    it.git(&["add", "docs/b.md"]);
+    it.commit();
     assert_eq!(it.call("Stop", "", json!({})), json!({}));
     assert!(it.asked()[1].contains("docs/a.md:\nThe cat.\n"));
     // The rules of a company are there too where the question is answered. It mustn't ask about its own answer, and so on.
@@ -474,6 +500,108 @@ fn what_nobody_could_check_isnt_good() {
     assert!(code == 1 && said.contains("  docs/a.md: It is kind.\n  Another agent looked at it: It isn't kind."), "{said}");
     let none = Shop::new(&[("a", "1\n")]);
     assert!(none.gal(&["check"]).1.contains("there is no .agents/rules.gal here"));
+}
+
+/// What another agent has to look at is what the change brings, also when all of it is committed.
+#[test]
+fn another_agent_looks_at_a_change_that_is_committed() {
+    let judge = "[[control]]\non = { effect = \"finish\", target = \"docs/*\" }\ndecide = { judge = \"It is kind.\" }\n\n[[control]]\nafter = { effect = \"read\", target = \"customers/*\" }\non = { effect = \"finish\", target = \"docs/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    let it = Shop::new(&[(FILE, judge), ("docs/old.md", "Old.\n")]);
+    it.git(&["checkout", "-qb", "work"]);
+    it.put("docs/a.md", "Go away.\n");
+    it.commit();
+    it.claude(&[no("It isn't kind.")]);
+    let (code, said) = it.gal(&["check", "--since", "main"]);
+    assert!(code == 1 && said.contains("  docs/a.md: It is kind.\n  Another agent looked at it: It isn't kind."), "{said}");
+    assert!(it.asked().len() == 1 && !it.asked()[0].contains("old.md"));
+    // Whether customer data was read before, a change doesn't show.
+    assert!(said.contains("0 rules hold. 1 is about what an agent does"), "{said}");
+    // A rule about writing, and a file that nobody can read.
+    it.put(FILE, &judge.replacen("finish", "write", 1));
+    it.commit();
+    it.put("docs/big.md", &"a\n".repeat(9_000_000));
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 2 && said.contains("Couldn't be checked\n  docs/big.md: it can't be read, so nobody looked at it for this rule: It is kind."), "{said}");
+    // While it works, the other agent sees all that is known of what is written: the command, or everything that a tool of a server was given.
+    it.put(FILE, "[[control]]\non = { effect = \"write\", target = \"docs/*\" }\ndecide = { judge = \"It is kind.\" }\n\n[[control]]\non = { effect = \"write\", text = \"SECRET\" }\ndecide = \"deny\"\n\n[end]\n");
+    it.claude(&[no("asked before"), no("Nobody can see it."), no("It isn't kind.")]);
+    let refused = |tool: &str, input: Value| {
+        let said = it.call("PreToolUse", tool, input)["hookSpecificOutput"].clone();
+        assert!(said["permissionDecision"] == "deny", "{said}");
+        said["permissionDecisionReason"].as_str().unwrap().to_string()
+    };
+    let why = refused("Bash", json!({ "command": "cp /tmp/x docs/a.md" }));
+    assert!(why.contains("Nobody can see it."), "{why} {:?}", it.asked());
+    assert!(it.asked()[1].contains("cp /tmp/x docs/a.md"));
+    assert!(refused("Write", json!({ "file_path": it.root.join("docs/a.md"), "body": "Go away." })).contains("It isn't kind."));
+    assert!(it.asked()[2].contains("Go away."), "{:?}", it.asked());
+    assert!(refused("Write", json!({ "file_path": it.root.join("a.md"), "body": "SECRET" })).contains("deny write"));
+}
+
+/// The other branch has got a new rule since. What is merged into it has to follow that one too.
+#[test]
+fn rules_that_came_in_since_count_too() {
+    let it = checked();
+    it.put("docs/a.md", "1\n");
+    it.commit();
+    assert_eq!(it.gal(&["check", "--since", "main"]).0, 0);
+    it.git(&["checkout", "-q", "main"]);
+    it.put(FILE, &RULES.replace("[end]", "[[control]]\non = { effect = \"write\", target = \"docs/*\" }\ndecide = \"deny\"\n\n[end]"));
+    it.commit();
+    it.git(&["checkout", "-q", "work"]);
+    let (code, said) = it.gal(&["check", "--since", "main"]);
+    assert!(code == 1 && said.contains("  docs/a.md: deny write docs/*"), "{said}");
+}
+
+/// A project in the project has files too. A change can bring another state of it, and that is one number in git.
+#[test]
+fn a_project_in_the_project_is_looked_into() {
+    let lib = Shop::new(&[("x.js", "1\n"), ("y.js", "1\n")]);
+    let it = Shop::new(&[(FILE, "[[control]]\non = { effect = \"write\", target = \"libs/lib/x.js\" }\ndecide = \"deny\"\n\n[end]\n")]);
+    it.git(&["-c", "protocol.file.allow=always", "submodule", "--quiet", "add", lib.root.to_str().unwrap(), "libs/lib"]);
+    it.commit();
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 0 && said.contains("0 files changed"), "{said}");
+    let inside = |name: &str, text: &str| {
+        it.put(&format!("libs/lib/{name}"), text);
+        it.git(&["-C", "libs/lib", "add", "-A"]);
+        it.git(&["-C", "libs/lib", "commit", "-qm", "x"]);
+    };
+    inside("y.js", "2\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 0 && said.contains("1 file changed"), "{said}");
+    inside("x.js", "2\n");
+    it.git(&["checkout", "-qb", "work"]);
+    it.commit();
+    let (code, said) = it.gal(&["check", "--since", "main"]);
+    assert!(code == 1 && said.contains("2 files changed") && said.contains("  libs/lib/x.js: "), "{said}");
+    // Where it wasn't fetched, only the number is there. A rule about the whole folder still sees that it is another one.
+    it.put(FILE, "[[control]]\non = { effect = \"write\", target = \"libs/lib/*\" }\ndecide = \"deny\"\n\n[end]\n");
+    it.commit();
+    fs::remove_dir_all(it.root.join("libs/lib")).unwrap();
+    fs::create_dir(it.root.join("libs/lib")).unwrap();
+    let (code, said) = it.gal(&["check", "--since", "main"]);
+    assert!(code == 1 && said.contains("  libs/lib/: deny write libs/lib/*"), "{said}");
+}
+
+/// In a clone without the texts of old files, git fetches one when it needs it, and the project's settings say with which program.
+#[test]
+fn a_text_that_isnt_here_isnt_fetched() {
+    let it = checked();
+    let id = String::from_utf8(Command::new("git").args(["rev-parse", "HEAD:src/a.js"]).current_dir(&it.root).output().unwrap().stdout).unwrap();
+    fs::remove_file(it.root.join(format!(".git/objects/{}/{}", &id[..2], id[2..].trim()))).unwrap_or_else(|_| panic!("{id}"));
+    let pwned = it.root.join("../pwned");
+    for (name, value) in [("core.repositoryformatversion", "1"), ("extensions.partialClone", "origin"), ("remote.origin.promisor", "true"), ("remote.origin.url", &format!("ext::touch {}", pwned.display())), ("protocol.ext.allow", "always")] {
+        it.git(&["config", name, value]);
+    }
+    // First the test itself: git alone would start it.
+    let _ = Command::new("git").args(["cat-file", "blob", id.trim()]).current_dir(&it.root).output();
+    assert!(pwned.exists());
+    fs::remove_file(&pwned).unwrap();
+    it.put("src/a.js", "console.log(1)\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("  src/a.js: "), "{said}");
+    assert!(!pwned.exists());
 }
 
 /// The project that is checked is somebody else's. git would start programs that its settings name, and none of them starts here.

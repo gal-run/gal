@@ -230,7 +230,7 @@ pub fn guards(files: BTreeSet<String>) -> impl Iterator<Item = Item> {
     let others = Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().map(|path| format!("*/{path}")));
     let all: BTreeSet<String> = files.iter().flat_map(|path| [exactly(path), exactly(&path.to_lowercase())]).chain(links).chain(others).collect();
     let files = all.into_iter().map(|path| json!({ "effect": "write", "target": path }));
-    files.chain([json!({ "effect": "run", "target": "*gal join *" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, until: None })
+    files.chain([json!({ "effect": "run", "target": "*gal join *" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, until: None, r#ref: None })
 }
 
 /// What a command line says: what stands alone, and what follows a word.

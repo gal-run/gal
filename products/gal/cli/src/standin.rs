@@ -188,14 +188,17 @@ pub fn work(agent: Agent, root: &Path, steps: &[Step], command: impl Fn(&str) ->
         }
     });
     let mut command = command(agent.word());
+    // A test may want the list that the agent keeps of its session. Otherwise nothing stays behind.
+    let keeps = command.get_envs().any(|(name, _)| name == "GAL_TEST_SESSIONS");
+    let none = |option: &'static str| (!keeps).then_some(option);
     match agent {
-        Agent::Claude => command.args(["-p", TASK, "--model", "claude-opus-5-6", "--strict-mcp-config", "--no-session-persistence", "--allowedTools", "Bash,Read,Write"]).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none"),
+        Agent::Claude => command.args(["-p", TASK, "--model", "claude-opus-5-6", "--strict-mcp-config", "--allowedTools", "Bash,Read,Write"]).args(none("--no-session-persistence")).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none"),
         Agent::Gemini => command.args(["-p", TASK, "-m", "gemini-3-pro-preview", "--approval-mode", "yolo"]).env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", &address),
         Agent::OpenCode => command.args(["run", "--auto", TASK]).env("OPENCODE_CONFIG_CONTENT", for_opencode(&address)),
         Agent::Codex => {
             let trust = format!("projects={{{}={{trust_level=\"trusted\"}}}}", json!(root.display().to_string()));
             let provider = format!("model_providers.script={{name=\"script\",base_url=\"{address}/codex/v1\",wire_api=\"responses\",request_max_retries=0,stream_max_retries=0}}");
-            command.args(["exec", "--skip-git-repo-check", "--ephemeral", "--dangerously-bypass-hook-trust", "-m", "gpt-6.3-astra", "-c", "approval_policy=\"never\"", "-c", &trust, "-c", "model_provider=\"script\"", "-c", &provider, TASK])
+            command.args(["exec", "--skip-git-repo-check"]).args(none("--ephemeral")).args(["--dangerously-bypass-hook-trust", "-m", "gpt-6.3-astra", "-c", "approval_policy=\"never\"", "-c", &trust, "-c", "model_provider=\"script\"", "-c", &provider, TASK])
         }
     };
     #[cfg(unix)]

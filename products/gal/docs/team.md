@@ -29,7 +29,7 @@ make run
 | `GAL_WEB` | the address of your web app, such as `https://gal.example.com`. Then set `GAL_WEB_HOST` to `gal.example.com` too | needed. `make run` takes `http://127.0.0.1:3000` |
 | `GAL_TOKEN` | the word between the services. Nobody else needs it now | needed. `make run` makes one up |
 | `GAL_ACCOUNTS_URL` | where the web app finds the accounts API. This switches the sign-in on | no sign-in |
-| `GAL_CONFIGURATIONS_URL`, `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL` | where the accounts API finds the other three | ports 8411, 8412 and 8413 of this computer |
+| `GAL_CONFIGURATIONS_URL`, `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL`, `GAL_COMPLIANCE_URL` | where the accounts API finds the others | ports 8411, 8412, 8413 and 8416 of this computer |
 | `GITHUB_URL` | your own GitHub Enterprise Server | `https://github.com` |
 | `GAL_TERMS_URL`, `GAL_PRIVACY_URL` | your terms, shown below the button if both are there | not shown |
 

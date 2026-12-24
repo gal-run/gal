@@ -88,7 +88,7 @@ func in(id int64, name, role, state string) map[string]any {
 	return map[string]any{"state": state, "role": role, "organization": map[string]any{"id": id, "login": name}}
 }
 
-// behind stands in for the other three services and says what came to it.
+// behind stands in for each of the other services and says what came to it.
 func behind(t *testing.T) *url.URL {
 	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		body, _ := io.ReadAll(r.Body)
@@ -115,7 +115,7 @@ func start(t *testing.T, invited api.Invited) here {
 		people:  People{api.Folder(folder.Path("sessions")), api.Folder(folder.Path("keys")), 8 * time.Hour, func() time.Time { return now }, &sync.Mutex{}},
 		invited: invited, web: webApp, token: "between us",
 	}
-	a.configurations, a.enforcements, a.governance, a.repositories = behind(t), behind(t), behind(t), behind(t)
+	a.configurations, a.enforcements, a.governance, a.compliance, a.repositories = behind(t), behind(t), behind(t), behind(t), behind(t)
 	handler, err := newHandler(a)
 	if err != nil {
 		t.Fatal(err)
@@ -396,7 +396,7 @@ func TestEachTeamHasItsOwn(t *testing.T) {
 		return g
 	}
 	// Whatever a browser says about the team, only the sign-in counts.
-	for _, path := range []string{"/v1/projects", "/v1/projects/shop", "/v1/computers", "/v1/proofs/shop", "/v1/decisions", "/v1/repositories"} {
+	for _, path := range []string{"/v1/projects", "/v1/projects/shop", "/v1/computers", "/v1/proofs/shop", "/v1/decisions", "/v1/evidence/shop", "/v1/repositories"} {
 		g := see(h.ask("GET", path+"?team=o43", "", cookies, [2]string{api.Team, "o43"}, [2]string{"Authorization", "Bearer x"}))
 		if g.Asked != "GET "+path || strings.Join(g.Team, " ") != "o42" || g.Word != "Bearer between us" || g.Cookie != "" {
 			t.Errorf("%s: %+v", path, g)
@@ -418,7 +418,7 @@ func TestEachTeamHasItsOwn(t *testing.T) {
 	if g := see(h.ask("GET", "/v1/agents", "")); g.Word != "" || g.Team != nil {
 		t.Errorf("%+v", g)
 	}
-	for _, path := range []string{"/v1/projects", "/v1/proofs/shop", "/v1/repositories", "/auth/keys"} {
+	for _, path := range []string{"/v1/projects", "/v1/proofs/shop", "/v1/evidence/shop", "/v1/repositories", "/auth/keys"} {
 		if w := h.ask("GET", path, ""); w.Code != 401 {
 			t.Errorf("%s without a sign-in: %d", path, w.Code)
 		}

@@ -16,6 +16,7 @@ x-settings: &settings
   GAL_CONFIGURATIONS_URL: http://configurations:8411
   GAL_ENFORCEMENTS_URL: http://enforcements:8412
   GAL_GOVERNANCE_URL: http://governance:8413
+  GAL_COMPLIANCE_URL: http://compliance:8416
   GAL_REPOSITORIES_URL: http://repositories:8415
 
 x-github: &github
@@ -66,6 +67,19 @@ services:
     <<: *gal
     entrypoint: [/app/bin/governance-api]
     environment: { <<: *settings, GAL_ADDR: "0.0.0.0:8413" }
+
+  # It reaches your risk register, if you name one: docs/register.md.
+  compliance:
+    <<: *gal
+    entrypoint: [/app/bin/compliance-api]
+    networks: [inside, outside]
+    volumes: ["data:/data", "${GAL_CISO_TOKEN_FILE:-/dev/null}:/run/register-key:ro"]
+    environment:
+      <<: *settings
+      GAL_ADDR: 0.0.0.0:8416
+      GAL_CISO_URL: ${GAL_CISO_URL:-}
+      GAL_CISO_TEAM: ${GAL_CISO_TEAM:-}
+      GAL_CISO_TOKEN_FILE: /run/register-key
 
   # Only with `docker compose --profile repositories up`: it needs the private key of your GitHub App.
   repositories:

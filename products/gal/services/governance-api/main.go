@@ -29,6 +29,8 @@ type Decision struct {
 	Verdict string `json:"verdict"`
 	Owner   string `json:"owner,omitempty"`
 	Until   string `json:"until,omitempty"`
+	// Ref is the number of the decision in the register of risks that it comes from.
+	Ref string `json:"ref,omitempty"`
 }
 
 // Report is the decisions of one project as they are written on the computer that sends them.
@@ -77,7 +79,7 @@ func (r Report) check() error {
 		if _, err := time.Parse(day, d.Until); d.Until != "" && err != nil {
 			return errors.New("a date is written as 2027-03-01")
 		}
-		texts = append(texts, d.Rule, d.Owner)
+		texts = append(texts, d.Rule, d.Owner, d.Ref)
 	}
 	return api.Short(texts...)
 }

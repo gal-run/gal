@@ -9,6 +9,7 @@ use crate::apply::{self, count};
 use crate::follow::{self, histories, is_a_name, real, PROGRAMS};
 use crate::form::{self, Decision, Event, Item, FINISH};
 use crate::record::sum;
+use crate::register::{self, Decided};
 use crate::second::{self, Asked};
 use crate::table::{clean, colour, paint};
 use crate::walk::{walk, Limits};
@@ -20,14 +21,18 @@ use std::path::{Path, PathBuf};
 use std::time::Duration;
 
 const USAGE: &str = "usage: gal suggest [FOLDER] [--with AGENT] [--model NAME]
+       gal suggest [FOLDER] --from REGISTER
        gal suggest [FOLDER] --take 1,3 [--owner NAME] [--until DAY]
 
 Reads what you wrote for your agents and suggests rules for the lines that can hold by themselves.
-Nothing changes until you take one: then it goes into .agents/rules.gal, and gal apply gives it to
+With --from it reads the decisions of your risk register instead, and each rule keeps their number,
+owner and last day. Nothing changes until you take one: then it goes into .agents/rules.gal, and gal apply gives it to
 your agents.
 
   --with AGENT  who is asked: claude or codex. Default: the one that is installed
   --model NAME  the model
+  --from FILE   a table (CSV), JSON or an OSCAL plan of actions, or the https address of one. A key for
+                it is taken from GAL_REGISTER_TOKEN
   --take 1,3    put these into .agents/rules.gal, or --take all
   --owner NAME  who decided it
   --until DAY   until when it counts, such as 2027-03-01
@@ -72,6 +77,9 @@ struct Line {
     file: String,
     number: usize,
     text: String,
+    /// Whose decision it is, if it comes from a register.
+    #[serde(default)]
+    decided: Option<Decided>,
 }
 
 /// What a model says about one line.
@@ -145,10 +153,13 @@ struct Found {
     advice: Vec<Line>,
     /// What a model proposed and gal threw out, with the reason.
     failed: Vec<(Line, String)>,
+    /// The register that was read in place of the project's own texts.
+    #[serde(default)]
+    register: Option<String>,
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut with, mut model, mut take, mut owner, mut until) = (None, None, None, None, None, None);
+    let (mut folder, mut with, mut model, mut from, mut take, mut owner, mut until) = (None, None, None, None, None, None, None);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -164,6 +175,7 @@ pub fn run(args: Vec<String>) -> i32 {
                 }
             },
             "--model" => model = args.next(),
+            "--from" => from = args.next(),
             "--take" => take = args.next(),
             "--owner" => owner = args.next(),
             "--until" => until = args.next(),
@@ -177,7 +189,7 @@ pub fn run(args: Vec<String>) -> i32 {
     let root = real(&folder.map_or_else(|| std::env::current_dir().unwrap_or_default(), |f: PathBuf| std::env::current_dir().unwrap_or_default().join(f)));
     let done = match take {
         Some(which) => put(&root, &which, owner, until),
-        None => suggest(&root, with, model.as_deref()),
+        None => suggest(&root, with, model.as_deref(), from.as_deref()),
     };
     done.map_or_else(
         |why| {
@@ -192,13 +204,22 @@ pub fn run(args: Vec<String>) -> i32 {
 }
 
 /// Asks for proposals, tries them, and shows what is left.
-fn suggest(root: &Path, with: Option<Agent>, model: Option<&str>) -> Result<String, String> {
-    let project = Project::read(root)?;
+fn suggest(root: &Path, with: Option<Agent>, model: Option<&str>, from: Option<&str>) -> Result<String, String> {
+    let mut project = Project::read(root)?;
+    let mut place = None;
+    if let Some(from) = from {
+        let (name, entries, over) = register::read(from)?;
+        if over > 0 {
+            eprintln!("{} of {name} ended before today, so {} left out.", count(over, "decision"), if over == 1 { "it is" } else { "they are" });
+        }
+        project.lines = entries.into_iter().map(|e| Line { file: name.clone(), number: e.number, text: format!("{}: {}", e.decided.r#ref, e.text), decided: Some(e.decided) }).collect();
+        place = Some(name);
+    }
     if project.lines.is_empty() {
         return Err(format!("there is nothing for agents in {}. It looks for {} and .claude/rules", root.display(), FILES.join(", ")));
     }
     let agent = with.or_else(|| second::installed(Agent::Claude)).ok_or("it needs Claude Code or Codex to read your lines, and neither is installed here")?;
-    eprintln!("{} reads {} for your agents\u{2026}", agent.name(), count(project.lines.len(), "line"));
+    eprintln!("{} reads {}\u{2026}", agent.name(), what(project.lines.len(), place.as_deref()));
     let shape = shape();
     let asked = Asked { words: WORDS, shape: &shape, model, most: LATE };
     let ask = |question: &str| -> Result<(Vec<Said>, Option<f64>), String> {
@@ -206,11 +227,17 @@ fn suggest(root: &Path, with: Option<Agent>, model: Option<&str>) -> Result<Stri
         let lines = said["lines"].as_array().ok_or("the answer has no lines")?;
         Ok((lines.iter().filter_map(|one| serde_json::from_value(without_null(one.clone())).ok()).collect(), cost))
     };
-    let (found, cost) = project.sort(&ask)?;
+    let (mut found, cost) = project.sort(&ask)?;
+    found.register = place;
     let kept = kept(root)?;
     fs::create_dir_all(kept.parent().unwrap_or(root)).and_then(|()| fs::write(&kept, json!(found).to_string())).map_err(|e| format!("{}: {}", kept.display(), e.kind()))?;
     let cost = cost.map_or(String::new(), |c| format!(", ${c:.2} at list prices"));
     Ok(show(&crate::scan::project(root), &found, colour()) + &paint(&format!("Asked {}{cost}.\n", agent.name()), "2", colour()))
+}
+
+/// What was read: lines of the project, or decisions of a register.
+fn what(n: usize, register: Option<&str>) -> String {
+    register.map_or_else(|| format!("{} for your agents", count(n, "line")), |name| format!("{} of {}", count(n, "decision"), clean(name)))
 }
 
 /// Where the suggestions of a project lie until a person takes them: names and lines of the project, so not in it.
@@ -285,7 +312,7 @@ impl Project {
             let Ok(text) = fs::read_to_string(&path) else { continue };
             for (n, line) in text.lines().enumerate().filter(|(_, l)| l.chars().any(char::is_alphanumeric)) {
                 if !lines.iter().any(|l| l.text == line.trim() && l.file != file) {
-                    lines.push(Line { file: file.clone(), number: n + 1, text: line.trim().into() });
+                    lines.push(Line { file: file.clone(), number: n + 1, text: line.trim().into(), decided: None });
                 }
             }
         }
@@ -650,7 +677,7 @@ fn show(name: &str, found: &Found, colour: bool) -> String {
     let mut out = format!("{}\n", bold(&clean(name)));
     let (told, held): (Vec<&Suggestion>, Vec<&Suggestion>) = found.holds.iter().partition(|s| s.is_told());
     let moments = if told.is_empty() { String::new() } else { format!(", and {} can come only when needed", told.len()) };
-    out.push_str(&format!("{} for your agents. {} can hold{moments}.\n", count(found.lines, "line"), held.len()));
+    out.push_str(&format!("{}. {} can hold{moments}.\n", what(found.lines, found.register.as_deref()), held.len()));
     for (n, one) in found.holds.iter().enumerate() {
         out.push_str(&format!("\n{}  {}\n", bold(&format!("{:>2}", n + 1)), place(&one.line)));
         for rule in &one.rules {
@@ -704,7 +731,11 @@ fn put(root: &Path, which: &str, owner: Option<String>, until: Option<String>) -
     for one in numbers.iter().map(|n| &found.holds[n - 1]) {
         let mut items = String::new();
         for rule in &one.rules {
-            let who = [("owner", &owner), ("until", &until)].iter().filter_map(|(word, v)| Some(format!("{word} = {}\n", quoted(&json!(v.as_ref()?))))).collect::<String>();
+            // What the register says, if the person who takes it doesn't say something else.
+            let said = one.line.decided.clone().unwrap_or_default();
+            let number = Some(said.r#ref).filter(|r| !r.is_empty());
+            let who = [("owner", owner.clone().or(said.owner)), ("until", until.clone().or(said.until)), ("ref", number)];
+            let who: String = who.into_iter().filter_map(|(word, v)| Some(format!("{word} = {}\n", quoted(&json!(v?))))).collect();
             let item = format!("{}{who}\n", rule.item);
             if !form::read(&format!("{item}[end]\n"))?.iter().all(|i| before.contains(i)) {
                 items.push_str(&item);

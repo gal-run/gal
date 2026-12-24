@@ -64,20 +64,22 @@ pub fn run(args: Vec<String>) -> i32 {
 }
 
 fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
-    let base = finish::apart(root, since).ok_or(format!("git doesn't know {since} here. In a pipeline, get the project with its history first"))?;
+    let missing = || format!("git doesn't know {since} here, or not where your work began. In a pipeline, get the project with its history first");
+    let tip = finish::state(root, since).ok_or_else(missing)?;
+    let base = finish::apart(root, &tip).ok_or_else(missing)?;
     let changed = finish::changed(root, &base, &|_| true).ok_or("git can't say what was changed")?;
-    // A change doesn't decide by which rules it is checked: those from before it count too, and the strictest one wins.
+    // A change doesn't decide by which rules it is checked. Those from before it count too, and those that came into the other state since, and the strictest wins.
     let mut items: Vec<Item> = Vec::new();
     let now = match std::fs::read_to_string(root.join(form::FILE)) {
         Ok(text) => Some(text),
         Err(e) if e.kind() == std::io::ErrorKind::NotFound => None,
         Err(e) => return Err(format!("{}: {}", form::FILE, e.kind())),
     };
-    let before = finish::held(root, &base, form::FILE);
-    if now.is_none() && before.is_none() {
+    let all = [finish::held(root, &base, form::FILE)?, finish::held(root, &tip, form::FILE)?, now];
+    if all.iter().all(Option::is_none) {
         return Err(format!("there is no {} here", form::FILE));
     }
-    for text in before.into_iter().chain(now) {
+    for text in all.into_iter().flatten() {
         for item in form::in_force(form::read(&text).map_err(|why| format!("{}: {why}", form::FILE))?) {
             if !items.contains(&item) {
                 items.push(item);

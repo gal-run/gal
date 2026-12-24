@@ -69,6 +69,8 @@ pub struct Item {
     /// Who decided it, and the day until whose end it counts, written as 2027-03-01. See `in_force`.
     pub owner: Option<String>,
     pub until: Option<String>,
+    /// The number of the decision in the register that it comes from.
+    pub r#ref: Option<String>,
 }
 
 /// The items as they count today. A decision whose date is over doesn't answer by itself any more: it asks a person (Theorem 10 of the paper on governance).
@@ -100,6 +102,16 @@ fn date(days: u64) -> String {
     let part = (5 * of_year + 2) / 153;
     let (day, month) = (of_year - (153 * part + 2) / 5 + 1, if part < 10 { part + 3 } else { part - 9 });
     format!("{:04}-{month:02}-{day:02}", year + era * 400 + u64::from(month <= 2))
+}
+
+/// How many days after 1 January 1970 this day is, by the same method.
+pub fn days(text: &str) -> Option<i64> {
+    let part = |at: std::ops::Range<usize>| text.get(at)?.parse::<i64>().ok();
+    let (year, month, day) = is_date(text).then_some((part(0..4)?, part(5..7)?, part(8..10)?))?;
+    let year = year - i64::from(month <= 2);
+    let of_year = (153 * (month + if month > 2 { -3 } else { 9 }) + 2) / 5 + day - 1;
+    let (era, of_era) = (year / 400, year % 400);
+    Some(era * 146_097 + of_era * 365 + of_era / 4 - of_era / 100 + of_year - 719_468)
 }
 
 /// Is this a day that the calendar has, written as 2027-03-01?
@@ -303,12 +315,16 @@ pub fn whole(text: &str) -> Result<(Vec<Item>, Vec<Event>), String> {
 
 /// The parts of an item. The words of `when` and `then` can't be confused, so a file leaves the two names out.
 fn split(one: Map<String, Value>) -> Result<Item, String> {
-    let mut item = Item { when: Map::new(), on: None, then: Map::new(), owner: None, until: None };
+    let mut item = Item { when: Map::new(), on: None, then: Map::new(), owner: None, until: None, r#ref: None };
     for (key, value) in one {
         let table = |v: &Value| v.as_object().cloned().ok_or(format!("{key} needs braces, such as {{ effect = \"read\", target = \"docs/*\" }}"));
         let fits = match key.as_str() {
             "owner" => {
                 item.owner = Some(value.as_str().filter(|o| !o.trim().is_empty()).ok_or("owner needs a name, such as owner = \"Dana\"")?.into());
+                continue;
+            }
+            "ref" => {
+                item.r#ref = Some(value.as_str().filter(|r| !r.trim().is_empty()).ok_or("ref needs the number of a decision in quotes, such as ref = \"R-12\"")?.into());
                 continue;
             }
             "until" => {

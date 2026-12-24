@@ -1,6 +1,6 @@
 # Run it for your team
 
-Three small services keep what `gal send` brings, and the web app shows it. All of it runs on your own computer or server, with every feature, for free.
+Three small services keep what `gal send` brings, a fourth puts it together for [your risk register](register.md), and the web app shows it. All of it runs on your own computer or server, with every feature, for free.
 
 ```
 cd products/gal
@@ -14,21 +14,22 @@ Then open http://127.0.0.1:3000. You need Rust 1.88, Go 1.26 and Node 24. For a 
 | Configurations API | Does it arrive? |
 | Enforcements API | Does it hold? |
 | Governance API | Who decided it, until when, and what changed? |
+| Compliance API | Does what was decided in your risk register hold? |
 
 ## Settings
 
 | Name | For | Without it |
 |---|---|---|
-| `GAL_ADDR` | where a service listens | `127.0.0.1` with port 8411, 8412 or 8413, only for this computer |
+| `GAL_ADDR` | where a service listens | `127.0.0.1` with port 8411, 8412, 8413 or 8416, only for this computer |
 | `GAL_DATA` | the folder for what they keep | `~/.local/share/gal` |
 | `GAL_TOKEN` | the word that everybody needs who reads or sends reports | needed as soon as others can reach a service |
 | `GAL_DAYS` | for how many days a try counts, and what a computer said about your company's rules | 7 |
 | `GAL_API_URL` | where the web app finds the services, if they have one address | `http://127.0.0.1:8411` for the first |
-| `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL` | where it finds the other two | `GAL_API_URL`, or ports 8412 and 8413 of this computer |
+| `GAL_ENFORCEMENTS_URL`, `GAL_GOVERNANCE_URL`, `GAL_COMPLIANCE_URL` | where it finds the others. The compliance API needs the first two as well | `GAL_API_URL`, or ports 8412, 8413 and 8416 of this computer |
 | `PORT` | where the web app listens, only for this computer | `3000` |
 | `GAL_WEB_HOST` | the name under which your team opens the web app | only `localhost` |
 
-The services speak plain HTTP. For a team, put them behind something that adds HTTPS. Their paths differ, so one address can lead to all three. Without more, everybody who reaches the web app sees everything in it. So let only your team reach it, or let people [sign in with GitHub](team.md).
+The services speak plain HTTP. For a team, put them behind something that adds HTTPS. Their paths differ, so one address can lead to all of them. Without more, everybody who reaches the web app sees everything in it. So let only your team reach it, or let people [sign in with GitHub](team.md).
 
 ## Configurations API
 
@@ -67,6 +68,14 @@ It says `holds` only if a try saw the rule hold, with the rules as they are now,
 The newest report counts, whichever computer sent it. So let one place send it, such as the pipeline of your main branch.
 
 Each change is one line in a record. The web app marks those that make something looser: a refusal that goes or ends sooner, or a permission that comes or lasts longer. A seal covers each line and all lines before it. If somebody changes a line later or takes one out of the middle, the web app says so. It can't see that the newest lines were cut off, or that somebody with the folder in hand wrote the whole record anew.
+
+## Compliance API
+
+| Request | What you get |
+|---|---|
+| `GET /v1/evidence/{project}` | whether each decision with a number holds, as assessment results of OSCAL 1.2.3 |
+
+It keeps no copy of what the others know. It can also bring this [to CISO Assistant](register.md#ciso-assistant).
 
 ## What they keep
 

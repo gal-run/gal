@@ -40,4 +40,4 @@ It ends with exit code 0 when all is well, with 1 when something is against a ru
 - **A rule about `write`** looks at each file that was changed, and with a `text` only at the lines that are new. What was there before isn't this change's fault.
 - **A rule about `finish`** looks at the changed files as they are now, all of each.
 - **A rule about running, reading or connecting** is about what an agent does. A change doesn't show that, and `gal check` says how many of these there are.
-- **A change can't choose its rules.** The rules from before the change count as well as those in it, and the strictest wins. Whoever changes the rules themselves needs a person's yes.
+- **A change can't choose its rules.** The rules from before the change count as well as those in it and those that came into the other branch since, and the strictest wins. Whoever changes the rules themselves needs a person's yes.

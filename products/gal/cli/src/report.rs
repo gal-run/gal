@@ -12,9 +12,11 @@ use crate::loading::loading_view;
 use crate::portable;
 use crate::record::Record;
 use crate::registry;
+use crate::send;
 use crate::servers;
 use crate::spelling;
 use crate::walk::Walked;
+use crate::watch;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, BTreeSet, HashSet};
@@ -522,6 +524,16 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     // What a command settles comes first.
     gaps.sort_by_key(|f| !f.is_command);
     fixes.extend(gaps);
+    // The agents and gal name what they write down after the project's real place.
+    let real = root.canonicalize().unwrap_or_else(|_| root.into());
+    let quiet = watch::watched(&real).into_iter().filter_map(|one| {
+        let (at, name) = (one.quiet()?, one.agent.name());
+        let trust = if one.agent == agent::Agent::Codex { ", type /hooks there and trust them" } else { "" };
+        Some(say(format!("{name} worked here {} without asking gal about your rules.", watch::told(at)), format!("Run gal apply, and start {name} again{trust}.")))
+    });
+    // Nothing else that is said here counts for an agent that doesn't ask, so it comes first.
+    fixes.splice(0..0, quiet);
+    fixes.extend(send::problem(&real).map(|why| say(format!("What your team sees isn't up to date: {why}."), "Run gal send --keep again, or gal send --stop.".into())));
     Report {
         schema: 2,
         project,

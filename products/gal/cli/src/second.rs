@@ -47,7 +47,9 @@ pub fn answer(agent: Agent, asked: &Asked, question: &str) -> Result<(Value, Opt
         }
         Agent::Codex => {
             std::fs::write(folder.0.join("shape.json"), &shape).map_err(|e| e.to_string())?;
-            program.args(["exec", "--ephemeral", "--skip-git-repo-check", "-s", "read-only", "-c", "features.shell_tool=false", "-c", "model_reasoning_effort=medium", "--output-schema", "shape.json", "-o", "answer.json"]);
+            // Without the person's settings, which can name tool servers. Only the sign-in stays.
+            program.args(["exec", "--ephemeral", "--ignore-user-config", "--ignore-rules", "--skip-git-repo-check", "-s", "read-only", "--output-schema", "shape.json", "-o", "answer.json"]);
+            program.args(["features.shell_tool=false", "web_search=\"disabled\"", "model_reasoning_effort=\"medium\""].iter().flat_map(|c| ["-c", c]));
         }
         other => return Err(format!("only Claude Code and Codex can be asked, and not {}", other.name())),
     }

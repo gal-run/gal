@@ -48,6 +48,10 @@ A model proposes, a program tries, and you decide.
 
 A proposal can refuse, ask a person or tell something. It can never allow anything, and it can only start a command that your project already has.
 
+## From your risk register
+
+`gal suggest --from risks.csv` does the same with the decisions of [your risk register](register.md). Each rule then keeps the number, the owner and the last day of its decision.
+
 ## What it sends, and where
 
 Your lines, the names of up to 200 files, and the files that say how your project is built, such as `package.json`. They go to the model of the agent that you use, Claude Code or Codex, with your own sign-in, as they do in every session. `--with codex` and `--model NAME` choose another one. That agent gets no tools and none of your settings for this. In our test project with 15 lines it took half a minute and cost $0.10 at list prices.

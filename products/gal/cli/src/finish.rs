@@ -29,17 +29,70 @@ pub fn files(root: &Path) -> Result<Vec<String>, String> {
     out.into_iter().map(|p| p.into_os_string().into_string().map_err(|p| format!("the name of {} can't be read", p.to_string_lossy()))).collect()
 }
 
-/// Which of the files that are asked about are new, different or gone since this state of the project, each with git's name for its old text. None if git can't
-/// say it. The files are read and compared here: git may start a program that the project names, and it can be told to overlook a change.
-pub fn changed(root: &Path, since: &str, about: &dyn Fn(&str) -> bool) -> Option<BTreeMap<String, Option<String>>> {
-    let tree = String::from_utf8(git(root, &["rev-parse", "--verify", "--quiet", "--end-of-options", &format!("{since}^{{tree}}")])?).ok()?;
-    let list = String::from_utf8(git(root, &["ls-tree", "-r", "-z", tree.trim()])?).ok()?;
-    let mut old: BTreeMap<String, String> = list.split('\0').filter_map(|line| line.split_once('\t')).filter_map(|(about, name)| Some((name.into(), about.split(' ').nth(2)?.into()))).collect();
-    old.retain(|name, _| about(name));
-    let new: Vec<String> = files(root).ok()?.into_iter().filter(|name| about(name) && !old.contains_key(name)).collect();
-    let mut out: BTreeMap<String, Option<String>> = old.into_iter().filter(|(name, id)| !same(root, name, id)).map(|(name, id)| (name, Some(id))).collect();
-    out.extend(new.into_iter().map(|name| (name, None)));
+/// What git kept of a file: in which project, and under which name of its own.
+#[derive(Debug, Clone)]
+pub struct Kept {
+    project: PathBuf,
+    id: String,
+}
+
+impl Kept {
+    pub fn text(&self) -> Option<String> {
+        git(&self.project, &["cat-file", "blob", &self.id]).map(|b| readings(&b))
+    }
+}
+
+/// Which of the files that are asked about are new, different or gone since this state of the project, each with what git kept of it. None if git can't say it. The
+/// files are read and compared here: git may start a program that the project names, and it can be told to overlook a change.
+pub fn changed(root: &Path, since: &str, about: &dyn Fn(&str) -> bool) -> Option<BTreeMap<String, Option<Kept>>> {
+    let mut out = BTreeMap::new();
+    compare(root, "", since, about, &mut out)?;
     Some(out)
+}
+
+/// The same for a project that lies `under` a folder of another one.
+fn compare(project: &Path, under: &str, since: &str, about: &dyn Fn(&str) -> bool, out: &mut BTreeMap<String, Option<Kept>>) -> Option<()> {
+    let text = |args: &[&str]| String::from_utf8(git(project, args)?).ok();
+    let tree = text(&["rev-parse", "--verify", "--quiet", "--end-of-options", &format!("{since}^{{tree}}")])?;
+    // `MODE KIND ID` and the name, and `TAG MODE ID STAGE` and the name.
+    let split = |list: String, id: usize| -> Vec<(String, String, String)> {
+        list.split('\0').filter_map(|line| line.split_once('\t')).filter_map(|(about, name)| Some((name.into(), about.split(' ').next()?.into(), about.split(' ').nth(id)?.into()))).collect()
+    };
+    let mut old: BTreeMap<String, String> = split(text(&["ls-tree", "-r", "-z", tree.trim()])?, 2).into_iter().map(|(name, _, id)| (name, id)).collect();
+    let mut now: BTreeMap<String, (String, String)> = split(text(&["ls-files", "-z", "-t", "--stage"])?, 2).into_iter().map(|(name, tag, id)| (name, (tag, id))).collect();
+    let others = text(&["ls-files", "-z", "--others", "--exclude-standard"])?;
+    now.extend(others.split('\0').filter(|n| !n.is_empty()).map(|n| (n.trim_end_matches('/').to_string(), Default::default())));
+    for (name, (tag, id)) in now {
+        let (path, whole, before) = (project.join(&name), format!("{under}{name}"), old.remove(&name));
+        let found = path.symlink_metadata();
+        // With a sparse checkout, git leaves files out here and keeps them.
+        if tag == "S" && found.is_err() && before.as_ref() == Some(&id) {
+            continue;
+        }
+        if !found.is_ok_and(|m| m.is_dir()) {
+            if about(&whole) && before.as_ref().is_none_or(|id| !same(project, &name, id)) {
+                out.insert(whole, before.map(|id| Kept { project: project.into(), id }));
+            }
+        } else if !path.join(".git").exists() {
+            // A project in the project that wasn't fetched. Only its number can be compared, and nobody sees what is in it.
+            let there = format!("{whole}/");
+            if before.as_ref() != Some(&id) && (about(&whole) || about(&there)) {
+                out.insert(there, None);
+            }
+        } else if before.is_none_or(|id| compare(&path, &format!("{whole}/"), &id, about, out).is_none()) {
+            // It is new here, or git doesn't know its old state any more. So all of it counts.
+            let mut all = Vec::new();
+            below(project, Path::new(&name), &mut all).ok()?;
+            for file in all {
+                let whole = format!("{under}{}", file.to_str()?);
+                if about(&whole) {
+                    out.insert(whole, None);
+                }
+            }
+        }
+    }
+    out.extend(old.into_iter().map(|(name, id)| (format!("{under}{name}"), Some(Kept { project: project.into(), id }))).filter(|(name, _)| about(name)));
+    Some(())
 }
 
 /// Is this file still what git kept under this name?
@@ -48,42 +101,46 @@ fn same(root: &Path, name: &str, id: &str) -> bool {
     let bytes = match path.symlink_metadata() {
         Ok(m) if m.is_symlink() => fs::read_link(&path).ok().map(|to| to.to_string_lossy().into_owned().into_bytes()),
         Ok(m) if m.is_file() => fs::read(&path).ok(),
-        // A project in the project has no text of its own.
-        Ok(_) => return true,
-        Err(_) => None,
+        _ => None,
     };
     let Some(bytes) = bytes else { return false };
     let hex = |algorithm, parts: &[&[u8]]| -> String { ring::digest::digest(algorithm, &parts.concat()).as_ref().iter().map(|b| format!("{b:02x}")).collect() };
     let of = |b: &[u8]| hex(if id.len() == 64 { &ring::digest::SHA256 } else { &ring::digest::SHA1_FOR_LEGACY_USE_ONLY }, &[format!("blob {}\0", b.len()).as_bytes(), b]) == id;
     // git may write lines with another end than it keeps, and it keeps a file of Git LFS as a note with the file's sum.
     let lines = || bytes.windows(2).any(|two| two == b"\r\n") && of(&String::from_utf8_lossy(&bytes).replace("\r\n", "\n").into_bytes());
-    let note = || before(root, id).is_some_and(|note| note.starts_with("version https://git-lfs") && note.contains(&format!("oid sha256:{}\n", hex(&ring::digest::SHA256, &[&bytes]))));
+    let note = || Kept { project: root.into(), id: id.into() }.text().is_some_and(|note| note.starts_with("version https://git-lfs") && note.contains(&format!("oid sha256:{}\n", hex(&ring::digest::SHA256, &[&bytes]))));
     of(&bytes) || lines() || note()
+}
+
+/// git's own name for a state of the project.
+pub fn state(root: &Path, name: &str) -> Option<String> {
+    Some(String::from_utf8(git(root, &["rev-parse", "--verify", "--quiet", "--end-of-options", &format!("{name}^{{commit}}")])?).ok()?.trim().to_string())
 }
 
 /// Where this state of the project and the one that is here went apart. What came in there later isn't part of the change here.
 pub fn apart(root: &Path, since: &str) -> Option<String> {
-    let whole = |state: &str| Some(String::from_utf8(git(root, &["rev-parse", "--verify", "--quiet", "--end-of-options", &format!("{state}^{{commit}}")])?).ok()?.trim().to_string());
-    Some(String::from_utf8(git(root, &["merge-base", &whole(since)?, &whole("HEAD")?])?).ok()?.trim().to_string())
+    Some(String::from_utf8(git(root, &["merge-base", since, &state(root, "HEAD")?])?).ok()?.trim().to_string())
 }
 
-/// What a file with this name held in that state of the project.
-pub fn held(root: &Path, state: &str, name: &str) -> Option<String> {
-    git(root, &["show", "--no-textconv", &format!("{state}:./{name}")]).map(|b| String::from_utf8_lossy(&b).into_owned())
+/// What a file with this name held in that state of the project, or none if there was no such file.
+pub fn held(root: &Path, state: &str, name: &str) -> Result<Option<String>, String> {
+    let name = format!("./{name}");
+    let there = git(root, &["ls-tree", "-z", state, "--", &name]).ok_or(format!("git can't say what was in {state}"))?;
+    if there.is_empty() {
+        return Ok(None);
+    }
+    git(root, &["show", "--no-textconv", &format!("{state}:{name}")]).map(|b| Some(String::from_utf8_lossy(&b).into_owned())).ok_or(format!("git doesn't have {name} of {state} here"))
 }
 
-/// What a file held in that state of the project.
-pub fn before(root: &Path, id: &str) -> Option<String> {
-    git(root, &["cat-file", "blob", id]).map(|b| readings(&b))
-}
-
-/// The project's own settings of git can name a program that git starts. gal runs outside the agent's sandbox, so it doesn't let git start one.
+/// The project's own settings of git can name a program that git starts, also one that fetches what isn't here. gal runs outside the agent's sandbox, so it doesn't
+/// let git start one.
 fn git(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
     let mut git = Command::new("git");
-    git.args(["-c", "core.fsmonitor=false"]).args(args).current_dir(root).stdin(Stdio::null()).stderr(Stdio::null());
+    git.args(["-c", "core.fsmonitor=false", "-c", "protocol.allow=never"]).args(args).current_dir(root).stdin(Stdio::null()).stderr(Stdio::null());
     for (name, _) in std::env::vars_os().filter(|(name, _)| name.to_string_lossy().starts_with("GIT_")) {
         git.env_remove(name);
     }
+    git.env("GIT_NO_LAZY_FETCH", "1").env("GIT_OPTIONAL_LOCKS", "0");
     git.output().ok().filter(|o| o.status.success()).map(|o| o.stdout)
 }
 

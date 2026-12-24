@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { Answers } from '@/components/Answers'
+import { Asks } from '@/components/Asks'
 import { Command } from '@/components/Command'
 import { Decided } from '@/components/Decided'
 import { Holds } from '@/components/Holds'
@@ -22,7 +23,7 @@ export default async function OneProject({ params, searchParams }: { params: Pro
       <p className="muted"><Link href="/projects">Projects</Link></p>
       <h1>{decisions.name}</h1>
       <p className="muted">This project isn&apos;t here any more. The record of its decisions stays.</p>
-      <Decided decisions={decisions} />
+      <Decided decisions={decisions} id={name} />
     </>
   }
   if (!project) return <><h1>Project</h1><Unavailable /></>
@@ -63,7 +64,8 @@ export default async function OneProject({ params, searchParams }: { params: Pro
       <Link href="/docs/scan">What the answers mean</Link>
     </p>
 
+    {proofs && proofs !== 'missing' && <Asks guards={proofs.guards ?? []} days={proofs.days} />}
     <Holds proofs={proofs} />
-    <Decided decisions={decisions} />
+    <Decided decisions={decisions} id={name} />
   </>
 }

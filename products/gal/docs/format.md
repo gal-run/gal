@@ -113,12 +113,12 @@ on = { effect = "finish", target = "docs/*" }
 decide = { judge = "Somebody who has never programmed can understand it." }
 ```
 
-Write a sentence that is true of good work. Claude Code or Codex, whichever you work with, looks at the work with your own sign-in, and without tools. At the end it sees only the files that are new or changed since the last commit, all of them at once. If the sentence isn't true, your agent hears where and why, and goes on.
+Write a sentence that is true of good work. Claude Code or Codex, whichever you work with, looks at the work with your own sign-in, and without tools. At the end it sees only the files that are new or changed since the session began, all of them at once, also if your agent has committed them. If the sentence isn't true, your agent hears where and why, and goes on.
 
 - **It can only refuse.** Its yes is no permission, and every other rule still counts. When it can't be asked, or the work is longer than 100,000 letters, that is a refusal too.
 - **The same work gets the same answer**, so an agent can't ask again until it hears yes.
 - **It can miss something.** The agent that is judged writes what the judge reads. So where a pattern or a program can say it, use that: it is faster, it costs nothing, and nobody can talk it round.
-- **It takes some seconds and costs a little each time.** Prefer `finish` to `write`, where it would look at each single change.
+- **It takes some seconds and costs a little each time.** Prefer `finish` to `write`, where it would look at each single change. And where a command such as `cp` writes a file, it sees only the command, while at the end it sees the file.
 
 ## Who decided, and until when
 
@@ -136,6 +136,7 @@ until = "2027-03-01"
 - **`owner`** is a name. `gal send` shows it to your team, so take one that they know.
 - **`allow` needs both.** Without an owner and a date, `gal apply` leaves a permission out and tells you.
 - A refusal without them counts as before. Your team's page shows that it has no owner.
+- **`ref`** is the number of the decision in [your risk register](register.md), if it comes from there: `ref = "R-12"`. It changes nothing about the rule. It lets your register ask whether the decision holds.
 
 ## Rules that always hold
 
