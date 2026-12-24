@@ -9,9 +9,11 @@ use crate::form::{self, Event};
 use crate::record::sum;
 use crate::servers::no_key;
 use crate::guide;
+use regex::Regex;
 use serde_json::{json, Map, Value};
 use std::fs;
 use std::path::Path;
+use std::sync::LazyLock;
 
 /// So many steps are printed, unless all are asked for.
 const LAST: usize = 20;
@@ -23,8 +25,8 @@ pub fn text(folder: &Path, all: bool) -> String {
     let root = folder.canonicalize().unwrap_or_else(|_| folder.into());
     let mut out = String::from("# Everything that decides what Claude Code does here, in one form.\n");
     if let Some(own) = fs::read_to_string(root.join(form::FILE)).ok().filter(|t| form::read(t).is_ok()) {
-        let own = own.trim_end();
-        out += &format!("\n# {}\n{}\n", form::FILE, own.strip_suffix("[end]").unwrap_or(own).trim());
+        let own = without_key(own.trim_end()).replace(LEFT_OUT, &format!("# {LEFT_OUT}"));
+        out += &format!("\n# {}\n{}\n", form::FILE, own.strip_suffix("[end]").unwrap_or(&own).trim());
     }
     for text in guide::texts(&root, true) {
         if text.places.is_empty() {
@@ -58,10 +60,12 @@ fn item(from: &str, half: &str, parts: &[(&str, Value)]) -> String {
     parts.iter().fold(format!("{from}\n[[{half}]]\n"), |out, (word, value)| out + &format!("{word} = {}\n", written(value)))
 }
 
-/// A value of JSON as TOML writes it in one place.
+/// A value of JSON as TOML writes it in one place. Every text of an item comes through here, so here the keys are left out.
 fn written(value: &Value) -> String {
+    let secret = |name: &str, value: &Value| value.is_string() && no_key(name, "").is_err();
     match value {
-        Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, v)| format!("{} = {}", if k.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') && !k.is_empty() { k.clone() } else { text_of(k) }, written(v))).collect::<Vec<_>>().join(", ")),
+        Value::String(t) if without_key(t) != *t => written(&json!(without_key(t))),
+        Value::Object(o) => format!("{{ {} }}", o.iter().map(|(k, v)| format!("{} = {}", if k.chars().all(|c| c.is_ascii_alphanumeric() || c == '_' || c == '-') && !k.is_empty() { k.clone() } else { text_of(k) }, if secret(k, v) { text_of(LEFT_OUT) } else { written(v) })).collect::<Vec<_>>().join(", ")),
         Value::Array(a) => format!("[{}]", a.iter().map(written).collect::<Vec<_>>().join(", ")),
         Value::String(t) if t.contains('\n') && !t.contains("'''") && !t.contains(|c: char| c.is_control() && c != '\n' && c != '\t') && !t.ends_with('\'') => format!("'''\n{t}'''"),
         Value::String(t) => text_of(t),
@@ -80,7 +84,7 @@ fn controls(root: &Path, file: &str, settings: &Value) -> String {
     let mut out = String::new();
     for (word, rule, found) in all_rules_of(root, settings) {
         if found.is_empty() {
-            out += &format!("\n# {file}. GAL has no pattern for this one: {word} {}\n", rule.replace(char::is_control, " "));
+            out += &format!("\n# {file}. GAL has no pattern for this one: {word} {}\n", without_key(&rule).replace(char::is_control, " "));
         }
         for (effect, target) in found {
             let mut on = Map::from_iter([("effect".to_string(), json!(effect))]);
@@ -95,7 +99,7 @@ fn controls(root: &Path, file: &str, settings: &Value) -> String {
                 tools => tools.split('|').map(|tool| json!({ "effect": effect(tool) })).collect(),
             };
             for hook in group["hooks"].as_array().into_iter().flatten() {
-                let program = without_key(hook["command"].as_str().or(hook["prompt"].as_str()).or(hook["url"].as_str()).unwrap_or("a program"));
+                let program = hook["command"].as_str().or(hook["prompt"].as_str()).or(hook["url"].as_str()).unwrap_or("a program");
                 // gal's own part says nothing that isn't in its file.
                 if program.starts_with("gal follow ") {
                     continue;
@@ -116,19 +120,25 @@ fn controls(root: &Path, file: &str, settings: &Value) -> String {
     let plain = |v: &Value| !v.is_object() && !v.is_null() && !v.is_array();
     for (name, value) in settings.as_object().into_iter().flatten().filter(|(k, v)| plain(v) && !k.starts_with('$')) {
         let name = if name == "effortLevel" { "effort" } else { name };
-        let value = value.as_str().map_or(value.clone(), |t| json!(without_key_named(name, t)));
-        out += &item(file, "guidance", &[("set", Value::Object(Map::from_iter([(name.to_string(), value)])))]);
+        out += &item(file, "guidance", &[("set", Value::Object(Map::from_iter([(name.to_string(), value.clone())])))]);
     }
     out
 }
 
+const LEFT_OUT: &str = "(left out, because it looks like a key)";
+
+/// The text without the lines that seem to hold a key.
 fn without_key(text: &str) -> String {
-    without_key_named("", text)
+    text.split('\n').map(|line| if holds_key(line) { LEFT_OUT } else { line }).collect::<Vec<_>>().join("\n")
 }
 
-/// A key stays out, and so does everything around it.
-fn without_key_named(name: &str, text: &str) -> String {
-    if no_key(name, text).is_ok() { text.into() } else { "(left out, because it looks like a key)".into() }
+/// Does a line hold a key: one that says itself what it is, or a value beside a name such as `API_KEY`? What only names a variable is none.
+fn holds_key(line: &str) -> bool {
+    static VALUE: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"([\w.-]+)["']?\s*[=:]\s*["']?(?:(?i:bearer|basic|token)\s+)?([^\s"',;$<{()\[*][^\s"',;()]{7,})"#).unwrap());
+    let signs = |c: char| !c.is_ascii_alphanumeric() && c != '_' && c != '-';
+    line.contains("PRIVATE KEY-----") || line.split(signs).any(|word| no_key("", word).is_err()) || line.split_whitespace().any(|word| no_key("", word).is_err())
+        // `token = readToken(file)` is a call.
+        || VALUE.captures_iter(line).any(|found| no_key(&found[1], "").is_err() && !line[found.get(0).unwrap().end()..].starts_with('('))
 }
 
 fn effect(tool: &str) -> &str {
@@ -146,7 +156,8 @@ fn steps(root: &Path, all: bool) -> String {
     let part = |name: &str, steps: Vec<Event>| {
         let from = if all { 0 } else { steps.len().saturating_sub(LAST) };
         let left = if from == 0 { String::new() } else { format!(". {from} earlier steps: --all") };
-        if steps.is_empty() { String::new() } else { format!("\n# {name}{left}\n{}", steps[from..].iter().map(form::step).collect::<String>().trim_end().to_string() + "\n") }
+        let open = |e: &Event| form::step(&Event { target: e.target.as_deref().map(without_key), result: e.result.as_deref().map(without_key), ..e.clone() });
+        if steps.is_empty() { String::new() } else { format!("\n# {name}{left}\n{}", steps[from..].iter().map(open).collect::<String>().trim_end().to_string() + "\n") }
     };
     part("What you asked with gal ask, and what happened", asked) + &part("The last session of Claude Code here", session)
 }
@@ -166,7 +177,7 @@ fn transcript(root: &Path, text: &str) -> Vec<Event> {
                 (Some("assistant"), Some("tool_use")) => {
                     let input = &part["input"];
                     let target = ["file_path", "notebook_path", "path", "command", "url", "skill", "subagent_type", "query", "pattern"].iter().find_map(|k| input[*k].as_str());
-                    let target = target.map(|t| without_key(Path::new(t).strip_prefix(root).ok().and_then(Path::to_str).unwrap_or(t)));
+                    let target = target.map(|t| Path::new(t).strip_prefix(root).ok().and_then(Path::to_str).unwrap_or(t).into());
                     out.push((part["id"].as_str().unwrap_or_default().into(), Event { by: by.into(), effect: part["name"].as_str().map(|n| effect(n).into()), target, allowed: true, ..Event::default() }));
                 }
                 (Some("user"), Some("tool_result")) => {
@@ -184,6 +195,38 @@ fn transcript(root: &Path, text: &str) -> Vec<Event> {
 }
 
 fn cut(text: &str) -> String {
+    // First the keys, because half of one doesn't look like one.
+    let text = without_key(text);
     let short: String = text.chars().take(RESULT).collect();
-    without_key(&if short.len() < text.len() { format!("{short} … ({} letters)", text.chars().count()) } else { short })
+    if short.len() < text.len() { format!("{short} … ({} letters)", text.chars().count()) } else { short }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn a_key_stays_out_and_the_rest_stays() {
+        let made_up = "a1".repeat(12);
+        for line in [
+            format!("export API_KEY={made_up}"),
+            format!("  \"password\": \"{made_up}\","),
+            format!("curl -H 'Authorization: Bearer {made_up}' https://a.org"),
+            format!("[\"sk-{made_up}\"]"),
+            format!("(ghp_{made_up})"),
+            format!("DB_PASSWORD: '{made_up}'"),
+            "git clone https://me:hunter2@a.org/b".into(),
+            "-----BEGIN PRIVATE KEY-----".into(),
+        ] {
+            assert_eq!(without_key(&format!("before\n{line}\nafter")), format!("before\n{LEFT_OUT}\nafter"), "{line}");
+        }
+        for line in ["Never print a password.", "const token = readToken(file)", "API_KEY=$API_KEY npm test", "Authorization: Bearer ${TOKEN}", "The key: ask Dana", "tests: 12 passed", "sk-learn", "https://a.org/b?page=2"] {
+            assert_eq!(without_key(line), line);
+        }
+        // In an item, wherever it stands.
+        let one = item("a", "control", &[("on", json!({ "effect": "run", "target": format!("a --key={made_up}") })), ("set", json!({ "password": "x", "effort": "low" })), ("say", json!(["a", { "program": format!("TOKEN={made_up} a") }]))]);
+        assert!(one.matches(LEFT_OUT).count() == 3 && !one.contains(&made_up) && !one.contains("\"x\"") && one.contains("low"), "{one}");
+        // Half of a key at the place where a long result is cut.
+        assert!(!cut(&format!("{} sk-{made_up}", "x".repeat(RESULT - 12))).contains("sk-"));
+    }
 }

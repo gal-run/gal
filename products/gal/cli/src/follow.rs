@@ -44,7 +44,7 @@ pub fn run(args: Vec<String>) -> i32 {
         if call["hook_event_name"] == "PreToolUse" {
             std::thread::spawn(give_up);
         }
-        Ok(agent.told(&moment, Moment::new(agent, &call)?.answer()?))
+        Ok(agent.told(&moment, call["tool_name"].as_str().unwrap_or_default(), Moment::new(agent, &call)?.answer()?))
     });
     match answer {
         Ok(answer) => {
@@ -296,8 +296,9 @@ impl<'a> Moment<'a> {
             return Ok(if files.is_empty() { vec![Event { text: Some(patch.into()), ..event("write", None) }] } else { each.collect() });
         }
         let lower = tool.to_lowercase();
-        let named = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).find(|e| self.agent.means(tool, e));
-        let effect = effect_of(tool).or(named).unwrap_or(&lower);
+        // One rule can name this tool and another one its server. Both count.
+        let mut named: BTreeSet<&str> = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).filter(|e| self.agent.means(tool, e)).collect();
+        let effect = effect_of(tool).or(named.pop_last()).unwrap_or(&lower);
         let path = text("file_path").or(text("notebook_path")).or(text("path"));
         let urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
         // What belongs to an action comes before it.
@@ -322,6 +323,7 @@ impl<'a> Moment<'a> {
             (_, Some(url), _) => host(url),
             (.., skill) => skill.map(place),
         };
+        all.extend(named.into_iter().map(|other| Event { part: true, ..event(other, target.clone()) }));
         all.push(event(effect, target));
         // What a command writes stands in the command, if it stands anywhere.
         let parts = input["edits"].as_array().into_iter().flatten().filter_map(|e| e["new_string"].as_str()).collect::<Vec<_>>().join("\n");
@@ -570,13 +572,16 @@ fn end_of(text: &str) -> String {
 /// The files that a patch touches, as Codex writes one, each with what is added to it.
 fn patched(patch: &str) -> Vec<(String, String)> {
     let heads = ["*** Add File: ", "*** Update File: ", "*** Delete File: ", "*** Move to: "];
-    let mut files: Vec<(String, String)> = Vec::new();
+    let (mut files, mut from): (Vec<(String, String)>, usize) = (Vec::new(), 0);
     for line in patch.lines() {
         if let Some(file) = heads.iter().find_map(|h| line.trim_start().strip_prefix(h)) {
+            // With a space in front, this can also be a line that was there before. Then what comes now is still added to the file before.
+            if !line.starts_with(char::is_whitespace) {
+                from = files.len();
+            }
             files.push((file.trim().into(), String::new()));
-        } else if let (Some((_, text)), Some(added)) = (files.last_mut(), line.strip_prefix('+')) {
-            text.push_str(added);
-            text.push('\n');
+        } else if let Some(added) = line.strip_prefix('+') {
+            files.iter_mut().skip(from).for_each(|(_, text)| text.extend([added, "\n"]));
         }
     }
     files

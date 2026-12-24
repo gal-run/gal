@@ -1286,14 +1286,23 @@ impl Line {
             let command = |w: &str| Some(read(w)).is_some_and(|l| !l.lost || l.commands.iter().any(|o| is_known(o.head())));
             texts.extend(one.words.iter().skip(1).filter(|w| w.contains(char::is_whitespace) && deep <= DEEP && command(w)).cloned());
         }
-        for at in starts {
-            let mut this = one.clone();
-            if at > 0 {
-                this = Single { words: one.words[at..].to_vec(), into: Vec::new(), values: Vec::new(), folders: folders.clone(), ..this };
-                // `gitleaks git --staged` isn't git, and git has no such option.
-                while let Some(odd) = this.git_odd().filter(|_| guessed) {
-                    this.words.remove(odd);
+        let mut readings: Vec<(usize, Single)> = starts.into_iter().rev().map(|at| match at {
+            0 => (0, one.clone()),
+            _ => (at, Single { words: one.words[at..].to_vec(), into: Vec::new(), values: Vec::new(), folders: folders.clone(), ..one.clone() }),
+        }).collect();
+        while let Some((at, mut this)) = readings.pop() {
+            // `gitleaks git --staged` isn't git, and git has no such option. Whether the word after it belongs to it, nobody knows, so both ways count.
+            if let Some(odd) = this.git_odd().filter(|_| guessed && at > 0) {
+                this.words.remove(odd);
+                if this.words.get(odd).is_some_and(|w| !w.starts_with('-')) {
+                    let mut other = this.clone();
+                    other.words.remove(odd);
+                    readings.push((at, other));
                 }
+                readings.push((at, this));
+                continue;
+            }
+            if at > 0 {
                 if this.words[0].contains(|c: char| c.is_ascii_uppercase()) {
                     self.start(this, deep + 1);
                     continue;
@@ -1543,7 +1552,7 @@ mod tests {
     fn question_026_a_command_behind_others_is_seen() {
         for line in [
             "timeout 5 git push", "env -i C=2 git push", "A=1 sudo -n git push", "sudo -u root git push", "/usr/bin/sudo git push", "sudo env -u X nice -n 10 git push", "flock /tmp/a git push", "env -S 'git push'", "su me -c 'ls; git push'",
-            "git -C app push", "launch git --new push", "launch git --attr-source HEAD push", "git --attr-source HEAD push", "git --attr-source=HEAD push", "git --namespace a -c b=c push", "git --no-optional-locks -P push", "git -c a=b -c c=d -C app --no-pager push", "cat <<EOF\n$(git push)\nEOF", "cat <<EOF | sh\ngit push\nEOF", "sudo bash <<'EOF'\ngit push\nEOF", "bash <<< 'git push'", "echo 'git push' | sh",
+            "git -C app push", "launch git --new push", "launch git --attr-source HEAD push", "launch git --config-env a.b=c push", "launch git --new x --newer y push", "launch git --new x -C a push", "git --attr-source HEAD push", "git --attr-source=HEAD push", "git --namespace a -c b=c push", "git --no-optional-locks -P push", "git -c a=b -c c=d -C app --no-pager push", "cat <<EOF\n$(git push)\nEOF", "cat <<EOF | sh\ngit push\nEOF", "sudo bash <<'EOF'\ngit push\nEOF", "bash <<< 'git push'", "echo 'git push' | sh",
             "echo $((1<<2))\ngit push\n2\n", "((1<<2))\ngit push\n2\n", "echo $(( (1)<<2 ))\ngit push\n2\n", "cat <<\"E F\"\nE F\ngit push\nE\n", "cat <<EOF\n EOF\nEOF\ngit push", "cat <<EOF\na \\\nEOF\nEOF\ngit push", "cat <<-EOF\n\tEOF\ngit push",
             "echo $'\\''; git push; echo $'\\''", "time -p git push", "sudo -n -u a -g b -p c -h d git push", "timeout -s KILL 5 git push", "{ echo git push; } | sh", "echo git push | sh -o errexit", "xargs git <<EOF\npush\nEOF", "echo a; echo push | xargs git", "trap 'git push' EXIT",
             "function f { git push; }; f", "echo \"echo git push\" | sh | sh", "/usr/bin/git push", "echo `echo \\`git push\\``", "diff <(git push) a", "git submodule foreach 'git push'", "find . -name a -exec git push \\;", "echo push | xargs git",
@@ -1563,7 +1572,7 @@ mod tests {
         ] {
             assert!(read(line).lost, "{line}: {:?}", texts(line));
         }
-        for line in ["echo \"it's\"; sh \"$A\"", "git log -S Context::new", "gitleaks git --staged --no-banner .", "git add a/PROTOCOL.md", "git send-email --to a@b.c d", "git --no-pager log", "git --git-dir=a --work-tree=b status", "git commit -m 'Text::a in b'", "git grep -O a", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
+        for line in ["echo \"it's\"; sh \"$A\"", "git log -S Context::new", "gitleaks git --staged --no-banner .", "git add a/PROTOCOL.md", "git send-email --to a@b.c d", "git --no-pager log", "git --attr-source HEAD log", "git --git-dir=a --work-tree=b status", "git commit -m 'Text::a in b'", "git grep -O a", "A=1", "A=$(a)", "> a", "()", "grep '{' a", "function f { a; }; f", "if a; then { b; }; fi", "crontab -l", "f() { a; }", "printf '%s\\n' a", "echo 'a\\nb' > c; sh d", "bash <<'E'\nsed 's/\\(a\\)/%/' b\nE", "((A++)); ((A = 1 + 2)); for ((i=0; i < 3; i++)); do a; done", "echo $(a $(b $(c)))", "cd \"$A\" && ls", "for f in *; do wc $f; done", "a=(b \"$C\"); d \"${a[@]}\"", "if [ -n \"$A\" ]; then b; fi", "HOME=a b", "f() { a; }; f", "git log HEAD@{1}", "awk '{print $1}' a"] {
             assert!(!read(line).lost, "{line}");
         }
     }

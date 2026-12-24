@@ -861,7 +861,8 @@ fn from_claude(root: &Path, rule: &str) -> Vec<Place> {
         let effect = match rule {
             "Bash" => "run",
             "WebFetch" => "connect",
-            tool if tool.starts_with("mcp__") && !tool.contains('*') => tool,
+            // `mcp__a` and `mcp__a__*` both mean every tool of the server `a`.
+            tool if tool.strip_suffix("__*").unwrap_or(tool).strip_prefix("mcp__").is_some_and(|t| !t.contains('*')) => tool.strip_suffix("__*").unwrap_or(tool),
             _ => return Vec::new(),
         };
         return vec![(effect.into(), None)];

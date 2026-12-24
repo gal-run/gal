@@ -186,19 +186,26 @@ impl Agent {
         }
     }
 
-    /// Is this tool of a server what the format calls `effect`? OpenCode joins the two names with one line, so only the items know where the first one ends.
+    /// Is this tool of a server what the format calls `effect`? The name of a server alone means each of its tools. Agents differ in the signs and capitals that they
+    /// keep, and OpenCode joins the two names with one line, so that only the items know where the first one ends.
     pub fn means(self, tool: &str, effect: &str) -> bool {
-        let sign = |c: char| if c.is_ascii_alphanumeric() || c == '-' { c } else { '_' };
-        self == Agent::OpenCode && effect.strip_prefix("mcp__").is_some_and(|e| e.replacen("__", "_", 1).chars().map(sign).eq(tool.chars()))
+        let plain = |name: &str| name.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect::<String>();
+        let Some(name) = effect.strip_prefix("mcp__") else { return false };
+        let (begin, between) = match self {
+            Agent::OpenCode => (name.replacen("__", "_", 1), if name.contains("__") { None } else { Some("_") }),
+            _ => (effect.into(), Some("__")),
+        };
+        plain(tool).strip_prefix(&plain(&begin)).is_some_and(|more| more.is_empty() || between.is_some_and(|b| more.starts_with(b)))
     }
 
-    /// The answer in its own words. `moment` is what it called this moment.
-    pub fn told(self, moment: &str, reply: Reply) -> Value {
+    /// The answer in its own words. `moment` is what it called this moment, and `tool` is ours for what it does.
+    pub fn told(self, moment: &str, tool: &str, reply: Reply) -> Value {
         let mut out = Map::from_iter([("hookEventName".to_string(), json!(moment))]);
         let mut whole = Map::new();
         if self == Agent::OpenCode {
             let mut input = reply.input;
-            for (theirs, ours) in OPENCODE_PARTS {
+            // Only a patch has its text there. In a command, `command` is its own word too.
+            for (theirs, ours) in OPENCODE_PARTS.into_iter().filter(|(_, ours)| *ours != "command" || tool == "apply_patch") {
                 let part = input.as_mut().and_then(|i| i.as_object_mut()?.shift_remove(ours));
                 input.iter_mut().zip(part).for_each(|(i, part)| i[theirs] = part);
             }

@@ -926,7 +926,7 @@ fn a_question_holds_what_the_request_needs() {
     };
     let ask = |args: &[&str]| {
         let path = format!("{}:{}", bin.display(), std::env::var("PATH").unwrap());
-        let out = Command::new(env!("CARGO_BIN_EXE_gal")).arg("ask").args(args).current_dir(p.root.join("test")).env("PATH", path).env("HOME", &home).env_remove("XDG_STATE_HOME").stdin(Stdio::null()).output().unwrap();
+        let out = Command::new(env!("CARGO_BIN_EXE_gal")).arg("ask").args(args).current_dir(p.root.join("test")).env("PATH", path).env("HOME", &home).env("GAL_TEST_MANAGED", home.join("managed")).env_remove("XDG_STATE_HOME").stdin(Stdio::null()).output().unwrap();
         (out.status.code().unwrap(), String::from_utf8(out.stdout).unwrap() + &String::from_utf8(out.stderr).unwrap())
     };
     says(&[]);
@@ -979,6 +979,10 @@ fn a_question_holds_what_the_request_needs() {
         assert_eq!(ask(&["--show", "Look at src/c.js"]).1.contains(whole), there, "{settings}");
     }
     fs::remove_file(p.root.join(".claude/settings.local.json")).unwrap();
+    // The same for what a company wrote.
+    p.put("../home/managed/managed-settings.json", "{\"hooks\": {\"PreToolUse\": [{\"matcher\": \"*\", \"hooks\": [{\"type\": \"command\", \"command\": \"guard\"}]}]}}");
+    assert!(!ask(&["--show", "Look at src/c.js"]).1.contains(whole));
+    fs::remove_file(p.root.join("../home/managed/managed-settings.json")).unwrap();
     // What it shows is what it would send, and it sends nothing.
     fs::remove_file(bin.join("question")).unwrap();
     let (code, shown) = ask(&["--show", "Write docs/a.md"]);
@@ -1142,4 +1146,52 @@ fn the_whole_agent_is_one_text() {
     }
     assert!(text.contains("GAL has no pattern for this one: deny Read(~/x/**)"));
     assert!(!text.contains("not-for-anyone") && !text.contains("sk-ant") && text.contains("left out, because it looks like a key"));
+}
+
+/// A rule about a tool server is about each of its tools, however the agent writes their names. Two rules about one tool both count.
+#[test]
+fn a_rule_about_a_server_is_about_all_its_tools() {
+    let deny = |effect: &str| format!("[[control]]\non = {{ effect = \"{effect}\" }}\ndecide = \"deny\"\n\n");
+    let p = Project::new(&format!("{}{}[[control]]\non = {{ effect = \"mcp__shop__read\" }}\ndecide = \"ask\"\n\n{}[end]\n", deny("mcp__GitHub"), deny("mcp__a-b__Push"), deny("mcp__shop")));
+    for (tool, want) in [("mcp__GitHub__create_issue", "deny"), ("mcp__github__create", "deny"), ("mcp__a-b__Push", "deny"), ("mcp__a-b__pull", "nothing"), ("mcp__shop__read", "deny"), ("mcp__shopping__read", "nothing")] {
+        assert_eq!(p.does("codex", tool, json!({ "x": 1 })), want, "{tool}");
+        assert_eq!(p.does("claude", tool, json!({ "x": 1 })), want, "{tool}");
+    }
+    for (tool, refused) in [("GitHub_create_issue", true), ("a-b_Push", true), ("a-b_pull", false), ("shop_read", true), ("shopping_read", false)] {
+        assert_eq!(p.follow("opencode", "two", "PreToolUse", tool, json!({ "x": 1 })).unwrap()["refuse"].is_string(), refused, "{tool}");
+    }
+}
+
+/// Claude Code's rule for a whole server means the same when it is taken over.
+#[test]
+fn a_server_that_claude_code_refuses_is_refused_everywhere() {
+    let p = Project::new("");
+    fs::remove_file(p.root.join(".agents/rules.gal")).unwrap();
+    p.put(".claude/settings.json", "{\"permissions\": {\"deny\": [\"mcp__github\", \"mcp__mail__*\", \"mcp__*\"]}}\n");
+    let out = p.gal(&["apply", "--import"], None);
+    assert!(out.status.success() && String::from_utf8_lossy(&out.stdout).contains("mcp__*"), "a rule that can't be taken over is named");
+    for tool in ["mcp__github__create_issue", "mcp__mail__send"] {
+        assert_eq!(p.does("codex", tool, json!({})), "deny", "{tool}");
+    }
+}
+
+/// What a rule replaces arrives at each tool under the name that the tool knows.
+#[test]
+fn a_replaced_command_arrives_at_opencode() {
+    let p = Project::new("[[control]]\non = { effect = \"run\" }\nreplace = [\"^npm \", \"pnpm \"]\n\n[end]\n");
+    let input = p.follow("opencode", "one", "PreToolUse", "bash", run("npm test")).unwrap()["input"].clone();
+    assert_eq!(input, run("pnpm test"));
+    let p = Project::new("[[control]]\non = { effect = \"write\" }\nreplace = [\"draft\", \"final\"]\n\n[end]\n");
+    let patch = |word: &str| json!({ "patchText": format!("*** Begin Patch\n*** Add File: a\n+{word}\n*** End Patch") });
+    assert_eq!(p.follow("opencode", "one", "PreToolUse", "apply_patch", patch("draft")).unwrap()["input"], patch("final"));
+}
+
+/// In a patch, a line with a space in front is text that was there before. Codex also takes some of them for headings, so what is added counts for both files.
+#[test]
+fn a_patch_cant_put_its_text_into_another_file() {
+    let p = Project::new("[[control]]\non = { effect = \"write\", target = \"src/*\", text = \"secret\" }\ndecide = \"deny\"\n\n[end]\n");
+    let patch = |lines: &str| json!({ "command": format!("*** Begin Patch\n*** Update File: src/a\n@@\n{lines}\n*** End Patch") });
+    assert_eq!(p.does("codex", "apply_patch", patch(" *** Update File: docs/b\n+secret")), "deny");
+    assert_eq!(p.does("codex", "apply_patch", patch("*** Update File: docs/b\n@@\n+secret")), "nothing");
+    assert_eq!(p.does("codex", "apply_patch", patch("-old\n+new")), "nothing");
 }

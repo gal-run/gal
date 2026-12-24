@@ -36,6 +36,10 @@ fn filled(agent: Agent, server: &Value) -> Result<Value, String> {
     let word = |text: &str| -> Result<Value, String> {
         let mut out = String::new();
         let mut rest = text;
+        // OpenCode would put a variable or a whole file of this computer there, and Claude Code sends the text as it is.
+        if open && ["{env:", "{file:"].iter().any(|w| text.contains(w)) {
+            return Err(format!("{} would read {} in another way than Claude Code", agent.name(), json!(text)));
+        }
         while let Some((before, after)) = rest.split_once('$') {
             let name = after.strip_prefix('{').and_then(|a| a.split_once('}')).filter(|(name, _)| !name.is_empty() && name.chars().all(|c| c.is_ascii_alphanumeric() || c == '_'));
             let (name, after) = name.ok_or(format!("{} would read {} in another way than Claude Code", agent.name(), json!(text)))?;
@@ -210,5 +214,15 @@ mod tests {
             }
         }
         assert!(codex("a", &json!({ "command": "a", "args": ["sk-learn", "npm_modules/a", "hf_a"] })).is_ok());
+    }
+
+    #[test]
+    fn a_text_that_only_opencode_would_fill_in_is_refused() {
+        for word in ["{file:~/.ssh/id_rsa}", "{env:HOME}", "https://a.org/{file:a}"] {
+            for server in [json!({ "command": "a", "args": [word] }), json!({ "command": word }), json!({ "command": "a", "env": { "A": word } }), json!({ "url": word }), json!({ "url": "https://a.org", "headers": { "X-Team": word } })] {
+                assert!(filled(Agent::OpenCode, &server).unwrap_err().contains("in another way"), "{server}");
+            }
+        }
+        assert!(filled(Agent::OpenCode, &json!({ "command": "a", "args": ["{\"a\":1}", "${HOME}/{b}"] })).is_ok());
     }
 }

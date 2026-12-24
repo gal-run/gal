@@ -134,26 +134,34 @@ fn area(root: &Path, file: &Path) -> Option<PathBuf> {
     Some(folder.canonicalize().unwrap_or_else(|_| folder.into()))
 }
 
+/// So many files can pull in one another. From there on, a file is read alone.
+const DEEP: usize = 5;
+
 /// A text with the files that it pulls in after it, over at most five files as Claude Code does. Claude Code asks a person before a project pulls in a file from
 /// elsewhere, because it could be a private one. gal can't ask here, so it leaves such a file out and says so.
 fn read(file: &Path, area: Option<&Path>, depth: usize) -> Option<String> {
+    if let Some(area) = area.filter(|a| !lies_in(a, file)) {
+        return file.exists().then(|| format!("(gal left {} out, because it is outside of this project.)", short(area, file)));
+    }
     let mut text = std::fs::read_to_string(file).ok()?;
-    if depth < 5 {
+    if depth < DEEP {
         for pulled in imports(&text) {
             let path = match pulled.strip_prefix("~/").and_then(|p| Some(PathBuf::from(std::env::var_os("HOME")?).join(p))) {
                 Some(path) => path,
                 None if pulled.starts_with('/') => PathBuf::from(&pulled),
                 None => beside(&file.to_string_lossy(), &pulled).into(),
             };
-            let outside = area.is_some_and(|a| path.canonicalize().is_ok_and(|p| !p.starts_with(a)));
-            if outside {
-                text.push_str(&format!("\n\n(gal left {pulled} out, because it is outside of this project.)"));
-            } else if let Some(more) = read(&path, area, depth + 1) {
+            if let Some(more) = read(&path, area, depth + 1) {
                 text.push_str(&format!("\n\n{}", more.trim()));
             }
         }
     }
     Some(text)
+}
+
+/// Whether a file really is there, and not only a name that leads somewhere else.
+fn lies_in(folder: &Path, file: &Path) -> bool {
+    folder.canonicalize().is_ok_and(|folder| file.canonicalize().is_ok_and(|f| f.starts_with(folder)))
 }
 
 /// The name of a file as a person writes it.
@@ -203,7 +211,7 @@ pub fn skills(root: &Path) -> Vec<Skill> {
     for folder in [".claude/skills", ".agents/skills"] {
         for skill in std::fs::read_dir(root.join(folder)).into_iter().flatten().flatten() {
             let name = skill.file_name().to_string_lossy().into_owned();
-            let Ok(text) = std::fs::read_to_string(skill.path().join("SKILL.md")) else { continue };
+            let Some(text) = read(&skill.path().join("SKILL.md"), Some(root), DEEP) else { continue };
             let (front, rest) = front(&text).unwrap_or(("", &text));
             if !out.iter().any(|s| s.name == name) && value(front, "disable-model-invocation") != ["true"] {
                 out.push(Skill { file: format!("{folder}/{name}/SKILL.md"), about: value(front, "description").concat(), text: rest.into(), name });
@@ -218,7 +226,7 @@ pub fn skills(root: &Path) -> Vec<Skill> {
 pub fn helpers(root: &Path) -> Vec<Skill> {
     let files = std::fs::read_dir(root.join(".claude/agents")).into_iter().flatten().flatten().map(|f| f.path()).filter(|f| f.extension().is_some_and(|e| e == "md"));
     let read = |file: PathBuf| {
-        let text = std::fs::read_to_string(&file).ok()?;
+        let text = read(&file, Some(root), DEEP)?;
         let (front, rest) = front(&text)?;
         Some(Skill { name: value(front, "name").concat(), file: short(root, &file), about: value(front, "description").concat(), text: rest.into() })
     };
@@ -287,6 +295,18 @@ mod tests {
         let all = always(&root, false);
         assert!(all.contains("Tabs, always.") && !all.contains("PRIVATE"), "{all}");
         assert_eq!(all.matches("outside of this project").count(), 3, "{all}");
+        // A name in the project that leads out of it is the same.
+        std::fs::remove_file(root.join("CLAUDE.md")).unwrap();
+        std::os::unix::fs::symlink(&secret, root.join("CLAUDE.md")).unwrap();
+        for part in [".claude/skills/a", ".claude/agents"] {
+            std::fs::create_dir_all(root.join(part)).unwrap();
+        }
+        std::fs::write(&secret, "---\nname: a\ndescription: PRIVATE\n---\nPRIVATE").unwrap();
+        std::os::unix::fs::symlink(&secret, root.join(".claude/skills/a/SKILL.md")).unwrap();
+        std::os::unix::fs::symlink(&secret, root.join(".claude/agents/a.md")).unwrap();
+        assert!(!always(&root, false).contains("PRIVATE") && helpers(&root).is_empty());
+        assert!(skills(&root)[0].text.contains("outside of this project") && skills(&root)[0].about.is_empty());
+        std::fs::write(&secret, "PRIVATE").unwrap();
         // Above the project, a file may pull in what lies beside it.
         std::fs::write(top.join("CLAUDE.md"), "Above.\n@secret.md\n").unwrap();
         assert!(always(&root, false).contains("PRIVATE"));

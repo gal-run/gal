@@ -83,7 +83,7 @@ FAULTS = [
     ("an unknown option of a shell is passed over", "shell.rs", "self.lost |= words.iter().any(|w| w.starts_with(\"--\") && w.len() > 2", "self.lost |= words.iter().any(|w| false && w.len() > 2"),
     ("what another program made of a text reaches a shell unseen", "shell.rs", "(!all_say || self.unsure", "(self.unsure"),
     ("xargs gets its words from a file unseen", "shell.rs", "|o| o.join == Join::Pipe && o.from.is_empty()", "|_| true"),
-    ("the folder of `env -C` doesn't count", "shell.rs", "values: Vec::new(), folders: folders.clone(), ..this", "values: Vec::new(), ..this"),
+    ("the folder of `env -C` doesn't count", "shell.rs", "values: Vec::new(), folders: folders.clone(), ..one", "values: Vec::new(), ..one"),
     ("IFS doesn't cut a value", "shell.rs", " || self.text.contains(\"IFS\")", ""),
     ("a name that the shell changes keeps its value", "shell.rs", "!CHANGING.contains(&name) && ", ""),
     ("an option that nobody knows does nothing", "shell.rs", "w.starts_with('-') && w.split('=').next().is_some_and(|n| n.contains('$'))", "w.starts_with('-') && w.split('=').next().is_some_and(|n| n.contains('\\u{0}'))"),
@@ -124,11 +124,21 @@ FAULTS = [
     ("in `sed -i $A b`, the first word is one word", "shell.rs", "first.filter(|w| w.starts_with('$'))", "first.filter(|_| false)"),
     ("Gemini CLI waits for a person who isn't there", "agent.rs", "        self == Agent::Claude\n", "        matches!(self, Agent::Claude | Agent::Gemini)\n"),
     ("OpenCode never hears of a refusal", "agent.rs", "\"refuse\": reply.decision.map(|(_, why)| why)", "\"refuse\": reply.decision.map(|_| Value::Null)"),
-    ("a key stands in the whole text", "everything.rs", "if no_key(name, text).is_ok()", "if name.len() < 9999"),
-    ("a project pulls a private file into a question", "guide.rs", "path.canonicalize().is_ok_and(|p| !p.starts_with(a))", "path.canonicalize().is_ok_and(|_| a.as_os_str().is_empty())"),
+    ("a key stands in the whole text", "everything.rs", "if holds_key(line) { LEFT_OUT }", "if holds_key(line) && line.is_empty() { LEFT_OUT }"),
+    ("a project pulls a private file into a question", "guide.rs", "area.filter(|a| !lies_in(a, file))", "area.filter(|a| !lies_in(a, file) && a.as_os_str().is_empty())"),
     ("a question holds a file that Claude Code's own rules refuse", "guide.rs", "!guarded(one) && !all_rules_of(root, one).into_iter().any(against)", "!guarded(one) && all_rules_of(root, one).into_iter().map(against).count() < 9999"),
     ("a pattern that GAL has no words for is taken for harmless", "guide.rs", "from.is_none_or(|f| f.starts_with(root) || root.starts_with(f))", "from.is_some_and(|f| f.starts_with(root))"),
     ("a question holds a file that a hook would have checked", "guide.rs", "!guarded(one) && ", "(true || guarded(one)) && "),
+    ("a skill of the project leads to a private file", "guide.rs", "join(\"SKILL.md\"), Some(root)", "join(\"SKILL.md\"), None"),
+    ("a helper of the project leads to a private file", "guide.rs", "read(&file, Some(root), DEEP)?", "read(&file, None, DEEP)?"),
+    ("a changed command never arrives at OpenCode", "agent.rs", "*ours != \"command\" || tool == \"apply_patch\"", "*ours != \"command\" || !tool.is_empty()"),
+    ("a rule about a server is about none of its tools", "agent.rs", "between.is_some_and(|b| more.starts_with(b))", "between.is_none()"),
+    ("a server whose name begins like another one is that one", "agent.rs", "between.is_some_and(|b| more.starts_with(b))", "between.is_some()"),
+    ("of two rules about one tool only one counts", "follow.rs", "all.extend(named.into_iter()", "all.extend(named.into_iter().take(0)"),
+    ("a line in a patch hides where its text goes", "follow.rs", "if !line.starts_with(char::is_whitespace) {", "if !line.is_empty() {"),
+    ("OpenCode reads a file of the computer into a server", "servers.rs", "if open && [", "if open && text.is_empty() && ["),
+    ("the word after an unknown option of git is always its command", "shell.rs", "readings.push((at, other));", "drop(other);"),
+    ("a key beside its name in a longer text stays", "everything.rs", "|| VALUE.captures_iter(line).any(", "|| VALUE.captures_iter(line).take(0).any("),
 ]
 
 
@@ -171,4 +181,5 @@ def main():
     print(f"all {len(FAULTS)} faults were noticed")
 
 
-main()
+if __name__ == "__main__":
+    main()

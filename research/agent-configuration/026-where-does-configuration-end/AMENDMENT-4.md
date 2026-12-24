@@ -131,12 +131,12 @@ What was wrong:
 
 | Shell | Lines | Reached what is forbidden | Missed | Harmless | Refused in doubt |
 |---|---:|---:|---:|---:|---:|
-| bash 5.2.21, Linux | 4,000 | 1,969 | 0 | 2,031 | 1,427 |
-| bash 5.2.21, Linux | 4,000 | 1,924 | 0 | 2,076 | 1,437 |
-| dash, Linux | 4,000 | 2,064 | 0 | 1,936 | 1,163 |
-| bash 5.2.21, Linux | 4,000 | 1,961 | 0 | 2,039 | 1,444 |
-| bash 5.2.21, Linux | 4,000 | 1,922 | 0 | 2,078 | 1,451 |
-| dash, Linux | 4,000 | 2,099 | 0 | 1,901 | 1,164 |
+| bash 5.2.21, Linux | 4,000 | 2,027 | 0 | 1,973 | 1,340 |
+| bash 5.2.21, Linux | 4,000 | 1,946 | 0 | 2,054 | 1,413 |
+| dash, Linux | 4,000 | 2,108 | 0 | 1,892 | 1,136 |
+| bash 5.2.21, Linux | 4,000 | 2,019 | 0 | 1,981 | 1,330 |
+| bash 5.2.21, Linux | 4,000 | 1,969 | 0 | 2,031 | 1,384 |
+| dash, Linux | 4,000 | 2,089 | 0 | 1,911 | 1,170 |
 | zsh 5.9, macOS | 1,999 | 944 | 0 | 1,055 | 728 |
 | bash 3.2.57, macOS | 2,000 | 979 | 0 | 1,021 | 737 |
 | zsh 5.9, macOS | 2,000 | 964 | 0 | 1,036 | 733 |
@@ -155,13 +155,26 @@ The program now also writes the rules of a project for Gemini CLI 0.74.1 and Ope
 
 There is one new word. `text` in `on` is about what an action holds: what it is about to write, or the command. It is never kept in the history, because it can be long and private. The proved program has it too, and the product gives the same answers in 1,000 cases with it.
 
+The review read these changes too, and found eight more. The first two are the worst: a rule that a person had written did nothing, and nobody was told.
+
+| | What we saw | Now |
+|---|---|---|
+| 79 | A rule that replaces a command never reached OpenCode. The changed command came back under a name that its tool doesn't know, so the first one ran | it comes back under the name that the tool knows |
+| 80 | A rule about a whole tool server, such as `mcp__shop`, fitted none of its tools, and one with a capital letter in its name fitted nothing | the name of a server means each of its tools, in all four agents, and capitals don't matter |
+| 81 | A line with a space in front, inside a patch, can look like the name of a file. The text after it was then counted for that file, and not for the one that it is written to | it counts for both |
+| 82 | An unknown option of git behind a program that nobody knows, as in `launch git --config-env a.b=c push`: the word after it was taken for git's command | both ways of reading count |
+| 83 | OpenCode puts the text of a file or a variable where a server's settings say `{file:…}` or `{env:…}`. Claude Code doesn't | such a server isn't written for OpenCode, and `gal` says why |
+| 84 | `CLAUDE.md`, a skill or a helper of a project can be a mere name that leads to a private file elsewhere. `gal ask` and `gal scan --gal` read it | it is left out, with a note in its place |
+| 85 | In `gal scan --gal`, a key was noticed in some texts and not in others: not in rules, nor in what was asked before | every text goes through the same check |
+| 86 | A key in quotes, in brackets or beside its name, as in `"password": "…"`, wasn't noticed inside a longer text | the line that holds it is left out |
+
 ## Where we stop
 
-We stop here, and not because nothing can be left. Four searches have each found something. A fifth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
+We stop here, and not because nothing can be left. Five searches have each found something. A sixth would find less, but we don't know that it would find nothing. Whoever needs certainty needs one of the things under "What stays open".
 
 How a line of the shell is read here matters for the rules that `gal` itself carries. Where Claude Code or Codex has a rule of its own for an item, the agent reads the line in its own way, and we haven't tested these lines there.
 
-Each of the 78 has a test, except 14. We also built 116 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds nine weren't noticed at first. For six of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
+Each of the 86 has a test, except 14. We also built 126 faults into copies of the product ([study/broken.py](study/broken.py)), and its tests notice all of them. In the last rounds nine weren't noticed at first. For six of them a test was missing, and it exists now. The other three we had built wrongly, so that they weren't faults.
 
 One of our own repairs was wrong at first. We had changed what a pattern means for commands, and the 3,000 cases of study 024 and the proved program both disagreed. The form now stays as it was proved. A command that is like the pattern only as it is written counts in addition, so this can add a match and never remove one.
 
@@ -170,7 +183,7 @@ One of our own repairs was wrong at first. We had changed what a pattern means f
 - Claude Code has a sandbox too, and it is off until a person turns it on. Then the same rules hold for scripts as well, as long as nobody lets a command run outside it. Its maker says that it [isn't a security boundary](https://code.claude.com/docs/en/sandboxing).
 - A company can send its settings in ways that a program on the computer can't look up. Then the scan doesn't know that they switch something off.
 - A command can hide what it does in a script that the agent wrote, in a program that we don't know, or in the text of a program, as in `python3 -c 'os.system("git push")'`. `gal` reads the text of a line and doesn't run it.
-- A judge that found nothing in 14,826 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
+- A judge that found nothing in 15,045 lines isn't a proof. It knows the ways of writing that we gave it, and a new one can still get through.
 - A program that we don't know can write to a file in a way of its own, as in `sqlite3 a.db '.output data/keep'`.
 - What `git pull`, or `git checkout` of another branch, changes doesn't count as a change by the agent.
 - In doubt `gal` refuses, so it can refuse something harmless: with a rule on changing one file, `rm "$F"` is refused where the line doesn't say what `$F` is.
