@@ -402,12 +402,17 @@ test('with a sign-in, each team sees only what its own computers sent', async ()
   const [word, port, webPort, found] = ['between-us', await freePort(), await freePort(), await freePort()]
   const [accounts, web_] = [`http://127.0.0.1:${port}`, `http://127.0.0.1:${webPort}`]
   const [c, e, g] = await Promise.all(['configurations-api', 'enforcements-api', 'governance-api'].map((name) => api(name, { GAL_TOKEN: word })))
-  await start(`${WEB}../services/bin/accounts-api`, [], { env: { GAL_ADDR: `127.0.0.1:${port}`, GAL_DATA: mkdtempSync(join(tmpdir(), 'gal-web-')), GAL_TOKEN: word, GAL_WEB: web_, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app',
+  // Somebody signed in yesterday, and nobody after them.
+  const data = mkdtempSync(join(tmpdir(), 'gal-web-')), sessions = join(data, 'accounts', 'sessions')
+  mkdirSync(sessions, { recursive: true })
+  writeFileSync(join(sessions, `${'0'.repeat(64)}.json`), JSON.stringify({ id: 'github:6', login: 'gone', until: '2026-12-24T12:00:00Z' }))
+  await start(`${WEB}../services/bin/accounts-api`, [], { env: { GAL_ADDR: `127.0.0.1:${port}`, GAL_DATA: data, GAL_TOKEN: word, GAL_WEB: web_, GITHUB_URL: github.url, GITHUB_CLIENT_ID: 'app',
     GITHUB_CLIENT_SECRET: 's', GAL_SIGNIN_ALLOWLIST: 'nordwind, shop', GAL_CONFIGURATIONS_URL: c, GAL_ENFORCEMENTS_URL: e, GAL_GOVERNANCE_URL: g, GAL_REPOSITORIES_URL: `http://127.0.0.1:${found}` } }, `${accounts}/healthz`)
   // The word between the services must not help a visitor, even if the web app has it.
   await start(process.execPath, ['node_modules/next/dist/bin/next', 'start', '-H', '127.0.0.1', '-p', String(webPort)],
     { cwd: WEB, env: { GAL_ACCOUNTS_URL: accounts, GAL_API_URL: c, GAL_TOKEN: word, NEXT_TELEMETRY_DISABLED: '1', GAL_TERMS_URL: 'https://gal.run/terms', GAL_PRIVACY_URL: 'https://gal.run/privacy' } }, `${web_}/logo.svg`)
 
+  assert.deepEqual(readdirSync(sessions), [])
   // Without a sign-in: the page as people know it, and no data anywhere.
   const visitor = browser()
   for (const path of ['/', '/projects', '/projects/shop', '/computers', '/team']) {

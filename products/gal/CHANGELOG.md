@@ -13,6 +13,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **An address under the documentation that doesn't exist says so.** The web app answered with an error of the server.
 - **[`gal remember`](docs/remember.md) is in the menu of the documentation.**
 - **One team can't slow a server down for the others any more.** Teams don't wait for each other's writes, and a team has [limits](docs/service.md#what-they-keep): 64 MB in each folder of a service, 8 MB for one project with its history, and four requests of one kind at once. If newer decisions have no room, the page and the evidence say so, and the older ones don't look as if they still counted. Before, one team that sent 40 full reports made another one wait for almost 5 seconds.
+- **A sign-in that is over is deleted within a minute.** It counted no more after eight hours, but its file stayed until somebody signed in again.
 
 ## [0.4.0](https://github.com/gal-run/gal/releases/tag/v0.4.0) - 2026-12-25
 

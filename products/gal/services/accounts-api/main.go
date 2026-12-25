@@ -475,6 +475,12 @@ func main() {
 	if a.invited.Mode() == "closed" {
 		log.Print("nobody can sign in yet: name people or organizations in GAL_SIGNIN_ALLOWLIST, or set GAL_SIGNIN_OPEN to true")
 	}
+	// Whoever signed in is promised that this isn't kept for longer, also when nobody comes after them.
+	go func() {
+		for ; ; time.Sleep(time.Minute) {
+			a.people.sweep()
+		}
+	}()
 	if err := api.Serve("accounts API", address, folder, handler); err != nil {
 		log.Fatal(err)
 	}

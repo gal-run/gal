@@ -353,7 +353,8 @@ func TestASignInEnds(t *testing.T) {
 		t.Error("it counts after eight hours")
 	}
 	again, _ := h.enter(dana, acme)
-	if files, _ := os.ReadDir(string(h.a.people.sessions)); len(files) != 1 {
+	h.a.people.sweep()
+	if files, _ := os.ReadDir(string(h.a.people.sessions)); len(files) != 1 || h.status(again).User == nil {
 		t.Errorf("%d files", len(files))
 	}
 	if w := h.ask("POST", "/auth/logout", "", again); w.Code != 204 || h.status(again).User != nil {

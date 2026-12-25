@@ -102,7 +102,6 @@ func write(folder api.Folder, name string, one any) error {
 
 // Begin keeps a new sign-in and gives the word that the browser shows from then on.
 func (p People) Begin(who account, teams []Team) (string, error) {
-	p.sweep()
 	session := Session{ID: "github:" + strconv.FormatInt(who.ID, 10), Login: who.Login, Teams: teams, Until: p.now().Add(p.For).UTC().Truncate(time.Second)}
 	// Where this team already works comes first.
 	i := max(0, slices.IndexFunc(teams, func(t Team) bool { keys, _ := p.Keys(t.ID); return len(keys) > 0 }))
@@ -113,6 +112,8 @@ func (p People) Begin(who account, teams []Team) (string, error) {
 
 // sweep takes the sign-ins away that are over.
 func (p People) sweep() {
+	p.one.Lock()
+	defer p.one.Unlock()
 	files, err := p.sessions.Entries()
 	for _, file := range files {
 		if old, bad := read[Session](p.sessions.Path(file.Name())); bad == nil && !old.Until.After(p.now()) {
