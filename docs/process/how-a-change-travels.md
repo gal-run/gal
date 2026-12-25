@@ -19,7 +19,8 @@ From your mail to `main`, with who does each step. A person decides at steps 4 a
    line. Steps 2 to 4 repeat for it.
 6. **A maintainer applies it** on GAL VC when it is right, keeping your authorship and your `Signed-off-by:`, adding the trailers it
    earned, and recording the series' archive address in a `Link:` trailer.
-7. **It joins `main`** in the next batch, with the integration run GAL VC does before `main` moves, and a read-only mirror carries it
-   to GitHub. You see your commit there and your reply thread in the archive.
+7. **It joins `main`.** Just before `main` moves, `make check` runs on exactly that commit, in a sandbox without network or keys. If a
+   check fails, `main` stays where it is. A read-only mirror then carries `main` to GitHub. You see your commit there and your reply
+   thread in the archive.
 
 How long it takes depends on the maintainers' time. The archive shows where your series is.
