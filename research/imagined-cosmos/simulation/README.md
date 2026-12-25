@@ -2,9 +2,7 @@
 
 Three and a half minutes, in 3840 × 2160 and 60 frames a second, about [On the Energy of Empty Space](../whitepaper/energy-of-empty-space.md). This folder makes the film from nothing: the two universes, their tests, the measurements, the music and every frame.
 
-**The film that is online belongs to version 0.1.0 of the paper.** Its second universe had a larger change, by one half, which the exploding stars speak against, and its clumping differs by 5 percent, not by the 12 that the film says. `gravity.py` and `facts.py` here belong to version 0.2.0. The words and the drawings follow with the new film.
-
-It can be watched at [gal.run/research/dark-energy](https://gal.run/research/dark-energy). The files, in 3840 × 2160, 1920 × 1080 and 1080 × 1350, are in the [release `dark-energy-v0.1.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.1.0).
+It can be watched at [gal.run/research/dark-energy](https://gal.run/research/dark-energy). The files, in 3840 × 2160, 1920 × 1080 and 1080 × 1350, are in the [release `dark-energy-v0.2.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.2.0). The film of version 0.1.0 said two wrong things. Its second theory fits the galaxies, but [not the exploding stars](../verification/SECOND-UNIVERSE.md). And the clumping of its two universes differed by 5 percent, not by 12.
 
 ```sh
 python3.12 -m venv venv && venv/bin/pip install -r requirements.txt

@@ -334,7 +334,7 @@ impl Scene {
             }
         }));
         parts.push(self.label(&cam, 5, V(2.75, -0.42, 0.0), 0.29, BLUE, on * ease((t - 48.8) / 1.2)));
-        parts.push(self.label(&cam, 6, V(2.6, 1.55, 0.0), 0.29, VIOLET, on * ease((t - 49.2) / 1.2)));
+        parts.push(self.label(&cam, 6, V(2.9, 1.55, 0.0), 0.29, VIOLET, on * ease((t - 49.2) / 1.2)));
         parts.push(self.label(&cam, 3, V(3.9, -3.0, 0.0), 0.28, GREY, on));
         film.expose(&cam, &parts);
     }
@@ -575,20 +575,15 @@ impl Scene {
         self.stars_behind(&mut parts, cam.eye, t, show * 0.6);
         let on = show * (1.0 - lock);
         // Up and down: percent above or below a constant with Einstein's gravity.
-        let (across, high) = (|z: f32| 8.8 * (z / 2.0 - 0.5) - 0.4, |percent: f32| 0.5 + 1.15 * percent);
+        let (across, high) = (|z: f32| 8.8 * (z / 2.0 - 0.5) - 0.4, |percent: f32| -0.2 + 1.9 * percent);
         let draw = ease((t - 176.8) / 3.0);
         parts.push(Box::new(move |pen| {
             pen.thread(80, |u| V(mix(-4.6, 4.7, u), high(0.0), 0.0), 0.007, BLUE, |u| 1.6 * on * ease((draw * 1.3 - u) / 0.3));
             let k = clamp(draw * 1.4 - 0.4);
             pen.thread(140, |u| { let z = 0.1 + 1.9 * u; V(across(z), high(self.growth.at(z, 1)), 0.0) }, 0.009, VIOLET, |u| 2.2 * on * ease((k * 1.2 - u) / 0.2));
-            // A constant with another law of gravity, from the paper. The law has two free numbers: it meets the violet curve where it was fitted, and stays near it at redshift 2.
-            for (z, percent) in [(0.35, self.growth.at(0.35, 1)), (0.8, self.growth.at(0.8, 1)), (2.0, 100.0 * (0.758_57 / 0.746_60 - 1.0))] {
-                pen.thread(80, |u| V(across(z) + 0.15 * (u * TAU).cos(), high(percent) + 0.15 * (u * TAU).sin(), 0.0), 0.007, GOLD, |_| 1.8 * on * ease((t - 184.5) / 0.6));
-            }
         }));
         parts.push(self.label(&cam, 18, V(-3.4, high(0.0) + 0.36, 0.0), 0.29, BLUE, on * ease((t - 177.6) / 1.0)));
-        parts.push(self.label(&cam, 10, V(1.7, high(-1.75), 0.0), 0.29, VIOLET, on * ease((t - 179.0) / 1.0)));
-        parts.push(self.label(&cam, 12, V(2.6, high(1.6) + 0.42, 0.0), 0.29, GOLD, on * ease((t - 184.5) / 0.6)));
+        parts.push(self.label(&cam, 10, V(-1.5, high(1.3), 0.0), 0.29, VIOLET, on * ease((t - 179.0) / 1.0)));
         parts.push(self.label(&cam, 3, V(3.9, -3.35, 0.0), 0.28, GREY, on));
         // The prediction: a light inside a shell that closes, and stays closed until the telescope answers.
         let sealed = show * lock;

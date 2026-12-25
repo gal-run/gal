@@ -21,17 +21,18 @@ N = json.load(open(WORK / "numbers.json"))
 MONO = Path(os.environ.get("MONO_DIR", "/usr/share/fonts/truetype/jetbrains-mono"))
 WIDE = W > H
 K = (H / 1080) if WIDE else (W / 1080)
-TEXT, DIM, VIOLET, BLUE, GREEN, ORANGE, GOLD = "f2f2f2", "9a9da6", "b59cff", "8fdcff", "8df0a8", "ffa070", "ffd27a"
+TEXT, DIM, VIOLET, BLUE, GREEN, ORANGE = "f2f2f2", "9a9da6", "b59cff", "8fdcff", "8df0a8", "ffa070"
 SIZE, LINE, LEFT, TOP = (52, 70, 96, 380) if WIDE else (50, 60, 72, 905)
 GROUPS = json.load(open(Path(__file__).parent / "ideas.json"))
 COUNT = {g: sum(i["group"] == g for i in GROUPS) for g in ("sorted", "by hand", "fails", "typical")}
 stars, points, number = N["star_counts"], N["points"], N["number"]
-gap = max(abs(r[1]) for r in N["growth"])
+near = next(abs(percent) for z, percent in N["growth"] if z == 0.35)      # where the surveys behind today's error look
 apart = abs(N["clumping_today"] - 1) * 100
+assert 0.35 < near < 0.65 and 0.5 < apart < 1.5, (near, apart)
 assert sum(COUNT.values()) == 48 and round(number["planck_ratio_log10"]) == 123 and 3.4 < number["hydrogen_per_m3"] < 3.6
 assert 0.95e11 < points["suns"] < 1.15e11 and points["number"] == 16777216, points
 
-T, V, B, G, O, Y = (lambda c: lambda words, late=0.0: (words, c, late))(TEXT), *(((lambda c: lambda words, late=0.0: (words, c, late))(c)) for c in (VIOLET, BLUE, GREEN, ORANGE, GOLD))
+T, V, B, G, O = (lambda c: lambda words, late=0.0: (words, c, late))(TEXT), *(((lambda c: lambda words, late=0.0: (words, c, late))(c)) for c in (VIOLET, BLUE, GREEN, ORANGE))
 _ = T("")
 # (from, to, lines)
 SAID = [
@@ -63,7 +64,7 @@ SAID = [
     (163.4, 168.6, [T("When six act together,"), T("space speeds up.")]),
     (168.8, 175.6, [T("Same start, but twice"), T("the strength."), _, T("It can hold the number.", 2.4), T("It can\u2019t choose it.", 3.4)]),
     (176.5, 181.8, [T("What could decide?"), B("How fast structure"), B("grows.")]),
-    (182.0, 187.2, [T("The two differ by"), V(f"{gap:.0f} percent."), T(f"Today\u2019s error: {N['growth_error_today']:.0f}.", 0.9), _, Y("And another law of", 2.4), Y("gravity can imitate it.", 2.4)]),
+    (182.0, 187.2, [T("Near us they differ by"), V("half a percent."), T(f"Today\u2019s error: {N['growth_error_today']:.0f}.", 0.9), _, T("Nobody can tell them", 2.4), T("apart yet.", 2.4)]),
     (187.4, 193.6, [T("So we locked in"), T("a prediction for the"), T("Euclid telescope:"), G("60% for a constant.", 1.4)]),
     (194.6, 201.0, [G("108 studies."), T("Anyone can check"), T("every one.")]),
     (201.4, 211.4, [T("What sets the number?"), _, T("Nobody knows yet.", 2.4)]),
@@ -74,18 +75,18 @@ NOTES = [
     (41.0, 53.6, "Measured: DESI DR2, distances against the best constant. Lines are computed; the rings are a drawing."),
     (55.0, 69.0, "Measured: the sky in microwaves, nine years of NASA\u2019s WMAP."),
     (71.0, 96.0, "Computed from gravity alone. Dark matter gives no light; the colours show how dense it is. The stretching of space is left out."),
-    (97.0, 111.4, "Computed. Left: a constant. Right: a dark energy that was stronger in the past."),
+    (97.0, 111.4, "Computed. Left: a constant. Right: a dark energy that was a tenth stronger in the past."),
     (113.0, 129.6, "Computed from measured constants of nature. The rings are a drawing."),
     (131.0, 157.6, "Results of this paper. The lights are a drawing."),
     (159.0, 175.6, "Growth: the paper\u2019s own example, computed. The net is a drawing."),
-    (177.0, 187.2, "Computed: growth of structure against redshift 0.1, compared with a constant. 16 percent: two public surveys, if their errors are independent."),
+    (177.0, 187.2, "Computed: growth of structure against redshift 0.1. Half a percent: at redshift 0.35. 16 percent: two public surveys, if independent."),
     (187.4, 193.6, "Registered on 17 November 2026, before Euclid\u2019s cosmology data."),
     (195.0, 201.0, "One light for each study of the paper."),
 ]
 SMALL = [(a, b, row, DIM, 20 if WIDE else 19, (LEFT, 1012) if WIDE else (72, 1282 + 26 * i)) for a, b, words in NOTES for i, row in enumerate([words] if WIDE else textwrap.wrap(words, 82))]
 SMALL.append((205.4, 211.4, "gal.run/research/dark-energy", TEXT, 26, (LEFT, 1003) if WIDE else (72, 1255)))
 INSIDE = ["here", "matter alone", "with dark energy", "farther \u2192", "fainter", "constant", "stronger in the past", "best constant", "strength 1", "strength 2",
-          "dark energy that was stronger", "unused", "another law of gravity", "early \u2192", "without dark energy", "the number", "prediction", "1 metre", "a constant"]
+          "dark energy that was stronger", "unused", "unused", "early \u2192", "without dark energy", "the number", "prediction", "1 metre", "a constant"]
 
 
 def font(size, weight="Medium"):

@@ -2,8 +2,6 @@
 
 Does any known theory say how much energy empty space has? We put the question to 48 ideas, our own among them. None gives the measured amount without being told it.
 
-**The film is older than the paper.** It belongs to version 0.1.0, and two things in it are wrong. The clumping of its two universes differs by 5 percent, not 12. And its second theory fits the distances of the galaxies, but not those of the exploding stars. A new film is in the making.
-
 ## What the paper says
 
 Empty space holds a little energy: about as much as three and a half hydrogen atoms in a cubic metre. It makes the universe expand faster and faster. The sky tells us the amount. The paper asks whether any theory can tell us, without being told first.
@@ -49,5 +47,5 @@ AI agents did the calculations, wrote the proofs and searched the literature. No
 ## Everything behind it
 
 - [The paper](energy-of-empty-space.md), and [the PDF](energy-of-empty-space.pdf) with the supplement, the earlier article and all 108 studies.
-- [The film's programs](../simulation/README.md). The film of version 0.1.0 is also there in 3840 × 2160: [release `dark-energy-v0.1.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.1.0).
+- [The film's programs](../simulation/README.md). The film in 3840 × 2160 is in the [release `dark-energy-v0.2.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.2.0).
 - [What was held back before, and where each file is now](../README.md#the-paper).
