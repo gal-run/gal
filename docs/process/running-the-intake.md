@@ -120,8 +120,8 @@ It makes one new branch, `series/<name>-v<version>`, and changes nothing else in
   them.
 - It adds a `Link:` to each patch's message in the archive.
 - It lists the `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that others wrote in answer to this version, and adds none by itself: a mail does
-  not prove who sent it. Name each answer you are sure of with `--credit '<its message id>'`. It also lists every line of
-  the author's own message that says who reviewed, tested or signed, for you to look up in the archive.
+  not prove who sent it. Name each answer you are sure of with `--credit '<its message id>'`. It also lists what
+  the patch itself says about who did something: every such line of its message, and an author who is not its sender. Look each one up in the archive.
 
 Author, date and message stay the author's. It takes only the newest version of a complete series, adds no `Signed-off-by:`, runs nothing of the
 patch and pushes nothing. An agent may run it for you. The rest is a maintainer's:

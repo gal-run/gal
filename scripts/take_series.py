@@ -14,8 +14,9 @@ it refuses, it adds nothing. It works in a scratch clone:
    files: the author sends a new version.
 4. Each commit gets a `Link:` to its own message in the archive. The `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that people wrote in answer to
    this version, with the address the answer came from, are listed and not added: a mail does not prove who sent it. A maintainer who is sure of
-   an answer names it with `--credit '<its message id>'`, and its lines go into the patches it answers. An author can write anyone's name into their
-   own message, so every line there that says who did something is listed too, in any spelling, but for the author's own sign-off.
+   an answer names it with `--credit '<its message id>'`, and its lines go into the patches it answers. A patch can also name anyone itself, so what
+   it says about who did something is listed too: every such line of its message, in any spelling, and an author who is not its sender. Only the
+   sender's own sign-off is left out.
 
 Author, date and message stay the author's; the committer is whoever runs this. It never adds a `Signed-off-by:`, runs nothing of the patch, sends
 nothing and pushes nothing. What comes next is in docs/process/running-the-intake.md.
@@ -35,7 +36,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import intake_pages as pages  # noqa: E402
 import intake_series as se  # noqa: E402
 
-CREDIT = re.compile(r"^((?:Reviewed-by|Acked-by|Tested-by): ([^<>\n]{1,100}) <([^<>\s]{1,200})>)[ \t\r]*$", re.M)   # the line, the name, the address
+CREDIT = re.compile(r"^((?:Reviewed-by|Acked-by|Tested-by): [^<>\n]{1,100} <([^<>\s]{1,200})>)[ \t\r]*$", re.M)   # the line and the address in it
 SAYS_WHO = re.compile(r"^.*by[^\S\n]*:.*$", re.I | re.M)   # wider than what git takes for a review: `reviewed-BY :` is one to git
 IDS = re.compile(r"^index ([0-9a-f]{7,64})\.\.([0-9a-f]{7,64})", re.M)
 
@@ -96,10 +97,13 @@ def makers(work: str, commit: str, sender: str) -> set[str]:
     return {a.lower() for a in (email.utils.parseaddr(sender)[1], author, *re.findall(r"<([^<>\s]+)>", "\n".join(signers)))}
 
 
-def said_by_the_author(work: str, commit: str) -> list[str]:
-    """The lines of a commit's own message that say who did something, without its author's sign-off."""
-    own, message = se.git(work, "log", "-1", "--format=Signed-off-by: %an <%ae>%n%B", commit).split("\n", 1)
-    return [line.strip() for line in SAYS_WHO.findall(message) if line != own]
+def said_in_the_patch(work: str, commit: str, sender: str) -> list[str]:
+    """What a patch itself says about who did something: the lines of its message, and an author who is not its sender; not the sender's own sign-off."""
+    name, address, message = se.git(work, "log", "-1", "--format=%an%n%ae%n%B", commit).split("\n", 2)
+    said = SAYS_WHO.findall(re.sub(r"\n[ \t]+", " ", message))   # to git, an indented line belongs to the one before
+    if (name, address) != email.utils.parseaddr(sender):
+        return [f"From: {name} <{address}>", *said]
+    return [line for line in said if line != f"Signed-off-by: {name} <{address}>"]
 
 
 def written(msgs: dict, info: dict, made_by: dict[int, set[str]]) -> list[dict]:
@@ -116,8 +120,8 @@ def written(msgs: dict, info: dict, made_by: dict[int, set[str]]) -> list[dict]:
         writer = email.utils.parseaddr(msgs[mid].sender)[1].lower()
         if up not in own:
             continue
-        for line, name, address in CREDIT.findall(msgs[mid].body):
-            if address.lower() != writer or not name.isprintable():
+        for line, address in CREDIT.findall(msgs[mid].body):
+            if address.lower() != writer or not line.isprintable():
                 continue
             patches = [index for index in own[up] if writer not in made_by[index]]
             if patches:
@@ -172,12 +176,12 @@ def take(root: str, msgid: str, repo: str, onto: str = "origin/main", credit: tu
             raise SystemExit(f"not taken: no answer to this version with a line to add: {', '.join(sorted(unknown))}")
         lines = [[f"Link: {thread}#m-{pages.slug(p['msgid'])}", *(f["line"] for f in found if f["message"] in credit and p["index"] in f["patches"])]
                  for p in info["patches"]]
-        carried = [{"line": line, "patch": p["index"]} for p, c in zip(info["patches"], commits) for line in said_by_the_author(work, c)]
+        said = [{"line": line, "patch": p["index"]} for p, c in zip(info["patches"], commits) for line in said_in_the_patch(work, c, p["sender"])]
         head = carry(work, onto, commits, lines, who)
         paths = se.git(work, "diff", "--name-only", onto, head).splitlines()
         se.git(repo, "fetch", "-q", "--no-tags", "--no-write-fetch-head", work, f"{head}:refs/heads/{branch}")
     return {"subject": info["subject"], "thread": thread, "branch": branch, "head": head, "onto": onto, "base": base, "commits": len(commits), "paths": paths,
-            "not_added": [f for f in found if f["message"] not in credit], "carried_by_the_author": carried}
+            "not_added": [f for f in found if f["message"] not in credit], "said_in_the_patch": said}
 
 
 def main(argv: list[str]) -> int:
@@ -188,7 +192,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("--onto", default="origin/main")
     ap.add_argument("--credit", action="append", default=[], metavar="MSGID", help="an answer in the thread whose writer you are sure of")
     a = ap.parse_args(argv)
-    print(json.dumps(take(a.root, a.msgid, a.repo, a.onto, tuple(a.credit)), indent=1, ensure_ascii=False))
+    print(json.dumps(take(a.root, a.msgid, a.repo, a.onto, tuple(a.credit)), indent=1))   # plain ASCII: a character that hides or turns text shows as its code
     return 0
 
 
