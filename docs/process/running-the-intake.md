@@ -102,33 +102,51 @@ The host publishes the answer under the maintainer's name, exactly as signed, as
 8 KiB. The state travels in the header `X-State`, which only the store writes: a message from outside is rewritten with a fixed set of headers, so nobody can set the state
 of their own patch. A new version (`[PATCH v2]`) waits again.
 
-## From a released series to a tree
+## From an accepted series to `main`
 
-A series on the list is the messages of one thread that carry the same `[PATCH ... vN i/n]` version. `scripts/intake_series.py` lists them and says
-whether each is **complete**: patches 1 to n each present exactly once, every message naming the same n, n at most 100, and no prerequisite patches.
-A reply is never a patch, whatever subject it quotes, and a numbered message without a diff is not one either.
+You have read a series and want it in. One command prepares it, on any machine with a clone of this repository (`REPO`):
 
 ```sh
-python3 -I scripts/intake_series.py ROOT series                    # every series, one JSON line each, with its problems
-python3 -I scripts/intake_series.py ROOT export MSGID OUT_DIR      # a complete one: OUT_DIR/0001.mbox ... and series.json
+git clone --mirror https://patches.gal.run/list.git LIST/list.git     # the archive, once; later: git -C LIST/list.git fetch
+python3 -I scripts/intake_series.py LIST series                       # every series with its message ids, one JSON line each, and whether it is complete
+python3 -I scripts/take_series.py LIST '<message-id>' REPO            # the id of its cover letter or of one of its patches
 ```
+
+It makes one new branch, `series/<name>-v<version>`, and changes nothing else in the clone:
+
+- It applies the series on the commit its author worked from: the base the series names, or else the newest commit that holds the files it starts
+  from. Every file must come out with the ids the author's git wrote into the mail, so a mail that changed on the way is refused.
+- It carries each commit onto `origin/main` by a merge. An author need not write a patch again because `main` moved; only a conflict goes back to
+  them.
+- It adds a `Link:` to each patch's message in the archive, and the `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that people wrote in answer to
+  this version, each with the address the answer came from.
+
+Author, date and message stay the author's. It takes only the newest version of a complete series, adds no `Signed-off-by:`, runs nothing of the
+patch and pushes nothing. An agent may run it for you. The rest is a maintainer's:
+
+1. Read the result, every line: `git log -p --reverse origin/main..BRANCH`. A mail does not prove who sent it, so look at the reviews too.
+2. `git switch BRANCH && make patch-check` says what is missing, such as the author's sign-off.
+3. `make container-check` runs the checks with the change in it, without a network and on a read-only tree. They run the change's own code, so run them
+   nowhere else.
+4. Push the head of the branch to `main` as a fast-forward. If `main` moved meanwhile, delete the branch and take the series again. If you want
+   your own `Signed-off-by:` on it, add it before the push with `git rebase --signoff origin/main`; nobody does that for you.
+5. Answer `accepted COMMIT` with the 40 digits of that head (see above). The archive then shows it.
+
+**What a series is.** The messages of one thread that carry the same `[PATCH ... vN i/n]` version. It is complete when patches 1 to n are each present
+exactly once, every message names the same n, n is at most 100, and none names a prerequisite patch. A reply is never a patch, whatever subject it
+quotes, and a numbered message without a diff is not one either.
+
+**The steps by themselves,** if you want to do them by hand:
 
 ```sh
-python3 -I scripts/intake_series.py OUT_DIR apply REPO   # REPO: a scratch clone, clean, with HEAD at the series' base commit
+python3 -I scripts/intake_series.py LIST export MSGID OUT_DIR     # a complete series: OUT_DIR/0001.mbox ... and series.json
+python3 -I scripts/intake_series.py OUT_DIR apply SCRATCH         # SCRATCH: a clean scratch clone whose HEAD is the commit the series was written on
 ```
 
-`apply` does what the commands below do by hand, with the checks built in: it refuses unless the series is complete, the directory is exactly the export, the repository is clean and at the base the
-series names (an author whose series is based on an older commit must rebase), every patch applies, and the result adds no symbolic link or submodule (git itself refuses a path inside `.git`); it runs `git am` with the
-repository's hooks switched off and the list as committer, and a refusal puts the repository back where it was. It prints the base, the new head, the paths and the series' digest and thread.
-
-`export` refuses an incomplete series and creates nothing. Its `series.json` names the base commit (from `git format-patch --base`), every patch
-with its digest, the replies of the thread, and one digest over the patches in order. Apply the files in a scratch clone, on a base you have
-checked, with hooks off, and read the result before anything is pushed:
-
-```sh
-git clone REPO work && git -C work checkout --detach BASE
-git -C work -c core.hooksPath=/dev/null am --patch-format=mboxrd --keep-cr OUT_DIR/0*.mbox
-```
+`export` refuses an incomplete series and creates nothing. Its `series.json` names the base commit if the mail does, every patch with its digest, the
+replies of the thread, and one digest over the patches in order. `apply` refuses unless the directory is exactly the export, the clone is clean
+and at the base the series names, every patch applies, and the result adds no symbolic link or submodule (git itself refuses a path inside `.git`). It
+runs `git am --patch-format=mboxrd --keep-cr` with hooks switched off and the list as committer, and a refusal puts the clone back where it was.
 
 The tests run this chain end to end with the real intake: `git format-patch`, `receive`, `release`, `export`, `git am`. The tree, every commit
 message and every author come back identical, including a message line that starts with `From`, non-ASCII names and text, trailing spaces, a long
@@ -151,7 +169,8 @@ Built and tested (the poller runs on the mail host since 2026-12-21; the rest is
 
 - `scripts/intake_release.py` shows a held message safely, makes the records a maintainer signs, and releases or answers on a valid signature (see the two sections about signed records). It holds no key and sends nothing.
 - `scripts/intake_release_poll.py` and `scripts/send_release.py`: the release or answer that travels by mail. The first runs on the host before the normal poller; the second is run by the maintainer.
-- `scripts/intake_series.py` reads the released messages and finds the patch series in them, complete or not, and exports a complete one as files `git am` applies (see "From a released series to a tree"). It applies nothing and sends nothing.
+- `scripts/intake_series.py` finds the patch series in the released messages, complete or not, and exports a complete one as files `git am` applies.
+- `scripts/take_series.py` makes an accepted series a branch that can join `main` (see "From an accepted series to `main`"). It pushes nothing and sends nothing.
 - `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`. The mail host runs it (`postfix check` passes) and two test messages, one from a Mac by `git send-email` and one from Gmail, were delivered to its Maildir on 2026-12-20.
 
 Deployed (2026-12-21): the pages are served from the mail host by a small web server that only the tunnel connector may reach, and published at https://patches.gal.run/ (a name on the existing

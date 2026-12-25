@@ -169,7 +169,8 @@ def mboxrd(raw: bytes) -> bytes:
 
 
 def select(series: list[dict], msgid: str) -> dict:
-    hits = [s for s in series if msgid in (s["cover"], s["root"]) or msgid in [p["msgid"] for p in s["patches"]] or msgid in s["thread"]]
+    own = [s for s in series if msgid == s["cover"] or msgid in [p["msgid"] for p in s["patches"]]]
+    hits = own or [s for s in series if msgid == s["root"] or msgid in s["thread"]]   # each version counts the others' messages as its thread
     if len(hits) != 1:
         raise SystemExit(f"{msgid}: {'no series' if not hits else 'more than one series'} on the list carries it")
     return hits[0]
@@ -194,14 +195,14 @@ GIT_ENV = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TER
            "GIT_COMMITTER_NAME": "gal patch list", "GIT_COMMITTER_EMAIL": "list@gal.invalid"}
 
 
-def run_git(repo: str, *args: str) -> subprocess.CompletedProcess:
-    """git in REPO with the repository's hooks switched off, no signing and the list as committer."""
+def run_git(repo: str, *args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
+    """git in REPO with the repository's hooks switched off, no signing and, unless ENV says otherwise, the list as committer."""
     return subprocess.run(["git", "-C", repo, "-c", "core.hooksPath=" + os.devnull, "-c", "commit.gpgsign=false", *args], capture_output=True, text=True,
-                          env={**os.environ, **GIT_ENV}, timeout=600)
+                          env={**os.environ, **GIT_ENV, **(env or {})}, timeout=600)
 
 
-def git(repo: str, *args: str) -> str:
-    run = run_git(repo, *args)
+def git(repo: str, *args: str, env: dict[str, str] | None = None) -> str:
+    run = run_git(repo, *args, env=env)
     if run.returncode:
         raise SystemExit(f"git {args[0]} failed: {(run.stderr or run.stdout).strip().splitlines()[-1:] or ['']}")
     return run.stdout

@@ -139,6 +139,24 @@ class Assemble(unittest.TestCase):
         self.assertEqual([s["version"] for s in out], [1, 2])
         self.assertTrue(all(s["complete"] for s in out), [s["problems"] for s in out])
 
+    def test_each_version_of_one_thread_is_selected_by_its_own_messages(self):
+        v1, v2 = series_msgs(2, prefix="a"), series_msgs(2, version=2, prefix="b")
+        v2[0] = v2[0].replace(b"Message-ID: <b0@x>\n", b"Message-ID: <b0@x>\nIn-Reply-To: <a0@x>\n")      # as sending-a-patch.md asks
+        out = se.assemble(v1 + v2 + [raw("rev@x", "Re: [PATCH v2 1/2] change 1", "Good.\n", reply="b1@x")])
+        for msgid, version in (("<a0@x>", 1), ("<a2@x>", 1), ("<b0@x>", 2), ("<b1@x>", 2)):
+            with self.subTest(msgid=msgid):
+                self.assertEqual(se.select(out, msgid)["version"], version)
+        with self.assertRaises(SystemExit) as caught:
+            se.select(out, "<rev@x>")                                                                        # a reply could mean either
+        self.assertIn("more than one series", str(caught.exception))
+
+    def test_a_series_is_selected_by_a_reply_or_by_the_question_it_answers(self):
+        question = raw("q@x", "How about this?", "A question.\n")
+        out = se.assemble([question, raw("p@x", "[PATCH] an answer", DIFF, reply="q@x"), raw("r@x", "Re: [PATCH] an answer", "Good.\n", reply="p@x")])
+        for msgid in ("<q@x>", "<p@x>", "<r@x>"):
+            with self.subTest(msgid=msgid):
+                self.assertEqual(se.select(out, msgid)["patches"][0]["msgid"], "<p@x>")
+
     def test_too_many_patches_is_bounded_and_refused(self):
         s = self.one([raw("big@x", "[PATCH 1/9999] x", DIFF)])
         self.assertFalse(s["complete"])

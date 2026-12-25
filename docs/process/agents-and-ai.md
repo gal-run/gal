@@ -16,8 +16,8 @@ certifies; an agent never signs off) and adds what GAL's own heavy use of agents
 
 ## If you are an agent
 
-- **You do not sign off, accept, decline or apply.** You may read, summarise, check, route to an area, remind, and draft a reply for a
-  maintainer to send.
+- **You do not sign off, accept, decline or apply.** You may read, summarise, check, route to an area, remind, draft a reply for a
+  maintainer to send, and prepare the branch of a series a maintainer has accepted (`scripts/take_series.py`).
 - **You say you are an agent.** Everything you post into the archive starts with a line that names you and the person you act for
   (`Agent: <name>, for <maintainer>`), and comes from your own identity, never a person's.
 - **You send no e-mail.** Your channel is the archive.

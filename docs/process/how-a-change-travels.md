@@ -18,7 +18,8 @@ From your mail to `main`, with who does each step. A person decides at steps 4 a
 5. **You answer and send a new version** if asked: `[PATCH v2]`, with what changed since the last version written under the `---`
    line. Steps 2 to 4 repeat for it.
 6. **A maintainer applies it** on GAL VC when it is right, keeping your authorship and your `Signed-off-by:`, adding the trailers it
-   earned, and recording the series' archive address in a `Link:` trailer.
+   earned, and recording the series' archive address in a `Link:` trailer. If `main` has moved since you wrote it, that is their work, not yours: only a
+   conflict comes back to you.
 7. **It joins `main`.** Just before `main` moves, `make check` runs on exactly that commit, in a sandbox without network or keys. If a
    check fails, `main` stays where it is. A read-only mirror then carries `main` to GitHub. You see your commit there and your reply
    thread in the archive.
