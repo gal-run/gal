@@ -101,6 +101,9 @@ class Way(unittest.TestCase):
     def show(self, commit, form):
         return git(self.repo, "log", "-1", f"--format={form}", commit).decode()
 
+    def trailers(self, commit):
+        return [line.split(":")[0] for line in self.show(commit, "%(trailers:only)").strip().split("\n")]
+
     def test_a_series_written_on_an_older_commit_joins_the_newest(self):
         self.two_patches()
         cover, one, two = self.send(*self.mails("--cover-letter", f"--base={self.base}"))
@@ -139,10 +142,10 @@ class Way(unittest.TestCase):
         second, = self.send(*self.mails("-v2", f"--in-reply-to={first}"))
         self.refused(first, "version 2 is in the archive")
         info = self.take(second)
-        self.assertEqual((info["credits"], info["branch"]), ({1: []}, f"series/{pages.slug(first)}-v2"), "a review of version 1 is not one of version 2")
+        self.assertEqual((info["not_added"], info["branch"]), ([], f"series/{pages.slug(first)}-v2"), "a review of version 1 is not one of version 2")
         self.assertEqual(self.show(info["head"], "%s").strip(), "Say three best")
 
-    def test_the_lines_people_wrote_are_added_and_no_others(self):
+    def test_the_lines_people_wrote_are_listed_and_those_a_maintainer_names_are_added(self):
         self.two_patches()
         cover, one, two = self.send(*self.mails("--cover-letter"))
         all_of_it = self.answer(cover, "Good.\n\nAcked-by: Ravi Rao <ravi@example.org>\n")
@@ -153,12 +156,19 @@ class Way(unittest.TestCase):
         self.answer(two, "Shall I write this?\n> Tested-by: Eve <eve@example.org>\n", sender="Eve <eve@example.org>")                 # only quoted
         self.answer(two, "Reviewed-by: Zoë Örn <zoe@example.org>\n", sender=ZOE)                                                  # the author's own work
         self.answer(two, "Reviewed-by: E\u202eve <eve@example.org>\n", sender="Eve <eve@example.org>")                               # a character that turns the text around
-        both = ["Acked-by: Ravi Rao <ravi@example.org>", "Reviewed-by: Sam Song <sam@example.org>"]
+        ravi, sam, ann = "Acked-by: Ravi Rao <ravi@example.org>", "Reviewed-by: Sam Song <sam@example.org>", "Tested-by: Ann Lee <ANN@example.org>"
+        for line in ("Reviewed-by: Ravi Rao <ravi@example.org>", "Tested-by: Eve <eve@example.org>", "Signed-off-by: Eve <eve@example.org>", "Acked-by"):
+            self.refused(cover, "nobody wrote", credit=(ravi, line))
         info = self.take(cover)
-        self.assertEqual({i: sorted(lines) for i, lines in info["credits"].items()}, {1: [both[0], both[1], "Tested-by: Ann Lee <ANN@example.org>"], 2: both})
-        trailers = self.show(info["head"], "%(trailers:only)").strip().split("\n")
-        self.assertEqual([t.split(":")[0] for t in trailers], ["Signed-off-by", "Link", "Acked-by", "Reviewed-by"])
-        self.assertEqual(trailers.count(f"Signed-off-by: {ZOE}"), 1, "nobody signs off for anyone")
+        self.assertEqual(info["not_added"], [ravi, sam, ann])
+        self.assertEqual(self.trailers(info["head"]), ["Signed-off-by", "Link"], "a mail does not prove who sent it")
+        git(self.repo, "branch", "-D", info["branch"])
+        info = self.take(cover, credit=(ann, ravi))
+        self.assertEqual(info["not_added"], [sam])
+        self.assertEqual(sorted(self.trailers(info["head"] + "~1")), ["Acked-by", "Link", "Signed-off-by", "Tested-by"])
+        self.assertEqual(self.trailers(info["head"]), ["Signed-off-by", "Link", "Acked-by"], "the test was of the first patch")
+        for line, commit in ((ann, info["head"] + "~1"), (ravi, info["head"])):
+            self.assertEqual(self.show(commit, "%B").split("\n").count(line), 1)
 
     def test_a_review_of_someone_elses_patch_in_the_thread_does_not_count(self):
         self.commit(self.author, "Say three better" + SIGNED, **{"a.txt": TEXT.replace("line 3\n", "line three\n")})
@@ -168,14 +178,26 @@ class Way(unittest.TestCase):
                     reply=second.strip("<>"), sender="Sam Song <sam@example.org>")
         self.store.receive(other, self.clock + 1), self.store.release("<other@example.org>", "Maya", self.clock + 2)
         self.answer("<other@example.org>", "Reviewed-by: Ravi Rao <ravi@example.org>\n")
-        self.assertEqual(self.take(second)["credits"], {1: []})
+        self.assertEqual(self.take(second)["not_added"], [])
+
+    def test_whoever_made_a_patch_does_not_review_it(self):
+        self.commit(self.author, "Say three better\n\nCo-developed-by: Poe, Pat <pat@example.org>\nSigned-off-by: Poe, Pat <pat@example.org>\n",      # the author forgot to sign
+                    **{"a.txt": TEXT.replace("line 3\n", "line three\n")})
+        mail, = self.mails("--from=Zoe At Work <zoe@work.example>")
+        self.assertIn(f"\n\nFrom: {ZOE}\n".encode(), mail, "the mail names its author under the headers")
+        mid, = self.send(mail)
+        for name, address in (("Zoe", "zoe@example.org"), ("Zoe", "zoe@work.example"), ("Pat", "Pat@example.org"), ("Ravi", "ravi@example.org")):
+            self.answer(mid, f"Reviewed-by: {name} <{address}>\n", sender=f"{name} <{address}>")
+        info = self.take(mid)
+        self.assertEqual(info["not_added"], ["Reviewed-by: Ravi <ravi@example.org>"])
+        self.assertEqual(self.show(info["head"], "%an <%ae>").strip(), ZOE)
 
     def test_a_line_the_author_carried_over_is_not_doubled(self):
         ravi = "Reviewed-by: Ravi Rao <ravi@example.org>"
         self.commit(self.author, f"Say three better\n\n{ravi}" + SIGNED[1:], **{"a.txt": TEXT.replace("line 3\n", "line three\n")})
         mid, = self.send(*self.mails())
         self.answer(mid, ravi + "\n")
-        self.assertEqual(self.show(self.take(mid)["head"], "%B").count(ravi), 1)
+        self.assertEqual(self.show(self.take(mid, credit=(ravi,))["head"], "%B").count(ravi), 1)
 
     def test_what_does_not_fit_any_more_is_refused(self):
         self.two_patches()
@@ -248,11 +270,14 @@ class Way(unittest.TestCase):
     def test_the_command_line(self):
         self.commit(self.author, "Say three better" + SIGNED, **{"a.txt": TEXT.replace("line 3\n", "line three\n")})
         mid, = self.send(*self.mails())
-        run = subprocess.run([sys.executable, "-I", ts.__file__, self.root, mid, self.repo, "--onto", self.onto], capture_output=True, text=True,
+        ravi = "Reviewed-by: Ravi Rao <ravi@example.org>"
+        self.answer(mid, ravi + "\n")
+        run = subprocess.run([sys.executable, "-I", ts.__file__, self.root, mid, self.repo, "--onto", self.onto, "--credit", ravi], capture_output=True, text=True,
                              env={"PATH": os.environ["PATH"], "HOME": self.t}, timeout=120)
         self.assertEqual(run.returncode, 0, run.stderr)
         info = json.loads(run.stdout)
         self.assertEqual(info["head"], git(self.repo, "rev-parse", info["branch"]).decode().strip())
+        self.assertEqual(self.trailers(info["head"]), ["Signed-off-by", "Link", "Reviewed-by"])
 
 
 if __name__ == "__main__":

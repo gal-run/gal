@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""An accepted patch series as a branch that can join main: what its author sent, carried onto today's main, with the lines it earned.
+"""An accepted patch series as a branch that can join main: what its author sent, carried onto today's main, each commit linked to the archive.
 
   git clone --mirror https://patches.gal.run/list.git LIST/list.git        the public archive, once; later `git -C LIST/list.git fetch`
-  python3 -I scripts/take_series.py LIST MSGID REPO [--onto origin/main]
+  python3 -I scripts/take_series.py LIST MSGID REPO [--onto origin/main] [--credit LINE]...
 
 MSGID is the cover letter or one of the patches. The command adds one new branch to the git repository REPO and touches nothing else there; when
 it refuses, it adds nothing. It works in a scratch clone:
@@ -12,8 +12,9 @@ it refuses, it adds nothing. It works in a scratch clone:
    the patches start from. Every file must come out with the ids the author's git wrote into the mail, so nothing changed on the way.
 3. Each commit is carried onto ONTO by a merge, so a change keeps its place when the lines around it moved. A conflict is refused with the names of the
    files: the author sends a new version.
-4. Each commit gets a `Link:` to its own message in the archive, and the `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that people wrote in
-   answer to this version, each on a line of its own and with the address the answer came from.
+4. Each commit gets a `Link:` to its own message in the archive. The `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that people wrote in answer to
+   this version, with the address the answer came from, are listed and not added: a mail does not prove who sent it. A maintainer who is sure of
+   one names it with `--credit 'Reviewed-by: Name <address>'`, and it goes into the patches it was written for.
 
 Author, date and message stay the author's; the committer is whoever runs this. It never adds a `Signed-off-by:`, runs nothing of the patch, sends
 nothing and pushes nothing. What comes next is in docs/process/running-the-intake.md.
@@ -87,12 +88,17 @@ def apply_as_sent(series_dir: str, work: str, onto: str, named: str | None, sent
     raise SystemExit(f"not taken: {why}")
 
 
-def credits(msgs: dict, info: dict) -> dict[int, list[str]]:
-    """The trailers people wrote in answer to each patch of this version; an answer to the cover letter counts for every patch."""
+def makers(work: str, commit: str, sender: str) -> set[str]:
+    """The addresses of everyone who made a patch: its sender, its author (a mail can name another one) and those who signed it."""
+    author, *signers = se.git(work, "log", "-1", "--format=%ae%n%(trailers:key=Signed-off-by,key=Co-developed-by,valueonly)", commit).splitlines()
+    return {a.lower() for a in (email.utils.parseaddr(sender)[1], author, *re.findall(r"<([^<>\s]+)>", "\n".join(signers)))}
+
+
+def written(msgs: dict, info: dict, made_by: dict[int, set[str]]) -> dict[int, list[str]]:
+    """The trailers others wrote in answer to each patch of this version; an answer to the cover letter is one to every patch."""
     own = {p["msgid"]: [p["index"]] for p in info["patches"]}
     if info["cover"]:
         own[info["cover"]] = [p["index"] for p in info["patches"]]
-    authors = {email.utils.parseaddr(p["sender"])[1].lower() for p in info["patches"]}
     out: dict[int, list[str]] = {p["index"]: [] for p in info["patches"]}
     for mid in info["thread"]:
         up, seen = mid, set()
@@ -100,15 +106,14 @@ def credits(msgs: dict, info: dict) -> dict[int, list[str]]:
             seen.add(up)
             up = msgs[up].parent
         writer = email.utils.parseaddr(msgs[mid].sender)[1].lower()
-        if up not in own or writer in authors:
+        if up not in own:
             continue
         for key, name, address in CREDIT.findall(msgs[mid].body):
             if address.lower() != writer or not name.isprintable():
                 continue
-            line = f"{key}: {name} <{address}>"
             for index in own[up]:
-                if line not in out[index]:
-                    out[index].append(line)
+                if writer not in made_by[index]:
+                    out[index].append(f"{key}: {name} <{address}>")
     return out
 
 
@@ -135,7 +140,7 @@ def committer(repo: str) -> dict[str, str]:
     return {"GIT_COMMITTER_NAME": found[1], "GIT_COMMITTER_EMAIL": found[2]}
 
 
-def take(root: str, msgid: str, repo: str, onto: str = "origin/main") -> dict:
+def take(root: str, msgid: str, repo: str, onto: str = "origin/main", credit: tuple[str, ...] = ()) -> dict:
     raws = se.raw_messages(root)
     series, msgs = se.assemble(raws), se.load(raws)
     info = se.select(series, msgid)
@@ -154,12 +159,16 @@ def take(root: str, msgid: str, repo: str, onto: str = "origin/main") -> dict:
         sent = [sent_ids(msgs[p["msgid"]].body) for p in info["patches"]]
         se.git(repo, "clone", "-q", "--shared", "--no-checkout", "--no-tags", os.path.abspath(repo), work)
         base, commits = apply_as_sent(series_dir, work, onto, info["base_commit"], sent)
-        earned = credits(msgs, info)
-        lines = [[f"Link: {thread}#m-{pages.slug(p['msgid'])}", *earned[p["index"]]] for p in info["patches"]]
+        found = written(msgs, info, {p["index"]: makers(work, c, p["sender"]) for p, c in zip(info["patches"], commits)})
+        said = {line for lines in found.values() for line in lines}
+        if not said.issuperset(credit):
+            raise SystemExit(f"not taken: nobody wrote {', '.join(sorted(set(credit) - said))} in answer to this version")
+        lines = [[f"Link: {thread}#m-{pages.slug(p['msgid'])}", *(line for line in found[p["index"]] if line in credit)] for p in info["patches"]]
         head = carry(work, onto, commits, lines, who)
         paths = se.git(work, "diff", "--name-only", onto, head).splitlines()
         se.git(repo, "fetch", "-q", "--no-tags", "--no-write-fetch-head", work, f"{head}:refs/heads/{branch}")
-    return {"subject": info["subject"], "thread": thread, "branch": branch, "head": head, "onto": onto, "base": base, "commits": len(commits), "paths": paths, "credits": earned}
+    return {"subject": info["subject"], "thread": thread, "branch": branch, "head": head, "onto": onto, "base": base, "commits": len(commits), "paths": paths,
+            "not_added": sorted(said - set(credit))}
 
 
 def main(argv: list[str]) -> int:
@@ -168,8 +177,9 @@ def main(argv: list[str]) -> int:
     ap.add_argument("msgid", metavar="MSGID")
     ap.add_argument("repo", metavar="REPO")
     ap.add_argument("--onto", default="origin/main")
+    ap.add_argument("--credit", action="append", default=[], metavar="LINE", help="a review line from the thread whose writer you are sure of")
     a = ap.parse_args(argv)
-    print(json.dumps(take(a.root, a.msgid, a.repo, a.onto), indent=1, ensure_ascii=False))
+    print(json.dumps(take(a.root, a.msgid, a.repo, a.onto, tuple(a.credit)), indent=1, ensure_ascii=False))
     return 0
 
 

@@ -118,13 +118,14 @@ It makes one new branch, `series/<name>-v<version>`, and changes nothing else in
   from. Every file must come out with the ids the author's git wrote into the mail, so a mail that changed on the way is refused.
 - It carries each commit onto `origin/main` by a merge. An author need not write a patch again because `main` moved; only a conflict goes back to
   them.
-- It adds a `Link:` to each patch's message in the archive, and the `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that people wrote in answer to
-  this version, each with the address the answer came from.
+- It adds a `Link:` to each patch's message in the archive.
+- It lists the `Reviewed-by:`, `Acked-by:` and `Tested-by:` lines that others wrote in answer to this version, and adds none by itself: a mail does
+  not prove who sent it. Name each one you are sure of with `--credit 'Reviewed-by: Name <address>'`.
 
 Author, date and message stay the author's. It takes only the newest version of a complete series, adds no `Signed-off-by:`, runs nothing of the
 patch and pushes nothing. An agent may run it for you. The rest is a maintainer's:
 
-1. Read the result, every line: `git log -p --reverse origin/main..BRANCH`. A mail does not prove who sent it, so look at the reviews too.
+1. Read the result, every line: `git log -p --reverse origin/main..BRANCH`.
 2. `git switch BRANCH && make patch-check` says what is missing, such as the author's sign-off.
 3. `make container-check` runs the checks with the change in it, without a network and on a read-only tree. They run the change's own code, so run them
    nowhere else.
