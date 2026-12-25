@@ -1,11 +1,13 @@
 # Issues: what is broken and what needs doing
 
-Our issues live inside git, next to the code, kept by [git-bug](https://github.com/git-bug/git-bug). There is no website to sign in to: you
-pull the issues into your clone and read them there, offline if you like. GitHub's own issues are switched off.
+Our issues live inside git, next to the code, kept by [git-bug](https://github.com/git-bug/git-bug). There is no website to sign in to,
+and GitHub's own issues are switched off.
 
 ## Read them
 
-Get git-bug from [its releases](https://github.com/git-bug/git-bug/releases) (we use v0.12.0): download the file for your system, name it
+[open-issues.md](open-issues.md) shows the open ones, with nothing to install.
+
+To have them all in your clone, closed ones too, and read them offline, get git-bug from [its releases](https://github.com/git-bug/git-bug/releases) (we use v0.12.0): download the file for your system, name it
 `git-bug`, make it executable and put it in a folder on your `PATH`. Then, in your clone:
 
 ```sh
@@ -37,4 +39,5 @@ the issue on a line of its own, above your sign-off:
 Closes: git-bug ISSUE
 ```
 
-A maintainer closes the issue when the patch is in `main`.
+A maintainer closes the issue when the patch is in `main`, and writes [open-issues.md](open-issues.md) again with
+`python3 -I scripts/issues_page.py`.

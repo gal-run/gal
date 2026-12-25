@@ -8,7 +8,8 @@ Start with [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md). These pages give th
 | [submitting-patches.md](submitting-patches.md) | you are about to write a patch |
 | [first-patch.md](first-patch.md) | you have never sent one |
 | [starter-tasks.md](starter-tasks.md) | you do not know what to work on |
-| [issues.md](issues.md) | you found a bug, or want to see what is open |
+| [open-issues.md](open-issues.md) | you want to see what is open |
+| [issues.md](issues.md) | you found a bug, or want to take an issue |
 | [sending-a-patch.md](sending-a-patch.md) | you have a patch and need to send it |
 | [checklist.md](checklist.md) | before you send; it is what `scripts/check_patch.py` checks |
 | [trailers.md](trailers.md) | you are not sure what `Reviewed-by:` or `Co-developed-by:` mean |

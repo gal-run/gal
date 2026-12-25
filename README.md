@@ -99,8 +99,8 @@ Maintained by [GAL Runtime](https://gal.run). Who looks after which files is in 
 Corrections, counter-evidence, reproductions and new measurements are welcome; a counter-example to a claim is the most useful
 contribution. Send a change as a plain-text patch series to the patch list, `patches@lists.gal.run`: GitHub holds a read-only copy, and its
 issues, discussions and pull requests are switched off. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, [`docs/process/`](docs/process/)
-gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. Bugs and open work are kept in git itself:
-[`docs/process/issues.md`](docs/process/issues.md) says how to read them and how to report one. A change to a
+gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. [`docs/process/open-issues.md`](docs/process/open-issues.md)
+shows what is broken and what needs doing; [`docs/process/issues.md`](docs/process/issues.md) says how to report a bug. A change to a
 measurement changes its script and its dated data file together, and keeps every number in the text traceable to one of them. Each
 project's README says how to rerun it.
 

@@ -4,7 +4,7 @@ Things that need doing, small enough to begin with and real enough to matter. If
 have something of your own, bring it instead: there is no list you must work from.
 
 The tasks on this page never run out: many people can do the same one. Work that is finished once somebody has done it, such as a bug or a
-missing tool, is in the issues: [issues.md](issues.md) says how to read them. `label:good-first-task` marks those that suit a first patch.
+missing tool, is in the [open issues](open-issues.md); those that suit a first patch come first.
 
 Each task says what to do and what a good result is. All go to the patch list.
 
