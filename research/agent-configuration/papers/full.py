@@ -9,7 +9,7 @@ Needs pandoc 3 and tectonic. PANDOC and TECTONIC name the programs if they aren'
 """
 import os, pathlib, posixpath, re, subprocess, sys, tempfile
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent; NAME = "agent-configuration"; PAPER = "guidance-and-controls"; PUBLISHED = "https://github.com/gal-run/gal/blob/main/"; FOLDER = "research/agent-configuration"
-STUDIES = sorted(p for p in ROOT.iterdir() if re.match(r"\d{3}-", p.name))
+STUDIES = sorted(p for p in ROOT.iterdir() if re.match(r"\d{3}-", p.name) and p.name < "031")  # the later ones belong to other papers
 RULES = ("PROTOCOL", "AMENDMENT-1", "AMENDMENT-2", "AMENDMENT-3", "AMENDMENT-4", "ANALYSIS", "PATHS", "REPRODUCE", "example", "predictions", "registry", "spec/SPEC", "sources")  # what a study has beside its answer, in this order
 HEAD = r"""\documentclass[10pt,openany]{article}
 \usepackage[a4paper,margin=1in,headheight=14pt]{geometry}
@@ -134,7 +134,7 @@ def main_text():
 
 def paper():
     """The paper itself. It has one picture, without a number. The other figures and all tables are in the supplement."""
-    title, byline, text = (HERE / f"{PAPER}.md").read_text().split("\n\n", 2); name, _, sub = title[2:].partition(": "); person, house, mail, day = byline.split(" · "); out, n = [], 0
+    title, byline, text = (HERE / f"{PAPER}.md").read_text().split("\n\n", 2); name, _, sub = title[2:].partition(": "); person, house, mail, day, version = byline.split(" · "); out, n = [], 0
     notes = dict(re.findall(r"(?m)^\[\^(\w+)\]: (.+)$", text)); text = re.sub(r"(?m)^\[\^\w+\]: .+\n?", "", text); text = re.sub(r"(?m)^!\[.+\]\(figures/([\w-]+)\.svg\)$", r"PICTURE\1.", text)
     for piece in re.split(r"(?m)^(?=#{1,2} )", text):
         head, words = re.match(r"(?:(#+ [^\n]+)\n)?(.*)", piece, re.S).groups(); used = {k: notes[k] for k in re.findall(r"\[\^(\w+)\]", words)}; made = latex(links(quotes(words + "".join(f"\n[^{k}]: {v}\n" for k, v in used.items())), "papers"), True)
@@ -142,7 +142,7 @@ def paper():
         elif head: out.append(rf"\oldpart{{{head[2:]}.}}")
         out.append(re.sub(r"PICTURE([\w-]+)\.", r"\\begin{center}\\input{\1.tex}\\end{center}", re.sub(r"(\\\]\n\n)(?=[a-z])", r"\1\\noindent ", made)))
     second = rf"{{\fontsize{{14}}{{18}}\selectfont\bfseries {sub};\par}}\vspace{{.35em}}" if sub else ""
-    short = name[0] + name[1:].lower(); top = (rf"{{\centering{{\Large\addfontfeature{{LetterSpace=14}}GAL RUNTIME\par}}\vspace{{.7em}}{mark()}\par\vspace{{.55em}}{{\small\addfontfeature{{LetterSpace=6}}RESEARCH. {day.upper()}.\par}}}}\vspace{{.7em}}\noindent\rule{{\linewidth}}{{1.1pt}}\par\vspace{{-9.5pt}}\noindent\rule{{\linewidth}}{{.3pt}}\par\vspace{{1.9em}}"
+    short = name[0] + name[1:].lower(); top = (rf"{{\centering{{\Large\addfontfeature{{LetterSpace=14}}GAL RUNTIME\par}}\vspace{{.7em}}{mark()}\par\vspace{{.55em}}{{\small\addfontfeature{{LetterSpace=6}}RESEARCH. {day.upper()}. {version.upper()}.\par}}}}\vspace{{.7em}}\noindent\rule{{\linewidth}}{{1.1pt}}\par\vspace{{-9.5pt}}\noindent\rule{{\linewidth}}{{.3pt}}\par\vspace{{1.9em}}"
            rf"{{\centering{{\fontsize{{19}}{{24}}\selectfont\bfseries {name}{':' if sub else ';'}\par}}\vspace{{.35em}}{second}{{\fontsize{{14}}{{18}}\selectfont\bfseries by {person}.\par}}\vspace{{1em}}\rule{{4em}}{{.4pt}}\par}}\vspace{{1.1em}}")
     end = rf"\par\vspace{{1.1em}}\noindent\hspace*{{1.5em}}{house}, {day.split(' ', 1)[1]}.\hfill\href{{mailto:{mail}}}{{{mail}}}\par\vspace{{1.6em}}{{\centering\rule{{6em}}{{.4pt}}\par}}"
     return rf"\hypersetup{{pdftitle={{{title[2:]}}},pdfauthor={{{person}}}}}\begingroup\oldpage\phantomsection\addcontentsline{{toc}}{{part}}{{The paper}}\thispagestyle{{empty}}\fancyhead{{}}\fancyhead[C]{{\ifodd\value{{page}}{{\itshape {short}.}}\else{{\itshape {person[0]}. {person.split()[-1]}.}}\fi}}\fancyhead[R]{{\ifodd\value{{page}}\thepage\fi}}\fancyhead[L]{{\ifodd\value{{page}}\else\thepage\fi}}" + top + "\n" + "\n\n".join(out) + end + r"\clearpage\endgroup\restoregeometry\setcounter{footnote}{0}"

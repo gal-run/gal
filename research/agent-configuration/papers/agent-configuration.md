@@ -1,6 +1,6 @@
 # Supplement: Everything Behind the Paper
 
-Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026
+Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026 · Version 1.0.0
 
 ## Introduction
 

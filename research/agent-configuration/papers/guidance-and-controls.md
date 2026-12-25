@@ -1,6 +1,6 @@
 # A Query Is All You Need: The Physical Properties and Primitives of Agentic Configurations
 
-Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026
+Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026 · Version 1.0.0
 
 *Summary.* Rules, skills, hooks, memories and plugins configure a coding agent, and its makers describe them as different things. We begin with one assumption, that a program learns nothing of its model but its answers, and ask what a configuration can then be. It turns out to be two functions. The guidance decides what the model is asked, and the controls decide what follows from its answer. From this we derive what a missing line costs at least, when one file can reverse the order of two models and how long it must be, and what can be promised of an agent. The single results are elementary, and most of them have older relatives, which we name. A machine has checked the proofs. We then compare the theory with two agents in use. Of the 1,016 files and fields that their makers document, 549 change what the agent does, and one form with five words holds them all. In 179 of 738 public projects, a part of the instructions doesn't reach one of the two agents. Of 694 real decisions, the best model that we asked got 640 right, and a small model that was told the right answer for each of its mistakes got 666. One file that both of them read cut the lead of the better one from 73 decisions to 4. That a file can also reverse the order follows from the theory. We had expected to see it, and couldn't show it beyond doubt.
 

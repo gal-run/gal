@@ -11,5 +11,5 @@ for title, studies in ORIGIN.items():
 seen = {}; json.loads((HERE.parent / "001-what-is-it-called/data/arxiv-entries-20261210.json").read_text(), object_hook=lambda d: seen.update({d["title"]: re.sub(r"\s+", " ", f"{d['title']} . {d['abstract']}").lower()}) if "abstract" in d else d)
 agent, agentic = (sum(bool(re.search(rf"\b{w} configurations?\b", t)) for t in seen.values()) for w in ("agent", "agentic")); assert f"Of the {len(seen)} papers that [study 001](../001-what-is-it-called/) collected, {agent} write *agent configuration* and {agentic} *agentic configuration*" in raw
 assert len((HERE.parent / "024-one-form-for-every-file/form/form.py").read_text().splitlines()) == 161
-theorems = sum(len(re.findall(r"(?m)^theorem ", f.read_text())) for f in HERE.parent.glob("0*/formal/*.lean")); assert f"All {theorems} theorems" in raw
+theorems = sum(len(re.findall(r"(?m)^theorem ", f.read_text())) for f in HERE.parent.glob("0*/formal/*.lean") if f.parts[-3] < "031"); assert f"All {theorems} theorems" in raw
 print(f"{total} numbers of the new parts stand in their studies, and {theorems} theorems exist")

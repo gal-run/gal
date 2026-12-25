@@ -198,7 +198,7 @@ its stated documents, interfaces, versions, workloads or mathematical assumption
 
 1. [A query is all you need: the physical properties and primitives of agentic configurations](papers/guidance-and-controls.md) covers 001–029. [Its supplement](papers/agent-configuration.md) has all figures, tables and questions. [Its PDF](papers/agent-configuration.pdf) also prints
    every study, the rules that were written down before each, and every proof. A [60-second simulation](020-what-is-a-configuration-worth/simulation/) shows its equation, and
-   [a shorter one](papers/simulation/line-lab/) the difference between advice and locks. [How we write a paper](papers/HOW-WE-WRITE.md) says why it looks as it does.
+   [a shorter one](papers/simulation/line-lab/) the difference between advice and locks. [How we write a paper](papers/HOW-WE-WRITE.md) says why it looks as it does, and [its versions](papers/VERSIONS.md) what has changed.
 2. [When can a coding agent hand work over?](papers/enforcement.md) covers E001–E007.
 3. [Can a coding agent's harness improve its own update rule?](H002-learning-to-revise/) builds on
    the [first harness experiment](H001-recursive-harness-improvement/).
