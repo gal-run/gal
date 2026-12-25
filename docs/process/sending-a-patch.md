@@ -26,18 +26,31 @@ python3 -I scripts/get_maintainer.py --diff outgoing/0001-*.patch
 
 Fix every error. A warning is advice. The second command names the areas your change touches; the list is the address for all of them.
 
-## Send them
+## Set up your mail account, once
 
-With `git send-email`, once your mail account is set up (`git config sendemail.smtpServer`, `smtpUser`, `smtpEncryption`):
+`git send-email` sends through your own mail account. For Gmail:
+
+```sh
+git config --global sendemail.smtpServer smtp.gmail.com
+git config --global sendemail.smtpServerPort 465
+git config --global sendemail.smtpEncryption ssl
+git config --global sendemail.smtpUser you@gmail.com
+```
+
+Gmail does not take your usual password here. Make an [app password](https://myaccount.google.com/apppasswords), which needs two-step verification on
+your account, and type it when git asks. [git's manual](https://git-scm.com/docs/git-send-email#_examples_of_smtp_servers) has Outlook and other ways.
+
+## Send them
 
 ```sh
 git send-email --to patches@lists.gal.run outgoing/*.patch
 ```
 
-A new version goes as a reply to the first message of the earlier one, so the archive keeps one thread:
+A new version goes as a reply to the first message of the earlier one, so the archive keeps one thread. `git send-email` showed that message's
+`Message-ID` when it sent it, and your sent mail has it too:
 
 ```sh
-git send-email --to patches@lists.gal.run --in-reply-to '<message-id-of-your-first-mail>' outgoing/*.patch
+git send-email --to patches@lists.gal.run --in-reply-to '<message-id-of-your-first-mail>' outgoing/v2-*.patch
 ```
 
 With a mail client instead, paste each patch into the body as plain text, set the subject to the one in the file, and turn off HTML,

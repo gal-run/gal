@@ -77,7 +77,8 @@ The checker should say `ok`. The second command tells you the area your change f
 git send-email --to patches@lists.gal.run outgoing/*.patch
 ```
 
-or paste it into a plain-text mail ([sending-a-patch.md](sending-a-patch.md)).
+The first time, git needs to know your mail account: [sending-a-patch.md](sending-a-patch.md) has the four lines for Gmail. You can also paste the patch
+into a plain-text mail.
 
 ## 7. Wait, read the archive, answer
 
