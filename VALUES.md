@@ -3,7 +3,7 @@
 *GAL Runtime · 19 December 2026 · [CC BY 4.0](LICENSE-TEXT)*
 
 *Derived in [company study 001](research/company/001-core-values/) and adopted by the founder on 19 December 2026.
-The first and the seventh value were added on 23 December 2026. Each value
+The first and the seventh value were added on 23 December 2026, the eighteenth on 25 December 2026. Each value
 names what enforces it today, or says that nothing does yet.*
 
 We want to understand the most complex things in the universe. Dark energy is where we started. Everything below
@@ -64,3 +64,8 @@ serves that, and none of it names a product, a vendor, a law or a date, so that 
 17. **One source.** We publish by moving an item to the public repository, not by copying it, and we retire the
     closed copy, so that nothing is maintained twice. Over time, more of what we keep closed should become open.
 
+## What we build
+
+18. **Build only what a result needs.** Every release carries only what a research result requires, and is published with
+    the post that reports that result. Every decision is a study first.
+    *Not yet enforced.*
