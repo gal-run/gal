@@ -124,6 +124,8 @@ const CHANGING: &[&str] = &[
     "_", "REPLY", "OPTARG", "OPTIND", "OPTERR", "RANDOM", "SRANDOM", "SECONDS", "LINENO", "PWD", "OLDPWD", "IFS", "PIPESTATUS", "MAPFILE", "COPROC", "COLUMNS", "LINES", "EPOCHSECONDS", "EPOCHREALTIME", "BASHPID", "HISTCMD", "FUNCNAME", "DIRSTACK", "GROUPS", "UID", "EUID", "PPID", "SHLVL",
     "PATH", "path", "status", "argv", "match", "MATCH", "pipestatus", "options", "functions", "aliases", "commands",
 ];
+/// These can change any name, and the reader doesn't follow how.
+const UNSEEN: &[&str] = &[".", "source", "eval", "trap", "let", "getopts", "fc", "enable", "nameref", "private", "vared", "zmodload", "zparseopts", "zstyle", "autoload"];
 /// What stands in a value with such a name is a command: `GIT_PAGER='rm a' git log`, and `git -c core.sshCommand=…`.
 const STARTS: &[&str] = &["command", "pager", "editor", "visual", "askpass", "helper", "fsmonitor", "textconv", "program", "driver", "external", "_diff", "git_ssh", "browser", "prompt_command", "bash_env", "ps0", "ps1", "ps4", "lessopen", "lessclose", "uploadpack", "receivepack", "filter", "gitproxy", "hook", ".update", "tocmd", "cccmd", "headercmd", "sendmailcmd", "smtpserver", ".cmd", ".clean", ".smudge", ".process"];
 /// These change every file that they name.
@@ -760,18 +762,16 @@ pub struct Line {
     said: Vec<String>,
     together: bool,
     unsure: bool,
-    /// What `A=1` gave a name, and whether that holds only as long as `&&` follows. And how many `if` and loops are open, and whether there are functions.
+    /// What `A=1` gave a name, and whether that holds only as long as `&&` follows. And how many `if` and loops are open.
     named: BTreeMap<String, (String, bool)>,
     blocks: usize,
-    functions: bool,
     loops: Vec<Loop>,
-    /// The names whose value was taken from the line, and those that got another one in a way that its text doesn't show, as in `read -aA`.
+    /// The names whose value was taken from the line, and those that a command such as `read` gives another one.
     used: BTreeSet<String>,
-    hidden: BTreeSet<String>,
-    /// Something can give any name another value, and nobody sees when, as `. b` in a loop. How many loops are open, and whether it is the text of a `trap`.
-    tricky: bool,
-    repeats: usize,
-    trapped: bool,
+    given: BTreeSet<String>,
+    /// Something in the line can change a name, and the reader doesn't follow it, as a function or `. b`. Then it reads the line again, and is `wary`: it takes no value from it.
+    doubt: bool,
+    wary: bool,
     text: String,
     /// The same without quotes: `read "A"B` gives a value to `AB`.
     bare: String,
@@ -813,7 +813,7 @@ struct Open {
     /// It is no command, but `${A:-b}` or `$((1<<2))`, and stands in quotes.
     text: bool,
     quoted: bool,
-    /// Where its word was quoted first. `"for"` begins no loop, and `A"="k` gives no value.
+    /// Where its word first held a quote or a `$A`. `"for"` begins no loop, and `A"="k` gives no value.
     mark: Option<usize>,
     next: Option<Next>,
     /// How many round brackets are open, and how many of them stand in `[[ ]]`.
@@ -849,14 +849,17 @@ impl Open {
         self.mark.get_or_insert(self.word.as_ref().map_or(0, String::len));
     }
 
-    /// False if the word stands for too many, or isn't what it seems.
+    /// False if the word stands for too many, or isn't what it seems. A shell takes `fi` for a program if it is in quotes or from `$A`, or after `A=k` or `> a`.
     fn end_word(&mut self) -> bool {
         let mark = self.mark.take();
         let Some(mut word) = self.word.take() else { return true };
         let first = self.next.is_none() && !self.scope().array && self.one.words.iter().all(|w| KEYWORDS.contains(&w.as_str()) || sets(w));
-        let special = [KEYWORDS, ENDS, &["for", "select", "case", "function", "[["]].concat().contains(&word.as_str());
-        if first && mark.is_some_and(|n| special || (sets(&word) && !word[..n].contains('='))) {
-            return false;
+        if first {
+            let special = [KEYWORDS, ENDS, &["for", "select", "case", "function", "[["]].concat().contains(&word.as_str());
+            let beside = self.one.words.iter().any(|w| sets(w)) || !(self.one.into.is_empty() && self.one.from.is_empty() && self.one.texts.is_empty());
+            if (special && beside) || mark.is_some_and(|n| special || (sets(&word) && !word[..n].contains('='))) {
+                return false;
+            }
         }
         // `while a { b }` in zsh
         if self.next.is_none() && word.chars().eq([OPEN]) && self.one.words.iter().any(|w| !KEYWORDS.contains(&w.as_str())) && self.one.words[0] != "function" {
@@ -903,8 +906,16 @@ impl Open {
 
 /// All commands of a line.
 pub fn read(line: &str) -> Line {
+    let mut first = once(line, false, BTreeSet::new());
+    if first.uses_a_doubtful_name() { once(line, true, first.given) } else { first }
+}
+
+fn once(line: &str, wary: bool, given: BTreeSet<String>) -> Line {
     let bare = line.replace("\\\n", "").replace(['\'', '"', '\\'], "");
-    let mut out = Line { text: line.into(), bare, ..Line::default() };
+    // `${!A}` is the value of the name in `A`, and `$((A$B=1))` gives one to a name that doesn't stand there.
+    let glued = bare.contains("((") && bare.chars().zip(bare.chars().skip(1)).any(|(a, b)| (is_letter(a) && b == '$') || (a == '}' && is_letter(b)));
+    let doubt = glued || ["${!", "${(", "${|", "${ ", "${\t", "${\n"].iter().any(|s| bare.contains(s));
+    let mut out = Line { text: line.into(), bare, wary, given, doubt, ..Line::default() };
     if line.contains(|c| [DOLLAR, OPEN, COMMA, CLOSE, LINES].contains(&c) || LOOPS.contains(&c)) {
         out.lost = true;
         return out;
@@ -920,8 +931,6 @@ pub fn read(line: &str) -> Line {
         let calls = texts.iter().filter(|p| CALLS.iter().any(|w| p.contains(w))).map(|p| p.to_string()).collect();
         (one.writes, one.calls) = (writes, calls);
     }
-    let given = |n: &String| out.used.contains(n) || out.commands.iter().flat_map(|o| &o.words).any(|w| w.split(&format!("${n}")).skip(1).any(|rest| !rest.starts_with(is_letter)));
-    out.lost |= out.hidden.iter().any(given) || (out.tricky && !out.used.is_empty());
     // The two that everybody knows, unless the line gives them another meaning.
     let words = || out.commands.iter().flat_map(|o| o.words.iter().chain(&o.values));
     out.lost |= words().any(|w| ["CDPATH=", "cdpath="].iter().any(|n| w.starts_with(n)));
@@ -977,7 +986,7 @@ impl Line {
 
     /// How `$A` stands in a word if nobody knows it. A name from outside, as in `$HOME/a`, is taken for a folder.
     fn unknown(&self, name: &str) -> String {
-        if self.places_of(name) > 0 { UNKNOWN.into() } else { format!("${name}") }
+        if self.wary || self.places_of(name) > 0 || self.given.contains(name) { UNKNOWN.into() } else { format!("${name}") }
     }
 
     fn places_of(&self, name: &str) -> usize {
@@ -986,37 +995,49 @@ impl Line {
 
     /// What `$A` is here, if the line says so. If it isn't in quotes, a shell can make several words of it.
     fn value(&mut self, name: &str, deep: usize, quoted: bool) -> Option<String> {
-        let value = self.in_loop(name, deep, quoted).or_else(|| self.given(name, deep, quoted))?;
+        if self.wary {
+            return None;
+        }
+        let value = self.in_loop(name, deep, quoted).or_else(|| self.set_to(name, deep, quoted))?;
         self.used.insert(name.into());
         Some(value)
     }
 
-    fn given(&self, name: &str, deep: usize, quoted: bool) -> Option<String> {
+    fn set_to(&self, name: &str, deep: usize, quoted: bool) -> Option<String> {
         let (value, _) = self.named.get(name).filter(|_| deep == 0)?;
         (quoted || !(value.contains([' ', '\t', '\n', '*', '?', '[']) || self.text.contains("IFS"))).then(|| value.clone())
     }
 
-    /// Notes the names that a command gives a value to. The text of the line doesn't show all of them: `read {A,B}C`, `read -aA` and `printf -vA`.
-    fn hides_names(&mut self, words: &[String]) {
+    /// Does the line use a name that something in it can change unseen?
+    fn uses_a_doubtful_name(&mut self) -> bool {
+        let (doubt, given) = (self.doubt, std::mem::take(&mut self.given));
+        let left = |w: &String| w.match_indices('$').any(|(n, _)| {
+            let name: String = w[n + 1..].chars().take_while(|c| is_letter(*c)).collect();
+            !name.is_empty() && name != "_" && (doubt || given.contains(&name))
+        });
+        let uses = (doubt && !self.used.is_empty()) || !self.used.is_disjoint(&given) || self.commands.iter_mut().any(|o| o.all().any(|w| left(w)));
+        self.given = given;
+        uses
+    }
+
+    /// Notes the names that a command such as `read` gives a value to. The text of the line doesn't show all of them: `read {A,B}C`.
+    fn gives(&mut self, words: &[String]) {
         for word in words {
-            let (name, value) = word.split_once('=').map_or((word.as_str(), None), |(name, value)| (name.trim(), Some(value)));
-            // What `export A=k` gives is known already, and `Sure? ` in `read -p 'Sure? ' a` is no name.
-            if name.contains(char::is_whitespace) || self.named.get(name).is_some_and(|(known, _)| value == Some(known)) {
-                continue;
+            let (name, value) = word.split_once('=').map_or((word.as_str(), None), |(name, value)| (name, Some(value)));
+            if !name.is_empty() && name != "IFS" && name.chars().all(is_letter) {
+                // What `export A=k` gives is known already.
+                if self.named.get(name).is_none_or(|(known, _)| value != Some(known)) {
+                    self.given.insert(name.into());
+                }
+            } else if !["-r", "-x", "-a", "-A", "-t", "-g"].contains(&word.as_str()) {
+                self.doubt = true;
             }
-            if let Some(option) = name.strip_prefix('-') {
-                self.hidden.extend(option.char_indices().skip(1).map(|(n, _)| option[n..].into()));
-            }
-            self.tricky |= name.contains(['*', '?']) || (name.contains('[') && !name.ends_with(']'));
-            // `let a=1,b=2`
-            let names = word.split(',').filter_map(|w| w.split('=').next()).flat_map(|w| w.split(|c| !is_letter(c)));
-            self.hidden.extend(names.filter(|n| !n.is_empty()).map(String::from));
         }
     }
 
-    /// The sign for `$A` in a loop that gives it values. A function can run later, when it has another one.
+    /// The sign for `$A` in a loop that gives it values.
     fn in_loop(&self, name: &str, deep: usize, quoted: bool) -> Option<String> {
-        let here = self.loops.iter().find(|l| l.name == name).filter(|_| deep == 0 && !self.functions)?;
+        let here = self.loops.iter().find(|l| l.name == name).filter(|_| deep == 0)?;
         (quoted || !(here.values.iter().any(|v| v.contains(char::is_whitespace)) || self.text.contains("IFS"))).then(|| here.sign.into())
     }
 
@@ -1202,6 +1223,7 @@ impl Line {
                             name.push(c);
                         }
                         let value = self.value(&name, deep, now.quote.is_some()).unwrap_or_else(|| self.unknown(&name));
+                        now.marks();
                         now.word.get_or_insert_default().push_str(&value);
                     }
                     Some(c) if "@*#?$!-".contains(c) => {
@@ -1265,7 +1287,7 @@ impl Line {
                     let first = now.word.is_none() && now.one.words.iter().all(|w| KEYWORDS.contains(&w.as_str()) || ["for", "time"].contains(&w.as_str()));
                     let case = now.word.is_none() && now.is("case") && now.one.words.last().is_some_and(|w| w == "in");
                     self.again |= function;
-                    self.functions |= function;
+                    self.doubt |= function;
                     // Anywhere else it is a pattern for files in one shell, and wrong in others.
                     self.lost |= !(array || function || first || case);
                     if first && chars.next_if_eq(&'(').is_some() {
@@ -1386,18 +1408,15 @@ impl Line {
             one.values.append(&mut one.words);
         }
         let mut maybe = [Join::And, Join::Or].contains(&join);
-        let beside = !(one.into.is_empty() && one.from.is_empty() && one.texts.is_empty());
         while let Some(first) = one.words.first() {
-            // After `A=k` or `> a`, the shell takes `for` for a program.
-            self.lost |= !one.values.is_empty() && (KEYWORDS.contains(&first.as_str()) || ["for", "select", "function"].contains(&first.as_str()));
             if first == "function" {
-                (self.again, self.functions) = (true, true);
+                (self.again, self.doubt) = (true, true);
                 one.words.drain(..one.words.len().min(2));
             } else if KEYWORDS.contains(&first.as_str()) {
                 maybe |= ["then", "else", "elif", "do"].contains(&first.as_str());
                 self.again |= ["do", "coproc"].contains(&first.as_str());
                 self.blocks += usize::from(["if", "while", "until"].contains(&first.as_str()));
-                self.repeats += usize::from(["while", "until"].contains(&first.as_str()));
+                self.doubt |= first == "coproc";
                 one.words.remove(0);
             } else if sets(first) {
                 one.values.push(one.words.remove(0));
@@ -1406,15 +1425,14 @@ impl Line {
             }
         }
         match one.head() {
-            "case" => scope.cases += 1,
+            // The words before each `)` can look like anything.
+            "case" => (scope.cases, self.doubt) = (scope.cases + 1, true),
             "esac" => scope.cases = scope.cases.saturating_sub(1),
             "for" | "select" => {
-                (self.blocks, self.repeats) = (self.blocks + 1, self.repeats + 1);
-                self.tricky |= self.trapped;
-                self.lost |= beside;
+                self.blocks += 1;
+                self.doubt |= one.head() == "select" || !one.words.get(1).is_some_and(|w| w.chars().all(|c| is_letter(c) || c == '('));
             }
-            "fi" => self.blocks = self.blocks.saturating_sub(1),
-            "done" => (self.blocks, self.repeats) = (self.blocks.saturating_sub(1), self.repeats.saturating_sub(1)),
+            "fi" | "done" => self.blocks = self.blocks.saturating_sub(1),
             _ => {}
         }
         self.loops.retain(|l| l.blocks <= self.blocks);
@@ -1422,7 +1440,7 @@ impl Line {
             self.opens(&one, &other);
         }
         // Only what surely happened before the next command, and in the same shell
-        let sure = deep == 0 && scope.folders == 0 && scope.cases == 0 && outside && self.blocks == 0 && !self.functions && [Join::Next, Join::And].contains(&join) && next.is_some_and(|n| [Join::Next, Join::And].contains(&n));
+        let sure = deep == 0 && scope.folders == 0 && scope.cases == 0 && outside && self.blocks == 0 && [Join::Next, Join::And].contains(&join) && next.is_some_and(|n| [Join::Next, Join::And].contains(&n));
         let given = if one.words.is_empty() && one.into.is_empty() { &one.values[..] } else if ["export", "readonly"].contains(&one.head()) { &one.words[1..] } else { &[] };
         let given = if other.is_empty() { given } else { &[] };
         for (name, value) in given.iter().filter(|_| sure).filter_map(|w| w.split_once('=')) {
@@ -1557,20 +1575,17 @@ impl Line {
     /// Adds a command, and before it those that its own words hold.
     fn known(&mut self, mut one: Single, deep: usize) {
         let words = one.words.get(1..).unwrap_or_default().to_vec();
-        if [".", "source", "eval"].contains(&one.head()) {
-            // In a loop, it comes before what stands above it too.
-            self.tricky |= self.repeats > 0 || deep > 0;
-            self.named.clear();
-            self.loops.clear();
-        }
+        self.doubt |= UNSEEN.contains(&one.head());
         // Something comes in here, and a shell can read it whatever the name of its file is.
         let fed = one.join == Join::Pipe || !one.texts.is_empty() || !one.from.is_empty();
         std::mem::take(&mut one.texts).into_iter().for_each(|t| self.say(t));
         let head = one.head().to_string();
         if ["printf", "print"].contains(&head.as_str()) {
-            // `printf -v A b`
-            let given = |n: &usize| words[*n].starts_with("-v") || (*n > 0 && words[n - 1] == "-v");
-            self.hides_names(&(0..words.len()).filter(given).map(|n| words[n].clone()).collect::<Vec<_>>());
+            // `printf -v A b`, and in zsh `print -rv A b`
+            for (n, option) in words.iter().enumerate().filter(|(_, w)| w.starts_with('-') && w.contains('v')) {
+                let name = if option == "-v" { words.get(n + 1).cloned() } else { option.strip_prefix("-v").map(String::from) };
+                self.gives(&[name.unwrap_or_default()]);
+            }
         }
         match head.as_str() {
             // Nobody knows what this starts.
@@ -1581,20 +1596,20 @@ impl Line {
             "parallel" => self.lost |= words.iter().any(|w| w.starts_with(":::")),
             "hash" => self.lost |= one.flag(&['p'], &[]),
             // These give a value to a name that nobody knows.
-            "read" | "mapfile" | "readarray" | "declare" | "typeset" | "local" | "export" | "readonly" | "unset" | "let" | "getopts" | "integer" | "float" => {
-                // `declare -n A=B` makes `A` another name of `B`, and `mapfile -C a` starts `a`.
-                self.tricky |= ["declare", "typeset", "local"].contains(&head.as_str()) && one.flag(&['n'], &[]);
+            "read" | "mapfile" | "readarray" | "declare" | "typeset" | "local" | "export" | "readonly" | "unset" | "integer" | "float" => {
+                // `mapfile -C a` starts `a`.
                 self.lost |= words.iter().any(|w| w.split('=').next().is_some_and(|n| n.contains('$'))) || (["mapfile", "readarray"].contains(&head.as_str()) && one.flag(&['C'], &[]));
-                self.hides_names(&words);
+                self.gives(&words);
             }
-            "wait" => self.hides_names(&words),
+            "let" => self.lost |= words.iter().any(|w| w.split('=').next().is_some_and(|n| n.contains('$'))),
+            // `wait -p A`, and in zsh `set -A A b`
+            "wait" => self.doubt |= words.iter().any(|w| is_option(w) && w != "-n"),
+            "set" => self.doubt |= words.iter().any(|w| w.starts_with(['-', '+']) && w.contains('A')),
             "eval" => self.read(&words.join(" "), deep + 1, one.scope, None),
             "trap" => {
                 self.again = true;
                 let inner = self.scope(one.scope);
-                let around = std::mem::replace(&mut self.trapped, true);
                 words.iter().find(|w| !is_option(w)).into_iter().for_each(|w| self.read(w, deep + 1, inner, None));
-                self.trapped = around;
             }
             // Some shells change `\0151` here, and `printf` does.
             "echo" | "printf" if words.iter().any(|w| w.contains('\\') || (head == "printf" && w.contains('%'))) => {
@@ -1779,7 +1794,7 @@ mod tests {
             ("echo 'a$' \"5$\" $ '$A' \\$B $C", vec!["echo a$ 5$ $ $A $B $C"]),
             ("A=git; $A push; B=$A; ${B} push", vec!["", "git push", "", "git push"]),
             ("((1<<2)); echo $((a > b)) ${#A} ${A:-b c}", vec!["((", "echo $_ $_ $_"]),
-            ("case $A in a|b) ls;; (c) date;; esac; pwd", vec!["case $A in a", "b", "ls", "c", "date", "esac", "pwd"]),
+            ("case $A in a|b) ls;; (c) date;; esac; pwd", vec!["case $_ in a", "b", "ls", "c", "date", "esac", "pwd"]),
             ("echo $(case a in a) git push;; esac) b", vec!["case a in a", "git push", "esac", "echo $_ b"]),
             ("echo {a,b}c {1..3} \"{a,b}\" {} x{a}", vec!["echo ac bc 1 2 3 {a,b} {} x{a}", "echo {a,b}c {1..3} {a,b} {} x{a}"]),
             ("A=1 echo {} x{a}", vec!["echo {} x{a}"]),
@@ -1868,16 +1883,23 @@ mod tests {
                 assert!(got.lost || got.commands.iter().any(|o| o.changes().iter().any(|w| w.contains('$'))), "{line}");
             }
         }
-        for line in ["for A in k; do read -r b; rm $A; done", "for A in k; do read -p 'Sure? ' b; rm $A; done", "export B=$HOME/b; rm $HOME/c", "for A in k; do printf -v b %s c; rm $A; done", ". ./b; for A in k; do rm $A; done"] {
+        for line in ["for A in k; do read -r b; rm $A; done", "export B=$HOME/b; rm $HOME/c", "for A in k; do printf -v b %s c; rm $A; done", "export B=c; for A in k; do rm $A; done", "if b; then c; fi; A=k; rm $A", "while read -r b; do c; done; A=k; rm $A", "set -eu; A=k; rm $A"] {
             assert!(!read(line).lost && !all(line, Single::changes).iter().any(|w| w.starts_with(UNKNOWN)), "{line}");
         }
+        // What the reader doesn't follow makes every name unknown, also those before it.
         for line in [
-            "for A in k; do for B in l; do rm $A; . ./b; done; done", "A=k; while b; do rm $A; . ./b; done", "printf -vA push; git-$A; $A/b", "until B=c for A in k; do rm $A; done", "until > b for A in k; do rm $A; done", "\"for\" A in k; do rm $A; done",
-            "for A in k; \"do\" b; done; rm c", "A\\=k; rm $A", "A\"=\"k; rm $A", "\"A=k\"; rm $A", "while b; do 'done'; rm c; done",
+            "for A in k; do for B in l; do rm $A; . ./b; done; done", "A=k; while b; do rm $A; . ./b; done", "A=k; rm $A; . ./b", "A=k; f() { eval 'A=l'; }; f; rm $A", "A=k; rm $A; trap b EXIT", "A=k; case b in done) c;; esac; rm $A", "case b in (fi) A=k;; esac; rm $A", "B=A; A=k; : ${!B}; rm $A",
+            "B=A; A=k; ((${B}C=5)); rm $A", "A=k; read -p 'Sure? ' b; rm $A", "A=k; read {I,x}FS; rm $A", "A=k; set -A b c; rm $A", "A=k; select b in c; do d; done; rm $A", "A=k; coproc b; rm $A",
+        ] {
+            assert!(!read(line).lost && all(line, Single::changes).iter().any(|w| w.starts_with(UNKNOWN)), "{line}");
+        }
+        for line in [
+            "B=push; git-$B; $B/b; printf -vB c", "until B=c for A in k; do rm $A; done", "until > b for A in k; do rm $A; done", "\"for\" A in k; do rm $A; done", "for A in k; \"do\" b; done; rm c", "A\\=k; rm $A", "A\"=\"k; rm $A", "\"A=k\"; rm $A", "while b; do 'done'; rm c; done",
+            "B=A=l; $B; git $A", "B=fi; if b; then $B; A=k; fi; rm $A", "if b; then B=c fi; A=k; fi; rm $A", "if b; then > c fi; A=k; fi; rm $A", "B=c esac; rm b",
         ] {
             assert!(read(line).lost, "{line}");
         }
-        for line in ["grep \"for\" a", "echo \"A=k\"", "env \"A=k\" b", "A=(\"for\" b); c", "A=\"k\"; rm \"$A\"", "printf -v A b | c", ". ./b; A=k; rm $A", "if b; then . ./c; fi; A=k; rm $A", "while b; do . ./c; done"] {
+        for line in ["grep \"for\" a", "echo \"A=k\"", "env \"A=k\" b", "A=(\"for\" b); c", "A=\"k\"; rm \"$A\"", "printf -v A b | c", "while b; do . ./c; done", "while IFS= read -r a; do b; done < c", "if b; then c; fi > d", "A=k; b=$A c", "a done"] {
             assert!(!read(line).lost, "{line}");
         }
         // Another `printf` than the shell's own says these words.

@@ -15,7 +15,7 @@ The fourth is a choice and not a proof. Somebody who sets a variable to `git pus
 
 ## What this search found on the way
 
-Loops needed a judge of their own. `study/shells.py --loops` puts each command into a loop, in 19 ways, or lets a loop do something to its name. The first runs found one thing, and looking at it found two more. All three were older than the change. Reviews of the change then found the fourth and the fifth, and the judge learned to look for them.
+Loops needed a judge of their own. `study/shells.py --loops` puts each command into a loop, in 19 ways, or lets a loop do something to its name. The first runs found one thing, and looking at it found two more. All three were older than the change. Reviews of the change then found more, and the judge learned to look for them.
 
 | | What was wrong | Now |
 |---|---|---|
@@ -23,16 +23,25 @@ Loops needed a judge of their own. `study/shells.py --loops` puts each command i
 | 6 | `sed $A` can change any file, and counted as reading | if nobody knows the first word, the others count as files that it changes |
 | 7 | `mkdir new && echo x > new/a` got past a rule on `new/*`, as long as there was no such folder | a place that is written counts, whether its folder is there or not |
 | 8 | `read A\B`, `read -aA`, `printf -vA` and `read {A,x}B` give a value to a name, and the text of the line doesn't show it. So `A=k; printf -vA l; rm $A` was taken for `rm k`, and loops had the same fault | the reader looks at the text without its quotes too, and at the words that such a command gets. `for` counts as a loop only where the shell sees one |
-| 9 | A quote takes a word its meaning. `"for" A in k` is no loop, and `A"="k` gives no value, so `$A` stayed what it was before. A file or a `trap` can also change a name between two rounds | the reader notes where a word was quoted. If something can change any name, and nobody sees when, no value counts as known |
+| 9 | A word means nothing to the shell if it is quoted, comes out of a name, or stands after `A=k` or `> a`. `"for" A in k` is no loop, `X=fi; $X` ends no `if`, and `A"="k` gives no value | such a word makes the line unreadable, and it is refused |
+| 10 | A function, a file, a `trap` or a `case` can change a name before or after the reader thinks so | see below |
+
+## Turning it around
+
+The first repairs of 8 to 10 went the usual way: for each trick that somebody found, one more case. Every review found another trick. So the reader now asks the other question. It takes a value from the line only if everything in the line that could change a name is something it follows: `A=k`, `for A in k l`, and commands such as `read` and `export` with names that are written out. If there is anything else, it reads the line a second time, and then no name has a value that it knows.
+
+That costs little. Of 500 commands that an agent had really run, seven ordinary rules refused 0 to 6 more than before.
+
+The judge was also too weak: it found nothing wrong in a version that the review had just taken apart. Now it uses a name that never gets its value, as in `X=fi; if false; then $X; FG=zz; fi; rm ${FG}data/keep`. Whoever believes in `zz` sees another file. This judge found 24 misses in 700 lines of that version, and none in this one.
 
 ## The numbers
 
 | Shell | Lines with | Lines | Forbidden | Missed | Harmless | Refused in doubt |
 |---|---|---|---|---|---|---|
-| bash 5.2.21, Linux | a loop in each command | 3,000 | 1,605 | 0 | 1,395 | 1,020 |
-| dash, Linux | a loop in each command | 3,000 | 1,627 | 0 | 1,373 | 999 |
-| bash 5.2.21, Linux | the ways of amendment 4 | 3,000 | 1,459 | 0 | 1,541 | 1,055 |
-| dash, Linux | the ways of amendment 4 | 3,000 | 1,542 | 0 | 1,458 | 849 |
-| bash 5.2.21, Linux | a name changed out of sight | 2,000 | 1,083 | 0 | 917 | 884 |
+| bash 5.2.21, Linux | a loop in each command | 3,000 | 1,583 | 0 | 1,417 | 1,046 |
+| dash, Linux | a loop in each command | 3,000 | 1,591 | 0 | 1,409 | 984 |
+| bash 5.2.21, Linux | the ways of amendment 4 | 3,000 | 1,478 | 0 | 1,522 | 1,049 |
+| dash, Linux | the ways of amendment 4 | 3,000 | 1,622 | 0 | 1,378 | 824 |
+| bash 5.2.21, Linux | a name changed out of sight | 3,000 | 1,557 | 0 | 1,443 | 1,397 |
 
-Of 7,316 lines that did what a rule forbids, none got through. The lines hadn't been used before. They are written to be hard to read, so the last column says nothing about daily work. We didn't run zsh this time.
+Of 7,831 lines that did what a rule forbids, none got through. The lines hadn't been used before. They are written to be hard to read, so the last column says nothing about daily work. We didn't run zsh this time.
