@@ -25,7 +25,7 @@ type server struct {
 
 func open(t *testing.T) server {
 	now, folder := start, api.Folder(t.TempDir())
-	return server{t, newHandler(service{folder, func() time.Time { return now }, &sync.Mutex{}}, ""), &now, folder}
+	return server{t, newHandler(service{folder, func() time.Time { return now }, &api.Lanes{}}, ""), &now, folder}
 }
 
 func (s server) do(method, path, body string) (int, string) {

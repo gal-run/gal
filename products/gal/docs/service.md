@@ -80,3 +80,5 @@ It keeps no copy of what the others know. It can also bring this [to CISO Assist
 ## What they keep
 
 `GET /healthz` says whether a service runs. Each refuses a report with anything in it that doesn't belong there. What they keep are files in one folder, so a copy of the folder is a backup, and deleting a file removes what it holds.
+
+With [teams](team.md), no team can fill a service or keep the others waiting. In each folder of a service a team keeps up to 64 MB, and up to 8 MB for one project with its history. Whoever sends more gets the answer `413` and the reason, and what was kept stays. If newer decisions had no room, the web app says since when, and in the [evidence](register.md) the older ones are not known instead of holding. Four requests of one kind run at once, so those who send don't hold up those who read. One more waits for up to 3 seconds and then gets `429`. An owner can [take everything along and delete it](team.md#take-everything-along-or-delete-it).

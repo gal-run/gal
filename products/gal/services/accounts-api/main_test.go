@@ -113,7 +113,7 @@ func start(t *testing.T, invited api.Invited) here {
 	a := accounts{
 		github:  GitHub{github.Site{Address: site.URL, Client: site.Client()}, "app", "the secret", webApp + "/auth/github/callback"},
 		people:  People{api.Folder(folder.Path("sessions")), api.Folder(folder.Path("keys")), 8 * time.Hour, func() time.Time { return now }, &sync.Mutex{}},
-		invited: invited, web: webApp, token: "between us", lanes: &lanes{},
+		invited: invited, web: webApp, token: "between us", lanes: &api.Lanes{},
 	}
 	a.configurations, a.enforcements, a.governance, a.compliance, a.repositories = behind(t), behind(t), behind(t), behind(t), behind(t)
 	handler, err := newHandler(a)
@@ -671,7 +671,7 @@ func TestATeamTakesEverythingAlongAndLeaves(t *testing.T) {
 	}
 	// A report that has shown its key and waits while everything is deleted finds that the key is gone.
 	json.Unmarshal(h.ask("POST", "/auth/keys", `{"name":"Laptop"}`, cookies).Body.Bytes(), &key)
-	lane := h.a.lanes.of("o42")
+	lane := h.a.lanes.Of("o42")
 	lane.Lock()
 	go func() {
 		first <- h.ask("PUT", "/v1/projects/shop", "{}", [2]string{"Authorization", "Bearer " + key.Key}).Code

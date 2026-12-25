@@ -46,14 +46,6 @@ func only(i api.Invited, teams []Team) []Team {
 	return slices.DeleteFunc(slices.Clone(teams), func(t Team) bool { return !i.Has(t.Name) })
 }
 
-// lanes has a lock for each team: what is on its way has to arrive before all of it is deleted.
-type lanes struct{ sync.Map }
-
-func (l *lanes) of(team string) *sync.RWMutex {
-	one, _ := l.LoadOrStore(team, &sync.RWMutex{})
-	return one.(*sync.RWMutex)
-}
-
 type accounts struct {
 	github  GitHub
 	people  People
@@ -65,7 +57,8 @@ type accounts struct {
 	token string
 	// mayLack is the folder of the repositories service, if nobody has said where that service is. Then it may not be there at all.
 	mayLack string
-	lanes   *lanes
+	// What is on its way has to arrive before all of a team is deleted.
+	lanes *api.Lanes
 }
 
 // named is the name of a cookie in the browser. With HTTPS it says that only this address may set it, so a cookie of the same name from another address of the
@@ -377,7 +370,7 @@ func (a accounts) sends(to *url.URL) http.HandlerFunc {
 		word, _ := strings.CutPrefix(r.Header.Get("Authorization"), "Bearer ")
 		team, ok := a.people.TeamOf(word)
 		if ok {
-			lane := a.lanes.of(team.ID)
+			lane := a.lanes.Of(team.ID)
 			lane.RLock()
 			defer lane.RUnlock()
 			// Again, because the key can have gone while this waited.
@@ -455,7 +448,7 @@ func settings(env func(string) string) (a accounts, address, folder string, err 
 	if err != nil {
 		return a, "", "", errors.New("GITHUB_URL: " + err.Error())
 	}
-	a.web, a.token, a.lanes = web.String(), token, &lanes{}
+	a.web, a.token, a.lanes = web.String(), token, &api.Lanes{}
 	if env("GAL_REPOSITORIES_URL") == "" {
 		a.mayLack = filepath.Join(filepath.Dir(folder), "repositories")
 	}

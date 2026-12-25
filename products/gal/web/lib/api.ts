@@ -35,11 +35,11 @@ export interface ProofLine { id: string; holds: number; open: number; unknown: n
 export interface Decision { rule: string; verdict: 'deny' | 'ask' | 'allow' | 'program'; owner?: string; until?: string; ref?: string }
 export interface Standing extends Decision { state: 'in force' | 'ends soon' | 'ended' | 'no owner'; today: Decision['verdict'] }
 export interface Change { at: string; from: string; rule: string; before: Decision | null; after: Decision | null; looser: boolean }
-export interface Decisions { name: string; decisions: Standing[]; record: Change[]; sealed: boolean }
+export interface Decisions { name: string; decisions: Standing[]; record: Change[]; sealed: boolean; missed_at?: string }
 /** What a team has connected at GitHub. `connect` is the page there where somebody does it, or chooses the repositories again. */
 export interface Repositories { connect: string; connected: boolean; account: string; found: number; with_files: number; waiting: number; read_at: string; problems: { name: string; why: string }[] }
 
-export interface DecisionLine { id: string; name: string; no_owner: number; ended: number; ends_soon: number }
+export interface DecisionLine { id: string; name: string; no_owner: number; ended: number; ends_soon: number; missed_at?: string }
 
 const SERVICES = { configurations: ['GAL_API_URL', 8411], enforcements: ['GAL_ENFORCEMENTS_URL', 8412], governance: ['GAL_GOVERNANCE_URL', 8413], compliance: ['GAL_COMPLIANCE_URL', 8416] } as const
 type Service = keyof typeof SERVICES

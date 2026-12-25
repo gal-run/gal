@@ -2,9 +2,11 @@ package main
 
 import (
 	"encoding/json"
+	"errors"
 	"fmt"
 	"net/http"
 	"net/http/httptest"
+	"os"
 	"strings"
 	"testing"
 	"time"
@@ -222,5 +224,22 @@ func TestAnotherSiteCannotWriteThroughABrowserHere(t *testing.T) {
 	r.h.ServeHTTP(w, req)
 	if w.Code != 403 {
 		t.Fatal(w.Code, w.Body)
+	}
+}
+
+func TestAFullTeamHearsIt(t *testing.T) {
+	folder := api.Folder(t.TempDir())
+	h := newHandler(service{folder, 7, func() time.Time { return start }}, "")
+	full := folder.For("o1")
+	if err := errors.Join(os.MkdirAll(string(full), 0o700), os.WriteFile(full.Path("rest"), nil, 0o600), os.Truncate(full.Path("rest"), 64<<20)); err != nil {
+		t.Fatal(err)
+	}
+	for team, want := range map[string]int{"o1": 413, "o2": 204} {
+		r, w := httptest.NewRequest("PUT", "http://localhost/v1/proofs/shop/laptop", strings.NewReader(proof("laptop", "x", "x", start, "yes", "yes"))), httptest.NewRecorder()
+		r.Header.Set(api.Team, team)
+		h.ServeHTTP(w, r)
+		if w.Code != want {
+			t.Errorf("%s: %d %s", team, w.Code, w.Body)
+		}
 	}
 }

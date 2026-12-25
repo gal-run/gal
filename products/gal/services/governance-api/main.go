@@ -56,6 +56,8 @@ type kept struct {
 	From   string    `json:"from"`
 	Report Report    `json:"report"`
 	Record []Entry   `json:"record"`
+	// MissedAt is when a newer report first had no room here. Until one is kept again, nobody knows whether these decisions still count.
+	MissedAt *time.Time `json:"missed_at,omitempty"`
 }
 
 const day = "2006-01-02"
@@ -215,8 +217,9 @@ type Project struct {
 	SentAt    time.Time  `json:"sent_at"`
 	Decisions []Standing `json:"decisions"`
 	// Record holds the changes, the newest first.
-	Record []Change `json:"record"`
-	Sealed bool     `json:"sealed"`
+	Record   []Change   `json:"record"`
+	Sealed   bool       `json:"sealed"`
+	MissedAt *time.Time `json:"missed_at,omitempty"`
 }
 
 // Line is a project in the list.
@@ -228,13 +231,15 @@ type Line struct {
 	NoOwner  int       `json:"no_owner"`
 	Ended    int       `json:"ended"`
 	EndsSoon int       `json:"ends_soon"`
+	// MissedAt is when a newer report had no room.
+	MissedAt *time.Time `json:"missed_at,omitempty"`
 }
 
 type service struct {
 	folder api.Folder
 	now    func() time.Time
-	// Two computers that send at once must not lose each other's lines of the record.
-	writing *sync.Mutex
+	// Two computers that send at once must not lose each other's lines of the record. Each team waits only for itself.
+	lanes *api.Lanes
 }
 
 // For is what one team keeps.
@@ -242,6 +247,8 @@ func (s service) For(team string) service {
 	s.folder = s.folder.For(team)
 	return s
 }
+
+func (s service) lane() *sync.RWMutex { return s.lanes.Of(string(s.folder)) }
 
 func (s service) read(id string) (kept, error) {
 	var k kept
@@ -270,7 +277,7 @@ func (s service) list(w http.ResponseWriter, _ *http.Request) {
 			log.Printf("%s: %v", file.Name(), err)
 			continue
 		}
-		line := Line{ID: id, Name: k.Report.Project, SentAt: k.SentAt, Rules: len(k.Report.Decisions)}
+		line := Line{ID: id, Name: k.Report.Project, SentAt: k.SentAt, Rules: len(k.Report.Decisions), MissedAt: k.MissedAt}
 		for _, d := range k.Report.Decisions {
 			switch standing(d, s.now()).State {
 			case noOwner:
@@ -308,7 +315,7 @@ func (s service) get(w http.ResponseWriter, r *http.Request) {
 		api.Fail(w, err)
 		return
 	}
-	p := Project{ID: id, Name: k.Report.Project, SentAt: k.SentAt, Decisions: []Standing{}, Record: []Change{}, Sealed: sealed(k.Record)}
+	p := Project{ID: id, Name: k.Report.Project, SentAt: k.SentAt, Decisions: []Standing{}, Record: []Change{}, Sealed: sealed(k.Record), MissedAt: k.MissedAt}
 	for _, d := range k.Report.Decisions {
 		p.Decisions = append(p.Decisions, standing(d, s.now()))
 	}
@@ -333,14 +340,19 @@ func (s service) put(w http.ResponseWriter, r *http.Request) {
 		api.Send(w, http.StatusBadRequest, api.Problem{Error: err.Error()})
 		return
 	}
-	s.writing.Lock()
-	defer s.writing.Unlock()
+	lane := s.lane()
+	lane.Lock()
+	defer lane.Unlock()
 	before, err := s.read(id)
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		api.Fail(w, err)
 		return
 	}
-	if err := s.keep(id, before, report, api.Source(r)); err != nil {
+	if err := s.keep(id, before, report, api.Source(r), s.folder.Keep); err != nil {
+		var full api.Full
+		if errors.As(err, &full) {
+			err = cmp.Or(s.missed(id, before), err)
+		}
 		api.Fail(w, err)
 		return
 	}
@@ -348,9 +360,23 @@ func (s service) put(w http.ResponseWriter, r *http.Request) {
 }
 
 // keep writes the new decisions down, and in the record what is different now.
-func (s service) keep(id string, before kept, report Report, from string) error {
+func (s service) keep(id string, before kept, report Report, from string, write func(path string, raw []byte) error) error {
 	k := kept{SentAt: s.now().UTC().Truncate(time.Second), From: from, Report: report}
 	k.Record = changes(before.Record, before.Report.Decisions, report.Decisions, report.Computer, k.SentAt)
+	raw, err := json.Marshal(k)
+	if err != nil {
+		return err
+	}
+	return write(s.folder.Path(id+".json"), raw)
+}
+
+// missed writes down that a newer report had no room. It does so once, so a full team can't fill the disk with it.
+func (s service) missed(id string, k kept) error {
+	if k.MissedAt != nil || k.SentAt.IsZero() {
+		return nil
+	}
+	at := s.now().UTC().Truncate(time.Second)
+	k.MissedAt = &at
 	raw, err := json.Marshal(k)
 	if err != nil {
 		return err
@@ -370,13 +396,15 @@ func (s service) remove(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	s.writing.Lock()
-	defer s.writing.Unlock()
+	lane := s.lane()
+	lane.Lock()
+	defer lane.Unlock()
 	k, err := s.read(id)
 	if err == nil && k.From == api.Source(r) && len(k.Report.Decisions) > 0 {
 		none := k.Report
 		none.Decisions = []Decision{}
-		err = s.keep(id, k, none, k.From)
+		// Also when there is no more room: what is gone must not look as if it counted. It can happen only once, because nothing new comes in then.
+		err = s.keep(id, k, none, k.From, s.folder.Write)
 	}
 	if err != nil && !errors.Is(err, fs.ErrNotExist) {
 		api.Fail(w, err)
@@ -394,9 +422,10 @@ func newHandler(s service, token string) http.Handler {
 	mux.Handle("GET /v1/decisions/{id}", api.Allowed(token, s, service.get))
 	mux.Handle("PUT /v1/decisions/{id}", api.Allowed(token, s, service.put))
 	mux.Handle("DELETE /v1/decisions/{id}", api.Allowed(token, s, service.remove))
-	api.Everything(mux, token, api.Shelves{"decisions": s.folder}, func(_ *http.Request, clear func() error) error {
-		s.writing.Lock()
-		defer s.writing.Unlock()
+	api.Everything(mux, token, api.Shelves{"decisions": s.folder}, func(r *http.Request, clear func() error) error {
+		lane := s.For(r.Header.Get(api.Team)).lane()
+		lane.Lock()
+		defer lane.Unlock()
 		return clear()
 	})
 	return mux
@@ -411,7 +440,7 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	if err := api.Serve("governance API", address, folder, newHandler(service{kept, time.Now, &sync.Mutex{}}, token)); err != nil {
+	if err := api.Serve("governance API", address, folder, newHandler(service{kept, time.Now, &api.Lanes{}}, token)); err != nil {
 		log.Fatal(err)
 	}
 }

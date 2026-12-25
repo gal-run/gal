@@ -364,3 +364,14 @@ func TestTheAddressAndTheKeyOfTheRegister(t *testing.T) {
 		t.Error("it wants a register that nobody has named")
 	}
 }
+
+// The decisions that are shown are older than the ones that were sent, so none of them can be said to hold.
+func TestWhatHadNoRoomIsntKnown(t *testing.T) {
+	missed := strings.Replace(decisions, `"decisions":`, `"missed_at":"2027-02-28T08:00:00Z","decisions":`, 1)
+	for sent, want := range map[string]string{decisions: holds, missed: unknown} {
+		e, err := behind(t, "o7", sent, proofs).evidence(t.Context(), "o7", "shop")
+		if err != nil || len(e.Findings) != 1 || e.Findings[0].State != want || (want == unknown) != strings.Contains(strings.Join(e.Findings[0].Why, ""), "2027-02-28") {
+			t.Errorf("%s: %+v %v", want, e.Findings, err)
+		}
+	}
+}

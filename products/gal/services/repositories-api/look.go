@@ -386,23 +386,23 @@ func (l Looker) read(ctx context.Context, with reading, r Repository, before Kno
 	return known, said, err
 }
 
-// bring gives the other services what gal says about a project.
+// bring gives the other services what gal says about a project. If one of them refuses its part, the others get theirs all the same: decisions that are gone
+// must not look as if they counted, only because the scan had no room.
 func (l Looker) bring(ctx context.Context, team, project string, said []Said) error {
+	var wrong error
 	decided := false
 	for _, one := range said {
 		to := l.configurations
 		if strings.HasPrefix(one.Path, "/v1/decisions/") {
 			to, decided = l.governance, true
 		}
-		if err := l.send(ctx, "PUT", to, one.Path, team, one.Body); err != nil {
-			return err
-		}
+		wrong = errors.Join(wrong, l.send(ctx, "PUT", to, one.Path, team, one.Body))
 	}
-	if decided {
-		return nil
+	if !decided {
+		// If it had rules, the record says that they are gone. Without this nobody would see it.
+		wrong = errors.Join(wrong, l.send(ctx, "DELETE", l.governance, "/v1/decisions/"+project, team, nil))
 	}
-	// If it had rules, the record says that they are gone. Without this nobody would see it.
-	return l.send(ctx, "DELETE", l.governance, "/v1/decisions/"+project, team, nil)
+	return wrong
 }
 
 // Said is one line of gal send --show.

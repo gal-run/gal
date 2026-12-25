@@ -230,6 +230,7 @@ func (s sources) evidence(ctx context.Context, team, id string) (Evidence, error
 	var decided struct {
 		Name      string     `json:"name"`
 		Decisions []Decision `json:"decisions"`
+		MissedAt  *time.Time `json:"missed_at"`
 	}
 	var tried struct {
 		Name   string  `json:"name"`
@@ -246,7 +247,13 @@ func (s sources) evidence(ctx context.Context, team, id string) (Evidence, error
 	if decided.Name == "" && tried.Name == "" {
 		return Evidence{}, errNothing
 	}
-	return gather(id, cmp.Or(decided.Name, tried.Name), tried.Days, decided.Decisions, tried.Rules, tried.Guards), nil
+	out := gather(id, cmp.Or(decided.Name, tried.Name), tried.Days, decided.Decisions, tried.Rules, tried.Guards)
+	if at := decided.MissedAt; at != nil {
+		for i := range out.Findings {
+			out.Findings[i].is(unknown, "a newer report of "+at.Format(time.DateOnly)+" had no room, so nobody knows whether this decision still counts")
+		}
+	}
+	return out, nil
 }
 
 type service struct {

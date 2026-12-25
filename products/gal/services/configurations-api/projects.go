@@ -11,7 +11,6 @@ import (
 	"os"
 	"slices"
 	"strings"
-	"sync"
 	"time"
 
 	"github.com/gal-run/gal/products/gal/services/internal/api"
@@ -85,18 +84,18 @@ func (r Report) check() error {
 // hundred bytes of each file. Question 016 measured why: with whole files, 16 people who opened the list of 1,000 projects at once waited 373 ms.
 type Store struct {
 	folder api.Folder
-	// writing lets one change wait for another, so that a report which has just come isn't taken for the one before.
-	writing *sync.Mutex
+	// lanes let one change of a team wait for another, so that a report which has just come isn't taken for the one before.
+	lanes *api.Lanes
 }
 
 // open makes the folder, and takes away what a stop in the middle of a write left there.
 func open(folder string) (Store, error) {
 	kept, err := api.Open(folder)
-	return Store{kept, &sync.Mutex{}}, err
+	return Store{kept, &api.Lanes{}}, err
 }
 
 // For is what one team keeps.
-func (s Store) For(team string) Store { return Store{s.folder.For(team), s.writing} }
+func (s Store) For(team string) Store { return Store{s.folder.For(team), s.lanes} }
 
 func (s Store) path(id string) string { return s.folder.Path(id + ".json") }
 
@@ -177,8 +176,9 @@ func (s Store) put(w http.ResponseWriter, r *http.Request) {
 		api.Send(w, http.StatusBadRequest, api.Problem{Error: err.Error()})
 		return
 	}
-	s.writing.Lock()
-	defer s.writing.Unlock()
+	lane := s.lanes.Of(string(s.folder))
+	lane.Lock()
+	defer lane.Unlock()
 	if err := s.keep(p); err != nil {
 		api.Fail(w, err)
 		return
@@ -197,8 +197,9 @@ func (s Store) remove(w http.ResponseWriter, r *http.Request) {
 		http.NotFound(w, r)
 		return
 	}
-	s.writing.Lock()
-	defer s.writing.Unlock()
+	lane := s.lanes.Of(string(s.folder))
+	lane.Lock()
+	defer lane.Unlock()
 	var p Project
 	err := s.line(id, true, &p)
 	if err == nil && p.From == api.Source(r) {
@@ -222,5 +223,5 @@ func (s Store) keep(p Project) error {
 	if err := errors.Join(lines.Encode(line), lines.Encode(p)); err != nil {
 		return err
 	}
-	return s.folder.Write(s.path(p.ID), raw.Bytes())
+	return s.folder.Keep(s.path(p.ID), raw.Bytes())
 }
