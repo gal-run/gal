@@ -4,10 +4,10 @@
   python3 -I scripts/intake_message.py FILE        the decision as JSON; exit 0 when the message is taken, 1 when it is dropped
 
 The message is data. This reads it and never runs, opens, follows or obeys anything in it. It takes plain text and patch parts only
-(a mail client's HTML alternative is ignored when a plain-text part sits beside it; HTML alone, and every other kind of attachment,
-are dropped), refuses a message that is too big, too deeply nested or has too many parts, and needs exactly one well-formed
-Message-ID and a sender address. What it takes is turned into a normalised plain-text message (`normalise`): the same words, in
-UTF-8, with a fixed set of headers, so nothing but text reaches the public archive. Standard library only.
+(a mail client's HTML alternative is ignored when a plain-text part sits beside it; a picture is left out and counted; HTML alone, and
+every other kind of attachment, are dropped), refuses a message that is too big, too deeply nested or has too many parts, and needs
+exactly one well-formed Message-ID and a sender address. What it takes is turned into a normalised plain-text message (`normalise`): the
+same words, in UTF-8, with a fixed set of headers, so nothing but text reaches the public archive. Standard library only.
 """
 from __future__ import annotations
 
@@ -47,6 +47,7 @@ class Decision:
     text: str = ""
     kind: str = "other"       # patch | reply | other
     flags: list[str] = field(default_factory=list)
+    pictures: int = 0         # left out of the text
 
     def as_json(self) -> dict:
         return {k: v for k, v in self.__dict__.items() if k != "text"} | {"text_bytes": len(self.text.encode("utf-8"))}
@@ -59,7 +60,7 @@ class _Drop(Exception):
 
 
 def _leaves(part, depth: int, seen: list[int]) -> list[str]:
-    """The text of every part we take, in order. Raises _Drop for a part we refuse."""
+    """The text of every part we take, in order; `seen` counts [parts, pictures]. Raises _Drop for a part we refuse."""
     ctype = part.get_content_type()
     if part.is_multipart():
         if depth + 1 > LIMITS["depth"]:
@@ -79,6 +80,9 @@ def _leaves(part, depth: int, seen: list[int]) -> list[str]:
     if seen[0] > LIMITS["parts"]:
         raise _Drop("too-many-parts")
     if ctype in IGNORED:
+        return []
+    if part.get_content_maintype() == "image":
+        seen[1] += 1
         return []
     if ctype not in TEXT_OK:
         raise _Drop("attachment-not-allowed")
@@ -112,7 +116,7 @@ def examine(raw: bytes) -> Decision:
         addr = email.utils.parseaddr(sender_header)[1]
         if not re.fullmatch(r"[^@\s<>]+@[^@\s<>]+", addr):
             return Decision(False, ["bad-from"])
-        seen = [0]
+        seen = [0, 0]
         pieces = _leaves(msg, 0, seen)
     except _Drop as d:
         return Decision(False, [d.reason])
@@ -128,7 +132,7 @@ def examine(raw: bytes) -> Decision:
     flags = ["hidden-characters"] if has_hidden(text + subject) else []
     kind = "patch" if re.search(r"\[PATCH", subject, re.I) and PATCH_BODY.search(text) else "reply" if in_reply_to else "other"
     return Decision(True, [], msgid, addr.lower(), sender_header, subject, in_reply_to, " ".join(str(msg.get("References", "")).split()),
-                    " ".join(str(msg.get("Date", "")).split()), text, kind, flags)
+                    " ".join(str(msg.get("Date", "")).split()), text, kind, flags, seen[1])
 
 
 def normalise(d: Decision, received: str, **extra: str) -> bytes:
@@ -137,6 +141,7 @@ def normalise(d: Decision, received: str, **extra: str) -> bytes:
         return f"{name}: {' '.join(value.split())}\n" if value else ""
     head = (line("Message-ID", d.msgid) + line("From", d.sender_header) + line("Date", d.date or received) + line("Subject", d.subject)
             + line("In-Reply-To", d.in_reply_to) + line("References", d.references) + line("X-Received", received)
+            + line("X-Pictures-Left-Out", str(d.pictures or ""))
             + "MIME-Version: 1.0\nContent-Type: text/plain; charset=utf-8\nContent-Transfer-Encoding: 8bit\n"  # without these a reader must guess US-ASCII
             + "".join(line(k.replace("_", "-"), v) for k, v in extra.items()))
     return (head + "\n").encode("utf-8") + d.text.encode("utf-8")

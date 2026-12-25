@@ -10,19 +10,22 @@ What happens to a patch between an outsider's mail and the public list. If you a
 2. A maintainer reads it. `held` lists what waits, and under each patch what `scripts/check_patch.py` finds in the text that would be
    published (advice, never a condition of release); `scripts/get_maintainer.py` says who covers it. The maintainer **releases** it, **replies**, or **discards** it.
 3. A released message goes to the public list (`list.git`) as a normalised plain-text copy: the same words in UTF-8 under a fixed set of
-   headers (`Message-ID`, `From`, `Date`, `Subject`, `In-Reply-To`, `References`, `X-Received`). No HTML, no attachment, no other header
-   and no trailer reaches the list. A reply waits for its parent: a message that answers something not yet on the list cannot be released.
+   headers (`Message-ID`, `From`, `Date`, `Subject`, `In-Reply-To`, `References`, `X-Received`, and `X-Pictures-Left-Out` with their number when
+   there were any). No HTML, no attachment, no other header and no trailer reaches the list. A reply waits for its parent: a message that answers something not yet on the list cannot be released.
 4. A maintainer's reply is published at once, threaded under the message it answers, and says where the series now stands. The outsider reads
    the answer on the list; nothing is mailed to them. Nothing in this directory sends e-mail.
 
 ## What is dropped, and why
 
 Too big (1 MiB), a NUL byte, headers too large or too many, no Message-ID or more than one, a Message-ID that is not `<local@domain>`, no
-sender address, HTML alone, any attachment other than plain text (a PGP signature part is ignored), more
+sender address, HTML alone, any attachment other than plain text or a picture (a PGP signature part is ignored), more
 than 8 parts or 4 levels of nesting, an encoding the bytes do not follow, an empty body, a message that cannot be parsed. A mail
-client's HTML alternative is ignored when a plain-text part sits beside it. A message whose text holds invisible or control characters
+client's HTML alternative is ignored when a plain-text part sits beside it. A picture is left out, and the archive says how many were: most mail
+clients put one into every signature. A message whose text holds invisible or control characters
 is held and **flagged**, not dropped: look at it before you release it. A flood is dropped and counted: 20 a sender an hour, 500 a day,
 2,000 waiting.
+
+Nobody gets a mail about it, because the mail host sends none. https://patches.gal.run/arrivals.html tells the sender instead (see below).
 
 ## Who may release
 
@@ -168,7 +171,8 @@ Built and tested (the poller runs on the mail host since 2026-12-21; the rest is
 - `scripts/intake_pages.py` renders `list.git` as static pages: an index of threads that says where each one stands, one page for each thread, and `feed.atom`, the newest 50 messages for a feed reader. Everything an outsider wrote is escaped
   and stays text: nothing in a message becomes a link, a character that hides or moves text is shown as a marker such as `[U+202E]`, and the pages hold no
   script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
-
+- `scripts/intake_pages.py --arrivals` writes the page that tells a sender whether a mail arrived: the minute each of the newest 50 came, and that it waits, is in the list or was refused, with the reason.
+  It opens the private index read-only and takes a time and a state from it, nothing else. Run it after every poll, not only when the list changes: it also says when the host last looked for mail.
 - `scripts/intake_release.py` shows a held message safely, makes the records a maintainer signs, and releases or answers on a valid signature (see the two sections about signed records). It holds no key and sends nothing.
 - `scripts/intake_release_poll.py` and `scripts/send_release.py`: the release or answer that travels by mail. The first runs on the host before the normal poller; the second is run by the maintainer.
 - `scripts/intake_series.py` finds the patch series in the released messages, complete or not, and exports a complete one as files `git am` applies.

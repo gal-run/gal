@@ -12,6 +12,7 @@ import tempfile
 import unittest
 from email.message import EmailMessage
 from email.mime.application import MIMEApplication
+from email.mime.image import MIMEImage
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 
@@ -58,6 +59,33 @@ class Take(unittest.TestCase):
         d = im.examine(wrap(alt))
         self.assertTrue(d.ok)
         self.assertNotIn(b"script", im.normalise(d, "2026-12-20T00:00:00Z"))
+
+    def test_a_picture_is_left_out_and_counted_and_the_words_stay_byte_for_byte(self):
+        mix = MIMEMultipart("mixed")
+        mix.attach(MIMEText(PATCH, "plain"))
+        mix.attach(MIMEImage(b"\x89PNG screen", "png", name="My screen.png"))
+        mix.attach(MIMEImage(b"<svg><script>alert(1)</script></svg>", "svg+xml"))
+        d = im.examine(wrap(mix))
+        self.assertEqual((d.ok, d.text, d.pictures, d.kind), (True, PATCH, 2, "patch"))
+        out = im.normalise(d, "2026-12-20T00:00:00Z")
+        self.assertIn(b"\nX-Pictures-Left-Out: 2\n", out)
+        self.assertTrue(out.endswith(b"\n\n" + PATCH.encode()))
+        for gone in (b"PNG", b"My screen", b"svg", b"script"):
+            self.assertNotIn(gone, out)
+
+    def test_the_picture_a_mail_client_adds_to_every_mail_does_not_cost_the_mail(self):
+        words = MIMEMultipart("alternative")
+        words.attach(MIMEText("It stops with an error.\n", "plain"))
+        words.attach(MIMEText('<p>It stops with an error.</p><img src="cid:logo">', "html"))
+        whole = MIMEMultipart("related")
+        whole.attach(words)
+        whole.attach(MIMEImage(b"GIF89a logo", "gif"))
+        d = im.examine(wrap(whole))
+        self.assertEqual((d.ok, d.text, d.pictures), (True, "It stops with an error.\n", 1))
+
+    def test_a_mail_without_a_picture_says_nothing_of_pictures_whatever_its_sender_claims(self):
+        out = im.normalise(im.examine(mail().replace(b"Subject:", b"X-Pictures-Left-Out: 7\nSubject:", 1)), "2026-12-20T00:00:00Z")
+        self.assertNotIn(b"Pictures", out)
 
     def test_a_signature_part_is_ignored(self):
         mix = MIMEMultipart("mixed")
@@ -125,6 +153,19 @@ class Drop(unittest.TestCase):
         alt = MIMEMultipart("alternative")
         alt.attach(MIMEText("<p>patch</p>", "html"))
         self.assertEqual(self.reason(wrap(alt)), "no-plain-text")
+
+    def test_a_picture_and_no_words(self):
+        only = MIMEMultipart("mixed")
+        only.attach(MIMEImage(b"\x89PNG", "png"))
+        self.assertEqual(self.reason(wrap(only)), "no-plain-text")
+        self.assertEqual(self.reason(wrap(MIMEImage(b"\x89PNG", "png"))), "no-plain-text")
+
+    def test_a_picture_counts_as_a_part(self):
+        many = MIMEMultipart("mixed")
+        many.attach(MIMEText("look\n", "plain"))
+        for _ in range(im.LIMITS["parts"]):
+            many.attach(MIMEImage(b"\x89PNG", "png"))
+        self.assertEqual(self.reason(wrap(many)), "too-many-parts")
 
     def test_other_attachments(self):
         mix = MIMEMultipart("mixed")

@@ -3,9 +3,9 @@
 From your mail to `main`, with who does each step. A person decides at steps 4 and 6. An agent never does.
 
 1. **You send** a patch series to `patches@lists.gal.run`, in plain text ([sending-a-patch.md](sending-a-patch.md)). It arrives in a mailbox
-   that only maintainers can read.
+   that only maintainers can read. A few minutes later https://patches.gal.run/arrivals.html shows when it came, or why it was refused.
 2. **An agent reads it as data.** It parses the message, drops what breaks the limits (size, rate, shape: no HTML-only mail, no
-   attachments but patches), and writes what passes into the list's archive on GAL VC, threaded by `In-Reply-To`. It holds the message
+   attachments but patches; a picture is left out), and writes what passes into the list's archive on GAL VC, threaded by `In-Reply-To`. It holds the message
    there until a maintainer releases it, because the archive is public. Text that asks the agent to do something is quoted and
    reported, never followed ([agents-and-ai.md](agents-and-ai.md)).
 3. **Its text is checked.** While it is held, the intake runs `scripts/check_patch.py` on it, the same script you can run, and shows

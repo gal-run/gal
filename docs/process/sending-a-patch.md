@@ -59,6 +59,9 @@ survived.
 
 ## Afterwards
 
+A few minutes after you send it, https://patches.gal.run/arrivals.html has a line for each mail: when it came, and that it waits for a maintainer, or why it was refused. It shows
+no name and no subject. If a mail is not there, it did not reach us, and your own mail service may have told you why.
+
 Your series appears in the public archive (https://patches.gal.run/; the whole record also clones with `git clone https://patches.gal.run/list.git`) once a maintainer has released it, with the name and address you sent it under, and replies appear there. The record is never rewritten to remove a message; a maintainer can add a note that one was withdrawn. Send from an address you are willing to see published. Nothing is mailed back to you, so
 look at the archive: it says where your series stands, and its feed (https://patches.gal.run/feed.atom) tells you of an answer. If a week passes with nothing, that is normal; if a month does, write one short reply under your own series, asking
 whether it was seen.

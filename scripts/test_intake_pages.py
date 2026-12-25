@@ -4,11 +4,13 @@ Text that outsiders wrote must stay text on the page: escaped, never a link, no 
 what a maintainer said, whatever a sender writes. The feed is well-formed and leads to the pages."""
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
 import unittest
 import xml.etree.ElementTree as ET
+from pathlib import Path
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import intake_message as im  # noqa: E402
@@ -19,8 +21,8 @@ ALLOWED_TAGS = {"html", "head", "meta", "title", "style", "body", "header", "h1"
 ENV = {**os.environ, "GIT_CONFIG_GLOBAL": os.devnull, "GIT_CONFIG_NOSYSTEM": "1"}
 
 
-def message(msgid, subject="[PATCH] fix", frm="Ann <ann@example.org>", body="Fix a typo.\n", parent=None):
-    d = im.Decision(True, [], msgid, "ann@example.org", frm, subject, parent or "", parent or "", "Sun, 20 Dec 2026 12:00:00 +0000", body, "patch")
+def message(msgid, subject="[PATCH] fix", frm="Ann <ann@example.org>", body="Fix a typo.\n", parent=None, pictures=0):
+    d = im.Decision(True, [], msgid, "ann@example.org", frm, subject, parent or "", parent or "", "Sun, 20 Dec 2026 12:00:00 +0000", body, "patch", [], pictures)
     return im.normalise(d, "2026-12-20T12:00:00Z")
 
 
@@ -68,6 +70,11 @@ class Structure(unittest.TestCase):
         thread = next(v for k, v in p.items() if k.startswith("t/") and "One change, please." in v)
         self.assertEqual(thread.count("<article"), 2)
         self.assertIn('class="reply"', thread)
+
+    def test_a_message_says_how_many_pictures_were_left_out(self):
+        p = pages(build([message("<a@x.org>", pictures=1), message("<b@x.org>", "[IDEA] b", pictures=3), message("<c@x.org>", "[IDEA] c")]))
+        said = [re.findall(r"\d pictures? left out", v) for k, v in p.items() if k.startswith("t/")]
+        self.assertCountEqual(said, [["1 picture left out"], ["3 pictures left out"], []])
 
     def test_an_empty_list(self):
         out = tempfile.mkdtemp()
@@ -274,6 +281,101 @@ class Feed(unittest.TestCase):
         out = tempfile.mkdtemp()
         ip.render([], out)
         self.assertEqual((self.of(out).findall(self.A + "entry"), self.of(out).find(self.A + "updated").text), ([], "1970-01-01T00:00:00Z"))
+
+
+class Arrivals(unittest.TestCase):
+    """The page that tells a sender whether a mail arrived. Its source is the private index, so the first question is what it must not say."""
+
+    NOON = 1_798_200_000   # 25 December 2026, 12:00 UTC
+
+    def setUp(self):
+        self.root = tempfile.mkdtemp()
+        self.store = st.Store(self.root, {"Maya": "maya@example.org"})
+        self.index = os.path.join(self.root, "index.sqlite")
+
+    def send(self, name, minute, body="Hello.\n", kind="plain"):
+        raw = (f"Message-ID: <{name}@secret.example>\nFrom: Zoe Private <{name}@secret.example>\nSubject: [BUG] {name} subject\n"
+               f"Content-Type: text/{kind}; charset=utf-8\n\n{body}").encode()
+        return self.store.receive(raw, self.NOON + 60 * minute).status
+
+    def lines(self, now=None):
+        return re.findall(r"<li>(.*?)</li>", ip.arrivals(self.index, now or self.NOON + 3600))
+
+    def test_each_mail_has_its_minute_and_what_became_of_it_newest_first(self):
+        for n, name in enumerate(["taken", "read", "gone", "waits"]):
+            self.assertEqual(self.send(name, n), "held")
+        self.assertEqual(self.send("html", 9, "<p>x</p>", "html"), "dropped")
+        self.store.release("<taken@secret.example>", "Maya", self.NOON + 900)
+        self.store.discard("<read@secret.example>", "Maya", self.NOON + 900)
+        self.store.release("<gone@secret.example>", "Maya", self.NOON + 900)
+        self.store.take_down("<gone@secret.example>", "Maya", "a reason", self.NOON + 960)
+        self.assertEqual(self.lines(), [
+            "25 December 2026, 12:09: refused, because it held something other than plain text and pictures: another file, or HTML with no plain text beside it",
+            "25 December 2026, 12:03: waiting for a maintainer to read it",
+            "25 December 2026, 12:02: removed from the list by a maintainer",
+            "25 December 2026, 12:01: read by a maintainer, and not put in the list",
+            "25 December 2026, 12:00: in the list"])
+
+    def test_nothing_of_a_mail_but_its_minute_and_its_fate_is_on_the_page(self):
+        for name in ("held", "answered"):
+            self.send(name, 1, "WORDS-OF-THE-MAIL\n")
+        self.send("refused", 2, "")
+        self.store.release("<answered@secret.example>", "Maya", self.NOON + 100)
+        self.store.reply("<answered@secret.example>", "<r@gal.run>", "ANSWER\n", "Maya", self.NOON + 200)
+        page = ip.arrivals(self.index, self.NOON + 3600)
+        for private in ("secret", "Zoe", "BUG", "subject:", "WORDS", "ANSWER", "Maya", "held@", ip.slug("<held@secret.example>")):
+            self.assertNotIn(private, page)
+        self.assertEqual(len(self.lines()), 3, "an answer of a maintainer is not a mail that arrived")
+        self.assertEqual(set(re.findall(r"<([a-z0-9]+)", page)) - ALLOWED_TAGS, set())
+        self.assertEqual(re.findall(r'(?:href|src)="([^"]*)"', page), ["index.html"])
+
+    def test_every_reason_a_mail_is_refused_for_reads_as_a_sentence(self):
+        source = "".join(Path(m.__file__).read_text(encoding="utf-8") for m in (im, st))
+        reasons = set(re.findall(r'(?:_Drop\(|_drop\(|Decision\(False, \[)"([a-z-]+)"', source)) | {"no-message-id", "many-message-ids"}
+        self.assertGreater(len(reasons), 12)
+        self.assertEqual(set(ip.REFUSED) - reasons, set(), "a reason that no longer exists")
+        for reason in reasons | {"<b>new-one</b>"}:
+            self.assertRegex(ip.fate(reason), r"^refused, because (it|its|too many|\d+) [A-Za-z0-9 ,:]+$")
+        self.assertEqual(set(ip.FATE), {"held", "released", "discarded", "taken-down"})
+
+    def test_it_shows_the_newest_and_says_when_we_last_looked(self):
+        self.store.db.executemany("INSERT INTO drops VALUES ('empty', ?)", [(self.NOON + 60 * n,) for n in range(ip.ARRIVALS_MAX + 5)])
+        self.store.db.commit()
+        found = self.lines()
+        self.assertEqual(len(found), ip.ARRIVALS_MAX)
+        self.assertTrue(found[0].startswith("25 December 2026, 12:54: "), found[0])
+        self.assertIn("We last looked for new mail on 1 January 2027, 09:05.", ip.arrivals(self.index, 1_798_794_300))
+
+    def test_no_mail_yet(self):
+        self.assertIn("No mail yet.", ip.arrivals(self.index, self.NOON))
+
+    def test_the_command_replaces_the_page_whole_and_the_web_server_can_read_it(self):
+        out = Path(tempfile.mkdtemp()) / "arrivals.html"
+        run = lambda index: subprocess.run([sys.executable, "-I", ip.__file__, "--arrivals", index, str(out)], capture_output=True, text=True, umask=0o077)
+        self.assertEqual(run(self.index).returncode, 0)
+        self.assertEqual(stat.S_IMODE(out.stat().st_mode), 0o644)
+        before = out.read_bytes()
+        self.send("a", 1)
+        with out.open("rb") as reader:
+            self.assertEqual(run(self.index).returncode, 0)
+            self.assertEqual(reader.read(), before, "whoever opened the old page still gets it whole")
+        before = out.read_bytes()
+        nothing = os.path.join(self.root, "nothing.sqlite")
+        for wrong in (nothing, self.root):
+            self.assertEqual(run(wrong).returncode, 1)
+            self.assertEqual(out.read_bytes(), before)
+        self.assertFalse(os.path.exists(nothing), "reading makes no file")
+        self.assertEqual(os.listdir(out.parent), ["arrivals.html"])
+
+    def test_it_never_writes_the_index(self):
+        self.send("a", 1)
+        before = Path(self.index).read_bytes()
+        os.chmod(self.index, 0o400)
+        ip.arrivals(self.index, self.NOON)
+        self.assertEqual(Path(self.index).read_bytes(), before)
+
+    def test_the_index_of_threads_leads_to_it(self):
+        self.assertIn('<a href="arrivals.html">Did my mail arrive?</a>', pages(build([]))["index.html"])
 
 
 class Robust(unittest.TestCase):

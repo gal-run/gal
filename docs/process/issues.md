@@ -29,10 +29,11 @@ answers on the list with its number. These links open such a message in your mai
 [a bug](mailto:patches@lists.gal.run?subject=%5BBUG%5D%20&body=What%20I%20did%3A%0D%0A%0D%0AWhat%20I%20expected%3A%0D%0A%0D%0AWhat%20happened%3A%0D%0A%0D%0ACommit%2C%20or%20gal%20--version%3A%0D%0ASystem%3A%0D%0A) ·
 [an idea](mailto:patches@lists.gal.run?subject=%5BIDEA%5D%20&body=What%20would%20be%20better%2C%20and%20for%20whom%3A%0D%0A).
 
-**Text only.** A message with a picture, or with HTML and no plain text beside it, is not taken, and nobody tells you. Copy the words of an
-error instead of a screenshot, and paste a log into the text.
+**Write text.** A picture is left out and your words stay, so copy the words of an error instead of a screenshot, and paste a log into the
+text. A message with another kind of file, or with HTML and no plain text beside it, is not taken.
 
-**After you send it, you see nothing at first.** A maintainer reads each message before it appears at <https://patches.gal.run/>.
+**See whether it arrived.** A few minutes after you send it, <https://patches.gal.run/arrivals.html> has a line for it: when it came, and that it waits for a
+maintainer, or why it was refused. A maintainer reads each message before it appears at <https://patches.gal.run/>.
 
 You cannot push an issue yourself, because GitHub holds a read-only copy. An issue you make in your own clone stays there.
 

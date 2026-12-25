@@ -82,6 +82,7 @@ into a plain-text mail.
 
 ## 7. Wait, read the archive, answer
 
+A few minutes after you send it, https://patches.gal.run/arrivals.html shows that each mail arrived, or why it was refused.
 Your series will appear in the public archive once a maintainer has released it, with where it stands and the replies under it. Follow
 https://patches.gal.run/feed.atom in a feed reader to hear of an answer. If it is asked to change, edit,
 commit again (`git commit --amend -s` or a new commit), and send `-v2` as a reply to your first message. If it is accepted, you will see
