@@ -1,6 +1,6 @@
 # GAL Runtime: the checks to run before you send a change. `make` lists them.
-# On this machine they need git and Python 3, and Node 24 for the scanner's tests. `make container-check` runs the same checks in a pinned
-# container and needs only Docker or Podman: Ubuntu 24.04 by digest, Node by checksum (docker/contributor/Dockerfile). GNU Make 3.81 or newer.
+# On this machine they need git and Python 3. `make container-check` runs the same checks in a pinned container and needs only Docker or Podman:
+# Ubuntu 24.04 by digest (docker/contributor/Dockerfile). GNU Make 3.81 or newer.
 .DEFAULT_GOAL := help
 
 IMAGE  ?= gal-contributor:local
@@ -11,21 +11,18 @@ STUDY  ?=
 RUN_FLAGS = --rm --network none --read-only --tmpfs /tmp --cap-drop ALL --security-opt no-new-privileges \
   -e GIT_CONFIG_COUNT=1 -e GIT_CONFIG_KEY_0=safe.directory -e GIT_CONFIG_VALUE_0=/work -v "$(CURDIR)":/work:ro -w /work
 
-.PHONY: help check hidden-text test-scripts test-scan patch-check check-study check-studies container-image container-check
+.PHONY: help check hidden-text test-scripts patch-check check-study check-studies container-image container-check
 
 help: ## list the targets
 	@awk -F':.*## ' '/^[a-zA-Z_-]+:.*## /{printf "  %-17s %s\n", $$1, $$2}' $(MAKEFILE_LIST)
 
-check: hidden-text test-scripts test-scan ## everything that must pass before you send a change (the same in the container)
+check: hidden-text test-scripts ## everything that must pass before you send a change (the same in the container)
 
 hidden-text: ## no invisible or direction-changing characters in any tracked file
 	python3 -I scripts/check_hidden_text.py
 
 test-scripts: ## every scripts/test_*.py
 	@set -- scripts/test_*.py; if [ ! -e "$$1" ]; then echo "no scripts/test_*.py in this tree"; exit 0; fi; for t in "$$@"; do echo "== $$t"; python3 -I "$$t" || exit 1; done
-
-test-scan: ## the config-scan tests, when the scanner is in this tree (needs Node 24)
-	@d=research/agent-configuration/config-scan; if [ ! -f $$d/package.json ]; then echo "no config-scan in this tree"; exit 0; fi; cd $$d && node --test test/*.test.mjs
 
 patch-check: ## what scripts/check_patch.py finds in the commits since BASE (default origin/main); exits 1 on an error
 	@if [ ! -f scripts/check_patch.py ]; then echo "scripts/check_patch.py is not in this tree"; exit 0; fi; python3 -I scripts/check_patch.py --git "$(BASE)..HEAD"

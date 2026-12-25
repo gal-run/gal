@@ -63,11 +63,10 @@ class Targets(MakefileCase):
         self.put("scripts/check_hidden_text.py", "import sys\nsys.exit(1)\n")
         self.assertNotEqual(make(self.tree, "check").returncode, 0)
 
-    def test_a_tree_with_no_script_tests_and_no_scanner_still_passes_and_says_so(self):
+    def test_a_tree_with_no_script_tests_still_passes_and_says_so(self):
         done = make(self.tree, "check")
         self.assertEqual(done.returncode, 0)
         self.assertIn("no scripts/test_*.py in this tree", done.stdout)
-        self.assertIn("no config-scan in this tree", done.stdout)
 
     def test_check_study_needs_a_name_and_runs_that_studys_check(self):
         none = make(self.tree, "check-study")
@@ -115,19 +114,12 @@ class Dockerfile(unittest.TestCase):
         self.assertRegex(self.text, r"(?m)^FROM ubuntu:24\.04@sha256:[0-9a-f]{64}$")
         self.assertNotIn(":latest", self.text)
 
-    def test_node_is_pinned_by_version_and_a_checksum_that_is_checked(self):
-        self.assertRegex(self.text, r"(?m)^ARG NODE_VERSION=v\d+\.\d+\.\d+$")
-        for arch in ("AMD64", "ARM64"):
-            self.assertRegex(self.text, rf"(?m)^ARG NODE_SHA256_{arch}=[0-9a-f]{{64}}$")
-        self.assertIn("sha256sum -c -", self.text)
-        self.assertLess(self.text.index("sha256sum -c -"), self.text.index("tar -xJf"))  # verified before it is unpacked
+    def test_it_takes_nothing_but_ubuntus_own_packages(self):
+        self.assertNotRegex(self.text, r"(?m)curl|wget|^ADD\b")
 
     def test_it_runs_as_a_user_who_is_not_root_and_defaults_to_the_check(self):
         self.assertRegex(self.text, r"(?m)^USER contributor$")
         self.assertRegex(self.text, r'(?m)^CMD \["make", "check"\]$')
-
-    def test_it_installs_nothing_from_a_floating_script(self):
-        self.assertNotRegex(self.text, r"\|\s*(ba)?sh\b")  # no curl | sh
 
 
 if __name__ == "__main__":
