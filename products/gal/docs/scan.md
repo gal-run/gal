@@ -17,13 +17,13 @@ gal scan --gal                everything that decides what Claude Code does here
 | Answer | Does it arrive? |
 |---|---|
 | **yes** | the agent reads this file |
-| **partly** | it reads some of it, or some of the files, or only its name in another file |
+| **partly** | it reads some of it, or some of the files, or only its name in another file, or only when you start it in that folder |
 | **no** | it doesn't read it |
 | **not known** | the agent's documentation doesn't say |
 
 `--all` says why an answer is *partly*. A limit that you can't change, such as one that the agent's maker set, isn't counted among the things to fix.
 
-The answers come from your files and from each agent's documentation. For Claude Code and Codex we also started both agents on the files of 782 public projects and corrected what the documentation leaves out. The scan and the agents agree in 1,719 of 1,728 answers.
+The answers come from your files and from each agent's documentation. For Claude Code and Codex we also started both agents on the files of 782 public projects and corrected what the documentation leaves out. The scan and the agents agree in 1,719 of 1,728 answers. That was about the files at the top of a project. For an `AGENTS.md` in a subfolder we started both agents on 21 made-up projects, and the scan says what they do.
 
 ## Which agents are yours
 
@@ -40,6 +40,7 @@ Those that have files in the project, those that are installed on your computer,
 - A file that another file pulls in, and a program that a hook starts, when they aren't there.
 - Instructions that one of your agents never gets.
 - A `CLAUDE.md` in a folder above your project. Claude Code then doesn't read your `AGENTS.md`, and doesn't tell you.
+- An `AGENTS.md` in a subfolder, such as `web/AGENTS.md`. Claude Code reads it when it opens a file there, but not if a `CLAUDE.md` lies at the top of the project. You get the command that repairs it. Codex reads it only when you start it in that folder.
 - A file that is too long for an agent, and a file that hides another one. Codex reads 32 KiB. For a longer file you get the line that raises its limit in the project. Codex heeds it only in a project that you trust.
 
 ## The whole agent in one text

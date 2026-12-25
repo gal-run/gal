@@ -4,6 +4,7 @@
 //!
 //! It fails when a new version of an agent reads other files than `gal scan` says.
 
+use gal_cli::{agent::Agent, standin};
 use serde_json::Value;
 use std::collections::HashMap;
 use std::fs;
@@ -12,6 +13,7 @@ use std::net::{TcpListener, TcpStream};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Output, Stdio};
 use std::sync::{Arc, Mutex};
+use std::time::Duration;
 
 /// What Claude Code sent, by the first part of the address: each project has its own.
 type Sent = Arc<Mutex<HashMap<String, String>>>;
@@ -139,6 +141,74 @@ fn the_scan_says_what_the_agents_do() {
                         assert_eq!(row["agents"][id]["answer"], real, "{file} in {id}, of {beside:?}");
                     }
                 }
+            });
+        }
+    });
+}
+
+/// What arrives when the agent opens a file in a subfolder. A script takes the place of the model.
+#[test]
+#[ignore = "starts Claude Code and Codex"]
+fn the_scan_says_what_the_agents_do_in_a_subfolder() {
+    let projects: [(&str, &[(&str, &str)]); 21] = [
+        ("web", &[("web/AGENTS.md", "")]),
+        ("web", &[("AGENTS.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", "@AGENTS.md"), ("AGENTS.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", "@AGENTS.md\n@web/AGENTS.md"), ("AGENTS.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", "@AGENTS.md"), ("AGENTS.md", "@web/AGENTS.md"), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.local.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[(".claude/CLAUDE.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[(".claude/CLAUDE.md", "@../web/AGENTS.md"), ("web/AGENTS.md", "")]),
+        ("web", &[("../CLAUDE.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("../../home/.claude/CLAUDE.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("web/CLAUDE.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("web/CLAUDE.local.md", ""), ("web/AGENTS.md", "")]),
+        ("web", &[("web/.claude/CLAUDE.md", ""), ("web/AGENTS.md", "")]),
+        ("web/api", &[("web/CLAUDE.md", ""), ("web/api/AGENTS.md", "")]),
+        ("web/api", &[("CLAUDE.md", ""), ("web/CLAUDE.md", ""), ("web/api/AGENTS.md", "")]),
+        // What the scan tells a person to write.
+        ("web", &[("CLAUDE.md", ""), ("web/CLAUDE.md", "@AGENTS.md"), ("web/AGENTS.md", "")]),
+        ("web", &[("../CLAUDE.md", ""), ("web/CLAUDE.md", "@AGENTS.md"), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", ""), ("web/CLAUDE.md", "Mine.\n\n@AGENTS.md"), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", ""), ("web/CLAUDE.local.md", ""), ("web/CLAUDE.md", "@AGENTS.md"), ("web/AGENTS.md", "")]),
+        ("web", &[("CLAUDE.md", ""), ("web/.claude/CLAUDE.md", ""), ("web/CLAUDE.md", "@AGENTS.md"), ("web/AGENTS.md", "")]),
+    ];
+    std::thread::scope(|scope| {
+        for (agent, folder, files) in [Agent::Claude, Agent::Codex].into_iter().flat_map(|a| projects.map(|(folder, files)| (a, folder, files))) {
+            scope.spawn(move || {
+                let id = agent.id();
+                let files: Vec<(&str, String)> = files.iter().enumerate().map(|(at, (name, text))| (*name, marked(at, name, text))).collect();
+                let (_kept, root) = project(&files);
+                fs::write(root.join(folder).join("a.txt"), "a file\n").unwrap();
+                let report = start(&root, env!("CARGO_BIN_EXE_gal"), &["scan", "--json", "--for", "claude", "--for", "codex"], &[]);
+                let report: Value = serde_json::from_slice(&report.stdout).unwrap();
+                let sent = |from: &Path, open: String| {
+                    let home = root.join("../../home");
+                    let command = |program: &str| {
+                        let mut command = Command::new(program);
+                        command.env_clear().env("PATH", std::env::var_os("PATH").unwrap_or_default()).env("HOME", &home).env("CODEX_HOME", home.join(".codex")).current_dir(from);
+                        command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1");
+                        command
+                    };
+                    let (seen, said) = standin::work(agent, from, &[standin::Step::Open(open)], command, Duration::from_secs(120)).unwrap();
+                    let last = seen.last().unwrap_or_else(|| panic!("{id} sent nothing: {said}")).to_string();
+                    assert!(last.contains("a file"), "{id} didn't open the file: {last}");
+                    last
+                };
+                let got = sent(&root, format!("{folder}/a.txt"));
+                let there = if agent == Agent::Codex { sent(&root.join(folder), "a.txt".into()) } else { String::new() };
+                // They share one row, which says "partly" when they differ, or when it depends on where the agent starts.
+                let beside: Vec<&str> = files.iter().map(|(name, _)| *name).collect();
+                let all: Vec<usize> = (0..beside.len()).filter(|at| beside[*at].ends_with("AGENTS.md")).collect();
+                let arrived = |text: &str, at: usize| ["first", "last"].iter().all(|end| text.contains(&format!("{end}{at}word")));
+                let real = match (all.iter().all(|at| arrived(&got, *at)), all.iter().any(|at| arrived(&got, *at) || arrived(&there, *at))) {
+                    (true, _) => "yes",
+                    (false, true) => "partly",
+                    (false, false) => "no",
+                };
+                let row = report["arrives"].as_array().unwrap().iter().find(|r| r["name"].as_str().unwrap().ends_with("AGENTS.md")).unwrap();
+                assert_eq!(row["agents"][id]["answer"], real, "{id}, of {beside:?}");
             });
         }
     });

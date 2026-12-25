@@ -10,6 +10,8 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Fixed
 
+- **`gal scan` says what happens to an `AGENTS.md` in a subfolder.** With a `CLAUDE.md` at the top of the project, Claude Code never reads it, and the scan said *yes*. Now it says *no* and gives you the command that repairs it. Codex reads it only when you start it in that folder: the scan said *yes* there too, and now says *partly*. In a pipeline with `gal scan --check` this can be a new thing to fix.
+- **The command that adds `@AGENTS.md` to your `CLAUDE.md` works for every file.** If the last line had no end, the command glued it to that line, where it does nothing, and the scan then said that there was nothing to fix. Whoever has it there is told now.
 - **An address under the documentation that doesn't exist says so.** The web app answered with an error of the server.
 - **[`gal remember`](docs/remember.md) is in the menu of the documentation.**
 - **One team can't slow a server down for the others any more.** Teams don't wait for each other's writes, and a team has [limits](docs/service.md#what-they-keep): 64 MB in each folder of a service, 8 MB for one project with its history, and four requests of one kind at once. If newer decisions have no room, the page and the evidence say so, and the older ones don't look as if they still counted. Before, one team that sent 40 full reports made another one wait for almost 5 seconds.

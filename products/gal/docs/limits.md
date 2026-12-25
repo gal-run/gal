@@ -16,11 +16,11 @@
 - **A company's rules don't reach an agent's sandbox.** They come with a program, so a script still opens a file that they close. `gal try --company` shows where.
 - **Codex sometimes doesn't start when a rule closes a pattern such as `*.pem`.** Its own sandbox then says `failed to enumerate unreadable glob paths`. We saw it once in 18 runs of the same test, with Codex 0.179.0. Starting it again helps.
 - **`gal join` writes into the home folder.** If you told an agent to keep its settings elsewhere, with `CLAUDE_CONFIG_DIR` or `CODEX_HOME`, it doesn't see them.
-- **`gal scan` starts nothing.** It knows the agents' documentation of 14 December 2026, and what we saw in Claude Code 2.1.357, Codex 0.179.0, Gemini CLI 0.74.1 and OpenCode 1.19.6. Agents change every week.
+- **`gal scan` starts nothing.** It knows the agents' documentation of 14 December 2026, and what we saw in Claude Code 2.1.357 and 2.1.358, Codex 0.179.0, Gemini CLI 0.74.1 and OpenCode 1.19.6. Agents change every week.
 - **It finds a misspelled setting only when the name is close to a documented one.** `codex doctor` finds all of them for Codex.
 - **It reads your company's settings only where they lie as files on your computer.** Some companies send them in other ways.
 - **It reads the project, not your own settings.** If you raised Codex's limit for yourself, the scan still says that a long file is cut. It is, for everybody else.
-- **It looks at the start of a session, in the project's main folder.** Some agents read more files later, when they work in a subfolder.
+- **It looks at the start of a session, in the project's main folder.** Some agents read more files later, when they work in a subfolder. For an `AGENTS.md` there it knows what Claude Code and Codex do, because we tried it. For every other agent and file it says what the documentation says.
 - **Tested on Linux (x86_64) and on a Mac with Apple silicon.** On Windows it runs inside WSL, and it sees the agents that run there.
 
 ## Why we built it this way

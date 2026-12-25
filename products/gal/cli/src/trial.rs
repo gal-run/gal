@@ -141,7 +141,7 @@ fn example(pattern: &str) -> Option<String> {
     regex::Regex::new(pattern).ok()?.is_match(&found).then_some(found)
 }
 
-fn quoted(text: &str) -> String {
+pub(crate) fn quoted(text: &str) -> String {
     format!("'{}'", text.replace('\'', "'\\''"))
 }
 

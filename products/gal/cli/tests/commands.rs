@@ -314,6 +314,60 @@ fn a_file_above_the_project_that_stops_agents_md_is_told() {
 }
 
 #[test]
+fn an_agents_md_in_a_subfolder_is_answered_as_the_agents_do() {
+    let none = programs(&[]);
+    let scan = |files: &[(&str, &str)], agent: &str| {
+        let dir = tree(files);
+        out(&gal(dir.path(), none.path(), &["scan", "--all", "--for", agent]))
+    };
+    let claude = |files: &[(&str, &str)]| scan(files, "claude");
+    let (top, sub) = (("AGENTS.md", "Run the tests.\n"), ("web/AGENTS.md", "Use yarn.\n"));
+    let add = "Claude Code doesn't read web/AGENTS.md.\n    echo '@AGENTS.md' >> web/CLAUDE.md\n";
+    // Claude Code reads it when it opens a file there, as long as no file of its own lies at the top.
+    for files in [vec![top, sub], vec![sub], vec![top, sub, ("web/CLAUDE.md", "@AGENTS.md\n")], vec![("web/CLAUDE.md", "Mine.\n"), ("web/api/AGENTS.md", "x\n")]] {
+        assert!(claude(&files).ends_with("Nothing to fix.\n"), "{files:?}: {}", claude(&files));
+    }
+    for (name, line) in [("CLAUDE.md", "@AGENTS.md\n"), ("CLAUDE.local.md", "@AGENTS.md\n"), (".claude/CLAUDE.md", "@../AGENTS.md\n")] {
+        let (alone, both) = (claude(&[(name, "Mine.\n"), sub]), claude(&[(name, line), top, sub]));
+        assert!(alone.contains("web/AGENTS.md                   no\n") && alone.contains(&format!("1 to fix\n  {add}")), "{name}: {alone}");
+        assert!(both.contains("AGENTS.md (2)                   partly\n") && both.contains(add), "{name}: {both}");
+    }
+    // A file at the top can pull it in, or only name it.
+    assert!(claude(&[("CLAUDE.md", "@AGENTS.md\n@web/AGENTS.md\n"), top, sub]).ends_with("Nothing to fix.\n"));
+    let named = claude(&[("CLAUDE.md", "In web, follow web/AGENTS.md.\n"), sub]);
+    assert!(named.contains("Claude Code, web/AGENTS.md: CLAUDE.md names it, so the model decides whether to open it. The line @web/AGENTS.md always brings it\n"), "{named}");
+    // One command for all of them, also beside a CLAUDE.md that is there already, and with a name that a shell would read as something else.
+    let many = claude(&[("CLAUDE.md", "Mine.\n"), sub, ("web/CLAUDE.md", "Mine.\n"), ("api/AGENTS.md", "x\n"), ("my app/AGENTS.md", "x\n"), ("$(x)/AGENTS.md", "x\n")]);
+    assert!(many.contains("Claude Code doesn't read AGENTS.md in 4 folders.\n    for d in '$(x)' api 'my app' web; do echo '@AGENTS.md' >> \"$d/CLAUDE.md\"; done\n"), "{many}");
+    // Codex reads what lies between the project's top and the folder where it starts.
+    let codex = scan(&[top, sub], "codex");
+    assert!(codex.contains("Codex, AGENTS.md: one in a subfolder arrives only when you start it there\n") && codex.ends_with("Nothing to fix.\n"), "{codex}");
+}
+
+/// What the scan tells a person to type has to work, whatever the file looks like.
+#[test]
+fn a_command_that_adds_a_line_works_at_the_end_of_every_file() {
+    let none = programs(&[]);
+    for (claude, sub) in [("Use tabs.\n", "Mine.\n"), ("Use tabs.", "Mine.\n"), ("Use tabs.", "Mine."), ("Use tabs.\n", "Mine."), ("", "")] {
+        let dir = tree(&[("CLAUDE.md", claude), ("AGENTS.md", "Run the tests.\n"), ("web/AGENTS.md", "Use yarn.\n"), ("web/CLAUDE.md", sub), ("my app/AGENTS.md", "x\n")]);
+        let scan = || -> Value { serde_json::from_slice(&gal(dir.path(), none.path(), &["scan", "--json", "--for", "claude"]).stdout).unwrap() };
+        let told = scan();
+        let commands: Vec<&str> = told["fixes"].as_array().unwrap().iter().map(|f| f["do"].as_str().unwrap()).collect();
+        assert_eq!(commands.len(), 2, "{commands:?}");
+        for command in commands {
+            assert!(Command::new("sh").args(["-c", command]).current_dir(dir.path()).status().unwrap().success(), "{command}");
+        }
+        assert!(scan()["fixes"].as_array().unwrap().is_empty(), "{:#}", scan());
+        let after = fs::read_to_string(dir.path().join("CLAUDE.md")).unwrap();
+        assert!(after.starts_with(claude) && after.lines().any(|l| l == "@AGENTS.md"), "{after}");
+    }
+    // Whoever typed the old command has it at the end of another word, where it does nothing.
+    let glued = tree(&[("CLAUDE.md", "Use tabs.@AGENTS.md\n"), ("AGENTS.md", "Run the tests.\n")]);
+    let text = out(&gal(glued.path(), none.path(), &["scan", "--for", "claude"]));
+    assert!(text.contains("1 to fix\n  CLAUDE.md has @AGENTS.md at the end of another word, so it does nothing.\n    Put it on a line of its own.\n"), "{text}");
+}
+
+#[test]
 fn a_limit_is_only_something_to_fix_when_you_can() {
     let dir = tree(&[("AGENTS.md", "x\n")]);
     let copilot = out(&gal(dir.path(), programs(&[("codex", ""), ("copilot", "")]).path(), &["scan"]));

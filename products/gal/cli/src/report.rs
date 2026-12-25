@@ -15,6 +15,7 @@ use crate::registry;
 use crate::send;
 use crate::servers;
 use crate::spelling;
+use crate::trial;
 use crate::walk::Walked;
 use crate::watch;
 use serde::{Deserialize, Serialize};
@@ -336,7 +337,9 @@ enum Pair {
 }
 
 /// Why an AGENTS.md that is only spoken of arrives partly.
-const NAMED: &str = "names it, so the model decides whether to open it. The line @AGENTS.md always brings it";
+fn named(by: &str, path: &str) -> Cell {
+    cell(Answer::Partly, format!("{by} names it, so the model decides whether to open it. The line @{path} always brings it"))
+}
 
 fn pair(folder: &Folder, agents: &str) -> Option<Pair> {
     let claude = beside(agents, "CLAUDE.md");
@@ -355,8 +358,8 @@ fn pair(folder: &Folder, agents: &str) -> Option<Pair> {
     })
 }
 
-/// Files of Claude Code that keep it from an AGENTS.md, wherever they lie: in the project's folder or in any folder above. Its documentation says so of the
-/// project; the rest we saw when we started it (question 015).
+/// Files of Claude Code that keep it from an AGENTS.md: beside it, in the folder where Claude Code starts, or in any folder above that one. In a folder between
+/// the two they don't. Its documentation says so, and we saw it when we started it (question 015, and `tests/live.rs`).
 const STOPPERS: [&str; 3] = ["CLAUDE.md", "CLAUDE.local.md", ".claude/CLAUDE.md"];
 /// Codex reads this one instead of the AGENTS.md beside it.
 const OVERRIDE: &str = "AGENTS.override.md";
@@ -367,6 +370,22 @@ fn above(root: &Path) -> Vec<&'static str> {
     let root = root.canonicalize().unwrap_or_else(|_| root.to_path_buf());
     let own = |folder: &Path, name: &str| name.starts_with(".claude/") && Some(folder) == home.as_deref();
     root.ancestors().skip(1).flat_map(|folder| STOPPERS.into_iter().filter(move |name| !own(folder, name) && folder.join(name).is_file())).collect()
+}
+
+/// What Claude Code does with an AGENTS.md that has none of the stoppers beside it.
+fn from_the_top(folder: &Folder, path: &str) -> Cell {
+    let top: Vec<&str> = STOPPERS.into_iter().filter(|name| folder.has(name)).collect();
+    if top.iter().any(|name| brings(folder, name, path) || holds(folder, name, path)) {
+        return cell(Answer::Yes, None);
+    }
+    if let Some(name) = top.iter().find(|name| folder.text(name).is_some_and(|text| text.contains(path))) {
+        return named(name, path);
+    }
+    match (top.first(), above(folder.root).first()) {
+        (Some(name), _) => cell(Answer::No, format!("the {name} at the top stops it")),
+        (None, Some(name)) => cell(Answer::No, format!("a {name} in a folder above stops it")),
+        (None, None) => cell(Answer::Yes, None),
+    }
 }
 
 /// What the two agents do with files that their documentation doesn't name, as we saw when we started them (question 015).
@@ -382,18 +401,19 @@ fn arrives(folder: &Folder, agent: &str, found: &portable::Found, path: &str) ->
     if agent == CLAUDE && name == "AGENTS.md" {
         return match pair(folder, path) {
             Some(Pair::Apart) => cell(Answer::No, "it reads the CLAUDE.md beside it instead".to_string()),
-            Some(Pair::Named) => cell(Answer::Partly, format!("CLAUDE.md {NAMED}")),
+            Some(Pair::Named) => named("CLAUDE.md", name),
             None => match STOPPERS.into_iter().map(|name| (name, beside(path, name))).find(|(_, stopper)| folder.has(stopper)) {
                 Some((_, stopper)) if brings(folder, &stopper, path) || holds(folder, &stopper, path) => cell(Answer::Yes, None),
-                Some((name, stopper)) if folder.text(&stopper).is_some_and(|t| t.contains("AGENTS.md")) => cell(Answer::Partly, format!("{name} {NAMED}")),
+                Some((name, stopper)) if folder.text(&stopper).is_some_and(|t| t.contains("AGENTS.md")) => named(name, "AGENTS.md"),
                 Some((name, _)) => cell(Answer::No, format!("{name} stops it")),
-                None => match above(folder.root).first() {
-                    Some(name) => cell(Answer::No, format!("a {name} in a folder above stops it")),
-                    None => cell(Answer::Yes, None),
-                },
+                None => from_the_top(folder, path),
             },
             _ => cell(Answer::Yes, None),
         };
+    }
+    // Its documentation: it reads from the project's top down to the folder where it starts, and no further.
+    if agent == CODEX && name == "AGENTS.md" && path.contains('/') {
+        return cell(Answer::Partly, "one in a subfolder arrives only when you start it there".to_string());
     }
     if let Some((.., answer)) = TRIED.iter().find(|(who, family, _)| agent == *who && found.family == *family) {
         return cell(*answer, None);
@@ -602,13 +622,50 @@ fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
             }
         }
         if agents.iter().any(|a| a.id == CLAUDE) && path.rsplit('/').next() == Some("CLAUDE.md") {
-            for import in imports(&folder.text(path).unwrap_or_default()) {
+            let text = folder.text(path).unwrap_or_default();
+            // So it looks when the line was added to a file whose last line had no end.
+            if text.split_whitespace().any(|word| word.len() > "@AGENTS.md".len() && word.ends_with("@AGENTS.md")) && !imports(&text).iter().any(|p| p == "AGENTS.md") {
+                fixes.push(say(format!("{path} has @AGENTS.md at the end of another word, so it does nothing."), "Put it on a line of its own.".into()));
+            }
+            for import in imports(&text) {
                 if let Some((why, to)) = folder.wrong(&beside(path, &import)).filter(|_| !import.starts_with(['~', '/'])) {
                     fixes.push(say(format!("{path} pulls in {import}, which {why}."), format!("Put the file {to}, or take @{import} out.")));
                 }
             }
         }
     }
+}
+
+/// A path as a word that a shell reads as it is.
+fn word(path: &str) -> String {
+    let plain = path.chars().all(|c| c.is_ascii_alphanumeric() || "._/-".contains(c));
+    if plain { path.into() } else { trial::quoted(path) }
+}
+
+/// The command that adds the line `@AGENTS.md` to the CLAUDE.md of each of these folders, and makes the file where there is none. The last line of a file may
+/// have no end. What is added there is glued to it, and then it does nothing.
+fn pull_in(folder: &Folder, folders: &[&str]) -> String {
+    let file = |at: &str| if at.is_empty() { "CLAUDE.md".to_string() } else { format!("{at}/CLAUDE.md") };
+    let open = folders.iter().any(|at| folder.text(&file(at)).is_some_and(|text| !text.is_empty() && !text.ends_with('\n')));
+    let line = if open { r"printf '\n@AGENTS.md\n'" } else { "echo '@AGENTS.md'" };
+    match folders {
+        [one] => format!("{line} >> {}", word(&file(one))),
+        many => format!("for d in {}; do {line} >> \"$d/CLAUDE.md\"; done", many.iter().map(|at| word(at)).collect::<Vec<_>>().join(" ")),
+    }
+}
+
+/// The folder of each AGENTS.md that Claude Code doesn't get, and why.
+fn lost<'a>(folder: &Folder, rows: &'a [(portable::Found, Row)]) -> BTreeMap<&'a str, String> {
+    let mut lost = BTreeMap::new();
+    for (found, _) in rows.iter().filter(|(found, _)| found.family == "AGENTS.md") {
+        for path in &found.files {
+            let Cell { answer, why } = arrives(folder, CLAUDE, found, path);
+            if answer == Answer::No {
+                lost.insert(path.trim_end_matches("AGENTS.md").trim_end_matches('/'), why.unwrap_or_default());
+            }
+        }
+    }
+    lost
 }
 
 /// What your agents don't get, and the shortest way to give it. A file that is written for one agent is no fault for the others, as long as each of them
@@ -624,22 +681,29 @@ fn missing(folder: &Folder, rows: &[(portable::Found, Row)], agents: &[Agent], f
         None => same.push((key.into(), vec![agent], Fix { what, ..fix })),
     };
     let instructions: Vec<&Row> = rows.iter().filter(|(f, _)| f.is_instructions()).map(|(_, row)| row).collect();
+    let lost = lost(folder, rows);
+    let below: Vec<&str> = lost.keys().copied().filter(|at| !at.is_empty()).collect();
     for agent in agents {
         let name = agent.name.as_str();
+        let claude = agent.id == CLAUDE;
         let got = instructions.iter().any(|r| answer(r, agent) == Answer::Yes);
         let all_no = !instructions.is_empty() && instructions.iter().all(|r| answer(r, agent) == Answer::No);
-        if agent.id == CLAUDE && is("AGENTS.md") && pair(folder, "AGENTS.md") == Some(Pair::Apart) {
-            need("joined", name, "read AGENTS.md.".into(), run(String::new(), "echo '@AGENTS.md' >> CLAUDE.md".into()));
-        } else if agent.id == CLAUDE && is("AGENTS.md") && row("AGENTS.md").is_some_and(|r| answer(r, agent) == Answer::No) {
-            let why = row("AGENTS.md").and_then(|r| r.agents[&agent.id].why.as_deref()?.strip_suffix(" stops it")).unwrap_or("A file");
+        if claude && is("AGENTS.md") && pair(folder, "AGENTS.md") == Some(Pair::Apart) {
+            need("joined", name, "read AGENTS.md.".into(), run(String::new(), pull_in(folder, &[""])));
+        } else if let Some(why) = lost.get("").filter(|_| claude) {
+            let why = why.strip_suffix(" stops it").unwrap_or("A file");
             let what = format!("{}{} keeps Claude Code from AGENTS.md.", why[..1].to_uppercase(), &why[1..]);
             fixes.push(run(what, "echo '@AGENTS.md' > CLAUDE.md".into()));
         } else if let Some(from) = ["CLAUDE.md", ".claude/CLAUDE.md"].into_iter().find(|f| all_no && folder.has(f) && !folder.has("AGENTS.md")) {
             need("shared", name, format!("read {from}."), run(String::new(), format!("mv {from} AGENTS.md && echo '@AGENTS.md' > CLAUDE.md")));
-        } else if all_no {
+        } else if all_no && (!claude || below.is_empty()) {
             need("none", name, "read any of your instructions.".into(), say(String::new(), "Write what every agent should know in AGENTS.md.".into()));
         } else if agent.id == GEMINI && !got && is("AGENTS.md") {
             fixes.push(say("Gemini CLI reads AGENTS.md only when its settings name it.".into(), "Name it under context.fileName in .gemini/settings.json.".into()));
+        }
+        if claude && !below.is_empty() {
+            let which = if let [one] = below[..] { format!("{one}/AGENTS.md") } else { format!("AGENTS.md in {} folders", below.len()) };
+            fixes.push(run(format!("{name} doesn't read {which}."), pull_in(folder, &below)));
         }
         for (from, to, link) in [(".claude/skills/", ".agents/skills", "mkdir -p .agents && ln -s ../.claude/skills .agents/skills"), (".agents/skills/", ".claude/skills", "mkdir -p .claude && ln -s ../.agents/skills .claude/skills")] {
             if row(from).is_some_and(|r| answer(r, agent) == Answer::No) {
