@@ -293,6 +293,20 @@ test('Agents says which instruction files reach the six clients the study starte
   assert.match(said['gemini-cli'], /Only if its settings name AGENTS\.md; by default it read none/)
 })
 
+test('decisions that are older than what was sent say so', async () => {
+  // What the governance API answers when a newer report had no room. Without teams there is always room, so the real one can't be brought there from here.
+  const line = { id: 'full', name: 'full', rules: 1, no_owner: 0, ended: 0, ends_soon: 0, missed_at: '2027-02-28T08:00:00Z' }
+  const server = createHttp((request, response) => {
+    response.writeHead(200, { 'Content-Type': 'application/json' })
+    response.end(JSON.stringify(request.url === '/v1/decisions' ? [line] : { ...line, record: [], sealed: true, decisions: [{ rule: 'deny read .env', verdict: 'deny', owner: 'Dana', state: 'in force', today: 'deny' }] }))
+  })
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
+  servers.push(server)
+  await put('full', { ...REPORT, project: 'full', fixes: [] })
+  const full = await web(service, { GAL_GOVERNANCE_URL: `http://127.0.0.1:${server.address().port}` })
+  assert.match(await page(`${full}/projects/full`), /role="alert">A newer report of 28 February 2027 had no room here, so nobody knows whether these decisions still count\./)
+  assert.match((await page(`${full}/projects`)).match(/<a href="\/projects\/full">.*?<\/tr>/)[0], /data-answer="not known">not known</)
+})
 test('a name is shown as it is written', () => {
   assert.doesNotMatch(readFileSync(join(WEB, 'app/globals.css'), 'utf8'), /text-transform/)
 })

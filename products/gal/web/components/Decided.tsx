@@ -14,12 +14,13 @@ function changed({ before, after }: Change) {
 /** Who decided each rule, until when, and what changed since. */
 export function Decided({ decisions, id }: { decisions: Decisions | 'missing' | null; id: string }) {
   if (decisions === null) return <section><h2>Who decided?</h2><Unavailable /></section>
-  if (decisions === 'missing' || (decisions.decisions.length === 0 && decisions.record.length === 0)) return <section>
+  if (decisions === 'missing' || (decisions.decisions.length === 0 && decisions.record.length === 0 && !decisions.missed_at)) return <section>
     <h2>Who decided?</h2>
     <p className="muted">No decision was sent for this project. A rule that refuses, asks or allows is one, and <code>owner</code> and <code>until</code> say who made it and until when.</p>
   </section>
   const numbered = decisions.decisions.some((d) => d.ref)
   return <>
+    {decisions.missed_at && <p className="note" role="alert">A newer report of {day(decisions.missed_at)} had no room here, so nobody knows whether these decisions still count. An owner can make room <a href="/team">on the Team page</a>.</p>}
     {decisions.decisions.length > 0 && <section>
       <h2>Who decided?</h2>
       <div className="table" role="region" aria-label="Who decided?" tabIndex={0}>

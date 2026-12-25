@@ -170,7 +170,7 @@ func Allowed[K Kept[K]](token string, all K, next func(K, http.ResponseWriter, *
 			Send(w, http.StatusBadRequest, Problem{"this isn't a team"})
 			return
 		}
-		leave := enter(r.Context(), team)
+		leave := enter(r, team)
 		if leave == nil {
 			w.Header().Set("Retry-After", "1")
 			Send(w, http.StatusTooManyRequests, Problem{fmt.Sprintf("your team asks for more than %d things at once: try again", together)})

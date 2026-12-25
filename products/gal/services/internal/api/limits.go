@@ -1,10 +1,10 @@
 package api
 
 import (
-	"context"
 	"errors"
 	"fmt"
 	"io/fs"
+	"net/http"
 	"os"
 	"path/filepath"
 	"strings"
@@ -21,7 +21,7 @@ const (
 	mostOfAFile = 8 << 20
 	// smallest is what a file counts at least.
 	smallest = 4 << 10
-	// together is how many requests of a team run at once, and patience how long one more waits.
+	// together is how many requests of one kind a team has at once, and patience how long one more waits.
 	together = 4
 	patience = 3 * time.Second
 )
@@ -85,15 +85,21 @@ func (l *Lanes) Of(name string) *sync.RWMutex {
 	return one.(*sync.RWMutex)
 }
 
-// places has the requests of each team that run now. One program is one service.
+// kind keeps apart what one team asks for. Whoever has only a key that sends must not hold up those who read or delete, nor what comes from GitHub.
+type kind struct {
+	team, from string
+	sends      bool
+}
+
+// places has the requests of each kind that run now. One program is one service.
 var places sync.Map
 
-// enter waits for a place among the requests of this team. Without one, leave is nil.
-func enter(ctx context.Context, team string) (leave func()) {
+// enter waits for a place among the requests of this kind. Without one, leave is nil.
+func enter(r *http.Request, team string) (leave func()) {
 	if team == "" {
 		return func() {}
 	}
-	one, _ := places.LoadOrStore(team, make(chan struct{}, together))
+	one, _ := places.LoadOrStore(kind{team, Source(r), r.Method == http.MethodPut}, make(chan struct{}, together))
 	at := one.(chan struct{})
 	late := time.NewTimer(patience)
 	defer late.Stop()
@@ -101,7 +107,7 @@ func enter(ctx context.Context, team string) (leave func()) {
 	case at <- struct{}{}:
 		return func() { <-at }
 	case <-late.C:
-	case <-ctx.Done():
+	case <-r.Context().Done():
 	}
 	return nil
 }

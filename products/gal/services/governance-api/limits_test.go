@@ -2,6 +2,7 @@ package main
 
 import (
 	"errors"
+	"io/fs"
 	"net/http/httptest"
 	"os"
 	"strings"
@@ -26,7 +27,8 @@ func asks(s service, team, from, method, path, body string) (int, string) {
 const one = `{"schema":1,"project":"shop","computer":"laptop","decisions":[{"rule":"a","verdict":"deny"}]}`
 
 func TestAFullTeamHearsItAndWhatIsGoneIsStillWrittenDown(t *testing.T) {
-	s := service{api.Folder(t.TempDir()), time.Now, &api.Lanes{}}
+	now := start
+	s := service{api.Folder(t.TempDir()), func() time.Time { return now }, &api.Lanes{}}
 	if code, said := asks(s, "o1", api.AtGitHub, "PUT", "/v1/decisions/shop", one); code != 204 {
 		t.Fatal(code, said)
 	}
@@ -38,8 +40,33 @@ func TestAFullTeamHearsItAndWhatIsGoneIsStillWrittenDown(t *testing.T) {
 	if code, said := asks(s, "o1", api.AtGitHub, "PUT", "/v1/decisions/shop", two); code != 413 || !strings.Contains(said, "64 MB") {
 		t.Errorf("a team that is full: %d %s", code, said)
 	}
-	if k, err := s.For("o1").read("shop"); err != nil || k.Report.Decisions[0].Verdict != "deny" || len(k.Record) != 1 {
+	k, err := s.For("o1").read("shop")
+	if err != nil || k.Report.Decisions[0].Verdict != "deny" || len(k.Record) != 1 {
 		t.Errorf("what was refused changed something: %+v %v", k, err)
+	}
+	// What is shown is older than what was sent, and everybody who asks hears so.
+	for _, path := range []string{"/v1/decisions", "/v1/decisions/shop"} {
+		if code, said := asks(s, "o1", "", "GET", path, ""); code != 200 || !strings.Contains(said, `"missed_at":"2027-03-01T23:59:00Z"`) {
+			t.Errorf("%s: %d %s", path, code, said)
+		}
+	}
+	now = now.Add(time.Hour)
+	asks(s, "o1", api.AtGitHub, "PUT", "/v1/decisions/shop", two)
+	if again, err := s.For("o1").read("shop"); err != nil || !again.MissedAt.Equal(*k.MissedAt) {
+		t.Errorf("the first one counts: %v %v", again.MissedAt, err)
+	}
+	// The same decisions as before need no more room, and then what is shown is right again.
+	if code, said := asks(s, "o1", api.AtGitHub, "PUT", "/v1/decisions/shop", one); code != 204 {
+		t.Errorf("the same as before: %d %s", code, said)
+	}
+	if again, err := s.For("o1").read("shop"); err != nil || again.MissedAt != nil {
+		t.Errorf("%v %v", again.MissedAt, err)
+	}
+	if code, said := asks(s, "o1", "", "PUT", "/v1/decisions/new", one); code != 413 {
+		t.Errorf("a new project: %d %s", code, said)
+	}
+	if _, err := s.For("o1").read("new"); !errors.Is(err, fs.ErrNotExist) {
+		t.Errorf("nothing is shown of it: %v", err)
 	}
 	if code, said := asks(s, "o2", "", "PUT", "/v1/decisions/shop", one); code != 204 {
 		t.Errorf("another team: %d %s", code, said)
@@ -48,7 +75,7 @@ func TestAFullTeamHearsItAndWhatIsGoneIsStillWrittenDown(t *testing.T) {
 	if code, said := asks(s, "o1", api.AtGitHub, "DELETE", "/v1/decisions/shop", ""); code != 204 {
 		t.Errorf("what is gone: %d %s", code, said)
 	}
-	if k, err := s.For("o1").read("shop"); err != nil || len(k.Report.Decisions) != 0 || len(k.Record) != 2 || !sealed(k.Record) {
+	if k, err := s.For("o1").read("shop"); err != nil || k.MissedAt != nil || len(k.Report.Decisions) != 0 || len(k.Record) != 2 || !sealed(k.Record) {
 		t.Errorf("%+v %v", k, err)
 	}
 }

@@ -101,9 +101,14 @@ func TestATeamCantKeepTheOthersWaiting(t *testing.T) {
 			}
 			w.WriteHeader(204)
 		})
-		ask := func(team, path string) *httptest.ResponseRecorder {
-			r, w := httptest.NewRequest("GET", path, nil), httptest.NewRecorder()
+		ask := func(team, path string, how ...string) *httptest.ResponseRecorder {
+			r, w := httptest.NewRequest("PUT", path, nil), httptest.NewRecorder()
 			r.Header.Set("Authorization", "Bearer x")
+			for _, one := range how {
+				if r.Header.Set(From, one); one != AtGitHub {
+					r.Method = one
+				}
+			}
 			if team != "" {
 				r.Header.Set(Team, team)
 			}
@@ -118,6 +123,11 @@ func TestATeamCantKeepTheOthersWaiting(t *testing.T) {
 		began := time.Now()
 		if w := ask("o2", "/"); w.Code != 204 || time.Since(began) != 0 {
 			t.Errorf("another team waited %v: %d", time.Since(began), w.Code)
+		}
+		for _, how := range []string{"GET", "DELETE", AtGitHub} {
+			if w := ask("o1", "/", how); w.Code != 204 || time.Since(began) != 0 {
+				t.Errorf("%s waited %v for those who send: %d", how, time.Since(began), w.Code)
+			}
 		}
 		w := ask("o1", "/")
 		if w.Code != 429 || w.Header().Get("Retry-After") == "" || !strings.Contains(w.Body.String(), "at once") || time.Since(began) != patience {

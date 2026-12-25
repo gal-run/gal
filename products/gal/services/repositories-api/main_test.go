@@ -1268,3 +1268,18 @@ func TestATeamThatLeavesStaysGone(t *testing.T) {
 		t.Error(code)
 	}
 }
+
+// What the scan says has no room. The rules are gone all the same, and the record has to say so, or they look as if they counted.
+func TestWhatOneServiceRefusesTheOtherStillGets(t *testing.T) {
+	h := start(t)
+	h.hub.repos = []*repo{{id: 1, name: "a", pushed: "1", files: map[string]string{"AGENTS.md": "x\n", ".agents/rules.gal": rules}}}
+	h.must()
+	h.decisions.take()
+	h.reports.full = true
+	h.hub.repos[0].pushed, h.hub.repos[0].files = "2", map[string]string{"AGENTS.md": "x\n"}
+	h.must()
+	same(t, "decisions", h.decisions.take(), "DELETE o42 /v1/decisions/a")
+	if h.state().Waiting != 1 {
+		t.Error("a report that didn't arrive counts")
+	}
+}
