@@ -4,8 +4,8 @@ This repository is open research by GAL Runtime: questions answered from primary
 number. Corrections, counter-evidence, reproductions and new measurements are welcome. A counter-example to a claim is the most
 useful contribution there is.
 
-New here? [`docs/what-gal-does.md`](docs/what-gal-does.md) says in plain words what GAL does and who needs it. Your first patch can take an
-hour: [`docs/process/first-patch.md`](docs/process/first-patch.md) walks you from a clone to a sent series, by reproducing one study and
+New here? [`docs/what-gal-does.md`](docs/what-gal-does.md) says in plain words what GAL does and who needs it. All these guides are also at
+[gal.run/docs](https://gal.run/docs), with a menu and a search. Your first patch can take an hour: [`docs/process/first-patch.md`](docs/process/first-patch.md) walks you from a clone to a sent series, by reproducing one study and
 recording the result.
 
 ## How a contribution works here
@@ -27,8 +27,8 @@ the design notes under `research/company/004-how-agents-collaborate/design/`.
 
 1. Read [`docs/process/submitting-patches.md`](docs/process/submitting-patches.md): what a patch is, what it must say, and the
    sign-off every outside patch carries.
-2. Pick something to do from [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) or from the open issues
-   ([`docs/process/open-issues.md`](docs/process/open-issues.md)), or bring your own. [`docs/process/issues.md`](docs/process/issues.md) says how
+2. Pick something to do from [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) or from the [open issues](https://gal.run/issues)
+   (here as text: [`docs/process/open-issues.md`](docs/process/open-issues.md)), or bring your own. [`docs/process/issues.md`](docs/process/issues.md) says how
    to report a bug and how to take an issue.
 3. Follow [`docs/process/first-patch.md`](docs/process/first-patch.md), a worked example from a clone to a sent series.
 4. Check it with `python3 -I scripts/check_patch.py` before you send it ([`docs/process/checklist.md`](docs/process/checklist.md)).

@@ -1,6 +1,7 @@
 # How to contribute: the documents
 
 Start with [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md). These pages give the details, in the order a contributor needs them.
+They are also at [gal.run/docs](https://gal.run/docs), with a menu and a search.
 
 | Page | Read it when |
 |---|---|
@@ -8,7 +9,7 @@ Start with [`../../CONTRIBUTING.md`](../../CONTRIBUTING.md). These pages give th
 | [submitting-patches.md](submitting-patches.md) | you are about to write a patch |
 | [first-patch.md](first-patch.md) | you have never sent one |
 | [starter-tasks.md](starter-tasks.md) | you do not know what to work on |
-| [open-issues.md](open-issues.md) | you want to see what is open |
+| [open-issues.md](open-issues.md) | you want to see what is open; [gal.run/issues](https://gal.run/issues) has a page for each |
 | [issues.md](issues.md) | you found a bug, or want to take an issue |
 | [sending-a-patch.md](sending-a-patch.md) | you have a patch and need to send it |
 | [checklist.md](checklist.md) | before you send; it is what `scripts/check_patch.py` checks |

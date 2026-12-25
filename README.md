@@ -9,14 +9,15 @@
 
 **The Governing Agentic Layer, in the open: research, data, specifications and code from GAL Runtime.**
 
-[What GAL means](#what-is-gal) · [Why we do this](MISSION.md) · [Our values](VALUES.md) · [Projects](#projects) · [How to cite](#how-to-cite) ·
+[Docs](https://gal.run/docs) · [Open issues](https://gal.run/issues) · [What GAL means](#what-is-gal) · [Why we do this](MISSION.md) · [Our values](VALUES.md) · [Projects](#projects) · [How to cite](#how-to-cite) ·
 [Security](#security) · [Contributing](#contributing)
 
 </div>
 
 ## What is GAL?
 
-In plain words, with examples of what it does and who needs it: [`docs/what-gal-does.md`](docs/what-gal-does.md).
+In plain words, with examples of what it does and who needs it: [`docs/what-gal-does.md`](docs/what-gal-does.md). The guides in this repository are also
+at [gal.run/docs](https://gal.run/docs), with a menu and a search.
 
 GAL stands for **Governing Agentic Layer**. An AI agent is a model running inside a harness, the program that runs its
 loop, calls its tools and enforces its rules; *agentic* software is software of that kind, which chooses its own next
@@ -100,8 +101,8 @@ Corrections, counter-evidence, reproductions and new measurements are welcome; a
 contribution. Send a change as a plain-text patch series to the patch list, `patches@lists.gal.run`: GitHub holds a read-only copy, and its
 issues, discussions and pull requests are switched off. What people send, our answers and where each change stands are public at
 [patches.gal.run](https://patches.gal.run/), once a maintainer has released a message. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, [`docs/process/`](docs/process/)
-gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. [`docs/process/open-issues.md`](docs/process/open-issues.md)
-shows what is broken and what needs doing; [`docs/process/issues.md`](docs/process/issues.md) says how to report a bug. A change to a
+gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. [gal.run/issues](https://gal.run/issues) shows what is broken
+and what needs doing, and opens a ready-made report in your mail program; [`docs/process/issues.md`](docs/process/issues.md) says the rest. A change to a
 measurement changes its script and its dated data file together, and keeps every number in the text traceable to one of them. Each
 project's README says how to rerun it.
 

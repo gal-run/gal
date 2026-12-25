@@ -34,6 +34,8 @@ Does it arrive?                   Claude Code    Codex
 
 **[Start here](docs/start.md)**, then: [scan](docs/scan.md) · [write once](docs/format.md) · [suggest](docs/suggest.md) · [apply](docs/apply.md) · [try](docs/try.md) · [check](docs/check.md) · [your risk register](docs/register.md) · [ask](docs/ask.md) · [memory](docs/remember.md) · [send](docs/send.md) · [for a company](docs/company.md) · [for your team](docs/service.md) · [sign in](docs/team.md) · [on a server](docs/server.md) · [what it can't do](docs/limits.md)
 
+The same guides with a menu and a search: [gal.run/docs](https://gal.run/docs).
+
 ```
 curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
 ```
