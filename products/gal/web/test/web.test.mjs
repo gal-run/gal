@@ -251,6 +251,10 @@ test('every file of the documentation is a page, and its links lead somewhere', 
   }
 })
 
+test('an address under the documentation that is no page of it is not found', async () => {
+  for (const name of ['nothing', 'scan/more', 'scan.md', '..%2FREADME', '%2e%2e%2fREADME', '..%2F..%2F..%2FREADME', 'scan%2F..%2Fsend', 'scan%00']) assert.equal((await fetch(`${app}/docs/${name}`)).status, 404, name)
+})
+
 test('Agents compares all 27 in one table', async () => {
   const html = await page(`${app}/agents`)
   const row = (id) => [...html.match(new RegExp(`<a href="/agents/${id}">.*?</tr>`))[0].matchAll(/data-answer="([^"]+)"/g)].map((m) => m[1])

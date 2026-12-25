@@ -3,15 +3,19 @@ import { join } from 'node:path'
 import { marked } from 'marked'
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import { notFound } from 'next/navigation'
 
 /** The user documentation in products/gal/docs, turned into pages when the app is built. */
-const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['format', 'Write once'], ['suggest', 'gal suggest'], ['apply', 'gal apply'], ['try', 'gal try'], ['check', 'gal check'], ['register', 'Your risk register'], ['ask', 'gal ask'], ['send', 'gal send'], ['company', 'For a company'], ['service', 'For your team'], ['team', 'Sign in'], ['server', 'On a server'], ['limits', 'What it can’t do']]
+const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['format', 'Write once'], ['suggest', 'gal suggest'], ['apply', 'gal apply'], ['try', 'gal try'], ['check', 'gal check'], ['register', 'Your risk register'], ['ask', 'gal ask'], ['remember', 'gal remember'], ['send', 'gal send'], ['company', 'For a company'], ['service', 'For your team'], ['team', 'Sign in'], ['server', 'On a server'], ['limits', 'What it can’t do']]
 
 export const dynamicParams = false
 export const generateStaticParams = () => [{ page: [] as string[] }, ...PAGES.slice(1).map(([page]) => ({ page: [page] }))]
 
 type Props = { params: Promise<{ page?: string[] }> }
-const name = async ({ params }: Props) => (await params).page?.[0] ?? 'start'
+const name = async ({ params }: Props) => {
+  const [page = 'start', ...more] = (await params).page ?? []
+  return more.length === 0 && PAGES.some(([id]) => id === page) ? page : notFound()
+}
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const page = await name(props)
