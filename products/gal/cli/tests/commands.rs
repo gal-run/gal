@@ -314,6 +314,14 @@ fn a_file_above_the_project_that_stops_agents_md_is_told() {
 }
 
 #[test]
+fn an_installed_python_hides_nothing() {
+    let none = programs(&[]);
+    let dir = tree(&[("AGENTS.md", "Run the tests.\n"), (".venv/pyvenv.cfg", ""), (".venv/lib/AGENTS.md", "Not ours.\n"), (".venv/lib/CLAUDE.md", "Not ours.\n")]);
+    let text = out(&gal(dir.path(), none.path(), &["scan", "--for", "claude"]));
+    assert!(text.contains("  AGENTS.md                       yes\n") && text.ends_with("Nothing to fix.\n"), "{text}");
+}
+
+#[test]
 fn an_agents_md_in_a_subfolder_is_answered_as_the_agents_do() {
     let none = programs(&[]);
     let scan = |files: &[(&str, &str)], agent: &str| {

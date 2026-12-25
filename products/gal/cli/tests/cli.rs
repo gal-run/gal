@@ -211,11 +211,11 @@ fn a_file_name_cannot_write_to_the_terminal() {
 fn a_folder_with_more_files_than_the_limit_says_the_list_may_be_incomplete() {
     let dir = tempfile::tempdir().unwrap();
     fs::write(dir.path().join("CLAUDE.md"), "x\n").unwrap();
-    for i in 0..5001 {
+    for i in 0..50_000 {
         fs::write(dir.path().join(format!("f{i:05}.txt")), "").unwrap();
     }
     let o = run(&[dir.path().to_str().unwrap()]);
-    assert!(out(&o).contains("The folder holds more than 5000 files. The scan stopped there."));
+    assert!(out(&o).contains("The folder holds more than 50000 files. The scan stopped there."));
     let v: Value = serde_json::from_str(&out(&run(&["--studies", "--json", dir.path().to_str().unwrap()]))).unwrap();
     assert_eq!(v["truncated"], true);
     assert_eq!(v["configuration"]["files"][0]["path"], "CLAUDE.md", "the files found before the limit are still reported");

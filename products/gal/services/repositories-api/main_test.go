@@ -767,8 +767,14 @@ func sameAsItsFolder(t *testing.T, inOneList int) {
 			t.Errorf("found %+v: %v", file, err)
 		}
 	}
+	// gal scan looks at ten times as many files. So the folder gets those that this service looks at, and what the link leads to.
+	left := first[mostFiles:]
+	slices.Sort(left)
 	whole := filepath.Join(t.TempDir(), "large")
 	for name, text := range files {
+		if _, isLeft := slices.BinarySearch(left, name); isLeft && name != "z/far/last.md" {
+			continue
+		}
 		name, isLink := strings.CutPrefix(name, "@")
 		at := filepath.Join(whole, name)
 		err := os.MkdirAll(filepath.Dir(at), 0o700)

@@ -43,6 +43,8 @@ Those that have files in the project, those that are installed on your computer,
 - An `AGENTS.md` in a subfolder, such as `web/AGENTS.md`. Claude Code reads it when it opens a file there, but not if a `CLAUDE.md` lies at the top of the project. You get the command that repairs it. Codex reads it only when you start it in that folder.
 - A file that is too long for an agent, and a file that hides another one. Codex reads 32 KiB. For a longer file you get the line that raises its limit in the project. Codex heeds it only in a project that you trust.
 
+It looks at the names of up to 50,000 files, at most 16 folders deep, and says so when there are more. It leaves out `node_modules`, `.git`, `dist`, `target`, an installed Python and caches.
+
 ## The whole agent in one text
 
 What decides an agent's next step is spread over many files: instructions, rules, skills, helpers, settings, permissions, hooks, tool servers, and the session itself. `gal scan --gal` prints all of it for Claude Code in [one form](format.md), with the file that each part comes from:

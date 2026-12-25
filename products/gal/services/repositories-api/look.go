@@ -31,9 +31,9 @@ import (
 const (
 	// largest is the largest file that gal scan opens.
 	largest = 1 << 20
-	// The scan doesn't go deeper, and not into these folders.
+	// It doesn't go deeper than this, which gal scan does, and like the scan not into these folders.
 	deepest = 9
-	// Nor does it look at more files than this. Making the others would fill a small server for nothing, because the kernel remembers each.
+	// Nor does it look at more files than this, a tenth of what gal scan looks at. Making the others would fill a small server for nothing, because the kernel remembers each.
 	mostFiles = 5000
 	// mostTexts is for how many files of one repository GitHub is asked, so that one can't use up the whole turn of its team.
 	mostTexts = 500

@@ -1,8 +1,9 @@
 //! A bounded, read-only walk of a folder: names and sizes only. A file is never opened, so nothing in it can be read, printed or sent anywhere.
 //!
-//! The bounds are fixed: depth 8, 5,000 files, and the directories `node_modules`, `.git`, `dist` and `target` are not entered. A symlink to a file
-//! inside the folder is listed (with the size of its target); a symlink to anything outside the folder, to a directory, or that does not resolve
-//! is skipped. Order is deterministic: names sorted as JavaScript sorts strings (UTF-16 code units), so the same folder always gives the same list.
+//! The bounds are fixed: depth 16, 50,000 files. The directories `node_modules`, `.git`, `dist` and `target` are not entered, nor is one that says of itself
+//! that it is an installed Python or a cache. The files of a folder count before those in its subfolders, so the limit never hides what lies at the top.
+//! A symlink to a file inside the folder is listed (with the size of its target); a symlink to anything outside the folder, to a directory, or that does
+//! not resolve is skipped. Order is deterministic: names sorted as JavaScript sorts strings (UTF-16 code units), so the same folder always gives the same list.
 
 use std::cmp::Ordering;
 use std::fs;
@@ -10,10 +11,12 @@ use std::io;
 use std::path::{Path, PathBuf};
 
 /// Directories below this depth are not entered.
-pub const MAX_DEPTH: usize = 8;
+pub const MAX_DEPTH: usize = 16;
 /// The walk stops after this many files.
-pub const MAX_FILES: usize = 5000;
+pub const MAX_FILES: usize = 50_000;
 const SKIP_DIRS: [&str; 4] = ["node_modules", ".git", "dist", "target"];
+/// A folder with one of these holds what a program put there: a Python environment, or a cache (https://bford.info/cachedir).
+const MADE: [&str; 2] = ["pyvenv.cfg", "CACHEDIR.TAG"];
 
 /// Bounds of a walk.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -50,6 +53,8 @@ pub fn walk(root: &Path, limits: Limits) -> io::Result<Walk> {
     }
     let mut walker = Walker { root: &real, limits, files: Vec::new(), stopped: false };
     walker.recurse(&real, "", 0);
+    // The same order for whole paths, folder by folder.
+    walker.files.sort_by_cached_key(|file| file.path.encode_utf16().map(|c| if c == u16::from(b'/') { 0 } else { c }).collect::<Vec<_>>());
     Ok(Walk { files: walker.files, stopped: walker.stopped })
 }
 
@@ -80,8 +85,12 @@ impl Walker<'_> {
         let Ok(read) = fs::read_dir(dir) else { return };
         let mut entries: Vec<(String, fs::DirEntry)> =
             read.filter_map(Result::ok).filter_map(|e| e.file_name().into_string().ok().map(|n| (n, e))).collect();
+        if depth > 0 && entries.iter().any(|(name, _)| MADE.contains(&name.as_str())) {
+            return;
+        }
         entries.sort_by(|a, b| cmp_js(&a.0, &b.0));
-        for (name, entry) in entries {
+        let (folders, files): (Vec<_>, Vec<_>) = entries.into_iter().partition(|(_, entry)| entry.file_type().is_ok_and(|kind| kind.is_dir()));
+        for (name, entry) in files.into_iter().chain(folders) {
             if self.stopped {
                 return;
             }
@@ -152,6 +161,28 @@ mod tests {
     fn it_skips_the_directories_it_is_told_to_skip() {
         let dir = tree(&["node_modules/x/CLAUDE.md", ".git/CLAUDE.md", "dist/CLAUDE.md", "target/CLAUDE.md", "src/CLAUDE.md"]);
         assert_eq!(paths(&walk(dir.path(), Limits::default()).unwrap()), vec!["src/CLAUDE.md"]);
+    }
+
+    #[test]
+    fn it_skips_an_installed_python_and_a_cache() {
+        let dir = tree(&["env/pyvenv.cfg", "env/lib/a.py", ".cache/CACHEDIR.TAG", ".cache/b", "web/AGENTS.md"]);
+        assert_eq!(paths(&walk(dir.path(), Limits::default()).unwrap()), vec!["web/AGENTS.md"]);
+        let env = walk(&dir.path().join("env"), Limits::default()).unwrap();
+        assert_eq!(paths(&env), vec!["lib/a.py", "pyvenv.cfg"], "who asks for that folder gets it");
+    }
+
+    #[test]
+    fn the_limit_never_hides_a_file_behind_a_folder() {
+        let dir = tree(&[".tool/a", ".tool/b", ".tool/c", "AGENTS.md", "web/AGENTS.md"]);
+        let w = walk(dir.path(), Limits { max_depth: 8, max_files: 3 }).unwrap();
+        assert_eq!(paths(&w), vec![".tool/a", ".tool/b", "AGENTS.md"]);
+        assert!(w.stopped);
+    }
+
+    #[test]
+    fn whole_paths_have_the_order_of_their_names() {
+        let dir = tree(&["a/z", "a.b", "a-b/c", "B/a/x", "B/a.x"]);
+        assert_eq!(paths(&walk(dir.path(), Limits::default()).unwrap()), vec!["B/a/x", "B/a.x", "a/z", "a-b/c", "a.b"]);
     }
 
     #[test]
