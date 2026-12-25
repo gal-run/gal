@@ -4,6 +4,10 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ## Unreleased
 
+### Added
+
+- **An address for your monitor:** `GET /healthz` at the web app says whether every service behind it answers ([how](docs/server.md#keep-it-safe-and-new)).
+
 ### Fixed
 
 - **An address under the documentation that doesn't exist says so.** The web app answered with an error of the server.

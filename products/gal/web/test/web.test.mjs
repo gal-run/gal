@@ -608,4 +608,9 @@ test('without the service every page says so instead of showing an empty result'
     assert.match(html, /The service isn&#x27;t answering/, path)
     assert.doesNotMatch(html, /Send your first project|data-answer/, path)
   }
+  // A page that says so is still a page. A monitor has an address of its own.
+  for (const [at, code, says] of [[alone, 503, { status: 'down', silent: ['configurations'] }], [app, 200, { status: 'ok' }]]) {
+    const answer = await fetch(`${at}/healthz`)
+    assert.deepEqual([answer.status, await answer.json()], [code, says])
+  }
 })

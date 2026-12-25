@@ -54,4 +54,5 @@ All other [settings](service.md#settings) can stand in `.env` too, such as `GAL_
 ## Keep it safe and new
 
 - **A copy of the data:** everything lies in the volume `gal_data`. `docker compose stop`, copy it, `docker compose start`.
+- **A monitor:** let it ask `https://gal.example.com/healthz`. The answer is 200 as long as the web app and every service that it knows answer, and otherwise 503 with the names of those that don't. The pages alone don't show it: without a service, they still open and say what is missing.
 - **A new version:** get the new code, and run the command of step 2 again. The containers start anew within seconds, and the data stays.
