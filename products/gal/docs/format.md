@@ -182,7 +182,7 @@ say = "Write what the next session has to know into MEMORY.md, one line each."
 
 Memory is guidance, and a model can write it. So it can never change a control.
 
-For what only one group should know, there is `say = { memory = "ADDRESS" }`, with a [repository of its own](memory.md).
+For what only one group should know, there is `say = { memory = "ADDRESS" }`, with a [repository of its own](remember.md).
 
 ## Your own programs
 
