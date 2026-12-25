@@ -6,7 +6,7 @@
 Both universes start from the same field: the linear matter spectrum of CAMB at redshift 49 for the parameters of
 verification/results/paired-volume.json, with the same random phases and second-order displacements. They differ in one thing, the dark density:
     constant   rho = rho_0
-    octic      rho = rho_0 (1 + beta (1 - a^3)), beta = 0.5, the upper end of the paper's prior
+    octic      rho = rho_0 (1 + beta (1 - a^3)), beta = 0.1, which galaxies, exploding stars and the oldest light allow (rising_energy_distances.py)
 Gravity is Newton's in an expanding box (a particle mesh, kick-drift-kick), as in standard practice below the horizon. Gas, stars and light are left out.
 
 `test` compares the result with things the code did not use. A film may show the particles only if every line says ok.
@@ -20,7 +20,7 @@ from scipy.integrate import solve_ivp, quad
 
 H0, OM, OB, AS, NS, BOX, Z0, SEED = 69.0, 0.31, 0.048, 2.1e-9, 0.965, 240.0, 49.0, 261135
 OR = 4.15e-5 / (H0 / 100) ** 2
-BETA = {"constant": 0.0, "octic": 0.5}
+BETA = {"constant": 0.0, "octic": 0.1}
 SHOTS = [20, 12, 8, 6, 5, 4, 3.5, 3, 2.6, 2.3, 2, 1.75, 1.5, 1.3, 1.1, 0.95, 0.8, 0.65, 0.5, 0.35, 0.2, 0.1, 0]
 CREW = 12
 
@@ -240,7 +240,7 @@ def test(out):
     if len(runs) == 2:
         full = np.flatnonzero(c > 0)[:3]                  # the three longest waves the bins hold
         both = np.array(runs["octic"]["power"])[full] / pk[full]
-        want = (growth(0.5, [1.0])[0][0] / growth(0.5, [0.02])[0][0]) ** 2 / (growth(0, [1.0])[0][0] / growth(0, [0.02])[0][0]) ** 2
+        want = (growth(BETA["octic"], [1.0])[0][0] / growth(BETA["octic"], [0.02])[0][0]) ** 2 / (growth(0, [1.0])[0][0] / growth(0, [0.02])[0][0]) ** 2
         line("octic against constant: power of the largest waves today, simulation / linear theory", np.average(both, weights=c[full]) / want, 0.98, 1.02)
     json.dump(lines, open(out / "tests.json", "w"), indent=1)
     for q in lines: print("ok  " if q["ok"] else "FAIL", q["value"], [q["low"], q["high"]], q["test"])

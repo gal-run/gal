@@ -107,12 +107,10 @@ says("about once in forty thousand cases", 1 / math.erfc(4.2 / math.sqrt(2)) / 1
 
 # ---- distances and growth ----
 fold = load("survey-prediction.json")
-says("give 17.47 and 17.48", fold["constant"][2]["mean"][0], "17.47"); says("give 17.47 and 17.48", fold["variants"]["0.5"]["folds"][2]["mean"][0], "17.48")
+says("a constant energy gives 17.47", fold["constant"][2]["mean"][0], "17.47"); says("up to a half gives 17.48", fold["variants"]["0.5"]["folds"][2]["mean"][0], "17.48")
 says("measurement gives 17.35, with an error of 0.18", fold["observations"][3]["value"], "17.35"); says("with an error of 0.18", fold["observations"][3]["sigma"], "0.18")
 assert abs(fold["constant"][2]["mean"][0] - fold["variants"]["0.5"]["folds"][2]["mean"][0]) < 0.1 * fold["observations"][3]["sigma"]; done += 1
 bench, mimic = load("gravity-bench.json"), load("same-note-growth.json")["models"]
-r35 = [bench["models"]["0"]["scales"]["0.03"]["growth"]["0.35"]["mean"], bench["A"]["growth"]["0.35"]["mean"]]
-says("a difference of only 2 hundredths", r35[0] / r35[1] - 1, "2", 100)
 says("against 0.750", bench["A"]["growth"]["2.0"]["mean"], "0.750"); says("gives 0.747 at this redshift", bench["models"]["0"]["scales"]["0.03"]["growth"]["2.0"]["mean"], "0.747")
 says("gives 0.713 against", mimic["one"]["2.0"]["mean"], "0.713"); says("it gives 0.759", mimic["two"]["2.0"]["mean"], "0.759")
 pair = load("public-growth-precision.json")
@@ -122,8 +120,15 @@ for words, key, shown in (("to 16 hundredths", "zero_correlation", "16"), ("comp
 n, source = json.load(open(HERE.parent / "simulation/facts.json")), "`simulation/facts.json`"
 says("16,777,216 points", n["points"]["number"], "16777216"); says("a hundred billion suns", n["points"]["suns"] / 1e11, "1"); says("1100 million light-years", n["points"]["box_mly"] / 100, "11")
 assert len(n["points"]["tests"]) == 9 and all(t["ok"] for t in n["points"]["tests"]) and "passed all nine" in TEXT; done += 1
-says("by 12 hundredths in the measure", 1 - n["clumping_today"], "12", 100)
-says("sum of squares of 10.3", n["ruler_fit"]["constant"][2], "10.3"); says("it is 8.8", n["ruler_fit"]["rising"][2], "8.8")
+stars = load("rising-energy-distances.json"); less = stars["less_clumped_today_equal_start"]; joint = stars["galaxies_stars"]; light = {k: v for k, v in stars["with_oldest_light"].items() if k != "no stars"}
+says("by 1 hundredth in the measure", less["0.1"], "1", 100); says("by 1 hundredth in the measure", 1 - n["clumping_today"], "1", 100); says("it would have been 5 hundredths", less["0.5"], "5", 100)
+for name, shown in (("pantheonplus", "29.9"), ("desy5", "5.7"), ("desdovekie", "23.7")): says("grows by 29.9, 5.7 and 23.7", joint[name]["0.5"], shown)
+says("makes 6.1 of it", -joint["desdovekie"]["0.1"], "6.1")
+says("falls by 5.0 with the fourth", -joint["union3"]["0.5"], "5.0"); says("it is 9.1", stars["galaxies"]["0.1"], "9.1")
+for words, sums, pick, beta, shown in (("by 8 to 52", light, min, "0.5", "8"), ("by 8 to 52", light, max, "0.5", "52"), ("by 4.5 to 9.4", joint, max, "0.1", "-4.5"), ("by 4.5 to 9.4", joint, min, "0.1", "-9.4"), ("by 2.9 to 9.4", light, max, "0.1", "-2.9"), ("by 2.9 to 9.4", light, min, "0.1", "-9.4")): says(words, pick(v[beta] for v in sums.values()), shown)
+gap = stars["growth_gap"]
+for words, pick, beta, shown in (("of 4 to 7 thousandths", min, "0.1", "4"), ("of 4 to 7 thousandths", max, "0.1", "7"), ("21 to 30 thousandths", min, "0.5", "21"), ("21 to 30 thousandths", max, "0.5", "30")): says(words, pick(v[beta] for v in gap.values()), shown, 1000)
+says("sum of squares of 10.3", n["ruler_fit"]["constant"][2], "10.3"); says("it is 8.8", stars["galaxies"]["0.5"], "8.8"); says("it is 9.1", n["ruler_fit"]["rising"][2], "9.1")
 if sys.argv[1:] == ["--table"]:
     print("| In the paper | Value | From |\n|---|---:|---|")
     for words, shown, where in rows:

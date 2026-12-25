@@ -31,7 +31,11 @@ $$
 3F\frac{dh}{dT}=1+\frac{3Fh}{2}\,s^{\mathsf T}\mathcal M\,s\ \ge\ 1 .\qquad\square
 $$
 
-**What was checked.** Lean checks the identity and the inequality. A second program solved the original nonlinear equations for 150 states with one to six fields: 56 were stable and all obeyed, 94 were unstable and 80 of them reduced the response.
+**What was checked.** Lean checks, for any number of fields, the step from the two differentiated equations of the vacuum to the identity and the inequality, and an example that shows that the condition $H^2>0$ is needed ([`StableVacuumResponse.lean`](../verification/lean/StableVacuumResponse.lean)). It doesn't check the equation of the disturbances, which computer algebra derived a second time for one field. A second program solved the original nonlinear equations for 150 states with one to six fields: 56 were stable and all obeyed, 94 were unstable and 80 of them reduced the response.
+
+**Why $h>0$ is needed.** Take $F=1$, $f=\phi/\mu$ and $W=24q^4\phi/\mu$, as Copeland, Ghataore, Niedermann and Padilla do ([arXiv:2111.11448](https://arxiv.org/abs/2111.11448)). The equation of the field gives $h=\pm q^2$ whatever $T$ is, so that $dh/dT=0$. The formula above gives $\mathcal M=-6hb^2$ with $b=8h/\mu$. This is positive, and the state stable, exactly where $h$ is negative. The theorem therefore ends at $h=0$, and on its own side the example confirms it.
+
+**What was known.** Niedermann and Padilla ([arXiv:1706.04778](https://arxiv.org/abs/1706.04778)) treat small disturbances of flat and of expanding space, with any exchange of fields that conserves probability, and find that the response to a constant energy can't be made to vanish. Their class is wider than ours in the kind of exchange. Ours follows the whole curved family of states and gives a bound.
 
 **What it doesn't say.** Fields that keep moving aren't covered, nor matter that falls in several metrics, nor laws that involve all of space and time. The comparison is made with the local value of $F$. A measured constant of Newton can contain a further force of the fields. Studies 61 and 79 give the details, and studies 69 to 72 and 80 to 96 examine the ways around it.
 
@@ -45,7 +49,21 @@ The full record of each idea, with the protocol and the corrections, is in [the 
 
 ## 5. The two computed universes
 
-**What is computed.** 256³ = 16,777,216 points move under Newton's gravity in an expanding box with a side of 240 megaparsecs divided by $h=0.69$, from redshift 49 to today. Gravity is calculated on a mesh of 512³ cells. Both universes have a matter fraction of 0.31, a baryon fraction of 0.048, $A_s=2.1\cdot10^{-9}$ and $n_s=0.965$, and the same random start. The starting unevenness is the linear spectrum of CAMB with displacements to second order. The dark density is $\rho_0$ in the one, and $\rho_0[1+\tfrac12(1-a^3)]$ in the other.
+**What is computed.** 256³ = 16,777,216 points move under Newton's gravity in an expanding box with a side of 240 megaparsecs divided by $h=0.69$, from redshift 49 to today. Gravity is calculated on a mesh of 512³ cells. Both universes have a matter fraction of 0.31, a baryon fraction of 0.048, $A_s=2.1\cdot10^{-9}$ and $n_s=0.965$, and the same random start. The starting unevenness is the linear spectrum of CAMB with displacements to second order. The dark density is $\rho_0$ in the one, and $\rho_0[1+\tfrac1{10}(1-a^3)]$ in the other.
+
+**Why one tenth.** The change of the sum of squares against a constant energy, with the 13 distances of galaxies and one collection of exploding stars at a time. A positive number means that the constant fits better. The amount of matter, the length of the ruler and the brightness of the stars are free.
+
+| Stars | $\beta=\tfrac1{10}$ | $\beta=\tfrac12$ | with the oldest light, $\tfrac1{10}$ | with the oldest light, $\tfrac12$ |
+|---|---:|---:|---:|---:|
+| none | −1.2 | −1.5 | +0.4 | +8.8 |
+| Pantheon+ | −4.5 | +29.9 | −2.9 | +52.5 |
+| DES, first evaluation | −9.4 | +5.7 | −9.4 | +26.3 |
+| DES, new evaluation | −6.1 | +23.7 | −4.8 | +50.3 |
+| Union3 | −5.5 | −5.0 | −4.3 | +8.3 |
+
+The two evaluations of DES use mostly the same stars. The [program](../verification/python/rising_energy_distances.py) calculates the first two columns in two ways that share no code. The value one tenth was fixed from these distances before the universe was computed.
+
+**Does the result depend on how it is computed?** We repeated both universes with 128³ points, with nearly twice the steps, with twice the mesh, and with three other random starts. The ratio of the two in the square of the clumping, between 0.1 and 1 $h$/Mpc, is 0.976. The steps change it by 0.0001, the mesh by 0.0009 and the starts by 0.0033 at most. The limit that we had set was 0.005.
 
 **What had to be true before we used it.** Three of the nine tests are made for each universe, two compare the clumping with HMcode, a formula that was fitted to much larger calculations of others, and one compares the two universes with each other.
 
@@ -59,6 +77,9 @@ TESTS
 
 ## 6. What we had to correct
 
+- Version 0.1.0 of this paper compared a changing energy with the distances of galaxies alone, for $\beta=\tfrac12$, and concluded that the distances of today decide nothing. An own study, with exploding stars, had already preferred a much smaller change, and the paper didn't mention it. With the stars, $\beta=\tfrac12$ is in conflict with two of four collections. The second universe has been computed again with $\beta=\tfrac1{10}$.
+- Version 0.1.0 said that the second universe is less clumped by 12 hundredths in the usual measure. In that measure it is 5 hundredths. The number 12 was the difference in the square, averaged over small scales. The program that compares the paper with its sources didn't notice, since the number agreed with its source, and only its name was wrong.
+- Version 0.1.0 stated the theorem of § 5 without the condition that the vacuum expands, which stood only in this supplement.
 - An earlier version of study 4 said that a vacuum which changes with the expansion fits the measurements of 2024 within about two standard errors. A sign in the program was wrong. With the right sign the fit is bad, and the model is disfavoured by that comparison. Its present density is free in any case.
 - The leftover of the law that balances energy over the whole history had been recorded in our census as finite but arbitrary. For ordinary matter it is neither. Study 98 corrects this.
 - Growth of structure in nonlocal gravity was at first counted among the failures. The registered verdict was that it can't be told from a constant. It is now in the group *by hand*.
@@ -69,7 +90,7 @@ TESTS
 
 A question was written down first, with its sources, the calculation, the control that must fail, and the rule by which the result would be judged. Then AI agents carried out the calculation and the proof, and a second program, which doesn't share code with the first, repeated the numbers. Each change of a rule was recorded with its date. The later studies follow this order throughout, the earlier ones only partly. The author chose the questions and the order of the work, and answers for the text.
 
-There are 357 files with 4062 statements in Lean that are marked as theorems. Most are small steps. A checked proof guarantees that the conclusion follows from the assumptions. It says nothing about whether nature obeys them.
+There are 358 files with more than 4000 statements in Lean that are marked as theorems. Most are small steps. A checked proof guarantees that the conclusion follows from the assumptions. It says nothing about whether nature obeys them.
 
 Nobody outside has repeated the work yet. Everything that is needed for it is public: the programs, the results, the proofs, and a list of the files of others with their addresses and digests.
 

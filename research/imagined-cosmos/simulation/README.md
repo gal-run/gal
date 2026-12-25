@@ -2,6 +2,8 @@
 
 Three and a half minutes, in 3840 × 2160 and 60 frames a second, about [On the Energy of Empty Space](../whitepaper/energy-of-empty-space.md). This folder makes the film from nothing: the two universes, their tests, the measurements, the music and every frame.
 
+**The film that is online belongs to version 0.1.0 of the paper.** Its second universe had a larger change, by one half, which the exploding stars speak against, and its clumping differs by 5 percent, not by the 12 that the film says. `gravity.py` and `facts.py` here belong to version 0.2.0. The words and the drawings follow with the new film.
+
 It can be watched at [gal.run/research/dark-energy](https://gal.run/research/dark-energy). The files, in 3840 × 2160, 1920 × 1080 and 1080 × 1350, are in the [release `dark-energy-v0.1.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.1.0).
 
 ```sh
@@ -23,7 +25,7 @@ A line at the lower edge of the picture says which.
 
 ## The universes
 
-`gravity.py` moves the points in an expanding box that is 1134 million light-years wide today, from redshift 49 to today, in 80 steps. Gravity is calculated on a mesh of 512³ cells. Both universes have the same matter and the same random start. In one, the dark energy is a constant. In the other it was stronger in the past, $\rho_0[1+\tfrac12(1-a^3)]$.
+`gravity.py` moves the points in an expanding box that is 1134 million light-years wide today, from redshift 49 to today, in 80 steps. Gravity is calculated on a mesh of 512³ cells. Both universes have the same matter and the same random start. In one, the dark energy is a constant. In the other it was stronger in the past, $\rho_0[1+\tfrac1{10}(1-a^3)]$. [Why a tenth, and the rule that was written before the run](../verification/SECOND-UNIVERSE.md).
 
 Nothing is drawn unless all nine tests pass:
 
@@ -33,11 +35,11 @@ Nothing is drawn unless all nine tests pass:
 | Constant: the same, from redshift 20 to today | 0.971 | 0.94 to 1.06 |
 | Constant: the box as a whole doesn't drift | 0.00001 | below 0.001 |
 | Stronger in the past: redshift 20 to 3 | 0.995 | 0.98 to 1.02 |
-| Stronger in the past: redshift 20 to today | 0.973 | 0.94 to 1.06 |
-| Stronger in the past: no drift | 0.00002 | below 0.001 |
+| Stronger in the past: redshift 20 to today | 0.971 | 0.94 to 1.06 |
+| Stronger in the past: no drift | 0.00001 | below 0.001 |
 | Constant: clumping today against HMcode, waves of k = 0.1 to 0.3 h/Mpc | 1.000 | 0.85 to 1.15 |
 | Constant: the same, k = 0.3 to 1.0 h/Mpc | 1.042 | 0.85 to 1.15 |
-| The two universes against each other, largest waves, simulation against linear theory | 1.005 | 0.98 to 1.02 |
+| The two universes against each other, largest waves, simulation against linear theory | 1.001 | 0.98 to 1.02 |
 
 HMcode is a formula fitted to much larger calculations of others. We also tried the tests on a small universe with gravity 10% too strong: six of the nine refused it. The same small universe with right gravity passed all nine.
 

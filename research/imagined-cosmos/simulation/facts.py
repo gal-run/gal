@@ -84,14 +84,14 @@ def ratios(q, kinds, om, beta, s):
 inverse = np.linalg.inv(cov)
 chi2 = lambda p, beta: (lambda d: d @ inverse @ d)(value - ratios(bz, kind, p[0], beta if beta is not None else p[2], p[1]))
 constant = minimize(chi2, [0.3, 29.7], args=(0.0,), method="Nelder-Mead", options=dict(xatol=1e-7, fatol=1e-9, maxiter=4000))
-rising = minimize(chi2, [0.3, 29.7], args=(0.5,), method="Nelder-Mead", options=dict(xatol=1e-7, fatol=1e-9, maxiter=4000))
+rising = minimize(chi2, [0.3, 29.7], args=(gravity.BETA["octic"],), method="Nelder-Mead", options=dict(xatol=1e-7, fatol=1e-9, maxiter=4000))
 base = ratios(bz, kind, *constant.x[:1], 0.0, constant.x[1])
 sigma = np.sqrt(np.diag(cov))
 out["ruler"] = np.column_stack([bz, value / base, sigma / base, [{"DM_over_rs": 0, "DH_over_rs": 1, "DV_over_rs": 2}[k] for k in kind]]).round(6).tolist()
 q = np.linspace(0.1, 2.5, 60)
 curves = []
 for i, k in enumerate(("DM_over_rs", "DH_over_rs")):
-    curves.append(np.column_stack([q, ratios(q, [k] * 60, rising.x[0], 0.5, rising.x[1]) / ratios(q, [k] * 60, constant.x[0], 0.0, constant.x[1])]).round(6).tolist())
+    curves.append(np.column_stack([q, ratios(q, [k] * 60, rising.x[0], gravity.BETA["octic"], rising.x[1]) / ratios(q, [k] * 60, constant.x[0], 0.0, constant.x[1])]).round(6).tolist())
 out["ruler_rising"] = curves
 out["ruler_fit"] = dict(constant=[*constant.x, constant.fun], rising=[*rising.x, rising.fun], points=len(bz))
 
@@ -122,8 +122,11 @@ out["clock"] = clock
 runs = {k: json.load(open(WORK / "full" / k / "run.json")) for k in gravity_beta}
 k = np.array(runs["constant"]["k"])
 c = np.array(runs["constant"]["modes"])
-some = (k > 0.1) & (k < 1.0) & (c > 0)
-out["clumping_today"] = float(np.average(np.array(runs["octic"]["power"])[some] / np.array(runs["constant"]["power"])[some], weights=c[some]))
+some = c > 0
+ball = 8 * k[some]                                  # the usual measure, sigma_8: how much the mass in balls of 8 Mpc/h differs from place to place
+window = 3 * (np.sin(ball) - ball * np.cos(ball)) / ball**3
+spread = {u: np.sqrt(np.trapezoid(np.array(r["power"])[some] * window**2 * k[some] ** 3, np.log(k[some]))) for u, r in runs.items()}
+out["clumping_today"] = float(spread["octic"] / spread["constant"])
 sun = om * 2.77536627e11 * gravity.BOX**3 / runs["constant"]["n"] ** 3 / (gravity.H0 / 100)
 out["points"] = dict(number=runs["constant"]["n"] ** 3, suns=float(sun), box_mly=float(gravity.BOX / (gravity.H0 / 100) * 3.26156), tests=json.load(open(WORK / "full/tests.json")))
 
@@ -145,14 +148,9 @@ for step in range(1, 3001):
         worlds.append([step * dt, *size.tolist()])
 out["worlds"] = np.array(worlds).round(6).tolist()
 
-# ---- how fast structure grows, from the paper: f D at redshift 2 against redshift 0.1 ----
-growth, forecast = json.load(open(RESULTS / "growth-response.json")), json.load(open(RESULTS / "survey-growth-forecast.json"))
-half = growth["variants"]["0.5"]
-from scipy.interpolate import CubicSpline
-
-known = np.array([[0.1, 1.0, 1.0, 1.0]] + [[z, plain["constant_mean_ratio"], octic, other] for z, plain, octic, other in zip(growth["targets"], forecast["variants"]["0.5"], half["octic_GR"], half["reference_with_response"])])
-fine = np.linspace(0.1, 2.0, 96)                    # percent above or below a constant with Einstein's gravity
-out["growth"] = np.column_stack([fine, *(CubicSpline(known[:, 0], 100 * (known[:, i] / known[:, 1] - 1))(fine) for i in (2, 3))]).round(5).tolist()
+# ---- how fast structure grows, from the paper: f D against its value at redshift 0.1, in percent above or below a constant ----
+curve = json.load(open(RESULTS / "rising-energy-distances.json"))["growth_curve"]
+out["growth"] = np.column_stack([curve["redshift"], curve["percent"]]).tolist()
 out["growth_error_today"] = 100 * json.load(open(RESULTS / "public-growth-precision.json"))["approximate_log_ratio_sd_at_zero_correlation"]
 json.dump(out, open(WORK / "numbers.json", "w"))
 json.dump({k: out[k] for k in ("star_counts", "ruler_fit", "clumping_today", "points", "number", "growth_error_today")}, open(WORK / "facts.json", "w"), indent=1, ensure_ascii=False)  # what the paper quotes

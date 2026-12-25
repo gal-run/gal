@@ -2,6 +2,8 @@
 
 Does any known theory say how much energy empty space has? We put the question to 48 ideas, our own among them. None gives the measured amount without being told it.
 
+**The film is older than the paper.** It belongs to version 0.1.0, and two things in it are wrong. The clumping of its two universes differs by 5 percent, not 12. And its second theory fits the distances of the galaxies, but not those of the exploding stars. A new film is in the making.
+
 ## What the paper says
 
 Empty space holds a little energy: about as much as three and a half hydrogen atoms in a cubic metre. It makes the universe expand faster and faster. The sky tells us the amount. The paper asks whether any theory can tell us, without being told first.
@@ -23,11 +25,11 @@ If space is made of quantum pieces and six of them act together, the universe sp
 
 ## What we proved
 
-Many proposals hope that a field settles down and hides the large energy. In a wide class of theories a vacuum that is stable and at rest can't do that. It answers to added energy at least as strongly as Einstein's theory says. The proof is checked by a machine.
+Many proposals hope that a field settles down and hides the large energy. In a wide class of theories an expanding vacuum that is stable and at rest can't do that. It answers to added energy at least as strongly as Einstein's theory says. A machine has checked the last step of the proof. Two earlier papers came close to it, and the paper names them.
 
 ## What could decide
 
-Distances can't. A constant energy and one that was a little stronger in the past both fit the 13 published distances. How fast structure grows could decide. The two differ there by about 2 percent, and two public surveys together reach 16 percent, if their errors are independent.
+Today's distances can't. A dark energy that was half as strong again in the past fits the galaxies, but not the exploding stars. One that was a tenth stronger fits them all. So does a constant, a little less well. How fast structure grows could decide. The two differ there by about half a percent, and two public surveys together reach 16 percent, if their errors are independent.
 
 ## The prediction
 
@@ -35,10 +37,17 @@ Registered on 17 November 2026: with 60 percent, Euclid's first result agrees wi
 
 ## What to know before you rely on it
 
-This is version 0.1.0. AI agents did the calculations, wrote the proofs and searched the literature. No physicist outside our company has checked the paper. If you find a mistake, [tell us](../../../CONTRIBUTING.md).
+This is version 0.2.0. It corrects four errors of version 0.1.0:
+
+- The second computed universe was in conflict with the exploding stars. We had compared it with the galaxies only. The new one has a smaller change.
+- That universe was less clumped by 5 percent, not by 12. The 12 was another quantity under a wrong name.
+- What we proved holds only for a vacuum that expands. There is a published exception for one that doesn't.
+- Two earlier papers that came close to the proof weren't named.
+
+AI agents did the calculations, wrote the proofs and searched the literature. No physicist outside our company has checked the paper. If you find a mistake, [tell us](../../../CONTRIBUTING.md).
 
 ## Everything behind it
 
 - [The paper](energy-of-empty-space.md), and [the PDF](energy-of-empty-space.pdf) with the supplement, the earlier article and all 108 studies.
-- [The film's programs](../simulation/README.md). The film is also there in 3840 × 2160: [release `dark-energy-v0.1.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.1.0).
+- [The film's programs](../simulation/README.md). The film of version 0.1.0 is also there in 3840 × 2160: [release `dark-energy-v0.1.0`](https://github.com/gal-run/gal/releases/tag/dark-energy-v0.1.0).
 - [What was held back before, and where each file is now](../README.md#the-paper).

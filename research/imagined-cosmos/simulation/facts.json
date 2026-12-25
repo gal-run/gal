@@ -12,13 +12,13 @@
    10.28327915739265
   ],
   "rising": [
-   0.3267381928836084,
-   31.57270490022279,
-   8.784144647694864
+   0.3031787418596573,
+   29.958616885695655,
+   9.074828924653673
   ],
   "points": 13
  },
- "clumping_today": 0.8821680102016779,
+ "clumping_today": 0.9890676227334185,
  "points": {
   "number": 16777216,
   "suns": 102741697802.99976,
@@ -47,21 +47,21 @@
    },
    {
     "test": "octic: the largest waves grow from redshift 20 to 3 as linear theory says (ratio)",
-    "value": 0.99503,
+    "value": 0.99501,
     "low": 0.98,
     "high": 1.02,
     "ok": true
    },
    {
     "test": "octic: the largest waves grow from redshift 20 to today as linear theory says (ratio)",
-    "value": 0.97297,
+    "value": 0.97129,
     "low": 0.94,
     "high": 1.06,
     "ok": true
    },
    {
     "test": "octic: no drift of the whole box (mean speed / typical speed)",
-    "value": 2e-05,
+    "value": 1e-05,
     "low": 0,
     "high": 0.001,
     "ok": true
@@ -82,7 +82,7 @@
    },
    {
     "test": "octic against constant: power of the largest waves today, simulation / linear theory",
-    "value": 1.00531,
+    "value": 1.00115,
     "low": 0.98,
     "high": 1.02,
     "ok": true
