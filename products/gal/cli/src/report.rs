@@ -20,7 +20,7 @@ use crate::walk::Walked;
 use crate::watch;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::{BTreeMap, BTreeSet, HashSet};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
 
@@ -171,7 +171,7 @@ const MOST_LINKS: usize = 40;
 /// The files that `build` may open, without what it doesn't: whoever has only these, and the names and sizes of all others, gets the same report. A file can pull
 /// in another one, so who fetches them asks again until nothing is new.
 pub fn needs(root: &Path, files: &[Walked]) -> BTreeSet<String> {
-    let folder = Folder { root, files };
+    let folder = Folder::new(root, files);
     let settings = agent::Agent::ALL.into_iter().flat_map(|a| [a.files().0, a.files().1]).chain([".claude/settings.local.json", servers::FILE]);
     let known = portable::found(files).into_iter().flat_map(|f| f.files).chain(settings.map(String::from)).chain(files.iter().map(|f| f.path.clone()).filter(|p| p.starts_with(".agents/")));
     // Of a skill only its first page is read.
@@ -181,7 +181,7 @@ pub fn needs(root: &Path, files: &[Walked]) -> BTreeSet<String> {
         let pulled = step.iter().flat_map(|file| imports(&folder.text(file).unwrap_or_default()).into_iter().filter_map(|p| inside(&beside(file, &p))).collect::<Vec<_>>());
         step = pulled.filter(|p| folder.has(p)).collect::<BTreeSet<_>>().into_iter().filter(|p| out.insert(p.clone())).collect();
     }
-    out.retain(|p| files.iter().any(|f| f.path == *p && f.bytes <= MOST));
+    out.retain(|p| folder.sizes.get(p.as_str()).is_some_and(|bytes| *bytes <= MOST));
     out
 }
 
@@ -189,16 +189,22 @@ pub fn needs(root: &Path, files: &[Walked]) -> BTreeSet<String> {
 struct Folder<'a> {
     root: &'a Path,
     files: &'a [Walked],
+    /// The size of each, by its path.
+    sizes: HashMap<&'a str, u64>,
 }
 
-impl Folder<'_> {
+impl<'a> Folder<'a> {
+    fn new(root: &'a Path, files: &'a [Walked]) -> Self {
+        Self { root, files, sizes: files.iter().map(|f| (f.path.as_str(), f.bytes)).collect() }
+    }
+
     fn has(&self, path: &str) -> bool {
-        self.files.iter().any(|f| f.path == path)
+        self.sizes.contains_key(path)
     }
 
     /// A file's text. A very large one is no configuration, and isn't opened.
     fn text(&self, path: &str) -> Option<String> {
-        self.files.iter().find(|f| f.path == path && f.bytes <= MOST)?;
+        self.sizes.get(path).filter(|bytes| **bytes <= MOST)?;
         fs::read_to_string(self.root.join(path)).ok()
     }
 
@@ -291,24 +297,27 @@ fn leads(top: &Path, path: &str) -> Option<String> {
     Some(at.join("/"))
 }
 
-/// Does `from` bring the text of `to` with it: as a link, or with a line that pulls it in, over at most five files as Claude Code does? Goes from step to
-/// step, so that each file is opened once however many others pull it in.
-fn brings(folder: &Folder, from: &str, to: &str) -> bool {
+/// `from`, and every file that comes with it because a line pulls it in, over at most five files as Claude Code does. Goes from step to step, so that each file
+/// is opened once however many others pull it in.
+fn with_all(folder: &Folder, from: &str) -> Vec<String> {
     let mut seen = HashSet::from([from.to_string()]);
-    let mut step = vec![from.to_string()];
+    let (mut all, mut step) = (Vec::new(), vec![from.to_string()]);
     for _ in 0..5 {
         let mut next = Vec::new();
         for file in &step {
             let pulled = imports(&folder.text(file).unwrap_or_default());
             next.extend(pulled.iter().filter(|p| !p.starts_with(['~', '/'])).filter_map(|p| inside(&beside(file, p))).filter(|p| seen.insert(p.clone())));
         }
-        if next.iter().any(|p| p == to || folder.same(p, to)) {
-            return true;
-        }
-        next.retain(|p| folder.has(p));
+        all.append(&mut step);
         step = next;
     }
-    folder.same(from, to)
+    all.append(&mut step);
+    all
+}
+
+/// Does `from` bring the text of `to` with it, as a link or with a line that pulls it in?
+fn brings(folder: &Folder, from: &str, to: &str) -> bool {
+    with_all(folder, from).iter().any(|path| path == to || folder.same(path, to))
 }
 
 /// Does the first file say everything that the second says, apart from their own names and the spaces? Then nobody misses the second.
@@ -372,14 +381,19 @@ fn above(root: &Path) -> Vec<&'static str> {
     root.ancestors().skip(1).flat_map(|folder| STOPPERS.into_iter().filter(move |name| !own(folder, name) && folder.join(name).is_file())).collect()
 }
 
+/// Does the text name this file, and not one in another folder whose path ends the same way?
+fn names(text: &str, path: &str) -> bool {
+    text.match_indices(path).any(|(at, _)| !text[..at].trim_end_matches(['.', '/']).ends_with(|c: char| c.is_alphanumeric() || "_-".contains(c)))
+}
+
 /// What Claude Code does with an AGENTS.md that has none of the stoppers beside it.
 fn from_the_top(folder: &Folder, path: &str) -> Cell {
     let top: Vec<&str> = STOPPERS.into_iter().filter(|name| folder.has(name)).collect();
     if top.iter().any(|name| brings(folder, name, path) || holds(folder, name, path)) {
         return cell(Answer::Yes, None);
     }
-    if let Some(name) = top.iter().find(|name| folder.text(name).is_some_and(|text| text.contains(path))) {
-        return named(name, path);
+    if let Some(name) = top.iter().flat_map(|name| with_all(folder, name)).find(|name| folder.text(name).is_some_and(|text| names(&text, path))) {
+        return named(&name, path);
     }
     match (top.first(), above(folder.root).first()) {
         (Some(name), _) => cell(Answer::No, format!("the {name} at the top stops it")),
@@ -505,7 +519,7 @@ fn and(names: &[&str]) -> String {
 pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], path: Option<&std::ffi::OsStr>) -> Report {
     // What gal apply wrote is no text of a person, and has its own row.
     let files = &apply::without_ours(root, files)[..];
-    let folder = Folder { root, files };
+    let folder = Folder::new(root, files);
     let mut mine = yours(files, path, asked);
     let agents_found = !mine.is_empty();
     if !agents_found {
@@ -654,11 +668,14 @@ fn pull_in(folder: &Folder, folders: &[&str]) -> String {
     }
 }
 
-/// The folder of each AGENTS.md that Claude Code doesn't get, and why.
+/// What lies in one of these is written for another project, or is a part of something else.
+const FOR_OTHERS: [&str; 6] = ["template", "templates", "skills", "vendor", "third_party", "fixtures"];
+
+/// The folder of each AGENTS.md that Claude Code should get and doesn't, and why.
 fn lost<'a>(folder: &Folder, rows: &'a [(portable::Found, Row)]) -> BTreeMap<&'a str, String> {
     let mut lost = BTreeMap::new();
     for (found, _) in rows.iter().filter(|(found, _)| found.family == "AGENTS.md") {
-        for path in &found.files {
+        for path in found.files.iter().filter(|path| !path.split('/').any(|part| FOR_OTHERS.contains(&part))) {
             let Cell { answer, why } = arrives(folder, CLAUDE, found, path);
             if answer == Answer::No {
                 lost.insert(path.trim_end_matches("AGENTS.md").trim_end_matches('/'), why.unwrap_or_default());
@@ -703,7 +720,7 @@ fn missing(folder: &Folder, rows: &[(portable::Found, Row)], agents: &[Agent], f
         }
         if claude && !below.is_empty() {
             let which = if let [one] = below[..] { format!("{one}/AGENTS.md") } else { format!("AGENTS.md in {} folders", below.len()) };
-            fixes.push(run(format!("{name} doesn't read {which}."), pull_in(folder, &below)));
+            fixes.push(run(format!("{name} doesn't read {which} by itself."), pull_in(folder, &below)));
         }
         for (from, to, link) in [(".claude/skills/", ".agents/skills", "mkdir -p .agents && ln -s ../.claude/skills .agents/skills"), (".agents/skills/", ".claude/skills", "mkdir -p .claude && ln -s ../.agents/skills .claude/skills")] {
             if row(from).is_some_and(|r| answer(r, agent) == Answer::No) {

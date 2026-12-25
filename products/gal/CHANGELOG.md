@@ -10,7 +10,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Fixed
 
-- **`gal scan` says what happens to an `AGENTS.md` in a subfolder.** With a `CLAUDE.md` at the top of the project, Claude Code never reads it, and the scan said *yes*. Now it says *no* and gives you the command that repairs it. Codex reads it only when you start it in that folder: the scan said *yes* there too, and now says *partly*. In a pipeline with `gal scan --check` this can be a new thing to fix.
+- **`gal scan` says what happens to an `AGENTS.md` in a subfolder.** With a `CLAUDE.md` at the top of the project, Claude Code doesn't load it, and the scan said *yes*. Now it says *no* and gives you the command that repairs it, or *partly* if a file at the top names it, because then the model can open it. Codex reads it only when you start it in that folder: the scan said *yes* there too, and now says *partly*. In a pipeline with `gal scan --check` this can be a new thing to fix.
 - **A large project hides nothing from `gal scan`.** It stopped after 5,000 files, in the order of their names. So an installed Python in `.venv` came first and could hide your `AGENTS.md`, and the scan said that nothing was written for an agent. Now it looks at up to 50,000 files, those at the top first, and leaves out an installed Python and caches.
 - **The command that adds `@AGENTS.md` to your `CLAUDE.md` works for every file.** If the last line had no end, the command glued it to that line, where it does nothing, and the scan then said that there was nothing to fix. Whoever has it there is told now.
 - **An address under the documentation that doesn't exist says so.** The web app answered with an error of the server.

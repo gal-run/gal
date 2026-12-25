@@ -330,7 +330,7 @@ fn an_agents_md_in_a_subfolder_is_answered_as_the_agents_do() {
     };
     let claude = |files: &[(&str, &str)]| scan(files, "claude");
     let (top, sub) = (("AGENTS.md", "Run the tests.\n"), ("web/AGENTS.md", "Use yarn.\n"));
-    let add = "Claude Code doesn't read web/AGENTS.md.\n    echo '@AGENTS.md' >> web/CLAUDE.md\n";
+    let add = "Claude Code doesn't read web/AGENTS.md by itself.\n    echo '@AGENTS.md' >> web/CLAUDE.md\n";
     // Claude Code reads it when it opens a file there, as long as no file of its own lies at the top.
     for files in [vec![top, sub], vec![sub], vec![top, sub, ("web/CLAUDE.md", "@AGENTS.md\n")], vec![("web/CLAUDE.md", "Mine.\n"), ("web/api/AGENTS.md", "x\n")]] {
         assert!(claude(&files).ends_with("Nothing to fix.\n"), "{files:?}: {}", claude(&files));
@@ -344,9 +344,16 @@ fn an_agents_md_in_a_subfolder_is_answered_as_the_agents_do() {
     assert!(claude(&[("CLAUDE.md", "@AGENTS.md\n@web/AGENTS.md\n"), top, sub]).ends_with("Nothing to fix.\n"));
     let named = claude(&[("CLAUDE.md", "In web, follow web/AGENTS.md.\n"), sub]);
     assert!(named.contains("Claude Code, web/AGENTS.md: CLAUDE.md names it, so the model decides whether to open it. The line @web/AGENTS.md always brings it\n"), "{named}");
+    let list = claude(&[("CLAUDE.md", "@AGENTS.md\n"), ("AGENTS.md", "- [the site](web/AGENTS.md)\n"), sub]);
+    assert!(list.contains("Claude Code, AGENTS.md: AGENTS.md names it, so the model decides") && list.ends_with("Nothing to fix.\n"), "{list}");
+    let other = claude(&[("CLAUDE.md", "In apps/web, follow apps/web/AGENTS.md.\n"), sub]);
+    assert!(other.contains(add), "another file has the same end: {other}");
+    // What is written for another project, or is a part of a skill, isn't missed here.
+    let others = [("templates/AGENTS.md", "x\n"), (".claude/skills/deploy/AGENTS.md", "x\n"), (".claude/skills/deploy/SKILL.md", "---\nname: deploy\ndescription: x\n---\n")];
+    assert!(claude(&[&[("CLAUDE.md", "Mine.\n")][..], &others].concat()).ends_with("Nothing to fix.\n"));
     // One command for all of them, also beside a CLAUDE.md that is there already, and with a name that a shell would read as something else.
     let many = claude(&[("CLAUDE.md", "Mine.\n"), sub, ("web/CLAUDE.md", "Mine.\n"), ("api/AGENTS.md", "x\n"), ("my app/AGENTS.md", "x\n"), ("$(x)/AGENTS.md", "x\n")]);
-    assert!(many.contains("Claude Code doesn't read AGENTS.md in 4 folders.\n    for d in '$(x)' api 'my app' web; do echo '@AGENTS.md' >> \"$d/CLAUDE.md\"; done\n"), "{many}");
+    assert!(many.contains("Claude Code doesn't read AGENTS.md in 4 folders by itself.\n    for d in '$(x)' api 'my app' web; do echo '@AGENTS.md' >> \"$d/CLAUDE.md\"; done\n"), "{many}");
     // Codex reads what lies between the project's top and the folder where it starts.
     let codex = scan(&[top, sub], "codex");
     assert!(codex.contains("Codex, AGENTS.md: one in a subfolder arrives only when you start it there\n") && codex.ends_with("Nothing to fix.\n"), "{codex}");
