@@ -81,6 +81,7 @@ or paste it into a plain-text mail ([sending-a-patch.md](sending-a-patch.md)).
 
 ## 7. Wait, read the archive, answer
 
-Your series will appear in the public archive once a maintainer has released it, with replies under it. If it is asked to change, edit,
+Your series will appear in the public archive once a maintainer has released it, with where it stands and the replies under it. Follow
+https://patches.gal.run/feed.atom in a feed reader to hear of an answer. If it is asked to change, edit,
 commit again (`git commit --amend -s` or a new commit), and send `-v2` as a reply to your first message. If it is accepted, you will see
 your commit in the repository, with your name on it and a `Link:` to the thread.

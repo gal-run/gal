@@ -4,7 +4,7 @@
   python3 -I scripts/intake_store.py ROOT receive          one message on standard input; held, or dropped with a reason
   python3 -I scripts/intake_store.py ROOT held             what waits for a maintainer, with what check_patch.py finds in each patch
   python3 -I scripts/intake_store.py ROOT release MSGID --by NAME [--maintainers FILE]
-  python3 -I scripts/intake_store.py ROOT reply PARENT-MSGID NEW-MSGID --by NAME < text
+  python3 -I scripts/intake_store.py ROOT reply PARENT-MSGID NEW-MSGID --by NAME [--state STATE] < text
   python3 -I scripts/intake_store.py ROOT take-down MSGID --by NAME --reason TEXT
   python3 -I scripts/intake_store.py ROOT list             what the public list carries, oldest first
 
@@ -17,6 +17,8 @@ and only after a maintainer releases it: it is what a read-only mirror carries. 
   * nothing is ever removed from the list: a take-down adds a message, and the history keeps the original until the repository is
     rewritten, which is a decision for the founder (post_keeps_every_message);
   * only a registered maintainer, never an agent, releases or replies (an_agent_never_signs); no trailer is added to any message;
+  * only a maintainer's own message says where a series stands (`X-State`): `normalise` writes a sender's mail with a fixed set of
+    headers, so no sender can set it;
   * nothing is sent: this makes no network call and no mail.
 
 Limits (a flood is dropped, counted and never held): per sender per hour, per day, and the size of the held queue. The store trusts
@@ -44,6 +46,7 @@ import intake_message as im  # noqa: E402
 
 LIMITS = {"per_sender_hour": 20, "per_day": 500, "held": 2000}
 GIT_ENV = {"GIT_CONFIG_NOSYSTEM": "1", "GIT_CONFIG_GLOBAL": os.devnull, "GIT_TERMINAL_PROMPT": "0"}
+STATE = re.compile(r"(?:answered|changes|declined|withdrawn|accepted [0-9a-f]{40})\Z")   # `accepted` names the commit that is in main
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS messages (msgid TEXT PRIMARY KEY, sender TEXT, subject TEXT, kind TEXT, flags TEXT, state TEXT,
   received INTEGER, held_commit TEXT, list_commit TEXT, decided_by TEXT, decided_at INTEGER, rewrite_needed INTEGER DEFAULT 0);
@@ -145,10 +148,10 @@ class Store:
     def _publish(self, msg: bytes, msgid: str, now: int) -> str:
         return _commit(self.list, msg, msgid, now)
 
-    def _post_as(self, by: str, msgid: str, subject: str, parent: str, text: str, now: int) -> None:
+    def _post_as(self, by: str, msgid: str, subject: str, parent: str, text: str, now: int, state: str) -> None:
         """Publish a message a maintainer wrote, answering `parent`, and record it as released. The caller holds the lock."""
         d = im.Decision(True, [], msgid, self.maintainers[by].lower(), f"{by} <{self.maintainers[by]}>", subject, parent, parent, "", text, "reply")
-        commit = self._publish(im.normalise(d, iso(now)), msgid, now)
+        commit = self._publish(im.normalise(d, iso(now), X_State=state), msgid, now)
         self.db.execute("INSERT INTO messages (msgid, sender, subject, kind, flags, state, received, list_commit, decided_by, decided_at) "
                         "VALUES (?,?,?,'reply','','released',?,?,?,?)", (msgid, d.sender, subject, now, commit, by, now))
 
@@ -174,10 +177,12 @@ class Store:
             self.db.commit()
             return Outcome("released")
 
-    def reply(self, parent: str, msgid: str, text: str, by: str, now: int) -> Outcome:
-        """A maintainer answers a message that is on the public list; the answer is published at once."""
+    def reply(self, parent: str, msgid: str, text: str, by: str, now: int, state: str = "answered") -> Outcome:
+        """A maintainer answers a message that is on the public list; the answer is published at once, with where the series now stands."""
         if by not in self.maintainers:
             return Outcome("refused", "not-a-maintainer")
+        if not STATE.match(state):
+            return Outcome("refused", "unknown-state")
         with self._locked():
             row = self._row(parent)
             if row is None or row["state"] not in ("released", "taken-down"):
@@ -187,7 +192,7 @@ class Store:
             if not text.strip() or im.has_hidden(text):
                 return Outcome("refused", "empty-or-hidden-text")
             subject = row["subject"] if row["subject"].lower().startswith("re:") else "Re: " + row["subject"]
-            self._post_as(by, msgid, subject, parent, text, now)
+            self._post_as(by, msgid, subject, parent, text, now, state)
             self.db.commit()
             return Outcome("replied")
 
@@ -200,7 +205,7 @@ class Store:
             if row is None or row["state"] != "released":
                 return Outcome("refused", "not-released")
             tomb = f"<takedown.{hashlib.sha256(msgid.encode()).hexdigest()[:16]}@gal.run>"
-            self._post_as(by, tomb, "Removed: " + row["subject"], msgid, f"A maintainer removed this message: {' '.join(reason.split())}\n", now)
+            self._post_as(by, tomb, "Removed: " + row["subject"], msgid, f"A maintainer removed this message: {' '.join(reason.split())}\n", now, "removed")
             self.db.execute("UPDATE messages SET state='taken-down', rewrite_needed=1, decided_by=?, decided_at=? WHERE msgid=?", (by, now, msgid))
             self.db.commit()
             return Outcome("taken-down", "original stays in history until the repository is rewritten")
@@ -265,6 +270,7 @@ def main(argv: list[str]) -> int:
     ap.add_argument("ids", nargs="*")
     ap.add_argument("--by", default="")
     ap.add_argument("--reason", default="")
+    ap.add_argument("--state", default="answered")
     ap.add_argument("--maintainers", default=gm.DEFAULT)
     a = ap.parse_args(argv)
     store = Store(a.root, maintainers_from(a.maintainers))
@@ -284,7 +290,7 @@ def main(argv: list[str]) -> int:
     elif a.action == "release" and len(a.ids) == 1:
         out = store.release(a.ids[0], a.by, now)
     elif a.action == "reply" and len(a.ids) == 2:
-        out = store.reply(a.ids[0], a.ids[1], sys.stdin.read(), a.by, now)
+        out = store.reply(a.ids[0], a.ids[1], sys.stdin.read(), a.by, now, a.state)
     elif a.action == "take-down" and len(a.ids) == 1 and a.reason:
         out = store.take_down(a.ids[0], a.by, a.reason, now)
     else:

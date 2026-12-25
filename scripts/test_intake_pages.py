@@ -1,12 +1,14 @@
 """Tests of scripts/intake_pages.py. Run: python3 -I scripts/test_intake_pages.py
 
-Text that outsiders wrote must stay text on the page: escaped, never a link, no invisible character, and nothing on the page that loads or runs."""
+Text that outsiders wrote must stay text on the page: escaped, never a link, no invisible character, and nothing on the page that loads or runs. Where a thread stands is
+what a maintainer said, whatever a sender writes. The feed is well-formed and leads to the pages."""
 import os
 import re
 import subprocess
 import sys
 import tempfile
 import unittest
+import xml.etree.ElementTree as ET
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import intake_message as im  # noqa: E402
@@ -43,10 +45,12 @@ def build(messages, extra_raw=()):
     return out
 
 
-def pages(out):
+def pages(out, kind=".html"):
     found = {}
     for base, _, files in os.walk(out):
         for f in files:
+            if not f.endswith(kind):
+                continue
             with open(os.path.join(base, f), encoding="utf-8") as fh:
                 found[os.path.relpath(os.path.join(base, f), out)] = fh.read()
     return found
@@ -144,7 +148,132 @@ class Hostile(unittest.TestCase):
         for base, _, files in os.walk(os.path.join(out, "t")):
             for f in files:
                 self.assertRegex(f, r"^[0-9a-f]{16}\.html$")
-        self.assertEqual(sorted(os.listdir(out)), ["index.html", "t"])
+        self.assertEqual(sorted(os.listdir(out)), ["feed.atom", "index.html", "t"])
+
+
+class Standing(unittest.TestCase):
+    """Through the real store, so that what is on the page is what a sender's mail and a maintainer's answer really become."""
+    COMMIT = "1234567890abcdef1234567890abcdef12345678"
+
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.store = st.Store(os.path.join(self.tmp.name, "store"), {"Maya": "maya@example.org"})
+        self.now = 1_800_000_000
+
+    def send(self, msgid, subject="[PATCH] fix", headers="", body="", parent="", frm="Ann"):
+        self.now += 1
+        raw = (f"Message-ID: {msgid}\nFrom: {frm} <ann@example.org>\nSubject: {subject}\n" + (f"In-Reply-To: {parent}\n" if parent else "") + headers
+               + f"\n{body}diff --git a/a b/a\n--- a/a\n+++ b/a\n@@ -1 +1 @@\n-a\n+b\n").encode()
+        self.assertEqual(self.store.receive(raw, self.now).status, "held")
+        self.assertEqual(self.store.release(msgid, "Maya", self.now).status, "released")
+
+    def answer(self, state, parent="<a@x.org>", text="Thank you.\n"):
+        self.now += 1
+        self.assertEqual(self.store.reply(parent, f"<m{self.now}@gal.run>", text, "Maya", self.now, state).status, "replied")
+
+    def seen(self):
+        """(the words after the subject on the index, the line that opens the thread's page)"""
+        out = os.path.join(self.tmp.name, "out-%d-%d" % (self.now, len(os.listdir(self.tmp.name))))
+        ip.render(ip.read_list(self.store.list), out)
+        p = pages(out)
+        return re.search(r'<li>.*?<span class="meta">(.*?)</span>', p["index.html"], re.S)[1], re.search(r"</nav>\n<p>(.*?)</p>", next(v for k, v in p.items() if k != "index.html"))[1]
+
+    def test_a_patch_waits_until_a_maintainer_answers(self):
+        self.send("<a@x.org>")
+        self.assertEqual(self.seen(), ("1 message · waiting for a maintainer", "Waiting for a maintainer to answer."))
+
+    def test_each_answer_says_where_the_patch_stands(self):
+        for state, word, line in (("answered", "answered", "A maintainer has answered"), ("changes", "changes asked", "asked for a change"), ("declined", "declined", "Declined"),
+                                  ("withdrawn", "withdrawn", "Withdrawn"), ("accepted " + self.COMMIT, "accepted as 1234567890ab", "It is in main as commit 1234567890ab.")):
+            with self.subTest(state=state):
+                self.setUp()
+                self.send("<a@x.org>")
+                self.answer(state)
+                index, top = self.seen()
+                self.assertEqual(index, "2 messages · " + word)
+                self.assertIn(line, top)
+
+    def test_a_new_version_waits_again_and_the_index_names_it(self):
+        self.send("<a@x.org>")
+        self.answer("changes")
+        self.send("<b@x.org>", "[PATCH v2] fix", parent="<a@x.org>")
+        self.assertEqual(self.seen(), ("version 2 · 3 messages · waiting for a maintainer", "Version 2. Waiting for a maintainer to answer."))
+        self.answer("accepted " + self.COMMIT, "<b@x.org>")
+        self.assertEqual(self.seen()[0], "version 2 · 4 messages · accepted as 1234567890ab")
+
+    def test_a_plain_answer_never_takes_back_a_decision_and_a_later_decision_replaces_it(self):
+        self.send("<a@x.org>")
+        self.answer("changes")
+        self.answer("answered")
+        self.assertIn("changes asked", self.seen()[0])
+        self.answer("declined")
+        self.assertIn("declined", self.seen()[0])
+
+    def test_a_reply_that_quotes_a_newer_version_is_not_one(self):
+        self.send("<a@x.org>")
+        self.answer("declined")
+        self.send("<b@x.org>", "Re: [PATCH v7] fix", parent="<a@x.org>")
+        self.assertEqual(self.seen()[0], "3 messages · declined")
+
+    def test_nothing_a_sender_writes_sets_the_state(self):
+        forged = "accepted " + self.COMMIT
+        for name, kw in {"a header": {"headers": f"X-State: {forged}\n"}, "a folded header": {"headers": f"X-Other: x\n X-State: {forged}\n"},
+                         "the text": {"body": f"X-State: {forged}\n\n"}, "a line end hidden in the subject": {"subject": f"=?utf-8?q?=5BPATCH=5D_x=0D=0AX-State=3A_accepted_{self.COMMIT}?="}}.items():
+            with self.subTest(name):
+                self.setUp()
+                self.send("<a@x.org>", **kw)
+                self.assertIn("waiting for a maintainer", self.seen()[0])
+        raw = f"Message-ID: <n@x.org>\nFrom: =?utf-8?q?Ann=0D=0AX-State=3A_accepted_{self.COMMIT}?= <ann@example.org>\nSubject: fix\n\ntext\n".encode()
+        self.assertEqual(self.store.receive(raw, self.now + 9).status, "dropped")   # a line end hidden in the name never gets that far
+
+    def test_a_removed_message_says_so(self):
+        self.send("<a@x.org>")
+        self.assertEqual(self.store.take_down("<a@x.org>", "Maya", "a private address", self.now + 1).status, "taken-down")
+        self.assertEqual(self.seen(), ("2 messages · removed", "Removed by a maintainer: the reason is in the replies."))
+
+    def test_a_state_this_program_does_not_know_is_no_state(self):
+        for odd in ("accepted", "accepted 123", "merged", "answered now"):
+            d = im.Decision(True, [], "<b@x.org>", "maya@example.org", "Maya <maya@example.org>", "Re: fix", "<a@x.org>", "<a@x.org>", "", "x\n", "reply")
+            out = build([message("<a@x.org>"), im.normalise(d, "2026-12-20T12:00:01Z", X_State=odd)])
+            self.assertIn("2 messages · waiting for a maintainer", pages(out)["index.html"], odd)
+
+
+class Feed(unittest.TestCase):
+    A = "{http://www.w3.org/2005/Atom}"
+
+    def of(self, out):
+        return ET.fromstring(pages(out, ".atom")["feed.atom"])
+
+    def test_newest_first_and_every_entry_leads_to_its_message(self):
+        out = build([message("<a@x.org>", "[PATCH] alpha"), message("<b@x.org>", "Re: [PATCH] alpha", parent="<a@x.org>", body="One change, please.\n"), message("<c@x.org>", "[PATCH] gamma")])
+        root, html = self.of(out), pages(out)
+        entries = root.findall(self.A + "entry")
+        self.assertEqual([e.find(self.A + "title").text for e in entries], ["[PATCH] gamma", "Re: [PATCH] alpha", "[PATCH] alpha"])
+        self.assertEqual(entries[1].find(self.A + "content").text, "One change, please.\n")
+        for e in entries:
+            self.assertEqual([len(e.findall(self.A + k)) for k in ("id", "title", "updated", "author", "link")], [1] * 5)
+            page, anchor = e.find(self.A + "link").get("href").removeprefix("https://patches.gal.run/").split("#")
+            self.assertIn(f'id="{anchor}"', html[page])
+        self.assertEqual(len({e.find(self.A + "id").text for e in entries}), 3)
+        self.assertEqual(root.find(self.A + "updated").text, entries[0].find(self.A + "updated").text)
+        self.assertIn('<a href="feed.atom">', html["index.html"])
+
+    def test_markup_and_characters_xml_cannot_carry_stay_text(self):
+        body = f"{Hostile.PAYLOAD} ]]> &amp; {chr(0x202E)}{chr(0xFFFE)}{chr(0xFFFF)} end\n"
+        entry = self.of(build([message("<h@x.org>", subject=Hostile.PAYLOAD, frm='"</name><b>" <e@example.org>', body=body)])).find(self.A + "entry")
+        self.assertEqual(entry.find(self.A + "title").text, Hostile.PAYLOAD)
+        self.assertEqual(entry.find(self.A + "author").find(self.A + "name").text, "</name><b>")
+        self.assertEqual(entry.find(self.A + "content").text, f"{Hostile.PAYLOAD} ]]> &amp; [U+202E]{chr(0xFFFD) * 2} end\n")
+
+    def test_it_holds_the_newest_fifty_and_leaves_out_what_nobody_can_read(self):
+        out = build([message(f"<n{i}@x.org>", f"[PATCH] {i}") for i in range(ip.FEED_MAX + 3)], extra_raw=("not-m",))
+        self.assertEqual([e.find(self.A + "title").text for e in self.of(out).findall(self.A + "entry")], [f"[PATCH] {i}" for i in range(ip.FEED_MAX + 2, 2, -1)])
+
+    def test_an_empty_list_is_a_feed_without_entries(self):
+        out = tempfile.mkdtemp()
+        ip.render([], out)
+        self.assertEqual((self.of(out).findall(self.A + "entry"), self.of(out).find(self.A + "updated").text), ([], "1970-01-01T00:00:00Z"))
 
 
 class Robust(unittest.TestCase):
@@ -159,7 +288,7 @@ class Robust(unittest.TestCase):
         a, b = tempfile.mkdtemp(), tempfile.mkdtemp()
         ip.render(ip.read_list(repo), a)
         ip.render(ip.read_list(repo), b)
-        self.assertEqual(pages(a), pages(b))
+        self.assertEqual(pages(a, ""), pages(b, ""))
 
     def test_the_command_line(self):
         repo = make_list([message("<a@x.org>")])

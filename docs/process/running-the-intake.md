@@ -12,8 +12,8 @@ What happens to a patch between an outsider's mail and the public list. If you a
 3. A released message goes to the public list (`list.git`) as a normalised plain-text copy: the same words in UTF-8 under a fixed set of
    headers (`Message-ID`, `From`, `Date`, `Subject`, `In-Reply-To`, `References`, `X-Received`). No HTML, no attachment, no other header
    and no trailer reaches the list. A reply waits for its parent: a message that answers something not yet on the list cannot be released.
-4. A maintainer's reply is published at once, threaded under the message it answers. The outsider reads the answer on the list; nothing
-   is mailed to them. Nothing in this directory sends e-mail.
+4. A maintainer's reply is published at once, threaded under the message it answers, and says where the series now stands. The outsider reads
+   the answer on the list; nothing is mailed to them. Nothing in this directory sends e-mail.
 
 ## What is dropped, and why
 
@@ -28,7 +28,8 @@ is held and **flagged**, not dropped: look at it before you release it. A flood 
 
 Only a name listed as `M:` in `MAINTAINERS`. An agent prepares, quotes and recommends; it does not release, reply or take down, and no
 step adds a `Signed-off-by:` or `Reviewed-by:` for anyone. `release --by NAME` trusts its operator: the name is not authenticated, so it is
-for a person at the store's own terminal. Everywhere else a message is released by a signed record (next section).
+for a person at the store's own terminal, and so is `reply --by NAME`. Everywhere else a message is released, and answered, by a signed record (the next two
+sections).
 
 ## Releasing by signed record
 
@@ -77,6 +78,30 @@ to the allowed-signers line to require its PIN as well).
 the release to be one command, but then say so, and make the person's decision a recorded fact that the tool checks before it signs: a decision that names this record's digest, made by the
 maintainer, used once, and recent. Keep the secrets store's audit log. The evidence is then the record of the decision and the audit log, not the cryptography.
 
+## Answering by signed record
+
+A maintainer answers a message of the public list in the same way. The record holds the whole answer, so the signature covers every word of it:
+
+```sh
+python3 -I scripts/intake_release.py STORE-ID answer-record MSGID answer.txt --by NAME --state changes > record   # STORE-ID: the `store` line of any release record
+ssh-keygen -Y sign -f ~/.ssh/YOUR_RELEASE_KEY -n gal-list-release record                                         # on the maintainer's own machine
+python3 -I scripts/send_release.py record record.sig --from you@example.org --send                                # a mail with the Subject `GAL ANSWER <message id>`
+```
+
+`--state` says where the series stands after the answer, and the pages show it:
+
+| State | When |
+|---|---|
+| `answered` | a question or a comment. It never takes back one of the others |
+| `changes` | the series needs a new version |
+| `accepted COMMIT` | it is in `main` as that commit, all 40 digits: apply it first |
+| `declined` | it will not be applied; the answer gives the reason |
+| `withdrawn` | it was taken back |
+
+The host publishes the answer under the maintainer's name, exactly as signed, as a reply to that message. A record answers once, and an answer is plain text of at most
+8 KiB. The state travels in the header `X-State`, which only the store writes: a message from outside is rewritten with a fixed set of headers, so nobody can set the state
+of their own patch. A new version (`[PATCH v2]`) waits again.
+
 ## From a released series to a tree
 
 A series on the list is the messages of one thread that carry the same `[PATCH ... vN i/n]` version. `scripts/intake_series.py` lists them and says
@@ -120,12 +145,12 @@ must be rewritten with it. This is why nothing is public until a maintainer has 
 Built and tested (the poller runs on the mail host since 2026-12-21; the rest is not deployed):
 - `scripts/intake_poll.py` feeds `receive` from a Maildir (`tmp/`, `new/`, `done/`, `dropped/`). It reads at most the size limit of any file, follows no
   link, deletes nothing, and logs a hash of each file name and the outcome, never the text.
-- `scripts/intake_pages.py` renders `list.git` as static pages: an index of threads and one page for each thread. Everything an outsider wrote is escaped
+- `scripts/intake_pages.py` renders `list.git` as static pages: an index of threads that says where each one stands, one page for each thread, and `feed.atom`, the newest 50 messages for a feed reader. Everything an outsider wrote is escaped
   and stays text: nothing in a message becomes a link, a character that hides or moves text is shown as a marker such as `[U+202E]`, and the pages hold no
   script, image, font, form or external address. Serve the content security policy as an HTTP header too, not only inside the page.
 
-- `scripts/intake_release.py` shows a held message safely, makes the record a maintainer signs, and releases on a valid signature (see "Releasing by signed record"). It holds no key and sends nothing.
-- `scripts/intake_release_poll.py` and `scripts/send_release.py`: the mail-borne release (see "Releasing by signed record"). The first runs on the host before the normal poller; the second is run by the maintainer.
+- `scripts/intake_release.py` shows a held message safely, makes the records a maintainer signs, and releases or answers on a valid signature (see the two sections about signed records). It holds no key and sends nothing.
+- `scripts/intake_release_poll.py` and `scripts/send_release.py`: the release or answer that travels by mail. The first runs on the host before the normal poller; the second is run by the maintainer.
 - `scripts/intake_series.py` reads the released messages and finds the patch series in them, complete or not, and exports a complete one as files `git am` applies (see "From a released series to a tree"). It applies nothing and sends nothing.
 - `infra/mail/` is the mail host's Postfix configuration: one domain, one recipient, one Maildir for the poller, no relaying, no outgoing mail, the intake's own size limit. `scripts/test_mail_config.py` checks it against the code and `MAINTAINERS`. The mail host runs it (`postfix check` passes) and two test messages, one from a Mac by `git send-email` and one from Gmail, were delivered to its Maildir on 2026-12-20.
 

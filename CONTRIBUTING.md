@@ -15,7 +15,7 @@ GitHub: GitHub holds a read-only copy of this repository, and its issues, discus
 
 The maintainers work in a private forge, GAL VC. Your message is written into a public archive of the list (https://patches.gal.run/), with your name and address as you sent them, and is never removed from it. A maintainer, helped by
 agents that check the patch and route it, reads it, asks for changes by replying in the archive, and when it is right applies it. You
-read the replies in the archive. Nothing is sent back to you by e-mail. The whole path is in
+read the replies in the archive, or follow its feed (https://patches.gal.run/feed.atom). Nothing is sent back to you by e-mail. The whole path is in
 [`docs/process/how-a-change-travels.md`](docs/process/how-a-change-travels.md).
 
 This is the way the Linux kernel takes outside work, adapted to how GAL works: a private forge for the maintainers, and agents that

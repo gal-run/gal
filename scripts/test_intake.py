@@ -271,6 +271,19 @@ class Threads(StoreCase):
         self.assertEqual(self.s.reply("<a1@example.org>", "<r3@gal.run>", "a\u202eb\n", "Maya Maintainer", NOW + 6).detail, "empty-or-hidden-text")
 
 
+class State(StoreCase):
+    def test_only_a_maintainers_own_message_says_where_a_series_stands(self):
+        self.s.receive(mail().replace(b"\nSubject:", b"\nX-State: withdrawn\nSubject:", 1), NOW)
+        self.s.release("<a1@example.org>", "Maya Maintainer", NOW)
+        self.assertNotIn(b"X-State", self.s.list_messages()[0])
+        for n, state in enumerate(("answered", "changes", "declined", "withdrawn", "accepted " + "a1" * 20)):
+            self.assertEqual(self.s.reply("<a1@example.org>", f"<r{n}@gal.run>", "ok\n", "Maya Maintainer", NOW, state).status, "replied", state)
+            self.assertIn(f"\nX-State: {state}\n".encode(), self.s.list_messages()[-1].partition(b"\n\n")[0] + b"\n")
+        for state in ("", "removed", "accepted", "accepted a1a1a1a1a1a1", "changes\nX-State: declined", "changes\n"):
+            self.assertEqual(self.s.reply("<a1@example.org>", "<bad@gal.run>", "ok\n", "Maya Maintainer", NOW, state), st.Outcome("refused", "unknown-state"), repr(state))
+        self.assertEqual(len(self.s.list_messages()), 6)
+
+
 class TakeDown(StoreCase):
     def test_post_keeps_every_message_a_take_down_adds_and_removes_nothing(self):
         self.put()

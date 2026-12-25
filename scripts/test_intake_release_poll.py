@@ -1,7 +1,7 @@
 """Tests of scripts/intake_release_poll.py and scripts/send_release.py, with real keys and real composed mail. Run: python3 -I scripts/test_intake_release_poll.py
 
-A release command is a mail whose Subject starts with `GAL RELEASE`. It is handled once, before the normal poller, and never reaches the normal intake; any other mail is
-left alone. Only a valid signature releases anything."""
+A command is a mail whose Subject starts with `GAL RELEASE` or `GAL ANSWER`. It is handled once, before the normal poller, and never reaches the normal intake; any other mail is
+left alone. Only a valid signature releases or publishes anything."""
 import json
 import os
 import subprocess
@@ -140,6 +140,42 @@ class ReleasePoll(unittest.TestCase):
         self.assertEqual(self.poll(), {})
         self.assertTrue(os.path.islink(os.path.join(self.maildir, "new", "link")))
         self.assertEqual(self.store.state("<a@x>"), "held")
+
+    TEXT = "Zoë, one change:   \n\n" + "a long line " * 120 + "\nFrom here on it is fine.\n.\n..\n\tMaya\n"
+
+    def answer_mail(self, text=TEXT, key=None, edit=None, state="changes"):
+        record = ir.make_answer(ir.store_id(self.root), "<a@x>", "Maya", state, text, NOW, 24)
+        path = os.path.join(self.t, "ans%d" % self.n)
+        with open(path, "wb") as fh:
+            fh.write(record)
+        sig = sign(key or self.maya, path)
+        return sr.compose(edit(record) if edit else record, sig, "maya@example.org", "patches@lists.gal.run")
+
+    def test_a_signed_answer_by_mail_is_published_word_for_word_and_the_log_holds_none_of_it(self):
+        self.store.release("<a@x>", "Maya", NOW)
+        mail_text = self.answer_mail().as_bytes()
+        self.assertTrue(mail_text.isascii() and max(map(len, mail_text.splitlines())) < 200)   # nothing a mail server would change
+        self.put(mail_text)
+        self.assertEqual(self.poll(), {"replied": 1})
+        head, _, body = self.store.list_messages()[-1].decode().partition("\n\n")
+        self.assertEqual(body, self.TEXT)
+        self.assertIn("X-State: changes", head)
+        self.assertEqual(os.listdir(os.path.join(self.maildir, "release", "done")).__len__(), 1)
+        self.assertEqual(os.listdir(os.path.join(self.maildir, "new")), [])
+        self.assertNotIn("change", self.log())
+        self.assertEqual(self.store.held_ids(), [])
+
+    def test_an_answer_that_was_changed_or_signed_by_a_stranger_is_refused_and_reaches_nobody(self):
+        self.store.release("<a@x>", "Maya", NOW)
+        self.put(self.answer_mail(edit=lambda r: r.replace(b"state: changes", b"state: declined")))
+        self.put(self.answer_mail(key=keygen(self.t, "stranger")))
+        self.assertEqual(self.poll(), {"refused": 2})
+        self.assertEqual((len(self.store.list_messages()), self.store.held_ids()), (1, []))
+
+    def test_an_answer_of_the_greatest_length_still_fits_the_mail(self):
+        self.store.release("<a@x>", "Maya", NOW)
+        self.put(self.answer_mail("é" * ((ir.MAX_ANSWER - 1) // 2) + "\n"))
+        self.assertEqual(self.poll(), {"replied": 1})
 
     def test_the_same_command_twice_releases_once(self):
         msg = self.command_mail()
