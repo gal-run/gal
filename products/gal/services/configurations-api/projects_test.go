@@ -20,7 +20,7 @@ const report = `{"schema":2,"project":"shop","agents":[{"id":"claude-code","name
 
 func serve(t *testing.T, folder, token string) func(method, path, body, auth string) *httptest.ResponseRecorder {
 	t.Helper()
-	h, err := newHandler(Store{api.Folder(folder), &sync.Mutex{}}, Computers{api.Folder(filepath.Join(folder, "computers")), 7, time.Now}, token)
+	h, err := newHandler(Store{api.Folder(folder), &api.Lanes{}}, Computers{api.Folder(filepath.Join(folder, "computers")), 7, time.Now}, token)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -108,7 +108,7 @@ func TestATokenIsAskedForEverywhereAProjectIsShown(t *testing.T) {
 }
 
 func TestAnotherSiteCannotUseABrowserHere(t *testing.T) {
-	h, _ := newHandler(Store{api.Folder(t.TempDir()), &sync.Mutex{}}, Computers{}, "")
+	h, _ := newHandler(Store{api.Folder(t.TempDir()), &api.Lanes{}}, Computers{}, "")
 	r := httptest.NewRequest("PUT", "http://127.0.0.1:8411/v1/projects/shop", strings.NewReader(report))
 	r.Header.Set("Sec-Fetch-Site", "cross-site")
 	w := httptest.NewRecorder()
@@ -194,7 +194,7 @@ func TestOnlyWhatIsListedIsServed(t *testing.T) {
 }
 
 func TestOnlyWhatWasReadAtGitHubIsTakenAway(t *testing.T) {
-	h, err := newHandler(Store{api.Folder(t.TempDir()), &sync.Mutex{}}, Computers{}, "")
+	h, err := newHandler(Store{api.Folder(t.TempDir()), &api.Lanes{}}, Computers{}, "")
 	if err != nil {
 		t.Fatal(err)
 	}

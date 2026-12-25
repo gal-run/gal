@@ -129,8 +129,13 @@ func Send(w http.ResponseWriter, code int, value any) {
 	w.Write(body)
 }
 
-// Fail tells the log what happened, and the caller only that it did.
+// Fail tells the log what happened, and the caller only that it did. Whoever keeps too much hears that.
 func Fail(w http.ResponseWriter, err error) {
+	var full Full
+	if errors.As(err, &full) {
+		Send(w, http.StatusRequestEntityTooLarge, Problem{full.Error()})
+		return
+	}
 	log.Print(err)
 	http.Error(w, "the service can't do this now", http.StatusInternalServerError)
 }
@@ -165,6 +170,13 @@ func Allowed[K Kept[K]](token string, all K, next func(K, http.ResponseWriter, *
 			Send(w, http.StatusBadRequest, Problem{"this isn't a team"})
 			return
 		}
+		leave := enter(r.Context(), team)
+		if leave == nil {
+			w.Header().Set("Retry-After", "1")
+			Send(w, http.StatusTooManyRequests, Problem{fmt.Sprintf("your team asks for more than %d things at once: try again", together)})
+			return
+		}
+		defer leave()
 		next(all.For(team), w, r)
 	}))
 }
@@ -278,7 +290,7 @@ func (f Folder) Path(parts ...string) string {
 	return filepath.Join(append([]string{string(f)}, parts...)...)
 }
 
-// Write writes the whole file and then puts it in place, so that a reader never sees half of it.
+// Write writes the whole file and then puts it in place, so that a reader never sees half of it. What a team sends goes through Keep.
 func (f Folder) Write(path string, raw []byte) error {
 	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
 		return err

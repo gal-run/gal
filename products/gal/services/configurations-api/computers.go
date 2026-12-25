@@ -143,7 +143,7 @@ func (c Computers) put(w http.ResponseWriter, r *http.Request) {
 		return
 	}
 	raw, err := json.Marshal(one)
-	if err = errors.Join(err, c.folder.Write(c.folder.Path(id+".json"), raw)); err != nil {
+	if err = errors.Join(err, c.folder.Keep(c.folder.Path(id+".json"), raw)); err != nil {
 		api.Fail(w, err)
 		return
 	}

@@ -6,7 +6,6 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"strings"
-	"sync"
 	"testing"
 	"time"
 
@@ -48,7 +47,7 @@ func TestWhatCountsOnAComputer(t *testing.T) {
 
 func TestTheListOfComputers(t *testing.T) {
 	folder := t.TempDir()
-	h, err := newHandler(Store{api.Folder(t.TempDir()), &sync.Mutex{}}, Computers{api.Folder(folder), 7, func() time.Time { return noon }}, "")
+	h, err := newHandler(Store{api.Folder(t.TempDir()), &api.Lanes{}}, Computers{api.Folder(folder), 7, func() time.Time { return noon }}, "")
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -363,7 +363,7 @@ func (s service) put(w http.ResponseWriter, r *http.Request) {
 	}
 	raw, err := json.Marshal(k)
 	if err == nil {
-		err = s.folder.Write(s.folder.Path(id, computer+".json"), raw)
+		err = s.folder.Keep(s.folder.Path(id, computer+".json"), raw)
 	}
 	if err != nil {
 		api.Fail(w, err)

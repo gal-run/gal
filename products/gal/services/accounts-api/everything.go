@@ -122,7 +122,7 @@ func (a accounts) remove(w http.ResponseWriter, r *http.Request, _ string, sessi
 	defer stop()
 	http.NewResponseController(w).SetWriteDeadline(time.Now().Add(time.Minute))
 	// What is on its way arrives first. After that no key counts any more.
-	lane := a.lanes.of(session.Team)
+	lane := a.lanes.Of(session.Team)
 	lane.Lock()
 	defer lane.Unlock()
 	err := a.people.ForgetAll(session.Team)
