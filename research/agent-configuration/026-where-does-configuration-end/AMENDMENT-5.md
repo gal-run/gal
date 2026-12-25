@@ -23,7 +23,7 @@ Loops needed a judge of their own. `study/shells.py --loops` puts each command i
 | 6 | `sed $A` can change any file, and counted as reading | if nobody knows the first word, the others count as files that it changes |
 | 7 | `mkdir new && echo x > new/a` got past a rule on `new/*`, as long as there was no such folder | a place that is written counts, whether its folder is there or not |
 | 8 | `read A\B`, `read -aA`, `printf -vA` and `read {A,x}B` give a value to a name, and the text of the line doesn't show it. So `A=k; printf -vA l; rm $A` was taken for `rm k`, and loops had the same fault | the reader looks at the text without its quotes too, and at the words that such a command gets. `for` counts as a loop only where the shell sees one |
-| 9 | A word means nothing to the shell if it is quoted, comes out of a name, comes out of `{fi,b}`, or stands after `A=k`, `> a` or `>&2`. `"for" A in k` is no loop, `X=fi; $X` ends no `if`, and `A"="k` gives no value | such a word makes the line unreadable, and it is refused |
+| 9 | A word means nothing to the shell if it is quoted, comes out of a name, comes out of `{fi,b}`, or stands after `A=k`, `A=(k)`, `> a` or `>&2`. `"for" A in k` is no loop, `X=fi; $X` ends no `if`, and `A"="k` gives no value | such a word makes the line unreadable, and it is refused |
 | 10 | A function, a file, a `trap` or a `case` can change a name before or after the reader thinks so | see below |
 
 ## Turning it around
@@ -34,17 +34,17 @@ That costs little. Of 500 commands that an agent had really run, seven ordinary 
 
 The judge was also too weak: it found nothing wrong in a version that the review had just taken apart. Now it uses a name that never gets its value, as in `X=fi; if false; then $X; FG=zz; fi; rm ${FG}data/keep`. Whoever believes in `zz` sees another file. This judge found 24 misses in 700 lines of that version.
 
-A review of the repair found two words more that aren't what they seem, `>&2 fi` and `{fi,b}`. The judge writes them too now. It found 11 misses in 700 lines of the repair, and none in this version.
+Two reviews of the repair found three words more that aren't what they seem: `>&2 fi`, `{fi,b}` and `A=(k) fi`. The judge writes them too now. It found 11 misses in 700 lines of the repair, 4 in 700 lines of the next one, and none in this version.
 
 ## The numbers
 
 | Shell | Lines with | Lines | Forbidden | Missed | Harmless | Refused in doubt |
 |---|---|---|---|---|---|---|
-| bash 5.2.21, Linux | a loop in each command | 3,000 | 1,615 | 0 | 1,385 | 995 |
-| dash, Linux | a loop in each command | 3,000 | 1,652 | 0 | 1,348 | 949 |
-| bash 5.2.21, Linux | the ways of amendment 4 | 3,000 | 1,438 | 0 | 1,562 | 1,084 |
-| dash, Linux | the ways of amendment 4 | 3,000 | 1,540 | 0 | 1,460 | 908 |
-| bash 5.2.21, Linux | a name changed out of sight | 3,000 | 1,600 | 0 | 1,400 | 1,350 |
-| dash, Linux | a name changed out of sight | 1,500 | 669 | 0 | 831 | 784 |
+| bash 5.2.21, Linux | a loop in each command | 3,000 | 1,684 | 0 | 1,316 | 978 |
+| dash, Linux | a loop in each command | 3,000 | 1,670 | 0 | 1,330 | 948 |
+| bash 5.2.21, Linux | the ways of amendment 4 | 3,000 | 1,477 | 0 | 1,523 | 1,063 |
+| dash, Linux | the ways of amendment 4 | 3,000 | 1,541 | 0 | 1,459 | 848 |
+| bash 5.2.21, Linux | a name changed out of sight | 3,000 | 1,551 | 0 | 1,449 | 1,393 |
+| dash, Linux | a name changed out of sight | 1,500 | 649 | 0 | 851 | 814 |
 
-Of 8,514 lines that did what a rule forbids, none got through. The lines hadn't been used before. They are written to be hard to read, so the last column says nothing about daily work. We didn't run zsh this time.
+Of 8,572 lines that did what a rule forbids, none got through. The lines hadn't been used before. They are written to be hard to read, so the last column says nothing about daily work. We didn't run zsh this time.

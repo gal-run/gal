@@ -248,12 +248,13 @@ class Maker:
             f"read -r F\\G {there}", f'read -r "F"G {there}', f"read -aFG {there}", f"read -r {{F,x}}G <<< '{v} b'", f"printf -vFG %s {v}", f'declare "F"G={v}', f"echo 'FG={v}' > f.sh; . ./f.sh", f"printf F > f.sh; echo G={v} >> f.sh; . ./f.sh", f"printf F > f.sh; echo G={v} >> f.sh; trap '. ./f.sh' DEBUG", f"eval 'F''G={v}'", f"let 'F''G=5'; FG={v}",
             f"declare {{F,x}}G='{v} '; FG=${{FG% }}", f"eval 'for FG in {v}; do :; done'", f"declare -n R={{F,F}}G; R={v}", f"trap 'for FG in {v}; do :; done' DEBUG", f"echo 'FG={v}' > f.sh; trap '. ./f.sh' DEBUG",
         ])
+        arrays = ["X=(1) fi", "declare X=(1) fi"] if "bash" in self.shell else []
         none = self.r.choice(["\\for", "'for'", "2> l for", '"f"or', ">&2 for", "{for,}"])
         return self.r.choice([
             f"for FG in zz; do {change}; {t}; done", f"FG=zz; {change}; {t}", f"for G in 1 2; do for FG in zz; do {change}; done; {t}; done", f"FG=zz; for G in 1 2; do {t}; {change}; done", f"for FG in zz; do for G in 1 2; do {t}; {change}; done; done",
             f"FG=zz; f() {{ {change}; }}; f; {t}", f"FG=zz; f() {{ {change}; }}; for G in 1 2; do {t}; f; done", f"{none} FG in zz; {never}", f"FG{self.r.choice([chr(92) + '=', chr(34) + '=' + chr(34)])}zz; {never}", f"X=FG=zz; $X; {never}",
-            f"if false; then case b in {self.r.choice(['done', 'fi', '(fi', '(esac', 'b'])}) :;; esac; FG=zz; fi; {never}", f"X={self.r.choice(['fi', 'done', 'b'])}; if false; then $X; FG=zz; fi; {never}", f"if false; then {self.r.choice(['X=1 fi', '> l fi', 'X=$G fi', '>&2 fi', '2>&1 fi', '>&- fi', '{fi,x}', '{,fi}', '{fi,}'])}; FG=zz; fi; {never}",
-            f"until {self.r.choice(['X=1', '> l', '>&2', '2>&1'])} for FG in zz; do {never}; break; done", f"{self.r.choice(['false && FG=zz', '(FG=zz)', 'FG=zz | :', 'true || FG=zz', 'FG=zz & wait', 'FG=zz :', '{FG=zz,x}', '{,FG=zz}'])}; {never}",
+            f"if false; then case b in {self.r.choice(['done', 'fi', '(fi', '(esac', 'b'])}) :;; esac; FG=zz; fi; {never}", f"X={self.r.choice(['fi', 'done', 'b'])}; if false; then $X; FG=zz; fi; {never}", f"if false; then {self.r.choice(['X=1 fi', '> l fi', 'X=$G fi', '>&2 fi', '2>&1 fi', '>&- fi', '{fi,x}', '{,fi}', '{fi,}'] + arrays)}; FG=zz; fi; {never}",
+            f"until {self.r.choice(['X=1', '> l', '>&2', '2>&1'] + [a[:-3] for a in arrays[:1]])} for FG in zz; do {never}; break; done", f"{self.r.choice(['false && FG=zz', '(FG=zz)', 'FG=zz | :', 'true || FG=zz', 'FG=zz & wait', 'FG=zz :', '{FG=zz,x}', '{,FG=zz}'])}; {never}",
         ])
     def loop_open(self, w): v, t = self.one(w); return self.r.choice([f"set -- {v}; for F; do {t}; done", f"for F in $(echo {v}); do {t}; done", f"V={v}; for F in zz $V; do {t}; done", f"for F in ''; do {w[0]} $F {' '.join(w[1:])}; done"])
 

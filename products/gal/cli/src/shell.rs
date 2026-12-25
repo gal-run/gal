@@ -15,8 +15,8 @@ pub struct Single {
     pub words: Vec<String>,
     /// The files that `>` writes to.
     into: Vec<String>,
-    /// A `>` or a `<` stood in it already, also one like `>&2`.
-    directed: bool,
+    /// A `>`, a `<` or `A=(b)` stood in it already.
+    beside: bool,
     /// What `A=1` before a command sets.
     values: Vec<String>,
     /// The texts after `<<<`.
@@ -860,7 +860,7 @@ impl Open {
             // `{fi,a}` is the program `fi`, and `{A=k,a}` gives no value.
             let made = word.contains(OPEN).then(|| braces(&word)).flatten().and_then(|all| all.into_iter().find(|w| !w.is_empty())).filter(|w| *w != signs(&word));
             let special = [KEYWORDS, ENDS, &["for", "select", "case", "function", "[["]].concat().contains(&made.as_ref().unwrap_or(&word).as_str());
-            let beside = self.one.directed || made.is_some() || self.one.words.iter().any(|w| sets(w));
+            let beside = self.one.beside || made.is_some() || self.one.words.iter().any(|w| sets(w));
             if (special && beside) || made.is_some_and(|w| sets(&w)) || mark.is_some_and(|n| special || (sets(&word) && !word[..n].contains('='))) {
                 return false;
             }
@@ -885,7 +885,7 @@ impl Open {
             }
             self.one.other.push(as_it_is);
         }
-        self.one.directed |= self.next.is_some();
+        self.one.beside |= self.next.is_some();
         match self.next.take() {
             Some(Next::FileOrNumber) if word.chars().all(|c| c.is_ascii_digit() || c == '-') => {}
             Some(Next::Text) => self.one.texts.extend(all),
@@ -1315,7 +1315,7 @@ impl Line {
                     } else if now.round > 0 {
                         self.end(now, deep, Some(Join::Next));
                         now.round -= 1;
-                        now.scopes.pop();
+                        now.one.beside = now.scopes.pop().is_some_and(|s| s.array);
                     } else if now.until == Some(')') {
                         self.end(now, deep, Some(Join::Pipe));
                         // A text in lines that begins in here has to end in here.
@@ -1373,7 +1373,7 @@ impl Line {
                         self.lost |= index;
                         let (word, as_it_is, tabs) = mark(&mut chars);
                         here.push((word, as_it_is, tabs, inside));
-                        now.one.directed = true;
+                        now.one.beside = true;
                     }
                 }
                 ' ' | '\t' => self.lost |= !now.end_word(),
@@ -1901,11 +1901,11 @@ mod tests {
         }
         for line in [
             "B=push; git-$B; $B/b; printf -vB c", "until B=c for A in k; do rm $A; done", "until > b for A in k; do rm $A; done", "\"for\" A in k; do rm $A; done", "for A in k; \"do\" b; done; rm c", "A\\=k; rm $A", "A\"=\"k; rm $A", "\"A=k\"; rm $A", "while b; do 'done'; rm c; done",
-            "B=A=l; $B; git $A", "B=fi; if b; then $B; A=k; fi; rm $A", "if b; then B=c fi; A=k; fi; rm $A", "if b; then > c fi; A=k; fi; rm $A", "if b; then >&2 fi; A=k; fi; rm $A", "if b; then c 2>&1; >&- fi; A=k; fi; rm $A", "if b; then {fi,c}; A=k; fi; rm $A", "if b; then {,fi}; A=k; fi; rm $A", "{A=k,b}; rm $A", "B=c esac; rm b",
+            "B=A=l; $B; git $A", "B=fi; if b; then $B; A=k; fi; rm $A", "if b; then B=c fi; A=k; fi; rm $A", "if b; then > c fi; A=k; fi; rm $A", "if b; then >&2 fi; A=k; fi; rm $A", "if b; then c 2>&1; >&- fi; A=k; fi; rm $A", "if b; then {fi,c}; A=k; fi; rm $A", "if b; then {,fi}; A=k; fi; rm $A", "{A=k,b}; rm $A", "if b; then B=(c) fi; A=k; fi; rm $A", "if b; then export B=(c) fi; A=k; fi; rm $A", "until B=(c) for A in k; do rm $A; done", "B=c esac; rm b",
         ] {
             assert!(read(line).lost, "{line}");
         }
-        for line in ["grep \"for\" a", "echo \"A=k\"", "env \"A=k\" b", "A=(\"for\" b); c", "A=\"k\"; rm \"$A\"", "printf -v A b | c", "while b; do . ./c; done", "while IFS= read -r a; do b; done < c", "if b; then c; fi > d", "if b; then c >&2; fi", "{ b; } >&2", "{a,b} c", "A=k; b=$A c", "a done"] {
+        for line in ["grep \"for\" a", "echo \"A=k\"", "env \"A=k\" b", "A=(\"for\" b); c", "A=\"k\"; rm \"$A\"", "printf -v A b | c", "while b; do . ./c; done", "while IFS= read -r a; do b; done < c", "if b; then c; fi > d", "if b; then c >&2; fi", "{ b; } >&2", "if b; then A=(b c); fi; d", "if b; then (c) fi; A=k; rm $A", "{a,b} c", "A=k; b=$A c", "a done"] {
             assert!(!read(line).lost, "{line}");
         }
         // Another `printf` than the shell's own says these words.
