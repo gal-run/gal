@@ -61,7 +61,7 @@ internally: one tree, one history, every project a folder.
 
 | Project | What it is | Status |
 |---|---|---|
-| [GAL](products/gal/) | You write a rule for your coding agents once. It arrives at each of them, you see whether it holds, and your team sees who decided: the `gal` command (Rust), five small services (Go) and a web app | runs on your computer or your own server |
+| [GAL](products/gal/) | You write a rule for your coding agents once. It arrives at each of them, you see whether it holds, and your team sees who decided: the `gal` command (Rust), small services (Go) and a web app | runs on your computer or your own server |
 
 ## Conventions
 
@@ -98,7 +98,8 @@ Maintained by [GAL Runtime](https://gal.run). Who looks after which files is in 
 
 Corrections, counter-evidence, reproductions and new measurements are welcome; a counter-example to a claim is the most useful
 contribution. Send a change as a plain-text patch series to the patch list, `patches@lists.gal.run`: GitHub holds a read-only copy, and its
-issues, discussions and pull requests are switched off. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, [`docs/process/`](docs/process/)
+issues, discussions and pull requests are switched off. What people send, our answers and where each change stands are public at
+[patches.gal.run](https://patches.gal.run/), once a maintainer has released a message. [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how, [`docs/process/`](docs/process/)
 gives the details, and [`docs/process/starter-tasks.md`](docs/process/starter-tasks.md) lists things to start with. [`docs/process/open-issues.md`](docs/process/open-issues.md)
 shows what is broken and what needs doing; [`docs/process/issues.md`](docs/process/issues.md) says how to report a bug. A change to a
 measurement changes its script and its dated data file together, and keeps every number in the text traceable to one of them. Each
@@ -109,6 +110,6 @@ project's README says how to rerun it.
 Each project folder states its own license. [`research/agent-configuration/`](research/agent-configuration/): text,
 figures and data under [CC BY 4.0](research/agent-configuration/LICENSE-TEXT), code under
 [Apache-2.0](research/agent-configuration/LICENSE). [`research/company/`](research/company/): text, figures and data under [CC BY 4.0](research/company/LICENSE-TEXT), code under [Apache-2.0](research/company/LICENSE). [`research/imagined-cosmos/`](research/imagined-cosmos/): text, figures and data
-under [CC BY 4.0](research/imagined-cosmos/LICENSE-TEXT), code under [Apache-2.0](research/imagined-cosmos/LICENSE). Everything outside the project folders: code (`scripts/`, `infra/`)
-under [Apache-2.0](LICENSE), text and figures under [CC BY 4.0](LICENSE-TEXT). The GAL name and the GAL mark (in
+under [CC BY 4.0](research/imagined-cosmos/LICENSE-TEXT), code under [Apache-2.0](research/imagined-cosmos/LICENSE). Everything else, the product in [`products/gal/`](products/gal/) included:
+code under [Apache-2.0](LICENSE), text and figures under [CC BY 4.0](LICENSE-TEXT). The GAL name and the GAL mark (in
 [`logo/`](logo/)) identify GAL Runtime and are not licensed for reuse by either license.
