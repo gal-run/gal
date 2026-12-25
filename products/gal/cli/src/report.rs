@@ -671,11 +671,13 @@ fn pull_in(folder: &Folder, folders: &[&str]) -> String {
 /// What lies in one of these is written for another project, or is a part of something else.
 const FOR_OTHERS: [&str; 6] = ["template", "templates", "skills", "vendor", "third_party", "fixtures"];
 
-/// The folder of each AGENTS.md that Claude Code should get and doesn't, and why.
+/// The folder of each AGENTS.md that Claude Code should get and doesn't, and why. In a subfolder with a CLAUDE.md of its own somebody has said what Claude Code
+/// should know there, and the two may say different things.
 fn lost<'a>(folder: &Folder, rows: &'a [(portable::Found, Row)]) -> BTreeMap<&'a str, String> {
     let mut lost = BTreeMap::new();
     for (found, _) in rows.iter().filter(|(found, _)| found.family == "AGENTS.md") {
-        for path in found.files.iter().filter(|path| !path.split('/').any(|part| FOR_OTHERS.contains(&part))) {
+        let meant = |path: &&String| !path.split('/').any(|part| FOR_OTHERS.contains(&part)) && (!path.contains('/') || pair(folder, path).is_none());
+        for path in found.files.iter().filter(meant) {
             let Cell { answer, why } = arrives(folder, CLAUDE, found, path);
             if answer == Answer::No {
                 lost.insert(path.trim_end_matches("AGENTS.md").trim_end_matches('/'), why.unwrap_or_default());

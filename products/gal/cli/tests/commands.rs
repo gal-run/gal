@@ -351,8 +351,11 @@ fn an_agents_md_in_a_subfolder_is_answered_as_the_agents_do() {
     // What is written for another project, or is a part of a skill, isn't missed here.
     let others = [("templates/AGENTS.md", "x\n"), (".claude/skills/deploy/AGENTS.md", "x\n"), (".claude/skills/deploy/SKILL.md", "---\nname: deploy\ndescription: x\n---\n")];
     assert!(claude(&[&[("CLAUDE.md", "Mine.\n")][..], &others].concat()).ends_with("Nothing to fix.\n"));
-    // One command for all of them, also beside a CLAUDE.md that is there already, and with a name that a shell would read as something else.
-    let many = claude(&[("CLAUDE.md", "Mine.\n"), sub, ("web/CLAUDE.md", "Mine.\n"), ("api/AGENTS.md", "x\n"), ("my app/AGENTS.md", "x\n"), ("$(x)/AGENTS.md", "x\n")]);
+    // Nor one with a CLAUDE.md beside it: somebody has said there what Claude Code should know.
+    let own = claude(&[("CLAUDE.md", "Mine.\n"), sub, ("web/CLAUDE.md", "Use npm.\n")]);
+    assert!(own.contains("  web/AGENTS.md                   no\n") && own.ends_with("Nothing to fix.\n"), "{own}");
+    // One command for all of them, also beside a personal file, and with a name that a shell would read as something else.
+    let many = claude(&[("CLAUDE.md", "Mine.\n"), sub, ("web/CLAUDE.local.md", "Mine.\n"), ("api/AGENTS.md", "x\n"), ("my app/AGENTS.md", "x\n"), ("$(x)/AGENTS.md", "x\n")]);
     assert!(many.contains("Claude Code doesn't read AGENTS.md in 4 folders by itself.\n    for d in '$(x)' api 'my app' web; do echo '@AGENTS.md' >> \"$d/CLAUDE.md\"; done\n"), "{many}");
     // Codex reads what lies between the project's top and the folder where it starts.
     let codex = scan(&[top, sub], "codex");

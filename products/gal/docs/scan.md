@@ -40,7 +40,7 @@ Those that have files in the project, those that are installed on your computer,
 - A file that another file pulls in, and a program that a hook starts, when they aren't there.
 - Instructions that one of your agents never gets.
 - A `CLAUDE.md` in a folder above your project. Claude Code then doesn't read your `AGENTS.md`, and doesn't tell you.
-- An `AGENTS.md` in a subfolder, such as `web/AGENTS.md`. Claude Code reads it when it opens a file there, but not if a `CLAUDE.md` lies at the top of the project, even one that holds only `@AGENTS.md`. You get the command that repairs it. If a file at the top names `web/AGENTS.md`, the model can open it, and the answer is *partly*. Codex reads it only when you start it in that folder.
+- An `AGENTS.md` in a subfolder, such as `web/AGENTS.md`. Claude Code reads it when it opens a file there, but not if a `CLAUDE.md` lies at the top of the project, even one that holds only `@AGENTS.md`. You get the command that repairs it. If a file at the top names `web/AGENTS.md`, the model can open it, and the answer is *partly*. If `web/CLAUDE.md` is there too, you have said what Claude Code should know there, and there is nothing to fix. Codex reads it only when you start it in that folder.
 - A file that is too long for an agent, and a file that hides another one. Codex reads 32 KiB. For a longer file you get the line that raises its limit in the project. Codex heeds it only in a project that you trust.
 
 It looks at the names of up to 50,000 files, at most 16 folders deep, and says so when there are more. It leaves out `node_modules`, `.git`, `dist`, `target`, an installed Python and caches.
