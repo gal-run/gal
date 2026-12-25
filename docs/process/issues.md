@@ -19,11 +19,20 @@ git bug bug show ISSUE                                # read one, by the first 7
 
 A plain `git clone` or `git pull` does not bring the issues: `git bug pull` does. You need no account and no name for it.
 
+`git bug webui` shows them in your browser, from your own clone.
+
 ## Report a bug, or suggest work
 
 Send a plain-text message to the patch list, `patches@lists.gal.run`, with a subject that starts with `[BUG]` or `[IDEA]`. Say what you did, what you
 expected and what happened, with the commit (`git rev-parse --short HEAD`) and your system. A maintainer reads it, files the issue and
-answers on the list with its number.
+answers on the list with its number. These links open such a message in your mail program:
+[a bug](mailto:patches@lists.gal.run?subject=%5BBUG%5D%20&body=What%20I%20did%3A%0D%0A%0D%0AWhat%20I%20expected%3A%0D%0A%0D%0AWhat%20happened%3A%0D%0A%0D%0ACommit%2C%20or%20gal%20--version%3A%0D%0ASystem%3A%0D%0A) ·
+[an idea](mailto:patches@lists.gal.run?subject=%5BIDEA%5D%20&body=What%20would%20be%20better%2C%20and%20for%20whom%3A%0D%0A).
+
+**Text only.** A message with a picture, or with HTML and no plain text beside it, is not taken, and nobody tells you. Copy the words of an
+error instead of a screenshot, and paste a log into the text.
+
+**After you send it, you see nothing at first.** A maintainer reads each message before it appears at <https://patches.gal.run/>.
 
 You cannot push an issue yourself, because GitHub holds a read-only copy. An issue you make in your own clone stays there.
 
