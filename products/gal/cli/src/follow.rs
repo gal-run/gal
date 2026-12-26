@@ -879,7 +879,11 @@ impl<'a> Moment<'a> {
         let mut named: BTreeSet<&str> = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).filter(|e| self.agent.means(tool, e)).collect();
         let effect = effect_of(tool).or(named.pop_last()).unwrap_or(&lower);
         // A call can have a part under a second name that the agent's tool leaves out. So each place, address and text that gal finds counts, and none hides another.
-        let paths: Vec<&str> = ["file_path", "notebook_path", "path", "filePath"].into_iter().filter_map(text).collect();
+        // `filePath` is how the tools of OpenCode name a place. For another agent it adds one, and by itself it makes none certain.
+        let mut paths: Vec<&str> = ["file_path", "notebook_path", "path"].into_iter().filter_map(text).collect();
+        if self.agent == Agent::OpenCode || !paths.is_empty() {
+            paths.extend(text("filePath"));
+        }
         let mut urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
         if let Some(url) = text("url").filter(|url| !urls.contains(url)) {
             urls.push(url);
