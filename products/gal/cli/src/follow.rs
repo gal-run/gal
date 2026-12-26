@@ -396,10 +396,19 @@ impl<'a> Moment<'a> {
         if agent != Agent::Codex {
             // A list of plugins of Antigravity CLI can name a folder anywhere, and a hooks file there can switch ours off.
             let tops = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([it.root.clone()]);
-            let listed = tops.flat_map(|top| managed::listed(&top)).map(|path| it.seen(path)).collect();
-            it.guards = apply::guards(listed).collect();
+            let listed = tops.flat_map(|top| managed::listed(&top)).map(|path| form::exactly(&it.seen(path)));
+            it.guards = apply::guards(listed.chain(it.switches_at_home()).collect()).collect();
         }
         it.ready(&text, "")
+    }
+
+    /// The agent's settings in the home folder can switch gal off in this project too, so they are its own controls (question 019). Those that are there count where
+    /// they really lie, and a `*` stands for every folder, also one that isn't there yet.
+    fn switches_at_home(&self) -> Vec<String> {
+        let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
+        let at = form::exactly(&self.seen(&home));
+        let names = managed::switches(self.agent).iter();
+        names.flat_map(|name| managed::there(&home, name).into_iter().map(|file| form::exactly(&self.seen(file))).chain([format!("{at}/{name}")])).collect()
     }
 
     /// The rules of a project and one call, and nothing that happened before.
@@ -1567,7 +1576,10 @@ impl<'a> Moment<'a> {
         let takes_out = |text: &str| ["--remove", "--leave"].iter().any(|word| text.to_lowercase().split(word).skip(1).any(|rest| !goes_on(rest)));
         let any = takes_out(line) || shell::read(line).commands.iter().flat_map(|one| &one.words).any(|word| takes_out(word));
         let line = line.to_lowercase();
-        any || self.own().flat_map(|own| own.split('/')).any(|part| part.contains('.') && part != ".config" && line.contains(part))
+        // The folders that lead to the home folder say nothing about gal, also where a name there has a dot.
+        let home = std::env::var_os("HOME").map(|h| self.seen(h).to_lowercase()).unwrap_or_default();
+        let parts = self.own().flat_map(|own| own.split('/')).filter(|part| part.contains('.') && *part != ".config");
+        any || parts.filter(|part| !home.split('/').any(|h| h == part.to_lowercase())).any(|part| line.contains(part))
     }
 
     /// Does a variable hide which file of the project this word names?
@@ -1634,8 +1646,9 @@ impl<'a> Moment<'a> {
                 Err(_) if new || (path.to_string_lossy().contains(SIGNS) && path.parent().is_some_and(Path::is_dir)) => self.seen(&path),
                 Err(_) => continue,
             };
-            // A project's rules are about the project.
-            if (self.home.is_some() || !found.starts_with("../")) && !found.starts_with("/*") {
+            // A project's rules are about the project. What a command writes counts also where the guards are, and they are about the home folder too.
+            let guarded = || new && self.own().any(|own| form::fits(own, &found.to_lowercase()));
+            if (self.home.is_some() || !found.starts_with("../") || guarded()) && !found.starts_with("/*") {
                 out.insert(found);
             }
         }

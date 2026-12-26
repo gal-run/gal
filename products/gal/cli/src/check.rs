@@ -87,7 +87,7 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
         }
     }
     // Who changes the rules or the programs changes what holds. That is for a person. A list of plugins names more of their files.
-    let listed = managed::listed(root).iter().filter_map(|f| Some(f.strip_prefix(root).ok()?.display().to_string())).collect();
+    let listed = managed::listed(root).iter().filter_map(|f| Some(form::exactly(&f.strip_prefix(root).ok()?.display().to_string()))).collect();
     let own = follow::of_a_change(root, apply::guards(listed).collect(), &changed)?;
     let mut found = follow::of_a_change(root, items, &changed)?;
     found.asks.extend(own.asks);
