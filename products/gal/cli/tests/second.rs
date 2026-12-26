@@ -729,6 +729,43 @@ fn a_change_of_a_hooks_file_that_a_list_of_plugins_names_is_for_a_person() {
     }
 }
 
+#[test]
+fn a_change_behind_a_link_to_a_file_that_decides_is_for_a_person() {
+    let it = checked();
+    let files = ["tools/hooks.json", "tools/claude.json", "tools/foo/hooks.json", "tools/programs/p", "tools/plugins/x.js", "tools/deep/a.toml", "tools/hook.py"];
+    for name in files {
+        it.put(name, "{}\n");
+    }
+    let links = [(".agents/hooks.json", "../tools/hooks.json"), (".claude/settings.json", "../tools/claude.json"), (".agents/plugins/foo", "../../tools/foo"), (".agents/programs", "../tools/programs"), (".opencode/plugins", "../tools/plugins"), (".gemini/commands/deep", "../../tools/deep"), (".codex/hook.py", "../tools/hook.py")];
+    for (name, to) in links {
+        fs::create_dir_all(it.root.join(name).parent().unwrap()).unwrap();
+        std::os::unix::fs::symlink(to, it.root.join(name)).unwrap();
+    }
+    it.commit();
+    for name in files {
+        it.put(name, "{\"a\": 1}\n");
+    }
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && files.iter().all(|name| said.contains(&format!("  {name}"))), "{said}");
+    // Also once a file there is gone.
+    it.git(&["checkout", "-q", "--", "."]);
+    fs::remove_file(it.root.join("tools/programs/p")).unwrap();
+    assert!(it.gal(&["check"]).1.contains("  tools/programs/p"));
+    it.git(&["checkout", "-q", "--", "."]);
+    // And in a project inside the project that wasn't fetched, git names only its folder.
+    let lib = Shop::new(&[("hooks.json", "{}\n")]);
+    it.git(&["-c", "protocol.file.allow=always", "submodule", "--quiet", "add", lib.root.to_str().unwrap(), "libs/lib"]);
+    it.put(".agents/plugins.json", "{\"entries\": [{\"path\": \"libs/lib\"}]}");
+    it.commit();
+    it.put("libs/lib/hooks.json", "{\"a\": 1}\n");
+    it.git(&["-C", "libs/lib", "commit", "-qam", "x"]);
+    it.commit();
+    fs::remove_dir_all(it.root.join("libs/lib")).unwrap();
+    fs::create_dir(it.root.join("libs/lib")).unwrap();
+    let (code, said) = it.gal(&["check", "--since", "HEAD~1"]);
+    assert!(code == 1 && said.contains("A person has to say yes to this\n  libs/lib/"), "{said}");
+}
+
 /// A change can't decide by which rules it is checked.
 #[test]
 fn a_change_cant_take_the_rules_away() {

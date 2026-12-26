@@ -2,11 +2,12 @@
 //! merged passes here, whoever wrote it (Theorem 4: whoever stands at the only way to the effect needs to know none of the ways there).
 
 use crate::apply::{self, count};
+use crate::agent::Agent;
 use crate::follow::{self, real, Checked};
 use crate::form::{self, Item};
 use crate::table::{clean, colour, paint};
 use crate::{finish, managed, scan};
-use std::collections::VecDeque;
+use std::collections::{BTreeSet, VecDeque};
 use std::path::{Component, Path, PathBuf};
 
 const USAGE: &str = "usage: gal check [FOLDER] [--since STATE] [--reviewed]
@@ -87,12 +88,57 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
             }
         }
     }
-    // Who changes the rules or the programs changes what holds. That is for a person. A list of plugins names more of their files.
-    let listed = managed::listed(root).iter().flat_map(|file| git_names(root, file)).collect();
-    let own = follow::of_a_change(root, apply::guards(listed).collect(), &changed)?;
+    // Who changes the rules, the programs or what can switch them off changes what holds. That is for a person. Of a project inside the project that wasn't fetched, git
+    // names only the folder.
+    let mut own = own_names(root);
+    let unfetched = changed.keys().filter(|name| name.ends_with('/')).map(|name| form::exactly(name)).filter(|folder| own.iter().any(|own| own.starts_with(folder.as_str())));
+    // A pattern takes no `/` at its end, so it says that it means what lies in the folder.
+    let unfetched: Vec<String> = unfetched.map(|folder| folder + "*").collect();
+    own.extend(unfetched);
+    let own = follow::of_a_change(root, apply::guards(own).collect(), &changed)?;
     let mut found = follow::of_a_change(root, items, &changed)?;
     found.asks.extend(own.asks);
     Ok((changed.len(), found))
+}
+
+/// The names under which git can report a change of what decides what holds: the rules, the programs, the settings of the agents and the hooks files that a list of
+/// plugins names, also where links lead to them.
+fn own_names(root: &Path) -> Vec<String> {
+    let patterns = apply::OWN.iter().map(|path| path.replace("/**", "/*"));
+    let patterns = patterns.chain(Agent::ALL.into_iter().flat_map(|agent| managed::switches(agent).iter()).map(|name| name.to_string()));
+    let (mut names, mut seen) = (Vec::new(), BTreeSet::new());
+    for pattern in patterns {
+        // The pattern of a folder covers all in it. What a link to the folder or in it leads to counts too, also once a file there is gone.
+        match pattern.strip_suffix("/*") {
+            Some(folder) => {
+                let folder = root.join(folder);
+                names.extend(covering(root, &folder));
+                behind(root, &folder, &mut seen, &mut names);
+            }
+            None => names.extend(managed::there(root, &pattern).iter().flat_map(|file| git_names(root, file))),
+        }
+        names.push(pattern);
+    }
+    names.extend(managed::listed(root).iter().flat_map(|file| git_names(root, file)));
+    names
+}
+
+/// The names under which git can report a change behind a link or a folder: the way there and all in what it leads to.
+fn covering(root: &Path, path: &Path) -> impl Iterator<Item = String> {
+    git_names(root, path).into_iter().flat_map(|name| [format!("{name}/*"), name])
+}
+
+/// Adds those behind each link in this folder. A link can lead in a circle, so each folder is read once.
+fn behind(root: &Path, folder: &Path, seen: &mut BTreeSet<PathBuf>, names: &mut Vec<String>) {
+    let Some(real) = folder.canonicalize().ok().filter(|real| seen.insert(real.clone())) else { return };
+    for entry in std::fs::read_dir(real).into_iter().flatten().flatten().map(|entry| folder.join(entry.file_name())) {
+        if entry.is_symlink() {
+            names.extend(covering(root, &entry));
+        }
+        if entry.is_dir() {
+            behind(root, &entry, seen, names);
+        }
+    }
 }
 
 /// The names under which git can report a change that matters for this file: each link on the way to it, which a change can point somewhere else, and where the way
