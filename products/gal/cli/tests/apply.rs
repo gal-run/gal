@@ -1807,6 +1807,76 @@ fn gemini_cli_and_opencode_get_the_same_rules_in_their_own_words() {
     assert_eq!(others(p.all()), others(before));
 }
 
+/// A call can have a part twice, or under a name that the agent's tool leaves out. None of that may hide the part that the tool takes.
+#[test]
+fn no_part_of_a_call_hides_another() {
+    let items = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", text = \"password\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"connect\", target = \"example.org\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", target = \"*.txt\" }\nreplace = [\"draft\", \"final\"]\n\n[[control]]\non = { effect = \"mcp__files__save\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", text = \"^secret:\" }\ndecide = \"deny\"\n\n[end]\n";
+    let p = Project::new(items);
+    p.put("secrets/key", "x");
+    p.put("src/a.md", "x");
+    let out = p.gal(&["apply", "--for", "gemini", "--for", "opencode"], None);
+    assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+    let refused = |agent: &str, tool: &str, input: Value| {
+        let moment = if agent == "gemini" { "BeforeTool" } else { "PreToolUse" };
+        let denies = |said: Value| said["decision"] == "deny" || said["refuse"].is_string() || said["hookSpecificOutput"]["permissionDecision"] == "deny";
+        p.follow(agent, "one", moment, tool, input).map_or(true, denies)
+    };
+    let file = |name: &str| p.root.join(name);
+    for (agent, tool, input) in [
+        // A search goes through the whole project, whatever another name says.
+        ("gemini", "grep_search", json!({ "pattern": "x", "file_path": "src" })),
+        ("gemini", "grep_search", json!({ "pattern": "x", "path": "src" })),
+        ("gemini", "grep_search", json!({ "pattern": "x", "include": "*.md" })),
+        ("gemini", "read_many_files", json!({ "include": ["secrets/**"], "file_path": "src/a.md" })),
+        ("opencode", "grep", json!({ "pattern": "x", "file_path": "src" })),
+        ("opencode", "grep", json!({ "pattern": "x", "dir_path": "src" })),
+        ("opencode", "grep", json!({ "pattern": "x", "glob": "*.md" })),
+        ("opencode", "grep", json!({ "pattern": "x", "filePath": "src" })),
+        ("opencode", "read", json!({ "filePath": file("secrets/key"), "notebook_path": "src/a.md" })),
+        // What is written is all the text that there is.
+        ("gemini", "replace", json!({ "file_path": file("src/a.md"), "old_string": "x", "new_string": "password", "content": "x" })),
+        ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "password", "content": "x" })),
+        ("opencode", "write", json!({ "filePath": file("src/b.md"), "content": "password", "new_string": "x" })),
+        ("gemini", "replace", json!({ "file_path": file("a.txt"), "old_string": "x", "new_string": "a draft", "content": "x" })),
+        // And the address counts also beside a file.
+        ("gemini", "web_fetch", json!({ "prompt": "Read https://example.org/a", "file_path": "src/a.md" })),
+        ("opencode", "webfetch", json!({ "url": "https://example.org/a", "path": "src/a.md" })),
+        // In every agent, each place counts: a search's folder, and what a server's tool calls its file.
+        ("claude", "Grep", json!({ "pattern": "x", "file_path": "src/a.md", "path": "." })),
+        ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "path": "secrets/key" })),
+        ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "filePath": "secrets/key" })),
+        // A name that is another tool's word changes nothing: not the command that runs, and not the file of a server's tool.
+        ("opencode", "bash", json!({ "command": "git push origin main", "patchText": "ls" })),
+        ("opencode", "files_save", json!({ "file_path": "secrets/key", "filePath": "src/a.md" })),
+        // Each text counts by itself too, as a rule can be about its first line.
+        ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "secret: 1", "content": "x" })),
+        // Nor does another name narrow a search of Claude Code, which goes everywhere without a folder.
+        ("claude", "Grep", json!({ "pattern": "x", "file_path": "src" })),
+        ("claude", "Grep", json!({ "pattern": "x", "filePath": "src" })),
+        ("claude", "Grep", json!({ "pattern": "x", "include": "*.md" })),
+    ] {
+        assert!(refused(agent, tool, input.clone()), "{agent} {tool} {input}");
+    }
+    for (agent, tool, input) in [
+        ("gemini", "grep_search", json!({ "pattern": "x", "dir_path": "src" })),
+        ("gemini", "grep_search", json!({ "pattern": "x", "include_pattern": "*.md" })),
+        ("opencode", "grep", json!({ "pattern": "x", "path": "src" })),
+        ("opencode", "grep", json!({ "pattern": "x", "include": "*.md" })),
+        ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "y" })),
+        ("opencode", "bash", json!({ "command": "ls", "patchText": "git push origin main" })),
+        ("claude", "Grep", json!({ "pattern": "x", "path": "src" })),
+        ("claude", "Grep", json!({ "pattern": "x", "glob": "*.md" })),
+    ] {
+        assert!(!refused(agent, tool, input.clone()), "{agent} {tool} {input}");
+    }
+    // A search for names has its own rules, and one without a folder counts against each of them.
+    let names = Project::new("[[control]]\non = { effect = \"search\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n");
+    for name in ["file_path", "filePath"] {
+        let said = names.follow("claude", "one", "PreToolUse", "Glob", json!({ "pattern": "**/*", (name): "src/a.md" })).unwrap();
+        assert_eq!(said["hookSpecificOutput"]["permissionDecision"], "deny", "{name}: {said}");
+    }
+}
+
 /// Everything that decides what Claude Code does, in one text that `gal` itself can read, and nothing in it that has to stay secret.
 #[test]
 fn the_whole_agent_is_one_text() {
