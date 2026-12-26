@@ -4,7 +4,10 @@
 //! on: a question to a person was open, a program was running, the agent had stopped and the next message had not come yet, or the model was at work. gal adds these
 //! up, for each folder in which a session was started.
 //!
-//! It takes the times, the names of tools and the folders, never a text. It starts nothing, asks no model, keeps nothing and sends nothing.
+//! It also adds up the tokens that each model read and wrote, the ones of helpers too: every answer of a model says how many.
+//!
+//! It takes the times, the names of tools and models, the counts of tokens and the folders, never a text. It starts nothing, asks no model, keeps nothing and sends
+//! nothing.
 
 use crate::apply::count;
 use crate::form::days;
@@ -23,14 +26,15 @@ use std::sync::atomic::{AtomicUsize, Ordering};
 const USAGE: &str = "usage: gal time [FOLDER or SESSION.jsonl] [--days N]
 
 Shows where the time of your agents went: waiting for your answer, programs running, the model at work,
-and after the agent had stopped, for each folder in which a session was started. It reads the lists that Claude Code,
-Codex and GAL Raptor keep of each session on this computer.
+and after the agent had stopped, for each folder in which a session was started. Below it, the tokens that each
+model read and wrote. It reads the lists that Claude Code, Codex and GAL Raptor keep of each session on this computer.
 
   FOLDER          only the sessions that were started in it, or below it
   SESSION.jsonl   one session
   --days N        the last N days. 7 if you don't say
 
-Of the lists it takes the times, the names of tools and the folders, never a text. Nothing leaves this computer.";
+Of the lists it takes the times, the names of tools and models, the counts of tokens and the folders, never a text.
+Nothing leaves this computer.";
 
 const STATES: [&str; 4] = ["waiting for your answer", "programs running", "the model at work", "the agent had stopped"];
 const ANSWER: usize = 0;
@@ -71,6 +75,43 @@ struct Session {
     agent: &'static str,
     folder: String,
     steps: Vec<Step>,
+    used: Vec<Used>,
+}
+
+/// What one answer of a model read and wrote, in tokens.
+struct Used {
+    at: i64,
+    model: String,
+    /// All that it read, and of that what came from the cache.
+    read: u64,
+    cached: u64,
+    wrote: u64,
+    /// The answer's own name, so that it is counted once.
+    id: String,
+}
+
+/// An answer in a list of Claude Code. Its lines are one or more, each with the same numbers.
+fn claude_used(line: &Value) -> Option<Used> {
+    let message = &line["message"];
+    let (model, used) = (message["model"].as_str()?, message["usage"].as_object()?);
+    let n = |key: &str| used.get(key).and_then(Value::as_u64).unwrap_or(0);
+    let read = n("input_tokens") + n("cache_creation_input_tokens") + n("cache_read_input_tokens");
+    let id = message["id"].as_str().or_else(|| line["uuid"].as_str())?.to_string();
+    let at = millis(line["timestamp"].as_str()?)?;
+    // Claude Code writes answers of its own, with no model behind them.
+    (line["type"] == "assistant" && model != "<synthetic>").then(|| Used { at, model: model.to_string(), read, cached: n("cache_read_input_tokens"), wrote: n("output_tokens"), id })
+}
+
+/// A count of Codex or of GAL Raptor. It says the sum so far and what the last answer added, and it can come twice.
+fn codex_used(line: &Value, model: &str, sum: &mut u64) -> Option<Used> {
+    let info = &line["payload"]["info"];
+    let total = info["total_token_usage"]["total_tokens"].as_u64()?;
+    if total <= std::mem::replace(sum, total) {
+        return None;
+    }
+    let n = |key: &str| info["last_token_usage"][key].as_u64().unwrap_or(0);
+    let time = line["timestamp"].as_str()?;
+    Some(Used { at: millis(time)?, model: model.to_string(), read: n("input_tokens"), cached: n("cached_input_tokens"), wrote: n("output_tokens"), id: format!("{time}:{total}") })
 }
 
 /// When a line was written, from a time such as 2026-12-24T09:18:05.123Z.
@@ -123,23 +164,34 @@ fn codex(line: &Value, in_turn: &mut bool) -> Option<Step> {
     Some(step)
 }
 
-/// Reads one list. `None` if it can't be read, or if no person started the session: helpers' lists aren't counted.
+/// Reads one list. `None` if it can't be read. Of a helper's list only the tokens count, not the time.
 fn read(list: &Path, agent: Option<&'static str>) -> Option<Session> {
     let mut lines = BufReader::new(fs::File::open(list).ok()?).split(b'\n').map_while(Result::ok).peekable();
     // A list of Codex begins with where the session was started.
     let first: Value = lines.peek().and_then(|line| serde_json::from_slice(line).ok()).unwrap_or_default();
     let (as_codex, about) = (first["type"] == "session_meta", &first["payload"]);
-    if about["thread_source"].as_str().is_some_and(|source| source != "user") {
-        return None;
-    }
-    let wanted = Regex::new(if as_codex { "_call|task_|turn_aborted" } else { r#""(user|assistant)""# }).ok()?;
-    let mut session = Session { agent: agent.unwrap_or(if as_codex { "Codex" } else { "Claude Code" }), folder: word(&about["cwd"]), steps: Vec::new() };
-    let mut in_turn = false;
+    let helper = about["thread_source"].as_str().is_some_and(|source| source != "user");
+    let wanted = Regex::new(if as_codex { "_call|task_|turn_aborted|token_count|turn_context" } else { r#""(user|assistant)""# }).ok()?;
+    let mut session = Session { agent: agent.unwrap_or(if as_codex { "Codex" } else { "Claude Code" }), folder: word(&about["cwd"]), steps: Vec::new(), used: Vec::new() };
+    let (mut in_turn, mut model, mut sum) = (false, String::new(), 0);
     for line in lines.filter(|line| wanted.is_match(line)).filter_map(|line| serde_json::from_slice::<Value>(&line).ok()) {
         if session.folder.is_empty() {
             session.folder = word(&line["cwd"]);
         }
-        session.steps.extend(if as_codex { codex(&line, &mut in_turn) } else { claude(&line) });
+        if line["type"] == "turn_context" {
+            model = word(&line["payload"]["model"]);
+        }
+        let used = if !as_codex { claude_used(&line) } else if line["payload"]["type"] == "token_count" { codex_used(&line, &model, &mut sum) } else { None };
+        if let Some(used) = used {
+            // The lines of one answer follow each other, and the last has all of it.
+            if session.used.last().is_some_and(|last| last.id == used.id) {
+                session.used.pop();
+            }
+            session.used.push(used);
+        }
+        if !helper {
+            session.steps.extend(if as_codex { codex(&line, &mut in_turn) } else { claude(&line) });
+        }
     }
     Some(session)
 }
@@ -180,13 +232,24 @@ fn measure(steps: &mut [Step], since: i64) -> ([i64; 4], Vec<i64>) {
     (spent, waits)
 }
 
+/// What is in these folders, those that can be read.
+fn inside(folders: Vec<PathBuf>) -> Vec<PathBuf> {
+    folders.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path()).collect()
+}
+
+/// The lists of the helpers of these sessions of Claude Code, which it keeps in a folder beside each.
+fn helpers(lists: &[PathBuf]) -> Vec<PathBuf> {
+    inside(lists.iter().map(|list| list.with_extension("").join("subagents")).collect()).into_iter().filter(|f| f.extension().is_some_and(|e| e == "jsonl")).collect()
+}
+
 /// The lists that changed since then, each with the name of its agent.
 fn lists(since: i64) -> Vec<(&'static str, PathBuf)> {
     let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
-    let inside = |folders: Vec<PathBuf>| folders.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path()).collect::<Vec<_>>();
     // Claude Code has a folder for each place where it was started.
     let claude = guide::own_folder().map(|f| f.join("projects")).into_iter().collect();
-    let mut out: Vec<(&str, PathBuf)> = inside(inside(claude)).into_iter().map(|f| ("Claude Code", f)).collect();
+    let mine = inside(inside(claude));
+    let helpers = helpers(&mine);
+    let mut out: Vec<(&str, PathBuf)> = mine.into_iter().chain(helpers).map(|f| ("Claude Code", f)).collect();
     // Codex and GAL Raptor have a folder for each day. GAL Raptor comes first: inside it, CODEX_HOME is its own.
     let raptor = std::env::var_os("GAL_RAPTOR_ENGINE_HOME").map(PathBuf::from).into_iter();
     let raptor = raptor.chain(["engine-home", "codex-home"].map(|name| home.join(".local/share/gal-raptor").join(name))).map(|f| ("GAL Raptor", f));
@@ -257,6 +320,31 @@ fn folder_name(folder: &str) -> String {
     }
 }
 
+/// A count of tokens, short: 950, 12 k, 4.2 M.
+fn short(n: u64) -> String {
+    match [(1_000_000_000, "B"), (1_000_000, "M"), (1_000, "k")].into_iter().find(|(size, _)| n >= *size) {
+        Some((size, unit)) if n < 10 * size => format!("{:.1} {unit}", n as f64 / size as f64),
+        Some((size, unit)) => format!("{} {unit}", (n + size / 2) / size),
+        None => n.to_string(),
+    }
+}
+
+/// The tokens by model, the model that used the most first.
+fn tokens(models: BTreeMap<String, [u64; 4]>) -> String {
+    if models.is_empty() {
+        return String::new();
+    }
+    let wide = models.keys().map(|name| name.chars().count()).fold(16, usize::max);
+    let mut models: Vec<(String, [u64; 4])> = models.into_iter().collect();
+    models.sort_by_key(|(_, [_, read, _, wrote])| std::cmp::Reverse(read + wrote));
+    let mut out = format!("\n{}\n", paint(&format!("{:wide$}  answers     read  from cache    wrote", "Tokens, by model"), "1", colour()));
+    for (name, [answers, read, cached, wrote]) in models {
+        let part = (100 * cached + read / 2).checked_div(read).unwrap_or(0);
+        let _ = writeln!(out, "{name:wide$}  {answers:>7}  {:>7}  {part:>8} %  {:>7}", short(read), short(wrote));
+    }
+    out
+}
+
 fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
     let one = asked.as_ref().filter(|path| path.is_file());
     let root = match (&asked, one) {
@@ -264,18 +352,30 @@ fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
         _ => None,
     };
     let since = if one.is_some() { i64::MIN } else { watch::now() * 1000 - days as i64 * 86_400_000 };
-    let lists = match one {
-        Some(file) => vec![(None, file.clone())],
+    let lists: Vec<_> = match one {
+        Some(file) => std::iter::once(file.clone()).chain(helpers(std::slice::from_ref(file))).map(|list| (None, list)).collect(),
         None => lists(since).into_iter().map(|(agent, list)| (Some(agent), list)).collect(),
     };
     let (mut total, mut waits) = ([0; 4], Vec::new());
     let mut agents: BTreeMap<&str, usize> = BTreeMap::new();
     let mut folders: BTreeMap<String, [i64; 4]> = BTreeMap::new();
+    // By model: how many answers, and the tokens read, read from the cache, and written.
+    let mut models: BTreeMap<String, [u64; 4]> = BTreeMap::new();
+    let mut counted = HashSet::new();
     let mut sessions = read_all(&lists);
     mark_copies(&mut sessions);
     for mut session in sessions {
+        if root.as_ref().is_some_and(|root| !Path::new(&session.folder).starts_with(root)) {
+            continue;
+        }
+        for used in session.used.into_iter().filter(|used| used.at >= since) {
+            if counted.insert(used.id) {
+                let sum = models.entry(clean(if used.model.is_empty() { "not said" } else { &used.model })).or_default();
+                *sum = [sum[0] + 1, sum[1] + used.read, sum[2] + used.cached, sum[3] + used.wrote];
+            }
+        }
         let (spent, waited) = measure(&mut session.steps, since);
-        if spent == [0; 4] || root.as_ref().is_some_and(|root| !Path::new(&session.folder).starts_with(root)) {
+        if spent == [0; 4] {
             continue;
         }
         let folder = folders.entry(folder_name(&session.folder)).or_default();
@@ -290,6 +390,7 @@ fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
     let all: i64 = total.iter().sum();
     if all == 0 {
         return Ok(match one {
+            _ if !models.is_empty() => format!("These are only lists of helpers, so there is no time of yours to add up. Their tokens {when}:\n{}", tokens(models)),
             Some(_) => "There is no time to add up in this file: it isn't a session of Claude Code, Codex or GAL Raptor.\n".to_string(),
             None => format!("There is no session of Claude Code, Codex or GAL Raptor here {when}.\n"),
         });
@@ -321,6 +422,7 @@ fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
     } else if let Some(name) = folders.keys().next() {
         let _ = writeln!(out, "\nStarted in {name}");
     }
+    out += &tokens(models);
     out += "\nStopped means that the agent had ended its turn, also if work that it left in the background still ran. A wait for your permission counts as a program's time.\n";
     Ok(out)
 }

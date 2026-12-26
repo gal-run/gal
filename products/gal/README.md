@@ -26,7 +26,7 @@ Does it arrive?                   Claude Code    Codex
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
 | `gal try` | breaks each rule on purpose, and shows which ones hold. With `--past`, it shows what they would have stopped in your last days |
 | `gal check` | checks a change against your rules [before it is merged](docs/check.md) |
-| `gal time` | shows [where the time of your agents went](docs/time.md) |
+| `gal time` | shows [where the time of your agents went, and their tokens](docs/time.md) |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal remember` | notes something for [everyone in your group](docs/remember.md), and for nobody else |
 | `gal send` | shows your team what arrives, what holds and who decided, in the web app |

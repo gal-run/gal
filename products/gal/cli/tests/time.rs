@@ -137,3 +137,54 @@ fn only_the_days_that_were_asked_for_count() {
     let (code, said) = time(dir.path(), &["--days", "many"]);
     assert_eq!(code, 2, "{said}");
 }
+
+/// What each model read and wrote is added up: an answer once, also from a resumed list, helpers too, and Codex's sums by what each answer added.
+#[test]
+fn the_tokens_of_each_model_are_counted_once() {
+    let dir = tempfile::tempdir().unwrap();
+    let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
+    let t = |minute: u64| at(now, 100 - minute);
+    let shop = dir.path().join("work/shop").display().to_string();
+    let said = |minute: u64, id: &str, model: &str, [input, written, read, out]: [u64; 4]| {
+        json!({"type": "assistant", "uuid": format!("line-{id}-{minute}"), "timestamp": t(minute), "cwd": shop, "message": {"role": "assistant", "id": id, "model": model,
+            "content": [{"type": "text", "text": "SECRET-ANSWER"}], "usage": {"input_tokens": input, "cache_creation_input_tokens": written, "cache_read_input_tokens": read, "output_tokens": out}}})
+    };
+    let asked = json!({"type": "user", "uuid": "asked", "timestamp": t(0), "cwd": shop, "message": {"role": "user", "content": "SECRET-REQUEST"}});
+    // One answer in two lines, an answer of another model, and one that Claude Code wrote itself.
+    let list = [asked, said(1, "m1", "claude-opus-test", [10, 90, 900, 50]), said(2, "m1", "claude-opus-test", [10, 90, 900, 50]),
+        said(3, "m2", "claude-haiku-test", [5, 0, 0, 7]), said(4, "m4", "<synthetic>", [0, 0, 0, 900])];
+    write(&dir.path().join(".claude/projects/-work-shop/one.jsonl"), &list);
+    write(&dir.path().join(".claude/projects/-work-shop/resumed.jsonl"), &list);
+    let mut helper = said(5, "m3", "claude-opus-test", [0, 0, 2000, 100]);
+    helper["isSidechain"] = json!(true);
+    write(&dir.path().join(".claude/projects/-work-shop/one/subagents/agent-a.jsonl"), &[helper]);
+    let line = |minute: u64, of: &str, payload: Value| json!({"timestamp": t(minute), "type": of, "payload": payload});
+    let count = |minute: u64, total: u64, input: u64, cached: u64, out: u64| {
+        line(minute, "event_msg", json!({"type": "token_count", "info": {"total_token_usage": {"total_tokens": total},
+            "last_token_usage": {"input_tokens": input, "cached_input_tokens": cached, "output_tokens": out}}}))
+    };
+    let meta = |source: &str| line(0, "session_meta", json!({"cwd": shop, "thread_source": source}));
+    let model = |name: &str| line(0, "turn_context", json!({"model": name}));
+    write(&dir.path().join(".codex/sessions/2026/12/26/rollout-one.jsonl"),
+        &[meta("user"), model("gpt-x"), line(0, "event_msg", json!({"type": "task_started"})), count(1, 100, 80, 40, 20), count(2, 100, 80, 40, 20), count(3, 250, 120, 60, 30),
+            line(4, "event_msg", json!({"type": "task_complete"}))]);
+    write(&dir.path().join(".codex/sessions/2026/12/26/rollout-helper.jsonl"), &[meta("subagent"), model("gpt-y"), count(1, 1_512_000, 1_500_000, 0, 12_000)]);
+    fs::create_dir_all(dir.path().join("work/shop")).unwrap();
+
+    let (code, out) = time(dir.path(), &[]);
+    assert_eq!(code, 0, "{out}");
+    has(&out, &[
+        "Tokens, by model   answers     read  from cache    wrote\n\
+         gpt-y                    1    1.5 M         0 %     12 k\n\
+         claude-opus-test         2    3.0 k        97 %      150\n\
+         gpt-x                    2      200        50 %       50\n\
+         claude-haiku-test        1        5         0 %        7\n",
+        // Neither the helpers nor the copy of a list add a session.
+        "2 sessions (Claude Code 1, Codex 1)",
+    ]);
+    // One session, with its helpers.
+    let (_, out) = time(dir.path(), &[".claude/projects/-work-shop/one.jsonl"]);
+    has(&out, &["claude-opus-test         2    3.0 k        97 %      150"]);
+    let (_, out) = time(dir.path(), &[".codex/sessions/2026/12/26/rollout-helper.jsonl"]);
+    has(&out, &["These are only lists of helpers, so there is no time of yours to add up. Their tokens in this session:", "gpt-y"]);
+}

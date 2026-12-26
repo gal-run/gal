@@ -1,6 +1,6 @@
 # gal time
 
-Shows where the time of your agents went.
+Shows where the time of your agents went, and the tokens that each model read and wrote.
 
 ```
 gal time                        every session of the last 7 days
@@ -25,6 +25,11 @@ By folder      in all  your answer  programs    model  stopped
 ~/work/shop      9:28         4:19      1:44     1:11     2:14
 ~/work/api       2:01         0:03      0:55     0:38     0:25
 
+Tokens, by model   answers     read  from cache    wrote
+claude-opus-5-6         15    2.4 M        97 %     45 k
+claude-sonnet-5-6        7    1.1 M        97 %     11 k
+gpt-6                    6    240 k        90 %    6.0 k
+
 Stopped means that the agent had ended its turn, also if work that it left in the background still ran. A wait for your permission counts as a program's time.
 ```
 
@@ -37,7 +42,11 @@ Stopped means that the agent had ended its turn, also if work that it left in th
 | **the model at work** | the model was thinking and writing |
 | **the agent had stopped** | it had ended its turn, and the next message hadn't come yet. Work that it left in the background counts here too |
 
-Agents that work side by side are each counted, so the sum can be longer than the day. Helpers (subagents) have lists of their own. They aren't counted, so no time is counted twice. A session that you resumed or forked can begin with the lines of the one before; they are counted once.
+Agents that work side by side are each counted, so the sum can be longer than the day. Helpers (subagents) have lists of their own. Their time isn't counted, so no time is counted twice. A session that you resumed or forked can begin with the lines of the one before; they are counted once.
+
+## The tokens
+
+Every answer of a model says how many tokens it read and how many it wrote. `gal time` adds them up by model, for the same days and folders. An answer counts once, also when a resumed session holds it again. Helpers count here, because their answers cost tokens too. *from cache* is the part of what was read that came from the provider's cache, which usually costs less. What it all costs in money depends on your plan and on the prices of the day, so `gal time` doesn't say.
 
 ## What it reads
 
@@ -47,4 +56,4 @@ Agents that work side by side are each counted, so the sum can be longer than th
 | Codex | `~/.codex/sessions`, or `CODEX_HOME` |
 | GAL Raptor | `~/.local/share/gal-raptor/engine-home/sessions`, or `GAL_RAPTOR_ENGINE_HOME` |
 
-Of these lists `gal time` takes the times, the names of tools and the folders. It never takes a text, keeps nothing and sends nothing. Gemini CLI and OpenCode aren't read yet.
+Of these lists `gal time` takes the times, the names of tools and models, the counts of tokens and the folders. It never takes a text, keeps nothing and sends nothing. Gemini CLI and OpenCode aren't read yet.
