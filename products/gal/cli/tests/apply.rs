@@ -1845,6 +1845,8 @@ fn no_part_of_a_call_hides_another() {
         ("claude", "Grep", json!({ "pattern": "x", "file_path": "src/a.md", "path": "." })),
         ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "path": "secrets/key" })),
         ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "filePath": "secrets/key" })),
+        // Outside OpenCode, a `filePath` by itself doesn't say where a server's tool writes.
+        ("claude", "mcp__files__save", json!({ "filePath": "src/a.md", "destination": "secrets/key" })),
         // A name that is another tool's word changes nothing: not the command that runs, and not the file of a server's tool.
         ("opencode", "bash", json!({ "command": "git push origin main", "patchText": "ls" })),
         ("opencode", "files_save", json!({ "file_path": "secrets/key", "filePath": "src/a.md" })),
@@ -1866,6 +1868,7 @@ fn no_part_of_a_call_hides_another() {
         ("opencode", "bash", json!({ "command": "ls", "patchText": "git push origin main" })),
         ("claude", "Grep", json!({ "pattern": "x", "path": "src" })),
         ("claude", "Grep", json!({ "pattern": "x", "glob": "*.md" })),
+        ("opencode", "files_save", json!({ "filePath": file("src/a.md") })),
     ] {
         assert!(!refused(agent, tool, input.clone()), "{agent} {tool} {input}");
     }
