@@ -16,7 +16,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 ### Fixed
 
 - **The web app's docs have pages for `gal time` and `gal numbers`.** They were missing.
-- **A variable can have the name of a folder.** After `tmp=$(mktemp -d)`, a read such as `cat "$tmp/.env"` was refused: the `tmp` in `/tmp` was taken for a second use of the name.
+- **A variable can have the name of the temporary folder.** After `tmp=$(mktemp -d)`, a read such as `cat "$tmp/.env"` was refused: `gal` writes the new folder into the line, and took the `tmp` in it for a second use of the name. On a Mac, so was `T=$(mktemp -d)`.
 
 ## [0.8.0](https://github.com/gal-run/gal/releases/tag/v0.8.0) - 2026-12-26
 
