@@ -73,7 +73,10 @@ fn compare(project: &Path, under: &str, since: &str, about: &dyn Fn(&str) -> boo
     let split = |list: String, id: usize| -> Vec<(String, String, String)> {
         list.split('\0').filter_map(|line| line.split_once('\t')).filter_map(|(about, name)| Some((name.into(), about.split(' ').next()?.into(), about.split(' ').nth(id)?.into()))).collect()
     };
-    let mut old: BTreeMap<String, String> = split(text(&["ls-tree", "-r", "-z", tree.trim()])?, 2).into_iter().map(|(name, _, id)| (name, id)).collect();
+    let kept = split(text(&["ls-tree", "-r", "-z", tree.trim()])?, 2);
+    // Those that were files or links, and not projects in the project.
+    let files: BTreeSet<String> = kept.iter().filter(|(_, mode, _)| mode != "160000").map(|(name, ..)| name.clone()).collect();
+    let mut old: BTreeMap<String, String> = kept.into_iter().map(|(name, _, id)| (name, id)).collect();
     let mut now: BTreeMap<String, (String, String)> = split(text(&["ls-files", "-z", "-t", "--stage"])?, 2).into_iter().map(|(name, tag, id)| (name, (tag, id))).collect();
     let others = text(&["ls-files", "-z", "--others", "--exclude-standard"])?;
     now.extend(others.split('\0').filter(|n| !n.is_empty()).map(|n| (n.trim_end_matches('/').to_string(), Default::default())));
@@ -89,6 +92,10 @@ fn compare(project: &Path, under: &str, since: &str, about: &dyn Fn(&str) -> boo
                 out.insert(whole, before.map(|id| Kept { project: project.into(), id }));
             }
             continue;
+        }
+        // A file or a link whose place a folder took is gone, also while the index still names it.
+        if let Some(id) = before.clone().filter(|_| files.contains(&name) && about(&whole)) {
+            out.insert(whole.clone(), Some(Kept { project: project.into(), id }));
         }
         let fetched = path.join(".git").exists();
         if !fetched {

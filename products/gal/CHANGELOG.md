@@ -9,6 +9,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **A project's rules also ask before a change of an agent's settings in your home folder.** A file such as `~/.claude/settings.json` can switch `gal` off in every project, and an agent could change it without asking you, with a file tool, a command, a search or a copy of a whole folder.
 - **A company's rules also guard a settings file that is a link to somewhere else.** If such a link led outside your home folder and the project, an agent could change the file without the question that `gal join` promises.
 - **A rule holds also when a call says more than its tool takes.** `gal follow` checks every file, address and text of a call. It takes the folder and the file pattern of a search, and the command in OpenCode, only under the names that the tool has.
+- **`gal check` also sees a file whose place a folder took.** Such a change did not count until git's index knew it, so a rule about that file did not ask.
 
 ## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26
 
