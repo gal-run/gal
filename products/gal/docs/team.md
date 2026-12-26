@@ -86,6 +86,27 @@ gal send --to https://gal.example.com
 
 If somebody else could have the key, take it away on the same page. It stops at once. A key belongs to the team, so it goes on when the person who made it leaves.
 
+### From GitLab
+
+A GitLab pipeline can send for the team, so that a repository at GitLab shows up in the web app too. Signing in to the web app stays with GitHub. Make a key on the Team page. In the GitLab project, under *Settings > CI/CD > Variables*, add `GAL_URL` with the address of your web app, and `GAL_TOKEN` with the key, *masked* and *protected*. Then add this job to `.gitlab-ci.yml`:
+
+```yaml
+gal:
+  image: alpine:3
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+  variables:
+    GAL_COMPUTER: GitLab CI
+  script:
+    - apk add --no-cache curl
+    - curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | GAL_DIR=/usr/local/bin sh
+    # Under its whole path, so that two repositories of one name stay two projects.
+    - cp -a . "/tmp/$CI_PROJECT_PATH_SLUG"
+    - gal send "/tmp/$CI_PROJECT_PATH_SLUG"
+```
+
+Each push to the default branch then brings the repository's report: what [`gal scan`](scan.md) finds in its files for agents and, if it has a rules file, who decided each rule. The project is named after the repository's whole path, such as `group-project`.
+
 ## Take everything along, or delete it
 
 On the Team page, an owner can download all that the team has here, as one file, and can delete it all: they write the name of the team, and then projects, computers, rules, the record of who decided and the keys are gone. Your GitHub App is taken away from that organization too, so nothing comes back.

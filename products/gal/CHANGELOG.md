@@ -7,6 +7,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 ### Added
 
 - **The team sees what was refused.** A project's page lists what `gal` refused on the team's computers in the last 7 days: when, by which rule and in which agent. Never what the agent tried to do.
+- **Repositories at GitLab show in the web app,** through a CI job that sends each push's report. It's in [the docs for teams](docs/team.md#from-gitlab).
 
 ### Changed
 
