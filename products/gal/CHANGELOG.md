@@ -10,6 +10,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **`gal suggest --conflicts` names lines that can't both be followed**, across your files for agents and those of your subfolders. A model reads them, and `gal` shows only lines that stand there.
 - **`gal scan` names what is risky in a project.** A setting that lets an agent run every command without asking, switches its hooks or sandbox off, or approves every tool server; and a key written into a file that agents read. It never prints the key ([what it looks for](docs/scan.md#what-it-looks-for)).
 - **`gal time`: where the time of your agents went.** Waiting for your answer, programs running, the model at work, or the agent stopped, for each folder, and the tokens that each model read and wrote, from the lists that Claude Code, Codex and GAL Raptor keep of each session on your computer. It reads no text of them and sends nothing ([how](docs/time.md)).
+- **The plugin's skill knows `gal time` and `gal suggest --conflicts`**, and says what `gal suggest` sends.
 
 ## [0.5.0](https://github.com/gal-run/gal/releases/tag/v0.5.0) - 2026-12-26
 

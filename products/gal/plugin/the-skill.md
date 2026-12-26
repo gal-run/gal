@@ -1,12 +1,12 @@
 ---
 name: agent-instructions-and-rules
-description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; or how to use the same instructions in several agents.
+description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; how to use the same instructions in several agents; or where the time and the tokens of their agents went.
 license: Apache-2.0
 ---
 
 # GAL
 
-`gal` is a small command. It shows which files for coding agents arrive at which agent, and it turns a line such as "never read .env" into a rule that holds. It runs on this computer and needs no account. It sends nothing anywhere, except with `gal send`, which this skill doesn't use.
+`gal` is a small command. It shows which files for coding agents arrive at which agent, and it turns a line such as "never read .env" into a rule that holds. It runs on this computer and needs no account. It sends nothing anywhere, except with `gal send`, which this skill doesn't use, and with `gal suggest`, which asks the person's own agent about their lines.
 
 ## Is it here?
 
@@ -24,6 +24,8 @@ curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/relea
 
 If everything arrives, then the agent has read the line and didn't follow it. A sentence is advice. A rule holds each time.
 
+Two lines can also ask for opposite things. `gal suggest --conflicts` names such pairs. It asks the person's own agent, so ask before you run it.
+
 ## Make a rule hold
 
 1. `gal suggest --usual` shows ready rules that fit the project, without a model. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
@@ -33,6 +35,10 @@ If everything arrives, then the agent has read the line and didn't follow it. A 
 5. `gal try` breaks each rule on purpose, in a copy, and shows which ones hold.
 
 What a rule can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md
+
+## Where did the time go?
+
+`gal time` adds up how long the agents of the last 7 days waited for the person, ran programs, waited for their model and stood still, and the tokens of each model. It reads their lists of sessions on this computer and asks no model.
 
 ## What you don't do
 
