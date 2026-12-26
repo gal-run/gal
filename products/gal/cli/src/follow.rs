@@ -359,9 +359,21 @@ impl<'a> Moment<'a> {
             // Until then gal is only asked before a command, and refuses only what is sure.
             helps.clone_from(&items);
         }
+        let mut it = Moment { helps, others, before, ..Moment::of(agent, call, root, items) };
         // Codex's sandbox keeps commands out too. Claude Code's own rules ask only about its file tools.
-        let guards = apply::guards().filter(|_| agent != Agent::Codex).collect();
-        Moment { helps, others, guards, before, ..Moment::of(agent, call, root, items) }.ready(&text, "")
+        if agent != Agent::Codex {
+            it.guards = apply::guards(it.switches_at_home()).collect();
+        }
+        it.ready(&text, "")
+    }
+
+    /// The agent's settings in the home folder can switch gal off in this project too, so they are its own controls (question 019). Those that are there count where
+    /// they really lie.
+    fn switches_at_home(&self) -> Vec<String> {
+        let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
+        let at = form::exactly(&self.seen(&home));
+        let names = managed::switches(self.agent).iter();
+        names.flat_map(|name| [form::exactly(&self.seen(home.join(name))), format!("{at}/{name}")]).collect()
     }
 
     /// The rules of a project and one call, and nothing that happened before.
@@ -1499,7 +1511,10 @@ impl<'a> Moment<'a> {
         let takes_out = |text: &str| ["--remove", "--leave"].iter().any(|word| text.to_lowercase().split(word).skip(1).any(|rest| !goes_on(rest)));
         let any = takes_out(line) || shell::read(line).commands.iter().flat_map(|one| &one.words).any(|word| takes_out(word));
         let line = line.to_lowercase();
-        any || self.own().flat_map(|own| own.split('/')).any(|part| part.contains('.') && part != ".config" && line.contains(part))
+        // The folders that lead to the home folder say nothing about gal, also where a name there has a dot.
+        let home = std::env::var_os("HOME").map(|h| self.seen(h).to_lowercase()).unwrap_or_default();
+        let parts = self.own().flat_map(|own| own.split('/')).filter(|part| part.contains('.') && *part != ".config");
+        any || parts.filter(|part| !home.split('/').any(|h| h == part.to_lowercase())).any(|part| line.contains(part))
     }
 
     /// Does a variable hide which file of the project this word names?
@@ -1566,8 +1581,9 @@ impl<'a> Moment<'a> {
                 Err(_) if new || (path.to_string_lossy().contains(SIGNS) && path.parent().is_some_and(Path::is_dir)) => self.seen(&path),
                 Err(_) => continue,
             };
-            // A project's rules are about the project.
-            if (self.home.is_some() || !found.starts_with("../")) && !found.starts_with("/*") {
+            // A project's rules are about the project. What a command writes counts also where the guards are, and they are about the home folder too.
+            let guarded = || new && self.own().any(|own| form::fits(own, &found.to_lowercase()));
+            if (self.home.is_some() || !found.starts_with("../") || guarded()) && !found.starts_with("/*") {
                 out.insert(found);
             }
         }

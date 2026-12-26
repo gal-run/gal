@@ -87,7 +87,7 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
         }
     }
     // Who changes the rules or the programs changes what holds. That is for a person.
-    let own = follow::of_a_change(root, apply::guards().collect(), &changed)?;
+    let own = follow::of_a_change(root, apply::guards(Vec::new()).collect(), &changed)?;
     let mut found = follow::of_a_change(root, items, &changed)?;
     found.asks.extend(own.asks);
     Ok((changed.len(), found))

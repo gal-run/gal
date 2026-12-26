@@ -21,6 +21,7 @@ Run it again after a change. `gal scan` tells you when you forgot.
 - **What you wrote stays.** `gal` adds its lines to the agents' settings, and remembers them in `.agents/applied.json`. Take an item out, run `gal apply`, and exactly those lines go.
 - **When a file can't be read, it changes nothing** and tells you which line is wrong.
 - **Put all of it into git**, also `.agents/applied.json`. Your team then has it with the next pull.
+- **What can switch `gal` off is for you to change.** Before an agent changes what `gal` wrote, or Claude Code or Gemini CLI their own settings in your home folder, you are asked, and where the agent can't ask, it is refused. In Codex, its sandbox does this. A script can hide such a change, [as with every rule](limits.md).
 - **You can go back at any time.** `gal apply --remove` takes out all that `gal` wrote in this project, for every agent, and your files are as before. `.agents/rules.gal` stays, because you wrote it.
 
 ## How an item reaches an agent

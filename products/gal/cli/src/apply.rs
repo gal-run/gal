@@ -69,9 +69,11 @@ enum Way {
 
 /// Who can change these files can change every rule, and one command takes them all out. Codex's sandbox guards the files. Claude Code's own rules do it for its file
 /// tools, and `gal follow` for the rest.
-pub fn guards() -> impl Iterator<Item = Item> {
+pub fn guards(more: Vec<String>) -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    let files = OWN.iter().map(|path| json!({ "effect": "write", "target": path.replace("/**", "/*") }));
+    // `more` are places outside the project, and `follow` asks about them in small letters.
+    let more = more.into_iter().flat_map(|place| [place.to_lowercase(), place]);
+    let files = OWN.iter().map(|path| path.replace("/**", "/*")).chain(more).map(|path| json!({ "effect": "write", "target": path }));
     files.chain([json!({ "effect": "run", "target": "*gal apply*--remove*" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, from: None, until: None, r#ref: None })
 }
 

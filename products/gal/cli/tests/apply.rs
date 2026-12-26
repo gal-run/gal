@@ -826,6 +826,34 @@ fn only_what_names_gals_own_files_is_stopped() {
     }
 }
 
+/// The agent's settings in the home folder can switch gal off in this project too, so a change of them needs a person's yes.
+#[test]
+fn a_change_of_the_settings_in_the_home_folder_is_for_a_person() {
+    let p = Project::new(ITEMS);
+    p.apply(&[]);
+    let home = p.root.parent().unwrap().join("home");
+    let file = home.join(".claude/settings.json").display().to_string();
+    assert_eq!(p.does("claude", "Write", json!({ "file_path": file, "content": "{}" })), "ask", "{file}");
+    for command in ["echo {} > ~/.claude/settings.json", "cp test/a.py ~/.claude/settings.json", "sed -i s/a/b/ \"$HOME/.claude/settings.json\"", "cp -r test/. ~/.claude/"] {
+        assert_eq!(p.can("claude", command), "ask", "{command}");
+    }
+    assert_eq!(p.can("gemini", "echo {} > ~/.gemini/settings.json"), "deny");
+    // Reading them changes nothing, other files of the home folder are the person's, and a dot in a folder above it names nothing of gal.
+    let above = format!("echo x > $OUT # in {}", p.root.parent().unwrap().file_name().unwrap().to_string_lossy());
+    for command in ["cat ~/.claude/settings.json", "echo x > ~/notes.txt", "cp -r test ~/backup/", "cp -r test ../elsewhere", above.as_str()] {
+        assert_eq!(p.can("claude", command), "nothing", "{command}");
+    }
+    // Also where the settings are a link to a file somewhere else.
+    #[cfg(unix)]
+    {
+        p.put("../home/dotfiles/claude.json", "{}");
+        fs::create_dir_all(home.join(".claude")).unwrap();
+        std::os::unix::fs::symlink(home.join("dotfiles/claude.json"), &file).unwrap();
+        let real = home.join("dotfiles/claude.json").display().to_string();
+        assert_eq!(p.does("claude", "Write", json!({ "file_path": real, "content": "{}" })), "ask", "{real}");
+    }
+}
+
 /// Where a company lets no project start a program, Claude Code's own rules are all there is. They know no dates, and ask before no command.
 #[test]
 fn what_gal_adds_to_a_rule_is_named_where_it_cant_run() {
