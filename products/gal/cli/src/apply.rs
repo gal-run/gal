@@ -1166,12 +1166,16 @@ fn inside(root: &Path, path: &str) -> Result<PathBuf, String> {
 }
 
 pub(crate) fn write(path: &Path, text: &str) -> std::io::Result<()> {
+    write_bytes(path, text.as_bytes())
+}
+
+pub(crate) fn write_bytes(path: &Path, bytes: &[u8]) -> std::io::Result<()> {
     fs::create_dir_all(path.parent().unwrap_or(path))?;
     // First beside it: a file that is half written would be a broken configuration.
     let beside = path.with_extension("gal-new");
     // What is there already was left over, or it is a trap: a link that leads the text to another place.
     let _ = fs::remove_file(&beside);
-    let done = fs::File::create_new(&beside).and_then(|mut file| file.write_all(text.as_bytes())).and_then(|()| path.metadata().map_or(Ok(()), |was| fs::set_permissions(&beside, was.permissions()))).and_then(|()| fs::rename(&beside, path));
+    let done = fs::File::create_new(&beside).and_then(|mut file| file.write_all(bytes)).and_then(|()| path.metadata().map_or(Ok(()), |was| fs::set_permissions(&beside, was.permissions()))).and_then(|()| fs::rename(&beside, path));
     if done.is_err() {
         let _ = fs::remove_file(&beside);
     }

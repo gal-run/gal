@@ -1,6 +1,6 @@
 //! The rules of a company, the same on many computers (question 014, and Theorem 12 of the paper on governance).
 //!
-//! `gal sign` makes one file of them: the rules as somebody wrote them, and above them a number, a last day and a signature. `gal join` takes that file on a
+//! `gal sign` makes one file of them: the rules as somebody wrote them, the programs that they name, and above them a number, a last day and a signature. `gal join` takes that file on a
 //! computer. From then on each agent asks a second `gal follow` before its actions, in every project and beside the project's own rules. It can refuse and ask, and
 //! it can't allow. So with it nothing gets looser (Theorem 11), and no project has to know of it.
 //!
@@ -10,11 +10,12 @@
 
 use crate::agent::{Agent, CLAUDE, GEMINI};
 use crate::apply::{self, count};
-use crate::follow::real;
+use crate::follow::{self, real};
 use crate::form::{self, is_date, names_a_program, today, Item};
 use crate::managed;
 use crate::record::sum;
 use base64::{engine::general_purpose::URL_SAFE_NO_PAD as B64, Engine};
+use ring::digest::{digest, SHA256};
 use ring::rand::SystemRandom;
 use ring::signature::{Ed25519KeyPair, KeyPair, UnparsedPublicKey, ED25519};
 use serde::{Deserialize, Serialize};
@@ -27,7 +28,8 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const SIGN: &str = "usage: gal sign [FILE] --until DATE [--as NAME] [--to FILE] [--key FILE]
 
-Makes one signed file of your rules, for all computers of your company.
+Makes one signed file of your rules, for all computers of your company. A program that a rule
+names goes into it too, from programs/NAME beside FILE.
 
   FILE         the rules, .agents/rules.gal without it
   --until      the last day on which they count, such as 2027-03-01. After it, agents ask a
@@ -37,13 +39,15 @@ Makes one signed file of your rules, for all computers of your company.
   --key        the file with your key, ~/.config/gal/signing.key without it. The first time, one
                is made. Who has this file can give rules to all of your computers";
 
-const JOIN: &str = "usage: gal join [ADDRESS|FILE --key KEY] [--everyone] [--leave]
+const JOIN: &str = "usage: gal join [ADDRESS|FILE --key KEY] [--programs] [--everyone] [--leave]
 
 Takes the signed rules of your company on this computer. They count in every project, for each
 agent that is installed, and beside the project's own rules: the stricter one counts. gal looks
 for new ones at the address at most once an hour, when a session starts.
 
   --key        whose signature is good here. gal sign prints it. Needed the first time only
+  --programs   take rules that bring programs. These run on this computer, with your rights. Needed
+               once: it counts for the programs of later rules too
   --everyone   for everyone on this computer, so that only an administrator can take them out.
                Run it as one, with sudo
   --leave      take them out again
@@ -63,6 +67,43 @@ const SEAL: &str = "# signed ";
 /// No set of rules is as long as this.
 const MOST: u64 = 1_000_000;
 const HOUR: u64 = 3_600;
+/// Under the signature, a line for each program that the rules name. An older gal takes it for a comment, finds a program in a rule, and refuses the file.
+const PROGRAM: &str = "# gal program ";
+/// With more than this, the signed file could get longer than `MOST`.
+const PROGRAMS_MOST: usize = 500_000;
+/// Where the programs lie that rules of a person brought, and those of newer ones that a session found for everyone.
+const BROUGHT: &str = ".agents/company.programs";
+const NEWER_BROUGHT: &str = ".agents/everyone.programs";
+
+/// A program that signed rules bring.
+#[derive(Debug, Clone)]
+pub struct Program {
+    /// What the rules call it.
+    pub name: String,
+    bytes: Vec<u8>,
+    /// Where this computer keeps it.
+    pub at: PathBuf,
+}
+
+impl Program {
+    fn new(name: &str, bytes: Vec<u8>) -> Program {
+        Program { name: name.into(), bytes, at: PathBuf::new() }
+    }
+
+    fn sum(&self) -> String {
+        digest(&SHA256, &self.bytes).as_ref().iter().map(|b| format!("{b:02x}")).collect()
+    }
+
+    /// The file that keeps it. Other bytes get another file, so that newer rules never change a program that still counts.
+    fn file(&self) -> String {
+        format!("{}-{}", self.name, &self.sum()[..16])
+    }
+
+    /// Its line under the signature.
+    fn line(&self) -> String {
+        format!("{PROGRAM}{} sha256:{} {}\n", self.name, self.sum(), B64.encode(&self.bytes))
+    }
+}
 
 /// Signed rules, after the signature was checked.
 #[derive(Debug)]
@@ -71,6 +112,7 @@ pub struct Set {
     pub number: u64,
     pub until: String,
     pub items: Vec<Item>,
+    pub programs: Vec<Program>,
 }
 
 impl Set {
@@ -84,6 +126,50 @@ impl Set {
         }
         Ok(self)
     }
+
+    /// Each program lies where it was put, as it was signed. If one doesn't, nothing of these rules can be followed.
+    fn intact(self) -> Result<Set, String> {
+        match self.programs.iter().find(|p| fs::read(&p.at).ok().as_ref() != Some(&p.bytes)) {
+            Some(p) => Err(format!("the program {} of {} was changed or is gone: {}. gal join puts it back", p.name, self.name, shown(&p.at))),
+            None => Ok(self),
+        }
+    }
+
+    /// Both as one. A program of the second with the name of another one of the first gets a name of its own, so that each rule starts its own.
+    fn and(mut self, mut other: Set) -> Set {
+        for program in &mut other.programs {
+            if self.programs.iter().any(|p| p.name == program.name && p.bytes != program.bytes) {
+                let own = format!("{}-{}", program.name, &program.sum()[..8]);
+                rename(&mut other.items, &program.name, &own);
+                program.name = own;
+            }
+        }
+        self.items.extend(other.items);
+        self.programs.extend(other.programs);
+        self
+    }
+}
+
+/// Each rule that starts or asks the program `old` does so under the name `new`.
+fn rename(items: &mut [Item], old: &str, new: &str) {
+    let to = |v: &mut Value| {
+        if v.as_str() == Some(old) {
+            *v = new.into();
+        }
+    };
+    for item in items {
+        for word in ["program", "perform"] {
+            item.when.get_mut(word).into_iter().chain(item.then.get_mut(word)).for_each(to);
+        }
+        item.then.values_mut().filter(|v| names_a_program(v)).filter_map(|v| v.get_mut("program")).for_each(to);
+    }
+}
+
+/// The names of the programs that a rule starts or asks.
+fn named(item: &Item) -> impl Iterator<Item = &str> + '_ {
+    let by_word = ["program", "perform"].into_iter().flat_map(move |w| [item.when.get(w), item.then.get(w)]).flatten();
+    let asked = item.then.values().filter(|v| names_a_program(v)).filter_map(|v| v.get("program"));
+    by_word.chain(asked).filter_map(Value::as_str)
 }
 
 /// What this computer keeps beside them.
@@ -97,6 +183,12 @@ struct Pin {
     /// When gal last looked for new ones. A time that hasn't come yet doesn't count, or somebody could write one and never get newer rules.
     #[serde(default)]
     looked: u64,
+    /// The person said yes to rules that bring programs.
+    #[serde(default, skip_serializing_if = "std::ops::Not::not")]
+    programs: bool,
+    /// The number of newer rules that bring programs, and wait for that yes.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    waiting: Option<u64>,
     /// The files for administrators that gal wrote, each with its sum. What somebody else wrote there, gal leaves alone.
     #[serde(default, skip_serializing_if = "BTreeMap::is_empty")]
     wrote: BTreeMap<String, String>,
@@ -106,25 +198,28 @@ struct Pin {
 struct Place {
     set: PathBuf,
     pin: PathBuf,
+    programs: PathBuf,
 }
 
 impl Place {
     /// What a person joined.
     fn own(home: &Path) -> Place {
-        Place { set: home.join(FILE), pin: home.join(PIN) }
+        Place { set: home.join(FILE), pin: home.join(PIN), programs: home.join(BROUGHT) }
     }
 
     /// What an administrator joined for everyone.
     fn everyone() -> Place {
-        Place { set: managed::ours().join("company.gal"), pin: managed::ours().join("company.json") }
+        Place { set: managed::ours().join("company.gal"), pin: managed::ours().join("company.json"), programs: managed::ours().join("company.programs") }
     }
 
     fn newer(home: &Path) -> Place {
-        Place { set: home.join(NEWER), pin: home.join(NEWER_PIN) }
+        Place { set: home.join(NEWER), pin: home.join(NEWER_PIN), programs: home.join(NEWER_BROUGHT) }
     }
 
     fn read(&self, key: &str) -> Result<Set, String> {
-        open(&text_of(&self.set)?.ok_or(format!("{} isn't there", shown(&self.set)))?, key)
+        let mut set = open(&text_of(&self.set)?.ok_or(format!("{} isn't there", shown(&self.set)))?, key)?;
+        set.programs.iter_mut().for_each(|p| p.at = self.programs.join(p.file()));
+        Ok(set)
     }
 }
 
@@ -160,17 +255,35 @@ fn open(text: &str, key: &str) -> Result<Set, String> {
         Some((name.to_string(), number.parse().ok()?, until.to_string())).filter(|(_, _, until)| is_date(until))
     };
     let (name, number, until) = said().ok_or("its first line says no number and no last day")?;
+    let (programs, rules) = carried(rules)?;
     let items = form::read(rules)?;
-    travels(&items)?;
-    Ok(Set { name, number, until, items })
+    travels(&items, &programs)?;
+    Ok(Set { name, number, until, items, programs })
+}
+
+/// The programs under the signature, and the rules after them.
+fn carried(mut rest: &str) -> Result<(Vec<Program>, &str), String> {
+    let mut programs = Vec::<Program>::new();
+    while let Some(line) = rest.strip_prefix(PROGRAM) {
+        let (line, after) = line.split_once('\n').ok_or("a line with a program is cut off")?;
+        let program = match line.split(' ').collect::<Vec<_>>()[..] {
+            [name, sum, bytes] => B64.decode(bytes).ok().map(|bytes| Program::new(name, bytes)).filter(|p| sum.strip_prefix("sha256:") == Some(&p.sum())),
+            _ => None,
+        };
+        let program = program.filter(|p| follow::is_a_name(&p.name) && programs.iter().all(|q| q.name != p.name)).ok_or("a line with a program isn't as gal writes it")?;
+        programs.push(program);
+        rest = after;
+    }
+    Ok((programs, rest))
 }
 
 /// Can `gal follow` carry each of them on a computer that has nothing but this file?
-fn travels(items: &[Item]) -> Result<(), String> {
+fn travels(items: &[Item], programs: &[Program]) -> Result<(), String> {
     for item in items {
-        let has_program = ["program", "perform"].iter().any(|w| item.when.contains_key(*w) || item.then.contains_key(*w)) || item.then.values().any(names_a_program);
+        if let Some(name) = named(item).find(|name| programs.iter().all(|p| p.name != *name)) {
+            return Err(format!("{}: it names the program {name}, and there is no programs/{name} beside the rules", apply::label(item)));
+        }
         let why = match item.word() {
-            _ if has_program => "it names a program, and only the rules are sent",
             Some(("set", _)) => "a setting belongs in the project's own rules",
             Some(("decide", v)) if v == "allow" => "these rules can only refuse and ask. A project's own rules can allow",
             _ => continue,
@@ -210,14 +323,29 @@ impl Pin {
     /// Takes a set, if it is good and newer than what was here.
     fn take(&mut self, place: &Place, text: &str) -> Result<Set, String> {
         let set = open(text, &self.key)?.counts(self.number)?;
+        if !set.programs.is_empty() && !self.programs {
+            self.waiting = Some(set.number);
+            self.write(place)?;
+            return Err(format!("number {} brings programs, and nobody said yes to them here", set.number));
+        }
         let there = text_of(&place.set)?.filter(|t| open(t, &self.key).is_ok());
         if set.number == self.number && there.as_ref().is_some_and(|t| t != text) {
             return Err(format!("there are two different sets with number {}. Sign yours again", set.number));
         }
+        // The programs first and the rules after them: each version of a program has its own file, so the rules that count are whole at every moment.
+        for program in &set.programs {
+            put_with(&place.programs.join(program.file()), &program.bytes, true)?;
+        }
         if there.as_deref() != Some(text) {
             put(&place.set, text)?;
+            // What neither these rules nor those before them bring can go. A file with an ending is one that somebody is writing.
+            let before = there.and_then(|t| open(&t, &self.key).ok()).map_or_else(Vec::new, |s| s.programs);
+            let kept: BTreeSet<PathBuf> = set.programs.iter().chain(&before).map(|p| place.programs.join(p.file())).collect();
+            let old = fs::read_dir(&place.programs).into_iter().flatten().flatten().map(|e| e.path()).filter(|f| f.extension().is_none() && !kept.contains(f));
+            old.for_each(|f| drop(fs::remove_file(f)));
         }
         self.number = set.number;
+        self.waiting = None;
         self.write(place)?;
         Ok(set)
     }
@@ -226,20 +354,30 @@ impl Pin {
     fn of_everyone(home: &Path) -> Result<Option<Pin>, String> {
         let Some(pin) = Pin::read(&Place::everyone())? else { return Ok(None) };
         let since = Pin::read(&Place::newer(home)).ok().flatten().filter(|p| p.key == pin.key).unwrap_or_default();
-        Ok(Some(Pin { number: pin.number.max(since.number), looked: pin.looked.max(since.looked), wrote: BTreeMap::new(), ..pin }))
+        Ok(Some(Pin { number: pin.number.max(since.number), looked: pin.looked.max(since.looked), waiting: pin.waiting.max(since.waiting), wrote: BTreeMap::new(), ..pin }))
     }
 }
 
 /// Writes one of the files. What lies outside of the home folder is for everyone, so everyone has to be able to read it, whatever the administrator's shell says.
 fn put(path: &Path, text: &str) -> Result<(), String> {
+    put_with(path, text.as_bytes(), false)
+}
+
+/// The same for a program, which also has to start.
+fn put_with(path: &Path, bytes: &[u8], starts: bool) -> Result<(), String> {
     let cant = |e: std::io::Error| format!("{} can't be written: {}{}", shown(path), e.kind(), if e.kind() == std::io::ErrorKind::PermissionDenied && !shown(path).starts_with('~') { ". Run this as an administrator, with sudo" } else { "" });
     let new: Vec<&Path> = path.ancestors().skip(1).take_while(|f| !f.exists()).collect();
-    apply::write(path, text).map_err(cant)?;
+    apply::write_bytes(path, bytes).map_err(cant)?;
     #[cfg(unix)]
-    if !shown(path).starts_with('~') {
+    {
         use std::os::unix::fs::PermissionsExt;
-        fs::set_permissions(path, PermissionsExt::from_mode(0o644)).map_err(cant)?;
-        new.iter().try_for_each(|f| fs::set_permissions(f, PermissionsExt::from_mode(0o755))).map_err(cant)?;
+        let own = shown(path).starts_with('~');
+        if starts || !own {
+            fs::set_permissions(path, PermissionsExt::from_mode(if own { 0o700 } else if starts { 0o755 } else { 0o644 })).map_err(cant)?;
+        }
+        if !own {
+            new.iter().try_for_each(|f| fs::set_permissions(f, PermissionsExt::from_mode(0o755))).map_err(cant)?;
+        }
     }
     Ok(())
 }
@@ -247,7 +385,7 @@ fn put(path: &Path, text: &str) -> Result<(), String> {
 /// The set that counts on this computer now, or none if it follows no company's. An error says why the one that it follows doesn't count.
 pub fn counts() -> Result<Option<Set>, String> {
     Ok(match each()? {
-        (Some(all), Some(own)) => Some(Set { items: [all.items, own.items].concat(), ..all }),
+        (Some(all), Some(own)) => Some(all.and(own)),
         (all, own) => all.or(own),
     })
 }
@@ -258,11 +396,19 @@ pub fn each() -> Result<(Option<Set>, Option<Set>), String> {
     let theirs = Pin::of_everyone(&home)?;
     let everyone = theirs.as_ref().map(|pin| {
         let (first, newer) = (Place::everyone().read(&pin.key), Place::newer(&home).read(&pin.key).ok());
-        newer.filter(|n| first.as_ref().map_or(true, |f| n.number > f.number)).map_or(first, Ok)?.counts(pin.number)
+        // Newer ones with programs count only if the administrator said yes to programs.
+        let newer = newer.filter(|n| (pin.programs || n.programs.is_empty()) && first.as_ref().map_or(true, |f| n.number > f.number));
+        newer.map_or(first, Ok)?.counts(pin.number)?.intact()
     }).transpose()?;
     // Whoever joined the same company by hand before follows it once.
     let own = Pin::read(&Place::own(&home))?.filter(|pin| theirs.as_ref().is_none_or(|t| t.key != pin.key));
-    let own = own.map(|pin| Place::own(&home).read(&pin.key)?.counts(pin.number)).transpose()?;
+    let own = own.map(|pin| {
+        let set = Place::own(&home).read(&pin.key)?.counts(pin.number)?;
+        if !set.programs.is_empty() && !pin.programs {
+            return Err(format!("number {} brings programs, and nobody said yes to them here", set.number));
+        }
+        set.intact()
+    }).transpose()?;
     Ok((everyone, own))
 }
 
@@ -319,7 +465,9 @@ pub fn own(home: &Path, projects: &[&Path]) -> BTreeSet<PathBuf> {
     let theirs = projects.iter().chain([&home]).flat_map(|f| switches().flat_map(|path| managed::there(f, path)).chain(managed::listed(f)));
     let everyone = Place::everyone();
     let entries = managed::entries("gal").into_iter().map(|e| e.path);
-    OWN.iter().map(|path| home.join(path)).chain(theirs).chain([everyone.set, everyone.pin, managed::for_opencode()]).chain(entries).collect()
+    let folders = [BROUGHT, NEWER_BROUGHT].map(|f| home.join(f)).into_iter().chain([everyone.programs]);
+    let programs = folders.flat_map(|f| fs::read_dir(f).into_iter().flatten().flatten().map(|e| e.path()));
+    OWN.iter().map(|path| home.join(path)).chain(theirs).chain(programs).chain([everyone.set, everyone.pin, managed::for_opencode()]).chain(entries).collect()
 }
 
 /// The agent takes these rules off this computer only when a person says yes. `files` are those of `own`, where they really lie, and
@@ -327,7 +475,8 @@ pub fn own(home: &Path, projects: &[&Path]) -> BTreeSet<PathBuf> {
 pub fn guards(files: BTreeSet<String>) -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
     // The links count too, and the switches of every other project.
-    let links = OWN.iter().map(|path| format!("~/{path}"));
+    let folders = [BROUGHT, NEWER_BROUGHT].into_iter().flat_map(|f| [format!("~/{f}"), format!("~/{f}/*")]);
+    let links = OWN.iter().map(|path| format!("~/{path}")).chain(folders);
     // Also here, where a folder that a `*` stands for isn't there yet.
     let others = Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().flat_map(|path| [path.to_string(), format!("*/{path}")]));
     let all: BTreeSet<String> = files.iter().flat_map(|path| [form::exactly(path), form::exactly(&path.to_lowercase())]).chain(links).chain(others).collect();
@@ -386,10 +535,30 @@ fn sign(from: &Path, until: &str, name: Option<String>, to: &Path, key: Option<P
         return Err("--until needs a day that isn't over, such as 2027-03-01".into());
     }
     let text = text_of(from)?.ok_or(format!("there is no {}", from.display()))?;
-    // Somebody can also keep the rules in the signed file itself.
-    let rules = parts(&text).map_or(text.as_str(), |(_, _, rules)| rules);
+    // Somebody can also keep the rules in the signed file itself, with the programs that it brings.
+    let (kept, rules) = match parts(&text) {
+        Some((_, _, body)) => carried(body)?,
+        None => (Vec::new(), text.as_str()),
+    };
+    if rules.starts_with(PROGRAM) {
+        return Err(format!("{}: a first line that begins with \"{PROGRAM}\" is gal's own", from.display()));
+    }
     let items = form::read(rules).map_err(|why| format!("{}: {why}", from.display()))?;
-    travels(&items)?;
+    let beside = from.parent().unwrap_or(from).join("programs");
+    // Only a name can be one of the files there: a rule that names a path brings nothing from it.
+    let names: BTreeSet<&str> = items.iter().flat_map(named).filter(|name| follow::is_a_name(name)).collect();
+    let programs = names.into_iter().filter_map(|name| match fs::read(beside.join(name)) {
+        Ok(bytes) => Some(Ok(Program::new(name, bytes))),
+        Err(e) if e.kind() == std::io::ErrorKind::NotFound => kept.iter().find(|p| p.name == name).cloned().map(Ok),
+        Err(e) => Some(Err(format!("{} can't be read: {}", beside.join(name).display(), e.kind()))),
+    });
+    let programs = programs.collect::<Result<Vec<_>, _>>()?;
+    travels(&items, &programs)?;
+    let size: usize = programs.iter().map(|p| p.bytes.len()).sum();
+    if size > PROGRAMS_MOST {
+        return Err(format!("the programs have {size} bytes together, and at most {PROGRAMS_MOST} go into the file"));
+    }
+    let body = programs.iter().map(Program::line).collect::<String>() + rules;
     let before = text_of(to)?;
     let nameless = "say what your company is called: --as NAME";
     if name.is_none() && before.is_none() {
@@ -403,18 +572,29 @@ fn sign(from: &Path, until: &str, name: Option<String>, to: &Path, key: Option<P
     if name.trim() != name || name.is_empty() || name.len() > 100 || name.chars().any(char::is_control) {
         return Err("--as needs a name in one line".into());
     }
-    if let Some(old) = old.as_ref().filter(|o| o.until == until && o.name == name && before.as_deref().and_then(parts).is_some_and(|(_, _, r)| r == rules)) {
+    if let Some(old) = old.as_ref().filter(|o| o.until == until && o.name == name && before.as_deref().and_then(parts).is_some_and(|(_, _, r)| r == body)) {
         return Ok(format!("Nothing changed: {} is number {}, until {until}.\n", to.display(), old.number));
     }
     let number = old.map_or(1, |o| o.number + 1);
     let head = format!("{HEAD}{number} of {name} until {until}");
-    let seal = B64.encode(pair.sign(&signed(&head, rules)));
-    apply::write(to, &format!("{head}\n{SEAL}{seal}\n{rules}")).map_err(|e| format!("{} can't be written: {}", to.display(), e.kind()))?;
-    let mut out = format!("{} is number {number} of {name}: {}, until {until}.\n", to.display(), count(items.len(), "item"));
+    let seal = B64.encode(pair.sign(&signed(&head, &body)));
+    let file = format!("{head}\n{SEAL}{seal}\n{body}");
+    if file.len() as u64 > MOST {
+        return Err(format!("the file would be longer than {MOST} bytes, and a computer reads no more"));
+    }
+    apply::write(to, &file).map_err(|e| format!("{} can't be written: {}", to.display(), e.kind()))?;
+    let with = if programs.is_empty() { String::new() } else { format!(" and {}", count(programs.len(), "program")) };
+    let mut out = format!("{} is number {number} of {name}: {}{with}, until {until}.\n", to.display(), count(items.len(), "item"));
     if made {
         out += &format!("Your key is new: {}. Who has this file can give rules to all of your computers, and without it you can't sign the next ones.\n", key.display());
     }
-    Ok(out + &format!("\nPut the file where your computers can read it. Then, once on each of them:\n\n  gal join ADDRESS --key {public}\n"))
+    let yes = if programs.is_empty() {
+        ""
+    } else {
+        out += "It brings programs, which run on each computer that takes them. --programs says yes to that.\n";
+        " --programs"
+    };
+    Ok(out + &format!("\nPut the file where your computers can read it. Then, once on each of them:\n\n  gal join ADDRESS{yes} --key {public}\n"))
 }
 
 /// The key that signs. The first time it is made, and only its owner can read it.
@@ -445,23 +625,23 @@ pub fn run_join(args: Vec<String>) -> i32 {
         Err(code) => return code,
     };
     let [key] = after.try_into().unwrap_or_default();
-    let [leaves, everyone] = ["--leave", "--everyone"].map(|word| alone.iter().any(|a| a == word));
-    alone.retain(|a| a != "--leave" && a != "--everyone");
-    if alone.len() > 1 || alone.iter().any(|a| a.starts_with('-')) || leaves && (!alone.is_empty() || key.is_some()) || alone.is_empty() && (key.is_some() || everyone && !leaves) {
+    let [leaves, everyone, programs] = ["--leave", "--everyone", "--programs"].map(|word| alone.iter().any(|a| a == word));
+    alone.retain(|a| a != "--leave" && a != "--everyone" && a != "--programs");
+    if alone.len() > 1 || alone.iter().any(|a| a.starts_with('-')) || leaves && (!alone.is_empty() || key.is_some()) || alone.is_empty() && (key.is_some() || programs || everyone && !leaves) {
         return wrong(JOIN);
     }
     let done = home().and_then(|home| match alone.pop() {
         _ if leaves && everyone => leave_for_everyone(),
         _ if leaves => leave(&home),
-        Some(from) if everyone => join_for_everyone(&from, key),
-        Some(from) => join(&home, &from, key),
+        Some(from) if everyone => join_for_everyone(&from, key, programs),
+        Some(from) => join(&home, &from, key, programs),
         None => status(),
     });
     said("gal join", done)
 }
 
 /// The pin for a set from here, and the text of that set.
-fn wanted(place: &Place, from: &str, key: Option<String>) -> Result<(Pin, String), String> {
+fn wanted(place: &Place, from: &str, key: Option<String>, programs: bool) -> Result<(Pin, String), String> {
     let mut pin = match (Pin::read(place)?, key) {
         (Some(pin), Some(key)) if pin.key != key => return Err(format!("{} names another key. Take those rules out first: gal join --leave", shown(&place.pin))),
         (Some(pin), _) => pin,
@@ -469,7 +649,11 @@ fn wanted(place: &Place, from: &str, key: Option<String>) -> Result<(Pin, String
         (None, None) => return Err("whose signature is good? Add --key and the key that your company gave you".into()),
     };
     let text = if is_address(from) { fetch(from, Duration::from_secs(20))? } else { text_of(Path::new(from))?.ok_or(format!("there is no {from}"))? };
-    open(&text, &pin.key)?;
+    let set = open(&text, &pin.key)?;
+    pin.programs |= programs;
+    if !set.programs.is_empty() && !pin.programs {
+        return Err(would_run(&set));
+    }
     pin.from = Some(from.to_string()).filter(|f| is_address(f));
     pin.looked = now();
     Ok((pin, text))
@@ -477,14 +661,27 @@ fn wanted(place: &Place, from: &str, key: Option<String>) -> Result<(Pin, String
 
 fn follows(whose: &str, set: &Set) -> String {
     let items: String = set.items.iter().map(|item| format!("  {}\n", apply::label(item))).collect();
-    format!("{whose} the rules of {}: number {}, until {}.\n\n{items}\n", set.name, set.number, set.until)
+    let programs: String = set.programs.iter().map(|p| format!("  the program {}, {} bytes\n", p.name, p.bytes.len())).collect();
+    format!("{whose} the rules of {}: number {}, until {}.\n\n{items}{programs}\n", set.name, set.number, set.until)
+}
+
+/// What somebody reads before saying yes to programs. Signs that could hide a part of a program from the eye are shown as \u{FFFD}.
+fn would_run(set: &Set) -> String {
+    let hides = |c: char| c.is_control() && c != '\n' && c != '\t' || matches!(c, '\u{61c}' | '\u{200b}'..='\u{200f}' | '\u{2028}'..='\u{202e}' | '\u{2060}'..='\u{2069}' | '\u{feff}');
+    let seen = |c: char| if hides(c) { '\u{fffd}' } else { c };
+    let shown: String = set.programs.iter().map(|p| {
+        let text = std::str::from_utf8(&p.bytes).ok().filter(|t| t.len() <= 4_000);
+        let text = text.map_or("(not shown: it is long, or it isn't text)".into(), |t| t.trim_end().chars().map(seen).collect::<String>());
+        format!("\n--- {}, {} bytes, sha256 {} ---\n{text}\n", p.name, p.bytes.len(), p.sum())
+    }).collect();
+    format!("these rules bring {}, which would run on this computer with your rights. To take them too, add --programs.\n{shown}\nNothing was changed", count(set.programs.len(), "program"))
 }
 
 /// Puts the rules where the makers of the agents look for what administrators say. A person can neither change them nor switch them off, except in Gemini CLI.
-fn join_for_everyone(from: &str, key: Option<String>) -> Result<String, String> {
+fn join_for_everyone(from: &str, key: Option<String>, programs: bool) -> Result<String, String> {
     let program = managed::program()?;
     let place = Place::everyone();
-    let (mut pin, text) = wanted(&place, from, key)?;
+    let (mut pin, text) = wanted(&place, from, key, programs)?;
     let set = pin.take(&place, &text)?;
     let (mut on, mut out) = (Vec::new(), follows("Everyone on this computer follows", &set));
     let mut by_hand = String::new();
@@ -531,12 +728,13 @@ fn leave_for_everyone() -> Result<String, String> {
         }
     }
     [managed::for_opencode(), place.set, place.pin].iter().try_for_each(|f| gone(f))?;
+    remove_folder(&place.programs)?;
     Ok(format!("The company's rules are gone for everyone on this computer.\n{left}"))
 }
 
-fn join(home: &Path, from: &str, key: Option<String>) -> Result<String, String> {
+fn join(home: &Path, from: &str, key: Option<String>, programs: bool) -> Result<String, String> {
     let place = Place::own(home);
-    let (mut pin, text) = wanted(&place, from, key)?;
+    let (mut pin, text) = wanted(&place, from, key, programs)?;
     if Pin::read(&Place::everyone())?.is_some_and(|p| p.key == pin.key) {
         return Err("an administrator gave this computer the rules of this company already, for everyone".into());
     }
@@ -575,7 +773,26 @@ fn leave(home: &Path) -> Result<String, String> {
             return Err(format!("~/{file} can't be taken away: {}", e.kind()));
         }
     }
+    remove_folder(&home.join(BROUGHT))?;
     Ok("The company's rules are gone from this computer. Those of your projects stay as they are.\n".into())
+}
+
+/// The folder of the programs that rules brought, if there is one.
+fn remove_folder(folder: &Path) -> Result<(), String> {
+    match fs::remove_dir_all(folder) {
+        Err(e) if e.kind() != std::io::ErrorKind::NotFound => Err(format!("{} can't be taken away: {}", shown(folder), e.kind())),
+        _ => Ok(()),
+    }
+}
+
+/// Newer rules that wait for a yes to their programs: their number, and the command that takes them.
+fn waiting(home: &Path) -> Option<(u64, String)> {
+    let pins = [(Pin::of_everyone(home), " --everyone"), (Pin::read(&Place::own(home)), "")];
+    pins.into_iter().find_map(|(pin, whose)| {
+        let pin = pin.ok().flatten()?;
+        let number = pin.waiting.filter(|n| *n > pin.number)?;
+        Some((number, format!("gal join {} --programs{whose}", pin.from.unwrap_or_else(|| "ADDRESS".into()))))
+    })
 }
 
 /// The agents here that ask for the company's rules before each action, and those that don't.
@@ -616,6 +833,9 @@ fn status() -> Result<String, String> {
     }
     if !off.is_empty() {
         out += &format!("Not in {}. Run gal join ADDRESS again. It says so if somebody switched its programs off.\n", names(&off));
+    }
+    if let Some((number, command)) = home().ok().and_then(|home| waiting(&home)) {
+        out += &format!("Number {number} brings programs, which would run on this computer, so it waits. To take it: {command}\n");
     }
     Ok(out)
 }

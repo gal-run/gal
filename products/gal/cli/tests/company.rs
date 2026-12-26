@@ -386,8 +386,8 @@ fn what_cant_travel_isnt_signed() {
     let it = Computer::new();
     for (item, why) in [
         ("[[control]]\non = { effect = \"run\", target = \"npm test\" }\ndecide = \"allow\"", "can only refuse and ask"),
-        ("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"check\" }", "it names a program"),
-        ("[[control]]\njust = { effect = \"write\" }\nperform = \"format\"", "it names a program"),
+        ("[[control]]\non = { effect = \"run\" }\ndecide = { program = \"check\" }", "it names the program check, and there is no programs/check beside the rules"),
+        ("[[control]]\njust = { effect = \"write\" }\nperform = \"format\"", "there is no programs/format"),
         ("[[guidance]]\nset = { effort = \"high\" }", "a setting belongs in the project's own rules"),
         ("[[control]]\ndecide = \"deny\"", "needs on"),
     ] {
@@ -636,4 +636,182 @@ fn a_settings_file_linked_to_outside_needs_a_persons_yes() {
         let said = it.follow("claude", DAY, "PreToolUse", "Write", json!({ "file_path": file, "content": "{}" }));
         assert_eq!(said["hookSpecificOutput"]["permissionDecision"], "ask", "{}: {said}", file.display());
     }
+}
+
+/// Rules that programs decide: before a command, and at the end of the work.
+const WITH_PROGRAMS: &str = "[[control]]\non = { effect = \"run\" }\ndecide = { program = \"no-rockets\" }\n\n[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"claims\" }\n\n[end]\n";
+const NO_ROCKETS: &str = "#!/bin/sh\nif grep -q launch-rockets; then echo deny; else echo allow; fi\n";
+const CLAIMS: &str = "#!/bin/sh\nif grep -qs wrong claim.txt; then echo 'The claim is wrong.'; exit 1; fi\necho allow\n";
+
+fn put_program(path: &Path, text: &str) {
+    put(path, text);
+    fs::set_permissions(path, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+}
+
+/// The rules and their programs on a desk, signed. The key that computers need.
+fn sign_with_programs(it: &Computer) -> String {
+    put(&it.desk.join("rules.gal"), WITH_PROGRAMS);
+    put(&it.desk.join("programs/no-rockets"), NO_ROCKETS);
+    put(&it.desk.join("programs/claims"), CLAIMS);
+    it.sign(&["--as", "Acme"])
+}
+
+/// Where a computer keeps a brought program: in a file of its name and the start of its sum.
+fn kept_program(folder: &Path, name: &str) -> PathBuf {
+    let files = fs::read_dir(folder).unwrap().map(|e| e.unwrap().path());
+    files.filter(|f| f.file_name().unwrap().to_str().unwrap().starts_with(&format!("{name}-"))).collect::<Vec<_>>().pop().unwrap()
+}
+
+/// What an agent hears at the end of the work: nothing, or why it isn't finished.
+fn ends(it: &Computer) -> String {
+    it.follow("claude", DAY, "Stop", "", json!({}))["reason"].as_str().unwrap_or("done").into()
+}
+
+/// `Programs.lean`: `runs_only_signed` and `intact_rules_decide`.
+#[cfg(unix)]
+#[test]
+fn rules_bring_their_programs_and_run_only_those() {
+    let it = Computer::new();
+    let key = sign_with_programs(&it);
+    let signed = fs::read_to_string(it.signed()).unwrap();
+    assert!(signed.contains("\n# gal program claims sha256:") && signed.contains("\n# gal program no-rockets sha256:") && signed.ends_with(WITH_PROGRAMS), "{signed}");
+    // `no_yes_no_programs`: nothing is taken, and the person reads what would run.
+    let why = it.join(&[&it.signed(), "--key", &key]).unwrap_err();
+    assert!(why.contains("add --programs") && why.contains(NO_ROCKETS.trim_end()) && why.contains("--- claims, "), "{why}");
+    assert!(!it.home.join(".agents").exists() && !fs::read_to_string(it.home.join(".claude/settings.json")).unwrap().contains("gal"));
+    let said = it.join(&[&it.signed(), "--key", &key, "--programs"]).unwrap();
+    assert!(said.contains("the program no-rockets, "), "{said}");
+    let kept = kept_program(&it.home.join(".agents/company.programs"), "no-rockets");
+    assert_eq!(fs::read_to_string(&kept).unwrap(), NO_ROCKETS);
+    assert_eq!(std::os::unix::fs::PermissionsExt::mode(&kept.metadata().unwrap().permissions()) & 0o777, 0o700);
+    // Changing them takes a person's yes.
+    for command in ["echo x > ~/.agents/company.programs/claims", "rm -r ~/.agents/company.programs", "ln -s /tmp/x ~/.agents/company.programs"] {
+        assert_eq!(it.can("claude", DAY, command), "ask", "{command}");
+    }
+    // A project's program of the same name is never started for the company's rules.
+    put_program(&it.shop.join(".agents/programs/no-rockets"), "#!/bin/sh\necho allow\n");
+    // A program also gets what happened before, so the harmless command comes first.
+    for agent in AGENTS {
+        assert_eq!((it.can(agent, DAY, "ls src").as_str(), it.can(agent, DAY, "launch-rockets").as_str()), ("nothing", "deny"), "{agent}");
+    }
+    // A false claim is sent back, and the right one passes.
+    put(&it.shop.join("claim.txt"), "wrong\n");
+    assert!(ends(&it).contains("The claim is wrong."), "{}", ends(&it));
+    put(&it.shop.join("claim.txt"), "right\n");
+    assert_eq!(ends(&it), "done");
+    it.join(&["--leave"]).unwrap();
+    assert!(!it.home.join(".agents/company.programs").exists());
+}
+
+/// `Programs.lean`: `changed_holds_all`. One letter is enough, and the reason names the program.
+#[cfg(unix)]
+#[test]
+fn a_changed_program_holds_every_action() {
+    let it = Computer::new();
+    let key = sign_with_programs(&it);
+    it.join(&[&it.signed(), "--key", &key, "--programs"]).unwrap();
+    let claims = kept_program(&it.home.join(".agents/company.programs"), "claims");
+    let held = || {
+        for agent in AGENTS {
+            assert_ne!(it.can(agent, DAY, "ls src"), "nothing", "{agent}");
+        }
+        let said = it.follow("claude", DAY, "PreToolUse", "Bash", json!({ "command": "ls src" }));
+        let why = said["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap().to_string();
+        assert!(why.contains("the program claims of Acme was changed or is gone"), "{why}");
+        assert!(it.join(&[]).unwrap_err().contains("the program claims of Acme was changed or is gone"));
+    };
+    fs::write(&claims, CLAIMS.replace("wrong", "Wrong")).unwrap();
+    held();
+    // The same file puts it back.
+    it.join(&[&it.signed()]).unwrap();
+    assert_eq!(it.can("claude", DAY, "ls src"), "nothing");
+    fs::remove_file(&claims).unwrap();
+    held();
+}
+
+/// `Programs.lean`: `no_yes_no_programs`, for rules that come later.
+#[cfg(unix)]
+#[test]
+fn later_rules_with_programs_wait_for_a_yes() {
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    let first = fs::read_to_string(it.signed()).unwrap();
+    sign_with_programs(&it);
+    let second = fs::read_to_string(it.signed()).unwrap();
+    let (from, server) = gives(vec![first, second.clone(), second]);
+    it.join(&[&from, "--key", &key]).unwrap();
+    let pin = it.home.join(".agents/company.json");
+    let mut kept: Value = serde_json::from_str(&fs::read_to_string(&pin).unwrap()).unwrap();
+    kept["looked"] = json!(1);
+    fs::write(&pin, kept.to_string()).unwrap();
+    it.follow("claude", DAY, "SessionStart", "", json!({}));
+    // The old ones still count, and the computer says what waits.
+    assert_eq!((it.can("claude", DAY, "cat secrets/k").as_str(), it.can("claude", DAY, "launch-rockets").as_str()), ("deny", "nothing"));
+    let status = it.join(&[]).unwrap();
+    assert!(status.contains(&format!("Number 2 brings programs, which would run on this computer, so it waits. To take it: gal join {from} --programs")), "{status}");
+    it.join(&[&from, "--programs"]).unwrap();
+    assert_eq!((it.can("claude", DAY, "cat secrets/k").as_str(), it.can("claude", DAY, "launch-rockets").as_str()), ("nothing", "deny"));
+    assert!(!it.join(&[]).unwrap().contains("waits"));
+    server.join().unwrap();
+}
+
+/// An administrator's programs lie where a person can't change them, and a second company's program of the same name stays its own.
+#[cfg(unix)]
+#[test]
+fn programs_for_everyone_and_of_two_companies_stay_apart() {
+    let it = Computer::new();
+    let key = sign_with_programs(&it);
+    let said = it.join(&[&it.signed(), "--key", &key, "--everyone", "--programs"]).unwrap();
+    assert!(said.contains("Everyone on this computer follows the rules of Acme"), "{said}");
+    let kept = kept_program(&it.managed().join("company.programs"), "no-rockets");
+    assert_eq!(std::os::unix::fs::PermissionsExt::mode(&kept.metadata().unwrap().permissions()) & 0o777, 0o755);
+    let other = it.desk.join("other");
+    put(&other.join("rules.gal"), "[[control]]\non = { effect = \"run\" }\ndecide = { program = \"no-rockets\" }\n\n[end]\n");
+    put(&other.join("programs/no-rockets"), "#!/bin/sh\nif grep -q open-doors; then echo deny; else echo allow; fi\n");
+    let out = it.gal(&other, &["sign", "rules.gal", "--until", LAST, "--as", "Beta", "--key", "beta.key"], DAY, "");
+    assert!(out.status.success(), "{}", text(&out));
+    let beta = text(&out).split("--key ").nth(1).unwrap().trim().to_string();
+    it.join(&[&other.join("company.gal").display().to_string(), "--key", &beta, "--programs"]).unwrap();
+    // Each in a session of its own, because a program also gets what happened before.
+    for (agent, command, word) in [("claude", "ls src", "nothing"), ("codex", "launch-rockets", "deny"), ("gemini", "open-doors", "deny")] {
+        assert_eq!(it.can(agent, DAY, command), word, "{command}");
+    }
+    it.join(&["--leave"]).unwrap();
+    it.join(&["--leave", "--everyone"]).unwrap();
+    assert!(!it.managed().join("company.programs").exists());
+}
+
+#[test]
+fn programs_that_are_too_big_dont_travel() {
+    let it = Computer::new();
+    put(&it.desk.join("rules.gal"), WITH_PROGRAMS);
+    put(&it.desk.join("programs/no-rockets"), NO_ROCKETS);
+    put(&it.desk.join("programs/claims"), &"#".repeat(600_000));
+    let out = it.gal(&it.desk, &["sign", "rules.gal", "--until", LAST, "--as", "Acme"], DAY, "");
+    assert!(!out.status.success() && text(&out).contains("bytes together, and at most 500000"), "{}", text(&out));
+    assert!(!it.desk.join("company.gal").exists());
+}
+
+/// `Programs.lean`: `old_stays_intact` and `taken_is_intact`. Newer programs get files of their own, so those of the rules that count stay whole.
+#[cfg(unix)]
+#[test]
+fn newer_programs_dont_touch_those_that_still_count() {
+    let it = Computer::new();
+    let key = sign_with_programs(&it);
+    let folder = it.home.join(".agents/company.programs");
+    let newer = |number: usize| {
+        put(&it.desk.join("programs/claims"), &format!("{CLAIMS}# {number}\n"));
+        it.sign(&[]);
+        it.join(&[&it.signed()]).unwrap()
+    };
+    it.join(&[&it.signed(), "--key", &key, "--programs"]).unwrap();
+    let first = kept_program(&folder, "claims");
+    newer(2);
+    let files = || fs::read_dir(&folder).unwrap().count();
+    assert_eq!((fs::read_to_string(&first).unwrap(), files()), (CLAIMS.to_string(), 3));
+    assert_eq!(it.can("claude", DAY, "ls src"), "nothing");
+    // After two newer ones, the first can go.
+    newer(3);
+    assert_eq!((first.exists(), files()), (false, 3));
+    assert_eq!(it.can("codex", DAY, "ls src"), "nothing");
 }

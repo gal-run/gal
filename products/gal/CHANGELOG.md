@@ -7,6 +7,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 ### Added
 
 - **A group's memory can be kept current.** `gal remember --instead-of` lets a newer note take the place of an older one, `--again DAY` says from which day on a note has to be checked, and `--find` searches all notes, also those that a session no longer starts with ([how](https://github.com/gal-run/gal/blob/main/products/gal/docs/remember.md#add-a-note)).
+- **A company's signed rules can bring programs** that decide, such as a check at the end of the work. `gal sign` puts each program that a rule names into the signed file, with its checksum. A computer takes them only after a yes (`gal join --programs`), and if one is changed, the agent asks or refuses everything until it is put back ([rules for a company](docs/company.md#rules-that-a-program-decides)).
 
 ### Changed
 

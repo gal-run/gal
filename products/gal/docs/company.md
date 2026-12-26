@@ -11,7 +11,7 @@ The first command is for whoever decides. The second runs once on each computer,
 
 ## Sign
 
-`gal sign` takes a file [in the usual form](format.md) and writes `company.gal`. It is the same text with two lines above it:
+`gal sign` takes a file [in the usual form](format.md) and writes `company.gal`. It is the same text with two lines above it, and a line for each program that it [brings](#rules-that-a-program-decides):
 
 ```toml
 # gal set 1 of Acme until 2027-03-01
@@ -34,7 +34,35 @@ Put it where your computers can read it: on a web server, or in a repository. It
 
 They can **refuse, ask and tell** ([`deny`, `ask` and `say`](format.md)), also with `after`, with `events` and [at the end of the work](format.md#check-the-work-at-the-end). `~/` is the person's home folder, and every other place is one in the project. A project in the home folder has both names, and a rule holds for both.
 
-They can't allow anything. So joining never makes a project looser, and nobody has to check that first. They also can't name a program or change a setting, because only the rules are sent. `gal sign` says so when one of them does.
+They can't allow anything. So joining never makes a project looser, and nobody has to check that first. They also can't change a setting. `gal sign` says so when one of them does.
+
+## Rules that a program decides
+
+A rule can name a program, to decide, to add a text or to run after an action, such as `decide = { program = "claims" }` at the end of the work. Put the program in a folder `programs` beside your rules, as `programs/claims`. `gal sign` puts it into the signed file, with its checksum:
+
+```toml
+# gal set 2 of Acme until 2027-03-01
+# signed kXb0…
+# gal program claims sha256:8f3b… IyEvYmluL3No…
+[[control]]
+on = { effect = "finish" }
+decide = { program = "claims" }
+
+[end]
+```
+
+A program runs on each computer with the rights of whoever works there. So no computer takes one without a yes:
+
+```
+gal join https://acme.example/company.gal --key KEY --programs
+```
+
+Without `--programs`, `gal join` shows what each program says, and takes nothing. The yes counts for the programs of later rules too. Rules that bring a program to a computer that never said yes wait there, and `gal join` says so.
+
+- A company's rules start only the programs that came with them, never one of the project.
+- Each computer keeps them in its own folder, and `gal` compares each, byte for byte, before anything goes through. If one was changed or is gone, the agent asks or refuses everything, and `gal join` says which program it is.
+- Together they can have at most 500,000 bytes. A program that needs more should start one that is installed already.
+- A program sees the project that somebody works in. Don't let it run anything that lies there, or a stranger's project could run what it likes.
 
 A project's own `.agents/rules.gal` stays as it is and counts beside them. The stricter one decides.
 
@@ -46,6 +74,7 @@ A project's own `.agents/rules.gal` stays as it is and counts beside them. The s
 |---|---|
 | `gal join` | whose rules this computer follows, until when and in which agents |
 | `gal join company.gal` | takes them from a file. Then `gal` can't look for new ones by itself |
+| `gal join company.gal --programs` | takes rules that [bring programs](#rules-that-a-program-decides) |
 | `gal join --leave` | takes them out again |
 | `gal try --company` | [breaks each of them on purpose](try.md), and shows which ones hold in your agents |
 
@@ -84,7 +113,7 @@ Whoever is an administrator on their own computer can undo all of this. And a ru
 
 ## When something is wrong
 
-`gal` checks the signature first, then the last day, then the number. If one of them is wrong, or the file is gone, it doesn't read the rules at all. Then Claude Code asks you before every action, and the other three refuse, because a program can't make them ask. `gal join` says what is wrong.
+`gal` checks the signature first, then the last day, then the number, and then each program. If one of them is wrong, or the file is gone, it follows none of the rules. Then Claude Code asks you before every action, and the other three refuse, because a program can't make them ask. `gal join` says what is wrong.
 
 If your server doesn't answer, nothing changes: the rules on the computer count until their last day.
 

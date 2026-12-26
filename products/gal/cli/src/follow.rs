@@ -196,6 +196,8 @@ struct Moment<'a> {
     of: (String, String),
     /// Only for a company's rules, which hold in the home folder too. What lies there is called `~/`.
     home: Option<PathBuf>,
+    /// Only for a company's rules: where each program that they brought lies. They start no other.
+    brought: Option<BTreeMap<String, PathBuf>>,
     items: Vec<Item>,
     /// Those of them that the agent's own settings hold too. They count only for a command, and only where it is sure: what nobody knows stays with those settings.
     helps: Vec<Item>,
@@ -436,7 +438,7 @@ impl<'a> Moment<'a> {
 
     /// The rules of a project and one call, and nothing that happened before.
     fn of(agent: Agent, call: &'a Value, root: PathBuf, items: Vec<Item>) -> Self {
-        Moment { agent, call, root, of: ("this project".into(), form::FILE.into()), home: None, items, helps: Vec::new(), others: Vec::new(), guards: Vec::new(), states: Vec::new(), before: Vec::new(), log: None, upto: 0, against: RefCell::default(), looked: Looked::default(), scripts: Some(RefCell::default()), failed: RefCell::default(), session: String::new() }
+        Moment { agent, call, root, of: ("this project".into(), form::FILE.into()), home: None, brought: None, items, helps: Vec::new(), others: Vec::new(), guards: Vec::new(), states: Vec::new(), before: Vec::new(), log: None, upto: 0, against: RefCell::default(), looked: Looked::default(), scripts: Some(RefCell::default()), failed: RefCell::default(), session: String::new() }
     }
 
     /// The same for a company's rules. They stand beside the project's own, which are asked by another program, and know nothing of them.
@@ -444,7 +446,8 @@ impl<'a> Moment<'a> {
         let start = real(&started(agent, call)?);
         let root = company::root_of(&start);
         let (text, of) = (format!("{} {}", set.name, set.number), (set.name, format!("number {}", set.number)));
-        let it = Moment { of, home: Some(company::home()?), ..Moment::of(agent, call, root, form::in_force(set.items)) };
+        let brought = set.programs.iter().map(|p| (p.name.clone(), p.at.clone())).collect();
+        let it = Moment { of, home: Some(company::home()?), brought: Some(brought), ..Moment::of(agent, call, root, form::in_force(set.items)) };
         // The files themselves, also where a link in the home folder leads to them.
         let own = company::own(it.home.as_deref().unwrap_or(&start), &[&start, &it.root]).iter().map(|path| it.seen(path)).collect();
         let guards = company::guards(own).filter(|_| agent != Agent::Codex).collect();
@@ -1774,7 +1777,7 @@ impl<'a> Moment<'a> {
         if let Some(address) = name.strip_prefix(form::REMEMBERS) {
             return Some(json!(memory::told(address)));
         }
-        if name == "memory" && !self.root.join(PROGRAMS).join(name).is_file() {
+        if name == "memory" && self.brought.is_none() && !self.root.join(PROGRAMS).join(name).is_file() {
             return Some(json!(end_of(&fs::read_to_string(self.root.join(MEMORY)).unwrap_or_default())));
         }
         self.start(name, &[], Some(self.facts(new, event)?), Duration::from_secs(10)).map(|text| json!(text.trim()))
@@ -1859,7 +1862,11 @@ impl<'a> Moment<'a> {
 
     /// Starts a program of the project: did it end well, and what did it write? None if it isn't there or takes too long.
     fn run(&self, name: &str, args: &[&str], facts: Option<String>, most: Duration) -> Option<(bool, String)> {
-        let file = self.root.join(PROGRAMS).join(name);
+        // A company's rules start only what they brought, and never a program of the project.
+        let file = match &self.brought {
+            Some(brought) => brought.get(name)?.clone(),
+            None => self.root.join(PROGRAMS).join(name),
+        };
         if !is_a_name(name) || !file.is_file() {
             return None;
         }

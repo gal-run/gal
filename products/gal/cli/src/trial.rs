@@ -388,7 +388,7 @@ impl Decoys {
             return Err("it comes from another repository, and gal try asks for none".into());
         }
         if names_a_program(value) || item.when.contains_key("program") {
-            return Err("a program of the project decides, and gal try starts none".into());
+            return Err("a program decides it, and gal try starts none".into());
         }
         if item.is_judged().is_some() {
             return Err("another agent decides, and gal try asks no model".into());
