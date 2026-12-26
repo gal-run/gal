@@ -27,7 +27,7 @@ deriving DecidableEq
 /-- Is every program that the rules bring still as it was signed? -/
 def intact (c : Computer) : Bool := c.brought.all fun p => c.file p == some p.2
 
-/-- What an action gets: held if a program was changed, and else what the rules say. -/
+/-- What an action gets, and the end of the work: held if a program was changed, and else what the rules say. -/
 def answer (c : Computer) (rules : Answer) : Answer := if intact c then rules else .hold
 
 /-- What starts when a rule of these rules names a program. -/

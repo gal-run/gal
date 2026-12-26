@@ -90,6 +90,11 @@ impl Program {
         Program { name: name.into(), bytes, at: PathBuf::new() }
     }
 
+    /// Is it still on this computer as it was signed?
+    pub fn intact(&self) -> bool {
+        fs::read(&self.at).is_ok_and(|bytes| bytes == self.bytes)
+    }
+
     fn sum(&self) -> String {
         digest(&SHA256, &self.bytes).as_ref().iter().map(|b| format!("{b:02x}")).collect()
     }
@@ -129,13 +134,14 @@ impl Set {
 
     /// Each program lies where it was put, as it was signed. If one doesn't, nothing of these rules can be followed.
     fn intact(self) -> Result<Set, String> {
-        match self.programs.iter().find(|p| fs::read(&p.at).ok().as_ref() != Some(&p.bytes)) {
+        match self.programs.iter().find(|p| !p.intact()) {
             Some(p) => Err(format!("the program {} of {} was changed or is gone: {}. gal join puts it back", p.name, self.name, shown(&p.at))),
             None => Ok(self),
         }
     }
 
-    /// Both as one. A program of the second with the name of another one of the first gets a name of its own, so that each rule starts its own.
+    /// Both as one. A program of the second with the name of another one of the first gets a name of its own, so that each rule starts its own. Where both
+    /// bring the same one, the first is found first: an administrator's copy, which a person can't change.
     fn and(mut self, mut other: Set) -> Set {
         for program in &mut other.programs {
             if self.programs.iter().any(|p| p.name == program.name && p.bytes != program.bytes) {
@@ -535,16 +541,19 @@ fn sign(from: &Path, until: &str, name: Option<String>, to: &Path, key: Option<P
         return Err("--until needs a day that isn't over, such as 2027-03-01".into());
     }
     let text = text_of(from)?.ok_or(format!("there is no {}", from.display()))?;
-    // Somebody can also keep the rules in the signed file itself, with the programs that it brings.
-    let (kept, rules) = match parts(&text) {
-        Some((_, _, body)) => carried(body)?,
-        None => (Vec::new(), text.as_str()),
+    // Somebody can also keep the rules in the signed file itself.
+    let rules = match parts(&text) {
+        Some((_, _, body)) => carried(body)?.1,
+        None => text.as_str(),
     };
     if rules.starts_with(PROGRAM) {
         return Err(format!("{}: a first line that begins with \"{PROGRAM}\" is gal's own", from.display()));
     }
     let items = form::read(rules).map_err(|why| format!("{}: {why}", from.display()))?;
     let beside = from.parent().unwrap_or(from).join("programs");
+    let key = key.map_or_else(|| home().map(|h| h.join(".config/gal/signing.key")), Ok)?;
+    // A program in a signed file is a line that nobody reads. It goes into the next one only while the file is as this key signed it.
+    let kept = pair(&key, false).ok().and_then(|(pair, _)| open(&text, &B64.encode(pair.public_key().as_ref())).ok()).map_or_else(Vec::new, |set| set.programs);
     // Only a name can be one of the files there: a rule that names a path brings nothing from it.
     let names: BTreeSet<&str> = items.iter().flat_map(named).filter(|name| follow::is_a_name(name)).collect();
     let programs = names.into_iter().filter_map(|name| match fs::read(beside.join(name)) {
@@ -564,7 +573,6 @@ fn sign(from: &Path, until: &str, name: Option<String>, to: &Path, key: Option<P
     if name.is_none() && before.is_none() {
         return Err(nameless.into());
     }
-    let key = key.map_or_else(|| home().map(|h| h.join(".config/gal/signing.key")), Ok)?;
     let (pair, made) = pair(&key, before.is_none())?;
     let public = B64.encode(pair.public_key().as_ref());
     let old = before.as_ref().map(|t| open(t, &public).map_err(|why| format!("{}: {why}", to.display()))).transpose()?;

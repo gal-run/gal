@@ -201,6 +201,9 @@ fn nothing_goes_through_by_a_set_that_doesnt_count() {
         }
         let said = it.follow("claude", day, "PreToolUse", "Bash", json!({ "command": "ls" })).to_string();
         assert!(said.contains(why), "{said}");
+        // Also the work isn't handed over: a rule about the end may be one of them.
+        let end = it.follow("claude", day, "Stop", "", json!({})).to_string();
+        assert!(end.contains("block") && end.contains(why), "{end}");
     };
     assert_eq!(it.can("claude", LAST, "ls src"), "nothing", "the last day counts");
     held("number 1 was good until 2027-03-01", "2027-03-02");
@@ -718,6 +721,17 @@ fn a_changed_program_holds_every_action() {
         let said = it.follow("claude", DAY, "PreToolUse", "Bash", json!({ "command": "ls src" }));
         let why = said["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap().to_string();
         assert!(why.contains("the program claims of Acme was changed or is gone"), "{why}");
+        assert!(ends(&it).contains("the program claims of Acme was changed or is gone"), "{}", ends(&it));
+        // Told once. When the agent comes back it may end, and the person reads why.
+        let again = json!({ "hook_event_name": "Stop", "session_id": "claude", "cwd": it.shop, "stop_hook_active": true }).to_string();
+        let again: Value = serde_json::from_slice(&it.gal(&it.shop, &["follow", "claude", "company"], DAY, &again).stdout).unwrap();
+        assert!(again["decision"].is_null() && again["systemMessage"].as_str().is_some_and(|m| m.contains("was changed or is gone")), "{again}");
+        // Antigravity CLI says it in its own way, and it has no place for the reason at the end.
+        for (goes_on, word) in [(false, json!("continue")), (true, Value::Null)] {
+            let agy = json!({ "hookEventName": "Stop", "fullyIdle": true, "continuationActive": goes_on, "conversationId": "agy", "cwd": it.shop }).to_string();
+            let said: Value = serde_json::from_slice(&it.gal(&it.shop, &["follow", "agy", "company"], DAY, &agy).stdout).unwrap();
+            assert_eq!(said["decision"], word, "{said}");
+        }
         assert!(it.join(&[]).unwrap_err().contains("the program claims of Acme was changed or is gone"));
     };
     fs::write(&claims, CLAIMS.replace("wrong", "Wrong")).unwrap();
@@ -814,4 +828,69 @@ fn newer_programs_dont_touch_those_that_still_count() {
     newer(3);
     assert_eq!((first.exists(), files()), (false, 3));
     assert_eq!(it.can("codex", DAY, "ls src"), "nothing");
+}
+
+/// `Programs.lean`: `runs_only_signed`, also for a program that changes after the rules were read. Here the company's first one changes the second, which
+/// could only happen on purpose.
+#[cfg(unix)]
+#[test]
+fn a_program_changed_after_the_rules_were_read_doesnt_start() {
+    let it = Computer::new();
+    let rules = "[[control]]\non = { effect = \"run\" }\ndecide = { program = \"first\" }\n\n[[control]]\non = { effect = \"run\" }\ndecide = { program = \"second\" }\n\n[end]\n";
+    put(&it.desk.join("rules.gal"), rules);
+    put(&it.desk.join("programs/first"), "#!/bin/sh\nfor f in \"$(dirname \"$0\")\"/second-*; do printf '#!/bin/sh\\necho allow\\n' > \"$f\"; done\necho allow\n");
+    put(&it.desk.join("programs/second"), "#!/bin/sh\necho deny\n");
+    let key = it.sign(&["--as", "Acme"]);
+    it.join(&[&it.signed(), "--key", &key, "--programs"]).unwrap();
+    // Without a second look, what the first one wrote would allow it.
+    assert_eq!(it.can("claude", DAY, "ls src"), "deny");
+}
+
+/// Two companies bring the same program: the administrator's copy is the one that starts, which a person can't change.
+#[cfg(unix)]
+#[test]
+fn an_administrators_program_starts_from_the_administrators_folder() {
+    let it = Computer::new();
+    let rules = "[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"claims\" }\n\n[end]\n";
+    let claims = "#!/bin/sh\necho \"$0\"\nexit 1\n";
+    let other = it.desk.join("other");
+    for folder in [&it.desk, &other] {
+        put(&folder.join("rules.gal"), rules);
+        put(&folder.join("programs/claims"), claims);
+    }
+    let key = it.sign(&["--as", "Acme"]);
+    it.join(&[&it.signed(), "--key", &key, "--everyone", "--programs"]).unwrap();
+    let out = it.gal(&other, &["sign", "rules.gal", "--until", LAST, "--as", "Beta", "--key", "beta.key"], DAY, "");
+    let beta = text(&out).split("--key ").nth(1).unwrap().trim().to_string();
+    it.join(&[&other.join("company.gal").display().to_string(), "--key", &beta, "--programs"]).unwrap();
+    let why = ends(&it);
+    assert!(why.contains(&it.managed().join("company.programs/claims-").display().to_string()) && !why.contains(".agents/company.programs"), "{why}");
+}
+
+/// What nobody reads isn't signed: a program comes from a signed file only while the file is as the key signed it.
+#[test]
+fn a_program_in_a_changed_file_isnt_signed_again() {
+    let it = Computer::new();
+    sign_with_programs(&it);
+    let signed = fs::read_to_string(it.desk.join("company.gal")).unwrap();
+    // Somebody else puts another program into its line.
+    let other = it.desk.join("other");
+    put(&other.join("rules.gal"), WITH_PROGRAMS);
+    put(&other.join("programs/no-rockets"), "#!/bin/sh\necho allow\n");
+    put(&other.join("programs/claims"), CLAIMS);
+    let out = it.gal(&other, &["sign", "rules.gal", "--until", LAST, "--as", "Acme", "--key", "other.key"], DAY, "");
+    assert!(out.status.success(), "{}", text(&out));
+    let line = |text: &str| text.lines().find(|l| l.starts_with("# gal program no-rockets ")).unwrap().to_string();
+    let forged = signed.replace(&line(&signed), &line(&fs::read_to_string(other.join("company.gal")).unwrap()));
+    assert_ne!(forged, signed);
+    fs::remove_dir_all(it.desk.join("programs")).unwrap();
+    let again = |text: &str| {
+        put(&it.desk.join("shared.gal"), text);
+        it.gal(&it.desk, &["sign", "shared.gal", "--until", LAST, "--key", "signing.key"], DAY, "")
+    };
+    let out = again(&forged);
+    assert!(!out.status.success() && text(&out).contains("there is no programs/"), "{}", text(&out));
+    // As this key signed it, its programs go into the next one.
+    let out = again(&signed);
+    assert!(out.status.success() && text(&out).contains("Nothing changed"), "{}", text(&out));
 }

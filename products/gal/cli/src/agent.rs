@@ -368,7 +368,11 @@ impl Agent {
         let mut whole = Map::new();
         if self.end() == Some(moment) {
             let word = if self == Agent::Gemini { "deny" } else { "block" };
-            return reply.decision.map_or(json!({}), |(_, why)| json!({ "decision": word, "reason": why }));
+            // A text here is for the person: the agent may end.
+            return match reply.decision {
+                Some((_, why)) => json!({ "decision": word, "reason": why }),
+                None => reply.text.map_or_else(|| json!({}), |why| json!({ "systemMessage": why })),
+            };
         }
         if self == Agent::OpenCode {
             let mut input = reply.input;
@@ -489,6 +493,8 @@ fn antigravity(mut call: Value) -> Value {
         // The end of a helper, and one while helpers still work, is not yet the end of the work.
         "Stop" if helper || call["fullyIdle"] == false => "SubagentStop",
         "Stop" => {
+            // It goes on because a program refused its end before.
+            call["stop_hook_active"] = call["continuationActive"].clone();
             call["last_assistant_message"] = json!(transcript(&call).0);
             "Stop"
         }

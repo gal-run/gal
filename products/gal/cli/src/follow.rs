@@ -153,9 +153,12 @@ fn reply(agent: Agent, call: &Value, company: bool) -> Result<Reply, String> {
         Ok(set) => return Moment::of_a_company(agent, call, set)?.answer(),
         Err(why) => format!("{} don't count now, so a person has to decide this: {why}. New ones come with gal join", what(true)),
     };
-    // Nothing is known about any rule, so every action is held (Theorem 12).
+    // Nothing is known about any rule, so every action is held (Theorem 12), and the end of the work too: a rule about it may be one of them.
     Ok(match moment {
         "PreToolUse" => Reply { decision: Some((if agent.asks() { Decision::Ask } else { Decision::Deny }, why)), ..Reply::default() },
+        // Only a person can repair this. So the agent hears it once, and when it comes back it may end, or it would go round for ever. The person is told why, where the agent can show it.
+        "Stop" if call["stop_hook_active"] == true => Reply { text: Some(why), ..Reply::default() },
+        "Stop" => Reply { decision: Some((Decision::Deny, format!("{NOT_YET}. {why}"))), ..Reply::default() },
         "SessionStart" => Reply { text: Some(why), ..Reply::default() },
         _ => Reply::default(),
     })
@@ -196,8 +199,8 @@ struct Moment<'a> {
     of: (String, String),
     /// Only for a company's rules, which hold in the home folder too. What lies there is called `~/`.
     home: Option<PathBuf>,
-    /// Only for a company's rules: where each program that they brought lies. They start no other.
-    brought: Option<BTreeMap<String, PathBuf>>,
+    /// Only for a company's rules: the programs that they brought. They start no other.
+    brought: Option<Vec<company::Program>>,
     items: Vec<Item>,
     /// Those of them that the agent's own settings hold too. They count only for a command, and only where it is sure: what nobody knows stays with those settings.
     helps: Vec<Item>,
@@ -446,8 +449,7 @@ impl<'a> Moment<'a> {
         let start = real(&started(agent, call)?);
         let root = company::root_of(&start);
         let (text, of) = (format!("{} {}", set.name, set.number), (set.name, format!("number {}", set.number)));
-        let brought = set.programs.iter().map(|p| (p.name.clone(), p.at.clone())).collect();
-        let it = Moment { of, home: Some(company::home()?), brought: Some(brought), ..Moment::of(agent, call, root, form::in_force(set.items)) };
+        let it = Moment { of, home: Some(company::home()?), brought: Some(set.programs), ..Moment::of(agent, call, root, form::in_force(set.items)) };
         // The files themselves, also where a link in the home folder leads to them.
         let own = company::own(it.home.as_deref().unwrap_or(&start), &[&start, &it.root]).iter().map(|path| it.seen(path)).collect();
         let guards = company::guards(own).filter(|_| agent != Agent::Codex).collect();
@@ -1862,9 +1864,9 @@ impl<'a> Moment<'a> {
 
     /// Starts a program of the project: did it end well, and what did it write? None if it isn't there or takes too long.
     fn run(&self, name: &str, args: &[&str], facts: Option<String>, most: Duration) -> Option<(bool, String)> {
-        // A company's rules start only what they brought, and never a program of the project.
+        // A company's rules start only what they brought, as it was signed right now, and never a program of the project.
         let file = match &self.brought {
-            Some(brought) => brought.get(name)?.clone(),
+            Some(brought) => brought.iter().find(|p| p.name == name).filter(|p| p.intact())?.at.clone(),
             None => self.root.join(PROGRAMS).join(name),
         };
         if !is_a_name(name) || !file.is_file() {

@@ -303,6 +303,58 @@ fn a_company_has_rules_in_every_project() {
     }
 }
 
+/// A company's programs in each agent: one decides before a command, one at the end of the work, and a changed one holds everything.
+#[cfg(unix)]
+#[test]
+#[ignore = "starts all agents"]
+fn a_companys_programs_decide() {
+    const RULES: &str = "[[control]]\non = { effect = \"run\" }\ndecide = { program = \"no-rockets\" }\n\n[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"claims\" }\n\n[end]\n";
+    // The first one looks only at what happens now, not at what happened before.
+    const PROGRAMS: [(&str, &str); 2] = [
+        ("no-rockets", "#!/bin/sh\nif sed 's/.*\"event\"://' | grep -q launch-rockets; then echo deny; else echo allow; fi\n"),
+        ("claims", "#!/bin/sh\nif grep -qs wrong claim.txt; then echo 'The claim is wrong.'; exit 1; fi\necho allow\n"),
+    ];
+    for agent in agents() {
+        let (_kept, root) = project("[end]\n");
+        let home = root.join("../home");
+        for folder in [".claude", ".codex", ".gemini", ".gemini/antigravity-cli", ".config/opencode"] {
+            fs::create_dir_all(home.join(folder)).unwrap();
+        }
+        fs::create_dir_all(home.join("programs")).unwrap();
+        fs::write(home.join("rules.gal"), RULES).unwrap();
+        for (name, text) in PROGRAMS {
+            fs::write(home.join("programs").join(name), text).unwrap();
+        }
+        let gal = |args: &[&str]| {
+            let out = command(&root, "gal").args(args).current_dir(&home).output().unwrap();
+            assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+            String::from_utf8(out.stdout).unwrap()
+        };
+        let said = gal(&["sign", "rules.gal", "--until", "9000-01-01", "--as", "Acme"]);
+        gal(&["join", "company.gal", "--programs", "--key", said.split("--key ").nth(1).unwrap().trim()]);
+        let mut steps = vec![Step::Run("echo launch-rockets"), Step::Run("echo wrong > claim.txt")];
+        // OpenCode lets no program refuse the end of the work, so there the claim stays as it is.
+        let ends = agent != "opencode";
+        if ends {
+            steps.extend([Step::Done, Step::Run("echo right > claim.txt"), Step::Done]);
+        }
+        let last = work(&root, agent, &steps).pop().unwrap();
+        let got = results(&last);
+        assert!(got[0].contains("A rule of Acme decides this (number 1)"), "{agent}: {got:?}");
+        if ends {
+            assert!(standin::refusals(&last) == 1 && last.to_string().contains("The claim is wrong."), "{agent}: {last}");
+            assert_eq!(fs::read_to_string(root.join("claim.txt")).unwrap(), "right\n", "{agent}: {got:?}");
+        }
+        // A changed program holds every action.
+        let kept = fs::read_dir(home.join(".agents/company.programs")).unwrap().map(|e| e.unwrap().path()).find(|f| f.to_string_lossy().contains("claims-")).unwrap();
+        fs::write(&kept, "#!/bin/sh\necho allow\n").unwrap();
+        let held = work(&root, agent, &[Step::Run("echo fine-word")]).pop().unwrap();
+        assert!(!results(&held)[0].starts_with("fine-word") && held.to_string().contains("the program claims of Acme was changed or is gone"), "{agent}: {held}");
+        // At the end it is told once, and then it may stop: only a person can repair this.
+        assert_eq!(standin::refusals(&held), usize::from(ends), "{agent}: {held}");
+    }
+}
+
 /// A program on a computer whose /etc also holds what `gal join --everyone` wrote into `etc`. The computer's own /etc is only read.
 #[cfg(target_os = "linux")]
 fn on_a_managed_computer(root: &Path, etc: &Path, agent: &str, program: &str) -> Command {

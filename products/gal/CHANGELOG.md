@@ -17,6 +17,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 - **`gal remember` shows the groups that you can read, also when you can't read all of them.** It stopped at the first one that wasn't yours, though the same rules file is meant for everyone.
 - **A note that somebody wrote by hand in another encoding than UTF-8 no longer hides the notes before it.** A session heard only that one, garbled.
+- **A company's rules that don't count now hold the end of the work too.** When the signed file was changed, gone or past its last day, every action was held, and the agent could still say that it was done. Now it hears once why it isn't; only a person can repair this, so after that it may end. `gal join` says why.
 
 ## [0.7.0](https://github.com/gal-run/gal/releases/tag/v0.7.0) - 2026-12-26
 
