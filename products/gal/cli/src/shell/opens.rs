@@ -4,10 +4,11 @@
 use super::search::options;
 use super::{is_option, name, value, Join, Line, Search, Single, PROGRAMS, SHELLS, UNKNOWN};
 
-/// These open nothing that their words name: they tell or change what is called so, or take their words for a text.
+/// These open nothing that their words name: they tell or change what is called so, or take their words for a text. `set` isn't one of them: what it gets can be
+/// opened later, as `$1`.
 const ONLY_NAME: &[&str] = &[
     "ls", "stat", "du", "df", "test", "[", "[[", "basename", "dirname", "realpath", "readlink", "pwd", "cd", "pushd", "popd", "which", "type", "touch", "chmod", "chown", "chgrp", "mkdir", "rm", "rmdir", "unlink", "trash", "truncate", "tee",
-    "echo", "printf", "print", ":", "true", "false", "sleep", "date", "kill", "pkill", "pgrep", "wait", "exit", "return", "shift", "break", "continue", "set", "unset", "umask", "case", "esac", "fi", "done", "}", "((", "eval", "trap", "man",
+    "echo", "printf", "print", ":", "true", "false", "sleep", "date", "kill", "pkill", "pgrep", "wait", "exit", "return", "shift", "break", "continue", "unset", "umask", "case", "esac", "fi", "done", "}", "((", "eval", "trap", "man",
 ];
 /// These too, but one of their options names a file that they read, with one letter or in long.
 const LISTS: &[(&str, &str, &[&str])] = &[("du", "X", &["exclude-from", "files0-from"]), ("date", "f", &["file"]), ("pgrep", "F", &["pidfile"]), ("pkill", "F", &["pidfile"]), ("man", "l", &["local-file"])];
