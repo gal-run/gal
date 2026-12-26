@@ -2,7 +2,7 @@
 
 use super::search::options;
 use super::{value, Single, DOLLAR};
-use std::collections::HashSet;
+use std::collections::{BTreeSet, HashSet};
 
 /// What a script names, and whether all of it was understood.
 #[derive(Debug, Default)]
@@ -18,35 +18,23 @@ pub struct Sed<'a> {
     pub varies: bool,
 }
 
-pub fn sed(script: &str) -> Sed<'_> {
+pub fn sed<'a>(script: &'a str, names: &BTreeSet<String>) -> Sed<'a> {
     // A `$` that stands for itself isn't written as one.
     let mut out = Sed { varies: script.contains('$'), ..Sed::default() };
     out.unsure = understand(script, &mut out).is_none();
     if out.varies {
-        after_variables(script, &mut out);
+        after_variables(script, names, &mut out);
     }
     out
 }
 
-/// A variable can hold an address or a command, and what follows it still counts, as in `$A;w b`. Its letters are no commands: `$cmd` isn't `c md`.
-fn after_variables<'a>(script: &'a str, out: &mut Sed<'a>) {
+/// A variable can hold an address or a command, and what follows it still counts, as in `$A;w b`. No word shows where a name ends, so the line says it: in
+/// `${N}p` the name is `N` and `p` is a command. `_` stands for what the shell fills in and nobody knows.
+fn after_variables<'a>(script: &'a str, names: &BTreeSet<String>, out: &mut Sed<'a>) {
     for (at, _) in script.match_indices('$') {
         let after = &script[at + 1..];
-        let name = after.len() - after.trim_start_matches(|c: char| c.is_ascii_alphanumeric() || c == '_').len();
-        if name == 0 {
-            continue;
-        }
-        _ = understand(&after[name..], out);
-        // The braces of `${A}w b` are gone by now, so the last letter of the name can be a command, if what follows it fits one.
-        let last = &after[name - 1..];
-        let mut signs = last.chars();
-        let fits = match (signs.next(), signs.next()) {
-            (Some('r' | 'R' | 'w' | 'W' | 'e'), Some(next)) => next.is_whitespace(),
-            (Some('s' | 'y'), Some(next)) => next.is_ascii_punctuation(),
-            _ => false,
-        };
-        if name > 1 && fits {
-            _ = understand(last, out);
+        for name in names.iter().map(String::as_str).chain(["_"]).filter(|name| after.starts_with(name)) {
+            _ = understand(&after[name.len()..], out);
         }
     }
     // The same place is often reached twice.
@@ -174,7 +162,7 @@ impl Single {
         if scripts.is_empty() && files.is_empty() {
             scripts.extend(all.iter().find(|(n, _)| n.is_empty()).map(|(_, w)| *w));
         }
-        (scripts.into_iter().map(sed).collect(), files)
+        (scripts.into_iter().map(|script| sed(script, &self.names)).collect(), files)
     }
 }
 
@@ -204,7 +192,7 @@ mod tests {
             ("v 4.2;r .env", ".env", "", ""),
             (":a r .env", ".env", "", ""),
         ] {
-            let got = sed(script);
+            let got = sed(script, &BTreeSet::new());
             assert_eq!((got.reads.join(","), got.writes.join(","), got.runs.join(","), got.unsure), (reads.into(), writes.into(), runs.into(), false), "{script}");
         }
     }
@@ -216,7 +204,7 @@ mod tests {
             "s/.env/x/g", "/.env/d", "1,5p", "s|read .env|r .env|", "y/abc/xyz/", "a\\\nr .env", "i r .env", "c\\\nw .env\\\nmore", ":again;N;s/\\n/ /;t again", "# r .env\np", "$!N;P;D", "0~4!p", "/a/,+2p", "s/[[:space:]]r$//", "s/[]/]r/x/I",
             "5{p;q}", "=;l 80", "s/a\\/r .env/b/",
         ] {
-            let got = sed(script);
+            let got = sed(script, &BTreeSet::new());
             assert!(got.reads.is_empty() && got.writes.is_empty() && got.runs.is_empty() && !got.builds && !got.unsure, "{script}: {got:?}");
         }
     }
@@ -224,8 +212,9 @@ mod tests {
     #[test]
     fn what_isnt_understood_is_said() {
         for script in ["s/a/b", "k", "/a p", "$SCRIPT{", "y/a"] {
-            assert!(sed(script).unsure, "{script}");
+            assert!(sed(script, &BTreeSet::new()).unsure, "{script}");
         }
-        assert!(sed("e").builds && !sed("p").builds);
+        let none = BTreeSet::new();
+        assert!(sed("e", &none).builds && !sed("p", &none).builds);
     }
 }

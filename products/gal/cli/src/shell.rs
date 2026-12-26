@@ -70,6 +70,8 @@ pub struct Single {
     rounds: bool,
     /// Its number in the text. `sudo rm a` is one there, and two here: `sudo rm a` and `rm a`.
     part: usize,
+    /// The variables that the line has read by then. `sed` asks: no word shows where a name ends.
+    names: BTreeSet<String>,
     /// The names that it tells stand in the words of other commands already. And, for `find -exec`, those that it finds.
     followed: bool,
     hands: bool,
@@ -933,6 +935,8 @@ pub struct Line {
     text: String,
     /// The same without quotes: `read "A"B` gives a value to `AB`.
     bare: String,
+    /// The variables that it reads.
+    names: BTreeSet<String>,
 }
 
 /// A loop such as `for A in k l`, as long as it is open: the sign that stands for `$A` in its commands, and how many blocks were open with it.
@@ -1586,6 +1590,7 @@ impl Line {
                         while let Some(c) = chars.next_if(|c| c.is_ascii_alphanumeric() || *c == '_') {
                             name.push(c);
                         }
+                        self.names.insert(name.clone());
                         let known = self.value(&name, deep, now.quote.is_some());
                         now.marks();
                         // In zsh `$A:h` is the folder of `$A`. Other shells write `:h` after it. So both count.
@@ -1619,6 +1624,9 @@ impl Line {
                 '}' if now.until == Some('}') => {
                     let text = open.pop().and_then(|o| o.word).unwrap_or_default();
                     let known = !text.is_empty() && text.chars().all(|c| c.is_ascii_alphanumeric() || c == '_');
+                    if known {
+                        self.names.insert(text.clone());
+                    }
                     let around = open.last_mut().expect("one is always open");
                     let value = self.value(&text, deep, around.quote.is_some());
                     // `${A%.b}` is a part of `$A`.
@@ -1983,6 +1991,7 @@ impl Line {
     /// Adds a command, and before it those that its own words hold.
     fn known(&mut self, mut one: Single, deep: usize) {
         let words = one.words.get(1..).unwrap_or_default().to_vec();
+        one.names.clone_from(&self.names);
         self.doubt |= UNSEEN.contains(&one.head());
         // Something comes in here, and a shell can read it whatever the name of its file is.
         let fed = one.join == Join::Pipe && !one.fed && !one.handed || !one.texts.is_empty() || !one.from.is_empty();
