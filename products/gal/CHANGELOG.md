@@ -2,7 +2,7 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
-## [Unreleased]
+## [0.7.0](https://github.com/gal-run/gal/releases/tag/v0.7.0) - 2026-12-26
 
 ### Added
 
@@ -15,12 +15,18 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Fixed
 
-- **A project's rules also ask before a change of an agent's settings in your home folder.** A file such as `~/.claude/settings.json` can switch `gal` off in every project, and an agent could change it without asking you, with a file tool, a command, a search or a copy of a whole folder.
-- **A company's rules also guard a settings file that is a link to somewhere else.** If such a link led outside your home folder and the project, an agent could change the file without the question that `gal join` promises.
-- **A rule holds also when a call says more than its tool takes.** `gal follow` checks every file, address and text of a call. It takes the folder and the file pattern of a search, and the command in OpenCode, only under the names that the tool has.
 - **In a try, Codex no longer goes out on the network.** At each start it looked up plugins at github.com and chatgpt.com, though `gal try` says that nothing leaves your computer. A try now switches Codex's plugins off.
 - **`gal scan` sees the tool servers that `gal apply` gave to Gemini CLI and OpenCode.** It said that they don't read `.mcp.json`, also after `gal apply` had written the servers into their settings.
 - **A company's settings file that names `gal` at only some moments no longer counts.** When `gal join --everyone` finds a file that an administrator wrote, it checks that the file runs `gal` at each moment, and says what to add if it doesn't.
+- **`gal check` also asks about a change behind a link.** If a file that decides what holds, such as `.claude/settings.json`, is a link to another file of the project, a change of that file passed without the question. So did a change of a folder on the way to such a file.
+
+## [0.6.1](https://github.com/gal-run/gal/releases/tag/v0.6.1) - 2026-12-26
+
+### Fixed
+
+- **A project's rules also ask before a change of an agent's settings in your home folder.** A file such as `~/.claude/settings.json` can switch `gal` off in every project, and an agent could change it without asking you, with a file tool, a command, a search or a copy of a whole folder.
+- **A company's rules also guard a settings file that is a link to somewhere else.** If such a link led outside your home folder and the project, an agent could change the file without the question that `gal join` promises.
+- **A rule holds also when a call says more than its tool takes.** `gal follow` checks every file, address and text of a call. It takes the folder and the file pattern of a search, and the command in OpenCode, only under the names that the tool has.
 - **`gal check` also sees a file whose place a folder took.** Such a change did not count until git's index knew it, so a rule about that file did not ask.
 
 ## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26
