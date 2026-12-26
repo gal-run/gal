@@ -54,6 +54,8 @@ Then three things are different:
 - **Your skills** in `.agents/skills` arrive at Claude Code, and Codex shows its model what they are for.
 - **Your tool servers** in `.mcp.json` arrive at Codex. Write a key there as `${NAME}`: each computer then takes it from its own variables, and `gal` never copies one. A server with a key in the file itself doesn't go to Codex, and `gal apply` says what to write. Codex starts these servers as soon as you trust the project, without asking about each. Antigravity CLI gets them in `.agents/mcp_config.json`. It fills in no variables: each server gets all variables of your computer, so `"TOKEN": "${TOKEN}"` in `env` arrives, and a `${NAME}` in a command, its arguments or headers doesn't.
 
+**GAL Raptor** reads `.agents/rules.gal` itself, so `gal` writes nothing for it. It follows the rules after your yes, `gal-raptor trust` in a terminal of your own, and again after they change. That command also says which rules Raptor can't follow yet. `gal apply` and `gal scan` say when Raptor has no yes for the rules as they are.
+
 ## However a command is written
 
 The same command can be written in many ways, and an agent's own settings know only some. Their makers say so: a rule of Claude Code against `git push` [doesn't see](https://code.claude.com/docs/en/permissions) `git -C . push`, and Codex [compares a longer script as one piece](https://learn.chatgpt.com/docs/agent-configuration/rules).

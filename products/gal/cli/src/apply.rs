@@ -4,6 +4,7 @@
 //! carried by `gal follow`. What neither can do is named, so that nobody believes it works. Nothing that a person wrote is changed: what is ours is in the
 //! record, and only that is replaced or taken out.
 
+use crate::raptor;
 use crate::agent::{ANTIGRAVITY_SERVERS, Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
 use crate::follow::{is_a_name, real, PROGRAMS};
 use crate::form::{self, names_a_program, place, Decision, Item, FINISH, PROMPT};
@@ -1020,7 +1021,15 @@ fn apply(folder: &Path, asked: &[Agent], dry: bool, remove: bool) -> Result<Stri
             write(&all[all.len() - 1], &(serde_json::to_string_pretty(&new).map_err(|e| e.to_string())? + "\n")).map_err(|e| Wrong { why: format!("{RECORD} can't be written: {}", e.kind()), half })?;
         }
     }
-    Ok(if remove { gone(&root, &changed, dry) } else { told(&project(&root), &items, &plans, &changed, dry, &files) })
+    if remove {
+        return Ok(gone(&root, &changed, dry));
+    }
+    let mut out = told(&project(&root), &items, &plans, &changed, dry, &files);
+    let waits = (!dry).then(|| raptor::waits(&root, std::env::var_os("PATH").as_deref(), std::env::var_os("HOME").as_deref())).flatten();
+    if let Some(what) = waits {
+        out += &format!("\n{what} Look at them and say yes in a terminal of your own: {}\n", raptor::TRUST);
+    }
+    Ok(out)
 }
 
 /// After `--remove`.

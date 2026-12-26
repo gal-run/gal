@@ -236,3 +236,35 @@ fn a_folder_with_more_files_than_the_limit_says_the_list_may_be_incomplete() {
     assert_eq!(v["truncated"], true);
     assert_eq!(v["configuration"]["files"][0]["path"], "CLAUDE.md", "the files found before the limit are still reported");
 }
+
+/// GAL Raptor follows the rules of a project once its owner said yes there. A stand-in shows the number of the rules, as `gal-raptor trust --show` does.
+#[cfg(unix)]
+#[test]
+fn scan_and_apply_say_when_gal_raptor_has_no_yes_for_the_rules() {
+    use sha2::{Digest, Sha256};
+    use std::os::unix::fs::PermissionsExt;
+    let project = tree(&[(".agents/rules.gal", "[[control]]\non = { effect = \"run\", target = \"rm *\" }\ndecide = \"deny\"\n\n[end]\n")]);
+    let home = tempfile::tempdir().unwrap();
+    let (bin, number) = (home.path().join("bin"), "a".repeat(64));
+    fs::create_dir(&bin).unwrap();
+    fs::write(bin.join("gal-raptor"), format!("#!/bin/sh\necho 'the rules'\necho\necho {number}\n")).unwrap();
+    fs::set_permissions(bin.join("gal-raptor"), fs::Permissions::from_mode(0o755)).unwrap();
+    let gal = |path: &Path, command: &str| out(&Command::new(BIN).env_clear().env("PATH", path).env("HOME", home.path()).arg(command).arg(project.path()).output().unwrap());
+    let (scan, apply) = (gal(&bin, "scan"), gal(&bin, "apply"));
+    assert!(scan.contains("GAL Raptor doesn't follow these rules yet.") && scan.contains("gal-raptor trust"), "{scan}");
+    assert!(apply.contains("say yes in a terminal of your own: gal-raptor trust"), "{apply}");
+    // Where it isn't installed, nothing is said of it.
+    assert!(!gal(home.path(), "scan").contains("Raptor"));
+    let real = project.path().canonicalize().unwrap();
+    let name: String = Sha256::digest(real.as_os_str().as_encoded_bytes())[..16].iter().map(|b| format!("{b:02x}")).collect();
+    let note = home.path().join(".local/state/gal-raptor/projects");
+    fs::create_dir_all(&note).unwrap();
+    let yes = |content: &str| fs::write(note.join(format!("{name}.json")), format!("{{\"content\":\"{content}\"}}")).unwrap();
+    yes(&number);
+    for command in ["scan", "apply"] {
+        let said = gal(&bin, command);
+        assert!(!said.contains("Raptor"), "{said}");
+    }
+    yes(&"b".repeat(64));
+    assert!(gal(&bin, "scan").contains("The rules changed since your yes to GAL Raptor"));
+}

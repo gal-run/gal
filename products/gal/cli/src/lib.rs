@@ -34,6 +34,7 @@ pub mod numbers;
 pub mod parts;
 mod past;
 pub mod portable;
+mod raptor;
 pub mod reach;
 pub mod recognize;
 pub mod record;

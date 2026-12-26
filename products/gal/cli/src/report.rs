@@ -5,6 +5,7 @@
 //!
 //! This is the one part of the scan that opens files: the agents' own, to see that they can be read at all. No text of a file is put into the report.
 
+use crate::raptor;
 use crate::agent;
 use crate::apply;
 use crate::form;
@@ -587,6 +588,8 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     cut_or_hidden(&folder, &agents, &mut rows, &mut gaps);
     only_names(&folder, &agents, &mut rows, &mut gaps);
     let once = written_once(root, &all, &agents, &mut fixes, &mut gaps);
+    let waits = raptor::waits(root, path, std::env::var_os("HOME").as_deref());
+    gaps.extend(waits.map(|what| run(what.into(), raptor::TRUST.into())));
     // One command for all that it does.
     tools.retain(|f| f.todo != APPLY || !gaps.iter().any(|g| g.todo == APPLY));
     gaps.extend(tools);
