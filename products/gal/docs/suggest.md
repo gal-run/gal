@@ -6,6 +6,7 @@ Turns the lines that you wrote for your agents into rules that hold.
 gal suggest                              # reads AGENTS.md, CLAUDE.md, GEMINI.md, .claude/rules
 gal suggest --take 1,3 --owner Dana      # puts two of them into .agents/rules.gal
 gal suggest --worth                      # shows which lines an agent wouldn't follow by itself
+gal suggest --conflicts                  # shows lines that can't both be followed
 gal suggest --usual                      # ready rules for what is in your project, without a model
 gal apply                                # gives them to your agents
 ```
@@ -121,8 +122,32 @@ So `gal` asks. A model that reads your lines makes a question of each choice. Th
 
 For our test project with 14 lines, it took 11 seconds and cost $0.13 at list prices.
 
+## Lines that contradict each other
+
+```
+$ gal suggest --conflicts
+acme-shop
+2 pairs of lines can't both be followed.
+
+ 1  AGENTS.md:3  Use pnpm for every package.
+    packages/web/AGENTS.md:3  Install new packages with npm.
+    In packages/web, a new package can't be installed with both pnpm (required for every package) and npm.
+
+ 2  AGENTS.md:5  Never push to main; open a pull request.
+    CLAUDE.md:1  Push small fixes straight to main.
+    One forbids pushing to main and requires a pull request; the other says to push small fixes straight to main.
+
+Keep what you mean and change the other. A model reads them, so it can be wrong.
+```
+
+Lines gather over the years and from several people, and two of them can ask for opposite things. An agent then follows one. In [our study](https://github.com/gal-run/gal/blob/main/research/agent-configuration/010-configuration-effectiveness/README.md#m45-conflicting-versions), it used the more local of two such lines in all 85 pairs, also when that line was out of date.
+
+`gal` asks a model to name such pairs, and shows only lines that really stand in your files. It reads `AGENTS.md`, `CLAUDE.md`, `GEMINI.md`, `.claude/rules` and `.github/copilot-instructions.md`, and the `AGENTS.md`, `CLAUDE.md` and `GEMINI.md` in your subfolders.
+
+On [22 made-up projects](https://github.com/gal-run/gal/blob/main/research/agent-configuration/010-configuration-effectiveness/conflicts/projects.json) with 14 planted contradictions, Claude Sonnet 5.6 and Codex each named all 14 and no other pair ([how it was measured](https://github.com/gal-run/gal/blob/main/research/agent-configuration/010-configuration-effectiveness/conflicts/measure.py), [Claude](https://github.com/gal-run/gal/blob/main/research/agent-configuration/010-configuration-effectiveness/conflicts/result-claude-20261226.json), [Codex](https://github.com/gal-run/gal/blob/main/research/agent-configuration/010-configuration-effectiveness/conflicts/result-codex-20261226.json)). Those contradictions are plain ones. Yours can be less plain, so read what it names.
+
 ## What it sends, and where
 
-Your lines, the names of up to 200 files, and the files that say how your project is built, such as `package.json`. They go to the model of the agent that you use, Claude Code or Codex, with your own sign-in, as they do in every session. `--with codex` and `--model NAME` choose another one. That agent gets no tools and none of your settings for this. In our test project with 15 lines it took half a minute and cost $0.10 at list prices.
+Your lines, the names of up to 200 files, and the files that say how your project is built, such as `package.json`. They go to the model of the agent that you use, Claude Code or Codex, with your own sign-in, as they do in every session. `--with codex` and `--model NAME` choose another one. With `--conflicts`, only the lines go, those of your subfolders too. That agent gets no tools and none of your settings for this. In our test project with 15 lines it took half a minute and cost $0.10 at list prices.
 
 The suggestions wait on your computer, outside your project, until you take them.

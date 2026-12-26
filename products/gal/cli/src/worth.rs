@@ -98,11 +98,11 @@ pub(crate) fn weigh(project: &Project, agent: Agent, model: Option<&str>, name: 
 }
 
 /// An object that holds one list of such things.
-fn list(name: &str, parts: Value) -> Value {
+pub(crate) fn list(name: &str, parts: Value) -> Value {
     all(json!({ name: { "type": "array", "items": all(parts) } }))
 }
 
-fn read<T: serde::de::DeserializeOwned>(said: &Value, name: &str) -> Result<Vec<T>, String> {
+pub(crate) fn read<T: serde::de::DeserializeOwned>(said: &Value, name: &str) -> Result<Vec<T>, String> {
     let list = said[name].as_array().ok_or(format!("the answer has no {name}"))?;
     Ok(list.iter().filter_map(|one| serde_json::from_value(one.clone()).ok()).collect())
 }

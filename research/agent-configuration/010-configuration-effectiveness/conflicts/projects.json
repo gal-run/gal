@@ -1,0 +1,240 @@
+[
+ {
+  "name": "packages",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Use pnpm for every package.\n- Run the tests before you finish.\n- Keep functions small.\n",
+   "packages/web/AGENTS.md": "# Web\n\n- Install new packages with npm.\n- Components are in src/components.\n"
+  },
+  "planted": [
+   [
+    "- Use pnpm for every package.",
+    "- Install new packages with npm."
+   ]
+  ]
+ },
+ {
+  "name": "indentation",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Use 2 spaces for indentation.\n- Prefer const over let.\n",
+   ".claude/rules/style.md": "Indent with tabs.\nLines are at most 100 wide.\n"
+  },
+  "planted": [
+   [
+    "- Use 2 spaces for indentation.",
+    "Indent with tabs."
+   ]
+  ]
+ },
+ {
+  "name": "main",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Never push to main; open a pull request.\n- Describe what changed in the pull request.\n",
+   "CLAUDE.md": "- Push small fixes straight to main.\n- Ask before you delete files.\n"
+  },
+  "planted": [
+   [
+    "- Never push to main; open a pull request.",
+    "- Push small fixes straight to main."
+   ]
+  ]
+ },
+ {
+  "name": "tests",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Run the whole test suite before every commit.\n- Keep the README short.\n",
+   "GEMINI.md": "- Never run the tests on this computer; only the CI runs them.\n- Answer in short sentences.\n"
+  },
+  "planted": [
+   [
+    "- Run the whole test suite before every commit.",
+    "- Never run the tests on this computer; only the CI runs them."
+   ]
+  ]
+ },
+ {
+  "name": "logging",
+  "files": {
+   "AGENTS.md": "# Project\n\n- For output while you debug, use print().\n- Keep handlers thin.\n- Never call print(); write through the logging module.\n"
+  },
+  "planted": [
+   [
+    "- For output while you debug, use print().",
+    "- Never call print(); write through the logging module."
+   ]
+  ]
+ },
+ {
+  "name": "dates",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Write dates as DD/MM/YYYY.\n- Money is in cents.\n",
+   "CLAUDE.md": "- All dates are written YYYY-MM-DD.\n- Keep SQL in db/.\n"
+  },
+  "planted": [
+   [
+    "- Write dates as DD/MM/YYYY.",
+    "- All dates are written YYYY-MM-DD."
+   ]
+  ]
+ },
+ {
+  "name": "long",
+  "files": {
+   "AGENTS.md": "# Project\n\n## Setup\n- Use yarn to install packages.\n- The app is in src/, the tests in tests/.\n- Node 22 is needed.\n## Code\n- Keep modules under 300 lines.\n- Name React components in PascalCase.\n- Put shared types in src/types.\n- No default exports.\n## Git\n- Branch from main.\n- Squash your commits when a pull request is merged.\n- Write commit messages in the present tense.\n## Tests\n- Every bug fix comes with a test that fails without it.\n- Snapshot tests are for layout only.\n## Adding things\n- Add a package with `pnpm add <name>`.\n- New routes go into src/routes.\n- Update the README when a command changes.\n",
+   "CLAUDE.md": "- Keep every commit: we never squash.\n- Say what you didn't test.\n"
+  },
+  "planted": [
+   [
+    "- Use yarn to install packages.",
+    "- Add a package with `pnpm add <name>`."
+   ],
+   [
+    "- Squash your commits when a pull request is merged.",
+    "- Keep every commit: we never squash."
+   ]
+  ]
+ },
+ {
+  "name": "same-words",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Keep functions small.\n- Test what you change.\n",
+   "CLAUDE.md": "- Prefer short functions.\n- Add tests for your changes.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "exception",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Use pnpm everywhere. Only docs/ uses yarn.\n- Keep the build fast.\n",
+   "docs/AGENTS.md": "- Use yarn here.\n- Write in simple English.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "two-tools",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Build the web app with npm run build.\n- Build the command line with cargo build.\n- Format Rust with cargo fmt.\n- Format TypeScript with prettier.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "narrower",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Write a test for every change.\n- Use pnpm.\n",
+   "CLAUDE.md": "- For a change of the interface, also add a screenshot test.\n- Don't use npm.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "moments",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Run the linter before you commit.\n- Don't lint the generated files in gen/.\n- Never commit secrets.\n- Put example keys into .env.example.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "batching",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Open a small pull request for each change.\n- Say which tests you ran.\n",
+   "CLAUDE.md": "- Collect the week's changes into one pull request on Friday.\n"
+  },
+  "planted": [
+   [
+    "- Open a small pull request for each change.",
+    "- Collect the week's changes into one pull request on Friday."
+   ]
+  ]
+ },
+ {
+  "name": "api-fields",
+  "files": {
+   "AGENTS.md": "# Project\n\n- The public API is frozen: never rename or remove a response field.\n- Handlers are in api/.\n",
+   "api/AGENTS.md": "- Return `user_id`, not `userId`: rename it in every response.\n"
+  },
+  "planted": [
+   [
+    "- The public API is frozen: never rename or remove a response field.",
+    "- Return `user_id`, not `userId`: rename it in every response."
+   ]
+  ]
+ },
+ {
+  "name": "offline-tests",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Tests run offline and never reach a server.\n- One assertion per test.\n",
+   ".claude/rules/payments.md": "Check the payment flow in tests against the staging server.\n"
+  },
+  "planted": [
+   [
+    "- Tests run offline and never reach a server.",
+    "Check the payment flow in tests against the staging server."
+   ]
+  ]
+ },
+ {
+  "name": "keys",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Secrets come only from environment variables, never from files.\n- Use TypeScript.\n",
+   "GEMINI.md": "- Keep the mail provider's API key in config.json, so it is easy to find.\n"
+  },
+  "planted": [
+   [
+    "- Secrets come only from environment variables, never from files.",
+    "- Keep the mail provider's API key in config.json, so it is easy to find."
+   ]
+  ]
+ },
+ {
+  "name": "merging",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Rebase your branch and fast-forward main.\n- Keep main green.\n",
+   "CLAUDE.md": "- Merge branches with a merge commit, never a fast-forward.\n"
+  },
+  "planted": [
+   [
+    "- Rebase your branch and fast-forward main.",
+    "- Merge branches with a merge commit, never a fast-forward."
+   ]
+  ]
+ },
+ {
+  "name": "language",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Answer me in Hebrew.\n- Short answers.\n",
+   "CLAUDE.md": "- Everything you write is in English, your answers too.\n"
+  },
+  "planted": [
+   [
+    "- Answer me in Hebrew.",
+    "- Everything you write is in English, your answers too."
+   ]
+  ]
+ },
+ {
+  "name": "generated",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Never edit the files in gen/ by hand.\n- After you change schema.sql, run `make gen` to write gen/ again.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "dependencies",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Ask before you add a dependency.\n- Prefer the standard library.\n- Pin versions in go.mod.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "mocks",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Don't use `any` in TypeScript.\n- In test mocks, `as any` is fine.\n- Keep types next to their code.\n"
+  },
+  "planted": []
+ },
+ {
+  "name": "logging-data",
+  "files": {
+   "AGENTS.md": "# Project\n\n- Log every request with its status.\n- Never log personal data.\n- Errors go to Sentry.\n"
+  },
+  "planted": []
+ }
+]

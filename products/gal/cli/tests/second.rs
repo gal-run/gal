@@ -413,6 +413,39 @@ fn a_line_is_worth_what_a_model_without_it_wouldnt_choose() {
     assert!(it.gal(&["suggest", "--worth"]).1.contains("None of them chooses one way of several"));
 }
 
+/// Question 010, M45: lines that can't both be followed are named, those of subfolders too, and only lines that stand there.
+#[test]
+fn lines_that_contradict_each_other_are_named() {
+    let it = shop();
+    it.put("packages/api/AGENTS.md", "# API\n\n- Test with jest here.\n");
+    it.put(".claude/rules/style.md", "Indent with tabs.\n");
+    it.put(".claude/worktrees/fix/AGENTS.md", "- We use mocha.\n");
+    let pair = |a_file: &str, a_line: usize, b_file: &str, b_line: usize| json!({ "a_file": a_file, "a_line": a_line, "b_file": b_file, "b_line": b_line, "why": "vitest or jest" });
+    it.claude(&[json!({ "conflicts": [
+        pair("packages/api/AGENTS.md", 3, "AGENTS.md", 8),
+        // The same pair the other way round, a line that isn't there, and a line against itself.
+        pair("AGENTS.md", 8, "packages/api/AGENTS.md", 3),
+        pair("AGENTS.md", 99, "AGENTS.md", 8),
+        pair("AGENTS.md", 8, "AGENTS.md", 8),
+    ] })]);
+    let (code, said) = it.gal(&["suggest", "--conflicts"]);
+    assert_eq!(code, 0, "{said}");
+    assert!(said.contains("1 pair of lines can't both be followed."), "{said}");
+    assert!(said.contains(" 1  AGENTS.md:8  We use vitest.\n    packages/api/AGENTS.md:3  Test with jest here.\n    vitest or jest\n"), "{said}");
+    assert!(said.contains("Asked Claude Code, $0.01 at list prices.") && !it.root.join(FILE).exists(), "{said}");
+    // The one question has the lines of the subfolders, each file with its folder.
+    let asked = it.asked();
+    assert!(!asked[0].contains("mocha"), "{asked:?}");
+    assert!(asked.len() == 1 && asked[0].contains("\npackages/api/AGENTS.md (only in packages/api)\n1: # API\n3: - Test with jest here.\n"), "{asked:?}");
+    assert!(asked[0].contains("\n.claude/rules/style.md\n1: Indent with tabs.\n") && asked[0].contains("8: - We use vitest.\n"), "{asked:?}");
+    it.claude(&[json!({ "conflicts": [] })]);
+    fs::remove_file(it.root.join("../bin/question0")).unwrap();
+    assert!(it.gal(&["suggest", "--conflicts"]).1.contains("No two lines contradict each other"));
+    for args in [&["--conflicts", "--worth"][..], &["--conflicts", "--take", "1"], &["--conflicts", "--from", "x.csv"], &["--usual", "--conflicts"]] {
+        assert_eq!(it.gal(&[&["suggest"], args].concat()).0, 2, "{args:?}");
+    }
+}
+
 const JUDGED: &str = r#"[[control]]
 on = { effect = "write", target = "docs/*" }
 decide = { judge = "A child understands it." }

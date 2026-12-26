@@ -23,6 +23,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
 
+mod conflicts;
 mod usual;
 
 const USAGE: &str = "usage: gal suggest [FOLDER] [--with AGENT] [--model NAME]
@@ -30,6 +31,7 @@ const USAGE: &str = "usage: gal suggest [FOLDER] [--with AGENT] [--model NAME]
        gal suggest [FOLDER] --from REGISTER
        gal suggest [FOLDER] --take 1,3 [--owner NAME] [--until DAY]
        gal suggest [FOLDER] --worth
+       gal suggest [FOLDER] --conflicts
 
 Reads what you wrote for your agents and suggests rules for the lines that can hold by themselves.
 With --from it reads the decisions of your risk register instead, and each rule keeps their number,
@@ -46,9 +48,11 @@ your agents.
   --owner NAME  who decided it
   --until DAY   until when it counts, such as 2027-03-01
   --worth       asks a model that doesn't see your lines what it would choose, and shows which of them it needs
+  --conflicts   shows pairs of your lines that can't both be followed, as a model reads them
 
 Without --usual and --take, it sends these files to the agent's model, as the agent does itself, with the
-names of your files and the commands of your project.";
+names of your files and the commands of your project. With --conflicts it sends the lines of those files
+and of the AGENTS.md, CLAUDE.md and GEMINI.md in your subfolders.";
 
 /// The files whose lines are for every agent or for one of them. Rules of Claude Code in `.claude/rules` come too.
 const FILES: [&str; 5] = ["AGENTS.md", "CLAUDE.md", ".claude/CLAUDE.md", "GEMINI.md", ".github/copilot-instructions.md"];
@@ -176,7 +180,7 @@ struct Found {
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut with, mut model, mut from, mut take, mut owner, mut until, mut worth, mut usual) = (None, None, None, None, None, None, None, false, false);
+    let (mut folder, mut with, mut model, mut from, mut take, mut owner, mut until, mut worth, mut usual, mut conflicts) = (None, None, None, None, None, None, None, false, false, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -197,6 +201,7 @@ pub fn run(args: Vec<String>) -> i32 {
             "--owner" => owner = args.next(),
             "--until" => until = args.next(),
             "--worth" => worth = true,
+            "--conflicts" => conflicts = true,
             "--usual" => usual = true,
             other if other.starts_with('-') || folder.is_some() => {
                 eprintln!("gal suggest: {other} isn't expected here\n{USAGE}");
@@ -206,16 +211,17 @@ pub fn run(args: Vec<String>) -> i32 {
         }
     }
     let root = real(&folder.map_or_else(|| std::env::current_dir().unwrap_or_default(), |f: PathBuf| std::env::current_dir().unwrap_or_default().join(f)));
-    if worth && (take.is_some() || from.is_some()) {
-        eprintln!("gal suggest: --worth is about the lines that you wrote, so it goes without --take and --from");
+    if (worth || conflicts) && (take.is_some() || from.is_some() || worth == conflicts) {
+        eprintln!("gal suggest: --worth and --conflicts are about the lines that you wrote, so each goes alone, without --take and --from");
         return 2;
     }
-    if usual && (worth || take.is_some() || from.is_some() || with.is_some() || model.is_some()) {
+    if usual && (conflicts || worth || take.is_some() || from.is_some() || with.is_some() || model.is_some()) {
         eprintln!("gal suggest: --usual asks nobody, so it goes alone. Take what you like with gal suggest --take 1,2");
         return 2;
     }
     let done = match take {
         _ if worth => weigh(&root, with, model.as_deref()),
+        _ if conflicts => conflicts::find(&root, with, model.as_deref(), colour()),
         _ if usual => ready(&root),
         Some(which) => put(&root, &which, owner, until),
         None => suggest(&root, with, model.as_deref(), from.as_deref()),
@@ -371,24 +377,35 @@ pub(crate) struct Project {
 /// Asks a model, and gives what it said about the lines, and what that cost.
 type Ask<'a, T> = &'a (dyn Fn(&str) -> Result<(Vec<T>, Option<f64>), String> + Sync);
 
+/// The files whose lines are for agents, of those that the project has.
+fn for_all(files: &[String]) -> impl Iterator<Item = String> + '_ {
+    let rules = files.iter().filter(|f| f.starts_with(".claude/rules/") && !f.starts_with(".claude/rules/gal/") && f.ends_with(".md"));
+    FILES.into_iter().map(String::from).chain(rules.cloned())
+}
+
+/// The lines of these files that say something. A line that two files share is read once.
+fn read_lines(root: &Path, files: impl Iterator<Item = String>) -> Vec<Line> {
+    let mut lines: Vec<Line> = Vec::new();
+    for file in files {
+        let path = root.join(&file);
+        // One text under two names is one text.
+        if path.symlink_metadata().map_or(true, |m| m.is_symlink()) {
+            continue;
+        }
+        let Ok(text) = fs::read_to_string(&path) else { continue };
+        for (n, line) in text.lines().enumerate().filter(|(_, l)| l.chars().any(char::is_alphanumeric)) {
+            if !lines.iter().any(|l| l.text == line.trim() && l.file != file) {
+                lines.push(Line { file: file.clone(), number: n + 1, text: line.trim().into(), decided: None });
+            }
+        }
+    }
+    lines
+}
+
 impl Project {
     fn read(root: &Path) -> Result<Self, String> {
         let files: Vec<String> = walk(root, Limits::default()).map_err(|e| format!("can't read {}: {}", root.display(), e.kind()))?.files.iter().map(|f| f.path.clone()).collect();
-        let rules = files.iter().filter(|f| f.starts_with(".claude/rules/") && !f.starts_with(".claude/rules/gal/") && f.ends_with(".md")).cloned();
-        let mut lines: Vec<Line> = Vec::new();
-        for file in FILES.map(String::from).into_iter().chain(rules) {
-            let path = root.join(&file);
-            // One text under two names is one text.
-            if path.symlink_metadata().map_or(true, |m| m.is_symlink()) {
-                continue;
-            }
-            let Ok(text) = fs::read_to_string(&path) else { continue };
-            for (n, line) in text.lines().enumerate().filter(|(_, l)| l.chars().any(char::is_alphanumeric)) {
-                if !lines.iter().any(|l| l.text == line.trim() && l.file != file) {
-                    lines.push(Line { file: file.clone(), number: n + 1, text: line.trim().into(), decided: None });
-                }
-            }
-        }
+        let lines = read_lines(root, for_all(&files));
         let says: Vec<(String, String)> = ["package.json", "Makefile", "pyproject.toml", "Cargo.toml", "go.mod", "justfile"]
             .into_iter()
             .filter_map(|name| Some((name.to_string(), fs::read_to_string(root.join(name)).ok()?)))

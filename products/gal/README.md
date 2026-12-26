@@ -22,7 +22,7 @@ Does it arrive?                   Claude Code    Codex
 | Command | What it does |
 |---|---|
 | `gal scan` | shows what arrives and what to fix |
-| `gal suggest` | turns lines that you wrote into [rules that hold](docs/suggest.md). With `--usual`, it shows [ready rules](docs/suggest.md#ready-rules) that fit your project |
+| `gal suggest` | turns lines that you wrote into [rules that hold](docs/suggest.md). With `--usual`, it shows [ready rules](docs/suggest.md#ready-rules) that fit your project, and with `--conflicts`, [lines that contradict each other](docs/suggest.md#lines-that-contradict-each-other) |
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
 | `gal try` | breaks each rule on purpose, and shows which ones hold. With `--past`, it shows what they would have stopped in your last days |
 | `gal check` | checks a change against your rules [before it is merged](docs/check.md) |

@@ -1,0 +1,166 @@
+{
+ "date": "2026-12-26",
+ "agent": "codex",
+ "model": "the agent's own",
+ "projects": 22,
+ "planted": 14,
+ "found": 14,
+ "other pairs": 0,
+ "cost at list prices": null,
+ "rows": [
+  {
+   "name": "packages",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "indentation",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "main",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "tests",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "logging",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "dates",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "long",
+   "planted": 2,
+   "found": 2,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "same-words",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "exception",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "two-tools",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "narrower",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "moments",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "batching",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "api-fields",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "offline-tests",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "keys",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "merging",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "language",
+   "planted": 1,
+   "found": 1,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "generated",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "dependencies",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "mocks",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  },
+  {
+   "name": "logging-data",
+   "planted": 0,
+   "found": 0,
+   "other": [],
+   "cost": null
+  }
+ ]
+}
