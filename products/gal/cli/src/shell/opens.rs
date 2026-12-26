@@ -406,22 +406,26 @@ mod tests {
             "find . -type f -not -name '{}' | xargs cat",
             "find a secrets .env lib -path '{}' -prune -o -type f -print | xargs cat",
         ];
+        // A Mac has another `tar`, `grep` and `ls`, and gal reads them with more care. Its `tar` reads a pattern such as `*/.env`
+        // otherwise, and its `grep` takes no `/` at the end of a folder: gal counts on neither, so all of it is read.
+        let mac = cfg!(target_os = "macos");
+        let tar = |linux| if mac { "1234" } else { linux };
         for (pattern, opened) in [
             ("./.env", ["234", "1234", "1234", "1234", "234", "1234", "1234", "1234", "1234", "234", "1234", "1234"]),
             (".env", ["34", "34", "34", "34", "234", "34", "1234", "34", "134", "1234", "34", "234"]),
             ("/.env", ["1234", "1234", "234", "1234", "234", "1234", "1234", "234", "1234", "1234", "1234", "1234"]),
             ("*.env", ["34", "34", "34", "34", "34", "34", "1234", "34", "134", "34", "34", "34"]),
-            ("*/.env", ["34", "134", "134", "34", "134", "1234", "1234", "134", "134", "34", "1234", "134"]),
-            ("**/.env", ["34", "134", "34", "34", "134", "1234", "1234", "34", "134", "34", "1234", "134"]),
+            ("*/.env", [tar("34"), tar("134"), "134", "34", "134", "1234", "1234", "134", "134", "34", "1234", "134"]),
+            ("**/.env", [tar("34"), tar("134"), "34", "34", "134", "1234", "1234", "34", "134", "34", "1234", "134"]),
             ("secrets", ["12", "12", "12", "12", "123", "1234", "12", "12", "124", "1234", "1234", "123"]),
-            ("secrets/", ["1234", "1234", "12", "12", "123", "1234", "12", "12", "124", "1234", "1234", "1234"]),
+            ("secrets/", ["1234", "1234", "12", "12", "123", "1234", if mac { "1234" } else { "12" }, "12", "124", "1234", "1234", "1234"]),
             ("./secrets", ["123", "1234", "1234", "1234", "123", "1234", "1234", "1234", "1234", "1234", "1234", "1234"]),
             ("/secrets", ["1234", "1234", "123", "1234", "123", "1234", "1234", "123", "1234", "1234", "1234", "1234"]),
             ("secrets/*", ["12", "12", "12", "12", "123", "1234", "1234", "123", "123", "1234", "1234", "123"]),
             ("./secrets/*", ["123", "1234", "1234", "1234", "123", "1234", "1234", "1234", "1234", "123", "1234", "1234"]),
             ("secrets/**", ["12", "12", "12", "12", "123", "1234", "1234", "123", "123", "1234", "1234", "123"]),
-            ("**/secrets/**", ["12", "124", "12", "12", "124", "1234", "1234", "12", "12", "12", "1234", "124"]),
-            ("*/secrets/*", ["12", "124", "124", "12", "124", "1234", "1234", "124", "124", "12", "1234", "124"]),
+            ("**/secrets/**", [tar("12"), tar("124"), "12", "12", "124", "1234", "1234", "12", "12", "12", "1234", "124"]),
+            ("*/secrets/*", [tar("12"), tar("124"), "124", "12", "124", "1234", "1234", "124", "124", "12", "1234", "124"]),
             ("a/secrets", ["124", "124", "124", "124", "124", "1234", "1234", "124", "124", "1234", "1234", "124"]),
             ("./a/*", ["14", "1234", "1234", "1234", "14", "1234", "1234", "1234", "1234", "14", "1234", "1234"]),
             ("bank.json", ["123", "123", "123", "123", "1234", "123", "1234", "123", "123", "1234", "123", "1234"]),
@@ -441,8 +445,10 @@ mod tests {
     fn a_search_leaves_out_what_its_words_say() {
         let files = ["a.ts", "a.js", "a.py", ".env", "lib/b.ts", "lib/.env", "node_modules/c.ts", ".git/d.js"];
         let mut wrong = Vec::new();
+        // On a Mac, a `/` at the end names no folder to `grep`, and `ls -I` takes no pattern.
+        let mac = cfg!(target_os = "macos");
         for (line, opened) in [
-            ("grep -rn a . --include=*.ts --include '*.js' --exclude=.env --exclude-dir node_modules --exclude-dir=.git/", "125"), ("grep -rn --exclude .env -e a --exclude-dir={node_modules,.git} --include=*.{ts,js} .", "1235"),
+            ("grep -rn a . --include=*.ts --include '*.js' --exclude=.env --exclude-dir node_modules --exclude-dir=.git/", if mac { "1258" } else { "125" }), ("grep -rn --exclude .env -e a --exclude-dir={node_modules,.git} --include=*.{ts,js} .", "1235"),
             ("grep -rn --include=*.{ts,js} --exclude .env -e a --exclude-dir={node_modules,.git} .", "125"), ("grep -rn a --exclude='*.ts' --include='*.ts' .", "12345678"), ("grep -rn a --include='*.ts' --exclude='*.ts' .", ""),
             ("grep -d recurse a . --exclude=.env", "123578"), ("grep --directories=recurse a . --exclude=.env", "123578"), ("grep -rIl a . --exclude-from=ignored", "12345678"), ("grep -r --files-with-matches a", "12345678"),
             ("rg a", "12357"), ("rg --hidden a", "12345678"), ("rg -. a", "12345678"), ("rg -u a", "12357"), ("rg -uu a", "12345678"), ("rg --no-ignore a lib", "5"), ("rg -nuuu a", "12345678"),
@@ -457,7 +463,7 @@ mod tests {
             ("rsync -a --exclude=.env --exclude='lib/' ./ /tmp/b", "12378"), ("rsync -a --include=.env --exclude='.*' ./ /tmp/b", "1234567"), ("rsync -a --exclude='.*' --include=.env ./ /tmp/b", "12357"), ("rsync -a --include='*/' --include='*.ts' --exclude='*' ./ /tmp/b", "157"),
             ("rsync -a --filter='- .env' --filter='- /lib/***' ./ /tmp/b", "12378"), ("rsync -a -f '. rules' --exclude=.env ./ /tmp/b", "12345678"), ("rsync -a --exclude-from=ignored ./ /tmp/b", "12345678"), ("rsync -aR --exclude=/lib ./lib /tmp/b", ""), ("rsync -a --exclude=/lib lib /tmp/b", ""), ("rsync -a --exclude=/lib lib/ /tmp/b", "56"),
             ("find . -name '*.ts' -o -name '*.js' | xargs cat", "12578"), ("find . -name '*.ts' -not -path '*/node_modules/*' | xargs cat", "15"), ("find . \\( -name node_modules -o -name .git \\) -prune -o -type f -print | xargs cat", "123456"), ("find . -name node_modules -prune -o -name .git -prune -o -type f | xargs cat", "123456"),
-            ("find . -maxdepth 1 -type f | xargs cat", "1234"), ("ls | xargs cat", "123"), ("ls -A | xargs cat", "1234"), ("ls -a lib | xargs cat", "56"), ("ls -A -I '*.env' | xargs cat", "123"), ("find . -maxdepth 0 -exec cat {} +", ""), ("find . -type f | sed 's|^\\./||' | grep -v '^lib/' | xargs cat", "123478"), ("find . -type f | awk '!/env/' | xargs cat", "123578"), ("find . -mindepth 2 -name .env | xargs cat", "6"), ("find lib -type f ! -name '.*' | xargs cat", "5"), ("find . -iname '*.ENV' | xargs cat", "46"), ("find . -type d | xargs ls", ""), ("find . -type f -size +1k | xargs cat", "12345678"), ("find . -type f -newer a.ts | xargs cat", "12345678"),
+            ("find . -maxdepth 1 -type f | xargs cat", "1234"), ("ls | xargs cat", "123"), ("ls -A | xargs cat", "1234"), ("ls -a lib | xargs cat", "56"), ("ls -A -I '*.env' | xargs cat", if mac { "" } else { "123" }), ("find . -maxdepth 0 -exec cat {} +", ""), ("find . -type f | sed 's|^\\./||' | grep -v '^lib/' | xargs cat", "123478"), ("find . -type f | awk '!/env/' | xargs cat", "123578"), ("find . -mindepth 2 -name .env | xargs cat", "6"), ("find lib -type f ! -name '.*' | xargs cat", "5"), ("find . -iname '*.ENV' | xargs cat", "46"), ("find . -type d | xargs ls", ""), ("find . -type f -size +1k | xargs cat", "12345678"), ("find . -type f -newer a.ts | xargs cat", "12345678"),
             ("find . -type f | grep -v '\\.env$' | xargs cat", "123578"), ("find . -type f | grep '\\.ts$' | xargs cat", "157"),
         ] {
             let got = opens(line, &files);

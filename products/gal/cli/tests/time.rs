@@ -28,10 +28,15 @@ fn write(path: &Path, lines: &[Value]) {
     fs::write(path, lines.iter().map(|line| format!("{line}\n")).collect::<String>()).unwrap();
 }
 
+/// A new folder under its real name, which is what an agent writes down. On macOS, the temporary folder stands behind a link.
+fn folder() -> TempDir {
+    tempfile::tempdir_in(std::env::temp_dir().canonicalize().unwrap()).unwrap()
+}
+
 /// A home with sessions of each agent, `ago` minutes back. Claude Code: waiting 30, programs 60, model 50, stopped 600, and a session that was resumed in a new list,
 /// with 2 more of the model and 10 more stopped. Codex: 5, 20, 16, 60. GAL Raptor: 30 of the model.
 fn home(ago: u64) -> TempDir {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = folder();
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
     let t = |minute: u64| at(now, ago + 1000 - minute);
     let shop = dir.path().join("work/shop").display().to_string();
@@ -141,7 +146,7 @@ fn only_the_days_that_were_asked_for_count() {
 /// What each model read and wrote is added up: an answer once, also from a resumed list, helpers too, and Codex's sums by what each answer added.
 #[test]
 fn the_tokens_of_each_model_are_counted_once() {
-    let dir = tempfile::tempdir().unwrap();
+    let dir = folder();
     let now = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs();
     let t = |minute: u64| at(now, 100 - minute);
     let shop = dir.path().join("work/shop").display().to_string();

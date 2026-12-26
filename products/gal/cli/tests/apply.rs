@@ -734,11 +734,14 @@ fn a_link_counts_as_what_it_leads_to() {
         assert_eq!(p.does("codex", "Bash", run(line)), "deny", "{line}");
     }
     for line in [
-        "grep -r x docs", "grep -r x more", "rg x docs", "rg x more", "cp -r docs out", "cp -a more out", "tar czf a.tgz docs more", "rsync -a more/ out/", "zip -ry a.zip docs more", "diff -r --no-dereference docs test",
+        "grep -r x docs", "grep -r x more", "rg x docs", "rg x more", "cp -a more out", "tar czf a.tgz docs more", "rsync -a more/ out/", "zip -ry a.zip docs more", "diff -r --no-dereference docs test",
         "find docs more -type f -exec cat {} +", "find docs -name 'a*' | xargs cat", "ls docs more", &walk("a.txt"), "grep -R x loop", "find -L loop -type f | xargs cat",
     ] {
         assert_eq!(p.does("codex", "Bash", run(line)), "nothing", "{line}");
     }
+    // The `cp` of macOS goes through a link with `-r` too.
+    let through = if cfg!(target_os = "macos") { "deny" } else { "nothing" };
+    assert_eq!(p.does("codex", "Bash", run("cp -r docs out")), through);
     // Who takes a folder away takes the links in it, and nothing behind them.
     let p = Project::new(&deny("effect = \"write\", target = \"secrets/*\""));
     p.put("docs/a.txt", "x\n");

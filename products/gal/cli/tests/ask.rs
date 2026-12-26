@@ -48,6 +48,8 @@ impl Shop {
         let path = std::env::join_paths([ours].into_iter().chain(std::env::split_paths(&std::env::var_os("PATH").unwrap()))).unwrap();
         let mut gal = Command::new("gal");
         gal.args(args).current_dir(&self.root).env_clear().env("PATH", path).env("HOME", self.root.join("../home").canonicalize().unwrap()).stdin(Stdio::null());
+        // Not the administrator's settings of the computer that runs the test: with a hook of theirs on reading, gal sends no file.
+        gal.env("GAL_TEST_MANAGED", self.root.join("../managed"));
         if let Some(model) = model {
             gal.env("ANTHROPIC_BASE_URL", &model.at).env("ANTHROPIC_API_KEY", "none").env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1");
         }
