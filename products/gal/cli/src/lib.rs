@@ -38,6 +38,7 @@ pub mod record;
 pub mod register;
 pub mod registry;
 pub mod report;
+mod risk;
 pub mod scan;
 mod second;
 pub mod send;

@@ -124,6 +124,8 @@ pub fn run(args: Vec<String>) -> i32 {
     if !studies && !halves_only {
         let mut report = report::build(&folder, project(&folder), &found.files, &asked, std::env::var_os("PATH").as_deref());
         report.gone = gone::gone(&folder, &apply::without_ours(&folder, &found.files));
+        // Only this computer hears where a key lies and what is set here: gal send builds its report without them.
+        report.fixes.splice(0..0, report::risks(&folder, &found.files));
         if json {
             println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         } else {

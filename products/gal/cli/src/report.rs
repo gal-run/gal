@@ -13,6 +13,7 @@ use crate::loading::loading_view;
 use crate::portable;
 use crate::record::Record;
 use crate::registry;
+use crate::risk;
 use crate::send;
 use crate::servers;
 use crate::spelling;
@@ -489,7 +490,7 @@ pub fn json(text: &str) -> Result<Value, String> {
 }
 
 /// Codex 0.179 stops before it asks anything when its permission profiles leave the choice open.
-fn codex(text: &str) -> Result<Value, String> {
+pub(crate) fn codex(text: &str) -> Result<Value, String> {
     let all: toml::Table = text.parse().map_err(|e: toml::de::Error| format!("it isn't TOML: {}", e.message().lines().next().unwrap_or_default()))?;
     let open = all.contains_key("permissions") && !all.contains_key("default_permissions");
     if open { Err("it has permission profiles and default_permissions chooses none, so Codex doesn't start here".into()) } else { serde_json::to_value(all).map_err(|e| e.to_string()) }
@@ -596,6 +597,13 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
         gone: Vec::new(),
         documentation_read: portable::documentation_read().to_string(),
     }
+}
+
+/// The settings and keys that are a risk (`risk.rs`). They name where a key lies, so they stay on this computer: `gal send` sends the report of `build`, which has none.
+pub(crate) fn risks(root: &Path, files: &[Walked]) -> Vec<Fix> {
+    let folder = Folder::new(root, files);
+    let read_by_agents = folder.found().iter().flat_map(|found| found.files.iter().map(String::as_str));
+    risk::found(read_by_agents, |path| folder.text(path)).into_iter().map(|(what, todo)| say(what, todo.to_string())).collect()
 }
 
 /// What the project says once for all agents, in its `.gal` file (question 024). Four agents can follow it today.

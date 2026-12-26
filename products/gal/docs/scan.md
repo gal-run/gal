@@ -31,6 +31,8 @@ Those that have files in the project, those that are installed on your computer,
 
 ## What it looks for
 
+- A setting in the project's files that lets an agent work without asking: `Bash` in Claude Code's `permissions.allow`, `enableAllProjectMcpServers` or `disableAllHooks`; Codex's `approval_policy = "never"` or a sandbox that is switched off; `run_shell_command` in Gemini CLI's `tools.allowed`. Settings in your own home folder aren't checked, and neither is `bypassPermissions`, which Claude Code ignores in a project's file.
+- A key that is written into a file that your agents read. You get the file and the line or the name, never the key. These two stay on your computer: `gal send` doesn't send them.
 - A settings file that can't be read. Then nothing in it counts, and most agents say little about it.
 - A setting whose name is close to a documented one, such as `permision`. It does nothing, and Claude Code doesn't tell you.
 - `.agents/rules.gal`, when it can't be read, or when you changed it and didn't run [`gal apply`](apply.md).
