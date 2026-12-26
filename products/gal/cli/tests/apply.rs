@@ -1810,7 +1810,7 @@ fn gemini_cli_and_opencode_get_the_same_rules_in_their_own_words() {
 /// A call can have a part twice, or under a name that the agent's tool leaves out. None of that may hide the part that the tool takes.
 #[test]
 fn no_part_of_a_call_hides_another() {
-    let items = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", text = \"password\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"connect\", target = \"example.org\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", target = \"*.txt\" }\nreplace = [\"draft\", \"final\"]\n\n[[control]]\non = { effect = \"mcp__files__save\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    let items = "[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", text = \"password\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"connect\", target = \"example.org\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", target = \"*.txt\" }\nreplace = [\"draft\", \"final\"]\n\n[[control]]\non = { effect = \"mcp__files__save\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", text = \"^secret:\" }\ndecide = \"deny\"\n\n[end]\n";
     let p = Project::new(items);
     p.put("secrets/key", "x");
     p.put("src/a.md", "x");
@@ -1844,6 +1844,12 @@ fn no_part_of_a_call_hides_another() {
         // In every agent, each place counts: a search's folder, and what a server's tool calls its file.
         ("claude", "Grep", json!({ "pattern": "x", "file_path": "src/a.md", "path": "." })),
         ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "path": "secrets/key" })),
+        ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "filePath": "secrets/key" })),
+        // A name that is another tool's word changes nothing: not the command that runs, and not the file of a server's tool.
+        ("opencode", "bash", json!({ "command": "git push origin main", "patchText": "ls" })),
+        ("opencode", "files_save", json!({ "file_path": "secrets/key", "filePath": "src/a.md" })),
+        // Each text counts by itself too, as a rule can be about its first line.
+        ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "secret: 1", "content": "x" })),
     ] {
         assert!(refused(agent, tool, input.clone()), "{agent} {tool} {input}");
     }
@@ -1853,6 +1859,7 @@ fn no_part_of_a_call_hides_another() {
         ("opencode", "grep", json!({ "pattern": "x", "path": "src" })),
         ("opencode", "grep", json!({ "pattern": "x", "include": "*.md" })),
         ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "y" })),
+        ("opencode", "bash", json!({ "command": "ls", "patchText": "git push origin main" })),
     ] {
         assert!(!refused(agent, tool, input.clone()), "{agent} {tool} {input}");
     }

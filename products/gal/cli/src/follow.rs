@@ -850,7 +850,7 @@ impl<'a> Moment<'a> {
         let mut named: BTreeSet<&str> = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).filter(|e| self.agent.means(tool, e)).collect();
         let effect = effect_of(tool).or(named.pop_last()).unwrap_or(&lower);
         // A call can have a part under a second name that the agent's tool leaves out. So each place, address and text that gal finds counts, and none hides another.
-        let paths: Vec<&str> = ["file_path", "notebook_path", "path"].into_iter().filter_map(text).collect();
+        let paths: Vec<&str> = ["file_path", "notebook_path", "path", "filePath"].into_iter().filter_map(text).collect();
         let mut urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
         if let Some(url) = text("url").filter(|url| !urls.contains(url)) {
             urls.push(url);
@@ -908,7 +908,12 @@ impl<'a> Moment<'a> {
         for e in all.iter_mut().filter(|e| matches!(e.effect.as_deref(), Some("write" | "run"))) {
             e.text.clone_from(&held);
         }
-        Ok(all.into_iter().flat_map(|e| self.from_home(&e).into_iter().chain([e])).collect())
+        // A rule can be about how a text starts or ends. So where a call brings several, each counts by itself too, before the action with all of them.
+        let all = all.into_iter().flat_map(|e| {
+            let alone = if e.effect.as_deref() == Some("write") && new.len() > 1 { &new[..] } else { &[] };
+            alone.iter().map(|t| Event { part: true, text: Some((*t).into()), ..e.clone() }).collect::<Vec<_>>().into_iter().chain([e])
+        });
+        Ok(all.flat_map(|e| self.from_home(&e).into_iter().chain([e])).collect())
     }
 
     /// A company's rule can name a place from the project or from the home folder. So a place in both has two names, and the one from the project comes last.

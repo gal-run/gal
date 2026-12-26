@@ -68,6 +68,15 @@ const OPENCODE_TOOLS: [(&str, &str); 11] = [
 ];
 const OPENCODE_PARTS: [(&str, &str); 3] = [("filePath", "file_path"), ("newString", "new_string"), ("patchText", "command")];
 
+/// Those of them that this tool has. In another tool such a name is that tool's own, and `command` may be what it really runs.
+fn opencode_parts(tool: &str) -> impl Iterator<Item = (&'static str, &'static str)> + '_ {
+    OPENCODE_PARTS.into_iter().filter(move |(_, ours)| match *ours {
+        "file_path" => ["Read", "Write", "Edit"].contains(&tool),
+        "new_string" => tool == "Edit",
+        _ => tool == "apply_patch",
+    })
+}
+
 /// What `gal follow` answers at one moment, before it is put into the words of an agent.
 #[derive(Default)]
 pub struct Reply {
@@ -256,8 +265,7 @@ impl Agent {
         }
         if self == Agent::OpenCode {
             let mut input = reply.input;
-            // Only a patch has its text there. In a command, `command` is its own word too.
-            for (theirs, ours) in OPENCODE_PARTS.into_iter().filter(|(_, ours)| *ours != "command" || tool == "apply_patch") {
+            for (theirs, ours) in opencode_parts(tool) {
                 let part = input.as_mut().and_then(|i| i.as_object_mut()?.shift_remove(ours));
                 input.iter_mut().zip(part).for_each(|(i, part)| i[theirs] = part);
             }
@@ -328,7 +336,7 @@ fn gemini(mut call: Value) -> Value {
 fn only(input: &mut Value, keep: &[(&str, &str)]) {
     let Some(parts) = input.as_object_mut() else { return };
     let own: Vec<_> = keep.iter().filter_map(|(theirs, ours)| Some((ours.to_string(), parts.shift_remove(*theirs)?))).collect();
-    for name in ["file_path", "notebook_path", "path", "dir_path", "glob", "include", "include_pattern"] {
+    for name in ["file_path", "notebook_path", "path", "dir_path", "filePath", "glob", "include", "include_pattern"] {
         parts.shift_remove(name);
     }
     parts.extend(own);
@@ -342,15 +350,14 @@ fn opencode(mut call: Value) -> Value {
         call["project"] = call["cwd"].clone();
         call["cwd"] = json!(cwd);
     }
-    call["tool_name"] = json!(tool);
-    if let Some(input) = call["tool_input"].as_object_mut() {
-        let named: Vec<_> = OPENCODE_PARTS.into_iter().filter_map(|(theirs, ours)| Some((ours.to_string(), input.shift_remove(theirs)?))).collect();
-        let skill = input.get("name").filter(|_| tool == "Skill").cloned().map(|name| ("skill".to_string(), name));
-        input.extend(named.into_iter().chain(skill));
-    }
-    // After the renaming, so that no other name can become one of these.
     if matches!(tool.as_str(), "Grep" | "Glob" | "LS") {
         only(&mut call["tool_input"], &[("path", "path"), ("include", "include")]);
+    }
+    call["tool_name"] = json!(tool);
+    if let Some(input) = call["tool_input"].as_object_mut() {
+        let named: Vec<_> = opencode_parts(&tool).filter_map(|(theirs, ours)| Some((ours.to_string(), input.shift_remove(theirs)?))).collect();
+        let skill = input.get("name").filter(|_| tool == "Skill").cloned().map(|name| ("skill".to_string(), name));
+        input.extend(named.into_iter().chain(skill));
     }
     call
 }
