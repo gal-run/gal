@@ -1,0 +1,361 @@
+//! `gal time`: where the time of your agents went.
+//!
+//! Claude Code, Codex and GAL Raptor keep a list of each session on this computer, with the time of each line. From one line to the next, one of four things went
+//! on: a question to a person was open, a program was running, the agent had stopped and the next message had not come yet, or the model was at work. gal adds these
+//! up, for each folder in which a session was started.
+//!
+//! It takes the times, the names of tools and the folders, never a text. It starts nothing, asks no model, keeps nothing and sends nothing.
+
+use crate::apply::count;
+use crate::form::days;
+use crate::guide;
+use crate::table::{clean, colour, paint};
+use crate::watch;
+use regex::bytes::Regex;
+use serde_json::Value;
+use std::collections::{BTreeMap, HashMap, HashSet};
+use std::fmt::Write as _;
+use std::fs;
+use std::io::{BufRead, BufReader};
+use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicUsize, Ordering};
+
+const USAGE: &str = "usage: gal time [FOLDER or SESSION.jsonl] [--days N]
+
+Shows where the time of your agents went: waiting for your answer, programs running, the model at work,
+and after the agent had stopped, for each folder in which a session was started. It reads the lists that Claude Code,
+Codex and GAL Raptor keep of each session on this computer.
+
+  FOLDER          only the sessions that were started in it, or below it
+  SESSION.jsonl   one session
+  --days N        the last N days. 7 if you don't say
+
+Of the lists it takes the times, the names of tools and the folders, never a text. Nothing leaves this computer.";
+
+const STATES: [&str; 4] = ["waiting for your answer", "programs running", "the model at work", "the agent had stopped"];
+const ANSWER: usize = 0;
+const PROGRAMS: usize = 1;
+const MODEL: usize = 2;
+const STOPPED: usize = 3;
+/// So many folders are shown one by one, and so wide is a folder's name at most.
+const SHOWN: usize = 10;
+const WIDE: usize = 44;
+
+/// One line of a list that says when something happened. Times are in thousandths of a second since 1970.
+struct Step {
+    at: i64,
+    /// The tools that it starts, each with whether it asks a person.
+    calls: Vec<(String, bool)>,
+    /// The calls that it answers.
+    back: Vec<String>,
+    /// If no call was open before it, the agent had stopped.
+    idle: bool,
+    /// A new turn begins, so the agent had stopped before it. Whatever was still open was lost.
+    new_turn: bool,
+    /// The turn is over.
+    over: bool,
+    /// The line's own name, where it has one.
+    id: String,
+    /// An earlier list holds this line too, so its time is counted there.
+    copy: bool,
+}
+
+impl Step {
+    fn at(line: &Value) -> Option<Step> {
+        let at = millis(line["timestamp"].as_str()?)?;
+        Some(Step { at, calls: Vec::new(), back: Vec::new(), idle: false, new_turn: false, over: false, id: word(&line["uuid"]), copy: false })
+    }
+}
+
+struct Session {
+    agent: &'static str,
+    folder: String,
+    steps: Vec<Step>,
+}
+
+/// When a line was written, from a time such as 2026-12-24T09:18:05.123Z.
+fn millis(text: &str) -> Option<i64> {
+    let day = days(text.get(..10)?)?;
+    let part = |from: usize| text.get(from..from + 2)?.parse::<i64>().ok();
+    let thousandths = match text.get(19..)?.strip_suffix('Z')?.strip_prefix('.') {
+        Some(digits) => format!("{digits:0<3}").get(..3)?.parse::<i64>().ok()?,
+        None => 0,
+    };
+    Some((day * 86_400 + part(11)? * 3600 + part(14)? * 60 + part(17)?) * 1000 + thousandths)
+}
+
+fn word(value: &Value) -> String {
+    value.as_str().unwrap_or_default().to_string()
+}
+
+/// A line of Claude Code. Its helpers have lines of their own, which aren't the session's time.
+fn claude(line: &Value) -> Option<Step> {
+    let who = line["type"].as_str().filter(|t| matches!(*t, "user" | "assistant"))?;
+    if line["isSidechain"] == true {
+        return None;
+    }
+    let mut step = Step::at(line)?;
+    for part in line["message"]["content"].as_array().into_iter().flatten() {
+        match part["type"].as_str() {
+            Some("tool_use") => step.calls.push((word(&part["id"]), part["name"] == "AskUserQuestion")),
+            Some("tool_result") => step.back.push(word(&part["tool_use_id"])),
+            _ => {}
+        }
+    }
+    step.idle = who == "user" && step.back.is_empty();
+    Some(step)
+}
+
+/// A line of Codex or of GAL Raptor. They say where a turn begins and ends.
+fn codex(line: &Value, in_turn: &mut bool) -> Option<Step> {
+    let part = &line["payload"];
+    let mut step = Step::at(line)?;
+    step.idle = !*in_turn;
+    match part["type"].as_str()? {
+        "function_call" | "custom_tool_call" | "local_shell_call" => {
+            step.calls.push((word(&part["call_id"]), part["name"].as_str().is_some_and(|name| name.starts_with("request_user_input"))));
+        }
+        "function_call_output" | "custom_tool_call_output" => step.back.push(word(&part["call_id"])),
+        "task_started" => (step.new_turn, *in_turn) = (true, true),
+        "task_complete" | "turn_aborted" => (step.over, *in_turn) = (true, false),
+        _ => return None,
+    }
+    Some(step)
+}
+
+/// Reads one list. `None` if it can't be read, or if no person started the session: helpers' lists aren't counted.
+fn read(list: &Path, agent: Option<&'static str>) -> Option<Session> {
+    let mut lines = BufReader::new(fs::File::open(list).ok()?).split(b'\n').map_while(Result::ok).peekable();
+    // A list of Codex begins with where the session was started.
+    let first: Value = lines.peek().and_then(|line| serde_json::from_slice(line).ok()).unwrap_or_default();
+    let (as_codex, about) = (first["type"] == "session_meta", &first["payload"]);
+    if about["thread_source"].as_str().is_some_and(|source| source != "user") {
+        return None;
+    }
+    let wanted = Regex::new(if as_codex { "_call|task_|turn_aborted" } else { r#""(user|assistant)""# }).ok()?;
+    let mut session = Session { agent: agent.unwrap_or(if as_codex { "Codex" } else { "Claude Code" }), folder: word(&about["cwd"]), steps: Vec::new() };
+    let mut in_turn = false;
+    for line in lines.filter(|line| wanted.is_match(line)).filter_map(|line| serde_json::from_slice::<Value>(&line).ok()) {
+        if session.folder.is_empty() {
+            session.folder = word(&line["cwd"]);
+        }
+        session.steps.extend(if as_codex { codex(&line, &mut in_turn) } else { claude(&line) });
+    }
+    Some(session)
+}
+
+/// What went on from each step since then to the next, added up, and how long each question waited for its answer.
+fn measure(steps: &mut [Step], since: i64) -> ([i64; 4], Vec<i64>) {
+    steps.sort_by_key(|step| step.at);
+    let (mut spent, mut waits, mut last) = ([0; 4], Vec::new(), None);
+    let mut open: HashMap<&str, (i64, bool)> = HashMap::new();
+    for step in steps.iter().filter(|step| step.at >= since) {
+        if let Some(last) = last {
+            let state = if step.new_turn {
+                STOPPED
+            } else if open.values().any(|(_, asks)| *asks) {
+                ANSWER
+            } else if !open.is_empty() {
+                PROGRAMS
+            } else if step.idle {
+                STOPPED
+            } else {
+                MODEL
+            };
+            if !step.copy {
+                spent[state] += step.at - last;
+            }
+        }
+        if step.new_turn || step.over {
+            open.clear();
+        }
+        open.extend(step.calls.iter().map(|(id, asks)| (id.as_str(), (step.at, *asks))));
+        for id in &step.back {
+            if let (Some((began, true)), false) = (open.remove(id.as_str()), step.copy) {
+                waits.push(step.at - began);
+            }
+        }
+        last = Some(step.at);
+    }
+    (spent, waits)
+}
+
+/// The lists that changed since then, each with the name of its agent.
+fn lists(since: i64) -> Vec<(&'static str, PathBuf)> {
+    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+    let inside = |folders: Vec<PathBuf>| folders.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path()).collect::<Vec<_>>();
+    // Claude Code has a folder for each place where it was started.
+    let claude = guide::own_folder().map(|f| f.join("projects")).into_iter().collect();
+    let mut out: Vec<(&str, PathBuf)> = inside(inside(claude)).into_iter().map(|f| ("Claude Code", f)).collect();
+    // Codex and GAL Raptor have a folder for each day. GAL Raptor comes first: inside it, CODEX_HOME is its own.
+    let raptor = std::env::var_os("GAL_RAPTOR_ENGINE_HOME").map(PathBuf::from).into_iter();
+    let raptor = raptor.chain(["engine-home", "codex-home"].map(|name| home.join(".local/share/gal-raptor").join(name))).map(|f| ("GAL Raptor", f));
+    let codex = std::env::var_os("CODEX_HOME").map_or_else(|| home.join(".codex"), PathBuf::from);
+    let mut taken = Vec::new();
+    for (agent, folder) in raptor.chain([("Codex", codex)]) {
+        let sessions = folder.join("sessions");
+        let Ok(real) = sessions.canonicalize() else { continue };
+        if !taken.contains(&real) {
+            taken.push(real);
+            out.extend((0..4).fold(vec![sessions], |folders, _| inside(folders)).into_iter().map(|f| (agent, f)));
+        }
+    }
+    out.retain(|(_, f)| f.extension().is_some_and(|e| e == "jsonl") && watch::changed(f).is_some_and(|t| t * 1000 >= since));
+    out
+}
+
+/// Reads the lists, several at a time: those of one week can be some gigabytes.
+fn read_all(lists: &[(Option<&'static str>, PathBuf)]) -> Vec<Session> {
+    let next = AtomicUsize::new(0);
+    let work = || {
+        let mut out = Vec::new();
+        while let Some((agent, list)) = lists.get(next.fetch_add(1, Ordering::Relaxed)) {
+            out.extend(read(list, *agent));
+        }
+        out
+    };
+    let threads = std::thread::available_parallelism().map_or(1, usize::from);
+    std::thread::scope(|scope| {
+        let threads: Vec<_> = (0..threads).map(|_| scope.spawn(work)).collect();
+        threads.into_iter().flat_map(|t| t.join().unwrap_or_else(|why| std::panic::resume_unwind(why))).collect()
+    })
+}
+
+/// A session that was resumed or forked can begin with the lines of the one it came from. They are marked, the older list first.
+fn mark_copies(sessions: &mut [Session]) {
+    sessions.sort_by_cached_key(|session| (session.steps.iter().map(|step| step.at).min(), session.steps.iter().map(|step| step.at).max()));
+    let mut seen = HashSet::new();
+    for session in sessions {
+        session.steps.iter_mut().for_each(|step| step.copy = seen.contains(&step.id));
+        seen.extend(session.steps.iter_mut().filter(|step| !step.id.is_empty()).map(|step| std::mem::take(&mut step.id)));
+    }
+}
+
+/// Hours and minutes, to the nearest minute.
+fn hours(millis: i64) -> String {
+    let minutes = (millis + 30_000) / 60_000;
+    format!("{}:{:02}", minutes / 60, minutes % 60)
+}
+
+/// The middle one of the waits, which are in order.
+fn middle(waits: &[i64]) -> i64 {
+    (waits[(waits.len() - 1) / 2] + waits[waits.len() / 2]) / 2
+}
+
+/// A folder as a person writes it, and if it is long, its end.
+fn folder_name(folder: &str) -> String {
+    let home = std::env::var("HOME").unwrap_or_default();
+    let name = match Path::new(folder).strip_prefix(&home) {
+        Ok(inside) if !home.is_empty() => format!("~/{}", inside.display()).trim_end_matches('/').to_string(),
+        _ if folder.is_empty() => "not said".to_string(),
+        _ => folder.to_string(),
+    };
+    let name = clean(&name);
+    match name.chars().count() {
+        n if n > WIDE => std::iter::once('…').chain(name.chars().skip(n + 1 - WIDE)).collect(),
+        _ => name,
+    }
+}
+
+fn tells(asked: Option<PathBuf>, days: u64) -> Result<String, String> {
+    let one = asked.as_ref().filter(|path| path.is_file());
+    let root = match (&asked, one) {
+        (Some(folder), None) => Some(folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?),
+        _ => None,
+    };
+    let since = if one.is_some() { i64::MIN } else { watch::now() * 1000 - days as i64 * 86_400_000 };
+    let lists = match one {
+        Some(file) => vec![(None, file.clone())],
+        None => lists(since).into_iter().map(|(agent, list)| (Some(agent), list)).collect(),
+    };
+    let (mut total, mut waits) = ([0; 4], Vec::new());
+    let mut agents: BTreeMap<&str, usize> = BTreeMap::new();
+    let mut folders: BTreeMap<String, [i64; 4]> = BTreeMap::new();
+    let mut sessions = read_all(&lists);
+    mark_copies(&mut sessions);
+    for mut session in sessions {
+        let (spent, waited) = measure(&mut session.steps, since);
+        if spent == [0; 4] || root.as_ref().is_some_and(|root| !Path::new(&session.folder).starts_with(root)) {
+            continue;
+        }
+        let folder = folders.entry(folder_name(&session.folder)).or_default();
+        (0..4).for_each(|n| (total[n], folder[n]) = (total[n] + spent[n], folder[n] + spent[n]));
+        *agents.entry(session.agent).or_default() += 1;
+        waits.extend(waited);
+    }
+    let when = match one {
+        Some(_) => "in this session".to_string(),
+        None => format!("in the last {}", count(days as usize, "day")),
+    };
+    let all: i64 = total.iter().sum();
+    if all == 0 {
+        return Ok(match one {
+            Some(_) => "There is no time to add up in this file: it isn't a session of Claude Code, Codex or GAL Raptor.\n".to_string(),
+            None => format!("There is no session of Claude Code, Codex or GAL Raptor here {when}.\n"),
+        });
+    }
+    let mut out = format!("{}\n", paint(&format!("Where the time of your agents went {when}"), "1", colour()));
+    let each: Vec<String> = agents.iter().map(|(agent, sessions)| format!("{agent} {sessions}")).collect();
+    let _ = writeln!(out, "{} ({}), {} added up (hours:minutes)\n", count(agents.values().sum(), "session"), each.join(", "), hours(all));
+    for (name, spent) in STATES.iter().zip(total) {
+        let _ = writeln!(out, "  {name:25}{:>7}{:>5} %", hours(spent), (100 * spent + all / 2) / all);
+    }
+    waits.sort_unstable();
+    match waits.len() {
+        0 => {}
+        1 => _ = writeln!(out, "\nYou were asked one question. It waited {} for your answer.", hours(waits[0])),
+        n => _ = writeln!(out, "\nYou were asked {n} questions. The longest waited {} for your answer, the middle one {}.", hours(waits[n - 1]), hours(middle(&waits))),
+    }
+    if folders.len() > 1 {
+        let mut each: Vec<(String, [i64; 4])> = folders.into_iter().collect();
+        each.sort_by_key(|(name, spent)| (std::cmp::Reverse(spent.iter().sum::<i64>()), name.clone()));
+        let wide = each.iter().take(SHOWN).map(|(name, _)| name.chars().count()).max().unwrap_or_default().max(9);
+        let _ = writeln!(out, "\n{}", paint(&format!("{:wide$}    in all  your answer  programs    model  stopped", "By folder"), "1", colour()));
+        for (name, spent) in each.iter().take(SHOWN) {
+            let [answer, programs, model, stopped] = spent.map(hours);
+            let _ = writeln!(out, "{name:wide$}  {:>8}  {answer:>11}  {programs:>8}  {model:>7}  {stopped:>7}", hours(spent.iter().sum()));
+        }
+        if each.len() > SHOWN {
+            let _ = writeln!(out, "and {} more", count(each.len() - SHOWN, "folder"));
+        }
+    } else if let Some(name) = folders.keys().next() {
+        let _ = writeln!(out, "\nStarted in {name}");
+    }
+    out += "\nStopped means that the agent had ended its turn, also if work that it left in the background still ran. A wait for your permission counts as a program's time.\n";
+    Ok(out)
+}
+
+pub fn run(args: Vec<String>) -> i32 {
+    let (mut asked, mut days) = (None, watch::DAYS);
+    let mut args = args.into_iter();
+    while let Some(arg) = args.next() {
+        match arg.as_str() {
+            "-h" | "--help" => {
+                println!("{USAGE}");
+                return 0;
+            }
+            "--days" => match args.next().and_then(|n| n.parse::<u64>().ok()) {
+                Some(n) => days = n.clamp(1, 365),
+                None => {
+                    eprintln!("gal time: --days needs a number");
+                    return 2;
+                }
+            },
+            other if other.starts_with('-') || asked.is_some() => {
+                eprintln!("gal time: {other} isn't expected here\n{USAGE}");
+                return 2;
+            }
+            _ => asked = Some(PathBuf::from(arg)),
+        }
+    }
+    match tells(asked, days) {
+        Ok(text) => {
+            print!("{text}");
+            0
+        }
+        Err(why) => {
+            eprintln!("gal time: {why}");
+            2
+        }
+    }
+}

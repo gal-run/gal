@@ -9,6 +9,7 @@ const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
   gal apply         write once, and every agent gets it
   gal try           break each rule on purpose, and see which ones hold
   gal check         check a change against your rules, before it is merged
+  gal time          see where the time of your agents went
   gal ask           ask for one thing, and send only what it needs
   gal remember      note something for everyone in your group
   gal send          show your team what arrives, what holds and who decided
@@ -28,6 +29,7 @@ fn main() {
         Some("apply") => gal_cli::apply::run(rest),
         Some("try") => gal_cli::trial::run(rest),
         Some("check") => gal_cli::check::run(rest),
+        Some("time") => gal_cli::time::run(rest),
         Some("ask") => gal_cli::ask::run(rest),
         Some("remember") => gal_cli::memory::run(rest),
         Some("send") => gal_cli::send::run(rest),

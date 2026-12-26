@@ -48,6 +48,7 @@ pub mod standards;
 pub mod standin;
 pub mod suggest;
 pub mod table;
+pub mod time;
 pub mod trial;
 pub mod walk;
 pub mod watch;

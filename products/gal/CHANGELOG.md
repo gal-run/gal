@@ -2,6 +2,12 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## Unreleased
+
+### Added
+
+- **`gal time`: where the time of your agents went.** Waiting for your answer, programs running, the model at work, or the agent stopped, for each folder, from the lists that Claude Code, Codex and GAL Raptor keep of each session on your computer. It reads no text of them and sends nothing ([how](docs/time.md)).
+
 ## [0.5.0](https://github.com/gal-run/gal/releases/tag/v0.5.0) - 2026-12-26
 
 ### Added

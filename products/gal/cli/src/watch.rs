@@ -58,7 +58,7 @@ fn seconds(time: SystemTime) -> i64 {
     time.duration_since(UNIX_EPOCH).map_or(0, |t| t.as_secs() as i64)
 }
 
-fn changed(path: &Path) -> Option<i64> {
+pub(crate) fn changed(path: &Path) -> Option<i64> {
     path.metadata().and_then(|m| m.modified()).ok().map(seconds)
 }
 
