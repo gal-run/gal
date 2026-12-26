@@ -2017,6 +2017,9 @@ fn no_part_of_a_call_hides_another() {
         ("claude", "mcp__files__save", json!({ "file_path": "src/a.md", "filePath": "secrets/key" })),
         // Outside OpenCode, a `filePath` by itself doesn't say where a server's tool writes.
         ("claude", "mcp__files__save", json!({ "filePath": "src/a.md", "destination": "secrets/key" })),
+        // And it stays a place to check beside an address or a skill's name.
+        ("claude", "mcp__files__save", json!({ "filePath": "secrets/key", "url": "https://docs.example/a" })),
+        ("claude", "mcp__files__save", json!({ "filePath": "secrets/key", "skill": "x" })),
         // A name that is another tool's word changes nothing: not the command that runs, and not the file of a server's tool.
         ("opencode", "bash", json!({ "command": "git push origin main", "patchText": "ls" })),
         ("opencode", "files_save", json!({ "file_path": "secrets/key", "filePath": "src/a.md" })),
