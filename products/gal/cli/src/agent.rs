@@ -116,6 +116,8 @@ fn opencode_parts(tool: &str) -> impl Iterator<Item = (&'static str, &'static st
 pub struct Reply {
     /// Refused or asked about, and why.
     pub decision: Option<(Decision, String)>,
+    /// The rules that refused, as they are called.
+    pub rules: Vec<String>,
     /// What the action gets instead of what the model wrote.
     pub input: Option<Value>,
     /// What the model gets to read.

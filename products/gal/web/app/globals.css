@@ -49,6 +49,7 @@ tbody:last-child > tr:last-child > *, tbody:last-child > tr > [rowspan] { border
 .answer[data-answer='no'] { color: var(--no) }
 .answer[data-answer='not known'] { color: var(--muted); font-weight: 400 }
 td small { display: block; margin-top: .125rem; font-size: .8125rem }
+.refused th code { display: block }
 .fixes ol { display: grid; grid-template-columns: minmax(0, 1fr); gap: .75rem; margin: 0; padding: 0; list-style: none }
 .fixes li { padding: 1rem 1.25rem; border: 1px solid var(--line); border-radius: 10px; background: var(--raised) }
 .fixes li p { margin: 0 }

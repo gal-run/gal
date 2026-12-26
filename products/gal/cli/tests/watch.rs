@@ -2,7 +2,7 @@
 
 mod common;
 
-use common::{at, takes};
+use common::{answers, at, takes};
 use serde_json::{json, Value};
 use std::fs;
 use std::io::Write;
@@ -137,6 +137,61 @@ fn an_agent_that_asked_is_fine() {
     let watch = it.watch("Claude Code");
     assert!(watch["asked"].is_i64() && watch["refused"].is_i64() && watch["refusals"] == 1 && watch["alone"].is_null(), "{watch}");
     assert!(it.watch("Codex")["asked"].is_null());
+}
+
+/// The team sees when something was refused and by which rule, and never what the agent tried.
+#[test]
+fn what_was_refused_is_named_by_its_rule() {
+    let it = Place::new();
+    it.asks("claude", "one", "PreToolUse", "cat test/a.py");
+    it.asks("claude", "one", "PostToolUse", "cat test/a.py");
+    assert!(it.asks("claude", "one", "PreToolUse", "npm publish secret-word").contains("deny"));
+    let watch = it.watch("Claude Code");
+    assert_eq!(watch["which"], json!([{ "at": watch["refused"], "rules": ["deny run npm publish*, after read test/*"] }]), "{watch}");
+    // A refusal that an older gal marked has no rule to name: it counts, and isn't listed.
+    let mark = fs::read_dir(it.home.join(".local/state/gal/asked")).unwrap().flatten().map(|f| f.path().join("claude.one")).find(|f| f.exists()).unwrap();
+    let kept = fs::read_to_string(&mark).unwrap();
+    fs::write(&mark, format!("{}\n{kept}", watch["refused"].as_i64().unwrap() - 100)).unwrap();
+    let watch = it.watch("Claude Code");
+    assert!(watch["refusals"] == 2 && watch["which"].as_array().unwrap().len() == 1, "{watch}");
+    // Only the last twenty are named, the newest first.
+    let many: String = (0..30).map(|n| format!("{}\n\trule {n}\n", watch["refused"].as_i64().unwrap() - 1000 + n)).collect();
+    fs::write(&mark, many).unwrap();
+    let watch = it.watch("Claude Code");
+    let which = watch["which"].as_array().unwrap();
+    assert!(watch["refusals"] == 30 && which.len() == 20 && which[0]["rules"] == json!(["rule 29"]) && which[19]["rules"] == json!(["rule 10"]), "{watch}");
+}
+
+/// The end of the work can be refused too, and is named by the rules that are broken.
+#[test]
+fn a_refused_end_is_named_by_the_rules_broken() {
+    let it = Place::new();
+    it.rules("[[control]]\non = { effect = \"finish\", target = \"test/*\", text = 'one case' }\ndecide = \"deny\"\n");
+    it.gal(&["apply", "--for", "claude", "--for", "codex"]);
+    it.an_hour_ago();
+    it.asks("claude", "one", "Stop", "");
+    let watch = it.watch("Claude Code");
+    assert_eq!(watch["which"][0]["rules"], json!(["deny finish test/* one case"]), "{watch}");
+}
+
+/// A service from before the list of what was refused takes the report without it.
+#[test]
+fn an_older_service_gets_the_report_without_the_list() {
+    let it = Place::new();
+    it.asks("claude", "one", "PreToolUse", "cat test/a.py");
+    it.asks("claude", "one", "PostToolUse", "cat test/a.py");
+    it.asks("claude", "one", "PreToolUse", "npm publish");
+    let no = r#"{"error":"this isn't a report of gal try: json: unknown field \"which\""}"#;
+    let (rest, rest_took) = takes(2);
+    let (older, took) = answers(vec![
+        format!("HTTP/1.1 400 Bad Request\r\nContent-Type: application/json\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{no}", no.len()),
+        "HTTP/1.1 204 No Content\r\nConnection: close\r\n\r\n".into(),
+    ]);
+    let (code, said) = it.with(&["send"], "", &[("GAL_URL", &rest), ("GAL_ENFORCEMENTS_URL", &older)]);
+    assert!(code == 0 && said.contains("has no list of what was refused"), "{code} {said}");
+    let took = took.join().unwrap();
+    assert!(took[0].contains("\"which\"") && !took[1].contains("\"which\"") && took[1].contains("\"refusals\":1"), "{took:?}");
+    rest_took.join().unwrap();
 }
 
 #[test]

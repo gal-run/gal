@@ -6,6 +6,7 @@ import { Asks } from '@/components/Asks'
 import { Command } from '@/components/Command'
 import { Decided } from '@/components/Decided'
 import { Holds } from '@/components/Holds'
+import { Refusals } from '@/components/Refusals'
 import { Unavailable } from '@/components/Unavailable'
 import { day, getAgents, getDecisions, getProject, getProofs } from '@/lib/api'
 
@@ -65,6 +66,7 @@ export default async function OneProject({ params, searchParams }: { params: Pro
     </p>
 
     {proofs && proofs !== 'missing' && <Asks guards={proofs.guards ?? []} days={proofs.days} />}
+    {proofs && proofs !== 'missing' && <Refusals all={proofs.refused ?? []} days={proofs.days} />}
     <Holds proofs={proofs} />
     <Decided decisions={decisions} id={name} />
   </>

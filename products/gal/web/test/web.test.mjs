@@ -146,12 +146,16 @@ test('a project says whether each rule holds, who decided, and what changed', as
   // An agent that worked without asking: what it was seen to follow isn't known any more.
   const now = Math.floor(Date.now() / 1000)
   assert.doesNotMatch(html, /Do your agents ask gal/)
-  const watched = (alone) => send(`${enforcements}/v1/proofs/shop/a1`, { schema: 1, project: 'shop', computer: 'laptop', rules: 'r1', tried: 'r1',
-    agents: [{ id: 'claude-code', name: 'Claude Code', at: now }], rows: [row('deny run git push*', 'yes')], watch: [{ id: 'claude-code', name: 'Claude Code', asked: now - 60, refused: now - 90, refusals: 4, alone }] })
+  const watched = (alone, which) => send(`${enforcements}/v1/proofs/shop/a1`, { schema: 1, project: 'shop', computer: 'laptop', rules: 'r1', tried: 'r1',
+    agents: [{ id: 'claude-code', name: 'Claude Code', at: now }], rows: [row('deny run git push*', 'yes')], watch: [{ id: 'claude-code', name: 'Claude Code', asked: now - 60, refused: now - 90, refusals: 4, alone, which }] })
   await watched(null)
   const asks = async () => (await page(`${app}/projects/shop`)).match(/<table class="asks">.*?<\/table>/)[0]
   assert.match(await asks(), /<th scope="row">Claude Code<\/th><td><span class="answer" data-answer="yes">.*<td>4<small>last on /)
-  await watched(now)
+  assert.doesNotMatch(await page(`${app}/projects/shop`), /Refused in the last/)
+  // What was refused is listed by its rules, the newest first.
+  await watched(now, [{ at: now - 90, rules: ['deny run git push*'] }, { at: now - 120, rules: ['deny read .env', 'deny finish'] }])
+  assert.match((await page(`${app}/projects/shop`)).match(/<h2>Refused in the last 7 days<\/h2>.*?<\/table>/)[0],
+    /<th scope="row"><code>deny run git push\*<\/code><\/th><td>[^<]+<\/td><td>Claude Code<\/td><td>laptop<\/td>.*?<code>deny read \.env<\/code><code>deny finish<\/code>/)
   assert.match(await asks(), /data-answer="no">.*?it worked without asking on /)
   assert.match(await page(`${app}/projects/shop`), /On that computer, give it the rules again.*?<code>gal apply<\/code>.*?it worked without asking gal/)
   assert.match((await page(`${app}/projects`)).match(/<a href="\/projects\/shop">.*?<\/tr>/)[0], /data-answer="no">1<\/span><\/td><td><span class="answer" data-answer="no">1</)
@@ -201,6 +205,20 @@ test('what gal send brings is what the pages show', async () => {
   assert.match(gal(), /Sent what the last try saw on tower/)
   html = await page(`${app}/projects/sent`)
   assert.match(html, /<span class="answer" data-answer="not known">.*?there is another Claude Code since it was tried<\/small><\/div><\/td><td>tower<\/td>/)
+  // gal refuses the agent: the page names the rule, and never what the agent tried to do.
+  const agent = (args, input) => execFileSync(GAL, args, { cwd: folder, input, encoding: 'utf8', env: { HOME: home, PATH: '/usr/bin:/bin' } })
+  writeFileSync(join(folder, '.agents/rules.gal'), rules.replace('[end]', '[[control]]\nafter = { effect = "read", target = "notes/*" }\non = { effect = "run", target = "npm publish*" }\ndecide = "deny"\n\n[end]'))
+  agent(['apply', '--for', 'claude'])
+  mkdirSync(join(folder, 'notes'))
+  writeFileSync(join(folder, 'notes/a'), 'one\n')
+  const does = (moment, command) => agent(['follow', 'claude'], JSON.stringify({ hook_event_name: moment, session_id: 's1', cwd: realpathSync(folder), tool_name: 'Bash', tool_input: { command }, tool_response: '' }))
+  does('PreToolUse', 'cat notes/a')
+  does('PostToolUse', 'cat notes/a')
+  assert.match(does('PreToolUse', 'npm publish key-4711'), /"deny"/)
+  gal()
+  html = await page(`${app}/projects/sent`)
+  assert.match(html, /<table class="refused">.*?<th scope="row"><code>deny run npm publish\*, after read notes\/\*<\/code><\/th><td>[^<]+<\/td><td>Claude Code<\/td><td>tower<\/td>/)
+  assert.doesNotMatch(html, /key-4711/)
 })
 
 test('a computer says which number of the company\'s rules it has', async () => {

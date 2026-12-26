@@ -47,6 +47,14 @@ type Watched struct {
 	Refused  *int64 `json:"refused"`
 	Refusals int    `json:"refusals"`
 	Alone    *int64 `json:"alone"`
+	// Which are the last refusals, each with the rules that refused.
+	Which []Refusal `json:"which,omitempty"`
+}
+
+// Refusal is one time that gal refused something, in seconds since 1970, and by which rules. Never what was refused.
+type Refusal struct {
+	At    int64    `json:"at"`
+	Rules []string `json:"rules"`
 }
 
 // Tried is an agent, and when it was tried, in seconds since 1970.
@@ -91,6 +99,18 @@ func (p Proof) check(now time.Time) error {
 		}
 		if w.Refusals < 0 {
 			return errors.New("a number of refusals isn't below 0")
+		}
+		if len(w.Which) > 20 {
+			return errors.New("a report names at most 20 refusals of an agent")
+		}
+		for _, r := range w.Which {
+			if r.At <= 0 || r.At > now.Add(time.Hour).Unix() {
+				return errors.New("a time isn't in the future")
+			}
+			if len(r.Rules) > 100 {
+				return errors.New("a refusal names at most 100 rules")
+			}
+			texts = append(texts, r.Rules...)
 		}
 		texts = append(texts, w.ID, w.Name)
 	}
@@ -142,6 +162,8 @@ type Project struct {
 	Days   int     `json:"days"`
 	Rules  []Rule  `json:"rules"`
 	Guards []Guard `json:"guards"`
+	// Refused is what gal refused in the last days, the newest first.
+	Refused []Refused `json:"refused"`
 }
 
 // Line is a project in the list.
@@ -204,16 +226,31 @@ func judge(p Proof, agent Tried, rule, current string, days int, now time.Time) 
 	return map[string]string{"yes": holds, "partly": partly, "no": open, "not known": unknown}[cell.Answer], cell.Why
 }
 
+// Refused is one time that gal refused something on one computer.
+type Refused struct {
+	At       time.Time `json:"at"`
+	Computer string    `json:"computer"`
+	Agent    string    `json:"agent"`
+	Rules    []string  `json:"rules"`
+}
+
 // register puts the reports of all computers together.
 func register(id string, all []kept, days int, now time.Time) Project {
 	// The newest report says which rules are the valid ones.
 	slices.SortStableFunc(all, func(a, b kept) int { return b.SentAt.Compare(a.SentAt) })
-	out := Project{ID: id, Name: all[0].Proof.Project, SentAt: all[0].SentAt, Days: days, Rules: []Rule{}, Guards: []Guard{}}
+	out := Project{ID: id, Name: all[0].Proof.Project, SentAt: all[0].SentAt, Days: days, Rules: []Rule{}, Guards: []Guard{}, Refused: []Refused{}}
 	for _, k := range all {
 		for _, w := range k.Proof.Watch {
 			out.Guards = append(out.Guards, guard(k, w, days, now))
+			for _, r := range w.Which {
+				if at := time.Unix(r.At, 0).UTC(); ago(now, at) < days {
+					out.Refused = append(out.Refused, Refused{at, k.Proof.Computer, w.Name, r.Rules})
+				}
+			}
 		}
 	}
+	slices.SortStableFunc(out.Refused, func(a, b Refused) int { return b.At.Compare(a.At) })
+	out.Refused = out.Refused[:min(len(out.Refused), 100)]
 	current := all[0].Proof.Rules
 	var names []string
 	for _, k := range all {

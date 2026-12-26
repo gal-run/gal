@@ -7,6 +7,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"os"
+	"slices"
 	"strings"
 	"testing"
 	"time"
@@ -241,5 +242,53 @@ func TestAFullTeamHearsIt(t *testing.T) {
 		if w.Code != want {
 			t.Errorf("%s: %d %s", team, w.Code, w.Body)
 		}
+	}
+}
+
+// The team sees what was refused: when, on which computer, in which agent and by which rules, the newest first.
+func TestWhatWasRefusedIsListed(t *testing.T) {
+	r := open_(t, "")
+	report := func(computer string, which ...string) string {
+		return strings.TrimSuffix(proof(computer, "r1", "r1", start, "yes", "yes"), "}") +
+			`,"watch":[{"id":"claude-code","name":"Claude Code","asked":null,"refused":null,"refusals":0,"alone":null,"which":[` + strings.Join(which, ",") + `]}]}`
+	}
+	one := func(before time.Duration, rule string) string {
+		return fmt.Sprintf(`{"at":%d,"rules":[%q]}`, start.Add(-before).Unix(), rule)
+	}
+	list := func() []string {
+		t.Helper()
+		code, body := r.do("GET", "/v1/proofs/shop", "")
+		var p Project
+		if err := json.Unmarshal([]byte(body), &p); code != 200 || err != nil {
+			t.Fatal(code, body, err)
+		}
+		var all []string
+		for _, x := range p.Refused {
+			all = append(all, x.At.Format("15:04")+" | "+x.Computer+" | "+x.Agent+" | "+strings.Join(x.Rules, "; "))
+		}
+		return all
+	}
+	r.put("a1", report("laptop", one(time.Hour, "deny run git push*"), one(7*24*time.Hour, "too old to matter")))
+	r.put("b2", report("tower", one(time.Minute, "deny read .env")))
+	equal(t, list(), "11:59 | tower | Claude Code | deny read .env", "11:00 | laptop | Claude Code | deny run git push*")
+	// Only the rules' names come in, never what was refused, and only so many.
+	for name, body := range map[string]string{
+		"the command":     report("laptop", fmt.Sprintf(`{"at":%d,"rules":["r"],"command":"cat .env"}`, start.Unix())),
+		"a rule too long": report("laptop", one(0, strings.Repeat("x", api.Longest+1))),
+		"a time to come":  report("laptop", one(-2*time.Hour, "r")),
+		"no time":         report("laptop", `{"rules":["r"]}`),
+		"too many":        report("laptop", slices.Repeat([]string{one(0, "r")}, 21)...),
+		"too many rules":  report("laptop", fmt.Sprintf(`{"at":%d,"rules":[%s"r"]}`, start.Unix(), strings.Repeat(`"r",`, 100))),
+	} {
+		if code, said := r.do("PUT", "/v1/proofs/shop/a1", body); code != 400 {
+			t.Errorf("%s: %d %s", name, code, said)
+		}
+	}
+	// A team with much to say gets the last hundred.
+	for i := range 6 {
+		r.put(fmt.Sprintf("c%d", i), report(fmt.Sprintf("c%d", i), slices.Repeat([]string{one(time.Duration(i)*time.Second, "r")}, 20)...))
+	}
+	if all := list(); len(all) != 100 {
+		t.Fatal(len(all))
 	}
 }

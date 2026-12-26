@@ -141,7 +141,8 @@ fn reply(agent: Agent, call: &Value, company: bool) -> Result<Reply, String> {
     if !company {
         let moment = Moment::new(agent, call)?;
         let reply = moment.answer()?;
-        watch::mark(&moment.root, agent, call["session_id"].as_str().unwrap_or("none"), matches!(reply.decision, Some((Decision::Deny, _))));
+        let refused = matches!(reply.decision, Some((Decision::Deny, _))).then_some(&reply.rules[..]);
+        watch::mark(&moment.root, agent, call["session_id"].as_str().unwrap_or("none"), refused);
         send::again(&moment.root);
         return Ok(reply);
     }
@@ -600,6 +601,7 @@ impl<'a> Moment<'a> {
             let (mut deciding, sure) = (these(true), !these(true).is_empty());
             let mut why = vec![if sure { self.why(decision, &deciding) } else { self.cant_tell(&these(false), against.iter().any(|h| h.decision == decision && h.many)) }];
             deciding.extend(these(false));
+            reply.rules = deciding.iter().map(|i| apply::label(i)).collect();
             why.extend(self.texts_on(&events));
             let refused = decision == Decision::Deny || !self.agent.asks();
             match against.iter().filter(|h| h.decision == decision).filter_map(|h| h.about.as_ref()).find_map(|e| self.in_which_script(e)) {
@@ -808,7 +810,7 @@ impl<'a> Moment<'a> {
     fn at_the_end(&self) -> Result<Reply, String> {
         let on: Vec<Known> = self.known(true, &self.states).into_iter().filter(|(i, _)| i.is_at_the_end()).collect();
         let files = if on.iter().any(|(i, _)| i.on.iter().any(|on| on.contains_key("target"))) { finish::files(&self.root)? } else { Vec::new() };
-        let (mut why, mut holds) = (Vec::new(), Vec::new());
+        let (mut why, mut holds, mut rules) = (Vec::new(), Vec::new(), Vec::new());
         for (item, state) in on.iter().filter(|(i, _)| i.then.contains_key("decide")) {
             let told = RefCell::new(String::new());
             let programs = |name: &str, e: Option<&Event>| self.program_at_the_end(name, e, &told);
@@ -822,6 +824,7 @@ impl<'a> Moment<'a> {
                 continue;
             };
             why.push(format!("- {}", self.broken(item, &against, first)));
+            rules.push(apply::label(item));
             if !told.borrow().is_empty() {
                 why.push(format!("  It said:\n{}", the_last(&told.borrow(), SAID)));
             }
@@ -834,7 +837,7 @@ impl<'a> Moment<'a> {
         holds.truncate(3);
         let holds = if holds.is_empty() { holds.concat() } else { format!(" These hold, so keep it that way: {}.", holds.join("; ")) };
         let why = format!("{NOT_YET}. It is against the rules of {} ({}):\n{}\nRepair this, and then finish. Nothing else is against them.{holds}", self.of.0, self.of.1, why.join("\n"));
-        Ok(Reply { decision: Some((Decision::Deny, why)), ..Reply::default() })
+        Ok(Reply { decision: Some((Decision::Deny, why)), rules, ..Reply::default() })
     }
 
     /// What a program decides about the work as a whole. It has more time than before an action, and `told` gets what it said. None if it didn't come to an answer.

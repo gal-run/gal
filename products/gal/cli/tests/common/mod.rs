@@ -12,9 +12,14 @@ pub fn takes(n: usize) -> (String, JoinHandle<Vec<String>>) {
 
 /// The same with an answer of your own.
 pub fn says(n: usize, answer: String) -> (String, JoinHandle<Vec<String>>) {
+    answers(vec![answer; n])
+}
+
+/// And with one for each report.
+pub fn answers(all: Vec<String>) -> (String, JoinHandle<Vec<String>>) {
     let server = TcpListener::bind("127.0.0.1:0").unwrap();
     let to = format!("http://{}", server.local_addr().unwrap());
-    let one = move || {
+    let one = move |answer: String| {
         let (mut stream, _) = server.accept().unwrap();
         let (mut all, mut part) = (Vec::new(), [0; 4096]);
         loop {
@@ -28,7 +33,7 @@ pub fn says(n: usize, answer: String) -> (String, JoinHandle<Vec<String>>) {
             }
         }
     };
-    (to, spawn(move || (0..n).map(|_| one()).collect()))
+    (to, spawn(move || all.into_iter().map(one).collect()))
 }
 
 /// A time so many seconds ago, as the agents write it.

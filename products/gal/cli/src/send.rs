@@ -14,10 +14,10 @@ use std::time::{Duration, SystemTime};
 const USAGE: &str = "usage: gal send [FOLDER] [--to ADDRESS] [--show | --keep | --stop]
 
 Sends to your team's services, so that the web app can show it: the report of gal scan, who
-decided each rule and until when, what the last gal try saw, and when each agent last asked gal,
-was refused something, or worked without asking. Those are names, answers, owners, dates, times,
-your rules as gal try names them, and what this computer calls itself. If it follows the rules of
-a company, their number and last day go too. No other text of a file is sent.
+decided each rule and until when, what the last gal try saw, when each agent last asked gal,
+was refused something, and by which rules, or worked without asking. Those are names, answers,
+owners, dates, times, your rules as gal try names them, and what this computer calls itself. If it
+follows the rules of a company, their number and last day go too. No other text of a file is sent.
 
   --to ADDRESS  one address for all three services. Without it GAL_URL names one for all,
                 GAL_GOVERNANCE_URL and GAL_ENFORCEMENTS_URL name those two on their own, and
@@ -193,7 +193,16 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
     }
     let of = trial::sum_of(&root, &text);
     let proof = trial::proof(&root, &of, &name, &called);
-    let watch: Vec<Value> = watch::watched(&root).iter().map(|w| json!({"id": w.agent.id(), "name": w.agent.name(), "asked": w.asked, "refused": w.refused, "refusals": w.refusals, "alone": w.quiet()})).collect();
+    let watch: Vec<Value> = watch::watched(&root)
+        .iter()
+        .map(|w| {
+            let mut one = json!({"id": w.agent.id(), "name": w.agent.name(), "asked": w.asked, "refused": w.refused, "refusals": w.refusals, "alone": w.quiet()});
+            if !w.which.is_empty() {
+                one["which"] = w.which.iter().map(|(at, rules)| json!({"at": at, "rules": rules})).collect();
+            }
+            one
+        })
+        .collect();
     if proof.is_none() {
         told("Nobody has tried these rules here yet, so nobody knows whether they hold: gal try.")?;
         if watch.is_empty() {
@@ -203,8 +212,16 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
     let sent = if proof.is_some() { "what the last try saw" } else { "when the agents last asked gal" };
     let mut body = proof.unwrap_or_else(|| json!({"schema": 1, "project": name, "computer": called, "rules": of, "tried": "", "agents": [], "rows": []}));
     body["watch"] = json!(watch);
-    match put(&address(to, "GAL_ENFORCEMENTS_URL", 8412), &format!("/v1/proofs/{id}/{computer}"), &body) {
-        Ok(()) => told(&format!("Sent {sent} on {called}."))?,
+    let (enforcements, path) = (address(to, "GAL_ENFORCEMENTS_URL", 8412), format!("/v1/proofs/{id}/{computer}"));
+    let mut answer = put(&enforcements, &path, &body);
+    // A service from before the list of what was refused takes no report that has it, so it gets the report without.
+    let older = answer.as_ref().is_err_and(|why| why.contains("unknown field \"which\""));
+    if older {
+        body["watch"].as_array_mut().into_iter().flatten().filter_map(Value::as_object_mut).for_each(|w| drop(w.remove("which")));
+        answer = put(&enforcements, &path, &body);
+    }
+    match answer {
+        Ok(()) => told(&format!("Sent {sent} on {called}.{}", if older { " This service is older, so it has no list of what was refused." } else { "" }))?,
         Err(why) => missing.push(format!("what holds wasn't sent: {why}")),
     }
     Ok(())

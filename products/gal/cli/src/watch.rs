@@ -10,8 +10,9 @@ use crate::agent::Agent;
 use crate::follow::{effect_of, histories};
 use crate::past::Did;
 use crate::record::{sum, Record, RECORD};
+use crate::table::clean;
 use serde_json::{json, Value};
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::{BufRead, BufReader, Read, Seek, SeekFrom, Write};
 use std::path::{Path, PathBuf};
@@ -25,6 +26,8 @@ const END: u64 = 2 << 20;
 const LONGER: u64 = 16 << 20;
 /// The agent writes its list a little before or after it asks.
 const NEAR: i64 = 10;
+/// So many of the last refusals of an agent are named.
+const LISTED: usize = 20;
 
 /// What is known about one agent in one project, with times in seconds since 1970.
 #[derive(Debug, Clone, PartialEq)]
@@ -35,6 +38,8 @@ pub struct Watched {
     /// When gal last refused something, and how often in the last days.
     pub refused: Option<i64>,
     pub refusals: usize,
+    /// The last refusals, the newest first: when, and by which rules.
+    pub which: Vec<(i64, Vec<String>)>,
     /// When it last did something without asking.
     pub alone: Option<i64>,
 }
@@ -70,17 +75,44 @@ pub(crate) fn changed(path: &Path) -> Option<i64> {
     path.metadata().and_then(|m| m.modified()).ok().map(seconds)
 }
 
-/// Leaves the mark: the file's own time says when gal was asked, and each line in it when it refused. Nothing that goes wrong here may hold the agent.
-pub fn mark(root: &Path, agent: Agent, session: &str, refused: bool) {
+/// Leaves the mark: the file's own time says when gal was asked, and each line in it when it refused, with the rules that refused on a line of their own
+/// after a tab. Nothing that goes wrong here may hold the agent.
+pub fn mark(root: &Path, agent: Agent, session: &str, refused: Option<&[String]>) {
     let session: String = session.chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
     let Some(folder) = marks(root) else { return };
     let open = || fs::OpenOptions::new().create(true).append(true).open(folder.join(format!("{}.{session}", agent.word())));
     let Ok(mut file) = open().or_else(|_| fs::create_dir_all(&folder).and_then(|()| open())) else { return };
     let now = SystemTime::now();
-    if refused {
-        let _ = writeln!(file, "{}", seconds(now));
+    if let Some(rules) = refused {
+        let named: BTreeSet<String> = rules.iter().map(|rule| short(clean(rule))).collect();
+        let named: String = named.iter().map(|rule| format!("\t{rule}")).collect();
+        // Written at once, so that what two hooks write at the same time doesn't get mixed.
+        let _ = file.write_all(format!("{}\n{named}\n", seconds(now)).as_bytes());
     }
     let _ = file.set_modified(now);
+}
+
+/// A name that is no longer than the services take.
+fn short(mut name: String) -> String {
+    while name.len() > 500 {
+        name.pop();
+    }
+    name
+}
+
+/// The refusals in a mark: when, and by which rules.
+fn marked(mark: &str) -> Vec<(i64, Vec<String>)> {
+    let mut all: Vec<(i64, Vec<String>)> = Vec::new();
+    for line in mark.lines() {
+        if let Some(named) = line.strip_prefix('\t') {
+            if let Some((_, rules)) = all.last_mut() {
+                rules.extend(named.split('\t').map(String::from));
+            }
+        } else if let Ok(at) = line.parse() {
+            all.push((at, Vec::new()));
+        }
+    }
+    all
 }
 
 /// What is known about each agent that has to ask gal here. An agent whose own settings hold all the rules isn't in it.
@@ -94,14 +126,17 @@ pub fn watched(root: &Path) -> Vec<Watched> {
     let of = |agent: Agent| {
         let mine = kept.iter().filter_map(|f| Some((f.file_name()?.to_str()?.strip_prefix(agent.word())?.strip_prefix('.')?.to_string(), changed(f)?, f)));
         let sessions: BTreeMap<String, i64> = mine.clone().map(|(session, at, _)| (session, at)).collect();
-        let refusals: Vec<i64> = mine.filter_map(|(.., f)| fs::read_to_string(f).ok()).flat_map(|t| t.lines().filter_map(|l| l.parse().ok()).collect::<Vec<i64>>()).filter(|t| *t >= first).collect();
+        let refusals: Vec<(i64, Vec<String>)> = mine.filter_map(|(.., f)| fs::read_to_string(f).ok()).flat_map(|t| marked(&t)).filter(|(at, _)| *at >= first).collect();
+        let mut which: Vec<(i64, Vec<String>)> = refusals.iter().filter(|(_, rules)| !rules.is_empty()).cloned().collect();
+        which.sort_by_key(|(at, _)| std::cmp::Reverse(*at));
+        which.truncate(LISTED);
         let worked = match agent {
             Agent::Claude => claude(root, since),
             Agent::Codex => codex(root, since),
             _ => Vec::new(),
         };
         let alone = worked.into_iter().filter(|(session, at)| *at > since && sessions.get(session).is_none_or(|asked| *at > asked + NEAR)).map(|(_, at)| at).max();
-        Watched { agent, asked: sessions.values().max().copied(), refused: refusals.iter().max().copied(), refusals: refusals.len(), alone }
+        Watched { agent, asked: sessions.values().max().copied(), refused: refusals.iter().map(|(at, _)| *at).max(), refusals: refusals.len(), which, alone }
     };
     Agent::ALL.into_iter().filter(|a| !record.wrote(*a).follows.is_empty()).map(of).collect()
 }

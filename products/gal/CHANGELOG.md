@@ -4,6 +4,14 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Added
+
+- **The team sees what was refused.** A project's page lists what `gal` refused on the team's computers in the last 7 days: when, by which rule and in which agent. Never what the agent tried to do.
+
+### Changed
+
+- **`gal send` names the rules that refused,** for the last 20 refusals of each agent. `gal send --show` shows all that goes, and a service from before this takes the report without them.
+
 ### Fixed
 
 - **The web app's docs have pages for `gal time` and `gal numbers`.** They were missing.

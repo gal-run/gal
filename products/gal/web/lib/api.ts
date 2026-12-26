@@ -28,7 +28,8 @@ export type State = 'holds' | 'partly' | "doesn't hold" | 'not known'
 export interface Held { computer: string; agent: string; state: State; why?: string; tried_at: string }
 /** Does an agent on one computer ask gal before it does something? A service that is older than this app doesn't say. */
 export interface Guard { computer: string; agent: string; asks: 'yes' | 'no' | 'not known'; why?: string; asked_at?: string; refused_at?: string; refusals: number; sent_at: string }
-export interface Proofs { days: number; rules: { name: string; states: Held[] }[]; guards?: Guard[] }
+export interface Refused { at: string; computer: string; agent: string; rules: string[] }
+export interface Proofs { days: number; rules: { name: string; states: Held[] }[]; guards?: Guard[]; refused?: Refused[] }
 export interface ProofLine { id: string; holds: number; open: number; unknown: number; quiet?: number }
 
 /** What the governance API says: who decided, until when, and what changed. */
