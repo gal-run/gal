@@ -367,13 +367,33 @@ impl<'a> Moment<'a> {
         it.ready(&text, "")
     }
 
-    /// The agent's settings in the home folder can switch gal off in this project too, so they are its own controls (question 019). Those that are there count where
+    /// The agents' settings in the home folder can switch gal off in this project too, so they are its own controls (question 019). Those that are there count where
     /// they really lie.
     fn switches_at_home(&self) -> Vec<String> {
         let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
         let at = form::exactly(&self.seen(&home));
-        let names = managed::switches(self.agent).iter();
-        names.flat_map(|name| [form::exactly(&self.seen(home.join(name))), format!("{at}/{name}")]).collect()
+        let names = Agent::ALL.into_iter().flat_map(|agent| managed::switches(agent).iter()).map(|name| format!("{at}/{name}"));
+        self.switch_files().iter().map(|file| form::exactly(&self.seen(file))).chain(names).collect()
+    }
+
+    /// Where those settings lie: in the home folder, and where an agent's variable says it reads its own from.
+    fn switch_files(&self) -> Vec<PathBuf> {
+        let Some(home) = std::env::var_os("HOME").map(PathBuf::from) else { return Vec::new() };
+        let moved = [("CLAUDE_CONFIG_DIR", "settings.json"), ("CLAUDE_CONFIG_DIR", "settings.local.json"), ("CODEX_HOME", "config.toml")];
+        let moved = moved.into_iter().filter_map(|(set, name)| Some(Path::new(&std::env::var_os(set).filter(|folder| !folder.is_empty())?).join(name)));
+        // Every agent's, as one agent could switch gal off for another.
+        Agent::ALL.into_iter().flat_map(|agent| managed::switches(agent).iter()).map(|name| home.join(name)).chain(moved).collect()
+    }
+
+    /// The settings that a search which changes files takes, if it starts above the project. Nobody looks through such a folder, which can be the whole home folder.
+    fn taken_above(&self, how: &Search, place: &Place) -> Vec<PathBuf> {
+        let from = self.real(self.at(&place.path));
+        if !self.root.starts_with(&from) {
+            return Vec::new();
+        }
+        let lead = how.lead(&self.called(place, how));
+        let files = self.switch_files().into_iter().filter_map(|file| Some(self.real(self.at(file.parent()?)).join(file.file_name()?)));
+        files.filter(|file| file.strip_prefix(&from).is_ok_and(|way| takes(how, &lead, way))).collect()
     }
 
     /// The rules of a project and one call, and nothing that happened before.
@@ -1053,6 +1073,8 @@ impl<'a> Moment<'a> {
                 // `git grep a main` looks into another state of the project.
                 let there = if there.is_empty() && !how.new && !how.places.iter().any(|w| shell::has_sign(w)) { of(&[".".into()], effect) } else { there };
                 all.extend(there.iter().filter(|p| how.deep || p.path.is_file()).flat_map(|p| self.looks_through(p, &how, effect)));
+                let above = there.iter().filter(|_| effect == "write").flat_map(|p| self.taken_above(&how, p));
+                all.extend(above.map(|file| (effect, Some(self.seen(file)), Sure::Found)));
             }
             let changes = one.changes();
             // `cp a b` writes `b/a` if `b` is a folder. If nothing is there, only another command of the line can have made one.
@@ -1085,6 +1107,8 @@ impl<'a> Moment<'a> {
             }
             let hidden = changes.iter().any(|w| self.hides(&here.word(w)) || lies(w)) || here.has_many("write", |word| changes.iter().any(|w| w == word));
             all.extend(hidden.then_some(("write", None, Sure::Perhaps)));
+            // It can also be a guarded file outside the project, which the line need not speak of.
+            all.extend(changes.iter().flat_map(|w| self.hidden_guards(&here.word(w))).map(|name| ("write", Some(name), Sure::Perhaps)));
             all.extend(one.addresses().iter().map(|a| ("connect", host(a), Sure::Named)));
             all.extend(hosts.iter().flat_map(|h| one.mentions(h)).map(|name| ("connect", Some(name), Sure::Named)));
             all.extend(one.inside().iter().chain(&one.texts()).map(|t| ("run", Some(shell::plain(t)), Sure::Named)));
@@ -1269,7 +1293,8 @@ impl<'a> Moment<'a> {
             for place in self.places(here, &BTreeSet::from([start.clone()]), &how.places, effect).into_iter().filter(Place::is_there) {
                 let (from, mut files, mut tops) = (self.real(&place.path), Vec::new(), BTreeSet::new());
                 let same = alone && start == folder && (!how.is_alone() || !from.is_dir() || from == self.real(folder));
-                let all = self.walk((&from, &from), &how.lead(&self.called(&place, how)), how, (!same, 5 * LOOKED), &mut |met| {
+                let anywhere = !same || effect == "write" && self.goes_outside(&from);
+                let all = self.walk((&from, &from), &how.lead(&self.called(&place, how)), how, (anywhere, 5 * LOOKED), &mut |met| {
                     if !met.seen.takes && met.top.is_none() {
                         return;
                     }
@@ -1296,6 +1321,8 @@ impl<'a> Moment<'a> {
                 if !all {
                     here.many.borrow_mut().insert((word.into(), effect));
                 }
+                let above = if effect == "write" { self.taken_above(how, &place) } else { Vec::new() };
+                out.extend(above.into_iter().map(|path| Place { called: path.display().to_string(), path, folder: folder.into(), sure: Sure::Found }));
                 let hidden = self.hidden(&from, how, files.iter().filter(|f| !f.3).map(|f| &f.0));
                 files.retain(|f| !hidden.contains(&f.0));
                 // Of a file and a folder, `cat` opens the one and `grep -r` the other.
@@ -1338,7 +1365,7 @@ impl<'a> Moment<'a> {
     /// the `whole` folder, as `rm -r` is, and `gofmt -w` those of one kind. Of the others, such as `tar x`, nobody knows it.
     fn changed_in(&self, place: &Place, one: &Single, whole: bool) -> Vec<Part> {
         let folder = &self.real(&place.path);
-        let own = self.of_folder(folder).into_iter().filter(|name| !name.is_empty()).map(|name| ("write", Some(name + "*"), place.sure)).chain(self.own_below(folder).into_iter().map(|f| ("write", f, Sure::Found)));
+        let own = self.of_folder(folder).into_iter().filter(|name| !name.is_empty()).map(|name| ("write", Some(name + "*"), place.sure)).chain(self.own_below(folder, one).into_iter().map(|f| ("write", f, Sure::Found)));
         let files = match one.kinds() {
             _ if one.adds() && !whole => Some(BTreeSet::new()),
             Some(how) => self.there(folder, folder, "", &how.without_links(), "write"),
@@ -1354,7 +1381,8 @@ impl<'a> Moment<'a> {
     fn there(&self, folder: &Path, to: &Path, lead: &str, how: &Search, effect: &str) -> Option<BTreeSet<String>> {
         let about = Rules { rules: rules_about(&self.items, effect), guards: self.own().filter(|_| effect == "write" && how.is_find()).collect() };
         let mut found: Vec<(PathBuf, String, bool)> = Vec::new();
-        let all = about.is_empty() || self.walk((folder, to), lead, how, (false, LOOKED), &mut |met| {
+        let outside = effect == "write" && how.is_find() && self.goes_outside(to);
+        let all = about.is_empty() || self.walk((folder, to), lead, how, (outside, LOOKED), &mut |met| {
             let takes = met.seen.takes && met.kind != 'd';
             // Who opens a link opens the file to which it leads.
             let there = (takes && met.link && how.links != Links::Kept && folder == to && met.path.is_file()).then(|| self.seen(&met.path));
@@ -1525,6 +1553,18 @@ impl<'a> Moment<'a> {
         word.contains("..") || self.root.starts_with(&known) || known.starts_with(&self.root)
     }
 
+    /// The guarded places outside the project that a word can name of which a variable hides a part. What stands before the variable still has to fit.
+    fn hidden_guards(&self, word: &str) -> Vec<String> {
+        let word = filled(word);
+        let Some((before, _)) = word.split_once('$') else { return Vec::new() };
+        let cut = before.rfind('/').map_or(0, |n| n + 1);
+        let (folder, begins) = (self.real(self.at(&before[..cut])), before[cut..].to_lowercase());
+        if folder.starts_with(&self.root) {
+            return Vec::new();
+        }
+        self.guarded_below(&folder, |first| first.to_lowercase().starts_with(&begins))
+    }
+
     fn at(&self, path: impl AsRef<Path>) -> PathBuf {
         Path::new(self.call["cwd"].as_str().unwrap_or_default()).join(path)
     }
@@ -1549,12 +1589,34 @@ impl<'a> Moment<'a> {
     }
 
     /// The same for gal's own files, in a folder that a command changes.
-    fn own_below(&self, found: &Path) -> Vec<Option<String>> {
+    fn own_below(&self, found: &Path, one: &Single) -> Vec<Option<String>> {
         // A command about the whole project, such as a formatter, isn't one about gal's own files in it.
         let close = !self.root.starts_with(found) || self.speaks_of_own() || self.home.as_ref().is_some_and(|home| found != self.root || home.starts_with(found));
+        if !close {
+            // A guarded file outside the project, such as a switch in the home folder, is none of the project's and lies in this folder all the same. A copy or a
+            // move adds only the names that it is given, so it reaches such a file only under one of them. With the contents of a folder, it can be any.
+            let from = one.sources();
+            let contents = |f: &String| f == "." || f == ".." || ["/", "/.", "/.."].iter().any(|end| f.ends_with(end)) || is_pattern(f);
+            let any = !one.adds() || one.renames() || from.iter().any(contents);
+            let brings = |first: &str| any || from.iter().any(|f| f.rsplit('/').next().is_some_and(|f| f.eq_ignore_ascii_case(first)));
+            return self.guarded_below(found, brings).into_iter().map(Some).collect();
+        }
         // Who changes a whole folder writes no switch into it.
-        let guards = self.guards.iter().filter(|g| close && !g.patterns().any(|(_, p)| p.get("target").and_then(Value::as_str).is_some_and(|t| t.starts_with("*/"))));
+        let guards = self.guards.iter().filter(|g| !g.patterns().any(|(_, p)| p.get("target").and_then(Value::as_str).is_some_and(|t| t.starts_with("*/"))));
         self.below(found, guards, "write", &|_| false)
+    }
+
+    /// The guarded places that lie in this folder, as the guards name them, of which `first` takes the first name below it.
+    fn guarded_below(&self, folder: &Path, first: impl Fn(&str) -> bool) -> Vec<String> {
+        let here = format!("{}/", self.seen(folder).trim_end_matches('/'));
+        let names = self.own().map(|own| form::name_of(own).0);
+        names.filter(|name| name.strip_prefix(&here).is_some_and(|rest| first(rest.split('/').next().unwrap_or_default()))).collect()
+    }
+
+    /// Does a search that changes files go into this folder outside the project? Where it holds a guarded place, and not from above the project, which would be the
+    /// whole home folder.
+    fn goes_outside(&self, folder: &Path) -> bool {
+        !self.root.starts_with(folder) && !self.guarded_below(folder, |_| true).is_empty()
     }
 
     /// The same name for every way to write a place, seen from the project's folder.
@@ -1948,6 +2010,12 @@ fn filled(word: &str) -> String {
     let home = std::env::var("HOME").unwrap_or_default();
     let known = [("~", home.as_str()), ("$HOME", &home), ("${HOME}", &home), ("$PWD", "."), ("${PWD}", ".")];
     known.iter().find_map(|(name, folder)| word.strip_prefix(name).filter(|rest| rest.is_empty() || rest.starts_with('/')).map(|rest| format!("{folder}{rest}"))).unwrap_or(word.into())
+}
+
+/// Does a search take a file that lies at `way` below the folder where it starts, or a folder on the way to it, with all that is in it?
+fn takes(how: &Search, lead: &str, way: &Path) -> bool {
+    let parts: Vec<_> = way.components().map(|part| part.as_os_str().to_string_lossy()).collect();
+    (1..=parts.len()).any(|n| how.sees(&format!("{lead}{}", parts[..n].join("/")), if n == parts.len() { 'f' } else { 'd' }, n).takes)
 }
 
 /// Can this name stand for several files? `[` begins such a part only if it also ends.

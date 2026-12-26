@@ -659,6 +659,14 @@ impl Single {
         ["mv", "ln", "cp", "install", "rsync"].contains(&self.head()) && !self.has_unknown() && !self.flag(&[], &["delete", "delete-after", "delete-before", "delete-excluded"])
     }
 
+    /// Can a copy or a move give what it puts other names than those at the end of the words it takes from?
+    pub fn renames(&self) -> bool {
+        match self.head() {
+            "rsync" => self.flag(&['R'], &["relative", "files-from"]),
+            _ => self.flag(&['T'], &["no-target-directory", "parents"]),
+        }
+    }
+
     /// Where `cp -r` and `rsync` put what is in a folder: `cp -r a b` into `b/a` if `b` is there and into `b` if it isn't, and `rsync a/ b` into `b`.
     pub fn copies(&self) -> Vec<(String, String)> {
         let deep = self.head() == "rsync" || self.head() == "cp" && self.flag(&['r', 'R', 'a'], &["recursive", "archive"]);

@@ -474,6 +474,8 @@ impl Plan {
                 // Who can change a program that gal starts can do what it can do.
                 if items.iter().any(Item::is_control) || !wrote.follows.is_empty() {
                     OWN.iter().for_each(|path| wrote.rule(Decision::Ask, format!("Edit(/{path})")));
+                    // The settings in the home folder can switch gal off here too, and a file tool doesn't always ask `gal follow`.
+                    Agent::ALL.into_iter().flat_map(|agent| managed::switches(agent).iter()).for_each(|path| wrote.rule(Decision::Ask, format!("Edit(~/{path})")));
                 }
             }
             Agent::Codex => {
