@@ -612,8 +612,9 @@ impl Single {
 
     /// The start of a long option stands for it too, as `--co` does for `--compress-program`. `--checkpoint` is an option of its own.
     fn in_full(&self, word: String, naming: &[&str]) -> String {
-        // The browser of `man -Hb` is joined to the letter.
-        if let Some(browser) = word.strip_prefix("-H").filter(|b| !b.is_empty() && self.head() == "man") {
+        // The browser of `man -Hb` is joined to the letter, also in `-aHb`. After a letter that takes a word, as in `-PHb`, `H` belongs to the word.
+        let joined = word.strip_prefix('-').filter(|w| !w.starts_with('-') && self.head() == "man").and_then(|w| w.split_once('H'));
+        if let Some((_, browser)) = joined.filter(|(before, browser)| !browser.is_empty() && !before.contains(['C', 'E', 'L', 'M', 'P', 'R', 'S', 'T', 'X', 'e', 'm', 'p', 'r', 's'])) {
             return format!("--html={browser}");
         }
         let Some(option) = word.strip_prefix("--") else { return word };

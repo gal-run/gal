@@ -691,16 +691,14 @@ impl Single {
 
     /// `unzip` with `-l`, `-p` and the like lists, tests or shows, and writes no file. Its options stand before the archive: what follows names files, as in `unzip a.zip b -v`.
     fn only_shows(&self) -> bool {
-        let mut words = self.words.iter().skip(1);
+        let (mut words, mut shows) = (self.words.iter().skip(1), false);
         while let Some(option) = words.next().and_then(|w| w.strip_prefix('-')) {
-            // A second `-` takes an option back.
+            // A second `-` takes an option back, as `-t --t` does.
             if option.contains('-') {
                 return false;
             }
             for (at, letter) in option.char_indices() {
-                if "clptvzZ".contains(letter) {
-                    return true;
-                }
+                shows |= "clptvzZ".contains(letter);
                 // What follows these isn't a letter, as the password in `-Psecret`. Alone at the end, the next word is it.
                 if "dxPIO".contains(letter) {
                     if letter != 'x' && at + 1 == option.len() {
@@ -710,7 +708,7 @@ impl Single {
                 }
             }
         }
-        false
+        shows
     }
 
     /// The words that can name a file or a folder which this command changes.

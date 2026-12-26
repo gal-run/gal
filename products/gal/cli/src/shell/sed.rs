@@ -2,6 +2,7 @@
 
 use super::search::options;
 use super::{value, Single, DOLLAR};
+use std::collections::HashSet;
 
 /// What a script names, and whether all of it was understood.
 #[derive(Debug, Default)]
@@ -21,26 +22,38 @@ pub fn sed(script: &str) -> Sed<'_> {
     // A `$` that stands for itself isn't written as one.
     let mut out = Sed { varies: script.contains('$'), ..Sed::default() };
     out.unsure = understand(script, &mut out).is_none();
-    if out.unsure && out.varies {
+    if out.varies {
         after_variables(script, &mut out);
     }
     out
 }
 
-/// A variable can hold an address or a command, and what follows it still counts, as in `$A;w b`. Where its name ends isn't known.
+/// A variable can hold an address or a command, and what follows it still counts, as in `$A;w b`. Its letters are no commands: `$cmd` isn't `c md`.
 fn after_variables<'a>(script: &'a str, out: &mut Sed<'a>) {
-    let mut builds = out.builds;
     for (at, _) in script.match_indices('$') {
         let after = &script[at + 1..];
         let name = after.len() - after.trim_start_matches(|c: char| c.is_ascii_alphanumeric() || c == '_').len();
-        for end in 1..=name {
-            out.builds = false;
-            _ = understand(&after[end..], out);
-            // An `e` alone counts only after the whole name: in `$file` it is a letter of it.
-            builds |= out.builds && end == name;
+        if name == 0 {
+            continue;
+        }
+        _ = understand(&after[name..], out);
+        // The braces of `${A}w b` are gone by now, so the last letter of the name can be a command, if what follows it fits one.
+        let last = &after[name - 1..];
+        let mut signs = last.chars();
+        let fits = match (signs.next(), signs.next()) {
+            (Some('r' | 'R' | 'w' | 'W' | 'e'), Some(next)) => next.is_whitespace(),
+            (Some('s' | 'y'), Some(next)) => next.is_ascii_punctuation(),
+            _ => false,
+        };
+        if name > 1 && fits {
+            _ = understand(last, out);
         }
     }
-    out.builds = builds;
+    // The same place is often reached twice.
+    for found in [&mut out.reads, &mut out.writes, &mut out.runs] {
+        let mut seen = HashSet::new();
+        found.retain(|one| seen.insert(*one));
+    }
 }
 
 /// Nothing, if there is something in it that isn't understood. What was found up to there stays.
