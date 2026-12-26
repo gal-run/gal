@@ -1249,7 +1249,9 @@ impl Line {
 
     /// What `$A` is here, if the line says so. If it isn't in quotes, a shell can make several words of it.
     fn value(&mut self, name: &str, deep: usize, quoted: bool) -> Option<String> {
-        let value = if self.wary { None } else { self.in_loop(name, deep, quoted).or_else(|| self.set_to(name, deep, quoted)) };
+        // `$1` is an argument of the script, and no line gives it a value: `1=x` is a command.
+        let unset = self.wary || name.starts_with(|c: char| c.is_ascii_digit());
+        let value = if unset { None } else { self.in_loop(name, deep, quoted).or_else(|| self.set_to(name, deep, quoted)) };
         if value.is_some() { &mut self.used } else { &mut self.missed }.insert(name.into());
         value
     }
