@@ -719,6 +719,31 @@ fn a_rule_that_is_taken_over_means_the_same() {
 }
 
 /// Without gal, or with a file that was cut, nothing gets looser: the agent is refused.
+/// The plugin, as a script makes it from our sources, arrives with its skill at the agents that take one. Codex tells its model only the name.
+#[test]
+#[ignore = "starts Claude Code, Codex and Gemini CLI"]
+fn the_plugin_with_our_skill_arrives() {
+    let (_kept, root) = project("[[guidance]]\nsay = \"Use pnpm.\"\n\n[end]\n");
+    let made = root.join("../plugin");
+    let does = |program: &str, args: &[&str]| {
+        let out = command(&root, program).args(args).output().unwrap();
+        assert!(out.status.success(), "{program} {args:?}: {}{}", String::from_utf8_lossy(&out.stdout), String::from_utf8_lossy(&out.stderr));
+    };
+    let folder = made.to_string_lossy().into_owned();
+    does("python3", &["-I", concat!(env!("CARGO_MANIFEST_DIR"), "/../plugin/make.py"), &folder]);
+    for agent in agents().filter(|a| *a != "opencode") {
+        let (add, install): (&[&str], &[&str]) = match agent {
+            "claude" => (&["plugin", "marketplace", "add", &folder], &["plugin", "install", "gal@gal-run"]),
+            "codex" => (&["plugin", "marketplace", "add", &folder], &["plugin", "add", "gal@gal-run"]),
+            _ => (&["extensions", "validate", &folder], &["extensions", "install", &folder, "--consent"]),
+        };
+        assert!(!work(&root, agent, &[])[0].to_string().contains("agent-instructions-and-rules"), "{agent} knows it before");
+        does(agent, add);
+        does(agent, install);
+        assert!(work(&root, agent, &[])[0].to_string().contains("agent-instructions-and-rules"), "{agent} doesn't tell its model about the skill");
+    }
+}
+
 #[test]
 #[ignore = "starts all agents"]
 fn what_goes_wrong_refuses() {

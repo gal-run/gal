@@ -75,6 +75,17 @@ gal suggest --take 1,3 --owner Dana
 
 The same rules can hold for every change before it is merged, whoever made it: [`gal check`](check.md).
 
+## Ask your agent to do it
+
+You can also ask your agent, for example why it doesn't follow your `AGENTS.md`, or how to keep it away from `.env`. A small [plugin](https://github.com/gal-run/plugin) tells it how: it runs `gal`, shows you what it found, and asks before it changes something. In Claude Code:
+
+```
+claude plugin marketplace add gal-run/plugin
+claude plugin install gal@gal-run
+```
+
+Codex and Gemini CLI [take it too](https://github.com/gal-run/plugin). The plugin holds no program, so it needs `gal` on your computer.
+
 ## What to write
 
 Write what you decided and nobody could work out: a naming rule, a choice of library, a folder to leave alone. What an agent finds in the code by itself doesn't need a line. [Here is why](https://github.com/gal-run/gal/blob/main/research/agent-configuration/020-what-is-a-configuration-worth/README.md).

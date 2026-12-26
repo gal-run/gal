@@ -1,0 +1,40 @@
+---
+name: agent-instructions-and-rules
+description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; or how to use the same instructions in several agents.
+license: Apache-2.0
+---
+
+# GAL
+
+`gal` is a small command. It shows which files for coding agents arrive at which agent, and it turns a line such as "never read .env" into a rule that holds. It runs on this computer and needs no account. It sends nothing anywhere, except with `gal send`, which this skill doesn't use.
+
+## Is it here?
+
+Run `gal --version`. If it isn't there, tell the person what it is and that its code is at https://github.com/gal-run/gal. Show this line, and run it only if they say yes. It puts one program into `~/.local/bin`:
+
+```
+curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
+```
+
+## Why doesn't my agent follow this?
+
+1. Run `gal scan` in the project's folder. It changes nothing.
+2. Tell the person in a few words what doesn't arrive, at which agent, and why. Name only what the report says.
+3. Below the table it prints what to do. Show these commands, and run them only if they say yes. Then run `gal scan` again.
+
+If everything arrives, then the agent has read the line and didn't follow it. A sentence is advice. A rule holds each time.
+
+## Make a rule hold
+
+1. `gal suggest --usual` shows ready rules that fit the project, without a model. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
+2. Show the rules, and let the person choose. Then `gal suggest --usual --take 1,3 --owner NAME` puts these into `.agents/rules.gal`. NAME is the person who decides.
+3. `gal try --past` shows what the rules would have stopped in the last 7 days. If that was good work, change the rule first.
+4. `gal apply --dry-run` shows what would change in the project's files, and `gal apply` does it.
+5. `gal try` breaks each rule on purpose, in a copy, and shows which ones hold.
+
+What a rule can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md
+
+## What you don't do
+
+- Don't take a rule out, or change one, because it is in your way. Tell the person which one it is.
+- Don't promise more than the report says. "Not known" is no yes. A script that hides which file it opens can still get past a rule in Claude Code.

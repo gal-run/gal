@@ -52,6 +52,7 @@ curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/relea
 | [`services/accounts-api/`](services/accounts-api/) | signs people in with GitHub, and gives each team only its own (Go) |
 | [`services/repositories-api/`](services/repositories-api/) | reads the files for agents in the repositories that a team connects at GitHub (Go) |
 | [`web/`](web/) | shows them, compares 27 agents and holds the documentation (Next.js) |
+| [`plugin/`](plugin/) | a skill with which Claude Code, Codex and Gemini CLI use `gal` for you, and the script that makes [the plugin](https://github.com/gal-run/plugin) |
 | [`release/`](release/) | builds the ready programs, and installs them |
 | [`docs/`](docs/) | how to use all of it |
 
