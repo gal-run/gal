@@ -712,7 +712,7 @@ impl<'a> Moment<'a> {
 
     /// The places that the searches of a line go through, each with the files that they look at there.
     fn searched(&self, line: &str) -> Vec<Searched> {
-        let read = shell::read(&self.written_out(line, &self.real(&self.at(""))));
+        let read = shell::read_written(&self.written_out(line, &self.real(&self.at(""))), line);
         let folders = self.folders_of(&read, self.real(&self.at("")));
         let here = self.here(&read, &folders);
         let mut out = Vec::new();
@@ -971,7 +971,7 @@ impl<'a> Moment<'a> {
                 let (here, start) = (self.written_out(line, &self.real(&self.at(""))), self.real(&self.at("")));
                 // The line as a whole is asked about already.
                 let is_whole = |(effect, text, _): &Part| *effect == "run" && text.as_deref() == Some(here.trim());
-                self.in_line(&here, &shell::read(&here), start, 0).into_iter().filter(|part| !is_whole(part)).collect()
+                self.in_line(&here, &shell::read_written(&here, &line), start, 0).into_iter().filter(|part| !is_whole(part)).collect()
             }
             "Grep" => {
                 // All of these tools leave out what git ignores.
@@ -1057,8 +1057,9 @@ impl<'a> Moment<'a> {
             std::iter::once(folder).chain(own).map(PathBuf::from).collect()
         };
         let does = |text: String| -> BTreeSet<Part> {
-            let line = self.written_out(&one.as_a_line(&text, &home.to_string_lossy()), folder);
-            let read = shell::read(&line);
+            let typed = one.as_a_line(&text, &home.to_string_lossy());
+            let line = self.written_out(&typed, folder);
+            let read = shell::read_written(&line, &typed);
             let all = starts(&text).into_iter().flat_map(|start| self.in_line(&line, &read, start, deep + 1));
             all.filter(|(effect, target, sure)| *sure != Sure::Perhaps && (*effect != "read" || target.as_ref().is_some_and(|t| self.root.join(filled(t)).exists()))).collect()
         };

@@ -277,6 +277,11 @@ fn places_of(line: &str, name: &str) -> usize {
     places.count()
 }
 
+/// A line without its quotes and line breaks that a `\` ends.
+fn unquoted(line: &str) -> String {
+    line.replace("\\\n", "").replace(['\'', '"', '\\'], "")
+}
+
 /// How often `for A in k; do` stands in the line. In quotes, or without its `do`, it is no loop, and `$A` has the value from outside.
 fn loops_of(line: &str, name: &str) -> usize {
     let line = line.replace("\\\n", " ");
@@ -949,6 +954,8 @@ pub struct Line {
     text: String,
     /// The same without quotes: `read "A"B` gives a value to `AB`.
     bare: String,
+    /// The line as the agent wrote it, before `gal` wrote folders into it.
+    typed: String,
     /// The variables that it reads.
     names: BTreeSet<String>,
 }
@@ -1110,25 +1117,30 @@ impl Open {
 
 /// All commands of a line.
 pub fn read(line: &str) -> Line {
-    read_in(line, 0)
+    read_written(line, line)
+}
+
+/// The same for a line into which `gal` wrote folders. `typed` is the line as the agent wrote it.
+pub fn read_written(line: &str, typed: &str) -> Line {
+    read_in(line, typed, 0)
 }
 
 /// `deep` says how many scripts are around it.
-fn read_in(line: &str, deep: usize) -> Line {
-    let mut out = once(line, false, BTreeSet::new());
+fn read_in(line: &str, typed: &str, deep: usize) -> Line {
+    let mut out = once(line, typed, false, BTreeSet::new());
     if out.uses_a_doubtful_name() {
-        out = once(line, true, out.given);
+        out = once(line, typed, true, out.given);
     }
     out.scripts = out.find_scripts(deep);
     out
 }
 
-fn once(line: &str, wary: bool, given: BTreeSet<String>) -> Line {
-    let bare = line.replace("\\\n", "").replace(['\'', '"', '\\'], "");
+fn once(line: &str, typed: &str, wary: bool, given: BTreeSet<String>) -> Line {
+    let bare = unquoted(line);
     // `${!A}` is the value of the name in `A`, and `$((A$B=1))` gives one to a name that doesn't stand there.
     let glued = bare.contains("((") && bare.chars().zip(bare.chars().skip(1)).any(|(a, b)| (is_letter(a) && b == '$') || (a == '}' && is_letter(b)));
     let doubt = glued || ["${!", "${(", "${|", "${ ", "${\t", "${\n"].iter().any(|s| bare.contains(s));
-    let mut out = Line { text: line.into(), bare, wary, given, doubt, ..Line::default() };
+    let mut out = Line { text: line.into(), bare, typed: typed.into(), wary, given, doubt, ..Line::default() };
     if line.contains(|c| OWN.contains(&c)) {
         out.lost = true;
         return out;
@@ -1258,7 +1270,9 @@ impl Line {
     }
 
     fn places_of(&self, name: &str) -> usize {
-        places_of(&self.text, name).max(places_of(&self.bare, name))
+        // What `gal` wrote into a line stands where a `$(…)` or `$PWD` stood and gives no name a value, so the lower count holds.
+        let of = |line: &str, bare: &str| places_of(line, name).max(places_of(bare, name));
+        of(&self.text, &self.bare).min(of(&self.typed, &unquoted(&self.typed)))
     }
 
     /// What `$A` is here, if the line says so. If it isn't in quotes, a shell can make several words of it.

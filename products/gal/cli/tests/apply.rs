@@ -1264,6 +1264,10 @@ fn a_folder_is_the_one_where_the_command_runs() {
         p.put(f, "x");
     }
     let opens = [
+        // The name gets another value, also when a path on the way holds the name.
+        "tmp=$(mktemp -d); tmp=$PWD; cat $tmp/.env",
+        // A name after a `/` counts too: a sum can still change it.
+        "d=$(mktemp -d); x=8/d; (($x++)); cat $d/.env", "d=$(mktemp -d); x='8/d'; (($x++)); cat $d/.env", "d=$(mktemp -d); ((8/d ++)); cat $d/.env",
         // It isn't there, so the shell stays where it was.
         "cd aXXX; cat .env", "cd /nowhere/XXX; cat .env", "cd \"$X\"; cd /nowhere; cat prod.env", "cd \"$X\"; cd /nowhere || cat prod.env",
         // It comes back, or never left.
@@ -1279,6 +1283,8 @@ fn a_folder_is_the_one_where_the_command_runs() {
         assert_eq!(p.does("claude", "Bash", run(line)), "deny", "{line}");
     }
     let free = [
+        // `gal` writes the temporary folder into the line, and a folder on the way can have the name of the variable.
+        "tmp=$(mktemp -d); echo x > \"$tmp/.env\"; cat \"$tmp/.env\"",
         "cd \"$X\"; cd /tmp; cat prod.env", "D=$(pwd); cd src; for f in a; do cat \"$D/src/$f.py\"; done", "cd src && D=$(pwd) && cd .. && cat \"$D/a.py\"", "cd src; cat \"$PWD/a.py\"; cd ..; cat \"$PWD/src/a.py\"",
         "T=$(mktemp -d -t x.XXXX); echo x > $T/.env; cat $T/.env", "T=$(mktemp -d /tmp/x.XXXX) && cd $T && echo x > .env && cat .env", "cd `mktemp -d` && echo x > .env && cat .env", "D=\"$(cd \"$(dirname \"$0\")\" && pwd)\"; cat \"$D/src/a.py\"",
     ];

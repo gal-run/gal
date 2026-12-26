@@ -135,7 +135,7 @@ impl Line {
             }
             // `./a.py` says itself which program reads it.
             let is_other = !SHELLS.contains(&one.head()) && text.starts_with("#!") && !text.lines().next().is_some_and(|first| first.contains("sh"));
-            let line = read_in(&text, deep + 1);
+            let line = read_in(&text, &text, deep + 1);
             if !is_other && !line.lost {
                 out.insert(made, Script { by: vec![by], text, line });
             }
