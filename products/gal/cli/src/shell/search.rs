@@ -2,7 +2,7 @@
 //! patterns in their own way, so each of them is followed here as the program does it. Where that isn't known, a file counts as found.
 
 use super::lines::{Between, Sieve};
-use super::{braces, is_letter, is_open, is_option, name, Join, Single, CLOSE, COMMA, DOLLAR, FINDS, OPEN, OWN};
+use super::{braces, is_letter, is_open, is_option, name, Join, Single, CLOSE, COMMA, DOLLAR, FINDS, OPEN, OWN, UNKNOWN};
 use regex::Regex;
 
 /// On a Mac, `tar` and `grep` are other programs than on Linux.
@@ -575,15 +575,42 @@ impl Single {
         out
     }
 
-    /// `*` goes across `/`, and a folder goes with all that is in it. A pattern counts from any part of the name on.
-    fn packed(&self) -> Option<Search> {
+    /// The words of `tar`. In `tar czfC a.tgz lib .`, the letters take the next words, one after the other.
+    fn tar_words(&self) -> Vec<String> {
         let mut words: Vec<String> = self.words[1..].to_vec();
-        // In `tar czfC a.tgz lib .` the letters take the next words, one after the other.
         if words.first().is_some_and(|w| !w.starts_with('-')) {
             let first = words.remove(0);
             let given: Vec<String> = first.chars().map(|c| format!("-{c}{}", if TAR.contains(c) && !words.is_empty() { words.remove(0) } else { String::new() })).collect();
             words.splice(0..0, given);
         }
+        words
+    }
+
+    /// The programs that its options name and that it then starts, as `tar --to-command=a` and `rg --pre a` do.
+    pub fn programs(&self) -> Vec<String> {
+        let rg = [GREP_LONG, RG_LONG].concat();
+        let (letters, long, naming): (&str, &[&str], &[&str]) = match self.head() {
+            "tar" => (TAR, TAR_LONG, &["I", "F", "use-compress-program", "to-command", "checkpoint-action", "rsh-command", "rmt-command", "info-script", "new-volume-script"]),
+            "rg" => (RG, &rg, &["pre", "hostname-bin"]),
+            "sort" => ("kotST", &["compress-program"], &["compress-program"]),
+            "man" => ("P", &["pager"], &["P", "pager"]),
+            _ => return Vec::new(),
+        };
+        let words = if self.head() == "tar" { self.tar_words() } else { self.words[1..].to_vec() };
+        let named = options(words.iter().map(String::as_str), letters, long).into_iter().filter(|(n, value)| naming.contains(n) && !value.is_empty());
+        named
+            .filter_map(|(name, value)| match name {
+                "checkpoint-action" => value.strip_prefix("exec=").map(String::from),
+                // `rg` gives its program each file that it looks through.
+                "pre" => Some(format!("{value} {UNKNOWN}")),
+                _ => Some(value.into()),
+            })
+            .collect()
+    }
+
+    /// `*` goes across `/`, and a folder goes with all that is in it. A pattern counts from any part of the name on.
+    fn packed(&self) -> Option<Search> {
+        let words = self.tar_words();
         let all = options(words.iter().map(String::as_str), TAR, TAR_LONG);
         let is = |names: &[&str]| all.iter().any(|(n, _)| names.contains(n) || n.len() > 2 && names.iter().any(|name| name.starts_with(n)));
         // If it doesn't put files into an archive, it opens the archive only.

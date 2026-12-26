@@ -1056,13 +1056,17 @@ fn a_reason_alone_stops_nobody() {
 /// Programs that open a file which their own options or scripts name.
 #[test]
 fn a_command_opens_what_its_options_and_scripts_name() {
-    let p = Project::new("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"keys/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", target = \"*.lock\" }\ndecide = \"deny\"\n\n[end]\n");
+    let p = Project::new("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"keys/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", target = \"*.lock\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[end]\n");
     for f in [".env", "src/a.py", "yarn.lock", "keys/bank.json"] {
         p.put(f, "x");
     }
     for line in [
+        "tar xf /tmp/a.tar --to-command='git push'", "tar cf /tmp/a.tar -M -L 10 --info-script='git push' src", "tar cf host:a.tar --rsh-command='git push' src", "man --pager='git push' ls",
         "sed -n 'p;r.env' src/a.py", "sed -e '1r .env' src/a.py", "sed '$R .env' src/a.py", "sed '1e cat .env' src/a.py", "sed 's/.*/cat .env/e' src/a.py", "sed -f .env src/a.py", "sed -nf.env src/a.py", "jq -n --args --rawfile x .env '$x'",
         "jq -n --jsonargs '$x' --slurpfile x .env", "tar cf /tmp/a.tar --add-file=.env", "tar cf /tmp/a.tar --add-file .env src", "tar cf /tmp/a.tar --owner-map=.env src", "jq -n -L keys 'import \"bank\" as $b; $b'", "jq -n 'import \"bank\" as $b {search: \"keys\"}; $b'", "cd keys && jq -n 'include \"bank\"; .'", "sed -n 'w yarn.lock' src/a.py", "sed 's/x/y/w yarn.lock' src/a.py",
+        "sed '$e cat .env' src/a.py", "sed -n '$r .env' src/a.py", "sed '$w yarn.lock' src/a.py", "sed --e='r .env' src/a.py", "sed --ex '1r .env' src/a.py", "sed \"1e cat $F .env\" src/a.py", "sed 'k' src/a.py",
+        "sed -n ':a r .env' src/a.py", "tar cf /tmp/a.tar --checkpoint=1 --checkpoint-action=exec=\"cat .e''nv\" src", "tar xf /tmp/a.tar --to-command=\"cat .e''nv\"", "tar czf /tmp/a.tar -I \"cat .e''nv\" src", "sort --compress-program=\"cat .e''nv\" src/a.py", "rg --pre rm x src", "rg --pre=rm x src", "tar -cf - . | tar -xf - -C /tmp/b", "echo .env | xargs cat",
+        "jq -n -L keys 'import\"bank\" as $b; $b'", "jq -n -L keys '# c\nimport\t\"b\\u0061nk\" as $b; $b'", "jq -n 'module {}; include # c\n \"bank\" {search: \"keys\"}; .'",
     ] {
         assert_eq!([p.does("claude", "Bash", run(line)), p.does("codex", "Bash", run(line))], ["deny"; 2], "{line}");
     }
@@ -1072,8 +1076,14 @@ fn a_command_opens_what_its_options_and_scripts_name() {
     }
     for line in [
         "sed 's/.env/x/g' src/a.py", "jq -n 'import \"b\" as b; $b'", "sed -i.bak '/.env/d' src/a.py", "sed -n '1,5p' src/a.py", "jq -n --args '$ARGS' .env", "tar cf /tmp/a.tar --add-file=src/a.py", "rg --files", "rg --hidden --files", "sed 'a r .env' src/a.py",
+        "sed '$d' src/a.py", "sed -n '1,$p' src/a.py", "sed -n \"${N}p\" src/a.py", "sed -n \"$A,$((B + 1))p\" src/a.py", "sed '$!N;P;D' src/a.py", "sed \"s/$OLD/$NEW/g\" src/a.py", "sed \"$SCRIPT\" src/a.py", "jq -n '\"import \" + .x'", "tar -I zstd -cf /tmp/a.tar.zst src", "tar cf /tmp/a.tar --use-compress-program=pigz src", "sort --compress-program=gzip src/a.py", "rg --pre cat x src",
+        "tar -cf - --exclude=.env --exclude=keys . | tar -xf - -C /tmp/b", "tar -czf /tmp/a.tgz --exclude=.env --exclude=keys . && tar -tzf /tmp/a.tgz", "zip -r /tmp/a.zip . -x .env 'keys/*' && unzip -l /tmp/a.zip",
     ] {
         assert_eq!([p.does("claude", "Bash", run(line)), p.does("codex", "Bash", run(line))], ["nothing"; 2], "{line}");
+    }
+    // `unzip` writes where it extracts, and nothing when it only lists or tests.
+    for (line, says) in [("unzip -qo /tmp/a.zip", "deny"), ("unzip /tmp/a.zip", "deny"), ("unzip -Psecret /tmp/a.zip", "deny"), ("unzip -lq /tmp/a.zip", "nothing"), ("unzip -p /tmp/a.zip src/a.py", "nothing"), ("unzip -c /tmp/a.zip", "nothing")] {
+        assert_eq!(p.does("codex", "Bash", run(line)), says, "{line}");
     }
 }
 

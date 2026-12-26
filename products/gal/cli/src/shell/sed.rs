@@ -1,7 +1,7 @@
 //! What a script of `sed` does beside changing the text that goes through it: `r` reads a file, `w` writes one, and `e` starts a command.
 
 use super::search::options;
-use super::{value, Single};
+use super::{value, Single, DOLLAR};
 
 /// What a script names, and whether all of it was understood.
 #[derive(Debug, Default)]
@@ -13,10 +13,13 @@ pub struct Sed<'a> {
     /// What it starts can come out of the text, as with `e` alone.
     pub builds: bool,
     pub unsure: bool,
+    /// It holds a variable that nobody may know, as `${N}p` does.
+    pub varies: bool,
 }
 
 pub fn sed(script: &str) -> Sed<'_> {
-    let mut out = Sed::default();
+    // A `$` that stands for itself isn't written as one.
+    let mut out = Sed { varies: script.contains('$'), ..Sed::default() };
     out.unsure = understand(script, &mut out).is_none();
     out
 }
@@ -36,7 +39,8 @@ fn understand<'a>(mut left: &'a str, out: &mut Sed<'a>) -> Option<()> {
             '{' | '}' | '=' | 'd' | 'D' | 'g' | 'G' | 'h' | 'H' | 'n' | 'N' | 'p' | 'P' | 'x' | 'z' | 'F' => {}
             'q' | 'Q' | 'l' | 'L' => left = left.trim_start_matches([' ', '\t']).trim_start_matches(|c: char| c.is_ascii_digit()),
             '#' => left = line(left).1,
-            ':' | 'b' | 't' | 'T' => left = left.find([';', '\n']).map_or("", |n| &left[n..]),
+            // A label ends at a blank too: `:a r .env` reads the file.
+            ':' | 'b' | 't' | 'T' | 'v' => left = left.trim_start_matches([' ', '\t']).trim_start_matches(|c: char| c != ';' && !c.is_whitespace()),
             // Their text goes to the end of the line, and over the next one with `\`.
             'a' | 'i' | 'c' => {
                 let mut more = true;
@@ -85,8 +89,8 @@ fn address(text: &str) -> Option<&str> {
                 let end = text[1..].chars().next()?;
                 part(&text[1 + end.len_utf8()..], end, true)?.1.trim_start_matches(['I', 'M'])
             }
-            // `12`, `$`, `0~4`, and after a `,` also `+3` and `~8`
-            _ => text.trim_start_matches(|c: char| c.is_ascii_digit() || "$~+".contains(c)),
+            // `12`, `$`, `0~4`, after a `,` also `+3` and `~8`, and `$_` for a number that a variable holds
+            _ => text.trim_start_matches(|c: char| c.is_ascii_digit() || "$_~+".contains(c) || c == DOLLAR),
         })
     }
     let rest = one(text)?;
@@ -131,9 +135,10 @@ impl Single {
             let suffix = value(w, "efil").filter(|(letter, _)| *letter == 'i');
             suffix.map_or(w, |(_, suffix)| &w[..w.len() - suffix.len()])
         });
-        let all = options(words, "efl", &["expression", "file", "line-length"]);
-        let of = |names: [&str; 2]| all.iter().filter(|(n, _)| names.contains(n)).map(|(_, v)| *v).collect::<Vec<_>>();
-        let (mut scripts, files) = (of(["e", "expression"]), of(["f", "file"]));
+        // Any start of a long option stands for it, as `--e` does. The short ones are listed for that.
+        let all = options(words, "efl", &["expression", "file", "line-length", "e", "ex", "f", "fi", "l", "li"]);
+        let of = |name: &str| all.iter().filter(|(n, _)| !n.is_empty() && name.starts_with(n)).map(|(_, v)| *v).collect::<Vec<_>>();
+        let (mut scripts, files) = (of("expression"), of("file"));
         if scripts.is_empty() && files.is_empty() {
             scripts.extend(all.iter().find(|(n, _)| n.is_empty()).map(|(_, w)| *w));
         }
@@ -160,6 +165,12 @@ mod tests {
             ("1e cat .env", "", "", "cat .env"),
             ("s/.*/cat .env/e", "", "", "cat .env"),
             ("2q;s/x/y/ge", "", "", "y"),
+            // `$` as the line reader writes it, and a number that a variable holds
+            ("\u{F8F0}r .env", ".env", "", ""),
+            ("\u{F8F0}!w yarn.lock", "", "yarn.lock", ""),
+            ("$_,$_e date", "", "", "date"),
+            ("v 4.2;r .env", ".env", "", ""),
+            (":a r .env", ".env", "", ""),
         ] {
             let got = sed(script);
             assert_eq!((got.reads.join(","), got.writes.join(","), got.runs.join(","), got.unsure), (reads.into(), writes.into(), runs.into(), false), "{script}");

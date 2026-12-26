@@ -731,6 +731,8 @@ impl Single {
             "tar" if self.flag(&['x'], &["extract", "get"]) || self.words.get(1).is_some_and(|w| !w.starts_with('-') && w.contains('x')) => out.push(".".into()),
             "tar" => out.extend(self.after(|w| w == "--file" || (!w.starts_with("--") && w.ends_with('f'))).into_iter().take(1).map(String::from)),
             "zip" => out.extend(free.first().cloned()),
+            // With one of these letters it lists, tests or shows, and writes no file. What follows `d`, `x`, `P`, `I` or `O` isn't a letter: in `-Psecret` it is the password. A second `-` takes an option back.
+            "unzip" if self.words.iter().skip(1).filter_map(|w| w.strip_prefix('-')).any(|w| !w.contains('-') && w.chars().take_while(|c| !"dxPIO".contains(*c)).any(|c| "clptvzZ".contains(c))) => {}
             "unzip" => out.push(self.after(|w| w == "-d").first().unwrap_or(&".").to_string()),
             // `prettier --write a` and `gofmt -w a`
             head if CHANGE_ALL.contains(&head) || (!self.is_quiet() && self.flag(&[], &["write", "fix", "in-place", "inplace"])) || (["gofmt", "goimports", "shfmt", "prettier"].contains(&head) && (self.has_unknown() || self.flag(&['w'], &[]))) || (["yq", "clang-format", "autopep8", "gsed", "ruby"].contains(&head) && (self.has_unknown() || self.flag(&['i'], &[]))) || (head == "ruff" && self.words.iter().any(|w| w == "format")) => out.extend(free.iter().cloned()),
@@ -1993,14 +1995,20 @@ impl Line {
             "wait" => self.doubt |= words.iter().any(|w| is_option(w) && w != "-n"),
             "set" => self.doubt |= words.iter().any(|w| w.starts_with(['-', '+']) && w.contains(['a', 'A']) || w == "allexport"),
             "eval" => self.read(&words.join(" "), deep + 1, one.scope, None),
+            // Some of their options name a program, which they then start.
+            "tar" | "rg" | "sort" | "man" => {
+                let inner = self.scope(one.scope);
+                one.programs().iter().for_each(|run| self.read(run, deep + 1, inner, None));
+            }
             // What `jq` imports, it reads as if it came in with `<`.
             "jq" | "gojq" => one.from.extend(one.modules()),
             // `e date` starts a command, and so does `s/.*/date/e`. With `e` alone, the command comes out of the text.
             "sed" => {
                 let inner = self.scope(one.scope);
                 let (scripts, _) = one.sed();
-                self.lost |= scripts.iter().any(|script| script.builds);
-                scripts.iter().flat_map(|script| &script.runs).for_each(|run| self.read(run, deep + 1, inner, None));
+                // A script that isn't understood can start anything. One with a variable goes on, as `cat "$F"` does.
+                self.lost |= scripts.iter().any(|script| script.builds || script.unsure && !script.varies);
+                scripts.iter().flat_map(|script| &script.runs).for_each(|run| self.read(&plain(run), deep + 1, inner, None));
             }
             "trap" => {
                 (self.again, self.anywhere) = (true, true);

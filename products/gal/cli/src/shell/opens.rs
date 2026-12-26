@@ -102,18 +102,13 @@ impl Single {
         words.chain(more).chain(scripts.into_iter().flat_map(|script| script.reads)).collect()
     }
 
-    /// The files that `jq` can read for `import` and `include`: the module in the folders of `-L`, or here, and in the folder that the line itself names.
+    /// The files that `jq` can read for `import` and `include`: the module here, in the folders of `-L`, and in those that the line itself names.
     pub fn modules(&self) -> Vec<String> {
         let mut folders: Vec<&str> = options(self.rest(1), "Lf", &[]).iter().filter(|(n, _)| *n == "L").map(|(_, folder)| *folder).collect();
-        if folders.is_empty() {
-            folders.push(".");
-        }
+        folders.push(".");
         let mut out = Vec::new();
-        for said in self.words.iter().flat_map(|w| w.split("import ").skip(1).chain(w.split("include ").skip(1))) {
-            // `import "a" as b {search: "c"};`
-            let mut quoted = said.split(';').next().unwrap_or_default().split('"').skip(1).step_by(2);
-            let Some(module) = quoted.next() else { continue };
-            for folder in folders.iter().copied().chain(quoted) {
+        for (module, named) in self.words.iter().flat_map(|w| imports(w)) {
+            for folder in folders.iter().copied().chain(named.iter().map(String::as_str)) {
                 out.extend(["json", "jq"].map(|end| format!("{folder}/{module}.{end}")));
             }
         }
@@ -215,7 +210,8 @@ impl Line {
             let (words, folders) = one.opened();
             match one.speaks_of().filter(|_| goes_on) {
                 Some(how) => line.found.push((n, how)),
-                None if goes_on && (MAKES.contains(&one.head()) || !TEXT.contains(&one.head())) => line.any.extend(one.words.iter().map(String::as_str)),
+                // What a search passes on was judged as it looked for it, without what it leaves out. So its words don't count again.
+                None if goes_on && one.search().is_none() && (MAKES.contains(&one.head()) || !TEXT.contains(&one.head())) => line.any.extend(one.words.iter().map(String::as_str)),
                 None => {}
             }
             if folders { &mut own.any } else { &mut own.files }.extend(words);
@@ -242,7 +238,55 @@ impl Line {
         let file = name(file);
         let stem = file.split('.').next().unwrap_or(file);
         let is = |w: &String| w.split(['=', ':', ',']).any(|w| name(w) == file || w == stem);
-        !file.is_empty() && file != UNKNOWN && self.commands.iter().filter(|one| !std::ptr::eq(*one, made_by)).any(|one| (PROGRAMS.contains(&one.program()) || !one.is_quiet()) && !one.takes_text() && one.words.iter().chain(&one.from).any(is))
+        // `-` isn't a file: it is what comes in or goes out.
+        !file.is_empty() && file != "-" && file != UNKNOWN && self.commands.iter().filter(|one| !std::ptr::eq(*one, made_by)).any(|one| (PROGRAMS.contains(&one.program()) || !one.is_quiet()) && !one.takes_text() && one.words.iter().chain(&one.from).any(is))
+    }
+}
+
+/// The modules that a program of `jq` asks for before it starts, each with the other texts of that line, where its folders stand.
+fn imports(program: &str) -> Vec<(String, Vec<String>)> {
+    let (mut out, mut left) = (Vec::new(), blank(program));
+    while let Some(word) = ["import", "include", "module"].into_iter().find(|word| left.starts_with(word)) {
+        let mut texts = Vec::new();
+        left = blank(&left[word.len()..]);
+        while !left.is_empty() && !left.starts_with(';') {
+            left = blank(match quoted(left) {
+                Some((text, rest)) => {
+                    texts.push(text);
+                    rest
+                }
+                None => &left[left.chars().next().map_or(0, char::len_utf8)..],
+            });
+        }
+        left = blank(left.get(1..).unwrap_or_default());
+        if word != "module" && !texts.is_empty() {
+            out.push((texts.remove(0), texts));
+        }
+    }
+    out
+}
+
+/// The text in quotes at the start of `text`, written as in JSON, and what follows it.
+fn quoted(text: &str) -> Option<(String, &str)> {
+    let mut signs = text.strip_prefix('"')?.char_indices();
+    while let Some((at, c)) = signs.next() {
+        match c {
+            '\\' => drop(signs.next()),
+            '"' => return Some((serde_json::from_str(&text[..at + 2]).ok()?, &text[at + 2..])),
+            _ => {}
+        }
+    }
+    None
+}
+
+/// `text` without the blanks and comments at its start.
+fn blank(mut text: &str) -> &str {
+    loop {
+        text = text.trim_start();
+        match text.strip_prefix('#') {
+            Some(comment) => text = comment.split_once('\n').map_or("", |(_, rest)| rest),
+            None => return text,
+        }
     }
 }
 
