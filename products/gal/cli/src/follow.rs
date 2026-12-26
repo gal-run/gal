@@ -387,7 +387,7 @@ impl<'a> Moment<'a> {
         let session: String = call["session_id"].as_str().unwrap_or("none").chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
         let looks_back = items.iter().any(Item::looks_back);
         let log = looks_back.then(|| histories().map(|f| f.join(format!("{session}{whose}.gal"))).ok_or("there is no home folder for the list of what happened")).transpose()?;
-        let start = form::go_on(items, &items.iter().map(Item::at_start).collect::<Vec<_>>(), before);
+        let start = self.heard(&items.iter().map(Item::at_start).collect::<Vec<_>>(), before);
         (self.states, self.log, self.session) = (start, log, format!("{session}{whose}"));
         self.catch_up(text)?;
         // Before the first action. If nothing can be written there, all files count as new at the end.

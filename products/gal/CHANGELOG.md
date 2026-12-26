@@ -6,6 +6,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Added
 
+- **`gal export` gives a session to another agent in one file.** It writes this project's rules with what happened in the last session here, or in the one you name. As `.agents/rules.gal` elsewhere, the rules there know what was read, run and asked.
 - **A line can come with the request that it is about.** `just = { effect = "prompt", result = "(?i)release" }` gives the model its text before it answers a request about releases, and a control can hold from such a request on. Claude Code, Codex and Gemini CLI tell `gal` what you ask for; `gal` keeps the words only when a rule reads them ([how](docs/format.md#told-with-your-request)).
 - **What you refused becomes a rule.** `gal suggest --usual` now starts with the commands and tools that you said no to in Claude Code and Codex within the last 30 days, each as a rule that asks first: `git push origin main` becomes `ask run git push*`. It asks no model, and your rules file never holds the command itself ([how](docs/suggest.md#ready-rules)).
 - **`gal numbers` checks the numbers in your texts against their sources.** A number names the file and field that it comes from in a comment right after it, and each one that differs is named with its line ([how](docs/numbers.md)). `gal suggest --usual` offers it as a check at the end of the work, so that no agent finishes while they differ.

@@ -11,6 +11,7 @@ const USAGE: &str = "gal: what you wrote for your coding agents. Does it arrive?
   gal check         check a change against your rules, before it is merged
   gal numbers       check the numbers in your texts against their sources
   gal time          see where the time of your agents went
+  gal export        give a session to another agent, in one file
   gal ask           ask for one thing, and send only what it needs
   gal remember      note something for everyone in your group
   gal send          show your team what arrives, what holds and who decided
@@ -32,6 +33,7 @@ fn main() {
         Some("check") => gal_cli::check::run(rest),
         Some("numbers") => gal_cli::numbers::run(rest),
         Some("time") => gal_cli::time::run(rest),
+        Some("export") => gal_cli::export::run(rest),
         Some("ask") => gal_cli::ask::run(rest),
         Some("remember") => gal_cli::memory::run(rest),
         Some("send") => gal_cli::send::run(rest),

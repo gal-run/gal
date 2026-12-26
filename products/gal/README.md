@@ -28,6 +28,7 @@ Does it arrive?                   Claude Code    Codex
 | `gal check` | checks a change against your rules [before it is merged](docs/check.md) |
 | `gal numbers` | checks [the numbers in your texts against their sources](docs/numbers.md) |
 | `gal time` | shows [where the time of your agents went, and their tokens](docs/time.md) |
+| `gal export` | writes your rules and what happened in a session into [one file](docs/format.md#what-happened), for another agent or computer |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal remember` | notes something for [everyone in your group](docs/remember.md), and for nobody else |
 | `gal send` | shows your team what arrives, what holds and who decided, in the web app |

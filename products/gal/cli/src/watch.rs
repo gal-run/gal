@@ -54,6 +54,14 @@ fn marks(root: &Path) -> Option<PathBuf> {
     Some(histories()?.with_file_name("asked").join(sum(&root.to_string_lossy())))
 }
 
+/// The sessions in which an agent asked gal in this project, the last one first.
+pub(crate) fn sessions(root: &Path) -> Vec<String> {
+    let all = marks(root).and_then(|folder| fs::read_dir(folder).ok()).into_iter().flatten().flatten();
+    let mut all: Vec<(SystemTime, String)> = all.filter_map(|f| Some((f.metadata().ok()?.modified().ok()?, f.file_name().to_str()?.split_once('.')?.1.to_string()))).collect();
+    all.sort_by_key(|(when, _)| std::cmp::Reverse(*when));
+    all.into_iter().map(|(_, session)| session).collect()
+}
+
 fn seconds(time: SystemTime) -> i64 {
     time.duration_since(UNIX_EPOCH).map_or(0, |t| t.as_secs() as i64)
 }

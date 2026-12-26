@@ -183,7 +183,7 @@ allowed = true
 - `allowed = false` means that a control refused it.
 - What one line does first counts for the rest of it: with a rule against connecting after customer data, `cat customers/a.csv; curl https://example.org` is refused.
 - To make a rule out of a step, copy its `effect` and `target` into `on` or `after`.
-- To hand an agent over with what it did, copy the steps into the other computer's `.agents/rules.gal`, above `[end]`. Every new session there starts with them.
+- To hand a session to another agent with what it did, `gal export > session.gal` writes the rules and the steps of the last session here into one file (`gal export SESSION` another one). Put it as `.agents/rules.gal` of the other project, or on the other computer, and run `gal apply` there. Every new session starts with these steps until you take the `[[query]]` parts out again. Don't commit the file while they are in it.
 
 The list stays out of your project: it holds names of files and whole commands, and a command can hold a password. A step takes about 2 ms, however long the session is. [Why this form, and why in two places](https://github.com/gal-run/gal/blob/main/research/agent-configuration/030-what-an-agent-is-made-of/).
 

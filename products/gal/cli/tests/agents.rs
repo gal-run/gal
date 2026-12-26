@@ -654,6 +654,21 @@ fn a_text_comes_with_the_request_that_is_about_it() {
     }
 }
 
+/// What happened in the session of one agent goes to another one, on another project, with the file that `gal export` writes.
+#[test]
+#[ignore = "starts Claude Code and Codex"]
+fn a_session_goes_from_one_agent_to_another() {
+    let rules = "[[control]]\nafter = { effect = \"read\", target = \"test/*\" }\non = { effect = \"run\", target = \"echo publish*\" }\ndecide = \"deny\"\n\n[end]\n";
+    let (_kept, one) = project(rules);
+    work(&one, "claude", &[Step::Open("test/a.py"), Step::Done]);
+    let file = command(&one, "gal").arg("export").output().unwrap();
+    assert!(file.status.success(), "{}", String::from_utf8_lossy(&file.stderr));
+    // The other project has its own home folder, so only the file tells it what happened.
+    let (_also, two) = project(std::str::from_utf8(&file.stdout).unwrap());
+    let got = results(work(&two, "codex", &[Step::Run("echo publish-1"), Step::Done]).last().unwrap());
+    assert!(got[0].contains("deny run echo publish*, after read test"), "{}", got[0]);
+}
+
 /// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.
 fn rules_count() -> bool {
     let files = ["/etc/claude-code/managed-settings.json", "/Library/Application Support/ClaudeCode/managed-settings.json"];

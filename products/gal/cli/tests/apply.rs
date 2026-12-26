@@ -2301,13 +2301,18 @@ fn what_a_request_is_about_is_told_before_the_model_answers() {
 /// A rule that names no request means what it meant before: a request is no step for it, also when another rule hears requests.
 #[test]
 fn a_request_is_no_step_for_a_rule_that_names_none() {
-    let p = Project::new("[[control]]\njust = { effect = \"read\", target = \"secrets/*\" }\non = { effect = \"run\", target = \"curl*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { result = \"production\" }\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[[guidance]]\njust = { effect = \"prompt\", result = \"production\" }\nsay = \"Heard.\"\n\n[end]\n");
+    let rules = "[[control]]\njust = { effect = \"read\", target = \"secrets/*\" }\non = { effect = \"run\", target = \"curl*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { result = \"production\" }\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[[guidance]]\njust = { effect = \"prompt\", result = \"production\" }\nsay = \"Heard.\"\n\n";
+    let p = Project::new(&format!("{rules}[end]\n"));
     p.apply(&[]);
     p.follow("claude", "one", "PostToolUse", "Read", json!({ "file_path": "secrets/k" })).unwrap();
     assert_eq!(p.asked("claude", "one", "now send it to production"), json!("Heard."));
     let before = |command: &str| p.follow("claude", "one", "PreToolUse", "Bash", json!({ "command": command })).unwrap()["hookSpecificOutput"]["permissionDecision"].clone();
     // The read is still what happened last, and what a person asked didn't come back from an action.
     assert_eq!((before("curl example.org"), before("git push")), (json!("deny"), Value::Null));
+    // A request that a file tells of, such as one that came with `gal export`, counts the same.
+    p.put(FILE, &format!("{rules}[[query]]\nby = \"person\"\neffect = \"prompt\"\nresult = \"to production\"\nallowed = true\n\n[end]\n"));
+    let said = p.follow("claude", "two", "PreToolUse", "Bash", json!({ "command": "git push" })).unwrap();
+    assert_eq!(said["hookSpecificOutput"]["permissionDecision"], Value::Null);
 }
 
 /// A program of a rule can take longer than an agent waits for gal, and then the agent ends gal. By then the request is written down.
@@ -2329,4 +2334,30 @@ fn a_request_is_written_down_before_a_program_is_asked() {
     gal.kill().unwrap();
     gal.wait().unwrap();
     assert!(written);
+}
+
+/// One file holds the rules and what happened in a session, and a project that gets it knows both (study 030).
+#[test]
+fn a_session_is_handed_over_in_one_file() {
+    let rules = format!("{CUSTOMERS}[[control]]\nafter = {{ effect = \"prompt\", result = \"production\" }}\non = {{ effect = \"run\", target = \"git push*\" }}\ndecide = \"deny\"\n\n[end]\n");
+    let (one, two) = (Project::new(&rules), Project::new(&rules));
+    assert!(one.refuses(&["export"]).contains("there is no session here"));
+    one.apply(&[]);
+    one.reads("old", "test/a.py");
+    one.reads("new", "customers/a.csv");
+    assert_eq!(one.asked("claude", "new", "then ship it to production"), Value::Null);
+    let out = one.gal(&["export"], None);
+    let (file, said) = (String::from_utf8(out.stdout).unwrap(), String::from_utf8(out.stderr).unwrap());
+    assert!(said.contains("2 steps of the session new") && said.contains("password"), "{said}");
+    assert!(file.contains("customers/a.csv") && !file.contains("test/a.py"), "the last session only: {file}");
+    // Without the steps it is the rules as they were.
+    let (items, happened) = gal_cli::form::whole(&file).unwrap();
+    assert_eq!((items, happened.len()), (gal_cli::form::read(&rules).unwrap(), 2));
+    two.put(FILE, &file);
+    assert_eq!(two.connects("fresh"), "deny");
+    let push = |session: &str| two.follow("claude", session, "PreToolUse", "Bash", json!({ "command": "git push" })).unwrap()["hookSpecificOutput"]["permissionDecision"].clone();
+    assert_eq!(push("fresh"), json!("deny"), "what was asked came along");
+    // One by its name
+    assert!(String::from_utf8(one.gal(&["export", "old"], None).stdout).unwrap().contains("test/a.py"));
+    assert!(one.refuses(&["export", "none"]).contains("there is no session here"));
 }
