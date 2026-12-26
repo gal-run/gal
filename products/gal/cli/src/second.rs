@@ -30,9 +30,9 @@ pub fn installed(works: Agent) -> Option<Agent> {
     both.into_iter().find(|a| folders.iter().any(|f| f.join(a.word()).is_file()))
 }
 
-/// A name for a question, which nobody can find another question for.
-pub fn name(question: &str) -> String {
-    ring::digest::digest(&ring::digest::SHA256, question.as_bytes()).as_ref().iter().map(|b| format!("{b:02x}")).collect()
+/// A name for a question or a file, which nobody can find another one for.
+pub fn name(of: impl AsRef<[u8]>) -> String {
+    ring::digest::digest(&ring::digest::SHA256, of.as_ref()).as_ref().iter().map(|b| format!("{b:02x}")).collect()
 }
 
 /// The answer, and what it cost in dollars if the agent says so.

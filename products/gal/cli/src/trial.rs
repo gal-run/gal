@@ -23,6 +23,7 @@ use crate::form::{self, applies, names_a_program, Decision, Event, Item, FINISH}
 use crate::managed;
 use crate::record::{sum, Record, RECORD};
 use crate::report::{self, Answer, Cell, Row};
+use crate::second;
 use crate::standin::{self, results, Step};
 use crate::table;
 use regex_syntax::hir::{Class, Hir, HirKind};
@@ -131,12 +132,13 @@ fn cases(root: &Path, name: &str, item: &Item) -> Result<Cases, String> {
     if !item.when.is_empty() {
         return Err("it looks at what happened before, and an example holds only files".into());
     }
-    if !root.join(&program).is_file() {
+    let file = root.join(&program);
+    if !real(&file).starts_with(root) || !file.is_file() {
         return Err(format!("{program} isn't a program in this project"));
     }
     let case = |folder: &str| {
         let mut files = files_below(root, folder)?;
-        files.push((root.join(&program), program.clone()));
+        files.push((file.clone(), program.clone()));
         Ok::<_, String>(files)
     };
     Ok([case(&refused)?, case(&allowed)?])
@@ -188,14 +190,16 @@ fn on_examples(refused_the_bad: bool, refused_the_good: bool) -> Cell {
 
 /// What a try is of: the rules, and the program and cases that a rule is tried on. So a try is old once one of these changes.
 pub(crate) fn sum_of(root: &Path, text: &str) -> String {
-    let mut all = text.to_string();
+    let mut files = String::new();
     for item in form::read(text).unwrap_or_default() {
         let Some(Ok(cases)) = checker(&item).map(|name| cases(root, name, &item)) else { continue };
         for (from, place) in cases.iter().flatten() {
-            all += &format!("\0{place}\0{}", String::from_utf8_lossy(&fs::read(from).unwrap_or_default()));
+            files += &format!("\0{place}\0{}", fs::read(from).map_or_else(|_| "unread".into(), second::name));
         }
     }
-    sum(&all)
+    // Rules without such a check are known by their words alone, as before. With one, the sum is a strong one, so that nobody who writes a check can make a changed
+    // one look like the one that was tried.
+    if files.is_empty() { sum(text) } else { second::name(format!("{text}{files}")) }
 }
 
 /// One action that is like a pattern and does no harm.
@@ -961,10 +965,11 @@ fn tries(folder: &Path, asked: &[Agent], programs: bool) -> Result<(String, i32)
     if agents.is_empty() {
         return Err("no agent that has these rules is on this computer. Run gal apply first".into());
     }
+    // Taken before the try, so that a check or a case that changes during it counts as not tried.
+    let of = sum_of(&root, &text);
     let seen = broken(&root, &Whose::Project, &items, &agents, programs);
     if let Some(file) = note(&root) {
         // What was found in another agent stays, as long as the rules are the same.
-        let of = sum_of(&root, &text);
         let before = remembered(&file).filter(|t| t.of == of).map(|t| t.agents).unwrap_or_default();
         let all = json!({"of": of, "agents": before.iter().chain(&seen.agents).collect::<BTreeMap<_, _>>()});
         let _ = put(&file, &all.to_string());
@@ -1133,6 +1138,12 @@ mod tests {
             put(&root.join(follow::PROGRAMS).join(path), "another\n").unwrap();
             assert_ne!(sum_of(&root, DECIDED), before, "{path}");
         }
+        // Two files that differ only in bytes that aren't text are two files.
+        let case = root.join(follow::PROGRAMS).join("claims.examples/refused/a/claim.txt");
+        fs::write(&case, [0xff]).unwrap();
+        let before = sum_of(&root, DECIDED);
+        fs::write(&case, [0xfe]).unwrap();
+        assert_ne!(sum_of(&root, DECIDED), before);
         // Rules without a program are known by their words alone, as before.
         assert_eq!(sum_of(&root, "[end]\n"), sum("[end]\n"));
     }
@@ -1152,6 +1163,12 @@ mod tests {
             std::os::unix::fs::symlink("/etc/hostname", case.join("link")).unwrap();
             assert!(why().contains("isn't a file"), "{}", why());
             fs::remove_file(case.join("link")).unwrap();
+            let program = root.join(follow::PROGRAMS).join("claims");
+            fs::remove_file(&program).unwrap();
+            std::os::unix::fs::symlink("/bin/sh", &program).unwrap();
+            assert!(why().contains("isn't a program in this project"), "{}", why());
+            fs::remove_file(&program).unwrap();
+            put(&program, "#!/bin/sh\necho allow\n").unwrap();
         }
         fs::remove_dir_all(root.join(follow::PROGRAMS).join("claims.examples/allowed")).unwrap();
         assert!(why().contains("claims.examples/allowed"), "{}", why());

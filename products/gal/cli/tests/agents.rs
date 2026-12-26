@@ -610,6 +610,11 @@ fn a_program_that_decides_is_tried_on_its_two_cases() {
         let said = gal(&root, &["try", "--programs", "--for", first]).1;
         assert!(said.contains("it refuses the case that it has to let through as well"), "{said}");
     }
+    // The record is of what was there before the try. So a case that changes while it is tried leaves a try that counts as old.
+    check(&format!("#!/bin/sh\necho later >> '{}'\necho allow\n", programs.join("claims.examples/allowed/claim.txt").display()));
+    gal(&root, &["try", "--programs", "--for", first]);
+    let said = gal(&root, &["scan"]).1;
+    assert!(said.contains("The rules have changed since the last try"), "{said}");
 }
 
 /// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.
