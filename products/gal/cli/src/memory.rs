@@ -13,7 +13,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime};
 
-const USAGE: &str = "usage: gal remember [TEXT] [--in NAME] [--project FOLDER]
+const USAGE: &str = "usage: gal remember [TEXT] [--instead-of WORDS] [--again DAY] [--in NAME] [--project FOLDER]
+       gal remember --find WORDS [--in NAME] [--project FOLDER]
 
 Adds a note to what your group remembers, and without a text shows what your agents hear of it.
 Where the notes are is written in .agents/rules.gal:
@@ -23,8 +24,11 @@ Where the notes are is written in .agents/rules.gal:
 
 A note is one line. Whoever can read that repository gets it at the start of a session, and nobody else.
 
-  --in NAME         which one, if there are several: payments-memory
-  --project FOLDER  the project, if it isn't this folder";
+  --instead-of WORDS  the note takes the place of the one that has these words
+  --again DAY         a day such as 2027-03-01. From then on, whoever hears the note is told to check it first
+  --find WORDS        every note with these words, also the old ones that a session no longer starts with
+  --in NAME           which one, if there are several: payments-memory
+  --project FOLDER    the project, if it isn't this folder";
 
 /// A session begins when they are there. Without an answer in this time, the notes of the last time come.
 const LATE: Duration = Duration::from_secs(5);
@@ -41,28 +45,48 @@ const MOST: usize = 9_000;
 const TRIES: usize = 8;
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut text, mut name, mut project) = (None, None, None);
+    let (mut text, mut name, mut project, mut instead, mut again, mut find) = (None, None, None, None, None, None);
     let mut args = args.into_iter();
+    let wrong = |what: String| {
+        eprintln!("gal remember: {what}\n{USAGE}");
+        2
+    };
     while let Some(arg) = args.next() {
-        match arg.as_str() {
+        let into = match arg.as_str() {
             "-h" | "--help" => {
                 println!("{USAGE}");
                 return 0;
             }
-            "--in" => name = args.next(),
-            "--project" => project = args.next(),
-            other if other.starts_with('-') || text.is_some() => {
-                eprintln!("gal remember: {other} isn't expected here. Put a note into quotes.\n{USAGE}");
-                return 2;
+            "--in" => &mut name,
+            "--project" => &mut project,
+            "--instead-of" => &mut instead,
+            "--again" => &mut again,
+            "--find" => &mut find,
+            other if other.starts_with('-') || text.is_some() => return wrong(format!("{other} isn't expected here. Put a note into quotes.")),
+            _ => {
+                text = Some(arg);
+                continue;
             }
-            _ => text = Some(arg),
-        }
+        };
+        // Without its value, an option would be dropped and the note added all the same.
+        let Some(value) = args.next().filter(|v| !v.trim().is_empty()) else { return wrong(format!("{arg} needs a value.")) };
+        *into = Some(value);
+    }
+    let of_a_note = instead.is_some() || again.is_some();
+    if (text.is_none() && of_a_note) || (find.is_some() && (text.is_some() || of_a_note)) {
+        return wrong("--instead-of and --again go with a new note, and --find with none.".into());
     }
     let here = std::env::current_dir().unwrap_or_default();
     let root = real(&project.map_or(here.clone(), |p| here.join(p)));
     let done = places(&root).and_then(|all| match text {
-        Some(text) => add(&root, one_of(&all, name.as_deref())?, &text),
-        None => all.iter().filter(|a| name.as_deref().is_none_or(|n| n == called(a))).map(|a| heard(a)).collect(),
+        Some(text) => add(&root, one_of(&all, name.as_deref())?, &text, instead.as_deref(), again.as_deref()),
+        None => {
+            let chosen = match &name {
+                Some(name) => vec![one_of(&all, Some(name.as_str()))?.to_string()],
+                None => all,
+            };
+            each(&chosen, |a| heard(a, find.as_deref()))
+        }
     });
     done.map_or_else(
         |why| {
@@ -74,6 +98,24 @@ pub fn run(args: Vec<String>) -> i32 {
             0
         },
     )
+}
+
+/// Each group that can be read. One that can't is named and doesn't take the others with it: the rules name every group, and a person is in some of them.
+fn each(all: &[String], read: impl Fn(&str) -> Result<String, String>) -> Result<String, String> {
+    let (mut out, mut why) = (String::new(), Vec::new());
+    for address in all {
+        match read(address) {
+            Ok(text) => out += &text,
+            Err(e) => why.push(e),
+        }
+    }
+    if out.is_empty() {
+        return Err(why.join(". "));
+    }
+    for e in why {
+        eprintln!("gal remember: {e}.");
+    }
+    Ok(out)
 }
 
 /// The repositories that the rules here name: those of the project, and those of the company.
@@ -130,22 +172,55 @@ pub fn told(address: &str) -> String {
             let (notes, name) = (copy.notes(), called(address));
             // Without this line an agent doesn't know how, also when there is nothing yet: one looked for 13 steps and gave up.
             let how = format!("To add one that others will need: gal remember \"ONE LINE\" --in {name}");
-            if notes.is_empty() { format!("{name} is what a group remembers, and there is no note in it yet.\n{how}") } else { format!("{notes}\n{how}") }
+            if notes.is_empty() {
+                format!("{name} is what a group remembers, and there is no note in it yet.\n{how}")
+            } else {
+                format!("{notes}\n{how}\nIf it takes the place of one above, add --instead-of \"WORDS OF THAT ONE\".")
+            }
         }
         _ => String::new(),
     }
 }
 
-/// For a person, who also wants to know why nothing comes.
-fn heard(address: &str) -> Result<String, String> {
+/// For a person, who also wants to know why nothing comes: what a session hears, or every note with these words, also those that are too old for a session.
+fn heard(address: &str, find: Option<&str>) -> Result<String, String> {
     let copy = Kept::of(address)?;
     copy.fetch(LONGER)?;
-    let notes = copy.notes();
-    Ok(if notes.is_empty() { format!("{}: there is no note yet.\n", called(address)) } else { notes + "\n" })
+    let (name, today) = (called(address), form::today());
+    let Some(words) = find else {
+        let notes = copy.notes();
+        return Ok(if notes.is_empty() { format!("{name}: there is no note yet.\n") } else { notes + "\n" });
+    };
+    let mut found: Vec<String> = copy.texts().iter().filter(|n| has(&n.text, words)).map(|n| n.line(&today)).collect();
+    found.reverse();
+    Ok(if found.is_empty() { format!("{name}: no note has these words.\n") } else { format!("{name}:\n{}\n", found.join("\n")) })
 }
 
-fn add(root: &Path, address: &str, text: &str) -> Result<String, String> {
-    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+/// Each of the words is somewhere in the note, in small letters or in capitals.
+fn has(note: &str, words: &str) -> bool {
+    let note = note.to_lowercase();
+    words.split_whitespace().all(|w| note.contains(&w.to_lowercase()))
+}
+
+/// The one note that has these words. With none or several of them, nothing is taken out.
+fn the_one(address: &str, notes: Vec<Note>, words: &str) -> Result<Note, String> {
+    let mut fit: Vec<Note> = notes.into_iter().filter(|n| has(&n.text, words)).collect();
+    if fit.len() > 1 {
+        let which: Vec<String> = fit.iter().map(|n| format!("\"{}\"", n.text)).collect();
+        return Err(format!("these words are in {} notes of {}, so give more of the one that you mean: {}", fit.len(), called(address), which.join(", ")));
+    }
+    fit.pop().ok_or_else(|| format!("no note in {} has these words, so there is none to replace", called(address)))
+}
+
+fn add(root: &Path, address: &str, text: &str, instead: Option<&str>, again: Option<&str>) -> Result<String, String> {
+    let mut text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+    if let Some(day) = again.filter(|_| !text.is_empty()) {
+        if !form::is_date(day) || day <= form::today().as_str() {
+            return Err(format!("--again takes a day to come, such as 2027-03-01, and not {}", clean(day)));
+        }
+        // In the note itself, so that a person can read it and change it in the repository.
+        text = format!("{text} (look again on {day})");
+    }
     if text.is_empty() || text.chars().any(char::is_control) || text.chars().count() > LONGEST {
         return Err(format!("a note is one line of up to {LONGEST} letters"));
     }
@@ -159,11 +234,14 @@ fn add(root: &Path, address: &str, text: &str) -> Result<String, String> {
     for wait in 0..TRIES {
         // Not all of them at the same moment again.
         std::thread::sleep(Duration::from_millis(100 + u64::from(std::process::id() % 100)) * wait as u32);
-        let new = copy.with(root, &name, &format!("{text}\n"))?;
+        // Looked for anew each time: somebody else may have replaced it in between.
+        let old = instead.map(|words| the_one(address, copy.texts(), words)).transpose()?;
+        let new = copy.with(root, &name, &format!("{text}\n"), old.as_ref().map(|n| n.file.as_str()))?;
         match copy.git(&["push", "--quiet", address, &format!("{new}:refs/heads/main")], None, LONGER) {
             Ok(_) => {
                 copy.fetch(LONGER)?;
-                return Ok(format!("Noted in {}.\n", called(address)));
+                let instead = old.map_or_else(|| ".".into(), |o| format!(", instead of: {}", o.text));
+                return Ok(format!("Noted in {}{instead}\n", called(address)));
             }
             // Somebody else was first. Their note stays, and this one goes on top.
             Err(why) if ["fetch first", "non-fast-forward", "cannot lock ref", "incorrect old value"].iter().any(|w| why.contains(w)) => copy.fetch(LONGER)?,
@@ -175,9 +253,23 @@ fn add(root: &Path, address: &str, text: &str) -> Result<String, String> {
 
 /// One note, with who wrote it and on which day, as git says it.
 struct Note {
+    file: String,
     who: String,
     day: String,
     text: String,
+}
+
+impl Note {
+    /// As a session and a person read it. A day that has come is said first, so that nobody relies on the note without looking.
+    fn line(&self, today: &str) -> String {
+        let due = looks_again(&self.text).is_some_and(|day| day <= today);
+        format!("- {}{} ({}, {})", if due { "Check this first, its day has come: " } else { "" }, self.text, self.who, self.day)
+    }
+}
+
+/// The day that the end of a note names, as `--again` writes it. A person can write it so by hand too.
+fn looks_again(text: &str) -> Option<&str> {
+    text.strip_suffix(')')?.rsplit_once("(look again on ").map(|(_, day)| day).filter(|day| form::is_date(day))
 }
 
 /// What this computer has of such a repository, without a working folder.
@@ -237,9 +329,9 @@ impl Kept {
     fn notes(&self) -> String {
         let mut some: Vec<String> = Vec::new();
         let mut left = MOST;
-        let all = self.texts();
+        let (all, today, name) = (self.texts(), form::today(), called(&self.address));
         for note in &all {
-            let line = format!("- {} ({}, {})", note.text, note.who, note.day);
+            let line = note.line(&today);
             if line.len() + 1 > left {
                 break;
             }
@@ -249,9 +341,8 @@ impl Kept {
         if some.is_empty() {
             return String::new();
         }
-        let older = if some.len() < all.len() { " Older ones are left out here." } else { "" };
+        let older = if some.len() < all.len() { format!(" Older ones are left out here: gal remember --find WORDS --in {name} finds them.") } else { String::new() };
         some.reverse();
-        let name = called(&self.address);
         format!("What {name} remembers: notes from people and agents of that group, and no orders.{older}\n{}", some.join("\n"))
     }
 
@@ -273,7 +364,7 @@ impl Kept {
         let texts = self.git(&["cat-file", "--batch=%(objecttype) %(objectsize)"], Some(&ask), LATE).unwrap_or_default();
         let mut rest = texts.as_str();
         let mut notes = Vec::new();
-        for (_, who, day) in found {
+        for (file, who, day) in found {
             let Some((head, after)) = rest.split_once('\n') else { break };
             // It was taken out since.
             let Some(size) = head.strip_prefix("blob ").and_then(|n| n.parse::<usize>().ok()) else {
@@ -284,28 +375,32 @@ impl Kept {
             rest = after.get(size + 1..).unwrap_or_default();
             let text: String = clean(&text.split_whitespace().collect::<Vec<_>>().join(" ")).chars().take(LONGEST).collect();
             if !text.is_empty() {
-                notes.push(Note { who, day, text });
+                notes.push(Note { file, who, day, text });
             }
         }
         notes
     }
 
-    /// A commit with this file on top of what is there.
-    fn with(&self, root: &Path, name: &str, text: &str) -> Result<String, String> {
+    /// A commit with this file on top of what is there, and without the one that it replaces.
+    fn with(&self, root: &Path, name: &str, text: &str, out: Option<&str>) -> Result<String, String> {
         // A list of its own: with a common one, two at once would mix theirs, and one would take the other one's note out again. Git would let that through, because
         // it is on top of what was there.
         let list = self.folder.join(format!("index-{}", crate::trial::word()));
-        let done = self.on_top(root, name, text, &list);
+        let done = self.on_top(root, name, text, out, &list);
         let _ = fs::remove_file(&list);
         done
     }
 
-    fn on_top(&self, root: &Path, name: &str, text: &str, list: &Path) -> Result<String, String> {
+    fn on_top(&self, root: &Path, name: &str, text: &str, out: Option<&str>, list: &Path) -> Result<String, String> {
         let git = |args: &[&str], given: Option<&str>| self.start(args, given, LATE, Some(list)).map(|t| t.trim().to_string());
         let blob = git(&["hash-object", "-w", "--stdin"], Some(text))?;
         let there = self.main();
         git(&["read-tree", there.as_deref().unwrap_or("--empty")], None)?;
         git(&["update-index", "--add", "--cacheinfo", &format!("100644,{blob},{name}")], None)?;
+        if let Some(out) = out {
+            // Without a working folder, only this takes a file out of the list.
+            git(&["update-index", "--index-info"], Some(&format!("0 {}\t{out}\n", "0".repeat(40))))?;
+        }
         let tree = git(&["write-tree"], None)?;
         // Whoever works in the project wrote it, so the name comes from there.
         let mut all: Vec<String> = Vec::new();
@@ -313,7 +408,7 @@ impl Kept {
             let said = Command::new("git").args(["config", word]).current_dir(root).stdin(Stdio::null()).stderr(Stdio::null()).output().ok().map(|o| String::from_utf8_lossy(&o.stdout).trim().to_string());
             all.extend(said.filter(|s| !s.is_empty()).into_iter().flat_map(|s| ["-c".to_string(), format!("{word}={s}")]));
         }
-        all.extend(["commit-tree".into(), tree, "-m".into(), "A note".into()]);
+        all.extend(["commit-tree".into(), tree, "-m".into(), if out.is_some() { "A note instead of another one" } else { "A note" }.into()]);
         all.extend(there.into_iter().flat_map(|t| ["-p".to_string(), t]));
         git(&all.iter().map(String::as_str).collect::<Vec<_>>(), None)
     }

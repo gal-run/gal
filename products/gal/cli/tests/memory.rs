@@ -72,8 +72,17 @@ impl Firm {
 
     /// What an agent of this person hears when a session starts.
     fn hears(&self, who: &str) -> String {
+        self.hears_on(who, "")
+    }
+
+    /// The same on a day of our choosing.
+    fn hears_on(&self, who: &str, day: &str) -> String {
         let call = json!({ "hook_event_name": "SessionStart", "session_id": "one", "cwd": self.at("shop") });
-        let mut child = self.command(who, &["follow", "claude"]).stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
+        let mut to = self.command(who, &["follow", "claude"]);
+        if !day.is_empty() {
+            to.env("GAL_TEST_TODAY", day);
+        }
+        let mut child = to.stdin(Stdio::piped()).stdout(Stdio::piped()).spawn().unwrap();
         child.stdin.take().unwrap().write_all(call.to_string().as_bytes()).unwrap();
         let said: Value = serde_json::from_slice(&child.wait_with_output().unwrap().stdout).unwrap();
         said["hookSpecificOutput"]["additionalContext"].as_str().unwrap_or_default().to_string()
@@ -85,6 +94,20 @@ impl Firm {
             let file = fs::File::options().write(true).open(one.unwrap().path().join("fetched"));
             let _ = file.map(|f| f.set_modified(SystemTime::now() - ago).unwrap());
         }
+    }
+
+    /// A hundred notes as somebody wrote them by hand: more than a session starts with.
+    fn many(&self) {
+        self.git(&["clone", "-q", "everyone.git", "copy"]);
+        fs::create_dir_all(self.at("copy/notes")).unwrap();
+        for n in 100..200 {
+            fs::write(self.at(&format!("copy/notes/{n}.md")), format!("Number {n} {}\n", "\u{fc}".repeat(80))).unwrap();
+        }
+        let copy = self.at("copy");
+        let copy = copy.to_str().unwrap();
+        self.git(&["-C", copy, "add", "-A"]);
+        self.git(&["-C", copy, "commit", "-qm", "all"]);
+        self.git(&["-C", copy, "push", "-q", "origin", "HEAD:main"]);
     }
 
     fn remember(&self, who: &str, scope: &str, text: &str) {
@@ -222,20 +245,79 @@ fn a_note_is_one_short_line_for_one_group() {
 #[test]
 fn a_session_starts_with_the_newest_notes_that_fit() {
     let it = Firm::new();
-    it.git(&["clone", "-q", "everyone.git", "copy"]);
-    fs::create_dir_all(it.at("copy/notes")).unwrap();
-    for n in 100..200 {
-        fs::write(it.at(&format!("copy/notes/{n}.md")), format!("Number {n} {}\n", "\u{fc}".repeat(80))).unwrap();
-    }
-    let copy = it.at("copy");
-    let copy = copy.to_str().unwrap();
-    it.git(&["-C", copy, "add", "-A"]);
-    it.git(&["-C", copy, "commit", "-qm", "all"]);
-    it.git(&["-C", copy, "push", "-q", "origin", "HEAD:main"]);
+    it.many();
     let heard = it.hears("Ana");
-    assert!(heard.len() < 10_000 && heard.contains("Number 199 ") && !heard.contains("Number 100 ") && heard.contains("Older ones are left out here."), "{heard}");
+    let how = "Older ones are left out here: gal remember --find WORDS --in everyone-memory finds them.";
+    assert!(heard.len() < 10_000 && heard.contains("Number 199 ") && !heard.contains("Number 100 ") && heard.contains(how), "{heard}");
     let (one, next) = (heard.find("Number 198 ").unwrap(), heard.find("Number 199 ").unwrap());
     assert!(one < next, "the oldest first, as somebody would read them");
+}
+
+#[test]
+fn a_search_finds_the_old_notes_too() {
+    let it = Firm::new();
+    it.many();
+    // In capitals or not, and every word has to be there.
+    let (code, said) = it.gal("Ana", &["remember", "--find", "NUMBER  100", "--in", "everyone-memory"]);
+    assert!(code == 0 && said.starts_with("everyone-memory:\n- Number 100 ") && said.lines().count() == 2, "{said}");
+    assert_eq!(it.gal("Ana", &["remember", "--find", "number zebra", "--in", "everyone-memory"]), (0, "everyone-memory: no note has these words.\n".into()));
+    // Without --in, each group that this person can read, and the others are named.
+    let (code, said) = it.gal("Ana", &["remember", "--find", "number 150"]);
+    assert!(code == 0 && said.starts_with("everyone-memory:\n- Number 150 ") && said.contains("payments-memory: no note has these words.\n"), "{said}");
+    assert!(said.contains("gal remember: web-memory can't be read or written: "), "{said}");
+    let (code, said) = it.gal("Ben", &["remember"]);
+    assert!(code == 0 && said.contains("- Number 199 ") && said.contains("web-memory: there is no note yet.\n") && said.contains("gal remember: payments-memory can't be read or written: "), "{said}");
+    assert_eq!(it.gal("Ana", &["remember", "--find", " "]).0, 2);
+    let (code, said) = it.gal("Ana", &["remember", "--find", "x", "--in", "sales-memory"]);
+    assert!(code == 1 && said.contains("there is no sales-memory here"), "{said}");
+}
+
+#[test]
+fn a_newer_note_takes_the_place_of_an_older_one() {
+    let it = Firm::new();
+    it.remember("Ana", "everyone", "The bank's API is down, refunds go by hand.");
+    it.remember("Ana", "everyone", "The test card ends in 0341.");
+    let (code, said) = it.gal("Ben", &["remember", "The bank's API works again.", "--instead-of", "api IS down", "--in", "everyone-memory"]);
+    assert_eq!((code, said.as_str()), (0, "Noted in everyone-memory, instead of: The bank's API is down, refunds go by hand.\n"));
+    it.asked("Ana", Duration::from_secs(120));
+    let heard = it.hears("Ana");
+    assert!(heard.contains("- The bank's API works again. (Ben, 20") && !heard.contains("is down") && heard.contains("0341"), "{heard}");
+    let hint = "--in everyone-memory\nIf it takes the place of one above, add --instead-of \"WORDS OF THAT ONE\".";
+    assert!(heard.contains(hint), "{heard}");
+    // One commit, so nobody ever had both or neither. Git keeps the old one.
+    let change = it.git(&["--git-dir", "everyone.git", "log", "-1", "--format=%s", "--name-status", "--no-renames", "main"]);
+    let lines: Vec<&str> = change.lines().filter(|l| !l.is_empty()).collect();
+    assert!(lines.len() == 3 && lines[0] == "A note instead of another one" && lines.iter().any(|l| l.starts_with("D\tnotes/")) && lines.iter().any(|l| l.starts_with("A\tnotes/")), "{change}");
+    // `ff_keeps`: a commit on top of the others, so the one that left is still in the history.
+    assert!(it.git(&["--git-dir", "everyone.git", "log", "-p", "--format=", "main"]).contains("+The bank's API is down, refunds go by hand."));
+    // With no such note, or several, nothing changes.
+    for (words, why) in [("the moon", "no note in everyone-memory has these words"), ("the", "these words are in 2 notes of everyone-memory")] {
+        let (code, said) = it.gal("Ana", &["remember", "Other.", "--instead-of", words, "--in", "everyone-memory"]);
+        assert!(code == 1 && said.contains(why), "{words}: {said}");
+    }
+    assert_eq!(it.git(&["--git-dir", "everyone.git", "ls-tree", "-r", "--name-only", "main"]).lines().count(), 2);
+    for args in [&["remember", "--instead-of", "x"][..], &["remember", "a", "--find", "x"], &["remember", "a", "--instead-of"], &["remember", "--again", "2999-01-01"]] {
+        assert_eq!(it.gal("Ana", args).0, 2, "{args:?}");
+    }
+}
+
+#[test]
+fn a_note_says_when_it_has_to_be_checked() {
+    let it = Firm::new();
+    let (code, said) = it.gal("Ana", &["remember", "Refunds go by hand.", "--again", "2999-03-01", "--in", "everyone-memory"]);
+    assert_eq!(code, 0, "{said}");
+    // Before that day it is a note like any other, and from that day on it is told to be checked first.
+    let note = "Refunds go by hand. (look again on 2999-03-01) (Ana, ";
+    for (day, told) in [("2999-02-28", format!("\n- {note}")), ("2999-03-01", format!("\n- Check this first, its day has come: {note}"))] {
+        let heard = it.hears_on("Ana", day);
+        assert!(heard.contains(&told), "{day}: {heard}");
+    }
+    for bad in ["2027-02-30", "tomorrow", "2020-01-01"] {
+        let (code, said) = it.gal("Ana", &["remember", "x", "--again", bad, "--in", "everyone-memory"]);
+        assert!(code == 1 && said.contains("--again takes a day to come, such as 2027-03-01, and not "), "{bad}: {said}");
+    }
+    let (code, said) = it.gal("Ana", &["remember", " ", "--again", "2999-01-01", "--in", "everyone-memory"]);
+    assert!(code == 1 && said.contains("a note is one line"), "{said}");
 }
 
 /// A wrong address is found when the rules are given to the agents, and no session asks git for it.

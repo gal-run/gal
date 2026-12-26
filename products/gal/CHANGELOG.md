@@ -4,9 +4,17 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ## [Unreleased]
 
+### Added
+
+- **A group's memory can be kept current.** `gal remember --instead-of` lets a newer note take the place of an older one, `--again DAY` says from which day on a note has to be checked, and `--find` searches all notes, also those that a session no longer starts with ([how](https://github.com/gal-run/gal/blob/main/products/gal/docs/remember.md#add-a-note)).
+
 ### Changed
 
 - **The plugin is ready for the directory of Claude.** It has an icon and a privacy note ([PRIVACY.md](plugin/privacy.md)), and its README says what `gal` reads, writes and sends. The skill no longer carries the line that downloads and installs `gal`: it says where that line stands. It asks before a step that reads past sessions.
+
+### Fixed
+
+- **`gal remember` shows the groups that you can read, also when you can't read all of them.** It stopped at the first one that wasn't yours, though the same rules file is meant for everyone.
 
 ## [0.7.0](https://github.com/gal-run/gal/releases/tag/v0.7.0) - 2026-12-26
 

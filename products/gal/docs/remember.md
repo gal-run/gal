@@ -35,22 +35,27 @@ Make an empty, private repository for each group, and give it to the people of t
 ## Add a note
 
 ```
-gal remember "Refunds over 500 go by hand until the bank fixes its API."
+gal remember "Refunds over 500 go by hand until the bank fixes its API." --again 2027-03-01
 gal remember "The test card for a refused payment ends in 0341." --in payments-memory
+gal remember "Refunds go through the bank's API again." --instead-of "until the bank fixes"
+gal remember --find refund                      # also the notes that a session no longer starts with
 gal remember                                    # shows what your agents hear
 ```
 
 You can do it, and your agent can, because each session tells it how. An agent in a sandbox without a network asks you first.
 
 - **A note is one line**, up to 1,000 letters, in a small file of its own under `notes/`. It carries the name that git has for you.
+- **A newer note can take the place of an older one.** `--instead-of "WORDS"` takes out the one note that has these words and adds yours, in one commit, and git keeps the old one. If no note has them, or several do, nothing changes.
+- **A note can say when to look again.** `--again 2027-03-01` ends it with "(look again on 2027-03-01)". From that day on, whoever hears it is told to check it first. You can write the same words at the end of a note yourself.
+- **Old notes can be found.** `gal remember --find WORDS` shows every note with all of these words, in small letters or capitals.
 - **Nobody overwrites anybody.** If somebody else was first, your note goes on top of theirs. `gal` never pushes by force.
-- **To change or remove one**, do it in the repository, as with any file. What isn't there any more isn't told any more.
+- **To remove one**, do it in the repository, as with any file. What isn't there any more isn't told any more.
 
 ## Good to know
 
 - **Don't write a password into a note.** Everyone in the group would have it, and git keeps what was once there.
 - **A note is guidance.** Anybody in the group can write one, and so can a model, so it can't change what a [control](format.md) refuses.
 - **An agent that hears two groups can carry something from one to the other.** If that mustn't happen, don't name both in one project.
-- **A session starts with the newest 9,000 letters** of each group.
+- **A session starts with the newest 9,000 letters** of each group, and is told how to find older ones.
 - **It asks your git host when a session starts**, at most once a minute, and waits up to five seconds. Without an answer, the notes of the last time come, for up to a day. After that nothing comes, so somebody who left the group doesn't keep hearing it.
 - **Your computer keeps a copy** in `~/.local/state/gal/memory`, which only you can read.
