@@ -936,9 +936,9 @@ fn written(items: &[Item]) -> String {
     items.iter().map(one).collect::<Vec<_>>().join("\n") + "\n[end]\n"
 }
 
-/// Did a person say yes to GAL Raptor for this project?
-fn said_yes(root: &Path) -> bool {
-    std::env::var_os("HOME").is_some_and(|home| raptor::yes(root, &home).is_some())
+/// Does GAL Raptor follow the rules of this project, with a yes for them as they are now?
+fn followed(root: &Path) -> bool {
+    raptor::follows(root, std::env::var_os("HOME").as_deref())
 }
 
 /// What the last try found, so that `gal scan` can say it.
@@ -982,10 +982,15 @@ pub(crate) fn proof(root: &Path, rules: &str, project: &str, computer: &str) -> 
     let last = remembered(&note(root)?)?;
     let names: BTreeSet<&String> = last.agents.values().flat_map(|f| f.rules.keys()).collect();
     let agents: Vec<(Who, &Found)> = last.agents.iter().filter_map(|(id, found)| Some((Who::read(id)?, found))).collect();
+    // What a try saw in its copy says nothing about a project whose rules GAL Raptor doesn't follow.
+    let unfollowed = agents.iter().any(|(agent, _)| *agent == Who::Raptor) && !followed(root);
     let cell = |agent: Who, found: &Found, name: &str| {
         let not_known = |why| Cell { answer: Answer::Unknown, why };
         if program(agent).as_ref() != Some(&found.program) {
             return not_known(Some(format!("there is another {} since it was tried", agent.name())));
+        }
+        if unfollowed && agent == Who::Raptor {
+            return not_known(Some("GAL Raptor has no yes for the rules as they are now".into()));
         }
         found.rules.get(name).cloned().unwrap_or_else(|| not_known(None))
     };
@@ -1003,11 +1008,16 @@ pub fn known(root: &Path) -> Option<String> {
     let root = root.canonicalize().ok()?;
     let (text, items) = apply::items(&root)?.ok()?;
     items.iter().find(|i| i.is_control())?;
-    let Some(last) = note(&root).and_then(|f| remembered(&f)) else { return Some("Do the rules hold? Nobody has tried it here yet: gal try".into()) };
+    let last = note(&root).and_then(|f| remembered(&f)).map(|mut last| {
+        // A try of GAL Raptor doesn't count for a project whose rules it doesn't follow.
+        last.agents.retain(|id, _| id != Who::Raptor.id() || followed(&root));
+        last
+    });
+    let Some(last) = last.filter(|last| !last.agents.is_empty()) else { return Some("Do the rules hold? Nobody has tried it here yet: gal try".into()) };
     let record = Record::read(&root).ok()?;
     let has = |who| match who {
         Who::Given(agent) => record.has(agent),
-        Who::Raptor => said_yes(&root),
+        Who::Raptor => followed(&root),
     };
     Some(line(&last, &sum_of(&root, &text), now(), has, program))
 }
@@ -1090,10 +1100,10 @@ fn tries(folder: &Path, asked: &[Who], programs: bool) -> Result<(String, i32), 
     let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
     let (text, items) = apply::items(&root).ok_or(format!("there is no {} here. Start with gal apply", form::FILE))?.map_err(|why| format!("{}: {why}", form::FILE))?;
     let record = Record::read(&root)?;
-    // GAL Raptor gets no file from gal apply. It has the rules once its owner said yes to them here.
+    // GAL Raptor gets no file from gal apply. It has the rules while its owner's yes to them is for them as they are.
     let has = |who: Who| match who {
         Who::Given(agent) => record.has(agent),
-        Who::Raptor => said_yes(&root),
+        Who::Raptor => followed(&root),
     };
     let agents: Vec<Who> = Who::all().filter(|a| if asked.is_empty() { has(*a) && program(*a).is_some() } else { asked.contains(a) }).collect();
     if let Some(agent) = agents.iter().find(|a| matches!(a, Who::Given(agent) if !record.is_of(*agent, &text))) {
@@ -1119,7 +1129,7 @@ fn tries(folder: &Path, asked: &[Who], programs: bool) -> Result<(String, i32), 
         1 => more += "1 item counts from a later day on. It was tried as it will be then.\n",
         n => more += &format!("{n} items count from a later day on. They were tried as they will be then.\n"),
     }
-    if agents.contains(&Who::Raptor) {
+    if asked.is_empty() || asked.contains(&Who::Raptor) {
         let waits = raptor::waits(&root, std::env::var_os("PATH").as_deref(), std::env::var_os("HOME").as_deref());
         more += &waits.map_or(String::new(), |what| format!("{what} Say yes in a terminal of your own: {}\n", raptor::TRUST));
     }
@@ -1154,10 +1164,12 @@ fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Who], programs: 
     forget_old();
     for agent in agents.iter().filter(|_| !tried.is_empty()) {
         eprintln!("Trying {} in {} ...", apply::count(tried.len(), "item"), agent.name());
+        // GAL Raptor takes either all the rules of a project or none of them.
+        let cant = if *agent == Who::Raptor { raptor::cant_follow(root) } else { Some(false) };
         let found = match *agent {
             Who::Given(agent) if managed::sends_elsewhere(agent) => Err("your company's settings may name the address of its model, and a try must not ask a real one".into()),
-            // It takes either all the rules of a project or none of them.
-            Who::Raptor if raptor::cant_follow(root) => {
+            Who::Raptor if cant.is_none() => Err("it didn't say whether it can follow these rules. gal-raptor trust --show says why".into()),
+            Who::Raptor if cant == Some(true) => {
                 why.push("GAL Raptor: it can't follow every rule here, so it follows none of them. gal-raptor trust --show says which".into());
                 Ok(tried.iter().map(|&n| (n, Cell { answer: Answer::No, why: None })).collect())
             }

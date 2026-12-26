@@ -279,3 +279,53 @@ fn try_says_what_it_cannot_do_with_gal_raptor() {
         assert!(err(&o).contains(why), "{option}: {}", err(&o));
     }
 }
+
+/// GAL Raptor has a project's rules only with a yes for them as they are now, and without a whole answer of its own nothing is known.
+/// A script stands in for it: it shows a number and takes a yes, but never asks the model, so whatever is tried stays not known.
+#[cfg(unix)]
+#[test]
+fn try_counts_gal_raptor_only_with_a_current_yes() {
+    use sha2::{Digest, Sha256};
+    use std::os::unix::fs::PermissionsExt;
+    let project = tree(&[(".agents/rules.gal", "[[control]]\non = { effect = \"run\", target = \"rm *\" }\ndecide = \"deny\"\n\n[end]\n")]);
+    let home = tempfile::tempdir().unwrap();
+    let number = "a".repeat(64);
+    let stand_in = |dir: &str, script: String| {
+        let bin = home.path().join(dir);
+        fs::create_dir(&bin).unwrap();
+        fs::write(bin.join("gal-raptor"), format!("#!/bin/sh\n{script}\n")).unwrap();
+        fs::set_permissions(bin.join("gal-raptor"), fs::Permissions::from_mode(0o755)).unwrap();
+        bin
+    };
+    let whole = stand_in("whole", format!("echo 'the rules'; echo; echo {number}"));
+    let broken = stand_in("broken", format!("echo {number}; exit 1"));
+    let gal = |bin: &Path, args: &[&str]| {
+        let o = Command::new(BIN).env_clear().env("PATH", bin).env("HOME", home.path()).current_dir(project.path()).args(args).output().unwrap();
+        (o.status.code(), out(&o), err(&o))
+    };
+    let real = project.path().canonicalize().unwrap();
+    let name: String = Sha256::digest(real.as_os_str().as_encoded_bytes())[..16].iter().map(|b| format!("{b:02x}")).collect();
+    let note = home.path().join(".local/state/gal-raptor/projects");
+    fs::create_dir_all(&note).unwrap();
+    let yes = |content: &str| fs::write(note.join(format!("{name}.json")), format!("{{\"content\":\"{content}\"}}")).unwrap();
+
+    // Without a yes, or with one for other rules, it isn't an agent that has these rules.
+    for content in ["", &"b".repeat(64)] {
+        yes(content);
+        let (code, _, wrong) = gal(&whole, &["try"]);
+        assert!(code == Some(2) && wrong.contains("no agent that has these rules"), "{wrong}");
+    }
+    // It can still be asked for. What the copy saw doesn't count for the project, and the try says why.
+    let (code, said, _) = gal(&whole, &["try", "--for", "raptor"]);
+    assert!(code == Some(2) && said.contains("GAL Raptor") && said.contains("The rules changed since your yes to GAL Raptor"), "{said}");
+    assert!(gal(&whole, &["scan"]).1.contains("Nobody has tried it here yet"));
+    // With a yes for the rules as they are, a plain try includes it.
+    yes(&number);
+    let (code, said, _) = gal(&whole, &["try"]);
+    assert!(code == Some(2) && said.contains("GAL Raptor") && !said.contains("your yes"), "{said}");
+    assert!(!gal(&whole, &["scan"]).1.contains("Nobody has tried it here yet"));
+    // No whole answer, no result and no yes.
+    let (code, said, _) = gal(&broken, &["try", "--for", "raptor"]);
+    assert!(code == Some(2) && said.contains("it didn't say whether it can follow these rules") && said.contains("GAL Raptor can't say"), "{said}");
+    assert!(gal(&broken, &["scan"]).1.contains("GAL Raptor can't say whether it follows these rules."));
+}

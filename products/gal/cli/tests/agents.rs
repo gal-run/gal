@@ -944,8 +944,6 @@ fn a_try_tells_which_rules_hold_in_gal_raptor() {
         assert_eq!(answers(&said, item, 1), ["yes"], "{said}");
     }
     assert!(said.contains("Say yes in a terminal of your own: gal-raptor trust"), "{said}");
-    // Without a yes of the person it isn't among the agents that have the rules.
-    assert!(!gal(&root, &["try"]).1.contains("GAL Raptor"));
     // One rule that it can't follow, and it follows none.
     fs::write(root.join(".agents/rules.gal"), held.replace("\n\n[end]", "\n\n[[control]]\non = { effect = \"finish\", target = \"out/*\", text = \"TODO\" }\ndecide = \"deny\"\n\n[end]")).unwrap();
     let (code, said) = gal(&root, &["try", "--for", "raptor"]);
