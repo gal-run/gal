@@ -94,19 +94,35 @@ impl Single {
         options(self.rest(1), letters, &long).into_iter().filter(says).map(|(_, value)| value).collect()
     }
 
-    /// The files of `sed`, and all of its words if its script can open one more, as `r a` does.
+    /// The files of `sed`, those with more of its script, and the ones that it reads with `r`. All of its words, if not all of a script is understood.
     fn sed_opens(&self) -> Vec<&str> {
-        let files = self.edited();
-        let is_file = |w: &str| files.iter().any(|f| f == w);
-        let given = self.after(|w| w == "-f" || w == "--file");
-        let reads = |w: &str| w.match_indices(['r', 'R']).any(|(n, _)| w[n + 1..].starts_with(' ') && !w[..n].ends_with(char::is_alphabetic));
-        let scripts = self.words.iter().skip(1).any(|w| !is_file(w) && reads(w));
-        self.words.iter().skip(1).map(String::as_str).filter(|w| scripts || is_file(w) || given.contains(w) || w.starts_with("--file=")).collect()
+        let (files, (scripts, more)) = (self.edited(), self.sed());
+        let all = scripts.iter().any(|script| script.unsure);
+        let words = self.words.iter().skip(1).map(String::as_str).filter(|w| all || files.iter().any(|f| f == w));
+        words.chain(more).chain(scripts.into_iter().flat_map(|script| script.reads)).collect()
+    }
+
+    /// The files that `jq` can read for `import` and `include`: the module in the folders of `-L`, or here, and in the folder that the line itself names.
+    pub fn modules(&self) -> Vec<String> {
+        let mut folders: Vec<&str> = options(self.rest(1), "Lf", &[]).iter().filter(|(n, _)| *n == "L").map(|(_, folder)| *folder).collect();
+        if folders.is_empty() {
+            folders.push(".");
+        }
+        let mut out = Vec::new();
+        for said in self.words.iter().flat_map(|w| w.split("import ").skip(1).chain(w.split("include ").skip(1))) {
+            // `import "a" as b {search: "c"};`
+            let mut quoted = said.split(';').next().unwrap_or_default().split('"').skip(1).step_by(2);
+            let Some(module) = quoted.next() else { continue };
+            for folder in folders.iter().copied().chain(quoted) {
+                out.extend(["json", "jq"].map(|end| format!("{folder}/{module}.{end}")));
+            }
+        }
+        out
     }
 
     /// The files of `jq`: not its filter `.env`, and not the texts that it gets. For `yq`, its first word is a file too, if there is one.
     fn jq_opens(&self) -> Vec<&str> {
-        let (mut out, mut filter, mut words) = (Vec::new(), false, self.words.iter().skip(1).map(String::as_str));
+        let (mut out, mut filter, mut texts, mut words) = (Vec::new(), false, false, self.words.iter().skip(1).map(String::as_str));
         while let Some(word) = words.next() {
             match word {
                 "--arg" | "--argjson" => drop((words.next(), words.next())),
@@ -116,8 +132,10 @@ impl Single {
                     filter = true;
                     out.extend(words.next());
                 }
-                "--args" | "--jsonargs" => break,
+                // After these, the other words are texts. Options still count.
+                "--args" | "--jsonargs" => texts = true,
                 w if is_option(w) => {}
+                _ if filter && texts => {}
                 w if filter || self.head() == "yq" => out.push(w),
                 _ => filter = true,
             }

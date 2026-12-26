@@ -9,6 +9,7 @@ mod opens;
 mod program;
 mod script;
 mod search;
+mod sed;
 mod without;
 
 pub use opens::Opens;
@@ -763,6 +764,9 @@ impl Single {
             out.extend(free.iter().map(|w| name(w).split(['?', '#']).next().unwrap_or_default().to_string()));
         }
         out.extend((!letters.is_empty() && self.has_unknown()).then(|| UNKNOWN.into()));
+        if self.head() == "sed" {
+            out.extend(self.sed().0.into_iter().flat_map(|script| script.writes).map(String::from));
+        }
         out.retain(|w| !w.is_empty());
         out
     }
@@ -1989,6 +1993,15 @@ impl Line {
             "wait" => self.doubt |= words.iter().any(|w| is_option(w) && w != "-n"),
             "set" => self.doubt |= words.iter().any(|w| w.starts_with(['-', '+']) && w.contains(['a', 'A']) || w == "allexport"),
             "eval" => self.read(&words.join(" "), deep + 1, one.scope, None),
+            // What `jq` imports, it reads as if it came in with `<`.
+            "jq" | "gojq" => one.from.extend(one.modules()),
+            // `e date` starts a command, and so does `s/.*/date/e`. With `e` alone, the command comes out of the text.
+            "sed" => {
+                let inner = self.scope(one.scope);
+                let (scripts, _) = one.sed();
+                self.lost |= scripts.iter().any(|script| script.builds);
+                scripts.iter().flat_map(|script| &script.runs).for_each(|run| self.read(run, deep + 1, inner, None));
+            }
             "trap" => {
                 (self.again, self.anywhere) = (true, true);
                 let inner = self.scope(one.scope);

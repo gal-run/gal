@@ -1034,6 +1034,30 @@ fn a_command_beside_a_closed_file_goes_on() {
     assert_eq!(p.does("claude", "Bash", run("git grep x")), "deny");
 }
 
+/// Programs that open a file which their own options or scripts name.
+#[test]
+fn a_command_opens_what_its_options_and_scripts_name() {
+    let p = Project::new("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"keys/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"write\", target = \"*.lock\" }\ndecide = \"deny\"\n\n[end]\n");
+    for f in [".env", "src/a.py", "yarn.lock", "keys/bank.json"] {
+        p.put(f, "x");
+    }
+    for line in [
+        "sed -n 'p;r.env' src/a.py", "sed -e '1r .env' src/a.py", "sed '$R .env' src/a.py", "sed '1e cat .env' src/a.py", "sed 's/.*/cat .env/e' src/a.py", "sed -f .env src/a.py", "sed -nf.env src/a.py", "jq -n --args --rawfile x .env '$x'",
+        "jq -n --jsonargs '$x' --slurpfile x .env", "tar cf /tmp/a.tar --add-file=.env", "tar cf /tmp/a.tar --add-file .env src", "tar cf /tmp/a.tar --owner-map=.env src", "jq -n -L keys 'import \"bank\" as $b; $b'", "jq -n 'import \"bank\" as $b {search: \"keys\"}; $b'", "cd keys && jq -n 'include \"bank\"; .'", "sed -n 'w yarn.lock' src/a.py", "sed 's/x/y/w yarn.lock' src/a.py",
+    ] {
+        assert_eq!([p.does("claude", "Bash", run(line)), p.does("codex", "Bash", run(line))], ["deny"; 2], "{line}");
+    }
+    // A search goes on without what is closed. `--files` is what these look for.
+    for line in ["rg -. -e --files .", "rg --hidden -- --files .", "rg --hidden --regexp --files", "rg -e --files ."] {
+        assert_eq!([p.does("claude", "Bash", run(line)), p.does("codex", "Bash", run(line))], ["changed", "deny"], "{line}");
+    }
+    for line in [
+        "sed 's/.env/x/g' src/a.py", "jq -n 'import \"b\" as b; $b'", "sed -i.bak '/.env/d' src/a.py", "sed -n '1,5p' src/a.py", "jq -n --args '$ARGS' .env", "tar cf /tmp/a.tar --add-file=src/a.py", "rg --files", "rg --hidden --files", "sed 'a r .env' src/a.py",
+    ] {
+        assert_eq!([p.does("claude", "Bash", run(line)), p.does("codex", "Bash", run(line))], ["nothing"; 2], "{line}");
+    }
+}
+
 /// Nobody knows this name, but everybody sees that the file lies in a closed folder.
 #[test]
 fn an_unknown_name_in_a_closed_folder_is_closed() {

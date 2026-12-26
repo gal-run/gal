@@ -434,7 +434,6 @@ impl Single {
                 out.choices = all.iter().filter(|(n, _)| ["x", "exclude"].contains(n)).filter_map(|(_, w)| Choice::last(false, w)).collect();
                 Some(out)
             }
-            // `rg --files` opens none.
             "rg" if self.lists_all() => Some(Search::default()),
             "rg" | "ag" | "ack" | "grep" | "egrep" | "fgrep" => Some(self.searched(1).0),
             "git" if self.git_does() == "grep" => Some(self.searched(self.git()? + 1).0),
@@ -442,8 +441,9 @@ impl Single {
         }
     }
 
+    /// `rg --files` tells names and opens nothing. What `-e` takes, or what stands after `--`, is no such option.
     fn lists_all(&self) -> bool {
-        self.words.iter().any(|w| w == "--files")
+        options(self.rest(1), RG, &[GREP_LONG, RG_LONG].concat()).iter().any(|(n, _)| *n == "files")
     }
 
     /// The files whose names it tells, if that is all that it says: `find`, `git ls-files`, `rg --files`, and `grep -l` for those that it looks through.
@@ -593,6 +593,7 @@ impl Single {
         let follows = is(if MAC { &["h", "dereference", "L", "H"] } else { &["h", "dereference"] });
         let mut out = Search { own: true, ..Search::all(all.iter().filter(|(n, _)| n.is_empty()).map(|(_, w)| w.to_string()).collect()) }.with_links(follows);
         out.lists = all.iter().filter(|(n, _)| ["T", "X", "files-from", "exclude-from"].contains(n)).map(|(_, w)| w.to_string()).collect();
+        out.places.extend(all.iter().filter(|(n, _)| ["add-file", "owner-map", "group-map"].contains(n)).map(|(_, w)| w.to_string()));
         // What it leaves out counts only for the places after it. Some options give the signs another meaning.
         let odd = is(&["anchored", "no-wildcards", "no-wildcards-match-slash", "ignore-case"]);
         for (_, pattern) in all.iter().take_while(|(n, _)| !n.is_empty()).filter(|(n, _)| *n == "exclude" && !odd) {
