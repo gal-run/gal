@@ -8,8 +8,9 @@
 
 use crate::agent::Agent;
 use crate::follow::{effect_of, histories};
+use crate::past::Did;
 use crate::record::{sum, Record, RECORD};
-use serde_json::Value;
+use serde_json::{json, Value};
 use std::collections::BTreeMap;
 use std::fs;
 use std::io::{BufRead, BufReader, Read, Seek, SeekFrom, Write};
@@ -20,6 +21,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 pub const DAYS: u64 = 7;
 /// The end of a session's list that is read. A long session isn't read as a whole.
 const END: u64 = 2 << 20;
+/// The same for `gal try --past`, which a person waits for.
+const LONGER: u64 = 16 << 20;
 /// The agent writes its list a little before or after it asks.
 const NEAR: i64 = 10;
 
@@ -43,7 +46,7 @@ impl Watched {
     }
 }
 
-fn now() -> i64 {
+pub(crate) fn now() -> i64 {
     seconds(SystemTime::now())
 }
 
@@ -95,72 +98,130 @@ pub fn watched(root: &Path) -> Vec<Watched> {
     Agent::ALL.into_iter().filter(|a| !record.wrote(*a).follows.is_empty()).map(of).collect()
 }
 
+/// The lists of an agent's sessions in this project that changed since then, each with the name of its session.
+pub(crate) fn lists(agent: Agent, root: &Path, since: i64) -> Vec<(String, PathBuf)> {
+    let inside = |folders: Vec<PathBuf>| folders.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path()).collect::<Vec<_>>();
+    let fresh = |f: &PathBuf| f.extension().is_some_and(|e| e == "jsonl") && changed(f).is_some_and(|t| t > since);
+    let called = |f: &PathBuf| Some(f.file_stem()?.to_str()?.to_string());
+    match agent {
+        Agent::Claude => {
+            // It names a folder after the place where it was started, with a line for each sign that isn't a letter or a digit.
+            let name: String = root.to_string_lossy().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
+            let folders = inside(crate::guide::own_folder().map(|f| f.join("projects")).into_iter().collect()).into_iter().filter(|f| f.file_name().is_some_and(|n| n.to_string_lossy().starts_with(&name)));
+            inside(folders.collect()).into_iter().filter(fresh).filter_map(|f| Some((called(&f)?, f))).collect()
+        }
+        // Its lists lie in a folder for each day, and the first line says where the session was started.
+        Agent::Codex => {
+            let home = std::env::var_os("CODEX_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".codex")));
+            let lists = (0..4).fold(home.into_iter().map(|h| h.join("sessions")).collect(), |folders, _| inside(folders));
+            let own = |f: PathBuf| {
+                let mut first = String::new();
+                BufReader::new(fs::File::open(&f).ok()?.take(END)).read_line(&mut first).ok()?;
+                let about = &serde_json::from_str::<Value>(&first).ok()?["payload"];
+                Path::new(about["cwd"].as_str()?).starts_with(root).then_some(())?;
+                Some((about["id"].as_str()?.to_string(), f))
+            };
+            lists.into_iter().filter(fresh).filter_map(own).collect()
+        }
+        _ => Vec::new(),
+    }
+}
+
 /// The sessions of Claude Code in this project, each with the last time at which a tool gave something back.
 fn claude(root: &Path, since: i64) -> Vec<(String, i64)> {
-    let Some(folder) = crate::guide::own_folder().map(|f| f.join("projects")) else { return Vec::new() };
-    // It names a folder after the place where it was started, with a line for each sign that isn't a letter or a digit.
-    let name: String = root.to_string_lossy().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
-    let folders = fs::read_dir(folder).into_iter().flatten().flatten().filter(|f| f.file_name().to_string_lossy().starts_with(&name)).map(|f| f.path());
-    let lists = folders.flat_map(|f| fs::read_dir(f).into_iter().flatten().flatten().map(|f| f.path())).filter(|f| f.extension().is_some_and(|e| e == "jsonl"));
-    lists
-        .filter(|f| changed(f).is_some_and(|t| t > since))
-        .filter_map(|f| {
-            let (mut began, mut last) = (BTreeMap::new(), None);
-            for line in the_end(&f)?.filter(|l| l["cwd"].as_str().is_none_or(|c| Path::new(c).starts_with(root))) {
-                for part in line["message"]["content"].as_array().into_iter().flatten() {
-                    if part["type"] == "tool_use" && effect_of(part["name"].as_str().unwrap_or_default()).is_some() {
-                        began.insert(part["id"].as_str().unwrap_or_default().to_string(), at(&line));
-                    }
-                    // What a person stopped, or what was refused, gave nothing back.
-                    if part["type"] == "tool_result" && part["is_error"] != true {
-                        last = last.max(began.get(part["tool_use_id"].as_str().unwrap_or_default()).copied().flatten());
-                    }
-                }
-            }
-            Some((f.file_stem()?.to_str()?.to_string(), last?))
-        })
-        .collect()
+    lists(Agent::Claude, root, since).into_iter().filter_map(|(session, f)| {
+        let last = done_by_claude(&f, root, END)?.into_iter().filter(|(_, tool, _, failed)| !failed && effect_of(tool).is_some()).map(|(at, ..)| at).max()?;
+        Some((session, last))
+    }).collect()
 }
 
-/// The same for Codex. Its lists lie in a folder for each day, and the first line says where the session was started.
-fn codex(root: &Path, since: i64) -> Vec<(String, i64)> {
-    let home = std::env::var_os("CODEX_HOME").map(PathBuf::from).or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".codex")));
-    let mut folders: Vec<PathBuf> = home.into_iter().map(|h| h.join("sessions")).collect();
-    for _ in 0..3 {
-        folders = folders.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path()).filter(|f| f.is_dir()).collect();
+/// What Claude Code did in one session: when, with which tool, the call, and whether it ended with an error. What a person stopped, or what was refused, isn't in it.
+fn done_by_claude(list: &Path, root: &Path, most: u64) -> Option<Vec<(i64, String, Value, bool)>> {
+    let (mut began, mut out) = (BTreeMap::new(), Vec::new());
+    for line in the_end(list, most, "tool_(?:use|result)")?.filter(|l| l["cwd"].as_str().is_none_or(|c| Path::new(c).starts_with(root))) {
+        for part in line["message"]["content"].as_array().into_iter().flatten() {
+            if part["type"] == "tool_use" {
+                let tool = part["name"].as_str().unwrap_or_default().to_string();
+                began.insert(part["id"].as_str().unwrap_or_default().to_string(), (at(&line), tool, json!({ "tool_name": part["name"], "tool_input": part["input"], "cwd": line["cwd"] })));
+            } else if part["type"] == "tool_result" {
+                let said = part["content"].as_str().or(part["content"][0]["text"].as_str()).unwrap_or_default();
+                let failed = part["is_error"] == true;
+                if let Some((Some(at), tool, call)) = began.remove(part["tool_use_id"].as_str().unwrap_or_default()).filter(|_| !failed || said.starts_with("Exit code")) {
+                    out.push((at, tool, call, failed));
+                }
+            }
+        }
     }
-    let lists = folders.iter().filter_map(|f| fs::read_dir(f).ok()).flatten().flatten().map(|f| f.path());
-    lists
-        .filter(|f| changed(f).is_some_and(|t| t > since))
-        .filter_map(|f| {
-            let mut first = String::new();
-            BufReader::new(fs::File::open(&f).ok()?.take(END)).read_line(&mut first).ok()?;
-            let about = &serde_json::from_str::<Value>(&first).ok()?["payload"];
-            Path::new(about["cwd"].as_str()?).starts_with(root).then_some(())?;
-            let (mut began, mut last) = (BTreeMap::new(), None);
-            for line in the_end(&f)? {
-                let part = &line["payload"];
-                let (kind, id) = (part["type"].as_str().unwrap_or_default(), part["call_id"].as_str().unwrap_or_default().to_string());
-                let name = part["name"].as_str().unwrap_or_default();
-                if kind == "local_shell_call" || matches!(kind, "function_call" | "custom_tool_call") && ["shell", "exec", "patch"].iter().any(|w| name.contains(w)) {
-                    began.insert(id, at(&line));
-                } else if matches!(kind, "function_call_output" | "custom_tool_call_output") {
-                    last = last.max(began.get(&id).copied().flatten());
-                }
-            }
-            Some((about["id"].as_str()?.to_string(), last?))
-        })
-        .collect()
+    Some(out)
 }
 
-/// The last lines of a list, as far as they can be read.
-fn the_end(file: &Path) -> Option<impl Iterator<Item = Value>> {
+/// The same as `claude` for Codex.
+fn codex(root: &Path, since: i64) -> Vec<(String, i64)> {
+    lists(Agent::Codex, root, since).into_iter().filter_map(|(session, f)| {
+        let (mut began, mut last) = (BTreeMap::new(), None);
+        for line in the_end(&f, END, "_call")? {
+            let part = &line["payload"];
+            let (kind, id) = (part["type"].as_str().unwrap_or_default(), part["call_id"].as_str().unwrap_or_default().to_string());
+            let name = part["name"].as_str().unwrap_or_default();
+            if kind == "local_shell_call" || matches!(kind, "function_call" | "custom_tool_call") && ["shell", "exec", "patch"].iter().any(|w| name.contains(w)) {
+                began.insert(id, at(&line));
+            } else if matches!(kind, "function_call_output" | "custom_tool_call_output") {
+                last = last.max(began.get(&id).copied().flatten());
+            }
+        }
+        Some((session, last?))
+    }).collect()
+}
+
+/// What an agent did in one session since then, one after the other, as it would tell it to `gal follow`.
+pub(crate) fn session(agent: Agent, list: &Path, root: &Path, since: i64) -> Vec<Did> {
+    let mut all: Vec<Did> = match agent {
+        Agent::Claude => {
+            let done = done_by_claude(list, root, LONGER).into_iter().flatten();
+            done.filter(|(_, tool, ..)| effect_of(tool).is_some() || tool.starts_with("mcp__")).map(|(at, _, call, _)| Did { at, call }).collect()
+        }
+        _ => {
+            let lines = the_end(list, LONGER, "\"item_completed\"").into_iter().flatten().filter_map(|line| Some((at(&line)?, line)));
+            lines.flat_map(|(at, line)| done_by_codex(&line["payload"]["item"]).into_iter().map(move |call| Did { at, call })).collect()
+        }
+    };
+    all.retain(|did| did.at > since);
+    all.sort_by_key(|did| did.at);
+    all
+}
+
+/// What Codex did, from the line that it writes when something is over: a command, some changed files, or a tool of a server.
+fn done_by_codex(item: &Value) -> Vec<Value> {
+    let call = |tool: String, input: Value| json!({ "tool_name": tool, "tool_input": input, "cwd": item["cwd"] });
+    match item["type"].as_str() {
+        _ if item["status"] == "declined" => Vec::new(),
+        Some("CommandExecution") => {
+            let words: Vec<&str> = item["command"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+            let line = match words[..] {
+                [_, how, line] if how.starts_with('-') && how.ends_with('c') => line.to_string(),
+                _ => words.join(" "),
+            };
+            vec![call("Bash".into(), json!({ "command": line }))]
+        }
+        Some("FileChange") => {
+            let added = |diff: &str| diff.lines().filter(|l| !l.starts_with("+++")).filter_map(|l| l.strip_prefix('+')).map(|l| format!("{l}\n")).collect::<String>();
+            let changes = item["changes"].as_object().into_iter().flatten();
+            changes.map(|(file, change)| call("Write".into(), json!({ "file_path": file, "content": change["unified_diff"].as_str().map_or_else(|| change["content"].as_str().unwrap_or_default().to_string(), added) }))).collect()
+        }
+        Some("McpToolCall") => vec![call(format!("mcp__{}__{}", item["server"].as_str().unwrap_or_default(), item["tool"].as_str().unwrap_or_default()), item["arguments"].clone())],
+        _ => Vec::new(),
+    }
+}
+
+/// Those of the last lines of a list in which this word stands, as far as they can be read.
+fn the_end(file: &Path, most: u64, word: &str) -> Option<impl Iterator<Item = Value>> {
     let mut file = fs::File::open(file).ok()?;
-    let from = file.metadata().ok()?.len().saturating_sub(END);
+    let from = file.metadata().ok()?.len().saturating_sub(most);
     file.seek(SeekFrom::Start(from)).ok()?;
     let mut bytes = Vec::new();
     file.read_to_end(&mut bytes).ok()?;
-    let lines: Vec<Value> = bytes.split(|b| *b == b'\n').filter_map(|l| serde_json::from_slice(l).ok()).collect();
+    let word = regex::bytes::Regex::new(word).ok()?;
+    let lines: Vec<Value> = bytes.split(|b| *b == b'\n').filter(|l| word.is_match(l)).filter_map(|l| serde_json::from_slice(l).ok()).collect();
     Some(lines.into_iter())
 }
 

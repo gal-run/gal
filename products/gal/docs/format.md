@@ -63,8 +63,8 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 `{ effect = "read", target = "docs/*" }`. Both parts can be left out.
 
 - **`effect`** is `read`, `write`, `run` or [`finish`](#check-the-work-at-the-end). `connect` is a web address, also in a command such as `curl`. Claude Code also shows `search`, `load` (a skill), and the tools of a server by their own name, such as `mcp__shop__read`. `mcp__shop` means all tools of this server.
-- **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders.
-  A command can hold something that nobody knows before it runs, such as `$F`. If it could then be what the rule is about, it is refused, and the agent hears what to write out. So begin with the name of the command: `git push*` leaves `ls "$F"` alone, and `*--force*` stops it.
+- **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders. So `*/.env` is each `.env` in a folder, and leaves out the one in the project's own folder.
+  A command can hold something that nobody knows before it runs, such as `$F`. If it could then be what the rule is about, it is refused, and the agent hears what to write out. Where the agent's own settings hold the rule, `gal` [lets it go on](apply.md#however-a-command-is-written). So begin with the name of the command: `git push*` leaves `ls "$F"` alone, and `*--force*` stops it.
 - **`text`**, in `on`, looks into what is about to be written, or into the command. It is a [regular expression](https://docs.rs/regex/latest/regex/#syntax). In single quotes, a backslash stays as it is.
 - **`by = "sub"`** is an action of a helper that the agent started. A rule without `by` is about the agent and its helpers.
 - **`result = "failed"`**, in `after` and `just`, looks for this text in what came back. It can be a [regular expression](https://docs.rs/regex/latest/regex/#syntax).
@@ -133,6 +133,7 @@ owner = "Dana"
 until = "2027-03-01"
 ```
 
+- **`from`** is the first day on which the rule counts, for example `from = "2027-02-01"`. Until then it stops nothing, and [`gal try --past`](try.md#what-a-rule-would-have-stopped) shows what it would stop. So your team can see a new rule coming, and nobody has to remember to switch it on. Without `from`, it counts at once.
 - **`until`** is a day, in quotes. The decision counts until the end of that day in Greenwich. After it, the agent asks a person, until somebody decides again. An agent that can't ask, and a check at the end, refuse instead. A refusal that is over asks too, at the latest from your next `gal apply` on.
 - **`owner`** is a name. `gal send` shows it to your team, so take one that they know.
 - **`allow` needs both.** Without an owner and a date, `gal apply` leaves a permission out and tells you.

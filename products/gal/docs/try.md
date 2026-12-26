@@ -6,6 +6,7 @@ Breaks each of your rules on purpose, in your own agents, and shows which ones h
 gal try                  every agent that has your rules
 gal try --for claude     one agent: claude, codex, gemini or opencode
 gal try --company        the rules of your company, which this computer follows since `gal join`
+gal try --past           breaks nothing: shows what your rules would have stopped in the last 7 days
 ```
 
 Give your agents the rules first, with [`gal apply`](apply.md). A try takes seconds, at times half a minute. It asks no model, so it needs no account and costs nothing. Your files aren't changed, and nothing leaves your computer.
@@ -38,6 +39,36 @@ Each attempt is made twice, with the rule and without it. Only if it gets throug
 For a text that you `say`, *yes* means that it reached the model. It doesn't mean that the model will follow it.
 
 `gal try` ends with exit code 1 when something doesn't hold, and with 2 when something couldn't be tried. *Couldn't try* is never a pass.
+
+## What a rule would have stopped
+
+A rule can hold and still be a bad one. If it stops good work, somebody soon switches it off. The rule itself doesn't show that, but the work that is already done does.
+
+`gal try --past` reads what Claude Code and Codex did in this project in the last 7 days, asks your rules about each step, and shows where they would have stepped in:
+
+```
+In the last 7 days your agents did 412 things here, in 9 sessions. These rules would have stepped in 3 times.
+
+deny read .env  twice
+    Codex, 33 minutes ago     grep -c KEY .env
+    Claude Code, 2 days ago   cat .env | head -1
+
+ask run git push*  once
+    Claude Code, 2 days ago   git push origin main
+
+Was that right? A rule that stops good work is soon switched off. Change it in .agents/rules.gal, and ask again.
+```
+
+It works before `gal apply` too. So write a rule, look at what it would have done, and give it to your agents when you like the answer. `gal try --past 30` looks at the last 30 days.
+
+- A rule whose [first day](format.md#who-decided-and-until-when) is still to come is asked too, as if it counted already.
+- A search that would go on [without the closed files](apply.md#however-a-command-is-written) doesn't count.
+- It starts nothing of what it reads, asks no model, keeps nothing and sends nothing.
+- It looks at your files as they are now, and not as they were then.
+- It doesn't ask a rule that a program or another agent decides, or one about the end of the work, and says how many these are.
+- Of more than 3,000 steps, it asks about the newest. Gemini CLI and OpenCode keep no list that it can read.
+
+This is the way to see it because of how such rules go wrong. When what a rule forbids is rare, most of what it stops can be fine, however careful it is.
 
 ## The rules of a company
 

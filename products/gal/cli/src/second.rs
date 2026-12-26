@@ -74,7 +74,7 @@ pub fn answer(agent: Agent, asked: &Asked, question: &str) -> Result<(Value, Opt
 }
 
 /// Starts it with the question as its input, and gives what it printed.
-fn heard(program: &mut Command, question: String, most: Duration) -> Result<String, String> {
+pub fn heard(program: &mut Command, question: String, most: Duration) -> Result<String, String> {
     let mut child = program.stdin(Stdio::piped()).stdout(Stdio::piped()).stderr(Stdio::null()).spawn().map_err(|e| format!("didn't start: {}", e.kind()))?;
     let (stdin, stdout) = (child.stdin.take(), child.stdout.take());
     // In threads of their own, so that neither waits for the other.

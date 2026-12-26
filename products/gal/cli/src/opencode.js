@@ -19,7 +19,7 @@ const ask = (cwd, call) =>
   })
 
 export const Gal = async ({ client, directory }) => {
-  const parents = new Map(), texts = new Map()
+  const parents = new Map(), texts = new Map(), notes = new Map()
   // A helper has a session of its own. What it does belongs to the one that started it.
   const first = async (id) => {
     if (!parents.has(id)) parents.set(id, (await client.session.get({ path: { id }, throwOnError: true })).data.parentID)
@@ -30,14 +30,17 @@ export const Gal = async ({ client, directory }) => {
     return ask(directory, { hook_event_name: moment, cwd: directory, session_id: session, ...(session === id ? {} : { agent_id: id }), ...more })
   }
   return {
-    "tool.execute.before": async ({ tool, sessionID }, action) => {
-      const { refuse, input } = await tell("PreToolUse", sessionID, { tool_name: tool, tool_input: action.args })
+    "tool.execute.before": async ({ tool, sessionID, callID }, action) => {
+      const { refuse, input, text } = await tell("PreToolUse", sessionID, { tool_name: tool, tool_input: action.args })
       if (refuse) throw new Error(refuse)
       if (input) Object.assign(action.args, input)
+      // The model reads nothing before the result.
+      if (text) notes.set(callID, text)
     },
-    "tool.execute.after": async ({ tool, sessionID, args }, result) => {
+    "tool.execute.after": async ({ tool, sessionID, callID, args }, result) => {
       const { text } = await tell("PostToolUse", sessionID, { tool_name: tool, tool_input: args, tool_response: result.output })
-      if (text) result.output += `\n\n${text}`
+      for (const said of [notes.get(callID), text]) if (said) result.output += `\n\n${said}`
+      notes.delete(callID)
     },
     "experimental.chat.system.transform": async ({ sessionID }, prompt) => {
       if (!sessionID) return

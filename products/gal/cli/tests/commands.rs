@@ -219,7 +219,7 @@ fn what_is_no_fault_is_not_told() {
         assert_eq!(seen.contains("Nothing to fix."), wanted, "{seen}");
     }
     // The real faults beside them are still told.
-    for (name, claude, wanted) in [("CLAUDE.md", "Mine.\n", "Claude Code doesn't read AGENTS.md."), (".claude/CLAUDE.md", "@AGENTS.md\n", ".claude/CLAUDE.md pulls in AGENTS.md, which isn't there."), ("CLAUDE.md", "@../../AGENTS.md\n", "pulls in ../../AGENTS.md, which lies outside the project.")] {
+    for (name, claude, wanted) in [("CLAUDE.md", "Mine.\n", "Claude Code doesn't read AGENTS.md."), (".claude/CLAUDE.md", "@AGENTS.md\n", ".claude/CLAUDE.md pulls in AGENTS.md, which isn't there.\n    Write @../AGENTS.md instead: that file is there."), ("CLAUDE.md", "@../../AGENTS.md\n", "pulls in ../../AGENTS.md, which lies outside the project.\n    Write @AGENTS.md instead: that file is there."), ("CLAUDE.md", "@AGENTS.md\n@docs/a.md\n", "pulls in docs/a.md, which isn't there.\n    Put the file back, or take @docs/a.md out.")] {
         let seen = scan(&[("AGENTS.md", text), (name, claude)]);
         assert!(seen.contains(wanted), "{wanted}: {seen}");
     }
@@ -389,7 +389,10 @@ fn a_command_that_adds_a_line_works_at_the_end_of_every_file() {
 fn a_limit_is_only_something_to_fix_when_you_can() {
     let dir = tree(&[("AGENTS.md", "x\n")]);
     let copilot = out(&gal(dir.path(), programs(&[("codex", ""), ("copilot", "")]).path(), &["scan"]));
-    assert!(copilot.contains("yes            partly\n") && copilot.contains("Nothing to fix.\nWhy partly: gal scan --all\n"), "{copilot}");
+    assert!(copilot.contains("yes            partly\n") && copilot.contains("Nothing to fix.\nWhy partly\n  GitHub Copilot, AGENTS.md: repository-wide; not all Copilot features\n"), "{copilot}");
+    let two = tree(&[("AGENTS.md", "x\n"), ("CLAUDE.md", "@AGENTS.md\nMore.\n")]);
+    let copilot = out(&gal(two.path(), programs(&[("codex", ""), ("copilot", "")]).path(), &["scan"]));
+    assert!(copilot.ends_with("Why partly: gal scan --all\n"), "{copilot}");
     let gemini = || out(&gal(dir.path(), programs(&[("codex", ""), ("gemini", "")]).path(), &["scan"]));
     assert!(gemini().contains("1 to fix\n  Gemini CLI reads AGENTS.md only when its settings name it.\n    Name it under context.fileName in .gemini/settings.json.\n"), "{}", gemini());
     for named in ["\"AGENTS.md\"", "[\"GEMINI.md\", \"AGENTS.md\"]"] {
@@ -665,4 +668,59 @@ fn an_unknown_command_or_option_shows_the_help() {
         assert!(o.status.code() == Some(2) && err(&o).contains(&format!("usage: gal {command}")), "{command}: {}", err(&o));
         assert!(out(&gal(dir.path(), none.path(), &[command, "--help"])).starts_with(&format!("usage: gal {command}")));
     }
+}
+
+/// Git knows what the project had once. The scan asks whether a line that names it is still right, and counts it as no fault.
+#[test]
+fn a_line_that_names_something_which_is_gone_is_shown() {
+    let same = "- `src/limit.js`: how many can come\n- Read `docs/setup.md#first` before you start\n- `src/never.js` was never here\n- `lib/old.js` was removed, don't bring it back\n- `dist/app.js` runs it, and `api/main.go` serves it\n- The tests are in `tests/unit/`\n";
+    let dir = tree(&[("AGENTS.md", same), ("CLAUDE.md", same), ("web/AGENTS.md", "Look at `page.js` and `../src/limit.js`.\n"), (".gitignore", "dist/\n"), ("services/api/main.go", "x\n")]);
+    let root = dir.path();
+    fs::remove_dir(root.join(".git")).unwrap();
+    let git = |day: &str, args: &[&str]| {
+        let mut git = Command::new("git");
+        git.args(["-c", "user.name=x", "-c", "user.email=x@x", "-c", "init.defaultBranch=main"]).args(args).current_dir(root).env("GIT_COMMITTER_DATE", format!("{day}T12:00:00Z")).env("GIT_CONFIG_GLOBAL", "/dev/null");
+        assert!(git.output().unwrap().status.success(), "git {args:?}");
+    };
+    let scan = |at: &str, args: &[&str]| {
+        let programs = std::env::var("PATH").unwrap();
+        let said = Command::new(BIN).env_clear().env("PATH", programs).env("HOME", root.join("home")).current_dir(root.join(at)).stdin(Stdio::null()).arg("scan").args(args).output().unwrap();
+        (out(&said), said.status.code())
+    };
+    assert!(!scan("", &[]).0.contains("still right"), "without git nobody knows");
+
+    for path in ["src/limit.js", "docs/setup.md", "lib/old.js", "dist/app.js", "web/page.js", "tests/unit/a.js", "tests/unit/b/c.js"] {
+        put(root, path, &format!("{path}\nand some more\n"));
+    }
+    git("2026-01-01", &["init", "-q"]);
+    git("2026-01-01", &["add", "-A", "-f"]);
+    git("2026-01-01", &["commit", "-qm", "all"]);
+    let before = scan("", &["--check"]);
+    assert!(!before.0.contains("still right"), "{}", before.0);
+    git("2026-02-02", &["rm", "-q", "-r", "src/limit.js", "lib/old.js", "dist/app.js", "tests/unit/a.js"]);
+    git("2026-02-02", &["commit", "-qm", "less"]);
+    git("2026-03-03", &["mv", "docs/setup.md", "docs/install.md"]);
+    git("2026-03-03", &["mv", "tests/unit", "tests/small"]);
+    git("2026-03-03", &["mv", "web/page.js", "web/index.js"]);
+    git("2026-03-03", &["commit", "-qm", "other names"]);
+
+    let (said, code) = scan("", &["--check", "--all"]);
+    let shown = said.split("Is this still right?\n").nth(1).unwrap_or_else(|| panic!("{said}"));
+    let lines: Vec<&str> = shown.lines().take_while(|l| l.starts_with("  ")).map(|l| l.split(" (").next().unwrap()).collect();
+    assert_eq!(lines, [
+        "  AGENTS.md and CLAUDE.md, line 1, names src/limit.js", "    deleted on 2026-02-02",
+        "  AGENTS.md and CLAUDE.md, line 2, names docs/setup.md", "    docs/install.md since 2026-03-03",
+        "  AGENTS.md and CLAUDE.md, line 6, names tests/unit/", "    tests/small since 2026-03-03",
+        "  web/AGENTS.md, line 1, names page.js", "    web/index.js since 2026-03-03",
+        "  web/AGENTS.md, line 1, names ../src/limit.js", "    deleted on 2026-02-02",
+    ], "{said}");
+    assert_eq!(code, before.1, "it is a question and no fault");
+    let all: Value = serde_json::from_str(&scan("", &["--json"]).0).unwrap();
+    assert_eq!((all["gone"].as_array().unwrap().len(), &all["gone"][1]["now"]), (5, &Value::from("docs/install.md")));
+    let sent = Command::new(BIN).env_clear().env("PATH", std::env::var("PATH").unwrap()).env("HOME", root.join("home")).current_dir(root).args(["send", "--show"]).output().unwrap();
+    assert!(out(&sent).contains("\"arrives\"") && !out(&sent).contains("gone") && !out(&sent).contains("limit.js"), "only this computer hears of them: {}", out(&sent));
+
+    // Also where the project is a part of a larger one.
+    let part = scan("web", &[]).0;
+    assert!(part.contains("AGENTS.md, line 1, names page.js\n    index.js since 2026-03-03") && !part.contains("limit.js"), "{part}");
 }

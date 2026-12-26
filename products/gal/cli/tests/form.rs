@@ -10,7 +10,7 @@ fn cases() -> Value {
 
 fn item(v: &Value) -> Item {
     let part = |k: &str| v.get(k).and_then(Value::as_object).cloned();
-    Item { when: part("when").unwrap_or_else(Map::new), on: part("on"), then: part("then").unwrap(), owner: None, until: None, r#ref: None }
+    Item { when: part("when").unwrap_or_else(Map::new), on: part("on"), then: part("then").unwrap(), owner: None, from: None, until: None, r#ref: None }
 }
 
 fn event(v: &Value) -> Event {
@@ -130,7 +130,7 @@ fn it_changes_texts_and_names_places_alike() {
 }
 
 fn some_step(target: &str) -> Event {
-    Event { by: "model".into(), effect: Some("run".into()), target: Some(target.into()), result: Some(target.into()), allowed: true, text: None, part: false }
+    Event { by: "model".into(), effect: Some("run".into()), target: Some(target.into()), result: Some(target.into()), allowed: true, ..Event::default() }
 }
 
 /// Whatever a command holds, it stays a text: for the small reader of steps, and for the one of the whole format.

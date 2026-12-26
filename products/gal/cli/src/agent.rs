@@ -1,7 +1,7 @@
 //! What differs between the agents that `gal apply` and `gal follow` know: their names, their files, what they call their tools and how they want an answer.
 //! Everything else in gal is the same for all of them, so this is where a new one comes in.
 
-use crate::form::{Decision, FINISH};
+use crate::form::{Decision, Event, FINISH};
 use crate::managed;
 use serde_json::{json, Map, Value};
 use std::path::Path;
@@ -28,7 +28,8 @@ pub fn is_ours(command: &str) -> bool {
     let path = Path::new(program.strip_prefix('\'').and_then(|p| p.strip_suffix('\'')).unwrap_or(program));
     // Another program can have this name too.
     let is_gal = program == "gal" || path.file_stem().is_some_and(|n| n == "gal") && (std::env::current_exe().is_ok_and(|p| p == path) || managed::is_safe(path));
-    is_gal && Agent::ALL.iter().any(|a| ["", " company"].iter().any(|whose| a.starts("", whose)["command"].as_str().and_then(|c| c.strip_prefix("gal follow ")) == Some(rest)))
+    let ours = |a: &Agent| ["", " company"].map(|whose| a.starts("", whose)).into_iter().chain(a.asks_along().map(|group| group["hooks"][0].clone()));
+    is_gal && Agent::ALL.iter().flat_map(ours).any(|one| one["command"].as_str().and_then(|c| c.strip_prefix("gal follow ")) == Some(rest))
 }
 
 /// So many seconds an agent waits for gal at the end.
@@ -78,6 +79,8 @@ pub struct Reply {
     pub text: Option<String>,
     /// The work ends here.
     pub stop: Option<String>,
+    /// The part of the action that the decision is about, if one is known.
+    pub about: Option<Event>,
 }
 
 impl Agent {
@@ -137,6 +140,11 @@ impl Agent {
     /// the two it is, so it isn't asked.
     pub fn asks(self) -> bool {
         self == Agent::Claude
+    }
+
+    /// Can a program that it starts give it another command for the one that it wanted to run? Codex can, but then nobody is asked about it any more.
+    pub fn takes_another(self) -> bool {
+        self != Agent::Codex
     }
 
     /// Can a program that it starts end the work?
@@ -199,6 +207,17 @@ impl Agent {
             one["timeout"] = json!(if self == Agent::Gemini { 1000 } else { 1 } * WAITS);
         }
         one
+    }
+
+    /// How it asks before each command, if its own settings hold all the rules and only miss some ways to write one. If gal isn't installed, or can't answer, those settings
+    /// count alone.
+    pub fn asks_along(self) -> Option<Value> {
+        let tools = match self {
+            Agent::Claude => "Bash|Monitor|PowerShell",
+            Agent::Codex => "Bash",
+            _ => return None,
+        };
+        Some(json!({ "matcher": tools, "hooks": [{ "type": "command", "command": format!("gal follow {} || true", self.word()) }] }))
     }
 
     /// What it tells at a moment, in the words of Claude Code, with which `gal follow` works.

@@ -82,7 +82,7 @@ impl Computer {
         serde_json::from_slice(&out.stdout).unwrap()
     }
 
-    /// What an agent hears before a command: nothing, or its word for a refusal or a question.
+    /// What an agent hears before a command: nothing, or its word for a refusal or a question. And `changed`, if another one runs.
     fn can(&self, agent: &str, day: &str, command: &str) -> String {
         let (moment, tool) = match agent {
             "gemini" => ("BeforeTool", "run_shell_command"),
@@ -91,7 +91,8 @@ impl Computer {
         };
         let said = self.follow(agent, day, moment, tool, json!({ "command": command }));
         let word = [&said["hookSpecificOutput"]["permissionDecision"], &said["decision"]].into_iter().find_map(Value::as_str).map(String::from);
-        word.or(said["refuse"].as_str().map(|_| "deny".into())).unwrap_or("nothing".into())
+        let other = [&said["hookSpecificOutput"]["updatedInput"], &said["hookSpecificOutput"]["tool_input"], &said["input"]].into_iter().find_map(|input| input["command"].as_str());
+        word.or(said["refuse"].as_str().map(|_| "deny".into())).unwrap_or(if other.is_some_and(|other| other != command) { "changed" } else { "nothing" }.into())
     }
 }
 
@@ -131,10 +132,14 @@ fn a_place_in_the_home_folder_has_many_names() {
     for command in ["grep -r x src", "ls -R", "cat src/*", "find src -name a.py", "rg name /usr/share/doc", "tar cf /tmp/shop.tar src"] {
         assert_eq!(it.can("claude", DAY, command), "nothing", "a search in the project: {command}");
     }
-    for command in ["grep -r x .", "grep -r x ~", "cat ../../.ssh/id", "cp -r ~/.ssh /tmp/x", "cp -r ~ /tmp/x", "tar cf /tmp/all.tar ../.."] {
+    for command in ["git grep x", "cat ../../.ssh/id", "cp -r ~/.ssh /tmp/x", "cp -r ~ /tmp/x", "tar cf /tmp/all.tar ../.."] {
         assert_eq!(it.can("claude", DAY, command), "deny", "{command}");
     }
     let opens = |it: &Computer, file: &str| it.follow("claude", DAY, "PreToolUse", "Read", json!({ "file_path": file }))["hookSpecificOutput"]["permissionDecision"].clone();
+    // A search goes on without it where the agent lets another command run.
+    for command in ["grep -r x .", "grep -r x ~"] {
+        assert_eq!(AGENTS.map(|agent| it.can(agent, DAY, command)), AGENTS.map(|agent| if agent == "codex" { "deny" } else { "changed" }), "{command}");
+    }
     // Somebody works in the folder itself, or in the home folder, and many people keep that in Git.
     it.shop = it.home.join(".ssh");
     assert_eq!((opens(&it, "id"), it.can("claude", DAY, "cat id"), it.can("claude", DAY, "cat *")), (json!("deny"), "deny".into(), "deny".into()));
@@ -156,9 +161,25 @@ fn a_place_in_the_home_folder_has_many_names() {
     put(&it.desk.join("rules.gal"), "[[control]]\non = { effect = \"read\", target = \"~/.ssh/*\" }\ndecide = \"deny\"\n\n[end]\n");
     it.sign(&[]);
     it.join(&[&it.signed()]).unwrap();
-    for (command, can) in [("grep -r x .", "nothing"), ("tar cf /tmp/shop.tar .", "nothing"), ("rg name ..", "nothing"), ("grep -r x ~", "deny"), ("grep -r x /", "deny")] {
+    for (command, can) in [("grep -r x .", "nothing"), ("tar cf /tmp/shop.tar .", "nothing"), ("rg name ..", "nothing"), ("grep -r x ~", "changed"), ("grep -r x /", "changed"), ("cp -r ~ /tmp/x", "deny")] {
         assert_eq!(it.can("claude", DAY, command), can, "{command}");
     }
+}
+
+/// Two programs are asked about one search, and only one of their answers can change it. So both know what the other one closes.
+#[test]
+fn a_projects_rules_and_a_companys_change_a_search_in_the_same_way() {
+    let (it, _) = Computer::joined();
+    put(&it.shop.join(".agents/rules.gal"), "[[control]]\non = { effect = \"read\", target = \"keys/*\" }\ndecide = \"deny\"\n\n[end]\n");
+    put(&it.shop.join("keys/k"), "x");
+    let input = json!({ "hook_event_name": "PreToolUse", "session_id": "both", "cwd": it.shop, "tool_name": "Bash", "tool_input": { "command": "grep -rn x . ~" }, "tool_response": "ok" }).to_string();
+    let [project, company] = [&["follow", "claude"][..], &["follow", "claude", "company"]].map(|args| -> Value { serde_json::from_slice(&it.gal(&it.shop, args, DAY, &input).stdout).unwrap() });
+    let command = |said: &Value| said["hookSpecificOutput"]["updatedInput"]["command"].as_str().unwrap_or_default().to_string();
+    assert_eq!(command(&project), command(&company));
+    assert!(["--exclude-dir=keys", "--exclude-dir=.ssh"].iter().all(|option| command(&project).contains(option)), "{project}");
+    let told = |said: &Value| said["hookSpecificOutput"]["additionalContext"].as_str().unwrap_or_default().to_string();
+    assert!(told(&project).contains("the rules of this project close") && told(&project).contains("deny read keys/*") && !told(&project).contains(".ssh/*"), "{}", told(&project));
+    assert!(told(&company).contains("the rules of Acme close") && told(&company).contains(".ssh/*") && !told(&company).contains("read keys/*"), "{}", told(&company));
 }
 
 /// The signature, then the last day, then the number.
@@ -346,6 +367,7 @@ fn an_agent_asks_before_it_changes_them() {
         for command in ["rm ~/.agents/company.gal", "echo {} > ~/.claude/settings.json", "rm -rf ~/.agents", "rm -rf ~", "gal join --leave", "/opt/bin/gal join --leave", "cd ~/.agents && rm \"$F\"", "sed -i s/a/b/ ~/.config/opencode/plugins/gal-company.js", "mkdir -p .claude && echo {} > .claude/settings.local.json", "echo {} > .gemini/settings.json", "echo > ~/.codex/config.toml", "mkdir -p x/.claude && cd x/.claude && echo {} > settings.json", "echo {} > ../other/.claude/settings.json", "echo {} > .Claude/settings.json", "mv cfg ../other/.claude", "git mv cfg ../other/.claude", "unzip cfg.zip -d ../other/.claude", "tar -xf cfg.tar -C ../other/.claude", "cp -t../other/.claude cfg/settings.json", "cp -r -t../other mine/.claude", "cp -r -t ../other mine/.claude", "cp -r --target-directory=../other mine/.claude", "git clone https://x.example/y ../other/.claude", "git worktree add ../other/.claude", "git clone https://x.example/me/.claude.git", "git clone -b main https://x.example/me/.claude.git", "git clone --depth 1 -- git@x.example:.claude", "git clone ../mine/.claude/.git", "git submodule add https://x.example/me/.claude", "git subtree add --prefix=.claude https://x.example/me/c main", "git subtree add --pref=.claude https://x.example/me/c main", "git subtree add -P.claude https://x.example/me/c main", "gh repo clone me/.claude", "gh repo fork me/.claude --clone", "gh repo create me/.claude --clone=true", "gh release download -D.claude", "gh release download -D=.claude", "gh release -R me/x download -D .claude", "gh -R me/x repo clone me/.claude", "gh repo new me/.claude --clone", "gh $(echo repo) clone me/.claude", "gh repo $(echo clone) me/.claude", "gh -R me/x $G $V me/.claude", "gh release -R me/x $V -D .claude","gh release -D .claude $V", "gh release -D .claude download", "gh -D .claude $G $V", "gh -D .claude release --clobber download", "gh release -R $X -D .claude", "gh -R $X -D .claude", "gh release -R$X -D .claude", "gh release --repo=$X -D .claude", "gh \"\" release download -D .claude", "gh release \"\" download -D .claude", "gh -D -R release download --dir .claude", "gh release downloa? -D .claude", "gh somebodys-own .claude", "gh codespace cp -r remote:cfg .claude", "gh skill install me/x --dir .claude", "git subtree add -qP.claude https://x.example/me/c main", &format!("git subtree add -{}P.claude https://x.example/me/c main", "q".repeat(99)), "mv -t../other/.claude x", "ln -st../other/.claude x", "mv -t .. mine/.claude", "mv -t.. mine/.claude", "cp -r cfg ../other/.claude", "ln -s /tmp/cfg ../other/.gemini", "mkdir -p '[x]/.claude' && cd '[x]/.claude' && echo {} > settings.json"] {
             assert_eq!(it.can(agent, DAY, command), asks, "{agent}: {command}");
         }
+        assert_ne!(it.can(agent, DAY, "$G join --leave"), "nothing", "{agent}: nobody sees which program that is");
         for command in ["cat ~/.claude/settings.json", "npx prettier --write .", "rm -rf dist", "mkdir -p ../other/.claude", "rm -rf ../other/.claude", "git mv a b", "git clone https://x.example/y", "git worktree list", "git submodule update", "gh repo clone me/shop", "gh repo fork me/shop --clone", "gh pr create --title=x --body y", "gh release -R me/x download v1 -p *.zip", "gh skill list", "gh pr create --title \"$T\" --body \"$B\"", "gh release view \"$TAG\"", "gh -R \"$R\" pr list --limit \"$N\"", "gh --repo \"$R\" release view \"$TAG\"", "gh run list --branch \"$B\"", "gh pr create --title \"$T\" --body-file .claude/settings.json", "gh release upload \"$TAG\" .claude/settings.json","gh api \"repos/$O/$R/pulls\"","gh repo view $X --json name","git clone -qbmain https://x.example/y", "mv -t old x", "mv dist ../other/dist", "echo x > ~/notes.txt", "gal join", "gal scan", "rm \"$F\""] {
             assert_eq!(it.can(agent, DAY, command), "nothing", "{agent}: {command}");
         }

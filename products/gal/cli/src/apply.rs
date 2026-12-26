@@ -24,14 +24,15 @@ use std::io::Write;
 use std::path::{Path, PathBuf};
 use toml_edit::{DocumentMut, Item as Toml};
 
-const USAGE: &str = "usage: gal apply [FOLDER] [--for AGENT] [--dry-run] [--import]
+const USAGE: &str = "usage: gal apply [FOLDER] [--for AGENT] [--dry-run] [--import | --remove]
 
 Gives Claude Code, Codex, Gemini CLI and OpenCode what .agents/rules.gal says, each
 in its own files. Run it again after every change. What you wrote in those files yourself stays.
 
   --for AGENT   claude, codex, gemini or opencode. Default: those that are set up here or installed
   --dry-run     show what would arrive and which files would change, and write nothing
-  --import      start the file with what .claude/settings.json refuses or asks about already";
+  --import      start the file with what .claude/settings.json refuses or asks about already
+  --remove      take everything out again that gal wrote here. .agents/rules.gal stays";
 
 /// Our own folder for texts: Claude Code reads every file in `.claude/rules`.
 const TEXTS: &str = ".claude/rules/gal/";
@@ -66,10 +67,12 @@ enum Way {
     Theirs,
 }
 
-/// Who can change these files can change every rule. Codex's sandbox guards them. Claude Code's own rules do it for its file tools, and `gal follow` for the rest.
+/// Who can change these files can change every rule, and one command takes them all out. Codex's sandbox guards the files. Claude Code's own rules do it for its file
+/// tools, and `gal follow` for the rest.
 pub fn guards() -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    OWN.iter().map(move |path| Item { when: Map::new(), on: Some(map(json!({ "effect": "write", "target": path.replace("/**", "/*") }))), then: map(json!({ "decide": "ask" })), owner: None, until: None, r#ref: None })
+    let files = OWN.iter().map(|path| json!({ "effect": "write", "target": path.replace("/**", "/*") }));
+    files.chain([json!({ "effect": "run", "target": "*gal apply*--remove*" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, from: None, until: None, r#ref: None })
 }
 
 /// The way for one item, with what is only half true about it, or why there is none.
@@ -206,6 +209,21 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
     }
 }
 
+/// The agent's own settings know no dates. So gal carries an item whose first day hasn't come, and says nothing until then.
+fn later(item: &Item, (way, note): (Way, Option<String>)) -> Found {
+    let Some(day) = item.from.as_ref().filter(|_| item.waits()) else { return Ok((way, note)) };
+    match way {
+        Way::Setting(name, _) if name != DEVELOPER => Err(format!("it counts from {day} on, and gal can't change a setting by itself: run gal apply then")),
+        _ => Ok((Way::Follow, Some(format!("it counts from {day} on{}", if item.then.contains_key("decide") { ", and gal try --past shows what it would stop" } else { "" })))),
+    }
+}
+
+/// Can a command do what this rule refuses, or asks about?
+fn in_a_command(item: &Item) -> bool {
+    let effect = item.on.as_ref().and_then(|on| on.get("effect")).and_then(Value::as_str);
+    matches!(effect, Some("read" | "write" | "run")) && item.word().and_then(|(_, value)| Decision::read(value.as_str()?)).is_some_and(|d| d > Decision::Allow)
+}
+
 /// What is said about each rule that another agent decides (Theorem 17: whoever judges by chance is passed in the end).
 const MISSES: &str = "another agent looks at it, and it can miss something";
 const DEVELOPER: &str = "developer_instructions";
@@ -331,6 +349,8 @@ pub struct Plan {
     servers: Servers,
     /// Does the record say what it should say? `gal follow` relies on it.
     recorded: bool,
+    /// Does the agent ask `gal` on this computer?
+    asked: bool,
 }
 
 #[derive(Debug, PartialEq)]
@@ -364,21 +384,30 @@ fn text_of(root: &Path, path: &str) -> Result<Option<String>, String> {
 const ON_THIS_COMPUTER: &str = "the settings on this computer switch off";
 
 impl Plan {
+    /// The items that the agent's own settings hold, and gal only where it is sure.
+    pub fn helps(&self) -> &BTreeSet<usize> {
+        &self.wrote.helps
+    }
+
     /// What `items` ask for, against what is in the project now. Nothing is written.
     pub fn new(root: &Path, items: &[Item], agent: Agent, record: &Record) -> Result<Plan, String> {
+        Plan::of(root, items, servers::of(root, agent)?, root.join(form::FILE).is_file(), agent, record)
+    }
+
+    /// With no items and no tool servers, and as if the project had no `.agents/rules.gal`, all that we wrote goes.
+    fn of(root: &Path, items: &[Item], servers: Servers, says: bool, agent: Agent, record: &Record) -> Result<Plan, String> {
         let before = record.wrote(agent);
         let (settings, programs) = agent.files();
         let mut parts = Parts::open(root, agent, &before)?;
         let mut theirs = parts.theirs(root);
         let was = before.settings.get("permissions.gal").and_then(|p| p["filesystem"][":workspace_roots"].as_object());
         theirs.closed = was.into_iter().flat_map(Map::keys).cloned().collect();
-        let mut ways: Vec<Found> = items.iter().map(|item| way(root, item, agent, &theirs)).collect();
+        let mut ways: Vec<Found> = items.iter().map(|item| way(root, item, agent, &theirs).and_then(|found| later(item, found))).collect();
         for (item, found) in items.iter().zip(&mut ways).filter(|(i, f)| f.is_ok() && i.is_at_the_end() && i.then.contains_key("say")) {
             if !items.iter().any(|i| i.on == item.on && i.when == item.when && i.then.contains_key("decide")) {
                 *found = Err("at the end a text is only heard together with decide".into());
             }
         }
-        let servers = servers::of(root, agent)?;
         let mut wrote = Wrote::default();
         let mut files: BTreeMap<String, String> = BTreeMap::new();
         let (mut texts, mut closed, mut commands): (Vec<String>, Vec<(String, &str)>, Vec<String>) = Default::default();
@@ -388,19 +417,25 @@ impl Plan {
                 Ok((Way::Text { paths, text }, _)) => drop(files.insert(format!("{TEXTS}{}.md", n + 1), format!("---\npaths:\n{}---\n\n{}\n", paths.iter().map(|p| format!("  - {}\n", json!(p))).collect::<String>(), text.trim()))),
                 Ok((Way::Rules(decision, rules, more), _)) => {
                     rules.iter().for_each(|r| wrote.rule(*decision, r.clone()));
-                    wrote.follows.extend(more.then_some(n));
+                    if *more { &mut wrote.follows } else { &mut wrote.helps }.insert(n);
                 }
                 Ok((Way::Setting(DEVELOPER, text), _)) => texts.extend(text.as_str().map(String::from)),
                 Ok((Way::Setting(name, value), _)) => drop(wrote.settings.insert(name.to_string(), value.clone())),
                 Ok((Way::Closed(path, word), _)) => closed.push((path.clone(), word)),
-                Ok((Way::Command(words, decision), _)) => commands.push(format!("prefix_rule(pattern = {}, decision = {:?})\n", json!(words), if *decision == Decision::Deny { "forbidden" } else { "prompt" })),
+                Ok((Way::Command(words, decision), _)) => {
+                    commands.push(format!("prefix_rule(pattern = {}, decision = {:?})\n", json!(words), if *decision == Decision::Deny { "forbidden" } else { "prompt" }));
+                    // gal can't ask there.
+                    wrote.helps.extend((*decision == Decision::Deny).then_some(n));
+                }
                 Ok((Way::Follow, _)) => drop(wrote.follows.insert(n)),
-                Ok((Way::Theirs, _)) | Err(_) => {}
+                Ok((Way::Theirs, _)) => drop(wrote.helps.insert(n)),
+                Err(_) => {}
             }
         }
+        wrote.helps.retain(|n| in_a_command(&items[*n]));
         wrote.ends = wrote.follows.iter().any(|n| items[*n].is_at_the_end());
         let texts = texts.iter().map(|t| t.trim()).collect::<Vec<_>>().join("\n\n");
-        let skills = root.join(SKILLS).is_dir() && root.join(form::FILE).is_file();
+        let skills = says && root.join(SKILLS).is_dir();
         let tools = match agent {
             Agent::Claude => "",
             Agent::Codex => "mcp_servers",
@@ -452,7 +487,7 @@ impl Plan {
                 }
             }
             Agent::Gemini => {
-                let shared = root.join("AGENTS.md").is_file() && root.join(form::FILE).is_file();
+                let shared = says && root.join("AGENTS.md").is_file();
                 if !theirs.has(NAMES) && (shared || !texts.is_empty()) {
                     // A person can have a GEMINI.md of their own for all projects, so that name stays.
                     let names = [shared.then_some("AGENTS.md"), Some("GEMINI.md"), (!texts.is_empty()).then_some(GEMINI_TEXT)];
@@ -509,7 +544,7 @@ impl Plan {
         // What somebody switched off on this computer doesn't arrive here. The files stay the same, because the others in the project get them too.
         let ignores = managed::ignores(agent, root);
         let carried = !wrote.follows.is_empty() && !ignores.hooks;
-        for way in &mut ways {
+        for (n, way) in ways.iter_mut().enumerate() {
             match way {
                 Ok((Way::Rules(..) | Way::Theirs, _)) if ignores.rules && !carried => *way = Err(format!("{ON_THIS_COMPUTER} a project's permission rules")),
                 // The agent's own rules carry it, and not what gal adds to them.
@@ -518,10 +553,12 @@ impl Plan {
                     *why = Some(format!("{half}, because {ON_THIS_COMPUTER} the programs that a project starts"));
                 }
                 Ok((Way::Follow, _)) if ignores.hooks => *way = Err(format!("{ON_THIS_COMPUTER} the programs that a project starts")),
+                Ok((_, why @ None)) if ignores.hooks && wrote.helps.contains(&n) => *why = Some(format!("some ways to write a command get past it, because {ON_THIS_COMPUTER} the programs that a project starts")),
                 _ => {}
             }
         }
-        Ok(Plan { agent, ways, wrote, changes, servers, recorded })
+        let asked = !ignores.hooks && !(wrote.helps.is_empty() && wrote.follows.is_empty());
+        Ok(Plan { agent, ways, wrote, changes, servers, recorded, asked })
     }
 
     /// What is ours in the files of this agent when only these changes were made.
@@ -653,6 +690,9 @@ impl Parts {
                 let ours = json!({ "hooks": [one] });
                 hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
             }
+        } else if let Some(ours) = self.agent.asks_along().filter(|_| !wrote.helps.is_empty()) {
+            let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
+            hooks.entry("PreToolUse").or_insert(json!([])).as_array_mut().ok_or(wrong("PreToolUse"))?.push(ours);
         }
         for (name, value) in &wrote.settings {
             match name.split_once('.') {
@@ -820,7 +860,7 @@ fn agents(files: &[Walked], asked: &[Agent], record: &Record) -> Vec<Agent> {
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut asked, mut dry, mut import) = (None, Vec::new(), false, false);
+    let (mut folder, mut asked, mut dry, mut import, mut remove) = (None, Vec::new(), false, false, false);
     let mut args = args.into_iter();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -830,6 +870,7 @@ pub fn run(args: Vec<String>) -> i32 {
             }
             "--dry-run" => dry = true,
             "--import" => import = true,
+            "--remove" => remove = true,
             "--for" => match args.next().as_deref().and_then(Agent::read) {
                 Some(agent) => asked.push(agent),
                 None => {
@@ -844,15 +885,19 @@ pub fn run(args: Vec<String>) -> i32 {
             _ => folder = Some(PathBuf::from(arg)),
         }
     }
+    if remove && (import || !asked.is_empty()) {
+        eprintln!("gal apply: --remove takes out everything, so it goes without --import and --for");
+        return 2;
+    }
     let folder = folder.unwrap_or_else(|| ".".into());
     let started = if import { take_over(&folder, dry) } else { Ok(String::new()) };
-    match started.map_err(Wrong::from).and_then(|first| if import && dry { Ok(first) } else { Ok(first + &apply(&folder, &asked, dry)?) }) {
+    match started.map_err(Wrong::from).and_then(|first| if import && dry { Ok(first) } else { Ok(first + &apply(&folder, &asked, dry, remove)?) }) {
         Ok(text) => {
             print!("{text}");
             0
         }
         Err(Wrong { why, half }) => {
-            eprintln!("gal apply: {why}.\n{}", if half { "Some files are changed already. Mend this, and run gal apply again." } else { "Nothing was changed." });
+            eprintln!("gal apply: {why}.\n{}", if half { "Some files are changed already. Mend this, and run the same command again." } else { "Nothing was changed." });
             1
         }
     }
@@ -870,18 +915,23 @@ impl From<String> for Wrong {
     }
 }
 
-fn apply(folder: &Path, asked: &[Agent], dry: bool) -> Result<String, Wrong> {
+fn apply(folder: &Path, asked: &[Agent], dry: bool, remove: bool) -> Result<String, Wrong> {
     let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
     let files = walk(&root, Limits::default()).map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?.files;
     let record = Record::read(&root)?;
     let (text, items) = match items(&root) {
+        _ if remove => Default::default(),
         Some(found) => found.map_err(|why| format!("{}: {why}", form::FILE))?,
         // The tool servers can go to the other agents without it.
         None if record == Record::default() && servers::of(&root, Agent::Codex)?.is_empty() => return Err(format!("there is no {} here. This is how one looks:\n\n{EXAMPLE}\nAll that it can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md", form::FILE).into()),
         // The file was taken away, so what we wrote goes too.
         None => Default::default(),
     };
-    let plans = agents(&files, asked, &record).into_iter().map(|a| Plan::new(&root, &items, a, &record)).collect::<Result<Vec<_>, _>>()?;
+    let plans = if remove {
+        Agent::ALL.into_iter().filter(|a| record.has(*a)).map(|a| Plan::of(&root, &[], Servers::default(), false, a, &record)).collect::<Result<Vec<_>, _>>()?
+    } else {
+        agents(&files, asked, &record).into_iter().map(|a| Plan::new(&root, &items, a, &record)).collect::<Result<Vec<_>, _>>()?
+    };
     let changed: Vec<&Change> = plans.iter().flat_map(|p| &p.changes).collect();
     if !dry {
         let new = Record::new(&text, plans.iter().map(|p| (p.agent.id().to_string(), p.wrote.clone())).collect());
@@ -907,7 +957,24 @@ fn apply(folder: &Path, asked: &[Agent], dry: bool) -> Result<String, Wrong> {
             write(&all[all.len() - 1], &(serde_json::to_string_pretty(&new).map_err(|e| e.to_string())? + "\n")).map_err(|e| Wrong { why: format!("{RECORD} can't be written: {}", e.kind()), half })?;
         }
     }
-    Ok(told(&project(&root), &items, &plans, &changed, dry, &files))
+    Ok(if remove { gone(&root, &changed, dry) } else { told(&project(&root), &items, &plans, &changed, dry, &files) })
+}
+
+/// After `--remove`.
+fn gone(root: &Path, changed: &[&Change], dry: bool) -> String {
+    if changed.is_empty() {
+        return "There is nothing here that gal apply wrote.\n".into();
+    }
+    let mut out = format!("{}\n{}", if dry { "Would take out" } else { "Taken out" }, listed(changed));
+    if !dry {
+        out += "\nFrom their next start on, your agents know nothing of it here.";
+        out += if root.join(form::FILE).is_file() { " .agents/rules.gal is still there, and gal apply brings everything back.\n" } else { "\n" };
+    }
+    out
+}
+
+fn listed(changed: &[&Change]) -> String {
+    changed.iter().map(|c| format!("  {}{}\n", c.path(), if matches!(c, Change::Remove(_)) { "  (taken away)" } else { "" })).collect()
 }
 
 /// An effect and a target.
@@ -1074,7 +1141,11 @@ fn names_nothing(items: &[Item], files: &[Walked]) -> Vec<String> {
         for (_, pattern) in item.patterns() {
             let text = |key: &str| pattern.get(key).and_then(Value::as_str);
             let Some(target) = text("target").filter(|_| matches!(text("effect"), None | Some("read" | "write"))) else { continue };
-            if !files.iter().any(|f| form::fits(target, &f.path)) {
+            // Elsewhere `**/.env` often means the top folder's `.env` too.
+            let top = target.strip_prefix("**/").and_then(|rest| Some((rest, files.iter().find(|f| form::fits(rest, &f.path) && !form::fits(target, &f.path))?)));
+            if let Some((rest, file)) = top {
+                out.push(format!("{}: this leaves out {}. Write an item for {rest} too", label(item), file.path));
+            } else if !files.iter().any(|f| form::fits(target, &f.path)) {
                 out.push(format!("{}: nothing here is called {target}", label(item)));
             }
         }
@@ -1112,16 +1183,22 @@ fn told(name: &str, items: &[Item], plans: &[Plan], changed: &[&Change], dry: bo
     if !nothing.is_empty() {
         out += &format!("Is the name right?\n{}\n", nothing.iter().map(|n| format!("  {}\n", table::clean(n))).collect::<String>());
     }
-    let paths: Vec<String> = changed.iter().map(|c| format!("  {}{}\n", c.path(), if matches!(c, Change::Remove(_)) { "  (taken away)" } else { "" })).collect();
-    out += &match (paths.is_empty(), dry) {
+    out += &match (changed.is_empty(), dry) {
         (true, _) => "Your agents have it. Nothing to change.\n".to_string(),
-        (false, true) => format!("Would change\n{}", paths.concat()),
-        (false, false) => format!("Changed\n{}", paths.concat()),
+        (false, true) => format!("Would change\n{}", listed(changed)),
+        (false, false) => format!("Changed\n{}", listed(changed)),
     };
     if plans.iter().any(|p| !p.wrote.follows.is_empty()) {
         out += "\nPart of this is carried by gal itself, so everyone on the project needs it installed.\nWithout it their agents refuse to act.\n";
     }
-    if plans.iter().any(|p| p.agent == Agent::Codex && !p.wrote.follows.is_empty()) {
+    if plans.iter().all(|p| p.wrote.follows.is_empty()) && plans.iter().any(|p| p.asked) {
+        out += "\ngal also reads each command before it runs, because your agent's own settings miss some ways to write one.\nWhere gal isn't installed, those settings count alone.\n";
+    }
+    // The rest of the page is about whether a rule arrives, and this about whether it is a good one.
+    if !changed.is_empty() && plans.iter().any(|p| p.asked && [Agent::Claude, Agent::Codex].contains(&p.agent)) {
+        out += "\nWhat would these rules have stopped in your last 7 days? gal try --past shows it.\n";
+    }
+    if plans.iter().any(|p| p.agent == Agent::Codex && p.asked) {
         out += "Codex waits until you trust it: type /hooks in Codex. Once is enough, also after a change here.\n";
     }
     if plans.iter().any(|p| p.agent == Agent::Gemini && p.wrote != Wrote::default()) {

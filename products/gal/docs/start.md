@@ -10,7 +10,9 @@ You write things down for your coding agents: instructions, skills, settings. Th
 curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
 ```
 
-It puts one program, `gal`, into `~/.local/bin`, for you alone. It works on Linux and on a Mac, and on Windows inside [WSL](https://learn.microsoft.com/windows/wsl/install). The [script](https://github.com/gal-run/gal/blob/main/products/gal/release/install.sh) is short, and it holds the sum of each program: a file that isn't the one we built isn't installed. Run it again for a newer version. To remove it, delete the file.
+It puts one program, `gal`, into `~/.local/bin`, for you alone. It works on Linux and on a Mac, and on Windows inside [WSL](https://learn.microsoft.com/windows/wsl/install). The [script](https://github.com/gal-run/gal/blob/main/products/gal/release/install.sh) is short, and it holds the sum of each program: a file that isn't the one we built isn't installed. Run it again for a newer version.
+
+To leave, run `gal apply --remove` in each project where you ran `gal apply`: it takes out what `gal` wrote, and nothing of yours. Then delete `~/.local/bin/gal`.
 
 To build it yourself you need [Rust](https://rustup.rs). In a copy of the repository: `cd products/gal/cli && cargo install --locked --path .`. The programs that we hand out come from [this script](https://github.com/gal-run/gal/blob/main/products/gal/release/build.sh), and it gives you the same bytes.
 
@@ -52,6 +54,14 @@ gal try
 
 It breaks each rule on purpose, in your own agents and in a copy of your project, and shows which ones held. No model is asked. [How it works](try.md).
 
+And see whether it would be in the way:
+
+```
+gal try --past
+```
+
+It asks your rules about what your agents did here in the last 7 days, and shows [what they would have stopped](try.md#what-a-rule-would-have-stopped).
+
 ## Start from what you have
 
 You have written lines for your agents already. `gal suggest` reads them, and shows which ones can hold as rules. You take those that say what you meant:
@@ -61,7 +71,9 @@ gal suggest
 gal suggest --take 1,3 --owner Dana
 ```
 
-[How it works](suggest.md). The same rules can hold for every change before it is merged, whoever made it: [`gal check`](check.md).
+[How it works](suggest.md). Nothing written yet? `gal suggest --usual` shows [ready rules](suggest.md#ready-rules) that fit what is in your project, without a model.
+
+The same rules can hold for every change before it is merged, whoever made it: [`gal check`](check.md).
 
 ## What to write
 

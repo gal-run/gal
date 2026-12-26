@@ -6,7 +6,9 @@
 //!
 //! Read-only: nothing is written, started or sent.
 
+use crate::apply;
 use crate::compose::{self, combinations_view, Combinations};
+use crate::gone;
 use crate::loading::{self, loading_view, Loading};
 use crate::parts::{self, parts_view, Parts};
 use crate::portable::{self, portability_view, Portability};
@@ -120,7 +122,8 @@ pub fn run(args: Vec<String>) -> i32 {
         return 0;
     }
     if !studies && !halves_only {
-        let report = report::build(&folder, project(&folder), &found.files, &asked, std::env::var_os("PATH").as_deref());
+        let mut report = report::build(&folder, project(&folder), &found.files, &asked, std::env::var_os("PATH").as_deref());
+        report.gone = gone::gone(&folder, &apply::without_ours(&folder, &found.files));
         if json {
             println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         } else {

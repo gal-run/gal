@@ -21,7 +21,7 @@ gal scan --gal                everything that decides what Claude Code does here
 | **no** | it doesn't read it |
 | **not known** | the agent's documentation doesn't say |
 
-`--all` says why an answer is *partly*. A limit that you can't change, such as one that the agent's maker set, isn't counted among the things to fix.
+Below the table you read why an answer is *partly*. If there are several reasons, `--all` lists them. A limit that you can't change, such as one that the agent's maker set, isn't counted among the things to fix.
 
 The answers come from your files and from each agent's documentation. For Claude Code and Codex we also started both agents on the files of 782 public projects and corrected what the documentation leaves out. The scan and the agents agree in 1,719 of 1,728 answers. That was about the files at the top of a project. For an `AGENTS.md` in a subfolder we started both agents on 21 made-up projects, and Claude Code on 186 public ones, with 1,574 such files. 445 of them didn't arrive. The scan names the reason for each, and warned about none that did arrive.
 
@@ -42,6 +42,22 @@ Those that have files in the project, those that are installed on your computer,
 - A `CLAUDE.md` in a folder above your project. Claude Code then doesn't read your `AGENTS.md`, and doesn't tell you.
 - An `AGENTS.md` in a subfolder, such as `web/AGENTS.md`. Claude Code reads it when it opens a file there, but not if a `CLAUDE.md` lies at the top of the project, even one that holds only `@AGENTS.md`. You get the command that repairs it. If a file at the top names `web/AGENTS.md`, the model can open it, and the answer is *partly*. If `web/CLAUDE.md` is there too, you have said what Claude Code should know there, and there is nothing to fix. Codex reads it only when you start it in that folder.
 - A file that is too long for an agent, and a file that hides another one. Codex reads 32 KiB. For a longer file you get the line that raises its limit in the project. Codex heeds it only in a project that you trust.
+
+### Is this still right?
+
+A line stays when the file that it names goes. If git says that a file or a folder was deleted or got another name, you see it at the end:
+
+```
+Is this still right?
+  AGENTS.md, line 12, names docs/setup.md
+    docs/install.md since 2026-03-03 (1a2b3c4)
+  AGENTS.md, line 31, names src/limit.js
+    deleted on 2026-02-02 (5d6e7f8)
+```
+
+This is a question and no fault, so `--check` doesn't count it. The line may be right: it can speak of a file that a program makes, or of another repository. A line that says itself that something was removed isn't shown. Nothing of this goes to a server with [`gal send`](send.md).
+
+## How far it looks
 
 It looks at the names of up to 50,000 files, at most 16 folders deep, and says so when there are more. It leaves out `node_modules`, `.git`, `dist`, `target`, an installed Python and caches.
 

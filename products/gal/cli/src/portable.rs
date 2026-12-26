@@ -119,21 +119,21 @@ pub struct Found {
 /// What is here, in the study's order. A skill is a folder with a `SKILL.md`, and counts once.
 pub fn found(walked: &[Walked]) -> Vec<Found> {
     let mut out: Vec<Found> = Vec::new();
-    let families = || table().items.iter().flat_map(|i| i.paths.iter().map(move |p| (p.as_str(), i.id.as_str())));
+    let mut families: Vec<(&str, &str, Vec<String>)> = table().items.iter().flat_map(|i| i.paths.iter().map(move |p| (p.as_str(), i.id.as_str(), Vec::new()))).collect();
     let mut others: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for file in walked {
         let segments: Vec<&str> = file.path.split('/').collect();
-        let known = families().any(|(p, _)| parts::names(p.trim_end_matches('/'), p.ends_with('/'), &segments));
+        let mut known = false;
+        for (_, item, files) in families.iter_mut().filter(|(p, ..)| parts::names(p.trim_end_matches('/'), p.ends_with('/'), &segments)) {
+            known = true;
+            files.extend(Some(file.path.clone()).filter(|path| *item != "foreign-skill-paths" || path.ends_with("/SKILL.md")));
+        }
         let own = || SEEN.iter().find(|(name, _)| file.path == *name).map(|(name, _)| name.to_string());
         if let Some(family) = registry::instructions(&file.path).or_else(own).filter(|_| !known) {
             others.entry(family).or_default().push(file.path.clone());
         }
     }
-    let listed = families().filter(|(_, item)| !matches!(*item, "hook-format" | "plugin-format")).map(|(family, item)| {
-        let holds = |path: &str| parts::names(family.trim_end_matches('/'), family.ends_with('/'), &path.split('/').collect::<Vec<_>>());
-        let skill = |path: &str| item != "foreign-skill-paths" || path.ends_with("/SKILL.md");
-        (family.to_string(), Some(item), walked.iter().map(|w| w.path.clone()).filter(|p| holds(p) && skill(p)).collect::<Vec<_>>())
-    });
+    let listed = families.into_iter().filter(|(_, item, _)| !matches!(*item, "hook-format" | "plugin-format")).map(|(family, item, files)| (family.to_string(), Some(item), files));
     for (family, item, files) in listed.chain(others.into_iter().map(|(family, files)| (family, None, files))) {
         if !files.is_empty() {
             // One file alone goes by its own path: it may lie in a folder.

@@ -8,6 +8,7 @@
 use crate::agent;
 use crate::apply;
 use crate::form;
+use crate::gone::Gone;
 use crate::loading::loading_view;
 use crate::portable;
 use crate::record::Record;
@@ -20,6 +21,7 @@ use crate::walk::Walked;
 use crate::watch;
 use serde::{Deserialize, Serialize};
 use serde_json::Value;
+use std::cell::OnceCell;
 use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -104,6 +106,9 @@ pub struct Report {
     pub agents_found: bool,
     pub arrives: Vec<Row>,
     pub fixes: Vec<Fix>,
+    /// Lines that name what git says is gone. Only this computer hears of them.
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    pub gone: Vec<Gone>,
     /// The day the agents' documentation was read.
     pub documentation_read: String,
 }
@@ -173,7 +178,7 @@ const MOST_LINKS: usize = 40;
 pub fn needs(root: &Path, files: &[Walked]) -> BTreeSet<String> {
     let folder = Folder::new(root, files);
     let settings = agent::Agent::ALL.into_iter().flat_map(|a| [a.files().0, a.files().1]).chain([".claude/settings.local.json", servers::FILE]);
-    let known = portable::found(files).into_iter().flat_map(|f| f.files).chain(settings.map(String::from)).chain(files.iter().map(|f| f.path.clone()).filter(|p| p.starts_with(".agents/")));
+    let known = folder.found().iter().flat_map(|f| f.files.clone()).chain(settings.map(String::from)).chain(files.iter().map(|f| f.path.clone()).filter(|p| p.starts_with(".agents/")));
     // Of a skill only its first page is read.
     let mut out: BTreeSet<String> = known.filter(|p| !p.contains("skills/") || p.ends_with("/SKILL.md")).collect();
     let mut step: Vec<String> = out.iter().cloned().collect();
@@ -191,11 +196,16 @@ struct Folder<'a> {
     files: &'a [Walked],
     /// The size of each, by its path.
     sizes: HashMap<&'a str, u64>,
+    found: OnceCell<Vec<portable::Found>>,
 }
 
 impl<'a> Folder<'a> {
     fn new(root: &'a Path, files: &'a [Walked]) -> Self {
-        Self { root, files, sizes: files.iter().map(|f| (f.path.as_str(), f.bytes)).collect() }
+        Self { root, files, sizes: files.iter().map(|f| (f.path.as_str(), f.bytes)).collect(), found: OnceCell::new() }
+    }
+
+    fn found(&self) -> &[portable::Found] {
+        self.found.get_or_init(|| portable::found(self.files))
     }
 
     fn has(&self, path: &str) -> bool {
@@ -217,6 +227,12 @@ impl<'a> Folder<'a> {
             None => Some(("lies outside the project", "into the project")),
             Some(p) => (!top.join(p).exists()).then_some(("isn't there", "back")),
         }
+    }
+
+    /// The file that a wrong path means, as it is right from here: `../AGENTS.md` for `AGENTS.md` in `.claude/CLAUDE.md`.
+    fn meant(&self, path: &str, import: &str) -> Option<String> {
+        let all = (0..=path.matches('/').count()).map(|n| "../".repeat(n) + import.trim_start_matches("../"));
+        all.map(|p| (beside(path, &p), p)).find(|(place, _)| self.wrong(place).is_none() && self.root.join(place).is_file()).map(|(_, p)| p)
     }
 
     /// The project's settings for Codex, also when gal wrote all of them. Then they aren't in the list.
@@ -449,9 +465,9 @@ fn arrives(folder: &Folder, agent: &str, found: &portable::Found, path: &str) ->
     let (answer, why) = found.answer(agent, path);
     // What the agent reads in AGENTS.md, it doesn't miss in a CLAUDE.md that says no more.
     let agents = beside(path.trim_start_matches(".claude/"), "AGENTS.md");
-    let same = || portable::found(folder.files).into_iter().find(|f| f.files.contains(&agents) && holds(folder, &agents, path));
+    let same = || folder.found().iter().find(|f| f.files.contains(&agents) && holds(folder, &agents, path));
     match (name, answer) {
-        ("CLAUDE.md", Answer::No) => same().map_or(cell(answer, why), |found| arrives(folder, agent, &found, &agents)),
+        ("CLAUDE.md", Answer::No) => same().map_or(cell(answer, why), |found| arrives(folder, agent, found, &agents)),
         _ => cell(answer, why),
     }
 }
@@ -529,8 +545,10 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
     let agents: Vec<Agent> = all.iter().filter(|a| mine.contains(&a.id)).cloned().collect();
     let mut fixes = Vec::new();
 
-    let mut rows: Vec<(portable::Found, Row)> = portable::found(files)
-        .into_iter()
+    let mut rows: Vec<(portable::Found, Row)> = folder
+        .found()
+        .iter()
+        .cloned()
         .filter(|found| !(found.files.iter().all(|p| p.ends_with("CLAUDE.md") && pair(&folder, &beside(p, "AGENTS.md")) == Some(Pair::One))))
         .map(|found| {
             let answer = |agent: &Agent| {
@@ -575,6 +593,7 @@ pub fn build(root: &Path, project: String, files: &[Walked], asked: &[&str], pat
         agents_found,
         arrives: once.into_iter().chain(rows.into_iter().map(|(_, row)| row)).collect(),
         fixes,
+        gone: Vec::new(),
         documentation_read: portable::documentation_read().to_string(),
     }
 }
@@ -643,7 +662,8 @@ fn broken_files(folder: &Folder, agents: &[Agent], fixes: &mut Vec<Fix>) {
             }
             for import in imports(&text) {
                 if let Some((why, to)) = folder.wrong(&beside(path, &import)).filter(|_| !import.starts_with(['~', '/'])) {
-                    fixes.push(say(format!("{path} pulls in {import}, which {why}."), format!("Put the file {to}, or take @{import} out.")));
+                    let todo = folder.meant(path, &import).map_or(format!("Put the file {to}, or take @{import} out."), |right| format!("Write @{right} instead: that file is there."));
+                    fixes.push(say(format!("{path} pulls in {import}, which {why}."), todo));
                 }
             }
         }

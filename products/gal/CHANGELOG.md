@@ -6,13 +6,27 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Added
 
+- **Your rules hold however a command is written.** An agent's own settings know only some ways to write a command, and their makers say so. Claude Code and Codex now also ask `gal` before each command, and it sees `git -C . push`, `sh -c 'cat .env'`, `F=.env; cat "$F"` and `cat "$(pwd)/.env"` too ([how](docs/apply.md#however-a-command-is-written)). It refuses only what is surely against a rule. Where `gal` isn't installed, the agent's own settings count alone, and nobody is stopped. Run `gal apply` once to get it.
+- **`gal try --past` shows what a rule would have stopped** in what your agents did here in the last days, before it holds up good work. It asks no model and starts nothing ([how](docs/try.md#what-a-rule-would-have-stopped)). `gal suggest` shows the same for each rule that it proposes. It rests on the paper on enforcement, Theorem 18.
+- **`gal suggest --usual` shows ready rules that fit what is in your project**, without a model: keys that git leaves out, the tests, checks before a commit, migrations that others have already, and commands with which something goes out. Each one names the file that speaks for it ([how](docs/suggest.md#ready-rules)).
+- **A rule can have a first day:** `from = "2027-02-01"`. Until then it stops nothing, and `gal try --past` shows what it would stop ([the format](docs/format.md#who-decided-and-until-when)). An older `gal` doesn't know the word, so there the rule counts at once.
+- **`gal scan` asks "Is this still right?"** when a line for your agents names a file that git says was deleted or has another name now ([how](docs/scan.md#is-this-still-right)). It counts it as no fault.
+- **`gal apply --remove` takes out everything again** that `gal` wrote in a project, with one command ([how](docs/apply.md#what-it-does-to-your-files)).
 - **An address for your monitor:** `GET /healthz` at the web app says whether every service behind it answers ([how](docs/server.md#keep-it-safe-and-new)).
+
+### Changed
+
+- **`gal` stops much less that is harmless.** `ls -la .env`, `[ -f .env ]` and `git commit -m "The key is in .env"` name a file and open none, so a rule against reading it lets them through. A search or a copy counts for the files that it would really open: `grep -r x src` goes on, and so does `grep -r x . --exclude=.env`.
+- **A search goes on without what your rules close.** Claude Code, Gemini CLI and OpenCode run `grep -r key .` with `--exclude=.env` added, and the agent hears that it was changed. Before, it was refused, and the agent had to write it again. In Codex, the sandbox closes the file, and the search went on already.
+- **A script that the agent has just written counts as what it does**, and the refusal says where in the script it stands. What the project had before counts as the project's ([how](docs/limits.md)).
+- **A refusal names the file that a command would open without naming it**, and says how to leave it out.
 
 ### Fixed
 
 - **`gal scan` says what happens to an `AGENTS.md` in a subfolder.** With a `CLAUDE.md` at the top of the project, Claude Code doesn't load it, and the scan said *yes*. Now it says *no* and gives you the command that repairs it, or *partly* if a file at the top names it, because then the model can open it. Codex reads it only when you start it in that folder: the scan said *yes* there too, and now says *partly*. In a pipeline with `gal scan --check` this can be a new thing to fix.
 - **A large project hides nothing from `gal scan`.** It stopped after 5,000 files, in the order of their names. So an installed Python in `.venv` came first and could hide your `AGENTS.md`, and the scan said that nothing was written for an agent. Now it looks at up to 50,000 files, those at the top first, and leaves out an installed Python and caches.
 - **The command that adds `@AGENTS.md` to your `CLAUDE.md` works for every file.** If the last line had no end, the command glued it to that line, where it does nothing, and the scan then said that there was nothing to fix. Whoever has it there is told now.
+- **`gal apply` tells you when `**/.env` leaves out the `.env` in the top folder**, and `gal scan` the right path when a file pulls in one that lies elsewhere in the project.
 - **An address under the documentation that doesn't exist says so.** The web app answered with an error of the server.
 - **[`gal remember`](docs/remember.md) is in the menu of the documentation.**
 - **One team can't slow a server down for the others any more.** Teams don't wait for each other's writes, and a team has [limits](docs/service.md#what-they-keep): 64 MB in each folder of a service, 8 MB for one project with its history, and four requests of one kind at once. If newer decisions have no room, the page and the evidence say so, and the older ones don't look as if they still counted. Before, one team that sent 40 full reports made another one wait for almost 5 seconds.

@@ -1,6 +1,9 @@
+#![allow(dead_code)] // Not every test needs all of it.
+
 use std::io::{Read, Write};
 use std::net::TcpListener;
 use std::thread::{spawn, JoinHandle};
+use std::time::{SystemTime, UNIX_EPOCH};
 
 /// A server that takes so many reports, says yes to each, and gives them back.
 pub fn takes(n: usize) -> (String, JoinHandle<Vec<String>>) {
@@ -26,4 +29,24 @@ pub fn says(n: usize, answer: String) -> (String, JoinHandle<Vec<String>>) {
         }
     };
     (to, spawn(move || (0..n).map(|_| one()).collect()))
+}
+
+/// A time so many seconds ago, as the agents write it.
+pub fn at(ago: i64) -> String {
+    let t = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64 - ago;
+    let (mut year, mut month, mut day) = (1970, 1, t / 86_400 + 1);
+    let long = |y: i64, m: i64| match m {
+        2 => 28 + i64::from(y % 4 == 0),
+        4 | 6 | 9 | 11 => 30,
+        _ => 31,
+    };
+    while day > long(year, month) {
+        day -= long(year, month);
+        month += 1;
+        if month > 12 {
+            (year, month) = (year + 1, 1);
+        }
+    }
+    let s = t % 86_400;
+    format!("{year}-{month:02}-{day:02}T{:02}:{:02}:{:02}.123Z", s / 3600, s / 60 % 60, s % 60)
 }

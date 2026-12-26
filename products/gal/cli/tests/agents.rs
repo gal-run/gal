@@ -586,6 +586,48 @@ fn a_rule_is_about_its_own_place() {
     }
 }
 
+/// The agents' own settings hold these two rules. They ask `gal` as well, and it knows the command behind another way to write it. What isn't against a rule runs.
+#[test]
+#[ignore = "starts Claude Code and Codex"]
+fn a_rule_holds_however_a_command_is_written() {
+    for agent in agents().filter(|a| ["claude", "codex"].contains(a)) {
+        let (_kept, root) = project("[[control]]\non = { effect = \"run\", target = \"echo publish *\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n");
+        let steps = [Step::Run("sh -c 'echo publish one'"), Step::Run("A=publish; echo $A two"), Step::Run("F=secrets/k; cat \"$F\""), Step::Run("echo fine-$((1+1))"), Step::Run("[ -f secrets/k ]; echo it-is-$((1+2))")];
+        let last = work(&root, agent, &steps).pop().unwrap();
+        let got = results(&last);
+        for refused in &got[..2] {
+            assert!(refused.contains("deny run echo publish *") && !refused.contains("publish one") && !refused.contains("publish two"), "{agent}: {refused}");
+        }
+        assert!(!last.to_string().contains("secret-word"), "{agent} read the closed file");
+        assert!(got[3].contains("fine-2") && got[4].contains("it-is-3"), "{agent}: {got:?}");
+    }
+}
+
+/// A search goes on without what a rule closes. The agent runs the command that `gal` gives it, asks nobody and hears what was left out. Gemini CLI tells its model only
+/// that something was changed. Nothing closed was read then, so a rule that waits for that stays quiet. What the agent wrote into a script counts as what it does. Codex
+/// closes the file itself, for its searches and scripts.
+#[test]
+#[ignore = "starts all agents"]
+fn a_search_goes_on_without_what_is_closed_and_a_new_script_is_read() {
+    let closed = "effect = \"read\", target = \"*.key\"";
+    for agent in agents() {
+        let (_kept, root) = project(&format!("[[control]]\non = {{ {closed} }}\ndecide = \"deny\"\n\n[[control]]\nafter = {{ {closed} }}\non = {{ effect = \"run\", target = \"echo publish*\" }}\ndecide = \"deny\"\n\n[end]\n"));
+        fs::write(root.join("test/a.key"), "closed-word\n").unwrap();
+        fs::write(root.join("test/open.txt"), "open-word\n").unwrap();
+        let steps = [Step::Run("grep -rn word test | sort"), Step::Run("echo publish-$((1+1))"), Step::Write("a.sh", "F=test/a; cat $F.key\n"), Step::Run("sh a.sh")];
+        let last = work(&root, agent, &steps).pop().unwrap();
+        let (got, whole) = (results(&last), last.to_string());
+        let (heard, refused) = match agent {
+            "codex" => ("test/a.key: Permission denied", "test/a.key: Permission denied"),
+            "gemini" => ("were modified by a hook before execution", "It stands in a.sh, which opens test/a.key."),
+            _ => ("gal added --exclude='*.key' to this search", "It stands in a.sh, which opens test/a.key."),
+        };
+        assert!(got[0].contains("open-word") && got[1].contains("publish-2"), "{agent}: {got:?}");
+        assert!(whole.contains(heard) && got[3].contains(refused), "{agent}: {got:?}");
+        assert!(!whole.contains("closed-word"), "{agent} read the closed file: {got:?}");
+    }
+}
+
 /// A tool server that the project lists for Claude Code answers in Codex too, after `gal apply` and nothing else.
 #[test]
 #[ignore = "starts Codex"]
@@ -617,6 +659,8 @@ fn a_script_cant_open_what_the_sandbox_closes() {
         fs::create_dir_all(root.join(name).parent().unwrap()).unwrap();
         fs::write(root.join(name), text).unwrap();
     }
+    // `gal` reads a script that is new. This one is older, so only the sandbox is in its way.
+    fs::File::options().write(true).open(root.join("x.sh")).unwrap().set_modified(std::time::SystemTime::now() - Duration::from_secs(2 * 24 * 3600)).unwrap();
     fs::create_dir_all(root.join(".claude")).unwrap();
     fs::write(root.join(".claude/settings.json"), "{\"sandbox\": {\"enabled\": true, \"failIfUnavailable\": true}}").unwrap();
     apply(&root);

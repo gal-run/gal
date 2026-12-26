@@ -2,13 +2,13 @@
 
 mod common;
 
-use common::takes;
+use common::{at, takes};
 use serde_json::{json, Value};
 use std::fs;
 use std::io::Write;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::time::{Duration, SystemTime, UNIX_EPOCH};
+use std::time::{Duration, SystemTime};
 
 const RULES: &str = "[[control]]\nafter = { effect = \"read\", target = \"test/*\" }\non = { effect = \"run\", target = \"npm publish*\" }\ndecide = \"deny\"\n\n[end]\n";
 
@@ -16,26 +16,6 @@ struct Place {
     _kept: tempfile::TempDir,
     root: PathBuf,
     home: PathBuf,
-}
-
-/// A time so many seconds ago, as the agents write it.
-fn at(ago: i64) -> String {
-    let t = SystemTime::now().duration_since(UNIX_EPOCH).unwrap().as_secs() as i64 - ago;
-    let (mut year, mut month, mut day) = (1970, 1, t / 86_400 + 1);
-    let long = |y: i64, m: i64| match m {
-        2 => 28 + i64::from(y % 4 == 0),
-        4 | 6 | 9 | 11 => 30,
-        _ => 31,
-    };
-    while day > long(year, month) {
-        day -= long(year, month);
-        month += 1;
-        if month > 12 {
-            (year, month) = (year + 1, 1);
-        }
-    }
-    let s = t % 86_400;
-    format!("{year}-{month:02}-{day:02}T{:02}:{:02}:{:02}.123Z", s / 3600, s / 60 % 60, s % 60)
 }
 
 fn earlier(file: &Path, seconds: u64) {
@@ -81,9 +61,9 @@ impl Place {
     }
 
     /// The agent asks before it does something.
-    fn asks(&self, agent: &str, session: &str, moment: &str, command: &str) {
+    fn asks(&self, agent: &str, session: &str, moment: &str, command: &str) -> String {
         let call = json!({ "hook_event_name": moment, "session_id": session, "cwd": self.root, "tool_name": "Bash", "tool_input": { "command": command }, "tool_response": "" });
-        self.with(&["follow", agent], &call.to_string(), &[]);
+        self.with(&["follow", agent], &call.to_string(), &[]).1
     }
 
     /// Claude Code's own list: each tool with what it gave back, or none if it is still at work.
@@ -105,6 +85,28 @@ impl Place {
             lines.push(line(json!({ "type": "function_call_output", "call_id": format!("c{n}"), "output": "x" })));
         }
         self.put(&self.home.join(format!(".codex/sessions/2026/12/24/rollout-{session}.jsonl")), &(lines.join("\n") + "\n"));
+    }
+
+    /// What Claude Code did in one session: each tool with what it got, how long ago, and what it gave back. With `false` it went wrong, or somebody refused it.
+    fn did(&self, session: &str, all: &[(&str, Value, i64, bool, &str)]) {
+        let name: String = self.root.to_string_lossy().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
+        let line = |ago: i64, part: Value| json!({ "type": "x", "cwd": self.root, "timestamp": at(ago), "message": { "content": [part] } }).to_string();
+        let lines = all.iter().enumerate().flat_map(|(n, (tool, input, ago, well, said))| {
+            let id = format!("t{n}");
+            [line(*ago, json!({ "type": "tool_use", "id": id, "name": tool, "input": input })), line(*ago, json!({ "type": "tool_result", "tool_use_id": id, "is_error": !well, "content": said }))]
+        });
+        self.put(&self.home.join(format!(".claude/projects/{name}/{session}.jsonl")), &(lines.collect::<Vec<_>>().join("\n") + "\n"));
+    }
+
+    /// The same for Codex, which writes one line when something is over.
+    fn did_in_codex(&self, session: &str, all: &[(Value, i64)]) {
+        let first = json!({ "timestamp": at(9), "type": "session_meta", "payload": { "id": session, "cwd": self.root } }).to_string();
+        let lines = all.iter().map(|(item, ago)| json!({ "timestamp": at(*ago), "type": "event_msg", "payload": { "type": "item_completed", "item": item } }).to_string());
+        self.put(&self.home.join(format!(".codex/sessions/2026/12/24/rollout-{session}.jsonl")), &(std::iter::once(first).chain(lines).collect::<Vec<_>>().join("\n") + "\n"));
+    }
+
+    fn rules(&self, text: &str) {
+        self.put(&self.root.join(".agents/rules.gal"), &format!("{text}\n[end]\n"));
     }
 
     /// Those that the scan names, as it says it.
@@ -241,4 +243,104 @@ fn reports_go_out_by_themselves() {
     assert!(!keep.exists() && !it.gal(&["scan"]).1.contains("isn't up to date"));
     assert!(it.gal(&["send", "--stop"]).1.contains("Nothing went out by itself."));
     assert_eq!(it.gal(&["send", "--stop", "--keep"]).0, 2);
+}
+
+const DAY: i64 = 86_400;
+
+fn runs(command: &str) -> Value {
+    json!({ "command": command })
+}
+
+/// The rules are asked about what was done before anybody wrote them, and nothing of it is started again.
+#[test]
+fn the_last_days_show_what_a_rule_would_have_stopped() {
+    let it = Place::new();
+    it.put(&it.root.join(".env"), "KEY=made-up\n");
+    it.put(&it.root.join("README.md"), "# Shop\n");
+    it.rules("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"ask\"\n\n[[control]]\non = { effect = \"write\", target = \"dist/*\" }\ndecide = \"deny\"\nfrom = \"9000-01-08\"\n");
+    it.did("one", &[
+        ("Bash", runs("cat .env"), 9 * DAY, true, "KEY"),
+        ("Bash", runs("cat README.md"), 3 * DAY, true, "# Shop"),
+        ("Bash", runs("cat .env | head -1"), 2 * DAY, true, "KEY"),
+        ("Bash", runs("touch made-by-the-test && git push origin main"), 2 * DAY, false, "Exit code 1\nno remote"),
+        ("Read", json!({ "file_path": it.root.join(".env") }), 7200, true, "KEY"),
+        // Somebody refused this one, so it never happened.
+        ("Bash", runs("cat .env; echo refused"), 60, false, "The user doesn't want to proceed with this tool use."),
+        ("TodoWrite", json!({ "todos": [] }), 60, true, "ok"),
+    ]);
+    let ran = |line: &str| json!({ "type": "CommandExecution", "command": ["/bin/bash", "-lc", line], "cwd": it.root, "status": "completed" });
+    let declined = json!({ "type": "CommandExecution", "command": ["/bin/bash", "-lc", "cat .env; echo declined"], "cwd": it.root, "status": "declined" });
+    let changed = json!({ "type": "FileChange", "changes": { it.root.join("dist/a.js").to_str().unwrap(): { "type": "add", "content": "1\n" }, it.root.join("src/a.js").to_str().unwrap(): { "type": "add", "content": "1\n" } }, "status": "completed" });
+    it.did_in_codex("two", &[(ran("ls -la"), 3000), (ran("grep -c KEY .env"), 2000), (declined, 1500), (changed, 1000)]);
+    let (code, said) = it.gal(&["try", "--past"]);
+    assert_eq!(code, 0, "{said}");
+    assert!(said.contains("In the last 7 days your agents did 8 things here, in 2 sessions. These rules would have stepped in 5 times."), "{said}");
+    let lines: Vec<&str> = said.lines().map(str::trim).collect();
+    // The rule that stops most comes first, and the newest action of each. One of them doesn't count yet, and this is how a person sees what it will do.
+    let at = |what: &str| lines.iter().position(|l| l.contains(what)).unwrap_or_else(|| panic!("{what} is missing in\n{said}"));
+    assert!(at("deny read .env") < at("grep -c KEY .env") && at("grep -c KEY .env") < at("Read ") && at("Read ") < at("cat .env | head -1") && at("cat .env | head -1") < at("ask run git push*"), "{said}");
+    assert!(lines[at("deny read .env")].ends_with("3 times") && lines[at("ask run git push*")].ends_with("once") && lines[at("deny write dist/*")].ends_with("once"), "{said}");
+    assert!(lines[at("grep -c KEY")].starts_with("Codex, 33 minutes ago") && lines[at("Read ")].starts_with("Claude Code, 2 hours ago") && lines[at("Read ")].ends_with(" Read .env"), "{said}");
+    assert!(!said.contains("refused") && !said.contains("declined") && !said.contains("README") && !it.root.join("made-by-the-test").exists(), "{said}");
+    // One agent, and more days
+    let (_, said) = it.gal(&["try", "--past", "--for", "codex"]);
+    assert!(said.contains("did 4 things here, in 1 session. These rules would have stepped in twice."), "{said}");
+    let (_, said) = it.gal(&["try", "--past", "30", "--for", "claude"]);
+    assert!(said.contains("In the last 30 days your agents did 5 things here, in 1 session. These rules would have stepped in 4 times."), "{said}");
+    let (_, said) = it.gal(&["try", "--past", "1", "--for", "claude"]);
+    assert!(said.contains("In the last 1 day your agents did 1 thing here"), "{said}");
+}
+
+/// What a rule remembers of a session counts in it, and not in another one.
+#[test]
+fn a_rule_that_looks_back_knows_what_was_done_before() {
+    let it = Place::new();
+    it.put(&it.root.join("customers/a.csv"), "x\n");
+    it.rules("[[control]]\nafter = { effect = \"read\", target = \"customers/*\" }\non = { effect = \"connect\" }\ndecide = \"deny\"\n");
+    let get = |ago| ("Bash", runs("curl https://example.org/"), ago, true, "ok");
+    it.did("one", &[get(900), ("Bash", runs("cat customers/a.csv"), 800, true, "x"), get(700)]);
+    it.did("two", &[get(600)]);
+    let (_, said) = it.gal(&["try", "--past"]);
+    assert!(said.contains("did 4 things here, in 2 sessions. These rules would have stepped in once.") && said.contains("11 minutes ago"), "{said}");
+}
+
+/// A script that lies here now can have been another one on the day when it ran.
+#[test]
+fn a_script_of_today_says_nothing_about_an_older_day() {
+    let it = Place::new();
+    it.put(&it.root.join(".env"), "KEY=made-up\n");
+    it.put(&it.root.join("show.sh"), "cat .env\n");
+    it.rules("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\n");
+    it.did("one", &[("Bash", runs("sh show.sh"), 2 * DAY, true, "KEY")]);
+    let (_, said) = it.gal(&["try", "--past"]);
+    assert!(said.contains("did 1 thing here, in 1 session. None of these rules would have stepped in."), "{said}");
+    assert!(it.asks("claude", "one", "PreToolUse", "sh show.sh").contains("It stands in show.sh, which opens .env."));
+}
+
+/// A search goes on without the closed file, so nobody was stopped.
+#[test]
+fn a_search_that_goes_on_doesnt_count() {
+    let it = Place::new();
+    it.put(&it.root.join(".env"), "KEY=made-up\n");
+    it.rules("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\n");
+    it.did("one", &[("Bash", runs("grep -rn KEY ."), 60, true, "./.env:1:KEY=made-up"), ("Bash", runs("cat ./.env"), 50, true, "KEY=made-up")]);
+    let (_, said) = it.gal(&["try", "--past"]);
+    assert!(said.contains("did 2 things here, in 1 session. These rules would have stepped in once.") && !said.contains("grep"), "{said}");
+}
+
+/// What can't be asked is said, and never counts as fine.
+#[test]
+fn what_the_last_days_cant_show_is_said() {
+    let it = Place::new();
+    let nothing = it.gal(&["try", "--past"]);
+    assert!(nothing.0 == 0 && nothing.1.contains("Claude Code and Codex did nothing here in the last 7 days, or not on this computer."), "{nothing:?}");
+    it.put(&it.root.join("check.sh"), "#!/bin/sh\ntouch started\necho '\"deny\"'\n");
+    it.rules("[[control]]\non = { effect = \"run\", target = \"ls*\" }\ndecide = { program = \"check.sh\" }\n\n[[control]]\non = { effect = \"finish\", text = \"should work\" }\ndecide = \"deny\"\n");
+    it.did("one", &[("Bash", runs("ls"), 60, true, "")]);
+    let (_, said) = it.gal(&["try", "--past"]);
+    assert!(said.contains("None of these rules would have stepped in.") && said.contains("2 rules weren't asked") && !it.root.join("started").exists(), "{said}");
+    for (args, why) in [(&["try", "--past", "--for", "gemini"][..], "only Claude Code and Codex keep a list"), (&["try", "--past", "--company"], "can't go with --company")] {
+        let (code, said) = it.gal(args);
+        assert!(code == 2 && said.contains(why), "{said}");
+    }
 }

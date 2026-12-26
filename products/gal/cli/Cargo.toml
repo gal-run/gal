@@ -30,6 +30,10 @@ toml = { version = "0.9.12", default-features = false, features = ["parse", "ser
 toml_edit = "0.22"
 ureq = { version = "2", default-features = false, features = ["tls"] }
 
+# A panic still names its line. All of the debug information made each test build write more than a gigabyte.
+[profile.dev]
+debug = "line-tables-only"
+
 [dev-dependencies]
 sha2 = "0.10"
 tempfile = "3"

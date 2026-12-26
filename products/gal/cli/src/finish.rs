@@ -3,7 +3,8 @@
 //! There are many ways to write a file, and a script can hide all of them from a rule about writing. At the end there is only one state, and whoever looks at
 //! that needs to know none of the ways (studies E004 and E006 of the research).
 
-use std::collections::BTreeMap;
+use crate::shell::Search;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 use std::io::Read;
 use std::path::{Path, PathBuf};
@@ -153,9 +154,29 @@ pub fn held(root: &Path, state: &str, name: &str) -> Result<Option<String>, Stri
     git(root, &["show", "--no-textconv", &format!("{state}:{name}")]).map(|b| Some(String::from_utf8_lossy(&b).into_owned())).ok_or(format!("git doesn't have {name} of {state} here"))
 }
 
+/// Is git told to overlook this file, as people do with what a build makes?
+pub fn is_overlooked(folder: &Path, name: &str) -> bool {
+    git(folder, &["check-ignore", "--quiet", "--", name]).is_some()
+}
+
+/// Is the project kept in git?
+pub fn is_in_git(root: &Path) -> bool {
+    git(root, &["rev-parse", "--is-inside-work-tree"]).is_some_and(|said| said.starts_with(b"true"))
+}
+
+/// Does the project know a server that others have it from?
+pub fn has_a_server(root: &Path) -> bool {
+    git(root, &["remote"]).is_some_and(|names| !names.is_empty())
+}
+
+/// Does git know here what is on the server's main branch?
+pub fn knows_the_main_branch(root: &Path) -> bool {
+    ["origin/HEAD", "origin/main", "origin/master"].iter().any(|main| git(root, &["rev-parse", "-q", "--verify", main]).is_some())
+}
+
 /// The project's own settings of git can name a program that git starts, also one that fetches what isn't here. gal runs outside the agent's sandbox, so it doesn't
 /// let git start one.
-fn git(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
+pub fn asks_git(root: &Path, args: &[&str]) -> Command {
     let mut git = Command::new("git");
     git.args(["-c", "core.fsmonitor=false", "-c", "protocol.allow=never"]).args(args).current_dir(root).stdin(Stdio::null()).stderr(Stdio::null());
     for (name, _) in std::env::vars_os().filter(|(name, _)| name.to_string_lossy().starts_with("GIT_")) {
@@ -163,7 +184,29 @@ fn git(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
     }
     // An empty list allows no way to another place, whatever the project's settings say about a single one.
     git.env("GIT_ALLOW_PROTOCOL", "").env("GIT_NO_LAZY_FETCH", "1").env("GIT_OPTIONAL_LOCKS", "0");
-    git.output().ok().filter(|o| o.status.success()).map(|o| o.stdout)
+    git
+}
+
+fn git(root: &Path, args: &[&str]) -> Option<Vec<u8>> {
+    asks_git(root, args).output().ok().filter(|o| o.status.success()).map(|o| o.stdout)
+}
+
+/// Which of these files a search in the folder leaves out: those that git ignores, or all that it doesn't keep, or all that it does. None, if git can't say it or
+/// ignores the whole folder: who names such a folder wants what is in it.
+pub fn left_out(folder: &Path, files: &[PathBuf], how: &Search) -> BTreeSet<PathBuf> {
+    let inside: Vec<&str> = files.iter().filter_map(|f| f.strip_prefix(folder).ok()?.to_str()).collect();
+    if inside.is_empty() || how.new && !how.ignored && git(folder, &["check-ignore", "-q", "."]).is_some() {
+        return BTreeSet::new();
+    }
+    // What git is asked for, and whether the search opens these or all but these
+    let (which, opens): (&[&str], bool) = match how {
+        _ if !how.new => (&["--cached"], true),
+        _ if how.loose && how.ignored => (&["--others"], true),
+        _ if how.loose => (&["--others", "--exclude-standard"], true),
+        _ => (&["--others", "--ignored", "--exclude-standard"], false),
+    };
+    let Some(said) = names(folder, &[&["--literal-pathspecs", "ls-files", "-z"], which, &["--"], &inside].concat()) else { return BTreeSet::new() };
+    files.iter().filter(|f| f.strip_prefix(folder).is_ok_and(|name| said.iter().any(|s| s == name) != opens)).cloned().collect()
 }
 
 fn names(root: &Path, args: &[&str]) -> Option<Vec<PathBuf>> {

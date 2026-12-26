@@ -45,6 +45,12 @@ pub struct Event {
     /// It belongs to the action that comes after it: a file that a command names, or one of several files in a patch. A limit on the steps doesn't count it.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub part: bool,
+    /// Nobody knows whether it happens, as for a file that a command could make.
+    #[serde(skip)]
+    pub perhaps: bool,
+    /// It is about a file that the command doesn't name, in a folder that it goes through.
+    #[serde(skip)]
+    pub found: bool,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -66,8 +72,9 @@ pub struct Item {
     pub when: Map<String, Value>,
     pub on: Option<Map<String, Value>>,
     pub then: Map<String, Value>,
-    /// Who decided it, and the day until whose end it counts, written as 2027-03-01. See `in_force`.
+    /// Who decided it, its first day, and the day until whose end it counts, written as 2027-03-01. See `waits` and `in_force`.
     pub owner: Option<String>,
+    pub from: Option<String>,
     pub until: Option<String>,
     /// The number of the decision in the register that it comes from.
     pub r#ref: Option<String>,
@@ -75,9 +82,8 @@ pub struct Item {
 
 /// The items as they count today. A decision whose date is over doesn't answer by itself any more: it asks a person (Theorem 10 of the paper on governance).
 pub fn in_force(mut items: Vec<Item>) -> Vec<Item> {
-    let day = today();
     for item in &mut items {
-        if item.until.as_ref().is_some_and(|until| *until < day) && item.then.contains_key("decide") {
+        if item.is_over() && item.then.contains_key("decide") {
             item.then.insert("decide".into(), "ask".into());
         }
     }
@@ -154,6 +160,11 @@ impl Item {
         self.is("decide") && self.word().is_some_and(|(_, value)| names_a_program(value))
     }
 
+    /// Its first day hasn't come, so it says nothing yet.
+    pub fn waits(&self) -> bool {
+        self.from.as_ref().is_some_and(|day| *day > today())
+    }
+
     pub fn is_control(&self) -> bool {
         self.on.is_some() || !self.then.keys().all(|w| ["say", "set", "replace"].contains(&w.as_str()))
     }
@@ -188,6 +199,16 @@ pub struct State {
 }
 
 impl Item {
+    /// Whether both say the same, whoever decided it, and from which day or until which day it counts.
+    pub fn says_the_same(&self, other: &Item) -> bool {
+        (&self.when, &self.on, &self.then) == (&other.when, &other.on, &other.then)
+    }
+
+    /// Its last day is over.
+    pub fn is_over(&self) -> bool {
+        self.until.as_ref().is_some_and(|until| *until < today())
+    }
+
     fn past(&self, word: &str) -> Option<&Map<String, Value>> {
         self.when.get(word)?.as_object()
     }
@@ -315,7 +336,7 @@ pub fn whole(text: &str) -> Result<(Vec<Item>, Vec<Event>), String> {
 
 /// The parts of an item. The words of `when` and `then` can't be confused, so a file leaves the two names out.
 fn split(one: Map<String, Value>) -> Result<Item, String> {
-    let mut item = Item { when: Map::new(), on: None, then: Map::new(), owner: None, until: None, r#ref: None };
+    let mut item = Item { when: Map::new(), on: None, then: Map::new(), owner: None, from: None, until: None, r#ref: None };
     for (key, value) in one {
         let table = |v: &Value| v.as_object().cloned().ok_or(format!("{key} needs braces, such as {{ effect = \"read\", target = \"docs/*\" }}"));
         let fits = match key.as_str() {
@@ -327,8 +348,9 @@ fn split(one: Map<String, Value>) -> Result<Item, String> {
                 item.r#ref = Some(value.as_str().filter(|r| !r.trim().is_empty()).ok_or("ref needs the number of a decision in quotes, such as ref = \"R-12\"")?.into());
                 continue;
             }
-            "until" => {
-                item.until = Some(value.as_str().filter(|d| is_date(d)).ok_or("until needs a date in quotes, such as until = \"2027-03-01\"")?.into());
+            "from" | "until" => {
+                let day = value.as_str().filter(|d| is_date(d)).ok_or(format!("{key} needs a date in quotes, such as {key} = \"2027-03-01\""))?;
+                if key == "from" { &mut item.from } else { &mut item.until }.replace(day.into());
                 continue;
             }
             "on" => {
@@ -347,6 +369,9 @@ fn split(one: Map<String, Value>) -> Result<Item, String> {
         fits?;
         let part = if WHEN.contains(&key.as_str()) { &mut item.when } else { &mut item.then };
         part.insert(key, value);
+    }
+    if item.from.as_ref().zip(item.until.as_ref()).is_some_and(|(from, until)| from > until) {
+        return Err("it ends before it begins: until is an earlier day than from".into());
     }
     Ok(item)
 }
@@ -531,6 +556,9 @@ fn yes(said: &Value) -> Option<bool> {
 
 /// Does the item apply here? None if that can't be known.
 pub fn applies((item, state): Known, programs: Programs, event: Option<&Event>) -> Option<bool> {
+    if item.waits() {
+        return Some(false);
+    }
     let mut parts = Vec::new();
     for (key, value) in &item.when {
         parts.push(match (key.as_str(), value) {
@@ -633,9 +661,23 @@ mod tests {
         assert_eq!(kept[0].then["say"], "x");
     }
 
+    /// Before its first day an item says nothing, whatever it is, and from then on it counts.
+    #[test]
+    fn an_item_whose_first_day_hasnt_come_says_nothing() {
+        let on = |from: &str| format!("[[control]]\non = {{ effect = \"read\", target = \"a\" }}\ndecide = \"deny\"\nsay = \"no\"\nfrom = \"{from}\"\n\n[[guidance]]\nsay = \"x\"\nfrom = \"{from}\"\n\n[end]\n");
+        let reads = Event { by: "model".into(), effect: Some("read".into()), target: Some("a".into()), ..Event::default() };
+        for (day, counts) in [("2000-01-01", true), (&today(), true), ("9000-01-01", false)] {
+            let items = in_force(read(&on(day)).unwrap());
+            let start: Vec<State> = items.iter().map(Item::at_start).collect();
+            let known: Vec<Known> = items.iter().zip(&start).collect();
+            let got = (decide(&known, &|_, _| None, Some(&reads)), follow(&known, "say", &|_, _| None, Some(&reads)).len(), said(&known, &|_, _| None).len());
+            assert_eq!(got, if counts { (Decision::Deny, 2, 1) } else { (Decision::Allow, 0, 0) }, "{day}");
+        }
+    }
+
     #[test]
     fn an_owner_is_a_name_and_a_date_is_a_date() {
-        for (line, why) in [("owner = \" \"", "owner needs a name"), ("owner = 3", "owner needs a name"), ("until = \"soon\"", "until needs a date"), ("until = 2027-03-01", "in quotes")] {
+        for (line, why) in [("owner = \" \"", "owner needs a name"), ("owner = 3", "owner needs a name"), ("until = \"soon\"", "until needs a date"), ("until = 2027-03-01", "in quotes"), ("from = \"soon\"", "from needs a date"), ("from = \"2027-01-02\"\nuntil = \"2027-01-01\"", "ends before it begins")] {
             let said = read(&format!("[[control]]\non = {{ effect = \"run\" }}\ndecide = \"deny\"\n{line}\n\n[end]\n"));
             assert!(said.as_ref().is_err_and(|e| e.contains(why)), "{line}: {said:?}");
         }

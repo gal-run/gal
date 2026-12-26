@@ -77,6 +77,10 @@ fn fits(pattern: &[&str], path: &[&str]) -> bool {
 
 /// Whether `pattern` names the file at `path`, at any depth. A folder names the files inside it, never the folder itself.
 pub(crate) fn names(pattern: &str, folder: bool, path: &[&str]) -> bool {
+    // Nearly every file lacks one of its plain names, and a project can have 50,000 files.
+    if pattern.split('/').any(|part| !part.contains('*') && !path.contains(&part)) {
+        return false;
+    }
     let pattern: Vec<&str> = pattern.split('/').collect();
     (0..path.len()).any(|start| {
         let rest = &path[start..];

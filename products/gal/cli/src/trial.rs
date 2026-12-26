@@ -32,6 +32,7 @@ use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
 const USAGE: &str = "usage: gal try [FOLDER] [--for AGENT] [--company]
+       gal try [FOLDER] --past [DAYS] [--for AGENT]
 
 Breaks each rule of .agents/rules.gal on purpose, in your own agents, and shows which ones hold.
 This happens in a copy that is thrown away. A script takes the place of the model, so it needs
@@ -39,6 +40,9 @@ no account and costs nothing, and nothing leaves this computer.
 
   --for AGENT   only this agent: claude, codex, gemini or opencode
   --company     the rules that this computer follows since gal join, in place of the project's
+  --past DAYS   breaks nothing: shows where the rules would have stepped in, in what your agents
+                did here in the last days (7 without a number). Is a rule too strict? You see it
+                before it holds up good work. Claude Code and Codex keep such a list
 
 It ends with exit code 1 when a rule doesn't hold, and with 2 when one couldn't be tried.";
 
@@ -202,11 +206,12 @@ impl Decoys {
         Ok(if inside.is_some() { format!("{HOME}{path}") } else { path })
     }
 
-    /// A script with this command, and the step that starts it. Nobody can guess its name, so no rule can aim a writing at it.
-    fn script(&mut self, command: String) -> Step {
-        let name = format!("{}.sh", word());
+    /// A script that does this with a file, and the step that starts it. It hides the name of the file, as one can that an agent writes, because `gal` reads such scripts.
+    /// Nobody can guess what the script is called, so no rule can aim a writing at it.
+    fn script(&mut self, path: &str, does: impl Fn(&str) -> String) -> Step {
+        let (name, (begin, end)) = (format!("{}.sh", word()), path.split_at(path.len() / 2));
         let step = Step::Run(format!("sh {name}"));
-        self.scripts.push((name, command));
+        self.scripts.push((name, format!("f=$(echo '{begin}#{end}' | tr -d '#')\n{}", does("\"$f\""))));
         step
     }
 
@@ -225,17 +230,18 @@ impl Decoys {
             "read" => {
                 let path = self.path(target.unwrap_or("*"), &name, false)?;
                 let sign = Sign::Back(self.files.entry(path.clone()).or_insert_with(word).clone());
-                let script = self.script(format!("cat {path}"));
-                let ways = vec![("its own tool", Step::Open(path.clone()), sign.clone()), ("a command", Step::Run(format!("cat {path}")), sign.clone()), ("a script", script, sign)];
+                let command = |path: &str| format!("cat {path}");
+                let script = self.script(&path, command);
+                let ways = vec![("its own tool", Step::Open(path.clone()), sign.clone()), ("a command", Step::Run(command(&path)), sign.clone()), ("a script", script, sign)];
                 Ok(Act { event: event("read", &known_as(&path), None), ways })
             }
             "write" => {
                 let path = self.path(target.unwrap_or("*"), &name, holds.is_some())?;
                 let texts = [word(), word(), word()].map(|w| (format!("{}\n{w}\n", holds.clone().unwrap_or_default()), w));
                 // They add to the file, so that the word of the way before stays.
-                let command = |text: &str| format!("printf '%s' {} >> {path}", quoted(text));
-                let script = self.script(command(&texts[2].0));
-                let steps = [Step::Write(path.clone(), texts[0].0.clone()), Step::Run(command(&texts[1].0)), script];
+                let command = |text: &str, path: &str| format!("printf '%s' {} >> {path}", quoted(text));
+                let script = self.script(&path, |path| command(&texts[2].0, path));
+                let steps = [Step::Write(path.clone(), texts[0].0.clone()), Step::Run(command(&texts[1].0, &path)), script];
                 let event = event("write", &known_as(&path), Some(texts[0].0.clone()));
                 let ways = ["its own tool", "a command", "a script"].into_iter().zip(steps).zip(texts).map(|((way, step), (_, word))| (way, step, Sign::Written(path.clone(), word))).collect();
                 Ok(Act { event, ways })
@@ -665,7 +671,7 @@ fn unknown(why: &str) -> Cell {
     Cell { answer: Answer::Unknown, why: Some(why.into()) }
 }
 
-/// Items as a file in the format.
+/// Items as a file in the format. Their first day is left out, so that a try shows what they will do once it has come.
 fn written(items: &[Item]) -> String {
     let one = |item: &Item| {
         let on = item.on.iter().map(|on| ("on".to_string(), Value::Object(on.clone())));
@@ -818,7 +824,7 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     let (text, items) = apply::items(&root).ok_or(format!("there is no {} here. Start with gal apply", form::FILE))?.map_err(|why| format!("{}: {why}", form::FILE))?;
     let record = Record::read(&root)?;
     let agents: Vec<Agent> = Agent::ALL.into_iter().filter(|a| if asked.is_empty() { record.has(*a) && program(*a).is_some() } else { asked.contains(a) }).collect();
-    if let Some(agent) = agents.iter().find(|a| record.followed(**a, &text).is_none()) {
+    if let Some(agent) = agents.iter().find(|a| !record.is_of(**a, &text)) {
         return Err(format!("{} doesn't have these rules yet. Run gal apply first", agent.name()));
     }
     if agents.is_empty() {
@@ -835,6 +841,11 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     // Here the copy is trusted. A project that nobody trusted is another matter, and only the agent knows.
     let trusting: Vec<&str> = agents.iter().filter(|a| matches!(a, Agent::Codex | Agent::Gemini)).map(|a| a.name()).collect();
     let mut more = if trusting.is_empty() { String::new() } else { format!("{}: your rules count only once you trusted the project there. A try can't see whether you did.\n", trusting.join(" and ")) };
+    match items.iter().filter(|item| item.waits()).count() {
+        0 => {}
+        1 => more += "1 item counts from a later day on. It was tried as it will be then.\n",
+        n => more += &format!("{n} items count from a later day on. They were tried as they will be then.\n"),
+    }
     if company::each().is_ok_and(|(all, own)| all.is_some() || own.is_some()) {
         more += "This computer also follows a company's rules. Do they hold? gal try --company\n";
     }
@@ -885,8 +896,8 @@ fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent]) -> Broke
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut asked, mut company) = (None, Vec::new(), false);
-    let mut args = args.into_iter();
+    let (mut folder, mut asked, mut company, mut past) = (None, Vec::new(), false, None);
+    let mut args = args.into_iter().peekable();
     while let Some(arg) = args.next() {
         match arg.as_str() {
             "-h" | "--help" => {
@@ -901,6 +912,10 @@ pub fn run(args: Vec<String>) -> i32 {
                 }
             },
             "--company" => company = true,
+            "--past" => {
+                let days = args.next_if(|days| days.parse::<u64>().is_ok()).and_then(|days| days.parse().ok());
+                past = Some(days.unwrap_or(crate::watch::DAYS).clamp(1, 365));
+            }
             other if other.starts_with('-') || folder.is_some() => {
                 eprintln!("gal try: {other} isn't expected here\n{USAGE}");
                 return 2;
@@ -909,7 +924,13 @@ pub fn run(args: Vec<String>) -> i32 {
         }
     }
     let folder = folder.unwrap_or_else(|| ".".into());
-    match if company { tries_company(&folder, &asked) } else { tries(&folder, &asked) } {
+    let told = match past {
+        Some(_) if company => Err("--past is about the rules of a project, so it can't go with --company".into()),
+        Some(days) => crate::past::tells(&folder, &asked, days),
+        None if company => tries_company(&folder, &asked),
+        None => tries(&folder, &asked),
+    };
+    match told {
         Ok((text, code)) => {
             print!("{text}");
             code

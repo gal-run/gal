@@ -79,13 +79,12 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
     if !report.arrives.is_empty() {
         out += &(table("Does it arrive?", &report.arrives, &agents, rows, colour) + "\n");
     }
-    if all {
-        // Why an answer isn't a plain yes or no.
-        let why = |row: &Row, a: &Agent| row.agents[&a.id].why.as_ref().filter(|_| row.agents[&a.id].answer == Answer::Partly).map(|w| format!("  {}, {}: {}\n", a.name, clean(&row.name), clean(w)));
-        let notes: String = report.arrives.iter().flat_map(|row| report.agents.iter().filter_map(move |a| why(row, a))).collect();
-        if !notes.is_empty() {
-            out += &format!("Why partly\n{notes}\n");
-        }
+    // Why an answer isn't a plain yes or no.
+    let why = |row: &Row, a: &Agent| row.agents[&a.id].why.as_ref().filter(|_| row.agents[&a.id].answer == Answer::Partly).map(|w| format!("  {}, {}: {}\n", a.name, clean(&row.name), clean(w)));
+    let named = if all { &report.agents } else { &agents };
+    let notes: Vec<String> = report.arrives.iter().flat_map(|row| named.iter().filter_map(move |a| why(row, a))).collect();
+    if all && !notes.is_empty() {
+        out += &format!("Why partly\n{}\n", notes.concat());
     }
     // The rest of the window belongs to what to do.
     if report.fixes.is_empty() {
@@ -101,9 +100,21 @@ pub fn render(report: &Report, all: bool, colour: bool) -> String {
             out += &format!("  and {} more: gal scan --all\n", report.fixes.len() - fixes);
         }
     }
+    if !report.gone.is_empty() {
+        out += &format!("{}\n", paint("Is this still right?", "1", colour));
+        for one in report.gone.iter().take(fixes) {
+            let now = one.now.as_ref().map_or("deleted on".into(), |new| format!("{} since", clean(new)));
+            out += &format!("  {}\n    {now} {} ({})\n", cut(&format!("{}, line {}, names {}", one.files.join(" and "), one.line, one.name), width), one.day, one.commit);
+        }
+        if report.gone.len() > fixes {
+            out += &format!("  and {} more: gal scan --all\n", report.gone.len() - fixes);
+        }
+    }
     // A limit that nobody can change here still has a reason.
-    if !all && report.arrives.iter().any(|row| agents.iter().any(|a| row.agents[&a.id].answer == Answer::Partly)) {
-        out += "Why partly: gal scan --all\n";
+    match notes.as_slice() {
+        [one] if !all => out += &format!("Why partly\n{one}"),
+        [_, ..] if !all => out += "Why partly: gal scan --all\n",
+        _ => {}
     }
     if report.agents.len() > AGENTS {
         let rest: Vec<&str> = report.agents[AGENTS..].iter().map(|a| a.name.as_str()).collect();

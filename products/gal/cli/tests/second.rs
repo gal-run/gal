@@ -4,6 +4,9 @@
 //! What is tested is what gal makes of it: a model can propose, refuse and be wrong, and it can never let anything through.
 #![cfg(unix)]
 
+mod common;
+
+use common::at;
 use serde_json::{json, Value};
 use std::fs;
 use std::io::Write;
@@ -125,6 +128,76 @@ fn shop() -> Shop {
     ])
 }
 
+/// Ready rules need no model: each comes from a file of the project that speaks for it, and none comes twice.
+#[test]
+fn ready_rules_come_from_what_is_in_the_project() {
+    let it = Shop::new(&[
+        (".gitignore", "node_modules\n.env\n"),
+        (".env.example", "KEY=\n"),
+        ("db/migrate/001.sql", "create table a;\n"),
+        ("package.json", "{\n  \"private\": true,\n  \"scripts\": {\n    \"test\": \"vitest run\"\n  }\n}\n"),
+        ("package-lock.json", "{}\n"),
+    ]);
+    it.git(&["clone", "-q", "--bare", ".", "../server.git"]);
+    it.git(&["remote", "add", "origin", "../server.git"]);
+    it.git(&["fetch", "-q", "origin"]);
+    it.git(&["remote", "set-head", "origin", "main"]);
+    it.put("db/migrate/002.sql", "create table b;\n");
+    it.put(".env", "KEY=1\n");
+    let (code, said) = it.gal(&["suggest"]);
+    assert!(code == 1 && said.contains("gal suggest --usual needs none of them"), "{said}");
+    let (code, said) = it.gal(&["suggest", "--usual"]);
+    assert_eq!(code, 0, "{said}");
+    for line in [
+        "6 ready rules fit what is in this project.",
+        " 1  .gitignore:2  .env\n    deny read *.env\n",
+        "    ask run git reset --hard*\n",
+        "package.json:4  \"test\": \"vitest run\"\n    finish only when npm run test passes\n",
+        "db/migrate  somebody may have run these already\n    deny write db/migrate/*[0-9]*, if it is on the server already\n",
+        "package-lock.json  this project uses npm\n    deny run yarn add*\n",
+        "Take those that you want:",
+    ] {
+        assert!(said.contains(line), "{line} is missing in\n{said}");
+    }
+    assert!(it.asked().is_empty() && !said.contains("Asked "), "{said}");
+    for more in [&["--worth"][..], &["--take", "1"], &["--from", "risks.csv"], &["--with", "claude"], &["--model", "small"]] {
+        assert_eq!(it.gal(&[&["suggest", "--usual"], more].concat()).0, 2, "{more:?}");
+    }
+    let (code, said) = it.gal(&["suggest", "--take", "all", "--owner", "Dana"]);
+    assert!(code == 0 && said.contains("6 ready rules in .agents/rules.gal now, with .agents/programs/test and .agents/programs/only-new.\nNo agent can finish until this passes: npm run test."), "{said}");
+    let rules = fs::read_to_string(it.root.join(FILE)).unwrap();
+    assert!(rules.contains("# .gitignore: .env\n[[control]]") && rules.contains("say = \"It holds keys. .env.example shows their names.\"") && rules.contains("# .git: others have what is on the server\n") && rules.contains("owner = \"Dana\""), "{rules}");
+    let (code, said) = it.gal(&["suggest", "--usual"]);
+    assert!(code == 0 && said.contains("No ready rule fits what is in this project, or its rules say it already."), "{said}");
+    // One whose last day is over is offered again, and one that begins later isn't.
+    it.put(FILE, &rules.replacen("owner = \"Dana\"", "owner = \"Dana\"\nuntil = \"2020-01-31\"", 1).replacen("decide = { program = \"test\" }", "from = \"9000-01-01\"\ndecide = { program = \"test\" }", 1));
+    let (code, said) = it.gal(&["suggest", "--usual"]);
+    assert!(code == 0 && said.contains("One ready rule fits what is in this project.") && said.contains(" 1  .gitignore:2  .env\n"), "{said}");
+    it.put(FILE, &rules);
+    // They hold, and what looks alike goes on.
+    let run = |command: &str| ("Bash", json!({ "command": command }));
+    let edit = |name: &str| ("Edit", json!({ "file_path": it.root.join(name), "old_string": "a", "new_string": "c" }));
+    for ((tool, input), word) in [
+        (run("cat .env"), json!("deny")),
+        (run("cat .env.example"), Value::Null),
+        (run("git reset --hard"), json!("ask")),
+        (run("git push --force"), json!("ask")),
+        (run("git push"), Value::Null),
+        (run("yarn add left-pad"), json!("deny")),
+        (run("npm install left-pad"), Value::Null),
+        (edit("db/migrate/001.sql"), json!("deny")),
+        (run("sed -i s/a/c/ db/migrate/001.sql"), json!("deny")),
+        (edit("db/migrate/002.sql"), Value::Null),
+    ] {
+        let said = it.call("PreToolUse", tool, input.clone())["hookSpecificOutput"].clone();
+        assert_eq!(said["permissionDecision"], word, "{input}: {said}");
+    }
+    // Where nobody knows what is on the server, a person says whether somebody can have run it.
+    it.git(&["remote", "remove", "origin"]);
+    let (tool, input) = edit("db/migrate/001.sql");
+    assert_eq!(it.call("PreToolUse", tool, input)["hookSpecificOutput"]["permissionDecision"], "ask");
+}
+
 /// Never wider than the line, and never looser than nothing: every proposal is tried first, and what fails goes back once, with everything that was wrong.
 #[test]
 fn a_proposal_is_shown_only_after_it_did_what_it_says() {
@@ -191,6 +264,30 @@ fn what_doesnt_hold_or_lets_something_through_is_thrown_out() {
         assert_eq!(it.gal(&["suggest", "--take", "1"]).0, 1);
         assert!(!it.root.join(FILE).exists());
     }
+}
+
+/// Nobody sees in a rule how often it stops good work. What the agents did here lately shows it, and it is asked before a person decides.
+#[test]
+fn a_proposal_is_asked_about_what_was_done_here_lately() {
+    let it = shop();
+    let push = says(3, "hold", json!({ "on": on("run", "git push* main"), "decide": "deny", "breaks": [act("run", "git push origin main")], "keeps": [act("run", "git push origin feature")] }));
+    let vendor = says(4, "hold", json!({ "on": on("write", "vendor/*"), "decide": "deny", "breaks": [act("write", "vendor/b.js")], "keeps": [act("write", "src/a.js")] }));
+    let docs = says(6, "hold", json!({ "on": on("write", "docs/*"), "decide": "ask", "breaks": [act("write", "docs/api.md")], "keeps": [act("write", "src/a.js")] }));
+    let answer = json!({ "lines": [push, vendor, docs] });
+    it.claude(&[answer.clone(), answer]);
+    let (code, said) = it.gal(&["suggest"]);
+    assert!(code == 0 && said.contains("3 can hold") && !said.contains("lately") && !said.contains("also asked about") && !said.contains("would have"), "{said}");
+    let run = |command: &str| ("Bash", json!({ "command": command }));
+    let did = [("Write", json!({ "file_path": it.root.join("vendor/b.js"), "content": "2\n" })), run("git push origin main"), run("git status && git push -f origin main"), run("git push origin main"), run("git push origin feature")];
+    let line = |n: usize, part: Value| json!({ "type": "x", "cwd": it.root, "timestamp": at(100 - n as i64), "message": { "content": [part] } }).to_string();
+    let lines = did.iter().enumerate().flat_map(|(n, (tool, input))| [line(n, json!({ "type": "tool_use", "id": n.to_string(), "name": tool, "input": input })), line(n, json!({ "type": "tool_result", "tool_use_id": n.to_string(), "content": "ok" }))]);
+    let name: String = it.root.to_string_lossy().chars().map(|c| if c.is_ascii_alphanumeric() { c } else { '-' }).collect();
+    it.put(&format!("../home/.claude/projects/{name}/one.jsonl"), &(lines.collect::<Vec<_>>().join("\n") + "\n"));
+    let (code, said) = it.gal(&["suggest"]);
+    assert!(code == 0 && said.contains("Each was also asked about the last 5 things that your agents did here.\n"), "{said}");
+    let rules: Vec<&str> = said.split("[[control]]").skip(1).collect();
+    assert!(rules[0].contains("    # would have stepped in 3 times: git push origin main  |  git status && git push -f origin main\n"), "{said}");
+    assert!(rules[1].contains("    # would have stepped in once: Write vendor/b.js\n") && !rules[2].contains("would have"), "{said}");
 }
 
 #[test]

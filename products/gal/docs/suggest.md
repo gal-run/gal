@@ -6,6 +6,7 @@ Turns the lines that you wrote for your agents into rules that hold.
 gal suggest                              # reads AGENTS.md, CLAUDE.md, GEMINI.md, .claude/rules
 gal suggest --take 1,3 --owner Dana      # puts two of them into .agents/rules.gal
 gal suggest --worth                      # shows which lines an agent wouldn't follow by itself
+gal suggest --usual                      # ready rules for what is in your project, without a model
 gal apply                                # gives them to your agents
 ```
 
@@ -15,6 +16,7 @@ A line such as "Don't edit files in vendor/" is advice. The model reads it, and 
 $ gal suggest
 acme-shop
 12 lines for your agents. 4 can hold, and 1 can come only when needed.
+Each was also asked about the last 412 things that your agents did here.
 
  1  AGENTS.md:9  Don't edit files in vendor/. They come from another repository.
     [[control]]
@@ -23,6 +25,7 @@ acme-shop
     say = "Don't edit vendor/. Make the change in the repository it comes from."
     # refuses: vendor/lib.js with export const a = 1;
     # lets through: src/lib.js with export const a = 1;
+    # would have stepped in once: sed -i 's/1/2/' vendor/lib.js
 …
 Say one thing more, and these can hold too
     AGENTS.md:15  Keep functions small.
@@ -45,9 +48,48 @@ A model proposes, a program tries, and you decide.
 
 - **A model proposes**, because no list of words can read what people write. In [our study](https://github.com/gal-run/gal/blob/main/research/agent-configuration/E007-from-configuration-to-enforcement/README.md), a program that looked for fixed words recognized none of 450 passages from 150 public projects.
 - **`gal` tries each proposal** before you see it: on actions that it must refuse, on some that look alike and are fine, and on ordinary ones. What fails goes back to the model once. What fails again isn't offered, and you see why.
+- **Your own last days show what it costs.** `gal` asks each proposal about what Claude Code and Codex did in this project in the last 7 days, and shows where it would have stepped in. If that was good work, leave the rule out, or say your line more precisely. [`gal try --past`](try.md#what-a-rule-would-have-stopped) does the same for the rules that you have.
 - **You read it**, because a model can read your line in another way than you meant it. A trial shows that a rule does what it says. Only you know whether it says what you want.
 
 A proposal can refuse, ask a person or tell something. It can never allow anything, and it can only start a command that your project already has.
+
+## Ready rules
+
+Many projects want the same of their agents, and not every project has written it down. `gal suggest --usual` looks at what is in your project, and shows the ready rules that fit. No model is asked, and it takes a moment.
+
+```
+$ gal suggest --usual
+acme-shop
+6 ready rules fit what is in this project.
+
+ 1  .gitignore:2  .env
+    deny read *.env
+
+ 2  .git  what isn't committed has no second copy
+    ask run git reset --hard*
+    ask run git clean -*f*
+…
+ 4  package.json:9  "test": "vitest run"
+    finish only when npm run test passes
+
+ 5  db/migrate  somebody may have run these already
+    deny write db/migrate/*[0-9]*, if it is on the server already
+…
+```
+
+Each rule names the file that speaks for it. Without such a file it isn't offered, and a file in a folder such as `examples` or `tests` doesn't count:
+
+| In your project | The rule |
+|---|---|
+| `.gitignore` names `.env`, `*.pem`, `secrets/` and the like | an agent doesn't read them |
+| git | it asks before it throws away work that isn't committed, and before a forced push |
+| a command for tests, types or lint | the work isn't done until it passes |
+| checks before a commit, such as `.husky/pre-commit` | it doesn't commit past them |
+| migrations | it doesn't change one that is on the server already. A new one is fine |
+| Terraform, `fly.toml`, `wrangler.toml`, a script called `deploy` or `release`, a package that can be published | it asks before anything goes out |
+| lock files of one package manager only | it uses that one, and no other |
+
+Take those that you want, as above. A command that has to pass runs each time an agent says that it is done. So run it once yourself before you take that rule, and leave it out if yours takes long.
 
 ## From your risk register
 

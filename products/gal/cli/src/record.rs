@@ -24,6 +24,9 @@ pub struct Wrote {
     /// The items that `gal follow` carries, counted from 0 in the order of the file.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
     pub follows: BTreeSet<usize>,
+    /// The items that the agent's own settings hold, and `gal follow` too: those settings miss some ways to write a command.
+    #[serde(skip_serializing_if = "BTreeSet::is_empty")]
+    pub helps: BTreeSet<usize>,
     /// One of them is about the end of the work, so the agent has to ask then too.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub ends: bool,
@@ -75,9 +78,9 @@ impl Record {
         self.agents.contains_key(agent.id())
     }
 
-    /// The items that `gal follow` has to carry for this agent, if the file is still the one that was applied.
-    pub fn followed(&self, agent: Agent, text: &str) -> Option<BTreeSet<usize>> {
-        (self.of == sum(text) && self.has(agent)).then(|| self.wrote(agent).follows)
+    /// Is the file still the one that was applied for this agent?
+    pub fn is_of(&self, agent: Agent, text: &str) -> bool {
+        self.of == sum(text) && self.has(agent)
     }
 }
 

@@ -2,7 +2,7 @@
 
 You write things down for your coding agents: instructions, rules, skills, settings. `gal` tells you whether they arrive. And with one file that you write once, they arrive at Claude Code, Codex, Gemini CLI and OpenCode alike.
 
-An agent may not read the file at all, and most agents don't say so. We gave the files of 738 public projects to the real Claude Code and the real Codex. In 179 of them, a team that uses both loses some of what it wrote ([study 014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)).
+An agent may not read the file at all, and most agents don't say so. We gave the files of 738 public projects to the real Claude Code and the real Codex. In 179 of them, one of the two starts without some of what the team wrote ([study 014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)).
 
 ```
 $ gal scan
@@ -22,9 +22,9 @@ Does it arrive?                   Claude Code    Codex
 | Command | What it does |
 |---|---|
 | `gal scan` | shows what arrives and what to fix |
-| `gal suggest` | turns lines that you wrote into [rules that hold](docs/suggest.md) |
+| `gal suggest` | turns lines that you wrote into [rules that hold](docs/suggest.md). With `--usual`, it shows [ready rules](docs/suggest.md#ready-rules) that fit your project |
 | `gal apply` | gives your agents what you wrote once, in [`.agents/rules.gal`](docs/format.md) |
-| `gal try` | breaks each rule on purpose, and shows which ones hold |
+| `gal try` | breaks each rule on purpose, and shows which ones hold. With `--past`, it shows what they would have stopped in your last days |
 | `gal check` | checks a change against your rules [before it is merged](docs/check.md) |
 | `gal ask` | asks Claude Code for one thing, and sends only what it needs |
 | `gal remember` | notes something for [everyone in your group](docs/remember.md), and for nobody else |

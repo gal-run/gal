@@ -7,23 +7,25 @@ gal apply                 write it
 gal apply --dry-run       only show what would arrive and what would change
 gal apply --import        start the file with the rules that Claude Code already has
 gal apply --for codex     for one agent: claude, codex, gemini or opencode
+gal apply --remove        take it all out again
 ```
 
 Without `--for`, it writes for the agents that are set up in the project or installed on your computer.
 
 Run it again after a change. `gal scan` tells you when you forgot.
 
-`--import` keeps the meaning. In Claude Code, `Read(.env)` closes every `.env`, however deep, so you get two items: `.env` and `*/.env`.
+`--import` keeps the meaning. In Claude Code, `Read(.env)` closes every `.env`, however deep, so you get two items: `.env` and `*/.env`. Here `*` stands for any text, so `**/.env` alone leaves out the `.env` in the top folder, and `gal apply` says so.
 
 ## What it does to your files
 
 - **What you wrote stays.** `gal` adds its lines to the agents' settings, and remembers them in `.agents/applied.json`. Take an item out, run `gal apply`, and exactly those lines go.
 - **When a file can't be read, it changes nothing** and tells you which line is wrong.
 - **Put all of it into git**, also `.agents/applied.json`. Your team then has it with the next pull.
+- **You can go back at any time.** `gal apply --remove` takes out all that `gal` wrote in this project, for every agent, and your files are as before. `.agents/rules.gal` stays, because you wrote it.
 
 ## How an item reaches an agent
 
-`gal` uses the agent's own settings where they can say the item. That works for everybody, without `gal`.
+`gal` uses the agent's own settings where they can say the item. That works for everybody, also without `gal`. With `gal`, such a rule also holds [however a command is written](#however-a-command-is-written).
 
 | Item | Claude Code | Codex | Gemini CLI | OpenCode |
 |---|---|---|---|---|
@@ -50,6 +52,26 @@ Then three things are different:
 
 - **Your skills** in `.agents/skills` arrive at Claude Code, and Codex shows its model what they are for.
 - **Your tool servers** in `.mcp.json` arrive at Codex. Write a key there as `${NAME}`: each computer then takes it from its own variables, and `gal` never copies one. A server with a key in the file itself doesn't go to Codex, and `gal apply` says what to write. Codex starts these servers as soon as you trust the project, without asking about each.
+
+## However a command is written
+
+The same command can be written in many ways, and an agent's own settings know only some. Their makers say so: a rule of Claude Code against `git push` [doesn't see](https://code.claude.com/docs/en/permissions) `git -C . push`, and Codex [compares a longer script as one piece](https://learn.chatgpt.com/docs/agent-configuration/rules).
+
+So `gal apply` also lets Claude Code and Codex ask `gal` before each command. It reads the whole line: every command in it, also in `sh -c '…'` and `$(…)`, what `$F` stands for if the line says it, which files a search or a copy opens, and what a script does that the agent has just written. With a rule that closes `.env`:
+
+| The agent wants to run | |
+|---|---|
+| `cat .env; echo $?` or `F=.env; cat "$F"` | is refused |
+| `cat "$(pwd)/.env"` or `cat "$X/.env"` | is refused, because it is an `.env` whatever `$X` is |
+| `python3 a.py`, if the agent wrote `a.py` and it opens `.env` | is refused. The agent hears where it stands |
+| `grep -r key .` | goes on without `.env`: `gal` adds `--exclude=.env`, and the agent hears it. In Codex, the sandbox closes the file. Gemini CLI tells its model only that the command was changed |
+| `cp -r . /tmp/copy` | is refused if there is a `.env`. The agent hears that this would open it, and how to leave it out |
+| `ls -la .env`, `[ -f .env ]` or `git commit -m "The key is in .env"` | goes on, because nothing opens the file |
+| `cat "$F"`, where nobody knows what `$F` is | goes on, as without `gal` |
+
+- **Without `gal`, nobody is stopped.** Where it isn't installed, or can't answer, the agent's own settings count alone. That is different as soon as `gal` carries an item itself (see above).
+- **It is no wall.** A script that hides which file it opens still gets to it in Claude Code. In Codex, the sandbox closes it for scripts too ([more](limits.md)).
+- **It asks for a moment of your time.** Most commands wait a few milliseconds. A search through a large project waits longer, because `gal` looks first which files it would open.
 
 ## What doesn't arrive
 
