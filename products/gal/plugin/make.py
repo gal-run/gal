@@ -21,14 +21,17 @@ about = {"name": NAME, "version": version, "description": WHAT}
 # Claude Code reads the first two, Codex the first and the third, and Gemini CLI the last one.
 written = {
     ".claude-plugin/marketplace.json": {"name": "gal-run", "owner": WHO, "description": WHAT, "plugins": [{"name": NAME, "source": "./", "description": WHAT}]},
-    ".claude-plugin/plugin.json": {**about, "author": WHO, "homepage": "https://gal.run/docs", "repository": REPOSITORY, "license": "Apache-2.0",
-                                   "keywords": ["agents-md", "claude-md", "codex", "gemini-cli", "opencode", "rules", "skills"]},
+    ".claude-plugin/plugin.json": {**about, "displayName": "GAL", "author": WHO, "homepage": "https://gal.run/docs", "repository": REPOSITORY, "license": "Apache-2.0",
+                                   "keywords": ["agents-md", "claude-md", "codex", "gemini-cli", "opencode", "rules", "skills"],
+                                   # What the directory of Claude shows beside the plugin.
+                                   "icon": ".claude-plugin/icon.png", "privacyPolicyUrl": f"{REPOSITORY}/blob/main/PRIVACY.md"},
     "plugin.json": {"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json", **about},
     "gemini-extension.json": about,
 }
 copied = {
     f"skills/{SKILL}/SKILL.md": here / "the-skill.md",
     "README.md": here / "README.md",
+    "PRIVACY.md": here / "privacy.md",
     "LICENSE": here / "../../../LICENSE",
     ".claude-plugin/icon.png": here / "icon.png",
 }

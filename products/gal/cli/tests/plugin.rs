@@ -42,13 +42,17 @@ fn the_plugin_has_what_each_agent_reads() {
     assert!(made.status.success(), "{}", String::from_utf8_lossy(&made.stderr));
     let all = files(&one);
     let skill = "skills/agent-instructions-and-rules/SKILL.md";
-    let names = [".claude-plugin/icon.png", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "LICENSE", "README.md", "gemini-extension.json", "plugin.json", skill];
+    let names = [".claude-plugin/icon.png", ".claude-plugin/marketplace.json", ".claude-plugin/plugin.json", "LICENSE", "PRIVACY.md", "README.md", "gemini-extension.json", "plugin.json", skill];
     assert_eq!(all.keys().map(String::as_str).collect::<Vec<_>>(), names);
 
     let read = |name: &str| -> Value { serde_json::from_slice(&all[name]).unwrap() };
     for name in [".claude-plugin/plugin.json", "plugin.json", "gemini-extension.json"] {
         assert_eq!((&read(name)["name"], &read(name)["version"]), (&"gal".into(), &env!("CARGO_PKG_VERSION").into()), "{name}");
     }
+    // The directory of Claude reads the icon and the privacy note from here.
+    let listed = read(".claude-plugin/plugin.json");
+    assert_eq!((&listed["icon"], &listed["privacyPolicyUrl"]), (&".claude-plugin/icon.png".into(), &"https://github.com/gal-run/plugin/blob/main/PRIVACY.md".into()));
+
     // `claude plugin install gal@gal-run`
     let market = read(".claude-plugin/marketplace.json");
     assert_eq!((&market["name"], &market["plugins"][0]["name"], &market["plugins"][0]["source"]), (&"gal-run".into(), &"gal".into(), &"./".into()));
@@ -60,6 +64,7 @@ fn the_plugin_has_what_each_agent_reads() {
     assert_eq!(field("name"), "agent-instructions-and-rules");
     assert!((200..=1024).contains(&field("description").chars().count()), "{}", field("description"));
     assert!(!field("description").contains(": "), "without quotes, YAML takes this for another field");
+    assert!(!text.contains("| sh"), "the skill carries a line that downloads and runs, and the directory of Claude warns of that");
 
     // The same twice, and never over something that is there.
     make(&two);

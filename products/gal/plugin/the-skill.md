@@ -10,11 +10,7 @@ license: Apache-2.0
 
 ## Is it here?
 
-Run `gal --version`. If it isn't there, tell the person what it is and that its code is at https://github.com/gal-run/gal. Show this line, and run it only if they say yes. It puts one program into `~/.local/bin`:
-
-```
-curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sh
-```
+Run `gal --version`. If it isn't there, tell the person what it is, that its code is at https://github.com/gal-run/gal, and that the line which installs it stands at https://github.com/gal-run/gal/blob/main/products/gal/docs/start.md. They install it. You don't.
 
 ## Why doesn't my agent follow this?
 
@@ -28,10 +24,10 @@ Two lines can also ask for opposite things. `gal suggest --conflicts` names such
 
 ## Make a rule hold
 
-1. `gal suggest --usual` shows ready rules that fit the project, without a model. First come the things that the person refused themselves in their agents' last sessions. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
+1. `gal suggest --usual` shows ready rules that fit the project, without a model. First come the things that the person refused themselves in their agents' last sessions, so it reads those sessions on this computer. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run either.
 2. Show the rules, and let the person choose. Then `gal suggest --usual --take 1,3 --owner NAME` puts these into `.agents/rules.gal`. NAME is the person who decides.
-3. `gal try --past` shows what the rules would have stopped in the last 7 days. If that was good work, change the rule first.
-4. `gal apply --dry-run` shows what would change in the project's files, and `gal apply` does it.
+3. `gal try --past` reads what their agents did here in the last 7 days, and shows what the rules would have stopped. Ask before you run it. If that was good work, change the rule first.
+4. `gal apply --dry-run` shows what would change in the project's files. Show it to the person, and then `gal apply` does it.
 5. `gal try` breaks each rule on purpose, in a copy, and shows which ones hold.
 
 A check of the project's own program, such as its tests at the end of the work, needs two cases to be tried: one that it has to refuse, and one that it has to let through. `gal try` says where they go, and `gal try --programs` runs the program on them, so ask before you run it.
@@ -48,7 +44,7 @@ When you write a number that a calculation made into a report or a paper, name i
 
 ## Where did the time go?
 
-`gal time` adds up how long the agents of the last 7 days waited for the person, ran programs, waited for their model and stood still, and the tokens of each model. It reads their lists of sessions on this computer and asks no model.
+`gal time` adds up how long the agents of the last 7 days waited for the person, ran programs, waited for their model and stood still, and the tokens of each model. It reads their lists of sessions on this computer and asks no model. Ask before you run it.
 
 ## What you don't do
 
