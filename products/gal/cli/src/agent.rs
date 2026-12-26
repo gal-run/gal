@@ -235,9 +235,14 @@ impl Agent {
     }
 
     /// What it tells at a moment, in the words of Claude Code, with which `gal follow` works.
-    pub fn heard(self, call: Value) -> Value {
+    pub fn heard(self, mut call: Value) -> Value {
         match self {
-            Agent::Claude | Agent::Codex => call,
+            Agent::Claude | Agent::Codex => {
+                if matches!(call["tool_name"].as_str(), Some("Grep" | "Glob" | "LS")) {
+                    only(&mut call["tool_input"], &[("path", "path"), ("glob", "glob")]);
+                }
+                call
+            }
             Agent::Gemini => gemini(call),
             Agent::OpenCode => opencode(call),
         }

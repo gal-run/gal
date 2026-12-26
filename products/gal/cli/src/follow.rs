@@ -871,9 +871,7 @@ impl<'a> Moment<'a> {
                 // Claude Code takes several names in one text: `*.ts *.js`, and `*.ts,*.js` without brackets.
                 let several = text("glob").into_iter().flat_map(str::split_whitespace).flat_map(|g| g.split(if g.contains('{') && g.contains('}') { '\n' } else { ',' }));
                 several.chain(["include", "include_pattern"].iter().filter_map(|key| text(key))).filter(|g| !g.is_empty()).for_each(|g| how.glob(g, false));
-                let folders = if paths.is_empty() { &["."][..] } else { &paths };
-                let from = self.real(self.at(""));
-                folders.iter().flat_map(|folder| self.looks_through(&self.place(&from, folder), &how, "read")).collect()
+                self.looks_through(&self.place(&self.real(self.at("")), text("path").unwrap_or(".")), &how, "read")
             }
             // The last one is the action itself.
             _ => urls.iter().rev().skip(1).rev().map(|u| ("connect", host(u), Sure::Named)).collect(),

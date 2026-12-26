@@ -1850,6 +1850,10 @@ fn no_part_of_a_call_hides_another() {
         ("opencode", "files_save", json!({ "file_path": "secrets/key", "filePath": "src/a.md" })),
         // Each text counts by itself too, as a rule can be about its first line.
         ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "secret: 1", "content": "x" })),
+        // Nor does another name narrow a search of Claude Code, which goes everywhere without a folder.
+        ("claude", "Grep", json!({ "pattern": "x", "file_path": "src" })),
+        ("claude", "Grep", json!({ "pattern": "x", "filePath": "src" })),
+        ("claude", "Grep", json!({ "pattern": "x", "include": "*.md" })),
     ] {
         assert!(refused(agent, tool, input.clone()), "{agent} {tool} {input}");
     }
@@ -1860,8 +1864,16 @@ fn no_part_of_a_call_hides_another() {
         ("opencode", "grep", json!({ "pattern": "x", "include": "*.md" })),
         ("opencode", "edit", json!({ "filePath": file("src/a.md"), "oldString": "x", "newString": "y" })),
         ("opencode", "bash", json!({ "command": "ls", "patchText": "git push origin main" })),
+        ("claude", "Grep", json!({ "pattern": "x", "path": "src" })),
+        ("claude", "Grep", json!({ "pattern": "x", "glob": "*.md" })),
     ] {
         assert!(!refused(agent, tool, input.clone()), "{agent} {tool} {input}");
+    }
+    // A search for names has its own rules, and one without a folder counts against each of them.
+    let names = Project::new("[[control]]\non = { effect = \"search\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n");
+    for name in ["file_path", "filePath"] {
+        let said = names.follow("claude", "one", "PreToolUse", "Glob", json!({ "pattern": "**/*", (name): "src/a.md" })).unwrap();
+        assert_eq!(said["hookSpecificOutput"]["permissionDecision"], "deny", "{name}: {said}");
     }
 }
 
