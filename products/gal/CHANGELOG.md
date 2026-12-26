@@ -21,6 +21,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **A search goes on without what your rules close.** Claude Code, Gemini CLI and OpenCode run `grep -r key .` with `--exclude=.env` added, and the agent hears that it was changed. Before, it was refused, and the agent had to write it again. In Codex, the sandbox closes the file, and the search went on already.
 - **A script that the agent has just written counts as what it does**, and the refusal says where in the script it stands. What the project had before counts as the project's ([how](docs/limits.md)).
 - **A refusal names the file that a command would open without naming it**, and says how to leave it out.
+- **A reason on a rule stops nobody.** A `say` that tells why, on a rule which the agent's own settings hold, made everybody on the project need `gal`: without it their agents refused to act. Now Claude Code, Codex and Gemini CLI go on without `gal`, the rule holds as before, and only the reason is missing. Run `gal apply` once to get it.
 
 ### Fixed
 

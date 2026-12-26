@@ -189,6 +189,11 @@ impl Agent {
         }
     }
 
+    /// How it starts `gal follow` where gal only says why: without gal the agent's own settings count alone, and nobody is stopped.
+    pub fn tells(self) -> Value {
+        json!({ "type": "command", "command": format!("gal follow {} || true", self.word()) })
+    }
+
     /// How it starts `gal follow` at such a moment, for the rules of the project or those of a company. Exit code 2 refuses the action, also when gal isn't installed.
     pub fn starts(self, moment: &str, whose: &str) -> Value {
         let mut one = json!({ "type": "command", "command": format!("gal follow {}{whose} || exit 2", self.word()) });

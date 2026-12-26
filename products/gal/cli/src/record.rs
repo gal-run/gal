@@ -27,6 +27,9 @@ pub struct Wrote {
     /// The items that the agent's own settings hold, and `gal follow` too: those settings miss some ways to write a command.
     #[serde(skip_serializing_if = "BTreeSet::is_empty")]
     pub helps: BTreeSet<usize>,
+    /// All that `gal follow` carries only says why the agent's own settings refuse or ask. So nobody is stopped where `gal` is missing.
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub tells: bool,
     /// One of them is about the end of the work, so the agent has to ask then too.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub ends: bool,

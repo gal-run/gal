@@ -1034,6 +1034,25 @@ fn a_command_beside_a_closed_file_goes_on() {
     assert_eq!(p.does("claude", "Bash", run("git grep x")), "deny");
 }
 
+/// A line that only says why, about what the agent's own settings refuse, doesn't make everybody need gal.
+#[test]
+fn a_reason_alone_stops_nobody() {
+    let p = Project::new("[[control]]\non = { effect = \"read\", target = \".env\" }\ndecide = \"deny\"\nsay = \"Ask a person.\"\n\n[end]\n");
+    p.put(".env", "x");
+    let said = p.apply(&[]);
+    assert!(!said.contains("refuse to act"), "{said}");
+    for file in [".claude/settings.json", ".codex/hooks.json"] {
+        let all = p.read(file);
+        assert!(all.contains("|| true") && !all.contains("|| exit 2"), "{file}: {all}");
+    }
+    let heard = p.follow("claude", "one", "PreToolUse", "Bash", run("cat .env")).unwrap().to_string();
+    assert!(heard.contains("Ask a person."), "{heard}");
+    // A line of its own needs gal, as every rule that only gal carries.
+    p.put(FILE, "[[control]]\non = { effect = \"run\", target = \"git push*\" }\nsay = \"Ask first.\"\n\n[end]\n");
+    assert!(p.apply(&[]).contains("refuse to act"));
+    assert!(p.read(".claude/settings.json").contains("gal follow claude || exit 2"));
+}
+
 /// Programs that open a file which their own options or scripts name.
 #[test]
 fn a_command_opens_what_its_options_and_scripts_name() {

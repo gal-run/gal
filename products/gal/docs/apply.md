@@ -43,7 +43,7 @@ Where the table says `gal`, the agent starts `gal` before and after each action,
 
 Then three things are different:
 
-- **Everybody on the project needs `gal`.** Without it, their agents refuse to act. That is on purpose: a rule that is silently missing is worse.
+- **Everybody on the project needs `gal`.** Without it, their agents refuse to act. That is on purpose: a rule that is silently missing is worse. A `say` that only tells why, on a rule which the agent's own settings hold, is the exception: without `gal` the rule holds as before, and nobody is stopped. OpenCode's plugin still needs `gal`.
 - **Codex and Gemini CLI ask you to trust it.** Type `/hooks` in Codex. Gemini CLI asks whether you trust the folder. Once is enough, also when the items change.
 - **OpenCode gets a small plugin**, `.opencode/plugins/gal.js`, that asks `gal`. At its first start with one, OpenCode loads some packages. That took two minutes here.
 - **A refusal names its rule**, such as `deny connect, after read customers/*`, and the agent can tell you.

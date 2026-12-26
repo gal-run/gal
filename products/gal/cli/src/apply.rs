@@ -434,6 +434,12 @@ impl Plan {
         }
         wrote.helps.retain(|n| in_a_command(&items[*n]));
         wrote.ends = wrote.follows.iter().any(|n| items[*n].is_at_the_end());
+        // A text that only says why the agent's own settings refuse something isn't needed for the refusal. OpenCode's plugin can't go on without gal.
+        let explains = |said: &Item| {
+            let holds = |(n, item): (usize, &Item)| item.on == said.on && item.when == said.when && item.then.contains_key("decide") && ways[n].is_ok() && !wrote.follows.contains(&n);
+            said.word().is_some_and(|(word, _)| word == "say") && items.iter().enumerate().any(holds)
+        };
+        wrote.tells = agent != Agent::OpenCode && !wrote.follows.is_empty() && wrote.follows.iter().all(|n| explains(&items[*n]));
         let texts = texts.iter().map(|t| t.trim()).collect::<Vec<_>>().join("\n\n");
         let skills = says && root.join(SKILLS).is_dir();
         let tools = match agent {
@@ -686,7 +692,7 @@ impl Parts {
         if !wrote.follows.is_empty() && !self.agent.moments().is_empty() {
             let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
             for moment in self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)) {
-                let one = self.agent.starts(moment, self.whose);
+                let one = if wrote.tells { self.agent.tells() } else { self.agent.starts(moment, self.whose) };
                 let ours = json!({ "hooks": [one] });
                 hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
             }
@@ -1188,10 +1194,11 @@ fn told(name: &str, items: &[Item], plans: &[Plan], changed: &[&Change], dry: bo
         (false, true) => format!("Would change\n{}", listed(changed)),
         (false, false) => format!("Changed\n{}", listed(changed)),
     };
-    if plans.iter().any(|p| !p.wrote.follows.is_empty()) {
+    let needs = |p: &Plan| !p.wrote.follows.is_empty() && !p.wrote.tells;
+    if plans.iter().any(needs) {
         out += "\nPart of this is carried by gal itself, so everyone on the project needs it installed.\nWithout it their agents refuse to act.\n";
     }
-    if plans.iter().all(|p| p.wrote.follows.is_empty()) && plans.iter().any(|p| p.asked) {
+    if !plans.iter().any(needs) && plans.iter().any(|p| p.asked) {
         out += "\ngal also reads each command before it runs, because your agent's own settings miss some ways to write one.\nWhere gal isn't installed, those settings count alone.\n";
     }
     // The rest of the page is about whether a rule arrives, and this about whether it is a good one.
