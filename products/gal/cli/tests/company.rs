@@ -82,6 +82,13 @@ impl Computer {
         serde_json::from_slice(&out.stdout).unwrap()
     }
 
+    fn asks(&self, agent: &str, request: &str) {
+        let moment = if agent == "gemini" { "BeforeAgent" } else { "UserPromptSubmit" };
+        let call = json!({ "hook_event_name": moment, "session_id": agent, "cwd": self.shop, "prompt": request });
+        let out = self.gal(&self.shop, &["follow", agent, "company"], DAY, &call.to_string());
+        assert!(out.status.success(), "{}", text(&out));
+    }
+
     /// What an agent hears before a command: nothing, or its word for a refusal or a question. And `changed`, if another one runs.
     fn can(&self, agent: &str, day: &str, command: &str) -> String {
         let (moment, tool) = match agent {
@@ -514,6 +521,22 @@ fn an_administrator_gives_them_to_everyone() {
     assert!(it.join(&["--leave", "--everyone"]).is_err());
 }
 
+/// A company's rule about requests holds on a computer that joined: its agents are asked at each request too.
+#[test]
+fn a_companys_rule_about_requests_holds() {
+    let it = Computer::new();
+    put(&it.desk.join("rules.gal"), "[[control]]\nafter = { effect = \"prompt\", result = \"production\" }\non = { effect = \"run\", target = \"make deploy*\" }\ndecide = \"deny\"\n\n[end]\n");
+    let key = it.sign(&["--as", "Acme"]);
+    it.join(&[&it.signed(), "--key", &key]).unwrap();
+    for (agent, file, moment) in [("claude", ".claude/settings.json", "UserPromptSubmit"), ("codex", ".codex/hooks.json", "UserPromptSubmit"), ("gemini", ".gemini/settings.json", "BeforeAgent")] {
+        let settings: Value = serde_json::from_str(&fs::read_to_string(it.home.join(file)).unwrap()).unwrap();
+        assert!(settings["hooks"][moment][0]["hooks"][0]["command"].as_str().is_some_and(|c| c.contains(" company ||") && c.contains("exit 2")), "{agent}: {settings}");
+        assert_eq!(it.can(agent, DAY, "make deploy"), "nothing", "{agent}");
+        it.asks(agent, "now deploy to production");
+        assert_eq!(it.can(agent, DAY, "make deploy"), "deny", "{agent}");
+    }
+}
+
 /// What an administrator wrote into the same files stays, and they hear what to add.
 #[test]
 fn what_an_administrator_wrote_stays() {
@@ -530,6 +553,14 @@ fn what_an_administrator_wrote_stays() {
     let both = format!("{theirs}\n{part}");
     put(&it.managed().join("requirements.toml"), &both);
     assert!(it.join(&all).unwrap().contains("in Claude Code, Codex, Gemini CLI and OpenCode."));
+    // Each command is there, but not at each moment. What happens at the one that is missing would go by.
+    let mut without: toml::Table = both.parse().unwrap();
+    assert!(without["hooks"].as_table_mut().unwrap().remove("UserPromptSubmit").is_some());
+    put(&it.managed().join("requirements.toml"), &without.to_string());
+    let said = it.join(&all).unwrap();
+    assert!(said.contains("in Claude Code, Gemini CLI and OpenCode.") && said.contains("requirements.toml is there already"), "{said}");
+    assert!(it.join(&[]).unwrap().contains("in Claude Code, Gemini CLI and OpenCode."));
+    put(&it.managed().join("requirements.toml"), &both);
     let said = it.join(&["--leave", "--everyone"]).unwrap();
     assert!(said.contains("requirements.toml was changed, so gal leaves it") && fs::read_to_string(it.managed().join("requirements.toml")).unwrap() == both, "{said}");
 }

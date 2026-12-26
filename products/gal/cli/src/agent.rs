@@ -212,6 +212,11 @@ impl Agent {
         match self {
             // This also refuses when no answer comes in time.
             Agent::Claude if moment == "PreToolUse" => one["onFailure"] = json!("block"),
+            // At a request it waits only 30 seconds by itself, which is less than gal takes before it gives up.
+            Agent::Claude if self.asked() == Some(moment) => {
+                one["onFailure"] = json!("block");
+                one["timeout"] = json!(120);
+            }
             // Here the code counts only with a text, and who comes too late isn't asked. gal gives up before that, and refuses.
             Agent::Gemini => {
                 one["command"] = json!(format!("gal follow gemini{whose} || {{ echo 'gal gave no answer, so this is refused.' >&2; exit 2; }}"));

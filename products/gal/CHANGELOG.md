@@ -11,6 +11,10 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **`gal numbers` checks the numbers in your texts against their sources.** A number names the file and field that it comes from in a comment right after it, and each one that differs is named with its line ([how](docs/numbers.md)). `gal suggest --usual` offers it as a check at the end of the work, so that no agent finishes while they differ.
 - **`gal try --programs` tries a rule that your program decides at the end of the work.** Bring one case that it has to refuse and one that it has to let through; each agent says in a copy that it is done, and the rule holds only if both come out right ([how](docs/try.md#a-rule-that-your-program-decides)). Without the option a try starts nothing of your project, as before. `gal scan` says when the program or a case changed since the last try.
 
+### Fixed
+
+- **A company's settings file that names `gal` at only some moments no longer counts.** When `gal join --everyone` finds a file that an administrator wrote, it checks that the file runs `gal` at each moment, and says what to add if it doesn't.
+
 ## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26
 
 ### Added

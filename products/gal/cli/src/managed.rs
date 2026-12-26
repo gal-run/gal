@@ -50,15 +50,22 @@ pub struct Entry {
     pub agent: Agent,
     pub path: PathBuf,
     pub text: String,
-    /// Each command in it.
-    commands: Vec<String>,
+    /// Each command in it, with the moment at which it runs. OpenCode has a plugin instead, without a moment.
+    commands: Vec<(String, String)>,
 }
 
 impl Entry {
-    /// Did an administrator put all of it into a file of their own?
+    /// Did an administrator put all of it into a file of their own, each part at its moment?
     pub fn stands_in(&self, text: &str) -> bool {
-        !self.commands.is_empty() && self.commands.iter().all(|c| text.contains(&*json!(c).to_string()) || text.contains(c))
+        let holds = |part: &str, command: &str| part.contains(&*json!(command).to_string()) || part.contains(command);
+        !self.commands.is_empty() && self.commands.iter().all(|(moment, command)| holds(&if moment.is_empty() { text.into() } else { at_moment(text, moment) }, command))
     }
+}
+
+/// What a file of settings runs at one moment. Codex has its settings in TOML, the others in JSON.
+fn at_moment(text: &str, moment: &str) -> String {
+    let all: Option<Value> = serde_json::from_str(text).ok().or_else(|| toml::from_str(text).ok());
+    all.map_or_else(String::new, |all| all["hooks"][moment].to_string())
 }
 
 /// Of OpenCode's folder for administrators, version 1.19 reads only `opencode.json`. So the part for it lies beside the rules, and that file names it.
@@ -87,7 +94,7 @@ pub fn entries(program: &str) -> Vec<Entry> {
             one["command"] = json!(one["command"].as_str().unwrap_or_default().replacen("gal follow", &format!("{called} follow"), 1));
             (moment.to_string(), json!([{ "hooks": [one] }]))
         }).collect();
-        let mut commands: Vec<String> = hooks.values().filter_map(|h| Some(h[0]["hooks"][0]["command"].as_str()?.to_string())).collect();
+        let mut commands: Vec<(String, String)> = hooks.iter().filter_map(|(moment, h)| Some((moment.clone(), h[0]["hooks"][0]["command"].as_str()?.to_string()))).collect();
         let pretty = |v: Value| serde_json::to_string_pretty(&v).unwrap_or_default() + "\n";
         let (file, text) = match agent {
             Agent::Claude => ("managed-settings.d/50-gal.json", pretty(json!({ "hooks": hooks }))),
@@ -99,8 +106,9 @@ pub fn entries(program: &str) -> Vec<Entry> {
             }
             Agent::OpenCode => {
                 let file = for_opencode().to_string_lossy().replace('\\', "/").replace(' ', "%20");
-                commands.push(format!("file://{}{file}", if file.starts_with('/') { "" } else { "/" }));
-                ("opencode.json", pretty(json!({ "plugin": commands })))
+                let plugin = format!("file://{}{file}", if file.starts_with('/') { "" } else { "/" });
+                commands.push((String::new(), plugin.clone()));
+                ("opencode.json", pretty(json!({ "plugin": [plugin] })))
             }
         };
         Entry { agent, path: folder(agent).join(file), text, commands }
@@ -132,12 +140,20 @@ pub fn is_safe(path: &Path) -> bool {
 /// Does this agent ask for the company's rules because an administrator said so? What a person or a project switches off doesn't count here, except in Gemini CLI.
 pub fn asks(agent: Agent, root: &Path) -> bool {
     let text = |path: &Path| fs::read_to_string(path).unwrap_or_default();
-    let asks = |text: &str| text.contains(&mark(agent));
+    let mark = mark(agent);
+    // It has to ask at every moment at which it can. What happens at a moment that no file names goes by.
+    let asks = |texts: &[String]| {
+        let mut moments = agent.moments().iter().copied().chain(agent.end()).chain(agent.asked());
+        moments.all(|moment| texts.iter().any(|t| at_moment(t, moment).contains(&mark)))
+    };
     match agent {
-        Agent::Claude => files().iter().any(|f| asks(&text(f))) && !files().iter().any(|f| text(f).contains("disableAllHooks")),
-        Agent::Codex => asks(&text(&folder(agent).join("requirements.toml"))),
-        Agent::Gemini => asks(&text(&folder(agent).join("settings.json"))) && !ignores(agent, root).hooks,
-        Agent::OpenCode => asks(&text(&folder(agent).join("opencode.json"))),
+        Agent::Claude => {
+            let texts: Vec<String> = files().iter().map(|f| text(f)).collect();
+            asks(&texts) && !texts.iter().any(|t| t.contains("disableAllHooks"))
+        }
+        Agent::Codex => asks(&[text(&folder(agent).join("requirements.toml"))]),
+        Agent::Gemini => asks(&[text(&folder(agent).join("settings.json"))]) && !ignores(agent, root).hooks,
+        Agent::OpenCode => text(&folder(agent).join("opencode.json")).contains(&mark),
     }
 }
 

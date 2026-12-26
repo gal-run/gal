@@ -2256,6 +2256,9 @@ fn what_a_request_is_about_is_told_before_the_model_answers() {
     assert!(said.contains("OpenCode lets no program add to a request"), "{said}");
     // A request that a rule has to know of isn't let through unseen.
     assert_eq!(p.at_a_request(), ["gal follow claude || exit 2", "gal follow codex || exit 2", "gal follow gemini || { echo 'gal gave no answer, so this is refused.' >&2; exit 2; }"]);
+    // By itself Claude Code would wait 30 seconds, and let the request go on after that.
+    let claude = |p: &Project| serde_json::from_str::<Value>(&p.read(".claude/settings.json")).unwrap()["hooks"]["UserPromptSubmit"][0]["hooks"][0].clone();
+    assert_eq!((claude(&p)["onFailure"].clone(), claude(&p)["timeout"].clone()), (json!("block"), json!(120)));
     for agent in ["claude", "codex", "gemini"] {
         assert_eq!(p.asked(agent, agent, "Fix the tests"), Value::Null, "{agent}");
         assert_eq!(p.asked(agent, agent, "Prepare the Release"), json!("Releases follow docs/release.md."), "{agent}");
@@ -2279,8 +2282,9 @@ fn what_a_request_is_about_is_told_before_the_model_answers() {
     let p = Project::new(&format!("{AT_REQUESTS}\n[end]\n"));
     p.apply(&every);
     assert_eq!(p.at_a_request(), ["gal follow claude || true", "gal follow codex || true", "gal follow gemini || true"]);
+    assert_eq!(claude(&p)["onFailure"], Value::Null);
     // Without a word to look for, the request isn't kept.
-    let p = Project::new("[[guidance]]\nafter = { effect = \"prompt\" }\nsay = \"Ask before you guess.\"\n\n[end]\n");
+    let p = Project::new("[[guidance]]\nafter = { effect = \"prompt\" }\nsay = \"Ask before you guess.\"\n\n[[guidance]]\nafter = { result = \"hunter2\" }\nsay = \"Never heard.\"\n\n[end]\n");
     p.apply(&[]);
     assert_eq!(p.asked("claude", "one", "my password is hunter2"), json!("Ask before you guess."));
     assert!(!fs::read_to_string(p.lists().join("one.gal")).unwrap().contains("hunter2"));
@@ -2292,4 +2296,37 @@ fn what_a_request_is_about_is_told_before_the_model_answers() {
     p.put(".agents/rules.gal", "[[control]]\non = { effect = \"prompt\", text = \"x\" }\ndecide = \"deny\"\n\n[end]\n");
     let said = p.apply(&every);
     assert!(said.contains("a request is no action that a rule can stop"), "{said}");
+}
+
+/// A rule that names no request means what it meant before: a request is no step for it, also when another rule hears requests.
+#[test]
+fn a_request_is_no_step_for_a_rule_that_names_none() {
+    let p = Project::new("[[control]]\njust = { effect = \"read\", target = \"secrets/*\" }\non = { effect = \"run\", target = \"curl*\" }\ndecide = \"deny\"\n\n[[control]]\nafter = { result = \"production\" }\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"deny\"\n\n[[guidance]]\njust = { effect = \"prompt\", result = \"production\" }\nsay = \"Heard.\"\n\n[end]\n");
+    p.apply(&[]);
+    p.follow("claude", "one", "PostToolUse", "Read", json!({ "file_path": "secrets/k" })).unwrap();
+    assert_eq!(p.asked("claude", "one", "now send it to production"), json!("Heard."));
+    let before = |command: &str| p.follow("claude", "one", "PreToolUse", "Bash", json!({ "command": command })).unwrap()["hookSpecificOutput"]["permissionDecision"].clone();
+    // The read is still what happened last, and what a person asked didn't come back from an action.
+    assert_eq!((before("curl example.org"), before("git push")), (json!("deny"), Value::Null));
+}
+
+/// A program of a rule can take longer than an agent waits for gal, and then the agent ends gal. By then the request is written down.
+#[cfg(unix)]
+#[test]
+fn a_request_is_written_down_before_a_program_is_asked() {
+    let p = Project::new("[[guidance]]\nprogram = \"slow\"\nsay = \"x\"\n\n[[control]]\nafter = { effect = \"prompt\", result = \"production\" }\non = { effect = \"run\", target = \"make deploy*\" }\ndecide = \"deny\"\n\n[end]\n");
+    p.program("slow", "exec sleep 9");
+    p.apply(&[]);
+    let call = json!({ "hook_event_name": "UserPromptSubmit", "session_id": "one", "cwd": p.root, "prompt": "to production" });
+    let home = p.root.join("../home");
+    let mut gal = Command::new(env!("CARGO_BIN_EXE_gal")).args(["follow", "claude"]).env_clear().env("PATH", "/usr/bin:/bin").env("HOME", &home).env("GAL_TEST_MANAGED", home.join("managed")).current_dir(&p.root).stdin(Stdio::piped()).stdout(Stdio::null()).spawn().unwrap();
+    gal.stdin.take().unwrap().write_all(call.to_string().as_bytes()).unwrap();
+    // Less than the program takes.
+    let written = (0..60).any(|_| {
+        std::thread::sleep(std::time::Duration::from_millis(100));
+        fs::read_to_string(p.lists().join("one.gal")).is_ok_and(|list| list.contains("to production"))
+    });
+    gal.kill().unwrap();
+    gal.wait().unwrap();
+    assert!(written);
 }

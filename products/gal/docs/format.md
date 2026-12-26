@@ -97,7 +97,7 @@ on = { effect = "run", target = "make deploy*" }
 decide = "ask"
 ```
 
-The first line reaches the model with your request, before it answers. The control holds from the first request about production until the session ends. `just` holds until the model acts or you ask again, `after` for the rest of the session.
+The first line reaches the model with your request, before it answers. The control holds from the first request about production until the session ends. For a rule that looks at requests, a request is a step: `just` holds until the model acts or you ask again, `after` for the rest of the session. All other rules don't see your requests, and mean what they meant without them.
 
 Claude Code, Codex and Gemini CLI tell `gal` what you ask for. OpenCode doesn't, and `gal apply` says so. `gal` keeps the words of a request only when a rule looks into them, and only in the list of that session on your computer. When a control looks at requests, a request that `gal` can't see is refused, as actions are. When only texts do, nothing holds up a request. `gal try --past` replays what your agents did and not what you asked for.
 

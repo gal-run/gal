@@ -802,7 +802,7 @@ pub fn at_home(home: &Path, agent: Agent, on: bool) -> Result<Option<(String, Op
     let mut parts = Parts::of(home, agent, &Wrote::default(), " company").map_err(|why| format!("~/{why}"))?;
     if on {
         // Which of the rules are in a set can change at any time, so it is asked at every moment.
-        parts.put(&Wrote { follows: BTreeSet::from([0]), ends: true, ..Wrote::default() })?;
+        parts.put(&Wrote { follows: BTreeSet::from([0]), ends: true, requests: Some(true), ..Wrote::default() })?;
     }
     let path = agent.files().1;
     let (was, new) = if agent == Agent::Codex { (&parts.was.1, parts.programs()) } else { (&parts.was.0, parts.settings()) };

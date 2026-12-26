@@ -76,7 +76,7 @@ pub fn run(args: Vec<String>) -> i32 {
         let moment = call["hook_event_name"].as_str().unwrap_or_default().to_string();
         let call = agent.heard(call);
         if let Some(most) = match call["hook_event_name"].as_str() {
-            Some("PreToolUse") => Some(LATE),
+            Some("PreToolUse" | "UserPromptSubmit" | "BeforeAgent") => Some(LATE),
             Some("Stop") => Some(LATE_AT_THE_END),
             _ => None,
         } {
@@ -420,7 +420,7 @@ impl<'a> Moment<'a> {
         let (from, states) = kept.map_or((0, self.states.clone()), |k| (k.upto, k.states));
         let new = steps_from(&log, from);
         let (new, upto) = new.map_err(|why| format!("{why}. Start a new session"))?;
-        (self.states, self.upto) = (form::go_on(&self.items, &states, &new), upto);
+        (self.states, self.upto) = (self.heard(&states, &new), upto);
         if upto != from {
             let beside = log.with_extension(format!("state-{}", std::process::id()));
             let kept = Kept { of, upto, states: self.states.clone() };
@@ -658,20 +658,34 @@ impl<'a> Moment<'a> {
         is_file && self.helps.iter().chain(&self.others).any(|item| decide(&[(item, &start)], &|n, e| self.program(n, &[], e), Some(event)) == Decision::Deny)
     }
 
-    /// A person asks for something. That is a step too, and what it brings up is told before the model answers.
+    /// A person asks for something. For an item that names requests that is a step too, and what it brings up is told before the model answers.
     fn at_a_request(&self) -> Result<Reply, String> {
-        let old = self.said(&self.states, &[]);
+        if !self.items.iter().any(Item::looks_at_requests) {
+            return Ok(Reply::default());
+        }
         let result = self.looks_into(true).then(|| self.call["prompt"].as_str().unwrap_or_default().to_string());
         let now = [Event { by: "person".into(), effect: Some(PROMPT.into()), result, allowed: true, ..Event::default() }];
+        // Written down first: a program of a rule can take long, and whoever waits for it may end gal.
         self.keep(now.iter().cloned())?;
-        let states = form::go_on(&self.items, &self.states, &now);
+        let old = self.said(&self.states, &[]);
+        let states = self.heard(&self.states, &now);
         let texts = self.said(&states, &now).into_iter().filter(|t| !old.contains(t)).collect();
         Ok(Reply { text: joined(texts), ..Reply::default() })
     }
 
+    /// What the items know after these steps of the session. A request is a step only for the items that name requests, so what the others mean doesn't hang on
+    /// whether one of those is there.
+    fn heard(&self, states: &[State], steps: &[Event]) -> Vec<State> {
+        steps.iter().fold(states.to_vec(), |states, step| {
+            let request = step.by == "person" && step.effect.as_deref() == Some(PROMPT);
+            self.items.iter().zip(states).map(|(item, state)| if request && !item.looks_at_requests() { state } else { item.next(&state, step) }).collect()
+        })
+    }
+
     /// Does an item look for words in what a request says, or in what came back from an action? Both can be long and private, so they are kept only then.
     fn looks_into(&self, request: bool) -> bool {
-        self.items.iter().flat_map(Item::patterns).any(|(_, p)| p.contains_key("result") && p.get("effect").is_none_or(|e| (e == PROMPT) == request))
+        let items = self.items.iter().filter(|item| !request || item.looks_at_requests());
+        items.flat_map(Item::patterns).any(|(_, p)| p.contains_key("result") && p.get("effect").is_none_or(|e| (e == PROMPT) == request))
     }
 
     fn after(&self) -> Result<Reply, String> {
