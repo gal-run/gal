@@ -18,6 +18,8 @@ use std::time::{SystemTime, UNIX_EPOCH};
 pub const FILE: &str = ".agents/rules.gal";
 /// The action with which an agent hands its work over.
 pub const FINISH: &str = "finish";
+/// A person's request, as a step of what happened. Its words are the step's `result`.
+pub const PROMPT: &str = "prompt";
 const END: &str = "[end]";
 const WHEN: [&str; 4] = ["after", "just", "events", "program"];
 const PATTERN: [&str; 4] = ["by", "effect", "target", "result"];
@@ -173,6 +175,11 @@ impl Item {
     pub fn patterns(&self) -> impl Iterator<Item = (&str, &Map<String, Value>)> {
         let when = self.when.iter().filter(|(k, _)| *k == "after" || *k == "just").filter_map(|(k, v)| Some((k.as_str(), v.as_object()?)));
         when.chain(self.on.iter().map(|on| ("on", on)))
+    }
+
+    /// Does it look at what a person asks for?
+    pub fn looks_at_requests(&self) -> bool {
+        self.patterns().any(|(_, p)| p.get("effect").is_some_and(|e| e == PROMPT))
     }
 
     /// What this reader can't follow, or none.

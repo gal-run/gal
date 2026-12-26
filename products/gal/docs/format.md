@@ -66,6 +66,7 @@ An agent asks two things: the model and the world. **Guidance** is what the mode
 - **`target`** is a file as seen from the project's folder, a command, or a host such as `example.org`. `*` stands for any text, also across folders. So `*/.env` is each `.env` in a folder, and leaves out the one in the project's own folder.
   A command can hold something that nobody knows before it runs, such as `$F`. If it could then be what the rule is about, it is refused, and the agent hears what to write out. Where the agent's own settings hold the rule, `gal` [lets it go on](apply.md#however-a-command-is-written). So begin with the name of the command: `git push*` leaves `ls "$F"` alone, and `*--force*` stops it.
 - **`text`**, in `on`, looks into what is about to be written, or into the command. It is a [regular expression](https://docs.rs/regex/latest/regex/#syntax). In single quotes, a backslash stays as it is.
+- **A request of yours** is the action `prompt`, and `result` looks for words in it. See [below](#told-with-your-request).
 - **`by = "sub"`** is an action of a helper that the agent started. A rule without `by` is about the agent and its helpers.
 - **`result = "failed"`**, in `after` and `just`, looks for this text in what came back. It can be a [regular expression](https://docs.rs/regex/latest/regex/#syntax).
 
@@ -80,6 +81,25 @@ Change only this. Nothing else in it is against a rule.
 ```
 
 This matters more than it seems. We gave Claude Code up to five decisions that nobody had written down. After a bare "no" it got 7 of 40 right and gave up on the others. With `say` it got 40 of 40, mostly at the second try. [The study](https://github.com/gal-run/gal/blob/main/research/agent-configuration/031-an-agent-made-of-queries/).
+
+## Told with your request
+
+A line in the instruction file goes to the model with everything, always. A line can also come with the request that it is about:
+
+```toml
+[[guidance]]
+just = { effect = "prompt", result = "(?i)release|publish" }
+say = "Releases follow docs/release.md."
+
+[[control]]
+after = { effect = "prompt", result = "(?i)production" }
+on = { effect = "run", target = "make deploy*" }
+decide = "ask"
+```
+
+The first line reaches the model with your request, before it answers. The control holds from the first request about production until the session ends. `just` holds until the model acts or you ask again, `after` for the rest of the session.
+
+Claude Code, Codex and Gemini CLI tell `gal` what you ask for. OpenCode doesn't, and `gal apply` says so. `gal` keeps the words of a request only when a rule looks into them, and only in the list of that session on your computer. When a control looks at requests, a request that `gal` can't see is refused, as actions are. When only texts do, nothing holds up a request. `gal try --past` replays what your agents did and not what you asked for.
 
 ## Check the work at the end
 

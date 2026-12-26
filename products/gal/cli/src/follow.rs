@@ -8,7 +8,7 @@ use crate::agent::{Agent, Reply, WAITS};
 use crate::apply;
 use crate::company;
 use crate::finish;
-use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State, FINISH};
+use crate::form::{self, change, decide, place, said, Decision, Event, Item, Known, State, FINISH, PROMPT};
 use crate::managed;
 use crate::memory;
 use crate::record::{sum, Record};
@@ -439,6 +439,7 @@ impl<'a> Moment<'a> {
             "PreToolUse" => self.before(&|| self.beside()),
             "PostToolUse" | "PostToolUseFailure" => self.after(),
             "Stop" => self.at_the_end(),
+            "UserPromptSubmit" | "BeforeAgent" => self.at_a_request(),
             _ => Ok(Reply::default()),
         }
     }
@@ -657,13 +658,27 @@ impl<'a> Moment<'a> {
         is_file && self.helps.iter().chain(&self.others).any(|item| decide(&[(item, &start)], &|n, e| self.program(n, &[], e), Some(event)) == Decision::Deny)
     }
 
+    /// A person asks for something. That is a step too, and what it brings up is told before the model answers.
+    fn at_a_request(&self) -> Result<Reply, String> {
+        let old = self.said(&self.states, &[]);
+        let result = self.looks_into(true).then(|| self.call["prompt"].as_str().unwrap_or_default().to_string());
+        let now = [Event { by: "person".into(), effect: Some(PROMPT.into()), result, allowed: true, ..Event::default() }];
+        self.keep(now.iter().cloned())?;
+        let states = form::go_on(&self.items, &self.states, &now);
+        let texts = self.said(&states, &now).into_iter().filter(|t| !old.contains(t)).collect();
+        Ok(Reply { text: joined(texts), ..Reply::default() })
+    }
+
+    /// Does an item look for words in what a request says, or in what came back from an action? Both can be long and private, so they are kept only then.
+    fn looks_into(&self, request: bool) -> bool {
+        self.items.iter().flat_map(Item::patterns).any(|(_, p)| p.contains_key("result") && p.get("effect").is_none_or(|e| (e == PROMPT) == request))
+    }
+
     fn after(&self) -> Result<Reply, String> {
         let old = self.said(&self.states, &[]);
-        // A result can be long and private. It is kept only when an item asks for it.
-        let asked = self.items.iter().flat_map(Item::patterns).any(|(_, p)| p.contains_key("result"));
         // An action that failed happened too: a command can open a file and fail after that.
         let response = self.call.get("tool_response").or(self.call.get("error")).unwrap_or(&Value::Null);
-        let result = asked.then(|| response.as_str().map_or_else(|| response.to_string(), String::from));
+        let result = self.looks_into(false).then(|| response.as_str().map_or_else(|| response.to_string(), String::from));
         let events = self.events(&self.call["tool_input"])?;
         let in_line = events.last().is_some_and(|e| e.effect.as_deref() == Some("run"));
         let mut now = Vec::new();

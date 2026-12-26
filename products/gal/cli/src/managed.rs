@@ -81,7 +81,7 @@ pub fn plugin(program: &str, file: &str) -> String {
 pub fn entries(program: &str) -> Vec<Entry> {
     let called = if program.contains(' ') { format!("'{program}'") } else { program.into() };
     let one = |agent: Agent| {
-        let moments = agent.moments().iter().copied().chain(agent.end());
+        let moments = agent.moments().iter().copied().chain(agent.end()).chain(agent.asked());
         let hooks: Map<String, Value> = moments.map(|moment| {
             let mut one = agent.starts(moment, " company");
             one["command"] = json!(one["command"].as_str().unwrap_or_default().replacen("gal follow", &format!("{called} follow"), 1));

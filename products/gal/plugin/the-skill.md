@@ -38,6 +38,10 @@ A check of the project's own program, such as its tests at the end of the work, 
 
 What a rule can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md
 
+## A line at its moment
+
+A line that matters only sometimes can come only then, and the instruction file stays short: `after = { effect = "read", target = "billing/*" }` once a file there is read, or `just = { effect = "prompt", result = "(?i)release" }` with a request about releases.
+
 ## Numbers that stay right
 
 When you write a number that a calculation made into a report or a paper, name its source right after it, in an HTML comment that says `from`, then the file and the field, as in `from results/time.json#/hours`. `gal numbers` says which numbers differ from their sources. Where none is marked yet, it shows the comment to write.

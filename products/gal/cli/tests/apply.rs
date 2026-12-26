@@ -2214,3 +2214,82 @@ fn a_permission_needs_an_owner_and_a_date_and_ends_with_it() {
     let now = settings(&p)["permissions"].clone();
     assert!(now["ask"].to_string().contains("secrets") && !now["deny"].to_string().contains("secrets"), "{now}");
 }
+
+impl Project {
+    /// What the agent is told when a person asks for this.
+    fn asked(&self, agent: &str, session: &str, request: &str) -> Value {
+        let moment = if agent == "gemini" { "BeforeAgent" } else { "UserPromptSubmit" };
+        let call = json!({ "hook_event_name": moment, "session_id": session, "cwd": self.root, "prompt": request });
+        let out = self.gal(&["follow", agent], Some(&call));
+        assert_eq!(out.status.code(), Some(0), "{}", String::from_utf8_lossy(&out.stderr));
+        serde_json::from_slice::<Value>(&out.stdout).unwrap()["hookSpecificOutput"]["additionalContext"].clone()
+    }
+
+    /// How each agent starts gal when a person asks for something.
+    fn at_a_request(&self) -> Vec<String> {
+        [(".claude/settings.json", "UserPromptSubmit"), (".codex/hooks.json", "UserPromptSubmit"), (".gemini/settings.json", "BeforeAgent")]
+            .iter()
+            .flat_map(|(file, moment)| {
+                let settings: Value = serde_json::from_str(&fs::read_to_string(self.root.join(file)).unwrap_or_else(|_| "{}".into())).unwrap();
+                settings["hooks"][moment].as_array().into_iter().flatten().filter_map(|g| g["hooks"][0]["command"].as_str().map(String::from)).collect::<Vec<_>>()
+            })
+            .collect()
+    }
+}
+
+const AT_REQUESTS: &str = r#"[[guidance]]
+just = { effect = "prompt", result = "(?i)release|publish" }
+say = "Releases follow docs/release.md."
+
+[[guidance]]
+after = { by = "person", effect = "prompt", result = "billing" }
+say = "Money is in cents."
+"#;
+
+/// A text is told when a person's request is about it, and a rule can hold from then on. A request is private, and is only kept where a rule reads it.
+#[test]
+fn what_a_request_is_about_is_told_before_the_model_answers() {
+    let held = format!("{AT_REQUESTS}\n[[control]]\nafter = {{ effect = \"prompt\", result = \"production\" }}\non = {{ effect = \"run\", target = \"make deploy*\" }}\ndecide = \"deny\"\nsay = \"Production is deployed by a person.\"\n\n[end]\n");
+    let every = ["--for", "claude", "--for", "codex", "--for", "gemini", "--for", "opencode"];
+    let p = Project::new(&held);
+    let said = p.apply(&every);
+    assert!(said.contains("OpenCode lets no program add to a request"), "{said}");
+    // A request that a rule has to know of isn't let through unseen.
+    assert_eq!(p.at_a_request(), ["gal follow claude || exit 2", "gal follow codex || exit 2", "gal follow gemini || { echo 'gal gave no answer, so this is refused.' >&2; exit 2; }"]);
+    for agent in ["claude", "codex", "gemini"] {
+        assert_eq!(p.asked(agent, agent, "Fix the tests"), Value::Null, "{agent}");
+        assert_eq!(p.asked(agent, agent, "Prepare the Release"), json!("Releases follow docs/release.md."), "{agent}");
+        assert_eq!(p.asked(agent, agent, "why did billing fail?"), json!("Money is in cents."), "{agent}");
+        // It was told, and isn't told again.
+        assert_eq!(p.asked(agent, agent, "and the billing page"), Value::Null, "{agent}");
+    }
+    let deploy = |session: &str| p.follow("claude", session, "PreToolUse", "Bash", json!({ "command": "make deploy" })).unwrap();
+    assert_eq!(deploy("claude")["hookSpecificOutput"]["permissionDecision"], Value::Null);
+    assert_eq!(p.asked("claude", "claude", "now deploy to production"), Value::Null);
+    let said = deploy("claude")["hookSpecificOutput"]["permissionDecisionReason"].as_str().unwrap_or_default().to_string();
+    assert!(said.contains("Production is deployed by a person."), "{said}");
+    assert!(deploy("other")["hookSpecificOutput"]["permissionDecision"].is_null(), "another session asked for nothing");
+    // What came back from an action is kept only for a rule about actions, and here all rules that read words are about requests.
+    let after = json!({ "hook_event_name": "PostToolUse", "session_id": "claude", "cwd": p.root, "tool_name": "Bash", "tool_input": { "command": "cat .env" }, "tool_response": "sk-private" });
+    assert!(p.gal(&["follow", "claude"], Some(&after)).status.success());
+    let list = fs::read_to_string(p.lists().join("claude.gal")).unwrap();
+    assert!(list.contains("now deploy to production") && list.contains("cat .env") && !list.contains("sk-private"), "{list}");
+
+    // Where only texts hang on requests, gal never stands in the way of one.
+    let p = Project::new(&format!("{AT_REQUESTS}\n[end]\n"));
+    p.apply(&every);
+    assert_eq!(p.at_a_request(), ["gal follow claude || true", "gal follow codex || true", "gal follow gemini || true"]);
+    // Without a word to look for, the request isn't kept.
+    let p = Project::new("[[guidance]]\nafter = { effect = \"prompt\" }\nsay = \"Ask before you guess.\"\n\n[end]\n");
+    p.apply(&[]);
+    assert_eq!(p.asked("claude", "one", "my password is hunter2"), json!("Ask before you guess."));
+    assert!(!fs::read_to_string(p.lists().join("one.gal")).unwrap().contains("hunter2"));
+    // Without such a rule, no agent says what is asked, and the old part is taken out.
+    p.put(".agents/rules.gal", "[[guidance]]\nafter = { effect = \"read\", target = \"test/*\" }\nsay = \"x\"\n\n[end]\n");
+    p.apply(&every);
+    assert_eq!(p.at_a_request(), Vec::<String>::new());
+    // A request isn't something that a rule can stop.
+    p.put(".agents/rules.gal", "[[control]]\non = { effect = \"prompt\", text = \"x\" }\ndecide = \"deny\"\n\n[end]\n");
+    let said = p.apply(&every);
+    assert!(said.contains("a request is no action that a rule can stop"), "{said}");
+}

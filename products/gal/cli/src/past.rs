@@ -212,6 +212,9 @@ pub fn tells(folder: &Path, asked: &[Agent], days: u64) -> Result<(String, i32),
     if past.times() > 0 {
         out += &format!("\nWas that right? A rule that stops good work is soon switched off. Change it in {}, and ask again.\n", form::FILE);
     }
+    if items.iter().any(|i| i.is_control() && i.looks_at_requests()) {
+        out += "\nWhat you asked for isn't replayed, so a rule about your requests isn't seen to step in here.\n";
+    }
     if past.left > 0 {
         out += &format!("\n{} asked: a program or another agent decides, or it is about the end of the work.\n", if past.left == 1 { "1 rule wasn't".into() } else { format!("{} rules weren't", past.left) });
     }

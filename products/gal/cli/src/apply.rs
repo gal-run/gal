@@ -6,7 +6,7 @@
 
 use crate::agent::{Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
 use crate::follow::{is_a_name, real, PROGRAMS};
-use crate::form::{self, names_a_program, place, Decision, Item, FINISH};
+use crate::form::{self, names_a_program, place, Decision, Item, FINISH, PROMPT};
 use crate::managed;
 use crate::memory;
 use crate::record::{Record, Wrote, RECORD};
@@ -110,8 +110,12 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
     }
     for (part, pattern) in item.patterns() {
         let text = |key: &str| pattern.get(key).and_then(Value::as_str);
+        if part == "on" && text("effect") == Some(PROMPT) {
+            return Err("a request is no action that a rule can stop: use it in after or just".into());
+        }
         match text("by") {
             Some("harness") if part != "on" => continue,
+            Some("person") if text("effect") == Some(PROMPT) => {}
             Some("sub") if !agent.tells_helpers() => return Err(format!("{} doesn't say when a helper acts", agent.name())),
             None | Some("model" | "sub") => {}
             Some(who) => return Err(format!("gal doesn't see what {who} does")),
@@ -119,6 +123,9 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
         if let Some(effect) = text("effect").filter(|e| !agent.does(e)) {
             if effect == FINISH {
                 return Err(format!("{} lets no program refuse the end of the work", agent.name()));
+            }
+            if effect == PROMPT {
+                return Err(format!("{} lets no program add to a request", agent.name()));
             }
             return Err(format!("no action of {} is called {effect}", agent.name()));
         }
@@ -434,6 +441,7 @@ impl Plan {
         }
         wrote.helps.retain(|n| in_a_command(&items[*n]));
         wrote.ends = wrote.follows.iter().any(|n| items[*n].is_at_the_end());
+        wrote.requests = wrote.follows.iter().map(|n| &items[*n]).filter(|item| item.looks_at_requests()).map(Item::is_control).max();
         // A text that only says why the agent's own settings refuse something isn't needed for the refusal. OpenCode's plugin can't go on without gal.
         let explains = |said: &Item| {
             let holds = |(n, item): (usize, &Item)| item.on == said.on && item.when == said.when && item.then.contains_key("decide") && ways[n].is_ok() && !wrote.follows.contains(&n);
@@ -691,8 +699,11 @@ impl Parts {
         }
         if !wrote.follows.is_empty() && !self.agent.moments().is_empty() {
             let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
-            for moment in self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)) {
-                let one = if wrote.tells { self.agent.tells() } else { self.agent.starts(moment, self.whose) };
+            let asked = self.agent.asked().filter(|_| wrote.requests.is_some());
+            for moment in self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)).chain(asked) {
+                // Where only a text hangs on a request, a request never waits for gal.
+                let tells = wrote.tells || asked == Some(moment) && wrote.requests == Some(false);
+                let one = if tells { self.agent.tells() } else { self.agent.starts(moment, self.whose) };
                 let ours = json!({ "hooks": [one] });
                 hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
             }

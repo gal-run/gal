@@ -379,3 +379,13 @@ fn what_a_person_refused_becomes_a_ready_rule() {
     fs::remove_dir_all(it.home.join(".codex/sessions")).unwrap();
     assert!(!it.gal(&["suggest", "--usual"]).1.contains("refused by a person"));
 }
+
+/// Requests aren't replayed, so the report says that a rule about them isn't seen there.
+#[test]
+fn a_rule_about_requests_is_named_as_left_out_of_the_past() {
+    let it = Place::new();
+    it.rules("[[control]]\nafter = { effect = \"prompt\", result = \"production\" }\non = { effect = \"run\", target = \"make deploy*\" }\ndecide = \"deny\"\n");
+    it.did("one", &[("Bash", json!({ "command": "make deploy" }), 60, true, "ok")]);
+    let (code, said) = it.gal(&["try", "--past"]);
+    assert!(code == 0 && said.contains("None of these rules would have stepped in.") && said.contains("What you asked for isn't replayed"), "{said}");
+}

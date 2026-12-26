@@ -1,7 +1,7 @@
 //! What differs between the agents that `gal apply` and `gal follow` know: their names, their files, what they call their tools and how they want an answer.
 //! Everything else in gal is the same for all of them, so this is where a new one comes in.
 
-use crate::form::{Decision, Event, FINISH};
+use crate::form::{Decision, Event, FINISH, PROMPT};
 use crate::managed;
 use serde_json::{json, Map, Value};
 use std::path::Path;
@@ -132,6 +132,9 @@ impl Agent {
         if effect == FINISH {
             return self.end().is_some();
         }
+        if effect == PROMPT {
+            return self.asked().is_some();
+        }
         let own: &[&str] = if self == Agent::Codex { &["read", "write", "run", "connect"] } else { &["read", "write", "run", "search", "connect", "load", "websearch", "agent"] };
         own.contains(&effect) || effect.starts_with("mcp__")
     }
@@ -177,6 +180,15 @@ impl Agent {
             Agent::Codex => &["SessionStart", "PreToolUse", "PostToolUse"],
             Agent::Gemini => &["SessionStart", "BeforeTool", "AfterTool"],
             Agent::OpenCode => &[],
+        }
+    }
+
+    /// The moment at which a person's request goes to the model, where a program can add to it.
+    pub fn asked(self) -> Option<&'static str> {
+        match self {
+            Agent::Claude | Agent::Codex => Some("UserPromptSubmit"),
+            Agent::Gemini => Some("BeforeAgent"),
+            Agent::OpenCode => None,
         }
     }
 

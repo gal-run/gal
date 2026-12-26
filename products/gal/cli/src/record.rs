@@ -33,6 +33,9 @@ pub struct Wrote {
     /// One of them is about the end of the work, so the agent has to ask then too.
     #[serde(skip_serializing_if = "std::ops::Not::not")]
     pub ends: bool,
+    /// One of them looks at what a person asks for, so the agent has to say each request. `true` if a control does, which a missed request would let through.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub requests: Option<bool>,
     /// Permission rules, under allow, ask and deny.
     #[serde(skip_serializing_if = "BTreeMap::is_empty")]
     pub rules: BTreeMap<String, Vec<String>>,

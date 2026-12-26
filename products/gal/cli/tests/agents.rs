@@ -641,6 +641,19 @@ fn no_work_ends_while_a_number_and_its_source_differ() {
     }
 }
 
+/// A text comes with the request that it is about, before the model answers, and only with that one.
+#[test]
+#[ignore = "starts Claude Code, Codex and Gemini CLI"]
+fn a_text_comes_with_the_request_that_is_about_it() {
+    // The request of these tests is "do-the-work".
+    let rules = "[[guidance]]\njust = { effect = \"prompt\", result = \"do-the-\" }\nsay = \"request-word\"\n\n[[guidance]]\njust = { effect = \"prompt\", result = \"release\" }\nsay = \"other-word\"\n\n[end]\n";
+    for agent in agents().filter(|a| *a != "opencode") {
+        let (_kept, root) = project(rules);
+        let first = work(&root, agent, &[])[0].to_string();
+        assert!(first.contains("request-word") && !first.contains("other-word"), "{agent}: {first}");
+    }
+}
+
 /// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.
 fn rules_count() -> bool {
     let files = ["/etc/claude-code/managed-settings.json", "/Library/Application Support/ClaudeCode/managed-settings.json"];
