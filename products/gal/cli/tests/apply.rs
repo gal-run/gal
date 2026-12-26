@@ -1851,7 +1851,7 @@ say({"type": "result", "subtype": "success", "terminal_reason": "completed", "is
     assert_eq!(read("told").matches("Write short sentences.").count(), 1);
 }
 
-/// Antigravity CLI, which took Gemini CLI's place for people without a company licence. It says `hookEventName`, names its tools in its own way, and takes a text only
+/// Antigravity CLI, which took Gemini CLI's place for people who used it free or with Google AI Pro or Ultra. It says `hookEventName`, names its tools in its own way, and takes a text only
 /// when it asks its model.
 #[test]
 fn antigravity_cli_gets_the_same_rules_in_its_own_words() {
