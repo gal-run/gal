@@ -15,6 +15,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 ### Fixed
 
 - **`gal remember` shows the groups that you can read, also when you can't read all of them.** It stopped at the first one that wasn't yours, though the same rules file is meant for everyone.
+- **A note that somebody wrote by hand in another encoding than UTF-8 no longer hides the notes before it.** A session heard only that one, garbled.
 
 ## [0.7.0](https://github.com/gal-run/gal/releases/tag/v0.7.0) - 2026-12-26
 

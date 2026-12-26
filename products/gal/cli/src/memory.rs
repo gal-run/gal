@@ -361,19 +361,25 @@ impl Kept {
         found.sort_by(|a, b| b.0.cmp(&a.0));
         found.dedup_by(|a, b| a.0 == b.0);
         let ask: String = found.iter().map(|(name, ..)| format!("{main}:{name}\n")).collect();
-        let texts = self.git(&["cat-file", "--batch=%(objecttype) %(objectsize)"], Some(&ask), LATE).unwrap_or_default();
-        let mut rest = texts.as_str();
+        // As bytes: git gives sizes in bytes, and a note in another encoding would move all that come after it if it were decoded before it is cut.
+        let texts = self.bytes(&["cat-file", "--batch=%(objecttype) %(objectsize)"], Some(&ask), LATE, None).unwrap_or_default();
+        let mut rest = texts.as_slice();
         let mut notes = Vec::new();
         for (file, who, day) in found {
-            let Some((head, after)) = rest.split_once('\n') else { break };
-            // It was taken out since.
-            let Some(size) = head.strip_prefix("blob ").and_then(|n| n.parse::<usize>().ok()) else {
+            let Some(end) = rest.iter().position(|&b| b == b'\n') else { break };
+            let (head, after) = (String::from_utf8_lossy(&rest[..end]), &rest[end + 1..]);
+            // "blob 12" is followed by so many bytes and a new line. A file that was taken out since says "missing", and nothing follows.
+            let Some((kind, size)) = head.rsplit_once(' ').and_then(|(kind, size)| Some((kind, size.parse::<usize>().ok()?))) else {
                 rest = after;
                 continue;
             };
-            let Some(text) = after.get(..size) else { break };
+            let Some(content) = after.get(..size) else { break };
             rest = after.get(size + 1..).unwrap_or_default();
-            let text: String = clean(&text.split_whitespace().collect::<Vec<_>>().join(" ")).chars().take(LONGEST).collect();
+            // A folder can lie where a note was.
+            if kind != "blob" {
+                continue;
+            }
+            let text: String = clean(&String::from_utf8_lossy(content).split_whitespace().collect::<Vec<_>>().join(" ")).chars().take(LONGEST).collect();
             if !text.is_empty() {
                 notes.push(Note { file, who, day, text });
             }
@@ -392,7 +398,7 @@ impl Kept {
     }
 
     fn on_top(&self, root: &Path, name: &str, text: &str, out: Option<&str>, list: &Path) -> Result<String, String> {
-        let git = |args: &[&str], given: Option<&str>| self.start(args, given, LATE, Some(list)).map(|t| t.trim().to_string());
+        let git = |args: &[&str], given: Option<&str>| self.bytes(args, given, LATE, Some(list)).map(|t| String::from_utf8_lossy(&t).trim().to_string());
         let blob = git(&["hash-object", "-w", "--stdin"], Some(text))?;
         let there = self.main();
         git(&["read-tree", there.as_deref().unwrap_or("--empty")], None)?;
@@ -414,11 +420,11 @@ impl Kept {
     }
 
     fn git(&self, args: &[&str], given: Option<&str>, most: Duration) -> Result<String, String> {
-        self.start(args, given, most, None)
+        self.bytes(args, given, most, None).map(|out| String::from_utf8_lossy(&out).into_owned())
     }
 
     /// Git with the person's own sign-in. It asks nobody anything, and starts no program that lies in a project.
-    fn start(&self, args: &[&str], given: Option<&str>, most: Duration, list: Option<&Path>) -> Result<String, String> {
+    fn bytes(&self, args: &[&str], given: Option<&str>, most: Duration, list: Option<&Path>) -> Result<Vec<u8>, String> {
         let mut git = Command::new("git");
         for name in ["GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_OBJECT_DIRECTORY", "GIT_COMMON_DIR", "GIT_NAMESPACE"] {
             git.env_remove(name);
@@ -446,22 +452,22 @@ impl Kept {
             }
         };
         // Something that git left running can keep these open, so nobody waits for them for long.
-        let text = |from: std::sync::mpsc::Receiver<String>| from.recv_timeout(Duration::from_secs(2)).unwrap_or_default();
+        let all = |from: std::sync::mpsc::Receiver<Vec<u8>>| from.recv_timeout(Duration::from_secs(2)).unwrap_or_default();
         if good {
-            return Ok(text(out));
+            return Ok(all(out));
         }
-        let why: Vec<String> = text(err).lines().map(|l| clean(l.trim_start_matches("fatal: ").trim_start_matches("error: ").trim())).filter(|l| !l.is_empty()).collect();
+        let why: Vec<String> = String::from_utf8_lossy(&all(err)).lines().map(|l| clean(l.trim_start_matches("fatal: ").trim_start_matches("error: ").trim())).filter(|l| !l.is_empty()).collect();
         Err(format!("{} can't be read or written: {}", called(&self.address), why.join(" ").trim_end_matches('.')))
     }
 }
 
 /// Reads in a thread of its own, so that git never waits for us.
-fn all_of(from: Option<impl Read + Send + 'static>) -> std::sync::mpsc::Receiver<String> {
+fn all_of(from: Option<impl Read + Send + 'static>) -> std::sync::mpsc::Receiver<Vec<u8>> {
     let (send, text) = std::sync::mpsc::channel();
     std::thread::spawn(move || {
         let mut all = Vec::new();
         let _ = from.map(|mut f| f.read_to_end(&mut all));
-        send.send(String::from_utf8_lossy(&all).into_owned())
+        send.send(all)
     });
     text
 }

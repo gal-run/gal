@@ -320,6 +320,39 @@ fn a_note_says_when_it_has_to_be_checked() {
     assert!(code == 1 && said.contains("a note is one line"), "{said}");
 }
 
+/// A person can write a note by hand in another encoding, or leave a folder where one was. Neither may move the others about: a note that takes another's place
+/// has to take out the right one.
+#[test]
+fn a_note_in_another_encoding_doesnt_move_the_others() {
+    let it = Firm::new();
+    it.git(&["clone", "-q", "everyone.git", "copy"]);
+    fs::create_dir_all(it.at("copy/notes")).unwrap();
+    let copy = it.at("copy");
+    let copy = copy.to_str().unwrap();
+    let push = || {
+        it.git(&["-C", copy, "add", "-A"]);
+        it.git(&["-C", copy, "commit", "-qm", "by hand"]);
+        it.git(&["-C", copy, "push", "-q", "origin", "HEAD:main"]);
+    };
+    // The newest name is read first, so what comes after it would be cut at the wrong places.
+    fs::write(it.at("copy/notes/4000-latin.md"), b"Caf\xe9 \xe9\xe9\xe9\xe9\xe9\xe9\xe9\xe9 is closed.\n").unwrap();
+    for (name, text) in [("3000-gone", "Soon a folder."), ("2000-two", "The second note."), ("1000-one", "The first note.")] {
+        fs::write(it.at(&format!("copy/notes/{name}.md")), format!("{text}\n")).unwrap();
+    }
+    push();
+    fs::remove_file(it.at("copy/notes/3000-gone.md")).unwrap();
+    fs::create_dir_all(it.at("copy/notes/3000-gone.md")).unwrap();
+    fs::write(it.at("copy/notes/3000-gone.md/stray.txt"), "in a folder").unwrap();
+    push();
+    let (code, said) = it.gal("Ana", &["remember", "--in", "everyone-memory"]);
+    let notes: Vec<&str> = said.lines().filter_map(|l| l.strip_prefix("- ")?.split(" (Host, ").next()).collect();
+    assert_eq!((code, notes), (0, vec!["The first note.", "The second note.", "Caf\u{fffd} \u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd}\u{fffd} is closed."]), "{said}");
+    let (code, said) = it.gal("Ana", &["remember", "A newer second one.", "--instead-of", "second note", "--in", "everyone-memory"]);
+    assert_eq!(code, 0, "{said}");
+    let there = it.git(&["--git-dir", "everyone.git", "ls-tree", "-r", "--name-only", "main"]);
+    assert!(there.contains("notes/1000-one.md") && there.contains("notes/4000-latin.md") && !there.contains("notes/2000-two.md"), "{there}");
+}
+
 /// A wrong address is found when the rules are given to the agents, and no session asks git for it.
 #[test]
 fn a_wrong_address_is_shown_by_gal_apply() {
