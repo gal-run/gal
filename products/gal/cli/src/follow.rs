@@ -850,11 +850,9 @@ impl<'a> Moment<'a> {
         let mut named: BTreeSet<&str> = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).filter(|e| self.agent.means(tool, e)).collect();
         let effect = effect_of(tool).or(named.pop_last()).unwrap_or(&lower);
         // A call can have a part under a second name that the agent's tool leaves out. So each place, address and text that gal finds counts, and none hides another.
-        // `filePath` is how the tools of OpenCode name a place. For another agent it adds one, and by itself it makes none certain.
-        let mut paths: Vec<&str> = ["file_path", "notebook_path", "path"].into_iter().filter_map(text).collect();
-        if self.agent == Agent::OpenCode || !paths.is_empty() {
-            paths.extend(text("filePath"));
-        }
+        let paths: Vec<&str> = ["file_path", "notebook_path", "path", "filePath"].into_iter().filter_map(text).collect();
+        // `filePath` is how the tools of OpenCode name a place. For another agent's tool it is one to check, and by itself it makes none certain.
+        let unsure = (self.agent != Agent::OpenCode && paths.len() == 1 && text("filePath").is_some()).then_some(None);
         let mut urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
         if let Some(url) = text("url").filter(|url| !urls.contains(url)) {
             urls.push(url);
@@ -889,7 +887,7 @@ impl<'a> Moment<'a> {
         });
         let mut all: Vec<Event> = new.map(|(effect, target, sure)| Event { part: true, perhaps: sure == Sure::Perhaps, found: sure == Sure::Found, ..event(effect, target) }).collect();
         // Without a place that is certain, the event has none, and then each restriction that names one counts. The one that the action is about comes last.
-        let files = paths.iter().rev().map(|path| (!path.starts_with('~')).then(|| self.seen(path)));
+        let files = unsure.into_iter().chain(paths.iter().rev().map(|path| (!path.starts_with('~')).then(|| self.seen(path))));
         let sites = urls.last().map(|url| host(url)).into_iter();
         let skill = text("skill").map(|s| Some(place(s))).into_iter();
         let mut targets: Vec<Option<String>> = match effect {
