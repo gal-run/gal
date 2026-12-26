@@ -2,7 +2,7 @@
 # Installs the gal command for you alone, in ~/.local/bin. Another folder: GAL_DIR=/usr/local/bin sh install.sh
 # It takes the program from this version's page on GitHub and compares it with the sum that stands here.
 set -eu
-version=0.8.0
+version=0.9.0
 dir=${GAL_DIR:-$HOME/.local/bin}
 
 case "$(uname -s) $(uname -m)" in
@@ -13,10 +13,10 @@ case "$(uname -s) $(uname -m)" in
   *) echo "There is no ready program for $(uname -s) $(uname -m). Build it: https://github.com/gal-run/gal/tree/main/products/gal/cli" >&2; exit 1 ;;
 esac
 case $system in
-  x86_64-unknown-linux-musl) sum=205314442bb0756ee68610d825cd0a5671da76cadc5226e178592acb7d7e8149 ;;
-  aarch64-unknown-linux-musl) sum=07c041109e32eb3ca09185e0f3b9405f2d18c738045aeace79c165ba7fe2b584 ;;
-  x86_64-apple-darwin) sum=694de205a54eac30a85623fe6074b9321b7651d43c046358c9a116893d46f699 ;;
-  aarch64-apple-darwin) sum=44f8c98dea1a2e8ddf644cf77ec554317537d224e95621914c32bdefd5a29be5 ;;
+  x86_64-unknown-linux-musl) sum=b9127faaa449f8f9a553f71215a9d8a3f653ab2cd1ef0d86a0a97bdfeba5439c ;;
+  aarch64-unknown-linux-musl) sum=1da761ac60581212e796ef9d5b62dbc0641f45963e3c47bc8203124bbc8ee4f2 ;;
+  x86_64-apple-darwin) sum=ae02d4a5b732217a594f0faed2794159ad7e70d711d804d90372f1b07ca1e97d ;;
+  aarch64-apple-darwin) sum=3ac797544da8045eabc991de3ea5a1754072d9bb6b2054b9ef4110554a284648 ;;
 esac
 
 work=$(mktemp -d)
