@@ -28,7 +28,7 @@ Two lines can also ask for opposite things. `gal suggest --conflicts` names such
 
 ## Make a rule hold
 
-1. `gal suggest --usual` shows ready rules that fit the project, without a model. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
+1. `gal suggest --usual` shows ready rules that fit the project, without a model. First come the things that the person refused themselves in their agents' last sessions. `gal suggest` reads the lines that the person wrote, and asks their own agent, so it uses a little of their plan. Ask before you run the second one.
 2. Show the rules, and let the person choose. Then `gal suggest --usual --take 1,3 --owner NAME` puts these into `.agents/rules.gal`. NAME is the person who decides.
 3. `gal try --past` shows what the rules would have stopped in the last 7 days. If that was good work, change the rule first.
 4. `gal apply --dry-run` shows what would change in the project's files, and `gal apply` does it.

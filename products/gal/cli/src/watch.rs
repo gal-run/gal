@@ -135,8 +135,16 @@ fn claude(root: &Path, since: i64) -> Vec<(String, i64)> {
     }).collect()
 }
 
+/// What Claude Code writes where a person said no to an action, and what Codex writes there.
+const SAID_NO: (&str, &str) = ("The user doesn't want to proceed with this tool use", "exec command rejected by user");
+
 /// What Claude Code did in one session: when, with which tool, the call, and whether it ended with an error. What a person stopped, or what was refused, isn't in it.
 fn done_by_claude(list: &Path, root: &Path, most: u64) -> Option<Vec<(i64, String, Value, bool)>> {
+    in_claude(list, root, most, |said, failed| !failed || said.starts_with("Exit code"))
+}
+
+/// The calls of one session in Claude Code whose answer `keep` takes: what came back, and whether that was an error.
+fn in_claude(list: &Path, root: &Path, most: u64, keep: fn(&str, bool) -> bool) -> Option<Vec<(i64, String, Value, bool)>> {
     let (mut began, mut out) = (BTreeMap::new(), Vec::new());
     for line in the_end(list, most, "tool_(?:use|result)")?.filter(|l| l["cwd"].as_str().is_none_or(|c| Path::new(c).starts_with(root))) {
         for part in line["message"]["content"].as_array().into_iter().flatten() {
@@ -146,7 +154,7 @@ fn done_by_claude(list: &Path, root: &Path, most: u64) -> Option<Vec<(i64, Strin
             } else if part["type"] == "tool_result" {
                 let said = part["content"].as_str().or(part["content"][0]["text"].as_str()).unwrap_or_default();
                 let failed = part["is_error"] == true;
-                if let Some((Some(at), tool, call)) = began.remove(part["tool_use_id"].as_str().unwrap_or_default()).filter(|_| !failed || said.starts_with("Exit code")) {
+                if let Some((Some(at), tool, call)) = began.remove(part["tool_use_id"].as_str().unwrap_or_default()).filter(|_| keep(said, failed)) {
                     out.push((at, tool, call, failed));
                 }
             }
@@ -175,14 +183,33 @@ fn codex(root: &Path, since: i64) -> Vec<(String, i64)> {
 
 /// What an agent did in one session since then, one after the other, as it would tell it to `gal follow`.
 pub(crate) fn session(agent: Agent, list: &Path, root: &Path, since: i64) -> Vec<Did> {
+    read(agent, list, root, since, false)
+}
+
+/// What a person said no to in one session since then, as the agent would have told it to `gal follow`.
+pub(crate) fn refused(agent: Agent, list: &Path, root: &Path, since: i64) -> Vec<Did> {
+    read(agent, list, root, since, true)
+}
+
+fn read(agent: Agent, list: &Path, root: &Path, since: i64, no: bool) -> Vec<Did> {
+    // Most sessions hold no refusal. Looking for the lines with its words costs far less than reading all.
+    let words = regex::escape(if agent == Agent::Claude { SAID_NO.0 } else { SAID_NO.1 });
+    if no && !the_end(list, LONGER, &words).is_some_and(|mut found| found.next().is_some()) {
+        return Vec::new();
+    }
     let mut all: Vec<Did> = match agent {
         Agent::Claude => {
-            let done = done_by_claude(list, root, LONGER).into_iter().flatten();
-            done.filter(|(_, tool, ..)| effect_of(tool).is_some() || tool.starts_with("mcp__")).map(|(at, _, call, _)| Did { at, call }).collect()
+            let calls = if no { in_claude(list, root, LONGER, |said, _| said.starts_with(SAID_NO.0)) } else { done_by_claude(list, root, LONGER) };
+            calls.into_iter().flatten().filter(|(_, tool, ..)| effect_of(tool).is_some() || tool.starts_with("mcp__")).map(|(at, _, call, _)| Did { at, call }).collect()
         }
         _ => {
             let lines = the_end(list, LONGER, "\"item_completed\"").into_iter().flatten().filter_map(|line| Some((at(&line)?, line)));
-            lines.flat_map(|(at, line)| done_by_codex(&line["payload"]["item"]).into_iter().map(move |call| Did { at, call })).collect()
+            // A command that was declined never ran. Codex also declines on its own, and then it doesn't say that the person did.
+            let wanted = lines.filter(|(_, line)| {
+                let item = &line["payload"]["item"];
+                if no { item["status"] == "declined" && item["aggregated_output"] == SAID_NO.1 } else { item["status"] != "declined" }
+            });
+            wanted.flat_map(|(at, line)| done_by_codex(&line["payload"]["item"]).into_iter().map(move |call| Did { at, call })).collect()
         }
     };
     all.retain(|did| did.at > since);
@@ -194,7 +221,6 @@ pub(crate) fn session(agent: Agent, list: &Path, root: &Path, since: i64) -> Vec
 fn done_by_codex(item: &Value) -> Vec<Value> {
     let call = |tool: String, input: Value| json!({ "tool_name": tool, "tool_input": input, "cwd": item["cwd"] });
     match item["type"].as_str() {
-        _ if item["status"] == "declined" => Vec::new(),
         Some("CommandExecution") => {
             let words: Vec<&str> = item["command"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
             let line = match words[..] {

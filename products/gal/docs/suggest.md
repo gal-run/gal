@@ -90,6 +90,8 @@ Each rule names the file that speaks for it. Without such a file it isn't offere
 | Terraform, `fly.toml`, `wrangler.toml`, a script called `deploy` or `release`, a package that can be published | it asks before anything goes out |
 | lock files of one package manager only | it uses that one, and no other |
 
+What you said no to yourself comes first. When you refused a command or a tool in Claude Code, or a command in Codex, within the last 30 days, `gal` offers to ask about it from now on: `git push origin main` becomes `ask run git push*`. It reads the agents' own lists of your sessions on this computer (of a very long one, the last 16 MB), and asks no model. Your rules file never gets the command itself, which can hold a password. Left out are a line with several commands that do something, because nobody knows which one you meant, and a file that you refused to have changed, because mostly its text was wrong.
+
 Take those that you want, as above. A command that has to pass runs each time an agent says that it is done. So run it once yourself before you take that rule, and leave it out if yours takes long.
 
 ## From your risk register

@@ -470,7 +470,7 @@ impl Single {
     }
 
     /// Does it start the command in its words, as `sudo` does?
-    fn starts_another(&self) -> bool {
+    pub fn starts_another(&self) -> bool {
         WRAPPERS.iter().any(|w| w.0 == self.head())
     }
 
@@ -485,7 +485,7 @@ impl Single {
     }
 
     /// `python3.12` as `python`
-    fn program(&self) -> &str {
+    pub fn program(&self) -> &str {
         self.head().trim_end_matches(|c: char| c.is_ascii_digit() || c == '.')
     }
 
@@ -524,7 +524,8 @@ impl Single {
         self.texts().iter().any(|t| first(t).is_some_and(|n| fixed.starts_with(&t[..n])) || (more && t.starts_with(fixed) && open()))
     }
 
-    fn head(&self) -> &str {
+    /// The name of the program: `/usr/bin/git` as `git`
+    pub fn head(&self) -> &str {
         self.words.first().map_or("", |w| name(w))
     }
 
@@ -591,7 +592,7 @@ impl Single {
         }).map(|n| n + 1)
     }
 
-    fn git_does(&self) -> &str {
+    pub fn git_does(&self) -> &str {
         self.git().map_or("", |n| &self.words[n])
     }
 

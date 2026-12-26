@@ -344,3 +344,38 @@ fn what_the_last_days_cant_show_is_said() {
         assert!(code == 2 && said.contains(why), "{said}");
     }
 }
+
+/// What a person said no to comes back as a rule that asks first, and the project's file never holds the command itself.
+#[test]
+fn what_a_person_refused_becomes_a_ready_rule() {
+    let it = Place::new();
+    // Each agent's own words for it. A command that failed, or that Codex declined by itself, says something else.
+    let no = "The user doesn't want to proceed with this tool use. The tool use was rejected.";
+    let bash = |command: &str| json!({ "command": command });
+    it.did("one", &[
+        ("Bash", bash("git push origin main"), 90, false, no),
+        ("Bash", bash("cd app && git push --force 2>&1 | tail -3"), 80, false, no),
+        ("Bash", bash("rm -rf build"), 70, false, "Exit code 1"),
+        ("Bash", bash("git add -A && git commit -m work"), 60, false, no),
+        ("Write", json!({ "file_path": "src/a.js", "content": "x" }), 50, false, no),
+    ]);
+    let codex = |command: &str, said: &str| json!({ "type": "CommandExecution", "command": ["bash", "-lc", command], "status": "declined", "aggregated_output": said });
+    it.did_in_codex("two", &[(codex("make deploy", "exec command rejected by user"), 40), (codex("make release", "this command is forbidden"), 30)]);
+    let (code, said) = it.gal(&["suggest", "--usual"]);
+    assert!(code == 0 && said.contains(" 1  refused by a person  twice in the last 30 days\n    ask run git push*\n"), "{said}");
+    assert!(said.contains(" 2  refused by a person  once in the last 30 days\n    ask run make deploy*\n"), "{said}");
+    for not in ["run rm", "git add", "git commit", "make release", "src/a.js"] {
+        assert!(!said.contains(not), "{not}: {said}");
+    }
+    let (code, said) = it.gal(&["suggest", "--take", "1", "--owner", "Dana"]);
+    let rules = fs::read_to_string(it.root.join(".agents/rules.gal")).unwrap();
+    assert!(code == 0 && rules.contains("# refused by a person: twice in the last 30 days\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"ask\"\n"), "{said}{rules}");
+    assert!(!rules.contains("origin") && !rules.contains("--force"), "{rules}");
+    // It holds now, and isn't offered again.
+    let (_, said) = it.gal(&["suggest", "--usual"]);
+    assert!(!said.contains("git push") && said.contains("ask run make deploy*"), "{said}");
+    // With nothing refused, nothing is made up.
+    fs::remove_dir_all(it.home.join(".claude/projects")).unwrap();
+    fs::remove_dir_all(it.home.join(".codex/sessions")).unwrap();
+    assert!(!it.gal(&["suggest", "--usual"]).1.contains("refused by a person"));
+}

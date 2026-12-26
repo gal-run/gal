@@ -1,11 +1,14 @@
 //! `gal suggest --usual`: ready rules for what is in the project. They need no model, and no line that anybody wrote.
 //!
 //! Many projects ask the same of their agents: stay out of the keys, run the tests, ask before something goes out, leave old migrations alone. Whether that makes
-//! sense in a project can be seen in its files. So each rule comes with the file that speaks for it, and without such a file it isn't offered.
+//! sense in a project can be seen in its files. So each rule comes with the file that speaks for it, and without such a file it isn't offered. What a person
+//! said no to in the agents' own sessions speaks too: what was refused once shouldn't depend on somebody saying no again.
 
 use super::{Action, Line, Project, Rule, Suggestion};
-use crate::{apply, finish, form, numbers};
-use std::collections::BTreeSet;
+use crate::agent::Agent;
+use crate::{apply, finish, form, numbers, past, shell, watch};
+use serde_json::Value;
+use std::collections::{BTreeMap, BTreeSet};
 use std::fs;
 
 /// The script of a rule about files that others have already. The last `"target":` is that of the action, because quotes in a text are written `\"`.
@@ -113,10 +116,83 @@ fn sign(file: &str, number: usize, text: &str) -> Line {
     Line { file: file.into(), number, text: text.trim().into(), decided: None }
 }
 
-/// All that fit, the ones first that guard what can't be made good again.
+/// All that fit: first what a person said no to, then the ones that guard what can't be made good again.
 pub(super) fn all(project: &Project) -> Vec<Suggestion> {
     let one = |found: Option<Suggestion>| found.into_iter().collect::<Vec<_>>();
-    [one(keys(project)), git(project), ends(project), one(numbers_hold(project)), one(checks(project)), one(migrations(project)), goes_out(project), one(tool(project, &PACKAGES)), one(tool(project, &PYTHON))].concat()
+    [refused(project), one(keys(project)), git(project), ends(project), one(numbers_hold(project)), one(checks(project)), one(migrations(project)), goes_out(project), one(tool(project, &PACKAGES)), one(tool(project, &PYTHON))].concat()
+}
+
+/// So many days back, gal looks for what a person said no to, and so many of those it offers.
+const NO_DAYS: i64 = 30;
+const NO_MOST: usize = 5;
+/// Commands that only look. In a line that somebody refused, they aren't what was refused.
+const LOOKS: [&str; 12] = ["cat", "cd", "echo", "grep", "head", "ls", "pwd", "sleep", "sort", "tail", "true", "wc"];
+/// These say what they do in the word after their name, and some of them in the one after that too.
+const SAY_MORE: [&str; 19] =
+    ["aws", "az", "bun", "bunx", "cargo", "docker", "gcloud", "gh", "git", "go", "kubectl", "npm", "npx", "pip", "pnpm", "pnpx", "terraform", "uvx", "yarn"];
+/// These do whatever they are given, so their name says nothing.
+const ANYTHING: [&str; 10] = ["awk", "bash", "find", "node", "perl", "python", "ruby", "sed", "sh", "zsh"];
+
+/// What a person said no to in this project: each becomes a rule that asks first. What it says in the project's file holds no command, which can hold a password.
+fn refused(project: &Project) -> Vec<Suggestion> {
+    let since = watch::now() - NO_DAYS * 86_400;
+    let mut times: BTreeMap<String, usize> = BTreeMap::new();
+    for agent in [Agent::Claude, Agent::Codex] {
+        for (_, list) in watch::lists(agent, &project.root, since) {
+            for did in watch::refused(agent, &list, &project.root, since) {
+                if let Some(on) = asked_about(&did.call) {
+                    *times.entry(on).or_default() += 1;
+                }
+            }
+        }
+    }
+    let mut all: Vec<(String, usize)> = times.into_iter().collect();
+    all.sort_by_key(|(_, n)| std::cmp::Reverse(*n));
+    let offer = |(on, n): (String, usize)| {
+        let line = sign("refused by a person", 0, &format!("{} in the last {NO_DAYS} days", past::times(n)));
+        // What the rule stops at the least, by which one that is there already is known.
+        Suggestion { line, rules: vec![rule(&on, "ask", None, &[on.trim_end_matches('*').into()], &[])] }
+    };
+    all.into_iter().take(NO_MOST).map(offer).collect()
+}
+
+/// What to ask about after a person refused this call: a tool of a server, or a command by its name and what it does.
+fn asked_about(call: &Value) -> Option<String> {
+    let tool = call["tool_name"].as_str()?;
+    if tool.starts_with("mcp__") {
+        return Some(tool.into());
+    }
+    // Of a file that somebody refused to have written, mostly the text was wrong and not the file.
+    let line = shell::read(call["tool_input"]["command"].as_str().filter(|_| tool == "Bash")?);
+    // Of a line with several commands that do something, nobody knows which one was meant. Of `sudo` and `timeout`, what they start is meant.
+    let mut acting = line.commands.iter().filter(|c| !c.starts_another() && c.words.first().is_some_and(|w| !LOOKS.contains(&w.as_str())));
+    let (one, None) = (acting.next()?, acting.next()) else { return None };
+    let (written, name) = (one.words[0].as_str(), one.head());
+    // `/usr/bin/git` is `git`, and a program of the project stays as it is written.
+    let program = if written.starts_with('/') { name } else { written };
+    if line.lost || shell::has_sign(program) || ANYTHING.contains(&one.program()) {
+        return None;
+    }
+    let more = SAY_MORE.contains(&name);
+    // A digit only where the word is surely no key or password: `aws s3`, `aws ec2`.
+    let says = |w: &str| w.len() <= 20 && w.starts_with(|c: char| c.is_ascii_lowercase()) && w.chars().all(|c| c.is_ascii_lowercase() || c == '-' || c == ':' || (more && c.is_ascii_digit()));
+    let mut head = vec![program];
+    // `git -C app push` is `git push`.
+    let second = if name == "git" { Some(one.git_does()).filter(|w| !w.is_empty()) } else { one.words.get(1).map(String::as_str) };
+    match second {
+        Some(word) if says(word) => {
+            head.push(word);
+            // `gh release delete`, `aws s3 rm`, `docker compose down`, `npm run deploy`.
+            let deeper = ["aws", "az", "gcloud", "gh"].contains(&name) || word == "compose" || word == "run";
+            head.extend(one.words.get(2).map(String::as_str).filter(|w| deeper && says(w)));
+        }
+        // Without the word that says what it does, the rule would ask about each use of the program.
+        _ if more => return None,
+        // How much `rm` takes away is in its options.
+        Some(word) if name == "rm" && word.starts_with('-') && word.len() <= 4 => head.push(word),
+        _ => {}
+    }
+    Some(format!("run {}*", head.join(" ")))
 }
 
 /// The files of the project itself, by their names.
@@ -418,5 +494,36 @@ mod tests {
         }
         let found = all(&Project::read(&root).unwrap());
         assert!(found.is_empty(), "{:?}", found.iter().map(|one| &one.line).collect::<Vec<_>>());
+    }
+
+    #[test]
+    fn a_refused_call_is_asked_about_by_what_it_does() {
+        use serde_json::json;
+        let bash = |command: &str| asked_about(&json!({ "tool_name": "Bash", "tool_input": { "command": command } }));
+        for (command, on) in [
+            ("git push origin main", "run git push*"),
+            ("cd app && git push --force 2>&1 | tail -3", "run git push*"),
+            ("gh pr view 5 --web", "run gh pr view*"),
+            ("aws s3 ls s3://bucket/x", "run aws s3 ls*"),
+            ("docker compose down -v", "run docker compose down*"),
+            ("npm run deploy:prod", "run npm run deploy:prod*"),
+            ("rm -rf build", "run rm -rf*"),
+            ("rm build/a.o", "run rm*"),
+            ("timeout 30 git push", "run git push*"),
+            ("sudo make deploy", "run make deploy*"),
+            ("nohup ./serve.sh &", "run ./serve.sh*"),
+            ("/usr/bin/git -C app push", "run git push*"),
+            ("curl -H 'Authorization: Bearer s3cret' https://example.org/x", "run curl*"),
+            ("TOKEN=s3cret ./deploy.sh", "run ./deploy.sh*"),
+            ("mytool sk-abc123", "run mytool*"),
+        ] {
+            assert_eq!(bash(command).as_deref(), Some(on), "{command}");
+        }
+        // Nobody knows which part was meant, or the name of the program says nothing.
+        for command in ["git add -A && git commit -m done", "python3.12 clean.py", "bash -c 'rm -rf build'", "find . -name '*.log' -delete", "npx -y cowsay hi", "ls -la", "$TOOL --now", "npm"] {
+            assert_eq!(bash(command), None, "{command}");
+        }
+        assert_eq!(asked_about(&json!({ "tool_name": "mcp__shop__refund", "tool_input": {} })).as_deref(), Some("mcp__shop__refund"));
+        assert_eq!(asked_about(&json!({ "tool_name": "Write", "tool_input": { "file_path": "a" } })), None);
     }
 }
