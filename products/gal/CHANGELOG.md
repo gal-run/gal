@@ -2,14 +2,14 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
-## Unreleased
+## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26
 
 ### Added
 
-- **`gal scan` says when your agent runs another model than when your lines were weighed**, so that you can ask again with `gal suggest --worth`.
-- **`gal suggest --conflicts` names lines that can't both be followed**, across your files for agents and those of your subfolders. A model reads them, and `gal` shows only lines that stand there.
-- **`gal scan` names what is risky in a project.** A setting that lets an agent run every command without asking, switches its hooks or sandbox off, or approves every tool server; and a key written into a file that agents read. It never prints the key ([what it looks for](docs/scan.md#what-it-looks-for)).
 - **`gal time`: where the time of your agents went.** Waiting for your answer, programs running, the model at work, or the agent stopped, for each folder, and the tokens that each model read and wrote, from the lists that Claude Code, Codex and GAL Raptor keep of each session on your computer. It reads no text of them and sends nothing ([how](docs/time.md)).
+- **`gal scan` names what is risky in a project.** A setting that lets an agent run every command without asking, switches its hooks or sandbox off, or approves every tool server; and a key written into a file that agents read. It never prints the key ([what it looks for](docs/scan.md#what-it-looks-for)).
+- **`gal suggest --conflicts` names lines that can't both be followed**, across your files for agents and those of your subfolders. A model reads them, and `gal` shows only lines that stand there.
+- **`gal scan` says when your agent runs another model than when your lines were weighed**, so that you can ask again with `gal suggest --worth`.
 - **The plugin's skill knows `gal time` and `gal suggest --conflicts`**, and says what `gal suggest` sends.
 
 ## [0.5.0](https://github.com/gal-run/gal/releases/tag/v0.5.0) - 2026-12-26
