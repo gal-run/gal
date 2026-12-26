@@ -689,6 +689,30 @@ impl Single {
         !["mkdir", "rm", "rmdir", "unlink", "shred", "trash", "touch", "chmod", "chown", "chgrp"].contains(&self.head())
     }
 
+    /// `unzip` with `-l`, `-p` and the like lists, tests or shows, and writes no file. Its options stand before the archive: what follows names files, as in `unzip a.zip b -v`.
+    fn only_shows(&self) -> bool {
+        let mut words = self.words.iter().skip(1);
+        while let Some(option) = words.next().and_then(|w| w.strip_prefix('-')) {
+            // A second `-` takes an option back.
+            if option.contains('-') {
+                return false;
+            }
+            for (at, letter) in option.char_indices() {
+                if "clptvzZ".contains(letter) {
+                    return true;
+                }
+                // What follows these isn't a letter, as the password in `-Psecret`. Alone at the end, the next word is it.
+                if "dxPIO".contains(letter) {
+                    if letter != 'x' && at + 1 == option.len() {
+                        words.next();
+                    }
+                    break;
+                }
+            }
+        }
+        false
+    }
+
     /// The words that can name a file or a folder which this command changes.
     pub fn changes(&self) -> Vec<String> {
         let mut out = self.into.clone();
@@ -731,8 +755,7 @@ impl Single {
             "tar" if self.flag(&['x'], &["extract", "get"]) || self.words.get(1).is_some_and(|w| !w.starts_with('-') && w.contains('x')) => out.push(".".into()),
             "tar" => out.extend(self.after(|w| w == "--file" || (!w.starts_with("--") && w.ends_with('f'))).into_iter().take(1).map(String::from)),
             "zip" => out.extend(free.first().cloned()),
-            // With one of these letters it lists, tests or shows, and writes no file. What follows `d`, `x`, `P`, `I` or `O` isn't a letter: in `-Psecret` it is the password. A second `-` takes an option back.
-            "unzip" if self.words.iter().skip(1).filter_map(|w| w.strip_prefix('-')).any(|w| !w.contains('-') && w.chars().take_while(|c| !"dxPIO".contains(*c)).any(|c| "clptvzZ".contains(c))) => {}
+            "unzip" if self.only_shows() => {}
             "unzip" => out.push(self.after(|w| w == "-d").first().unwrap_or(&".").to_string()),
             // `prettier --write a` and `gofmt -w a`
             head if CHANGE_ALL.contains(&head) || (!self.is_quiet() && self.flag(&[], &["write", "fix", "in-place", "inplace"])) || (["gofmt", "goimports", "shfmt", "prettier"].contains(&head) && (self.has_unknown() || self.flag(&['w'], &[]))) || (["yq", "clang-format", "autopep8", "gsed", "ruby"].contains(&head) && (self.has_unknown() || self.flag(&['i'], &[]))) || (head == "ruff" && self.words.iter().any(|w| w == "format")) => out.extend(free.iter().cloned()),

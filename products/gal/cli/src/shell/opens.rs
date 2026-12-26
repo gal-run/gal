@@ -235,11 +235,14 @@ impl Line {
 
     /// Does a command of the line start the file that this one makes, or give it to a program that can?
     fn starts_file(&self, file: &str, made_by: &Single) -> bool {
+        // `-` isn't a file: it is what comes in or goes out. After `>` it is one.
+        if file == "-" && !made_by.into.iter().any(|f| f == "-") {
+            return false;
+        }
         let file = name(file);
         let stem = file.split('.').next().unwrap_or(file);
         let is = |w: &String| w.split(['=', ':', ',']).any(|w| name(w) == file || w == stem);
-        // `-` isn't a file: it is what comes in or goes out.
-        !file.is_empty() && file != "-" && file != UNKNOWN && self.commands.iter().filter(|one| !std::ptr::eq(*one, made_by)).any(|one| (PROGRAMS.contains(&one.program()) || !one.is_quiet()) && !one.takes_text() && one.words.iter().chain(&one.from).any(is))
+        !file.is_empty() && file != UNKNOWN && self.commands.iter().filter(|one| !std::ptr::eq(*one, made_by)).any(|one| (PROGRAMS.contains(&one.program()) || !one.is_quiet()) && !one.takes_text() && one.words.iter().chain(&one.from).any(is))
     }
 }
 
@@ -272,7 +275,12 @@ fn quoted(text: &str) -> Option<(String, &str)> {
     while let Some((at, c)) = signs.next() {
         match c {
             '\\' => drop(signs.next()),
-            '"' => return Some((serde_json::from_str(&text[..at + 2]).ok()?, &text[at + 2..])),
+            '"' => {
+                // A raw tab or line end, which `jq` takes, is written as JSON wants it.
+                let literal: String = text[..at + 2].chars().map(|c| if c.is_control() { format!("\\u{:04x}", u32::from(c)) } else { c.into() }).collect();
+                let said = serde_json::from_str(&literal).unwrap_or_else(|_| text[1..at + 1].to_string());
+                return Some((said, &text[at + 2..]));
+            }
             _ => {}
         }
     }

@@ -393,7 +393,8 @@ pub fn options<'a>(words: impl Iterator<Item = &'a str>, letters: &str, long: &[
     let (mut out, mut words) = (Vec::new(), words);
     let whole = |option: &'a str| {
         let mut all = long.iter().filter(|l| option.len() > 2 && l.starts_with(option));
-        if long.contains(&option) { option } else { all.next().filter(|_| all.next().is_none()).copied().unwrap_or(option) }
+        // `--checkpoint` of `tar` is an option of its own, and takes no word.
+        if long.contains(&option) || option == "checkpoint" { option } else { all.next().filter(|_| all.next().is_none()).copied().unwrap_or(option) }
     };
     while let Some(word) = words.next() {
         if word == "--" {
@@ -593,10 +594,11 @@ impl Single {
             "tar" => (TAR, TAR_LONG, &["I", "F", "use-compress-program", "to-command", "checkpoint-action", "rsh-command", "rmt-command", "info-script", "new-volume-script"]),
             "rg" => (RG, &rg, &["pre", "hostname-bin"]),
             "sort" => ("kotST", &["compress-program"], &["compress-program"]),
-            "man" => ("P", &["pager"], &["P", "pager"]),
+            "man" => ("P", &["pager"], &["P", "pager", "html"]),
             _ => return Vec::new(),
         };
         let words = if self.head() == "tar" { self.tar_words() } else { self.words[1..].to_vec() };
+        let words: Vec<String> = words.into_iter().map(|word| self.in_full(word, naming)).collect();
         let named = options(words.iter().map(String::as_str), letters, long).into_iter().filter(|(n, value)| naming.contains(n) && !value.is_empty());
         named
             .filter_map(|(name, value)| match name {
@@ -606,6 +608,20 @@ impl Single {
                 _ => Some(value.into()),
             })
             .collect()
+    }
+
+    /// The start of a long option stands for it too, as `--co` does for `--compress-program`. `--checkpoint` is an option of its own.
+    fn in_full(&self, word: String, naming: &[&str]) -> String {
+        // The browser of `man -Hb` is joined to the letter.
+        if let Some(browser) = word.strip_prefix("-H").filter(|b| !b.is_empty() && self.head() == "man") {
+            return format!("--html={browser}");
+        }
+        let Some(option) = word.strip_prefix("--") else { return word };
+        let start = option.split('=').next().unwrap_or_default();
+        match naming.iter().find(|name| name.len() > 1 && name.starts_with(start)) {
+            Some(name) if !start.is_empty() && start != "checkpoint" => format!("--{name}{}", &option[start.len()..]),
+            _ => word,
+        }
     }
 
     /// `*` goes across `/`, and a folder goes with all that is in it. A pattern counts from any part of the name on.

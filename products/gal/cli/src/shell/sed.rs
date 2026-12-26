@@ -21,7 +21,26 @@ pub fn sed(script: &str) -> Sed<'_> {
     // A `$` that stands for itself isn't written as one.
     let mut out = Sed { varies: script.contains('$'), ..Sed::default() };
     out.unsure = understand(script, &mut out).is_none();
+    if out.unsure && out.varies {
+        after_variables(script, &mut out);
+    }
     out
+}
+
+/// A variable can hold an address or a command, and what follows it still counts, as in `$A;w b`. Where its name ends isn't known.
+fn after_variables<'a>(script: &'a str, out: &mut Sed<'a>) {
+    let mut builds = out.builds;
+    for (at, _) in script.match_indices('$') {
+        let after = &script[at + 1..];
+        let name = after.len() - after.trim_start_matches(|c: char| c.is_ascii_alphanumeric() || c == '_').len();
+        for end in 1..=name {
+            out.builds = false;
+            _ = understand(&after[end..], out);
+            // An `e` alone counts only after the whole name: in `$file` it is a letter of it.
+            builds |= out.builds && end == name;
+        }
+    }
+    out.builds = builds;
 }
 
 /// Nothing, if there is something in it that isn't understood. What was found up to there stays.
