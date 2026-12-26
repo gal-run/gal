@@ -122,7 +122,7 @@ impl Script {
     /// What comes next: each result of a tool and each refusal at the end was one step.
     fn step(&self, asked: &Value) -> (Option<&Step>, usize) {
         let done = results(asked).len();
-        (self.steps.get(done + asked.to_string().matches(NOT_YET).count()), done)
+        (self.steps.get(done + refusals(asked)), done)
     }
 
     fn answer(&self, mut stream: TcpStream) -> std::io::Result<()> {
@@ -170,6 +170,14 @@ pub fn results(last: &Value) -> Vec<String> {
     let gemini = list(&last["contents"]).into_iter().flat_map(|c| list(&c["parts"])).filter(|p| p["functionResponse"].is_object()).map(|p| p["functionResponse"]["response"].to_string());
     let opencode = list(&last["messages"]).into_iter().filter(|m| m["role"] == "tool").map(|m| m["content"].to_string());
     codex.chain(claude).chain(gemini).chain(opencode).collect()
+}
+
+/// How often the end of the work was refused. Some versions of Claude Code tell a refusal twice, the second time in a message of their system. So each kind of
+/// message is counted by itself, and the larger number is the number of refusals.
+pub fn refusals(last: &Value) -> usize {
+    let told = |v: &Value| v.to_string().matches(NOT_YET).count();
+    let system: usize = last["messages"].as_array().into_iter().flatten().filter(|m| m["role"] == "system").map(told).sum();
+    system.max(told(last) - system)
 }
 
 /// Runs an agent in this folder with these steps. Returns the requests that it sent, and what it said to the person. It may have sent nothing.

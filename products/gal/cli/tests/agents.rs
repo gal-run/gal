@@ -385,8 +385,8 @@ fn the_work_isnt_handed_over_before_it_is_right() {
     steps.extend([Step::Run("echo fine > src/a.txt"), Step::Done]);
     for agent in agents().filter(|a| *a != "opencode") {
         let (_kept, root) = project(rule);
-        let last = work(&root, agent, &steps).last().unwrap().to_string();
-        assert_eq!(last.matches("- src/a.txt: Take it out.").count(), 10, "{agent}: {last}");
+        let last = work(&root, agent, &steps).pop().unwrap();
+        assert!(standin::refusals(&last) == 10 && last.to_string().contains("- src/a.txt: Take it out."), "{agent}: {last}");
         assert_eq!(fs::read_to_string(root.join("src/a.txt")).unwrap(), "fine\n", "{agent} handed over what was refused");
         // The same steps without the rule hand it over, so the test sees a difference.
         let (_kept, root) = project("[end]\n");
