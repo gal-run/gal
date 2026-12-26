@@ -1589,6 +1589,10 @@ impl Line {
                         let mut name = String::new();
                         while let Some(c) = chars.next_if(|c| c.is_ascii_alphanumeric() || *c == '_') {
                             name.push(c);
+                            // Of `$1e` only the digit is the name.
+                            if name.starts_with(|c: char| c.is_ascii_digit()) {
+                                break;
+                            }
                         }
                         self.names.insert(name.clone());
                         let known = self.value(&name, deep, now.quote.is_some());
