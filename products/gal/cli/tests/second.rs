@@ -13,6 +13,7 @@ use std::io::Write;
 use std::os::unix::fs::PermissionsExt;
 use std::path::PathBuf;
 use std::process::{Command, Stdio};
+use std::time::{Duration, SystemTime};
 use tempfile::TempDir;
 
 const FILE: &str = ".agents/rules.gal";
@@ -444,6 +445,30 @@ fn lines_that_contradict_each_other_are_named() {
     for args in [&["--conflicts", "--worth"][..], &["--conflicts", "--take", "1"], &["--conflicts", "--from", "x.csv"], &["--usual", "--conflicts"]] {
         assert_eq!(it.gal(&[&["suggest"], args].concat()).0, 2, "{args:?}");
     }
+}
+
+/// Question 029: a file is written for a model. When another one runs than when the lines were weighed, gal scan says so.
+#[test]
+fn a_new_model_after_the_lines_were_weighed_is_told() {
+    let it = shop();
+    let session = |name: &str, model: &str, ago: u64| {
+        let path = format!("../home/.claude/projects/-shop/{name}.jsonl");
+        it.put(&path, &format!("{{\"type\":\"assistant\",\"message\":{{\"model\":\"{model}\"}}}}\n"));
+        fs::File::options().write(true).open(it.root.join(path)).unwrap().set_modified(SystemTime::now() - Duration::from_secs(ago)).unwrap();
+    };
+    session("one", "claude-a", 7200);
+    let told = || it.gal(&["scan"]).1.lines().find(|line| line.starts_with("Which of your lines")).map(String::from);
+    // Nothing to tell before the lines were weighed.
+    assert_eq!(told(), None);
+    it.program("../bin/claude", GUESSER);
+    it.put("../bin/answer0", &json!({ "is_error": false, "structured_output": { "choices": [] }, "total_cost_usd": 0.01 }).to_string());
+    assert_eq!(it.gal(&["suggest", "--worth"]).0, 0);
+    assert_eq!(told(), None);
+    // A helper's short run with another model doesn't count, and a new session does.
+    session("one/subagents/help", "claude-small", 60);
+    assert_eq!(told(), None);
+    session("two", "claude-b", 30);
+    assert_eq!(told().as_deref(), Some("Which of your lines does claude-b need? They were weighed on claude-a: gal suggest --worth"));
 }
 
 const JUDGED: &str = r#"[[control]]

@@ -19,6 +19,7 @@ use crate::standards::{self, standards_view, Standards};
 use crate::table;
 use crate::trial;
 use crate::walk::{walk, Limits, MAX_FILES};
+use crate::worth;
 use serde::Serialize;
 use std::path::{Path, PathBuf};
 
@@ -130,7 +131,7 @@ pub fn run(args: Vec<String>) -> i32 {
             println!("{}", serde_json::to_string_pretty(&report).unwrap_or_default());
         } else {
             print!("{}", table::render(&report, all, table::colour()));
-            if let Some(line) = trial::known(&folder) {
+            for line in [trial::known(&folder), worth::outdated(&folder)].into_iter().flatten() {
                 println!("{line}");
             }
             if found.stopped {

@@ -19,7 +19,7 @@ use serde_json::Value;
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::fmt::Write as _;
 use std::fs;
-use std::io::{BufRead, BufReader};
+use std::io::{BufRead, BufReader, Read, Seek, SeekFrom};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicUsize, Ordering};
 
@@ -170,7 +170,7 @@ fn read(list: &Path, agent: Option<&'static str>) -> Option<Session> {
     // A list of Codex begins with where the session was started.
     let first: Value = lines.peek().and_then(|line| serde_json::from_slice(line).ok()).unwrap_or_default();
     let (as_codex, about) = (first["type"] == "session_meta", &first["payload"]);
-    let helper = about["thread_source"].as_str().is_some_and(|source| source != "user");
+    let helper = is_helper(&first);
     let wanted = Regex::new(if as_codex { "_call|task_|turn_aborted|token_count|turn_context" } else { r#""(user|assistant)""# }).ok()?;
     let mut session = Session { agent: agent.unwrap_or(if as_codex { "Codex" } else { "Claude Code" }), folder: word(&about["cwd"]), steps: Vec::new(), used: Vec::new() };
     let (mut in_turn, mut model, mut sum) = (false, String::new(), 0);
@@ -265,6 +265,54 @@ fn lists(since: i64) -> Vec<(&'static str, PathBuf)> {
     }
     out.retain(|(_, f)| f.extension().is_some_and(|e| e == "jsonl") && watch::changed(f).is_some_and(|t| t * 1000 >= since));
     out
+}
+
+/// So many of the newest sessions of an agent say which model it runs, so that a short run with another one doesn't.
+const NEWEST: usize = 9;
+/// So much of the end of a list is read to find the model.
+const END: u64 = 1024 * 1024;
+
+/// The model that each agent runs, as its newest sessions of the last week say it: the one that most of them ended with.
+pub(crate) fn running() -> BTreeMap<&'static str, String> {
+    let mut lists = lists(watch::now() * 1000 - 7 * 86_400_000);
+    lists.retain(|(_, list)| !list.components().any(|c| c.as_os_str() == "subagents"));
+    lists.sort_by_cached_key(|(_, list)| std::cmp::Reverse(watch::changed(list)));
+    let mut newest: BTreeMap<&'static str, Vec<String>> = BTreeMap::new();
+    for (agent, list) in lists {
+        let found = newest.entry(agent).or_default();
+        if found.len() < NEWEST {
+            found.extend(last_model(&list));
+        }
+    }
+    // Of those that come equally often, the newest one: the last one that is looked at wins.
+    newest.into_iter().filter_map(|(agent, found)| Some((agent, found.iter().rev().max_by_key(|one| found.iter().filter(|other| other == one).count())?.clone()))).collect()
+}
+
+/// The model that a list says last: of an answer of Claude Code, or of a turn of Codex. None for a list of a helper of Codex, such as the one that reviews.
+fn last_model(list: &Path) -> Option<String> {
+    let mut file = fs::File::open(list).ok()?;
+    let mut first = Vec::new();
+    BufReader::new(&file).read_until(b'\n', &mut first).ok()?;
+    if is_helper(&serde_json::from_slice(&first).unwrap_or_default()) {
+        return None;
+    }
+    let long = file.metadata().ok()?.len();
+    file.seek(SeekFrom::Start(long.saturating_sub(END))).ok()?;
+    let mut end = Vec::new();
+    file.read_to_end(&mut end).ok()?;
+    end.split(|b| *b == b'\n').rev().filter_map(|line| serde_json::from_slice::<Value>(line).ok()).find_map(|line| {
+        let model = match line["type"].as_str()? {
+            "assistant" if line["isSidechain"] != true => &line["message"]["model"],
+            "turn_context" => &line["payload"]["model"],
+            _ => return None,
+        };
+        model.as_str().filter(|model| !model.starts_with('<')).map(clean)
+    })
+}
+
+/// Whether the first line of a list of Codex says that a helper of it wrote it.
+fn is_helper(first: &Value) -> bool {
+    first["payload"]["thread_source"].as_str().is_some_and(|source| source != "user")
 }
 
 /// Reads the lists, several at a time: those of one week can be some gigabytes.

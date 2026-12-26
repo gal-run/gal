@@ -242,7 +242,9 @@ pub fn run(args: Vec<String>) -> i32 {
 fn weigh(root: &Path, with: Option<Agent>, model: Option<&str>) -> Result<String, String> {
     let project = Project::read(root)?;
     let agent = project.reader(with, None)?;
-    worth::weigh(&project, agent, model, &crate::scan::project(root), colour())
+    let weighed = worth::weigh(&project, agent, model, &crate::scan::project(root), colour())?;
+    worth::note(root);
+    Ok(weighed)
 }
 
 /// Asks for proposals, tries them, and shows what is left.

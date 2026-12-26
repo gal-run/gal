@@ -118,7 +118,7 @@ So `gal` asks. A model that reads your lines makes a question of each choice. Th
 
 - **It is about choices**: a tool, a name, a format, a style. For what an agent mustn't do, its answer isn't what it does. A rule holds that, and [`gal try`](try.md) shows it.
 - **Five of five isn't a promise.** Take a line out, and watch for a while.
-- **Another model can need other lines.** `--with codex` and `--model NAME` ask that one.
+- **Another model can need other lines.** `--with codex` and `--model NAME` ask that one. When your agent runs another model than when you asked, [`gal scan`](scan.md) says so. It takes the model's name from your agents' own lists of sessions on this computer.
 
 For our test project with 14 lines, it took 11 seconds and cost $0.13 at list prices.
 

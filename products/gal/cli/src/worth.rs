@@ -6,11 +6,17 @@
 
 use crate::agent::Agent;
 use crate::apply::count;
+use crate::follow::histories;
+use crate::record::sum;
 use crate::second::{self, Asked};
 use crate::suggest::{all, place, Line, Project, LATE};
 use crate::table::{clean, paint};
+use crate::time;
 use serde::Deserialize;
 use serde_json::{json, Value};
+use std::collections::BTreeMap;
+use std::fs;
+use std::path::{Path, PathBuf};
 
 /// So often each question is asked. Every time the options stand in another order, because a model likes the first one.
 const TIMES: usize = 5;
@@ -95,6 +101,26 @@ pub(crate) fn weigh(project: &Project, agent: Agent, model: Option<&str>, name: 
     }
     let cost = cost.map_or(String::new(), |c| format!(", ${c:.2} at list prices"));
     Ok(show(name, project.lines.len(), &counted, left_out, colour) + &paint(&format!("Asked {}{cost}.\n", agent.name()), "2", colour))
+}
+
+/// Where it is kept which models ran here when the lines were weighed.
+fn noted(root: &Path) -> Option<PathBuf> {
+    let root = root.canonicalize().ok()?;
+    Some(histories()?.with_file_name("weighed").join(format!("{}.json", sum(&root.to_string_lossy()))))
+}
+
+/// Keeps the models that run here now, so that a newer one can be told. If it can't be kept, only that is lost.
+pub(crate) fn note(root: &Path) {
+    if let Some(file) = noted(root) {
+        let _ = fs::create_dir_all(file.parent().unwrap_or(root)).and_then(|()| fs::write(file, json!(time::running()).to_string()));
+    }
+}
+
+/// One line for gal scan when an agent runs another model than when the lines were weighed (question 029: a file is written for a model).
+pub(crate) fn outdated(root: &Path) -> Option<String> {
+    let then: BTreeMap<String, String> = serde_json::from_slice(&fs::read(noted(root)?).ok()?).ok()?;
+    let (then, now) = time::running().into_iter().find_map(|(agent, now)| then.get(agent).filter(|then| **then != now).map(|then| (clean(then), now)))?;
+    Some(format!("Which of your lines does {now} need? They were weighed on {then}: gal suggest --worth"))
 }
 
 /// An object that holds one list of such things.

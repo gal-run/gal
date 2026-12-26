@@ -108,6 +108,8 @@ gal scan --needs
 
 It prints their names as JSON. Whoever has only these files, and the names and sizes of all others, gets the same report. So a service can look at a repository [without fetching its code](team.md#connect-your-repositories). A file can pull in another one, as `@docs/style.md` does in `CLAUDE.md`. Fetch what is named, and ask again until nothing is new.
 
+After [`gal suggest --worth`](suggest.md#which-lines-an-agent-needs), it also reads the end of your agents' newest lists of sessions on this computer, for the model that they run.
+
 ## In a pipeline
 
 ```
