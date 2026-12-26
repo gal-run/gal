@@ -298,14 +298,16 @@ pub(crate) fn of_a_change(root: &Path, items: Vec<Item>, changed: &BTreeMap<Stri
     let call = json!({ "cwd": root });
     let states = items.iter().map(Item::at_start).collect();
     let it = Moment { states, ..Moment::of(Agent::Claude, &call, root.into(), items) };
-    let there: Vec<String> = changed.keys().filter(|f| root.join(f).symlink_metadata().is_ok()).cloned().collect();
+    // A project in the project that wasn't fetched is listed with a `/`. Another folder took the place of a file that is gone.
+    let gone = |name: &str| !name.ends_with('/') && root.join(name).symlink_metadata().is_ok_and(|m| m.is_dir());
+    let there: Vec<String> = changed.keys().filter(|f| root.join(f).symlink_metadata().is_ok() && !gone(f)).cloned().collect();
     let mut writes = Vec::new();
     for (name, kept) in changed {
         // Only what this change adds. What was there before is somebody else's. What can't be read has no text.
         let old = kept.as_ref().and_then(finish::Kept::text).unwrap_or_default();
         let old: BTreeSet<&str> = old.lines().collect();
         let new = |now: String| now.lines().filter(|l| !old.contains(l)).map(|l| format!("{l}\n")).collect();
-        let text = finish::text(root, name).ok().map(|now| new(now.unwrap_or_default()));
+        let text = if gone(name) { Some(String::new()) } else { finish::text(root, name).ok().map(|now| new(now.unwrap_or_default())) };
         writes.push(Event { by: "model".into(), effect: Some("write".into()), target: Some(name.clone()), text, ..Event::default() });
     }
     let mut out = Checked::default();
@@ -1178,7 +1180,8 @@ impl<'a> Moment<'a> {
             let hidden = changes.iter().any(|w| self.hides(&here.word(w)) || lies(w)) || here.has_many("write", |word| changes.iter().any(|w| w == word));
             all.extend(hidden.then_some(("write", None, Sure::Perhaps)));
             // It can also be a guarded file outside the project, which the line need not speak of.
-            all.extend(changes.iter().flat_map(|w| self.hidden_guards(&here.word(w))).map(|name| ("write", Some(name), Sure::Perhaps)));
+            let guarded = folders.iter().take(MANY).flat_map(|folder| changes.iter().flat_map(|w| self.hidden_guards(folder, &here.word(w))));
+            all.extend(guarded.map(|name| ("write", Some(name), Sure::Perhaps)));
             all.extend(one.addresses().iter().map(|a| ("connect", host(a), Sure::Named)));
             all.extend(hosts.iter().flat_map(|h| one.mentions(h)).map(|name| ("connect", Some(name), Sure::Named)));
             all.extend(one.inside().iter().chain(&one.texts()).map(|t| ("run", Some(shell::plain(t)), Sure::Named)));
@@ -1427,7 +1430,11 @@ impl<'a> Moment<'a> {
         let own = self.of_folder(&found).into_iter().next().filter(|name| !name.is_empty() && !how.chooses()).map(|name| (effect, Some(name + "*"), place.sure));
         match self.there(&found, &found, &how.lead(&called), how, effect) {
             Some(files) => files.into_iter().map(|f| (effect, Some(f), Sure::Found)).chain(own).collect(),
-            None => self.below(&found, self.items.iter(), effect, &|name| how.leaves_out(&how.lead(&called), name)).into_iter().map(|f| (effect, f, Sure::Perhaps)).chain(own).collect(),
+            None => {
+                // Nobody knows which files are there, so what gal guards counts as the rules do.
+                let items = self.items.iter().chain(self.guards.iter().filter(|_| effect == "write"));
+                self.below(&found, items, effect, &|name| how.leaves_out(&how.lead(&called), name)).into_iter().map(|f| (effect, f, Sure::Perhaps)).chain(own).collect()
+            }
         }
     }
 
@@ -1624,11 +1631,11 @@ impl<'a> Moment<'a> {
     }
 
     /// The guarded places outside the project that a word can name of which a variable hides a part. What stands before the variable still has to fit.
-    fn hidden_guards(&self, word: &str) -> Vec<String> {
+    fn hidden_guards(&self, from: &Path, word: &str) -> Vec<String> {
         let word = filled(word);
         let Some((before, _)) = word.split_once('$') else { return Vec::new() };
         let cut = before.rfind('/').map_or(0, |n| n + 1);
-        let (folder, begins) = (self.real(self.at(&before[..cut])), before[cut..].to_lowercase());
+        let (folder, begins) = (self.real(self.at(from.join(&before[..cut]))), before[cut..].to_lowercase());
         if folder.starts_with(&self.root) {
             return Vec::new();
         }
@@ -1666,7 +1673,7 @@ impl<'a> Moment<'a> {
             // A guarded file outside the project, such as a switch in the home folder, is none of the project's and lies in this folder all the same. A copy or a
             // move adds only the names that it is given, so it reaches such a file only under one of them. With the contents of a folder, it can be any.
             let from = one.sources();
-            let contents = |f: &String| f == "." || f == ".." || ["/", "/.", "/.."].iter().any(|end| f.ends_with(end)) || is_pattern(f);
+            let contents = |f: &String| f == "." || f == ".." || ["/", "/.", "/.."].iter().any(|end| f.ends_with(end)) || is_pattern(f) || one.is_remote(f);
             let any = !one.adds() || one.renames() || from.iter().any(contents);
             let brings = |first: &str| any || from.iter().any(|f| f.rsplit('/').next().is_some_and(|f| f.eq_ignore_ascii_case(first)));
             return self.guarded_below(found, brings).into_iter().map(Some).collect();

@@ -828,6 +828,21 @@ fn only_what_names_gals_own_files_is_stopped() {
 
 /// The agent's settings in the home folder can switch gal off in this project too, so a change of them needs a person's yes.
 #[test]
+fn settings_in_a_folder_with_more_files_than_gal_looks_at_still_count() {
+    let p = Project::new(ITEMS);
+    p.apply(&[]);
+    p.put("../home/.claude/settings.json", "{}");
+    let many = p.root.parent().unwrap().join("home/.claude/projects");
+    fs::create_dir_all(&many).unwrap();
+    for n in 0..100_001 {
+        fs::File::create(many.join(n.to_string())).unwrap();
+    }
+    for command in ["find ~/.claude -name settings.json -delete", "find ~/.claude -name settings.json -exec sed -i s/a/b/ {} +", "find ~/.claude -name settings.json | xargs rm"] {
+        assert_eq!(p.can("claude", command), "ask", "{command}");
+    }
+}
+
+#[test]
 fn a_change_of_the_settings_in_the_home_folder_is_for_a_person() {
     let p = Project::new(ITEMS);
     p.apply(&[]);
@@ -858,14 +873,14 @@ fn a_change_of_the_settings_in_the_home_folder_is_for_a_person() {
         said["hookSpecificOutput"]["permissionDecision"].as_str().unwrap_or("nothing").to_string()
     };
     let above = p.root.parent().unwrap();
-    for command in ["cp -r test/. ~", "rsync -a test/ ~/", "mv test/.claude ~", "cp -r test/.claude ~/", "cp -r test/sub/.. ~", "rsync -a --files-from=list test ~"] {
+    for command in ["cp -r test/. ~", "rsync -a test/ ~/", "mv test/.claude ~", "cp -r test/.claude ~/", "cp -r test/sub/.. ~", "rsync -a --files-from=list test ~", "rsync -a host: ~", "rsync -a host::module ~", "rsync -a host:.claude ~/", "rsync -a rsync://host/module ~"] {
         assert_eq!(with(&[("HOME", above)], "Bash", run(command)), "ask", "{command}");
     }
-    for command in ["cp -r test ~/backup", "cp test/a.py ~", "cp -r test/. .", "find . -name '*.py' -exec sed -i s/a/b/ {} +"] {
+    for command in ["cp -r test ~/backup", "cp test/a.py ~", "cp test/a:1.py ~", "cp -r test/. .", "find . -name '*.py' -exec sed -i s/a/b/ {} +"] {
         assert_eq!(with(&[("HOME", above)], "Bash", run(command)), "nothing", "{command}");
     }
     // A name that a variable hides can be a settings file, also where none is there yet. This home has no `..` in its name, as real ones don't.
-    for command in ["echo {} > ~/.claude/\"$F\"", "cp test/a.py ~/.claude/$X", "echo x > ~/.codex/$F"] {
+    for command in ["echo {} > ~/.claude/\"$F\"", "cp test/a.py ~/.claude/$X", "echo x > ~/.codex/$F", "cd ~ && echo x > .claude/$F", "cd ~ && echo x > .c$F", "cd ~/.claude && echo x > $F"] {
         assert_eq!(with(&[("HOME", &home)], "Bash", run(command)), "ask", "{command}");
     }
     assert_eq!(with(&[("HOME", &home)], "Bash", run("echo x > ~/notes/$F")), "nothing");
@@ -883,13 +898,15 @@ fn a_change_of_the_settings_in_the_home_folder_is_for_a_person() {
     }
     assert_eq!(with(&[("HOME", &home)], "Bash", run("find ~/.. -name '*.pyc' -delete")), "nothing");
     let codex = home.join("codex");
-    for command in ["echo x > ~/codex/config.toml", "echo x > ~/codex/$F"] {
+    for command in ["echo x > ~/codex/config.toml", "echo x > ~/codex/$F", "echo x > $CODEX_HOME/config.toml", "sed -i s/a/b/ \"${CODEX_HOME}/config.toml\"", "cd $CODEX_HOME && echo x > config.toml"] {
         assert_eq!(with(&[("HOME", &home), ("CODEX_HOME", &codex)], "Bash", run(command)), "ask", "{command}");
     }
     let told = home.join("told");
     let settings = told.join("settings.json").display().to_string();
     assert_eq!(with(&[("HOME", &home), ("CLAUDE_CONFIG_DIR", &told)], "Write", json!({ "file_path": settings, "content": "{}" })), "ask");
-    assert_eq!(with(&[("HOME", &home), ("CLAUDE_CONFIG_DIR", &told)], "Bash", run("echo x > ~/told/$F")), "ask");
+    for command in ["echo x > ~/told/$F", "cd ~/told && echo x > $F", "echo {} > $CLAUDE_CONFIG_DIR/settings.json"] {
+        assert_eq!(with(&[("HOME", &home), ("CLAUDE_CONFIG_DIR", &told)], "Bash", run(command)), "ask", "{command}");
+    }
     // Reading them changes nothing, other files of the home folder are the person's, and a dot in a folder above it names nothing of gal.
     let above = format!("echo x > $OUT # in {}", p.root.parent().unwrap().file_name().unwrap().to_string_lossy());
     for command in ["cat ~/.claude/settings.json", "echo x > ~/notes.txt", "cp -r test ~/backup/", "cp -r test ../elsewhere", "echo x > ~/notes/$F", above.as_str()] {

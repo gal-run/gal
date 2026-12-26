@@ -660,6 +660,11 @@ impl Single {
         ["mv", "ln", "cp", "install", "rsync"].contains(&self.head()) && !self.has_unknown() && !self.flag(&[], &["delete", "delete-after", "delete-before", "delete-excluded"])
     }
 
+    /// Is this source of `rsync` on another machine, such as `host:`? Then nobody knows what it brings.
+    pub fn is_remote(&self, source: &str) -> bool {
+        self.head() == "rsync" && source.split('/').next().is_some_and(|first| first.contains(':'))
+    }
+
     /// Can a copy or a move give what it puts other names than those at the end of the words it takes from?
     pub fn renames(&self) -> bool {
         match self.head() {

@@ -664,6 +664,10 @@ fn a_change_is_checked_whoever_made_it() {
     it.git(&["checkout", "-q", "main"]);
     fs::remove_file(it.root.join("vendor/a.js")).unwrap();
     assert!(it.gal(&["check"]).1.contains("  vendor/a.js: "));
+    // Also where a folder took its place, which the index doesn't say yet. That nobody can read the file then is no fault.
+    it.put("vendor/a.js/b.js", "1\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("  vendor/a.js and vendor/a.js/b.js: ") && !said.contains("Couldn't be checked"), "{said}");
 }
 
 #[test]

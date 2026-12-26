@@ -21,6 +21,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 - **In a try, Codex no longer goes out on the network.** At each start it looked up plugins at github.com and chatgpt.com, though `gal try` says that nothing leaves your computer. A try now switches Codex's plugins off.
 - **`gal scan` sees the tool servers that `gal apply` gave to Gemini CLI and OpenCode.** It said that they don't read `.mcp.json`, also after `gal apply` had written the servers into their settings.
 - **A company's settings file that names `gal` at only some moments no longer counts.** When `gal join --everyone` finds a file that an administrator wrote, it checks that the file runs `gal` at each moment, and says what to add if it doesn't.
+- **`gal check` also sees a file whose place a folder took.** Such a change did not count until git's index knew it, so a rule about that file did not ask.
 
 ## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26
 
