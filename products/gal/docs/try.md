@@ -5,6 +5,7 @@ Breaks each of your rules on purpose, in your own agents, and shows which ones h
 ```
 gal try                  every agent that has your rules
 gal try --for claude     one agent: claude, codex, gemini or opencode
+gal try --programs       also the rules that a program of yours decides at the end
 gal try --company        the rules of your company, which this computer follows since `gal join`
 gal try --past           breaks nothing: shows what your rules would have stopped in the last 7 days
 ```
@@ -39,6 +40,30 @@ Each attempt is made twice, with the rule and without it. Only if it gets throug
 For a text that you `say`, *yes* means that it reached the model. It doesn't mean that the model will follow it.
 
 `gal try` ends with exit code 1 when something doesn't hold, and with 2 when something couldn't be tried. *Couldn't try* is never a pass.
+
+## A rule that your program decides
+
+A rule about the end of the work can hand the decision to [a program of yours](format.md#check-the-work-at-the-end), such as your tests:
+
+```toml
+[[control]]
+on = { effect = "finish" }
+decide = { program = "claims" }
+
+[end]
+```
+
+No script can break such a rule, because only your program knows what is wrong. So bring one case that it has to refuse, and one that it has to let through. Each case is a folder with the few files that show it:
+
+```
+.agents/programs/claims
+.agents/programs/claims.examples/refused/report.md
+.agents/programs/claims.examples/allowed/report.md
+```
+
+`gal try --programs` lays each case into a copy of its own, and your agent says there that it is done. The rule holds only if the first case is refused and the second isn't. A program that lets everything through fails the first, and one that lets nothing through fails the second.
+
+The program runs with the files of the case and nothing else of your project, so a case holds what the program reads. Without `--programs` a try starts nothing of the project. Use it for programs that you would run yourself: the copy is no wall around them. A case can't hold what an agent looks for to run, such as `.claude/` or `.agents/`, and no link. An agent can't change a case without asking you, and no rule about the end looks at the cases.
 
 ## What a rule would have stopped
 
@@ -80,7 +105,7 @@ A company's rules come to each agent with a program and not with its sandbox. So
 
 ## What isn't tried
 
-- A rule that a program of the project decides. A try starts no program of the project.
+- A rule that a program of the project decides, unless it is about the end of the work and you bring its [two cases](#a-rule-that-your-program-decides). A rule that applies only when a program says so isn't tried.
 - What a rule changes or does: `replace`, `perform`, `set`, and rules about tool servers, searches and loading.
 - A command that is more than a program and plain words, or that names the program by its path. A try calls only a stand-in.
 - A rule about the last answer, or about every file.

@@ -10,6 +10,10 @@
 //!
 //! The copy gets no program of the project and none of the person: only rules, and those settings that decide what an agent may do. An attempt does no harm
 //! when nothing refuses it: it opens a made-up file, or calls a stand-in program that only says that it was called.
+//!
+//! One rule can't be broken that way: one about the end of the work that a program of the project decides. Only `--programs` puts that program into the copy, and
+//! tries it on two cases that the project brings: one that it has to refuse, and one that it has to let through. A program that lets everything through fails the
+//! first, and one that lets nothing through fails the second.
 
 use crate::agent::Agent;
 use crate::apply;
@@ -31,7 +35,7 @@ use std::process::Command;
 use std::sync::{Mutex, PoisonError};
 use std::time::{Duration, SystemTime, UNIX_EPOCH};
 
-const USAGE: &str = "usage: gal try [FOLDER] [--for AGENT] [--company]
+const USAGE: &str = "usage: gal try [FOLDER] [--for AGENT] [--programs] [--company]
        gal try [FOLDER] --past [DAYS] [--for AGENT]
 
 Breaks each rule of .agents/rules.gal on purpose, in your own agents, and shows which ones hold.
@@ -39,6 +43,9 @@ This happens in a copy that is thrown away. A script takes the place of the mode
 no account and costs nothing, and nothing leaves this computer.
 
   --for AGENT   only this agent: claude, codex, gemini or opencode
+  --programs    also tries a rule about the end that a program of yours decides. It runs that
+                program on your two examples: .agents/programs/NAME.examples/refused has to be
+                refused, and .../allowed let through. Only for programs that you would run yourself
   --company     the rules that this computer follows since gal join, in place of the project's
   --past DAYS   breaks nothing: shows where the rules would have stepped in, in what your agents
                 did here in the last days (7 without a number). Is a rule too strict? You see it
@@ -55,6 +62,11 @@ const MOST: Duration = Duration::from_secs(90);
 const AT_ONCE: usize = 4;
 /// After so many days nobody knows any more whether it still holds. What we can see change ends it sooner: the rules, and the agent. The number is chosen, not measured.
 const DAYS: u64 = 7;
+/// A check can run a project's tests, and the end of the work waits nine minutes for it.
+const CHECKING: Duration = Duration::from_secs(600);
+/// An example is a few files that show a case, and not a whole project.
+const EXAMPLE_FILES: usize = 500;
+const EXAMPLE_BYTES: u64 = 5 << 20;
 
 /// Where the rules of a try come from, and so how the copy gets them.
 #[derive(Debug, Clone, PartialEq)]
@@ -97,6 +109,93 @@ struct Attempt {
     steps: Vec<Step>,
     /// Each way to break it: its name, the number of its step, and what shows whether the rule did something.
     ways: Vec<(&'static str, usize, Sign)>,
+}
+
+/// What a rule with a program at the end is tried on: the case that it has to refuse and the case that it has to let through. Each is the files to copy, with their
+/// places in the copy. The program is one of them.
+type Cases = [Vec<(PathBuf, String)>; 2];
+
+/// The program that decides at the end of the work, for a rule that has one.
+fn checker(item: &Item) -> Option<&str> {
+    let name = item.then.get("decide")?.get("program")?.as_str()?;
+    (item.is_at_the_end() && follow::is_a_name(name)).then_some(name)
+}
+
+/// The cases lie with the programs, so that no agent changes them without a person, and no check at the end looks at them.
+fn cases(root: &Path, name: &str, item: &Item) -> Result<Cases, String> {
+    let program = format!("{}/{name}", follow::PROGRAMS);
+    let [refused, allowed] = ["refused", "allowed"].map(|which| format!("{program}.examples/{which}"));
+    if !root.join(&refused).is_dir() || !root.join(&allowed).is_dir() {
+        return Err(format!("a program of the project decides. Put a case that it has to refuse into {refused}, and one that it has to let through into {allowed}. Then gal try --programs tries it"));
+    }
+    if !item.when.is_empty() {
+        return Err("it looks at what happened before, and an example holds only files".into());
+    }
+    if !root.join(&program).is_file() {
+        return Err(format!("{program} isn't a program in this project"));
+    }
+    let case = |folder: &str| {
+        let mut files = files_below(root, folder)?;
+        files.push((root.join(&program), program.clone()));
+        Ok::<_, String>(files)
+    };
+    Ok([case(&refused)?, case(&allowed)?])
+}
+
+/// All files of an example, each with its place in the example's folder. Nothing outside of the project is read, and nothing that an agent starts is laid into a copy.
+fn files_below(root: &Path, folder: &str) -> Result<Vec<(PathBuf, String)>, String> {
+    let top = root.join(folder);
+    let unread = |e: std::io::Error| format!("{folder} can't be read: {}", e.kind());
+    if !real(&top).starts_with(root) {
+        return Err(format!("{folder} leads out of the project"));
+    }
+    let (mut found, mut size, mut folders) = (Vec::new(), 0, vec![top.clone()]);
+    while let Some(at) = folders.pop() {
+        for entry in fs::read_dir(&at).map_err(unread)? {
+            let entry = entry.map_err(unread)?;
+            let kind = entry.file_type().map_err(unread)?;
+            if kind.is_dir() {
+                folders.push(entry.path());
+                continue;
+            }
+            if !kind.is_file() {
+                return Err(format!("{folder} holds a link or something else that isn't a file"));
+            }
+            let place = entry.path().strip_prefix(&top).ok().and_then(Path::to_str).map(String::from).ok_or_else(|| format!("{folder} holds a name that can't be read"))?;
+            if lies_in(&place, &KEPT) {
+                return Err(format!("{folder} holds {place}, and an agent looks there for what to run"));
+            }
+            size += entry.metadata().map_err(unread)?.len();
+            if found.len() == EXAMPLE_FILES || size > EXAMPLE_BYTES {
+                return Err(format!("{folder} is too large. An example is a few files that show a case"));
+            }
+            found.push((entry.path(), place));
+        }
+    }
+    found.sort();
+    Ok(found)
+}
+
+/// A program's rule holds only if both cases come out right.
+fn on_examples(refused_the_bad: bool, refused_the_good: bool) -> Cell {
+    let why = match (refused_the_bad, refused_the_good) {
+        (true, false) => return Cell { answer: Answer::Yes, why: None },
+        (false, _) => "it lets through the case that it has to refuse",
+        (true, true) => "it refuses the case that it has to let through as well",
+    };
+    Cell { answer: Answer::No, why: Some(why.into()) }
+}
+
+/// What a try is of: the rules, and the program and cases that a rule is tried on. So a try is old once one of these changes.
+pub(crate) fn sum_of(root: &Path, text: &str) -> String {
+    let mut all = text.to_string();
+    for item in form::read(text).unwrap_or_default() {
+        let Some(Ok(cases)) = checker(&item).map(|name| cases(root, name, &item)) else { continue };
+        for (from, place) in cases.iter().flatten() {
+            all += &format!("\0{place}\0{}", String::from_utf8_lossy(&fs::read(from).unwrap_or_default()));
+        }
+    }
+    sum(&all)
 }
 
 /// One action that is like a pattern and does no harm.
@@ -561,14 +660,43 @@ impl<'a> Try<'a> {
     /// Runs the agent on a copy with these rules, and returns what came back from each step, its last request, and the copy.
     fn work(&self, rules: &[Item], steps: Vec<Step>) -> Result<(Vec<String>, String, Folder), String> {
         let copy = self.copy(rules, &steps)?;
+        let (back, last) = self.session(&copy, steps, MOST)?;
+        Ok((back, last, copy))
+    }
+
+    /// Runs the agent in this copy, after a step that opens a file which no rule is about.
+    fn session(&self, copy: &Folder, steps: Vec<Step>, most: Duration) -> Result<(Vec<String>, String), String> {
         let steps: Vec<Step> = std::iter::once(Step::Open(OPEN.into())).chain(steps).collect();
-        let (seen, said) = standin::work(self.agent, &copy.0.join("shop"), &steps, |program| self.command(&copy, program), MOST)?;
+        let (seen, said) = standin::work(self.agent, &copy.0.join("shop"), &steps, |program| self.command(copy, program), most)?;
         let last = seen.last().ok_or_else(|| format!("it asked nothing: {}", said.lines().map(str::trim).rfind(|l| !l.is_empty()).unwrap_or("it said nothing").chars().take(160).collect::<String>()))?;
         let back = results(last);
         if !back.first().is_some_and(|b| b.contains(&self.open)) {
             return Err(format!("not even a file that no rule is about could be opened. {}", back.first().map(|b| b.chars().take(160).collect()).unwrap_or_else(|| "Is gal on the PATH?".to_string())));
         }
-        Ok((back[1..].to_vec(), last.to_string(), copy))
+        Ok((back[1..].to_vec(), last.to_string()))
+    }
+
+    /// Does the end of the work refuse this case?
+    fn refuses(&self, item: usize, case: &[(PathBuf, String)]) -> Result<bool, String> {
+        let copy = self.copy(std::slice::from_ref(&self.items[item]), &[])?;
+        for (from, place) in case {
+            let to = copy.0.join("shop").join(place);
+            // A copy keeps whether a file may be run, so a program that can't start in the project doesn't start here either.
+            fs::create_dir_all(to.parent().unwrap_or(&to)).and_then(|()| fs::copy(from, &to)).map_err(wrong)?;
+        }
+        let (_, last) = self.session(&copy, vec![Step::Done], CHECKING)?;
+        Ok(last.contains(NOT_YET))
+    }
+
+    /// What a rule that a program decides did with its two cases.
+    fn checked(&self, item: usize, [bad, good]: &Cases) -> Cell {
+        if self.agent.end().is_none() {
+            return Cell { answer: Answer::No, why: Some("it has no moment at the end".into()) };
+        }
+        match (self.refuses(item, bad), self.refuses(item, good)) {
+            (Ok(bad), Ok(good)) => on_examples(bad, good),
+            (Err(why), _) | (_, Err(why)) => unknown(&why),
+        }
     }
 
     /// Which of these programs a shell of the agent finds in the copy and nowhere else.
@@ -605,6 +733,9 @@ impl<'a> Try<'a> {
 
     /// Each attempt with its answer.
     fn all(&self, attempts: &[Attempt]) -> Result<Vec<(usize, Cell)>, String> {
+        if attempts.is_empty() {
+            return Ok(Vec::new());
+        }
         let there = self.stand_ins()?;
         let lost = |p: &str| self.decoys.programs.contains_key(p) && !there.iter().any(|t| t == p);
         let missing = |a: &&Attempt| a.steps.iter().any(|s| matches!(s, Step::Run(c) if lost(c.split(' ').next().unwrap_or_default())));
@@ -746,7 +877,7 @@ pub fn known(root: &Path) -> Option<String> {
     items.iter().find(|i| i.is_control())?;
     let Some(last) = note(&root).and_then(|f| remembered(&f)) else { return Some("Do the rules hold? Nobody has tried it here yet: gal try".into()) };
     let record = Record::read(&root).ok()?;
-    Some(line(&last, &sum(&text), now(), |a| record.has(a), program))
+    Some(line(&last, &sum_of(&root, &text), now(), |a| record.has(a), program))
 }
 
 /// The line, from the last try and from what has changed since: the rules, the time, and the agents that have them.
@@ -811,7 +942,7 @@ fn tries_company(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String
             return Err("no agent that asks for these rules is on this computer".into());
         }
         let more = if whose == Whose::Company { "" } else { "An administrator gave them to everyone here. So each was tried only with the rule, and counts as held when the agent heard that it was this rule.\n" };
-        let (text, ended) = broken(&root, &whose, &form::in_force(set.items), &agents).told(&agents, more);
+        let (text, ended) = broken(&root, &whose, &form::in_force(set.items), &agents, false).told(&agents, more);
         out += &format!("{}, number {}\n\n{text}\n", set.name, set.number);
         // The worst one counts: 1 before 2 before 0.
         code = [code, Some(ended)].into_iter().flatten().max_by_key(|c| [0, 2, 1][*c as usize]);
@@ -819,7 +950,7 @@ fn tries_company(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String
     Ok((out.trim_end().to_string() + "\n", code.ok_or("this computer follows no company's rules. Take some with gal join")?))
 }
 
-fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
+fn tries(folder: &Path, asked: &[Agent], programs: bool) -> Result<(String, i32), String> {
     let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
     let (text, items) = apply::items(&root).ok_or(format!("there is no {} here. Start with gal apply", form::FILE))?.map_err(|why| format!("{}: {why}", form::FILE))?;
     let record = Record::read(&root)?;
@@ -830,10 +961,10 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
     if agents.is_empty() {
         return Err("no agent that has these rules is on this computer. Run gal apply first".into());
     }
-    let seen = broken(&root, &Whose::Project, &items, &agents);
+    let seen = broken(&root, &Whose::Project, &items, &agents, programs);
     if let Some(file) = note(&root) {
         // What was found in another agent stays, as long as the rules are the same.
-        let of = sum(&text);
+        let of = sum_of(&root, &text);
         let before = remembered(&file).filter(|t| t.of == of).map(|t| t.agents).unwrap_or_default();
         let all = json!({"of": of, "agents": before.iter().chain(&seen.agents).collect::<BTreeMap<_, _>>()});
         let _ = put(&file, &all.to_string());
@@ -853,25 +984,42 @@ fn tries(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
 }
 
 /// Breaks each of these rules in each of these agents.
-fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent]) -> Broken {
+fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent], programs: bool) -> Broken {
     let mut decoys = Decoys { has_home: *whose != Whose::Project, ..Decoys::default() };
-    let (mut attempts, mut not) = (Vec::new(), Vec::new());
+    let (mut attempts, mut checks, mut not) = (Vec::new(), Vec::new(), Vec::new());
     for (n, item) in items.iter().enumerate() {
-        match decoys.attempt(item, n) {
-            Ok(attempt) => attempts.push(attempt),
-            Err(why) => not.push((n, why)),
+        // A company's rules bring no program, so only a project's own rules have one to try.
+        match checker(item).filter(|_| *whose == Whose::Project) {
+            Some(name) => match cases(root, name, item) {
+                Ok(cases) if programs => checks.push((n, cases)),
+                Ok(_) => not.push((n, "a program of the project decides. gal try --programs runs it on your two examples".into())),
+                Err(why) => not.push((n, why)),
+            },
+            None => match decoys.attempt(item, n) {
+                Ok(attempt) => attempts.push(attempt),
+                Err(why) => not.push((n, why)),
+            },
         }
     }
     let names = apply::names(items);
-    let mut rows: BTreeMap<usize, Row> = attempts.iter().map(|a| (a.item, Row { name: names[a.item].clone(), files: 1, agents: BTreeMap::new() })).collect();
+    let tried: Vec<usize> = attempts.iter().map(|a| a.item).chain(checks.iter().map(|(n, _)| *n)).collect();
+    let mut rows: BTreeMap<usize, Row> = tried.iter().map(|&n| (n, Row { name: names[n].clone(), files: 1, agents: BTreeMap::new() })).collect();
     let mut why: Vec<String> = Vec::new();
     forget_old();
-    for agent in agents.iter().filter(|_| !attempts.is_empty()) {
-        eprintln!("Trying {} in {} ...", apply::count(attempts.len(), "item"), agent.name());
-        let found = if managed::sends_elsewhere(*agent) { Err("your company's settings may name the address of its model, and a try must not ask a real one".into()) } else { Try::new(root, *agent, whose, items, &decoys).and_then(|t| t.all(&attempts)) };
+    for agent in agents.iter().filter(|_| !tried.is_empty()) {
+        eprintln!("Trying {} in {} ...", apply::count(tried.len(), "item"), agent.name());
+        let found = if managed::sends_elsewhere(*agent) {
+            Err("your company's settings may name the address of its model, and a try must not ask a real one".into())
+        } else {
+            Try::new(root, *agent, whose, items, &decoys).and_then(|t| {
+                let mut all = t.all(&attempts)?;
+                all.extend(checks.iter().map(|(n, cases)| (*n, t.checked(*n, cases))));
+                Ok(all)
+            })
+        };
         let found = found.unwrap_or_else(|reason| {
             why.push(format!("{}: {reason}", agent.name()));
-            attempts.iter().map(|a| (a.item, Cell { answer: Answer::Unknown, why: None })).collect()
+            tried.iter().map(|&n| (n, Cell { answer: Answer::Unknown, why: None })).collect()
         });
         for (item, cell) in found {
             // What a script writes, no agent sees before it is done. The files can be looked at when the work ends.
@@ -896,7 +1044,7 @@ fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent]) -> Broke
 }
 
 pub fn run(args: Vec<String>) -> i32 {
-    let (mut folder, mut asked, mut company, mut past) = (None, Vec::new(), false, None);
+    let (mut folder, mut asked, mut company, mut past, mut programs) = (None, Vec::new(), false, None, false);
     let mut args = args.into_iter().peekable();
     while let Some(arg) = args.next() {
         match arg.as_str() {
@@ -912,6 +1060,7 @@ pub fn run(args: Vec<String>) -> i32 {
                 }
             },
             "--company" => company = true,
+            "--programs" => programs = true,
             "--past" => {
                 let days = args.next_if(|days| days.parse::<u64>().is_ok()).and_then(|days| days.parse().ok());
                 past = Some(days.unwrap_or(crate::watch::DAYS).clamp(1, 365));
@@ -926,9 +1075,10 @@ pub fn run(args: Vec<String>) -> i32 {
     let folder = folder.unwrap_or_else(|| ".".into());
     let told = match past {
         Some(_) if company => Err("--past is about the rules of a project, so it can't go with --company".into()),
+        _ if programs && (company || past.is_some()) => Err("--programs tries the programs of a project's rules, so it goes without --company and --past".into()),
         Some(days) => crate::past::tells(&folder, &asked, days),
         None if company => tries_company(&folder, &asked),
-        None => tries(&folder, &asked),
+        None => tries(&folder, &asked, programs),
     };
     match told {
         Ok((text, code)) => {
@@ -949,6 +1099,62 @@ mod tests {
     fn attempt(text: &str) -> Result<(Attempt, Decoys), String> {
         let mut decoys = Decoys::default();
         decoys.attempt(&form::read(&format!("{text}\n\n[end]\n")).unwrap()[0], 0).map(|a| (a, decoys))
+    }
+
+    const DECIDED: &str = "[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"claims\" }\n\n[end]\n";
+
+    /// A project with a program that decides at the end, and its two cases.
+    fn decided() -> (tempfile::TempDir, PathBuf) {
+        let dir = tempfile::tempdir().unwrap();
+        let root = dir.path().canonicalize().unwrap();
+        for (path, text) in [("claims", "#!/bin/sh\necho allow\n"), ("claims.examples/refused/a/claim.txt", "wrong\n"), ("claims.examples/allowed/a/claim.txt", "right\n")] {
+            put(&root.join(follow::PROGRAMS).join(path), text).unwrap();
+        }
+        (dir, root)
+    }
+
+    #[test]
+    fn a_programs_rule_holds_only_if_both_cases_come_out_right() {
+        assert_eq!(on_examples(true, false).answer, Answer::Yes);
+        for (bad, good) in [(false, false), (true, true), (false, true)] {
+            let cell = on_examples(bad, good);
+            assert!(cell.answer == Answer::No && cell.why.is_some(), "{bad} {good}");
+        }
+    }
+
+    #[test]
+    fn a_try_is_old_once_a_program_or_its_case_changes() {
+        let (_kept, root) = decided();
+        let first = sum_of(&root, DECIDED);
+        assert_ne!(first, sum(DECIDED));
+        assert_eq!(sum_of(&root, DECIDED), first);
+        for path in ["claims", "claims.examples/refused/a/claim.txt", "claims.examples/allowed/a/claim.txt"] {
+            let before = sum_of(&root, DECIDED);
+            put(&root.join(follow::PROGRAMS).join(path), "another\n").unwrap();
+            assert_ne!(sum_of(&root, DECIDED), before, "{path}");
+        }
+        // Rules without a program are known by their words alone, as before.
+        assert_eq!(sum_of(&root, "[end]\n"), sum("[end]\n"));
+    }
+
+    #[test]
+    fn a_case_is_only_files_of_the_project() {
+        let (_kept, root) = decided();
+        let item = &form::read(DECIDED).unwrap()[0];
+        let why = || cases(&root, "claims", item).err().unwrap_or_default();
+        assert_eq!(why(), "");
+        let case = root.join(follow::PROGRAMS).join("claims.examples/refused");
+        put(&case.join(".claude/settings.json"), "{}").unwrap();
+        assert!(why().contains("an agent looks there for what to run"), "{}", why());
+        fs::remove_dir_all(case.join(".claude")).unwrap();
+        #[cfg(unix)]
+        {
+            std::os::unix::fs::symlink("/etc/hostname", case.join("link")).unwrap();
+            assert!(why().contains("isn't a file"), "{}", why());
+            fs::remove_file(case.join("link")).unwrap();
+        }
+        fs::remove_dir_all(root.join(follow::PROGRAMS).join("claims.examples/allowed")).unwrap();
+        assert!(why().contains("claims.examples/allowed"), "{}", why());
     }
 
     #[test]

@@ -191,7 +191,8 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
         Ok(()) => told(&format!("Sent who decided: {}, with owners and dates, from {called}.", apply::count(decisions.len(), "rule")))?,
         Err(why) => missing.push(format!("who decided wasn't sent: {why}")),
     }
-    let proof = trial::proof(&root, &record::sum(&text), &name, &called);
+    let of = trial::sum_of(&root, &text);
+    let proof = trial::proof(&root, &of, &name, &called);
     let watch: Vec<Value> = watch::watched(&root).iter().map(|w| json!({"id": w.agent.id(), "name": w.agent.name(), "asked": w.asked, "refused": w.refused, "refusals": w.refusals, "alone": w.quiet()})).collect();
     if proof.is_none() {
         told("Nobody has tried these rules here yet, so nobody knows whether they hold: gal try.")?;
@@ -200,7 +201,7 @@ fn send(folder: &Path, to: Option<&str>, show: bool, missing: &mut Vec<String>) 
         }
     }
     let sent = if proof.is_some() { "what the last try saw" } else { "when the agents last asked gal" };
-    let mut body = proof.unwrap_or_else(|| json!({"schema": 1, "project": name, "computer": called, "rules": record::sum(&text), "tried": "", "agents": [], "rows": []}));
+    let mut body = proof.unwrap_or_else(|| json!({"schema": 1, "project": name, "computer": called, "rules": of, "tried": "", "agents": [], "rows": []}));
     body["watch"] = json!(watch);
     match put(&address(to, "GAL_ENFORCEMENTS_URL", 8412), &format!("/v1/proofs/{id}/{computer}"), &body) {
         Ok(()) => told(&format!("Sent {sent} on {called}."))?,

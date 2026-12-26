@@ -192,4 +192,6 @@ A program is a file in `.agents/programs/` that can be started. Its name has onl
 - After `perform`, it gets the file that was written as its argument.
 - In `program = "…"`, `say`, `replace` or `decide`, it gets what happened so far as JSON, and what is about to happen with its text, and prints its answer. It has 10 seconds.
 
+To see whether a program that decides at the end does its job, [`gal try --programs`](try.md#a-rule-that-your-program-decides) runs it on one case that it has to refuse and one that it has to let through.
+
 If it isn't there, fails or takes too long, a control refuses.

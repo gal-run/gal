@@ -559,6 +559,59 @@ fn a_try_tells_which_rules_hold() {
     assert!(out.status.code() == Some(2) && String::from_utf8_lossy(&out.stderr).contains("Run gal apply first"), "{out:?}");
 }
 
+/// A rule about the end that a program of the project decides holds if the program refuses the bad case and lets the good one through. `gal try` starts no program
+/// unless it is told to.
+#[test]
+#[ignore = "starts all agents"]
+fn a_program_that_decides_is_tried_on_its_two_cases() {
+    if !rules_count() {
+        return;
+    }
+    let (_kept, root) = project("[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"claims\" }\n\n[end]\n");
+    let programs = root.join(".agents/programs");
+    let check = |script: &str| {
+        fs::write(programs.join("claims"), script).unwrap();
+        #[cfg(unix)]
+        fs::set_permissions(programs.join("claims"), std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+    };
+    // It leaves a mark outside of every copy, so that the test sees whether it ran.
+    let ran = root.join("../claims-ran");
+    check(&format!("#!/bin/sh\ntouch '{}'\nif grep -q wrong claim.txt; then echo 'The claim is wrong.'; else echo allow; fi\n", ran.display()));
+    for (case, text) in [("refused", "wrong\n"), ("allowed", "right\n")] {
+        let at = programs.join("claims.examples").join(case);
+        fs::create_dir_all(&at).unwrap();
+        fs::write(at.join("claim.txt"), text).unwrap();
+    }
+    let said = gal(&root, &["try"]).1;
+    assert!(said.contains("gal try --programs runs it on your two examples"), "{said}");
+    assert!(!ran.exists(), "a try started a program of the project without being told to");
+    let each: Vec<&str> = agents().collect();
+    let expected: Vec<&str> = each.iter().map(|a| if *a == "opencode" { "no" } else { "yes" }).collect();
+    let before = files(&root);
+    let said = gal(&root, &["try", "--programs"]).1;
+    assert_eq!(answers(&said, "decide finish", each.len()), expected, "{said}");
+    assert!(ran.exists(), "the program didn't run");
+    assert_eq!(files(&root), before, "a try changed the project");
+    assert_eq!(fs::read_dir(root.join("../home/.cache/gal")).unwrap().count(), 0, "a copy was left behind");
+    // A program that lets everything through doesn't hold, and neither does one that lets nothing through.
+    let first = *each.iter().find(|a| **a != "opencode").unwrap();
+    check("#!/bin/sh\necho allow\n");
+    assert!(gal(&root, &["scan"]).1.contains("The rules have changed since the last try: gal try"));
+    let said = gal(&root, &["try", "--programs", "--for", first]).1;
+    assert_eq!(answers(&said, "decide finish", 1), ["no"], "{said}");
+    assert!(said.contains("it lets through the case that it has to refuse"), "{said}");
+    check("#!/bin/sh\necho no\n");
+    let said = gal(&root, &["try", "--programs", "--for", first]).1;
+    assert!(said.contains("it refuses the case that it has to let through as well"), "{said}");
+    // One that may not be run can't decide in the project, so it doesn't hold, and the copy doesn't mend it.
+    #[cfg(unix)]
+    {
+        fs::set_permissions(programs.join("claims"), std::os::unix::fs::PermissionsExt::from_mode(0o644)).unwrap();
+        let said = gal(&root, &["try", "--programs", "--for", first]).1;
+        assert!(said.contains("it refuses the case that it has to let through as well"), "{said}");
+    }
+}
+
 /// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.
 fn rules_count() -> bool {
     let files = ["/etc/claude-code/managed-settings.json", "/Library/Application Support/ClaudeCode/managed-settings.json"];

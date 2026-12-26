@@ -34,6 +34,8 @@ Two lines can also ask for opposite things. `gal suggest --conflicts` names such
 4. `gal apply --dry-run` shows what would change in the project's files, and `gal apply` does it.
 5. `gal try` breaks each rule on purpose, in a copy, and shows which ones hold.
 
+A check of the project's own program, such as its tests at the end of the work, needs two cases to be tried: one that it has to refuse, and one that it has to let through. `gal try` says where they go, and `gal try --programs` runs the program on them, so ask before you run it.
+
 What a rule can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md
 
 ## Where did the time go?
