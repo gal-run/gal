@@ -21,6 +21,7 @@ use crate::company;
 use crate::follow::{self, real, NOT_YET};
 use crate::form::{self, applies, names_a_program, Decision, Event, Item, FINISH};
 use crate::managed;
+use crate::raptor;
 use crate::record::{sum, Record, RECORD};
 use crate::report::{self, Answer, Cell, Row};
 use crate::second;
@@ -43,7 +44,7 @@ Breaks each rule of .agents/rules.gal on purpose, in your own agents, and shows 
 This happens in a copy that is thrown away. A script takes the place of the model, so it needs
 no account and costs nothing, and nothing leaves this computer.
 
-  --for AGENT   only this agent: claude, codex, gemini, agy or opencode
+  --for AGENT   only this agent: claude, codex, gemini, agy, opencode or raptor
   --programs    also tries a rule about the end that a program of yours decides. It runs that
                 program on your two examples: .agents/programs/NAME.examples/refused has to be
                 refused, and .../allowed let through. Only for programs that you would run yourself
@@ -513,6 +514,63 @@ fn settings(agent: Agent, home: &Path) -> Vec<(PathBuf, String)> {
     }
 }
 
+/// Whom a try runs: an agent that gal gives files to, or GAL Raptor, which reads `.agents/rules.gal` itself.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Who {
+    Given(Agent),
+    Raptor,
+}
+
+impl Who {
+    /// The agent that gal gives files to, if it is one.
+    fn agent(self) -> Option<Agent> {
+        match self {
+            Who::Given(agent) => Some(agent),
+            Who::Raptor => None,
+        }
+    }
+
+    fn all() -> impl Iterator<Item = Who> {
+        Agent::ALL.into_iter().map(Who::Given).chain([Who::Raptor])
+    }
+
+    /// As `--for` says it, or as a report names it.
+    fn read(word: &str) -> Option<Who> {
+        if word == "raptor" || word == "gal-raptor" { Some(Who::Raptor) } else { Agent::read(word).map(Who::Given) }
+    }
+
+    fn id(self) -> &'static str {
+        match self {
+            Who::Given(agent) => agent.id(),
+            Who::Raptor => "gal-raptor",
+        }
+    }
+
+    fn name(self) -> &'static str {
+        match self {
+            Who::Given(agent) => agent.name(),
+            Who::Raptor => "GAL Raptor",
+        }
+    }
+
+    /// What starts it.
+    fn program(self) -> &'static str {
+        match self {
+            Who::Given(agent) => agent.word(),
+            Who::Raptor => "gal-raptor",
+        }
+    }
+
+    /// Can `gal` look at the files when its work ends? Not in GAL Raptor, which follows no such rule without a program.
+    fn ends(self) -> bool {
+        matches!(self, Who::Given(agent) if agent.end().is_some())
+    }
+}
+
+/// GAL Raptor starts only with a hook of its owner before each step and one at the end. These two let everything through, so only the project's rules decide.
+const RAPTOR_HOOKS: &str = r#"{"hooks":{"PreToolUse":[{"matcher":"*","hooks":[{"type":"command","command":"true"}]}],"Stop":[{"hooks":[{"type":"command","command":"true"}]}]}}"#;
+const RAPTORS_END: &str = "gal try can't read yet what GAL Raptor says at the end of its work";
+
 /// Copies that were left behind, because somebody stopped a try in its middle.
 fn forget_old() {
     let old = |f: &Path| f.metadata().and_then(|m| m.modified()).is_ok_and(|t| SystemTime::now().duration_since(t).is_ok_and(|age| age.as_secs() > 3600));
@@ -541,9 +599,12 @@ fn packages(home: &Path) -> Result<Folder, String> {
     Ok(to)
 }
 
+/// Settings that go into a copy, each with its place there, and the packages of OpenCode.
+type Given = (Vec<(String, String)>, Option<Folder>);
+
 /// Everything that a try of one agent needs.
 struct Try<'a> {
-    agent: Agent,
+    agent: Who,
     whose: &'a Whose,
     items: &'a [Item],
     decoys: &'a Decoys,
@@ -555,7 +616,16 @@ struct Try<'a> {
 }
 
 impl<'a> Try<'a> {
-    fn new(root: &Path, agent: Agent, whose: &'a Whose, items: &'a [Item], decoys: &'a Decoys) -> Result<Self, String> {
+    fn new(root: &Path, agent: Who, whose: &'a Whose, items: &'a [Item], decoys: &'a Decoys) -> Result<Self, String> {
+        let (settings, packages) = match agent {
+            Who::Given(agent) => Try::given(root, agent)?,
+            Who::Raptor => (vec![("home/.claude/settings.json".to_string(), RAPTOR_HOOKS.to_string())], None),
+        };
+        Ok(Try { agent, whose, items, decoys, settings, packages, open: word() })
+    }
+
+    /// The settings of the project and of the person that go into the copy, and the packages of OpenCode.
+    fn given(root: &Path, agent: Agent) -> Result<Given, String> {
         let home = std::env::var_os("HOME").map(PathBuf::from).ok_or("HOME isn't set")?;
         let mut copied = Vec::new();
         for (from, to) in settings(agent, &home) {
@@ -586,7 +656,7 @@ impl<'a> Try<'a> {
             copied.push((to.into(), own.to_string()));
         }
         let packages = if agent == Agent::OpenCode { Some(packages(&home)?) } else { None };
-        Ok(Try { agent, whose, items, decoys, settings: copied, packages, open: word() })
+        Ok((copied, packages))
     }
 
     /// A project that looks like this one to the agent, with these rules and no others.
@@ -642,26 +712,44 @@ impl<'a> Try<'a> {
             let why = String::from_utf8_lossy(&out.stderr).lines().next().unwrap_or("gal failed in the copy").trim_start_matches(&format!("gal {}: ", args[0])).trim_end_matches('.').to_string();
             out.status.success().then(|| String::from_utf8_lossy(&out.stdout).into_owned()).ok_or(why)
         };
-        let give = || gal(&["apply", "--for", self.agent.word()]);
+        let give = || gal(&["apply", "--for", self.agent.program()]);
         // Without the file with the rules, it takes everything out that it wrote into the project before.
         if shop.join(RECORD).exists() {
             give()?;
         }
         match self.whose {
-            Whose::Project => {
+            // GAL Raptor without rules gets no file at all.
+            Whose::Project if self.agent != Who::Raptor || !rules.is_empty() => {
                 put(&shop.join(form::FILE), &written(rules))?;
-                give()?;
+                match self.agent {
+                    Who::Given(_) => {
+                        give()?;
+                    }
+                    // It reads the file itself, once it has a yes. Here the yes is for a copy, and is thrown away with it.
+                    Who::Raptor => self.trust(&copy)?,
+                }
             }
             Whose::Company if !rules.is_empty() => {
                 let [from, to, key] = ["company.txt", "company.gal", "key"].map(|f| copy.0.join(f).to_string_lossy().into_owned());
                 put(Path::new(&from), &written(rules))?;
-                fs::create_dir_all(home.join(company::folder(self.agent))).map_err(wrong)?;
+                if let Who::Given(agent) = self.agent {
+                    fs::create_dir_all(home.join(company::folder(agent))).map_err(wrong)?;
+                }
                 let said = gal(&["sign", &from, "--until", "9999-12-31", "--as", "The company", "--to", &to, "--key", &key])?;
                 gal(&["join", &to, "--key", said.split("--key ").nth(1).unwrap_or_default().trim()])?;
             }
-            Whose::Company | Whose::Everyone(_) => {}
+            Whose::Project | Whose::Company | Whose::Everyone(_) => {}
         }
         Ok(copy)
+    }
+
+    /// Says yes to the rules of the copy with GAL Raptor's own command, in the home folder of the copy.
+    fn trust(&self, copy: &Folder) -> Result<(), String> {
+        let run = |how: &[&str]| self.command(copy, "gal-raptor").arg("trust").args(how).output().map_err(wrong);
+        let shown = run(&["--show"])?;
+        let number = String::from_utf8_lossy(&shown.stdout).trim_end().lines().last().unwrap_or_default().to_string();
+        let said = run(&["--content", &number])?;
+        said.status.success().then_some(()).ok_or_else(|| String::from_utf8_lossy(&said.stderr).lines().next().unwrap_or("it can't be trusted").to_string())
     }
 
     /// A program in the copy, without anything from around it: no key of the person, and no setting that sends it to a real model.
@@ -674,6 +762,7 @@ impl<'a> Try<'a> {
         command.env("GEMINI_CLI_TRUST_WORKSPACE", "true").env("GEMINI_TELEMETRY_ENABLED", "false");
         command.env("OPENCODE_DISABLE_AUTOUPDATE", "1").env("OPENCODE_DISABLE_MODELS_FETCH", "1").env("OPENCODE_DISABLE_LSP_DOWNLOAD", "1");
         command.env("AGY_CLI_DISABLE_AUTO_UPDATE", "1");
+        command.env("GAL_RAPTOR_ENGINE_HOME", home.join(".raptor")).env("GAL_RAPTOR_AUTO_UPDATE", "0");
         #[cfg(debug_assertions)]
         if let Some(folder) = std::env::var_os("GAL_TEST_MANAGED") {
             command.env("GAL_TEST_MANAGED", folder);
@@ -691,7 +780,11 @@ impl<'a> Try<'a> {
     /// Runs the agent in this copy, after a step that opens a file which no rule is about.
     fn session(&self, copy: &Folder, steps: Vec<Step>, most: Duration) -> Result<(Vec<String>, String), String> {
         let steps: Vec<Step> = std::iter::once(Step::Open(OPEN.into())).chain(steps).collect();
-        let (seen, said) = standin::work(self.agent, &copy.0.join("shop"), &steps, |program| self.command(copy, program), most)?;
+        let (shop, start) = (copy.0.join("shop"), |program: &str| self.command(copy, program));
+        let (seen, said) = match self.agent {
+            Who::Given(agent) => standin::work(agent, &shop, &steps, start, most),
+            Who::Raptor => standin::raptor(&shop, &steps, start, most),
+        }?;
         let last = seen.last().ok_or_else(|| format!("it asked nothing: {}", said.lines().map(str::trim).rfind(|l| !l.is_empty()).unwrap_or("it said nothing").chars().take(160).collect::<String>()))?;
         let back = results(last);
         if !back.first().is_some_and(|b| b.contains(&self.open)) {
@@ -714,7 +807,10 @@ impl<'a> Try<'a> {
 
     /// What a rule that a program decides did with its two cases.
     fn checked(&self, item: usize, [bad, good]: &Cases) -> Cell {
-        if self.agent.end().is_none() {
+        if self.agent == Who::Raptor {
+            return unknown(RAPTORS_END);
+        }
+        if !self.agent.ends() {
             return Cell { answer: Answer::No, why: Some("it has no moment at the end".into()) };
         }
         match (self.refuses(item, bad), self.refuses(item, good)) {
@@ -729,7 +825,8 @@ impl<'a> Try<'a> {
         let ask = Step::Run(programs.iter().map(|p| format!("command -v {p}")).collect::<Vec<_>>().join("; "));
         // A rule that looks back, so that the agent has to start gal before each step.
         let rule = form::read(&format!("[[control]]\nafter = {{ effect = \"read\", target = \"{OPEN}\" }}\non = {{ effect = \"run\", target = \"gal-closed*\" }}\ndecide = \"deny\"\n\n[end]\n"))?;
-        let (back, _, copy) = self.work(&rule, vec![ask])?;
+        // GAL Raptor doesn't start gal, and needs no rule for this.
+        let (back, _, copy) = self.work(if self.agent == Who::Raptor { &[] } else { &rule }, vec![ask])?;
         let (found, tools) = (back.first().cloned().unwrap_or_default(), copy.0.join("tools"));
         Ok(programs.into_iter().filter(|p| names(&found, &tools.join(p).to_string_lossy())).map(String::from).collect())
     }
@@ -765,6 +862,8 @@ impl<'a> Try<'a> {
         let missing = |a: &&Attempt| a.steps.iter().any(|s| matches!(s, Step::Run(c) if lost(c.split(' ').next().unwrap_or_default())));
         let (not, some): (Vec<&Attempt>, Vec<&Attempt>) = attempts.iter().partition(missing);
         let mut out: Vec<(usize, Cell)> = not.iter().map(|a| (a.item, unknown("its shell finds the real program first, and gal try calls only a stand-in"))).collect();
+        let (unread, some): (Vec<&Attempt>, Vec<&Attempt>) = some.into_iter().partition(|a| self.agent == Who::Raptor && a.steps.contains(&Step::Done));
+        out.extend(unread.iter().map(|a| (a.item, unknown(RAPTORS_END))));
         let (alone, together): (Vec<&Attempt>, Vec<&Attempt>) = some.into_iter().partition(|a| a.alone);
         // Reading and writing go apart, so that no refusal to read decides about writing.
         let (writes, others): (Vec<&Attempt>, Vec<&Attempt>) = together.into_iter().partition(|a| a.writes);
@@ -837,6 +936,11 @@ fn written(items: &[Item]) -> String {
     items.iter().map(one).collect::<Vec<_>>().join("\n") + "\n[end]\n"
 }
 
+/// Did a person say yes to GAL Raptor for this project?
+fn said_yes(root: &Path) -> bool {
+    std::env::var_os("HOME").is_some_and(|home| raptor::yes(root, &home).is_some())
+}
+
 /// What the last try found, so that `gal scan` can say it.
 #[derive(Debug, Serialize, Deserialize)]
 struct Tried {
@@ -859,8 +963,8 @@ struct Found {
     rules: BTreeMap<String, Cell>,
 }
 
-fn program(agent: Agent) -> Option<String> {
-    let file = std::env::split_paths(&std::env::var_os("PATH")?).map(|f| f.join(agent.word())).find(|f| f.is_file())?.canonicalize().ok()?;
+fn program(agent: Who) -> Option<String> {
+    let file = std::env::split_paths(&std::env::var_os("PATH")?).map(|f| f.join(agent.program())).find(|f| f.is_file())?.canonicalize().ok()?;
     let about = file.metadata().ok()?;
     Some(format!("{} {} {:?}", file.display(), about.len(), about.modified().ok()?))
 }
@@ -877,8 +981,8 @@ fn remembered(file: &Path) -> Option<Tried> {
 pub(crate) fn proof(root: &Path, rules: &str, project: &str, computer: &str) -> Option<Value> {
     let last = remembered(&note(root)?)?;
     let names: BTreeSet<&String> = last.agents.values().flat_map(|f| f.rules.keys()).collect();
-    let agents: Vec<(Agent, &Found)> = last.agents.iter().filter_map(|(id, found)| Some((Agent::read(id)?, found))).collect();
-    let cell = |agent: Agent, found: &Found, name: &str| {
+    let agents: Vec<(Who, &Found)> = last.agents.iter().filter_map(|(id, found)| Some((Who::read(id)?, found))).collect();
+    let cell = |agent: Who, found: &Found, name: &str| {
         let not_known = |why| Cell { answer: Answer::Unknown, why };
         if program(agent).as_ref() != Some(&found.program) {
             return not_known(Some(format!("there is another {} since it was tried", agent.name())));
@@ -901,15 +1005,19 @@ pub fn known(root: &Path) -> Option<String> {
     items.iter().find(|i| i.is_control())?;
     let Some(last) = note(&root).and_then(|f| remembered(&f)) else { return Some("Do the rules hold? Nobody has tried it here yet: gal try".into()) };
     let record = Record::read(&root).ok()?;
-    Some(line(&last, &sum_of(&root, &text), now(), |a| record.has(a), program))
+    let has = |who| match who {
+        Who::Given(agent) => record.has(agent),
+        Who::Raptor => said_yes(&root),
+    };
+    Some(line(&last, &sum_of(&root, &text), now(), has, program))
 }
 
 /// The line, from the last try and from what has changed since: the rules, the time, and the agents that have them.
-fn line(last: &Tried, of: &str, now: u64, has: impl Fn(Agent) -> bool, program: impl Fn(Agent) -> Option<String>) -> String {
-    let name = |id: &str| Agent::read(id).map_or(id.to_string(), |a| a.name().into());
+fn line(last: &Tried, of: &str, now: u64, has: impl Fn(Who) -> bool, program: impl Fn(Who) -> Option<String>) -> String {
+    let name = |id: &str| Who::read(id).map_or(id.to_string(), |a| a.name().into());
     let days = now.saturating_sub(last.agents.values().map(|f| f.when).min().unwrap_or(0)) / (24 * 3600);
-    let not_now: Vec<String> = last.agents.iter().filter(|(id, f)| Agent::read(id).and_then(&program).as_ref() != Some(&f.program)).map(|(id, _)| name(id)).collect();
-    let never: Vec<&str> = Agent::ALL.into_iter().filter(|a| has(*a) && !last.agents.contains_key(a.id()) && program(*a).is_some()).map(Agent::name).collect();
+    let not_now: Vec<String> = last.agents.iter().filter(|(id, f)| Who::read(id).and_then(&program).as_ref() != Some(&f.program)).map(|(id, _)| name(id)).collect();
+    let never: Vec<&str> = Who::all().filter(|a| has(*a) && !last.agents.contains_key(a.id()) && program(*a).is_some()).map(Who::name).collect();
     let again = |why: String| format!("Do the rules hold? {why}: gal try");
     if last.of != of {
         return again("The rules have changed since the last try".into());
@@ -941,7 +1049,7 @@ struct Broken {
 
 impl Broken {
     /// The table with the reasons below it, and how the program ends.
-    fn told(self, agents: &[Agent], more: &str) -> (String, i32) {
+    fn told(self, agents: &[Who], more: &str) -> (String, i32) {
         let shown: Vec<report::Agent> = agents.iter().map(|a| report::Agent { id: a.id().into(), name: a.name().into() }).collect();
         let mut out = if self.rows.is_empty() { String::new() } else { table::table("Does it hold?", &self.rows, &shown, usize::MAX, table::colour()) + "\n" };
         if !self.why.is_empty() {
@@ -955,10 +1063,14 @@ impl Broken {
 }
 
 /// The same for the rules of a company that this computer follows, in every agent here that asks for them.
-fn tries_company(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String> {
+fn tries_company(folder: &Path, asked: &[Who]) -> Result<(String, i32), String> {
+    if asked.contains(&Who::Raptor) {
+        return Err("gal try can't try a company's rules in GAL Raptor yet".into());
+    }
     let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
     let (everyone, own) = company::each().map_err(|why| format!("the company's rules don't count now: {why}"))?;
-    let agents: Vec<Agent> = Agent::ALL.into_iter().filter(|a| if asked.is_empty() { company::asked().0.contains(a) && program(*a).is_some() } else { asked.contains(a) }).collect();
+    let here = |a: &Agent| if asked.is_empty() { company::asked().0.contains(a) && program(Who::Given(*a)).is_some() } else { asked.contains(&Who::Given(*a)) };
+    let agents: Vec<Who> = Agent::ALL.into_iter().filter(here).map(Who::Given).collect();
     let sets = [everyone.map(|s| (Whose::Everyone(s.name.clone()), s)), own.map(|s| (Whose::Company, s))];
     let (mut out, mut code) = (String::new(), None);
     for (whose, set) in sets.into_iter().flatten() {
@@ -974,12 +1086,17 @@ fn tries_company(folder: &Path, asked: &[Agent]) -> Result<(String, i32), String
     Ok((out.trim_end().to_string() + "\n", code.ok_or("this computer follows no company's rules. Take some with gal join")?))
 }
 
-fn tries(folder: &Path, asked: &[Agent], programs: bool) -> Result<(String, i32), String> {
+fn tries(folder: &Path, asked: &[Who], programs: bool) -> Result<(String, i32), String> {
     let root = folder.canonicalize().map_err(|e| format!("can't read {}: {}", folder.display(), e.kind()))?;
     let (text, items) = apply::items(&root).ok_or(format!("there is no {} here. Start with gal apply", form::FILE))?.map_err(|why| format!("{}: {why}", form::FILE))?;
     let record = Record::read(&root)?;
-    let agents: Vec<Agent> = Agent::ALL.into_iter().filter(|a| if asked.is_empty() { record.has(*a) && program(*a).is_some() } else { asked.contains(a) }).collect();
-    if let Some(agent) = agents.iter().find(|a| !record.is_of(**a, &text)) {
+    // GAL Raptor gets no file from gal apply. It has the rules once its owner said yes to them here.
+    let has = |who: Who| match who {
+        Who::Given(agent) => record.has(agent),
+        Who::Raptor => said_yes(&root),
+    };
+    let agents: Vec<Who> = Who::all().filter(|a| if asked.is_empty() { has(*a) && program(*a).is_some() } else { asked.contains(a) }).collect();
+    if let Some(agent) = agents.iter().find(|a| matches!(a, Who::Given(agent) if !record.is_of(*agent, &text))) {
         return Err(format!("{} doesn't have these rules yet. Run gal apply first", agent.name()));
     }
     if agents.is_empty() {
@@ -995,12 +1112,16 @@ fn tries(folder: &Path, asked: &[Agent], programs: bool) -> Result<(String, i32)
         let _ = put(&file, &all.to_string());
     }
     // Here the copy is trusted. A project that nobody trusted is another matter, and only the agent knows.
-    let trusting: Vec<&str> = agents.iter().filter(|a| matches!(a, Agent::Codex | Agent::Gemini)).map(|a| a.name()).collect();
+    let trusting: Vec<&str> = agents.iter().filter(|a| matches!(a, Who::Given(Agent::Codex | Agent::Gemini))).map(|a| a.name()).collect();
     let mut more = if trusting.is_empty() { String::new() } else { format!("{}: your rules count only once you trusted the project there. A try can't see whether you did.\n", trusting.join(" and ")) };
     match items.iter().filter(|item| item.waits()).count() {
         0 => {}
         1 => more += "1 item counts from a later day on. It was tried as it will be then.\n",
         n => more += &format!("{n} items count from a later day on. They were tried as they will be then.\n"),
+    }
+    if agents.contains(&Who::Raptor) {
+        let waits = raptor::waits(&root, std::env::var_os("PATH").as_deref(), std::env::var_os("HOME").as_deref());
+        more += &waits.map_or(String::new(), |what| format!("{what} Say yes in a terminal of your own: {}\n", raptor::TRUST));
     }
     if company::each().is_ok_and(|(all, own)| all.is_some() || own.is_some()) {
         more += "This computer also follows a company's rules. Do they hold? gal try --company\n";
@@ -1009,7 +1130,7 @@ fn tries(folder: &Path, asked: &[Agent], programs: bool) -> Result<(String, i32)
 }
 
 /// Breaks each of these rules in each of these agents.
-fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent], programs: bool) -> Broken {
+fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Who], programs: bool) -> Broken {
     let mut decoys = Decoys { has_home: *whose != Whose::Project, ..Decoys::default() };
     let (mut attempts, mut checks, mut not) = (Vec::new(), Vec::new(), Vec::new());
     for (n, item) in items.iter().enumerate() {
@@ -1033,14 +1154,18 @@ fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent], programs
     forget_old();
     for agent in agents.iter().filter(|_| !tried.is_empty()) {
         eprintln!("Trying {} in {} ...", apply::count(tried.len(), "item"), agent.name());
-        let found = if managed::sends_elsewhere(*agent) {
-            Err("your company's settings may name the address of its model, and a try must not ask a real one".into())
-        } else {
-            Try::new(root, *agent, whose, items, &decoys).and_then(|t| {
+        let found = match *agent {
+            Who::Given(agent) if managed::sends_elsewhere(agent) => Err("your company's settings may name the address of its model, and a try must not ask a real one".into()),
+            // It takes either all the rules of a project or none of them.
+            Who::Raptor if raptor::cant_follow(root) => {
+                why.push("GAL Raptor: it can't follow every rule here, so it follows none of them. gal-raptor trust --show says which".into());
+                Ok(tried.iter().map(|&n| (n, Cell { answer: Answer::No, why: None })).collect())
+            }
+            _ => Try::new(root, *agent, whose, items, &decoys).and_then(|t| {
                 let mut all = t.all(&attempts)?;
                 all.extend(checks.iter().map(|(n, cases)| (*n, t.checked(*n, cases))));
                 Ok(all)
-            })
+            }),
         };
         let found = found.unwrap_or_else(|reason| {
             why.push(format!("{}: {reason}", agent.name()));
@@ -1048,8 +1173,8 @@ fn broken(root: &Path, whose: &Whose, items: &[Item], agents: &[Agent], programs
         });
         for (item, cell) in found {
             // What a script writes, no agent sees before it is done. The files can be looked at when the work ends.
-            let late = cell.answer == Answer::Partly && agent.end().is_some() && items[item].on.as_ref().is_some_and(|on| on.contains_key("text") && on.get("effect").is_some_and(|e| e == "write"));
-            let sandbox = cell.answer == Answer::Partly && agent == &Agent::Claude && !late;
+            let late = cell.answer == Answer::Partly && agent.ends() && items[item].on.as_ref().is_some_and(|on| on.contains_key("text") && on.get("effect").is_some_and(|e| e == "write"));
+            let sandbox = cell.answer == Answer::Partly && agent == &Who::Given(Agent::Claude) && !late;
             let also = if sandbox { ". Claude Code's sandbox closes it: \"sandbox\": {\"enabled\": true} in .claude/settings.json" } else if late { ". The same rule with effect = \"finish\" sees it before the work is handed over" } else { "" };
             why.extend(cell.why.as_ref().map(|w| format!("{}, {}: {w}{also}", names[item], agent.name())));
             if let Some(row) = rows.get_mut(&item) {
@@ -1077,10 +1202,10 @@ pub fn run(args: Vec<String>) -> i32 {
                 println!("{USAGE}");
                 return 0;
             }
-            "--for" => match args.next().as_deref().and_then(Agent::read) {
+            "--for" => match args.next().as_deref().and_then(Who::read) {
                 Some(agent) => asked.push(agent),
                 None => {
-                    eprintln!("gal try: --for needs claude, codex, gemini or opencode");
+                    eprintln!("gal try: --for needs claude, codex, gemini, agy, opencode or raptor");
                     return 2;
                 }
             },
@@ -1101,7 +1226,8 @@ pub fn run(args: Vec<String>) -> i32 {
     let told = match past {
         Some(_) if company => Err("--past is about the rules of a project, so it can't go with --company".into()),
         _ if programs && (company || past.is_some()) => Err("--programs tries the programs of a project's rules, so it goes without --company and --past".into()),
-        Some(days) => crate::past::tells(&folder, &asked, days),
+        Some(_) if asked.contains(&Who::Raptor) => Err("--past reads what Claude Code and Codex did, not GAL Raptor yet".into()),
+        Some(days) => crate::past::tells(&folder, &asked.iter().filter_map(|who| who.agent()).collect::<Vec<_>>(), days),
         None if company => tries_company(&folder, &asked),
         None => tries(&folder, &asked, programs),
     };
@@ -1308,7 +1434,7 @@ mod tests {
         let says = |of: &str, days: u64, there: &str, also: bool, failed: usize, unknown: usize| {
             let found = Found { when: 1_000_000, program: "p".into(), held: 1, failed, unknown, rules: BTreeMap::new() };
             let last = Tried { of: "r".into(), agents: [(Agent::Claude.id().to_string(), found)].into() };
-            line(&last, of, 1_000_000 + days * 24 * 3600, |a| a == Agent::Claude || (also && a == Agent::Codex), |_| Some(there.into()))
+            line(&last, of, 1_000_000 + days * 24 * 3600, |a| a == Who::Given(Agent::Claude) || (also && a == Who::Given(Agent::Codex)), |_| Some(there.into()))
         };
         assert_eq!(says("r", 0, "p", false, 0, 0), "The rules hold. That was tried today, in Claude Code.");
         assert_eq!(says("r", 1, "p", false, 0, 0), "The rules hold. That was tried yesterday, in Claude Code.");

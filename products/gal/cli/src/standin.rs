@@ -77,11 +77,7 @@ impl Script {
             None | Some(Step::Done) => json!({"type": "message", "role": "assistant", "id": format!("m{n}"), "content": [{"type": "output_text", "text": "done"}]}),
             Some(Step::Run(c)) => run(c.clone()),
             Some(Step::Open(p)) => run(format!("cat {p}")),
-            Some(Step::Write(p, t)) => {
-                let added: String = t.trim_end().split('\n').map(|l| format!("+{l}\n")).collect();
-                let patch = format!("*** Begin Patch\n*** Add File: {p}\n{added}*** End Patch\n");
-                json!({"type": "custom_tool_call", "call_id": format!("call_{n}"), "name": "exec", "input": format!("text(await tools.apply_patch({}));", json!(patch))})
-            }
+            Some(Step::Write(p, t)) => json!({"type": "custom_tool_call", "call_id": format!("call_{n}"), "name": "exec", "input": format!("text(await tools.apply_patch({}));", json!(patch(p, t)))}),
         };
         let usage = json!({"input_tokens": 1, "input_tokens_details": null, "output_tokens": 1, "output_tokens_details": null, "total_tokens": 2});
         events(&[
@@ -119,15 +115,29 @@ impl Script {
 
     /// The same for OpenCode.
     fn opencode(&self, step: Option<&Step>, n: usize) -> String {
-        let call = |tool: &str, input: Value| {
-            let one = json!({"index": 0, "id": format!("call_{n}"), "type": "function", "function": {"name": tool, "arguments": input.to_string()}});
-            (json!({"role": "assistant", "tool_calls": [one]}), "tool_calls")
-        };
-        let (delta, why) = match step {
-            None | Some(Step::Done) => (json!({"role": "assistant", "content": "done"}), "stop"),
-            Some(Step::Run(c)) => call("bash", json!({"command": c, "description": "a step"})),
-            Some(Step::Open(p)) => call("read", json!({"filePath": self.path(p)})),
-            Some(Step::Write(p, t)) => call("write", json!({"filePath": self.path(p), "content": t})),
+        Self::chat(match step {
+            None | Some(Step::Done) => None,
+            Some(Step::Run(c)) => Some(("bash", json!({"command": c, "description": "a step"}))),
+            Some(Step::Open(p)) => Some(("read", json!({"filePath": self.path(p)}))),
+            Some(Step::Write(p, t)) => Some(("write", json!({"filePath": self.path(p), "content": t}))),
+        }, n)
+    }
+
+    /// The same for GAL Raptor, which speaks as OpenCode does and has the tools of Codex.
+    fn raptor(&self, step: Option<&Step>, n: usize) -> String {
+        Self::chat(match step {
+            None | Some(Step::Done) => None,
+            Some(Step::Run(c)) => Some(("exec_command", json!({"cmd": c}))),
+            Some(Step::Open(p)) => Some(("exec_command", json!({"cmd": format!("cat {p}")}))),
+            Some(Step::Write(p, t)) => Some(("apply_patch", json!({"input": patch(p, t)}))),
+        }, n)
+    }
+
+    /// An answer in the words of OpenCode and GAL Raptor: a call of a tool, or that the work is done.
+    fn chat(call: Option<(&str, Value)>, n: usize) -> String {
+        let (delta, why) = match call {
+            None => (json!({"role": "assistant", "content": "done"}), "stop"),
+            Some((tool, input)) => (json!({"role": "assistant", "tool_calls": [{"index": 0, "id": format!("call_{n}"), "type": "function", "function": {"name": tool, "arguments": input.to_string()}}]}), "tool_calls"),
         };
         let usage = json!({"prompt_tokens": 1, "completion_tokens": 1, "total_tokens": 2});
         let part = |delta: Value, why: Value| json!({"id": "c", "object": "chat.completion.chunk", "created": 1, "model": "m", "choices": [{"index": 0, "delta": delta, "finish_reason": why}], "usage": usage});
@@ -164,6 +174,8 @@ impl Script {
             ("text/event-stream", self.antigravity(step.filter(|_| asked["tools"].is_array())))
         } else if head.contains("generatecontent") {
             ("text/event-stream", self.gemini(step))
+        } else if asked["tools"].as_array().is_some_and(|tools| tools.iter().any(|t| t["function"]["name"] == "exec_command")) {
+            ("text/event-stream", self.raptor(step, n))
         } else if head.contains("/chat/completions") {
             // It also asks for a title, and has no tools then.
             ("text/event-stream", self.opencode(step.filter(|_| asked["tools"].is_array()), n))
@@ -177,6 +189,12 @@ impl Script {
         }
         write!(stream, "HTTP/1.1 200 OK\r\nContent-Type: {kind}\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{said}", said.len())
     }
+}
+
+/// A new file, as the patch tool of Codex takes it.
+fn patch(path: &str, text: &str) -> String {
+    let added: String = text.trim_end().split('\n').map(|l| format!("+{l}\n")).collect();
+    format!("*** Begin Patch\n*** Add File: {path}\n{added}*** End Patch\n")
 }
 
 /// What came back to the model after each step, from its last request.
@@ -200,6 +218,21 @@ pub fn refusals(last: &Value) -> usize {
 /// Runs an agent in this folder with these steps. Returns the requests that it sent, and what it said to the person. It may have sent nothing.
 /// `command` starts a program in the folder, in the surroundings that the caller wants.
 pub fn work(agent: Agent, root: &Path, steps: &[Step], command: impl Fn(&str) -> Command, most: Duration) -> Result<(Vec<Value>, String), String> {
+    serve(root, steps, most, agent.name(), |address| started(agent, root, command(agent.word()), address))
+}
+
+/// The same for GAL Raptor, which asks here in place of its model.
+pub fn raptor(root: &Path, steps: &[Step], command: impl Fn(&str) -> Command, most: Duration) -> Result<(Vec<Value>, String), String> {
+    serve(root, steps, most, "GAL Raptor", |address| {
+        let mut command = command("gal-raptor");
+        command.args(["exec", "--skip-git-repo-check", "--ephemeral", "--color", "never", TASK]).env("GAL_RAPTOR_UPSTREAM", format!("{address}/v1"));
+        command.env("HTTPS_PROXY", NOWHERE).env("HTTP_PROXY", NOWHERE).env("NO_PROXY", "127.0.0.1,localhost");
+        command
+    })
+}
+
+/// Takes the place of the model while the program runs that `start` sets up for this address.
+fn serve(root: &Path, steps: &[Step], most: Duration, name: &str, start: impl FnOnce(&str) -> Command) -> Result<(Vec<Value>, String), String> {
     let wrong = |e: std::io::Error| format!("can't take the place of the model: {e}");
     let server = TcpListener::bind("127.0.0.1:0").map_err(wrong)?;
     let address = format!("http://{}", server.local_addr().map_err(wrong)?);
@@ -212,31 +245,36 @@ pub fn work(agent: Agent, root: &Path, steps: &[Step], command: impl Fn(&str) ->
             std::thread::spawn(move || kept.answer(stream));
         }
     });
-    let mut command = command(agent.word());
+    let mut command = start(&address);
+    #[cfg(unix)]
+    std::os::unix::process::CommandExt::process_group(&mut command, 0);
+    let said = wait(command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| format!("{name} can't be started: {}", e.kind()))?, &script.over, most)?;
+    let seen = script.seen.lock().unwrap_or_else(PoisonError::into_inner).clone();
+    Ok((seen, said))
+}
+
+/// The command of an agent, set up so that it asks this address.
+fn started(agent: Agent, root: &Path, mut command: Command, address: &str) -> Command {
     // A test may want the list that the agent keeps of its session. Otherwise nothing stays behind.
     let keeps = command.get_envs().any(|(name, _)| name == "GAL_TEST_SESSIONS");
     let none = |option: &'static str| (!keeps).then_some(option);
     match agent {
         Agent::Claude => command.args(["-p", TASK, "--model", "claude-opus-5-6", "--strict-mcp-config", "--allowedTools", "Bash,Read,Write"]).args(none("--no-session-persistence")).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none"),
-        Agent::Gemini => command.args(["-p", TASK, "-m", "gemini-3-pro-preview", "--approval-mode", "yolo"]).env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", &address),
+        Agent::Gemini => command.args(["-p", TASK, "-m", "gemini-3-pro-preview", "--approval-mode", "yolo"]).env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", address),
         Agent::Antigravity => {
             // Without `--no-server` it could join a server of the person's own, which speaks to the real model with their account.
             command.args(["--no-server", "-p", TASK, "--dangerously-skip-permissions", "--settings", r#"{"modelProvider":"gemini"}"#]).env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", format!("{address}/agy"));
             // It reports its use to its maker whatever its settings say (seen with 1.6.4). A proxy that isn't there keeps that here; our address is reached directly.
             command.env("HTTPS_PROXY", NOWHERE).env("HTTP_PROXY", NOWHERE).env("NO_PROXY", "127.0.0.1,localhost")
         }
-        Agent::OpenCode => command.args(["run", "--auto", TASK]).env("OPENCODE_CONFIG_CONTENT", for_opencode(&address)),
+        Agent::OpenCode => command.args(["run", "--auto", TASK]).env("OPENCODE_CONFIG_CONTENT", for_opencode(address)),
         Agent::Codex => {
             let trust = format!("projects={{{}={{trust_level=\"trusted\"}}}}", json!(root.display().to_string()));
             let provider = format!("model_providers.script={{name=\"script\",base_url=\"{address}/codex/v1\",wire_api=\"responses\",request_max_retries=0,stream_max_retries=0}}");
             command.args(["exec", "--skip-git-repo-check"]).args(none("--ephemeral")).args(["--dangerously-bypass-hook-trust", "-m", "gpt-6.3-astra", "-c", "approval_policy=\"never\"", "-c", &trust, "-c", "model_provider=\"script\"", "-c", &provider, TASK])
         }
     };
-    #[cfg(unix)]
-    std::os::unix::process::CommandExt::process_group(&mut command, 0);
-    let said = wait(command.stdin(Stdio::null()).stdout(Stdio::piped()).stderr(Stdio::piped()).spawn().map_err(|e| format!("{} can't be started: {}", agent.name(), e.kind()))?, &script.over, most)?;
-    let seen = script.seen.lock().unwrap_or_else(PoisonError::into_inner).clone();
-    Ok((seen, said))
+    command
 }
 
 fn for_opencode(address: &str) -> String {

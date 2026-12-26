@@ -268,3 +268,14 @@ fn scan_and_apply_say_when_gal_raptor_has_no_yes_for_the_rules() {
     yes(&"b".repeat(64));
     assert!(gal(&bin, "scan").contains("The rules changed since your yes to GAL Raptor"));
 }
+
+/// What `gal try` can't do with GAL Raptor, it says before it starts anything.
+#[test]
+fn try_says_what_it_cannot_do_with_gal_raptor() {
+    let dir = tree(&[(".agents/rules.gal", "[[control]]\non = { effect = \"run\", target = \"rm *\" }\ndecide = \"deny\"\n\n[end]\n")]);
+    for (option, why) in [("--past", "--past reads what Claude Code and Codex did"), ("--company", "a company's rules in GAL Raptor")] {
+        let o = Command::new(BIN).env_clear().current_dir(dir.path()).args(["try", "--for", "raptor", option]).output().unwrap();
+        assert_eq!(o.status.code(), Some(2), "{option}");
+        assert!(err(&o).contains(why), "{option}: {}", err(&o));
+    }
+}

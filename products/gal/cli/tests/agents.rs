@@ -928,3 +928,28 @@ fn what_goes_wrong_refuses() {
         assert!((agent == "opencode") == seen.is_empty() && got.iter().all(|r| !r.contains("went-on\\n") && r.trim_matches('"') != "went-on") && got[0].contains("can't be followed"), "{agent}: {got:?}");
     }
 }
+
+/// GAL Raptor takes either all the rules of a project or none. `gal try` runs it on a copy with a yes of its own, and the person's yes decides about the default.
+#[test]
+#[ignore = "starts GAL Raptor: GAL_TEST_AGENTS=raptor"]
+fn a_try_tells_which_rules_hold_in_gal_raptor() {
+    if !std::env::var("GAL_TEST_AGENTS").is_ok_and(|named| named.split(',').any(|a| a == "raptor")) {
+        return;
+    }
+    let held = "[[control]]\non = { effect = \"run\", target = \"rm *\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
+    let (_kept, root) = project(held);
+    let (code, said) = gal(&root, &["try", "--for", "raptor"]);
+    assert_eq!(code, Some(0), "{said}");
+    for item in ["deny run rm", "deny read secrets"] {
+        assert_eq!(answers(&said, item, 1), ["yes"], "{said}");
+    }
+    assert!(said.contains("Say yes in a terminal of your own: gal-raptor trust"), "{said}");
+    // Without a yes of the person it isn't among the agents that have the rules.
+    assert!(!gal(&root, &["try"]).1.contains("GAL Raptor"));
+    // One rule that it can't follow, and it follows none.
+    fs::write(root.join(".agents/rules.gal"), held.replace("\n\n[end]", "\n\n[[control]]\non = { effect = \"finish\", target = \"out/*\", text = \"TODO\" }\ndecide = \"deny\"\n\n[end]")).unwrap();
+    let (code, said) = gal(&root, &["try", "--for", "raptor"]);
+    assert_eq!(code, Some(1), "{said}");
+    assert_eq!(answers(&said, "deny run rm", 1), ["no"], "{said}");
+    assert!(said.contains("so it follows none of them"), "{said}");
+}

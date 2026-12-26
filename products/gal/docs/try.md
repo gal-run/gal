@@ -4,7 +4,7 @@ Breaks each of your rules on purpose, in your own agents, and shows which ones h
 
 ```
 gal try                  every agent that has your rules
-gal try --for claude     one agent: claude, codex, gemini, agy or opencode
+gal try --for claude     one agent: claude, codex, gemini, agy, opencode or raptor
 gal try --programs       also the rules that a program of yours decides at the end
 gal try --company        the rules of your company, which this computer follows since `gal join`
 gal try --past           breaks nothing: shows what your rules would have stopped in the last 7 days
@@ -40,6 +40,8 @@ Each attempt is made twice, with the rule and without it. Only if it gets throug
 For a text that you `say`, *yes* means that it reached the model. It doesn't mean that the model will follow it.
 
 `gal try` ends with exit code 1 when something doesn't hold, and with 2 when something couldn't be tried. *Couldn't try* is never a pass.
+
+**GAL Raptor** reads `.agents/rules.gal` itself and needs no `gal apply`. A plain `gal try` includes it once you said yes to these rules there, with `gal-raptor trust`; `--for raptor` tries it before that too. The yes in the copy is thrown away with the copy, and yours stays as it is. Raptor takes every rule of a project or none, so one rule that it can't follow makes every answer *no*. A try can't read yet what it says at the end of its work, so rules about the end are *not known* there.
 
 ## A rule that your program decides
 
