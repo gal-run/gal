@@ -311,7 +311,9 @@ fn gemini(mut call: Value) -> Value {
             call["project"] = call["cwd"].clone();
             call["cwd"] = json!(cwd);
         }
-        "Grep" | "Glob" | "LS" => call["tool_input"]["path"] = json!(text("dir_path").or(text("path"))),
+        "Grep" | "Glob" | "LS" => only(&mut call["tool_input"], &[("dir_path", "path"), ("include_pattern", "include_pattern")]),
+        // This one is asked for names and patterns, not for one place.
+        "Read" if call["tool_name"] == "read_many_files" => only(&mut call["tool_input"], &[]),
         // The addresses are words of the task that the model writes for this tool.
         "WebFetch" => call["tool_input"]["urls"] = json!(text("prompt").or(text("url")).map(|t| t.split_whitespace().filter(|w| w.contains("://")).collect::<Vec<_>>())),
         "Skill" => call["tool_input"]["skill"] = json!(text("name")),
@@ -319,6 +321,17 @@ fn gemini(mut call: Value) -> Value {
     }
     call["tool_name"] = json!(tool);
     call
+}
+
+/// Where a search goes through and which files it takes, told only by the parts that the agent's tool has: `keep` names them, each with our word for it. Under
+/// another name a part says nothing to the tool, and the search would only seem to take less.
+fn only(input: &mut Value, keep: &[(&str, &str)]) {
+    let Some(parts) = input.as_object_mut() else { return };
+    let own: Vec<_> = keep.iter().filter_map(|(theirs, ours)| Some((ours.to_string(), parts.shift_remove(*theirs)?))).collect();
+    for name in ["file_path", "notebook_path", "path", "dir_path", "glob", "include", "include_pattern"] {
+        parts.shift_remove(name);
+    }
+    parts.extend(own);
 }
 
 /// Our own part in OpenCode names the moments as we do.
@@ -334,6 +347,10 @@ fn opencode(mut call: Value) -> Value {
         let named: Vec<_> = OPENCODE_PARTS.into_iter().filter_map(|(theirs, ours)| Some((ours.to_string(), input.shift_remove(theirs)?))).collect();
         let skill = input.get("name").filter(|_| tool == "Skill").cloned().map(|name| ("skill".to_string(), name));
         input.extend(named.into_iter().chain(skill));
+    }
+    // After the renaming, so that no other name can become one of these.
+    if matches!(tool.as_str(), "Grep" | "Glob" | "LS") {
+        only(&mut call["tool_input"], &[("path", "path"), ("include", "include")]);
     }
     call
 }

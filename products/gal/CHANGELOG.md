@@ -2,6 +2,12 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## [Unreleased]
+
+### Fixed
+
+- **A rule holds also when a call from Gemini CLI or OpenCode says more than its tool takes.** `gal follow` checks every file, address and text of a call, and takes the folder and the file pattern of a search only under the names that the tool has.
+
 ## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26
 
 ### Added

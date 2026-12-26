@@ -849,10 +849,14 @@ impl<'a> Moment<'a> {
         // One rule can name this tool and another one its server. Both count.
         let mut named: BTreeSet<&str> = self.items.iter().flat_map(Item::patterns).filter_map(|(_, p)| p.get("effect")?.as_str()).filter(|e| self.agent.means(tool, e)).collect();
         let effect = effect_of(tool).or(named.pop_last()).unwrap_or(&lower);
-        let path = text("file_path").or(text("notebook_path")).or(text("path"));
-        let urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+        // A call can have a part under a second name that the agent's tool leaves out. So each place, address and text that gal finds counts, and none hides another.
+        let paths: Vec<&str> = ["file_path", "notebook_path", "path"].into_iter().filter_map(text).collect();
+        let mut urls: Vec<&str> = input["urls"].as_array().into_iter().flatten().filter_map(Value::as_str).collect();
+        if let Some(url) = text("url").filter(|url| !urls.contains(url)) {
+            urls.push(url);
+        }
         // What belongs to an action comes before it.
-        let parts = match tool {
+        let parts: Vec<Part> = match tool {
             _ if effect == "run" => {
                 let line = text("command").unwrap_or_default();
                 let (here, start) = (self.written_out(line, &self.real(&self.at(""))), self.real(&self.at("")));
@@ -867,7 +871,9 @@ impl<'a> Moment<'a> {
                 // Claude Code takes several names in one text: `*.ts *.js`, and `*.ts,*.js` without brackets.
                 let several = text("glob").into_iter().flat_map(str::split_whitespace).flat_map(|g| g.split(if g.contains('{') && g.contains('}') { '\n' } else { ',' }));
                 several.chain(["include", "include_pattern"].iter().filter_map(|key| text(key))).filter(|g| !g.is_empty()).for_each(|g| how.glob(g, false));
-                self.looks_through(&self.place(&self.real(&self.at("")), path.unwrap_or(".")), &how, "read")
+                let folders = if paths.is_empty() { &["."][..] } else { &paths };
+                let from = self.real(self.at(""));
+                folders.iter().flat_map(|folder| self.looks_through(&self.place(&from, folder), &how, "read")).collect()
             }
             // The last one is the action itself.
             _ => urls.iter().rev().skip(1).rev().map(|u| ("connect", host(u), Sure::Named)).collect(),
@@ -880,20 +886,25 @@ impl<'a> Moment<'a> {
             pairs.insert((before, part.clone()), seen.len()) != Some(seen.len())
         });
         let mut all: Vec<Event> = new.map(|(effect, target, sure)| Event { part: true, perhaps: sure == Sure::Perhaps, found: sure == Sure::Found, ..event(effect, target) }).collect();
-        // Without a place that is certain, the event has none, and then each restriction that names one counts.
-        let target = match (path, text("url").or(urls.last().copied()), text("skill")) {
-            _ if effect == "run" => text("command").map(|c| c.trim().into()),
-            (Some(path), ..) => (!path.starts_with('~')).then(|| self.seen(path)),
-            (_, Some(url), _) => host(url),
-            (.., skill) => skill.map(place),
+        // Without a place that is certain, the event has none, and then each restriction that names one counts. The one that the action is about comes last.
+        let files = paths.iter().rev().map(|path| (!path.starts_with('~')).then(|| self.seen(path)));
+        let sites = urls.last().map(|url| host(url)).into_iter();
+        let skill = text("skill").map(|s| Some(place(s))).into_iter();
+        let mut targets: Vec<Option<String>> = match effect {
+            "run" => vec![text("command").map(|c| c.trim().into())],
+            "connect" => files.chain(skill).chain(sites).collect(),
+            _ => skill.chain(sites).chain(files).collect(),
         };
-        all.extend(named.into_iter().map(|other| Event { part: true, ..event(other, target.clone()) }));
+        let target = targets.pop().flatten();
+        for other in named {
+            all.extend(targets.iter().chain([&target]).map(|t| Event { part: true, ..event(other, t.clone()) }));
+        }
+        all.extend(targets.into_iter().map(|t| Event { part: true, ..event(effect, t) }));
         all.push(event(effect, target));
         // What a command writes stands in the command, if it stands anywhere.
-        let edits = || Some(input["edits"].as_array()?.iter().filter_map(|e| e["new_string"].as_str()).collect::<Vec<_>>().join("\n"));
-        let one = ["content", "new_string", "new_source"].iter().find_map(|key| input[*key].as_str().map(String::from));
+        let new = texts(input);
         // A tool that gal doesn't know can call it anything, so all that it was given counts.
-        let held = if effect == "run" { text("command").map(String::from) } else { one.or_else(edits).or_else(|| Some(input.to_string())) };
+        let held = if effect == "run" { text("command").map(String::from) } else { Some(if new.is_empty() { input.to_string() } else { new.join("\n") }) };
         for e in all.iter_mut().filter(|e| matches!(e.effect.as_deref(), Some("write" | "run"))) {
             e.text.clone_from(&held);
         }
@@ -1569,6 +1580,10 @@ impl<'a> Moment<'a> {
             _ => return Err(format!("there is no text to change in {tool}")),
         };
         let text = input[field].as_str().ok_or(format!("there is no text to change in {tool}"))?;
+        // What a rule makes of them all can't be put into one of them.
+        if field != "command" && texts(input).iter().filter(|t| !t.is_empty()).count() > 1 {
+            return Err("a text that has to be changed is in more than one part of this call. Send it once".into());
+        }
         let text = if tool == "apply_patch" {
             if patched(text).len() != 1 || new.is_string() {
                 return Err("a text that has to be changed is in a patch for several files. Change one file at a time".into());
@@ -1956,6 +1971,12 @@ fn expanded(path: &Path) -> Option<Vec<PathBuf>> {
         }
     }
     Some(all)
+}
+
+/// Each new text that a call brings, under whichever name it has it.
+fn texts(input: &Value) -> Vec<&str> {
+    let edits = input["edits"].as_array().into_iter().flatten().filter_map(|e| e["new_string"].as_str());
+    ["content", "new_string", "new_source"].into_iter().filter_map(|key| input[key].as_str()).chain(edits).collect()
 }
 
 /// The name in an address that every program reads in the same way, or none.
