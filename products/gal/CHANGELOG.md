@@ -2,6 +2,12 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## [Unreleased]
+
+### Fixed
+
+- **The web app's docs have pages for `gal time` and `gal numbers`.** They were missing.
+
 ## [0.8.0](https://github.com/gal-run/gal/releases/tag/v0.8.0) - 2026-12-26
 
 ### Added

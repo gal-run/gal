@@ -6,7 +6,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 
 /** The user documentation in products/gal/docs, turned into pages when the app is built. */
-const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['format', 'Write once'], ['suggest', 'gal suggest'], ['apply', 'gal apply'], ['try', 'gal try'], ['check', 'gal check'], ['register', 'Your risk register'], ['ask', 'gal ask'], ['remember', 'gal remember'], ['send', 'gal send'], ['company', 'For a company'], ['service', 'For your team'], ['team', 'Sign in'], ['server', 'On a server'], ['limits', 'What it can’t do']]
+const PAGES = [['start', 'Start here'], ['scan', 'gal scan'], ['format', 'Write once'], ['suggest', 'gal suggest'], ['apply', 'gal apply'], ['try', 'gal try'], ['check', 'gal check'], ['register', 'Your risk register'], ['ask', 'gal ask'], ['remember', 'gal remember'], ['send', 'gal send'], ['time', 'gal time'], ['numbers', 'gal numbers'], ['company', 'For a company'], ['service', 'For your team'], ['team', 'Sign in'], ['server', 'On a server'], ['limits', 'What it can’t do']]
 
 export const dynamicParams = false
 export const generateStaticParams = () => [{ page: [] as string[] }, ...PAGES.slice(1).map(([page]) => ({ page: [page] }))]
