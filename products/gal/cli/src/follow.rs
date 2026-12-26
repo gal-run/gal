@@ -84,7 +84,7 @@ pub fn run(args: Vec<String>) -> i32 {
             std::thread::spawn(move || give_up(most, company));
         }
         let reply = if call["unclear"] == true && moment == "PreToolUse" {
-            let why = "gal can't tell what this call does, because Antigravity CLI may read a part of it otherwise. Use each name once, as the tool has it.";
+            let why = "gal can't tell what this call does, because Antigravity CLI may read a part of it otherwise. Use only the parts that the tool has, and each name once.";
             Reply { decision: Some((Decision::Deny, why.into())), ..Reply::default() }
         } else {
             later(agent, &moment, &call, company, reply(agent, &call, company)?)?

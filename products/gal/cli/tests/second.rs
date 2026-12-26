@@ -681,13 +681,52 @@ fn a_persons_yes_stops_it_unless_a_person_looks_anyway() {
 #[test]
 fn a_change_of_a_hooks_file_that_a_list_of_plugins_names_is_for_a_person() {
     let it = checked();
-    it.put(".agents/plugins.json", "// ours\n{\"Entries\": [{\"Path\": \"Tools/X\"},]}");
+    it.put(".agents/plugins.json", "// ours\n{\"Entries\": [{\"Path\": \"Tools/X\"}, {\"Path\": \"tools/../Tools/./Z\"},]}");
     it.commit();
     it.put("Tools/Y/hooks.json", "{}\n");
     assert_eq!(it.gal(&["check"]).0, 0);
     it.put("Tools/X/hooks.json", "{}\n");
     let (code, said) = it.gal(&["check"]);
     assert!(code == 1 && said.contains("A person has to say yes to this\n  Tools/X/hooks.json"), "{said}");
+    // However the list writes the folder.
+    it.put("Tools/Z/hooks.json", "{}\n");
+    assert!(it.gal(&["check"]).1.contains("Tools/Z/hooks.json"));
+    // Also where the file, or a link on the way to it, gives way: to a file that doesn't change, to one outside the project or to another folder.
+    for name in ["Tools/X/hooks.json", "Tools/V/hooks.json", "Tools/Y/hooks.json"] {
+        it.put(name, "{}\n");
+    }
+    let link = |name: &str, to: &str| {
+        let _ = fs::remove_file(it.root.join(name));
+        fs::create_dir_all(it.root.join(name).parent().unwrap()).unwrap();
+        std::os::unix::fs::symlink(to, it.root.join(name)).unwrap();
+    };
+    link("Tools/W/hooks.json", "../V/hooks.json");
+    link("linked", "Tools/W");
+    link("chain", "linked");
+    for (list, name, to) in [
+        ("Tools/X", "Tools/X/hooks.json", "../../prices.json"),
+        ("Tools/X", "Tools/X/hooks.json", "/dev/null"),
+        ("linked", "linked", "Tools/Y"),
+        ("chain", "linked", "Tools/Y"),
+        ("linked", "Tools/W/hooks.json", "../Y/hooks.json"),
+        ("linked/../Q", "linked", "Tools/Y"),
+    ] {
+        it.put(".agents/plugins.json", &json!({ "entries": [{ "path": list }] }).to_string());
+        it.commit();
+        link(name, to);
+        let (code, said) = it.gal(&["check"]);
+        assert!(code == 1 && said.contains(&format!("A person has to say yes to this\n  {name}")), "{list}: {name} -> {to}: {said}");
+        it.git(&["checkout", "-q", "--", "."]);
+    }
+    // And the file to which a listed folder that is a link leads, and the one that a program finds which takes `..` out of the text first.
+    it.put(".agents/plugins.json", &json!({ "entries": [{ "path": "linked" }, { "path": "linked/../Q" }] }).to_string());
+    it.commit();
+    for name in ["Tools/V/hooks.json", "Q/hooks.json"] {
+        it.put(name, "{\"hooks\": {}}\n");
+        let said = it.gal(&["check"]).1;
+        assert!(said.contains(&format!("  {name}")), "{name}: {said}");
+        it.git(&["checkout", "-q", "--", "."]);
+    }
 }
 
 /// A change can't decide by which rules it is checked.

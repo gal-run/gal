@@ -1,6 +1,7 @@
 //! What differs between the agents that `gal apply` and `gal follow` know: their names, their files, what they call their tools and how they want an answer.
 //! Everything else in gal is the same for all of them, so this is where a new one comes in.
 
+use crate::follow::real;
 use crate::form::{Decision, Event, FINISH, PROMPT};
 use crate::managed;
 use serde_json::{json, Map, Value};
@@ -502,13 +503,18 @@ fn antigravity(mut call: Value) -> Value {
     let exact: &[&str] = match name.as_str() {
         "call_mcp_tool" => &["ServerName", "ToolName", "Arguments"],
         "manage_task" => &["Action", "Input"],
+        "run_command" => &["Cwd"],
         "run_workflow" => &["Script", "ScriptPath", "Cwd"],
         "swarm" => &["action"],
         _ => &[],
     };
     let otherwise = |key: &String| exact.iter().any(|n| key != n && plain(key) == plain(n));
     let wrapped_badly = name == "call_mcp_tool" && !(args["ServerName"].is_string() && args["ToolName"].is_string());
-    call["unclear"] = json!(args.as_object().is_some_and(|a| a.keys().any(otherwise)) || wrapped_badly || ours.is_some() && unclear(&args));
+    // `Cwd` says where a workflow runs. A command takes no such part today (seen with 1.6.4): a newer version might run it there or leave the part out, so one that
+    // names another folder is unclear.
+    let cwd = call["cwd"].as_str().unwrap_or_default();
+    let elsewhere = name == "run_command" && args["Cwd"].as_str().is_some_and(|folder| real(&Path::new(cwd).join(folder)) != real(Path::new(cwd)));
+    call["unclear"] = json!(args.as_object().is_some_and(|a| a.keys().any(otherwise)) || wrapped_badly || elsewhere || ours.is_some() && unclear(&args));
     if let Some(folder) = args["Cwd"].as_str().filter(|_| name == "run_workflow") {
         let cwd = call["cwd"].as_str().map(|c| Path::new(c).join(folder));
         call["project"] = call["cwd"].clone();

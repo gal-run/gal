@@ -6,7 +6,8 @@ use crate::follow::{self, real, Checked};
 use crate::form::{self, Item};
 use crate::table::{clean, colour, paint};
 use crate::{finish, managed, scan};
-use std::path::{Path, PathBuf};
+use std::collections::VecDeque;
+use std::path::{Component, Path, PathBuf};
 
 const USAGE: &str = "usage: gal check [FOLDER] [--since STATE] [--reviewed]
 
@@ -87,11 +88,47 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
         }
     }
     // Who changes the rules or the programs changes what holds. That is for a person. A list of plugins names more of their files.
-    let listed = managed::listed(root).iter().filter_map(|f| Some(form::exactly(&f.strip_prefix(root).ok()?.display().to_string()))).collect();
+    let listed = managed::listed(root).iter().flat_map(|file| git_names(root, file)).collect();
     let own = follow::of_a_change(root, apply::guards(listed).collect(), &changed)?;
     let mut found = follow::of_a_change(root, items, &changed)?;
     found.asks.extend(own.asks);
     Ok((changed.len(), found))
+}
+
+/// The names under which git can report a change that matters for this file: each link on the way to it, which a change can point somewhere else, and where the way
+/// ends. A program may take `..` out of the text before it opens the file, so the way counts with that too.
+fn git_names(root: &Path, file: &Path) -> Vec<String> {
+    let plain = file.components().fold(PathBuf::new(), |mut plain, part| {
+        match part {
+            Component::CurDir => {}
+            Component::ParentDir => drop(plain.pop()),
+            part => plain.push(part),
+        }
+        plain
+    });
+    let names = way(file).into_iter().chain(way(&plain));
+    names.filter_map(|way| Some(form::exactly(&way.strip_prefix(root).ok()?.display().to_string()))).collect()
+}
+
+/// Every link that the system follows to open this file, and where it arrives.
+fn way(file: &Path) -> Vec<PathBuf> {
+    let parts = |path: &Path| path.components().map(|part| part.as_os_str().to_owned()).collect::<Vec<_>>();
+    let (mut rest, mut at, mut way) = (VecDeque::from(parts(file)), PathBuf::new(), Vec::new());
+    while let Some(part) = rest.pop_front() {
+        if part == ".." {
+            at.pop();
+        } else if part != "." {
+            at.push(part);
+            // Links can lead in a circle, and then nobody opens the file.
+            if let Some(to) = (way.len() < 40).then(|| std::fs::read_link(&at).ok()).flatten() {
+                way.push(at.clone());
+                at.pop();
+                parts(&to).into_iter().rev().for_each(|part| rest.push_front(part));
+            }
+        }
+    }
+    way.push(at);
+    way
 }
 
 fn show(name: &str, files: usize, found: &Checked, reviewed: bool, colour: bool) -> String {

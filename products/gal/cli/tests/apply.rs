@@ -1876,6 +1876,11 @@ fn antigravity_cli_gets_the_same_rules_in_its_own_words() {
     // A file that could switch ours off is changed only with a person's yes, which nobody is there to give.
     let own = tool("PreToolUse", "write_file", json!({ "Path": file("_agents/hooks.json"), "Content": "{}" }));
     assert!(own["decision"] == "deny" && own["reason"].as_str().unwrap().contains("A person has to do this"), "{own}");
+    // So are the settings in the home folder, which switch gal off in every project, also in a folder that isn't there yet.
+    for name in ["../home/.gemini/config/hooks.json", "../home/.gemini/config/plugins/new/hooks.json", "../home/.gemini/antigravity-cli/plugins.json"] {
+        let own = tool("PreToolUse", "write_file", json!({ "Path": file(name), "Content": "{}" }));
+        assert!(own["decision"] == "deny" && own["reason"].as_str().unwrap().contains("A person has to do this"), "{name}: {own}");
+    }
     // So is the hooks file of a folder that a list of plugins names, also of one outside the project. The one beside it is like any other file.
     p.put(".agents/plugins.json", "// ours\n{\"Entries\": [{\"Path\": \"Tools/X\"},]}");
     p.put("../home/.gemini/config/plugins.json", "{\"entries\": [{\"path\": \"~/mine\"}]}");
@@ -1890,12 +1895,12 @@ fn antigravity_cli_gets_the_same_rules_in_its_own_words() {
     let two = tool("PreToolUse", "edit_file", json!({ "Path": file("a.txt"), "Target": "x", "Replacement": "a draft", "content": "x" }));
     assert!(two["decision"] == "deny" && two["reason"].as_str().unwrap().contains("Send it once"), "{two}");
     // Another spelling, or a second name for a part, could make it do what gal didn't see.
-    for args in [json!({ "CommandLine": "git push", "command": "ls" }), json!({ "commandline": "ls" }), json!({ "CommandLine": "ls", "COMMANDLINE": "git push" })] {
+    for args in [json!({ "CommandLine": "git push", "command": "ls" }), json!({ "commandline": "ls" }), json!({ "CommandLine": "ls", "COMMANDLINE": "git push" }), json!({ "CommandLine": "ls", "cwd": "x" })] {
         let unclear = tool("PreToolUse", "run_command", args.clone());
-        assert!(unclear["decision"] == "deny" && unclear["reason"].as_str().unwrap().contains("Use each name once"), "{args}: {unclear}");
+        assert!(unclear["decision"] == "deny" && unclear["reason"].as_str().unwrap().contains("each name once"), "{args}: {unclear}");
     }
     let wrapped = tool("PreToolUse", "call_mcp_tool", json!({ "ServerName": "docs", "ToolName": "list", "toolname": "delete", "Arguments": {} }));
-    assert!(wrapped["reason"].as_str().is_some_and(|r| r.contains("Use each name once")), "{wrapped}");
+    assert!(wrapped["reason"].as_str().is_some_and(|r| r.contains("each name once")), "{wrapped}");
     // It runs things in two more ways: a workflow is a Python script, and what is typed into a command that still runs can run there. Neither can be swapped for
     // another command, so where a search would go on without a closed file, they are refused.
     for (name, args) in [
@@ -1904,12 +1909,15 @@ fn antigravity_cli_gets_the_same_rules_in_its_own_words() {
         ("manage_task", json!({ "action": "send_input", "TaskId": "1", "Input": "ls" })),
         ("run_workflow", json!({ "Script": "import os\nos.system('make')" })),
         ("run_workflow", json!({ "ScriptPath": "k", "Cwd": file("secrets") })),
+        // It takes no such part for a command today. A newer one might run it there or leave the part out, so no other folder can be taken for it.
+        ("run_command", json!({ "CommandLine": "cat k", "Cwd": file("secrets") })),
+        ("run_command", json!({ "CommandLine": "cat secrets/k", "Cwd": "/tmp" })),
         ("swarm", json!({ "action": "add", "name": "x" })),
     ] {
         let no = tool("PreToolUse", name, args.clone());
         assert_eq!(no["decision"], "deny", "{name} {args}: {no}");
     }
-    for (name, args) in [("manage_task", json!({ "Action": "status", "TaskId": "1" })), ("run_workflow", json!({ "ScriptPath": "k" })), ("swarm", json!({ "action": "status" }))] {
+    for (name, args) in [("manage_task", json!({ "Action": "status", "TaskId": "1" })), ("run_workflow", json!({ "ScriptPath": "k" })), ("swarm", json!({ "action": "status" })), ("run_command", json!({ "CommandLine": "ls", "Cwd": p.root }))] {
         let yes = tool("PreToolUse", name, args.clone());
         assert_eq!(yes.get("decision"), None, "{name} {args}: {yes}");
     }
