@@ -15,7 +15,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Fixed
 
-- **A project's rules also ask before an agent changes its settings in your home folder.** A file such as `~/.claude/settings.json` can switch `gal` off in every project, and an agent could change it without asking you.
+- **A project's rules also ask before a change of an agent's settings in your home folder.** A file such as `~/.claude/settings.json` can switch `gal` off in every project, and an agent could change it without asking you, with a file tool, a command, a search or a copy of a whole folder.
 - **A company's rules also guard a settings file that is a link to somewhere else.** If such a link led outside your home folder and the project, an agent could change the file without the question that `gal join` promises.
 - **A rule holds also when a call says more than its tool takes.** `gal follow` checks every file, address and text of a call. It takes the folder and the file pattern of a search, and the command in OpenCode, only under the names that the tool has.
 - **In a try, Codex no longer goes out on the network.** At each start it looked up plugins at github.com and chatgpt.com, though `gal try` says that nothing leaves your computer. A try now switches Codex's plugins off.

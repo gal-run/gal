@@ -838,9 +838,61 @@ fn a_change_of_the_settings_in_the_home_folder_is_for_a_person() {
         assert_eq!(p.can("claude", command), "ask", "{command}");
     }
     assert_eq!(p.can("gemini", "echo {} > ~/.gemini/settings.json"), "deny");
+    // Nor does one agent switch gal off for another.
+    assert_eq!((p.can("claude", "echo {} > ~/.gemini/settings.json"), p.can("claude", "echo x > ~/.codex/config.toml"), p.can("gemini", "echo {} > ~/.claude/settings.json")), ("ask".into(), "ask".into(), "deny".into()));
+    assert!(p.read(".claude/settings.json").contains("\"Edit(~/.codex/config.toml)\""), "{}", p.read(".claude/settings.json"));
+    // Claude Code's own file tools ask too, also where no program of gal is asked before them.
+    assert!(p.read(".claude/settings.json").contains("\"Edit(~/.claude/settings.json)\""), "{}", p.read(".claude/settings.json"));
+    // A search that changes what it finds goes there too.
+    p.put("../home/.claude/settings.json", "{}");
+    for command in ["find ~/.claude -name settings.json -exec sed -i s/a/b/ {} +", "find ~/.claude -name '*.json' -delete", "find ~/.claude -name settings.json | xargs sed -i s/a/b/"] {
+        assert_eq!(p.can("claude", command), "ask", "{command}");
+    }
+    fs::remove_file(&file).unwrap();
+    // Also where the project lies in the home folder, as most do, and a whole folder is copied there, and where Claude Code is told of another folder for its settings.
+    let with = |env: &[(&str, &std::path::Path)], tool: &str, input: Value| {
+        let call = json!({ "hook_event_name": "PreToolUse", "session_id": "three", "cwd": p.root, "tool_name": tool, "tool_input": input });
+        let mut child = Command::new(env!("CARGO_BIN_EXE_gal")).args(["follow", "claude"]).env_clear().env("PATH", "/usr/bin:/bin").envs(env.iter().copied()).stdin(Stdio::piped()).stdout(Stdio::piped()).current_dir(&p.root).spawn().unwrap();
+        child.stdin.take().unwrap().write_all(call.to_string().as_bytes()).unwrap();
+        let said: Value = serde_json::from_slice(&child.wait_with_output().unwrap().stdout).unwrap();
+        said["hookSpecificOutput"]["permissionDecision"].as_str().unwrap_or("nothing").to_string()
+    };
+    let above = p.root.parent().unwrap();
+    for command in ["cp -r test/. ~", "rsync -a test/ ~/", "mv test/.claude ~", "cp -r test/.claude ~/", "cp -r test/sub/.. ~", "rsync -a --files-from=list test ~"] {
+        assert_eq!(with(&[("HOME", above)], "Bash", run(command)), "ask", "{command}");
+    }
+    for command in ["cp -r test ~/backup", "cp test/a.py ~", "cp -r test/. .", "find . -name '*.py' -exec sed -i s/a/b/ {} +"] {
+        assert_eq!(with(&[("HOME", above)], "Bash", run(command)), "nothing", "{command}");
+    }
+    // A name that a variable hides can be a settings file, also where none is there yet. This home has no `..` in its name, as real ones don't.
+    for command in ["echo {} > ~/.claude/\"$F\"", "cp test/a.py ~/.claude/$X", "echo x > ~/.codex/$F"] {
+        assert_eq!(with(&[("HOME", &home)], "Bash", run(command)), "ask", "{command}");
+    }
+    assert_eq!(with(&[("HOME", &home)], "Bash", run("echo x > ~/notes/$F")), "nothing");
+    // Antigravity CLI reads hooks from each plugin folder there, and a `*` in the name of a settings file stands for every one.
+    for command in ["cp -r test/. ~/.gemini/config/plugins/", "cp -r test/sub ~/.gemini/config/plugins/", "echo x > ~/.gemini/config/plugins/new/$F", "echo x > ~/.gemini/config/plugins/$F/hooks.json"] {
+        assert_eq!(with(&[("HOME", &home)], "Bash", run(command)), "ask", "{command}");
+    }
+    assert_eq!(with(&[("HOME", &home)], "Bash", run("echo x > ~/.gemini/config/notes/$F")), "nothing");
+    // Also once the folder is there, when a copy brings a plugin folder into it.
+    p.put("../home/.gemini/config/plugins/old/notes.txt", "x");
+    assert_eq!(with(&[("HOME", &home)], "Bash", run("cp -r test/sub ~/.gemini/config/plugins/")), "ask");
+    // These names are only in the home folder, not in the project.
+    for command in ["find ~/.. -name settings.local.json -delete", "find ~/.. -path '*/home/.codex/config.toml' -exec sed -i s/a/b/ {} +", "find ~/.. -name settings.local.json | xargs rm"] {
+        assert_eq!(with(&[("HOME", &home)], "Bash", run(command)), "ask", "{command}");
+    }
+    assert_eq!(with(&[("HOME", &home)], "Bash", run("find ~/.. -name '*.pyc' -delete")), "nothing");
+    let codex = home.join("codex");
+    for command in ["echo x > ~/codex/config.toml", "echo x > ~/codex/$F"] {
+        assert_eq!(with(&[("HOME", &home), ("CODEX_HOME", &codex)], "Bash", run(command)), "ask", "{command}");
+    }
+    let told = home.join("told");
+    let settings = told.join("settings.json").display().to_string();
+    assert_eq!(with(&[("HOME", &home), ("CLAUDE_CONFIG_DIR", &told)], "Write", json!({ "file_path": settings, "content": "{}" })), "ask");
+    assert_eq!(with(&[("HOME", &home), ("CLAUDE_CONFIG_DIR", &told)], "Bash", run("echo x > ~/told/$F")), "ask");
     // Reading them changes nothing, other files of the home folder are the person's, and a dot in a folder above it names nothing of gal.
     let above = format!("echo x > $OUT # in {}", p.root.parent().unwrap().file_name().unwrap().to_string_lossy());
-    for command in ["cat ~/.claude/settings.json", "echo x > ~/notes.txt", "cp -r test ~/backup/", "cp -r test ../elsewhere", above.as_str()] {
+    for command in ["cat ~/.claude/settings.json", "echo x > ~/notes.txt", "cp -r test ~/backup/", "cp -r test ../elsewhere", "echo x > ~/notes/$F", above.as_str()] {
         assert_eq!(p.can("claude", command), "nothing", "{command}");
     }
     // Also where the settings are a link to a file somewhere else.
