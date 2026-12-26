@@ -129,6 +129,30 @@ fn shop() -> Shop {
     ])
 }
 
+/// Numbers that name their sources can be held to them at the end of the work. The ready rule comes with the program that checks them.
+#[test]
+fn a_ready_rule_holds_numbers_to_their_sources() {
+    let report = "It took 5.7<!--from time.json#/hours--> hours.";
+    let it = Shop::new(&[("docs/report.md", &format!("{report}\n")), ("docs/time.json", "{\"hours\": 5.66}\n")]);
+    let (code, said) = it.gal(&["suggest", "--usual"]);
+    assert!(code == 0 && said.contains(&format!("docs/report.md:1  {report}\n    finish only when gal numbers passes\n")), "{said}");
+    let (code, said) = it.gal(&["suggest", "--take", "all", "--owner", "Dana"]);
+    assert!(code == 0 && said.contains(".agents/programs/numbers"), "{said}");
+    // The program lets the work end only when each number says what its source says, and else names the line.
+    let ours = std::path::Path::new(env!("CARGO_BIN_EXE_gal")).parent().unwrap().display().to_string();
+    let program = || {
+        let out = Command::new(it.root.join(".agents/programs/numbers")).current_dir(&it.root).env("PATH", format!("{ours}:/usr/bin:/bin")).output().unwrap();
+        String::from_utf8(out.stdout).unwrap()
+    };
+    assert_eq!(program(), "Checked 1 number: each says what its source says.\nallow\n");
+    it.put("docs/time.json", "{\"hours\": 6.2}\n");
+    assert!(program().starts_with("docs/report.md:1  the text says 5.7, and time.json#/hours says 6.2\n") && !program().contains("allow"), "{}", program());
+    let (code, said) = it.gal(&["numbers", "docs/report.md"]);
+    assert!(code == 1 && said.contains("says 6.2"), "{said}");
+    assert_eq!(it.gal(&["numbers", "--fix"]).0, 2);
+    assert_eq!(it.gal(&["numbers", "none.md"]).0, 2);
+}
+
 /// Ready rules need no model: each comes from a file of the project that speaks for it, and none comes twice.
 #[test]
 fn ready_rules_come_from_what_is_in_the_project() {

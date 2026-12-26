@@ -38,6 +38,10 @@ A check of the project's own program, such as its tests at the end of the work, 
 
 What a rule can say: https://github.com/gal-run/gal/blob/main/products/gal/docs/format.md
 
+## Numbers that stay right
+
+When you write a number that a calculation made into a report or a paper, name its source right after it, in an HTML comment that says `from`, then the file and the field, as in `from results/time.json#/hours`. `gal numbers` says which numbers differ from their sources. Where none is marked yet, it shows the comment to write.
+
 ## Where did the time go?
 
 `gal time` adds up how long the agents of the last 7 days waited for the person, ran programs, waited for their model and stood still, and the tokens of each model. It reads their lists of sessions on this computer and asks no model.

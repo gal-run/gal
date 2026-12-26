@@ -4,7 +4,7 @@
 //! sense in a project can be seen in its files. So each rule comes with the file that speaks for it, and without such a file it isn't offered.
 
 use super::{Action, Line, Project, Rule, Suggestion};
-use crate::{apply, finish, form};
+use crate::{apply, finish, form, numbers};
 use std::collections::BTreeSet;
 use std::fs;
 
@@ -116,7 +116,7 @@ fn sign(file: &str, number: usize, text: &str) -> Line {
 /// All that fit, the ones first that guard what can't be made good again.
 pub(super) fn all(project: &Project) -> Vec<Suggestion> {
     let one = |found: Option<Suggestion>| found.into_iter().collect::<Vec<_>>();
-    [one(keys(project)), git(project), ends(project), one(checks(project)), one(migrations(project)), goes_out(project), one(tool(project, &PACKAGES)), one(tool(project, &PYTHON))].concat()
+    [one(keys(project)), git(project), ends(project), one(numbers_hold(project)), one(checks(project)), one(migrations(project)), goes_out(project), one(tool(project, &PACKAGES)), one(tool(project, &PYTHON))].concat()
 }
 
 /// The files of the project itself, by their names.
@@ -181,6 +181,20 @@ fn git(project: &Project) -> Vec<Suggestion> {
         out.push(Suggestion { line: sign(".git", 0, "others have what is on the server"), rules });
     }
     out
+}
+
+/// Texts with numbers that name their sources: the work isn't done while one of them differs.
+fn numbers_hold(project: &Project) -> Option<Suggestion> {
+    let marked = |file: &String| {
+        let text = fs::read_to_string(project.root.join(file)).ok()?;
+        let line = numbers::first(&text)?;
+        Some(sign(file, line, text.lines().nth(line - 1).unwrap_or_default()))
+    };
+    // Reports lie in docs/ as often as anywhere. What lies with the rules is no text of the project.
+    let apart = |part: &str| part == ".agents" || (part != "docs" && SAMPLES.contains(&part));
+    let line = project.files.iter().filter(|file| numbers::is_a_text(file) && !file.split('/').any(apart)).find_map(marked)?;
+    let item = "[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"numbers\" }\n".into();
+    Some(Suggestion { line, rules: vec![Rule { item, program: Some(("numbers".into(), "gal numbers".into())), breaks: Vec::new(), keeps: Vec::new() }] })
 }
 
 /// The commands with which the project checks itself: the work isn't done until they pass.

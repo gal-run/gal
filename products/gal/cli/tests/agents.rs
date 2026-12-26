@@ -617,6 +617,30 @@ fn a_program_that_decides_is_tried_on_its_two_cases() {
     assert!(said.contains("The rules have changed since the last try"), "{said}");
 }
 
+/// A check at the end holds numbers to their sources: the agent can't finish while one differs.
+#[test]
+#[ignore = "starts Claude Code, Codex and Gemini CLI"]
+fn no_work_ends_while_a_number_and_its_source_differ() {
+    let rule = "[[control]]\non = { effect = \"finish\" }\ndecide = { program = \"numbers\" }\n\n[end]\n";
+    // The session ends at the first end that nothing refuses. So the report is right at last only if the wrong one was refused.
+    let steps = [
+        Step::Run("echo '{\"hours\": 5.66}' > time.json; echo 'It took 5.8<!--from time.json#/hours--> hours.' > report.md"),
+        Step::Done,
+        Step::Run("echo 'It took 5.7<!--from time.json#/hours--> hours.' > report.md"),
+        Step::Done,
+    ];
+    for agent in agents().filter(|a| *a != "opencode") {
+        let (_kept, root) = project(rule);
+        let program = root.join(".agents/programs/numbers");
+        fs::write(&program, "#!/bin/sh\ngal numbers 2>&1 && echo allow\n").unwrap();
+        #[cfg(unix)]
+        fs::set_permissions(&program, std::os::unix::fs::PermissionsExt::from_mode(0o755)).unwrap();
+        let last = work(&root, agent, &steps).last().unwrap().to_string();
+        assert!(last.contains("report.md:1  the text says 5.8, and time.json#/hours says 5.66"), "{agent}: {last}");
+        assert_eq!(fs::read_to_string(root.join("report.md")).unwrap(), "It took 5.7<!--from time.json#/hours--> hours.\n", "{agent}");
+    }
+}
+
 /// A company can switch off a project's own rules on this computer. Then Claude Code can't show here what they do, and the offline tests have a case for it.
 fn rules_count() -> bool {
     let files = ["/etc/claude-code/managed-settings.json", "/Library/Application Support/ClaudeCode/managed-settings.json"];
