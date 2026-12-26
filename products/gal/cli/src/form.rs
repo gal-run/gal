@@ -508,6 +508,12 @@ pub fn name_of(pattern: &str) -> (String, Option<usize>) {
     (name, open)
 }
 
+/// A path as a pattern that names only itself. A folder can be called `[id]`, and a place outside starts with `..`, which `place` would drop from a pattern.
+pub fn exactly(path: &str) -> String {
+    let one = |part: &str| if part == ".." { "[.][.]".into() } else { part.chars().map(|c| if "*?[".contains(c) { format!("[{c}]") } else { c.into() }).collect::<String>() };
+    path.split('/').map(one).collect::<Vec<_>>().join("/")
+}
+
 /// Does the pattern of places fit this path?
 pub fn fits(pattern: &str, path: &str) -> bool {
     is_at(pattern, path) == Some(true)

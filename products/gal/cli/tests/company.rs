@@ -599,3 +599,19 @@ fn a_person_can_only_get_newer_ones_than_the_administrators() {
     put(&own("everyone.json"), "{\"key\": \"x\", \"number\": 9}");
     assert_eq!(it.can("claude", DAY, "cat secrets/k"), "deny");
 }
+
+/// A settings file can be a link to a place outside the home folder and the project.
+#[cfg(unix)]
+#[test]
+fn a_settings_file_linked_to_outside_needs_a_persons_yes() {
+    let (it, _) = Computer::joined();
+    let (at, far) = (it.home.join(".claude/settings.json"), it.home.with_file_name("far").join("settings.json"));
+    fs::create_dir_all(far.parent().unwrap()).unwrap();
+    fs::rename(&at, &far).unwrap_or_else(|_| fs::write(&far, "{}").unwrap());
+    fs::create_dir_all(at.parent().unwrap()).unwrap();
+    std::os::unix::fs::symlink(&far, &at).unwrap();
+    for file in [&at, &far] {
+        let said = it.follow("claude", DAY, "PreToolUse", "Write", json!({ "file_path": file, "content": "{}" }));
+        assert_eq!(said["hookSpecificOutput"]["permissionDecision"], "ask", "{}: {said}", file.display());
+    }
+}
