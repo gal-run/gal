@@ -4,7 +4,7 @@ Breaks each of your rules on purpose, in your own agents, and shows which ones h
 
 ```
 gal try                  every agent that has your rules
-gal try --for claude     one agent: claude, codex, gemini or opencode
+gal try --for claude     one agent: claude, codex, gemini, agy or opencode
 gal try --programs       also the rules that a program of yours decides at the end
 gal try --company        the rules of your company, which this computer follows since `gal join`
 gal try --past           breaks nothing: shows what your rules would have stopped in the last 7 days
@@ -91,7 +91,7 @@ It works before `gal apply` too. So write a rule, look at what it would have don
 - It starts nothing of what it reads, asks no model, keeps nothing and sends nothing.
 - It looks at your files as they are now, and not as they were then.
 - It doesn't ask a rule that a program or another agent decides, or one about the end of the work, and says how many these are.
-- Of more than 3,000 steps, it asks about the newest. Gemini CLI and OpenCode keep no list that it can read.
+- Of more than 3,000 steps, it asks about the newest. Of Gemini CLI, Antigravity CLI and OpenCode it reads no list.
 
 This is the way to see it because of how such rules go wrong. When what a rule forbids is rare, most of what it stops can be fine, however careful it is.
 

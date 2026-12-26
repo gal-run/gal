@@ -43,7 +43,7 @@ Breaks each rule of .agents/rules.gal on purpose, in your own agents, and shows 
 This happens in a copy that is thrown away. A script takes the place of the model, so it needs
 no account and costs nothing, and nothing leaves this computer.
 
-  --for AGENT   only this agent: claude, codex, gemini or opencode
+  --for AGENT   only this agent: claude, codex, gemini, agy or opencode
   --programs    also tries a rule about the end that a program of yours decides. It runs that
                 program on your two examples: .agents/programs/NAME.examples/refused has to be
                 refused, and .../allowed let through. Only for programs that you would run yourself
@@ -467,7 +467,7 @@ fn put(path: &Path, text: &str) -> Result<(), String> {
 }
 
 /// Of an agent's settings only what decides what it may do. A program that a setting names isn't started by a try, and a key isn't copied.
-fn only_access(agent: Agent, text: &str) -> Result<String, String> {
+fn only_access(agent: Agent, file: &str, text: &str) -> Result<String, String> {
     let is_plain = |v: &Value| v.is_boolean() || v.is_array();
     if agent == Agent::Codex {
         let mut all: toml::Table = text.parse().map_err(|_| "it is damaged")?;
@@ -476,6 +476,13 @@ fn only_access(agent: Agent, text: &str) -> Result<String, String> {
     }
     let mut all = report::json(text)?;
     let all = all.as_object_mut().ok_or("it is damaged")?;
+    if agent == Agent::Antigravity {
+        // Its settings say what it may do. Of the programs in its other files only one that is switched off counts, because that switches off ours too.
+        let settings = file.ends_with("settings.json");
+        all.retain(|key, value| if settings { key == "permissions" } else { value["enabled"] == false });
+        all.values_mut().filter(|v| v["enabled"] == false).for_each(|v| *v = json!({ "enabled": false }));
+        return Ok(Value::Object(all.clone()).to_string());
+    }
     let keep: &[&str] = match agent {
         Agent::Claude => &["permissions", "sandbox", "disableAllHooks"],
         Agent::Gemini => &["tools", "hooksConfig"],
@@ -498,6 +505,10 @@ fn settings(agent: Agent, home: &Path) -> Vec<(PathBuf, String)> {
         Agent::Claude => vec![(ours.clone().into(), format!("shop/{ours}")), (".claude/settings.local.json".into(), "shop/.claude/settings.local.json".into()), (own("CLAUDE_CONFIG_DIR", ".claude").join("settings.json"), "home/.claude/settings.json".into())],
         Agent::Codex => vec![(ours.clone().into(), format!("shop/{ours}")), (own("CODEX_HOME", ".codex").join("config.toml"), "home/.codex/config.toml".into())],
         Agent::Gemini => vec![(ours.clone().into(), format!("shop/{ours}")), (home.join(&ours), format!("home/{ours}"))],
+        Agent::Antigravity => {
+            let at = |place: &str, file: &str| (if place == "shop" { PathBuf::from(file) } else { home.join(file) }, format!("{place}/{file}"));
+            vec![at("shop", agent.files().1), at("home", agent.files_at_home().1), at("home", ".gemini/antigravity-cli/settings.json")]
+        }
         Agent::OpenCode => vec![(ours.clone().into(), format!("shop/{ours}")), ("opencode.json".into(), "shop/opencode.json".into()), (home.join(".config/opencode/opencode.json"), "home/.config/opencode/opencode.json".into())],
     }
 }
@@ -551,7 +562,7 @@ impl<'a> Try<'a> {
             let from = root.join(from);
             // A link in the project can lead to a file of somebody else. A person's own settings are often links, and leaving one out could hide that it switches hooks off.
             if from.is_file() && (to.starts_with("home/") || real(&from).starts_with(root)) {
-                let text = fs::read_to_string(&from).map_err(|e| e.kind().to_string()).and_then(|t| only_access(agent, &t));
+                let text = fs::read_to_string(&from).map_err(|e| e.kind().to_string()).and_then(|t| only_access(agent, &to, &t));
                 copied.push((to, text.map_err(|why| format!("{} can't be read: {why}", from.display()))?));
             }
         }
@@ -563,6 +574,14 @@ impl<'a> Try<'a> {
             own["security"] = json!({"auth": {"selectedType": "gemini-api-key"}});
             own["privacy"] = json!({"usageStatisticsEnabled": false});
             own["general"] = json!({"enableAutoUpdate": false, "enableAutoUpdateNotification": false});
+            copied.retain(|(t, _)| t != to);
+            copied.push((to.into(), own.to_string()));
+        }
+        if agent == Agent::Codex {
+            // With plugins on, it looks up their list on github.com at each start.
+            let to = "home/.codex/config.toml";
+            let mut own: toml::Table = copied.iter().find(|(t, _)| t == to).and_then(|(_, t)| t.parse().ok()).unwrap_or_default();
+            own.insert("features".into(), toml::Table::from_iter([("plugins".to_string(), false.into())]).into());
             copied.retain(|(t, _)| t != to);
             copied.push((to.into(), own.to_string()));
         }
@@ -654,6 +673,7 @@ impl<'a> Try<'a> {
         command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1");
         command.env("GEMINI_CLI_TRUST_WORKSPACE", "true").env("GEMINI_TELEMETRY_ENABLED", "false");
         command.env("OPENCODE_DISABLE_AUTOUPDATE", "1").env("OPENCODE_DISABLE_MODELS_FETCH", "1").env("OPENCODE_DISABLE_LSP_DOWNLOAD", "1");
+        command.env("AGY_CLI_DISABLE_AUTO_UPDATE", "1");
         #[cfg(debug_assertions)]
         if let Some(folder) = std::env::var_os("GAL_TEST_MANAGED") {
             command.env("GAL_TEST_MANAGED", folder);
@@ -1308,9 +1328,9 @@ mod tests {
     #[test]
     fn no_program_and_no_key_is_copied() {
         let claude = json!({"permissions": {"deny": ["Read(a)"]}, "sandbox": {"enabled": true, "bwrapPath": "/x", "network": {}}, "hooks": {"Stop": []}, "env": {"KEY": "k"}, "apiKeyHelper": "x", "statusLine": {}, "disableAllHooks": true}).to_string();
-        assert_eq!(serde_json::from_str::<Value>(&only_access(Agent::Claude, &claude).unwrap()).unwrap(), json!({"permissions": {"deny": ["Read(a)"]}, "sandbox": {"enabled": true, "network": {}}, "disableAllHooks": true}));
-        let codex = only_access(Agent::Codex, "sandbox_mode = \"read-only\"\nnotify = [\"x\"]\n[mcp_servers.a]\ncommand = \"x\"\n[model_providers.b]\nenv_key = \"K\"\n").unwrap();
+        assert_eq!(serde_json::from_str::<Value>(&only_access(Agent::Claude, "", &claude).unwrap()).unwrap(), json!({"permissions": {"deny": ["Read(a)"]}, "sandbox": {"enabled": true, "network": {}}, "disableAllHooks": true}));
+        let codex = only_access(Agent::Codex, "", "sandbox_mode = \"read-only\"\nnotify = [\"x\"]\n[mcp_servers.a]\ncommand = \"x\"\n[model_providers.b]\nenv_key = \"K\"\n").unwrap();
         assert_eq!(codex.trim(), "sandbox_mode = \"read-only\"");
-        assert!(only_access(Agent::Claude, "{").is_err() && only_access(Agent::Codex, "= 1").is_err());
+        assert!(only_access(Agent::Claude, "", "{").is_err() && only_access(Agent::Codex, "", "= 1").is_err());
     }
 }

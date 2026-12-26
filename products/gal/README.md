@@ -1,6 +1,6 @@
 # GAL
 
-You write things down for your coding agents: instructions, rules, skills, settings. `gal` tells you whether they arrive. And with one file that you write once, they arrive at Claude Code, Codex, Gemini CLI and OpenCode alike.
+You write things down for your coding agents: instructions, rules, skills, settings. `gal` tells you whether they arrive. And with one file that you write once, they arrive at Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode alike.
 
 An agent may not read the file at all, and most agents don't say so. We gave the files of 738 public projects to the real Claude Code and the real Codex. In 179 of them, one of the two starts without some of what the team wrote ([study 014](../../research/agent-configuration/014-how-does-it-reach-everyone/README.md)).
 

@@ -40,7 +40,7 @@ A project's own `.agents/rules.gal` stays as it is and counts beside them. The s
 
 ## Join
 
-`gal join` puts one small entry into the settings of each agent that it finds in the home folder: Claude Code, Codex, Gemini CLI and OpenCode. With it, the agent asks `gal` before and after each action. Everything else in these files stays.
+`gal join` puts one small entry into the settings of each agent that it finds in the home folder: Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode. With it, the agent asks `gal` before and after each action. Everything else in these files stays.
 
 | | |
 |---|---|
@@ -69,6 +69,8 @@ The makers of the agents keep a folder for what administrators say, and this wri
 | Codex | `/etc/codex/requirements.toml` | no, also not with `features.hooks` |
 | Gemini CLI | `/etc/gemini-cli/settings.json` | yes: Gemini CLI lets a person switch programs off, or read another file |
 | OpenCode | `/etc/opencode/opencode.json` | we know of no setting that does |
+
+Antigravity CLI reads no file of an administrator. There the rules hold only after each person ran `gal join`, and can be left again.
 
 On a Mac these folders lie in `/Library/Application Support`. The rules and your key lie in `/etc/gal`, on a Mac in `/Library/Application Support/GAL`. We tried all four agents on Linux with switched-off programs, and not yet on a Mac.
 

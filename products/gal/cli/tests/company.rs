@@ -600,6 +600,28 @@ fn a_person_can_only_get_newer_ones_than_the_administrators() {
     assert_eq!(it.can("claude", DAY, "cat secrets/k"), "deny");
 }
 
+/// Antigravity CLI starts programs from a plugin of a project too, and each of them can switch gal off, also one that isn't there yet.
+#[test]
+fn a_new_plugin_of_a_project_needs_a_persons_yes() {
+    let (mut it, _) = Computer::joined();
+    // A repository outside the home folder has no second name for its files.
+    it.shop = it.home.with_file_name("outside");
+    fs::create_dir_all(it.shop.join(".git")).unwrap();
+    for file in [".agents/plugins/x/hooks.json", "_agent/plugins/x/hooks.json", ".agents/hooks.json", ".claude/settings.json", "../home/.gemini/config/plugins/x/hooks.json"] {
+        let said = it.follow("claude", DAY, "PreToolUse", "Write", json!({ "file_path": it.shop.join(file), "content": "{}" }));
+        assert_eq!(said["hookSpecificOutput"]["permissionDecision"], "ask", "{file}: {said}");
+    }
+    // A list of plugins of Antigravity CLI can name a folder anywhere, and a hooks file there switches ours off too.
+    put(&it.shop.join(".agents/plugins.json"), "// ours\n{\"Entries\": [{\"Path\": \"Tools/X\"},]}");
+    put(&it.home.join(".gemini/config/plugins.json"), r#"{"entries": [{"path": "~/mine"}]}"#);
+    put(&it.home.join(".gemini/antigravity-cli/plugins.json"), &json!({ "entries": [{ "path": it.home.with_file_name("far") }] }).to_string());
+    let listed = ["Tools/X/hooks.json", "../home/mine/hooks.json", "../far/hooks.json", "../home/.gemini/config/plugins.json", "../home/.gemini/antigravity-cli/plugins.json"];
+    for (file, word) in listed.map(|f| (f, json!("ask"))).into_iter().chain([("Tools/Y/hooks.json", Value::Null)]) {
+        let said = it.follow("claude", DAY, "PreToolUse", "Write", json!({ "file_path": it.shop.join(file), "content": "{}" }));
+        assert_eq!(said["hookSpecificOutput"]["permissionDecision"], word, "{file}: {said}");
+    }
+}
+
 /// A settings file can be a link to a place outside the home folder and the project.
 #[cfg(unix)]
 #[test]

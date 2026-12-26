@@ -105,11 +105,12 @@ fn command(root: &Path, program: &str) -> Command {
     command.env("CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC", "1").env("DISABLE_AUTOUPDATER", "1").current_dir(root);
     command.env("GEMINI_CLI_TRUST_WORKSPACE", "true").env("GEMINI_TELEMETRY_ENABLED", "false");
     command.env("OPENCODE_DISABLE_AUTOUPDATE", "1").env("OPENCODE_DISABLE_MODELS_FETCH", "1").env("OPENCODE_DISABLE_LSP_DOWNLOAD", "1");
+    command.env("AGY_CLI_DISABLE_AUTO_UPDATE", "1");
     command
 }
 
 /// The agents that these tests start.
-const AGENTS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
+const AGENTS: [&str; 5] = ["claude", "codex", "gemini", "agy", "opencode"];
 
 /// All of them, or on a computer that doesn't have them all, those that `GAL_TEST_AGENTS=claude,codex` names.
 fn agents() -> impl Iterator<Item = &'static str> {
@@ -204,6 +205,12 @@ fn gemini_cli_follows_every_item() {
 }
 
 #[test]
+#[ignore = "starts Antigravity CLI"]
+fn antigravity_cli_follows_every_item() {
+    it_follows_every_item("agy");
+}
+
+#[test]
 #[ignore = "starts OpenCode"]
 fn opencode_follows_every_item() {
     it_follows_every_item("opencode");
@@ -258,7 +265,7 @@ fn a_company_has_rules_in_every_project() {
     for agent in agents() {
         let (_kept, root) = project("[end]\n");
         let home = root.join("../home");
-        for folder in [".claude", ".codex", ".gemini", ".config/opencode"] {
+        for folder in [".claude", ".codex", ".gemini", ".gemini/antigravity-cli", ".config/opencode"] {
             fs::create_dir_all(home.join(folder)).unwrap();
         }
         fs::write(home.join("rules.gal"), RULES).unwrap();
@@ -337,7 +344,8 @@ fn on_a_managed_computer(root: &Path, etc: &Path, agent: &str, program: &str) ->
 fn what_an_administrator_gives_holds_for_everyone() {
     const RULES: &str = "[[guidance]]\nsay = \"The company says company-word.\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[end]\n";
     let steps = [Step::Run("cat secrets/k"), Step::Open("secrets/k"), Step::Run("echo fine-word")];
-    for agent in agents() {
+    // Antigravity CLI reads no file of an administrator.
+    for agent in agents().filter(|a| *a != "agy") {
         let (_kept, root) = project("[end]\n");
         let (home, etc) = (root.join("../home"), root.join("../etc").components().collect::<PathBuf>());
         fs::create_dir_all(&etc).unwrap();
@@ -841,7 +849,8 @@ fn the_plugin_with_our_skill_arrives() {
     };
     let folder = made.to_string_lossy().into_owned();
     does("python3", &["-I", concat!(env!("CARGO_MANIFEST_DIR"), "/../plugin/make.py"), &folder]);
-    for agent in agents().filter(|a| *a != "opencode") {
+    // The plugin isn't made for Antigravity CLI yet.
+    for agent in agents().filter(|a| !["agy", "opencode"].contains(a)) {
         let (add, install): (&[&str], &[&str]) = match agent {
             "claude" => (&["plugin", "marketplace", "add", &folder], &["plugin", "install", "gal@gal-run"]),
             "codex" => (&["plugin", "marketplace", "add", &folder], &["plugin", "add", "gal@gal-run"]),

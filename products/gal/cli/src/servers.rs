@@ -26,12 +26,18 @@ fn given(agent: Agent, name: &str, server: &Value) -> Result<Value, String> {
         // It reads the list itself.
         Agent::Claude => Ok(Value::Null),
         Agent::Codex => codex(name, server),
-        Agent::Gemini | Agent::OpenCode => same(agent, name).and_then(|()| filled(agent, server)),
+        Agent::Gemini | Agent::Antigravity | Agent::OpenCode => same(agent, name).and_then(|()| filled(agent, server)),
     }
 }
 
 /// A text with its variables in the way of one agent.
 fn word(agent: Agent, text: &str) -> Result<Value, String> {
+    // Antigravity CLI fills in none, so the text itself would arrive. The reason names the variable and nothing else of the text.
+    if agent == Agent::Antigravity {
+        let Some((_, rest)) = text.split_once("${") else { return Ok(json!(text)) };
+        let name: String = rest.chars().take_while(|c| c.is_ascii_alphanumeric() || *c == '_').collect();
+        return Err(format!("{} fills in no variables, so ${{{name}}} would arrive as it is", agent.name()));
+    }
     let open = agent == Agent::OpenCode;
     let other = || format!("{} would read {} in another way than Claude Code", agent.name(), json!(text));
     // OpenCode would put a variable or a whole file of this computer there, and Claude Code sends the text as it is.
@@ -58,13 +64,15 @@ fn same(agent: Agent, name: &str) -> Result<(), String> {
     if word(agent, name)? == json!(name) { Ok(()) } else { Err(format!("{} would read the name {} in another way than Claude Code", agent.name(), json!(name))) }
 }
 
-/// For the two agents that put variables in themselves, each in its own way.
+/// For the agents that get each server written out. Gemini CLI and OpenCode put variables in themselves, each in its own way.
 fn filled(agent: Agent, server: &Value) -> Result<Value, String> {
     let open = agent == Agent::OpenCode;
     let word = |text: &str| word(agent, text);
     let words = |value: &Value| value.as_array().into_iter().flatten().filter_map(Value::as_str).map(word).collect::<Result<Vec<_>, _>>();
     let named = |key: &str| -> Result<Map<String, Value>, String> {
-        let all = server[key].as_object().into_iter().flatten().filter_map(|(k, v)| Some((k, v.as_str()?)));
+        // A server of Antigravity CLI gets all variables of the computer anyway, so one that only passes itself on is left out.
+        let passed = |k: &str, v: &str| agent == Agent::Antigravity && key == "env" && variable(v) == Some(k);
+        let all = server[key].as_object().into_iter().flatten().filter_map(|(k, v)| Some((k, v.as_str()?))).filter(|(k, v)| !passed(k, v));
         all.map(|(k, v)| {
             // What comes from a variable is no key that stands in the file.
             let fixed = v.split("${").enumerate().map(|(n, part)| if n == 0 { part } else { part.split_once('}').map_or("", |(_, after)| after) }).collect::<String>();
@@ -93,7 +101,13 @@ fn filled(agent: Agent, server: &Value) -> Result<Value, String> {
             if open {
                 out.insert("type".into(), json!("remote"));
             }
-            out.insert(if open || kind == "sse" { "url" } else { "httpUrl" }.into(), url);
+            let place = match agent {
+                Agent::Antigravity if kind == "sse" => return Err(format!("{} has no servers of the type {kind}", agent.name())),
+                Agent::Antigravity => "serverUrl",
+                _ if open || kind == "sse" => "url",
+                _ => "httpUrl",
+            };
+            out.insert(place.into(), url);
             out.extend((!headers.is_empty()).then(|| ("headers".into(), headers.into())));
         }
         _ => return Err(format!("{} has no servers of the type {kind}", agent.name())),

@@ -678,6 +678,18 @@ fn a_persons_yes_stops_it_unless_a_person_looks_anyway() {
     assert_eq!(it.gal(&["check", "--reviewed"]).0, 1);
 }
 
+#[test]
+fn a_change_of_a_hooks_file_that_a_list_of_plugins_names_is_for_a_person() {
+    let it = checked();
+    it.put(".agents/plugins.json", "// ours\n{\"Entries\": [{\"Path\": \"Tools/X\"},]}");
+    it.commit();
+    it.put("Tools/Y/hooks.json", "{}\n");
+    assert_eq!(it.gal(&["check"]).0, 0);
+    it.put("Tools/X/hooks.json", "{}\n");
+    let (code, said) = it.gal(&["check"]);
+    assert!(code == 1 && said.contains("A person has to say yes to this\n  Tools/X/hooks.json"), "{said}");
+}
+
 /// A change can't decide by which rules it is checked.
 #[test]
 fn a_change_cant_take_the_rules_away() {

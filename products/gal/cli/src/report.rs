@@ -115,7 +115,8 @@ pub struct Report {
 }
 
 /// The programs that start an agent, for the agents whose name on a computer is certain.
-const PROGRAMS: [(&str, &str); 8] = [
+const PROGRAMS: [(&str, &str); 9] = [
+    ("agy", "antigravity-cli"),
     ("claude", CLAUDE),
     ("codex", CODEX),
     ("copilot", "github-copilot"),
@@ -423,6 +424,18 @@ fn from_the_top(folder: &Folder, path: &str) -> Cell {
 const TRIED: [(&str, &str, Answer); 4] =
     [(CODEX, ".codex/skills/", Answer::Yes), (CODEX, "GEMINI.md", Answer::No), (CODEX, "CLAUDE.local.md", Answer::No), (CLAUDE, OVERRIDE, Answer::No)];
 
+/// Antigravity CLI gives its model a file of .agents/rules at the start only as its first lines say, as we saw when we started 1.6.4.
+fn antigravity_rule(folder: &Folder, path: &str, inside: &str) -> Cell {
+    let text = folder.text(path).unwrap_or_default();
+    let head = text.trim_start_matches('\u{feff}').strip_prefix("---").and_then(|t| t.split_once("\n---")).map_or("", |(head, _)| head);
+    let trigger = head.lines().find_map(|l| l.strip_prefix("trigger:")).map(|v| v.trim().trim_matches(['"', '\'']));
+    match trigger {
+        Some("always_on") if !inside.contains('/') => cell(Answer::Yes, None),
+        Some("model_decision") if !inside.contains('/') => cell(Answer::Partly, "its model gets only the description, and decides whether to open the file".to_string()),
+        _ => cell(Answer::No, "it takes only a file right there with trigger: always_on in its first lines".to_string()),
+    }
+}
+
 /// These read CLAUDE.md only in a folder without an AGENTS.md.
 const FALLBACK: [&str; 5] = ["amp", "zed", "opencode", "muse-code", "pi"];
 
@@ -448,6 +461,9 @@ fn arrives(folder: &Folder, agent: &str, found: &portable::Found, path: &str) ->
     }
     if let Some((.., answer)) = TRIED.iter().find(|(who, family, _)| agent == *who && found.family == *family) {
         return cell(*answer, None);
+    }
+    if let Some(inside) = path.strip_prefix(".agents/rules/").filter(|_| agent == "antigravity-cli") {
+        return antigravity_rule(folder, path, inside);
     }
     if agent == GEMINI && name == "AGENTS.md" && gemini_names(folder, name) {
         return cell(Answer::Yes, None);
@@ -821,26 +837,37 @@ fn only_names(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, R
 
 const APPLY: &str = "gal apply";
 
-/// Codex keeps its tool servers in its settings, and `gal apply` writes them there.
+/// Only Claude Code reads .mcp.json itself. For the others that gal can write, what counts is what stands in their own settings.
 fn servers(folder: &Folder, agents: &[Agent], rows: &mut [(portable::Found, Row)], fixes: &mut Vec<Fix>) {
-    let row = rows.iter_mut().find(|(f, _)| f.files.iter().any(|p| p == servers::FILE)).and_then(|(_, row)| row.agents.get_mut(CODEX));
-    let all = servers::of(&folder.root, agent::Agent::Codex).unwrap_or_default();
-    let Some(row) = row.filter(|_| !all.is_empty()) else { return };
-    let settings = folder.settings().and_then(|t| t.parse::<toml::Table>().ok()).unwrap_or_default();
-    let gone: Vec<_> = all.iter().filter(|(name, _)| settings.get("mcp_servers").and_then(|s| s.get(name)).is_none()).collect();
-    *row = match gone.len() {
-        0 => cell(Answer::Yes, String::new()),
-        n if n == all.len() => cell(Answer::No, format!("its servers aren't in {SETTINGS}")),
-        n => cell(Answer::Partly, format!("{n} of its {} aren't in {SETTINGS}", apply::count(all.len(), "server"))),
-    };
-    if !agents.iter().any(|a| a.id == CODEX) {
-        return;
+    let Some((_, row)) = rows.iter_mut().find(|(f, _)| f.files.iter().any(|p| p == servers::FILE)) else { return };
+    let mut without = Vec::new();
+    for one in agent::Agent::ALL.into_iter().filter(|a| *a != agent::Agent::Claude) {
+        let all = servers::of(folder.root, one).unwrap_or_default();
+        let Some(found) = row.agents.get_mut(one.id()).filter(|_| !all.is_empty()) else { continue };
+        let file = one.files().0;
+        let text = fs::read_to_string(folder.root.join(file)).unwrap_or_default();
+        let theirs: Value = if one == agent::Agent::Codex {
+            text.parse::<toml::Table>().ok().and_then(|t| serde_json::to_value(t).ok()).unwrap_or_default()
+        } else {
+            serde_json::from_str(&text).unwrap_or_default()
+        };
+        let gone: Vec<_> = all.iter().filter(|(name, _)| theirs[one.servers_key()][name].is_null()).collect();
+        *found = match gone.len() {
+            0 => cell(Answer::Yes, String::new()),
+            n if n == all.len() => cell(Answer::No, format!("its servers aren't in {file}")),
+            n => cell(Answer::Partly, format!("{n} of its {} aren't in {file}", apply::count(all.len(), "server"))),
+        };
+        let Some(agent) = agents.iter().find(|a| a.id == one.id()) else { continue };
+        if gone.iter().any(|(_, s)| s.is_ok()) {
+            without.push(agent.name.as_str());
+        }
+        for (name, why) in gone.iter().filter_map(|(name, s)| Some((name, s.as_ref().err()?))) {
+            fixes.push(say(format!("{} can't get the tool server {name}.", agent.name), format!("{}{}.", why[..1].to_uppercase(), &why[1..])));
+        }
     }
-    if gone.iter().any(|(_, s)| s.is_ok()) {
-        fixes.push(run(format!("Codex doesn't get the tool servers in {}.", servers::FILE), APPLY.into()));
-    }
-    for (name, why) in gone.iter().filter_map(|(name, s)| Some((name, s.as_ref().err()?))) {
-        fixes.push(say(format!("Codex can't get the tool server {name}."), format!("{}{}.", why[..1].to_uppercase(), &why[1..])));
+    if !without.is_empty() {
+        let get = if without.len() == 1 { "doesn't" } else { "don't" };
+        fixes.push(run(format!("{} {get} get the tool servers in {}.", and(&without), servers::FILE), APPLY.into()));
     }
 }
 

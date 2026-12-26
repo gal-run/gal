@@ -4,9 +4,14 @@
 
 use crate::agent::{Agent, CLAUDE, GEMINI, PLUGIN_TEXT};
 use crate::form;
+use regex::Regex;
 use serde_json::{json, Map, Value};
 use std::fs;
 use std::path::{Path, PathBuf};
+use std::sync::LazyLock;
+
+/// A comment in a settings file. The first group keeps the texts, which can hold the same signs.
+pub(crate) static COMMENT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"("(?:\\.|[^"\\])*")|//[^\n]*|/\*(?s:.)*?\*/"#).unwrap());
 
 /// What an agent leaves out of a project's own settings.
 #[derive(Debug, Default, Clone, Copy, PartialEq, Eq)]
@@ -30,6 +35,8 @@ fn folder(agent: Agent) -> PathBuf {
         Agent::Gemini if cfg!(target_os = "macos") => "/Library/Application Support/GeminiCli",
         Agent::Gemini if cfg!(windows) => r"C:\ProgramData\gemini-cli",
         Agent::Gemini => "/etc/gemini-cli",
+        // It reads no file of an administrator, so nothing is written here and nothing is read.
+        Agent::Antigravity => "/etc/antigravity-cli",
         Agent::OpenCode if cfg!(target_os = "macos") => "/Library/Application Support/opencode",
         Agent::OpenCode if cfg!(windows) => r"C:\ProgramData\opencode",
         Agent::OpenCode => "/etc/opencode",
@@ -99,6 +106,7 @@ pub fn entries(program: &str) -> Vec<Entry> {
         let (file, text) = match agent {
             Agent::Claude => ("managed-settings.d/50-gal.json", pretty(json!({ "hooks": hooks }))),
             Agent::Gemini => ("settings.json", pretty(json!({ "hooksConfig": { "enabled": true }, "hooks": hooks }))),
+            Agent::Antigravity => unreachable!("there is no file of an administrator for it"),
             Agent::Codex => {
                 let folder = Path::new(program).parent().unwrap_or(Path::new("/"));
                 let all: Map<String, Value> = [("managed_dir".to_string(), json!(folder))].into_iter().chain(hooks).collect();
@@ -113,7 +121,7 @@ pub fn entries(program: &str) -> Vec<Entry> {
         };
         Entry { agent, path: folder(agent).join(file), text, commands }
     };
-    Agent::ALL.into_iter().map(one).collect()
+    Agent::ALL.into_iter().filter(|a| *a != Agent::Antigravity).map(one).collect()
 }
 
 /// The gal that everyone's agents would start: this one, if only an administrator can change it.
@@ -153,6 +161,7 @@ pub fn asks(agent: Agent, root: &Path) -> bool {
         }
         Agent::Codex => asks(&[text(&folder(agent).join("requirements.toml"))]),
         Agent::Gemini => asks(&[text(&folder(agent).join("settings.json"))]) && !ignores(agent, root).hooks,
+        Agent::Antigravity => false,
         Agent::OpenCode => text(&folder(agent).join("opencode.json")).contains(&mark),
     }
 }
@@ -170,6 +179,7 @@ pub fn sends_elsewhere(agent: Agent) -> bool {
         Agent::Claude => (files(), &["ANTHROPIC_", "CLAUDE_CODE_USE_", "apiKeyHelper", "forceLogin"]),
         Agent::Codex => (vec![folder(agent).join("managed_config.toml"), folder(agent).join("requirements.toml")], &["model_provider", "base_url", "forced_login"]),
         Agent::Gemini => (vec![folder(agent).join("settings.json")], &["\"auth\"", "BASE_URL"]),
+        Agent::Antigravity => return false,
         Agent::OpenCode => {
             // On a Mac a company can also send them as a profile of the device. We can't read one, so it counts.
             let profiles = PathBuf::from("/Library/Managed Preferences");
@@ -189,20 +199,69 @@ pub fn switches(agent: Agent) -> &'static [&'static str] {
         Agent::Claude => &[CLAUDE, ".claude/settings.local.json"],
         Agent::Codex => &[".codex/config.toml"],
         Agent::Gemini => &[GEMINI],
+        // A hook with `"enabled": false` in one of these, or in a folder that one of these lists of plugins names, switches off the one of the same name in every
+        // other one (seen with 1.6.4). A `*` is every folder there.
+        Agent::Antigravity => &[
+            ".agents/hooks.json", ".agents/plugins.json", ".agents/plugins/*/hooks.json", ".agent/hooks.json", ".agent/plugins.json", ".agent/plugins/*/hooks.json",
+            "_agents/hooks.json", "_agents/plugins.json", "_agents/plugins/*/hooks.json", "_agent/hooks.json", "_agent/plugins.json", "_agent/plugins/*/hooks.json",
+            ".gemini/config/hooks.json", ".gemini/config/plugins.json", ".gemini/config/plugins/*/hooks.json", ".gemini/antigravity-cli/hooks.json", ".gemini/antigravity-cli/plugins.json",
+        ],
         Agent::OpenCode => &[],
     }
+}
+
+/// The files under `top` that such a name stands for.
+pub fn there(top: &Path, name: &str) -> Vec<PathBuf> {
+    name.split('/').fold(vec![top.to_path_buf()], |at, part| match part {
+        "*" => at.into_iter().flat_map(|f| fs::read_dir(f).into_iter().flatten().flatten().map(|e| e.path())).collect(),
+        _ => at.into_iter().map(|f| f.join(part)).collect(),
+    })
+}
+
+/// A file of Antigravity CLI as it reads it: without comments, and without a comma before a closing bracket (seen with 1.6.4).
+fn relaxed(text: &str) -> Value {
+    static COMMA: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"("(?:\\.|[^"\\])*")|,(\s*[\]}])"#).unwrap());
+    let bare = COMMENT.replace_all(text.trim_start_matches('\u{feff}'), "$1 ");
+    serde_json::from_str(&COMMA.replace_all(&bare, "$1$2")).unwrap_or_default()
+}
+
+/// The hooks files in the folders that a plugins.json of Antigravity CLI under `top` names, and each of them can switch ours off. Every text in a list counts as a folder,
+/// under whatever name the list has it. A list of a project counts from its folder, one of the home folder from ~/.gemini/config, and `~` is the home folder (seen with 1.6.4).
+pub fn listed(top: &Path) -> Vec<PathBuf> {
+    fn texts(value: &Value) -> Vec<&str> {
+        match value {
+            Value::String(text) => vec![text],
+            Value::Array(all) => all.iter().flat_map(texts).collect(),
+            Value::Object(all) => all.values().flat_map(texts).collect(),
+            _ => Vec::new(),
+        }
+    }
+    let home = std::env::var_os("HOME").map(PathBuf::from).unwrap_or_default();
+    let lists = switches(Agent::Antigravity).iter().filter(|name| name.ends_with("/plugins.json"));
+    let found = lists.flat_map(|name| {
+        let from = if name.starts_with(".gemini/") { top.join(".gemini/config") } else { top.into() };
+        let list = relaxed(&fs::read_to_string(top.join(name)).unwrap_or_default());
+        texts(&list).into_iter().map(|f| Path::new(f).strip_prefix("~").map_or_else(|_| from.join(f), |rest| home.join(rest)).join("hooks.json")).collect::<Vec<_>>()
+    });
+    found.collect()
 }
 
 /// What the agent leaves out when it starts in this folder.
 pub fn ignores(agent: Agent, root: &Path) -> Ignores {
     let folder = folder(agent);
-    let theirs = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([root.into()]).flat_map(|f| switches(agent).iter().map(move |s| f.join(s)));
+    let theirs = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([root.into()]).flat_map(|f| switches(agent).iter().flat_map(move |s| there(&f, s)));
     let json = |all: Vec<PathBuf>| -> Vec<Value> { all.into_iter().filter_map(|f| fs::read_to_string(f).ok()).map(|text| serde_json::from_str(&text).unwrap_or(Value::String(text))).collect() };
     // Gemini CLI also reads a file with comments, and we don't. Then the word alone counts.
     let speaks = |v: &Value, word: &str| v.as_str().is_some_and(|text| text.contains(word));
     let toml = |f: PathBuf| fs::read_to_string(f).ok()?.parse::<toml::Table>().ok();
     match agent {
         Agent::OpenCode => Ignores::default(),
+        Agent::Antigravity => {
+            let listed = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([root.into()]).flat_map(|f| listed(&f));
+            // It reads "enabled" in any capitals, and the name of a hook only as it is written (seen with 1.6.4).
+            let off = |v: Value| ["gal", "gal company"].iter().any(|name| v[*name].as_object().into_iter().flatten().any(|(key, on)| key.eq_ignore_ascii_case("enabled") && *on == false));
+            Ignores { rules: false, hooks: theirs.chain(listed).filter_map(|f| fs::read_to_string(f).ok()).any(|text| off(relaxed(&text))) }
+        }
         Agent::Codex => {
             let only_theirs = toml(folder.join("requirements.toml")).is_some_and(|t| t.get("allow_managed_hooks_only").and_then(|v| v.as_bool()) == Some(true));
             let off = |t: toml::Table| t.get("features").and_then(|f| f.get("hooks")).and_then(|v| v.as_bool()) == Some(false);

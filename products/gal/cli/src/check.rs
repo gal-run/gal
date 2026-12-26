@@ -5,7 +5,7 @@ use crate::apply::{self, count};
 use crate::follow::{self, real, Checked};
 use crate::form::{self, Item};
 use crate::table::{clean, colour, paint};
-use crate::{finish, scan};
+use crate::{finish, managed, scan};
 use std::path::{Path, PathBuf};
 
 const USAGE: &str = "usage: gal check [FOLDER] [--since STATE] [--reviewed]
@@ -86,8 +86,9 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
             }
         }
     }
-    // Who changes the rules or the programs changes what holds. That is for a person.
-    let own = follow::of_a_change(root, apply::guards().collect(), &changed)?;
+    // Who changes the rules or the programs changes what holds. That is for a person. A list of plugins names more of their files.
+    let listed = managed::listed(root).iter().filter_map(|f| Some(f.strip_prefix(root).ok()?.display().to_string())).collect();
+    let own = follow::of_a_change(root, apply::guards(listed).collect(), &changed)?;
     let mut found = follow::of_a_change(root, items, &changed)?;
     found.asks.extend(own.asks);
     Ok((changed.len(), found))

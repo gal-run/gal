@@ -4,6 +4,7 @@
 use crate::form::{Decision, Event, FINISH, PROMPT};
 use crate::managed;
 use serde_json::{json, Map, Value};
+use std::collections::BTreeSet;
 use std::path::Path;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
@@ -11,12 +12,18 @@ pub enum Agent {
     Claude,
     Codex,
     Gemini,
+    Antigravity,
     OpenCode,
 }
 
 pub const CLAUDE: &str = ".claude/settings.json";
 pub const CODEX: &str = ".codex/config.toml";
 pub const GEMINI: &str = ".gemini/settings.json";
+/// Antigravity CLI keeps the programs that it starts in the first file, and its tool servers in the second one.
+pub const ANTIGRAVITY: &str = ".agents/hooks.json";
+pub const ANTIGRAVITY_SERVERS: &str = ".agents/mcp_config.json";
+/// What it reads for all of a person's projects.
+const ANTIGRAVITY_AT_HOME: (&str, &str) = (".gemini/config/mcp_config.json", ".gemini/config/hooks.json");
 pub const OPENCODE: &str = ".opencode/opencode.json";
 /// OpenCode starts no programs, but it loads what lies here. This part asks `gal follow`.
 pub const PLUGIN: &str = ".opencode/plugins/gal.js";
@@ -28,7 +35,11 @@ pub fn is_ours(command: &str) -> bool {
     let path = Path::new(program.strip_prefix('\'').and_then(|p| p.strip_suffix('\'')).unwrap_or(program));
     // Another program can have this name too.
     let is_gal = program == "gal" || path.file_stem().is_some_and(|n| n == "gal") && (std::env::current_exe().is_ok_and(|p| p == path) || managed::is_safe(path));
-    let ours = |a: &Agent| ["", " company"].map(|whose| a.starts("", whose)).into_iter().chain(a.asks_along().map(|group| group["hooks"][0].clone()));
+    let moments = |a: Agent| a.moments().iter().copied().chain(a.end()).chain([""]);
+    let ours = |a: &Agent| {
+        let a = *a;
+        ["", " company"].into_iter().flat_map(move |whose| moments(a).map(move |moment| a.starts(moment, whose))).chain(a.asks_along().map(|group| group["hooks"][0].clone()))
+    };
     is_gal && Agent::ALL.iter().flat_map(ours).any(|one| one["command"].as_str().and_then(|c| c.strip_prefix("gal follow ")) == Some(rest))
 }
 
@@ -50,6 +61,28 @@ const GEMINI_TOOLS: [(&str, &str); 13] = [
     ("google_web_search", "WebSearch"),
     ("activate_skill", "Skill"),
     ("invoke_agent", "Agent"),
+];
+
+/// The same for Antigravity CLI, and what it calls the parts of an action.
+const ANTIGRAVITY_TOOLS: [(&str, &str); 7] = [
+    ("run_command", "Bash"),
+    ("read_file", "Read"),
+    ("write_file", "Write"),
+    ("edit_file", "Edit"),
+    ("search_web", "WebSearch"),
+    ("read_url_content", "WebFetch"),
+    ("invoke_subagent", "Agent"),
+];
+const ANTIGRAVITY_PARTS: [(&str, &str); 9] = [
+    ("CommandLine", "command"),
+    ("Path", "file_path"),
+    ("Content", "content"),
+    ("Target", "old_string"),
+    ("Replacement", "new_string"),
+    ("Edits", "edits"),
+    ("Url", "url"),
+    ("Prompt", "prompt"),
+    ("TypeName", "subagent_type"),
 ];
 
 /// The same for OpenCode, and what it calls the parts of an action.
@@ -93,7 +126,7 @@ pub struct Reply {
 }
 
 impl Agent {
-    pub const ALL: [Agent; 4] = [Agent::Claude, Agent::Codex, Agent::Gemini, Agent::OpenCode];
+    pub const ALL: [Agent; 5] = [Agent::Claude, Agent::Codex, Agent::Gemini, Agent::Antigravity, Agent::OpenCode];
 
     pub fn read(word: &str) -> Option<Self> {
         Self::ALL.into_iter().find(|a| word == a.word() || word == a.id())
@@ -104,6 +137,7 @@ impl Agent {
             Agent::Claude => "claude-code",
             Agent::Codex => "openai-codex",
             Agent::Gemini => "gemini-cli",
+            Agent::Antigravity => "antigravity-cli",
             Agent::OpenCode => "opencode",
         }
     }
@@ -113,6 +147,8 @@ impl Agent {
             Agent::Claude => "claude",
             Agent::Codex => "codex",
             Agent::Gemini => "gemini",
+            // The name of its program, as for the others.
+            Agent::Antigravity => "agy",
             Agent::OpenCode => "opencode",
         }
     }
@@ -122,6 +158,7 @@ impl Agent {
             Agent::Claude => "Claude Code",
             Agent::Codex => "Codex",
             Agent::Gemini => "Gemini CLI",
+            Agent::Antigravity => "Antigravity CLI",
             Agent::OpenCode => "OpenCode",
         }
     }
@@ -132,8 +169,24 @@ impl Agent {
             Agent::Claude => (CLAUDE, CLAUDE),
             Agent::Codex => (CODEX, ".codex/hooks.json"),
             Agent::Gemini => (GEMINI, GEMINI),
+            Agent::Antigravity => (ANTIGRAVITY_SERVERS, ANTIGRAVITY),
             Agent::OpenCode => (OPENCODE, OPENCODE),
         }
+    }
+
+    /// What its settings call the list of tool servers. Claude Code reads `.mcp.json` itself.
+    pub fn servers_key(self) -> &'static str {
+        match self {
+            Agent::Claude => "",
+            Agent::Codex => "mcp_servers",
+            Agent::Gemini | Agent::Antigravity => "mcpServers",
+            Agent::OpenCode => "mcp",
+        }
+    }
+
+    /// The same files in the home folder, for all of a person's projects.
+    pub fn files_at_home(self) -> (&'static str, &'static str) {
+        if self == Agent::Antigravity { ANTIGRAVITY_AT_HOME } else { self.files() }
     }
 
     /// The actions of the agent that can be seen, in the words of the format. Tools of a server are called by their own name.
@@ -144,12 +197,17 @@ impl Agent {
         if effect == PROMPT {
             return self.asked().is_some();
         }
-        let own: &[&str] = if self == Agent::Codex { &["read", "write", "run", "connect"] } else { &["read", "write", "run", "search", "connect", "load", "websearch", "agent"] };
+        let own: &[&str] = match self {
+            Agent::Codex => &["read", "write", "run", "connect"],
+            // It searches with commands, and it names no tool that loads a skill.
+            Agent::Antigravity => &["read", "write", "run", "connect", "websearch", "agent"],
+            _ => &["read", "write", "run", "search", "connect", "load", "websearch", "agent"],
+        };
         own.contains(&effect) || effect.starts_with("mcp__")
     }
 
-    /// Can a program that it starts make it ask a person? Gemini CLI can, but in `gemini -p` nobody is there, and then it waits for ever. It doesn't say which of
-    /// the two it is, so it isn't asked.
+    /// Can a program that it starts make it ask a person? Gemini CLI can, but in `gemini -p` nobody is there, and then it waits for ever. Antigravity CLI can, but
+    /// when it was told to ask nothing, it goes on. Neither says which of the two it is, so it isn't asked.
     pub fn asks(self) -> bool {
         self == Agent::Claude
     }
@@ -176,6 +234,8 @@ impl Agent {
         match self {
             Agent::Claude => claude,
             Agent::Codex => !claude && !gemini,
+            // It runs other makers' models too.
+            Agent::Antigravity => gemini || claude,
             Agent::Gemini => gemini,
             // The maker comes first there: `anthropic/claude-opus-5-6`.
             Agent::OpenCode => name.contains('/'),
@@ -188,6 +248,8 @@ impl Agent {
             Agent::Claude => &["SessionStart", "PreToolUse", "PostToolUse", "PostToolUseFailure"],
             Agent::Codex => &["SessionStart", "PreToolUse", "PostToolUse"],
             Agent::Gemini => &["SessionStart", "BeforeTool", "AfterTool"],
+            // It takes a text only at its start and before the model is asked, so gal keeps the one that follows an action until then.
+            Agent::Antigravity => &["SessionStart", "PreToolUse", "PostToolUse", "PreInvocation"],
             Agent::OpenCode => &[],
         }
     }
@@ -197,6 +259,7 @@ impl Agent {
         match self {
             Agent::Claude | Agent::Codex => Some("UserPromptSubmit"),
             Agent::Gemini => Some("BeforeAgent"),
+            Agent::Antigravity => Some("PreInvocation"),
             Agent::OpenCode => None,
         }
     }
@@ -204,7 +267,7 @@ impl Agent {
     /// The moment at which it says that it is done, and lets a program refuse that.
     pub fn end(self) -> Option<&'static str> {
         match self {
-            Agent::Claude | Agent::Codex => Some("Stop"),
+            Agent::Claude | Agent::Codex | Agent::Antigravity => Some("Stop"),
             Agent::Gemini => Some("AfterAgent"),
             Agent::OpenCode => None,
         }
@@ -212,11 +275,24 @@ impl Agent {
 
     /// How it starts `gal follow` where gal only says why: without gal the agent's own settings count alone, and nobody is stopped.
     pub fn tells(self) -> Value {
-        json!({ "type": "command", "command": format!("gal follow {} || true", self.word()) })
+        let without = if self == Agent::Antigravity { "echo '{}'" } else { "true" };
+        json!({ "type": "command", "command": format!("gal follow {} || {without}", self.word()) })
     }
 
     /// How it starts `gal follow` at such a moment, for the rules of the project or those of a company. Exit code 2 refuses the action, also when gal isn't installed.
     pub fn starts(self, moment: &str, whose: &str) -> Value {
+        if self == Agent::Antigravity {
+            // It goes on unless a program says no in words, also when the program fails or comes too late. So it waits longer than gal does, which refuses before.
+            let without = match moment {
+                "PreToolUse" => r#"{"decision":"deny","reason":"gal gave no answer, so this is refused."}"#,
+                "PreInvocation" => r#"{"terminationBehavior":"terminate"}"#,
+                "Stop" => r#"{"decision":"continue","reason":"gal gave no answer, so this can't be handed over."}"#,
+                _ => "{}",
+            };
+            let without = without.replace('\'', "'\\''");
+            let timeout = if moment == "Stop" { WAITS } else { 120 };
+            return json!({ "type": "command", "command": format!("gal follow agy{whose} || echo '{without}'"), "timeout": timeout });
+        }
         let mut one = json!({ "type": "command", "command": format!("gal follow {}{whose} || exit 2", self.word()) });
         match self {
             // This also refuses when no answer comes in time.
@@ -261,6 +337,7 @@ impl Agent {
                 call
             }
             Agent::Gemini => gemini(call),
+            Agent::Antigravity => antigravity(call),
             Agent::OpenCode => opencode(call),
         }
     }
@@ -270,15 +347,22 @@ impl Agent {
     pub fn means(self, tool: &str, effect: &str) -> bool {
         let plain = |name: &str| name.chars().map(|c| if c.is_ascii_alphanumeric() { c.to_ascii_lowercase() } else { '_' }).collect::<String>();
         let Some(name) = effect.strip_prefix("mcp__") else { return false };
-        let (begin, between) = match self {
-            Agent::OpenCode => (name.replacen("__", "_", 1), if name.contains("__") { None } else { Some("_") }),
-            _ => (effect.into(), Some("__")),
+        // A tool that Antigravity CLI shows its model by itself has one line between the names, and `mcp_` before them.
+        let eager = tool.strip_prefix("mcp_").filter(|t| self == Agent::Antigravity && !t.starts_with('_'));
+        let tool = eager.unwrap_or(tool);
+        let (begin, between) = if self == Agent::OpenCode || eager.is_some() {
+            (name.replacen("__", "_", 1), if name.contains("__") { None } else { Some("_") })
+        } else {
+            (effect.into(), Some("__"))
         };
         plain(tool).strip_prefix(&plain(&begin)).is_some_and(|more| more.is_empty() || between.is_some_and(|b| more.starts_with(b)))
     }
 
     /// The answer in its own words. `moment` is what it called this moment, and `tool` is ours for what it does.
     pub fn told(self, moment: &str, tool: &str, reply: Reply) -> Value {
+        if self == Agent::Antigravity {
+            return told_antigravity(moment, reply);
+        }
         let mut out = Map::from_iter([("hookEventName".to_string(), json!(moment))]);
         let mut whole = Map::new();
         if self.end() == Some(moment) {
@@ -312,6 +396,143 @@ impl Agent {
         whole.insert("hookSpecificOutput".into(), out.into());
         whole.into()
     }
+}
+
+/// The answer of `gal follow` in the words of Antigravity CLI. What it can't take at this moment is left out, and `gal follow` keeps it for the next one.
+fn told_antigravity(moment: &str, reply: Reply) -> Value {
+    let refused = reply.decision.map(|(_, why)| why);
+    match moment {
+        "Stop" => refused.map_or(json!({}), |why| json!({ "decision": "continue", "reason": why })),
+        "PreToolUse" => match (refused, reply.input) {
+            (Some(why), _) => json!({ "decision": "deny", "reason": why }),
+            (None, Some(input)) => json!({ "overwrite": renamed(&input, false) }),
+            (None, None) => json!({}),
+        },
+        "SessionStart" | "PreInvocation" => reply.text.map_or(json!({}), |text| json!({ "injectSteps": [{ "systemMessage": { "systemMessage": text } }] })),
+        _ => json!({}),
+    }
+}
+
+/// The parts of an action from the words of Antigravity CLI into ours (`from_theirs`), or back. A part that both call the same stays.
+fn renamed(input: &Value, from_theirs: bool) -> Value {
+    match input {
+        Value::Object(parts) => parts.iter().map(|(name, value)| {
+            let other = ANTIGRAVITY_PARTS.iter().find_map(|(t, ours)| if from_theirs { (name == t).then_some(ours) } else { (name == ours).then_some(t) });
+            (other.map_or(name.clone(), |o| o.to_string()), renamed(value, from_theirs))
+        }).collect::<Map<_, _>>().into(),
+        Value::Array(all) => all.iter().map(|v| renamed(v, from_theirs)).collect(),
+        other => other.clone(),
+    }
+}
+
+/// A name as a program takes it that doesn't care about capitals, as Go does when it reads JSON.
+fn plain(name: &str) -> String {
+    name.to_uppercase().to_lowercase()
+}
+
+/// Could Antigravity CLI read a part of this call otherwise than gal does? One of its names in other capitals can do that, and a second name for one part, as
+/// `command` beside `CommandLine`.
+fn unclear(input: &Value) -> bool {
+    match input {
+        Value::Object(parts) => {
+            let mut seen = BTreeSet::new();
+            parts.iter().any(|(name, value)| {
+                let part = ANTIGRAVITY_PARTS.iter().find(|(theirs, ours)| plain(name) == plain(theirs) || name == ours);
+                let otherwise = part.is_some_and(|(theirs, ours)| name != theirs && name != ours);
+                otherwise || !seen.insert(part.map_or_else(|| plain(name), |(theirs, _)| plain(theirs))) || unclear(value)
+            })
+        }
+        Value::Array(all) => all.iter().any(unclear),
+        _ => false,
+    }
+}
+
+/// The command that a workflow of Antigravity CLI comes to: a Python script, given as text or as a file.
+fn workflow(args: &Value) -> String {
+    let quoted = |part: &str| format!("'{}'", part.replace('\'', "'\\''"));
+    let script = args["Script"].as_str().map(|s| format!("python3 -c {}", quoted(s)));
+    let file = args["ScriptPath"].as_str().map(|p| format!("python3 {}", quoted(p)));
+    [script, file].into_iter().flatten().collect::<Vec<_>>().join("\n")
+}
+
+/// The last thing that the model said in the session, and whether it has answered the last request.
+fn transcript(call: &Value) -> (Option<String>, bool) {
+    let text = call["transcriptPath"].as_str().and_then(|p| std::fs::read_to_string(p).ok()).unwrap_or_default();
+    let (mut said, mut answered) = (None, false);
+    for step in text.lines().filter_map(|l| serde_json::from_str::<Value>(l).ok()) {
+        match step["type"].as_str() {
+            Some("USER_INPUT") if step["source"] == "USER_EXPLICIT" => answered = false,
+            Some("PLANNER_RESPONSE") => {
+                answered = true;
+                said = step["content"].as_str().filter(|c| !c.is_empty()).map(String::from).or(said);
+            }
+            _ => {}
+        }
+    }
+    (said, answered)
+}
+
+fn antigravity(mut call: Value) -> Value {
+    let (own, root) = (call["conversationId"].clone(), call["rootConversationId"].clone());
+    let helper = root.is_string() && root != own;
+    call["session_id"] = if root.is_string() { root } else { own.clone() };
+    if helper {
+        call["agent_id"] = own;
+    }
+    let moment = match call["hookEventName"].as_str().unwrap_or_default() {
+        // Also a helper that ends wakes the agent, and then the model has answered the person's request already.
+        "PreInvocation" if !helper && call["invocationNum"] == 0 && !transcript(&call).1 => {
+            call["prompt"] = call["lastUserInput"].clone();
+            "UserPromptSubmit"
+        }
+        // The end of a helper, and one while helpers still work, is not yet the end of the work.
+        "Stop" if helper || call["fullyIdle"] == false => "SubagentStop",
+        "Stop" => {
+            call["last_assistant_message"] = json!(transcript(&call).0);
+            "Stop"
+        }
+        other => other,
+    }
+    .to_string();
+    call["hook_event_name"] = json!(moment);
+    let Some(name) = call["toolCall"]["name"].as_str().map(String::from) else { return call };
+    let args = call["toolCall"]["args"].clone();
+    let ours = ANTIGRAVITY_TOOLS.iter().find(|(theirs, _)| *theirs == name);
+    // Of these tools only some parts count, and each has to be written as the tool has it. What else a tool of a server gets is the server's business.
+    let exact: &[&str] = match name.as_str() {
+        "call_mcp_tool" => &["ServerName", "ToolName", "Arguments"],
+        "manage_task" => &["Action", "Input"],
+        "run_workflow" => &["Script", "ScriptPath", "Cwd"],
+        "swarm" => &["action"],
+        _ => &[],
+    };
+    let otherwise = |key: &String| exact.iter().any(|n| key != n && plain(key) == plain(n));
+    let wrapped_badly = name == "call_mcp_tool" && !(args["ServerName"].is_string() && args["ToolName"].is_string());
+    call["unclear"] = json!(args.as_object().is_some_and(|a| a.keys().any(otherwise)) || wrapped_badly || ours.is_some() && unclear(&args));
+    if let Some(folder) = args["Cwd"].as_str().filter(|_| name == "run_workflow") {
+        let cwd = call["cwd"].as_str().map(|c| Path::new(c).join(folder));
+        call["project"] = call["cwd"].clone();
+        call["cwd"] = json!(cwd);
+    }
+    let is = |part: &str, word: &str| args[part].as_str().is_some_and(|a| a.eq_ignore_ascii_case(word));
+    let (tool, input) = match (name.as_str(), args["ServerName"].as_str(), args["ToolName"].as_str(), ours) {
+        ("call_mcp_tool", Some(server), Some(tool), _) => (format!("mcp__{server}__{tool}"), args["Arguments"].clone()),
+        // It runs things in two more ways, and there no other command can take their place: a workflow is a Python script, and what is typed into a command that
+        // still runs can run there. Its swarm starts helpers too.
+        ("run_workflow", ..) => ("RunAsIs".into(), json!({ "command": workflow(&args) })),
+        ("manage_task", ..) if is("Action", "send_input") => ("RunAsIs".into(), json!({ "command": args["Input"] })),
+        ("swarm", ..) if is("action", "add") => ("Agent".into(), args.clone()),
+        (.., Some((_, ours))) => (ours.to_string(), renamed(&args, true)),
+        // A tool that gal doesn't name keeps its parts as they are.
+        _ => (name, args),
+    };
+    call["tool_name"] = json!(tool);
+    call["tool_input"] = input;
+    if moment == "PostToolUse" {
+        let parts = [call["result"].as_str(), call["error"].as_str()];
+        call["tool_response"] = json!(parts.into_iter().flatten().filter(|p| !p.is_empty()).collect::<Vec<_>>().join("\n"));
+    }
+    call
 }
 
 fn gemini(mut call: Value) -> Value {

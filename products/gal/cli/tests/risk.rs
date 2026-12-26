@@ -42,6 +42,7 @@ fn what_lets_an_agent_work_without_asking_is_named() {
         // Gemini CLI allows comments in its settings.
         (".gemini/settings.json", "{\n  // Our team's choice\n  \"url\": \"https://shop.example\", /* kept */\n  \"tools\": {\"allowed\": [\"run_shell_command\"]}\n}\n".into()),
         (".mcp.json", json!({"mcpServers": {"tracker": {"command": "tracker", "env": {"TRACKER_PASSWORD": DIGITS}}}}).to_string()),
+        (".agents/mcp_config.json", json!({"mcpServers": {"shop": {"serverUrl": "https://shop.example/mcp", "headers": {"X-Api-Token": DIGITS}}}}).to_string()),
         ("CLAUDE.md", format!("# Shop\n\nThe token is {token}.\n")),
         ("AGENTS.md", private),
     ]);
@@ -55,6 +56,7 @@ fn what_lets_an_agent_work_without_asking_is_named() {
         ".codex/config.toml switches Codex's sandbox off.",
         ".gemini/settings.json lets Gemini CLI run every command without asking.",
         ".mcp.json holds a key, in TRACKER_PASSWORD.",
+        ".agents/mcp_config.json holds a key, in X-Api-Token.",
         "CLAUDE.md holds a key, on line 3.",
         "AGENTS.md holds a key, on line 1.",
     ] {

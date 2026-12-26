@@ -4,7 +4,7 @@
 //! What each setting does is what the makers' documentation says, read on 26 December 2026. A setting that an agent ignores in a project's file, such as
 //! `bypassPermissions` for Claude Code, isn't named.
 
-use crate::{agent, report, servers};
+use crate::{agent, managed, report, servers};
 use regex::Regex;
 use serde_json::Value;
 use std::collections::BTreeSet;
@@ -30,7 +30,7 @@ type Risk = (String, &'static str);
 /// The risks in the files of a project. `paths` are the files that its agents read.
 pub(crate) fn found<'a>(paths: impl Iterator<Item = &'a str>, text: impl Fn(&str) -> Option<String>) -> Vec<Risk> {
     let mut out = settings(&text);
-    let paths: BTreeSet<&str> = paths.chain([agent::CLAUDE, LOCAL, agent::CODEX, agent::GEMINI, servers::FILE]).collect();
+    let paths: BTreeSet<&str> = paths.chain([agent::CLAUDE, LOCAL, agent::CODEX, agent::GEMINI, agent::ANTIGRAVITY_SERVERS, servers::FILE]).collect();
     for path in paths {
         let Some(text) = text(path) else { continue };
         let written = KEY.find_iter(&text).find(|key| !made_up(key.as_str())).map(|key| format!("on line {}", text[..key.start()].matches('\n').count() + 1));
@@ -43,11 +43,10 @@ pub(crate) fn found<'a>(paths: impl Iterator<Item = &'a str>, text: impl Fn(&str
 
 /// A settings file as its agent reads it.
 fn parsed(path: &str, text: &str) -> Option<Value> {
-    // Gemini CLI allows comments in its JSON.
-    static COMMENT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r#"("(?:\\.|[^"\\])*")|//[^\n]*|/\*(?s:.)*?\*/"#).unwrap());
     match path {
         agent::CODEX => report::codex(text),
-        agent::GEMINI => report::json(&COMMENT.replace_all(text, "$1")),
+        // Gemini CLI allows comments in its JSON.
+        agent::GEMINI => report::json(&managed::COMMENT.replace_all(text, "$1")),
         _ => report::json(text),
     }
     .ok()

@@ -6,6 +6,7 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 ### Added
 
+- **Your rules hold in Antigravity CLI.** Since 18 June 2026 Gemini CLI answers only company licences, and people with their own account use Antigravity CLI (`agy`), where no rule of yours held. `gal apply` now writes for it too, `gal join` brings your company's rules to it, `gal try` tries them with it, and `gal scan` says which files of `.agents/rules` reach its model ([what differs there](docs/apply.md#what-doesnt-arrive)).
 - **`gal export` gives a session to another agent in one file.** It writes this project's rules with what happened in the last session here, or in the one you name. As `.agents/rules.gal` elsewhere, the rules there know what was read, run and asked.
 - **A line can come with the request that it is about.** `just = { effect = "prompt", result = "(?i)release" }` gives the model its text before it answers a request about releases, and a control can hold from such a request on. Claude Code, Codex and Gemini CLI tell `gal` what you ask for; `gal` keeps the words only when a rule reads them ([how](docs/format.md#told-with-your-request)).
 - **What you refused becomes a rule.** `gal suggest --usual` now starts with the commands and tools that you said no to in Claude Code and Codex within the last 30 days, each as a rule that asks first: `git push origin main` becomes `ask run git push*`. It asks no model, and your rules file never holds the command itself ([how](docs/suggest.md#ready-rules)).
@@ -16,6 +17,8 @@ What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https:
 
 - **A company's rules also guard a settings file that is a link to somewhere else.** If such a link led outside your home folder and the project, an agent could change the file without the question that `gal join` promises.
 - **A rule holds also when a call says more than its tool takes.** `gal follow` checks every file, address and text of a call. It takes the folder and the file pattern of a search, and the command in OpenCode, only under the names that the tool has.
+- **In a try, Codex no longer goes out on the network.** At each start it looked up plugins at github.com and chatgpt.com, though `gal try` says that nothing leaves your computer. A try now switches Codex's plugins off.
+- **`gal scan` sees the tool servers that `gal apply` gave to Gemini CLI and OpenCode.** It said that they don't read `.mcp.json`, also after `gal apply` had written the servers into their settings.
 - **A company's settings file that names `gal` at only some moments no longer counts.** When `gal join --everyone` finds a file that an administrator wrote, it checks that the file runs `gal` at each moment, and says what to add if it doesn't.
 
 ## [0.6.0](https://github.com/gal-run/gal/releases/tag/v0.6.0) - 2026-12-26

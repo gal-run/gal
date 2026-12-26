@@ -57,7 +57,7 @@ const NEWER: &str = ".agents/everyone.gal";
 const NEWER_PIN: &str = ".agents/everyone.json";
 const OURS_IN_OPENCODE: &str = ".config/opencode/plugins/gal-company.js";
 /// Whoever changes these takes the rules off this computer.
-const OWN: [&str; 8] = [FILE, PIN, NEWER, NEWER_PIN, CLAUDE, ".codex/hooks.json", GEMINI, OURS_IN_OPENCODE];
+const OWN: [&str; 9] = [FILE, PIN, NEWER, NEWER_PIN, CLAUDE, ".codex/hooks.json", GEMINI, ".gemini/config/hooks.json", OURS_IN_OPENCODE];
 const HEAD: &str = "# gal set ";
 const SEAL: &str = "# signed ";
 /// No set of rules is as long as this.
@@ -316,7 +316,7 @@ fn fetch(from: &str, most: Duration) -> Result<String, String> {
 /// The files that carry these rules, and those in which somebody can switch off the programs of an agent: for the person, and for a project.
 pub fn own(home: &Path, projects: &[&Path]) -> BTreeSet<PathBuf> {
     let switches = || Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().copied());
-    let theirs = projects.iter().chain([&home]).flat_map(|f| switches().map(|path| f.join(path)));
+    let theirs = projects.iter().chain([&home]).flat_map(|f| switches().flat_map(|path| managed::there(f, path)).chain(managed::listed(f)));
     let everyone = Place::everyone();
     let entries = managed::entries("gal").into_iter().map(|e| e.path);
     OWN.iter().map(|path| home.join(path)).chain(theirs).chain([everyone.set, everyone.pin, managed::for_opencode()]).chain(entries).collect()
@@ -328,7 +328,8 @@ pub fn guards(files: BTreeSet<String>) -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
     // The links count too, and the switches of every other project.
     let links = OWN.iter().map(|path| format!("~/{path}"));
-    let others = Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().map(|path| format!("*/{path}")));
+    // Also here, where a folder that a `*` stands for isn't there yet.
+    let others = Agent::ALL.into_iter().flat_map(|a| managed::switches(a).iter().flat_map(|path| [path.to_string(), format!("*/{path}")]));
     let all: BTreeSet<String> = files.iter().flat_map(|path| [form::exactly(path), form::exactly(&path.to_lowercase())]).chain(links).chain(others).collect();
     let files = all.into_iter().map(|path| json!({ "effect": "write", "target": path }));
     files.chain([json!({ "effect": "run", "target": "*gal join *" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, from: None, until: None, r#ref: None })
@@ -508,6 +509,7 @@ fn join_for_everyone(from: &str, key: Option<String>) -> Result<String, String> 
     if on.contains(&Agent::Gemini) {
         out += "In Gemini CLI a person can still switch programs off. Your team's page shows it.\n";
     }
+    out += "Antigravity CLI reads no file of an administrator, so they don't hold in it.\n";
     if pin.from.is_none() {
         out += "They came from a file, so gal can't look for new ones. Run this again when there are some.\n";
     }
@@ -634,7 +636,12 @@ fn agents(home: &Path) -> Vec<Agent> {
 
 /// Where an agent keeps something in the home folder.
 pub fn folder(agent: Agent) -> &'static str {
-    if agent == Agent::OpenCode { ".config/opencode" } else { agent.files().1.split('/').next().unwrap_or_default() }
+    match agent {
+        Agent::OpenCode => ".config/opencode",
+        // `.agents` is also a folder for skills that many agents share.
+        Agent::Antigravity => ".gemini/antigravity-cli",
+        _ => agent.files().1.split('/').next().unwrap_or_default(),
+    }
 }
 
 /// A file of the home folder with its new text, or without one if it goes.

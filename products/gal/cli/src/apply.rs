@@ -4,7 +4,7 @@
 //! carried by `gal follow`. What neither can do is named, so that nobody believes it works. Nothing that a person wrote is changed: what is ours is in the
 //! record, and only that is replaced or taken out.
 
-use crate::agent::{Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
+use crate::agent::{ANTIGRAVITY_SERVERS, Agent, CLAUDE, CODEX, PLUGIN, PLUGIN_TEXT};
 use crate::follow::{is_a_name, real, PROGRAMS};
 use crate::form::{self, names_a_program, place, Decision, Item, FINISH, PROMPT};
 use crate::managed;
@@ -26,10 +26,10 @@ use toml_edit::{DocumentMut, Item as Toml};
 
 const USAGE: &str = "usage: gal apply [FOLDER] [--for AGENT] [--dry-run] [--import | --remove]
 
-Gives Claude Code, Codex, Gemini CLI and OpenCode what .agents/rules.gal says, each
-in its own files. Run it again after every change. What you wrote in those files yourself stays.
+Gives Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode what
+.agents/rules.gal says, each in its own files. Run it again after every change. What you wrote in those files yourself stays.
 
-  --for AGENT   claude, codex, gemini or opencode. Default: those that are set up here or installed
+  --for AGENT   claude, codex, gemini, agy or opencode. Default: those set up here or installed
   --dry-run     show what would arrive and which files would change, and write nothing
   --import      start the file with what .claude/settings.json refuses or asks about already
   --remove      take everything out again that gal wrote here. .agents/rules.gal stays";
@@ -41,12 +41,19 @@ const SKILLS: &str = ".agents/skills";
 /// Gemini CLI reads the texts that its settings name here, and only GEMINI.md when they name none.
 const GEMINI_TEXT: &str = ".gemini/gal.md";
 const NAMES: &str = "context.fileName";
+/// Antigravity CLI reads a file there with each request, when its first lines say so.
+const ANTIGRAVITY_TEXT: &str = ".agents/rules/gal.md";
 /// Claude Code looks for them here, so this becomes a link to the folder above.
 const LINK: &str = ".claude/skills";
 /// Without this, Codex tells its model the names of the skills and not what they are for (question 024).
 const DESCRIPTIONS: &str = "features.omit_skill_descriptions";
 /// The agent may change its own controls only when a person says yes. That it can't do so by itself is what question 019 asks for.
-pub const OWN: [&str; 8] = [form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".claude/settings.local.json", ".codex/**", ".gemini/**", ".opencode/**"];
+pub const OWN: [&str; 22] = [
+    form::FILE, ".agents/programs/**", RECORD, CLAUDE, ".claude/settings.local.json", ".codex/**", ".gemini/**", ".opencode/**", ANTIGRAVITY_SERVERS, ANTIGRAVITY_TEXT,
+    // Antigravity CLI starts programs from these, and each of them can switch ours off (seen with 1.6.4). A `*` here would also cover folders below.
+    ".agents/hooks.json", ".agents/plugins.json", ".agents/plugins/**", ".agent/hooks.json", ".agent/plugins.json", ".agent/plugins/**",
+    "_agents/hooks.json", "_agents/plugins.json", "_agents/plugins/**", "_agent/hooks.json", "_agent/plugins.json", "_agent/plugins/**",
+];
 
 /// How an item reaches an agent.
 #[derive(Debug, Clone, PartialEq)]
@@ -69,9 +76,11 @@ enum Way {
 
 /// Who can change these files can change every rule, and one command takes them all out. Codex's sandbox guards the files. Claude Code's own rules do it for its file
 /// tools, and `gal follow` for the rest.
-pub fn guards() -> impl Iterator<Item = Item> {
+pub fn guards(listed: Vec<String>) -> impl Iterator<Item = Item> {
     let map = |v: Value| v.as_object().cloned().unwrap_or_default();
-    let files = OWN.iter().map(|path| json!({ "effect": "write", "target": path.replace("/**", "/*") }));
+    // `listed` are the files that a list of plugins names. A folder can be called `[id]`, and `follow` asks about these files in small letters.
+    let listed = listed.into_iter().flat_map(|path| [form::exactly(&path), form::exactly(&path.to_lowercase())]);
+    let files = OWN.iter().map(|path| path.replace("/**", "/*")).chain(listed).map(|path| json!({ "effect": "write", "target": path }));
     files.chain([json!({ "effect": "run", "target": "*gal apply*--remove*" })]).map(move |on| Item { when: Map::new(), on: Some(map(on)), then: map(json!({ "decide": "ask" })), owner: None, from: None, until: None, r#ref: None })
 }
 
@@ -150,7 +159,7 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
     let plain = value.as_str().filter(|_| !names_a_program(value));
     let settings = agent.files().0;
     match word {
-        "say" if item.on.is_none() && always && agent == Agent::Claude => Ok((plain.map_or(Way::Follow, |t| Way::Text { paths: Vec::new(), text: t.into() }), None)),
+        "say" if item.on.is_none() && always && matches!(agent, Agent::Claude | Agent::Antigravity) => Ok((plain.map_or(Way::Follow, |t| Way::Text { paths: Vec::new(), text: t.into() }), None)),
         "say" if item.on.is_none() && always && agent == Agent::Gemini && !theirs.has(NAMES) => Ok((plain.map_or(Way::Follow, |t| Way::Text { paths: Vec::new(), text: t.into() }), None)),
         "say" if item.on.is_none() && always && agent == Agent::Codex && !theirs.has(DEVELOPER) => Ok((plain.map_or(Way::Follow, |t| Way::Setting(DEVELOPER, json!(t))), None)),
         "say" if item.on.is_none() && agent == Agent::Claude => {
@@ -170,6 +179,7 @@ fn way(root: &Path, item: &Item, agent: Agent, theirs: &Theirs) -> Found {
                 ("effort", _) => Err(format!("{} has no single setting for it", agent.name())),
                 ("model", _) if !fits => Err(format!("{} has no model with this name", agent.name())),
                 ("model", Agent::Gemini) => theirs_too("model.name"),
+                ("model", Agent::Antigravity) => Err(format!("{} takes a model only from your own settings", agent.name())),
                 ("model", _) => theirs_too("model"),
                 _ => Err(format!("gal doesn't know the setting {name}")),
             }
@@ -450,12 +460,7 @@ impl Plan {
         wrote.tells = agent != Agent::OpenCode && !wrote.follows.is_empty() && wrote.follows.iter().all(|n| explains(&items[*n]));
         let texts = texts.iter().map(|t| t.trim()).collect::<Vec<_>>().join("\n\n");
         let skills = says && root.join(SKILLS).is_dir();
-        let tools = match agent {
-            Agent::Claude => "",
-            Agent::Codex => "mcp_servers",
-            Agent::Gemini => "mcpServers",
-            Agent::OpenCode => "mcp",
-        };
+        let tools = agent.servers_key();
         for (name, server) in &servers {
             let key = format!("{tools}.{name}");
             if let Some(server) = server.as_ref().ok().filter(|_| !tools.is_empty() && !theirs.has(&key)) {
@@ -511,6 +516,15 @@ impl Plan {
                     files.insert(GEMINI_TEXT.into(), texts + "\n");
                 }
             }
+            Agent::Antigravity => {
+                // No setting of it changes this.
+                for found in items.iter().zip(&mut ways).filter(|(i, _)| i.is_at_the_end()).filter_map(|(_, f)| f.as_mut().ok()) {
+                    found.1 = Some("it ends anyway after ten refusals of one request".into());
+                }
+                if !texts.is_empty() {
+                    files.insert(ANTIGRAVITY_TEXT.into(), format!("---\ntrigger: always_on\n---\n{texts}\n"));
+                }
+            }
             Agent::OpenCode => {
                 if !wrote.follows.is_empty() {
                     files.insert(PLUGIN.into(), PLUGIN_TEXT.into());
@@ -551,7 +565,7 @@ impl Plan {
         // Only files with our names, whatever a record says.
         let ours = |path: &&String| match path.as_str() {
             LINK => root.join(LINK).is_symlink(),
-            path => (path.starts_with(TEXTS) && !path.contains("..") || [COMMANDS, GEMINI_TEXT, PLUGIN].contains(&path)) && root.join(path).is_file(),
+            path => (path.starts_with(TEXTS) && !path.contains("..") || [COMMANDS, GEMINI_TEXT, ANTIGRAVITY_TEXT, PLUGIN].contains(&path)) && root.join(path).is_file(),
         };
         changes.extend(before.files.iter().filter(ours).filter(|p| !wrote.files.contains(*p)).map(|p| Change::Remove(p.clone())));
         let recorded = before == wrote;
@@ -599,7 +613,7 @@ impl Plan {
     }
 }
 
-/// The two files of an agent with our own part taken out, ready to take the new one. For all but Codex it is one file, in JSON.
+/// The two files of an agent with our own part taken out, ready to take the new one. For Codex and Antigravity CLI they are two, and for the others one, in JSON.
 struct Parts {
     agent: Agent,
     /// Behind the name of the agent in each of our commands: nothing for the project's rules, ` company` for those of a company.
@@ -607,27 +621,44 @@ struct Parts {
     was: (Option<String>, Option<String>),
     json: Map<String, Value>,
     toml: DocumentMut,
+    /// The file of Antigravity CLI with the programs, which names each entry: ours is `gal`, or `gal company`.
+    named: Map<String, Value>,
 }
 
 impl Parts {
     fn open(root: &Path, agent: Agent, before: &Wrote) -> Result<Parts, String> {
-        Parts::of(root, agent, before, "")
+        Parts::of(root, agent, before, "", agent.files())
     }
 
-    fn of(root: &Path, agent: Agent, before: &Wrote, whose: &'static str) -> Result<Parts, String> {
-        let (settings, programs) = agent.files();
+    fn of(root: &Path, agent: Agent, before: &Wrote, whose: &'static str, (settings, programs): (&str, &str)) -> Result<Parts, String> {
         let was = (text_of(root, settings)?, if programs == settings { None } else { text_of(root, programs)? });
         let (json, toml) = if agent == Agent::Codex { (&was.1, was.0.as_ref()) } else { (&was.0, None) };
-        let json: Value = json.as_ref().filter(|t| !t.trim().is_empty()).map_or(Ok(json!({})), |t| serde_json::from_str(t).map_err(|e| format!("{programs} can't be read: line {} isn't valid JSON", e.line())))?;
-        let Value::Object(json) = json else { return Err(format!("{programs} can't be read: it isn't a JSON object")) };
+        let object = |text: &Option<String>, name: &str| -> Result<Map<String, Value>, String> {
+            let all: Value = text.as_ref().filter(|t| !t.trim().is_empty()).map_or(Ok(json!({})), |t| serde_json::from_str(t).map_err(|e| format!("{name} can't be read: line {} isn't valid JSON", e.line())))?;
+            match all {
+                Value::Object(all) => Ok(all),
+                _ => Err(format!("{name} can't be read: it isn't a JSON object")),
+            }
+        };
+        let json = object(json, if agent == Agent::Codex { programs } else { settings })?;
+        let named = if agent == Agent::Antigravity { object(&was.1, programs)? } else { Map::new() };
         let toml: DocumentMut = toml.map_or(Ok(DocumentMut::new()), |t| t.parse()).map_err(|e: toml_edit::TomlError| format!("{CODEX} isn't TOML: {}", e.message()))?;
-        let mut parts = Parts { agent, whose, was, json, toml };
+        let mut parts = Parts { agent, whose, was, json, toml, named };
         parts.take(before);
         Ok(parts)
     }
 
+    /// Our entry in the file of Antigravity CLI.
+    fn entry(&self) -> String {
+        format!("gal{}", self.whose)
+    }
+
     fn take(&mut self, before: &Wrote) {
         let ours = format!("gal follow {}{} |", self.agent.word(), self.whose);
+        let entry = self.entry();
+        if self.named.get(&entry).is_some_and(|one| one.to_string().contains(&ours)) {
+            self.named.shift_remove(&entry);
+        }
         if let Some(Value::Object(hooks)) = self.json.get_mut("hooks") {
             for groups in hooks.values_mut().filter_map(Value::as_array_mut) {
                 groups.retain_mut(|group| {
@@ -698,14 +729,24 @@ impl Parts {
             }
         }
         if !wrote.follows.is_empty() && !self.agent.moments().is_empty() {
-            let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
             let asked = self.agent.asked().filter(|_| wrote.requests.is_some());
-            for moment in self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)).chain(asked) {
-                // Where only a text hangs on a request, a request never waits for gal.
-                let tells = wrote.tells || asked == Some(moment) && wrote.requests == Some(false);
-                let one = if tells { self.agent.tells() } else { self.agent.starts(moment, self.whose) };
-                let ours = json!({ "hooks": [one] });
-                hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
+            let mut moments: Vec<&str> = self.agent.moments().iter().copied().chain(self.agent.end().filter(|_| wrote.ends)).collect();
+            moments.extend(asked.filter(|a| !moments.contains(a)));
+            let all = moments.into_iter().map(|moment| {
+                // Where only a text hangs on a request, or none does, asking the model never waits for gal.
+                let tells = wrote.tells || self.agent.asked() == Some(moment) && wrote.requests != Some(true);
+                (moment, if tells { self.agent.tells() } else { self.agent.starts(moment, self.whose) })
+            });
+            if self.agent == Agent::Antigravity {
+                // Only what is about a tool says which one.
+                let events: Map<String, Value> = all.map(|(moment, one)| (moment.to_string(), if moment.ends_with("ToolUse") { json!([{ "matcher": "", "hooks": [one] }]) } else { json!([one]) })).collect();
+                self.named.insert(self.entry(), events.into());
+            } else {
+                let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
+                for (moment, one) in all {
+                    let ours = json!({ "hooks": [one] });
+                    hooks.entry(moment).or_insert(json!([])).as_array_mut().ok_or(wrong(moment))?.push(ours);
+                }
             }
         } else if let Some(ours) = self.agent.asks_along().filter(|_| !wrote.helps.is_empty()) {
             let hooks = self.json.entry("hooks").or_insert(json!({})).as_object_mut().ok_or(wrong("hooks"))?;
@@ -722,27 +763,27 @@ impl Parts {
     }
 
     /// The text of a JSON file: as it was when nothing in it changed, and none when nothing is left in it.
-    fn json(&self, was: &Option<String>) -> Option<String> {
-        let same = was.as_ref().filter(|t| serde_json::from_str::<Value>(t).is_ok_and(|v| v.as_object() == Some(&self.json)));
+    fn json(all: &Map<String, Value>, was: &Option<String>) -> Option<String> {
+        let same = was.as_ref().filter(|t| serde_json::from_str::<Value>(t).is_ok_and(|v| v.as_object() == Some(all)));
         let new = || {
             // With the spaces that this person uses.
             let space = was.iter().flat_map(|t| t.lines()).map(|l| &l[..l.len() - l.trim_start().len()]).find(|s| !s.is_empty()).unwrap_or("  ");
             let mut out = Vec::new();
-            self.json.serialize(&mut serde_json::Serializer::with_formatter(&mut out, PrettyFormatter::with_indent(space.as_bytes()))).ok()?;
+            all.serialize(&mut serde_json::Serializer::with_formatter(&mut out, PrettyFormatter::with_indent(space.as_bytes()))).ok()?;
             String::from_utf8(out).ok().map(|t| t + "\n")
         };
-        if self.json.is_empty() { None } else { same.cloned().or_else(new) }
+        if all.is_empty() { None } else { same.cloned().or_else(new) }
     }
 
     fn settings(&self) -> Option<String> {
         match self.agent {
-            Agent::Claude | Agent::Gemini | Agent::OpenCode => self.json(&self.was.0),
             Agent::Codex => Some(self.toml.to_string()).filter(|t| !t.trim().is_empty()).map(|t| if self.was.0.is_none() { t.trim_start().into() } else { t }),
+            _ => Parts::json(&self.json, &self.was.0),
         }
     }
 
     fn programs(&self) -> Option<String> {
-        self.json(&self.was.1)
+        Parts::json(if self.agent == Agent::Antigravity { &self.named } else { &self.json }, &self.was.1)
     }
 }
 
@@ -799,13 +840,14 @@ fn put(doc: &mut DocumentMut, name: &str, value: &Value) -> Result<(), String> {
 
 /// The settings that an agent takes from the home folder, with the programs in them that ask for a company's rules, or without them. None if they are so already.
 pub fn at_home(home: &Path, agent: Agent, on: bool) -> Result<Option<(String, Option<String>)>, String> {
-    let mut parts = Parts::of(home, agent, &Wrote::default(), " company").map_err(|why| format!("~/{why}"))?;
+    let files = agent.files_at_home();
+    let mut parts = Parts::of(home, agent, &Wrote::default(), " company", files).map_err(|why| format!("~/{why}"))?;
     if on {
         // Which of the rules are in a set can change at any time, so it is asked at every moment.
         parts.put(&Wrote { follows: BTreeSet::from([0]), ends: true, requests: Some(true), ..Wrote::default() })?;
     }
-    let path = agent.files().1;
-    let (was, new) = if agent == Agent::Codex { (&parts.was.1, parts.programs()) } else { (&parts.was.0, parts.settings()) };
+    let path = files.1;
+    let (was, new) = if files.0 == files.1 { (&parts.was.0, parts.settings()) } else { (&parts.was.1, parts.programs()) };
     Ok(if *was == new { None } else { Some((path.into(), new)) })
 }
 
@@ -822,7 +864,7 @@ pub fn without_ours(root: &Path, files: &[Walked]) -> Vec<Walked> {
         let ours = |p: Parts| if agent.files().0 == path { p.settings() } else { p.programs() };
         record.has(agent) && Parts::open(root, agent, &record.wrote(agent)).is_ok_and(|p| ours(p).is_none())
     };
-    let ours = |path: &str| path.starts_with(TEXTS) || [COMMANDS, GEMINI_TEXT, PLUGIN].contains(&path) || Agent::ALL.into_iter().any(|a| (a.files().0 == path || a.files().1 == path) && empty(a, path));
+    let ours = |path: &str| path.starts_with(TEXTS) || [COMMANDS, GEMINI_TEXT, ANTIGRAVITY_TEXT, PLUGIN].contains(&path) || Agent::ALL.into_iter().any(|a| (a.files().0 == path || a.files().1 == path) && empty(a, path));
     files.iter().filter(|f| !ours(&f.path)).cloned().collect()
 }
 
@@ -891,7 +933,7 @@ pub fn run(args: Vec<String>) -> i32 {
             "--for" => match args.next().as_deref().and_then(Agent::read) {
                 Some(agent) => asked.push(agent),
                 None => {
-                    eprintln!("gal apply: --for needs claude, codex, gemini or opencode");
+                    eprintln!("gal apply: --for needs claude, codex, gemini, agy or opencode");
                     return 2;
                 }
             },

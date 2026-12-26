@@ -1,6 +1,6 @@
 ---
 name: agent-instructions-and-rules
-description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; how to use the same instructions in several agents; or where the time and the tokens of their agents went.
+description: Finds out why a coding agent doesn't follow what a project wrote down for it, and makes rules hold. Use it when somebody asks why Claude Code, Codex, Gemini CLI, Antigravity CLI or OpenCode ignores AGENTS.md, CLAUDE.md, a rule, a skill or a setting; how to keep agents from reading a file such as .env or from running a command such as git push; how to use the same instructions in several agents; or where the time and the tokens of their agents went.
 license: Apache-2.0
 ---
 

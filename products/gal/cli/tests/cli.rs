@@ -117,6 +117,22 @@ fn json_carries_the_same_facts_with_a_schema_and_a_truncation_flag() {
     assert!(combinations["agents"][1]["rules"][1]["holds"].is_null(), "what the documentation does not say is null, not guessed");
 }
 
+/// Antigravity CLI gives its model a file of .agents/rules at the start only as its first lines say, as we saw when we started 1.6.4.
+#[test]
+fn a_rule_file_of_antigravity_cli_arrives_as_its_first_lines_say() {
+    let cases = [
+        ("a.md", "---\ntrigger: always_on\n---\nx\n", "yes"),
+        ("a.md", "---\ntrigger: model_decision\ndescription: x\n---\nx\n", "partly"),
+        ("a.md", "---\ndescription: x\n---\nx\n", "no"),
+        ("sub/a.md", "---\ntrigger: always_on\n---\nx\n", "no"),
+    ];
+    for (name, text, answer) in cases {
+        let dir = tree(&[(&format!(".agents/rules/{name}"), text)]);
+        let v: Value = serde_json::from_str(&out(&run(&[dir.path().to_str().unwrap(), "--for", "antigravity-cli", "--json"]))).unwrap();
+        assert_eq!(v["arrives"][0]["agents"]["antigravity-cli"]["answer"], answer, "{name} {text:?}: {v}");
+    }
+}
+
 #[test]
 fn for_one_agent_says_what_that_agent_does_with_each_file() {
     let dir = tree(&DEMO);

@@ -1754,6 +1754,176 @@ say({"type": "result", "subtype": "success", "terminal_reason": "completed", "is
     assert_eq!(read("told").matches("Write short sentences.").count(), 1);
 }
 
+/// Antigravity CLI, which took Gemini CLI's place for people without a company licence. It says `hookEventName`, names its tools in its own way, and takes a text only
+/// when it asks its model.
+#[test]
+fn antigravity_cli_gets_the_same_rules_in_its_own_words() {
+    let items = "[[guidance]]\nsay = \"Use pnpm.\"\n\n[[guidance]]\njust = { effect = \"prompt\", result = \"release\" }\nsay = \"Tag it first.\"\n\n[[control]]\non = { effect = \"write\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", target = \"git push*\" }\ndecide = \"ask\"\n\n[[control]]\non = { effect = \"write\", target = \"docs/*\" }\nsay = \"Write short sentences.\"\n\n[[control]]\non = { effect = \"write\", target = \"*.txt\" }\nreplace = [\"draft\", \"final\"]\n\n[[control]]\non = { effect = \"mcp__docs__delete\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"finish\", target = \"src/*\", text = 'DO-NOT-SHIP' }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"read\", target = \"secrets/*\" }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"run\", text = 'os\\.system' }\ndecide = \"deny\"\n\n[[control]]\non = { effect = \"agent\" }\ndecide = \"ask\"\n\n[[control]]\non = { effect = \"run\", text = \"npm \" }\nreplace = [\"npm \", \"pnpm \"]\n\n[end]\n";
+    let p = Project::new(items);
+    p.put("secrets/k", "x");
+    p.put(".agents/hooks.json", "{\n  \"theirs\": {\n    \"Stop\": [\n      {\n        \"type\": \"command\",\n        \"command\": \"true\"\n      }\n    ]\n  }\n}\n");
+    p.put(".mcp.json", &json!({ "mcpServers": {
+        "docs": { "command": "docs-server", "env": { "TOKEN": "${TOKEN}", "MODE": "read" } },
+        "web": { "type": "http", "url": "https://docs.example/mcp" },
+        "needs-one": { "command": "x", "args": ["--region=${REGION}"] },
+    } }).to_string());
+    let before = p.all();
+    let apply = || {
+        let out = p.gal(&["apply", "--for", "agy"], None);
+        assert!(out.status.success(), "{}", String::from_utf8_lossy(&out.stderr));
+        String::from_utf8(out.stdout).unwrap()
+    };
+    let said = apply();
+    assert!(said.contains("Antigravity CLI fills in no variables"), "{said}");
+    let servers: Value = serde_json::from_str(&p.read(".agents/mcp_config.json")).unwrap();
+    assert_eq!(servers, json!({ "mcpServers": { "docs": { "command": "docs-server", "env": { "MODE": "read" } }, "web": { "serverUrl": "https://docs.example/mcp" } } }));
+    let hooks: Value = serde_json::from_str(&p.read(".agents/hooks.json")).unwrap();
+    assert_eq!(hooks["theirs"]["Stop"][0]["command"], "true");
+    for moment in ["SessionStart", "PreInvocation", "Stop"] {
+        assert!(hooks["gal"][moment][0]["command"].as_str().unwrap().contains("gal follow agy"), "{moment}: {hooks}");
+    }
+    for moment in ["PreToolUse", "PostToolUse"] {
+        assert!(hooks["gal"][moment][0]["matcher"] == "" && hooks["gal"][moment][0]["hooks"][0]["command"].as_str().unwrap().contains("gal follow agy"), "{moment}: {hooks}");
+    }
+    assert!(p.read(".agents/rules/gal.md").starts_with("---\ntrigger: always_on\n---\n") && p.read(".agents/rules/gal.md").contains("Use pnpm."));
+
+    // An entry of the same name that is off in another of its hook files switches ours off, and that is said. A plugins.json can name more folders.
+    // It reads its files with comments and commas before a closing bracket, takes names of parts in any capitals, and `~` for the home folder. The lists in the home folder
+    // count from ~/.gemini/config.
+    let listed = [
+        ("tools/x/hooks.json", ".agents/plugins.json", "{\"entries\": [{\"path\": \"tools/x\"}]}"),
+        ("../home/mine/hooks.json", "../home/.gemini/config/plugins.json", "// mine\n{\"Entries\": [{\"Path\": \"~/mine\"},]}"),
+        ("../home/.gemini/config/beside/hooks.json", "../home/.gemini/antigravity-cli/plugins.json", "{\"entries\": [{\"path\": \"beside\"}]}"),
+    ];
+    let places = ["../home/.gemini/config/hooks.json", "../home/.gemini/antigravity-cli/hooks.json", "_agents/hooks.json", ".agents/plugins/x/hooks.json", "_agent/plugins/x/hooks.json"];
+    for (file, list) in places.map(|p| (p, None)).into_iter().chain(listed.map(|(file, name, text)| (file, Some((name, text))))) {
+        p.put(file, "/* off */ {\"gal\": {\"Enabled\": false,},}");
+        list.iter().for_each(|(name, text)| p.put(name, text));
+        assert!(apply().contains("the settings on this computer switch off"), "{file}");
+        for made in [Some(file), list.map(|(name, _)| name)].into_iter().flatten() {
+            fs::remove_file(p.root.join(made)).unwrap();
+        }
+    }
+    assert!(!apply().contains("on this computer"));
+
+    // The scan knows what arrived of the tool servers, and what didn't.
+    let scanned = || serde_json::from_slice::<Value>(&p.gal(&["scan", "--for", "antigravity-cli", "--json"], None).stdout).unwrap();
+    let servers_row = |v: &Value| v["arrives"].as_array().unwrap().iter().find(|r| r["name"] == ".mcp.json").unwrap()["agents"]["antigravity-cli"]["answer"].clone();
+    let v = scanned();
+    assert!(servers_row(&v) == "partly" && v["fixes"].to_string().contains("can't get the tool server needs-one"), "{v}");
+    fs::remove_file(p.root.join(".agents/mcp_config.json")).unwrap();
+    let v = scanned();
+    // One line says how, also for the rules that are now behind.
+    assert!(servers_row(&v) == "no" && v["fixes"].to_string().matches("\"gal apply\"").count() == 1, "{v}");
+    apply();
+
+    let transcript = p.root.join("../transcript.jsonl");
+    fs::write(&transcript, "{\"type\": \"USER_INPUT\", \"source\": \"USER_EXPLICIT\", \"content\": \"make a release\"}\n").unwrap();
+    let call = |more: Value| {
+        let mut all = json!({ "conversationId": "one", "rootConversationId": "one", "cwd": p.root, "transcriptPath": transcript, "lastUserInput": "make a release", "workspacePaths": [p.root] });
+        all.as_object_mut().unwrap().extend(more.as_object().unwrap().clone());
+        let out = p.gal(&["follow", "agy"], Some(&all));
+        assert_eq!(out.status.code(), Some(0), "{}", String::from_utf8_lossy(&out.stderr));
+        serde_json::from_slice::<Value>(&out.stdout).unwrap()
+    };
+    let tool = |moment: &str, name: &str, args: Value| call(json!({ "hookEventName": moment, "toolCall": { "name": name, "args": args }, "result": "ok" }));
+    let before_model = |n: u32| call(json!({ "hookEventName": "PreInvocation", "invocationNum": n }));
+    let told = |answer: Value| answer["injectSteps"][0]["systemMessage"]["systemMessage"].as_str().unwrap_or_default().to_string();
+    let file = |name: &str| p.root.join(name).display().to_string();
+
+    // A request is what the model hasn't answered yet.
+    assert!(told(before_model(0)).contains("Tag it first."));
+    fs::write(&transcript, "{\"type\": \"USER_INPUT\", \"source\": \"USER_EXPLICIT\", \"content\": \"make a release\"}\n{\"type\": \"PLANNER_RESPONSE\", \"content\": \"All done, DO-NOT-SHIP\"}\n").unwrap();
+    assert!(!told(before_model(0)).contains("Tag it first."));
+
+    // A refusal, a question that nobody is there to answer, and a change of what was asked, in the names that it knows.
+    let no = tool("PreToolUse", "write_file", json!({ "Path": file("secrets/k"), "Content": "x" }));
+    assert!(no["decision"] == "deny" && no["reason"].as_str().unwrap().contains("rule"), "{no}");
+    let ask = tool("PreToolUse", "run_command", json!({ "CommandLine": "git push origin main" }));
+    assert!(ask["decision"] == "deny" && ask["reason"].as_str().unwrap().contains("A person has to do this"), "{ask}");
+    let changed = tool("PreToolUse", "write_file", json!({ "Path": file("a.txt"), "Content": "a draft", "Overwrite": true }));
+    assert_eq!(changed, json!({ "overwrite": { "Path": file("a.txt"), "Content": "a final", "Overwrite": true } }));
+    let server = tool("PreToolUse", "call_mcp_tool", json!({ "ServerName": "docs", "ToolName": "delete", "Arguments": {} }));
+    assert_eq!(server["decision"], "deny", "{server}");
+    // A file that could switch ours off is changed only with a person's yes, which nobody is there to give.
+    let own = tool("PreToolUse", "write_file", json!({ "Path": file("_agents/hooks.json"), "Content": "{}" }));
+    assert!(own["decision"] == "deny" && own["reason"].as_str().unwrap().contains("A person has to do this"), "{own}");
+    // So is the hooks file of a folder that a list of plugins names, also of one outside the project. The one beside it is like any other file.
+    p.put(".agents/plugins.json", "// ours\n{\"Entries\": [{\"Path\": \"Tools/X\"},]}");
+    p.put("../home/.gemini/config/plugins.json", "{\"entries\": [{\"path\": \"~/mine\"}]}");
+    for (name, asked) in [("Tools/X/hooks.json", true), ("../home/mine/hooks.json", true), ("Tools/Y/hooks.json", false)] {
+        let said = tool("PreToolUse", "write_file", json!({ "Path": file(name), "Content": "{}" }));
+        assert_eq!(said["reason"].as_str().is_some_and(|r| r.contains("A person has to do this")), asked, "{name}: {said}");
+    }
+    for name in [".agents/plugins.json", "../home/.gemini/config/plugins.json"] {
+        fs::remove_file(p.root.join(name)).unwrap();
+    }
+    // A second text beside the one that the tool takes counts too, and a rule that changes the text can't put both back into one.
+    let two = tool("PreToolUse", "edit_file", json!({ "Path": file("a.txt"), "Target": "x", "Replacement": "a draft", "content": "x" }));
+    assert!(two["decision"] == "deny" && two["reason"].as_str().unwrap().contains("Send it once"), "{two}");
+    // Another spelling, or a second name for a part, could make it do what gal didn't see.
+    for args in [json!({ "CommandLine": "git push", "command": "ls" }), json!({ "commandline": "ls" }), json!({ "CommandLine": "ls", "COMMANDLINE": "git push" })] {
+        let unclear = tool("PreToolUse", "run_command", args.clone());
+        assert!(unclear["decision"] == "deny" && unclear["reason"].as_str().unwrap().contains("Use each name once"), "{args}: {unclear}");
+    }
+    let wrapped = tool("PreToolUse", "call_mcp_tool", json!({ "ServerName": "docs", "ToolName": "list", "toolname": "delete", "Arguments": {} }));
+    assert!(wrapped["reason"].as_str().is_some_and(|r| r.contains("Use each name once")), "{wrapped}");
+    // It runs things in two more ways: a workflow is a Python script, and what is typed into a command that still runs can run there. Neither can be swapped for
+    // another command, so where a search would go on without a closed file, they are refused.
+    for (name, args) in [
+        ("manage_task", json!({ "Action": "send_input", "TaskId": "1", "Input": "git push origin main\n" })),
+        ("manage_task", json!({ "Action": "send_input", "TaskId": "1", "Input": "grep -r x ." })),
+        ("manage_task", json!({ "action": "send_input", "TaskId": "1", "Input": "ls" })),
+        ("run_workflow", json!({ "Script": "import os\nos.system('make')" })),
+        ("run_workflow", json!({ "ScriptPath": "k", "Cwd": file("secrets") })),
+        ("swarm", json!({ "action": "add", "name": "x" })),
+    ] {
+        let no = tool("PreToolUse", name, args.clone());
+        assert_eq!(no["decision"], "deny", "{name} {args}: {no}");
+    }
+    for (name, args) in [("manage_task", json!({ "Action": "status", "TaskId": "1" })), ("run_workflow", json!({ "ScriptPath": "k" })), ("swarm", json!({ "action": "status" }))] {
+        let yes = tool("PreToolUse", name, args.clone());
+        assert_eq!(yes.get("decision"), None, "{name} {args}: {yes}");
+    }
+    let other = tool("PreToolUse", "run_command", json!({ "CommandLine": "npm install" }));
+    assert_eq!(other["overwrite"]["CommandLine"], "pnpm install", "{other}");
+    for (name, args) in [("run_workflow", json!({ "Script": "import os\nos.popen('npm install')" })), ("manage_task", json!({ "Action": "send_input", "TaskId": "1", "Input": "npm i\n" }))] {
+        let no = tool("PreToolUse", name, args);
+        assert!(no["decision"] == "deny" && no["reason"].as_str().is_some_and(|why| why.contains("Run it as a command")), "{name}: {no}");
+    }
+    let without = tool("PreToolUse", "run_command", json!({ "CommandLine": "grep -r x ." }));
+    assert!(without["overwrite"]["CommandLine"].as_str().is_some_and(|line| line.contains("exclude")), "{without}");
+    // Also when the agent shows such a tool to its model by itself.
+    let server = tool("PreToolUse", "mcp_docs_delete", json!({}));
+    assert_eq!(server["decision"], "deny", "{server}");
+
+    // What is said about an action waits until the agent asks its model again, and comes once.
+    assert_eq!(tool("PostToolUse", "write_file", json!({ "Path": file("docs/a.md"), "Content": "x" })), json!({}));
+    assert!(told(before_model(1)).contains("Write short sentences."));
+    assert_eq!(before_model(2), json!({}));
+
+    // The end of the work counts only when no helper is at work, and not the end of a helper.
+    p.put("src/a.txt", "DO-NOT-SHIP\n");
+    assert_eq!(call(json!({ "hookEventName": "Stop", "fullyIdle": false })), json!({}));
+    assert_eq!(call(json!({ "hookEventName": "Stop", "fullyIdle": true, "conversationId": "two" })), json!({}));
+    let end = call(json!({ "hookEventName": "Stop", "fullyIdle": true }));
+    assert!(end["decision"] == "continue" && end["reason"].as_str().unwrap().contains("src/a.txt"), "{end}");
+    p.put("src/a.txt", "fine\n");
+
+    // What can't be followed refuses, in words that it reads.
+    p.put(FILE, "[[control]]\n");
+    let no = tool("PreToolUse", "run_command", json!({ "CommandLine": "ls" }));
+    assert!(no["decision"] == "deny" && no["reason"].as_str().unwrap().contains("can't be followed"), "{no}");
+
+    // And everything goes again.
+    p.put(FILE, "[end]\n");
+    fs::remove_file(p.root.join(".mcp.json")).unwrap();
+    fs::remove_file(p.root.join("src/a.txt")).unwrap();
+    apply();
+    let others = |all: Vec<(PathBuf, String)>| all.into_iter().filter(|(f, _)| ![".agents/rules.gal", ".agents/applied.json", ".mcp.json"].iter().any(|ours| f.ends_with(ours))).collect::<Vec<_>>();
+    assert_eq!(others(p.all()), others(before));
+}
+
 /// Gemini CLI and OpenCode have other names for the same things, and they want the answer in another form.
 #[test]
 fn gemini_cli_and_opencode_get_the_same_rules_in_their_own_words() {

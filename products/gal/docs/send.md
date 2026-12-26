@@ -35,7 +35,7 @@ Claude Code worked here 5 minutes ago without asking gal about your rules.
   Run gal apply, and start Claude Code again.
 ```
 
-Of the agents' lists, `gal` takes the names of tools and the times. It looks back 7 days, and not further than your last `gal apply`. Gemini CLI and OpenCode are named with when they last asked, and not with what they did without it.
+Of the agents' lists, `gal` takes the names of tools and the times. It looks back 7 days, and not further than your last `gal apply`. Gemini CLI, Antigravity CLI and OpenCode are named with when they last asked, and not with what they did without it.
 
 ## Where to
 

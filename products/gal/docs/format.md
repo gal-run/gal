@@ -1,6 +1,6 @@
 # GAL
 
-GAL stands for *governing agentic layer*. It is one file for what your agents should know and what they may do. You write it once, and [`gal apply`](apply.md) gives it to Claude Code, Codex, Gemini CLI and OpenCode.
+GAL stands for *governing agentic layer*. It is one file for what your agents should know and what they may do. You write it once, and [`gal apply`](apply.md) gives it to Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode.
 
 It lies in `.agents/rules.gal`:
 
@@ -99,7 +99,7 @@ decide = "ask"
 
 The first line reaches the model with your request, before it answers. The control holds from the first request about production until the session ends. For a rule that looks at requests, a request is a step: `just` holds until the model acts or you ask again, `after` for the rest of the session. All other rules don't see your requests, and mean what they meant without them.
 
-Claude Code, Codex and Gemini CLI tell `gal` what you ask for. OpenCode doesn't, and `gal apply` says so. `gal` keeps the words of a request only when a rule looks into them, and only in the list of that session on your computer. When a control looks at requests, a request that `gal` can't see is refused, as actions are. When only texts do, nothing holds up a request. `gal try --past` replays what your agents did and not what you asked for.
+Claude Code, Codex, Gemini CLI and Antigravity CLI tell `gal` what you ask for. OpenCode doesn't, and `gal apply` says so. `gal` keeps the words of a request only when a rule looks into them, and only in the list of that session on your computer. When a control looks at requests, a request that `gal` can't see is refused, as actions are. When only texts do, nothing holds up a request. `gal try --past` replays what your agents did and not what you asked for.
 
 ## Check the work at the end
 
@@ -122,7 +122,7 @@ decide = { program = "tests" }
 
 In [our test](https://github.com/gal-run/gal/blob/main/research/agent-configuration/E006-the-foundation/README.md), Claude Code worked under a rule that no file may hold a certain word. Without a check, it handed the word over in 20 of 20 runs. With a check on its file tool alone, it did in 15. With one at the end that never gives way, it did in none.
 
-Claude Code, Codex and Gemini CLI have such a moment. OpenCode doesn't, and `gal apply` tells you.
+Claude Code, Codex, Gemini CLI and Antigravity CLI have such a moment, the last one [ten times a request](apply.md#what-doesnt-arrive). OpenCode doesn't, and `gal apply` tells you.
 
 ## When no pattern can say it
 

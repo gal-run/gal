@@ -16,6 +16,8 @@ use std::time::{Duration, Instant};
 
 /// The request of the person. A question to the model that holds it is about the work, and not one of those that an agent asks for itself, such as a title.
 const TASK: &str = "do-the-work";
+/// A proxy at this address is never there.
+const NOWHERE: &str = "http://127.0.0.1:9";
 
 /// What the model does, one step after the other, in the words of each agent.
 #[derive(Debug, Clone, PartialEq)]
@@ -102,6 +104,19 @@ impl Script {
         format!("data: {}\r\n\r\n", json!({"candidates": [{"content": {"role": "model", "parts": [part]}, "finishReason": "STOP", "index": 0}], "usageMetadata": usage}))
     }
 
+    /// The same for Antigravity CLI, which speaks as Gemini CLI does and calls its tools in its own way.
+    fn antigravity(&self, step: Option<&Step>) -> String {
+        let call = |tool: &str, input: Value| json!({"functionCall": {"name": tool, "args": input}});
+        let part = match step {
+            None | Some(Step::Done) => json!({"text": "done"}),
+            Some(Step::Run(c)) => call("run_command", json!({"CommandLine": c, "WaitMsBeforeAsync": 10_000, "toolSummary": "a step"})),
+            Some(Step::Open(p)) => call("read_file", json!({"Path": self.path(p)})),
+            Some(Step::Write(p, t)) => call("write_file", json!({"Path": self.path(p), "Content": t, "Overwrite": true})),
+        };
+        let usage = json!({"promptTokenCount": 1, "candidatesTokenCount": 1, "totalTokenCount": 2});
+        format!("data: {}\r\n\r\n", json!({"candidates": [{"content": {"role": "model", "parts": [part]}, "finishReason": "STOP", "index": 0}], "usageMetadata": usage}))
+    }
+
     /// The same for OpenCode.
     fn opencode(&self, step: Option<&Step>, n: usize) -> String {
         let call = |tool: &str, input: Value| {
@@ -145,6 +160,8 @@ impl Script {
             ("application/json", "{}".to_string())
         } else if head.contains("/claude/") {
             ("text/event-stream", self.claude(step, n))
+        } else if head.contains("/agy/") {
+            ("text/event-stream", self.antigravity(step.filter(|_| asked["tools"].is_array())))
         } else if head.contains("generatecontent") {
             ("text/event-stream", self.gemini(step))
         } else if head.contains("/chat/completions") {
@@ -202,6 +219,12 @@ pub fn work(agent: Agent, root: &Path, steps: &[Step], command: impl Fn(&str) ->
     match agent {
         Agent::Claude => command.args(["-p", TASK, "--model", "claude-opus-5-6", "--strict-mcp-config", "--allowedTools", "Bash,Read,Write"]).args(none("--no-session-persistence")).env("ANTHROPIC_BASE_URL", format!("{address}/claude")).env("ANTHROPIC_AUTH_TOKEN", "none"),
         Agent::Gemini => command.args(["-p", TASK, "-m", "gemini-3-pro-preview", "--approval-mode", "yolo"]).env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", &address),
+        Agent::Antigravity => {
+            // Without `--no-server` it could join a server of the person's own, which speaks to the real model with their account.
+            command.args(["--no-server", "-p", TASK, "--dangerously-skip-permissions", "--settings", r#"{"modelProvider":"gemini"}"#]).env("GEMINI_API_KEY", "none").env("GOOGLE_GEMINI_BASE_URL", format!("{address}/agy"));
+            // It reports its use to its maker whatever its settings say (seen with 1.6.4). A proxy that isn't there keeps that here; our address is reached directly.
+            command.env("HTTPS_PROXY", NOWHERE).env("HTTP_PROXY", NOWHERE).env("NO_PROXY", "127.0.0.1,localhost")
+        }
         Agent::OpenCode => command.args(["run", "--auto", TASK]).env("OPENCODE_CONFIG_CONTENT", for_opencode(&address)),
         Agent::Codex => {
             let trust = format!("projects={{{}={{trust_level=\"trusted\"}}}}", json!(root.display().to_string()));

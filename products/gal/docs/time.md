@@ -56,4 +56,4 @@ Every answer of a model says how many tokens it read and how many it wrote. `gal
 | Codex | `~/.codex/sessions`, or `CODEX_HOME` |
 | GAL Raptor | `~/.local/share/gal-raptor/engine-home/sessions`, or `GAL_RAPTOR_ENGINE_HOME` |
 
-Of these lists `gal time` takes the times, the names of tools and models, the counts of tokens and the folders. It never takes a text, keeps nothing and sends nothing. Gemini CLI and OpenCode aren't read yet.
+Of these lists `gal time` takes the times, the names of tools and models, the counts of tokens and the folders. It never takes a text, keeps nothing and sends nothing. Gemini CLI, Antigravity CLI and OpenCode aren't read yet.

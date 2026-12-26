@@ -73,7 +73,8 @@ pub fn run(args: Vec<String>) -> i32 {
     let answer = std::io::stdin().read_to_string(&mut given).map_err(|e| e.to_string()).and_then(|_| {
         let agent = agent.ok_or("gal follow needs the name of an agent. The agent starts it by itself")?;
         let call: Value = serde_json::from_str(&given).map_err(|_| "gal follow is started by an agent, and got nothing from one")?;
-        let moment = call["hook_event_name"].as_str().unwrap_or_default().to_string();
+        // Antigravity CLI names it in its own way.
+        let moment = call["hook_event_name"].as_str().or(call["hookEventName"].as_str()).unwrap_or_default().to_string();
         let call = agent.heard(call);
         if let Some(most) = match call["hook_event_name"].as_str() {
             Some("PreToolUse" | "UserPromptSubmit" | "BeforeAgent") => Some(LATE),
@@ -82,15 +83,27 @@ pub fn run(args: Vec<String>) -> i32 {
         } {
             std::thread::spawn(move || give_up(most, company));
         }
-        Ok(agent.told(&moment, call["tool_name"].as_str().unwrap_or_default(), reply(agent, &call, company)?))
+        let reply = if call["unclear"] == true && moment == "PreToolUse" {
+            let why = "gal can't tell what this call does, because Antigravity CLI may read a part of it otherwise. Use each name once, as the tool has it.";
+            Reply { decision: Some((Decision::Deny, why.into())), ..Reply::default() }
+        } else {
+            later(agent, &moment, &call, company, reply(agent, &call, company)?)?
+        };
+        Ok(agent.told(&moment, call["tool_name"].as_str().unwrap_or_default(), reply))
     });
     match answer {
         Ok(answer) => {
             println!("{answer}");
             0
         }
-        // 2 refuses the action in each agent.
+        // 2 refuses the action in each agent but Antigravity CLI, which reads what is answered. Only an answer with no moment in it is left to the line that starts gal.
         Err(why) => {
+            let moment = serde_json::from_str::<Value>(&given).ok().and_then(|call| call["hookEventName"].as_str().map(String::from));
+            if let Some((agent, moment)) = agent.filter(|a| *a == Agent::Antigravity).zip(moment) {
+                let why = format!("{} can't be followed, so this is refused: {why}.", what(company));
+                println!("{}", agent.told(&moment, "", Reply { decision: Some((Decision::Deny, why.clone())), text: Some(why), ..Reply::default() }));
+                return 0;
+            }
             // Where the agent's own settings hold the rules, the line that starts gal goes on, and a person reads this. Gemini CLI would take it for a yes.
             if agent.is_some_and(|a| a.asks_along().is_some()) {
                 println!("{}", json!({ "systemMessage": format!("gal can't help here, so only the agent's own settings count: {why}.") }));
@@ -99,6 +112,25 @@ pub fn run(args: Vec<String>) -> i32 {
             2
         }
     }
+}
+
+/// Antigravity CLI takes no text before or after an action, so it waits until the agent asks its model again.
+fn later(agent: Agent, moment: &str, call: &Value, company: bool, mut reply: Reply) -> Result<Reply, String> {
+    if agent != Agent::Antigravity || !["PreToolUse", "PostToolUse", "PreInvocation"].contains(&moment) {
+        return Ok(reply);
+    }
+    // A helper gets what is about its own actions.
+    let of: String = call["conversationId"].as_str().unwrap_or("none").chars().filter(|c| c.is_ascii_alphanumeric() || *c == '-').collect();
+    let kept = histories().ok_or("there is no home folder")?.join(format!("{of}{}.next", if company { "-company" } else { "" }));
+    if moment != "PreInvocation" {
+        if let Some(text) = reply.text.take() {
+            add_to(&kept, &format!("{text}\n\n"))?;
+        }
+    } else if let Ok(text) = fs::read_to_string(&kept) {
+        let _ = fs::remove_file(&kept);
+        reply.text = joined([Some(text.trim().to_string()), reply.text].into_iter().flatten().collect());
+    }
+    Ok(reply)
 }
 
 fn what(company: bool) -> &'static str {
@@ -359,9 +391,15 @@ impl<'a> Moment<'a> {
             // Until then gal is only asked before a command, and refuses only what is sure.
             helps.clone_from(&items);
         }
+        let mut it = Moment { helps, others, before, ..Moment::of(agent, call, root, items) };
         // Codex's sandbox keeps commands out too. Claude Code's own rules ask only about its file tools.
-        let guards = apply::guards().filter(|_| agent != Agent::Codex).collect();
-        Moment { helps, others, guards, before, ..Moment::of(agent, call, root, items) }.ready(&text, "")
+        if agent != Agent::Codex {
+            // A list of plugins of Antigravity CLI can name a folder anywhere, and a hooks file there can switch ours off.
+            let tops = std::env::var_os("HOME").map(PathBuf::from).into_iter().chain([it.root.clone()]);
+            let listed = tops.flat_map(|top| managed::listed(&top)).map(|path| it.seen(path)).collect();
+            it.guards = apply::guards(listed).collect();
+        }
+        it.ready(&text, "")
     }
 
     /// The rules of a project and one call, and nothing that happened before.
@@ -556,8 +594,8 @@ impl<'a> Moment<'a> {
     /// The command with a search that leaves out what a rule closes, as the agent's own search does, and what the model hears about it: `grep -r a .` becomes
     /// `grep --exclude=.env -r a .`. None if no search of the line would open a closed file on its way, if options can't say it, or if nothing would be left to look at.
     fn without_closed(&self, input: &Value, events: &[Event], beside: &dyn Fn() -> Option<Moment<'a>>) -> Result<Option<(Value, String)>, String> {
-        // PowerShell reads quotes in its own way.
-        let is_a_command = self.call["tool_name"].as_str().filter(|tool| *tool != "PowerShell").and_then(effect_of) == Some("run");
+        // PowerShell reads quotes in its own way, and what runs as it is can't be given another command.
+        let is_a_command = self.call["tool_name"].as_str().filter(|tool| !["PowerShell", "RunAsIs"].contains(tool)).and_then(effect_of) == Some("run");
         let Some(line) = input["command"].as_str().filter(|_| is_a_command && self.agent.takes_another()) else { return Ok(None) };
         let (searches, own) = (shell::searches(line), self.closed(events));
         if searches.is_empty() || own.is_empty() {
@@ -904,7 +942,8 @@ impl<'a> Moment<'a> {
                 // Claude Code takes several names in one text: `*.ts *.js`, and `*.ts,*.js` without brackets.
                 let several = text("glob").into_iter().flat_map(str::split_whitespace).flat_map(|g| g.split(if g.contains('{') && g.contains('}') { '\n' } else { ',' }));
                 several.chain(["include", "include_pattern"].iter().filter_map(|key| text(key))).filter(|g| !g.is_empty()).for_each(|g| how.glob(g, false));
-                self.looks_through(&self.place(&self.real(self.at("")), text("path").unwrap_or(".")), &how, "read")
+                let from = self.real(self.at(""));
+                self.looks_through(&self.place(&from, text("path").unwrap_or(".")), &how, "read")
             }
             // The last one is the action itself.
             _ => urls.iter().rev().skip(1).rev().map(|u| ("connect", host(u), Sure::Named)).collect(),
@@ -1613,6 +1652,7 @@ impl<'a> Moment<'a> {
             "Edit" => "new_string",
             "NotebookEdit" => "new_source",
             "Bash" | "PowerShell" | "Monitor" | "apply_patch" => "command",
+            "RunAsIs" => return Err("what a workflow runs, or what is typed into a running command, can't be changed. Run it as a command".into()),
             _ => return Err(format!("there is no text to change in {tool}")),
         };
         let text = input[field].as_str().ok_or(format!("there is no text to change in {tool}"))?;
@@ -2078,7 +2118,8 @@ pub(crate) fn effect_of(tool: &str) -> Option<&'static str> {
     Some(match tool {
         "Read" => "read",
         "Write" | "Edit" | "MultiEdit" | "NotebookEdit" => "write",
-        "Bash" | "PowerShell" | "Monitor" => "run",
+        // Antigravity CLI also runs what no other command can take the place of.
+        "Bash" | "PowerShell" | "Monitor" | "RunAsIs" => "run",
         "Grep" | "Glob" | "LS" => "search",
         "WebFetch" => "connect",
         "Skill" => "load",
