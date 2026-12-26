@@ -29,11 +29,12 @@ pub fn sed<'a>(script: &'a str, names: &BTreeSet<String>) -> Sed<'a> {
 }
 
 /// A variable can hold an address or a command, and what follows it still counts, as in `$A;w b`. No word shows where a name ends, so the line says it: in
-/// `${N}p` the name is `N` and `p` is a command. `_` stands for what the shell fills in and nobody knows.
+/// `${N}p` the name is `N` and `p` is a command. `_` stands for what the shell fills in and nobody knows, and of `$1e` only the digit is the name.
 fn after_variables<'a>(script: &'a str, names: &BTreeSet<String>, out: &mut Sed<'a>) {
     for (at, _) in script.match_indices('$') {
         let after = &script[at + 1..];
-        for name in names.iter().map(String::as_str).chain(["_"]).filter(|name| after.starts_with(name)) {
+        let digit = after.get(..1).filter(|one| one.starts_with(|c: char| c.is_ascii_digit()));
+        for name in names.iter().map(String::as_str).chain(["_"]).chain(digit).filter(|name| after.starts_with(name)) {
             _ = understand(&after[name.len()..], out);
         }
     }

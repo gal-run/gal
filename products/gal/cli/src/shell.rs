@@ -1249,8 +1249,6 @@ impl Line {
 
     /// What `$A` is here, if the line says so. If it isn't in quotes, a shell can make several words of it.
     fn value(&mut self, name: &str, deep: usize, quoted: bool) -> Option<String> {
-        // `$1` is an argument of the script. bash takes `1=x` for a command, and zsh gives `$1` that value. So a line that does it counts as not understood.
-        self.lost |= name.starts_with(|c: char| c.is_ascii_digit()) && (self.named.contains_key(name) || self.loops.iter().any(|one| one.name == name));
         let value = if self.wary { None } else { self.in_loop(name, deep, quoted).or_else(|| self.set_to(name, deep, quoted)) };
         if value.is_some() { &mut self.used } else { &mut self.missed }.insert(name.into());
         value
@@ -1591,10 +1589,6 @@ impl Line {
                         let mut name = String::new();
                         while let Some(c) = chars.next_if(|c| c.is_ascii_alphanumeric() || *c == '_') {
                             name.push(c);
-                            // Of `$1e` only the digit is the name.
-                            if name.starts_with(|c: char| c.is_ascii_digit()) {
-                                break;
-                            }
                         }
                         self.names.insert(name.clone());
                         let known = self.value(&name, deep, now.quote.is_some());
