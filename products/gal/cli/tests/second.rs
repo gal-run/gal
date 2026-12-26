@@ -770,6 +770,34 @@ fn a_change_behind_a_link_to_a_file_that_decides_is_for_a_person() {
     assert!(code == 1 && said.contains("A person has to say yes to this\n  libs/lib/"), "{said}");
 }
 
+#[test]
+fn a_change_on_the_way_to_a_file_that_decides_is_for_a_person() {
+    let it = checked();
+    it.put("real/hooks.json", "{}\n");
+    it.put("real/claude.json", "{}\n");
+    fs::create_dir_all(it.root.join(".claude")).unwrap();
+    fs::create_dir_all(it.root.join("tools")).unwrap();
+    fs::create_dir_all(it.root.join(".agents")).unwrap();
+    for (name, to) in [("tools/mid", "../real"), (".agents/hooks.json", "../tools/mid/hooks.json"), (".claude/settings.json", "../real/claude.json")] {
+        std::os::unix::fs::symlink(to, it.root.join(name)).unwrap();
+    }
+    it.commit();
+    // Without the link in the middle, the hooks are gone.
+    fs::remove_file(it.root.join("tools/mid")).unwrap();
+    let asked = |name: &str| { let said = it.gal(&["check"]).1; eprintln!("{said}"); said.contains(&format!("\n  {name}: ask write")) };
+    assert!(asked("tools/mid"));
+    // A folder in its place puts other hooks there.
+    it.put("tools/mid/hooks.json", "{\"a\": 1}\n");
+    assert!(asked("tools/mid"));
+    // A file in place of a folder on the way takes them away.
+    it.git(&["checkout", "-q", "--", "."]);
+    fs::remove_dir_all(it.root.join("tools/mid")).unwrap();
+    it.git(&["checkout", "-q", "--", "."]);
+    fs::remove_dir_all(it.root.join("real")).unwrap();
+    it.put("real", "x\n");
+    assert!(asked("real"));
+}
+
 /// A change can't decide by which rules it is checked.
 #[test]
 fn a_change_cant_take_the_rules_away() {

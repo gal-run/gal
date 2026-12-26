@@ -1686,12 +1686,7 @@ impl<'a> Moment<'a> {
     /// The guarded places that lie in this folder, as the guards name them, of which `first` takes the first name below it. A `*` in one stands for any name.
     fn guarded_below(&self, folder: &Path, first: impl Fn(&str) -> bool) -> Vec<String> {
         let here = self.seen(folder);
-        let here: Vec<&str> = here.split('/').filter(|part| !part.is_empty()).collect();
-        let below = |own: &&str| {
-            let mut parts = own.split('/');
-            let holds = !here.is_empty() && here.iter().all(|at| parts.next().is_some_and(|part| form::fits(part, at)));
-            holds && parts.next().is_some_and(|next| next == "*" || first(&form::name_of(next).0))
-        };
+        let below = |own: &&str| form::next_below(own, &here).is_some_and(|next| next == "*" || first(&form::name_of(next).0));
         self.own().filter(below).map(|own| form::name_of(own).0).collect()
     }
 

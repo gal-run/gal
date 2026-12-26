@@ -514,6 +514,14 @@ pub fn exactly(path: &str) -> String {
     path.split('/').map(one).collect::<Vec<_>>().join("/")
 }
 
+/// What the pattern names next below this folder or file, if that lies on the way to what the pattern names. A `*` in the pattern stands for every name.
+pub fn next_below<'p>(pattern: &'p str, name: &str) -> Option<&'p str> {
+    let mut parts = pattern.split('/');
+    let mut names = name.split('/').filter(|at| !at.is_empty()).peekable();
+    names.peek()?;
+    names.all(|at| parts.next().is_some_and(|part| fits(part, at))).then(|| parts.next())?
+}
+
 /// Does the pattern of places fit this path?
 pub fn fits(pattern: &str, path: &str) -> bool {
     is_at(pattern, path) == Some(true)

@@ -88,13 +88,13 @@ fn check(root: &Path, since: &str) -> Result<(usize, Checked), String> {
             }
         }
     }
-    // Who changes the rules, the programs or what can switch them off changes what holds. That is for a person. Of a project inside the project that wasn't fetched, git
-    // names only the folder.
+    // Who changes the rules, the programs or what can switch them off changes what holds. That is for a person. So does who changes a folder or a link on the way to
+    // them, or a project inside the project, of which git names only the folder.
     let mut own = own_names(root);
-    let unfetched = changed.keys().filter(|name| name.ends_with('/')).map(|name| form::exactly(name)).filter(|folder| own.iter().any(|own| own.starts_with(folder.as_str())));
-    // A pattern takes no `/` at its end, so it says that it means what lies in the folder.
-    let unfetched: Vec<String> = unfetched.map(|folder| folder + "*").collect();
-    own.extend(unfetched);
+    let on_the_way = changed.keys().map(|name| name.trim_end_matches('/')).filter(|name| own.iter().any(|own| form::next_below(own, name).is_some()));
+    // A pattern takes no `/` at its end, so what lies in a folder has its own.
+    let on_the_way: Vec<String> = on_the_way.map(form::exactly).flat_map(|name| [format!("{name}/*"), name]).collect();
+    own.extend(on_the_way);
     let own = follow::of_a_change(root, apply::guards(own).collect(), &changed)?;
     let mut found = follow::of_a_change(root, items, &changed)?;
     found.asks.extend(own.asks);
@@ -128,9 +128,10 @@ fn covering(root: &Path, path: &Path) -> impl Iterator<Item = String> {
     git_names(root, path).into_iter().flat_map(|name| [format!("{name}/*"), name])
 }
 
-/// Adds those behind each link in this folder. A link can lead in a circle, so each folder is read once.
+/// Adds those behind each link in this folder of the repository. A link can lead in a circle, so each folder is read once.
 fn behind(root: &Path, folder: &Path, seen: &mut BTreeSet<PathBuf>, names: &mut Vec<String>) {
-    let Some(real) = folder.canonicalize().ok().filter(|real| seen.insert(real.clone())) else { return };
+    // Outside the repository nothing can change with it, and there can be no end to read.
+    let Some(real) = folder.canonicalize().ok().filter(|real| real.starts_with(root) && seen.insert(real.clone())) else { return };
     for entry in std::fs::read_dir(real).into_iter().flatten().flatten().map(|entry| folder.join(entry.file_name())) {
         if entry.is_symlink() {
             names.extend(covering(root, &entry));
