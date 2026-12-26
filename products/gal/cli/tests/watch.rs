@@ -174,6 +174,21 @@ fn a_refused_end_is_named_by_the_rules_broken() {
     assert_eq!(watch["which"][0]["rules"], json!(["deny finish test/* one case"]), "{watch}");
 }
 
+/// One action can be against many rules. Only ten are named, so the report stays one that the services take.
+#[test]
+fn only_ten_rules_of_a_refusal_are_named() {
+    let it = Place::new();
+    let rule = |end: usize| format!("[[control]]\nafter = {{ effect = \"read\", target = \"test/*\" }}\non = {{ effect = \"run\", target = \"{}*\" }}\ndecide = \"deny\"\n", &"make publish now"[..end]);
+    it.rules(&(1..=12).map(rule).collect::<String>());
+    it.gal(&["apply", "--for", "claude"]);
+    it.an_hour_ago();
+    it.asks("claude", "one", "PreToolUse", "cat test/a.py");
+    it.asks("claude", "one", "PostToolUse", "cat test/a.py");
+    assert!(it.asks("claude", "one", "PreToolUse", "make publish now").contains("deny"));
+    let watch = it.watch("Claude Code");
+    assert_eq!(watch["which"][0]["rules"].as_array().map(Vec::len), Some(10), "{watch}");
+}
+
 /// A service from before the list of what was refused takes the report without it.
 #[test]
 fn an_older_service_gets_the_report_without_the_list() {

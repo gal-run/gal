@@ -26,8 +26,9 @@ const END: u64 = 2 << 20;
 const LONGER: u64 = 16 << 20;
 /// The agent writes its list a little before or after it asks.
 const NEAR: i64 = 10;
-/// So many of the last refusals of an agent are named.
+/// So many of the last refusals of an agent are named, and so many rules of each. More would be a report that the services don't take.
 const LISTED: usize = 20;
+const NAMED: usize = 10;
 
 /// What is known about one agent in one project, with times in seconds since 1970.
 #[derive(Debug, Clone, PartialEq)]
@@ -85,7 +86,7 @@ pub fn mark(root: &Path, agent: Agent, session: &str, refused: Option<&[String]>
     let now = SystemTime::now();
     if let Some(rules) = refused {
         let named: BTreeSet<String> = rules.iter().map(|rule| short(clean(rule))).collect();
-        let named: String = named.iter().map(|rule| format!("\t{rule}")).collect();
+        let named: String = named.iter().take(NAMED).map(|rule| format!("\t{rule}")).collect();
         // Written at once, so that what two hooks write at the same time doesn't get mixed.
         let _ = file.write_all(format!("{}\n{named}\n", seconds(now)).as_bytes());
     }

@@ -16,7 +16,7 @@ It sends:
 - **Who decided:** each rule that refuses, asks or allows, with its [owner and its date](format.md#who-decided-and-until-when).
 - **What holds:** what the last [`gal try`](try.md) saw on this computer, for each rule and agent. If nobody has tried the rules here, it says so and sends nothing about them.
 - **Who asks:** when each agent here last asked `gal`, how often it was refused something in the last 7 days, and when it worked without asking.
-- **What was refused:** for the last 20 refusals of each agent, when it was and which rules refused. Never the command, the file or what you asked for. The project's page lists them for all computers. Only what `gal` refused is in it, not what an agent's own settings refuse without it. An older service takes the report without them.
+- **What was refused:** for the last 20 refusals of each agent, when it was and which rules refused, up to ten of them. Never the command, the file or what you asked for. The project's page lists them for all computers. Only what `gal` refused is in it, not what an agent's own settings refuse without it. An older service takes the report without them.
 - **Whose rules:** if this computer follows [the rules of a company](company.md), their number, their last day, and what is wrong with them.
 
 What holds, who decided and who asks go only if your project has a `.agents/rules.gal`. What holds is named as `gal try` shows it, so a `say` that was tried is in it. All three hold what your computer calls itself. Set `GAL_COMPUTER` to give it another name. No other text of a file is sent. Names can say something too, so look at `gal send --show` first if that matters to you.

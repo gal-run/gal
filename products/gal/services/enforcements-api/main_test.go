@@ -273,12 +273,14 @@ func TestWhatWasRefusedIsListed(t *testing.T) {
 	equal(t, list(), "11:59 | tower | Claude Code | deny read .env", "11:00 | laptop | Claude Code | deny run git push*")
 	// Only the rules' names come in, never what was refused, and only so many.
 	for name, body := range map[string]string{
-		"the command":     report("laptop", fmt.Sprintf(`{"at":%d,"rules":["r"],"command":"cat .env"}`, start.Unix())),
-		"a rule too long": report("laptop", one(0, strings.Repeat("x", api.Longest+1))),
-		"a time to come":  report("laptop", one(-2*time.Hour, "r")),
-		"no time":         report("laptop", `{"rules":["r"]}`),
-		"too many":        report("laptop", slices.Repeat([]string{one(0, "r")}, 21)...),
-		"too many rules":  report("laptop", fmt.Sprintf(`{"at":%d,"rules":[%s"r"]}`, start.Unix(), strings.Repeat(`"r",`, 100))),
+		"the command":      report("laptop", fmt.Sprintf(`{"at":%d,"rules":["r"],"command":"cat .env"}`, start.Unix())),
+		"a rule too long":  report("laptop", one(0, strings.Repeat("x", api.Longest+1))),
+		"a time to come":   report("laptop", one(-2*time.Hour, "r")),
+		"no time":          report("laptop", `{"rules":["r"]}`),
+		"no rule":          report("laptop", fmt.Sprintf(`{"at":%d,"rules":[]}`, start.Unix())),
+		"no list of rules": report("laptop", fmt.Sprintf(`{"at":%d}`, start.Unix())),
+		"too many":         report("laptop", slices.Repeat([]string{one(0, "r")}, 21)...),
+		"too many rules":   report("laptop", fmt.Sprintf(`{"at":%d,"rules":[%s"r"]}`, start.Unix(), strings.Repeat(`"r",`, 100))),
 	} {
 		if code, said := r.do("PUT", "/v1/proofs/shop/a1", body); code != 400 {
 			t.Errorf("%s: %d %s", name, code, said)

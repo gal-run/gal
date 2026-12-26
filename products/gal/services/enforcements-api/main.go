@@ -107,8 +107,9 @@ func (p Proof) check(now time.Time) error {
 			if r.At <= 0 || r.At > now.Add(time.Hour).Unix() {
 				return errors.New("a time isn't in the future")
 			}
-			if len(r.Rules) > 100 {
-				return errors.New("a refusal names at most 100 rules")
+			// Without a rule it would say nothing, and the page that lists it couldn't be shown.
+			if len(r.Rules) == 0 || len(r.Rules) > 100 {
+				return errors.New("a refusal names 1 to 100 rules")
 			}
 			texts = append(texts, r.Rules...)
 		}
