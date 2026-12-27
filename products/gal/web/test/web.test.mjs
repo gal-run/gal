@@ -85,6 +85,8 @@ test('without a project the first page says how to send one', async () => {
   const html = (await response.text()).replaceAll('<!-- -->', '')
   assert.match(html, /<code>gal scan<\/code>/)
   assert.match(html, /<code>gal send<\/code>/)
+  const { version } = JSON.parse(readFileSync(join(WEB, 'package.json'), 'utf8'))
+  assert.ok(html.includes(`<a class="version" href="https://github.com/gal-run/gal/releases/tag/v${version}">GAL ${version}</a>`), 'the page says which version it is')
 })
 
 test('a project shows the words of the command: what arrives and what to do', async () => {

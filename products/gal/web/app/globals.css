@@ -67,6 +67,7 @@ td small { display: block; margin-top: .125rem; font-size: .8125rem }
 .account span { overflow-wrap: anywhere; min-width: 0 }
 .account small { display: block }
 .account button { flex: none }
+.version { display: block; margin: 1rem .75rem 0; color: var(--muted); font-size: .8125rem }
 /* Signing in is a page of its own, without the others beside it. */
 body:has(.sign-in) { display: block }
 body:has(.sign-in) aside { display: none }

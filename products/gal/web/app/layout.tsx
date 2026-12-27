@@ -4,6 +4,7 @@ import { connection } from 'next/server'
 import { Account } from '@/components/Account'
 import { Navigation } from '@/components/Navigation'
 import { accounts } from '@/lib/account'
+import manifest from '@/package.json'
 import './globals.css'
 
 export const metadata: Metadata = { title: { default: 'GAL', template: '%s | GAL' }, icons: '/logo.svg' }
@@ -23,6 +24,7 @@ export default async function Layout({ children }: { children: ReactNode }) {
         </div>
         <Navigation team={!!accounts()} />
         <Account />
+        <a className="version" href={`https://github.com/gal-run/gal/releases/tag/v${manifest.version}`}>GAL {manifest.version}</a>
       </aside>
       <main>{children}</main>
     </body>
