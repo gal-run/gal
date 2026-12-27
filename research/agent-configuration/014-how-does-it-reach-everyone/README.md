@@ -29,7 +29,7 @@ eight that were missing. We ran two agents 125 times, read 320 problem reports, 
 | Q13 | Skills for it? | One. Of 27 agents, 24 read the format as written and two with limits. | One short skill: run the scan, explain it, propose a fix. |
 | Q18 | Does a rule hold everywhere? | In a subagent, yes, as in the main agent. Not in the maker's cloud: files on the computer don't reach it. | Say where a rule doesn't reach. |
 | Q23 | What if our service is down? | Nothing changes, since the rule is a file on the computer. It must stay so when we host. | Hosting may deliver rules, never decide them. |
-| Q26 | One change pushed into many repositories, or signed company rules? | Signed rules for every computer that joined and for a machine that a setup step prepares: the rules change in one place. Not known yet for the makers' clouds. The measurement found a fault: `gal join` gave a new machine no rule and reported success. | The fault is repaired. CI and cloud setup steps run `gal join --everyone`. No push to many repositories until the clouds are tried. |
+| Q26 | One change pushed into many repositories, or signed company rules? | Signed rules for every computer that joined and for a machine that a setup step prepares: the rules change in one place. Not known yet for the makers' clouds. The measurement found a fault: `gal join` gave a new machine no rule and reported success. | The fault is repaired. CI jobs run `gal join --everyone`; whether a cloud's setup step can is open. No push to many repositories until the clouds are tried. |
 
 ## Questions that don't change what we do now
 
