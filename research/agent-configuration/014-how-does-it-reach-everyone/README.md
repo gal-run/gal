@@ -82,6 +82,9 @@ The repair: `gal join` also finds an agent by its program, and fails when it fin
 entry, and the cell without an agent failed and wrote nothing. `gal join --everyone`, which writes the administrator's settings, held before the repair too:
 our test with the four real agents and a stand-in model reads no closed file, with programs switched off by the person and nothing trusted
 (`what_an_administrator_gives_holds_for_everyone`).
+On GitHub's Ubuntu images every account may write to `/usr/local/bin` ([their build script](sources.md)), so `gal` can't lie there on such a runner.
+[Our GitHub Action](../../../products/gal/action/action.yml) puts it elsewhere, and its test runs it with that permission
+(`the_action_gives_a_runner_the_companys_rules`).
 
 `gal try --company` answered "partly" in cells where `join` had written nothing: it tries the rules in its own copy, so it doesn't show whether this computer
 has them. That is still to be repaired.

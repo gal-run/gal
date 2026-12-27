@@ -22,6 +22,7 @@ All read on 23 December 2026.
 | Codex cloud environments, read 27 December 2026 | <https://learn.chatgpt.com/docs/environments/cloud-environments> |
 | GitHub Copilot's agent environment, read 27 December 2026 | <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment> |
 | Jules environments, read 27 December 2026 | <https://jules.google/docs/environment/> |
+| GitHub's Ubuntu runner image opens `/usr/local/bin` to every account, read 27 December 2026 | <https://github.com/actions/runner-images/blob/main/images/ubuntu/scripts/build/install-nodejs.sh> |
 
 The sentences quoted from Anthropic: "If the fetch fails, a session that does start runs without server-managed settings, and endpoint-managed settings still apply." and "Endpoint-managed settings don't reach
 cloud sessions in Anthropic-hosted environments".

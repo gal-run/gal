@@ -124,6 +124,9 @@ pub fn entries(program: &str) -> Vec<Entry> {
     Agent::ALL.into_iter().filter(|a| *a != Agent::Antigravity).map(one).collect()
 }
 
+/// A folder that only an administrator can write to, also where /usr/local/bin is open to others, as on GitHub's runners.
+const ADMINISTRATORS: &str = if cfg!(target_os = "macos") { "/usr/local/gal" } else { "/usr/libexec/gal" };
+
 /// The gal that everyone's agents would start: this one, if only an administrator can change it.
 pub fn program() -> Result<String, String> {
     let path = std::env::current_exe().and_then(|p| p.canonicalize()).map_err(|e| format!("gal doesn't find itself: {}", e.kind()))?;
@@ -131,7 +134,7 @@ pub fn program() -> Result<String, String> {
     if std::env::var_os("GAL_TEST_MANAGED").is_some() {
         return Ok(path.to_string_lossy().into());
     }
-    if is_safe(&path) { Ok(path.to_string_lossy().into()) } else { Err(format!("everyone's agents would start {}, and somebody who isn't an administrator can change it. Put gal where only an administrator can write, such as /usr/local/bin, and start it from there", path.display())) }
+    if is_safe(&path) { Ok(path.to_string_lossy().into()) } else { Err(format!("everyone's agents would start {}, and somebody who isn't an administrator can change it. Put gal where only an administrator can write, such as {ADMINISTRATORS}, and start it from there", path.display())) }
 }
 
 /// Can only an administrator change this file, or put another one in its place?

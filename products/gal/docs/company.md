@@ -80,7 +80,19 @@ A project's own `.agents/rules.gal` stays as it is and counts beside them. The s
 
 In Codex, type `/hooks` once and trust it.
 
-**In a CI job** nobody can type that. In a step after the agent is installed, give the rules to [everyone on the machine](#for-everyone-on-a-computer): put `gal` in `/usr/local/bin` and run `sudo gal join company.gal --key KEY --everyone`. We haven't tried this with agents in their makers' clouds.
+**In a CI job** nobody can type that. Give the rules to [everyone on the machine](#for-everyone-on-a-computer) instead. In GitHub Actions one step does it, before the agent runs:
+
+```yaml
+- uses: actions/checkout@v4   # if the rules are a file in your repository
+- uses: gal-run/gal/products/gal/action@v0.9.3
+  with:
+    rules: company.gal   # or its https address
+    key: KEY
+```
+
+The step installs `gal` where only an administrator can write, gives the rules to every agent on the runner, and fails the job if they aren't signed with your key. On a runner of your own they stay after the job. GitHub's runners give a job `sudo` without a password, so take the rules there as a guard on the agent, not as a wall around the job. We tried the step with a local runner set up like GitHub's Ubuntu ones, not yet on GitHub or on a Mac.
+
+Elsewhere, install `gal` [for everyone](#for-everyone-on-a-computer) and run `sudo gal join company.gal --key KEY --everyone`. We haven't tried this with agents in their makers' clouds.
 
 `gal send` tells your team which number a computer has. The web app shows it under Computers: where the newest rules count, where they are old, and which computer nobody has heard of for a week.
 
@@ -105,7 +117,7 @@ Antigravity CLI reads no file of an administrator. There the rules hold only aft
 
 On a Mac these folders lie in `/Library/Application Support`. The rules and your key lie in `/etc/gal`, on a Mac in `/Library/Application Support/GAL`. We tried all four agents on Linux with switched-off programs, and not yet on a Mac.
 
-- **`gal` has to lie where only an administrator can write**, such as `/usr/local/bin`. Otherwise somebody could put another program in its place, and `gal join` says so.
+- **`gal` has to lie where only an administrator can write**, such as `/usr/local/bin`. Otherwise somebody could put another program in its place, and `gal join` says so. Some computers let others write to that folder, GitHub's Ubuntu runners for one. There `gal` gets a folder of its own, `/usr/libexec/gal` (on a Mac `/usr/local/gal`): `curl -fsSL https://raw.githubusercontent.com/gal-run/gal/main/products/gal/release/install.sh | sudo env GAL_DIR=/usr/libexec/gal sh`, and then `sudo /usr/libexec/gal/gal join …`.
 - **If one of these files is there already**, `gal` changes nothing in it and shows you what to add.
 - **New rules** arrive as before. A session keeps newer ones in the person's home folder, and takes them only with the key from the administrator's folder. If a person deletes them there, the administrator's own copy counts until the next look. Run the command again from time to time, so that this copy isn't old.
 - **If the maker's server or your device management sends settings too**, Claude Code may leave these files out. `gal try --company` shows whether the rules hold.

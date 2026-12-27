@@ -1,0 +1,24 @@
+name: GAL company rules
+description: Gives the coding agents of a job your company's signed rules, for everyone on the runner.
+inputs:
+  rules:
+    description: The signed rules, a file in your repository or an https address.
+    required: true
+  key:
+    description: The public key that they are signed with, as `gal sign` prints it.
+    required: true
+runs:
+  using: composite
+  steps:
+    - shell: sh
+      env:
+        GAL_RULES: ${{ inputs.rules }}
+        GAL_KEY: ${{ inputs.key }}
+      # The gal of the same version as this action; its script checks the sum. Agents start it from the rules, so it goes where only an
+      # administrator can write: GitHub's Ubuntu images let everyone write to /usr/local/bin. The rules go to the administrator's
+      # settings of each agent, so they also hold for an agent that a later step installs.
+      run: |
+        case $(uname -s) in Darwin) dir=/usr/local/gal ;; *) dir=/usr/libexec/gal ;; esac
+        sudo env GAL_DIR=$dir sh "$GITHUB_ACTION_PATH/../release/install.sh"
+        sudo $dir/gal join "$GAL_RULES" --key "$GAL_KEY" --everyone
+        echo $dir >> "$GITHUB_PATH"

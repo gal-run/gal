@@ -2,6 +2,16 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## [Unreleased]
+
+### Added
+
+- **A GitHub Action for company rules.** One step gives a job's coding agents your company's signed rules: [company rules in CI](docs/company.md).
+
+### Fixed
+
+- **Company rules in CI.** Our advice to put `gal` in `/usr/local/bin` failed on GitHub's Ubuntu runners, where everyone may write to that folder, and `gal join --everyone` advised the same folder again. It now names one that only an administrator can write to.
+
 ## [0.9.2](https://github.com/gal-run/gal/releases/tag/v0.9.2) - 2026-12-27
 
 ### Fixed
