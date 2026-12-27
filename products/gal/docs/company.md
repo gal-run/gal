@@ -68,7 +68,7 @@ A project's own `.agents/rules.gal` stays as it is and counts beside them. The s
 
 ## Join
 
-`gal join` puts one small entry into the settings of each agent that it finds in the home folder: Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode. With it, the agent asks `gal` before and after each action. Everything else in these files stays.
+`gal join` puts one small entry into the settings of each agent that is installed: Claude Code, Codex, Gemini CLI, Antigravity CLI and OpenCode. It finds them by their folder in your home folder or by their program on your `PATH`, so also one that nobody has started yet. With none installed, it says so and changes nothing. With it, the agent asks `gal` before and after each action. Everything else in these files stays.
 
 | | |
 |---|---|
@@ -79,6 +79,8 @@ A project's own `.agents/rules.gal` stays as it is and counts beside them. The s
 | `gal try --company` | [breaks each of them on purpose](try.md), and shows which ones hold in your agents |
 
 In Codex, type `/hooks` once and trust it.
+
+**In a CI job** nobody can type that. In a step after the agent is installed, give the rules to [everyone on the machine](#for-everyone-on-a-computer): put `gal` in `/usr/local/bin` and run `sudo gal join company.gal --key KEY --everyone`. We haven't tried this with agents in their makers' clouds.
 
 `gal send` tells your team which number a computer has. The web app shows it under Computers: where the newest rules count, where they are old, and which computer nobody has heard of for a week.
 

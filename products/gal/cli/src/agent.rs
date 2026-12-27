@@ -156,6 +156,11 @@ impl Agent {
         }
     }
 
+    /// Whether its program is on this computer.
+    pub fn installed(self) -> bool {
+        std::env::var_os("PATH").is_some_and(|path| std::env::split_paths(&path).any(|folder| folder.join(self.word()).is_file()))
+    }
+
     pub fn name(self) -> &'static str {
         match self {
             Agent::Claude => "Claude Code",

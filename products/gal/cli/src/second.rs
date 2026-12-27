@@ -24,10 +24,9 @@ pub struct Asked<'a> {
 
 /// The one of the two that is installed here. If both are, the one that works here is asked, because its person has signed in there.
 pub fn installed(works: Agent) -> Option<Agent> {
-    let folders: Vec<PathBuf> = std::env::split_paths(&std::env::var_os("PATH")?).collect();
     let mut both = [Agent::Claude, Agent::Codex];
     both.sort_by_key(|a| *a != works);
-    both.into_iter().find(|a| folders.iter().any(|f| f.join(a.word()).is_file()))
+    both.into_iter().find(|a| a.installed())
 }
 
 /// A name for a question or a file, which nobody can find another one for.

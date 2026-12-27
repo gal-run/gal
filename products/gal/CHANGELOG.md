@@ -2,6 +2,12 @@
 
 What changed in [GAL](README.md), newest first, in the [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) layout. Versions follow [Semantic Versioning](https://semver.org/spec/v2.0.0.html): the command, the services and the web app share one number, and the tag is `v` plus that number. Before 1.0.0, a minor version may change a command, its JSON or an endpoint; the entry says so.
 
+## [Unreleased]
+
+### Fixed
+
+- **`gal join` reaches an agent that nobody has started yet.** On a new computer or in a CI job it gave the company's rules to no agent and still ended with success. It now finds an agent by its program too, and when it finds none, it says so and fails.
+
 ## [0.9.1](https://github.com/gal-run/gal/releases/tag/v0.9.1) - 2026-12-27
 
 ### Added

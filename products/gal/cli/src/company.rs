@@ -748,6 +748,9 @@ fn join(home: &Path, from: &str, key: Option<String>, programs: bool) -> Result<
     }
     // Everything that has to change is read before the first file is written.
     let agents = agents(home);
+    if agents.is_empty() {
+        return Err("no coding agent is installed here: none has a folder in your home folder or a program on your PATH. Install one and run this again, or give the rules to everyone on this computer with --everyone, as an administrator".into());
+    }
     let changes = agents.iter().map(|a| settings(home, *a, true)).collect::<Result<Vec<_>, _>>()?;
     let set = pin.take(&place, &text)?;
     changes.into_iter().try_for_each(|c| carry_out(home, c))?;
@@ -857,9 +860,10 @@ fn names(agents: &[Agent]) -> String {
     }
 }
 
-/// The agents that a person has on this computer: those that keep something in the home folder.
+/// The agents that a person has on this computer: those that keep something in the home folder, and those whose program is installed. On a new
+/// computer or in a CI job, nobody has started one yet.
 fn agents(home: &Path) -> Vec<Agent> {
-    Agent::ALL.into_iter().filter(|a| home.join(folder(*a)).is_dir()).collect()
+    Agent::ALL.into_iter().filter(|a| home.join(folder(*a)).is_dir() || a.installed()).collect()
 }
 
 /// Where an agent keeps something in the home folder.

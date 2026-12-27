@@ -112,6 +112,31 @@ const AGENTS: [&str; 4] = ["claude", "codex", "gemini", "opencode"];
 const DAY: &str = "2026-12-24";
 
 #[test]
+fn join_reaches_an_agent_that_nobody_has_started_yet() {
+    // A new computer, or a CI job: nothing of an agent is in the home folder.
+    let it = Computer::new();
+    let key = it.sign(&["--as", "Acme"]);
+    for folder in [".claude", ".codex", ".gemini", ".config"] {
+        let _ = fs::remove_dir_all(it.home.join(folder));
+    }
+    // The PATH holds only what this test installs, so no agent of the computer that runs it counts.
+    let programs = it.home.with_file_name("programs");
+    let join = |args: &[&str]| {
+        let out = Command::new(env!("CARGO_BIN_EXE_gal")).arg("join").args(args).env_clear().env("PATH", &programs).env("HOME", &it.home)
+            .env("GAL_TEST_TODAY", DAY).env("GAL_TEST_MANAGED", it.managed()).current_dir(&it.home).output().unwrap();
+        if out.status.success() { Ok(text(&out)) } else { Err(text(&out)) }
+    };
+    let said = join(&[&it.signed(), "--key", &key]).unwrap_err();
+    assert!(said.contains("no coding agent is installed here"), "{said}");
+    assert!(!it.home.join(".agents/company.json").exists(), "it took the rules although they reach nothing");
+    put(&programs.join("claude"), "");
+    let said = join(&[&it.signed(), "--key", &key]).unwrap();
+    assert!(said.contains("They count in every project, in Claude Code."), "{said}");
+    assert!(fs::read_to_string(it.home.join(".claude/settings.json")).unwrap().contains("follow claude company"));
+    assert!(!it.home.join(".codex").exists() && !it.home.join(".gemini").exists());
+}
+
+#[test]
 fn a_company_has_one_file_and_it_counts_in_every_project() {
     let (it, _) = Computer::joined();
     for agent in AGENTS {
