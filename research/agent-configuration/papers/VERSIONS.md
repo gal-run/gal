@@ -18,6 +18,12 @@ The studies that are printed behind a paper have a history of their own, in thei
 
 ## Configuration
 
+### 1.1.0, 27 December 2026
+
+Question 26 of study 014: whether signed company rules can take the place of one change pushed into many repositories. A paragraph in § 20 and a row in Appendix A.4. Nothing that stood before has changed.
+
+`sha256 b2b6ac83823b43c524f143b800d72937527c9c84cb4047ae6d3048878ce56878`
+
 ### 1.0.0, 23 December 2026
 
 The first version that shows its number. It is the text of *A Query Is All You Need: The Physical Properties and Primitives of Agentic Configurations* as it has stood in this repository since 24 December 2026. It rests on 29 studies. The PDF prints them as they are today, so some say more in it than in the PDF before, study 026 above all: it has two more agents, and what its last reviews found.

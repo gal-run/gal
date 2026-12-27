@@ -18,6 +18,10 @@ All read on 23 December 2026.
 | Atlassian: hosted revenue | <https://www.businesswire.com/news/home/20260806396002/en/> |
 | MongoDB: hosted share | <https://www.barchart.com/story/news/518068/mongodb-inc-announces-fourth-quarter-fiscal-2026-financial-results> |
 | Problem reports | the public trackers of 16 agents on GitHub; numbers in [`data/issues-coded-20261223.tsv`](data/issues-coded-20261223.tsv) |
+| Claude Code on the web: setup scripts and managed settings, read 27 December 2026 | <https://code.claude.com/docs/en/cloud-environments>, <https://code.claude.com/docs/en/server-managed-settings> |
+| Codex cloud environments, read 27 December 2026 | <https://learn.chatgpt.com/docs/environments/cloud-environments> |
+| GitHub Copilot's agent environment, read 27 December 2026 | <https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/customize-the-agent-environment> |
+| Jules environments, read 27 December 2026 | <https://jules.google/docs/environment/> |
 
 The sentences quoted from Anthropic: "If the fetch fails, a session that does start runs without server-managed settings, and endpoint-managed settings still apply." and "Endpoint-managed settings don't reach
 cloud sessions in Anthropic-hosted environments".

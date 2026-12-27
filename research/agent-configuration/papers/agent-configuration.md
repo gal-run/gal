@@ -1,6 +1,6 @@
 # Supplement: Everything Behind the Paper
 
-Shay Panuilov · GAL Runtime · shay@gal.run · 23 December 2026 · Version 1.0.0
+Shay Panuilov · GAL Runtime · shay@gal.run · 27 December 2026 · Version 1.1.0
 
 ## Introduction
 
@@ -659,6 +659,8 @@ That sources of information have only a partial order is Blackwell's theorem [45
 
 **When models get better.** A better model needs fewer bits, because it can work out more (§ 17). It never needs none, as long as people decide something freely. We therefore expect instruction files to become shorter and their arrival to matter more, since what remains in them is what can't be guessed.
 
+**For companies.** Rules that many projects share need one home. It can be a signed set that each computer takes, or a copy that is pushed into every repository. We tried the first on a machine that starts empty, as a CI job does (question 26 of [study 014](../014-how-does-it-reach-everyone/)). Signed rules reach every computer that joined and every machine that a setup step prepares, with one change in one place. The makers' clouds read the files in a repository, and some also their own administrator's settings. Whether they read what a setup step writes, we haven't tried. The measurement also showed why arrival has to be checked: our released program gave a new machine no rule and reported success.
+
 **For standards.** A shared format isn't enough for shared behaviour. What has to be shared is the meaning: two halves, two questions and five words, and the four rules behind Theorems 22 and 23. `AGENTS.md` succeeded as a name and a format. What is missing is the reading rule: which file wins, how files add up, what happens at the limit, and what is reported.
 
 **For work on contexts and on enforcement.** Both start from the same loop. Which guidance is best for a model is a question of measurement, and the missing bits are its unit. Whether a rule holds is a question for the controls alone, and Theorem 18 says for which rules it can be answered with yes.
@@ -927,7 +929,7 @@ This has consequences that everybody can use. A model can't know what you decide
 
 ### A.4 Practical questions
 
-While this work was under way we collected 25 practical questions, registered them before measuring and answered them in [study 014](../014-how-does-it-reach-everyone/). Several answers concern whether a rule holds, which we leave to later work.
+While this work was under way we collected 25 practical questions, and on 27 December 2026 a 26th. We registered each before measuring and answered them in [study 014](../014-how-does-it-reach-everyone/). Several answers concern whether a rule holds, which we leave to later work.
 
 **Table 16.** Practical questions about agent configuration and what we found. *J* marks a judgement.
 
@@ -938,6 +940,7 @@ While this work was under way we collected 25 practical questions, registered th
 | Do a company's managed settings conflict with files in the project? | They can. One setting switches the project's rules off. They can also carry the same rule. |
 | Is distribution needed with one provider? | Hardly. Its own settings and plugins do it. |
 | With several providers? | Yes. One maker's managed settings did nothing for another's agent. |
+| One change pushed into many repositories, or signed company rules? | Signed rules, for computers that joined and machines that a setup step prepares. Not tried in the makers' clouds. |
 | Should a tool have managed settings of its own? | No. It should write into those of each maker. |
 | Is there more to it than one company's need? | *J.* Copying files is easy to imitate. Tested answers per agent and version take continued work. |
 | What problem do people have? | Not loaded, then not enforced (Figure 8). |

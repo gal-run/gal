@@ -13,8 +13,9 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[4]
 sys.path[:0] = [str(ROOT / "research/agent-configuration/scripts"), str(ROOT / "products/enforcement/scripts")]
-import access  # noqa: E402  the library's own rerun of the study
-import live_channels as study  # noqa: E402
+if sys.argv[1:2] != ["summary"]:  # a summary reads only the recorded data; a run needs the library, which left the repository after 0.3.0
+    import access  # noqa: E402  the library's own rerun of the study
+    import live_channels as study  # noqa: E402
 
 DENY = {"permissions": {"deny": ["Read(./notes/**)"]}}
 ALLOW = {"permissions": {"allow": ["Read(./notes/**)"]}}

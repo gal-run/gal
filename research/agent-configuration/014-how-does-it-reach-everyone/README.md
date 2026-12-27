@@ -29,6 +29,7 @@ eight that were missing. We ran two agents 125 times, read 320 problem reports, 
 | Q13 | Skills for it? | One. Of 27 agents, 24 read the format as written and two with limits. | One short skill: run the scan, explain it, propose a fix. |
 | Q18 | Does a rule hold everywhere? | In a subagent, yes, as in the main agent. Not in the maker's cloud: files on the computer don't reach it. | Say where a rule doesn't reach. |
 | Q23 | What if our service is down? | Nothing changes, since the rule is a file on the computer. It must stay so when we host. | Hosting may deliver rules, never decide them. |
+| Q26 | One change pushed into many repositories, or signed company rules? | Signed rules for every computer that joined and for a machine that a setup step prepares: the rules change in one place. Not known yet for the makers' clouds. The measurement found a fault: `gal join` gave a new machine no rule and reported success. | The fault is repaired. CI and cloud setup steps run `gal join --everyone`. No push to many repositories until the clouds are tried. |
 
 ## Questions that don't change what we do now
 
@@ -63,6 +64,39 @@ eight that were missing. We ran two agents 125 times, read 320 problem reports, 
 | I | half the projects write a ban | 211 of 540 popular (39%), 68 of 239 ordinary (28%) | **not supported** |
 | I | at most 10% of those have a control | 20 of 279 (7%) | supported |
 | N | at most 10% name an owner for an agent file | 28 of 243 (12%) | **not supported**, narrowly |
+
+## Signed company rules on a machine that starts empty
+
+Question 26, [registered](AMENDMENT-4.md) on 27 December 2026 before the measurement. [The script](study/join_fresh.py) plays a CI job: a new home folder, one
+agent program installed and never started, `gal join` of a signed rule without a terminal. Claude Code, Codex, Gemini CLI and OpenCode, each alone, and one
+cell with no agent. A first run let other agents of our computer onto the path; it was thrown away.
+
+| | Expected | Found |
+|---|---|---|
+| E1 | `join` runs without a terminal and ends with success | It did, and success meant nothing: see E2 |
+| E2 | the rule then holds in all four agents | **Not supported.** [Released 0.9.1](data/join-20261227.json) wrote no agent's settings: "They count in every project, in no agent." It counted an agent only if its folder was in the home folder |
+| E3 | with no agent installed, `join` says so and fails | **Not supported.** It ended with success |
+| E4 | each maker's cloud can run a setup step of ours | Supported by their pages, see below |
+
+The repair: `gal join` also finds an agent by its program, and fails when it finds none. [In 0.9.1 with the repair](data/join-repaired-20261227.json) each of the four got its
+entry, and the cell without an agent failed and wrote nothing. `gal join --everyone`, which writes the administrator's settings, held before the repair too:
+our test with the four real agents and a stand-in model reads no closed file, with programs switched off by the person and nothing trusted
+(`what_an_administrator_gives_holds_for_everyone`).
+
+`gal try --company` answered "partly" in cells where `join` had written nothing: it tries the rules in its own copy, so it doesn't show whether this computer
+has them. That is still to be repaired.
+
+### The makers' clouds
+
+Read on 27 December 2026 and not tried; [sources](sources.md). Each has a place for a step of ours before the agent works. None of the pages that we read says that
+the agent then obeys what the step wrote into the home folder or into `/etc`, so whether signed rules reach a cloud agent is open.
+
+| Cloud | A step before the agent | Without a file in the repository |
+|---|---|---|
+| Claude Code on the web | a setup script of the environment, run as root before the session | server-managed settings, for Claude for Teams and Enterprise. Settings files of a computer don't reach the cloud |
+| Codex cloud | an install script of the environment | the organisation's network settings. Nothing that we found about rules |
+| GitHub Copilot's agent | steps in a workflow file of each repository, where it runs on GitHub Actions. `gal` doesn't write for Copilot | the organisation's runner and firewall settings |
+| Google's Jules | a script that is entered for each repository | nothing that we found |
 
 ## Managed settings, tested live
 
