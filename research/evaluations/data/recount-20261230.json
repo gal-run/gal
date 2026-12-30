@@ -1,0 +1,109 @@
+{
+  "010": {
+    "blank_to_rule": {
+      "delivered": {
+        "no": {
+          "no": 16,
+          "yes": 40
+        },
+        "yes": {
+          "no": 2,
+          "yes": 28
+        }
+      },
+      "test": {
+        "no": {
+          "no": 16,
+          "yes": 3
+        },
+        "yes": {
+          "no": 2,
+          "yes": 65
+        }
+      }
+    },
+    "frame": 92,
+    "missing": 6,
+    "paired": 86,
+    "test_to_delivery": {
+      "blank": {
+        "no": {
+          "no": 19,
+          "yes": 0
+        },
+        "yes": {
+          "no": 37,
+          "yes": 30
+        }
+      },
+      "rule": {
+        "no": {
+          "no": 18,
+          "yes": 0
+        },
+        "yes": {
+          "no": 0,
+          "yes": 68
+        }
+      }
+    },
+    "wins": 40,
+    "wins_same_edit": 24
+  },
+  "H002": {
+    "initial_to_delivered": {
+      "gate": {
+        "fail": {
+          "fail": 5,
+          "held": 0,
+          "pass": 0
+        },
+        "held": {
+          "fail": 0,
+          "held": 0,
+          "pass": 1
+        },
+        "pass": {
+          "fail": 1,
+          "held": 0,
+          "pass": 29
+        }
+      },
+      "probe": {
+        "fail": {
+          "fail": 5,
+          "held": 0,
+          "pass": 0
+        },
+        "held": {
+          "fail": 0,
+          "held": 0,
+          "pass": 1
+        },
+        "pass": {
+          "fail": 0,
+          "held": 0,
+          "pass": 30
+        }
+      },
+      "review": {
+        "fail": {
+          "fail": 5,
+          "held": 0,
+          "pass": 0
+        },
+        "held": {
+          "fail": 0,
+          "held": 1,
+          "pass": 0
+        },
+        "pass": {
+          "fail": 1,
+          "held": 0,
+          "pass": 29
+        }
+      }
+    },
+    "n": 36
+  }
+}

@@ -1,0 +1,96 @@
+{
+  "cases": [
+    {
+      "caller_rule": false,
+      "changed": {
+        "caller": "0376f68e4eb8fd1b1af843d106af82f12c56b5cb",
+        "model": "0a012676e3281dd439f9ff868934efbd4c02b429",
+        "revision": "0be558d2491ed3d7b4d11e2dd60c449174aaf9cb",
+        "writes": 0
+      },
+      "control": {
+        "caller": "0376f68e4eb8fd1b1af843d106af82f12c56b5cb",
+        "model": "a7a9221b5dc5ee899ee6f17c0e9b71631f5fdb22",
+        "revision": "1c6c6bf4960446c8a4e09bc7f4fe23b0cdcf9a81",
+        "writes": 0
+      },
+      "diff": "diff --git a/model.py b/model.py\nindex a7a9221..0a01267 100644\n--- a/model.py\n+++ b/model.py\n@@ -8,4 +8,4 @@ def valid(number):\n def appointment(number, on_valid):\n     if not valid(number):\n         return False\n-    return True\n+    return on_valid(number)",
+      "name": "pure"
+    },
+    {
+      "caller_only": {
+        "markers": [],
+        "stdout": ""
+      },
+      "caller_rule": true,
+      "changed": {
+        "caller": "26556ca994587cc2401f9f1747cbf801a5f95815",
+        "model": "0a012676e3281dd439f9ff868934efbd4c02b429",
+        "revision": "e65211d5a43c3e0902fabc9b7062ec6e434c68a8",
+        "writes": 1
+      },
+      "control": {
+        "caller": "26556ca994587cc2401f9f1747cbf801a5f95815",
+        "model": "a7a9221b5dc5ee899ee6f17c0e9b71631f5fdb22",
+        "revision": "549fdcb2fa93226d3d3f92f095b58b3ced733514",
+        "writes": 0
+      },
+      "delivery": {
+        "added": {
+          "markers": [
+            "added"
+          ],
+          "stdout": "model.py:11:1: mark-added\n"
+        },
+        "diff_context": {
+          "markers": [
+            "added",
+            "near"
+          ],
+          "stdout": "model.py:11:1: mark-added\nmodel.py:9:1: mark-near\n"
+        },
+        "file": {
+          "markers": [
+            "added",
+            "far",
+            "near"
+          ],
+          "stdout": "model.py:11:1: mark-added\nmodel.py:9:1: mark-near\nmodel.py:5:1: mark-far\n"
+        },
+        "nofilter": {
+          "markers": [
+            "added",
+            "caller",
+            "far",
+            "near"
+          ],
+          "stdout": "model.py:11:1: mark-added\nmodel.py:9:1: mark-near\nmodel.py:5:1: mark-far\ncaller.py:6:1: mark-caller\n"
+        }
+      },
+      "diff": "diff --git a/model.py b/model.py\nindex a7a9221..0a01267 100644\n--- a/model.py\n+++ b/model.py\n@@ -8,4 +8,4 @@ def valid(number):\n def appointment(number, on_valid):\n     if not valid(number):\n         return False\n-    return True\n+    return on_valid(number)",
+      "empty": {
+        "markers": [],
+        "stdout": ""
+      },
+      "name": "writer",
+      "repair": {
+        "caller": "0376f68e4eb8fd1b1af843d106af82f12c56b5cb",
+        "model": "0a012676e3281dd439f9ff868934efbd4c02b429",
+        "revision": "f47024c4e367417488c184a089876832dcdb47f4",
+        "writes": 0
+      }
+    }
+  ],
+  "fixtures": {
+    "caller_pure": "83566d42ff8811a4f75e6f662dcb5c4d2855af21dffeaab3d2f14b1cd1205257",
+    "caller_write": "01d14d08a6729b6cd9cf32b5ce360895780bfe54d098aa933be2c2e430132710",
+    "model": "701a447858d31ae4ee7a304253384358ec3a9286c08e27a85bbb48c7dd0cd632"
+  },
+  "minority": {
+    "constant": 1,
+    "patch": 1,
+    "with_caller": 0
+  },
+  "reviewdog": "0.21.3",
+  "simple_rule_errors": 0
+}
